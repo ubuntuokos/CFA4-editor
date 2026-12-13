@@ -4648,6 +4648,13 @@ export.summary	Low	düşük
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sayfa {page}: “{template}” grafik şablonunda bloğun tüm metni için alan yok; kalanı çıkarıldı
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sayfa {page}: “{control}” → “{part}” şablon alanı kullanılmıyor (böyle bir metin denetimi yok ya da başlık, gövde veya kuyruk değil)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sayfa {page}: başlık, açılış jeneriği, bölüm ve alt bant sayfalarında resimler çıkarılır
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bit Ezici
+	Stutter	Kekeleme
+	Downsample	Örnek Seyreltme
+	Period	Periyot
+	Slice Length	Dilim Uzunluğu
+	Probability	Olasılık
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Otomatik Renk
 	Auto Contrast	Otomatik Kontrast

@@ -4652,6 +4652,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	page {page} : le modèle graphique “{template}” n’a pas de champ pour tout le texte du bloc ; le reste est omis
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	page {page} : le champ de modèle “{control}” → “{part}” n’est pas utilisé (pas de contrôle de texte de ce nom, ou ni tête, ni corps, ni pied)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	page {page} : les images sont omises sur les pages de titre, de générique de début, de chapitre et de synthé
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Bégaiement
+	Downsample	Sous-échantillonnage
+	Period	Période
+	Slice Length	Longueur de la tranche
+	Probability	Probabilité
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Couleur automatique
 	Auto Contrast	Contraste automatique

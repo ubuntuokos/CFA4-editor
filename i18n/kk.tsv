@@ -4649,6 +4649,13 @@ export.summary	Low	төмен
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}-бет: «{template}» графикалық үлгісінде блоктың барлық мәтініне өріс жоқ; қалғаны алынып тасталды
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}-бет: «{control}» → «{part}» үлгі өрісі қолданылмайды (мұндай мәтін басқару элементі жоқ немесе ол тақырып, негізгі мәтін не соңғы бөлік емес)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}-бет: тақырып, бастапқы титр, тарау және төменгі жолақ беттерінде суреттер алынып тасталады
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Бит ұсақтағыш
+	Stutter	Тұтығу
+	Downsample	Дискреттеуді азайту
+	Period	Кезең
+	Slice Length	Үзінді ұзындығы
+	Probability	Ықтималдық
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоматты түс
 	Auto Contrast	Автоматты контраст

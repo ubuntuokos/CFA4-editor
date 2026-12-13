@@ -4647,6 +4647,13 @@ export.summary	Low	nízká
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	strana {page}: grafická šablona „{template}“ nemá pole pro celý text bloku; zbytek se vynechá
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	strana {page}: pole šablony „{control}“ → „{part}“ se nepoužije (takový textový ovládací prvek neexistuje, nebo to není hlavička, tělo ani pata)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	strana {page}: na stránkách titulu, úvodních titulků, kapitoly a jmenovky se obrázky vynechávají
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Zadrhávání
+	Downsample	Podvzorkování
+	Period	Perioda
+	Slice Length	Délka výřezu
+	Probability	Pravděpodobnost
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatická barva
 	Auto Contrast	Automatický kontrast

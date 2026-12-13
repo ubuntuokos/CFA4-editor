@@ -4649,6 +4649,13 @@ export.summary	Low	madal
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	lehekülg {page}: graafikamallis “{template}” pole välja kogu ploki tekstile; ülejäänu jäetakse välja
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	lehekülg {page}: malli välja “{control}” → “{part}” ei kasutata (sellist tekstijuhtelementi pole või see pole päis, sisu ega jalus)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	lehekülg {page}: pildid jäetakse välja pealkirja-, algustiitri-, peatüki- ja nimeribalehtedel
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitipurustaja
+	Stutter	Kogelemine
+	Downsample	Allavalimine
+	Period	Periood
+	Slice Length	Lõigu pikkus
+	Probability	Tõenäosus
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automaatne värv
 	Auto Contrast	Automaatne kontrast

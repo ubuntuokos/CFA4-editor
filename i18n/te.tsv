@@ -4653,6 +4653,13 @@ export.summary	Low	తక్కువ
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	పేజీ {page}: గ్రాఫిక్స్ టెంప్లేట్ “{template}”లో బ్లాక్ మొత్తం వచనానికి ఫీల్డ్ లేదు; మిగిలినది వదిలివేయబడింది
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	పేజీ {page}: టెంప్లేట్ ఫీల్డ్ “{control}” → “{part}” వాడబడదు (అటువంటి వచన నియంత్రణ లేదు, లేదా అది హెడ్, బాడీ లేదా టెయిల్ కాదు)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	పేజీ {page}: శీర్షిక, ప్రారంభ, అధ్యాయ మరియు లోయర్ థర్డ్ పేజీలలో చిత్రాలు వదిలివేయబడతాయి
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	బిట్‌క్రషర్
+	Stutter	తడబాటు
+	Downsample	డౌన్‌శాంపుల్
+	Period	వ్యవధి చక్రం
+	Slice Length	ముక్క పొడవు
+	Probability	సంభావ్యత
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	స్వయంచాలక రంగు
 	Auto Contrast	స్వయంచాలక కాంట్రాస్ట్

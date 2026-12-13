@@ -4630,6 +4630,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	страница {page}: в графическом шаблоне “{template}” нет поля для всего текста блока; остальное пропущено
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	страница {page}: поле шаблона “{control}” → “{part}” не используется (нет такого текстового элемента или это не заголовок, основной текст или подпись)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	страница {page}: на страницах заглавия, начальных титров, главы и плашки изображения пропускаются
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Биткрашер
+	Stutter	Заикание
+	Downsample	Понижение частоты дискретизации
+	Period	Период
+	Slice Length	Длина фрагмента
+	Probability	Вероятность
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоцвет
 	Auto Contrast	Автоконтраст
