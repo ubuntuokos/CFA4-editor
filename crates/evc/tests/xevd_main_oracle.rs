@@ -130,6 +130,20 @@ const MMVD_NOHMVP: &str =
     "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=1,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 const MMVD_HMVP: &str =
     "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=1,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const DMVR_HMVP: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=1,addb=0,alf=0,htdf=0,admvp=1,hmvp=1,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const DMVR_MMVD: &str =
+    "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=1,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const DMVR_AMVR: &str =
+    "btt=0,suco=0,amvr=1,mmvd=0,affine=0,dmvr=1,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const DMVR_ADDB: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=1,addb=1,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const DMVR_ALF: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=1,addb=0,alf=1,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+/// Adds decoder side motion vector refinement (DMVR).
+const DMVR: &str = "btt=0,suco=0,amvr=1,mmvd=1,affine=0,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+const DMVR_BARE: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=1,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -269,6 +283,16 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_mmvd_ld_q30", size: (160, 96), frames: 10, tools: MMVD, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_mmvd_ra_b7", size: (192, 128), frames: 17, tools: MMVD, args: &["-b", "7"] },
     Enc { name: "m_mmvd_odd_q36", size: (198, 110), frames: 12, tools: MMVD, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_dmvr_bare_ra_b7", size: (192, 128), frames: 17, tools: DMVR_BARE, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_bare_ra_b3", size: (160, 96), frames: 13, tools: DMVR_BARE, args: &["-b", "3", "-q", "24"] },
+    Enc { name: "m_dmvr_hmvp_ra_b7", size: (192, 128), frames: 17, tools: DMVR_HMVP, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_mmvd_ra_b7", size: (192, 128), frames: 17, tools: DMVR_MMVD, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_amvr_ra_b7", size: (192, 128), frames: 17, tools: DMVR_AMVR, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_addb_ra_b7", size: (192, 128), frames: 17, tools: DMVR_ADDB, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_alf_ra_b7", size: (192, 128), frames: 17, tools: DMVR_ALF, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_ra_b7", size: (192, 128), frames: 17, tools: DMVR, args: &["-b", "7"] },
+    Enc { name: "m_dmvr_ra_q20", size: (192, 128), frames: 17, tools: DMVR, args: &["-b", "7", "-q", "20"] },
+    Enc { name: "m_dmvr_odd_q36", size: (198, 110), frames: 12, tools: DMVR, args: &["-b", "3", "-I", "8", "-q", "36"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 

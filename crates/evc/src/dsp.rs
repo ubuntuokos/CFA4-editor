@@ -385,6 +385,10 @@ pub(crate) struct RefPlane<'a> {
 }
 
 impl RefPlane<'_> {
+    pub(crate) fn sample(&self, x: i64, y: i64) -> u16 {
+        self.at(x, y) as u16
+    }
+
     fn at(&self, x: i64, y: i64) -> i32 {
         let x = x.clamp(0, self.w as i64 - 1) as usize;
         let y = y.clamp(0, self.h as i64 - 1) as usize;
@@ -477,6 +481,47 @@ fn mc(rp: &RefPlane<'_>, gx: i64, gy: i64, frac_bits: u32, fx: bool, fy: bool, w
                     }
                     put(i, j, (s + offset2) >> shift2);
                 }
+            }
+        }
+    }
+}
+
+/// Interpolation at a position in 1/16 (luma) or 1/32 (chroma) sample units with the filtered
+/// paths chosen from the fractional part, as the DMVR motion compensation does.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn mc_frac(rp: &RefPlane<'_>, gx: i64, gy: i64, luma: bool, w: usize, h: usize, bit_depth: u32, pred: &mut [i16]) {
+    let bits = if luma { 4 } else { 5 };
+    let mask = (1i64 << bits) - 1;
+    mc(rp, gx, gy, bits, gx & mask != 0, gy & mask != 0, w, h, bit_depth, pred, luma, true);
+}
+
+/// Bilinear luma interpolation (`xevdm_bl_mc_l`) at a position in 1/16 sample units.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn bl_luma(rp: &RefPlane<'_>, gx: i64, gy: i64, w: usize, h: usize, bit_depth: u32, out: &mut [i32]) {
+    let max = (1i32 << bit_depth) - 1;
+    let (ix, iy) = (gx >> 4, gy >> 4);
+    let (dx, dy) = ((gx & 15) as i32, (gy & 15) as i32);
+    // Phase `n` of 16 of the reference decoder's table is `{64 - 4 n, 4 n}`.
+    let (cx, cy) = ([64 - 4 * dx, 4 * dx], [64 - 4 * dy, 4 * dy]);
+    let fx = dx != 0;
+    let fy = dy != 0;
+    let shift1 = (bit_depth as i32 - 8).min(4);
+    let shift2 = (20 - bit_depth as i32).max(8);
+    let offset2 = 1i32 << (shift2 - 1);
+    for i in 0..h {
+        for j in 0..w {
+            let (px, py) = (ix + j as i64, iy + i as i64);
+            let v = match (fx, fy) {
+                (false, false) => rp.at(px, py),
+                (true, false) => ((cx[0] * rp.at(px, py) + cx[1] * rp.at(px + 1, py)) >> 6).clamp(0, max),
+                (false, true) => ((cy[0] * rp.at(px, py) + cy[1] * rp.at(px, py + 1)) >> 6).clamp(0, max),
+                (true, true) => {
+                    let row = |yy: i64| (cx[0] * rp.at(px, yy) + cx[1] * rp.at(px + 1, yy)) >> shift1;
+                    ((cy[0] * row(py) + cy[1] * row(py + 1) + offset2) >> shift2).clamp(0, max)
+                }
+            };
+            if let Some(o) = out.get_mut(i * w + j) {
+                *o = v;
             }
         }
     }

@@ -62,6 +62,8 @@ pub(crate) struct Pic {
     pub(crate) need_for_out: bool,
     pub(crate) list_poc: [u32; MAX_REFS],
     pub(crate) map_mv: Vec<[[i16; 2]; 2]>,
+    /// The motion vectors before decoder-side refinement (equal to `map_mv` without DMVR).
+    pub(crate) map_umv: Vec<[[i16; 2]; 2]>,
     pub(crate) map_refi: Vec<[i8; 2]>,
     /// The caller's tag of the NAL unit the picture was decoded from.
     pub(crate) tag: i64,

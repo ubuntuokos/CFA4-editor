@@ -17,6 +17,7 @@ mod alf;
 mod alf_tables;
 mod bits;
 mod ctx_init;
+mod dmvr;
 mod dpb;
 mod dsp;
 mod params;
@@ -128,7 +129,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
         (t.suco && !t.btt, "split unit coding order without btt"),
         (t.admvp && t.btt, "advanced motion vector prediction with binary and ternary splits"),
-        (t.admvp && t.dmvr, "decoder side motion vector refinement"),
         (t.admvp && t.affine, "affine motion compensation"),
         (t.dra, "dynamic range adjustment"),
     ];

@@ -303,6 +303,9 @@ struct Core {
     ats_intra: bool,
     ats_mode: u8,
     ats_inter: u8,
+    /// DMVR: the unit was refined, and the refined motion vector of each of its 4x4 units.
+    dmvr: bool,
+    dmvr_mv: Vec<[[i16; 2]; 2]>,
 }
 
 struct Ctx<'a> {
@@ -327,6 +330,7 @@ struct Ctx<'a> {
     /// ADMVP: the tool flag and the collocated picture of the slice header.
     admvp: bool,
     amvr: bool,
+    dmvr: bool,
     hmvp: bool,
     mmvd: bool,
     mmvd_group: bool,
@@ -414,6 +418,7 @@ impl Decoder {
         cur.map_refi.fill([-1, -1]);
         cur.tag = self.tag;
         cur.map_mv.fill([[0; 2]; 2]);
+        cur.map_umv.fill([[0; 2]; 2]);
         let base = self.chroma_qp_base;
         let table = self.chroma_qp;
         let chroma_map = move |i: usize, qp: i32| -> i32 {
@@ -450,6 +455,7 @@ impl Decoder {
             slice_type,
             admvp: sps.tools.admvp,
             amvr: sps.tools.amvr,
+            dmvr: sps.tools.dmvr,
             mmvd: sps.tools.mmvd,
             mmvd_group: self.sh.mmvd_group_enable_flag,
             hmvp: sps.tools.hmvp,
@@ -560,6 +566,7 @@ fn new_pic(w: usize, h: usize, chroma: bool, f_scu: usize) -> Pic {
         need_for_out: false,
         list_poc: [0; MAX_REFS],
         map_mv: vec![[[0; 2]; 2]; f_scu],
+        map_umv: vec![[[0; 2]; 2]; f_scu],
         map_refi: vec![[-1; 2]; f_scu],
         tag: 0,
     }
@@ -1043,6 +1050,7 @@ impl Ctx<'_> {
                 }
             }
         }
+        self.core.dmvr = false;
         if self.core.pred_mode != MODE_INTRA {
             let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
             if self.admvp {
@@ -1064,7 +1072,12 @@ impl Ctx<'_> {
             } else {
                 self.inter_motion(scup, cuw, avail)?;
             }
-            self.mc(x, y, cuw, cuh, &mut pred, &mut pred1)?;
+            // DMVR applies to merge units that are neither MMVD nor affine.
+            let dmvr_en = self.dmvr && !self.core.mmvd && (self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR);
+            if let Some(v) = self.mc(x, y, cuw, cuh, dmvr_en, &mut pred, &mut pred1)? {
+                self.core.dmvr = true;
+                self.core.dmvr_mv = v;
+            }
         } else {
             let lr = {
                 let s = &*self.seq;
@@ -1111,7 +1124,9 @@ impl Ctx<'_> {
             if self.history.len() >= 23 {
                 self.history.remove(0);
             }
-            self.history.push(HistoryEntry { refi: self.core.refi, mv: self.core.mv });
+            // `xevdm_set_dec_info` ends by reloading the motion from the maps: a refined unit contributes its refined motion.
+            let mv = self.cur.map_mv.get(scup).copied().unwrap_or(self.core.mv);
+            self.history.push(HistoryEntry { refi: self.core.refi, mv });
         }
         // cod_eco and COD for the area of the coding unit.
         for j in 0..cuh >> MIN_CU_LOG2 {
@@ -1713,7 +1728,8 @@ impl Ctx<'_> {
     }
 
     /// `xevdm_get_motion_merge_main` (without HMVP, MMVD and DMVR): the merge candidate lists.
-    fn merge_list(&self, scup: usize, cuw: usize, cuh: usize) -> Result<MergeList, Error> {
+    /// `xevdm_get_motion_merge_main`; `refined` reads the neighbours' refined motion (the MMVD list passes no unrefined map).
+    fn merge_list(&self, scup: usize, cuw: usize, cuh: usize, refined: bool) -> Result<MergeList, Error> {
         let w_scu = self.seq.w_scu;
         let (x_scu, y_scu) = (scup % w_scu, scup / w_scu);
         let lr = self.nbr_lr(x_scu, y_scu, scup, cuw >> MIN_CU_LOG2);
@@ -1725,7 +1741,7 @@ impl Ctx<'_> {
         for n in self.motion_nbrs(scup, cuw, cuh) {
             if let Some(n) = n {
                 let r = self.cur.map_refi.get(n).copied().unwrap_or([-1, -1]);
-                let m = self.cur.map_mv.get(n).copied().unwrap_or([[0; 2]; 2]);
+                let m = if refined { self.cur.map_mv.get(n) } else { self.cur.map_umv.get(n) }.copied().unwrap_or([[0; 2]; 2]);
                 l.insert(cnt, r, m, b, bi_ok);
                 l.redundancy(b, &mut cnt);
                 cnt += 1;
@@ -1807,7 +1823,7 @@ impl Ctx<'_> {
 
     /// Skip and merge-coded units with `admvp`: motion from the merge candidate `merge_idx`.
     fn merge_motion(&mut self, scup: usize, cuw: usize, cuh: usize) -> Result<(), Error> {
-        let list = self.merge_list(scup, cuw, cuh)?;
+        let list = self.merge_list(scup, cuw, cuh, false)?;
         let i = usize::from(self.core.mvp_idx[0]);
         for l in 0..2 {
             self.core.refi[l] = list.refi[l].get(i).copied().ok_or(Error::Malformed("merge index out of range"))?;
@@ -1826,7 +1842,7 @@ impl Ctx<'_> {
     /// `xevdm_get_mmvd_motion`: the motion of the merge candidate `mmvd_idx` refined by one of the
     /// 32 offsets (eight distances, four directions), in one of three candidate groups.
     fn mmvd_motion(&mut self, scup: usize, cuw: usize, cuh: usize) -> Result<(), Error> {
-        let list = self.merge_list(scup, cuw, cuh)?;
+        let list = self.merge_list(scup, cuw, cuh, true)?;
         let idx = self.core.mmvd_idx;
         let base = ((idx & 127) >> 5) as usize;
         let set = (idx >> 7) as usize;
@@ -1981,7 +1997,7 @@ impl Ctx<'_> {
     fn default_motion(&self, nb: &[Option<usize>; 5], cur_refi: i8, list: usize) -> (i8, [i16; 2]) {
         let at = |n: usize| -> (i8, [i16; 2]) {
             let r = self.cur.map_refi.get(n).map_or(-1, |r| r[list]);
-            (if r >= 0 { r } else { -1 }, self.cur.map_mv.get(n).map_or([0; 2], |m| m[list]))
+            (if r >= 0 { r } else { -1 }, self.cur.map_umv.get(n).map_or([0; 2], |m| m[list]))
         };
         for n in nb.iter().take(2).flatten() {
             let (r, m) = at(*n);
@@ -2027,7 +2043,7 @@ impl Ctx<'_> {
         let p = match nb.get(mvr as usize).copied().flatten() {
             Some(n) => {
                 let r = self.cur.map_refi.get(n).map_or(-1, |r| r[list]);
-                let m = self.cur.map_mv.get(n).map_or([0; 2], |m| m[list]);
+                let m = self.cur.map_umv.get(n).map_or([0; 2], |m| m[list]);
                 if r == cur_refi {
                     m
                 } else if r < 0 {
@@ -2101,7 +2117,17 @@ impl Ctx<'_> {
     }
 
     /// `xevd_mc`.
-    fn mc(&self, x: usize, y: usize, cuw: usize, cuh: usize, pred: &mut [Vec<i16>; 3], pred1: &mut [Vec<i16>; 3]) -> Result<(), Error> {
+    #[allow(clippy::too_many_arguments)]
+    fn mc(
+        &self,
+        x: usize,
+        y: usize,
+        cuw: usize,
+        cuh: usize,
+        dmvr_en: bool,
+        pred: &mut [Vec<i16>; 3],
+        pred1: &mut [Vec<i16>; 3],
+    ) -> Result<Option<Vec<[[i16; 2]; 2]>>, Error> {
         let refi = self.core.refi;
         let mv = self.core.mv;
         let (x4, y4, w4, h4) = ((x as i32) << 2, (y as i32) << 2, (cuw as i32) << 2, (cuh as i32) << 2);
@@ -2126,6 +2152,36 @@ impl Ctx<'_> {
                 }
             }
         }
+        if dmvr_en && refi[0] >= 0 && refi[1] >= 0 && cuw >= 8 && cuh >= 8 {
+            let poc_of = |l: usize| self.refp.get(refi[l] as usize).map_or(0, |r| r[l].poc as i32);
+            let (d0, d1) = (i64::from(self.poc) - i64::from(poc_of(0)), i64::from(self.poc) - i64::from(poc_of(1)));
+            let p0 = self.ref_pic(refi[0], 0)?;
+            let p1 = self.ref_pic(refi[1], 1)?;
+            if d0 * d1 < 0 && d0.abs() == d1.abs() && !(p0.poc == p1.poc && mv_t[0] == mv_t[1]) {
+                let unit = crate::dmvr::Unit {
+                    x,
+                    y,
+                    w: cuw,
+                    h: cuh,
+                    pic_w: self.seq.w,
+                    pic_h: self.seq.h,
+                    start: [[i32::from(mv_t[0][0]), i32::from(mv_t[0][1])], [i32::from(mv_t[1][0]), i32::from(mv_t[1][1])]],
+                    bd_luma: self.bdl(),
+                    bd_chroma: self.bdc(),
+                };
+                let mut both = [std::mem::take(pred), std::mem::take(pred1)];
+                let mvs = crate::dmvr::run(&unit, [p0, p1], &mut both);
+                let [a, b] = both;
+                *pred = a;
+                *pred1 = b;
+                for (a, b) in pred.iter_mut().zip(pred1.iter()) {
+                    for (p, q) in a.iter_mut().zip(b.iter()) {
+                        *p = ((i32::from(*p) + i32::from(*q) + 1) >> 1) as i16;
+                    }
+                }
+                return Ok(Some(mvs));
+            }
+        }
         let mut bidx = 0;
         let run = |pic: &Pic, l: usize, out: &mut [Vec<i16>; 3]| {
             let qx = i64::from(x4 + i32::from(mv_t[l][0]));
@@ -2147,7 +2203,7 @@ impl Ctx<'_> {
             let p0 = self.ref_pic(refi[0], 0)?.poc;
             let p1 = self.ref_pic(refi[1], 1)?.poc;
             if p0 == p1 && mv_t[0] == mv_t[1] {
-                return Ok(());
+                return Ok(None);
             }
         }
         if refi[1] >= 0 {
@@ -2166,7 +2222,7 @@ impl Ctx<'_> {
                 }
             }
         }
-        Ok(())
+        Ok(None)
     }
 
     /// `xevdm_htdf` for the luma block of the coding unit just reconstructed.
@@ -2576,7 +2632,11 @@ impl Ctx<'_> {
                 if let Some(r) = self.cur.map_refi.get_mut(k) {
                     *r = c.refi;
                 }
+                let refined = if c.dmvr { c.dmvr_mv.get(j * nw + i).copied() } else { None };
                 if let Some(mv) = self.cur.map_mv.get_mut(k) {
+                    *mv = refined.unwrap_or(c.mv);
+                }
+                if let Some(mv) = self.cur.map_umv.get_mut(k) {
                     *mv = c.mv;
                 }
                 if let Some(a) = self.seq.map_ats.get_mut(k) {
@@ -2694,8 +2754,8 @@ impl Ctx<'_> {
         }
         let r0 = self.cur.map_refi.get(a).copied().unwrap_or([-1, -1]);
         let r1 = self.cur.map_refi.get(b).copied().unwrap_or([-1, -1]);
-        let v0 = self.cur.map_mv.get(a).copied().unwrap_or_default();
-        let v1 = self.cur.map_mv.get(b).copied().unwrap_or_default();
+        let v0 = self.cur.map_umv.get(a).copied().unwrap_or_default();
+        let v1 = self.cur.map_umv.get(b).copied().unwrap_or_default();
         let pic = |r: [i8; 2], l: usize| -> Option<usize> { usize::try_from(r[l]).ok().and_then(|i| self.refp.get(i)).and_then(|p| p[l].pic) };
         let (p0, p1) = ([pic(r0, 0), pic(r0, 1)], [pic(r1, 0), pic(r1, 1)]);
         let mv = |r: [i8; 2], v: [[i16; 2]; 2], l: usize| -> [i32; 2] { if r[l] >= 0 { [i32::from(v[l][0]), i32::from(v[l][1])] } else { [0, 0] } };
