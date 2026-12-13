@@ -146,17 +146,18 @@ fn ats_inter_trs(info: u8, lw: u32, lh: u32) -> Option<u8> {
     Some((h << 1) | v)
 }
 
-/// Whether the 4x4 unit `(i, j)` of a `size` coding unit lies in the coded ATS transform block.
-fn in_ats_tu(info: u8, size: usize, i: usize, j: usize) -> bool {
+/// Whether the 4x4 unit `(i, j)` of a `cuw` x `cuh` coding unit lies in the coded ATS transform block.
+fn in_ats_tu(info: u8, cuw: usize, cuh: usize, i: usize, j: usize) -> bool {
     let idx = info & 0xf;
     let pos = (info >> 4) & 0xf;
-    let q = if idx == 3 || idx == 4 { size / 4 } else { size / 2 };
     let (x, y) = (i * 4, j * 4);
     if idx == 2 || idx == 4 {
-        let off = if pos == 0 { 0 } else { size - q };
+        let q = if idx == 4 { cuh / 4 } else { cuh / 2 };
+        let off = if pos == 0 { 0 } else { cuh - q };
         (off..off + q).contains(&y)
     } else {
-        let off = if pos == 0 { 0 } else { size - q };
+        let q = if idx == 3 { cuw / 4 } else { cuw / 2 };
+        let off = if pos == 0 { 0 } else { cuw - q };
         (off..off + q).contains(&x)
     }
 }
@@ -355,7 +356,7 @@ impl Decoder {
             },
         };
         let mut sbac = Sbac::new(bs, slice_type, self.sh.qp, sps.tools.cm_init);
-        let mut cus: Vec<(usize, usize, usize)> = Vec::new();
+        let mut cus: Vec<(usize, usize, usize, usize)> = Vec::new();
         let n_ctu = cx.seq.w_lcu * cx.seq.h_lcu;
         for lcu in 0..n_ctu {
             let x = (lcu % cx.seq.w_lcu) * CTU;
@@ -432,7 +433,7 @@ impl Ctx<'_> {
     }
 
     /// `xevd_entropy_decode_tree` (quad-tree only in Baseline).
-    fn tree(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32, mut dq_code: u8, cus: &mut Vec<(usize, usize, usize)>) -> Result<(), Error> {
+    fn tree(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32, mut dq_code: u8, cus: &mut Vec<(usize, usize, usize, usize)>) -> Result<(), Error> {
         let size = 1usize << log2;
         let split = if size >= 8 { sb.bin_ctx(Model::SplitCu) != 0 } else { false };
         if self.dquant && self.cu_qp_delta {
@@ -454,9 +455,9 @@ impl Ctx<'_> {
             }
             Ok(())
         } else {
-            cus.push((x, y, size));
+            cus.push((x, y, size, size));
             self.core.dq_code = dq_code;
-            self.cu(sb, x, y, log2)
+            self.cu(sb, x, y, log2, log2)
         }
     }
 
@@ -470,8 +471,8 @@ impl Ctx<'_> {
     }
 
     /// `xevd_eco_cu` followed by `xevd_recon_unit` and `xevd_set_dec_info`.
-    fn cu(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32) -> Result<(), Error> {
-        let size = 1usize << log2;
+    fn cu(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2w: u32, log2h: u32) -> Result<(), Error> {
+        let (cuw, cuh) = (1usize << log2w, 1usize << log2h);
         let w_scu = self.seq.w_scu;
         let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
         let scup = y_scu * w_scu + x_scu;
@@ -485,9 +486,9 @@ impl Ctx<'_> {
         c.mvd = [[0; 2]; 2];
         let bd_m8 = self.sps.bit_depth_luma as i32 - 8;
         let n_c = if self.seq.chroma { 3 } else { 1 };
-        let csize = size >> 1;
-        let mut coef: [Vec<i16>; 3] = [vec![0; size * size], vec![0; csize * csize], vec![0; csize * csize]];
-        let (skip_ctx, pm_ctx) = self.ctx_flags(x_scu, y_scu, size);
+        let (ccw, cch) = (cuw >> 1, cuh >> 1);
+        let mut coef: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
+        let (skip_ctx, pm_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
         if self.slice_type != SLICE_I && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
             self.core.pred_mode = MODE_SKIP;
         }
@@ -594,22 +595,22 @@ impl Ctx<'_> {
                     self.core.mv = [[0; 2]; 2];
                 }
             }
-            self.coefs(sb, log2, &mut coef)?;
+            self.coefs(sb, log2w, log2h, &mut coef)?;
         }
         sb.check()?;
         // Reconstruction.
-        let mut pred: [Vec<i16>; 3] = [vec![0; size * size], vec![0; csize * csize], vec![0; csize * csize]];
-        let mut pred1: [Vec<i16>; 3] = [vec![0; size * size], vec![0; csize * csize], vec![0; csize * csize]];
+        let mut pred: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
+        let mut pred1: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
         if self.core.pred_mode != MODE_SKIP {
             let qps = [self.core.qp_y, self.core.qp_u, self.core.qp_v];
             for comp in 0..n_c {
                 if self.core.is_coef_sub0[comp] {
-                    let l = if comp == 0 { log2 } else { log2 - 1 };
-                    let (lw, lh) = tu_size(self.core.ats_inter, l, l);
+                    let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
+                    let (lw, lh) = tu_size(self.core.ats_inter, l_w, l_h);
                     let ats = if comp != 0 {
                         None
                     } else if self.core.ats_inter != 0 {
-                        ats_inter_trs(self.core.ats_inter, log2, log2)
+                        ats_inter_trs(self.core.ats_inter, log2w, log2h)
                     } else if self.core.ats_intra {
                         Some(self.core.ats_mode)
                     } else {
@@ -620,35 +621,35 @@ impl Ctx<'_> {
             }
         }
         if self.core.pred_mode != MODE_INTRA {
-            let avail = self.avail_inter(x_scu, y_scu, scup, size);
+            let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
             if self.core.pred_mode == MODE_SKIP {
-                self.skip_motion(scup, size, avail)?;
+                self.skip_motion(scup, cuw, avail)?;
             } else if self.core.inter_dir == PRED_DIR {
-                let br = scup + (size / 4 - 1) + (size / 4 - 1) * w_scu;
+                let br = scup + (cuw / 4 - 1) + (cuh / 4 - 1) * w_scu;
                 self.mv_dir(br)?;
                 self.core.refi = [0, 0];
             } else {
-                self.inter_motion(scup, size, avail)?;
+                self.inter_motion(scup, cuw, avail)?;
             }
-            self.mc(x, y, size, &mut pred, &mut pred1)?;
+            self.mc(x, y, cuw, cuh, &mut pred, &mut pred1)?;
         } else {
             for comp in 0..n_c {
-                let (px, l) = if comp == 0 { (size, size) } else { (csize, csize) };
+                let (px, l) = if comp == 0 { (cuw, cuh) } else { (ccw, cch) };
                 if self.eipd {
-                    let nb = self.nbr_main(x, y, size, scup, comp);
+                    let nb = self.nbr_main(x, y, cuw, cuh, scup, comp);
                     if comp == 0 {
                         dsp::ipred_main(&nb, self.core.ipm[0], px, l, self.bdl(), &mut pred[comp]);
                     } else {
                         dsp::ipred_uv_main(&nb, self.core.ipm[1], self.core.ipm[0], px, l, self.bdc(), &mut pred[comp]);
                     }
                 } else {
-                    let nb = self.nbr(x, y, size, scup, comp);
+                    let nb = self.nbr(x, y, cuw, cuh, scup, comp);
                     dsp::ipred(&nb, self.core.ipm[usize::from(comp != 0)], px, l, &mut pred[comp]);
                 }
             }
         }
         for comp in 0..n_c {
-            let (sz, ox, oy) = if comp == 0 { (size, x, y) } else { (csize, x >> 1, y >> 1) };
+            let (szw, szh, ox, oy) = if comp == 0 { (cuw, cuh, x, y) } else { (ccw, cch, x >> 1, y >> 1) };
             let bd = if comp == 0 { self.bdl() } else { self.bdc() };
             let Some(plane) = self.cur.planes.get_mut(comp) else { continue };
             let off = oy * plane.stride + ox;
@@ -658,18 +659,17 @@ impl Ctx<'_> {
             };
             let res = if self.core.is_coef[comp] { Some(coef[comp].as_slice()) } else { None };
             match res {
-                Some(r) if self.core.ats_inter != 0 => dsp::recon_ats(r, &pred[comp], sz, dst, stride, bd, self.core.ats_inter),
-                _ => dsp::recon(res, &pred[comp], sz, sz, dst, stride, bd),
+                Some(r) if self.core.ats_inter != 0 => dsp::recon_ats(r, &pred[comp], szw, szh, dst, stride, bd, self.core.ats_inter),
+                _ => dsp::recon(res, &pred[comp], szw, szh, dst, stride, bd),
             }
         }
         if self.htdf && (self.core.is_coef[0] || self.core.pred_mode == MODE_INTRA) {
-            self.htdf_luma(x, y, size, scup);
+            self.htdf_luma(x, y, cuw, cuh, scup);
         }
-        self.set_dec_info(scup, size);
+        self.set_dec_info(scup, cuw, cuh);
         // cod_eco and COD for the area of the coding unit.
-        let n = size >> MIN_CU_LOG2;
-        for j in 0..n {
-            for i in 0..n {
+        for j in 0..cuh >> MIN_CU_LOG2 {
+            for i in 0..cuw >> MIN_CU_LOG2 {
                 let k = scup + j * w_scu + i;
                 if let Some(c) = self.seq.cod_eco.get_mut(k) {
                     *c = 1;
@@ -712,7 +712,7 @@ impl Ctx<'_> {
     }
 
     /// `xevd_eco_coef` for coding units up to 64×64 (one transform block).
-    fn coefs(&mut self, sb: &mut Sbac<'_>, log2: u32, coef: &mut [Vec<i16>; 3]) -> Result<(), Error> {
+    fn coefs(&mut self, sb: &mut Sbac<'_>, log2w: u32, log2h: u32, coef: &mut [Vec<i16>; 3]) -> Result<(), Error> {
         let chroma = self.seq.chroma;
         let intra = self.core.pred_mode == MODE_INTRA;
         self.core.is_coef = [false; 3];
@@ -744,7 +744,7 @@ impl Ctx<'_> {
         }
         self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
         self.chroma_qps();
-        if self.ats && intra && cbf[0] && log2 <= 5 {
+        if self.ats && intra && cbf[0] && log2w <= 5 && log2h <= 5 {
             self.core.ats_intra = sb.bin_ep() != 0;
             if self.core.ats_intra {
                 let h = sb.bin_ats(0);
@@ -752,14 +752,14 @@ impl Ctx<'_> {
                 self.core.ats_mode = ((h << 1) | v) as u8;
             }
         }
-        let avail = ats_inter_avail(self.ats, self.core.pred_mode, 1 << log2, 1 << log2);
+        let avail = ats_inter_avail(self.ats, self.core.pred_mode, 1 << log2w, 1 << log2h);
         if avail != 0 && (cbf[0] || cbf[1] || cbf[2]) {
-            self.core.ats_inter = self.ats_inter_info(sb, log2, log2, avail);
+            self.core.ats_inter = self.ats_inter_info(sb, log2w, log2h, avail);
         }
         for comp in 0..3 {
             if cbf[comp] {
-                let l = if comp == 0 { log2 } else { log2 - 1 };
-                let (lw, lh) = tu_size(self.core.ats_inter, l, l);
+                let (l_w, l_h) = if comp == 0 { (log2w, log2h) } else { (log2w - 1, log2h - 1) };
+                let (lw, lh) = tu_size(self.core.ats_inter, l_w, l_h);
                 if self.adcc {
                     self.adcc_coef(sb, &mut coef[comp], lw, lh, comp != 0)?;
                 } else {
@@ -777,14 +777,14 @@ impl Ctx<'_> {
 
     /// `xevdm_get_ctx_some_flags`: the contexts of the skip flag and the
     /// prediction mode from the left-bottom, up and right-bottom neighbours.
-    fn ctx_flags(&self, x_scu: usize, y_scu: usize, size: usize) -> (u8, u8) {
+    fn ctx_flags(&self, x_scu: usize, y_scu: usize, cuw: usize, cuh: usize) -> (u8, u8) {
         if !self.cm_init || self.slice_type == SLICE_I {
             return (0, 0);
         }
         let s = &*self.seq;
-        let (w, n) = (s.w_scu, size >> MIN_CU_LOG2);
+        let (w, n, nh) = (s.w_scu, cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let scup = y_scu * w + x_scu;
-        let nb = [(y_scu > 0).then(|| scup - w), (x_scu > 0).then(|| scup - 1 + (n - 1) * w), (x_scu + n < w).then(|| scup + n + (n - 1) * w)];
+        let nb = [(y_scu > 0).then(|| scup - w), (x_scu > 0).then(|| scup - 1 + (nh - 1) * w), (x_scu + n < w).then(|| scup + n + (nh - 1) * w)];
         let (mut skip, mut intra, mut any) = (0u32, 0u32, false);
         for k in nb.into_iter().flatten() {
             if s.cod_eco.get(k).is_some_and(|&c| c != 0) {
@@ -1019,10 +1019,10 @@ impl Ctx<'_> {
     }
 
     /// `xevd_get_avail_inter`.
-    fn avail_inter(&self, x_scu: usize, y_scu: usize, scup: usize, size: usize) -> u16 {
+    fn avail_inter(&self, x_scu: usize, y_scu: usize, scup: usize, cuw: usize, _cuh: usize) -> u16 {
         let s = &self.seq;
         let w = s.w_scu as isize;
-        let n = (size >> MIN_CU_LOG2) as isize;
+        let n = (cuw >> MIN_CU_LOG2) as isize;
         let p = scup as isize;
         let nif = |m: u32| m & IF == 0;
         let cod = |m: u32| m & COD != 0;
@@ -1049,7 +1049,7 @@ impl Ctx<'_> {
     }
 
     /// `xevd_get_motion`: the four motion vector predictor candidates.
-    fn get_motion(&self, scup: usize, list: usize, size: usize, avail: u16) -> Result<[[i16; 2]; 4], Error> {
+    fn get_motion(&self, scup: usize, list: usize, cuw: usize, avail: u16) -> Result<[[i16; 2]; 4], Error> {
         let w = self.seq.w_scu;
         let mv_at = |k: Option<usize>| -> [i16; 2] { k.and_then(|k| self.cur.map_mv.get(k)).map_or([0, 0], |m| m[list]) };
         let mut c = [[1i16, 1]; 4];
@@ -1060,16 +1060,16 @@ impl Ctx<'_> {
             c[1] = mv_at(scup.checked_sub(w));
         }
         if avail & AV_UP_RI != 0 {
-            c[2] = mv_at(scup.checked_sub(w).map(|k| k + (size >> MIN_CU_LOG2)));
+            c[2] = mv_at(scup.checked_sub(w).map(|k| k + (cuw >> MIN_CU_LOG2)));
         }
         let col = self.ref_pic(0, list)?;
         c[3] = col.map_mv.get(scup).map_or([0, 0], |m| m[0]);
         Ok(c)
     }
 
-    fn skip_motion(&mut self, scup: usize, size: usize, avail: u16) -> Result<(), Error> {
+    fn skip_motion(&mut self, scup: usize, cuw: usize, avail: u16) -> Result<(), Error> {
         let i0 = usize::from(self.core.mvp_idx[0]).min(3);
-        let c0 = self.get_motion(scup, 0, size, avail)?;
+        let c0 = self.get_motion(scup, 0, cuw, avail)?;
         self.core.refi[0] = 0;
         self.core.mv[0] = c0[i0];
         if self.slice_type == SLICE_P {
@@ -1077,17 +1077,17 @@ impl Ctx<'_> {
             self.core.mv[1] = [0, 0];
         } else {
             let i1 = usize::from(self.core.mvp_idx[1]).min(3);
-            let c1 = self.get_motion(scup, 1, size, avail)?;
+            let c1 = self.get_motion(scup, 1, cuw, avail)?;
             self.core.refi[1] = 0;
             self.core.mv[1] = c1[i1];
         }
         Ok(())
     }
 
-    fn inter_motion(&mut self, scup: usize, size: usize, avail: u16) -> Result<(), Error> {
+    fn inter_motion(&mut self, scup: usize, cuw: usize, avail: u16) -> Result<(), Error> {
         for l in 0..2 {
             if ((self.core.inter_dir + 1) >> l) & 1 == 1 {
-                let c = self.get_motion(scup, l, size, avail)?;
+                let c = self.get_motion(scup, l, cuw, avail)?;
                 let p = c[usize::from(self.core.mvp_idx[l]).min(3)];
                 let d = self.core.mvd[l];
                 self.core.mv[l] = [p[0].wrapping_add(d[0]), p[1].wrapping_add(d[1])];
@@ -1123,10 +1123,10 @@ impl Ctx<'_> {
     }
 
     /// `xevd_mc`.
-    fn mc(&self, x: usize, y: usize, size: usize, pred: &mut [Vec<i16>; 3], pred1: &mut [Vec<i16>; 3]) -> Result<(), Error> {
+    fn mc(&self, x: usize, y: usize, cuw: usize, cuh: usize, pred: &mut [Vec<i16>; 3], pred1: &mut [Vec<i16>; 3]) -> Result<(), Error> {
         let refi = self.core.refi;
         let mv = self.core.mv;
-        let (x4, y4, w4) = ((x as i32) << 2, (y as i32) << 2, (size as i32) << 2);
+        let (x4, y4, w4, h4) = ((x as i32) << 2, (y as i32) << 2, (cuw as i32) << 2, (cuh as i32) << 2);
         let min = -(128 << 2);
         let max_x = (self.seq.w as i32 - 1 + 128) << 2;
         let max_y = (self.seq.h as i32 - 1 + 128) << 2;
@@ -1143,8 +1143,8 @@ impl Ctx<'_> {
                 if x4 + mx + w4 - 4 > max_x {
                     mv_t[l][0] = (max_x - x4 - w4 + 4) as i16;
                 }
-                if y4 + my + w4 - 4 > max_y {
-                    mv_t[l][1] = (max_y - y4 - w4 + 4) as i16;
+                if y4 + my + h4 - 4 > max_y {
+                    mv_t[l][1] = (max_y - y4 - h4 + 4) as i16;
                 }
             }
         }
@@ -1155,9 +1155,9 @@ impl Ctx<'_> {
             for (comp, p) in pic.planes.iter().enumerate() {
                 let rp = RefPlane { data: &p.data, stride: p.stride, w: p.w, h: p.h };
                 if comp == 0 {
-                    dsp::mc_luma(&rp, qx, qy, mv[l], size, size, self.bdl(), &mut out[0]);
+                    dsp::mc_luma(&rp, qx, qy, mv[l], cuw, cuh, self.bdl(), &mut out[0]);
                 } else {
-                    dsp::mc_chroma(&rp, qx, qy, mv[l], size / 2, size / 2, self.bdc(), &mut out[comp]);
+                    dsp::mc_chroma(&rp, qx, qy, mv[l], cuw / 2, cuh / 2, self.bdc(), &mut out[comp]);
                 }
             }
         };
@@ -1192,7 +1192,7 @@ impl Ctx<'_> {
     }
 
     /// `xevdm_htdf` for the luma block of the coding unit just reconstructed.
-    fn htdf_luma(&mut self, x: usize, y: usize, size: usize, scup: usize) {
+    fn htdf_luma(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, scup: usize) {
         const TBL: [[u8; 16]; 5] = [
             [0, 0, 2, 6, 10, 14, 19, 23, 28, 32, 36, 41, 45, 49, 53, 57],
             [0, 0, 5, 12, 20, 29, 38, 47, 56, 65, 73, 82, 90, 98, 107, 115],
@@ -1203,56 +1203,58 @@ impl Ctx<'_> {
         const THR_LOG2: [i32; 5] = [6, 7, 7, 8, 8];
         let intra = self.core.pred_mode == MODE_INTRA;
         let mut qp = self.sh_qp;
-        if qp <= 17 || size * size < 64 || (!intra && size >= 32) {
+        let (min_sz, max_sz) = (cuw.min(cuh), cuw.max(cuh));
+        if qp <= 17 || cuw * cuh < 64 || max_sz >= 128 || (!intra && min_sz >= 32) {
             return;
         }
-        if intra && size >= 32 {
+        if intra && cuw == cuh && min_sz >= 32 {
             qp -= 8;
         }
         let (w_scu, h_scu) = (self.seq.w_scu, self.seq.h_scu);
         let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
-        let n = size >> MIN_CU_LOG2;
+        let (n, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let s = &*self.seq;
         let cod = |k: usize| s.map_scu.get(k).is_some_and(|m| m & COD != 0);
         let ifm = |k: usize| s.map_scu.get(k).is_some_and(|m| m & IF != 0);
         let av_le = x_scu > 0 && cod(scup - 1);
-        let av_lo_le = av_le && y_scu + n < h_scu && cod(scup + w_scu * n - 1);
+        let av_lo_le = av_le && y_scu + nh < h_scu && cod(scup + w_scu * nh - 1);
         let av_up = y_scu > 0;
         let av_up_le = y_scu > 0 && x_scu > 0 && cod(scup - w_scu - 1);
         let av_up_ri = y_scu > 0 && x_scu + n < w_scu && cod(scup - w_scu + n);
         let av_ri = x_scu + n < w_scu && cod(scup + n);
-        let av_lo_ri = av_ri && y_scu + n < h_scu && cod(scup + w_scu * n + n);
+        let av_lo_ri = av_ri && y_scu + nh < h_scu && cod(scup + w_scu * nh + n);
         let cip = self.cip && intra;
         let maxv = (1i32 << self.bdl()) - 1;
         let Some(pl) = self.cur.planes.get_mut(0) else { return };
         let stride = pl.stride;
         let at = |d: &Vec<u16>, px: isize, py: isize| -> i32 { i32::from(d.get((py * stride as isize + px) as usize).copied().unwrap_or(0)) };
-        let (xi, yi, sz) = (x as isize, y as isize, size);
-        let we = sz + 2;
-        let mut t = vec![0i32; we * we];
-        for i in 0..sz {
-            for j in 0..sz {
+        let (xi, yi) = (x as isize, y as isize);
+        let (bw, bh) = (cuw, cuh);
+        let (we, he) = (bw + 2, bh + 2);
+        let mut t = vec![0i32; we * he];
+        for i in 0..bh {
+            for j in 0..bw {
                 t[(i + 1) * we + j + 1] = at(&pl.data, xi + j as isize, yi + i as isize);
             }
         }
         let rec = |t: &Vec<i32>, i: usize, j: usize| t[(i + 1) * we + j + 1];
-        for i in 1..we - 1 {
+        for i in 1..he - 1 {
             let k = (i - 1) >> MIN_CU_LOG2;
             t[i * we] = if av_le && (!cip || ifm(scup - 1 + k * w_scu)) { at(&pl.data, xi - 1, yi + i as isize - 1) } else { rec(&t, i - 1, 0) };
             t[i * we + we - 1] =
-                if av_ri && (!cip || ifm(scup + n + k * w_scu)) { at(&pl.data, xi + sz as isize, yi + i as isize - 1) } else { rec(&t, i - 1, sz - 1) };
+                if av_ri && (!cip || ifm(scup + n + k * w_scu)) { at(&pl.data, xi + bw as isize, yi + i as isize - 1) } else { rec(&t, i - 1, bw - 1) };
         }
         for i in 1..we - 1 {
             let k = (i - 1) >> MIN_CU_LOG2;
             t[i] = if av_up && (!cip || ifm(scup - w_scu + k)) { at(&pl.data, xi + i as isize - 1, yi - 1) } else { rec(&t, 0, i - 1) };
         }
         for i in 1..we - 1 {
-            t[(we - 1) * we + i] = rec(&t, sz - 1, i - 1);
+            t[(he - 1) * we + i] = rec(&t, bh - 1, i - 1);
         }
         t[0] = if av_up_le { at(&pl.data, xi - 1, yi - 1) } else { rec(&t, 0, 0) };
-        t[we - 1] = if av_up_ri { at(&pl.data, xi + sz as isize, yi - 1) } else { rec(&t, 0, sz - 1) };
-        t[we * (we - 1)] = if av_lo_le { at(&pl.data, xi - 1, yi + sz as isize) } else { rec(&t, sz - 1, 0) };
-        t[we * we - 1] = if av_lo_ri { at(&pl.data, xi + sz as isize, yi + sz as isize) } else { rec(&t, sz - 1, sz - 1) };
+        t[we - 1] = if av_up_ri { at(&pl.data, xi + bw as isize, yi - 1) } else { rec(&t, 0, bw - 1) };
+        t[we * (he - 1)] = if av_lo_le { at(&pl.data, xi - 1, yi + bh as isize) } else { rec(&t, bh - 1, 0) };
+        t[we * he - 1] = if av_lo_ri { at(&pl.data, xi + bw as isize, yi + bh as isize) } else { rec(&t, bh - 1, bw - 1) };
         let idx = ((qp - 20 + 4) >> 3).clamp(0, 4) as usize;
         let tbl = &TBL[idx];
         let log2 = THR_LOG2[idx];
@@ -1266,8 +1268,8 @@ impl Ctx<'_> {
             let w0 = if v < thr { i32::from(tbl[i.min(15)]) } else { v };
             (w0 + sg) ^ sg
         };
-        let mut acc = vec![0i32; we * we];
-        for r in 0..we - 1 {
+        let mut acc = vec![0i32; we * he];
+        for r in 0..he - 1 {
             for c in 0..we - 1 {
                 let p = r * we + c;
                 let (x0, x1, x2, x3) = (t[p], t[p + 1], t[p + we], t[p + we + 1]);
@@ -1282,8 +1284,8 @@ impl Ctx<'_> {
                 t[p] = ((acc[p] + 2) >> 2).clamp(0, maxv);
             }
         }
-        for i in 0..sz {
-            for j in 0..sz {
+        for i in 0..bh {
+            for j in 0..bw {
                 if let Some(d) = pl.data.get_mut((yi as usize + i) * stride + xi as usize + j) {
                     *d = t[(i + 1) * we + j + 1] as u16;
                 }
@@ -1292,12 +1294,12 @@ impl Ctx<'_> {
     }
 
     /// `xevdm_get_nbr` (left availability only): unavailable samples repeat the previous one.
-    fn nbr_main(&self, x: usize, y: usize, size: usize, scup: usize, comp: usize) -> Nbr {
+    fn nbr_main(&self, x: usize, y: usize, cuw: usize, cuh: usize, scup: usize, comp: usize) -> Nbr {
         let s = &self.seq;
         let w_scu = s.w_scu as isize;
         let p = scup as isize;
         let (unit, ox, oy) = if comp == 0 { (4usize, x, y) } else { (2usize, x / 2, y / 2) };
-        let n_units = 2 * (size >> MIN_CU_LOG2);
+        let (n_up, n_left) = (2 * (cuw >> MIN_CU_LOG2), 2 * (cuh >> MIN_CU_LOG2));
         let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
         let dflt = 1i32 << (self.bdl() - 1);
         let plane = self.cur.planes.get(comp);
@@ -1308,13 +1310,13 @@ impl Ctx<'_> {
             }
         };
         let ok = |m: u32| m & COD != 0 && (!self.cip || m & IF != 0);
-        let mut up = vec![dflt; 1 + n_units * unit + 1];
-        let mut left = vec![dflt; 1 + n_units * unit + 1];
+        let mut up = vec![dflt; 1 + n_up * unit + 1];
+        let mut left = vec![dflt; 1 + n_left * unit + 1];
         let (ox, oy) = (ox as isize, oy as isize);
         let ul = s.scu(p - w_scu - 1);
         let corner_ok = x_scu > 0 && y_scu > 0 && ul & COD != 0 && (!self.cip || ul & IF != 0);
         up[0] = if corner_ok { at(ox - 1, oy - 1) } else { dflt };
-        for i in 0..n_units {
+        for i in 0..n_up {
             let avail = y_scu > 0 && x_scu + i < s.w_scu && ok(s.scu(p - w_scu + i as isize));
             for j in 0..unit {
                 let k = 1 + i * unit + j;
@@ -1326,7 +1328,7 @@ impl Ctx<'_> {
             up[0] = up[1];
         }
         left[0] = up[0];
-        for i in 0..n_units {
+        for i in 0..n_left {
             let avail = x_scu > 0 && y_scu + i < s.h_scu && ok(s.scu(p - 1 + i as isize * w_scu));
             for j in 0..unit {
                 let k = 1 + i * unit + j;
@@ -1453,12 +1455,12 @@ impl Ctx<'_> {
     }
 
     /// `xevd_get_nbr_b` for component `comp`.
-    fn nbr(&self, x: usize, y: usize, size: usize, scup: usize, comp: usize) -> Nbr {
+    fn nbr(&self, x: usize, y: usize, cuw: usize, cuh: usize, scup: usize, comp: usize) -> Nbr {
         let s = &self.seq;
         let w_scu = s.w_scu as isize;
         let p = scup as isize;
-        let (cuw, unit, ox, oy) = if comp == 0 { (size, 4, x, y) } else { (size / 2, 2, x / 2, y / 2) };
-        let n_units = 2 * (size >> MIN_CU_LOG2);
+        let (unit, ox, oy) = if comp == 0 { (4, x, y) } else { (2, x / 2, y / 2) };
+        let (n_up, n_left) = (2 * (cuw >> MIN_CU_LOG2), 2 * (cuh >> MIN_CU_LOG2));
         let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
         // Intra neighbours use the luma bit depth for the default value.
         let dflt = 1i32 << (self.bdl() - 1);
@@ -1470,21 +1472,23 @@ impl Ctx<'_> {
             }
         };
         let ok = |m: u32| m & COD != 0 && (!self.cip || m & IF != 0);
-        let mut up = vec![dflt; 1 + n_units * unit + 1];
-        let mut left = vec![dflt; 1 + n_units * unit + 1];
+        let mut up = vec![dflt; 1 + n_up * unit + 1];
+        let mut left = vec![dflt; 1 + n_left * unit + 1];
         let (ox, oy) = (ox as isize, oy as isize);
         // Up-left corner.
         let ul = s.scu(p - w_scu - 1);
         let corner = if x_scu > 0 && y_scu > 0 && ul & COD != 0 && (!self.cip || ul & IF != 0) { at(ox - 1, oy - 1) } else { dflt };
         up[0] = corner;
         left[0] = corner;
-        for i in 0..n_units {
+        for i in 0..n_up {
             let avail = y_scu > 0 && x_scu + i < s.w_scu && ok(s.scu(p - w_scu + i as isize));
             if avail {
                 for j in 0..unit {
                     up[1 + i * unit + j] = at(ox + (i * unit + j) as isize, oy - 1);
                 }
             }
+        }
+        for i in 0..n_left {
             let avail = x_scu > 0 && y_scu + i < s.h_scu && ok(s.scu(p - 1 + i as isize * w_scu));
             if avail {
                 for j in 0..unit {
@@ -1492,18 +1496,17 @@ impl Ctx<'_> {
                 }
             }
         }
-        let _ = cuw;
         Nbr { left, up }
     }
 
     /// `xevd_set_dec_info`.
-    fn set_dec_info(&mut self, scup: usize, size: usize) {
+    fn set_dec_info(&mut self, scup: usize, cuw: usize, cuh: usize) {
         let c = &self.core;
-        let n = size >> MIN_CU_LOG2;
+        let (nw, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let w_scu = self.seq.w_scu;
         let intra = c.pred_mode == MODE_INTRA;
-        for j in 0..n {
-            for i in 0..n {
+        for j in 0..nh {
+            for i in 0..nw {
                 let k = scup + j * w_scu + i;
                 if let Some(m) = self.seq.map_scu.get_mut(k) {
                     let mut v = *m;
@@ -1512,7 +1515,7 @@ impl Ctx<'_> {
                     } else {
                         v &= !SF;
                     }
-                    if c.is_coef_sub0[0] && (c.ats_inter == 0 || in_ats_tu(c.ats_inter, size, i, j)) {
+                    if c.is_coef_sub0[0] && (c.ats_inter == 0 || in_ats_tu(c.ats_inter, cuw, cuh, i, j)) {
                         v |= CBFL;
                     } else {
                         v &= !CBFL;
@@ -1538,7 +1541,7 @@ impl Ctx<'_> {
 
     /// The deblocking pass over the picture, vertical edges first, then
     /// horizontal ones (`xevd_deblock`, one task).
-    fn deblock(&mut self, cus: &[(usize, usize, usize)], hor: bool) {
+    fn deblock(&mut self, cus: &[(usize, usize, usize, usize)], hor: bool) {
         let w_scu = self.seq.w_scu;
         let rows_per_ctu = CTU >> MIN_CU_LOG2;
         let mut i = 0usize;
@@ -1551,14 +1554,14 @@ impl Ctx<'_> {
                 }
             }
             // Coding units are stored in decoding order, CTU row by row.
-            while let Some(&(x, y, size)) = cus.get(i) {
+            while let Some(&(x, y, cuw, cuh)) = cus.get(i) {
                 if y / CTU != row {
                     break;
                 }
                 if hor {
-                    self.deblock_cu_hor(x, y, size);
+                    self.deblock_cu_hor(x, y, cuw, cuh);
                 } else {
-                    self.deblock_cu_ver(x, y, size);
+                    self.deblock_cu_ver(x, y, cuw, cuh);
                 }
                 i += 1;
             }
@@ -1614,12 +1617,11 @@ impl Ctx<'_> {
         (st(self.qp_u_offset, 0), st(self.qp_v_offset, 1))
     }
 
-    fn set_cod(&mut self, x: usize, y: usize, size: usize) {
+    fn set_cod(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
         let w_scu = self.seq.w_scu;
-        let n = size >> MIN_CU_LOG2;
         let p = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
-        for j in 0..n {
-            for i in 0..n {
+        for j in 0..cuh >> MIN_CU_LOG2 {
+            for i in 0..cuw >> MIN_CU_LOG2 {
                 if let Some(m) = self.seq.map_scu.get_mut(p + j * w_scu + i) {
                     *m |= COD;
                 }
@@ -1766,50 +1768,50 @@ impl Ctx<'_> {
     }
 
     /// `deblock_addb_cu_hor`.
-    fn addb_cu_hor(&mut self, x: usize, y: usize, size: usize) {
+    fn addb_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         if y.is_multiple_of(8) && y > 0 {
-            for i in 0..size >> MIN_CU_LOG2 {
+            for i in 0..cuw >> MIN_CU_LOG2 {
                 let bs = self.addb_bs(t + i, t + i - w_scu, x + 4 * i, y, x + 4 * i, y - 1);
                 self.addb_segment(false, x + 4 * i, y, t + i, bs);
             }
         }
-        self.set_cod(x, y, size);
+        self.set_cod(x, y, cuw, cuh);
     }
 
     /// `deblock_addb_cu_ver`.
-    fn addb_cu_ver(&mut self, x: usize, y: usize, size: usize) {
+    fn addb_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
         let w_scu = self.seq.w_scu;
-        let n = size >> MIN_CU_LOG2;
+        let (n, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         let cod = |s: &Self, k: usize| s.seq.map_scu.get(k).is_some_and(|m| m & COD != 0);
         let mut edges = Vec::new();
         if x.is_multiple_of(8) && x > 0 && cod(self, t - 1) {
             edges.push((x, 0usize));
         }
-        if (x + size).is_multiple_of(8) && x + size < self.seq.w && cod(self, t + n) {
-            edges.push((x + size, n));
+        if (x + cuw).is_multiple_of(8) && x + cuw < self.seq.w && cod(self, t + n) {
+            edges.push((x + cuw, n));
         }
         for (ex, off) in edges {
-            for i in 0..n {
+            for i in 0..nh {
                 let cur = t + off + i * w_scu;
                 let bs = self.addb_bs(cur, cur - 1, ex, y + 4 * i, ex - 1, y + 4 * i);
                 self.addb_segment(true, ex, y + 4 * i, cur, bs);
             }
         }
-        self.set_cod(x, y, size);
+        self.set_cod(x, y, cuw, cuh);
     }
 
     /// `xevd_deblock_cu_hor`.
-    fn deblock_cu_hor(&mut self, x: usize, y: usize, size: usize) {
+    fn deblock_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
         if self.addb {
-            return self.addb_cu_hor(x, y, size);
+            return self.addb_cu_hor(x, y, cuw, cuh);
         }
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         if y > 0 {
-            for i in 0..size >> MIN_CU_LOG2 {
+            for i in 0..cuw >> MIN_CU_LOG2 {
                 let tbl = self.edge_strength(t + i, t + i - w_scu);
                 let qp = ((self.seq.map_scu.get(t + i).copied().unwrap_or(0) >> 16) & 0x7F) as i32;
                 let st = df_st(tbl, qp) << (self.bdl() - 8);
@@ -1836,27 +1838,27 @@ impl Ctx<'_> {
                 }
             }
         }
-        self.set_cod(x, y, size);
+        self.set_cod(x, y, cuw, cuh);
     }
 
     /// `xevd_deblock_cu_ver`.
-    fn deblock_cu_ver(&mut self, x: usize, y: usize, size: usize) {
+    fn deblock_cu_ver(&mut self, x: usize, y: usize, cuw: usize, cuh: usize) {
         if self.addb {
-            return self.addb_cu_ver(x, y, size);
+            return self.addb_cu_ver(x, y, cuw, cuh);
         }
         let w_scu = self.seq.w_scu;
-        let n = size >> MIN_CU_LOG2;
+        let (n, nh) = (cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         let cod = |s: &Self, k: usize| s.seq.map_scu.get(k).is_some_and(|m| m & COD != 0);
         let mut edges = Vec::new();
         if x > 0 && cod(self, t - 1) {
             edges.push((x, 0usize));
         }
-        if x + size < self.seq.w && cod(self, t + n) {
-            edges.push((x + size, n));
+        if x + cuw < self.seq.w && cod(self, t + n) {
+            edges.push((x + cuw, n));
         }
         for (ex, off) in edges {
-            for i in 0..n {
+            for i in 0..nh {
                 let cur = t + off + i * w_scu;
                 let tbl = self.edge_strength(cur, cur - 1);
                 let qp = ((self.seq.map_scu.get(cur).copied().unwrap_or(0) >> 16) & 0x7F) as i32;
@@ -1882,7 +1884,7 @@ impl Ctx<'_> {
                 }
             }
         }
-        self.set_cod(x, y, size);
+        self.set_cod(x, y, cuw, cuh);
     }
 }
 

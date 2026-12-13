@@ -200,19 +200,20 @@ pub(crate) fn recon(coef: Option<&[i16]>, pred: &[i16], w: usize, h: usize, dst:
 }
 
 /// `xevdm_recon` with `ats_inter_info`: the residual `coef` covers one part of the block only.
-pub(crate) fn recon_ats(coef: &[i16], pred: &[i16], sz: usize, dst: &mut [u16], stride: usize, bit_depth: u32, info: u8) {
+pub(crate) fn recon_ats(coef: &[i16], pred: &[i16], w: usize, h: usize, dst: &mut [u16], stride: usize, bit_depth: u32, info: u8) {
     let max = (1i32 << bit_depth) - 1;
     let idx = info & 0xf;
     let pos = (info >> 4) & 0xf;
     let horizontal = idx == 2 || idx == 4;
     let quad = idx == 3 || idx == 4;
-    let part = if quad { sz / 4 } else { sz / 2 };
-    let first = if pos == 0 { part } else { sz - part };
-    for i in 0..sz {
-        for j in 0..sz {
+    let dim = if horizontal { h } else { w };
+    let part = if quad { dim / 4 } else { dim / 2 };
+    let first = if pos == 0 { part } else { dim - part };
+    for i in 0..h {
+        for j in 0..w {
             let r = if horizontal {
                 if (pos == 0 && i < first) || (pos == 1 && i >= first) {
-                    coef.get((if pos == 0 { i } else { i - first }) * sz + j).copied().unwrap_or(0)
+                    coef.get((if pos == 0 { i } else { i - first }) * w + j).copied().unwrap_or(0)
                 } else {
                     0
                 }
@@ -221,7 +222,7 @@ pub(crate) fn recon_ats(coef: &[i16], pred: &[i16], sz: usize, dst: &mut [u16], 
             } else {
                 0
             };
-            let v = i32::from(r.wrapping_add(pred.get(i * sz + j).copied().unwrap_or(0)));
+            let v = i32::from(r.wrapping_add(pred.get(i * w + j).copied().unwrap_or(0)));
             if let Some(d) = dst.get_mut(i * stride + j) {
                 *d = v.clamp(0, max) as u16;
             }
