@@ -260,3 +260,10 @@ fn editor_gate_follows_section_3_4() {
     assert_eq!(gate(FeatureStatus::Unsupported, true), Gate::Disabled);
     assert_eq!(gate(FeatureStatus::NotApplicable, true), Gate::Hidden);
 }
+
+#[test]
+fn the_embedded_catalogue_is_the_shipped_one_and_has_the_akp153e() {
+    let c = Catalog::shipped().expect("the embedded catalogue parses");
+    let m = c.model("ajazz.akp153e").expect("the first M2 model");
+    assert_eq!(c.families.get(&m.id).map(String::as_str), Some("mirabox-family"));
+}

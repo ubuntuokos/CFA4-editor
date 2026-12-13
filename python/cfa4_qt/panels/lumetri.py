@@ -977,7 +977,7 @@ class LumetriColorPanel(QWidget):
         if self.clip_id is None:
             return
         if ref == "__browse__":
-            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl)")
+            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf)")
             if path:
                 self.send(cmd, {"clip": self.clip_id, "path": path})
             else:

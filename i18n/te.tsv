@@ -5891,3 +5891,84 @@ export.summary	Low	తక్కువ
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
 # F10-C19b: media layer
 	New Media Layer	కొత్త మీడియా లేయర్
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D మౌస్
+	Adapter: {adapter}	అడాప్టర్: {adapter}
+	All statuses	అన్ని స్థితులు
+	All types	అన్ని రకాలు
+	All vendors	అన్ని తయారీదారులు
+	Best effort	సాధ్యమైనంత వరకు
+	Blocked: see the reason above.	నిరోధించబడింది: పై కారణాన్ని చూడండి.
+	Blocked: {reason}	నిరోధించబడింది: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	అనుకూలత
+	Connection	కనెక్షన్
+	Control surface	కంట్రోల్ సర్ఫేస్
+	Controller Devices	కంట్రోలర్ పరికరాలు
+	Controller Devices…	కంట్రోలర్ పరికరాలు…
+	Dial / key pad	డయల్ / కీ ప్యాడ్
+	In use by another program	మరొక ప్రోగ్రామ్ వాడుతోంది
+	Indirect (system driver)	పరోక్షం (సిస్టమ్ డ్రైవర్)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD కీ ప్యాడ్
+	Last test	చివరి పరీక్ష
+	Loading the device catalogue…	పరికరాల కేటలాగ్‌ను లోడ్ చేస్తోంది…
+	Model dependent	మోడల్‌పై ఆధారపడి ఉంటుంది
+	Network controller	నెట్‌వర్క్ కంట్రోలర్
+	No feature is listed for this model yet.	ఈ మోడల్‌కు ఇంకా ఏ ఫీచర్ జాబితా చేయబడలేదు.
+	No hardware test report yet.	ఇంకా హార్డ్‌వేర్ పరీక్ష నివేదిక లేదు.
+	Only part of it is verified by a hardware test report.	దానిలో కొంత భాగాన్ని మాత్రమే హార్డ్‌వేర్ పరీక్ష నివేదిక ధృవీకరిస్తోంది.
+	Partial	పాక్షికం
+	Partially verified	పాక్షికంగా ధృవీకరించబడింది
+	Pedal	పెడల్
+	Phase	దశ
+	Planned	ప్రణాళికలో ఉంది
+	Re-verification needed: the report is for another adapter version.	మళ్లీ ధృవీకరణ అవసరం: నివేదిక మరొక అడాప్టర్ వెర్షన్‌కు సంబంధించినది.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	చదవడానికి మాత్రమే: CFA4 ప్లాన్ చేసే లేదా సపోర్ట్ చేసే ప్రతి పరికరం, కనెక్ట్ చేసినా చేయకపోయినా. స్థితి హార్డ్‌వేర్ పరీక్ష నివేదికల నుండి లెక్కించబడుతుంది.
+	Reason	కారణం
+	Search by name…	పేరుతో వెతకండి…
+	Status: {status} · Goal: {goal}	స్థితి: {status} · లక్ష్యం: {goal}
+	The adapter does not offer this feature.	అడాప్టర్ ఈ ఫీచర్‌ను అందించదు.
+	The device catalogue could not be read: {error}	పరికరాల కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు: {error}
+	This engine does not offer the device catalogue.	ఈ ఇంజిన్ పరికరాల కేటలాగ్‌ను అందించదు.
+	USB	USB
+	Unavailable	అందుబాటులో లేదు
+	Unsupported	మద్దతు లేదు
+	Verified	ధృవీకరించబడింది
+	Verified with firmware {firmware}.	ఫర్మ్‌వేర్ {firmware}తో ధృవీకరించబడింది.
+	Virtual device	వర్చువల్ పరికరం
+	none yet	ఇంకా లేదు
+	{shown} of {total} device(s)	{total}లో {shown} పరికరాలు
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	సర్టిఫికెట్ గొలుసులు
+	Signer	సంతకందారు
+	Intermediate	మధ్యంతర
+	Root	మూలం
+	Valid until	చెల్లుబాటు వరకు
+	Thumbprint	వేలిముద్ర
+	Edit rate	ఎడిటింగ్ రేటు
+	Aspect ratio	కారక నిష్పత్తి
+	Encrypted	ఎన్‌క్రిప్ట్ చేయబడింది
+	Signature verifies	సంతకం చెల్లుతుంది
+	Signature does not verify: {error}	సంతకం చెల్లదు: {error}
+	Chain problem: {error}	గొలుసు సమస్య: {error}
+	Issuer	జారీ చేసినవారు
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	అనుమాన రన్‌టైమ్
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	ప్రయోగాత్మకం, నిపుణుల కోసం మాత్రమే. ఇది ఈ కంప్యూటర్‌లో మూడవ పక్షానికి చెందిన స్థానిక అనుమాన ఇంజిన్‌ను ప్రారంభిస్తుంది. మెమరీ, డిస్క్ స్థలం మరియు భద్రతకు దీని అర్థం ఏమిటో మీకు తెలిస్తేనే దీన్ని ఉపయోగించండి.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	స్థితి: ఇన్‌స్టాల్ చేయలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది, ఇక్కడి నుండి దీన్ని ఇంకా ఆన్ చేయలేరు.
+	Enable the local inference runtime	స్థానిక అనుమాన రన్‌టైమ్‌ను ప్రారంభించండి
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	ప్రయోగాత్మకం, ధృవీకరించలేదు: టెక్స్ట్ ఉత్పత్తి, చాట్, చిత్ర అవగాహన, నిర్మాణాత్మక వెలికితీత.
+	Not available: embeddings, audio and video.	అందుబాటులో లేదు: ఎంబెడ్డింగ్‌లు, ఆడియో మరియు వీడియో.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ఇంజిన్ ప్రత్యేక ప్రక్రియగా నడుస్తుంది, ఈ కంప్యూటర్‌లో ఈ అప్లికేషన్ మాత్రమే దాన్ని చేరుకోగలదు. నడుస్తున్నప్పుడు దానికి నెట్‌వర్క్ యాక్సెస్ ఉండదు, టెలిమెట్రీ పంపదు, మోడళ్లను డౌన్‌లోడ్ చేయదు. మీరే అందించిన మోడల్ ఫైళ్లు మాత్రమే ఉపయోగించబడతాయి.
+	Models are managed in the Model Manager, not here.	మోడళ్లను ఇక్కడ కాకుండా మోడల్ మేనేజర్‌లో నిర్వహించండి.
+# F10-C19c: layer groups
+	Stagger	అంచెల ఆలస్యం
+	Choose…	ఎంచుకోండి…
+	File:	ఫైల్:
+	Item:	అంశం:
+	Importing…	దిగుమతి అవుతోంది…
+	Import External File	బాహ్య ఫైల్‌ను దిగుమతి చేయండి
+	Import External File…	బాహ్య ఫైల్‌ను దిగుమతి చేయండి…
+	Show origins	మూలాలను చూపించు

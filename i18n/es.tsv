@@ -5894,3 +5894,84 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Un DCP suena en altavoces de cine: DCP-o-matic recibe la mezcla para altavoces.
 # F10-C19b: media layer
 	New Media Layer	Nueva capa de medios
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Ratón 3D
+	Adapter: {adapter}	Adaptador: {adapter}
+	All statuses	Todos los estados
+	All types	Todos los tipos
+	All vendors	Todos los fabricantes
+	Best effort	Mejor esfuerzo
+	Blocked: see the reason above.	Bloqueado: consulta el motivo arriba.
+	Blocked: {reason}	Bloqueado: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Compatibilidad
+	Connection	Conexión
+	Control surface	Superficie de control
+	Controller Devices	Dispositivos controladores
+	Controller Devices…	Dispositivos controladores…
+	Dial / key pad	Dial / teclado
+	In use by another program	En uso por otro programa
+	Indirect (system driver)	Indirecto (controlador del sistema)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Teclado con LCD
+	Last test	Última prueba
+	Loading the device catalogue…	Cargando el catálogo de dispositivos…
+	Model dependent	Depende del modelo
+	Network controller	Controlador de red
+	No feature is listed for this model yet.	Aún no hay ninguna función indicada para este modelo.
+	No hardware test report yet.	Aún no hay informe de prueba de hardware.
+	Only part of it is verified by a hardware test report.	Solo una parte está verificada por un informe de prueba de hardware.
+	Partial	Parcial
+	Partially verified	Verificado parcialmente
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Previsto
+	Re-verification needed: the report is for another adapter version.	Se necesita nueva verificación: el informe es de otra versión del adaptador.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Solo lectura: todos los dispositivos que CFA4 prevé o admite, conectados o no. El estado se calcula a partir de informes de pruebas de hardware.
+	Reason	Motivo
+	Search by name…	Buscar por nombre…
+	Status: {status} · Goal: {goal}	Estado: {status} · Objetivo: {goal}
+	The adapter does not offer this feature.	El adaptador no ofrece esta función.
+	The device catalogue could not be read: {error}	No se pudo leer el catálogo de dispositivos: {error}
+	This engine does not offer the device catalogue.	Este motor no ofrece el catálogo de dispositivos.
+	USB	USB
+	Unavailable	No disponible
+	Unsupported	No admitido
+	Verified	Verificado
+	Verified with firmware {firmware}.	Verificado con el firmware {firmware}.
+	Virtual device	Dispositivo virtual
+	none yet	aún no
+	{shown} of {total} device(s)	{shown} de {total} dispositivo(s)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Cadenas de certificados
+	Signer	Firmante
+	Intermediate	Intermedio
+	Root	Raíz
+	Valid until	Válido hasta
+	Thumbprint	Huella digital
+	Edit rate	Tasa de edición
+	Aspect ratio	Relación de aspecto
+	Encrypted	Cifrado
+	Signature verifies	La firma es válida
+	Signature does not verify: {error}	La firma no es válida: {error}
+	Chain problem: {error}	Problema en la cadena: {error}
+	Issuer	Emisor
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Entorno de inferencia
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimental, solo para expertos. Esto inicia un motor de inferencia local de terceros en este equipo. Úselo solo si entiende lo que implica para su memoria, espacio en disco y seguridad.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Estado: no instalado. El entorno está desactivado y todavía no se puede activar desde aquí.
+	Enable the local inference runtime	Activar el entorno de inferencia local
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimental, sin verificar: generación de texto, chat, comprensión de imágenes, extracción estructurada.
+	Not available: embeddings, audio and video.	No disponible: incrustaciones, audio y vídeo.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	El motor se ejecuta como un proceso independiente al que solo puede acceder esta aplicación en este equipo. No tiene acceso a la red durante la ejecución, no envía telemetría y no descarga modelos. Solo se usan los archivos de modelo que usted mismo proporciona.
+	Models are managed in the Model Manager, not here.	Los modelos se gestionan en el Gestor de modelos, no aquí.
+# F10-C19c: layer groups
+	Stagger	Escalonado
+	Choose…	Elegir…
+	File:	Archivo:
+	Item:	Elemento:
+	Importing…	Importando…
+	Import External File	Importar archivo externo
+	Import External File…	Importar archivo externo…
+	Show origins	Mostrar orígenes

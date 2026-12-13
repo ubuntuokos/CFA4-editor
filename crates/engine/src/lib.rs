@@ -24,6 +24,7 @@ pub mod color;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
+mod copy_commands;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -39,6 +40,8 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_import;
+pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
@@ -108,6 +111,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod silence;
 pub mod smart_cut;
+mod smart_cut_mkv;
 mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
@@ -573,6 +577,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// The external request log file (`None`: the default state directory path).
+    pub external_log_path: Option<std::path::PathBuf>,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -723,6 +729,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            external_log_path: None,
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -1635,6 +1642,8 @@ mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
 #[cfg(test)]
+mod copy_commands_tests;
+#[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]
 mod dnx_conventions_tests;
@@ -1650,6 +1659,8 @@ mod explicit_targets_tests;
 mod export_tests;
 #[cfg(test)]
 mod expr_tests;
+#[cfg(test)]
+mod external_import_tests;
 #[cfg(test)]
 mod file_tests;
 #[cfg(test)]
@@ -1780,6 +1791,8 @@ mod short_clips_tests;
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
+#[cfg(test)]
+mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
 #[cfg(test)]

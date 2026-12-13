@@ -5894,3 +5894,84 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ein DCP läuft über Kinolautsprecher: DCP-o-matic erhält die Lautsprechermischung.
 # F10-C19b: media layer
 	New Media Layer	Neue Medienebene
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-Maus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle Status
+	All types	Alle Typen
+	All vendors	Alle Hersteller
+	Best effort	Bestmöglich
+	Blocked: see the reason above.	Blockiert: siehe Grund oben.
+	Blocked: {reason}	Blockiert: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilität
+	Connection	Verbindung
+	Control surface	Bedienoberfläche
+	Controller Devices	Controller-Geräte
+	Controller Devices…	Controller-Geräte…
+	Dial / key pad	Drehregler / Tastenfeld
+	In use by another program	Von einem anderen Programm belegt
+	Indirect (system driver)	Indirekt (Systemtreiber)
+	Jog / shuttle	Jog / Shuttle
+	LCD key pad	LCD-Tastenfeld
+	Last test	Letzter Test
+	Loading the device catalogue…	Gerätekatalog wird geladen…
+	Model dependent	Modellabhängig
+	Network controller	Netzwerk-Controller
+	No feature is listed for this model yet.	Für dieses Modell ist noch keine Funktion aufgeführt.
+	No hardware test report yet.	Noch kein Hardware-Testbericht.
+	Only part of it is verified by a hardware test report.	Nur ein Teil ist durch einen Hardware-Testbericht belegt.
+	Partial	Teilweise
+	Partially verified	Teilweise geprüft
+	Pedal	Pedal
+	Phase	Phase
+	Planned	Geplant
+	Re-verification needed: the report is for another adapter version.	Neuprüfung nötig: Der Bericht gilt für eine andere Adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Schreibgeschützt: jedes Gerät, das CFA4 plant oder unterstützt, verbunden oder nicht. Der Status wird aus Hardware-Testberichten berechnet.
+	Reason	Grund
+	Search by name…	Nach Namen suchen…
+	Status: {status} · Goal: {goal}	Status: {status} · Ziel: {goal}
+	The adapter does not offer this feature.	Der Adapter bietet diese Funktion nicht an.
+	The device catalogue could not be read: {error}	Der Gerätekatalog konnte nicht gelesen werden: {error}
+	This engine does not offer the device catalogue.	Diese Engine bietet den Gerätekatalog nicht an.
+	USB	USB
+	Unavailable	Nicht verfügbar
+	Unsupported	Nicht unterstützt
+	Verified	Geprüft
+	Verified with firmware {firmware}.	Geprüft mit Firmware {firmware}.
+	Virtual device	Virtuelles Gerät
+	none yet	noch keine
+	{shown} of {total} device(s)	{shown} von {total} Gerät(en)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Zertifikatsketten
+	Signer	Unterzeichner
+	Intermediate	Zwischenzertifikat
+	Root	Wurzel
+	Valid until	Gültig bis
+	Thumbprint	Fingerabdruck
+	Edit rate	Schnittrate
+	Aspect ratio	Seitenverhältnis
+	Encrypted	Verschlüsselt
+	Signature verifies	Signatur gültig
+	Signature does not verify: {error}	Signatur ungültig: {error}
+	Chain problem: {error}	Kettenproblem: {error}
+	Issuer	Aussteller
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenz-Laufzeit
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimentell, nur für Fachleute. Dies startet eine lokale Inferenz-Engine eines Drittanbieters auf diesem Computer. Verwenden Sie sie nur, wenn Sie verstehen, was das für Speicher, Festplattenplatz und Sicherheit bedeutet.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: nicht installiert. Die Laufzeit ist aus und kann von hier noch nicht eingeschaltet werden.
+	Enable the local inference runtime	Lokale Inferenz-Laufzeit aktivieren
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimentell, nicht verifiziert: Textgenerierung, Chat, Bildverständnis, strukturierte Extraktion.
+	Not available: embeddings, audio and video.	Nicht verfügbar: Einbettungen, Audio und Video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Die Engine läuft als eigener Prozess, den nur diese Anwendung auf diesem Computer erreichen kann. Sie hat zur Laufzeit keinen Netzwerkzugriff, sendet keine Telemetrie und lädt keine Modelle herunter. Es werden nur Modelldateien verwendet, die Sie selbst bereitstellen.
+	Models are managed in the Model Manager, not here.	Modelle werden im Modellmanager verwaltet, nicht hier.
+# F10-C19c: layer groups
+	Stagger	Staffelung
+	Choose…	Auswählen…
+	File:	Datei:
+	Item:	Element:
+	Importing…	Importiere…
+	Import External File	Externe Datei importieren
+	Import External File…	Externe Datei importieren…
+	Show origins	Herkunft anzeigen

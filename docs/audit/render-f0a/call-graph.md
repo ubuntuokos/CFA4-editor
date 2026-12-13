@@ -224,6 +224,7 @@ graph LR
 | `cfa4-engine/contact_sheet.rs` | `cfa4-qc` | `picture` |
 | `cfa4-engine/contact_sheet.rs` | `cfa4-render` | `RenderOptions`, `render_item`, `render_sequence` |
 | `cfa4-engine/contact_sheet.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/copy_commands.rs` | `cfa4-export` | `Progress`, `atomic`, `copy`, `mpegts_profile` |
 | `cfa4-engine/credits.rs` | `cfa4-audio-dsp` | `remix` |
 | `cfa4-engine/credits.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/credits.rs` | `cfa4-geom` | `Affine`, `Vec2` |
@@ -263,6 +264,8 @@ graph LR
 | `cfa4-engine/export_tools.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/expr.rs` | `cfa4-project` | `expr` |
 | `cfa4-engine/expr.rs` | `cfa4-qc` | `hash` |
+| `cfa4-engine/external_import.rs` | `cfa4-project` | `ExternalRecord`, `Project`, `external` |
+| `cfa4-engine/external_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-color` | `WorkingSpace`, `linear_to_srgb_u8`, `srgb_u8_to_linear_table` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ParamValue`, `mask` |
 | `cfa4-engine/eyedropper.rs` | `cfa4-render` | `Image`, `RenderOptions`, `render_sequence` |
@@ -278,7 +281,7 @@ graph LR
 | `cfa4-engine/graphic_templates.rs` | `cfa4-render` | `graphic_clip`, `image` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `TimeRange` |
 | `cfa4-engine/graphics.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `resolve_auto_points`, `text_animator` |
+| `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
@@ -452,6 +455,10 @@ graph LR
 | `cfa4-engine/smart_cut.rs` | `cfa4-project` | `ItemKind` |
 | `cfa4-engine/smart_cut.rs` | `cfa4-smart-edit` | `av1_index`, `capabilities`, `copy_planner`, `h264_index`, `hevc_index`, `media_index`, `plan`, `timestamp` |
 | `cfa4-engine/smart_cut.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-export` | `audio_copy`, `mkv_source`, `smart_cut`, `smart_cut_cross`, `smart_cut_mkv` |
+| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-media` | `SharedReader` |
+| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-smart-edit` | `capabilities`, `copy_planner`, `media_index`, `timestamp` |
+| `cfa4-engine/smart_cut_mkv.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/smart_cut_mpeg.rs` | `cfa4-export` | `boundary_reencode`, `boundary_reencode_mpeg`, `smart_cut`, `smart_cut_mpeg` |
 | `cfa4-engine/smart_cut_mpeg.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/smart_cut_mpeg.rs` | `cfa4-smart-edit` | `capabilities`, `copy_planner`, `media_index`, `timestamp` |
@@ -660,11 +667,12 @@ graph LR
 | `cfa4-media/wav.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-metrics/lab.rs` | `cfa4-color` | `Gamut` |
 | `cfa4-project/caption.rs` | `cfa4-time` | `Tick` |
+| `cfa4-project/caption_model.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/effect.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-project/effect.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/essential.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/find.rs` | `cfa4-time` | `format_timecode_frames` |
-| `cfa4-project/graphic.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-project/graphic.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-project/graphic.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/graphic_design.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-project/gtemplate.rs` | `cfa4-geom` | `Vec2` |
@@ -934,13 +942,14 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 767 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 794 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (36)
+### Képkocka, kép, pixel (37)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-audio-dsp` | `channels.rs` | enum | `Layout` |
+| `cfa4-cli` | `serve_keyimg.rs` | struct | `KeyImageError` |
 | `cfa4-cli` | `serve_surface.rs` | struct | `SurfaceError` |
 | `cfa4-engine` | `control_surfaces.rs` | struct | `ControlSurfacePrefs` |
 | `cfa4-engine` | `keyboard.rs` | struct | `FrameExportTarget` |

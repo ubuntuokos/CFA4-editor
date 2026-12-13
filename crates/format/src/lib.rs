@@ -49,6 +49,11 @@
 //!   would drop them when saving.
 //! - **v20** (CFA4-AX-INTERPRETER-001 X3): CFX expressions (`Project::expressions`), source and
 //!   parameters only, never the approval. No-op step; older builds would drop them when saving.
+//! - **v21** (SUBTITLE-STUDIO-PLAN-001 F2): the Subtitle Studio caption model (track role, named
+//!   styles, preserved format data, revision; per cue a stable `cue_uuid`, review state, word times…).
+//!   Every field has a default; the step gives each existing cue a UUIDv7 `cue_uuid` and changes
+//!   nothing else, so old caption tracks open and save back with their content unchanged (AC-23).
+//!   Older builds would drop the new fields when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -71,7 +76,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -449,13 +454,91 @@ fn v19_to_v20(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// Deepest JSON nesting the v20 → v21 walk follows (a damaged file must not overflow the stack).
+const CUE_WALK_DEPTH: usize = 64;
+
+/// v20 → v21: Subtitle Studio caption model. Gives every cue without one a `cue_uuid` (UUIDv7).
+/// Cues that already have a non-empty one keep it; nothing else changes.
+fn v20_to_v21(mut doc: Value) -> Result<Value, String> {
+    assign_cue_uuids(&mut doc, 0)?;
+    Ok(doc)
+}
+
+fn assign_cue_uuids(v: &mut Value, depth: usize) -> Result<(), String> {
+    if depth > CUE_WALK_DEPTH {
+        return Err("project JSON is nested too deeply".into());
+    }
+    match v {
+        Value::Object(map) => {
+            if let Some(Value::Array(tracks)) = map.get_mut("caption_tracks") {
+                for track in tracks {
+                    let Some(Value::Array(cues)) = track.get_mut("captions") else { continue };
+                    for cue in cues {
+                        if let Value::Object(c) = cue {
+                            let missing = !matches!(c.get("cue_uuid"), Some(Value::String(s)) if !s.is_empty());
+                            if missing {
+                                c.insert("cue_uuid".into(), Value::String(uuid::Uuid::now_v7().to_string()));
+                            }
+                        }
+                    }
+                }
+            }
+            for child in map.values_mut() {
+                assign_cue_uuids(child, depth + 1)?;
+            }
+        }
+        Value::Array(items) => {
+            for child in items {
+                assign_cue_uuids(child, depth + 1)?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 20);
+        assert_eq!(SCHEMA_VERSION, 21);
+    }
+
+    /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
+    /// a fresh `cue_uuid` on each; saving and loading again keeps those ids.
+    #[test]
+    fn v20_caption_tracks_open_unchanged_and_get_cue_uuids() {
+        let cue = |id: u64, start: i64, text: &str| serde_json::json!({"id": id, "start": start, "duration": 100, "text": text, "speaker": "Ann", "cue_id": "c1", "settings": "line:90%"});
+        let old = serde_json::json!({
+            "format": FORMAT_ID, "schema_version": 20, "generator": "CFA4 0.10.0",
+            "project": {"caption_tracks": [{"id": 1, "captions": [cue(1, 0, "Hello"), cue(2, 200, "<i>Bye</i>")]}]},
+        });
+        let migrated = migrate_with(MIGRATIONS, old.clone(), 20).unwrap();
+        assert_eq!(migrated["schema_version"], 21);
+        let cues = migrated["project"]["caption_tracks"][0]["captions"].as_array().unwrap();
+        let mut seen = std::collections::HashSet::new();
+        for (c, orig) in cues.iter().zip(old["project"]["caption_tracks"][0]["captions"].as_array().unwrap()) {
+            let mut stripped = c.clone();
+            let id = stripped.as_object_mut().unwrap().remove("cue_uuid").unwrap();
+            assert_eq!(&stripped, orig, "content unchanged");
+            let id = id.as_str().unwrap().to_string();
+            assert_eq!(uuid::Uuid::parse_str(&id).unwrap().get_version_num(), 7);
+            assert!(seen.insert(id), "ids are unique");
+        }
+        // Existing ids survive a second walk.
+        let again = migrate_with(&[v20_to_v21], migrated.clone(), 1).unwrap();
+        assert_eq!(again["project"], migrated["project"]);
+    }
+
+    #[test]
+    fn cue_uuid_walk_refuses_absurd_nesting() {
+        let mut v = Value::Null;
+        for _ in 0..(CUE_WALK_DEPTH + 8) {
+            v = serde_json::json!([v]);
+        }
+        assert!(v20_to_v21(v).is_err());
     }
 
     #[test]

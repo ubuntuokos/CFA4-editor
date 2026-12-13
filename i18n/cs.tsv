@@ -5887,3 +5887,84 @@ export.summary	Low	nízká
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP hraje na kinových reproduktorech: DCP-o-matic dostane mix pro reproduktory.
 # F10-C19b: media layer
 	New Media Layer	Nová vrstva médií
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D myš
+	Adapter: {adapter}	Adaptér: {adapter}
+	All statuses	Všechny stavy
+	All types	Všechny typy
+	All vendors	Všichni výrobci
+	Best effort	Podle možností
+	Blocked: see the reason above.	Blokováno: viz důvod výše.
+	Blocked: {reason}	Blokováno: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilita
+	Connection	Připojení
+	Control surface	Ovládací plocha
+	Controller Devices	Ovladače
+	Controller Devices…	Ovladače…
+	Dial / key pad	Číselník / klávesnice
+	In use by another program	Používá jiný program
+	Indirect (system driver)	Nepřímé (systémový ovladač)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Klávesnice s LCD
+	Last test	Poslední test
+	Loading the device catalogue…	Načítání katalogu zařízení…
+	Model dependent	Závisí na modelu
+	Network controller	Síťový ovladač
+	No feature is listed for this model yet.	Pro tento model zatím není uvedena žádná funkce.
+	No hardware test report yet.	Zatím žádná zpráva o hardwarovém testu.
+	Only part of it is verified by a hardware test report.	Pouze část je ověřena zprávou o hardwarovém testu.
+	Partial	Částečné
+	Partially verified	Částečně ověřeno
+	Pedal	Pedál
+	Phase	Fáze
+	Planned	Plánováno
+	Re-verification needed: the report is for another adapter version.	Nutné nové ověření: zpráva se týká jiné verze adaptéru.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Pouze pro čtení: každé zařízení, které CFA4 plánuje nebo podporuje, připojené či nikoli. Stav se počítá ze zpráv o hardwarových testech.
+	Reason	Důvod
+	Search by name…	Hledat podle názvu…
+	Status: {status} · Goal: {goal}	Stav: {status} · Cíl: {goal}
+	The adapter does not offer this feature.	Adaptér tuto funkci nenabízí.
+	The device catalogue could not be read: {error}	Katalog zařízení nelze přečíst: {error}
+	This engine does not offer the device catalogue.	Tento modul katalog zařízení nenabízí.
+	USB	USB
+	Unavailable	Nedostupné
+	Unsupported	Nepodporováno
+	Verified	Ověřeno
+	Verified with firmware {firmware}.	Ověřeno s firmwarem {firmware}.
+	Virtual device	Virtuální zařízení
+	none yet	zatím žádné
+	{shown} of {total} device(s)	{shown} z {total} zařízení
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Řetězce certifikátů
+	Signer	Podepisující
+	Intermediate	Zprostředkující
+	Root	Kořenový
+	Valid until	Platné do
+	Thumbprint	Otisk
+	Edit rate	Střihová frekvence
+	Aspect ratio	Poměr stran
+	Encrypted	Šifrováno
+	Signature verifies	Podpis je platný
+	Signature does not verify: {error}	Podpis není platný: {error}
+	Chain problem: {error}	Problém s řetězcem: {error}
+	Issuer	Vydavatel
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenční běhové prostředí
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimentální, jen pro odborníky. Spustí na tomto počítači místní inferenční modul třetí strany. Používejte jej jen tehdy, když rozumíte, co to znamená pro paměť, místo na disku a zabezpečení.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stav: nenainstalováno. Běhové prostředí je vypnuté a odsud ho zatím nelze zapnout.
+	Enable the local inference runtime	Povolit místní inferenční běhové prostředí
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimentální, neověřeno: generování textu, chat, porozumění obrazu, strukturovaná extrakce.
+	Not available: embeddings, audio and video.	Nedostupné: vektorové reprezentace, zvuk a video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Modul běží jako samostatný proces, ke kterému se na tomto počítači dostane jen tato aplikace. Za běhu nemá přístup k síti, neodesílá telemetrii a nestahuje modely. Používají se jen soubory modelů, které sami dodáte.
+	Models are managed in the Model Manager, not here.	Modely se spravují ve Správci modelů, ne zde.
+# F10-C19c: layer groups
+	Stagger	Rozestup v čase
+	Choose…	Vybrat…
+	File:	Soubor:
+	Item:	Položka:
+	Importing…	Importuje se…
+	Import External File	Importovat externí soubor
+	Import External File…	Importovat externí soubor…
+	Show origins	Zobrazit původ

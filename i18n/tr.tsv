@@ -5888,3 +5888,84 @@ export.summary	Low	düşük
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
 # F10-C19b: media layer
 	New Media Layer	Yeni Medya Katmanı
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D fare
+	Adapter: {adapter}	Bağdaştırıcı: {adapter}
+	All statuses	Tüm durumlar
+	All types	Tüm türler
+	All vendors	Tüm üreticiler
+	Best effort	En iyi çaba
+	Blocked: see the reason above.	Engellendi: yukarıdaki nedene bakın.
+	Blocked: {reason}	Engellendi: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Uyumluluk
+	Connection	Bağlantı
+	Control surface	Kontrol yüzeyi
+	Controller Devices	Denetleyici Aygıtlar
+	Controller Devices…	Denetleyici Aygıtlar…
+	Dial / key pad	Çevirmeli / tuş takımı
+	In use by another program	Başka bir program kullanıyor
+	Indirect (system driver)	Dolaylı (sistem sürücüsü)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tuş takımı
+	Last test	Son test
+	Loading the device catalogue…	Aygıt kataloğu yükleniyor…
+	Model dependent	Modele bağlı
+	Network controller	Ağ denetleyicisi
+	No feature is listed for this model yet.	Bu model için henüz listelenmiş bir özellik yok.
+	No hardware test report yet.	Henüz donanım testi raporu yok.
+	Only part of it is verified by a hardware test report.	Yalnızca bir kısmı donanım testi raporuyla doğrulanmıştır.
+	Partial	Kısmi
+	Partially verified	Kısmen doğrulandı
+	Pedal	Pedal
+	Phase	Aşama
+	Planned	Planlandı
+	Re-verification needed: the report is for another adapter version.	Yeniden doğrulama gerekli: rapor başka bir bağdaştırıcı sürümüne ait.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Salt okunur: CFA4'ün planladığı veya desteklediği, bağlı olsun olmasın her aygıt. Durum, donanım testi raporlarından hesaplanır.
+	Reason	Neden
+	Search by name…	Ada göre ara…
+	Status: {status} · Goal: {goal}	Durum: {status} · Hedef: {goal}
+	The adapter does not offer this feature.	Bağdaştırıcı bu özelliği sunmuyor.
+	The device catalogue could not be read: {error}	Aygıt kataloğu okunamadı: {error}
+	This engine does not offer the device catalogue.	Bu motor aygıt kataloğunu sunmuyor.
+	USB	USB
+	Unavailable	Kullanılamıyor
+	Unsupported	Desteklenmiyor
+	Verified	Doğrulandı
+	Verified with firmware {firmware}.	Aygıt yazılımı {firmware} ile doğrulandı.
+	Virtual device	Sanal aygıt
+	none yet	henüz yok
+	{shown} of {total} device(s)	{shown} / {total} aygıt
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifika zincirleri
+	Signer	İmzalayan
+	Intermediate	Ara
+	Root	Kök
+	Valid until	Geçerlilik sonu
+	Thumbprint	Parmak izi
+	Edit rate	Kurgu hızı
+	Aspect ratio	En boy oranı
+	Encrypted	Şifreli
+	Signature verifies	İmza geçerli
+	Signature does not verify: {error}	İmza geçerli değil: {error}
+	Chain problem: {error}	Zincir sorunu: {error}
+	Issuer	Veren
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Çıkarım çalışma zamanı
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Deneysel, yalnızca uzmanlar için. Bu, bu bilgisayarda üçüncü taraf bir yerel çıkarım motoru başlatır. Bunun bellek, disk alanı ve güvenlik için ne anlama geldiğini anlıyorsanız kullanın.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Durum: yüklü değil. Çalışma zamanı kapalı ve buradan henüz açılamaz.
+	Enable the local inference runtime	Yerel çıkarım çalışma zamanını etkinleştir
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Deneysel, doğrulanmadı: metin üretimi, sohbet, görüntü anlama, yapılandırılmış çıkarım.
+	Not available: embeddings, audio and video.	Kullanılamıyor: gömmeler, ses ve video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motor, bu bilgisayarda yalnızca bu uygulamanın erişebildiği ayrı bir işlem olarak çalışır. Çalışırken ağ erişimi yoktur, telemetri göndermez ve model indirmez. Yalnızca sizin sağladığınız model dosyaları kullanılır.
+	Models are managed in the Model Manager, not here.	Modeller burada değil, Model Yöneticisi'nde yönetilir.
+# F10-C19c: layer groups
+	Stagger	Kademe
+	Choose…	Seç…
+	File:	Dosya:
+	Item:	Öğe:
+	Importing…	İçe aktarılıyor…
+	Import External File	Harici dosyayı içe aktar
+	Import External File…	Harici dosyayı içe aktar…
+	Show origins	Kaynakları göster
