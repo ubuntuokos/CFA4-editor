@@ -585,4 +585,5 @@ indul.
 | 2026-11-15 | Datamosh terv (3. fejezet), DM0–DM4 | tulajdonos, 2026-11-15 |
 | 2026-12-06 | Repó-értékelések összefoglalója (4. fejezet) | tulajdonos, 2026-12-06 |
 | 2026-12-12 | T0: a négy tervfájl összevonása ebbe a fájlba (R1.14b); 5. fejezet: hátralék H1–H8 | tulajdonos, 2026-12-12 |
-| 2026-12-13 | 6. fejezet: a github.com/topics/shader-pack 13 repójának értékelése; SP1 Tone Map, SP2 Adaptive Sharpen + mpv shader; Cinema Shader Pack upstream-ellenőrzés (2024-04-27 óta nincs változás) | tulajdonos, 2026-12-13 |
+| 2026-12-13 | Cinema Shader Pack upstream-ellenőrzés: 2024-04-27 óta nincs változás (fej `37a0b0c`, címke és kiadás nincs, licenc változatlan); az 1. fejezet munkája érvényes, módosítás nem kell | tulajdonos, 2026-12-13 |
+| 2026-12-13 | 6. fejezet: a github.com/topics/shader-pack 13 repójának értékelése; SP1 Tone Map, SP2 Adaptive Sharpen + mpv shader | tulajdonos, 2026-12-13 |
