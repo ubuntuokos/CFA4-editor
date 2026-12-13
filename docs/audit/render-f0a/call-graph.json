@@ -7656,6 +7656,20 @@
   {
    "class": "other",
    "crate": "cfa4-time",
+   "kind": "enum",
+   "module": "hfr.rs",
+   "name": "HfrError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-time",
+   "kind": "enum",
+   "module": "hfr.rs",
+   "name": "HfrMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-time",
    "kind": "struct",
    "module": "lib.rs",
    "name": "ParseError"
@@ -8170,6 +8184,13 @@
    "kind": "struct",
    "module": "remix.rs",
    "name": "TickPiece"
+  },
+  {
+   "class": "time",
+   "crate": "cfa4-time",
+   "kind": "struct",
+   "module": "hfr.rs",
+   "name": "HfrTimecode"
   },
   {
    "class": "time",

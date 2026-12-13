@@ -120,8 +120,6 @@ graph LR
 | `cfa4-cli/binaural.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-gstreamer` | `compiled_in`, `probe` |
-| `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
-| `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `register`, `register_status` |
@@ -132,7 +130,6 @@ graph LR
 | `cfa4-cli/main.rs` | `cfa4-project` | `ItemId`, `Project` |
 | `cfa4-cli/main.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
 | `cfa4-cli/main.rs` | `cfa4-time` | `Tick` |
-| `cfa4-cli/media_ops.rs` | `cfa4-ffmpeg` | `MIN_VERSION` |
 | `cfa4-cli/probe.rs` | `cfa4-media` | `MediaInfo`, `MediaSource`, `open_with_fallback`, `reader`, `sequence`, `wav` |
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Expectation`, `check_file_with_outputs`, `profile`, `report` |
@@ -261,7 +258,7 @@ graph LR
 | `cfa4-engine/essential_sound.rs` | `cfa4-project` | `ClipId`, `essential` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-render` | `SourceProvider`, `audio` |
 | `cfa4-engine/essential_sound.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpClosedText`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `Exporter`, `HardwareQualityTuning`, `HlsRung`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `default_hls_ladder`, `export`, `export_range`, `frame_span`, `hardware_caps`, `hls_rung_kbps`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
+| `cfa4-engine/export_tools.rs` | `cfa4-export` | `BitrateMode`, `DCP_CONTENT_KINDS`, `DcpAspect`, `DcpClosedText`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `Exporter`, `HardwareQualityTuning`, `IMF_CONTENT_KINDS`, `IMF_TIMED_TEXT_KINDS`, `IabFallback`, `Mpeg2Container`, `OutputSink`, `Progress`, `Report`, `available`, `builtin_presets`, `dcp_content_kind`, `dcp_isdcf_date`, `dcp_isdcf_name`, `dcp_language`, `dcp_subtitle_language`, `export`, `export_range`, `frame_span`, `hardware_caps`, `imf_content_kind`, `presets`, `probe_iab_source`, `stepped`, `unavailable_reason`, `validate_range` |
 | `cfa4-engine/export_tools.rs` | `cfa4-project` | `ItemId`, `Sequence`, `legacy` |
 | `cfa4-engine/export_tools.rs` | `cfa4-qc` | `QcProfile` |
 | `cfa4-engine/export_tools.rs` | `cfa4-time` | `FrameRate` |
@@ -518,14 +515,11 @@ graph LR
 | `cfa4-export/dv_out.rs` | `cfa4-media` | `FrameRequest` |
 | `cfa4-export/dv_out.rs` | `cfa4-testkit` | `ffprobe_or_skip` |
 | `cfa4-export/dv_out.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `fields_to_frames`, `frames_to_fields` |
-| `cfa4-export/dvd_subtitle.rs` | `cfa4-project` | `Caption` |
-| `cfa4-export/dvd_subtitle.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
-| `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
-| `cfa4-export/hls_vtt.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-export/hls_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/imf_out.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/job.rs` | `cfa4-color` | `WorkingSpace` |
 | `cfa4-export/job.rs` | `cfa4-media` | `pending` |
-| `cfa4-export/job.rs` | `cfa4-project` | `CaptionFormat`, `ItemId` |
+| `cfa4-export/job.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/job.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/job.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-export/lib.rs` | `cfa4-project` | `ItemId`, `Marker`, `MarkerKind`, `validate_frame_size` |
@@ -570,7 +564,6 @@ graph LR
 | `cfa4-export/timeline_render.rs` | `cfa4-smart-edit` | `capabilities`, `media_index`, `plan`, `smart_render`, `timestamp` |
 | `cfa4-export/timeline_render.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-export/webm_out.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-ffmpeg/amf.rs` | `cfa4-route` | `BackendId`, `Family`, `Table`, `TaskId`, `Vendor`, `probe` |
 | `cfa4-ffmpeg/backend.rs` | `cfa4-time` | `Tick` |
 | `cfa4-ffmpeg/crosscheck.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-ffmpeg/crosscheck.rs` | `cfa4-media` | `SharedReader`, `reader` |
@@ -579,7 +572,7 @@ graph LR
 | `cfa4-ffmpeg/lib.rs` | `cfa4-media` | `BackendEntry`, `BackendReport`, `Fallback`, `MediaError`, `RestrictedItem`, `Result`, `SharedSource`, `backend_enabled`, `backend_reports`, `register_backend`, `register_fallback`, `set_backend_enabled` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-qc` | `crosscheck` |
 | `cfa4-ffmpeg/lib.rs` | `cfa4-time` | `Tick` |
-| `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Preferences`, `Vendor` |
+| `cfa4-ffmpeg/route.rs` | `cfa4-route` | `Backend`, `Preferences` |
 | `cfa4-ffmpeg/rw2.rs` | `cfa4-media` | `FrameRequest`, `SharedSource`, `still` |
 | `cfa4-ffmpeg/rw2.rs` | `cfa4-metrics` | `delta_e_srgb8` |
 | `cfa4-ffmpeg/rw2.rs` | `cfa4-testkit` | `oracle` |
@@ -949,7 +942,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 797 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 796 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -993,7 +986,7 @@ A többi 797 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (8)
+### Idő (9)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1001,16 +994,16 @@ A többi 797 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
 | `cfa4-qc` | `inspect.rs` | struct | `TimecodeFacts` |
 | `cfa4-render` | `remix.rs` | struct | `TickPiece` |
+| `cfa4-time` | `hfr.rs` | struct | `HfrTimecode` |
 | `cfa4-time` | `lib.rs` | struct | `FrameRate` |
 | `cfa4-time` | `lib.rs` | struct | `Tick` |
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (32)
+### Job, sor, folyamat, megszakítás (31)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
-| `cfa4-cli` | `ff_args.rs` | struct | `FfJob` |
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |
@@ -1027,7 +1020,6 @@ A többi 797 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `job.rs` | struct | `Exporter` |
 | `cfa4-export` | `job.rs` | enum | `Step` |
 | `cfa4-export` | `lib.rs` | struct | `Progress` |
-| `cfa4-ffmpeg` | `amf.rs` | struct | `AmfStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `RestrictedStatus` |
 | `cfa4-ffmpeg` | `lib.rs` | struct | `Status` |
 | `cfa4-golden` | `validation.rs` | enum | `Status` |
