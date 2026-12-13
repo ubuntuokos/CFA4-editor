@@ -31,6 +31,11 @@ fn usable_ffmpeg() -> bool {
 
 /// An MP4 made by the oracle (H.264 + AAC), or `None` after a skip.
 fn fixture(name: &str) -> Option<PathBuf> {
+    fixture_with(name, &["-c:v", "libx264", "-pix_fmt", "yuv420p"])
+}
+
+/// The same fixture with the given video encoder arguments.
+fn fixture_with(name: &str, video: &[&str]) -> Option<PathBuf> {
     if !usable_ffmpeg() {
         return None;
     }
@@ -41,7 +46,9 @@ fn fixture(name: &str) -> Option<PathBuf> {
     let out = Command::new(&ff)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i"])
         .arg(format!("testsrc2=size=320x180:rate={FPS}:duration=2"))
-        .args(["-f", "lavfi", "-i", "sine=frequency=440:duration=2:sample_rate=48000", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest"])
+        .args(["-f", "lavfi", "-i", "sine=frequency=440:duration=2:sample_rate=48000"])
+        .args(video)
+        .args(["-c:a", "aac", "-shortest"])
         .arg(&path)
         .output()
         .ok()?;
@@ -104,4 +111,17 @@ fn a_cut_off_file_shows_the_difference_between_the_two_readings() {
     let r = qc(&cut);
     let statuses: Vec<_> = IDS.iter().map(|id| get(&r, id).status).collect();
     assert!(statuses.iter().any(|s| *s != Status::Pass), "a damaged file must not pass the cross-check unnoticed: {statuses:?}");
+}
+
+/// MPEG-2 video in an MP4 (`mp4v`, `esds` object type 0x61): CFA4's own reader names it, so the
+/// stream comparison agrees (it once read `unknown` and `crosscheck.streams` failed).
+#[test]
+fn mpeg2_video_in_an_mp4_is_named_by_the_own_reader_and_agrees() {
+    let _turn = TURN.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let Some(path) = fixture_with("mpeg2.mp4", &["-c:v", "mpeg2video", "-g", "10"]) else { return };
+    let r = qc(&path);
+    for id in IDS {
+        let c = get(&r, id);
+        assert!(matches!(c.status, Status::Pass | Status::Warn), "mpeg2.mp4 {id}: {c:?}");
+    }
 }

@@ -11,6 +11,7 @@ gamut mapping, and LUT files.
 | `spaces` | gamuts and 3×3 matrices (SMPTE RP 177), `ColorSpace` (Interpret Footage choices), `WorkingSpace`, `ColorPipeline` |
 | `transform` | `InputTransform` (source → working), `OutputTransform` (working → monitor / export), BT.2390 tone mapping, gamut compression |
 | `lut` | `.cube` (1D, 3D, shaper + 3D) and `.3dl` parse/write, tetrahedral interpolation |
+| `clf` | Common LUT Format (SMPTE ST 2136-1) `.clf`: read and write, `LUT1D`/`LUT3D`/`Matrix`/`Range`/`Exponent`/`Log`/`ASC_CDL` chains |
 
 ## Working units
 
@@ -154,3 +155,17 @@ the full signal range in both file ranges), published reference points (S-Log3 9
 Log 18 % → 0.488, D-Log 0 → 0.0929), PQ/HLG reference white, EETF continuity/monotonicity and peak,
 hue preservation, gamut compression, BT.709/BT.2087 matrices, LUT interpolation and file round
 trips.
+
+## Common LUT Format (`clf`)
+
+`Clf::parse` reads a `ProcessList` (with or without the ST 2136-1 namespace) into a chain of nodes;
+`Clf::apply` runs it on normalised RGB (each node's values divided by its bit depth's full scale; the
+float depths are used as they are). Supported nodes: `LUT1D` (also `halfDomain` and `rawHalfs`), `LUT3D`
+(blue index fastest in the file; trilinear or tetrahedral), `Matrix` (3×3 or 3×4), `Range`, `Exponent`
+(basic, pass-through, mirror and monitor-curve styles), `Log` (log10/log2, `linToLog`, camera curves with a
+linear segment) and `ASC_CDL`. `IndexMap`, `Reference`, `ACES`, `Gamma`, `FixedFunction` and `Function` are
+rejected with an error. `Lut::parse_clf` turns a chain of one `LUT3D`, a `LUT1D` or a `LUT1D` + `LUT3D` into
+an exact [`Lut`]; any other chain is sampled into a 33³ cube (lossy). `Lut::to_clf` writes a 32-bit float
+file (a `Range` node for a non-unit domain, `LUT1D` for the shaper, `LUT3D` with tetrahedral interpolation).
+Limits: 129³ cubes, 65 536-entry tables, 64 nodes, 128 MiB of XML, no DTDs. Written from the public
+Academy CLF specification; no SMPTE text, schema or sample file is in the repository.

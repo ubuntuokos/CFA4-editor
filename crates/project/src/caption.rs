@@ -11,6 +11,7 @@
 use cfa4_time::{Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 
+use crate::caption_model::{CaptionRole, CueExt, ExtraStore, MAX_NAMED_STYLES, NamedStyle, TrackBinding, is_valid_language_tag};
 use crate::{ClipId, TrackId};
 
 /// Caption stream format of a track (Premiere's "Caption Format" choices).
@@ -131,6 +132,9 @@ pub struct Caption {
     /// WebVTT cue settings (`line:90% align:start`…), kept verbatim.
     #[serde(default)]
     pub settings: String,
+    /// Subtitle Studio fields (stable id, review state, named style, word times…); all default.
+    #[serde(default, flatten)]
+    pub ext: CueExt,
 }
 
 impl Caption {
@@ -168,6 +172,28 @@ pub struct CaptionTrack {
     /// WebVTT header blocks (STYLE / REGION / NOTE) kept for round trips.
     #[serde(default)]
     pub vtt_blocks: Vec<String>,
+    /// What the track is for (normal, SDH, forced narrative…).
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub role: CaptionRole,
+    /// For a translation: the track it was translated from.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_track: Option<TrackId>,
+    /// Time relationship to the sequence.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub binding: TrackBinding,
+    /// Named styles that cues refer to by name; `style` stays the track default.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub styles: Vec<NamedStyle>,
+    /// Format-specific data kept for round trips.
+    #[serde(default, skip_serializing_if = "ExtraStore::is_empty")]
+    pub extra: ExtraStore,
+    /// Document revision of the track; edits that carry an expected revision check it.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub revision: u64,
+}
+
+fn is_default<T: Default + PartialEq>(v: &T) -> bool {
+    *v == T::default()
 }
 
 fn yes() -> bool {
@@ -187,7 +213,21 @@ impl CaptionTrack {
             sync_lock: true,
             captions: Vec::new(),
             vtt_blocks: Vec::new(),
+            role: CaptionRole::default(),
+            source_track: None,
+            binding: TrackBinding::default(),
+            styles: Vec::new(),
+            extra: ExtraStore::default(),
+            revision: 0,
         }
+    }
+    /// Sets the BCP 47 language tag; a malformed tag is refused and the track is unchanged.
+    pub fn set_language(&mut self, tag: &str) -> Result<(), String> {
+        if !is_valid_language_tag(tag) {
+            return Err(format!("{}: {tag:?} is not a BCP 47 language tag", self.name));
+        }
+        self.language = tag.to_string();
+        Ok(())
     }
     pub fn end(&self) -> Tick {
         self.captions.iter().map(Caption::end).max().unwrap_or(Tick::ZERO)
@@ -209,6 +249,7 @@ impl CaptionTrack {
     /// Invariant check: captions sorted, positive duration, no overlaps.
     pub fn check(&self) -> Result<(), String> {
         self.check_bounds()?;
+        self.check_model()?;
         for c in &self.captions {
             if c.duration.0 <= 0 {
                 return Err(format!("{}: caption {:?} has non-positive duration", self.name, c.id));
@@ -217,6 +258,27 @@ impl CaptionTrack {
         for w in self.captions.windows(2) {
             if w[0].end() > w[1].start {
                 return Err(format!("{}: captions {:?} and {:?} overlap", self.name, w[0].id, w[1].id));
+            }
+        }
+        Ok(())
+    }
+    /// Subtitle Studio fields: bounded, finite, every named style reference resolves.
+    pub fn check_model(&self) -> Result<(), String> {
+        if self.styles.len() > MAX_NAMED_STYLES {
+            return Err(format!("{}: more than {MAX_NAMED_STYLES} named styles", self.name));
+        }
+        for (i, st) in self.styles.iter().enumerate() {
+            if self.styles[..i].iter().any(|o| o.name == st.name) {
+                return Err(format!("{}: duplicate style name {:?}", self.name, st.name));
+            }
+        }
+        self.extra.check().map_err(|e| format!("{}: {e}", self.name))?;
+        for c in &self.captions {
+            c.ext.check(&format!("{}: caption {:?}", self.name, c.id))?;
+            if let Some(n) = &c.ext.style_name
+                && !self.styles.iter().any(|s| &s.name == n)
+            {
+                return Err(format!("{}: caption {:?} refers to unknown style {n:?}", self.name, c.id));
             }
         }
         Ok(())
@@ -331,6 +393,7 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                ext: Default::default(),
             });
         }
         assert_eq!(t.caption_at(Tick(120)).unwrap().text, "c1");
@@ -352,10 +415,67 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                ext: Default::default(),
             });
         }
         let result = std::panic::catch_unwind(|| track.check());
         assert!(result.is_ok());
         assert!(result.unwrap().is_err());
+    }
+
+    /// AC-23: a track written before the Subtitle Studio fields existed loads with defaults and
+    /// saves back to the same JSON; new fields survive a round trip.
+    #[test]
+    fn old_track_json_round_trips_unchanged_and_new_fields_survive() {
+        let old = r#"{"id":1,"name":"S","format":"Subtitle","language":"en","enabled":true,"locked":false,"captions":[{"id":7,"start":0,"duration":50,"text":"Hi","speaker":null,"cue_id":null,"settings":""}]}"#;
+        let t: CaptionTrack = serde_json::from_str(old).unwrap();
+        assert_eq!(t.captions[0].ext, CueExt::default());
+        assert_eq!(t.role, CaptionRole::Normal);
+        assert_eq!(t.revision, 0);
+        let again: serde_json::Value = serde_json::to_value(&t).unwrap();
+        let orig: serde_json::Value = serde_json::from_str(old).unwrap();
+        for (k, v) in orig.as_object().unwrap() {
+            assert_eq!(&again[k], v, "{k}");
+        }
+        let c = &again["captions"][0];
+        for k in ["cue_uuid", "layer", "review", "edit_lock", "word_times"] {
+            assert!(c.get(k).is_none(), "{k} is not written when default");
+        }
+        assert!(again.get("styles").is_none() && again.get("extra").is_none() && again.get("role").is_none());
+
+        let mut t = t;
+        t.role = CaptionRole::Sdh;
+        t.revision = 3;
+        t.styles.push(NamedStyle { name: "Top".into(), style: CaptionStyle::default() });
+        t.captions[0].ext.cue_uuid = "0190a0a0-0000-7000-8000-000000000001".into();
+        t.captions[0].ext.style_name = Some("Top".into());
+        t.captions[0].ext.layer = 2;
+        t.captions[0].ext.review = crate::ReviewState::Approved;
+        assert!(t.check().is_ok());
+        let back: CaptionTrack = serde_json::from_str(&serde_json::to_string(&t).unwrap()).unwrap();
+        assert_eq!(back, t);
+    }
+
+    #[test]
+    fn model_check_rejects_unknown_style_duplicates_and_bad_language() {
+        let mut t = CaptionTrack::new(TrackId(1), "S".into(), CaptionFormat::Subtitle);
+        t.captions.push(Caption {
+            id: ClipId(1),
+            start: Tick(0),
+            duration: Tick(10),
+            text: "a".into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+            ext: Default::default(),
+        });
+        t.captions[0].ext.style_name = Some("Nope".into());
+        assert!(t.check().is_err(), "unknown style name");
+        t.styles.push(NamedStyle { name: "Nope".into(), style: CaptionStyle::default() });
+        assert!(t.check().is_ok());
+        t.styles.push(NamedStyle { name: "Nope".into(), style: CaptionStyle::default() });
+        assert!(t.check().is_err(), "duplicate style name");
+        assert!(t.set_language("hu-HU").is_ok() && t.language == "hu-HU");
+        assert!(t.set_language("hu_HU").is_err() && t.language == "hu-HU", "refused tag leaves the track unchanged");
     }
 }

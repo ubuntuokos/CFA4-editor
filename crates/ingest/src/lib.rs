@@ -11,9 +11,11 @@
 
 pub mod contract;
 pub mod events;
+pub mod growing;
 pub mod session;
 pub mod testsrc;
 
-pub use contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder};
+pub use contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder, SharedExtent};
 pub use events::Event;
+pub use growing::GrowingSource;
 pub use session::{Session, SessionError, State};

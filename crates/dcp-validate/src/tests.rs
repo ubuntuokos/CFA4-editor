@@ -1078,6 +1078,43 @@ fn rdd52_profile_is_built_in_and_extends_the_smpte_cinema_rules() {
     assert_eq!(rules::find(RDD52_SOUND).map(|r| r.task), Some("ISDCF-01"));
 }
 
+fn track(kind: &str, n: u32) -> String {
+    format!(
+        "<{kind}><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><EntryPoint>0</EntryPoint><Duration>1</Duration></{kind}>",
+        uuid(n)
+    )
+}
+
+#[test]
+fn rdd52_track_kinds_and_tracks_of_every_reel() {
+    let end = "</AssetList></Reel></ReelList>";
+    // MainCaption and ClosedSubtitle are forbidden
+    let cpl = vec![(end, format!("{}{}{end}", track("MainCaption", 40), track("ClosedSubtitle", 41)))];
+    let r = rdd52_docs("rdd52-forbidden-kinds", cpl, vec![]);
+    let m = messages(&r, RDD52_TRACKS, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("MainCaption is not allowed") || m.contains("a MainCaption is not allowed")), "{m:?}");
+    assert!(m.iter().any(|m| m.contains("ClosedSubtitle is not allowed")), "{m:?}");
+    // a subtitle on the first reel only, and a different number of closed captions
+    let reel2 = format!("</AssetList></Reel><Reel><Id>{}</Id><AssetList>{}</AssetList></Reel></ReelList>", uuid(42), track("MainPicture", 43));
+    let cpl = vec![(end, format!("{}{reel2}", track("MainSubtitle", 44)))];
+    let r = rdd52_docs("rdd52-subtitle-one-reel", cpl, vec![]);
+    let m = messages(&r, RDD52_TRACKS, Status::Fail);
+    assert!(m.iter().any(|m| m.starts_with("reel 2 has 0 MainSubtitle track(s) where RDD 52 8.3.2 requires 1")), "{m:?}");
+    let cpl = vec![(end, format!("{}{reel2}", track("MainClosedCaption", 45)))];
+    let r = rdd52_docs("rdd52-cc-count", cpl, vec![]);
+    let m = messages(&r, RDD52_TRACKS, Status::Fail);
+    assert!(m.iter().any(|m| m.starts_with("reel 2 has 0 ClosedCaption track(s) where RDD 52 8.3.2 requires 1")), "{m:?}");
+    // the plain package is clean
+    assert_eq!(statuses(&rdd52_plain(), RDD52_TRACKS), [Status::Pass]);
+}
+
+#[test]
+fn rdd52_tracks_rule_arrived_with_profile_version_3() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_TRACKS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 2).unwrap().contains(RDD52_TRACKS));
+    assert_eq!(rules::find(RDD52_TRACKS).map(|r| r.task), Some("ISDCF-02"));
+}
+
 const ANNOTATION: &str = "<IssueDate>2026-11-09T00:00:00Z</IssueDate><ContentTitleText>T</ContentTitleText>";
 
 #[test]

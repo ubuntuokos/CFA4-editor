@@ -23,6 +23,19 @@ notes = [
     "Output (key images, brightness) stays behind Experimental features until a cfa4-hil report.",
 ]
 
+[[model.usb]]
+vid = 0x0300
+pid = 0x1010
+identification = "UNCONFIRMED"
+evidence = "opendeck-akp153 README, supported devices (facts only); crates/surface-adapters/profiles/mirabox.toml"
+
+[[model.usb]]
+vid = 0x0300
+pid = 0x3010
+variant = "rev. 2"
+identification = "UNCONFIRMED"
+evidence = "opendeck-akp153 README, supported devices (facts only); crates/surface-adapters/profiles/mirabox.toml"
+
 [[model.controls]]
 id = "keys"
 type = "lcd_key"

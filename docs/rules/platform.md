@@ -133,6 +133,9 @@ attribution and original copyright/licence requirements remain in force.
     family (Anaconda, Miniconda, Miniforge, Mamba, micromamba, conda-forge environments) are never
     used in CFA4: not in the product, the packages, CI, development tooling or AI workers. Python
     dependencies come from Ubuntu's packages or a `venv`/`pip` environment.
+  - **Which excluded technology the gate can open:** every excluded technology, with its reason and
+    whether the gate applies, is in [`docs/excluded-technologies.md`](../../docs/excluded-technologies.md)
+    (CFA4-EXCLUSION-REGISTER-001; checked by `scripts/ci/check_excluded_technologies.py`).
 - **Translations live in `i18n/`** (owner decision, 2026-11-09). Every interface translation of
   every CFA4 part (the Qt GUI, engine command and menu labels, credits, live graphics and the live
   studio, and every part still to come) goes in the top-level `i18n/` directory, one catalog per

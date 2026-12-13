@@ -28,6 +28,15 @@ class RedactTests(unittest.TestCase):
         self.assertGreaterEqual(n, 4)
         self.assertIn("[REDACTED:", out)
 
+    def test_long_github_token_is_redacted_and_short_one_is_not(self) -> None:
+        long_tok = "ghs_" + "D" * 520
+        short_tok = "ghs_" + "E" * 19
+        out, n = redact(f"before {long_tok} after {short_tok} end")
+        self.assertNotIn("D" * 20, out)
+        self.assertIn("before [REDACTED:github-token] after", out)
+        self.assertIn(f"{short_tok} end", out)
+        self.assertEqual(n, 1)
+
     def test_private_key_block_even_unterminated(self) -> None:
         block = "-----BEGIN " + "RSA PRIVATE KEY-----\nMIIBOgIBAAJBAK\n"
         out, n = redact("a\n" + block)

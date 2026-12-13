@@ -347,3 +347,203 @@ alapulnak; build vagy teszt nem futott. Implementáció nem indult.
 
 **Következő lépés:** a terv beolvasztása a `main`-be (a gazda feladata); a `VISION.md` pontosítása
 a D1 szerint külön PR-ban (#362); az F0 a Qt6-felület elkészülte után azonnal indul (D2).
+
+## 15. F0 audit jelentés (2026-12-12)
+
+Dátum: 2026-12-11 · Alap: SUBTITLE-STUDIO-PLAN-001 FINAL 1.2 §10 (F0) · Repó: ubuntuokos/CFA4-editor, main `8a8d5a2`
+Állapot: jóváhagyva (István, 2026-12-12).
+Csak olvasás és tesztfuttatás történt; a repóban nem változott semmi.
+
+### 1. A 3. fejezet igazolása futtatással
+
+Parancs: `cargo test -p cfa4-captions -p cfa4-project --release` (Rust 1.97.1, külön target-könyvtár).
+
+| Csomag | Teszt | Eredmény |
+|---|---|---|
+| cfa4-captions (egység) | 73 | zöld |
+| cfa4-captions `roundtrip` | 13 | zöld |
+| cfa4-captions `ttml_body_timing` | 10 | zöld |
+| cfa4-captions `ttml_clock_overflow` | 1 | zöld |
+| cfa4-captions `ttml_speakers` | 12 | zöld |
+| cfa4-project (egység) | 115 | zöld |
+
+Nem futtattam: a Qt `test_text_panel` (és a többi felirat-Qt-teszt). Ehhez a Python-környezet és a Qt kell; az F1 első lépése. Ez nyitott F0-elem, a jelentés ezt nem állítja igazoltnak.
+
+#### Eltérések a FINAL 1.2 3. fejezetéhez képest (a main mai állapota)
+- Új crate-ek október óta: `dcst` (D-Cinema felirat, SMPTE ST 428-7; csak olvasás, a `captions` részeként), `vobsub` (VobSub olvasó), `dvbsub` (DVB felirat-dekóder, ETSI EN 300 743). Ezek **képalapú** források; OCR crate nincs.
+- Új motorparancsok a `captions.*` alatt: `duplicate`, `importAsTitles`, `showActiveOnly`, `showAll`, `hideAll`, `merge`, `split`, `trim`.
+- `transcript.*` (generate, extract, createCaptions, removeFillers, removePauses, renameSpeaker, search...) és `tts.*` (create, voices, preview, render, downloadVoices...) már léteznek: a beszédfelismerés és a TTS nem kezdőpont, hanem meglévő alap.
+- **ASS/SSA elemző és író nincs** (sem `crates/`, sem `python/` alatt). A `crates/matroska` csak a `S_TEXT/ASS` és `S_TEXT/SSA` kodekazonosítót és a script-fejlécet hordozza. Ez marad a legnagyobb hiány (F3).
+- A modell: `CaptionFormat {Subtitle, Cea608, Cea708, Teletext}`, `Caption {id, start, duration, text, speaker, cue_id, settings}`, `CaptionTrack {…, style, vtt_blocks}`. Idő: `cfa4_time::Tick`. Soronkénti ASS-stílus, réteg (layer), margó, `\\pos`, effektek, ASS-szkriptfejléc: **nincs** a modellben.
+- Qt: `python/cfa4_qt/panels/text.py`, `caption_properties.py`. Az egui kód fagyasztott (R5.7).
+
+### 2. Formátum-támogatási mátrix (AC-01 alap)
+
+| Formátum | Olvasás | Írás | Szerkesztés a GUI-ban | Renderelés | Ismert veszteség |
+|---|---|---|---|---|---|
+| SRT | igen | igen | igen | égetés (`burn.rs`) | stílus csak egyszerű jelölés |
+| WebVTT | igen | igen | igen | égetés | pozíció/régió részben (`settings`, `vtt_blocks`) |
+| SCC | igen | igen | igen | CEA-608 | 608 karakterkészlet, 32 oszlop |
+| MCC | igen | igen | igen | CEA-608/708 | 708 ablakok korlátozottan |
+| EBU STL | igen | igen | igen | égetés | GSI/TTI mezők teljes megőrzése ellenőrzendő |
+| TTML / IMSC1 / DFXP | igen | igen | igen | égetés | régiók, stílusláncok: a teszt a beszélőket és az időzítést fedi |
+| D-Cinema (ST 428-7) | igen | **nem** | csak import | — | írás hiányzik (DCP-felirat: ISDCF/CINECERT terv) |
+| **ASS / SSA** | **nem** | **nem** | **nem** | **nem** | teljes hiány (F3) |
+| VobSub, DVB-sub | olvasás (kép) | nem | nem | — | OCR nélkül nem szerkeszthető szöveg |
+| PGS/SUP, iTT, Teletext-írás | nem ellenőrzött | nem ellenőrzött | — | — | F1-ben felmérendő |
+
+A „GUI-ban szerkesztés” oszlop a Qt-tesztek futtatásáig a kód olvasásán alapul (nem futtatott igazolás).
+
+### 3. Jelöltek licencaudit-ja
+
+Korlát: a munkamenethez a külső repók (Subtitle Edit, libass, Aegisub stb.) nincs csatolva, a GitHub 403-at ad, ezért **licencet nem olvastam ki**. Csak a repó saját dokumentuma használható:
+- `docs/licensing.md` §3: GPL-3.0 kód (pl. Subtitle Edit) átvehető fejléc és átvett-kód nyilvántartás mellett.
+- Minden más jelölt (libass: ISC; Aegisub: BSD/GPL vegyes; Whisper/CTranslate2-modellek; fordítószolgáltatások) **ellenőrizetlen**, nem kerülhet be addig (R4.3 elve, R3.2).
+Kérés: engedély a jelölt-repók olvasási csatolására (`add_repo`, csak olvasás), vagy a tulajdonos adja meg a jelöltlistát. Addig az audit **nyitott**.
+
+### 4. CFA3-követelmények eredetmátrixa
+
+A CFA3 forrásszövegek a repóban nincsenek (a `CFA4-CFA3-CREATIVE-001` is MISSING_SOURCE-ként jelöli). Ezért minden CFA3-ból származtatott követelmény sora **MISSING_SOURCE**; a mátrixot a FINAL 1.2 saját követelménylistájára építem: forrás = „FINAL 1.1 (jóváhagyott)” vagy „1.2 javaslat”, a CFA3-hivatkozás pedig MISSING_SOURCE, amíg a forrás nem kerül elő. Teljes sorokra bontás az F1 elején, ha a tulajdonos pótolja a CFA3-forrást; különben a mátrix a 1.2 követelményeit CFA3-forrás nélkül rögzíti.
+
+### 5. Teljesítménycélok és mérési terv (javaslat)
+
+Referenciagép: Dell Precision 7910 (2×Xeon E5-2696 v4, 512 GiB RAM, Ubuntu Studio 26.04, Qt 6.10.2). Mérés korlátozva (`taskset`, cgroup), `lscpu` rögzítve (reference-machine.md).
+
+| Terhelés | Javasolt cél (jóváhagyandó) |
+|---|---|
+| 2 000 esemény betöltése és megjelenítése (Qt lista) | < 200 ms, görgetés 60 fps |
+| 20 000 esemény (hosszú film) | < 1,5 s betöltés, szerkesztési művelet < 50 ms |
+| Több sáv (8×) egyszerre | nincs 100 ms feletti UI-szünet |
+| Nagy ASS (50 000 sor, F3) | parse < 2 s, memória < 200 MiB |
+| Hullámforma + videó egyidejű lejátszás | képkocka-pontos, nincs eldobott kocka |
+Alapmérés: az F1 első lépése (ma nincs mért alap, a számok javaslatok).
+
+### 6. Átfedések más tervekkel (R1.4) és illeszkedés
+
+| Terv / ADR | Átfedés | Javaslat |
+|---|---|---|
+| CFA4-KDENLIVE-PLAN-001 (KDN-6, KDN-9, KDN-26–33) | Felirat-tételek a Feliratozóhoz rendelve; KDN-29 (17 CPS / 42 karakter) csak QC-előbeállítás | A Feliratozó viszi; KDN-tételeket nem veszem át saját döntéssel, a gazda egyeztessen |
+| CFA4-HUNGARIAN-TRANSLATION-ENGINE-001-1.1 | A TM és a szószedet adatmodellje a HTE-é; a Feliratozó fogyasztó | A Feliratozó csak felületet ad; HTE-fázisok 5–6 a Qt6 és a Feliratozó után |
+| HLS-ABR-WEBVTT-2026-11-15 | A `cfa4-captions` `vtt::write` közös | VTT-író változtatása csak kompatibilisen |
+| ISDCF-DOCS, CINECERT v2.3, DCP-VALIDATION | DCP-időzített szöveg szabályai, D-Cinema írás hiánya | D-Cinema írás külön döntés; az ISDCF-szabályok QC-szabályként |
+| CFA4-CFA3-CREATIVE-001 | 9:16 gyors klipszerkesztő libass-stílusú felirat | ASS-stílusmodell (F3) közös alap; egyeztetés szükséges |
+| ADR-0014 (App Launcher) | D1: külön indítható Feliratozó | `apps.toml` app-definíció, `launcher.*` parancsok |
+| ADR-0016 (BacklotHub ütközéskezelés) | FINAL 1.2 §5.1 egyidejű szerkesztés | az ADR szerinti modell |
+| ADR-0006 hivatkozás a tervben | Az „AI-réteg” hivatkozás a `CFA4-AI_modules`-ra vonatkozott; az ADR-0006 ma BacklotHub/PostgreSQL | FINAL 1.2 keresztreferenciáinak javítása (kisebb tervjavítás, jóváhagyással) |
+| Nyitott PR-ok #548, #560, #699 (régi számozás) | régi felirat-UI, D5 szerint beolvasztható | a CFA4-editor számozásában újra azonosítandó |
+
+### 7. Eltérések és kockázatok a tervhez képest
+1. **D2 vs. mai utasítás.** A D2 szerint a fejlesztés a Qt6 GUI elkészülte után indul. A Qt6 GUI még nem kész (CLAUDE.md). A tulajdonos mai kifejezett utasítása („kezd meg a fejlesztést”) a későbbi döntés (R0.2), de R1.2 miatt kérem a megerősítést: **az F0 után az F1 azonnal indulhat, vagy a Qt6 GUI végére vár?**
+2. A #708/#709 azonosítók a CFA4-editor számozásában nem léteznek (átnevezés). A D5/AC-26 a main-en benne van.
+3. A licenc- és CFA3-forrás-audit külső hozzáférés nélkül nem zárható (3., 4. pont).
+4. A Qt-oldali tesztek futtatása F1-re marad.
+
+### 8. Javasolt döntések
+- Az F0 jelentés jóváhagyása így, a nyitott elemekkel együtt (licencaudit, CFA3-mátrix, Qt-teszt).
+- Engedély a jelölt-repók olvasási csatolására a licencaudithoz.
+- D2: indulhat az F1, vagy várjon.
+
+## 16. F1 specifikáció: modell és szerződések (2026-12-12)
+
+Dátum: 2026-12-12 · Alap: SUBTITLE-STUDIO-PLAN-001 FINAL 1.2 §5, §6, §10 (F1) · F0 audit: PR #606 (jóváhagyva)
+Állapot: jóváhagyva (István, 2026-12-12). A `cue_uuid` javaslat érvényes, a 6.1 pont (ADR 0006 jobséma) az F5 kapuja.
+Indítás: István 2026-12-12: az F1 azonnal indul (a D2 „Qt6 után” sorrendet ez felülírja, R0.2).
+
+### 1. Kiindulás (a main mai kódja)
+
+- `crates/project/src/caption.rs`: `Caption {id: ClipId, start, duration: Tick, text, speaker, cue_id: Option<String>, settings: String}`; `CaptionTrack {id: TrackId, name, format, language: String, style: CaptionStyle, enabled, locked, sync_lock, captions, vtt_blocks}`; `CaptionFormat {Subtitle, Cea608, Cea708, Teletext}`.
+- Projektfájl: `crates/format`, burkolóval, `SCHEMA_VERSION = MIGRATIONS.len()+1`, egylépéses migrációk; újabb fájlt a régi build tisztán elutasít.
+- Átirat: `transcript.rs` (`Word {text,start,end,speaker,confidence}`); narráció: `narration.rs` + `tts.*` parancsok.
+- Minden új mező `#[serde(default)]`, a meglévő mezők neve és jelentése nem változik (AC-23).
+
+### 2. Adatmodell-bővítés (FINAL 1.2 §5 → konkrét mezők)
+
+#### 2.1. Sáv (`CaptionTrack`)
+| Új mező | Típus | Megjegyzés |
+|---|---|---|
+| `role` | enum `Normal, Sdh, ForcedNarrative, Alternative, Commentary` | alap: `Normal` |
+| `language` | marad `String`, érték BCP 47; ellenőrzés íráskor, a régi szabad szöveg érintetlen marad | |
+| `source_track` | `Option<TrackId>` | fordításnál a forrássáv |
+| `binding` | enum `Project` \| `Clip { clip_id, source_time_origin: Tick }` | időkapcsolat; alap `Project` |
+| `styles` | `Vec<NamedStyle>` (név + ASS-kompatibilis stílus) | a `style: CaptionStyle` sávstílus marad alapértelmezettnek |
+| `extra` | `ExtraStore` (lásd 2.3) | formátumspecifikus megőrzés |
+| `revision` | `u64`, alap 0 | dokumentumrevízió (3. fejezet) |
+| `change_log` | korlátos `Vec<ChangeEntry>` | cue-szintű napló; felső korlát (javaslat 10 000 bejegyzés, a régi pruning), R2.4 |
+
+A **fájlformátum nem sávtulajdonság**: az export-formátum az exportbeállításban él. A `CaptionFormat` marad a *szolgáltatás* (608/708 csatorna, Teletext) jelzője; az ASS-réteg a cue `layer` mezője. Így a három fogalom (fájlformátum, szolgáltatás, réteg) nem keveredik.
+
+#### 2.2. Cue (`Caption`)
+| Új mező | Típus | Megjegyzés |
+|---|---|---|
+| `cue_uuid` | UUIDv7 `String` | stabil azonosító oda-vissza úton (AC-15); a meglévő `cue_id` (VTT azonosító) változatlan marad, a kettő külön |
+| `style_name` | `Option<String>` | hivatkozás `styles`-ra |
+| `style_override` | `Option<CueStyleOverride>` | cue-szintű felülírás (ASS: margók, `\pos`-szerű pozíció, színek) |
+| `layer` | `i32`, alap 0 | ASS-réteg |
+| `word_times` | `Vec<WordTime {start,end: Tick, confidence: f32}>`, alap üres | szó/szótag idő; az átiratból (`transcript::Word`) átvehető; bizonytalanság 0..1 |
+| `review` | enum `Draft, NeedsReview, NeedsFix, Approved` | szerkesztői állapot |
+| `edit_lock` | `bool` | szerkesztésvédelem, **külön** a `review`-tól |
+| `translation_state` | enum `Current, Stale, NotApplicable` | külön az időzítéstől |
+| `timing_state` | enum `Current, Stale` | időeltolás nem teszi `Stale`-lé a fordítást |
+| `narration_stale` | `bool` | szövegváltozás után a narráció elavult (AC-19) |
+| `origin` | `Option<Origin>` | automatikus művelet eredete (motor, modell, beállítás-hash, forrásrevízió) |
+
+Szabály: a szöveg módosítása a származtatott fordítást és narrációt `Stale`-re állítja; a `start`/`duration` módosítása csak `timing_state`-et. A régi revízió a naplóban/revíziótárban megmarad.
+
+#### 2.3. Kiegészítő tár (AC-02, AC-23)
+`ExtraStore`: formátum-címkézett, ismeretlen elemeket sértetlenül őrző tár: `ass_script_info` (rendezett kulcs–érték sorok), `ass_unknown_lines`, `ttml_attrs`, `vtt_blocks` (a meglévő mező belekerülhet az F2-ben, a régi mező olvasása megmarad). Korlátok: elemszám és bájt (R2.4); túllépéskor veszteségjelentés, nem csendes levágás.
+
+### 3. Revízió és egyidejű szerkesztés (FINAL 1.2 §5.1, AC-16)
+
+1. `revision: u64` sávonként; minden módosító parancs `expected_revision: Option<u64>` paramétert fogad (hiányában a hívó explicit „bárhová” jelzést ad; alapértelmezés a **kötelező** megadás a külső belépéseknél: CLI, vezérlőcsatorna, MCP).
+2. Eltérésnél a parancs `CONFLICT_STALE_REVISION` hibával elutasít (a hibakód angol, a felület fordít, mint az ADR-0016 `CONFLICT_STALE_VERSION`); semmi nem íródik. A hiba tartalmazza a hívó revízióját, az aktuálisat és a cue-szintű különbséglistát.
+3. Feloldás három úton: (a) ellenőrzött újraalkalmazás, ha a mezőszintű változások nem érintik ugyanazt a cue-mezőt (ADR-0016 3. pont: különböző mezők összefésülhetők); (b) külön munkaváltozat; (c) kézi döntés. Kemény mezők (`review`, `edit_lock`, jóváhagyás) **fail-closed**: elavult revíziónál nem fésülődnek.
+4. `ChangeEntry {op_id: UUIDv7, cue_uuid, mezők, szereplő, idő, base_revision, origin}`; az `op_id` idempotens ismétlést tesz lehetővé (ADR-0016 2. pont).
+5. A BacklotHub/ADR-0016 és az AI-oldali projektverzió-ellenőrzés mintája azonos; a közös megvalósítás az F2 elején egyeztetendő a gazdával (R1.4), nem itt dől el.
+6. Történeti revíziók: undo/redo és a projektfájl-szintű Auto-Save marad; a cue-szintű revíziótár az F2 feladata, korlátos.
+
+### 4. Projektséma-emelés terve (AC-23)
+
+- Új séma: `SCHEMA_VERSION` +1, egy új egylépéses migráció: a meglévő feliratsávokra alapértékeket tölt (`role=Normal`, `binding=Project`, üres `styles/extra`, `revision=0`, cue-onként `cue_uuid` generálás, `review=Draft`, `translation_state=NotApplicable`, `timing_state=Current`).
+- Tartalom változatlan marad: a `text`, `start`, `duration`, `speaker`, `cue_id`, `settings`, `vtt_blocks` bájtra azonos.
+- Régi build az újabb fájlt a meglévő „újabb séma” hibával utasítja el (nincs csendes csonkolás).
+- Tesztek (F2 kapu): meglévő `.fcproj` golden fixture betöltés → mentés → újratöltés azonos tartalom; a `crates/golden/tests/legacy_project.rs` mintájára; migráció-fuzz `catch_unwind` alatt (R2.5); a `uuid` előállítás csak a migrációban, determinisztikus teszt-magvakkal.
+
+### 5. Caption → Narration átadási szerződés (FINAL 1.2 §6, AC-17…AC-21)
+
+Egy JSON-szerződés (`cfa4.caption-narration/1`), kérés és válasz. Mezőnevek a `Narration`/`tts.*` mezőihez igazítva, ahol van megfelelő:
+
+**Kérés:** `request_id` (UUIDv7), `project_id`, `caption_doc` (sávazonosító), `caption_revision`, `cues[] {cue_uuid, text (jóváhagyott), language (BCP 47), speaker, window {start, duration: Tick}, time_base}`, `voice {ref, entitlement_ref?}`, `engine {id, model, settings}`, `cancel_id`, `retry_of?`.
+**Válasz:** `request_id`, `status` (`accepted|rejected|failed|cancelled`), `error_code?`, `audio {asset_id, revision}`, `actual_duration`, `cue_mapping[] {cue_uuid, offset, duration}`, `timing_deviation[]`, `quality_report`, `loss_report`.
+
+Szabályok:
+- A kérés **rögzített** `caption_revision`-re hivatkozik; csak `review=Approved` szöveg indulhat (konfigurálható), az eredmény ahhoz visszaköthető (AC-17).
+- Időtúllépés látható jelzés a cue-n (`timing_deviation`), a szöveg és az idővonal nem módosul magától (AC-18).
+- Szövegváltozás után a régi narráció marad, `narration_stale=true` (AC-19).
+- Hiányzó motor, kiesés, megszakítás: nincs automatikus szolgáltatóváltás és nincs részleges elfogadás; a hibakód és az állapot a válaszban (AC-20).
+- Az átadási csomag visszanyitható; az `asset_id`/revízió feloldható, különben `unresolved` jelzés (AC-21).
+- A CFA3 SDK/adatbázis/Temporal/HRB nem függőség (FINAL 1.2 §6 vége).
+
+### 6. Nyitott kérdések (a tervet nem módosítják, jóváhagyáskor jelzendők)
+
+1. **ADR 0006 AI-réteg jobsémája**: az `CFA4-AI_modules` repó nincs csatolva; az itteni ADR-0006 BacklotHub/PostgreSQL. A §5 mezőnevei ezért a meglévő `tts.*` / `Narration` kódhoz igazodnak, a jobséma-illesztés az F5 kapuja. Csatolhatom olvasásra?
+2. **Cue-azonosító**: a javasolt `cue_uuid` új mező; a `Caption.id: ClipId` marad belső azonosító. Alternatíva: a `ClipId` stabillá tétele. Javaslat: külön `cue_uuid` (a ClipId a motorban újraszámozódhat).
+3. **Napló korlátja** (10 000) és a `kötelező expected_revision` a külső belépéseknél: javaslat, az F2 kapuban mérendő.
+4. KDENLIVE-PLAN KDN-26–33 tételek mezőigénye (QC-előbeállítás): ha új mezőt kérnek, a gazda egyeztet (R1.4).
+
+### 7. F1 átvételi feltételek (a FINAL 1.2 F1-sorához)
+
+- [ ] Az 5. és 6. fejezet mezői specifikálva (2., 5. pont)
+- [ ] Projektséma-emelés terve és tesztterve (4. pont)
+- [ ] Revízió-, review-állapotok, egyidejű szerkesztés (2.2, 3. pont)
+- [ ] AC-16, AC-19, AC-20, AC-23 megvalósíthatóságának tesztje megtervezve
+- [ ] Tulajdonosi jóváhagyás → F2 indulhat
+
+Az F2 (motor: modellbővítés, ASS/SSA olvasó-író fuzzal, kiegészítő tár, veszteségjelentés, revízióellenőrzött parancsok) csak a jelen specifikáció jóváhagyása után indul (R1.1, R1.2).
+
+## Változásnapló
+
+| Dátum | Változás | Jóváhagyás |
+|---|---|---|
+| 2026-12-12 | 15. fejezet: az F0 audit jelentése (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |
+
+| 2026-12-12 | 16. fejezet: az F1 specifikáció (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |

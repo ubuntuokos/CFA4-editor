@@ -1,5 +1,6 @@
 //! R2-02 of `CFA4-SMART-CUT-RENDER-R2`: AC-3, E-AC-3, DTS and TrueHD tracks of an MP4 are copied
-//! with a Smart Cut, packet for packet, in sync, and decode from the cut point.
+//! with a Smart Cut, packet for packet, in sync, and decode from the cut point. K15 of
+//! `CFA4-LOSSLESS-MEDIA-TOOLS-001` adds MP3, MP2, Opus, FLAC and ALAC the same way.
 //!
 //! The sources are made by FFmpeg (the encoders and the MP4 muxer of the oracle): the H.264 clip
 //! of `smart_cut_tests` with a 2 s tone in the codec under test. The cut audio decoded by FFmpeg
@@ -96,6 +97,12 @@ fn decode(ff: &Path, file: &Path) -> Vec<f32> {
 fn check(name: &str, encoder: &str, layout: &str, channels: usize, codec: &str, exact: bool) {
     // TrueHD restart points fall on the video's 40 ms grid unless the audio is offset
     let (offset, shift) = if exact { ("0.005", 0.005) } else { ("0", 0.0) };
+    check_with(name, encoder, layout, channels, codec, (offset, shift), if exact { 0.0 } else { 1e-3 });
+}
+
+/// [`check`] with the audio `offset` (seconds, as FFmpeg's `-itsoffset` text and as a number) and
+/// the largest decode difference `tol` allowed (0: bit for bit).
+fn check_with(name: &str, encoder: &str, layout: &str, channels: usize, codec: &str, (offset, shift): (&str, f64), tol: f32) {
     let Some(s) = source(name, encoder, layout, offset) else { return };
     let c = cut(&s, 10, 30).unwrap();
     assert!(c.audio.dropped.is_empty(), "{name}: {:?}", c.audio.dropped);
@@ -123,10 +130,10 @@ fn check(name: &str, encoder: &str, layout: &str, channels: usize, codec: &str, 
     // FFmpeg decodes the source track from its own start, `shift` seconds after the video's
     let want = &src[at(0.4 - shift)..at(0.4 - shift) + n];
     let worst = got[..n].iter().zip(want).map(|(a, b)| (a - b).abs()).fold(0f32, f32::max);
-    if exact {
-        assert_eq!(worst, 0.0, "{name}: TrueHD decodes bit for bit");
+    if tol == 0.0 {
+        assert_eq!(worst, 0.0, "{name}: decodes bit for bit");
     } else {
-        assert!(worst < 1e-3, "{name}: the cut decodes to the source audio (max difference {worst})");
+        assert!(worst < tol, "{name}: the cut decodes to the source audio (max difference {worst})");
     }
 }
 
@@ -148,6 +155,32 @@ fn dts_is_copied_and_decodes_from_the_cut() {
 #[test]
 fn truehd_starts_at_a_restart_point_and_decodes_bit_for_bit() {
     check("truehd", "truehd", "5.1(side)", 6, "truehd", true);
+}
+
+#[test]
+fn flac_is_copied_and_decodes_bit_for_bit() {
+    check_with("flac", "flac", "stereo", 2, "flac", ("0", 0.0), 0.0);
+}
+
+#[test]
+fn alac_is_copied_and_decodes_bit_for_bit() {
+    check_with("alac", "alac", "stereo", 2, "alac", ("0", 0.0), 0.0);
+}
+
+#[test]
+fn mp3_is_copied_with_its_bit_reservoir_and_decodes_from_the_cut() {
+    check_with("mp3", "libmp3lame", "stereo", 2, "mp3", ("0", 0.0), 1e-3);
+}
+
+#[test]
+fn mp2_is_copied_and_decodes_from_the_cut() {
+    check_with("mp2", "mp2", "stereo", 2, "mp3", ("0", 0.0), 1e-3);
+}
+
+#[test]
+fn opus_is_copied_with_its_pre_roll_and_decodes_from_the_cut() {
+    // CELT/SILK converge, not match, after 80 ms: a bound on the audible difference
+    check_with("opus", "libopus", "stereo", 2, "opus", ("0", 0.0), 2e-2);
 }
 
 #[test]
