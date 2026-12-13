@@ -1,6 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 v1.0: külső videóforrások (metaadat, felirat, átirat, engedélyes letöltés)
 
 > **Állapot:** JÓVÁHAGYVA – végleges (FINAL-1.0). Horváth István 2026-11-15-én 23:40-kor (Europe/Budapest) jóváhagyta. A V-1–V-14 döntéseket István 2026-11-15-én meghozta (11. fejezet). A jóváhagyás a tervre szól, nem megvalósítási engedély: minden fázis (F0–F6) külön engedélyt igényel, automatikus merge vagy kiadás nincs. A dokumentum a `main`-en van.
+> **Előzmény (2026-12-13, FINAL-1.1):** Horváth István 2026-12-13 20:47-kor (Europe/Budapest) jóváhagyta a D-10 összevont eltérési táblázatot (FINAL-1.1). A táblázat: [CFA4-VIDEO-EXTERNAL-SOURCES-001-D10-ELTERESEK-FINAL-1.1.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-D10-ELTERESEK-FINAL-1.1.md). Ebben a fájlban a DP-8 (a 7.2 lista, az 5.7 0600/0700 jogai és az 5.1/7 `.part`-név), a DP-14, a DP-15 és a DP-16 szövege; az F4 bemeneti korlátai (DP-17) az [F2–F6 terv](CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-F6-1.0.md) 5. fejezetében. Kódfejlesztésre nem ad felhatalmazást (#34 zár).
 > **Döntés (2026-12-10, István, D-1):** a jóváhagyott eredeti azonosítója `b48d7eb2…` marad (`b48d7eb25f2b8fa57a3df1f08cd1cb1551ce93e597827a9cdd5ebe273cbc4e9e`). A tárolóbeli szöveg ennek a későbbi, jóváhagyott módosítása: a 2026-12-06-i pontosítás, a 2026-12-07-i 5.1 szabály és a 2026-12-10-i átvezetés. A döntéslista: [CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md).
 > **Megerősítés (2026-12-10, István, D-2):** az 5.1 keresési szabálya marad. A `CFA4_FETCH` környezeti változó, ha nem üres, a futtatható fájl útja; különben a futó program melletti `cfa4-fetch`.
 > **Átvezetés (2026-12-10, D-3, D-4, D-5, D-12):** a törzs sémahivatkozásai az external mezőnél v18 és `v17_to_v18` (F1 terv E-1). A 4.2 minta függvénye `fn v17_to_v18` (István, 2026-12-10 22:13): ez az `external` mező lépése. A kódbeli `fn v16_to_v17` az OM-A1b objektum-migrációja marad. A 4.5, az 5.6 és a 6. fejezet tiltólistájának 3. sora a FIOK-1.0 szerint módosult: a titokhely a Secret Broker, a belépés a Broker elkészültéig blokkolt. A VISION és a SECURITY aktuális sorszámai a `main` `a2385623` állapotára vonatkoznak; a régi számok előzménye: [ELOZMENY](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md) 4. fejezete.
@@ -125,7 +126,7 @@ Qt6 GUI ── importpanel / jóváhagyó ablak / napló ──▶ cfa4-cli serv
 | `cfa4-store` (DATA-PG) | a DATA-PG szerint | `mi.external_ref` migráció a PG-4-ben | DATA-PG terv:185 és 442 |
 | Qt6 (`python/cfa4_qt/panels/`) | GUI | importpanel, jóváhagyó ablak, beállítások, napló | engine-parancsok (docs/qt-gui.md:64–70) |
 
-Az `xtask` `LAYERS` táblájába két új sor kerül: `("external", 2)` és `("fetch", 6)`.
+Az `xtask` `LAYERS` táblájában (DP-8; a 2026-12-13-i `main` `05dcbbb` szerint) három sor van: `("external", 2)` (`xtask/src/main.rs:189`), `("fetch-client", 3)` (`:212`) és `("fetch", 6)` (`:226`).
 
 ## 4. Adatmodell és típusok
 
@@ -346,7 +347,7 @@ A minta a jóváhagyott CFA4-DCPOMATIC-001 (4., 42., 71. és 74. sor) és annak 
 6. **Ellenőrzés indulás előtt:** a motor indítás előtt ellenőrzi a kérést (leíró, kapcsolók, host, cél). Hibás kérésre nem indul folyamat (CFA4-DCPOMATIC-001:74; dcpomatic README.md:51–53).
 7. **Megszakítás:** SIGINT a csoportnak, 5 s után SIGKILL (process.rs:23–24 és 99–120; ADR-0011:42–43).
    - A DCP-o-matic a félkész filmkönyvtárat megszakításkor és időtúllépéskor törli, motorhiba után viszont megőrzi, mert a naplója abban van (lib.rs:225–241; dcpomatic README.md:48–50).
-   - **Eltérés, indokkal:** a `.part` nem diagnosztikai napló, hanem félkész letöltés. Megszakításkor, időtúllépéskor, motorhibánál és akkor is törlődik, ha a folyamatot SIGKILL állította le (a `cfa4-fetch` töröl, ha tud; SIGKILL esetén a motor). A diagnosztika a JSONL-naplóba és a stderr utolsó 4 KiB-jába kerül (5.7, 5.1 4. pont).
+   - **Eltérés, indokkal:** a `.part` nem diagnosztikai napló, hanem félkész letöltés. Megszakításkor, időtúllépéskor, motorhibánál és akkor is törlődik, ha a folyamatot SIGKILL állította le (a `cfa4-fetch` töröl, ha tud; SIGKILL esetén a motor). A félkész fájl neve `<név>.<tag>.part`: a `tag` az adott futásé, ezért két egyidejű letöltés ugyanabba a könyvtárba nem írja és nem törli a másik fájlját (`crates/fetch-client/src/lib.rs`, `part_name`; DP-8). A diagnosztika a JSONL-naplóba és a stderr utolsó 4 KiB-jába kerül (5.7, 5.1 4. pont).
 8. **Időtúllépések:**
    - kapcsolódás: 30 s (a models.rs:315–328 ügynökének értéke)
    - oEmbed és HEAD összesen: 60 s
@@ -370,7 +371,7 @@ A sandbox-profil csak portot szűr (profile.rs:236–237). A hostellenőrzést e
 1. A séma `https`, a port 443, nincs userinfo. A host kisbetűsítve, IDNA-normalizálva **pontosan** szerepel a leíró `allowed_hosts` listájában.
 2. IP-literál tilos. A feloldott címek közül a loopback, a privát, a link-local, a CGNAT és a multicast címet elutasítja. Ez SSRF-védelem.
 3. Átirányítás legfeljebb 3, és mindegyik célt ugyanez a szabály ellenőrzi. Engedélyezett hostról nem engedélyezettre átirányítani hiba.
-4. **TLS:** rustls és a platform-hitelesítő (models.rs:315–320).
+4. **TLS:** rustls és a platform-hitelesítő (`apps/cfa4-fetch/src/main.rs` `agent()`, `TlsProvider::Rustls` és `RootCerts::PlatformVerifier`; a 2026-12-13-i `main` `05dcbbb` szerint a 182–198. sor). A `models.rs:315–320` hivatkozás elavult (DP-8).
 5. **Fejlécek:** rögzített `User-Agent: CFA4/<verzió>`. Nincs cookie-tár, `Authorization`, `Referer`, sem egyéni fejléc.
 
 A speech-letöltés (V-12) saját leírót kap: `download:hf-openai-whisper`, a `huggingface.co` hosttal (models.rs:340). Hogy a Hugging Face mely CDN-hostjaira irányít át, az **[nyitott]**. Az F3-ban a valódi szolgáltatással futó teszt állapítja meg, és a leíróba kerül.
@@ -397,11 +398,13 @@ A speech-letöltés (V-12) saját leírót kap: `download:hf-openai-whisper`, a 
 
 ### 5.4 Kill-switch három szinten
 
-1. **Build:** a `cfa4-fetch` külön bináris a privát programmappában (5.1, 1. pont). Ha nincs telepítve, az `external.status` a `Dcpomatic::locate()` `Unavailable` mintájára (lib.rs:85–87, 186–197) „nem elérhető” állapotot ad, az S1 és a letöltés nem indul, minden más működik (ADR-F8:17–19; CFA4-DCPOMATIC-001:78). A `cfa4-speech` `download` feature-e megszűnik, a motorban nem marad hálózati kód.
+1. **Build:** a `cfa4-fetch` külön bináris a futó program mellett, vagy a nem üres `CFA4_FETCH` útján (5.1, 1. pont; D-2, DP-8). Ha nincs telepítve, az `external.status` a `Dcpomatic::locate()` `Unavailable` mintájára (lib.rs:85–87, 186–197) „nem elérhető” állapotot ad, az S1 és a letöltés nem indul, minden más működik (ADR-F8:17–19; CFA4-DCPOMATIC-001:78). A `cfa4-speech` `download` feature-e megszűnik, a motorban nem marad hálózati kód.
 2. **Globális beállítás** a `preferences.json`-ban, amely nem projektadat (docs/project-files.md:226–231):
    - `external.network.enabled = false` (alapértelmezés)
    - `external.download.enabled = false` (alapértelmezés; csak bekapcsolt hálózat mellett állítható)
 3. **Szolgáltatónként:** `external.providers.<id>.enabled = false` (alapértelmezés).
+
+A három kapcsoló (`external.network.enabled`, `external.download.enabled`, `external.providers.<id>.enabled`) `human_only` (R5.12; DP-14, Horváth István, 2026-12-13 20:41): csak a GUI saját, felhasználói gesztushoz kötött útja állíthatja őket. A vezérlőcsatorna, az MCP, a CLI és az automatizálás elutasítja. A kódbeli kikényszerítés nem ennek a szövegnek a része (#34 zár).
 
 A kapcsolók mellett minden egyes kérés előtt ott van a jóváhagyó ablak is (5.3). Ha bármelyik szint ki van kapcsolva, a motor `FetchPlan`-t sem készít. Ilyenkor nem jelenik meg ablak, és nem indul folyamat.
 
@@ -429,8 +432,9 @@ A kapcsolók mellett minden egyes kérés előtt ott van a jóváhagyó ablak is
 
 - **Hely:** `${XDG_STATE_HOME:-~/.local/state}/cfa4/external-requests.log`, helyi, JSON Lines formátumban, csak hozzáfűzéssel. 10 MiB után forgatás, 3 fájl marad.
 - **Mezők:** `ts_utc`, `request_id`, `provider`, `purpose`, `host`, `url`, `decision` (`approved`, `cancelled` vagy `refused_by_policy` a kapcsoló, a validátor vagy a hostlista miatt), `status`, `bytes`, `sha256`, `error`.
-- **Soha nem kerül bele:** választörzs, titok vagy fejlécérték.
-- **Megtekintés és törlés:** Beállítások ▸ Külső források ▸ Napló. Az `ExternalRecord` `request_id`-je a naplósorra mutat.
+- **Soha nem kerül bele:** választörzs, titok vagy fejlécérték. Az URL-ből a userinfo (a séma és a host közötti felhasználónév és jelszó) a naplóba írás előtt le van vágva (DP-16, Horváth István, 2026-12-13 20:42; `ExternalLog::sanitized`).
+- **Jogok:** a naplófájl 0600, a könyvtára 0700 (DP-8; `crates/engine/src/external_log.rs`, `open_private` 0o600, `create_private_dir` 0o700).
+- **Megtekintés és törlés:** Beállítások ▸ Külső források ▸ Napló. Az `external.log` olvasása csak a GUI-é (DP-15, Horváth István, 2026-12-13 20:42): a vezérlőcsatorna, az MCP, a CLI és az automatizálás nem olvashatja. A kódbeli korlátozás nem ennek a szövegnek a része (#34 zár). Az `ExternalRecord` `request_id`-je a naplósorra mutat.
 - **A napló a gépen marad** (R2, DATA-PG terv:79). Tartalmazhat személyes adatot (`author_name`) és a felhasználó érdeklődését jelző URL-eket.
 
 ## 6. Tiltólista (V-10) és S2-kizárás
@@ -460,9 +464,9 @@ Ezért csak piaci jelzés (V-1).
 | Szint | Teszt |
 |---|---|
 | `cfa4-project` | A `repair_external()` minden 4.3-szabályra kap ellenséges bemenetet; oda-vissza szerializálás; üres `external` esetén nincs kimenet (`skip_serializing_if`) |
-| `cfa4-format` | v17-es fixture betöltése; `SCHEMA_VERSION == 18`; egy régebbi build v18-at olvasva verzióhibát ad (project-files.md:69–73) |
+| `cfa4-format` | a v17-es fixture az aktuális sémára töltődik; a `v17_to_v18` no-op (DP-8; a 2026-12-13-i `main` `05dcbbb` szerint a `SCHEMA_VERSION` 21, `crates/format/src/lib.rs:83`, teszt `:506`, ezért a `== 18` már nem igaz); egy régebbi build az általa nem ismert sémát verzióhibával utasítja el (project-files.md:69–73) |
 | `cfa4-external` | Validátor: minden 4.5-elutasítás, a 365 napos elévülés, a tiltólista. oEmbed-parser fixture-ökkel: `html` eldobva, nem https URL eldobva, ismeretlen kulcs eldobva, 1 MiB fölött hiba, nem JSON típus hiba. A `kinds ⊄ tos_permits` eset hiba |
-| Folyamatvezérlés (motor) | Hamis `cfa4-fetch` shell-szkripttel, a dcpomatic és dcp-inspect tesztjeinek mintájára (CFA4-DCPOMATIC-001:76; dcpomatic README.md:60–63; dcp-inspect README.md:108–116): pontos argumentumtömb; kiürített környezet; privát könyvtár törlése; a `PATH` soha nem keresett; üres `CFA4_FETCH_BIN` a privát útra esik vissza (lib.rs:181); hiányzó program esetén `external.status` „nem elérhető”; megszakítás, amely a csoport háttérben indított gyermekét is leállítja; időtúllépés; folyamatosan olvasott stdout nagy kimenetnél sem akad el |
+| Folyamatvezérlés (motor) | Hamis `cfa4-fetch` shell-szkripttel, a dcpomatic és dcp-inspect tesztjeinek mintájára (CFA4-DCPOMATIC-001:76; dcpomatic README.md:60–63; dcp-inspect README.md:108–116): pontos argumentumtömb; kiürített környezet; privát könyvtár törlése; a `PATH` soha nem keresett; üres `CFA4_FETCH` nem felülírás, a futó program melletti `cfa4-fetch` az alap (D-2, DP-8; a `CFA4_FETCH_BIN` nem létezik); hiányzó program esetén `external.status` „nem elérhető”; megszakítás, amely a csoport háttérben indított gyermekét is leállítja; időtúllépés; folyamatosan olvasott stdout nagy kimenetnél sem akad el |
 | `cfa4-fetch` | Helyi TLS-tesztszerverrel (hálózat nélküli CI): host nincs a listán; IP-literál; privát cím a DNS-ben; átirányítás nem engedélyezett hostra; 4. átirányítás; nincs `Content-Length`; túlméret; időtúllépés; SIGINT/SIGKILL; `.part` takarítása; SHA-egyezés. Az önlezárás után a `security.status` a `fetch` profilt mutatja (control-protocol.md:65) |
 | Sandbox | A motor profilja nem kap kimenő hálózatot. A `fetch` csak a célt írhatja (tests.rs:49–54 bővítése) |
 | Kapcsolók | Alapállapotban egyik `external.*` parancs sem indít folyamatot, és nem nyit ablakot. Mindhárom szint önállóan tilt |
@@ -519,7 +523,7 @@ Kötelező CI-kapuk:
 - **AC-7** A leíró validátora minden 4.5-elutasítást kikényszerít. A v1.0 nem szállít F2-döntés nélküli leírót.
 - **AC-8** Letöltés csak `download` ∈ `tos_permits`, bekapcsolt `external.download.enabled` és két jóváhagyott kérés után történik. YouTube-letöltés nincs.
 - **AC-9** A motor csak újrahash-elt, egyező helyi fájlt importál. URL nem jut a médiaháttérhez.
-- **AC-10** `.fcproj` v18: a v16 betöltődik; egy régebbi build a v18-at verzióhibával utasítja el; a `repair_external()` minden határa teszttel igazolt.
+- **AC-10** `.fcproj` v18: a v17 betöltődik (a fixture: az utolsó `external` nélküli séma, DP-8); egy régebbi build a v18-at verzióhibával utasítja el; a `repair_external()` minden határa teszttel igazolt.
 - **AC-11** Az S0 hálózat és PG nélkül teljesen működik.
 - **AC-12** A `html` és a nem https URL soha nem tárolódik.
 - **AC-13** A 6. fejezet hét kategóriájára nincs kód, parancs vagy leíró, és a kikényszerítésük teszttel igazolt.
