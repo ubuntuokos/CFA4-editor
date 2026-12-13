@@ -495,6 +495,15 @@ pub(crate) fn mc_frac(rp: &RefPlane<'_>, gx: i64, gy: i64, luma: bool, w: usize,
     mc(rp, gx, gy, bits, gx & mask != 0, gy & mask != 0, w, h, bit_depth, pred, luma, true);
 }
 
+/// Affine sub-block interpolation (`xevd_mc_l` / `xevd_mc_c` with 1/16 positions): the filtered
+/// paths follow the unclipped vector `ori`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn mc_affine(rp: &RefPlane<'_>, gx: i64, gy: i64, ori: [i32; 2], luma: bool, w: usize, h: usize, bit_depth: u32, pred: &mut [i16]) {
+    let bits = if luma { 4 } else { 5 };
+    let mask = (1i32 << bits) - 1;
+    mc(rp, gx, gy, bits, ori[0] & mask != 0, ori[1] & mask != 0, w, h, bit_depth, pred, luma, true);
+}
+
 /// Bilinear luma interpolation (`xevdm_bl_mc_l`) at a position in 1/16 sample units.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn bl_luma(rp: &RefPlane<'_>, gx: i64, gy: i64, w: usize, h: usize, bit_depth: u32, out: &mut [i32]) {

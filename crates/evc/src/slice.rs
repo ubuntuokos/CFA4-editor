@@ -15,6 +15,8 @@ use crate::sbac::{Cm, Model, Sbac, Unary};
 use crate::tables::{DF_ST, MPM};
 use crate::{Decoder, Error};
 
+mod aff;
+
 const MIN_CU_LOG2: u32 = 2;
 
 // map_scu bits (MCU_*).
@@ -127,6 +129,8 @@ pub(crate) struct Seq {
     w_scu: usize,
     h_scu: usize,
     map_scu: Vec<u32>,
+    /// `map_affine`: log2 size and position inside the coding unit of every unit of an affine coding unit.
+    map_aff: Vec<u32>,
     cod_eco: Vec<u8>,
     map_ipm: Vec<i8>,
     /// `ats_inter_info` of every 4x4 unit.
@@ -176,6 +180,7 @@ impl Seq {
             w_scu,
             h_scu,
             map_scu: vec![0; f_scu],
+            map_aff: vec![0; f_scu],
             cod_eco: vec![0; f_scu],
             map_ipm: vec![-1; f_scu],
             map_ats: vec![0; f_scu],
@@ -306,6 +311,10 @@ struct Core {
     /// DMVR: the unit was refined, and the refined motion vector of each of its 4x4 units.
     dmvr: bool,
     dmvr_mv: Vec<[[i16; 2]; 2]>,
+    /// Affine: 0 (none), 1 (four parameters) or 2 (six parameters), the control point motion vectors and their differences.
+    affine: u8,
+    aff_mv: [[[i16; 2]; 3]; 2],
+    aff_mvd: [[[i16; 2]; 3]; 2],
 }
 
 struct Ctx<'a> {
@@ -332,6 +341,7 @@ struct Ctx<'a> {
     amvr: bool,
     dmvr: bool,
     hmvp: bool,
+    affine: bool,
     mmvd: bool,
     mmvd_group: bool,
     /// HMVP: the motion of the last coded inter units of the CTU row (`history_buffer`, at most 23).
@@ -409,6 +419,7 @@ impl Decoder {
             return Err(Error::Malformed("slice before the parameter sets"));
         };
         seq.map_scu.fill(0);
+        seq.map_aff.fill(0);
         seq.cod_eco.fill(0);
         seq.cu_mode.fill(0);
         let (w, h, chroma, f_scu) = (seq.w, seq.h, seq.chroma, seq.w_scu * seq.h_scu);
@@ -459,6 +470,7 @@ impl Decoder {
             mmvd: sps.tools.mmvd,
             mmvd_group: self.sh.mmvd_group_enable_flag,
             hmvp: sps.tools.hmvp,
+            affine: sps.tools.affine,
             history: Vec::new(),
             col_assigned: self.sh.temporal_mvp_assigned_flag,
             col_from_list: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_from_list_idx as usize & 1 } else { usize::from(slice_type != SLICE_P) },
@@ -839,11 +851,13 @@ impl Ctx<'_> {
         c.mmvd_idx = 0;
         c.inter_dir = PRED_L0;
         c.mvd = [[0; 2]; 2];
+        c.affine = 0;
+        c.aff_mvd = [[[0; 2]; 3]; 2];
         let bd_m8 = self.sps.bit_depth_luma as i32 - 8;
         let n_c = if self.seq.chroma { 3 } else { 1 };
         let (ccw, cch) = (cuw >> 1, cuh >> 1);
         let mut coef: [Vec<i16>; 3] = [vec![0; cuw * cuh], vec![0; ccw * cch], vec![0; ccw * cch]];
-        let (skip_ctx, pm_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
+        let (skip_ctx, pm_ctx, aff_ctx) = self.ctx_flags(x_scu, y_scu, cuw, cuh);
         // With admvp, 4x4 coding units are intra only (`xevd_check_only_intra`).
         let only_intra = self.slice_type == SLICE_I || (self.admvp && log2w == 2 && log2h == 2);
         if !only_intra && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
@@ -855,8 +869,15 @@ impl Ctx<'_> {
                     self.core.mmvd = true;
                     self.core.mmvd_idx = sb.mmvd_idx(self.mmvd_group && cuw * cuh > 32);
                 } else {
-                    let m = sb.merge_idx() as u8;
-                    self.core.mvp_idx = [m, m];
+                    if self.affine && cuw >= 8 && cuh >= 8 && sb.affine_flag(aff_ctx) {
+                        self.core.affine = 1;
+                    }
+                    if self.core.affine != 0 {
+                        self.core.mvp_idx[0] = sb.affine_mrg_idx() as u8;
+                    } else {
+                        let m = sb.merge_idx() as u8;
+                        self.core.mvp_idx = [m, m];
+                    }
                 }
             } else {
                 self.core.mvp_idx[0] = sb.mvp_idx() as u8;
@@ -884,8 +905,15 @@ impl Ctx<'_> {
                             self.core.mmvd = true;
                             self.core.mmvd_idx = sb.mmvd_idx(self.mmvd_group && cuw * cuh > 32);
                         } else {
-                            let m = sb.merge_idx() as u8;
-                            self.core.mvp_idx = [m, m];
+                            if self.affine && cuw >= 8 && cuh >= 8 && sb.affine_flag(aff_ctx) {
+                                self.core.affine = 1;
+                            }
+                            if self.core.affine != 0 {
+                                self.core.mvp_idx[0] = sb.affine_mrg_idx() as u8;
+                            } else {
+                                let m = sb.merge_idx() as u8;
+                                self.core.mvp_idx = [m, m];
+                            }
                         }
                     }
                 } else if self.slice_type == SLICE_B && sb.bin_ctx(Model::DirectMode) != 0 {
@@ -904,23 +932,45 @@ impl Ctx<'_> {
                             PRED_L0
                         };
                     }
-                    if self.admvp && self.core.inter_dir == PRED_BI {
-                        self.core.bi_idx = sb.bi_idx() + 1;
+                    if self.admvp && self.affine && cuw >= 16 && cuh >= 16 && self.core.mvr_idx == 0 && sb.affine_flag(aff_ctx) {
+                        self.core.affine = 1;
                     }
-                    for l in 0..2 {
-                        if ((self.core.inter_dir + 1) >> l) & 1 == 1 {
-                            let n = self.num_refp[l] as i32;
-                            if !self.admvp {
-                                self.core.refi[l] = sb.refi(n) as i8;
-                                self.core.mvp_idx[l] = sb.mvp_idx() as u8;
-                                self.core.mvd[l] = sb.mvd()?;
-                            } else {
-                                let bi = self.core.bi_idx;
-                                if bi != BI_FL0 && bi != BI_FL1 {
-                                    self.core.refi[l] = sb.refi(n) as i8;
+                    if self.core.affine != 0 {
+                        self.core.affine += sb.affine_mode();
+                        for l in 0..2 {
+                            if ((self.core.inter_dir + 1) >> l) & 1 == 1 {
+                                self.core.refi[l] = sb.refi(self.num_refp[l] as i32) as i8;
+                                self.core.mvp_idx[l] = sb.affine_mvp_idx();
+                                let bzero = sb.affine_mvd_flag(l);
+                                for v in 0..=usize::from(self.core.affine) {
+                                    if !bzero {
+                                        let d = sb.mvd()?;
+                                        if let Some(t) = self.core.aff_mvd[l].get_mut(v) {
+                                            *t = d;
+                                        }
+                                    }
                                 }
-                                if usize::from(bi) != usize::from(BI_FL0) + l {
+                            }
+                        }
+                    } else {
+                        if self.admvp && self.core.inter_dir == PRED_BI {
+                            self.core.bi_idx = sb.bi_idx() + 1;
+                        }
+                        for l in 0..2 {
+                            if ((self.core.inter_dir + 1) >> l) & 1 == 1 {
+                                let n = self.num_refp[l] as i32;
+                                if !self.admvp {
+                                    self.core.refi[l] = sb.refi(n) as i8;
+                                    self.core.mvp_idx[l] = sb.mvp_idx() as u8;
                                     self.core.mvd[l] = sb.mvd()?;
+                                } else {
+                                    let bi = self.core.bi_idx;
+                                    if bi != BI_FL0 && bi != BI_FL1 {
+                                        self.core.refi[l] = sb.refi(n) as i8;
+                                    }
+                                    if usize::from(bi) != usize::from(BI_FL0) + l {
+                                        self.core.mvd[l] = sb.mvd()?;
+                                    }
                                 }
                             }
                         }
@@ -1053,7 +1103,9 @@ impl Ctx<'_> {
         self.core.dmvr = false;
         if self.core.pred_mode != MODE_INTRA {
             let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
-            if self.admvp {
+            if self.core.affine != 0 {
+                self.affine_motion(scup, cuw, cuh)?;
+            } else if self.admvp {
                 if self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR {
                     if self.core.mmvd {
                         self.mmvd_motion(scup, cuw, cuh)?;
@@ -1073,10 +1125,14 @@ impl Ctx<'_> {
                 self.inter_motion(scup, cuw, avail)?;
             }
             // DMVR applies to merge units that are neither MMVD nor affine.
-            let dmvr_en = self.dmvr && !self.core.mmvd && (self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR);
-            if let Some(v) = self.mc(x, y, cuw, cuh, dmvr_en, &mut pred, &mut pred1)? {
-                self.core.dmvr = true;
-                self.core.dmvr_mv = v;
+            if self.core.affine != 0 {
+                self.affine_mc(x, y, cuw, cuh, &mut pred, &mut pred1)?;
+            } else {
+                let dmvr_en = self.dmvr && !self.core.mmvd && (self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR);
+                if let Some(v) = self.mc(x, y, cuw, cuh, dmvr_en, &mut pred, &mut pred1)? {
+                    self.core.dmvr = true;
+                    self.core.dmvr_mv = v;
+                }
             }
         } else {
             let lr = {
@@ -1125,8 +1181,13 @@ impl Ctx<'_> {
                 self.history.remove(0);
             }
             // `xevdm_set_dec_info` ends by reloading the motion from the maps: a refined unit contributes its refined motion.
-            let mv = self.cur.map_mv.get(scup).copied().unwrap_or(self.core.mv);
-            self.history.push(HistoryEntry { refi: self.core.refi, mv });
+            let entry = if self.core.affine != 0 {
+                self.affine_history(cuw, cuh)
+            } else {
+                let mv = self.cur.map_mv.get(scup).copied().unwrap_or(self.core.mv);
+                HistoryEntry { refi: self.core.refi, mv }
+            };
+            self.history.push(entry);
         }
         // cod_eco and COD for the area of the coding unit.
         for j in 0..cuh >> MIN_CU_LOG2 {
@@ -1275,24 +1336,25 @@ impl Ctx<'_> {
 
     /// `xevdm_get_ctx_some_flags`: the contexts of the skip flag and the
     /// prediction mode from the left-bottom, up and right-bottom neighbours.
-    fn ctx_flags(&self, x_scu: usize, y_scu: usize, cuw: usize, cuh: usize) -> (u8, u8) {
+    fn ctx_flags(&self, x_scu: usize, y_scu: usize, cuw: usize, cuh: usize) -> (u8, u8, u8) {
         if !self.cm_init || self.slice_type == SLICE_I {
-            return (0, 0);
+            return (0, 0, 0);
         }
         let s = &*self.seq;
         let (w, n, nh) = (s.w_scu, cuw >> MIN_CU_LOG2, cuh >> MIN_CU_LOG2);
         let scup = y_scu * w + x_scu;
         let nb = [(y_scu > 0).then(|| scup - w), (x_scu > 0).then(|| scup - 1 + (nh - 1) * w), (x_scu + n < w).then(|| scup + n + (nh - 1) * w)];
-        let (mut skip, mut intra, mut any) = (0u32, 0u32, false);
+        let (mut skip, mut intra, mut aff, mut any) = (0u32, 0u32, 0u32, false);
         for k in nb.into_iter().flatten() {
             if s.cod_eco.get(k).is_some_and(|&c| c != 0) {
                 any = true;
                 let m = s.scu(k as isize);
                 skip += u32::from(m & SF != 0);
                 intra += u32::from(m & IF != 0);
+                aff += (m >> 8) & 3;
             }
         }
-        if any { (skip.min(1) as u8, intra.min(2) as u8) } else { (0, 0) }
+        if any { (skip.min(1) as u8, intra.min(2) as u8, aff.min(1) as u8) } else { (0, 0, 0) }
     }
 
     /// `xevdm_eco_run_length_cc` (`xevd_eco_run_length_cc` without `sps_cm_init_flag`).
@@ -2627,7 +2689,13 @@ impl Ctx<'_> {
                         v &= !CBFL;
                     }
                     v = (v & 0xFF80_7F80) | ((c.qp as u32 & 0x7F) << 16) | (u32::from(intra) << 15);
+                    v = (v & !0x300) | (u32::from(c.affine & 3) << 8);
                     *m = v;
+                }
+                if let (true, Some(a)) = (c.affine != 0, self.seq.map_aff.get_mut(k)) {
+                    {
+                        *a = cuw.trailing_zeros() | (cuh.trailing_zeros() << 8) | ((i as u32 & 0xFF) << 16) | ((j as u32 & 0xFF) << 24);
+                    }
                 }
                 if let Some(r) = self.cur.map_refi.get_mut(k) {
                     *r = c.refi;
@@ -2646,6 +2714,9 @@ impl Ctx<'_> {
                     *ipm = c.ipm[0] as i8;
                 }
             }
+        }
+        if self.core.affine != 0 {
+            self.affine_set_mvf(scup, cuw, cuh);
         }
     }
 

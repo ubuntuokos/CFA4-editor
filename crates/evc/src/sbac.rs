@@ -42,6 +42,12 @@ pub(crate) struct Ctx {
     pub(crate) mmvd_dist: [u16; 7],
     pub(crate) mmvd_dir: [u16; 2],
     pub(crate) mmvd_group: [u16; 2],
+    /// Affine: `affine_flag` (2), `affine_mode` (1), `affine_mrg` (5), `affine_mvp_idx` (1) and `affine_mvd_flag` (2).
+    pub(crate) affine_flag: [u16; 2],
+    pub(crate) affine_mode: [u16; 1],
+    pub(crate) affine_mrg: [u16; 5],
+    pub(crate) affine_mvp: [u16; 1],
+    pub(crate) affine_mvd: [u16; 2],
     pub(crate) inter_dir: [u16; 2],
     pub(crate) intra_dir: [u16; 2],
     pub(crate) mvp_idx: [u16; 3],
@@ -116,6 +122,11 @@ impl Ctx {
             mmvd_dist: [PROB_INIT; 7],
             mmvd_dir: [PROB_INIT; 2],
             mmvd_group: [PROB_INIT; 2],
+            affine_flag: [PROB_INIT; 2],
+            affine_mode: [PROB_INIT; 1],
+            affine_mrg: [PROB_INIT; 5],
+            affine_mvp: [PROB_INIT; 1],
+            affine_mvd: [PROB_INIT; 2],
             inter_dir: [PROB_INIT; 2],
             intra_dir: [PROB_INIT; 2],
             mvp_idx: [PROB_INIT; 3],
@@ -162,6 +173,11 @@ impl Ctx {
             init_models(&mut c.mmvd_dist, &init::INIT_MMVD_DISTANCE_IDX, t, q);
             init_models(&mut c.mmvd_dir, &init::INIT_MMVD_DIRECTION_IDX, t, q);
             init_models(&mut c.mmvd_group, &init::INIT_MMVD_GROUP_IDX, t, q);
+            init_models(&mut c.affine_flag, &init::INIT_AFFINE_FLAG, t, q);
+            init_models(&mut c.affine_mode, &init::INIT_AFFINE_MODE, t, q);
+            init_models(&mut c.affine_mrg, &init::INIT_AFFINE_MRG, t, q);
+            init_models(&mut c.affine_mvp, &init::INIT_AFFINE_MVP_IDX, t, q);
+            init_models(&mut c.affine_mvd, &init::INIT_AFFINE_MVD_FLAG, t, q);
             init_models(&mut c.inter_dir, &init::INIT_INTER_DIR, t, q);
             init_models(&mut c.intra_dir, &init::INIT_INTRA_DIR, t, q);
             init_models(&mut c.mvp_idx, &init::INIT_MVP_IDX, t, q);
@@ -356,6 +372,55 @@ impl<'a> Sbac<'a> {
             idx += 1;
         }
         idx
+    }
+
+    /// `xevdm_eco_affine_flag` with the context from the neighbours.
+    pub(crate) fn affine_flag(&mut self, ctx: u8) -> bool {
+        let i = usize::from(ctx).min(1);
+        let mut m = self.ctx.affine_flag[i];
+        let b = self.bin(&mut m);
+        self.ctx.affine_flag[i] = m;
+        b != 0
+    }
+
+    /// `xevdm_eco_affine_mode`: 0 for four parameters, 1 for six.
+    pub(crate) fn affine_mode(&mut self) -> u8 {
+        let mut m = self.ctx.affine_mode[0];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mode[0] = m;
+        b as u8
+    }
+
+    /// `xevdm_eco_affine_mrg_idx`: truncated unary, at most 4 bins.
+    pub(crate) fn affine_mrg_idx(&mut self) -> usize {
+        let mut idx = 0usize;
+        while idx < 4 {
+            let mut m = self.ctx.affine_mrg[idx];
+            let b = self.bin(&mut m);
+            self.ctx.affine_mrg[idx] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `xevdm_eco_affine_mvp_idx`: one bin.
+    pub(crate) fn affine_mvp_idx(&mut self) -> u8 {
+        let mut m = self.ctx.affine_mvp[0];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mvp[0] = m;
+        b as u8
+    }
+
+    /// `xevdm_eco_affine_mvd_flag` of list `l`.
+    pub(crate) fn affine_mvd_flag(&mut self, l: usize) -> bool {
+        let i = l.min(1);
+        let mut m = self.ctx.affine_mvd[i];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mvd[i] = m;
+        b != 0
     }
 
     /// `mmvd_flag`.

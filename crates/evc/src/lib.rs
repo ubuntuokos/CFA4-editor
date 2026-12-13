@@ -129,7 +129,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
         (t.suco && !t.btt, "split unit coding order without btt"),
         (t.admvp && t.btt, "advanced motion vector prediction with binary and ternary splits"),
-        (t.admvp && t.affine, "affine motion compensation"),
         (t.dra, "dynamic range adjustment"),
     ];
     match unsupported.iter().find(|(on, _)| *on) {
