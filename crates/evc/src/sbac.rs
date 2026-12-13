@@ -48,6 +48,11 @@ pub(crate) struct Ctx {
     pub(crate) ipd: [u16; 3],
     /// `alf_ctb_flag`.
     pub(crate) alf_ctb: [u16; 1],
+    /// `btt_split_flag` (15), `btt_split_dir` (5), `btt_split_type` (1), `suco_flag` (14).
+    pub(crate) btt_flag: [u16; 15],
+    pub(crate) btt_dir: [u16; 5],
+    pub(crate) btt_type: [u16; 1],
+    pub(crate) suco: [u16; 14],
     /// `sps_cm_init_flag`: context selection and initial values of the Main profile.
     pub(crate) cm_init: bool,
 }
@@ -105,12 +110,20 @@ impl Ctx {
             ats: [PROB_INIT; 8],
             ipd: [PROB_INIT; 3],
             alf_ctb: [PROB_INIT; 1],
+            btt_flag: [PROB_INIT; 15],
+            btt_dir: [PROB_INIT; 5],
+            btt_type: [PROB_INIT; 1],
+            suco: [PROB_INIT; 14],
             cm_init,
         };
         if cm_init {
             let (t, q) = (slice_type, qp);
             init_models(&mut c.split_cu_flag, &init::INIT_SPLIT_CU_FLAG, t, q);
             init_models(&mut c.alf_ctb, &init::INIT_ALF_CTB_FLAG, t, q);
+            init_models(&mut c.btt_flag, &init::INIT_BTT_SPLIT_FLAG, t, q);
+            init_models(&mut c.btt_dir, &init::INIT_BTT_SPLIT_DIR, t, q);
+            init_models(&mut c.btt_type, &init::INIT_BTT_SPLIT_TYPE, t, q);
+            init_models(&mut c.suco, &init::INIT_SUCO_FLAG, t, q);
             init_models(&mut c.run, &init::INIT_RUN, t, q);
             init_models(&mut c.last, &init::INIT_LAST, t, q);
             init_models(&mut c.level, &init::INIT_LEVEL, t, q);
@@ -313,6 +326,10 @@ impl<'a> Sbac<'a> {
         match sel {
             Model::SplitCu => &mut c.split_cu_flag[0],
             Model::AlfCtb => &mut c.alf_ctb[0],
+            Model::BttFlag(i) => &mut c.btt_flag[usize::from(i).min(14)],
+            Model::BttDir(i) => &mut c.btt_dir[usize::from(i).min(4)],
+            Model::BttType => &mut c.btt_type[0],
+            Model::Suco(i) => &mut c.suco[usize::from(i).min(13)],
             Model::Last(chroma) => &mut c.last[usize::from(chroma)],
             Model::CbfLuma => &mut c.cbf_luma[0],
             Model::CbfCb => &mut c.cbf_cb[0],
@@ -549,6 +566,11 @@ impl Unary {
 pub(crate) enum Model {
     SplitCu,
     AlfCtb,
+    BttFlag(u8),
+    BttDir(u8),
+    BttType,
+    #[allow(dead_code)]
+    Suco(u8),
     Last(bool),
     CbfLuma,
     CbfCb,

@@ -122,7 +122,8 @@ fn output_size(sps: &Sps) -> (usize, usize) {
 fn check_supported(sps: &Sps) -> Result<(), Error> {
     let t = &sps.tools;
     let unsupported = [
-        (t.btt, "binary and ternary splits"),
+        (t.btt && !(t.iqt && t.eipd && t.adcc), "binary and ternary splits without iqt, eipd and adcc"),
+        (t.btt && sps.log2_ctu != 6, "binary and ternary splits with a 128x128 CTU"),
         (t.suco, "split unit coding order"),
         (t.admvp, "advanced motion vector prediction"),
         (t.dra, "dynamic range adjustment"),

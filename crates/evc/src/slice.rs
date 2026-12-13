@@ -25,6 +25,16 @@ const SF: u32 = 1 << 23;
 const CBFL: u32 = 1 << 24;
 const COD: u32 = 1 << 31;
 
+const NO_SPLIT: u8 = 0;
+const SPLIT_BI_VER: u8 = 1;
+const SPLIT_BI_HOR: u8 = 2;
+const SPLIT_TRI_VER: u8 = 3;
+const SPLIT_TRI_HOR: u8 = 4;
+const SPLIT_QUAD: u8 = 5;
+
+/// `xevd_tbl_split_flag_ctx` (entries that are never reached are 0).
+const SPLIT_FLAG_CTX: [[u8; 6]; 6] = [[0, 4, 4, 0, 0, 0], [4, 4, 3, 3, 2, 2], [4, 3, 3, 2, 2, 1], [0, 3, 2, 2, 1, 1], [0, 2, 2, 1, 1, 0], [0, 2, 1, 1, 0, 0]];
+
 const MODE_INTRA: u8 = 0;
 const MODE_INTER: u8 = 1;
 const MODE_SKIP: u8 = 2;
@@ -54,6 +64,8 @@ pub(crate) struct Seq {
     map_ipm: Vec<i8>,
     /// `ats_inter_info` of every 4x4 unit.
     map_ats: Vec<u8>,
+    /// `map_cu_mode`: log2 width (bits 24..28) and height (28..32) of the coding unit of every 4x4 unit.
+    cu_mode: Vec<u32>,
     /// Scan tables `[log2_w - 1][log2_h - 1]`.
     scan: Vec<Vec<Vec<u16>>>,
     /// Their inverses (raster position to scan position).
@@ -99,6 +111,7 @@ impl Seq {
             cod_eco: vec![0; f_scu],
             map_ipm: vec![-1; f_scu],
             map_ats: vec![0; f_scu],
+            cu_mode: vec![0; f_scu],
             scan,
             scan_inv,
         }
@@ -230,6 +243,8 @@ struct Ctx<'a> {
     deblock_beta: i32,
     cu_qp_delta: bool,
     cu_qp_delta_area: u32,
+    /// `xevd_split_tbl`: log2 `[max, min]` of the 1:1, 1:2, 1:4 and ternary splits.
+    split_tbl: [[u32; 2]; 4],
     dquant: bool,
     slice_type: u32,
     sh_qp: i32,
@@ -302,6 +317,7 @@ impl Decoder {
         };
         seq.map_scu.fill(0);
         seq.cod_eco.fill(0);
+        seq.cu_mode.fill(0);
         let (w, h, chroma, f_scu) = (seq.w, seq.h, seq.chroma, seq.w_scu * seq.h_scu);
         let id = self.dpb.get_empty(|| new_pic(w, h, chroma, f_scu))?;
         // Every reference picture by id; the current one is taken out.
@@ -331,6 +347,16 @@ impl Decoder {
             deblock_beta: self.sh.deblock_beta_offset,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
             cu_qp_delta_area: pps.cu_qp_delta_area,
+            split_tbl: {
+                let mn = sps.log2_min_cb;
+                let mx = sps.log2_ctu;
+                [
+                    [mx, mn],
+                    [mx, mn + 1],
+                    [mx.saturating_sub(sps.log2_diff_ctu_max_14_cb).min(6), mn + 2],
+                    [mx.saturating_sub(sps.log2_diff_ctu_max_tt_cb).min(6), mn + sps.log2_diff_min_cb_min_tt_cb_minus2 + 2],
+                ]
+            },
             dquant: sps.main && sps.tools.dquant,
             slice_type,
             sh_qp: self.sh.qp,
@@ -365,7 +391,7 @@ impl Decoder {
             }
             let x = (lcu % cx.seq.w_lcu) * CTU;
             let y = (lcu / cx.seq.w_lcu) * CTU;
-            cx.tree(&mut sbac, x, y, CTU_LOG2, 0, &mut cus)?;
+            cx.tree(&mut sbac, x, y, CTU_LOG2, CTU_LOG2, 0, &mut cus)?;
             sbac.check()?;
         }
         if sbac.bin_trm()? != 1 {
@@ -459,33 +485,194 @@ impl Ctx<'_> {
         self.sps.bit_depth_chroma
     }
 
-    /// `xevd_entropy_decode_tree` (quad-tree only in Baseline).
-    fn tree(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, log2: u32, mut dq_code: u8, cus: &mut Vec<(usize, usize, usize, usize)>) -> Result<(), Error> {
-        let size = 1usize << log2;
-        let split = if size >= 8 { sb.bin_ctx(Model::SplitCu) != 0 } else { false };
+    /// `xevdm_check_split_mode`: which splits of a `lw` x `lh` block (log2) are allowed.
+    fn split_allow(&self, lw: u32, lh: u32, boundary: (bool, bool, bool), x: usize, y: usize) -> [bool; 6] {
+        let mut a = [false; 6];
+        if !self.sps.tools.btt {
+            a[SPLIT_QUAD as usize] = true;
+            return a;
+        }
+        let t = &self.split_tbl;
+        // ALLOW_SPLIT_RATIO(long_side, ratio): ratio 0..=2 index the table.
+        let ratio = |long: u32, r: u32| -> bool { r <= 2 && long <= t[r as usize][0] && long >= t[r as usize][1] };
+        let tri = |long: u32| -> bool { long <= t[3][0] && long >= t[3][1] };
+        let cu_max = 1usize << (self.sps.log2_ctu - 1);
+        let (w, h) = (self.seq.w, self.seq.h);
+        let from_boundary_b = y >= h - h % cu_max && x < w - w % cu_max;
+        let (tv, th) = (tri(lw), tri(lh));
+        if lw == lh {
+            a[SPLIT_BI_HOR as usize] = ratio(lw, 1);
+            a[SPLIT_BI_VER as usize] = ratio(lw, 1);
+            a[SPLIT_TRI_VER as usize] = tv && ratio(lw, 2);
+            a[SPLIT_TRI_HOR as usize] = th && ratio(lh, 2);
+        } else if lw > lh {
+            a[SPLIT_BI_HOR as usize] = ratio(lw, lw - lh + 1);
+            let (sw, sh) = (lw - 1, lh);
+            let (long, r) = (sw.max(sh), sw.abs_diff(sh));
+            a[SPLIT_BI_VER as usize] = ratio(long, r);
+            if from_boundary_b && (r == 3 || r == 4) {
+                a[SPLIT_BI_VER as usize] = true;
+            }
+            a[SPLIT_TRI_VER as usize] = tv;
+            a[SPLIT_TRI_HOR as usize] = false;
+        } else {
+            let (sw, sh) = (lw, lh - 1);
+            let (long, r) = (sw.max(sh), sw.abs_diff(sh));
+            a[SPLIT_BI_HOR as usize] = ratio(long, r);
+            a[SPLIT_BI_VER as usize] = ratio(lh, lh - lw + 1);
+            a[SPLIT_TRI_VER as usize] = false;
+            a[SPLIT_TRI_HOR as usize] = th;
+        }
+        let (boundary, boundary_r, _boundary_b) = boundary;
+        if boundary {
+            a[SPLIT_TRI_VER as usize] = false;
+            a[SPLIT_TRI_HOR as usize] = false;
+            a[SPLIT_QUAD as usize] = false;
+            if boundary_r {
+                a[SPLIT_BI_HOR as usize] = !a[SPLIT_BI_VER as usize];
+            } else {
+                a[SPLIT_BI_VER as usize] = !a[SPLIT_BI_HOR as usize];
+            }
+        }
+        a
+    }
+
+    /// `xevdm_eco_split_mode`.
+    fn eco_split_mode(&mut self, sb: &mut Sbac<'_>, x: usize, y: usize, lw: u32, lh: u32) -> u8 {
+        let (cuw, cuh) = (1usize << lw, 1usize << lh);
+        if cuw < 8 && cuh < 8 {
+            return NO_SPLIT;
+        }
+        if !self.sps.tools.btt {
+            return if sb.bin_ctx(Model::SplitCu) != 0 { SPLIT_QUAD } else { NO_SPLIT };
+        }
+        let allow = self.split_allow(lw, lh, (false, false, false), x, y);
+        let any = |m: &[u8]| m.iter().any(|&k| allow[usize::from(k)]);
+        if !any(&[SPLIT_BI_VER, SPLIT_BI_HOR, SPLIT_TRI_VER, SPLIT_TRI_HOR]) {
+            return NO_SPLIT;
+        }
+        let mut ctx = 0usize;
+        if self.cm_init {
+            let s = &*self.seq;
+            let (x_scu, y_scu, scuw) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2, cuw >> MIN_CU_LOG2);
+            let scup = y_scu * s.w_scu + x_scu;
+            let nb = [
+                (y_scu > 0).then(|| scup - s.w_scu),
+                (x_scu > 0 && s.cod_eco.get(scup - 1).is_some_and(|&c| c != 0)).then(|| scup - 1),
+                (x_scu + scuw < s.w_scu && s.cod_eco.get(scup + scuw).is_some_and(|&c| c != 0)).then(|| scup + scuw),
+            ];
+            let mut smaller = 0usize;
+            for (i, k) in nb.iter().enumerate() {
+                if let Some(k) = k {
+                    let m = s.cu_mode.get(*k).copied().unwrap_or(0);
+                    let (nw, nh) = (1usize << ((m >> 24) & 0xF), 1usize << ((m >> 28) & 0xF));
+                    if (i == 0 && nw < cuw) || (i > 0 && nh < cuh) {
+                        smaller += 1;
+                    }
+                }
+            }
+            ctx = smaller.min(2) + 3 * usize::from(SPLIT_FLAG_CTX[lw as usize - 2][lh as usize - 2]);
+        }
+        if sb.bin_ctx(Model::BttFlag(ctx.min(14) as u8)) == 0 {
+            return NO_SPLIT;
+        }
+        let ctx_dir = if self.cm_init { (lw + 2).saturating_sub(lh) } else { 0 };
+        let ver = allow[usize::from(SPLIT_BI_VER)] || allow[usize::from(SPLIT_TRI_VER)];
+        let hor = allow[usize::from(SPLIT_BI_HOR)] || allow[usize::from(SPLIT_TRI_HOR)];
+        let dir = if ver && hor { sb.bin_ctx(Model::BttDir(ctx_dir.min(4) as u8)) != 0 } else { ver };
+        let (bi, tri) = if dir { (SPLIT_BI_VER, SPLIT_TRI_VER) } else { (SPLIT_BI_HOR, SPLIT_TRI_HOR) };
+        let typ = if allow[usize::from(bi)] && allow[usize::from(tri)] { sb.bin_ctx(Model::BttType) != 0 } else { allow[usize::from(tri)] };
+        if typ { tri } else { bi }
+    }
+
+    /// `xevd_entropy_decode_tree`.
+    fn tree(
+        &mut self,
+        sb: &mut Sbac<'_>,
+        x: usize,
+        y: usize,
+        lw: u32,
+        lh: u32,
+        mut dq_code: u8,
+        cus: &mut Vec<(usize, usize, usize, usize)>,
+    ) -> Result<(), Error> {
+        let (cuw, cuh) = (1usize << lw, 1usize << lh);
+        let min_cuwh = 1usize << self.sps.log2_min_cb;
+        let (w, h) = (self.seq.w, self.seq.h);
+        let mut split = NO_SPLIT;
+        let mut bound = false;
+        if cuw > min_cuwh || cuh > min_cuwh {
+            if x + cuw <= w && y + cuh <= h {
+                split = self.eco_split_mode(sb, x, y, lw, lh);
+            } else {
+                bound = true;
+                if self.sps.tools.btt {
+                    let b_b = y + cuh > h && x + cuw <= w;
+                    let b_r = x + cuw > w && y + cuh <= h;
+                    let allow = self.split_allow(lw, lh, (true, b_r, b_b), x, y);
+                    split = if allow[usize::from(SPLIT_BI_VER)] {
+                        SPLIT_BI_VER
+                    } else if allow[usize::from(SPLIT_BI_HOR)] {
+                        SPLIT_BI_HOR
+                    } else {
+                        return Err(Error::Malformed("no split allowed at the picture boundary"));
+                    };
+                } else {
+                    split = self.eco_split_mode(sb, x, y, lw, lh);
+                }
+            }
+        }
+        let _ = bound;
         if self.dquant && self.cu_qp_delta {
             let area = self.cu_qp_delta_area;
-            if !split && 2 * log2 >= area && dq_code != 2 {
-                dq_code = if log2 == 7 { 2 } else { 1 };
+            let tri = split == SPLIT_TRI_VER || split == SPLIT_TRI_HOR;
+            if split == NO_SPLIT && lw + lh >= area && dq_code != 2 {
+                dq_code = if lh == 7 || lw == 7 { 2 } else { 1 };
                 self.core.dq_coded = false;
-            } else if 2 * log2 == area && dq_code != 2 {
+            } else if (tri && lw + lh == area + 1) || (lw + lh == area && dq_code != 2) {
                 dq_code = 2;
                 self.core.dq_coded = false;
             }
         }
-        if split {
-            let half = size / 2;
-            for (dx, dy) in [(0, 0), (half, 0), (0, half), (half, half)] {
-                if x + dx < self.seq.w && y + dy < self.seq.h {
-                    self.tree(sb, x + dx, y + dy, log2 - 1, dq_code, cus)?;
+        if split == NO_SPLIT {
+            cus.push((x, y, cuw, cuh));
+            self.core.dq_code = dq_code;
+            return self.cu(sb, x, y, lw, lh);
+        }
+        // Part structure (`xevd_split_get_part_structure`).
+        let mut parts: Vec<(usize, usize, u32, u32)> = Vec::with_capacity(4);
+        match split {
+            SPLIT_QUAD => {
+                let (hw, hh) = (cuw / 2, cuh / 2);
+                for (dx, dy) in [(0, 0), (hw, 0), (0, hh), (hw, hh)] {
+                    parts.push((x + dx, y + dy, lw - 1, lh - 1));
                 }
             }
-            Ok(())
-        } else {
-            cus.push((x, y, size, size));
-            self.core.dq_code = dq_code;
-            self.cu(sb, x, y, log2, log2)
+            SPLIT_BI_VER | SPLIT_TRI_VER => {
+                let n = if split == SPLIT_BI_VER { 2 } else { 3 };
+                let mut px = x;
+                for i in 0..n {
+                    let pl = if split == SPLIT_BI_VER || i == 1 { lw - 1 } else { lw - 2 };
+                    parts.push((px, y, pl, lh));
+                    px += 1usize << pl;
+                }
+            }
+            _ => {
+                let n = if split == SPLIT_BI_HOR { 2 } else { 3 };
+                let mut py = y;
+                for i in 0..n {
+                    let pl = if split == SPLIT_BI_HOR || i == 1 { lh - 1 } else { lh - 2 };
+                    parts.push((x, py, lw, pl));
+                    py += 1usize << pl;
+                }
+            }
         }
+        for (px, py, pw, ph) in parts {
+            if px < w && py < h {
+                self.tree(sb, px, py, pw, ph, dq_code, cus)?;
+            }
+        }
+        Ok(())
     }
 
     fn chroma_qps(&mut self) {
@@ -703,6 +890,9 @@ impl Ctx<'_> {
                 }
                 if let Some(m) = self.seq.map_scu.get_mut(k) {
                     *m |= COD;
+                }
+                if let Some(m) = self.seq.cu_mode.get_mut(k) {
+                    *m = (log2w << 24) | (log2h << 28);
                 }
             }
         }
@@ -1326,7 +1516,8 @@ impl Ctx<'_> {
         let w_scu = s.w_scu as isize;
         let p = scup as isize;
         let (unit, ox, oy) = if comp == 0 { (4usize, x, y) } else { (2usize, x / 2, y / 2) };
-        let (n_up, n_left) = (2 * (cuw >> MIN_CU_LOG2), 2 * (cuh >> MIN_CU_LOG2));
+        let n_up = (cuw >> MIN_CU_LOG2) + (cuh >> MIN_CU_LOG2);
+        let n_left = n_up;
         let (x_scu, y_scu) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2);
         let dflt = 1i32 << (self.bdl() - 1);
         let plane = self.cur.planes.get(comp);
