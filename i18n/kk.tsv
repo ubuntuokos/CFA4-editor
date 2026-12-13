@@ -4255,6 +4255,17 @@ export.summary	Low	төмен
 	Tiles	Плиткалар
 	Band Direction	Жолақтар бағыты
 	Jitter Direction	Діріл бағыты
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Экран секіруі
+	Jumps per Second	Секундтағы секірулер
+	Wave Jitter	Толқынды діріл
+	Line Block	Жол блоктары
+	Band Height	Жолақ биіктігі
+	Analog Noise	Аналогтық шу
+	Digital Stripe	Цифрлық жолақ
+	Density	Тығыздық
+	Stripe Height	Цифрлық жолақ биіктігі
+	Color Intensity	Түс қарқындылығы
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Жартылай тон
 	Dither	Дизеринг
@@ -5218,6 +5229,8 @@ export.summary	Low	төмен
 	DVD menu	DVD мәзірі
 	Menu title	Мәзір атауы
 	Chapter menu	Тараулар мәзірі
+	DVD subtitles	DVD субтитрлері
+	Subtitle language (en)	Субтитр тілі (en)
 	System	Жүйе
 	Locations	Орындар
 	External Programs	Сыртқы бағдарламалар
@@ -5970,3 +5983,5 @@ export.summary	Low	төмен
 	Import External File	Сыртқы файлды импорттау
 	Import External File…	Сыртқы файлды импорттау…
 	Show origins	Шығу тегін көрсету
+	HLS ABR ladder	HLS ABR баспалдағы
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming баспалдағы: H.264 1080p, 720p, 480p және 360p (6, 3, 1,5 және 0,8 Мбит/с), AAC 160 кбит/с, 6 секундтық сегменттер; реттіліктен биік нұсқалар алынып тасталады

@@ -213,7 +213,14 @@ mod tests {
     use super::*;
 
     fn spec(chapters: usize) -> TitleSetSpec {
-        TitleSetSpec { timing: Timing::Pal, widescreen: false, width: 720, audio: Vec::new(), chapters: (0..chapters as u64).map(|c| c * 90_000).collect() }
+        TitleSetSpec {
+            timing: Timing::Pal,
+            widescreen: false,
+            width: 720,
+            audio: Vec::new(),
+            subtitles: Vec::new(),
+            chapters: (0..chapters as u64).map(|c| c * 90_000).collect(),
+        }
     }
 
     #[test]

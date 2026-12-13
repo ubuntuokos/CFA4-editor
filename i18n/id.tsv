@@ -4261,6 +4261,17 @@
 	Tiles	Petak
 	Band Direction	Arah Pita
 	Jitter Direction	Arah Getaran
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Lompatan Layar
+	Jumps per Second	Lompatan per Detik
+	Wave Jitter	Getaran Gelombang
+	Line Block	Blok Garis
+	Band Height	Tinggi Pita
+	Analog Noise	Derau Analog
+	Digital Stripe	Garis Digital
+	Density	Kepadatan
+	Stripe Height	Tinggi Garis
+	Color Intensity	Intensitas Warna
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftone
 	Dither	Dither
@@ -5224,6 +5235,8 @@
 	DVD menu	Menu DVD
 	Menu title	Judul menu
 	Chapter menu	Menu bab
+	DVD subtitles	Subtitel DVD
+	Subtitle language (en)	Bahasa subtitel (en)
 	System	Sistem
 	Locations	Lokasi
 	External Programs	Program Eksternal
@@ -5976,3 +5989,5 @@
 	Import External File	Impor File Eksternal
 	Import External File…	Impor File Eksternal…
 	Show origins	Tampilkan asal
+	HLS ABR ladder	Tangga HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Tangga HTTP Live Streaming: H.264 pada 1080p, 720p, 480p, dan 360p (6, 3, 1,5, dan 0,8 Mbps), AAC 160 kbps, segmen 6 detik; versi yang lebih tinggi dari sekuens dihilangkan

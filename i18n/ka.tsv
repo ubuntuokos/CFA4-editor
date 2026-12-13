@@ -4256,6 +4256,17 @@ export.summary	Low	დაბალი
 	Tiles	ფილები
 	Band Direction	ზოლების მიმართულება
 	Jitter Direction	კანკალის მიმართულება
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	ეკრანის ნახტომი
+	Jumps per Second	ნახტომები წამში
+	Wave Jitter	ტალღოვანი კანკალი
+	Line Block	ხაზების ბლოკები
+	Band Height	ზოლის სიმაღლე
+	Analog Noise	ანალოგური ხმაური
+	Digital Stripe	ციფრული ზოლი
+	Density	სიმკვრივე
+	Stripe Height	ციფრული ზოლის სიმაღლე
+	Color Intensity	ფერის ინტენსივობა
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	ნახევარტონი
 	Dither	დიზერინგი
@@ -5219,6 +5230,8 @@ export.summary	Low	დაბალი
 	DVD menu	DVD მენიუ
 	Menu title	მენიუს სათაური
 	Chapter menu	თავების მენიუ
+	DVD subtitles	DVD სუბტიტრები
+	Subtitle language (en)	სუბტიტრების ენა (en)
 	System	სისტემა
 	Locations	მდებარეობები
 	External Programs	გარე პროგრამები
@@ -5971,3 +5984,5 @@ export.summary	Low	დაბალი
 	Import External File	გარე ფაილის იმპორტი
 	Import External File…	გარე ფაილის იმპორტი…
 	Show origins	წარმოშობის ჩვენება
+	HLS ABR ladder	HLS ABR კიბე
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming კიბე: H.264 1080p, 720p, 480p და 360p (6, 3, 1,5 და 0,8 Mbps), AAC 160 kbps, 6-წამიანი სეგმენტები; მიმდევრობაზე მაღალი ვერსიები გამოტოვებულია

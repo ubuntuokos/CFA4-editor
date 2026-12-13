@@ -156,3 +156,31 @@ fn export_reports_first_then_writes_and_never_touches_the_source() {
     assert!(s.execute("scene3d.export", json!({"id": id, "format": "stl", "dir": od, "accept": true})).is_err());
     let _ = std::fs::remove_dir_all(&d);
 }
+
+const USDA: &str = "#usda 1.0\n(\n    upAxis = \"Z\"\n)\ndef Xform \"World\"\n{\n    def Mesh \"Tri\"\n    {\n        point3f[] points = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]\n        int[] faceVertexCounts = [3]\n        int[] faceVertexIndices = [0, 1, 2]\n    }\n}\n";
+
+/// U2: a `.usda` goes through the USD worker. Without the worker (the optional package) the import is refused
+/// with a message and the project is unchanged; with it (`CFA4_USD_IMPORT`, `CFA4_USD_ROOT`) the asset is listed,
+/// the Z-up stage is reported as unsupported, and `scene3d.check` re-reads it.
+#[test]
+fn usd_import_needs_the_worker_and_reports_what_it_dropped() {
+    let d = temp_dir("usd");
+    let f = d.join("scene.usda");
+    std::fs::write(&f, USDA).unwrap();
+    let mut s = Session::default();
+    let r = s.execute("scene3d.import", json!({"path": f.to_string_lossy()}));
+    if std::env::var_os(cfa4_usd_import::WORKER_ENV).is_none() && !std::path::Path::new(cfa4_usd_import::INSTALLED_WORKER).exists() {
+        let e = r.unwrap_err().to_string();
+        assert!(e.contains("OpenUSD worker"), "{e}");
+        assert!(s.project.scene3d.is_empty());
+    } else {
+        let r = r.unwrap();
+        let a = &r["asset"];
+        assert_eq!(a["format"], "usd");
+        assert_eq!(a["summary"]["triangles"], 1);
+        assert!(a["unsupported"].as_array().unwrap().iter().any(|u| u["code"] == "usd.up_axis"));
+        let id = r["id"].as_u64().unwrap();
+        assert_eq!(s.execute("scene3d.check", json!({"id": id})).unwrap()["results"][0]["status"], "ok");
+    }
+    let _ = std::fs::remove_dir_all(&d);
+}

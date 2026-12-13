@@ -4253,6 +4253,17 @@ export.summary	Low	низак
 	Tiles	Плочице
 	Band Direction	Смер трака
 	Jitter Direction	Смер подрхтавања
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скок слике
+	Jumps per Second	Скокова у секунди
+	Wave Jitter	Таласасто подрхтавање
+	Line Block	Блокови редова
+	Band Height	Висина појаса
+	Analog Noise	Аналогни шум
+	Digital Stripe	Дигитална пруга
+	Density	Густина
+	Stripe Height	Висина пруге
+	Color Intensity	Интензитет боје
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Распршивање
@@ -5216,6 +5227,8 @@ export.summary	Low	низак
 	DVD menu	DVD мени
 	Menu title	Наслов менија
 	Chapter menu	Мени поглавља
+	DVD subtitles	DVD титлови
+	Subtitle language (en)	Језик титлова (en)
 	System	Систем
 	Locations	Локације
 	External Programs	Спољни програми
@@ -5968,3 +5981,5 @@ export.summary	Low	низак
 	Import External File	Увези спољну датотеку
 	Import External File…	Увези спољну датотеку…
 	Show origins	Прикажи порекло
+	HLS ABR ladder	HLS ABR лествица
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming лествица: H.264 у 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Mbps), AAC 160 kbps, сегменти од 6 секунди; верзије више од секвенце се изостављају

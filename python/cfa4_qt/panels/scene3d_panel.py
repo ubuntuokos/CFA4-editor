@@ -1,7 +1,7 @@
 """Tools ▸ 3D Tools ▸ 3D Assets… (CFA4-OPENUSD-3D-001, U1-A6): the minimal asset panel.
 
 A non-modal window over the engine's ``scene3d.*`` commands: it lists the project's 3D assets
-(glTF, GLB, OBJ, STL), switches the route per asset (A: external EXR exchange, the default; B:
+(glTF, GLB, OBJ, STL, and USD through the separate USD worker when it is installed), switches the route per asset (A: external EXR exchange, the default; B:
 native), shows what the import did not carry over (the unsupported report) and each dependency's
 state, and relinks a missing or changed file. It holds no 3D logic and stores nothing itself:
 every change is an engine command, so it is undoable like any edit. 3D is per project: the window
@@ -36,7 +36,7 @@ from ..i18n import N_, fmt, tr
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 ROUTES = (("A", N_("A: external EXR exchange")), ("B", N_("B: native import")))
-FILTER = "3D assets (*.gltf *.glb *.obj *.stl);;All files (*)"
+FILTER = "3D assets (*.gltf *.glb *.obj *.stl *.usd *.usda *.usdc *.usdz);;All files (*)"
 EXPORT_FORMATS = (
     ("glb", "glTF binary (.glb)"),
     ("gltf", "glTF with .bin (.gltf)"),

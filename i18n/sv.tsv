@@ -4255,6 +4255,17 @@ export.summary	Low	låg
 	Tiles	Plattor
 	Band Direction	Bandriktning
 	Jitter Direction	Skakningsriktning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Bildhopp
+	Jumps per Second	Hopp per sekund
+	Wave Jitter	Vågskakning
+	Line Block	Radblock
+	Band Height	Bandhöjd
+	Analog Noise	Analogt brus
+	Digital Stripe	Digital rand
+	Density	Täthet
+	Stripe Height	Randhöjd
+	Color Intensity	Färgintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvton
 	Dither	Dithering
@@ -5218,6 +5229,8 @@ export.summary	Low	låg
 	DVD menu	DVD-meny
 	Menu title	Menytitel
 	Chapter menu	Kapitelmeny
+	DVD subtitles	DVD-undertexter
+	Subtitle language (en)	Undertextspråk (en)
 	System	System
 	Locations	Platser
 	External Programs	Externa program
@@ -5970,3 +5983,5 @@ export.summary	Low	låg
 	Import External File	Importera extern fil
 	Import External File…	Importera extern fil…
 	Show origins	Visa ursprung
+	HLS ABR ladder	HLS ABR-stege
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stege: H.264 i 1080p, 720p, 480p och 360p (6, 3, 1,5 och 0,8 Mbps), AAC 160 kbps, segment på 6 sekunder; versioner högre än sekvensen utelämnas

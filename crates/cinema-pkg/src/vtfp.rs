@@ -141,6 +141,10 @@ fn resources<'a, 'i>(seq: Node<'a, 'i>) -> impl Iterator<Item = Node<'a, 'i>> {
     child(seq, "ResourceList").into_iter().flat_map(|l| l.children()).filter(|c| c.is_element() && c.tag_name().name() == "Resource")
 }
 
+fn kind_clash(id: &str) -> Error {
+    Error::Cpl(format!("TrackId {id} is used by sequences of different types"))
+}
+
 /// The virtual tracks of a composition playlist, in order of first appearance.
 pub fn virtual_tracks(xml: &str) -> Result<Vec<VirtualTrack>> {
     let doc = parse(xml)?;
@@ -149,6 +153,7 @@ pub fn virtual_tracks(xml: &str) -> Result<Vec<VirtualTrack>> {
         let id = text(seq, "TrackId").and_then(uuid_text).ok_or_else(|| Error::Cpl(format!("{}: TrackId is not a UUID", seq.tag_name().name())))?;
         let count = resources(seq).count();
         match out.iter_mut().find(|t| t.track_id == id) {
+            Some(t) if t.kind != seq.tag_name().name() => return Err(kind_clash(&id)),
             Some(t) => t.resources = t.resources.saturating_add(count),
             None => out.push(VirtualTrack { track_id: id, kind: seq.tag_name().name().to_string(), resources: count }),
         }
@@ -258,12 +263,16 @@ fn timeline(xml: &str, track_id: &str) -> Result<Vec<Item>> {
     let want = uuid_text(track_id).ok_or_else(|| Error::Cpl(format!("track id is not a UUID: {track_id}")))?;
     let doc = parse(xml)?;
     let mut list: Vec<Item> = Vec::new();
-    let mut found = false;
+    let mut kind: Option<&str> = None;
     for seq in sequences(&doc)? {
         if text(seq, "TrackId").and_then(uuid_text).as_deref() != Some(want.as_str()) {
             continue;
         }
-        found = true;
+        let name = seq.tag_name().name();
+        if kind.is_some_and(|k| k != name) {
+            return Err(kind_clash(&want));
+        }
+        kind = Some(name);
         for res in resources(seq) {
             let next = item(res)?;
             let merged = list.last_mut().is_some_and(|prev| merge(prev, &next));
@@ -272,7 +281,7 @@ fn timeline(xml: &str, track_id: &str) -> Result<Vec<Item>> {
             }
         }
     }
-    if !found {
+    if kind.is_none() {
         return Err(Error::Cpl(format!("no virtual track {want}")));
     }
     let stereo = list.iter().filter(|i| matches!(i, Item::Stereo { .. })).count();

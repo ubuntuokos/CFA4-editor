@@ -63,6 +63,10 @@ pub enum MuxCodec {
     /// AC-3 frames: stream type 0x81 with the `AC-3` registration in transport streams, DVD
     /// private stream 1 sub-streams 0x80… in program streams.
     Ac3,
+    /// DVD subpicture units (2-bit run-length bitmaps with their display commands; program
+    /// streams only): private stream 1, sub-streams 0x20… in the order of the streams. Each
+    /// `write` is one whole subpicture unit; its pts is when it starts to show.
+    DvdSubpicture,
 }
 
 impl MuxCodec {
@@ -234,7 +238,7 @@ impl<W: Write> Muxer<W> {
             params.validate(streams.len()).map_err(|e| MuxError::Unsupported(e.to_string()))?;
         }
         let mut states = Vec::with_capacity(streams.len());
-        let (mut video, mut lpcm, mut mpa, mut ac3) = (0u8, 0u8, 0u8, 0u8);
+        let (mut video, mut lpcm, mut mpa, mut ac3, mut subp) = (0u8, 0u8, 0u8, 0u8, 0u8);
         for (k, &codec) in streams.iter().enumerate() {
             match (format, codec) {
                 (MuxFormat::Ps, MuxCodec::AacAdts | MuxCodec::H264 | MuxCodec::Hevc) => {
@@ -243,6 +247,10 @@ impl<W: Write> Muxer<W> {
                 (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::LpcmDvd { .. }) => {
                     return Err(MuxError::Unsupported("DVD LPCM is written to program streams only".into()));
                 }
+                (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::DvdSubpicture) => {
+                    return Err(MuxError::Unsupported("DVD subpictures are written to program streams only".into()));
+                }
+                (_, MuxCodec::DvdSubpicture) => subp += 1,
                 (_, MuxCodec::LpcmDvd { sample_rate, channels, bits }) => {
                     if lpcm_rate_code(sample_rate).is_none() || !(1..=8).contains(&channels) || lpcm_quant_code(bits).is_none() {
                         return Err(MuxError::Unsupported(format!("DVD LPCM has no {channels} channels of {bits} bits at {sample_rate} Hz")));
@@ -270,7 +278,7 @@ impl<W: Write> Muxer<W> {
             };
             states.push(StreamState { codec, pid: params.first_es_pid.wrapping_add(k as u16), cc: 0, last_dts: None, pstd, model });
         }
-        if video > 16 || lpcm > 8 || mpa > 16 || ac3 > 8 {
+        if video > 16 || lpcm > 8 || mpa > 16 || ac3 > 8 || subp > 32 {
             return Err(MuxError::Unsupported("too many streams of one kind".into()));
         }
         // the program_mux_rate field counts 50 bytes/s in 22 bits
@@ -345,8 +353,15 @@ impl<W: Write> Muxer<W> {
     /// afterwards (`cfa4-dvd`). No program end code. `streams[0]` is the video, the others AC-3,
     /// DVD LPCM or MPEG audio.
     pub fn new_dvd(out: W, streams: &[MuxCodec]) -> MuxResult<Self> {
-        if streams.first() != Some(&MuxCodec::Mpeg2Video) || streams.iter().skip(1).any(|c| c.is_video() || *c == MuxCodec::AacAdts) || streams.len() > 9 {
-            return Err(MuxError::Unsupported("a DVD-Video VOB has one MPEG-2 video stream and up to 8 AC-3, LPCM or MPEG audio streams".into()));
+        let subpictures = streams.iter().filter(|c| **c == MuxCodec::DvdSubpicture).count();
+        if streams.first() != Some(&MuxCodec::Mpeg2Video)
+            || streams.iter().skip(1).any(|c| c.is_video() || *c == MuxCodec::AacAdts)
+            || streams.len() - subpictures > 9
+            || subpictures > 32
+        {
+            return Err(MuxError::Unsupported(
+                "a DVD-Video VOB has one MPEG-2 video stream, up to 8 AC-3, LPCM or MPEG audio streams and up to 32 subpicture streams".into(),
+            ));
         }
         let mut m = Self::new(out, MuxFormat::Ps, streams, 10_080_000)?;
         m.dvd = true;
@@ -852,6 +867,7 @@ impl<W: Write> Muxer<W> {
                 MuxCodec::LpcmDvd { .. } => 0x80,
                 MuxCodec::MpegAudio => 0x04,
                 MuxCodec::Ac3 => 0x81,
+                MuxCodec::DvdSubpicture => 0x06,
             };
             let mut desc = Vec::new();
             if s.codec == MuxCodec::Ac3 {
@@ -913,6 +929,7 @@ impl<W: Write> Muxer<W> {
         let video_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::Mpeg2Video).count() as u8;
         let mpa_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::MpegAudio).count() as u8;
         let ac3_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::Ac3).count() as u8;
+        let subp_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::DvdSubpicture).count() as u8;
         if self.dvd {
             // the VOB starts with a navigation pack, and a GOP's first picture follows one
             // (audio that precedes the first picture stays in the first VOBU)
@@ -932,6 +949,7 @@ impl<W: Write> Muxer<W> {
             let sub_len = match codec {
                 MuxCodec::LpcmDvd { .. } => 7,
                 MuxCodec::Ac3 => 4,
+                MuxCodec::DvdSubpicture => 1,
                 _ => 0,
             };
             let room = PACK_SIZE - fixed - 9 - ts_len - sub_len;
@@ -968,6 +986,8 @@ impl<W: Write> Muxer<W> {
                 }
                 // sub-stream id, frame headers, first access unit pointer (after this field)
                 MuxCodec::Ac3 => vec![0x80 + ac3_index, 1, 0, 1],
+                // the sub-stream id, in every packet of the unit
+                MuxCodec::DvdSubpicture => vec![0x20 + subp_index],
                 _ => Vec::new(),
             };
             let unit = Unit { stream: u.stream, data: u.data.get(at..at + take).unwrap_or(&[]).to_vec(), pts: u.pts, dts: u.dts, key: u.key };
@@ -1033,7 +1053,7 @@ impl<W: Write> Muxer<W> {
 
     fn system_header(&self, out: &mut Vec<u8>) {
         let bound = (self.rate / 50) as u32;
-        let audio = self.streams.iter().filter(|s| s.codec != MuxCodec::Mpeg2Video).count() as u8;
+        let audio = self.streams.iter().filter(|s| s.codec != MuxCodec::Mpeg2Video && s.codec != MuxCodec::DvdSubpicture).count() as u8;
         let video = self.streams.iter().filter(|s| s.codec == MuxCodec::Mpeg2Video).count() as u8;
         // P-STD buffer bounds, one per stream id: the video buffer in 1024-byte units, 58 × 128
         // for private stream 1 (shared by every LPCM and AC-3 sub-stream)
@@ -1062,7 +1082,7 @@ impl<W: Write> Muxer<W> {
 
     /// Some stream goes into private stream 1 (DVD LPCM, AC-3).
     fn private_stream_1(&self) -> bool {
-        self.streams.iter().any(|s| matches!(s.codec, MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3))
+        self.streams.iter().any(|s| matches!(s.codec, MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture))
     }
 }
 
@@ -1071,7 +1091,7 @@ fn stream_id(codec: MuxCodec) -> u8 {
     match codec {
         MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Hevc => 0xE0,
         MuxCodec::AacAdts | MuxCodec::MpegAudio => 0xC0,
-        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 => 0xBD,
+        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture => 0xBD,
     }
 }
 

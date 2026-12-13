@@ -2,7 +2,7 @@
 //! `Idle → Starting → Recording → Stopping → Finalized`, and the failure branch
 //! `Recording → Interrupted → Recoverable → (Recovered | Quarantined)`.
 
-use crate::contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder};
+use crate::contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder, SharedExtent};
 use crate::events::Event;
 use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
@@ -52,20 +52,24 @@ pub struct Session<R: Recorder> {
     recorder: R,
     state: State,
     handle: Option<RecordHandle>,
-    extent: ExtentView,
+    extent: SharedExtent,
     log: Vec<(State, Event)>,
     report: Option<RecordReport>,
 }
 
 impl<R: Recorder> Session<R> {
     pub fn new(recorder: R) -> Self {
-        Session { recorder, state: State::Idle, handle: None, extent: ExtentView::default(), log: Vec::new(), report: None }
+        Session { recorder, state: State::Idle, handle: None, extent: SharedExtent::new(), log: Vec::new(), report: None }
     }
     pub fn state(&self) -> State {
         self.state
     }
     pub fn extent(&self) -> ExtentView {
-        self.extent
+        self.extent.view()
+    }
+    /// The shared boundary the editor's reader holds ([`crate::GrowingSource`]).
+    pub fn extent_handle(&self) -> SharedExtent {
+        self.extent.clone()
     }
     /// Every state entered, with the event it emitted, in order.
     pub fn log(&self) -> &[(State, Event)] {
@@ -106,7 +110,7 @@ impl<R: Recorder> Session<R> {
         if self.state != State::Recording {
             return Err(SessionError::IllegalTransition(self.state, State::Recording));
         }
-        self.extent.advance(available, frames);
+        self.extent.publish(available, frames);
         self.log.push((State::Recording, Event::GrowingMediaUpdated));
         Ok(())
     }

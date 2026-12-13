@@ -25,7 +25,7 @@ Design principles:
 
 ```text
  L6  apps/cfa4 · apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-system-helper
- L5  ui-egui · automation · store (cfa4-store) · tcsync-io · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs)
+ L5  ui-egui · automation · store (cfa4-store) · tcsync-io · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · media-ops (cfa4-media-ops)
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client
@@ -191,6 +191,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `gstreamer` | L5 | `cfa4-gstreamer`: optional GStreamer backend (feature `gstreamer`): installation probe with plugin licences, media discovery; supplements the Rust engine ([ADR 0002](adr/ADR-0002-gstreamer-backend.md), [README](../crates/gstreamer/README.md)) |
 | `ffmpeg` | L5 | `cfa4-ffmpeg`: FFmpeg (≥ `MIN_VERSION`, from `packaging/ffmpeg-version.env`; GPL-3 build) supplementary backend (feature `ffmpeg`): probe with licence and restricted-codec check, native-bit-depth decoding of what the engine cannot read yet, first fallback before GStreamer, `ffmpeg` route ([ADR 0005](adr/ADR-0005-media-backends.md), [README](../crates/ffmpeg/README.md)) |
 | `obs` | L5 | `cfa4-obs`: live studio core (CFA4-LIVE-STUDIO-001 S0–S1): the `StudioBackend` trait, scenes of still and moving layers (frame-ring feeds of a playing video and of the live graphics program), the libobs 33.0.1 binding (loaded at run time; `unsafe` only in `libobs::sys`, ADR 0001 addendum 2026-11-07; scenes of a CFA4 picture source registered from Rust), the pure-Rust software backend (the fallback and the reference compositor of a scene's layers), the shared-memory frame ring and the supervisor of `cfa4-studio-host` ([plan](plans/CFA4-LIVE-STUDIO-001.md), [README](../crates/obs/README.md)) |
+| `media-ops` | L5 | `cfa4-media-ops`: the allow-listed ffmpeg-skill operations (probe, check, scenes, cropdetect, look, loudness, cut, silence, export) as a Rust API with an isolated adapter: catalog, request format, path rules, plan (the exact `python3` argument vector and clean environment, staging names) and the `doctor` report; the skill is a separate process with CFA4's FFmpeg first on `PATH`, never imported; executing a plan is phase F2; no `unsafe`, no workspace dependencies ([plan](plans/CFA4-FFMPEG-SKILL-PLAN-001.md), [README](../crates/media-ops/README.md)) |
 | `tcsync-io` | L5 | `cfa4-tcsync-io`: external timecode sync devices: LTC in and out through cpal (a chosen channel of a chosen device), MIDI Timecode in and out through the ALSA sequencer (client `CFA4`, ports `Timecode In` / `Timecode Out`), and the `SyncManager` that opens what the settings ask for, feeds the chase and returns locate / stop for the player; used by `cfa4-cli serve` ([plan](plans/TIMECODE-SYNC-LTC-MTC-2026-11-11.md)) |
 | `surface` | L5 | `cfa4-surface`: control surface devices: discovery of ALSA sequencer MIDI ports (not System, Midi Through or CFA4's own clients) and of Contour ShuttlePRO / ShuttleXpress through `/sys/class/hidraw` (no read permission is reported, not hidden); reading MIDI from them (`midi_in::MidiReader`: its own sequencer client, hot-plugged ports included, a bounded queue that counts what it drops) and the jog/shuttle devices (`hid_in::HidReader`, one thread per `/dev/hidrawN`, `poll` through `rustix`; `ShuttleDecoder` turns the 5-byte reports into buttons, shuttle position and jog steps); used by `cfa4-cli serve` (`surface.devices`, `surface.monitor`, `surface.learn`, `surfaceAction`) for Settings ▸ Control Surfaces, its MIDI Monitor and its assignments (stored in the engine's `controlSurfaces` preferences, which turn a press into a command), the jog/shuttle profiles' speeds and steps, and faders and knobs on mixer strips (coalesced per pass); encoders and feedback come next ([ADR 0012](adr/ADR-0012-control-surface.md)) |
 | `surface-adapters` | L5 | `cfa4-surface-adapters`: hardware control surface adapter processes ([README](../crates/surface-adapters/README.md), [integration annex](plans/CFA4-HW-CONTROL-SURFACES-001-FINAL-1.1-CFA4-ILLESZTES.md)): the `cfa4-surface-adapter` JSON-lines wire protocol, the adapter loop (one task per device, a panic stays inside it), and the `mirabox-family` adapter (AJAZZ AKP153E and kin through mirajazz on async-hid), run as the child process `cfa4-cli surfaces --adapter mirabox-family` |
@@ -305,8 +306,14 @@ pub struct CommandSpec {
 - **Undo.** Edits go through `Session::edit(label, |project, state| …)` or
   `Session::edit_sequence(label, |seq, ctx, state| …)`. These clone the project, apply the closure,
   and on success push the old `Arc<Project>` with the label onto the undo stack (200 entries).
-  On error nothing changes. `edit.undo` and `edit.redo` swap snapshots. Thanks to structural sharing
-  a snapshot costs little.
+  On error nothing changes. `edit.undo` and `edit.redo` swap snapshots. A snapshot costs little
+  because the tracks of a sequence (`Sequence::{video,audio,submix}_tracks`) and the clips of a
+  track (`Track::items`) are `cfa4_project::Shared` values (an `Arc` with copy-on-write, serde
+  transparent): an edit copies only the track and the clips it changes through `&mut`, everything
+  else is shared with the previous snapshot. The undo history stays a stack of whole-project
+  snapshots, not deltas. Measured (release, 10 000 clips on one track): one edit 0.4 ms, about
+  44 KB per history entry (plan CFA4-UNDO-STRUCTURE-SHARING-001, S5/S7).
+  Keep in mind that any `&mut` access to a `Shared` value copies it if it is shared.
 - **Editor state** (`EditorState`: active sequence, playheads, selection, targeting, edit points…)
   is serde, so agents can read it with `state.inspect`.
 - **Events** (`ProjectChanged`, `Toast`, `OpenSequence`, `OpenSource`) are drained by frontends
