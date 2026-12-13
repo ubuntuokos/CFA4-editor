@@ -347,6 +347,8 @@ pub struct Decoder {
     aps_alf: Vec<Option<alf::AlfAps>>,
     /// Tag of the NAL unit being decoded.
     tag: i64,
+    /// The picture whose slices are being decoded.
+    prog: Option<slice::PicProg>,
 }
 
 impl Default for Decoder {
@@ -373,6 +375,7 @@ impl Decoder {
             ref_pic_gap_length: 1,
             aps_alf: vec![None; 32],
             tag: 0,
+            prog: None,
         }
     }
 

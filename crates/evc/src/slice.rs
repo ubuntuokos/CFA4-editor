@@ -145,6 +145,8 @@ pub(crate) struct Seq {
     /// `map_affine`: log2 size and position inside the coding unit of every unit of an affine coding unit.
     map_aff: Vec<u32>,
     cod_eco: Vec<u8>,
+    /// `map_tidx`: the tile of every 4x4 unit.
+    map_tidx: Vec<u8>,
     map_ipm: Vec<i8>,
     /// `ats_inter_info` of every 4x4 unit.
     map_ats: Vec<u8>,
@@ -195,6 +197,7 @@ impl Seq {
             map_scu: vec![0; f_scu],
             map_aff: vec![0; f_scu],
             cod_eco: vec![0; f_scu],
+            map_tidx: vec![0; f_scu],
             map_ipm: vec![-1; f_scu],
             map_ats: vec![0; f_scu],
             cu_mode: vec![0; f_scu],
@@ -213,6 +216,143 @@ impl Seq {
         }
         self.map_scu.get(i as usize).copied().unwrap_or(0)
     }
+
+    /// Whether the 4x4 units `a` and `b` are in the same tile.
+    fn same_tile(&self, a: usize, b: usize) -> bool {
+        self.map_tidx.get(a) == self.map_tidx.get(b)
+    }
+
+    /// `set_tile_info`: the tile of every 4x4 unit.
+    fn set_tiles(&mut self, tiles: &[Tile]) {
+        let ctu_scu = 1usize << (self.log2_ctu - MIN_CU_LOG2);
+        for (i, t) in tiles.iter().enumerate() {
+            let (x0, y0) = (t.x * ctu_scu, t.y * ctu_scu);
+            let (x1, y1) = (((t.x + t.w) * ctu_scu).min(self.w_scu), ((t.y + t.h) * ctu_scu).min(self.h_scu));
+            for y in y0..y1 {
+                for x in x0..x1 {
+                    if let Some(m) = self.map_tidx.get_mut(y * self.w_scu + x) {
+                        *m = i.min(255) as u8;
+                    }
+                }
+            }
+        }
+    }
+
+    /// A new tile starts: units decoded so far (of other tiles) are no neighbours
+    /// (xevd tests `map_tidx`; `clear_tile_cod_map` clears the parsing marks after a tile).
+    fn begin_tile(&mut self) {
+        for m in &mut self.map_scu {
+            *m &= !COD;
+        }
+        self.cod_eco.fill(0);
+    }
+}
+
+/// One tile: its first coding tree unit and its size in coding tree units.
+#[derive(Clone, Copy)]
+struct Tile {
+    x: usize,
+    y: usize,
+    w: usize,
+    h: usize,
+}
+
+type CuRec = (usize, usize, usize, usize, u8);
+
+/// A picture that is being decoded slice by slice.
+pub(crate) struct PicProg {
+    /// Coding tree units that are not decoded yet.
+    left: usize,
+    /// A leading picture that is not decoded.
+    skip: bool,
+    done: Vec<bool>,
+    /// The coding units of every tile in decoding order (for the deblocking filter).
+    cus: Vec<Vec<CuRec>>,
+    /// `alf_ctu_enable_flag` of every coding tree unit.
+    alf: Vec<u8>,
+}
+
+/// The tiles of the picture (`set_tile_info`).
+fn tile_layout(pps: &crate::params::Pps, w_lcu: usize, h_lcu: usize) -> Result<Vec<Tile>, Error> {
+    let (cols, rows) = (pps.num_tile_columns_minus1 as usize + 1, pps.num_tile_rows_minus1 as usize + 1);
+    if cols > w_lcu || rows > h_lcu || cols * rows > 255 {
+        return Err(Error::Malformed("more tiles than coding tree units"));
+    }
+    let sizes = |n: usize, total: usize, minus1: &[u32], uniform: bool| -> Result<Vec<usize>, Error> {
+        let mut v = Vec::with_capacity(n);
+        if uniform {
+            for i in 0..n {
+                v.push(((i + 1) * total) / n - (i * total) / n);
+            }
+        } else {
+            let mut sum = 0usize;
+            for i in 0..n - 1 {
+                let l = minus1.get(i).copied().ok_or(Error::Malformed("tile size missing"))? as usize + 1;
+                sum = sum.saturating_add(l);
+                v.push(l);
+            }
+            if sum >= total {
+                return Err(Error::Malformed("tiles larger than the picture"));
+            }
+            v.push(total - sum);
+        }
+        Ok(v)
+    };
+    let uniform = pps.uniform_tile_spacing_flag || pps.single_tile_in_pic_flag;
+    let col_w = sizes(cols, w_lcu, &pps.tile_column_width_minus1, uniform)?;
+    let row_h = sizes(rows, h_lcu, &pps.tile_row_height_minus1, uniform)?;
+    let mut tiles = Vec::with_capacity(cols * rows);
+    let mut y = 0;
+    for &h in &row_h {
+        let mut x = 0;
+        for &w in &col_w {
+            tiles.push(Tile { x, y, w, h });
+            x += w;
+        }
+        y += h;
+    }
+    if tiles.iter().any(|t| t.w == 0 || t.h == 0) {
+        return Err(Error::Malformed("empty tile"));
+    }
+    Ok(tiles)
+}
+
+/// The tiles of a slice in coding order (`tile_in_slice`).
+fn tiles_in_slice(sh: &crate::params::Sh, pps: &crate::params::Pps, tile_cnt: usize) -> Result<Vec<usize>, Error> {
+    let w_tile = pps.num_tile_columns_minus1 as usize + 1;
+    let first = sh.first_tile_id as usize;
+    let mut v = Vec::new();
+    if sh.single_tile_in_slice_flag {
+        v.push(if pps.single_tile_in_pic_flag { 0 } else { first });
+    } else if !sh.arbitrary_slice_flag {
+        let last = sh.last_tile_id as usize;
+        let (fc, lc) = (first % w_tile, last % w_tile);
+        let mut delta = last as isize - first as isize;
+        if last < first {
+            delta += if fc > lc { (tile_cnt + w_tile) as isize } else { tile_cnt as isize };
+        } else if fc > lc {
+            delta += w_tile as isize;
+        }
+        let delta = usize::try_from(delta).map_err(|_| Error::Malformed("slice tile range"))?;
+        let (ws, hs) = (delta % w_tile + 1, delta / w_tile + 1);
+        let (r0, c0) = (first / w_tile, first % w_tile);
+        let rows = tile_cnt / w_tile;
+        for i in 0..hs {
+            for j in 0..ws {
+                v.push(((r0 + i) % rows) * w_tile + (c0 + j) % w_tile);
+            }
+        }
+    } else {
+        v.push(first);
+        for &d in &sh.delta_tile_id_minus1 {
+            let prev = v.last().copied().unwrap_or(0);
+            v.push(prev.saturating_add(d as usize).saturating_add(1));
+        }
+    }
+    if v.iter().any(|&t| t >= tile_cnt) {
+        return Err(Error::Malformed("tile index out of range"));
+    }
+    Ok(v)
 }
 
 /// `xevdm_check_ats_inter_info_coded`.
@@ -405,6 +545,8 @@ struct Ctx<'a> {
     refp: &'a [[Refp; 2]; MAX_REFS],
     num_refp: [usize; 2],
     poc: i32,
+    /// `loop_filter_across_tiles_enabled_flag`.
+    across: bool,
     core: Core,
 }
 
@@ -421,33 +563,58 @@ impl Decoder {
         let nut = hdr.nal_type;
         let is_idr = nut == NUT_IDR;
         if sps.main {
-            if !pps.single_tile_in_pic_flag {
-                return Err(Error::Unsupported("several tiles or slices per picture"));
-            }
             crate::params::slice_header_main(&mut bs, &sps, &pps, &mut self.sh, nut)?;
         } else {
             crate::params::slice_header(&mut bs, &sps, &pps, &mut self.sh, nut)?;
         }
+        let (w_lcu, h_lcu) = match self.seq.as_ref() {
+            Some(q) => (q.w_lcu, q.h_lcu),
+            None => return Err(Error::Malformed("slice before the parameter sets")),
+        };
+        let tiles = if sps.main { tile_layout(&pps, w_lcu, h_lcu)? } else { vec![Tile { x: 0, y: 0, w: w_lcu, h: h_lcu }] };
+        let in_slice = if sps.main { tiles_in_slice(&self.sh, &pps, tiles.len())? } else { vec![0] };
+        let first_slice = self.prog.is_none();
+        let mut prog = match self.prog.take() {
+            Some(p) => p,
+            None => {
+                PicProg { left: w_lcu * h_lcu, skip: false, done: vec![false; tiles.len()], cus: vec![Vec::new(); tiles.len()], alf: vec![1u8; w_lcu * h_lcu] }
+            }
+        };
+        if prog.done.len() != tiles.len() {
+            return Err(Error::Malformed("tile layout changed inside a picture"));
+        }
         let tid = hdr.temporal_id;
         let slice_ref_flag = if sps.tools.pocs { true } else { tid == 0 || u32::from(tid) < sps.log2_sub_gop_length };
-        if sps.main {
-            self.poc.derive_main(&sps, &self.sh, tid, is_idr)?;
-        } else if is_idr {
-            self.poc.prev_doc_offset = -1;
-            self.poc.prev_poc_val = 0;
-            self.poc.poc_val = 0;
-        } else {
-            self.poc.derive(tid, sps.log2_sub_gop_length)?;
+        if first_slice {
+            if sps.main {
+                self.poc.derive_main(&sps, &self.sh, tid, is_idr)?;
+            } else if is_idr {
+                self.poc.prev_doc_offset = -1;
+                self.poc.prev_poc_val = 0;
+                self.poc.poc_val = 0;
+            } else {
+                self.poc.derive(tid, sps.log2_sub_gop_length)?;
+            }
         }
         let poc = self.poc.poc_val;
         let slice_type = self.sh.slice_type;
-        if !is_idr && slice_type == SLICE_I && self.pic_cnt == 0 {
-            self.cra_start_poc = poc;
-        } else if is_idr {
-            self.cra_start_poc = -1;
+        if first_slice {
+            if !is_idr && slice_type == SLICE_I && self.pic_cnt == 0 {
+                self.cra_start_poc = poc;
+            } else if is_idr {
+                self.cra_start_poc = -1;
+            }
+            // Leading pictures of a random access point cannot be decoded.
+            prog.skip = self.cra_start_poc >= 0 && poc < self.cra_start_poc && !is_idr && slice_type != SLICE_I;
         }
-        if self.cra_start_poc >= 0 && poc < self.cra_start_poc && !is_idr && slice_type != SLICE_I {
-            // Leading picture of a random access point that cannot be decoded.
+        if prog.skip {
+            for &t in &in_slice {
+                let n = tiles.get(t).map_or(0, |t| t.w * t.h);
+                prog.left = prog.left.saturating_sub(n);
+            }
+            if prog.left > 0 {
+                self.prog = Some(prog);
+            }
             return Ok(false);
         }
         if slice_type == SLICE_I {
@@ -462,18 +629,23 @@ impl Decoder {
         let Some(seq) = self.seq.as_mut() else {
             return Err(Error::Malformed("slice before the parameter sets"));
         };
-        seq.map_scu.fill(0);
-        seq.map_aff.fill(0);
-        seq.cod_eco.fill(0);
-        seq.cu_mode.fill(0);
+        if first_slice {
+            seq.map_scu.fill(0);
+            seq.map_aff.fill(0);
+            seq.cod_eco.fill(0);
+            seq.cu_mode.fill(0);
+            seq.set_tiles(&tiles);
+        }
         let (w, h, chroma, f_scu) = (seq.w, seq.h, seq.chroma, seq.w_scu * seq.h_scu);
         let id = self.dpb.get_empty(|| new_pic(w, h, chroma, f_scu))?;
         // Every reference picture by id; the current one is taken out.
         let (cur, refs) = split_arena(&mut self.dpb.arena, id)?;
-        cur.map_refi.fill([-1, -1]);
+        if first_slice {
+            cur.map_refi.fill([-1, -1]);
+            cur.map_mv.fill([[0; 2]; 2]);
+            cur.map_umv.fill([[0; 2]; 2]);
+        }
         cur.tag = self.tag;
-        cur.map_mv.fill([[0; 2]; 2]);
-        cur.map_umv.fill([[0; 2]; 2]);
         let base = self.chroma_qp_base;
         let table = self.chroma_qp;
         let chroma_map = move |i: usize, qp: i32| -> i32 {
@@ -531,6 +703,7 @@ impl Decoder {
             refp: &self.refp,
             num_refp: self.dpb.num_refp,
             poc,
+            across: pps.loop_filter_across_tiles_enabled_flag,
             core: Core {
                 qp_y: self.sh.qp + 6 * (sps.bit_depth_luma as i32 - 8),
                 qp_u: chroma_map(0, self.sh.qp_u) + 6 * bdc_m8,
@@ -544,32 +717,65 @@ impl Decoder {
                 ..Core::default()
             },
         };
-        let mut sbac = Sbac::new(bs, slice_type, self.sh.qp, sps.tools.cm_init);
-        let mut cus: Vec<(usize, usize, usize, usize, u8)> = Vec::new();
-        let n_ctu = cx.seq.w_lcu * cx.seq.h_lcu;
-        let mut alf_flags = vec![1u8; n_ctu];
-        for lcu in 0..n_ctu {
-            if self.sh.alf_on && self.sh.is_ctb_alf_on {
-                alf_flags[lcu] = sbac.bin_ctx(Model::AlfCtb) as u8;
+        let log2_ctu = cx.seq.log2_ctu;
+        let base = bs.clone();
+        let mut offset = 0usize;
+        for (k, &ti) in in_slice.iter().enumerate() {
+            let Some(&tile) = tiles.get(ti) else { return Err(Error::Malformed("tile index out of range")) };
+            if prog.done.get(ti).copied().unwrap_or(true) {
+                return Err(Error::Malformed("tile coded twice"));
             }
-            let log2_ctu = cx.seq.log2_ctu;
-            if cx.hmvp && lcu % cx.seq.w_lcu == 0 {
-                cx.history.clear();
+            if let Some(d) = prog.done.get_mut(ti) {
+                *d = true;
             }
-            let x = (lcu % cx.seq.w_lcu) << log2_ctu;
-            let y = (lcu / cx.seq.w_lcu) << log2_ctu;
-            cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, CONS_ALL, &mut cus)?;
-            sbac.check()?;
-        }
-        if sbac.bin_trm()? != 1 {
-            return Err(Error::Malformed("missing end of tile"));
-        }
-        // cabac_zero_words: the rest must be zero.
-        while sbac.bs.left() >= 16 {
-            if sbac.bs.bits(16) != 0 {
-                return Err(Error::Malformed("data after the end of the tile"));
+            if k > 0 {
+                let e = self.sh.entry_point_offset_minus1.get(k - 1).copied().ok_or(Error::Malformed("missing tile entry point"))?;
+                offset = offset.saturating_add(e as usize).saturating_add(1);
             }
+            // A tile is coded on its own: fresh contexts, QP prediction and availability.
+            cx.core.qp_prev_eco = self.sh.qp;
+            cx.seq.begin_tile();
+            let mut sbac = Sbac::new(base.offset(offset), slice_type, self.sh.qp, sps.tools.cm_init);
+            for cy in tile.y..tile.y + tile.h {
+                for cxx in tile.x..tile.x + tile.w {
+                    let lcu = cy * w_lcu + cxx;
+                    if self.sh.alf_on && self.sh.is_ctb_alf_on {
+                        let f = sbac.bin_ctx(Model::AlfCtb) as u8;
+                        if let Some(a) = prog.alf.get_mut(lcu) {
+                            *a = f;
+                        }
+                    }
+                    if cx.hmvp && cxx == tile.x {
+                        cx.history.clear();
+                    }
+                    let (x, y) = (cxx << log2_ctu, cy << log2_ctu);
+                    let cus = prog.cus.get_mut(ti).ok_or(Error::Malformed("tile index out of range"))?;
+                    cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, CONS_ALL, cus)?;
+                    sbac.check()?;
+                }
+            }
+            if sbac.bin_trm()? != 1 {
+                return Err(Error::Malformed("missing end of tile"));
+            }
+            if k + 1 == in_slice.len() {
+                // cabac_zero_words: the rest must be zero.
+                while sbac.bs.left() >= 16 {
+                    if sbac.bs.bits(16) != 0 {
+                        return Err(Error::Malformed("data after the end of the tile"));
+                    }
+                }
+            }
+            prog.left = prog.left.saturating_sub(tile.w * tile.h);
         }
+        if prog.left > 0 {
+            self.prog = Some(prog);
+            return Ok(false);
+        }
+        let cus: Vec<(usize, usize, usize, usize, u8)> = std::mem::take(&mut prog.cus).into_iter().flatten().collect();
+        let alf_flags = std::mem::take(&mut prog.alf);
+        let (aw, ah) = (cx.seq.w_scu * 4, cx.seq.h_scu * 4);
+        let alf_tiles: Vec<[usize; 4]> =
+            tiles.iter().map(|t| [t.x << log2_ctu, t.y << log2_ctu, ((t.x + t.w) << log2_ctu).min(aw), ((t.y + t.h) << log2_ctu).min(ah)]).collect();
         if self.sh.deblocking_filter_on {
             cx.deblock(&cus, false);
             cx.deblock(&cus, true);
@@ -594,6 +800,7 @@ impl Decoder {
                 ctu_log2: sps.log2_ctu,
                 bit_depth: sps.bit_depth_luma,
                 across: pps.loop_filter_across_tiles_enabled_flag,
+                tiles: &alf_tiles,
             };
             crate::alf::apply(&mut cx.cur.planes, &s);
         }
@@ -730,7 +937,7 @@ impl Ctx<'_> {
             let (x_scu, y_scu, scuw) = (x >> MIN_CU_LOG2, y >> MIN_CU_LOG2, cuw >> MIN_CU_LOG2);
             let scup = y_scu * s.w_scu + x_scu;
             let nb = [
-                (y_scu > 0).then(|| scup - s.w_scu),
+                (y_scu > 0 && s.same_tile(scup, scup - s.w_scu)).then(|| scup - s.w_scu),
                 (x_scu > 0 && s.cod_eco.get(scup - 1).is_some_and(|&c| c != 0)).then(|| scup - 1),
                 (x_scu + scuw < s.w_scu && s.cod_eco.get(scup + scuw).is_some_and(|&c| c != 0)).then(|| scup + scuw),
             ];
@@ -1715,7 +1922,7 @@ impl Ctx<'_> {
             avail |= AV_LE;
         }
         if y_scu > 0 {
-            if nif(s.scu(p - w)) && not_ibc(s.scu(p - w)) {
+            if nif(s.scu(p - w)) && not_ibc(s.scu(p - w)) && s.same_tile(scup, scup - s.w_scu) {
                 avail |= AV_UP;
             }
             let ur = s.scu(p - w + n);
@@ -2438,7 +2645,7 @@ impl Ctx<'_> {
         let ifm = |k: usize| s.map_scu.get(k).is_some_and(|m| m & IF != 0);
         let av_le = x_scu > 0 && cod(scup - 1);
         let av_lo_le = av_le && y_scu + nh < h_scu && cod(scup + w_scu * nh - 1);
-        let av_up = y_scu > 0;
+        let av_up = y_scu > 0 && s.same_tile(scup, scup - w_scu);
         let av_up_le = y_scu > 0 && x_scu > 0 && cod(scup - w_scu - 1);
         let av_up_ri = y_scu > 0 && x_scu + n < w_scu && cod(scup - w_scu + n);
         let av_ri = x_scu + n < w_scu && cod(scup + n);
@@ -2873,30 +3080,22 @@ impl Ctx<'_> {
     /// The deblocking pass over the picture, vertical edges first, then
     /// horizontal ones (`xevd_deblock`, one task).
     fn deblock(&mut self, cus: &[(usize, usize, usize, usize, u8)], hor: bool) {
-        let w_scu = self.seq.w_scu;
-        let rows_per_ctu = (1usize << self.seq.log2_ctu) >> MIN_CU_LOG2;
-        let mut i = 0usize;
-        for row in 0..self.seq.h_lcu {
-            let t = row * rows_per_ctu;
-            let b = ((row + 1) * rows_per_ctu).min(self.seq.h_scu);
-            for k in t * w_scu..b * w_scu {
-                if let Some(m) = self.seq.map_scu.get_mut(k) {
-                    *m &= !COD;
-                }
-            }
-            // Coding units are stored in decoding order, CTU row by row.
-            while let Some(&(x, y, cuw, cuh, tt)) = cus.get(i) {
-                if y >> self.seq.log2_ctu != row {
-                    break;
-                }
-                if hor {
-                    self.deblock_cu_hor(x, y, cuw, cuh, tt);
-                } else {
-                    self.deblock_cu_ver(x, y, cuw, cuh, tt);
-                }
-                i += 1;
+        for m in &mut self.seq.map_scu {
+            *m &= !COD;
+        }
+        // The coding units are in tile order, in decoding order inside each tile.
+        for &(x, y, cuw, cuh, tt) in cus {
+            if hor {
+                self.deblock_cu_hor(x, y, cuw, cuh, tt);
+            } else {
+                self.deblock_cu_ver(x, y, cuw, cuh, tt);
             }
         }
+    }
+
+    /// An edge between the units `a` and `b` is filtered inside a tile, and across tiles when allowed.
+    fn edge_ok(&self, a: usize, b: usize) -> bool {
+        self.across || self.seq.same_tile(a, b)
     }
 
     /// The row of `DF_ST` for the edge between SCUs `a` and `b` (`get_tbl_qp_to_st`).
@@ -3110,7 +3309,7 @@ impl Ctx<'_> {
     fn addb_cu_hor(&mut self, x: usize, y: usize, cuw: usize, cuh: usize, tt: u8) {
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
-        if y.is_multiple_of(8) && y > 0 {
+        if y.is_multiple_of(8) && y > 0 && self.edge_ok(t, t - w_scu) {
             for i in 0..cuw >> MIN_CU_LOG2 {
                 let bs = self.addb_bs(t + i, t + i - w_scu, x + 4 * i, y, x + 4 * i, y - 1);
                 self.addb_segment(false, x + 4 * i, y, t + i, bs, tt);
@@ -3126,10 +3325,10 @@ impl Ctx<'_> {
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         let cod = |s: &Self, k: usize| s.seq.map_scu.get(k).is_some_and(|m| m & COD != 0);
         let mut edges = Vec::new();
-        if x.is_multiple_of(8) && x > 0 && cod(self, t - 1) {
+        if x.is_multiple_of(8) && x > 0 && cod(self, t - 1) && self.edge_ok(t, t - 1) {
             edges.push((x, 0usize));
         }
-        if (x + cuw).is_multiple_of(8) && x + cuw < self.seq.w && cod(self, t + n) {
+        if (x + cuw).is_multiple_of(8) && x + cuw < self.seq.w && cod(self, t + n) && self.edge_ok(t, t + n) {
             edges.push((x + cuw, n));
         }
         for (ex, off) in edges {
@@ -3149,7 +3348,7 @@ impl Ctx<'_> {
         }
         let w_scu = self.seq.w_scu;
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
-        if y > 0 {
+        if y > 0 && self.edge_ok(t, t - w_scu) {
             for i in 0..cuw >> MIN_CU_LOG2 {
                 let tbl = self.edge_strength(t + i, t + i - w_scu);
                 let qp = ((self.seq.map_scu.get(t + i).copied().unwrap_or(0) >> 16) & 0x7F) as i32;
@@ -3191,10 +3390,10 @@ impl Ctx<'_> {
         let t = (y >> MIN_CU_LOG2) * w_scu + (x >> MIN_CU_LOG2);
         let cod = |s: &Self, k: usize| s.seq.map_scu.get(k).is_some_and(|m| m & COD != 0);
         let mut edges = Vec::new();
-        if x > 0 && cod(self, t - 1) {
+        if x > 0 && cod(self, t - 1) && self.edge_ok(t, t - 1) {
             edges.push((x, 0usize));
         }
-        if x + cuw < self.seq.w && cod(self, t + n) {
+        if x + cuw < self.seq.w && cod(self, t + n) && self.edge_ok(t, t + n) {
             edges.push((x + cuw, n));
         }
         for (ex, off) in edges {

@@ -167,6 +167,13 @@ const IBC_MODECONS: &str =
     "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0,cb_max=6";
 const IBC_ALL: &str =
     "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0";
+/// Tiles and slices (`tile_cols`/`tile_rows`/`slices`/`lf_across` are test-patch keys, see scripts/ci/xeve-tools-env.patch).
+const TILE_BARE: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=0,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0,tile_cols=2,tile_rows=2,tile_uniform=1,slices=1,lf_across=1";
+const TILE_ALL: &str = "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0,tile_cols=2,tile_rows=2,tile_uniform=1,slices=1,lf_across=1";
+const TILE_ALL_NOACROSS: &str = "btt=1,suco=1,amvr=1,mmvd=1,affine=1,dmvr=1,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=1,dra=0,tile_cols=2,tile_rows=2,tile_uniform=1,slices=1,lf_across=0";
+const TILE_NONUNI: &str = "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0,tile_cols=3,tile_rows=2,tile_uniform=0,col_w=1;2,row_h=1,slices=1,lf_across=1";
+/// (xeve v0.7.1 aborts on `alf=1` with several slices, so the slice case has no adaptive loop filter.)
+const TILE_SLICES: &str = "btt=1,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=0,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=1,ats=1,ibc=0,dra=0,tile_cols=2,tile_rows=2,tile_uniform=1,slices=2,slice_tiles=0;1;2;3,lf_across=1";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -341,6 +348,13 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_ibc_sc_all_ra_b7", size: (192, 128), frames: 17, tools: IBC_ALL, args: &["-b", "7"] },
     Enc { name: "m_ibc_sc_odd_q36", size: (198, 110), frames: 12, tools: IBC_ALL, args: &["-b", "3", "-I", "8", "-q", "36"] },
     Enc { name: "m_ibc_ra_b7", size: (192, 128), frames: 17, tools: IBC_ALL, args: &["-b", "7"] },
+    // CB-17.2u: tiles and slices
+    Enc { name: "m_tile_bare_intra_q27", size: (192, 128), frames: 3, tools: TILE_BARE, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_tile_bare_ld_q30", size: (192, 128), frames: 8, tools: TILE_BARE, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_tile_all_ra_b7", size: (192, 128), frames: 17, tools: TILE_ALL, args: &["-b", "7"] },
+    Enc { name: "m_tile_noacross_ra_b7", size: (192, 128), frames: 17, tools: TILE_ALL_NOACROSS, args: &["-b", "7"] },
+    Enc { name: "m_tile_nonuni_ld_q30", size: (198, 110), frames: 8, tools: TILE_NONUNI, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_tile_slices_ld_q30", size: (192, 128), frames: 8, tools: TILE_SLICES, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 

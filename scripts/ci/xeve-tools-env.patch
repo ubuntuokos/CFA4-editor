@@ -1,8 +1,8 @@
 diff --git a/src_main/xevem.c b/src_main/xevem.c
-index 77a219d..6adf123 100644
+index 77a219d..5730b7b 100644
 --- a/src_main/xevem.c
 +++ b/src_main/xevem.c
-@@ -1108,6 +1108,37 @@ int xeve_param_default(XEVE_PARAM *param)
+@@ -1108,6 +1108,44 @@ int xeve_param_default(XEVE_PARAM *param)
      return xeve_param_init(param);
  }
  
@@ -34,13 +34,20 @@ index 77a219d..6adf123 100644
 +        T("tris_max", framework_tris_max) T("tris_min", framework_tris_min)
 +        T("suco_max", framework_suco_max) T("suco_min", framework_suco_min)
 +#undef T
++#define T(n, f) if(strcmp(tok, n) == 0) param->f = v;
++        T("tile_cols", tile_columns) T("tile_rows", tile_rows) T("tile_uniform", tile_uniform_spacing_flag)
++        T("slices", num_slice_in_pic) T("lf_across", loop_filter_across_tiles_enabled_flag) T("arbitrary", arbitrary_slice_flag)
++#undef T
++#define S(n, f) if(strcmp(tok, n) == 0) { char *q; strncpy(param->f, eq + 1, sizeof(param->f) - 1); param->f[sizeof(param->f) - 1] = 0; for(q = param->f; *q; q++) if(*q == ';') *q = ' '; }
++        S("col_w", tile_column_width_array) S("row_h", tile_row_height_array) S("slice_tiles", num_remaining_tiles_in_slice_minus1)
++#undef S
 +    }
 +}
 +
  int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
  {
      if(preset == XEVE_PRESET_DEFAULT) {
-@@ -1281,6 +1312,7 @@ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
+@@ -1281,6 +1319,7 @@ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
          }
      }
  

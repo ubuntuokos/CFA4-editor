@@ -200,14 +200,17 @@ fn recon_chroma(a: &AlfAps) -> [i32; 7] {
 struct Tmp<'a> {
     d: &'a [u16],
     stride: usize,
-    w: usize,
-    h: usize,
+    /// The tile this copy stands for: the sides repeat its edge samples (`alf_copy_and_extend_tile`).
+    x0: usize,
+    y0: usize,
+    x1: usize,
+    y1: usize,
 }
 
 impl Tmp<'_> {
     fn get(&self, x: isize, y: isize) -> i32 {
-        let xx = x.clamp(0, self.w as isize - 1) as usize;
-        let yy = y.clamp(0, self.h as isize - 1) as usize;
+        let xx = x.clamp(self.x0 as isize, self.x1 as isize - 1) as usize;
+        let yy = y.clamp(self.y0 as isize, self.y1 as isize - 1) as usize;
         i32::from(self.d.get(yy * self.stride + xx).copied().unwrap_or(0))
     }
 }
@@ -273,10 +276,12 @@ impl Local {
     }
 }
 
-/// `tile_boundary_check` for a picture that is one tile: which sides of the unit have neighbours.
-fn availability(x: usize, y: usize, bw: usize, bh: usize, w: usize, h: usize, across: bool) -> [bool; 4] {
-    let (x_r, y_r) = if across { (w as isize - 1, h as isize - 1) } else { (w.div_ceil(4) as isize * 4, h.div_ceil(4) as isize * 4) };
-    [x != 0, (x + bw) as isize != x_r, y != 0, (y + bh) as isize != y_r]
+/// `tile_boundary_check`: which sides of the unit have neighbours. Without filtering across tiles the
+/// bounds are those of the tile; with it they are the picture's (the right and bottom ones one short, as in xevd).
+fn availability(x: usize, y: usize, bw: usize, bh: usize, w: usize, h: usize, across: bool, tile: [usize; 4]) -> [bool; 4] {
+    let (x_l, y_l, x_r, y_r) =
+        if across { (0, 0, w as isize - 1, h as isize - 1) } else { (tile[0] as isize, tile[1] as isize, tile[2] as isize, tile[3] as isize) };
+    [x as isize != x_l, (x + bw) as isize != x_r, y as isize != y_l, (y + bh) as isize != y_r]
 }
 
 /// `alf_derive_classification_blk` for the 4x4 block at `(bx, by)`.
@@ -328,6 +333,8 @@ pub(crate) struct AlfSlice<'a> {
     pub(crate) bit_depth: u32,
     /// `loop_filter_across_tiles_enabled_flag`.
     pub(crate) across: bool,
+    /// The tiles as sample rectangles `[x_left, y_top, x_right, y_bottom]`, right and bottom clipped to the 4-aligned picture.
+    pub(crate) tiles: &'a [[usize; 4]],
 }
 
 /// `alf_process`: filters the (deblocked) picture in place.
@@ -345,72 +352,77 @@ pub(crate) fn apply(planes: &mut [Plane], s: &AlfSlice<'_>) {
         [0, 3, 2, 1, 8, 7, 6, 5, 4, 9, 10, 11, 12],
         [9, 8, 10, 4, 3, 7, 11, 5, 1, 0, 2, 6, 12],
     ];
-    for cy in (0..h).step_by(ctu) {
-        for cx in (0..w).step_by(ctu) {
-            let idx = (cy >> s.ctu_log2) * w_lcu + (cx >> s.ctu_log2);
-            let (bw, bh) = ((w - cx).min(ctu), (h - cy).min(ctu));
-            let av = availability(cx, cy, bw, bh, w, h, s.across);
-            if s.ctu_flags.get(idx).copied().unwrap_or(1) != 0
-                && let (Some(pl), Some(src)) = (planes.first_mut(), copies.first())
-            {
-                let t = Tmp { d: src, stride: pl.stride, w: pl.w, h: pl.h };
-                let g = Local::build(&t, cx, cy, bw, bh, av);
-                for by in (0..bh).step_by(4) {
-                    for bx in (0..bw).step_by(4) {
-                        let cl = classify(&g, bx, by, s.bit_depth);
-                        let trans = usize::from(cl & 3);
-                        let set = &luma_coef[usize::from((cl >> 2) & 0x1F).min(NUM_CLASSES - 1)];
-                        let mut f = [0i32; 13];
-                        for (i, v) in f.iter_mut().enumerate() {
-                            *v = set[L[trans][i]];
-                        }
-                        for y in by..(by + 4).min(bh) {
-                            for x in bx..(bx + 4).min(bw) {
-                                let p = |dx: isize, dy: isize| g.at(x as isize + dx, y as isize + dy);
-                                let mut sum = f[0] * (p(0, 3) + p(0, -3));
-                                sum += f[1] * (p(1, 2) + p(-1, -2));
-                                sum += f[2] * (p(0, 2) + p(0, -2));
-                                sum += f[3] * (p(-1, 2) + p(1, -2));
-                                sum += f[4] * (p(2, 1) + p(-2, -1));
-                                sum += f[5] * (p(1, 1) + p(-1, -1));
-                                sum += f[6] * (p(0, 1) + p(0, -1));
-                                sum += f[7] * (p(-1, 1) + p(1, -1));
-                                sum += f[8] * (p(-2, 1) + p(2, -1));
-                                sum += f[9] * (p(3, 0) + p(-3, 0));
-                                sum += f[10] * (p(2, 0) + p(-2, 0));
-                                sum += f[11] * (p(1, 0) + p(-1, 0));
-                                sum += f[12] * p(0, 0);
-                                let v = ((sum + 256) >> 9).clamp(0, max);
-                                if let Some(d) = pl.data.get_mut((cy + y) * pl.stride + cx + x) {
-                                    *d = v as u16;
+    let whole = [[0, 0, w.div_ceil(4) * 4, h.div_ceil(4) * 4]];
+    let tiles = if s.tiles.is_empty() { &whole[..] } else { s.tiles };
+    for &tile in tiles {
+        for cy in (tile[1]..tile[3].min(h)).step_by(ctu) {
+            for cx in (tile[0]..tile[2].min(w)).step_by(ctu) {
+                let idx = (cy >> s.ctu_log2) * w_lcu + (cx >> s.ctu_log2);
+                let (bw, bh) = ((w - cx).min(ctu), (h - cy).min(ctu));
+                let av = availability(cx, cy, bw, bh, w, h, s.across, tile);
+                if s.ctu_flags.get(idx).copied().unwrap_or(1) != 0
+                    && let (Some(pl), Some(src)) = (planes.first_mut(), copies.first())
+                {
+                    let t = Tmp { d: src, stride: pl.stride, x0: tile[0], y0: tile[1], x1: tile[2].min(pl.w), y1: tile[3].min(pl.h) };
+                    let g = Local::build(&t, cx, cy, bw, bh, av);
+                    for by in (0..bh).step_by(4) {
+                        for bx in (0..bw).step_by(4) {
+                            let cl = classify(&g, bx, by, s.bit_depth);
+                            let trans = usize::from(cl & 3);
+                            let set = &luma_coef[usize::from((cl >> 2) & 0x1F).min(NUM_CLASSES - 1)];
+                            let mut f = [0i32; 13];
+                            for (i, v) in f.iter_mut().enumerate() {
+                                *v = set[L[trans][i]];
+                            }
+                            for y in by..(by + 4).min(bh) {
+                                for x in bx..(bx + 4).min(bw) {
+                                    let p = |dx: isize, dy: isize| g.at(x as isize + dx, y as isize + dy);
+                                    let mut sum = f[0] * (p(0, 3) + p(0, -3));
+                                    sum += f[1] * (p(1, 2) + p(-1, -2));
+                                    sum += f[2] * (p(0, 2) + p(0, -2));
+                                    sum += f[3] * (p(-1, 2) + p(1, -2));
+                                    sum += f[4] * (p(2, 1) + p(-2, -1));
+                                    sum += f[5] * (p(1, 1) + p(-1, -1));
+                                    sum += f[6] * (p(0, 1) + p(0, -1));
+                                    sum += f[7] * (p(-1, 1) + p(1, -1));
+                                    sum += f[8] * (p(-2, 1) + p(2, -1));
+                                    sum += f[9] * (p(3, 0) + p(-3, 0));
+                                    sum += f[10] * (p(2, 0) + p(-2, 0));
+                                    sum += f[11] * (p(1, 0) + p(-1, 0));
+                                    sum += f[12] * p(0, 0);
+                                    let v = ((sum + 256) >> 9).clamp(0, max);
+                                    if let Some(d) = pl.data.get_mut((cy + y) * pl.stride + cx + x) {
+                                        *d = v as u16;
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
-            if let (Some((_, on)), Some(c)) = (&s.chroma, &chroma_coef) {
-                for (k, enabled) in on.iter().enumerate() {
-                    if !enabled {
-                        continue;
-                    }
-                    let (Some(pl), Some(src)) = (planes.get_mut(1 + k), copies.get(1 + k)) else { continue };
-                    let t = Tmp { d: src, stride: pl.stride, w: pl.w, h: pl.h };
-                    let (cxx, cyy, cw, ch) = (cx >> 1, cy >> 1, bw >> 1, bh >> 1);
-                    let g = Local::build(&t, cxx, cyy, cw, ch, av);
-                    for y in 0..ch {
-                        for x in 0..cw {
-                            let p = |dx: isize, dy: isize| g.at(x as isize + dx, y as isize + dy);
-                            let mut sum = c[0] * (p(0, 2) + p(0, -2));
-                            sum += c[1] * (p(1, 1) + p(-1, -1));
-                            sum += c[2] * (p(0, 1) + p(0, -1));
-                            sum += c[3] * (p(-1, 1) + p(1, -1));
-                            sum += c[4] * (p(2, 0) + p(-2, 0));
-                            sum += c[5] * (p(1, 0) + p(-1, 0));
-                            sum += c[6] * p(0, 0);
-                            let v = ((sum + 256) >> 9).clamp(0, max);
-                            if let Some(d) = pl.data.get_mut((cyy + y) * pl.stride + cxx + x) {
-                                *d = v as u16;
+                if let (Some((_, on)), Some(c)) = (&s.chroma, &chroma_coef) {
+                    for (k, enabled) in on.iter().enumerate() {
+                        if !enabled {
+                            continue;
+                        }
+                        let (Some(pl), Some(src)) = (planes.get_mut(1 + k), copies.get(1 + k)) else { continue };
+                        let t =
+                            Tmp { d: src, stride: pl.stride, x0: tile[0] >> 1, y0: tile[1] >> 1, x1: (tile[2] >> 1).min(pl.w), y1: (tile[3] >> 1).min(pl.h) };
+                        let (cxx, cyy, cw, ch) = (cx >> 1, cy >> 1, bw >> 1, bh >> 1);
+                        let g = Local::build(&t, cxx, cyy, cw, ch, av);
+                        for y in 0..ch {
+                            for x in 0..cw {
+                                let p = |dx: isize, dy: isize| g.at(x as isize + dx, y as isize + dy);
+                                let mut sum = c[0] * (p(0, 2) + p(0, -2));
+                                sum += c[1] * (p(1, 1) + p(-1, -1));
+                                sum += c[2] * (p(0, 1) + p(0, -1));
+                                sum += c[3] * (p(-1, 1) + p(1, -1));
+                                sum += c[4] * (p(2, 0) + p(-2, 0));
+                                sum += c[5] * (p(1, 0) + p(-1, 0));
+                                sum += c[6] * p(0, 0);
+                                let v = ((sum + 256) >> 9).clamp(0, max);
+                                if let Some(d) = pl.data.get_mut((cyy + y) * pl.stride + cxx + x) {
+                                    *d = v as u16;
+                                }
                             }
                         }
                     }

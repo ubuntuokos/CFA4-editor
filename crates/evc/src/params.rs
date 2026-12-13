@@ -660,6 +660,7 @@ pub(crate) fn slice_header_main(bs: &mut Bits<'_>, sps: &Sps, pps: &Pps, sh: &mu
         sh.single_tile_in_slice_flag = true;
     }
     sh.delta_tile_id_minus1.clear();
+    sh.arbitrary_slice_flag = false;
     if !sh.single_tile_in_slice_flag {
         if pps.arbitrary_slice_present_flag {
             sh.arbitrary_slice_flag = bs.flag();
