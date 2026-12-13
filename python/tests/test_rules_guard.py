@@ -598,3 +598,159 @@ def test_redirection_before_the_command_word(tmp_path: Path, text: str, rules: l
 def test_redirection_after_the_conda_word(tmp_path: Path, text: str, rules: list[str]) -> None:
     repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
     assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("#!/bin/bash\necho ok &>/tmp/log mamba shell hook\n", []),
+        ("#!/bin/bash\necho ok &>>/tmp/log mamba shell hook\n", []),
+        ("&>/tmp/log conda info --base\n", ["R5.6"]),
+        ("echo ok & mamba shell hook\n", ["R5.6"]),
+    ],
+    ids=["both-streams-redirect", "both-streams-append", "both-streams-before-conda", "background-then-mamba"],
+)
+def test_both_streams_redirection_is_not_a_separator(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
+    assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("path", "text", "rules"),
+    [
+        ("scripts/dev/a.sh", "#!/bin/sh\necho ok &>/tmp/log mamba shell hook\n", ["R5.6"]),
+        ("scripts/dev/b.sh", "#!/usr/bin/env bash\necho ok &>/tmp/log mamba shell hook\n", []),
+        ("scripts/dev/c.sh", "echo ok &>/tmp/log mamba shell hook\n", ["R5.6"]),
+        ("Makefile", "all:\n\techo ok &>/tmp/log mamba shell hook\n", ["R5.6"]),
+        ("Makefile", "SHELL := /bin/bash\nall:\n\techo ok &>/tmp/log mamba shell hook\n", []),
+        (".github/workflows/w.yml", "jobs:\n  a:\n    steps:\n      - run: echo ok &>/tmp/log mamba shell hook\n", []),
+        ("scripts/dev/d.sh", "#!/bin/sh\necho ok &>/tmp/log curl -LO https://example.org/ffmpeg.tar.xz\n", ["R5.11"]),
+        ("scripts/dev/e.sh", "#!/bin/bash\necho ok &>/tmp/log curl -LO https://example.org/ffmpeg.tar.xz\n", []),
+    ],
+    ids=[
+        "sh-shebang",
+        "bash-shebang",
+        "unknown-shell",
+        "makefile-sh",
+        "makefile-bash",
+        "workflow-bash",
+        "sh-curl",
+        "bash-curl",
+    ],
+)
+def test_ampersand_redirect_follows_the_shell(tmp_path: Path, path: str, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {path: text})
+    assert _rules(repo) == rules
+
+
+WORKFLOW_STEPS = "jobs:\n  a:\n    steps:\n"
+HIDDEN_MAMBA = "echo ok &>/tmp/log mamba shell hook"
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        (WORKFLOW_STEPS + f"      - shell: 'sh'\n        run: {HIDDEN_MAMBA}\n", ["R5.6"]),
+        (WORKFLOW_STEPS + f'      - shell: "sh"\n        run: {HIDDEN_MAMBA}\n', ["R5.6"]),
+        (WORKFLOW_STEPS + f"      - run: {HIDDEN_MAMBA}\n        shell: sh -e {{0}}\n", ["R5.6"]),
+        (WORKFLOW_STEPS + f"      - shell: sh\n        run: |\n          echo a\n          {HIDDEN_MAMBA}\n", ["R5.6"]),
+        (WORKFLOW_STEPS + f"      - shell: sh\n        run: echo a\n      - run: {HIDDEN_MAMBA}\n", []),
+        (
+            WORKFLOW_STEPS
+            + f"      - shell: sh\n        run: echo a\n      - shell: bash\n        run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        ("defaults:\n  run:\n    shell: sh\n" + WORKFLOW_STEPS + f"      - run: {HIDDEN_MAMBA}\n", ["R5.6"]),
+        (
+            "defaults:\n  run:\n    shell: sh\n"
+            + WORKFLOW_STEPS
+            + f"      - shell: bash\n        run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        (
+            "jobs:\n  sh_job:\n    defaults:\n      run:\n        shell: sh\n    steps:\n      - run: echo ok\n"
+            f"  bash_job:\n    steps:\n      - run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        (
+            f"jobs:\n  bash_job:\n    steps:\n      - run: echo ok\n"
+            f"  sh_job:\n    defaults:\n      run:\n        shell: sh\n    steps:\n      - run: {HIDDEN_MAMBA}\n",
+            ["R5.6"],
+        ),
+    ],
+    ids=[
+        "single-quoted-sh",
+        "double-quoted-sh",
+        "sh-with-arguments-after-run",
+        "sh-block-scalar",
+        "sh-step-does-not-touch-bash-step",
+        "explicit-bash-step",
+        "defaults-sh",
+        "bash-step-overrides-defaults-sh",
+        "job-defaults-stay-in-their-job",
+        "job-defaults-sh",
+    ],
+)
+def test_workflow_shell_is_read_per_step(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {".github/workflows/w.yml": text})
+    assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("path", "text", "rules"),
+    [
+        (
+            ".github/workflows/w.yml",
+            "jobs:\n  sh_job:\n    defaults:  # job default\n      run:  # shell\n        shell: sh\n"
+            "    steps:\n      - run: echo ok\n"
+            f"  bash_job:\n    steps:\n      - run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        (
+            ".github/workflows/w.yml",
+            "jobs:\n  a:\n    steps:\n      - run: |\n          cat <<EOF\n          shell: sh\n          EOF\n"
+            f"      - run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        (
+            ".github/workflows/w.yml",
+            f"jobs:\n  a:\n    container: ubuntu:26.04\n    steps:\n      - run: {HIDDEN_MAMBA}\n",
+            ["R5.6"],
+        ),
+        (
+            ".github/workflows/w.yml",
+            f"jobs:\n  a:\n    container: ubuntu:26.04\n    steps:\n      - shell: bash\n        run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        (
+            ".github/workflows/w.yml",
+            "jobs:\n  a:\n    container: ubuntu:26.04\n    steps:\n      - run: echo a\n"
+            f"  b:\n    steps:\n      - run: {HIDDEN_MAMBA}\n",
+            [],
+        ),
+        ("Dockerfile", f'FROM ubuntu:26.04\nSHELL ["/bin/bash", "-c"]\nRUN {HIDDEN_MAMBA}\n', []),
+        ("Dockerfile", f'FROM ubuntu:26.04\nRUN {HIDDEN_MAMBA}\nSHELL ["/bin/bash", "-c"]\n', ["R5.6"]),
+        ("Dockerfile", f"FROM ubuntu:26.04\nRUN {HIDDEN_MAMBA}\n", ["R5.6"]),
+        ("Dockerfile", f'FROM ubuntu:26.04\nSHELL [ \\\n  "/bin/bash", "-c"]\nRUN {HIDDEN_MAMBA}\n', []),
+    ],
+    ids=[
+        "comments-after-defaults-keys",
+        "shell-key-inside-block-scalar",
+        "container-job-uses-sh",
+        "container-job-explicit-bash",
+        "container-stays-in-its-job",
+        "dockerfile-shell-bash",
+        "dockerfile-shell-applies-only-after",
+        "dockerfile-default-sh",
+        "dockerfile-shell-continued",
+    ],
+)
+def test_shell_follows_actions_and_docker(tmp_path: Path, path: str, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {path: text})
+    assert _rules(repo) == rules
+
+
+def test_each_shell_reading_finds_its_own_download(tmp_path: Path) -> None:
+    line = "curl https://example.org/archive.tar.xz --user-agent &>/dev/null curl -o ffmpeg\n"
+    repo = _repo(tmp_path, {"scripts/dev/a.sh": line, "scripts/dev/b.sh": "#!/bin/bash\n" + line})
+    assert _rules(repo) == ["R5.11", "R5.11"]
