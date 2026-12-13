@@ -1,6 +1,6 @@
 # CFA4-EGY-PROJEKT-EGY-TERV-001 – egy projekt, egy terv
 
-**Állapot:** FINAL 1.2 – jóváhagyva, tulajdonos, 2026-12-12 (az 1.1-et a tulajdonos 2026-12-11-én jóváhagyta; az 1.2 a 6. pontot és a Változásnaplót adja hozzá, és a 3. pont CI-leírását a megvalósításhoz igazítja). A 2. pont R1.14c sora Horváth István 2026-12-13 21:16-i (Europe/Budapest) döntése; a szabály szövege változatlan.
+**Állapot:** FINAL 1.4 – jóváhagyva, Horváth István, 2026-12-13 22:17 (Europe/Budapest), szó szerint: „Jóváhagyom véglegesítsd és mehet”. Az R1.14c szövege a 21:16-os mondat, változatlan. (Az 1.2-t a tulajdonos 2026-12-12-én hagyta jóvá.)
 **Tulajdonosi választás:** D3 = (b), 2026-12-11
 **Forrás:** `ubuntuokos/CFA4-editor`, `main` @ 8a8d5a2 (2026-12-11)
 
@@ -68,3 +68,4 @@
 | 1.1 | 2026-12-11 | D3 = (b): összevonás projektenként, a projekt saját ütemében. | Tulajdonos, 2026-12-11 („jóváhagyom és véglegesítsd”) |
 | 1.2 | 2026-12-12 | 6. pont: szakaszonkénti elfogadási feltételek; Változásnapló; a 3. pont CI-leírása a megvalósított ellenőrzéshez igazítva (CodeRabbit-észrevételek a #522-n). | Tulajdonos, 2026-12-12 („jóváhagyom véglegesítsd”) |
 | 1.3 | 2026-12-13 | R1.14c a 2. pont végén: túlbonyolítás elleni védelem. A szabály szövege a tulajdonos mondata, változatlan. Az `AGENTS.md` azonos sora a nyitott #486 miatt kimarad. | Horváth István, 2026-12-13 21:16 (Europe/Budapest) |
+| 1.4 | 2026-12-13 | Véglegesítés. Az R1.14c szövege nem változott. | Horváth István, 2026-12-13 22:17 („Jóváhagyom véglegesítsd és mehet”) |
