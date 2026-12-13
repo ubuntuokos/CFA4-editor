@@ -1,4 +1,4 @@
-# CFA4-KODEK-UTOLAGOS-001 — Utólagos tervek a már megvalósított kodekekhez (nyolc fejezet, 1.0)
+# CFA4-KODEK-UTOLAGOS-001 — Utólagos tervek a már megvalósított kodekekhez (nyolc fejezet, 1.1)
 
 Állapot: **jóváhagyva** (István, 2026-12-12). Egyetlen projekt, nyolc fejezettel (R1.14b); a kodekcsaládonként külön terv nem készül. A felsorolt kodekek kódja már a `main`-ben van, a hozzájuk tartozó terv a régi tárolóval együtt megszűnt, ezért pótoljuk (CFA4-HIANYAUDIT-001, 2. pont). Kódot nem érint. Jóváhagyás után változatlanul kerül a `docs/plans/` mappába külön docs-only PR-ban.
 
@@ -173,15 +173,15 @@ Rövidítések: L0 = a legalsó rétegű crate, csak `cfa4-bitstream`-től vagy 
 | `cfa4-av1` | Clean-room AV1 decoder (AV1 Bitstream & Decoding Process Specification v1.0.0 with Errata 1) | lásd README | van | ffmpeg-orákulum | van |
 | `cfa4-vp8` | Clean-room pure-Rust VP8 decoder (RFC 6386) | lásd README | van | ffmpeg-orákulum | van |
 | `cfa4-vp9` | Clean-room pure-Rust VP9 decoder and encoder (VP9 Bitstream & Decoding Process Specification) | lásd README | van | ffmpeg-orákulum | van |
-| `cfa4-avs2` | Pure-Rust AVS2-P2 (IEEE 1857.4, GB/T 33475.2) video decoder: Main and Main 10 profiles | GPL-3.0-or-later | van | ffmpeg-orákulum | van |
-| `cfa4-avs3` | Pure-Rust AVS3-P2 (IEEE 1857.10, GB/T 33475.2) video decoder: baseline profile, 8 and 10 bit | BSD-3-Clause, GPL-3.0 | van | ffmpeg-orákulum | van |
+| `cfa4-avs2` | Pure-Rust AVS2-P2 (IEEE 1857.4, GB/T 33475.2) video decoder: Main and Main 10 profiles | GPL-3.0-or-later | van | davs2-orákulum (nem ffmpeg: az ffmpeg-nek nincs saját AVS2 dekódere) | van |
+| `cfa4-avs3` | Pure-Rust AVS3-P2 (IEEE 1857.10, GB/T 33475.2) video decoder: baseline profile, 8 and 10 bit | BSD-3-Clause, GPL-3.0 | van | uavs3d-orákulum (nem ffmpeg: az ffmpeg-nek nincs saját AVS3 dekódere); a több-patch-os kép nincs orákulummal tesztelve | van |
 | `cfa4-cavs` | Pure-Rust AVS1-P2 (Chinese AVS, Jizhun profile) video decoder | GPL-3.0-or-later, LGPL-2.1, LGPL-2.1-or-later | van | ffmpeg-orákulum | van |
 | `cfa4-evc` | Pure-Rust MPEG-5 EVC (ISO/IEC 23094-1) Baseline profile decoder | BSD-3-Clause, GPL-3.0-or-later | van | ffmpeg-orákulum | van |
-| `cfa4-lcevc` | MPEG-5 Part 2 LCEVC: detection of enhancement data and an own enhancement decoder (LCEVCdec 4.3.1 port) | BSD-3-Clause, GPL-3.0-or-later | van | ffmpeg-orákulum | van |
+| `cfa4-lcevc` | MPEG-5 Part 2 LCEVC: detection of enhancement data and an own enhancement decoder (LCEVCdec 4.3.1 port) | BSD-3-Clause, GPL-3.0-or-later | van | LCEVCdec 4.3.1-orákulum (bit-azonos); ffmpeg csak a felismerési tesztben | van |
 | `cfa4-dirac` | Pure-Rust Dirac and SMPTE VC-2 (ST 2042-1) decoder | GPL-3.0, GPL-3.0-or-later, LGPL-2.1, LGPL-2.1-or-later | van | ffmpeg-orákulum | van |
 | `cfa4-theora` | Pure-Rust Theora (VP3 family) video decoder | GPL-3.0-or-later, LGPL-2.1, LGPL-2.1-or-later | van | ffmpeg-orákulum | van |
-| `cfa4-jxl` | JPEG XL still-image decoder, ported from jxl-oxide (MIT OR Apache-2.0) | Apache-2.0, GPL-3.0-or-later, MIT | van | ffmpeg-orákulum | van |
-| `cfa4-heif` | Clean-room HEIF / HEIC still-image container reader (ISO/IEC 23008-12 items on ISO BMFF) | lásd README | van | ffmpeg-orákulum | van |
+| `cfa4-jxl` | JPEG XL still-image decoder, ported from jxl-oxide (MIT OR Apache-2.0) | Apache-2.0, GPL-3.0-or-later, MIT | van | djxl-orákulum (`libjxl-tools`) | van |
+| `cfa4-heif` | Clean-room HEIF / HEIC still-image container reader (ISO/IEC 23008-12 items on ISO BMFF) | lásd README | van | libheif-orákulum (`crates/media/tests/heic_native_oracle.rs`) | van |
 
 ### 3. Átvételi feltétel (ami minden kodekre teljesül kell legyen)
 1. A crate README-je megnevezi a forrást és a licencet, és `docs/licensing.md` §5 tartalmaz sort a portolt részekről.
@@ -215,7 +215,7 @@ Rövidítések: L0 = a legalsó rétegű crate, csak `cfa4-bitstream`-től vagy 
 | `cfa4-cineform` | Pure-Rust GoPro CineForm (CFHD) decoder and encoder, ported from the Apache-2.0/MIT CineForm SDK | Apache-2.0, MIT | van | ffmpeg-orákulum | van |
 | `cfa4-dv` | DV video decoder and 25 Mbit/s encoder (IEC 61834-2 DV25, SMPTE 314M DVCPRO 25): DIF frames, 8-8 / 2-4-8 DCT, 4:1:1 and 4:2:0; tables ported from libdv | GPL-3.0-or-later, LGPL-2.1, LGPL-2.1-or-later | van | ffmpeg-orákulum | van |
 | `cfa4-canopus` | Pure-Rust Canopus HQ, HQA and HQX decoder | GPL-3.0-or-later, LGPL-2.1, LGPL-2.1-or-later, public specification | van | ffmpeg-orákulum | van |
-| `cfa4-hap` | Clean-room pure-Rust Hap video decoder | lásd README | nincs külön | ffmpeg-orákulum | van |
+| `cfa4-hap` | Clean-room pure-Rust Hap video decoder | lásd README | van (`crates/codecs/tests/hap_oracle.rs`) | ffmpeg-orákulum | van |
 | `cfa4-apv` | Clean-room Advanced Professional Video (APV, IETF RFC 9924) decoder and encoder | lásd README | van | ffmpeg-orákulum | van |
 
 ### 3. Átvételi feltétel (ami minden kodekre teljesül kell legyen)
@@ -315,3 +315,4 @@ Rövidítések: L0 = a legalsó rétegű crate, csak `cfa4-bitstream`-től vagy 
 | Dátum | Változás |
 |---|---|
 | 2026-12-12 | A nyolc családi terv egyetlen projektté (CFA4-KODEK-UTOLAGOS-001) vonva, István döntése szerint; jóváhagyva. |
+| 2026-12-12 | 1.1: a 5–8. fejezet tábláiban a félrevezető „ffmpeg-orákulum” bejegyzések javítva (avs2: davs2, avs3: uavs3d, lcevc: LCEVCdec, jxl: djxl, heif: libheif), a hap „nincs külön” teszt-bejegyzése pontosítva (`crates/codecs/tests/hap_oracle.rs`). Kódellenőrzés alapján; István jóváhagyta. A többi szöveg változatlan. |
