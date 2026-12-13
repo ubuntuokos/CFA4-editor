@@ -466,6 +466,13 @@ pub fn eval_layer_source(e: &EffectInstance, t: Tick, frame: (u32, u32)) -> Opti
 }
 
 fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option<LayerSpec> {
+    // Glitch Pop (CFA4-SHADERS-001 H6): a sideways jolt (in font sizes) and a skew for this frame
+    let pop = if animate && e.effect == TEXT_LAYER && ch(e, "anim", t) == crate::text_animator::GLITCH_POP {
+        let pr = crate::text_animator::progress(t.seconds(), ff(e, "anim_delay", t) as f64, ff(e, "anim_duration", t) as f64);
+        crate::text_animator::glitch_pop(pr, t.seconds(), e.layer.as_ref().map_or(0, |x| x.uid))
+    } else {
+        (0.0, false)
+    };
     let content = match e.effect.as_str() {
         TEXT_LAYER => LayerContent::Text({
             let source = ss(e, "text", t);
@@ -496,7 +503,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 leading: ff(e, "leading", t),
                 baseline_shift: ff(e, "baseline_shift", t),
                 faux_bold: bb(e, "faux_bold", t),
-                faux_italic: bb(e, "faux_italic", t),
+                faux_italic: bb(e, "faux_italic", t) || pop.1,
                 caps: ch(e, "caps", t),
                 underline: bb(e, "underline", t),
                 strikethrough: bb(e, "strikethrough", t),
@@ -575,6 +582,8 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
     });
     let pos = vv(e, "position", t);
     let position = if pos.x.is_nan() || pos.y.is_nan() { Vec2::new(frame.0 as f64 / 2.0, frame.1 as f64 / 2.0) } else { pos };
+    let jolt = pop.0 * f64::from(ff(e, "size", t).max(0.1));
+    let position = if jolt.is_finite() && jolt != 0.0 { Vec2::new(position.x + jolt, position.y) } else { position };
     let s = ff(e, "scale", t) as f64 / 100.0;
     let sw = if bb(e, "uniform_scale", t) { s } else { ff(e, "scale_width", t) as f64 / 100.0 };
     Some(LayerSpec {

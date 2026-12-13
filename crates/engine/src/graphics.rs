@@ -1073,6 +1073,9 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("graphics.textAnimator.scramble", "Scramble", &["Graphics and Titles", "Text Animator"], None, ANIM_PARAMS, has_text_layer, |s, p| {
             set_text_animator(s, p, 4)
         }),
+        spec("graphics.textAnimator.glitchPop", "Glitch Pop", &["Graphics and Titles", "Text Animator"], None, ANIM_PARAMS, has_text_layer, |s, p| {
+            set_text_animator(s, p, cfa4_project::text_animator::GLITCH_POP)
+        }),
         spec(
             "graphics.newText",
             "Text",
