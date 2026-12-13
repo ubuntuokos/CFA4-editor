@@ -6013,3 +6013,8 @@
 	AMD acceleration: available with this GPU (experimental)	Ускорение AMD: доступно с этим GPU (экспериментально)
 	AMD acceleration: CPU only (ROCm runtime not usable)	Ускорение AMD: только CPU (среда выполнения ROCm непригодна)
 	ROCm runtime: {version}	Среда выполнения ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Состояние: не установлено. Среда выполнения выключена.
+	Status: installed and off.	Состояние: установлено и выключено.
+	Status: running.	Состояние: работает.
+	I understand the warning above and want to use the runtime.	Я понимаю предупреждение выше и хочу использовать среду выполнения.

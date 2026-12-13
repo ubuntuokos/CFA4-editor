@@ -6039,3 +6039,8 @@
 	AMD acceleration: available with this GPU (experimental)	AMD アクセラレーション: この GPU で利用可能（試験的）
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD アクセラレーション: CPU のみ（ROCm ランタイムを使用できません）
 	ROCm runtime: {version}	ROCm ランタイム: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状態：未インストール。ランタイムはオフです。
+	Status: installed and off.	状態：インストール済み、オフ。
+	Status: running.	状態：実行中。
+	I understand the warning above and want to use the runtime.	上記の警告を理解したうえで、ランタイムを使用します。

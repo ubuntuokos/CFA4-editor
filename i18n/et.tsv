@@ -6032,3 +6032,8 @@ export.summary	Low	madal
 	AMD acceleration: available with this GPU (experimental)	AMD kiirendus: saadaval selle GPU-ga (katseline)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD kiirendus: ainult CPU (ROCm-i käitusaega ei saa kasutada)
 	ROCm runtime: {version}	ROCm-i käitusaeg: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Olek: pole paigaldatud. Käituskeskkond on välja lülitatud.
+	Status: installed and off.	Olek: paigaldatud ja välja lülitatud.
+	Status: running.	Olek: töötab.
+	I understand the warning above and want to use the runtime.	Mõistan ülaltoodud hoiatust ja soovin käituskeskkonda kasutada.

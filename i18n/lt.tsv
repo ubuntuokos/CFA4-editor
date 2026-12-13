@@ -6033,3 +6033,8 @@ export.summary	Low	žema
 	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
 	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Būsena: neįdiegta. Vykdymo aplinka išjungta.
+	Status: installed and off.	Būsena: įdiegta ir išjungta.
+	Status: running.	Būsena: veikia.
+	I understand the warning above and want to use the runtime.	Supratau aukščiau pateiktą įspėjimą ir noriu naudoti vykdymo aplinką.

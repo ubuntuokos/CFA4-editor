@@ -6030,3 +6030,8 @@ export.summary	Low	niska
 	AMD acceleration: available with this GPU (experimental)	Przyspieszenie AMD: dostępne z tym GPU (eksperymentalne)
 	AMD acceleration: CPU only (ROCm runtime not usable)	Przyspieszenie AMD: tylko CPU (środowisko uruchomieniowe ROCm jest bezużyteczne)
 	ROCm runtime: {version}	Środowisko uruchomieniowe ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stan: niezainstalowane. Środowisko uruchomieniowe jest wyłączone.
+	Status: installed and off.	Stan: zainstalowane i wyłączone.
+	Status: running.	Stan: działa.
+	I understand the warning above and want to use the runtime.	Rozumiem powyższe ostrzeżenie i chcę użyć środowiska uruchomieniowego.

@@ -1045,7 +1045,7 @@ class PreferencesDialog(QDialog):
         if name == "appearanceModes":
             return self._appearance(parent)
         if name == RUNTIME_PAGE:
-            return runtime_page(parent, _label)
+            return runtime_page(parent, _label, self.engine)
         if name == "accelerators":
             return self.hardware.accelerators(parent)
         if name == "codecs":

@@ -6035,3 +6035,8 @@
 	AMD acceleration: available with this GPU (experimental)	Accélération AMD : disponible avec ce GPU (expérimentale)
 	AMD acceleration: CPU only (ROCm runtime not usable)	Accélération AMD : CPU uniquement (l'environnement d'exécution ROCm n'est pas utilisable)
 	ROCm runtime: {version}	Environnement d'exécution ROCm : {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	État : non installé. L’environnement d’exécution est désactivé.
+	Status: installed and off.	État : installé et désactivé.
+	Status: running.	État : en cours d’exécution.
+	I understand the warning above and want to use the runtime.	J’ai compris l’avertissement ci-dessus et je veux utiliser l’environnement d’exécution.

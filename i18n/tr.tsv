@@ -6031,3 +6031,8 @@ export.summary	Low	düşük
 	AMD acceleration: available with this GPU (experimental)	AMD hızlandırma: bu GPU ile kullanılabilir (deneysel)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD hızlandırma: yalnızca CPU (ROCm çalışma zamanı kullanılamıyor)
 	ROCm runtime: {version}	ROCm çalışma zamanı: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Durum: kurulu değil. Çalışma ortamı kapalı.
+	Status: installed and off.	Durum: kurulu ve kapalı.
+	Status: running.	Durum: çalışıyor.
+	I understand the warning above and want to use the runtime.	Yukarıdaki uyarıyı anladım ve çalışma ortamını kullanmak istiyorum.

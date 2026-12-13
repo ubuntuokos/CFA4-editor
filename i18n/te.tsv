@@ -6034,3 +6034,8 @@ export.summary	Low	తక్కువ
 	AMD acceleration: available with this GPU (experimental)	AMD వేగవంతం: ఈ GPUతో అందుబాటులో ఉంది (ప్రయోగాత్మకం)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD వేగవంతం: CPU మాత్రమే (ROCm రన్‌టైమ్ ఉపయోగించలేము)
 	ROCm runtime: {version}	ROCm రన్‌టైమ్: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	స్థితి: ఇన్‌స్టాల్ కాలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది.
+	Status: installed and off.	స్థితి: ఇన్‌స్టాల్ చేయబడింది, ఆఫ్‌లో ఉంది.
+	Status: running.	స్థితి: నడుస్తోంది.
+	I understand the warning above and want to use the runtime.	పై హెచ్చరికను అర్థం చేసుకున్నాను, రన్‌టైమ్‌ను ఉపయోగించాలనుకుంటున్నాను.

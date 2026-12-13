@@ -6037,3 +6037,8 @@
 	AMD acceleration: available with this GPU (experimental)	AMD-Beschleunigung: mit dieser GPU verfügbar (experimentell)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-Beschleunigung: nur CPU (ROCm-Laufzeit nicht nutzbar)
 	ROCm runtime: {version}	ROCm-Laufzeit: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: nicht installiert. Die Laufzeit ist aus.
+	Status: installed and off.	Status: installiert und aus.
+	Status: running.	Status: läuft.
+	I understand the warning above and want to use the runtime.	Ich habe die obige Warnung verstanden und möchte die Laufzeit verwenden.

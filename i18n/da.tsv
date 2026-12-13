@@ -6032,3 +6032,8 @@ export.summary	Low	lav
 	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tilgængelig med denne GPU (eksperimentel)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: kun CPU (ROCm-runtime kan ikke bruges)
 	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: ikke installeret. Kørselsmiljøet er slukket.
+	Status: installed and off.	Status: installeret og slukket.
+	Status: running.	Status: kører.
+	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.

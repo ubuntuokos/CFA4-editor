@@ -6038,3 +6038,8 @@
 	AMD acceleration: available with this GPU (experimental)	Akselerasi AMD: tersedia dengan GPU ini (eksperimental)
 	AMD acceleration: CPU only (ROCm runtime not usable)	Akselerasi AMD: hanya CPU (runtime ROCm tidak dapat digunakan)
 	ROCm runtime: {version}	Runtime ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: belum terpasang. Lingkungan runtime mati.
+	Status: installed and off.	Status: terpasang dan mati.
+	Status: running.	Status: berjalan.
+	I understand the warning above and want to use the runtime.	Saya memahami peringatan di atas dan ingin menggunakan runtime.

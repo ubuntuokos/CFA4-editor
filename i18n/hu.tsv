@@ -6282,3 +6282,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	AMD acceleration: available with this GPU (experimental)	AMD-gyorsítás: ezzel a GPU-val elérhető (kísérleti)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-gyorsítás: csak CPU-val (a ROCm-futásidő nem használható)
 	ROCm runtime: {version}	ROCm-futásidő: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva.
+	Status: installed and off.	Állapot: telepítve, kikapcsolva.
+	Status: running.	Állapot: fut.
+	I understand the warning above and want to use the runtime.	Megértettem a fenti figyelmeztetést, és használni szeretném a futtatókörnyezetet.

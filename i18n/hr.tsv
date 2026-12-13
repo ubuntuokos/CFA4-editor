@@ -6032,3 +6032,8 @@ export.summary	Low	niska
 	AMD acceleration: available with this GPU (experimental)	AMD ubrzanje: dostupno s ovim GPU-om (eksperimentalno)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD ubrzanje: samo CPU (ROCm runtime nije upotrebljiv)
 	ROCm runtime: {version}	ROCm runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stanje: nije instalirano. Izvršno okruženje je isključeno.
+	Status: installed and off.	Stanje: instalirano i isključeno.
+	Status: running.	Stanje: radi.
+	I understand the warning above and want to use the runtime.	Razumijem gornje upozorenje i želim koristiti izvršno okruženje.

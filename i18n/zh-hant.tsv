@@ -6029,3 +6029,8 @@ export.summary	Low	低
 	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（實驗性）
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：僅 CPU（ROCm 執行階段無法使用）
 	ROCm runtime: {version}	ROCm 執行階段：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	狀態：未安裝。執行階段已關閉。
+	Status: installed and off.	狀態：已安裝，已關閉。
+	Status: running.	狀態：執行中。
+	I understand the warning above and want to use the runtime.	我已了解上述警告，並希望使用執行階段。

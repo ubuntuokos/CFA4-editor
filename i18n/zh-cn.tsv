@@ -6028,3 +6028,8 @@
 	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（实验性）
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：仅 CPU（ROCm 运行时不可用）
 	ROCm runtime: {version}	ROCm 运行时：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状态：未安装。运行时已关闭。
+	Status: installed and off.	状态：已安装，已关闭。
+	Status: running.	状态：正在运行。
+	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。

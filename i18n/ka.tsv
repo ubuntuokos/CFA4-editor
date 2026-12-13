@@ -6033,3 +6033,8 @@ export.summary	Low	დაბალი
 	AMD acceleration: available with this GPU (experimental)	AMD აჩქარება: ხელმისაწვდომია ამ GPU-ზე (ექსპერიმენტული)
 	AMD acceleration: CPU only (ROCm runtime not usable)	AMD აჩქარება: მხოლოდ CPU (ROCm-ის გარემო გამოუსადეგარია)
 	ROCm runtime: {version}	ROCm-ის გარემო: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	სტატუსი: არ არის დაყენებული. გაშვების გარემო გამორთულია.
+	Status: installed and off.	სტატუსი: დაყენებულია და გამორთულია.
+	Status: running.	სტატუსი: მუშაობს.
+	I understand the warning above and want to use the runtime.	გავიგე ზემოთ მოცემული გაფრთხილება და მინდა გაშვების გარემოს გამოყენება.

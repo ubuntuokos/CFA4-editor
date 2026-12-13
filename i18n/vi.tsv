@@ -6030,3 +6030,8 @@ export.summary	Low	thấp
 	AMD acceleration: available with this GPU (experimental)	Tăng tốc AMD: có sẵn với GPU này (thử nghiệm)
 	AMD acceleration: CPU only (ROCm runtime not usable)	Tăng tốc AMD: chỉ dùng CPU (không thể dùng môi trường chạy ROCm)
 	ROCm runtime: {version}	Môi trường chạy ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt.
+	Status: installed and off.	Trạng thái: đã cài đặt và đang tắt.
+	Status: running.	Trạng thái: đang chạy.
+	I understand the warning above and want to use the runtime.	Tôi đã hiểu cảnh báo ở trên và muốn dùng môi trường chạy.
