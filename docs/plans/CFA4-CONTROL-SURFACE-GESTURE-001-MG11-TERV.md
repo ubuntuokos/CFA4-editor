@@ -14,6 +14,7 @@
 - 2026-12-10 20:46 — István jóváhagyta a tervet (szó szerint: „a terv véglegesítése után a fejlesztés mehet”), és megadta a push és a PR-nyitás engedélyét („a push és PR nyitás engedélyt megadom”). Beolvasztás továbbra sem engedélyezett. A 6. döntés billentyűje akkor még nyitott volt.
 - 2026-12-11 04:37 — István döntése a 6. döntés billentyűjéről: `Alt+Shift+B` (szó szerint: „Az Alt+Shift+B legyen”). A [DÖNTÉS 6] a helyén átírva (mentve előtte: `MG11-TERV.v3-billentyu-elott.md`).
 - 2026-12-13 — F5 (István: „MG11 F5  indítsd el”, 2026-12-13 19:52): a validáció (új 14. fejezet ebben a fájlban, R1.14b), a P-MG11-1…9 sorok a `deferred-physical-tests.md`-ben, a `qt-parity.md` 6.22 / 6.23 / 6.34, a `control-protocol.md` és a `hardware-parity.md`. A repóbeli példány az F0 óta nem tartalmazta a 6. döntés billentyűjét (`Alt+Shift+B`, 2026-12-11), ezért ebben a PR-ban a jóváhagyott példánnyal bájtra azonosra szinkronizálva; a naplósoron kívül más tartalmi változás nincs.
+- 2026-12-13 20:48 — István, A opció: a validáció a `…-MG11-TERV.md` 14. fejezete legyen (az R1.14b szerint; a `cfa4-plan-index` a külön `…-MG11-VALIDACIO.md` fájlt nem engedi). Az 5.3 és a 6. fejezet F5 sora helyben átírva; a „mehet a push, a Ready for review és a Gazda issue” engedély. Beolvasztás továbbra sem.
 
 ## 1. Cél, és miért ez a következő lépés
 
@@ -211,7 +212,7 @@ Következtetés: az alkalmazott effekt célpontja **építhető**, de két ponto
 - Szülőterv 12. és 13. fejezet: additív pontosító mondatok (a Text panel, az alkalmazott effekt és a Project object list állapota; a VFX Object, a Details változatlanul halasztva) — az MG10 mintájára, a `…-1.1.md` 461–488. és 489–512. sorában.
 - `docs/qt-parity.md` 6.22 (Area selection) és 6.23 frissítése, új 6.34 (Text panel; alkalmazott effekt), ha a dokumentumszokás külön sort kér; `docs/control-protocol.md` `target` unió: `appliedEffect`; `docs/hardware-parity.md` gesztussor.
 - `docs/development/deferred-physical-tests.md`: új sorok P-MG11-1…n (R1.15), az MG10 sorai (62–67. sor) után.
-- `…-MG11-VALIDACIO.md` az F5-ben, a dobozkorlátokkal.
+- A validáció ennek a fájlnak a 14. fejezete (R1.14b; István, 2026-12-13 20:48, A opció), a dobozkorlátokkal.
 
 ## 6. Fázisok (F0…F5) — rakott PR-ok
 
@@ -224,7 +225,7 @@ Alap: friss `origin/main` (R1.5; a fázis indulásakor újra `git fetch`, a fej 
 | **F2** | `…-mg11-f2` | Területkijelölés a **Freeform** nézeten ([DÖNTÉS 8] (István, 2026-12-10)). | `panels/project.py`, `gesture_hud.py`, tesztek | A kártyák a gumiszalag szabályával jelölődnek ki; `project.select` egyszer megy; a Freeform saját gumiszalagja, mozgatás, halom változatlan |
 | **F3** | `…-mg11-f3` | **Text panel**: `caption` ([DÖNTÉS 10] (István, 2026-12-10)) és `timelineClip` ([DÖNTÉS 11] (István, 2026-12-10)) célpont, `Text` kontextus ([DÖNTÉS 12] (István, 2026-12-10)). | `gesture_ui.rs`, `gesture_hud.py`, `panels/gesture_settings.py` (ha a kontextus-lista kéri), tesztek | A két lista id-t küld; a Transcript, a fejléc és az üres terület nem; a szerkesztés védett; az MG9 idővonali felirat-viselkedése változatlan |
 | **F4** | `…-mg11-f4` | **Alkalmazott effekt**: `appliedEffect` ([DÖNTÉS 4] (István, 2026-12-10)), `effects.toggleEnabled` V-19-ben ([DÖNTÉS 5] (István, 2026-12-10)), AC-17 ([DÖNTÉS 6] (István, 2026-12-10)), HUD-szöveg + 34 katalógus. A billentyű `Alt+Shift+B` ([DÖNTÉS 6], István, 2026-12-11). | `gesture_ui.rs`, `control_surfaces.rs`, `effect_controls.py` (csak olvasás a célponthoz), `gesture_hud.py`, `main_window.py`, `shortcut_presets.rs`, `i18n/*.tsv`, `test_qt_gesture_ac17.py` | Elavult sorszám / effektazonosító → nincs parancs, HUD-hiba; `effects.remove` nem kap indexet; az AC-17 teszt zöld; a V-19 lista 10 + 5 |
-| **F5** | `…-mg11-f5` | VALIDÁCIÓ (`…-MG11-VALIDACIO.md`), `deferred-physical-tests.md` P-MG11 sorok, `qt-parity.md`, `control-protocol.md`, `hardware-parity.md`; **új Gazda-issue**. | dokumentumok | A dokumentumok és a lánc zártak |
+| **F5** | `…-mg11-f5` | VALIDÁCIÓ (ennek a fájlnak a 14. fejezete, R1.14b), `deferred-physical-tests.md` P-MG11 sorok, `qt-parity.md`, `control-protocol.md`, `hardware-parity.md`; **új Gazda-issue**. | dokumentumok | A dokumentumok és a lánc zártak |
 
 ## 7. Tesztterv (doboz, debug; a korlátok megnevezve)
 
@@ -313,7 +314,7 @@ Minden fázis után azonnali, ellenőrzött biztonsági mentés (`git bundle` + 
 - Más dokumentumok: `docs/plans/CFA4-VFX-001.md`, `crates/expr/README.md`, `docs/plans/CFA4-CONTROL-SURFACE-HID-EVALUATION.md`, `docs/plans/CFA4-HW-CONTROL-SURFACES-001-FINAL-1.1.md`, `docs/development/deferred-physical-tests.md`, `docs/qt-parity.md`.
 - Ez a fájl: `/workspace/gesture-rebuild-bundles/MG11-TERV.md`; jóváhagyás nélküli tervezet.
 
-## 14. Validáció (F5) – területkijelölés a Project panelen, a Text panel listái és az alkalmazott effekt, validáció (F5)
+## 14. Validáció (F5) – területkijelölés a Project panelen, a Text panel listái és az alkalmazott effekt
 
 Állapot: **F0–F4 a mainen van, F5 ez a dokumentum.** „Kész” csak az, ami a mainen van; az F5 PR addig nincs kész, amíg a gazda be nem olvasztja. Ez a dokumentum különválasztja a dobozon (felhős gép, debug build) futtatott ellenőrzéseket és az István gépén még elvégzendő méréseket. A terv: [`CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`](CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md), jóváhagyva 2026-12-10 20:46-kor (Europe/Budapest); a [DÖNTÉS 6] billentyűje (`Alt+Shift+B`) István 2026-12-11 04:37-es döntése. A szülőterv: [`CFA4-CONTROL-SURFACE-GESTURE-001-1.1.md`](CFA4-CONTROL-SURFACE-GESTURE-001-1.1.md) 12. és 13. fejezet.
 
@@ -347,7 +348,7 @@ Az F5 az `origin/main` 05dcbbbca fejére épül (a #839 „Köteg 28” beolvasz
 | [DÖNTÉS 4] Az Effect Controls fejlécsora (hangklipé is) `appliedEffect` célpont (`clip`, `index`, `effect`); elavult sorszám vagy eltérő effektazonosító, hiányzó mező, nem létező klip, rossz típus → nincs parancs, HUD-hiba „No applied effect under the pointer”. | ✅ szintetikus, offscreen | `hostile_applied_effect_targets_are_refused`, `a_stale_or_missing_applied_effect_dispatches_nothing`, `target_params_for_applied_effects`; `test_an_effect_header_is_an_applied_effect_target`, `test_a_linked_audio_header_and_bad_header_values` | P-MG11-7, P-MG11-8 |
 | [DÖNTÉS 5] Egy `effects.toggleEnabled` gesztus egy undo-lépés; a beépített (intrinsic) effektet a motor ugyanúgy kapcsolja, mint az „fx” gomb; `effects.remove` nem kap indexet; a V-19 lista 10 + 5, a többi módosító parancs (`effects.reset`, `setParam`, `project.delete`) elutasítva. | ✅ szintetikus | `an_applied_effect_fills_toggle_enabled_and_is_one_undo_step`, `toggle_enabled_is_the_one_new_v19_command`; `control_surfaces::tests::v19_option_c_allows_the_exact_ids_and_refuses_the_rest` (a `cargo test -p cfa4-engine` teljes futásában zöld) | P-MG11-7 |
 | [DÖNTÉS 6] AC-17: Clip ▸ Toggle Effect (`effects.toggleSelected`, Qt-futtatott), billentyű `Alt+Shift+B`, alkalmazásszintű; mind a 4 beépített presetben szabad. | ✅ szintetikus, offscreen | `shortcuts_tests::mg11_toggle_effect_key_is_free_in_every_preset`, `ac17_gesture_command_keys_are_free_and_scoped`; `test_qt_gesture_ac17.py` (9 zöld, köztük `test_the_toggle_effect_key_is_decided`) | P-MG11-7 (a billentyű élesben) |
-| A panelek saját bal gombja, dupla kattintása, cellaszerkesztése, a jobb gombos menü és az „fx” gomb változatlan. | ✅ offscreen | `test_the_fx_switch_keeps_its_left_button`; az MG5–MG10 tesztek zöldek (3. fejezet) | P-MG11-4, P-MG11-5, P-MG11-7 |
+| A panelek saját bal gombja, dupla kattintása, cellaszerkesztése, a jobb gombos menü és az „fx” gomb változatlan. | ✅ offscreen | `test_the_fx_switch_keeps_its_left_button`; az MG5–MG10 tesztek zöldek (14.3) | P-MG11-4, P-MG11-5, P-MG11-7 |
 | i18n: az új HUD-szöveg („No applied effect under the pointer”) és a „Toggle Effect” mind a 34 katalógusban; az en-gb és az en-au azonos írásmódú. | ✅ | `test_qt_translations.py` (99 zöld); `test_the_applied_effect_error_is_shown_in_the_users_language` | a nem angol szövegek anyanyelvi átnézése |
 | GDR-24: a Qt csak azonosítót küld, a létezést a motor ellenőrzi. | ✅ kódhely | `crates/engine/src/gesture_ui.rs` `read_target`, `resolve_target`, `applied_effect_known` | – |
 | Valódi egérrel, KDE alatt és HiDPI-n a találatok és a területkijelölés pontosak. | ⏸ fizikai tesztre vár | – | P-MG11-1…9 |
@@ -371,9 +372,9 @@ A doboz felhős gép, 8 vCPU-val és 15 GB RAM-mal; nincs rajta valódi egér, K
 | Qt offscreen, fájlonként (`CFA4_ENGINE` a fenti binárisra): `test_qt_gesture_mg11.py` 18, `_mg10` 8, `_mg9` 9, `_mg8` 7, `_mg7` 9, `_mg6` 20, `_mg5` 11, `_ui` 7, `_ac17` 9, `_display_servers` 2 (+1 kihagyva) | mind zöld (100) | `prepush/mg11-f5-test_qt_gesture_*.log` |
 | `test_qt_control_surfaces.py` 16; `test_qt_translations.py` 99 | zöld | `prepush/mg11-f5-test_qt_control_surfaces.log`, `-test_qt_translations.log` |
 | `test_qt_gui.py -k project` 9; `-k "text or caption"` 20 | zöld | `prepush/mg11-f5-qtgui-k-project.log`, `-k-text.log` |
-| `test_qt_gui.py -k "effect and (tree or panel)"` | 1 zöld, 1 bukás (`test_control_channel_names_effects_tree_rows_as_egui`, az alapon is bukik, 4. fejezet) | `prepush/mg11-f5-qtgui-k-effects.log` |
+| `test_qt_gui.py -k "effect and (tree or panel)"` | 1 zöld, 1 bukás (`test_control_channel_names_effects_tree_rows_as_egui`, az alapon is bukik, 14.4) | `prepush/mg11-f5-qtgui-k-effects.log` |
 | `test_qt_gui.py -k gesture` | 0 teszt (EXIT 5: a fájlban nincs ilyen nevű teszt, az MG8–MG10-ben is így volt) | `prepush/mg11-f5-qtgui-k-gesture.log` |
-| CI-egyenértékű Python-sorozat: minden `python/tests/test_*.py` fájlonként, a `test_qt_gui.py` nélkül | 111 fájl-eredménysor, 1093 zöld, 10 bukás; az összevetést a 4. fejezet adja | `prepush/mg11-f5-ci-pytest.log` |
+| CI-egyenértékű Python-sorozat: minden `python/tests/test_*.py` fájlonként, a `test_qt_gui.py` nélkül | 111 fájl-eredménysor, 1093 zöld, 10 bukás; az összevetést a 14.4 adja | `prepush/mg11-f5-ci-pytest.log` |
 | `ruff check python`; `mypy` (PySide6 típusokkal) a `gesture_hud.py`, `test_qt_gesture_mg11.py` és `test_qt_gesture_ac17.py` fájlon | zöld; nincs hiba | `prepush/mg11-f5-ruff.log`, `-mypy.log` |
 | `ruff format --check` a `test_qt_gesture_mg11.py` és `test_qt_gesture_ac17.py` fájlon | a `test_qt_gesture_ac17.py` egy sort átformázna (282. sor, az `effects.toggleEnabled` bejegyzése); a `test_qt_gesture_mg11.py` tiszta. A sor a 021466228 commitból (Alt+Shift+B) van a mainen; a CI-ben a `ruff format --check` csak jelentő (`cfa4-gate.yml`), nem blokkol. Nem javítottam: az F5 csak dokumentum. | `prepush/mg11-f5-ruff-format.log` |
 
