@@ -6327,3 +6327,31 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Service name	Szolgáltatás neve
 	Service provider	Szolgáltató
 	Timestamps	Időbélyegek
+	The search could not be understood.	A keresést nem lehetett értelmezni.
+	This saved search uses a field that no longer exists. Edit it to continue.	Ez a mentett keresés olyan mezőt használ, amely már nem létezik. A folytatáshoz szerkeszd.
+	This comparison cannot be used on that field.	Ez az összehasonlítás nem használható azon a mezőn.
+	The filter is too complex.	A szűrő túl összetett.
+	The search took too long. Make it more specific.	A keresés túl sokáig tartott. Pontosítsd.
+	This kind of object cannot be searched.	Ilyen típusú objektumban nem lehet keresni.
+	The saved search no longer exists.	A mentett keresés már nem létezik.
+	Organization	Szervezet
+	Element	Elem
+	Parent	Szülő
+	Children	Gyerekek
+	Linked	Kapcsolt
+	Subtasks	Részfeladatok
+	Waits for	Erre vár
+	Top level	Felső szint
+	Belongs to	Ehhez tartozik
+	Search tasks, elements, comments…	Feladatok, elemek, megjegyzések keresése…
+	This production only	Csak ez a produkció
+	Save search	Keresés mentése
+	Delete saved	Mentett törlése
+	Code	Kód
+	More results	További találatok
+	Related	Kapcsolódók
+	Nothing found.	Nincs találat.
+	Saved searches	Mentett keresések
+	shared	megosztott
+	Name of the search	A keresés neve
+	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
