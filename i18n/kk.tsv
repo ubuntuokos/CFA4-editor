@@ -5889,3 +5889,84 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D тінтуір
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Барлық күйлер
+	All types	Барлық түрлер
+	All vendors	Барлық өндірушілер
+	Best effort	Мүмкіндігінше
+	Blocked: see the reason above.	Бұғатталған: жоғарыдағы себепті қараңыз.
+	Blocked: {reason}	Бұғатталған: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Үйлесімділік
+	Connection	Байланыс
+	Control surface	Басқару беті
+	Controller Devices	Контроллер құрылғылары
+	Controller Devices…	Контроллер құрылғылары…
+	Dial / key pad	Айналмалы тұтқа / пернетақта
+	In use by another program	Басқа бағдарлама пайдаланып жатыр
+	Indirect (system driver)	Жанама (жүйелік драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD пернетақта
+	Last test	Соңғы тест
+	Loading the device catalogue…	Құрылғылар каталогы жүктелуде…
+	Model dependent	Үлгіге байланысты
+	Network controller	Желілік контроллер
+	No feature is listed for this model yet.	Бұл үлгі үшін әлі ешбір функция көрсетілмеген.
+	No hardware test report yet.	Жабдықты тексеру есебі әлі жоқ.
+	Only part of it is verified by a hardware test report.	Тек бір бөлігін жабдықты тексеру есебі растайды.
+	Partial	Ішінара
+	Partially verified	Ішінара расталған
+	Pedal	Педаль
+	Phase	Кезең
+	Planned	Жоспарланған
+	Re-verification needed: the report is for another adapter version.	Қайта растау қажет: есеп адаптердің басқа нұсқасына арналған.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Тек оқу: CFA4 жоспарлайтын немесе қолдайтын барлық құрылғы, қосылған не қосылмаған. Күй жабдықты тексеру есептерінен есептеледі.
+	Reason	Себеп
+	Search by name…	Аты бойынша іздеу…
+	Status: {status} · Goal: {goal}	Күй: {status} · Мақсат: {goal}
+	The adapter does not offer this feature.	Адаптер бұл функцияны ұсынбайды.
+	The device catalogue could not be read: {error}	Құрылғылар каталогын оқу мүмкін болмады: {error}
+	This engine does not offer the device catalogue.	Бұл қозғалтқыш құрылғылар каталогын ұсынбайды.
+	USB	USB
+	Unavailable	Қолжетімсіз
+	Unsupported	Қолдау көрсетілмейді
+	Verified	Расталған
+	Verified with firmware {firmware}.	{firmware} микробағдарламасымен расталған.
+	Virtual device	Виртуалды құрылғы
+	none yet	әлі жоқ
+	{shown} of {total} device(s)	{shown} / {total} құрылғы
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Сертификат тізбектері
+	Signer	Қол қоюшы
+	Intermediate	Аралық
+	Root	Түбірлік
+	Valid until	Жарамдылық мерзімі
+	Thumbprint	Саусақ ізі
+	Edit rate	Монтаж жиілігі
+	Aspect ratio	Қатынас
+	Encrypted	Шифрланған
+	Signature verifies	Қол жарамды
+	Signature does not verify: {error}	Қол жарамсыз: {error}
+	Chain problem: {error}	Тізбек мәселесі: {error}
+	Issuer	Беруші
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Қорытынды шығару орындалу ортасы
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Эксперименттік, тек мамандарға арналған. Бұл осы компьютерде үшінші тараптың жергілікті қорытынды шығару қозғалтқышын іске қосады. Оны жад, диск орны және қауіпсіздік үшін мұның не білдіретінін түсінсеңіз ғана пайдаланыңыз.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Күйі: орнатылмаған. Орындалу ортасы өшірулі және оны әлі осы жерден қосу мүмкін емес.
+	Enable the local inference runtime	Жергілікті қорытынды шығару орындалу ортасын қосу
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Эксперименттік, тексерілмеген: мәтін жасау, чат, суретті түсіну, құрылымдалған алу.
+	Not available: embeddings, audio and video.	Қолжетімсіз: ендірулер, дыбыс және бейне.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Қозғалтқыш бөлек процесс ретінде жұмыс істейді, оған осы компьютерде тек осы қолданба қол жеткізе алады. Жұмыс кезінде желіге қолжетімділігі жоқ, телеметрия жібермейді және модельдерді жүктемейді. Тек өзіңіз берген модель файлдары пайдаланылады.
+	Models are managed in the Model Manager, not here.	Модельдер осында емес, Модель менеджерінде басқарылады.
+# F10-C19c: layer groups
+	Stagger	Сатылы кешігу
+	Choose…	Таңдау…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорттау…
+	Import External File	Сыртқы файлды импорттау
+	Import External File…	Сыртқы файлды импорттау…
+	Show origins	Шығу тегін көрсету

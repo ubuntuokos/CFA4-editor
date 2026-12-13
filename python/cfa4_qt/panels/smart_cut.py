@@ -45,9 +45,10 @@ MODES = (("gop-boundary", N_("At GOP boundaries (no re-encoding)")), ("frame-acc
 SOURCES = (("marked", N_("Marked range")), ("segments", N_("Segments (range markers)")))
 GUARANTEES = (("bit-exact", N_("Bit-exact copy")), ("compatible", N_("Compatible copy")))
 
-# the output extensions Smart Cut writes as they are (MP4 / MOV; MPEG program and transport streams)
-KEPT_EXTENSIONS = ("mp4", "m4v", "mov", "mpg", "mpeg", "ts", "m2t", "m2ts", "mts")
-OUTPUT_FILTER = "MP4 / MOV (*.mp4 *.m4v *.mov);;MPEG-PS / MPEG-TS (*.mpg *.mpeg *.ts *.m2ts *.mts)"
+# the output extensions Smart Cut writes as they are (MP4 / MOV; MPEG program and transport streams;
+# Matroska / WebM, R2-06); the extension is the output container chooser
+KEPT_EXTENSIONS = ("mp4", "m4v", "mov", "mpg", "mpeg", "ts", "m2t", "m2ts", "mts", "mkv", "webm")
+OUTPUT_FILTER = "MP4 / MOV (*.mp4 *.m4v *.mov);;Matroska / WebM (*.mkv *.webm);;MPEG-PS / MPEG-TS (*.mpg *.mpeg *.ts *.m2ts *.mts)"
 
 
 def default_output(path: str) -> str:
@@ -59,6 +60,8 @@ def default_output(path: str) -> str:
     ext = ext.lower()
     if ext in ("vob", "m2p"):
         return f"{stem}_cut.mpg"
+    if ext == "mka":
+        return f"{stem}_cut.mkv"
     return f"{stem}_cut.{ext if ext in KEPT_EXTENSIONS else 'mp4'}"
 
 

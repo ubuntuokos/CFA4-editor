@@ -227,9 +227,15 @@ pub(crate) fn cut_chapters(s: &Session, path: &str, src: &Source, plan: &SmartCu
 
 fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.analyze";
+    if crate::copy_commands::is_copy(p) {
+        return crate::copy_commands::analyze(s, p);
+    }
     let (path, view) = source_p(s, p, cmd)?;
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::analyze(s, p, &path, view.as_ref());
+    }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::analyze(s, p, &path, view.as_ref());
     }
     let src = open_source(s, &path, cmd)?;
     let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{path}: no stream was indexed")))?;
@@ -392,6 +398,9 @@ fn audio_json(audio: &Option<(CutInterval, AudioPlan)>) -> Value {
 }
 
 fn plan(s: &mut Session, p: &Value) -> Result<Value> {
+    if crate::copy_commands::is_copy(p) {
+        return crate::copy_commands::plan(s, p);
+    }
     if crate::smart_cut_ranges::has_ranges(p) {
         return crate::smart_cut_ranges::plan(s, p, plan_single);
     }
@@ -408,6 +417,9 @@ fn plan_single(s: &mut Session, p: &Value) -> Result<Value> {
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::plan(s, p);
     }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::plan(s, p);
+    }
     let encoding = encoding_p(p, cmd)?;
     let (src, plan) = plan_of(s, p, cmd)?;
     let summary = summary(&plan);
@@ -422,6 +434,9 @@ fn plan_single(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn start(s: &mut Session, p: &Value) -> Result<Value> {
+    if crate::copy_commands::is_copy(p) {
+        return crate::copy_commands::start(s, p);
+    }
     if crate::smart_cut_ranges::has_ranges(p) {
         return crate::smart_cut_ranges::start(s, p, plan_single, start_single);
     }
@@ -437,6 +452,9 @@ fn start_single(s: &mut Session, p: &Value) -> Result<Value> {
     let (path, _) = source_p(s, p, cmd)?;
     if crate::smart_cut_mpeg::is_mpeg(s, &path) {
         return crate::smart_cut_mpeg::start(s, p);
+    }
+    if crate::smart_cut_mkv::is_mkv(s, &path) {
+        return crate::smart_cut_mkv::start(s, p);
     }
     let output = str_p(p, "output").filter(|o| !o.is_empty()).map(str::to_string).ok_or_else(|| bad(cmd, "`output` (the file to write) is required"))?;
     let encoding = encoding_p(p, cmd)?;
@@ -521,7 +539,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.plan",
             "Plan Smart Cut",
-            r#"{"path":str,"in":time,"out":time (exclusive)}|{"item":id,"in":media time?,"out":media time? (default: the marked range)},"mode":"gop-boundary"|"frame-accurate"="gop-boundary","guarantee":"bit-exact"|"compatible"="bit-exact","output":str?,"scope":"source"|"timeline"="source","crf":number=16,"audio":bool=true}; several ranges: {"path"|"item",…,"ranges":[{"in":time,"out":time,"output":str?,"name":str?}],"output":"pattern with {n} and {name}"?} → {ranges:[plan…], summary (totals), problems:[{range,problem}]}; timeline: {"scope":"timeline","sequence":id?,"output":str?,"guarantee":…,"crf":…} → {plan, summary, audio?:{tracks:[{trackId,codec}],dropped:[{trackId,reason}]}, boundaryReencode?:{ready,problem}, timelineRender?:{ready,problem}}"#,
+            r#"{"path":str,"in":time,"out":time (exclusive)}|{"item":id,"in":media time?,"out":media time? (default: the marked range)},"mode":"gop-boundary"|"frame-accurate"="gop-boundary","guarantee":"bit-exact"|"compatible"="bit-exact","output":str?,"scope":"source"|"timeline"|"copy"="source" (copy: whole-file Stream Copy, {"output","container":"mp4"|"mov"|"ts"|"m2ts","guarantee","tracks":[n]?,"tsProfile":{…}?,"overwrite":bool?}; analyze lists the allowed targets),"crf":number=16,"audio":bool=true}; several ranges: {"path"|"item",…,"ranges":[{"in":time,"out":time,"output":str?,"name":str?}],"output":"pattern with {n} and {name}"?} → {ranges:[plan…], summary (totals), problems:[{range,problem}]}; timeline: {"scope":"timeline","sequence":id?,"output":str?,"guarantee":…,"crf":…} → {plan, summary, audio?:{tracks:[{trackId,codec}],dropped:[{trackId,reason}]}, boundaryReencode?:{ready,problem}, timelineRender?:{ready,problem}}"#,
             plan,
             false,
         ),

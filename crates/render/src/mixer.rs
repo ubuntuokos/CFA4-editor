@@ -605,7 +605,7 @@ pub fn width_of(c: AudioChannels) -> usize {
 /// The layout a strip's signal is positioned as by the surround panner.
 fn source_layout(tr: &Track, width: usize) -> Layout {
     match (width, tr.channels) {
-        (6 | 8 | 10, _) => Layout::from_channels(width),
+        (6 | 8 | 10 | 12, _) => Layout::from_channels(width),
         (_, AudioChannels::Mono) => Layout::Mono,
         _ => Layout::Stereo,
     }
@@ -618,7 +618,7 @@ fn convert_width(buf: &Bus, layout: Layout, to: usize) -> Bus {
     }
     let n = buf.first().map_or(0, Vec::len);
     match (layout, to) {
-        (Layout::Mono, 6 | 8 | 10) => {
+        (Layout::Mono, 6 | 8 | 10 | 12) => {
             let mut v = silent(to, n);
             v[chans::C] = buf[0].clone();
             v
@@ -843,7 +843,7 @@ fn run_strip(
         return StripOut { routes: outs, meter, out: Some(buf) };
     }
     let out_w = my_routes.iter().find(|(_, r)| r.tap == Tap::Out).map(|(_, r)| plan.strips[r.target].width).unwrap_or(2);
-    if matches!(out_w, 6 | 8 | 10) {
+    if matches!(out_w, 6 | 8 | 10 | 12) {
         buf = pan_surround(&buf, layout, out_w, tr, id, ovs, c_c, sr);
     } else {
         if buf.len() != 2 {

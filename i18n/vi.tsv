@@ -5887,3 +5887,84 @@ export.summary	Low	thấp
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP phát trên loa rạp chiếu phim: DCP-o-matic nhận bản mix cho loa.
 # F10-C19b: media layer
 	New Media Layer	Lớp phương tiện mới
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Chuột 3D
+	Adapter: {adapter}	Bộ điều hợp: {adapter}
+	All statuses	Tất cả trạng thái
+	All types	Tất cả loại
+	All vendors	Tất cả nhà sản xuất
+	Best effort	Cố gắng hết mức
+	Blocked: see the reason above.	Bị chặn: xem lý do ở trên.
+	Blocked: {reason}	Bị chặn: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Tương thích
+	Connection	Kết nối
+	Control surface	Bề mặt điều khiển
+	Controller Devices	Thiết bị điều khiển
+	Controller Devices…	Thiết bị điều khiển…
+	Dial / key pad	Núm xoay / bàn phím phím
+	In use by another program	Đang được chương trình khác sử dụng
+	Indirect (system driver)	Gián tiếp (trình điều khiển hệ thống)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Bàn phím phím LCD
+	Last test	Lần thử cuối
+	Loading the device catalogue…	Đang tải danh mục thiết bị…
+	Model dependent	Tùy theo mẫu máy
+	Network controller	Bộ điều khiển mạng
+	No feature is listed for this model yet.	Chưa có tính năng nào được liệt kê cho mẫu này.
+	No hardware test report yet.	Chưa có báo cáo kiểm thử phần cứng.
+	Only part of it is verified by a hardware test report.	Chỉ một phần được xác minh bằng báo cáo kiểm thử phần cứng.
+	Partial	Một phần
+	Partially verified	Xác minh một phần
+	Pedal	Bàn đạp
+	Phase	Giai đoạn
+	Planned	Đã lên kế hoạch
+	Re-verification needed: the report is for another adapter version.	Cần xác minh lại: báo cáo dành cho phiên bản bộ điều hợp khác.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Chỉ đọc: mọi thiết bị CFA4 dự kiến hoặc hỗ trợ, dù có kết nối hay không. Trạng thái được tính từ các báo cáo kiểm thử phần cứng.
+	Reason	Lý do
+	Search by name…	Tìm theo tên…
+	Status: {status} · Goal: {goal}	Trạng thái: {status} · Mục tiêu: {goal}
+	The adapter does not offer this feature.	Bộ điều hợp không cung cấp tính năng này.
+	The device catalogue could not be read: {error}	Không thể đọc danh mục thiết bị: {error}
+	This engine does not offer the device catalogue.	Công cụ này không cung cấp danh mục thiết bị.
+	USB	USB
+	Unavailable	Không khả dụng
+	Unsupported	Không được hỗ trợ
+	Verified	Đã xác minh
+	Verified with firmware {firmware}.	Đã xác minh với firmware {firmware}.
+	Virtual device	Thiết bị ảo
+	none yet	chưa có
+	{shown} of {total} device(s)	{shown} trên {total} thiết bị
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Chuỗi chứng chỉ
+	Signer	Người ký
+	Intermediate	Trung gian
+	Root	Gốc
+	Valid until	Có hiệu lực đến
+	Thumbprint	Dấu vân tay
+	Edit rate	Tốc độ dựng
+	Aspect ratio	Tỷ lệ khung hình
+	Encrypted	Đã mã hóa
+	Signature verifies	Chữ ký hợp lệ
+	Signature does not verify: {error}	Chữ ký không hợp lệ: {error}
+	Chain problem: {error}	Sự cố chuỗi: {error}
+	Issuer	Nơi cấp
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Môi trường chạy suy luận
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Thử nghiệm, chỉ dành cho chuyên gia. Thao tác này khởi động một công cụ suy luận cục bộ của bên thứ ba trên máy tính này. Chỉ dùng nếu bạn hiểu điều đó có ý nghĩa gì với bộ nhớ, dung lượng ổ đĩa và bảo mật.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt và chưa thể bật từ đây.
+	Enable the local inference runtime	Bật môi trường chạy suy luận cục bộ
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Thử nghiệm, chưa được xác minh: tạo văn bản, trò chuyện, hiểu hình ảnh, trích xuất có cấu trúc.
+	Not available: embeddings, audio and video.	Không khả dụng: nhúng vector, âm thanh và video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Công cụ chạy như một tiến trình riêng mà trên máy tính này chỉ ứng dụng này truy cập được. Khi chạy, nó không có quyền truy cập mạng, không gửi dữ liệu đo từ xa và không tải mô hình. Chỉ dùng các tệp mô hình do chính bạn cung cấp.
+	Models are managed in the Model Manager, not here.	Mô hình được quản lý trong Trình quản lý mô hình, không phải ở đây.
+# F10-C19c: layer groups
+	Stagger	Lệch thời gian
+	Choose…	Chọn…
+	File:	Tệp:
+	Item:	Mục:
+	Importing…	Đang nhập…
+	Import External File	Nhập tệp bên ngoài
+	Import External File…	Nhập tệp bên ngoài…
+	Show origins	Hiện nguồn gốc

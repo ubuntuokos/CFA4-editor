@@ -164,6 +164,7 @@ pub struct Muxer<W: Write> {
     last_psi: Option<i64>,
     last_pcr: Option<i64>,
     psi_cc: u8,
+    pmt_cc: u8,
     /// Program stream packs written.
     packs: u64,
     /// P-STD buffers of a program stream.
@@ -201,8 +202,6 @@ pub struct Muxer<W: Write> {
     cbr: bool,
     /// What is added to the source timestamps: [`Muxer::DELAY`], or 0 when they are kept.
     shift: i64,
-    /// The PCR has a PID of its own, without an elementary stream.
-    own_pcr: bool,
 }
 
 impl<W: Write> Muxer<W> {
@@ -287,6 +286,7 @@ impl<W: Write> Muxer<W> {
             last_psi: None,
             last_pcr: None,
             psi_cc: 0,
+            pmt_cc: 0,
             packs: 0,
             pstd: Vec::new(),
             video_buffer: Self::DEFAULT_VIDEO_BUFFER,
@@ -302,14 +302,13 @@ impl<W: Write> Muxer<W> {
             pcr_soft: i64::from(params.pcr_period_ms) * 27_000 * 3 / 4,
             psi_gap: i64::from(params.psi_period_ms) * 27_000,
             sdt_gap: i64::from(params.sdt_period_ms) * 27_000,
-            tables_anywhere: params.psi_period_ms != 100 || (params.sdt && params.sdt_period_ms != 1000),
+            tables_anywhere: params.cbr || params.psi_period_ms != 100 || (params.sdt && params.sdt_period_ms != 1000),
             last_sdt: None,
             sdt_cc: 0,
             cbr: params.cbr && format != MuxFormat::Ps,
             shift: if params.preserve_timestamps && format != MuxFormat::Ps { 0 } else { Self::DELAY },
-            own_pcr: false,
         };
-        m.own_pcr = params.pcr_pid.is_some_and(|p| !m.streams.iter().any(|s| s.pid == p));
+
         m.build_pstd();
         Ok(m)
     }
@@ -607,8 +606,15 @@ impl<W: Write> Muxer<W> {
         if at_start && self.params.sdt && self.format != MuxFormat::Ps && self.last_sdt.is_none_or(|t| self.clock - t >= self.sdt_gap) {
             self.write_sdt()?;
         }
-        if self.own_pcr && self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_soft) {
-            self.send_pcr_packet(pcr_pid.unwrap_or(0x1FFF), None, wire_ticks)?;
+        // with a PCR PID of its own, a constant rate or set periods the PCR does not wait for a packet of its
+        // PID (the default keeps `Muxer::new`'s bytes)
+        if (self.params.pcr_pid.is_some() || self.tables_anywhere)
+            && let Some(pcr) = pcr_pid
+            && pcr != pid
+            && self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_soft)
+        {
+            let k = self.streams.iter().position(|s| s.pid == pcr);
+            self.send_pcr_packet(pcr, k, wire_ticks)?;
         }
         let (Some(p), Some(st)) = (self.pending.get(i).and_then(|q| q.front()), self.streams.get(i)) else { return Ok(()) };
         let (at, removal, release) = (p.at, p.removal, p.release);
@@ -717,12 +723,7 @@ impl<W: Write> Muxer<W> {
         let Some(k) = k else {
             // a PCR PID of its own: its packets come from `send_ts_packet`; a long wait is
             // broken up here
-            while let Some(last) = self.last_pcr
-                && start - last > self.pcr_gap
-            {
-                self.clock = self.clock.max(last + self.pcr_gap);
-                self.send_pcr_packet(pid, None, wire_ticks)?;
-            }
+            self.idle_events(start, pid, None, wire_ticks)?;
             self.clock = self.clock.max(start);
             return Ok(());
         };
@@ -732,18 +733,45 @@ impl<W: Write> Muxer<W> {
         if idle && self.last_pcr.is_some() {
             self.send_pcr_packet(pid, Some(k), wire_ticks)?;
         }
-        while let Some(last) = self.last_pcr
-            && start - last > self.pcr_gap
-        {
-            self.clock = self.clock.max(last + self.pcr_gap);
-            self.send_pcr_packet(pid, Some(k), wire_ticks)?;
-        }
+        self.idle_events(start, pid, Some(k), wire_ticks)?;
         if idle && self.last_pcr.is_some() {
             // the PCR that opens the packets after the stretch ends exactly at `start`
             self.clock = self.clock.max(start - wire_ticks);
             self.send_pcr_packet(pid, Some(k), wire_ticks)?;
         }
         self.clock = self.clock.max(start);
+        Ok(())
+    }
+
+    /// Fill a wait until `start` with what falls due in it: a PCR every PCR period, and (with set, non-default
+    /// periods) the PAT / PMT and the SDT at theirs, each at its own time.
+    fn idle_events(&mut self, start: i64, pid: u16, k: Option<usize>, wire_ticks: i64) -> MuxResult<()> {
+        while let Some(last) = self.last_pcr {
+            let mut next = last + self.pcr_gap;
+            // `None`: the PCR, `Some(false)`: the PAT / PMT, `Some(true)`: the SDT
+            let mut tables = None;
+            if self.tables_anywhere {
+                if let Some(t) = self.last_psi.filter(|t| t + self.psi_gap < next) {
+                    next = t + self.psi_gap;
+                    tables = Some(false);
+                }
+                if self.params.sdt
+                    && let Some(t) = self.last_sdt.filter(|t| t + self.sdt_gap < next)
+                {
+                    next = t + self.sdt_gap;
+                    tables = Some(true);
+                }
+            }
+            if next >= start {
+                break;
+            }
+            self.clock = self.clock.max(next);
+            match tables {
+                None => self.send_pcr_packet(pid, k, wire_ticks)?,
+                Some(false) => self.write_psi()?,
+                Some(true) => self.write_sdt()?,
+            }
+        }
         Ok(())
     }
 
@@ -840,19 +868,26 @@ impl<W: Write> Muxer<W> {
             pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, desc.len() as u8]);
             pmt.extend_from_slice(&desc);
         }
-        // PAT and PMT both go out every time: one continuity count serves both PIDs
-        let cc = self.psi_cc;
-        self.psi_cc = (cc + 1) & 15;
+        // PAT and PMT both go out every time, each on its own continuity counter (a PMT with many
+        // descriptors takes more than one packet)
         for (pid, mut sec) in [(PAT_PID, pat), (self.pmt_pid, pmt)] {
             // section_length counts from after the field to the end of the CRC
             let len = sec.len() - 3 + 4;
             sec[1] = 0xB0 | (len >> 8) as u8 & 0x0F;
             sec[2] = len as u8;
             sec.extend_from_slice(&crc32_mpeg(&sec).to_be_bytes());
-            let mut p = vec![0x47, 0x40 | (pid >> 8) as u8 & 0x1F, pid as u8, 0x10 | cc, 0];
-            p.extend_from_slice(&sec);
-            p.resize(188, 0xFF);
-            self.packet(&p)?;
+            // pointer_field 0, then the section, 184 bytes of payload per packet
+            let mut payload = Vec::with_capacity(sec.len() + 1);
+            payload.push(0);
+            payload.extend_from_slice(&sec);
+            for (k, chunk) in payload.chunks(184).enumerate() {
+                let cc = if pid == PAT_PID { &mut self.psi_cc } else { &mut self.pmt_cc };
+                let mut p = vec![0x47, u8::from(k == 0) << 6 | (pid >> 8) as u8 & 0x1F, pid as u8, 0x10 | *cc];
+                *cc = (*cc + 1) & 15;
+                p.extend_from_slice(chunk);
+                p.resize(188, 0xFF);
+                self.packet(&p)?;
+            }
         }
         self.last_psi = Some(self.clock);
         Ok(())

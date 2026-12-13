@@ -134,7 +134,19 @@ pub fn verify(doc: &Document<'_>, sig: Node<'_, '_>, signer_serial: Option<&str>
     if references.is_empty() {
         return Err("the signature has no references".into());
     }
-    // the certificates
+    let (certs, leaf) = key_info_certificates(sig, signer_serial)?;
+    let signer = certs.get(leaf).ok_or("no signer certificate")?;
+    let value = b64(ds_child(sig, "SignatureValue"), "SignatureValue")?;
+    let signed = canonicalize(si, canon, None)?;
+    verify_rsa(&signer.public_key()?, alg, &signed, &value).map_err(|_| "the signature value does not verify with the signer's certificate".to_string())?;
+    let mut chain = Vec::new();
+    let chain_problem = build_chain(&certs, leaf, now, &mut chain).err();
+    Ok(Verified { chain, references, chain_problem })
+}
+
+/// The certificates of the signature's `KeyInfo` and the index of the signer's: the one with
+/// `signer_serial` (decimal), or else the one that signs no other.
+fn key_info_certificates(sig: Node<'_, '_>, signer_serial: Option<&str>) -> Result<(Vec<Certificate>, usize), String> {
     let ki = ds_child(sig, "KeyInfo").ok_or("Signature without KeyInfo")?;
     let mut certs = Vec::new();
     for x in ds_children(ki, "X509Data") {
@@ -146,13 +158,45 @@ pub fn verify(doc: &Document<'_>, sig: Node<'_, '_>, signer_serial: Option<&str>
         Some(s) => certs.iter().position(|c| c.serial_decimal() == s.trim()).ok_or("the signer's certificate is not in KeyInfo")?,
         None => certs.iter().position(|c| !certs.iter().any(|o| o.issuer == c.subject && o.subject != c.subject)).ok_or("no signer certificate in KeyInfo")?,
     };
-    let signer = certs.get(leaf).ok_or("no signer certificate")?;
-    let value = b64(ds_child(sig, "SignatureValue"), "SignatureValue")?;
-    let signed = canonicalize(si, canon, None)?;
-    verify_rsa(&signer.public_key()?, alg, &signed, &value).map_err(|_| "the signature value does not verify with the signer's certificate".to_string())?;
-    let mut chain = Vec::new();
-    let chain_problem = build_chain(&certs, leaf, now, &mut chain).err();
-    Ok(Verified { chain, references, chain_problem })
+    Ok((certs, leaf))
+}
+
+/// What a signed document's certificate chain looks like, whether or not its signature verifies
+/// (the read-only package view, DCP-22).
+#[derive(Clone, Debug)]
+pub struct Described {
+    /// The chain, signer first, root last (as far as it was followed).
+    pub chain: Vec<Certificate>,
+    /// Why the chain does not check out (ST 430-2 6.2), when it does not.
+    pub chain_problem: Option<String>,
+    /// Why the signature does not verify, when it does not (`None`: it verifies).
+    pub signature_problem: Option<String>,
+}
+
+/// The certificate chain of the document `text` (a CPL or PKL with an enveloped `Signature`) at
+/// time `now`. An error means there is no chain to show (not XML, no single `Signature`, no
+/// `KeyInfo` certificates); a signature that does not verify is `signature_problem`.
+pub fn describe(text: &str, max_nodes: u32, now: DateTime<Utc>) -> Result<Described, String> {
+    let opts = roxmltree::ParsingOptions { allow_dtd: false, nodes_limit: max_nodes, ..roxmltree::ParsingOptions::default() };
+    let doc = Document::parse_with_options(text.trim_start_matches('\u{feff}'), opts).map_err(|e| e.to_string())?;
+    let root = doc.root_element();
+    let sigs: Vec<_> = root.children().filter(|c| c.is_element() && c.tag_name().name() == "Signature" && c.tag_name().namespace() == Some(DSIG_NS)).collect();
+    let [sig] = sigs[..] else { return Err(format!("{} Signature elements; one is needed", sigs.len())) };
+    let serial = root
+        .children()
+        .find(|c| c.is_element() && c.tag_name().name() == "Signer")
+        .and_then(|s| s.descendants().find(|n| n.is_element() && n.tag_name().name() == "X509SerialNumber" && n.tag_name().namespace() == Some(DSIG_NS)))
+        .and_then(|n| n.text())
+        .map(|t| t.trim().to_string());
+    match verify(&doc, sig, serial.as_deref(), now) {
+        Ok(v) => Ok(Described { chain: v.chain, chain_problem: v.chain_problem, signature_problem: None }),
+        Err(e) => {
+            let (certs, leaf) = key_info_certificates(sig, serial.as_deref())?;
+            let mut chain = Vec::new();
+            let chain_problem = build_chain(&certs, leaf, now, &mut chain).err();
+            Ok(Described { chain, chain_problem, signature_problem: Some(e) })
+        }
+    }
 }
 
 /// The chain from `certs[leaf]` up to a self-signed root into `chain`, every certificate and

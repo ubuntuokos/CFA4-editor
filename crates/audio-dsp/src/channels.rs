@@ -67,6 +67,11 @@ pub const RRS: usize = 7;
 /// 7.1.2 overhead (top surround) channels.
 pub const LTS: usize = 8;
 pub const RTS: usize = 9;
+/// 7.1.4 height channels (top front and top rear, left and right), after the 7.1 bed.
+pub const LTF: usize = 8;
+pub const RTF: usize = 9;
+pub const LTR: usize = 10;
+pub const RTR: usize = 11;
 
 /// Short names of the 5.1 channels in order.
 pub const NAMES_51: [&str; 6] = ["L", "R", "C", "LFE", "Ls", "Rs"];
@@ -74,6 +79,8 @@ pub const NAMES_51: [&str; 6] = ["L", "R", "C", "LFE", "Ls", "Rs"];
 pub const NAMES_71: [&str; 8] = ["L", "R", "C", "LFE", "Lss", "Rss", "Lrs", "Rrs"];
 /// Short names of the 7.1.2 (9.1OH) channels in order.
 pub const NAMES_712: [&str; 10] = ["L", "R", "C", "LFE", "Lss", "Rss", "Lrs", "Rrs", "Lts", "Rts"];
+/// Short names of the 7.1.4 channels in order.
+pub const NAMES_714: [&str; 12] = ["L", "R", "C", "LFE", "Lss", "Rss", "Lrs", "Rrs", "Ltf", "Rtf", "Ltr", "Rtr"];
 
 /// A channel layout.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -87,6 +94,8 @@ pub enum Layout {
     Surround71,
     /// 7.1.2 (9.1OH): 7.1 DS and the overhead Lts, Rts.
     Surround712,
+    /// 7.1.4: 7.1 DS and four height channels, Ltf, Rtf, Ltr, Rtr (the Dolby Atmos home layout).
+    Surround714,
 }
 
 impl Layout {
@@ -97,15 +106,17 @@ impl Layout {
             Layout::Surround51 => 6,
             Layout::Surround71 => 8,
             Layout::Surround712 => 10,
+            Layout::Surround714 => 12,
         }
     }
-    /// The layout of a plain channel count (1, 2, 6, 8 or 10; anything else is treated as stereo).
+    /// The layout of a plain channel count (1, 2, 6, 8, 10 or 12; anything else is treated as stereo).
     pub fn from_channels(n: usize) -> Layout {
         match n {
             1 => Layout::Mono,
             6 => Layout::Surround51,
             8 => Layout::Surround71,
             10 => Layout::Surround712,
+            12 => Layout::Surround714,
             _ => Layout::Stereo,
         }
     }
@@ -121,6 +132,7 @@ impl Layout {
             Layout::Surround51 => &NAMES_51,
             Layout::Surround71 => &NAMES_71,
             Layout::Surround712 => &NAMES_712,
+            Layout::Surround714 => &NAMES_714,
         }
     }
 }
@@ -161,12 +173,46 @@ impl Mixdown {
     }
 }
 
+/// 7.1.4 → 7.1.2: `Lts = k·(Ltf + Ltr)`, `Rts = k·(Rtf + Rtr)`, the bed unchanged.
+fn heights_down() -> Vec<Vec<f32>> {
+    let mut m = vec![vec![0.0f32; 12]; 10];
+    for (c, row) in m.iter_mut().enumerate().take(8) {
+        row[c] = 1.0;
+    }
+    m[LTS][LTF] = K;
+    m[LTS][LTR] = K;
+    m[RTS][RTF] = K;
+    m[RTS][RTR] = K;
+    m
+}
+
+/// 7.1.2 → 7.1.4: `Ltf = Ltr = k·Lts`, `Rtf = Rtr = k·Rts`, the bed unchanged.
+fn heights_up() -> Vec<Vec<f32>> {
+    let mut m = vec![vec![0.0f32; 10]; 12];
+    for (c, row) in m.iter_mut().enumerate().take(8) {
+        row[c] = 1.0;
+    }
+    m[LTF][LTS] = K;
+    m[LTR][LTS] = K;
+    m[RTF][RTS] = K;
+    m[RTR][RTS] = K;
+    m
+}
+
 /// Conversion matrix `m[out][in]` from `from` to `to`. Stereo downmixes of 5.1 use `mixdown`
 /// ([`Mixdown::FrontRear`] is BS.775).
 pub fn matrix(from: Layout, to: Layout, mixdown: Mixdown) -> Vec<Vec<f32>> {
     let (ni, no) = (from.channels(), to.channels());
     if from == to {
         return (0..no).map(|o| (0..ni).map(|i| if i == o { 1.0 } else { 0.0 }).collect()).collect();
+    }
+    // 7.1.4 goes through 7.1.2: its top pairs fold into the overheads at -3 dB each (so a 7.1.2
+    // mix raised to 7.1.4 and brought back is exact), and a 7.1.2 overhead feeds both top pairs
+    if from == Layout::Surround714 {
+        return compose(&matrix(Layout::Surround712, to, mixdown), &heights_down());
+    }
+    if to == Layout::Surround714 {
+        return compose(&heights_up(), &matrix(from, Layout::Surround712, mixdown));
     }
     // 7.1 and 7.1.2 go through 5.1 (see the module documentation)
     match (from, to) {
@@ -383,7 +429,7 @@ fn offsets(from: Layout, rows3: bool) -> &'static [(f32, f32)] {
         (Layout::Surround51, false) => &[(-1.0, 0.0), (1.0, 0.0), (0.0, 0.0), (0.0, 0.0), (-1.0, -2.0), (1.0, -2.0)],
         (Layout::Surround51, true) => &[(-1.0, 0.0), (1.0, 0.0), (0.0, 0.0), (0.0, 0.0), (-1.0, -1.5), (1.0, -1.5)],
         // L, R, C, LFE, Lss, Rss, Lrs, Rrs (and Lts, Rts, not positioned)
-        (Layout::Surround71 | Layout::Surround712, _) => {
+        (Layout::Surround71 | Layout::Surround712 | Layout::Surround714, _) => {
             &[(-1.0, 0.0), (1.0, 0.0), (0.0, 0.0), (0.0, 0.0), (-1.0, -1.0), (1.0, -1.0), (-1.0, -2.0), (1.0, -2.0), (0.0, 0.0), (0.0, 0.0)]
         }
     }
@@ -446,11 +492,31 @@ fn snap(v: f32) -> f32 {
 /// a source wider than the bus is downmixed to it first.
 pub fn pan_matrix(from: Layout, bus: Layout, p: Pan51) -> Vec<Vec<f32>> {
     let bus = if bus.is_surround() { bus } else { Layout::Surround51 };
+    if bus == Layout::Surround714 {
+        // the floor and the height lift as on a 7.1.2 bus, the overheads then spread over the top
+        // pairs; a 7.1.4 source's own height channels pass through unpanned
+        let floor_source = if from == Layout::Surround714 { Layout::Surround71 } else { from };
+        let up = compose(&heights_up(), &pan_matrix(floor_source, Layout::Surround712, p));
+        if from != Layout::Surround714 {
+            return up;
+        }
+        let mut m = vec![vec![0.0f32; 12]; 12];
+        for (o, row) in up.iter().enumerate() {
+            row[..8].iter().enumerate().for_each(|(i, v)| m[o][i] = *v);
+        }
+        for h in LTF..=RTR {
+            m[h][h] = 1.0;
+        }
+        return m;
+    }
     if bus == Layout::Surround51 {
         if from.channels() > 6 {
             return compose(&pan51_matrix(Layout::Surround51, p), &matrix(from, Layout::Surround51, Mixdown::FrontRear));
         }
         return pan51_matrix(from, p);
+    }
+    if from == Layout::Surround714 {
+        return compose(&pan_matrix(Layout::Surround712, bus, p), &matrix(from, Layout::Surround712, Mixdown::FrontRear));
     }
     if bus == Layout::Surround71 && from == Layout::Surround712 {
         return compose(&pan_matrix(Layout::Surround71, bus, p), &matrix(from, Layout::Surround71, Mixdown::FrontRear));
@@ -754,6 +820,44 @@ mod tests {
                 assert!((pw - 1.0).abs() < 1e-5, "{l:?} channel {i}: {pw}");
             }
         }
+    }
+
+    #[test]
+    fn surround714_conversions() {
+        assert_eq!((Layout::Surround714.channels(), Layout::from_channels(12)), (12, Layout::Surround714));
+        assert_eq!(Layout::Surround714.names()[LTR], "Ltr");
+        assert!(Layout::Surround714.is_surround());
+        // 7.1.2 -> 7.1.4 -> 7.1.2 is exact; a 7.1 bed passes unchanged with silent heights
+        let there = matrix(Layout::Surround712, Layout::Surround714, Mixdown::FrontRear);
+        let back = matrix(Layout::Surround714, Layout::Surround712, Mixdown::FrontRear);
+        let round = compose(&back, &there);
+        for (o, row) in round.iter().enumerate() {
+            for (i, v) in row.iter().enumerate() {
+                assert!((v - if o == i { 1.0 } else { 0.0 }).abs() < 1e-6, "{o} {i} {v}");
+            }
+        }
+        let bed = matrix(Layout::Surround71, Layout::Surround714, Mixdown::FrontRear);
+        assert!((0..8).all(|c| bed[c][c] == 1.0) && bed[LTF..].iter().all(|r| r.iter().all(|v| *v == 0.0)));
+        // down to 5.1, stereo and mono: finite, and the heights are heard
+        for to in [Layout::Mono, Layout::Stereo, Layout::Surround51, Layout::Surround71] {
+            let m = matrix(Layout::Surround714, to, Mixdown::FrontRear);
+            assert_eq!((m.len(), m[0].len()), (to.channels(), 12));
+            assert!(m.iter().flatten().all(|v| v.is_finite()));
+        }
+        assert!(matrix(Layout::Surround714, Layout::Stereo, Mixdown::FrontRear)[0][LTF] > 0.0);
+        // the panner: a 7.1.4 source on a 7.1.4 bus is the identity at the default puck
+        let id = pan_matrix(Layout::Surround714, Layout::Surround714, Pan51::default());
+        for (o, row) in id.iter().enumerate() {
+            for (i, v) in row.iter().enumerate() {
+                assert!((v - if o == i { 1.0 } else { 0.0 }).abs() < 1e-6, "{o} {i} {v}");
+            }
+        }
+        // raised mono: its power is all on the bus
+        let m = pan_matrix(Layout::Mono, Layout::Surround714, Pan51 { height: 1.0, lfe: 0.0, ..Pan51::default() });
+        assert_eq!((m.len(), m[0].len()), (12, 1));
+        let power: f32 = m.iter().map(|r| r[0] * r[0]).sum();
+        assert!((power - 1.0).abs() < 1e-5, "{power}");
+        assert!(m[LTF][0] > 0.0 && m[LTR][0] > 0.0 && m[L][0] == 0.0);
     }
 
     #[test]

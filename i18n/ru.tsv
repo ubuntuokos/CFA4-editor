@@ -5870,3 +5870,84 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
 # F10-C19b: media layer
 	New Media Layer	Новый медиаслой
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-мышь
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Все состояния
+	All types	Все типы
+	All vendors	Все производители
+	Best effort	По возможности
+	Blocked: see the reason above.	Заблокировано: см. причину выше.
+	Blocked: {reason}	Заблокировано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Совместимость
+	Connection	Подключение
+	Control surface	Пульт управления
+	Controller Devices	Устройства управления
+	Controller Devices…	Устройства управления…
+	Dial / key pad	Диск / клавишная панель
+	In use by another program	Используется другой программой
+	Indirect (system driver)	Косвенно (системный драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Клавишная панель с ЖК-дисплеем
+	Last test	Последний тест
+	Loading the device catalogue…	Загрузка каталога устройств…
+	Model dependent	Зависит от модели
+	Network controller	Сетевой контроллер
+	No feature is listed for this model yet.	Для этой модели функции пока не указаны.
+	No hardware test report yet.	Отчёта об аппаратном тесте пока нет.
+	Only part of it is verified by a hardware test report.	Подтверждена лишь часть отчётом об аппаратном тесте.
+	Partial	Частично
+	Partially verified	Частично подтверждено
+	Pedal	Педаль
+	Phase	Этап
+	Planned	Запланировано
+	Re-verification needed: the report is for another adapter version.	Требуется повторная проверка: отчёт относится к другой версии адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Только чтение: все устройства, которые CFA4 планирует или поддерживает, подключённые и нет. Состояние вычисляется по отчётам об аппаратных тестах.
+	Reason	Причина
+	Search by name…	Поиск по названию…
+	Status: {status} · Goal: {goal}	Состояние: {status} · Цель: {goal}
+	The adapter does not offer this feature.	Адаптер не предоставляет эту функцию.
+	The device catalogue could not be read: {error}	Не удалось прочитать каталог устройств: {error}
+	This engine does not offer the device catalogue.	Этот движок не предоставляет каталог устройств.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Не поддерживается
+	Verified	Подтверждено
+	Verified with firmware {firmware}.	Подтверждено с прошивкой {firmware}.
+	Virtual device	Виртуальное устройство
+	none yet	пока нет
+	{shown} of {total} device(s)	{shown} из {total} устройств
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Цепочки сертификатов
+	Signer	Подписант
+	Intermediate	Промежуточный
+	Root	Корневой
+	Valid until	Действителен до
+	Thumbprint	Отпечаток
+	Edit rate	Частота монтажа
+	Aspect ratio	Соотношение сторон
+	Encrypted	Зашифровано
+	Signature verifies	Подпись действительна
+	Signature does not verify: {error}	Подпись недействительна: {error}
+	Chain problem: {error}	Проблема в цепочке: {error}
+	Issuer	Издатель
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Среда вывода
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Экспериментально, только для специалистов. Это запускает на этом компьютере локальный сторонний движок вывода. Используйте его, только если понимаете, что это значит для памяти, места на диске и безопасности.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Состояние: не установлено. Среда выключена, и пока её нельзя включить отсюда.
+	Enable the local inference runtime	Включить локальную среду вывода
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Экспериментально, не проверено: генерация текста, чат, понимание изображений, структурированное извлечение.
+	Not available: embeddings, audio and video.	Недоступно: эмбеддинги, звук и видео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Движок работает как отдельный процесс, доступный на этом компьютере только этому приложению. Во время работы у него нет доступа к сети, он не отправляет телеметрию и не загружает модели. Используются только файлы моделей, которые вы предоставили сами.
+	Models are managed in the Model Manager, not here.	Моделями управляют в Менеджере моделей, а не здесь.
+# F10-C19c: layer groups
+	Stagger	Поочерёдность
+	Choose…	Выбрать…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорт…
+	Import External File	Импортировать внешний файл
+	Import External File…	Импортировать внешний файл…
+	Show origins	Показать источники
