@@ -221,6 +221,7 @@ fn param_id(k: &str) -> &str {
         "blendMode" => "blend",
         "mediaStart" => "media_start",
         "staggerOrder" => "stagger_order",
+        "zPosition" | "camZ" => "cam_z",
         "mediaLoop" | "loop" => "media_loop",
         "charAnim" => "char_anim",
         "charOrder" => "char_order",
@@ -466,6 +467,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 LayerContent::Shape(sh) => (SHAPE_OPTS.get(sh.shape as usize).copied().unwrap_or("Shape"), None),
                 LayerContent::Media(_) => ("media", None),
                 LayerContent::Group(_) => ("group", None),
+                LayerContent::Camera(_) => ("camera", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -473,7 +475,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -491,6 +493,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 "scaleWidth": sp.transform.scale.x * 100.0,
                 "uid": extra.map_or(0, |x| x.uid),
                 "group": group,
+                "depth": sp.depth,
                 "pin": extra.and_then(|x| x.pin.as_ref()).map(|p| serde_json::to_value(p).unwrap_or_default()),
                 "styles": extra.map(|x| serde_json::to_value(&x.runs).unwrap_or_default()).unwrap_or(json!([])),
                 "localBounds": layer_local_bounds(&sp),
@@ -1344,6 +1347,36 @@ pub fn commands() -> Vec<CommandSpec> {
                     st.graphic_layers = vec![n];
                     Ok(n)
                 })?;
+                Ok(json!({"clip": clip.0, "layer": n}))
+            },
+        ),
+        spec(
+            "graphics.newCamera",
+            "Camera",
+            &[],
+            None,
+            r#"{"clip":id?} (adds the graphic's 2.5D camera, in front of its layers, or selects the one it has; returns its layer index)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.newCamera", "no graphic clip"))?;
+                let (size, existing) = {
+                    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                    let (_, it) = seq.find_item(clip).ok_or_else(|| bad("graphics.newCamera", "no such clip"))?;
+                    let size = match s.project.item(it.item).map(|p| &p.kind) {
+                        Some(ItemKind::Graphic { width, height, .. }) => (*width, *height),
+                        _ => (seq.settings.width, seq.settings.height),
+                    };
+                    let idx = layer_indices(&it.effects);
+                    (size, idx.iter().position(|&ei| it.effects.get(ei).is_some_and(|e| e.effect == graphic::CAMERA_LAYER)))
+                };
+                // one camera per graphic
+                if let Some(n) = existing {
+                    s.state.selection = vec![clip];
+                    s.state.graphic_layers = vec![n];
+                    return Ok(json!({"clip": clip.0, "layer": n}));
+                }
+                let cam = graphic::new_camera_layer(Vec2::new(f64::from(size.0) / 2.0, f64::from(size.1) / 2.0));
+                let n = add_layer(s, clip, cam)?;
                 Ok(json!({"clip": clip.0, "layer": n}))
             },
         ),

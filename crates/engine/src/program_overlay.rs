@@ -240,6 +240,9 @@ fn graphics(s: &Session) -> Value {
                 LayerContent::Group(_) => {
                     v["group"] = json!(true);
                 }
+                LayerContent::Camera(_) => {
+                    v["camera"] = json!(true);
+                }
             }
             layers.push(v);
         }

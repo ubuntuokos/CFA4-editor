@@ -463,7 +463,7 @@ A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), fris
   *Mask with Layer* nem kapott stílusmezőt: egy stáblistaoldalon a szöveg maszkként a többi
   blokkot takarná el.
 
-### C19 – Mozgás és kompozíció (CFA4-TITLE-CREDITS-001 2.1 C, D, TC-F2) – **FOLYAMATBAN (2026-12-08)**
+### C19 – Mozgás és kompozíció (CFA4-TITLE-CREDITS-001 2.1 C, D, TC-F2) – **KÉSZ (2026-12-13)**
 
 A C18 mintájára egymás utáni PR-okban, friss main-ből: C19a keverési módok, C19b médiaréteg,
 C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
@@ -493,6 +493,16 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   `graphics.group`, `graphics.ungroup` (egy-egy visszavonási lépés). Qt6: *Group* / *Ungroup*
   gomb, behúzott tagok a rétegek listájában, *Group* szakasz (Stagger, Order); az új „Stagger”
   szöveg mind a 32 katalógusban.
+- **C19d – 2.5D kamera – KÉSZ (2026-12-13):** minden rétegnek *Depth* tulajdonsága van, és a
+  grafikának lehet egy kameraréteg (`graphic_camera`, maga nem rajzol): *Position* (amit néz, a
+  kép közepén), *Rotation* (dőlés), *Z Position* (közelítés), *Perspective Distance*; mind
+  kulcsképkockázható, így kamerapálya rajzolható. A `z` mélységű réteg `Perspective Distance + z −
+  Z Position` távolságra van, és ezzel arányosan kicsinyedik vagy nő, ezért pásztázáskor a közeli
+  rétegek többet mozdulnak (parallaxis); a kamera mögötti réteg nem látszik. A rétegek sorrendje,
+  maszkja és keverési módja marad (nincs mélység szerinti rendezés); a csoport mélysége a tagokra
+  hat. A teljes 3D jelenet továbbra is a `VISION.md` 8. pontjának nyitott döntése. Parancs:
+  `graphics.newCamera`. Qt6: *Camera* gomb és szakasz, *Depth* sor; új szöveg nem kellett. **A C19
+  ezzel kész.**
 
 ## 5. Sorrend és függőségek
 
