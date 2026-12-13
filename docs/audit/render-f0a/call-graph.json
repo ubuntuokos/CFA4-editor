@@ -5691,6 +5691,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "CameraProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "CharAnimProps"
   },
   {
