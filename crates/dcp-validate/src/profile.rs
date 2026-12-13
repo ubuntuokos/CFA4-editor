@@ -75,6 +75,7 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("rdd52-bv21", 2, "offers DCP.AUX.001, auxiliary data track files (optional)"),
     ("rdd52-bv21", 3, "adds DCP.RDD52.009, the track kinds and the tracks of every reel (ISDCF-02)"),
     ("rdd52-bv21", 4, "adds DCP.RDD52.010, the RDD 52 and ISDCF Doc 9 timed text rules (ISDCF-03)"),
+    ("rdd52-bv21", 5, "adds DCP.RDD52.011, the channel assignment and MCA label rules of sound track files (ISDCF-05)"),
 ];
 
 /// The profile file format.
@@ -177,6 +178,7 @@ impl Profile {
                     &[RDD52_PICTURE, RDD52_TLM, RDD52_SOUND, RDD52_COMPOSITION, RDD52_PACKING_LIST, RDD52_ENCRYPTION, RDD52_METADATA, RDD52_MIC],
                     if version >= 3 { &[RDD52_TRACKS] } else { &[] },
                     if version >= 4 { &[RDD52_TIMED_TEXT] } else { &[] },
+                    if version >= 5 { &[RDD52_MCA] } else { &[] },
                 ]
                 .concat(),
                 aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),
