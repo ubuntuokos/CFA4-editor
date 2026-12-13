@@ -255,3 +255,4 @@ A `facebook/fasttext-language-identification` licence **CC-BY-NC-4.0** (nem kere
 | Dátum | Változás |
 |---|---|
 | 2026-12-12 | P0 jelentés 3. rész fejezetként felvéve (István jóváhagyta, 2026-12-12) |
+| 2026-12-12 | P0 záró jelentés (4. rész) fejezetként felvéve; runtime-döntés: A, CTranslate2 saját build MKL nélkül, felügyelt worker (István jóváhagyta, 2026-12-12) |
