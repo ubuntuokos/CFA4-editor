@@ -514,7 +514,8 @@ mod tests {
             .unwrap();
             // a deterministic, non-periodic signal over the whole clip
             let read = |x0: i64, len: usize| {
-                let ch: Vec<f32> = (0..len as i64).map(|k| if (0..144_000).contains(&(x0 + k)) { (((x0 + k) * 7919 % 1013) as f32 / 1013.0) - 0.5 } else { 0.0 }).collect();
+                let ch: Vec<f32> =
+                    (0..len as i64).map(|k| if (0..144_000).contains(&(x0 + k)) { (((x0 + k) * 7919 % 1013) as f32 / 1013.0) - 0.5 } else { 0.0 }).collect();
                 vec![ch.clone(), ch]
             };
             let full = process(&item, 0, 96_000, 48_000, &read);
