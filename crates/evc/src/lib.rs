@@ -13,6 +13,8 @@
 //! length as a 4-byte big-endian number (the raw `.evc` format of xeve/xevd
 //! and FFmpeg; the same layout as MP4 `evc1` samples with 4-byte lengths).
 
+mod alf;
+mod alf_tables;
 mod bits;
 mod ctx_init;
 mod dpb;
@@ -123,7 +125,6 @@ fn check_supported(sps: &Sps) -> Result<(), Error> {
         (t.btt, "binary and ternary splits"),
         (t.suco, "split unit coding order"),
         (t.admvp, "advanced motion vector prediction"),
-        (t.alf, "adaptive loop filter"),
         (t.dra, "dynamic range adjustment"),
     ];
     match unsupported.iter().find(|(on, _)| *on) {
@@ -339,6 +340,8 @@ pub struct Decoder {
     chroma_qp: [[i32; 94]; 2],
     chroma_qp_base: i32,
     ref_pic_gap_length: i32,
+    /// ALF parameter sets by `aps_id`.
+    aps_alf: Vec<Option<alf::AlfAps>>,
     /// Tag of the NAL unit being decoded.
     tag: i64,
 }
@@ -365,6 +368,7 @@ impl Decoder {
             chroma_qp: [[0; 94]; 2],
             chroma_qp_base: 0,
             ref_pic_gap_length: 1,
+            aps_alf: vec![None; 32],
             tag: 0,
         }
     }
@@ -408,7 +412,18 @@ impl Decoder {
                     Ok(None)
                 }
             }
-            // SEI, APS and filler data carry nothing the Baseline decoder needs.
+            params::NUT_APS => {
+                let id = bs.bits(5) as usize;
+                let ty = bs.bits(3);
+                if ty == 0 {
+                    let a = alf::parse_alf_aps(&mut bs)?;
+                    if let Some(slot) = self.aps_alf.get_mut(id) {
+                        *slot = Some(a);
+                    }
+                }
+                Ok(None)
+            }
+            // SEI and filler data carry nothing the decoder needs.
             params::NUT_SEI => Ok(None),
             _ => Ok(None),
         }

@@ -358,7 +358,11 @@ impl Decoder {
         let mut sbac = Sbac::new(bs, slice_type, self.sh.qp, sps.tools.cm_init);
         let mut cus: Vec<(usize, usize, usize, usize)> = Vec::new();
         let n_ctu = cx.seq.w_lcu * cx.seq.h_lcu;
+        let mut alf_flags = vec![1u8; n_ctu];
         for lcu in 0..n_ctu {
+            if self.sh.alf_on && self.sh.is_ctb_alf_on {
+                alf_flags[lcu] = sbac.bin_ctx(Model::AlfCtb) as u8;
+            }
             let x = (lcu % cx.seq.w_lcu) * CTU;
             let y = (lcu / cx.seq.w_lcu) * CTU;
             cx.tree(&mut sbac, x, y, CTU_LOG2, 0, &mut cus)?;
@@ -376,6 +380,29 @@ impl Decoder {
         if self.sh.deblocking_filter_on {
             cx.deblock(&cus, false);
             cx.deblock(&cus, true);
+        }
+        if self.sh.alf_on {
+            let luma = self.aps_alf.get(self.sh.aps_id_y).and_then(Option::as_ref).ok_or(Error::Malformed("ALF slice without its parameter set"))?;
+            let chroma = if self.sh.alf_chroma_idc != 0 && cx.seq.chroma {
+                let a = self
+                    .aps_alf
+                    .get(self.sh.aps_id_ch)
+                    .and_then(Option::as_ref)
+                    .filter(|a| a.chroma_present)
+                    .ok_or(Error::Malformed("ALF chroma parameter set missing"))?;
+                Some((a, [self.sh.alf_chroma_idc & 1 != 0, self.sh.alf_chroma_idc & 2 != 0]))
+            } else {
+                None
+            };
+            let s = crate::alf::AlfSlice {
+                luma,
+                chroma,
+                ctu_flags: &alf_flags,
+                ctu_log2: CTU_LOG2,
+                bit_depth: sps.bit_depth_luma,
+                across: pps.loop_filter_across_tiles_enabled_flag,
+            };
+            crate::alf::apply(&mut cx.cur.planes, &s);
         }
         for p in &mut cx.cur.planes {
             p.expand();

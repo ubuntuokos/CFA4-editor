@@ -46,6 +46,8 @@ pub(crate) struct Ctx {
     pub(crate) ats: [u16; 8],
     /// EIPD: `intra_luma_pred_mpm_flag` (0), `_mpm_idx` (1), `intra_chroma_pred_mode` (2).
     pub(crate) ipd: [u16; 3],
+    /// `alf_ctb_flag`.
+    pub(crate) alf_ctb: [u16; 1],
     /// `sps_cm_init_flag`: context selection and initial values of the Main profile.
     pub(crate) cm_init: bool,
 }
@@ -102,11 +104,13 @@ impl Ctx {
             last_y: [PROB_INIT; 21],
             ats: [PROB_INIT; 8],
             ipd: [PROB_INIT; 3],
+            alf_ctb: [PROB_INIT; 1],
             cm_init,
         };
         if cm_init {
             let (t, q) = (slice_type, qp);
             init_models(&mut c.split_cu_flag, &init::INIT_SPLIT_CU_FLAG, t, q);
+            init_models(&mut c.alf_ctb, &init::INIT_ALF_CTB_FLAG, t, q);
             init_models(&mut c.run, &init::INIT_RUN, t, q);
             init_models(&mut c.last, &init::INIT_LAST, t, q);
             init_models(&mut c.level, &init::INIT_LEVEL, t, q);
@@ -308,6 +312,7 @@ impl<'a> Sbac<'a> {
         let c = &mut self.ctx;
         match sel {
             Model::SplitCu => &mut c.split_cu_flag[0],
+            Model::AlfCtb => &mut c.alf_ctb[0],
             Model::Last(chroma) => &mut c.last[usize::from(chroma)],
             Model::CbfLuma => &mut c.cbf_luma[0],
             Model::CbfCb => &mut c.cbf_cb[0],
@@ -543,6 +548,7 @@ impl Unary {
 #[derive(Clone, Copy)]
 pub(crate) enum Model {
     SplitCu,
+    AlfCtb,
     Last(bool),
     CbfLuma,
     CbfCb,

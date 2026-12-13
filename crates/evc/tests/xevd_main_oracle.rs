@@ -97,6 +97,7 @@ const EIPD: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf
 
 /// Extended intra prediction plus the Hadamard transform domain filter.
 const ADDB: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+const ALF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -189,6 +190,10 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_addb_ld_q30", size: (160, 96), frames: 10, tools: ADDB, args: &["-b", "0", "-q", "30"] },
     Enc { name: "m_addb_intra_q27", size: (128, 96), frames: 3, tools: ADDB, args: &["-I", "1", "-b", "0", "-q", "27"] },
     Enc { name: "m_addb_odd_q36", size: (198, 110), frames: 12, tools: ADDB, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    Enc { name: "m_alf_ra_b7", size: (192, 128), frames: 17, tools: ALF, args: &["-b", "7"] },
+    Enc { name: "m_alf_ld_q30", size: (160, 96), frames: 10, tools: ALF, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_alf_intra_q27", size: (128, 96), frames: 3, tools: ALF, args: &["-I", "1", "-b", "0", "-q", "27"] },
+    Enc { name: "m_alf_odd_q36", size: (198, 110), frames: 12, tools: ALF, args: &["-b", "3", "-I", "8", "-q", "36"] },
     Enc { name: "m_dq_ra_b7", size: (192, 128), frames: 17, tools: ADDB, args: &["-b", "7", "--aq-mode", "1"] },
     Enc { name: "m_dq_ld_q30", size: (160, 96), frames: 10, tools: ADDB, args: &["-b", "0", "-q", "30", "--aq-mode", "1"] },
     Enc { name: "m_dq_intra_q27", size: (128, 96), frames: 3, tools: ADDB, args: &["-I", "1", "-b", "0", "-q", "27", "--aq-mode", "1"] },

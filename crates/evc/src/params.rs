@@ -8,6 +8,7 @@ use crate::bits::Bits;
 pub(crate) const NUT_IDR: i32 = 1;
 pub(crate) const NUT_SPS: i32 = 24;
 pub(crate) const NUT_PPS: i32 = 25;
+pub(crate) const NUT_APS: i32 = 26;
 pub(crate) const NUT_SEI: i32 = 28;
 
 pub(crate) const SLICE_B: u32 = 0;
@@ -542,6 +543,10 @@ pub(crate) struct Sh {
     pub(crate) no_output_of_prior_pics_flag: bool,
     pub(crate) mmvd_group_enable_flag: bool,
     pub(crate) alf_on: bool,
+    pub(crate) aps_id_y: usize,
+    pub(crate) aps_id_ch: usize,
+    pub(crate) alf_chroma_idc: u32,
+    pub(crate) is_ctb_alf_on: bool,
     pub(crate) poc_lsb: u32,
     pub(crate) ref_pic_list_sps_flag: [bool; 2],
     pub(crate) rpl_l0_idx: usize,
@@ -705,8 +710,19 @@ pub(crate) fn slice_header_main(bs: &mut Bits<'_>, sps: &Sps, pps: &Pps, sh: &mu
     sh.alf_on = false;
     if sps.tools.alf {
         sh.alf_on = bs.flag();
+        sh.alf_chroma_idc = 0;
+        sh.is_ctb_alf_on = false;
         if sh.alf_on {
-            return Err(Error::Unsupported("adaptive loop filter"));
+            sh.aps_id_y = bs.bits(5) as usize;
+            sh.is_ctb_alf_on = bs.flag();
+            sh.alf_chroma_idc = bs.bits(2);
+            if sh.alf_chroma_idc != 0 {
+                match sps.chroma_format_idc {
+                    1 | 2 => sh.aps_id_ch = bs.bits(5) as usize,
+                    3 => return Err(Error::Unsupported("adaptive loop filter in 4:4:4")),
+                    _ => {}
+                }
+            }
         }
     }
     if nut != NUT_IDR {
