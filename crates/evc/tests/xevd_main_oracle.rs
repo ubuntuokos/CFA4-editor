@@ -115,6 +115,21 @@ const ADMVP: &str =
     "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 const ADMVP_BARE: &str =
     "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+/// Adds history based motion vector prediction and adaptive motion vector resolution.
+const HMVP_AMVR: &str =
+    "btt=0,suco=0,amvr=1,mmvd=0,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+const HMVP_ONLY: &str =
+    "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=1,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const AMVR_ONLY: &str =
+    "btt=0,suco=0,amvr=1,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+/// Adds merge with motion vector differences (mmvd).
+const MMVD: &str = "btt=0,suco=0,amvr=1,mmvd=1,affine=0,dmvr=0,addb=1,alf=1,htdf=1,admvp=1,hmvp=1,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
+const MMVD_BARE: &str =
+    "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const MMVD_NOHMVP: &str =
+    "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=0,eipd=0,iqt=0,cm_init=1,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
+const MMVD_HMVP: &str =
+    "btt=0,suco=0,amvr=0,mmvd=1,affine=0,dmvr=0,addb=0,alf=0,htdf=0,admvp=1,hmvp=1,eipd=0,iqt=0,cm_init=0,adcc=0,rpl=0,pocs=0,ats=0,ibc=0,dra=0";
 const HTDF: &str = "btt=0,suco=0,amvr=0,mmvd=0,affine=0,dmvr=0,addb=0,alf=0,htdf=1,admvp=0,hmvp=0,eipd=1,iqt=1,cm_init=1,adcc=1,rpl=0,pocs=0,ats=1,ibc=0,dra=0";
 
 /// The streams of the tool groups that are implemented, 10-bit (xeve v0.7.1 crashes on 8-bit
@@ -235,6 +250,25 @@ const ENCODED: &[Enc] = &[
     Enc { name: "m_admvp_ra_b7", size: (192, 128), frames: 17, tools: ADMVP, args: &["-b", "7"] },
     Enc { name: "m_admvp_intra_q27", size: (128, 96), frames: 3, tools: ADMVP, args: &["-I", "1", "-b", "0", "-q", "27"] },
     Enc { name: "m_admvp_odd_q36", size: (198, 110), frames: 12, tools: ADMVP, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    // CB-17.2o: history based motion vector prediction (hmvp) and adaptive motion vector resolution (amvr)
+    Enc { name: "m_hmvp_bare_ld_q34", size: (160, 96), frames: 10, tools: HMVP_ONLY, args: &["-b", "0", "-q", "34"] },
+    Enc { name: "m_hmvp_bare_ra_b7", size: (192, 128), frames: 17, tools: HMVP_ONLY, args: &["-b", "7"] },
+    Enc { name: "m_amvr_bare_ld_q30", size: (160, 96), frames: 10, tools: AMVR_ONLY, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_amvr_bare_ra_b7", size: (192, 128), frames: 17, tools: AMVR_ONLY, args: &["-b", "7"] },
+    Enc { name: "m_hmvpamvr_ld_q30", size: (160, 96), frames: 10, tools: HMVP_AMVR, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_hmvpamvr_ra_b7", size: (192, 128), frames: 17, tools: HMVP_AMVR, args: &["-b", "7"] },
+    Enc { name: "m_hmvpamvr_odd_q36", size: (198, 110), frames: 12, tools: HMVP_AMVR, args: &["-b", "3", "-I", "8", "-q", "36"] },
+    // CB-17.2p: merge with motion vector differences (mmvd)
+    Enc { name: "m_mmvd_bare_ld_q30", size: (160, 96), frames: 10, tools: MMVD_BARE, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_mmvd_bare_ra_b7", size: (192, 128), frames: 17, tools: MMVD_BARE, args: &["-b", "7"] },
+    Enc { name: "m_mmvd_cm_ra_b7", size: (192, 128), frames: 17, tools: MMVD_NOHMVP, args: &["-b", "7"] },
+    Enc { name: "m_mmvd_cm_ra_q20", size: (192, 128), frames: 9, tools: MMVD_NOHMVP, args: &["-b", "7", "-q", "20"] },
+    Enc { name: "m_mmvd_cm_ra_q45", size: (192, 128), frames: 9, tools: MMVD_NOHMVP, args: &["-b", "7", "-q", "45"] },
+    Enc { name: "m_mmvd_cm_ra_b3", size: (192, 128), frames: 9, tools: MMVD_NOHMVP, args: &["-b", "3"] },
+    Enc { name: "m_mmvd_hmvp_ra_b7", size: (192, 128), frames: 17, tools: MMVD_HMVP, args: &["-b", "7"] },
+    Enc { name: "m_mmvd_ld_q30", size: (160, 96), frames: 10, tools: MMVD, args: &["-b", "0", "-q", "30"] },
+    Enc { name: "m_mmvd_ra_b7", size: (192, 128), frames: 17, tools: MMVD, args: &["-b", "7"] },
+    Enc { name: "m_mmvd_odd_q36", size: (198, 110), frames: 12, tools: MMVD, args: &["-b", "3", "-I", "8", "-q", "36"] },
     Enc { name: "m_ctu128_odd_q36", size: (270, 150), frames: 12, tools: CTU128, args: &["-b", "3", "-I", "8", "-q", "36"] },
 ];
 

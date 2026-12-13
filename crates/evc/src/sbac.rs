@@ -35,6 +35,13 @@ pub(crate) struct Ctx {
     pub(crate) merge_mode_flag: [u16; 1],
     pub(crate) merge_idx: [u16; 5],
     pub(crate) bi_idx: [u16; 2],
+    pub(crate) mvr_idx: [u16; 4],
+    /// MMVD: `mmvd_flag` (1), `mmvd_merge_idx` (3), `mmvd_distance_idx` (7), `mmvd_direction_idx` (2), `mmvd_group_idx` (2).
+    pub(crate) mmvd_flag: [u16; 1],
+    pub(crate) mmvd_merge: [u16; 3],
+    pub(crate) mmvd_dist: [u16; 7],
+    pub(crate) mmvd_dir: [u16; 2],
+    pub(crate) mmvd_group: [u16; 2],
     pub(crate) inter_dir: [u16; 2],
     pub(crate) intra_dir: [u16; 2],
     pub(crate) mvp_idx: [u16; 3],
@@ -103,6 +110,12 @@ impl Ctx {
             merge_mode_flag: [PROB_INIT; 1],
             merge_idx: [PROB_INIT; 5],
             bi_idx: [PROB_INIT; 2],
+            mvr_idx: [PROB_INIT; 4],
+            mmvd_flag: [PROB_INIT; 1],
+            mmvd_merge: [PROB_INIT; 3],
+            mmvd_dist: [PROB_INIT; 7],
+            mmvd_dir: [PROB_INIT; 2],
+            mmvd_group: [PROB_INIT; 2],
             inter_dir: [PROB_INIT; 2],
             intra_dir: [PROB_INIT; 2],
             mvp_idx: [PROB_INIT; 3],
@@ -143,6 +156,12 @@ impl Ctx {
             init_models(&mut c.merge_mode_flag, &init::INIT_MERGE_MODE_FLAG, t, q);
             init_models(&mut c.merge_idx, &init::INIT_MERGE_IDX, t, q);
             init_models(&mut c.bi_idx, &init::INIT_BI_IDX, t, q);
+            init_models(&mut c.mvr_idx, &init::INIT_MVR_IDX, t, q);
+            init_models(&mut c.mmvd_flag, &init::INIT_MMVD_FLAG, t, q);
+            init_models(&mut c.mmvd_merge, &init::INIT_MMVD_MERGE_IDX, t, q);
+            init_models(&mut c.mmvd_dist, &init::INIT_MMVD_DISTANCE_IDX, t, q);
+            init_models(&mut c.mmvd_dir, &init::INIT_MMVD_DIRECTION_IDX, t, q);
+            init_models(&mut c.mmvd_group, &init::INIT_MMVD_GROUP_IDX, t, q);
             init_models(&mut c.inter_dir, &init::INIT_INTER_DIR, t, q);
             init_models(&mut c.intra_dir, &init::INIT_INTRA_DIR, t, q);
             init_models(&mut c.mvp_idx, &init::INIT_MVP_IDX, t, q);
@@ -331,6 +350,72 @@ impl<'a> Sbac<'a> {
             let mut m = self.ctx.merge_idx[idx as usize];
             let b = self.bin(&mut m);
             self.ctx.merge_idx[idx as usize] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `mmvd_flag`.
+    pub(crate) fn mmvd_flag(&mut self) -> bool {
+        let mut m = self.ctx.mmvd_flag[0];
+        let b = self.bin(&mut m);
+        self.ctx.mmvd_flag[0] = m;
+        b != 0
+    }
+
+    /// `xevdm_eco_mmvd_data`: the MMVD index (group, base candidate, distance and direction).
+    pub(crate) fn mmvd_idx(&mut self, with_group: bool) -> u32 {
+        let mut group = 0u32;
+        if with_group {
+            let mut m = self.ctx.mmvd_group[0];
+            group = self.bin(&mut m);
+            self.ctx.mmvd_group[0] = m;
+            if group == 1 {
+                let mut m = self.ctx.mmvd_group[1];
+                group += self.bin(&mut m);
+                self.ctx.mmvd_group[1] = m;
+            }
+        }
+        let mut base = 0u32;
+        while base < 3 {
+            let mut m = self.ctx.mmvd_merge[base as usize];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_merge[base as usize] = m;
+            if b == 0 {
+                break;
+            }
+            base += 1;
+        }
+        let mut dist = 0u32;
+        while dist < 7 {
+            let mut m = self.ctx.mmvd_dist[dist as usize];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_dist[dist as usize] = m;
+            if b == 0 {
+                break;
+            }
+            dist += 1;
+        }
+        let mut dir = 0u32;
+        for i in 0..2 {
+            let mut m = self.ctx.mmvd_dir[i];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_dir[i] = m;
+            dir = (dir << 1) | b;
+        }
+        group * 128 + base * 32 + dist * 4 + dir
+    }
+
+    /// `xevdm_eco_mvr_idx`: truncated unary, four models, at most 4 bins.
+    pub(crate) fn mvr_idx(&mut self) -> u8 {
+        let mut idx = 0u8;
+        while idx < 4 {
+            let mut m = self.ctx.mvr_idx[usize::from(idx)];
+            let b = self.bin(&mut m);
+            self.ctx.mvr_idx[usize::from(idx)] = m;
             if b == 0 {
                 break;
             }

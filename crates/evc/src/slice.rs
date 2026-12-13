@@ -46,6 +46,13 @@ const MVP_SCALING_PRECISION: u32 = 5;
 const MAX_CU_SIZE: usize = 128;
 
 /// The merge candidate list of `xevdm_get_motion_merge_main`: reference indices and motion vectors.
+/// One entry of the HMVP history: reference indices and motion vectors of an inter unit.
+#[derive(Clone, Copy)]
+struct HistoryEntry {
+    refi: [i8; 2],
+    mv: [[i16; 2]; 2],
+}
+
 struct MergeList {
     refi: [[i8; 6]; 2],
     mv: [[[i16; 2]; 6]; 2],
@@ -272,6 +279,11 @@ struct Core {
     mvd: [[i16; 2]; 2],
     /// ADMVP: `bi_idx` (0: none, 1: normal, 2 and 3: first reference list 0 or 1, no motion vector difference for it).
     bi_idx: u8,
+    /// AMVR: `mvr_idx` of the inter unit.
+    mvr_idx: u8,
+    /// MMVD: the unit takes its motion from a merge candidate and an offset (`mmvd_idx`).
+    mmvd: bool,
+    mmvd_idx: u32,
     refi: [i8; 2],
     mv: [[i16; 2]; 2],
     ipm: [u8; 2],
@@ -314,6 +326,12 @@ struct Ctx<'a> {
     slice_type: u32,
     /// ADMVP: the tool flag and the collocated picture of the slice header.
     admvp: bool,
+    amvr: bool,
+    hmvp: bool,
+    mmvd: bool,
+    mmvd_group: bool,
+    /// HMVP: the motion of the last coded inter units of the CTU row (`history_buffer`, at most 23).
+    history: Vec<HistoryEntry>,
     col_assigned: bool,
     col_from_list: usize,
     col_src_list: usize,
@@ -431,6 +449,11 @@ impl Decoder {
             dquant: sps.main && sps.tools.dquant,
             slice_type,
             admvp: sps.tools.admvp,
+            amvr: sps.tools.amvr,
+            mmvd: sps.tools.mmvd,
+            mmvd_group: self.sh.mmvd_group_enable_flag,
+            hmvp: sps.tools.hmvp,
+            history: Vec::new(),
             col_assigned: self.sh.temporal_mvp_assigned_flag,
             col_from_list: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_from_list_idx as usize & 1 } else { usize::from(slice_type != SLICE_P) },
             col_src_list: if self.sh.temporal_mvp_assigned_flag { self.sh.collocated_mvp_source_list_idx as usize & 1 } else { 0 },
@@ -466,6 +489,9 @@ impl Decoder {
                 alf_flags[lcu] = sbac.bin_ctx(Model::AlfCtb) as u8;
             }
             let log2_ctu = cx.seq.log2_ctu;
+            if cx.hmvp && lcu % cx.seq.w_lcu == 0 {
+                cx.history.clear();
+            }
             let x = (lcu % cx.seq.w_lcu) << log2_ctu;
             let y = (lcu / cx.seq.w_lcu) << log2_ctu;
             cx.tree(&mut sbac, x, y, log2_ctu, log2_ctu, 0, false, &mut cus)?;
@@ -801,6 +827,9 @@ impl Ctx<'_> {
         c.ats_inter = 0;
         c.mvp_idx = [0, 0];
         c.bi_idx = 0;
+        c.mvr_idx = 0;
+        c.mmvd = false;
+        c.mmvd_idx = 0;
         c.inter_dir = PRED_L0;
         c.mvd = [[0; 2]; 2];
         let bd_m8 = self.sps.bit_depth_luma as i32 - 8;
@@ -815,8 +844,13 @@ impl Ctx<'_> {
         }
         if self.core.pred_mode == MODE_SKIP {
             if self.admvp {
-                let m = sb.merge_idx() as u8;
-                self.core.mvp_idx = [m, m];
+                if self.mmvd && sb.mmvd_flag() {
+                    self.core.mmvd = true;
+                    self.core.mmvd_idx = sb.mmvd_idx(self.mmvd_group && cuw * cuh > 32);
+                } else {
+                    let m = sb.merge_idx() as u8;
+                    self.core.mvp_idx = [m, m];
+                }
             } else {
                 self.core.mvp_idx[0] = sb.mvp_idx() as u8;
                 if self.slice_type == SLICE_B {
@@ -833,11 +867,19 @@ impl Ctx<'_> {
             let intra = only_intra || sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
             self.core.pred_mode = if intra { MODE_INTRA } else { MODE_INTER };
             if !intra {
+                if self.amvr {
+                    self.core.mvr_idx = sb.mvr_idx();
+                }
                 if self.admvp {
-                    if sb.bin_ctx(Model::MergeMode) != 0 {
+                    if self.core.mvr_idx == 0 && sb.bin_ctx(Model::MergeMode) != 0 {
                         self.core.inter_dir = PRED_DIR;
-                        let m = sb.merge_idx() as u8;
-                        self.core.mvp_idx = [m, m];
+                        if self.mmvd && sb.mmvd_flag() {
+                            self.core.mmvd = true;
+                            self.core.mmvd_idx = sb.mmvd_idx(self.mmvd_group && cuw * cuh > 32);
+                        } else {
+                            let m = sb.merge_idx() as u8;
+                            self.core.mvp_idx = [m, m];
+                        }
                     }
                 } else if self.slice_type == SLICE_B && sb.bin_ctx(Model::DirectMode) != 0 {
                     self.core.inter_dir = PRED_DIR;
@@ -1005,7 +1047,11 @@ impl Ctx<'_> {
             let avail = self.avail_inter(x_scu, y_scu, scup, cuw, cuh);
             if self.admvp {
                 if self.core.pred_mode == MODE_SKIP || self.core.inter_dir == PRED_DIR {
-                    self.merge_motion(scup, cuw, cuh)?;
+                    if self.core.mmvd {
+                        self.mmvd_motion(scup, cuw, cuh)?;
+                    } else {
+                        self.merge_motion(scup, cuw, cuh)?;
+                    }
                 } else {
                     self.amvp_motion(scup, cuw, cuh)?;
                 }
@@ -1060,6 +1106,13 @@ impl Ctx<'_> {
             self.htdf_luma(x, y, cuw, cuh, scup);
         }
         self.set_dec_info(scup, cuw, cuh);
+        if self.hmvp && self.core.pred_mode != MODE_INTRA {
+            // update_history_buffer_parse_affine: first in, first out, at most 23 entries.
+            if self.history.len() >= 23 {
+                self.history.remove(0);
+            }
+            self.history.push(HistoryEntry { refi: self.core.refi, mv: self.core.mv });
+        }
         // cod_eco and COD for the area of the coding unit.
         for j in 0..cuh >> MIN_CU_LOG2 {
             for i in 0..cuw >> MIN_CU_LOG2 {
@@ -1123,7 +1176,7 @@ impl Ctx<'_> {
             for i in 0..loop_w {
                 let mut cbf = [false; 3];
                 // With admvp, a merge-coded unit has no `all_cbf` (`b_no_cbf`).
-                let no_cbf = self.admvp && self.core.inter_dir == PRED_DIR;
+                let no_cbf = self.admvp && (self.core.inter_dir == PRED_DIR || self.core.mmvd);
                 if !intra && !no_cbf && j + i == 0 && sb.bin_ctx(Model::CbfAll) == 0 {
                     self.core.qp = self.core.qp_prev_eco.rem_euclid(52);
                     self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
@@ -1708,6 +1761,21 @@ impl Ctx<'_> {
                 return Ok(l);
             }
         }
+        if cnt < limit {
+            let cur = self.history.len();
+            let mut k = 3;
+            while k <= cur.min(if limit == 4 { 15 } else { 23 }) {
+                if let Some(e) = self.history.get(cur - k) {
+                    l.insert(cnt, e.refi, e.mv, b, bi_ok);
+                    l.redundancy(b, &mut cnt);
+                    cnt += 1;
+                    if cnt >= limit {
+                        return Ok(l);
+                    }
+                }
+                k += 4;
+            }
+        }
         if bi_ok {
             const P0: [usize; 20] = [0, 1, 0, 2, 1, 2, 0, 3, 1, 3, 2, 3, 0, 4, 1, 4, 2, 4, 3, 4];
             const P1: [usize; 20] = [1, 0, 2, 0, 2, 1, 3, 0, 3, 1, 3, 2, 4, 0, 4, 1, 4, 2, 4, 3];
@@ -1755,6 +1823,159 @@ impl Ctx<'_> {
         Ok(())
     }
 
+    /// `xevdm_get_mmvd_motion`: the motion of the merge candidate `mmvd_idx` refined by one of the
+    /// 32 offsets (eight distances, four directions), in one of three candidate groups.
+    fn mmvd_motion(&mut self, scup: usize, cuw: usize, cuh: usize) -> Result<(), Error> {
+        let list = self.merge_list(scup, cuw, cuh)?;
+        let idx = self.core.mmvd_idx;
+        let base = ((idx & 127) >> 5) as usize;
+        let set = (idx >> 7) as usize;
+        let k = (idx & 31) as usize;
+        let small = cuw * cuh <= 32;
+        let b = self.slice_type == SLICE_B;
+        let poc_c = self.poc;
+        let ref_poc = |l: usize, r: i32| -> i32 { usize::try_from(r).ok().and_then(|r| self.refp.get(r)).map_or(0, |p| p[l].poc as i32) };
+        let n_ref = self.num_refp;
+        // base_mv: [list] -> (x, y, refi)
+        let at = |l: usize| -> [i32; 3] {
+            let (src_l, src_i) = if b || l == 0 { (l, base) } else { (1, 0) };
+            let m = list.mv[src_l].get(src_i).copied().unwrap_or([0; 2]);
+            [i32::from(m[0]), i32::from(m[1]), i32::from(list.refi[src_l].get(src_i).copied().unwrap_or(-1))]
+        };
+        let mut t = [at(0), at(1)];
+        let clip = |v: i32| v.clamp(-32768, 32767);
+        let scale = |w: i32, v: i32, sign: i32| clip(sign * ((w.wrapping_mul(v).wrapping_abs().wrapping_add(16)) >> MVP_SCALING_PRECISION));
+        let div = |a: i32, b: i32| a.wrapping_mul(1 << MVP_SCALING_PRECISION).checked_div(b).unwrap_or(0);
+        let mut types: [u8; 3];
+        // base_mv_p of the P slice: the three alternative candidates (x, y, refi).
+        let mut p_alt = [[0i32; 3]; 3];
+        if t[0][2] >= 0 && t[1][2] >= 0 {
+            types = [0, 1, 2];
+        } else if t[0][2] >= 0 {
+            if !b {
+                types = [1, 1, 1];
+                let r0 = t[0][2];
+                let n = n_ref[0];
+                p_alt[0][2] = r0;
+                p_alt[1][2] = if n == 1 { r0 } else { i32::from(r0 == 0) };
+                p_alt[2][2] = if n == 1 || n < 3 {
+                    r0
+                } else if r0 < 2 {
+                    2
+                } else {
+                    1
+                };
+                p_alt[0][0] = t[0][0];
+                p_alt[0][1] = t[0][1];
+                if n == 1 {
+                    p_alt[1] = [t[0][0] + 3, t[0][1], p_alt[1][2]];
+                    p_alt[2] = [t[0][0] - 3, t[0][1], p_alt[2][2]];
+                } else {
+                    let w = div(poc_c - ref_poc(0, p_alt[0][2]), poc_c - ref_poc(0, p_alt[1][2]));
+                    p_alt[1][0] = scale(w, t[0][0], 1);
+                    p_alt[1][1] = scale(w, t[0][1], 1);
+                    if n == 2 {
+                        p_alt[2][0] = t[0][0] - 3;
+                        p_alt[2][1] = t[0][1];
+                    } else {
+                        let w = div(poc_c - ref_poc(0, p_alt[0][2]), poc_c - ref_poc(0, p_alt[2][2]));
+                        p_alt[2][0] = scale(w, t[0][0], 1);
+                        p_alt[2][1] = scale(w, t[0][1], 1);
+                    }
+                }
+            } else {
+                types = [1, 0, 2];
+                let poc0 = ref_poc(0, t[0][2]);
+                t[1][2] = i32::from(n_ref[1] > 1 && ref_poc(1, 1) - poc_c == poc_c - poc0);
+                let poc1 = ref_poc(1, t[1][2]);
+                let w = div(poc_c - poc1, poc_c - poc0);
+                for c in 0..2 {
+                    let sign = if w.wrapping_mul(t[0][c]) < 0 { -1 } else { 1 };
+                    t[1][c] = scale(w, t[0][c], sign);
+                }
+            }
+        } else if t[1][2] >= 0 {
+            types = [2, 0, 1];
+            let poc1 = ref_poc(1, t[1][2]);
+            t[0][2] = i32::from(n_ref[0] > 1 && ref_poc(0, 1) - poc_c == poc_c - poc1);
+            let poc0 = ref_poc(0, t[0][2]);
+            let w = div(poc_c - poc0, poc_c - poc1);
+            for c in 0..2 {
+                let sign = if w.wrapping_mul(t[1][c]) < 0 { -1 } else { 1 };
+                t[0][c] = scale(w, t[1][c], sign);
+            }
+        } else {
+            types = [3, 3, 3];
+        }
+        if small {
+            types[0] = 1;
+        }
+        let ty = *types.get(set).ok_or(Error::Malformed("MMVD group out of range"))?;
+        // `base_mv` keeps the candidate's own values (also the motion vector of an unused list).
+        let mut bm = [at(0), at(1)];
+        match ty {
+            0 => bm = t,
+            1 => {
+                if b {
+                    bm[0] = t[0];
+                } else {
+                    bm[0] = *p_alt.get(set).unwrap_or(&[0; 3]);
+                }
+                bm[1][2] = -1;
+            }
+            2 => {
+                bm[0][2] = -1;
+                bm[1] = t[1];
+            }
+            _ => {
+                bm[0][2] = -1;
+                bm[1][2] = -1;
+            }
+        }
+        let (r0, r1) = (bm[0][2], bm[1][2]);
+        let mut sign = 1;
+        if b && r0 != -1 && r1 != -1 {
+            let (poc0, poc1) = (ref_poc(0, r0), ref_poc(1, r1));
+            if (poc0 - poc_c).wrapping_mul(poc_c - poc1) > 0 {
+                sign = -1;
+            }
+        }
+        const CANDS: [i32; 8] = [1, 2, 4, 8, 16, 32, 64, 128];
+        let mut d0 = CANDS.get(k / 4).copied().unwrap_or(1);
+        let mut d1 = d0;
+        if r0 != -1 && r1 != -1 {
+            let (poc0, poc1) = (ref_poc(0, r0), ref_poc(1, r1));
+            let (a0, a1) = ((poc0 - poc_c).abs(), (poc1 - poc_c).abs());
+            let c = d0;
+            if a1 >= a0 {
+                let w = (a0 << MVP_SCALING_PRECISION).checked_div(a1).unwrap_or(0);
+                d0 = clip((w.wrapping_mul(c) + (1 << (MVP_SCALING_PRECISION - 1))) >> MVP_SCALING_PRECISION);
+            } else {
+                let w = (a1 << MVP_SCALING_PRECISION).checked_div(a0).unwrap_or(0);
+                d1 = clip((w.wrapping_mul(c) + (1 << (MVP_SCALING_PRECISION - 1))) >> MVP_SCALING_PRECISION);
+            }
+        }
+        let (h0, v0, h1, v1) = match k % 4 {
+            0 => (d0, 0, d1 * sign, 0),
+            1 => (-d0, 0, -d1 * sign, 0),
+            2 => (0, d0, 0, d1 * sign),
+            _ => (0, -d0, 0, -d1 * sign),
+        };
+        self.core.mv[0] = [bm[0][0].wrapping_add(h0) as i16, bm[0][1].wrapping_add(v0) as i16];
+        self.core.refi[0] = r0 as i8;
+        if b {
+            self.core.refi[1] = r1 as i8;
+            self.core.mv[1] = [bm[1][0].wrapping_add(h1) as i16, bm[1][1].wrapping_add(v1) as i16];
+        } else {
+            self.core.refi[1] = -1;
+            self.core.mv[1] = [0, 0];
+        }
+        if self.core.refi[0] < 0 && self.core.refi[1] < 0 {
+            return Err(Error::Malformed("MMVD candidate without motion"));
+        }
+        Ok(())
+    }
+
     /// `xevdm_get_default_motion` (without HMVP): the first of the two nearest candidates with the
     /// wanted reference index, else the first with any.
     fn default_motion(&self, nb: &[Option<usize>; 5], cur_refi: i8, list: usize) -> (i8, [i16; 2]) {
@@ -1774,11 +1995,25 @@ impl Ctx<'_> {
                 return (r, m);
             }
         }
+        if self.hmvp {
+            let cur = self.history.len();
+            for any in [false, true] {
+                for k in 1..=cur.min(4) {
+                    let Some(e) = self.history.get(cur - k) else { continue };
+                    let r = e.refi[list];
+                    if r >= 0 && (any || r == cur_refi) {
+                        return (r, e.mv[list]);
+                    }
+                }
+            }
+        }
         (0, [0; 2])
     }
 
-    /// `xevdm_get_motion_from_mvr` with `mvr_idx` 0: the motion vector predictor of a list.
+    /// `xevdm_get_motion_from_mvr`: the motion vector predictor of a list, from the neighbour
+    /// `mvr_idx` (the unit order is tied to the motion vector resolution), rounded to that resolution.
     fn amvp_pred(&self, nb: &[Option<usize>; 5], list: usize, cur_refi: i8) -> Result<[i16; 2], Error> {
+        let mvr = u32::from(self.core.mvr_idx);
         let (def_refi, def_mv) = self.default_motion(nb, cur_refi, list);
         let rp = |i: usize| self.refp.get(i).map(|r| r[list].poc);
         let poc = self.poc as u32;
@@ -1789,7 +2024,7 @@ impl Ctx<'_> {
             (poc.wrapping_sub(cur_poc) as i32).wrapping_mul(1 << MVP_SCALING_PRECISION).checked_div(t0).unwrap_or(0)
         };
         let from_default = || if def_refi == cur_refi { def_mv } else { scaling_mv(ratio(def_refi), def_mv) };
-        Ok(match nb[0] {
+        let p = match nb.get(mvr as usize).copied().flatten() {
             Some(n) => {
                 let r = self.cur.map_refi.get(n).map_or(-1, |r| r[list]);
                 let m = self.cur.map_mv.get(n).map_or([0; 2], |m| m[list]);
@@ -1802,7 +2037,13 @@ impl Ctx<'_> {
                 }
             }
             None => from_default(),
-        })
+        };
+        let rounding = if mvr > 0 { 1i32 << (mvr - 1) } else { 0 };
+        let r = |v: i16| -> i16 {
+            let v = i32::from(v);
+            (if v >= 0 { ((v + rounding) >> mvr) << mvr } else { -(((-v + rounding) >> mvr) << mvr) }) as i16
+        };
+        Ok([r(p[0]), r(p[1])])
     }
 
     /// Inter units with `admvp` and without a merge index: reference indices, predictors and
@@ -1819,7 +2060,7 @@ impl Ctx<'_> {
             if bi == BI_FL0 || bi == BI_FL1 {
                 // xevdm_get_first_refi
                 let (def_refi, _) = self.default_motion(&nb, 0, l);
-                self.core.refi[l] = match nb[0] {
+                self.core.refi[l] = match nb.get(usize::from(self.core.mvr_idx)).copied().flatten() {
                     Some(n) => self.cur.map_refi.get(n).map_or(def_refi, |r| if r[l] >= 0 { r[l] } else { def_refi }),
                     None => def_refi,
                 };
@@ -1830,7 +2071,8 @@ impl Ctx<'_> {
                 self.core.mvd[l] = [0, 0];
             }
             let d = self.core.mvd[l];
-            self.core.mv[l] = [p[0].wrapping_add(d[0]), p[1].wrapping_add(d[1])];
+            let sh = u32::from(self.core.mvr_idx);
+            self.core.mv[l] = [p[0].wrapping_add(((i32::from(d[0])) << sh) as i16), p[1].wrapping_add(((i32::from(d[1])) << sh) as i16)];
         }
         Ok(())
     }
