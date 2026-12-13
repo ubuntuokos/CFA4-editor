@@ -19,6 +19,7 @@ pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod camera_proxies;
+pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
@@ -203,6 +204,9 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
+    #[error("CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed")]
+    StaleRevision { track: u64, expected: u64, current: u64 },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -972,6 +976,14 @@ impl Session {
             }
             return Err(e);
         }
+        if self.exec_depth == 0
+            && let Err(e) = caption_revision::check_expected(self, id, &params)
+        {
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        // the project before a top-level command: caption tracks it changes get a new revision
+        let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -979,6 +991,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if let (Some(before), true) = (&before, r.is_ok()) {
+            caption_revision::bump_changed(before, &mut self.project);
+        }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
         }
