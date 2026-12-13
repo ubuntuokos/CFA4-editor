@@ -5989,3 +5989,13 @@ export.summary	Low	төмен
 	Full-screen playback display	Толық экранда ойнату экраны
 	Warn when free space is below	Бос орын мынадан аз болса, ескерту
 	When a camera card is inserted	Камера картасы салынғанда
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Ақ, контурлы
+	White on a dark box	Қараңғы аядағы ақ
+	Yellow, outlined	Сары, контурлы
+	Make Captions	Субтитрлер жасау
+	Transcribing…	Транскрипциялануда…
+	{count} captions	Субтитрлер: {count}
+	No captions yet	Әзірге субтитр жоқ
+	Make Quick Clip Captions	Жылдам клип субтитрлерін жасау
+	Quick Clip Caption Style	Жылдам клип субтитрлерінің стилі

@@ -5996,3 +5996,13 @@
 	Full-screen playback display	フルスクリーン再生のディスプレイ
 	Warn when free space is below	空き容量がこれを下回ると警告
 	When a camera card is inserted	カメラカードが挿入されたとき
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白・縁取りあり
+	White on a dark box	白・暗いボックス
+	Yellow, outlined	黄・縁取りあり
+	Make Captions	キャプションを作成
+	Transcribing…	文字起こし中…
+	{count} captions	キャプション {count} 件
+	No captions yet	キャプションはまだありません
+	Make Quick Clip Captions	クイッククリップのキャプションを作成
+	Quick Clip Caption Style	クイッククリップのキャプションスタイル

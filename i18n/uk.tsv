@@ -5970,3 +5970,13 @@
 	Full-screen playback display	Екран для повноекранного відтворення
 	Warn when free space is below	Попереджати, коли вільно менше ніж
 	When a camera card is inserted	Коли вставлено картку камери
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Білий, з обведенням
+	White on a dark box	Білий на темній плашці
+	Yellow, outlined	Жовтий, з обведенням
+	Make Captions	Створити субтитри
+	Transcribing…	Розшифрування…
+	{count} captions	Субтитрів: {count}
+	No captions yet	Субтитрів ще немає
+	Make Quick Clip Captions	Створити субтитри швидкого кліпу
+	Quick Clip Caption Style	Стиль субтитрів швидкого кліпу

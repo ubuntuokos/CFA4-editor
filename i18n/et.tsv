@@ -5989,3 +5989,13 @@ export.summary	Low	madal
 	Full-screen playback display	Täisekraanil esituse ekraan
 	Warn when free space is below	Hoiata, kui vaba ruumi on alla
 	When a camera card is inserted	Kaamerakaardi sisestamisel
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valge, kontuuriga
+	White on a dark box	Valge tumedal taustal
+	Yellow, outlined	Kollane, kontuuriga
+	Make Captions	Loo pealdised
+	Transcribing…	Transkribeerin…
+	{count} captions	Pealdisi: {count}
+	No captions yet	Pealdisi veel pole
+	Make Quick Clip Captions	Loo kiirklipi pealdised
+	Quick Clip Caption Style	Kiirklipi pealdiste stiil

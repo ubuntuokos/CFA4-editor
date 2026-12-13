@@ -11968,6 +11968,16 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "Caption",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "CaptionAlign",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/quick_clip_fit.rs",
    "item": "ClipId",
    "to": "cfa4-project"

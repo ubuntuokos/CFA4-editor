@@ -399,6 +399,7 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |

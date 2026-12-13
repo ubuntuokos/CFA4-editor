@@ -5987,3 +5987,13 @@ export.summary	Low	laag
 	Full-screen playback display	Scherm voor afspelen op volledig scherm
 	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
 	When a camera card is inserted	Als een camerakaart wordt geplaatst
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Wit, met omlijning
+	White on a dark box	Wit op donker vlak
+	Yellow, outlined	Geel, met omlijning
+	Make Captions	Ondertitels maken
+	Transcribing…	Bezig met transcriberen…
+	{count} captions	Ondertitels: {count}
+	No captions yet	Nog geen ondertitels
+	Make Quick Clip Captions	Ondertitels voor snelle clip maken
+	Quick Clip Caption Style	Ondertitelstijl van snelle clip

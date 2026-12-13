@@ -5989,3 +5989,13 @@ export.summary	Low	niska
 	Full-screen playback display	Zaslon za reprodukciju preko cijelog zaslona
 	Warn when free space is below	Upozori kad je slobodnog prostora manje od
 	When a camera card is inserted	Kad se umetne kartica kamere
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Bijelo, s obrubom
+	White on a dark box	Bijelo na tamnom okviru
+	Yellow, outlined	Žuto, s obrubom
+	Make Captions	Izradi titlove
+	Transcribing…	Transkribiranje…
+	{count} captions	Titlova: {count}
+	No captions yet	Još nema titlova
+	Make Quick Clip Captions	Izradi titlove brzog isječka
+	Quick Clip Caption Style	Stil titlova brzog isječka

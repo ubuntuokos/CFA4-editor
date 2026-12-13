@@ -5989,3 +5989,13 @@ export.summary	Low	låg
 	Full-screen playback display	Skärm för uppspelning i helskärm
 	Warn when free space is below	Varna när ledigt utrymme är under
 	When a camera card is inserted	När ett kamerakort sätts i
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Vit, med kontur
+	White on a dark box	Vit på mörk ruta
+	Yellow, outlined	Gul, med kontur
+	Make Captions	Skapa undertexter
+	Transcribing…	Transkriberar…
+	{count} captions	Undertexter: {count}
+	No captions yet	Inga undertexter än
+	Make Quick Clip Captions	Skapa undertexter för snabbklipp
+	Quick Clip Caption Style	Undertextstil för snabbklipp

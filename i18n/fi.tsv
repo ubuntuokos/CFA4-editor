@@ -5989,3 +5989,13 @@ export.summary	Low	matala
 	Full-screen playback display	Koko näytön toiston näyttö
 	Warn when free space is below	Varoita, kun vapaata tilaa on alle
 	When a camera card is inserted	Kun kamerakortti asetetaan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valkoinen, ääriviivoin
+	White on a dark box	Valkoinen tummalla laatikolla
+	Yellow, outlined	Keltainen, ääriviivoin
+	Make Captions	Luo tekstitykset
+	Transcribing…	Litteroidaan…
+	{count} captions	Tekstityksiä: {count}
+	No captions yet	Ei vielä tekstityksiä
+	Make Quick Clip Captions	Luo pikaleikkeen tekstitykset
+	Quick Clip Caption Style	Pikaleikkeen tekstitystyyli

@@ -5987,3 +5987,13 @@ export.summary	Low	thấp
 	Full-screen playback display	Màn hình phát toàn màn hình
 	Warn when free space is below	Cảnh báo khi dung lượng trống dưới
 	When a camera card is inserted	Khi lắp thẻ máy quay
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Trắng, có viền
+	White on a dark box	Trắng trên nền tối
+	Yellow, outlined	Vàng, có viền
+	Make Captions	Tạo phụ đề
+	Transcribing…	Đang chép lời…
+	{count} captions	{count} phụ đề
+	No captions yet	Chưa có phụ đề
+	Make Quick Clip Captions	Tạo phụ đề cho clip nhanh
+	Quick Clip Caption Style	Kiểu phụ đề của clip nhanh

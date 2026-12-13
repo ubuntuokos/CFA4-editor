@@ -5987,3 +5987,13 @@ export.summary	Low	niska
 	Full-screen playback display	Ekran odtwarzania pełnoekranowego
 	Warn when free space is below	Ostrzegaj, gdy wolnego miejsca jest mniej niż
 	When a camera card is inserted	Po włożeniu karty aparatu
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Białe z obrysem
+	White on a dark box	Białe na ciemnym tle
+	Yellow, outlined	Żółte z obrysem
+	Make Captions	Utwórz napisy
+	Transcribing…	Transkrypcja…
+	{count} captions	Napisy: {count}
+	No captions yet	Brak napisów
+	Make Quick Clip Captions	Utwórz napisy szybkiego klipu
+	Quick Clip Caption Style	Styl napisów szybkiego klipu
