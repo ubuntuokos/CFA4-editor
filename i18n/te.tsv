@@ -4858,6 +4858,11 @@ export.summary	Low	తక్కువ
 	Encode Resolution	ఎన్‌కోడ్ రిజల్యూషన్
 	Half	సగం
 	Quarter	పావు
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	త్వరిత గ్లిచ్
+	Kaleidoscope Mirror	కాలిడోస్కోప్ అద్దం
+	Glitch Amount	గ్లిచ్ పరిమాణం
+	Channel Shift	ఛానల్ మార్పు
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	డేటామోష్ బ్లూమ్
 	Start Time (seconds)	ప్రారంభ సమయం (సెకన్లు)

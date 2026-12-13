@@ -4854,6 +4854,11 @@ export.summary	Low	madal
 	Encode Resolution	Kodeerimise eraldusvõime
 	Half	Pool
 	Quarter	Veerand
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Kiire tõrge
+	Kaleidoscope Mirror	Kaleidoskoobipeegel
+	Glitch Amount	Tõrke tugevus
+	Channel Shift	Kanalite nihe
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamoshi õitsemine
 	Start Time (seconds)	Algusaeg (sekundites)

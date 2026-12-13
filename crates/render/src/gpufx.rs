@@ -189,6 +189,22 @@ pub enum FxOp {
         corner: f32,
         gain: f32,
     },
+    /// Glitch ([`crate::vfx::quick_fx::quick_glitch`]): `base` is the time step's random stream.
+    QuickGlitch {
+        base: u32,
+        bh: u32,
+        prob: f32,
+        maxs: i32,
+        cs: i32,
+        scan: bool,
+    },
+    /// Kaleidoscope ([`crate::vfx::quick_fx::kaleidoscope`]).
+    Kaleidoscope {
+        c: [f32; 2],
+        seg: f32,
+        rot: f32,
+        inv_zoom: f32,
+    },
     /// Oil Paint: a generalized Kuwahara filter (the mean of each sector of a `radius` neighbourhood,
     /// weighted towards the calmest sectors with sharpness `q`; see [`oil_sectors`]) on the
     /// premultiplied image, then the style's canvas texture ([`oil_texture`]) scaled by `texture`.
@@ -397,6 +413,8 @@ pub const GPU_EFFECTS: &[&str] = &[
     "oil_paint",
     "mirror",
     "offset",
+    "quick_glitch",
+    "kaleidoscope_mirror",
     "asc_cdl",
     "channel_mix",
     "color_replace",
@@ -907,6 +925,9 @@ impl FxOp {
         if !e.enabled {
             return None;
         }
+        if let Some(op) = crate::vfx::quick_fx::eval(e, cx, w, h) {
+            return Some(op);
+        }
         if let Some(op) = crate::vfx::glitch::eval(e, cx, w, h) {
             return Some(op);
         }
@@ -1409,6 +1430,8 @@ impl FxOp {
             FxOp::Tint { black, white, amount } => fin(black) && fin(white) && amount.is_finite(),
             FxOp::BlackWhite | FxOp::HFlip | FxOp::VFlip | FxOp::SwapEyes { .. } | FxOp::StereoTo2d { .. } => true,
             FxOp::StereoParallax { shift, .. } => shift.is_finite(),
+            FxOp::QuickGlitch { prob, .. } => prob.is_finite(),
+            FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => fin(c) && fin(&[*seg, *rot, *inv_zoom]) && *seg > 0.0,
             // f32 pixel positions keep sub-pixel precision far beyond any frame size
             FxOp::SixPointPin { edges, inv, .. } => edges.iter().all(|v| v.is_finite() && v.abs() < 1e6) && fin(inv),
             FxOp::ColorBalance { sh, md, hi, .. } => fin(sh) && fin(md) && fin(hi),
@@ -2009,6 +2032,8 @@ impl FxOp {
                     }
                 });
             }
+            FxOp::QuickGlitch { base, bh, prob, maxs, cs, scan } => crate::vfx::quick_fx::quick_glitch(img, *base, *bh, *prob, *maxs, *cs, *scan),
+            FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => crate::vfx::quick_fx::kaleidoscope(img, *c, *seg, *rot, *inv_zoom),
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, seed } => {
                 let (amt, inv, sh, md, hi, col, seed) = (*amount, *inv_cell, *shadows, *midtones, *highlights, *color, *seed);
                 if !amt.is_finite() || amt <= 0.0 || ![inv, sh, md, hi, col].iter().all(|v| v.is_finite()) {

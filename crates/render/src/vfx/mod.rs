@@ -23,6 +23,7 @@ mod lights;
 pub mod mosh;
 mod perspective;
 mod pixelate;
+pub(crate) mod quick_fx;
 mod stylize;
 mod subspace_warp;
 mod temporal;

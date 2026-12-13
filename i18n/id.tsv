@@ -4860,6 +4860,11 @@
 	Encode Resolution	Resolusi Enkode
 	Half	Setengah
 	Quarter	Seperempat
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch Cepat
+	Kaleidoscope Mirror	Cermin Kaleidoskop
+	Glitch Amount	Jumlah Glitch
+	Channel Shift	Pergeseran Kanal
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Mekar
 	Start Time (seconds)	Waktu Mulai (detik)

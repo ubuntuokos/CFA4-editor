@@ -4852,6 +4852,11 @@ export.summary	Low	низак
 	Encode Resolution	Резолуција кодирања
 	Half	Пола
 	Quarter	Четвртина
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Брза сметња
+	Kaleidoscope Mirror	Калеидоскопско огледало
+	Glitch Amount	Јачина сметње
+	Channel Shift	Померање канала
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh цветање
 	Start Time (seconds)	Време почетка (секунде)

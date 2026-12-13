@@ -4854,6 +4854,11 @@ export.summary	Low	χαμηλή
 	Encode Resolution	Ανάλυση κωδικοποίησης
 	Half	Μισή
 	Quarter	Τέταρτο
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Γρήγορη δυσλειτουργία
+	Kaleidoscope Mirror	Καλειδοσκοπικός καθρέφτης
+	Glitch Amount	Ένταση δυσλειτουργίας
+	Channel Shift	Μετατόπιση καναλιών
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Άνθιση datamosh
 	Start Time (seconds)	Ώρα έναρξης (δευτερόλεπτα)

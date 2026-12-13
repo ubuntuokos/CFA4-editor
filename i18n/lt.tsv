@@ -4855,6 +4855,11 @@ export.summary	Low	žema
 	Encode Resolution	Kodavimo raiška
 	Half	Pusė
 	Quarter	Ketvirtis
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Greitas gedimas
+	Kaleidoscope Mirror	Kaleidoskopo veidrodis
+	Glitch Amount	Gedimo stiprumas
+	Channel Shift	Kanalų poslinkis
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh žydėjimas
 	Start Time (seconds)	Pradžios laikas (sekundės)

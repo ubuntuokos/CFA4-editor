@@ -4850,6 +4850,11 @@
 	Encode Resolution	编码分辨率
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	快速故障
+	Kaleidoscope Mirror	万花筒镜像
+	Glitch Amount	故障强度
+	Channel Shift	通道偏移
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	数据损坏绽放
 	Start Time (seconds)	开始时间（秒）

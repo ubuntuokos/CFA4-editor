@@ -4910,6 +4910,11 @@ export.summary	Low	alacsony
 	Encode Resolution	Kódolási felbontás
 	Half	Fél
 	Quarter	Negyed
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Gyors glitch
+	Kaleidoscope Mirror	Kaleidoszkóp-tükör
+	Glitch Amount	Glitch erőssége
+	Channel Shift	Csatornaeltolás
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-virágzás
 	Start Time (seconds)	Kezdőidő (másodperc)
