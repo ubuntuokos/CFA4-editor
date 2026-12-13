@@ -1194,10 +1194,12 @@ dependencies = [
 name = "cfa4-account-client"
 version = "0.10.0"
 dependencies = [
+ "base64 0.23.1",
  "cfa4-external",
  "cfa4-fetch-client",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]

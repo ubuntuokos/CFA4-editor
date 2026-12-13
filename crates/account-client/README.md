@@ -20,3 +20,7 @@ network code and handles no secret.
 The `account` process kind of `cfa4-sandbox` (HTTPS out, write only the secret store's socket, no
 program start) is the profile the program confines itself with. Locating and starting the program
 come with the program itself (A2.5).
+
+## PKCE core (`pkce`, A2.2)
+
+`pkce` holds the logic of `oauth2_pkce` without any network or operating-system call: the `code_verifier` and its S256 challenge (RFC 7636, tested with the Appendix B vector), the `state`, the authorization address, constant-time comparison, and the strict reader of the one loopback request (`GET /cb?…`, `Host` exactly `127.0.0.1:<port>`, at most 8 KiB and 32 headers, no bare CR/LF, every parameter once). The random source is the `RandomSource` trait; its failure is an error, never a weaker fallback. A secret prints as `<secret>`.
