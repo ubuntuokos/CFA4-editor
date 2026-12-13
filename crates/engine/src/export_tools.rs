@@ -340,6 +340,15 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
+    if let Some(v) = p.get("hlsSegmentSeconds") {
+        settings.hls_segment_seconds = match v {
+            Value::Null => None,
+            other => Some(other.as_u64().and_then(|n| u32::try_from(n).ok()).ok_or_else(|| bad(cmd, "hlsSegmentSeconds: whole seconds, 1 to 30"))?),
+        };
+    }
+    if let Some(v) = p.get("hlsLadder") {
+        settings.hls_ladder = hls_ladder_param(v).ok_or_else(|| bad(cmd, "hlsLadder: \"auto\", heights [1080, 720], or [{height, bitrateKbps}]"))?;
+    }
     if let Some(v) = str_p(p, "proresProfile") {
         settings.prores_profile = v.to_string();
     }
@@ -420,6 +429,16 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
+    }
+    if let Some(v) = bool_p(p, "dvdSubtitles") {
+        settings.dvd_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "dvdSubtitleLanguage") {
+        let v = v.trim();
+        if !v.is_empty() && !(v.len() == 2 && v.bytes().all(|b| b.is_ascii_lowercase())) {
+            return Err(bad(cmd, "dvdSubtitleLanguage: two lowercase letters (ISO 639-1), for example en"));
+        }
+        settings.dvd_subtitle_language = v.to_string();
     }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
@@ -1561,6 +1580,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdSubtitles": pr.settings.dvd_subtitles,
+        "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,
@@ -1836,6 +1857,27 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.queue.clear", "Clear Finished Exports", r#"{"all":bool=false}"#, always, queue_clear, true),
         spec("export.quick", "Quick Export", r#"{"preset":str?,"path":str?,"wait":bool?, …settings params}"#, has_seq, quick, true),
     ]
+}
+
+/// The `hlsLadder` parameter: `"auto"` (the "HLS ABR ladder" preset's), a list of heights (their
+/// bitrates from [`cfa4_export::hls_rung_kbps`]), a list of `{height, bitrateKbps}`, or null / `[]` for
+/// no ladder.
+fn hls_ladder_param(v: &Value) -> Option<Vec<cfa4_export::HlsRung>> {
+    match v {
+        Value::Null => Some(Vec::new()),
+        Value::String(s) if s.eq_ignore_ascii_case("auto") => Some(cfa4_export::default_hls_ladder()),
+        Value::Array(items) => items
+            .iter()
+            .map(|item| match item {
+                Value::Number(n) => {
+                    let height = u32::try_from(n.as_u64()?).ok()?;
+                    Some(cfa4_export::HlsRung { height, bitrate_kbps: cfa4_export::hls_rung_kbps(height) })
+                }
+                other => serde_json::from_value(other.clone()).ok(),
+            })
+            .collect(),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

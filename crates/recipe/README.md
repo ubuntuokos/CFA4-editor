@@ -36,7 +36,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
-| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; typography (F6b) and style (F6c) recipes are still to come, and the panel opens a folder the user picks (no "built-in library" entry yet) |
+| A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; F6b ships nine own-work typography recipes in `recipes/typography/` (clip-level motion of a title: fade, rise, slide, pop, bounce, blur, spin, zoom-out; no font file, no new asset). Style recipes (F6c) live in `styles/`, and the panel opens a folder the user picks (no "built-in library" entry yet) |
 | Protected keyframes (J-1) | done | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel asks ("Replace keyframes", No by default, automation id `recipes.confirmReplace`) and on Yes sends the same call again with `replace: true`, one undo step. The E1 approval gate (F4) is still separate |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
 | Translations other than Hungarian | open | the new panel strings are in `i18n/hu.tsv`; the other catalogs fill in later within the 2 % rule of `test_qt_translations.py` |
@@ -67,6 +67,7 @@ a recipe that uses a version 2 part but says `schema_version: 1` is refused (`RE
 | `influence: [out, in]` on an `ease_in_out` key | how far the handles reach (0.01…1, default one third) | `out_influence` of the previous key, `in_influence` of this key |
 | properties `anchor_x`, `anchor_y` | the anchor point in pixels | `motion` effect, `anchor` (an axis the recipe leaves alone stays "auto") |
 | property `shutter_angle` | motion blur, 0…360° | `transform` effect, `shutter_angle`, with `shutter_override` switched on |
+| properties `swivel`, `tilt` (−90…90°), `distance` (px) | the Basic 3D plane (J-8) | `basic_3d` effect, `swivel` / `tilt` / `distance`, switched on |
 | property `position_path` with `path: {points, ease}` | a curved path through 2–64 points | baked into position keys (`cfa4-motion`, 0.5 px tolerance); no `keys` |
 | `compat: {min_app_version, requires}` | the oldest CFA4 and the engine features the recipe needs (`schema::FEATURES`) | `recipe.search` lists `incompatible` (the reason, or null); `recipe.apply` and `recipe.applyTransition` refuse it |
 
@@ -79,9 +80,20 @@ Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate 
 | J-1 `recipe.apply` replaces a parameter's whole keyframe list | done in the engine and the panel; F4 stays partly open for E1 | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
 | J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
 | J-3 `ApprovalStatus` exists twice | done | one `ApprovalStatus` in `cfa4-approval`; the recipe-specific `usable()` is the `RecipeUse` trait (PR #373) |
-| J-4 the schema is narrower than the F2 primitive list | partly done, schema 2 | done: preset easings (sine, expo, circ, back, elastic, bounce), custom handles (`influence`), anchor, motion blur (`shutter_angle`), curved path (`position_path`). Open: an arbitrary four-point cubic Bézier (the native keyframe has influence handles only, a new handle model is a project-format change), spline and mask recipes (a mask recipe needs a mask-shape vocabulary in the schema), the 2.5D depth (J-8). See "Schema 2" below |
+| J-4 the schema is narrower than the F2 primitive list | partly done, schema 2 | done: preset easings (sine, expo, circ, back, elastic, bounce), custom handles (`influence`), anchor, motion blur (`shutter_angle`), curved path (`position_path`). Open: an arbitrary four-point cubic Bézier (the native keyframe has influence handles only, a new handle model is a project-format change), spline and mask recipes (a mask recipe needs a mask-shape vocabulary in the schema). The 2.5D depth is J-8 (below). See "Schema 2" below |
 | J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | done | `recipe.search` takes `origin`, `property`, `target` and `ids`, the free text reaches property and slot names, and the panel has the Show (all, favourites, recently used), Origin and Motion filters and a favourite button. Favourites and the 12 most recent recipes are the user's own lists in the Qt settings (`panels/recipes/favourites`, `panels/recipes/recent`), not part of a project |
 | J-6 F1 gaps: a compatibility field, archive-extraction checks | compatibility field done; archive check stays open | `compat` (`min_app_version`, `requires`) is checked on apply and shown in `recipe.search`; the archive-extraction check is built only if an archive import is ever built (decision 2026-12-07), there is none today |
-| J-8 2.5D depth (parallax) | waits for the owner and the VFX-001 owner | overlap, R1.4 |
+| J-8 2.5D depth (parallax) | partly done | done: the properties `swivel`, `tilt`, `distance` (the existing Basic 3D plane). Open and not ours (R1.4): the camera and parallax depth belong to TITLE-CREDITS C19 / VFX-001; a recipe can use them once that exists |
 | J-10 `ApprovalStatus::usable()` accepts Draft and PendingReview | decided | a Draft recipe stays applicable, with a warning, until the E1 approval gate exists; Rejected, Superseded and Quarantined stay refused; after E1 only approved recipes apply |
 | J-11 the preview is a curve, not a picture | accepted | F3/F5 "preview" is met in that sense; a rendered frame is a separate open item (see F5 items above) |
+
+## F6b typography recipes (2026-12-12)
+
+`recipes/typography/` holds nine own-work recipes that animate a title clip's own properties (position, scale, rotation,
+opacity, blur) with the schema-2 easings, so a title made with the Titles tools gets native keyframes. Position
+values are absolute pixels of the frame (a parameter has the 1080p default: change it for another size); scale is a factor.
+
+Registered open (belongs to TITLE-CREDITS C18, R1.4, not built here): recipes that drive the C18a–d text-layer
+features (text along an arc, perspective, glow, mask/reveal, per-character animation, credits letter styles) need
+a recipe property vocabulary for those layer parameters. That is a schema addition to be agreed with the
+TITLE-CREDITS owner; the clip-level recipes above work on every title today.

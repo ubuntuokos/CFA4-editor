@@ -24,6 +24,8 @@ pub const MEDIA_LAYER: &str = "graphic_media";
 /// How a media layer's picture sits in its box: whole inside it, covering it (cut to the box),
 /// or stretched to it.
 pub const FIT_OPTS: &[&str] = &["Fit", "Fill", "Stretch"];
+/// A group of layers that move, fade and start together (F10-C19c). It draws nothing itself.
+pub const GROUP_LAYER: &str = "graphic_group";
 
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
@@ -39,7 +41,12 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER
+}
+
+/// The uid of the group layer `e` belongs to (0 = none). A group is never in a group.
+pub fn layer_group(e: &EffectInstance) -> u64 {
+    if e.effect == GROUP_LAYER { 0 } else { e.layer.as_ref().map_or(0, |x| x.group) }
 }
 
 /// The project items the media layers of `effects` show (F10-C19b), so they count as used.
@@ -133,6 +140,26 @@ fn mask_and_reveal() -> Vec<ParamDef> {
         fl("reveal_progress", "Reveal Progress", 100.0, (0.0, 100.0), (0.0, 100.0), "%", M),
         fl("reveal_softness", "Reveal Softness", 20.0, (0.0, 10_000.0), (0.0, 400.0), "", M),
     ]
+}
+
+/// F10-C19c: a group layer: its name, how its members start one after another, and a transform
+/// (without a blend mode: the members keep their own).
+fn group_def() -> EffectDef {
+    const G: &str = "Group";
+    let mut params = vec![
+        tx("name", "Layer Name", "", false, ""),
+        p(
+            "stagger",
+            "Stagger",
+            ParamKind::Float { min: 0.0, max: 600.0, soft_min: 0.0, soft_max: 5.0, unit: "s", decimals: 2 },
+            ParamValue::Float(0.0),
+            false,
+            G,
+        ),
+        chc("stagger_order", "Order", CHAR_ORDER_OPTS, 0, G),
+    ];
+    params.extend(transform().into_iter().filter(|d| d.id != "blend"));
+    EffectDef { id: GROUP_LAYER, name: "Group", kind: EffectKind::Video, category: &[], params, intrinsic: false, accelerated: true, float32: true, yuv: false }
 }
 
 fn layer_def(id: &'static str, name: &'static str, mut params: Vec<ParamDef>) -> EffectDef {
@@ -238,6 +265,7 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 bo("media_loop", "Loop", false, MEDIA),
             ],
         ),
+        group_def(),
     ]
 }
 
@@ -398,6 +426,17 @@ pub enum LayerContent {
     Text(TextProps),
     Shape(ShapeProps),
     Media(MediaProps),
+    /// A group layer (F10-C19c): nothing to draw.
+    Group(GroupProps),
+}
+
+/// What a group layer does to its members' timing (F10-C19c).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroupProps {
+    /// How much later each member starts than the one before it.
+    pub stagger: Tick,
+    /// The members' start order: an index into [`CHAR_ORDER_OPTS`].
+    pub order: u32,
 }
 
 /// A layer evaluated at one time.
@@ -420,6 +459,11 @@ pub struct LayerSpec {
     /// Blend mode with the layers below it in the graphic (F10-C19a): index into
     /// [`crate::effect::BLEND_MODES`], 0 = Normal.
     pub blend: u32,
+    /// The uid of the group layer this layer belongs to (F10-C19c; 0 = none).
+    pub group: u64,
+    /// The group's transform, applied after the layer's own (F10-C19c; set when the graphic's
+    /// layers are put together, `None` for a layer evaluated on its own).
+    pub parent: Option<cfa4_geom::Affine>,
 }
 
 fn val(e: &EffectInstance, id: &str, t: Tick) -> ParamValue {
@@ -547,6 +591,10 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 looped: bb(e, "media_loop", t),
             })
         }
+        GROUP_LAYER => LayerContent::Group(GroupProps {
+            stagger: Tick::from_seconds_f64(f64::from(ff(e, "stagger", t)).clamp(0.0, 600.0)),
+            order: ch(e, "stagger_order", t).min(3),
+        }),
         _ => return None,
     };
     let mut strokes = Vec::new();
@@ -613,6 +661,8 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             let b = ch(e, "blend", t);
             if (b as usize) < crate::effect::BLEND_MODES.len() { b } else { 0 }
         },
+        group: layer_group(e),
+        parent: None,
     })
 }
 
@@ -691,6 +741,15 @@ pub fn new_shape_layer(shape: u32, position: Vec2, size: Vec2, points: Vec<[f32;
     e
 }
 
+/// A new group layer turning about `center` (graphic canvas pixels) (F10-C19c): its position and
+/// anchor are both `center`, so it moves nothing until it is changed.
+pub fn new_group_layer(center: Vec2) -> EffectInstance {
+    let mut e = layer_instance(GROUP_LAYER);
+    set(&mut e, "position", ParamValue::Vec2(center));
+    set(&mut e, "anchor", ParamValue::Vec2(center));
+    e
+}
+
 /// A new media layer showing project `item` in a `size` box at `position` (graphic canvas
 /// pixels) (F10-C19b).
 pub fn new_media_layer(item: crate::ItemId, position: Vec2, size: Vec2) -> EffectInstance {
@@ -713,6 +772,8 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         if first.is_empty() { "Text".into() } else { first.chars().take(40).collect() }
     } else if e.effect == MEDIA_LAYER {
         format!("Media {:02}", index + 1)
+    } else if e.effect == GROUP_LAYER {
+        format!("Group {:02}", index + 1)
     } else {
         format!("Shape {:02}", index + 1)
     }

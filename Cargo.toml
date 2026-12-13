@@ -53,7 +53,7 @@ cfa4-dts = { path = "crates/dts" }
 cfa4-auro = { path = "crates/auro" }
 cfa4-truehd = { path = "crates/truehd" }
 cfa4-tcsync = { path = "crates/tcsync" }
-cfa4-surface-adapters = { path = "crates/surface-adapters" }
+cfa4-surface-adapters = { path = "crates/surface-adapters", default-features = false }
 cfa4-surface-catalog = { path = "crates/surface-catalog" }
 cfa4-tcsync-io = { path = "crates/tcsync-io" }
 cfa4-surface-model = { path = "crates/surface-model" }
@@ -191,8 +191,10 @@ rsmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rsmpeg", default-f
 rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg" }
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
+cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
+cfa4-usd-import = { path = "crates/usd-import" }
 cfa4-model3d = { path = "crates/model3d" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }

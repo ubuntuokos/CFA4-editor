@@ -30,6 +30,7 @@ cfa4-media = { workspace = true }
 cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-model3d = { workspace = true }
+cfa4-usd-import = { workspace = true }
 cfa4-recipe = { workspace = true }
 cfa4-motion = { workspace = true }
 cfa4-style = { workspace = true }
@@ -41,6 +42,7 @@ cfa4-text = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-export = { workspace = true }
 cfa4-atracenc = { workspace = true }
+cfa4-matroska = { workspace = true }
 cfa4-mpegts = { workspace = true }
 cfa4-smart-edit = { workspace = true }
 cfa4-isobmff = { workspace = true }
@@ -74,6 +76,7 @@ thiserror = { workspace = true }
 chrono = { workspace = true }
 log = { workspace = true }
 cfa4-docpath = { workspace = true }
+sha2 = { workspace = true }
 web-time = "1"
 
 [dev-dependencies]

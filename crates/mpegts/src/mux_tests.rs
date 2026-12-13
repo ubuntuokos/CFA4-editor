@@ -784,3 +784,42 @@ fn transport_stream_keeps_the_t_std_buffers() {
     let audio = tstd_check(&loose, 12_000_000 / 8, 0x101, 2_000_000, Some(3584), None);
     assert_eq!((audio.tb_overflows, audio.overflows), (0, 0), "audio is modelled whatever the video: {audio:?}");
 }
+
+#[test]
+fn dvd_subpictures_go_to_sub_stream_0x20_in_every_packet() {
+    let mut m = Muxer::new_dvd(Vec::new(), &[MuxCodec::Mpeg2Video, MuxCodec::DvdSubpicture, MuxCodec::DvdSubpicture]).unwrap();
+    let big: Vec<u8> = (0..5000u32).map(|i| (i % 251) as u8).collect();
+    let small = vec![7u8; 40];
+    m.write(1, &big, 5 * FRAME, Some(2 * FRAME), true).unwrap();
+    m.write(2, &small, 6 * FRAME, Some(3 * FRAME), true).unwrap();
+    for k in 0..30i64 {
+        let p = mpeg2_frame(if k % 15 == 0 { 1 } else { 2 }, (k % 5) as u16, false, 1_000);
+        m.write(0, &p, k * FRAME, None, k % 15 == 0).unwrap();
+    }
+    let data = m.finish().unwrap();
+    dvd_sectors(&data);
+    let (mut first, mut second) = (Vec::new(), Vec::new());
+    for sector in data.chunks(2048) {
+        let mut at = 14;
+        if sector[at..at + 4] == [0, 0, 1, 0xBB] {
+            at += 24;
+        }
+        while at < 2048 {
+            let id = sector[at + 3];
+            let len = usize::from(sector[at + 4]) << 8 | usize::from(sector[at + 5]);
+            if id == 0xBD {
+                let hdl = usize::from(sector[at + 8]);
+                let body = &sector[at + 9 + hdl..at + 6 + len];
+                match body[0] {
+                    0x20 => first.extend_from_slice(&body[1..]),
+                    0x21 => second.extend_from_slice(&body[1..]),
+                    other => panic!("sub-stream {other:#x}"),
+                }
+            }
+            at += 6 + len;
+        }
+    }
+    assert_eq!(first, big, "the large unit is whole behind its sub-stream ids");
+    assert_eq!(second, small);
+    assert!(Muxer::new(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video, MuxCodec::DvdSubpicture], 10_000_000).is_err());
+}

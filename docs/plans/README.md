@@ -17,11 +17,21 @@ fájlok listája bővül.
 | Projekt | Tervfájl | Állapot | Utolsó jóváhagyás |
 |---|---|---|---|
 | `agtorles-lista` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `AI-LELTAR-2026-12-06` | [AI-LELTAR-2026-12-06.md](AI-LELTAR-2026-12-06.md) | nincs megadva | – |
+| `AI-MODULES-DONTESEK-2026-12-06` | [AI-MODULES-DONTESEK-2026-12-06.md](AI-MODULES-DONTESEK-2026-12-06.md) | nincs megadva | – |
 | `ape-orakulum-dontes` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `AV2-CODEC-PLAN` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-AI-200-TERV-002` | [CFA4-AI-200-TERV-002.md](CFA4-AI-200-TERV-002.md) | nincs megadva | – |
+| `CFA4-AI-FOLEY-MMAUDIO-2026-10-26` | [CFA4-AI-FOLEY-MMAUDIO-2026-10-26.md](CFA4-AI-FOLEY-MMAUDIO-2026-10-26.md) | nincs megadva | – |
+| `CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11` | [CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md](CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md) | nincs megadva | – |
 | `CFA4-AI-MODULES-ATHELYEZES-001` | [CFA4-AI-MODULES-ATHELYEZES-001.md](CFA4-AI-MODULES-ATHELYEZES-001.md) | fut | 2026-12-12 |
+| `CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11` | [CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md](CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md) | nincs megadva | – |
+| `CFA4-AI-UTEMTERV-2026-11-27` | [CFA4-AI-UTEMTERV-2026-11-27.md](CFA4-AI-UTEMTERV-2026-11-27.md) | nincs megadva | – |
+| `CFA4-DEV-OPENSET-LLM-001-rekonstrukcio` | [CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md](CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md) | nincs megadva | – |
+| `CFA4-MODEL-MANAGER-001` | [CFA4-MODEL-MANAGER-001.md](CFA4-MODEL-MANAGER-001.md) | nincs megadva | – |
 | `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
 | `CFA4-TERV-ELLENORZES-2026-12-06` | [CFA4-TERV-ELLENORZES-2026-12-06.md](CFA4-TERV-ELLENORZES-2026-12-06.md) | nincs megadva | – |
+| `CFA4-AACS-001` | [CFA4-AACS-001.md](CFA4-AACS-001.md) | fut | 2026-12-12 |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
 | `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-ACCEL-G5-IV1-001.md](CFA4-ACCEL-G5-IV1-001.md) | nincs megadva | – |
@@ -49,10 +59,12 @@ fájlok listája bővül.
 | `CFA4-CINECERT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CINEPEDIA-HIVATKOZASOK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CLASSIC-TRACKERS-001` | [CFA4-CLASSIC-TRACKERS-001.md](CFA4-CLASSIC-TRACKERS-001.md) | összevonandó | – |
+| `CFA4-CODEC-FELMERES-RUSTAV` | [CFA4-CODEC-FELMERES-RUSTAV.md](CFA4-CODEC-FELMERES-RUSTAV.md) | lezárt | 2026-12-12 |
 | `CFA4-CODERABBIT-001` | [CFA4-CODERABBIT-001.md](CFA4-CODERABBIT-001.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW` | [CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW.md](CFA4-CONTROL-SURFACE-DEPENDENCY-AND-LICENSE-REVIEW.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT` | [CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT.md](CFA4-CONTROL-SURFACE-F0-ACCEPTANCE-REPORT.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-F0-TECHNICAL-SPEC` | [CFA4-CONTROL-SURFACE-F0-TECHNICAL-SPEC.md](CFA4-CONTROL-SURFACE-F0-TECHNICAL-SPEC.md) | nincs megadva | – |
+| `CFA4-CONTROL-SURFACE-F1B-F2-PLAN` | [CFA4-CONTROL-SURFACE-F1B-F2-PLAN.md](CFA4-CONTROL-SURFACE-F1B-F2-PLAN.md) | fut | 2026-12-12 |
 | `CFA4-CONTROL-SURFACE-GESTURE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CONTROL-SURFACE-HID-EVALUATION` | [CFA4-CONTROL-SURFACE-HID-EVALUATION.md](CFA4-CONTROL-SURFACE-HID-EVALUATION.md) | nincs megadva | – |
@@ -66,6 +78,7 @@ fájlok listája bővül.
 | `CFA4-DCSS151-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DECKLINK-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DECKLINK-READY-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DESIGN-SYSTEM-001` | [CFA4-DESIGN-SYSTEM-001.md](CFA4-DESIGN-SYSTEM-001.md) | fut | 2026-12-12 |
 | `CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN` | [CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN.md](CFA4-DEV-AGENT-VIDEO-SKILLS-SHOTCRAFT-PLAN.md) | nincs megadva | – |
 | `CFA4-DEV-CONTEXT-MODE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-NVIDIA-SKILLEVALUATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -77,6 +90,7 @@ fájlok listája bővül.
 | `CFA4-DNEG-TECHNOLOGY-ADAPTATION-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DNEG-VFX-EGYEZTETES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DNX-SPEC-001` | [CFA4-DNX-SPEC-001.md](CFA4-DNX-SPEC-001.md) | nincs megadva | – |
+| `CFA4-DV-001` | [CFA4-DV-001.md](CFA4-DV-001.md) | fut | 2026-12-12 |
 | `CFA4-DVD-MENU-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DVD-PULLDOWN-004` | [CFA4-DVD-PULLDOWN-004.md](CFA4-DVD-PULLDOWN-004.md) | nincs megadva | – |
 | `CFA4-EDITOR-ALLAPOT-ES-TERVPOTLAS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -90,7 +104,7 @@ fájlok listája bővül.
 | `CFA4-EGY-PROJEKT-EGY-TERV-001` | [CFA4-EGY-PROJEKT-EGY-TERV-001.md](CFA4-EGY-PROJEKT-EGY-TERV-001.md) | fut | 2026-12-12 |
 | `CFA4-ETSI-TS103491-DTS-UHD` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-EVENT-FABRIC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-EXCLUSION-REGISTER-001` | [CFA4-EXCLUSION-REGISTER-001.md](CFA4-EXCLUSION-REGISTER-001.md) | nincs megadva | – |
+| `CFA4-EXCLUSION-REGISTER-001` | [CFA4-EXCLUSION-REGISTER-001.md](CFA4-EXCLUSION-REGISTER-001.md) | fut | 2026-12-12 |
 | `CFA4-FEJLESZTESI-ELLENOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-FFMPEG-9.1-001` | [CFA4-FFMPEG-9.1-001.md](CFA4-FFMPEG-9.1-001.md) | összevonandó | – |
 | `CFA4-FFMPEG-BACKEND-R1` | [CFA4-FFMPEG-BACKEND-R1.md](CFA4-FFMPEG-BACKEND-R1.md) | összevonandó | – |
@@ -115,6 +129,8 @@ fájlok listája bővül.
 | `CFA4-KDENLIVE-KDN20-EFFECT-MAP-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001` | [CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md](CFA4-KDENLIVE-KDN21-LUMAS-LUTS-001.md) | nincs megadva | – |
 | `CFA4-KDENLIVE-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-KODEK-UTOLAGOS-001` | [CFA4-KODEK-UTOLAGOS-001.md](CFA4-KODEK-UTOLAGOS-001.md) | fut | 2026-12-12 |
+| `CFA4-LCEVC-001` | [CFA4-LCEVC-001.md](CFA4-LCEVC-001.md) | fut | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
 | `CFA4-LIVE-STUDIO-001` | [CFA4-LIVE-STUDIO-001.md](CFA4-LIVE-STUDIO-001.md) | összevonandó | – |
@@ -123,7 +139,9 @@ fájlok listája bővül.
 | `CFA4-MXF-ST429-SZABVANYOK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-NVDEC-CUARRAY-001` | [CFA4-NVDEC-CUARRAY-001.md](CFA4-NVDEC-CUARRAY-001.md) | nincs megadva | – |
 | `CFA4-NVENC-131` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-NYILT-TITKOSITAS-001` | [CFA4-NYILT-TITKOSITAS-001.md](CFA4-NYILT-TITKOSITAS-001.md) | fut | 2026-12-12 |
 | `CFA4-OPEN-EDITORS-PARITY-001` | [CFA4-OPEN-EDITORS-PARITY-001.md](CFA4-OPEN-EDITORS-PARITY-001.md) | nincs megadva | – |
+| `CFA4-OPENSHOT-ELEMZES-002` | [CFA4-OPENSHOT-ELEMZES-002.md](CFA4-OPENSHOT-ELEMZES-002.md) | fut | 2026-12-12 |
 | `CFA4-OPENUSD-3D-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-OPENUSD-3D-EXPORT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-OPENUSD-SOURCEBUILD-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -138,6 +156,7 @@ fájlok listája bővül.
 | `CFA4-QT6-FINISH-001` | [CFA4-QT6-FINISH-001.md](CFA4-QT6-FINISH-001.md) | nincs megadva | – |
 | `CFA4-QT6-UI-ELEMZES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-RENDER-INTEGRATION-PLAN-001` | [CFA4-RENDER-INTEGRATION-PLAN-001.md](CFA4-RENDER-INTEGRATION-PLAN-001.md) | nincs megadva | – |
+| `CFA4-ROCM-TECHNOLOGY-ADAPTATION-001` | [CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md](CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md) | nincs megadva | 2026-12-12 |
 | `CFA4-RULE-PERF-GATE-001` | [CFA4-RULE-PERF-GATE-001.md](CFA4-RULE-PERF-GATE-001.md) | nincs megadva | – |
 | `CFA4-RULES-REFS-CLEANUP-001` | [CFA4-RULES-REFS-CLEANUP-001.md](CFA4-RULES-REFS-CLEANUP-001.md) | nincs megadva | – |
 | `CFA4-SCE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -153,13 +172,13 @@ fájlok listája bővül.
 | `CFA4-SETTINGS-MENU-001` | [CFA4-SETTINGS-MENU-001.md](CFA4-SETTINGS-MENU-001.md) | nincs megadva | – |
 | `CFA4-SETTINGS-PAGES-001` | [CFA4-SETTINGS-PAGES-001.md](CFA4-SETTINGS-PAGES-001.md) | nincs megadva | – |
 | `CFA4-SETTINGS-ROOT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-SHADERS-001` | [CFA4-SHADERS-001.md](CFA4-SHADERS-001.md) | fut | 2026-12-12 |
 | `CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001` | [CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) | összevonandó | – |
 | `CFA4-SKILLS-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-SMART-CUT-RENDER-R1` | [CFA4-SMART-CUT-RENDER-R1.md](CFA4-SMART-CUT-RENDER-R1.md) | nincs megadva | – |
 | `CFA4-SMART-CUT-RENDER-R2` | [CFA4-SMART-CUT-RENDER-R2.md](CFA4-SMART-CUT-RENDER-R2.md) | nincs megadva | – |
 | `CFA4-SMPTE-GAP-001` | [CFA4-SMPTE-GAP-001.md](CFA4-SMPTE-GAP-001.md) | összevonandó | – |
 | `CFA4-SMPTE-GAP-002` | [CFA4-SMPTE-GAP-002.md](CFA4-SMPTE-GAP-002.md) | nincs megadva | – |
-| `CFA4-SMPTE-GAP-003` | [CFA4-SMPTE-GAP-003.md](CFA4-SMPTE-GAP-003.md) | nincs megadva | – |
 | `CFA4-ST2098-IAB` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ST430-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-STABILIZER-001` | [CFA4-STABILIZER-001.md](CFA4-STABILIZER-001.md) | nincs megadva | – |
@@ -186,16 +205,14 @@ fájlok listája bővül.
 | `CFA4-VVC-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-Z2-Z3-ELOFELTETEL-FELMERES` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CHAPTERS-DASH` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CINEMA-SHADER-PACK` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CODEC-BACKLOG` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CODEC-BACKLOG-PLAN` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `DATAMOSH` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `DCP-VALIDATION` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `DEV-RULES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `ffmpeg-f2-dontesi-anyag` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `ffmpeg-minta-tablazat` | [ffmpeg-minta-tablazat.md](ffmpeg-minta-tablazat.md) | nincs megadva | – |
-| `GLITCH-EFFECT-REVIEW` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `GOP-SMART-CUT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `HEVC-ENC-BFRAMES-171` | [HEVC-ENC-BFRAMES-171.md](HEVC-ENC-BFRAMES-171.md) | fut | 2026-12-12 |
 | `HLS-ABR-WEBVTT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `kdenlive-bekotes-maradek-javaslat` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `matroska-codec-hianylista` | [matroska-codec-hianylista.md](matroska-codec-hianylista.md) | nincs megadva | – |
@@ -205,9 +222,9 @@ fájlok listája bővül.
 | `OTIO-INTEGRATION` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `OXIMEDIA-FOLLOWUP` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `pr-tervek-allapot` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `PRPROJ-IMPORT` | [PRPROJ-IMPORT.md](PRPROJ-IMPORT.md) | vár | 2026-12-12 |
 | `REPO-GAPS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `settings-menu` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `SHADERS-REPO-REVIEWS` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `SMART-RENDER` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `SUBTITLE-STUDIO-PLAN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `TIMECODE-SYNC-LTC-MTC` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -342,9 +359,6 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-PROCODEC-RAW-SORREND-2026-11-28.md`](CFA4-PROCODEC-RAW-SORREND-2026-11-28.md) → `CFA4-PROCODEC-RAW-SORREND`
 - [`CFA4-PRORES-RAW-ERTEKELES-2026-12-06.md`](CFA4-PRORES-RAW-ERTEKELES-2026-12-06.md) → `CFA4-PRORES-RAW-ERTEKELES`
 - [`CFA4-QT6-UI-ELEMZES-001-0.1.md`](CFA4-QT6-UI-ELEMZES-001-0.1.md) → `CFA4-QT6-UI-ELEMZES-001`
-- [`CFA4-SCE-001-P2A-MUXER-WIRING-2026-11-28.md`](CFA4-SCE-001-P2A-MUXER-WIRING-2026-11-28.md) → `CFA4-SCE-001`
-- [`CFA4-SCE-001-P2A-PROFILE-SDT-2026-11-27.md`](CFA4-SCE-001-P2A-PROFILE-SDT-2026-11-27.md) → `CFA4-SCE-001`
-- [`CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md`](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md) → `CFA4-SCE-001`
 - [`CFA4-SETTINGS-ROOT-001-2026-10-26.md`](CFA4-SETTINGS-ROOT-001-2026-10-26.md) → `CFA4-SETTINGS-ROOT-001`
 - [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-0-REPORT.md`](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-0-REPORT.md) → `CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`
 - [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md`](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001-SC5-MLT-IMPORT.md) → `CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`
@@ -384,14 +398,11 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-VVC-PLAN-001-2026-11-07.md`](CFA4-VVC-PLAN-001-2026-11-07.md) → `CFA4-VVC-PLAN-001`
 - [`CFA4-Z2-Z3-ELOFELTETEL-FELMERES-2026-11-27.md`](CFA4-Z2-Z3-ELOFELTETEL-FELMERES-2026-11-27.md) → `CFA4-Z2-Z3-ELOFELTETEL-FELMERES`
 - [`CHAPTERS-DASH-2026-10-30.md`](CHAPTERS-DASH-2026-10-30.md) → `CHAPTERS-DASH`
-- [`CINEMA-SHADER-PACK-2026-10-26.md`](CINEMA-SHADER-PACK-2026-10-26.md) → `CINEMA-SHADER-PACK`
 - [`CODEC-BACKLOG-2026-10-27.md`](CODEC-BACKLOG-2026-10-27.md) → `CODEC-BACKLOG`
 - [`CODEC-BACKLOG-PLAN-2026-10-27.md`](CODEC-BACKLOG-PLAN-2026-10-27.md) → `CODEC-BACKLOG-PLAN`
-- [`DATAMOSH-2026-11-15.md`](DATAMOSH-2026-11-15.md) → `DATAMOSH`
 - [`DCP-VALIDATION-2026-10-27.md`](DCP-VALIDATION-2026-10-27.md) → `DCP-VALIDATION`
 - [`DEV-RULES-001-review.md`](DEV-RULES-001-review.md) → `DEV-RULES-001`
 - [`ffmpeg-f2-dontesi-anyag-2026-12-08.md`](ffmpeg-f2-dontesi-anyag-2026-12-08.md) → `ffmpeg-f2-dontesi-anyag`
-- [`GLITCH-EFFECT-REVIEW-2026-10-26.md`](GLITCH-EFFECT-REVIEW-2026-10-26.md) → `GLITCH-EFFECT-REVIEW`
 - [`GOP-SMART-CUT-2026-10-27.md`](GOP-SMART-CUT-2026-10-27.md) → `GOP-SMART-CUT`
 - [`HLS-ABR-WEBVTT-2026-11-15.md`](HLS-ABR-WEBVTT-2026-11-15.md) → `HLS-ABR-WEBVTT`
 - [`kdenlive-bekotes-maradek-javaslat-2026-12-08.md`](kdenlive-bekotes-maradek-javaslat-2026-12-08.md) → `kdenlive-bekotes-maradek-javaslat`
@@ -404,7 +415,6 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`pr-tervek-allapot-2026-12-06.md`](pr-tervek-allapot-2026-12-06.md) → `pr-tervek-allapot`
 - [`REPO-GAPS-2026-12-06.md`](REPO-GAPS-2026-12-06.md) → `REPO-GAPS`
 - [`settings-menu/`](settings-menu/) → `settings-menu`
-- [`SHADERS-REPO-REVIEWS-2026-12-06.md`](SHADERS-REPO-REVIEWS-2026-12-06.md) → `SHADERS-REPO-REVIEWS`
 - [`SMART-RENDER-2026-10-27.md`](SMART-RENDER-2026-10-27.md) → `SMART-RENDER`
 - [`SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md`](SUBTITLE-STUDIO-PLAN-001-FINAL-1.1.md) → `SUBTITLE-STUDIO-PLAN-001`
 - [`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md`](SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md) → `SUBTITLE-STUDIO-PLAN-001`
