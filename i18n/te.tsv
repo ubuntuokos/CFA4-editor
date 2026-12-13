@@ -4720,6 +4720,13 @@ export.summary	Low	తక్కువ
 	Lower Threshold	దిగువ పరిమితి
 	Upper Threshold	ఎగువ పరిమితి
 	Ascending	ఆరోహణ
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	నక్షత్ర కిరణాలు
+	Diffraction	వివర్తనం
+	Light Trails	కాంతి జాడలు
+	Trail Length	జాడ పొడవు
+	Neon	నియాన్
+	Hue Drift	వర్ణ ఛాయ మార్పు
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	కాలపరమైన శబ్ద తొలగింపు
 	Frames Each Side	ప్రతి వైపు ఫ్రేమ్‌లు

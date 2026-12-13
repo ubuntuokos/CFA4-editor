@@ -4716,6 +4716,13 @@ export.summary	Low	madal
 	Lower Threshold	Alumine lävi
 	Upper Threshold	Ülemine lävi
 	Ascending	Kasvav
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tähekiired
+	Diffraction	Difraktsioon
+	Light Trails	Valgusjäljed
+	Trail Length	Jälje pikkus
+	Neon	Neoon
+	Hue Drift	Tooni triiv
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Ajaline mürasummutus
 	Frames Each Side	Kaadreid kummalgi pool

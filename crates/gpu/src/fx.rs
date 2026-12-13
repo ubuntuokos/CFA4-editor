@@ -68,6 +68,9 @@ const OP_SKIN_APPLY: u32 = 44;
 const OP_SKIN_MASK: u32 = 45;
 const OP_HALFTONE: u32 = 46;
 const OP_DITHER: u32 = 47;
+const OP_STARBURST: u32 = 64;
+const OP_NEON: u32 = 65;
+const OP_HUE_DRIFT: u32 = 66;
 const OP_GLITCH_BIT_CRUSH: u32 = 48;
 const OP_GLITCH_BLOCKS: u32 = 49;
 const OP_GLITCH_DATABEND: u32 = 50;
@@ -398,6 +401,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::Crt { scan, lines, mask, mask_amt, pitch, curve, corner, gain } => {
             if !op.is_identity() {
                 out.push(step(OP_CRT, [*mask, 0, 0, 0], &[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]));
+            }
+        }
+        FxOp::Starburst { thr, len, rays, dirs, gain, spectral } => {
+            if *len > 0 && *gain > 0.0 {
+                let mut p = vec![*thr, *gain, f32::from(u8::from(*spectral)), 0.0];
+                p.extend(dirs.iter().flatten());
+                out.push(step(OP_STARBURST, [(*len).min(200), (*rays).min(8), 0, 0], &p));
+            }
+        }
+        FxOp::Neon { thr, gain, bg } => out.push(step(OP_NEON, [0; 4], &[*thr, *gain, *bg])),
+        FxOp::HueDrift { turn, spread, blend } => {
+            if *blend < 1.0 && (*turn != 0.0 || *spread != 0.0) {
+                out.push(step(OP_HUE_DRIFT, [0; 4], &[*turn, *spread, *blend]));
             }
         }
         FxOp::OilPaint { style, radius, q, texture, seed } => out.push(step(OP_OIL_PAINT, [*style, (*radius).clamp(1, 24), *seed, 0], &[*q, *texture])),

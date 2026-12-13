@@ -4717,6 +4717,13 @@ export.summary	Low	nizka
 	Lower Threshold	Spodnji prag
 	Upper Threshold	Zgornji prag
 	Ascending	Naraščajoče
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Zvezdasti žarki
+	Diffraction	Uklon
+	Light Trails	Svetlobne sledi
+	Trail Length	Dolžina sledi
+	Neon	Neon
+	Hue Drift	Zamik odtenka
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Časovno odstranjevanje šuma
 	Frames Each Side	Sličic na vsaki strani

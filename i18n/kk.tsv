@@ -4716,6 +4716,13 @@ export.summary	Low	төмен
 	Lower Threshold	Төменгі шек
 	Upper Threshold	Жоғарғы шек
 	Ascending	Өсу бойынша
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Жұлдыз сәулелері
+	Diffraction	Дифракция
+	Light Trails	Жарық іздері
+	Trail Length	Із ұзындығы
+	Neon	Неон
+	Hue Drift	Реңк ығысуы
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Уақыттық шуды азайту
 	Frames Each Side	Әр жақтағы кадрлар

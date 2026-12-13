@@ -4708,6 +4708,13 @@
 	Lower Threshold	하한 임계값
 	Upper Threshold	상한 임계값
 	Ascending	오름차순
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	스타버스트
+	Diffraction	회절
+	Light Trails	빛 궤적
+	Trail Length	궤적 길이
+	Neon	네온
+	Hue Drift	색조 드리프트
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	시간적 노이즈 제거
 	Frames Each Side	양쪽 프레임 수

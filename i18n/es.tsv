@@ -4721,6 +4721,13 @@
 	Lower Threshold	Umbral inferior
 	Upper Threshold	Umbral superior
 	Ascending	Ascendente
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Destello de estrella
+	Diffraction	Difracción
+	Light Trails	Estelas de luz
+	Trail Length	Longitud de estela
+	Neon	Neón
+	Hue Drift	Deriva de tono
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Reducción de ruido temporal
 	Frames Each Side	Fotogramas a cada lado

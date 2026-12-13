@@ -189,6 +189,27 @@ pub enum FxOp {
         corner: f32,
         gain: f32,
     },
+    /// Starburst / Diffraction ([`crate::vfx::light_looks::starburst`]).
+    Starburst {
+        thr: f32,
+        len: u32,
+        rays: u32,
+        dirs: [[f32; 2]; 8],
+        gain: f32,
+        spectral: bool,
+    },
+    /// Neon ([`crate::vfx::light_looks::neon`]).
+    Neon {
+        thr: f32,
+        gain: f32,
+        bg: f32,
+    },
+    /// Hue Drift ([`crate::vfx::light_looks::hue_drift`]).
+    HueDrift {
+        turn: f32,
+        spread: f32,
+        blend: f32,
+    },
     /// Oil Paint: a generalized Kuwahara filter (the mean of each sector of a `radius` neighbourhood,
     /// weighted towards the calmest sectors with sharpness `q`; see [`oil_sectors`]) on the
     /// premultiplied image, then the style's canvas texture ([`oil_texture`]) scaled by `texture`.
@@ -462,6 +483,10 @@ pub const GPU_EFFECTS: &[&str] = &[
     "digital_stripe",
     "crt",
     "oil_paint",
+    "starburst",
+    "diffraction",
+    "neon",
+    "hue_drift",
     "mirror",
     "offset",
     "asc_cdl",
@@ -975,6 +1000,9 @@ impl FxOp {
             return None;
         }
         if let Some(op) = crate::vfx::glitch::eval(e, cx, w, h) {
+            return Some(op);
+        }
+        if let Some(op) = crate::vfx::light_looks::eval(e, cx, w, h) {
             return Some(op);
         }
         Some(match e.effect.as_str() {
@@ -1525,6 +1553,9 @@ impl FxOp {
             FxOp::DigitalStripe { density, intensity, .. } => fin(&[*density, *intensity]),
             FxOp::Crt { scan, lines, mask_amt, pitch, curve, corner, gain, .. } => fin(&[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]),
             FxOp::OilPaint { q, texture, .. } => fin(&[*q, *texture]),
+            FxOp::Starburst { thr, dirs, gain, .. } => fin(&[*thr, *gain]) && dirs.iter().all(|d| fin(d)),
+            FxOp::Neon { thr, gain, bg } => fin(&[*thr, *gain, *bg]),
+            FxOp::HueDrift { turn, spread, blend } => fin(&[*turn, *spread, *blend]),
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, .. } => {
                 fin(&[*amount, *inv_cell, *shadows, *midtones, *highlights, *color])
             }
@@ -2031,6 +2062,9 @@ impl FxOp {
                     }
                 });
             }
+            FxOp::Starburst { thr, len, rays, dirs, gain, spectral } => crate::vfx::light_looks::starburst(img, *thr, *len, *rays, dirs, *gain, *spectral),
+            FxOp::Neon { thr, gain, bg } => crate::vfx::light_looks::neon(img, *thr, *gain, *bg),
+            FxOp::HueDrift { turn, spread, blend } => crate::vfx::light_looks::hue_drift(img, *turn, *spread, *blend),
             FxOp::OilPaint { style, radius, q, texture, seed } => {
                 let (style, r, q, tex, seed) = (*style, (*radius).clamp(1, 24) as i32, *q, *texture, *seed);
                 if !q.is_finite() || !tex.is_finite() {
