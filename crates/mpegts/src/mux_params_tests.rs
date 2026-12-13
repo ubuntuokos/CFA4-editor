@@ -313,3 +313,64 @@ fn ffprobe_accepts_ts_m2ts_and_cbr_output() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// CodeRabbit on the PMT: 16 streams with language descriptors need more than one packet; the
+/// section is carried whole, on its own continuity counter, and its CRC holds.
+#[test]
+fn a_pmt_longer_than_a_packet_is_split_not_cut() {
+    let streams = [MuxCodec::AacAdts; 16];
+    let params = TsParams { languages: vec![*b"hun"; 16], ..TsParams::default() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &params).unwrap();
+    m.write(0, &adts_frame(0), 0, None, true).unwrap();
+    let data = m.finish().unwrap();
+    let packets = scan(&data);
+    let pmt: Vec<usize> = packets.iter().enumerate().filter(|(_, p)| p.0 == 0x1000).map(|(k, _)| k).collect();
+    assert_eq!(pmt.len(), 2, "one PMT of two packets");
+    assert_eq!(data[pmt[0] * 188 + 1] & 0x40, 0x40);
+    assert_eq!(data[pmt[1] * 188 + 1] & 0x40, 0);
+    assert_eq!((data[pmt[0] * 188 + 3] & 15, data[pmt[1] * 188 + 3] & 15), (0, 1));
+    let mut payload = data[pmt[0] * 188 + 5..(pmt[0] + 1) * 188].to_vec();
+    payload.extend_from_slice(&data[pmt[1] * 188 + 4..(pmt[1] + 1) * 188]);
+    let len = usize::from(payload[1] & 0x0F) << 8 | usize::from(payload[2]);
+    assert!(len + 3 > 183, "{len}");
+    assert_eq!(crate::ts::crc32_mpeg(&payload[..3 + len]), 0, "the CRC covers the whole section");
+    // every elementary stream and its language is in it
+    assert_eq!(payload[..3 + len].windows(6).filter(|w| *w == [0x0A, 4, b'h', b'u', b'n', 0]).count(), 16);
+}
+
+/// CodeRabbit: a wait in a variable-rate stream still repeats the tables at the set periods.
+#[test]
+fn a_long_wait_repeats_the_tables_at_the_set_periods() {
+    let params = TsParams { psi_period_ms: 50, sdt_period_ms: 100, ..dvb() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video], 20_000_000, &params).unwrap();
+    m.write(0, &mpeg2_frame(1, 0, false, 500), 0, None, true).unwrap();
+    m.write(0, &mpeg2_frame(2, 1, false, 500), 90_000, None, true).unwrap();
+    let packets = scan(&m.finish().unwrap());
+    let count = |pid: u16| packets.iter().filter(|p| p.0 == pid).count();
+    // about a second between the two pictures: 20 PAT, 10 SDT
+    assert!(count(0) >= 15, "{} PATs", count(0));
+    assert!(count(0x11) >= 8, "{} SDTs", count(0x11));
+}
+
+/// CodeRabbit: at a constant rate a long unit does not hold the tables back until its end.
+#[test]
+fn a_long_unit_at_a_constant_rate_repeats_the_tables_inside() {
+    let params = TsParams { cbr: true, ..TsParams::default() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video], 1_500_000, &params).unwrap();
+    m.write(0, &mpeg2_frame(1, 0, false, 60_000), 0, None, true).unwrap();
+    let packets = scan(&m.finish().unwrap());
+    // 60 KB at 1.5 Mbit/s is about 320 ms: a PAT at least every 100 ms
+    assert!(packets.iter().filter(|p| p.0 == 0).count() >= 3);
+}
+
+/// CodeRabbit: a PCR on another stream's PID is not held back by the packets of the others.
+#[test]
+fn the_pcr_does_not_wait_for_a_packet_of_its_own_pid() {
+    let rate = 1_500_000u64;
+    let params = TsParams { cbr: true, pcr_pid: Some(0x101), ..TsParams::default() };
+    let data = mux(MuxFormat::Ts, rate, &params, &video(40), 0).unwrap();
+    let packets = scan(&data);
+    assert!(packets.iter().all(|p| p.2.is_none() || p.0 == 0x101));
+    let gap = longest_gap(&packets, |p| p.2.is_some()) as f64 * 188.0 * 8.0 / rate as f64 * 1000.0;
+    assert!(gap <= 41.0, "PCR every {gap} ms");
+}

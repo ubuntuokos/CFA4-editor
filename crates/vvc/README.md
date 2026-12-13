@@ -12,5 +12,6 @@ the Rust side of ADR 0013 and VVC-02 of `docs/plans/CFA4-VVC-PLAN-001-2026-11-07
 | Random access (IDR, CRA, GDR) and non-reference pictures (`ph_non_ref_pic_flag`) | `is_random_access`, `is_disposable` |
 | `vvcC` configuration box payload (ISO/IEC 14496-15 § 11.2.4.2) | `VvcConfig` |
 | Sequence parameter set up to the bit depth: profile/tier/level incl. general constraints info, picture size, conformance window, sub-pictures, chroma format, bit depth | `Sps` |
+| Field pictures: parity from the frame-field information SEI message (payload type 168, H.274 § 8.19) | `field_parity`, `Parity` |
 
 Everything is hostile-input safe: no panics, bounded allocation, every number checked.

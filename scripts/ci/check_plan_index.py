@@ -143,7 +143,9 @@ def check(root: Path, base: Base | None = None) -> list[str]:
             continue
         errors.append(
             f"{rel}: belongs to no registered project. A project has one plan file, docs/plans/<PROJECT-ID>.md; "
-            "a new stage, report, validation or change is a chapter of it, not a new file (R1.14b)"
+            "a new stage, report, validation or change is a chapter of it, not a new file (R1.14b). "
+            "If it is a new project the owner approved, add its row to docs/plans/README.md and quote "
+            "the approval in the PR description"
         )
 
     if base is not None and base.register is not None:

@@ -299,6 +299,11 @@ pub const CFA4_OWN: &[&str] = &[
     "old_tv",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "datamosh_bloom",
     "rack_focus",
 ];

@@ -4,7 +4,7 @@
 //! compensation (`xevd_mc.c`), reconstruction (`xevd_recon.c`) and the
 //! deblocking filter kernels (`xevd_df.c`).
 
-use crate::tables::{DQ_SCALE_B, TM2, TM4, TM8, TM16, TM32, TM64};
+use crate::tables::{DQ_SCALE_B, DQ_SCALE_MAIN, TM2, TM4, TM8, TM16, TM32, TM64};
 
 /// Transform matrix entry `tm[row][col]` of the `n`-point DCT.
 fn tm(n: usize, row: usize, col: usize) -> i64 {
@@ -81,9 +81,9 @@ fn itrans(coef: &mut [i16], w: usize, h: usize, bit_depth: u32) {
 }
 
 /// `xevd_itdq`: dequantise and inverse-transform one `w × h` block in place.
-pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_depth: u32) {
+pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_depth: u32, iqt: bool, ats: Option<u8>) {
     let qp = qp.max(0);
-    let scale = i64::from(DQ_SCALE_B[(qp % 6) as usize]) << (qp / 6).min(20);
+    let scale = i64::from(if iqt { DQ_SCALE_MAIN } else { DQ_SCALE_B }[(qp % 6) as usize]) << (qp / 6).min(20);
     let log2_size = ((log2_w + log2_h) >> 1) as i64;
     let odd = (log2_w + log2_h) & 1 == 1;
     let tr_shift = 15 - bit_depth as i64 - log2_size;
@@ -95,7 +95,91 @@ pub(crate) fn itdq(coef: &mut [i16], log2_w: u32, log2_h: u32, qp: i32, bit_dept
         let lev = (i64::from(*c) * (scale * ns_scale) + offset) >> shift.max(0);
         *c = lev.clamp(-32768, 32767) as i16;
     }
-    itrans(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    if let Some(mode) = ats {
+        itrans_ats(coef, 1 << log2_w, 1 << log2_h, mode, bit_depth);
+    } else if iqt {
+        itrans_iqt(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    } else {
+        itrans(coef, 1 << log2_w, 1 << log2_h, bit_depth);
+    }
+}
+
+/// `xevdm_init_multi_tbl`: the DST-VII (0) and DCT-VIII (1) matrices of 4, 8, 16 and 32 points,
+/// `tbl[kind][log2 - 2][k * n + j]`.
+fn ats_tables() -> &'static [Vec<Vec<i16>>; 2] {
+    static T: std::sync::OnceLock<[Vec<Vec<i16>>; 2]> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        let mut out = [Vec::new(), Vec::new()];
+        for log2 in 2..=5u32 {
+            let c = 1usize << log2;
+            let s = (c as f64).sqrt() * 64.0;
+            let mut dst = vec![0i16; c * c];
+            let mut dct = vec![0i16; c * c];
+            let norm = (2.0 / (c as f64 + 0.5)).sqrt();
+            let round = |v: f64| (s * v + if v > 0.0 { 0.5 } else { -0.5 }) as i16;
+            for k in 0..c {
+                for n in 0..c {
+                    let (kf, nf, cf) = (k as f64, n as f64, c as f64);
+                    let v = (std::f64::consts::PI * (kf + 0.5) * (nf + 0.5) / (cf + 0.5)).cos() * norm;
+                    dct[k * c + n] = round(v);
+                    let v = (std::f64::consts::PI * (kf + 0.5) * (nf + 1.0) / (cf + 0.5)).sin() * norm;
+                    dst[k * c + n] = round(v);
+                }
+            }
+            out[0].push(dst);
+            out[1].push(dct);
+        }
+        out
+    })
+}
+
+/// `xevdm_it_MxN_ats_intra`: `mode` is `(hor << 1) | ver`, 0 = DST-VII, 1 = DCT-VIII.
+fn itrans_ats(coef: &mut [i16], w: usize, h: usize, mode: u8, bit_depth: u32) {
+    let tables = ats_tables();
+    let pick =
+        |kind: u8, n: usize| -> &[i16] { tables.get(usize::from(kind & 1)).and_then(|t| t.get(n.trailing_zeros() as usize - 2)).map_or(&[], |v| v.as_slice()) };
+    let (th, tv) = (pick(mode >> 1, w), pick(mode & 1, h));
+    let stage = |src: &[i16], dst: &mut [i16], tm: &[i16], n: usize, line: usize, shift: i64| {
+        let add = 1i64 << (shift - 1);
+        for i in 0..line {
+            for j in 0..n {
+                let mut sum = 0i64;
+                for k in 0..n {
+                    sum += i64::from(src.get(k * line + i).copied().unwrap_or(0)) * i64::from(tm.get(k * n + j).copied().unwrap_or(0));
+                }
+                if let Some(d) = dst.get_mut(i * n + j) {
+                    *d = ((sum + add) >> shift).clamp(-32768, 32767) as i16;
+                }
+            }
+        }
+    };
+    let mut t = vec![0i16; w * h];
+    stage(coef, &mut t, tv, h, w, 7);
+    stage(&t, coef, th, w, h, 20 - i64::from(bit_depth));
+}
+
+/// `xevdm_itrans` with `tool_iqt`: both stages round and clip to 16 bits
+/// (`xevdm_itx_pb*`, shifts 7 and `12 - (bit_depth - 8)`).
+fn itrans_iqt(coef: &mut [i16], w: usize, h: usize, bit_depth: u32) {
+    let stage = |src: &[i16], dst: &mut [i16], n: usize, line: usize, shift: i64| {
+        let add = 1i64 << (shift - 1);
+        let mut s = vec![0i64; n];
+        let mut out = vec![0i64; n];
+        for j in 0..line {
+            for (k, v) in s.iter_mut().enumerate() {
+                *v = i64::from(src.get(k * line + j).copied().unwrap_or(0));
+            }
+            butterfly(n, n, 1, &s, &mut out);
+            for (k, o) in out.iter().enumerate() {
+                if let Some(d) = dst.get_mut(j * n + k) {
+                    *d = ((o + add) >> shift).clamp(-32768, 32767) as i16;
+                }
+            }
+        }
+    };
+    let mut t = vec![0i16; w * h];
+    stage(coef, &mut t, h, w, 7);
+    stage(&t, coef, w, h, 12 - (i64::from(bit_depth) - 8));
 }
 
 /// `xevd_recon`: adds the residual (16-bit wrap as in the reference) and clips.
@@ -108,6 +192,36 @@ pub(crate) fn recon(coef: Option<&[i16]>, pred: &[i16], w: usize, h: usize, dst:
                 Some(c) => i32::from(c.get(i * w + j).copied().unwrap_or(0).wrapping_add(p)),
                 None => i32::from(p),
             };
+            if let Some(d) = dst.get_mut(i * stride + j) {
+                *d = v.clamp(0, max) as u16;
+            }
+        }
+    }
+}
+
+/// `xevdm_recon` with `ats_inter_info`: the residual `coef` covers one part of the block only.
+pub(crate) fn recon_ats(coef: &[i16], pred: &[i16], sz: usize, dst: &mut [u16], stride: usize, bit_depth: u32, info: u8) {
+    let max = (1i32 << bit_depth) - 1;
+    let idx = info & 0xf;
+    let pos = (info >> 4) & 0xf;
+    let horizontal = idx == 2 || idx == 4;
+    let quad = idx == 3 || idx == 4;
+    let part = if quad { sz / 4 } else { sz / 2 };
+    let first = if pos == 0 { part } else { sz - part };
+    for i in 0..sz {
+        for j in 0..sz {
+            let r = if horizontal {
+                if (pos == 0 && i < first) || (pos == 1 && i >= first) {
+                    coef.get((if pos == 0 { i } else { i - first }) * sz + j).copied().unwrap_or(0)
+                } else {
+                    0
+                }
+            } else if (pos == 0 && j < first) || (pos == 1 && j >= first) {
+                coef.get(i * part + if pos == 0 { j } else { j - first }).copied().unwrap_or(0)
+            } else {
+                0
+            };
+            let v = i32::from(r.wrapping_add(pred.get(i * sz + j).copied().unwrap_or(0)));
             if let Some(d) = dst.get_mut(i * stride + j) {
                 *d = v.clamp(0, max) as u16;
             }
@@ -400,7 +514,7 @@ mod tests {
     fn dc_only_block_is_flat() {
         let mut c = vec![0i16; 16];
         c[0] = 64;
-        itdq(&mut c, 2, 2, 22, 8);
+        itdq(&mut c, 2, 2, 22, 8, false, None);
         assert!(c.iter().all(|&v| v == c[0]));
     }
 }

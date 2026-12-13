@@ -25,6 +25,15 @@ fn session(data_dir: &Path) -> Session {
     s
 }
 
+/// The Media Backends switches of the data directory's preferences, as the app applies them at
+/// startup, for a command that reads media itself (`cfa4-cli qc`: its second-opinion reading
+/// uses FFmpeg only while Settings ▸ Media Backends has it on). No preferences file: the defaults.
+pub fn apply_media_backend_switches(data_dir: Option<PathBuf>) {
+    if let Some(dir) = data_dir {
+        session(&dir).prefs.apply_media_backends();
+    }
+}
+
 /// `settings schema [category]`, `settings get [key]`, `settings set '<{"key": value, …}>'`,
 /// `settings reset [category]`.
 pub fn settings(action: &str, arg: Option<&str>, data_dir: Option<PathBuf>) -> Result<Value, String> {

@@ -11,7 +11,7 @@ use crate::bits::Bits;
 use crate::dpb::{MAX_REFS, Pic, Plane, Refp};
 use crate::dsp::{self, Nbr, RefPlane};
 use crate::params::{NUT_IDR, NalHeader, SLICE_B, SLICE_I, SLICE_P, Sps};
-use crate::sbac::{Model, Sbac, Unary};
+use crate::sbac::{Cm, Model, Sbac, Unary};
 use crate::tables::{DF_ST, MPM};
 use crate::{Decoder, Error};
 
@@ -54,6 +54,8 @@ pub(crate) struct Seq {
     map_ipm: Vec<i8>,
     /// Scan tables `[log2_w - 1][log2_h - 1]`.
     scan: Vec<Vec<Vec<u16>>>,
+    /// Their inverses (raster position to scan position).
+    scan_inv: Vec<Vec<Vec<u16>>>,
 }
 
 impl Seq {
@@ -64,12 +66,23 @@ impl Seq {
         let h_scu = h.div_ceil(4);
         let f_scu = w_scu * h_scu;
         let mut scan = Vec::new();
+        let mut scan_inv = Vec::new();
         for lx in 1..=6u32 {
             let mut row = Vec::new();
+            let mut row_inv = Vec::new();
             for ly in 1..=6u32 {
-                row.push(zigzag(1 << lx, 1 << ly));
+                let z = zigzag(1 << lx, 1 << ly);
+                let mut inv = vec![0u16; z.len()];
+                for (i, &p) in z.iter().enumerate() {
+                    if let Some(d) = inv.get_mut(usize::from(p)) {
+                        *d = i as u16;
+                    }
+                }
+                row.push(z);
+                row_inv.push(inv);
             }
             scan.push(row);
+            scan_inv.push(row_inv);
         }
         Self {
             w,
@@ -84,6 +97,7 @@ impl Seq {
             cod_eco: vec![0; f_scu],
             map_ipm: vec![-1; f_scu],
             scan,
+            scan_inv,
         }
     }
 
@@ -96,6 +110,51 @@ impl Seq {
             return 0;
         }
         self.map_scu.get(i as usize).copied().unwrap_or(0)
+    }
+}
+
+/// `xevdm_check_ats_inter_info_coded`.
+fn ats_inter_avail(tool_ats: bool, pred_mode: u8, cuw: usize, cuh: usize) -> u8 {
+    if !tool_ats || pred_mode == MODE_INTRA || cuw > 64 || cuh > 64 {
+        return 0;
+    }
+    u8::from(cuw >= 8) | (u8::from(cuh >= 8) << 1) | (u8::from(cuw >= 16) << 2) | (u8::from(cuh >= 16) << 3)
+}
+
+/// `xevdm_get_tu_size`.
+fn tu_size(info: u8, lw: u32, lh: u32) -> (u32, u32) {
+    let idx = info & 0xf;
+    let cap = |v: u32| v.min(6);
+    if idx == 0 {
+        return (cap(lw), cap(lh));
+    }
+    let quad = idx == 3 || idx == 4;
+    if idx == 2 || idx == 4 { (cap(lw), cap(lh.saturating_sub(if quad { 2 } else { 1 }))) } else { (cap(lw.saturating_sub(if quad { 2 } else { 1 })), cap(lh)) }
+}
+
+/// `xevdm_get_ats_inter_trs` for luma: the `(hor << 1) | ver` mode, if ATS applies.
+fn ats_inter_trs(info: u8, lw: u32, lh: u32) -> Option<u8> {
+    if lw > 5 || lh > 5 {
+        return None;
+    }
+    let idx = info & 0xf;
+    let pos0 = (info >> 4) & 0xf == 0;
+    let (h, v) = if idx == 2 || idx == 4 { (0, u8::from(pos0)) } else { (u8::from(pos0), 0) };
+    Some((h << 1) | v)
+}
+
+/// Whether the 4x4 unit `(i, j)` of a `size` coding unit lies in the coded ATS transform block.
+fn in_ats_tu(info: u8, size: usize, i: usize, j: usize) -> bool {
+    let idx = info & 0xf;
+    let pos = (info >> 4) & 0xf;
+    let q = if idx == 3 || idx == 4 { size / 4 } else { size / 2 };
+    let (x, y) = (i * 4, j * 4);
+    if idx == 2 || idx == 4 {
+        let off = if pos == 0 { 0 } else { size - q };
+        (off..off + q).contains(&y)
+    } else {
+        let off = if pos == 0 { 0 } else { size - q };
+        (off..off + q).contains(&x)
     }
 }
 
@@ -143,12 +202,20 @@ struct Core {
     is_coef: [bool; 3],
     is_coef_sub0: [bool; 3],
     qp_prev_eco: i32,
+    /// ATS: intra transform flag and mode `(hor << 1) | ver`, and `ats_inter_info`.
+    ats_intra: bool,
+    ats_mode: u8,
+    ats_inter: u8,
 }
 
 struct Ctx<'a> {
     seq: &'a mut Seq,
     sps: &'a Sps,
     cip: bool,
+    cm_init: bool,
+    adcc: bool,
+    iqt: bool,
+    ats: bool,
     cu_qp_delta: bool,
     slice_type: u32,
     sh_qp: i32,
@@ -177,10 +244,22 @@ impl Decoder {
         }
         let nut = hdr.nal_type;
         let is_idr = nut == NUT_IDR;
-        crate::params::slice_header(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        if sps.main {
+            if !pps.single_tile_in_pic_flag {
+                return Err(Error::Unsupported("several tiles or slices per picture"));
+            }
+            if sps.tools.dquant && pps.cu_qp_delta_enabled_flag {
+                return Err(Error::Unsupported("improved delta QP signalling"));
+            }
+            crate::params::slice_header_main(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        } else {
+            crate::params::slice_header(&mut bs, &sps, &pps, &mut self.sh, nut)?;
+        }
         let tid = hdr.temporal_id;
-        let slice_ref_flag = tid == 0 || u32::from(tid) < sps.log2_sub_gop_length;
-        if is_idr {
+        let slice_ref_flag = if sps.tools.pocs { true } else { tid == 0 || u32::from(tid) < sps.log2_sub_gop_length };
+        if sps.main {
+            self.poc.derive_main(&sps, &self.sh, tid, is_idr)?;
+        } else if is_idr {
             self.poc.prev_doc_offset = -1;
             self.poc.prev_poc_val = 0;
             self.poc.poc_val = 0;
@@ -201,7 +280,12 @@ impl Decoder {
         if slice_type == SLICE_I {
             self.last_intra_poc = poc;
         }
-        self.dpb.refp_init(&mut self.refp, sps.max_num_ref_pics as usize, slice_type, poc, tid, self.last_intra_poc)?;
+        if sps.tools.rpl {
+            self.dpb.refpic_marking(&self.sh.rpl, slice_type, poc)?;
+            self.dpb.refp_rpl_init(&mut self.refp, &self.sh.rpl, slice_type, poc)?;
+        } else {
+            self.dpb.refp_init(&mut self.refp, sps.max_num_ref_pics as usize, slice_type, poc, tid, self.last_intra_poc)?;
+        }
         let Some(seq) = self.seq.as_mut() else {
             return Err(Error::Malformed("slice before the parameter sets"));
         };
@@ -225,6 +309,10 @@ impl Decoder {
             seq,
             sps: &sps,
             cip: pps.constrained_intra_pred_flag,
+            cm_init: sps.tools.cm_init,
+            adcc: sps.tools.adcc,
+            iqt: sps.tools.iqt,
+            ats: sps.tools.ats,
             cu_qp_delta: pps.cu_qp_delta_enabled_flag,
             slice_type,
             sh_qp: self.sh.qp,
@@ -241,10 +329,13 @@ impl Decoder {
                 qp_u: chroma_map(0, self.sh.qp_u) + 6 * bdc_m8,
                 qp_v: chroma_map(1, self.sh.qp_v) + 6 * bdc_m8,
                 qp_prev_eco: self.sh.qp,
+                ats_intra: false,
+                ats_mode: 0,
+                ats_inter: 0,
                 ..Core::default()
             },
         };
-        let mut sbac = Sbac::new(bs);
+        let mut sbac = Sbac::new(bs, slice_type, self.sh.qp, sps.tools.cm_init);
         let mut cus: Vec<(usize, usize, usize)> = Vec::new();
         let n_ctu = cx.seq.w_lcu * cx.seq.h_lcu;
         for lcu in 0..n_ctu {
@@ -270,7 +361,7 @@ impl Decoder {
             p.expand();
         }
         let is_rap = is_idr || self.cra_start_poc == poc;
-        self.dpb.put(id, is_rap, poc, tid, &self.refp, slice_ref_flag, self.ref_pic_gap_length);
+        self.dpb.put(id, is_rap, poc, tid, &self.refp, slice_ref_flag, self.ref_pic_gap_length, sps.tools.rpl);
         if self.cra_start_poc == poc {
             self.dpb.set_next_output(poc);
         }
@@ -356,6 +447,9 @@ impl Ctx<'_> {
         let scup = y_scu * w_scu + x_scu;
         let c = &mut self.core;
         c.pred_mode = MODE_INTRA;
+        c.ats_intra = false;
+        c.ats_mode = 0;
+        c.ats_inter = 0;
         c.mvp_idx = [0, 0];
         c.inter_dir = PRED_L0;
         c.mvd = [[0; 2]; 2];
@@ -363,7 +457,8 @@ impl Ctx<'_> {
         let n_c = if self.seq.chroma { 3 } else { 1 };
         let csize = size >> 1;
         let mut coef: [Vec<i16>; 3] = [vec![0; size * size], vec![0; csize * csize], vec![0; csize * csize]];
-        if self.slice_type != SLICE_I && sb.bin_ctx(Model::Skip) != 0 {
+        let (skip_ctx, pm_ctx) = self.ctx_flags(x_scu, y_scu, size);
+        if self.slice_type != SLICE_I && sb.bin_ctx(Model::Skip(skip_ctx)) != 0 {
             self.core.pred_mode = MODE_SKIP;
         }
         if self.core.pred_mode == MODE_SKIP {
@@ -377,7 +472,7 @@ impl Ctx<'_> {
             self.core.qp_y = self.core.qp + 6 * bd_m8;
             self.chroma_qps();
         } else {
-            let intra = self.slice_type == SLICE_I || sb.bin_ctx(Model::PredMode) != 0;
+            let intra = self.slice_type == SLICE_I || sb.bin_ctx(Model::PredMode(pm_ctx)) != 0;
             self.core.pred_mode = if intra { MODE_INTRA } else { MODE_INTER };
             if !intra {
                 if self.slice_type == SLICE_B && sb.bin_ctx(Model::DirectMode) != 0 {
@@ -436,7 +531,17 @@ impl Ctx<'_> {
             for comp in 0..n_c {
                 if self.core.is_coef_sub0[comp] {
                     let l = if comp == 0 { log2 } else { log2 - 1 };
-                    dsp::itdq(&mut coef[comp], l, l, qps[comp], self.bdl());
+                    let (lw, lh) = tu_size(self.core.ats_inter, l, l);
+                    let ats = if comp != 0 {
+                        None
+                    } else if self.core.ats_inter != 0 {
+                        ats_inter_trs(self.core.ats_inter, log2, log2)
+                    } else if self.core.ats_intra {
+                        Some(self.core.ats_mode)
+                    } else {
+                        None
+                    };
+                    dsp::itdq(&mut coef[comp], lw, lh, qps[comp], self.bdl(), self.iqt, ats);
                 }
             }
         }
@@ -469,7 +574,10 @@ impl Ctx<'_> {
                 return Err(Error::Malformed("coding unit outside the picture"));
             };
             let res = if self.core.is_coef[comp] { Some(coef[comp].as_slice()) } else { None };
-            dsp::recon(res, &pred[comp], sz, sz, dst, stride, bd);
+            match res {
+                Some(r) if self.core.ats_inter != 0 => dsp::recon_ats(r, &pred[comp], sz, dst, stride, bd, self.core.ats_inter),
+                _ => dsp::recon(res, &pred[comp], sz, sz, dst, stride, bd),
+            }
         }
         self.set_dec_info(scup, size);
         // cod_eco and COD for the area of the coding unit.
@@ -486,6 +594,35 @@ impl Ctx<'_> {
             }
         }
         Ok(())
+    }
+
+    /// `xevdm_eco_ats_inter_info`.
+    fn ats_inter_info(&self, sb: &mut Sbac<'_>, lw: u32, lh: u32, avail: u8) -> u8 {
+        let (vert, hori, vert_q, hori_q) = (avail & 1 != 0, avail & 2 != 0, avail & 4 != 0, avail & 8 != 0);
+        let cm = self.cm_init;
+        let c_flag = if cm && lw + lh < 8 { 1 } else { 0 };
+        let c_hor = if !cm || lw == lh {
+            0
+        } else if lw < lh {
+            1
+        } else {
+            2
+        };
+        let flag = sb.bin_ats(1 + c_flag);
+        let (mut quad, mut hor, mut pos) = (0u32, false, 0u32);
+        if flag != 0 {
+            if (vert_q || hori_q) && (vert || hori) {
+                quad = sb.bin_ats(3);
+            }
+            hor = if (quad != 0 && vert_q && hori_q) || (quad == 0 && vert && hori) {
+                sb.bin_ats(4 + c_hor) != 0
+            } else {
+                (quad != 0 && hori_q) || (quad == 0 && hori)
+            };
+            pos = sb.bin_ats(7);
+        }
+        let idx = (if quad != 0 { 2 } else { 0 }) + u32::from(hor) + flag;
+        (idx + (pos << 4)) as u8
     }
 
     /// `xevd_eco_coef` for coding units up to 64×64 (one transform block).
@@ -518,10 +655,30 @@ impl Ctx<'_> {
         }
         self.core.qp_y = self.core.qp + 6 * (self.bdl() as i32 - 8);
         self.chroma_qps();
+        if self.ats && intra && cbf[0] && log2 <= 5 {
+            self.core.ats_intra = sb.bin_ep() != 0;
+            if self.core.ats_intra {
+                let h = sb.bin_ats(0);
+                let v = sb.bin_ats(0);
+                self.core.ats_mode = ((h << 1) | v) as u8;
+            }
+        }
+        let avail = ats_inter_avail(self.ats, self.core.pred_mode, 1 << log2, 1 << log2);
+        if avail != 0 && (cbf[0] || cbf[1] || cbf[2]) {
+            self.core.ats_inter = self.ats_inter_info(sb, log2, log2, avail);
+        }
         for comp in 0..3 {
             if cbf[comp] {
                 let l = if comp == 0 { log2 } else { log2 - 1 };
-                self.run_length(sb, &mut coef[comp], l, comp != 0)?;
+                let (lw, lh) = tu_size(self.core.ats_inter, l, l);
+                if self.adcc {
+                    self.adcc_coef(sb, &mut coef[comp], lw, lh, comp != 0)?;
+                } else {
+                    if lw != lh {
+                        return Err(Error::Unsupported("ATS inter transform without advanced coefficient coding"));
+                    }
+                    self.run_length(sb, &mut coef[comp], lw, comp != 0)?;
+                }
                 self.core.is_coef_sub0[comp] = true;
                 self.core.is_coef[comp] = true;
             }
@@ -529,19 +686,50 @@ impl Ctx<'_> {
         Ok(())
     }
 
-    /// `xevd_eco_run_length_cc`.
+    /// `xevdm_get_ctx_some_flags`: the contexts of the skip flag and the
+    /// prediction mode from the left-bottom, up and right-bottom neighbours.
+    fn ctx_flags(&self, x_scu: usize, y_scu: usize, size: usize) -> (u8, u8) {
+        if !self.cm_init || self.slice_type == SLICE_I {
+            return (0, 0);
+        }
+        let s = &*self.seq;
+        let (w, n) = (s.w_scu, size >> MIN_CU_LOG2);
+        let scup = y_scu * w + x_scu;
+        let nb = [(y_scu > 0).then(|| scup - w), (x_scu > 0).then(|| scup - 1 + (n - 1) * w), (x_scu + n < w).then(|| scup + n + (n - 1) * w)];
+        let (mut skip, mut intra, mut any) = (0u32, 0u32, false);
+        for k in nb.into_iter().flatten() {
+            if s.cod_eco.get(k).is_some_and(|&c| c != 0) {
+                any = true;
+                let m = s.scu(k as isize);
+                skip += u32::from(m & SF != 0);
+                intra += u32::from(m & IF != 0);
+            }
+        }
+        if any { (skip.min(1) as u8, intra.min(2) as u8) } else { (0, 0) }
+    }
+
+    /// `xevdm_eco_run_length_cc` (`xevd_eco_run_length_cc` without `sps_cm_init_flag`).
     fn run_length(&self, sb: &mut Sbac<'_>, coef: &mut [i16], log2: u32, chroma: bool) -> Result<(), Error> {
         let idx = (log2 as usize).saturating_sub(1);
         let scan = self.seq.scan.get(idx).and_then(|r| r.get(idx)).ok_or(Error::Malformed("transform size out of range"))?;
         let num = 1usize << (2 * log2);
         let mut pos = 0usize;
+        let mut prev_level = 6i32;
         loop {
-            let run = sb.unary(Unary::Run(chroma))? as usize;
+            let t0 = if self.cm_init {
+                (((prev_level - 1).min(5)) << 1) as usize + if chroma { 12 } else { 0 }
+            } else if chroma {
+                2
+            } else {
+                0
+            };
+            let run = sb.unary(Unary::Run(t0))? as usize;
             pos += run;
             if pos >= num {
                 return Err(Error::Malformed("coefficient run past the block"));
             }
-            let level = sb.unary(Unary::Level(chroma))? as i32 + 1;
+            let level = sb.unary(Unary::Level(t0))? as i32 + 1;
+            prev_level = level;
             let sign = sb.bin_ep();
             let v = if sign != 0 { -(level as i16) } else { level as i16 };
             if let Some(c) = scan.get(pos).and_then(|&p| coef.get_mut(usize::from(p))) {
@@ -556,6 +744,189 @@ impl Ctx<'_> {
             }
             sb.check()?;
         }
+    }
+
+    /// `xevdm_eco_adcc`: advanced coefficient coding of a transform block.
+    fn adcc_coef(&self, sb: &mut Sbac<'_>, coef: &mut [i16], lw: u32, lh: u32, chroma: bool) -> Result<(), Error> {
+        let (log2_w, log2_h) = (lw as usize, lh as usize);
+        let (width, height) = (1usize << log2_w, 1usize << log2_h);
+        let (ix, iy) = (log2_w.saturating_sub(1), log2_h.saturating_sub(1));
+        let scan = self.seq.scan.get(ix).and_then(|r| r.get(iy)).ok_or(Error::Malformed("transform size out of range"))?;
+        let inv = self.seq.scan_inv.get(ix).and_then(|r| r.get(iy)).ok_or(Error::Malformed("transform size out of range"))?;
+        let cm = self.cm_init;
+        let (last_x, last_y) = sb.last_pos(width, height, chroma);
+        if last_x >= width || last_y >= height {
+            return Err(Error::Malformed("last coefficient position outside the block"));
+        }
+        let num_coeff = usize::from(inv.get(last_x + last_y * width).copied().unwrap_or(0)) + 1;
+        let log2_block = log2_w.min(log2_h);
+        let offset0 = if log2_block <= 2 { 0 } else { 13usize << (log2_block - 3).min(1) };
+        let (sig_base, gt_base) = match (cm, chroma) {
+            (true, false) => (offset0, 0),
+            (true, true) => (39, 13),
+            (false, false) => (0, 0),
+            (false, true) => (1, 1),
+        };
+        const CG_LOG2: usize = 4;
+        let last_scan_set = (num_coeff - 1) >> CG_LOG2;
+        let scan_pos_last = num_coeff - 1;
+        let at = |c: &[i16], p: usize| -> i32 { i32::from(c.get(p).copied().unwrap_or(0)) };
+        // The neighbours right and below used by the context derivations.
+        let nbrs = |blkpos: usize| -> [Option<usize>; 5] {
+            let (py, px) = (blkpos >> log2_w, blkpos & (width - 1));
+            [
+                (px < width - 1).then_some(blkpos + 1),
+                (px < width - 1 && px < width - 2).then_some(blkpos + 2),
+                (px < width - 1 && py < height - 1).then_some(blkpos + width + 1),
+                (py < height - 1).then_some(blkpos + width),
+                (py < height - 1 && py < height - 2).then_some(blkpos + 2 * width),
+            ]
+        };
+        let sig_inc = |c: &[i16], blkpos: usize| -> usize {
+            let (py, px) = (blkpos >> log2_w, blkpos & (width - 1));
+            let diag = px + py;
+            let n = nbrs(blkpos).iter().flatten().filter(|&&p| at(c, p) != 0).count();
+            let mut inc = n.min(4) + 1;
+            if diag < 2 {
+                inc = inc.min(2);
+            }
+            let ofs = if !chroma {
+                if diag < 2 {
+                    0
+                } else if diag < 5 {
+                    2
+                } else {
+                    7
+                }
+            } else if diag < 2 {
+                0
+            } else {
+                2
+            };
+            ofs + inc
+        };
+        let gt_inc = |c: &[i16], blkpos: usize, thr: i32| -> usize {
+            let (py, px) = (blkpos >> log2_w, blkpos & (width - 1));
+            let diag = px + py;
+            let n = nbrs(blkpos).iter().flatten().filter(|&&p| at(c, p).abs() > thr).count();
+            let mut inc = n.min(3) + 1;
+            if !chroma {
+                inc += if diag < 3 {
+                    0
+                } else if diag < 10 {
+                    4
+                } else {
+                    8
+                };
+            }
+            inc
+        };
+        let rice = |c: &[i16], blkpos: usize, base_level: i32| -> usize {
+            let sum: i32 = nbrs(blkpos).iter().flatten().map(|&p| at(c, p).abs()).sum();
+            let sum = (sum - 5 * base_level).clamp(0, 31);
+            const RICE: [usize; 32] = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3];
+            RICE.get(sum as usize).copied().unwrap_or(3)
+        };
+        let mut is_last_nz = false;
+        let mut pos_last = 0usize;
+        let mut ctx_gt_a = 0usize;
+        let mut ctx_gt_b = 0usize;
+        let mut ipos = scan_pos_last as isize;
+        for sub_set in (0..=last_scan_set).rev() {
+            let sub_pos = (sub_set << CG_LOG2) as isize;
+            let mut pos = [0usize; 16];
+            let mut num_nz = 0usize;
+            while ipos >= sub_pos {
+                let blkpos = scan.get(ipos as usize).copied().map_or(0, usize::from);
+                let sig = if ipos as usize == scan_pos_last {
+                    1
+                } else {
+                    let ctx = if cm { sig_inc(coef, blkpos) } else { 0 };
+                    sb.bin_model(Cm::Sig(sig_base + ctx))
+                };
+                if let Some(c) = coef.get_mut(blkpos) {
+                    *c = sig as i16;
+                }
+                if sig != 0 {
+                    if let Some(p) = pos.get_mut(num_nz) {
+                        *p = blkpos;
+                    }
+                    num_nz += 1;
+                    if !is_last_nz {
+                        pos_last = blkpos;
+                        is_last_nz = true;
+                    }
+                }
+                ipos -= 1;
+            }
+            sb.check()?;
+            if num_nz == 0 {
+                continue;
+            }
+            let mut abs_coef = [1i32; 16];
+            let num_c1 = num_nz.min(8);
+            let mut first_c2: Option<usize> = None;
+            let mut escape = false;
+            for i in 0..num_c1 {
+                if pos[i] != pos_last {
+                    ctx_gt_a = if cm { gt_inc(coef, pos[i], 1) } else { 0 };
+                }
+                let a = sb.bin_model(Cm::Gt(gt_base + ctx_gt_a));
+                if let Some(c) = coef.get_mut(pos[i]) {
+                    *c = c.wrapping_add(a as i16);
+                }
+                abs_coef[i] = a as i32 + 1;
+                if a == 1 {
+                    if first_c2.is_none() {
+                        first_c2 = Some(i);
+                    } else {
+                        escape = true;
+                    }
+                }
+            }
+            if let Some(f) = first_c2 {
+                if pos[f] != pos_last {
+                    ctx_gt_b = if cm { gt_inc(coef, pos[f], 2) } else { 0 };
+                }
+                let b = sb.bin_model(Cm::Gt(gt_base + ctx_gt_b));
+                if let Some(c) = coef.get_mut(pos[f]) {
+                    *c = c.wrapping_add(b as i16);
+                }
+                abs_coef[f] = b as i32 + 2;
+                if b != 0 {
+                    escape = true;
+                }
+            }
+            escape = escape || num_nz > 8;
+            let mut first_coeff2 = 1;
+            if escape {
+                for i in 0..num_nz {
+                    let base_level = if i < 8 { 2 + first_coeff2 } else { 1 };
+                    if abs_coef[i] >= base_level {
+                        let r = rice(coef, pos[i], base_level);
+                        let rem = sb.coef_remain(r)?;
+                        let v = rem.wrapping_add(base_level);
+                        if let Some(c) = coef.get_mut(pos[i]) {
+                            *c = v as i16;
+                        }
+                        abs_coef[i] = v;
+                    }
+                    if abs_coef[i] >= 2 {
+                        first_coeff2 = 0;
+                    }
+                }
+            }
+            let mut signs = sb.bins_ep(num_nz as u32) << (32 - num_nz);
+            for i in 0..num_nz {
+                let v = abs_coef[i] as i16;
+                let neg = signs >> 31 != 0;
+                if let Some(c) = coef.get_mut(pos[i]) {
+                    *c = if neg { v.wrapping_neg() } else { v };
+                }
+                signs <<= 1;
+            }
+        }
+        Ok(())
     }
 
     /// `xevd_get_avail_inter`.
@@ -791,7 +1162,7 @@ impl Ctx<'_> {
                     } else {
                         v &= !SF;
                     }
-                    if c.is_coef_sub0[0] {
+                    if c.is_coef_sub0[0] && (c.ats_inter == 0 || in_ats_tu(c.ats_inter, size, i, j)) {
                         v |= CBFL;
                     } else {
                         v &= !CBFL;

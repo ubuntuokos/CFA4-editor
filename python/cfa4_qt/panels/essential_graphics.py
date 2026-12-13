@@ -63,6 +63,7 @@ SECTIONS = (
     N_("Character Animation"),
     N_("Shape"),
     N_("Media"),
+    N_("Group"),
     N_("Appearance"),
     N_("Mask and Reveal"),
 )
@@ -813,6 +814,15 @@ class GraphicEditor(QWidget):
             self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
         if d.get("kind") == "media" and self._section("Media")[0]:
             self._media()
+        if d.get("kind") == "group":
+            # F10-C19c: the group moves its layers; it has no look of its own
+            if self._section("Group")[0]:
+                self.number(tr("Stagger"), "stagger", 0.01, 0, 600, 2, " s")
+                row = self._row(tr("Order"))
+                self.choice(row, "stagger_order", [str(x) for x in d.get("charOrders") or []], 120)
+                row.addStretch(1)
+            self.lay.addStretch(1)
+            return
         if self._section("Appearance")[0]:
             self._appearance()
         if self._section("Mask and Reveal")[0]:
@@ -874,6 +884,10 @@ class GraphicEditor(QWidget):
         bar.addSpacing(8)
         layer = self.layer
         if layer is not None:
+            # F10-C19c: the selected layers move, fade and start together
+            tool("graphics.group", "⧉", tr("Group"), lambda: self.panel.send("graphics.group", {"clip": clip}))
+            tool("graphics.ungroup", "⧈", tr("Ungroup"), lambda: self.panel.send("graphics.ungroup", {"clip": clip, "layer": layer}))
+        if layer is not None:
             for text, tip, to in (("↑", tr("Bring Forward"), "forward"), ("↓", tr("Send Backward"), "backward")):
                 tool(
                     f"graphics.arrange.{to}",
@@ -895,8 +909,10 @@ class GraphicEditor(QWidget):
             if on:
                 row.setStyleSheet("QWidget#{} {{ background: #2e3d55; border-radius: 2px; }}".format(row.objectName().replace(".", "\\.")))
             h = QHBoxLayout(row)
-            h.setContentsMargins(14, 0, 4, 0)
-            kind = QLabel("T" if entry.get("kind") == "text" else "◆", row)
+            # a group's layers are indented under it
+            h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)
+            icon = {"text": "T", "group": "▤", "media": "▣"}.get(str(entry.get("kind")), "◆")
+            kind = QLabel(icon, row)
             kind.setFixedWidth(16)
             kind.setStyleSheet(f"color: {t.text_dim}; font-weight: 600; background: transparent;")
             name = QLabel(str(entry.get("name") or ""), row)
@@ -1034,9 +1050,10 @@ class GraphicEditor(QWidget):
         self.number(tr("Scale"), "scale", 0.5, 0, 100_000, 0, " %")
         self.number(tr("Rotation"), "rotation", 0.5, -36_000, 36_000, 1, " °")
         self.number(tr("Opacity"), "opacity", 0.5, 0, 100, 0, " %")
-        # F10-C19a: mixes with the layers below it in the graphic
-        row = self._row(tr("Blend Mode"))
-        self.choice(row, "blend", [str(x) for x in self.data.get("blendModes") or []], 150)
+        if self.data.get("kind") != "group":  # a group's layers keep their own blend modes
+            # F10-C19a: mixes with the layers below it in the graphic
+            row = self._row(tr("Blend Mode"))
+            self.choice(row, "blend", [str(x) for x in self.data.get("blendModes") or []], 150)
         row.addStretch(1)
 
     def _text(self) -> None:
