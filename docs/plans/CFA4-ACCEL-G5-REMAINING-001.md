@@ -246,7 +246,7 @@ A D3 (mérőgép és tesztgépek) és a D9 (spike-bukás) nyitott feltétel, nem
 - Zero-copy dekódolt kép a wgpu-ba (VA-API → DMA-BUF): CFA4-GPU-INTEROP-001 hatóköre.
 - FFmpeg 9 / GStreamer kódoló háttér (lásd D4).
 - AMD NPU használata; AV1/VP9 hardveres kódolás; a G5 egyéb pontjai (effektek, külső videó I/O).
-- A `filmcraft-accel` patch (elvetve, PATCH-REVIEW D1).
+- A PATCH-REVIEW D1-ben elvetett gyorsítófolt.
 
 ## VI. Összes becslés
 
