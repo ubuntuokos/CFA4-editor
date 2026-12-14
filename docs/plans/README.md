@@ -36,6 +36,7 @@ fájlok listája bővül.
 | `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-ACCEL-G5-IV1-001.md](CFA4-ACCEL-G5-IV1-001.md) | nincs megadva | – |
 | `CFA4-ACCEL-G5-PATCH-REVIEW-001` | [CFA4-ACCEL-G5-PATCH-REVIEW-001.md](CFA4-ACCEL-G5-PATCH-REVIEW-001.md) | nincs megadva | – |
+| `CFA4-ACCEL-G5-REMAINING-001` | [CFA4-ACCEL-G5-REMAINING-001.md](CFA4-ACCEL-G5-REMAINING-001.md) | fut | 2026-12-11 |
 | `CFA4-ACCOUNT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ADAPTIVE-CAPABILITY-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AGENT-RULES-001` | [CFA4-AGENT-RULES-001.md](CFA4-AGENT-RULES-001.md) | nincs megadva | – |
