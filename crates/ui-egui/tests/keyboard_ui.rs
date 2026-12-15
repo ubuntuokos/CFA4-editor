@@ -5,7 +5,7 @@ use std::sync::mpsc::{Sender, channel};
 
 use cfa4_engine::Session;
 use cfa4_engine::shortcut_presets as presets;
-use cfa4_engine::shortcuts::{PREMIERE_PRESET, Platform};
+use cfa4_engine::shortcuts::PREMIERE_PRESET;
 use cfa4_ui_egui::Cfa4App;
 use cfa4_ui_egui::control::ControlRequest;
 use egui_kittest::Harness;
@@ -97,7 +97,7 @@ fn premiere_table_has_no_dangling_ids_or_new_conflicts() {
         if let Some(p) = preset {
             s.shortcuts.load_preset(p).unwrap();
         }
-        for (ctx, key, ids) in s.shortcuts.conflicts(Platform::Mac) {
+        for (ctx, key, ids) in s.shortcuts.conflicts() {
             assert!(!ids.iter().any(|i| new.contains(i)), "{preset:?}: {key} in {ctx} is bound to {ids:?}");
         }
     }

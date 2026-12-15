@@ -3960,13 +3960,6 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
-   "kind": "enum",
-   "module": "shortcuts.rs",
-   "name": "Platform"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "shortcuts.rs",
    "name": "PresetFile"
