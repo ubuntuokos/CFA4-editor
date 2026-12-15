@@ -87,7 +87,8 @@ impl Ctx<'_> {
     }
 
     fn no_decode(&self) -> Option<String> {
-        if let Some(r) = self.no_samples() {
+        // a decode through the playback reader needs no MP4 sample index
+        if let Some(r) = if self.facts.generic { self.not_open() } else { self.no_samples() } {
             return Some(r);
         }
         if self.facts.decode.is_none() {
