@@ -76,6 +76,7 @@ class Tokens:
     meter_bg: str
     meter_readout_bg: str
     danger: str
+    text_on_accent: str = P.GREY_1000  # text on an accent / selection background (was a literal #ffffff in the style sheet)
 
     def c(self, name: str) -> QColor:
         from PySide6.QtGui import QColor  # the token data itself needs no Qt
