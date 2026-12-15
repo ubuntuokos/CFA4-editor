@@ -13,26 +13,26 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use crate::Session;
-use crate::shortcuts::{BUILTIN_PRESETS, Binding, Chord, CommandInfo, Platform, Shortcuts};
+use crate::shortcuts::{BUILTIN_PRESETS, Binding, Chord, CommandInfo, Shortcuts};
 
 // The only lines that follow the engine's API: everything below them is the same before and after.
 fn audit(sc: &Shortcuts) -> Vec<Binding> {
-    sc.audit_for(Platform::Linux)
+    sc.audit()
 }
 fn builtin(sc: &Shortcuts, preset: &str) -> Vec<Binding> {
-    sc.builtin_for(preset, Platform::Linux).unwrap()
+    sc.builtin(preset).unwrap()
 }
 fn conflicts(sc: &Shortcuts) -> Vec<(String, String, Vec<String>)> {
-    sc.conflicts(Platform::Linux)
+    sc.conflicts()
 }
 fn overrides(sc: &Shortcuts) -> Vec<(String, String, String, String)> {
-    sc.overrides(Platform::Linux)
+    sc.overrides()
 }
 fn display(c: &Chord) -> String {
-    c.display(Platform::Linux)
+    c.display()
 }
 fn effective(c: &Chord) -> String {
-    c.effective(Platform::Linux).canonical()
+    c.effective().canonical()
 }
 
 fn snapshot_path() -> PathBuf {
