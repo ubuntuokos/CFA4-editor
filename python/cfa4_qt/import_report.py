@@ -83,6 +83,18 @@ def row_text(entry: dict[str, Any]) -> str:
     return f"[{where}] {text}" if isinstance(where, str) and where else text
 
 
+def target_of(entry: dict[str, Any]) -> dict[str, Any] | None:
+    """The machine-readable place of an entry (``sequence`` item id, ``kind``, ``track``, ``time`` in
+    ticks), or None when the importer could not name one."""
+    t = entry.get("target")
+    if not isinstance(t, dict):
+        return None
+    seq, time = t.get("sequence"), t.get("time")
+    if isinstance(seq, bool) or not isinstance(seq, int) or isinstance(time, bool) or not isinstance(time, int):
+        return None
+    return t
+
+
 def entries_of(result: Any) -> list[dict[str, Any]]:
     """The structured report entries of a ``file.import`` answer (all its documents)."""
     out: list[dict[str, Any]] = []
@@ -95,8 +107,10 @@ def entries_of(result: Any) -> list[dict[str, Any]]:
 
 
 class ImportReportDialog(QDialog):
-    def __init__(self, entries: list[dict[str, Any]], parent: QWidget | None = None) -> None:
+    def __init__(self, entries: list[dict[str, Any]], parent: QWidget | None = None, engine: Any = None) -> None:
         super().__init__(parent)
+        self.engine = engine
+        self.jumped: dict[str, Any] | None = None
         self.setObjectName("dialog.importReport")
         self.setWindowTitle(tr("Import Report"))
         self.setModal(False)
@@ -133,7 +147,16 @@ class ImportReportDialog(QDialog):
 
         self.rows = QListWidget()
         self.rows.setObjectName("importReport.list")
+        self.rows.currentItemChanged.connect(self._selection_changed)
+        self.rows.itemDoubleClicked.connect(lambda _i: self.jump())
         layout.addWidget(self.rows, 1)
+
+        # "Open in Timeline" (an existing catalog string): opens the entry's sequence and puts the playhead there
+        self.jump_button = QPushButton(tr("Open in Timeline"))
+        self.jump_button.setObjectName("importReport.jump")
+        self.jump_button.setEnabled(False)
+        self.jump_button.clicked.connect(self.jump)
+        layout.addWidget(self.jump_button, 0, Qt.AlignmentFlag.AlignLeft)
 
         close = QPushButton(tr("Close"))
         close.setObjectName("importReport.close")
@@ -153,7 +176,30 @@ class ImportReportDialog(QDialog):
                 continue
             item = QListWidgetItem(text)
             item.setData(Qt.ItemDataRole.UserRole, entry_class(e))
+            item.setData(Qt.ItemDataRole.UserRole + 1, e)
             self.rows.addItem(item)
+
+    def _selected_target(self) -> dict[str, Any] | None:
+        item = self.rows.currentItem()
+        entry = item.data(Qt.ItemDataRole.UserRole + 1) if item is not None else None
+        return target_of(entry) if isinstance(entry, dict) else None
+
+    def _selection_changed(self, *_args: Any) -> None:
+        self.jump_button.setEnabled(self._selected_target() is not None and self.engine is not None)
+
+    def jump(self) -> bool:
+        """Open the selected entry's sequence and move the playhead to its place."""
+        target = self._selected_target()
+        if target is None or self.engine is None:
+            return False
+        self.jumped = target
+        time = target["time"]
+        self.engine.execute(
+            "sequence.open",
+            {"item": target["sequence"]},
+            on_reply=lambda _r: self.engine.execute("playhead.set", {"time": time}),
+        )
+        return True
 
     def ui_state(self) -> dict[str, Any]:
         return {
@@ -162,6 +208,8 @@ class ImportReportDialog(QDialog):
             "class": self.kind.currentData() or "",
             "search": self.search.text(),
             "rows": [self.rows.item(i).text() for i in range(self.rows.count())],
+            "canJump": self.jump_button.isEnabled(),
+            "jumped": self.jumped,
         }
 
 
@@ -170,7 +218,7 @@ def open_import_report(win: Any, result: Any) -> ImportReportDialog | None:
     entries = entries_of(result)
     if not entries:
         return None
-    dialog = ImportReportDialog(entries, win)
+    dialog = ImportReportDialog(entries, win, getattr(win, "engine", None))
     dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
     win.import_report = dialog
     dialog.show()

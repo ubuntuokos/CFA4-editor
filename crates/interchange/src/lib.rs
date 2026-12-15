@@ -206,6 +206,20 @@ impl Class {
     }
 }
 
+/// Where in the imported timeline a report entry belongs, machine-readable (SC-5.6): the GUI opens the
+/// sequence and moves the playhead there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Target {
+    /// Index of the sequence among the document's top-level sequences (the order of `Imported::sequences`).
+    pub sequence: usize,
+    /// A video track (`true`) or an audio track.
+    pub video: bool,
+    /// Index of the track among the sequence's tracks of that kind.
+    pub track: usize,
+    /// Timeline position of the clip or transition the entry is about.
+    pub time: cfa4_time::Tick,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ReportEntry {
     pub level: Level,
@@ -219,6 +233,9 @@ pub struct ReportEntry {
     /// different places are kept apart; a report with very many entries drops the place (SC-5.1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
+    /// The machine-readable form of `location`, for importers that know it (the MLT reader).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<Target>,
 }
 
 /// Most report entries that still carry a place; past it identical messages merge again.
@@ -228,6 +245,9 @@ const MAX_LOCATED_ENTRIES: usize = 2_000;
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Report {
     pub entries: Vec<ReportEntry>,
+    /// The place the importer is reading now; entries that carry a `location` take it as their `target`.
+    #[serde(skip)]
+    pub context: Option<Target>,
 }
 
 impl Report {
@@ -243,7 +263,8 @@ impl Report {
         if let Some(e) = self.entries.iter_mut().find(|e| e.level == level && e.class == class && e.message == message && e.location == location) {
             e.count = e.count.saturating_add(1);
         } else {
-            self.entries.push(ReportEntry { level, class, message, count: 1, location });
+            let target = location.as_ref().and(self.context);
+            self.entries.push(ReportEntry { level, class, message, count: 1, location, target });
         }
     }
     /// A warning for an element that came through approximately.
