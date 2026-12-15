@@ -1814,6 +1814,8 @@ mod sfx_tests;
 #[cfg(test)]
 mod short_clips_tests;
 #[cfg(test)]
+mod shortcuts_snapshot_tests;
+#[cfg(test)]
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
