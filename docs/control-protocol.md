@@ -218,7 +218,7 @@ command with exactly those modifiers), `shortcuts.beginEditing` / `endEditing` /
 (an editor dialog in another process: Cancel restores the set it opened with) and
 `shortcuts.registerExternal {commands: [{id, label, menu?, shortcut?}]}` (a frontend's own
 commands, such as the Qt GUI's tools and transport, so they can be listed and bound). Keys use `Cmd` (Ctrl on
-Linux), `Ctrl` (the separate Control key of Premiere's Mac presets), `Alt`, `Shift`. The dialog
+Linux), `Ctrl` (the same Control key on Linux; a `Ctrl` chord folds into `Cmd` and conflicts are reported), `Alt`, `Shift`. The dialog
 (Edit ▸ Keyboard Shortcuts…, Ctrl+Alt+K) uses ids
 `shortcuts.*` (`shortcuts.key.K`, `shortcuts.cell.<command>`, `shortcuts.ok`, …).
 
