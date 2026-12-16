@@ -73,7 +73,7 @@ Minden új, érdemi funkció esetén a fejlesztési terv tartalmazza a következ
 2. **Külső megoldás felkutatása:** van-e aktívan karbantartott, megfelelő funkcionalitású projekt?
 3. **Átvételi forma összehasonlítása:** forráskód-átvétel, függőség, külön folyamat vagy csak technológiai referencia?
 4. **Licenc- és jogi vizsgálat:** jogszerű-e a kívánt felhasználás, módosítás és terjesztés a `docs/licensing.md` §3 szerint?
-5. **Műszaki vizsgálat:** teljesíti-e a CFA4 platform-, architektúra- és minőségi követelményeit? Ha a technológia a [`docs/excluded-technologies.md`](../excluded-technologies.md) nyilvántartásában kizártként vagy nem preferáltként szerepel, a teljesítménykapu (CFA4-RULE-PERF-GATE-001) szerint kell eljárni.
+5. **Műszaki vizsgálat:** teljesíti-e a CFA4 platform-, architektúra- és minőségi követelményeit? Ha a technológia a [`docs/excluded-technologies.md`](../excluded-technologies.md) nyilvántartásában kizártként vagy nem preferáltként szerepel, a teljesítménykapu (CFA4-RULE-PERF-GATE-001) szerint kell eljárni: a kizárt technológia nem automatikusan tiltott donor, ha bizonyíthatóan nem rontja a CFA4 működését, teljesítményét, stabilitását vagy élményét; a licenc- és biztonsági követelmények változatlanul érvényesek.
 6. **Teljes költség vizsgálata:** integráció, karbantartás, frissítés, biztonsági javítások és későbbi leválthatóság.
 7. **Döntés:** átvenni, feltételekkel átvenni, referenciaként használni vagy elutasítani.
 
@@ -110,8 +110,8 @@ A táblázat a [`docs/licensing.md`](../licensing.md) §3 jelenlegi állapotána
 | BSD-3-Clause-Clear (pl. LCEVCdec) | Engedélyezett, feltételekkel | A licenc megtartása a portolt fájlokon (GPL-3.0-kompatibilis); nincs szabadalmi engedély |
 | AGPL-3.0 | A CFA4 saját kódjában és folyamatában tilos; külön letöltött, opcionális, homokozóban futó workerként engedélyezett (tulajdonosi döntés, 2026-11-22) | Nem kerülhet a CFA4 folyamatába, nem másolható és nem portolható a CFA4 kódjába, nem alapértelmezés; a worker és minden AGPL-es modell- vagy adatkészlet-komponens forrása vele együtt elérhető; a felület megnevezi a licencet; CFA4-saját crate függőségeként tilos (`deny.toml`) |
 | GPL-2.0-only (pl. HandBrake, a Linux-kernel egyes részei) | Tilos | Külső programként hívás vagy saját újraimplementálás |
-| Zárt (proprietary) kód, zárt plug-in | Tilos | Nincs kivétel a CFA4 kódjában vagy csomagjában. A két rögzített kivétel (BRAW-adapter, DeckLink I/O host) CFA4 GPL-3.0-or-later kód GPL-3. §7 kiegészítő engedéllyel a felhasználó által telepített Blackmagic SDK-hoz/Desktop Video-hoz; a CFA4 nem szállítja, nem tölti le és nem telepíti azokat. Zárt plug-in nem töltődik be (ADR 0003 §4) |
-| Nem szállított, fejlesztői eszköz (pl. Elastic License 2.0 alatti Context Mode) | Csak a D-CM1 feltételeivel, pilotként | Nem része egyetlen CFA4 csomagnak vagy kiadásnak sem; nem build-, teszt- vagy futásidejű függőség; pontos verzióhoz és hash-hez kötött; nem módosítható, nem terjeszthető, nem hosztolható szolgáltatásként; nem küld hálózati hívást és CFA4-adatot; egyetlen CFA4 kapu vagy bizonyíték sem függ tőle; a kódja, tesztje, promptja nem másolható át a CFA4-be |
+| Zárt (proprietary) kód, zárt plug-in | Tilos | Zárt kód és zárt plug-in soha nem kerül a CFA4-be. A CFA4 kódjában és csomagjában csak a két rögzített Blackmagic-eset kivétel: a BRAW-adapter és a DeckLink I/O host CFA4 GPL-3.0-or-later kód, a GPL-3. §7 kiegészítő engedéllyel a felhasználó által telepített Blackmagic SDK-hoz/Desktop Video-hoz kapcsolódik; a CFA4 nem szállítja, nem tölti le és nem telepíti azokat. Zárt plug-in nem töltődik be (ADR 0003 §4). A nem szállított fejlesztői eszközök külön sorban, külön folyamatként szabályozottak |
+| Nem szállított, fejlesztői eszköz (pl. Elastic License 2.0 alatti Context Mode) | Csak a D-CM1 feltételeivel, pilotként vagy fejlesztői segédként, külön folyamatban | A fejlesztői munkamenetben külön folyamatként fut; nem része egyetlen CFA4 csomagnak vagy kiadásnak sem; nem build-, teszt- vagy futásidejű függőség; pontos verzióhoz és hash-hez kötött; nem módosítható, nem terjeszthető, nem hosztolható szolgáltatásként; nem küld hálózati hívást és CFA4-adatot; egyetlen CFA4 kapu vagy bizonyíték sem függ tőle; a kódja, tesztje, promptja nem másolható és nem portolható át a CFA4-be |
 | Creative Commons egyéb változatai | Kódhoz nem használható; eszköznél csak CC BY és CC BY-SA elfogadható | NC/ND licencű eszköz nem kerül be (`docs/rules/assets.md` §1) |
 | Hiányzó / ismeretlen / egyedi licenc | STOP | Nincs átvétel a jogtisztázásig |
 
@@ -171,7 +171,7 @@ Az upstream eredeti szerzői jogi közleményeit nem szabad eltávolítani vagy 
 7. fájl-, folyamat-, eszköz- és hálózati jogosultságok vizsgálata;
 8. titkok, tokenek, kulcsok és hitelesítő adatok kezelésének ellenőrzése;
 9. sandbox/folyamatizoláció szükségességének meghatározása a CFA4 biztonsági rétege (CFA4-SECURITY-001: `cfa4-sandbox`, Landlock és seccomp szerinti folyamatprofilok, `cfa4-fetch` letöltő) szerint;
-10. SBOM frissítése vagy a kiadási lánc SBOM-jának hivatkozása (CycloneDX-leltár, a csomagban lévő `THIRD-PARTY-LICENSES.txt`, `python/cfa4_devtools/sbom.py`, `python/cfa4_devtools/third_party_licenses.py`).
+10. SBOM frissítése vagy a kiadási lánc meglévő SBOM-jának hivatkozása (CycloneDX-leltár, a csomagban lévő `THIRD-PARTY-LICENSES.txt`, `python/cfa4_devtools/sbom.py`, `python/cfa4_devtools/third_party_licenses.py`, `packaging/usd-sbom.cdx.json`, `python/tests/test_sbom.py`); új SBOM-automatizálás nem része a szabályzatnak.
 
 Külső komponens nem kaphat automatikusan széles fájlrendszer-, hálózati, shell-, GPU- vagy felhasználói jogosultságot. A jogosultságokat a szükséges minimumra kell korlátozni; kockázatos komponens a bonyolultabb, elszigetelt folyamatmodellbe (worker, külső program, `cfa4-media-host`) kerül.
 
@@ -185,7 +185,7 @@ A külső kód átvétele nem változtatja meg a CFA4 rögzített alapelveit ([`
 - minden grafikus Ubuntu-változat támogatott 26.04 LTS-en (Ubuntu, Kubuntu, Ubuntu Studio, Xubuntu, Lubuntu, Ubuntu Budgie, Ubuntu Cinnamon, Edubuntu, Ubuntu Kylin), Wayland és X11 alatt is; a referenciagép Ubuntu Studio 26.04;
 - Qt6 kötelező a CFA4 grafikus felületén (Qt6 Widgets + PySide6); a saját Rust médiamotor az alap;
 - Rust az elsődleges fejlesztési nyelv (lásd 9.1);
-- **PostgreSQL** a választott adatbázis a szolgáltatások alatt (BacklotHub, TaskStore, Media Intelligence: ADR-0006, `crates/store`); második adatbázismotor nem vezethető be (EX-041: SQLite, redb kizárva). A szerkesztő maga fájlalapú és offline-first (`.fcproj`), a szerkesztőben nincs adatbázis;
+- **PostgreSQL** az elsődleges adatbázis, de csak a szolgáltatások alatt (BacklotHub, TaskStore, Media Intelligence: ADR-0006, `crates/store`); második adatbázismotor nem vezethető be (EX-041: SQLite, redb kizárva). A szerkesztő maga fájlalapú és offline-first (`.fcproj`), a szerkesztőben nincs adatbázis;
 - helyi-first AI-működés és felhasználói kontroll;
 - modell letöltése/telepítése nem történhet a felhasználó jóváhagyása nélkül (a letöltés a `cfa4-fetch` izolált folyamatán keresztül történik);
 - nincs automatikus, felhasználó által nem engedélyezett külső adatfeltöltés;
@@ -218,7 +218,7 @@ Az alábbi sorrend nem merev előírás; a legkisebb kockázatú, fenntartható 
 4. forráskód közvetlen átvétele és CFA4-adaptációja (portolással vagy indokolt eredeti nyelven);
 5. teljes runtime átvétele, ha az életciklus és a belső architektúra ezt indokolja.
 
-A választást a licenc, a biztonság, a teljesítmény, a frissíthetőség és a hibahatárok alapján kell megindokolni, és rögzíteni a tervben vagy ADR-ben. Ha a technológia a kizárt technológiák nyilvántartásában szerepel, a teljesítménykapu (CFA4-RULE-PERF-GATE-001) és a nyilvántartás szabályai is érvényesek; a kapu a licenc- és biztonsági korlátokat nem oldja fel.
+A választást a licenc, a biztonság, a teljesítmény, a frissíthetőség és a hibahatárok alapján kell megindokolni, és rögzíteni a tervben vagy ADR-ben. Ha a technológia a kizárt technológiák nyilvántartásában szerepel, a teljesítménykapu (CFA4-RULE-PERF-GATE-001) és a nyilvántartás szabályai is érvényesek; a kapu a licenc- és biztonsági korlátokat nem oldja fel. A kizárt technológia nem automatikusan tiltott donor: ha a referenciagépen végzett mérés szerint az integráció nem rontja a CFA4 működését, teljesítményét, stabilitását vagy felhasználói élményét, a teljesítménykapu szerint átvehető; a licenc- és biztonsági követelmények (6. és 8. pont) változatlanul érvényesek. A nyilvántartás EX-kódjait (pl. EX-041) a `python3 scripts/ci/check_excluded_technologies.py` ellenőrzi, és minden új terv, amely technológiát zár ki vagy von be, a nyilvántartásra hivatkozik és azt ugyanabban a PR-ban frissíti.
 
 ### 9.3. A CFA4 tárolói és az átvétel helye
 
@@ -333,7 +333,7 @@ A komponens csak akkor fogadható el, ha az alkalmazandó kritériumok teljesül
 - [ ] A build- és telepítési folyamat ellenőrzött.
 - [ ] A hálózati és telemetria-viselkedés ismert.
 - [ ] A jogosultságok a szükséges minimumra korlátozottak; a folyamatprofil vagy izoláció a CFA4-SECURITY-001 szerint meghatározott.
-- [ ] Az SBOM frissült vagy a kiadási lánc SBOM-ja hivatkozza (CycloneDX / `THIRD-PARTY-LICENSES.txt`).
+- [ ] Az SBOM frissült vagy a kiadási lánc meglévő SBOM-ja hivatkozza (CycloneDX, `THIRD-PARTY-LICENSES.txt`, `python/cfa4_devtools/sbom.py`, `python/cfa4_devtools/third_party_licenses.py`, `packaging/usd-sbom.cdx.json`, `python/tests/test_sbom.py`).
 - [ ] Nincs nyitott, elfogadhatatlan kritikus kockázat.
 
 ### 14.3. Műszaki
@@ -357,7 +357,7 @@ A konkrét tesztparancsokat, mérési küszöböket és CI-ellenőrzéseket az a
 
 ## 15. Kiadási megfelelőség
 
-Minden CFA4-kiadási csomaghoz biztosítani kell az alkalmazandó harmadik féltől származó licenceket és közleményeket. A kiadási folyamat ellenőrzi (a meglévő kiadási lánc eszközeivel: `scripts/release/verify_cfa4_packages.py`, `scripts/ci/check-package-docs.sh`, `python/cfa4_devtools/release_gate.py`, `python/cfa4_devtools/sbom.py`, `python/cfa4_devtools/third_party_licenses.py`):
+Minden CFA4-kiadási csomaghoz biztosítani kell az alkalmazandó harmadik féltől származó licenceket és közleményeket. A kiadási folyamat ellenőrzi (a meglévő kiadási lánc eszközeivel: `scripts/release/verify_cfa4_packages.py`, `scripts/ci/check-package-docs.sh`, `python/cfa4_devtools/release_gate.py`, `python/cfa4_devtools/sbom.py`, `python/cfa4_devtools/third_party_licenses.py`, `packaging/usd-sbom.cdx.json`, `python/tests/test_sbom.py`):
 
 - a beépített komponensek és függőségek jegyzékét;
 - az SPDX-alapú licencazonosítókat;
@@ -409,7 +409,7 @@ A következő felelősségi szerepköröket kell kijelölni; konkrét személy v
 - **Architektúra-jóváhagyó:** CFA4-kompatibilitás és rendszerhatások jóváhagyása.
 - **Kiadásfelelős:** a kiadási csomag licenc- és SBOM-megfelelőségének ellenőrzése.
 
-Egy személy több szerepet is betölthet, de a jogi és biztonsági kapu eredményét dokumentálni kell. Magas kockázatú licenc vagy bizonytalan jogi kérdés esetén megfelelő szellemi tulajdonjogi szakértő bevonása szükséges.
+Egy személy több szerepet is betölthet, de a jogi és biztonsági kapu eredményét dokumentálni kell. Különleges vagy bizonytalan licencjogi kérdés esetén megfelelő szellemi tulajdonjogi szakértő bevonása szükséges.
 
 ## 18. Nem célok és tiltások
 
