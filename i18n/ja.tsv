@@ -6084,3 +6084,9 @@
 	Service name	サービス名
 	Service provider	サービスプロバイダー
 	Timestamps	タイムスタンプ
+	HSL Qualifier	HSL クオリファイア
+	Lightness Min	明度の最小値
+	Lightness Max	明度の最大値
+	Keep Selection	選択範囲を保持
+	Remove Selection	選択範囲を削除
+	Matte View	マット表示
