@@ -53,7 +53,6 @@ _MODS = {
     "Alt": "Alt",
     "Option": "Alt",
     "Shift": "Shift",
-    "Mac": "Meta",
 }
 
 
