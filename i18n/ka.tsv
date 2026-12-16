@@ -6078,3 +6078,9 @@ export.summary	Low	დაბალი
 	Service name	სერვისის სახელი
 	Service provider	სერვისის პროვაიდერი
 	Timestamps	დროის ნიშნულები
+	HSL Qualifier	HSL კვალიფიკატორი
+	Lightness Min	მინიმალური სიკაშკაშე
+	Lightness Max	მაქსიმალური სიკაშკაშე
+	Keep Selection	მონიშვნის შენარჩუნება
+	Remove Selection	მონიშვნის მოცილება
+	Matte View	მატის ხედი

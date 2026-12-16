@@ -6076,3 +6076,9 @@ export.summary	Low	düşük
 	Service name	Hizmet adı
 	Service provider	Hizmet sağlayıcı
 	Timestamps	Zaman damgaları
+	HSL Qualifier	HSL Sınıflandırıcı
+	Lightness Min	En Az Açıklık
+	Lightness Max	En Çok Açıklık
+	Keep Selection	Seçimi Koru
+	Remove Selection	Seçimi Kaldır
+	Matte View	Mat Görünümü

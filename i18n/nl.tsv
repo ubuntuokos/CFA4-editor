@@ -6075,3 +6075,9 @@ export.summary	Low	laag
 	Service name	Servicenaam
 	Service provider	Serviceprovider
 	Timestamps	Tijdstempels
+	HSL Qualifier	HSL-kwalificatie
+	Lightness Min	Minimale helderheid
+	Lightness Max	Maximale helderheid
+	Keep Selection	Selectie behouden
+	Remove Selection	Selectie verwijderen
+	Matte View	Matweergave

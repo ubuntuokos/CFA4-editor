@@ -6077,3 +6077,9 @@ export.summary	Low	låg
 	Service name	Tjänstenamn
 	Service provider	Tjänsteleverantör
 	Timestamps	Tidsstämplar
+	HSL Qualifier	HSL-kvalificerare
+	Lightness Min	Minsta ljushet
+	Lightness Max	Största ljushet
+	Keep Selection	Behåll markering
+	Remove Selection	Ta bort markering
+	Matte View	Mattevy
