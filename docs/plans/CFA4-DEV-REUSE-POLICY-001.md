@@ -203,9 +203,11 @@ A külső kód átvétele nem változtatja meg a CFA4 rögzített alapelveit ([`
 Az eredeti nyelv (C++, Python stb.) csak akkor maradhat meg, ha mindkettő igaz:
 
 - a port aránytalanul sok időt venne igénybe;
-- a komponens nem lassítja a CFA4-et: a lejátszás és a render képkockaideje mérve változatlan marad a referenciagépen, miközben a komponens fut.
+- a komponens nem lassítja a CFA4-et: a lejátszás, a keresés, a felület válaszideje, az export és az indulás a referenciagépen mérve nem lassul, miközben a komponens fut.
 
 Ebben az esetben a komponens a szerkesztő folyamatán kívül fut, felügyelt workerként vagy külső programként, Rust-interfész mögött (a worker-protokoll: CFA4-AI_modules ADR 0008; a biztonsági profil: CFA4-SECURITY-001), így egy összeomlása hiba, nem CFA4-összeomlás. A portolás vagy az eredeti nyelv megtartása melletti indokot a komponenst behozó terv vagy ADR rögzíti. A licencszabályok (fejléc, `docs/licensing.md` §5 sor) ugyanúgy érvényesek.
+
+A nem-Rust komponensekre a [`docs/rules/platform.md`](../rules/platform.md) többi szabálya változatlanul érvényes: never crash, licenc, média-backend útvonalválasztó (`cfa4-route`), gyártófüggetlenség és a `cfa4-restricted-extras` modell. Egy nagy komponens átmenetileg maradhat eredeti nyelvén, és későbbi kiadásban Rustra írható.
 
 A CFA4-en belüli, folyamatban futó kódra a szokásos szabályok érvényesek: tiszta Rust, `unsafe` nélkül (kivétel a `crates/platform` FFI), rétegzés (`cargo xtask layers`).
 
