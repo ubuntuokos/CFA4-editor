@@ -1,6 +1,6 @@
 # CFA4-SHADERS-001 – a CFA4 Shaders projekt terve
 
-**Állapot:** fut – az 5. fejezet (hátralék H1–H8, T0) jóváhagyva, tulajdonos, 2026-12-12 („Mehet mind, ebben a sorrendben”; „jóváhagyom véglegesítsd és mehet a fejlesztés”).
+**Állapot:** fut – az 5. fejezet (hátralék H1–H8, T0) jóváhagyva, tulajdonos, 2026-12-12 („Mehet mind, ebben a sorrendben”; „jóváhagyom véglegesítsd és mehet a fejlesztés”). A 6. fejezet (shader-pack téma, SP1–SP2) jóváhagyva, tulajdonos, 2026-12-13 („jóváhagyom véglegesítsd és mehet a fejlesztés”).
 **Projekt:** CFA4 Shaders – shader-, glitch-, datamosh- és effektértékelések és megvalósításuk (nem AI; az AI-ötletek a `docs/gaps.md` G12-be kerülnek).
 
 Ez a fájl a projekt egyetlen tervfájlja (`AGENTS.md` R1.14b). Az 1–4. fejezet a korábbi négy tervfájl változatlan
@@ -14,7 +14,8 @@ tartalma (`CINEMA-SHADER-PACK-2026-10-26.md`, `GLITCH-EFFECT-REVIEW-2026-10-26.m
 3. Valódi datamosh – terv (2026-11-15)
 4. Repó-értékelések összefoglalója (2026-12-06)
 5. Hátralék és folytatás (2026-12-12)
-6. Változásnapló
+6. Shader-pack téma: a Cinema Shader Pack-funkciók bővítése (2026-12-13)
+7. Változásnapló
 
 ## 1. Cinema Shader Pack funkciók a CFA4-ben – megvalósítási terv
 
@@ -481,7 +482,101 @@ Bypass (megvan), Technicolor (≈ Lumetri preset). Ha ezek közül valamelyiket 
 1. Mehet-e a H1–H8 sor ebben a sorrendben (vagy mit hagyjak ki / tegyek előre)?
 2. Mehet-e a T0: a négy terv összevonása az új `CFA4-SHADERS-001.md` projektfájlba?
 
-## 6. Változásnapló
+## 6. Shader-pack téma: a Cinema Shader Pack-funkciók bővítése (2026-12-13)
+
+**Kérés (István, 2026-12-13):** a <https://github.com/topics/shader-pack> repói közül azok kiválasztása, amelyekkel a
+Cinema Shader Pack képességei, funkciói érdemben bővíthetők, és terv hozzá.
+
+### 1. Kiindulópont
+
+- **Cinema Shader Pack upstream:** 2024-04-27 óta nincs változás (fej `37a0b0c`, egyetlen ág, címke és kiadás nincs,
+  licenc változatlan). Az 1. fejezet S1–S5 munkája érvényes, nem kell módosítani.
+- **A Cinema Shader Pack-funkciókör a CFA4-ben:** sztereó 3D (Swap Eyes, Stereo to 2D, Stereo Parallax), geometria
+  (Corner Pin, Six-Point Pin), HDR → SDR (csak a színkezelés automatikus BT.2390 tónusleképezése), Gamma, Reframe,
+  vetítési mpv shaderek (projektorkonvergencia, fekete sáv kitöltés, foltkorrekció, ScreenXizer), Bottomizer (H8).
+- **Hiány a csomaghoz képest:** a Cinema Shader Packnak négy HDR → SDR változata van (alap, „vibrant”, túlexponálás,
+  S-Log), a CFA4-ben csak egy, nem választható görbe van, és nincs önálló, klipre tehető tónusleképező effekt. A
+  vetítési oldalon nincs élesítés, amely felskálázott (2K → 4K) képnél nem csenget és nem vág le.
+
+### 2. A téma 13 repója
+
+A GitHub keresés (`topic:shader-pack`) 13 repót ad. Szinte mind Minecraft-játékshader; a legtöbb effektjük mélységi
+pufferre (depth), normálra vagy a játék fényforrásaira épül, ami videón nincs. Csak a kép alapján dolgozó
+utófeldolgozó lépések vihetők át.
+
+| # | Repó | Licenc | Mi ez | Döntés |
+|---|---|---|---|---|
+| 1 | [Salt-555/SaltVanillaPlusShader](https://github.com/Salt-555/SaltVanillaPlusShader) | MIT | WGSL, Horizon; ACES- és AgX-tónusgörbe | **Felhasználva (SP1):** az ACES-illesztés ötlete. Az AgX-polinom forrása („Minimal AgX”) bizonytalan licencű, nem vesszük át |
+| 2 | [stealer0002/lumora](https://github.com/stealer0002/lumora) | MIT | WGSL, Horizon; puha filmes görbe: csatornánkénti és világosság szerinti leképezés keverése (színtartó csúcsfények) | **Felhasználva (SP1):** port fejléccel és átvett-kód sorral |
+| 3 | [Perdume/meridian-shaders](https://github.com/Perdume/meridian-shaders) | MIT | WGSL, Horizon; kontrasztadaptív élesítés (AMD CAS ötlete), ACES, színhőmérséklet, vignetta, szemcse | **Felhasználva (SP2):** az adaptív élesítés. A többi megvan a CFA4-ben |
+| 4 | [hildlabs/horizon-shaders](https://github.com/hildlabs/horizon-shaders) | MIT | WGSL, Horizon; bloom, napsugarak, lencsecsillogás, vignetta | Nem kell: Glow, Volumetric Rays, Lens Flare, Glint, Vignette megvan; a napsugár mélységet használ |
+| 5 | [VEKIIXX/KEFS-SIMPLICITY-SHADER](https://github.com/VEKIIXX/KEFS-SIMPLICITY-SHADER) | saját („Licença Aberta…”), nem szabványos | WGSL; körvonal, grade | Kizárva: bizonytalan licenc (R4.3), a körvonal mélységre épül |
+| 6 | [Stink-O/orbital-laser](https://github.com/Stink-O/orbital-laser) | MIT | játékmod, világtorzító shaderek | Nem releváns: a torzítások a játék geometriáját mozgatják, nem a képet |
+| 7 | [d0mkaaa/solstice](https://github.com/d0mkaaa/solstice) | „All rights reserved” | GLSL, OptiFine/Iris | Kizárva: zárt (R3.2) |
+| 8 | [Eldeston/ESTN-Shaders](https://github.com/Eldeston/ESTN-Shaders) | GPL-3.0-or-later | HLSL, Bedrock; ég, csillagok, víz | Nem releváns: világrenderelés, nem képfeldolgozás |
+| 9 | [Maseshi/Comoji](https://github.com/Maseshi/Comoji) | MIT | Bedrock erőforráscsomag | Nem releváns |
+| 10 | [DZXH-TX/LocaleSmith](https://github.com/DZXH-TX/LocaleSmith) | Apache-2.0 | MI-alapú modfordító (Windows) | Nem releváns (és MI) |
+| 11 | [StitchPatronStation/Minecraft-Shader-Pack-Mod-Loader](https://github.com/StitchPatronStation/Minecraft-Shader-Pack-Mod-Loader) | nincs | Windows-indító | Kerülendő: licenc nélküli, bináris telepítő jellegű |
+| 12 | [noombook/MINECRAFT-SHADERS-Free](https://github.com/noombook/MINECRAFT-SHADERS-Free) | nincs | „automatikus telepítő” | Kerülendő: licenc nélküli telepítő, gyanús |
+| 13 | [IntersectScholar/Forever-Skies-…](https://github.com/IntersectScholar/Forever-Skies-Shader-Pack-Speedrun-Timer-Camera-Control-Fram) | nincs | játékidőzítő | Kerülendő: licenc nélküli, nem releváns |
+
+**Ami végig nem vihető át videóra:** árnyék, SSAO/GTAO, globális megvilágítás, mélységélesség és mozgási elmosás
+mélységből, TAA, köd, víz, felhők. A CFA4-ben már meglévő megfelelők miatt nem javaslom: bloom (Glow), napsugár
+(Volumetric Rays), lencsecsillogás (Lens Flare, Glint), vignetta, filmszemcse, színhőmérséklet, kromatikus aberráció
+(RGB Split), éjszakai kék eltolás (Lumetri „Day for night” preset), FXAA (videón nincs lépcsős él).
+
+### 3. Javasolt tételek
+
+Mindegyik saját kód, CPU-referencia + WGSL + paritásteszt, 32 nyelvű i18n, menüből elérhető, egy tétel = egy PR friss
+`main`-ből, „Ready for review” + „Gazda: …” issue. MIT-forrásból portolt résznél megmarad a fejléc, és ugyanabban a
+commitban sor kerül az átvett-kód nyilvántartásba (R3.1).
+
+#### SP1 – Tone Map (HDR → SDR) effekt
+
+- **Menü:** Video Effects ▸ Color Correction ▸ Tone Map. Effektazonosító: `tone_map` (`CFA4_OWN`).
+- **Mit tud:** a klipre tehető, választható görbéjű tónusleképezés, a Cinema Shader Pack HDR → SDR változatainak
+  megfelelője:
+  - *Curve:* BT.2390 (a meglévő `cfa4_color::bt2390_eetf` hívásával, a színkezelés kódja nem változik), ACES filmic
+    (Narkowicz 2015 nyilvános racionális illesztése), Soft filmic (lumora, MIT: csatornánkénti és világosság szerinti
+    görbe keveréke).
+  - *Exposure* (fényértékben), *White point* (nit vagy relatív).
+  - *Hue preservation* 0–100%: 100% = a görbe max(R,G,B)-re vagy világosságra, arányként (színtartó, mint a csomag
+    „hue retain”); 0% = csatornánként (élénkebb, mint a csomag „vibrant”).
+  - *Highlight desaturation:* a legfényesebb színek a saját világosságuk felé halványulnak (a csomag
+    „túlexponálás” változatának megfelelője).
+- **Nem része:** AgX (a terjedő „Minimal AgX” polinom forrásának licence bizonytalan; R4.3). Ha később tisztázott
+  licencű AgX-leírás lesz, külön tételként jöhet. S-Log bemenet: a meglévő színkezelés (log-forrás) dolga, nem ez az
+  effekt.
+- **Kockázat:** az effektlánc munkaterét (lineáris vagy gamma) a megvalósítás első lépésében ellenőrzöm; ha nem
+  lineáris, az effekt a projekt munkaterének átviteli függvényével linearizál és vissza. A `crates/color`-hoz nem
+  nyúlok; ha mégis kellene, megállok és jelzem (R1.4).
+
+#### SP2 – Adaptive Sharpen effekt + vetítési mpv shader
+
+- **Menü:** Video Effects ▸ Blur & Sharpen ▸ Adaptive Sharpen. Effektazonosító: `adaptive_sharpen` (`CFA4_OWN`).
+- **Mit tud:** kontrasztadaptív élesítés (AMD CAS nyilvános elve; meridian-shaders, MIT): ahol a környezetben már nagy a
+  kontraszt, kevésbé élesít, így nincs csengés és vágás. Paraméter: *Amount*, *Limit* (vágásvédelem). A meglévő
+  Sharpen / Unsharp Mask mellett ez a felskálázott anyaghoz való változat.
+- **mpv:** `packaging/mpv-shaders/cfa4-adaptive-sharpen.glsl` a meglévő négy vetítési shader mellé (2K anyag 4K
+  vetítőn), `//!PARAM`-okkal; a README táblázata és a `python/tests/test_mpv_shaders.py` libplacebo-renderteszt bővül.
+
+### 4. Rend és szabályok
+
+- **Sorrend:** SP1, majd SP2, egymás után. A „Valósítsd meg a shader terveket” szál H1–H8 PR-jai még nyitottak; a
+  közös fájlokba (`effect/vfx.rs`, `gpufx.rs`, `fx.wgsl`, `i18n/*.tsv`) csak saját sorokat adok, a H-ágaktól eltérő
+  horgonyoknál, és minden PR előtt próbaösszefésülést futtatok a nyitott H-ágakkal.
+- **Nyitott PR-ok:** most 98 nyitott PR van (R1.11 küszöb: 30); a fejlesztés csak a kifejezett kérésedre indul.
+- **Fizikai teszt:** a referenciagépes mérés (1080p/4K, CPU és GPU) mindkét tételnél a
+  `docs/development/deferred-physical-tests.md` listára kerül.
+- **Nem AI:** egyik tétel sem MI-alapú.
+
+### Döntés
+
+Jóváhagyva (tulajdonos, 2026-12-13, „jóváhagyom véglegesítsd és mehet a fejlesztés”): az SP1, majd az SP2 ebben a
+sorrendben; az AgX kimarad, amíg nincs tisztázott licencű forrás; a fejlesztés a 30 feletti nyitott PR-szám mellett is
+indul.
+
+## 7. Változásnapló
 
 | Dátum | Változás | Jóváhagyás |
 |---|---|---|
@@ -490,3 +585,5 @@ Bypass (megvan), Technicolor (≈ Lumetri preset). Ha ezek közül valamelyiket 
 | 2026-11-15 | Datamosh terv (3. fejezet), DM0–DM4 | tulajdonos, 2026-11-15 |
 | 2026-12-06 | Repó-értékelések összefoglalója (4. fejezet) | tulajdonos, 2026-12-06 |
 | 2026-12-12 | T0: a négy tervfájl összevonása ebbe a fájlba (R1.14b); 5. fejezet: hátralék H1–H8 | tulajdonos, 2026-12-12 |
+| 2026-12-13 | Cinema Shader Pack upstream-ellenőrzés: 2024-04-27 óta nincs változás (fej `37a0b0c`, címke és kiadás nincs, licenc változatlan); az 1. fejezet munkája érvényes, módosítás nem kell | tulajdonos, 2026-12-13 |
+| 2026-12-13 | 6. fejezet: a github.com/topics/shader-pack 13 repójának értékelése; SP1 Tone Map, SP2 Adaptive Sharpen + mpv shader | tulajdonos, 2026-12-13 |

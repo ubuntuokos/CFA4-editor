@@ -6077,3 +6077,9 @@ export.summary	Low	matala
 	Service name	Palvelun nimi
 	Service provider	Palvelun tarjoaja
 	Timestamps	Aikaleimat
+	HSL Qualifier	HSL-kvalifioija
+	Lightness Min	Vähimmäisvaaleus
+	Lightness Max	Enimmäisvaaleus
+	Keep Selection	Säilytä valinta
+	Remove Selection	Poista valinta
+	Matte View	Matta-näkymä

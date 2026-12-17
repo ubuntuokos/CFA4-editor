@@ -64,9 +64,13 @@ The file is opened with CFA4's own demuxers (`cfa4-media`, `cfa4-codecs`) and re
 For **MP4 / MOV** (the containers CFA4 exports H.264, HEVC and AV1 to) QC also reads the sample
 index and decodes every video and audio sample with CFA4's software decoders, sample by sample,
 so a damaged picture is reported at its frame and time code instead of being concealed as
-playback would. A decoder that crashes on a sample is reported as a decode error. Other
-containers get the stream checks; the sample-level checks report NOT_RUN ("sample-level analysis
-covers MP4 / MOV only"). A stream with no decoder in this build (for example an AV1 profile the
+playback would. A decoder that crashes on a sample is reported as a decode error. Every
+other container (MXF, Matroska, …) is decoded through the same playback reader the editor uses:
+each picture and each audio block is decoded and measured (picture and audio checks, `integrity.decode`,
+`integrity.frameCount`), so a damaged picture is reported at its frame. The checks that read the
+MP4 sample index itself (timestamps, container duration and A/V sync, `tmcd` timecode, subtitle
+counts) still report NOT_RUN there ("sample-level analysis covers MP4 / MOV only"); the
+format-specific MXF index and metadata checks (AS-11, MCA labels) are separate TV-F1 items. A stream with no decoder in this build (for example an AV1 profile the
 decoder does not support) makes `integrity.decode` NOT_RUN, never PASS.
 
 | Check | Looks at |
@@ -102,6 +106,7 @@ every track.
 | `video.black` | black pictures: 98 % of the luma at most 10 % above black (as `ffmpeg blackdetect`). Runs inside the programme WARN with start and end; black at the very start or end (fades, slates) is counted in the detail only; an all-black file FAILs |
 | `video.scan` | declared field order against measured combing (a line differs from both neighbours in the same direction by more than 24 of 255 levels at 0.5 % of the sampled pixels). A stream declared progressive with combing in at least 10 % of the pictures, or declared interlaced without any combing, WARNs; 16-bit pictures are not measured (NOT_RUN when none can be) (TV-F1, TV-02) |
 | `video.frozen` | a frozen picture: consecutive pictures whose mean luma difference (64×36 grid) is at most 0.5 of 255 levels, held for 2 s or more (50 pictures when there are no presentation times). Black pictures are left to `video.black`. Each run WARNs with start and end; a pre-screen to look at, not a verdict (stills and slates are legitimate). Not in a built-in profile yet: name it in a profile (TV-F1) |
+| `video.flash` | flash pre-screen by the public ITU-R BT.1702 / Ofcom rule, on the whole picture's mean relative luminance (64×36 grid, gamma 2.4 undone): a swing of 0.10 or more is a transition, two opposing transitions whose darker level is below 0.80 are a flash, more than 3 flashes in any 1 s WARN (start and end of the stretch). **Information, not certification**: no area weighting, no red-flash or spatial-pattern test yet (follow-up); certified checking needs an external tool. Optional in both built-in profiles |
 | `video.clipBlack`, `video.clipWhite` | share of luma samples beyond the EBU R 103 limits, −1 % and 103 % (8-bit limited range: below 13.8, above 241.6; full range: the first and last code), %. The worst picture is an event |
 | `video.contactSheet` | 12 evenly spaced pictures in a 4-column PNG for the human review; the detail lists their frames and time codes and the PNG's SHA-256 (`--contact-sheet` writes it, and the path goes in the detail) |
 | `video.referenceSsim` | NOT_RUN: needs the preview reference frames the engine supplies (stage E) |
