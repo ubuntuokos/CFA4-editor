@@ -595,7 +595,8 @@ pub struct Session {
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
-    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written.
+    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written. Shared with the
+    /// `ApprovalPort` adapter (`ai_jobs_approval::LedgerApprovalPort`) that the job loop reads.
     pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
     /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
@@ -1646,6 +1647,8 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 
 #[cfg(test)]
 mod aaf_omf_tests;
+#[cfg(test)]
+mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
 #[cfg(test)]
