@@ -76,6 +76,26 @@ Következmények:
 
 ---
 
+## 3.1 Vendoring provenance (WP5 adapter)
+
+A `cfa4-ai-jobs` és a `cfa4-ai-runtime-api` crate-ek a `CFA4-AI_modules` repóból vendorozott pillanatképként kerültek az editor repóba, hogy ne legyen Cargo git-függőség (F1-02 kapu zöld).
+
+| Tétel | Érték |
+|---|---|
+| Forrás-repó | `https://github.com/ubuntuokos/CFA4-AI_modules` |
+| Forrás-commit | `e9484245725a759fb1ba5c6e889e05d599e3230d` |
+| Vendored crate-ek | `cfa4-ai-jobs`, `cfa4-ai-runtime-api` |
+| Vendor script | `scripts/dev/vendor_ai_jobs.py` (byte-for-byte másolás + Cargo.toml adaptálás) |
+| Manifest fájlok | `vendor/cfa4-ai/cfa4-ai-jobs/SOURCE_MANIFEST.json`, `vendor/cfa4-ai/cfa4-ai-runtime-api/SOURCE_MANIFEST.json` (SHA-1 hash-okkal) |
+| Vendored cél | `vendor/cfa4-ai/` |
+| Használat | csak `cfa4-engine` ApprovalPort adapterhez (`LedgerApprovalPort`, `crates/engine/src/ai_jobs_approval.rs`) |
+| Nem vendored (editor saját) | `cfa4-audit` (editor saját crate, nem duplikálódik a Cargo.lockban) |
+| Nem változott | `ai-service`, `ai-store` (AI_modules-ban maradt) |
+
+A manifest fájlok rögzítik a forrás-commitot és minden fájl SHA-1 hash-ét, így a vendored kód eredete ellenőrizhető.
+
+---
+
 ## 4. A crate tartalma (modulok)
 
 | Modul | Tartalom | Mire épül |
