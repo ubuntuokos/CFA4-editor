@@ -5,9 +5,11 @@ L3). Plan and owner decisions: [plans/MEDIA-QC-2026-10-27.md](plans/MEDIA-QC-202
 
 QC reads media and writes its own report. It never changes a project, a timeline or render
 settings, needs no cloud service, and runs on the CPU (a GPU path is optional). Measurements
-use CFA4's own demuxers and decoders; an FFmpeg cross-check stays `NOT_RUN` until the
-`cfa4-ffmpeg` backend is wired in. The backend exists now, but the wiring (layers, router) needs its
-own owner-approved plan ([ADR 0005](adr/ADR-0005-media-backends.md)).
+use CFA4's own demuxers and decoders. An optional **second opinion** from FFmpeg (the `crosscheck.*`
+checks, below) compares a second, independent reading of the file with the own one; it needs a build
+with the `ffmpeg` feature and is `NOT_RUN` otherwise
+([ADR 0005](adr/ADR-0005-media-backends.md), section 8 of the
+[plan](plans/MEDIA-QC-2026-10-27.md)).
 
 Status: stages A–G of the plan are on `main` (report schema, profiles, input, integrity, audio and picture checks,
 `cfa4-cli qc`, the engine's `qc.*` commands, the export queue's QC state and the Qt 6 Quality
@@ -128,6 +130,31 @@ or time code). Ids are part of the report format and are never renamed.
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
 | picture | `video.contactSheet`, `video.black`, `video.scan`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+| second opinion | `crosscheck.streams`, `crosscheck.duration` (ms), `crosscheck.frameCount` (frames), `crosscheck.loudness` (LU) |
+
+### Second opinion (`crosscheck.*`)
+
+A second media engine reads the file too, and the checks compare its reading with CFA4's own. The
+engine is FFmpeg, in process through `cfa4-ffmpeg` and the router (task `qc.crosscheck`, never the
+`ffmpeg` command; ADR 0005). `cfa4-qc` (L3) only knows the `CrossCheck` trait; `cfa4-ffmpeg`
+implements and registers it with `cfa4_ffmpeg::register()`. FFmpeg supplies samples only: the
+loudness is still measured by CFA4's own meter, so a difference is a difference between decoders.
+
+| Check | Compares | Verdict |
+|---|---|---|
+| `crosscheck.streams` | stream count, kind, codec (names are mapped: `H.264` is `h264`), size, audio channels, sample rate | any difference FAILs |
+| `crosscheck.duration` | the engines' durations, ms | within one frame PASS, two WARN, more FAIL |
+| `crosscheck.frameCount` | decoded pictures | any difference FAILs |
+| `crosscheck.loudness` | integrated loudness of the second decode against the QC's own, LU | 0.1 PASS, 0.5 WARN, more FAIL |
+
+The checks are `optional` in the built-in profiles (v2), so a failing cross-check is a WARN and a
+build without FFmpeg stays complete. They are **never PASS without a second reading**: no `ffmpeg`
+feature in the build, FFmpeg switched off (Settings ▸ Media Backends; `cfa4-cli qc` reads the
+switch from the data directory's `preferences.json`), a refused FFmpeg version, a file FFmpeg
+cannot decode, a crash inside FFmpeg or a cancelled run give `NOT_RUN` with the reason (a file
+FFmpeg alone cannot open is a finding). The report's `tools.ffmpeg` names the FFmpeg version when
+the second reading ran, otherwise it is `null`. Two correct decoders can differ (for example on
+lossy audio), which is why the loudness bound is wider than the 0.1 LU of the measurement oracle.
 
 ### Caption QC (module `cfa4_qc::captions`, TV-F1d)
 
@@ -154,11 +181,11 @@ global threshold: loudness and picture bounds always come from the profile chose
 export's purpose. Unknown keys and unknown check ids are errors. Raise `version` whenever a
 bound changes; a report records the profile's id, version and the SHA-256 of its file.
 
-Built-in: [`delivery-web`](../crates/qc/profiles/delivery-web.toml) (v1): online platforms,
+Built-in: [`delivery-web`](../crates/qc/profiles/delivery-web.toml) (v2, v1 plus the optional `crosscheck.*` checks): online platforms,
 loudness −15…−13 LUFS (warn to −16…−12), true peak ≤ −1 dBTP (warn to 0), frame count exact,
 duration and A/V end within one frame at 23.976 fps.
 
-[`broadcast-ebu-r128`](../crates/qc/profiles/broadcast-ebu-r128.toml) (v1): broadcast delivery by
+[`broadcast-ebu-r128`](../crates/qc/profiles/broadcast-ebu-r128.toml) (v2, with the optional `crosscheck.*` checks): broadcast delivery by
 EBU R 128. Programme loudness −23 LUFS ±0.5 (warn to ±1), true peak ≤ −1 dBTP (no warning band),
 no clipped samples, loudness range reported (optional), frame count exact, duration and A/V end
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
@@ -229,6 +256,12 @@ disk, checks them and saves reviews, and follows each export's QC state in
   profile, without a PASS verdict, because nobody has reviewed the file;
 - FAIL the same file against a render plan with one more frame (`integrity.frameCount`);
 - FAIL a truncated copy (`integrity.decode`).
+
+The packaged FFmpeg must make the second opinion run: `tools.ffmpeg` names the pinned FFmpeg
+major version and `crosscheck.duration`, `crosscheck.frameCount` and `crosscheck.loudness` are PASS or
+WARN (`crosscheck.streams` must have run). With FFmpeg switched off in the preferences
+(`--data-dir` with `{"mediaBackends": {"ffmpeg": false}}`) every `crosscheck.*` is `NOT_RUN`, no
+FFmpeg version is named, and the file still does not PASS.
 
 Each report must also match its exit code, carry `cfa4-qc-report/1` and the profile's SHA-256,
 and leave no half-written temp file behind. The `qc` part of the audit JSON gives the verdicts.
