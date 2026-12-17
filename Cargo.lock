@@ -1227,36 +1227,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cfa4-ai-jobs"
-version = "0.10.0"
-source = "git+https://github.com/ubuntuokos/CFA4-AI_modules?rev=e9484245725a759fb1ba5c6e889e05d599e3230d#e9484245725a759fb1ba5c6e889e05d599e3230d"
-dependencies = [
- "async-trait",
- "cfa4-ai-runtime-api",
- "cfa4-audit 0.10.0 (git+https://github.com/ubuntuokos/CFA4-AI_modules?rev=e9484245725a759fb1ba5c6e889e05d599e3230d)",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "toml",
-]
-
-[[package]]
-name = "cfa4-ai-runtime-api"
-version = "0.10.0"
-source = "git+https://github.com/ubuntuokos/CFA4-AI_modules?rev=e9484245725a759fb1ba5c6e889e05d599e3230d#e9484245725a759fb1ba5c6e889e05d599e3230d"
-dependencies = [
- "async-trait",
- "serde",
- "serde_json",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
-]
-
-[[package]]
 name = "cfa4-alsa-announce"
 version = "0.10.0"
 dependencies = [
@@ -1334,16 +1304,6 @@ dependencies = [
 [[package]]
 name = "cfa4-audit"
 version = "0.10.0"
-dependencies = [
- "serde_json",
- "sha2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "cfa4-audit"
-version = "0.10.0"
-source = "git+https://github.com/ubuntuokos/CFA4-AI_modules?rev=e9484245725a759fb1ba5c6e889e05d599e3230d#e9484245725a759fb1ba5c6e889e05d599e3230d"
 dependencies = [
  "serde_json",
  "sha2",
@@ -1874,13 +1834,11 @@ dependencies = [
 name = "cfa4-engine"
 version = "0.10.0"
 dependencies = [
- "async-trait",
  "base64 0.23.1",
- "cfa4-ai-jobs",
  "cfa4-approval",
  "cfa4-atracenc",
  "cfa4-audio-dsp",
- "cfa4-audit 0.10.0",
+ "cfa4-audit",
  "cfa4-auro",
  "cfa4-captions",
  "cfa4-cfx",
@@ -1943,8 +1901,6 @@ dependencies = [
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
- "tokio",
- "tokio-util",
  "web-time",
 ]
 
@@ -3006,7 +2962,7 @@ dependencies = [
 name = "cfa4-store"
 version = "0.10.0"
 dependencies = [
- "cfa4-audit 0.10.0",
+ "cfa4-audit",
  "cfa4-captions",
  "cfa4-media",
  "cfa4-mi",
