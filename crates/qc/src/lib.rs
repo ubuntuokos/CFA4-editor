@@ -32,6 +32,7 @@ pub mod catalog;
 pub mod checks;
 pub mod crosscheck;
 pub mod expect;
+pub mod flash;
 pub mod hash;
 pub mod inspect;
 pub mod patterns;

@@ -46,10 +46,12 @@ pub enum Format {
     Ttml,
     /// DFXP (TTML1).
     Dfxp,
+    /// Advanced SubStation Alpha (`.ass`; `.ssa` is read too).
+    Ass,
 }
 
 impl Format {
-    pub const ALL: [Format; 7] = [Format::Srt, Format::WebVtt, Format::Scc, Format::Mcc, Format::Stl, Format::Ttml, Format::Dfxp];
+    pub const ALL: [Format; 8] = [Format::Srt, Format::WebVtt, Format::Scc, Format::Mcc, Format::Stl, Format::Ttml, Format::Dfxp, Format::Ass];
     pub fn name(self) -> &'static str {
         match self {
             Format::Srt => "SubRip (SRT)",
@@ -59,6 +61,7 @@ impl Format {
             Format::Stl => "EBU STL",
             Format::Ttml => "TTML (IMSC1)",
             Format::Dfxp => "DFXP (TTML1)",
+            Format::Ass => "Advanced SubStation Alpha (ASS)",
         }
     }
     pub fn extension(self) -> &'static str {
@@ -70,6 +73,7 @@ impl Format {
             Format::Stl => "stl",
             Format::Ttml => "ttml",
             Format::Dfxp => "dfxp",
+            Format::Ass => "ass",
         }
     }
     pub fn from_name(s: &str) -> Option<Format> {
@@ -81,6 +85,7 @@ impl Format {
             "stl" | "ebu-stl" | "ebustl" | "ebu" => Some(Format::Stl),
             "ttml" | "imsc" | "imsc1" | "xml" => Some(Format::Ttml),
             "dfxp" => Some(Format::Dfxp),
+            "ass" | "ssa" => Some(Format::Ass),
             _ => None,
         }
     }
@@ -182,6 +187,9 @@ pub fn detect(bytes: &[u8], ext: Option<&str>) -> Option<Format> {
     if head.starts_with("WEBVTT") {
         return Some(Format::WebVtt);
     }
+    if head.starts_with("[Script Info]") {
+        return Some(Format::Ass);
+    }
     if head.starts_with("Scenarist_SCC") {
         return Some(Format::Scc);
     }
@@ -199,7 +207,7 @@ pub fn detect(bytes: &[u8], ext: Option<&str>) -> Option<Format> {
     match ext.as_deref() {
         Some("srt") if has_arrow_timing || head.is_empty() => Some(Format::Srt),
         Some("vtt") if has_arrow_timing => Some(Format::WebVtt),
-        Some("srt" | "vtt" | "scc" | "mcc" | "stl" | "ttml" | "dfxp" | "xml") => None,
+        Some("srt" | "vtt" | "scc" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml") => None,
         _ if has_arrow_timing => Some(Format::Srt),
         _ => None,
     }
@@ -217,6 +225,7 @@ pub fn parse(bytes: &[u8], format: Format) -> Result<Document> {
         Format::Scc => scc::parse(&text),
         Format::Mcc => mcc::parse(&text),
         Format::Ttml | Format::Dfxp => ttml::parse(&text),
+        Format::Ass => ass::parse(&text).map(|a| ass::to_document(&a)),
         Format::Stl => stl::parse(bytes),
     }
 }
@@ -247,6 +256,7 @@ pub fn write(doc: &Document, format: Format, opts: WriteOptions) -> Vec<u8> {
         Format::Stl => stl::write(doc, opts.rate),
         Format::Ttml => ttml::write(doc, ttml::Flavor::Imsc1, opts.rate, "en").into_bytes(),
         Format::Dfxp => ttml::write(doc, ttml::Flavor::Dfxp, opts.rate, "en").into_bytes(),
+        Format::Ass => ass::write(&ass::from_document(doc)).text.into_bytes(),
     }
 }
 
@@ -389,6 +399,7 @@ mod tests {
         assert_eq!(detect(b"WEBVTT\n\n00:01.000 --> 00:02.000\nhi\n", Some("vtt")), Some(Format::WebVtt));
         assert_eq!(detect(b"1\n00:00:01,000 --> 00:00:02,000\nhi\n", Some("srt")), Some(Format::Srt));
         assert_eq!(detect(b"Scenarist_SCC V1.0\n\n00:00:00;00\t9420\n", Some("scc")), Some(Format::Scc));
+        assert_eq!(detect(b"[Script Info]\nScriptType: v4.00+\n", Some("ass")), Some(Format::Ass));
         assert_eq!(detect(b"hello", Some("srt")), None);
         assert_eq!(detect(b"<xml/>", None), None);
         assert_eq!(detect(b"File Format=MacCaption_MCC V1.0\n", Some("mcc")), Some(Format::Mcc));

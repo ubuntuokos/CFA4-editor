@@ -36,6 +36,11 @@ fn a_shotcut_import_is_one_undo_step_and_survives_save_and_reopen() {
     let unknown = entries.iter().find(|e| e["message"].as_str().is_some_and(|m| m.contains("unknownThing"))).unwrap_or_else(|| panic!("{r}"));
     assert_eq!(unknown["class"], "unsupported");
     assert!(unknown["location"].as_str().is_some_and(|l| l.contains("video track 1")), "{unknown}");
+    let target = &unknown["target"];
+    assert_eq!(target["sequence"], imported["sequences"][0], "{unknown}");
+    assert_eq!(target["kind"], "video", "{unknown}");
+    assert_eq!(target["track"], 0, "{unknown}");
+    assert!(target["time"].is_i64() || target["time"].is_u64(), "{unknown}");
     let imported_project = s.project.clone();
     assert_ne!(*imported_project, *before);
     // one undo step: the project is the one before the import, byte for byte
