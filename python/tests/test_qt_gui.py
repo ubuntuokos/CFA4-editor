@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 33  # every category of prefs.schema (Control Surfaces, ADR-0012, included) and the Qt-only pages (CFA4-SETTINGS-HW-002 onward)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 35  # the 27 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 8 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -14962,7 +14962,8 @@ def test_smart_cut_plan_text_names_the_audio():
 
 
 def test_smart_cut_default_output_keeps_mpeg_streams():
-    """An MPEG program or transport stream is cut into one of the same kind (WP-09c)."""
+    """An MPEG program or transport stream is cut into one of the same kind (WP-09c); Matroska
+    and WebM keep their container (R2-06)."""
     from cfa4_qt.panels.smart_cut import default_output
 
     assert default_output("/a/clip.mp4") == "/a/clip_cut.mp4"
@@ -14971,7 +14972,8 @@ def test_smart_cut_default_output_keeps_mpeg_streams():
     assert default_output("/a/clip.m2ts") == "/a/clip_cut.m2ts"
     assert default_output("/a/clip.mpg") == "/a/clip_cut.mpg"
     assert default_output("/a/VTS_01_1.VOB") == "/a/VTS_01_1_cut.mpg"
-    assert default_output("/a/clip.mkv") == "/a/clip_cut.mp4"
+    assert default_output("/a/clip.mkv") == "/a/clip_cut.mkv"
+    assert default_output("/a/clip.webm") == "/a/clip_cut.webm"
     assert default_output("/a/clip") == "/a/clip_cut.mp4"
 
 
