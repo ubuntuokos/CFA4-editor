@@ -1,6 +1,6 @@
 # CFA4-AI-JOBS-001 – a `cfa4-ai-jobs` crate terve
 
-> **Állapot:** TERVJAVASLAT 1.2-draft (tulajdonosi jóváhagyásra vár) · **Dátum:** 2026-12-14 · **Jelleg:** terv. Kódot nem módosít, folyamatot nem indít, crate-et nem hoz létre.
+> **Állapot:** JÓVÁHAGYVA (István, 2026-12-14: „jóváhagyom véglegesítsd”, [CFA4-AI_modules#236](https://github.com/ubuntuokos/CFA4-AI_modules/pull/236); megerősítve 2026-12-15); 1.2. A D9 döntés beírva 2026-12-15-én ([CFA4-AI_modules#241](https://github.com/ubuntuokos/CFA4-AI_modules/pull/241)). A jóváhagyás a tervre vonatkozik, nem a crate indítására: a kapukat a 7., a D1-et a 12. pont tartalmazza. · **Dátum:** 2026-12-14 · **Jelleg:** terv; a `main`-en csak a WP0 réteghely van ([CFA4-AI_modules#241](https://github.com/ubuntuokos/CFA4-AI_modules/pull/241)), a crate kódja még nincs.
 > **Példányok:** ez a fájl a `ubuntuokos/CFA4-AI_modules` és a `ubuntuokos/CFA4-editor` repó `docs/plans/` mappájában él, azonos tartalommal. A szinkront kézzel kell tartani; ha a két példány eltér, a frissebb a mérvadó (tulajdonosi döntés, 2026-12-14).
 > **Alap:** `CFA4-PRAISONAI-AGENT-001-ERTEKELES` (2026-12-14), `CFA4-AI_modules` @ `3e2dc5e` (2026-12-14), `CFA4-editor` @ `main` (2026-12-14), `ADR-0008-ai-processing-layer.md`, `ADR-0017-context-budget.md`, `CFA4-PG-ALLAPOT-ES-ELOREHOZAS-2026-11-27.md`, `CFA4-DATA-PG-001-1.0.md`, `CFA4-TASKSTORE-PG-001.md`.
 > **Beolvasztva:** a bírálat 4.2 pontjában javasolt `CFA4-AI-AGENT-001`. Nem készül külön agent-terv; az agent-réteg a 10. pont.
@@ -123,6 +123,7 @@ succeeded | failed | cancelled | paused | cancelling
   *Kész, ha:* `cargo xtask layers` zöld. *Állapot:* D9 eldöntve (D-I), a LAYERS/SAME_LAYER sor és az architektúra-sor bejegyezve.
 - **WP1 – Típusok és manifest.** `AiJobSpec`, `AgentManifest`, `AgentStage`, `Step`.
   *Kész, ha:* ismeretlen mező, ismeretlen eszköz-id, hiányzó modell, rossz korlát elutasítva stabil hibakóddal.
+  *Állapot:* a crate létrejött (`crates/ai-jobs`), a négy típus és a manifest-validálás kész, stabil `AIJOB_*` hibakóddal; a tesztek zöldek.
 - **WP2 – Tervezés a queue-hoz.** `ExecutionPath`-ok a manifestből, `Job`, döntés-leképezés `Run`/`Wait`/`NeedsApproval`/`Unavailable`.
   *Kész, ha:* `Wait` → `waiting`, `NeedsApproval` → `PENDING_REVIEW`, `Unavailable` → `block` indoklással.
 - **WP3 – Döntési hurok.** `submit`/`submit_stream`/`cancel_job` fölött, hamis runtime-nal.

@@ -6078,3 +6078,9 @@ export.summary	Low	nizka
 	Service name	Ime storitve
 	Service provider	Ponudnik storitve
 	Timestamps	Časovne oznake
+	HSL Qualifier	Kvalifikator HSL
+	Lightness Min	Najmanjša svetlost
+	Lightness Max	Največja svetlost
+	Keep Selection	Ohrani izbiro
+	Remove Selection	Odstrani izbiro
+	Matte View	Pogled mata
