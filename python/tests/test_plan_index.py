@@ -150,16 +150,43 @@ def test_an_expired_exception_is_not_valid(tmp_path: Path) -> None:
     assert len(CHECK.valid_exceptions(root, "cfa4-plan-index", 42, early)[1]) == 1
 
 
-def test_a_check_name_or_cargo_gate_exception_is_valid_and_a_typo_is_an_error(tmp_path: Path) -> None:
+def test_a_check_name_exception_is_valid_and_a_typo_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _exceptions(
         root,
-        "- cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
         "- #42 | indok | 2026-12-17 10:00 | nem-datum\n",
     )
     now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
     errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
     assert len(active) == 1 and any("nem-datum" in e for e in errors)
+
+
+def test_an_exception_for_another_check_does_not_match(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(
+        root,
+        "- cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42/cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now) == ([], [])
+
+
+def test_a_pr_scoped_exception_needs_a_known_matching_pr(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(
+        root,
+        "- #42 | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    # Without a known PR only the general check-name entry counts.
+    _errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", None, now)
+    assert [e.target for e in active] == ["cfa4-plan-index"]
+    _errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
+    assert len(active) == 3
 
 
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:

@@ -2,8 +2,14 @@
 
 Ezeket a kivételeket a tulajdonos (Horváth István) adhatja írásban, lejárati idővel; a szabály a
 [`docs/coordination.md`](coordination.md) §2.15-ben van. A fejlesztő vagy a gazda (agent) nem adhat
-magának kivételt. A lejárt kivétel nem érvényes: az ellenőrzés utána újra piros lesz. A kivételt a
-`cfa4-plan-index` ellenőrzés (`scripts/ci/check_plan_index.py`) olvassa.
+magának kivételt. A lejárt kivétel nem érvényes: az ellenőrzés utána újra piros lesz.
+
+**Gépileg ma csak a `cfa4-plan-index` ellenőrzés olvassa** (`scripts/ci/check_plan_index.py`). A
+többi ellenőrzés (például a `cargo-check`) nem olvassa a fájlt: azok a CI-ben továbbra is pirosak
+lehetnek. Az ilyen kivételt a gazda **beolvasztás előtt kézzel alkalmazza**: megnézi, hogy a
+kivétel ehhez a PR-hoz és ehhez az ellenőrzéshez szól, érvényes és nem járt le; ha igen, az
+ellenőrzés a §2.15 szerint zöldnek számít, és a gazda ezt a beolvasztás jelentésében rögzíti. Ha a
+kivétel lejárt, a korábban zöld eredmény nem számít: az ellenőrzést újra kell futtatni.
 
 A `## Kivételek` szakasz után minden sor egy kivétel, négy mezővel, `|`-vel elválasztva:
 

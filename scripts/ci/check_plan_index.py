@@ -235,10 +235,11 @@ def _target_matches(target: str, check_name: str, pr: int | None) -> bool:
         return False
     if target.startswith("#"):
         pr_text, _, check_part = target[1:].partition("/")
-        if not pr_text.isdigit() or (pr is not None and int(pr_text) != pr):
+        # A PR-scoped exception needs a known, matching PR; without one it does not count.
+        if not pr_text.isdigit() or pr is None or int(pr_text) != pr:
             return False
-        return check_part in CHECK_NAMES if check_part else True
-    return target in CHECK_NAMES
+        return check_part == check_name if check_part else True
+    return target == check_name
 
 
 def valid_exceptions(

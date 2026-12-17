@@ -171,9 +171,15 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     - A kivételt a [`docs/coordination-exceptions.md`](coordination-exceptions.md) fájl
       `## Kivételek` szakaszába kell felvenni, soronként egyet: `- <cél> | <indoklás> | <a tulajdonos
       szavának helye és ideje> | <lejárat>`. A cél `#<PR-szám>`, `<ellenőrzés neve>` vagy
-      `#<PR-szám>/<ellenőrzés neve>`. A `cfa4-plan-index` ellenőrzés
+      `#<PR-szám>/<ellenőrzés neve>`. Gépileg ma csak a `cfa4-plan-index` ellenőrzés
       (`scripts/ci/check_plan_index.py`) olvassa: ha van érvényes, keltezett kivétel, az adott
-      ellenőrzés zöldnek számít; lejárt kivétel nem érvényes.
+      ellenőrzés zöldnek számít; lejárt kivétel nem érvényes. A többi ellenőrzés kivételét a
+      gazda kézzel alkalmazza a beolvasztás előtt (részletek:
+      [`docs/coordination-exceptions.md`](coordination-exceptions.md)).
+    - **Lejárat-ellenőrzés beolvasztás előtt:** a gazda a beolvasztás előtt a
+      `docs/coordination-exceptions.md` minden szóba jövő sorát az aktuális időponthoz hasonlítja.
+      Ha egy kivétel lejárt, a korábban begyűjtött zöld eredmény nem számít: az ellenőrzést újra
+      kell futtatni. A lejárt kivétel miatt piros ellenőrzéssel a PR nem olvasztható be.
 
 ## 3. A gazda munkamódja (minden `/gazda` hívásnál)
 
@@ -188,7 +194,9 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
    a tulajdonos által ugyanabban a hívásban jóváhagyott PR-okat olvasztja be, **egyenként**,
    vagy a tulajdonos kérésére **egy köteg-PR-ban** (§3a). Más gyűjtő-PR-t nem nyit.
 4. Beolvasztás előtt: a PR ága (köteg esetén a köteg-ág) friss a `main`-nel (`update-branch`),
-   a teljes CI (`cfa4-full-validation`) zöld **azon a fejen**.
+   a teljes CI (`cfa4-full-validation`) zöld **azon a fejen**. Ha a PR zöld eredménye
+   tulajdonosi kivételen alapul (§2.15), a gazda a beolvasztás pillanatában újra ellenőrzi, hogy a
+   kivétel még nem járt-e le; lejárt kivételnél az ellenőrzést újra kell futtatni.
    Ezt a kötelező `full-validation-gate` ellenőrzés technikailag is kikényszeríti (tulajdonosi
    döntés, 2026-10-31): csak akkor zöld, ha minden blokkoló teljes job azon a fejen ténylegesen
    lefutott és zöld. A Qt6 GUI-tesztek a GUI elkészültéig futnak, de nem blokkolnak.
