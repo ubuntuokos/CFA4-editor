@@ -3,6 +3,7 @@
 
 use std::sync::OnceLock;
 
+use cfa4_approval::{Actor, ApprovalStatus as LedgerStatus};
 use cfa4_edit as edit;
 use cfa4_edit::{Edge, TrimMode};
 use cfa4_media::Generator;
@@ -1972,8 +1973,8 @@ fn build() -> Vec<CommandSpec> {
                 let action = str_p(p, "action").ok_or_else(|| bad(C, "need `action` (approve, reject, expire)"))?;
                 let note = str_p(p, "note").unwrap_or("");
                 let to = match action {
-                    "approve" => cfa4_approval::ApprovalStatus::Approved,
-                    "reject" | "expire" => cfa4_approval::ApprovalStatus::Rejected,
+                    "approve" => LedgerStatus::Approved,
+                    "reject" | "expire" => LedgerStatus::Rejected,
                     _ => return Err(bad(C, format!("unknown action `{action}`; use approve, reject or expire"))),
                 };
                 let note = if action == "expire" { if note.is_empty() { "expired".to_string() } else { format!("expired: {note}") } } else { note.to_string() };
@@ -1984,10 +1985,10 @@ fn build() -> Vec<CommandSpec> {
                         Some(status) => status,
                         None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
                     };
-                    if current != cfa4_approval::ApprovalStatus::PendingReview {
+                    if current != LedgerStatus::PendingReview {
                         return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
                     }
-                    ledger.transition(id, version, to, cfa4_approval::Actor::User("person".into()), false, false, &note).map_err(|e| bad(C, e.to_string()))?
+                    ledger.transition(id, version, to, Actor::User("person".into()), false, false, &note).map_err(|e| bad(C, e.to_string()))?
                 };
                 let mut fields = serde_json::Map::new();
                 fields.insert("task_id".into(), json!(id));

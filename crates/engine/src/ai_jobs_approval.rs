@@ -10,7 +10,7 @@
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use async_trait::async_trait;
-use cfa4_ai_jobs::{AiJobsError, ApprovalDecision, ApprovalPort, ApprovalRequest, ApprovalStatus};
+use cfa4_ai_jobs::{AiJobsError, ApprovalDecision, ApprovalPort, ApprovalRequest, ApprovalStatus, AuditChain};
 use cfa4_approval::ApprovalStatus as LedgerStatus;
 use cfa4_approval::{Actor, ApprovalLedger};
 use serde_json::{Map, Value};
@@ -26,41 +26,22 @@ const REVIEW_HASH_DOMAIN: &[u8] = b"cfa4-ai-jobs/step-review/v1";
 /// The hash chain of the `ai.job.approve` decisions, on the `cfa4-audit` rules: an event is a JSON
 /// object with `seq`, `prev_hash`, `action`, the event's fields and `hash`
 /// (`SHA-256("cfa4-audit/v1" || 0x00 || canonical bytes)` over every field except `hash`).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct AiJobAudit {
-    seq: u64,
-    prev_hash: String,
+    chain: AuditChain,
     events: Vec<Value>,
-}
-
-impl Default for AiJobAudit {
-    fn default() -> Self {
-        Self::new()
-    }
 }
 
 impl AiJobAudit {
     /// A new chain at `seq = 1` with the genesis `prev_hash` of `cfa4-audit`.
     pub fn new() -> Self {
-        Self { seq: 1, prev_hash: cfa4_audit::to_hex(&cfa4_audit::GENESIS_PREV_HASH), events: Vec::new() }
+        Self::default()
     }
 
     /// Appends the next event (`seq`, `prev_hash`, `action`, `fields`, `hash`) and returns it.
     /// Fields follow the `cfa4-audit` rules: only integers in the `int64` range, no floats.
-    pub fn next(&mut self, action: &str, fields: Map<String, Value>) -> Result<Value, cfa4_audit::AuditError> {
-        let mut event = Map::new();
-        event.insert("seq".into(), Value::from(self.seq));
-        event.insert("prev_hash".into(), Value::String(self.prev_hash.clone()));
-        event.insert("action".into(), Value::String(action.to_owned()));
-        for (key, value) in fields {
-            event.insert(key, value);
-        }
-        let hash = cfa4_audit::event_hash(&Value::Object(event.clone()))?;
-        let hex = cfa4_audit::to_hex(&hash);
-        event.insert("hash".into(), Value::String(hex.clone()));
-        self.seq = self.seq.saturating_add(1);
-        self.prev_hash = hex;
-        let event = Value::Object(event);
+    pub fn next(&mut self, action: &str, fields: Map<String, Value>) -> Result<Value, AiJobsError> {
+        let event = self.chain.next(action, fields)?;
         self.events.push(event.clone());
         Ok(event)
     }
@@ -101,21 +82,18 @@ impl LedgerApprovalPort {
 }
 
 /// The 64 lower-case hex SHA-256 of the step review (task id, step, tool, input).
-fn content_hash(request: &ApprovalRequest) -> String {
+fn content_hash(request: &ApprovalRequest) -> Result<String, AiJobsError> {
     let mut h = Sha256::new();
     h.update(REVIEW_HASH_DOMAIN);
     h.update([0u8]);
-    let bytes = serde_json::to_vec(request).unwrap_or_default();
+    let bytes = serde_json::to_vec(request).map_err(|e| AiJobsError::Approval(e.to_string()))?;
     h.update(&bytes);
-    cfa4_audit::to_hex(&h.finalize())
+    Ok(cfa4_audit::to_hex(&h.finalize()))
 }
 
 #[async_trait]
 impl ApprovalPort for LedgerApprovalPort {
     async fn request_review(&self, request: &ApprovalRequest) -> Result<ApprovalStatus, AiJobsError> {
-        if request.version == 0 {
-            return Err(AiJobsError::Approval("the step number must be 1 or more".into()));
-        }
         let mut ledger = self.ledger();
         match ledger.status(&request.task_id, request.version) {
             Some(LedgerStatus::Approved) => return Ok(ApprovalStatus::Approved),
@@ -126,7 +104,9 @@ impl ApprovalPort for LedgerApprovalPort {
             None => {}
         }
         // A new review: DRAFT, then PENDING_REVIEW with the run as the actor. Never APPROVED.
-        ledger.register(&request.task_id, request.version, &content_hash(request)).map_err(|e| AiJobsError::Approval(e.to_string()))?;
+        // `register` refuses version 0 and a second content for the same version.
+        let hash = content_hash(request)?;
+        ledger.register(&request.task_id, request.version, &hash).map_err(|e| AiJobsError::Approval(e.to_string()))?;
         ledger
             .transition(&request.task_id, request.version, LedgerStatus::PendingReview, Actor::Run("ai-job".into()), false, false, "step review")
             .map_err(|e| AiJobsError::Approval(e.to_string()))?;
@@ -155,6 +135,6 @@ impl ApprovalPort for LedgerApprovalPort {
 }
 
 /// UTC milliseconds of the system clock.
-pub fn system_now_ms() -> u64 {
+fn system_now_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX)).unwrap_or(0)
 }

@@ -595,7 +595,7 @@ pub struct Session {
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
     /// `cfa4-approval` log, and the only place an `APPROVED` entry is written. Shared with the
     /// `ApprovalPort` adapter (`ai_jobs_approval::LedgerApprovalPort`) that the job loop reads.
-    pub approvals: std::sync::Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
+    pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
     /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -748,7 +748,7 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             expr_trust: Default::default(),
-            approvals: std::sync::Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
+            approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,

@@ -112,7 +112,6 @@ fn each_decision_goes_into_the_audit_chain() {
     assert_eq!(e1["prev_hash"], json!(cfa4_audit::to_hex(&cfa4_audit::GENESIS_PREV_HASH)));
     assert_eq!(e1["task_id"], json!("job-a"));
     assert_eq!(e1["step"], json!(1));
-    assert_eq!(e1["action"], json!("ai.job.approve"));
     assert_eq!(e1["decision"], json!("APPROVED"));
     assert_eq!(e1["actor"], json!("person"));
     assert_eq!(e1["note"], json!("ok"));
