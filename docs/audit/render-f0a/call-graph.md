@@ -277,6 +277,8 @@ graph LR
 | `cfa4-engine/fx_editor.rs` | `cfa4-project` | `EffectInstance`, `Param`, `effect` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-render` | `audio_fx` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/gate.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-engine/gate.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
