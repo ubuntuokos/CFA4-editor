@@ -34,6 +34,7 @@ cfa4-usd-import = { workspace = true }
 cfa4-recipe = { workspace = true }
 cfa4-motion = { workspace = true }
 cfa4-style = { workspace = true }
+cfa4-gate = { workspace = true }
 cfa4-sfx = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
@@ -65,6 +66,7 @@ cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
 cfa4-tts = { workspace = true }
+cfa4-hte = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-tcsync = { workspace = true }
 cfa4-qc = { workspace = true }
