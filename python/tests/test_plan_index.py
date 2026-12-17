@@ -126,6 +126,42 @@ def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
 
 
+def _exceptions(root: Path, body: str) -> None:
+    (root / "docs/coordination-exceptions.md").write_text(
+        f"# Kivételek\n\n## Kivételek\n\n{body}", encoding="utf-8"
+    )
+
+
+def test_a_valid_owner_exception_makes_the_check_green(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x", "CFA4-A-001-F2-TERV.md": "x"})
+    _exceptions(root, "- #42 | indok | https://github.com/o/r/pull/42#issuecomment-1, 2026-12-17 10:00 | 2026-12-18 10:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
+    assert errors == [] and len(active) == 1
+    assert CHECK.valid_exceptions(root, "cfa4-plan-index", 43, now) == ([], [])
+
+
+def test_an_expired_exception_is_not_valid(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(root, "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-17 11:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now) == ([], [])
+    early = CHECK.datetime(2026, 12, 17, 10, 30, tzinfo=CHECK.TIMEZONE)
+    assert len(CHECK.valid_exceptions(root, "cfa4-plan-index", 42, early)[1]) == 1
+
+
+def test_a_check_name_or_cargo_gate_exception_is_valid_and_a_typo_is_an_error(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(
+        root,
+        "- cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42 | indok | 2026-12-17 10:00 | nem-datum\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
+    assert len(active) == 1 and any("nem-datum" in e for e in errors)
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")

@@ -163,6 +163,17 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     [`docs/development/deferred-physical-tests.md`](development/deferred-physical-tests.md)
     listába: mit kell mérni, a parancsot, a helyettesítő (pl. felhős) eredményt és az okot. A
     pótlólagos futtatás után az állapotot írd át, a sort ne töröld.
+15. **Tulajdonosi kivétel kötelező ellenőrzés alól** (tulajdonosi döntés, 2026-12-17). A tulajdonos
+    (Horváth István) írásban, PR-megjegyzésben vagy issue-ban, lejárati idővel megadhat kivételt egy
+    adott PR-re vagy egy adott ellenőrzésre. A kivétel a megadott időpontig érvényes, utána magától
+    lejár, és az ellenőrzés újra piros lesz. A kivétel csak a tulajdonos szava alapján érvényes; a
+    gazda (agent) nem adhat magának kivételt.
+    - A kivételt a [`docs/coordination-exceptions.md`](coordination-exceptions.md) fájl
+      `## Kivételek` szakaszába kell felvenni, soronként egyet: `- <cél> | <indoklás> | <a tulajdonos
+      szavának helye és ideje> | <lejárat>`. A cél `#<PR-szám>`, `<ellenőrzés neve>` vagy
+      `#<PR-szám>/<ellenőrzés neve>`. A `cfa4-plan-index` ellenőrzés
+      (`scripts/ci/check_plan_index.py`) olvassa: ha van érvényes, keltezett kivétel, az adott
+      ellenőrzés zöldnek számít; lejárt kivétel nem érvényes.
 
 ## 3. A gazda munkamódja (minden `/gazda` hívásnál)
 

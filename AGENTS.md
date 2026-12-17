@@ -50,6 +50,7 @@ Jelölés: **[CI]** = gép ellenőrzi, a PR nem olvasztható be nélküle; **[k�
 - **R1.15** Kihagyott fizikai tesztről sort írsz a [`docs/development/deferred-physical-tests.md`](docs/development/deferred-physical-tests.md)-be. [kézi]
 - **R1.16** A saját PR-od ágára csak addig pusholsz, amíg az a tiéd. Ha a tulajdonos másik munkamenetnek adta át (`Átadva:`), vagy a gazda átvette (`Gazda átvette:`), nem pusholsz rá többet, csak megjegyzést írsz (coordination §2.12–2.13). [CI: `cfa4-branch-ownership`]
 - **R1.17** A gazdát csak a tulajdonos jelöli ki (`/gazda`). Fejlesztő munkamenet nem lép gazda szerepbe, a gazda pedig csak a tulajdonos utasítására cselekszik. [kézi]
+- **R1.18** A tulajdonos írásban, lejárati idővel ideiglenes kivételt adhat egy PR-re vagy ellenőrzésre a kötelező ellenőrzés alól; a kivételt a [`docs/coordination-exceptions.md`](docs/coordination-exceptions.md)-be kell írni, és lejárat után nem érvényes. A gazda nem adhat magának kivételt ([`docs/coordination.md`](docs/coordination.md) §2.15). [CI: `cfa4-plan-index` a saját ellenőrzésére]
 
 ## 2. Soha ne omoljon össze (részletek: [`docs/rules/never-crash.md`](docs/rules/never-crash.md))
 
