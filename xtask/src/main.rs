@@ -292,7 +292,12 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
         .flatten()
         // External vendor crates (vendor/cfa4-libs, vendor/ffmpeg-bindings, vendor/cfa4-ai) have
         // their own provenance checks; they are not CFA4 architecture layers.
-        .filter(|p| !matches!(p["name"].as_str(), Some("xtask" | "cfa4-docpath" | "cfa4-ui" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api")))
+        .filter(|p| {
+            !matches!(
+                p["name"].as_str(),
+                Some("xtask" | "cfa4-docpath" | "cfa4-ui" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api")
+            )
+        })
         .map(|p| {
             let deps = p["dependencies"]
                 .as_array()
