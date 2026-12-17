@@ -86,6 +86,7 @@ fájlok listája bővül.
 | `CFA4-DEV-NVIDIA-SKILLEVALUATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-OPENSET-LLM-002` | [CFA4-DEV-OPENSET-LLM-002.md](CFA4-DEV-OPENSET-LLM-002.md) | összevonandó | – |
 | `CFA4-DEV-PLANNOTATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DEV-REUSE-POLICY-001` | [CFA4-DEV-REUSE-POLICY-001.md](CFA4-DEV-REUSE-POLICY-001.md) | nincs megadva | – |
 | `CFA4-DEV-RULES-BEFEJEZES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-RULES-SYNC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-WORKTRUNK-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
