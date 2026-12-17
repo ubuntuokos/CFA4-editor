@@ -54,6 +54,7 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hte;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
