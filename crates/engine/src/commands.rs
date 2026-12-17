@@ -4122,6 +4122,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::recipes::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
+    v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::objects::commands());
