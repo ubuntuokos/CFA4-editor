@@ -48,11 +48,13 @@ pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
+pub mod gate;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hte;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -1685,6 +1687,8 @@ mod external_import_tests;
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
+#[cfg(test)]
+mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
 #[cfg(test)]

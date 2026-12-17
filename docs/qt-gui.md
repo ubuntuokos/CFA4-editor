@@ -247,6 +247,9 @@ reasons, every check with status, value and bounds, the time-coded events, and t
 sheet. Human Review asks the engine's guided questions and takes findings (description,
 severity, time code, note); an automatic event can be copied into a finding with its time code.
 Save Review stores the review in the report (`qc.review.save`), and the engine recomputes the
-verdict. The window measures nothing itself and never changes the project. Playing the export at
+verdict. The window measures nothing itself and never changes the project. It lists the
+second-opinion rows (`crosscheck.*`, [media-qc.md](media-qc.md#second-opinion-crosscheck)) like any
+other check, with their reason when they are `NOT_RUN` (no FFmpeg in the build, or switched off in
+Settings ▸ Media Backends); there is no window code for them. Playing the export at
 a flagged time code needs a preview that does not import the file into the project; it is not
 there yet. `test_real_engine_quality_check_through_the_export_window` covers the round trip.
