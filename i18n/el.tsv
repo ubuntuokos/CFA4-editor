@@ -6083,3 +6083,12 @@ export.summary	Low	χαμηλή
 	Keep Selection	Διατήρηση επιλογής
 	Remove Selection	Αφαίρεση επιλογής
 	Matte View	Προβολή ματ
+	Routes in use	Διαδρομές σε χρήση
+	Runs on	Εκτελείται σε
+	Then	Έπειτα
+	No job has chosen a route yet.	Καμία εργασία δεν έχει επιλέξει ακόμη διαδρομή.
+	Compositing (preview and export)	Σύνθεση (προεπισκόπηση και εξαγωγή)
+	H.264 export encoding	Κωδικοποίηση εξαγωγής H.264
+	H.265 export encoding	Κωδικοποίηση εξαγωγής H.265
+	not enough free memory	δεν υπάρχει αρκετή ελεύθερη μνήμη
+	the backend does not take this job here	το υπόστρωμα δεν αναλαμβάνει αυτή την εργασία εδώ

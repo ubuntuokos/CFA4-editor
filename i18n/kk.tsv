@@ -6083,3 +6083,12 @@ export.summary	Low	төмен
 	Keep Selection	Таңдауды сақтау
 	Remove Selection	Таңдауды жою
 	Matte View	Мата көрінісі
+	Routes in use	Қолданыстағы бағыттар
+	Runs on	Орындалады
+	Then	Содан кейін
+	No job has chosen a route yet.	Әзірге ешбір тапсырма бағыт таңдаған жоқ.
+	Compositing (preview and export)	Композиция (алдын ала қарау және экспорт)
+	H.264 export encoding	H.264 экспорт кодтауы
+	H.265 export encoding	H.265 экспорт кодтауы
+	not enough free memory	бос жады жеткіліксіз
+	the backend does not take this job here	бэкенд бұл тапсырманы мұнда алмайды

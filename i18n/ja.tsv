@@ -6090,3 +6090,12 @@
 	Keep Selection	選択範囲を保持
 	Remove Selection	選択範囲を削除
 	Matte View	マット表示
+	Routes in use	使用中のルート
+	Runs on	実行先
+	Then	次に
+	No job has chosen a route yet.	まだルートを選んだタスクはありません。
+	Compositing (preview and export)	合成（プレビューと書き出し）
+	H.264 export encoding	H.264 書き出しエンコード
+	H.265 export encoding	H.265 書き出しエンコード
+	not enough free memory	空きメモリが足りません
+	the backend does not take this job here	このバックエンドはここではこの処理を引き受けません

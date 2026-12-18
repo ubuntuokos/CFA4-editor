@@ -6088,3 +6088,12 @@
 	Keep Selection	Auswahl beibehalten
 	Remove Selection	Auswahl entfernen
 	Matte View	Matte-Ansicht
+	Routes in use	Verwendete Routen
+	Runs on	Läuft auf
+	Then	Danach
+	No job has chosen a route yet.	Noch keine Aufgabe hat eine Route gewählt.
+	Compositing (preview and export)	Compositing (Vorschau und Export)
+	H.264 export encoding	H.264-Exportkodierung
+	H.265 export encoding	H.265-Exportkodierung
+	not enough free memory	nicht genug freier Speicher
+	the backend does not take this job here	das Backend übernimmt diese Aufgabe hier nicht

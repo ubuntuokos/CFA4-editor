@@ -6079,3 +6079,12 @@ export.summary	Low	తక్కువ
 	Service name	సేవ పేరు
 	Service provider	సేవ ప్రదాత
 	Timestamps	టైమ్‌స్టాంపులు
+	Routes in use	వినియోగంలో ఉన్న మార్గాలు
+	Runs on	ఇక్కడ నడుస్తుంది
+	Then	తర్వాత
+	No job has chosen a route yet.	ఇంకా ఏ పనీ మార్గాన్ని ఎంచుకోలేదు.
+	Compositing (preview and export)	కంపోజిటింగ్ (ప్రివ్యూ మరియు ఎగుమతి)
+	H.264 export encoding	H.264 ఎగుమతి ఎన్‌కోడింగ్
+	H.265 export encoding	H.265 ఎగుమతి ఎన్‌కోడింగ్
+	not enough free memory	తగినంత ఖాళీ మెమరీ లేదు
+	the backend does not take this job here	ఈ బ్యాకెండ్ ఇక్కడ ఈ పనిని స్వీకరించదు

@@ -6079,3 +6079,12 @@
 	Keep Selection	保留选区
 	Remove Selection	移除选区
 	Matte View	遮罩视图
+	Routes in use	使用中的路径
+	Runs on	运行于
+	Then	然后
+	No job has chosen a route yet.	还没有任务选择路径。
+	Compositing (preview and export)	合成（预览和导出）
+	H.264 export encoding	H.264 导出编码
+	H.265 export encoding	H.265 导出编码
+	not enough free memory	可用内存不足
+	the backend does not take this job here	此后端在这里不接受该任务

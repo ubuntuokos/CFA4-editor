@@ -6084,3 +6084,12 @@ export.summary	Low	ниско
 	Keep Selection	Запазване на селекцията
 	Remove Selection	Премахване на селекцията
 	Matte View	Изглед на маската
+	Routes in use	Използвани маршрути
+	Runs on	Работи на
+	Then	След това
+	No job has chosen a route yet.	Още няма задача, избрала маршрут.
+	Compositing (preview and export)	Композиране (преглед и експорт)
+	H.264 export encoding	H.264 кодиране при експорт
+	H.265 export encoding	H.265 кодиране при експорт
+	not enough free memory	няма достатъчно свободна памет
+	the backend does not take this job here	бекендът не поема тази задача тук

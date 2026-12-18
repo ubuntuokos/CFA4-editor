@@ -6083,3 +6083,12 @@ export.summary	Low	låg
 	Keep Selection	Behåll markering
 	Remove Selection	Ta bort markering
 	Matte View	Mattevy
+	Routes in use	Använda vägar
+	Runs on	Körs på
+	Then	Sedan
+	No job has chosen a route yet.	Ingen uppgift har valt en väg ännu.
+	Compositing (preview and export)	Sammansättning (förhandsvisning och export)
+	H.264 export encoding	H.264-exportkodning
+	H.265 export encoding	H.265-exportkodning
+	not enough free memory	inte tillräckligt med ledigt minne
+	the backend does not take this job here	backend tar inte den här uppgiften här
