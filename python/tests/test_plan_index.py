@@ -189,6 +189,18 @@ def test_a_pr_scoped_exception_needs_a_known_matching_pr(tmp_path: Path) -> None
     assert len(active) == 3
 
 
+def test_an_expiry_compares_utc_instants_across_the_dst_fall_back(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    # 2027-10-31 02:30 Budapest happens twice; the expiry is the first occurrence (00:30 UTC).
+    _exceptions(root, "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2027-10-31 02:30\n")
+    before = CHECK.datetime(2027, 10, 30, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert len(CHECK.valid_exceptions(root, "cfa4-plan-index", 42, before)[1]) == 1
+    first_pass_after = CHECK.datetime(2027, 10, 31, 2, 45, tzinfo=CHECK.TIMEZONE, fold=0)
+    assert CHECK.valid_exceptions(root, "cfa4-plan-index", 42, first_pass_after) == ([], [])
+    second_pass = CHECK.datetime(2027, 10, 31, 2, 15, tzinfo=CHECK.TIMEZONE, fold=1)
+    assert CHECK.valid_exceptions(root, "cfa4-plan-index", 42, second_pass) == ([], [])
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")

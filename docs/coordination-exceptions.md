@@ -18,5 +18,7 @@ A `## Kivételek` szakasz után minden sor egy kivétel, négy mezővel, `|`-vel
 - `<cél>`: `#<PR-szám>` (a PR minden ellenőrzésére), `<ellenőrzés neve>` (pl. `cfa4-plan-index`
   vagy `cargo-check`), vagy `#<PR-szám>/<ellenőrzés neve>`.
 - `<lejárat>`: `ÉÉÉÉ-HH-NN ÓÓ:PP`, Europe/Budapest idő szerint. Ettől az időponttól a kivétel lejár.
+  A `check_plan_index.py` a lejáratot és az aktuális időt UTC-ben hasonlítja össze. Ha az óraátállítás
+  miatt a helyi időpont kétszer fordul elő, a lejárat az első előfordulás (nyári idő szerint).
 
 ## Kivételek

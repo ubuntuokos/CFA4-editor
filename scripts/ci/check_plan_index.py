@@ -31,7 +31,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -222,7 +222,8 @@ def parse_exceptions(text: str) -> tuple[list[ExceptionEntry], list[str]]:
             continue
         target, reason, owner, expiry_text = parts
         try:
-            expires = datetime.strptime(expiry_text, "%Y-%m-%d %H:%M").replace(tzinfo=TIMEZONE)
+            # An ambiguous repeated local time (DST fall-back) is its first occurrence: fold=0.
+            expires = datetime.strptime(expiry_text, "%Y-%m-%d %H:%M").replace(tzinfo=TIMEZONE, fold=0)
         except ValueError:
             errors.append(f"{EXCEPTIONS}:{number}: expiry {expiry_text!r} is not `YYYY-MM-DD HH:MM`")
             continue
@@ -252,10 +253,12 @@ def valid_exceptions(
     entries, errors = parse_exceptions(path.read_text(encoding="utf-8"))
     if now is None:
         now = datetime.now(TIMEZONE)
+    # Compare instants in UTC: equal tzinfo objects would otherwise compare wall times and ignore fold.
+    now_utc = now.astimezone(UTC)
     active = [
         e
         for e in entries
-        if e.expires > now and _target_matches(e.target, check_name, pr)
+        if e.expires.astimezone(UTC) > now_utc and _target_matches(e.target, check_name, pr)
     ]
     return errors, active
 
