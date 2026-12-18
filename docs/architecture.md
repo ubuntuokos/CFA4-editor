@@ -680,6 +680,10 @@ with different vertex counts hold). Feather, Opacity and Expansion are ordinary 
   Program monitor overlay drags vertices, Bézier handles, the whole mask and the feather /
   expansion handles; a marquee from outside the shape or Shift-click selects several vertices,
   which move together (`masks.moveVertex` `vertices`); drags merge into one undo step.
+- **Transition masks** (F10-C20a): a Mask Reveal transition (`mask_reveal`) carries its own masks
+  on its effect instance, in sequence pixels and not animated; `masks.*` address them with
+  `transition` (selection: `EditorState::selected_transition_mask`), and the transition grows the
+  first active mask about its centre until it covers the frame (`render::transitions::wipe`).
 - **Tracking** (`render::track`, `masks.track`): Shi–Tomasi features inside the mask, pyramidal
   Lucas–Kanade (4 levels, 15×15 window) with a forward–backward check, then RANSAC + least squares
   for Position / Position & Rotation / Position, Scale & Rotation (2D Procrustes). Each frame's

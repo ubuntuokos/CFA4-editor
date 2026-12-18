@@ -5134,6 +5134,7 @@ fn select_effect(s: &mut Session, p: &Value) -> Result<Value> {
     .ok_or_else(|| bad(CMD, "no such effect on clip"))?;
     s.state.selected_effect = crate::EffectSel::of(clip, &it.effects, effect);
     s.state.selected_mask = None;
+    s.state.selected_transition_mask = None;
     Ok(Value::Null)
 }
 
@@ -5435,6 +5436,16 @@ fn inspect_transition(s: &Session, p: &Value) -> Result<Value> {
         "b": clip(x.to),
         "playhead": s.playhead().0,
         "params": params,
+        // Mask Reveal's own masks (F10-C20a), edited with `masks.*` and `"transition"`
+        "takesMasks": cfa4_project::vtransition::MASKED_TRANSITIONS.contains(&x.effect.effect.as_str()),
+        "masks": x.effect.masks.iter().enumerate().map(|(k, m)| json!({
+            "mask": k,
+            "name": m.name,
+            "inverted": m.inverted,
+            "feather": m.feather.f64_at(Tick::ZERO),
+            "expansion": m.expansion.f64_at(Tick::ZERO),
+            "selected": s.state.selected_transition_mask == Some(crate::masks::TransitionMaskSel { transition: id, mask: k }),
+        })).collect::<Vec<_>>(),
     }))
 }
 

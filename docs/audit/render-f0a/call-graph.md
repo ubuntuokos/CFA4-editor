@@ -322,7 +322,7 @@ graph LR
 | `cfa4-engine/masks.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/masks.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/masks.rs` | `cfa4-media` | `FrameRequest` |
-| `cfa4-engine/masks.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project`, `object` |
+| `cfa4-engine/masks.rs` | `cfa4-project` | `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project`, `object`, `vtransition` |
 | `cfa4-engine/masks.rs` | `cfa4-render` | `cftrack`, `source_size`, `template`, `track` |
 | `cfa4-engine/masks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/media_browser.rs` | `cfa4-media` | `MediaInfo`, `STILL_EXTENSIONS`, `audio_extensions`, `importable_extensions`, `sequence`, `video_extensions` |
@@ -381,7 +381,7 @@ graph LR
 | `cfa4-engine/previews.rs` | `cfa4-render` | `SourceProvider`, `audio`, `mixer`, `preview` |
 | `cfa4-engine/previews.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-engine/program_overlay.rs` | `cfa4-project` | `ClipId`, `graphic` |
+| `cfa4-engine/program_overlay.rs` | `cfa4-project` | `ClipId`, `Mask`, `graphic` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/project_check.rs` | `cfa4-media` | `MediaKind` |
@@ -803,6 +803,8 @@ graph LR
 | `cfa4-render/transitions/mosh.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/transitions/wipe.rs` | `cfa4-project` | `MaskMode` |
+| `cfa4-render/transitions/wipe.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-color` | `luma709` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/blur.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -1145,7 +1147,7 @@ A többi 815 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 
-### Render, kompozíció, előnézet, proxy (69)
+### Render, kompozíció, előnézet, proxy (70)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1155,6 +1157,7 @@ A többi 815 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `gesture_evdev.rs` | enum | `HandSource` |
 | `cfa4-engine` | `lib.rs` | trait | `DisplayRenderer` |
 | `cfa4-engine` | `lib.rs` | struct | `EffectSel` |
+| `cfa4-engine` | `masks.rs` | struct | `TransitionMaskSel` |
 | `cfa4-engine` | `media_pool.rs` | struct | `ProxySource` |
 | `cfa4-engine` | `media_pool.rs` | struct | `SlateSource` |
 | `cfa4-engine` | `presets.rs` | struct | `EffectPreset` |

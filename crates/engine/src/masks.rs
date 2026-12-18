@@ -8,10 +8,17 @@
 //! keyframe commands (`effects.addKeyframe`, `effects.toggleAnimation`, …) take `"mask": n` to
 //! address `path` / `feather` / `opacity` / `expansion`. Every edit is one undo step (`merge`: a
 //! key folds a continuous drag into one step).
+//!
+//! A video transition has masks too (F10-C20a, Mask Reveal): commands address them with
+//! `transition` (id; default: the selected transition mask's) instead of `clip` / `effect`. Their
+//! geometry is in sequence pixels and they are not animated (the transition animates them), so
+//! edits ignore the playhead; they cannot be tracked or cut from an object.
 
 use cfa4_geom::{Affine, Vec2};
 use cfa4_project::object::ObjectId;
-use cfa4_project::{ClipId, EffectInstance, Mask, MaskMode, MaskPath, MaskSource, MaskVertex, ParamValue, TrackKind, TrackMethod, Tracker};
+use cfa4_project::{
+    ClipId, EffectInstance, Mask, MaskMode, MaskPath, MaskSource, MaskVertex, ParamValue, Sequence, TrackKind, TrackMethod, Tracker, Transition, TransitionId,
+};
 use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -30,6 +37,57 @@ pub struct MaskSel {
     pub mask: usize,
 }
 
+/// The mask of a transition selected for on-monitor editing (F10-C20a).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TransitionMaskSel {
+    pub transition: TransitionId,
+    pub mask: usize,
+}
+
+/// The transition a mask command addresses: `transition` in the params, else (with no `clip`)
+/// the selected transition mask's. `None`: the command is about a clip's mask.
+fn target_transition(s: &Session, p: &Value) -> Result<Option<TransitionId>> {
+    match p.get("transition") {
+        None | Some(Value::Null) => {}
+        Some(v) => return v.as_u64().map(|i| Some(TransitionId(i))).ok_or_else(|| bad("masks", "`transition` is an id")),
+    }
+    if p.get("clip").is_some_and(|v| !v.is_null()) {
+        return Ok(None);
+    }
+    Ok(s.state.selected_transition_mask.map(|t| t.transition))
+}
+
+/// The transition `id` of a sequence, for changing (only its track is copied).
+fn transition_mut(q: &mut Sequence, id: TransitionId) -> Option<&mut Transition> {
+    let track = q.all_tracks().find(|t| t.transitions.iter().any(|x| x.id == id))?.id;
+    q.track_mut(track)?.transitions.iter_mut().find(|x| x.id == id)
+}
+
+fn transition_of(q: &Sequence, id: TransitionId) -> Option<&Transition> {
+    q.all_tracks().find_map(|t| t.transitions.iter().find(|x| x.id == id))
+}
+
+/// [`edit_mask`] for a transition's mask (its time is always zero: it is not animated).
+fn edit_transition_mask<R>(s: &mut Session, p: &Value, id: TransitionId, label: &str, f: impl FnOnce(&mut Mask, Tick) -> Result<R>) -> Result<R> {
+    let sel = s.state.selected_transition_mask;
+    let mask_i = u64_p(p, "mask").map(|m| m as usize).or(sel.filter(|x| x.transition == id).map(|x| x.mask));
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let body = move |pr: &mut cfa4_project::Project, _: &mut crate::EditorState| -> Result<R> {
+        let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let x = transition_mut(q, id).ok_or_else(|| bad(label, format!("no transition {}", id.0)))?;
+        let mi = mask_i.ok_or_else(|| bad(label, "need `mask`"))?;
+        let m = x.effect.masks.get_mut(mi).ok_or_else(|| bad(label, format!("no mask {mi}")))?;
+        f(m, Tick::ZERO)
+    };
+    match str_p(p, "merge") {
+        Some(k) => {
+            let key = format!("mask:{k}");
+            s.edit_merged(label, &key, body)
+        }
+        None => s.edit(label, body),
+    }
+}
+
 fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run) -> CommandSpec {
     CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: true }
 }
@@ -39,7 +97,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "masks.add",
             "Create Mask",
-            r#"{"clip":id?,"effect":index|id?="opacity","shape":"ellipse"|"polygon"|"rectangle"|"bezier","path":[[x,y]…]|{vertices}?,"center":[x,y]?,"size":[w,h]?,"cornerRadius":px?}"#,
+            r#"{"clip":id?,"effect":index|id?="opacity","transition":id?,"shape":"ellipse"|"polygon"|"rectangle"|"bezier","path":[[x,y]…]|{vertices}?,"center":[x,y]?,"size":[w,h]?,"cornerRadius":px?}"#,
             add,
         ),
         spec("masks.setSource", "Set Mask Source", r#"{"clip":id?,"effect":index|id?,"mask":n?,"source":"path"|{"object":id}}"#, set_source),
@@ -47,7 +105,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "masks.set",
             "Change Mask",
-            r#"{"clip":id?,"effect":index|id?,"mask":n?,"name":str?,"inverted":bool?,"mode":"none|add|subtract|intersect|lighten|darken|difference"?,"trackMethod":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation|template"?,"feather":px?,"opacity":pct?,"expansion":px?,"path":path?,"time":ticks?,"merge":key?}"#,
+            r#"{"clip":id?,"effect":index|id?,"transition":id?,"mask":n?,"name":str?,"inverted":bool?,"mode":"none|add|subtract|intersect|lighten|darken|difference"?,"trackMethod":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation|template"?,"feather":px?,"opacity":pct?,"expansion":px?,"path":path?,"time":ticks?,"merge":key?}"#,
             set,
         ),
         spec(
@@ -72,7 +130,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "Select Mask",
             menu: &[],
             shortcut: None,
-            params: r#"{"clip":id,"effect":index|id,"mask":n}|{"none":true}"#,
+            params: r#"{"clip":id,"effect":index|id,"mask":n}|{"transition":id,"mask":n}|{"none":true}"#,
             enabled: has_seq,
             run: select,
             journal: false,
@@ -82,7 +140,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "List Masks",
             menu: &[],
             shortcut: None,
-            params: r#"{"clip":id?,"time":ticks?}"#,
+            params: r#"{"clip":id?,"transition":id?,"time":ticks?}"#,
             enabled: has_seq,
             run: list,
             journal: false,
@@ -176,6 +234,9 @@ fn source_size(s: &Session, clip: ClipId) -> (f64, f64) {
 /// Run `f` on the addressed mask as one undoable edit. `f` gets the mask and the clip (media) time
 /// of the edit.
 fn edit_mask<R>(s: &mut Session, p: &Value, label: &str, f: impl FnOnce(&mut Mask, Tick) -> Result<R>) -> Result<R> {
+    if let Some(id) = target_transition(s, p)? {
+        return edit_transition_mask(s, p, id, label, f);
+    }
     let clip = target_clip(s, p)?;
     let sel = s.state.selected_mask;
     let ph = time_p(s, p, "").unwrap_or(s.playhead());
@@ -203,6 +264,9 @@ fn edit_mask<R>(s: &mut Session, p: &Value, label: &str, f: impl FnOnce(&mut Mas
 
 /// Like [`edit_mask`], but `f` also sees the project (for its objects) and the clip's media item.
 fn edit_mask_with_item(s: &mut Session, p: &Value, label: &str, f: impl FnOnce(&[ObjectId], &mut Mask) -> Result<()>) -> Result<()> {
+    if target_transition(s, p)?.is_some() {
+        return Err(bad(label, "a transition's mask is drawn: it has no objects"));
+    }
     let clip = target_clip(s, p)?;
     let sel = s.state.selected_mask;
     let eff = p.get("effect").cloned();
@@ -226,8 +290,66 @@ fn set_path_at(m: &mut Mask, t: Tick, path: MaskPath) {
 }
 
 fn add(s: &mut Session, p: &Value) -> Result<Value> {
+    if let Some(id) = target_transition(s, p)? {
+        let (w, h) = s.active_sequence().map_or((1920.0, 1080.0), |q| (f64::from(q.settings.width), f64::from(q.settings.height)));
+        let path = new_path(p, w, h)?;
+        return add_to_transition(s, id, path);
+    }
     let clip = target_clip(s, p)?;
     let (w, h) = source_size(s, clip);
+    let path = new_path(p, w, h)?;
+    let eff = p.get("effect").cloned();
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let (ei, mi, name) = s.edit("Create Mask", move |pr, st| {
+        let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        let ei = effect_index(&it.effects, eff.as_ref(), None, clip).ok_or_else(|| bad("masks.add", "no such effect on clip"))?;
+        let e = &mut it.effects[ei];
+        if e.def().is_none_or(|d| d.kind != cfa4_project::EffectKind::Video) {
+            return Err(bad("masks.add", "masks apply to video effects"));
+        }
+        if e.effect == "motion" {
+            return Err(bad("masks.add", "Motion has no masks"));
+        }
+        let name = next_mask_name(&e.masks);
+        e.masks.push(Mask::new(name.clone(), path));
+        let mi = e.masks.len() - 1;
+        st.selected_mask = Some(MaskSel { clip, effect: ei, mask: mi });
+        st.selected_transition_mask = None;
+        st.selected_effect = None;
+        Ok((ei, mi, name))
+    })?;
+    Ok(json!({"clip": clip.0, "effect": ei, "mask": mi, "name": name}))
+}
+
+/// `Mask (n)` after the highest numbered mask of the effect.
+fn next_mask_name(masks: &[Mask]) -> String {
+    let n = masks.iter().filter_map(|m| m.name.strip_prefix("Mask (")?.strip_suffix(')')?.parse::<usize>().ok()).max().unwrap_or(0) + 1;
+    format!("Mask ({n})")
+}
+
+/// `masks.add` on a transition (F10-C20a): only a video transition takes masks.
+fn add_to_transition(s: &mut Session, id: TransitionId, path: MaskPath) -> Result<Value> {
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let (mi, name) = s.edit("Create Mask", move |pr, st| {
+        let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let x = transition_mut(q, id).ok_or_else(|| bad("masks.add", format!("no transition {}", id.0)))?;
+        if !cfa4_project::vtransition::MASKED_TRANSITIONS.contains(&x.effect.effect.as_str()) {
+            return Err(bad("masks.add", "this transition is not drawn through a mask (use Mask Reveal)"));
+        }
+        let name = next_mask_name(&x.effect.masks);
+        x.effect.masks.push(Mask::new(name.clone(), path));
+        let mi = x.effect.masks.len() - 1;
+        st.selected_transition_mask = Some(TransitionMaskSel { transition: id, mask: mi });
+        st.selected_mask = None;
+        st.selected_effect = None;
+        Ok((mi, name))
+    })?;
+    Ok(json!({"transition": id.0, "mask": mi, "name": name}))
+}
+
+/// The path `masks.add` asks for, in a `w`×`h` pixel space.
+fn new_path(p: &Value, w: f64, h: f64) -> Result<MaskPath> {
     let shape = str_p(p, "shape").unwrap_or("ellipse").to_ascii_lowercase();
     let center = p.get("center").and_then(pt).unwrap_or(Vec2::new(w / 2.0, h / 2.0));
     let r = w.min(h) * 0.2;
@@ -250,31 +372,29 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     if path.len() < 3 && path.closed {
         return Err(bad("masks.add", "a mask needs at least 3 vertices"));
     }
-    let eff = p.get("effect").cloned();
-    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
-    let (ei, mi, name) = s.edit("Create Mask", move |pr, st| {
-        let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
-        let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
-        let ei = effect_index(&it.effects, eff.as_ref(), None, clip).ok_or_else(|| bad("masks.add", "no such effect on clip"))?;
-        let e = &mut it.effects[ei];
-        if e.def().is_none_or(|d| d.kind != cfa4_project::EffectKind::Video) {
-            return Err(bad("masks.add", "masks apply to video effects"));
-        }
-        if e.effect == "motion" {
-            return Err(bad("masks.add", "Motion has no masks"));
-        }
-        let n = e.masks.iter().filter_map(|m| m.name.strip_prefix("Mask (")?.strip_suffix(')')?.parse::<usize>().ok()).max().unwrap_or(0) + 1;
-        let name = format!("Mask ({n})");
-        e.masks.push(Mask::new(name.clone(), path));
-        let mi = e.masks.len() - 1;
-        st.selected_mask = Some(MaskSel { clip, effect: ei, mask: mi });
-        st.selected_effect = None;
-        Ok((ei, mi, name))
-    })?;
-    Ok(json!({"clip": clip.0, "effect": ei, "mask": mi, "name": name}))
+    Ok(path)
 }
 
 fn remove(s: &mut Session, p: &Value) -> Result<Value> {
+    if let Some(id) = target_transition(s, p)? {
+        let sel = s.state.selected_transition_mask;
+        let mask_i =
+            u64_p(p, "mask").map(|m| m as usize).or(sel.filter(|x| x.transition == id).map(|x| x.mask)).ok_or_else(|| bad("masks.remove", "need `mask`"))?;
+        let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+        s.edit("Delete Mask", move |pr, st| {
+            let q = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+            let x = transition_mut(q, id).ok_or_else(|| bad("masks.remove", format!("no transition {}", id.0)))?;
+            if mask_i >= x.effect.masks.len() {
+                return Err(bad("masks.remove", format!("no mask {mask_i}")));
+            }
+            x.effect.masks.remove(mask_i);
+            if st.selected_transition_mask.is_some_and(|x| x.transition == id) {
+                st.selected_transition_mask = None;
+            }
+            Ok(())
+        })?;
+        return Ok(Value::Null);
+    }
     let clip = target_clip(s, p)?;
     let sel = s.state.selected_mask;
     let eff = p.get("effect").cloned();
@@ -584,6 +704,19 @@ fn round_corners(s: &mut Session, p: &Value) -> Result<Value> {
 fn select(s: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "none") == Some(true) || p.is_null() || p.as_object().is_some_and(|o| o.is_empty()) {
         s.state.selected_mask = None;
+        s.state.selected_transition_mask = None;
+        return Ok(Value::Null);
+    }
+    if let Some(id) = target_transition(s, p)? {
+        let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+        let x = transition_of(seq, id).ok_or_else(|| bad("masks.select", format!("no transition {}", id.0)))?;
+        let mi = u64_p(p, "mask").unwrap_or(0) as usize;
+        if mi >= x.effect.masks.len() {
+            return Err(bad("masks.select", format!("no mask {mi}")));
+        }
+        s.state.selected_transition_mask = Some(TransitionMaskSel { transition: id, mask: mi });
+        s.state.selected_mask = None;
+        s.state.selected_effect = None;
         return Ok(Value::Null);
     }
     let clip = target_clip(s, p)?;
@@ -595,6 +728,7 @@ fn select(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("masks.select", format!("no mask {mi}")));
     }
     s.state.selected_mask = Some(MaskSel { clip, effect: ei, mask: mi });
+    s.state.selected_transition_mask = None;
     s.state.selected_effect = None;
     Ok(Value::Null)
 }
@@ -607,7 +741,7 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
     let mut out = Vec::new();
     for tr in &seq.video_tracks {
         for it in &tr.items {
-            if only.is_some_and(|c| c != it.id) {
+            if only.is_some_and(|c| c != it.id) || p.get("transition").is_some_and(|v| !v.is_null()) {
                 continue;
             }
             let mt = it.source_time_at(ph.clamp(it.start, it.end() - Tick(1)));
@@ -633,6 +767,32 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
                         "path": path_to_json(&m.path_at(mt)),
                         "pathKeyframes": m.path.keyframes.iter().map(|k| k.time.0).collect::<Vec<_>>(),
                         "selected": s.state.selected_mask == Some(MaskSel { clip: it.id, effect: ei, mask: mi }),
+                    }));
+                }
+            }
+        }
+    }
+    // the masks of video transitions (F10-C20a): with no `clip`, or for the one in `transition`
+    let only_tr = match p.get("transition") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(TransitionId(v.as_u64().ok_or_else(|| bad("masks.list", "`transition` is an id"))?)),
+    };
+    if only.is_none() {
+        for tr in &seq.video_tracks {
+            for x in tr.transitions.iter().filter(|x| only_tr.is_none_or(|i| i == x.id)) {
+                for (mi, m) in x.effect.masks.iter().enumerate() {
+                    out.push(json!({
+                        "transition": x.id.0,
+                        "effectId": x.effect.effect,
+                        "mask": mi,
+                        "name": m.name,
+                        "mode": m.mode.label(),
+                        "inverted": m.inverted,
+                        "feather": m.feather.f64_at(Tick::ZERO),
+                        "opacity": m.opacity.f64_at(Tick::ZERO),
+                        "expansion": m.expansion.f64_at(Tick::ZERO),
+                        "path": path_to_json(&m.path_at(Tick::ZERO)),
+                        "selected": s.state.selected_transition_mask == Some(TransitionMaskSel { transition: x.id, mask: mi }),
                     }));
                 }
             }
@@ -667,6 +827,9 @@ pub struct PendingTrack {
 const TRACK_MAX_WIDTH: f64 = 960.0;
 
 fn track(s: &mut Session, p: &Value) -> Result<Value> {
+    if target_transition(s, p)?.is_some() {
+        return Err(bad("masks.track", "a transition's mask is drawn: there is no media to track"));
+    }
     let clip = target_clip(s, p)?;
     let sel = s.state.selected_mask;
     let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;

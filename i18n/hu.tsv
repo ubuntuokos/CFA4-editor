@@ -6333,3 +6333,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Selection	Kijelölés megtartása
 	Remove Selection	Kijelölés eltávolítása
 	Matte View	Matte-nézet
+	Mask Reveal	Maszkos feltárás
+	Start Size	Kezdőméret
+	Expansion	Kiterjesztés
