@@ -51,7 +51,11 @@ borrows the Program monitor (social safe zone on), and every edit is an existing
 is an ordinary sequence marked in its metadata (`quickClip.*`, [control-protocol.md](control-protocol.md)), so
 there is no own file format. F1 enables the Trim and Export steps; F4's Fit-to-Clip enables Audio (add a
 narration, then fit it to the clip under it: speaking pace 0.85–1.15×, a shorter text applied only after the user
-checks it, the video stretched, or the original timing; `quickClip.fitToClip`). Captions come with F2.
+checks it, the video stretched, or the original timing; `quickClip.fitToClip`). F2 enables Captions: Make Captions
+transcribes the quick clip's sound (after the speech model's licence and download, as Transcribe) and makes
+captions in a phone-readable style (white or yellow with an outline, or white on a dark box), sized so a full line
+fits and placed above every platform's covered bottom; the style can be changed later and a caption's text
+edited (`quickClip.captions`, `quickClip.captionStyle`, `captions.setText`).
 
 **OpenGL monitors (trial).** `CFA4_QT_MONITOR_GL=1 cfa4-qt` draws the Program and Source monitors' picture
 through OpenGL (a QOpenGLWidget: the frame goes up as a texture straight from the engine's shared memory
@@ -243,6 +247,9 @@ reasons, every check with status, value and bounds, the time-coded events, and t
 sheet. Human Review asks the engine's guided questions and takes findings (description,
 severity, time code, note); an automatic event can be copied into a finding with its time code.
 Save Review stores the review in the report (`qc.review.save`), and the engine recomputes the
-verdict. The window measures nothing itself and never changes the project. Playing the export at
+verdict. The window measures nothing itself and never changes the project. It lists the
+second-opinion rows (`crosscheck.*`, [media-qc.md](media-qc.md#second-opinion-crosscheck)) like any
+other check, with their reason when they are `NOT_RUN` (no FFmpeg in the build, or switched off in
+Settings ▸ Media Backends); there is no window code for them. Playing the export at
 a flagged time code needs a preview that does not import the file into the project; it is not
 there yet. `test_real_engine_quality_check_through_the_export_window` covers the round trip.

@@ -4221,6 +4221,16 @@
 	Clear Legibility Markers	清除可读性标记
 	Text legibility: no problems found	文本可读性：未发现问题
 	Text legibility: {count} problems marked on the timeline (orange markers)	文本可读性：已在时间轴上标记 {count} 个问题（橙色标记）
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同步滚动
+	Rolls per Second	每秒滚动次数
+	Bar Height	同步条高度
+	Tear	撕裂
+	TV Reception	电视接收
+	Ghost Offset	重影偏移
+	Ghost Strength	重影强度
+	Interference	干扰
+	Old TV	老式电视
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	比特压缩
 	Bits per Channel	每通道位数
@@ -4656,6 +4666,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	第 {page} 页：图形模板“{template}”没有容纳该块全部文本的字段；其余部分已忽略
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	第 {page} 页：模板字段“{control}”→“{part}”未使用（没有该文本控件，或不是标题、正文或尾注）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	第 {page} 页：标题、片头、章节和下方字幕条页面上的图片会被忽略
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	比特粉碎
+	Stutter	断续重复
+	Downsample	降采样
+	Period	周期
+	Slice Length	切片长度
+	Probability	概率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自动颜色
 	Auto Contrast	自动对比度
@@ -4665,6 +4682,9 @@
 	Black Clip	黑色修剪
 	White Clip	白色修剪
 	Snap Neutral Midtones	中间调中性化
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下移画面
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	将带黑边的 2.39:1 画面移到画框底部：两条黑边都在上方，留出字幕空间
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	画中画 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	画中画：左上角 35% 缩放
@@ -4676,6 +4696,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分屏：画面中间的一半填满画框的左半边
 	Split Screen Right	分屏 右
 	Split screen: the middle half of the picture fills the right half of the frame	分屏：画面中间的一半填满画框的右半边
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	双色调
+	Gradient Map	渐变映射
+	Night Vision	夜视
+	Midtone Color	中间调颜色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	扫描线强度
@@ -4702,6 +4727,13 @@
 	Lower Threshold	下限阈值
 	Upper Threshold	上限阈值
 	Ascending	升序
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	星芒
+	Diffraction	衍射
+	Light Trails	光轨
+	Trail Length	光轨长度
+	Neon	霓虹
+	Hue Drift	色相漂移
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	时间降噪
 	Frames Each Side	每侧帧数
@@ -4853,6 +4885,8 @@
 	24-bit	24 位
 	32-bit float	32 位浮点
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	故障跳动
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	数据损坏
 	Residual	残差
@@ -4861,6 +4895,11 @@
 	Encode Resolution	编码分辨率
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	快速故障
+	Kaleidoscope Mirror	万花筒镜像
+	Glitch Amount	故障强度
+	Channel Shift	通道偏移
 # Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
 	Tone Map	色调映射
 	Source Peak	源峰值
@@ -5989,3 +6028,62 @@
 	Show origins	显示来源
 	HLS ABR ladder	HLS ABR 阶梯
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 阶梯：H.264，1080p、720p、480p 和 360p（6、3、1.5 和 0.8 Mbps），AAC 160 kbps，6 秒分段；高于序列分辨率的档位将被省略
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	全屏播放显示器
+	Warn when free space is below	可用空间低于此值时警告
+	When a camera card is inserted	插入相机存储卡时
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白色，描边
+	White on a dark box	深色底框上的白色
+	Yellow, outlined	黄色，描边
+	Make Captions	创建字幕
+	Transcribing…	正在转录…
+	{count} captions	{count} 条字幕
+	No captions yet	尚无字幕
+	Make Quick Clip Captions	创建快速剪辑字幕
+	Quick Clip Caption Style	快速剪辑字幕样式
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（实验性）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：仅 CPU（ROCm 运行时不可用）
+	ROCm runtime: {version}	ROCm 运行时：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状态：未安装。运行时已关闭。
+	Status: installed and off.	状态：已安装，已关闭。
+	Status: running.	状态：正在运行。
+	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。
+	No sound folder	没有声音文件夹
+	Search sounds	搜索声音
+	Place at playhead	放置到播放头
+	{n} sounds loaded.	已加载 {n} 个声音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒绝 {n} 个声音（第一个：{id}：{reason}）。
+	{n} sounds	{n} 个声音
+	Licence: {spdx}	许可证：{spdx}
+	Source: {source}	来源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效
+	No style folder	没有样式文件夹
+	No style	无样式
+	Open styles…	打开样式…
+	{n} styles loaded.	已加载 {n} 个样式。
+	{n} styles were refused (first: {folder}: {message}).	已拒绝 {n} 个样式（第一个：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}
+	Stream Copy	流复制
+	Stream Copy failed.	流复制失败。
+	Bit-exact	按位一致
+	Compatible	兼容
+	MPEG-TS profile	MPEG-TS 配置文件
+	Preserve	保留
+	Verify	验证
+	Copying…	正在复制…
+	Cancelling…	正在取消…
+	Guarantee	保证
+	Multiplex	复用
+	Service name	服务名称
+	Service provider	服务提供商
+	Timestamps	时间戳
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留选区
+	Remove Selection	移除选区
+	Matte View	遮罩视图

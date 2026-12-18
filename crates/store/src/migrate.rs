@@ -361,9 +361,10 @@ CREATE INDEX entry_lru ON cache.entry (last_used_at, key);
 /// leaves the schema (one migration owner per schema); `model_id` and `weight_sha256` name rows of
 /// `ai.model` by value. Time is `cfa4_time::Tick` as `bigint`. `mi.embedding` needs pgvector and is
 /// created by a later step that tolerates a cluster without the extension.
-const MI: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const MI: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA mi;
 -- one row per media file, identified by its content hash, never by its path (R1: `sha256s1`);
 -- until the background indexer has computed the hash the asset is `pending_hash` and has none
@@ -480,8 +481,28 @@ CREATE TABLE mi.job_checkpoint (
     FOREIGN KEY (asset_id, generation) REFERENCES mi.index_generation (asset_id, generation) ON DELETE CASCADE
 );
 "#,
-    down: "DROP SCHEMA mi CASCADE;",
-}];
+        down: "DROP SCHEMA mi CASCADE;",
+    },
+    // DM-12: what a re-scan found out about a file (moved, rewritten, gone, back); the rows are history,
+    // never an input of a search
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE mi.change_event (
+    id bigserial PRIMARY KEY,
+    asset_id uuid NOT NULL REFERENCES mi.asset (id) ON DELETE CASCADE,
+    kind text NOT NULL CHECK (kind IN ('moved', 'content_changed', 'missing', 'restored')),
+    old_path text CHECK (length(old_path) BETWEEN 1 AND 4096),
+    new_path text CHECK (length(new_path) BETWEEN 1 AND 4096),
+    -- `content_changed`: the asset that now holds the path
+    successor uuid,
+    at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
+"#,
+        down: "DROP TABLE mi.change_event;",
+    },
+];
 
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (

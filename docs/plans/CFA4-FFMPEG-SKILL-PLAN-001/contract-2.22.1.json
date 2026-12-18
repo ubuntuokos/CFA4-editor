@@ -1,0 +1,1328 @@
+{
+ "contract_version": "1.0",
+ "note": "Subset of `python3 scripts/_contract.py --json --static` of ffmpeg-skill 2.22.1 (commit 8b6c30528d70b262d8211c6ad0cf88b0de93d8c2): the nine allow-listed tools, flags and enums only. Full contract SHA-256 5e45e84551b26d56a7de178551fabe0ef126468ffc35aff7923c2d8077fdb2f7 (CFA4-FFMPEG-SKILL-F0-2026-11-29). Replaced by the quarterly review.",
+ "skill": {
+  "id": "ffmpeg-skill",
+  "version": "2.22.1"
+ },
+ "tools": [
+  {
+   "name": "check",
+   "properties": {
+    "aspect": {
+     "cli": [
+      "--aspect"
+     ],
+     "type": "string"
+    },
+    "content": {
+     "cli": [
+      "--content"
+     ],
+     "type": "boolean"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "lufs": {
+     "cli": [
+      "--lufs"
+     ],
+     "type": "number"
+    },
+    "max_duration": {
+     "cli": [
+      "--max-duration"
+     ],
+     "type": "number"
+    },
+    "max_mb": {
+     "cli": [
+      "--max-mb"
+     ],
+     "type": "number"
+    },
+    "no_loudness": {
+     "cli": [
+      "--no-loudness"
+     ],
+     "type": "boolean"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "platform": {
+     "cli": [
+      "--platform"
+     ],
+     "enum": [
+      "broadcast",
+      "custom",
+      "facebook",
+      "fb",
+      "ig",
+      "instagram",
+      "linkedin",
+      "podcast",
+      "reels",
+      "shorts",
+      "tiktok",
+      "twitter",
+      "x",
+      "youtube",
+      "youtube-shorts",
+      "yt",
+      "yt-shorts"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "tp": {
+     "cli": [
+      "--tp"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/check.py"
+  },
+  {
+   "name": "cropdetect",
+   "properties": {
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "limit": {
+     "cli": [
+      "--limit"
+     ],
+     "type": "number"
+    },
+    "motion_centre": {
+     "cli": [
+      "--motion-centre"
+     ],
+     "type": "boolean"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "round_to": {
+     "cli": [
+      "--round"
+     ],
+     "type": "integer"
+    },
+    "samples": {
+     "cli": [
+      "--samples"
+     ],
+     "type": "integer"
+    },
+    "seconds": {
+     "cli": [
+      "--seconds"
+     ],
+     "type": "number"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/cropdetect.py"
+  },
+  {
+   "name": "cut",
+   "properties": {
+    "accurate": {
+     "cli": [
+      "--accurate"
+     ],
+     "type": "boolean"
+    },
+    "codec": {
+     "cli": [
+      "--codec"
+     ],
+     "enum": [
+      "h264",
+      "hevc",
+      "av1",
+      "prores"
+     ],
+     "type": "string"
+    },
+    "declick_ms": {
+     "cli": [
+      "--declick-ms"
+     ],
+     "type": "number"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "duration": {
+     "cli": [
+      "--duration"
+     ],
+     "type": "string"
+    },
+    "edit_list": {
+     "cli": [
+      "--edit-list"
+     ],
+     "type": "boolean"
+    },
+    "end": {
+     "cli": [
+      "--end"
+     ],
+     "type": "string"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "hw": {
+     "cli": [
+      "--hw"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "keep_hevc": {
+     "cli": [
+      "--keep-hevc"
+     ],
+     "type": "boolean"
+    },
+    "min_confidence": {
+     "cli": [
+      "--min-confidence"
+     ],
+     "type": "number"
+    },
+    "no_declick": {
+     "cli": [
+      "--no-declick"
+     ],
+     "type": "boolean"
+    },
+    "no_hw": {
+     "cli": [
+      "--no-hw"
+     ],
+     "type": "boolean"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "preset": {
+     "cli": [
+      "--preset"
+     ],
+     "enum": [
+      "ultrafast",
+      "superfast",
+      "veryfast",
+      "faster",
+      "fast",
+      "medium",
+      "slow",
+      "slower",
+      "veryslow",
+      "placebo"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "quality": {
+     "cli": [
+      "--quality"
+     ],
+     "type": "integer"
+    },
+    "segments": {
+     "cli": [
+      "--segments"
+     ],
+     "type": "string"
+    },
+    "snap": {
+     "cli": [
+      "--snap"
+     ],
+     "enum": [
+      "none",
+      "beats"
+     ],
+     "type": "string"
+    },
+    "snap_source": {
+     "cli": [
+      "--snap-source"
+     ],
+     "type": "string"
+    },
+    "snap_tolerance": {
+     "cli": [
+      "--snap-tolerance"
+     ],
+     "type": "number"
+    },
+    "start": {
+     "cli": [
+      "--start"
+     ],
+     "type": "string"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "tolerance": {
+     "cli": [
+      "--tolerance"
+     ],
+     "type": "number"
+    },
+    "vfr_guard": {
+     "cli": [
+      "--vfr-guard"
+     ],
+     "enum": [
+      "average",
+      "sampled",
+      "off"
+     ],
+     "type": "string"
+    }
+   },
+   "script": "scripts/cut.py"
+  },
+  {
+   "name": "export",
+   "properties": {
+    "allow_long": {
+     "cli": [
+      "--allow-long"
+     ],
+     "type": "boolean"
+    },
+    "crf": {
+     "cli": [
+      "--crf"
+     ],
+     "type": "integer"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "fit": {
+     "cli": [
+      "--fit"
+     ],
+     "enum": [
+      "pad",
+      "crop"
+     ],
+     "type": "string"
+    },
+    "hw": {
+     "cli": [
+      "--hw"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "list": {
+     "cli": [
+      "--list"
+     ],
+     "type": "boolean"
+    },
+    "no_hw": {
+     "cli": [
+      "--no-hw"
+     ],
+     "type": "boolean"
+    },
+    "no_scale": {
+     "cli": [
+      "--no-scale"
+     ],
+     "type": "boolean"
+    },
+    "normalize": {
+     "cli": [
+      "--normalize"
+     ],
+     "type": "boolean"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "pad_blur": {
+     "cli": [
+      "--pad-blur"
+     ],
+     "type": "integer"
+    },
+    "pad_color": {
+     "cli": [
+      "--pad-color"
+     ],
+     "type": "string"
+    },
+    "pad_fill": {
+     "cli": [
+      "--pad-fill"
+     ],
+     "enum": [
+      "color",
+      "blur"
+     ],
+     "type": "string"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "preset": {
+     "cli": [
+      "--preset"
+     ],
+     "enum": [
+      "copy",
+      "facebook",
+      "fb",
+      "gif",
+      "h265",
+      "ig",
+      "instagram",
+      "linkedin",
+      "prores",
+      "reels",
+      "shorts",
+      "tiktok",
+      "twitter",
+      "x",
+      "youtube",
+      "youtube-av1",
+      "youtube-hdr",
+      "youtube-shorts",
+      "youtube4k",
+      "yt",
+      "yt-shorts"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/export.py"
+  },
+  {
+   "name": "look",
+   "properties": {
+    "at": {
+     "cli": [
+      "--at"
+     ],
+     "type": "array"
+    },
+    "compare": {
+     "cli": [
+      "--compare"
+     ],
+     "type": "string"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "ink": {
+     "cli": [
+      "--ink"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "no_timecode": {
+     "cli": [
+      "--no-timecode"
+     ],
+     "type": "boolean"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "safe": {
+     "cli": [
+      "--safe"
+     ],
+     "enum": [
+      "broadcast",
+      "custom",
+      "facebook",
+      "fb",
+      "ig",
+      "instagram",
+      "linkedin",
+      "podcast",
+      "reels",
+      "shorts",
+      "tiktok",
+      "twitter",
+      "x",
+      "youtube",
+      "youtube-shorts",
+      "yt",
+      "yt-shorts"
+     ],
+     "type": "string"
+    },
+    "tiles": {
+     "cli": [
+      "--tiles"
+     ],
+     "type": "string"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "width": {
+     "cli": [
+      "--width"
+     ],
+     "type": "integer"
+    }
+   },
+   "script": "scripts/look.py"
+  },
+  {
+   "name": "loudness",
+   "properties": {
+    "audio_bitrate": {
+     "cli": [
+      "--audio-bitrate"
+     ],
+     "type": "string"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "lra": {
+     "cli": [
+      "--lra"
+     ],
+     "type": "number"
+    },
+    "lufs": {
+     "cli": [
+      "-I",
+      "--lufs"
+     ],
+     "type": "number"
+    },
+    "measure_only": {
+     "cli": [
+      "--measure-only"
+     ],
+     "type": "boolean"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "sample_rate": {
+     "cli": [
+      "--sample-rate"
+     ],
+     "type": "integer"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "tp": {
+     "cli": [
+      "--tp"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/loudness.py"
+  },
+  {
+   "name": "probe",
+   "properties": {
+    "analyze": {
+     "cli": [
+      "--analyze"
+     ],
+     "type": "boolean"
+    },
+    "compact": {
+     "cli": [
+      "--compact"
+     ],
+     "type": "boolean"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "field": {
+     "cli": [
+      "--field"
+     ],
+     "type": "string"
+    },
+    "inputs": {
+     "cli": "positional",
+     "type": "array"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/probe.py"
+  },
+  {
+   "name": "scenes",
+   "properties": {
+    "audio_peaks": {
+     "cli": [
+      "--audio-peaks"
+     ],
+     "type": "boolean"
+    },
+    "beat_range": {
+     "cli": [
+      "--beat-range"
+     ],
+     "type": "string"
+    },
+    "beat_step": {
+     "cli": [
+      "--beat-step"
+     ],
+     "type": "number"
+    },
+    "beats": {
+     "cli": [
+      "--beats"
+     ],
+     "type": "boolean"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "edl": {
+     "cli": [
+      "--edl"
+     ],
+     "type": "string"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "highlights": {
+     "cli": [
+      "--highlights"
+     ],
+     "type": "integer"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "max_scene": {
+     "cli": [
+      "--max-scene"
+     ],
+     "type": "number"
+    },
+    "min_confidence": {
+     "cli": [
+      "--min-confidence"
+     ],
+     "type": "number"
+    },
+    "min_scene": {
+     "cli": [
+      "--min-scene"
+     ],
+     "type": "number"
+    },
+    "no_timecode": {
+     "cli": [
+      "--no-timecode"
+     ],
+     "type": "boolean"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "rank_by": {
+     "cli": [
+      "--rank-by"
+     ],
+     "enum": [
+      "audio",
+      "duration"
+     ],
+     "type": "string"
+    },
+    "ratio": {
+     "cli": [
+      "--ratio"
+     ],
+     "type": "number"
+    },
+    "sheet": {
+     "cli": [
+      "--sheet"
+     ],
+     "type": "string"
+    },
+    "shots": {
+     "cli": [
+      "--shots"
+     ],
+     "type": "boolean"
+    },
+    "speech": {
+     "cli": [
+      "--speech"
+     ],
+     "type": "boolean"
+    },
+    "target": {
+     "cli": [
+      "--target"
+     ],
+     "type": "number"
+    },
+    "threshold": {
+     "cli": [
+      "--threshold"
+     ],
+     "type": "number"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    }
+   },
+   "script": "scripts/scenes.py"
+  },
+  {
+   "name": "silence",
+   "properties": {
+    "codec": {
+     "cli": [
+      "--codec"
+     ],
+     "enum": [
+      "h264",
+      "hevc",
+      "av1",
+      "prores"
+     ],
+     "type": "string"
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "edl": {
+     "cli": [
+      "--edl"
+     ],
+     "type": "string"
+    },
+    "engine": {
+     "cli": [
+      "--engine"
+     ],
+     "enum": [
+      "auto",
+      "parakeet-mlx",
+      "parakeet.cpp",
+      "whisper.cpp",
+      "faster-whisper",
+      "openai-whisper"
+     ],
+     "type": "string"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "filler": {
+     "cli": [
+      "--filler"
+     ],
+     "type": "boolean"
+    },
+    "filler_extra": {
+     "cli": [
+      "--filler-extra"
+     ],
+     "type": "string"
+    },
+    "filler_keep": {
+     "cli": [
+      "--filler-keep"
+     ],
+     "type": "string"
+    },
+    "filler_lang": {
+     "cli": [
+      "--filler-lang"
+     ],
+     "enum": [
+      "auto",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "ru",
+      "tr",
+      "zh"
+     ],
+     "type": "string"
+    },
+    "filler_list": {
+     "cli": [
+      "--filler-list"
+     ],
+     "type": "boolean"
+    },
+    "filler_pad": {
+     "cli": [
+      "--filler-pad"
+     ],
+     "type": "number"
+    },
+    "filler_words": {
+     "cli": [
+      "--filler-words"
+     ],
+     "type": "string"
+    },
+    "hw": {
+     "cli": [
+      "--hw"
+     ],
+     "type": "boolean"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "list": {
+     "cli": [
+      "--list"
+     ],
+     "type": "boolean"
+    },
+    "margin": {
+     "cli": [
+      "--margin"
+     ],
+     "type": "number"
+    },
+    "max_cuts": {
+     "cli": [
+      "--max-cuts"
+     ],
+     "type": "integer"
+    },
+    "min_keep": {
+     "cli": [
+      "--min-keep"
+     ],
+     "type": "number"
+    },
+    "min_silence": {
+     "cli": [
+      "--min-silence"
+     ],
+     "type": "number"
+    },
+    "model": {
+     "cli": [
+      "--model"
+     ],
+     "type": "string"
+    },
+    "no_hw": {
+     "cli": [
+      "--no-hw"
+     ],
+     "type": "boolean"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "preset": {
+     "cli": [
+      "--preset"
+     ],
+     "enum": [
+      "ultrafast",
+      "superfast",
+      "veryfast",
+      "faster",
+      "fast",
+      "medium",
+      "slow",
+      "slower",
+      "veryslow",
+      "placebo"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "quality": {
+     "cli": [
+      "--quality"
+     ],
+     "type": "integer"
+    },
+    "speech_aware": {
+     "cli": [
+      "--speech-aware"
+     ],
+     "type": "boolean"
+    },
+    "threshold": {
+     "cli": [
+      "--threshold"
+     ],
+     "type": "number"
+    },
+    "timemap": {
+     "cli": [
+      "--timemap"
+     ],
+     "type": "string"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "transcribe": {
+     "cli": [
+      "--transcribe"
+     ],
+     "type": "boolean"
+    },
+    "words": {
+     "cli": [
+      "--words"
+     ],
+     "type": "string"
+    }
+   },
+   "script": "scripts/silence.py"
+  }
+ ]
+}

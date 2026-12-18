@@ -24,6 +24,7 @@ repository = "https://github.com/ubuntuokos/CFA4-editor"
 [workspace.dependencies]
 # internal
 cfa4-time = { path = "crates/time" }
+cfa4-tlx = { path = "crates/tlx" }
 cfa4-route = { path = "crates/route" }
 cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
@@ -53,6 +54,7 @@ cfa4-dts = { path = "crates/dts" }
 cfa4-auro = { path = "crates/auro" }
 cfa4-truehd = { path = "crates/truehd" }
 cfa4-tcsync = { path = "crates/tcsync" }
+cfa4-alsa-announce = { path = "crates/alsa-announce" }
 cfa4-surface-adapters = { path = "crates/surface-adapters", default-features = false }
 cfa4-surface-catalog = { path = "crates/surface-catalog" }
 cfa4-tcsync-io = { path = "crates/tcsync-io" }
@@ -163,6 +165,7 @@ cfa4-live = { path = "crates/live" }
 cfa4-speech = { path = "crates/speech" }
 cfa4-tts = { path = "crates/tts" }
 cfa4-tts-text = { path = "crates/tts-text" }
+cfa4-hte = { path = "crates/hte" }
 cfa4-render = { path = "crates/render" }
 cfa4-gpu = { path = "crates/gpu" }
 cfa4-scopes = { path = "crates/scopes" }
@@ -171,6 +174,7 @@ cfa4-mi = { path = "crates/mi" }
 cfa4-recipe = { path = "crates/recipe" }
 cfa4-style = { path = "crates/style" }
 cfa4-sfx = { path = "crates/sfx" }
+cfa4-gate = { path = "crates/gate" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
 cfa4-ingest = { path = "crates/ingest" }

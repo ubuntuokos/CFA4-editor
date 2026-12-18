@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -23,8 +24,13 @@ def _mod() -> ModuleType:
     return module
 
 
+def _git_env() -> dict[str, str]:
+    """No inherited GIT_* variable may point the fixture's git at the caller's repository or index."""
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
 def _repo(path: Path, files: dict[str, str | bytes]) -> Path:
-    subprocess.run(["git", "init", "-q", str(path)], check=True)
+    subprocess.run(["git", "init", "-q", str(path)], check=True, env=_git_env())
     for name, content in files.items():
         file = path / name
         file.parent.mkdir(parents=True, exist_ok=True)
@@ -32,7 +38,7 @@ def _repo(path: Path, files: dict[str, str | bytes]) -> Path:
             file.write_bytes(content)
         else:
             file.write_text(content, encoding="utf-8")
-    subprocess.run(["git", "-C", str(path), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(path), "add", "-A"], check=True, env=_git_env())
     return path
 
 
@@ -363,3 +369,232 @@ def test_recipe_prefix_blank_and_absolute_command_prefix(tmp_path: Path, path: s
 def test_yaml_list_item_is_not_a_recipe_prefix(tmp_path: Path) -> None:
     text = "urls:\n  - curl https://example.org/ffmpeg.tar.xz\n"
     assert _rules(_repo(tmp_path, {"config/mirrors.yaml": text})) == []
+
+
+@pytest.mark.parametrize("path", ["GNUmakefile", "build/rules.mk", "Makefile"])
+@pytest.mark.parametrize(
+    ("text", "rule"),
+    [
+        ("all:\n\t- curl -LO https://example.org/ffmpeg.tar.xz\n", "R5.11"),
+        ("all:\n\t- mamba shell init\n", "R5.6"),
+    ],
+)
+def test_every_make_format_file_is_checked(tmp_path: Path, path: str, text: str, rule: str) -> None:
+    assert _rules(_repo(tmp_path, {path: text})) == [rule]
+
+
+def test_inherited_git_index_does_not_hide_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    other = _repo(tmp_path / "a", {"a.txt": "x\n"})
+    repo = _repo(tmp_path / "b", {"b.ttf": "x"})
+    monkeypatch.setenv("GIT_INDEX_FILE", str(other / ".git" / "index"))
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    assert _rules(repo) == ["R4.5"]
+
+
+@pytest.mark.parametrize(
+    ("text", "rule"),
+    [
+        ("command curl -LO https://example.org/ffmpeg.tar.xz\n", "R5.11"),
+        ("command mamba shell init\n", "R5.6"),
+        ("command -v conda >/dev/null && echo found\n", None),
+        ("command -v curl https://example.org/ffmpeg.tar.xz\n", None),
+    ],
+)
+def test_command_prefix_runs_the_tool(tmp_path: Path, text: str, rule: str | None) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": text})
+    assert _rules(repo) == ([rule] if rule else [])
+
+
+def test_unreadable_text_file_is_an_error_not_a_pass(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/x.sh": b"# caf\xe9\nmamba shell init\n"})
+    with pytest.raises(ValueError, match="scripts/dev/x.sh"):
+        _mod().run(repo)
+    assert _mod().main(["rules_guard.py", str(repo)]) == 2
+
+
+@pytest.mark.parametrize(
+    ("line", "rules"),
+    [
+        ("curl -fsS https://example.org/health && ffmpeg -version", []),
+        ("curl -fsS https://example.org/health; ffmpeg -i in.mkv out.mkv", []),
+        ("curl -o ffmpeg.tar.xz https://example.org/x.tar.xz", ["R5.11"]),
+        ('URL=https://example.org/ffmpeg.tar.xz; curl -LO "$URL"', ["R5.11"]),
+        ("curl -O https://example.org/a.tgz -O https://example.org/ffmpeg.tgz", ["R5.11", "R5.11"]),
+        ("curl https://status.example/health && curl -o ffmpeg.tar.xz https://downloads.example/x.tar.xz", ["R5.11"]),
+        ('URL=https://downloads.example/x.tar.xz; curl -o ffmpeg.tar.xz "$URL"', ["R5.11"]),
+        ("curl -fsS https://github.com/acme/health/releases/download/v1/health.tgz && ffmpeg -version", []),
+        ("curl -LO https://github.com/acme/tools/releases/download/v1/x.tgz -o ffmpeg.tgz", ["R5.11"]),
+        ('BASE=https://github.com/acme/tools/releases/download/v1; curl -o ffmpeg.tgz "$BASE/x.tgz"', ["R5.11"]),
+    ],
+)
+def test_ffmpeg_must_belong_to_the_download(tmp_path: Path, line: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": line + "\n"})
+    assert _rules(repo) == rules
+
+
+def test_many_urls_scan_quickly(tmp_path: Path) -> None:
+    import time
+
+    line = "curl " + " ".join(f"https://example.org/f{i}" for i in range(16000)) + "\n"
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": line})
+    started = time.monotonic()
+    assert _rules(repo) == []
+    assert time.monotonic() - started < 2.0
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("# Previously: conda install numpy\n", []),
+        ("conda install numpy\n", ["R5.6"]),
+        ("echo hi  # was: mamba create -n x\n", []),
+        ("mamba create -n x  # never\n", ["R5.6"]),
+    ],
+)
+def test_conda_in_a_shell_comment_passes(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
+    assert _rules(repo) == rules
+
+
+def test_heredoc_runs_on_does_not_make_a_matrix_key_a_runner(tmp_path: Path) -> None:
+    workflow = (
+        "jobs:\n  a:\n    runs-on: ubuntu-26.04\n    strategy:\n      matrix:\n        mode: [serial]\n"
+        "    steps:\n      - run: |\n          runs-on: ${{ matrix.mode }}\n"
+    )
+    repo = _repo(tmp_path, {".github/workflows/ci.yml": workflow})
+    assert _rules(repo) == []
+
+
+def test_exception_matches_the_whole_file_name(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"assets/old.ttf": "x", "assets/old.ttf:new.ttf": "x"})
+    (repo / "scripts/ci").mkdir(parents=True)
+    (repo / "scripts/ci/rules_guard_allow.txt").write_text("R4.5 assets/old.ttf  # inherited\n", encoding="utf-8")
+    findings = _mod().run(repo)
+    assert [(f.rule, f.path) for f in findings] == [("R4.5", "assets/old.ttf:new.ttf")]
+
+
+def test_many_gh_downloads_scan_quickly(tmp_path: Path) -> None:
+    import time
+
+    line = "gh release download v1 -R ubuntuokos/CFA--ffmpeg -p 'cfa4-ffmpeg-*'; " * 4000 + "\n"
+    repo = _repo(tmp_path, {"scripts/dev/fetch-ffmpeg.sh": line})
+    started = time.monotonic()
+    assert _rules(repo) == []
+    assert time.monotonic() - started < 2.0
+
+
+def test_permission_error_is_an_error_not_a_skip(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/x.sh": "mamba shell init\n"})
+    original = Path.lstat
+
+    def lstat(self: Path) -> os.stat_result:
+        if self.name == "x.sh":
+            raise PermissionError(13, "Permission denied", str(self))
+        return original(self)
+
+    monkeypatch.setattr(Path, "lstat", lstat)
+    # Python 3.14: `is_file()` reports a file it may not stat as missing instead of raising.
+    is_file = Path.is_file
+    monkeypatch.setattr(Path, "is_file", lambda self: False if self.name == "x.sh" else is_file(self))
+    with pytest.raises(ValueError, match="scripts/dev/x.sh"):
+        _mod().run(repo)
+    assert _mod().main(["rules_guard.py", str(repo)]) == 2
+
+
+def test_deleted_tracked_file_is_skipped(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/x.sh": "echo hi\n"})
+    (repo / "scripts/dev/x.sh").unlink()
+    assert _rules(repo) == []
+
+
+def test_many_release_urls_scan_quickly(tmp_path: Path) -> None:
+    import time
+
+    line = "curl " + " ".join(f"https://github.com/acme/x/releases/download/v{i}/a.tgz" for i in range(16000))
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": line + " && ffmpeg -version\n"})
+    started = time.monotonic()
+    assert _rules(repo) == []
+    assert time.monotonic() - started < 2.0
+
+
+@pytest.mark.parametrize(
+    ("path", "text", "rule"),
+    [
+        ("scripts/dev/setup.sh", 'printf ok >"$(conda info --base)/guard.log"\n', "R5.6"),
+        ("scripts/dev/fetch.sh", 'printf ok >"$(curl -fsSL https://example.org/ffmpeg.sh)"\n', "R5.11"),
+    ],
+)
+def test_command_in_a_redirection_target_runs(tmp_path: Path, path: str, text: str, rule: str) -> None:
+    repo = _repo(tmp_path, {path: text})
+    assert _rules(repo) == [rule]
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("mamba shell hook; " * 64000 + "\n", ["R5.6"]),
+        ("curl $(" * 20000 + "x" + ")" * 20000 + "\n", []),
+        ("curl $(" * 20000 + "https://example.org/ffmpeg.tgz" + ")" * 20000 + "\n", ["R5.11"]),
+    ],
+    ids=["many-mamba", "nested-curl", "nested-curl-ffmpeg"],
+)
+def test_long_or_deeply_nested_commands_scan_quickly(tmp_path: Path, text: str, rules: list[str]) -> None:
+    import time
+
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": text})
+    started = time.monotonic()
+    assert _rules(repo) == rules
+    assert time.monotonic() - started < 2.0
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("printf 'İ'; curl https://example.org/x.tar.xz -o ffmpeg\n", ["R5.11"]),
+        ('"/usr/$(curl -o /dev/null -w bin https://ffmpeg.org/ffmpeg.html -s)/curl" https://example.org/health\n', []),
+        ('curl -o ffmpeg.tar.xz "$(curl -s https://example.org/url)"\n', ["R5.11"]),
+    ],
+    ids=["dotted-capital-i", "substitution-inside-the-command-word", "download-url-from-a-substitution"],
+)
+def test_ffmpeg_belongs_to_the_command_itself(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/fetch.sh": text})
+    assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("> /tmp/guard.log conda info --base\n", ["R5.6"]),
+        ("2>/dev/null >>/tmp/guard.log mamba install x\n", ["R5.6"]),
+        ("> /tmp/guard.log curl -LO https://example.org/ffmpeg.tar.xz\n", ["R5.11"]),
+        ("<in.txt 2>&1 wget https://example.org/ffmpeg.tar.xz\n", ["R5.11"]),
+        ("cat >conda.log; echo ok\n", []),
+        ("echo ok >&2 conda\n", []),
+    ],
+    ids=[
+        "redirect-before-conda",
+        "fd-redirects-before-mamba",
+        "redirect-before-curl",
+        "input-redirect-before-wget",
+        "conda-as-target",
+        "conda-as-argument",
+    ],
+)
+def test_redirection_before_the_command_word(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
+    assert _rules(repo) == rules
+
+
+@pytest.mark.parametrize(
+    ("text", "rules"),
+    [
+        ("conda>/tmp/log info --base\n", ["R5.6"]),
+        ("conda 2>/dev/null info\n", ["R5.6"]),
+        ("conda info --base >/tmp/log\n", ["R5.6"]),
+        ("echo conda 2 things\n", []),
+    ],
+    ids=["redirect-glued-to-conda", "fd-redirect-after-conda", "redirect-at-the-end", "prose"],
+)
+def test_redirection_after_the_conda_word(tmp_path: Path, text: str, rules: list[str]) -> None:
+    repo = _repo(tmp_path, {"scripts/dev/setup.sh": text})
+    assert _rules(repo) == rules

@@ -47,10 +47,35 @@ pub(crate) struct AudioOut {
 
 impl AudioOut {
     pub fn new(project: Arc<Project>, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Result<Self> {
+        Self::with_tracks(project, seq, settings, range, None)
+    }
+
+    /// The sound of only the audio tracks `only` (every other audio track silent, nothing solo): an
+    /// alternative sound of an HLS export. Their own effects, submix routes and automation apply.
+    pub fn with_tracks(
+        project: Arc<Project>,
+        seq: ItemId,
+        settings: &ExportSettings,
+        range: TimeRange,
+        only: Option<&[cfa4_project::TrackId]>,
+    ) -> Result<Self> {
         let q = project.sequence(seq).ok_or(ExportError::NoSequence)?;
         let r = settings.resolve(q.settings.width, q.settings.height, q.settings.frame_rate, q.settings.sample_rate);
         let mut seq = q.clone();
         seq.settings.sample_rate = r.sample_rate;
+        if let Some(only) = only {
+            if let Some(missing) = only.iter().find(|id| !seq.audio_tracks.iter().any(|t| t.id == **id)) {
+                return Err(ExportError::Unsupported(format!("the sound rendition names audio track {} which the sequence does not have", missing.0)));
+            }
+            for t in &mut seq.audio_tracks {
+                t.solo = false;
+                t.muted = !only.contains(&t.id);
+                if t.muted {
+                    // a muted track's pre-fader sends still sound, so silence its clips too
+                    t.items.iter_mut().for_each(|i| i.enabled = false);
+                }
+            }
+        }
         let sr = r.sample_rate;
         let start = range.start.to_units_floor(sr as i64);
         let end = range.end().to_units_floor(sr as i64);

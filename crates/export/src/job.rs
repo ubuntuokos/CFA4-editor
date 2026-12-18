@@ -262,6 +262,8 @@ pub struct Exporter {
     ladder: Vec<Rung>,
     aenc: Option<Box<dyn AudioEncoder>>,
     audio: Option<AudioOut>,
+    /// The alternative sounds of an HLS export, each mixed from its own tracks and encoded apart.
+    alts: Vec<AltSound>,
     /// The loudness pass ran (or is not needed).
     measured: bool,
     /// The first pass of a two-pass encode is running.
@@ -297,6 +299,15 @@ pub struct Exporter {
     vt: usize,
     at: Option<usize>,
     t0: web_time::Instant,
+}
+
+/// An alternative sound of an HLS export: its own mix, AAC encoder and playlist entry.
+struct AltSound {
+    audio: AudioOut,
+    enc: Box<dyn AudioEncoder>,
+    name: String,
+    language: String,
+    default: bool,
 }
 
 /// A smaller picture rendition of an HLS ladder.
@@ -450,6 +461,16 @@ impl Exporter {
             _ => None,
         };
         let measured = !settings.effects.loudness.enabled || audio.is_none();
+        let mut alts = Vec::new();
+        if settings.format == Format::Hls && audio.is_some() {
+            for r in &settings.hls_audio_renditions {
+                let out = AudioOut::with_tracks(project.clone(), seq, &settings, range, Some(&r.tracks))?;
+                let found =
+                    audio_factories().read().unwrap_or_else(|e| e.into_inner()).iter().find_map(|f| f(settings.format, out.sr, out.channels as u32, &settings));
+                let enc = found.ok_or_else(|| ExportError::Unsupported("AAC encoder not available".into()))??;
+                alts.push(AltSound { audio: out, enc, name: r.name.clone(), language: r.language.clone(), default: r.default });
+            }
+        }
         let captions = export_captions(&project, seq, &settings, range);
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
         // the DVD-Video subtitle units (the cue times are known up front)
@@ -480,6 +501,7 @@ impl Exporter {
             subtitles: hls_subtitle_tracks(&project, seq, &settings, range),
             aenc,
             audio,
+            alts,
             measured,
             first_pass: two_pass,
             queued: Vec::new(),
@@ -570,6 +592,16 @@ impl Exporter {
             || self.dvraw.is_some()
     }
 
+    /// The mix of alternative sound `i` (HLS): encoded and handed to the muxer as sound `i + 1`.
+    fn write_alt_audio(&mut self, i: usize, planar: Option<Vec<Vec<f32>>>) -> Result<()> {
+        let (Some(m), Some(alt), Some(buf)) = (self.hls.as_mut(), self.alts.get_mut(i), planar) else { return Ok(()) };
+        if buf.first().is_none_or(Vec::is_empty) {
+            return Ok(());
+        }
+        let n = alt.enc.frame_size();
+        m.write_audio(i + 1, alt.enc.encode(&buf)?.into_iter().map(|au| (au, n)).collect())
+    }
+
     fn write_audio(&mut self, planar: Option<Vec<Vec<f32>>>) -> Result<()> {
         if let Some(m) = self.dvraw.as_mut() {
             return match planar {
@@ -614,7 +646,7 @@ impl Exporter {
                 return Ok(());
             }
             let n = a.frame_size();
-            return m.write_audio(a.encode(&buf)?.into_iter().map(|au| (au, n)).collect());
+            return m.write_audio(0, a.encode(&buf)?.into_iter().map(|au| (au, n)).collect());
         }
         let (Some(at), Some(buf)) = (self.at, planar) else { return Ok(()) };
         let n = buf.first().map_or(0, Vec::len);
@@ -744,6 +776,18 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                alt_audio: self
+                    .alts
+                    .iter()
+                    .map(|a| crate::hls_out::HlsAudioSetup {
+                        entry: a.enc.sample_entry(),
+                        sample_rate: a.audio.sr,
+                        priming: a.enc.priming(),
+                        name: a.name.clone(),
+                        language: a.language.clone(),
+                        default: a.default,
+                    })
+                    .collect(),
                 subtitles: std::mem::take(&mut self.subtitles),
                 ladder: self
                     .ladder
@@ -878,9 +922,13 @@ impl Exporter {
             let a = self.audio.as_mut().ok_or_else(|| ExportError::Encode("internal: the audio pipeline was not created".into()))?;
             let settings = &self.settings;
             timed(Stage::Loudness, || a.measure(settings, sources, &|| progress.cancel.load(Ordering::Relaxed)))?;
+            for alt in &mut self.alts {
+                timed(Stage::Loudness, || alt.audio.measure(settings, sources, &|| progress.cancel.load(Ordering::Relaxed)))?;
+            }
             if cfa4_media::pending::take() {
                 return Ok(Step::Pending);
             }
+            let a = self.audio.as_ref().ok_or_else(|| ExportError::Encode("internal: the audio pipeline was not created".into()))?;
             *progress.loudness.lock().unwrap_or_else(|e| e.into_inner()) = a.loudness;
             self.measured = true;
             if !self.settings.part_of_batch {
@@ -904,6 +952,7 @@ impl Exporter {
         }
         let finishing = web_time::Instant::now();
         let mixed = self.audio.as_mut().and_then(|a| a.rest(sources));
+        let alt_rest: Vec<Option<Vec<Vec<f32>>>> = self.alts.iter_mut().map(|a| a.audio.rest(sources)).collect();
         if cfa4_media::pending::take() {
             return Ok(Step::Pending);
         }
@@ -919,7 +968,13 @@ impl Exporter {
         self.write_video(tail)?;
         self.write_audio(mixed)?;
         if let (Some(m), Some(a)) = (self.hls.as_mut(), self.aenc.as_mut()) {
-            m.write_audio(a.flush_timed()?)?;
+            m.write_audio(0, a.flush_timed()?)?;
+        }
+        for (i, rest) in alt_rest.into_iter().enumerate() {
+            self.write_alt_audio(i, rest)?;
+            if let (Some(m), Some(alt)) = (self.hls.as_mut(), self.alts.get_mut(i)) {
+                m.write_audio(i + 1, alt.enc.flush_timed()?)?;
+            }
         }
         if let (Some(m), Some(a)) = (self.mpeg.as_mut(), self.aenc.as_mut()) {
             m.write_aac(a.flush()?, a.frame_size())?;
@@ -1052,11 +1107,15 @@ impl Exporter {
         // already moved though: known web issue, see the module docs)
         let cuts: Vec<i64> = (f + 1..=end).filter(|&g| (g - self.f0) % INTERLEAVE == 0).collect();
         let mut mixed = Vec::with_capacity(cuts.len());
+        let mut alt_mixed: Vec<Vec<Option<Vec<Vec<f32>>>>> = self.alts.iter().map(|_| Vec::with_capacity(cuts.len())).collect();
         if let Some(sr) = self.audio.as_ref().map(|a| a.sr) {
             let t = web_time::Instant::now();
             for &g in &cuts {
                 let until = self.sample_at_frame(g, sr);
                 mixed.push(self.audio.as_mut().and_then(|a| a.pull(until, sources)));
+                for (alt, out) in self.alts.iter_mut().zip(alt_mixed.iter_mut()) {
+                    out.push(alt.audio.pull(until, sources));
+                }
             }
             note_stage(Stage::Audio, t.elapsed());
         }
@@ -1065,6 +1124,7 @@ impl Exporter {
             return Ok(Encoded::Pending);
         }
         let mut mixed = mixed.into_iter();
+        let mut alt_mixed: Vec<_> = alt_mixed.into_iter().map(Vec::into_iter).collect();
         for (k, frame) in frames.into_iter().enumerate() {
             let fi = f + k as i64;
             let packets = timed(Stage::Encode, || self.encode(std::slice::from_ref(&frame), fi))?;
@@ -1079,6 +1139,10 @@ impl Exporter {
                 })?;
                 let pcm = mixed.next().flatten();
                 timed(Stage::Audio, || self.write_audio(pcm))?;
+                for (i, it) in alt_mixed.iter_mut().enumerate() {
+                    let pcm = it.next().flatten();
+                    timed(Stage::Audio, || self.write_alt_audio(i, pcm))?;
+                }
             }
         }
         Ok(Encoded::Done)

@@ -1,4 +1,4 @@
-"""The quick mode's data, without Qt (Quick Clip F1 and F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §5).
+"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §3, §5).
 
 Everything shown in the quick-mode window comes from the engine's ``quickClip.state``; this module
 turns that reply into plain values (a malformed or hostile reply gives an empty state, never an
@@ -15,7 +15,7 @@ from typing import Any
 from ..i18n import N_
 
 TICKS_PER_SECOND = 254_016_000_000
-# the step list on the right, in order (the engine's quick_clip::STEPS); F2 enables Captions
+# the step list on the right, in order (the engine's quick_clip::STEPS)
 STEP_LABELS: dict[str, str] = {
     "trim": N_("Trim"),
     "captions": N_("Captions"),
@@ -29,6 +29,12 @@ FIT_MODES: dict[str, str] = {
     "text": N_("Suggest a shorter text"),
     "video": N_("Stretch the video"),
     "original": N_("Original timing"),
+}
+# the caption styles (the engine's quick_clip_captions::STYLES), the default first
+CAPTION_STYLES: dict[str, str] = {
+    "bold": N_("White, outlined"),
+    "boxed": N_("White on a dark box"),
+    "yellow": N_("Yellow, outlined"),
 }
 DEFAULT_ZONE = "tiktok"
 # files the window takes from a drop or the Open dialog; anything else is left to the engine,
@@ -79,6 +85,16 @@ class Narration:
 
 
 @dataclass(frozen=True)
+class CaptionLine:
+    """One caption of the quick clip's own caption track."""
+
+    caption: int
+    start: int
+    duration: int
+    text: str
+
+
+@dataclass(frozen=True)
 class QuickState:
     """A ``quickClip.state`` reply."""
 
@@ -91,9 +107,10 @@ class QuickState:
     duration: int = 0
     clips: tuple[Clip, ...] = ()
     narrations: tuple[Narration, ...] = ()
-    steps: tuple[tuple[str, bool], ...] = field(
-        default_factory=lambda: tuple((s, s in ("trim", "audio", "export")) for s in STEP_LABELS)
-    )
+    caption_track: int | None = None
+    caption_style: str | None = None
+    captions: tuple[CaptionLine, ...] = ()
+    steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
         return any(s == step and on for s, on in self.steps)
@@ -115,6 +132,7 @@ def parse_state(result: Any) -> QuickState:
         clips.append(Clip(clip, item, name if isinstance(name, str) else "", start, duration))
     clips.sort(key=lambda c: (c.start, c.clip))
     narrations = parse_narrations(result.get("narrations"))
+    track, style, captions = parse_captions(result.get("captions"))
     steps: list[tuple[str, bool]] = []
     for s in _list(result.get("steps")):
         if isinstance(s, dict) and s.get("id") in STEP_LABELS:
@@ -132,6 +150,9 @@ def parse_state(result: Any) -> QuickState:
         duration=max(_int(result.get("duration")) or 0, 0),
         clips=tuple(clips),
         narrations=narrations,
+        caption_track=track,
+        caption_style=style,
+        captions=captions,
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -171,6 +192,47 @@ def parse_narrations(value: Any) -> tuple[Narration, ...]:
         )
     out.sort(key=lambda n: (n.start, n.clip))
     return tuple(out)
+
+
+def parse_captions(value: Any) -> tuple[int | None, str | None, tuple[CaptionLine, ...]]:
+    """The ``captions`` of a ``quickClip.state`` reply: the quick mode's caption track, its style
+    and its captions in time order; (None, None, ()) when there is none or it is malformed."""
+    if not isinstance(value, dict):
+        return None, None, ()
+    track = _int(value.get("track"))
+    if track is None:
+        return None, None, ()
+    style = value.get("style")
+    lines: list[CaptionLine] = []
+    for c in _list(value.get("items")):
+        if not isinstance(c, dict):
+            continue
+        caption, start, duration = (_int(c.get(k)) for k in ("caption", "start", "duration"))
+        text = c.get("text")
+        if caption is None or start is None or duration is None or duration < 0 or not isinstance(text, str):
+            continue
+        lines.append(CaptionLine(caption, start, duration, text))
+    lines.sort(key=lambda c: (c.start, c.caption))
+    return track, style if isinstance(style, str) and style in CAPTION_STYLES else None, tuple(lines)
+
+
+def captions_request(style: str, model: str | None = None) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.captions`` request: transcribe what has no transcript yet and caption it in
+    ``style`` (an unknown style falls back to the default); ``model`` is the speech model the user
+    just downloaded, if any."""
+    params: dict[str, Any] = {"style": style if style in CAPTION_STYLES else next(iter(CAPTION_STYLES))}
+    if model:
+        params["model"] = model
+    return "quickClip.captions", params
+
+
+def caption_text_request(line: CaptionLine, text: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``captions.setText`` request for an edited caption, or None when nothing changed (or the
+    text is empty: deleting a caption is the full editor's job)."""
+    text = text.strip()
+    if not text or text == line.text:
+        return None
+    return "captions.setText", {"caption": line.caption, "text": text}
 
 
 def fit_request(narration: Narration, mode: str, text: str | None = None) -> tuple[str, dict[str, Any]] | None:

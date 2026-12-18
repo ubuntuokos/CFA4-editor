@@ -4263,6 +4263,16 @@ export.summary	Low	alacsony
 	Clear Legibility Markers	Olvashatósági jelölők törlése
 	Text legibility: no problems found	Szöveg olvashatósága: nincs probléma
 	Text legibility: {count} problems marked on the timeline (orange markers)	Szöveg olvashatósága: {count} probléma megjelölve az idővonalon (narancssárga jelölők)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Függőleges képfutás
+	Rolls per Second	Képfutás másodpercenként
+	Bar Height	Szinkroncsík magassága
+	Tear	Szakadás
+	TV Reception	TV-vétel
+	Ghost Offset	Szellemkép eltolása
+	Ghost Strength	Szellemkép erőssége
+	Interference	Interferencia
+	Old TV	Régi tévé
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitmélység-csökkentés
 	Bits per Channel	Bit csatornánként
@@ -4782,6 +4792,13 @@ export.summary	Low	alacsony
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}. oldal: a(z) „{template}” grafikasablonban nincs mező a blokk minden szövegének; a többi kimarad
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}. oldal: a(z) „{control}” → „{part}” sablonmező nincs használva (nincs ilyen szövegvezérlő, vagy nem fej, törzs vagy láb)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}. oldal: a cím-, nyitó-, fejezetcím- és alsósáv-oldalakon a képek kimaradnak
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitzúzó
+	Stutter	Dadogás
+	Downsample	Mintavétel-ritkítás
+	Period	Periódus
+	Slice Length	Szelet hossza
+	Probability	Valószínűség
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatikus szín
 	Auto Contrast	Automatikus kontraszt
@@ -4791,6 +4808,9 @@ export.summary	Low	alacsony
 	Black Clip	Fekete vágása
 	White Clip	Fehér vágása
 	Snap Neutral Midtones	Semleges középtónusok
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alulra igazítás
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Fekete sávos 2,39:1-es képet a képkocka aljára tol: mindkét fekete sáv felülre kerül, hely marad a feliratnak
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Kép a képben, 35%, bal felső
 	Picture-in-picture: 35 % scale in the upper left	Kép a képben: 35%-os méret bal felül
@@ -4802,6 +4822,11 @@ export.summary	Low	alacsony
 	Split screen: the middle half of the picture fills the left half of the frame	Osztott kép: a kép középső fele kitölti a képkocka bal felét
 	Split Screen Right	Osztott kép, jobb
 	Split screen: the middle half of the picture fills the right half of the frame	Osztott kép: a kép középső fele kitölti a képkocka jobb felét
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kéttónusú
+	Gradient Map	Színátmenet-leképezés
+	Night Vision	Éjjellátó
+	Midtone Color	Középtónus színe
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Pásztázósorok erőssége
@@ -4828,6 +4853,13 @@ export.summary	Low	alacsony
 	Lower Threshold	Alsó küszöb
 	Upper Threshold	Felső küszöb
 	Ascending	Növekvő
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Csillagsugár
+	Diffraction	Diffrakció
+	Light Trails	Fénycsíkok
+	Trail Length	Csíkhossz
+	Neon	Neon
+	Hue Drift	Színárnyalat-vándorlás
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Időbeli zajcsökkentés
 	Frames Each Side	Képkocka oldalanként
@@ -4913,6 +4945,8 @@ export.summary	Low	alacsony
 # Credits: voices (the Voice column) in the block's properties (F10-C16)
 	Voices	Hangok
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-rándulás
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Maradék
@@ -4921,6 +4955,11 @@ export.summary	Low	alacsony
 	Encode Resolution	Kódolási felbontás
 	Half	Fél
 	Quarter	Negyed
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Gyors glitch
+	Kaleidoscope Mirror	Kaleidoszkóp-tükör
+	Glitch Amount	Glitch erőssége
+	Channel Shift	Csatornaeltolás
 # Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
 	Tone Map	Tónusleképezés
 	Source Peak	Forrás csúcsfénye
@@ -5337,6 +5376,16 @@ export.summary	Low	alacsony
 	Approved	Jóváhagyva
 	Nothing to preview	Nincs mit előnézni
 	No recipe folder	Nincs recept-mappa
+	No sound folder	Nincs hangmappa
+	Search sounds	Hangok keresése
+	Place at playhead	Lerakás a lejátszófejhez
+	{n} sounds loaded.	{n} hang betöltve.
+	{n} sounds were refused (first: {id}: {reason}).	{n} hangot elutasított a program (az első: {id}: {reason}).
+	{n} sounds	{n} hang
+	Licence: {spdx}	Licenc: {spdx}
+	Source: {source}	Forrás: {source}
+	Credit: {credit}	Jóváírás: {credit}
+	Sound Effects	Hanghatások
 	Open folder…	Mappa megnyitása…
 	Search recipes	Receptek keresése
 	Apply to selected clips	Alkalmazás a kijelölt klipekre
@@ -6241,3 +6290,54 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Stagger	Lépcsőzés
 	HLS ABR ladder	HLS ABR-létra
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming létra: H.264 1080p, 720p, 480p és 360p felbontásban (6, 3, 1,5 és 0,8 Mbps), AAC 160 kbps, 6 másodperces szegmensek; a szekvenciánál magasabb változatok kimaradnak
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Teljes képernyős lejátszás kijelzője
+	Warn when free space is below	Figyelmeztetés, ha a szabad hely kevesebb, mint
+	When a camera card is inserted	Kamerakártya behelyezésekor
+# SC-5.5: Import Report window
+	Import Report	Importjelentés
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Az eredmény nem azonos a forrásprogram kimenetével: {unsupported} elem nem került át, {converted} elem közelítéssel alakult át.
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Fehér, körvonalas
+	White on a dark box	Fehér, sötét dobozon
+	Yellow, outlined	Sárga, körvonalas
+	Make Captions	Feliratok készítése
+	Transcribing…	Átírás…
+	{count} captions	{count} felirat
+	No captions yet	Még nincs felirat
+	Make Quick Clip Captions	Gyors klip feliratainak készítése
+	Quick Clip Caption Style	Gyors klip feliratstílusa
+	AMD acceleration: available with this GPU (experimental)	AMD-gyorsítás: ezzel a GPU-val elérhető (kísérleti)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-gyorsítás: csak CPU-val (a ROCm-futásidő nem használható)
+	ROCm runtime: {version}	ROCm-futásidő: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva.
+	Status: installed and off.	Állapot: telepítve, kikapcsolva.
+	Status: running.	Állapot: fut.
+	I understand the warning above and want to use the runtime.	Megértettem a fenti figyelmeztetést, és használni szeretném a futtatókörnyezetet.
+	No style folder	Nincs stílusmappa
+	No style	Nincs stílus
+	Open styles…	Stílusok megnyitása…
+	{n} styles loaded.	{n} stílus betöltve.
+	{n} styles were refused (first: {folder}: {message}).	{n} stílust elutasított a program (az első: {folder}: {message}).
+	Roles: {roles}	Szerepek: {roles}
+	Stream Copy	Stream másolása
+	Stream Copy failed.	A stream másolása nem sikerült.
+	Bit-exact	Bitazonos
+	Compatible	Kompatibilis
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Megtartás
+	Verify	Ellenőrzés
+	Copying…	Másolás…
+	Cancelling…	Megszakítás…
+	Guarantee	Garancia
+	Multiplex	Multiplex
+	Service name	Szolgáltatás neve
+	Service provider	Szolgáltató
+	Timestamps	Időbélyegek
+	HSL Qualifier	HSL-minősítő
+	Lightness Min	Fényesség alsó határa
+	Lightness Max	Fényesség felső határa
+	Keep Selection	Kijelölés megtartása
+	Remove Selection	Kijelölés eltávolítása
+	Matte View	Matte-nézet

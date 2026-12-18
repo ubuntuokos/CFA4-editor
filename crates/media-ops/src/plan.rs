@@ -46,7 +46,7 @@ fn safe_chars(text: &str, allowed: impl Fn(char) -> bool) -> bool {
 }
 
 /// One parameter → its argument. `None`: nothing to pass (a `false` flag).
-fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path, nonce: &str, commits: &mut Vec<Commit>) -> Result<Option<String>, Reject> {
+fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path, run_tag: &str, commits: &mut Vec<Commit>) -> Result<Option<String>, Reject> {
     let key = p.key;
     let flag = p.flag;
     match p.kind {
@@ -92,7 +92,7 @@ fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path
         Kind::OutFile { exts } => {
             let text = value.as_str().ok_or_else(|| bad(op, key, "must be a path"))?;
             let final_path = paths::check_output("output file", text, work_dir, exts)?;
-            let staging = paths::staging_path(&final_path, nonce);
+            let staging = paths::staging_path(&final_path, run_tag);
             let arg = format!("{flag}={}", staging.display());
             commits.push(Commit { staging, final_path });
             Ok(Some(arg))
@@ -101,11 +101,11 @@ fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path
 }
 
 /// Validate `req` against the catalog and the path rules and build the plan. Nothing is started,
-/// created or changed; `nonce` makes the staging names unique (the runner passes a fresh one).
-pub fn build(req: &Request, rt: &Runtime, nonce: &str) -> Result<Plan, Reject> {
+/// created or changed; `run_tag` makes the staging names unique (the runner passes a fresh one).
+pub fn build(req: &Request, rt: &Runtime, run_tag: &str) -> Result<Plan, Reject> {
     let op = catalog::find(&req.operation).ok_or_else(|| Reject::UnknownOperation(req.operation.chars().take(64).collect()))?;
-    if !safe_chars(nonce, |c| c.is_ascii_alphanumeric()) {
-        return Err(Reject::Limit("the staging nonce must be 1..=64 letters or digits".into()));
+    if !safe_chars(run_tag, |c| c.is_ascii_alphanumeric()) {
+        return Err(Reject::Limit("the staging tag must be 1..=64 letters or digits".into()));
     }
     let timeout = req.timeout()?;
 
@@ -132,7 +132,7 @@ pub fn build(req: &Request, rt: &Runtime, nonce: &str) -> Result<Plan, Reject> {
     }
     for p in op.params {
         if let Some(value) = req.params.get(p.key)
-            && let Some(arg) = argument(op, p, value, &work_dir, nonce, &mut commits)?
+            && let Some(arg) = argument(op, p, value, &work_dir, run_tag, &mut commits)?
         {
             flags.push(arg);
         }
@@ -148,7 +148,7 @@ pub fn build(req: &Request, rt: &Runtime, nonce: &str) -> Result<Plan, Reject> {
     match (&req.output, needs_output) {
         (Some(text), true) => {
             let final_path = paths::check_output("output", text, &work_dir, op.out_exts)?;
-            let staging = paths::staging_path(&final_path, nonce);
+            let staging = paths::staging_path(&final_path, run_tag);
             flags.push(format!("--output={}", staging.display()));
             commits.insert(0, Commit { staging, final_path });
         }
@@ -171,7 +171,7 @@ pub fn build(req: &Request, rt: &Runtime, nonce: &str) -> Result<Plan, Reject> {
     args.push("--json".into());
     args.push(format!("--timeout={timeout}"));
 
-    let home = work_dir.join(format!(".cfa4-mediaops-{nonce}-home"));
+    let home = work_dir.join(format!(".cfa4-mediaops-{run_tag}-home"));
     let env = vec![
         ("PATH".to_string(), rt.ffmpeg_bin.display().to_string()),
         ("HOME".into(), home.display().to_string()),

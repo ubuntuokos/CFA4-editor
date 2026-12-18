@@ -193,6 +193,8 @@ copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+# the adapter decks' rules are generated from the catalogue; a test compares this copy (AC-12 T1)
+install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
 # the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
@@ -234,6 +236,9 @@ if has restricted; then
   RESTRICTED="$WORK/restricted"
   bash "$HERE/stage-ffmpeg.sh" --restricted --build "$FFMPEG_BUILD-restricted" \
     --dest "$RESTRICTED/opt/cfa4/ffmpeg-$FFMPEG_VERSION-restricted" --depends-out "$WORK/restricted-depends.txt"
+  # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
+  # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
+  bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"

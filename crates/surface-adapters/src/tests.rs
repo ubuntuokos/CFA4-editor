@@ -465,6 +465,16 @@ fn a_hello_the_supervisor_cannot_serve_is_a_protocol_mismatch() {
     assert!(wire::check_hello(&not_hello).is_err());
 }
 
+/// AC-12 T4: the permission message names no source-tree path (an installed copy has none) and points to the
+/// reconnect step and the Controllers page.
+#[test]
+fn permission_denied_text_names_no_source_path() {
+    let (what, action) = ErrorCode::PermissionDenied.hint();
+    assert!(what.ends_with('.'));
+    assert!(!action.contains("packaging/") && !action.contains(".rules"), "{action}");
+    assert!(action.contains("Plug the device in again") && action.contains("Controllers page"), "{action}");
+}
+
 /// AC-13: every error code has a name that matches the wire form and a message with something to do.
 #[test]
 fn every_error_code_has_a_message_and_an_action() {

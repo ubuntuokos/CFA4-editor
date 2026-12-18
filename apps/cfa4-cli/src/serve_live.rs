@@ -105,6 +105,8 @@ struct SceneSync {
     problems: Vec<(u64, String)>,
     /// The host's video (the live graphics are drawn at its width, once per its frame).
     video: VideoSettings,
+    /// source id → the portal's restore token of a screen source, read from the keyring once.
+    tokens: HashMap<u64, String>,
 }
 
 impl SceneSync {
@@ -165,6 +167,7 @@ pub fn upkeep(s: &mut Session) -> bool {
         });
         SYNC.with(|y| y.borrow_mut().sent = Some(want));
     }
+    keep_tokens(s);
     draw_live_feeds(s)
 }
 
@@ -257,7 +260,7 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             None => {
                 let pic = studio::render_source(kind)?;
                 let file = match &pic {
-                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } => None,
+                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } | LayerPicture::Screen { .. } => None,
                     LayerPicture::Pixels { width, height, rgba } => {
                         let dir = dir.clone()?;
                         let f = picture_file(&dir, &key);
@@ -291,6 +294,11 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             (LayerPicture::Color { rgba, width, height }, _) => PictureRef::Color { rgba: *rgba, width: *width, height: *height },
             (LayerPicture::Camera { device, width, height, fps }, _) => {
                 PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }
+            }
+            (LayerPicture::Screen { target, cursor }, _) => {
+                let project = s.path.clone().unwrap_or_default();
+                let token = sync.tokens.entry(l.source).or_insert_with(|| crate::serve_keyring::load(&project, l.source)).clone();
+                PictureRef::Screen { target: screen_target(*target), cursor: *cursor, token }
             }
             (LayerPicture::Feed { width, height, ring }, _) => PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { width, height, .. }, Some(f)) => PictureRef::Raw { path: f.to_string_lossy().into_owned(), width: *width, height: *height },
@@ -326,6 +334,29 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
         })
         .collect();
     HostScene { revision: sync.revision, layers: host_layers, audio }
+}
+
+fn screen_target(t: cfa4_project::studio::ScreenTarget) -> cfa4_obs::sources::ScreenTarget {
+    use cfa4_obs::sources::ScreenTarget as Out;
+    use cfa4_project::studio::ScreenTarget as In;
+    match t {
+        In::Monitor => Out::Monitor,
+        In::Window => Out::Window,
+        In::Either => Out::Either,
+    }
+}
+
+/// Keeps the restore tokens the portal gave the host (S2d) in the user's keyring.
+fn keep_tokens(s: &Session) {
+    let tokens = HOST.with(|h| h.borrow().as_ref().map(Supervisor::take_tokens)).unwrap_or_default();
+    let project = s.path.clone().unwrap_or_default();
+    for (id, token) in tokens {
+        if s.project.studio.find_source(id).is_none() || SYNC.with(|y| y.borrow().tokens.get(&id).is_some_and(|t| *t == token)) {
+            continue;
+        }
+        crate::serve_keyring::store(&project, id, &token);
+        SYNC.with(|y| y.borrow_mut().tokens.insert(id, token));
+    }
 }
 
 fn u32_param(p: &Value, key: &str, default: u32) -> Result<u32, String> {

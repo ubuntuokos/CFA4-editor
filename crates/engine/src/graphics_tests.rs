@@ -822,3 +822,36 @@ fn group_and_ungroup_layers() {
     s.execute("edit.undo", json!({})).unwrap();
     assert_eq!(s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"].as_array().unwrap().len(), 4);
 }
+
+/// F10-C19d: one camera per graphic; layers at a Depth are seen through it in perspective.
+#[test]
+fn a_camera_sees_layers_at_their_depth() {
+    let mut s = demo();
+    let r = s.execute("graphics.newShape", json!({"shape": "rectangle", "position": [400, 300], "size": [200, 100], "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    let quad = |s: &mut Session| s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"][0]["quad"].clone();
+    let before = quad(&mut s);
+    // a Depth alone changes nothing
+    s.execute("graphics.set", json!({"clip": clip, "layer": 0, "props": {"depth": 1000}})).unwrap();
+    assert_eq!(quad(&mut s), before);
+    let r = s.execute("graphics.newCamera", json!({"clip": clip})).unwrap();
+    let cam = r["layer"].as_u64().unwrap();
+    assert_eq!(cam, 1, "in front of the layers");
+    assert_eq!(s.state.graphic_layers, vec![1]);
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    assert_eq!(list["layers"][1]["kind"], json!("camera"));
+    assert_eq!(list["layers"][0]["depth"], json!(1000.0));
+    // twice the Perspective Distance away: half the size
+    let q = quad(&mut s);
+    let w = |q: &Value| q[1][0].as_f64().unwrap() - q[0][0].as_f64().unwrap();
+    assert!((w(&q) - w(&before) / 2.0).abs() < 1e-6, "{q:?}");
+    // a second camera is the same one
+    assert_eq!(s.execute("graphics.newCamera", json!({"clip": clip})).unwrap()["layer"], json!(1));
+    assert_eq!(s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"].as_array().unwrap().len(), 2);
+    // dolly in by friendly name: Z Position 1000 brings the layer to the Perspective Distance
+    s.execute("graphics.set", json!({"clip": clip, "layer": cam, "props": {"zPosition": 1000}})).unwrap();
+    assert!((w(&quad(&mut s)) - w(&before)).abs() < 1e-6);
+    // deleting the camera puts the layer back
+    s.execute("graphics.deleteLayer", json!({"clip": clip, "layer": cam})).unwrap();
+    assert_eq!(quad(&mut s), before);
+}

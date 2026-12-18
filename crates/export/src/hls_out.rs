@@ -99,6 +99,22 @@ pub fn hls_files(path: &str, height: u32) -> HlsFiles {
     }
 }
 
+/// The playlist, init segment and segment prefix of sound `n` of an export to `path`: 0 is the
+/// main mix (`<stem>_audio…`), `n` the n-th alternative (`<stem>_audio_<n>…`).
+pub(crate) fn audio_files(path: &str, n: usize) -> (String, String, String) {
+    let f = hls_files(path, 0);
+    if n == 0 {
+        return (f.audio_media, f.audio_init, f.audio_segment_prefix);
+    }
+    let p = std::path::Path::new(path);
+    let stem = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "export".into());
+    let at = |name: String| match p.parent().filter(|d| !d.as_os_str().is_empty()) {
+        Some(d) => d.join(name).to_string_lossy().to_string(),
+        None => name,
+    };
+    (at(format!("{stem}_audio_{n}.m3u8")), at(format!("{stem}_audio_{n}_init.mp4")), at(format!("{stem}_audio_{n}_")))
+}
+
 /// The file name of `path` (playlists refer to files next to them).
 fn file_name(path: &str) -> String {
     std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()
@@ -131,6 +147,8 @@ pub(crate) struct HlsSetup<'a> {
     pub chapters: Vec<cfa4_isobmff::Chapter>,
     /// The audio sample entry, sample rate and encoder delay (priming) in samples.
     pub audio: Option<(SampleEntry, u32, u32)>,
+    /// The alternative sounds (`hls_audio_renditions`), in order; the main mix stays `audio`.
+    pub alt_audio: Vec<HlsAudioSetup>,
     /// The renditions after the first (the largest), smaller ones; empty for one rendition.
     pub ladder: Vec<HlsVariantSetup>,
     /// The WebVTT subtitle renditions.
@@ -164,6 +182,57 @@ struct AudioRendition {
     segments: Vec<Segment>,
     /// Decode time where the next sound segment starts.
     seg_start: u64,
+    /// The `NAME`, `LANGUAGE` (may be empty) and `DEFAULT` of the rendition.
+    name: String,
+    language: String,
+    default: bool,
+    /// Media playlist, init segment and segment name prefix.
+    media: String,
+    init: String,
+    prefix: String,
+    /// AAC access units not in a segment yet: decode time, data, duration.
+    aq: VecDeque<(u64, Vec<u8>, u32)>,
+    a_end: u64,
+}
+
+impl AudioRendition {
+    fn segment_path(&self, n: usize) -> String {
+        format!("{}{n:05}.m4s", self.prefix)
+    }
+
+    /// Write the sound before video time `end` (timescale `v_ts`) as the next sound segment.
+    fn cut(&mut self, settings: &ExportSettings, end: u64, v_ts: u64) -> Result<u64> {
+        let (v, a_ts) = (u128::from(v_ts), u128::from(self.sample_rate.max(1)));
+        let mut last = self.seg_start;
+        while self.aq.front().is_some_and(|(dts, ..)| u128::from(*dts) * v < u128::from(end) * a_ts) {
+            let Some((dts, au, d)) = self.aq.pop_front() else { break };
+            last = dts.saturating_add(u64::from(d));
+            self.frag.write_sample(self.track, WriteSample { data: &au, duration: d, composition_offset: 0, is_sync: true }).map_err(mux_err)?;
+        }
+        self.frag.flush_fragment().map_err(mux_err)?;
+        let data = std::mem::take(self.frag.get_mut());
+        if data.is_empty() {
+            return Ok(0);
+        }
+        let path = self.segment_path(self.segments.len());
+        let n = write_output(settings, &path, data)?;
+        let duration = last.saturating_sub(self.seg_start);
+        let seconds = duration as f64 / a_ts as f64;
+        self.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
+        self.seg_start = last;
+        Ok(n)
+    }
+}
+
+/// One sound of an HLS export: the main mix or an alternative one.
+pub(crate) struct HlsAudioSetup {
+    /// The sample entry, sample rate and encoder delay (priming) in samples.
+    pub entry: SampleEntry,
+    pub sample_rate: u32,
+    pub priming: u32,
+    pub name: String,
+    pub language: String,
+    pub default: bool,
 }
 
 /// One picture rendition (a ladder rung): its own fragmented MP4, segments and media playlist.
@@ -259,12 +328,9 @@ impl VideoRendition {
 pub(crate) struct HlsMux {
     settings: ExportSettings,
     renditions: Vec<VideoRendition>,
-    audio: Option<AudioRendition>,
+    /// The sounds: the main mix first, then the alternative ones.
+    audio: Vec<AudioRendition>,
     v_ts: u64,
-    a_ts: u64,
-    /// AAC access units not in a segment yet: decode time, data, duration.
-    aq: VecDeque<(u64, Vec<u8>, u32)>,
-    a_end: u64,
     /// Bytes written (playlists included at the end).
     bytes: u64,
     rate: FrameRate,
@@ -290,28 +356,49 @@ impl HlsMux {
             renditions.push(r);
         }
         let files = &renditions[0].files;
-        let (audio, a_ts) = match s.audio {
-            Some((entry, sr, priming)) => {
-                let channels = entry.audio.as_ref().map_or(2, |a| a.channels);
-                let mut c = TrackConfig::new(entry, sr);
-                c.media_start = Some(i64::from(priming));
-                let mut frag = FragmentedWriter::new(Vec::new(), opts);
-                let track = frag.add_track(c).map_err(mux_err)?;
-                frag.write_init_segment().map_err(mux_err)?;
-                let init = std::mem::take(frag.get_mut());
-                bytes = bytes.saturating_add(write_output(s.settings, &files.audio_init, init)?);
-                (Some(AudioRendition { frag, track, channels, sample_rate: sr, segments: Vec::new(), seg_start: 0 }), u64::from(sr.max(1)))
+        let mut audio = Vec::new();
+        let mut setups = Vec::new();
+        if let Some((entry, sample_rate, priming)) = s.audio {
+            let name = if s.alt_audio.is_empty() { "Audio".to_string() } else { "Main".to_string() };
+            let language = s.settings.hls_audio_language.clone();
+            let default = !s.alt_audio.iter().any(|a| a.default);
+            setups.push((HlsAudioSetup { entry, sample_rate, priming, name, language, default }, 0usize));
+            for (i, a) in s.alt_audio.into_iter().enumerate() {
+                setups.push((a, i + 1));
             }
-            None => (None, 1),
-        };
+        }
+        for (a, n) in setups {
+            let (media, init, prefix) = audio_files(&files.multivariant, n);
+            let channels = a.entry.audio.as_ref().map_or(2, |x| x.channels);
+            let mut c = TrackConfig::new(a.entry, a.sample_rate);
+            c.media_start = Some(i64::from(a.priming));
+            let mut frag = FragmentedWriter::new(Vec::new(), opts.clone());
+            let track = frag.add_track(c).map_err(mux_err)?;
+            frag.write_init_segment().map_err(mux_err)?;
+            let init_bytes = std::mem::take(frag.get_mut());
+            bytes = bytes.saturating_add(write_output(s.settings, &init, init_bytes)?);
+            audio.push(AudioRendition {
+                frag,
+                track,
+                channels,
+                sample_rate: a.sample_rate,
+                segments: Vec::new(),
+                seg_start: 0,
+                name: a.name,
+                language: a.language,
+                default: a.default,
+                media,
+                init,
+                prefix,
+                aq: VecDeque::new(),
+                a_end: 0,
+            });
+        }
         Ok(HlsMux {
             settings: s.settings.clone(),
             renditions,
             audio,
             v_ts: u64::from(s.video_timescale.max(1)),
-            a_ts,
-            aq: VecDeque::new(),
-            a_end: 0,
             bytes,
             rate: s.rate,
             subtitles: s.subtitles,
@@ -337,18 +424,21 @@ impl HlsMux {
         Ok(())
     }
 
-    /// AAC access units with their durations (samples).
-    pub fn write_audio(&mut self, units: Vec<(Vec<u8>, u32)>) -> Result<()> {
+    /// AAC access units with their durations (samples) of sound `idx` (0 = the main mix).
+    pub fn write_audio(&mut self, idx: usize, units: Vec<(Vec<u8>, u32)>) -> Result<()> {
+        let Some(a) = self.audio.get_mut(idx) else {
+            return Err(ExportError::Encode(format!("internal: HLS sound {idx} does not exist")));
+        };
         for (au, d) in units {
-            self.aq.push_back((self.a_end, au, d));
-            self.a_end = self.a_end.saturating_add(u64::from(d));
+            a.aq.push_back((a.a_end, au, d));
+            a.a_end = a.a_end.saturating_add(u64::from(d));
         }
         self.pump()
     }
 
-    /// Whether the sound has reached video time `t`.
+    /// Whether every sound has reached video time `t`.
     fn audio_reached(&self, t: u64) -> bool {
-        self.audio.is_none() || u128::from(self.a_end) * u128::from(self.v_ts) >= u128::from(t) * u128::from(self.a_ts)
+        self.audio.iter().all(|a| u128::from(a.a_end) * u128::from(self.v_ts) >= u128::from(t) * u128::from(a.sample_rate.max(1)))
     }
 
     fn pump(&mut self) -> Result<()> {
@@ -366,31 +456,10 @@ impl HlsMux {
     fn segment(&mut self, end: u64) -> Result<()> {
         let n = self.renditions[0].cut(&self.settings, end, self.v_ts)?;
         self.bytes = self.bytes.saturating_add(n);
-        self.audio_segment(end)
-    }
-
-    /// Write the sound before video time `end` as the next sound segment.
-    fn audio_segment(&mut self, end: u64) -> Result<()> {
-        let Some(a) = self.audio.as_mut() else { return Ok(()) };
-        let (v_ts, a_ts) = (u128::from(self.v_ts), u128::from(self.a_ts));
-        let mut last = a.seg_start;
-        while self.aq.front().is_some_and(|(dts, ..)| u128::from(*dts) * v_ts < u128::from(end) * a_ts) {
-            let Some((dts, au, d)) = self.aq.pop_front() else { break };
-            last = dts.saturating_add(u64::from(d));
-            a.frag.write_sample(a.track, WriteSample { data: &au, duration: d, composition_offset: 0, is_sync: true }).map_err(mux_err)?;
+        for a in &mut self.audio {
+            let n = a.cut(&self.settings, end, self.v_ts)?;
+            self.bytes = self.bytes.saturating_add(n);
         }
-        a.frag.flush_fragment().map_err(mux_err)?;
-        let data = std::mem::take(a.frag.get_mut());
-        if data.is_empty() {
-            return Ok(());
-        }
-        let path = self.renditions[0].files.audio_segment(a.segments.len());
-        let n = write_output(&self.settings, &path, data)?;
-        self.bytes = self.bytes.saturating_add(n);
-        let duration = last.saturating_sub(a.seg_start);
-        let seconds = duration as f64 / self.a_ts as f64;
-        a.segments.push(Segment { name: file_name(&path), seconds, duration, bytes: n });
-        a.seg_start = last;
         Ok(())
     }
 
@@ -423,11 +492,11 @@ impl HlsMux {
             extra.extend((0..r.segments.len()).map(|n| r.files.segment(n)));
         }
         let files = self.renditions[0].files.clone();
-        if let Some(a) = &self.audio {
-            let media = media_playlist(&a.segments, Some(&files.audio_init));
-            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &files.audio_media, media.into_bytes())?);
-            extra.extend([files.audio_media.clone(), files.audio_init.clone()]);
-            extra.extend((0..a.segments.len()).map(|n| files.audio_segment(n)));
+        for a in &self.audio {
+            let media = media_playlist(&a.segments, Some(&a.init));
+            self.bytes = self.bytes.saturating_add(write_output(&self.settings, &a.media, media.into_bytes())?);
+            extra.extend([a.media.clone(), a.init.clone()]);
+            extra.extend((0..a.segments.len()).map(|n| a.segment_path(n)));
         }
         let subtitle_texts = self.write_subtitles(&mut extra)?;
         if self.settings.dash_manifest {
@@ -502,20 +571,31 @@ impl HlsMux {
                 segment_prefix: file_name(&r.files.segment_prefix),
                 start: 0,
                 segments: segments(&r.segments),
+                language: String::new(),
+                role: String::new(),
             })
             .collect();
-        let files = &self.renditions[0].files;
-        if let Some(a) = &self.audio {
+        for (i, a) in self.audio.iter().enumerate() {
+            let lower = a.name.to_lowercase();
+            let role = if i == 0 {
+                "main"
+            } else if lower.contains("comment") {
+                "commentary"
+            } else {
+                "alternate"
+            };
             reps.push(DashRepresentation {
-                id: "audio".into(),
+                id: if self.audio.len() == 1 { "audio".into() } else { format!("audio_{i}") },
                 media: DashMedia::Audio { sample_rate: a.sample_rate, channels: u16::try_from(a.channels).unwrap_or(2) },
                 codecs: AUDIO_CODECS.into(),
                 bandwidth: rates(&a.segments).0,
                 timescale: a.sample_rate.max(1),
-                init: file_name(&files.audio_init),
-                segment_prefix: file_name(&files.audio_segment_prefix),
+                init: file_name(&a.init),
+                segment_prefix: file_name(&a.prefix),
                 start: 0,
                 segments: segments(&a.segments),
+                language: a.language.clone(),
+                role: if self.audio.len() == 1 { String::new() } else { role.into() },
             });
         }
         let seconds: f64 = self.renditions[0].segments.iter().map(|s| s.seconds).sum();
@@ -523,15 +603,19 @@ impl HlsMux {
     }
 
     fn multivariant_playlist(&self) -> String {
-        let (a_peak, a_avg) = self.audio.as_ref().map_or((0, 0), |a| rates(&a.segments));
+        // the variant's sound is the largest of the renditions (the player picks one)
+        let (a_peak, a_avg) = self.audio.iter().map(|a| rates(&a.segments)).fold((0, 0), |(p, v), (ap, av)| (p.max(ap), v.max(av)));
         let fps = self.rate.as_f64();
         let mut m = String::from("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-INDEPENDENT-SEGMENTS\n");
-        if let Some(a) = &self.audio {
+        for a in &self.audio {
+            let lang = if a.language.is_empty() { String::new() } else { format!(",LANGUAGE=\"{}\"", quoted(&a.language)) };
             let _ = writeln!(
                 m,
-                "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"{AUDIO_GROUP}\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"{}\",URI=\"{}\"",
+                "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"{AUDIO_GROUP}\",NAME=\"{}\"{lang},DEFAULT={},AUTOSELECT=YES,CHANNELS=\"{}\",URI=\"{}\"",
+                quoted(&a.name),
+                if a.default { "YES" } else { "NO" },
                 a.channels,
-                file_name(&self.renditions[0].files.audio_media)
+                file_name(&a.media)
             );
         }
         for (i, (name, language, file)) in self.subtitle_playlists.iter().enumerate() {
@@ -562,7 +646,7 @@ impl HlsMux {
                 "#EXT-X-STREAM-INF:BANDWIDTH={peak},AVERAGE-BANDWIDTH={avg},CODECS=\"{}\",RESOLUTION={}x{},FRAME-RATE={:.3}",
                 {
                     let mut codecs = r.codecs.clone();
-                    if self.audio.is_some() {
+                    if !self.audio.is_empty() {
                         codecs = format!("{codecs},{AUDIO_CODECS}");
                     }
                     if subs {
@@ -574,7 +658,7 @@ impl HlsMux {
                 r.height,
                 if fps.is_finite() { fps } else { 0.0 },
             );
-            if self.audio.is_some() {
+            if !self.audio.is_empty() {
                 let _ = write!(m, ",AUDIO=\"{AUDIO_GROUP}\"");
             }
             if subs {
@@ -687,6 +771,10 @@ mod tests {
     type Files = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 
     fn mux(heights: &[u32], dash: bool, seconds: Option<u32>) -> (HlsMux, Files) {
+        mux_with_sound(heights, dash, seconds, false, 0)
+    }
+
+    fn mux_with_sound(heights: &[u32], dash: bool, seconds: Option<u32>, audio: bool, alts: usize) -> (HlsMux, Files) {
         let files: Files = Arc::default();
         let sink = files.clone();
         let settings = ExportSettings {
@@ -711,7 +799,17 @@ mod tests {
             video_timescale: 24,
             video_delay: 0,
             chapters: Vec::new(),
-            audio: None,
+            audio: audio.then(|| (SampleEntry::aac(vec![0x12, 0x10], 2, 48000), 48000, 1024)),
+            alt_audio: (0..alts)
+                .map(|i| HlsAudioSetup {
+                    entry: SampleEntry::aac(vec![0x12, 0x10], 2, 48000),
+                    sample_rate: 48000,
+                    priming: 1024,
+                    name: if i == 0 { "Commentary".into() } else { format!("Dub {i}") },
+                    language: if i == 0 { "en".into() } else { "hu".into() },
+                    default: false,
+                })
+                .collect(),
             ladder: heights[1..].iter().map(|h| variant(*h)).collect(),
             subtitles: Vec::new(),
         })
@@ -795,9 +893,54 @@ mod tests {
             video_delay: 0,
             chapters: Vec::new(),
             audio: None,
+            alt_audio: Vec::new(),
             ladder: vec![HlsVariantSetup { width: 1280, height: 720, video: entry(1280, 720), video_delay: 0 }],
             subtitles: Vec::new(),
         });
         assert!(r.is_err());
+    }
+
+    /// 1024-sample AAC units covering `seconds` at 48 kHz.
+    fn aac_units(seconds: u32) -> Vec<(Vec<u8>, u32)> {
+        (0..seconds * 48000 / 1024 + 1).map(|i| (vec![i as u8; 20], 1024)).collect()
+    }
+
+    #[test]
+    fn alternative_sounds_have_their_own_files_and_playlist_entries() {
+        let (mut m, files) = mux_with_sound(&[720], true, Some(2), true, 2);
+        m.write_video(0, packets(96, 48, 100)).unwrap();
+        for i in 0..3 {
+            m.write_audio(i, aac_units(4)).unwrap();
+        }
+        let (_, extra) = m.finish().unwrap();
+        let m3u8 = text(&files, "/o/Demo.m3u8");
+        let media: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=AUDIO")).collect();
+        assert_eq!(media.len(), 3, "{m3u8}");
+        assert!(media[0].contains("NAME=\"Main\"") && media[0].contains("DEFAULT=YES") && media[0].contains("URI=\"Demo_audio.m3u8\""), "{}", media[0]);
+        assert!(media[1].contains("NAME=\"Commentary\"") && media[1].contains("LANGUAGE=\"en\"") && media[1].contains("DEFAULT=NO"), "{}", media[1]);
+        assert!(media[2].contains("LANGUAGE=\"hu\"") && media[2].contains("URI=\"Demo_audio_2.m3u8\""), "{}", media[2]);
+        for n in 1..=2 {
+            let p = text(&files, &format!("/o/Demo_audio_{n}.m3u8"));
+            assert_eq!(p.matches("#EXTINF:").count(), 2, "{p}");
+            assert!(p.contains(&format!("#EXT-X-MAP:URI=\"Demo_audio_{n}_init.mp4\"")), "{p}");
+            assert!(extra.contains(&format!("/o/Demo_audio_{n}_00001.m4s")));
+        }
+        let mpd = text(&files, "/o/Demo.mpd");
+        assert!(
+            mpd.contains("lang=\"en\"") && mpd.contains("value=\"commentary\"") && mpd.contains("value=\"alternate\"") && mpd.contains("value=\"main\""),
+            "{mpd}"
+        );
+        assert_eq!(mpd.matches("<AdaptationSet").count(), 4, "{mpd}");
+    }
+
+    #[test]
+    fn the_cut_waits_for_the_slowest_sound() {
+        let (mut m, files) = mux_with_sound(&[720], false, Some(2), true, 1);
+        m.write_video(0, packets(96, 48, 100)).unwrap();
+        m.write_audio(0, aac_units(4)).unwrap();
+        // the alternative sound has not arrived: nothing is cut yet
+        assert!(files.lock().unwrap().iter().all(|(p, _)| !p.ends_with("_00000.m4s")));
+        m.write_audio(1, aac_units(4)).unwrap();
+        assert!(files.lock().unwrap().iter().any(|(p, _)| p == "/o/Demo_audio_1_00000.m4s"));
     }
 }

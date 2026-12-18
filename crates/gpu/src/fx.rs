@@ -25,6 +25,9 @@ pub const BOX_PER_PIXEL_MAX: u32 = 32;
 const OP_BRIGHTNESS_CONTRAST: u32 = 1;
 const OP_PROC_AMP: u32 = 2;
 const OP_TINT: u32 = 3;
+const OP_DUOTONE: u32 = 69;
+const OP_GRADIENT_MAP: u32 = 70;
+const OP_NIGHT_VISION: u32 = 71;
 const OP_BLACK_WHITE: u32 = 4;
 const OP_COLOR_BALANCE: u32 = 5;
 const OP_LEAVE_COLOR: u32 = 6;
@@ -41,6 +44,8 @@ const OP_CHANNEL_MIX: u32 = 16;
 const OP_COLOR_REPLACE: u32 = 17;
 const OP_ALPHA_ADJUST: u32 = 18;
 const OP_VIGNETTE: u32 = 19;
+const OP_QUICK_GLITCH: u32 = 67;
+const OP_KALEIDOSCOPE: u32 = 68;
 const OP_BOX: u32 = 20;
 const OP_DIRECTIONAL: u32 = 22;
 const OP_UNSHARP: u32 = 23;
@@ -69,12 +74,18 @@ const OP_SKIN_APPLY: u32 = 44;
 const OP_SKIN_MASK: u32 = 45;
 const OP_HALFTONE: u32 = 46;
 const OP_DITHER: u32 = 47;
+const OP_STARBURST: u32 = 64;
+const OP_NEON: u32 = 65;
+const OP_HUE_DRIFT: u32 = 66;
 const OP_GLITCH_BIT_CRUSH: u32 = 48;
 const OP_GLITCH_BLOCKS: u32 = 49;
 const OP_GLITCH_DATABEND: u32 = 50;
 const OP_GLITCH_VHS: u32 = 51;
 const OP_GLITCH_SCAN: u32 = 52;
 const OP_GLITCH_TILE: u32 = 53;
+const OP_SYNC_ROLL: u32 = 61;
+const OP_TV_RECEPTION: u32 = 62;
+const OP_OLD_TV: u32 = 63;
 const OP_CRT: u32 = 54;
 const OP_OIL_PAINT: u32 = 55;
 const OP_GLITCH_SCREEN_JUMP: u32 = 56;
@@ -181,6 +192,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::ProcAmp { br, co, hue, sat } => out.push(step(OP_PROC_AMP, [0; 4], &[*br, *co, *hue, *sat])),
         FxOp::Tint { black, white, amount } => {
             out.push(step(OP_TINT, [0; 4], &[black[0], black[1], black[2], *amount, white[0], white[1], white[2]]));
+        }
+        FxOp::Duotone { sh, hi, k, g, blend } => {
+            if *blend < 1.0 {
+                out.push(step(OP_DUOTONE, [0; 4], &[sh[0], sh[1], sh[2], *k, hi[0], hi[1], hi[2], *g, *blend]));
+            }
+        }
+        FxOp::GradientMap { sh, mid, hi, m, blend } => {
+            if *blend < 1.0 {
+                out.push(step(OP_GRADIENT_MAP, [0; 4], &[sh[0], sh[1], sh[2], *m, mid[0], mid[1], mid[2], *blend, hi[0], hi[1], hi[2]]));
+            }
+        }
+        FxOp::NightVision { tint, gain, noise, vignette, seed } => {
+            out.push(step(OP_NIGHT_VISION, [*seed, 0, 0, 0], &[tint[0], tint[1], tint[2], *gain, *noise, *vignette]));
         }
         FxOp::BlackWhite => out.push(step(OP_BLACK_WHITE, [0; 4], &[])),
         FxOp::ColorBalance { sh, md, hi, preserve } => {
@@ -343,6 +367,21 @@ fn steps(op: &FxOp) -> Vec<Step> {
             s.run = true;
             out.push(s);
         }
+        FxOp::SyncRoll { off, bar, tear } => {
+            if *off != 0 || *bar != 0 {
+                out.push(step(OP_SYNC_ROLL, [*off, *bar, 0, 0], &[*tear]));
+            }
+        }
+        FxOp::TvReception { base, ghost_dx, ghost, snow, interference, phase } => {
+            if *ghost > 0.0 || *snow > 0.0 || *interference > 0.0 {
+                out.push(step(OP_TV_RECEPTION, [*base, 0, 0, 0], &[*ghost_dx, *ghost, *snow, *interference, *phase]));
+            }
+        }
+        FxOp::OldTv { base, vignette, noise, gain, sat } => {
+            if *vignette > 0.0 || *noise > 0.0 || *gain != 1.0 || *sat != 1.0 {
+                out.push(step(OP_OLD_TV, [*base, 0, 0, 0], &[*vignette, *noise, *gain, *sat]));
+            }
+        }
         FxOp::ScanLineJitter { vertical, disp, thr, seed, tick } => {
             if *disp > 0.0 {
                 let base = cfa4_render::gpufx::stream_base(*seed, *tick, cfa4_render::gpufx::STREAM_SCAN);
@@ -384,6 +423,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
                 out.push(step(OP_CRT, [*mask, 0, 0, 0], &[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]));
             }
         }
+        FxOp::Starburst { thr, len, rays, dirs, gain, spectral } => {
+            if *len > 0 && *gain > 0.0 {
+                let mut p = vec![*thr, *gain, f32::from(u8::from(*spectral)), 0.0];
+                p.extend(dirs.iter().flatten());
+                out.push(step(OP_STARBURST, [(*len).min(200), (*rays).min(8), 0, 0], &p));
+            }
+        }
+        FxOp::Neon { thr, gain, bg } => out.push(step(OP_NEON, [0; 4], &[*thr, *gain, *bg])),
+        FxOp::HueDrift { turn, spread, blend } => {
+            if *blend < 1.0 && (*turn != 0.0 || *spread != 0.0) {
+                out.push(step(OP_HUE_DRIFT, [0; 4], &[*turn, *spread, *blend]));
+            }
+        }
         FxOp::OilPaint { style, radius, q, texture, seed } => out.push(step(OP_OIL_PAINT, [*style, (*radius).clamp(1, 24), *seed, 0], &[*q, *texture])),
         FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, seed } => {
             if *amount > 0.0 {
@@ -392,6 +444,12 @@ fn steps(op: &FxOp) -> Vec<Step> {
         }
         FxOp::Mirror { cx, cy, nx, ny } => out.push(step(OP_MIRROR, [0; 4], &[*cx, *cy, *nx, *ny])),
         FxOp::Offset { dx, dy, blend } => out.push(step(OP_OFFSET, [0; 4], &[*dx, *dy, *blend])),
+        FxOp::QuickGlitch { base, bh, prob, maxs, cs, scan } => {
+            if (*prob > 0.0 && *maxs > 0) || *cs != 0 || *scan {
+                out.push(step(OP_QUICK_GLITCH, [*base, (*bh).max(1), (*maxs).max(0) as u32, *cs as u32], &[*prob, f32::from(u8::from(*scan))]));
+            }
+        }
+        FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => out.push(step(OP_KALEIDOSCOPE, [0; 4], &[c[0], c[1], *seg, *rot, *inv_zoom])),
         FxOp::AscCdl { slope: s, offset: o, power: p, sat } => {
             out.push(step(OP_ASC_CDL, [0; 4], &[s[0], s[1], s[2], *sat, o[0], o[1], o[2], 0.0, p[0], p[1], p[2]]));
         }

@@ -4224,6 +4224,16 @@ export.summary	Low	düşük
 	Clear Legibility Markers	Okunabilirlik İşaretçilerini Temizle
 	Text legibility: no problems found	Metin okunabilirliği: sorun bulunamadı
 	Text legibility: {count} problems marked on the timeline (orange markers)	Metin okunabilirliği: zaman çizelgesinde {count} sorun işaretlendi (turuncu işaretçiler)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Dikey Senkron Kayması
+	Rolls per Second	Saniyedeki Kayma
+	Bar Height	Senkron Çubuğu Yüksekliği
+	Tear	Yırtılma
+	TV Reception	TV Alımı
+	Ghost Offset	Hayalet Kayması
+	Ghost Strength	Hayalet Gücü
+	Interference	Parazit
+	Old TV	Eski TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit Azaltma
 	Bits per Channel	Kanal Başına Bit
@@ -4659,6 +4669,13 @@ export.summary	Low	düşük
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sayfa {page}: “{template}” grafik şablonunda bloğun tüm metni için alan yok; kalanı çıkarıldı
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sayfa {page}: “{control}” → “{part}” şablon alanı kullanılmıyor (böyle bir metin denetimi yok ya da başlık, gövde veya kuyruk değil)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sayfa {page}: başlık, açılış jeneriği, bölüm ve alt bant sayfalarında resimler çıkarılır
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bit Ezici
+	Stutter	Kekeleme
+	Downsample	Örnek Seyreltme
+	Period	Periyot
+	Slice Length	Dilim Uzunluğu
+	Probability	Olasılık
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Otomatik Renk
 	Auto Contrast	Otomatik Kontrast
@@ -4668,6 +4685,9 @@ export.summary	Low	düşük
 	Black Clip	Siyah Kırpma
 	White Clip	Beyaz Kırpma
 	Snap Neutral Midtones	Orta Tonları Nötrle
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alta Kaydır
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siyah bantlı 2,39:1 görüntüyü karenin altına taşır: iki siyah bant da üstte, altyazılar için yer kalır
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP %35 Sol Üst
 	Picture-in-picture: 35 % scale in the upper left	Resim içinde resim: sol üstte %35 ölçek
@@ -4679,6 +4699,11 @@ export.summary	Low	düşük
 	Split screen: the middle half of the picture fills the left half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sol yarısını doldurur
 	Split Screen Right	Bölünmüş Ekran Sağ
 	Split screen: the middle half of the picture fills the right half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sağ yarısını doldurur
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Çift ton
+	Gradient Map	Degrade eşleme
+	Night Vision	Gece görüşü
+	Midtone Color	Orta ton rengi
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Tarama çizgisi gücü
@@ -4705,6 +4730,13 @@ export.summary	Low	düşük
 	Lower Threshold	Alt eşik
 	Upper Threshold	Üst eşik
 	Ascending	Artan
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Yıldız ışını
+	Diffraction	Kırınım
+	Light Trails	Işık izleri
+	Trail Length	İz uzunluğu
+	Neon	Neon
+	Hue Drift	Ton kayması
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zamansal Gürültü Azaltma
 	Frames Each Side	Her Yandaki Kare
@@ -4856,6 +4888,8 @@ export.summary	Low	düşük
 	24-bit	24 bit
 	32-bit float	32 bit kayan nokta
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch sarsıntısı
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Artık
@@ -4864,6 +4898,11 @@ export.summary	Low	düşük
 	Encode Resolution	Kodlama Çözünürlüğü
 	Half	Yarım
 	Quarter	Çeyrek
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hızlı glitch
+	Kaleidoscope Mirror	Kaleydoskop aynası
+	Glitch Amount	Glitch miktarı
+	Channel Shift	Kanal kaydırma
 # Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
 	Tone Map	Ton Eşleme
 	Source Peak	Kaynak Tepe Değeri
@@ -5992,3 +6031,62 @@ export.summary	Low	düşük
 	Show origins	Kaynakları göster
 	HLS ABR ladder	HLS ABR merdiveni
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming merdiveni: 1080p, 720p, 480p ve 360p H.264 (6, 3, 1,5 ve 0,8 Mbps), AAC 160 kbps, 6 saniyelik bölümler; dizilimden daha yüksek sürümler dışarıda bırakılır
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Tam ekran oynatma ekranı
+	Warn when free space is below	Boş alan şunun altına düşünce uyar
+	When a camera card is inserted	Bir kamera kartı takıldığında
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Beyaz, dış çizgili
+	White on a dark box	Koyu kutu üzerinde beyaz
+	Yellow, outlined	Sarı, dış çizgili
+	Make Captions	Altyazı oluştur
+	Transcribing…	Yazıya dökülüyor…
+	{count} captions	Altyazı: {count}
+	No captions yet	Henüz altyazı yok
+	Make Quick Clip Captions	Hızlı klip altyazılarını oluştur
+	Quick Clip Caption Style	Hızlı klip altyazı stili
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD hızlandırma: bu GPU ile kullanılabilir (deneysel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD hızlandırma: yalnızca CPU (ROCm çalışma zamanı kullanılamıyor)
+	ROCm runtime: {version}	ROCm çalışma zamanı: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Durum: kurulu değil. Çalışma ortamı kapalı.
+	Status: installed and off.	Durum: kurulu ve kapalı.
+	Status: running.	Durum: çalışıyor.
+	I understand the warning above and want to use the runtime.	Yukarıdaki uyarıyı anladım ve çalışma ortamını kullanmak istiyorum.
+	No sound folder	Ses klasörü yok
+	Search sounds	Ses ara
+	Place at playhead	Oynatma kafasına yerleştir
+	{n} sounds loaded.	{n} ses yüklendi.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ses reddedildi (ilki: {id}: {reason}).
+	{n} sounds	{n} ses
+	Licence: {spdx}	Lisans: {spdx}
+	Source: {source}	Kaynak: {source}
+	Credit: {credit}	Atıf: {credit}
+	Sound Effects	Ses Efektleri
+	No style folder	Stil klasörü yok
+	No style	Stil yok
+	Open styles…	Stilleri aç…
+	{n} styles loaded.	{n} stil yüklendi.
+	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Akış kopyalama
+	Stream Copy failed.	Akış kopyalama başarısız oldu.
+	Bit-exact	Bit düzeyinde aynı
+	Compatible	Uyumlu
+	MPEG-TS profile	MPEG-TS profili
+	Preserve	Koru
+	Verify	Doğrula
+	Copying…	Kopyalanıyor…
+	Cancelling…	İptal ediliyor…
+	Guarantee	Garanti
+	Multiplex	Çoklama
+	Service name	Hizmet adı
+	Service provider	Hizmet sağlayıcı
+	Timestamps	Zaman damgaları
+	HSL Qualifier	HSL Sınıflandırıcı
+	Lightness Min	En Az Açıklık
+	Lightness Max	En Çok Açıklık
+	Keep Selection	Seçimi Koru
+	Remove Selection	Seçimi Kaldır
+	Matte View	Mat Görünümü

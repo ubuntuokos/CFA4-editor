@@ -121,7 +121,7 @@ pub fn check_output(what: &'static str, text: &str, work_dir: &Path, exts: &[&st
 }
 
 /// The hidden name an output is written under until it is committed (plan: staging, then `hard_link`).
-pub fn staging_path(final_path: &Path, nonce: &str) -> PathBuf {
+pub fn staging_path(final_path: &Path, run_tag: &str) -> PathBuf {
     let name = final_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    final_path.with_file_name(format!(".cfa4-mediaops-{nonce}-{name}"))
+    final_path.with_file_name(format!(".cfa4-mediaops-{run_tag}-{name}"))
 }

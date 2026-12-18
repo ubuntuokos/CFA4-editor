@@ -131,7 +131,7 @@ pub fn ffmpeg_has_encoder(ffmpeg: &Path, encoder: &str) -> bool {
 /// model): x264 and x265 come from the Ubuntu archive at the user's own risk (`cfa4-restricted-extras`),
 /// so neither the development nor the CI FFmpeg oracle has them. A test whose fixture needs one skips
 /// without it, even with `CFA4_REQUIRE_ORACLES=1`.
-pub const RESTRICTED_ENCODERS: &[&str] = &["libx264", "libx265"];
+pub const RESTRICTED_ENCODERS: &[&str] = &["libx264", "libx265", "libvvenc"];
 
 /// The first of [`RESTRICTED_ENCODERS`] named in the ffmpeg arguments `args` that `ffmpeg` lacks.
 pub fn missing_fixture_encoder<S: AsRef<str>>(ffmpeg: &Path, args: &[S]) -> Option<&'static str> {

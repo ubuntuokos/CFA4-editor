@@ -232,7 +232,8 @@ pub(crate) fn check(
                     document(root, path, id, doc, resources, &mut t);
                     if rdd52 {
                         let mut x = Tally::new(RDD52_TIMED_TEXT);
-                        rdd52_text(path, id, a.kind, a.edit_rate, doc, &mut x);
+                        let size = std::fs::metadata(file).map_or(0, |m| m.len());
+                        rdd52_text(path, id, a.kind, a.edit_rate, size, doc, &mut x);
                         text_out.extend(x.findings());
                     }
                 }
@@ -260,9 +261,9 @@ fn at_least(doc: &SubtitleDocument, rate: Option<Rational>, units: u64, frames: 
 /// `DCP.RDD52.010`, once per document: RDD 52 7.2 and 10.4 for every timed text, and the closed
 /// caption limits of ISDCF Doc 9 for a `ClosedCaption`.
 ///
-/// Not covered yet: characters per line (the reader keeps only the number of `Text` elements),
-/// the document size limits, `ISO 8859-1` plus the note sign, and the UUID v4 of the identifiers.
-fn rdd52_text(path: &str, id: Uuid, kind: AssetKind, rate: Option<Rational>, doc: &SubtitleDocument, t: &mut Tally) {
+/// Not covered yet: the reel size limits (XML, PNG and font together) and the UUID v4 of the
+/// identifiers.
+fn rdd52_text(path: &str, id: Uuid, kind: AssetKind, rate: Option<Rational>, size: u64, doc: &SubtitleDocument, t: &mut Tally) {
     let at = |element: &str, pos: Option<cfa4_dcp::Pos>| Location {
         file: Some(path.to_string()),
         element: Some(element.to_string()),
@@ -277,6 +278,9 @@ fn rdd52_text(path: &str, id: Uuid, kind: AssetKind, rate: Option<Rational>, doc
     }
     if doc.start_time != 0 {
         t.add(Status::Fail, format!("'{path}' has a StartTime other than 00:00:00:00 (RDD 52 7.2)"), at("StartTime", None));
+    }
+    if closed && size > 256 * 1024 {
+        t.add(Status::Warning, format!("'{path}' is {size} bytes; RDD 52 10.4 recommends a closed caption document of at most 256 kB"), at("", None));
     }
     let tcr = u64::from(doc.time_code_rate);
     let mut first = true;
@@ -306,12 +310,35 @@ fn rdd52_text(path: &str, id: Uuid, kind: AssetKind, rate: Option<Rational>, doc
             }
             last_out = Some(last_out.map_or(o, |l| l.max(o)));
         }
+        if !closed {
+            for l in &s.lines {
+                let n = l.chars().count();
+                if n > 79 {
+                    t.add(Status::Fail, format!("'{path}': a subtitle line has {n} characters; RDD 52 allows at most 79"), here.clone());
+                } else if n > 52 {
+                    t.add(Status::Warning, format!("'{path}': a subtitle line has {n} characters; RDD 52 recommends 52"), here.clone());
+                }
+            }
+        }
         if closed {
             if !s.images.is_empty() {
                 t.add(Status::Fail, format!("'{path}': a closed caption has an image (ISDCF Doc 9: no PNG)"), here.clone());
             }
             if s.fade_up.unwrap_or(0) > 0 || s.fade_down.unwrap_or(0) > 0 {
                 t.add(Status::Fail, format!("'{path}': a closed caption has a fade (ISDCF Doc 9: no FadeUp or FadeDown)"), here.clone());
+            }
+            for l in &s.lines {
+                let n = l.chars().count();
+                if n > 32 {
+                    t.add(Status::Fail, format!("'{path}': a closed caption line has {n} characters; RDD 52 10.4 allows 32"), here.clone());
+                }
+                if l.chars().any(|c| u32::from(c) > 0xFF && c != '\u{266A}') {
+                    t.add(
+                        Status::Warning,
+                        format!("'{path}': a closed caption has characters outside ISO 8859-1 and the note sign (ISDCF Doc 9 lists only these as safe on every device)"),
+                        here.clone(),
+                    );
+                }
             }
             if s.texts > 3 {
                 t.add(Status::Fail, format!("'{path}': a closed caption has {} lines; RDD 52 10.4 allows 3", s.texts), here.clone());

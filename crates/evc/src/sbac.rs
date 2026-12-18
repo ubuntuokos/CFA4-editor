@@ -30,7 +30,28 @@ pub(crate) struct Ctx {
     pub(crate) cbf_cr: [u16; 1],
     pub(crate) cbf_all: [u16; 1],
     pub(crate) pred_mode: [u16; 3],
+    /// `ibc_flag`: current-picture-referencing coding unit.
+    pub(crate) ibc_flag: [u16; 2],
+    /// `mode_cons`: the mode constraint of a local dual tree (the context selection flag is always 0).
+    pub(crate) mode_cons: [u16; 3],
     pub(crate) direct_mode_flag: [u16; 1],
+    /// ADMVP: `merge_mode_flag` (1), `merge_idx` (5) and `bi_idx` (2).
+    pub(crate) merge_mode_flag: [u16; 1],
+    pub(crate) merge_idx: [u16; 5],
+    pub(crate) bi_idx: [u16; 2],
+    pub(crate) mvr_idx: [u16; 4],
+    /// MMVD: `mmvd_flag` (1), `mmvd_merge_idx` (3), `mmvd_distance_idx` (7), `mmvd_direction_idx` (2), `mmvd_group_idx` (2).
+    pub(crate) mmvd_flag: [u16; 1],
+    pub(crate) mmvd_merge: [u16; 3],
+    pub(crate) mmvd_dist: [u16; 7],
+    pub(crate) mmvd_dir: [u16; 2],
+    pub(crate) mmvd_group: [u16; 2],
+    /// Affine: `affine_flag` (2), `affine_mode` (1), `affine_mrg` (5), `affine_mvp_idx` (1) and `affine_mvd_flag` (2).
+    pub(crate) affine_flag: [u16; 2],
+    pub(crate) affine_mode: [u16; 1],
+    pub(crate) affine_mrg: [u16; 5],
+    pub(crate) affine_mvp: [u16; 1],
+    pub(crate) affine_mvd: [u16; 2],
     pub(crate) inter_dir: [u16; 2],
     pub(crate) intra_dir: [u16; 2],
     pub(crate) mvp_idx: [u16; 3],
@@ -44,6 +65,15 @@ pub(crate) struct Ctx {
     pub(crate) last_y: [u16; 21],
     /// ATS: `ats_mode` (0), `ats_cu_inter_flag` (1..3), `_quad_flag` (3), `_hor_flag` (4..7), `_pos_flag` (7).
     pub(crate) ats: [u16; 8],
+    /// EIPD: `intra_luma_pred_mpm_flag` (0), `_mpm_idx` (1), `intra_chroma_pred_mode` (2).
+    pub(crate) ipd: [u16; 3],
+    /// `alf_ctb_flag`.
+    pub(crate) alf_ctb: [u16; 1],
+    /// `btt_split_flag` (15), `btt_split_dir` (5), `btt_split_type` (1), `suco_flag` (14).
+    pub(crate) btt_flag: [u16; 15],
+    pub(crate) btt_dir: [u16; 5],
+    pub(crate) btt_type: [u16; 1],
+    pub(crate) suco: [u16; 14],
     /// `sps_cm_init_flag`: context selection and initial values of the Main profile.
     pub(crate) cm_init: bool,
 }
@@ -86,7 +116,23 @@ impl Ctx {
             cbf_cr: [PROB_INIT; 1],
             cbf_all: [PROB_INIT; 1],
             pred_mode: [PROB_INIT; 3],
+            ibc_flag: [PROB_INIT; 2],
+            mode_cons: [PROB_INIT; 3],
             direct_mode_flag: [PROB_INIT; 1],
+            merge_mode_flag: [PROB_INIT; 1],
+            merge_idx: [PROB_INIT; 5],
+            bi_idx: [PROB_INIT; 2],
+            mvr_idx: [PROB_INIT; 4],
+            mmvd_flag: [PROB_INIT; 1],
+            mmvd_merge: [PROB_INIT; 3],
+            mmvd_dist: [PROB_INIT; 7],
+            mmvd_dir: [PROB_INIT; 2],
+            mmvd_group: [PROB_INIT; 2],
+            affine_flag: [PROB_INIT; 2],
+            affine_mode: [PROB_INIT; 1],
+            affine_mrg: [PROB_INIT; 5],
+            affine_mvp: [PROB_INIT; 1],
+            affine_mvd: [PROB_INIT; 2],
             inter_dir: [PROB_INIT; 2],
             intra_dir: [PROB_INIT; 2],
             mvp_idx: [PROB_INIT; 3],
@@ -99,11 +145,22 @@ impl Ctx {
             last_x: [PROB_INIT; 21],
             last_y: [PROB_INIT; 21],
             ats: [PROB_INIT; 8],
+            ipd: [PROB_INIT; 3],
+            alf_ctb: [PROB_INIT; 1],
+            btt_flag: [PROB_INIT; 15],
+            btt_dir: [PROB_INIT; 5],
+            btt_type: [PROB_INIT; 1],
+            suco: [PROB_INIT; 14],
             cm_init,
         };
         if cm_init {
             let (t, q) = (slice_type, qp);
             init_models(&mut c.split_cu_flag, &init::INIT_SPLIT_CU_FLAG, t, q);
+            init_models(&mut c.alf_ctb, &init::INIT_ALF_CTB_FLAG, t, q);
+            init_models(&mut c.btt_flag, &init::INIT_BTT_SPLIT_FLAG, t, q);
+            init_models(&mut c.btt_dir, &init::INIT_BTT_SPLIT_DIR, t, q);
+            init_models(&mut c.btt_type, &init::INIT_BTT_SPLIT_TYPE, t, q);
+            init_models(&mut c.suco, &init::INIT_SUCO_FLAG, t, q);
             init_models(&mut c.run, &init::INIT_RUN, t, q);
             init_models(&mut c.last, &init::INIT_LAST, t, q);
             init_models(&mut c.level, &init::INIT_LEVEL, t, q);
@@ -112,7 +169,23 @@ impl Ctx {
             init_models(&mut c.cbf_cr, &init::INIT_CBF_CR, t, q);
             init_models(&mut c.cbf_all, &init::INIT_CBF_ALL, t, q);
             init_models(&mut c.pred_mode, &init::INIT_PRED_MODE, t, q);
+            init_models(&mut c.ibc_flag, &init::INIT_IBC_FLAG, t, q);
+            init_models(&mut c.mode_cons, &init::INIT_MODE_CONS, t, q);
             init_models(&mut c.direct_mode_flag, &init::INIT_DIRECT_MODE_FLAG, t, q);
+            init_models(&mut c.merge_mode_flag, &init::INIT_MERGE_MODE_FLAG, t, q);
+            init_models(&mut c.merge_idx, &init::INIT_MERGE_IDX, t, q);
+            init_models(&mut c.bi_idx, &init::INIT_BI_IDX, t, q);
+            init_models(&mut c.mvr_idx, &init::INIT_MVR_IDX, t, q);
+            init_models(&mut c.mmvd_flag, &init::INIT_MMVD_FLAG, t, q);
+            init_models(&mut c.mmvd_merge, &init::INIT_MMVD_MERGE_IDX, t, q);
+            init_models(&mut c.mmvd_dist, &init::INIT_MMVD_DISTANCE_IDX, t, q);
+            init_models(&mut c.mmvd_dir, &init::INIT_MMVD_DIRECTION_IDX, t, q);
+            init_models(&mut c.mmvd_group, &init::INIT_MMVD_GROUP_IDX, t, q);
+            init_models(&mut c.affine_flag, &init::INIT_AFFINE_FLAG, t, q);
+            init_models(&mut c.affine_mode, &init::INIT_AFFINE_MODE, t, q);
+            init_models(&mut c.affine_mrg, &init::INIT_AFFINE_MRG, t, q);
+            init_models(&mut c.affine_mvp, &init::INIT_AFFINE_MVP_IDX, t, q);
+            init_models(&mut c.affine_mvd, &init::INIT_AFFINE_MVD_FLAG, t, q);
             init_models(&mut c.inter_dir, &init::INIT_INTER_DIR, t, q);
             init_models(&mut c.intra_dir, &init::INIT_INTRA_DIR, t, q);
             init_models(&mut c.mvp_idx, &init::INIT_MVP_IDX, t, q);
@@ -131,6 +204,13 @@ impl Ctx {
                     *d = m[0];
                 }
             };
+            for (k, tbl) in
+                [&init::INIT_INTRA_LUMA_PRED_MPM_FLAG, &init::INIT_INTRA_LUMA_PRED_MPM_IDX, &init::INIT_INTRA_CHROMA_PRED_MODE].into_iter().enumerate()
+            {
+                let mut m = [PROB_INIT; 1];
+                init_models(&mut m, tbl, t, q);
+                c.ipd[k] = m[0];
+            }
             part(0, &init::INIT_ATS_MODE);
             part(3, &init::INIT_ATS_CU_INTER_QUAD_FLAG);
             part(7, &init::INIT_ATS_CU_INTER_POS_FLAG);
@@ -287,6 +367,147 @@ impl<'a> Sbac<'a> {
         idx
     }
 
+    /// `xevdm_eco_merge_idx`: truncated unary, five models, at most 5 bins.
+    pub(crate) fn merge_idx(&mut self) -> u32 {
+        let mut idx = 0u32;
+        while idx < 5 {
+            let mut m = self.ctx.merge_idx[idx as usize];
+            let b = self.bin(&mut m);
+            self.ctx.merge_idx[idx as usize] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `xevdm_eco_affine_flag` with the context from the neighbours.
+    pub(crate) fn affine_flag(&mut self, ctx: u8) -> bool {
+        let i = usize::from(ctx).min(1);
+        let mut m = self.ctx.affine_flag[i];
+        let b = self.bin(&mut m);
+        self.ctx.affine_flag[i] = m;
+        b != 0
+    }
+
+    /// `xevdm_eco_affine_mode`: 0 for four parameters, 1 for six.
+    pub(crate) fn affine_mode(&mut self) -> u8 {
+        let mut m = self.ctx.affine_mode[0];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mode[0] = m;
+        b as u8
+    }
+
+    /// `xevdm_eco_affine_mrg_idx`: truncated unary, at most 4 bins.
+    pub(crate) fn affine_mrg_idx(&mut self) -> usize {
+        let mut idx = 0usize;
+        while idx < 4 {
+            let mut m = self.ctx.affine_mrg[idx];
+            let b = self.bin(&mut m);
+            self.ctx.affine_mrg[idx] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `xevdm_eco_affine_mvp_idx`: one bin.
+    pub(crate) fn affine_mvp_idx(&mut self) -> u8 {
+        let mut m = self.ctx.affine_mvp[0];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mvp[0] = m;
+        b as u8
+    }
+
+    /// `xevdm_eco_affine_mvd_flag` of list `l`.
+    pub(crate) fn affine_mvd_flag(&mut self, l: usize) -> bool {
+        let i = l.min(1);
+        let mut m = self.ctx.affine_mvd[i];
+        let b = self.bin(&mut m);
+        self.ctx.affine_mvd[i] = m;
+        b != 0
+    }
+
+    /// `mmvd_flag`.
+    pub(crate) fn mmvd_flag(&mut self) -> bool {
+        let mut m = self.ctx.mmvd_flag[0];
+        let b = self.bin(&mut m);
+        self.ctx.mmvd_flag[0] = m;
+        b != 0
+    }
+
+    /// `xevdm_eco_mmvd_data`: the MMVD index (group, base candidate, distance and direction).
+    pub(crate) fn mmvd_idx(&mut self, with_group: bool) -> u32 {
+        let mut group = 0u32;
+        if with_group {
+            let mut m = self.ctx.mmvd_group[0];
+            group = self.bin(&mut m);
+            self.ctx.mmvd_group[0] = m;
+            if group == 1 {
+                let mut m = self.ctx.mmvd_group[1];
+                group += self.bin(&mut m);
+                self.ctx.mmvd_group[1] = m;
+            }
+        }
+        let mut base = 0u32;
+        while base < 3 {
+            let mut m = self.ctx.mmvd_merge[base as usize];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_merge[base as usize] = m;
+            if b == 0 {
+                break;
+            }
+            base += 1;
+        }
+        let mut dist = 0u32;
+        while dist < 7 {
+            let mut m = self.ctx.mmvd_dist[dist as usize];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_dist[dist as usize] = m;
+            if b == 0 {
+                break;
+            }
+            dist += 1;
+        }
+        let mut dir = 0u32;
+        for i in 0..2 {
+            let mut m = self.ctx.mmvd_dir[i];
+            let b = self.bin(&mut m);
+            self.ctx.mmvd_dir[i] = m;
+            dir = (dir << 1) | b;
+        }
+        group * 128 + base * 32 + dist * 4 + dir
+    }
+
+    /// `xevdm_eco_mvr_idx`: truncated unary, four models, at most 4 bins.
+    pub(crate) fn mvr_idx(&mut self) -> u8 {
+        let mut idx = 0u8;
+        while idx < 4 {
+            let mut m = self.ctx.mvr_idx[usize::from(idx)];
+            let b = self.bin(&mut m);
+            self.ctx.mvr_idx[usize::from(idx)] = m;
+            if b == 0 {
+                break;
+            }
+            idx += 1;
+        }
+        idx
+    }
+
+    /// `xevd_eco_bi_idx`: 0, 1 or 2.
+    pub(crate) fn bi_idx(&mut self) -> u8 {
+        if self.bin_ctx(Model::BiIdx(0)) != 0 {
+            0
+        } else if self.bin_ctx(Model::BiIdx(1)) != 0 {
+            1
+        } else {
+            2
+        }
+    }
+
     pub(crate) fn bin_ctx(&mut self, sel: Model) -> u32 {
         let mut m = *self.ctx_ref(sel);
         let b = self.bin(&mut m);
@@ -298,13 +519,22 @@ impl<'a> Sbac<'a> {
         let c = &mut self.ctx;
         match sel {
             Model::SplitCu => &mut c.split_cu_flag[0],
+            Model::AlfCtb => &mut c.alf_ctb[0],
+            Model::BttFlag(i) => &mut c.btt_flag[usize::from(i).min(14)],
+            Model::BttDir(i) => &mut c.btt_dir[usize::from(i).min(4)],
+            Model::BttType => &mut c.btt_type[0],
+            Model::Suco(i) => &mut c.suco[usize::from(i).min(13)],
             Model::Last(chroma) => &mut c.last[usize::from(chroma)],
             Model::CbfLuma => &mut c.cbf_luma[0],
             Model::CbfCb => &mut c.cbf_cb[0],
             Model::CbfCr => &mut c.cbf_cr[0],
             Model::CbfAll => &mut c.cbf_all[0],
             Model::PredMode(i) => &mut c.pred_mode[usize::from(i).min(2)],
+            Model::IbcFlag(i) => &mut c.ibc_flag[usize::from(i).min(1)],
+            Model::ModeCons => &mut c.mode_cons[0],
             Model::DirectMode => &mut c.direct_mode_flag[0],
+            Model::MergeMode => &mut c.merge_mode_flag[0],
+            Model::BiIdx(i) => &mut c.bi_idx[usize::from(i).min(1)],
             Model::InterDir(i) => &mut c.inter_dir[usize::from(i)],
             Model::Refi(i) => &mut c.refi[usize::from(i)],
             Model::Mvd => &mut c.mvd[0],
@@ -365,6 +595,15 @@ impl<'a> Sbac<'a> {
     }
 
     /// A bin with a coefficient-coding model (`sig_coeff_flag` or `coeff_abs_level_greaterAB_flag`).
+    pub(crate) fn bin_ipd(&mut self, i: usize) -> u32 {
+        let mut m = self.ctx.ipd.get(i).copied().unwrap_or(PROB_INIT);
+        let b = self.bin(&mut m);
+        if let Some(d) = self.ctx.ipd.get_mut(i) {
+            *d = m;
+        }
+        b
+    }
+
     pub(crate) fn bin_ats(&mut self, i: usize) -> u32 {
         let mut m = self.ctx.ats.get(i).copied().unwrap_or(PROB_INIT);
         let b = self.bin(&mut m);
@@ -524,13 +763,22 @@ impl Unary {
 #[derive(Clone, Copy)]
 pub(crate) enum Model {
     SplitCu,
+    AlfCtb,
+    BttFlag(u8),
+    BttDir(u8),
+    BttType,
+    Suco(u8),
     Last(bool),
     CbfLuma,
     CbfCb,
     CbfCr,
     CbfAll,
     PredMode(u8),
+    IbcFlag(u8),
+    ModeCons,
     DirectMode,
+    MergeMode,
+    BiIdx(u8),
     InterDir(u8),
     Refi(u8),
     Mvd,

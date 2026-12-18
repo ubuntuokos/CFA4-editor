@@ -89,6 +89,28 @@ and its device is opened again; no device chosen is `waiting`. `ok` means the no
 that frames flow (libobs does not report that): the physical test checks real cameras. The software
 backend cannot capture and reports that as the source's state.
 
+### Screens and windows (S2d)
+
+A `screen` source (`{"type":"screen","target":"monitor|window|either","cursor":true}`) is shared
+through the XDG desktop portal's ScreenCast: the system's own dialog (KDE draws it, not CFA4) asks
+the person what to share, so there is no picker in the Qt6 GUI. The host captures it with the
+`linux-pipewire` module (`pipewire-desktop-capture-source`, `pipewire-window-capture-source`,
+`pipewire-screen-capture-source` for `either`) and the layer is a placeholder until the stream
+comes (`PictureRef::Screen`, `cfa4_obs::sources::ScreenSpec`). X11 capture is not offered (D-S2-5).
+
+State: `waiting` while the dialog is open, `ok` with the first frame, `lost` when the shared screen
+or window goes away, `error` when nobody answers in 120 s, the person says no, or the machine has no
+portal (the capture type is not registered: the reason says so). The host never blocks on the
+dialog. A capture is kept across scenes (the person is asked once); a changed pointer setting
+updates it, a changed target starts a new one.
+
+The portal's **restore token** (skips the dialog next time) is not in the project (plan V.5, D-S2-3):
+the host reports it as a `sourceToken` event, the engine keeps it in the user's keyring through
+`secret-tool` (Secret Service; `apps/cfa4-cli/src/serve_keyring.rs`) per project file and source, and
+sends it back with the scene. No keyring, no `secret-tool` or a locked keyring: nothing is kept and
+the portal asks at every start, which is not an error. The token never reaches `live.studio.host.status`
+or the logs (`ScreenSpec`'s `Debug` leaves it out; `Supervisor::take_tokens` hands it to the engine).
+
 ### Moving sources (S1b)
 
 A media source (`{"type":"media","path":…,"loop":true}`) and the live graphics source

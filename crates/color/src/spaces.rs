@@ -42,6 +42,10 @@ pub enum Gamut {
     /// so its matrix to XYZ is the identity. Picture mastered for a D65 white converts to the D65
     /// gamuts here without adaptation.
     Xyz,
+    /// ACES2065-1 (AP0 primaries, SMPTE ST 2065-1; white point near D60, adapted to D65 here).
+    Aces2065,
+    /// ACEScg / ACEScc / ACEScct (AP1 primaries, white point near D60, adapted to D65 here).
+    AcesAp1,
 }
 
 impl Gamut {
@@ -63,6 +67,16 @@ impl Gamut {
             Gamut::FGamutC => [[0.7347, 0.2653], [0.0263, 0.9737], [0.1173, -0.0224]],
             // the corners of the XYZ triangle (its matrix to XYZ is the identity, see `to_xyz`)
             Gamut::Xyz => [[1.0, 0.0], [0.0, 1.0], [0.0, 0.0]],
+            Gamut::Aces2065 => [[0.7347, 0.2653], [0.0, 1.0], [0.0001, -0.0770]],
+            Gamut::AcesAp1 => [[0.713, 0.293], [0.165, 0.830], [0.128, 0.044]],
+        }
+    }
+
+    /// The gamut's own white point (x, y); everything else here is D65.
+    pub fn white(self) -> [f64; 2] {
+        match self {
+            Gamut::Aces2065 | Gamut::AcesAp1 => ACES_WHITE,
+            _ => D65,
         }
     }
 
@@ -81,13 +95,26 @@ impl Gamut {
         if self == Gamut::Xyz {
             return IDENTITY;
         }
-        npm(self.primaries(), D65)
+        let m = npm(self.primaries(), self.white());
+        if self.white() == D65 { m } else { mul(&bradford(self.white(), D65), &m) }
     }
 
     /// Luminance weights (the Y row of [`Gamut::to_xyz`]).
     pub fn luma(self) -> [f64; 3] {
         self.to_xyz()[1]
     }
+}
+
+/// The ACES white point (x, y) of ST 2065-1.
+pub const ACES_WHITE: [f64; 2] = [0.32168, 0.33767];
+
+/// Bradford chromatic adaptation from white `src` to white `dst` (both xy chromaticities, Y = 1).
+pub fn bradford(src: [f64; 2], dst: [f64; 2]) -> Mat3 {
+    const M: Mat3 = [[0.8951, 0.2664, -0.1614], [-0.7502, 1.7135, 0.0367], [0.0389, -0.0685, 1.0296]];
+    let xyz = |c: [f64; 2]| [c[0] / c[1], 1.0, (1.0 - c[0] - c[1]) / c[1]];
+    let (s, d) = (mul_vec(&M, xyz(src)), mul_vec(&M, xyz(dst)));
+    let scale: Mat3 = [[d[0] / s[0], 0.0, 0.0], [0.0, d[1] / s[1], 0.0], [0.0, 0.0, d[2] / s[2]]];
+    mul(&inverse(&M), &mul(&scale, &M))
 }
 
 /// Normalised primary matrix (SMPTE RP 177).
@@ -191,10 +218,18 @@ pub enum ColorSpace {
     FLog2CFGamutC,
     /// Linear light with BT.709 primaries (EXR-style float sources).
     Linear709,
+    /// ACES2065-1: linear, AP0 primaries (SMPTE ST 2065-1; the ACES interchange space).
+    Aces2065,
+    /// ACEScg: linear, AP1 primaries.
+    AcesCg,
+    /// ACEScc: logarithmic, AP1 primaries.
+    AcesCc,
+    /// ACEScct: logarithmic with a toe, AP1 primaries.
+    AcesCct,
 }
 
 impl ColorSpace {
-    pub const ALL: [ColorSpace; 20] = [
+    pub const ALL: [ColorSpace; 24] = [
         ColorSpace::Rec709,
         ColorSpace::Srgb,
         ColorSpace::Rec2020,
@@ -215,6 +250,10 @@ impl ColorSpace {
         ColorSpace::FLog2FGamut,
         ColorSpace::FLog2CFGamutC,
         ColorSpace::Linear709,
+        ColorSpace::Aces2065,
+        ColorSpace::AcesCg,
+        ColorSpace::AcesCc,
+        ColorSpace::AcesCct,
     ];
 
     /// Stable id used in commands and project files.
@@ -240,6 +279,10 @@ impl ColorSpace {
             ColorSpace::FLog2FGamut => "flog2-fgamut",
             ColorSpace::FLog2CFGamutC => "flog2c-fgamutc",
             ColorSpace::Linear709 => "linear709",
+            ColorSpace::Aces2065 => "aces2065-1",
+            ColorSpace::AcesCg => "acescg",
+            ColorSpace::AcesCc => "acescc",
+            ColorSpace::AcesCct => "acescct",
         }
     }
 
@@ -265,6 +308,10 @@ impl ColorSpace {
             ColorSpace::FLog2FGamut => "Fujifilm F-Log2 / F-Gamut",
             ColorSpace::FLog2CFGamutC => "Fujifilm F-Log2 C / F-Gamut C",
             ColorSpace::Linear709 => "Linear (Rec. 709 primaries)",
+            ColorSpace::Aces2065 => "ACES2065-1",
+            ColorSpace::AcesCg => "ACEScg",
+            ColorSpace::AcesCc => "ACEScc",
+            ColorSpace::AcesCct => "ACEScct",
         }
     }
 
@@ -278,6 +325,8 @@ impl ColorSpace {
     pub fn gamut(self) -> Gamut {
         match self {
             ColorSpace::Rec709 | ColorSpace::Srgb | ColorSpace::Linear709 => Gamut::Bt709,
+            ColorSpace::Aces2065 => Gamut::Aces2065,
+            ColorSpace::AcesCg | ColorSpace::AcesCc | ColorSpace::AcesCct => Gamut::AcesAp1,
             ColorSpace::Rec2020 | ColorSpace::Rec2100Pq | ColorSpace::Rec2100Hlg | ColorSpace::AppleLog | ColorSpace::FLogFGamut | ColorSpace::FLog2FGamut => {
                 Gamut::Bt2020
             }
@@ -298,7 +347,9 @@ impl ColorSpace {
         match self {
             ColorSpace::Rec709 | ColorSpace::Rec2020 | ColorSpace::P3D65 => Curve::Sdr,
             ColorSpace::Srgb => Curve::Srgb,
-            ColorSpace::Linear709 => Curve::Linear,
+            ColorSpace::Linear709 | ColorSpace::Aces2065 | ColorSpace::AcesCg => Curve::Linear,
+            ColorSpace::AcesCc => Curve::Log(LogCurve::AcesCc),
+            ColorSpace::AcesCct => Curve::Log(LogCurve::AcesCct),
             ColorSpace::Rec2100Pq => Curve::Pq,
             ColorSpace::Rec2100Hlg => Curve::Hlg,
             ColorSpace::SLog3SGamut3Cine | ColorSpace::SLog3SGamut3 => Curve::Log(LogCurve::SLog3),
@@ -407,6 +458,53 @@ impl ColorPipeline {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn aces_gamuts_match_the_published_matrices() {
+        let close = |a: f64, b: f64| assert!((a - b).abs() < 2e-3, "{a} vs {b}");
+        // AP0 -> sRGB/Rec.709 linear (Bradford-adapted from the ACES white to D65)
+        let m = gamut_matrix(Gamut::Aces2065, Gamut::Bt709);
+        for (r, row) in [[2.52169, -1.13413, -0.38756], [-0.27648, 1.37272, -0.09624], [-0.01538, -0.15298, 1.16835]].iter().enumerate() {
+            for (c, v) in row.iter().enumerate() {
+                close(m[r][c], *v);
+            }
+        }
+        // AP0 -> AP1 (both share the ACES white, so no adaptation shows)
+        let m = gamut_matrix(Gamut::Aces2065, Gamut::AcesAp1);
+        for (r, row) in
+            [[1.451_439_316, -0.236_510_747, -0.214_928_569], [-0.076_553_773, 1.176_229_700, -0.099_675_926], [0.008_316_148, -0.006_032_450, 0.997_716_301]]
+                .iter()
+                .enumerate()
+        {
+            for (c, v) in row.iter().enumerate() {
+                close(m[r][c], *v);
+            }
+        }
+        // white stays white in every direction
+        for g in [Gamut::Aces2065, Gamut::AcesAp1] {
+            let w = mul_vec(&gamut_matrix(g, Gamut::Bt709), [1.0, 1.0, 1.0]);
+            for v in w {
+                close(v, 1.0);
+            }
+            let back = mul_vec(&gamut_matrix(Gamut::Bt709, g), [1.0, 1.0, 1.0]);
+            for v in back {
+                close(v, 1.0);
+            }
+        }
+    }
+
+    #[test]
+    fn aces_colour_spaces_are_wired() {
+        assert_eq!(ColorSpace::Aces2065.gamut(), Gamut::Aces2065);
+        assert_eq!(ColorSpace::AcesCct.gamut(), Gamut::AcesAp1);
+        assert_eq!(ColorSpace::AcesCg.curve(), Curve::Linear);
+        assert!(ColorSpace::AcesCc.is_log());
+        let ids: Vec<_> = ColorSpace::ALL.iter().map(|c| c.id()).collect();
+        let mut sorted = ids.clone();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(sorted.len(), ids.len());
+    }
+
     use super::*;
 
     #[test]
