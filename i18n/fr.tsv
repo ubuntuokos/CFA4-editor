@@ -6094,3 +6094,5 @@
 	Keep Selection	Conserver la sélection
 	Remove Selection	Supprimer la sélection
 	Matte View	Vue de matte
+	Object View	Vue des objets
+	{objects} objects, {beds} bed channels	{objects} objets, {beds} canaux de lit

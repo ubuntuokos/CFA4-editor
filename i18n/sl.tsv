@@ -6092,3 +6092,5 @@ export.summary	Low	nizka
 	Keep Selection	Ohrani izbiro
 	Remove Selection	Odstrani izbiro
 	Matte View	Pogled mata
+	Object View	Pogled objektov
+	{objects} objects, {beds} bed channels	{objects} objektov, {beds} kanalov bed

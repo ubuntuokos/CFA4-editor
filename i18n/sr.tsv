@@ -6089,3 +6089,5 @@ export.summary	Low	низак
 	Keep Selection	Задржи избор
 	Remove Selection	Уклони избор
 	Matte View	Приказ подлоге
+	Object View	Приказ објеката
+	{objects} objects, {beds} bed channels	{objects} објеката, {beds} бед канала

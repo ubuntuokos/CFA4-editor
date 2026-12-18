@@ -6088,3 +6088,5 @@ export.summary	Low	低
 	Keep Selection	保留選取範圍
 	Remove Selection	移除選取範圍
 	Matte View	遮罩檢視
+	Object View	物件檢視
+	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道

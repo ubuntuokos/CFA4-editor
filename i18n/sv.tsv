@@ -6091,3 +6091,5 @@ export.summary	Low	låg
 	Keep Selection	Behåll markering
 	Remove Selection	Ta bort markering
 	Matte View	Mattevy
+	Object View	Objektvy
+	{objects} objects, {beds} bed channels	{objects} objekt, {beds} bed-kanaler

@@ -6072,3 +6072,5 @@
 	Keep Selection	Сохранить выделение
 	Remove Selection	Убрать выделение
 	Matte View	Вид мата
+	Object View	Вид объектов
+	{objects} objects, {beds} bed channels	{objects} объектов, {beds} каналов бэда

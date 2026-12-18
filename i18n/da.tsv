@@ -6091,3 +6091,5 @@ export.summary	Low	lav
 	Keep Selection	Behold valg
 	Remove Selection	Fjern valg
 	Matte View	Mattevisning
+	Object View	Objektvisning
+	{objects} objects, {beds} bed channels	{objects} objekter, {beds} bed-kanaler

@@ -6091,3 +6091,5 @@ export.summary	Low	nizak
 	Keep Selection	Zadrži izbor
 	Remove Selection	Ukloni izbor
 	Matte View	Prikaz podloge
+	Object View	Prikaz objekata
+	{objects} objects, {beds} bed channels	{objects} objekata, {beds} bed kanala
