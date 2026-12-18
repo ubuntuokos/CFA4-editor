@@ -5,6 +5,10 @@ Egy projektnek egy tervfájlja van: `docs/plans/<PROJEKT-ID>.md` ([`AGENTS.md`](
 tervmódosítás ennek a fájlnak egy fejezete; a változások a fájl végi „Változásnapló” fejezetbe kerülnek. Gépi adat
 (mérés, JSON-séma) a `docs/plans/<PROJEKT-ID>/` mappába kerül, szöveges terv nélkül.
 
+Az új tervek a `ubuntuokos/CFA4-Plans` tárolóban készülnek, és onnan kell olvasni őket (AGENTS.md
+R1.14); ez a jegyzék és a `docs/plans/` mappa a másolat. A `CFA4-Plans` megfelelő példánya:
+`CFA4-editor/docs/plans/README.md`.
+
 Új projektsor csak a tulajdonos jóváhagyásával kerülhet ide; a PR leírásában a jóváhagyás idézete kötelező.
 A `cfa4-plan-index` ellenőrzés (`scripts/ci/check_plan_index.py`, a `cargo-check` kapu része) elbuktatja a PR-t, ha
 a `docs/plans/` mappába nem jegyzett fájl kerül, ha egy projektmappába Markdown kerül, vagy ha az összevonandó
