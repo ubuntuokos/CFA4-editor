@@ -9,6 +9,7 @@
 
 pub mod config;
 pub mod field;
+pub mod mp4;
 pub mod nal;
 pub mod poc;
 pub mod sps;

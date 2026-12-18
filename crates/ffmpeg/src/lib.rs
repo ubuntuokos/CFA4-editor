@@ -43,6 +43,8 @@ mod route;
 mod rw2;
 #[cfg(feature = "ffmpeg")]
 mod source;
+#[cfg(feature = "ffmpeg")]
+pub mod vvenc;
 
 pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
 pub use route::{ROUTE_ID, amf_route_backend, route_backend};
