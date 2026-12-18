@@ -6333,3 +6333,19 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Selection	Kijelölés megtartása
 	Remove Selection	Kijelölés eltávolítása
 	Matte View	Matte-nézet
+	Allow this external request?	Engedélyezi ezt a külső kérést?
+	Provider	Szolgáltató
+	Purpose	Cél
+	Address called	Hívott cím
+	Host	Kiszolgáló
+	Leaves this computer	Elhagyja a számítógépet
+	Size limit	Méretkorlát
+	Size reported	Jelzett méret
+	Terms	Felhasználási feltételek
+	Target	Úti cél
+	Only project metadata	Csak projektmetaadat
+	File: {path}	Fájl: {path}
+	Metadata (oEmbed)	Metaadat (oEmbed)
+	Size check	Méretlekérdezés
+	I allow this one request	Ezt az egy kérést engedélyezem
+	Approval is not connected yet; nothing is sent.	A jóváhagyás útvonala még nincs bekötve; semmi nem megy ki.

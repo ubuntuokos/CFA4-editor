@@ -3113,6 +3113,27 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_approval.rs",
+   "name": "ApprovalInfo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "external_approval.rs",
+   "name": "Approvals"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "external_approval.rs",
+   "name": "Target"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "external_log.rs",
    "name": "Decision"

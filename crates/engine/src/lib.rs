@@ -43,6 +43,7 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_approval;
 pub mod external_import;
 pub mod external_log;
 pub mod external_prefs;
@@ -588,6 +589,8 @@ pub struct Session {
     pub prefs_path: Option<std::path::PathBuf>,
     /// The external request log file (`None`: the default state directory path).
     pub external_log_path: Option<std::path::PathBuf>,
+    /// External requests waiting for a person's decision, and the single-use grants (memory only).
+    pub external_approvals: external_approval::Approvals,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -739,6 +742,7 @@ impl Session {
             prefs: Default::default(),
             prefs_path: None,
             external_log_path: None,
+            external_approvals: Default::default(),
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
