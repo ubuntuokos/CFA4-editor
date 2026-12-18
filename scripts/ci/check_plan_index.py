@@ -47,6 +47,8 @@ ROW = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*
 PENDING = re.compile(r"^- \[`([^`]+)`\]\(([^)\s]+)\) → `?([^`\s]+)`?\s*$")
 # The first register (plan 1.1) listed pending files without a link; accepted only when reading a base register.
 LEGACY_PENDING = re.compile(r"^- `([^`]+)` → `?([^`\s]+)`?\s*$")
+# Exception target: `#PR`, `<check name>` or `#PR/<check name>` (a slash needs a check name).
+EXCEPTION_TARGET = re.compile(r"^(?:#[0-9]+(?:/[A-Za-z0-9._-]+)?|[A-Za-z0-9][A-Za-z0-9._-]*)$")
 PROJECTS_HEADING = "## Projektek"
 PENDING_HEADING = "## Összevonandó fájlok"
 
@@ -221,6 +223,9 @@ def parse_exceptions(text: str) -> tuple[list[ExceptionEntry], list[str]]:
             errors.append(f"{EXCEPTIONS}:{number}: expected 4 non-empty fields separated by `|`")
             continue
         target, reason, owner, expiry_text = parts
+        if not EXCEPTION_TARGET.match(target):
+            errors.append(f"{EXCEPTIONS}:{number}: target {target!r} is not `#PR`, `<check name>` or `#PR/<check name>`")
+            continue
         try:
             # An ambiguous repeated local time (DST fall-back) is its first occurrence: fold=0.
             expires = datetime.strptime(expiry_text, "%Y-%m-%d %H:%M").replace(tzinfo=TIMEZONE, fold=0)

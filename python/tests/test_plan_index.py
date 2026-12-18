@@ -213,6 +213,14 @@ def test_an_expiry_below_year_one_is_inactive_and_skipped(tmp_path: Path) -> Non
     assert errors == [] and [e.target for e in active] == ["#42/cfa4-plan-index"]
 
 
+def test_a_target_with_a_slash_needs_a_check_name(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(root, "- #42/ | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
+    assert active == [] and any("#42/" in e for e in errors)
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")
