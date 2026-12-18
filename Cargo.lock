@@ -2432,6 +2432,13 @@ name = "cfa4-lcevc"
 version = "0.10.0"
 
 [[package]]
+name = "cfa4-lineart"
+version = "0.10.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "cfa4-live"
 version = "0.10.0"
 dependencies = [
