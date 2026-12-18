@@ -414,6 +414,11 @@ graph LR
 | `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-color` | `linear_to_srgb` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Sequence`, `TrackItem`, `find_effect`, `par_ratio`, `sane_par` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-render` | `image`, `source_par`, `source_size`, `vfx` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-time` | `TimeRange` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -972,7 +977,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 815 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 816 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

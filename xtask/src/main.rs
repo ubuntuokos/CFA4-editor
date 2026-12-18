@@ -191,6 +191,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("credits", 2),
     ("lineart", 2), // CFA4-LINEART-001: depends on nothing (pure maths); hosted by the renderer (L3) only
     ("speech", 2),
+    ("face", 2),
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),

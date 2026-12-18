@@ -94,6 +94,7 @@ pub mod qc;
 pub mod quick_clip;
 pub mod quick_clip_captions;
 pub mod quick_clip_fit;
+pub mod quick_clip_reframe;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -836,6 +837,8 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
+        crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
         self.sync_persistence();
         Ok(())
@@ -1799,6 +1802,8 @@ mod qc_tests;
 mod quick_clip_captions_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
+#[cfg(test)]
+mod quick_clip_reframe_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]

@@ -1647,6 +1647,72 @@ fn auto_reframe_follows_the_subject() {
     assert_eq!(img.px, raw.px);
 }
 
+#[test]
+fn auto_reframe_follows_a_face_and_falls_back_to_the_saliency_centroid() {
+    // a flat "face" (pure red, no texture) on the left, a textured blob on the right: the saliency
+    // centroid goes right, the face finder left
+    fn two_subjects(x: f64, y: f64, _t: f64) -> [f32; 3] {
+        if ((x - 20.0).powi(2) + (y - 45.0).powi(2)).sqrt() < 12.0 {
+            return [1.0, 0.0, 0.0];
+        }
+        if ((x - 150.0).powi(2) + (y - 45.0).powi(2)).sqrt() < 20.0 { texture(x, y) } else { [0.2, 0.2, 0.2] }
+    }
+    fn no_face(x: f64, y: f64, t: f64) -> [f32; 3] {
+        let p = two_subjects(x, y, t);
+        if p == [1.0, 0.0, 0.0] { [0.2, 0.2, 0.2] } else { p }
+    }
+    /// Finds the red pixels' box as one face.
+    struct Red;
+    impl temporal::FaceFinder for Red {
+        fn faces(&self, img: &Image) -> Vec<cfa4_face::Face> {
+            let (mut x0, mut y0, mut x1, mut y1) = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+            for y in 0..img.h {
+                for x in 0..img.w {
+                    let p = img.get(x, y);
+                    if p[0] > 0.8 && p[1] < 0.2 {
+                        (x0, y0, x1, y1) = (x0.min(x as f32), y0.min(y as f32), x1.max(x as f32), y1.max(y as f32));
+                    }
+                }
+            }
+            if x0 > x1 {
+                return Vec::new();
+            }
+            vec![cfa4_face::Face { x: x0, y: y0, w: x1 - x0 + 1.0, h: y1 - y0 + 1.0, score: 0.9, landmarks: [[0.0; 2]; 5] }]
+        }
+    }
+    let red = |p: [f32; 4]| p[0] > 0.8 && p[1] < 0.2;
+    let mut face = inst("auto_reframe");
+    set(&mut face, "subject", ParamValue::Choice(1));
+    let reframe = |env: &ClipEnv, e: &EffectInstance| {
+        let mut img = env.render(0.5, 1.0);
+        crate::effects::apply(&mut img, e, &FxCtx { seconds: 0.5, env: Some(env), ..cx() });
+        img
+    };
+    // 16:9 source in a 9:16 sequence
+    let env = ClipEnv { w: 160, h: 90, fps: 24.0, secs: 1.0, now: 0.5, key: 0xFACE, seq: (90, 160), pic: two_subjects };
+    // without a finder the Face subject is the saliency centroid: the textured blob, not the red face
+    temporal::set_face_finder(None);
+    assert!(!red(reframe(&env, &face).get(80, 45)), "no finder: saliency");
+    temporal::set_face_finder(Some(Arc::new(Red)));
+    assert!(temporal::face_finder_installed());
+    // the Saliency subject ignores the finder
+    assert!(!red(reframe(&ClipEnv { key: 0xFACF, ..env }, &inst("auto_reframe")).get(80, 45)));
+    // the Face subject centres the face
+    assert!(red(reframe(&ClipEnv { key: 0xFAD0, ..env }, &face).get(80, 45)), "the face is in the middle");
+    // no face in any frame of the window: back to the saliency centroid (the textured blob)
+    let env = ClipEnv { key: 0xFAD1, pic: no_face, ..env };
+    let out = reframe(&env, &face);
+    let c = out.get(80, 45);
+    assert!((c[0] - 0.2).abs() > 1e-3 || (out.get(85, 40)[0] - 0.2).abs() > 1e-3, "fallback: {c:?}");
+    // a Custom aspect: the 1:2 window pans to the face as well
+    let mut square = face.clone();
+    set(&mut square, "aspect", ParamValue::Choice(5));
+    setf(&mut square, "custom_aspect", 0.5);
+    let env = ClipEnv { key: 0xFAD2, pic: two_subjects, ..env };
+    assert!(red(reframe(&env, &square).get(80, 45)));
+    temporal::set_face_finder(None);
+}
+
 // ------------------------------------------------------------------ through the compositor
 
 mod pipeline {

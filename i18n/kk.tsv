@@ -6099,3 +6099,23 @@ export.summary	Low	төмен
 	Mask Reveal	Маскамен ашу
 	Start Size	Бастапқы өлшем
 	Expansion	Кеңейту
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Нысан
+	Saliency	Көзге түсуі
+	Face	Бет
+	Largest	Ең үлкені
+	Leftmost	Ең сол жақтағы
+	Rightmost	Ең оң жақтағы
+	Custom Aspect	Өзіндік арақатынас
+	Quick Clip Split Screen	Жылдам клиптің бөлінген экраны
+	Follow faces	Беттерді бақылау
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автоматты қайта кадрлау ең қозғалысты аймақтың орнына бетті кадрда ұстайды
+	Top and bottom	Жоғарыда және төменде
+	Split Screen	Бөлінген экран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Екі сөйлеуші екі жартыда: таңдалған клип (екеуінің кадры) немесе ойнату курсорының астындағы клип
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Бұл нұсқада бетті тану жоқ: автоматты қайта кадрлау ең қозғалысты аймақты бақылайды
+	Face model	Бет моделі
+	Download the face model	Бет моделін жүктеп алу
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Бет моделі ({kb} КБ, {licence}) жүктеп алынбаған: лицензияны оқып, қабылдап, модельді жүктеп алыңыз.
+	Downloading the face model…	Бет моделі жүктеліп жатыр…
+	The face model was downloaded.	Бет моделі жүктеп алынды.

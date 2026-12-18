@@ -360,6 +360,7 @@ const NOT_CODECS: &[&str] = &[
     "tts-text",
     "ui-egui",
     "sfx",
+    "face",
 ];
 
 /// The report: the hardware decoder found, the GStreamer backend, and one row per codec.

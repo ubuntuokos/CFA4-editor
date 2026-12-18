@@ -6100,3 +6100,23 @@ export.summary	Low	nizka
 	Mask Reveal	Razkritje z masko
 	Start Size	Začetna velikost
 	Expansion	Razširitev
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Izrazitost
+	Face	Obraz
+	Largest	Največji
+	Leftmost	Najbolj levo
+	Rightmost	Najbolj desno
+	Custom Aspect	Razmerje po meri
+	Quick Clip Split Screen	Deljen zaslon hitrega posnetka
+	Follow faces	Sledi obrazom
+	Auto Reframe keeps a face in the picture instead of the busiest area	Samodejno preokvirjanje ohrani obraz v sliki namesto najbolj živahnega območja
+	Top and bottom	Zgoraj in spodaj
+	Split Screen	Deljen zaslon
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva govorca v dveh polovicah: izbrani posnetek (dvojni kader) ali posnetek pod predvajalno glavo
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ta različica nima zaznavanja obrazov: samodejno preokvirjanje sledi najbolj živahnemu območju
+	Face model	Model obrazov
+	Download the face model	Prenesi model obrazov
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obrazov ({kb} KB, {licence}) ni prenesen: preberi licenco, jo sprejmi in ga prenesi.
+	Downloading the face model…	Prenašanje modela obrazov…
+	The face model was downloaded.	Model obrazov je prenesen.

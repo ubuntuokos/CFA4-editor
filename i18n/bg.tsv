@@ -6100,3 +6100,23 @@ export.summary	Low	ниско
 	Mask Reveal	Разкриване с маска
 	Start Size	Начален размер
 	Expansion	Разширение
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Обект
+	Saliency	Изпъкналост
+	Face	Лице
+	Largest	Най-голямото
+	Leftmost	Най-лявото
+	Rightmost	Най-дясното
+	Custom Aspect	Потребителско съотношение
+	Quick Clip Split Screen	Разделен екран на бързия клип
+	Follow faces	Следване на лица
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автоматичното прекадриране държи лице в кадъра вместо най-оживената област
+	Top and bottom	Горе и долу
+	Split Screen	Разделен екран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Двама говорещи в двете половини: избраният клип (кадър с двама) или клипът под курсора за възпроизвеждане
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Тази версия няма разпознаване на лица: автоматичното прекадриране следва най-оживената област
+	Face model	Модел за лица
+	Download the face model	Изтегляне на модела за лица
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Моделът за лица ({kb} KB, {licence}) не е изтеглен: прочетете лиценза, приемете го и го изтеглете.
+	Downloading the face model…	Изтегляне на модела за лица…
+	The face model was downloaded.	Моделът за лица е изтеглен.

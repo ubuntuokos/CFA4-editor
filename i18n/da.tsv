@@ -6099,3 +6099,23 @@ export.summary	Low	lav
 	Mask Reveal	Maskeafsløring
 	Start Size	Startstørrelse
 	Expansion	Udvidelse
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Fremtrædenhed
+	Face	Ansigt
+	Largest	Største
+	Leftmost	Længst til venstre
+	Rightmost	Længst til højre
+	Custom Aspect	Brugerdefineret format
+	Quick Clip Split Screen	Delt skærm i hurtigklip
+	Follow faces	Følg ansigter
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisk omkadrering holder et ansigt i billedet i stedet for det travleste område
+	Top and bottom	Top og bund
+	Split Screen	Delt skærm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	To personer i de to halvdele: det valgte klip (et tobillede) eller klippet under afspilningshovedet
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Denne version har ikke ansigtsgenkendelse: automatisk omkadrering følger det travleste område
+	Face model	Ansigtsmodel
+	Download the face model	Hent ansigtsmodellen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansigtsmodellen ({kb} KB, {licence}) er ikke hentet: læs licensen, accepter den, og hent den.
+	Downloading the face model…	Henter ansigtsmodellen…
+	The face model was downloaded.	Ansigtsmodellen blev hentet.

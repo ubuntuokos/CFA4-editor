@@ -6105,3 +6105,23 @@
 	Mask Reveal	Penyingkapan Masker
 	Start Size	Ukuran Awal
 	Expansion	Perluasan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Subjek
+	Saliency	Kemencolokan
+	Face	Wajah
+	Largest	Terbesar
+	Leftmost	Paling kiri
+	Rightmost	Paling kanan
+	Custom Aspect	Rasio Kustom
+	Quick Clip Split Screen	Layar Terbagi Klip Cepat
+	Follow faces	Ikuti wajah
+	Auto Reframe keeps a face in the picture instead of the busiest area	Bingkai ulang otomatis mempertahankan wajah di gambar, bukan area tersibuk
+	Top and bottom	Atas dan bawah
+	Split Screen	Layar Terbagi
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dua pembicara di dua bagian: klip yang dipilih (bidikan dua orang) atau klip di bawah playhead
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Versi ini tidak memiliki deteksi wajah: bingkai ulang otomatis mengikuti area tersibuk
+	Face model	Model wajah
+	Download the face model	Unduh model wajah
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model wajah ({kb} KB, {licence}) belum diunduh: baca lisensinya, terima, lalu unduh.
+	Downloading the face model…	Mengunduh model wajah…
+	The face model was downloaded.	Model wajah sudah diunduh.
