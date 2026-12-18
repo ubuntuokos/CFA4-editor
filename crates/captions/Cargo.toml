@@ -16,6 +16,7 @@ cfa4-project = { workspace = true }
 cfa4-text = { workspace = true }
 thiserror = { workspace = true }
 roxmltree = { workspace = true }
+base64 = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }
