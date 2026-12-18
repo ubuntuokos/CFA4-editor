@@ -207,8 +207,10 @@ pub enum EngineError {
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
-    #[error("CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed")]
-    StaleRevision { track: u64, expected: u64, current: u64 },
+    #[error(
+        "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
+    )]
+    StaleRevision { track: u64, expected: u64, current: u64, changes: String },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -665,6 +667,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
+    pub caption_log: caption_revision::ChangeLog,
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
@@ -775,6 +779,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            caption_log: Default::default(),
             media_stamps: Default::default(),
             media_scan: None,
         }
@@ -994,7 +999,7 @@ impl Session {
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
         if let (Some(before), true) = (&before, r.is_ok()) {
-            caption_revision::bump_changed(before, &mut self.project);
+            caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);

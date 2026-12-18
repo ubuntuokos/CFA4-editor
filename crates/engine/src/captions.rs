@@ -1171,6 +1171,16 @@ pub fn commands() -> Vec<CommandSpec> {
             },
             journal: false,
         },
+        CommandSpec {
+            id: "captions.changes",
+            label: "List Caption Changes",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"track":id|"C1"?,"sinceRevision":int?}"#,
+            enabled: always,
+            run: |s, p| crate::caption_revision::changes_json(s, p),
+            journal: false,
+        },
     ]
 }
 
