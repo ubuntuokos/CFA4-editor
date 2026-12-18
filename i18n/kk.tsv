@@ -6077,3 +6077,9 @@ export.summary	Low	төмен
 	Service name	Қызмет атауы
 	Service provider	Қызмет жеткізушісі
 	Timestamps	Уақыт белгілері
+	HSL Qualifier	HSL классификаторы
+	Lightness Min	Ең аз жарықтық
+	Lightness Max	Ең көп жарықтық
+	Keep Selection	Таңдауды сақтау
+	Remove Selection	Таңдауды жою
+	Matte View	Мата көрінісі

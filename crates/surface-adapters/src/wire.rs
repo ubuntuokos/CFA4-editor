@@ -80,7 +80,11 @@ impl ErrorCode {
     pub fn hint(self) -> (&'static str, &'static str) {
         match self {
             ErrorCode::PermissionDenied => {
-                ("CFA4 may not open the device.", "Install the udev rule (packaging/linux/70-cfa4-surfaces.rules), then plug the device in again.")
+                // no source-tree path: only a source checkout has one (AC-12, AC-13)
+                (
+                    "CFA4 may not open the device.",
+                    "Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install (docs/control-surfaces-access.md).",
+                )
             }
             ErrorCode::DeviceBusy => (
                 "Another program is using the device.",

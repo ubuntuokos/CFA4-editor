@@ -2136,13 +2136,13 @@ def test_real_engine_keyboard_shortcuts_editor_as_egui(app, tmp_path: Path, monk
         assert wait_until(app, lambda: d.keyboard.cap("K").app_cmd == "sequence.addEdit", 10_000)
         assert d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Cmd.right").on
         assert d.assign.isVisible() and d.assign.text() == "Assign Ctrl+K to Razor Tool"
-        # the Windows key takes no shortcuts, and a chord with the engine's Ctrl shows as Ctrl, the
-        # key it runs with here (Codex review regression: "Win+S" was Ctrl+S, so assigning it took Save's)
+        # the Super key takes no shortcuts, and a chord with the engine's Ctrl shows as Ctrl, the
+        # key it runs with here (Codex review regression: "Super+S" was Ctrl+S, so assigning it took Save's)
         from cfa4_qt.panels.shortcuts import _display
 
-        win_key = d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Ctrl")
-        assert win_key is not None and not win_key.isEnabled()
-        win_key.click()
+        super_key = d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Ctrl")
+        assert super_key is not None and not super_key.isEnabled()
+        super_key.click()
         assert "Ctrl" not in d.mods and d.assign.text() == "Assign Ctrl+K to Razor Tool"
         assert _display("Ctrl+S") == "Ctrl+S" and _display("Cmd+Alt+K") == "Ctrl+Alt+K"
         # the Timeline context: its panel keys
@@ -12111,7 +12111,7 @@ def test_keys_given_to_qt_run_commands_run_them(app, fake_engine: Path, tmp_path
 
 
 def test_shortcut_recorder_refuses_the_meta_key():
-    """A chord with Meta (Super / Windows) can't be saved: the engine's chords don't have it, and
+    """A chord with Meta (Super) can't be saved: the engine's chords don't have it, and
     saving it without would bind the bare key (Codex review on #214)."""
     from cfa4_qt.panels.shortcuts import chord_of
 

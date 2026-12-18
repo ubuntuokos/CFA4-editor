@@ -87,7 +87,8 @@ impl Ctx<'_> {
     }
 
     fn no_decode(&self) -> Option<String> {
-        if let Some(r) = self.no_samples() {
+        // a decode through the playback reader needs no MP4 sample index
+        if let Some(r) = if self.facts.generic { self.not_open() } else { self.no_samples() } {
             return Some(r);
         }
         if self.facts.decode.is_none() {
@@ -777,6 +778,23 @@ fn video_frozen(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+fn video_flash(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let p = match picture_ready(c, id, spec) {
+        Ok(p) => p,
+        Err(r) => return *r,
+    };
+    let (ev, dropped) = events(&picture::flash_findings(&p.flash_runs), c.rate, true, "");
+    let more = p.flash_runs_total.saturating_sub(p.flash_runs.len() as u64);
+    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(more));
+    r.detail.insert("flashes".into(), json!(p.flash_total));
+    r.detail.insert("flashRuns".into(), json!(p.flash_runs_total));
+    r.detail.insert("swing".into(), json!(crate::flash::SWING));
+    r.detail.insert("darkLimit".into(), json!(crate::flash::DARK));
+    r.detail.insert("maxFlashesPerSecond".into(), json!(crate::flash::MAX_FLASHES));
+    r.detail.insert("scope".into(), json!("pre-screen of general flashes on the whole picture (ITU-R BT.1702 style); not a certification"));
+    r
+}
+
 fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -1006,6 +1024,7 @@ pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, f
             "video.black" => video_black(&c, id, spec),
             "video.scan" => video_scan(&c, id, spec),
             "video.frozen" => video_frozen(&c, id, spec),
+            "video.flash" => video_flash(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),

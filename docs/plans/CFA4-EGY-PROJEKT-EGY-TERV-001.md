@@ -1,6 +1,6 @@
 # CFA4-EGY-PROJEKT-EGY-TERV-001 – egy projekt, egy terv
 
-**Állapot:** FINAL 1.2 – jóváhagyva, tulajdonos, 2026-12-12 (az 1.1-et a tulajdonos 2026-12-11-én jóváhagyta; az 1.2 a 6. pontot és a Változásnaplót adja hozzá, és a 3. pont CI-leírását a megvalósításhoz igazítja)
+**Állapot:** FINAL 1.4 – jóváhagyva, Horváth István, 2026-12-13 22:17 (Europe/Budapest), szó szerint: „Jóváhagyom véglegesítsd és mehet”. Az R1.14c szövege a 21:16-os mondat, változatlan. (Az 1.2-t a tulajdonos 2026-12-12-én hagyta jóvá.)
 **Tulajdonosi választás:** D3 = (b), 2026-12-11
 **Forrás:** `ubuntuokos/CFA4-editor`, `main` @ 8a8d5a2 (2026-12-11)
 
@@ -20,6 +20,8 @@
   - Ez NEM jelenti, hogy egy feladatrész „új projektnek” nevezhető, hogy saját fájlt kapjon: projekt az, amit a tulajdonos annak jóváhagyott.
   - Ez NEM jelenti, hogy gépi adat (mérés, JSON-séma) nem lehet külön fájl: az a `docs/plans/<PROJEKT-ID>/` mappába kerül, szöveges terv nélkül.
 - **R1.14a kiegészítése:** a jóváhagyásra adott Markdown a projekt tervfájljának teljes új változata (a módosított fejezetekkel és a változásnapló új sorával), nem külön fájl.
+- **R1.14c** (tulajdonosi döntés, 2026-12-13) Túlbonyolítás elleni védelem: A terv benyújtása előtt vizsgáld felül az eddigi javaslataidat a befektetett idő, energia és a várható eredmény szempontjából. Tartsd meg azokat az elemeket, amik érdemben hozzájárulnak a cél eléréséhez és egyszerűsítsd vagy hagyd el azokat, amik aránytalanul sok munkával járnak az általuk nyújtott többletértékhez képest. [kézi]
+  - Ez NEM jelenti, hogy a cél eléréséhez érdemben hozzájáruló elem elhagyható.
 
 ## 3. Technikai kikényszerítés, napi tulajdonosi munka nélkül
 
@@ -65,3 +67,5 @@
 | 1.0 | 2026-12-11 | Első javaslat (D1–D4). | – |
 | 1.1 | 2026-12-11 | D3 = (b): összevonás projektenként, a projekt saját ütemében. | Tulajdonos, 2026-12-11 („jóváhagyom és véglegesítsd”) |
 | 1.2 | 2026-12-12 | 6. pont: szakaszonkénti elfogadási feltételek; Változásnapló; a 3. pont CI-leírása a megvalósított ellenőrzéshez igazítva (CodeRabbit-észrevételek a #522-n). | Tulajdonos, 2026-12-12 („jóváhagyom véglegesítsd”) |
+| 1.3 | 2026-12-13 | R1.14c a 2. pont végén: túlbonyolítás elleni védelem. A szabály szövege a tulajdonos mondata, változatlan. Az `AGENTS.md` azonos sora a nyitott #486 miatt kimarad. | Horváth István, 2026-12-13 21:16 (Europe/Budapest) |
+| 1.4 | 2026-12-13 | Véglegesítés. Az R1.14c szövege nem változott. | Horváth István, 2026-12-13 22:17 („Jóváhagyom véglegesítsd és mehet”) |
