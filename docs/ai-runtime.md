@@ -13,3 +13,9 @@ The editor reaches the local inference runtime only through three engine command
 The service and its installation are found only through `CFA4_AI_SERVICE` (the `cfa4-ai-service` binary) and `CFA4_MAGNITUDE_INSTALLATION` (its `installation.json`), both from the CFA4-AI_modules repository. Without both, the status is `notInstalled` and start refuses. Nothing is downloaded and nothing leaves this computer; the service environment is cleared except its token.
 
 Not here yet: model registration, load and inference commands, and the Qt enable switch (it stays off and disabled until it is wired to these commands).
+
+## Models and inference (synchronous)
+
+`aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload`, `aiRuntime.infer` and `aiRuntime.cancel` pass straight to the running service and return its answer or its own error message. They are **synchronous** (inference waits up to 10 minutes): queueing, priority and resource planning belong to the task queue (ACS-6), whose owner wires them in (owner decision 2026-12-18). The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
+
+`aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0017): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0017)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
