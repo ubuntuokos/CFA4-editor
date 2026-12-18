@@ -7867,6 +7867,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "masks.rs",
+   "name": "TransitionMaskSel"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "media_pool.rs",
    "name": "ProxySource"
   },
@@ -11181,11 +11188,6 @@
   },
   {
    "from": "cfa4-engine/masks.rs",
-   "item": "ClipId",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/masks.rs",
    "item": "EffectKind",
    "to": "cfa4-project"
   },
@@ -11212,6 +11214,11 @@
   {
    "from": "cfa4-engine/masks.rs",
    "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/masks.rs",
+   "item": "vtransition",
    "to": "cfa4-project"
   },
   {
@@ -11922,6 +11929,11 @@
   {
    "from": "cfa4-engine/program_overlay.rs",
    "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/program_overlay.rs",
+   "item": "Mask",
    "to": "cfa4-project"
   },
   {
@@ -15926,6 +15938,16 @@
   },
   {
    "from": "cfa4-render/transitions/mosh.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/transitions/wipe.rs",
+   "item": "MaskMode",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/transitions/wipe.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

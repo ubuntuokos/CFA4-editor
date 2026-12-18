@@ -501,6 +501,10 @@ pub struct EditorState {
     /// The mask being edited on the Program monitor (Effect Controls selection).
     #[serde(default)]
     pub selected_mask: Option<masks::MaskSel>,
+    /// The mask of a transition being edited on the Program monitor (F10-C20a, Mask Reveal);
+    /// selecting it clears `selected_mask` and the other way round.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_transition_mask: Option<masks::TransitionMaskSel>,
     /// The effect selected in Effect Controls (its header or one of its properties): Motion and
     /// Transform show their handles on the Program monitor. Selecting a mask clears it, and
     /// selecting an effect clears the mask selection.
@@ -1363,6 +1367,15 @@ impl Session {
                 self.active_sequence().and_then(|q| q.find_item(m.clip)).and_then(|(_, it)| it.effects.get(m.effect)).is_some_and(|e| m.mask < e.masks.len());
             if !ok {
                 self.state.selected_mask = None;
+            }
+        }
+        if let Some(m) = self.state.selected_transition_mask {
+            let ok = self
+                .active_sequence()
+                .and_then(|q| q.all_tracks().find_map(|t| t.transitions.iter().find(|x| x.id == m.transition)))
+                .is_some_and(|x| m.mask < x.effect.masks.len());
+            if !ok {
+                self.state.selected_transition_mask = None;
             }
         }
         if let Some(e) = &self.state.selected_effect

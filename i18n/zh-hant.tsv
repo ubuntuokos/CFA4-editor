@@ -6090,3 +6090,6 @@ export.summary	Low	低
 	Matte View	遮罩檢視
 	Object View	物件檢視
 	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道
+	Mask Reveal	遮罩顯現
+	Start Size	起始大小
+	Expansion	擴展

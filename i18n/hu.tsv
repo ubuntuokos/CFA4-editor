@@ -6373,3 +6373,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{objects} objects, {beds} bed channels	{objects} objektum, {beds} ágycsatorna
 	Channel Matte	Csatorna-matte
 	Matte Channel	Matte-csatorna
+	Mask Reveal	Maszkos feltárás
+	Start Size	Kezdőméret
+	Expansion	Kiterjesztés

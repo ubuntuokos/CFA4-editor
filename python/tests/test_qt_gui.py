@@ -5157,6 +5157,50 @@ def test_real_engine_transitions_in_the_timeline_and_effect_controls(app, tmp_pa
         win.close()
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_mask_reveal_transition_masks_in_effect_controls(app, tmp_path: Path):
+    """F10-C20a: a Mask Reveal transition lists its own masks in Effect Controls: the ellipse
+    button adds one (selected, so the Program monitor shows it while the playhead is inside the
+    transition), Inverted and the delete button edit it."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    view = win.effect_controls.transition_view
+
+    def ask(cmd: str, params: dict) -> dict:
+        got: list = []
+        engine.execute(cmd, params, on_reply=lambda r, _b: got.append(r), on_error=lambda m: got.append({"error": m}))
+        assert wait_until(app, lambda: bool(got), 10_000)
+        return got[0]
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        b = ask("transitions.inspect", {"transition": 900_002})["b"]["clip"]
+        tid = ask("sequence.applyVideoTransition", {"clip": b, "edge": "in", "effect": "mask_reveal"})["transition"]
+        win.execute("timeline.select", {"transitions": [tid]})
+        assert wait_until(app, lambda: view.isVisible() and (view.data or {}).get("effect") == "mask_reveal", 10_000)
+        assert view.data.get("takesMasks") is True
+        view.findChild(QtWidgets.QToolButton, "effectControls.transition.mask.ellipse").click()
+        assert wait_until(app, lambda: len((view.data or {}).get("masks") or []) == 1 and 0 in view.mask_rows, 10_000)
+        assert wait_until(app, lambda: view.mask_rows[0]["select"].isChecked(), 10_000)
+        # the Program monitor shows it inside the transition
+        win.execute("playhead.set", {"time": view.data["start"] + 1})
+        assert wait_until(app, lambda: ((win.monitor.overlay.data or {}).get("mask") or {}).get("transition") == tid, 10_000)
+        # Inverted, then delete
+        view.mask_rows[0]["inverted"].click()
+        assert wait_until(app, lambda: (view.data or {}).get("masks", [{}])[0].get("inverted") is True, 10_000)
+        view.findChild(QtWidgets.QToolButton, "effectControls.transition.mask.0.delete").click()
+        assert wait_until(app, lambda: not (view.data or {}).get("masks") and not view.mask_rows, 10_000)
+    finally:
+        win._quit_confirmed = True
+        win.close()
+
+
 def format_tc(ticks: int, frame: int) -> str:
     from cfa4_qt.timecode import format_timecode
 
