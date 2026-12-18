@@ -163,7 +163,7 @@ fájlok listája bővül.
 | `CFA4-ROCM-TECHNOLOGY-ADAPTATION-001` | [CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md](CFA4-ROCM-TECHNOLOGY-ADAPTATION-001.md) | nincs megadva | 2026-12-12 |
 | `CFA4-RULE-PERF-GATE-001` | [CFA4-RULE-PERF-GATE-001.md](CFA4-RULE-PERF-GATE-001.md) | nincs megadva | – |
 | `CFA4-RULES-REFS-CLEANUP-001` | [CFA4-RULES-REFS-CLEANUP-001.md](CFA4-RULES-REFS-CLEANUP-001.md) | nincs megadva | – |
-| `CFA4-SCE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-SCE-001` | [CFA4-SCE-001.md](CFA4-SCE-001.md) | fut | 2026-12-14 |
 | `CFA4-SECURITY-001` | [CFA4-SECURITY-001.md](CFA4-SECURITY-001.md) | nincs megadva | – |
 | `CFA4-SEQUENCE-PROFILES-001` | [CFA4-SEQUENCE-PROFILES-001.md](CFA4-SEQUENCE-PROFILES-001.md) | nincs megadva | – |
 | `CFA4-SETTINGS-HW-002` | [CFA4-SETTINGS-HW-002.md](CFA4-SETTINGS-HW-002.md) | nincs megadva | – |
