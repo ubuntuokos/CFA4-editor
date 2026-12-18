@@ -15,5 +15,6 @@ serde_json = { workspace = true }
 thiserror = { workspace = true }
 chrono = { workspace = true }
 sha2 = { workspace = true }
+cfa4-sandbox = { workspace = true }
 # Process groups and CPU affinity through the safe API (the same crate as cfa4-dcp-inspect).
 rustix = { version = "1", default-features = false, features = ["std", "process", "thread"] }

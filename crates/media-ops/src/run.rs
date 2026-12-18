@@ -266,6 +266,31 @@ fn commit(plan: &Plan) -> Result<Vec<PathBuf>, String> {
     Ok(linked)
 }
 
+/// The arguments of the confining launcher (`cfa4-media-ops-launch`): what the `MediaOps` profile may read
+/// (the inputs, the skill, the directory of CFA4's FFmpeg and what sits beside it), the one directory it
+/// may write (the work directory) and the three programs it may start; then `-- program args…`.
+pub fn launcher_args(plan: &Plan, rt: &Runtime) -> Vec<String> {
+    let text = |p: &Path| p.display().to_string();
+    let mut args: Vec<String> = Vec::new();
+    let mut read: Vec<&Path> = plan.inputs.iter().map(PathBuf::as_path).collect();
+    read.push(&rt.skill_dir);
+    read.push(&rt.ffmpeg_bin);
+    if let Some(parent) = rt.ffmpeg_bin.parent() {
+        read.push(parent);
+    }
+    for p in read {
+        args.extend(["--read".to_string(), text(p)]);
+    }
+    args.extend(["--write".to_string(), text(&plan.work_dir)]);
+    for p in [plan.program.clone(), rt.ffmpeg_bin.join("ffmpeg"), rt.ffmpeg_bin.join("ffprobe")] {
+        args.extend(["--exec".to_string(), text(&p)]);
+    }
+    args.push("--".to_string());
+    args.push(text(&plan.program));
+    args.extend(plan.args.iter().cloned());
+    args
+}
+
 /// Run `plan`. `Err` only when the run is refused before anything starts (no confinement).
 pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Reject> {
     if opts.launcher.is_none() && !opts.allow_unconfined {
@@ -310,7 +335,7 @@ pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Rejec
     };
 
     let (program, args): (PathBuf, Vec<String>) = match &opts.launcher {
-        Some(l) => (l.clone(), ["--".to_string(), plan.program.display().to_string()].into_iter().chain(plan.args.iter().cloned()).collect()),
+        Some(l) => (l.clone(), launcher_args(plan, rt)),
         None => (plan.program.clone(), plan.args.clone()),
     };
     let mut command = Command::new(&program);

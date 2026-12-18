@@ -96,6 +96,15 @@ fn dev() -> RunOptions {
     RunOptions { allow_unconfined: true, ..RunOptions::default() }
 }
 
+/// Real-skill runs go through the confining launcher when `CFA4_MEDIA_OPS_LAUNCHER` names it (the CI and
+/// the reference machine do), otherwise unconfined (development).
+fn real_opts() -> RunOptions {
+    match std::env::var_os("CFA4_MEDIA_OPS_LAUNCHER") {
+        Some(l) => RunOptions { launcher: Some(l.into()), ..RunOptions::default() },
+        None => dev(),
+    }
+}
+
 #[test]
 fn it_does_not_start_without_confinement() {
     let env = Env::new("conf");
@@ -239,7 +248,7 @@ fn real_skill_runs_probe_cut_loudness_and_export() {
             req["output"] = json!(env.work().join(o));
         }
         let p = plan::build(&Request::parse(&req.to_string()).unwrap(), &rt, &format!("r{op}")).unwrap();
-        run(&p, &rt, &dev()).unwrap()
+        run(&p, &rt, &real_opts()).unwrap()
     };
 
     let probe = go("probe", None, json!({}));
