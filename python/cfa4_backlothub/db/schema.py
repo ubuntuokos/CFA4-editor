@@ -402,3 +402,15 @@ dashboard_layout = Table(
     Column("is_default", Boolean, nullable=False),
     *_common(),
 )
+
+saved_search = Table(
+    "saved_search",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("person_id", Uuid, nullable=False),
+    Column("production_id", Uuid),
+    Column("name", Text, nullable=False),
+    Column("query", JSONB, nullable=False),
+    Column("shared", Boolean, nullable=False),
+    *_common(),
+)
