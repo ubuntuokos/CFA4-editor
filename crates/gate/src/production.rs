@@ -176,6 +176,9 @@ impl Production {
         if reviewer.trim().is_empty() {
             return Err(GateError::NoReviewer);
         }
+        if !self.prev_ok(stage) {
+            return Err(GateError::NotReached(stage));
+        }
         if !self.needs_review(stage) || !self.machine_part_done(stage) {
             return Err(GateError::NothingToReview(stage));
         }
