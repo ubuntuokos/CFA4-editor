@@ -66,6 +66,9 @@ fn a_bad_token_refuses_the_scene_and_the_old_one_stays() {
     }
 }
 
+/// libobs hosts started side by side fight over the one X display: the libobs tests take turns.
+static ONE_LIBOBS_AT_A_TIME: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn libobs_options() -> Option<HostOptions> {
     let dir = cfa4_obs::libobs::default_dir();
     if !cfa4_obs::libobs::library_path(&dir).is_file() || (std::env::var_os("DISPLAY").is_none() && std::env::var_os("WAYLAND_DISPLAY").is_none()) {
@@ -82,6 +85,7 @@ fn libobs_options() -> Option<HostOptions> {
 /// after a scene change that keeps the source (it is not reported again).
 #[test]
 fn libobs_reports_a_screen_and_keeps_it_across_scenes() {
+    let _turn = ONE_LIBOBS_AT_A_TIME.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     let Some(opts) = libobs_options() else { return };
     let sup = Supervisor::start(opts).expect("start");
     sup.wait_ready(Duration::from_secs(60)).expect("ready");
@@ -104,4 +108,42 @@ fn libobs_reports_a_screen_and_keeps_it_across_scenes() {
     sup.set_scene(scene(3, vec![]));
     wait_for("scene 3", Duration::from_secs(20), || sup.status().scene_revision == Some(3));
     assert!(sup.status().sources.is_empty());
+}
+
+/// S2e: a camera, a screen and a sound source in one scene (the plan's "together" scene, as far as a
+/// machine without devices can show it): every source reports its own state, a change that keeps
+/// them keeps their states, and a bad source does not take the others down.
+#[test]
+fn a_camera_a_screen_and_a_sound_source_live_in_one_scene() {
+    use cfa4_obs::sources::{AudioKind, AudioRef};
+    let _turn = ONE_LIBOBS_AT_A_TIME.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let Some(opts) = libobs_options() else { return };
+    let sup = Supervisor::start(opts).expect("start");
+    sup.wait_ready(Duration::from_secs(60)).expect("ready");
+    let camera = Layer {
+        id: 1,
+        picture: PictureRef::Camera { device: "/dev/cfa4-no-such-camera".into(), width: 1280, height: 720, fps: 30 },
+        transform: Transform::default(),
+    };
+    let audio = AudioRef { id: 3, kind: AudioKind::Input, device: "cfa4-no-such-source".into() };
+    let together = |revision: u64, x: f64| {
+        let mut shared = screen(2, ScreenTarget::Monitor, "");
+        shared.transform.x = x;
+        HostScene { revision, layers: vec![camera.clone(), shared], audio: vec![audio.clone()] }
+    };
+    sup.set_scene(together(1, 0.0));
+    wait_for("all three states", Duration::from_secs(20), || (1..=3).all(|id| state_of(&sup.status(), id).is_some()));
+    assert_eq!(state_of(&sup.status(), 1).map(|s| s.0), Some(SourceState::Lost), "the camera that is not there");
+    assert!(
+        matches!(state_of(&sup.status(), 2).map(|s| s.0), Some(SourceState::Waiting | SourceState::Error)),
+        "the screen waits for a portal or says there is none"
+    );
+    assert!(state_of(&sup.status(), 3).is_some(), "the sound source reports too (no sound server here: lost or error)");
+    let states: Vec<_> = (1..=3).map(|id| state_of(&sup.status(), id)).collect();
+    // a moved layer: the same three sources, nothing reported again, nothing forgotten
+    sup.set_scene(together(2, 40.0));
+    wait_for("scene 2", Duration::from_secs(20), || sup.status().scene_revision == Some(2));
+    std::thread::sleep(Duration::from_millis(700));
+    assert_eq!((1..=3).map(|id| state_of(&sup.status(), id)).collect::<Vec<_>>(), states);
+    assert_eq!((sup.status().starts, sup.status().crashes), (1, 0), "the host did not restart");
 }
