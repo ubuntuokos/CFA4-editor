@@ -15,6 +15,8 @@ A terv 2026-11-15-i állapotra készült. A `main`-en azóta változott három d
 | E-2 | `cfa4-fetch` új program, a speech `ureq`-letöltése a motorban (3.2, 8. F3) | `apps/cfa4-fetch` és `crates/fetch-client` (L3) már létezik, a speech letöltése azon megy; a motor crate-jeiben nincs `ureq`. | Az F1-et nem érinti. Az F3 tervét külön, az F3 előtt, a valós állapotra írom újra. |
 | E-3 | Az F0 a belépési kapu | #37 még nincs beolvasztva (Ready for review, Gazda: #38; a korábbi tárolóban #2088/#2089). | Az F1 ága csak az F0 beolvasztása után indul (friss `main`-ből, §2.1); a terv-áttekintés közben nem várunk rá. |
 
+> **Előzményjegyzet (E-3, 2026-12-10):** az E-3 sor a 2026-11-29-i pillanatkép, a szövege változatlan. A #37 2026-12-06-án beolvadt.
+
 Más eltérés nincs: az `ExternalRecord`, a repair-szabályok és a validátor a 4. fejezet szerint készül.
 
 ## 1. Hatókör

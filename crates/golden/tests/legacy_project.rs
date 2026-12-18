@@ -65,8 +65,8 @@ fn project() -> (Project, cfa4_project::ItemId) {
     }
     let a = p.make_track_item(tone, TrackKind::Audio, Tick::ZERO, dur, RATE).expect("audio clip");
     let s = p.sequence_mut(seq).expect("sequence");
-    s.video_tracks[0].items.push(v);
-    s.audio_tracks[0].items.push(a);
+    s.video_tracks[0].items.push(v.into());
+    s.audio_tracks[0].items.push(a.into());
     (p, seq)
 }
 

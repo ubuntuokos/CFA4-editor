@@ -40,6 +40,8 @@ LIST = {
     ],
     "categories": {"effects": 1, "typography": 1},
     "tags": {"blur": 1, "title": 1},
+    "origins": {"own": 1, "user_made": 1},
+    "motions": {"position": 1, "blur": 1},
     "total": 2,
 }
 
@@ -73,6 +75,12 @@ class FakeEngine:
         reply: Any = {}
         if command == "recipe.loadDir":
             reply = {"accepted": 2, "rejected": [{"file": "bad.json", "code": "RECIPE_SYNTAX", "message": "x"}], "recipes": 2}
+        elif command == "style.loadDir":
+            reply = {
+                "accepted": [{"id": "quiet", "name": "Quiet documentary", "summary": "Slow cutting.", "hash": "ab" * 32, "license": "LicenseRef-CFA4-Own", "roles": ["documentary"]}],
+                "rejected": [{"folder": "bad", "message": "no STYLE.md"}],
+                "styles": 1,
+            }
         elif command == "recipe.search":
             reply = dict(LIST)
         elif command == "recipe.get":
@@ -248,3 +256,133 @@ def test_the_panel_is_listed_in_the_window_menu(app: Any) -> None:
     from cfa4_qt.window_menu import PANELS
 
     assert "Recipes" in [x.title for x in PANELS]
+
+
+class AskingPanel(rp.RecipeBrowserPanel):
+    """The panel with the question answered ahead of time."""
+
+    answer = False
+
+    def __init__(self, engine: FakeEngine) -> None:
+        super().__init__(engine)
+        self.asked: list[str] = []
+
+    def confirm_replace(self, message: str) -> bool:
+        self.asked.append(message)
+        return self.answer
+
+
+def test_keyframes_in_the_way_are_confirmed_and_the_call_sent_again_with_replace(app: Any) -> None:
+    p = AskingPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, params: sent.append((c, params)))
+    refusal = "recipe.apply: `position` already has 3 keyframe(s) inside the recipe's time range; give `replace: true` to overwrite them"
+    call = {"recipe": "soft-title-rise", "params": {}}
+    assert p.apply_refused("recipe.apply", call, refusal) is False
+    assert sent == [] and p.asked == [refusal]
+    assert "keeps its keyframes" in p.note.text()
+    p.answer = True
+    assert p.apply_refused("recipe.apply", call, refusal) is True
+    assert sent == [("recipe.apply", {**call, "replace": True})]
+    # other refusals, other commands and a call that already said replace are not asked again
+    sent.clear()
+    p.asked.clear()
+    assert p.apply_refused("recipe.apply", call, "recipe.apply: unknown recipe") is False
+    assert p.apply_refused("recipe.curves", call, refusal) is False
+    assert p.apply_refused("recipe.apply", {**call, "replace": True}, refusal) is False
+    assert sent == [] and p.asked == []
+
+
+def test_origin_and_motion_filters_go_to_the_engine(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    assert [p.origin.itemText(i) for i in range(p.origin.count())] == ["All origins", "Mine (1)", "Own (1)"]
+    assert [p.motion.itemText(i) for i in range(p.motion.count())] == ["All motion", "Blur (1)", "Position (1)"]
+    p.origin.setCurrentIndex(p.origin.findData("user_made"))
+    assert e.last("recipe.search")["origin"] == "user_made"
+    p.motion.setCurrentIndex(p.motion.findData("position"))
+    assert e.last("recipe.search")["property"] == "position"
+    p.origin.setCurrentIndex(0)
+    p.motion.setCurrentIndex(0)
+    last = e.last("recipe.search")
+    assert "origin" not in last and "property" not in last
+
+
+def test_favourites_are_kept_and_filter_the_list(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    assert not p.favourite.isEnabled(), "nothing chosen yet"
+    p.select("soft-title-rise")
+    assert p.favourite.isEnabled() and p.favourite.text() == "Add to favourites"
+    p.favourite.click()
+    assert p.is_favourite("soft-title-rise") and p.favourite.isChecked() and p.favourite.text() == "Remove from favourites"
+    p.show_set.setCurrentIndex(p.show_set.findData("favourites"))
+    assert e.last("recipe.search")["ids"] == ["soft-title-rise"]
+    p.favourite.click()  # off again; the list asks again
+    assert not p.is_favourite("soft-title-rise")
+    assert e.last("recipe.search")["ids"] == []
+    p.show_set.setCurrentIndex(0)
+    assert "ids" not in e.last("recipe.search")
+
+
+def test_recently_used_follows_apply_and_stays_short(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.command.connect(lambda c, params: None)
+    p.load_folder("/lib")
+    p.select("soft-title-rise")
+    p.apply()
+    p.select("blur-in")
+    p.apply()
+    p.select("soft-title-rise")
+    p.apply()
+    p.show_set.setCurrentIndex(p.show_set.findData("recent"))
+    assert e.last("recipe.search")["ids"] == ["soft-title-rise", "blur-in"], "the latest first, each once"
+    for i in range(30):
+        p.remember_used(f"r{i}")
+    assert len(p._ids(rp.RECENT_KEY)) == rp.MAX_RECENT
+
+
+def test_favourites_survive_in_the_settings(app: Any) -> None:
+    from PySide6.QtCore import QSettings
+
+    path = str(__import__("pathlib").Path(__import__("tempfile").mkdtemp()) / "s.ini")
+    s = QSettings(path, QSettings.Format.IniFormat)
+    p = panel(FakeEngine())
+    p.attach_settings(s)
+    p.load_folder("/lib")
+    p.select("blur-in")
+    p.favourite.click()
+    s.sync()
+    q = panel(FakeEngine())
+    q.attach_settings(QSettings(path, QSettings.Format.IniFormat))
+    assert q.is_favourite("blur-in")
+    # a damaged value is not a list of ids: it reads as none, never raises
+    s.setValue(rp.FAVOURITES_KEY, 7)
+    assert q._ids(rp.FAVOURITES_KEY) == []
+
+
+def test_a_chosen_style_goes_with_apply_and_none_sends_nothing(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    got: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, d: got.append((c, d)))
+    p.load_folder("/lib")
+    p.select("soft-title-rise")
+    p.apply()
+    assert "style" not in got[-1][1]
+    p.load_styles("/styles")
+    assert e.last("style.loadDir") == {"path": "/styles"}
+    assert "1 styles loaded." in p.note.text() and "no STYLE.md" in p.note.text()
+    assert [p.style_box.itemText(i) for i in range(p.style_box.count())] == ["No style", "Quiet documentary"]
+    assert p.style_reference() == "", "loading a folder does not choose a style"
+    p.style_box.setCurrentIndex(1)
+    assert p.style_reference() == "quiet@" + "ab" * 32
+    assert "Slow cutting." in p.style_note.text() and "documentary" in p.style_note.text()
+    p.apply()
+    assert got[-1][1]["style"] == "quiet@" + "ab" * 32
+    p.style_box.setCurrentIndex(0)
+    p.apply()
+    assert "style" not in got[-1][1]

@@ -246,6 +246,7 @@ pub fn current() -> Option<&'static Routes> {
                 log::info!("compute device probe: {n}");
             }
             cfa4_route::report::publish_inventory(inventory.clone());
+            cfa4_route::report::publish_rocm(cfa4_route::rocm::probe(std::path::Path::new("/")));
             let routes = table().and_then(|t| route(t, inventory, real_probes()));
             match routes {
                 Ok(r) => {

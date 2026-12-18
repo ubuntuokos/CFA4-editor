@@ -45,6 +45,8 @@ pub struct Subtitle {
     pub fonts: Vec<String>,
     /// `Text` elements.
     pub texts: usize,
+    /// The text of each `Text` element (all its descendant text, trimmed), in document order.
+    pub lines: Vec<String>,
     /// `Image` contents: SMPTE `urn:uuid:…` resources, Interop PNG files.
     pub images: Vec<String>,
     /// `SubtitleList/…/Subtitle[n]`.
@@ -253,16 +255,19 @@ fn subtitle(r: &mut Reader<'_, '_>, n: Node<'_, '_>, path: &str, smpte: bool, ra
         }
     };
     let mut all_fonts = fonts.to_vec();
-    let (mut texts, mut images) = (0, Vec::new());
+    let (mut texts, mut lines, mut images) = (0, Vec::new(), Vec::new());
     for d in n.descendants().filter(Node::is_element) {
         match d.tag_name().name() {
             "Font" => all_fonts.extend(font_id(d)),
-            "Text" => texts += 1,
+            "Text" => {
+                texts += 1;
+                lines.push(d.descendants().filter(|x| x.is_text()).filter_map(|x| x.text()).collect::<String>().trim().to_string());
+            }
             "Image" => images.push(d.text().unwrap_or("").trim().to_string()),
             _ => {}
         }
     }
-    Subtitle { spot_number, time_in, time_out, fade_up, fade_down, fonts: all_fonts, texts, images, path: path.to_string(), pos: r.pos(n) }
+    Subtitle { spot_number, time_in, time_out, fade_up, fade_down, fonts: all_fonts, texts, lines, images, path: path.to_string(), pos: r.pos(n) }
 }
 
 /// `HH:MM:SS:EE` in `rate` units a second (`EE` < `rate`); with `interop`, also `HH:MM:SS.sss`
@@ -311,6 +316,7 @@ mod tests {
         let s = &d.subtitles[0];
         assert_eq!((s.spot_number, s.time_in, s.time_out, s.fade_up, s.fade_down), (Some(1), Some(60), Some(72), Some(2), None));
         assert_eq!((s.fonts.clone(), s.texts), (vec!["F".to_string(), "G".to_string()], 2));
+        assert_eq!(s.lines.len(), 2);
         assert_eq!(d.subtitles[1].images, ["urn:uuid:33333333-3333-4333-8333-333333333333"]);
         assert!(d.subtitles[1].fonts.is_empty());
         assert!(d.issues.is_empty(), "{:?}", d.issues);

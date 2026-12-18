@@ -509,7 +509,7 @@ fn move_clips(s: &mut Session, p: &Value) -> Result<Value> {
             let id = TrackId(ctx.alloc());
             let mut track = Track::new(id, kind, format!("{prefix} {}", tracks.len() + 1));
             track.channels = channels;
-            tracks.push(track);
+            tracks.push(track.into());
             destinations.push((source, id));
         }
         Ok(moves
@@ -1017,7 +1017,7 @@ pub(crate) fn ensure_audio_tracks(p: &mut Project, seq_id: ItemId, first: usize,
             copy
         });
         for (k, id) in ids {
-            let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()));
+            let mut t = template.clone().unwrap_or_else(|| Track::new(id, TrackKind::Audio, String::new()).into());
             t.id = id;
             t.name = format!("Audio {}", k + 1);
             t.items.clear();
@@ -1142,6 +1142,11 @@ fn place_items(s: &mut Session, p: &Value, items: &Value) -> Result<Value> {
         let mut placed = Vec::new();
         // "new" adds a track for the first item only; the rest follow it on that track
         let mut base = p.clone();
+        // the list of items is not needed in each placement's parameters; copying it per item made
+        // N items O(N²)
+        if let Some(o) = base.as_object_mut() {
+            o.remove("items");
+        }
         for item in ids {
             let mut one = base.clone();
             if let Some(o) = one.as_object_mut() {
@@ -1398,7 +1403,7 @@ fn build() -> Vec<CommandSpec> {
             "Sequence…",
             ["File", "New"],
             Some("Cmd+N"),
-            r#"{"name":str,"width":u32=1920,"height":u32=1080,"fps":f64=23.976,"sampleRate":u32=48000,"video":n=3,"audio":n=3,"mix":"Stereo|Mono|5.1|7.1|7.1.2|Adaptive"?,"trackType":"Standard|Mono|5.1|7.1|7.1.2|Adaptive"?,"fromItem":itemId?,"fromItems":[itemId]?}"#,
+            r#"{"name":str,"width":u32=1920,"height":u32=1080,"fps":f64=23.976,"sampleRate":u32=48000,"video":n=3,"audio":n=3,"mix":"Stereo|Mono|5.1|7.1|7.1.2|7.1.4|Adaptive"?,"trackType":"Standard|Mono|5.1|7.1|7.1.2|7.1.4|Adaptive"?,"fromItem":itemId?,"fromItems":[itemId]?}"#,
             always,
             |s, p| s.edit_group("New Sequence", |s| {
                 // `fromItems` is `fromItem` for a list: the first sets the sequence, the rest follow it back to back
@@ -1430,12 +1435,12 @@ fn build() -> Vec<CommandSpec> {
                 }
                 if let Some(m) = str_p(p, "mix") {
                     st.audio_master = crate::mixer::channels_from(m)
-                        .ok_or_else(|| bad("file.newSequence", format!("unknown mix `{m}` (Stereo, Mono, 5.1, 7.1, 7.1.2, Adaptive)")))?;
+                        .ok_or_else(|| bad("file.newSequence", format!("unknown mix `{m}` (Stereo, Mono, 5.1, 7.1, 7.1.2, 7.1.4, Adaptive)")))?;
                 }
                 let track_type = match str_p(p, "trackType") {
                     Some(t) => Some(
                         crate::mixer::channels_from(t)
-                            .ok_or_else(|| bad("file.newSequence", format!("unknown track type `{t}` (Standard, Mono, 5.1, 7.1, 7.1.2, Adaptive)")))?,
+                            .ok_or_else(|| bad("file.newSequence", format!("unknown track type `{t}` (Standard, Mono, 5.1, 7.1, 7.1.2, 7.1.4, Adaptive)")))?,
                     ),
                     None => None,
                 };
@@ -1929,7 +1934,7 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","language":"en","chapterMenu":bool}|null?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
@@ -1977,6 +1982,8 @@ fn build() -> Vec<CommandSpec> {
         },
         query!("mi.search", "Search Media", r#"{"text":str,"limit":u64=20,"path":str?}"#, crate::media_index::search),
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
+        query!("external.status", "External Sources Status", "{}", |s, _| Ok(crate::external_prefs::status(s))),
+        query!("external.log", "External Request Log", r#"{"limit":int?}"#, |s, p| Ok(crate::external_log::read(s, p))),
         query!("security.status", "Security Status", "{}", |s, _| Ok(crate::security::status(s))),
         cmd!("jobs.cancel", "Cancel Job", [], None, r#"{"job":id}"#, always, |s, p| {
             let id = u64_p(p, "job").ok_or_else(|| bad("jobs.cancel", "need `job`"))?;
@@ -2618,16 +2625,17 @@ fn build() -> Vec<CommandSpec> {
             "Sequence Settings…",
             ["Sequence"],
             None,
-            r#"{"width":u32?,"height":u32?,"fps":f64?,"name":str?,"sampleRate":u32?,"mix":"Stereo|Mono|5.1|7.1|7.1.2|Adaptive"?,"dropFrame":bool?,"maxRenderQuality":bool?,"workingSpace":"rec709"|"rec2100-pq"|"rec2100-hlg"?,"wideGamut":bool?,"autoToneMap":bool?,"scaleMotion":bool=false}"#,
+            r#"{"width":u32?,"height":u32?,"fps":f64?,"name":str?,"sampleRate":u32?,"mix":"Stereo|Mono|5.1|7.1|7.1.2|7.1.4|Adaptive"?,"dropFrame":bool?,"maxRenderQuality":bool?,"workingSpace":"rec709"|"rec2100-pq"|"rec2100-hlg"?,"wideGamut":bool?,"autoToneMap":bool?,"scaleMotion":bool=false}"#,
             has_seq,
             |s, p| {
                 const CMD: &str = "sequence.settings";
                 let id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
                 let fps = fps_p(p, CMD)?;
                 let mix = match str_p(p, "mix") {
-                    Some(m) => {
-                        Some(crate::mixer::channels_from(m).ok_or_else(|| bad(CMD, format!("unknown mix `{m}` (Stereo, Mono, 5.1, 7.1, 7.1.2, Adaptive)")))?)
-                    }
+                    Some(m) => Some(
+                        crate::mixer::channels_from(m)
+                            .ok_or_else(|| bad(CMD, format!("unknown mix `{m}` (Stereo, Mono, 5.1, 7.1, 7.1.2, 7.1.4, Adaptive)")))?,
+                    ),
                     None => None,
                 };
                 let working = match str_p(p, "workingSpace") {
@@ -4113,6 +4121,8 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::contact_sheet::commands());
     v.extend(crate::recipes::commands());
     v.extend(crate::styles::commands());
+    v.extend(crate::sfx::commands());
+    v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::objects::commands());
@@ -4125,12 +4135,18 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::sequence_profiles::commands());
     v.extend(crate::export_tools::commands());
     v.extend(crate::smart_cut::commands());
+    v.extend(crate::copy_commands::commands());
+    v.extend(crate::segments::commands());
+    v.extend(crate::segment_detect::commands());
+    v.extend(crate::segment_io::commands());
     v.extend(crate::qc::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::dcp_package::commands());
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
+    v.extend(crate::ai_runtime::commands());
     v.extend(crate::transcript::commands());
+    v.extend(crate::external_import::commands());
     v.extend(crate::panels::commands());
     v.extend(crate::render_job::commands());
     v.extend(crate::scopes::commands());
@@ -4143,6 +4159,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::variants::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::hte::commands());
     v.extend(crate::keyboard::commands());
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());
@@ -4414,7 +4431,7 @@ fn copy_selection(s: &mut Session) {
     for (kind, tracks) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
         for (ti, t) in tracks.iter().enumerate() {
             for i in t.items.iter().filter(|i| sel.contains(&i.id)) {
-                let mut c = i.clone();
+                let mut c = (**i).clone();
                 c.start -= min;
                 clip.push((kind, ti, c));
             }
@@ -4451,10 +4468,10 @@ fn cut_range(q: &cfa4_project::Sequence, tracks: &[TrackId], range: TimeRange, c
     let mut clips = Vec::new();
     for (kind, list) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
         for (ti, t) in list.iter().enumerate().filter(|(_, t)| !t.locked && tracks.contains(&t.id)) {
-            let mut t = t.clone();
+            let mut t: Track = (**t).clone();
             edit::split_track_at(&mut t, range.start, ctx, &mut links);
             edit::split_track_at(&mut t, range.end(), ctx, &mut links);
-            clips.extend(t.items.into_iter().filter(|i| i.start >= range.start && i.end() <= range.end()).map(|i| (kind, ti, i)));
+            clips.extend(t.items.into_iter().filter(|i| i.start >= range.start && i.end() <= range.end()).map(|i| (kind, ti, (*i).clone())));
         }
     }
     let min = clips.iter().map(|c| c.2.start).min()?;
@@ -4548,7 +4565,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
         // clips on a locked track stay where they are (they cannot be removed from it)
         for (ti, t) in ts.iter().enumerate().filter(|(_, t)| !t.locked) {
             for i in t.items.iter().filter(|i| sel.contains(&i.id)) {
-                items.push((k, ti, i.clone()));
+                items.push((k, ti, (**i).clone()));
             }
             let nested = |c: Option<ClipId>| c.is_none_or(|c| sel.contains(&c));
             for trn in t.transitions.iter().filter(|x| (x.from.is_some() || x.to.is_some()) && nested(x.from) && nested(x.to)) {
@@ -4611,7 +4628,7 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
                 let mut it = it.clone();
                 it.id = copy(it.id);
                 it.start -= start;
-                nq.tracks_mut(*k).get_mut(nested_track(*k, *ti)).ok_or(EngineError::NoSequence)?.items.push(it);
+                nq.tracks_mut(*k).get_mut(nested_track(*k, *ti)).ok_or(EngineError::NoSequence)?.items.push(it.into());
             }
             for ((k, ti, trn), fresh) in transitions.iter().zip(&fresh_transitions) {
                 let mut trn = trn.clone();
@@ -4671,14 +4688,14 @@ fn nest(s: &mut Session, p: &Value) -> Result<Value> {
                 Some(i) => i,
                 None => {
                     let (word, n) = (if kind == TrackKind::Video { "Video" } else { "Audio" }, tracks.len() + 1);
-                    tracks.push(cfa4_project::Track::new(TrackId(new_track), kind, format!("{word} {n}")));
+                    tracks.push(cfa4_project::Track::new(TrackId(new_track), kind, format!("{word} {n}")).into());
                     tracks.len() - 1
                 }
             };
             clip.link = (lowest_v.is_some() && lowest_a.is_some()).then_some(link);
             ids.push(clip.id);
             let t = tracks.get_mut(at).ok_or(EngineError::NoSequence)?;
-            t.items.push(clip);
+            t.items.push(clip.into());
             t.sort();
         }
         seq.check().map_err(EngineError::Other)?;
@@ -5579,7 +5596,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         "workArea": q.work_area.map(|w| json!({"start": w.start.0, "end": w.end().0})),
         "split": q.split,
         "markers": q.markers.iter().map(|m| json!({"id": m.id.0, "start": m.start.0, "duration": m.duration.0, "kind": format!("{:?}", m.kind), "name": m.name, "comment": m.comment, "color": m.color.name()})).collect::<Vec<_>>(),
-        "video": q.video_tracks.iter().map(tr).collect::<Vec<_>>(),
+        "video": q.video_tracks.iter().map(|t| tr(t)).collect::<Vec<_>>(),
         // an audio track's automation lanes too (the Timeline's track keyframes)
         "audio": q.audio_tracks.iter().map(|t| {
             let mut v = tr(t);

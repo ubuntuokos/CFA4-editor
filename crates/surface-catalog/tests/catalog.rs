@@ -260,3 +260,58 @@ fn editor_gate_follows_section_3_4() {
     assert_eq!(gate(FeatureStatus::Unsupported, true), Gate::Disabled);
     assert_eq!(gate(FeatureStatus::NotApplicable, true), Gate::Hidden);
 }
+
+// --- AC-12 T1: the generated udev rule file ---
+
+const BUILT: &[&str] = &["mirabox-family"];
+
+#[test]
+fn udev_rules_match_the_committed_copy() {
+    let want = cfa4_surface_catalog::udev::udev_rules(&shipped(), BUILT);
+    let path = crate_dir().join("../../packaging/linux").join(cfa4_surface_catalog::udev::RULES_FILE);
+    let have = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    assert_eq!(have, want, "regenerate: cargo run -p cfa4-cli -- surfaces --udev-rules > packaging/linux/{}", cfa4_surface_catalog::udev::RULES_FILE);
+}
+
+#[test]
+fn udev_rules_cover_only_catalogue_ids_and_nothing_broad() {
+    let c = shipped();
+    let text = cfa4_surface_catalog::udev::udev_rules(&c, BUILT);
+    let rules: Vec<&str> = text.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).collect();
+    assert_eq!(rules.len(), 2, "AKP153E, two ids: {rules:?}");
+    for (vid, pid) in [(0x0300u16, 0x1010u16), (0x0300, 0x3010)] {
+        assert!(c.by_usb(vid, pid).is_some());
+        let line = format!("SUBSYSTEM==\"hidraw\", ATTRS{{idVendor}}==\"{vid:04x}\", ATTRS{{idProduct}}==\"{pid:04x}\", TAG+=\"uaccess\"");
+        assert!(rules.contains(&line.as_str()), "{line}");
+    }
+    for l in &rules {
+        assert!(l.contains("idProduct") && l.ends_with("TAG+=\"uaccess\""), "{l}");
+    }
+    let joined = rules.join("\n");
+    assert!(!joined.contains("GROUP") && !joined.contains("OWNER"), "no group, no owner");
+    assert!(!joined.contains("MODE"), "no MODE rule");
+}
+
+#[test]
+fn udev_rules_skip_models_without_a_built_adapter() {
+    let c = shipped();
+    assert!(cfa4_surface_catalog::udev::rule_ids(&c, &[]).is_empty());
+}
+
+#[test]
+fn udev_ids_agree_with_the_adapter_profiles() {
+    // the adapter's profiles and the catalogue name the same ids: neither can drift alone
+    let c = shipped();
+    let ids = cfa4_surface_catalog::udev::rule_ids(&c, BUILT);
+    let text = std::fs::read_to_string(crate_dir().join("../surface-adapters/profiles/mirabox.toml")).unwrap_or_default();
+    for (vid, pid) in ids {
+        assert!(text.contains(&format!("vid = 0x{vid:04x}")) && text.contains(&format!("pid = 0x{pid:04x}")), "{vid:04x}:{pid:04x} not in a profile");
+    }
+}
+
+#[test]
+fn the_embedded_catalogue_is_the_shipped_one_and_has_the_akp153e() {
+    let c = Catalog::shipped().expect("the embedded catalogue parses");
+    let m = c.model("ajazz.akp153e").expect("the first M2 model");
+    assert_eq!(c.families.get(&m.id).map(String::as_str), Some("mirabox-family"));
+}

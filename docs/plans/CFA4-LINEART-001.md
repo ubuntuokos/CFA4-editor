@@ -1,13 +1,14 @@
 # CFA4-LINEART-001 – Animált vonalrajz-réteg Rustban (a stáblista-terv C12-je)
 
-**Verzió:** 1.2 (jóváhagyva; 1.1: a rétegek pontosítása, IV.1 és IV.3; 1.2: a megszűnt tároló PR-számai törölve, tartalmi változás nincs)
-**Dátum:** 2026-12-07
+**Verzió:** 1.3 (jóváhagyva 2026-12-13; 1.1: a rétegek pontosítása, IV.1 és IV.3; 1.2: a megszűnt tároló PR-számai törölve, tartalmi változás nincs; 1.3: a D7 ütemezése előrehozva, VI. és VII.; a II., III. és IX. fejezet a kiindulási projekt mai állapotához igazítva; lásd a Változásnaplót)
+**Dátum:** 2026-12-13
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Állapot:** a tulajdonos 2026-11-11-én döntött: a vonalrajzos animáció két lépcsőben kerül a
 CFA4-be. Az első lépcső (C11: ismétlődő videóháttér, külső eszközzel) ebben a kiadásban,
 ez a második lépcső **a jövő évi kiadásban**. A D1–D7 döntéseket a tulajdonos 2026-11-12-én
 lépésenként egyeztette, és a tervet jóváhagyta; a munkát külön munkamenet végzi (D7).
-**Kapcsolódik:** `docs/credits-plan.md` C11–C12, [`docs/rules/assets.md`](../../docs/rules/assets.md) §1–2 és a
+2026-12-13-án a tulajdonos az L0–L2 indítását előrehozta: azonnal kezdődik, nem a jövő év elején (D7, VI.).
+**Kapcsolódik:** `docs/credits-plan.md` C11–C13 (a C11 és a C13 kész), [`docs/rules/assets.md`](../../docs/rules/assets.md) §1–2 és a
 CFA4-szakasz, [`docs/licensing.md`](../licensing.md) §3 és §5,
 [`CFA4-SECURITY-001`](CFA4-SECURITY-001.md), [`CFA4-LIVE-STUDIO-001`](CFA4-LIVE-STUDIO-001.md)
 
@@ -23,8 +24,17 @@ A felhasználó nem programoz: kész figurákból és jelenetekből választ, é
 ## II. Kiindulás: mit ad az eredeti projekt
 
 [`jdhruv14/line-art-animation`](https://github.com/jdhruv14/line-art-animation), commit
-`c43d698913cf0ad44f984c7ae14c5348010594d3` (2026-11-10), **MIT**, Copyright (c) 2026 JDhruv14.
-TypeScript + SVG, egy Claude-skill és egy kis könyvtár:
+`f9be468823ce9efa763be038dca1a90077d2404e` (2026-11-28, a `main` állapota 2026-12-13-án), **MIT**,
+Copyright (c) 2026 JDhruv14. TypeScript + SVG: egy kis könyvtár és köré egy ügynök-bővítmény
+(skill és MCP-szerver több ügynökkliensnek).
+
+Az 1.0–1.2-es terv a `c43d698913cf0ad44f984c7ae14c5348010594d3` (2026-11-10) commitra épült. Azóta
+öt commit érkezett (2026-11-26–28, egy külső közreműködő PR-ja, ugyanazon MIT-licenc alatt): ezek csak
+csomagolást és dokumentációt adnak hozzá. **A `lib/` négy fájlja és a `LICENSE` bájtra azonos** a
+korábbi commitéval, ezért az átírandó rész, a D1 és a fázisok nem változnak; csak a rögzített commit
+lép előre.
+
+
 
 | Rész | Tartalom | Méret |
 |---|---|---|
@@ -32,7 +42,10 @@ TypeScript + SVG, egy Claude-skill és egy kis könyvtár:
 | `lib/motion.ts` | rugó, inga, szél, simítás, minimális rántás, magból számolt véletlen, ütemező | 80 sor |
 | `lib/daynight.ts` | napszak szerinti paletta (ég, papír, tinta; éjjel világos tinta indigó papíron, meleg ablakfény) | 67 sor |
 | `lib/ink.ts` | rajzelemek: nyitott tollvonás, papírral kitöltött körvonal, tömör tinta, a végtag két nyitott vonallal (a stílus legjellemzőbb jegye), ízület, lógó elem, cipő, elhelyezés; a „tinta” remegése SVG-szűrővel; csíkos minta | 189 sor |
-| `examples/`, `references/`, `SKILL.md` | két mintajelenet (egy sétáló alak, egy japán utca), a stílus szabályai, ellenőrzési és videós munkamenet | — |
+| `examples/` | két mintajelenet: `walker` (egy aktatáskás férfi sétál, kattintásra megemeli a kalapját) és `village` (japán utca csatornával, teaházzal, fürdővel, napszakkal, emberekkel, macskával, madarakkal) | kb. 1800 sor |
+| `skills/line-art-animation/SKILL.md`, `references/` | a skill (munkamenet és a stílus szabályai; a gyökérben lévő `SKILL.md` már csak rövid mutató), valamint a stílus, a mozgás, a jelenetek, az ellenőrzés, a referenciaklip-illesztés és a videókészítés útmutatója (`references/verify.md` is) | — |
+| `mcp/server.mjs` (+ teszt), bővítmény-leírók | helyi MCP-szerver a csomag fájljainak listázására és olvasására; leírók több ügynökklienshez (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.agents/`, `gemini-extension.json`, `plugin.json`, `mcp.json`) | — (új, 2026-11-26) |
+| `media/`, `assets/icon.svg` | bemutató képek, GIF-ek és ikon | — |
 | `scripts/` | képkocka-mentés fej nélküli Chrome-mal, hurokhossz-mérés ffmpeggel | — |
 
 ## III. Mit veszünk át és mit nem (D1)
@@ -40,11 +53,11 @@ TypeScript + SVG, egy Claude-skill és egy kis könyvtár:
 - **Átírjuk Rustra:** a `lib/` négy modulját (a mozgásmatematika, a paletta és a rajzelemek
   geometriája). Ez a projekt értéke, és függőség nélküli.
 - **Nem vesszük át:** a mintajelenetek figuráit és épületeit (saját figurákat rajzolunk, a
-  `SKILL.md` „új azt jelenti, hogy új” szabálya szerint is), a Chrome-os és Node-os szkripteket, a
-  Claude-skillt.
+  skill „új azt jelenti, hogy új” szabálya szerint is), a Chrome-os és Node-os szkripteket, a
+  skillt, az MCP-szervert, a bővítmény-leírókat, a `media/` képeit és az ikont (assetek, R4).
 - **Licenc:** MIT, a `docs/licensing.md` §3 szerint átvehető; a szerzői megjegyzés megmarad
   (`crates/lineart/LICENSE-line-art-animation`), a fájlfejlécek megnevezik a forrást, és a
-  §5-ös nyilvántartásba új sor kerül (forrás, commit, fájlok).
+  §5-ös nyilvántartásba új sor kerül (forrás, a rögzített `f9be4688` commit, fájlok).
 
 ## IV. Felépítés
 
@@ -83,7 +96,7 @@ TypeScript + SVG, egy Claude-skill és egy kis könyvtár:
 
 | Fázis | Tartalom | Kész, ha |
 |---|---|---|
-| **L0** – Referencia | az eredeti `lib/` számszerű kimenete (csípő, boka, térd, lábfej-dőlés, paletta) rögzített fázisokban, egyszer generálva JSON-ba (Node-dal, csak fejlesztéskor; nem kerül a termékbe) | a referenciaadatok és a mérőkészlet megvannak |
+| **L0** – Referencia | az eredeti `lib/` (a rögzített `f9be4688` commitból) számszerű kimenete (csípő, boka, térd, lábfej-dőlés, paletta) rögzített fázisokban, egyszer generálva JSON-ba (Node-dal, csak fejlesztéskor; nem kerül a termékbe) | a referenciaadatok és a mérőkészlet megvannak |
 | **L1** – `cfa4-lineart` mag | `motion`, `gait`, `daynight`, `ink` Rustban, `unsafe` és pánik nélkül | az L0 adataival 1e-6 pontossággal egyezik; a talajon lévő láb sebessége = haladási sebesség |
 | **L2** – Rajzolás | nyitott vonás, kerek vég és illesztés, papírkitöltés, tintaremegés, csíkos minta a renderelőben | aranymintás képek (`cfa4-golden`) 1080p-n és 4K-n |
 | **L3** – Figurák | saját figurák: sétáló felnőtt (több alkat és ruha), futó gyerek, csoszogó idős, kerékpáros, kutya, macska, madarak; tárgyak (táska, esernyő, kalap) | mindegyik bemutatója jóváhagyva (a tulajdonos nézi meg) |
@@ -94,10 +107,12 @@ TypeScript + SVG, egy Claude-skill és egy kis könyvtár:
 
 ## VI. Ütemezés (D7)
 
-A jövő évi kiadás (a tulajdonos döntése, 2026-11-11):
+A jövő évi kiadás (a tulajdonos döntése, 2026-11-11; az L0–L2 kezdetét 2026-12-13-án előrehozta):
 
-- **Az év elején:** L0–L2 (referenciaadat, Rust-mag, a renderelő két új képessége); nem érinti a
-  felületet.
+- **Most, 2026 decemberétől:** L0–L2 (referenciaadat, Rust-mag, a renderelő két új képessége); nem
+  érinti a felületet. Sorrend: L0, L1, L2; fázisonként külön PR (R1.6), mindegyik Ready for review
+  állapotban, „Gazda: …” issue-val. Az L1 a `crates/lineart` crate-et hozza létre (a `LAYERS` sorral
+  és a §5-ös nyilvántartási sorral együtt), az L2 a `cfa4-render`-t bővíti.
 - **Utána:** L3–L4 (figurák és jelenetek), figuránként a tulajdonos jóváhagyásával.
 - **A végén:** L5–L7 (felület, teljesítmény, dokumentáció).
 - **Később, egy következő kiadásban:** a jelenetszerkesztő (D2).
@@ -114,7 +129,7 @@ A munkát külön munkamenet végzi, ebből a jóváhagyott tervből.
 | D4 | Időkezelés | **Eldöntve (2026-11-12): determinisztikus.** A rugók, ingák és a szél rögzített 1/240 s lépésben integrálnak a klip elejétől, mentett köztes állapotokkal (ellenőrzőpontokkal); bármely időpont ugyanazt adja előre- és hátrajátszásnál, ugrásnál, exportnál és élő adásban. Ugráskor a legközelebbi ellenőrzőponttól számol tovább (néhány ms) |
 | D5 | Hol használható | **Eldöntve (2026-11-12): mindenhol, ahol grafika van:** a stáblistában háttérként és cellában (a nevekkel haladó figura), a címekben és az alsó harmadokban (Grafika panel), és az élő grafikában (C10) változtatás nélkül, mert a réteg közös |
 | D6 | Mozdulatok a figurákon | **Eldöntve (2026-11-12): kulcskockázható mozdulatok az idővonalon** (köszön, kalapot emel, megáll, leül, továbbmegy), adott időpontra téve; a figura a járásból simán áll meg és indul tovább (a járásmegoldó `go` keverése). A stáblistában is időzíthető (pl. a figura az utolsó oldalnál megáll és köszön). Kattintásra reagálás nincs |
-| D7 | Ütemezés és végrehajtás | **Eldöntve (2026-11-12):** a jövő évi kiadás; L0–L2 az év elején, L3–L4 utána (figuránként a tulajdonos jóváhagyásával), L5–L7 a végén. A munkát **külön munkamenet** végzi, ebből a jóváhagyott tervből (CLAUDE.md: saját projekt) |
+| D7 | Ütemezés és végrehajtás | **Eldöntve (2026-11-12), módosítva (2026-12-13):** a jövő évi kiadás; L0–L2 **előrehozva, 2026 decemberétől** (a tulajdonos döntése 2026-12-13), L3–L4 utána (figuránként a tulajdonos jóváhagyásával), L5–L7 a végén. A munkát **külön munkamenet** végzi, ebből a jóváhagyott tervből (CLAUDE.md: saját projekt) |
 
 ## VIII. Kockázatok
 
@@ -131,6 +146,16 @@ A munkát külön munkamenet végzi, ebből a jóváhagyott tervből.
 
 ## IX. Források
 
-- Az eredeti projekt: <https://github.com/jdhruv14/line-art-animation>, commit `c43d6989`
-  (`lib/gait.ts`, `lib/motion.ts`, `lib/daynight.ts`, `lib/ink.ts`, `LICENSE`).
+- Az eredeti projekt: <https://github.com/jdhruv14/line-art-animation>, commit `f9be4688`
+  (`lib/gait.ts`, `lib/motion.ts`, `lib/daynight.ts`, `lib/ink.ts`, `LICENSE`; ezek azonosak a
+  korábban rögzített `c43d6989` commitéval).
 - Licencszabályok: [`docs/licensing.md`](../licensing.md) §3 (MIT átvehető) és §5 (nyilvántartás).
+
+## Változásnapló
+
+| Verzió | Dátum | Változás |
+|---|---|---|
+| 1.0 | 2026-11-12 | Első jóváhagyott változat, D1–D7 eldöntve. |
+| 1.1 | 2026-11-14 | A rétegek pontosítása (IV.1, IV.3): `cfa4-lineart` L2, csak L0-tól függ; `LayerContent::LineArt` csak egyszerű adat. |
+| 1.2 | 2026-12-07 | A megszűnt tároló PR-számai törölve; tartalmi változás nincs. |
+| 1.3 | 2026-12-13 | D7 módosítása a tulajdonos döntésére: az L0–L2 most indul, nem a jövő év elején (fejléc, VI., VII. D7). A kiindulási projekt mai állapotához igazítva (II., III., V. L0, IX.): a rögzített commit `c43d6989` helyett `f9be4688` (2026-11-28); a `lib/` és a `LICENSE` változatlan, az új részek (MCP-szerver, bővítmény-leírók, áthelyezett skill) nem kerülnek át. A kapcsolódó C13 kész. A fázisok tartalma és átvételi feltételei nem változnak. |

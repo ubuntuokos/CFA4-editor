@@ -35,6 +35,11 @@ from ..errors import (
     StructureCrossProduction,
     StructureCycle,
     StructureRuleViolation,
+    TaskCrossProduction,
+    TaskDatesInvalid,
+    TaskDependencyCycle,
+    TaskSubtaskDepth,
+    TaskTypeMismatch,
     TimingInvalid,
     TypeUnknown,
 )
@@ -204,6 +209,7 @@ def _status_id(conn: Connection, status_list_id: uuid.UUID, code: str) -> uuid.U
 _SQLSTATE_ERRORS = {  # the codes the structure triggers raise (migration 0003); the service checks first for a readable detail
     "BL101": StructureRuleViolation, "BL102": StructureCycle, "BL103": StructureCrossProduction,
     "BL104": StructureAssetHasParent, "BL105": InvalidInput, "BL106": TimingInvalid,
+    "BL201": TaskCrossProduction, "BL202": TaskTypeMismatch, "BL203": TaskSubtaskDepth, "BL204": TaskDependencyCycle,
 }  # fmt: skip
 
 
@@ -215,6 +221,8 @@ def _guard_db(error: Exception) -> Exception:
         text = str(error.orig)
         if "production_code_key" in text:
             return ProductionCodeTaken()
+        if "task_dates_check" in text:
+            return TaskDatesInvalid("due_date is before start_date")
         if state in ("23001", "23503") and ("still referenced" in text or "RESTRICT" in text):  # the wording differs by PostgreSQL version
             return EntityInUse("another record still refers to it")
         return InvalidInput("a value violates a database rule")

@@ -101,11 +101,13 @@ fn the_master_is_prores_4444_with_sound_in_the_working_folder() {
     let mut st = dcp("flat");
     st.include_audio = false;
     st.caption_sidecar = Some("srt".into());
+    st.audio.binaural = Some(cfa4_export::BinauralOut::default());
     let m = master_settings(&st, Path::new("/w/master.mov"));
     assert_eq!(
         (m.format, m.prores_profile.as_str(), m.path.as_str(), m.include_audio, m.caption_sidecar),
         (Format::ProRes, "4444", "/w/master.mov", true, None)
     );
+    assert_eq!(m.audio.binaural, None, "the DCP gets the speaker mix, never the headphone rendering (DCPOMATIC-002 K1)");
     let w = work_dir(Path::new("/out/My Film"), 7);
     assert_eq!(w.parent(), Some(Path::new("/out")), "beside the film folder, on the same disk");
     let name = w.file_name().unwrap().to_string_lossy().into_owned();
@@ -131,6 +133,13 @@ fn resolve_reports_availability_and_disk_space() {
     let (master, dcp, needed) = (sp["masterBytes"].as_u64().unwrap(), sp["dcpBytes"].as_u64().unwrap(), sp["neededBytes"].as_u64().unwrap());
     assert!(master > 0 && dcp > 0 && needed == master + dcp, "{sp}");
     assert!(sp["freeBytes"].as_u64().is_some() && sp["enough"].is_boolean(), "{sp}");
+    // CFA4-DCPOMATIC-002 K2: the DCP rate DCP-o-matic will pick; 120 fps becomes 60
+    let fr = &d["frameRate"];
+    assert!(fr["source"].as_f64().unwrap() > 0.0 && fr["dcp"].as_u64().is_some(), "{fr}");
+    let r =
+        s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string(), "dcpEngine": "dcpomatic", "fps": 120})).unwrap();
+    let fr = &r["dcpomatic"]["frameRate"];
+    assert_eq!((fr["source"].as_f64(), fr["dcp"].as_u64()), (Some(120.0), Some(60)), "{fr}");
     // CFA4's own DCP export says nothing about DCP-o-matic
     let r = s.execute("export.resolve", json!({"format": "dcp", "path": dir.join("Film").display().to_string()})).unwrap();
     assert!(r["dcpomatic"].is_null(), "{r}");

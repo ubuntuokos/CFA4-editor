@@ -1,7 +1,10 @@
 //! Regression inputs found by the nightly fuzzer (CFA4-SECURITY-001 B2): each must be rejected or
 //! decoded without a panic. No FFmpeg needed.
 
+use cfa4_bitstream::BitWriter;
 use cfa4_h264::Decoder;
+use cfa4_h264::params::{Pps, Sps};
+use cfa4_h264::slice::{NalHeader, SliceHeader};
 
 /// Annex B stream whose SPS carries frame-cropping offsets near 2^32: `(left + right) * crop_unit`
 /// overflowed `u32` (a debug-build panic) instead of failing the "cropping exceeds picture" check.
@@ -154,4 +157,111 @@ fn idct8_coefficients_do_not_overflow() {
     let _ = dec.flush();
     std::panic::set_hook(previous);
     assert!(!PANICKED.load(Ordering::SeqCst), "the 8x8 inverse transform panicked on overflow");
+}
+
+/// SPS whose ue(v) fields (log2_max_frame_num_minus4, bit depths, picture size in MBs, cpb_cnt) are
+/// near 2^32: `ue + k` overflowed `u32` instead of failing the range check (libFuzzer finding of
+/// 2026-12-12, 109 bytes).
+const SPS_UE_PLUS_OVERFLOW: &[u8] = &[
+    0x00, 0x00, 0x01, 0x27, 0x01, 0xc9, 0xee, 0xb5, 0xb5, 0xb5, 0xb5, 0xb5, 0x43, 0x43, 0x00, 0x00, 0x01, 0x27, 0x7e, 0x00, 0xff, 0x08, 0xb5, 0xb5, 0xff, 0xff,
+    0x43, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x01, 0x27, 0x01, 0xc9, 0xee, 0x80, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00,
+    0x43, 0x43, 0x00, 0x00, 0x01, 0x27, 0x00, 0xff, 0x08, 0xf7, 0x09, 0xb5, 0xb5, 0xb5, 0xfe, 0xc9, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x43, 0x43, 0x00, 0x00,
+    0x01, 0x27, 0x00, 0x00, 0xfe,
+];
+
+#[test]
+fn sps_ue_plus_constant_does_not_overflow() {
+    let mut dec = Decoder::with_threads(1);
+    let _ = dec.decode(SPS_UE_PLUS_OVERFLOW, 0);
+    let _ = dec.flush();
+}
+
+/// Baseline SPS (poc type 2, 11x9 MBs) with the given `log2_max_frame_num_minus4` ue(v) value.
+fn baseline_sps(log2_max_frame_num_minus4: u32) -> Vec<u8> {
+    let mut w = BitWriter::new();
+    w.write_bits(66, 8);
+    w.write_bits(0xC0, 8);
+    w.write_bits(30, 8);
+    w.write_ue(0); // sps_id
+    w.write_ue(log2_max_frame_num_minus4);
+    w.write_ue(2); // pic_order_cnt_type
+    w.write_ue(1); // max_num_ref_frames
+    w.write_bit(false);
+    w.write_ue(10);
+    w.write_ue(8);
+    w.write_bit(true); // frame_mbs_only
+    w.write_bit(true); // direct_8x8
+    w.write_bit(false); // cropping
+    w.write_bit(false); // vui
+    w.rbsp_trailing();
+    w.finish()
+}
+
+/// `log2_max_frame_num_minus4` = u32::MAX: `ue + 4` wrapped to 3 in release builds (and panicked
+/// in debug ones); it must be rejected for that very field.
+#[test]
+fn sps_huge_log2_max_frame_num_is_rejected_for_that_field() {
+    let err = Sps::parse(&baseline_sps(u32::MAX)).expect_err("a wrapped log2_max_frame_num must not be accepted");
+    assert!(err.to_string().contains("log2_max_frame_num"), "rejected for another reason: {err}");
+    // The largest legal value still parses.
+    assert_eq!(Sps::parse(&baseline_sps(12)).expect("legal SPS").log2_max_frame_num, 16);
+}
+
+/// Parse a non-IDR slice header (P or B) whose `num_ref_idx_active_override` carries the given
+/// `num_ref_idx_lX_active_minus1` values; `l1` is only written for B slices.
+fn slice_with_ref_override(is_b: bool, l0: u32, l1: u32) -> Result<(), String> {
+    let sps = Sps::parse(&baseline_sps(0)).map_err(|e| e.to_string())?;
+    let mut w = BitWriter::new();
+    w.write_ue(0); // pps_id
+    w.write_ue(0); // sps_id
+    w.write_bit(false); // entropy_coding_mode
+    w.write_bit(false); // bottom_field_pic_order_in_frame_present
+    w.write_ue(0); // num_slice_groups_minus1
+    w.write_ue(0); // num_ref_idx_l0_default_active_minus1
+    w.write_ue(0); // num_ref_idx_l1_default_active_minus1
+    w.write_bit(false); // weighted_pred
+    w.write_bits(0, 2); // weighted_bipred_idc
+    w.write_se(0); // pic_init_qp_minus26
+    w.write_se(0); // pic_init_qs_minus26
+    w.write_se(0); // chroma_qp_index_offset
+    w.write_bit(false); // deblocking_filter_control_present
+    w.write_bit(false); // constrained_intra_pred
+    w.write_bit(false); // redundant_pic_cnt_present
+    w.rbsp_trailing();
+    let pps = Pps::parse(&w.finish(), &[Some(sps.clone())]).map_err(|e| e.to_string())?;
+
+    let mut w = BitWriter::new();
+    w.write_ue(0); // first_mb_in_slice
+    w.write_ue(if is_b { 1 } else { 0 }); // slice_type
+    w.write_ue(0); // pps_id
+    w.write_bits(0, sps.log2_max_frame_num); // frame_num
+    if is_b {
+        w.write_bit(true); // direct_spatial_mv_pred
+    }
+    w.write_bit(true); // num_ref_idx_active_override_flag
+    w.write_ue(l0);
+    if is_b {
+        w.write_ue(l1);
+    }
+    w.rbsp_trailing();
+    let nal = NalHeader { nal_ref_idc: 1, nal_unit_type: 1 };
+    SliceHeader::parse(&w.finish(), nal, |_| Ok((&pps, &sps))).map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// `num_ref_idx_l0_active_minus1` = u32::MAX: `ue + 1` wrapped to 0 in release builds (passing the
+/// range check) and panicked in debug ones.
+#[test]
+fn slice_huge_l0_ref_override_is_rejected() {
+    for is_b in [false, true] {
+        let err = slice_with_ref_override(is_b, u32::MAX, 0).expect_err("a wrapped L0 override must not be accepted");
+        assert!(err.contains("num_ref_idx_active"), "rejected for another reason: {err}");
+    }
+}
+
+/// Same for the B-slice L1 override.
+#[test]
+fn slice_huge_l1_ref_override_is_rejected() {
+    let err = slice_with_ref_override(true, 0, u32::MAX).expect_err("a wrapped L1 override must not be accepted");
+    assert!(err.contains("num_ref_idx_active"), "rejected for another reason: {err}");
 }

@@ -12,6 +12,7 @@
 
 mod bytes;
 mod codec;
+mod concat;
 mod demux;
 mod dts_uhd;
 mod error;
@@ -23,8 +24,9 @@ pub use codec::{
     AacConfig, ApvConfig, AudioParams, Av1Config, AvcConfig, BitRate, CleanAperture, CodecConfig, ColorInfo, FieldInfo, FlacConfig, HevcConfig, HevcNalArray,
     MasteringDisplay, OpusConfig, PcmConfig, SampleEntry, TimecodeConfig, VideoParams, VpcConfig, parse_asc,
 };
+pub use concat::{MAX_PARTS, concat};
 pub use demux::{Chapter, Edit, Metadata, Mp4File, Sample, SampleGroup, Track, TrackKind, open};
 pub use dts_uhd::DtsUhdConfig;
 pub use error::{Error, Result};
-pub use mux::{Brand, FragmentedWriter, MAX_CHAPTER_TITLE_BYTES, MAX_CHAPTERS, Mp4Writer, TrackConfig, WriteSample, WriterOptions};
+pub use mux::{Brand, FragmentedWriter, MAX_CHAPTER_TITLE_BYTES, MAX_CHAPTERS, Mp4Writer, TrackConfig, WriteSample, WriterOptions, replace_chapters};
 pub use source::ByteSource;

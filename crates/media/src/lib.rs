@@ -13,6 +13,7 @@ pub mod aea;
 pub mod animated;
 mod animated_webp;
 pub mod auro;
+pub mod backend_only;
 pub mod backends;
 pub mod cache;
 pub mod cancel;
@@ -57,6 +58,10 @@ pub enum MediaError {
     /// The request was cancelled (see [`cancel`]).
     #[error("cancelled")]
     Cancelled,
+    /// The time asked for is past what a growing file holds so far (a recording still running):
+    /// a controlled "not yet", neither a broken file nor a picture to invent (`cfa4-ingest`).
+    #[error("not yet recorded: {0}")]
+    NotYet(String),
 }
 
 pub type Result<T> = std::result::Result<T, MediaError>;
@@ -297,7 +302,7 @@ pub const AUDIO_EXTENSIONS: &[&str] = &[
 ];
 pub const VIDEO_EXTENSIONS: &[&str] = &[
     "mp4", "m4v", "mov", "mkv", "webm", "avi", "mxf", "mts", "m2ts", "m2t", "ts", "mpg", "mpeg", "vob", "mod", "tod", "m2v", "m1v", "mpv", "3gp", "y4m", "apv",
-    "dv", "dif", "obu", "ivf", "rm", "rmvb", "bik", "thp", "moflex", "smk", "roq", "mve", "amv",
+    "dv", "dif", "obu", "ivf", "vvc", "266", "h266", "rm", "rmvb", "bik", "thp", "moflex", "smk", "roq", "mve", "amv",
 ];
 
 pub use backends::{BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, register_backend, set_backend_enabled};
@@ -362,6 +367,9 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
     }
     if still::rw2::sniff(&bytes) {
         return Err(still::rw2::needs_ffmpeg(name));
+    }
+    if let Some(what) = backend_only::extension(name) {
+        return Err(MediaError::Unsupported(backend_only::refusal(name, what)));
     }
     Err(MediaError::Unsupported(format!("{name}: unrecognised format")))
 }

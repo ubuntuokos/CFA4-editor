@@ -627,6 +627,19 @@ fn export_frame(s: &mut Session, p: &Value) -> Result<Value> {
         None => false,
         Some(v) => v.as_bool().ok_or_else(|| bad("file.exportFrame", "import must be true or false"))?,
     };
+    let whole = |key: &str, max: u64| -> Result<Option<u32>> {
+        match p.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(v) => v
+                .as_u64()
+                .filter(|n| (1..=max).contains(n))
+                .and_then(|n| u32::try_from(n).ok())
+                .map(Some)
+                .ok_or_else(|| bad("file.exportFrame", format!("{key} must be a whole number from 1 to {max}"))),
+        }
+    };
+    let quality = whole("quality", 100)?.and_then(|q| u8::try_from(q).ok());
+    let (want_w, want_h) = (whole("width", 65_535)?, whole("height", 65_535)?);
     let ext = format.extension();
     let path = match p.get("path") {
         Some(v) => {
@@ -660,10 +673,12 @@ fn export_frame(s: &mut Session, p: &Value) -> Result<Value> {
         u32::try_from(img.w).map_err(|_| bad("file.exportFrame", "image width exceeds limits"))?,
         u32::try_from(img.h).map_err(|_| bad("file.exportFrame", "image height exceeds limits"))?,
     );
-    let bytes = cfa4_export::still::encode(&img, format, depth).map_err(|e| EngineError::Other(e.to_string()))?;
+    let size = cfa4_export::still::fit_size(w, h, want_w, want_h).filter(|&(a, b)| (a, b) != (w, h));
+    let (w, h) = size.unwrap_or((w, h));
+    let bytes = cfa4_export::still::encode_with(&img, format, depth, cfa4_export::still::StillOptions { quality, size })
+        .map_err(|e| EngineError::Other(e.to_string()))?;
     s.services.write_file(&path, &bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
-    let mut out =
-        json!({"path": path, "width": w, "height": h, "depth": depth, "target": if target.source { "source" } else { "program" }, "time": target.time.0});
+    let mut out = json!({"path": path, "width": w, "height": h, "depth": depth, "format": format.label(), "bytes": bytes.len(), "target": if target.source { "source" } else { "program" }, "time": target.time.0});
     if import {
         out["import"] = s.execute("file.import", json!({"paths": [path]}))?;
     }
@@ -810,7 +825,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "file.exportFrame",
             "Export Frame",
             None,
-            r#"{"path":str?,"format":"png|jpeg|tiff|bmp"?,"depth":8|16?,"import":bool?,"target":"source|program"?,"item":id?,"sequence":id?,"time":ticks?}"#,
+            r#"{"path":str?,"format":"png|jpeg|tiff|bmp|webp|heic|heif"?,"depth":8|16?,"quality":1-100? (JPEG only),"width":px?,"height":px? (one side keeps the shape; both set the exact size),"import":bool?,"target":"source|program"?,"item":id?,"sequence":id?,"time":ticks?}"#,
             always,
             export_frame,
         ),

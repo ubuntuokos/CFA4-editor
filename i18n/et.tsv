@@ -4225,6 +4225,16 @@ export.summary	Low	madal
 	Clear Legibility Markers	Eemalda loetavuse markerid
 	Text legibility: no problems found	Teksti loetavus: probleeme ei leitud
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksti loetavus: {count} probleemi on ajateljel märgitud (oranžid markerid)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikaalne sünkroonirull
+	Rolls per Second	Rulle sekundis
+	Bar Height	Sünkroonriba kõrgus
+	Tear	Rebend
+	TV Reception	Telerivastuvõtt
+	Ghost Offset	Kummituse nihe
+	Ghost Strength	Kummituse tugevus
+	Interference	Häired
+	Old TV	Vana teler
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitisügavuse vähendus
 	Bits per Channel	Bitti kanali kohta
@@ -4255,6 +4265,17 @@ export.summary	Low	madal
 	Tiles	Paanid
 	Band Direction	Ribade suund
 	Jitter Direction	Värina suund
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Pildihüpe
+	Jumps per Second	Hüppeid sekundis
+	Wave Jitter	Lainevärin
+	Line Block	Ridade plokid
+	Band Height	Riba kõrgus
+	Analog Noise	Analoogmüra
+	Digital Stripe	Digitaalne triip
+	Density	Tihedus
+	Stripe Height	Triibu kõrgus
+	Color Intensity	Värvi intensiivsus
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pooltoon
 	Dither	Ditherdus
@@ -4649,6 +4670,13 @@ export.summary	Low	madal
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	lehekülg {page}: graafikamallis “{template}” pole välja kogu ploki tekstile; ülejäänu jäetakse välja
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	lehekülg {page}: malli välja “{control}” → “{part}” ei kasutata (sellist tekstijuhtelementi pole või see pole päis, sisu ega jalus)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	lehekülg {page}: pildid jäetakse välja pealkirja-, algustiitri-, peatüki- ja nimeribalehtedel
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitipurustaja
+	Stutter	Kogelemine
+	Downsample	Allavalimine
+	Period	Periood
+	Slice Length	Lõigu pikkus
+	Probability	Tõenäosus
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automaatne värv
 	Auto Contrast	Automaatne kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	madal
 	Black Clip	Musta kärpimine
 	White Clip	Valge kärpimine
 	Snap Neutral Midtones	Neutraalsed keskmised toonid
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alla nihutus
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Nihutab mustade ribadega 2,39:1 pildi kaadri alaserva: mõlemad mustad ribad üleval, ruumi subtiitritele
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% üleval vasakul
 	Picture-in-picture: 35 % scale in the upper left	Pilt pildis: 35 % skaala üleval vasakul
@@ -4669,6 +4700,11 @@ export.summary	Low	madal
 	Split screen: the middle half of the picture fills the left half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri vasaku poole
 	Split Screen Right	Jagatud ekraan paremal
 	Split screen: the middle half of the picture fills the right half of the frame	Jagatud ekraan: pildi keskmine pool täidab kaadri parema poole
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kahetooniline
+	Gradient Map	Üleminekukaart
+	Night Vision	Öönägemine
+	Midtone Color	Keskmiste toonide värv
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skaneerimisjoonte tugevus
@@ -4695,6 +4731,13 @@ export.summary	Low	madal
 	Lower Threshold	Alumine lävi
 	Upper Threshold	Ülemine lävi
 	Ascending	Kasvav
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tähekiired
+	Diffraction	Difraktsioon
+	Light Trails	Valgusjäljed
+	Trail Length	Jälje pikkus
+	Neon	Neoon
+	Hue Drift	Tooni triiv
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Ajaline mürasummutus
 	Frames Each Side	Kaadreid kummalgi pool
@@ -4846,6 +4889,8 @@ export.summary	Low	madal
 	24-bit	24-bitine
 	32-bit float	32-bitine ujukoma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Tõrkehüpe
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jääk
@@ -4854,6 +4899,11 @@ export.summary	Low	madal
 	Encode Resolution	Kodeerimise eraldusvõime
 	Half	Pool
 	Quarter	Veerand
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Kiire tõrge
+	Kaleidoscope Mirror	Kaleidoskoobipeegel
+	Glitch Amount	Tõrke tugevus
+	Channel Shift	Kanalite nihe
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamoshi õitsemine
 	Start Time (seconds)	Algusaeg (sekundites)
@@ -5070,6 +5120,7 @@ export.summary	Low	madal
 	Hardware decode	Riistvaraline dekodeerimine
 	Hardware decoder: {name}	Riistvaraline dekooder: {name}
 	Hardware only	Ainult riistvaraliselt
+	FFmpeg backend	FFmpegi taustaprogramm
 	Local AI	Kohalik tehisaru
 	Local AI (speech, voices)	Kohalik tehisaru (kõne, hääled)
 	Media & Playback	Meedia ja taasesitus
@@ -5173,6 +5224,40 @@ export.summary	Low	madal
 	{n} regions removed	{n} piirkonda eemaldatud
 	{n} silent regions, {s} s in all	{n} vaikset piirkonda, kokku {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, pikkus {dur} s
+	(only the first ones are listed)	(näidatakse ainult esimesi)
+	Add as Segments	Lisa lõikudena
+	Analyzing… {percent}%	Analüüsimine… {percent}%
+	Black level (%):	Musta tase (%):
+	Black pictures	Mustad kaadrid
+	Black share of the picture (%):	Musta osakaal pildis (%):
+	Check at least one segment.	Märgi vähemalt üks lõik.
+	Find Segments	Leia lõike
+	Find Segments…	Leia lõike…
+	First frame	Esimene kaader
+	Last frame	Viimane kaader
+	Make Subclips	Loo alamklipid
+	Marked range	Märgitud vahemik
+	Range:	Vahemik:
+	Row {n}: the first and last frame must be whole numbers	Rida {n}: esimene ja viimane kaader peavad olema täisarvud
+	Scene changes	Stseenivahetused
+	Segment	Lõik
+	Segment {n}: {why}	Lõik {n}: {why}
+	Segments (range markers)	Lõigud (vahemikumärgised)
+	Shortest black (s):	Lühim must (s):
+	Shortest shot (frames):	Lühim võte (kaadrit):
+	Shortest silence (s):	Lühim vaikus (s):
+	Silence below (dBFS):	Vaikus alla (dBFS):
+	The analysis stopped.	Analüüs peatus.
+	The engine did not start the analysis.	Mootor ei käivitanud analüüsi.
+	This clip has no segments: add range markers in the Source monitor first.	Selles klipis pole lõike: lisa kõigepealt vahemikumärgised allikamonitoris.
+	To Timeline	Ajajoonele
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Faile: {count}, kopeeritud kaadreid: {copied}, ümber kodeeritud kaadreid: {reencoded}
+	{count} segments added to the clip	Klippi lisatud lõike: {count}
+	{count} segments found	Leitud lõike: {count}
+	{count} segments placed on the timeline	Ajajoonele paigutatud lõike: {count}
+	{count} segments written and verified	Kirjutatud ja kontrollitud lõike: {count}
+	{count} subclips made from the segments	Lõikudest loodud alamklippe: {count}
+	{name} ({frames} frames)	{name} (kaadreid: {frames})
 	Difference Matte	Erinevusmask
 	Clean Plate	Puhas taust
 	DSD (DSF)	DSD (DSF)
@@ -5183,6 +5268,8 @@ export.summary	Low	madal
 	DVD menu	DVD menüü
 	Menu title	Menüü pealkiri
 	Chapter menu	Peatükkide menüü
+	DVD subtitles	DVD subtiitrid
+	Subtitle language (en)	Subtiitrite keel (en)
 	System	Süsteem
 	Locations	Asukohad
 	External Programs	Välised programmid
@@ -5609,6 +5696,7 @@ export.summary	Low	madal
 	DCP with DCP-o-matic…	DCP DCP-o-maticuga…
 	DCP-o-matic film folder	DCP-o-matic filmikaust
 	DCP-o-matic status is not known yet.	DCP-o-matic oleku kohta pole veel teavet.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic teeb selle DCP {dcp} fps-iga ja jätab iga teise kaadri välja; CFA4 enda DCP-mootor säilitab {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Vajalik kettaruum: umbes {size} (vahemaster ja DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Krüpti DCP (esitamiseks on vaja KDM-e)
 	Film name	Filmi nimi
@@ -5797,6 +5885,10 @@ export.summary	Low	madal
 	No effect under the pointer	Kursori all pole efekti
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Kursori all pole projekti üksust
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Kursori all pole rakendatud efekti
+	Toggle Effect	Lülita efekt sisse/välja
 # F10-C18c: character animation
 	Animate	Animeeri
 	Backward	Tagurpidi
@@ -5827,3 +5919,176 @@ export.summary	Low	madal
 	No quick clip yet	Kiirklippi veel pole
 	Move the playhead over a clip to cut it	Klipi lõikamiseks vii esituspea klipi kohale
 	Some files were not imported: {errors}	Mõnda faili ei imporditud: {errors}
+	Export Segments as EDL…	Ekspordi segmendid EDL-ina…
+	Import EDL as Segments…	Impordi EDL segmentidena…
+	Import Markers from CSV…	Impordi markerid CSV-st…
+	Segments to Subclips	Segmendid alamklippideks
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Kohanda kõnetempot (0,85–1,15×)
+	Suggest a shorter text	Soovita lühemat teksti
+	Stretch the video	Venita videot
+	Original timing	Algne ajastus
+	What the narrator says	Mida jutustaja ütleb
+	Add Narration	Lisa diktoritekst
+	Narration	Diktoritekst
+	Fit to Clip	Sobita klipiga
+	Listen	Kuula
+	Suggested text ({length}), fits. Check it, then Apply.	Soovitatud tekst ({length}) mahub. Vaata üle ja vali siis Rakenda.
+	Even the shortest suggestion ({length}) is too long.	Isegi lühim soovitus ({length}) on liiga pikk.
+	Narration fitted to the clip.	Diktoritekst sobitatud klipiga.
+	Write what the narrator says first	Kirjuta esmalt, mida jutustaja ütleb
+	Fit Narration to Clip	Sobita diktoritekst klipiga
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP mängib kinokõlarites: DCP-o-matic saab kõlarimiksi.
+# F10-C19b: media layer
+	New Media Layer	Uus meediakiht
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiir
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Kõik olekud
+	All types	Kõik tüübid
+	All vendors	Kõik tootjad
+	Best effort	Parim võimalik
+	Blocked: see the reason above.	Blokeeritud: vaata põhjust ülal.
+	Blocked: {reason}	Blokeeritud: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Ühilduvus
+	Connection	Ühendus
+	Control surface	Juhtpind
+	Controller Devices	Kontrollerid
+	Controller Devices…	Kontrollerid…
+	Dial / key pad	Pöördnupp / klahvistik
+	In use by another program	Kasutusel teises programmis
+	Indirect (system driver)	Kaudne (süsteemidraiver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-klahvistik
+	Last test	Viimane test
+	Loading the device catalogue…	Seadmekataloogi laadimine…
+	Model dependent	Sõltub mudelist
+	Network controller	Võrgukontroller
+	No feature is listed for this model yet.	Selle mudeli jaoks pole veel ühtegi funktsiooni loetletud.
+	No hardware test report yet.	Riistvaratesti aruannet pole veel.
+	Only part of it is verified by a hardware test report.	Riistvaratesti aruanne kinnitab vaid osa.
+	Partial	Osaline
+	Partially verified	Osaliselt kinnitatud
+	Pedal	Pedaal
+	Phase	Faas
+	Planned	Kavandatud
+	Re-verification needed: the report is for another adapter version.	Vajalik on uuesti kinnitamine: aruanne on adapteri teise versiooni kohta.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Kirjutuskaitstud: iga seade, mida CFA4 kavandab või toetab, ühendatud või mitte. Olek arvutatakse riistvaratesti aruannetest.
+	Reason	Põhjus
+	Search by name…	Otsi nime järgi…
+	Status: {status} · Goal: {goal}	Olek: {status} · Eesmärk: {goal}
+	The adapter does not offer this feature.	Adapter ei paku seda funktsiooni.
+	The device catalogue could not be read: {error}	Seadmekataloogi ei õnnestunud lugeda: {error}
+	This engine does not offer the device catalogue.	See mootor ei paku seadmekataloogi.
+	USB	USB
+	Unavailable	Pole saadaval
+	Unsupported	Ei toetata
+	Verified	Kinnitatud
+	Verified with firmware {firmware}.	Kinnitatud püsivaraga {firmware}.
+	Virtual device	Virtuaalne seade
+	none yet	veel pole
+	{shown} of {total} device(s)	{shown} / {total} seadet
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikaadiahelad
+	Signer	Allkirjastaja
+	Intermediate	Vahesertifikaat
+	Root	Juur
+	Valid until	Kehtib kuni
+	Thumbprint	Sõrmejälg
+	Edit rate	Monteerimiskiirus
+	Aspect ratio	Kuvasuhe
+	Encrypted	Krüpteeritud
+	Signature verifies	Allkiri on kehtiv
+	Signature does not verify: {error}	Allkiri ei ole kehtiv: {error}
+	Chain problem: {error}	Ahela probleem: {error}
+	Issuer	Väljaandja
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Järeldusmootori käituskeskkond
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Katseline, ainult asjatundjatele. See käivitab sellel arvutil kolmanda osapoole kohaliku järeldusmootori. Kasutage seda ainult siis, kui mõistate, mida see tähendab mälule, kettaruumile ja turvalisusele.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Olek: pole installitud. Käituskeskkond on välja lülitatud ja seda ei saa siit veel sisse lülitada.
+	Enable the local inference runtime	Luba kohalik järeldusmootori käituskeskkond
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Katseline, kontrollimata: teksti genereerimine, vestlus, pildi mõistmine, struktureeritud eraldamine.
+	Not available: embeddings, audio and video.	Pole saadaval: manused, heli ja video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mootor töötab eraldi protsessina, millele pääseb sellel arvutil ligi ainult see rakendus. Töö ajal pole sellel võrgupääsu, see ei saada telemeetriat ega laadi alla mudeleid. Kasutatakse ainult teie enda antud mudelifaile.
+	Models are managed in the Model Manager, not here.	Mudeleid hallatakse mudelihalduris, mitte siin.
+# F10-C19c: layer groups
+	Stagger	Astmeline nihe
+	Choose…	Vali…
+	File:	Fail:
+	Item:	Üksus:
+	Importing…	Importimine…
+	Import External File	Impordi väline fail
+	Import External File…	Impordi väline fail…
+	Show origins	Näita päritolu
+	HLS ABR ladder	HLS ABR-redel
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming redel: H.264 1080p, 720p, 480p ja 360p (6, 3, 1,5 ja 0,8 Mbit/s), AAC 160 kbit/s, 6-sekundilised segmendid; jadast kõrgemad variandid jäetakse välja
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Täisekraanil esituse ekraan
+	Warn when free space is below	Hoiata, kui vaba ruumi on alla
+	When a camera card is inserted	Kaamerakaardi sisestamisel
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valge, kontuuriga
+	White on a dark box	Valge tumedal taustal
+	Yellow, outlined	Kollane, kontuuriga
+	Make Captions	Loo pealdised
+	Transcribing…	Transkribeerin…
+	{count} captions	Pealdisi: {count}
+	No captions yet	Pealdisi veel pole
+	Make Quick Clip Captions	Loo kiirklipi pealdised
+	Quick Clip Caption Style	Kiirklipi pealdiste stiil
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD kiirendus: saadaval selle GPU-ga (katseline)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD kiirendus: ainult CPU (ROCm-i käitusaega ei saa kasutada)
+	ROCm runtime: {version}	ROCm-i käitusaeg: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Olek: pole paigaldatud. Käituskeskkond on välja lülitatud.
+	Status: installed and off.	Olek: paigaldatud ja välja lülitatud.
+	Status: running.	Olek: töötab.
+	I understand the warning above and want to use the runtime.	Mõistan ülaltoodud hoiatust ja soovin käituskeskkonda kasutada.
+	No sound folder	Helikaust puudub
+	Search sounds	Otsi helisid
+	Place at playhead	Aseta esitusmärgile
+	{n} sounds loaded.	Helisid laaditud: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Helisid lükati tagasi: {n} (esimene: {id}: {reason}).
+	{n} sounds	Helisid: {n}
+	Licence: {spdx}	Litsents: {spdx}
+	Source: {source}	Allikas: {source}
+	Credit: {credit}	Viide autorile: {credit}
+	Sound Effects	Heliefektid
+	No style folder	Stiilikaust puudub
+	No style	Stiil puudub
+	Open styles…	Ava stiilid…
+	{n} styles loaded.	Stiile laaditud: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Stiile lükati tagasi: {n} (esimene: {folder}: {message}).
+	Roles: {roles}	Rollid: {roles}
+	Stream Copy	Voo kopeerimine
+	Stream Copy failed.	Voo kopeerimine ebaõnnestus.
+	Bit-exact	Bititäpne
+	Compatible	Ühilduv
+	MPEG-TS profile	MPEG-TS-profiil
+	Preserve	Säilita
+	Verify	Kontrolli
+	Copying…	Kopeerimine…
+	Cancelling…	Tühistamine…
+	Guarantee	Garantii
+	Multiplex	Multipleks
+	Service name	Teenuse nimi
+	Service provider	Teenuse pakkuja
+	Timestamps	Ajatemplid
+	HSL Qualifier	HSL-kvalifitseerija
+	Lightness Min	Minimaalne heledus
+	Lightness Max	Maksimaalne heledus
+	Keep Selection	Säilita valik
+	Remove Selection	Eemalda valik
+	Matte View	Mati vaade
+	Routes in use	Kasutusel olevad teed
+	Runs on	Töötab seadmel
+	Then	Seejärel
+	No job has chosen a route yet.	Ükski ülesanne pole veel teed valinud.
+	Compositing (preview and export)	Komponeerimine (eelvaade ja eksport)
+	H.264 export encoding	H.264 ekspordi kodeerimine
+	H.265 export encoding	H.265 ekspordi kodeerimine
+	not enough free memory	vaba mälu ei jätku
+	the backend does not take this job here	taustaprogramm ei võta seda ülesannet siin vastu

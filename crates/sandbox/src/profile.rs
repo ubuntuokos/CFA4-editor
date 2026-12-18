@@ -27,11 +27,14 @@ pub enum ProcessKind {
     PluginHost,
     /// The one-shot pickle → safetensors model converter (D7).
     ModelConverter,
+    /// `cfa4-account`: the sign-in to the user's own provider account (CFA4-ACCOUNT-001): HTTPS out,
+    /// the secret store's socket and nothing else.
+    Account,
 }
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 9] = [
+    pub const ALL: [ProcessKind; 10] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
@@ -41,6 +44,7 @@ impl ProcessKind {
         ProcessKind::Fetch,
         ProcessKind::PluginHost,
         ProcessKind::ModelConverter,
+        ProcessKind::Account,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -55,6 +59,7 @@ impl ProcessKind {
             ProcessKind::Fetch => "fetch",
             ProcessKind::PluginHost => "pluginHost",
             ProcessKind::ModelConverter => "modelConverter",
+            ProcessKind::Account => "account",
         }
     }
 
@@ -70,6 +75,7 @@ impl ProcessKind {
             ProcessKind::Fetch => "Downloader",
             ProcessKind::PluginHost => "Plug-in host",
             ProcessKind::ModelConverter => "Model converter",
+            ProcessKind::Account => "Account sign-in",
         }
     }
 
@@ -150,6 +156,10 @@ pub struct Context {
     pub capture_devices: Vec<PathBuf>,
     /// I/O host: the directory it writes recordings into (the File Services staging directory).
     pub recording_dir: Option<PathBuf>,
+    /// Account sign-in: the secret store's Unix socket (the only thing it may write; connecting to a
+    /// socket needs write access to its file). Its TLS roots are [`Context::tls_roots`], its extra
+    /// proxy port [`Context::fetch_ports`].
+    pub secret_socket: Option<PathBuf>,
 }
 
 /// One process's rules.
@@ -270,6 +280,14 @@ impl Profile {
                 read.extend(some(&ctx.model_source));
                 outputs.extend(some(&ctx.model_output));
                 (Network::None, false)
+            }
+            ProcessKind::Account => {
+                // the loopback listener of the PKCE sign-in is bound before the process confines
+                // itself; accepting on a socket already open needs no rule, so no port is bound here
+                read.extend(ctx.tls_roots.iter().cloned());
+                write.extend(some(&ctx.secret_socket));
+                let ports = if ctx.fetch_ports.is_empty() { vec![443] } else { ctx.fetch_ports.clone() };
+                (Network::Outbound { ports }, false)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }

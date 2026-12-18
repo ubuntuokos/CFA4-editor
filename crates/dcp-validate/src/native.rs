@@ -50,6 +50,9 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_ENCRYPTION,
     RDD52_METADATA,
     RDD52_MIC,
+    RDD52_TRACKS,
+    RDD52_TIMED_TEXT,
+    RDD52_MCA,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -200,6 +203,9 @@ impl Run<'_> {
             RDD52_ENCRYPTION,
             RDD52_METADATA,
             RDD52_MIC,
+            RDD52_TRACKS,
+            RDD52_TIMED_TEXT,
+            RDD52_MCA,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -314,24 +320,34 @@ impl Run<'_> {
             self.done.insert(SUB_DOCUMENTS);
             return;
         }
-        let Some(r) = crate::subtitles::check(&self.root, cpls, files, self.request.limits.document, self.control) else { return };
-        self.rule(SUB_DOCUMENTS, r);
+        let rdd52 = self.request.profile.contains(RDD52_TIMED_TEXT);
+        let Some(r) = crate::subtitles::check(&self.root, cpls, files, self.request.limits.document, rdd52, self.control) else { return };
+        self.rule(SUB_DOCUMENTS, r.sub);
+        if rdd52 {
+            self.rule(RDD52_TIMED_TEXT, r.rdd52);
+        }
     }
 
     /// DCP-07: sound, loudness and immersive audio. Measuring loudness reads every sample and
     /// parsing IAB every frame, so each runs only when the profile asks for it.
     fn audio(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND].iter().any(|r| profile.contains(r)) {
+        if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND, RDD52_MCA].iter().any(|r| profile.contains(r)) {
             return;
         }
-        let Some(a) =
-            crate::audio::check(cpls, files, profile.contains(AUD_LOUDNESS), profile.contains(IAB_TRACK), profile.contains(RDD52_SOUND), self.control)
-        else {
+        let Some(a) = crate::audio::check(
+            cpls,
+            files,
+            profile.contains(AUD_LOUDNESS),
+            profile.contains(IAB_TRACK),
+            profile.contains(RDD52_SOUND),
+            profile.contains(RDD52_MCA),
+            self.control,
+        ) else {
             return;
         };
         if cpls.is_empty() {
-            for r in [AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND] {
+            for r in [AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND, RDD52_MCA] {
                 self.findings.push(Finding::new(r, Status::Unchecked, "no composition playlist was read"));
             }
         }
@@ -344,6 +360,9 @@ impl Run<'_> {
         }
         if let Some(r) = a.rdd52 {
             self.rule(RDD52_SOUND, r);
+        }
+        if let Some(r) = a.rdd52_mca {
+            self.rule(RDD52_MCA, r);
         }
     }
 
@@ -458,6 +477,9 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_ENCRYPTION) {
             self.rule(RDD52_ENCRYPTION, crate::rdd52::encryption(cpls));
+        }
+        if self.request.profile.contains(RDD52_TRACKS) {
+            self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
         }
         if self.request.profile.contains(RDD52_METADATA) {
             self.rule(RDD52_METADATA, crate::rdd52::metadata(cpls));

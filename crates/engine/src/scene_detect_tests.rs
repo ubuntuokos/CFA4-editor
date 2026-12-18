@@ -42,7 +42,7 @@ fn make_cut_movie(path: &Path, shots: &[(DemoScene, i64)], w: u32, h: u32) {
         for e in &mut v.effects {
             cfa4_project::resolve_auto_points(e, (w, h), (w, h));
         }
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(v.into());
         sources.push((item, Arc::new(src)));
         at += dur;
     }

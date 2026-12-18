@@ -33,3 +33,16 @@
 | A CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001 v2.0 és teljes elemzése (2026-11-15) | Nincs a `docs/` mappában, és nincs meg ennek a munkamenetnek. A terv 0. fejezete és 6. fejezete hivatkozik rá. Az eredeti elveszett (István, 2026-12-06). Helyette a jóváhagyott, „nem az eredeti” jelölésű [rekonstrukció](CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001-2.0-REKONSTRUKCIO.md) van a `docs/plans/` alatt; az eredeti szöveg csak a donor- és AI_modules-tár elérésével írható újra. |
 | A korábbi #2088 (F0) diffje | A korábbi, átköltözés előtti tároló nem érhető el. Az F0 a terv 8. fejezetéből készült újra (#37). |
 | A terv donor-tárára és az AI_modules tárra (`fc8b7335`, `25f6cb31`) mutató hivatkozások | Más tárak, a tervben rögzített állapotra; a repóba másolásuk nem része ennek a jegyzéknek. |
+
+## 4. Előzményjegyzet a régi tároló számairól (D-12, 2026-12-10)
+
+A #1387, a #2088, a #2089 és a #2143 a projekt átköltözése előtti tároló számai. Ebben a tárolóban (`ubuntuokos/CFA4-editor`) nem ezek az azonosítók érvényesek. Az 1. fejezet időrendje szándékosan megőrzi őket, mint az akkori események számait.
+
+| Régi tároló | Mi volt | Ebben a tárolóban (ellenőrizve 2026-12-10, `main` `a2385623`) |
+|---|---|---|
+| #1387 (merge `e305aeec`) | a terv beolvasztása, 2026-11-20 | nincs külön szám; a terv a `main`-en van. A régi merge ebből a tárolóból nem ellenőrizhető |
+| #2088 | F0 PR | #37, beolvasztva 2026-12-06 |
+| #2089 | F0 Gazda-issue | #38, lezárva |
+| #2143 | átvételi zár | #34, nyitott átvételi issue |
+
+A 2026-12-06-i sorszámjegyzet (VISION 187, SECURITY D5 128) a mai `main`-en már nem az aktuális hely. Ellenőrizve 2026-12-10-én: a külső videóforrás bejegyzése a `VISION.md` 188. sora, a felhős kérdés a 187., a publikálás kérdése a 185., a modell-letöltés mondata a 155. A `CFA4-SECURITY-001.md`-ben a letöltő sor a 83., a D4 a 130., a D5 a 131., a D8 a 134. A `ce8057bb`-hez kötött régi sorszámok a terv forráslistájában maradnak.

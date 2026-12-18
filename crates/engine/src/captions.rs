@@ -493,7 +493,7 @@ fn place_images(
                 ti.name = format!("{} #{spot}", ti.name);
             }
             if let Some(t) = tracks.get_mut(at) {
-                t.items.push(ti);
+                t.items.push(ti.into());
                 placed += 1;
             }
         }
@@ -501,7 +501,7 @@ fn place_images(
         let q = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
         for mut t in tracks {
             t.sort();
-            q.video_tracks.push(t);
+            q.video_tracks.push(t.into());
         }
         q.check().map_err(EngineError::Other)?;
         Ok((placed, added, skipped))
@@ -784,6 +784,7 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
         "name": t.name,
         "format": t.format.label(),
         "language": t.language,
+        "revision": t.revision,
         "enabled": t.enabled,
         "locked": t.locked,
         "syncLock": t.sync_lock,

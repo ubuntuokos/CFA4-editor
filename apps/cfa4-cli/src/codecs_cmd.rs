@@ -20,6 +20,9 @@ enum Decode {
     Software(&'static str),
     /// Recognised and described on import, but the picture or sound is not decoded.
     Detect(&'static str),
+    /// Not decoded by CFA4 itself: it opens only through the FFmpeg media backend
+    /// (`crates/ffmpeg`, Settings ▸ Media & Playback ▸ Media Backends), with what it needs.
+    Backend(&'static str),
     /// Not decoded (yet).
     None,
 }
@@ -49,6 +52,8 @@ enum Origin {
     Dependency,
     /// Nothing implemented yet.
     Missing,
+    /// No CFA4 code: the FFmpeg media backend decodes it (the codec backlog decided "FFmpeg only").
+    Backend,
 }
 
 impl Origin {
@@ -58,6 +63,7 @@ impl Origin {
             Origin::Ported => "ported",
             Origin::Dependency => "dependency",
             Origin::Missing => "none",
+            Origin::Backend => "FFmpeg backend",
         }
     }
 }
@@ -91,9 +97,9 @@ const fn audio(codec: &'static str, crates: &'static [&'static str], origin: Ori
     Row { codec, kind: "audio", crates, origin, decode, hardware_decode: false, encode }
 }
 
-use Decode::{Detect, None as No, Software as Sw};
+use Decode::{Backend as Ff, Detect, None as No, Software as Sw};
 use Encode::{AudioTrack, Format as Fmt, None as NoEnc};
-use Origin::{Dependency, Missing, Own, Ported};
+use Origin::{Backend, Dependency, Missing, Own, Ported};
 
 static ROWS: &[Row] = &[
     video(
@@ -112,7 +118,16 @@ static ROWS: &[Row] = &[
         true,
         Fmt(Format::Hevc),
     ),
-    video("MPEG-5 EVC", &["evc"], Ported, Sw("Baseline profile: raw .evc streams and MP4 evc1"), false, NoEnc),
+    video(
+        "MPEG-5 EVC",
+        &["evc"],
+        Ported,
+        Sw(
+            "Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd, htdf, addb, CU-level dquant, alf, btt, suco and CTU 128, admvp with hmvp, amvr, mmvd, dmvr and affine (merge / AMVP / temporal candidates, EIF), also together with btt (mode constraints, chroma-only units), ibc, several tiles and slices, dra (all Main tools)",
+        ),
+        false,
+        NoEnc,
+    ),
     video("AVS1-P2", &["cavs"], Ported, Sw("Jizhun profile (AVS1, not AVS+): raw .avs / .cavs streams"), false, NoEnc),
     video("AVS2-P2", &["avs2"], Ported, Sw("Main / Main 10 profiles (8- and 10-bit): raw .avs2 streams"), false, NoEnc),
     video("AVS3-P2", &["avs3"], Ported, Sw("baseline profiles (8- and 10-bit): raw .avs3 streams"), false, NoEnc),
@@ -229,12 +244,28 @@ static ROWS: &[Row] = &[
     audio("IAB (SMPTE ST 2098-2)", &["iab"], Own, Sw("decode and render"), AudioTrack("IAB track in DCP exports")),
     audio("Auro-3D", &["auro"], Ported, Sw("side channel in 24-bit PCM"), NoEnc),
     audio("WMA", &[], Missing, No, NoEnc),
+    // FFmpeg upgrade plan, part F2i: rare formats left to the FFmpeg backend (codec backlog: FFmpeg only)
+    audio("Rhetorex ADPCM", &[], Backend, Ff("mono, in WAV files (tag 0x0100)"), NoEnc),
+    audio(
+        "ADPCM IMA Citrix",
+        &[],
+        Backend,
+        Ff("in WAV files (tag 0x0400); FFmpeg's decoder still refuses them (it wants a channel layout the WAV reader does not set)"),
+        NoEnc,
+    ),
+    video("Infinity IMM6", &[], Backend, Ff("CCTV video, in MVR files"), false, NoEnc),
+    video("Infinity MVR (container)", &[], Backend, Ff("CCTV recordings (.mvr), with IMM6 / IMM5 video"), false, NoEnc),
 ];
 
 /// The crates under `crates/` that are not codecs: containers, the engine, the UI and tools. Every
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "alsa-announce",
+    "gate",
+    "hte",
+    "usd-import",
+    "media-ops",
     "plan-review",
     "vvc",
     "style",
@@ -251,6 +282,7 @@ const NOT_CODECS: &[&str] = &[
     "cfx",
     "audio-dsp",
     "hrtf",
+    "account-client",
     "audit",
     "automation",
     "avi",
@@ -322,9 +354,11 @@ const NOT_CODECS: &[&str] = &[
     "testkit",
     "text",
     "time",
+    "tlx",
     "tts",
     "tts-text",
     "ui-egui",
+    "sfx",
 ];
 
 /// The report: the hardware decoder found, the GStreamer backend, and one row per codec.
@@ -349,6 +383,7 @@ fn report(hardware: Value, gstreamer: Value, builtin: impl Fn(Format) -> bool, a
             let (decode, state, note) = match r.decode {
                 Decode::Software(note) => ("software", "import", note),
                 Decode::Detect(note) => ("none", "detect", note),
+                Decode::Backend(note) => ("ffmpeg", "backend", note),
                 Decode::None => ("none", "none", ""),
             };
             let (encode, export_format, audio_track, still) = match r.encode {
@@ -397,6 +432,7 @@ pub fn markdown() -> String {
         let decode = match r.decode {
             Decode::Software(note) => with_note("yes", note),
             Decode::Detect(note) => with_note("detect only", note),
+            Decode::Backend(note) => with_note("through the FFmpeg backend", note),
             Decode::None => "no".to_string(),
         };
         let encode = match r.encode {
@@ -472,6 +508,12 @@ mod tests {
         assert_eq!(row(&v, "MP3")["origin"], "dependency");
         let uhdr = row(&v, "JPEG HDR gain map (Ultra HDR, ISO 21496-1), MPO");
         assert_eq!((uhdr["encode"].as_str(), uhdr["exportStill"].as_str()), (Some("software"), Some("Export Frame, JPEG + gain map (Ultra HDR)")));
+        let rhetorex = row(&v, "Rhetorex ADPCM");
+        assert_eq!(
+            (rhetorex["decode"].as_str(), rhetorex["decodeState"].as_str(), rhetorex["origin"].as_str()),
+            (Some("ffmpeg"), Some("backend"), Some("FFmpeg backend"))
+        );
+        assert_eq!(rhetorex["encode"], "none");
     }
 
     #[test]
@@ -483,7 +525,13 @@ mod tests {
         for r in ROWS {
             let implemented = !matches!(r.decode, Decode::None) || !matches!(r.encode, Encode::None);
             assert_eq!(r.origin == Missing, !implemented, "{}: origin `none` exactly when nothing is implemented", r.codec);
-            assert_eq!(r.crates.is_empty(), matches!(r.origin, Dependency | Missing) || r.codec.starts_with("PCM"), "{}: crates and origin disagree", r.codec);
+            assert_eq!(
+                r.crates.is_empty(),
+                matches!(r.origin, Dependency | Missing | Backend) || r.codec.starts_with("PCM"),
+                "{}: crates and origin disagree",
+                r.codec
+            );
+            assert_eq!(r.origin == Backend, matches!(r.decode, Decode::Backend(_)), "{}: FFmpeg-backend origin exactly when decoded through it", r.codec);
         }
     }
 

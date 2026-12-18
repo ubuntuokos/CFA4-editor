@@ -107,7 +107,9 @@ echo "==> CFA4 $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   # Only the engine: the packages carry no egui editor (docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
-  features=cfa4-cli/gstreamer
+  # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
+  # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
+  features=cfa4-cli/gstreamer,cfa4-cli/whisper
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
@@ -118,6 +120,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   fi
   # the root helper of the Settings root page (ADR-0018)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
+  # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -134,6 +138,9 @@ fi
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
 install -Dm755 "$BIN/cfa4-cli" "$STAGE/usr/bin/cfa4-cli"
 strip "$STAGE/usr/bin/cfa4-cli" 2>/dev/null || true
+# next to cfa4-cli, where the engine looks for it: the only program that downloads a model (G19)
+install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
+strip "$STAGE/usr/bin/cfa4-fetch" 2>/dev/null || true
 # The Qt 6 GUI (ADR F8 phase 7): its Python package and the cfa4-qt launcher. In the .deb and the
 # tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0); the AppImage (below) and
 # the Flatpak (flatpak-bundle.sh) carry their own (stage-pyside6.py). The top-level i18n/
@@ -186,6 +193,8 @@ copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
 install -Dm644 "$HERE/copyright" "$STAGE/usr/share/doc/cfa4/copyright"
 install -Dm644 "$HERE/70-cfa4-surfaces.rules" "$STAGE/usr/lib/udev/rules.d/70-cfa4-surfaces.rules"
+# the adapter decks' rules are generated from the catalogue; a test compares this copy (AC-12 T1)
+install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules"
 # the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
@@ -227,6 +236,9 @@ if has restricted; then
   RESTRICTED="$WORK/restricted"
   bash "$HERE/stage-ffmpeg.sh" --restricted --build "$FFMPEG_BUILD-restricted" \
     --dest "$RESTRICTED/opt/cfa4/ffmpeg-$FFMPEG_VERSION-restricted" --depends-out "$WORK/restricted-depends.txt"
+  # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
+  # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
+  bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"

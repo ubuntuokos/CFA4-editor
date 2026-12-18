@@ -196,7 +196,7 @@ fn a_frame_accurate_mpeg_cut_re_encodes_its_boundaries_once_confirmed() {
     let fine = s.execute("export.plan", json!({"path": "clip.ts", "in": frame(5), "out": frame(33), "mode": "frame-accurate", "output": "c.ts"})).unwrap();
     assert_eq!(fine["boundaryReencode"]["ready"], true);
     let psnr = |s: &mut Session, crf: f64| {
-        let p = json!({"path": "clip.ts", "in": frame(5), "out": frame(33), "mode": "frame-accurate", "output": "c.ts", "confirm": true, "crf": crf});
+        let p = json!({"path": "clip.ts", "in": frame(5), "out": frame(33), "mode": "frame-accurate", "output": "c.ts", "confirm": true, "crf": crf, "overwrite": true});
         s.execute("export.start", p).unwrap()["report"]["minPsnr"].as_f64().unwrap()
     };
     assert!(psnr(&mut s, 4.0) > psnr(&mut s, 51.0));

@@ -18,7 +18,8 @@ qt = ["PySide6>=6.10,<7"]
 # BacklotHub / audit trail (ADR 0006): PostgreSQL client for the Python components; libpq comes with the
 # Ubuntu `postgresql` package. LGPL-3.0-or-later, compatible with GPL-3.0-or-later.
 # SQLAlchemy 2 and Alembic (both MIT) are the BacklotHub database layer and migration chain (G2-02 section 2, #52).
-backlot = ["psycopg>=3.2,<4", "sqlalchemy>=2.0,<2.2", "alembic>=1.13,<2"]
+# python-dateutil (Apache-2.0 / BSD-3-Clause, G3): the RFC 5545 recurrence rules of the task recurrence (G2-05 section 6).
+backlot = ["psycopg>=3.2,<4", "sqlalchemy>=2.0,<2.2", "alembic>=1.13,<2", "python-dateutil>=2.9,<3"]
 # Test oracle only (Apache-2.0): never imported by the product or shipped in packages.
 # docs/plans/OTIO-INTEGRATION-2026-10-24.md, OTIO-1.1.
 otio = ["opentimelineio>=0.18,<0.19"]
@@ -29,6 +30,7 @@ cfa4-qt = "cfa4_qt.__main__:main"
 cfa4-qt-shell = "cfa4_devtools.qt_app:main"
 cfa4-audit = "cfa4_audit.__main__:main"
 cfa4-backlothub = "cfa4_backlothub.__main__:main"
+cfa4-backlothub-qt = "cfa4_backlothub.ui.app:main"
 
 [tool.setuptools.packages.find]
 where = ["python"]
@@ -75,6 +77,11 @@ strict = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+# python-dateutil ships no type information (the RFC 5545 rules of the task recurrence, G2-05 section 6).
+module = ["dateutil.*"]
+ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # CFA4-PY-TYPING-001 (docs/plans/CFA4-PY-TYPING-001.md, IV.1): the files that still fail strict mode.
@@ -172,3 +179,8 @@ ignore_errors = true
 
 [tool.pytest.ini_options]
 testpaths = ["python/tests"]
+
+[tool.bandit]
+# Bandit runs report-only in cfa4-gate.yml ("Python security (Bandit)") on non-test code at
+# medium severity and above. Tests are excluded (asserts, tmp paths). Every skip needs a reason.
+exclude_dirs = ["python/tests"]

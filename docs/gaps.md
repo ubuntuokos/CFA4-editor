@@ -317,7 +317,7 @@ distributions are not targets.
   sequences (half float, linear; uncompressed, RLE, ZIPS or ZIP; #806, #874); AAC Audio
   (audio-only `.m4a`, or ADTS `.aac`; #814); Opus Audio (`.opus`, own CELT encoder, #99); WebM (VP9 + Opus, own encoders, #149); ProRes 4444 / 4444 XQ in the export UI (#342);
   H.265 software encoder (Main / Main 10 HDR, CRF / CBR / VBR, parallel slices; hardware
-  encoders go first where present; #94); HLS (H.264 + AAC CMAF segments, one rendition; #100, ABR ladder #230), optionally with a DASH manifest over the same segments (`ExportSettings::dash_manifest`, CLI `export --dash`). Chapter markers export as chapters: `chpl` plus a QuickTime chapter track in MP4/MOV/M4A, `chpl` in the HLS init segments, Matroska `Chapters` in WebM (`ExportSettings::chapters`, on by default).
+  encoders go first where present; #94); HLS (H.264 + AAC CMAF segments, one rendition; #100, ABR ladder: `hlsLadder`, preset "HLS ABR ladder", CLI `export --hls-ladder`, #230; WebVTT subtitle renditions `hlsSubtitles`, alternative sounds `hlsAudioRenditions`, CLI `--hls-audio`, Qt export panel, #233), optionally with a DASH manifest over the same segments (`ExportSettings::dash_manifest`, CLI `export --dash`). Chapter markers export as chapters: `chpl` plus a QuickTime chapter track in MP4/MOV/M4A, `chpl` in the HLS init segments, Matroska `Chapters` in WebM (`ExportSettings::chapters`, on by default).
 - **CFA4 candidates after GPL-3.0-or-later** (ADR 0003 §6): x264 for a higher-quality software H.264 encoder,
   LAME (LGPL) for MP3 audio. H.264 / HEVC / AAC patents are a separate question from the licence. Candidates are not commitments: each needs its own ADR (FFI rule, own engine as fallback).
 - **Estimate:** 60–110 h. Doc: [file-format-parity.md](file-format-parity.md).
@@ -406,9 +406,12 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Missing:** the `whisper` feature is off by default and in releases, so Transcribe Sequence,
-  text-based editing and auto captions need a source build.
-- **Estimate:** 5–10 h (model download UX, licence check).
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
+  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+  downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
+  default model's size, licence and source and downloads it only after the user ticks the licence
+  acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.
+- **Still open:** a measured transcription time on the reference machine (CPU, candle).
 
 ## G20. The web app shell
 
@@ -431,3 +434,4 @@ distributions are not targets.
 | 2026-11-21 | minor | G18: real codec datamosh (Datamosh transition, Datamosh Bloom effect) |
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
 | 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |
+| 2026-12-11 | minor | G19: speech-to-text in the release packages, licence-gated model download (`cfa4-fetch` shipped) |

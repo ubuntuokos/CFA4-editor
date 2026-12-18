@@ -15,7 +15,8 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import DBAPIError
 
 from ..db import schema as t
-from ..db.uow import Actor
+from ..db.uow import Actor, Uow
+from ..task import comment
 from . import definition as wd
 from . import runner
 
@@ -91,7 +92,15 @@ def run(engine: Engine, command_id: str, params: dict[str, Any], actor: Actor | 
     rv = params.get("row_version")
     if rv is not None and (isinstance(rv, bool) or not isinstance(rv, int)):
         raise InvalidInput("parameter 'row_version': a number is expected")
+    kind, text_ = info["subject_kind"], params.get("comment")
+    after = None
+    if isinstance(text_, str) and text_.strip() and kind in comment.SUBJECT_KINDS:
+        subject_id, code = params["id"], info["transition"]
+
+        def after(u: Uow, _result: dict[str, Any]) -> None:  # the comment travels with the transition, in the same transaction
+            comment.insert_in(u, kind, subject_id, text_, None, code)
+
     return runner.transition(
-        engine, info["subject_kind"], params["id"], info["transition"], comment=params.get("comment"), row_version=rv,
-        actor=actor, channel="api", command_id=command_id,
+        engine, kind, params["id"], info["transition"], comment=text_, row_version=rv,
+        actor=actor, channel="api", command_id=command_id, after=after,
     )

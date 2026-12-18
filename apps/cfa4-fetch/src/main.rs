@@ -180,6 +180,11 @@ impl ureq::unversioned::resolver::Resolver for PublicOnly {
 }
 
 fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
+    // rustls 0.23.48 deprecates the ring `default_provider` only because ring has no post-quantum key
+    // exchange; it is still the only public ring constructor (the provider's `Ring` key/random types are
+    // private). Keeping ring keeps the dependency and licence picture unchanged (no aws-lc-rs, no C build);
+    // the allow is scoped to this one call and goes away if the provider moves to aws-lc-rs.
+    #[allow(deprecated)]
     let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
     let mut builder = ureq::Agent::config_builder()
         .tls_config(

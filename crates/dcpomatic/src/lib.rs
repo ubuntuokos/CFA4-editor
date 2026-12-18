@@ -31,7 +31,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 pub use kdm::{Formulation, KdmOutcome, KdmRequest, Validity, ValidityUnit};
-pub use request::{Channel, Container, Content, ContentKind, DcpRequest, Eye, Resolution, Standard};
+pub use request::{Channel, Container, Content, ContentKind, DcpRequest, Eye, FRAME_RATES, Resolution, Standard, guessed_frame_rate};
 
 /// The program that writes the film directory.
 pub const CREATE: &str = "dcpomatic2_create";

@@ -8,7 +8,7 @@
 //! at the playhead.
 
 use cfa4_geom::Vec2;
-use cfa4_project::graphic::{self, LayerContent, SHAPE_OPTS, eval_layer, layer_display_name, layer_indices, new_shape_layer, new_text_layer};
+use cfa4_project::graphic::{self, LayerContent, SHAPE_OPTS, eval_layer, layer_display_name, layer_indices, new_media_layer, new_shape_layer, new_text_layer};
 use cfa4_project::{ClipId, EffectInstance, ItemId, ItemKind, Label, Param, ParamValue, Sequence, TrackKind};
 use cfa4_render::graphic_clip::{item_layer_specs, layer_local_bounds, layer_quad, text_layout};
 use cfa4_time::{Tick, TimeRange};
@@ -156,13 +156,13 @@ pub(crate) fn place_video_clip(
                     Some(i) => i,
                     None => {
                         let n = q.video_tracks.len() + 1;
-                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")));
+                        q.video_tracks.push(cfa4_project::Track::new(track_id, TrackKind::Video, format!("Video {n}")).into());
                         q.video_tracks.len() - 1
                     }
                 }
             }
         };
-        q.video_tracks[idx].items.push(ti);
+        q.video_tracks[idx].items.push(ti.into());
         q.video_tracks[idx].sort();
         q.check().map_err(EngineError::Other)?;
         st.selection = vec![id];
@@ -218,6 +218,11 @@ fn param_id(k: &str) -> &str {
         "maskInvert" => "mask_invert",
         "revealProgress" => "reveal_progress",
         "revealSoftness" => "reveal_softness",
+        "blendMode" => "blend",
+        "mediaStart" => "media_start",
+        "staggerOrder" => "stagger_order",
+        "zPosition" | "camZ" => "cam_z",
+        "mediaLoop" | "loop" => "media_loop",
         "charAnim" => "char_anim",
         "charOrder" => "char_order",
         "charProgress" => "char_progress",
@@ -239,10 +244,12 @@ pub(crate) fn to_param(template: &ParamValue, id: &str, v: &Value) -> Option<Par
             "stroke_type" | "stroke2_type" => graphic::STROKE_OPTS,
             "fill_kind" => graphic::FILL_KIND_OPTS,
             "reveal" => graphic::REVEAL_OPTS,
+            "blend" => cfa4_project::effect::BLEND_MODES,
             "char_anim" => graphic::CHAR_ANIM_OPTS,
-            "char_order" => graphic::CHAR_ORDER_OPTS,
+            "char_order" | "stagger_order" => graphic::CHAR_ORDER_OPTS,
             "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
             "shape" => SHAPE_OPTS,
+            "fit" => graphic::FIT_OPTS,
             _ => &[],
         };
         let n = name.to_ascii_lowercase().replace('_', " ");
@@ -446,9 +453,21 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
             let sp = shown.iter().find(|(x, _)| *x == ei).map(|(_, s)| s.clone()).or_else(|| eval_layer(e, mt, size))?;
             let q = layer_quad(&sp);
             let extra = e.layer.as_deref();
+            // the index of the group layer this layer belongs to (F10-C19c)
+            let gid = graphic::layer_group(e);
+            let group = (gid != 0)
+                .then(|| {
+                    layer_indices(&it.effects)
+                        .iter()
+                        .position(|&gi| it.effects.get(gi).is_some_and(|g| g.effect == graphic::GROUP_LAYER && cfa4_project::gtemplate::layer_uid(g) == gid))
+                })
+                .flatten();
             let (kind, text) = match &sp.content {
                 LayerContent::Text(t) => ("text", Some(t.text.clone())),
                 LayerContent::Shape(sh) => (SHAPE_OPTS.get(sh.shape as usize).copied().unwrap_or("Shape"), None),
+                LayerContent::Media(_) => ("media", None),
+                LayerContent::Group(_) => ("group", None),
+                LayerContent::Camera(_) => ("camera", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -456,7 +475,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -473,6 +492,8 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 "scale": sp.transform.scale.y * 100.0,
                 "scaleWidth": sp.transform.scale.x * 100.0,
                 "uid": extra.map_or(0, |x| x.uid),
+                "group": group,
+                "depth": sp.depth,
                 "pin": extra.and_then(|x| x.pin.as_ref()).map(|p| serde_json::to_value(p).unwrap_or_default()),
                 "styles": extra.map(|x| serde_json::to_value(&x.runs).unwrap_or_default()).unwrap_or(json!([])),
                 "localBounds": layer_local_bounds(&sp),
@@ -1067,6 +1088,9 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("graphics.textAnimator.scramble", "Scramble", &["Graphics and Titles", "Text Animator"], None, ANIM_PARAMS, has_text_layer, |s, p| {
             set_text_animator(s, p, 4)
         }),
+        spec("graphics.textAnimator.glitchPop", "Glitch Pop", &["Graphics and Titles", "Text Animator"], None, ANIM_PARAMS, has_text_layer, |s, p| {
+            set_text_animator(s, p, cfa4_project::text_animator::GLITCH_POP)
+        }),
         spec(
             "graphics.newText",
             "Text",
@@ -1139,6 +1163,46 @@ pub fn commands() -> Vec<CommandSpec> {
                 let (clip, layer_i) = match into {
                     Some(c) => (c, add_layer(s, c, layer)?),
                     None => (new_graphic_clip(s, "graphics.newShape", layer, "Shape", p)?, 0),
+                };
+                Ok(json!({"clip": clip.0, "layer": layer_i}))
+            },
+        ),
+        spec(
+            "graphics.newMedia",
+            "Media Layer",
+            &[],
+            None,
+            r#"{"item":id? (a picture or video project item; default: the one selected in the Project panel),"position":[x,y]? (the layer's centre),"size":[w,h]? (default: the item's frame, fitted in the sequence frame),"clip":id? (add the layer to this graphic),"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            has_seq,
+            |s, p| {
+                let item = u64_p(p, "item")
+                    .map(ItemId)
+                    .or_else(|| s.state.project_selection.first().copied())
+                    .ok_or_else(|| bad("graphics.newMedia", "select a picture or video in the Project panel"))?;
+                let pi = s.project.item(item).ok_or_else(|| bad("graphics.newMedia", "no such item"))?;
+                // only pictures and videos: a graphic or a sequence inside a graphic could contain itself
+                match &pi.kind {
+                    ItemKind::Media(m) if m.info.video.is_some() => {}
+                    ItemKind::Subclip { .. } => {}
+                    _ => return Err(bad("graphics.newMedia", "the item has no picture")),
+                }
+                let name = pi.name.clone();
+                let (w, h) = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
+                let (fw, fh) = (f64::from(w.max(1)), f64::from(h.max(1)));
+                let pos = vec2_p(p, "position").unwrap_or(Vec2::new(fw / 2.0, fh / 2.0));
+                let size = vec2_p(p, "size").unwrap_or_else(|| {
+                    let (iw, ih) = s.project.source_size(item).map_or((fw, fh), |(a, b)| (f64::from(a.max(1)), f64::from(b.max(1))));
+                    let k = (fw / iw).min(fh / ih).min(1.0);
+                    Vec2::new(iw * k, ih * k)
+                });
+                if !(size.x.is_finite() && size.y.is_finite() && size.x > 0.0 && size.y > 0.0) {
+                    return Err(bad("graphics.newMedia", "`size` must be positive"));
+                }
+                let layer = new_media_layer(item, pos, size);
+                let into = u64_p(p, "clip").map(ClipId).filter(|c| s.active_sequence().is_some_and(|q| is_graphic(s, q, *c)));
+                let (clip, layer_i) = match into {
+                    Some(c) => (c, add_layer(s, c, layer)?),
+                    None => (new_graphic_clip(s, "graphics.newMedia", layer, &name, p)?, 0),
                 };
                 Ok(json!({"clip": clip.0, "layer": layer_i}))
             },
@@ -1219,6 +1283,136 @@ pub fn commands() -> Vec<CommandSpec> {
             })?;
             Ok(Value::Null)
         }),
+        spec(
+            "graphics.group",
+            "Group",
+            &[],
+            None,
+            r#"{"clip":id?,"layers":[n]? (default: the selected layers)} (puts the layers in a new group layer that moves, turns, scales, fades and staggers them together; returns the group's layer index)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.group", "no graphic clip"))?;
+                let want = layers_p(s, clip, p)?;
+                let (centre, members) = {
+                    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                    let (_, it) = seq.find_item(clip).ok_or_else(|| bad("graphics.group", "no such clip"))?;
+                    let size = match s.project.item(it.item).map(|p| &p.kind) {
+                        Some(ItemKind::Graphic { width, height, .. }) => (*width, *height),
+                        _ => (seq.settings.width, seq.settings.height),
+                    };
+                    let idx = layer_indices(&it.effects);
+                    // a group is never put in a group
+                    let members: Vec<usize> = want
+                        .iter()
+                        .filter_map(|l| idx.get(*l).copied())
+                        .filter(|&ei| it.effects.get(ei).is_some_and(|e| e.effect != graphic::GROUP_LAYER))
+                        .collect();
+                    let mt = it.source_time_at(s.playhead().clamp(it.start, it.end() - Tick(1)));
+                    let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+                    for (ei, sp) in item_layer_specs(it, mt, size) {
+                        if members.contains(&ei) {
+                            let q = quad_bounds(&layer_quad(&sp));
+                            b = [b[0].min(q[0]), b[1].min(q[1]), b[2].max(q[2]), b[3].max(q[3])];
+                        }
+                    }
+                    let c = if b[0] <= b[2] && b.iter().all(|v| v.is_finite()) {
+                        Vec2::new((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
+                    } else {
+                        Vec2::new(f64::from(size.0) / 2.0, f64::from(size.1) / 2.0)
+                    };
+                    (c, members)
+                };
+                if members.is_empty() {
+                    return Err(bad("graphics.group", "select the layers to group (a group cannot go in a group)"));
+                }
+                let n = s.edit_sequence("Group Layers", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let idx = layer_indices(&it.effects);
+                    let mut next = idx.iter().filter_map(|&ei| it.effects.get(ei)).map(cfa4_project::gtemplate::layer_uid).max().unwrap_or(0).saturating_add(1);
+                    let gid = next;
+                    next = next.saturating_add(1);
+                    for &ei in &members {
+                        let Some(x) = it.effects.get_mut(ei) else { continue };
+                        let extra = x.layer.get_or_insert_with(Default::default);
+                        if extra.uid == 0 {
+                            extra.uid = next;
+                            next = next.saturating_add(1);
+                        }
+                        extra.group = gid;
+                    }
+                    let mut g = graphic::new_group_layer(centre);
+                    g.layer.get_or_insert_with(Default::default).uid = gid;
+                    // just in front of its front-most member
+                    let at = members.iter().max().map_or(it.effects.len(), |m| m + 1).min(it.effects.len());
+                    it.effects.insert(at, g);
+                    let n = layer_indices(&it.effects).iter().position(|&ei| ei == at).unwrap_or(0);
+                    st.selection = vec![clip];
+                    st.graphic_layers = vec![n];
+                    Ok(n)
+                })?;
+                Ok(json!({"clip": clip.0, "layer": n}))
+            },
+        ),
+        spec(
+            "graphics.newCamera",
+            "Camera",
+            &[],
+            None,
+            r#"{"clip":id?} (adds the graphic's 2.5D camera, in front of its layers, or selects the one it has; returns its layer index)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.newCamera", "no graphic clip"))?;
+                let (size, existing) = {
+                    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                    let (_, it) = seq.find_item(clip).ok_or_else(|| bad("graphics.newCamera", "no such clip"))?;
+                    let size = match s.project.item(it.item).map(|p| &p.kind) {
+                        Some(ItemKind::Graphic { width, height, .. }) => (*width, *height),
+                        _ => (seq.settings.width, seq.settings.height),
+                    };
+                    let idx = layer_indices(&it.effects);
+                    (size, idx.iter().position(|&ei| it.effects.get(ei).is_some_and(|e| e.effect == graphic::CAMERA_LAYER)))
+                };
+                // one camera per graphic
+                if let Some(n) = existing {
+                    s.state.selection = vec![clip];
+                    s.state.graphic_layers = vec![n];
+                    return Ok(json!({"clip": clip.0, "layer": n}));
+                }
+                let cam = graphic::new_camera_layer(Vec2::new(f64::from(size.0) / 2.0, f64::from(size.1) / 2.0));
+                let n = add_layer(s, clip, cam)?;
+                Ok(json!({"clip": clip.0, "layer": n}))
+            },
+        ),
+        spec(
+            "graphics.ungroup",
+            "Ungroup",
+            &[],
+            None,
+            r#"{"clip":id?,"layer":n? (the group, or one of its layers; default: the selected layer)} (removes the group layer; its layers stay where their own transforms put them)"#,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.ungroup", "no graphic clip"))?;
+                let (_, ei) = layer_effect_index(s, clip, p)?;
+                s.edit_sequence("Ungroup Layers", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let e = it.effects.get(ei).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let gid = if e.effect == graphic::GROUP_LAYER { cfa4_project::gtemplate::layer_uid(e) } else { graphic::layer_group(e) };
+                    let gi = it.effects.iter().position(|g| g.effect == graphic::GROUP_LAYER && gid != 0 && cfa4_project::gtemplate::layer_uid(g) == gid);
+                    let Some(gi) = gi else { return Err(bad("graphics.ungroup", "the layer is not in a group")) };
+                    it.effects.remove(gi);
+                    let mut freed = Vec::new();
+                    for (l, ei) in layer_indices(&it.effects).into_iter().enumerate() {
+                        if let Some(x) = it.effects.get_mut(ei).and_then(|e| e.layer.as_mut()).filter(|x| x.group == gid) {
+                            x.group = 0;
+                            freed.push(l);
+                        }
+                    }
+                    st.graphic_layers = freed;
+                    Ok(())
+                })?;
+                Ok(Value::Null)
+            },
+        ),
         spec(
             "graphics.arrangeLayer",
             "Arrange Graphic Layer",

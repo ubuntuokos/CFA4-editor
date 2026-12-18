@@ -4223,6 +4223,16 @@ export.summary	Low	niska
 	Clear Legibility Markers	Wyczyść znaczniki czytelności
 	Text legibility: no problems found	Czytelność tekstu: nie znaleziono problemów
 	Text legibility: {count} problems marked on the timeline (orange markers)	Czytelność tekstu: oznaczono problemy na osi czasu: {count} (pomarańczowe znaczniki)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Pionowe przewijanie synchronizacji
+	Rolls per Second	Przewinięcia na sekundę
+	Bar Height	Wysokość paska synchronizacji
+	Tear	Rozdarcie
+	TV Reception	Odbiór TV
+	Ghost Offset	Przesunięcie ducha
+	Ghost Strength	Siła ducha
+	Interference	Zakłócenia
+	Old TV	Stary telewizor
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Redukcja bitów
 	Bits per Channel	Bity na kanał
@@ -4253,6 +4263,17 @@ export.summary	Low	niska
 	Tiles	Kafelki
 	Band Direction	Kierunek pasów
 	Jitter Direction	Kierunek drgań
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok obrazu
+	Jumps per Second	Skoki na sekundę
+	Wave Jitter	Falowe drganie
+	Line Block	Bloki linii
+	Band Height	Wysokość pasma
+	Analog Noise	Szum analogowy
+	Digital Stripe	Cyfrowy pasek
+	Density	Gęstość
+	Stripe Height	Wysokość paska
+	Color Intensity	Intensywność koloru
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Półton
 	Dither	Dithering
@@ -4647,6 +4668,13 @@ export.summary	Low	niska
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	strona {page}: szablon graficzny „{template}” nie ma pola na cały tekst bloku; reszta jest pomijana
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	strona {page}: pole szablonu „{control}” → „{part}” nie jest używane (brak takiej kontrolki tekstu albo to nie nagłówek, treść ani stopka)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	strona {page}: obrazy są pomijane na stronach tytułu, napisów początkowych, rozdziału i belki dolnej
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Jąkanie
+	Downsample	Zmniejszenie próbkowania
+	Period	Okres
+	Slice Length	Długość wycinka
+	Probability	Prawdopodobieństwo
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatyczny kolor
 	Auto Contrast	Automatyczny kontrast
@@ -4656,6 +4684,9 @@ export.summary	Low	niska
 	Black Clip	Obcięcie czerni
 	White Clip	Obcięcie bieli
 	Snap Neutral Midtones	Neutralizuj półtony
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Do dołu
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Przesuwa obraz 2,39:1 z czarnymi pasami na dół kadru: oba czarne pasy u góry, miejsce na napisy
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Obraz w obrazie 35% lewy górny
 	Picture-in-picture: 35 % scale in the upper left	Obraz w obrazie: skala 35 % w lewym górnym rogu
@@ -4667,6 +4698,11 @@ export.summary	Low	niska
 	Split screen: the middle half of the picture fills the left half of the frame	Podzielony ekran: środkowa połowa obrazu wypełnia lewą połowę kadru
 	Split Screen Right	Podzielony ekran z prawej
 	Split screen: the middle half of the picture fills the right half of the frame	Podzielony ekran: środkowa połowa obrazu wypełnia prawą połowę kadru
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dwutonowy
+	Gradient Map	Mapa gradientu
+	Night Vision	Noktowizor
+	Midtone Color	Kolor tonów średnich
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Siła linii
@@ -4693,6 +4729,13 @@ export.summary	Low	niska
 	Lower Threshold	Dolny próg
 	Upper Threshold	Górny próg
 	Ascending	Rosnąco
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Promienie gwiazdy
+	Diffraction	Dyfrakcja
+	Light Trails	Smugi światła
+	Trail Length	Długość smugi
+	Neon	Neon
+	Hue Drift	Dryf odcienia
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Czasowe odszumianie
 	Frames Each Side	Klatki z każdej strony
@@ -4844,6 +4887,8 @@ export.summary	Low	niska
 	24-bit	24-bitowy
 	32-bit float	32-bitowy zmiennoprzecinkowy
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reszta
@@ -4852,6 +4897,11 @@ export.summary	Low	niska
 	Encode Resolution	Rozdzielczość kodowania
 	Half	Połowa
 	Quarter	Ćwiartka
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Szybki glitch
+	Kaleidoscope Mirror	Lustro kalejdoskopu
+	Glitch Amount	Siła glitcha
+	Channel Shift	Przesunięcie kanałów
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Rozkwit datamosh
 	Start Time (seconds)	Czas rozpoczęcia (sekundy)
@@ -5068,6 +5118,7 @@ export.summary	Low	niska
 	Hardware decode	Dekodowanie sprzętowe
 	Hardware decoder: {name}	Dekoder sprzętowy: {name}
 	Hardware only	Tylko sprzętowo
+	FFmpeg backend	Zaplecze FFmpeg
 	Local AI	Lokalna SI
 	Local AI (speech, voices)	Lokalna SI (mowa, głosy)
 	Media & Playback	Multimedia i odtwarzanie
@@ -5171,6 +5222,40 @@ export.summary	Low	niska
 	{n} regions removed	Usunięto obszary: {n}
 	{n} silent regions, {s} s in all	Obszary ciszy: {n}, łącznie {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, długość {dur} s
+	(only the first ones are listed)	(wyświetlane są tylko pierwsze)
+	Add as Segments	Dodaj jako segmenty
+	Analyzing… {percent}%	Analizowanie… {percent}%
+	Black level (%):	Poziom czerni (%):
+	Black pictures	Czarne obrazy
+	Black share of the picture (%):	Udział czerni w obrazie (%):
+	Check at least one segment.	Zaznacz co najmniej jeden segment.
+	Find Segments	Znajdź segmenty
+	Find Segments…	Znajdź segmenty…
+	First frame	Pierwsza klatka
+	Last frame	Ostatnia klatka
+	Make Subclips	Utwórz podklipy
+	Marked range	Zaznaczony zakres
+	Range:	Zakres:
+	Row {n}: the first and last frame must be whole numbers	Wiersz {n}: pierwsza i ostatnia klatka muszą być liczbami całkowitymi
+	Scene changes	Zmiany sceny
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenty (znaczniki zakresu)
+	Shortest black (s):	Najkrótsza czerń (s):
+	Shortest shot (frames):	Najkrótsze ujęcie (klatki):
+	Shortest silence (s):	Najkrótsza cisza (s):
+	Silence below (dBFS):	Cisza poniżej (dBFS):
+	The analysis stopped.	Analiza została zatrzymana.
+	The engine did not start the analysis.	Silnik nie uruchomił analizy.
+	This clip has no segments: add range markers in the Source monitor first.	Ten klip nie ma segmentów: najpierw dodaj znaczniki zakresu w monitorze źródłowym.
+	To Timeline	Na oś czasu
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Pliki: {count}, skopiowane klatki: {copied}, ponownie zakodowane klatki: {reencoded}
+	{count} segments added to the clip	Segmenty dodane do klipu: {count}
+	{count} segments found	Znalezione segmenty: {count}
+	{count} segments placed on the timeline	Segmenty umieszczone na osi czasu: {count}
+	{count} segments written and verified	Segmenty zapisane i sprawdzone: {count}
+	{count} subclips made from the segments	Podklipy utworzone z segmentów: {count}
+	{name} ({frames} frames)	{name} (klatki: {frames})
 	Difference Matte	Maska różnicowa
 	Clean Plate	Czyste tło
 	DSD (DSF)	DSD (DSF)
@@ -5181,6 +5266,8 @@ export.summary	Low	niska
 	DVD menu	Menu DVD
 	Menu title	Tytuł menu
 	Chapter menu	Menu rozdziałów
+	DVD subtitles	Napisy DVD
+	Subtitle language (en)	Język napisów (en)
 	System	System
 	Locations	Lokalizacje
 	External Programs	Programy zewnętrzne
@@ -5607,6 +5694,7 @@ export.summary	Low	niska
 	DCP with DCP-o-matic…	DCP z DCP-o-matic…
 	DCP-o-matic film folder	Folder filmu DCP-o-matic
 	DCP-o-matic status is not known yet.	Stan DCP-o-matic nie jest jeszcze znany.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tworzy ten DCP w {dcp} fps, pomijając co drugą klatkę; własny silnik DCP CFA4 zachowuje {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potrzebne miejsce na dysku: około {size} (master pośredni i DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Zaszyfruj DCP (do odtwarzania potrzebne są KDM)
 	Film name	Nazwa filmu
@@ -5795,6 +5883,10 @@ export.summary	Low	niska
 	No effect under the pointer	Brak efektu pod wskaźnikiem
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Brak elementu projektu pod wskaźnikiem
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Brak zastosowanego efektu pod wskaźnikiem
+	Toggle Effect	Włącz/wyłącz efekt
 # F10-C18c: character animation
 	Animate	Animuj
 	Backward	Wstecz
@@ -5825,3 +5917,176 @@ export.summary	Low	niska
 	No quick clip yet	Nie ma jeszcze szybkiego klipu
 	Move the playhead over a clip to cut it	Ustaw głowicę odtwarzania nad klipem, aby go przyciąć
 	Some files were not imported: {errors}	Niektóre pliki nie zostały zaimportowane: {errors}
+	Export Segments as EDL…	Eksportuj segmenty jako EDL…
+	Import EDL as Segments…	Importuj EDL jako segmenty…
+	Import Markers from CSV…	Importuj znaczniki z CSV…
+	Segments to Subclips	Segmenty na podklipy
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Dostosuj tempo mowy (0,85–1,15×)
+	Suggest a shorter text	Zaproponuj krótszy tekst
+	Stretch the video	Rozciągnij wideo
+	Original timing	Oryginalne tempo
+	What the narrator says	Co mówi lektor
+	Add Narration	Dodaj narrację
+	Narration	Narracja
+	Fit to Clip	Dopasuj do klipu
+	Listen	Odsłuchaj
+	Suggested text ({length}), fits. Check it, then Apply.	Proponowany tekst ({length}) się mieści. Sprawdź go, a potem Zastosuj.
+	Even the shortest suggestion ({length}) is too long.	Nawet najkrótsza propozycja ({length}) jest za długa.
+	Narration fitted to the clip.	Narracja dopasowana do klipu.
+	Write what the narrator says first	Najpierw napisz, co mówi lektor
+	Fit Narration to Clip	Dopasuj narrację do klipu
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP jest odtwarzany przez głośniki kinowe: DCP-o-matic otrzymuje miks głośnikowy.
+# F10-C19b: media layer
+	New Media Layer	Nowa warstwa multimediów
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mysz 3D
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Wszystkie stany
+	All types	Wszystkie typy
+	All vendors	Wszyscy producenci
+	Best effort	W miarę możliwości
+	Blocked: see the reason above.	Zablokowano: zobacz powód powyżej.
+	Blocked: {reason}	Zablokowano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Zgodność
+	Connection	Połączenie
+	Control surface	Panel sterujący
+	Controller Devices	Urządzenia sterujące
+	Controller Devices…	Urządzenia sterujące…
+	Dial / key pad	Pokrętło / klawiatura
+	In use by another program	Używane przez inny program
+	Indirect (system driver)	Pośrednio (sterownik systemowy)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Klawiatura LCD
+	Last test	Ostatni test
+	Loading the device catalogue…	Wczytywanie katalogu urządzeń…
+	Model dependent	Zależy od modelu
+	Network controller	Kontroler sieciowy
+	No feature is listed for this model yet.	Dla tego modelu nie wymieniono jeszcze żadnych funkcji.
+	No hardware test report yet.	Brak jeszcze raportu z testu sprzętu.
+	Only part of it is verified by a hardware test report.	Tylko część została potwierdzona raportem z testu sprzętu.
+	Partial	Częściowo
+	Partially verified	Częściowo potwierdzone
+	Pedal	Pedał
+	Phase	Faza
+	Planned	Planowane
+	Re-verification needed: the report is for another adapter version.	Wymagana ponowna weryfikacja: raport dotyczy innej wersji adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Tylko do odczytu: każde urządzenie, które CFA4 planuje lub obsługuje, podłączone lub nie. Stan jest obliczany na podstawie raportów z testów sprzętu.
+	Reason	Powód
+	Search by name…	Szukaj według nazwy…
+	Status: {status} · Goal: {goal}	Stan: {status} · Cel: {goal}
+	The adapter does not offer this feature.	Adapter nie oferuje tej funkcji.
+	The device catalogue could not be read: {error}	Nie można odczytać katalogu urządzeń: {error}
+	This engine does not offer the device catalogue.	Ten silnik nie oferuje katalogu urządzeń.
+	USB	USB
+	Unavailable	Niedostępne
+	Unsupported	Nieobsługiwane
+	Verified	Potwierdzone
+	Verified with firmware {firmware}.	Potwierdzone z oprogramowaniem sprzętowym {firmware}.
+	Virtual device	Urządzenie wirtualne
+	none yet	jeszcze brak
+	{shown} of {total} device(s)	{shown} z {total} urządzeń
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Łańcuchy certyfikatów
+	Signer	Podpisujący
+	Intermediate	Pośredni
+	Root	Główny
+	Valid until	Ważny do
+	Thumbprint	Odcisk palca
+	Edit rate	Częstotliwość montażu
+	Aspect ratio	Proporcje obrazu
+	Encrypted	Zaszyfrowany
+	Signature verifies	Podpis jest prawidłowy
+	Signature does not verify: {error}	Podpis jest nieprawidłowy: {error}
+	Chain problem: {error}	Problem z łańcuchem: {error}
+	Issuer	Wystawca
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Środowisko wnioskowania
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperymentalne, tylko dla ekspertów. Uruchamia lokalny silnik wnioskowania firmy trzeciej na tym komputerze. Używaj go tylko wtedy, gdy rozumiesz, co to oznacza dla pamięci, miejsca na dysku i bezpieczeństwa.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stan: niezainstalowane. Środowisko jest wyłączone i nie można go jeszcze włączyć stąd.
+	Enable the local inference runtime	Włącz lokalne środowisko wnioskowania
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperymentalne, niezweryfikowane: generowanie tekstu, czat, rozumienie obrazów, ustrukturyzowana ekstrakcja.
+	Not available: embeddings, audio and video.	Niedostępne: osadzenia, dźwięk i wideo.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Silnik działa jako osobny proces, do którego na tym komputerze ma dostęp tylko ta aplikacja. Podczas działania nie ma dostępu do sieci, nie wysyła telemetrii i nie pobiera modeli. Używane są tylko pliki modeli dostarczone przez Ciebie.
+	Models are managed in the Model Manager, not here.	Modelami zarządza się w Menedżerze modeli, nie tutaj.
+# F10-C19c: layer groups
+	Stagger	Przesunięcie kolejnych
+	Choose…	Wybierz…
+	File:	Plik:
+	Item:	Element:
+	Importing…	Importowanie…
+	Import External File	Importuj plik zewnętrzny
+	Import External File…	Importuj plik zewnętrzny…
+	Show origins	Pokaż pochodzenie
+	HLS ABR ladder	Drabinka HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Drabinka HTTP Live Streaming: H.264 w 1080p, 720p, 480p i 360p (6, 3, 1,5 i 0,8 Mb/s), AAC 160 kb/s, segmenty 6-sekundowe; wersje wyższe niż sekwencja są pomijane
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Ekran odtwarzania pełnoekranowego
+	Warn when free space is below	Ostrzegaj, gdy wolnego miejsca jest mniej niż
+	When a camera card is inserted	Po włożeniu karty aparatu
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Białe z obrysem
+	White on a dark box	Białe na ciemnym tle
+	Yellow, outlined	Żółte z obrysem
+	Make Captions	Utwórz napisy
+	Transcribing…	Transkrypcja…
+	{count} captions	Napisy: {count}
+	No captions yet	Brak napisów
+	Make Quick Clip Captions	Utwórz napisy szybkiego klipu
+	Quick Clip Caption Style	Styl napisów szybkiego klipu
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Przyspieszenie AMD: dostępne z tym GPU (eksperymentalne)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Przyspieszenie AMD: tylko CPU (środowisko uruchomieniowe ROCm jest bezużyteczne)
+	ROCm runtime: {version}	Środowisko uruchomieniowe ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stan: niezainstalowane. Środowisko uruchomieniowe jest wyłączone.
+	Status: installed and off.	Stan: zainstalowane i wyłączone.
+	Status: running.	Stan: działa.
+	I understand the warning above and want to use the runtime.	Rozumiem powyższe ostrzeżenie i chcę użyć środowiska uruchomieniowego.
+	No sound folder	Brak folderu z dźwiękami
+	Search sounds	Szukaj dźwięków
+	Place at playhead	Umieść na głowicy odtwarzania
+	{n} sounds loaded.	Wczytano dźwięków: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odrzucono dźwięków: {n} (pierwszy: {id}: {reason}).
+	{n} sounds	Dźwięków: {n}
+	Licence: {spdx}	Licencja: {spdx}
+	Source: {source}	Źródło: {source}
+	Credit: {credit}	Uznanie autorstwa: {credit}
+	Sound Effects	Efekty dźwiękowe
+	No style folder	Brak folderu stylów
+	No style	Bez stylu
+	Open styles…	Otwórz style…
+	{n} styles loaded.	Wczytano stylów: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odrzucono stylów: {n} (pierwszy: {folder}: {message}).
+	Roles: {roles}	Role: {roles}
+	Stream Copy	Kopia strumienia
+	Stream Copy failed.	Kopiowanie strumienia nie powiodło się.
+	Bit-exact	Bit w bit
+	Compatible	Zgodne
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Zachowaj
+	Verify	Zweryfikuj
+	Copying…	Kopiowanie…
+	Cancelling…	Anulowanie…
+	Guarantee	Gwarancja
+	Multiplex	Multipleks
+	Service name	Nazwa usługi
+	Service provider	Dostawca usługi
+	Timestamps	Znaczniki czasu
+	HSL Qualifier	Kwalifikator HSL
+	Lightness Min	Minimalna jasność
+	Lightness Max	Maksymalna jasność
+	Keep Selection	Zachowaj zaznaczenie
+	Remove Selection	Usuń zaznaczenie
+	Matte View	Widok mata
+	Routes in use	Używane trasy
+	Runs on	Działa na
+	Then	Następnie
+	No job has chosen a route yet.	Żadne zadanie nie wybrało jeszcze trasy.
+	Compositing (preview and export)	Kompozycja (podgląd i eksport)
+	H.264 export encoding	Kodowanie H.264 przy eksporcie
+	H.265 export encoding	Kodowanie H.265 przy eksporcie
+	not enough free memory	za mało wolnej pamięci
+	the backend does not take this job here	backend nie przyjmuje tu tego zadania

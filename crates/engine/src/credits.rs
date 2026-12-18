@@ -687,7 +687,7 @@ fn ensure_video_tracks(s: &mut Session, label: &str, n: usize) -> Result<()> {
     s.edit_sequence(label, move |q, ctx, _| {
         while q.video_tracks.len() < n {
             let k = q.video_tracks.len() + 1;
-            q.video_tracks.push(cfa4_project::Track::new(cfa4_project::TrackId(ctx.alloc()), cfa4_project::TrackKind::Video, format!("Video {k}")));
+            q.video_tracks.push(cfa4_project::Track::new(cfa4_project::TrackId(ctx.alloc()), cfa4_project::TrackKind::Video, format!("Video {k}")).into());
         }
         Ok(())
     })?;

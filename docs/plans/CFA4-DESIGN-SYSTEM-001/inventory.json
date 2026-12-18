@@ -1,0 +1,2328 @@
+{
+ "project": "CFA4-DESIGN-SYSTEM-001",
+ "stage": "DS0",
+ "base_commit": "fc879c54",
+ "scope": "python/cfa4_qt/**/*.py, a theme.py kivételével; komment-sorok kihagyva",
+ "total": 321,
+ "by_kind": {
+  "border_radius": 20,
+  "color_hex": 157,
+  "font_size": 17,
+  "margin": 2,
+  "padding": 15,
+  "point_size": 38,
+  "qcolor_rgb": 58,
+  "qt_global_color": 14
+ },
+ "by_file": {
+  "python/cfa4_qt/panels/timeline.py": 66,
+  "python/cfa4_qt/panels/info.py": 29,
+  "python/cfa4_qt/panels/mixer.py": 15,
+  "python/cfa4_qt/panels/monitor.py": 13,
+  "python/cfa4_qt/panels/scopes.py": 12,
+  "python/cfa4_qt/panels/multicam.py": 11,
+  "python/cfa4_qt/panels/lumetri.py": 10,
+  "python/cfa4_qt/panels/project.py": 9,
+  "python/cfa4_qt/panels/settings.py": 9,
+  "python/cfa4_qt/panels/credits_workspace.py": 8,
+  "python/cfa4_qt/panels/effect_controls.py": 8,
+  "python/cfa4_qt/panels/qc.py": 8,
+  "python/cfa4_qt/panels/text.py": 8,
+  "python/cfa4_qt/panels/essential_graphics.py": 7,
+  "python/cfa4_qt/panels/recipes.py": 7,
+  "python/cfa4_qt/panels/dcp_validation.py": 6,
+  "python/cfa4_qt/panels/tts.py": 6,
+  "python/cfa4_qt/panels/settings_gpu_unlock.py": 5,
+  "python/cfa4_qt/panels/essential_sound.py": 4,
+  "python/cfa4_qt/panels/events.py": 4,
+  "python/cfa4_qt/panels/export.py": 4,
+  "python/cfa4_qt/panels/media_dialogs.py": 4,
+  "python/cfa4_qt/panels/smart_export.py": 4,
+  "python/cfa4_qt/dialogs.py": 3,
+  "python/cfa4_qt/panels/effects.py": 3,
+  "python/cfa4_qt/panels/home.py": 3,
+  "python/cfa4_qt/panels/media_browser.py": 3,
+  "python/cfa4_qt/panels/properties.py": 3,
+  "python/cfa4_qt/panels/readouts.py": 3,
+  "python/cfa4_qt/panels/shortcuts.py": 3,
+  "python/cfa4_qt/panels/template_dialogs.py": 3,
+  "python/cfa4_qt/panels/trim_monitor.py": 3,
+  "python/cfa4_qt/surface_images.py": 3,
+  "python/cfa4_qt/gesture_hud.py": 2,
+  "python/cfa4_qt/panels/guides.py": 2,
+  "python/cfa4_qt/panels/menu_dialogs.py": 2,
+  "python/cfa4_qt/panels/meters.py": 2,
+  "python/cfa4_qt/panels/preset_manager.py": 2,
+  "python/cfa4_qt/panels/quick_export.py": 2,
+  "python/cfa4_qt/panels/voiceover.py": 2,
+  "python/cfa4_qt/media_backends.py": 1,
+  "python/cfa4_qt/panels/clip_dialogs.py": 1,
+  "python/cfa4_qt/panels/export_preview.py": 1,
+  "python/cfa4_qt/panels/live.py": 1,
+  "python/cfa4_qt/panels/live_studio_workspace.py": 1,
+  "python/cfa4_qt/panels/plan_review_view.py": 1,
+  "python/cfa4_qt/panels/program_graphics.py": 1,
+  "python/cfa4_qt/panels/program_overlay.py": 1,
+  "python/cfa4_qt/panels/reference.py": 1,
+  "python/cfa4_qt/panels/remix.py": 1,
+  "python/cfa4_qt/panels/segment_finder.py": 1,
+  "python/cfa4_qt/panels/sequence_profiles.py": 1,
+  "python/cfa4_qt/panels/settings_hardware.py": 1,
+  "python/cfa4_qt/panels/settings_memory.py": 1,
+  "python/cfa4_qt/panels/smart_cut.py": 1,
+  "python/cfa4_qt/panels/time_bar.py": 1,
+  "python/cfa4_qt/panels/tools.py": 1,
+  "python/cfa4_qt/panels/transition_controls.py": 1,
+  "python/cfa4_qt/panels/transport.py": 1,
+  "python/cfa4_qt/timecode_sync.py": 1
+ },
+ "items": [
+  {
+   "file": "python/cfa4_qt/dialogs.py",
+   "line": 53,
+   "kind": "color_hex",
+   "value": "#e57373",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/dialogs.py",
+   "line": 451,
+   "kind": "font_size",
+   "value": "font-size: 11px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/dialogs.py",
+   "line": 456,
+   "kind": "font_size",
+   "value": "font-size: 11px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/gesture_hud.py",
+   "line": 213,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/gesture_hud.py",
+   "line": 213,
+   "kind": "qcolor_rgb",
+   "value": "QColor(80, 160, 255)",
+   "suggested_token": "egyedi (#50a0ff): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/media_backends.py",
+   "line": 82,
+   "kind": "color_hex",
+   "value": "#e57373",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/clip_dialogs.py",
+   "line": 150,
+   "kind": "color_hex",
+   "value": "#e06060",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 19,
+   "kind": "color_hex",
+   "value": "#4f7cac",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 20,
+   "kind": "color_hex",
+   "value": "#8a6fb0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 21,
+   "kind": "color_hex",
+   "value": "#5f9c74",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 23,
+   "kind": "color_hex",
+   "value": "#b0864f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 24,
+   "kind": "color_hex",
+   "value": "#a8794a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 25,
+   "kind": "color_hex",
+   "value": "#9c6f5f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 26,
+   "kind": "color_hex",
+   "value": "#4f9ca0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/credits_workspace.py",
+   "line": 28,
+   "kind": "color_hex",
+   "value": "#808080",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 59,
+   "kind": "color_hex",
+   "value": "#3a9a50",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 60,
+   "kind": "color_hex",
+   "value": "#c83c3c",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 61,
+   "kind": "color_hex",
+   "value": "#c8961e",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 62,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 63,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/dcp_validation.py",
+   "line": 392,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 103,
+   "kind": "color_hex",
+   "value": "#b0b0b0",
+   "suggested_token": "theme.icon | theme.tab_text | theme.text_dim | theme.tl_ruler_text"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 114,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 120,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 1835,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 2018,
+   "kind": "padding",
+   "value": "padding-left: 8px",
+   "suggested_token": "space.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 2018,
+   "kind": "border_radius",
+   "value": "border-radius: 4px",
+   "suggested_token": "radius.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 2020,
+   "kind": "padding",
+   "value": "padding-left: 8px",
+   "suggested_token": "space.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effect_controls.py",
+   "line": 2020,
+   "kind": "border_radius",
+   "value": "border-radius: 4px",
+   "suggested_token": "radius.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effects.py",
+   "line": 61,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effects.py",
+   "line": 76,
+   "kind": "point_size",
+   "value": "setPixelSize(7)",
+   "suggested_token": "skálán kívül (7): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/effects.py",
+   "line": 94,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 214,
+   "kind": "point_size",
+   "value": "setPixelSize(13)",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 232,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 236,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 239,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 777,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 896,
+   "kind": "color_hex",
+   "value": "#2e3d55",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_graphics.py",
+   "line": 896,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_sound.py",
+   "line": 324,
+   "kind": "point_size",
+   "value": "setPixelSize(13)",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_sound.py",
+   "line": 363,
+   "kind": "point_size",
+   "value": "setPixelSize(13)",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_sound.py",
+   "line": 644,
+   "kind": "padding",
+   "value": "padding: 3px 4px 3px 24px",
+   "suggested_token": "space.xxs+ space.xs space.xxs+ space.xxl"
+  },
+  {
+   "file": "python/cfa4_qt/panels/essential_sound.py",
+   "line": 665,
+   "kind": "font_size",
+   "value": "font-size: 14px",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/events.py",
+   "line": 68,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/events.py",
+   "line": 82,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/events.py",
+   "line": 84,
+   "kind": "point_size",
+   "value": "setPixelSize(8)",
+   "suggested_token": "skálán kívül (8): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/events.py",
+   "line": 177,
+   "kind": "padding",
+   "value": "padding: 4px 6px",
+   "suggested_token": "space.xs space.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/export.py",
+   "line": 538,
+   "kind": "color_hex",
+   "value": "#d04040",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/export.py",
+   "line": 771,
+   "kind": "color_hex",
+   "value": "#d04040",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/export.py",
+   "line": 1835,
+   "kind": "color_hex",
+   "value": "#d04040",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/export.py",
+   "line": 1843,
+   "kind": "color_hex",
+   "value": "#d04040",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/export_preview.py",
+   "line": 71,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/guides.py",
+   "line": 199,
+   "kind": "point_size",
+   "value": "setPixelSize(8)",
+   "suggested_token": "skálán kívül (8): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/guides.py",
+   "line": 395,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/home.py",
+   "line": 95,
+   "kind": "padding",
+   "value": "padding: 12px",
+   "suggested_token": "space.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/home.py",
+   "line": 95,
+   "kind": "border_radius",
+   "value": "border-radius: 8px",
+   "suggested_token": "radius.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/home.py",
+   "line": 148,
+   "kind": "padding",
+   "value": "padding: 4px 8px",
+   "suggested_token": "space.xs space.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 40,
+   "kind": "color_hex",
+   "value": "#c13c3d",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 41,
+   "kind": "color_hex",
+   "value": "#a98caf",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 42,
+   "kind": "color_hex",
+   "value": "#da7639",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 43,
+   "kind": "color_hex",
+   "value": "#c9a344",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 44,
+   "kind": "color_hex",
+   "value": "#568bf4",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 45,
+   "kind": "color_hex",
+   "value": "#72f0d7",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 47,
+   "kind": "color_hex",
+   "value": "#758542",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 52,
+   "kind": "color_hex",
+   "value": "#380ea7",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 52,
+   "kind": "color_hex",
+   "value": "#1d4a64",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 52,
+   "kind": "color_hex",
+   "value": "#355418",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 52,
+   "kind": "color_hex",
+   "value": "#6b1c82",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 53,
+   "kind": "color_hex",
+   "value": "#23535a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 53,
+   "kind": "color_hex",
+   "value": "#404a11",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 53,
+   "kind": "color_hex",
+   "value": "#801836",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 53,
+   "kind": "color_hex",
+   "value": "#803f17",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 54,
+   "kind": "color_hex",
+   "value": "#590db0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 54,
+   "kind": "color_hex",
+   "value": "#192d94",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 54,
+   "kind": "color_hex",
+   "value": "#1f4d45",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 54,
+   "kind": "color_hex",
+   "value": "#791c56",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 55,
+   "kind": "color_hex",
+   "value": "#6c5b47",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 55,
+   "kind": "color_hex",
+   "value": "#295c2d",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 55,
+   "kind": "color_hex",
+   "value": "#583d14",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 55,
+   "kind": "color_hex",
+   "value": "#6e6628",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 139,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 142,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 250,
+   "kind": "margin",
+   "value": "margin: 2px",
+   "suggested_token": "space.xxs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 250,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 286,
+   "kind": "point_size",
+   "value": "setPixelSize(14)",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/info.py",
+   "line": 340,
+   "kind": "margin",
+   "value": "margin-top: 4px",
+   "suggested_token": "space.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/live.py",
+   "line": 278,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.red",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/live_studio_workspace.py",
+   "line": 71,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 255)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 48,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 49,
+   "kind": "qcolor_rgb",
+   "value": "QColor(230, 70, 70)",
+   "suggested_token": "egyedi (#e64646): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 50,
+   "kind": "qcolor_rgb",
+   "value": "QColor(80, 200, 90)",
+   "suggested_token": "egyedi (#50c85a): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 51,
+   "kind": "qcolor_rgb",
+   "value": "QColor(80, 130, 250)",
+   "suggested_token": "egyedi (#5082fa): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 106,
+   "kind": "qcolor_rgb",
+   "value": "QColor(70, 120, 230)",
+   "suggested_token": "egyedi (#4678e6): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 106,
+   "kind": "qcolor_rgb",
+   "value": "QColor(240, 150, 50)",
+   "suggested_token": "egyedi (#f09632): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 108,
+   "kind": "qcolor_rgb",
+   "value": "QColor(60, 190, 80)",
+   "suggested_token": "egyedi (#3cbe50): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 108,
+   "kind": "qcolor_rgb",
+   "value": "QColor(220, 70, 200)",
+   "suggested_token": "egyedi (#dc46c8): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 532,
+   "kind": "point_size",
+   "value": "setPixelSize(13)",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/lumetri.py",
+   "line": 653,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_browser.py",
+   "line": 52,
+   "kind": "qcolor_rgb",
+   "value": "QColor(237, 150, 58)",
+   "suggested_token": "egyedi (#ed963a): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_browser.py",
+   "line": 601,
+   "kind": "qcolor_rgb",
+   "value": "QColor(14, 14, 14)",
+   "suggested_token": "theme.field_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_browser.py",
+   "line": 858,
+   "kind": "qcolor_rgb",
+   "value": "QColor(14, 14, 14)",
+   "suggested_token": "theme.field_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_dialogs.py",
+   "line": 56,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_dialogs.py",
+   "line": 279,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.red",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_dialogs.py",
+   "line": 309,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.green",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/media_dialogs.py",
+   "line": 309,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.darkYellow",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/menu_dialogs.py",
+   "line": 215,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/menu_dialogs.py",
+   "line": 220,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/meters.py",
+   "line": 343,
+   "kind": "color_hex",
+   "value": "#579f51",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/meters.py",
+   "line": 343,
+   "kind": "color_hex",
+   "value": "#70dc5d",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 44,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 93,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 300,
+   "kind": "point_size",
+   "value": "setPixelSize(10)",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 345,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 381,
+   "kind": "color_hex",
+   "value": "#111111",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 388,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 403,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 442,
+   "kind": "point_size",
+   "value": "setPixelSize(8)",
+   "suggested_token": "skálán kívül (8): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 752,
+   "kind": "font_size",
+   "value": "font-size: 13px",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 753,
+   "kind": "font_size",
+   "value": "font-size: 12px",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 1050,
+   "kind": "point_size",
+   "value": "setPixelSize(10)",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 1075,
+   "kind": "color_hex",
+   "value": "#111111",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 1075,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 1079,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/mixer.py",
+   "line": 1107,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 572,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 583,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 120)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 591,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 624,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 110)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 632,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 150)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 636,
+   "kind": "point_size",
+   "value": "setPixelSize(10)",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 638,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 170)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 703,
+   "kind": "font_size",
+   "value": "font-size: 14px",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 886,
+   "kind": "font_size",
+   "value": "font-size: 14px",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 2102,
+   "kind": "color_hex",
+   "value": "#5C1016",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 2102,
+   "kind": "padding",
+   "value": "padding: 3px 10px",
+   "suggested_token": "space.xxs+ space.md+"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 2370,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 14)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/monitor.py",
+   "line": 2372,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 30)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 114,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 90)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 187,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 197,
+   "kind": "padding",
+   "value": "padding: 1px 6px",
+   "suggested_token": "space.hair space.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 197,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 326,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 331,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 342,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 160)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 344,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 517,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 649,
+   "kind": "font_size",
+   "value": "font-size: 10px",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/multicam.py",
+   "line": 672,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/plan_review_view.py",
+   "line": 36,
+   "kind": "qcolor_rgb",
+   "value": "QColor(128, 128, 128, 40)",
+   "suggested_token": "egyedi (#808080): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/preset_manager.py",
+   "line": 162,
+   "kind": "padding",
+   "value": "padding: 2px 6px",
+   "suggested_token": "space.xxs space.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/preset_manager.py",
+   "line": 162,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/program_graphics.py",
+   "line": 862,
+   "kind": "qcolor_rgb",
+   "value": "QColor(80, 140, 255, 90)",
+   "suggested_token": "egyedi (#508cff): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/program_overlay.py",
+   "line": 530,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 110)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 93,
+   "kind": "qcolor_rgb",
+   "value": "QColor(237, 150, 58)",
+   "suggested_token": "egyedi (#ed963a): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 168,
+   "kind": "color_hex",
+   "value": "#8f6fd8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 218,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 265,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 590,
+   "kind": "qcolor_rgb",
+   "value": "QColor(12, 12, 12)",
+   "suggested_token": "egyedi (#0c0c0c): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 623,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 160)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 634,
+   "kind": "qcolor_rgb",
+   "value": "QColor(70, 70, 70)",
+   "suggested_token": "egyedi (#464646): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 688,
+   "kind": "qcolor_rgb",
+   "value": "QColor(26, 26, 26)",
+   "suggested_token": "egyedi (#1a1a1a): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/project.py",
+   "line": 1064,
+   "kind": "qcolor_rgb",
+   "value": "QColor(10, 10, 10)",
+   "suggested_token": "egyedi (#0a0a0a): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/properties.py",
+   "line": 441,
+   "kind": "color_hex",
+   "value": "#5b7fb8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/properties.py",
+   "line": 441,
+   "kind": "color_hex",
+   "value": "#4f9a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/properties.py",
+   "line": 442,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 57,
+   "kind": "color_hex",
+   "value": "#3a9a50",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 57,
+   "kind": "color_hex",
+   "value": "#c8961e",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 57,
+   "kind": "color_hex",
+   "value": "#c83c3c",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 57,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 57,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 455,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 479,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.white",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/qc.py",
+   "line": 480,
+   "kind": "color_hex",
+   "value": "#7a7a7a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/quick_export.py",
+   "line": 184,
+   "kind": "padding",
+   "value": "padding: 2px 6px",
+   "suggested_token": "space.xxs space.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/quick_export.py",
+   "line": 184,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/readouts.py",
+   "line": 173,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/readouts.py",
+   "line": 271,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/readouts.py",
+   "line": 286,
+   "kind": "point_size",
+   "value": "setPixelSize(11)",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#4aa3ff",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#ff8a4a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#58c47a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#d86ad8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#e0c341",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#4ad8d0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/recipes.py",
+   "line": 112,
+   "kind": "color_hex",
+   "value": "#e05a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/reference.py",
+   "line": 93,
+   "kind": "font_size",
+   "value": "font-size: 14px",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/remix.py",
+   "line": 71,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 50,
+   "kind": "qcolor_rgb",
+   "value": "QColor(110, 110, 110)",
+   "suggested_token": "theme.text_faint"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 247,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 254,
+   "kind": "qcolor_rgb",
+   "value": "QColor(24, 24, 24)",
+   "suggested_token": "theme.plot_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 267,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 278,
+   "kind": "qcolor_rgb",
+   "value": "QColor(40, 40, 40)",
+   "suggested_token": "egyedi (#282828): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 297,
+   "kind": "point_size",
+   "value": "setPixelSize(10)",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 307,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 200, 80, 90)",
+   "suggested_token": "egyedi (#ffc850): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 311,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 335,
+   "kind": "qcolor_rgb",
+   "value": "QColor(64, 64, 64)",
+   "suggested_token": "theme.hover"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 341,
+   "kind": "qcolor_rgb",
+   "value": "QColor(64, 64, 64)",
+   "suggested_token": "theme.hover"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 348,
+   "kind": "point_size",
+   "value": "setPixelSize(10)",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/scopes.py",
+   "line": 357,
+   "kind": "qcolor_rgb",
+   "value": "QColor(220, 170, 120, 110)",
+   "suggested_token": "egyedi (#dcaa78): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/segment_finder.py",
+   "line": 134,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/sequence_profiles.py",
+   "line": 217,
+   "kind": "color_hex",
+   "value": "#e06c6c",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 308,
+   "kind": "qcolor_rgb",
+   "value": "QColor(128, 128, 128)",
+   "suggested_token": "egyedi (#808080): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 309,
+   "kind": "border_radius",
+   "value": "border-radius: 3px",
+   "suggested_token": "radius.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 312,
+   "kind": "qcolor_rgb",
+   "value": "QColor(128, 128, 128)",
+   "suggested_token": "egyedi (#808080): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 582,
+   "kind": "padding",
+   "value": "padding-left: 8px",
+   "suggested_token": "space.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 736,
+   "kind": "font_size",
+   "value": "font-size: 11.5px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 832,
+   "kind": "qcolor_rgb",
+   "value": "QColor(128, 128, 128)",
+   "suggested_token": "egyedi (#808080): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 833,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 1185,
+   "kind": "border_radius",
+   "value": "border-radius: 6px",
+   "suggested_token": "radius.md+"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings.py",
+   "line": 2130,
+   "kind": "color_hex",
+   "value": "#808080",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_gpu_unlock.py",
+   "line": 45,
+   "kind": "color_hex",
+   "value": "#2e9d4f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_gpu_unlock.py",
+   "line": 45,
+   "kind": "color_hex",
+   "value": "#c9a227",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_gpu_unlock.py",
+   "line": 45,
+   "kind": "color_hex",
+   "value": "#d9822b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_gpu_unlock.py",
+   "line": 45,
+   "kind": "color_hex",
+   "value": "#d9822b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_gpu_unlock.py",
+   "line": 64,
+   "kind": "padding",
+   "value": "padding-left: 6px",
+   "suggested_token": "space.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_hardware.py",
+   "line": 149,
+   "kind": "font_size",
+   "value": "font-size: 11.5px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/settings_memory.py",
+   "line": 180,
+   "kind": "color_hex",
+   "value": "#d08a2e",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/shortcuts.py",
+   "line": 49,
+   "kind": "color_hex",
+   "value": "#e8a03c",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/shortcuts.py",
+   "line": 246,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 220)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/shortcuts.py",
+   "line": 441,
+   "kind": "border_radius",
+   "value": "border-radius: 2px",
+   "suggested_token": "radius.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/smart_cut.py",
+   "line": 206,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/smart_export.py",
+   "line": 33,
+   "kind": "color_hex",
+   "value": "#3fa36b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/smart_export.py",
+   "line": 34,
+   "kind": "color_hex",
+   "value": "#d9a33a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/smart_export.py",
+   "line": 35,
+   "kind": "color_hex",
+   "value": "#d05a4a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/smart_export.py",
+   "line": 177,
+   "kind": "color_hex",
+   "value": "#e08a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/template_dialogs.py",
+   "line": 43,
+   "kind": "color_hex",
+   "value": "#ff8080",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/template_dialogs.py",
+   "line": 44,
+   "kind": "color_hex",
+   "value": "#ffa060",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/template_dialogs.py",
+   "line": 107,
+   "kind": "font_size",
+   "value": "font-size: 11px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 63,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 97,
+   "kind": "point_size",
+   "value": "setPixelSize(16)",
+   "suggested_token": "type.xl"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 114,
+   "kind": "padding",
+   "value": "padding: 5px",
+   "suggested_token": "space.xs+"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 114,
+   "kind": "border_radius",
+   "value": "border-radius: 13px",
+   "suggested_token": "skálán kívül (13)"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 221,
+   "kind": "font_size",
+   "value": "font-size:11px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 222,
+   "kind": "font_size",
+   "value": "font-size:13px",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 306,
+   "kind": "padding",
+   "value": "padding-right: 14px",
+   "suggested_token": "skálán kívül(14)"
+  },
+  {
+   "file": "python/cfa4_qt/panels/text.py",
+   "line": 543,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/time_bar.py",
+   "line": 35,
+   "kind": "color_hex",
+   "value": "#e0413a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 94,
+   "kind": "color_hex",
+   "value": "#6b4f8f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 95,
+   "kind": "color_hex",
+   "value": "#8c6cb4",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 104,
+   "kind": "color_hex",
+   "value": "#f0f04f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 105,
+   "kind": "color_hex",
+   "value": "#e34850",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 106,
+   "kind": "color_hex",
+   "value": "#2d9d78",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 117,
+   "kind": "color_hex",
+   "value": "#d0d0d0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 121,
+   "kind": "color_hex",
+   "value": "#8f6fd8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 122,
+   "kind": "color_hex",
+   "value": "#6f7fd8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 123,
+   "kind": "color_hex",
+   "value": "#2bb6a5",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 124,
+   "kind": "color_hex",
+   "value": "#b39ddb",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 125,
+   "kind": "color_hex",
+   "value": "#3a8fd9",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 126,
+   "kind": "color_hex",
+   "value": "#4f9a4a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 127,
+   "kind": "color_hex",
+   "value": "#d9658f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 128,
+   "kind": "color_hex",
+   "value": "#e39a3b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 129,
+   "kind": "color_hex",
+   "value": "#9b59b6",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 130,
+   "kind": "color_hex",
+   "value": "#4a7fd0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 131,
+   "kind": "color_hex",
+   "value": "#2f9e9e",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 132,
+   "kind": "color_hex",
+   "value": "#c04fc0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 133,
+   "kind": "color_hex",
+   "value": "#b89b72",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 134,
+   "kind": "color_hex",
+   "value": "#5aaa55",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 135,
+   "kind": "color_hex",
+   "value": "#8d6748",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 136,
+   "kind": "color_hex",
+   "value": "#d4bf3a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 212,
+   "kind": "color_hex",
+   "value": "#d8503f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#e84a4a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#3d9be9",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#4cc25a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#f2c22e",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#b05ce0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#f08a2c",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#2cd4c8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#ec5eb0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#9acd32",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 241,
+   "kind": "color_hex",
+   "value": "#f5f5f5",
+   "suggested_token": "theme.plot_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 917,
+   "kind": "qcolor_rgb",
+   "value": "QColor(128, 128, 128, 90)",
+   "suggested_token": "egyedi (#808080): új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 925,
+   "kind": "color_hex",
+   "value": "#5b7fb8",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 925,
+   "kind": "color_hex",
+   "value": "#4f9a6a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 935,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 952,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 980,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 18)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 981,
+   "kind": "color_hex",
+   "value": "#ffd54a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1005,
+   "kind": "color_hex",
+   "value": "#ffd54a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1055,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 90)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1065,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1084,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 170)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1225,
+   "kind": "point_size",
+   "value": "setPixelSize(9)",
+   "suggested_token": "skálán kívül (9): a legközelebbi type-lépcső"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1246,
+   "kind": "point_size",
+   "value": "setPixelSize(13)",
+   "suggested_token": "type.base"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1251,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1262,
+   "kind": "point_size",
+   "value": "setPixelSize(12)",
+   "suggested_token": "type.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1265,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1300,
+   "kind": "color_hex",
+   "value": "#5ab8f0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1300,
+   "kind": "color_hex",
+   "value": "#d9a33a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1302,
+   "kind": "color_hex",
+   "value": "#3fa36b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1302,
+   "kind": "color_hex",
+   "value": "#d9a33a",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1580,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1634,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 70)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1725,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1733,
+   "kind": "color_hex",
+   "value": "#c8892b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1733,
+   "kind": "color_hex",
+   "value": "#c8b32b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1734,
+   "kind": "color_hex",
+   "value": "#ffffff",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1944,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 1946,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 2142,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 2156,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 2251,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 140)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 2257,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/timeline.py",
+   "line": 2258,
+   "kind": "qcolor_rgb",
+   "value": "QColor(255, 255, 255, 230)",
+   "suggested_token": "text_on_accent (ha kiemelt háttéren); különben egyedi"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tools.py",
+   "line": 130,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/transition_controls.py",
+   "line": 182,
+   "kind": "qcolor_rgb",
+   "value": "QColor(0, 0, 0, 90)",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/transport.py",
+   "line": 167,
+   "kind": "qt_global_color",
+   "value": "Qt.GlobalColor.transparent",
+   "suggested_token": "egyedi: szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/trim_monitor.py",
+   "line": 141,
+   "kind": "color_hex",
+   "value": "#000000",
+   "suggested_token": "theme.app_bg | theme.meter_bg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/trim_monitor.py",
+   "line": 155,
+   "kind": "point_size",
+   "value": "setPixelSize(14)",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/trim_monitor.py",
+   "line": 229,
+   "kind": "point_size",
+   "value": "setPixelSize(14)",
+   "suggested_token": "type.lg"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 110,
+   "kind": "font_size",
+   "value": "font-size: 11.5px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 136,
+   "kind": "border_radius",
+   "value": "border-radius: 4px",
+   "suggested_token": "radius.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 144,
+   "kind": "font_size",
+   "value": "font-size: 11px",
+   "suggested_token": "type.sm"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 209,
+   "kind": "font_size",
+   "value": "font-size: 10.5px",
+   "suggested_token": "type.xs"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 248,
+   "kind": "padding",
+   "value": "padding: 5px",
+   "suggested_token": "space.xs+"
+  },
+  {
+   "file": "python/cfa4_qt/panels/tts.py",
+   "line": 248,
+   "kind": "border_radius",
+   "value": "border-radius: 4px",
+   "suggested_token": "radius.md"
+  },
+  {
+   "file": "python/cfa4_qt/panels/voiceover.py",
+   "line": 54,
+   "kind": "color_hex",
+   "value": "#d8503f",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/panels/voiceover.py",
+   "line": 150,
+   "kind": "border_radius",
+   "value": "border-radius: 8px",
+   "suggested_token": "radius.lg"
+  },
+  {
+   "file": "python/cfa4_qt/surface_images.py",
+   "line": 40,
+   "kind": "color_hex",
+   "value": "#202226",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/surface_images.py",
+   "line": 41,
+   "kind": "color_hex",
+   "value": "#ebedf0",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/surface_images.py",
+   "line": 42,
+   "kind": "color_hex",
+   "value": "#4f9dff",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  },
+  {
+   "file": "python/cfa4_qt/timecode_sync.py",
+   "line": 152,
+   "kind": "color_hex",
+   "value": "#e5534b",
+   "suggested_token": "egyedi: új szemantikus token kell"
+  }
+ ]
+}

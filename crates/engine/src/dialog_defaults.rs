@@ -235,7 +235,10 @@ fn frame_export_defaults(s: &Session, p: &Value) -> Result<(Value, Value)> {
     let mut params = json!({"name": name, "format": "png", "depth": 8, "folder": folder, "import": false,
                             "target": if t.source { "source" } else { "program" }, "time": t.time.0});
     params[if t.source { "item" } else { "sequence" }] = json!(t.item.0);
-    Ok((params, json!({"timecode": timecode, "source": t.source, "itemName": t.name, "width": t.width, "height": t.height, "formats": formats})))
+    Ok((
+        params,
+        json!({"timecode": timecode, "source": t.source, "itemName": t.name, "width": t.width, "height": t.height, "formats": formats, "jpegQuality": 95}),
+    ))
 }
 
 fn format_name(f: AudioChannels) -> &'static str {
@@ -245,6 +248,7 @@ fn format_name(f: AudioChannels) -> &'static str {
         AudioChannels::Surround51 => "5.1",
         AudioChannels::Surround71 => "7.1",
         AudioChannels::Surround712 => "7.1.2",
+        AudioChannels::Surround714 => "7.1.4",
         AudioChannels::Adaptive => "adaptive",
     }
 }

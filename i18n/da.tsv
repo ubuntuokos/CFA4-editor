@@ -4225,6 +4225,16 @@ export.summary	Low	lav
 	Clear Legibility Markers	Ryd læsbarhedsmarkører
 	Text legibility: no problems found	Tekstens læsbarhed: ingen problemer fundet
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstens læsbarhed: {count} problemer markeret på tidslinjen (orange markører)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Lodret billedrul
+	Rolls per Second	Rul pr. sekund
+	Bar Height	Højde på synkbjælke
+	Tear	Flænge
+	TV Reception	Tv-modtagelse
+	Ghost Offset	Spøgelsesforskydning
+	Ghost Strength	Spøgelsesstyrke
+	Interference	Interferens
+	Old TV	Gammelt tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreduktion
 	Bits per Channel	Bit pr. kanal
@@ -4255,6 +4265,17 @@ export.summary	Low	lav
 	Tiles	Fliser
 	Band Direction	Båndretning
 	Jitter Direction	Rystelsesretning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Billedspring
+	Jumps per Second	Spring pr. sekund
+	Wave Jitter	Bølgerystelse
+	Line Block	Linjeblokke
+	Band Height	Båndhøjde
+	Analog Noise	Analog støj
+	Digital Stripe	Digital stribe
+	Density	Tæthed
+	Stripe Height	Stribehøjde
+	Color Intensity	Farveintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvtone
 	Dither	Dithering
@@ -4649,6 +4670,13 @@ export.summary	Low	lav
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	side {page}: grafikskabelonen “{template}” har ikke felt til al blokkens tekst; resten udelades
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	side {page}: skabelonfeltet “{control}” → “{part}” bruges ikke (ingen sådan tekstkontrol, eller ikke hoved, brødtekst eller hale)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	side {page}: billeder udelades på titel-, fortekst-, kapitel- og navneskiltsider
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stammen
+	Downsample	Nedsampling
+	Period	Periode
+	Slice Length	Udsnitslængde
+	Probability	Sandsynlighed
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatisk farve
 	Auto Contrast	Automatisk kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	lav
 	Black Clip	Sort klipning
 	White Clip	Hvid klipning
 	Snap Neutral Midtones	Neutraliser mellemtoner
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Flyt ned
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Flytter et 2,39:1-billede med sorte bjælker til bunden af billedet: begge sorte bjælker øverst, plads til undertekster
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% øverst til venstre
 	Picture-in-picture: 35 % scale in the upper left	Billede i billede: 35 % skalering øverst til venstre
@@ -4669,6 +4700,11 @@ export.summary	Low	lav
 	Split screen: the middle half of the picture fills the left half of the frame	Delt skærm: billedets midterste halvdel fylder venstre halvdel af rammen
 	Split Screen Right	Delt skærm højre
 	Split screen: the middle half of the picture fills the right half of the frame	Delt skærm: billedets midterste halvdel fylder højre halvdel af rammen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Gradientkort
+	Night Vision	Nattesyn
+	Midtone Color	Mellemtonefarve
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Scanlinjestyrke
@@ -4695,6 +4731,13 @@ export.summary	Low	lav
 	Lower Threshold	Nedre tærskel
 	Upper Threshold	Øvre tærskel
 	Ascending	Stigende
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Stjernestråler
+	Diffraction	Diffraktion
+	Light Trails	Lysspor
+	Trail Length	Sporlængde
+	Neon	Neon
+	Hue Drift	Nuancedrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tidsbaseret støjreduktion
 	Frames Each Side	Billeder på hver side
@@ -4846,6 +4889,8 @@ export.summary	Low	lav
 	24-bit	24 bit
 	32-bit float	32-bit flydende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual
@@ -4854,6 +4899,11 @@ export.summary	Low	lav
 	Encode Resolution	Kodningsopløsning
 	Half	Halv
 	Quarter	Kvart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hurtig glitch
+	Kaleidoscope Mirror	Kalejdoskopspejl
+	Glitch Amount	Glitch-mængde
+	Channel Shift	Kanalforskydning
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomstring
 	Start Time (seconds)	Starttid (sekunder)
@@ -5070,6 +5120,7 @@ export.summary	Low	lav
 	Hardware decode	Hardwareafkodning
 	Hardware decoder: {name}	Hardwareafkoder: {name}
 	Hardware only	Kun hardware
+	FFmpeg backend	FFmpeg-backend
 	Local AI	Lokal AI
 	Local AI (speech, voices)	Lokal AI (tale, stemmer)
 	Media & Playback	Medier og afspilning
@@ -5173,6 +5224,40 @@ export.summary	Low	lav
 	{n} regions removed	{n} områder fjernet
 	{n} silent regions, {s} s in all	{n} stille områder, {s} s i alt
 	{n}: {start} s, {dur} s long	{n}: {start} s, {dur} s lang
+	(only the first ones are listed)	(kun de første vises)
+	Add as Segments	Tilføj som segmenter
+	Analyzing… {percent}%	Analyserer… {percent} %
+	Black level (%):	Sortniveau (%):
+	Black pictures	Sorte billeder
+	Black share of the picture (%):	Sort andel af billedet (%):
+	Check at least one segment.	Vælg mindst ét segment.
+	Find Segments	Find segmenter
+	Find Segments…	Find segmenter…
+	First frame	Første billede
+	Last frame	Sidste billede
+	Make Subclips	Opret underklip
+	Marked range	Markeret område
+	Range:	Område:
+	Row {n}: the first and last frame must be whole numbers	Række {n}: første og sidste billede skal være heltal
+	Scene changes	Scenskift
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenter (områdemarkører)
+	Shortest black (s):	Korteste sort (s):
+	Shortest shot (frames):	Korteste optagelse (billeder):
+	Shortest silence (s):	Korteste stilhed (s):
+	Silence below (dBFS):	Stilhed under (dBFS):
+	The analysis stopped.	Analysen blev stoppet.
+	The engine did not start the analysis.	Motoren startede ikke analysen.
+	This clip has no segments: add range markers in the Source monitor first.	Dette klip har ingen segmenter: tilføj først områdemarkører i kildemonitoren.
+	To Timeline	Til tidslinjen
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	{count} filer: {copied} billeder kopieret, {reencoded} billeder omkodet
+	{count} segments added to the clip	Segmenter tilføjet til klippet: {count}
+	{count} segments found	Fundne segmenter: {count}
+	{count} segments placed on the timeline	Segmenter placeret på tidslinjen: {count}
+	{count} segments written and verified	Segmenter skrevet og kontrolleret: {count}
+	{count} subclips made from the segments	Underklip oprettet fra segmenterne: {count}
+	{name} ({frames} frames)	{name} ({frames} billeder)
 	Difference Matte	Forskelsmaske
 	Clean Plate	Ren plade
 	DSD (DSF)	DSD (DSF)
@@ -5183,6 +5268,8 @@ export.summary	Low	lav
 	DVD menu	DVD-menu
 	Menu title	Menutitel
 	Chapter menu	Kapitelmenu
+	DVD subtitles	DVD-undertekster
+	Subtitle language (en)	Undertekstsprog (en)
 	System	System
 	Locations	Placeringer
 	External Programs	Eksterne programmer
@@ -5609,6 +5696,7 @@ export.summary	Low	lav
 	DCP with DCP-o-matic…	DCP med DCP-o-matic…
 	DCP-o-matic film folder	DCP-o-matic-filmmappe
 	DCP-o-matic status is not known yet.	DCP-o-matic-status kendes endnu ikke.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic laver denne DCP ved {dcp} fps og springer hvert andet billede over; CFA4's egen DCP-motor beholder {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Nødvendig diskplads: ca. {size} (mellemmaster og DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Kryptér DCP’en (der skal bruges KDM’er for at afspille den)
 	Film name	Filmens navn
@@ -5797,6 +5885,10 @@ export.summary	Low	lav
 	No effect under the pointer	Ingen effekt under markøren
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Intet projektelement under markøren
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Ingen anvendt effekt under markøren
+	Toggle Effect	Slå effekt til/fra
 # F10-C18c: character animation
 	Animate	Animér
 	Backward	Baglæns
@@ -5827,3 +5919,176 @@ export.summary	Low	lav
 	No quick clip yet	Intet hurtigklip endnu
 	Move the playhead over a clip to cut it	Flyt afspilningshovedet over et klip for at klippe det
 	Some files were not imported: {errors}	Nogle filer blev ikke importeret: {errors}
+	Export Segments as EDL…	Eksportér segmenter som EDL…
+	Import EDL as Segments…	Importér EDL som segmenter…
+	Import Markers from CSV…	Importér markører fra CSV…
+	Segments to Subclips	Segmenter til underklip
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Juster taletempo (0,85–1,15×)
+	Suggest a shorter text	Foreslå en kortere tekst
+	Stretch the video	Stræk videoen
+	Original timing	Oprindelig timing
+	What the narrator says	Det, fortælleren siger
+	Add Narration	Tilføj speak
+	Narration	Speak
+	Fit to Clip	Tilpas til klip
+	Listen	Lyt
+	Suggested text ({length}), fits. Check it, then Apply.	Foreslået tekst ({length}) passer. Gennemse den, og vælg så Anvend.
+	Even the shortest suggestion ({length}) is too long.	Selv det korteste forslag ({length}) er for langt.
+	Narration fitted to the clip.	Speak tilpasset klippet.
+	Write what the narrator says first	Skriv først, hvad fortælleren siger
+	Fit Narration to Clip	Tilpas speak til klip
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP afspilles på biografhøjttalere: DCP-o-matic får højttalermikset.
+# F10-C19b: media layer
+	New Media Layer	Nyt medielag
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-mus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statusser
+	All types	Alle typer
+	All vendors	Alle producenter
+	Best effort	Efter bedste evne
+	Blocked: see the reason above.	Blokeret: se årsagen ovenfor.
+	Blocked: {reason}	Blokeret: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitet
+	Connection	Forbindelse
+	Control surface	Kontrolflade
+	Controller Devices	Controllerenheder
+	Controller Devices…	Controllerenheder…
+	Dial / key pad	Drejeknap / tastatur
+	In use by another program	Bruges af et andet program
+	Indirect (system driver)	Indirekte (systemdriver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-tastatur
+	Last test	Sidste test
+	Loading the device catalogue…	Indlæser enhedskataloget…
+	Model dependent	Afhænger af modellen
+	Network controller	Netværkscontroller
+	No feature is listed for this model yet.	Ingen funktion er angivet for denne model endnu.
+	No hardware test report yet.	Ingen hardwaretestrapport endnu.
+	Only part of it is verified by a hardware test report.	Kun en del er bekræftet af en hardwaretestrapport.
+	Partial	Delvis
+	Partially verified	Delvist bekræftet
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Planlagt
+	Re-verification needed: the report is for another adapter version.	Ny bekræftelse nødvendig: rapporten gælder en anden adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Skrivebeskyttet: alle enheder, som CFA4 planlægger eller understøtter, tilsluttet eller ej. Status beregnes ud fra hardwaretestrapporter.
+	Reason	Årsag
+	Search by name…	Søg efter navn…
+	Status: {status} · Goal: {goal}	Status: {status} · Mål: {goal}
+	The adapter does not offer this feature.	Adapteren tilbyder ikke denne funktion.
+	The device catalogue could not be read: {error}	Enhedskataloget kunne ikke læses: {error}
+	This engine does not offer the device catalogue.	Denne motor tilbyder ikke enhedskataloget.
+	USB	USB
+	Unavailable	Utilgængelig
+	Unsupported	Ikke understøttet
+	Verified	Bekræftet
+	Verified with firmware {firmware}.	Bekræftet med firmware {firmware}.
+	Virtual device	Virtuel enhed
+	none yet	ingen endnu
+	{shown} of {total} device(s)	{shown} af {total} enhed(er)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certifikatkæder
+	Signer	Underskriver
+	Intermediate	Mellemliggende
+	Root	Rod
+	Valid until	Gyldig til
+	Thumbprint	Fingeraftryk
+	Edit rate	Redigeringshastighed
+	Aspect ratio	Billedformat
+	Encrypted	Krypteret
+	Signature verifies	Signaturen er gyldig
+	Signature does not verify: {error}	Signaturen er ugyldig: {error}
+	Chain problem: {error}	Kædeproblem: {error}
+	Issuer	Udsteder
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenskørsel
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentel, kun for eksperter. Dette starter en lokal inferensmotor fra tredjepart på denne computer. Brug den kun, hvis du forstår, hvad det betyder for hukommelse, diskplads og sikkerhed.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: ikke installeret. Kørslen er slukket og kan endnu ikke tændes herfra.
+	Enable the local inference runtime	Aktivér den lokale inferenskørsel
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentel, ikke verificeret: tekstgenerering, chat, billedforståelse, struktureret udtræk.
+	Not available: embeddings, audio and video.	Ikke tilgængelig: indlejringer, lyd og video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motoren kører som en separat proces, som kun dette program kan nå på denne computer. Den har ingen netværksadgang under kørsel, sender ingen telemetri og henter ingen modeller. Kun modelfiler, du selv leverer, bruges.
+	Models are managed in the Model Manager, not here.	Modeller håndteres i Modelstyringen, ikke her.
+# F10-C19c: layer groups
+	Stagger	Forskydning
+	Choose…	Vælg…
+	File:	Fil:
+	Item:	Element:
+	Importing…	Importerer…
+	Import External File	Importér ekstern fil
+	Import External File…	Importér ekstern fil…
+	Show origins	Vis oprindelse
+	HLS ABR ladder	HLS ABR-stige
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stige: H.264 i 1080p, 720p, 480p og 360p (6, 3, 1,5 og 0,8 Mbps), AAC 160 kbps, segmenter på 6 sekunder; højere opløsninger end sekvensen udelades
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skærm til afspilning i fuld skærm
+	Warn when free space is below	Advar, når ledig plads er under
+	When a camera card is inserted	Når et kamerakort indsættes
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Hvid med kontur
+	White on a dark box	Hvid på mørk boks
+	Yellow, outlined	Gul med kontur
+	Make Captions	Lav undertekster
+	Transcribing…	Transskriberer…
+	{count} captions	Undertekster: {count}
+	No captions yet	Ingen undertekster endnu
+	Make Quick Clip Captions	Lav undertekster til hurtigklip
+	Quick Clip Caption Style	Undertekststil for hurtigklip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tilgængelig med denne GPU (eksperimentel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: kun CPU (ROCm-runtime kan ikke bruges)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: ikke installeret. Kørselsmiljøet er slukket.
+	Status: installed and off.	Status: installeret og slukket.
+	Status: running.	Status: kører.
+	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.
+	No sound folder	Ingen lydmappe
+	Search sounds	Søg efter lyde
+	Place at playhead	Placer ved afspilningshovedet
+	{n} sounds loaded.	{n} lyde indlæst.
+	{n} sounds were refused (first: {id}: {reason}).	{n} lyde blev afvist (første: {id}: {reason}).
+	{n} sounds	{n} lyde
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Kilde: {source}
+	Credit: {credit}	Kreditering: {credit}
+	Sound Effects	Lydeffekter
+	No style folder	Ingen stilmappe
+	No style	Ingen stil
+	Open styles…	Åbn stilarter…
+	{n} styles loaded.	{n} stilarter indlæst.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilarter blev afvist (første: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Streamkopi
+	Stream Copy failed.	Streamkopiering mislykkedes.
+	Bit-exact	Bitidentisk
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-profil
+	Preserve	Bevar
+	Verify	Kontrollér
+	Copying…	Kopierer…
+	Cancelling…	Annullerer…
+	Guarantee	Garanti
+	Multiplex	Multiplex
+	Service name	Tjenestenavn
+	Service provider	Tjenesteudbyder
+	Timestamps	Tidsstempler
+	HSL Qualifier	HSL-kvalificering
+	Lightness Min	Mindste lysstyrke
+	Lightness Max	Største lysstyrke
+	Keep Selection	Behold valg
+	Remove Selection	Fjern valg
+	Matte View	Mattevisning
+	Routes in use	Anvendte ruter
+	Runs on	Kører på
+	Then	Derefter
+	No job has chosen a route yet.	Ingen opgave har valgt en rute endnu.
+	Compositing (preview and export)	Sammensætning (forhåndsvisning og eksport)
+	H.264 export encoding	H.264-eksportkodning
+	H.265 export encoding	H.265-eksportkodning
+	not enough free memory	ikke nok ledig hukommelse
+	the backend does not take this job here	backenden tager ikke denne opgave her

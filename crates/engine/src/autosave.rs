@@ -177,6 +177,8 @@ pub struct Preferences {
     pub labels: settings::LabelPrefs,
     pub locations: settings::LocationsPrefs,
     pub external_programs: settings::ExternalProgramsPrefs,
+    /// Kill switches of the external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001 §5.4).
+    pub external: crate::external_prefs::ExternalPrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
@@ -225,6 +227,7 @@ impl Default for Preferences {
             labels: Default::default(),
             locations: Default::default(),
             external_programs: Default::default(),
+            external: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
@@ -448,6 +451,7 @@ impl Preferences {
         self.storage.clamp();
         self.cameras.clamp();
         self.labels.sanitize_labels();
+        self.external.clamp();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;
     }
@@ -483,6 +487,9 @@ impl Preferences {
     }
 
     pub fn get(&self, key: &str) -> Option<Value> {
+        if let Some(id) = crate::external_prefs::ExternalPrefs::provider_key(key) {
+            return self.external.providers.get(id).map(|s| Value::Bool(s.enabled));
+        }
         let v = self.to_value();
         key.split('.').try_fold(&v, |v, k| v.get(k)).cloned()
     }
@@ -497,6 +504,25 @@ impl Preferences {
         // Leaves omitted while they hold their default (`skip_serializing_if`) stay settable from
         // Settings OK. Unknown keys still fail, so agents cannot invent preference paths.
         const OMITTED_DEFAULTS: &[&str] = &["controlSurfaces.learnFirstMs", "controlSurfaces.learnSilenceMs"];
+        // `external.providers.<id>.enabled`: the id (it may hold dots) is a real provider id; the
+        // switch is created on first use
+        let provider = crate::external_prefs::ExternalPrefs::provider_key(key);
+        if let Some(id) = provider {
+            if !cfa4_external::descriptor::valid_id(id) {
+                return Err(format!("`{key}`: `{id}` is not a provider id"));
+            }
+            if !value.is_boolean() {
+                return Err(format!("`{key}` must be true or false"));
+            }
+            if self.external.providers.len() >= crate::external_prefs::MAX_PROVIDERS && !self.external.providers.contains_key(id) {
+                return Err(format!("`{key}`: too many providers"));
+            }
+            self.external.providers.entry(id.to_string()).or_default().enabled = value.as_bool().unwrap_or(false);
+            return Ok(());
+        }
+        if key == "external.download.enabled" && value.as_bool() == Some(true) && !self.external.network.enabled {
+            return Err("`external.download.enabled` can be on only while `external.network.enabled` is on".into());
+        }
         let mut slot = &mut v;
         for (i, k) in parts.iter().enumerate() {
             let last = i + 1 == parts.len();

@@ -88,7 +88,7 @@ pub fn clip(p: &mut Project, seq: ItemId, kind: TrackKind, track: usize, item: I
     let ti = p.make_track_item(item, kind, rate.tick_of(start), TimeRange::new(rate.tick_of(src), rate.tick_of(dur)), rate).unwrap();
     let id = ti.id;
     let t = &mut p.sequence_mut(seq).unwrap().tracks_mut(kind)[track];
-    t.items.push(ti);
+    t.items.push(ti.into());
     t.sort();
     id
 }

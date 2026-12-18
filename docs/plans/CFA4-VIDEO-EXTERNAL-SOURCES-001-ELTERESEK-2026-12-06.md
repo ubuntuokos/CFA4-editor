@@ -1,6 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 – a tényleges állapot (cfa4-editor) és az eltérések
 
 > **Állapot:** JÓVÁHAGYVA – végleges (1.0). István 2026-12-06-án (Europe/Budapest, 01:34) jóváhagyta a 3. fejezet javításait. Az R1.14a szerint jóváhagyás után került változatlan tartalommal a `docs/plans/` mappába.
+> **Előzményjegyzet (D-12, 2026-12-10):** a T-1 és a T-2 régi számai (#2088, #2089, #2143) a korábbi tárolóé. A T-1 „nincs beolvasztva” és a „0 találat” mondata a 2026-12-06-i pillanatkép; a #37 azóta beolvadt. A T-5 sorszámai (VISION 187, SECURITY D5 128) akkor igazak voltak; 2026-12-10-én a külső videóforrás a `VISION.md` 188. sora, a D5 a 131. A táblázat a 2026-12-06-i állapotot őrzi. A megfeleltetés: [előzmények](CFA4-VIDEO-EXTERNAL-SOURCES-001-ELOZMENY.md) 4. fejezete.
 > **Forrás:** kizárólag az `ubuntuokos/cfa4-editor`, `main` @ `5502b57` (2026-12-05 17:03 CET), nyitott PR-ok és issue-k 2026-12-06-án, 00:15 CET.
 
 ## 1. Mi egyezik

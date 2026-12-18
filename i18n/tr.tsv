@@ -4224,6 +4224,16 @@ export.summary	Low	düşük
 	Clear Legibility Markers	Okunabilirlik İşaretçilerini Temizle
 	Text legibility: no problems found	Metin okunabilirliği: sorun bulunamadı
 	Text legibility: {count} problems marked on the timeline (orange markers)	Metin okunabilirliği: zaman çizelgesinde {count} sorun işaretlendi (turuncu işaretçiler)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Dikey Senkron Kayması
+	Rolls per Second	Saniyedeki Kayma
+	Bar Height	Senkron Çubuğu Yüksekliği
+	Tear	Yırtılma
+	TV Reception	TV Alımı
+	Ghost Offset	Hayalet Kayması
+	Ghost Strength	Hayalet Gücü
+	Interference	Parazit
+	Old TV	Eski TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit Azaltma
 	Bits per Channel	Kanal Başına Bit
@@ -4254,6 +4264,17 @@ export.summary	Low	düşük
 	Tiles	Döşemeler
 	Band Direction	Bant Yönü
 	Jitter Direction	Titreme Yönü
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Ekran Sıçraması
+	Jumps per Second	Saniyedeki Sıçrama
+	Wave Jitter	Dalgalı Titreme
+	Line Block	Satır Blokları
+	Band Height	Bant Yüksekliği
+	Analog Noise	Analog Gürültü
+	Digital Stripe	Dijital Şerit
+	Density	Yoğunluk
+	Stripe Height	Şerit Yüksekliği
+	Color Intensity	Renk Yoğunluğu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Yarım Ton
 	Dither	Titreklik
@@ -4648,6 +4669,13 @@ export.summary	Low	düşük
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sayfa {page}: “{template}” grafik şablonunda bloğun tüm metni için alan yok; kalanı çıkarıldı
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sayfa {page}: “{control}” → “{part}” şablon alanı kullanılmıyor (böyle bir metin denetimi yok ya da başlık, gövde veya kuyruk değil)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sayfa {page}: başlık, açılış jeneriği, bölüm ve alt bant sayfalarında resimler çıkarılır
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bit Ezici
+	Stutter	Kekeleme
+	Downsample	Örnek Seyreltme
+	Period	Periyot
+	Slice Length	Dilim Uzunluğu
+	Probability	Olasılık
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Otomatik Renk
 	Auto Contrast	Otomatik Kontrast
@@ -4657,6 +4685,9 @@ export.summary	Low	düşük
 	Black Clip	Siyah Kırpma
 	White Clip	Beyaz Kırpma
 	Snap Neutral Midtones	Orta Tonları Nötrle
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alta Kaydır
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siyah bantlı 2,39:1 görüntüyü karenin altına taşır: iki siyah bant da üstte, altyazılar için yer kalır
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP %35 Sol Üst
 	Picture-in-picture: 35 % scale in the upper left	Resim içinde resim: sol üstte %35 ölçek
@@ -4668,6 +4699,11 @@ export.summary	Low	düşük
 	Split screen: the middle half of the picture fills the left half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sol yarısını doldurur
 	Split Screen Right	Bölünmüş Ekran Sağ
 	Split screen: the middle half of the picture fills the right half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sağ yarısını doldurur
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Çift ton
+	Gradient Map	Degrade eşleme
+	Night Vision	Gece görüşü
+	Midtone Color	Orta ton rengi
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Tarama çizgisi gücü
@@ -4694,6 +4730,13 @@ export.summary	Low	düşük
 	Lower Threshold	Alt eşik
 	Upper Threshold	Üst eşik
 	Ascending	Artan
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Yıldız ışını
+	Diffraction	Kırınım
+	Light Trails	Işık izleri
+	Trail Length	İz uzunluğu
+	Neon	Neon
+	Hue Drift	Ton kayması
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zamansal Gürültü Azaltma
 	Frames Each Side	Her Yandaki Kare
@@ -4845,6 +4888,8 @@ export.summary	Low	düşük
 	24-bit	24 bit
 	32-bit float	32 bit kayan nokta
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch sarsıntısı
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Artık
@@ -4853,6 +4898,11 @@ export.summary	Low	düşük
 	Encode Resolution	Kodlama Çözünürlüğü
 	Half	Yarım
 	Quarter	Çeyrek
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hızlı glitch
+	Kaleidoscope Mirror	Kaleydoskop aynası
+	Glitch Amount	Glitch miktarı
+	Channel Shift	Kanal kaydırma
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Çiçeklenmesi
 	Start Time (seconds)	Başlangıç Zamanı (saniye)
@@ -5069,6 +5119,7 @@ export.summary	Low	düşük
 	Hardware decode	Donanımla kod çözme
 	Hardware decoder: {name}	Donanım kod çözücü: {name}
 	Hardware only	Yalnızca donanımla
+	FFmpeg backend	FFmpeg arka ucu
 	Local AI	Yerel yapay zekâ
 	Local AI (speech, voices)	Yerel yapay zekâ (konuşma, sesler)
 	Media & Playback	Medya ve oynatma
@@ -5172,6 +5223,40 @@ export.summary	Low	düşük
 	{n} regions removed	{n} bölge kaldırıldı
 	{n} silent regions, {s} s in all	{n} sessiz bölge, toplam {s} sn
 	{n}: {start} s, {dur} s long	{n}: {start} sn, {dur} sn uzunluğunda
+	(only the first ones are listed)	(yalnızca ilkler gösterilir)
+	Add as Segments	Bölümler olarak ekle
+	Analyzing… {percent}%	Çözümleniyor… %{percent}
+	Black level (%):	Siyah düzeyi (%):
+	Black pictures	Siyah görüntüler
+	Black share of the picture (%):	Görüntüdeki siyah payı (%):
+	Check at least one segment.	En az bir bölüm işaretleyin.
+	Find Segments	Bölümleri bul
+	Find Segments…	Bölümleri bul…
+	First frame	İlk kare
+	Last frame	Son kare
+	Make Subclips	Alt klipler oluştur
+	Marked range	İşaretli aralık
+	Range:	Aralık:
+	Row {n}: the first and last frame must be whole numbers	{n}. satır: ilk ve son kare tam sayı olmalıdır
+	Scene changes	Sahne değişimleri
+	Segment	Bölüm
+	Segment {n}: {why}	Bölüm {n}: {why}
+	Segments (range markers)	Bölümler (aralık işaretçileri)
+	Shortest black (s):	En kısa siyah (sn):
+	Shortest shot (frames):	En kısa çekim (kare):
+	Shortest silence (s):	En kısa sessizlik (sn):
+	Silence below (dBFS):	Sessizlik eşiği (dBFS):
+	The analysis stopped.	Çözümleme durdu.
+	The engine did not start the analysis.	Motor çözümlemeyi başlatmadı.
+	This clip has no segments: add range markers in the Source monitor first.	Bu klibin bölümü yok: önce kaynak monitöründe aralık işaretçileri ekleyin.
+	To Timeline	Zaman çizelgesine
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Dosya sayısı: {count}, kopyalanan kare: {copied}, yeniden kodlanan kare: {reencoded}
+	{count} segments added to the clip	Klibe eklenen bölümler: {count}
+	{count} segments found	Bulunan bölümler: {count}
+	{count} segments placed on the timeline	Zaman çizelgesine yerleştirilen bölümler: {count}
+	{count} segments written and verified	Yazılan ve doğrulanan bölümler: {count}
+	{count} subclips made from the segments	Bölümlerden oluşturulan alt klipler: {count}
+	{name} ({frames} frames)	{name} ({frames} kare)
 	Difference Matte	Fark Matı
 	Clean Plate	Temiz Plaka
 	DSD (DSF)	DSD (DSF)
@@ -5182,6 +5267,8 @@ export.summary	Low	düşük
 	DVD menu	DVD menüsü
 	Menu title	Menü başlığı
 	Chapter menu	Bölüm menüsü
+	DVD subtitles	DVD altyazıları
+	Subtitle language (en)	Altyazı dili (en)
 	System	Sistem
 	Locations	Konumlar
 	External Programs	Harici Programlar
@@ -5608,6 +5695,7 @@ export.summary	Low	düşük
 	DCP with DCP-o-matic…	DCP-o-matic ile DCP…
 	DCP-o-matic film folder	DCP-o-matic film klasörü
 	DCP-o-matic status is not known yet.	DCP-o-matic durumu henüz bilinmiyor.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic bu DCP'yi {dcp} fps ile yapar ve her ikinci kareyi atlar; CFA4'ün kendi DCP motoru {source} fps'yi korur
 	Disk space needed: about {size} (intermediate master and DCP)	Gereken disk alanı: yaklaşık {size} (ara master ve DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCP’yi şifrele (oynatmak için KDM gerekir)
 	Film name	Film adı
@@ -5796,6 +5884,10 @@ export.summary	Low	düşük
 	No effect under the pointer	İşaretçinin altında efekt yok
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	İşaretçinin altında proje öğesi yok
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	İşaretçinin altında uygulanmış efekt yok
+	Toggle Effect	Efekti Aç/Kapat
 # F10-C18c: character animation
 	Animate	Canlandır
 	Backward	Geriye
@@ -5826,3 +5918,176 @@ export.summary	Low	düşük
 	No quick clip yet	Henüz hızlı klip yok
 	Move the playhead over a clip to cut it	Kesmek için oynatma kafasını bir klibin üzerine getirin
 	Some files were not imported: {errors}	Bazı dosyalar içe aktarılamadı: {errors}
+	Export Segments as EDL…	Segmentleri EDL olarak dışa aktar…
+	Import EDL as Segments…	EDL'yi segment olarak içe aktar…
+	Import Markers from CSV…	CSV'den işaretleri içe aktar…
+	Segments to Subclips	Segmentlerden alt klipler
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Konuşma hızını ayarla (0,85–1,15×)
+	Suggest a shorter text	Daha kısa metin öner
+	Stretch the video	Videoyu uzat
+	Original timing	Özgün zamanlama
+	What the narrator says	Anlatıcının söyledikleri
+	Add Narration	Anlatım ekle
+	Narration	Anlatım
+	Fit to Clip	Klibe sığdır
+	Listen	Dinle
+	Suggested text ({length}), fits. Check it, then Apply.	Önerilen metin ({length}) sığıyor. Gözden geçirin, sonra Uygula.
+	Even the shortest suggestion ({length}) is too long.	En kısa öneri bile ({length}) çok uzun.
+	Narration fitted to the clip.	Anlatım klibe sığdırıldı.
+	Write what the narrator says first	Önce anlatıcının ne söylediğini yazın
+	Fit Narration to Clip	Anlatımı klibe sığdır
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
+# F10-C19b: media layer
+	New Media Layer	Yeni Medya Katmanı
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D fare
+	Adapter: {adapter}	Bağdaştırıcı: {adapter}
+	All statuses	Tüm durumlar
+	All types	Tüm türler
+	All vendors	Tüm üreticiler
+	Best effort	En iyi çaba
+	Blocked: see the reason above.	Engellendi: yukarıdaki nedene bakın.
+	Blocked: {reason}	Engellendi: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Uyumluluk
+	Connection	Bağlantı
+	Control surface	Kontrol yüzeyi
+	Controller Devices	Denetleyici Aygıtlar
+	Controller Devices…	Denetleyici Aygıtlar…
+	Dial / key pad	Çevirmeli / tuş takımı
+	In use by another program	Başka bir program kullanıyor
+	Indirect (system driver)	Dolaylı (sistem sürücüsü)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tuş takımı
+	Last test	Son test
+	Loading the device catalogue…	Aygıt kataloğu yükleniyor…
+	Model dependent	Modele bağlı
+	Network controller	Ağ denetleyicisi
+	No feature is listed for this model yet.	Bu model için henüz listelenmiş bir özellik yok.
+	No hardware test report yet.	Henüz donanım testi raporu yok.
+	Only part of it is verified by a hardware test report.	Yalnızca bir kısmı donanım testi raporuyla doğrulanmıştır.
+	Partial	Kısmi
+	Partially verified	Kısmen doğrulandı
+	Pedal	Pedal
+	Phase	Aşama
+	Planned	Planlandı
+	Re-verification needed: the report is for another adapter version.	Yeniden doğrulama gerekli: rapor başka bir bağdaştırıcı sürümüne ait.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Salt okunur: CFA4'ün planladığı veya desteklediği, bağlı olsun olmasın her aygıt. Durum, donanım testi raporlarından hesaplanır.
+	Reason	Neden
+	Search by name…	Ada göre ara…
+	Status: {status} · Goal: {goal}	Durum: {status} · Hedef: {goal}
+	The adapter does not offer this feature.	Bağdaştırıcı bu özelliği sunmuyor.
+	The device catalogue could not be read: {error}	Aygıt kataloğu okunamadı: {error}
+	This engine does not offer the device catalogue.	Bu motor aygıt kataloğunu sunmuyor.
+	USB	USB
+	Unavailable	Kullanılamıyor
+	Unsupported	Desteklenmiyor
+	Verified	Doğrulandı
+	Verified with firmware {firmware}.	Aygıt yazılımı {firmware} ile doğrulandı.
+	Virtual device	Sanal aygıt
+	none yet	henüz yok
+	{shown} of {total} device(s)	{shown} / {total} aygıt
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifika zincirleri
+	Signer	İmzalayan
+	Intermediate	Ara
+	Root	Kök
+	Valid until	Geçerlilik sonu
+	Thumbprint	Parmak izi
+	Edit rate	Kurgu hızı
+	Aspect ratio	En boy oranı
+	Encrypted	Şifreli
+	Signature verifies	İmza geçerli
+	Signature does not verify: {error}	İmza geçerli değil: {error}
+	Chain problem: {error}	Zincir sorunu: {error}
+	Issuer	Veren
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Çıkarım çalışma zamanı
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Deneysel, yalnızca uzmanlar için. Bu, bu bilgisayarda üçüncü taraf bir yerel çıkarım motoru başlatır. Bunun bellek, disk alanı ve güvenlik için ne anlama geldiğini anlıyorsanız kullanın.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Durum: yüklü değil. Çalışma zamanı kapalı ve buradan henüz açılamaz.
+	Enable the local inference runtime	Yerel çıkarım çalışma zamanını etkinleştir
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Deneysel, doğrulanmadı: metin üretimi, sohbet, görüntü anlama, yapılandırılmış çıkarım.
+	Not available: embeddings, audio and video.	Kullanılamıyor: gömmeler, ses ve video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motor, bu bilgisayarda yalnızca bu uygulamanın erişebildiği ayrı bir işlem olarak çalışır. Çalışırken ağ erişimi yoktur, telemetri göndermez ve model indirmez. Yalnızca sizin sağladığınız model dosyaları kullanılır.
+	Models are managed in the Model Manager, not here.	Modeller burada değil, Model Yöneticisi'nde yönetilir.
+# F10-C19c: layer groups
+	Stagger	Kademe
+	Choose…	Seç…
+	File:	Dosya:
+	Item:	Öğe:
+	Importing…	İçe aktarılıyor…
+	Import External File	Harici dosyayı içe aktar
+	Import External File…	Harici dosyayı içe aktar…
+	Show origins	Kaynakları göster
+	HLS ABR ladder	HLS ABR merdiveni
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming merdiveni: 1080p, 720p, 480p ve 360p H.264 (6, 3, 1,5 ve 0,8 Mbps), AAC 160 kbps, 6 saniyelik bölümler; dizilimden daha yüksek sürümler dışarıda bırakılır
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Tam ekran oynatma ekranı
+	Warn when free space is below	Boş alan şunun altına düşünce uyar
+	When a camera card is inserted	Bir kamera kartı takıldığında
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Beyaz, dış çizgili
+	White on a dark box	Koyu kutu üzerinde beyaz
+	Yellow, outlined	Sarı, dış çizgili
+	Make Captions	Altyazı oluştur
+	Transcribing…	Yazıya dökülüyor…
+	{count} captions	Altyazı: {count}
+	No captions yet	Henüz altyazı yok
+	Make Quick Clip Captions	Hızlı klip altyazılarını oluştur
+	Quick Clip Caption Style	Hızlı klip altyazı stili
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD hızlandırma: bu GPU ile kullanılabilir (deneysel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD hızlandırma: yalnızca CPU (ROCm çalışma zamanı kullanılamıyor)
+	ROCm runtime: {version}	ROCm çalışma zamanı: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Durum: kurulu değil. Çalışma ortamı kapalı.
+	Status: installed and off.	Durum: kurulu ve kapalı.
+	Status: running.	Durum: çalışıyor.
+	I understand the warning above and want to use the runtime.	Yukarıdaki uyarıyı anladım ve çalışma ortamını kullanmak istiyorum.
+	No sound folder	Ses klasörü yok
+	Search sounds	Ses ara
+	Place at playhead	Oynatma kafasına yerleştir
+	{n} sounds loaded.	{n} ses yüklendi.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ses reddedildi (ilki: {id}: {reason}).
+	{n} sounds	{n} ses
+	Licence: {spdx}	Lisans: {spdx}
+	Source: {source}	Kaynak: {source}
+	Credit: {credit}	Atıf: {credit}
+	Sound Effects	Ses Efektleri
+	No style folder	Stil klasörü yok
+	No style	Stil yok
+	Open styles…	Stilleri aç…
+	{n} styles loaded.	{n} stil yüklendi.
+	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Akış kopyalama
+	Stream Copy failed.	Akış kopyalama başarısız oldu.
+	Bit-exact	Bit düzeyinde aynı
+	Compatible	Uyumlu
+	MPEG-TS profile	MPEG-TS profili
+	Preserve	Koru
+	Verify	Doğrula
+	Copying…	Kopyalanıyor…
+	Cancelling…	İptal ediliyor…
+	Guarantee	Garanti
+	Multiplex	Çoklama
+	Service name	Hizmet adı
+	Service provider	Hizmet sağlayıcı
+	Timestamps	Zaman damgaları
+	HSL Qualifier	HSL Sınıflandırıcı
+	Lightness Min	En Az Açıklık
+	Lightness Max	En Çok Açıklık
+	Keep Selection	Seçimi Koru
+	Remove Selection	Seçimi Kaldır
+	Matte View	Mat Görünümü
+	Routes in use	Kullanılan yollar
+	Runs on	Şurada çalışır
+	Then	Sonra
+	No job has chosen a route yet.	Henüz hiçbir iş bir yol seçmedi.
+	Compositing (preview and export)	Birleştirme (önizleme ve dışa aktarma)
+	H.264 export encoding	H.264 dışa aktarma kodlaması
+	H.265 export encoding	H.265 dışa aktarma kodlaması
+	not enough free memory	yeterli boş bellek yok
+	the backend does not take this job here	arka uç bu işi burada üstlenmiyor

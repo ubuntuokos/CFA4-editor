@@ -341,6 +341,12 @@ everything you need to contribute is in the public docs above. Ask a maintainer 
      a human or that your approved plan leaves to the owner (scope, sources, thresholds, licences),
      write it down with your recommendation and stop before building the part that depends on it.
      Choices you can make yourself still follow §6.
+   - **Excluded technologies.** A plan that excludes a technology or brings in an excluded one cites
+     its `EX-NNN` row in [excluded-technologies.md](excluded-technologies.md) and updates the register
+     in the same PR (owner decision 2026-11-29, CFA4-EXCLUSION-REGISTER-001 D3).
+   - **Túlbonyolítás elleni védelem** before the plan is submitted: R1.14c in
+     [CFA4-EGY-PROJEKT-EGY-TERV-001](plans/CFA4-EGY-PROJEKT-EGY-TERV-001.md) §2 (Horváth István,
+     2026-12-13 21:16, Europe/Budapest).
 
    (Owner decision 2026-11-14, from the CFA4-DEV-SPEC-KIT-001 pilot: these three habits proved
    useful; Spec Kit itself was not adopted, D13.)

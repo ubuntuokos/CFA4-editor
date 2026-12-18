@@ -257,6 +257,9 @@ pub(crate) const GESTURE_TARGETED_COMMANDS: &[&str] = &[
     // MG10 [DÖNTÉS 3, t163u]: the Project panel item under the pointer opens in the Source
     // Monitor (session state, no project change, no undo step)
     "source.open",
+    // MG11 [DÖNTÉS 5] (István, 2026-12-10): the applied effect under the pointer (an Effect Controls
+    // header) is switched on or off, as its "fx" switch does (one undo step, not destructive)
+    "effects.toggleEnabled",
 ];
 
 /// V-19 option C: bindable without a warning. They change the project but are undoable.
@@ -383,11 +386,16 @@ pub struct ControlSurfacePrefs {
     /// Silence after the last Learn message before the type is offered (F0: 1.5 s; D2).
     #[serde(default = "default_learn_silence_ms", skip_serializing_if = "learn_silence_is_default")]
     pub learn_silence_ms: u64,
+    /// Start the adapter child processes (`cfa4-cli surfaces --adapter <family>`) of the display
+    /// decks. Off by default: their models are UNTESTED until a hardware report exists, so they
+    /// stay behind the "Experimental features" switch (HW-CONTROL-SURFACES-001 §3.4, §12.2).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub adapters: bool,
 }
 
 impl Default for ControlSurfacePrefs {
     fn default() -> Self {
-        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms() }
+        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms(), adapters: false }
     }
 }
 
@@ -580,6 +588,21 @@ impl ControlSurfacePrefs {
         }
     }
 
+    /// AC-10: the assignments whose command this version does not have (an imported profile from a
+    /// newer CFA4 or another machine). They are kept as they are and saved back unchanged; they
+    /// are only shown as unavailable, `(device, control, command)`.
+    pub fn unavailable(&self) -> Vec<(String, ControlId, String)> {
+        let mut out = Vec::new();
+        for d in &self.devices {
+            for b in &d.bindings {
+                if !matches!(b.control, ControlId::Gesture { .. }) && crate::commands::find(&b.command).is_none() {
+                    out.push((d.device.clone(), b.control.clone(), b.command.clone()));
+                }
+            }
+        }
+        out
+    }
+
     /// `surface.profile.warnings`: the devices with assignments loaded disabled, and why.
     pub fn warnings(&self) -> Vec<(String, Vec<String>)> {
         self.devices.iter().map(|d| (d.device.clone(), d.warnings())).filter(|(_, w)| !w.is_empty()).collect()
@@ -612,7 +635,14 @@ fn profiles(_: &mut Session, _: &Value) -> Result<Value> {
 fn profile_warnings(s: &mut Session, _: &Value) -> Result<Value> {
     let devices: Vec<Value> =
         s.prefs.control_surfaces.warnings().into_iter().map(|(device, warnings)| json!({"device": device, "warnings": warnings})).collect();
-    Ok(json!({"devices": devices}))
+    let unavailable: Vec<Value> = s
+        .prefs
+        .control_surfaces
+        .unavailable()
+        .into_iter()
+        .map(|(device, control, command)| json!({"device": device, "control": control, "command": command, "state": "unavailable"}))
+        .collect();
+    Ok(json!({"devices": devices, "unavailable": unavailable}))
 }
 
 fn run_learn(s: &mut Session, p: &Value) -> Result<Value> {
@@ -806,14 +836,17 @@ mod tests {
     #[test]
     fn profile_warnings_command() {
         let mut s = Session::default();
-        assert_eq!((profile_warnings)(&mut s, &Value::Null).ok(), Some(json!({"devices": []})));
+        assert_eq!((profile_warnings)(&mut s, &Value::Null).ok(), Some(json!({"devices": [], "unavailable": []})));
         s.prefs.control_surfaces.devices.push(DeviceSetting {
             device: "midi:k:p".into(),
             unsupported: vec![UnsupportedBinding { raw: json!({"control": "tsl"}), reason: "unknown variant".into() }],
             ..Default::default()
         });
         let r = (profile_warnings)(&mut s, &Value::Null).ok();
-        assert_eq!(r, Some(json!({"devices": [{"device": "midi:k:p", "warnings": ["assignment of a \"tsl\" control is disabled: unknown variant"]}]})));
+        assert_eq!(
+            r,
+            Some(json!({"devices": [{"device": "midi:k:p", "warnings": ["assignment of a \"tsl\" control is disabled: unknown variant"]}], "unavailable": []}))
+        );
     }
 
     fn cc(number: u16) -> ControlId {
@@ -1028,7 +1061,9 @@ mod tests {
         for id in GESTURE_TARGETED_COMMANDS.iter().chain(GESTURE_FREE_COMMANDS) {
             assert!(gesture_command_allowed(id), "{id}");
         }
-        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (9, 5));
+        // MG11 [DÖNTÉS 5] (István, 2026-12-10): effects.toggleEnabled is the tenth targeted command
+        assert_eq!((GESTURE_TARGETED_COMMANDS.len(), GESTURE_FREE_COMMANDS.len()), (10, 5));
+        assert!(gesture_command_allowed("effects.toggleEnabled"));
         for id in ["playback.toggle", "playhead.nextEdit", "window.panel.Effects"] {
             assert!(gesture_command_allowed(id), "{id}");
         }

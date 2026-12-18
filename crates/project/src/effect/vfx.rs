@@ -775,6 +775,30 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 seed(),
             ],
         ),
+        // CFA4-SHADERS-001 H4: one-knob Glitch (glitch-this idea) and Kaleidoscope as an effect
+        video(
+            "quick_glitch",
+            "Quick Glitch",
+            GLITCH,
+            vec![
+                pct("amount", "Glitch Amount", 30.0),
+                pct("channel", "Channel Shift", 30.0),
+                b("scanlines", "Scan Lines", false),
+                fs("rate", "Changes per Second", 10.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
+        video(
+            "kaleidoscope_mirror",
+            "Kaleidoscope Mirror",
+            DISTORT,
+            vec![
+                fs("segments", "Segments", 6.0, (2.0, 32.0), (2.0, 32.0), "", 0),
+                ang("rotation", "Rotation", 0.0),
+                pt("center", "Center", f64::NAN, f64::NAN),
+                fs("zoom", "Zoom", 100.0, (25.0, 1000.0), (25.0, 400.0), "%", 0),
+            ],
+        ),
         video(
             "databend",
             "Databend",
@@ -829,6 +853,65 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
             ],
         ),
+        // ---- Glitch II (CFA4-SHADERS-001 H1) ----
+        video(
+            "screen_jump",
+            "Screen Jump",
+            GLITCH,
+            vec![
+                pct("amount", "Amount", 20.0),
+                ch("direction", "Direction", GLITCH_AXES, 1),
+                fs("rate", "Jumps per Second", 2.0, (0.0, 60.0), (0.0, 30.0), "", 2),
+                ch("interval", "Interval", GLITCH_INTERVALS, 0),
+                fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
+            ],
+        ),
+        video(
+            "wave_jitter",
+            "Wave Jitter",
+            GLITCH,
+            vec![
+                px("amplitude", "Amplitude", 12.0, 2000.0, 200.0),
+                px("wavelength", "Wavelength", 120.0, 10000.0, 1000.0),
+                fs("speed", "Speed", 1.0, (-60.0, 60.0), (-10.0, 10.0), "", 2),
+                px("split", "RGB Split", 4.0, 500.0, 50.0),
+                ch("direction", "Direction", GLITCH_AXES, 0),
+                ch("interval", "Interval", GLITCH_INTERVALS, 0),
+                fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
+            ],
+        ),
+        video(
+            "line_block",
+            "Line Block",
+            GLITCH,
+            vec![
+                pct("amount", "Amount", 30.0),
+                px("height", "Band Height", 12.0, 1024.0, 128.0),
+                px("distance", "Max Distance", 60.0, 4096.0, 1280.0),
+                pct("color", "Color Damage", 40.0),
+                fs("rate", "Changes per Second", 8.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
+        video(
+            "analog_noise",
+            "Analog Noise",
+            GLITCH,
+            vec![pct("amount", "Amount", 25.0), b("mono", "Monochrome", false), pct("flicker", "Flicker", 20.0), seed()],
+        ),
+        video(
+            "digital_stripe",
+            "Digital Stripe",
+            GLITCH,
+            vec![
+                pct("density", "Density", 15.0),
+                px("height", "Stripe Height", 3.0, 256.0, 32.0),
+                px("distance", "Max Distance", 40.0, 4096.0, 1280.0),
+                pct("intensity", "Color Intensity", 60.0),
+                fs("rate", "Changes per Second", 12.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
         // A real codec datamosh: one P picture of CFA4's H.264 encoder decoded again and again.
         video(
             "datamosh_bloom",
@@ -852,6 +935,41 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 pct("gap", "Gap", 10.0),
                 col("background", "Background", [0.0, 0.0, 0.0, 1.0]),
                 pct("blend", "Blend With Original", 0.0),
+            ],
+        ),
+        // ---- Analog TV faults (CFA4-SHADERS-001 H2) ----
+        video(
+            "vertical_sync_roll",
+            "Vertical Sync Roll",
+            GLITCH,
+            vec![
+                fs("speed", "Rolls per Second", 0.5, (-30.0, 30.0), (-5.0, 5.0), "", 2),
+                pct("bar", "Bar Height", 8.0),
+                px("tear", "Tear", 8.0, 1000.0, 100.0),
+            ],
+        ),
+        video(
+            "tv_reception",
+            "TV Reception",
+            GLITCH,
+            vec![
+                px("ghost_offset", "Ghost Offset", 14.0, 2000.0, 200.0),
+                pct("ghost", "Ghost Strength", 30.0),
+                pct("snow", "Snow", 20.0),
+                pct("interference", "Interference", 20.0),
+                seed(),
+            ],
+        ),
+        video(
+            "old_tv",
+            "Old TV",
+            GLITCH,
+            vec![
+                pct("vignette", "Vignette", 50.0),
+                pct("noise", "Noise", 15.0),
+                pct("flicker", "Flicker", 20.0),
+                f("saturation", "Saturation", 60.0, 0.0, 200.0, "%"),
+                seed(),
             ],
         ),
         // ---- Time ----

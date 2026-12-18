@@ -48,6 +48,30 @@ pub enum FxOp {
         white: [f32; 3],
         amount: f32,
     },
+    /// Duotone ([`crate::vfx::color_looks::duotone`]).
+    Duotone {
+        sh: [f32; 3],
+        hi: [f32; 3],
+        k: f32,
+        g: f32,
+        blend: f32,
+    },
+    /// Gradient Map ([`crate::vfx::color_looks::gradient_map`]).
+    GradientMap {
+        sh: [f32; 3],
+        mid: [f32; 3],
+        hi: [f32; 3],
+        m: f32,
+        blend: f32,
+    },
+    /// Night Vision ([`crate::vfx::color_looks::night_vision`]); `seed` changes every frame.
+    NightVision {
+        tint: [f32; 3],
+        gain: f32,
+        noise: f32,
+        vignette: f32,
+        seed: u32,
+    },
     BlackWhite,
     ColorBalance {
         sh: [f32; 3],
@@ -189,6 +213,27 @@ pub enum FxOp {
         corner: f32,
         gain: f32,
     },
+    /// Starburst / Diffraction ([`crate::vfx::light_looks::starburst`]).
+    Starburst {
+        thr: f32,
+        len: u32,
+        rays: u32,
+        dirs: [[f32; 2]; 8],
+        gain: f32,
+        spectral: bool,
+    },
+    /// Neon ([`crate::vfx::light_looks::neon`]).
+    Neon {
+        thr: f32,
+        gain: f32,
+        bg: f32,
+    },
+    /// Hue Drift ([`crate::vfx::light_looks::hue_drift`]).
+    HueDrift {
+        turn: f32,
+        spread: f32,
+        blend: f32,
+    },
     /// Oil Paint: a generalized Kuwahara filter (the mean of each sector of a `radius` neighbourhood,
     /// weighted towards the calmest sectors with sharpness `q`; see [`oil_sectors`]) on the
     /// premultiplied image, then the style's canvas texture ([`oil_texture`]) scaled by `texture`.
@@ -252,6 +297,29 @@ pub enum FxOp {
     },
     /// VHS ([`crate::vfx::glitch::vhs`]).
     Vhs(Vhs),
+    /// Vertical Sync Roll ([`crate::vfx::glitch::tv::sync_roll`]).
+    SyncRoll {
+        off: u32,
+        bar: u32,
+        tear: f32,
+    },
+    /// TV Reception ([`crate::vfx::glitch::tv::tv_reception`]).
+    TvReception {
+        base: u32,
+        ghost_dx: f32,
+        ghost: f32,
+        snow: f32,
+        interference: f32,
+        phase: f32,
+    },
+    /// Old TV ([`crate::vfx::glitch::tv::old_tv`]).
+    OldTv {
+        base: u32,
+        vignette: f32,
+        noise: f32,
+        gain: f32,
+        sat: f32,
+    },
     /// Scan Line Jitter ([`crate::vfx::glitch::scan_line_jitter`]).
     ScanLineJitter {
         vertical: bool,
@@ -266,6 +334,42 @@ pub enum FxOp {
         dy: f32,
         tiles: f32,
         across: bool,
+    },
+    /// Screen Jump ([`crate::vfx::glitch::screen_jump`]): `off` of the frame, 0..1.
+    ScreenJump {
+        vertical: bool,
+        off: f32,
+    },
+    /// Wave Jitter ([`crate::vfx::glitch::wave_jitter`]).
+    WaveJitter {
+        vertical: bool,
+        amp: f32,
+        inv_len: f32,
+        phase: f32,
+        split: f32,
+    },
+    /// Line Block ([`crate::vfx::glitch::line_block`]): `base` is the time step's [`stream_base`].
+    LineBlock {
+        base: u32,
+        amount: f32,
+        band: u32,
+        maxd: i32,
+        color: f32,
+    },
+    /// Analog Noise ([`crate::vfx::glitch::analog_noise`]).
+    AnalogNoise {
+        base: u32,
+        amount: f32,
+        mono: bool,
+        gain: f32,
+    },
+    /// Digital Stripe ([`crate::vfx::glitch::digital_stripe`]).
+    DigitalStripe {
+        base: u32,
+        density: f32,
+        band: u32,
+        maxd: i32,
+        intensity: f32,
     },
     FilmGrain {
         amount: f32,
@@ -287,6 +391,22 @@ pub enum FxOp {
         dx: f32,
         dy: f32,
         blend: f32,
+    },
+    /// Quick Glitch ([`crate::vfx::quick_fx::quick_glitch`]): `base` is the time step's random stream.
+    QuickGlitch {
+        base: u32,
+        bh: u32,
+        prob: f32,
+        maxs: i32,
+        cs: i32,
+        scan: bool,
+    },
+    /// Kaleidoscope Mirror ([`crate::vfx::quick_fx::kaleidoscope`]).
+    Kaleidoscope {
+        c: [f32; 2],
+        seg: f32,
+        rot: f32,
+        inv_zoom: f32,
     },
     /// ASC CDL on display-encoded colour (slope, offset, power, saturation).
     AscCdl {
@@ -356,6 +476,9 @@ pub const GPU_EFFECTS: &[&str] = &[
     "brightness_contrast",
     "proc_amp",
     "tint",
+    "duotone",
+    "gradient_map",
+    "night_vision",
     "black_white",
     "color_balance",
     "leave_color",
@@ -391,12 +514,26 @@ pub const GPU_EFFECTS: &[&str] = &[
     "block_glitch",
     "databend",
     "vhs",
+    "vertical_sync_roll",
+    "tv_reception",
+    "old_tv",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "crt",
     "oil_paint",
+    "starburst",
+    "diffraction",
+    "neon",
+    "hue_drift",
     "mirror",
     "offset",
+    "quick_glitch",
+    "kaleidoscope_mirror",
     "asc_cdl",
     "channel_mix",
     "color_replace",
@@ -907,7 +1044,13 @@ impl FxOp {
         if !e.enabled {
             return None;
         }
+        if let Some(op) = crate::vfx::quick_fx::eval(e, cx, w, h) {
+            return Some(op);
+        }
         if let Some(op) = crate::vfx::glitch::eval(e, cx, w, h) {
+            return Some(op);
+        }
+        if let Some(op) = crate::vfx::light_looks::eval(e, cx, w, h) {
             return Some(op);
         }
         Some(match e.effect.as_str() {
@@ -922,6 +1065,7 @@ impl FxOp {
                 let (bl, wh) = (color(e, "black", cx), color(e, "white", cx));
                 FxOp::Tint { black: [bl[0], bl[1], bl[2]], white: [wh[0], wh[1], wh[2]], amount: f(e, "amount", cx) / 100.0 }
             }
+            "duotone" | "gradient_map" | "night_vision" => return crate::vfx::color_looks::eval(e, cx),
             "black_white" => FxOp::BlackWhite,
             "color_balance" => {
                 let g = |k: &str| f(e, k, cx) / 100.0 * 0.25;
@@ -1407,8 +1551,13 @@ impl FxOp {
             FxOp::BrightnessContrast { br, co } => fin(&[*br, *co]),
             FxOp::ProcAmp { br, co, hue, sat } => fin(&[*br, *co, *hue, *sat]),
             FxOp::Tint { black, white, amount } => fin(black) && fin(white) && amount.is_finite(),
+            FxOp::Duotone { sh, hi, k, g, blend } => fin(sh) && fin(hi) && fin(&[*k, *g, *blend]),
+            FxOp::GradientMap { sh, mid, hi, m, blend } => fin(sh) && fin(mid) && fin(hi) && fin(&[*m, *blend]) && *m > 0.0 && *m < 1.0,
+            FxOp::NightVision { tint, gain, noise, vignette, .. } => fin(tint) && fin(&[*gain, *noise, *vignette]),
             FxOp::BlackWhite | FxOp::HFlip | FxOp::VFlip | FxOp::SwapEyes { .. } | FxOp::StereoTo2d { .. } => true,
             FxOp::StereoParallax { shift, .. } => shift.is_finite(),
+            FxOp::QuickGlitch { prob, .. } => prob.is_finite(),
+            FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => fin(c) && fin(&[*seg, *rot, *inv_zoom]) && *seg > 0.0,
             // f32 pixel positions keep sub-pixel precision far beyond any frame size
             FxOp::SixPointPin { edges, inv, .. } => edges.iter().all(|v| v.is_finite() && v.abs() < 1e6) && fin(inv),
             FxOp::ColorBalance { sh, md, hi, .. } => fin(sh) && fin(md) && fin(hi),
@@ -1446,10 +1595,21 @@ impl FxOp {
             FxOp::BlockGlitch { .. } => true,
             FxOp::Databend { shift, color, .. } => fin(&[*shift, *color]),
             FxOp::Vhs(v) => fin(&[v.alpha, v.wobble, v.inv_len, v.phase, v.snow, v.dim]),
+            FxOp::SyncRoll { tear, .. } => tear.is_finite(),
+            FxOp::TvReception { ghost_dx, ghost, snow, interference, phase, .. } => fin(&[*ghost_dx, *ghost, *snow, *interference, *phase]),
+            FxOp::OldTv { vignette, noise, gain, sat, .. } => fin(&[*vignette, *noise, *gain, *sat]),
             FxOp::ScanLineJitter { disp, thr, .. } => fin(&[*disp, *thr]),
             FxOp::TileJitter { dx, dy, tiles, .. } => fin(&[*dx, *dy, *tiles]),
+            FxOp::ScreenJump { off, .. } => off.is_finite(),
+            FxOp::WaveJitter { amp, inv_len, phase, split, .. } => fin(&[*amp, *inv_len, *phase, *split]),
+            FxOp::LineBlock { amount, color, .. } => fin(&[*amount, *color]),
+            FxOp::AnalogNoise { amount, gain, .. } => fin(&[*amount, *gain]),
+            FxOp::DigitalStripe { density, intensity, .. } => fin(&[*density, *intensity]),
             FxOp::Crt { scan, lines, mask_amt, pitch, curve, corner, gain, .. } => fin(&[*scan, *lines, *mask_amt, *pitch, *curve, *corner, *gain]),
             FxOp::OilPaint { q, texture, .. } => fin(&[*q, *texture]),
+            FxOp::Starburst { thr, dirs, gain, .. } => fin(&[*thr, *gain]) && dirs.iter().all(|d| fin(d)),
+            FxOp::Neon { thr, gain, bg } => fin(&[*thr, *gain, *bg]),
+            FxOp::HueDrift { turn, spread, blend } => fin(&[*turn, *spread, *blend]),
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, .. } => {
                 fin(&[*amount, *inv_cell, *shadows, *midtones, *highlights, *color])
             }
@@ -1476,8 +1636,18 @@ impl FxOp {
             FxOp::BlockGlitch { count, tw, th, maxd, snap, swap, rng } => glitch::block_glitch(img, *count, *tw, *th, *maxd, *snap, *swap, *rng),
             FxOp::Databend { rng, breaks, shift, color, block } => glitch::databend(img, *rng, *breaks, *shift, *color, *block),
             FxOp::Vhs(v) => glitch::vhs(img, v),
+            FxOp::SyncRoll { off, bar, tear } => glitch::tv::sync_roll(img, *off, *bar, *tear),
+            FxOp::TvReception { base, ghost_dx, ghost, snow, interference, phase } => {
+                glitch::tv::tv_reception(img, *base, *ghost_dx, *ghost, *snow, *interference, *phase)
+            }
+            FxOp::OldTv { base, vignette, noise, gain, sat } => glitch::tv::old_tv(img, *base, *vignette, *noise, *gain, *sat),
             FxOp::ScanLineJitter { vertical, disp, thr, seed, tick } => glitch::scan_line_jitter(img, *vertical, *disp, *thr, *seed, *tick),
             FxOp::TileJitter { dx, dy, tiles, across } => glitch::tile_jitter(img, *dx, *dy, *tiles, *across),
+            FxOp::ScreenJump { vertical, off } => glitch::screen_jump(img, *vertical, *off),
+            FxOp::WaveJitter { vertical, amp, inv_len, phase, split } => glitch::wave_jitter(img, *vertical, *amp, *inv_len, *phase, *split),
+            FxOp::LineBlock { base, amount, band, maxd, color } => glitch::line_block(img, *base, *amount, *band, *maxd, *color),
+            FxOp::AnalogNoise { base, amount, mono, gain } => glitch::analog_noise(img, *base, *amount, *mono, *gain),
+            FxOp::DigitalStripe { base, density, band, maxd, intensity } => glitch::digital_stripe(img, *base, *density, *band, *maxd, *intensity),
             FxOp::BrightnessContrast { br, co } => {
                 let (br, co) = (*br, *co);
                 img.map_rgb(|c, _, _| {
@@ -1505,6 +1675,9 @@ impl FxOp {
                     dec([e[0] + (t[0] - e[0]) * amt, e[1] + (t[1] - e[1]) * amt, e[2] + (t[2] - e[2]) * amt])
                 });
             }
+            FxOp::Duotone { sh, hi, k, g, blend } => crate::vfx::color_looks::duotone(img, *sh, *hi, *k, *g, *blend),
+            FxOp::GradientMap { sh, mid, hi, m, blend } => crate::vfx::color_looks::gradient_map(img, *sh, *mid, *hi, *m, *blend),
+            FxOp::NightVision { tint, gain, noise, vignette, seed } => crate::vfx::color_looks::night_vision(img, *tint, *gain, *noise, *vignette, *seed),
             FxOp::BlackWhite => img.map_rgb(|c, _, _| {
                 let l = luma709(c[0], c[1], c[2]);
                 [l, l, l]
@@ -1946,6 +2119,9 @@ impl FxOp {
                     }
                 });
             }
+            FxOp::Starburst { thr, len, rays, dirs, gain, spectral } => crate::vfx::light_looks::starburst(img, *thr, *len, *rays, dirs, *gain, *spectral),
+            FxOp::Neon { thr, gain, bg } => crate::vfx::light_looks::neon(img, *thr, *gain, *bg),
+            FxOp::HueDrift { turn, spread, blend } => crate::vfx::light_looks::hue_drift(img, *turn, *spread, *blend),
             FxOp::OilPaint { style, radius, q, texture, seed } => {
                 let (style, r, q, tex, seed) = (*style, (*radius).clamp(1, 24) as i32, *q, *texture, *seed);
                 if !q.is_finite() || !tex.is_finite() {
@@ -2009,6 +2185,8 @@ impl FxOp {
                     }
                 });
             }
+            FxOp::QuickGlitch { base, bh, prob, maxs, cs, scan } => crate::vfx::quick_fx::quick_glitch(img, *base, *bh, *prob, *maxs, *cs, *scan),
+            FxOp::Kaleidoscope { c, seg, rot, inv_zoom } => crate::vfx::quick_fx::kaleidoscope(img, *c, *seg, *rot, *inv_zoom),
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, seed } => {
                 let (amt, inv, sh, md, hi, col, seed) = (*amount, *inv_cell, *shadows, *midtones, *highlights, *color, *seed);
                 if !amt.is_finite() || amt <= 0.0 || ![inv, sh, md, hi, col].iter().all(|v| v.is_finite()) {

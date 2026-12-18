@@ -132,7 +132,7 @@ class TranscriptTab(QWidget):
             N_("Speech-to-text turns the dialogue into editable text."),
             [("text.transcript.generate", N_("Transcribe"))],
         )
-        self.generate.clicked.connect(lambda: panel.send("transcript.generate", {}))
+        self.generate.clicked.connect(panel.transcribe)
         self.body = QWidget(self)
         bar = QHBoxLayout()
         bar.setContentsMargins(10, 2, 10, 2)
@@ -794,6 +794,28 @@ class TextPanel(QWidget):
 
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.command.emit(command, params)
+
+    def transcribe(self) -> None:
+        """Transcribe: with an installed speech model at once; else the model's licence and
+        download first (G19: the packages have speech-to-text, the model is never bundled)."""
+        from ..speech_model_dialog import SpeechModelDialog
+        from ..speech_models import plan_transcribe
+
+        if self.engine is None or not getattr(self.engine, "running", False):
+            self.send("transcript.generate", {})
+            return
+
+        def run(model_id: str | None) -> None:
+            self.send("transcript.generate", {"model": model_id} if model_id else {})
+
+        def reply(r: Any, _b: bytes | None) -> None:
+            action, model = plan_transcribe(r)
+            if action == "download" and model is not None:
+                SpeechModelDialog(self.engine, model, run, self).open()
+            else:
+                run(str(model["id"]) if model else None)
+
+        self.engine.execute("transcript.models", {}, on_reply=reply, on_error=lambda _m: run(None))
 
     def refresh(self) -> None:
         """Ask the engine for what the current tab shows (only while shown)."""

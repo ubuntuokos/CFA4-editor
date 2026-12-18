@@ -117,6 +117,21 @@ class DcpomaticRows(QObject):
         return p
 
 
+def frame_rate_text(rate: Any) -> str:
+    """``export.resolve``'s ``dcpomatic.frameRate`` as a warning, when DCP-o-matic drops every
+    second frame: it makes a DCP of 24 to 60 fps only, so 96, 100 and 120 fps become 48, 50 and 60
+    (plan CFA4-DCPOMATIC-002 K2). Empty when the rates agree."""
+    if not isinstance(rate, dict):
+        return ""
+    source, dcp = rate.get("source"), rate.get("dcp")
+    if not isinstance(source, (int, float)) or isinstance(source, bool) or not isinstance(dcp, int) or isinstance(dcp, bool) or dcp <= 0:
+        return ""
+    if source <= dcp * 1.5:
+        return ""
+    return fmt("DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps",
+               dcp=dcp, source=f"{source:g}")
+
+
 def space_text(space: Any) -> str:
     """``export.resolve``'s ``dcpomatic.space`` as one line: what the master and the DCP need, and
     what is free (said as a problem when it is not enough)."""

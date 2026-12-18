@@ -17,6 +17,7 @@ else:
 from cfa4_qt.surface_images import (  # noqa: E402
     MAX_SIDE,
     KeySpec,
+    KeyStyle,
     KeyState,
     clamp_side,
     render_key_image,
@@ -45,11 +46,50 @@ def test_format_is_straight_rgba8(_app: object) -> None:
     assert image.format() == QtGui.QImage.Format.Format_RGBA8888
 
 
-def test_background_follows_state(_app: object) -> None:
-    normal = render_key_rgba(KeySpec(), 4, 4)[:4]
-    active = render_key_rgba(KeySpec(state=KeyState.ACTIVE), 4, 4)[:4]
-    assert normal == bytes([32, 34, 38, 255])
-    assert active == bytes([0, 120, 215, 255])
+def _px(data: bytes, w: int, x: int, y: int) -> bytes:
+    i = (y * w + x) * 4
+    return data[i : i + 4]
+
+
+def test_default_background(_app: object) -> None:
+    assert render_key_rgba(KeySpec(), 4, 4)[:4] == bytes([0x20, 0x22, 0x26, 255])
+
+
+def test_active_key_has_an_accent_frame_not_only_a_colour(_app: object) -> None:
+    normal = render_key_rgba(KeySpec(), 48, 48)
+    active = render_key_rgba(KeySpec(state=KeyState.ACTIVE), 48, 48)
+    assert _px(normal, 48, 0, 0) != _px(active, 48, 0, 0)
+    assert _px(active, 48, 24, 1) == bytes([0x4F, 0x9D, 0xFF, 255])
+    assert _px(active, 48, 24, 24) == _px(normal, 48, 24, 24)
+
+
+def test_disabled_label_is_dimmer(_app: object) -> None:
+    on = render_key_rgba(KeySpec(label="Mute"), 64, 64)
+    off = render_key_rgba(KeySpec(label="Mute", state=KeyState.DISABLED), 64, 64)
+    blank = render_key_rgba(KeySpec(), 64, 64)
+    assert off != on
+    assert sum(on) > sum(off) > sum(blank)
+
+
+def test_disabled_icon_is_dimmer(_app: object) -> None:
+    icon = QtGui.QImage(8, 8, QtGui.QImage.Format.Format_ARGB32)
+    icon.fill(QtGui.QColor(255, 255, 255))
+    on = render_key_rgba(KeySpec(icon=icon), 64, 64)
+    off = render_key_rgba(KeySpec(icon=icon, state=KeyState.DISABLED), 64, 64)
+    assert sum(on) > sum(off)
+
+
+def test_style_colours_are_replaceable(_app: object) -> None:
+    style = KeyStyle(background="#102030", accent="#ff0000")
+    assert render_key_rgba(KeySpec(style=style), 4, 4)[:4] == bytes([0x10, 0x20, 0x30, 255])
+    active = render_key_rgba(KeySpec(state=KeyState.ACTIVE, style=style), 48, 48)
+    assert _px(active, 48, 24, 1) == bytes([255, 0, 0, 255])
+
+
+def test_bad_style_colours_fall_back(_app: object) -> None:
+    style = KeyStyle(background="not a colour", foreground="", accent="#zz")
+    assert render_key_rgba(KeySpec(style=style), 4, 4) == render_key_rgba(KeySpec(), 4, 4)
+    assert len(render_key_rgba(KeySpec(style=KeyStyle(background=5)), 4, 4)) == 64  # type: ignore[arg-type]
 
 
 def test_label_changes_pixels(_app: object) -> None:

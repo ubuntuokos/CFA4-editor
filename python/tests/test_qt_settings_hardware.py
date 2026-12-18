@@ -91,6 +91,7 @@ CODECS = {
         {"codec": "H.264", "kind": "video", "decode": "software", "decodeNote": "10-bit 4:2:2 in hardware only",
          "hardwareDecode": None, "encode": "software", "exportFormat": "MP4 (H.264)"},
         {"codec": "HEVC", "kind": "video", "decode": "software", "hardwareDecode": None, "encode": "none"},
+        {"codec": "Rhetorex ADPCM", "kind": "audio", "decode": "ffmpeg", "decodeNote": "in WAV files", "encode": "none"},
     ],
 }
 
@@ -162,7 +163,7 @@ def test_arrange_orders_the_groups_and_adds_the_qt_only_pages() -> None:
     assert [(g["id"] if g else None, [c["id"] for c in pages]) for g, pages in sections] == [
         ("general", ["general", "orphan"]),  # a page of an unknown group goes under General
         ("media", ["media", "decoding", "playback"]),
-        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]),
+        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "surfaces", "memory", "systemComponents"]),
     ]
     decoding = sections[1][1][1]
     keys = [r["field"]["key"] for r in decoding["rows"] if r["type"] == "field"]
@@ -183,12 +184,22 @@ def test_reports_parse_odd_answers() -> None:
     c = Codecs.parse(CODECS)
     assert c.hardware_decoder.name is None and c.gstreamer.name is None and c.gstreamer_compiled_in
     assert c.rows[1].decode_note == "" and c.rows[1].export_format is None
+    assert c.rows[2].decode == "ffmpeg"
     bad: Any
     for bad in (None, [], {"inventory": []}):
         with pytest.raises(ReportError):
             Hardware.parse(bad)
     with pytest.raises(ReportError):
         Codecs.parse({"codecs": {}})
+
+
+def test_amd_assessment_is_parsed_and_old_engines_have_none() -> None:
+    assert Hardware.parse(HARDWARE).amd is None  # an engine without the field
+    raw = {**HARDWARE, "amd": {"assessment": {"availability": "gpu_experimental", "amd_gpus": 1, "reason": "ok"}, "rocm": {"version": "7.1.0"}}}
+    amd = Hardware.parse(raw).amd
+    assert amd is not None and (amd.availability, amd.amd_gpus, amd.version) == ("gpu_experimental", 1, "7.1.0")
+    assert Hardware.parse({**HARDWARE, "amd": {"assessment": {"availability": "bogus"}}}).amd is None
+    assert Hardware.parse({**HARDWARE, "amd": "x"}).amd is None
 
 
 def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
@@ -203,7 +214,7 @@ def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
 
 def test_the_list_shows_group_headings_with_their_pages(app: Any) -> None:
     d = PreferencesDialog(None, StubEngine(), "general")
-    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]
+    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "surfaces", "memory", "systemComponents"]
     assert find(d, QtWidgets.QLabel, "settings.group.hardware").text() == "Hardware & Devices"
     # the reports are asked for only when their page opens
     assert not [m for m, _p in d.engine.sent if m in ("hardware.inventory", "codecs.capabilities")]
@@ -258,7 +269,9 @@ def test_decoding_page_edits_the_playback_keys_and_shows_this_machine(app: Any) 
     assert "VA-API" in find(d, QtWidgets.QLabel, "settings.codecs.hardwareDecoder").text()
     assert "not available" in find(d, QtWidgets.QLabel, "settings.codecs.gstreamer").text()
     table = find(d, QtWidgets.QTableWidget, "settings.codecs.table")
-    assert table.rowCount() == 2 and table.item(0, 0).text() == "H.264" and table.item(0, 1).text() == "Software"
+    assert table.rowCount() == 3 and table.item(0, 0).text() == "H.264" and table.item(0, 1).text() == "Software"
+    # a format only the FFmpeg backend opens says so
+    assert table.item(2, 1).text() == "FFmpeg backend"
     assert table.item(0, 3).toolTip() == "Export ▸ MP4 (H.264)" and table.item(1, 3).text() == "—"
     combo.setCurrentIndex(combo.findData("off"))
     find(d, QtWidgets.QPushButton, "settings.ok").click()

@@ -7,9 +7,8 @@
 //! profiles keep loading. [`MpegTsProfile::to_params`] turns it into the muxer's
 //! [`cfa4_mpegts::TsParams`].
 //!
-//! The muxer takes the profile in the second slice of P2a (after the T-STD scheduler, #1857).
-//! Until then CBR and the `Preserve` timestamp mode validate but are refused with
-//! [`ProfileError::NotYetSupported`] rather than silently ignored.
+//! The muxer takes every field of the profile ([`cfa4_mpegts::Muxer::with_params`], P2a.2):
+//! CBR with null packets, the PCR / PSI / SDT periods, and the `Preserve` timestamp mode.
 
 use cfa4_mpegts::{ServiceType, SiError, TsParams};
 use serde::{Deserialize, Serialize};
@@ -85,6 +84,11 @@ pub struct MpegTsProfile {
     pub sdt_period_ms: u32,
     pub timestamps: TsTimestamps,
     pub tables_version: u8,
+    /// A `HEVC` registration descriptor on HEVC streams in the PMT.
+    pub hevc_registration: bool,
+    /// ISO 639-2 language (three lower-case letters, or empty for none) of each elementary
+    /// stream in order; may be shorter than the stream list.
+    pub languages: Vec<String>,
 }
 
 impl Default for MpegTsProfile {
@@ -109,6 +113,8 @@ impl Default for MpegTsProfile {
             sdt_period_ms: 1000,
             timestamps: TsTimestamps::default(),
             tables_version: p.tables_version,
+            hevc_registration: true,
+            languages: Vec::new(),
         }
     }
 }
@@ -131,8 +137,6 @@ pub enum ProfileError {
     OutOfRange { field: &'static str, value: u64, min: u64, max: u64 },
     #[error("{0}")]
     Params(#[from] SiError),
-    #[error("{0} is not supported by the transport stream muxer yet")]
-    NotYetSupported(&'static str),
 }
 
 fn in_range(field: &'static str, value: u64, (min, max): (u64, u64)) -> Result<(), ProfileError> {
@@ -171,7 +175,7 @@ impl MpegTsProfile {
         if let TsMuxMode::Cbr { mux_rate } = self.mux {
             in_range("muxRate", mux_rate, CBR_MUX_RATE)?;
         }
-        self.params(ServiceType::DigitalTelevision).validate(streams)?;
+        self.params(ServiceType::DigitalTelevision)?.validate(streams)?;
         Ok(())
     }
 
@@ -179,17 +183,19 @@ impl MpegTsProfile {
     /// `has_video` picks the SDT service type.
     pub fn to_params(&self, streams: usize, has_video: bool) -> Result<TsParams, ProfileError> {
         self.validate(streams)?;
-        if matches!(self.mux, TsMuxMode::Cbr { .. }) {
-            return Err(ProfileError::NotYetSupported("CBR (null packet filling)"));
-        }
-        if self.timestamps == TsTimestamps::Preserve {
-            return Err(ProfileError::NotYetSupported("keeping the source timestamps"));
-        }
-        Ok(self.params(if has_video { ServiceType::DigitalTelevision } else { ServiceType::DigitalRadio }))
+        self.params(if has_video { ServiceType::DigitalTelevision } else { ServiceType::DigitalRadio })
     }
 
-    fn params(&self, service_type: ServiceType) -> TsParams {
-        TsParams {
+    fn params(&self, service_type: ServiceType) -> Result<TsParams, ProfileError> {
+        let mut languages = Vec::with_capacity(self.languages.len());
+        for l in &self.languages {
+            languages.push(match l.as_bytes() {
+                [] => [0; 3],
+                [a, b, c] if l.bytes().all(|x| x.is_ascii_lowercase()) => [*a, *b, *c],
+                _ => return Err(ProfileError::Params(SiError::Language)),
+            });
+        }
+        Ok(TsParams {
             transport_stream_id: self.transport_stream_id,
             program_number: self.service_id,
             original_network_id: self.original_network_id,
@@ -201,6 +207,21 @@ impl MpegTsProfile {
             service_type,
             sdt: self.system == TsSystem::SystemA,
             tables_version: self.tables_version,
+            pcr_period_ms: self.pcr_period_ms,
+            psi_period_ms: self.psi_period_ms,
+            sdt_period_ms: self.sdt_period_ms,
+            cbr: matches!(self.mux, TsMuxMode::Cbr { .. }),
+            preserve_timestamps: self.timestamps == TsTimestamps::Preserve,
+            hevc_registration: self.hevc_registration,
+            languages,
+        })
+    }
+
+    /// The multiplex rate to hand to the muxer, bits per second: the CBR rate, or `vbr_peak`.
+    pub fn mux_rate(&self, vbr_peak: u64) -> u64 {
+        match self.mux {
+            TsMuxMode::Cbr { mux_rate } => mux_rate,
+            TsMuxMode::Vbr => vbr_peak,
         }
     }
 }
