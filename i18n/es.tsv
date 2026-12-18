@@ -6126,3 +6126,11 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	El modelo de caras ({kb} KB, {licence}) no está descargado: lee la licencia, acéptala y descárgalo.
 	Downloading the face model…	Descargando el modelo de caras…
 	The face model was downloaded.	Se descargó el modelo de caras.
+	Displacement Map	Mapa de desplazamiento
+	Map	Mapa
+	Horizontal Channel	Canal horizontal
+	Vertical Channel	Canal vertical
+	Edges	Bordes
+	Clamp	Ajustar
+	Wrap	Envolver
+	Transparent	Transparente

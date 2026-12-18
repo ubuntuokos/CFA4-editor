@@ -6399,3 +6399,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Az arcmodell ({kb} KB, {licence}) nincs letöltve: olvasd el a licencét, fogadd el, majd töltsd le.
 	Downloading the face model…	Az arcmodell letöltése…
 	The face model was downloaded.	Az arcmodell letöltve.
+	Displacement Map	Eltolástérkép
+	Map	Térkép
+	Horizontal Channel	Vízszintes csatorna
+	Vertical Channel	Függőleges csatorna
+	Edges	Szélek
+	Clamp	Rögzítés
+	Wrap	Körbefordulás
+	Transparent	Átlátszó

@@ -6128,3 +6128,11 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	顔モデル（{kb} KB、{licence}）はダウンロードされていません：ライセンスを読み、同意してからダウンロードしてください。
 	Downloading the face model…	顔モデルをダウンロード中…
 	The face model was downloaded.	顔モデルをダウンロードしました。
+	Displacement Map	ディスプレイスメントマップ
+	Map	マップ
+	Horizontal Channel	水平チャンネル
+	Vertical Channel	垂直チャンネル
+	Edges	エッジ
+	Clamp	クランプ
+	Wrap	ラップ
+	Transparent	透明
