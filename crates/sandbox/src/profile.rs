@@ -30,11 +30,14 @@ pub enum ProcessKind {
     /// `cfa4-account`: the sign-in to the user's own provider account (CFA4-ACCOUNT-001): HTTPS out,
     /// the secret store's socket and nothing else.
     Account,
+    /// The AI job's tool host (CFA4-AI-JOBS-001 D5): runs one engine command per tool call, reads
+    /// the project's media, writes only cache and runtime, no network, no program start.
+    AgentHost,
 }
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 10] = [
+    pub const ALL: [ProcessKind; 11] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
@@ -45,6 +48,7 @@ impl ProcessKind {
         ProcessKind::PluginHost,
         ProcessKind::ModelConverter,
         ProcessKind::Account,
+        ProcessKind::AgentHost,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -60,6 +64,7 @@ impl ProcessKind {
             ProcessKind::PluginHost => "pluginHost",
             ProcessKind::ModelConverter => "modelConverter",
             ProcessKind::Account => "account",
+            ProcessKind::AgentHost => "agentHost",
         }
     }
 
@@ -76,6 +81,7 @@ impl ProcessKind {
             ProcessKind::PluginHost => "Plug-in host",
             ProcessKind::ModelConverter => "Model converter",
             ProcessKind::Account => "Account sign-in",
+            ProcessKind::AgentHost => "Agent host (AI job tools)",
         }
     }
 
@@ -288,6 +294,15 @@ impl Profile {
                 write.extend(some(&ctx.secret_socket));
                 let ports = if ctx.fetch_ports.is_empty() { vec![443] } else { ctx.fetch_ports.clone() };
                 (Network::Outbound { ports }, false)
+            }
+            ProcessKind::AgentHost => {
+                // reads the project and its media, never writes the project itself
+                read.extend(ctx.project_dirs.iter().cloned());
+                read.extend(ctx.media.iter().cloned());
+                read.extend(ctx.font_dirs.iter().cloned());
+                write.extend(some(&ctx.cache_dir));
+                write.extend(some(&ctx.runtime_dir));
+                (Network::None, false)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }
