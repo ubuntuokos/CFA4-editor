@@ -645,6 +645,8 @@ pub struct Session {
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
+    /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
+    pub hte: hte::HteState,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -769,6 +771,7 @@ impl Session {
             export_presets: Default::default(),
             export_queue: Default::default(),
             tasks: Default::default(),
+            hte: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
