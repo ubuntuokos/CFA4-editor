@@ -26,7 +26,7 @@ pub const MIN_RANGE_S: f64 = 3.0;
 const BLOCK_S: f64 = 0.01;
 
 /// What the analysis of one audio track found.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct AudioFacts {
     pub track: usize,
     pub channels: usize,
@@ -34,11 +34,16 @@ pub struct AudioFacts {
     /// Sample frames analysed (after the edit list).
     pub frames: u64,
     /// LUFS; −∞ when nothing passed the −70 LUFS gate.
+    #[serde(with = "crate::checkpoint::bits")]
     pub integrated_lufs: f64,
+    #[serde(with = "crate::checkpoint::bits")]
     pub loudness_range_lu: f64,
     /// dBTP; −∞ for digital silence.
+    #[serde(with = "crate::checkpoint::bits")]
     pub true_peak_dbtp: f64,
+    #[serde(with = "crate::checkpoint::bits")]
     pub sample_peak_dbfs: f64,
+    #[serde(with = "crate::checkpoint::bits_vec")]
     pub channel_peak_dbfs: Vec<f64>,
     /// Samples (over all channels) at or above [`CLIP_LEVEL`].
     pub clipped: u64,
