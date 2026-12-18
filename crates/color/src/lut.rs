@@ -166,6 +166,8 @@ pub struct Lut {
 pub enum LutFormat {
     Cube,
     ThreeDl,
+    /// Common LUT Format (SMPTE ST 2136-1), `.clf`.
+    Clf,
 }
 
 impl LutFormat {
@@ -174,6 +176,7 @@ impl LutFormat {
         match ext.as_str() {
             "cube" => Some(LutFormat::Cube),
             "3dl" => Some(LutFormat::ThreeDl),
+            "clf" => Some(LutFormat::Clf),
             _ => None,
         }
     }
@@ -181,6 +184,7 @@ impl LutFormat {
         match self {
             LutFormat::Cube => "cube",
             LutFormat::ThreeDl => "3dl",
+            LutFormat::Clf => "clf",
         }
     }
 }
@@ -199,6 +203,8 @@ impl Lut {
         match format {
             Some(LutFormat::Cube) => Lut::parse_cube(text),
             Some(LutFormat::ThreeDl) => Lut::parse_3dl(text),
+            Some(LutFormat::Clf) => Lut::parse_clf(text),
+            None if text.contains("<ProcessList") => Lut::parse_clf(text),
             None if text.contains("LUT_3D_SIZE") || text.contains("LUT_1D_SIZE") => Lut::parse_cube(text),
             None => Lut::parse_3dl(text),
         }

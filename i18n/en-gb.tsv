@@ -61,6 +61,7 @@
 	Display Color Settings	Display Colour Settings
 	For color management parameters, go to the Settings tab in the Lumetri Color panel.	For colour management parameters, go to the Settings tab in the Lumetri Colour panel.
 	Highlight Color	Highlight Colour
+	Midtone Color	Midtone Colour
 	Speaker Labeling	Speaker Labelling
 	Synchronize Clips	Synchronise Clips
 	Synchronize Point	Synchronise Point
@@ -209,6 +210,8 @@
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Color Damage	Colour Damage
 	Color Bleed	Colour Bleed
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Color Intensity	Colour Intensity
 # Creative Looks: Halftone and Dither (#354)
 	Ink Color	Ink Colour
 	Paper Color	Paper Colour

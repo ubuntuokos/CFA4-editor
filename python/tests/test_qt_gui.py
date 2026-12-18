@@ -2136,13 +2136,13 @@ def test_real_engine_keyboard_shortcuts_editor_as_egui(app, tmp_path: Path, monk
         assert wait_until(app, lambda: d.keyboard.cap("K").app_cmd == "sequence.addEdit", 10_000)
         assert d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Cmd.right").on
         assert d.assign.isVisible() and d.assign.text() == "Assign Ctrl+K to Razor Tool"
-        # the Windows key takes no shortcuts, and a chord with the engine's Ctrl shows as Ctrl, the
-        # key it runs with here (Codex review regression: "Win+S" was Ctrl+S, so assigning it took Save's)
+        # the Super key takes no shortcuts, and a chord with the engine's Ctrl shows as Ctrl, the
+        # key it runs with here (Codex review regression: "Super+S" was Ctrl+S, so assigning it took Save's)
         from cfa4_qt.panels.shortcuts import _display
 
-        win_key = d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Ctrl")
-        assert win_key is not None and not win_key.isEnabled()
-        win_key.click()
+        super_key = d.keyboard.findChild(QtWidgets.QAbstractButton, "shortcuts.mod.Ctrl")
+        assert super_key is not None and not super_key.isEnabled()
+        super_key.click()
         assert "Ctrl" not in d.mods and d.assign.text() == "Assign Ctrl+K to Razor Tool"
         assert _display("Ctrl+S") == "Ctrl+S" and _display("Cmd+Alt+K") == "Ctrl+Alt+K"
         # the Timeline context: its panel keys
@@ -2630,6 +2630,90 @@ def test_export_dash_manifest_switch_only_for_hls(app):
     dlg.deleteLater()
 
 
+def test_export_hls_ladder_and_segment_length_rows(app):
+    """HLS-ABR A4: the renditions and the segment length show for HLS only, are sent once changed
+    (``hlsLadder`` heights, ``hlsSegmentSeconds``), and a rendition taller than the sequence is off."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.sequence = {"settings": {"width": 1280, "height": 720}}
+    boxes = {h: dlg.findChild(QtWidgets.QCheckBox, f"export.video.hlsLadder.{h}") for h in (1080, 720, 480, 360)}
+    spin = dlg.findChild(QtWidgets.QSpinBox, "export.video.hlsSegmentSeconds")
+    assert all(boxes.values()) and spin is dlg.hls_segment and (spin.minimum(), spin.maximum(), spin.value()) == (1, 30, 6)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    assert not dlg.hls_ladder_row.isHidden() and not spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsLadder": [{"height": 720, "bitrateKbps": 3000}, {"height": 360, "bitrateKbps": 800}], "hlsSegmentSeconds": 4})
+    assert [h for h, b in boxes.items() if b.isChecked()] == [720, 360] and spin.value() == 4
+    assert not boxes[1080].isEnabled() and boxes[720].isEnabled(), "no enlarging"
+    boxes[480].setChecked(True)
+    spin.setValue(2)
+    p = dlg.params()
+    assert p["hlsLadder"] == [720, 480, 360] and p["hlsSegmentSeconds"] == 2
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert dlg.hls_ladder_row.isHidden() and spin.isHidden()
+    p = dlg.params()
+    assert "hlsLadder" not in p and "hlsSegmentSeconds" not in p
+    dlg.deleteLater()
+
+
+def test_export_hls_subtitles_and_alternative_sound_rows(app):
+    """HLS-ABR B3: the subtitle switch and the alternative sounds show for HLS only and are sent once changed
+    (``hlsSubtitles``, ``hlsAudioRenditions`` with the tracks as typed)."""
+    from cfa4_qt.panels.export import ExportDialog
+
+    class Engine:
+        running = False
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            return 0
+
+    dlg = ExportDialog(Engine())  # type: ignore[arg-type]
+    dlg._on_formats([{"id": "h264", "label": "H.264"}, {"id": "hls", "label": "HLS"}], None)
+    dlg.format.setCurrentIndex(dlg.format.findData("hls"))
+    dlg._sync_format_rows()
+    box = dlg.findChild(QtWidgets.QCheckBox, "export.video.hlsSubtitles")
+    add = dlg.findChild(QtWidgets.QPushButton, "export.video.hlsAudioAdd")
+    assert box is dlg.hls_subtitles and box.isChecked() and add is dlg.hls_audio_add
+    assert not box.isHidden() and not dlg.hls_audio_row.isHidden()
+    p = dlg.params()
+    assert "hlsSubtitles" not in p and "hlsAudioRenditions" not in p  # untouched: the preset's values stand
+    dlg._show_settings({"hlsSubtitles": False, "hlsAudioRenditions": [{"name": "Commentary", "language": "en", "tracks": [7, 8], "default": True}]})
+    assert not box.isChecked() and len(dlg.hls_audio_rows) == 1
+    row = dlg.hls_audio_rows[0]
+    assert row.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.tracks").text() == "7, 8"
+    assert "hlsAudioRenditions" not in dlg.params()
+    add.click()
+    new = dlg.hls_audio_rows[1]
+    new.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.name").setText("Dub")
+    new.findChild(QtWidgets.QLineEdit, "export.video.hlsAudio.tracks").setText("A3, A4")
+    box.setChecked(True)
+    p = dlg.params()
+    assert p["hlsSubtitles"] is True
+    assert p["hlsAudioRenditions"] == [
+        {"name": "Commentary", "language": "en", "tracks": [7, 8], "default": True},
+        {"name": "Dub", "language": "", "tracks": ["A3", "A4"], "default": False},
+    ]
+    new.findChild(QtWidgets.QPushButton, "export.video.hlsAudio.remove").click()
+    assert len(dlg.hls_audio_rows) == 1 and len(dlg.params()["hlsAudioRenditions"]) == 1
+    dlg.format.setCurrentIndex(dlg.format.findData("h264"))
+    dlg._sync_format_rows()
+    assert box.isHidden() and dlg.hls_audio_row.isHidden()
+    p = dlg.params()
+    assert "hlsSubtitles" not in p and "hlsAudioRenditions" not in p
+    dlg.deleteLater()
+
+
 def test_export_mxf_anc_captions_switch_only_for_op1a(app):
     """#1004: the closed-captions-as-ANC switch shows for MXF OP1a (not D-10, not OP-Atom) and is
     sent as ``mxfAncCaptions`` once changed."""
@@ -3084,6 +3168,13 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_menu_title.isEnabled() and dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": True}
         dlg.dvd_menu_chapters.setChecked(False)
         assert dlg.params()["dvdMenu"] == {"title": "Film", "chapterMenu": False}
+        # DVD subtitles (CFA4-DVD-MENU-001 chapter 7): only for a DVD-Video folder, off until ticked
+        assert dlg.dvd_subtitles.isEnabled() and not dlg.dvd_subtitle_language.isEnabled()
+        assert dlg.params()["dvdSubtitles"] is False and "dvdSubtitleLanguage" not in dlg.params()
+        dlg.dvd_subtitles.setChecked(True)
+        dlg.dvd_subtitle_language.setText("HU")
+        assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
+        assert dlg.params()["dvdSubtitleLanguage"] == "hu"
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
@@ -3091,6 +3182,7 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
+        assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
         assert not dlg._package() and dlg.path.text().endswith(".ts")
         # AC-3 instead of the container's own audio (#268)
         dlg.audio_codec.setCurrentIndex(dlg.audio_codec.findData("ac3"))
@@ -5540,7 +5632,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -5613,7 +5705,7 @@ def test_tools_menu_groups_video_audio_and_publication_tools(app, fake_engine: P
         video, audio, publication = subs
         video.aboutToShow.emit()
         ids = {a.objectName(): a for a in video.actions() if not a.isSeparator() and a.menu() is None}
-        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.showGopMarks"]
+        assert list(ids) == ["tools.video.smartCut", "tools.video.findSegments", "tools.video.smartExport", "tools.video.streamCopy", "tools.video.showGopMarks"]
         # the Publish submenu (DCP-o-matic, plan CFA4-DCPOMATIC-001 phase 4) follows the GOP toggle
         assert [a.menu().objectName() for a in video.actions() if a.menu()] == ["menu.Tools.Video.Publish"]
         assert not ids["tools.video.smartCut"].isEnabled()  # no clip in the Source monitor
@@ -12019,7 +12111,7 @@ def test_keys_given_to_qt_run_commands_run_them(app, fake_engine: Path, tmp_path
 
 
 def test_shortcut_recorder_refuses_the_meta_key():
-    """A chord with Meta (Super / Windows) can't be saved: the engine's chords don't have it, and
+    """A chord with Meta (Super) can't be saved: the engine's chords don't have it, and
     saving it without would bind the bare key (Codex review on #214)."""
     from cfa4_qt.panels.shortcuts import chord_of
 
@@ -16155,6 +16247,7 @@ def test_dcp_validation_window_shows_package_structure(app):
             {"id": "u1", "path": "cpl.xml", "state": "file", "size": 120, "packingList": False},
             {"id": "u2", "path": "pcm_1.mxf", "state": "missing", "size": None, "packingList": False},
             {"id": "u3", "path": "pkl.xml", "state": "file", "size": 90, "packingList": True},
+            {"id": "u4", "path": "pic.mxf", "state": "file", "size": 5, "packingList": False},
         ],
         "compositions": [
             {
@@ -16170,7 +16263,21 @@ def test_dcp_validation_window_shows_package_structure(app):
                                     "duration": 5,
                                     "language": "en",
                                     "markers": [{"label": "FFOC", "offset": 1}],
-                                }
+                                    "track": True,
+                                    "edit_rate": "24 1",
+                                    "encrypted": False,
+                                },
+                                {
+                                    "kind": "MainPicture",
+                                    "file": "pic.mxf",
+                                    "duration": 5,
+                                    "track": True,
+                                    "edit_rate": "24 1",
+                                    "frame_rate": "24 1",
+                                    "screen_aspect_ratio": {"Decimal": "1.85"},
+                                    "encrypted": True,
+                                },
+                                {"kind": "MainMarkers", "track": False},
                             ]
                         }
                     ],
@@ -16180,6 +16287,20 @@ def test_dcp_validation_window_shows_package_structure(app):
         "security": {
             "signedDocuments": [{"document": "cpl.xml", "kind": "composition"}],
             "encryptedAssets": [{"composition": "cpl.xml", "keyId": "urn:uuid:k"}],
+            "certificateChains": [
+                {
+                    "document": "cpl.xml",
+                    "kind": "composition",
+                    "signatureVerifies": False,
+                    "signatureProblem": "digest differs",
+                    "chainProblem": "the issuer of CS.x is not in KeyInfo",
+                    "chain": [
+                        {"role": "signer", "subject": "CS.x", "issuer": ".ca", "serial": "7", "notAfter": "2031-01-02T00:00:00+00:00", "validNow": False, "thumbprint": "ab" * 20},
+                        {"role": "root", "subject": ".ca", "serial": "1", "notAfter": "2040-01-02T00:00:00+00:00", "validNow": True, "thumbprint": "cd" * 20},
+                    ],
+                },
+                {"document": "pkl.xml", "kind": "packingList", "error": "not XML", "chain": []},
+            ],
         },
     }
     engine = Engine()
@@ -16212,8 +16333,8 @@ def test_dcp_validation_window_shows_package_structure(app):
         ok(info, None)
 
         top = dlg.package.topLevelItem(0)
-        assert top.text(0) == "ASSETMAP.xml" and top.childCount() == 3
-        by_name = {top.child(i).text(0): top.child(i) for i in range(3)}
+        assert top.text(0) == "ASSETMAP.xml" and top.childCount() == 4
+        by_name = {top.child(i).text(0): top.child(i) for i in range(4)}
         assert by_name["pcm_1.mxf"].text(3) != by_name["cpl.xml"].text(3)
         assert by_name["pkl.xml"].text(1) != by_name["pcm_1.mxf"].text(1)
         assert by_name["cpl.xml"].text(1) != by_name["pcm_1.mxf"].text(1)  # a composition is no track file
@@ -16221,12 +16342,42 @@ def test_dcp_validation_window_shows_package_structure(app):
         assert comp.text(0) == "Short"
         asset = comp.child(0).child(0)
         assert asset.text(0) == "pcm_1.mxf" and asset.text(1) == "MainSound" and asset.child(0).text(0) == "FFOC"
-        assert dlg.security.topLevelItem(0).childCount() == 1 and dlg.security.topLevelItem(1).childCount() == 1
+        assert dlg.security.topLevelItem(0).childCount() == 1 and dlg.security.topLevelItem(2).childCount() == 1
+
+        # the Details tab: picture and sound assets with what the CPL says, not the markers asset
+        assert dlg.tabs.indexOf(dlg.details) >= 0 and dlg.details.objectName() == "dcpval.details"
+        dcomp = dlg.details.topLevelItem(0)
+        groups = {dcomp.child(i).text(0): dcomp.child(i) for i in range(dcomp.childCount())}
+        assert len(groups) == 2 and sum(g.childCount() for g in groups.values()) == 2
+        rows = {g.child(0).text(0): g.child(0) for g in groups.values()}
+        assert rows["pic.mxf"].text(3) == "24 1" and rows["pic.mxf"].text(4) == "1.85"
+        assert rows["pic.mxf"].text(7) != rows["pcm_1.mxf"].text(7)  # encrypted or not
+        assert rows["pcm_1.mxf"].text(6) == "en"
+
+        # the Security tab: the certificate chain, signer first, with what is wrong
+        chains = dlg.security.topLevelItem(1)
+        assert chains.childCount() == 2
+        doc = chains.child(0)
+        assert doc.text(0) == "cpl.xml" and "digest differs" in doc.text(1)
+        assert "KeyInfo" in doc.child(0).text(0)  # the chain problem comes first
+        signer, root = doc.child(1), doc.child(2)
+        assert signer.text(0) == "CS.x" and signer.text(2) == "2031-01-02" and signer.text(3) == "ab" * 20
+        assert root.text(0) == ".ca" and root.text(1) != signer.text(1)
+        assert signer.child(0).text(1) == "7"
+        assert "not XML" in chains.child(1).text(1)
 
         # double-click on the finding: the package tree shows the file it names
         dlg.tabs.setCurrentWidget(dlg.findings)
         dlg._jump_to_finding(0, 0)
         assert dlg.tabs.currentWidget() is dlg.package and dlg.package.currentItem().text(0) == "pcm_1.mxf"
+        # Enter does the same, and a finding that names only an asset id finds the asset's file
+        dlg.findings.setRowCount(2)
+        from PySide6.QtWidgets import QTableWidgetItem
+
+        dlg.findings.setItem(1, 2, QTableWidgetItem("u4"))
+        dlg.tabs.setCurrentWidget(dlg.findings)
+        dlg._jump_to_finding(1, 0)
+        assert dlg.tabs.currentWidget() is dlg.package and dlg.package.currentItem().text(0) == "pic.mxf"
 
         # a failed structure read only says so
         dlg._package_failed("boom")

@@ -151,7 +151,7 @@ def test_arrange_orders_the_groups_and_adds_the_qt_only_pages() -> None:
     assert [(g["id"] if g else None, [c["id"] for c in pages]) for g, pages in sections] == [
         ("general", ["general", "orphan"]),  # a page of an unknown group goes under General
         ("media", ["media", "decoding", "playback"]),
-        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]),
+        ("hardware", ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "surfaces", "memory", "systemComponents"]),
     ]
     decoding = sections[1][1][1]
     keys = [r["field"]["key"] for r in decoding["rows"] if r["type"] == "field"]
@@ -181,6 +181,15 @@ def test_reports_parse_odd_answers() -> None:
         Codecs.parse({"codecs": {}})
 
 
+def test_amd_assessment_is_parsed_and_old_engines_have_none() -> None:
+    assert Hardware.parse(HARDWARE).amd is None  # an engine without the field
+    raw = {**HARDWARE, "amd": {"assessment": {"availability": "gpu_experimental", "amd_gpus": 1, "reason": "ok"}, "rocm": {"version": "7.1.0"}}}
+    amd = Hardware.parse(raw).amd
+    assert amd is not None and (amd.availability, amd.amd_gpus, amd.version) == ("gpu_experimental", 1, "7.1.0")
+    assert Hardware.parse({**HARDWARE, "amd": {"assessment": {"availability": "bogus"}}}).amd is None
+    assert Hardware.parse({**HARDWARE, "amd": "x"}).amd is None
+
+
 def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
     ids = tmp_path / "pci.ids"
     ids.write_text("# comment\n1002  Advanced Micro Devices, Inc. [AMD/ATI]\n\t73bf  Navi 21\n\t\t1002 0e3a  sub\n10de  NVIDIA Corporation\n")
@@ -193,7 +202,7 @@ def test_pci_names_come_from_the_system_list(tmp_path: Path) -> None:
 
 def test_the_list_shows_group_headings_with_their_pages(app: Any) -> None:
     d = PreferencesDialog(None, StubEngine(), "general")
-    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "memory", "systemComponents"]
+    assert listed(d) == ["#general", "general", "orphan", "#media", "media", "decoding", "playback", "#hardware", "hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi", "surfaces", "memory", "systemComponents"]
     assert find(d, QtWidgets.QLabel, "settings.group.hardware").text() == "Hardware & Devices"
     # the reports are asked for only when their page opens
     assert not [m for m, _p in d.engine.sent if m in ("hardware.inventory", "codecs.capabilities")]

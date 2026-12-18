@@ -4223,6 +4223,16 @@ export.summary	Low	laag
 	Clear Legibility Markers	Leesbaarheidsmarkeringen wissen
 	Text legibility: no problems found	Leesbaarheid van tekst: geen problemen gevonden
 	Text legibility: {count} problems marked on the timeline (orange markers)	Leesbaarheid van tekst: {count} problemen gemarkeerd op de tijdlijn (oranje markeringen)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Verticale sync-rol
+	Rolls per Second	Rollen per seconde
+	Bar Height	Hoogte van de syncbalk
+	Tear	Scheur
+	TV Reception	Tv-ontvangst
+	Ghost Offset	Spookbeeldverschuiving
+	Ghost Strength	Spookbeeldsterkte
+	Interference	Interferentie
+	Old TV	Oude tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreductie
 	Bits per Channel	Bits per kanaal
@@ -4253,6 +4263,17 @@ export.summary	Low	laag
 	Tiles	Tegels
 	Band Direction	Richting van banden
 	Jitter Direction	Richting van jitter
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Beeldsprong
+	Jumps per Second	Sprongen per seconde
+	Wave Jitter	Golfjitter
+	Line Block	Lijnblokken
+	Band Height	Bandhoogte
+	Analog Noise	Analoge ruis
+	Digital Stripe	Digitale streep
+	Density	Dichtheid
+	Stripe Height	Streephoogte
+	Color Intensity	Kleurintensiteit
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftoon
 	Dither	Dithering
@@ -4647,6 +4668,13 @@ export.summary	Low	laag
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	pagina {page}: grafische sjabloon “{template}” heeft geen veld voor alle tekst van het blok; de rest wordt weggelaten
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	pagina {page}: sjabloonveld “{control}” → “{part}” wordt niet gebruikt (geen tekstbesturing met die naam, of geen kop, hoofdtekst of staart)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	pagina {page}: afbeeldingen worden weggelaten op titel-, openings-, hoofdstuk- en onderbalkpagina’s
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stotteren
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Fragmentlengte
+	Probability	Waarschijnlijkheid
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatische kleur
 	Auto Contrast	Automatisch contrast
@@ -4656,6 +4684,9 @@ export.summary	Low	laag
 	Black Clip	Zwart afkappen
 	White Clip	Wit afkappen
 	Snap Neutral Midtones	Neutrale middentonen
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Naar onderen
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verplaatst een 2,39:1-beeld met zwarte balken naar de onderkant van het frame: beide zwarte balken boven, ruimte voor ondertitels
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% linksboven
 	Picture-in-picture: 35 % scale in the upper left	Beeld-in-beeld: 35 % schaal linksboven
@@ -4667,6 +4698,11 @@ export.summary	Low	laag
 	Split screen: the middle half of the picture fills the left half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de linkerhelft van het frame
 	Split Screen Right	Gesplitst scherm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de rechterhelft van het frame
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotoon
+	Gradient Map	Verloop toewijzen
+	Night Vision	Nachtzicht
+	Midtone Color	Middentoonkleur
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Sterkte scanlijnen
@@ -4693,6 +4729,13 @@ export.summary	Low	laag
 	Lower Threshold	Ondergrens
 	Upper Threshold	Bovengrens
 	Ascending	Oplopend
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Sterstralen
+	Diffraction	Diffractie
+	Light Trails	Lichtsporen
+	Trail Length	Spoorlengte
+	Neon	Neon
+	Hue Drift	Tintverschuiving
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tijdelijke ruisonderdrukking
 	Frames Each Side	Frames aan elke kant
@@ -4844,6 +4887,8 @@ export.summary	Low	laag
 	24-bit	24-bits
 	32-bit float	32-bits drijvende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu
@@ -4852,6 +4897,11 @@ export.summary	Low	laag
 	Encode Resolution	Coderingsresolutie
 	Half	Half
 	Quarter	Kwart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Snelle glitch
+	Kaleidoscope Mirror	Caleidoscoopspiegel
+	Glitch Amount	Glitch-sterkte
+	Channel Shift	Kanaalverschuiving
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-bloei
 	Start Time (seconds)	Begintijd (seconden)
@@ -5216,6 +5266,8 @@ export.summary	Low	laag
 	DVD menu	Dvd-menu
 	Menu title	Menutitel
 	Chapter menu	Hoofdstukkenmenu
+	DVD subtitles	DVD-ondertitels
+	Subtitle language (en)	Taal van de ondertitels (en)
 	System	Systeem
 	Locations	Locaties
 	External Programs	Externe programma’s
@@ -5887,3 +5939,145 @@ export.summary	Low	laag
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
 # F10-C19b: media layer
 	New Media Layer	Nieuwe medialaag
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-muis
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statussen
+	All types	Alle typen
+	All vendors	Alle fabrikanten
+	Best effort	Naar beste vermogen
+	Blocked: see the reason above.	Geblokkeerd: zie de reden hierboven.
+	Blocked: {reason}	Geblokkeerd: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Compatibiliteit
+	Connection	Verbinding
+	Control surface	Bedieningspaneel
+	Controller Devices	Controllerapparaten
+	Controller Devices…	Controllerapparaten…
+	Dial / key pad	Draaiknop / toetsenblok
+	In use by another program	In gebruik door een ander programma
+	Indirect (system driver)	Indirect (systeemstuurprogramma)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-toetsenblok
+	Last test	Laatste test
+	Loading the device catalogue…	Apparaatcatalogus laden…
+	Model dependent	Afhankelijk van het model
+	Network controller	Netwerkcontroller
+	No feature is listed for this model yet.	Voor dit model is nog geen functie vermeld.
+	No hardware test report yet.	Nog geen hardwaretestrapport.
+	Only part of it is verified by a hardware test report.	Slechts een deel is geverifieerd door een hardwaretestrapport.
+	Partial	Gedeeltelijk
+	Partially verified	Gedeeltelijk geverifieerd
+	Pedal	Pedaal
+	Phase	Fase
+	Planned	Gepland
+	Re-verification needed: the report is for another adapter version.	Opnieuw verifiëren nodig: het rapport is voor een andere adapterversie.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Alleen-lezen: elk apparaat dat CFA4 plant of ondersteunt, aangesloten of niet. De status wordt berekend uit hardwaretestrapporten.
+	Reason	Reden
+	Search by name…	Zoeken op naam…
+	Status: {status} · Goal: {goal}	Status: {status} · Doel: {goal}
+	The adapter does not offer this feature.	De adapter biedt deze functie niet aan.
+	The device catalogue could not be read: {error}	De apparaatcatalogus kon niet worden gelezen: {error}
+	This engine does not offer the device catalogue.	Deze engine biedt de apparaatcatalogus niet aan.
+	USB	USB
+	Unavailable	Niet beschikbaar
+	Unsupported	Niet ondersteund
+	Verified	Geverifieerd
+	Verified with firmware {firmware}.	Geverifieerd met firmware {firmware}.
+	Virtual device	Virtueel apparaat
+	none yet	nog niet
+	{shown} of {total} device(s)	{shown} van {total} apparaat/apparaten
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certificaatketens
+	Signer	Ondertekenaar
+	Intermediate	Tussenliggend
+	Root	Basis
+	Valid until	Geldig tot
+	Thumbprint	Vingerafdruk
+	Edit rate	Montagesnelheid
+	Aspect ratio	Beeldverhouding
+	Encrypted	Versleuteld
+	Signature verifies	Handtekening is geldig
+	Signature does not verify: {error}	Handtekening is ongeldig: {error}
+	Chain problem: {error}	Probleem in de keten: {error}
+	Issuer	Uitgever
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferentie-runtime
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimenteel, alleen voor experts. Dit start een lokale inferentie-engine van derden op deze computer. Gebruik het alleen als u begrijpt wat dat betekent voor geheugen, schijfruimte en beveiliging.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: niet geïnstalleerd. De runtime staat uit en kan hier nog niet worden ingeschakeld.
+	Enable the local inference runtime	De lokale inferentie-runtime inschakelen
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimenteel, niet geverifieerd: tekstgeneratie, chat, beeldbegrip, gestructureerde extractie.
+	Not available: embeddings, audio and video.	Niet beschikbaar: embeddings, audio en video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	De engine draait als apart proces dat op deze computer alleen door deze toepassing bereikbaar is. Tijdens het draaien heeft hij geen netwerktoegang, stuurt hij geen telemetrie en downloadt hij geen modellen. Alleen modelbestanden die u zelf aanlevert worden gebruikt.
+	Models are managed in the Model Manager, not here.	Modellen worden beheerd in de Modelbeheerder, niet hier.
+# F10-C19c: layer groups
+	Stagger	Getrapt
+	Choose…	Kiezen…
+	File:	Bestand:
+	Item:	Item:
+	Importing…	Importeren…
+	Import External File	Extern bestand importeren
+	Import External File…	Extern bestand importeren…
+	Show origins	Herkomst tonen
+	HLS ABR ladder	HLS ABR-ladder
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-ladder: H.264 in 1080p, 720p, 480p en 360p (6, 3, 1,5 en 0,8 Mbps), AAC 160 kbps, segmenten van 6 seconden; versies die hoger zijn dan de sequentie worden weggelaten
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Scherm voor afspelen op volledig scherm
+	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
+	When a camera card is inserted	Als een camerakaart wordt geplaatst
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Wit, met omlijning
+	White on a dark box	Wit op donker vlak
+	Yellow, outlined	Geel, met omlijning
+	Make Captions	Ondertitels maken
+	Transcribing…	Bezig met transcriberen…
+	{count} captions	Ondertitels: {count}
+	No captions yet	Nog geen ondertitels
+	Make Quick Clip Captions	Ondertitels voor snelle clip maken
+	Quick Clip Caption Style	Ondertitelstijl van snelle clip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-versnelling: beschikbaar met deze GPU (experimenteel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-versnelling: alleen CPU (ROCm-runtime niet bruikbaar)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: niet geïnstalleerd. De runtime staat uit.
+	Status: installed and off.	Status: geïnstalleerd en uit.
+	Status: running.	Status: actief.
+	I understand the warning above and want to use the runtime.	Ik begrijp de waarschuwing hierboven en wil de runtime gebruiken.
+	No sound folder	Geen geluidenmap
+	Search sounds	Geluiden zoeken
+	Place at playhead	Op de afspeelkop plaatsen
+	{n} sounds loaded.	{n} geluiden geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} geluiden geweigerd (eerste: {id}: {reason}).
+	{n} sounds	{n} geluiden
+	Licence: {spdx}	Licentie: {spdx}
+	Source: {source}	Bron: {source}
+	Credit: {credit}	Naamsvermelding: {credit}
+	Sound Effects	Geluidseffecten
+	No style folder	Geen stijlenmap
+	No style	Geen stijl
+	Open styles…	Stijlen openen…
+	{n} styles loaded.	{n} stijlen geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Streamkopie
+	Stream Copy failed.	Streamkopie mislukt.
+	Bit-exact	Bitgetrouw
+	Compatible	Compatibel
+	MPEG-TS profile	MPEG-TS-profiel
+	Preserve	Behouden
+	Verify	Controleren
+	Copying…	Kopiëren…
+	Cancelling…	Annuleren…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Servicenaam
+	Service provider	Serviceprovider
+	Timestamps	Tijdstempels
+	HSL Qualifier	HSL-kwalificatie
+	Lightness Min	Minimale helderheid
+	Lightness Max	Maximale helderheid
+	Keep Selection	Selectie behouden
+	Remove Selection	Selectie verwijderen
+	Matte View	Matweergave

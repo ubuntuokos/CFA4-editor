@@ -5,7 +5,7 @@ The window borrows the full editor's Program monitor while it is open (the same 
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
 quick clip's clips (cut, delete, order), the step list (Trim → Captions → Audio → Export; F1 enables
-Trim and Export, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
+Trim and Export, F2 the Captions step, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
 Every interactive widget has an automation id (``quickClip.*``).
 """
@@ -36,11 +36,15 @@ from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from .model import (
     ASPECTS,
+    CAPTION_STYLES,
     DEFAULT_ZONE,
     FIT_MODES,
     STEP_LABELS,
+    CaptionLine,
     Narration,
     QuickState,
+    caption_text_request,
+    captions_request,
     clip_at,
     fit_request,
     parse_state,
@@ -102,6 +106,7 @@ class QuickClipWindow(QWidget):
         self.monitor: QWidget | None = None
         self._quitting = False
         self._refresh_due = False
+        self._transcribing = False
 
         # ----- top bar -----
         self.open_button = self._button("quickClip.openMedia", tr("Open…"), self.choose_media)
@@ -150,12 +155,7 @@ class QuickClipWindow(QWidget):
         self.pages = QStackedWidget(self)
         self.pages.setObjectName("quickClip.stepPages")
         self.pages.addWidget(self._trim_page())
-        self.pages.addWidget(
-            self._later_page(
-                "quickClip.captionsPage",
-                tr("Comes in a later version of the quick mode"),
-            )
-        )
+        self.pages.addWidget(self._captions_page())
         self.pages.addWidget(self._audio_page())
         self.pages.addWidget(self._export_page())
         side = QWidget(self)
@@ -216,11 +216,35 @@ class QuickClipWindow(QWidget):
         v.addStretch(1)
         return page
 
-    def _later_page(self, oid: str, text: str) -> QWidget:
-        page = QLabel(text, self)
-        page.setObjectName(oid)
-        page.setWordWrap(True)
-        page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+    def _captions_page(self) -> QWidget:
+        """Captions (F2): one button transcribes and captions in a phone-readable style; the style
+        can be changed afterwards, and a caption's text edited."""
+        page = QWidget(self)
+        page.setObjectName("quickClip.captionsPage")
+        self.caption_style = QComboBox(page)
+        self.caption_style.setObjectName("quickClip.captionStyle")
+        for style, label in CAPTION_STYLES.items():
+            self.caption_style.addItem(tr(label), style)
+        self.caption_style.activated.connect(self._caption_style_chosen)
+        self.make_captions_button = self._button("quickClip.makeCaptions", tr("Make Captions"), self.make_captions)
+        self.captions_status = QLabel(page)
+        self.captions_status.setObjectName("quickClip.captionsStatus")
+        self.captions_status.setWordWrap(True)
+        self.caption_list = QListWidget(page)
+        self.caption_list.setObjectName("quickClip.captionList")
+        self.caption_list.currentRowChanged.connect(self._caption_chosen)
+        self.caption_text = QPlainTextEdit(page)
+        self.caption_text.setObjectName("quickClip.captionText")
+        self.caption_text.setMaximumHeight(64)
+        self.caption_apply_button = self._button("quickClip.applyCaptionText", tr("Apply"), self.apply_caption_text)
+        v = QVBoxLayout(page)
+        v.addWidget(QLabel(tr("Style"), page))
+        v.addWidget(self.caption_style)
+        v.addWidget(self.make_captions_button)
+        v.addWidget(self.captions_status)
+        v.addWidget(self.caption_list, 1)
+        v.addWidget(self.caption_text)
+        v.addWidget(self.caption_apply_button)
         return page
 
     def _audio_page(self) -> QWidget:
@@ -389,6 +413,7 @@ class QuickClipWindow(QWidget):
             self.narration.addItem(f"{words} · {seconds_label(n.speech)} / {clip}", n.clip)
             if chosen is not None and n.clip == chosen.clip:
                 self.narration.setCurrentIndex(self.narration.count() - 1)
+        self._show_captions(state)
         for row in range(self.steps.count()):
             item = self.steps.item(row)
             sid = str(item.data(CLIP_ROLE))
@@ -411,6 +436,8 @@ class QuickClipWindow(QWidget):
         self.add_narration_button.setEnabled(self.state.sequence is not None)
         self.fit_button.setEnabled(has_narration)
         self.editor_button.setEnabled(self.state.sequence is not None)
+        self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
 
     def selected_clip(self) -> int | None:
         item = self.clips.currentItem()
@@ -581,3 +608,87 @@ class QuickClipWindow(QWidget):
             self._done(command, result)
 
         self.engine.execute(command, params, on_reply=applied, on_error=self._fit_failed)
+
+    # ----- captions (F2) -----
+    def _show_captions(self, state: QuickState) -> None:
+        if state.caption_style is not None:
+            i = self.caption_style.findData(state.caption_style)
+            if i >= 0:
+                self.caption_style.setCurrentIndex(i)
+        chosen = self.chosen_caption()
+        self.caption_list.blockSignals(True)
+        self.caption_list.clear()
+        for c in state.captions:
+            item = QListWidgetItem(f"{seconds_label(c.start)}  {c.text.replace(chr(10), ' ')}")
+            item.setData(CLIP_ROLE, c.caption)
+            self.caption_list.addItem(item)
+            if chosen is not None and c.caption == chosen.caption:
+                self.caption_list.setCurrentItem(item)
+        self.caption_list.blockSignals(False)
+        if not self._transcribing:
+            self.captions_status.setText(
+                fmt("{count} captions", count=len(state.captions))
+                if state.caption_track is not None
+                else tr("No captions yet")
+            )
+
+    def chosen_caption(self) -> CaptionLine | None:
+        item = self.caption_list.currentItem()
+        value = item.data(CLIP_ROLE) if item is not None else None
+        return next((c for c in self.state.captions if c.caption == value), None)
+
+    def _caption_chosen(self, _row: int) -> None:
+        c = self.chosen_caption()
+        self.caption_text.setPlainText(c.text if c is not None else "")
+        self._update_buttons()
+        if c is not None:
+            self.run("playhead.set", {"time": c.start})
+
+    def make_captions(self) -> None:
+        """Transcribe and caption: with an installed speech model at once; else the model's licence
+        and download first (G19: the model is never bundled, never fetched without the user's yes)."""
+        from ..speech_model_dialog import SpeechModelDialog
+        from ..speech_models import plan_transcribe
+
+        style = str(self.caption_style.currentData() or "")
+
+        def start(model_id: str | None) -> None:
+            command, params = captions_request(style, model_id)
+            self._transcribing = True
+            self.captions_status.setText(tr("Transcribing…"))
+            self._update_buttons()
+
+            def made(result: Any, _b: bytes | None) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                count = result.get("captions") if isinstance(result, dict) else None
+                self.captions_status.setText(fmt("{count} captions", count=count if isinstance(count, int) else 0))
+                self._done(command, result)
+
+            def failed(message: str) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                self.captions_status.setText(str(message))
+                self._failed(message)
+
+            self.engine.execute(command, params, on_reply=made, on_error=failed)
+
+        def models(record: Any, _b: bytes | None) -> None:
+            action, model = plan_transcribe(record)
+            if action == "download" and model is not None:
+                SpeechModelDialog(self.engine, model, start, self).open()
+            else:
+                start(str(model["id"]) if model else None)
+
+        self.engine.execute("transcript.models", {}, on_reply=models, on_error=lambda _m: start(None))
+
+    def _caption_style_chosen(self, _index: int) -> None:
+        style = str(self.caption_style.currentData() or "")
+        if self.state.caption_track is not None and style and style != self.state.caption_style:
+            self.run("quickClip.captionStyle", {"style": style})
+
+    def apply_caption_text(self) -> None:
+        c = self.chosen_caption()
+        request = caption_text_request(c, self.caption_text.toPlainText()) if c is not None else None
+        if request is not None:
+            self.run(*request)

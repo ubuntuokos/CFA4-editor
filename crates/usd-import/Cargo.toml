@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-usd-import"
+description = "Host side of the OpenUSD import worker (layer L1, plan CFA4-OPENUSD-3D-001, U2): runs workers/usd-import as a separate confined process, parses its scene description into a cfa4-model3d Scene3d, never lets a worker failure reach the engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+cfa4-model3d = { workspace = true }
+cfa4-usd-probe = { workspace = true }
+thiserror = { workspace = true }

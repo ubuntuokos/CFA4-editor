@@ -4226,6 +4226,16 @@ export.summary	Low	žema
 	Clear Legibility Markers	Išvalyti įskaitomumo žymes
 	Text legibility: no problems found	Teksto įskaitomumas: problemų nerasta
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksto įskaitomumas: laiko juostoje pažymėta problemų: {count} (oranžinės žymės)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalus sinchronizacijos slinkimas
+	Rolls per Second	Slinkimai per sekundę
+	Bar Height	Sinchronizacijos juostos aukštis
+	Tear	Plyšys
+	TV Reception	TV priėmimas
+	Ghost Offset	Šmėklos poslinkis
+	Ghost Strength	Šmėklos stiprumas
+	Interference	Trukdžiai
+	Old TV	Senas televizorius
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitų mažinimas
 	Bits per Channel	Bitų kanalui
@@ -4256,6 +4266,17 @@ export.summary	Low	žema
 	Tiles	Plytelės
 	Band Direction	Juostų kryptis
 	Jitter Direction	Drebėjimo kryptis
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Vaizdo šuolis
+	Jumps per Second	Šuoliai per sekundę
+	Wave Jitter	Banguotas drebėjimas
+	Line Block	Eilučių blokai
+	Band Height	Juostos aukštis
+	Analog Noise	Analoginis triukšmas
+	Digital Stripe	Skaitmeninė juosta
+	Density	Tankis
+	Stripe Height	Skaitmeninės juostos aukštis
+	Color Intensity	Spalvos intensyvumas
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pustonis
 	Dither	Taškavimas
@@ -4650,6 +4671,13 @@ export.summary	Low	žema
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page} puslapis: grafikos šablone „{template}“ nėra lauko visam bloko tekstui; likusi dalis praleidžiama
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page} puslapis: šablono laukas „{control}“ → „{part}“ nenaudojamas (tokio teksto valdiklio nėra arba tai ne antraštė, tekstas ar pabaiga)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page} puslapis: titulo, pradinių titrų, skyriaus ir apatinės juostos puslapiuose paveikslėliai praleidžiami
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitų trupintuvas
+	Stutter	Mikčiojimas
+	Downsample	Diskretizacijos mažinimas
+	Period	Periodas
+	Slice Length	Atkarpos ilgis
+	Probability	Tikimybė
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatinė spalva
 	Auto Contrast	Automatinis kontrastas
@@ -4659,6 +4687,9 @@ export.summary	Low	žema
 	Black Clip	Juodos apkirpimas
 	White Clip	Baltos apkirpimas
 	Snap Neutral Midtones	Neutralūs vidutiniai tonai
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nuleisti žemyn
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Perkelia 2,39:1 vaizdą su juodomis juostomis į kadro apačią: abi juodos juostos viršuje, lieka vietos subtitrams
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35 % viršuje kairėje
 	Picture-in-picture: 35 % scale in the upper left	Vaizdas vaizde: 35 % mastelis viršuje kairėje
@@ -4670,6 +4701,11 @@ export.summary	Low	žema
 	Split screen: the middle half of the picture fills the left half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo kairiąją kadro pusę
 	Split Screen Right	Padalytas ekranas dešinėje
 	Split screen: the middle half of the picture fills the right half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo dešiniąją kadro pusę
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvitonis
+	Gradient Map	Gradiento žemėlapis
+	Night Vision	Naktinis matymas
+	Midtone Color	Vidutinių tonų spalva
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skleidimo linijų stiprumas
@@ -4696,6 +4732,13 @@ export.summary	Low	žema
 	Lower Threshold	Apatinė riba
 	Upper Threshold	Viršutinė riba
 	Ascending	Didėjančiai
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Žvaigždės spinduliai
+	Diffraction	Difrakcija
+	Light Trails	Šviesos pėdsakai
+	Trail Length	Pėdsako ilgis
+	Neon	Neonas
+	Hue Drift	Atspalvio dreifas
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Laikinis triukšmo šalinimas
 	Frames Each Side	Kadrų kiekvienoje pusėje
@@ -4847,6 +4890,8 @@ export.summary	Low	žema
 	24-bit	24 bitų
 	32-bit float	32 bitų slankusis kablelis
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Gedimo trūktelėjimas
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Liekana
@@ -4855,6 +4900,11 @@ export.summary	Low	žema
 	Encode Resolution	Kodavimo raiška
 	Half	Pusė
 	Quarter	Ketvirtis
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Greitas gedimas
+	Kaleidoscope Mirror	Kaleidoskopo veidrodis
+	Glitch Amount	Gedimo stiprumas
+	Channel Shift	Kanalų poslinkis
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh žydėjimas
 	Start Time (seconds)	Pradžios laikas (sekundės)
@@ -5219,6 +5269,8 @@ export.summary	Low	žema
 	DVD menu	DVD meniu
 	Menu title	Meniu pavadinimas
 	Chapter menu	Skyrių meniu
+	DVD subtitles	DVD subtitrai
+	Subtitle language (en)	Subtitrų kalba (en)
 	System	Sistema
 	Locations	Vietos
 	External Programs	Išorinės programos
@@ -5890,3 +5942,145 @@ export.summary	Low	žema
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
 # F10-C19b: media layer
 	New Media Layer	Naujas medijos sluoksnis
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D pelė
+	Adapter: {adapter}	Adapteris: {adapter}
+	All statuses	Visos būsenos
+	All types	Visi tipai
+	All vendors	Visi gamintojai
+	Best effort	Pagal galimybes
+	Blocked: see the reason above.	Užblokuota: žr. aukščiau nurodytą priežastį.
+	Blocked: {reason}	Užblokuota: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Suderinamumas
+	Connection	Ryšys
+	Control surface	Valdymo pultas
+	Controller Devices	Valdiklių įrenginiai
+	Controller Devices…	Valdiklių įrenginiai…
+	Dial / key pad	Ratukas / klavišų pultas
+	In use by another program	Naudoja kita programa
+	Indirect (system driver)	Netiesioginis (sistemos tvarkyklė)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD klavišų pultas
+	Last test	Paskutinis testas
+	Loading the device catalogue…	Įkeliamas įrenginių katalogas…
+	Model dependent	Priklauso nuo modelio
+	Network controller	Tinklo valdiklis
+	No feature is listed for this model yet.	Šiam modeliui funkcijų dar nėra.
+	No hardware test report yet.	Aparatinės įrangos testo ataskaitos dar nėra.
+	Only part of it is verified by a hardware test report.	Tik dalį patvirtina aparatinės įrangos testo ataskaita.
+	Partial	Dalinis
+	Partially verified	Iš dalies patvirtinta
+	Pedal	Pedalas
+	Phase	Fazė
+	Planned	Planuojama
+	Re-verification needed: the report is for another adapter version.	Reikia patikrinti iš naujo: ataskaita skirta kitai adapterio versijai.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Tik skaitymui: visi įrenginiai, kuriuos CFA4 planuoja arba palaiko, prijungti ar ne. Būsena apskaičiuojama pagal aparatinės įrangos testo ataskaitas.
+	Reason	Priežastis
+	Search by name…	Ieškoti pagal pavadinimą…
+	Status: {status} · Goal: {goal}	Būsena: {status} · Tikslas: {goal}
+	The adapter does not offer this feature.	Adapteris šios funkcijos nesiūlo.
+	The device catalogue could not be read: {error}	Įrenginių katalogo nepavyko perskaityti: {error}
+	This engine does not offer the device catalogue.	Šis variklis įrenginių katalogo nesiūlo.
+	USB	USB
+	Unavailable	Nepasiekiama
+	Unsupported	Nepalaikoma
+	Verified	Patvirtinta
+	Verified with firmware {firmware}.	Patvirtinta su programine įranga {firmware}.
+	Virtual device	Virtualus įrenginys
+	none yet	dar nėra
+	{shown} of {total} device(s)	{shown} iš {total} įrenginių
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikatų grandinės
+	Signer	Pasirašantysis
+	Intermediate	Tarpinis
+	Root	Šakninis
+	Valid until	Galioja iki
+	Thumbprint	Kontrolinis kodas
+	Edit rate	Montavimo dažnis
+	Aspect ratio	Vaizdo formatas
+	Encrypted	Užšifruota
+	Signature verifies	Parašas galioja
+	Signature does not verify: {error}	Parašas negalioja: {error}
+	Chain problem: {error}	Grandinės problema: {error}
+	Issuer	Išdavėjas
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Išvadų vykdymo aplinka
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentinė, tik ekspertams. Tai šiame kompiuteryje paleidžia vietinį trečiosios šalies išvadų variklį. Naudokite tik jei suprantate, ką tai reiškia atminčiai, disko vietai ir saugumui.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Būsena: neįdiegta. Vykdymo aplinka išjungta ir iš čia jos dar negalima įjungti.
+	Enable the local inference runtime	Įjungti vietinę išvadų vykdymo aplinką
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentinė, nepatikrinta: teksto generavimas, pokalbis, vaizdų supratimas, struktūrizuotas išgavimas.
+	Not available: embeddings, audio and video.	Nepasiekiama: įterpiniai, garsas ir vaizdo įrašai.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Variklis veikia kaip atskiras procesas, kurį šiame kompiuteryje pasiekti gali tik ši programa. Veikdamas jis neturi prieigos prie tinklo, nesiunčia telemetrijos ir neatsisiunčia modelių. Naudojami tik jūsų pačių pateikti modelių failai.
+	Models are managed in the Model Manager, not here.	Modeliai tvarkomi Modelių tvarkytuvėje, o ne čia.
+# F10-C19c: layer groups
+	Stagger	Laipsniškas vėlinimas
+	Choose…	Pasirinkti…
+	File:	Failas:
+	Item:	Elementas:
+	Importing…	Importuojama…
+	Import External File	Importuoti išorinį failą
+	Import External File…	Importuoti išorinį failą…
+	Show origins	Rodyti kilmę
+	HLS ABR ladder	HLS ABR kopėčios
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming kopėčios: H.264 1080p, 720p, 480p ir 360p (6, 3, 1,5 ir 0,8 Mbps), AAC 160 kbps, 6 sekundžių segmentai; už seką aukštesnės versijos praleidžiamos
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Atkūrimo visame ekrane ekranas
+	Warn when free space is below	Įspėti, kai laisvos vietos mažiau nei
+	When a camera card is inserted	Įdėjus kameros kortelę
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Balta, su kontūru
+	White on a dark box	Balta ant tamsaus fono
+	Yellow, outlined	Geltona, su kontūru
+	Make Captions	Kurti subtitrus
+	Transcribing…	Transkribuojama…
+	{count} captions	Subtitrų: {count}
+	No captions yet	Subtitrų dar nėra
+	Make Quick Clip Captions	Kurti greitojo klipo subtitrus
+	Quick Clip Caption Style	Greitojo klipo subtitrų stilius
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
+	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Būsena: neįdiegta. Vykdymo aplinka išjungta.
+	Status: installed and off.	Būsena: įdiegta ir išjungta.
+	Status: running.	Būsena: veikia.
+	I understand the warning above and want to use the runtime.	Supratau aukščiau pateiktą įspėjimą ir noriu naudoti vykdymo aplinką.
+	No sound folder	Nėra garsų aplanko
+	Search sounds	Ieškoti garsų
+	Place at playhead	Padėti ties grojimo galvute
+	{n} sounds loaded.	Įkelta garsų: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Atmesta garsų: {n} (pirmas: {id}: {reason}).
+	{n} sounds	Garsų: {n}
+	Licence: {spdx}	Licencija: {spdx}
+	Source: {source}	Šaltinis: {source}
+	Credit: {credit}	Autorystės nuoroda: {credit}
+	Sound Effects	Garso efektai
+	No style folder	Nėra stilių aplanko
+	No style	Be stiliaus
+	Open styles…	Atidaryti stilius…
+	{n} styles loaded.	Įkelta stilių: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Atmesta stilių: {n} (pirmas: {folder}: {message}).
+	Roles: {roles}	Vaidmenys: {roles}
+	Stream Copy	Srauto kopijavimas
+	Stream Copy failed.	Srauto kopijavimas nepavyko.
+	Bit-exact	Bitas į bitą
+	Compatible	Suderinama
+	MPEG-TS profile	MPEG-TS profilis
+	Preserve	Išsaugoti
+	Verify	Patikrinti
+	Copying…	Kopijuojama…
+	Cancelling…	Atšaukiama…
+	Guarantee	Garantija
+	Multiplex	Multipleksas
+	Service name	Paslaugos pavadinimas
+	Service provider	Paslaugos teikėjas
+	Timestamps	Laiko žymos
+	HSL Qualifier	HSL kvalifikatorius
+	Lightness Min	Mažiausias šviesumas
+	Lightness Max	Didžiausias šviesumas
+	Keep Selection	Išsaugoti pasirinkimą
+	Remove Selection	Pašalinti pasirinkimą
+	Matte View	Matinis rodinys

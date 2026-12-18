@@ -50,8 +50,8 @@ fn matches_ffmpeg() {
         eprintln!("skipped: luckynight-partial.rmvb is not in target/fixtures/fate/lossless-audio");
         return;
     };
-    let Ok(out) =
-        Command::new("ffmpeg").args(["-v", "error", "-i"]).arg(&file).args(["-vn", "-map", "0:a:0", "-f", "s16le", "-c:a", "pcm_s16le", "-"]).output()
+    let Some(ff) = cfa4_testkit::oracle::ffmpeg_or_skip("RALF") else { return };
+    let Ok(out) = Command::new(ff).args(["-v", "error", "-i"]).arg(&file).args(["-vn", "-map", "0:a:0", "-f", "s16le", "-c:a", "pcm_s16le", "-"]).output()
     else {
         eprintln!("skipped: no ffmpeg");
         return;

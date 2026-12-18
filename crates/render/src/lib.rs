@@ -35,6 +35,7 @@ pub mod preview;
 pub mod remix;
 pub mod scene;
 pub mod subspace;
+pub mod template;
 pub mod track;
 pub mod trajectories;
 pub mod transitions;
@@ -891,6 +892,8 @@ mod par_tests;
 
 #[cfg(test)]
 mod difference_tests;
+#[cfg(test)]
+mod hsl_qualifier_tests;
 #[cfg(test)]
 mod inner_outer_tests;
 #[cfg(test)]

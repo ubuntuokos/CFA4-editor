@@ -1,5 +1,6 @@
 //! CFA4's own Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter and Tile
-//! Jitter.
+//! Jitter, and Glitch II (CFA4-SHADERS-001 H1): Screen Jump, Wave Jitter, Line Block, Analog Noise
+//! and Digital Stripe.
 //!
 //! Bit Crush, Block Glitch, Databend and VHS are ported from glitchESP
 //! (<https://github.com/koupypavel/glitchESP>, `firmware/main/effects/fx_bitcrush.c`,
@@ -11,7 +12,10 @@
 //! work on CFA4's premultiplied linear f32 images instead of RGB565, take time from the clip
 //! instead of a frame counter, and replace fixed-size buffers with bounds checked from the
 //! (hostile) parameters. The three MIT notices are in `glitch/LICENSE-glitch-sources`; see also
-//! `docs/licensing.md` §5.
+//! `docs/licensing.md` §5. Glitch II takes only the effect ideas of the X-PostProcessing Library's
+//! `GlitchScreenJump`, `GlitchWaveJitter`, `GlitchLineBlock`, `GlitchAnalogNoise` and
+//! `GlitchDigitalStripe` (their names and what they look like); the code and the formulas are
+//! CFA4's own, drawn with the glitchESP generator above.
 //!
 //! Randomness is a pure function of (Random Seed, time step, effect stream, row or block), so a frame
 //! renders the same on every core count and every re-render.
@@ -26,6 +30,8 @@ use crate::gpufx::FxOp;
 use crate::image::Image;
 use cfa4_project::EffectInstance;
 
+pub(crate) mod tv;
+
 /// glitchESP sizes its look for a 720-pixel-wide frame; this scales it to the working width.
 const REF_W: f32 = 720.0;
 
@@ -34,6 +40,9 @@ pub const STREAM_BLOCKS: u32 = 0xB10C;
 pub const STREAM_DATABEND: u32 = 0xDA7A;
 pub const STREAM_VHS: u32 = 0x0785;
 pub const STREAM_SCAN: u32 = 0x5CA1;
+pub const STREAM_LINE_BLOCK: u32 = 0x11B0;
+pub const STREAM_NOISE: u32 = 0xA7A1;
+pub const STREAM_STRIPE: u32 = 0x57E1;
 
 /// A finite parameter value, or `fallback`.
 fn fin(v: f32, fallback: f32) -> f32 {
@@ -126,6 +135,9 @@ fn strength(e: &EffectInstance, cx: &FxCtx<'_>) -> f32 {
 /// them). Every number is clamped here, so [`FxOp::apply`] and the GPU get the same finite,
 /// bounded values.
 pub(crate) fn eval(e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Option<FxOp> {
+    if let Some(op) = tv::eval(e, cx, w, h) {
+        return Some(op);
+    }
     let (wf, hf) = (w.max(1) as f32, h.max(1) as f32);
     Some(match e.effect.as_str() {
         "bit_crush" => {
@@ -213,6 +225,52 @@ pub(crate) fn eval(e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Op
                 dy: if vertical { off } else { 0.0 },
                 tiles: fin(fv(e, "tiles", cx), 5.0).round().clamp(1.0, 50.0),
                 across: chv(e, "bands") == 0,
+            }
+        }
+        "screen_jump" => {
+            let a = (fin(fv(e, "amount", cx), 0.0) / 100.0).clamp(0.0, 1.0);
+            let rate = fin(fv(e, "rate", cx), 0.0).clamp(0.0, 1000.0);
+            // the picture slides once per jump and snaps back: the saw tooth of the jump clock
+            let saw = if rate > 0.0 { (cx.seconds * f64::from(rate)).rem_euclid(1.0) as f32 } else { 1.0 };
+            let off = fin(a * saw * strength(e, cx), 0.0).clamp(0.0, 1.0);
+            FxOp::ScreenJump { vertical: chv(e, "direction") != 0, off: if off < 1e-6 { 0.0 } else { off } }
+        }
+        "wave_jitter" => {
+            let amp = fin(fin(fv(e, "amplitude", cx), 0.0).max(0.0) * cx.px_scale * strength(e, cx), 0.0).min(wf.max(hf) * 4.0);
+            let wl = fin(fin(fv(e, "wavelength", cx), 120.0) * cx.px_scale, 1.0).clamp(1.0, 1.0e6);
+            let speed = f64::from(fin(fv(e, "speed", cx), 0.0).clamp(-1000.0, 1000.0));
+            let phase = (cx.seconds * speed).rem_euclid(1.0) * std::f64::consts::TAU;
+            let split = fin(fin(fv(e, "split", cx), 0.0).max(0.0) * cx.px_scale, 0.0).min(wf.max(hf) * 4.0);
+            FxOp::WaveJitter { vertical: chv(e, "direction") != 0, amp, inv_len: TAU / wl, phase: if phase.is_finite() { phase as f32 } else { 0.0 }, split }
+        }
+        "line_block" => {
+            let band = fin(fin(fv(e, "height", cx), 12.0) * cx.px_scale, 1.0).round().clamp(1.0, hf.max(wf)) as u32;
+            let maxd = fin(fin(fv(e, "distance", cx), 0.0).max(0.0) * cx.px_scale, 0.0).min(wf.max(hf)) as i32;
+            FxOp::LineBlock {
+                base: stream_base(seed_of(e, cx), step(cx, fv(e, "rate", cx)), STREAM_LINE_BLOCK),
+                amount: (fin(fv(e, "amount", cx), 0.0) / 100.0).clamp(0.0, 1.0),
+                band,
+                maxd,
+                color: (fin(fv(e, "color", cx), 0.0) / 100.0).clamp(0.0, 1.0),
+            }
+        }
+        "analog_noise" => {
+            let fps = if cx.frame_rate.is_finite() && cx.frame_rate > 0.0 { cx.frame_rate as f32 } else { 24.0 };
+            let base = stream_base(seed_of(e, cx), step(cx, fps), STREAM_NOISE);
+            let flicker = (fin(fv(e, "flicker", cx), 0.0) / 100.0).clamp(0.0, 1.0);
+            // one brightness roll per frame, from an index no pixel uses
+            let gain = 1.0 + (Rng(state_at(base, u32::MAX)).f() * 2.0 - 1.0) * flicker * 0.35;
+            FxOp::AnalogNoise { base, amount: (fin(fv(e, "amount", cx), 0.0) / 100.0).clamp(0.0, 1.0), mono: bv(e, "mono"), gain }
+        }
+        "digital_stripe" => {
+            let band = fin(fin(fv(e, "height", cx), 3.0) * cx.px_scale, 1.0).round().clamp(1.0, hf.max(wf)) as u32;
+            let maxd = fin(fin(fv(e, "distance", cx), 0.0).max(0.0) * cx.px_scale, 0.0).min(wf.max(hf)) as i32;
+            FxOp::DigitalStripe {
+                base: stream_base(seed_of(e, cx), step(cx, fv(e, "rate", cx)), STREAM_STRIPE),
+                density: (fin(fv(e, "density", cx), 0.0) / 100.0).clamp(0.0, 1.0),
+                band,
+                maxd,
+                intensity: (fin(fv(e, "intensity", cx), 0.0) / 100.0).clamp(0.0, 1.0),
             }
         }
         _ => return None,
@@ -579,6 +637,185 @@ pub fn tile_jitter(img: &mut Image, dx: f32, dy: f32, tiles: f32, across: bool) 
             let band = if across { py / h } else { px / w } * tiles;
             let p = if band.rem_euclid(2.0) < 1.0 { src.sample_bilinear_clamped(px + dx, py + dy) } else { src.get(x, y) };
             o.copy_from_slice(&p);
+        }
+    });
+}
+
+// ------------------------------------------------------------------ Glitch II
+
+/// Linear sample along a line of `n` pixels (`get(i)` for i in 0..n) at `pos` (pixel centres at
+/// +0.5), held at the ends. `fx.wgsl` (`glitch_clamped_line`) mirrors it.
+fn clamped(n: usize, pos: f32, get: impl Fn(usize) -> [f32; 4]) -> [f32; 4] {
+    let f = pos - 0.5;
+    let i0 = f.floor();
+    let t = f - i0;
+    let last = n as i64 - 1;
+    let (a, b) = (get((i0 as i64).clamp(0, last) as usize), get((i0 as i64 + 1).clamp(0, last) as usize));
+    [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]
+}
+
+/// Screen Jump: the whole picture rolls along the axis by `off` of the frame (0..1), wrapping
+/// around, like a television losing vertical hold.
+pub fn screen_jump(img: &mut Image, vertical: bool, off: f32) {
+    if !usable(img) || !(off.is_finite() && off > 0.0) {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    let src = img.clone();
+    let get = |x: usize, y: usize| src.get(x.min(w - 1), y.min(h - 1));
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, o) in row.chunks_exact_mut(4).enumerate() {
+            let p =
+                if vertical { wrapped(h, y as f32 + 0.5 + off * h as f32, |i| get(x, i)) } else { wrapped(w, x as f32 + 0.5 + off * w as f32, |i| get(i, y)) };
+            o.copy_from_slice(&p);
+        }
+    });
+}
+
+/// The sideways push of line `line` of Wave Jitter. `fx.wgsl` mirrors it.
+pub fn wave_shift(line: u32, amp: f32, inv_len: f32, phase: f32) -> f32 {
+    amp * (line as f32 * inv_len - phase).sin()
+}
+
+/// Wave Jitter: the rows (or columns) sway sideways on a travelling sine of `amp` pixels and
+/// `2π / inv_len` pixels wavelength; red and blue are taken `split` pixels to either side.
+/// Alpha is the most opaque of the three samples, so the split colours stay visible at edges.
+pub fn wave_jitter(img: &mut Image, vertical: bool, amp: f32, inv_len: f32, phase: f32, split: f32) {
+    if !usable(img) || ![amp, inv_len, phase, split].iter().all(|v| v.is_finite()) || (amp <= 0.0 && split <= 0.0) {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    let src = img.clone();
+    let get = |x: usize, y: usize| src.get(x.min(w - 1), y.min(h - 1));
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, o) in row.chunks_exact_mut(4).enumerate() {
+            let (line, along, n) = if vertical { (x, y, h) } else { (y, x, w) };
+            let pos = along as f32 + 0.5 - wave_shift(line as u32, amp, inv_len, phase);
+            let at = |q: f32| if vertical { clamped(n, q, |i| get(x, i)) } else { clamped(n, q, |i| get(i, y)) };
+            let (r, g, b) = (at(pos - split), at(pos), at(pos + split));
+            o.copy_from_slice(&[r[0], g[1], b[2], r[3].max(g[3]).max(b[3])]);
+        }
+    });
+}
+
+/// The damage modes of a Line Block band (`fx.wgsl` mirrors the order).
+fn damage(c: [f32; 3], mode: u32) -> [f32; 3] {
+    match mode {
+        0 => [1.0 - c[0], 1.0 - c[1], 1.0 - c[2]],
+        1 => {
+            let l = super::luma(c);
+            [l, l, l]
+        }
+        _ => [c[2], c[0], c[1]],
+    }
+}
+
+/// One Line Block band's draws: (moved, shift, damaged, mode). `fx.wgsl` mirrors the order.
+pub fn line_block_band(base: u32, band: u32, amount: f32, maxd: i32, color: f32) -> (bool, i64, bool, u32) {
+    let mut r = Rng(state_at(base, band));
+    if r.f() >= amount {
+        return (false, 0, false, 0);
+    }
+    let shift = r.range(-i64::from(maxd.max(0)), i64::from(maxd.max(0)));
+    let damaged = r.f() < color;
+    (true, shift, damaged, r.u32() % 3)
+}
+
+/// Line Block: the picture is cut into bands `band` rows high; about `amount` of them slide
+/// sideways by up to `maxd` pixels (wrapping), and `color` of those are inverted, drained to grey
+/// or have their channels rotated (on sRGB-encoded straight colour). Re-rolled every time step.
+pub fn line_block(img: &mut Image, base: u32, amount: f32, band: u32, maxd: i32, color: f32) {
+    if !usable(img) || !(amount.is_finite() && amount > 0.0) || !color.is_finite() {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    let band = (band as usize).clamp(1, h.max(w));
+    let src = img.clone();
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        let (moved, shift, damaged, mode) = line_block_band(base, (y / band) as u32, amount, maxd, color);
+        if !moved {
+            return;
+        }
+        let Some(srow) = src.px.get(y * w * 4..(y + 1) * w * 4) else { return };
+        for (x, o) in row.chunks_exact_mut(4).enumerate() {
+            let sx = (x as i64 - shift).rem_euclid(w as i64) as usize;
+            let Some(p) = srow.get(sx * 4..sx * 4 + 4) else { return };
+            o.copy_from_slice(p);
+            let a = p[3];
+            if damaged && a > 1e-6 {
+                let c = dec(damage(enc([p[0] / a, p[1] / a, p[2] / a]), mode));
+                o[..3].copy_from_slice(&[c[0] * a, c[1] * a, c[2] * a]);
+            }
+        }
+    });
+}
+
+/// Analog Noise: every pixel gets its own seeded noise of up to ±`amount` / 2 (one value for all
+/// three channels when `mono`), and the frame's brightness is scaled by `gain` (the flicker), on
+/// sRGB-encoded straight colour. New every frame.
+pub fn analog_noise(img: &mut Image, base: u32, amount: f32, mono: bool, gain: f32) {
+    if !usable(img) || !amount.is_finite() || !gain.is_finite() || (amount <= 0.0 && gain == 1.0) {
+        return;
+    }
+    let w = img.w;
+    let k = amount * 0.5;
+    img.map_rgb(|c, x, y| {
+        let mut r = Rng(state_at(base, (y as u32).wrapping_mul(w as u32).wrapping_add(x as u32)));
+        let n0 = r.f() * 2.0 - 1.0;
+        let n = if mono { [n0; 3] } else { [n0, r.f() * 2.0 - 1.0, r.f() * 2.0 - 1.0] };
+        let e = enc(c);
+        dec([e[0] * gain + n[0] * k, e[1] * gain + n[1] * k, e[2] * gain + n[2] * k])
+    });
+}
+
+/// The stripe colours of Digital Stripe (sRGB-encoded): red, green, blue, white.
+pub const STRIPE_COLORS: [[f32; 3]; 4] = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]];
+
+/// One Digital Stripe band's draws: (on, first column, length, shift, colour index). `fx.wgsl`
+/// mirrors the order.
+pub fn stripe_band(base: u32, band: u32, density: f32, w: usize, maxd: i32) -> (bool, i64, i64, i64, u32) {
+    let mut r = Rng(state_at(base, band));
+    if r.f() >= density {
+        return (false, 0, 0, 0, 0);
+    }
+    let x0 = r.range(0, w as i64 - 1);
+    let len = r.range((w as i64 / 16).max(1), w as i64);
+    let shift = r.range(-i64::from(maxd.max(0)), i64::from(maxd.max(0)));
+    (true, x0, len, shift, r.u32() % 4)
+}
+
+/// Digital Stripe: thin bands `band` rows high light up with about `density` probability; in each,
+/// a run of pixels is taken from up to `maxd` pixels aside (wrapping) and tinted towards red,
+/// green, blue or white by `intensity`, like a broken digital link. Re-rolled every time step.
+pub fn digital_stripe(img: &mut Image, base: u32, density: f32, band: u32, maxd: i32, intensity: f32) {
+    if !usable(img) || !(density.is_finite() && density > 0.0) || !intensity.is_finite() {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    let band = (band as usize).clamp(1, h.max(w));
+    let src = img.clone();
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        let (on, x0, len, shift, ci) = stripe_band(base, (y / band) as u32, density, w, maxd);
+        if !on {
+            return;
+        }
+        let Some(srow) = src.px.get(y * w * 4..(y + 1) * w * 4) else { return };
+        let tint = STRIPE_COLORS.get(ci as usize).copied().unwrap_or([1.0; 3]);
+        for (x, o) in row.chunks_exact_mut(4).enumerate() {
+            let xi = x as i64;
+            if xi < x0 || xi >= x0 + len {
+                continue;
+            }
+            let sx = (xi - shift).rem_euclid(w as i64) as usize;
+            let Some(p) = srow.get(sx * 4..sx * 4 + 4) else { return };
+            let a = p[3];
+            if a <= 1e-6 {
+                o.copy_from_slice(p);
+                continue;
+            }
+            let e = enc([p[0] / a, p[1] / a, p[2] / a]);
+            let c = dec([e[0] + (tint[0] - e[0]) * intensity, e[1] + (tint[1] - e[1]) * intensity, e[2] + (tint[2] - e[2]) * intensity]);
+            o.copy_from_slice(&[c[0] * a, c[1] * a, c[2] * a, a]);
         }
     });
 }

@@ -383,20 +383,25 @@ pub enum Tracker {
     /// Correlation filter on the object's appearance (KCF/CSRT-style): follows plain or deforming
     /// objects and reports occlusion; position and scale only.
     Correlation,
+    /// Template matching (normalised cross-correlation of the first frame's picture): the most
+    /// predictable tracker, never drifts; position only, ends when the picture no longer matches.
+    Template,
 }
 
 impl Tracker {
-    pub const ALL: [Tracker; 2] = [Tracker::Points, Tracker::Correlation];
+    pub const ALL: [Tracker; 3] = [Tracker::Points, Tracker::Correlation, Tracker::Template];
     pub fn label(self) -> &'static str {
         match self {
             Tracker::Points => "Points",
             Tracker::Correlation => "Correlation",
+            Tracker::Template => "Template",
         }
     }
     pub fn from_name(s: &str) -> Option<Self> {
         match s.to_ascii_lowercase().as_str() {
             "points" | "point" => Some(Tracker::Points),
             "correlation" | "object" => Some(Tracker::Correlation),
+            "template" => Some(Tracker::Template),
             _ => None,
         }
     }

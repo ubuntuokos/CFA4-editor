@@ -723,6 +723,75 @@ impl Follower {
     }
 }
 
+// ------------------------------------------------------------------ seeker
+
+/// The tracker a job uses, behind one interface: the correlation filter (through a [`Follower`],
+/// so it can wait for a hidden object) or the template matcher
+/// ([`crate::template::TemplateTracker`], which ends the track as soon as the match is lost).
+pub enum Seeker {
+    Corr(Box<Follower>),
+    Template { tracker: crate::template::TemplateTracker, weakest: f32 },
+}
+
+impl Seeker {
+    /// A correlation seeker waiting up to `patience` frames for a hidden object.
+    pub fn correlation(tracker: CorrTracker, patience: usize) -> Self {
+        Seeker::Corr(Box::new(Follower::new(tracker, patience)))
+    }
+
+    /// A template seeker (no patience: a lost match ends the track).
+    pub fn template(tracker: crate::template::TemplateTracker) -> Self {
+        Seeker::Template { tracker, weakest: f32::INFINITY }
+    }
+
+    /// Frames a hidden object is waited for.
+    pub fn patience(&self) -> usize {
+        match self {
+            Seeker::Corr(f) => f.patience(),
+            Seeker::Template { .. } => 0,
+        }
+    }
+
+    /// Look for the object in the next frame. For a template seeker `confidence` is the match
+    /// score in percent (100 = identical picture) and `appearance` the score from -1 to 1.
+    pub fn step(&mut self, frame: &Gray) -> Follow {
+        match self {
+            Seeker::Corr(f) => f.step(frame),
+            Seeker::Template { tracker, weakest } => match tracker.update(frame) {
+                Some(st) => {
+                    *weakest = weakest.min(st.score * 100.0);
+                    Follow::Tracked { transform: st.transform, confidence: st.score * 100.0, appearance: st.score, recovered: false }
+                }
+                None => Follow::Lost,
+            },
+        }
+    }
+
+    /// Times the object was found again after being hidden.
+    pub fn recovered(&self) -> usize {
+        match self {
+            Seeker::Corr(f) => f.recovered,
+            Seeker::Template { .. } => 0,
+        }
+    }
+
+    /// Frames that no longer look like the first one.
+    pub fn drifting(&self) -> usize {
+        match self {
+            Seeker::Corr(f) => f.drifting,
+            Seeker::Template { .. } => 0,
+        }
+    }
+
+    /// The weakest confidence seen (infinite before the first step).
+    pub fn weakest(&self) -> f32 {
+        match self {
+            Seeker::Corr(f) => f.weakest,
+            Seeker::Template { weakest, .. } => *weakest,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

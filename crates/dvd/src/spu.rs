@@ -98,6 +98,22 @@ pub(crate) struct Spu<'a> {
 
 /// Build a menu SPU (start-display "menu" command, a single sequence at date 0).
 pub(crate) fn encode_menu(s: &Spu<'_>) -> Result<Vec<u8>> {
+    encode(s, None)
+}
+
+/// Build a subtitle SPU: it starts displaying at its PES packet's PTS (`STA_DSP`, sequence at
+/// date 0) and stops `duration` 90 kHz ticks later (`STP_DSP`, a second sequence). The date field
+/// counts in units of 1024 / 90 000 s.
+pub(crate) fn encode_subtitle(s: &Spu<'_>, duration: u64) -> Result<Vec<u8>> {
+    encode(s, Some(duration))
+}
+
+/// The date of a sequence that runs `ticks` 90 kHz ticks after the first (units of 1024 ticks).
+fn date(ticks: u64) -> u16 {
+    u16::try_from(ticks.div_ceil(1024).max(1)).unwrap_or(u16::MAX)
+}
+
+fn encode(s: &Spu<'_>, end: Option<u64>) -> Result<Vec<u8>> {
     if s.w == 0 || s.h < 2 || s.w > MAX_W || s.w.checked_mul(s.h) != Some(s.bitmap.len()) {
         return Err(Error::Vob("sub-picture: bad bitmap size".into()));
     }
@@ -110,7 +126,7 @@ pub(crate) fn encode_menu(s: &Spu<'_>) -> Result<Vec<u8>> {
     }
     let cmd_at = 4 + top.len() + bottom.len();
     let mut cmds = vec![0u8; 4]; // date 0, next sequence = itself (patched below)
-    cmds.push(0x00); // forced/menu display
+    cmds.push(if end.is_some() { 0x01 } else { 0x00 }); // start display / forced menu display
     cmds.push(0x03);
     cmds.push(s.color[3] << 4 | s.color[2] & 0xF);
     cmds.push(s.color[1] << 4 | s.color[0] & 0xF);
@@ -124,11 +140,21 @@ pub(crate) fn encode_menu(s: &Spu<'_>) -> Result<Vec<u8>> {
     cmds.extend_from_slice(&4u16.to_be_bytes());
     cmds.extend_from_slice(&((4 + top.len()) as u16).to_be_bytes());
     cmds.push(0xFF);
-    let total = cmd_at + cmds.len();
-    if total > 0xFFFF {
+    let mut total = cmd_at + cmds.len();
+    if total > 0xFFFF - 6 {
         return Err(Error::Vob("sub-picture too large".into()));
     }
+    // the last sequence points to itself; a subtitle's first one points to the second, which
+    // stops the display
     cmds[2..4].copy_from_slice(&(cmd_at as u16).to_be_bytes());
+    if let Some(duration) = end {
+        let second = total;
+        cmds[2..4].copy_from_slice(&(second as u16).to_be_bytes());
+        cmds.extend_from_slice(&date(duration).to_be_bytes());
+        cmds.extend_from_slice(&(second as u16).to_be_bytes());
+        cmds.extend_from_slice(&[0x02, 0xFF]);
+        total += 6;
+    }
     let mut out = Vec::with_capacity(total);
     out.extend_from_slice(&(total as u16).to_be_bytes());
     out.extend_from_slice(&(cmd_at as u16).to_be_bytes());
@@ -214,6 +240,25 @@ mod tests {
         let (bm, w, h) = decode(&spu);
         assert_eq!((w, h), (4, 2));
         assert_eq!(bm, bitmap);
+    }
+
+    #[test]
+    fn a_subtitle_starts_and_stops_with_two_command_sequences() {
+        let bitmap = [0, 1, 1, 0, 2, 2, 3, 3];
+        let spu =
+            encode_subtitle(&Spu { bitmap: &bitmap, w: 4, h: 2, x: 10, y: 20, color: [0, 15, 0, 8], alpha: [0, 15, 15, 15] }, 3 * 90_000).expect("encode");
+        let (bm, w, h) = decode(&spu);
+        assert_eq!((w, h, bm.as_slice()), (4, 2, bitmap.as_slice()));
+        let be16 = |at: usize| usize::from(u16::from_be_bytes([spu[at], spu[at + 1]]));
+        let first = be16(2);
+        assert_eq!(be16(first), 0, "starts at date 0");
+        let second = be16(first + 2);
+        assert!(second > first && second < spu.len());
+        assert!(spu[first + 4..second].contains(&0x01), "the first sequence starts the display (STA_DSP)");
+        assert_eq!(be16(second), 264, "stops after 3 s: 270 000 ticks in units of 1024, rounded up");
+        assert_eq!(be16(second + 2), second, "the last sequence points to itself");
+        assert_eq!(&spu[second + 4..], &[0x02, 0xFF], "STP_DSP then the end");
+        assert_eq!(be16(0), spu.len());
     }
 
     #[test]

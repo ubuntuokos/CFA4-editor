@@ -25,6 +25,7 @@ cfa4-av1 = { path = "../crates/av1" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
 cfa4-cfb = { path = "../crates/cfb" }
+cfa4-cinema-pkg = { path = "../crates/cinema-pkg" }
 cfa4-cineform = { path = "../crates/cineform" }
 cfa4-credits = { path = "../crates/credits" }
 cfa4-dcp = { path = "../crates/dcp" }
@@ -117,7 +118,13 @@ cfa4-hca = { path = "../crates/hca" }
 cfa4-tak = { path = "../crates/tak" }
 cfa4-smacker = { path = "../crates/smacker" }
 
+cfa4-anc = { path = "../crates/anc" }
+cfa4-ape = { path = "../crates/ape" }
+cfa4-bluray = { path = "../crates/bluray" }
+cfa4-wavpack = { path = "../crates/wavpack" }
+
 # Opt-level 3 and debug assertions (overflow checks) for every crate under test, as release fuzzing does.
+
 [profile.release]
 debug = 1
 debug-assertions = true
@@ -829,6 +836,62 @@ bench = false
 [[bin]]
 name = "recipe"
 path = "fuzz_targets/recipe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_digest"
+path = "fuzz_targets/cinema_digest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_vtfp"
+path = "fuzz_targets/cinema_vtfp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_dcnc"
+path = "fuzz_targets/cinema_dcnc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cinema_drive"
+path = "fuzz_targets/cinema_drive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ape"
+path = "fuzz_targets/ape.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wavpack"
+path = "fuzz_targets/wavpack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "anc"
+path = "fuzz_targets/anc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bluray"
+path = "fuzz_targets/bluray.rs"
 test = false
 doc = false
 bench = false

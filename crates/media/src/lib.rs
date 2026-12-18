@@ -58,6 +58,10 @@ pub enum MediaError {
     /// The request was cancelled (see [`cancel`]).
     #[error("cancelled")]
     Cancelled,
+    /// The time asked for is past what a growing file holds so far (a recording still running):
+    /// a controlled "not yet", neither a broken file nor a picture to invent (`cfa4-ingest`).
+    #[error("not yet recorded: {0}")]
+    NotYet(String),
 }
 
 pub type Result<T> = std::result::Result<T, MediaError>;

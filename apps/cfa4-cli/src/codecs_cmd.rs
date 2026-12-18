@@ -118,7 +118,16 @@ static ROWS: &[Row] = &[
         true,
         Fmt(Format::Hevc),
     ),
-    video("MPEG-5 EVC", &["evc"], Ported, Sw("Baseline profile: raw .evc streams and MP4 evc1"), false, NoEnc),
+    video(
+        "MPEG-5 EVC",
+        &["evc"],
+        Ported,
+        Sw(
+            "Baseline profile: raw .evc streams and MP4 evc1; Main profile high-level syntax, RPL / POC, cm_init, adcc, iqt, ats, eipd, htdf, addb, CU-level dquant, alf, btt, suco and CTU 128, admvp with hmvp, amvr, mmvd, dmvr and affine (merge / AMVP / temporal candidates, EIF), also together with btt (mode constraints, chroma-only units), ibc, several tiles and slices, dra (all Main tools)",
+        ),
+        false,
+        NoEnc,
+    ),
     video("AVS1-P2", &["cavs"], Ported, Sw("Jizhun profile (AVS1, not AVS+): raw .avs / .cavs streams"), false, NoEnc),
     video("AVS2-P2", &["avs2"], Ported, Sw("Main / Main 10 profiles (8- and 10-bit): raw .avs2 streams"), false, NoEnc),
     video("AVS3-P2", &["avs3"], Ported, Sw("baseline profiles (8- and 10-bit): raw .avs3 streams"), false, NoEnc),
@@ -252,6 +261,11 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "alsa-announce",
+    "gate",
+    "hte",
+    "usd-import",
+    "media-ops",
     "plan-review",
     "vvc",
     "style",
@@ -340,6 +354,7 @@ const NOT_CODECS: &[&str] = &[
     "testkit",
     "text",
     "time",
+    "tlx",
     "tts",
     "tts-text",
     "ui-egui",

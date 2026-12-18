@@ -4204,6 +4204,16 @@
 	Clear Legibility Markers	Видалити маркери читабельності
 	Text legibility: no problems found	Читабельність тексту: проблем не знайдено
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читабельність тексту: проблем позначено на таймлайні: {count} (помаранчеві маркери)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикальне прокручування синхронізації
+	Rolls per Second	Прокручувань за секунду
+	Bar Height	Висота синхросмуги
+	Tear	Розрив
+	TV Reception	Телеприйом
+	Ghost Offset	Зсув двоїння
+	Ghost Strength	Сила двоїння
+	Interference	Перешкоди
+	Old TV	Старий телевізор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Зниження розрядності
 	Bits per Channel	Біт на канал
@@ -4234,6 +4244,17 @@
 	Tiles	Плитки
 	Band Direction	Напрям смуг
 	Jitter Direction	Напрям тремтіння
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Стрибок кадру
+	Jumps per Second	Стрибків за секунду
+	Wave Jitter	Хвилясте тремтіння
+	Line Block	Блоки рядків
+	Band Height	Висота смуги
+	Analog Noise	Аналоговий шум
+	Digital Stripe	Цифрова смуга
+	Density	Щільність
+	Stripe Height	Висота цифрової смуги
+	Color Intensity	Інтенсивність кольору
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Півтон
 	Dither	Дизеринг
@@ -4630,6 +4651,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	сторінка {page}: у графічному шаблоні “{template}” немає поля для всього тексту блоку; решту пропущено
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	сторінка {page}: поле шаблону “{control}” → “{part}” не використовується (немає такого текстового елемента або це не заголовок, основний текст чи підпис)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	сторінка {page}: на сторінках заголовка, початкових титрів, розділу та плашки зображення пропускаються
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Біткрашер
+	Stutter	Заїкання
+	Downsample	Зниження частоти дискретизації
+	Period	Період
+	Slice Length	Довжина фрагмента
+	Probability	Ймовірність
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоколір
 	Auto Contrast	Автоконтраст
@@ -4639,6 +4667,9 @@
 	Black Clip	Відсікання чорного
 	White Clip	Відсікання білого
 	Snap Neutral Midtones	Нейтральні середні тони
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Зсув униз
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Зсуває зображення 2,39:1 з чорними смугами до нижнього краю кадру: обидві чорні смуги згори, є місце для субтитрів
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	«Картинка в картинці» 35% ліворуч угорі
 	Picture-in-picture: 35 % scale in the upper left	«Картинка в картинці»: масштаб 35 % у лівому верхньому куті
@@ -4650,6 +4681,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Розділений екран: середня половина зображення заповнює ліву половину кадру
 	Split Screen Right	Розділений екран праворуч
 	Split screen: the middle half of the picture fills the right half of the frame	Розділений екран: середня половина зображення заповнює праву половину кадру
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Дуотон
+	Gradient Map	Карта градієнта
+	Night Vision	Нічне бачення
+	Midtone Color	Колір середніх тонів
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила рядків
@@ -4676,6 +4712,13 @@
 	Lower Threshold	Нижній поріг
 	Upper Threshold	Верхній поріг
 	Ascending	За зростанням
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Зіркові промені
+	Diffraction	Дифракція
+	Light Trails	Світлові сліди
+	Trail Length	Довжина сліду
+	Neon	Неон
+	Hue Drift	Дрейф відтінку
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Часове шумозаглушення
 	Frames Each Side	Кадрів з кожного боку
@@ -4823,6 +4866,8 @@
 	24-bit	24 біт
 	32-bit float	32 біт з рухомою комою
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глітч-ривок
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Залишок
@@ -4831,6 +4876,11 @@
 	Encode Resolution	Роздільність кодування
 	Half	Половина
 	Quarter	Чверть
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Швидкий збій
+	Kaleidoscope Mirror	Калейдоскопне дзеркало
+	Glitch Amount	Сила збою
+	Channel Shift	Зсув каналів
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-розквіт
 	Start Time (seconds)	Час початку (секунди)
@@ -5195,6 +5245,8 @@
 	DVD menu	Меню DVD
 	Menu title	Назва меню
 	Chapter menu	Меню розділів
+	DVD subtitles	Субтитри DVD
+	Subtitle language (en)	Мова субтитрів (en)
 	System	Система
 	Locations	Розташування
 	External Programs	Зовнішні програми
@@ -5870,3 +5922,145 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.
 # F10-C19b: media layer
 	New Media Layer	Новий медіашар
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-миша
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Усі стани
+	All types	Усі типи
+	All vendors	Усі виробники
+	Best effort	Наскільки можливо
+	Blocked: see the reason above.	Заблоковано: див. причину вище.
+	Blocked: {reason}	Заблоковано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Сумісність
+	Connection	З’єднання
+	Control surface	Пульт керування
+	Controller Devices	Пристрої керування
+	Controller Devices…	Пристрої керування…
+	Dial / key pad	Диск / клавішна панель
+	In use by another program	Використовується іншою програмою
+	Indirect (system driver)	Опосередковано (системний драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Клавішна панель з РК-дисплеєм
+	Last test	Останній тест
+	Loading the device catalogue…	Завантаження каталогу пристроїв…
+	Model dependent	Залежить від моделі
+	Network controller	Мережевий контролер
+	No feature is listed for this model yet.	Для цієї моделі функції ще не вказано.
+	No hardware test report yet.	Звіту про апаратний тест ще немає.
+	Only part of it is verified by a hardware test report.	Лише частину підтверджено звітом про апаратний тест.
+	Partial	Частково
+	Partially verified	Частково підтверджено
+	Pedal	Педаль
+	Phase	Етап
+	Planned	Заплановано
+	Re-verification needed: the report is for another adapter version.	Потрібна повторна перевірка: звіт стосується іншої версії адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Лише читання: усі пристрої, які CFA4 планує або підтримує, підключені чи ні. Стан обчислюється зі звітів про апаратні тести.
+	Reason	Причина
+	Search by name…	Пошук за назвою…
+	Status: {status} · Goal: {goal}	Стан: {status} · Мета: {goal}
+	The adapter does not offer this feature.	Адаптер не надає цієї функції.
+	The device catalogue could not be read: {error}	Не вдалося прочитати каталог пристроїв: {error}
+	This engine does not offer the device catalogue.	Цей рушій не надає каталогу пристроїв.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Не підтримується
+	Verified	Підтверджено
+	Verified with firmware {firmware}.	Підтверджено з прошивкою {firmware}.
+	Virtual device	Віртуальний пристрій
+	none yet	ще немає
+	{shown} of {total} device(s)	{shown} із {total} пристроїв
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Ланцюжки сертифікатів
+	Signer	Підписувач
+	Intermediate	Проміжний
+	Root	Кореневий
+	Valid until	Дійсний до
+	Thumbprint	Відбиток
+	Edit rate	Частота монтажу
+	Aspect ratio	Співвідношення сторін
+	Encrypted	Зашифровано
+	Signature verifies	Підпис дійсний
+	Signature does not verify: {error}	Підпис недійсний: {error}
+	Chain problem: {error}	Проблема в ланцюжку: {error}
+	Issuer	Видавець
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Середовище виведення
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Експериментально, лише для фахівців. Це запускає на цьому комп'ютері локальний сторонній рушій виведення. Використовуйте його, лише якщо розумієте, що це означає для пам'яті, місця на диску та безпеки.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Стан: не встановлено. Середовище вимкнено, і поки що його не можна ввімкнути звідси.
+	Enable the local inference runtime	Увімкнути локальне середовище виведення
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Експериментально, не перевірено: генерація тексту, чат, розуміння зображень, структуроване вилучення.
+	Not available: embeddings, audio and video.	Недоступно: вбудовування, звук і відео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Рушій працює як окремий процес, доступний на цьому комп'ютері лише цьому застосунку. Під час роботи він не має доступу до мережі, не надсилає телеметрію й не завантажує моделі. Використовуються лише файли моделей, які ви надали самі.
+	Models are managed in the Model Manager, not here.	Моделями керують у Менеджері моделей, а не тут.
+# F10-C19c: layer groups
+	Stagger	Почерговість
+	Choose…	Вибрати…
+	File:	Файл:
+	Item:	Елемент:
+	Importing…	Імпорт…
+	Import External File	Імпортувати зовнішній файл
+	Import External File…	Імпортувати зовнішній файл…
+	Show origins	Показати джерела
+	HLS ABR ladder	Драбина HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Драбина HTTP Live Streaming: H.264 у 1080p, 720p, 480p і 360p (6, 3, 1,5 і 0,8 Мбіт/с), AAC 160 кбіт/с, сегменти по 6 секунд; версії вищі за послідовність пропускаються
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Екран для повноекранного відтворення
+	Warn when free space is below	Попереджати, коли вільно менше ніж
+	When a camera card is inserted	Коли вставлено картку камери
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Білий, з обведенням
+	White on a dark box	Білий на темній плашці
+	Yellow, outlined	Жовтий, з обведенням
+	Make Captions	Створити субтитри
+	Transcribing…	Розшифрування…
+	{count} captions	Субтитрів: {count}
+	No captions yet	Субтитрів ще немає
+	Make Quick Clip Captions	Створити субтитри швидкого кліпу
+	Quick Clip Caption Style	Стиль субтитрів швидкого кліпу
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Прискорення AMD: доступне з цим GPU (експериментально)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Прискорення AMD: лише CPU (середовище виконання ROCm непридатне)
+	ROCm runtime: {version}	Середовище виконання ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Стан: не встановлено. Середовище виконання вимкнено.
+	Status: installed and off.	Стан: встановлено й вимкнено.
+	Status: running.	Стан: працює.
+	I understand the warning above and want to use the runtime.	Я розумію попередження вище й хочу використовувати середовище виконання.
+	No sound folder	Немає теки зі звуками
+	Search sounds	Пошук звуків
+	Place at playhead	Розмістити на покажчику відтворення
+	{n} sounds loaded.	Завантажено звуків: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Відхилено звуків: {n} (перший: {id}: {reason}).
+	{n} sounds	Звуків: {n}
+	Licence: {spdx}	Ліцензія: {spdx}
+	Source: {source}	Джерело: {source}
+	Credit: {credit}	Зазначення авторства: {credit}
+	Sound Effects	Звукові ефекти
+	No style folder	Немає теки зі стилями
+	No style	Без стилю
+	Open styles…	Відкрити стилі…
+	{n} styles loaded.	Завантажено стилів: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Відхилено стилів: {n} (перший: {folder}: {message}).
+	Roles: {roles}	Ролі: {roles}
+	Stream Copy	Копіювання потоку
+	Stream Copy failed.	Не вдалося скопіювати потік.
+	Bit-exact	Побітово точно
+	Compatible	Сумісно
+	MPEG-TS profile	Профіль MPEG-TS
+	Preserve	Зберегти
+	Verify	Перевірити
+	Copying…	Копіювання…
+	Cancelling…	Скасування…
+	Guarantee	Гарантія
+	Multiplex	Мультиплекс
+	Service name	Назва служби
+	Service provider	Постачальник служби
+	Timestamps	Мітки часу
+	HSL Qualifier	Кваліфікатор HSL
+	Lightness Min	Мінімальна яскравість
+	Lightness Max	Максимальна яскравість
+	Keep Selection	Зберегти виділення
+	Remove Selection	Прибрати виділення
+	Matte View	Вигляд мата

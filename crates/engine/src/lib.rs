@@ -6,17 +6,20 @@
 //! one entry point; that is what makes the UI swappable and the whole app agent-drivable.
 //!
 //! The project is an `Arc<Project>` edited copy-on-write; undo keeps whole-project snapshots (cheap
-//! thanks to structural sharing of untouched items).
+//! thanks to structural sharing: the tracks of a sequence and the clips of a track are
+//! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
+pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod camera_proxies;
+pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
@@ -24,6 +27,7 @@ pub mod color;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
+mod copy_commands;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -39,14 +43,18 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_import;
+pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
+pub mod gate;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hte;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -83,6 +91,7 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 pub mod quick_clip;
+pub mod quick_clip_captions;
 pub mod quick_clip_fit;
 mod raw_adapter;
 pub mod recipes;
@@ -108,6 +117,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod silence;
 pub mod smart_cut;
+mod smart_cut_mkv;
 mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
@@ -196,6 +206,9 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
+    #[error("CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed")]
+    StaleRevision { track: u64, expected: u64, current: u64 },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -573,6 +586,8 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// The external request log file (`None`: the default state directory path).
+    pub external_log_path: Option<std::path::PathBuf>,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -723,6 +738,7 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            external_log_path: None,
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -962,6 +978,14 @@ impl Session {
             }
             return Err(e);
         }
+        if self.exec_depth == 0
+            && let Err(e) = caption_revision::check_expected(self, id, &params)
+        {
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        // the project before a top-level command: caption tracks it changes get a new revision
+        let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -969,6 +993,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if let (Some(before), true) = (&before, r.is_ok()) {
+            caption_revision::bump_changed(before, &mut self.project);
+        }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
         }
@@ -1635,9 +1662,13 @@ mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
 #[cfg(test)]
+mod copy_commands_tests;
+#[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]
 mod dnx_conventions_tests;
+#[cfg(test)]
+mod edit_latency_tests;
 #[cfg(test)]
 mod effect_toggle_tests;
 #[cfg(test)]
@@ -1651,9 +1682,13 @@ mod export_tests;
 #[cfg(test)]
 mod expr_tests;
 #[cfg(test)]
+mod external_import_tests;
+#[cfg(test)]
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
+#[cfg(test)]
+mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
 #[cfg(test)]
@@ -1729,6 +1764,8 @@ mod project_archive_tests;
 #[cfg(test)]
 mod project_check_tests;
 #[cfg(test)]
+mod project_damage_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -1736,6 +1773,8 @@ mod project_panel_tests;
 mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
+#[cfg(test)]
+mod quick_clip_captions_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
 #[cfg(test)]
@@ -1752,6 +1791,8 @@ mod ripple_delete_tests;
 mod ripple_head_tests;
 #[cfg(test)]
 mod roll_linked_tests;
+#[cfg(test)]
+mod sc5_shotcut_tests;
 #[cfg(test)]
 mod scene3d_tests;
 #[cfg(test)]
@@ -1777,9 +1818,13 @@ mod sfx_tests;
 #[cfg(test)]
 mod short_clips_tests;
 #[cfg(test)]
+mod shortcuts_snapshot_tests;
+#[cfg(test)]
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
+#[cfg(test)]
+mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
 #[cfg(test)]

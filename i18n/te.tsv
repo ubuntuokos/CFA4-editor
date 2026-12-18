@@ -4229,6 +4229,16 @@ export.summary	Low	తక్కువ
 	Clear Legibility Markers	చదవగలత మార్కర్లను తొలగించు
 	Text legibility: no problems found	వచనం చదవగలత: సమస్యలు ఏవీ కనబడలేదు
 	Text legibility: {count} problems marked on the timeline (orange markers)	వచనం చదవగలత: టైమ్‌లైన్‌లో {count} సమస్యలు గుర్తించబడ్డాయి (నారింజ మార్కర్లు)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	నిలువు సింక్ రోల్
+	Rolls per Second	సెకనుకు రోల్‌లు
+	Bar Height	సింక్ పట్టీ ఎత్తు
+	Tear	చీలిక
+	TV Reception	టీవీ రిసెప్షన్
+	Ghost Offset	నీడ చిత్రం ఆఫ్‌సెట్
+	Ghost Strength	నీడ చిత్రం బలం
+	Interference	అంతరాయం
+	Old TV	పాత టీవీ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	బిట్ క్రష్
 	Bits per Channel	ఛానెల్‌కు బిట్‌లు
@@ -4259,6 +4269,17 @@ export.summary	Low	తక్కువ
 	Tiles	టైల్‌లు
 	Band Direction	పట్టీల దిశ
 	Jitter Direction	కంపనం దిశ
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	స్క్రీన్ జంప్
+	Jumps per Second	సెకనుకు జంప్‌లు
+	Wave Jitter	తరంగ కంపనం
+	Line Block	లైన్ బ్లాక్‌లు
+	Band Height	పట్టీ ఎత్తు
+	Analog Noise	అనలాగ్ శబ్దం
+	Digital Stripe	డిజిటల్ చార
+	Density	సాంద్రత
+	Stripe Height	చార ఎత్తు
+	Color Intensity	రంగు తీవ్రత
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	హాఫ్‌టోన్
 	Dither	డిథర్
@@ -4653,6 +4674,13 @@ export.summary	Low	తక్కువ
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	పేజీ {page}: గ్రాఫిక్స్ టెంప్లేట్ “{template}”లో బ్లాక్ మొత్తం వచనానికి ఫీల్డ్ లేదు; మిగిలినది వదిలివేయబడింది
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	పేజీ {page}: టెంప్లేట్ ఫీల్డ్ “{control}” → “{part}” వాడబడదు (అటువంటి వచన నియంత్రణ లేదు, లేదా అది హెడ్, బాడీ లేదా టెయిల్ కాదు)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	పేజీ {page}: శీర్షిక, ప్రారంభ, అధ్యాయ మరియు లోయర్ థర్డ్ పేజీలలో చిత్రాలు వదిలివేయబడతాయి
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	బిట్‌క్రషర్
+	Stutter	తడబాటు
+	Downsample	డౌన్‌శాంపుల్
+	Period	వ్యవధి చక్రం
+	Slice Length	ముక్క పొడవు
+	Probability	సంభావ్యత
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	స్వయంచాలక రంగు
 	Auto Contrast	స్వయంచాలక కాంట్రాస్ట్
@@ -4662,6 +4690,9 @@ export.summary	Low	తక్కువ
 	Black Clip	నలుపు కత్తిరింపు
 	White Clip	తెలుపు కత్తిరింపు
 	Snap Neutral Midtones	మధ్య టోన్లను తటస్థం చేయి
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	కిందికి జరపడం
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	నల్ల పట్టీలు ఉన్న 2.39:1 చిత్రాన్ని ఫ్రేమ్ కిందికి జరుపుతుంది: రెండు నల్ల పట్టీలూ పైన, ఉపశీర్షికలకు చోటు
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% పైన ఎడమ
 	Picture-in-picture: 35 % scale in the upper left	చిత్రంలో చిత్రం: పైన ఎడమవైపు 35 % స్కేల్
@@ -4673,6 +4704,11 @@ export.summary	Low	తక్కువ
 	Split screen: the middle half of the picture fills the left half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ ఎడమ సగాన్ని నింపుతుంది
 	Split Screen Right	విభజిత తెర కుడి
 	Split screen: the middle half of the picture fills the right half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ కుడి సగాన్ని నింపుతుంది
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ద్వితోన
+	Gradient Map	గ్రేడియంట్ మ్యాప్
+	Night Vision	రాత్రి దృష్టి
+	Midtone Color	మధ్యస్థ టోన్ రంగు
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	స్కాన్‌లైన్ తీవ్రత
@@ -4699,6 +4735,13 @@ export.summary	Low	తక్కువ
 	Lower Threshold	దిగువ పరిమితి
 	Upper Threshold	ఎగువ పరిమితి
 	Ascending	ఆరోహణ
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	నక్షత్ర కిరణాలు
+	Diffraction	వివర్తనం
+	Light Trails	కాంతి జాడలు
+	Trail Length	జాడ పొడవు
+	Neon	నియాన్
+	Hue Drift	వర్ణ ఛాయ మార్పు
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	కాలపరమైన శబ్ద తొలగింపు
 	Frames Each Side	ప్రతి వైపు ఫ్రేమ్‌లు
@@ -4850,6 +4893,8 @@ export.summary	Low	తక్కువ
 	24-bit	24-బిట్
 	32-bit float	32-బిట్ ఫ్లోట్
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	గ్లిచ్ పాప్
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	డేటామోష్
 	Residual	అవశేషం
@@ -4858,6 +4903,11 @@ export.summary	Low	తక్కువ
 	Encode Resolution	ఎన్‌కోడ్ రిజల్యూషన్
 	Half	సగం
 	Quarter	పావు
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	త్వరిత గ్లిచ్
+	Kaleidoscope Mirror	కాలిడోస్కోప్ అద్దం
+	Glitch Amount	గ్లిచ్ పరిమాణం
+	Channel Shift	ఛానల్ మార్పు
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	డేటామోష్ బ్లూమ్
 	Start Time (seconds)	ప్రారంభ సమయం (సెకన్లు)
@@ -5220,6 +5270,8 @@ export.summary	Low	తక్కువ
 	DVD menu	DVD మెనూ
 	Menu title	మెనూ శీర్షిక
 	Chapter menu	అధ్యాయాల మెనూ
+	DVD subtitles	DVD సబ్‌టైటిల్స్
+	Subtitle language (en)	సబ్‌టైటిల్ భాష (en)
 	System	సిస్టమ్
 	Locations	స్థానాలు
 	External Programs	బాహ్య ప్రోగ్రామ్‌లు
@@ -5891,3 +5943,139 @@ export.summary	Low	తక్కువ
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
 # F10-C19b: media layer
 	New Media Layer	కొత్త మీడియా లేయర్
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D మౌస్
+	Adapter: {adapter}	అడాప్టర్: {adapter}
+	All statuses	అన్ని స్థితులు
+	All types	అన్ని రకాలు
+	All vendors	అన్ని తయారీదారులు
+	Best effort	సాధ్యమైనంత వరకు
+	Blocked: see the reason above.	నిరోధించబడింది: పై కారణాన్ని చూడండి.
+	Blocked: {reason}	నిరోధించబడింది: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	అనుకూలత
+	Connection	కనెక్షన్
+	Control surface	కంట్రోల్ సర్ఫేస్
+	Controller Devices	కంట్రోలర్ పరికరాలు
+	Controller Devices…	కంట్రోలర్ పరికరాలు…
+	Dial / key pad	డయల్ / కీ ప్యాడ్
+	In use by another program	మరొక ప్రోగ్రామ్ వాడుతోంది
+	Indirect (system driver)	పరోక్షం (సిస్టమ్ డ్రైవర్)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD కీ ప్యాడ్
+	Last test	చివరి పరీక్ష
+	Loading the device catalogue…	పరికరాల కేటలాగ్‌ను లోడ్ చేస్తోంది…
+	Model dependent	మోడల్‌పై ఆధారపడి ఉంటుంది
+	Network controller	నెట్‌వర్క్ కంట్రోలర్
+	No feature is listed for this model yet.	ఈ మోడల్‌కు ఇంకా ఏ ఫీచర్ జాబితా చేయబడలేదు.
+	No hardware test report yet.	ఇంకా హార్డ్‌వేర్ పరీక్ష నివేదిక లేదు.
+	Only part of it is verified by a hardware test report.	దానిలో కొంత భాగాన్ని మాత్రమే హార్డ్‌వేర్ పరీక్ష నివేదిక ధృవీకరిస్తోంది.
+	Partial	పాక్షికం
+	Partially verified	పాక్షికంగా ధృవీకరించబడింది
+	Pedal	పెడల్
+	Phase	దశ
+	Planned	ప్రణాళికలో ఉంది
+	Re-verification needed: the report is for another adapter version.	మళ్లీ ధృవీకరణ అవసరం: నివేదిక మరొక అడాప్టర్ వెర్షన్‌కు సంబంధించినది.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	చదవడానికి మాత్రమే: CFA4 ప్లాన్ చేసే లేదా సపోర్ట్ చేసే ప్రతి పరికరం, కనెక్ట్ చేసినా చేయకపోయినా. స్థితి హార్డ్‌వేర్ పరీక్ష నివేదికల నుండి లెక్కించబడుతుంది.
+	Reason	కారణం
+	Search by name…	పేరుతో వెతకండి…
+	Status: {status} · Goal: {goal}	స్థితి: {status} · లక్ష్యం: {goal}
+	The adapter does not offer this feature.	అడాప్టర్ ఈ ఫీచర్‌ను అందించదు.
+	The device catalogue could not be read: {error}	పరికరాల కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు: {error}
+	This engine does not offer the device catalogue.	ఈ ఇంజిన్ పరికరాల కేటలాగ్‌ను అందించదు.
+	USB	USB
+	Unavailable	అందుబాటులో లేదు
+	Unsupported	మద్దతు లేదు
+	Verified	ధృవీకరించబడింది
+	Verified with firmware {firmware}.	ఫర్మ్‌వేర్ {firmware}తో ధృవీకరించబడింది.
+	Virtual device	వర్చువల్ పరికరం
+	none yet	ఇంకా లేదు
+	{shown} of {total} device(s)	{total}లో {shown} పరికరాలు
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	సర్టిఫికెట్ గొలుసులు
+	Signer	సంతకందారు
+	Intermediate	మధ్యంతర
+	Root	మూలం
+	Valid until	చెల్లుబాటు వరకు
+	Thumbprint	వేలిముద్ర
+	Edit rate	ఎడిటింగ్ రేటు
+	Aspect ratio	కారక నిష్పత్తి
+	Encrypted	ఎన్‌క్రిప్ట్ చేయబడింది
+	Signature verifies	సంతకం చెల్లుతుంది
+	Signature does not verify: {error}	సంతకం చెల్లదు: {error}
+	Chain problem: {error}	గొలుసు సమస్య: {error}
+	Issuer	జారీ చేసినవారు
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	అనుమాన రన్‌టైమ్
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	ప్రయోగాత్మకం, నిపుణుల కోసం మాత్రమే. ఇది ఈ కంప్యూటర్‌లో మూడవ పక్షానికి చెందిన స్థానిక అనుమాన ఇంజిన్‌ను ప్రారంభిస్తుంది. మెమరీ, డిస్క్ స్థలం మరియు భద్రతకు దీని అర్థం ఏమిటో మీకు తెలిస్తేనే దీన్ని ఉపయోగించండి.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	స్థితి: ఇన్‌స్టాల్ చేయలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది, ఇక్కడి నుండి దీన్ని ఇంకా ఆన్ చేయలేరు.
+	Enable the local inference runtime	స్థానిక అనుమాన రన్‌టైమ్‌ను ప్రారంభించండి
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	ప్రయోగాత్మకం, ధృవీకరించలేదు: టెక్స్ట్ ఉత్పత్తి, చాట్, చిత్ర అవగాహన, నిర్మాణాత్మక వెలికితీత.
+	Not available: embeddings, audio and video.	అందుబాటులో లేదు: ఎంబెడ్డింగ్‌లు, ఆడియో మరియు వీడియో.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ఇంజిన్ ప్రత్యేక ప్రక్రియగా నడుస్తుంది, ఈ కంప్యూటర్‌లో ఈ అప్లికేషన్ మాత్రమే దాన్ని చేరుకోగలదు. నడుస్తున్నప్పుడు దానికి నెట్‌వర్క్ యాక్సెస్ ఉండదు, టెలిమెట్రీ పంపదు, మోడళ్లను డౌన్‌లోడ్ చేయదు. మీరే అందించిన మోడల్ ఫైళ్లు మాత్రమే ఉపయోగించబడతాయి.
+	Models are managed in the Model Manager, not here.	మోడళ్లను ఇక్కడ కాకుండా మోడల్ మేనేజర్‌లో నిర్వహించండి.
+# F10-C19c: layer groups
+	Stagger	అంచెల ఆలస్యం
+	Choose…	ఎంచుకోండి…
+	File:	ఫైల్:
+	Item:	అంశం:
+	Importing…	దిగుమతి అవుతోంది…
+	Import External File	బాహ్య ఫైల్‌ను దిగుమతి చేయండి
+	Import External File…	బాహ్య ఫైల్‌ను దిగుమతి చేయండి…
+	Show origins	మూలాలను చూపించు
+	HLS ABR ladder	HLS ABR నిచ్చెన
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming నిచ్చెన: H.264 1080p, 720p, 480p మరియు 360p (6, 3, 1.5 మరియు 0.8 Mbps), AAC 160 kbps, 6 సెకన్ల సెగ్మెంట్లు; సీక్వెన్స్ కంటే ఎత్తైన వెర్షన్లు వదిలివేయబడతాయి
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే
+	Warn when free space is below	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు
+	When a camera card is inserted	కెమెరా కార్డ్ చొప్పించినప్పుడు
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	తెలుపు, అంచుతో
+	White on a dark box	ముదురు పెట్టెపై తెలుపు
+	Yellow, outlined	పసుపు, అంచుతో
+	Make Captions	క్యాప్షన్‌లు సృష్టించు
+	Transcribing…	ట్రాన్స్‌క్రైబ్ చేస్తోంది…
+	{count} captions	క్యాప్షన్‌లు: {count}
+	No captions yet	ఇంకా క్యాప్షన్‌లు లేవు
+	Make Quick Clip Captions	త్వరిత క్లిప్ క్యాప్షన్‌లు సృష్టించు
+	Quick Clip Caption Style	త్వరిత క్లిప్ క్యాప్షన్ శైలి
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD వేగవంతం: ఈ GPUతో అందుబాటులో ఉంది (ప్రయోగాత్మకం)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD వేగవంతం: CPU మాత్రమే (ROCm రన్‌టైమ్ ఉపయోగించలేము)
+	ROCm runtime: {version}	ROCm రన్‌టైమ్: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	స్థితి: ఇన్‌స్టాల్ కాలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది.
+	Status: installed and off.	స్థితి: ఇన్‌స్టాల్ చేయబడింది, ఆఫ్‌లో ఉంది.
+	Status: running.	స్థితి: నడుస్తోంది.
+	I understand the warning above and want to use the runtime.	పై హెచ్చరికను అర్థం చేసుకున్నాను, రన్‌టైమ్‌ను ఉపయోగించాలనుకుంటున్నాను.
+	No sound folder	ధ్వనుల ఫోల్డర్ లేదు
+	Search sounds	ధ్వనులను వెతకండి
+	Place at playhead	ప్లేహెడ్ వద్ద ఉంచండి
+	{n} sounds loaded.	{n} ధ్వనులు లోడ్ అయ్యాయి.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ధ్వనులు తిరస్కరించబడ్డాయి (మొదటిది: {id}: {reason}).
+	{n} sounds	{n} ధ్వనులు
+	Licence: {spdx}	లైసెన్స్: {spdx}
+	Source: {source}	మూలం: {source}
+	Credit: {credit}	క్రెడిట్: {credit}
+	Sound Effects	సౌండ్ ఎఫెక్ట్స్
+	No style folder	శైలుల ఫోల్డర్ లేదు
+	No style	శైలి లేదు
+	Open styles…	శైలులను తెరవండి…
+	{n} styles loaded.	{n} శైలులు లోడ్ అయ్యాయి.
+	{n} styles were refused (first: {folder}: {message}).	{n} శైలులు తిరస్కరించబడ్డాయి (మొదటిది: {folder}: {message}).
+	Roles: {roles}	పాత్రలు: {roles}
+	Stream Copy	స్ట్రీమ్ కాపీ
+	Stream Copy failed.	స్ట్రీమ్ కాపీ విఫలమైంది.
+	Bit-exact	బిట్-ఖచ్చితమైన
+	Compatible	అనుకూలమైన
+	MPEG-TS profile	MPEG-TS ప్రొఫైల్
+	Preserve	నిలుపు
+	Verify	ధృవీకరించు
+	Copying…	కాపీ చేస్తోంది…
+	Cancelling…	రద్దు చేస్తోంది…
+	Guarantee	హామీ
+	Multiplex	మల్టీప్లెక్స్
+	Service name	సేవ పేరు
+	Service provider	సేవ ప్రదాత
+	Timestamps	టైమ్‌స్టాంపులు

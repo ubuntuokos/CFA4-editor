@@ -273,6 +273,8 @@ const TRANSFORM: &[&str] = &["Video Effects", "Transform"];
 pub const STEREO_3D: &[&str] = &["Video Effects", "Stereoscopic 3D"];
 /// CFA4's own folder (not in Premiere's bin): stylized looks (film grain, print and screen looks).
 pub const CREATIVE_LOOKS: &[&str] = &["Video Effects", "Creative Looks"];
+/// Starburst: how many rays each highlight sends out.
+pub const STARBURST_RAYS: &[&str] = &["4", "6", "8"];
 /// CFA4's own folder (not in Premiere's bin): retouch and picture-enhancement effects.
 pub const ENHANCE: &[&str] = &["Video Effects", "Enhance"];
 /// CFA4's own folder (not in Premiere's bin): digital and analogue damage looks.
@@ -283,6 +285,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "spill_suppress",
+    "hsl_qualifier",
     "difference_matte",
     "inner_outer_matte",
     "translucent_key",
@@ -294,10 +297,20 @@ pub const CFA4_OWN: &[&str] = &[
     "block_glitch",
     "databend",
     "vhs",
+    "vertical_sync_roll",
+    "tv_reception",
+    "old_tv",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "datamosh_bloom",
     "rack_focus",
+    "quick_glitch",
+    "kaleidoscope_mirror",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];
@@ -687,6 +700,42 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
             ],
         ),
+        // CFA4-SHADERS-001 H5: colour looks (Duotone, Gradient Map, Night Vision)
+        video(
+            "duotone",
+            "Duotone",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.12, 0.05, 0.4, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.82, 0.35, 1.0]),
+                fs("contrast", "Contrast", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("balance", "Balance", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "gradient_map",
+            "Gradient Map",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.05, 0.02, 0.15, 1.0]),
+                col("midtone_color", "Midtone Color", [0.85, 0.2, 0.35, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.95, 0.6, 1.0]),
+                fs("midpoint", "Midpoint", 50.0, (1.0, 99.0), (1.0, 99.0), "%", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "night_vision",
+            "Night Vision",
+            CREATIVE_LOOKS,
+            vec![
+                col("color", "Color", [0.3, 1.0, 0.35, 1.0]),
+                fs("gain", "Gain", 200.0, (0.0, 800.0), (0.0, 400.0), "%", 0),
+                fs("noise", "Noise", 25.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("vignette", "Vignette", 50.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+            ],
+        ),
         video(
             "dither",
             "Dither",
@@ -737,6 +786,62 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("lower", "Lower Threshold", 25.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
                 fs("upper", "Upper Threshold", 80.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
                 ch("order", "Order", PIXEL_SORT_ORDERS, 0),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        // Light looks (CFA4-SHADERS-001 H3)
+        video(
+            "starburst",
+            "Starburst",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 40.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ch("rays", "Rays", STARBURST_RAYS, 0),
+                ang("angle", "Angle", 45.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "diffraction",
+            "Diffraction",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 60.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ang("angle", "Angle", 0.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "light_trails",
+            "Light Trails",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 70.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("frames", "Trail Length", 8.0, (0.0, 30.0), (0.0, 30.0), "", 0),
+                fs("decay", "Decay", 80.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "neon",
+            "Neon",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 10.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 150.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+                fs("background", "Background", 20.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "hue_drift",
+            "Hue Drift",
+            CREATIVE_LOOKS,
+            vec![
+                ang("hue", "Hue Shift", 0.0),
+                fs("speed", "Speed", 0.1, (-10.0, 10.0), (-2.0, 2.0), "", 2),
+                fs("spread", "Spread", 60.0, (-3600.0, 3600.0), (-360.0, 360.0), "°", 0),
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
             ],
         ),
@@ -909,6 +1014,20 @@ fn build_effects() -> Vec<EffectDef> {
                 f("detail", "Refine Detail", 50.0, 0.0, 100.0, "%"),
                 f("contrast", "Edge Contrast", 0.0, 0.0, 100.0, "%"),
                 ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
+        video(
+            "hsl_qualifier",
+            "HSL Qualifier",
+            KEYING,
+            vec![
+                f("hue", "Hue", 120.0, 0.0, 360.0, "°"),
+                f("hue_range", "Hue Range", 60.0, 1.0, 360.0, "°"),
+                f("sat_min", "Saturation Min", 20.0, 0.0, 100.0, "%"),
+                f("luma_min", "Lightness Min", 0.0, 0.0, 100.0, "%"),
+                f("luma_max", "Lightness Max", 100.0, 0.0, 100.0, "%"),
+                f("soft", "Softness", 30.0, 0.0, 100.0, "%"),
+                ch("mode", "Output", &["Keep Selection", "Remove Selection", "Matte View"], 0),
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),

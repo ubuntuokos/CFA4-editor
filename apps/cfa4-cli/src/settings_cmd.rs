@@ -25,6 +25,15 @@ fn session(data_dir: &Path) -> Session {
     s
 }
 
+/// The Media Backends switches of the data directory's preferences, as the app applies them at
+/// startup, for a command that reads media itself (`cfa4-cli qc`: its second-opinion reading
+/// uses FFmpeg only while Settings ▸ Media Backends has it on). No preferences file: the defaults.
+pub fn apply_media_backend_switches(data_dir: Option<PathBuf>) {
+    if let Some(dir) = data_dir {
+        session(&dir).prefs.apply_media_backends();
+    }
+}
+
 /// `settings schema [category]`, `settings get [key]`, `settings set '<{"key": value, …}>'`,
 /// `settings reset [category]`.
 pub fn settings(action: &str, arg: Option<&str>, data_dir: Option<PathBuf>) -> Result<Value, String> {
@@ -68,7 +77,8 @@ pub fn hardware() -> Value {
         Some(path) => Table::builtin_with_user_file(&path),
         None => Table::builtin().map(|t| (t, None)),
     };
-    hardware_from(cfa4_route::probe::probe(Path::new("/")), table)
+    let root = Path::new("/");
+    hardware_from(cfa4_route::probe::probe(root), cfa4_route::rocm::probe(root), table)
 }
 
 /// The PTP/MTP cameras and phones on USB (`devices.usbCameras`, CFA4-SETTINGS-HW-006 R1).
@@ -124,7 +134,7 @@ impl Backend for Listed {
 
 /// `table` is the routing table with the reason the user's file was rejected, if it was: that
 /// reason goes to the notes, so the page says why the shipped routes are shown.
-fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cfa4_route::Error>) -> Value {
+fn hardware_from(inventory: Inventory, rocm: cfa4_route::rocm::Runtime, table: Result<(Table, Option<String>), cfa4_route::Error>) -> Value {
     let devices: Vec<Value> = inventory
         .devices()
         .iter()
@@ -141,6 +151,8 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
             v
         })
         .collect();
+    // AMD / ROCm (CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2): read-only, experimental until tested
+    let amd = json!({ "assessment": cfa4_route::rocm::assess(&inventory, &rocm), "rocm": rocm });
     let mut notes: Vec<String> = inventory.notes().to_vec();
     let plans = match table {
         Ok((table, warning)) => {
@@ -158,7 +170,7 @@ fn hardware_from(inventory: Inventory, table: Result<(Table, Option<String>), cf
     };
     let inventory_json = json!({ "devices": devices, "notes": notes });
     let gpu_unlock = serde_json::to_value(cfa4_route::gpu_unlock::snapshot()).unwrap_or(Value::Null);
-    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage(), "gpuUnlock": gpu_unlock })
+    json!({ "inventory": inventory_json, "plans": plans, "coverage": cfa4_route::coverage(), "gpuUnlock": gpu_unlock, "amd": amd })
 }
 
 /// The PCI vendor id of a device (for the PCI ID column and the pci.ids model lookup), from the
@@ -287,7 +299,7 @@ mod tests {
 
     #[test]
     fn hardware_reports_the_cpu_fallback_without_devices() {
-        let v = hardware_from(Inventory::default(), Table::builtin().map(|t| (t, None)));
+        let v = hardware_from(Inventory::default(), Default::default(), Table::builtin().map(|t| (t, None)));
         let plans = v["plans"].as_array().unwrap();
         assert_eq!(plans.len(), Family::ALL.len());
         for p in plans {
@@ -300,10 +312,10 @@ mod tests {
 
     #[test]
     fn hardware_notes_a_rejected_routing_file() {
-        let v = hardware_from(Inventory::default(), Table::builtin().map(|t| (t, Some("bad TOML".into()))));
+        let v = hardware_from(Inventory::default(), Default::default(), Table::builtin().map(|t| (t, Some("bad TOML".into()))));
         assert!(v["inventory"]["notes"].as_array().unwrap().iter().any(|n| n.as_str().unwrap().contains("bad TOML")), "{v}");
         assert!(!v["plans"].as_array().unwrap().is_empty());
-        let v = hardware_from(Inventory::default(), Err(cfa4_route::Error::Table("unreadable".into())));
+        let v = hardware_from(Inventory::default(), Default::default(), Err(cfa4_route::Error::Table("unreadable".into())));
         assert!(v["plans"].as_array().unwrap().is_empty());
         assert!(v["inventory"]["notes"][0].as_str().unwrap().contains("unreadable"), "{v}");
     }
@@ -319,16 +331,39 @@ mod tests {
             pci_device: Some(0x73bf),
             free_memory_mb: None,
         };
-        let v = hardware_from(Inventory::new([gpu]), Table::builtin().map(|t| (t, None)));
+        let v = hardware_from(Inventory::new([gpu]), Default::default(), Table::builtin().map(|t| (t, None)));
         let decode = v["plans"].as_array().unwrap().iter().find(|p| p["workload"] == "codec_decode").unwrap();
         let chain: Vec<&str> = decode["chain"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
-        // our engine (VA-API, then the software decoders) first, then the supplementary backends
-        assert_eq!(chain, ["vaapi", "software", "ffmpeg", "gstreamer"]);
+        // our engine (VA-API, then the software decoders) first, then the supplementary backends;
+        // on an AMD GPU the FFmpeg backend's AMF decoders come before its software decoders
+        assert_eq!(chain, ["vaapi", "software", "ffmpeg-amf", "vvdec", "ffmpeg", "gstreamer"]);
         assert!(decode["skipped"].as_array().unwrap().iter().any(|s| s["backend"] == "nvdec"), "{decode}");
         assert_eq!(v["inventory"]["devices"][0]["driver"], "amdgpu");
         assert_eq!(v["inventory"]["devices"][0]["pci_vendor"], 0x1002);
         assert_eq!(v["inventory"]["devices"][0]["pci_device"], 0x73bf);
         assert!(v["inventory"]["devices"][0].get("gpuUnlock").is_none(), "no GPU Unlock line on a non-NVIDIA GPU");
+        // no ROCm runtime: the AMD GPU is reported as CPU only, never as accelerated
+        assert_eq!(v["amd"]["assessment"]["availability"], "cpu_only");
+        assert_eq!(v["amd"]["assessment"]["amd_gpus"], 1);
+    }
+
+    #[test]
+    fn hardware_reports_an_amd_gpu_with_a_rocm_runtime_as_experimental() {
+        let gpu = Device {
+            id: cfa4_route::DeviceId::new("gpu:renderd128").unwrap(),
+            kind: DeviceKind::Gpu,
+            vendor: Vendor::Amd,
+            name: "AMD GPU".into(),
+            driver: Some("amdgpu".into()),
+            pci_device: Some(0x73bf),
+            free_memory_mb: None,
+        };
+        let rocm = cfa4_route::rocm::Runtime { kfd: true, hip_library: true, version: Some("7.1.0".into()) };
+        let v = hardware_from(Inventory::new([gpu]), rocm, Table::builtin().map(|t| (t, None)));
+        assert_eq!(v["amd"]["assessment"]["availability"], "gpu_experimental");
+        assert_eq!(v["amd"]["rocm"]["version"], "7.1.0");
+        let none = hardware_from(Inventory::default(), Default::default(), Table::builtin().map(|t| (t, None)));
+        assert_eq!(none["amd"]["assessment"]["availability"], "unavailable");
     }
 
     #[test]
@@ -343,7 +378,11 @@ mod tests {
             free_memory_mb: None,
         };
         // the reference machine: RTX A1000 and RTX A4000, both unsupported (full tensor rate already)
-        let v = hardware_from(Inventory::new([gpu("gpu:renderd128", 0x25b0), gpu("gpu:renderd129", 0x2705)]), Table::builtin().map(|t| (t, None)));
+        let v = hardware_from(
+            Inventory::new([gpu("gpu:renderd128", 0x25b0), gpu("gpu:renderd129", 0x2705)]),
+            Default::default(),
+            Table::builtin().map(|t| (t, None)),
+        );
         assert_eq!(v["inventory"]["devices"][0]["gpuUnlock"]["status"], "unsupported");
         assert_eq!(v["inventory"]["devices"][1]["gpuUnlock"]["status"], "experimental");
         assert_eq!(v["inventory"]["devices"][1]["gpuUnlock"]["switch"], "ad103_experimental");

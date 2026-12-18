@@ -42,6 +42,34 @@ fn has_encoder(name: &str) -> bool {
     CString::new(name).ok().is_some_and(|n| rsmpeg::avcodec::AVCodec::find_encoder_by_name(&n).is_some())
 }
 
+/// Whether the linked FFmpeg has the decoder `name`.
+pub(crate) fn has_decoder(name: &str) -> bool {
+    CString::new(name).ok().is_some_and(|n| rsmpeg::avcodec::AVCodec::find_decoder_by_name(&n).is_some())
+}
+
+/// Opens (and drops) a context of the decoder `name`: hardware decoders load their runtime and
+/// create their device here, so this tells whether they can start on this machine.
+pub(crate) fn open_decoder(name: &str) -> Result<(), String> {
+    quiet();
+    let n = CString::new(name).map_err(|e| e.to_string())?;
+    let codec = rsmpeg::avcodec::AVCodec::find_decoder_by_name(&n).ok_or_else(|| format!("no decoder {name}"))?;
+    let mut ctx = rsmpeg::avcodec::AVCodecContext::new(&codec);
+    ctx.open(None).map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// The codec of a stream for the hardware decoder tables (`h264`, `hevc`, `av1`, `vp9`), whatever
+/// software decoder FFmpeg prefers for it (`libdav1d` for AV1, for example).
+pub(crate) fn hw_codec(s: &FfStream) -> Option<&'static str> {
+    use rsmpeg::ffi;
+    match s.codec_id {
+        ffi::AV_CODEC_ID_H264 => Some("h264"),
+        ffi::AV_CODEC_ID_HEVC => Some("hevc"),
+        ffi::AV_CODEC_ID_AV1 => Some("av1"),
+        ffi::AV_CODEC_ID_VP9 => Some("vp9"),
+        _ => None,
+    }
+}
+
 /// The container and its streams, as both [`discover`] and the media source need them.
 pub(crate) struct Probed {
     pub(crate) container: String,

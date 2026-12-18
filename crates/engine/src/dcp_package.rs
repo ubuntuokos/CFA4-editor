@@ -25,6 +25,60 @@ fn read_doc(path: &Path) -> std::result::Result<Document, String> {
     cfa4_dcp::read(path, Limits::default()).map_err(|e| e.to_string())
 }
 
+/// The certificate chain of one signed document, for the Security view (DCP-27). Only the
+/// certificates in the document's `KeyInfo` are read; trust in the root is not decided here (the
+/// validator's `DCP.SIG.002` says whether the chain keeps ST 430-2). Never fails the command: a
+/// document whose chain cannot be read gets an `error` and no certificates.
+fn certificates(path: &str, kind: &str, real: &Path) -> Value {
+    use cfa4_dcp::x509::{OID_CN, OID_O};
+    let limits = Limits::default();
+    let now = chrono::DateTime::<chrono::Utc>::from(std::time::SystemTime::now());
+    let text = std::fs::metadata(real)
+        .map_err(|e| e.to_string())
+        .and_then(|m| if m.len() > limits.max_bytes { Err(format!("{} bytes, over the limit of {}", m.len(), limits.max_bytes)) } else { Ok(()) })
+        .and_then(|()| std::fs::read(real).map_err(|e| e.to_string()))
+        .and_then(|b| String::from_utf8(b).map_err(|_| "not UTF-8".to_string()));
+    let described = text.and_then(|t| cfa4_dcp::xmldsig::describe(&t, limits.max_nodes, now));
+    match described {
+        Err(e) => json!({"document": path, "kind": kind, "error": e, "chain": []}),
+        Ok(d) => {
+            let chain: Vec<Value> = d
+                .chain
+                .iter()
+                .enumerate()
+                .map(|(i, c)| {
+                    let role = if c.issuer == c.subject {
+                        "root"
+                    } else if i == 0 {
+                        "signer"
+                    } else {
+                        "intermediate"
+                    };
+                    json!({
+                        "role": role,
+                        "subject": cfa4_dcp::xmldsig::name(c),
+                        "organization": c.attribute(false, OID_O),
+                        "issuer": c.attribute(true, OID_CN),
+                        "serial": c.serial_decimal(),
+                        "notBefore": c.not_before.to_rfc3339(),
+                        "notAfter": c.not_after.to_rfc3339(),
+                        "validNow": now >= c.not_before && now <= c.not_after,
+                        "selfSigned": c.issuer == c.subject,
+                        "ca": c.ca,
+                        "thumbprint": c.thumbprint().iter().map(|b| format!("{b:02x}")).collect::<String>(),
+                        "publicKeyThumbprint": c.public_key_thumbprint(),
+                        "st430_2Problem": c.st430_2_problem(),
+                    })
+                })
+                .collect();
+            json!({
+                "document": path, "kind": kind, "signatureVerifies": d.signature_problem.is_none(),
+                "signatureProblem": d.signature_problem, "chainProblem": d.chain_problem, "chain": chain,
+            })
+        }
+    }
+}
+
 /// State of a chunk path inside the package, and the size of the file when it is one.
 fn file_state(root: &Path, path: &str) -> (&'static str, Option<u64>, Option<std::path::PathBuf>) {
     match package::resolve(root, path) {
@@ -60,6 +114,7 @@ fn info(_: &mut Session, p: &Value) -> Result<Value> {
     let mut packing_lists = Vec::new();
     let mut compositions = Vec::new();
     let mut signed = Vec::new();
+    let mut chains = Vec::new();
     let mut encrypted = Vec::new();
     // asset id → path of the file, to name the files of the reel assets
     let mut paths: std::collections::HashMap<cfa4_dcp::Uuid, String> = Default::default();
@@ -81,6 +136,9 @@ fn info(_: &mut Session, p: &Value) -> Result<Value> {
                 Ok(Document::PackingList(pkl)) => {
                     if pkl.has_signer || pkl.has_signature {
                         signed.push(json!({"document": path, "kind": "packingList", "signer": pkl.has_signer, "signature": pkl.has_signature}));
+                        if pkl.has_signature {
+                            chains.push(certificates(path, "packingList", &real));
+                        }
                     }
                     let assets: Vec<Value> = pkl
                         .assets
@@ -113,6 +171,9 @@ fn info(_: &mut Session, p: &Value) -> Result<Value> {
             if let Ok(Document::Composition(cpl)) = read_doc(&real) {
                 if cpl.has_signer || cpl.has_signature {
                     signed.push(json!({"document": path, "kind": "composition", "signer": cpl.has_signer, "signature": cpl.has_signature}));
+                    if cpl.has_signature {
+                        chains.push(certificates(path, "composition", &real));
+                    }
                 }
                 for (ri, reel) in cpl.reels.iter().enumerate() {
                     for ra in &reel.assets {
@@ -155,7 +216,7 @@ fn info(_: &mut Session, p: &Value) -> Result<Value> {
         "files": files,
         "packingLists": packing_lists,
         "compositions": compositions,
-        "security": {"signedDocuments": signed, "encryptedAssets": encrypted},
+        "security": {"signedDocuments": signed, "certificateChains": chains, "encryptedAssets": encrypted},
         "problems": problems,
     }))
 }

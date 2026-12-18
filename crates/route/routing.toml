@@ -14,9 +14,9 @@
 
 [compute.default]
 display = ["wgpu", "cpu-compositor"]
-codec_decode = ["nvdec", "vaapi", "software", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
-codec_encode = ["nvenc", "vaapi", "software", "ffmpeg", "gstreamer-va"]
-ai = ["openvino-npu", "burn-cuda", "burn-vulkan", "candle-cpu"]
+codec_decode = ["nvdec", "vaapi", "software", "ffmpeg-amf", "vvdec", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
+codec_encode = ["nvenc", "vaapi", "software", "ffmpeg", "ffmpeg-libvvenc", "gstreamer-va"]
+ai = ["openvino-npu", "burn-cuda", "burn-rocm", "migraphx", "pytorch-rocm", "burn-vulkan", "candle-cpu"]
 compute = ["wgpu-compute", "cpu"]
 
 # Whisper shares video memory with the compositor and the decoder on an 8 GB card: it goes to the
@@ -30,3 +30,14 @@ min_free_vram_mb = 2048
 # switches the cross-check off.
 [compute.task."qc.crosscheck"]
 order = ["ffmpeg"]
+
+# H.266/VVC (docs/adr/ADR-0013-vvc-integration.md, VVC-02). VVdeC runs in its own process and comes
+# with the cfa4-restricted-extras package; FFmpeg's native vvc decoder takes the file when it is
+# not there. A hardware VVC path is added after a runtime test on a device that has one (the
+# plan's VVC-05); until then no VA-API row.
+[compute.task."video.decode.vvc"]
+order = ["vvdec", "ffmpeg"]
+
+# VVenC through FFmpeg's libvvenc (cfa4-restricted-extras); the encoder is not wired yet (VVC-03).
+[compute.task."video.encode.vvc"]
+order = ["ffmpeg-libvvenc"]

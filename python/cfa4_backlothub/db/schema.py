@@ -390,3 +390,15 @@ comment = Table(
     Column("retired_at", TIMESTAMP(timezone=True)),
     *_common(),
 )
+
+dashboard_layout = Table(
+    "dashboard_layout",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("person_id", Uuid, nullable=False),
+    Column("production_id", Uuid),
+    Column("name", Text, nullable=False),
+    Column("layout", JSONB, nullable=False),
+    Column("is_default", Boolean, nullable=False),
+    *_common(),
+)
