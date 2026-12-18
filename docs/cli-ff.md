@@ -1,6 +1,6 @@
 # `cfa4-cli ff`: ffmpeg-kapcsolók leképezése (FF-0)
 
-**Állapot:** FF-0, leképezési táblázat; a parancs (`cfa4-cli ff`) még nincs megvalósítva (FF-1).
+**Állapot:** FF-0 (táblázat), FF-1 (`--dry-run`) és FF-2 (végrehajtás, kilépési kódok) kész; az FF-3 (ffmpeg-orákulum) hátra van.
 **Terv:** [`docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`](plans/OXIMEDIA-FOLLOWUP-2026-11-15.md) §4 és §7 (jóváhagyva).
 A táblázat a támogatott kör javaslata; a tervbe nem kerül új funkció jóváhagyás nélkül (coordination §2.10).
 
@@ -27,7 +27,7 @@ routeren át (R5.2).
 | `-i fájl` | `file.import` `paths`, majd `file.newSequence` `fromItems` | T | Egy bemenet. Több `-i` `-map` nélkül: N (hiba). A sorozat a bemenet méretével és sebességével jön létre. |
 | `-c:v kodek` | `file.exportMedia` `format` / `settings` | S | Csak a `cfa4-cli codecs` listájában szereplő, exportálható kodek; egyéb: hiba a lista említésével. |
 | `-c:a kodek` | `audioCodec` (`aac`, `pcm`, `flac`, `opus`, `ac3`, `mp2`, `auto`) | T | `pcm_*` változatok egy `pcm`-re képződnek; a bitmélység külön a konténertől függ. |
-| `-c copy`, `-c:v copy`, `-c:a copy` | smart-render / átcsomagolás | S | Csak ahol a CFA4 tudja (FF-2); egyébként érthető hiba, nem csendes újrakódolás. |
+| `-c copy`, `-c:v copy`, `-c:a copy` | smart-render / átcsomagolás | N | Egyelőre nem támogatott: kilépési kód 2 és hibaüzenet, nem csendes újrakódolás. A smart-render / átcsomagolás későbbi tervmódosítás (jóváhagyással). |
 | `-b:v`, `-b:a` | `bitrateKbps` (+ `bitrateMode`) | T | `k`/`M` utótag ellenőrzötten; a `-b:v` `vbr1Pass` módot ad. A hangbitráta külön `audio` beállításra képződik, ha a motor ismeri (FF-1-ben ellenőrzendő). |
 | `-crf N` | `bitrateMode: "crf"`, `crf` (0..51) | T | Ugyanaz a skála H.264/HEVC-nél; más kodeknél a CFA4 saját minőségskálája lehet (`quality` 0..100): a leképezést kodekenként a tesztek rögzítik. |
 | `-preset név` | `preset` | S | Az ffmpeg sebesség-preset (`fast`, `slow`…) **nem** azonos a CFA4 export-presetjével. FF-1-ben csak az ismert export-presetek nevei fogadhatók el; az ffmpeg-nevek hibát adnak. |

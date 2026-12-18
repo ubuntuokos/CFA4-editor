@@ -3,18 +3,18 @@
 //!
 //! A [`Binding`] maps a key chord to a command id, either application-wide or for one panel
 //! (panel shortcuts apply while that panel has focus and override application shortcuts).
-//! Chords are stored in a canonical, platform-neutral notation:
+//! Chords are stored in the canonical notation the built-in tables are written in:
 //!
-//! | token | macOS | Windows / Linux |
-//! |---|---|---|
-//! | `Cmd` | ⌘ Command | Ctrl |
-//! | `Ctrl` | ⌃ Control | Ctrl (folds into `Cmd`; conflicts are reported) |
-//! | `Alt` | ⌥ Option | Alt |
-//! | `Shift` | ⇧ Shift | Shift |
+//! | token | key |
+//! |---|---|
+//! | `Cmd` | Ctrl |
+//! | `Ctrl` | Ctrl (folds into `Cmd`; conflicts are reported) |
+//! | `Alt` | Alt |
+//! | `Shift` | Shift |
 //!
-//! so one preset works on every OS. Preset files written for Windows (`"platform": "windows"`)
-//! are converted on import: their `Ctrl` is the primary modifier (`Cmd`) and `Win`/`Meta` maps to
-//! the macOS Control key.
+//! `Super` and `Meta` are read as `Cmd`. Preset files are read in this notation: the `"platform"`
+//! field of older files, like the `platform` parameter of the `shortcuts.*` commands, is accepted
+//! and ignored (CFA4-LINUX-ONLY-001 [DÖNTÉS 5]).
 //!
 //! Built-in presets: **CFA4 Default** (each command's default plus the Premiere-default audit,
 //! see [`Shortcuts::audit`]), **Premiere Pro Compatible**, **Final Cut Pro Compatible** and
@@ -144,33 +144,6 @@ pub const KEYS: &[&str] = &[
     "Right",
 ];
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Platform {
-    Mac,
-    Windows,
-    Linux,
-}
-
-impl Platform {
-    /// The platform CFA4 runs on. `Mac` and `Windows` stay only to read and write shortcut
-    /// presets made in those notations (Premiere `.kys` files and the built-in sets).
-    pub fn current() -> Self {
-        Platform::Linux
-    }
-    pub fn from_name(s: &str) -> Option<Self> {
-        match s.to_ascii_lowercase().as_str() {
-            "mac" | "macos" | "osx" | "darwin" => Some(Platform::Mac),
-            "windows" | "win" => Some(Platform::Windows),
-            "linux" => Some(Platform::Linux),
-            _ => None,
-        }
-    }
-    pub fn is_mac(self) -> bool {
-        self == Platform::Mac
-    }
-}
-
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Mods {
     pub cmd: bool,
@@ -237,13 +210,8 @@ fn canon_key(tok: &str) -> Option<&'static str> {
 }
 
 impl Chord {
-    /// Parse canonical (or macOS-style) text: `Cmd+Shift+K`, `⌥⌘K`, `opt+left`…
+    /// Parse canonical text: `Cmd+Shift+K`, `opt+left`…; glyph runs (`⌥⌘K`) are read too.
     pub fn parse(s: &str) -> std::result::Result<Chord, String> {
-        Self::parse_for(s, Platform::Mac)
-    }
-
-    /// Parse text written for `platform` (on Windows/Linux `Ctrl` is the primary modifier).
-    pub fn parse_for(s: &str, platform: Platform) -> std::result::Result<Chord, String> {
         let s = s.trim();
         if s.is_empty() {
             return Err("empty shortcut".into());
@@ -267,16 +235,8 @@ impl Chord {
             let low = p.to_ascii_lowercase();
             let is_last = i + 1 == parts.len();
             match low.as_str() {
-                "cmd" | "command" | "super" => mods.cmd = true,
-                "meta" | "win" | "windows" if !platform.is_mac() => mods.ctrl = true,
-                "meta" => mods.cmd = true,
-                "ctrl" | "control" | "ctl" => {
-                    if platform.is_mac() {
-                        mods.ctrl = true
-                    } else {
-                        mods.cmd = true
-                    }
-                }
+                "cmd" | "command" | "super" | "meta" => mods.cmd = true,
+                "ctrl" | "control" | "ctl" => mods.ctrl = true,
                 "alt" | "opt" | "option" => mods.alt = true,
                 "shift" => mods.shift = true,
                 _ if is_last => key = Some(canon_key(p).ok_or_else(|| format!("unknown key `{p}`"))?),
@@ -291,57 +251,31 @@ impl Chord {
         format!("{}{}", self.mods.prefix(), self.key)
     }
 
-    /// The chord as this OS sees it: off macOS the Control key is the primary modifier, so `Ctrl`
-    /// and `Cmd` are the same key.
-    pub fn effective(&self, p: Platform) -> Chord {
+    /// The chord as the keyboard sees it: `Ctrl` and `Cmd` are the same key (Ctrl).
+    pub fn effective(&self) -> Chord {
         let mut c = self.clone();
-        if !p.is_mac() && c.mods.ctrl {
+        if c.mods.ctrl {
             c.mods.ctrl = false;
             c.mods.cmd = true;
         }
         c
     }
 
-    /// Human text: `⌥⇧⌘K` on macOS, `Ctrl+Alt+Shift+K` elsewhere.
-    pub fn display(&self, p: Platform) -> String {
-        if p.is_mac() {
-            let mut s = String::new();
-            for (on, g) in [(self.mods.ctrl, "⌃"), (self.mods.alt, "⌥"), (self.mods.shift, "⇧"), (self.mods.cmd, "⌘")] {
-                if on {
-                    s.push_str(g);
-                }
+    /// Human text: `Ctrl+Alt+Shift+K`.
+    pub fn display(&self) -> String {
+        let e = self.effective();
+        let mut s = String::new();
+        for (on, n) in [(e.mods.cmd, "Ctrl+"), (e.mods.alt, "Alt+"), (e.mods.shift, "Shift+")] {
+            if on {
+                s.push_str(n);
             }
-            let k = match self.key {
-                "Backspace" => "⌫",
-                "Delete" => "⌦",
-                "Enter" => "↩",
-                "Escape" => "⎋",
-                "Tab" => "⇥",
-                "Left" => "←",
-                "Right" => "→",
-                "Up" => "↑",
-                "Down" => "↓",
-                "PageUp" => "Page Up",
-                "PageDown" => "Page Down",
-                k => k,
-            };
-            s.push_str(k);
-            s
-        } else {
-            let e = self.effective(p);
-            let mut s = String::new();
-            for (on, n) in [(e.mods.cmd, "Ctrl+"), (e.mods.alt, "Alt+"), (e.mods.shift, "Shift+")] {
-                if on {
-                    s.push_str(n);
-                }
-            }
-            s.push_str(match self.key {
-                "PageUp" => "Page Up",
-                "PageDown" => "Page Down",
-                k => k,
-            });
-            s
         }
+        s.push_str(match self.key {
+            "PageUp" => "Page Up",
+            "PageDown" => "Page Down",
+            k => k,
+        });
+        s
     }
 }
 
@@ -359,19 +293,15 @@ pub struct Binding {
     pub panel: Option<String>,
 }
 
-/// Off macOS the Control and Command keys are the same key. The built-in tables are written for
-/// macOS, so a binding on the Mac Control key (`⌃T`) can land on the same key as a Command binding
-/// (`⌘T`) in the same context: the Command binding wins and the Control one is left out there
-/// (that command has no default key on that platform). macOS keeps both.
-fn drop_control_collisions(b: &mut Vec<Binding>, p: Platform) {
-    if p.is_mac() {
-        return;
-    }
+/// `Ctrl` and `Cmd` are the same key. The built-in tables use both, so a binding on `Ctrl`
+/// (`Ctrl+T`) can land on the same key as a `Cmd` binding (`Cmd+T`) in the same context: the `Cmd`
+/// binding wins and the `Ctrl` one is left out there (that command has no default key).
+fn drop_control_collisions(b: &mut Vec<Binding>) {
     let primary: Vec<(String, Option<Chord>)> =
-        b.iter().filter(|x| x.chord().is_some_and(|c| !c.mods.ctrl)).map(|x| (x.context().to_string(), x.chord().map(|c| c.effective(p)))).collect();
+        b.iter().filter(|x| x.chord().is_some_and(|c| !c.mods.ctrl)).map(|x| (x.context().to_string(), x.chord().map(|c| c.effective()))).collect();
     b.retain(|x| {
         let Some(c) = x.chord() else { return true };
-        !(c.mods.ctrl && primary.iter().any(|(ctx, k)| ctx == x.context() && *k == Some(c.effective(p))))
+        !(c.mods.ctrl && primary.iter().any(|(ctx, k)| ctx == x.context() && *k == Some(c.effective())))
     });
 }
 
@@ -461,15 +391,13 @@ fn bindable(c: &CommandSpec) -> bool {
     fields.iter().all(|f| f.contains('?') || f.contains('='))
 }
 
-/// The preset file / `active.json` format.
+/// The preset file / `active.json` format. The `"platform"` field of older files is accepted and
+/// ignored: the key names are read in the canonical notation.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PresetFile {
     pub format: String,
     pub version: u32,
     pub name: String,
-    /// The OS the key names were written for; None = canonical (CFA4) notation.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub platform: Option<Platform>,
     /// `active.json` only: the active set differs from the preset it started from.
     #[serde(default)]
     pub modified: bool,
@@ -577,15 +505,10 @@ impl Shortcuts {
     }
 
     /// Premiere-default entries CFA4 Default adopts: commands with no shortcut of their own
-    /// whose Premiere key is free in that context on this platform.
+    /// whose Premiere key is free in that context. The Premiere table uses both `Cmd` and `Ctrl`,
+    /// which are the same key, so an entry whose key would land on one already taken (`Ctrl+T` vs
+    /// `Cmd+T`) is left out, and the command keeps no default key.
     pub fn audit(&self) -> Vec<Binding> {
-        self.audit_for(Platform::current())
-    }
-
-    /// [`Self::audit`] for platform `p`. The Premiere table is Premiere's macOS keyboard: off macOS
-    /// the Control and Command keys are the same key, so an entry whose key would collide there
-    /// with one already taken (`⌃T` vs `⌘T`) is left out, and the command keeps no default key.
-    pub(crate) fn audit_for(&self, platform: Platform) -> Vec<Binding> {
         let base = self.base_defaults();
         let mut added: Vec<Binding> = Vec::new();
         for (c, k, p) in presets::PREMIERE {
@@ -593,8 +516,8 @@ impl Shortcuts {
                 continue;
             }
             let b = Binding::new(c, k, panel_opt(p));
-            let key = b.chord().map(|c| c.effective(platform));
-            let taken = base.iter().chain(added.iter()).any(|o| o.context() == b.context() && o.chord().map(|c| c.effective(platform)) == key);
+            let key = b.chord().map(|c| c.effective());
+            let taken = base.iter().chain(added.iter()).any(|o| o.context() == b.context() && o.chord().map(|c| c.effective()) == key);
             if !taken {
                 added.push(b);
             }
@@ -604,13 +527,8 @@ impl Shortcuts {
 
     /// The bindings of a built-in preset.
     pub fn builtin(&self, name: &str) -> Option<Vec<Binding>> {
-        self.builtin_for(name, Platform::current())
-    }
-
-    /// [`Self::builtin`] as it is built on platform `p`.
-    pub(crate) fn builtin_for(&self, name: &str, p: Platform) -> Option<Vec<Binding>> {
         let mut b = self.base_defaults();
-        b.extend(self.audit_for(p));
+        b.extend(self.audit());
         let table: Vec<Entry> = match name {
             DEFAULT_PRESET => Vec::new(),
             PREMIERE_PRESET => presets::premiere(),
@@ -619,7 +537,7 @@ impl Shortcuts {
             _ => return None,
         };
         self.apply_table(&mut b, &table);
-        drop_control_collisions(&mut b, p);
+        drop_control_collisions(&mut b);
         Some(b)
     }
 
@@ -676,7 +594,7 @@ impl Shortcuts {
                     self.bindings = b;
                     self.modified = false;
                 } else {
-                    self.bindings = convert(f.bindings, f.platform);
+                    self.bindings = convert(f.bindings);
                     self.modified = f.modified;
                 }
                 self.revision += 1;
@@ -686,7 +604,7 @@ impl Shortcuts {
     }
 
     fn file(&self, name: &str, modified: bool) -> PresetFile {
-        PresetFile { format: FILE_FORMAT.into(), version: 1, name: name.into(), platform: None, modified, bindings: self.bindings.clone() }
+        PresetFile { format: FILE_FORMAT.into(), version: 1, name: name.into(), modified, bindings: self.bindings.clone() }
     }
 
     fn persist(&self) {
@@ -738,10 +656,9 @@ impl Shortcuts {
         }
         let mut reassigned = Vec::new();
         if !keep_conflicts {
-            let p = Platform::current();
-            let eff = chord.effective(p);
+            let eff = chord.effective();
             self.bindings.retain(|b| {
-                let clash = b.command != command && b.context() == nb.context() && b.chord().is_some_and(|c| c.effective(p) == eff);
+                let clash = b.command != command && b.context() == nb.context() && b.chord().is_some_and(|c| c.effective() == eff);
                 if clash {
                     reassigned.push(b.clone());
                 }
@@ -849,7 +766,7 @@ impl Shortcuts {
             None => {
                 let path = self.preset_path(name).ok_or("no data directory for custom presets")?;
                 let f = read_file(&path)?;
-                convert(f.bindings, f.platform)
+                convert(f.bindings)
             }
         };
         let before = self.snapshot();
@@ -904,9 +821,9 @@ impl Shortcuts {
         } else {
             f.name.clone()
         };
-        let bindings: Vec<Binding> = convert(f.bindings, f.platform).into_iter().filter(|b| self.known(&b.command)).collect();
+        let bindings: Vec<Binding> = convert(f.bindings).into_iter().filter(|b| self.known(&b.command)).collect();
         if let Some(p) = self.preset_path(&name) {
-            let file = PresetFile { format: FILE_FORMAT.into(), version: 1, name: name.clone(), platform: None, modified: false, bindings: bindings.clone() };
+            let file = PresetFile { format: FILE_FORMAT.into(), version: 1, name: name.clone(), modified: false, bindings: bindings.clone() };
             write_file(&p, &file)?;
         }
         if activate {
@@ -941,9 +858,9 @@ impl Shortcuts {
     }
 
     /// The command a chord runs with `panel` focused (panel shortcuts first).
-    pub fn resolve(&self, chord: &Chord, panel: Option<&str>, p: Platform) -> Option<&Binding> {
-        let eff = chord.effective(p);
-        let m = |b: &&Binding| b.chord().is_some_and(|c| c.effective(p) == eff);
+    pub fn resolve(&self, chord: &Chord, panel: Option<&str>) -> Option<&Binding> {
+        let eff = chord.effective();
+        let m = |b: &&Binding| b.chord().is_some_and(|c| c.effective() == eff);
         if let Some(pn) = panel
             && let Some(b) = self.bindings.iter().filter(|b| b.panel.as_deref() == Some(pn)).find(m)
         {
@@ -952,12 +869,12 @@ impl Shortcuts {
         self.bindings.iter().filter(|b| b.panel.is_none()).find(m)
     }
 
-    /// Groups of bindings that share a key in one context on platform `p`.
-    pub fn conflicts(&self, p: Platform) -> Vec<(String, String, Vec<String>)> {
+    /// Groups of bindings that share a key in one context.
+    pub fn conflicts(&self) -> Vec<(String, String, Vec<String>)> {
         let mut map: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
         for b in &self.bindings {
             let Some(c) = b.chord() else { continue };
-            let e = map.entry((b.context().to_string(), c.effective(p).canonical())).or_default();
+            let e = map.entry((b.context().to_string(), c.effective().canonical())).or_default();
             if !e.contains(&b.command) {
                 e.push(b.command.clone());
             }
@@ -966,11 +883,11 @@ impl Shortcuts {
     }
 
     /// Panel shortcuts that shadow an application shortcut while their panel has focus.
-    pub fn overrides(&self, p: Platform) -> Vec<(String, String, String, String)> {
+    pub fn overrides(&self) -> Vec<(String, String, String, String)> {
         let mut out = Vec::new();
         for b in self.bindings.iter().filter(|b| b.panel.is_some()) {
             let Some(c) = b.chord() else { continue };
-            if let Some(a) = self.resolve(&c, None, p)
+            if let Some(a) = self.resolve(&c, None)
                 && a.command != b.command
             {
                 out.push((b.panel.clone().unwrap_or_default(), b.keys.clone(), b.command.clone(), a.command.clone()));
@@ -1012,8 +929,8 @@ impl Shortcuts {
         m
     }
 
-    fn binding_json(&self, b: &Binding, p: Platform) -> Value {
-        json!({"keys": b.keys, "panel": b.panel, "display": b.chord().map(|c| c.display(p)).unwrap_or_else(|| b.keys.clone())})
+    fn binding_json(&self, b: &Binding) -> Value {
+        json!({"keys": b.keys, "panel": b.panel, "display": b.chord().map(|c| c.display()).unwrap_or_else(|| b.keys.clone())})
     }
 }
 
@@ -1059,13 +976,12 @@ fn check_panel(panel: Option<&str>) -> std::result::Result<Option<&'static str>,
     }
 }
 
-/// Normalise bindings read from a file written for `platform`.
-fn convert(bindings: Vec<Binding>, platform: Option<Platform>) -> Vec<Binding> {
-    let p = platform.unwrap_or(Platform::Mac);
+/// Normalise bindings read from a preset file.
+fn convert(bindings: Vec<Binding>) -> Vec<Binding> {
     bindings
         .into_iter()
         .filter_map(|b| {
-            let c = Chord::parse_for(&b.keys, p).ok()?;
+            let c = Chord::parse(&b.keys).ok()?;
             let panel = check_panel(b.panel.as_deref()).ok()?.map(str::to_string);
             Some(Binding { command: b.command, keys: c.canonical(), panel })
         })
@@ -1101,10 +1017,6 @@ fn mods_p(p: &Value) -> std::result::Result<Mods, String> {
     }
 }
 
-fn platform_p(p: &Value) -> Platform {
-    str_p(p, "platform").and_then(Platform::from_name).unwrap_or_else(Platform::current)
-}
-
 fn err(cmd: &str) -> impl Fn(String) -> EngineError + '_ {
     move |m| bad(cmd, m)
 }
@@ -1116,7 +1028,6 @@ fn presets_json(s: &Session) -> Value {
 
 fn list(s: &Session, p: &Value) -> Value {
     let sc = &s.shortcuts;
-    let plat = platform_p(p);
     let q = str_p(p, "query").map(str::to_ascii_lowercase);
     let assigned_only = bool_p(p, "assigned").unwrap_or(false);
     let panel = str_p(p, "panel").and_then(|x| check_panel(Some(x)).ok().flatten());
@@ -1131,12 +1042,12 @@ fn list(s: &Session, p: &Value) -> Value {
             if let Some(q) = &q {
                 let hit = c.label.to_ascii_lowercase().contains(q.as_str())
                     || c.id.to_ascii_lowercase().contains(q.as_str())
-                    || bs.iter().any(|b| b.keys.to_ascii_lowercase().contains(q.as_str()) || b.chord().is_some_and(|ch| ch.display(plat).to_ascii_lowercase().contains(q.as_str())));
+                    || bs.iter().any(|b| b.keys.to_ascii_lowercase().contains(q.as_str()) || b.chord().is_some_and(|ch| ch.display().to_ascii_lowercase().contains(q.as_str())));
                 if !hit {
                     return None;
                 }
             }
-            Some(json!({"id": c.id, "label": c.label, "category": c.category, "menu": c.menu, "shortcuts": bs.iter().map(|b| sc.binding_json(b, plat)).collect::<Vec<_>>()}))
+            Some(json!({"id": c.id, "label": c.label, "category": c.category, "menu": c.menu, "shortcuts": bs.iter().map(|b| sc.binding_json(b)).collect::<Vec<_>>()}))
         })
         .collect();
     json!(rows)
@@ -1149,14 +1060,11 @@ pub fn commands() -> Vec<CommandSpec> {
         };
     }
     vec![
-        sc!("shortcuts.list", "List Keyboard Shortcuts", r#"{"query":str?,"panel":str?,"assigned":bool?,"platform":"mac|windows|linux"?}"#, false, |s, p| Ok(
-            list(s, p)
-        )),
+        sc!("shortcuts.list", "List Keyboard Shortcuts", r#"{"query":str?,"panel":str?,"assigned":bool?,"platform":str?}"#, false, |s, p| Ok(list(s, p))),
         sc!("shortcuts.get", "Get Shortcuts of a Command", r#"{"command":id,"platform":str?}"#, false, |s, p| {
             let id = str_p(p, "command").ok_or_else(|| bad("shortcuts.get", "need `command`"))?;
             let c = s.shortcuts.command(id).ok_or_else(|| bad("shortcuts.get", format!("unknown command `{id}`")))?;
-            let plat = platform_p(p);
-            let bs: Vec<Value> = s.shortcuts.for_command(id).into_iter().map(|b| s.shortcuts.binding_json(b, plat)).collect();
+            let bs: Vec<Value> = s.shortcuts.for_command(id).into_iter().map(|b| s.shortcuts.binding_json(b)).collect();
             Ok(json!({"id": c.id, "label": c.label, "category": c.category, "shortcuts": bs}))
         }),
         sc!("shortcuts.set", "Assign Shortcut", r#"{"command":id,"keys":"Cmd+Shift+K","panel":str?,"add":bool?,"keepConflicts":bool?}"#, true, |s, p| {
@@ -1166,8 +1074,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 .shortcuts
                 .set(id, keys, str_p(p, "panel"), bool_p(p, "add").unwrap_or(false), bool_p(p, "keepConflicts").unwrap_or(false))
                 .map_err(err("shortcuts.set"))?;
-            let plat = Platform::current();
-            let conflicts: Vec<Value> = s.shortcuts.conflicts(plat).into_iter().map(|(c, k, v)| json!({"context": c, "keys": k, "commands": v})).collect();
+            let conflicts: Vec<Value> = s.shortcuts.conflicts().into_iter().map(|(c, k, v)| json!({"context": c, "keys": k, "commands": v})).collect();
             Ok(json!({"keys": normalize(keys).unwrap_or_default(), "reassigned": r, "conflicts": conflicts}))
         }),
         sc!("shortcuts.clear", "Clear Shortcut", r#"{"command":id,"keys":str?,"panel":str?}"#, true, |s, p| {
@@ -1177,21 +1084,19 @@ pub fn commands() -> Vec<CommandSpec> {
         }),
         sc!("shortcuts.undo", "Undo Shortcut Change", "{}", true, |s, _| Ok(json!({"undone": s.shortcuts.undo()}))),
         sc!("shortcuts.redo", "Redo Shortcut Change", "{}", true, |s, _| Ok(json!({"redone": s.shortcuts.redo()}))),
-        sc!("shortcuts.conflicts", "Shortcut Conflicts", r#"{"platform":"mac|windows|linux"?}"#, false, |s, p| {
-            let plat = platform_p(p);
-            let c: Vec<Value> = s.shortcuts.conflicts(plat).into_iter().map(|(c, k, v)| json!({"context": c, "keys": k, "commands": v})).collect();
+        sc!("shortcuts.conflicts", "Shortcut Conflicts", r#"{"platform":str?}"#, false, |s, _| {
+            let c: Vec<Value> = s.shortcuts.conflicts().into_iter().map(|(c, k, v)| json!({"context": c, "keys": k, "commands": v})).collect();
             let o: Vec<Value> =
-                s.shortcuts.overrides(plat).into_iter().map(|(pn, k, cmd, app)| json!({"panel": pn, "keys": k, "command": cmd, "overrides": app})).collect();
+                s.shortcuts.overrides().into_iter().map(|(pn, k, cmd, app)| json!({"panel": pn, "keys": k, "command": cmd, "overrides": app})).collect();
             Ok(json!({"conflicts": c, "panelOverrides": o}))
         }),
         sc!("shortcuts.forKey", "Shortcuts on a Key", r#"{"key":"K","platform":str?}"#, false, |s, p| {
             let k = str_p(p, "key").ok_or_else(|| bad("shortcuts.forKey", "need `key`"))?;
-            let plat = platform_p(p);
             Ok(json!(
                 s.shortcuts
                     .for_key(k)
                     .into_iter()
-                    .map(|b| json!({"keys": b.keys, "display": b.chord().map(|c| c.display(plat)), "command": b.command, "panel": b.panel}))
+                    .map(|b| json!({"keys": b.keys, "display": b.chord().map(|c| c.display()), "command": b.command, "panel": b.panel}))
                     .collect::<Vec<_>>()
             ))
         }),
@@ -1199,7 +1104,7 @@ pub fn commands() -> Vec<CommandSpec> {
             let keys = str_p(p, "keys").ok_or_else(|| bad("shortcuts.resolve", "need `keys`"))?;
             let c = Chord::parse(keys).map_err(err("shortcuts.resolve"))?;
             let panel = check_panel(str_p(p, "panel")).map_err(err("shortcuts.resolve"))?;
-            Ok(s.shortcuts.resolve(&c, panel, platform_p(p)).map(|b| json!({"command": b.command, "panel": b.panel})).unwrap_or(Value::Null))
+            Ok(s.shortcuts.resolve(&c, panel).map(|b| json!({"command": b.command, "panel": b.panel})).unwrap_or(Value::Null))
         }),
         sc!("shortcuts.presets", "Keyboard Shortcut Presets", "{}", false, |s, _| Ok(presets_json(s))),
         sc!("shortcuts.loadPreset", "Load Shortcut Preset", r#"{"name":str}"#, true, |s, p| {

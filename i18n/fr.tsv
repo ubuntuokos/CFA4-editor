@@ -6080,3 +6080,9 @@
 	Service name	Nom du service
 	Service provider	Fournisseur du service
 	Timestamps	Horodatages
+	HSL Qualifier	Qualificateur HSL
+	Lightness Min	Luminosité minimale
+	Lightness Max	Luminosité maximale
+	Keep Selection	Conserver la sélection
+	Remove Selection	Supprimer la sélection
+	Matte View	Vue de matte

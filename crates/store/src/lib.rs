@@ -21,7 +21,6 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-pub mod ai;
 pub mod backend;
 pub mod cache;
 pub mod dbtoml;
@@ -402,11 +401,6 @@ impl Store {
             pg.password(p);
         }
         listen::Listener::connect(&pg).await
-    }
-
-    /// The AI job store, model registry and licence acceptances in the `ai` schema.
-    pub fn ai(&self) -> ai::AiStore {
-        ai::AiStore::new(self.clone())
     }
 
     /// Plan Review in the `plan` schema.

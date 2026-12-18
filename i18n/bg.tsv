@@ -6078,3 +6078,9 @@ export.summary	Low	ниско
 	Service name	Име на услугата
 	Service provider	Доставчик на услугата
 	Timestamps	Времеви отпечатъци
+	HSL Qualifier	HSL квалификатор
+	Lightness Min	Минимална яркост
+	Lightness Max	Максимална яркост
+	Keep Selection	Запазване на селекцията
+	Remove Selection	Премахване на селекцията
+	Matte View	Изглед на маската

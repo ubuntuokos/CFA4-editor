@@ -182,6 +182,15 @@ pub trait TranslationEngine {
     fn translate(&self, req: &TranslateRequest) -> Result<String, TranslateError>;
 }
 
+/// What `hte.models.list` reports about one registered engine.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EngineInfo {
+    /// The engine id.
+    pub id: String,
+    /// The language pairs it supports.
+    pub pairs: Vec<LangPair>,
+}
+
 /// Chooses an engine for a request and runs it. Registration order is the preference order.
 #[derive(Default)]
 pub struct Orchestrator {
@@ -202,6 +211,11 @@ impl Orchestrator {
         }
         self.engines.push(engine);
         Ok(())
+    }
+
+    /// The registered engines with their language pairs, in preference order.
+    pub fn engine_infos(&self) -> Vec<EngineInfo> {
+        self.engines.iter().map(|e| EngineInfo { id: e.id().to_string(), pairs: e.pairs() }).collect()
     }
 
     /// The ids of the registered engines that support `source -> target`, in preference order.

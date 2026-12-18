@@ -6078,3 +6078,9 @@ export.summary	Low	žema
 	Service name	Paslaugos pavadinimas
 	Service provider	Paslaugos teikėjas
 	Timestamps	Laiko žymos
+	HSL Qualifier	HSL kvalifikatorius
+	Lightness Min	Mažiausias šviesumas
+	Lightness Max	Didžiausias šviesumas
+	Keep Selection	Išsaugoti pasirinkimą
+	Remove Selection	Pašalinti pasirinkimą
+	Matte View	Matinis rodinys

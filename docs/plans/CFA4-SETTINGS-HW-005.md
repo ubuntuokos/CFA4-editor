@@ -150,3 +150,9 @@ Nem része:
 | D4 | A Rajztáblák oldal maradjon-e saját beállítás nélkül? | Igen; a nyomásgörbe és a gombok rendszerbeállítások, CFA4-funkció pedig még nem használ tollat. |
 | D5 | A MIDI és vezérlőeszközök oldal csak olvasó áttekintés legyen-e, a Vezérlőfelületek oldal pedig maradjon? | Igen; így nincs kettős beállítás, és a megszokott Vezérlőfelületek oldal nem változik. |
 | D6 | PTP/MTP-kamerák (USB-n csatolt fényképezőgép, telefon) felismerése? | Nem most; ehhez új függőség kellene (libgphoto2). Később külön terv dönthet róla. |
+
+## Változásnapló
+
+- 2026-11-28: FINAL 1.0 (D1–D6 a javaslat szerint).
+- 2026-12-12: a `cameras.onCardInserted` (R5) saját séma-kategóriát kap a Hardver csoportban; a módosítás a
+  [`CFA4-SETTINGS-HW-004.md`](CFA4-SETTINGS-HW-004.md) 10. fejezete (HW-009), a tulajdonos jóváhagyta.

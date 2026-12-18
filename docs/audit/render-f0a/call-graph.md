@@ -277,6 +277,8 @@ graph LR
 | `cfa4-engine/fx_editor.rs` | `cfa4-project` | `EffectInstance`, `Param`, `effect` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-render` | `audio_fx` |
 | `cfa4-engine/fx_editor.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/gate.rs` | `cfa4-project` | `ItemId` |
+| `cfa4-engine/gate.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-project` | `ClipId`, `ItemId`, `TransitionId`, `find_effect` |
 | `cfa4-engine/gesture_ui.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/graphic_templates.rs` | `cfa4-export` | `encode_png` |
@@ -707,7 +709,7 @@ graph LR
 | `cfa4-qc/crosscheck.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-qc/hash.rs` | `cfa4-media` | `ByteReader`, `reader` |
 | `cfa4-qc/inspect.rs` | `cfa4-frame` | `PixelData` |
-| `cfa4-qc/inspect.rs` | `cfa4-media` | `MediaInfo`, `reader` |
+| `cfa4-qc/inspect.rs` | `cfa4-media` | `FrameRequest`, `MediaInfo`, `MediaSource`, `reader` |
 | `cfa4-qc/patterns.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/picture.rs` | `cfa4-color` | `ColorInfo`, `Range` |
 | `cfa4-qc/picture.rs` | `cfa4-frame` | `Chroma`, `FieldOrder`, `PixelData` |
@@ -959,7 +961,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 808 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 815 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

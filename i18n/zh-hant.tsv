@@ -6074,3 +6074,9 @@ export.summary	Low	低
 	Service name	服務名稱
 	Service provider	服務提供者
 	Timestamps	時間戳記
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留選取範圍
+	Remove Selection	移除選取範圍
+	Matte View	遮罩檢視

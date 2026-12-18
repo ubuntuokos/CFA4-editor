@@ -6077,3 +6077,9 @@ export.summary	Low	lav
 	Service name	Tjenestenavn
 	Service provider	Tjenesteudbyder
 	Timestamps	Tidsstempler
+	HSL Qualifier	HSL-kvalificering
+	Lightness Min	Mindste lysstyrke
+	Lightness Max	Største lysstyrke
+	Keep Selection	Behold valg
+	Remove Selection	Fjern valg
+	Matte View	Mattevisning

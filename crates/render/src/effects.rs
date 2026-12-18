@@ -353,6 +353,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
+        "hsl_qualifier" => hsl_qualifier(img, e, cx),
         "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
@@ -1045,6 +1046,51 @@ pub(crate) fn matte_refine(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) 
         px[2] *= r;
         px[3] = m;
     }
+}
+
+/// HSL Qualifier: a standalone keyer that selects pixels by hue, saturation and lightness (the same
+/// qualification as Lumetri's HSL Secondary, `hsl_key`) and writes the selection into the alpha. `Keep
+/// Selection` leaves only the selected pixels, `Remove Selection` removes them, `Matte View` shows the
+/// selection as a grey picture. Own implementation (CFA4-TELJES-HATRALEVO-TERV, B6 H-1).
+pub(crate) fn hsl_qualifier(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, def: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v } else { def }
+    };
+    let (hc, hr) = ((fin("hue", 120.0) / 360.0).rem_euclid(1.0), (fin("hue_range", 60.0) / 360.0).clamp(1e-3, 1.0));
+    let smin = (fin("sat_min", 20.0) / 100.0).clamp(0.0, 1.0);
+    let (lmin, lmax) = ((fin("luma_min", 0.0) / 100.0).clamp(0.0, 1.0), (fin("luma_max", 100.0) / 100.0).clamp(0.0, 1.0));
+    let soft = (fin("soft", 30.0) / 100.0 * 0.3).clamp(0.01, 0.3);
+    let mode = choice(e, "mode");
+    img.px.par_chunks_mut(4).for_each(|p| {
+        if !p.iter().all(|q| q.is_finite()) {
+            p.fill(0.0);
+            return;
+        }
+        let a = p[3];
+        if a <= 1e-6 {
+            return;
+        }
+        let v = enc([p[0] / a, p[1] / a, p[2] / a]).map(|q| if q.is_finite() { q.clamp(0.0, 1.0) } else { 0.0 });
+        let m = hsl_key(v, hc, hr, smin, lmin, lmax, soft).clamp(0.0, 1.0);
+        match mode {
+            2 => {
+                let g = dec([m, m, m]);
+                p[0] = g[0];
+                p[1] = g[1];
+                p[2] = g[2];
+                p[3] = 1.0;
+            }
+            _ => {
+                let k = if mode == 1 { 1.0 - m } else { m };
+                let na = a * k;
+                for c in 0..3 {
+                    p[c] *= k;
+                }
+                p[3] = na;
+            }
+        }
+    });
 }
 
 /// The grading signal of the effect's section: HDR White (`white_id`) applies in HDR working

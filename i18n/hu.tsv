@@ -6327,6 +6327,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Service name	Szolgáltatás neve
 	Service provider	Szolgáltató
 	Timestamps	Időbélyegek
+	HSL Qualifier	HSL-minősítő
+	Lightness Min	Fényesség alsó határa
+	Lightness Max	Fényesség felső határa
+	Keep Selection	Kijelölés megtartása
+	Remove Selection	Kijelölés eltávolítása
+	Matte View	Matte-nézet
 	The search could not be understood.	A keresést nem lehetett értelmezni.
 	This saved search uses a field that no longer exists. Edit it to continue.	Ez a mentett keresés olyan mezőt használ, amely már nem létezik. A folytatáshoz szerkeszd.
 	This comparison cannot be used on that field.	Ez az összehasonlítás nem használható azon a mezőn.

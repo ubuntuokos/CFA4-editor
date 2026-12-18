@@ -6077,3 +6077,9 @@ export.summary	Low	nizak
 	Service name	Naziv usluge
 	Service provider	Pružalac usluge
 	Timestamps	Vremenske oznake
+	HSL Qualifier	HSL kvalifikator
+	Lightness Min	Najmanja osvetljenost
+	Lightness Max	Najveća osvetljenost
+	Keep Selection	Zadrži izbor
+	Remove Selection	Ukloni izbor
+	Matte View	Prikaz podloge

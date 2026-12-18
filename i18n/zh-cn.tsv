@@ -6073,3 +6073,9 @@
 	Service name	服务名称
 	Service provider	服务提供商
 	Timestamps	时间戳
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留选区
+	Remove Selection	移除选区
+	Matte View	遮罩视图

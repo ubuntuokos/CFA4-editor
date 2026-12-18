@@ -10,7 +10,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 try:
     from PySide6.QtWidgets import QApplication
 
-    from cfa4_qt.import_report import ImportReportDialog, entries_of, open_import_report, tally
+    from cfa4_qt.import_report import ImportReportDialog, entries_of, open_import_report, tally, target_of
 except ImportError:  # pragma: no cover - PySide6 missing
     QApplication = None  # type: ignore[assignment,misc]
 
@@ -52,6 +52,28 @@ class ImportReportTests(unittest.TestCase):
         self.assertEqual(d.ui_state()["summary"], "")
         self.assertIsNone(open_import_report(None, {"items": [1], "errors": []}))
         self.assertEqual(entries_of({"documents": [{"reportEntries": ENTRIES}, {"report": ["x"]}]}), ENTRIES)
+
+    def test_open_in_timeline_opens_the_sequence_and_moves_the_playhead(self) -> None:
+        calls: list[tuple[str, dict[str, Any]]] = []
+
+        class FakeEngine:
+            def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+                calls.append((command, params))
+                if on_reply:
+                    on_reply({})
+                return 1
+
+        located = dict(ENTRIES[0], target={"sequence": 7, "kind": "video", "track": 0, "time": 508032000000})
+        self.assertIsNone(target_of(ENTRIES[0]))
+        d = ImportReportDialog([located, ENTRIES[1]], None, FakeEngine())
+        self.assertFalse(d.ui_state()["canJump"])
+        d.rows.setCurrentRow(1)  # no place: nothing to open
+        self.assertFalse(d.jump_button.isEnabled())
+        self.assertFalse(d.jump())
+        d.rows.setCurrentRow(0)
+        self.assertTrue(d.ui_state()["canJump"])
+        self.assertTrue(d.jump())
+        self.assertEqual(calls, [("sequence.open", {"item": 7}), ("playhead.set", {"time": 508032000000})])
 
 
 if __name__ == "__main__":

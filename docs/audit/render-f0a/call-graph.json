@@ -2588,6 +2588,13 @@
   {
    "class": "other",
    "crate": "cfa4-cli",
+   "kind": "enum",
+   "module": "ff_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
    "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
@@ -2724,6 +2731,41 @@
    "kind": "enum",
    "module": "clf.rs",
    "name": "RangeStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf_broadcast.rs",
+   "name": "Finding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "Profile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "struct",
+   "module": "clf_broadcast.rs",
+   "name": "Report"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "Severity"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-color",
+   "kind": "enum",
+   "module": "clf_broadcast.rs",
+   "name": "VideoRange"
   },
   {
    "class": "other",
@@ -3956,13 +3998,6 @@
    "kind": "struct",
    "module": "shortcuts.rs",
    "name": "Mods"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-engine",
-   "kind": "enum",
-   "module": "shortcuts.rs",
-   "name": "Platform"
   },
   {
    "class": "other",
@@ -6504,6 +6539,20 @@
    "kind": "struct",
    "module": "expect.rs",
    "name": "Expectation"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "FlashRun"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "FlashTracker"
   },
   {
    "class": "other",
@@ -10496,6 +10545,16 @@
   },
   {
    "from": "cfa4-engine/fx_editor.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/gate.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gate.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -14881,7 +14940,17 @@
   },
   {
    "from": "cfa4-qc/inspect.rs",
+   "item": "FrameRequest",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/inspect.rs",
    "item": "MediaInfo",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/inspect.rs",
+   "item": "MediaSource",
    "to": "cfa4-media"
   },
   {

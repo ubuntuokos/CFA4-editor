@@ -85,7 +85,7 @@ fn apply_default_transitions_to_selected_clips() {
 
 #[test]
 fn apply_video_transition_goes_to_the_selection_not_the_playhead() {
-    // #1124: ⌘D with a clip selected adds the transition at its free edges wherever the playhead is
+    // #1124: Cmd+D with a clip selected adds the transition at its free edges wherever the playhead is
     let mut s = demo();
     let q = s.active_sequence().unwrap();
     let c = q.video_tracks[0].items[2].clone();
@@ -115,7 +115,7 @@ fn apply_video_transition_goes_to_the_selection_not_the_playhead() {
     assert_eq!(q.video_tracks[0].transitions.len(), before_v + 1);
     assert!(q.video_tracks[0].transitions.iter().any(|t| t.to == Some(c.id) && t.effect.effect == "cross_dissolve"));
 
-    // ⇧⌘D with the clip selected: audio only
+    // Cmd+Shift+D with the clip selected: audio only
     s.execute("edit.undo", json!({})).unwrap();
     s.execute("timeline.select", json!({"clips": [c.id.0]})).unwrap();
     s.execute("sequence.applyAudioTransition", json!({})).unwrap();
