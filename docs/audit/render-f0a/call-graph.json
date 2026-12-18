@@ -414,6 +414,10 @@
   },
   {
    "from": "cfa4-cli",
+   "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-cli",
    "to": "cfa4-testkit"
   },
   {
@@ -2630,6 +2634,13 @@
   {
    "class": "other",
    "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "serve_monitor.rs",
+   "name": "ObjectMix"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
    "kind": "enum",
    "module": "serve_monitor.rs",
    "name": "SetId"
@@ -3326,6 +3337,13 @@
    "kind": "struct",
    "module": "graphic_templates.rs",
    "name": "LibraryEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "hte.rs",
+   "name": "HteState"
   },
   {
    "class": "other",
@@ -10804,6 +10822,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/hte.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
    "from": "cfa4-engine/interchange.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -16027,6 +16050,11 @@
    "from": "cfa4-render/transitions/wipe.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/vfx/adaptive_sharpen.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/vfx/auto.rs",

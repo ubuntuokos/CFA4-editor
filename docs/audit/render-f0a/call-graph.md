@@ -290,6 +290,7 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
+| `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
 | `cfa4-engine/keyboard.rs` | `cfa4-export` | `still` |
 | `cfa4-engine/keyboard.rs` | `cfa4-geom` | `Vec2` |
@@ -817,6 +818,7 @@ graph LR
 | `cfa4-render/transitions/mosh.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/transitions/wipe.rs` | `cfa4-project` | `MaskMode` |
 | `cfa4-render/transitions/wipe.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/vfx/adaptive_sharpen.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-color` | `luma709` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/blur.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -977,7 +979,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 816 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
