@@ -63,6 +63,8 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "lighting_effects",
     "bokeh_blur",
+    // CFA4-SHADERS-001 SP2
+    "adaptive_sharpen",
     "channel_blur",
     "compound_blur",
     "focus_blur",

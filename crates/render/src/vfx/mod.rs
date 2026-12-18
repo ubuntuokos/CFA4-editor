@@ -11,6 +11,7 @@
 //! Stabilizer (frames for analysis, sequence geometry) — read it through [`FxEnv`]; without an
 //! environment (isolated tests, adjustment layers) they leave the image unchanged.
 
+pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
 mod color;

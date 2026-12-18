@@ -4855,6 +4855,9 @@ export.summary	Low	niska
 	24-bit	24-bitowy
 	32-bit float	32-bitowy zmiennoprzecinkowy
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptacyjne wyostrzanie
+	Limit	Ograniczenie
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reszta

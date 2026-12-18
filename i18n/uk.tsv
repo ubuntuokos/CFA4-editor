@@ -4834,6 +4834,9 @@
 	24-bit	24 біт
 	32-bit float	32 біт з рухомою комою
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивна різкість
+	Limit	Обмеження
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Залишок

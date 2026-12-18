@@ -4861,6 +4861,9 @@ export.summary	Low	తక్కువ
 	24-bit	24-బిట్
 	32-bit float	32-బిట్ ఫ్లోట్
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	అనుకూల పదును
+	Limit	పరిమితి
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	డేటామోష్
 	Residual	అవశేషం

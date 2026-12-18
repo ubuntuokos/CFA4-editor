@@ -4849,6 +4849,9 @@
 	24-bit	24비트
 	32-bit float	32비트 부동 소수점
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	적응형 선명하게
+	Limit	제한
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	데이터모시
 	Residual	잔차

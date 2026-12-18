@@ -4863,6 +4863,9 @@
 	24-bit	24-bit
 	32-bit float	32-bit float
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Penajaman Adaptif
+	Limit	Batas
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu

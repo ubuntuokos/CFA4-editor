@@ -4855,6 +4855,9 @@ export.summary	Low	thấp
 	24-bit	24 bit
 	32-bit float	32 bit dấu phẩy động
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Làm nét thích ứng
+	Limit	Giới hạn
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Phần dư

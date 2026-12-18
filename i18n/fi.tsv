@@ -4857,6 +4857,9 @@ export.summary	Low	matala
 	24-bit	24-bittinen
 	32-bit float	32-bittinen liukuluku
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Mukautuva terävöinti
+	Limit	Rajoitus
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jäännös

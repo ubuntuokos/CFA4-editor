@@ -4857,6 +4857,9 @@ export.summary	Low	låg
 	24-bit	24 bitar
 	32-bit float	32-bitars flyttal
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiv skärpa
+	Limit	Begränsning
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual

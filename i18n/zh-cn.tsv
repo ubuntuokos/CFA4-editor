@@ -4853,6 +4853,9 @@
 	24-bit	24 位
 	32-bit float	32 位浮点
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自适应锐化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	数据损坏
 	Residual	残差

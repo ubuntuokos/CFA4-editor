@@ -4865,6 +4865,9 @@
 	24-bit	24 bits
 	32-bit float	32 bits de ponto flutuante
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Nitidez adaptativa
+	Limit	Limite
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Resíduo

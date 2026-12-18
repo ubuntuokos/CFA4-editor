@@ -4858,6 +4858,9 @@ export.summary	Low	nizka
 	24-bit	24-bitno
 	32-bit float	32-bitno s plavajočo vejico
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prilagodljivo ostrenje
+	Limit	Omejitev
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostanek

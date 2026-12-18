@@ -4857,6 +4857,9 @@ export.summary	Low	madal
 	24-bit	24-bitine
 	32-bit float	32-bitine ujukoma
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiivne teravustamine
+	Limit	Piirang
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jääk

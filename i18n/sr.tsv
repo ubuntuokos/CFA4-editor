@@ -4855,6 +4855,9 @@ export.summary	Low	низак
 	24-bit	24-битни
 	32-bit float	32-битни покретни зарез
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Прилагодљиво изоштравање
+	Limit	Ограничење
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остатак

@@ -4913,6 +4913,9 @@ export.summary	Low	alacsony
 # Credits: voices (the Voice column) in the block's properties (F10-C16)
 	Voices	Hangok
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptív élesítés
+	Limit	Korlátozás
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Maradék

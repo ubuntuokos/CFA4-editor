@@ -4855,6 +4855,9 @@ export.summary	Low	nízká
 	24-bit	24bitový
 	32-bit float	32bitový s plovoucí desetinnou čárkou
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptivní doostření
+	Limit	Omezení
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reziduum

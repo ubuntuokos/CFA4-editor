@@ -129,6 +129,11 @@ pub enum FxOp {
         max_gain: f32,
         show: bool,
     },
+    /// Adaptive Sharpen ([`crate::vfx::adaptive_sharpen`], CFA4-SHADERS-001 SP2).
+    AdaptiveSharpen {
+        amount: f32,
+        limit: f32,
+    },
     /// Unsharp mask over a repeat-edge Gaussian of the given box radii (per axis).
     Unsharp {
         rx: Vec<u32>,
@@ -409,6 +414,7 @@ pub const GPU_EFFECTS: &[&str] = &[
     "directional_blur_legacy",
     "sharpen",
     "unsharp_mask",
+    "adaptive_sharpen",
     "crop",
     "edge_feather",
     "transform",
@@ -1047,6 +1053,7 @@ impl FxOp {
                 let (rx, ry) = gaussian_boxes(w, h, r, r);
                 FxOp::Unsharp { rx, ry, amount: f(e, "amount", cx) / 100.0, threshold: 0.0 }
             }
+            "adaptive_sharpen" => return crate::vfx::adaptive_sharpen::eval(e, cx),
             "unsharp_mask" => {
                 let r = f(e, "radius", cx) * cx.px_scale;
                 let (rx, ry) = gaussian_boxes(w, h, r, r);
@@ -1464,6 +1471,7 @@ impl FxOp {
             FxOp::Gaussian { .. } => true,
             FxOp::DirectionalBlur { dx, dy, .. } => fin(&[*dx, *dy]),
             FxOp::Unsharp { amount, threshold, .. } => fin(&[*amount, *threshold]),
+            FxOp::AdaptiveSharpen { amount, limit } => fin(&[*amount, *limit]),
             FxOp::LowLight { k, max_gain, .. } => fin(&[*k, *max_gain]),
             FxOp::SkinSmoothing { eps, amount, keep, mask, .. } => fin(&[*eps, *amount, *keep, mask.cb, mask.cr, mask.tol, mask.soft]),
             FxOp::Crop { x0, x1, y0, y1, feather } => fin(&[*x0, *x1, *y0, *y1, *feather]),
@@ -1671,6 +1679,7 @@ impl FxOp {
             FxOp::Gaussian { rx, ry, repeat } => crate::effects::box_blur(img, rx, ry, *repeat),
             FxOp::DirectionalBlur { dx, dy, steps } => crate::effects::directional_taps(img, *dx, *dy, *steps as usize),
             FxOp::Unsharp { rx, ry, amount, threshold } => crate::effects::unsharp_boxes(img, rx, ry, *amount, *threshold),
+            FxOp::AdaptiveSharpen { amount, limit } => crate::vfx::adaptive_sharpen::apply(img, *amount, *limit),
             FxOp::SkinSmoothing { rx, ry, eps, amount, keep, mask, show } => {
                 let (amount, keep, eps, mask) = (*amount, *keep, *eps, *mask);
                 let straight = |p: &[f32]| enc(Image::unpremul([p[0], p[1], p[2], p[3]]));

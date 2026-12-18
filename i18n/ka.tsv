@@ -4858,6 +4858,9 @@ export.summary	Low	დაბალი
 	24-bit	24 ბიტი
 	32-bit float	32 ბიტი მცოცავი წერტილით
 
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	ადაპტური სიმკვეთრე
+	Limit	შეზღუდვა
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	ნარჩენი
