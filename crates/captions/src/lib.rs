@@ -8,7 +8,8 @@
 //!   missing SRT indexes, `,` or `.` milliseconds, missing hours, no blank line between cues);
 //!   writers are strict. WebVTT cue identifiers, cue settings, `<v Speaker>` voices and
 //!   STYLE/REGION/NOTE blocks are kept. [D-Cinema subtitles](dcst) (SMPTE ST 428-7, DCP) are read
-//!   only.
+//!   only. [SMPTE-TT](smpte_tt) (SMPTE ST 2052-1: `smpte:image` PNG captions, `smpte:data`
+//!   tunnels, `smpte:information`) reads and writes on top of the TTML text cues.
 //! - **Time:** cue times are exact [`Tick`]s. SRT/VTT milliseconds and SCC 29.97 fps timecodes
 //!   (drop-frame or not) convert exactly; [`Document::snap_to_frames`] snaps to a sequence's frames.
 //! - **Model:** [`track_from_document`] / [`document_from_track`] convert to and from the project's
@@ -25,6 +26,7 @@ pub mod cea608;
 pub mod dcst;
 pub mod mcc;
 pub mod scc;
+pub mod smpte_tt;
 pub mod srt;
 pub mod stl;
 pub mod ttml;
