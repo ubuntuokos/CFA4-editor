@@ -1112,13 +1112,15 @@ Egyetlen döntés: a terv jóváhagyása („jóváhagyva”). Magam döntök (s
 
 Az első szelet (P6.0) előbb méri meg, hogy a fenti táblából mi igaz a gyakorlatban. A többi szelet csak a P6.0 eredménye után indul, és az eredmény módosíthatja a hatókört (R1.2).
 
-### 2. Hatókör: négy szelet, mindegyik külön PR
+### 2. Hatókör: öt szelet, mindegyik külön PR *\[2026-12-18: a P6.1a új szelet, tulajdonosi jóváhagyás\]*
 
-**P6.0: audit és kodekmátrix (csak jelentés, kód nélkül).** Kimenet: `docs/audit/SCE-001-P6-AUDIT-<dátum>.md`. Tartalma: (a) mely kodek melyik forrás- és célkonténerben olvasható és írható ma (MP4, MOV, MKV, WebM, TS), a P0 audit táblájának frissítése; (b) mit tud ma az `Mp4File` AV1 (`av1C`), VP9 (`vpcC`), Opus (`dOps`), FLAC (`dfLa`) sávokból; (c) a Matroska-író mit kap a Strict Copytól (CodecPrivate, CodecDelay, SeekPreRoll, DiscardPadding, Cues). Elfogadás: a jelentés minden állítása parancs- vagy tesztkimenettel igazolt.
+**P6.0: audit és kodekmátrix (csak jelentés, kód nélkül).** Kimenet: a „CFA4-SCE-001 P6.0” fejezet ebben a fájlban (R1.14b). Tartalma: (a) mely kodek melyik forrás- és célkonténerben olvasható és írható ma (MP4, MOV, MKV, WebM, TS), a P0 audit táblájának frissítése; (b) mit tud ma az `Mp4File` AV1 (`av1C`), VP9 (`vpcC`), Opus (`dOps`), FLAC (`dfLa`) sávokból; (c) a Matroska-író mit kap a Strict Copytól (CodecPrivate, CodecDelay, SeekPreRoll, DiscardPadding, Cues). Elfogadás: a jelentés minden állítása parancs- vagy tesztkimenettel igazolt.
 
-**P6.1: Matroska és WebM cél a Strict Copyhoz.** `stream_copy_strict` bővítése a `CopyContainer::Matroska` (`mkv`) és új `WebM` változattal az `MkvWriter`-re építve, a közös atomikus íróval. Forrás: MP4/MOV és (ha a P6.0 szerint a demuxer elég) MKV/WebM. Kodeksor az első körben: H.264, HEVC, AV1, AAC, Opus, FLAC mint **csomagmásolás átalakítás nélkül**; ahol a Matroska más csomagolást kér (H.264/HEVC hosszelőtagos `avcC`/`hvcC` mint MKV-ban is), ott nincs adapter. A WebM csak VP8/VP9/AV1 + Vorbis/Opus lehet; mást kódolt hibával (`COPY_CONTAINER_UNSUPPORTED`) elutasít. Elfogadás: a Strict Validator `PAYLOAD_BIT_EXACT` MKV/WebM kimeneten is; az ffprobe/ffmpeg orákulum (CI) elfogadja; a P7a kapu és a Qt-lista (`stream_copy_dialog.py`) az új célt a motor válaszából veszi át, külön Qt-logika nélkül.
+**P6.1a: mintacsoportok és `sdtp` átvitele az MP4-írón** *\[2026-12-18, a P6.0 audit alapján: a „CFA4-SCE-001 P6.0” fejezet\]*. A P6.0 szerint az ffmpeg-gyártmányú AAC-s és Opus-os MP4-t a Strict Copy ma elutasítja, mert az audiósávon `roll` `sgpd`/`sbgp` mintacsoport van (az AV1-fixture-ön `sdtp` is), és az MP4-író nem ír mintacsoportot. A szelet a `cfa4_isobmff` írójával átviszi a forrás `roll`, `rap ` és `sync` csoportját és az `sdtp`-t, és a Strict Copy `check_track` tiltását ennek megfelelően szűkíti. Ismeretlen csoporttípust továbbra is kódolt hibával elutasít (hallgatólagos eldobás nincs). Az Opus-in-ISOBMFF előírását a szelet első lépésében a specifikációból ellenőrzi, nem emlékezetből. Közös fájlokban csak a saját sorok (R1.10). Elfogadás: `PAYLOAD_BIT_EXACT: PASS` az AAC-s, Opus-os és AV1-es fixture-ön, a kimenetet az ffmpeg-orákulum (CI) dekódolja; `STREAM_COPY_SAMPLE_GROUPS_E2E: PASS`. A P6.1 és a P6.2 erre épül.
 
-**P6.2: AV1, VP9, Opus, FLAC mint Stream Copy sáv.** A kodekek felvétele a copy kapuba (`copyable`, `check_tracks`) és, ahol a Smart Cut/Render is használja, a `cfa4-smart-edit` regiszterébe (R1.10: csak a saját soraim). Egyesével, mindegyik külön conformance-kapuval: egy kodek addig nincs bekapcsolva, amíg a saját `…_E2E: PASS` tesztje nincs meg. Az Opus a MKV/WebM DiscardPadding és CodecDelay szabályát követi (RFC 7845 §4.6); az MP4-ben a FLAC/Opus csak akkor kerül be, ha a P6.0 szerint az `isobmff` olvassa és írja. Az MPEG-TS-be csak az marad engedett, ami a P3 allowlistjén van.
+**P6.1: Matroska és WebM cél a Strict Copyhoz.** `stream_copy_strict` bővítése a `CopyContainer::Matroska` (`mkv`) és új `WebM` változattal az `MkvWriter`-re építve, a közös atomikus íróval. Forrás: MP4/MOV és MKV/WebM (a P6.0 szerint a Stream Copy ma nem olvas MKV/WebM-et: `export.analyze` „not a readable MP4 / QuickTime file”; a `cfa4_matroska` demuxere és az `export/src/mkv_source.rs` viszont megvan). Az MKV→MP4 átvitel nem része: az a más projekthez tartozó R2 (MKV→MP4 DTS) hatóköre (R1.3). Kodeksor az első körben: H.264, HEVC, AV1, AAC, Opus, FLAC mint **csomagmásolás átalakítás nélkül**; ahol a Matroska más csomagolást kér (H.264/HEVC hosszelőtagos `avcC`/`hvcC` mint MKV-ban is), ott nincs adapter. A WebM csak VP8/VP9/AV1 + Vorbis/Opus lehet; mást kódolt hibával (`COPY_CONTAINER_UNSUPPORTED`) elutasít. Elfogadás: a Strict Validator `PAYLOAD_BIT_EXACT` MKV/WebM kimeneten is; az ffprobe/ffmpeg orákulum (CI) elfogadja; a P7a kapu és a Qt-lista (`stream_copy_dialog.py`) az új célt a motor válaszából veszi át, külön Qt-logika nélkül.
+
+**P6.2: AV1, VP9, Opus, FLAC mint Stream Copy sáv.** A kodekek felvétele a copy kapuba (`copyable`, `check_tracks`) és, ahol a Smart Cut/Render is használja, a `cfa4-smart-edit` regiszterébe (R1.10: csak a saját soraim). A P6.1a után, egyesével, mindegyik külön conformance-kapuval: egy kodek addig nincs bekapcsolva, amíg a saját `…_E2E: PASS` tesztje nincs meg. Az Opus a MKV/WebM DiscardPadding és CodecDelay szabályát követi (RFC 7845 §4.6); az MP4-ben a FLAC/Opus csak akkor kerül be, ha a P6.0 szerint az `isobmff` olvassa és írja. Az MPEG-TS-be csak az marad engedett, ami a P3 allowlistjén van.
 
 **P6.3: Smart Cut/Render conformance-kapu (WP-07).** HEVC, MPEG-2 és AV1 határ-újrakódolás csak akkor kapcsolható be, ha van gyártófüggetlen kódoló (AGENTS.md R5.3, SCE-001 v1.5 7. döntés kiterjesztése külön tulajdonosi döntést kér, lásd 5. pont). Az open GOP, a B-frame reorder, az interlace, a VFR és a HDR/10-bit/4:2:2 mindegyike külön, egymás után bekapcsolt kapu, saját fixture-rel; ami a szeletben nem készül el, **kikapcsolva marad**, és a P7a/P7b parancsok kódolt okkal utasítják el.
 
@@ -1193,6 +1195,55 @@ Szeletenként egy PR (R1.6), friss `main`-ből; kész állapotban „Ready for r
 
 ---
 
+## CFA4-SCE-001 P6.0: audit, kodek- és konténerbővítés kiindulópontja
+
+**Dátum:** 2026-12-18
+**Státusz:** jelentés, a tulajdonos a javaslatát jóváhagyta (2026-12-18). Kódot nem írtam.
+**Terv:** a P6 fejezet (P6.0). **Alap:** a `main` 2026-12-14-i állapota, a helyben épített `cfa4-cli`.
+
+### 1. Módszer
+
+Fixture-ök a gépen telepített ffmpeg-gel (`testsrc2` + `sine`, 2 s, 320×240, 25 fps, GOP 25): H.264+AAC, AV1+Opus, VP9+Opus, H.264+FLAC (MP4); VP9+Opus (WebM); AV1+Opus és H.264+AAC (MKV). Mindegyikre `cfa4-cli exec export.analyze` és `export.start` (`scope:"copy"`, `wait:true`), majd `export.validate` és ffmpeg-dekódolás. A fixture-ök nem kerülnek a repóba (R6.4). A kódot olvasással ellenőriztem: `crates/export/src/copy/*`, `crates/isobmff/src/codec.rs`, `crates/matroska/src/*`.
+
+### 2. Eredmény: ami ma működik és ami nem
+
+| Kérdés | Eredmény | Bizonyíték |
+|---|---|---|
+| MP4 bemenet, Strict Copy MP4/MOV-ba, H.264 + FLAC | **működik**: `PAYLOAD_BIT_EXACT: PASS`, 71 csomag, az ffmpeg hibátlanul dekódolja | `export.start` + `export.validate` + `ffmpeg -f null` |
+| MP4 bemenet, Strict Copy MP4/MOV-ba, H.264 + AAC, AV1 + Opus, VP9 + Opus (ffmpeg-gyártmányú fájl) | **elutasítja**: `COPY_CONTAINER_UNSUPPORTED: track N has sample groups or sample dependency flags that the writer cannot carry yet` | mindhárom fixture; a fájlokban `sgpd` típusa `roll` (audio pre-roll), az AV1-ben `sdtp` is |
+| Matroska/WebM kimenet | **nincs**: `COPY_CONTAINER_UNSUPPORTED: Matroska output is not implemented for Stream Copy yet` | `copy/strict.rs:182`, `engine/copy_commands.rs:194` |
+| MKV/WebM **forrás** a Stream Copyban | **nincs**: `not a readable MP4 / QuickTime file (no moov box found)` | `export.analyze` mindhárom MKV/WebM fixture-ön |
+| Compatible Copy TS-be: AV1, VP9, FLAC | **elutasítja** kódolt hibával (`COPY_CODEC_UNSUPPORTED`, allowlist v1: csak H.264, HEVC, AAC) | `export.start`, `copy/adapter.rs` |
+| Strict kapu kodekfüggetlen-e | **igen**: a Strict útvonal nem néz kodeket, csak azt, hogy a sávot az MP4-író kiírja | `copy/strict.rs` `check_track` |
+| Demux/mux építőkövek | megvannak: `cfa4_isobmff` olvassa `av01/vp09/Opus/fLaC` (`av1C/vpcC/dOps/dfLa`); `cfa4_matroska` `MkvWriter` és demuxer `V_AV1, V_VP9, A_OPUS, A_FLAC, A_AAC, V_MPEG4/ISO/AVC, V_MPEGH/ISO/HEVC` | `isobmff/src/codec.rs`, `matroska/src/codec.rs` |
+| `cfa4-smart-edit` capability registry | kodekek: MPEG-2, H.264, HEVC, AV1, AAC, PCM; **VP9, Opus, FLAC nincs** | `smart-edit/src/capabilities.rs:45` |
+
+### 3. A fő lelet: a `roll` mintacsoport blokkolja a gyakorlati MP4-fájlokat
+
+A P6 terve azt feltételezte, hogy az új kodekek felvétele a kapuba és a conformance-tesztekbe kerül. Az audit szerint a **kodek nem a szűk keresztmetszet**: a Strict Copy az `ffmpeg`-gel gyártott, AAC-t vagy Opust tartalmazó MP4-fájlt kodektől függetlenül elutasítja, mert az audio-sávon `roll` (pre-roll/priming) `sgpd`/`sbgp` csoport van, és az MP4-író nem ír mintacsoportot. Ez a P2 tudatos korlátja (a #755-ben dokumentált), de az Opus-fixture-ön és az AAC-fixture-ökön a pre-roll/priming éppen ebben a csoportban van (ezt az `sgpd` típusa mutatja; az Opus-in-ISOBMFF előírását a P6.1a első lépésben kell a specifikációból ellenőrizni).
+
+Következmény: a P6.2 („AV1, VP9, Opus, FLAC sáv”) **a mintacsoport-átvitel nélkül nem ad használható eredményt** Opus-ra és az ffmpeg-AAC-ra; a H.264+FLAC már ma megy.
+
+### 4. Javasolt tervmódosítás (R1.2: jóváhagyás nélkül nem hajtom végre)
+
+A P6 tervfejezet szeleteit így módosítanám; a P6.1 és a P6.3 változatlan:
+
+- **Új P6.1a: mintacsoportok és `sdtp` átvitele az MP4-írón** (`cfa4_isobmff` mux: `sgpd`/`sbgp` `roll` és `rap `/`sync` csoport, `sdtp`), a Strict Copy `check_track` tiltásának megfelelő feloldásával. Bitazonos újraírás a forrás csoportjaival; a nem ismert csoporttípus továbbra is kódolt hibával elutasít (nem hallgatólagos eldobás). Ez az `cfa4-isobmff` írójának bővítése, ezért a közös fájlokat csak a saját soraimmal érintem (R1.10).
+- **P6.2 előfeltétele a P6.1a:** AV1, VP9, Opus, FLAC egyesével, külön tesztkapuval, a P6.1a után.
+- **P6.1 (Matroska/WebM cél) kiegészül a Matroska/WebM forrással:** ma a Stream Copy nem olvas MKV/WebM-et (a `cfa4_matroska` demuxere és az `export/src/mkv_source.rs` viszont megvan). Cél: MKV/WebM forrás → MKV/WebM cél csomagmásolással; MKV→MP4 átvitel a más projekthez tartozó R2-vel (MKV→MP4 DTS) ütközik, ezért **nem része** (R1.3).
+- A P6.3 és a P7c változatlan.
+
+### 5. Nem része ennek a jelentésnek
+
+- Nincs kódmódosítás, nincs PR a jelentéshez.
+- A `main`-en meglévő, nem blokkoló Qt-teszthibák (`test_smart_cut_default_output_keeps_mpeg_streams`, `test_real_engine_preferences_dialog_and_favourite_themes_as_egui`) nem a SCE-001 hatóköre; jelzem a gazdának.
+
+### 6. Döntés
+
+A tulajdonos a 4. pont tervmódosítását jóváhagyta (2026-12-18); a P6 fejezet ennek megfelelően módosult (P6.1a, P6.1 kiegészítése, P6.2 sorrendje).
+
+---
+
 ## Változásnapló
 
 | Dátum | Változás |
@@ -1202,3 +1253,5 @@ Szeletenként egy PR (R1.6), friss `main`-ből; kész állapotban „Ready for r
 | 2026-12-12 | A három tervfájl összevonása egy tervfájlba (R1.14b), a tartalom változatlan. |
 | 2026-12-12 | Új fejezetek: P7a (Stream Copy motorparancsok, kész: #620) és P7b (Qt Stream Copy felület), tulajdonosi jóváhagyás. |
 | 2026-12-14 | Új fejezetek: P6 (Matroska/WebM cél, AV1/VP9/Opus/FLAC, conformance-kapuk) és P7c (kiadási kapu, benchmark, dokumentáció, csomagolás), tulajdonosi jóváhagyás. |
+| 2026-12-18 | P6.1a szelet beszúrva (mintacsoportok és `sdtp` átvitele az MP4-írón), a P6.1 kiegészítve MKV/WebM forrással, a P6.2 a P6.1a-ra építve; a P6.0 audit alapján, tulajdonosi jóváhagyás. |
+| 2026-12-18 | P6.0 audit fejezet felvéve (a jelentés a tulajdonos jóváhagyásával). |
