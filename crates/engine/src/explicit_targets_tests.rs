@@ -21,11 +21,11 @@ fn item_named(s: &Session, name: &str) -> ItemId {
 }
 
 fn v1(s: &Session) -> Vec<TrackItem> {
-    s.active_sequence().unwrap().video_tracks[0].items.clone()
+    s.active_sequence().unwrap().video_tracks[0].items.iter().map(|c| (**c).clone()).collect()
 }
 
 fn a1(s: &Session) -> Vec<TrackItem> {
-    s.active_sequence().unwrap().audio_tracks[0].items.clone()
+    s.active_sequence().unwrap().audio_tracks[0].items.iter().map(|c| (**c).clone()).collect()
 }
 
 fn clip(s: &Session, id: ClipId) -> Option<TrackItem> {

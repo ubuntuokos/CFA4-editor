@@ -189,7 +189,8 @@ fn hostile_project_item_targets_are_refused() {
 fn source_open_is_the_one_new_v19_command() {
     let mut s = session();
     assert!(gesture_command_allowed("source.open"));
-    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
+    // MG11 [DÖNTÉS 5] added `effects.toggleEnabled` (9 → 10)
+    assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (10, 5));
     assert!(crate::control_surfaces::GESTURE_TARGETED_COMMANDS.contains(&"source.open"));
     assert!(!crate::control_surfaces::GESTURE_FREE_COMMANDS.contains(&"source.open"));
     let rules = s.execute("surface.gesture.inspect", json!({})).unwrap()["commandRules"].clone();

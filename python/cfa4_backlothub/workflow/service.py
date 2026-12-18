@@ -29,7 +29,7 @@ from ..errors import (
 from ..production.service import _guard_db, _jsonable, _require_member
 from . import definition as wd
 from . import generated, runner
-from .subjects import ADAPTERS, status_codes, status_id_of
+from .subjects import ADAPTERS, TASK_STATUS_LIST, status_codes, status_id_of
 
 _OVERRIDE_ROLES = ("owner", "producer")
 
@@ -72,7 +72,12 @@ def _status_lists(conn: Connection, defn: wd.Definition) -> list[uuid.UUID]:
         if row is None or row[0] is None:
             raise StatusNotInList(f"element type {defn.entity_type!r} has no status list")
         return [uuid.UUID(str(row[0]))]
-    raise WorkflowDefinitionInvalid(f"target kind {defn.target_kind!r} has no workflow yet")  # task, version, ... come with their steps
+    if defn.target_kind == "task":
+        row = conn.execute(select(t.status_list.c.id).where(t.status_list.c.code == TASK_STATUS_LIST)).first()
+        if row is None:
+            raise StatusNotInList(TASK_STATUS_LIST)
+        return [uuid.UUID(str(row[0]))]
+    raise WorkflowDefinitionInvalid(f"target kind {defn.target_kind!r} has no workflow yet")  # version, document, ... come with their steps
 
 
 def _check(conn: Connection, raw: Any) -> wd.Definition:

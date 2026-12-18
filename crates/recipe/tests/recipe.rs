@@ -113,7 +113,7 @@ fn rejections_have_stable_class_and_code() {
     v["duration"] = json!("long");
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA");
     let mut v = recipe_json("x");
-    v["schema_version"] = json!(2);
+    v["schema_version"] = json!(3);
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA_VERSION");
     // semantic
     let mut v = recipe_json("Bad Id");
@@ -202,6 +202,10 @@ fn search_ranks_filters_and_handles_odd_queries() {
         v["name"] = json!(name);
         v["tags"] = json!(tags);
         v["summary"] = json!(format!("{name} summary"));
+        // the free text also finds the slot names (J-5): keep them out of the ranking this test checks
+        for step in v["steps"].as_array_mut().unwrap() {
+            step["target"] = json!("layer");
+        }
         reg.import_bytes(&bytes(&v)).unwrap();
     }
     let ids = |q: &str| reg.search(q, 10).into_iter().map(|h| h.id).collect::<Vec<_>>();
@@ -411,4 +415,127 @@ fn unusable_recipes_do_not_crowd_out_usable_hits() {
     let hits = reg.search("title", 1);
     assert_eq!(hits.len(), 1);
     assert_eq!(hits[0].id, "q.zusable");
+}
+
+// ---------- schema 2 (J-4, J-6) ----------
+
+fn v2(mut v: Value) -> Value {
+    v["schema_version"] = json!(2);
+    v
+}
+
+fn with_step(mut v: Value, step: Value) -> Value {
+    v["steps"] = json!([step]);
+    v
+}
+
+#[test]
+fn schema_two_features_need_schema_two() {
+    let elastic = with_step(
+        recipe_json("x"),
+        json!({ "target": "t", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "elastic" } ] }),
+    );
+    expect_err(&elastic, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
+    assert!(parse_recipe(&bytes(&v2(elastic))).is_ok());
+    let anchor =
+        with_step(recipe_json("x"), json!({ "target": "t", "start": 0, "duration": SEC, "property": "anchor_x", "keys": [ { "at": 0, "value": 0.0 } ] }));
+    expect_err(&anchor, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
+    let mut compat = recipe_json("x");
+    compat["compat"] = json!({ "min_app_version": "0.10.0" });
+    expect_err(&compat, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
+    let mut infl = recipe_json("x");
+    infl["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
+    infl["steps"][0]["keys"][1]["influence"] = json!([0.5, 0.5]);
+    expect_err(&infl, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
+    expect_err(&v2(json!({"schema_version": 3})), ErrorClass::Schema, "RECIPE_SCHEMA");
+}
+
+#[test]
+fn a_schema_one_recipe_reads_and_hashes_as_before() {
+    let r = parse_recipe(&bytes(&recipe_json("soft-title-rise"))).unwrap();
+    let text = serde_json::to_string(&r).unwrap();
+    for new in ["compat", "influence", "\"path\""] {
+        assert!(!text.contains(new), "a schema 1 recipe must serialise without {new}: the content hash stays the same");
+    }
+}
+
+#[test]
+fn every_preset_easing_and_custom_handles_parse() {
+    for e in ["sine", "expo", "circ", "back", "elastic", "bounce"] {
+        let v = with_step(
+            v2(recipe_json("x")),
+            json!({ "target": "t", "start": 0, "duration": SEC, "property": "scale_x", "keys": [ { "at": 0, "value": 0.5 }, { "at": SEC, "value": 1.0, "easing": e } ] }),
+        );
+        assert!(parse_recipe(&bytes(&v)).is_ok(), "{e}");
+    }
+    let mut v = v2(recipe_json("x"));
+    v["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
+    v["steps"][0]["keys"][1]["influence"] = json!([0.7, 0.2]);
+    assert!(parse_recipe(&bytes(&v)).is_ok());
+    // handles only go with ease_in_out, and stay in 0.01..=1
+    let mut linear = v.clone();
+    linear["steps"][0]["keys"][1]["easing"] = json!("linear");
+    expect_err(&linear, ErrorClass::Semantic, "RECIPE_INFLUENCE_EASING");
+    for bad in [json!([0.0, 0.5]), json!([0.5, 1.5]), json!([0.5, -1.0])] {
+        let mut w = v.clone();
+        w["steps"][0]["keys"][1]["influence"] = bad;
+        expect_err(&w, ErrorClass::Semantic, "RECIPE_VALUE_RANGE");
+    }
+}
+
+fn path_step(points: Value) -> Value {
+    json!({ "target": "t", "start": 0, "duration": SEC, "property": "position_path", "path": { "points": points, "ease": "ease_in_out" } })
+}
+
+#[test]
+fn a_position_path_step_needs_a_path_and_no_keys() {
+    let ok = with_step(v2(recipe_json("x")), path_step(json!([[0.0, 0.0], [100.0, 50.0], [200.0, 0.0]])));
+    assert!(parse_recipe(&bytes(&ok)).is_ok());
+    expect_err(&with_step(v2(recipe_json("x")), path_step(json!([[0.0, 0.0]]))), ErrorClass::Semantic, "RECIPE_PATH_POINTS");
+    expect_err(&with_step(v2(recipe_json("x")), path_step(json!([[0.0, 0.0], [0.0, 0.0]]))), ErrorClass::Semantic, "RECIPE_PATH_POINTS");
+    expect_err(&with_step(v2(recipe_json("x")), path_step(json!([[0.0, 0.0], [1e9, 0.0]]))), ErrorClass::Semantic, "RECIPE_VALUE_RANGE");
+    let many: Vec<Value> = (0..=MAX_PATH_POINTS).map(|i| json!([i as f64, 0.0])).collect();
+    expect_err(&with_step(v2(recipe_json("x")), path_step(json!(many))), ErrorClass::Semantic, "RECIPE_PATH_POINTS");
+    let mut keyed = path_step(json!([[0.0, 0.0], [10.0, 10.0]]));
+    keyed["keys"] = json!([{ "at": 0, "value": 0.0 }]);
+    expect_err(&with_step(v2(recipe_json("x")), keyed), ErrorClass::Semantic, "RECIPE_PATH_KEYS");
+    let mut missing = path_step(json!([[0.0, 0.0], [10.0, 10.0]]));
+    missing.as_object_mut().unwrap().remove("path");
+    expect_err(&with_step(v2(recipe_json("x")), missing), ErrorClass::Semantic, "RECIPE_PATH_MISSING");
+    // a path on another property is a mistake
+    let mut stray = v2(recipe_json("x"));
+    stray["steps"][0]["path"] = json!({ "points": [[0.0, 0.0], [1.0, 1.0]] });
+    expect_err(&stray, ErrorClass::Semantic, "RECIPE_PATH_UNEXPECTED");
+    // a path writes both axes: a position_x step at the same time would collide
+    let mut clash = v2(recipe_json("x"));
+    clash["steps"] = json!([
+        path_step(json!([[0.0, 0.0], [10.0, 10.0]])),
+        { "target": "t", "start": 0, "duration": SEC, "property": "position_x", "keys": [ { "at": 0, "value": 0.0 } ] }
+    ]);
+    expect_err(&clash, ErrorClass::Semantic, "RECIPE_NONDETERMINISTIC_OVERLAP");
+}
+
+#[test]
+fn the_compatibility_record_is_checked() {
+    let mut v = v2(recipe_json("x"));
+    v["compat"] = json!({ "min_app_version": "0.10.0", "requires": ["easing.elastic", "property.anchor"] });
+    assert!(parse_recipe(&bytes(&v)).is_ok());
+    for bad in ["0.10", "1.x.0", "", "1.2.3.4", "-1.0.0"] {
+        let mut w = v.clone();
+        w["compat"]["min_app_version"] = json!(bad);
+        expect_err(&w, ErrorClass::Semantic, "RECIPE_COMPAT_VERSION");
+    }
+    let mut twice = v.clone();
+    twice["compat"]["requires"] = json!(["easing.elastic", "easing.elastic"]);
+    expect_err(&twice, ErrorClass::Semantic, "RECIPE_COMPAT_FEATURE");
+    let mut shouting = v.clone();
+    shouting["compat"]["requires"] = json!(["Easing Elastic"]);
+    expect_err(&shouting, ErrorClass::Semantic, "RECIPE_COMPAT_FEATURE");
+    let mut many = v.clone();
+    many["compat"]["requires"] = json!((0..=MAX_REQUIRES).map(|i| format!("feature-{i}")).collect::<Vec<_>>());
+    expect_err(&many, ErrorClass::TooLarge, "RECIPE_TOO_MANY_REQUIRES");
+    // an unknown field in the record is a schema error, like everywhere else
+    let mut extra = v;
+    extra["compat"]["os"] = json!("linux");
+    expect_err(&extra, ErrorClass::Schema, "RECIPE_SCHEMA");
 }

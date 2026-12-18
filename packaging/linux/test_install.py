@@ -370,6 +370,10 @@ class InstallTests(unittest.TestCase):
         helper = binaries / "cfa4-system-helper"
         helper.write_text("#!/bin/sh\necho 'CFA4 helper fixture'\n")
         helper.chmod(0o755)
+        # the model downloader ships next to cfa4-cli (gaps.md G19)
+        fetch = binaries / "cfa4-fetch"
+        fetch.write_text("#!/bin/sh\necho 'CFA4 fetch fixture'\n")
+        fetch.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"

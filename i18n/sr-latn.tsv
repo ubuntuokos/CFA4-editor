@@ -4225,6 +4225,16 @@ export.summary	Low	nizak
 	Clear Legibility Markers	Ukloni oznake čitljivosti
 	Text legibility: no problems found	Čitljivost teksta: nisu pronađeni problemi
 	Text legibility: {count} problems marked on the timeline (orange markers)	Čitljivost teksta: problema označeno na vremenskoj liniji: {count} (narandžaste oznake)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalno klizanje sinhronizacije
+	Rolls per Second	Klizanja u sekundi
+	Bar Height	Visina sinhro trake
+	Tear	Cepanje
+	TV Reception	TV prijem
+	Ghost Offset	Pomak duha
+	Ghost Strength	Jačina duha
+	Interference	Smetnje
+	Old TV	Stari televizor
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Smanjenje bitova
 	Bits per Channel	Bitova po kanalu
@@ -4255,6 +4265,17 @@ export.summary	Low	nizak
 	Tiles	Pločice
 	Band Direction	Smer traka
 	Jitter Direction	Smer podrhtavanja
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok slike
+	Jumps per Second	Skokova u sekundi
+	Wave Jitter	Talasasto podrhtavanje
+	Line Block	Blokovi redova
+	Band Height	Visina pojasa
+	Analog Noise	Analogni šum
+	Digital Stripe	Digitalna pruga
+	Density	Gustina
+	Stripe Height	Visina pruge
+	Color Intensity	Intenzitet boje
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Poluton
 	Dither	Raspršivanje
@@ -4649,6 +4670,13 @@ export.summary	Low	nizak
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	stranica {page}: grafički šablon „{template}” nema polje za sav tekst bloka; ostatak se izostavlja
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	stranica {page}: polje šablona „{control}” → „{part}” se ne koristi (nema takve tekstualne kontrole ili nije zaglavlje, telo ili rep)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	stranica {page}: slike se izostavljaju na stranicama naslova, uvodne špice, poglavlja i donjeg natpisa
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitkrašer
+	Stutter	Mucanje
+	Downsample	Smanjenje uzorkovanja
+	Period	Period
+	Slice Length	Dužina isečka
+	Probability	Verovatnoća
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatska boja
 	Auto Contrast	Automatski kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	nizak
 	Black Clip	Odsecanje crne
 	White Clip	Odsecanje bele
 	Snap Neutral Midtones	Neutralni srednji tonovi
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Pomeranje nadole
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Pomera sliku 2,39:1 sa crnim trakama na dno kadra: obe crne trake gore, mesto za titlove
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Slika u slici 35% gore levo
 	Picture-in-picture: 35 % scale in the upper left	Slika u slici: razmera 35 % gore levo
@@ -4669,6 +4700,11 @@ export.summary	Low	nizak
 	Split screen: the middle half of the picture fills the left half of the frame	Podeljeni ekran: srednja polovina slike ispunjava levu polovinu kadra
 	Split Screen Right	Podeljeni ekran desno
 	Split screen: the middle half of the picture fills the right half of the frame	Podeljeni ekran: srednja polovina slike ispunjava desnu polovinu kadra
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvotonski
+	Gradient Map	Mapa prelaza
+	Night Vision	Noćni vid
+	Midtone Color	Boja srednjih tonova
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Jačina linija
@@ -4695,6 +4731,13 @@ export.summary	Low	nizak
 	Lower Threshold	Donji prag
 	Upper Threshold	Gornji prag
 	Ascending	Rastuće
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Zvezdani zraci
+	Diffraction	Difrakcija
+	Light Trails	Svetlosni tragovi
+	Trail Length	Dužina traga
+	Neon	Neon
+	Hue Drift	Pomeranje nijanse
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Vremensko uklanjanje šuma
 	Frames Each Side	Sličica sa svake strane
@@ -4846,6 +4889,8 @@ export.summary	Low	nizak
 	24-bit	24-bitni
 	32-bit float	32-bitni pokretni zarez
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glič trzaj
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostatak
@@ -4854,6 +4899,11 @@ export.summary	Low	nizak
 	Encode Resolution	Rezolucija kodiranja
 	Half	Pola
 	Quarter	Četvrtina
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Brza smetnja
+	Kaleidoscope Mirror	Kaleidoskopsko ogledalo
+	Glitch Amount	Jačina smetnje
+	Channel Shift	Pomeranje kanala
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh cvetanje
 	Start Time (seconds)	Vreme početka (sekunde)
@@ -5070,6 +5120,7 @@ export.summary	Low	nizak
 	Hardware decode	Hardversko dekodiranje
 	Hardware decoder: {name}	Hardverski dekoder: {name}
 	Hardware only	Samo hardverski
+	FFmpeg backend	FFmpeg pozadina
 	Local AI	Lokalna VI
 	Local AI (speech, voices)	Lokalna VI (govor, glasovi)
 	Media & Playback	Mediji i reprodukcija
@@ -5173,6 +5224,40 @@ export.summary	Low	nizak
 	{n} regions removed	Uklonjeno oblasti: {n}
 	{n} silent regions, {s} s in all	Tihih oblasti: {n}, ukupno {s} s
 	{n}: {start} s, {dur} s long	{n}: {start} s, dužina {dur} s
+	(only the first ones are listed)	(prikazani su samo prvi)
+	Add as Segments	Dodaj kao segmente
+	Analyzing… {percent}%	Analiziranje… {percent}%
+	Black level (%):	Nivo crne (%):
+	Black pictures	Crne slike
+	Black share of the picture (%):	Udeo crne u slici (%):
+	Check at least one segment.	Označite bar jedan segment.
+	Find Segments	Pronađi segmente
+	Find Segments…	Pronađi segmente…
+	First frame	Prvi kadar
+	Last frame	Poslednji kadar
+	Make Subclips	Napravi podklipove
+	Marked range	Označeni opseg
+	Range:	Opseg:
+	Row {n}: the first and last frame must be whole numbers	Red {n}: prvi i poslednji kadar moraju biti celi brojevi
+	Scene changes	Promene scene
+	Segment	Segment
+	Segment {n}: {why}	Segment {n}: {why}
+	Segments (range markers)	Segmenti (oznake opsega)
+	Shortest black (s):	Najkraća crnina (s):
+	Shortest shot (frames):	Najkraći kadar (okvira):
+	Shortest silence (s):	Najkraća tišina (s):
+	Silence below (dBFS):	Tišina ispod (dBFS):
+	The analysis stopped.	Analiza je zaustavljena.
+	The engine did not start the analysis.	Motor nije pokrenuo analizu.
+	This clip has no segments: add range markers in the Source monitor first.	Ovaj klip nema segmente: prvo dodajte oznake opsega u izvornom monitoru.
+	To Timeline	Na vremensku liniju
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Datoteka: {count}, kopiranih okvira: {copied}, ponovo kodiranih okvira: {reencoded}
+	{count} segments added to the clip	Segmenata dodato klipu: {count}
+	{count} segments found	Pronađenih segmenata: {count}
+	{count} segments placed on the timeline	Segmenata postavljeno na vremensku liniju: {count}
+	{count} segments written and verified	Segmenata zapisano i provereno: {count}
+	{count} subclips made from the segments	Podklipova napravljeno iz segmenata: {count}
+	{name} ({frames} frames)	{name} (okvira: {frames})
 	Difference Matte	Maska razlike
 	Clean Plate	Čista pozadina
 	DSD (DSF)	DSD (DSF)
@@ -5183,6 +5268,8 @@ export.summary	Low	nizak
 	DVD menu	DVD meni
 	Menu title	Naslov menija
 	Chapter menu	Meni poglavlja
+	DVD subtitles	DVD titlovi
+	Subtitle language (en)	Jezik titlova (en)
 	System	Sistem
 	Locations	Lokacije
 	External Programs	Spoljni programi
@@ -5609,6 +5696,7 @@ export.summary	Low	nizak
 	DCP with DCP-o-matic…	DCP pomoću DCP-o-matic-a…
 	DCP-o-matic film folder	Fascikla filma DCP-o-matic-a
 	DCP-o-matic status is not known yet.	Stanje DCP-o-matic-a još nije poznato.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic pravi ovaj DCP pri {dcp} fps i izostavlja svaki drugi kadar; sopstveni DCP pogon CFA4 zadržava {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Potreban prostor na disku: oko {size} (međumaster i DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Šifruj DCP (za reprodukciju su potrebni KDM-ovi)
 	Film name	Naziv filma
@@ -5797,6 +5885,10 @@ export.summary	Low	nizak
 	No effect under the pointer	Ispod pokazivača nema efekta
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Ispod pokazivača nema stavke projekta
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Ispod pokazivača nema primenjenog efekta
+	Toggle Effect	Uključi/isključi efekat
 # F10-C18c: character animation
 	Animate	Animiraj
 	Backward	Unazad
@@ -5827,3 +5919,167 @@ export.summary	Low	nizak
 	No quick clip yet	Još nema brzog klipa
 	Move the playhead over a clip to cut it	Za sečenje postavite glavu reprodukcije iznad klipa
 	Some files were not imported: {errors}	Neke datoteke nisu uvezene: {errors}
+	Export Segments as EDL…	Izvezi segmente kao EDL…
+	Import EDL as Segments…	Uvezi EDL kao segmente…
+	Import Markers from CSV…	Uvezi oznake iz CSV-a…
+	Segments to Subclips	Segmenti u podklipove
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Podesi tempo govora (0,85–1,15×)
+	Suggest a shorter text	Predloži kraći tekst
+	Stretch the video	Razvuci video
+	Original timing	Izvorni tajming
+	What the narrator says	Šta narator govori
+	Add Narration	Dodaj naraciju
+	Narration	Naracija
+	Fit to Clip	Prilagodi klipu
+	Listen	Poslušaj
+	Suggested text ({length}), fits. Check it, then Apply.	Predloženi tekst ({length}) staje. Proverite ga, pa Primeni.
+	Even the shortest suggestion ({length}) is too long.	Čak je i najkraći predlog ({length}) predugačak.
+	Narration fitted to the clip.	Naracija prilagođena klipu.
+	Write what the narrator says first	Prvo napišite šta narator govori
+	Fit Narration to Clip	Prilagodi naraciju klipu
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reprodukuje na bioskopskim zvučnicima: DCP-o-matic dobija miks za zvučnike.
+# F10-C19b: media layer
+	New Media Layer	Novi sloj medija
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D miš
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Sva stanja
+	All types	Svi tipovi
+	All vendors	Svi proizvođači
+	Best effort	Koliko je moguće
+	Blocked: see the reason above.	Blokirano: pogledajte razlog iznad.
+	Blocked: {reason}	Blokirano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilnost
+	Connection	Veza
+	Control surface	Kontrolna površina
+	Controller Devices	Kontrolni uređaji
+	Controller Devices…	Kontrolni uređaji…
+	Dial / key pad	Točkić / tastatura
+	In use by another program	Koristi drugi program
+	Indirect (system driver)	Posredno (sistemski drajver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tastatura
+	Last test	Poslednji test
+	Loading the device catalogue…	Učitavanje kataloga uređaja…
+	Model dependent	Zavisi od modela
+	Network controller	Mrežni kontroler
+	No feature is listed for this model yet.	Za ovaj model još nema navedenih funkcija.
+	No hardware test report yet.	Još nema izveštaja o hardverskom testu.
+	Only part of it is verified by a hardware test report.	Samo deo je potvrđen izveštajem o hardverskom testu.
+	Partial	Delimično
+	Partially verified	Delimično potvrđeno
+	Pedal	Pedala
+	Phase	Faza
+	Planned	Planirano
+	Re-verification needed: the report is for another adapter version.	Potrebna je ponovna provera: izveštaj je za drugu verziju adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Samo za čitanje: svaki uređaj koji CFA4 planira ili podržava, priključen ili ne. Stanje se računa iz izveštaja o hardverskim testovima.
+	Reason	Razlog
+	Search by name…	Pretraga po imenu…
+	Status: {status} · Goal: {goal}	Stanje: {status} · Cilj: {goal}
+	The adapter does not offer this feature.	Adapter ne nudi ovu funkciju.
+	The device catalogue could not be read: {error}	Katalog uređaja nije moguće pročitati: {error}
+	This engine does not offer the device catalogue.	Ovaj motor ne nudi katalog uređaja.
+	USB	USB
+	Unavailable	Nedostupno
+	Unsupported	Nije podržano
+	Verified	Potvrđeno
+	Verified with firmware {firmware}.	Potvrđeno sa firmverom {firmware}.
+	Virtual device	Virtuelni uređaj
+	none yet	još ne
+	{shown} of {total} device(s)	{shown} od {total} uređaja
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Lanci sertifikata
+	Signer	Potpisnik
+	Intermediate	Posredni
+	Root	Koren
+	Valid until	Važi do
+	Thumbprint	Otisak
+	Edit rate	Brzina montaže
+	Aspect ratio	Odnos slike
+	Encrypted	Šifrovano
+	Signature verifies	Potpis je ispravan
+	Signature does not verify: {error}	Potpis nije ispravan: {error}
+	Chain problem: {error}	Problem sa lancem: {error}
+	Issuer	Izdavalac
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Okruženje za zaključivanje
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentalno, samo za stručnjake. Ovo na ovom računaru pokreće lokalni mehanizam za zaključivanje treće strane. Koristite ga samo ako razumete šta to znači za memoriju, prostor na disku i bezbednost.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stanje: nije instalirano. Okruženje je isključeno i odavde ga još nije moguće uključiti.
+	Enable the local inference runtime	Omogući lokalno okruženje za zaključivanje
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentalno, neprovereno: generisanje teksta, ćaskanje, razumevanje slika, strukturirano izdvajanje.
+	Not available: embeddings, audio and video.	Nedostupno: ugradnje, zvuk i video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizam radi kao poseban proces kojem na ovom računaru može da pristupi samo ova aplikacija. Tokom rada nema pristup mreži, ne šalje telemetriju i ne preuzima modele. Koriste se samo datoteke modela koje sami navedete.
+	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravniku modela, ne ovde.
+# F10-C19c: layer groups
+	Stagger	Postepeno kašnjenje
+	Choose…	Izaberi…
+	File:	Datoteka:
+	Item:	Stavka:
+	Importing…	Uvoz…
+	Import External File	Uvezi spoljnu datoteku
+	Import External File…	Uvezi spoljnu datoteku…
+	Show origins	Prikaži poreklo
+	HLS ABR ladder	HLS ABR lestvica
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming lestvica: H.264 u 1080p, 720p, 480p i 360p (6, 3, 1,5 i 0,8 Mbps), AAC 160 kbps, segmenti od 6 sekundi; verzije više od sekvence se izostavljaju
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Ekran za reprodukciju preko celog ekrana
+	Warn when free space is below	Upozori kada je slobodnog prostora manje od
+	When a camera card is inserted	Kada se ubaci kartica kamere
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Belo, sa obrubom
+	White on a dark box	Belo na tamnom polju
+	Yellow, outlined	Žuto, sa obrubom
+	Make Captions	Napravi titlove
+	Transcribing…	Transkribovanje…
+	{count} captions	Titlova: {count}
+	No captions yet	Još nema titlova
+	Make Quick Clip Captions	Napravi titlove brzog klipa
+	Quick Clip Caption Style	Stil titlova brzog klipa
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD ubrzanje: dostupno sa ovim GPU-om (eksperimentalno)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD ubrzanje: samo CPU (ROCm izvršno okruženje nije upotrebljivo)
+	ROCm runtime: {version}	ROCm izvršno okruženje: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stanje: nije instalirano. Izvršno okruženje je isključeno.
+	Status: installed and off.	Stanje: instalirano i isključeno.
+	Status: running.	Stanje: radi.
+	I understand the warning above and want to use the runtime.	Razumem gornje upozorenje i želim da koristim izvršno okruženje.
+	No sound folder	Nema fascikle sa zvucima
+	Search sounds	Traži zvukove
+	Place at playhead	Postavi na glavu reprodukcije
+	{n} sounds loaded.	Učitano zvukova: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odbijeno zvukova: {n} (prvi: {id}: {reason}).
+	{n} sounds	Zvukova: {n}
+	Licence: {spdx}	Licenca: {spdx}
+	Source: {source}	Izvor: {source}
+	Credit: {credit}	Navođenje autora: {credit}
+	Sound Effects	Zvučni efekti
+	No style folder	Nema fascikle sa stilovima
+	No style	Bez stila
+	Open styles…	Otvori stilove…
+	{n} styles loaded.	Učitano stilova: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odbijeno stilova: {n} (prvi: {folder}: {message}).
+	Roles: {roles}	Uloge: {roles}
+	Stream Copy	Kopiranje toka
+	Stream Copy failed.	Kopiranje toka nije uspelo.
+	Bit-exact	Bitno identično
+	Compatible	Kompatibilno
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Zadrži
+	Verify	Proveri
+	Copying…	Kopiranje…
+	Cancelling…	Otkazivanje…
+	Guarantee	Garancija
+	Multiplex	Multipleks
+	Service name	Naziv usluge
+	Service provider	Pružalac usluge
+	Timestamps	Vremenske oznake
+	HSL Qualifier	HSL kvalifikator
+	Lightness Min	Najmanja osvetljenost
+	Lightness Max	Najveća osvetljenost
+	Keep Selection	Zadrži izbor
+	Remove Selection	Ukloni izbor
+	Matte View	Prikaz podloge

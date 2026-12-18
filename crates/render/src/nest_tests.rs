@@ -55,7 +55,7 @@ impl Rig {
         let rate = self.p.sequence(seq).unwrap().settings.frame_rate;
         let ti = self.p.make_track_item(item, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(frames)), rate).unwrap();
         let id = ti.id;
-        self.p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        self.p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         id
     }
 
@@ -219,6 +219,7 @@ fn captions_inside_a_nest_are_part_of_its_picture() {
         speaker: None,
         cue_id: None,
         settings: String::new(),
+        ext: Default::default(),
     });
     r.p.sequence_mut(inner).unwrap().caption_tracks.push(track);
     let outer = r.seq("outer", 640, 360, FrameRate::FPS_24);
@@ -254,6 +255,7 @@ fn captions_inside_a_nest_are_part_of_its_picture() {
         speaker: None,
         cue_id: None,
         settings: String::new(),
+        ext: Default::default(),
     });
     r.p.sequence_mut(outer).unwrap().caption_tracks.push(outer_track);
     assert!(worst(&r.frame(outer, t), &with) < 0.01, "outer captions are only drawn when asked for");
@@ -285,7 +287,7 @@ fn two_layer_nest(r: &mut Rig) -> (ItemId, ItemId, ClipId) {
     let rate = FrameRate::FPS_24;
     let mut top = r.p.make_track_item(red, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(96)), rate).unwrap();
     top.effect_mut("opacity").unwrap().params.get_mut("opacity").unwrap().value = ParamValue::Float(50.0);
-    r.p.sequence_mut(inner).unwrap().video_tracks[1].items.push(top);
+    r.p.sequence_mut(inner).unwrap().video_tracks[1].items.push(top.into());
     let outer = r.seq("outer", w, h, FrameRate::FPS_24);
     let nest = r.put(outer, inner, 96);
     (inner, outer, nest)
@@ -312,7 +314,7 @@ fn a_plain_nest_is_planned_as_its_own_layers_and_looks_the_same() {
     let mut below = r.p.make_track_item(under, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(96)), rate).unwrap();
     below.scale_to_frame = true;
     let s = r.p.sequence_mut(outermost).unwrap();
-    s.video_tracks[0].items.push(below);
+    s.video_tracks[0].items.push(below.into());
     s.video_tracks[1].items.push(nest_clip);
     assert_eq!(layer_count(&r, outermost, t), Some(3));
     assert!(worst(&r.planned(outermost, t), &r.frame(outermost, t)) < 0.01);
@@ -352,7 +354,7 @@ fn a_nest_that_is_not_plain_is_still_drawn_right() {
         let mut below = r.p.make_track_item(under, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(96)), rate).unwrap();
         below.scale_to_frame = true;
         let s = r.p.sequence_mut(outer).unwrap();
-        s.video_tracks[0].items.push(below);
+        s.video_tracks[0].items.push(below.into());
         s.video_tracks[1].items.push(nest_clip);
         change(&mut r, inner, outer, nest);
         assert_eq!(layer_count(&r, outer, t), Some(2), "{what}: the matte and one image of the nest");

@@ -28,6 +28,7 @@ from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
 from .panels.scene3d_panel import open_scene3d
 from .silence_dialog import open_remove_silence
+from .stream_copy_dialog import open_stream_copy
 
 if TYPE_CHECKING:
     from .main_window import MainWindow
@@ -77,9 +78,16 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
     smart_cut.setObjectName("tools.video.smartCut")
     smart_cut.setToolTip(tr("Open a video clip in the Source monitor first."))
     smart_cut.triggered.connect(lambda _c=False: win.source_monitor.open_smart_cut())
+    find_segments = video.addAction(tr("Find Segments…"))
+    find_segments.setObjectName("tools.video.findSegments")
+    find_segments.setToolTip(tr("Open a video clip in the Source monitor first."))
+    find_segments.triggered.connect(lambda _c=False: win.source_monitor.open_find_segments())
     smart_export = video.addAction(tr("Smart Export…"))
     smart_export.setObjectName("tools.video.smartExport")
     smart_export.triggered.connect(lambda _c=False: open_smart_export(win))
+    stream_copy = video.addAction(f"{tr('Stream Copy')}…")
+    stream_copy.setObjectName("tools.video.streamCopy")
+    stream_copy.triggered.connect(lambda _c=False: open_stream_copy(win, (win.source_monitor.source or {}).get("item")))
     video.addSeparator()
     gop = video.addAction(tr("Show GOP Boundaries"))
     gop.setObjectName("tools.video.showGopMarks")
@@ -89,6 +97,7 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
     def video_shown() -> None:
         src = win.source_monitor
         smart_cut.setEnabled(src.source is not None and src.has_video())
+        find_segments.setEnabled(src.source is not None and src.has_video())
         smart_export.setEnabled(win.sequence is not None)
         gop.blockSignals(True)
         gop.setChecked(bool(win.timeline.canvas.show_gop_marks))

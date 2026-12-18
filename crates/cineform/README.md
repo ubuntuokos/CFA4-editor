@@ -12,6 +12,14 @@ Rust from `Codec/codec.h`, `Codec/vlc.c`, `Codec/spatial.c` and
 `Codec/InvertHorizontalStrip16s.c` (register entry in `docs/licensing.md` §5). No code was taken
 from FFmpeg; ffmpeg is used only as a fixture generator and test oracle.
 
+## Not VC-5
+
+This crate is CineForm (CFHD), not SMPTE ST 2073 (VC-5): the two are related but have different
+bitstream syntax, and CFA4 has no VC-5 codec. No ST 2073 conformance is claimed. The VC-5
+reference decoder (RP 2073-2) decodes only VC-5, so it cannot be compared with this crate
+(CFA4-SMPTE-GAP-002 SG-11, checked 2026-12-12; the reference decoder may not be redistributed and
+none of it is in this repository). The CFHD oracle is the FFmpeg `cfhd` decoder (see Tests).
+
 ## Status
 
 | Area | Status |

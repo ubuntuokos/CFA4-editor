@@ -4223,6 +4223,16 @@ export.summary	Low	thấp
 	Clear Legibility Markers	Xóa điểm đánh dấu độ dễ đọc
 	Text legibility: no problems found	Độ dễ đọc của chữ: không có vấn đề
 	Text legibility: {count} problems marked on the timeline (orange markers)	Độ dễ đọc của chữ: {count} vấn đề được đánh dấu trên dòng thời gian (điểm đánh dấu màu cam)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Cuộn đồng bộ dọc
+	Rolls per Second	Số lần cuộn mỗi giây
+	Bar Height	Chiều cao thanh đồng bộ
+	Tear	Xé hình
+	TV Reception	Thu sóng TV
+	Ghost Offset	Độ lệch bóng ma
+	Ghost Strength	Cường độ bóng ma
+	Interference	Nhiễu sóng
+	Old TV	TV cũ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Giảm bit
 	Bits per Channel	Số bit mỗi kênh
@@ -4253,6 +4263,17 @@ export.summary	Low	thấp
 	Tiles	Ô
 	Band Direction	Hướng dải
 	Jitter Direction	Hướng rung
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Nhảy màn hình
+	Jumps per Second	Số lần nhảy mỗi giây
+	Wave Jitter	Rung dạng sóng
+	Line Block	Khối dòng
+	Band Height	Chiều cao dải
+	Analog Noise	Nhiễu analog
+	Digital Stripe	Sọc kỹ thuật số
+	Density	Mật độ
+	Stripe Height	Chiều cao sọc
+	Color Intensity	Cường độ màu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Bán sắc
 	Dither	Dither
@@ -4647,6 +4668,13 @@ export.summary	Low	thấp
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	trang {page}: mẫu đồ họa “{template}” không có trường cho toàn bộ văn bản của khối; phần còn lại bị bỏ
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	trang {page}: trường mẫu “{control}” → “{part}” không được dùng (không có điều khiển văn bản đó, hoặc không phải đầu, thân hay đuôi)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	trang {page}: hình ảnh bị bỏ trên các trang tiêu đề, phần mở đầu, chương và dải chữ dưới
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Lặp giật
+	Downsample	Giảm mẫu
+	Period	Chu kỳ
+	Slice Length	Độ dài lát cắt
+	Probability	Xác suất
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Màu tự động
 	Auto Contrast	Tương phản tự động
@@ -4656,6 +4684,9 @@ export.summary	Low	thấp
 	Black Clip	Cắt đen
 	White Clip	Cắt trắng
 	Snap Neutral Midtones	Trung hòa tông trung bình
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Đẩy xuống dưới
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Đẩy hình 2,39:1 có viền đen xuống đáy khung hình: cả hai viền đen ở trên, chừa chỗ cho phụ đề
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% trên trái
 	Picture-in-picture: 35 % scale in the upper left	Hình trong hình: tỷ lệ 35 % ở góc trên trái
@@ -4667,6 +4698,11 @@ export.summary	Low	thấp
 	Split screen: the middle half of the picture fills the left half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa trái khung hình
 	Split Screen Right	Chia màn hình phải
 	Split screen: the middle half of the picture fills the right half of the frame	Chia màn hình: nửa giữa của hình lấp đầy nửa phải khung hình
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Hai tông màu
+	Gradient Map	Ánh xạ chuyển sắc
+	Night Vision	Nhìn đêm
+	Midtone Color	Màu tông trung
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Cường độ dòng quét
@@ -4693,6 +4729,13 @@ export.summary	Low	thấp
 	Lower Threshold	Ngưỡng dưới
 	Upper Threshold	Ngưỡng trên
 	Ascending	Tăng dần
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tia sao
+	Diffraction	Nhiễu xạ
+	Light Trails	Vệt sáng
+	Trail Length	Độ dài vệt
+	Neon	Neon
+	Hue Drift	Trôi sắc độ
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Khử nhiễu theo thời gian
 	Frames Each Side	Số khung mỗi bên
@@ -4844,6 +4887,8 @@ export.summary	Low	thấp
 	24-bit	24 bit
 	32-bit float	32 bit dấu phẩy động
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Giật glitch
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Phần dư
@@ -4852,6 +4897,11 @@ export.summary	Low	thấp
 	Encode Resolution	Độ phân giải mã hóa
 	Half	Một nửa
 	Quarter	Một phần tư
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch nhanh
+	Kaleidoscope Mirror	Gương vạn hoa
+	Glitch Amount	Mức glitch
+	Channel Shift	Dịch kênh
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh nở rộ
 	Start Time (seconds)	Thời gian bắt đầu (giây)
@@ -5068,6 +5118,7 @@ export.summary	Low	thấp
 	Hardware decode	Giải mã phần cứng
 	Hardware decoder: {name}	Bộ giải mã phần cứng: {name}
 	Hardware only	Chỉ phần cứng
+	FFmpeg backend	Phần nền FFmpeg
 	Local AI	AI cục bộ
 	Local AI (speech, voices)	AI cục bộ (giọng nói, lời đọc)
 	Media & Playback	Phương tiện và phát lại
@@ -5171,6 +5222,40 @@ export.summary	Low	thấp
 	{n} regions removed	Đã xóa {n} vùng
 	{n} silent regions, {s} s in all	{n} vùng im lặng, tổng cộng {s} giây
 	{n}: {start} s, {dur} s long	{n}: {start} giây, dài {dur} giây
+	(only the first ones are listed)	(chỉ hiển thị những mục đầu tiên)
+	Add as Segments	Thêm làm phân đoạn
+	Analyzing… {percent}%	Đang phân tích… {percent}%
+	Black level (%):	Mức đen (%):
+	Black pictures	Hình ảnh đen
+	Black share of the picture (%):	Tỷ lệ màu đen của hình ảnh (%):
+	Check at least one segment.	Hãy chọn ít nhất một phân đoạn.
+	Find Segments	Tìm phân đoạn
+	Find Segments…	Tìm phân đoạn…
+	First frame	Khung hình đầu
+	Last frame	Khung hình cuối
+	Make Subclips	Tạo clip con
+	Marked range	Phạm vi đã đánh dấu
+	Range:	Phạm vi:
+	Row {n}: the first and last frame must be whole numbers	Dòng {n}: khung hình đầu và cuối phải là số nguyên
+	Scene changes	Chuyển cảnh
+	Segment	Phân đoạn
+	Segment {n}: {why}	Phân đoạn {n}: {why}
+	Segments (range markers)	Phân đoạn (dấu phạm vi)
+	Shortest black (s):	Đoạn đen ngắn nhất (giây):
+	Shortest shot (frames):	Cảnh quay ngắn nhất (khung hình):
+	Shortest silence (s):	Đoạn im lặng ngắn nhất (giây):
+	Silence below (dBFS):	Im lặng dưới (dBFS):
+	The analysis stopped.	Phân tích đã dừng.
+	The engine did not start the analysis.	Bộ máy chưa bắt đầu phân tích.
+	This clip has no segments: add range markers in the Source monitor first.	Clip này chưa có phân đoạn: hãy thêm dấu phạm vi trong màn hình nguồn trước.
+	To Timeline	Đưa lên dòng thời gian
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Số tệp: {count}, khung hình đã sao chép: {copied}, khung hình đã mã hóa lại: {reencoded}
+	{count} segments added to the clip	Phân đoạn đã thêm vào clip: {count}
+	{count} segments found	Phân đoạn tìm thấy: {count}
+	{count} segments placed on the timeline	Phân đoạn đã đặt lên dòng thời gian: {count}
+	{count} segments written and verified	Phân đoạn đã ghi và xác minh: {count}
+	{count} subclips made from the segments	Clip con tạo từ các phân đoạn: {count}
+	{name} ({frames} frames)	{name} ({frames} khung hình)
 	Difference Matte	Mặt nạ chênh lệch
 	Clean Plate	Nền sạch
 	DSD (DSF)	DSD (DSF)
@@ -5181,6 +5266,8 @@ export.summary	Low	thấp
 	DVD menu	Menu DVD
 	Menu title	Tiêu đề menu
 	Chapter menu	Menu chương
+	DVD subtitles	Phụ đề DVD
+	Subtitle language (en)	Ngôn ngữ phụ đề (en)
 	System	Hệ thống
 	Locations	Vị trí
 	External Programs	Chương trình bên ngoài
@@ -5607,6 +5694,7 @@ export.summary	Low	thấp
 	DCP with DCP-o-matic…	DCP bằng DCP-o-matic…
 	DCP-o-matic film folder	Thư mục phim DCP-o-matic
 	DCP-o-matic status is not known yet.	Chưa biết trạng thái của DCP-o-matic.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic tạo DCP này ở {dcp} fps, bỏ mỗi khung hình thứ hai; bộ máy DCP riêng của CFA4 giữ {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	Dung lượng đĩa cần: khoảng {size} (bản master trung gian và DCP)
 	Encrypt the DCP (KDMs are needed to play it)	Mã hóa DCP (cần KDM để phát)
 	Film name	Tên phim
@@ -5795,6 +5883,10 @@ export.summary	Low	thấp
 	No effect under the pointer	Không có hiệu ứng dưới con trỏ
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Không có mục dự án dưới con trỏ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Không có hiệu ứng đã áp dụng dưới con trỏ
+	Toggle Effect	Bật/tắt hiệu ứng
 # F10-C18c: character animation
 	Animate	Tạo chuyển động
 	Backward	Ngược lại
@@ -5825,3 +5917,167 @@ export.summary	Low	thấp
 	No quick clip yet	Chưa có clip nhanh
 	Move the playhead over a clip to cut it	Đưa đầu phát lên một clip để cắt
 	Some files were not imported: {errors}	Một số tệp không được nhập: {errors}
+	Export Segments as EDL…	Xuất các phân đoạn dưới dạng EDL…
+	Import EDL as Segments…	Nhập EDL dưới dạng phân đoạn…
+	Import Markers from CSV…	Nhập điểm đánh dấu từ CSV…
+	Segments to Subclips	Phân đoạn thành clip con
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Điều chỉnh tốc độ nói (0,85–1,15×)
+	Suggest a shorter text	Gợi ý văn bản ngắn hơn
+	Stretch the video	Kéo giãn video
+	Original timing	Thời gian gốc
+	What the narrator says	Lời người dẫn chuyện
+	Add Narration	Thêm lời dẫn
+	Narration	Lời dẫn
+	Fit to Clip	Khớp với clip
+	Listen	Nghe thử
+	Suggested text ({length}), fits. Check it, then Apply.	Văn bản gợi ý ({length}) vừa. Hãy xem lại rồi Áp dụng.
+	Even the shortest suggestion ({length}) is too long.	Ngay cả gợi ý ngắn nhất ({length}) cũng quá dài.
+	Narration fitted to the clip.	Đã khớp lời dẫn với clip.
+	Write what the narrator says first	Hãy viết lời người dẫn chuyện trước
+	Fit Narration to Clip	Khớp lời dẫn với clip
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP phát trên loa rạp chiếu phim: DCP-o-matic nhận bản mix cho loa.
+# F10-C19b: media layer
+	New Media Layer	Lớp phương tiện mới
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Chuột 3D
+	Adapter: {adapter}	Bộ điều hợp: {adapter}
+	All statuses	Tất cả trạng thái
+	All types	Tất cả loại
+	All vendors	Tất cả nhà sản xuất
+	Best effort	Cố gắng hết mức
+	Blocked: see the reason above.	Bị chặn: xem lý do ở trên.
+	Blocked: {reason}	Bị chặn: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Tương thích
+	Connection	Kết nối
+	Control surface	Bề mặt điều khiển
+	Controller Devices	Thiết bị điều khiển
+	Controller Devices…	Thiết bị điều khiển…
+	Dial / key pad	Núm xoay / bàn phím phím
+	In use by another program	Đang được chương trình khác sử dụng
+	Indirect (system driver)	Gián tiếp (trình điều khiển hệ thống)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Bàn phím phím LCD
+	Last test	Lần thử cuối
+	Loading the device catalogue…	Đang tải danh mục thiết bị…
+	Model dependent	Tùy theo mẫu máy
+	Network controller	Bộ điều khiển mạng
+	No feature is listed for this model yet.	Chưa có tính năng nào được liệt kê cho mẫu này.
+	No hardware test report yet.	Chưa có báo cáo kiểm thử phần cứng.
+	Only part of it is verified by a hardware test report.	Chỉ một phần được xác minh bằng báo cáo kiểm thử phần cứng.
+	Partial	Một phần
+	Partially verified	Xác minh một phần
+	Pedal	Bàn đạp
+	Phase	Giai đoạn
+	Planned	Đã lên kế hoạch
+	Re-verification needed: the report is for another adapter version.	Cần xác minh lại: báo cáo dành cho phiên bản bộ điều hợp khác.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Chỉ đọc: mọi thiết bị CFA4 dự kiến hoặc hỗ trợ, dù có kết nối hay không. Trạng thái được tính từ các báo cáo kiểm thử phần cứng.
+	Reason	Lý do
+	Search by name…	Tìm theo tên…
+	Status: {status} · Goal: {goal}	Trạng thái: {status} · Mục tiêu: {goal}
+	The adapter does not offer this feature.	Bộ điều hợp không cung cấp tính năng này.
+	The device catalogue could not be read: {error}	Không thể đọc danh mục thiết bị: {error}
+	This engine does not offer the device catalogue.	Công cụ này không cung cấp danh mục thiết bị.
+	USB	USB
+	Unavailable	Không khả dụng
+	Unsupported	Không được hỗ trợ
+	Verified	Đã xác minh
+	Verified with firmware {firmware}.	Đã xác minh với firmware {firmware}.
+	Virtual device	Thiết bị ảo
+	none yet	chưa có
+	{shown} of {total} device(s)	{shown} trên {total} thiết bị
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Chuỗi chứng chỉ
+	Signer	Người ký
+	Intermediate	Trung gian
+	Root	Gốc
+	Valid until	Có hiệu lực đến
+	Thumbprint	Dấu vân tay
+	Edit rate	Tốc độ dựng
+	Aspect ratio	Tỷ lệ khung hình
+	Encrypted	Đã mã hóa
+	Signature verifies	Chữ ký hợp lệ
+	Signature does not verify: {error}	Chữ ký không hợp lệ: {error}
+	Chain problem: {error}	Sự cố chuỗi: {error}
+	Issuer	Nơi cấp
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Môi trường chạy suy luận
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Thử nghiệm, chỉ dành cho chuyên gia. Thao tác này khởi động một công cụ suy luận cục bộ của bên thứ ba trên máy tính này. Chỉ dùng nếu bạn hiểu điều đó có ý nghĩa gì với bộ nhớ, dung lượng ổ đĩa và bảo mật.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt và chưa thể bật từ đây.
+	Enable the local inference runtime	Bật môi trường chạy suy luận cục bộ
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Thử nghiệm, chưa được xác minh: tạo văn bản, trò chuyện, hiểu hình ảnh, trích xuất có cấu trúc.
+	Not available: embeddings, audio and video.	Không khả dụng: nhúng vector, âm thanh và video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Công cụ chạy như một tiến trình riêng mà trên máy tính này chỉ ứng dụng này truy cập được. Khi chạy, nó không có quyền truy cập mạng, không gửi dữ liệu đo từ xa và không tải mô hình. Chỉ dùng các tệp mô hình do chính bạn cung cấp.
+	Models are managed in the Model Manager, not here.	Mô hình được quản lý trong Trình quản lý mô hình, không phải ở đây.
+# F10-C19c: layer groups
+	Stagger	Lệch thời gian
+	Choose…	Chọn…
+	File:	Tệp:
+	Item:	Mục:
+	Importing…	Đang nhập…
+	Import External File	Nhập tệp bên ngoài
+	Import External File…	Nhập tệp bên ngoài…
+	Show origins	Hiện nguồn gốc
+	HLS ABR ladder	Thang HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Thang HTTP Live Streaming: H.264 ở 1080p, 720p, 480p và 360p (6, 3, 1,5 và 0,8 Mbps), AAC 160 kbps, phân đoạn 6 giây; các phiên bản cao hơn chuỗi sẽ bị bỏ qua
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Màn hình phát toàn màn hình
+	Warn when free space is below	Cảnh báo khi dung lượng trống dưới
+	When a camera card is inserted	Khi lắp thẻ máy quay
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Trắng, có viền
+	White on a dark box	Trắng trên nền tối
+	Yellow, outlined	Vàng, có viền
+	Make Captions	Tạo phụ đề
+	Transcribing…	Đang chép lời…
+	{count} captions	{count} phụ đề
+	No captions yet	Chưa có phụ đề
+	Make Quick Clip Captions	Tạo phụ đề cho clip nhanh
+	Quick Clip Caption Style	Kiểu phụ đề của clip nhanh
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Tăng tốc AMD: có sẵn với GPU này (thử nghiệm)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Tăng tốc AMD: chỉ dùng CPU (không thể dùng môi trường chạy ROCm)
+	ROCm runtime: {version}	Môi trường chạy ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Trạng thái: chưa cài đặt. Môi trường chạy đang tắt.
+	Status: installed and off.	Trạng thái: đã cài đặt và đang tắt.
+	Status: running.	Trạng thái: đang chạy.
+	I understand the warning above and want to use the runtime.	Tôi đã hiểu cảnh báo ở trên và muốn dùng môi trường chạy.
+	No sound folder	Chưa có thư mục âm thanh
+	Search sounds	Tìm âm thanh
+	Place at playhead	Đặt tại đầu phát
+	{n} sounds loaded.	Đã tải {n} âm thanh.
+	{n} sounds were refused (first: {id}: {reason}).	Đã từ chối {n} âm thanh (đầu tiên: {id}: {reason}).
+	{n} sounds	{n} âm thanh
+	Licence: {spdx}	Giấy phép: {spdx}
+	Source: {source}	Nguồn: {source}
+	Credit: {credit}	Ghi công: {credit}
+	Sound Effects	Hiệu ứng âm thanh
+	No style folder	Chưa có thư mục kiểu
+	No style	Không có kiểu
+	Open styles…	Mở kiểu…
+	{n} styles loaded.	Đã tải {n} kiểu.
+	{n} styles were refused (first: {folder}: {message}).	Đã từ chối {n} kiểu (đầu tiên: {folder}: {message}).
+	Roles: {roles}	Vai trò: {roles}
+	Stream Copy	Sao chép luồng
+	Stream Copy failed.	Sao chép luồng không thành công.
+	Bit-exact	Giống hệt từng bit
+	Compatible	Tương thích
+	MPEG-TS profile	Hồ sơ MPEG-TS
+	Preserve	Giữ nguyên
+	Verify	Xác minh
+	Copying…	Đang sao chép…
+	Cancelling…	Đang hủy…
+	Guarantee	Bảo đảm
+	Multiplex	Ghép kênh
+	Service name	Tên dịch vụ
+	Service provider	Nhà cung cấp dịch vụ
+	Timestamps	Dấu thời gian
+	HSL Qualifier	Bộ phân loại HSL
+	Lightness Min	Độ sáng tối thiểu
+	Lightness Max	Độ sáng tối đa
+	Keep Selection	Giữ vùng chọn
+	Remove Selection	Xóa vùng chọn
+	Matte View	Chế độ xem nền mờ

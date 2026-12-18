@@ -161,7 +161,7 @@ pub fn flatten_items(outer: &TrackItem, source_track: &Track, ctx: &mut EditCtx<
     let (s0, s1) = (outer.source_in, outer.source_out());
     let mut out = Vec::new();
     for ni in source_track.items.iter().filter(|i| i.start < s1 && i.end() > s0) {
-        let mut it = ni.clone();
+        let mut it: TrackItem = (**ni).clone();
         if it.start < s0 {
             let cut = s0 - it.start;
             it.source_in += Tick((cut.0 as f64 * it.speed.abs()).round() as i64);

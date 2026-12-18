@@ -1,4 +1,4 @@
-use serde_json::json;
+use serde_json::{Value, json};
 
 use crate::Session;
 use cfa4_project::graphic::{LayerContent, eval_layer, layer_indices};
@@ -688,4 +688,170 @@ fn align_to_frame_moves_selected_video_clips_by_position_only() {
     assert!((pos(&s).0.y - (fh - h * 0.25)).abs() < 1e-6, "{:?}", pos(&s).0);
     s.execute("edit.undo", json!({})).unwrap();
     assert!((pos(&s).0.y - 200.0).abs() < 1e-6, "one undo step per alignment");
+}
+
+/// A `w`×`h` 24-bit BMP of one BGR colour in `dir`.
+fn write_bmp(dir: &std::path::Path, name: &str, w: u32, h: u32, bgr: [u8; 3]) -> std::path::PathBuf {
+    let row = (w * 3).div_ceil(4) * 4;
+    let mut b = Vec::new();
+    b.extend(b"BM");
+    b.extend((54 + row * h).to_le_bytes());
+    b.extend([0u8; 4]);
+    b.extend(54u32.to_le_bytes());
+    b.extend(40u32.to_le_bytes());
+    b.extend((w as i32).to_le_bytes());
+    b.extend((h as i32).to_le_bytes());
+    b.extend(1u16.to_le_bytes());
+    b.extend(24u16.to_le_bytes());
+    b.extend([0u8; 24]);
+    for _ in 0..h {
+        for _ in 0..w {
+            b.extend(bgr);
+        }
+        b.resize(b.len() + (row - w * 3) as usize, 0);
+    }
+    let path = dir.join(name);
+    std::fs::write(&path, &b).unwrap();
+    path
+}
+
+/// F10-C19b: a picture from the project shown in a media layer of a graphic: added from the
+/// Project panel's selection, drawn in the program, kept by Remove Unused and in a saved project.
+#[test]
+fn a_media_layer_shows_a_project_picture_inside_the_graphic() {
+    let mut s = demo();
+    let dir = crate::media_test_util::tmp_dir("gfx-media");
+    let path = write_bmp(&dir, "green.bmp", 40, 20, [0, 255, 0]);
+    let r = s.execute("file.import", json!({"paths": [path.to_string_lossy()]})).unwrap();
+    let item = r["items"][0].as_u64().unwrap();
+    let r = s.execute("graphics.newText", json!({"text": "Title", "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    let green = |s: &mut Session| {
+        let img = s.render_program(0.25).unwrap();
+        img.px.chunks(4).filter(|p| p[1] > 0.9 && p[0] < 0.05 && p[2] < 0.05).count()
+    };
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let before = green(&mut s);
+    // nothing chosen in the Project panel and no item: an error, not a blank layer
+    s.state.project_selection.clear();
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip})).is_err());
+    s.state.project_selection = vec![cfa4_project::ItemId(item)];
+    let r = s.execute("graphics.newMedia", json!({"clip": clip, "position": [600, 400], "size": [800, 400]})).unwrap();
+    assert_eq!(r["clip"].as_u64(), Some(clip));
+    let layer = r["layer"].as_u64().unwrap();
+    let q = s.active_sequence().unwrap();
+    let it = q.find_item(ClipId(clip)).unwrap().1;
+    let e = &it.effects[layer_indices(&it.effects)[layer as usize]];
+    assert_eq!(cfa4_project::graphic::media_items(std::slice::from_ref(e)), vec![cfa4_project::ItemId(item)]);
+    // 800×400 at a quarter: about 200×100 green pixels (the edges are soft) on top of the frame
+    let after = green(&mut s);
+    assert!(after >= before + 18_000, "the picture is drawn: {before} → {after}");
+    // Fill/Fit/Stretch by name, the start and loop by their friendly names
+    s.execute("graphics.set", json!({"clip": clip, "layer": layer, "props": {"fit": "stretch", "mediaStart": 1.5, "mediaLoop": true}})).unwrap();
+    let q = s.active_sequence().unwrap();
+    let it = q.find_item(ClipId(clip)).unwrap().1;
+    let e = &it.effects[layer_indices(&it.effects)[layer as usize]];
+    assert_eq!(e.params["fit"].value, cfa4_project::ParamValue::Choice(2));
+    assert_eq!(e.params["media_loop"].value, cfa4_project::ParamValue::Bool(true));
+    // the picture is in use: Remove Unused keeps it
+    s.execute("edit.removeUnused", json!({})).ok();
+    assert!(s.project.item(cfa4_project::ItemId(item)).is_some(), "Remove Unused keeps the picture of a media layer");
+    // a sequence or a graphic cannot go inside a graphic (it could contain itself)
+    let seq = s.state.active_sequence.unwrap();
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip, "item": seq.0})).is_err());
+    assert!(s.execute("graphics.newMedia", json!({"clip": clip, "item": 999_999})).is_err());
+    // without `clip` it makes a new graphic of its own
+    let r = s.execute("graphics.newMedia", json!({"item": item})).unwrap();
+    assert_ne!(r["clip"].as_u64(), Some(clip));
+    // saved and opened again, the layer still names its picture
+    let saved = dir.join("m.fcproj");
+    s.execute("file.saveAs", json!({"path": saved.to_string_lossy()})).unwrap();
+    let mut s2 = Session::default();
+    s2.execute("file.open", json!({"path": saved.to_string_lossy()})).unwrap();
+    assert_eq!(s2.project.items, s.project.items);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// F10-C19c: the selected layers go in a group that moves them together and staggers them;
+/// Ungroup puts them back, and both are one undo step.
+#[test]
+fn group_and_ungroup_layers() {
+    let mut s = demo();
+    let r = s.execute("graphics.newText", json!({"text": "One", "position": [200, 300], "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    s.execute("graphics.newText", json!({"clip": clip, "text": "Two", "position": [200, 500]})).unwrap();
+    s.execute("graphics.newShape", json!({"clip": clip, "shape": "rectangle", "position": [900, 500]})).unwrap();
+    let r = s.execute("graphics.group", json!({"clip": clip, "layers": [0, 1]})).unwrap();
+    let g = r["layer"].as_u64().unwrap() as usize;
+    assert_eq!(s.state.graphic_layers, vec![g], "the new group is selected");
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let layers = list["layers"].as_array().unwrap();
+    assert_eq!(layers.len(), 4);
+    assert_eq!(layers[g]["kind"], json!("group"));
+    assert_eq!(layers[0]["group"], json!(g));
+    assert_eq!(layers[1]["group"], json!(g));
+    assert!(layers[3]["group"].is_null() && layers[g]["group"].is_null(), "{layers:?}");
+    // the group sits just in front of its front-most member, at the middle of the two texts
+    assert_eq!(g, 2);
+    let before: Vec<Value> = layers.iter().map(|l| l["quad"].clone()).collect();
+    // moving the group moves its layers, not the rectangle
+    s.execute(
+        "graphics.set",
+        json!({"clip": clip, "layer": g, "props": {"position": [layers[g]["position"][0].as_f64().unwrap() + 100.0, layers[g]["position"][1]]}}),
+    )
+    .unwrap();
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let after = list["layers"].as_array().unwrap();
+    let x0 = |q: &Value| q[0][0].as_f64().unwrap();
+    assert!((x0(&after[0]["quad"]) - x0(&before[0]) - 100.0).abs() < 1e-6);
+    assert!((x0(&after[1]["quad"]) - x0(&before[1]) - 100.0).abs() < 1e-6);
+    assert_eq!(after[3]["quad"], before[3]);
+    // stagger and order by their friendly names
+    s.execute("graphics.set", json!({"clip": clip, "layer": g, "props": {"stagger": 0.5, "stagger_order": "backward"}})).unwrap();
+    // a group cannot go in a group
+    assert!(s.execute("graphics.group", json!({"clip": clip, "layers": [g]})).is_err());
+    // Ungroup from one of its layers: the group goes, its layers stay, selected
+    s.execute("graphics.ungroup", json!({"clip": clip, "layer": 0})).unwrap();
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    let layers = list["layers"].as_array().unwrap();
+    assert_eq!(layers.len(), 3);
+    assert!(layers.iter().all(|l| l["group"].is_null() && l["kind"] != json!("group")));
+    assert_eq!(s.state.graphic_layers, vec![0, 1]);
+    assert!(s.execute("graphics.ungroup", json!({"clip": clip, "layer": 0})).is_err(), "not in a group");
+    // one undo step each
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"].as_array().unwrap().len(), 4);
+}
+
+/// F10-C19d: one camera per graphic; layers at a Depth are seen through it in perspective.
+#[test]
+fn a_camera_sees_layers_at_their_depth() {
+    let mut s = demo();
+    let r = s.execute("graphics.newShape", json!({"shape": "rectangle", "position": [400, 300], "size": [200, 100], "time": 0, "seconds": 5.0})).unwrap();
+    let clip = r["clip"].as_u64().unwrap();
+    let quad = |s: &mut Session| s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"][0]["quad"].clone();
+    let before = quad(&mut s);
+    // a Depth alone changes nothing
+    s.execute("graphics.set", json!({"clip": clip, "layer": 0, "props": {"depth": 1000}})).unwrap();
+    assert_eq!(quad(&mut s), before);
+    let r = s.execute("graphics.newCamera", json!({"clip": clip})).unwrap();
+    let cam = r["layer"].as_u64().unwrap();
+    assert_eq!(cam, 1, "in front of the layers");
+    assert_eq!(s.state.graphic_layers, vec![1]);
+    let list = s.execute("graphics.list", json!({"clip": clip})).unwrap();
+    assert_eq!(list["layers"][1]["kind"], json!("camera"));
+    assert_eq!(list["layers"][0]["depth"], json!(1000.0));
+    // twice the Perspective Distance away: half the size
+    let q = quad(&mut s);
+    let w = |q: &Value| q[1][0].as_f64().unwrap() - q[0][0].as_f64().unwrap();
+    assert!((w(&q) - w(&before) / 2.0).abs() < 1e-6, "{q:?}");
+    // a second camera is the same one
+    assert_eq!(s.execute("graphics.newCamera", json!({"clip": clip})).unwrap()["layer"], json!(1));
+    assert_eq!(s.execute("graphics.list", json!({"clip": clip})).unwrap()["layers"].as_array().unwrap().len(), 2);
+    // dolly in by friendly name: Z Position 1000 brings the layer to the Perspective Distance
+    s.execute("graphics.set", json!({"clip": clip, "layer": cam, "props": {"zPosition": 1000}})).unwrap();
+    assert!((w(&quad(&mut s)) - w(&before)).abs() < 1e-6);
+    // deleting the camera puts the layer back
+    s.execute("graphics.deleteLayer", json!({"clip": clip, "layer": cam})).unwrap();
+    assert_eq!(quad(&mut s), before);
 }

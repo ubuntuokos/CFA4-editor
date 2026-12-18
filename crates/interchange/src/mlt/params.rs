@@ -32,17 +32,17 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         }
     }
 
-    fn keys(&mut self, f: Node<'a, 'd>, name: &str) -> Option<Keys> {
+    pub(super) fn keys(&mut self, f: Node<'a, 'd>, name: &str) -> Option<Keys> {
         let v = prop(f, name)?;
         self.animation(v)
     }
 
     /// The CFA4 parameter of the keys, each value through `map`.
-    fn param_of(&self, keys: &Keys, map: impl Fn(f64) -> f64) -> Param {
+    pub(super) fn param_of(&self, keys: &Keys, map: impl Fn(f64) -> f64) -> Param {
         let mut p = Param::new(ParamValue::Float(keys.first().map(|k| map(k.1)).unwrap_or(0.0)));
         if keys.len() > 1 {
             for (frame, v, interp) in keys {
-                let mut kf = Keyframe::new(self.rate.tick_of(*frame), ParamValue::Float(map(*v)));
+                let mut kf = Keyframe::new(self.rate.tick_of(frame.saturating_add(self.key_shift)), ParamValue::Float(map(*v)));
                 kf.interp = *interp;
                 p.keyframes.push(kf);
             }
@@ -51,14 +51,15 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         p
     }
 
-    fn imported(&mut self, ti: &TrackItem, service: &str, cfa4: &str, note: &str) {
+    pub(super) fn imported(&mut self, ti: &TrackItem, service: &str, cfa4: &str, note: &str) {
         let name = find_effect(cfa4).map(|d| d.name).unwrap_or(cfa4);
         let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
-        self.report.warn_at(at, format!("the Kdenlive effect {service:?} was imported as CFA4's {name:?} with its parameters{note}"));
+        let program = if self.dialect == super::Dialect::Shotcut { "Shotcut" } else { "Kdenlive" };
+        self.report.warn_at(at, format!("the {program} effect {service:?} was imported as CFA4's {name:?} with its parameters{note}"));
     }
 
     /// MLT `brightness`: a multiplier (`level`, 1 = unchanged); CFA4's Brightness is an offset.
-    fn brightness(&mut self, f: Node<'a, 'd>, ti: &mut TrackItem) -> bool {
+    pub(super) fn brightness(&mut self, f: Node<'a, 'd>, ti: &mut TrackItem) -> bool {
         let Some(keys) = self.keys(f, "level") else { return false };
         let p = self.param_of(&keys, |v| ((v - 1.0) * 100.0).clamp(-100.0, 100.0));
         set_param(ti, "brightness_contrast", "brightness", p);
@@ -101,7 +102,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
 
     /// MLT `crop`: pixels of the project frame (`use_profile`), CFA4's Crop is a percentage of the frame.
     /// The automatic centre crop and a crop in clip pixels are left to the table.
-    fn crop(&mut self, f: Node<'a, 'd>, ti: &mut TrackItem) -> bool {
+    pub(super) fn crop(&mut self, f: Node<'a, 'd>, ti: &mut TrackItem) -> bool {
         let flag = |n: &str, default: bool| prop(f, n).map_or(default, |v| v.trim() == "1");
         if flag("center", false) || !flag("use_profile", true) {
             return false;
@@ -204,7 +205,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                 let m = kw.min(kh);
                 (m, m)
             };
-            let t = self.rate.tick_of(*frame);
+            let t = self.rate.tick_of(frame.saturating_add(self.key_shift));
             let at = |v: ParamValue| {
                 let mut kf = Keyframe::new(t, v);
                 kf.interp = Interpolation::Linear;

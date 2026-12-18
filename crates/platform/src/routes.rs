@@ -265,6 +265,7 @@ pub fn current() -> Option<&'static Routes> {
             cfa4_route::report::publish_inventory(inventory.clone());
             let user = user_preferences();
             cfa4_route::report::publish_preferences(user.clone());
+            cfa4_route::report::publish_rocm(cfa4_route::rocm::probe(std::path::Path::new("/")));
             let routes = table().and_then(|t| route_with(t, inventory, real_probes(), user));
             match routes {
                 Ok(r) => {

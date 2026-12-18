@@ -44,6 +44,7 @@ from .dock_gutters import DockGutters
 from .engine import EngineClient, EngineError
 from .i18n import LANGUAGES, N_, TR, fmt, tr
 from .i18n import system_language as i18n_system_language
+from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
 from .panels.about import AboutDialog
@@ -55,6 +56,7 @@ from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
+from .panels.sfx import SfxPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
 from .panels.events import EventsPanel
@@ -144,6 +146,9 @@ AC17_COMMANDS = {
     "mediaBrowser.toggleFavorite": (N_("Add to Favorites"), ["File", "Media Browser"]),
     "effects.applySelected": (N_("Apply Effect"), ["Clip"]),
     "effects.removeSelected": (N_("Remove Effect"), ["Clip"]),
+    # MG11 [DÖNTÉS 6] (István, 2026-12-10): the menu form of effects.toggleEnabled (V-19 since MG11), on
+    # the effect selected in Effect Controls
+    "effects.toggleSelected": (N_("Toggle Effect"), ["Clip"]),
 }
 
 GUIDE_COMMANDS = {
@@ -168,7 +173,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 23  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes
+LAYOUT_VERSION = 24  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -197,6 +202,7 @@ DOCK_PLAN = (
     ("Progress", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Sound Effects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -394,6 +400,8 @@ class MainWindow(QMainWindow):
         self.task_manager.attach_settings(self.settings)
         self.recipes = RecipeBrowserPanel(engine, self)
         self.recipes.attach_settings(self.settings)
+        self.sfx = SfxPanel(engine, self)
+        self.sfx.attach_settings(self.settings)
         self.plan_review = PlanReviewPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
@@ -469,6 +477,7 @@ class MainWindow(QMainWindow):
             "Progress": self.progress,
             "Task Manager": self.task_manager,
             "Recipes": self.recipes,
+            "Sound Effects": self.sfx,
             "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
@@ -530,6 +539,7 @@ class MainWindow(QMainWindow):
             self.progress,
             self.task_manager,
             self.recipes,
+            self.sfx,
             self.plan_review,
             self.mixer,
             self.clip_mixer,
@@ -606,6 +616,7 @@ class MainWindow(QMainWindow):
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
         self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
+        self.docks["Sound Effects"].visibilityChanged.connect(self.sfx.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
@@ -670,7 +681,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Progress"], d["Task Manager"])
         win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
         win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Recipes"], d["Sound Effects"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -1268,10 +1280,17 @@ class MainWindow(QMainWindow):
             else:
                 file_menu.menu().addMenu(browser)
             self._media_browser_menu = browser
+            if "external.import" in self.registry.commands:
+                from .external_import_dialog import open_external_import
+
+                external = QAction(tr("Import External File…"), file_menu.menu())
+                external.setObjectName("command.external.import")
+                external.triggered.connect(lambda _c=False: open_external_import(self))
+                file_menu.menu().insertAction(after, external) if after is not None else file_menu.menu().addAction(external)
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
             clip_menu.menu().addSeparator()
-            for cid in ("effects.applySelected", "effects.removeSelected"):
+            for cid in ("effects.applySelected", "effects.removeSelected", "effects.toggleSelected"):
                 clip_menu.menu().addAction(hinted(cid))
 
     def _enable_media_browser_menu(self) -> None:
@@ -2440,10 +2459,14 @@ class MainWindow(QMainWindow):
             command,
             params or {},
             on_reply=lambda r, _b, c=command: self._command_done(c, r),
-            on_error=lambda m, c=command: self._command_failed(c, m),
+            on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
+        if command == "file.import":
+            # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
+            # through exactly (SC-5.5)
+            open_import_report(self, result)
         if command == "graphics.checkLegibility" and isinstance(result, dict):
             # egui's status line for Graphics and Titles ▸ Check Text Legibility
             count = result.get("count")
@@ -2464,10 +2487,13 @@ class MainWindow(QMainWindow):
         for media in (self.timeline.canvas.media, self.project_panel.media, self.source_monitor.media):
             media.clear()
 
-    def _command_failed(self, command: str, message: str) -> None:
+    def _command_failed(self, command: str, message: str, params: dict[str, Any] | None = None) -> None:
         text = f"{command}: {message}"
         self.events.log(text, error=True, source=command)
         self.statusBar().showMessage(text, 6000)
+        if command in ("recipe.apply", "recipe.applyTransition"):
+            # keyframes the recipe would overwrite: the panel asks, and on yes sends the call again
+            self.recipes.apply_refused(command, params or {}, message)
 
     def confirm_delete_redoable(self) -> bool:
         """Delete Redoable Actions' question (Cancel by default); automation id
@@ -2529,6 +2555,14 @@ class MainWindow(QMainWindow):
             # Clip ▸ Remove Effect: the effect selected in Effect Controls; with none, the engine's "need `clip`"
             sel = self.effect_controls.selected_effect()
             self.execute("effects.remove", {"clip": sel[0], "index": sel[1]} if sel else {})
+            return True
+        if cid == "effects.toggleSelected" and not params:
+            # Clip ▸ Toggle Effect (MG11 [DÖNTÉS 6]): the effect selected in Effect Controls on or off, as
+            # its "fx" switch. With none selected nothing is switched: the engine's own default (the
+            # first effect of the selected clips) would not be what the item names.
+            sel = self.effect_controls.selected_effect()
+            if sel:
+                self.execute("effects.toggleEnabled", {"clip": sel[0], "index": sel[1]})
             return True
         if cid in dock_commands.COMMANDS:
             try:
@@ -3630,6 +3664,10 @@ class MainWindow(QMainWindow):
         if self.quick_clip_window is not None:
             self.settings.setValue("quickClip/geometry", self.quick_clip_window.saveGeometry())
         self.close()
+
+    def play_tts_preview(self) -> None:
+        """Play the last ``tts.preview`` (the quick mode's Listen) through the Text to Speech panel."""
+        self.tts.play_preview()
 
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""

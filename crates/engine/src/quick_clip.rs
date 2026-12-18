@@ -7,6 +7,8 @@
 //! | `quickClip.newFromMedia` | imports files, puts them back to back in a sequence and makes it the quick clip at the asked aspect (9:16 by default) |
 //! | `quickClip.openInEditor` | leaves quick mode: the same sequence stays open in the full editor's Timeline |
 //! | `quickClip.state` | the quick clip as the quick-mode window shows it (serde, read through the control channel) |
+//! | `quickClip.fitToClip` | fits a narration to a clip's length (F4, [`crate::quick_clip_fit`]) |
+//! | `quickClip.captions`, `quickClip.captionStyle` | the captions step: transcribe and caption in a phone-readable style (F2, [`crate::quick_clip_captions`]) |
 //!
 //! There is no own file format: the quick clip is an ordinary sequence of the `.fcproj`, and the
 //! only thing stored is a marker in that sequence's item metadata ([`QUICK_CLIP_KEY`]). At most one
@@ -26,9 +28,10 @@ const MARKED: &str = "1";
 /// The frame of a new, empty quick clip (VISION 7, plan 0.4 §2/1).
 pub const NEW_WIDTH: u32 = 1080;
 pub const NEW_HEIGHT: u32 = 1920;
-/// The step list on the right of the quick-mode window, in order, and whether F1 enables it
-/// (the captions and audio steps come with F2 and F4).
-pub const STEPS: [(&str, bool); 4] = [("trim", true), ("captions", false), ("audio", false), ("export", true)];
+/// The step list on the right of the quick-mode window, in order, and whether it is live.
+/// The audio step is live since F4's Fit-to-Clip (`quickClip.fitToClip`), the captions step since
+/// F2 (`quickClip.captions`).
+pub const STEPS: [(&str, bool); 4] = [("trim", true), ("captions", true), ("audio", true), ("export", true)];
 /// The aspects the quick mode offers, the default first.
 pub const QUICK_ASPECTS: [&str; 4] = ["9:16", "1:1", "4:5", "16:9"];
 /// At most this many files are imported by one `quickClip.newFromMedia` (hostile callers).
@@ -227,6 +230,9 @@ pub fn state_json(s: &Session) -> Value {
         "fps": q.settings.frame_rate.as_f64(),
         "duration": q.duration().0,
         "clips": clips,
+        "narrations": crate::quick_clip_fit::narrations_json(s, q),
+        "captions": crate::quick_clip_captions::captions_json(s, seq, q),
+        "captionStyles": crate::quick_clip_captions::STYLES,
         "active": s.state.active_sequence == Some(seq),
         "steps": steps,
         "aspects": QUICK_ASPECTS,
@@ -276,4 +282,8 @@ pub fn commands() -> Vec<CommandSpec> {
             journal: false,
         },
     ]
+    .into_iter()
+    .chain(crate::quick_clip_fit::commands())
+    .chain(crate::quick_clip_captions::commands())
+    .collect()
 }

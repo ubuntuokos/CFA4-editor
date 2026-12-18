@@ -20,6 +20,7 @@ struct State {
     chains: BTreeMap<TaskId, Chain>,
     inventory: Option<Inventory>,
     preferences: Option<Preferences>,
+    rocm: Option<crate::rocm::Runtime>,
 }
 
 fn state() -> &'static RwLock<State> {
@@ -47,6 +48,11 @@ pub fn publish_preferences(preferences: Preferences) {
     state().write().unwrap_or_else(PoisonError::into_inner).preferences = Some(preferences);
 }
 
+/// Records the ROCm runtime found (read-only probe, `crate::rocm`).
+pub fn publish_rocm(runtime: crate::rocm::Runtime) {
+    state().write().unwrap_or_else(PoisonError::into_inner).rocm = Some(runtime);
+}
+
 /// What `perf.stats` shows under `route`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Snapshot {
@@ -58,12 +64,26 @@ pub struct Snapshot {
     pub coverage: Vec<crate::Coverage>,
     /// The device choices the routes were made with, `None` before anything was routed.
     pub preferences: Option<Preferences>,
+    /// The ROCm runtime found, `None` before it was probed; with the AMD assessment.
+    pub rocm: Option<crate::rocm::Runtime>,
+    pub amd: Option<crate::rocm::Assessment>,
 }
 
 /// The published chains and inventory, with the coverage report.
 pub fn snapshot() -> Snapshot {
     let s = state().read().unwrap_or_else(PoisonError::into_inner);
-    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage(), preferences: s.preferences.clone() }
+    let amd = match (&s.inventory, &s.rocm) {
+        (Some(inv), Some(rt)) => Some(crate::rocm::assess(inv, rt)),
+        _ => None,
+    };
+    Snapshot {
+        chains: s.chains.values().cloned().collect(),
+        inventory: s.inventory.clone(),
+        coverage: crate::coverage(),
+        preferences: s.preferences.clone(),
+        rocm: s.rocm.clone(),
+        amd,
+    }
 }
 
 #[cfg(test)]

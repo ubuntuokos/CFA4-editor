@@ -51,11 +51,11 @@ fn check_range(v: f64, lo: f64, hi: f64, path: &str) -> Result<(), RecipeError> 
 
 /// Checks a recipe. The first problem found is returned.
 pub fn validate(r: &Recipe) -> Result<(), RecipeError> {
-    if r.schema_version != SCHEMA_VERSION {
+    if !(MIN_SCHEMA_VERSION..=SCHEMA_VERSION).contains(&r.schema_version) {
         return Err(RecipeError::new(
             ErrorClass::Schema,
             "RECIPE_SCHEMA_VERSION",
-            format!("schema_version {} is not supported (expected {SCHEMA_VERSION})", r.schema_version),
+            format!("schema_version {} is not supported (expected {MIN_SCHEMA_VERSION} to {SCHEMA_VERSION})", r.schema_version),
         )
         .at("schema_version"));
     }
@@ -80,8 +80,88 @@ pub fn validate(r: &Recipe) -> Result<(), RecipeError> {
     if r.duration <= Tick::ZERO || r.duration > MAX_DURATION {
         return Err(sem("RECIPE_DURATION_RANGE", "duration must be above zero and at most ten minutes", "duration"));
     }
+    validate_compat(r)?;
     let params = validate_parameters(&r.parameters)?;
     validate_steps(r, &params)
+}
+
+fn needs_v2(r: &Recipe, what: &str, path: impl Into<String>) -> Result<(), RecipeError> {
+    if r.schema_version < 2 {
+        return Err(RecipeError::new(ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2", format!("{what} needs schema_version 2")).at(path));
+    }
+    Ok(())
+}
+
+/// `major.minor.patch`, three plain numbers.
+fn is_version(s: &str) -> bool {
+    let parts: Vec<&str> = s.split('.').collect();
+    parts.len() == 3 && parts.iter().all(|p| !p.is_empty() && p.len() <= 6 && p.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// The compatibility record (J-6): schema 2 only; the version is `x.y.z` and the feature names are slugs.
+fn validate_compat(r: &Recipe) -> Result<(), RecipeError> {
+    let Some(c) = &r.compat else { return Ok(()) };
+    needs_v2(r, "`compat`", "compat")?;
+    if let Some(v) = &c.min_app_version
+        && !is_version(v)
+    {
+        return Err(sem("RECIPE_COMPAT_VERSION", "min_app_version must be three numbers like 0.10.0", "compat.min_app_version"));
+    }
+    if c.requires.len() > MAX_REQUIRES {
+        return Err(
+            RecipeError::new(ErrorClass::TooLarge, "RECIPE_TOO_MANY_REQUIRES", format!("more than {MAX_REQUIRES} required features")).at("compat.requires")
+        );
+    }
+    let mut seen = BTreeSet::new();
+    for (i, f) in c.requires.iter().enumerate() {
+        if !is_slug(f) || !seen.insert(f.as_str()) {
+            return Err(sem("RECIPE_COMPAT_FEATURE", "a required feature is a unique lowercase name like easing.elastic", format!("compat.requires[{i}]")));
+        }
+    }
+    Ok(())
+}
+
+fn validate_path(r: &Recipe, s: &Step, at: &str) -> Result<(), RecipeError> {
+    if s.property == Property::PositionPath {
+        let Some(p) = &s.path else {
+            return Err(sem("RECIPE_PATH_MISSING", "a position_path step needs `path`", format!("{at}.path")));
+        };
+        if !s.keys.is_empty() {
+            return Err(sem("RECIPE_PATH_KEYS", "a position_path step has no keys: the path is walked from its start to its end", format!("{at}.keys")));
+        }
+        if p.points.len() < 2 || p.points.len() > MAX_PATH_POINTS {
+            return Err(sem("RECIPE_PATH_POINTS", format!("a path needs 2..={MAX_PATH_POINTS} points"), format!("{at}.path.points")));
+        }
+        let (lo, hi) = s.property.range();
+        for (i, pt) in p.points.iter().enumerate() {
+            for v in pt {
+                check_range(*v, lo, hi, &format!("{at}.path.points[{i}]"))?;
+            }
+        }
+        if let Some(w) = p.points.windows(2).position(|w| w[0] == w[1]) {
+            return Err(sem("RECIPE_PATH_POINTS", "neighbouring points of a path must differ", format!("{at}.path.points[{}]", w + 1)));
+        }
+        needs_v2(r, "`position_path`", format!("{at}.property"))?;
+    } else if s.path.is_some() {
+        return Err(sem("RECIPE_PATH_UNEXPECTED", "`path` belongs to a position_path step only", format!("{at}.path")));
+    }
+    Ok(())
+}
+
+fn easing_name(e: Easing) -> &'static str {
+    match e {
+        Easing::Linear => "linear",
+        Easing::EaseIn => "ease_in",
+        Easing::EaseOut => "ease_out",
+        Easing::EaseInOut => "ease_in_out",
+        Easing::Hold => "hold",
+        Easing::Sine => "sine",
+        Easing::Expo => "expo",
+        Easing::Circ => "circ",
+        Easing::Back => "back",
+        Easing::Elastic => "elastic",
+        Easing::Bounce => "bounce",
+    }
 }
 
 fn validate_license(l: &LicenseRecord) -> Result<(), RecipeError> {
@@ -181,8 +261,15 @@ fn validate_steps(r: &Recipe, params: &BTreeMap<&str, &ParamKind>) -> Result<(),
         if end > r.duration {
             return Err(sem("RECIPE_STEP_OUTSIDE", "a step must end inside the recipe duration", at.clone()));
         }
-        if s.keys.is_empty() || s.keys.len() > MAX_KEYS_PER_STEP {
+        validate_path(r, s, &at)?;
+        if s.property.needs_v2() {
+            needs_v2(r, &format!("the property `{}`", s.property.as_str()), format!("{at}.property"))?;
+        }
+        if s.property != Property::PositionPath && (s.keys.is_empty() || s.keys.len() > MAX_KEYS_PER_STEP) {
             return Err(sem("RECIPE_KEY_COUNT", format!("a step needs 1..={MAX_KEYS_PER_STEP} keys"), format!("{at}.keys")));
+        }
+        if s.keys.len() > MAX_KEYS_PER_STEP {
+            return Err(sem("RECIPE_KEY_COUNT", format!("a step needs at most {MAX_KEYS_PER_STEP} keys"), format!("{at}.keys")));
         }
         let (lo, hi) = s.property.range();
         let mut prev: Option<Tick> = None;
@@ -195,6 +282,18 @@ fn validate_steps(r: &Recipe, params: &BTreeMap<&str, &ParamKind>) -> Result<(),
                 return Err(sem("RECIPE_KEY_ORDER", "key times must be strictly increasing", format!("{kat}.at")));
             }
             prev = Some(k.at);
+            if k.easing.needs_v2() {
+                needs_v2(r, &format!("the easing `{}`", easing_name(k.easing)), format!("{kat}.easing"))?;
+            }
+            if let Some(inf) = k.influence {
+                needs_v2(r, "`influence`", format!("{kat}.influence"))?;
+                if k.easing != Easing::EaseInOut {
+                    return Err(sem("RECIPE_INFLUENCE_EASING", "`influence` goes with the easing ease_in_out", format!("{kat}.influence")));
+                }
+                for v in inf {
+                    check_range(v, 0.01, 1.0, &format!("{kat}.influence"))?;
+                }
+            }
             match &k.value {
                 Value::Literal(v) => check_range(*v, lo, hi, &format!("{kat}.value"))?,
                 Value::Param { param } => match params.get(param.as_str()) {
@@ -212,11 +311,16 @@ fn validate_steps(r: &Recipe, params: &BTreeMap<&str, &ParamKind>) -> Result<(),
                 },
             }
         }
-        let slot = written.entry((s.target.as_str(), s.property)).or_default();
-        if slot.iter().any(|&(a, b)| s.start < b && a < end) {
-            return Err(sem("RECIPE_NONDETERMINISTIC_OVERLAP", format!("two steps write {} of '{}' at the same time", s.property.as_str(), s.target), at));
+        // a path writes both position axes
+        let props: &[Property] =
+            if s.property == Property::PositionPath { &[Property::PositionX, Property::PositionY] } else { std::slice::from_ref(&s.property) };
+        for prop in props {
+            let slot = written.entry((s.target.as_str(), *prop)).or_default();
+            if slot.iter().any(|&(a, b)| s.start < b && a < end) {
+                return Err(sem("RECIPE_NONDETERMINISTIC_OVERLAP", format!("two steps write {} of '{}' at the same time", prop.as_str(), s.target), at));
+            }
+            slot.push((s.start, end));
         }
-        slot.push((s.start, end));
     }
     Ok(())
 }

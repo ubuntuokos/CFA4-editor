@@ -4221,6 +4221,16 @@
 	Clear Legibility Markers	清除可读性标记
 	Text legibility: no problems found	文本可读性：未发现问题
 	Text legibility: {count} problems marked on the timeline (orange markers)	文本可读性：已在时间轴上标记 {count} 个问题（橙色标记）
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同步滚动
+	Rolls per Second	每秒滚动次数
+	Bar Height	同步条高度
+	Tear	撕裂
+	TV Reception	电视接收
+	Ghost Offset	重影偏移
+	Ghost Strength	重影强度
+	Interference	干扰
+	Old TV	老式电视
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	比特压缩
 	Bits per Channel	每通道位数
@@ -4251,6 +4261,17 @@
 	Tiles	分块数
 	Band Direction	条带方向
 	Jitter Direction	抖动方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	画面跳动
+	Jumps per Second	每秒跳动次数
+	Wave Jitter	波形抖动
+	Line Block	行块
+	Band Height	条带高度
+	Analog Noise	模拟噪声
+	Digital Stripe	数字条纹
+	Density	密度
+	Stripe Height	条纹高度
+	Color Intensity	颜色强度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色调
 	Dither	抖动
@@ -4645,6 +4666,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	第 {page} 页：图形模板“{template}”没有容纳该块全部文本的字段；其余部分已忽略
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	第 {page} 页：模板字段“{control}”→“{part}”未使用（没有该文本控件，或不是标题、正文或尾注）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	第 {page} 页：标题、片头、章节和下方字幕条页面上的图片会被忽略
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	比特粉碎
+	Stutter	断续重复
+	Downsample	降采样
+	Period	周期
+	Slice Length	切片长度
+	Probability	概率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自动颜色
 	Auto Contrast	自动对比度
@@ -4654,6 +4682,9 @@
 	Black Clip	黑色修剪
 	White Clip	白色修剪
 	Snap Neutral Midtones	中间调中性化
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下移画面
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	将带黑边的 2.39:1 画面移到画框底部：两条黑边都在上方，留出字幕空间
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	画中画 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	画中画：左上角 35% 缩放
@@ -4665,6 +4696,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分屏：画面中间的一半填满画框的左半边
 	Split Screen Right	分屏 右
 	Split screen: the middle half of the picture fills the right half of the frame	分屏：画面中间的一半填满画框的右半边
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	双色调
+	Gradient Map	渐变映射
+	Night Vision	夜视
+	Midtone Color	中间调颜色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	扫描线强度
@@ -4691,6 +4727,13 @@
 	Lower Threshold	下限阈值
 	Upper Threshold	上限阈值
 	Ascending	升序
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	星芒
+	Diffraction	衍射
+	Light Trails	光轨
+	Trail Length	光轨长度
+	Neon	霓虹
+	Hue Drift	色相漂移
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	时间降噪
 	Frames Each Side	每侧帧数
@@ -4842,6 +4885,8 @@
 	24-bit	24 位
 	32-bit float	32 位浮点
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	故障跳动
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	数据损坏
 	Residual	残差
@@ -4850,6 +4895,11 @@
 	Encode Resolution	编码分辨率
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	快速故障
+	Kaleidoscope Mirror	万花筒镜像
+	Glitch Amount	故障强度
+	Channel Shift	通道偏移
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	数据损坏绽放
 	Start Time (seconds)	开始时间（秒）
@@ -5066,6 +5116,7 @@
 	Hardware decode	硬件解码
 	Hardware decoder: {name}	硬件解码器：{name}
 	Hardware only	仅硬件
+	FFmpeg backend	FFmpeg 后端
 	Local AI	本地 AI
 	Local AI (speech, voices)	本地 AI（语音识别、语音合成）
 	Media & Playback	媒体与播放
@@ -5169,6 +5220,40 @@
 	{n} regions removed	已移除 {n} 个区域
 	{n} silent regions, {s} s in all	{n} 个静音区域,共 {s} 秒
 	{n}: {start} s, {dur} s long	{n}:{start} 秒,时长 {dur} 秒
+	(only the first ones are listed)	（仅显示前几项）
+	Add as Segments	添加为片段
+	Analyzing… {percent}%	正在分析… {percent}%
+	Black level (%):	黑电平（%）：
+	Black pictures	黑场画面
+	Black share of the picture (%):	画面中黑色所占比例（%）：
+	Check at least one segment.	请至少勾选一个片段。
+	Find Segments	查找片段
+	Find Segments…	查找片段…
+	First frame	第一帧
+	Last frame	最后一帧
+	Make Subclips	创建子剪辑
+	Marked range	已标记的范围
+	Range:	范围：
+	Row {n}: the first and last frame must be whole numbers	第 {n} 行：第一帧和最后一帧必须是整数
+	Scene changes	场景切换
+	Segment	片段
+	Segment {n}: {why}	片段 {n}：{why}
+	Segments (range markers)	片段（范围标记）
+	Shortest black (s):	最短黑场（秒）：
+	Shortest shot (frames):	最短镜头（帧）：
+	Shortest silence (s):	最短静音（秒）：
+	Silence below (dBFS):	静音低于（dBFS）：
+	The analysis stopped.	分析已停止。
+	The engine did not start the analysis.	引擎未启动分析。
+	This clip has no segments: add range markers in the Source monitor first.	此剪辑没有片段：请先在源监视器中添加范围标记。
+	To Timeline	到时间线
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	文件数：{count}，已复制帧：{copied}，已重新编码帧：{reencoded}
+	{count} segments added to the clip	已添加到剪辑的片段：{count}
+	{count} segments found	找到的片段：{count}
+	{count} segments placed on the timeline	已放置到时间线的片段：{count}
+	{count} segments written and verified	已写入并验证的片段：{count}
+	{count} subclips made from the segments	由片段创建的子剪辑：{count}
+	{name} ({frames} frames)	{name}（{frames} 帧）
 	Difference Matte	差值遮罩
 	Clean Plate	干净背板
 	DSD (DSF)	DSD (DSF)
@@ -5179,6 +5264,8 @@
 	DVD menu	DVD 菜单
 	Menu title	菜单标题
 	Chapter menu	章节菜单
+	DVD subtitles	DVD 字幕
+	Subtitle language (en)	字幕语言 (en)
 	System	系统
 	Locations	位置
 	External Programs	外部程序
@@ -5605,6 +5692,7 @@
 	DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
 	DCP-o-matic film folder	DCP-o-matic 影片文件夹
 	DCP-o-matic status is not known yet.	DCP-o-matic 的状态尚不清楚。
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic 以 {dcp} fps 制作此 DCP，每隔一帧丢弃一帧；CFA4 自带的 DCP 引擎保持 {source} fps
 	Disk space needed: about {size} (intermediate master and DCP)	所需磁盘空间：约 {size}（中间母版和 DCP）
 	Encrypt the DCP (KDMs are needed to play it)	加密 DCP（播放需要 KDM）
 	Film name	影片名称
@@ -5793,6 +5881,10 @@
 	No effect under the pointer	指针下没有效果
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	指针下没有项目条目
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	指针下没有已应用的效果
+	Toggle Effect	打开/关闭效果
 # F10-C18c: character animation
 	Animate	动画
 	Backward	反向
@@ -5823,3 +5915,167 @@
 	No quick clip yet	尚无快速剪辑
 	Move the playhead over a clip to cut it	将播放头移到剪辑上方即可剪切
 	Some files were not imported: {errors}	部分文件未能导入：{errors}
+	Export Segments as EDL…	将片段导出为 EDL…
+	Import EDL as Segments…	将 EDL 导入为片段…
+	Import Markers from CSV…	从 CSV 导入标记…
+	Segments to Subclips	将片段转为子片段
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	调整语速 (0.85–1.15×)
+	Suggest a shorter text	建议更短的文本
+	Stretch the video	拉伸视频
+	Original timing	原始时间
+	What the narrator says	旁白内容
+	Add Narration	添加旁白
+	Narration	旁白
+	Fit to Clip	适配剪辑
+	Listen	试听
+	Suggested text ({length}), fits. Check it, then Apply.	建议文本（{length}）可以放下。请检查后应用。
+	Even the shortest suggestion ({length}) is too long.	即使最短的建议（{length}）也太长。
+	Narration fitted to the clip.	旁白已适配剪辑。
+	Write what the narrator says first	请先输入旁白内容
+	Fit Narration to Clip	使旁白适配剪辑
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院扬声器上播放：DCP-o-matic 获得扬声器混音。
+# F10-C19b: media layer
+	New Media Layer	新建媒体图层
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 鼠标
+	Adapter: {adapter}	适配器：{adapter}
+	All statuses	所有状态
+	All types	所有类型
+	All vendors	所有厂商
+	Best effort	尽力支持
+	Blocked: see the reason above.	已阻止：请参见上方原因。
+	Blocked: {reason}	已阻止：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	兼容性
+	Connection	连接
+	Control surface	控制面板
+	Controller Devices	控制器设备
+	Controller Devices…	控制器设备…
+	Dial / key pad	旋钮 / 按键面板
+	In use by another program	被其他程序占用
+	Indirect (system driver)	间接（系统驱动程序）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按键面板
+	Last test	上次测试
+	Loading the device catalogue…	正在加载设备目录…
+	Model dependent	取决于型号
+	Network controller	网络控制器
+	No feature is listed for this model yet.	此型号尚未列出任何功能。
+	No hardware test report yet.	暂无硬件测试报告。
+	Only part of it is verified by a hardware test report.	仅有部分内容经硬件测试报告验证。
+	Partial	部分
+	Partially verified	部分已验证
+	Pedal	踏板
+	Phase	阶段
+	Planned	计划中
+	Re-verification needed: the report is for another adapter version.	需要重新验证：该报告对应的是另一个适配器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	只读：CFA4 计划或支持的所有设备，无论是否已连接。状态根据硬件测试报告计算。
+	Reason	原因
+	Search by name…	按名称搜索…
+	Status: {status} · Goal: {goal}	状态：{status} · 目标：{goal}
+	The adapter does not offer this feature.	适配器不提供此功能。
+	The device catalogue could not be read: {error}	无法读取设备目录：{error}
+	This engine does not offer the device catalogue.	此引擎不提供设备目录。
+	USB	USB
+	Unavailable	不可用
+	Unsupported	不支持
+	Verified	已验证
+	Verified with firmware {firmware}.	已通过固件 {firmware} 验证。
+	Virtual device	虚拟设备
+	none yet	暂无
+	{shown} of {total} device(s)	第 {shown} 项，共 {total} 台设备
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	证书链
+	Signer	签名者
+	Intermediate	中间
+	Root	根
+	Valid until	有效期至
+	Thumbprint	指纹
+	Edit rate	编辑速率
+	Aspect ratio	宽高比
+	Encrypted	已加密
+	Signature verifies	签名有效
+	Signature does not verify: {error}	签名无效：{error}
+	Chain problem: {error}	证书链问题：{error}
+	Issuer	颁发者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推理运行时
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	实验性功能，仅供专业人士使用。这会在本计算机上启动第三方本地推理引擎。仅当您了解这对内存、磁盘空间和安全意味着什么时才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状态：未安装。运行时已关闭，暂时无法从此处开启。
+	Enable the local inference runtime	启用本地推理运行时
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	实验性，未经验证：文本生成、聊天、图像理解、结构化提取。
+	Not available: embeddings, audio and video.	不可用：嵌入、音频和视频。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎作为独立进程运行，在本计算机上只有此应用程序可以访问。运行期间它没有网络访问权限，不发送遥测数据，也不下载模型。只使用您自己提供的模型文件。
+	Models are managed in the Model Manager, not here.	模型在模型管理器中管理，而不是在这里。
+# F10-C19c: layer groups
+	Stagger	错开
+	Choose…	选择…
+	File:	文件：
+	Item:	项目：
+	Importing…	正在导入…
+	Import External File	导入外部文件
+	Import External File…	导入外部文件…
+	Show origins	显示来源
+	HLS ABR ladder	HLS ABR 阶梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 阶梯：H.264，1080p、720p、480p 和 360p（6、3、1.5 和 0.8 Mbps），AAC 160 kbps，6 秒分段；高于序列分辨率的档位将被省略
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	全屏播放显示器
+	Warn when free space is below	可用空间低于此值时警告
+	When a camera card is inserted	插入相机存储卡时
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白色，描边
+	White on a dark box	深色底框上的白色
+	Yellow, outlined	黄色，描边
+	Make Captions	创建字幕
+	Transcribing…	正在转录…
+	{count} captions	{count} 条字幕
+	No captions yet	尚无字幕
+	Make Quick Clip Captions	创建快速剪辑字幕
+	Quick Clip Caption Style	快速剪辑字幕样式
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（实验性）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：仅 CPU（ROCm 运行时不可用）
+	ROCm runtime: {version}	ROCm 运行时：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状态：未安装。运行时已关闭。
+	Status: installed and off.	状态：已安装，已关闭。
+	Status: running.	状态：正在运行。
+	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。
+	No sound folder	没有声音文件夹
+	Search sounds	搜索声音
+	Place at playhead	放置到播放头
+	{n} sounds loaded.	已加载 {n} 个声音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒绝 {n} 个声音（第一个：{id}：{reason}）。
+	{n} sounds	{n} 个声音
+	Licence: {spdx}	许可证：{spdx}
+	Source: {source}	来源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效
+	No style folder	没有样式文件夹
+	No style	无样式
+	Open styles…	打开样式…
+	{n} styles loaded.	已加载 {n} 个样式。
+	{n} styles were refused (first: {folder}: {message}).	已拒绝 {n} 个样式（第一个：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}
+	Stream Copy	流复制
+	Stream Copy failed.	流复制失败。
+	Bit-exact	按位一致
+	Compatible	兼容
+	MPEG-TS profile	MPEG-TS 配置文件
+	Preserve	保留
+	Verify	验证
+	Copying…	正在复制…
+	Cancelling…	正在取消…
+	Guarantee	保证
+	Multiplex	复用
+	Service name	服务名称
+	Service provider	服务提供商
+	Timestamps	时间戳
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留选区
+	Remove Selection	移除选区
+	Matte View	遮罩视图

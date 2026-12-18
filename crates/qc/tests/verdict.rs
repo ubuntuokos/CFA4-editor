@@ -67,7 +67,7 @@ fn everything_passing_is_pass() {
     assert_eq!(r.summary.verdict, Verdict::Pass, "{:?}", r.summary.reasons);
     assert!(r.quality_checked());
     assert_eq!(r.profile.id, "delivery-web");
-    assert_eq!(r.profile.version, 1);
+    assert_eq!(r.profile.version, 2);
     assert_eq!(r.profile.sha256.len(), 64);
     let loud = r.checks.iter().find(|c| c.id == "audio.loudness").unwrap();
     assert_eq!((loud.unit.as_str(), loud.pass.unwrap().min), ("LUFS", Some(-15.0)), "every measurement shows its bounds");

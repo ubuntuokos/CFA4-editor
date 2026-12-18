@@ -140,7 +140,7 @@ fn transcode_with_file(
     let q = p.sequence_mut(seq).ok_or("no sequence")?;
     for (k, ti) in placed {
         let t = if k == TrackKind::Video { &mut q.video_tracks[0] } else { &mut q.audio_tracks[0] };
-        t.items.push(ti);
+        t.items.push(ti.into());
     }
     let format = if has_v { preset.format } else { Format::Wav };
     let settings = ExportSettings {

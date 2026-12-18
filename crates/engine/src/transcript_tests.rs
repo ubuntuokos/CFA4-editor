@@ -207,3 +207,14 @@ fn silero_vad_filter_without_the_feature_is_an_error_not_a_fallback() {
     assert!(e.contains("silero"), "{e}");
     assert!(s.project.transcripts.is_empty());
 }
+
+/// G19: a speech model is downloaded only after the user accepted its licence.
+#[cfg(feature = "speech-download")]
+#[test]
+fn download_model_needs_the_accepted_licence() {
+    let (mut s, _, _) = session();
+    for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
+        let e = s.execute("transcript.downloadModel", p.clone()).unwrap_err().to_string();
+        assert!(e.contains("licenseAccepted"), "{p}: {e}");
+    }
+}

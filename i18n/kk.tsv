@@ -4225,6 +4225,16 @@ export.summary	Low	төмен
 	Clear Legibility Markers	Оқылу белгілерін тазалау
 	Text legibility: no problems found	Мәтіннің оқылуы: ақау табылмады
 	Text legibility: {count} problems marked on the timeline (orange markers)	Мәтіннің оқылуы: уақыт сызығында {count} ақау белгіленді (қызғылт сары белгілер)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Тік синхрондау айналымы
+	Rolls per Second	Секундтағы айналымдар
+	Bar Height	Синхрондау жолағының биіктігі
+	Tear	Жыртылу
+	TV Reception	ТД қабылдауы
+	Ghost Offset	Елес ығысуы
+	Ghost Strength	Елес күші
+	Interference	Кедергі
+	Old TV	Ескі теледидар
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Бит тереңдігін азайту
 	Bits per Channel	Арнаға бит
@@ -4255,6 +4265,17 @@ export.summary	Low	төмен
 	Tiles	Плиткалар
 	Band Direction	Жолақтар бағыты
 	Jitter Direction	Діріл бағыты
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Экран секіруі
+	Jumps per Second	Секундтағы секірулер
+	Wave Jitter	Толқынды діріл
+	Line Block	Жол блоктары
+	Band Height	Жолақ биіктігі
+	Analog Noise	Аналогтық шу
+	Digital Stripe	Цифрлық жолақ
+	Density	Тығыздық
+	Stripe Height	Цифрлық жолақ биіктігі
+	Color Intensity	Түс қарқындылығы
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Жартылай тон
 	Dither	Дизеринг
@@ -4649,6 +4670,13 @@ export.summary	Low	төмен
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}-бет: «{template}» графикалық үлгісінде блоктың барлық мәтініне өріс жоқ; қалғаны алынып тасталды
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}-бет: «{control}» → «{part}» үлгі өрісі қолданылмайды (мұндай мәтін басқару элементі жоқ немесе ол тақырып, негізгі мәтін не соңғы бөлік емес)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}-бет: тақырып, бастапқы титр, тарау және төменгі жолақ беттерінде суреттер алынып тасталады
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Бит ұсақтағыш
+	Stutter	Тұтығу
+	Downsample	Дискреттеуді азайту
+	Period	Кезең
+	Slice Length	Үзінді ұзындығы
+	Probability	Ықтималдық
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоматты түс
 	Auto Contrast	Автоматты контраст
@@ -4658,6 +4686,9 @@ export.summary	Low	төмен
 	Black Clip	Қараны кесу
 	White Clip	Ақты кесу
 	Snap Neutral Midtones	Бейтарап орта реңктер
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Төменге жылжыту
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Қара жолақты 2,39:1 кескінді кадрдың төменгі шетіне жылжытады: екі қара жолақ та жоғарыда, субтитрлерге орын қалады
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% жоғарғы солда
 	Picture-in-picture: 35 % scale in the upper left	Кескін ішіндегі кескін: жоғарғы солда 35% масштаб
@@ -4669,6 +4700,11 @@ export.summary	Low	төмен
 	Split screen: the middle half of the picture fills the left half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың сол жартысын толтырады
 	Split Screen Right	Бөлінген экран оң жақ
 	Split screen: the middle half of the picture fills the right half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың оң жартысын толтырады
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Екі реңкті
+	Gradient Map	Градиент картасы
+	Night Vision	Түнгі көру
+	Midtone Color	Орта реңктер түсі
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Жолақтар күші
@@ -4695,6 +4731,13 @@ export.summary	Low	төмен
 	Lower Threshold	Төменгі шек
 	Upper Threshold	Жоғарғы шек
 	Ascending	Өсу бойынша
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Жұлдыз сәулелері
+	Diffraction	Дифракция
+	Light Trails	Жарық іздері
+	Trail Length	Із ұзындығы
+	Neon	Неон
+	Hue Drift	Реңк ығысуы
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Уақыттық шуды азайту
 	Frames Each Side	Әр жақтағы кадрлар
@@ -4846,6 +4889,8 @@ export.summary	Low	төмен
 	24-bit	24 бит
 	32-bit float	32 бит қалқымалы нүкте
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Ақау серпілісі
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Қалдық
@@ -4854,6 +4899,11 @@ export.summary	Low	төмен
 	Encode Resolution	Кодтау ажыратымдылығы
 	Half	Жарты
 	Quarter	Ширек
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Жылдам ақау
+	Kaleidoscope Mirror	Калейдоскоп айнасы
+	Glitch Amount	Ақау күші
+	Channel Shift	Арналардың ығысуы
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh гүлденуі
 	Start Time (seconds)	Басталу уақыты (секунд)
@@ -5070,6 +5120,7 @@ export.summary	Low	төмен
 	Hardware decode	Аппараттық декодтау
 	Hardware decoder: {name}	Аппараттық декодер: {name}
 	Hardware only	Тек аппараттық
+	FFmpeg backend	FFmpeg модулі
 	Local AI	Жергілікті ЖИ
 	Local AI (speech, voices)	Жергілікті ЖИ (сөйлеу, дауыстар)
 	Media & Playback	Медиа және ойнату
@@ -5173,6 +5224,40 @@ export.summary	Low	төмен
 	{n} regions removed	Жойылған аймақтар: {n}
 	{n} silent regions, {s} s in all	Үнсіз аймақтар: {n}, барлығы {s} с
 	{n}: {start} s, {dur} s long	{n}: {start} с, ұзақтығы {dur} с
+	(only the first ones are listed)	(тек алғашқылары көрсетілген)
+	Add as Segments	Сегменттер ретінде қосу
+	Analyzing… {percent}%	Талдау… {percent}%
+	Black level (%):	Қара деңгейі (%):
+	Black pictures	Қара кескіндер
+	Black share of the picture (%):	Кескіндегі қара үлесі (%):
+	Check at least one segment.	Кемінде бір сегментті белгілеңіз.
+	Find Segments	Сегменттерді табу
+	Find Segments…	Сегменттерді табу…
+	First frame	Бірінші кадр
+	Last frame	Соңғы кадр
+	Make Subclips	Қосалқы клиптер жасау
+	Marked range	Белгіленген ауқым
+	Range:	Ауқым:
+	Row {n}: the first and last frame must be whole numbers	{n}-жол: бірінші және соңғы кадр бүтін сандар болуы керек
+	Scene changes	Көрініс ауысулары
+	Segment	Сегмент
+	Segment {n}: {why}	Сегмент {n}: {why}
+	Segments (range markers)	Сегменттер (ауқым маркерлері)
+	Shortest black (s):	Ең қысқа қара (с):
+	Shortest shot (frames):	Ең қысқа план (кадр):
+	Shortest silence (s):	Ең қысқа тыныштық (с):
+	Silence below (dBFS):	Тыныштық деңгейі (dBFS):
+	The analysis stopped.	Талдау тоқтатылды.
+	The engine did not start the analysis.	Қозғалтқыш талдауды бастамады.
+	This clip has no segments: add range markers in the Source monitor first.	Бұл клипте сегменттер жоқ: алдымен бастапқы мониторда ауқым маркерлерін қосыңыз.
+	To Timeline	Таймлайнға
+	{count} files: {copied} frames copied, {reencoded} frames re-encoded	Файлдар: {count}, көшірілген кадрлар: {copied}, қайта кодталған кадрлар: {reencoded}
+	{count} segments added to the clip	Клипке қосылған сегменттер: {count}
+	{count} segments found	Табылған сегменттер: {count}
+	{count} segments placed on the timeline	Таймлайнға орналастырылған сегменттер: {count}
+	{count} segments written and verified	Жазылған және тексерілген сегменттер: {count}
+	{count} subclips made from the segments	Сегменттерден жасалған қосалқы клиптер: {count}
+	{name} ({frames} frames)	{name} (кадрлар: {frames})
 	Difference Matte	Айырма маскасы
 	Clean Plate	Таза фон
 	DSD (DSF)	DSD (DSF)
@@ -5183,6 +5268,8 @@ export.summary	Low	төмен
 	DVD menu	DVD мәзірі
 	Menu title	Мәзір атауы
 	Chapter menu	Тараулар мәзірі
+	DVD subtitles	DVD субтитрлері
+	Subtitle language (en)	Субтитр тілі (en)
 	System	Жүйе
 	Locations	Орындар
 	External Programs	Сыртқы бағдарламалар
@@ -5609,6 +5696,7 @@ export.summary	Low	төмен
 	DCP with DCP-o-matic…	DCP-o-matic арқылы DCP…
 	DCP-o-matic film folder	DCP-o-matic фильм қалтасы
 	DCP-o-matic status is not known yet.	DCP-o-matic күйі әлі белгісіз.
+	DCP-o-matic makes this DCP at {dcp} fps, dropping every second frame; CFA4's own DCP engine keeps {source} fps	DCP-o-matic бұл DCP-ні {dcp} fps жылдамдықпен жасайды, әр екінші кадрды тастайды; CFA4-тің өз DCP қозғалтқышы {source} fps сақтайды
 	Disk space needed: about {size} (intermediate master and DCP)	Қажетті диск орны: шамамен {size} (аралық мастер және DCP)
 	Encrypt the DCP (KDMs are needed to play it)	DCP шифрлау (ойнату үшін KDM қажет)
 	Film name	Фильм атауы
@@ -5797,6 +5885,10 @@ export.summary	Low	төмен
 	No effect under the pointer	Көрсеткіштің астында эффект жоқ
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG10 F1: the gesture HUD error when no project item is under the pointer
 	No project item under the pointer	Көрсеткіштің астында жоба элементі жоқ
+# CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error when no applied effect is under the pointer,
+# and the Clip menu item that switches the effect selected in Effect Controls on or off
+	No applied effect under the pointer	Көрсеткіштің астында қолданылған эффект жоқ
+	Toggle Effect	Эффектіні қосу/өшіру
 # F10-C18c: character animation
 	Animate	Анимациялау
 	Backward	Кері
@@ -5827,3 +5919,167 @@ export.summary	Low	төмен
 	No quick clip yet	Әзірге жылдам клип жоқ
 	Move the playhead over a clip to cut it	Клипті кесу үшін ойнату көрсеткішін оның үстіне қойыңыз
 	Some files were not imported: {errors}	Кейбір файлдар импортталмады: {errors}
+	Export Segments as EDL…	Сегменттерді EDL ретінде экспорттау…
+	Import EDL as Segments…	EDL файлын сегменттер ретінде импорттау…
+	Import Markers from CSV…	Маркерлерді CSV файлынан импорттау…
+	Segments to Subclips	Сегменттерден қосалқы клиптер
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Clip Fit-to-Clip (the quick mode's Audio step)
+	Adjust speaking pace (0.85–1.15×)	Сөйлеу қарқынын реттеу (0,85–1,15×)
+	Suggest a shorter text	Қысқарақ мәтін ұсыну
+	Stretch the video	Бейнені созу
+	Original timing	Бастапқы уақыт
+	What the narrator says	Диктор не айтады
+	Add Narration	Дикторлық мәтін қосу
+	Narration	Дикторлық мәтін
+	Fit to Clip	Клипке сәйкестендіру
+	Listen	Тыңдау
+	Suggested text ({length}), fits. Check it, then Apply.	Ұсынылған мәтін ({length}) сыяды. Тексеріп, кейін Қолдану.
+	Even the shortest suggestion ({length}) is too long.	Ең қысқа ұсыныстың өзі ({length}) тым ұзын.
+	Narration fitted to the clip.	Дикторлық мәтін клипке сәйкестендірілді.
+	Write what the narrator says first	Алдымен диктор не айтатынын жазыңыз
+	Fit Narration to Clip	Дикторлық мәтінді клипке сәйкестендіру
+	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
+# F10-C19b: media layer
+	New Media Layer	Жаңа медиа қабаты
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D тінтуір
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Барлық күйлер
+	All types	Барлық түрлер
+	All vendors	Барлық өндірушілер
+	Best effort	Мүмкіндігінше
+	Blocked: see the reason above.	Бұғатталған: жоғарыдағы себепті қараңыз.
+	Blocked: {reason}	Бұғатталған: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Үйлесімділік
+	Connection	Байланыс
+	Control surface	Басқару беті
+	Controller Devices	Контроллер құрылғылары
+	Controller Devices…	Контроллер құрылғылары…
+	Dial / key pad	Айналмалы тұтқа / пернетақта
+	In use by another program	Басқа бағдарлама пайдаланып жатыр
+	Indirect (system driver)	Жанама (жүйелік драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD пернетақта
+	Last test	Соңғы тест
+	Loading the device catalogue…	Құрылғылар каталогы жүктелуде…
+	Model dependent	Үлгіге байланысты
+	Network controller	Желілік контроллер
+	No feature is listed for this model yet.	Бұл үлгі үшін әлі ешбір функция көрсетілмеген.
+	No hardware test report yet.	Жабдықты тексеру есебі әлі жоқ.
+	Only part of it is verified by a hardware test report.	Тек бір бөлігін жабдықты тексеру есебі растайды.
+	Partial	Ішінара
+	Partially verified	Ішінара расталған
+	Pedal	Педаль
+	Phase	Кезең
+	Planned	Жоспарланған
+	Re-verification needed: the report is for another adapter version.	Қайта растау қажет: есеп адаптердің басқа нұсқасына арналған.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Тек оқу: CFA4 жоспарлайтын немесе қолдайтын барлық құрылғы, қосылған не қосылмаған. Күй жабдықты тексеру есептерінен есептеледі.
+	Reason	Себеп
+	Search by name…	Аты бойынша іздеу…
+	Status: {status} · Goal: {goal}	Күй: {status} · Мақсат: {goal}
+	The adapter does not offer this feature.	Адаптер бұл функцияны ұсынбайды.
+	The device catalogue could not be read: {error}	Құрылғылар каталогын оқу мүмкін болмады: {error}
+	This engine does not offer the device catalogue.	Бұл қозғалтқыш құрылғылар каталогын ұсынбайды.
+	USB	USB
+	Unavailable	Қолжетімсіз
+	Unsupported	Қолдау көрсетілмейді
+	Verified	Расталған
+	Verified with firmware {firmware}.	{firmware} микробағдарламасымен расталған.
+	Virtual device	Виртуалды құрылғы
+	none yet	әлі жоқ
+	{shown} of {total} device(s)	{shown} / {total} құрылғы
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Сертификат тізбектері
+	Signer	Қол қоюшы
+	Intermediate	Аралық
+	Root	Түбірлік
+	Valid until	Жарамдылық мерзімі
+	Thumbprint	Саусақ ізі
+	Edit rate	Монтаж жиілігі
+	Aspect ratio	Қатынас
+	Encrypted	Шифрланған
+	Signature verifies	Қол жарамды
+	Signature does not verify: {error}	Қол жарамсыз: {error}
+	Chain problem: {error}	Тізбек мәселесі: {error}
+	Issuer	Беруші
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Қорытынды шығару орындалу ортасы
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Эксперименттік, тек мамандарға арналған. Бұл осы компьютерде үшінші тараптың жергілікті қорытынды шығару қозғалтқышын іске қосады. Оны жад, диск орны және қауіпсіздік үшін мұның не білдіретінін түсінсеңіз ғана пайдаланыңыз.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Күйі: орнатылмаған. Орындалу ортасы өшірулі және оны әлі осы жерден қосу мүмкін емес.
+	Enable the local inference runtime	Жергілікті қорытынды шығару орындалу ортасын қосу
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Эксперименттік, тексерілмеген: мәтін жасау, чат, суретті түсіну, құрылымдалған алу.
+	Not available: embeddings, audio and video.	Қолжетімсіз: ендірулер, дыбыс және бейне.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Қозғалтқыш бөлек процесс ретінде жұмыс істейді, оған осы компьютерде тек осы қолданба қол жеткізе алады. Жұмыс кезінде желіге қолжетімділігі жоқ, телеметрия жібермейді және модельдерді жүктемейді. Тек өзіңіз берген модель файлдары пайдаланылады.
+	Models are managed in the Model Manager, not here.	Модельдер осында емес, Модель менеджерінде басқарылады.
+# F10-C19c: layer groups
+	Stagger	Сатылы кешігу
+	Choose…	Таңдау…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорттау…
+	Import External File	Сыртқы файлды импорттау
+	Import External File…	Сыртқы файлды импорттау…
+	Show origins	Шығу тегін көрсету
+	HLS ABR ladder	HLS ABR баспалдағы
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming баспалдағы: H.264 1080p, 720p, 480p және 360p (6, 3, 1,5 және 0,8 Мбит/с), AAC 160 кбит/с, 6 секундтық сегменттер; реттіліктен биік нұсқалар алынып тасталады
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Толық экранда ойнату экраны
+	Warn when free space is below	Бос орын мынадан аз болса, ескерту
+	When a camera card is inserted	Камера картасы салынғанда
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Ақ, контурлы
+	White on a dark box	Қараңғы аядағы ақ
+	Yellow, outlined	Сары, контурлы
+	Make Captions	Субтитрлер жасау
+	Transcribing…	Транскрипциялануда…
+	{count} captions	Субтитрлер: {count}
+	No captions yet	Әзірге субтитр жоқ
+	Make Quick Clip Captions	Жылдам клип субтитрлерін жасау
+	Quick Clip Caption Style	Жылдам клип субтитрлерінің стилі
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD жеделдету: осы GPU-да қолжетімді (эксперименттік)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD жеделдету: тек CPU (ROCm орындау ортасы жарамсыз)
+	ROCm runtime: {version}	ROCm орындау ортасы: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Күйі: орнатылмаған. Орындау ортасы өшірулі.
+	Status: installed and off.	Күйі: орнатылған, өшірулі.
+	Status: running.	Күйі: жұмыс істеп тұр.
+	I understand the warning above and want to use the runtime.	Жоғарыдағы ескертуді түсіндім және орындау ортасын пайдаланғым келеді.
+	No sound folder	Дыбыс қалтасы жоқ
+	Search sounds	Дыбыстарды іздеу
+	Place at playhead	Ойнату басына орналастыру
+	{n} sounds loaded.	{n} дыбыс жүктелді.
+	{n} sounds were refused (first: {id}: {reason}).	{n} дыбыс қабылданбады (біріншісі: {id}: {reason}).
+	{n} sounds	{n} дыбыс
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Көзі: {source}
+	Credit: {credit}	Авторлық көрсету: {credit}
+	Sound Effects	Дыбыстық эффекттер
+	No style folder	Стиль қалтасы жоқ
+	No style	Стильсіз
+	Open styles…	Стильдерді ашу…
+	{n} styles loaded.	{n} стиль жүктелді.
+	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
+	Roles: {roles}	Рөлдер: {roles}
+	Stream Copy	Ағынды көшіру
+	Stream Copy failed.	Ағынды көшіру сәтсіз аяқталды.
+	Bit-exact	Биттік дәл
+	Compatible	Үйлесімді
+	MPEG-TS profile	MPEG-TS профилі
+	Preserve	Сақтау
+	Verify	Тексеру
+	Copying…	Көшіру…
+	Cancelling…	Бас тарту…
+	Guarantee	Кепілдік
+	Multiplex	Мультиплекс
+	Service name	Қызмет атауы
+	Service provider	Қызмет жеткізушісі
+	Timestamps	Уақыт белгілері
+	HSL Qualifier	HSL классификаторы
+	Lightness Min	Ең аз жарықтық
+	Lightness Max	Ең көп жарықтық
+	Keep Selection	Таңдауды сақтау
+	Remove Selection	Таңдауды жою
+	Matte View	Мата көрінісі

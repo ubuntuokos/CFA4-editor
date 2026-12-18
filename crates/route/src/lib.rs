@@ -43,6 +43,7 @@ pub mod memory;
 mod preferences_file;
 pub mod probe;
 pub mod report;
+pub mod rocm;
 mod router;
 mod table;
 pub mod usb;

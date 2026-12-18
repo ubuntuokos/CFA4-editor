@@ -8,8 +8,10 @@
 //! be written against them. No provider, no `unsafe`, no threads. Every fallible function returns a
 //! [`Result`]; a provider never panics (`docs/rules/never-crash.md` §0).
 
+pub mod mock;
 pub mod pixel;
 pub mod protocol;
+pub mod replay;
 
 use std::time::Duration;
 

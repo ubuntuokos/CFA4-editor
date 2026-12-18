@@ -84,6 +84,58 @@ impl CameraSpec {
     }
 }
 
+/// What a screen source offers to share.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ScreenTarget {
+    Monitor,
+    Window,
+    #[default]
+    Either,
+}
+
+/// Longest permission token, in bytes.
+pub const MAX_TOKEN_BYTES: usize = 512;
+
+/// A screen or window of the scene (S2d): the desktop portal's own dialog asks the person what
+/// to share.
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenSpec {
+    /// The project's source id (the layer's).
+    pub id: u64,
+    #[serde(default)]
+    pub target: ScreenTarget,
+    /// Whether the mouse pointer is in the picture.
+    #[serde(default)]
+    pub cursor: bool,
+    /// The portal's restore token from an earlier permission (empty: ask). A permission, not a
+    /// password, but it is kept out of logs: `Debug` leaves it out.
+    #[serde(default)]
+    pub token: String,
+}
+
+impl std::fmt::Debug for ScreenSpec {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ScreenSpec")
+            .field("id", &self.id)
+            .field("target", &self.target)
+            .field("cursor", &self.cursor)
+            .field("token", &!self.token.is_empty())
+            .finish()
+    }
+}
+
+impl ScreenSpec {
+    /// Checks the entry: a token of a sane size and without NUL (it becomes a C string).
+    pub fn check(&self) -> Result<()> {
+        if self.token.len() > MAX_TOKEN_BYTES || self.token.contains('\0') {
+            return Err(StudioError::Invalid(format!("screen {}: the permission token is too long or not a token", self.id)));
+        }
+        Ok(())
+    }
+}
+
 /// What a device list is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -137,6 +189,8 @@ pub enum SourceEvent {
     Status { id: u64, state: SourceState, message: String },
     /// A level measurement (at most every 50 ms per source), in dB.
     Level { id: u64, peak_db: f32, rms_db: f32 },
+    /// The portal gave a new restore token (S2d); the engine keeps it for next time.
+    Token { id: u64, token: String },
 }
 
 /// Most cameras a device list returns.
@@ -271,6 +325,17 @@ mod tests {
         // a machine with no cameras, or no /sys at all, has an empty list
         assert!(camera_devices(&root.join("nothing")).is_empty());
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn screens_are_checked_and_never_log_their_token() {
+        let ok = ScreenSpec { id: 2, target: ScreenTarget::Window, cursor: true, token: "abc".into() };
+        assert!(ok.check().is_ok());
+        assert!(ScreenSpec { token: "a\0b".into(), ..ok.clone() }.check().is_err());
+        assert!(ScreenSpec { token: "x".repeat(MAX_TOKEN_BYTES + 1), ..ok.clone() }.check().is_err());
+        assert!(!format!("{ok:?}").contains("abc"), "the token stays out of logs");
+        let back: ScreenSpec = serde_json::from_str(r#"{"id":2}"#).expect("defaults");
+        assert_eq!(back, ScreenSpec { id: 2, ..Default::default() });
     }
 
     #[test]

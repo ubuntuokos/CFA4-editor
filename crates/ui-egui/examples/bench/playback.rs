@@ -94,7 +94,7 @@ pub fn build_sequence_fx(s: &mut Session, w: u32, h: u32, layers: &[(ItemId, f64
                     v.effects.insert(k, e);
                 }
             }
-            p.sequence_mut(seq).expect("seq").video_tracks[i].items.push(v);
+            p.sequence_mut(seq).expect("seq").video_tracks[i].items.push(v.into());
         }
         st.active_sequence = Some(seq);
         st.open_sequences = vec![seq];

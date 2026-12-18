@@ -303,6 +303,11 @@ pub type FnDataSetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *co
 pub type FnDataSetInt = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: i64);
 /// `obs_source_update` (obs-source.h): applies new settings to a running source.
 pub type FnSourceUpdate = unsafe extern "C" fn(source: *mut obs_source_t, settings: *mut obs_data_t);
+pub type FnDataSetBool = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: bool);
+pub type FnDataGetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char) -> *const c_char;
+/// `obs_source_get_settings` (a reference we release) and `obs_source_get_width`.
+pub type FnSourceGetSettings = unsafe extern "C" fn(source: *mut obs_source_t) -> *mut obs_data_t;
+pub type FnSourceGetWidth = unsafe extern "C" fn(source: *mut obs_source_t) -> u32;
 pub type FnDataRelease = unsafe extern "C" fn(data: *mut obs_data_t);
 /// `obs_set_output_source` clears a channel with NULL; `obs_source_get_...` helpers below.
 /// `obs_volmeter_*` (obs-audio-controls.h).

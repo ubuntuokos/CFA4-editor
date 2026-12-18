@@ -2304,6 +2304,11 @@ const AUDIO_COMMANDS: &[&str] = &[
 /// built-in map: `source.open` takes the project item under the pointer (`projectItem`).
 const PROJECT_COMMANDS: &[&str] = &["source.open", "window.panel.Project"];
 
+/// MG11 [DÖNTÉS 12] (István, 2026-12-10): the Text context (the Text panel). No built-in map:
+/// `playhead.set` takes the caption (`caption`) or graphics clip (`timelineClip`) under the
+/// pointer ([DÖNTÉS 10, 11]). No new V-19 command.
+const TEXT_COMMANDS: &[&str] = &["playhead.set", "window.panel.Text"];
+
 fn take_context(context: &str) -> Result<String> {
     let canonical = canonical_context(context);
     if canonical != "global" && !gesture_id_ok(&canonical) {
@@ -2322,6 +2327,8 @@ fn canonical_context(context: &str) -> String {
         "audio" => "Audio".into(),
         // MG10 [DÖNTÉS 7, t163u]
         "project" => "Project".into(),
+        // MG11 [DÖNTÉS 12]
+        "text" => "Text".into(),
         _ => key.to_string(),
     }
 }
@@ -2454,6 +2461,10 @@ fn module_of(widget: &str) -> Option<&'static str> {
     if widget == "panel.Project" || widget.starts_with("project.") || widget.starts_with("projectBin.") {
         return Some("Project");
     }
+    // MG11 [DÖNTÉS 12]: the Text panel and its tabs, lists and fields (`text.*`).
+    if widget == "panel.Text" || widget.starts_with("text.") {
+        return Some("Text");
+    }
     None
 }
 
@@ -2532,6 +2543,7 @@ fn profiles_json(ui: &UiState, prefs: &ControlSurfacePrefs) -> Vec<Value> {
         json!({"context": "VFX", "panel": "", "builtin": true, "mappings": [], "commands": EFFECTS_COMMANDS}),
         json!({"context": "Audio", "panel": "Audio Track Mixer", "builtin": true, "mappings": [], "commands": AUDIO_COMMANDS}),
         json!({"context": "Project", "panel": "Project", "builtin": true, "mappings": [], "commands": PROJECT_COMMANDS}),
+        json!({"context": "Text", "panel": "Text", "builtin": true, "mappings": [], "commands": TEXT_COMMANDS}),
     ]
 }
 
@@ -2974,6 +2986,10 @@ pub(crate) const NO_EFFECT: &str = "No effect under the pointer";
 /// MG10 [DÖNTÉS 8, t163u]: `source.open` without an `item` (or `clip`) and no project item under
 /// the pointer (nothing there, a bin, empty space, or the item is gone).
 pub(crate) const NO_PROJECT_ITEM: &str = "No project item under the pointer";
+/// MG11 [DÖNTÉS 4, 5] (István, 2026-12-10): `effects.toggleEnabled` without a `clip` and no applied
+/// effect under the pointer (nothing there, another object, or the clip, the index or the effect
+/// id no longer match).
+pub(crate) const NO_APPLIED_EFFECT: &str = "No applied effect under the pointer";
 /// MG8: the feedback status of a gesture that ran nothing because its target is missing.
 pub(crate) const NO_TARGET: &str = "noTarget";
 /// MG8 [DÖNTÉS 4, t155u]: limits of a keyframe target (R2.4).
@@ -3003,6 +3019,12 @@ const PLAYHEAD_POSITION: [&str; 4] = ["time", "frame", "seconds", "timecode"];
 /// fills `source.open`'s `item`, when the binding names neither an `item` nor a `clip`; without a
 /// project item that is there it is `Err(NO_PROJECT_ITEM)`. `playhead.set` over a project item has
 /// no time (`Err(NOTHING_TO_JUMP)`).
+///
+/// MG11 [DÖNTÉS 4, 5] (István, 2026-12-10): an applied effect (`appliedEffect`, an Effect Controls
+/// header) fills `effects.toggleEnabled`'s `clip` and `index`, when the binding names no `clip` /
+/// `clips`; only when [`resolve_target`] found the clip, the index and the same effect id there
+/// (`known`), else it is `Err(NO_APPLIED_EFFECT)`. No other command takes anything from it:
+/// `effects.remove` gets no index from an applied effect.
 pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std::result::Result<Value, &'static str> {
     let kind = target.get("kind").and_then(Value::as_str).unwrap_or("");
     if command == "playhead.set" {
@@ -3026,6 +3048,15 @@ pub(crate) fn target_params(command: &str, params: Value, target: &Value) -> std
             return Ok(fill_param(params, "item", item));
         }
         return Err(NO_PROJECT_ITEM);
+    }
+    if command == "effects.toggleEnabled" && params.get("clip").is_none() && params.get("clips").is_none() {
+        if kind == "appliedEffect" && target.get("known").and_then(Value::as_bool) == Some(true) {
+            let (Some(clip), Some(index)) = (target.get("clip").cloned(), target.get("index").cloned()) else { return Err(NO_APPLIED_EFFECT) };
+            let params = fill_param(params, "clip", clip);
+            let named = ["index", "indices", "effect", "all"].iter().any(|key| params.get(*key).is_some());
+            return Ok(if named { params } else { fill_param(params, "index", index) });
+        }
+        return Err(NO_APPLIED_EFFECT);
     }
     if command == "effects.apply" && params.get("effect").is_none() {
         match kind {
@@ -3132,7 +3163,16 @@ fn read_target(value: Option<&Value>) -> Result<Value> {
             let item = value.get("item").and_then(Value::as_u64).ok_or_else(|| bad("a project item target needs item"))?;
             Ok(json!({"kind": "projectItem", "item": item}))
         }
-        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect or projectItem")),
+        // MG11 [DÖNTÉS 4] (István, 2026-12-10): an effect applied to a clip (an Effect Controls header):
+        // the clip, the effect's index on it, and its effect id as a guard
+        Some("appliedEffect") => {
+            only_target_fields(value, &["kind", "clip", "index", "effect"])?;
+            let clip = value.get("clip").and_then(Value::as_u64).ok_or_else(|| bad("an applied effect target needs clip"))?;
+            let index = target_index(value.get("index").ok_or_else(|| bad("an applied effect target needs index"))?, "index")?;
+            let effect = target_id(value.get("effect").and_then(Value::as_str).ok_or_else(|| bad("an applied effect target needs effect"))?, "effect")?;
+            Ok(json!({"kind": "appliedEffect", "clip": clip, "index": index, "effect": effect}))
+        }
+        _ => Err(bad("target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect")),
     }
 }
 
@@ -3197,6 +3237,13 @@ fn resolve_target(s: &Session, mut target: Value) -> Value {
             }
             return target;
         }
+        Some("appliedEffect") => {
+            let known = applied_effect_known(s, &target);
+            if let Some(obj) = target.as_object_mut() {
+                obj.insert("known".into(), json!(known));
+            }
+            return target;
+        }
         _ => return target,
     };
     if let Some(obj) = target.as_object_mut() {
@@ -3229,6 +3276,17 @@ fn transition_start(s: &Session, target: &Value) -> Option<i64> {
     let q = s.active_sequence()?;
     let id = cfa4_project::TransitionId(target.get("transition")?.as_u64()?);
     q.all_tracks().find_map(|track| track.transitions.iter().find(|x| x.id == id)).map(|x| x.start.0)
+}
+
+/// MG11 [DÖNTÉS 4] (István, 2026-12-10): the clip is in the active sequence, it has an effect at the
+/// index, and that effect has the id the header showed (an effect removed or moved in between
+/// makes it stale).
+fn applied_effect_known(s: &Session, target: &Value) -> bool {
+    let Some(q) = s.active_sequence() else { return false };
+    let Some(clip) = target.get("clip").and_then(Value::as_u64) else { return false };
+    let Some(index) = target.get("index").and_then(Value::as_u64).and_then(|index| usize::try_from(index).ok()) else { return false };
+    let Some(effect) = target.get("effect").and_then(Value::as_str) else { return false };
+    q.find_item(cfa4_project::ClipId(clip)).and_then(|(_, item)| item.effects.get(index)).is_some_and(|applied| applied.effect == effect)
 }
 
 /// MG9: the timeline start of a caption block.
@@ -3780,12 +3838,14 @@ mod tests {
         assert_eq!(view["profiles"][1]["context"], "MediaBrowser");
         assert_eq!(view["profiles"][1]["panel"], "Media Browser");
         assert!(view["profiles"][1]["commands"].as_array().unwrap().iter().any(|row| row == "mediaBrowser.navigate"));
-        // MG10 [DÖNTÉS 3, t163u]: `source.open` joined the targeted list (8 → 9)
-        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 9);
+        // MG10 [DÖNTÉS 3, t163u]: `source.open` joined the targeted list (8 → 9); MG11 [DÖNTÉS 5]:
+        // `effects.toggleEnabled` (9 → 10)
+        assert_eq!(view["commandRules"]["targeted"].as_array().unwrap().len(), 10);
         assert_eq!(view["commandRules"]["free"].as_array().unwrap().len(), 5);
         let contexts: Vec<&str> = view["profiles"].as_array().unwrap().iter().filter_map(|row| row["context"].as_str()).collect();
-        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row
-        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project"]);
+        // MG10 [DÖNTÉS 7, t163u]: the Project context is the sixth built-in row; MG11 [DÖNTÉS 12]:
+        // the Text context the seventh
+        assert_eq!(contexts, ["Timeline", "MediaBrowser", "Effects", "VFX", "Audio", "Project", "Text"]);
         assert_eq!(module_of("panel.EffectControls"), Some("Effects"));
         assert_eq!(module_of("mixer.strip.A1"), Some("Audio"));
         assert_eq!(canonical_context("vfx"), "VFX");
@@ -5292,6 +5352,12 @@ mod mg7_tests {
 #[cfg(test)]
 #[path = "gesture_ui_mg10_tests.rs"]
 mod mg10_tests;
+/// MG11 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG11-TERV.md`): the area trigger over the Project
+/// panel (F1) and the Text context with its caption and graphics clip targets (F3), in their own
+/// file.
+#[cfg(test)]
+#[path = "gesture_ui_mg11_tests.rs"]
+mod mg11_tests;
 /// MG9 (plan `CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md`, F1): transition, caption and catalog
 /// effect targets, in their own file (plan 5.2/6: no existing code is moved).
 #[cfg(test)]
@@ -5611,8 +5677,9 @@ mod mg8_tests {
             assert!(s.execute("surface.gesture.combo", json!({"op": "set", "roles": [3, 4], "command": command, "context": "Effects"})).is_err(), "{command}");
         }
         assert!(gesture_command_allowed("playhead.set"));
-        // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9); the free list is the same
-        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (9, 5));
+        // MG10 [DÖNTÉS 3, t163u] added `source.open` to the targeted list (8 → 9), MG11 [DÖNTÉS 5]
+        // `effects.toggleEnabled` (9 → 10); the free list is the same
+        assert_eq!((crate::control_surfaces::GESTURE_TARGETED_COMMANDS.len(), crate::control_surfaces::GESTURE_FREE_COMMANDS.len()), (10, 5));
         // the editor offers `playhead.set` where a key can be under the pointer
         let view = s.execute("surface.gesture.inspect", json!({})).unwrap();
         let offered = |context: &str, command: &str| {

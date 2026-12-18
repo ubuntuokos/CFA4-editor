@@ -1,5 +1,6 @@
 # CFA4-AGENT-RULES-001 – végrehajtási terv (új projekthez)
 
+**Állapot:** végrehajtva (DEV-RULES-001, 2026-11-29); a repónevek a végrehajtáskori állapotot mutatják. A mag azóta változott (R1.2a, R1.14/R1.14a, R5.11, R5.12, CFA4-DEV-RULES-SYNC-001); az irányadó szöveg az `AGENTS.md`.
 **Tulajdonosi jóváhagyás:** 2026-11-29 13:08 (terv és magyar nyelvű mag), 13:18 (feltöltés és beolvasztás).
 **Repó:** `CFA4-video-editor/CinemaFundArchitecture4` · **Kiinduló állapot:** `main` @ `39beee1`
 **Opcionális gyorsító:** `CFA4-AGENT-RULES-001.patch`. Ha csatolva van, és tisztán ráillik a friss `main`-re, a 2–6. lépés helyett elég alkalmazni (`git apply --3way`). Ha nem illik, vagy nincs csatolva, a lépéseket az itt leírtak szerint kell végrehajtani; ez a fájl minden szükséges szöveget tartalmaz.

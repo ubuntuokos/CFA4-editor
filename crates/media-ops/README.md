@@ -1,0 +1,24 @@
+# cfa4-media-ops
+
+The allow-listed [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) operations (pinned 2.22.1) as a Rust
+API, run as a **separate process** with CFA4's own FFmpeg first on `PATH`. Plan:
+[CFA4-FFMPEG-SKILL-PLAN-001](../../docs/plans/CFA4-FFMPEG-SKILL-PLAN-001.md). This is **not** a Claude/agent skill.
+
+Phase F1: `catalog` (allow-list), `request` (JSON request), `paths` (path rules), `plan`
+(request → exact process, builds nothing), `runtime` (locations and `doctor`). Phase F2: `outcome` (skill result →
+CFA4 error kinds), `run` (process group, memory and CPU limit, SHA-256 of the sources before and after, staging and
+commit by hard link or roll-back, provenance sidecar). The run is refused without a confining launcher
+(`CFA4_MEDIA_OPS_LAUNCHER`, Landlock + seccomp; its `MediaOps` profile is a separate change in `cfa4-sandbox`).
+
+```text
+cfa4-cli media-ops list                 the operations and their parameters
+cfa4-cli media-ops doctor               what is installed and usable (JSON; exit 1 when not ok)
+cfa4-cli media-ops plan '<request>'     validate a request and print the plan (exit 2 = rejected)
+cfa4-cli media-ops run [--unconfined] '<request>'   run it (exit 0 done, 1 failed and rolled back)
+```
+
+Request: `{"operation","inputs":[abs paths],"output":abs path,"params":{camelCase},"readRoots":[…],"workDir":abs dir,"timeoutSeconds"}`.
+Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
+
+Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
+Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.

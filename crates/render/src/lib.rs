@@ -35,6 +35,7 @@ pub mod preview;
 pub mod remix;
 pub mod scene;
 pub mod subspace;
+pub mod template;
 pub mod track;
 pub mod trajectories;
 pub mod transitions;
@@ -387,12 +388,12 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
         working: seq.settings.color.working,
     };
     for e in item.effects.iter().filter(|e| e.def().is_some_and(|d| !d.intrinsic)) {
-        mask::apply_effect(&mut adj, e, &cx);
+        mask::apply_effect_objects(&mut adj, e, &cx, project.objects.get(&item.item).map(Vec::as_slice));
     }
     let (op, bl) = opacity_blend(item, mt);
     // Adjustment layer opacity (and opacity masks, in sequence pixels) weigh adjusted against original.
     let mut weight = Image::filled(w, h, [op; 4]);
-    mask::apply_opacity_masks(&mut weight, item, mt, opts.scale);
+    mask::apply_opacity_masks_objects(&mut weight, item, project.objects.get(&item.item).map(Vec::as_slice), mt, opts.scale);
     // Motion moves / scales the adjustment layer's frame: it only applies inside it.
     if let Some(region) = adjustment_region(seq, item, project, mt, opts.scale, w, h) {
         let cov: Vec<f32> = region.px.as_chunks::<4>().0.iter().map(|p| p[3]).collect();
@@ -571,7 +572,8 @@ pub(crate) fn item_layer_ex(
         // vectors straight to the output: no resampling, crisp at any Motion scale
         let m = Affine::scale(opts.scale as f64, opts.scale as f64).then_apply(&motion);
         let mut canvas = Image::new(w, h);
-        graphic_clip::render_graphic(item, mt, src_size, &m, &mut canvas);
+        let media = ProjectMedia { project, seq, sources };
+        graphic_clip::render_graphic_with(item, mt, src_size, &m, &mut canvas, Some(&media));
         let (op, bl) = opacity_blend(item, mt);
         return Some(Layer::Full { image: canvas, opacity: op, blend: bl, opaque: false });
     }
@@ -620,10 +622,10 @@ pub(crate) fn item_layer_ex(
             if cfa4_media::cancel::cancelled() {
                 return None;
             }
-            mask::apply_effect(&mut layer, e, &cx);
+            mask::apply_effect_objects(&mut layer, e, &cx, project.objects.get(&item.item).map(Vec::as_slice));
         }
     }
-    mask::apply_opacity_masks(&mut layer, item, mt, px_scale);
+    mask::apply_opacity_masks_objects(&mut layer, item, project.objects.get(&item.item).map(Vec::as_slice), mt, px_scale);
     let placed = if layer.w == w && layer.h == h && identity_placement(&m) { layer } else { layer.transformed(w, h, &m) };
     let (op, bl) = opacity_blend(item, mt);
     Some(Layer::Full { image: placed, opacity: op, blend: bl, opaque: false })
@@ -648,6 +650,48 @@ fn plain_layer(frame: &Arc<VideoFrame>, n: usize, opacity: f32, blend: Blend) ->
             );
             Layer::Full { image: Image { w, h, px }, opacity, blend, opaque }
         }
+    }
+}
+
+/// The project's pictures for media layers inside graphics (F10-C19b): a media or subclip item's
+/// frame, colour managed into the sequence's working space and at its display aspect.
+pub(crate) struct ProjectMedia<'a> {
+    pub(crate) project: &'a Project,
+    pub(crate) seq: &'a Sequence,
+    pub(crate) sources: &'a dyn SourceProvider,
+}
+
+impl graphic_clip::LayerMedia for ProjectMedia<'_> {
+    fn picture(&self, item: ItemId, time: Tick, looped: bool, want: (u32, u32)) -> Option<Arc<Image>> {
+        // only pictures and videos: a graphic or a sequence inside a graphic could contain itself
+        let pi = self.project.item(item)?;
+        if !matches!(pi.kind, ItemKind::Media(_) | ItemKind::Subclip { .. }) {
+            return None;
+        }
+        let src = self.sources.source(item)?;
+        let info = src.info();
+        let fd = info.frame_rate().frame_duration().0.max(1);
+        let d = info.duration.0;
+        let time = match info.kind {
+            cfa4_media::MediaKind::Still => Tick::ZERO,
+            _ if d <= 0 => Tick(time.0.max(0)),
+            _ if looped => Tick(time.0.max(0).rem_euclid(d)),
+            // past its end a video holds its last frame
+            _ => Tick(time.0.clamp(0, (d - fd).max(0))),
+        };
+        let (sw, sh) = source_size(self.project, item)?;
+        let (pn, pd) = source_par(self.project, item).filter(|(n, d)| *n > 0 && *d > 0).unwrap_or((1, 1));
+        let par = f64::from(pn) / f64::from(pd);
+        let disp_w = f64::from(sw) * par;
+        let scale = (f64::from(want.0) / disp_w.max(1.0)).max(f64::from(want.1) / f64::from(sh.max(1))).clamp(1.0 / 64.0, 1.0) as f32;
+        let frame = src.video_frame(FrameRequest { time, scale }).ok()?;
+        let n = decimation(frame.width as f32, sw as f32 * scale);
+        let img = colorman::decode(self.project, item, &frame, n, &self.seq.settings.color);
+        if (par - 1.0).abs() < 1e-6 || img.w == 0 {
+            return Some(Arc::new(img));
+        }
+        let w = ((img.w as f64 * par).round() as usize).clamp(1, 16_384);
+        Some(Arc::new(img.transformed(w, img.h, &Affine::scale(w as f64 / img.w as f64, 1.0))))
     }
 }
 
@@ -733,7 +777,8 @@ pub(crate) fn base_layer(
             // standard effects work on the graphic at source resolution, then Motion places it
             let (gw, gh) = (((src_size.0 as f32 * want).ceil() as usize).max(1), ((src_size.1 as f32 * want).ceil() as usize).max(1));
             let mut img = Image::new(gw, gh);
-            graphic_clip::render_graphic(item, mt, src_size, &Affine::scale(want as f64, want as f64), &mut img);
+            let media = ProjectMedia { project, seq, sources };
+            graphic_clip::render_graphic_with(item, mt, src_size, &Affine::scale(want as f64, want as f64), &mut img, Some(&media));
             img
         }
     })
@@ -847,6 +892,8 @@ mod par_tests;
 
 #[cfg(test)]
 mod difference_tests;
+#[cfg(test)]
+mod hsl_qualifier_tests;
 #[cfg(test)]
 mod inner_outer_tests;
 #[cfg(test)]

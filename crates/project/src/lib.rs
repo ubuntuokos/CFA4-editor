@@ -10,6 +10,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod caption;
+pub mod caption_model;
 pub mod effect;
 pub mod essential;
 pub mod expr;
@@ -26,6 +27,7 @@ pub mod multicam;
 pub mod narration;
 pub mod object;
 pub mod scene3d;
+pub mod shared;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
@@ -39,6 +41,10 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
+pub use caption_model::{
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
+    is_valid_language_tag,
+};
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
@@ -49,6 +55,7 @@ pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tr
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
 pub use narration::{Narration, VocalPitch};
+pub use shared::Shared;
 pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
@@ -242,7 +249,9 @@ impl AudioChannelMap {
         let clips = match format {
             AudioChannels::Mono => (0..n).map(|c| vec![c]).collect(),
             AudioChannels::Stereo => (0..n).step_by(2).map(|c| if c + 1 < n { vec![c, c + 1] } else { vec![c] }).collect(),
-            AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Adaptive => vec![(0..n).collect()],
+            AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Surround714 | AudioChannels::Adaptive => {
+                vec![(0..n).collect()]
+            }
         };
         Self { format, clips }
     }
@@ -592,10 +601,12 @@ pub enum AudioChannels {
     Surround71,
     /// 7.1.2 (9.1OH): 7.1 DS and the overhead Lts, Rts.
     Surround712,
+    /// 7.1.4: 7.1 DS and the top front and top rear pairs Ltf, Rtf, Ltr, Rtr.
+    Surround714,
 }
 
 impl AudioChannels {
-    /// The channel count of a fixed format (5.1: 6, 7.1: 8, 7.1.2: 10, stereo: 2, mono: 1);
+    /// The channel count of a fixed format (5.1: 6, 7.1: 8, 7.1.2: 10, 7.1.4: 12, stereo: 2, mono: 1);
     /// `None` for adaptive.
     pub fn fixed_channels(self) -> Option<usize> {
         match self {
@@ -604,12 +615,13 @@ impl AudioChannels {
             AudioChannels::Surround51 => Some(6),
             AudioChannels::Surround71 => Some(8),
             AudioChannels::Surround712 => Some(10),
+            AudioChannels::Surround714 => Some(12),
             AudioChannels::Adaptive => None,
         }
     }
-    /// Whether this is a surround format (5.1, 7.1 or 7.1.2), panned with the surround panner.
+    /// Whether this is a surround format (5.1, 7.1, 7.1.2 or 7.1.4), panned with the surround panner.
     pub fn is_surround(self) -> bool {
-        matches!(self, AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712)
+        matches!(self, AudioChannels::Surround51 | AudioChannels::Surround71 | AudioChannels::Surround712 | AudioChannels::Surround714)
     }
 }
 
@@ -861,7 +873,9 @@ pub struct Track {
     pub id: TrackId,
     pub kind: TrackKind,
     pub name: String,
-    pub items: Vec<TrackItem>,
+    /// Each clip is [`Shared`]: copying a track (an edit of the track, or an undo snapshot kept
+    /// across it) copies pointers, and only a clip that is changed is copied itself.
+    pub items: Vec<Shared<TrackItem>>,
     pub transitions: Vec<Transition>,
     pub locked: bool,
     pub sync_lock: bool,
@@ -918,13 +932,15 @@ impl Track {
     pub fn item_at(&self, t: Tick) -> Option<&TrackItem> {
         // items are sorted by start
         let idx = self.items.partition_point(|i| i.start <= t);
-        idx.checked_sub(1).map(|i| &self.items[i]).filter(|i| t < i.end())
+        idx.checked_sub(1).and_then(|i| self.items.get(i)).map(|i| &**i).filter(|i| t < i.end())
     }
     pub fn item(&self, id: ClipId) -> Option<&TrackItem> {
-        self.items.iter().find(|i| i.id == id)
+        self.items.iter().find(|i| i.id == id).map(|i| &**i)
     }
+    /// The clip for changing: found by reading, so only this clip is copied if it is shared.
     pub fn item_mut(&mut self, id: ClipId) -> Option<&mut TrackItem> {
-        self.items.iter_mut().find(|i| i.id == id)
+        let idx = self.items.iter().position(|i| i.id == id)?;
+        self.items.get_mut(idx).map(|i| &mut **i)
     }
     pub fn sort(&mut self) {
         self.items.sort_by_key(|i| i.start);
@@ -1093,8 +1109,10 @@ impl SequenceSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Sequence {
     pub settings: SequenceSettings,
-    pub video_tracks: Vec<Track>,
-    pub audio_tracks: Vec<Track>,
+    /// Each track is [`Shared`]: an undo snapshot shares the tracks an edit did not change, so only
+    /// the changed track is copied (and, with more tracks, an edit costs less).
+    pub video_tracks: Vec<Shared<Track>>,
+    pub audio_tracks: Vec<Shared<Track>>,
     pub markers: Vec<Marker>,
     pub mark_in: Option<Tick>,
     pub mark_out: Option<Tick>,
@@ -1114,7 +1132,7 @@ pub struct Sequence {
     /// Audio submix tracks (no clips); tracks and sends route into them, they route to the Mix
     /// or to a submix after them.
     #[serde(default)]
-    pub submix_tracks: Vec<Track>,
+    pub submix_tracks: Vec<Shared<Track>>,
     /// Caption tracks (drawn above the video tracks; first = top). Older files have none (serde default).
     #[serde(default)]
     pub caption_tracks: Vec<CaptionTrack>,
@@ -1165,7 +1183,7 @@ impl SplitMarks {
 
 impl Sequence {
     pub fn duration(&self) -> Tick {
-        let media = self.video_tracks.iter().chain(&self.audio_tracks).map(Track::end).max().unwrap_or(Tick::ZERO);
+        let media = self.video_tracks.iter().chain(&self.audio_tracks).map(|t| t.end()).max().unwrap_or(Tick::ZERO);
         media.max(self.caption_tracks.iter().map(CaptionTrack::end).max().unwrap_or(Tick::ZERO))
     }
     pub fn caption_track(&self, id: TrackId) -> Option<&CaptionTrack> {
@@ -1178,39 +1196,41 @@ impl Sequence {
     pub fn find_caption(&self, id: ClipId) -> Option<(TrackId, &Caption)> {
         self.caption_tracks.iter().find_map(|t| t.caption(id).map(|c| (t.id, c)))
     }
-    pub fn tracks(&self, kind: TrackKind) -> &Vec<Track> {
+    pub fn tracks(&self, kind: TrackKind) -> &Vec<Shared<Track>> {
         match kind {
             TrackKind::Video => &self.video_tracks,
             TrackKind::Audio => &self.audio_tracks,
         }
     }
-    pub fn tracks_mut(&mut self, kind: TrackKind) -> &mut Vec<Track> {
+    pub fn tracks_mut(&mut self, kind: TrackKind) -> &mut Vec<Shared<Track>> {
         match kind {
             TrackKind::Video => &mut self.video_tracks,
             TrackKind::Audio => &mut self.audio_tracks,
         }
     }
     pub fn all_tracks(&self) -> impl Iterator<Item = &Track> {
-        self.video_tracks.iter().chain(self.audio_tracks.iter())
+        self.video_tracks.iter().chain(self.audio_tracks.iter()).map(|t| &**t)
     }
-    pub fn all_tracks_mut(&mut self) -> impl Iterator<Item = &mut Track> {
+    /// The video then the audio tracks, for changing. The items are the [`Shared`] handles, not the
+    /// tracks: a track is copied only when it is reached with `&mut` (`&mut **t`, or a method that
+    /// changes it), so walking them and changing a few copies just those.
+    pub fn all_tracks_mut(&mut self) -> impl Iterator<Item = &mut Shared<Track>> {
         self.video_tracks.iter_mut().chain(self.audio_tracks.iter_mut())
     }
     pub fn track(&self, id: TrackId) -> Option<&Track> {
         self.all_tracks().find(|t| t.id == id)
     }
     pub fn track_mut(&mut self, id: TrackId) -> Option<&mut Track> {
-        self.all_tracks_mut().find(|t| t.id == id)
+        self.all_tracks_mut().find(|t| t.id == id).map(|t| &mut **t)
     }
     /// Find a track item anywhere: (track id, item).
     pub fn find_item(&self, id: ClipId) -> Option<(TrackId, &TrackItem)> {
         self.all_tracks().find_map(|t| t.item(id).map(|i| (t.id, i)))
     }
     pub fn find_item_mut(&mut self, id: ClipId) -> Option<(TrackId, &mut TrackItem)> {
-        self.all_tracks_mut().find_map(|t| {
-            let tid = t.id;
-            t.item_mut(id).map(|i| (tid, i))
-        })
+        // find the clip's track by reading, so only that track is copied
+        let tid = self.find_item(id)?.0;
+        self.track_mut(tid)?.item_mut(id).map(|i| (tid, i))
     }
     pub fn frame_rate(&self) -> FrameRate {
         self.settings.frame_rate
@@ -1577,7 +1597,7 @@ impl Project {
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
-                    for t in s.all_tracks().chain(&s.submix_tracks) {
+                    for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
                         mixer(&t.mixer).for_each(&mut see);
                         for c in &t.items {
@@ -1713,9 +1733,13 @@ impl Project {
     pub fn nest_cycle(&self) -> Option<ItemId> {
         // each sequence's nested sequences
         let mut nests: BTreeMap<ItemId, Vec<ItemId>> = BTreeMap::new();
+        // the sequences (ascending ids: `items` is ordered), so a clip is tested against this short
+        // list instead of looked up in the whole project (this runs after every edit)
+        let sequence_ids: Vec<ItemId> = self.sequences().map(|i| i.id).collect();
         for it in self.items.values() {
             let ItemKind::Sequence(q) = &it.kind else { continue };
-            let mut inner: Vec<ItemId> = q.all_tracks().flat_map(|t| t.items.iter().map(|i| i.item)).filter(|i| self.sequence(*i).is_some()).collect();
+            let mut inner: Vec<ItemId> =
+                q.all_tracks().flat_map(|t| t.items.iter().map(|i| i.item)).filter(|i| sequence_ids.binary_search(i).is_ok()).collect();
             inner.sort_unstable();
             inner.dedup();
             if !inner.is_empty() {
@@ -1773,11 +1797,11 @@ impl Project {
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());
-            seq.video_tracks.push(Track::new(id, TrackKind::Video, format!("Video {}", i + 1)));
+            seq.video_tracks.push(Track::new(id, TrackKind::Video, format!("Video {}", i + 1)).into());
         }
         for i in 0..a {
             let id = TrackId(self.alloc_id());
-            seq.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", i + 1)));
+            seq.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", i + 1)).into());
         }
         self.add_item(name, Label::Forest, ItemKind::Sequence(std::sync::Arc::new(seq)), bin)
     }
@@ -2063,7 +2087,7 @@ mod tests {
         let (mut p, clip, seq) = demo_project();
         let rate = p.sequence(seq).unwrap().settings.frame_rate;
         let ti = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(10)), rate).unwrap();
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         let text = serde_json::to_string(&p).unwrap();
         assert!(!text.contains("\"interchange\""), "empty maps are skipped");
         let back: Project = serde_json::from_str(&text).unwrap();
@@ -2112,7 +2136,7 @@ mod tests {
         for e in &mut ti.effects {
             resolve_auto_points(e, (1920, 1080), (1920, 1080));
         }
-        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+        p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         let s = p.to_json();
         let q = Project::from_json(&s).unwrap();
         assert_eq!(p, q);
@@ -2139,7 +2163,7 @@ mod tests {
         let range = TimeRange::new(Tick::ZERO, rate.tick_of(24));
         let first = project.make_track_item(media, TrackKind::Video, Tick::ZERO, range, rate).unwrap();
         let second = project.make_track_item(media, TrackKind::Video, rate.tick_of(24), range, rate).unwrap();
-        project.sequence_mut(seq).unwrap().video_tracks[0].items = vec![first, second];
+        project.sequence_mut(seq).unwrap().video_tracks[0].items = vec![first.into(), second.into()];
         for start in [Tick(i64::MAX), Tick(i64::MIN), Tick::MAX] {
             project.sequence_mut(seq).unwrap().video_tracks[0].items[0].start = start;
             let result = std::panic::catch_unwind(|| project.sequence(seq).unwrap().check());
@@ -2215,7 +2239,7 @@ mod tests {
             let ti = p.make_track_item(item, TrackKind::Video, Tick(n as i64 * TICKS_PER_SECOND), second, rate).unwrap();
             assert!(ti.effect("motion").unwrap().vec2_at("position", Tick::ZERO).x.is_nan());
             ids.push(ti.id);
-            p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+            p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
         }
         let st = p.sequence(seq).unwrap().settings.clone();
         let point = |p: &Project, id: ClipId, k: &str| p.sequence(seq).unwrap().find_item(id).unwrap().1.effect("motion").unwrap().vec2_at(k, Tick::ZERO);
@@ -2254,7 +2278,7 @@ mod tests {
         let mut a = p.make_track_item(clip, TrackKind::Video, Tick(0), TimeRange::new(Tick(1000), rate.tick_of(48)), rate).unwrap();
         a.speed = 2.0;
         let t = &mut p.sequence_mut(seq).unwrap().video_tracks[0];
-        t.items.push(a.clone());
+        t.items.push(a.clone().into());
         assert_eq!(t.item_at(rate.tick_of(10)).unwrap().id, a.id);
         assert!(t.item_at(rate.tick_of(48)).is_none());
         assert_eq!(a.source_time_at(rate.tick_of(10)), Tick(1000) + rate.tick_of(20));
@@ -2288,6 +2312,7 @@ mod tests {
             speaker: Some("Ann".into()),
             cue_id: Some("1".into()),
             settings: "line:90%".into(),
+            ext: Default::default(),
         });
         p.sequence_mut(seq).unwrap().caption_tracks.push(ct);
         let q = Project::from_json(&p.to_json()).unwrap();
@@ -2361,7 +2386,7 @@ mod tests {
         let put = |p: &mut Project, outer: ItemId, inner: ItemId| {
             let it = p.make_track_item(inner, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(10)), rate).unwrap();
             let id = it.id;
-            p.sequence_mut(outer).unwrap().video_tracks[0].items.push(it);
+            p.sequence_mut(outer).unwrap().video_tracks[0].items.push(it.into());
             id
         };
         // media and a chain of nests (a in b in c, a twice in c) are sound
@@ -2390,7 +2415,7 @@ mod tests {
         // a holds 100 frames of media; b nests a for 150 frames starting at frame 10
         let media = p.make_track_item(clip, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, f(100)), rate).unwrap();
         assert_eq!(p.nest_overhang(&media), None, "not a nest");
-        p.sequence_mut(a).unwrap().video_tracks[0].items.push(media);
+        p.sequence_mut(a).unwrap().video_tracks[0].items.push(media.into());
         let mut nest = p.make_track_item(a, TrackKind::Video, f(10), TimeRange::new(Tick::ZERO, f(150)), rate).unwrap();
         assert_eq!(p.nest_overhang(&nest), Some(TimeRange::new(f(110), f(50))));
         // within the contents, or exactly to their end: none

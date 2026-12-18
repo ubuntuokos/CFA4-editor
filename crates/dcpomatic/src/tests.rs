@@ -492,3 +492,19 @@ fn dcp_estimate_is_bounded_and_grows_with_3d_and_bit_rate() {
     assert_eq!(crate::estimate_dcp_bytes(f64::INFINITY, None, None, false), 0);
     assert_eq!(crate::estimate_dcp_bytes(1e300, Some(1000), Some(16), true), u64::MAX);
 }
+
+/// CFA4-DCPOMATIC-002 K2: the rate DCP-o-matic 2.18.51 guesses (`Playlist::best_video_frame_rate`).
+#[test]
+fn guessed_frame_rate_follows_dcpomatic() {
+    for (source, dcp) in [(24.0, 24), (23.976, 24), (25.0, 25), (29.97, 30), (30.0, 30), (48.0, 48), (50.0, 50), (59.94, 60), (60.0, 60)] {
+        assert_eq!(crate::guessed_frame_rate(source), dcp, "{source}");
+    }
+    // the 2K high frame rates CFA4's own DCP writes (ST 428-11): every second frame dropped
+    for (source, dcp) in [(96.0, 48), (100.0, 50), (120.0, 60), (119.88, 60)] {
+        assert_eq!(crate::guessed_frame_rate(source), dcp, "{source}");
+    }
+    assert_eq!(crate::guessed_frame_rate(12.0), 24, "every frame twice");
+    for broken in [0.0, -1.0, f64::NAN, f64::INFINITY] {
+        assert_eq!(crate::guessed_frame_rate(broken), 24, "{broken}");
+    }
+}

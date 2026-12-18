@@ -15,6 +15,9 @@ attribution and original copyright/licence requirements remain in force.
   Windows, macOS, FreeBSD or WebAssembly build/release workflows.
   Historical source and cross-platform Cargo.lock entries can remain until
   an audited refactor; do not manually delete transitive lockfile dependencies.
+  An x86_64 Linux package (e.g. the prebuilt FFmpeg) may be built for several Ubuntu
+  releases; the reference machine and performance measurements are Ubuntu Studio 26.04
+  (owner decision 2026-12-08).
 - CI: automatic PR/push checks must stay quick. The only automatic compile step
   is the required `cargo-check` gate (`.github/workflows/pr-check.yml`: type-check
   of libraries and binaries, no tests; owner decision 2026-10-31). Full Rust,
@@ -130,6 +133,9 @@ attribution and original copyright/licence requirements remain in force.
     family (Anaconda, Miniconda, Miniforge, Mamba, micromamba, conda-forge environments) are never
     used in CFA4: not in the product, the packages, CI, development tooling or AI workers. Python
     dependencies come from Ubuntu's packages or a `venv`/`pip` environment.
+  - **Which excluded technology the gate can open:** every excluded technology, with its reason and
+    whether the gate applies, is in [`docs/excluded-technologies.md`](../../docs/excluded-technologies.md)
+    (CFA4-EXCLUSION-REGISTER-001; checked by `scripts/ci/check_excluded_technologies.py`).
 - **Translations live in `i18n/`** (owner decision, 2026-11-09). Every interface translation of
   every CFA4 part (the Qt GUI, engine command and menu labels, credits, live graphics and the live
   studio, and every part still to come) goes in the top-level `i18n/` directory, one catalog per
@@ -166,8 +172,17 @@ See [§0](never-crash.md#0-never-crash). It outranks every other engineering rul
 
 ### 3.2 The rest
 
-See `CLAUDE.md`: Rust first (non-Rust components only as the CFA4 section above allows), dependency layering (`cargo xtask layers`), exact `Tick` time, calendar time through `chrono`, everything is
-a command, everything is agent-drivable, and the quality gates before every commit.
+- **Exact time** (R5.10): all time is `cfa4_time::Tick` (254 016 000 000/s). Never use f64 seconds for edit math.
+- **Calendar time goes through `chrono`** (R5.10; workspace dependency). Never hand-roll UTC/calendar conversion
+  (days-to-date algorithms, leap-year math); a crate owns only its output format string. The one exception is range
+  extension: past the years chrono can represent, shift the date by whole 400-year Gregorian cycles (146 097 days,
+  after which the calendar repeats), let chrono compute the month and day, and add the cycles back to the year.
+- **Layering** (R5.9, [docs/architecture.md](../architecture.md) §1, `cargo xtask layers`): L0 codec/container crates
+  depend only on `cfa4-bitstream`. The Qt6 GUI is outside the Rust crates: it drives the engine only through
+  `cfa4-cli serve` ([docs/qt-gui.md](../qt-gui.md)).
+
+The other engineering rules (Rust first, everything is a command, everything is agent-drivable, the quality gates)
+are in `CLAUDE.md`.
 
 
 Shared real-file test corpora (Photoshop-authored PSDs, etc.) live outside this repository.

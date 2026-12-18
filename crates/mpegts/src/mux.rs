@@ -35,6 +35,7 @@
 use std::collections::VecDeque;
 use std::io::Write;
 
+use crate::si::{TsParams, sdt_packets};
 use crate::ts::crc32_mpeg;
 
 mod tstd;
@@ -62,6 +63,10 @@ pub enum MuxCodec {
     /// AC-3 frames: stream type 0x81 with the `AC-3` registration in transport streams, DVD
     /// private stream 1 sub-streams 0x80… in program streams.
     Ac3,
+    /// DVD subpicture units (2-bit run-length bitmaps with their display commands; program
+    /// streams only): private stream 1, sub-streams 0x20… in the order of the streams. Each
+    /// `write` is one whole subpicture unit; its pts is when it starts to show.
+    DvdSubpicture,
 }
 
 impl MuxCodec {
@@ -94,8 +99,6 @@ pub enum MuxError {
 pub type MuxResult<T> = std::result::Result<T, MuxError>;
 
 const PAT_PID: u16 = 0;
-const PMT_PID: u16 = 0x1000;
-const FIRST_ES_PID: u16 = 0x100;
 /// Blu-ray PIDs (BD-ROM Part 3): PMT, primary video, first primary audio.
 const BD_PMT_PID: u16 = 0x0100;
 const BD_VIDEO_PID: u16 = 0x1011;
@@ -108,9 +111,6 @@ const ALIGNED_UNIT_PACKETS: u64 = 32;
 const SYS_PER_90K: i64 = 300;
 /// Largest program stream pack.
 const PACK_SIZE: usize = 2048;
-/// The longest the PCR PID may go without a PCR when the muxer waits (27 MHz: 40 ms; H.222.0
-/// allows 100 ms).
-const PCR_GAP: i64 = 40 * 27_000;
 /// Most queued bytes before the oldest unit goes out regardless of the other streams.
 const MAX_QUEUED: usize = 64 << 20;
 
@@ -168,6 +168,7 @@ pub struct Muxer<W: Write> {
     last_psi: Option<i64>,
     last_pcr: Option<i64>,
     psi_cc: u8,
+    pmt_cc: u8,
     /// Program stream packs written.
     packs: u64,
     /// P-STD buffers of a program stream.
@@ -188,6 +189,23 @@ pub struct Muxer<W: Write> {
     bd: bool,
     /// Source packets (192 bytes) written so far.
     source_packets: u64,
+    /// Transport streams: identifiers, periods and options.
+    params: TsParams,
+    /// Longest gap between PCRs (27 MHz), and the gap at which a packet boundary sends one.
+    pcr_gap: i64,
+    pcr_soft: i64,
+    /// PAT / PMT and SDT periods (27 MHz).
+    psi_gap: i64,
+    sdt_gap: i64,
+    /// Check the tables before every packet, not only at the start of a unit (set when a period
+    /// differs from the defaults', which keep the unit-start behaviour of [`Muxer::new`]).
+    tables_anywhere: bool,
+    last_sdt: Option<i64>,
+    sdt_cc: u8,
+    /// Constant bit rate: gaps are filled with null packets.
+    cbr: bool,
+    /// What is added to the source timestamps: [`Muxer::DELAY`], or 0 when they are kept.
+    shift: i64,
 }
 
 impl<W: Write> Muxer<W> {
@@ -202,11 +220,25 @@ impl<W: Write> Muxer<W> {
     /// Start a stream with `streams` (in PID / stream-id order) at `mux_rate` bits per second, the
     /// peak rate of everything together (transport or pack overhead included).
     pub fn new(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
+        Self::with_params(out, format, streams, mux_rate, &TsParams::default())
+    }
+
+    /// Like [`Muxer::new`] with the identifiers, periods and options of `params` (transport
+    /// streams only: a program stream takes [`TsParams::default`]). With `TsParams::default()` the
+    /// output is byte for byte what [`Muxer::new`] writes.
+    pub fn with_params(out: W, format: MuxFormat, streams: &[MuxCodec], mux_rate: u64, params: &TsParams) -> MuxResult<Self> {
         if streams.is_empty() || streams.len() > 16 {
             return Err(MuxError::Unsupported(format!("{} streams: 1 to 16 are supported", streams.len())));
         }
+        if format == MuxFormat::Ps {
+            if *params != TsParams::default() {
+                return Err(MuxError::Unsupported("transport stream parameters on a program stream".into()));
+            }
+        } else {
+            params.validate(streams.len()).map_err(|e| MuxError::Unsupported(e.to_string()))?;
+        }
         let mut states = Vec::with_capacity(streams.len());
-        let (mut video, mut lpcm, mut mpa, mut ac3) = (0u8, 0u8, 0u8, 0u8);
+        let (mut video, mut lpcm, mut mpa, mut ac3, mut subp) = (0u8, 0u8, 0u8, 0u8, 0u8);
         for (k, &codec) in streams.iter().enumerate() {
             match (format, codec) {
                 (MuxFormat::Ps, MuxCodec::AacAdts | MuxCodec::H264 | MuxCodec::Hevc) => {
@@ -215,6 +247,10 @@ impl<W: Write> Muxer<W> {
                 (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::LpcmDvd { .. }) => {
                     return Err(MuxError::Unsupported("DVD LPCM is written to program streams only".into()));
                 }
+                (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::DvdSubpicture) => {
+                    return Err(MuxError::Unsupported("DVD subpictures are written to program streams only".into()));
+                }
+                (_, MuxCodec::DvdSubpicture) => subp += 1,
                 (_, MuxCodec::LpcmDvd { sample_rate, channels, bits }) => {
                     if lpcm_rate_code(sample_rate).is_none() || !(1..=8).contains(&channels) || lpcm_quant_code(bits).is_none() {
                         return Err(MuxError::Unsupported(format!("DVD LPCM has no {channels} channels of {bits} bits at {sample_rate} Hz")));
@@ -240,9 +276,9 @@ impl<W: Write> Muxer<W> {
                 // video joins the model with `set_video_buffers`
                 _ => tstd::Model::free(),
             };
-            states.push(StreamState { codec, pid: FIRST_ES_PID + k as u16, cc: 0, last_dts: None, pstd, model });
+            states.push(StreamState { codec, pid: params.first_es_pid.wrapping_add(k as u16), cc: 0, last_dts: None, pstd, model });
         }
-        if video > 16 || lpcm > 8 || mpa > 16 || ac3 > 8 {
+        if video > 16 || lpcm > 8 || mpa > 16 || ac3 > 8 || subp > 32 {
             return Err(MuxError::Unsupported("too many streams of one kind".into()));
         }
         // the program_mux_rate field counts 50 bytes/s in 22 bits
@@ -258,6 +294,7 @@ impl<W: Write> Muxer<W> {
             last_psi: None,
             last_pcr: None,
             psi_cc: 0,
+            pmt_cc: 0,
             packs: 0,
             pstd: Vec::new(),
             video_buffer: Self::DEFAULT_VIDEO_BUFFER,
@@ -265,10 +302,21 @@ impl<W: Write> Muxer<W> {
             nav_has_video: false,
             pending: (0..streams.len()).map(|_| VecDeque::new()).collect(),
             finishing: false,
-            pmt_pid: PMT_PID,
+            pmt_pid: params.pmt_pid,
             bd: false,
             source_packets: 0,
+            params: params.clone(),
+            pcr_gap: i64::from(params.pcr_period_ms) * 27_000,
+            pcr_soft: i64::from(params.pcr_period_ms) * 27_000 * 3 / 4,
+            psi_gap: i64::from(params.psi_period_ms) * 27_000,
+            sdt_gap: i64::from(params.sdt_period_ms) * 27_000,
+            tables_anywhere: params.cbr || params.psi_period_ms != 100 || (params.sdt && params.sdt_period_ms != 1000),
+            last_sdt: None,
+            sdt_cc: 0,
+            cbr: params.cbr && format != MuxFormat::Ps,
+            shift: if params.preserve_timestamps && format != MuxFormat::Ps { 0 } else { Self::DELAY },
         };
+
         m.build_pstd();
         Ok(m)
     }
@@ -305,8 +353,15 @@ impl<W: Write> Muxer<W> {
     /// afterwards (`cfa4-dvd`). No program end code. `streams[0]` is the video, the others AC-3,
     /// DVD LPCM or MPEG audio.
     pub fn new_dvd(out: W, streams: &[MuxCodec]) -> MuxResult<Self> {
-        if streams.first() != Some(&MuxCodec::Mpeg2Video) || streams.iter().skip(1).any(|c| c.is_video() || *c == MuxCodec::AacAdts) || streams.len() > 9 {
-            return Err(MuxError::Unsupported("a DVD-Video VOB has one MPEG-2 video stream and up to 8 AC-3, LPCM or MPEG audio streams".into()));
+        let subpictures = streams.iter().filter(|c| **c == MuxCodec::DvdSubpicture).count();
+        if streams.first() != Some(&MuxCodec::Mpeg2Video)
+            || streams.iter().skip(1).any(|c| c.is_video() || *c == MuxCodec::AacAdts)
+            || streams.len() - subpictures > 9
+            || subpictures > 32
+        {
+            return Err(MuxError::Unsupported(
+                "a DVD-Video VOB has one MPEG-2 video stream, up to 8 AC-3, LPCM or MPEG audio streams and up to 32 subpicture streams".into(),
+            ));
         }
         let mut m = Self::new(out, MuxFormat::Ps, streams, 10_080_000)?;
         m.dvd = true;
@@ -397,10 +452,18 @@ impl<W: Write> Muxer<W> {
             )));
         }
         let dts = dts.unwrap_or(pts);
-        if !(-Self::DELAY..1 << 40).contains(&pts) || !(-Self::DELAY..=pts).contains(&dts) {
+        if !(-self.shift..1 << 40).contains(&pts) || !(-self.shift..=pts).contains(&dts) {
             return Err(MuxError::Unsupported(format!("timestamps out of range: pts {pts}, dts {dts}")));
         }
-        let (pts, dts) = (pts + Self::DELAY, dts + Self::DELAY);
+        if self.shift == 0 && dts < Self::DELAY {
+            // the PCR runs from 0 and has to lead the decode time by the delay
+            return Err(MuxError::Unsupported(format!(
+                "stream {stream}: keeping the source timestamps needs them to start at {} ms or later, this one is at {} ms",
+                Self::DELAY / 90,
+                dts / 90
+            )));
+        }
+        let (pts, dts) = (pts + self.shift, dts + self.shift);
         if st.last_dts.is_some_and(|d| dts < d) {
             return Err(MuxError::Unsupported(format!("stream {stream}: decode times go backwards")));
         }
@@ -551,16 +614,33 @@ impl<W: Write> Muxer<W> {
         let Some(st) = self.streams.get(i) else { return Ok(()) };
         let (pid, video) = (st.pid, st.codec.is_video());
         let pcr_pid = self.pcr_pid();
-        if first && (self.last_psi.is_none_or(|t| self.clock - t >= 100 * 27_000) || (video && key)) {
+        let at_start = first || self.tables_anywhere;
+        if at_start && (self.last_psi.is_none_or(|t| self.clock - t >= self.psi_gap) || (first && video && key)) {
             self.write_psi()?;
+        }
+        if at_start && self.params.sdt && self.format != MuxFormat::Ps && self.last_sdt.is_none_or(|t| self.clock - t >= self.sdt_gap) {
+            self.write_sdt()?;
+        }
+        // with a PCR PID of its own, a constant rate or set periods the PCR does not wait for a packet of its
+        // PID (the default keeps `Muxer::new`'s bytes)
+        if (self.params.pcr_pid.is_some() || self.tables_anywhere)
+            && let Some(pcr) = pcr_pid
+            && pcr != pid
+            && self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_soft)
+        {
+            let k = self.streams.iter().position(|s| s.pid == pcr);
+            self.send_pcr_packet(pcr, k, wire_ticks)?;
         }
         let (Some(p), Some(st)) = (self.pending.get(i).and_then(|q| q.front()), self.streams.get(i)) else { return Ok(()) };
         let (at, removal, release) = (p.at, p.removal, p.release);
         let payload_max = (p.pes.len() - at).min(184);
         // the PSI and PCR packets only delayed this one
         let plan = st.model.plan(self.clock.max(release), wire_ticks, payload_max, removal);
+        if self.cbr {
+            self.advance_to(plan.start, wire_ticks)?;
+        }
         self.clock = self.clock.max(plan.start);
-        let pcr = (Some(pid) == pcr_pid && (first || self.last_pcr.is_none_or(|t| self.clock - t >= 30 * 27_000))).then_some(self.clock);
+        let pcr = (Some(pid) == pcr_pid && (first || self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_soft))).then_some(self.clock);
         let random = first && key;
         // adaptation field: length byte + flags (+ PCR)
         let mut af = Vec::new();
@@ -604,6 +684,7 @@ impl<W: Write> Muxer<W> {
             st.model.commit(&plan, take, removal);
         }
         self.packet(&pk)?;
+        let mut late = None;
         if let Some(q) = self.pending.get_mut(i) {
             let done = match q.front_mut() {
                 Some(p) => {
@@ -615,15 +696,49 @@ impl<W: Write> Muxer<W> {
             };
             if done {
                 q.pop_front();
+                late = Some(self.clock - removal).filter(|l| *l > 0 && self.cbr);
             }
+        }
+        if let Some(l) = late {
+            return Err(MuxError::Unsupported(format!(
+                "the content does not fit a constant {} bit/s: a unit of stream {i} arrives {} ms after it is decoded",
+                self.rate * 8,
+                l / 27_000
+            )));
         }
         Ok(())
     }
 
-    /// Move the clock to `start`. A wait longer than [`PCR_GAP`] is broken up by PCR-only packets
+    /// Move the clock to `start`. A wait longer than the PCR period is broken up by PCR-only packets
     /// (a stream held back by its buffers would leave the PCR PID silent).
     fn advance_to(&mut self, start: i64, wire_ticks: i64) -> MuxResult<()> {
-        let Some(k) = self.pcr_pid().and_then(|pid| self.streams.iter().position(|s| s.pid == pid)) else {
+        let Some(pid) = self.pcr_pid() else {
+            self.clock = self.clock.max(start);
+            return Ok(());
+        };
+        let k = self.streams.iter().position(|s| s.pid == pid);
+        if self.cbr {
+            // the clock only moves by whole packets: PCR-only packets where one is due, null
+            // packets elsewhere (the last may end a little after `start`)
+            while self.clock < start {
+                if self.last_psi.is_none_or(|t| self.clock - t >= self.psi_gap) {
+                    self.write_psi()?;
+                } else if self.params.sdt && self.last_sdt.is_none_or(|t| self.clock - t >= self.sdt_gap) {
+                    self.write_sdt()?;
+                } else if self.last_pcr.is_none_or(|t| self.clock - t >= self.pcr_soft) {
+                    self.send_pcr_packet(pid, k, wire_ticks)?;
+                } else {
+                    let mut null = vec![0x47, 0x1F, 0xFF, 0x10];
+                    null.resize(188, 0xFF);
+                    self.packet(&null)?;
+                }
+            }
+            return Ok(());
+        }
+        let Some(k) = k else {
+            // a PCR PID of its own: its packets come from `send_ts_packet`; a long wait is
+            // broken up here
+            self.idle_events(start, pid, None, wire_ticks)?;
             self.clock = self.clock.max(start);
             return Ok(());
         };
@@ -631,37 +746,65 @@ impl<W: Write> Muxer<W> {
         // between them stays exact: the packets before it end at a PCR, those after start at one
         let idle = start - self.clock > 2 * wire_ticks;
         if idle && self.last_pcr.is_some() {
-            self.send_pcr_packet(k, wire_ticks)?;
+            self.send_pcr_packet(pid, Some(k), wire_ticks)?;
         }
-        while let Some(last) = self.last_pcr
-            && start - last > PCR_GAP
-        {
-            self.clock = self.clock.max(last + PCR_GAP);
-            self.send_pcr_packet(k, wire_ticks)?;
-        }
+        self.idle_events(start, pid, Some(k), wire_ticks)?;
         if idle && self.last_pcr.is_some() {
             // the PCR that opens the packets after the stretch ends exactly at `start`
             self.clock = self.clock.max(start - wire_ticks);
-            self.send_pcr_packet(k, wire_ticks)?;
+            self.send_pcr_packet(pid, Some(k), wire_ticks)?;
         }
         self.clock = self.clock.max(start);
         Ok(())
     }
 
-    /// A transport packet that only carries a PCR on stream `k`'s PID (an adaptation field, no
-    /// payload: the continuity counter stays).
-    fn send_pcr_packet(&mut self, k: usize, wire_ticks: i64) -> MuxResult<()> {
-        let Some(st) = self.streams.get(k) else { return Ok(()) };
-        let pid = st.pid;
-        let plan = st.model.plan(self.clock, wire_ticks, 0, i64::MAX);
-        self.clock = self.clock.max(plan.start);
-        let cc = st.cc.wrapping_sub(1) & 15;
+    /// Fill a wait until `start` with what falls due in it: a PCR every PCR period, and (with set, non-default
+    /// periods) the PAT / PMT and the SDT at theirs, each at its own time.
+    fn idle_events(&mut self, start: i64, pid: u16, k: Option<usize>, wire_ticks: i64) -> MuxResult<()> {
+        while let Some(last) = self.last_pcr {
+            let mut next = last + self.pcr_gap;
+            // `None`: the PCR, `Some(false)`: the PAT / PMT, `Some(true)`: the SDT
+            let mut tables = None;
+            if self.tables_anywhere {
+                if let Some(t) = self.last_psi.filter(|t| t + self.psi_gap < next) {
+                    next = t + self.psi_gap;
+                    tables = Some(false);
+                }
+                if self.params.sdt
+                    && let Some(t) = self.last_sdt.filter(|t| t + self.sdt_gap < next)
+                {
+                    next = t + self.sdt_gap;
+                    tables = Some(true);
+                }
+            }
+            if next >= start {
+                break;
+            }
+            self.clock = self.clock.max(next);
+            match tables {
+                None => self.send_pcr_packet(pid, k, wire_ticks)?,
+                Some(false) => self.write_psi()?,
+                Some(true) => self.write_sdt()?,
+            }
+        }
+        Ok(())
+    }
+
+    /// A transport packet that only carries a PCR on `pid` (an adaptation field, no payload: the
+    /// continuity counter stays). `k` is the elementary stream with that PID, `None` for a PCR
+    /// PID of its own.
+    fn send_pcr_packet(&mut self, pid: u16, k: Option<usize>, wire_ticks: i64) -> MuxResult<()> {
+        let plan = k.and_then(|k| self.streams.get(k)).map(|st| st.model.plan(self.clock, wire_ticks, 0, i64::MAX));
+        if let Some(plan) = &plan {
+            self.clock = self.clock.max(plan.start);
+        }
+        let cc = k.and_then(|k| self.streams.get(k)).map_or(0, |st| st.cc.wrapping_sub(1) & 15);
         let mut pk = vec![0x47, (pid >> 8) as u8 & 0x1F, pid as u8, 0x20 | cc, 183, 0x10];
         pk.extend_from_slice(&pcr_field(self.clock));
         pk.resize(188, 0xFF);
         self.last_pcr = Some(self.clock);
-        if let Some(st) = self.streams.get_mut(k) {
-            st.model.commit(&plan, 0, i64::MAX);
+        if let (Some(st), Some(plan)) = (k.and_then(|k| self.streams.get_mut(k)), &plan) {
+            st.model.commit(plan, 0, i64::MAX);
         }
         self.packet(&pk)
     }
@@ -669,6 +812,11 @@ impl<W: Write> Muxer<W> {
     /// The PCR goes on the first video stream (its large random-access units would otherwise hold
     /// the PCR PID silent for too long), or on the first stream without video.
     fn pcr_pid(&self) -> Option<u16> {
+        if self.format != MuxFormat::Ps
+            && let Some(p) = self.params.pcr_pid
+        {
+            return Some(p);
+        }
         self.streams.iter().find(|s| s.codec.is_video()).or(self.streams.first()).map(|s| s.pid)
     }
 
@@ -698,16 +846,19 @@ impl<W: Write> Muxer<W> {
 
     fn write_psi(&mut self) -> MuxResult<()> {
         // PAT: program 1 → PMT_PID
-        let mut pat = vec![0x00, 0, 0, 0x00, 0x01, 0xC1, 0, 0];
-        pat.extend_from_slice(&[0, 1, 0xE0 | (self.pmt_pid >> 8) as u8, self.pmt_pid as u8]);
+        let tsid = self.params.transport_stream_id.to_be_bytes();
+        let prog = self.params.program_number.to_be_bytes();
+        let ver = 0xC1 | (self.params.tables_version << 1);
+        let mut pat = vec![0x00, 0, 0, tsid[0], tsid[1], ver, 0, 0];
+        pat.extend_from_slice(&[prog[0], prog[1], 0xE0 | (self.pmt_pid >> 8) as u8, self.pmt_pid as u8]);
         let pcr_pid = self.pcr_pid().unwrap_or(0x1FFF);
-        let mut pmt = vec![0x02, 0, 0, 0x00, 0x01, 0xC1, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
+        let mut pmt = vec![0x02, 0, 0, prog[0], prog[1], ver, 0, 0, 0xE0 | (pcr_pid >> 8) as u8, pcr_pid as u8, 0xF0, 0];
         if self.bd {
             // program_info: registration descriptor, format_identifier `HDMV`
             pmt[11] = 6;
             pmt.extend_from_slice(&[0x05, 4, b'H', b'D', b'M', b'V']);
         }
-        for s in &self.streams {
+        for (k, s) in self.streams.iter().enumerate() {
             let st = match s.codec {
                 MuxCodec::Mpeg2Video => 0x02,
                 MuxCodec::H264 => 0x1B,
@@ -716,29 +867,55 @@ impl<W: Write> Muxer<W> {
                 MuxCodec::LpcmDvd { .. } => 0x80,
                 MuxCodec::MpegAudio => 0x04,
                 MuxCodec::Ac3 => 0x81,
+                MuxCodec::DvdSubpicture => 0x06,
             };
+            let mut desc = Vec::new();
             if s.codec == MuxCodec::Ac3 {
                 // registration descriptor: format_identifier `AC-3`
-                pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, 6, 0x05, 4, b'A', b'C', b'-', b'3']);
-            } else {
-                pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, 0]);
+                desc.extend_from_slice(&[0x05, 4, b'A', b'C', b'-', b'3']);
             }
+            if s.codec == MuxCodec::Hevc && self.params.hevc_registration {
+                desc.extend_from_slice(&[0x05, 4, b'H', b'E', b'V', b'C']);
+            }
+            if let Some(l) = self.params.languages.get(k).filter(|l| **l != [0; 3]) {
+                // ISO 639 language descriptor: the code and audio_type 0 (undefined)
+                desc.extend_from_slice(&[0x0A, 4, l[0], l[1], l[2], 0]);
+            }
+            pmt.extend_from_slice(&[st, 0xE0 | (s.pid >> 8) as u8, s.pid as u8, 0xF0, desc.len() as u8]);
+            pmt.extend_from_slice(&desc);
         }
-        // PAT and PMT both go out every time: one continuity count serves both PIDs
-        let cc = self.psi_cc;
-        self.psi_cc = (cc + 1) & 15;
+        // PAT and PMT both go out every time, each on its own continuity counter (a PMT with many
+        // descriptors takes more than one packet)
         for (pid, mut sec) in [(PAT_PID, pat), (self.pmt_pid, pmt)] {
             // section_length counts from after the field to the end of the CRC
             let len = sec.len() - 3 + 4;
             sec[1] = 0xB0 | (len >> 8) as u8 & 0x0F;
             sec[2] = len as u8;
             sec.extend_from_slice(&crc32_mpeg(&sec).to_be_bytes());
-            let mut p = vec![0x47, 0x40 | (pid >> 8) as u8 & 0x1F, pid as u8, 0x10 | cc, 0];
-            p.extend_from_slice(&sec);
-            p.resize(188, 0xFF);
-            self.packet(&p)?;
+            // pointer_field 0, then the section, 184 bytes of payload per packet
+            let mut payload = Vec::with_capacity(sec.len() + 1);
+            payload.push(0);
+            payload.extend_from_slice(&sec);
+            for (k, chunk) in payload.chunks(184).enumerate() {
+                let cc = if pid == PAT_PID { &mut self.psi_cc } else { &mut self.pmt_cc };
+                let mut p = vec![0x47, u8::from(k == 0) << 6 | (pid >> 8) as u8 & 0x1F, pid as u8, 0x10 | *cc];
+                *cc = (*cc + 1) & 15;
+                p.extend_from_slice(chunk);
+                p.resize(188, 0xFF);
+                self.packet(&p)?;
+            }
         }
         self.last_psi = Some(self.clock);
+        Ok(())
+    }
+
+    /// The SDT, with its own continuity counter, on PID 0x0011.
+    fn write_sdt(&mut self) -> MuxResult<()> {
+        let packets = sdt_packets(&self.params, self.streams.len(), &mut self.sdt_cc).map_err(|e| MuxError::Unsupported(e.to_string()))?;
+        for p in &packets {
+            self.packet(p)?;
+        }
+        self.last_sdt = Some(self.clock);
         Ok(())
     }
 
@@ -752,6 +929,7 @@ impl<W: Write> Muxer<W> {
         let video_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::Mpeg2Video).count() as u8;
         let mpa_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::MpegAudio).count() as u8;
         let ac3_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::Ac3).count() as u8;
+        let subp_index = self.streams.iter().take(u.stream).filter(|s| s.codec == MuxCodec::DvdSubpicture).count() as u8;
         if self.dvd {
             // the VOB starts with a navigation pack, and a GOP's first picture follows one
             // (audio that precedes the first picture stays in the first VOBU)
@@ -771,6 +949,7 @@ impl<W: Write> Muxer<W> {
             let sub_len = match codec {
                 MuxCodec::LpcmDvd { .. } => 7,
                 MuxCodec::Ac3 => 4,
+                MuxCodec::DvdSubpicture => 1,
                 _ => 0,
             };
             let room = PACK_SIZE - fixed - 9 - ts_len - sub_len;
@@ -807,6 +986,8 @@ impl<W: Write> Muxer<W> {
                 }
                 // sub-stream id, frame headers, first access unit pointer (after this field)
                 MuxCodec::Ac3 => vec![0x80 + ac3_index, 1, 0, 1],
+                // the sub-stream id, in every packet of the unit
+                MuxCodec::DvdSubpicture => vec![0x20 + subp_index],
                 _ => Vec::new(),
             };
             let unit = Unit { stream: u.stream, data: u.data.get(at..at + take).unwrap_or(&[]).to_vec(), pts: u.pts, dts: u.dts, key: u.key };
@@ -872,7 +1053,7 @@ impl<W: Write> Muxer<W> {
 
     fn system_header(&self, out: &mut Vec<u8>) {
         let bound = (self.rate / 50) as u32;
-        let audio = self.streams.iter().filter(|s| s.codec != MuxCodec::Mpeg2Video).count() as u8;
+        let audio = self.streams.iter().filter(|s| s.codec != MuxCodec::Mpeg2Video && s.codec != MuxCodec::DvdSubpicture).count() as u8;
         let video = self.streams.iter().filter(|s| s.codec == MuxCodec::Mpeg2Video).count() as u8;
         // P-STD buffer bounds, one per stream id: the video buffer in 1024-byte units, 58 × 128
         // for private stream 1 (shared by every LPCM and AC-3 sub-stream)
@@ -901,7 +1082,7 @@ impl<W: Write> Muxer<W> {
 
     /// Some stream goes into private stream 1 (DVD LPCM, AC-3).
     fn private_stream_1(&self) -> bool {
-        self.streams.iter().any(|s| matches!(s.codec, MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3))
+        self.streams.iter().any(|s| matches!(s.codec, MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture))
     }
 }
 
@@ -910,7 +1091,7 @@ fn stream_id(codec: MuxCodec) -> u8 {
     match codec {
         MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Hevc => 0xE0,
         MuxCodec::AacAdts | MuxCodec::MpegAudio => 0xC0,
-        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 => 0xBD,
+        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture => 0xBD,
     }
 }
 

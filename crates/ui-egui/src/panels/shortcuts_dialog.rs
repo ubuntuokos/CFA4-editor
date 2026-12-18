@@ -12,7 +12,7 @@
 //! `shortcuts.cell.<command>` (click = record), `shortcuts.add.<command>`, `shortcuts.assignKey`,
 //! `shortcuts.undo`, `shortcuts.redo`, `shortcuts.clear`, `shortcuts.cancel`, `shortcuts.ok`.
 
-use cfa4_engine::shortcuts::{APPLICATION, Chord, KEYS, Mods, PANELS, Platform};
+use cfa4_engine::shortcuts::{APPLICATION, Chord, KEYS, Mods, PANELS};
 use egui::text::LayoutJob;
 use egui::{Align2, Color32, CornerRadius, FontId, Rect, RichText, Sense, Stroke, StrokeKind, TextFormat, pos2, vec2};
 use serde::Serialize;
@@ -94,9 +94,8 @@ fn exec(app: &mut Cfa4App, cmd: &str, params: Value) -> Option<Value> {
 /// Assign a recorded chord.
 fn assign(app: &mut Cfa4App, command: &str, keys: &str, add: bool) {
     let panel = app.shortcut_editor.panel().map(str::to_string);
-    let p = Platform::current();
     if let Some(r) = exec(app, "shortcuts.set", json!({"command": command, "keys": keys, "panel": panel, "add": add})) {
-        let disp = Chord::parse(keys).map(|c| c.display(p)).unwrap_or_else(|_| keys.into());
+        let disp = Chord::parse(keys).map(|c| c.display()).unwrap_or_else(|_| keys.into());
         let mut msg = format!("{disp} → {}", label_of(app, command));
         let moved: Vec<String> = r["reassigned"].as_array().into_iter().flatten().filter_map(|b| b["command"].as_str().map(|c| label_of(app, c))).collect();
         if !moved.is_empty() {
@@ -553,7 +552,6 @@ fn legend(ui: &mut egui::Ui, t: &Tokens) {
 }
 
 fn command_list(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
-    let plat = Platform::current();
     ui.horizontal(|ui| {
         let mut q = app.shortcut_editor.search.clone();
         let r = ui.add(egui::TextEdit::singleline(&mut q).hint_text(tl!("Search commands or keys")).desired_width(320.0));
@@ -657,7 +655,6 @@ fn command_list(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
             ui.label(RichText::new(tl!("No matching commands")).color(t.text_dim));
         }
     });
-    let _ = plat;
 }
 
 fn matches_search(row: &serde_json::Value, query: &str) -> bool {
@@ -668,7 +665,6 @@ fn matches_search(row: &serde_json::Value, query: &str) -> bool {
 }
 
 fn key_detail(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
-    let plat = Platform::current();
     let key = app.shortcut_editor.key.clone();
     ui.horizontal(|ui| {
         ui.label(RichText::new(tl!("Key:")).size(13.0).strong().color(t.text));
@@ -688,7 +684,7 @@ fn key_detail(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
             let keys = b["keys"].as_str().unwrap_or("");
             let mods = Chord::parse(keys).map(|c| {
                 let k = Chord { mods: c.mods, key: c.key };
-                let d = k.display(plat);
+                let d = k.display();
                 let legend = key_legend(c.key);
                 let m = d.trim_end_matches(&legend).trim_end_matches(c.key).trim_end_matches('+').to_string();
                 if m.is_empty() { tl!("None").to_string() } else { m }
@@ -711,7 +707,7 @@ fn key_detail(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
     // assign the selected command to the clicked key with the selected modifiers
     if let (Some(k), Some(cmd)) = (key, app.shortcut_editor.selected.clone()) {
         let keys = format!("{}{}", app.shortcut_editor.mods.prefix(), k);
-        let disp = Chord::parse(&keys).map(|c| c.display(plat)).unwrap_or(keys.clone());
+        let disp = Chord::parse(&keys).map(|c| c.display()).unwrap_or(keys.clone());
         let label = tlf!("Assign {key} to {command}", key = disp, command = label_of(app, &cmd));
         if small_button(app, ui, "shortcuts.assignKey", &label, true) {
             assign(app, &cmd, &keys, false);
@@ -721,14 +717,13 @@ fn key_detail(app: &mut Cfa4App, ui: &mut egui::Ui, height: f32, t: &Tokens) {
 
 /// Bottom row: messages / conflicts, Undo / Redo / Clear, Cancel / OK. Returns Some(ok) to close.
 fn footer(app: &mut Cfa4App, ui: &mut egui::Ui, t: &Tokens) -> Option<bool> {
-    let plat = Platform::current();
-    let conflicts = app.session.shortcuts.conflicts(plat);
+    let conflicts = app.session.shortcuts.conflicts();
     let mut close = None;
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width() - 420.0);
             for (ctx, keys, cmds) in conflicts.iter().take(2) {
-                let disp = Chord::parse(keys).map(|c| c.display(plat)).unwrap_or(keys.clone());
+                let disp = Chord::parse(keys).map(|c| c.display()).unwrap_or(keys.clone());
                 let names: Vec<String> = cmds.iter().map(|c| label_of(app, c)).collect();
                 let r = ui.label(
                     RichText::new(tlf!("Conflict: {key} is assigned to {commands} ({ctx})", key = disp, commands = names.join(tl!(" and ")), ctx))

@@ -44,8 +44,8 @@ fn project() -> (Arc<Project>, ItemId, SourceMap) {
     let vi = p.make_track_item(v, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24)), r).unwrap();
     let ai = p.make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(24)), r).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items.push(vi);
-    q.audio_tracks[0].items.push(ai);
+    q.video_tracks[0].items.push(vi.into());
+    q.audio_tracks[0].items.push(ai.into());
     q.start_timecode = 24 * 3600;
     let mut m = SourceMap::default();
     m.0.insert(v, Arc::new(leader));
@@ -809,8 +809,8 @@ fn add_cut(p: &mut Project, first: ItemId, shared: i64, tail: i64) -> ItemId {
     }
     let ai = p.make_track_item(a, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, r.tick_of(len)), r).unwrap();
     let q = p.sequence_mut(seq).unwrap();
-    q.video_tracks[0].items.extend(items);
-    q.audio_tracks[0].items.push(ai);
+    q.video_tracks[0].items.extend(items.into_iter().map(Into::into));
+    q.audio_tracks[0].items.push(ai.into());
     seq
 }
 

@@ -33,7 +33,7 @@ fn project() -> (Arc<Project>, ItemId, SourceMap) {
     let red = p.add_item(&info.name, Label::Iris, ItemKind::Media(clip), None);
     let seq = p.new_sequence("s", SequenceSettings { width: 320, height: 180, frame_rate: rate, ..Default::default() }, 1, 1, None);
     let item = p.make_track_item(red, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, rate.tick_of(24)), rate).unwrap();
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(item);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(item.into());
     let mut sources = SourceMap::default();
     sources.0.insert(red, Arc::new(g));
     (Arc::new(p), seq, sources)

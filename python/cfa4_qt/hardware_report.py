@@ -146,12 +146,34 @@ class Plan:
     skipped: tuple[tuple[str, str], ...] = ()
 
 
+AMD_AVAILABILITY = frozenset({"gpu_experimental", "cpu_only", "unavailable"})
+
+
+@dataclass(frozen=True)
+class Amd:
+    """``amd`` of ``hardware.inventory``: what an AMD GPU can do with the ROCm runtime found (read-only; experimental)."""
+
+    availability: str  # "gpu_experimental" | "cpu_only" | "unavailable"
+    amd_gpus: int = 0
+    reason: str = ""
+    version: str = ""
+
+    @staticmethod
+    def parse(raw: Any) -> Amd | None:
+        a = raw.get("assessment") if isinstance(raw, dict) else None
+        if not isinstance(a, dict) or a.get("availability") not in AMD_AVAILABILITY:
+            return None
+        rocm = raw.get("rocm")
+        return Amd(a["availability"], _ident(a.get("amd_gpus")), _str(a.get("reason")), _str(rocm.get("version")) if isinstance(rocm, dict) else "")
+
+
 @dataclass(frozen=True)
 class Hardware:
     devices: tuple[Device, ...]
     plans: tuple[Plan, ...]
     notes: tuple[str, ...] = field(default_factory=tuple)
     gpu_unlock: UnlockSnapshot | None = None
+    amd: Amd | None = None
 
     @staticmethod
     def parse(raw: Any) -> Hardware:
@@ -176,7 +198,7 @@ class Hardware:
             )
             plans.append(Plan(p["workload"], chain, skipped))
         notes = tuple(n for n in inv.get("notes") or [] if isinstance(n, str))
-        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")))
+        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")), Amd.parse(raw.get("amd")))
 
 
 @dataclass(frozen=True)

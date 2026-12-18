@@ -11,6 +11,7 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
 
+use crate::blend::Blend;
 use cfa4_geom::{Affine, Vec2};
 use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
@@ -32,7 +33,9 @@ pub fn xform(a: &Affine) -> Xform {
 /// Layer pixels → graphic canvas pixels (position / anchor / scale / rotation).
 pub fn layer_matrix(spec: &LayerSpec) -> Affine {
     let t = &spec.transform;
-    Affine::motion(t.position, t.scale, t.rotation, t.anchor)
+    let own = Affine::motion(t.position, t.scale, t.rotation, t.anchor);
+    // a group member also moves with its group (F10-C19c)
+    spec.parent.map_or(own, |p| p.then_apply(&own))
 }
 
 /// Text style + paragraph style of a text layer.
@@ -191,7 +194,30 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
             Some(b) => [b.0, b.1, b.2, b.3],
             None => [0.0; 4],
         },
+        LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
+        // a group has no box of its own: a point at its anchor
+        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
     }
+}
+
+/// Pictures for media layers (F10-C19b): the renderer that has the project's media asks for the
+/// frame of `item` at media time `time` (from the start again when `looped` and the video is
+/// shorter), about `want` pixels wide and high on the output. Linear-light premultiplied RGBA in
+/// the sequence's working space, at the source's pixel aspect already.
+pub trait LayerMedia: Sync {
+    fn picture(&self, item: cfa4_project::ItemId, time: Tick, looped: bool, want: (u32, u32)) -> Option<Arc<Image>>;
+}
+
+/// Where a media layer's picture goes in layer pixels (`[x0, y0, x1, y1]`) for a `pw`×`ph`
+/// picture: whole inside the box (Fit), covering it (Fill) or stretched to it.
+pub fn media_rect(md: &cfa4_project::graphic::MediaProps, pw: f32, ph: f32) -> [f32; 4] {
+    let (bw, bh) = md.size;
+    if pw <= 0.0 || ph <= 0.0 || md.fit == 2 {
+        return [-bw / 2.0, -bh / 2.0, bw / 2.0, bh / 2.0];
+    }
+    let k = if md.fit == 1 { (bw / pw).max(bh / ph) } else { (bw / pw).min(bh / ph) };
+    let (w, h) = (pw * k, ph * k);
+    [-w / 2.0, -h / 2.0, w / 2.0, h / 2.0]
 }
 
 /// The four corners of a layer's content box in graphic canvas pixels (selection boxes, hit
@@ -365,9 +391,29 @@ fn paint_mixed_gradient(
 
 /// Rasterise one layer with layer→device transform `m`, clipped to a `cw`×`ch` canvas.
 pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    raster_layer_with(spec, m, cw, ch, None)
+}
+
+/// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
+/// nothing.
+pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
         return None;
     }
+    // a media layer: where its picture goes, and the part of it its box shows
+    let media = match (&spec.content, pic) {
+        (LayerContent::Media(md), Some(pic)) if pic.w > 0 && pic.h > 0 => {
+            let r = media_rect(md, pic.w as f32, pic.h as f32);
+            let (bw, bh) = (md.size.0 / 2.0, md.size.1 / 2.0);
+            let shown = [r[0].max(-bw), r[1].max(-bh), r[2].min(bw), r[3].min(bh)];
+            if shown[2] <= shown[0] || shown[3] <= shown[1] {
+                return None;
+            }
+            Some((pic, r, shown, md.corner_radius))
+        }
+        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
+        _ => None,
+    };
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
@@ -378,7 +424,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             }
             Some(l)
         }
-        LayerContent::Shape(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -404,10 +450,12 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
             (b, b)
         }
     };
-    let shape = match &spec.content {
-        LayerContent::Shape(sh) => Some(shape_path(sh).transformed(m)),
+    let shape = match (&spec.content, &media) {
+        (LayerContent::Shape(sh), _) => Some(shape_path(sh).transformed(m)),
+        (_, Some((_, _, b, r))) => Some(cfa4_text::Path::round_rect(b[0], b[1], b[2], b[3], *r).transformed(m)),
         _ => None,
     };
+    let solid = ap.fill.is_some() || media.is_some();
     let stroke_out = ap
         .strokes
         .iter()
@@ -462,7 +510,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     let outer = |k: u32| k != 1 && k != 2;
     // an outer stroke mask includes the shape so the fill sits on it without a seam; with the
     // fill off only the ring outside the edge shows (as in Premiere)
-    if ap.fill.is_none() {
+    if !solid {
         for ((sm, _), (_, _, k)) in strokes.iter_mut().zip(&ap.strokes) {
             if outer(*k) {
                 sm.a.iter_mut().zip(&cover.a).for_each(|(v, c)| *v = v.min(1.0 - c));
@@ -477,7 +525,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     });
     let mut px = vec![0.0f32; w * h * 4];
     if let Some(sh) = &ap.shadow {
-        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
         for (sm, _) in &strokes {
             u.max_with(sm);
         }
@@ -493,7 +541,7 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
     }
     // the glow: the layer's ink spread and blurred, over the shadow and under everything else
     if let Some(gl) = &ap.glow {
-        let mut u = if ap.fill.is_some() { cover.clone() } else { Mask::new(w, h) };
+        let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
         for (sm, _) in &strokes {
             u.max_with(sm);
         }
@@ -519,7 +567,21 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         LayerContent::Text(t) => t.runs.iter().map(|(_, s)| s.fill).collect(),
         _ => Vec::new(),
     };
-    if let Some(grad) = &ap.gradient
+    if let Some((pic, r, _, _)) = &media {
+        // picture pixels → layer pixels → raster pixels
+        let (sx, sy) = ((r[2] - r[0]) / pic.w as f32, (r[3] - r[1]) / pic.h as f32);
+        let to_layer = Affine { a: f64::from(sx), b: 0.0, c: 0.0, d: f64::from(sy), e: f64::from(r[0]), f: f64::from(r[1]) };
+        let lm = Affine {
+            a: f64::from(m[0]),
+            b: f64::from(m[1]),
+            c: f64::from(m[2]),
+            d: f64::from(m[3]),
+            e: f64::from(m[4] - x0 as f32),
+            f: f64::from(m[5] - y0 as f32),
+        };
+        let placed = pic.transformed(w, h, &lm.then_apply(&to_layer));
+        over_image_masked(&mut px, &placed, &cover);
+    } else if let Some(grad) = &ap.gradient
         && let Some(inv) = invert_xform(m)
     {
         if run_fills.iter().any(Option::is_some)
@@ -547,6 +609,24 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
         px.iter_mut().for_each(|v| *v *= op);
     }
     Some(LayerRaster { x: x0, y: y0, img: Image { w, h, px } })
+}
+
+/// Over-composite premultiplied `img` (same size as `px`) through coverage `m`.
+fn over_image_masked(px: &mut [f32], img: &Image, m: &Mask) {
+    if m.w == 0 || img.w != m.w || img.px.len() != px.len() {
+        return;
+    }
+    px.par_chunks_mut(4 * m.w).zip(img.px.par_chunks(4 * m.w)).zip(m.a.par_chunks(m.w)).for_each(|((row, irow), mrow)| {
+        for ((p, s), &a) in row.as_chunks_mut::<4>().0.iter_mut().zip(irow.as_chunks::<4>().0).zip(mrow) {
+            if a <= 0.0 || s[3] <= 0.0 {
+                continue;
+            }
+            let k = 1.0 - s[3] * a;
+            for c in 0..4 {
+                p[c] = s[c] * a + p[c] * k;
+            }
+        }
+    });
 }
 
 /// How much of a point at `(lx, ly)` (layer pixels) a reveal shows: 0 hidden … 1 shown. `lb` is
@@ -619,15 +699,47 @@ pub fn apply_layer_mask(img: &mut Image, r: &LayerRaster, dx: i32, dy: i32, inve
     });
 }
 
+/// A layer raster on its way into the graphic: `mask` is `Some(invert)` for a mask layer, and
+/// `blend` its blend mode with the layers below it (F10-C19a).
+struct Placed {
+    r: Arc<LayerRaster>,
+    mask: Option<bool>,
+    blend: Blend,
+}
+
 /// Composite layer rasters in paint order into `img` (offset `dx`, `dy`); a mask layer keeps or
 /// cuts away what is below it instead of being drawn.
-fn compose_rasters(img: &mut Image, rasters: &[(Arc<LayerRaster>, Option<bool>)], dx: i32, dy: i32) {
-    for (r, mask) in rasters {
-        match mask {
-            Some(invert) => apply_layer_mask(img, r, dx, dy, *invert),
-            None => composite_raster(img, r, dx, dy),
+fn compose_rasters(img: &mut Image, rasters: &[Placed], dx: i32, dy: i32) {
+    for p in rasters {
+        match p.mask {
+            Some(invert) => apply_layer_mask(img, &p.r, dx, dy, invert),
+            None => composite_raster_blend(img, &p.r, dx, dy, p.blend),
         }
     }
+}
+
+/// [`composite_raster`] with a blend mode (F10-C19a).
+pub fn composite_raster_blend(img: &mut Image, r: &LayerRaster, dx: i32, dy: i32, mode: Blend) {
+    if mode == Blend::Normal {
+        return composite_raster(img, r, dx, dy);
+    }
+    let (rx, ry) = (r.x + dx, r.y + dy);
+    let (w, h) = (img.w as i32, img.h as i32);
+    let ys = ry.max(0)..(ry + r.img.h as i32).min(h);
+    let xs = rx.max(0)..(rx + r.img.w as i32).min(w);
+    if ys.is_empty() || xs.is_empty() || r.img.px.len() != r.img.w * r.img.h * 4 {
+        return;
+    }
+    let iw = img.w;
+    img.px[ys.start as usize * iw * 4..ys.end as usize * iw * 4].par_chunks_mut(iw * 4).enumerate().for_each(|(row_i, row)| {
+        let y = ys.start + row_i as i32;
+        let sy = (y - ry) as usize;
+        for x in xs.clone() {
+            let si = (sy * r.img.w + (x - rx) as usize) * 4;
+            let (Some(s), Some(d)) = (r.img.px.get(si..si + 4), row.get_mut(x as usize * 4..x as usize * 4 + 4)) else { continue };
+            crate::blend::mix_px(d, [s[0], s[1], s[2], s[3]], x as usize, y as usize, mode);
+        }
+    });
 }
 
 type Cache = Mutex<HashMap<u64, (u64, Option<Arc<LayerRaster>>)>>;
@@ -706,7 +818,12 @@ pub fn apply_pins(specs: &mut [LayerSpec], canvas: (u32, u32)) {
     }
     let nodes: Vec<PinNode> = specs
         .iter()
-        .map(|s| PinNode { uid: s.uid, pin: s.pin.clone(), bounds: layer_bounds(s), resizable: matches!(s.content, LayerContent::Shape(_)) })
+        .map(|s| PinNode {
+            uid: s.uid,
+            pin: s.pin.clone(),
+            bounds: layer_bounds(s),
+            resizable: matches!(s.content, LayerContent::Shape(_) | LayerContent::Media(_)),
+        })
         .collect();
     let out = resolve_pins(&nodes, [0.0, 0.0, canvas.0 as f64, canvas.1 as f64]);
     for ((s, n), b) in specs.iter_mut().zip(&nodes).zip(out) {
@@ -722,6 +839,11 @@ pub fn apply_pins(specs: &mut [LayerSpec], canvas: (u32, u32)) {
                 sh.size = ((sh.size.0 as f64 * kx) as f32, (sh.size.1 as f64 * ky) as f32);
                 sh.points.iter_mut().for_each(|p| *p = [(p[0] as f64 * kx) as f32, (p[1] as f64 * ky) as f32]);
             }
+        }
+        if let LayerContent::Media(md) = &mut s.content {
+            let kx = if ow > 1e-9 { nw / ow } else { 1.0 };
+            let ky = if oh > 1e-9 { nh / oh } else { 1.0 };
+            md.size = ((md.size.0 as f64 * kx) as f32, (md.size.1 as f64 * ky) as f32);
         }
         let now = layer_bounds(s);
         s.transform.position = Vec2::new(s.transform.position.x + b[0] - now[0], s.transform.position.y + b[1] - now[1]);
@@ -751,7 +873,7 @@ pub fn graphic_time(item: &TrackItem, mt: Tick) -> (Tick, Tick, Tick) {
 /// Union of the layers' bounds (with background padding) for rolls and crawls.
 fn content_bounds(specs: &[LayerSpec]) -> Option<[f64; 4]> {
     let mut b: Option<[f64; 4]> = None;
-    for s in specs.iter().filter(|s| s.enabled) {
+    for s in specs.iter().filter(|s| s.enabled && !matches!(s.content, LayerContent::Group(_) | LayerContent::Camera(_))) {
         let mut lb = layer_bounds(s);
         if let Some((_, pad, _)) = s.appearance.background {
             let k = s.transform.scale.x.abs().max(s.transform.scale.y.abs());
@@ -791,8 +913,115 @@ fn unrolled_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> (Vec<usize>
             specs.push(s);
         }
     }
+    stagger_groups(&item.effects, &idx, &mut specs, t, canvas);
     apply_pins(&mut specs, canvas);
+    apply_groups(&mut specs);
+    apply_camera(&mut specs, canvas);
     (idx, specs)
+}
+
+/// The groups of a graphic's layers (F10-C19c): `(index of the group layer, its members' indices
+/// in paint order)`, for groups with at least one member.
+fn group_members(specs: &[LayerSpec]) -> Vec<(usize, Vec<usize>)> {
+    specs
+        .iter()
+        .enumerate()
+        .filter(|(_, g)| matches!(g.content, LayerContent::Group(_)) && g.uid != 0)
+        .map(|(gi, g)| (gi, (0..specs.len()).filter(|&i| i != gi && specs.get(i).is_some_and(|m| m.group == g.uid)).collect::<Vec<_>>()))
+        .filter(|(_, m)| !m.is_empty())
+        .collect()
+}
+
+/// How many stagger steps the member at `rank` (of `n`, in paint order) waits: Forward,
+/// Backward, From Center or Random (a fixed shuffle by the members' uids).
+fn stagger_steps(order: u32, rank: usize, n: usize, uids: &[u64]) -> usize {
+    match order {
+        1 => n.saturating_sub(1).saturating_sub(rank),
+        2 => (2 * rank).abs_diff(n.saturating_sub(1)) / 2,
+        3 => {
+            let key = |u: u64| u.wrapping_mul(0x9E37_79B9_7F4A_7C15).rotate_left(17);
+            let me = uids.get(rank).copied().unwrap_or(0);
+            uids.iter().enumerate().filter(|&(j, u)| (key(*u), j) < (key(me), rank)).count()
+        }
+        _ => rank,
+    }
+}
+
+/// Re-evaluate group members at their staggered (earlier) times: the `k`-th to start is shown as
+/// it was `k` × Stagger ago, so keyframes and text animators run one member after another.
+fn stagger_groups(effects: &[EffectInstance], idx: &[usize], specs: &mut [LayerSpec], t: Tick, canvas: (u32, u32)) {
+    for (gi, members) in group_members(specs) {
+        let Some(LayerContent::Group(gp)) = specs.get(gi).map(|g| g.content.clone()) else { continue };
+        if gp.stagger.0 <= 0 {
+            continue;
+        }
+        let uids: Vec<u64> = members.iter().filter_map(|&i| specs.get(i).map(|m| m.uid)).collect();
+        for (rank, &mi) in members.iter().enumerate() {
+            let k = stagger_steps(gp.order, rank, members.len(), &uids);
+            let delay = gp.stagger.0.saturating_mul(i64::try_from(k).unwrap_or(i64::MAX));
+            let Some(e) = idx.get(mi).and_then(|&ei| effects.get(ei)) else { continue };
+            if delay > 0
+                && let Some(s) = eval_layer(e, Tick(t.0.saturating_sub(delay)), canvas)
+                && let Some(slot) = specs.get_mut(mi)
+            {
+                *slot = s;
+            }
+        }
+    }
+}
+
+/// Put each group's transform on its members: they move, turn and scale with the group, take its
+/// opacity, and are hidden with it.
+fn apply_groups(specs: &mut [LayerSpec]) {
+    for (gi, members) in group_members(specs) {
+        let Some(g) = specs.get(gi) else { continue };
+        let gt = &g.transform;
+        let m = Affine::motion(gt.position, gt.scale, gt.rotation, gt.anchor);
+        let (opacity, enabled, gdepth) = (gt.opacity, g.enabled, if g.depth.is_finite() { g.depth } else { 0.0 });
+        if !(m.a.is_finite() && m.b.is_finite() && m.c.is_finite() && m.d.is_finite() && m.e.is_finite() && m.f.is_finite()) {
+            continue;
+        }
+        for mi in members {
+            if let Some(s) = specs.get_mut(mi) {
+                s.parent = Some(m);
+                s.transform.opacity *= opacity;
+                s.enabled &= enabled;
+                // a group's Depth carries its layers (F10-C19d)
+                s.depth += gdepth;
+            }
+        }
+    }
+}
+
+/// The nearest a layer may come to the camera (px): closer, or behind it, it is not shown.
+const NEAR: f64 = 1.0;
+
+/// See the layers through the graphic's camera (F10-C19d), the first visible camera layer: a
+/// layer at Depth `z` is `Perspective Distance + z − Z Position` from it and shrinks or grows by
+/// Perspective Distance over that, about the camera's Position, which is shown at the frame's
+/// centre (turned by its Rotation). Moving the camera moves near layers more than far ones.
+/// Without a camera, Depth does nothing. The layers keep their stacking order.
+fn apply_camera(specs: &mut [LayerSpec], canvas: (u32, u32)) {
+    let Some(cam) = specs.iter().find(|s| s.enabled && matches!(s.content, LayerContent::Camera(_))) else { return };
+    let LayerContent::Camera(cp) = cam.content else { return };
+    let (pos, roll) = (cam.transform.position, cam.transform.rotation);
+    let f = cp.distance.clamp(50.0, 100_000.0);
+    if !(f.is_finite() && cp.z.is_finite() && pos.x.is_finite() && pos.y.is_finite() && roll.is_finite()) {
+        return;
+    }
+    let centre = Affine::translate(f64::from(canvas.0) / 2.0, f64::from(canvas.1) / 2.0).then_apply(&Affine::rotate_deg(-roll));
+    for s in specs.iter_mut().filter(|s| !matches!(s.content, LayerContent::Group(_) | LayerContent::Camera(_))) {
+        let z = if s.depth.is_finite() { s.depth } else { 0.0 };
+        let d = f + z - cp.z;
+        if d.is_nan() || d < NEAR {
+            // at or behind the camera
+            s.enabled = false;
+            continue;
+        }
+        let k = f / d;
+        let view = centre.then_apply(&Affine::scale(k, k)).then_apply(&Affine::translate(-pos.x, -pos.y));
+        s.parent = Some(view.then_apply(&s.parent.unwrap_or(Affine::IDENTITY)));
+    }
 }
 
 /// The roll / crawl offset [`item_layer_specs`] adds to every layer's position at media time
@@ -812,57 +1041,98 @@ pub fn apply_roll(meta: &GraphicMeta, specs: &mut [LayerSpec], u: Tick, d: Tick,
     let Some(cb) = content_bounds(specs) else { return };
     let (dx, dy) = roll_offset(&meta.roll, u, d, canvas, cb);
     for s in specs.iter_mut() {
-        s.transform.position = Vec2::new(s.transform.position.x + dx, s.transform.position.y + dy);
+        match &mut s.parent {
+            // a group member rolls with its group: the offset goes after the group's turn and scale
+            Some(p) => *p = Affine::translate(dx, dy).then_apply(p),
+            None => s.transform.position = Vec2::new(s.transform.position.x + dx, s.transform.position.y + dy),
+        }
     }
 }
 
 /// Draw all layers of a graphic clip at media time `mt` onto `out`; `m` maps graphic canvas
 /// pixels to `out` pixels.
 pub fn render_graphic(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image) {
+    render_graphic_with(item, mt, canvas, m, out, None);
+}
+
+/// [`render_graphic`] with the pictures of media layers from `media` (F10-C19b).
+pub fn render_graphic_with(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image, media: Option<&dyn LayerMedia>) {
     let specs: Vec<LayerSpec> = item_layer_specs(item, mt, canvas).into_iter().map(|(_, s)| s).collect();
-    draw_specs(&specs, m, out);
+    draw_specs(&specs, m, out, media);
 }
 
 /// Draw a graphic's layers (an effect list, without clip settings) at time `t` onto `out`.
 pub fn render_graphic_layers(effects: &[EffectInstance], t: Tick, canvas: (u32, u32), m: &Affine, out: &mut Image) {
-    draw_specs(&graphic_specs(effects, t, canvas), m, out);
+    draw_specs(&graphic_specs(effects, t, canvas), m, out, None);
 }
 
-fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image) {
-    let masked = specs.iter().any(|s| s.enabled && s.mask.is_some());
+/// A layer's raster: through the cache, or for a media layer with its picture from `media`.
+fn layer_raster(spec: &LayerSpec, lm: &Xform, cw: usize, ch: usize, media: Option<&dyn LayerMedia>) -> Option<Arc<LayerRaster>> {
+    let LayerContent::Media(md) = &spec.content else { return raster_layer_cached(spec, lm, cw, ch) };
+    if !spec.enabled || spec.transform.opacity <= 0.0 {
+        return None;
+    }
+    let (media, item) = (media?, md.item?);
+    // about as many pixels as the box covers on the output (a covering picture is cut, so a
+    // little more is asked for)
+    let s = xform_scale(lm).max(1e-6);
+    let k = if md.fit == 1 { 1.5 } else { 1.0 };
+    let want = ((md.size.0 * s * k).clamp(1.0, 16_384.0) as u32, (md.size.1 * s * k).clamp(1.0, 16_384.0) as u32);
+    let pic = media.picture(item, md.time, md.looped, want)?;
+    raster_layer_with(spec, lm, cw, ch, Some(&pic)).map(Arc::new)
+}
+
+fn draw_specs(specs: &[LayerSpec], m: &Affine, out: &mut Image, media: Option<&dyn LayerMedia>) {
+    // masks and blend modes act only on the layers below them in the graphic, so the graphic is
+    // then put together on its own and never reaches what is under the clip
+    let own = specs.iter().any(|s| s.enabled && (s.mask.is_some() || s.blend != 0));
     let mut rasters = Vec::new();
     for spec in specs {
         let lm = xform(&m.then_apply(&layer_matrix(spec)));
-        match raster_layer_cached(spec, &lm, out.w, out.h) {
-            Some(r) if masked => rasters.push((r, spec.mask)),
+        match layer_raster(spec, &lm, out.w, out.h, media) {
+            Some(r) if own => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             Some(r) => composite_raster(out, &r, 0, 0),
             // a mask with no ink keeps nothing (an inverted one cuts nothing)
-            None if spec.enabled && spec.mask == Some(false) => rasters.push((Arc::new(LayerRaster { x: 0, y: 0, img: Image::new(0, 0) }), Some(false))),
+            None if spec.enabled && spec.mask == Some(false) => {
+                rasters.push(Placed { r: Arc::new(LayerRaster { x: 0, y: 0, img: Image::new(0, 0) }), mask: Some(false), blend: Blend::Normal })
+            }
             None => {}
         }
     }
-    if masked {
-        // the graphic is put together on its own, so a mask never reaches what is under the clip
-        let mut own = Image::new(out.w, out.h);
-        compose_rasters(&mut own, &rasters, 0, 0);
-        let whole = LayerRaster { x: 0, y: 0, img: own };
+    if own {
+        let mut img = Image::new(out.w, out.h);
+        compose_rasters(&mut img, &rasters, 0, 0);
+        let whole = LayerRaster { x: 0, y: 0, img };
         composite_raster(out, &whole, 0, 0);
     }
 }
 
 /// All layers composed into one tight image (for the GPU plan): `(image, x, y)` in output pixels.
 pub fn render_graphic_tight(item: &TrackItem, mt: Tick, canvas: (u32, u32), m: &Affine, w: usize, h: usize) -> Option<(Image, i32, i32)> {
-    let mut rasters: Vec<(Arc<LayerRaster>, Option<bool>)> = Vec::new();
+    render_graphic_tight_with(item, mt, canvas, m, w, h, None)
+}
+
+/// [`render_graphic_tight`] with the pictures of media layers from `media` (F10-C19b).
+pub fn render_graphic_tight_with(
+    item: &TrackItem,
+    mt: Tick,
+    canvas: (u32, u32),
+    m: &Affine,
+    w: usize,
+    h: usize,
+    media: Option<&dyn LayerMedia>,
+) -> Option<(Image, i32, i32)> {
+    let mut rasters: Vec<Placed> = Vec::new();
     for (_, spec) in item_layer_specs(item, mt, canvas) {
-        match raster_layer_cached(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h) {
-            Some(r) => rasters.push((r, spec.mask)),
+        match layer_raster(&spec, &xform(&m.then_apply(&layer_matrix(&spec))), w, h, media) {
+            Some(r) => rasters.push(Placed { r, mask: spec.mask, blend: Blend::from_index(spec.blend) }),
             // a mask with no ink keeps nothing below it
             None if spec.enabled && spec.mask == Some(false) => rasters.clear(),
             None => {}
         }
     }
     // only drawn layers decide the extent: a mask can only take away
-    let drawn = || rasters.iter().filter(|(_, mk)| mk.is_none()).map(|(r, _)| r);
+    let drawn = || rasters.iter().filter(|p| p.mask.is_none()).map(|p| &p.r);
     let x0 = drawn().map(|r| r.x).min()?.max(0);
     let y0 = drawn().map(|r| r.y).min()?.max(0);
     let x1 = drawn().map(|r| r.x + r.img.w as i32).max()?.min(w as i32);
@@ -993,6 +1263,50 @@ mod tests {
         let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
         let at = |px: usize, py: usize| tight.get(px - x as usize, py - y as usize);
         assert!(red(at(200, 150)) && at(30, 280)[3] == 0.0);
+    }
+
+    #[test]
+    fn a_layer_blends_with_the_layers_below_it_in_the_graphic() {
+        // grey backdrop over the left half, then a full-frame half-red layer in Multiply
+        let backdrop = || {
+            let mut e = new_shape_layer(0, Vec2::new(100.0, 150.0), Vec2::new(200.0, 300.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([0.5, 0.5, 0.5, 1.0]));
+            e
+        };
+        let top = |blend: u32| {
+            let mut e = new_shape_layer(0, Vec2::new(200.0, 150.0), Vec2::new(400.0, 300.0), vec![]);
+            set(&mut e, "fill_color", ParamValue::Color([1.0, 0.5, 0.5, 1.0]));
+            set(&mut e, "blend", ParamValue::Choice(blend));
+            e
+        };
+        let multiply = cfa4_project::effect::BLEND_MODES.iter().position(|m| *m == "Multiply").unwrap() as u32;
+        assert_eq!(Blend::from_index(multiply), Blend::Multiply);
+        let draw = |layers: Vec<EffectInstance>| {
+            // what is under the clip (blue) is never blended with: the graphic is put together first
+            let mut img = Image::new(400, 300);
+            img.px.chunks_mut(4).for_each(|p| p.copy_from_slice(&[0.0, 0.0, 1.0, 1.0]));
+            render_graphic_layers(&layers, Tick::ZERO, (400, 300), &Affine::IDENTITY, &mut img);
+            img
+        };
+        let normal = draw(vec![backdrop(), top(0)]);
+        let mixed = draw(vec![backdrop(), top(multiply)]);
+        let (n, m) = (normal.get(100, 150), mixed.get(100, 150));
+        assert!((n[0] - 1.0).abs() < 1e-3, "normal covers the grey: {n:?}");
+        // multiply (on display values: grey 0.5 × 1 and × 0.5): red keeps the grey, green and
+        // blue darken it; stored in linear light
+        let lin = |v: f32| cfa4_color::srgb_to_linear(v);
+        assert!((m[0] - lin(0.5)).abs() < 1e-3 && (m[1] - lin(0.25)).abs() < 1e-3 && (m[2] - m[1]).abs() < 1e-5, "{m:?}");
+        // where only the clip's picture is below, the layer is drawn as it is
+        assert_eq!(mixed.get(300, 150), normal.get(300, 150));
+        // the GPU path's tight image agrees
+        let it = graphic_item(vec![backdrop(), top(multiply)]);
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        let t = tight.get(100 - x as usize, 150 - y as usize);
+        assert!(t.iter().zip(m).all(|(a, b)| (a - b).abs() < 1e-5), "{t:?} {m:?}");
+        // an unknown mode (hostile file) is Normal
+        let mut e = top(0);
+        e.params.get_mut("blend").unwrap().value = ParamValue::Choice(9_999);
+        assert_eq!(draw(vec![backdrop(), e]).get(100, 150), n);
     }
 
     #[test]
@@ -1351,5 +1665,320 @@ mod tests {
                 assert!((p[3] - q[3]).abs() < 1e-5);
             }
         }
+    }
+
+    /// A 200×100 picture: red on the left half, green on the right; records what was asked.
+    struct Pic(std::sync::Mutex<Vec<(cfa4_project::ItemId, Tick, bool)>>);
+
+    impl LayerMedia for Pic {
+        fn picture(&self, item: cfa4_project::ItemId, time: Tick, looped: bool, _want: (u32, u32)) -> Option<Arc<Image>> {
+            self.0.lock().unwrap().push((item, time, looped));
+            let mut img = Image::new(200, 100);
+            for (i, p) in img.px.chunks_mut(4).enumerate() {
+                p.copy_from_slice(if i % 200 < 100 { &[1.0, 0.0, 0.0, 1.0] } else { &[0.0, 1.0, 0.0, 1.0] });
+            }
+            Some(Arc::new(img))
+        }
+    }
+
+    fn media_layer(fit: u32) -> EffectInstance {
+        // a 100×100 box centred at (200, 150): x 150..250, y 100..200
+        let mut e = cfa4_project::graphic::new_media_layer(cfa4_project::ItemId(7), Vec2::new(200.0, 150.0), Vec2::new(100.0, 100.0));
+        set(&mut e, "fit", ParamValue::Choice(fit));
+        e
+    }
+
+    fn draw_media(layers: Vec<EffectInstance>, t: Tick, media: Option<&dyn LayerMedia>) -> Image {
+        let it = graphic_item(layers);
+        let mut img = Image::new(400, 300);
+        render_graphic_with(&it, t, (400, 300), &Affine::IDENTITY, &mut img, media);
+        img
+    }
+
+    #[test]
+    fn a_media_layer_fits_fills_or_stretches_its_picture_in_the_box() {
+        let pic = Pic(Default::default());
+        let red = |p: [f32; 4]| p[3] > 0.9 && p[0] > 0.9 && p[1] < 0.05;
+        let green = |p: [f32; 4]| p[3] > 0.9 && p[1] > 0.9 && p[0] < 0.05;
+        // Fit: the whole 2:1 picture, 100×50, letterboxed in the box (y 125..175)
+        let img = draw_media(vec![media_layer(0)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(170, 150)) && green(img.get(230, 150)));
+        assert_eq!(img.get(200, 110)[3], 0.0, "above the picture the box stays empty");
+        assert_eq!(img.get(140, 150)[3], 0.0, "nothing outside the box");
+        // Fill: 200×100, cropped to the box: the box is covered, the middle of the picture shows
+        let img = draw_media(vec![media_layer(1)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(155, 110)) && green(img.get(245, 190)));
+        assert_eq!(img.get(140, 150)[3], 0.0, "the picture is cut at the box");
+        assert_eq!(img.get(260, 150)[3], 0.0);
+        // Stretch: the picture is squeezed into the box
+        let img = draw_media(vec![media_layer(2)], Tick::ZERO, Some(&pic));
+        assert!(red(img.get(155, 105)) && green(img.get(245, 195)));
+        // a corner radius rounds the picture's corners
+        let mut e = media_layer(2);
+        set(&mut e, "corner_radius", ParamValue::Float(50.0));
+        let img = draw_media(vec![e], Tick::ZERO, Some(&pic));
+        assert_eq!(img.get(152, 102)[3], 0.0, "the corner is cut away");
+        assert!(red(img.get(160, 150)));
+        // the GPU path's tight image agrees
+        let it = graphic_item(vec![media_layer(1)]);
+        let (tight, x, y) = render_graphic_tight_with(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300, Some(&pic)).unwrap();
+        assert!(red(tight.get(155 - x as usize, 110 - y as usize)));
+    }
+
+    #[test]
+    fn a_media_layer_asks_for_its_item_at_its_own_time() {
+        let pic = Pic(Default::default());
+        let mut e = media_layer(0);
+        set(&mut e, "media_start", ParamValue::Float(2.0));
+        set(&mut e, "media_loop", ParamValue::Bool(true));
+        draw_media(vec![e], Tick::from_seconds_f64(1.0), Some(&pic));
+        let asked = pic.0.lock().unwrap().clone();
+        assert!(!asked.is_empty());
+        assert!(asked.iter().all(|a| *a == (cfa4_project::ItemId(7), Tick::from_seconds_f64(3.0), true)), "{asked:?}");
+        assert_eq!(cfa4_project::graphic::media_items(&graphic_item(vec![media_layer(0)]).effects), vec![cfa4_project::ItemId(7)]);
+    }
+
+    #[test]
+    fn a_media_layer_without_a_picture_or_with_hostile_values_draws_nothing_and_never_panics() {
+        let pic = Pic(Default::default());
+        let empty = |img: &Image| img.px.chunks(4).all(|p| p[3] == 0.0);
+        // no media source (a template preview) or a missing item: nothing, not a grey box
+        assert!(empty(&draw_media(vec![media_layer(0)], Tick::ZERO, None)));
+        struct NoPic;
+        impl LayerMedia for NoPic {
+            fn picture(&self, _: cfa4_project::ItemId, _: Tick, _: bool, _: (u32, u32)) -> Option<Arc<Image>> {
+                None
+            }
+        }
+        assert!(empty(&draw_media(vec![media_layer(1)], Tick::ZERO, Some(&NoPic))));
+        // hostile sizes, fit, start and radius from a damaged file
+        for (size, fit, start, radius) in [
+            (Vec2::new(0.0, 0.0), 0, 0.0, 0.0),
+            (Vec2::new(-50.0, 1e9), 9_999, -1e12, f64::NAN),
+            (Vec2::new(f64::NAN, f64::INFINITY), 1, f64::INFINITY, 1e30),
+            (Vec2::new(1e7, 1e7), 2, f64::NAN, -5.0),
+        ] {
+            let mut e = media_layer(0);
+            set(&mut e, "size", ParamValue::Vec2(size));
+            e.params.get_mut("fit").unwrap().value = ParamValue::Choice(fit);
+            set(&mut e, "media_start", ParamValue::Float(start));
+            set(&mut e, "corner_radius", ParamValue::Float(radius));
+            let _ = draw_media(vec![e.clone()], Tick(i64::MAX), Some(&pic));
+            let it = graphic_item(vec![e]);
+            let _ = render_graphic_tight_with(&it, Tick(i64::MIN), (400, 300), &Affine::IDENTITY, 400, 300, Some(&pic));
+        }
+    }
+
+    /// A 40×40 shape at `x`, in group `group` (0 = none), with uid `uid`.
+    fn member(x: f64, uid: u64, group: u64) -> EffectInstance {
+        let mut e = new_shape_layer(0, Vec2::new(x, 150.0), Vec2::new(40.0, 40.0), vec![]);
+        set(&mut e, "fill_color", ParamValue::Color([1.0, 0.0, 0.0, 1.0]));
+        let x = e.layer.get_or_insert_with(Default::default);
+        x.uid = uid;
+        x.group = group;
+        e
+    }
+
+    fn group_layer(uid: u64, center: Vec2) -> EffectInstance {
+        let mut g = cfa4_project::graphic::new_group_layer(center);
+        g.layer.get_or_insert_with(Default::default).uid = uid;
+        g
+    }
+
+    fn draw_at(layers: Vec<EffectInstance>, t: Tick) -> Image {
+        let it = graphic_item(layers);
+        let mut img = Image::new(400, 300);
+        render_graphic(&it, t, (400, 300), &Affine::IDENTITY, &mut img);
+        img
+    }
+
+    #[test]
+    fn a_group_moves_turns_fades_and_hides_its_layers_together() {
+        let layers = |g: EffectInstance| vec![member(100.0, 1, 9), member(300.0, 2, 9), member(200.0, 3, 0), g];
+        // untouched, the group changes nothing
+        let plain = draw_at(layers(group_layer(9, Vec2::new(200.0, 150.0))), Tick::ZERO);
+        assert!(plain.get(100, 150)[3] > 0.9 && plain.get(300, 150)[3] > 0.9 && plain.get(200, 150)[3] > 0.9);
+        // moved 50 px down: both members go, the layer outside the group stays
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "position", ParamValue::Vec2(Vec2::new(200.0, 200.0)));
+        let img = draw_at(layers(g), Tick::ZERO);
+        assert!(img.get(100, 150)[3] == 0.0 && img.get(100, 200)[3] > 0.9 && img.get(300, 200)[3] > 0.9);
+        assert!(img.get(200, 150)[3] > 0.9, "a layer outside the group does not move");
+        // turned 180° about its anchor: the two members swap sides (a half-turn about (200, 150))
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "rotation", ParamValue::Float(180.0));
+        set(&mut g, "scale", ParamValue::Float(50.0));
+        let img = draw_at(layers(g.clone()), Tick::ZERO);
+        // at half size the members sit 50 px from the anchor, and are 20 px wide
+        assert!(img.get(150, 150)[3] > 0.9 && img.get(250, 150)[3] > 0.9 && img.get(100, 150)[3] == 0.0);
+        // the GPU path's tight image agrees
+        let it = graphic_item(layers(g));
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        assert!(tight.get(150 - x as usize, 150 - y as usize)[3] > 0.9);
+        // the group's opacity fades its members; a hidden group hides them
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "opacity", ParamValue::Float(50.0));
+        let img = draw_at(layers(g), Tick::ZERO);
+        let a = img.get(100, 150)[3];
+        assert!((a - 0.5).abs() < 0.02 && img.get(200, 150)[3] > 0.9, "{a}");
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        g.enabled = false;
+        let img = draw_at(layers(g), Tick::ZERO);
+        assert!(img.get(100, 150)[3] == 0.0 && img.get(300, 150)[3] == 0.0 && img.get(200, 150)[3] > 0.9);
+    }
+
+    #[test]
+    fn a_group_staggers_its_layers_one_after_another() {
+        // each member fades in over its first second
+        let fading = |x: f64, uid: u64| {
+            let mut e = member(x, uid, 9);
+            let p = e.params.get_mut("opacity").unwrap();
+            p.toggle_animation(Tick::ZERO);
+            p.set_at(Tick::ZERO, ParamValue::Float(0.0));
+            p.set_at(Tick::from_seconds_f64(1.0), ParamValue::Float(100.0));
+            e
+        };
+        let draw = |order: u32, t: f64| {
+            let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+            set(&mut g, "stagger", ParamValue::Float(1.0));
+            set(&mut g, "stagger_order", ParamValue::Choice(order));
+            let img = draw_at(vec![fading(60.0, 1), fading(200.0, 2), fading(340.0, 3), g], Tick::from_seconds_f64(t));
+            [img.get(60, 150)[3], img.get(200, 150)[3], img.get(340, 150)[3]]
+        };
+        let near = |a: [f32; 3], b: [f32; 3]| a.iter().zip(b).all(|(x, y)| (x - y).abs() < 0.02);
+        // Forward: the first layer is in at 1 s, the second half way at 1.5 s, the third at 3 s
+        assert!(near(draw(0, 1.0), [1.0, 0.0, 0.0]), "{:?}", draw(0, 1.0));
+        assert!(near(draw(0, 1.5), [1.0, 0.5, 0.0]), "{:?}", draw(0, 1.5));
+        assert!(near(draw(0, 3.0), [1.0, 1.0, 1.0]));
+        // Backward starts with the last; From Center with the middle one, then both ends
+        assert!(near(draw(1, 1.0), [0.0, 0.0, 1.0]), "{:?}", draw(1, 1.0));
+        assert!(near(draw(2, 1.0), [0.0, 1.0, 0.0]), "{:?}", draw(2, 1.0));
+        assert!(near(draw(2, 2.0), [1.0, 1.0, 1.0]));
+        // Random: a fixed order, each layer once
+        let r = draw(3, 1.0);
+        assert_eq!(r.iter().filter(|a| **a > 0.98).count(), 1, "{r:?}");
+        assert_eq!(draw(3, 1.0), r, "the same every time");
+        assert!(near(draw(3, 3.0), [1.0, 1.0, 1.0]));
+        // without a stagger they all run together
+        assert!(near(
+            {
+                let g = group_layer(9, Vec2::new(200.0, 150.0));
+                let img = draw_at(vec![fading(60.0, 1), fading(200.0, 2), g], Tick::from_seconds_f64(0.5));
+                [img.get(60, 150)[3], img.get(200, 150)[3], 0.5]
+            },
+            [0.5, 0.5, 0.5]
+        ));
+    }
+
+    #[test]
+    fn groups_with_hostile_values_never_panic_and_a_lost_group_changes_nothing() {
+        // a member of a group that is gone (deleted, damaged file) is drawn as it is
+        let img = draw_at(vec![member(100.0, 1, 77)], Tick::ZERO);
+        assert!(img.get(100, 150)[3] > 0.9);
+        for (pos, scale, rot, stagger, order) in [
+            (Vec2::new(f64::NAN, f64::INFINITY), f64::NAN, f64::INFINITY, f64::NAN, 9_999),
+            (Vec2::new(1e300, -1e300), 1e12, -1e12, 1e12, 3),
+            (Vec2::new(0.0, 0.0), 0.0, 0.0, -5.0, 2),
+        ] {
+            let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+            set(&mut g, "position", ParamValue::Vec2(pos));
+            set(&mut g, "scale", ParamValue::Float(scale));
+            set(&mut g, "rotation", ParamValue::Float(rot));
+            set(&mut g, "stagger", ParamValue::Float(stagger));
+            g.params.get_mut("stagger_order").unwrap().value = ParamValue::Choice(order);
+            let layers = vec![member(100.0, 1, 9), member(300.0, 2, 9), g];
+            for t in [Tick(i64::MIN), Tick::ZERO, Tick(i64::MAX)] {
+                let _ = draw_at(layers.clone(), t);
+                let it = graphic_item(layers.clone());
+                let _ = render_graphic_tight(&it, t, (400, 300), &Affine::IDENTITY, 400, 300);
+            }
+        }
+        // a group never takes another group in, and nobody's uid 0 makes a group
+        let mut g2 = group_layer(8, Vec2::new(0.0, 0.0));
+        g2.layer.get_or_insert_with(Default::default).group = 9;
+        assert_eq!(cfa4_project::graphic::layer_group(&g2), 0);
+        let mut g0 = group_layer(0, Vec2::new(0.0, 0.0));
+        set(&mut g0, "opacity", ParamValue::Float(0.0));
+        let img = draw_at(vec![member(100.0, 1, 0), g0], Tick::ZERO);
+        assert!(img.get(100, 150)[3] > 0.9);
+    }
+
+    fn camera(set_up: impl FnOnce(&mut EffectInstance)) -> EffectInstance {
+        let mut c = cfa4_project::graphic::new_camera_layer(Vec2::new(200.0, 150.0));
+        set_up(&mut c);
+        c
+    }
+
+    fn at_depth(x: f64, depth: f64) -> EffectInstance {
+        let mut e = member(x, 0, 0);
+        set(&mut e, "depth", ParamValue::Float(depth));
+        e
+    }
+
+    #[test]
+    fn the_camera_sees_layers_at_their_depth_in_perspective() {
+        let ink = |img: &Image| ink_box(img).unwrap();
+        // a camera that has not moved changes nothing, nor does Depth without a camera
+        let plain = draw_at(vec![member(100.0, 0, 0)], Tick::ZERO);
+        assert_eq!(draw_at(vec![member(100.0, 0, 0), camera(|_| {})], Tick::ZERO).px, plain.px);
+        assert_eq!(draw_at(vec![at_depth(100.0, 1000.0)], Tick::ZERO).px, plain.px);
+        // twice the Perspective Distance away: half size, half as far from the centre
+        // (the 40 px square at x 80..120 → 20 px at 140..160)
+        let far = ink(&draw_at(vec![at_depth(100.0, 1000.0), camera(|_| {})], Tick::ZERO));
+        assert!(far[0].abs_diff(140) <= 1 && far[2].abs_diff(159) <= 1 && far[1].abs_diff(140) <= 1, "{far:?}");
+        // parallax: the camera looks 100 px to the right; the near layer moves 100 px left, the far one 50
+        let pan =
+            |depth: f64| ink(&draw_at(vec![at_depth(200.0, depth), camera(|c| set(c, "position", ParamValue::Vec2(Vec2::new(300.0, 150.0))))], Tick::ZERO));
+        assert!(pan(0.0)[0].abs_diff(80) <= 1, "{:?}", pan(0.0));
+        assert!(pan(1000.0)[0].abs_diff(140) <= 1, "{:?}", pan(1000.0));
+        // a dolly: Z Position 500 brings a layer at Depth 0 to half the distance, twice the size
+        let near = ink(&draw_at(vec![at_depth(200.0, 0.0), camera(|c| set(c, "cam_z", ParamValue::Float(500.0)))], Tick::ZERO));
+        assert!((near[2] - near[0]).abs_diff(79) <= 2, "{near:?}");
+        // a roll turns the view: 90° turns a layer right of the centre to above it
+        let rolled = ink(&draw_at(vec![at_depth(300.0, 0.0), camera(|c| set(c, "rotation", ParamValue::Float(90.0)))], Tick::ZERO));
+        assert!(rolled[1] < 100 && rolled[0].abs_diff(180) <= 1, "{rolled:?}");
+        // at or behind the camera a layer is not drawn
+        assert!(ink_box(&draw_at(vec![at_depth(200.0, -1000.0), camera(|_| {})], Tick::ZERO)).is_none());
+        assert!(ink_box(&draw_at(vec![at_depth(200.0, -5000.0), camera(|_| {})], Tick::ZERO)).is_none());
+        // a hidden camera is no camera
+        let mut off = camera(|c| set(c, "cam_z", ParamValue::Float(500.0)));
+        off.enabled = false;
+        assert_eq!(draw_at(vec![member(100.0, 0, 0), off], Tick::ZERO).px, plain.px);
+        // a group's Depth carries its layers; the GPU path's tight image agrees
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "depth", ParamValue::Float(1000.0));
+        let layers = vec![member(100.0, 1, 9), g, camera(|_| {})];
+        let grouped = ink(&draw_at(layers.clone(), Tick::ZERO));
+        assert_eq!(grouped, far);
+        let it = graphic_item(layers);
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        assert!(tight.get(150 - x as usize, 150 - y as usize)[3] > 0.9);
+    }
+
+    #[test]
+    fn a_camera_with_hostile_values_never_panics() {
+        for (pos, rot, z, dist, depth) in [
+            (Vec2::new(f64::NAN, f64::INFINITY), f64::NAN, f64::NAN, f64::NAN, f64::NAN),
+            (Vec2::new(1e300, -1e300), 1e12, 1e12, 0.0, -1e12),
+            (Vec2::new(0.0, 0.0), 0.0, -1e300, 1e300, 1e300),
+            (Vec2::new(200.0, 150.0), 0.0, 999.0, 50.0, 0.0),
+        ] {
+            let cam = camera(|c| {
+                set(c, "position", ParamValue::Vec2(pos));
+                set(c, "rotation", ParamValue::Float(rot));
+                set(c, "cam_z", ParamValue::Float(z));
+                set(c, "persp_distance", ParamValue::Float(dist));
+            });
+            let layers = vec![at_depth(100.0, depth), at_depth(300.0, 0.0), cam.clone(), cam];
+            for t in [Tick(i64::MIN), Tick::ZERO, Tick(i64::MAX)] {
+                let _ = draw_at(layers.clone(), t);
+                let it = graphic_item(layers.clone());
+                let _ = render_graphic_tight(&it, t, (400, 300), &Affine::IDENTITY, 400, 300);
+            }
+        }
+        // a camera is never in a group
+        let mut c = camera(|_| {});
+        c.layer.get_or_insert_with(Default::default).group = 9;
+        assert_eq!(cfa4_project::graphic::layer_group(&c), 0);
     }
 }

@@ -562,10 +562,10 @@ fn merge_clips(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let q = pr.sequence_mut(sid).ok_or(EngineError::NoSequence)?;
         for (t, it) in q.video_tracks.iter_mut().zip(v_items) {
-            t.items.push(it);
+            t.items.push(it.into());
         }
         for (t, it) in q.audio_tracks.iter_mut().zip(a_items) {
-            t.items.push(it);
+            t.items.push(it.into());
         }
         q.merged = Some(MergedClip { video, audio: audio_items.iter().map(|&i| clips[i].item).collect(), sync: method.name().into() });
         q.check().map_err(EngineError::Other)?;
@@ -648,7 +648,7 @@ fn create_multicam(s: &mut Session, p: &Value) -> Result<Value> {
         {
             let q = pr.sequence_mut(sid).ok_or(EngineError::NoSequence)?;
             for (kind, idx, it) in placed {
-                q.tracks_mut(kind)[idx].items.push(it);
+                q.tracks_mut(kind)[idx].items.push(it.into());
             }
             for cam in &cameras {
                 if let Some(vt) = cam.video_track.and_then(|id| q.video_tracks.iter_mut().find(|x| x.id == id)) {
@@ -692,7 +692,8 @@ pub fn multicam_clip_at(s: &Session, t: Tick) -> Option<(TrackId, TrackItem)> {
     let q = s.active_sequence()?;
     let tg = s.targeting().targeted;
     let at = |tr: &Track| tr.item_at(t).filter(|i| i.multicam.is_some_and(|m| m.enabled) && s.project.sequence(i.item).is_some()).cloned();
-    let order: Vec<&Track> = if s.state.multicam_view.top_down { q.video_tracks.iter().rev().collect() } else { q.video_tracks.iter().collect() };
+    let order: Vec<&Track> =
+        if s.state.multicam_view.top_down { q.video_tracks.iter().rev().map(|t| &**t).collect() } else { q.video_tracks.iter().map(|t| &**t).collect() };
     let targeted = order.iter().filter(|tr| tg.contains(&tr.id)).find_map(|tr| at(tr).map(|i| (tr.id, i)));
     targeted.or_else(|| order.iter().find_map(|tr| at(tr).map(|i| (tr.id, i))))
 }
@@ -808,7 +809,7 @@ fn flatten(s: &mut Session, p: &Value) -> Result<Value> {
     for (k, ts) in [(TrackKind::Video, &q.video_tracks), (TrackKind::Audio, &q.audio_tracks)] {
         for (ti, t) in ts.iter().enumerate() {
             for it in t.items.iter().filter(|i| clips.contains(&i.id) && i.multicam.is_some_and(|m| m.enabled)) {
-                targets.push((k, ti, it.clone()));
+                targets.push((k, ti, (**it).clone()));
             }
         }
     }
@@ -833,7 +834,7 @@ fn flatten(s: &mut Session, p: &Value) -> Result<Value> {
         for k in have..need_a {
             let id = TrackId(pr.alloc_id());
             if let Some(q) = pr.sequence_mut(seq_id) {
-                q.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", k + 1)));
+                q.audio_tracks.push(Track::new(id, TrackKind::Audio, format!("Audio {}", k + 1)).into());
             }
         }
         let new_ids = seq_edit(pr, seq_id, &media, |seq, ctx| {

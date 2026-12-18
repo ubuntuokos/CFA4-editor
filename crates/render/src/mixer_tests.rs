@@ -84,7 +84,7 @@ fn audio_clips_from_one_container_mix_distinct_streams() {
     for stream in 0..2 {
         let mut clip = p.make_track_item(id, TrackKind::Audio, Tick::ZERO, TimeRange::new(Tick::ZERO, Tick(TICKS_PER_SECOND)), FrameRate::FPS_24).unwrap();
         clip.audio_stream = stream;
-        p.sequence_mut(seq).unwrap().audio_tracks[stream].items.push(clip);
+        p.sequence_mut(seq).unwrap().audio_tracks[stream].items.push(clip.into());
     }
     let buffer = crate::audio::mix_sequence(&p, p.sequence(seq).unwrap(), 0, 32, &map);
     assert!(buffer.channels.iter().all(|c| c.iter().all(|&v| close(v, 0.125, 1e-6))));
@@ -435,7 +435,7 @@ fn audio_transition_on_a_cut_crossfades_through_the_handles() {
     };
     r.track(1).items.clear();
     let t0 = r.track(0);
-    t0.items = vec![a, b];
+    t0.items = vec![a.into(), b.into()];
     t0.transitions.push(tr);
     // the incoming clip plays media sample 96 000 at the cut (sample 48 000)
     let b_at = |s: i64| ramp(s + 48_000, 0);
@@ -623,6 +623,22 @@ fn a_71_source_plays_as_71_on_71_and_712_tracks_and_mixes() {
 }
 
 #[test]
+fn a_71_source_plays_on_a_714_mix_with_silent_heights() {
+    let mut r = Rig::with_channels(&[chan_dc], 8);
+    r.track(0).channels = AudioChannels::Surround71;
+    r.p.sequence_mut(r.seq).unwrap().settings.audio_master = AudioChannels::Surround714;
+    let m = mix_all(&r, 0, 256);
+    assert_eq!(m.len(), 12);
+    for (c, want) in [0.1, 0.2, 0.3, 0.4, 0.7, 0.8, 0.5, 0.6, 0.0, 0.0, 0.0, 0.0].into_iter().enumerate() {
+        assert!(close(m[c][17], want, 1e-6), "7.1.4 channel {c} = {}", m[c][17]);
+    }
+    // the meters: one per channel of the Mix
+    let live = LiveMix::new();
+    mix_graph(&r.p, r.p.sequence(r.seq).unwrap(), 0, 256, &r.map, Some(&live));
+    assert_eq!(live.take_meters().get(&crate::mixer::MASTER).map(Vec::len), Some(12));
+}
+
+#[test]
 fn stereo_and_51_tracks_pan_into_a_712_mix() {
     use cfa4_project::mixer::{LANE_PAN51_X, LANE_PAN51_Y};
     // a stereo track at the default puck: L → L, R → R, nothing else
@@ -736,7 +752,7 @@ fn a_sequence_nested_in_itself_mixes_to_an_end() {
     // a holds itself and b; b holds a
     for (outer, inner) in [(a, a), (a, b), (b, a)] {
         let it = p.make_track_item(inner, TrackKind::Audio, Tick::ZERO, second, rate).unwrap();
-        p.sequence_mut(outer).unwrap().audio_tracks[0].items.push(it);
+        p.sequence_mut(outer).unwrap().audio_tracks[0].items.push(it.into());
     }
     let seq = p.sequence(a).unwrap();
     let out = mix_graph(&p, seq, 0, 4800, &SourceMap::default(), None);
@@ -807,10 +823,10 @@ fn nested_tone(inner_rate: u32) -> (Project, ItemId, SourceMap, Arc<Tone>) {
     map.0.insert(media, tone.clone());
     let inner = p.new_sequence("inner", SequenceSettings { sample_rate: inner_rate, ..SequenceSettings::default() }, 1, 1, None);
     let clip = p.make_track_item(media, TrackKind::Audio, Tick::ZERO, ten, FrameRate::FPS_24).unwrap();
-    p.sequence_mut(inner).unwrap().audio_tracks[0].items.push(clip);
+    p.sequence_mut(inner).unwrap().audio_tracks[0].items.push(clip.into());
     let outer = p.new_sequence("outer", SequenceSettings { sample_rate: 48_000, ..SequenceSettings::default() }, 1, 1, None);
     let nest = p.make_track_item(inner, TrackKind::Audio, Tick::ZERO, ten, FrameRate::FPS_24).unwrap();
-    p.sequence_mut(outer).unwrap().audio_tracks[0].items.push(nest);
+    p.sequence_mut(outer).unwrap().audio_tracks[0].items.push(nest.into());
     (p, outer, map, tone)
 }
 

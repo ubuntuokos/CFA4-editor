@@ -48,7 +48,7 @@ fn scene(demo: DemoScene) -> (Arc<Project>, ItemId, SourceMap) {
     );
     let mut ti = p.make_track_item(id, TrackKind::Video, Tick::ZERO, TimeRange::new(Tick::ZERO, RATE.tick_of(48)), RATE).unwrap();
     ti.scale_to_frame = true;
-    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti);
+    p.sequence_mut(seq).unwrap().video_tracks[0].items.push(ti.into());
     let mut map = SourceMap::default();
     map.0.insert(id, Arc::new(src) as SharedSource);
     (Arc::new(p), seq, map)

@@ -547,6 +547,8 @@ fn used_items(p: &Project) -> BTreeSet<ItemId> {
             for t in q.all_tracks() {
                 for i in &t.items {
                     used.insert(i.item);
+                    // pictures and videos shown inside a graphic's media layers
+                    used.extend(cfa4_project::graphic::media_items(&i.effects));
                 }
             }
             if let Some(m) = &q.merged {
@@ -1236,6 +1238,7 @@ fn parse_format(f: &str) -> Option<AudioChannels> {
         "5.1" | "surround51" | "surround" => Some(AudioChannels::Surround51),
         "7.1" | "surround71" => Some(AudioChannels::Surround71),
         "7.1.2" | "surround712" => Some(AudioChannels::Surround712),
+        "7.1.4" | "surround714" => Some(AudioChannels::Surround714),
         "adaptive" => Some(AudioChannels::Adaptive),
         _ => None,
     }

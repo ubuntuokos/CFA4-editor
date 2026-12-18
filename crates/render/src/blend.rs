@@ -259,36 +259,45 @@ pub fn composite_at(dst: &mut Image, src: &Image, x0: usize, y0: usize, opacity:
         for rx in 0..cw {
             let x = x0 + rx;
             let (i, j) = (x * 4, rx * 4);
-            let mut sp = [s[j] * opacity, s[j + 1] * opacity, s[j + 2] * opacity, s[j + 3] * opacity];
-            let sa = sp[3];
-            if sa <= 0.0 {
-                continue;
+            let sp = [s[j] * opacity, s[j + 1] * opacity, s[j + 2] * opacity, s[j + 3] * opacity];
+            if let Some(d) = d.get_mut(i..i + 4) {
+                mix_px(d, sp, x, y, mode);
             }
-            if mode == Blend::Dissolve {
-                if hash2(x, y) >= sa {
-                    continue;
-                }
-                sp = [sp[0] / sa, sp[1] / sa, sp[2] / sa, 1.0];
-            }
-            let da = d[i + 3];
-            if mode == Blend::Normal || mode == Blend::Dissolve || da <= 0.0 {
-                let k = 1.0 - sp[3];
-                for c in 0..4 {
-                    d[i + c] = sp[c] + d[i + c] * k;
-                }
-                continue;
-            }
-            let sa = sp[3];
-            let cs = [linear_to_srgb(sp[0] / sa), linear_to_srgb(sp[1] / sa), linear_to_srgb(sp[2] / sa)];
-            let cb = [linear_to_srgb(d[i] / da), linear_to_srgb(d[i + 1] / da), linear_to_srgb(d[i + 2] / da)];
-            let bl = blend_rgb(mode, cb, cs);
-            for c in 0..3 {
-                let mixed = srgb_to_linear(bl[c].clamp(0.0, 1.0));
-                d[i + c] = sp[c] * (1.0 - da) + d[i + c] * (1.0 - sa) + sa * da * mixed;
-            }
-            d[i + 3] = sa + da - sa * da;
         }
     });
+}
+
+/// Mix one premultiplied linear source pixel `sp` into destination pixel `d` (premultiplied
+/// linear RGBA) with `mode`; (`x`, `y`) is the pixel's place, for the dissolve pattern.
+#[inline]
+pub fn mix_px(d: &mut [f32], mut sp: [f32; 4], x: usize, y: usize, mode: Blend) {
+    let sa = sp[3];
+    if sa <= 0.0 || d.len() < 4 {
+        return;
+    }
+    if mode == Blend::Dissolve {
+        if hash2(x, y) >= sa {
+            return;
+        }
+        sp = [sp[0] / sa, sp[1] / sa, sp[2] / sa, 1.0];
+    }
+    let da = d[3];
+    if mode == Blend::Normal || mode == Blend::Dissolve || da <= 0.0 {
+        let k = 1.0 - sp[3];
+        for c in 0..4 {
+            d[c] = sp[c] + d[c] * k;
+        }
+        return;
+    }
+    let sa = sp[3];
+    let cs = [linear_to_srgb(sp[0] / sa), linear_to_srgb(sp[1] / sa), linear_to_srgb(sp[2] / sa)];
+    let cb = [linear_to_srgb(d[0] / da), linear_to_srgb(d[1] / da), linear_to_srgb(d[2] / da)];
+    let bl = blend_rgb(mode, cb, cs);
+    for c in 0..3 {
+        let mixed = srgb_to_linear(bl[c].clamp(0.0, 1.0));
+        d[c] = sp[c] * (1.0 - da) + d[c] * (1.0 - sa) + sa * da * mixed;
+    }
+    d[3] = sa + da - sa * da;
 }
 
 #[cfg(test)]
