@@ -17,6 +17,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod components;
+pub mod deck_rule;
 pub mod state;
 pub mod sys;
 
@@ -41,6 +42,7 @@ pub fn program(name: &str) -> Option<&'static str> {
     match name {
         "gpasswd" => Some("/usr/bin/gpasswd"),
         "apt-get" => Some("/usr/bin/apt-get"),
+        "udevadm" => Some("/usr/bin/udevadm"),
         _ => None,
     }
 }
@@ -53,6 +55,9 @@ pub fn allowed(argv: &[String]) -> bool {
         ["apt-get", "install", "-y", "--no-install-recommends", pkgs @ ..] | ["apt-get", "remove", "-y", pkgs @ ..] => {
             !pkgs.is_empty() && pkgs.iter().all(|p| PACKAGES.contains(p))
         }
+        // the deck udev rule (AC-12): internal steps with a fixed file and content, and the reloads
+        ["udev-rule", "install" | "remove"] => true,
+        ["udevadm", "control", "--reload-rules"] | ["udevadm", "trigger", "--subsystem-match=hidraw", "--action=add"] => true,
         _ => false,
     }
 }
@@ -73,6 +78,14 @@ impl Runner for SystemRunner {
             return Err(format!("command not on the helper's list: {}", argv.join(" ")));
         }
         let name = argv.first().ok_or("empty command")?;
+        if name == "udev-rule" {
+            let root = Path::new("/");
+            return match argv.get(1).map(String::as_str) {
+                Some("install") => deck_rule::install(root),
+                Some("remove") => deck_rule::remove(root),
+                _ => Err("unknown udev-rule step".into()),
+            };
+        }
         let prog = program(name).ok_or_else(|| format!("unknown program {name}"))?;
         let out = std::process::Command::new(prog)
             .args(argv.iter().skip(1))
@@ -192,6 +205,7 @@ fn undo_verb(component: &str) -> Option<&'static str> {
     match component {
         GPU_ACCESS => Some("disable"),
         VAAPI_DRIVERS => Some("uninstall"),
+        components::DECK_RULE => Some("disable"),
         _ => None,
     }
 }
