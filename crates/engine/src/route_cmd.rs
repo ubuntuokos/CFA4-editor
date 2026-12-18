@@ -71,15 +71,22 @@ fn describe(saved: &Preferences, warning: Option<String>, applied: Option<&Prefe
     })
 }
 
-fn parse_preference(cmd: &str, text: &str, inventory: &Inventory) -> Result<Preference> {
+fn parse_preference(cmd: &str, family: Family, text: &str, inventory: &Inventory) -> Result<Preference> {
     match text {
         "auto" => Ok(Preference::Automatic),
         "cpu" => Ok(Preference::CpuOnly),
         other => {
             let id = DeviceId::new(other).map_err(|_| bad(cmd, "`preference` is auto, cpu or a device id"))?;
+            // The decoder opens the first device of its vendor (VA-API render node, CUDA device 0)
+            // whatever the router records, so a device choice for it would report a route the
+            // decoder does not take; until the decoder opens the chosen device only auto and cpu
+            // are accepted for it. An NPU serves the AI family only.
+            if family == Family::CodecDecode {
+                return Err(bad(cmd, "for codec_decode `preference` is auto or cpu (the decoder opens the first device of its vendor)"));
+            }
             match inventory.get(&id) {
-                Some(d) if d.kind != DeviceKind::Cpu => Ok(Preference::Device(id)),
-                _ => Err(bad(cmd, format!("no such device: {other}"))),
+                Some(d) if d.kind == DeviceKind::Gpu => Ok(Preference::Device(id)),
+                _ => Err(bad(cmd, format!("no such GPU: {other}"))),
             }
         }
     }
@@ -96,12 +103,19 @@ fn query_at(file: &Path) -> Value {
 }
 
 fn set_at(cmd: &str, file: &Path, p: &Value, inventory: &Inventory) -> Result<()> {
-    let (mut prefs, _) = Preferences::load_user_file(file);
+    let (mut prefs, warning) = Preferences::load_user_file(file);
+    if let Some(w) = warning {
+        // saving now would replace the user's file with the defaults and the new choice
+        return Err(bad(cmd, format!("the preferences file {} was not changed: {w}; fix or delete it", file.display())));
+    }
     let mut changed = false;
+    if p.get("family").is_some() && str_p(p, "family").is_none() {
+        return Err(bad(cmd, "`family` is text: display or codec_decode"));
+    }
     if let Some(key) = str_p(p, "family") {
         let family = Family::from_key(key).filter(|f| FAMILIES.contains(f)).ok_or_else(|| bad(cmd, "`family` is display or codec_decode"))?;
         let text = str_p(p, "preference").ok_or_else(|| bad(cmd, "need `preference`: auto, cpu or a device id"))?;
-        prefs.set(family, parse_preference(cmd, text, inventory)?);
+        prefs.set(family, parse_preference(cmd, family, text, inventory)?);
         changed = true;
     }
     if let Some(on) = bool_p(p, "allowVendorLocked") {
@@ -157,6 +171,8 @@ mod tests {
         set_at("t", &file, &json!({"family": "display", "preference": "gpu:renderd129"}), &inv).unwrap();
         set_at("t", &file, &json!({"family": "codec_decode", "preference": "cpu"}), &inv).unwrap();
         set_at("t", &file, &json!({"allowVendorLocked": false}), &inv).unwrap();
+        // a device for the decoder is not offered until the decoder opens it
+        assert!(set_at("t", &file, &json!({"family": "codec_decode", "preference": "gpu:renderd129"}), &inv).is_err());
         let (saved, warning) = Preferences::load_user_file(&file);
         assert!(warning.is_none() && !saved.allow_vendor_locked);
         assert_eq!((preference_text(&saved.display), preference_text(&saved.codec_decode)), ("gpu:renderd129".to_string(), "cpu".to_string()));
@@ -186,6 +202,8 @@ mod tests {
             json!({"family": "display", "preference": "cpu:cpu0"}),
             json!({"family": "display", "preference": "GPU 0"}),
             json!({"family": "display", "preference": 7}),
+            json!({"family": 7, "preference": "cpu", "allowVendorLocked": false}),
+            json!({"family": "codec_decode", "preference": "gpu:renderd128"}),
         ] {
             assert!(set_at("t", &file, &bad, &inv).is_err(), "{bad}");
         }
@@ -194,14 +212,22 @@ mod tests {
     }
 
     #[test]
-    fn a_bad_file_is_reported_and_replaced_by_the_next_choice() {
+    fn a_bad_file_is_reported_and_not_overwritten() {
         let file = tmp("badfile");
         std::fs::create_dir_all(file.parent().unwrap()).unwrap();
         std::fs::write(&file, "{").unwrap();
         let (saved, warning) = Preferences::load_user_file(&file);
         assert!(describe(&saved, warning, None, &Inventory::default())["warning"].is_string());
-        set_at("t", &file, &json!({"family": "display", "preference": "cpu"}), &Inventory::default()).unwrap();
-        assert!(Preferences::load_user_file(&file).1.is_none());
+        assert!(set_at("t", &file, &json!({"family": "display", "preference": "cpu"}), &Inventory::default()).is_err());
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), "{");
         let _ = std::fs::remove_dir_all(file.parent().unwrap());
+    }
+
+    #[test]
+    fn an_npu_is_not_a_display_choice() {
+        let file = tmp("npu");
+        let npu = Device { id: DeviceId::new("npu:accel0").unwrap(), kind: DeviceKind::Npu, ..gpu("x") };
+        let inv = Inventory::new([npu]);
+        assert!(set_at("t", &file, &json!({"family": "display", "preference": "npu:accel0"}), &inv).is_err());
     }
 }

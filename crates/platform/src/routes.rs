@@ -247,6 +247,12 @@ fn real_probes() -> Probes {
     }
 }
 
+/// Whether the user chose one GPU for the `display` family (not Automatic, not CPU only): the
+/// compositor then opens that GPU even where NVDEC decodes on another one.
+pub fn display_device_chosen() -> bool {
+    cfa4_route::report::snapshot().preferences.is_some_and(|p| matches!(p.get(Family::Display), Preference::Device(_)))
+}
+
 /// This process's routes, made on first use and published to `cfa4_route::report`. `None` only
 /// when the shipped table itself cannot be read (a build error the router tests catch): then no
 /// hardware decoder is registered (CFA4's decoders run) and NVENC decides alone, as before the
@@ -264,7 +270,10 @@ pub fn current() -> Option<&'static Routes> {
             }
             cfa4_route::report::publish_inventory(inventory.clone());
             let user = user_preferences();
-            cfa4_route::report::publish_preferences(user.clone());
+            // what is published is what the routes are made with: encoding stays on Automatic
+            let mut applied = user.clone();
+            applied.set(Family::CodecEncode, Preference::Automatic);
+            cfa4_route::report::publish_preferences(applied);
             cfa4_route::report::publish_rocm(cfa4_route::rocm::probe(std::path::Path::new("/")));
             let routes = table().and_then(|t| route_with(t, inventory, real_probes(), user));
             match routes {
