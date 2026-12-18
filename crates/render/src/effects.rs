@@ -354,6 +354,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
         "hsl_qualifier" => hsl_qualifier(img, e, cx),
+        "channel_matte" => channel_matte(img, e, cx),
         "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
@@ -1088,6 +1089,55 @@ pub(crate) fn hsl_qualifier(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>)
                     p[c] *= k;
                 }
                 p[3] = na;
+            }
+        }
+    });
+}
+
+/// Channel Matte: the layer's alpha becomes one channel (Alpha, Red, Green, Blue or Luma) of another
+/// layer (Video 1-4), mapped through the layer-to-output transform. Channels are taken straight (unpremultiplied)
+/// in the display signal, so a grey matte of 0.5 means half alpha. `Alpha Channel` shows the matte as a grey
+/// picture. Missing environment or matte, or `None`, leaves the layer unchanged. Own implementation (B6 H-2).
+pub(crate) fn channel_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "matte") as usize;
+    if idx == 0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(matte) = env.track(idx - 1) else { return };
+    let (chan, reverse, show) = (choice(e, "channel"), b(e, "reverse"), choice(e, "output") == 1);
+    let m = env.layer_to_output();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = matte.sample_bilinear(o.x as f32, o.y as f32);
+            let a = s[3];
+            let un = if a > 1e-6 { [s[0] / a, s[1] / a, s[2] / a] } else { [0.0; 3] };
+            let mut v = match chan {
+                0 => a,
+                1 => enc(un)[0],
+                2 => enc(un)[1],
+                3 => enc(un)[2],
+                _ => enc([luma709(un[0], un[1], un[2]); 3])[0],
+            };
+            if !v.is_finite() {
+                v = 0.0;
+            }
+            v = v.clamp(0.0, 1.0);
+            if reverse {
+                v = 1.0 - v;
+            }
+            let px = &mut row[x * 4..x * 4 + 4];
+            if px.iter().any(|q| !q.is_finite()) {
+                px.fill(0.0);
+            } else if show {
+                let g = dec([v, v, v]);
+                px.copy_from_slice(&[g[0], g[1], g[2], 1.0]);
+            } else {
+                for c in px.iter_mut() {
+                    *c *= v;
+                }
             }
         }
     });

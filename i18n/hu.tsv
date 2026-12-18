@@ -6371,3 +6371,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
 	Object View	Objektumnézet
 	{objects} objects, {beds} bed channels	{objects} objektum, {beds} ágycsatorna
+	Channel Matte	Csatorna-matte
+	Matte Channel	Matte-csatorna
