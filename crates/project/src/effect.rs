@@ -286,6 +286,7 @@ pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "spill_suppress",
     "hsl_qualifier",
+    "channel_matte",
     "difference_matte",
     "inner_outer_matte",
     "translucent_key",
@@ -1031,6 +1032,17 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),
+        video(
+            "channel_matte",
+            "Channel Matte",
+            KEYING,
+            vec![
+                ch("matte", "Matte", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("channel", "Matte Channel", &["Alpha", "Red", "Green", "Blue", "Luma"], 0),
+                b("reverse", "Reverse", false),
+                ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
         video(
             "inner_outer_matte",
             "Inner/Outer Matte",
