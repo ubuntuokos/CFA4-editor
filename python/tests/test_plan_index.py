@@ -201,6 +201,18 @@ def test_an_expiry_compares_utc_instants_across_the_dst_fall_back(tmp_path: Path
     assert CHECK.valid_exceptions(root, "cfa4-plan-index", 42, second_pass) == ([], [])
 
 
+def test_an_expiry_below_year_one_is_inactive_and_skipped(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(
+        root,
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 0001-01-01 00:00\n"
+        "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(root, "cfa4-plan-index", 42, now)
+    assert errors == [] and [e.target for e in active] == ["#42/cfa4-plan-index"]
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")

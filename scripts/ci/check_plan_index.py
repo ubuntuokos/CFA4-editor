@@ -243,6 +243,14 @@ def _target_matches(target: str, check_name: str, pr: int | None) -> bool:
     return target == check_name
 
 
+def _utc_instant(value: datetime) -> datetime | None:
+    """The UTC instant of `value`, or None when it falls below year 1 (always in the past)."""
+    try:
+        return value.astimezone(UTC)
+    except OverflowError:
+        return None
+
+
 def valid_exceptions(
     root: Path, check_name: str, pr: int | None, now: datetime | None = None
 ) -> tuple[list[str], list[ExceptionEntry]]:
@@ -254,12 +262,14 @@ def valid_exceptions(
     if now is None:
         now = datetime.now(TIMEZONE)
     # Compare instants in UTC: equal tzinfo objects would otherwise compare wall times and ignore fold.
-    now_utc = now.astimezone(UTC)
-    active = [
-        e
-        for e in entries
-        if e.expires.astimezone(UTC) > now_utc and _target_matches(e.target, check_name, pr)
-    ]
+    now_utc = _utc_instant(now)
+    if now_utc is None:
+        return errors, []
+    active = []
+    for e in entries:
+        expires_utc = _utc_instant(e.expires)
+        if expires_utc is not None and expires_utc > now_utc and _target_matches(e.target, check_name, pr):
+            active.append(e)
     return errors, active
 
 
