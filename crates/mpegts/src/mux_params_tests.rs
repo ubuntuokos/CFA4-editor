@@ -375,29 +375,31 @@ fn the_pcr_does_not_wait_for_a_packet_of_its_own_pid() {
     assert!(gap <= 41.0, "PCR every {gap} ms");
 }
 
-/// Long-GOP copy (SCE-001 audit 4.2/10, P2a.2 point 7): the audio of a source arrives only after
-/// 70 MiB of video, more than the 64 MiB queue limit. Measured result: the order across streams is
-/// kept, because the packet scheduler holds the video back until the stalled stream has a unit
-/// (the units that pass the queue limit wait in the per-stream send queues); the queue limit does
-/// not bound the memory in that case, which is a separate finding (see the PR).
-#[test]
-fn a_stalled_stream_does_not_break_the_decode_time_order() {
+/// The video of a long-GOP copy (`pics` pictures of 1 MiB) comes first, the audio of the same
+/// time only after it. Returns the muxed bytes, or the error of the first write that failed.
+fn stalled_audio(pics: i64) -> MuxResult<Vec<u8>> {
     let streams = [MuxCodec::Mpeg2Video, MuxCodec::AacAdts];
-    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &TsParams::default()).unwrap();
-    const PICS: i64 = 70;
-    for k in 0..PICS {
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &TsParams::default())?;
+    for k in 0..pics {
         let frame = mpeg2_frame(if k % 25 == 0 { 1 } else { 2 }, k as u16 % 5, false, 1 << 20);
-        m.write(0, &frame, 63_000 + k * FRAME, None, k % 25 == 0).unwrap();
+        m.write(0, &frame, 63_000 + k * FRAME, None, k % 25 == 0)?;
     }
-    // the audio of the same 2.8 s arrives only now
     let mut t = 63_000 - 1920;
     let mut a = 0u8;
-    while t < 63_000 + PICS * FRAME {
-        m.write(1, &adts_frame(a), t, None, true).unwrap();
+    while t < 63_000 + pics * FRAME {
+        m.write(1, &adts_frame(a), t, None, true)?;
         t += 1920;
         a = a.wrapping_add(1);
     }
-    let out = m.finish().unwrap();
+    m.finish()
+}
+
+/// Long-GOP copy (SCE-001 audit 4.2/10, P2a.2 point 7). Measured: a stalled stream does not break
+/// the decode-time order, because the packet scheduler holds the video back until the stalled stream
+/// has a unit; the first audio frame (due first) goes out before the first picture.
+#[test]
+fn a_stalled_stream_does_not_break_the_decode_time_order() {
+    let out = stalled_audio(40).unwrap();
     let video_pid = TsParams::default().first_es_pid;
     let (mut video_units, mut first_audio) = (0usize, None);
     for (pid, start, _) in scan(&out) {
@@ -407,6 +409,13 @@ fn a_stalled_stream_does_not_break_the_decode_time_order() {
             first_audio = Some(video_units);
         }
     }
-    // the first audio frame is due before the first picture
     assert!(first_audio.is_some_and(|n| n <= 1), "video units ahead of the first audio: {first_audio:?}");
+}
+
+/// What waits for the stalled stream is bounded: past 64 MiB the write fails with an error that
+/// names the stream, instead of the memory growing without a limit.
+#[test]
+fn a_stream_stalled_past_the_queue_limit_is_an_error() {
+    let e = stalled_audio(70).unwrap_err().to_string();
+    assert!(e.contains("64 MiB") && e.contains("stream 1"), "{e}");
 }
