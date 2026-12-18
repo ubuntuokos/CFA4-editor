@@ -6079,3 +6079,23 @@ export.summary	Low	తక్కువ
 	Service name	సేవ పేరు
 	Service provider	సేవ ప్రదాత
 	Timestamps	టైమ్‌స్టాంపులు
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	విషయం
+	Saliency	ప్రాముఖ్యత
+	Face	ముఖం
+	Largest	అతిపెద్దది
+	Leftmost	అత్యంత ఎడమ
+	Rightmost	అత్యంత కుడి
+	Custom Aspect	అనుకూల నిష్పత్తి
+	Quick Clip Split Screen	త్వరిత క్లిప్ విభజిత తెర
+	Follow faces	ముఖాలను అనుసరించు
+	Auto Reframe keeps a face in the picture instead of the busiest area	ఆటో రీఫ్రేమ్ అత్యంత హడావిడి ప్రాంతం బదులు ఒక ముఖాన్ని చిత్రంలో ఉంచుతుంది
+	Top and bottom	పైన మరియు కింద
+	Split Screen	విభజిత తెర
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	రెండు భాగాల్లో ఇద్దరు వక్తలు: ఎంచుకున్న క్లిప్ (ఇద్దరి షాట్) లేదా ప్లేహెడ్ కింద ఉన్న క్లిప్
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	ఈ బిల్డ్‌లో ముఖ గుర్తింపు లేదు: ఆటో రీఫ్రేమ్ అత్యంత హడావిడి ప్రాంతాన్ని అనుసరిస్తుంది
+	Face model	ముఖ మోడల్
+	Download the face model	ముఖ మోడల్‌ను డౌన్‌లోడ్ చేయి
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	ముఖ మోడల్ ({kb} KB, {licence}) డౌన్‌లోడ్ కాలేదు: లైసెన్స్ చదివి, అంగీకరించి, డౌన్‌లోడ్ చేయండి.
+	Downloading the face model…	ముఖ మోడల్ డౌన్‌లోడ్ అవుతోంది…
+	The face model was downloaded.	ముఖ మోడల్ డౌన్‌లోడ్ అయింది.

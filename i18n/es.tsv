@@ -6088,3 +6088,23 @@
 	Keep Selection	Conservar selección
 	Remove Selection	Quitar selección
 	Matte View	Vista de mate
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Sujeto
+	Saliency	Prominencia
+	Face	Cara
+	Largest	La más grande
+	Leftmost	La de más a la izquierda
+	Rightmost	La de más a la derecha
+	Custom Aspect	Aspecto personalizado
+	Quick Clip Split Screen	Pantalla dividida del clip rápido
+	Follow faces	Seguir caras
+	Auto Reframe keeps a face in the picture instead of the busiest area	El reencuadre automático mantiene una cara en la imagen en lugar de la zona más activa
+	Top and bottom	Arriba y abajo
+	Split Screen	Pantalla dividida
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dos personas en las dos mitades: el clip elegido (un plano de dos) o el clip bajo el cabezal de reproducción
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Esta compilación no tiene detección de caras: el reencuadre automático sigue la zona más activa
+	Face model	Modelo de caras
+	Download the face model	Descargar el modelo de caras
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	El modelo de caras ({kb} KB, {licence}) no está descargado: lee la licencia, acéptala y descárgalo.
+	Downloading the face model…	Descargando el modelo de caras…
+	The face model was downloaded.	Se descargó el modelo de caras.

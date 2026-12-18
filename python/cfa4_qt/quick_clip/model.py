@@ -1,4 +1,4 @@
-"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §3, §5).
+"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and framing, F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §3, §5).
 
 Everything shown in the quick-mode window comes from the engine's ``quickClip.state``; this module
 turns that reply into plain values (a malformed or hostile reply gives an empty state, never an
@@ -35,6 +35,11 @@ CAPTION_STYLES: dict[str, str] = {
     "bold": N_("White, outlined"),
     "boxed": N_("White on a dark box"),
     "yellow": N_("Yellow, outlined"),
+}
+# the split-screen layouts (the engine's quickClip.splitScreen), the default first
+SPLIT_LAYOUTS: dict[str, str] = {
+    "stacked": N_("Top and bottom"),
+    "sideBySide": N_("Side by Side"),
 }
 DEFAULT_ZONE = "tiktok"
 # files the window takes from a drop or the Open dialog; anything else is left to the engine,
@@ -110,6 +115,8 @@ class QuickState:
     caption_track: int | None = None
     caption_style: str | None = None
     captions: tuple[CaptionLine, ...] = ()
+    # what the quick clip's Auto Reframe follows: "face", "saliency", or None without Auto Reframe
+    reframe_subject: str | None = None
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -153,6 +160,7 @@ def parse_state(result: Any) -> QuickState:
         caption_track=track,
         caption_style=style,
         captions=captions,
+        reframe_subject=subject if (subject := result.get("reframeSubject")) in ("face", "saliency") else None,
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -281,3 +289,23 @@ def launch_request(files: list[str]) -> tuple[str, dict[str, Any]]:
     if media:
         return "quickClip.newFromMedia", {"paths": media}
     return "quickClip.open", {}
+
+
+def split_request(layout: str, clip: int | None) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.splitScreen`` request: the chosen clip as a two-shot (none: the clip under
+    the playhead), in a known layout (anything else: the default)."""
+    params: dict[str, Any] = {"layout": layout if layout in SPLIT_LAYOUTS else next(iter(SPLIT_LAYOUTS))}
+    if clip is not None:
+        params["clips"] = [clip]
+    return "quickClip.splitScreen", params
+
+
+def face_model_plan(record: Any) -> str:
+    """What following faces needs first, from a ``face.model`` reply: ``"ready"`` (the model is
+    downloaded and this build runs it), ``"download"`` (the licence and the download first) or
+    ``"unavailable"`` (this build cannot run or fetch it: Auto Reframe keeps the saliency centre)."""
+    if not isinstance(record, dict) or record.get("detectorAvailable") is not True:
+        return "unavailable"
+    if record.get("installed") is True:
+        return "ready"
+    return "download" if record.get("downloadAvailable") is True else "unavailable"

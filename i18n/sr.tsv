@@ -6081,3 +6081,23 @@ export.summary	Low	низак
 	Keep Selection	Задржи избор
 	Remove Selection	Уклони избор
 	Matte View	Приказ подлоге
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Објекат
+	Saliency	Истакнутост
+	Face	Лице
+	Largest	Највеће
+	Leftmost	Крајње лево
+	Rightmost	Крајње десно
+	Custom Aspect	Прилагођени однос страница
+	Quick Clip Split Screen	Подељени екран брзог клипа
+	Follow faces	Прати лица
+	Auto Reframe keeps a face in the picture instead of the busiest area	Аутоматско прекадрирање држи лице у кадру уместо најживљег дела слике
+	Top and bottom	Горе и доле
+	Split Screen	Подељени екран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Два говорника у две половине: изабрани клип (кадар двоје) или клип испод главе за репродукцију
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ова верзија нема препознавање лица: аутоматско прекадрирање прати најживљи део слике
+	Face model	Модел лица
+	Download the face model	Преузми модел лица
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модел лица ({kb} KB, {licence}) није преузет: прочитај лиценцу, прихвати је и преузми га.
+	Downloading the face model…	Преузимање модела лица…
+	The face model was downloaded.	Модел лица је преузет.

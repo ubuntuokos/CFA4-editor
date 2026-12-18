@@ -7152,6 +7152,13 @@
   {
    "class": "other",
    "crate": "cfa4-render",
+   "kind": "trait",
+   "module": "vfx/temporal.rs",
+   "name": "FaceFinder"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
    "kind": "struct",
    "module": "vfx/temporal.rs",
    "name": "StabilizerPath"
@@ -12161,6 +12168,76 @@
   {
    "from": "cfa4-engine/quick_clip_fit.rs",
    "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "linear_to_srgb",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "par_ratio",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "sane_par",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "source_par",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "source_size",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "vfx",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reframe.rs",
+   "item": "TimeRange",
    "to": "cfa4-time"
   },
   {

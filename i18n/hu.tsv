@@ -6333,3 +6333,23 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Selection	Kijelölés megtartása
 	Remove Selection	Kijelölés eltávolítása
 	Matte View	Matte-nézet
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Alany
+	Saliency	Kiemeltség
+	Face	Arc
+	Largest	Legnagyobb
+	Leftmost	Bal szélső
+	Rightmost	Jobb szélső
+	Custom Aspect	Egyéni képarány
+	Quick Clip Split Screen	Gyors klip osztott képernyő
+	Follow faces	Arcok követése
+	Auto Reframe keeps a face in the picture instead of the busiest area	Az automatikus újrakeretezés egy arcot tart a képen a legmozgalmasabb terület helyett
+	Top and bottom	Fent és lent
+	Split Screen	Osztott képernyő
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Két beszélő a két képfélben: a kiválasztott klip (kettes plán) vagy a lejátszófej alatti klip
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ebben a változatban nincs arcfelismerés: az automatikus újrakeretezés a legmozgalmasabb területet követi
+	Face model	Arcmodell
+	Download the face model	Az arcmodell letöltése
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Az arcmodell ({kb} KB, {licence}) nincs letöltve: olvasd el a licencét, fogadd el, majd töltsd le.
+	Downloading the face model…	Az arcmodell letöltése…
+	The face model was downloaded.	Az arcmodell letöltve.

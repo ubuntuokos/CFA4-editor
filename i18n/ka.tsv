@@ -6084,3 +6084,23 @@ export.summary	Low	დაბალი
 	Keep Selection	მონიშვნის შენარჩუნება
 	Remove Selection	მონიშვნის მოცილება
 	Matte View	მატის ხედი
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	ობიექტი
+	Saliency	თვალსაჩინოობა
+	Face	სახე
+	Largest	უდიდესი
+	Leftmost	ყველაზე მარცხენა
+	Rightmost	ყველაზე მარჯვენა
+	Custom Aspect	საკუთარი პროპორცია
+	Quick Clip Split Screen	სწრაფი კლიპის გაყოფილი ეკრანი
+	Follow faces	სახეების თვალყურის დევნება
+	Auto Reframe keeps a face in the picture instead of the busiest area	ავტომატური ჩარჩოს მორგება კადრში სახეს ინარჩუნებს და არა ყველაზე დატვირთულ არეს
+	Top and bottom	ზემოთ და ქვემოთ
+	Split Screen	გაყოფილი ეკრანი
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	ორი მოსაუბრე ორ ნახევარში: არჩეული კლიპი (ორის კადრი) ან კლიპი დაკვრის კურსორის ქვეშ
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	ამ ვერსიაში სახის ამოცნობა არ არის: ავტომატური ჩარჩოს მორგება ყველაზე დატვირთულ არეს მიჰყვება
+	Face model	სახის მოდელი
+	Download the face model	სახის მოდელის ჩამოტვირთვა
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	სახის მოდელი ({kb} KB, {licence}) ჩამოტვირთული არ არის: წაიკითხეთ ლიცენზია, მიიღეთ და ჩამოტვირთეთ.
+	Downloading the face model…	მიმდინარეობს სახის მოდელის ჩამოტვირთვა…
+	The face model was downloaded.	სახის მოდელი ჩამოიტვირთა.

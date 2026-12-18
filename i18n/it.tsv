@@ -6081,3 +6081,23 @@
 	Keep Selection	Mantieni selezione
 	Remove Selection	Rimuovi selezione
 	Matte View	Vista matte
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Soggetto
+	Saliency	Salienza
+	Face	Volto
+	Largest	Il più grande
+	Leftmost	Il più a sinistra
+	Rightmost	Il più a destra
+	Custom Aspect	Proporzioni personalizzate
+	Quick Clip Split Screen	Schermo diviso della clip rapida
+	Follow faces	Segui i volti
+	Auto Reframe keeps a face in the picture instead of the busiest area	La ricomposizione automatica tiene un volto nell’inquadratura invece della zona più movimentata
+	Top and bottom	Sopra e sotto
+	Split Screen	Schermo diviso
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Due persone nelle due metà: la clip scelta (un piano a due) o la clip sotto l’indicatore di riproduzione
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Questa versione non rileva i volti: la ricomposizione automatica segue la zona più movimentata
+	Face model	Modello dei volti
+	Download the face model	Scarica il modello dei volti
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Il modello dei volti ({kb} KB, {licence}) non è scaricato: leggi la licenza, accettala e scaricalo.
+	Downloading the face model…	Download del modello dei volti…
+	The face model was downloaded.	Il modello dei volti è stato scaricato.

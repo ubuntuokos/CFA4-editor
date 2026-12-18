@@ -15,6 +15,9 @@ default = []
 whisper = ["cfa4-speech/whisper"]
 # Speech detection with the Silero VAD model (tract, CPU); the model is downloaded by the user.
 silero = ["cfa4-speech/silero"]
+# Face detection with the YuNet model (tract, CPU) for Auto Reframe's Face subject; the model is
+# downloaded by the user (CFA4-CFA3-CREATIVE-001 0.4 §3).
+yunet = ["cfa4-face/yunet"]
 # Speech-model downloads, run by the confined cfa4-fetch process (CFA4-SECURITY-001 D5): the
 # engine itself has no network code.
 speech-download = []
@@ -38,6 +41,7 @@ cfa4-gate = { workspace = true }
 cfa4-sfx = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
+cfa4-face = { workspace = true }
 cfa4-scopes = { workspace = true }
 cfa4-text = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
