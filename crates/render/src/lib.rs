@@ -31,6 +31,7 @@ pub mod mosh;
 pub mod multicam;
 pub mod offline;
 pub mod plan;
+pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
