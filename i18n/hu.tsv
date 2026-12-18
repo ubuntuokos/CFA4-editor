@@ -6333,3 +6333,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Selection	Kijelölés megtartása
 	Remove Selection	Kijelölés eltávolítása
 	Matte View	Matte-nézet
+	Displacement Map	Eltolástérkép
+	Map	Térkép
+	Horizontal Channel	Vízszintes csatorna
+	Vertical Channel	Függőleges csatorna
+	Edges	Szélek
+	Clamp	Rögzítés
+	Wrap	Körbefordulás
+	Transparent	Átlátszó
