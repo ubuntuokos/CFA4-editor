@@ -6081,3 +6081,5 @@ export.summary	Low	niska
 	Keep Selection	Zachowaj zaznaczenie
 	Remove Selection	Usuń zaznaczenie
 	Matte View	Widok mata
+	Object View	Widok obiektów
+	{objects} objects, {beds} bed channels	{objects} obiektów, {beds} kanałów bed

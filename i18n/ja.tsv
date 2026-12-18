@@ -6090,3 +6090,5 @@
 	Keep Selection	選択範囲を保持
 	Remove Selection	選択範囲を削除
 	Matte View	マット表示
+	Object View	オブジェクトビュー
+	{objects} objects, {beds} bed channels	オブジェクト {objects} 個、ベッドチャンネル {beds} 個

@@ -6081,3 +6081,5 @@ export.summary	Low	thấp
 	Keep Selection	Giữ vùng chọn
 	Remove Selection	Xóa vùng chọn
 	Matte View	Chế độ xem nền mờ
+	Object View	Chế độ xem đối tượng
+	{objects} objects, {beds} bed channels	{objects} đối tượng, {beds} kênh bed

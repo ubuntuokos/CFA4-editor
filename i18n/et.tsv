@@ -6083,3 +6083,5 @@ export.summary	Low	madal
 	Keep Selection	Säilita valik
 	Remove Selection	Eemalda valik
 	Matte View	Mati vaade
+	Object View	Objektivaade
+	{objects} objects, {beds} bed channels	{objects} objekti, {beds} bed-kanalit

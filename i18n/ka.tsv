@@ -6084,3 +6084,5 @@ export.summary	Low	დაბალი
 	Keep Selection	მონიშვნის შენარჩუნება
 	Remove Selection	მონიშვნის მოცილება
 	Matte View	მატის ხედი
+	Object View	ობიექტების ხედი
+	{objects} objects, {beds} bed channels	{objects} ობიექტი, {beds} ბედ არხი

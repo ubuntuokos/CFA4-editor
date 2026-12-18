@@ -6083,3 +6083,5 @@ export.summary	Low	matala
 	Keep Selection	Säilytä valinta
 	Remove Selection	Poista valinta
 	Matte View	Matta-näkymä
+	Object View	Objektinäkymä
+	{objects} objects, {beds} bed channels	{objects} objektia, {beds} bed-kanavaa

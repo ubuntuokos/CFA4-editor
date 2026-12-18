@@ -6079,3 +6079,5 @@
 	Keep Selection	保留选区
 	Remove Selection	移除选区
 	Matte View	遮罩视图
+	Object View	对象视图
+	{objects} objects, {beds} bed channels	{objects} 个对象，{beds} 个声床声道
