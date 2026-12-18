@@ -382,3 +382,40 @@ fn an_edit_after_the_plan_is_what_the_export_writes() {
     let after = fx.s.project.sequence(fx.seq).unwrap().video_tracks[0].items.len();
     assert_eq!(after, 2);
 }
+
+/// R2-06b: a Matroska clip of the sequence is copied like an MP4 one (its video is remuxed
+/// into MP4 in memory by the lossless cross-container copy). FFmpeg makes the Matroska files.
+#[test]
+fn matroska_clips_on_a_sequence_are_copied() {
+    let Some(ff) = cfa4_testkit::oracle::ffmpeg_or_skip("Smart Render of Matroska clips") else { return };
+    for bframes in [0u8, 2] {
+        let dir = tmp_dir(&format!("smart-render-mkv-{bframes}"));
+        let (a, b) = (dir.join("a.mkv"), dir.join("b.mp4"));
+        let mp4 = dir.join("a-src.mp4");
+        std::fs::write(&mp4, source_mp4(0, bframes)).unwrap();
+        let o = Command::new(&ff).args(["-hide_banner", "-loglevel", "error", "-y", "-i"]).arg(&mp4).args(["-c", "copy"]).arg(&a).output().unwrap();
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        std::fs::write(&b, source_mp4(1, bframes)).unwrap();
+        let (mut s, items, seq) = session_with(&[a.as_path(), b.as_path()]);
+        let mut p = (*s.project).clone();
+        let mut v1 = Vec::new();
+        for &(i, at, from, len) in &[(0usize, 0i64, 0i64, 40i64), (1, 40, 10, 20)] {
+            let mut it = p.make_track_item(items[i], TrackKind::Video, f(at), TimeRange::new(f(from), f(len)), RATE).unwrap();
+            for e in &mut it.effects {
+                cfa4_project::resolve_auto_points(e, (64, 48), (64, 48));
+            }
+            v1.push(it);
+        }
+        let q = p.sequence_mut(seq).unwrap();
+        q.video_tracks[0].items = v1.into_iter().map(Into::into).collect();
+        q.audio_tracks[0].items.clear();
+        s.project = Arc::new(p);
+        let out = dir.join("out.mp4").to_string_lossy().into_owned();
+        let plan = s.execute("export.plan", json!({"scope": "timeline", "output": out})).unwrap();
+        assert_eq!(plan["summary"]["copiedFrames"], 60, "bframes {bframes}: the Matroska clip is copied: {plan}");
+        let r = s.execute("export.start", json!({"scope": "timeline", "output": out, "confirm": false})).unwrap();
+        assert_eq!(r["verified"], true, "{r}");
+        assert_eq!((r["report"]["copied"].as_u64(), r["report"]["rendered"].as_u64()), (Some(60), Some(0)), "{r}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

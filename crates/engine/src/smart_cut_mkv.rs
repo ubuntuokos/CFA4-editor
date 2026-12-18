@@ -280,3 +280,39 @@ pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
     audio["verified"] = json!(true);
     Ok(json!({"output": output, "bytes": bytes.len(), "report": report, "verified": true, "summary": summary(&plan), "audio": audio}))
 }
+
+/// The source of a timeline Smart Render (R2-06b): an MP4 / MOV as it is; a Matroska file's H.264
+/// video as the MP4 the lossless cross-container copy (R2-05) makes of the whole video track, so
+/// the timeline executor copies from it like from any MP4 source. A Matroska file Smart Cut
+/// cannot remux is an error (the caller renders that clip).
+pub(crate) fn open_timeline_source(s: &Session, path: &str, cmd: &str) -> Result<crate::smart_cut::Source> {
+    if !is_mkv(s, path) {
+        return crate::smart_cut::open_source(s, path, cmd);
+    }
+    let src = open_source(s, path, cmd)?;
+    let stream = src.stream().ok_or_else(|| EngineError::Other(format!("{path}: no stream was indexed")))?;
+    let (first, last) = stream.frames.iter().filter_map(|f| f.pts).fold((i64::MAX, i64::MIN), |(a, b), p| (a.min(p), b.max(p)));
+    let tb = stream.timebase;
+    // the whole video: from the first picture to the end of the last one
+    let step = src.rate();
+    let end = MediaTime::new(last, tb).to_tick().zip(Some(step)).and_then(|(t, r)| t.0.checked_add(r.tick_of(1).0)).map(Tick);
+    let start = MediaTime::new(first, tb).to_tick();
+    let (Some(start), Some(end)) = (start, end) else { return Err(EngineError::Other(format!("{path}: the video has no usable timestamps"))) };
+    let request = SmartCutRequest {
+        stream_id: stream.stream_id,
+        in_point: start,
+        out_point: end,
+        mode: cfa4_smart_edit::copy_planner::CutMode::GopBoundary,
+        guarantee: cfa4_smart_edit::plan::CopyGuarantee::BitExact,
+        source_container: src.container(),
+        output_container: Container::Mp4,
+        format: None,
+    };
+    let plan = plan_smart_cut(&Registry::native(), &src.index, &request, POLICY).map_err(|e| bad(cmd, e.to_string()))?;
+    if !plan.executable || !mp4_video_output(&plan.plan) {
+        return Err(EngineError::Other(format!("{path}: cannot be copied into MP4: {}", plan.blockers.join("; "))));
+    }
+    let other = |e: SmartCutError| EngineError::Other(format!("{path}: {e}"));
+    let (bytes, _) = execute_mkv_to_mp4(&plan.plan, stream, &src.copy_source(), &MkvAudio::default()).map_err(other)?;
+    crate::smart_cut::open_source_bytes(path, Box::new(bytes), cmd)
+}
