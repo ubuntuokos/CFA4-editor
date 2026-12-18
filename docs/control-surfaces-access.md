@@ -30,4 +30,17 @@ devices, so it is not the default.
 Without access the adapter reports `permission_denied`; the message tells the user to plug the device in
 again and, for a package that is not the `.deb`, to open the Controllers page.
 
-Installing the rule from inside CFA4 (approval dialog, `pkexec`) is a separate step, not part of this page.
+## Installing the rule from CFA4 (AppImage, tarball)
+
+`cfa4-system-helper` has one more component, `deck-udev-rule` (AC-12, AC-09). It is not on the Settings
+root page; the Controllers page uses it. The same path as for the other components applies: check, plan
+(shown to the user with the exact file content), approval in the CFA4 window, `pkexec` password, run.
+
+- It writes one file, `/etc/udev/rules.d/71-cfa4-deck-adapters.rules`, mode 0644, atomically. The content is
+  fixed in the helper at build time (the generated file above); the caller gives neither a path nor a content.
+- Then it runs `udevadm control --reload-rules` and `udevadm trigger --subsystem-match=hidraw --action=add`.
+- It writes nothing when the `.deb` already provides the file, and never touches a file at that path that
+  is not CFA4's own (no generated header) or that is a link.
+- `disable` removes the file and reloads udev. Only CFA4's own file is removed.
+- If the approval dialog or the password prompt is refused, the helper never runs, so no file appears in
+  `/etc/udev/rules.d` (AC-09).

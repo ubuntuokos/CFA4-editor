@@ -290,3 +290,125 @@ fn status_lists_every_component_without_root() {
     assert_eq!(ids, ["gpu-access", "vaapi-drivers", "npu-check"]);
     assert_eq!(v["user"], "alice");
 }
+
+// --- AC-12: the udev rule of the adapter-driven decks ---
+
+use cfa4_system_helper::deck_rule::{self, ETC_PATH, PACKAGE_PATH, RULE_TEXT, Status};
+
+/// Does the helper's own file steps on the fake root; records the reloads.
+struct DeckRunner<'a> {
+    root: &'a Path,
+    ran: Vec<String>,
+}
+
+impl Runner for DeckRunner<'_> {
+    fn run(&mut self, argv: &[String]) -> Result<(), String> {
+        assert!(allowed(argv), "not allowed: {argv:?}");
+        self.ran.push(argv.join(" "));
+        match argv.get(1).map(String::as_str) {
+            Some("install") if argv[0] == "udev-rule" => deck_rule::install(self.root),
+            Some("remove") if argv[0] == "udev-rule" => deck_rule::remove(self.root),
+            _ => Ok(()),
+        }
+    }
+}
+
+fn etc(fake: &Fake) -> std::path::PathBuf {
+    fake.root().join(ETC_PATH.trim_start_matches('/'))
+}
+
+#[test]
+fn deck_rule_is_planned_written_and_undone() {
+    let fake = Fake::new();
+    assert_eq!(deck_rule::status(fake.root()), Status::Missing);
+    let mut none = cfa4_system_helper::NoRunner;
+    let v = ok(run(&fake.opts(&["check", "--component", "deck-udev-rule"]), Some("5000"), Some(0), &mut none));
+    assert_eq!(state_of(&v), State::Missing);
+
+    let (file, digest) = plan(&fake, "deck-udev-rule", false, 0);
+    let text = fs::read_to_string(&file).unwrap();
+    assert!(text.contains(r#"["udev-rule","install"]"#) && text.contains("--reload-rules") && text.contains("idVendor"), "{text}");
+
+    let mut runner = DeckRunner { root: fake.root(), ran: Vec::new() };
+    let v = ok(run(&fake.opts(&["apply", "--component", "deck-udev-rule", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran[0], "udev-rule install");
+    assert_eq!(runner.ran.len(), 3);
+    assert_eq!(v["check"]["state"], "ok");
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), RULE_TEXT);
+    assert_eq!(fs::metadata(etc(&fake)).unwrap().permissions().mode() & 0o777, 0o644);
+    assert_eq!(deck_rule::status(fake.root()), Status::Installed);
+    assert!(!etc(&fake).parent().unwrap().join(".71-cfa4-deck-adapters.rules.cfa4-tmp").exists());
+
+    // nothing left to do now
+    let (file2, _) = plan(&fake, "deck-udev-rule", false, 0);
+    assert!(fs::read_to_string(file2).unwrap().contains("Nothing to do."));
+
+    // undo removes the file first, then reloads udev; disable is its verb
+    let (file, digest) = plan(&fake, "deck-udev-rule", true, 0);
+    runner.ran.clear();
+    ok(run(&fake.opts(&["disable", "--component", "deck-udev-rule", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran[0], "udev-rule remove");
+    assert!(runner.ran[1].contains("--reload-rules"));
+    assert!(!etc(&fake).exists());
+    assert!(state::load(fake.root()).applied.is_empty());
+}
+
+#[test]
+fn deck_rule_is_not_written_when_the_package_has_it() {
+    let fake = Fake::new();
+    fake.write(PACKAGE_PATH.trim_start_matches('/'), RULE_TEXT);
+    assert_eq!(deck_rule::status(fake.root()), Status::Packaged);
+    let (file, _) = plan(&fake, "deck-udev-rule", false, 0);
+    let text = fs::read_to_string(file).unwrap();
+    assert!(text.contains(r#""actions":[]"#), "{text}");
+}
+
+#[test]
+fn deck_rule_never_touches_a_file_that_is_not_cfa4s() {
+    let fake = Fake::new();
+    fake.write(ETC_PATH.trim_start_matches('/'), "# my own rule\n");
+    assert_eq!(deck_rule::status(fake.root()), Status::Foreign);
+    assert!(deck_rule::install(fake.root()).is_err());
+    assert!(deck_rule::remove(fake.root()).is_err());
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), "# my own rule\n");
+    let mut none = cfa4_system_helper::NoRunner;
+    let (code, v) = run(&fake.opts(&["plan", "--component", "deck-udev-rule"]), Some("5000"), Some(0), &mut none);
+    assert_eq!(code, 1, "{v}");
+
+    // a link is never followed or replaced
+    let other = Fake::new();
+    let secret = other.root().join("secret");
+    fs::write(&secret, "keep").unwrap();
+    let link = etc(&other);
+    fs::create_dir_all(link.parent().unwrap()).unwrap();
+    symlink(&secret, &link).unwrap();
+    assert_eq!(deck_rule::status(other.root()), Status::Foreign);
+    assert!(deck_rule::install(other.root()).is_err());
+    assert!(deck_rule::remove(other.root()).is_err());
+    assert_eq!(fs::read_to_string(&secret).unwrap(), "keep");
+}
+
+#[test]
+fn deck_rule_replaces_cfa4s_older_copy_only() {
+    let fake = Fake::new();
+    fake.write(ETC_PATH.trim_start_matches('/'), &format!("{}\nold line\n", deck_rule::MARKER));
+    assert_eq!(deck_rule::status(fake.root()), Status::Outdated);
+    deck_rule::install(fake.root()).unwrap();
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), RULE_TEXT);
+}
+
+#[test]
+fn deck_rule_steps_are_a_closed_list() {
+    let a = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    assert!(allowed(&a(&["udev-rule", "install"])) && allowed(&a(&["udev-rule", "remove"])));
+    assert!(!allowed(&a(&["udev-rule", "install", "/etc/passwd"])));
+    assert!(!allowed(&a(&["udev-rule", "write", "x"])));
+    assert!(allowed(&a(&["udevadm", "control", "--reload-rules"])));
+    assert!(allowed(&a(&["udevadm", "trigger", "--subsystem-match=hidraw", "--action=add"])));
+    assert!(!allowed(&a(&["udevadm", "trigger", "--action=add"])));
+    assert!(!allowed(&a(&["udevadm", "control", "--reload-rules", "--debug"])));
+    // the rule's content is fixed: the generated file with only uaccess rules for listed ids
+    assert!(RULE_TEXT.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).all(|l| l.contains("idProduct") && l.ends_with(r#"TAG+="uaccess""#)));
+    let rules: String = RULE_TEXT.lines().filter(|l| !l.starts_with('#')).collect();
+    assert!(!rules.contains("MODE") && !rules.contains("GROUP") && !rules.contains("OWNER"));
+}
