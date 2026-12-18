@@ -222,6 +222,17 @@ fn user_preferences() -> Preferences {
     if let Some(w) = warning {
         log::warn!("route preferences: {w}; using the defaults");
     }
+    unsupported_choices_to_automatic(prefs)
+}
+
+/// The decoder opens the first device of its vendor whatever the router records, so a device saved
+/// for `codec_decode` (a hand-edited file; the command refuses it) would report a route the decoder
+/// does not take: it runs as Automatic, with a warning, and that is what is published.
+fn unsupported_choices_to_automatic(mut prefs: Preferences) -> Preferences {
+    if matches!(prefs.get(Family::CodecDecode), Preference::Device(_)) {
+        log::warn!("route preferences: a device for codec_decode is not supported yet; using Automatic");
+        prefs.set(Family::CodecDecode, Preference::Automatic);
+    }
     prefs
 }
 
@@ -487,6 +498,16 @@ mod tests {
         let (r, _) = routes(Inventory::default(), Ok("NVDEC"), Ok("VA-API"));
         assert_eq!((r.compositor(), r.display.device()), ("cpu-compositor", "cpu"));
         assert_eq!(r.display.why_not("wgpu"), format!("{:?}", Reason::NoDevice));
+    }
+
+    #[test]
+    fn a_saved_decoder_device_runs_as_automatic() {
+        let mut prefs = Preferences::default();
+        prefs.set(Family::CodecDecode, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        let applied = unsupported_choices_to_automatic(prefs);
+        assert_eq!(*applied.get(Family::CodecDecode), Preference::Automatic);
+        assert!(matches!(applied.get(Family::Display), Preference::Device(_)));
     }
 
     #[test]
