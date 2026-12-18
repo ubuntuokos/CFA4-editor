@@ -171,6 +171,8 @@ pub enum FxOp {
     Resample(Resample),
     HFlip,
     VFlip,
+    /// Tone Map ([`crate::vfx::tone_map`], CFA4-SHADERS-001 SP1).
+    ToneMap(crate::vfx::tone_map::ToneParams),
     /// Swap Eyes: the left and right views of an over/under (`sbs` false) or side-by-side frame
     /// trade places ([`swap_eyes_src`]).
     SwapEyes {
@@ -501,6 +503,7 @@ pub const GPU_EFFECTS: &[&str] = &[
     "transform",
     "horizontal_flip",
     "vertical_flip",
+    "tone_map",
     "stereo_swap_eyes",
     "stereo_to_2d",
     "stereo_parallax",
@@ -1204,6 +1207,7 @@ impl FxOp {
             }
             "horizontal_flip" => FxOp::HFlip,
             "vertical_flip" => FxOp::VFlip,
+            "tone_map" => return crate::vfx::tone_map::eval(e, cx),
             "stereo_swap_eyes" => FxOp::SwapEyes { sbs: choice(e, "frame_layout") == 1 },
             "skin_smoothing" => {
                 let r = (f(e, "radius", cx) * cx.px_scale).clamp(0.0, 500.0);
@@ -1554,6 +1558,7 @@ impl FxOp {
             FxOp::Duotone { sh, hi, k, g, blend } => fin(sh) && fin(hi) && fin(&[*k, *g, *blend]),
             FxOp::GradientMap { sh, mid, hi, m, blend } => fin(sh) && fin(mid) && fin(hi) && fin(&[*m, *blend]) && *m > 0.0 && *m < 1.0,
             FxOp::NightVision { tint, gain, noise, vignette, .. } => fin(tint) && fin(&[*gain, *noise, *vignette]),
+            FxOp::ToneMap(t) => t.is_finite(),
             FxOp::BlackWhite | FxOp::HFlip | FxOp::VFlip | FxOp::SwapEyes { .. } | FxOp::StereoTo2d { .. } => true,
             FxOp::StereoParallax { shift, .. } => shift.is_finite(),
             FxOp::QuickGlitch { prob, .. } => prob.is_finite(),
@@ -1892,6 +1897,7 @@ impl FxOp {
                     a[y * w * 4..(y + 1) * w * 4].swap_with_slice(&mut bb[..w * 4]);
                 }
             }
+            FxOp::ToneMap(t) => crate::vfx::tone_map::apply(img, t),
             FxOp::SwapEyes { sbs } => {
                 let (sbs, src) = (*sbs, img.clone());
                 let (w, h) = (img.w, img.h);

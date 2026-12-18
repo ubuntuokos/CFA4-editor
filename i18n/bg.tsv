@@ -4905,6 +4905,14 @@ export.summary	Low	ниско
 	Kaleidoscope Mirror	Калейдоскопно огледало
 	Glitch Amount	Сила на смущението
 	Channel Shift	Отместване на каналите
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Тонално преобразуване
+	Source Peak	Пик на източника
+	Hue Preservation	Запазване на нюанса
+	Highlight Desaturation	Обезцветяване на светлините
+	BT.2390	BT.2390
+	ACES Filmic	ACES филмов
+	Soft Filmic	Мек филмов
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh разцъфване
 	Start Time (seconds)	Начално време (секунди)

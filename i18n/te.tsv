@@ -4908,6 +4908,14 @@ export.summary	Low	తక్కువ
 	Kaleidoscope Mirror	కాలిడోస్కోప్ అద్దం
 	Glitch Amount	గ్లిచ్ పరిమాణం
 	Channel Shift	ఛానల్ మార్పు
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	టోన్ మ్యాపింగ్
+	Source Peak	మూల శిఖరం
+	Hue Preservation	వర్ణఛాయ సంరక్షణ
+	Highlight Desaturation	హైలైట్ వర్ణ తగ్గింపు
+	BT.2390	BT.2390
+	ACES Filmic	ACES ఫిల్మిక్
+	Soft Filmic	మృదువైన ఫిల్మిక్
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	డేటామోష్ బ్లూమ్
 	Start Time (seconds)	ప్రారంభ సమయం (సెకన్లు)

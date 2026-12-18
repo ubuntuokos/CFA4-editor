@@ -4900,6 +4900,14 @@
 	Kaleidoscope Mirror	万花筒镜像
 	Glitch Amount	故障强度
 	Channel Shift	通道偏移
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	色调映射
+	Source Peak	源峰值
+	Hue Preservation	色相保持
+	Highlight Desaturation	高光去饱和
+	BT.2390	BT.2390
+	ACES Filmic	ACES 电影
+	Soft Filmic	柔和电影
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	数据损坏绽放
 	Start Time (seconds)	开始时间（秒）

@@ -4904,6 +4904,14 @@ export.summary	Low	χαμηλή
 	Kaleidoscope Mirror	Καλειδοσκοπικός καθρέφτης
 	Glitch Amount	Ένταση δυσλειτουργίας
 	Channel Shift	Μετατόπιση καναλιών
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Αντιστοίχιση τόνων
+	Source Peak	Μέγιστο πηγής
+	Hue Preservation	Διατήρηση απόχρωσης
+	Highlight Desaturation	Αποκορεσμός φωτεινών τόνων
+	BT.2390	BT.2390
+	ACES Filmic	ACES κινηματογραφική
+	Soft Filmic	Ήπια κινηματογραφική
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Άνθιση datamosh
 	Start Time (seconds)	Ώρα έναρξης (δευτερόλεπτα)

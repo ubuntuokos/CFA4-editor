@@ -4902,6 +4902,14 @@ export.summary	Low	laag
 	Kaleidoscope Mirror	Caleidoscoopspiegel
 	Glitch Amount	Glitch-sterkte
 	Channel Shift	Kanaalverschuiving
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonemapping
+	Source Peak	Bronpiek
+	Hue Preservation	Tint behouden
+	Highlight Desaturation	Hooglichten ontverzadigen
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Zachte film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-bloei
 	Start Time (seconds)	Begintijd (seconden)

@@ -57,6 +57,7 @@ const OP_MIRROR: u32 = 28u;
 const OP_OFFSET: u32 = 29u;
 const OP_VIDEO_LIMITER: u32 = 30u;
 const OP_LUMETRI: u32 = 31u;
+const OP_TONE_MAP: u32 = 72u;
 const OP_SWAP_EYES: u32 = 32u;
 const OP_STEREO_TO_2D: u32 = 33u;
 const OP_FILM_GRAIN: u32 = 34u;
@@ -973,6 +974,68 @@ fn six_point_source(q: vec2<f32>) -> vec2<f32> {
     return vec2(-9.0, -9.0);
 }
 
+// ---- Tone Map (`vfx::tone_map`, CFA4-SHADERS-001 SP1); u.i1.x = curve,
+// u.p0 = (gain, white, smax, ks), u.p1 = (max_lum, hue, desat, -)
+
+// `cfa4_color::pq_eotf`
+fn tm_pq(e: f32) -> f32 {
+    let m1 = 0.15930176; let m2 = 78.84375; let c1 = 0.8359375; let c2 = 18.851563; let c3 = 18.6875;
+    let p = powf(max(e, 0.0), 1.0 / m2);
+    return powf(max(p - c1, 0.0) / (c2 - c3 * p), 1.0 / m1);
+}
+
+// `cfa4_color::pq_inverse_eotf`
+fn tm_pq_inv(y: f32) -> f32 {
+    let m1 = 0.15930176; let m2 = 78.84375; let c1 = 0.8359375; let c2 = 18.851563; let c3 = 18.6875;
+    let p = powf(max(y, 0.0), m1);
+    return powf((c1 + c2 * p) / (1.0 + c3 * p), m2);
+}
+
+// `tone_map::curve`
+fn tm_curve(v0: f32) -> f32 {
+    let v = clamp(v0, 0.0, 1.0e6);
+    let curve = u.i1.x;
+    if curve == 0u {
+        if v <= 0.0 {
+            return 0.0;
+        }
+        let smax = u.p0.z; let ks = u.p0.w; let max_lum = u.p1.x;
+        let e1 = min(tm_pq_inv(min(v * 203.0 / 10000.0, 1.0)) / smax, 1.0);
+        var e2 = e1;
+        if e1 >= ks {
+            let s = (e1 - ks) / (1.0 - ks);
+            let s2 = s * s; let s3 = s * s * s;
+            e2 = (2.0 * s3 - 3.0 * s2 + 1.0) * ks + (s3 - 2.0 * s2 + s) * (1.0 - ks) + (-2.0 * s3 + 3.0 * s2) * max_lum;
+        }
+        return min(tm_pq(e2 * smax) * 10000.0 / 203.0, 1.0);
+    }
+    if curve == 1u {
+        let x = v * 0.6;
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+    let w2 = u.p0.y * u.p0.y;
+    return min(v * (1.0 + v / w2) / (1.0 + v), 1.0);
+}
+
+// `tone_map::map`
+fn tone_map(c: vec3<f32>) -> vec3<f32> {
+    let x = min(max(c, vec3(0.0)) * u.p0.x, vec3(1.0e6));
+    let per = vec3(tm_curve(x.x), tm_curve(x.y), tm_curve(x.z));
+    let m = max(x.x, max(x.y, x.z));
+    var ratio = per;
+    if m > 1e-6 {
+        ratio = x * (tm_curve(m) / m);
+    }
+    var y = per + (ratio - per) * u.p1.y;
+    let desat = u.p1.z;
+    if desat > 0.0 {
+        let l = luma709(y);
+        let s = clamp((l - 0.5) * 2.0, 0.0, 1.0);
+        y += (vec3(l) - y) * (desat * s * s);
+    }
+    return clamp(y, vec3(0.0), vec3(1.0));
+}
+
 fn color_op(op: u32, c: vec3<f32>) -> vec3<f32> {
     switch op {
         case OP_BRIGHTNESS_CONTRAST: {
@@ -1120,6 +1183,9 @@ fn color_op(op: u32, c: vec3<f32>) -> vec3<f32> {
                 repl = hsl_to_rgb(rh.x, rh.y, rgb_to_hsl(v).z);
             }
             return dec(v + (repl - v) * k);
+        }
+        case OP_TONE_MAP: {
+            return tone_map(c);
         }
         default: {
             return c;
