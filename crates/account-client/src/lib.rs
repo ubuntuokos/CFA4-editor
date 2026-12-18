@@ -274,5 +274,8 @@ fn valid_client_id(s: &str) -> bool {
     !s.is_empty() && s.len() <= MAX_CLIENT_ID_LEN && s.bytes().all(|b| (0x21..=0x7e).contains(&b))
 }
 
+pub mod device;
+pub mod pkce;
+
 #[cfg(test)]
 mod tests;

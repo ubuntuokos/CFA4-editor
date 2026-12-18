@@ -169,6 +169,36 @@ fn a_camera_is_a_layer_for_the_host_with_a_checked_mode() {
     }
 }
 
+/// S2d: a screen is a layer the host captures through the portal; its target and pointer are checked.
+#[test]
+fn a_screen_is_a_layer_for_the_host_with_a_checked_target() {
+    use cfa4_project::studio::ScreenTarget;
+    let mut s = Session::default();
+    scene(&mut s, "Main");
+    let scr = source(&mut s, json!({"type": "screen", "target": "window", "cursor": true}));
+    let any = source(&mut s, json!({"type": "screen"}));
+    let st = ok(&mut s, "live.studio.scenes", json!({}));
+    assert_eq!(st["scenes"][0]["sources"][0]["kind"], json!({"type": "screen", "target": "window", "cursor": true}));
+    assert_eq!(st["scenes"][0]["sources"][1]["name"], "Screen");
+    assert_eq!(st["scenes"][0]["sources"][1]["kind"], json!({"type": "screen", "target": "either", "cursor": false}));
+    let (layers, problems) = program_layers(&s.project.studio, |src| render_source(&src.kind));
+    assert!(problems.is_empty());
+    assert_eq!(layers.iter().map(|l| l.source).collect::<Vec<_>>(), vec![scr, any]);
+    assert_eq!(layers[0].picture, LayerPicture::Screen { target: ScreenTarget::Window, cursor: true });
+    ok(&mut s, "live.studio.source.set", json!({"id": scr, "target": "monitor", "cursor": false}));
+    assert!(matches!(&s.project.studio.scenes[0].sources[0].kind, SourceKind::Screen { target: ScreenTarget::Monitor, cursor: false }));
+    for p in [
+        json!({"id": scr, "target": "desktop"}),
+        json!({"id": scr, "target": 3}),
+        json!({"id": scr, "cursor": "yes"}),
+        json!({"id": scr, "device": "/dev/video0"}),
+    ] {
+        // the last one names a field screens do not have: ignored like any other unknown key, but a bad value is an error
+        let r = s.execute("live.studio.source.set", p.clone());
+        assert_eq!(r.is_err(), !p.get("device").is_some(), "{p}");
+    }
+}
+
 #[test]
 fn hostile_parameters_are_errors_not_edits() {
     let mut s = Session::default();

@@ -4226,6 +4226,16 @@ export.summary	Low	žema
 	Clear Legibility Markers	Išvalyti įskaitomumo žymes
 	Text legibility: no problems found	Teksto įskaitomumas: problemų nerasta
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksto įskaitomumas: laiko juostoje pažymėta problemų: {count} (oranžinės žymės)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalus sinchronizacijos slinkimas
+	Rolls per Second	Slinkimai per sekundę
+	Bar Height	Sinchronizacijos juostos aukštis
+	Tear	Plyšys
+	TV Reception	TV priėmimas
+	Ghost Offset	Šmėklos poslinkis
+	Ghost Strength	Šmėklos stiprumas
+	Interference	Trukdžiai
+	Old TV	Senas televizorius
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitų mažinimas
 	Bits per Channel	Bitų kanalui
@@ -4661,6 +4671,13 @@ export.summary	Low	žema
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page} puslapis: grafikos šablone „{template}“ nėra lauko visam bloko tekstui; likusi dalis praleidžiama
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page} puslapis: šablono laukas „{control}“ → „{part}“ nenaudojamas (tokio teksto valdiklio nėra arba tai ne antraštė, tekstas ar pabaiga)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page} puslapis: titulo, pradinių titrų, skyriaus ir apatinės juostos puslapiuose paveikslėliai praleidžiami
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitų trupintuvas
+	Stutter	Mikčiojimas
+	Downsample	Diskretizacijos mažinimas
+	Period	Periodas
+	Slice Length	Atkarpos ilgis
+	Probability	Tikimybė
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatinė spalva
 	Auto Contrast	Automatinis kontrastas
@@ -4670,6 +4687,9 @@ export.summary	Low	žema
 	Black Clip	Juodos apkirpimas
 	White Clip	Baltos apkirpimas
 	Snap Neutral Midtones	Neutralūs vidutiniai tonai
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nuleisti žemyn
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Perkelia 2,39:1 vaizdą su juodomis juostomis į kadro apačią: abi juodos juostos viršuje, lieka vietos subtitrams
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35 % viršuje kairėje
 	Picture-in-picture: 35 % scale in the upper left	Vaizdas vaizde: 35 % mastelis viršuje kairėje
@@ -4681,6 +4701,11 @@ export.summary	Low	žema
 	Split screen: the middle half of the picture fills the left half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo kairiąją kadro pusę
 	Split Screen Right	Padalytas ekranas dešinėje
 	Split screen: the middle half of the picture fills the right half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo dešiniąją kadro pusę
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvitonis
+	Gradient Map	Gradiento žemėlapis
+	Night Vision	Naktinis matymas
+	Midtone Color	Vidutinių tonų spalva
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skleidimo linijų stiprumas
@@ -4707,6 +4732,13 @@ export.summary	Low	žema
 	Lower Threshold	Apatinė riba
 	Upper Threshold	Viršutinė riba
 	Ascending	Didėjančiai
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Žvaigždės spinduliai
+	Diffraction	Difrakcija
+	Light Trails	Šviesos pėdsakai
+	Trail Length	Pėdsako ilgis
+	Neon	Neonas
+	Hue Drift	Atspalvio dreifas
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Laikinis triukšmo šalinimas
 	Frames Each Side	Kadrų kiekvienoje pusėje
@@ -4858,6 +4890,8 @@ export.summary	Low	žema
 	24-bit	24 bitų
 	32-bit float	32 bitų slankusis kablelis
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Gedimo trūktelėjimas
 # Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
 	Adaptive Sharpen	Prisitaikantis ryškinimas
 	Limit	Riba
@@ -4869,6 +4903,11 @@ export.summary	Low	žema
 	Encode Resolution	Kodavimo raiška
 	Half	Pusė
 	Quarter	Ketvirtis
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Greitas gedimas
+	Kaleidoscope Mirror	Kaleidoskopo veidrodis
+	Glitch Amount	Gedimo stiprumas
+	Channel Shift	Kanalų poslinkis
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh žydėjimas
 	Start Time (seconds)	Pradžios laikas (sekundės)
@@ -5989,3 +6028,62 @@ export.summary	Low	žema
 	Show origins	Rodyti kilmę
 	HLS ABR ladder	HLS ABR kopėčios
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming kopėčios: H.264 1080p, 720p, 480p ir 360p (6, 3, 1,5 ir 0,8 Mbps), AAC 160 kbps, 6 sekundžių segmentai; už seką aukštesnės versijos praleidžiamos
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Atkūrimo visame ekrane ekranas
+	Warn when free space is below	Įspėti, kai laisvos vietos mažiau nei
+	When a camera card is inserted	Įdėjus kameros kortelę
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Balta, su kontūru
+	White on a dark box	Balta ant tamsaus fono
+	Yellow, outlined	Geltona, su kontūru
+	Make Captions	Kurti subtitrus
+	Transcribing…	Transkribuojama…
+	{count} captions	Subtitrų: {count}
+	No captions yet	Subtitrų dar nėra
+	Make Quick Clip Captions	Kurti greitojo klipo subtitrus
+	Quick Clip Caption Style	Greitojo klipo subtitrų stilius
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
+	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Būsena: neįdiegta. Vykdymo aplinka išjungta.
+	Status: installed and off.	Būsena: įdiegta ir išjungta.
+	Status: running.	Būsena: veikia.
+	I understand the warning above and want to use the runtime.	Supratau aukščiau pateiktą įspėjimą ir noriu naudoti vykdymo aplinką.
+	No sound folder	Nėra garsų aplanko
+	Search sounds	Ieškoti garsų
+	Place at playhead	Padėti ties grojimo galvute
+	{n} sounds loaded.	Įkelta garsų: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Atmesta garsų: {n} (pirmas: {id}: {reason}).
+	{n} sounds	Garsų: {n}
+	Licence: {spdx}	Licencija: {spdx}
+	Source: {source}	Šaltinis: {source}
+	Credit: {credit}	Autorystės nuoroda: {credit}
+	Sound Effects	Garso efektai
+	No style folder	Nėra stilių aplanko
+	No style	Be stiliaus
+	Open styles…	Atidaryti stilius…
+	{n} styles loaded.	Įkelta stilių: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Atmesta stilių: {n} (pirmas: {folder}: {message}).
+	Roles: {roles}	Vaidmenys: {roles}
+	Stream Copy	Srauto kopijavimas
+	Stream Copy failed.	Srauto kopijavimas nepavyko.
+	Bit-exact	Bitas į bitą
+	Compatible	Suderinama
+	MPEG-TS profile	MPEG-TS profilis
+	Preserve	Išsaugoti
+	Verify	Patikrinti
+	Copying…	Kopijuojama…
+	Cancelling…	Atšaukiama…
+	Guarantee	Garantija
+	Multiplex	Multipleksas
+	Service name	Paslaugos pavadinimas
+	Service provider	Paslaugos teikėjas
+	Timestamps	Laiko žymos
+	HSL Qualifier	HSL kvalifikatorius
+	Lightness Min	Mažiausias šviesumas
+	Lightness Max	Didžiausias šviesumas
+	Keep Selection	Išsaugoti pasirinkimą
+	Remove Selection	Pašalinti pasirinkimą
+	Matte View	Matinis rodinys

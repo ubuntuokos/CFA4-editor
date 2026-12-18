@@ -303,6 +303,8 @@ class CameraPages(QObject):
         self.selected = ""
         self.browse: Callable[[str], None] | None = None
         self.set_value: Callable[[str, Any], None] | None = None
+        # set by the dialog: the prefs.schema field of a key, drawn as the dialog draws fields (HW-009)
+        self.field: Callable[[QWidget, str], QWidget | None] | None = None
         self.value: Callable[[str], Any] = lambda _k: None
         self._watcher: Any = None
         self._watching_cameras = False
@@ -452,15 +454,19 @@ class CameraPages(QObject):
         b.setEnabled(self.browse is not None)
         b.clicked.connect(lambda _c=False, r=v.root: self.browse(r) if self.browse is not None else None)
         col.addWidget(b, 0, Qt.AlignmentFlag.AlignLeft)
-        form = QFormLayout()
-        combo = QComboBox(box)
-        combo.setObjectName("settings.cameras.onCardInserted")
-        for value, text in CARD_ACTIONS:
-            combo.addItem(tr(text), value)
-        combo.setCurrentIndex(max(0, combo.findData(card_action(self.value("cameras.onCardInserted")))))
-        combo.currentIndexChanged.connect(lambda n: self._set("cameras.onCardInserted", str(combo.itemData(n) or CARD_ACTION_DEFAULT)))
-        form.addRow(tr("When a camera card is inserted:"), combo)
-        col.addLayout(form)
+        row = self.field(box, "cameras.onCardInserted") if self.field is not None else None
+        if row is not None:
+            col.addWidget(row)  # the schema's choice (CFA4-SETTINGS-HW-009)
+        else:
+            form = QFormLayout()
+            combo = QComboBox(box)
+            combo.setObjectName("settings.cameras.onCardInserted")
+            for value, text in CARD_ACTIONS:
+                combo.addItem(tr(text), value)
+            combo.setCurrentIndex(max(0, combo.findData(card_action(self.value("cameras.onCardInserted")))))
+            combo.currentIndexChanged.connect(lambda n: self._set("cameras.onCardInserted", str(combo.itemData(n) or CARD_ACTION_DEFAULT)))
+            form.addRow(tr("When a camera card is inserted:"), combo)
+            col.addLayout(form)
         col.addWidget(label(box, tr("CFA4 imports nothing by itself: choose the clips in the Media Browser."), dim=True))
         return box
 

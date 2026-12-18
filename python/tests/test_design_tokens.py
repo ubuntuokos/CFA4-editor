@@ -40,8 +40,14 @@ def _colours() -> dict[str, str]:
     return {n: v for n, v in vars(P).items() if NAME.match(n)}
 
 
+# Tokens added after the recorded commit (DS2 and later): the parity hash covers the fields that existed then,
+# so a new token never forces the recorded numbers to be re-recorded; its own value is tested below.
+ADDED_AFTER_PARITY = {"text_on_accent"}
+
+
 def _digest(t: T.Tokens) -> str:
-    return hashlib.sha256(json.dumps(dataclasses.asdict(t), sort_keys=True).encode()).hexdigest()
+    data = {k: v for k, v in dataclasses.asdict(t).items() if k not in ADDED_AFTER_PARITY}
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
 @pytest.mark.parametrize("kind", sorted(PARITY_TOKENS))
@@ -77,6 +83,28 @@ def test_primitive_colour_names_follow_lightness_and_family() -> None:
 @pytest.mark.parametrize("scale", [P.TYPE_SCALE, P.SPACE_SCALE, P.RADIUS_SCALE])
 def test_scales_rise(scale: tuple[int, ...]) -> None:
     assert list(scale) == sorted(set(scale))
+
+
+def test_text_on_accent_is_white_in_every_theme() -> None:
+    for t in T.BY_KIND.values():
+        assert t.text_on_accent == P.GREY_1000 == "#ffffff"
+
+
+def test_style_sheet_source_has_no_literal_colours_or_scaled_values() -> None:
+    """DS2: colours come from tokens, radii / paddings / the control height from the primitive scales; what
+    stays literal is the short list in the module docstring."""
+    src = (Path(T.__file__).parent / "qss.py").read_text(encoding="utf-8")
+    sheet = src[src.index("def style_sheet") :]
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", sheet), "a literal colour in the style sheet"
+    assert not re.findall(r"border-radius:\s*\d", sheet)
+    assert not re.findall(r"padding(?:-\w+)?:\s*\d+px", sheet.replace("padding: 3px 6px", "")), "a literal padding"
+    assert "min-height: {P.CONTROL_HEIGHT}px" in sheet
+
+
+def test_style_sheet_needs_no_qt() -> None:
+    code = "import sys, cfa4_qt.design.qss; sys.exit('PySide6' in sys.modules)"
+    src = Path(T.__file__).resolve().parents[2]
+    assert subprocess.run([sys.executable, "-c", code], cwd=src, check=False).returncode == 0
 
 
 def test_tokens_need_no_qt() -> None:

@@ -95,6 +95,10 @@ fn unmapped_filters_are_named_with_their_place_and_the_disabled_one_is_skipped()
     assert!(rep.mentions("unsupportedTest"), "{rep}");
     // the disabled volume filter never reaches the report
     assert!(!rep.mentions("volume"), "{rep}");
+    // the clip with the unknown filter carries a marker that names it (D3)
+    let (imp, _) = load("timeline-shotcut-style.mlt");
+    let marked: Vec<&str> = seq(&imp).video_tracks.iter().flat_map(|t| t.items.iter()).flat_map(|i| i.markers.iter()).map(|m| m.name.as_str()).collect();
+    assert_eq!(marked, vec!["Shotcut filter not imported: unsupportedTest"]);
     let e = rep.entries.iter().find(|e| e.message.contains("unsupportedTest")).expect("entry");
     let at = e.location.as_deref().expect("a place");
     assert!(at.contains("video track 1") && at.contains("b.mp4") && at.contains("55"), "{at}");

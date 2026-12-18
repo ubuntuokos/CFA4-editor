@@ -512,3 +512,62 @@ fn fade_keyframes_share_a_short_clip() {
     assert_eq!(fade_keyframes(t(100), t(60), t(60)), vec![(t(0), 0.0), (t(50), 100.0), (t(100), 0.0)]);
     assert_eq!(fade_keyframes(t(100), t(i64::MAX), t(-5)), vec![(t(0), 0.0), (t(100), 100.0)]);
 }
+
+/// AC-16: a caption command with a stale `expectedRevision` is refused and writes nothing; the
+/// revision goes up with every change, also through undo and redo, and never repeats for
+/// different content.
+#[test]
+fn caption_revisions_refuse_stale_writers_and_never_repeat() {
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    let rev = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].revision;
+    assert_eq!(rev(&s), 0);
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let r = s.execute("captions.add", json!({"text": "One"})).unwrap();
+    let one = r["caption"].as_u64().unwrap();
+    assert_eq!(rev(&s), 1, "the add changed the track");
+
+    // a writer that read revision 1 edits; a second one with the same stale revision is refused
+    s.execute("captions.setText", json!({"caption": one, "text": "A", "expectedRevision": 1})).unwrap();
+    assert_eq!(rev(&s), 2);
+    let before = s.active_sequence().unwrap().caption_tracks[0].clone();
+    let err = s.execute("captions.setText", json!({"caption": one, "text": "B", "expectedRevision": 1})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::StaleRevision { expected: 1, current: 2, .. }), "{err}");
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"), "{err}");
+    assert_eq!(s.active_sequence().unwrap().caption_tracks[0], before, "a refused command writes nothing");
+    let err = s.execute("captions.delete", json!({"captions": [one], "expectedRevision": 0})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::StaleRevision { .. }), "{err}");
+    assert!(matches!(
+        s.execute("captions.setText", json!({"caption": one, "text": "x", "expectedRevision": -1})).unwrap_err(),
+        crate::EngineError::BadParams { .. }
+    ));
+    // no expectedRevision: as before
+    s.execute("captions.setText", json!({"caption": one, "text": "C"})).unwrap();
+    assert_eq!(rev(&s), 3);
+
+    // a command that changes nothing leaves the revision alone
+    s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(rev(&s), 3);
+
+    // undo/redo: the revision keeps rising and the state it shows never reuses an old number
+    let text = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].captions[0].text.clone();
+    let mut seen = std::collections::HashMap::new();
+    seen.insert(rev(&s), text(&s));
+    for step in ["edit.undo", "edit.undo", "edit.redo", "edit.redo"] {
+        s.execute(step, json!({})).unwrap();
+        let (r, t) = (rev(&s), text(&s));
+        if let Some(prev) = seen.insert(r, t.clone()) {
+            assert_eq!(prev, t, "revision {r} was shown for different text after {step}");
+        }
+    }
+    // after undo the next edit gets a number no earlier state had
+    s.execute("edit.undo", json!({})).unwrap();
+    let after_undo = rev(&s);
+    s.execute("captions.setText", json!({"caption": one, "text": "D", "expectedRevision": after_undo})).unwrap();
+    assert!(rev(&s) > after_undo);
+    assert!(!seen.contains_key(&rev(&s)), "fresh number");
+
+    // the revision is part of captions.list
+    let r = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(r["tracks"][0]["revision"], rev(&s));
+}

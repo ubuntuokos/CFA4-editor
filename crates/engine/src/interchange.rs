@@ -22,6 +22,32 @@ fn report_json(r: &cfa4_interchange::Report) -> Vec<String> {
     r.entries.iter().map(|e| if e.count > 1 { format!("{} (×{})", e.message, e.count) } else { e.message.clone() }).collect()
 }
 
+/// The report with its class, place and count, for the GUI's Import Report window (SC-5.5).
+fn report_entries_json(r: &cfa4_interchange::Report, seqs: &[ItemId]) -> Vec<Value> {
+    r.entries
+        .iter()
+        .map(|e| {
+            json!({
+                "level": format!("{:?}", e.level).to_ascii_lowercase(),
+                "class": e.class.map(|c| c.name()),
+                "message": e.message,
+                "location": e.location,
+                "count": e.count,
+                // where to jump to: the imported sequence's item id, the track and the timeline position
+                "target": e.target.and_then(|t| {
+                    let seq = seqs.get(t.sequence)?;
+                    Some(json!({
+                        "sequence": seq.0,
+                        "kind": if t.video { "video" } else { "audio" },
+                        "track": t.track,
+                        "time": t.time.0,
+                    }))
+                }),
+            })
+        })
+        .collect()
+}
+
 fn is_file_media(item: &cfa4_project::ProjectItem) -> bool {
     matches!(&item.kind, ItemKind::Media(m) if matches!(m.media, MediaRef::File { .. }))
 }
@@ -177,6 +203,7 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format) -> Resu
         "linkedMedia": linked,
         "offlineMedia": offline,
         "report": report_json(&report),
+        "reportEntries": report_entries_json(&report, &seqs),
     }))
 }
 

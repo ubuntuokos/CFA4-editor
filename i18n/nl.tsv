@@ -4223,6 +4223,16 @@ export.summary	Low	laag
 	Clear Legibility Markers	Leesbaarheidsmarkeringen wissen
 	Text legibility: no problems found	Leesbaarheid van tekst: geen problemen gevonden
 	Text legibility: {count} problems marked on the timeline (orange markers)	Leesbaarheid van tekst: {count} problemen gemarkeerd op de tijdlijn (oranje markeringen)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Verticale sync-rol
+	Rolls per Second	Rollen per seconde
+	Bar Height	Hoogte van de syncbalk
+	Tear	Scheur
+	TV Reception	Tv-ontvangst
+	Ghost Offset	Spookbeeldverschuiving
+	Ghost Strength	Spookbeeldsterkte
+	Interference	Interferentie
+	Old TV	Oude tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreductie
 	Bits per Channel	Bits per kanaal
@@ -4658,6 +4668,13 @@ export.summary	Low	laag
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	pagina {page}: grafische sjabloon “{template}” heeft geen veld voor alle tekst van het blok; de rest wordt weggelaten
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	pagina {page}: sjabloonveld “{control}” → “{part}” wordt niet gebruikt (geen tekstbesturing met die naam, of geen kop, hoofdtekst of staart)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	pagina {page}: afbeeldingen worden weggelaten op titel-, openings-, hoofdstuk- en onderbalkpagina’s
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stotteren
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Fragmentlengte
+	Probability	Waarschijnlijkheid
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatische kleur
 	Auto Contrast	Automatisch contrast
@@ -4667,6 +4684,9 @@ export.summary	Low	laag
 	Black Clip	Zwart afkappen
 	White Clip	Wit afkappen
 	Snap Neutral Midtones	Neutrale middentonen
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Naar onderen
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verplaatst een 2,39:1-beeld met zwarte balken naar de onderkant van het frame: beide zwarte balken boven, ruimte voor ondertitels
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% linksboven
 	Picture-in-picture: 35 % scale in the upper left	Beeld-in-beeld: 35 % schaal linksboven
@@ -4678,6 +4698,11 @@ export.summary	Low	laag
 	Split screen: the middle half of the picture fills the left half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de linkerhelft van het frame
 	Split Screen Right	Gesplitst scherm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de rechterhelft van het frame
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotoon
+	Gradient Map	Verloop toewijzen
+	Night Vision	Nachtzicht
+	Midtone Color	Middentoonkleur
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Sterkte scanlijnen
@@ -4704,6 +4729,13 @@ export.summary	Low	laag
 	Lower Threshold	Ondergrens
 	Upper Threshold	Bovengrens
 	Ascending	Oplopend
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Sterstralen
+	Diffraction	Diffractie
+	Light Trails	Lichtsporen
+	Trail Length	Spoorlengte
+	Neon	Neon
+	Hue Drift	Tintverschuiving
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tijdelijke ruisonderdrukking
 	Frames Each Side	Frames aan elke kant
@@ -4855,6 +4887,8 @@ export.summary	Low	laag
 	24-bit	24-bits
 	32-bit float	32-bits drijvende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
 # Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
 	Adaptive Sharpen	Adaptief verscherpen
 	Limit	Begrenzing
@@ -4866,6 +4900,11 @@ export.summary	Low	laag
 	Encode Resolution	Coderingsresolutie
 	Half	Half
 	Quarter	Kwart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Snelle glitch
+	Kaleidoscope Mirror	Caleidoscoopspiegel
+	Glitch Amount	Glitch-sterkte
+	Channel Shift	Kanaalverschuiving
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-bloei
 	Start Time (seconds)	Begintijd (seconden)
@@ -5986,3 +6025,62 @@ export.summary	Low	laag
 	Show origins	Herkomst tonen
 	HLS ABR ladder	HLS ABR-ladder
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-ladder: H.264 in 1080p, 720p, 480p en 360p (6, 3, 1,5 en 0,8 Mbps), AAC 160 kbps, segmenten van 6 seconden; versies die hoger zijn dan de sequentie worden weggelaten
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Scherm voor afspelen op volledig scherm
+	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
+	When a camera card is inserted	Als een camerakaart wordt geplaatst
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Wit, met omlijning
+	White on a dark box	Wit op donker vlak
+	Yellow, outlined	Geel, met omlijning
+	Make Captions	Ondertitels maken
+	Transcribing…	Bezig met transcriberen…
+	{count} captions	Ondertitels: {count}
+	No captions yet	Nog geen ondertitels
+	Make Quick Clip Captions	Ondertitels voor snelle clip maken
+	Quick Clip Caption Style	Ondertitelstijl van snelle clip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-versnelling: beschikbaar met deze GPU (experimenteel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-versnelling: alleen CPU (ROCm-runtime niet bruikbaar)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: niet geïnstalleerd. De runtime staat uit.
+	Status: installed and off.	Status: geïnstalleerd en uit.
+	Status: running.	Status: actief.
+	I understand the warning above and want to use the runtime.	Ik begrijp de waarschuwing hierboven en wil de runtime gebruiken.
+	No sound folder	Geen geluidenmap
+	Search sounds	Geluiden zoeken
+	Place at playhead	Op de afspeelkop plaatsen
+	{n} sounds loaded.	{n} geluiden geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} geluiden geweigerd (eerste: {id}: {reason}).
+	{n} sounds	{n} geluiden
+	Licence: {spdx}	Licentie: {spdx}
+	Source: {source}	Bron: {source}
+	Credit: {credit}	Naamsvermelding: {credit}
+	Sound Effects	Geluidseffecten
+	No style folder	Geen stijlenmap
+	No style	Geen stijl
+	Open styles…	Stijlen openen…
+	{n} styles loaded.	{n} stijlen geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Streamkopie
+	Stream Copy failed.	Streamkopie mislukt.
+	Bit-exact	Bitgetrouw
+	Compatible	Compatibel
+	MPEG-TS profile	MPEG-TS-profiel
+	Preserve	Behouden
+	Verify	Controleren
+	Copying…	Kopiëren…
+	Cancelling…	Annuleren…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Servicenaam
+	Service provider	Serviceprovider
+	Timestamps	Tijdstempels
+	HSL Qualifier	HSL-kwalificatie
+	Lightness Min	Minimale helderheid
+	Lightness Max	Maximale helderheid
+	Keep Selection	Selectie behouden
+	Remove Selection	Selectie verwijderen
+	Matte View	Matweergave

@@ -25,6 +25,9 @@ struct U {
 const OP_BRIGHTNESS_CONTRAST: u32 = 1u;
 const OP_PROC_AMP: u32 = 2u;
 const OP_TINT: u32 = 3u;
+const OP_DUOTONE: u32 = 69u;
+const OP_GRADIENT_MAP: u32 = 70u;
+const OP_NIGHT_VISION: u32 = 71u;
 const OP_BLACK_WHITE: u32 = 4u;
 const OP_COLOR_BALANCE: u32 = 5u;
 const OP_LEAVE_COLOR: u32 = 6u;
@@ -41,6 +44,8 @@ const OP_CHANNEL_MIX: u32 = 16u;
 const OP_COLOR_REPLACE: u32 = 17u;
 const OP_ALPHA_ADJUST: u32 = 18u;
 const OP_VIGNETTE: u32 = 19u;
+const OP_QUICK_GLITCH: u32 = 67u;
+const OP_KALEIDOSCOPE: u32 = 68u;
 const OP_BOX: u32 = 20u;
 const OP_DIRECTIONAL: u32 = 22u;
 const OP_UNSHARP: u32 = 23u;
@@ -69,12 +74,18 @@ const OP_SKIN_APPLY: u32 = 44u;
 const OP_SKIN_MASK: u32 = 45u;
 const OP_HALFTONE: u32 = 46u;
 const OP_DITHER: u32 = 47u;
+const OP_STARBURST: u32 = 64u;
+const OP_NEON: u32 = 65u;
+const OP_HUE_DRIFT: u32 = 66u;
 const OP_GLITCH_BIT_CRUSH: u32 = 48u;
 const OP_GLITCH_BLOCKS: u32 = 49u;
 const OP_GLITCH_DATABEND: u32 = 50u;
 const OP_GLITCH_VHS: u32 = 51u;
 const OP_GLITCH_SCAN: u32 = 52u;
 const OP_GLITCH_TILE: u32 = 53u;
+const OP_SYNC_ROLL: u32 = 61u;
+const OP_TV_RECEPTION: u32 = 62u;
+const OP_OLD_TV: u32 = 63u;
 const OP_CRT: u32 = 54u;
 const OP_OIL_PAINT: u32 = 55u;
 const OP_GLITCH_SCREEN_JUMP: u32 = 56u;
@@ -488,6 +499,53 @@ fn dither_px(e: vec3<f32>, d: f32, off: u32, len: u32, levels: f32, spread: f32)
         }
     }
     return out;
+}
+
+// ---- Light looks (`cfa4_render::vfx::light_looks`)
+
+// Starburst ray `r`'s direction (floats 4.. of the step: two per ray)
+fn star_dir(r: u32) -> vec2<f32> {
+    switch r {
+        case 0u: { return u.p1.xy; }
+        case 1u: { return u.p1.zw; }
+        case 2u: { return u.p2.xy; }
+        case 3u: { return u.p2.zw; }
+        case 4u: { return u.p3.xy; }
+        case 5u: { return u.p3.zw; }
+        case 6u: { return u.p4.xy; }
+        default: { return u.p4.zw; }
+    }
+}
+
+// `light_looks::spectrum`
+fn spectrum(t0: f32) -> vec3<f32> {
+    let t = clamp(t0, 0.0, 1.0) * 0.8;
+    return clamp(vec3(abs(t * 6.0 - 3.0) - 1.0, 2.0 - abs(t * 6.0 - 2.0), 2.0 - abs(t * 6.0 - 4.0)), vec3(0.0), vec3(1.0));
+}
+
+// `light_looks::brightness_over`
+fn brightness_over(c: vec3<f32>, thr: f32) -> f32 {
+    return min(max(luma709(c) - thr, 0.0) / max(1.0 - thr, 1e-3), 1.0);
+}
+
+// `light_looks::enc_luma`
+fn enc_luma(q: vec2<i32>) -> f32 {
+    let s = size();
+    let o = ld(clamp(q, vec2(0), s - vec2(1)));
+    if o.a <= 1e-6 {
+        return 0.0;
+    }
+    return luma709(enc(o.rgb / o.a));
+}
+
+// `light_looks::hue_turn`
+fn hue_turn(e: vec3<f32>, theta: f32) -> vec3<f32> {
+    let k = 1.0 / sqrt(3.0);
+    let cs = cos(theta);
+    let sn = sin(theta);
+    let cr = k * vec3(e.z - e.y, e.x - e.z, e.y - e.x);
+    let d = k * k * (e.x + e.y + e.z) * (1.0 - cs);
+    return e * cs + cr * sn + vec3(d);
 }
 
 // ---- Glitch folder (`cfa4_render::vfx::glitch`): glitchESP's hash and xorshift32 generator
@@ -935,6 +993,26 @@ fn color_op(op: u32, c: vec3<f32>) -> vec3<f32> {
             let t = bl + (wh - bl) * l;
             let e = enc(c);
             return dec(e + (t - e) * amt);
+        }
+        case OP_DUOTONE: {
+            // `color_looks::duotone`
+            let l = linear_to_srgb1(max(luma709(c), 0.0));
+            let t0 = clamp((l - 0.5) * u.p0.w + 0.5, 0.0, 1.0);
+            let t = select(pow(t0, u.p1.w), 0.0, t0 <= 0.0);
+            let d = u.p0.xyz + (u.p1.xyz - u.p0.xyz) * t;
+            return dec(d + (enc(c) - d) * u.p2.x);
+        }
+        case OP_GRADIENT_MAP: {
+            // `color_looks::gradient_map`
+            let t = clamp(linear_to_srgb1(max(luma709(c), 0.0)), 0.0, 1.0);
+            let m = u.p0.w;
+            var g = vec3(0.0);
+            if t < m {
+                g = u.p0.xyz + (u.p1.xyz - u.p0.xyz) * (t / m);
+            } else {
+                g = u.p1.xyz + (u.p2.xyz - u.p1.xyz) * ((t - m) / (1.0 - m));
+            }
+            return dec(g + (enc(c) - g) * u.p1.w);
         }
         case OP_BLACK_WHITE: {
             return vec3(luma709(c));
@@ -1421,6 +1499,38 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             let o = ld(p);
             return q + (o - q) * u.p0.z;
         }
+        case OP_QUICK_GLITCH: {
+            // `quick_fx::quick_glitch`: wrapped band shift, red/blue split, scan lines
+            let maxs = i32(u.i1.z);
+            let cs = bitcast<i32>(u.i1.w);
+            var st = glitch_state(u.i1.x, u32(p.y) / max(u.i1.y, 1u));
+            var shift = 0;
+            if glitch_f(&st) < u.p0.x && maxs > 0 {
+                shift = glitch_range(&st, -maxs, maxs);
+            }
+            let sx = p.x - shift;
+            let g = ld(vec2(rem_euclid_i(sx, s.x), p.y));
+            let r = ld(vec2(rem_euclid_i(sx + cs, s.x), p.y));
+            let b = ld(vec2(rem_euclid_i(sx - cs, s.x), p.y));
+            var dim = 1.0;
+            if u.p0.y != 0.0 && (p.y % 2) == 1 {
+                dim = 0.5;
+            }
+            return vec4(r.r * dim, g.g * dim, b.b * dim, g.a);
+        }
+        case OP_KALEIDOSCOPE: {
+            // `quick_fx::kaleidoscope`
+            let c = u.p0.xy;
+            let seg = u.p0.z;
+            let rot = u.p0.w;
+            let rx = pc.x - c.x;
+            let ry = pc.y - c.y;
+            let r = sqrt(rx * rx + ry * ry) * u.p1.x;
+            let th = atan2(ry, rx) - rot;
+            let m = th - seg * floor(th / seg);
+            let a = abs(m - seg * 0.5) + rot;
+            return sample_clamped(c.x + r * cos(a), c.y + r * sin(a));
+        }
         case OP_HALFTONE: {
             let o = ld(p);
             let a = o.a;
@@ -1508,6 +1618,48 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
                 }
             }
             return ld(q);
+        }
+        case OP_SYNC_ROLL: {
+            // `glitch::tv::sync_roll` and `tear_shift`
+            let bar = min(i32(u.i1.y), s.y);
+            let total = s.y + bar;
+            let q = (p.y + i32(u.i1.x % u32(total))) % total;
+            if q >= s.y {
+                return vec4(0.0, 0.0, 0.0, 1.0);
+            }
+            var shift = 0;
+            if bar > 0 && q < bar {
+                shift = i32(round_away(u.p0.x * (1.0 - f32(q) / f32(bar))));
+            }
+            return ld(vec2(clamp(p.x - shift, 0, s.x - 1), q));
+        }
+        case OP_TV_RECEPTION: {
+            // `glitch::tv::tv_reception`
+            let o = ld(p);
+            let g = sample_clamped(pc.x - u.p0.x, pc.y);
+            let m = o + (g - o) * u.p0.y;
+            if m.a <= 1e-6 {
+                return m;
+            }
+            var st = glitch_state(u.i1.x, u32(p.y) * u32(s.x) + u32(p.x));
+            let n = glitch_f(&st);
+            let band = u.p0.w * 0.12 * sin(f32(p.y) * 0.9 + f32(p.x) * 0.05 - u.p1.x);
+            let e = enc(m.rgb / m.a);
+            return vec4(dec(e + (vec3(n) - e) * (u.p0.z * 0.8) + vec3(band)) * m.a, m.a);
+        }
+        case OP_OLD_TV: {
+            // `glitch::tv::old_tv`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let e = enc(o.rgb / o.a);
+            let l = luma709(e);
+            var st = glitch_state(u.i1.x, u32(p.y) * u32(s.x) + u32(p.x));
+            let n = (glitch_f(&st) * 2.0 - 1.0) * u.p0.y * 0.5;
+            let uv = pc / vec2<f32>(s) * 2.0 - 1.0;
+            let vf = 1.0 - u.p0.x * dot(uv, uv) * 0.5;
+            return vec4(dec(((vec3(l) + (e - vec3(l)) * u.p0.w) * u.p0.z + vec3(n)) * vf) * o.a, o.a);
         }
         case OP_GLITCH_SCAN: {
             // `glitch::scan_line_jitter`: a wrapped linear sample along the jittered line
@@ -1689,6 +1841,67 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             let k = crt_shade(c, pc, u.p0.x, u.p0.y, u.i1.x, u.p0.z, u.p0.w, u.p1.y);
             return vec4(dec(enc(q.rgb / a) * k * u.p1.z) * a, a);
         }
+        case OP_STARBURST: {
+            // `light_looks::starburst`
+            let len = min(u.i1.x, 200u);
+            let rays = min(u.i1.y, 8u);
+            let thr = u.p0.x;
+            var acc = vec3(0.0);
+            for (var r = 0u; r < rays; r++) {
+                let d = star_dir(r);
+                for (var k = 1u; k <= len; k++) {
+                    let qf = floor(pc - d * f32(k));
+                    if qf.x < 0.0 || qf.y < 0.0 || qf.x >= f32(s.x) || qf.y >= f32(s.y) {
+                        break;
+                    }
+                    let q = ld(vec2<i32>(qf));
+                    if q.a <= 1e-6 {
+                        continue;
+                    }
+                    let c = q.rgb / q.a;
+                    let b = brightness_over(c, thr);
+                    if b <= 0.0 {
+                        continue;
+                    }
+                    let f = 1.0 - f32(k) / f32(len + 1u);
+                    let wgt = f * f * b * q.a;
+                    var col = c;
+                    if u.p0.z != 0.0 {
+                        col = spectrum(f32(k) / f32(len)) * luma709(c);
+                    }
+                    acc += col * wgt;
+                }
+            }
+            let add = acc * (u.p0.y * 3.0 / f32(len));
+            let o = ld(p);
+            return vec4(o.rgb + add, max(o.a, min(max(max(add.x, add.y), add.z), 1.0)));
+        }
+        case OP_NEON: {
+            // `light_looks::neon`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let gx = enc_luma(p + vec2(1, -1)) + 2.0 * enc_luma(p + vec2(1, 0)) + enc_luma(p + vec2(1, 1))
+                - enc_luma(p + vec2(-1, -1)) - 2.0 * enc_luma(p + vec2(-1, 0)) - enc_luma(p + vec2(-1, 1));
+            let gy = enc_luma(p + vec2(-1, 1)) + 2.0 * enc_luma(p + vec2(0, 1)) + enc_luma(p + vec2(1, 1))
+                - enc_luma(p + vec2(-1, -1)) - 2.0 * enc_luma(p + vec2(0, -1)) - enc_luma(p + vec2(1, -1));
+            let g = sqrt(gx * gx + gy * gy) * 0.25;
+            let edge = smoothstep_fx(u.p0.x, u.p0.x + 0.1, g);
+            let e = enc(o.rgb / o.a);
+            let m = max(max(max(e.x, e.y), e.z), 0.05);
+            return vec4(dec(e * u.p0.z + e / m * edge * u.p0.y) * o.a, o.a);
+        }
+        case OP_HUE_DRIFT: {
+            // `light_looks::hue_drift`
+            let o = ld(p);
+            if o.a <= 1e-6 {
+                return o;
+            }
+            let e = enc(o.rgb / o.a);
+            let r = hue_turn(e, 6.2831855 * (u.p0.x + u.p0.y * pc.x / f32(s.x)));
+            return vec4(dec(r + (e - r) * u.p0.z) * o.a, o.a);
+        }
         case OP_OIL_PAINT: {
             let style = u.i1.x;
             let r = i32(clamp(u.i1.y, 1u, 24u));
@@ -1737,6 +1950,21 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
             }
             let t = 1.0 + u.p0.y * oil_texture(style, p, u32(r), u.i1.z);
             return vec4(dec(enc(o.rgb / a) * t) * a, a);
+        }
+        case OP_NIGHT_VISION: {
+            // `color_looks::night_vision`
+            let o = ld(p);
+            let a = o.a;
+            if a <= 1e-6 {
+                return o;
+            }
+            let c = o.rgb / a;
+            let n = f32(pcg3d(u32(p.x), u32(p.y), u.i1.x) >> 8u) * (1.0 / 16777216.0) - 0.5;
+            var v = linear_to_srgb1(max(luma709(c), 0.0)) * u.p0.w + n * u.p1.x;
+            let dx = pc.x / f32(s.x) * 2.0 - 1.0;
+            let dy = pc.y / f32(s.y) * 2.0 - 1.0;
+            v *= 1.0 - u.p1.y * min((dx * dx + dy * dy) * 0.5, 1.0);
+            return vec4(dec(u.p0.xyz * max(v, 0.0)) * a, a);
         }
         case OP_FILM_GRAIN: {
             let o = ld(p);

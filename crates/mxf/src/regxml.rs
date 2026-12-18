@@ -203,13 +203,13 @@ fn group_symbol(kind: u8) -> Option<&'static str> {
 }
 
 /// A set's properties in file order: (static tag, dynamic UL when the tag is dynamic, value).
-struct RawSet {
-    kind: Option<u8>,
-    uid: [u8; 16],
-    props: Vec<(u16, Option<Ul>, Vec<u8>)>,
+pub(crate) struct RawSet {
+    pub(crate) kind: Option<u8>,
+    pub(crate) uid: [u8; 16],
+    pub(crate) props: Vec<(u16, Option<Ul>, Vec<u8>)>,
 }
 
-fn raw_set(key: Ul, v: &[u8], primer: &Primer) -> RawSet {
+pub(crate) fn raw_set(key: Ul, v: &[u8], primer: &Primer) -> RawSet {
     let kind = key.item_starts_with(&[0x0D, 0x01, 0x01, 0x01, 0x01, 0x01]).then_some(key.0[14]);
     let mut s = RawSet { kind, uid: [0; 16], props: Vec::new() };
     let mut c = Cur::new(v);

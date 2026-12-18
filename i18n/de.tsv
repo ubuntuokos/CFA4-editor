@@ -4230,6 +4230,16 @@
 	Clear Legibility Markers	Lesbarkeitsmarken löschen
 	Text legibility: no problems found	Textlesbarkeit: keine Probleme gefunden
 	Text legibility: {count} problems marked on the timeline (orange markers)	Textlesbarkeit: {count} Probleme in der Zeitleiste markiert (orange Marken)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikaler Bilddurchlauf
+	Rolls per Second	Durchläufe pro Sekunde
+	Bar Height	Höhe des Synchronbalkens
+	Tear	Riss
+	TV Reception	TV-Empfang
+	Ghost Offset	Geisterbild-Versatz
+	Ghost Strength	Geisterbild-Stärke
+	Interference	Störung
+	Old TV	Alter Fernseher
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit-Crush
 	Bits per Channel	Bits pro Kanal
@@ -4665,6 +4675,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	Seite {page}: Grafikvorlage “{template}” hat nicht für den ganzen Text des Blocks ein Feld; der Rest wird weggelassen
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	Seite {page}: Vorlagenfeld “{control}” → “{part}” wird nicht verwendet (kein solches Textfeld, oder nicht Kopf, Hauptteil oder Fuß)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	Seite {page}: auf Titel-, Vorspann-, Kapitel- und Bauchbindenseiten werden Bilder weggelassen
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stottern
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Abschnittslänge
+	Probability	Wahrscheinlichkeit
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Auto-Farbe
 	Auto Contrast	Auto-Kontrast
@@ -4674,6 +4691,9 @@
 	Black Clip	Schwarz beschneiden
 	White Clip	Weiß beschneiden
 	Snap Neutral Midtones	Neutrale Mitteltöne ausrichten
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nach unten
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verschiebt ein 2,39:1-Bild mit schwarzen Balken an den unteren Bildrand: beide schwarzen Balken oben, Platz für Untertitel
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Bild-im-Bild 35 % oben links
 	Picture-in-picture: 35 % scale in the upper left	Bild-im-Bild: 35 % Skalierung oben links
@@ -4685,6 +4705,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Geteilter Bildschirm: die mittlere Hälfte des Bildes füllt die linke Bildhälfte
 	Split Screen Right	Geteilter Bildschirm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Geteilter Bildschirm: die mittlere Hälfte des Bildes füllt die rechte Bildhälfte
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duoton
+	Gradient Map	Verlaufsumsetzung
+	Night Vision	Nachtsicht
+	Midtone Color	Mitteltonfarbe
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Zeilenstärke
@@ -4711,6 +4736,13 @@
 	Lower Threshold	Untere Schwelle
 	Upper Threshold	Obere Schwelle
 	Ascending	Aufsteigend
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Sternstrahlen
+	Diffraction	Beugung
+	Light Trails	Lichtspuren
+	Trail Length	Spurlänge
+	Neon	Neon
+	Hue Drift	Farbtondrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zeitliche Rauschminderung
 	Frames Each Side	Bilder je Seite
@@ -4862,6 +4894,8 @@
 	24-bit	24 Bit
 	32-bit float	32 Bit Gleitkomma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-Pop
 # Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
 	Adaptive Sharpen	Adaptives Schärfen
 	Limit	Begrenzung
@@ -4873,6 +4907,11 @@
 	Encode Resolution	Kodierauflösung
 	Half	Halb
 	Quarter	Viertel
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Schneller Glitch
+	Kaleidoscope Mirror	Kaleidoskop-Spiegel
+	Glitch Amount	Glitch-Stärke
+	Channel Shift	Kanalversatz
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-Blüte
 	Start Time (seconds)	Startzeit (Sekunden)
@@ -5993,3 +6032,62 @@
 	Show origins	Herkunft anzeigen
 	HLS ABR ladder	HLS-ABR-Leiter
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP-Live-Streaming-Leiter: H.264 in 1080p, 720p, 480p und 360p (6, 3, 1,5 und 0,8 Mbit/s), AAC 160 kbit/s, 6-Sekunden-Segmente; Varianten, die höher als die Sequenz sind, entfallen
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Bildschirm für Vollbildwiedergabe
+	Warn when free space is below	Warnen, wenn der freie Speicher unter
+	When a camera card is inserted	Wenn eine Kamerakarte eingelegt wird
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Weiß, mit Kontur
+	White on a dark box	Weiß auf dunklem Kasten
+	Yellow, outlined	Gelb, mit Kontur
+	Make Captions	Untertitel erstellen
+	Transcribing…	Transkribiere…
+	{count} captions	Untertitel: {count}
+	No captions yet	Noch keine Untertitel
+	Make Quick Clip Captions	Schnellclip-Untertitel erstellen
+	Quick Clip Caption Style	Untertitelstil des Schnellclips
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-Beschleunigung: mit dieser GPU verfügbar (experimentell)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-Beschleunigung: nur CPU (ROCm-Laufzeit nicht nutzbar)
+	ROCm runtime: {version}	ROCm-Laufzeit: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: nicht installiert. Die Laufzeit ist aus.
+	Status: installed and off.	Status: installiert und aus.
+	Status: running.	Status: läuft.
+	I understand the warning above and want to use the runtime.	Ich habe die obige Warnung verstanden und möchte die Laufzeit verwenden.
+	No sound folder	Kein Geräuschordner
+	Search sounds	Geräusche suchen
+	Place at playhead	An Abspielposition platzieren
+	{n} sounds loaded.	{n} Geräusche geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} Geräusche wurden abgelehnt (erstes: {id}: {reason}).
+	{n} sounds	{n} Geräusche
+	Licence: {spdx}	Lizenz: {spdx}
+	Source: {source}	Quelle: {source}
+	Credit: {credit}	Namensnennung: {credit}
+	Sound Effects	Soundeffekte
+	No style folder	Kein Stilordner
+	No style	Kein Stil
+	Open styles…	Stile öffnen…
+	{n} styles loaded.	{n} Stile geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} Stile wurden abgelehnt (erster: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Stream-Kopie
+	Stream Copy failed.	Stream-Kopie fehlgeschlagen.
+	Bit-exact	Bitgenau
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-Profil
+	Preserve	Beibehalten
+	Verify	Prüfen
+	Copying…	Kopieren…
+	Cancelling…	Wird abgebrochen…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Dienstname
+	Service provider	Dienstanbieter
+	Timestamps	Zeitstempel
+	HSL Qualifier	HSL-Qualifizierer
+	Lightness Min	Minimale Helligkeit
+	Lightness Max	Maximale Helligkeit
+	Keep Selection	Auswahl beibehalten
+	Remove Selection	Auswahl entfernen
+	Matte View	Matte-Ansicht

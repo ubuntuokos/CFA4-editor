@@ -4223,6 +4223,16 @@ export.summary	Low	низак
 	Clear Legibility Markers	Уклони ознаке читљивости
 	Text legibility: no problems found	Читљивост текста: нису пронађени проблеми
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читљивост текста: проблема означено на временској линији: {count} (наранџасте ознаке)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикално клизање синхронизације
+	Rolls per Second	Клизања у секунди
+	Bar Height	Висина синхро траке
+	Tear	Цепање
+	TV Reception	ТВ пријем
+	Ghost Offset	Помак духа
+	Ghost Strength	Јачина духа
+	Interference	Сметње
+	Old TV	Стари телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Смањење битова
 	Bits per Channel	Битова по каналу
@@ -4658,6 +4668,13 @@ export.summary	Low	низак
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	страница {page}: графички шаблон „{template}” нема поље за сав текст блока; остатак се изоставља
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	страница {page}: поље шаблона „{control}” → „{part}” се не користи (нема такве текстуалне контроле или није заглавље, тело или реп)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	страница {page}: слике се изостављају на страницама наслова, уводне шпице, поглавља и доњег натписа
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Биткрашер
+	Stutter	Муцање
+	Downsample	Смањење узорковања
+	Period	Период
+	Slice Length	Дужина исечка
+	Probability	Вероватноћа
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Аутоматска боја
 	Auto Contrast	Аутоматски контраст
@@ -4667,6 +4684,9 @@ export.summary	Low	низак
 	Black Clip	Одсецање црне
 	White Clip	Одсецање беле
 	Snap Neutral Midtones	Неутрални средњи тонови
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Померање надоле
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Помера слику 2,39:1 са црним тракама на дно кадра: обе црне траке горе, место за титлове
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Слика у слици 35% горе лево
 	Picture-in-picture: 35 % scale in the upper left	Слика у слици: размера 35 % горе лево
@@ -4678,6 +4698,11 @@ export.summary	Low	низак
 	Split screen: the middle half of the picture fills the left half of the frame	Подељени екран: средња половина слике испуњава леву половину кадра
 	Split Screen Right	Подељени екран десно
 	Split screen: the middle half of the picture fills the right half of the frame	Подељени екран: средња половина слике испуњава десну половину кадра
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Двотонски
+	Gradient Map	Мапа прелаза
+	Night Vision	Ноћни вид
+	Midtone Color	Боја средњих тонова
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Јачина линија
@@ -4704,6 +4729,13 @@ export.summary	Low	низак
 	Lower Threshold	Доњи праг
 	Upper Threshold	Горњи праг
 	Ascending	Растуће
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Звездани зраци
+	Diffraction	Дифракција
+	Light Trails	Светлосни трагови
+	Trail Length	Дужина трага
+	Neon	Неон
+	Hue Drift	Померање нијансе
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Временско уклањање шума
 	Frames Each Side	Сличица са сваке стране
@@ -4855,6 +4887,8 @@ export.summary	Low	низак
 	24-bit	24-битни
 	32-bit float	32-битни покретни зарез
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глич трзај
 # Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
 	Adaptive Sharpen	Прилагодљиво изоштравање
 	Limit	Ограничење
@@ -4866,6 +4900,11 @@ export.summary	Low	низак
 	Encode Resolution	Резолуција кодирања
 	Half	Пола
 	Quarter	Четвртина
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Брза сметња
+	Kaleidoscope Mirror	Калеидоскопско огледало
+	Glitch Amount	Јачина сметње
+	Channel Shift	Померање канала
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh цветање
 	Start Time (seconds)	Време почетка (секунде)
@@ -5986,3 +6025,62 @@ export.summary	Low	низак
 	Show origins	Прикажи порекло
 	HLS ABR ladder	HLS ABR лествица
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming лествица: H.264 у 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Mbps), AAC 160 kbps, сегменти од 6 секунди; верзије више од секвенце се изостављају
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Екран за репродукцију преко целог екрана
+	Warn when free space is below	Упозори када је слободног простора мање од
+	When a camera card is inserted	Када се убаци картица камере
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Бело, са обрубом
+	White on a dark box	Бело на тамном пољу
+	Yellow, outlined	Жуто, са обрубом
+	Make Captions	Направи титлове
+	Transcribing…	Транскрибовање…
+	{count} captions	Титлова: {count}
+	No captions yet	Још нема титлова
+	Make Quick Clip Captions	Направи титлове брзог клипа
+	Quick Clip Caption Style	Стил титлова брзог клипа
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD убрзање: доступно са овим GPU-ом (експериментално)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD убрзање: само CPU (ROCm извршно окружење није употребљиво)
+	ROCm runtime: {version}	ROCm извршно окружење: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Стање: није инсталирано. Извршно окружење је искључено.
+	Status: installed and off.	Стање: инсталирано и искључено.
+	Status: running.	Стање: ради.
+	I understand the warning above and want to use the runtime.	Разумем горње упозорење и желим да користим извршно окружење.
+	No sound folder	Нема фасцикле са звуцима
+	Search sounds	Тражи звукове
+	Place at playhead	Постави на главу репродукције
+	{n} sounds loaded.	Учитано звукова: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Одбијено звукова: {n} (први: {id}: {reason}).
+	{n} sounds	Звукова: {n}
+	Licence: {spdx}	Лиценца: {spdx}
+	Source: {source}	Извор: {source}
+	Credit: {credit}	Навођење аутора: {credit}
+	Sound Effects	Звучни ефекти
+	No style folder	Нема фасцикле са стиловима
+	No style	Без стила
+	Open styles…	Отвори стилове…
+	{n} styles loaded.	Учитано стилова: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Одбијено стилова: {n} (први: {folder}: {message}).
+	Roles: {roles}	Улоге: {roles}
+	Stream Copy	Копирање тока
+	Stream Copy failed.	Копирање тока није успело.
+	Bit-exact	Битно идентично
+	Compatible	Компатибилно
+	MPEG-TS profile	MPEG-TS профил
+	Preserve	Задржи
+	Verify	Провери
+	Copying…	Копирање…
+	Cancelling…	Отказивање…
+	Guarantee	Гаранција
+	Multiplex	Мултиплекс
+	Service name	Назив услуге
+	Service provider	Пружалац услуге
+	Timestamps	Временске ознаке
+	HSL Qualifier	HSL квалификатор
+	Lightness Min	Најмања осветљеност
+	Lightness Max	Највећа осветљеност
+	Keep Selection	Задржи избор
+	Remove Selection	Уклони избор
+	Matte View	Приказ подлоге

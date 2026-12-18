@@ -1,5 +1,5 @@
 //! `objects.track` (Object Mask plan, OM-A5): follow an object's box through the media with the
-//! classic trackers of `masks.track` (feature points or correlation filter), as a background job.
+//! classic trackers of `masks.track` (feature points, correlation or template filter), as a background job.
 //!
 //! The box of the object's sample nearest the start time is followed frame by frame; each frame
 //! becomes an [`ObjectSample`] (media time, source pixels, score 1) written in one merged undo step
@@ -26,7 +26,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         label: "Track Object",
         menu: &[],
         shortcut: None,
-        params: r#"{"id":n,"direction":"forward"|"backward"?,"frames":n?,"mediaTime":ticks?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation"?,"patience":frames?,"wait":bool?}"#,
+        params: r#"{"id":n,"direction":"forward"|"backward"?,"frames":n?,"mediaTime":ticks?,"method":"position|positionRotation|positionScaleRotation"?,"tracker":"points|correlation|template"?,"patience":frames?,"wait":bool?}"#,
         enabled: always,
         run: track,
         journal: true,
@@ -82,7 +82,7 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
     // frames the object may stay hidden before tracking ends (correlation tracker only)
     let patience = p.get("patience").and_then(Value::as_u64).map_or(0, |n| n.min(cfa4_render::cftrack::MAX_PATIENCE as u64) as usize);
     let tracker = match str_p(p, "tracker") {
-        Some(t) => Tracker::from_name(t).ok_or_else(|| bad(C, format!("unknown tracker `{t}`: points or correlation")))?,
+        Some(t) => Tracker::from_name(t).ok_or_else(|| bad(C, format!("unknown tracker `{t}`: points, correlation or template")))?,
         None => Tracker::Points,
     };
     let backward = match str_p(p, "direction").unwrap_or("forward") {
@@ -143,17 +143,16 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
             None => err = Some("can't decode the media".into()),
             Some((mut prev, mut k_prev)) => {
                 let mut pts = corners(&start_box);
-                let mut corr = if tracker == Tracker::Correlation {
-                    let region: Vec<Vec2> = pts.iter().map(|q| *q * k_prev).collect();
-                    let c = cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation)
-                        .map(|c| cfa4_render::cftrack::Follower::new(c, patience));
-                    if c.is_none() {
-                        err = Some("can't track: the box is empty or outside the picture".into());
-                    }
-                    c
-                } else {
-                    None
+                let region: Vec<Vec2> = pts.iter().map(|q| *q * k_prev).collect();
+                let mut corr = match tracker {
+                    Tracker::Points => None,
+                    Tracker::Correlation => cfa4_render::cftrack::CorrTracker::new(prev.base(), &region, method == TrackMethod::PositionScaleRotation)
+                        .map(|c| cfa4_render::cftrack::Seeker::correlation(c, patience)),
+                    Tracker::Template => cfa4_render::template::TemplateTracker::new(prev.base(), &region).map(cfa4_render::cftrack::Seeker::template),
                 };
+                if corr.is_none() && tracker != Tracker::Points {
+                    err = Some("can't track: the box is empty, flat or outside the picture".into());
+                }
                 let steps = if err.is_some() { 0 } else { steps };
                 for step in 1..=steps {
                     if prog.cancel.load(Ordering::Relaxed) {
@@ -175,8 +174,8 @@ fn track(s: &mut Session, p: &Value) -> Result<Value> {
                                 continue;
                             }
                             cfa4_render::cftrack::Follow::Lost => {
-                                err = Some(if patience > 0 {
-                                    format!("lost track after {} frame(s): the object did not come back within {patience} frame(s)", step - 1)
+                                err = Some(if c.patience() > 0 {
+                                    format!("lost track after {} frame(s): the object did not come back within {} frame(s)", step - 1, c.patience())
                                 } else {
                                     format!("lost track after {} frame(s): the object is hidden or left the picture", step - 1)
                                 });

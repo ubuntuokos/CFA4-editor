@@ -1,7 +1,7 @@
 # Keyboard parity with Premiere Pro
 
 CFA4's **Premiere Pro Compatible** shortcut preset (Edit ▸ Keyboard Shortcuts…) follows
-Premiere's default keyboard (macOS). The table lives in `crates/engine/src/shortcut_presets.rs`:
+Premiere's default keyboard, written down in Linux notation: the primary modifier is stored as `Cmd` and is the Ctrl key on Linux (tables below that write `Cmd` mean it; the skipped list shows keys as typed on Linux). The table lives in `crates/engine/src/shortcut_presets.rs`:
 `PREMIERE` (application-wide keys and a few panel keys) and `PREMIERE_PANEL` (panel-scoped keys
 that CFA4 Default uses as well). `presets::premiere()` is the whole preset.
 
@@ -45,21 +45,21 @@ Show/Hide Tracks… and Meter Input(s) Only are the commands `mixer.showHideTrac
 `mixer.meterInputOnly`, on Cmd+Alt+T and Ctrl+Shift+I with the Audio Track Mixer focused.
 
 CFA4 Default keeps its own keys where they differ (Shift+E is Clip ▸ Enable there, so Export
-Frame has no default key; the Premiere preset moves Shift+E to Export Frame and Enable to ⇧⌘E).
+Frame has no default key; the Premiere preset moves Shift+E to Export Frame and Enable to Ctrl+Shift+E).
 
 ## Skipped Premiere default shortcuts
 
 | Premiere command (key, scope) | Reason |
 |---|---|
-| Generative Media Tool (⇧V) | Adobe Firefly cloud generation; not part of CFA4. |
-| Add to object / Subtract from object (⌘= / ⌘-) | Refine an AI object mask (Object Mask tool); CFA4 has no AI object masks. |
-| Change Draw Mode (⌥⌘L) | Premiere's shape draw modes for the Pen/shape tools; CFA4's shape tools have no draw modes. |
+| Generative Media Tool (Shift+V) | Adobe Firefly cloud generation; not part of CFA4. |
+| Add to object / Subtract from object (Ctrl+= / Ctrl+-) | Refine an AI object mask (Object Mask tool); CFA4 has no AI object masks. |
+| Change Draw Mode (Ctrl+Alt+L) | Premiere's shape draw modes for the Pen/shape tools; CFA4's shape tools have no draw modes. |
 | Production panel: New Project, New Folder, Close Project, Make a Copy, Move Selection Home/End/Page Up/Page Down, Move To Trash, Open Project, Zoom In/Out (12 keys) | Productions (shared multi-project folders) are not implemented; there is no Production panel. |
-| Search panel: Open in Source Monitor (⇧O) | No separate Search panel; Open Search (⇧⌘F) focuses the Project panel search. |
-| Effect Controls: Remove Selected Effect (Delete), Loop During Audio-Only Playback (⌘L) | Effect Controls has no effect selection state and no audio-only playback mode; effects are removed from their context menu or `effects.remove`. |
-| Effects panel: New Custom Bin (⌘/), Delete Custom Item (Delete) | The Effects panel has no custom bins (effect presets live in the Presets bin). |
-| Media Browser: Select Directory List / Select Media List (⇧← / ⇧→) | The directory tree and media list take no separate keyboard focus. |
-| Project panel: Delete Selection with Options (⌘Delete) | Needs the "delete instances in sequences" dialog; plain Clear (Backspace) deletes. |
-| Project panel: Next/Previous Column Field, Next/Previous Row Field (Tab, ⇧Tab, Return, ⇧Return) | The list view has no inline-editable metadata cells. |
+| Search panel: Open in Source Monitor (Shift+O) | No separate Search panel; Open Search (Ctrl+Shift+F) focuses the Project panel search. |
+| Effect Controls: Remove Selected Effect (Delete), Loop During Audio-Only Playback (Ctrl+L) | Effect Controls has no effect selection state and no audio-only playback mode; effects are removed from their context menu or `effects.remove`. |
+| Effects panel: New Custom Bin (Ctrl+/), Delete Custom Item (Delete) | The Effects panel has no custom bins (effect presets live in the Presets bin). |
+| Media Browser: Select Directory List / Select Media List (Shift+Left / Shift+Right) | The directory tree and media list take no separate keyboard focus. |
+| Project panel: Delete Selection with Options (Ctrl+Delete) | Needs the "delete instances in sequences" dialog; plain Clear (Backspace) deletes. |
+| Project panel: Next/Previous Column Field, Next/Previous Row Field (Tab, Shift+Tab, Return, Shift+Return) | The list view has no inline-editable metadata cells. |
 | Text panel: Edit Segment (Return) | No inline transcript text editing (corrections go through `transcript.set`). |
-| Text panel: Follow Active Monitor (⇧C), Show Source Transcript (⇧Z) | Only sequence transcripts exist; source clips have no transcript view. |
+| Text panel: Follow Active Monitor (Shift+C), Show Source Transcript (Shift+Z) | Only sequence transcripts exist; source clips have no transcript view. |

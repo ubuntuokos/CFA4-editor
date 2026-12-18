@@ -4122,6 +4122,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::recipes::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
+    v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::objects::commands());
@@ -4143,6 +4144,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_package::commands());
     v.extend(crate::dcp_repair::commands());
     v.extend(crate::dcp_export::commands());
+    v.extend(crate::ai_runtime::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());
     v.extend(crate::panels::commands());
@@ -4157,6 +4159,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::variants::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::hte::commands());
     v.extend(crate::keyboard::commands());
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());

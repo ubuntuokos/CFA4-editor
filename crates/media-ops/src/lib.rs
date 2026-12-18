@@ -13,21 +13,27 @@
 //!   directly in the work directory).
 //! - [`plan`]: request → [`plan::Plan`] (the exact argument vector, the clean environment, the staging
 //!   names). Building a plan runs nothing.
+//! - [`outcome`]: the skill's stdout and exit → CFA4's error kinds (F2).
 //! - [`runtime`]: where the pinned skill, CFA4's FFmpeg and Python are, and the `doctor` report.
 //!
-//! Executing a plan (process group, sandbox, commit or roll-back, provenance) is phase F2; until then
-//! `cfa4-cli media-ops run` refuses to run. The crate never writes into a project or a timeline.
+//! [`run`] executes a plan: its own process group, bounded time and memory, the source files' SHA-256
+//! before and after (AC-03), staging then commit by hard link or roll-back (AC-15), cancellation of the whole
+//! group (AC-10), and a provenance record. The crate never writes into a project or a timeline.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod catalog;
 mod error;
+pub mod outcome;
 pub mod paths;
 pub mod plan;
 pub mod request;
+pub mod run;
 pub mod runtime;
 
 pub use error::Reject;
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_run;

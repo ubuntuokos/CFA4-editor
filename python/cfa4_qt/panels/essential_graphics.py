@@ -64,6 +64,7 @@ SECTIONS = (
     N_("Shape"),
     N_("Media"),
     N_("Group"),
+    N_("Camera"),
     N_("Appearance"),
     N_("Mask and Reveal"),
 )
@@ -795,6 +796,15 @@ class GraphicEditor(QWidget):
             self.lay.addWidget(note)
             self.lay.addStretch(1)
             return
+        if d.get("kind") == "camera":
+            # F10-C19d: the camera only looks; it has no box, look or transform of its own
+            if self._section("Camera")[0]:
+                self.point(tr("Position"), "position")
+                self.number(tr("Rotation"), "rotation", 0.5, -100_000, 100_000, 1, " °")
+                self.number(tr("Z Position"), "cam_z", 1.0, -100_000, 100_000, 0, "")
+                self.number(tr("Perspective Distance"), "persp_distance", 1.0, 50, 100_000, 0, "")
+            self.lay.addStretch(1)
+            return
         if self._section("Responsive Design - Position")[0]:
             self._position()
         if self._section("Align and Transform")[0]:
@@ -881,6 +891,8 @@ class GraphicEditor(QWidget):
             tr("New Media Layer"),
             lambda: self.panel.send("graphics.newMedia", {"clip": clip}),
         )
+        # F10-C19d: the graphic's 2.5D camera
+        tool("graphics.newCamera", "◎", tr("Camera"), lambda: self.panel.send("graphics.newCamera", {"clip": clip}))
         bar.addSpacing(8)
         layer = self.layer
         if layer is not None:
@@ -911,7 +923,7 @@ class GraphicEditor(QWidget):
             h = QHBoxLayout(row)
             # a group's layers are indented under it
             h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)
-            icon = {"text": "T", "group": "▤", "media": "▣"}.get(str(entry.get("kind")), "◆")
+            icon = {"text": "T", "group": "▤", "media": "▣", "camera": "◎"}.get(str(entry.get("kind")), "◆")
             kind = QLabel(icon, row)
             kind.setFixedWidth(16)
             kind.setStyleSheet(f"color: {t.text_dim}; font-weight: 600; background: transparent;")
@@ -1050,6 +1062,8 @@ class GraphicEditor(QWidget):
         self.number(tr("Scale"), "scale", 0.5, 0, 100_000, 0, " %")
         self.number(tr("Rotation"), "rotation", 0.5, -36_000, 36_000, 1, " °")
         self.number(tr("Opacity"), "opacity", 0.5, 0, 100, 0, " %")
+        # F10-C19d: how far behind the frame the layer is, for the graphic's camera
+        self.number(tr("Depth"), "depth", 1.0, -100_000, 100_000, 0, "")
         if self.data.get("kind") != "group":  # a group's layers keep their own blend modes
             # F10-C19a: mixes with the layers below it in the graphic
             row = self._row(tr("Blend Mode"))
