@@ -1,6 +1,6 @@
 # `cfa4-cli ff`: ffmpeg-kapcsolók leképezése (FF-0)
 
-**Állapot:** FF-0 (táblázat), FF-1 (`--dry-run`) és FF-2 (végrehajtás, kilépési kódok) kész; az FF-3 (ffmpeg-orákulum) hátra van.
+**Állapot:** FF-0 (táblázat), FF-1 (`--dry-run`), FF-2 (végrehajtás, kilépési kódok) és FF-3 (ffmpeg-orákulum teszt, `apps/cfa4-cli/tests/ff_oracle.rs`) kész.
 **Terv:** [`docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`](plans/OXIMEDIA-FOLLOWUP-2026-11-15.md) §4 és §7 (jóváhagyva).
 A táblázat a támogatott kör javaslata; a tervbe nem kerül új funkció jóváhagyás nélkül (coordination §2.10).
 

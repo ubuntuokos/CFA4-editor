@@ -1515,6 +1515,7 @@ dependencies = [
  "cfa4-hrtf",
  "cfa4-media",
  "cfa4-media-ops",
+ "cfa4-metrics",
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-obs",

@@ -67,4 +67,5 @@ wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan",
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
+cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }
