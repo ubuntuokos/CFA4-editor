@@ -134,7 +134,7 @@ SUBCOMMANDS
      [--contact-sheet sheet.png] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
                                 checks with a QC profile (default delivery-web) against an
-                                optional render plan; prints the cfa4-qc-report/1 JSON, or saves
+                                optional render plan; prints the cfa4-qc-report/2 JSON, or saves
                                 it with --out; --contact-sheet writes the frame overview PNG.
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]

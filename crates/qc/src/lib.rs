@@ -7,7 +7,7 @@
 //! - [`catalog`]: every check CFA4 knows, with its stable id and unit.
 //! - [`profile`]: QC profiles (`cfa4-qc-profile/1`, TOML): which checks run, which are
 //!   mandatory, and the bounds for PASS / WARN / FAIL. Built-in: `profiles/*.toml`.
-//! - [`report`]: the report (`cfa4-qc-report/1`, JSON) and its verdict, which never passes a
+//! - [`report`]: the report (`cfa4-qc-report/2`, JSON) and its verdict, which never passes a
 //!   missing, skipped or failed mandatory result.
 //! - [`hash`]: SHA-256 of the checked files.
 //! - [`expect`]: the render plan a file is compared with.

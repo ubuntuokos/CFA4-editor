@@ -191,7 +191,13 @@ no clipped samples, loudness range reported (optional), frame count exact, durat
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
 
-## Report (`cfa4-qc-report/1`)
+## Report (`cfa4-qc-report/2`)
+
+**`/2` (TV-F1)** adds three optional fields to every event, so a delivery tool can sort and route findings
+without parsing the message: `severity` (`info` | `warn` | `fail`: the status of the check the event belongs to,
+`info` in a check that passed), `track` (the audio track, as the file numbers its tracks) and `channel` (its
+channel, counted from 0), set by the audio checks that know them. The check ids are unchanged. A reader accepts
+`/1` and `/2`: a `/1` report is a `/2` report without these fields. A writer always writes `/2`.
 
 JSON with: the profile reference; the checked file (`output`: path, SHA-256, size) and
 optionally the source (`input`); links to project, sequence, export job and preset; the render's
@@ -263,5 +269,5 @@ WARN (`crosscheck.streams` must have run). With FFmpeg switched off in the prefe
 (`--data-dir` with `{"mediaBackends": {"ffmpeg": false}}`) every `crosscheck.*` is `NOT_RUN`, no
 FFmpeg version is named, and the file still does not PASS.
 
-Each report must also match its exit code, carry `cfa4-qc-report/1` and the profile's SHA-256,
+Each report must also match its exit code, carry `cfa4-qc-report/1` or `/2` and the profile's SHA-256,
 and leave no half-written temp file behind. The `qc` part of the audit JSON gives the verdicts.

@@ -216,7 +216,8 @@ def check_frame_accurate(output: Path, planned: dict, done: dict, back: dict) ->
 QC_FRAMES = 100
 # `cfa4-cli qc` exit codes (apps/cfa4-cli/src/qc.rs): the verdict, never 1 (error) or 2 (usage)
 QC_EXIT = {"PASS": 0, "WARN": 3, "FAIL": 4, "INCOMPLETE": 5}
-QC_REPORT_SCHEMA = "cfa4-qc-report/1"
+# /2 adds the per-event severity, track and channel; a /1 report is still accepted
+QC_REPORT_SCHEMAS = ("cfa4-qc-report/1", "cfa4-qc-report/2")
 
 
 def make_qc_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> Path:
@@ -255,8 +256,8 @@ def run_qc(cli: Path, media: Path, out: Path, env: dict[str, str],
         report = json.loads(out.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise AuditError(f"QC smoke: no readable report for {media.name}: {exc}") from exc
-    if not isinstance(report, dict) or report.get("schema") != QC_REPORT_SCHEMA:
-        raise AuditError(f"QC smoke: the report is not {QC_REPORT_SCHEMA}: {str(report)[:300]}")
+    if not isinstance(report, dict) or report.get("schema") not in QC_REPORT_SCHEMAS:
+        raise AuditError(f"QC smoke: the report is not {' or '.join(QC_REPORT_SCHEMAS)}: {str(report)[:300]}")
     profile = report.get("profile") or {}
     if profile.get("id") != "delivery-web" or not re.fullmatch(r"[0-9a-f]{64}", str(profile.get("sha256"))):
         raise AuditError(f"QC smoke: the report names no built-in profile: {profile}")

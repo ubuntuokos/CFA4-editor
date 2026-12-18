@@ -1,4 +1,4 @@
-//! The QC report (`cfa4-qc-report/1`): what was checked, with which profile and tools, what was
+//! The QC report (`cfa4-qc-report/2`): what was checked, with which profile and tools, what was
 //! measured against which bounds, what a person noted, and the verdict.
 //!
 //! The verdict is computed here and nowhere else ([`QcReport::assemble`]), from rules that never
@@ -25,7 +25,10 @@ use crate::catalog::{self, Measure};
 use crate::profile::{Bounds, CheckSpec, ProfileRef, QcProfile, Requirement};
 
 /// Schema id of every report.
-pub const REPORT_SCHEMA: &str = "cfa4-qc-report/1";
+pub const REPORT_SCHEMA: &str = "cfa4-qc-report/2";
+/// The reports a reader accepts: `/2` adds the per-event `severity`, `track` and `channel`
+/// (all optional); a `/1` report is a `/2` report without them.
+pub const READ_SCHEMAS: &[&str] = &["cfa4-qc-report/1", REPORT_SCHEMA];
 /// Most events kept per check (the rest are counted in [`CheckResult::events_dropped`]).
 pub const MAX_EVENTS: usize = 1000;
 /// Most human findings and answers kept in one review.
@@ -163,6 +166,44 @@ pub struct Event {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end: Option<Position>,
     pub message: String,
+    /// How serious this event is: the status of the check it belongs to (`info` in a check that
+    /// passed). Set when the report is assembled; absent in a `/1` report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub severity: Option<EventSeverity>,
+    /// The audio track (as the file numbers its tracks) the event is about.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub track: Option<u32>,
+    /// The channel of that track, counted from 0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub channel: Option<u32>,
+}
+
+/// The severity of an [`Event`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum EventSeverity {
+    Info,
+    Warn,
+    Fail,
+}
+
+impl Event {
+    /// An event with a message and a place only.
+    pub fn new(at: Position, end: Option<Position>, message: impl Into<String>) -> Event {
+        Event { at, end, message: message.into(), severity: None, track: None, channel: None }
+    }
+
+    /// The same event, about audio track `track`.
+    pub fn on_track(mut self, track: usize) -> Event {
+        self.track = u32::try_from(track).ok();
+        self
+    }
+
+    /// The same event, about channel `channel` (from 0) of its track.
+    pub fn on_channel(mut self, channel: usize) -> Event {
+        self.channel = u32::try_from(channel).ok();
+        self
+    }
 }
 
 /// One check's result, with the bounds it was judged by.
@@ -487,6 +528,17 @@ impl QcReport {
             let Some(spec) = profile.checks.get(info.id) else { continue };
             checks.push(by_id.remove(info.id).unwrap_or_else(|| CheckResult::not_run(info.id, spec, missing_reason)));
         }
+        // an event is as serious as the check it belongs to (informational in a check that passed)
+        for c in &mut checks {
+            let severity = match c.status {
+                Status::Warn => EventSeverity::Warn,
+                Status::Fail => EventSeverity::Fail,
+                _ => EventSeverity::Info,
+            };
+            for e in &mut c.events {
+                e.severity.get_or_insert(severity);
+            }
+        }
         let human = parts.human.map(HumanReview::sanitized).transpose()?;
         let mut report = QcReport {
             schema: REPORT_SCHEMA.to_string(),
@@ -608,8 +660,8 @@ impl QcReport {
     /// hand-edited or truncated report is refused instead of trusted).
     pub fn from_json(text: &str) -> Result<QcReport, Error> {
         let r: QcReport = serde_json::from_str(text).map_err(|e| Error::InvalidReport(e.to_string()))?;
-        if r.schema != REPORT_SCHEMA {
-            return Err(Error::InvalidReport(format!("schema must be `{REPORT_SCHEMA}`")));
+        if !READ_SCHEMAS.contains(&r.schema.as_str()) {
+            return Err(Error::InvalidReport(format!("schema must be `{}`", READ_SCHEMAS.join("` or `"))));
         }
         for c in &r.checks {
             if let (Some(v), Some(pass)) = (c.value, c.pass)
