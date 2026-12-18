@@ -19,6 +19,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod ass;
+pub mod ass_track;
 pub mod burn;
 pub mod cea608;
 pub mod dcst;
