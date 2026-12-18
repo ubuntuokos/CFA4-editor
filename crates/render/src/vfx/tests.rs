@@ -66,6 +66,8 @@ const NEW_IDS: &[&str] = &[
     "gradient_map",
     "night_vision",
     "bokeh_blur",
+    // CFA4-SHADERS-001 SP2
+    "adaptive_sharpen",
     "channel_blur",
     "compound_blur",
     "focus_blur",

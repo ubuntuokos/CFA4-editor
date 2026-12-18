@@ -286,6 +286,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
+    "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",
     "channel_matte",
@@ -557,6 +558,13 @@ fn build_effects() -> Vec<EffectDef> {
             vec![ang("direction", "Direction", 0.0), fs("length", "Blur Length", 0.0, (0.0, 1000.0), (0.0, 20.0), "", 1)],
         ),
         video("sharpen", "Sharpen", BLUR, vec![fs("amount", "Sharpen Amount", 0.0, (0.0, 4000.0), (0.0, 100.0), "", 0)]),
+        // CFA4-SHADERS-001 SP2: contrast-adaptive sharpening (also an mpv playback shader)
+        video(
+            "adaptive_sharpen",
+            "Adaptive Sharpen",
+            BLUR,
+            vec![fs("amount", "Amount", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0), fs("limit", "Limit", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0)],
+        ),
         video(
             "unsharp_mask",
             "Unsharp Mask",

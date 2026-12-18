@@ -4891,6 +4891,9 @@ export.summary	Low	nizak
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glič trzaj
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prilagodljivo izoštravanje
+	Limit	Ograničenje
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostatak

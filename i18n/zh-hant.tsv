@@ -4888,6 +4888,9 @@ export.summary	Low	低
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	故障跳動
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自適應銳利化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	資料損毀
 	Residual	殘差

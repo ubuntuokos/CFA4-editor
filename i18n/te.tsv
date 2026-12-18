@@ -4895,6 +4895,9 @@ export.summary	Low	తక్కువ
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	గ్లిచ్ పాప్
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	అనుకూల పదును
+	Limit	పరిమితి
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	డేటామోష్
 	Residual	అవశేషం

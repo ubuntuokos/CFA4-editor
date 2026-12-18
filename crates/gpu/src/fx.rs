@@ -49,6 +49,7 @@ const OP_KALEIDOSCOPE: u32 = 68;
 const OP_BOX: u32 = 20;
 const OP_DIRECTIONAL: u32 = 22;
 const OP_UNSHARP: u32 = 23;
+const OP_ADAPTIVE_SHARPEN: u32 = 73;
 const OP_CROP: u32 = 24;
 const OP_RESAMPLE: u32 = 25;
 const OP_HFLIP: u32 = 26;
@@ -226,6 +227,11 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::DirectionalBlur { dx, dy, steps } => {
             if *steps >= 2 {
                 out.push(step(OP_DIRECTIONAL, [*steps, 0, 0, 0], &[*dx, *dy]));
+            }
+        }
+        FxOp::AdaptiveSharpen { amount, limit } => {
+            if *amount > 0.0 {
+                out.push(step(OP_ADAPTIVE_SHARPEN, [0; 4], &[*amount, *limit]));
             }
         }
         FxOp::Unsharp { rx, ry, amount, threshold } => {

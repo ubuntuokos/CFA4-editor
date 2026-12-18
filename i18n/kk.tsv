@@ -4891,6 +4891,9 @@ export.summary	Low	төмен
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Ақау серпілісі
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Бейімделгіш айқындау
+	Limit	Шектеу
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Қалдық

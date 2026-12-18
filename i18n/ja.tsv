@@ -4898,6 +4898,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	グリッチポップ
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	アダプティブシャープ
+	Limit	制限
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	データモッシュ
 	Residual	残差
