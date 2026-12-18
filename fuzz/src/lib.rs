@@ -1182,6 +1182,7 @@ pub fn dvd(data: &[u8]) {
         widescreen: a & 8 != 0,
         width: [720, 704, 352][usize::from(a >> 4) % 3],
         audio,
+        subtitles: vec![*b"en"; usize::from(b >> 6)],
         chapters: vec![0, u64::from(b) * 90_000, u64::from(a) * 900_000],
     };
     let mut vob = std::io::Cursor::new(i.rest().to_vec());
