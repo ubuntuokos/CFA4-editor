@@ -277,6 +277,8 @@ pub const CREATIVE_LOOKS: &[&str] = &["Video Effects", "Creative Looks"];
 pub const ENHANCE: &[&str] = &["Video Effects", "Enhance"];
 /// CFA4's own folder (not in Premiere's bin): digital and analogue damage looks.
 pub const GLITCH: &[&str] = &["Video Effects", "Glitch"];
+/// Tone Map: the tone curves (BT.2390, Narkowicz's ACES fit, extended Reinhard to the source peak).
+pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 /// CFA4's own Video Effects folders, which Premiere's catalogue does not have.
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
@@ -288,6 +290,7 @@ pub const CFA4_OWN: &[&str] = &[
     "translucent_key",
     "matte_refine",
     "six_point_pin",
+    "tone_map",
     "film_gate",
     "particles",
     "bit_crush",
@@ -661,6 +664,19 @@ fn build_effects() -> Vec<EffectDef> {
         ),
         video("horizontal_flip", "Horizontal Flip", TRANSFORM, vec![]),
         video("vertical_flip", "Vertical Flip", TRANSFORM, vec![]),
+        // CFA4-SHADERS-001 SP1: HDR → SDR tone mapping with a choice of curve
+        video(
+            "tone_map",
+            "Tone Map",
+            COLOR_CORR,
+            vec![
+                ch("curve", "Curve", TONE_CURVES, 0),
+                fs("exposure", "Exposure", 0.0, (-8.0, 8.0), (-4.0, 4.0), "", 2),
+                fs("source_peak", "Source Peak", 1000.0, (203.0, 10_000.0), (203.0, 4000.0), "nits", 0),
+                fs("hue_preservation", "Hue Preservation", 100.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("highlight_desaturation", "Highlight Desaturation", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+            ],
+        ),
         video("stereo_swap_eyes", "Swap Eyes", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0)]),
         video("stereo_to_2d", "Stereo to 2D", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0), ch("eye", "Eye", STEREO_EYES, 0)]),
         video(

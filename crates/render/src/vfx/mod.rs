@@ -27,6 +27,7 @@ mod stylize;
 mod subspace_warp;
 mod temporal;
 mod text;
+pub(crate) mod tone_map;
 
 #[cfg(test)]
 mod tests;

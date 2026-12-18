@@ -4921,6 +4921,14 @@ export.summary	Low	alacsony
 	Encode Resolution	Kódolási felbontás
 	Half	Fél
 	Quarter	Negyed
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tónusleképezés
+	Source Peak	Forrás csúcsfénye
+	Hue Preservation	Színezet megőrzése
+	Highlight Desaturation	Csúcsfények deszaturálása
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmes
+	Soft Filmic	Lágy filmes
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-virágzás
 	Start Time (seconds)	Kezdőidő (másodperc)

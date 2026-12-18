@@ -164,6 +164,8 @@ const NEW_IDS: &[&str] = &[
     "simple_text",
     "noise",
     "mosaic",
+    // CFA4-SHADERS-001 SP1
+    "tone_map",
 ];
 
 #[test]

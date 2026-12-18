@@ -4865,6 +4865,14 @@ export.summary	Low	lav
 	Encode Resolution	Kodningsopløsning
 	Half	Halv
 	Quarter	Kvart
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonemapping
+	Source Peak	Kildens top
+	Hue Preservation	Bevar farvetone
+	Highlight Desaturation	Afmætning af højlys
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Blød film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomstring
 	Start Time (seconds)	Starttid (sekunder)

@@ -4870,6 +4870,14 @@
 	Encode Resolution	Kodierauflösung
 	Half	Halb
 	Quarter	Viertel
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tone Mapping
+	Source Peak	Quellspitze
+	Hue Preservation	Farbton erhalten
+	Highlight Desaturation	Lichter entsättigen
+	BT.2390	BT.2390
+	ACES Filmic	ACES Film
+	Soft Filmic	Weicher Film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-Blüte
 	Start Time (seconds)	Startzeit (Sekunden)

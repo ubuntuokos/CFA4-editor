@@ -4865,6 +4865,14 @@ export.summary	Low	matala
 	Encode Resolution	Koodaustarkkuus
 	Half	Puolikas
 	Quarter	Neljännes
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Sävykartoitus
+	Source Peak	Lähteen huippu
+	Hue Preservation	Värisävyn säilytys
+	Highlight Desaturation	Valoalueiden värikylläisyyden vähennys
+	BT.2390	BT.2390
+	ACES Filmic	ACES-filmimäinen
+	Soft Filmic	Pehmeä filmimäinen
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-kukinta
 	Start Time (seconds)	Aloitusaika (sekuntia)

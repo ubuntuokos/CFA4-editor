@@ -4857,6 +4857,14 @@
 	Encode Resolution	인코딩 해상도
 	Half	1/2
 	Quarter	1/4
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	톤 매핑
+	Source Peak	소스 최대 밝기
+	Hue Preservation	색조 보존
+	Highlight Desaturation	하이라이트 채도 감소
+	BT.2390	BT.2390
+	ACES Filmic	ACES 필름
+	Soft Filmic	부드러운 필름
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	데이터모시 블룸
 	Start Time (seconds)	시작 시간(초)

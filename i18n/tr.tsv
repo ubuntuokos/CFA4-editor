@@ -4864,6 +4864,14 @@ export.summary	Low	düşük
 	Encode Resolution	Kodlama Çözünürlüğü
 	Half	Yarım
 	Quarter	Çeyrek
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Ton Eşleme
+	Source Peak	Kaynak Tepe Değeri
+	Hue Preservation	Renk Tonunu Koru
+	Highlight Desaturation	Vurgu Doygunluğunu Azalt
+	BT.2390	BT.2390
+	ACES Filmic	ACES Sinematik
+	Soft Filmic	Yumuşak Sinematik
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Çiçeklenmesi
 	Start Time (seconds)	Başlangıç Zamanı (saniye)

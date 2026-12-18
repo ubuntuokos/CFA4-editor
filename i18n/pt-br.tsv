@@ -4873,6 +4873,14 @@
 	Encode Resolution	Resolução de codificação
 	Half	Metade
 	Quarter	Um quarto
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapeamento de tons
+	Source Peak	Pico da origem
+	Hue Preservation	Preservar matiz
+	Highlight Desaturation	Dessaturação dos realces
+	BT.2390	BT.2390
+	ACES Filmic	ACES fílmico
+	Soft Filmic	Fílmico suave
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Florescimento datamosh
 	Start Time (seconds)	Tempo inicial (segundos)

@@ -4871,6 +4871,14 @@
 	Encode Resolution	Resolusi Enkode
 	Half	Setengah
 	Quarter	Seperempat
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Pemetaan Nada
+	Source Peak	Puncak Sumber
+	Hue Preservation	Pertahankan Rona
+	Highlight Desaturation	Desaturasi Sorotan
+	BT.2390	BT.2390
+	ACES Filmic	ACES Filmis
+	Soft Filmic	Filmis Lembut
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Mekar
 	Start Time (seconds)	Waktu Mulai (detik)
