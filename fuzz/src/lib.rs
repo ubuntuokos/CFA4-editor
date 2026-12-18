@@ -1189,9 +1189,17 @@ pub fn dvd(data: &[u8]) {
     let _ = cfa4_dvd::author(&mut vob, &spec);
 }
 
+/// A header asking for more than `MAX_FLIC_PIXELS` is skipped, as for VP8: a 128-byte file may ask
+/// for a picture of up to 64 Mpixel (the decoder's cap), and `rgba()` per packet then allocates
+/// ~256 MiB each time, a `slow-unit` of several seconds (valid, not a crash).
+const MAX_FLIC_PIXELS: u64 = 1 << 20;
+
 pub fn flic(data: &[u8]) {
     let _ = cfa4_flic::probe(data);
     let Ok(h) = cfa4_flic::Header::parse(data) else { return };
+    if u64::from(h.width) * u64::from(h.height) > MAX_FLIC_PIXELS {
+        return;
+    }
     let Ok(mut d) = cfa4_flic::Decoder::new(&h) else { return };
     for pkt in packets(data.get(128..).unwrap_or_default()) {
         let _ = d.decode(pkt);
