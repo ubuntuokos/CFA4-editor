@@ -293,6 +293,9 @@ def valid_exceptions(
     return errors, active
 
 
+MERGE_GROUP_REF = re.compile(r"refs/heads/gh-readonly-queue/(?:[^/]+/)*pr-([0-9]+)-[0-9a-fA-F]+")
+
+
 def _pr_from_event() -> int | None:
     event_path = os.environ.get("GITHUB_EVENT_PATH")
     if not event_path:
@@ -300,7 +303,15 @@ def _pr_from_event() -> int | None:
     try:
         event = json.loads(Path(event_path).read_text(encoding="utf-8"))
         number = event.get("pull_request", {}).get("number") or event.get("number")
-        return int(number) if number is not None else None
+        if number is not None:
+            return int(number)
+        # merge_group has no pull_request object: the PR is only in head_ref
+        # (`refs/heads/gh-readonly-queue/<base>/pr-<N>-<sha>`); match a single-PR group only.
+        head_ref = event.get("merge_group", {}).get("head_ref")
+        found = MERGE_GROUP_REF.fullmatch(head_ref) if isinstance(head_ref, str) else None
+        if found and head_ref.count("/pr-") == 1:
+            return int(found.group(1))
+        return None
     except (OSError, ValueError, TypeError, AttributeError):
         return None
 

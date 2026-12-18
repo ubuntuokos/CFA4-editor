@@ -250,6 +250,20 @@ def test_without_base_no_exception_is_applied(tmp_path: Path) -> None:
     assert CHECK.main(["--root", str(root), "--pr", "42"]) == 1
 
 
+def test_the_pr_number_from_a_merge_group_event(tmp_path: Path, monkeypatch) -> None:
+    event = tmp_path / "event.json"
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+    event.write_text(
+        '{"merge_group": {"head_ref": "refs/heads/gh-readonly-queue/main/pr-918-3c183d06"}}', encoding="utf-8"
+    )
+    assert CHECK._pr_from_event() == 918
+    # A group with more than one PR does not give a single PR number.
+    event.write_text(
+        '{"merge_group": {"head_ref": "refs/heads/gh-readonly-queue/main/pr-1-abc/pr-2-def"}}', encoding="utf-8"
+    )
+    assert CHECK._pr_from_event() is None
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")
