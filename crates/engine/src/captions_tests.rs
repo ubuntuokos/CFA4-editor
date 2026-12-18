@@ -55,7 +55,7 @@ fn captions_import_edit_export_and_burn_in() {
     s.active_sequence().unwrap().check().unwrap();
 
     // export in all three formats and read back: same texts
-    for ext in ["srt", "vtt", "scc"] {
+    for ext in ["srt", "vtt", "scc", "ass"] {
         let path = dir.join(format!("out.{ext}")).to_string_lossy().to_string();
         let r = s.execute("captions.export", json!({"path": path})).unwrap();
         assert_eq!(r["captions"], 3, "{ext}: {r}");
@@ -570,4 +570,28 @@ fn caption_revisions_refuse_stale_writers_and_never_repeat() {
     // the revision is part of captions.list
     let r = s.execute("captions.list", json!({})).unwrap();
     assert_eq!(r["tracks"][0]["revision"], rev(&s));
+}
+
+#[test]
+fn ass_import_keeps_styles_and_export_writes_them_back() {
+    let dir = std::env::temp_dir().join(format!("fc-ass-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("sign.ass");
+    let text = "[Script Info]\nTitle: T\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 1,0:00:01.00,0:00:02.50,Default,Bob,0,0,0,,Hello\\Nworld\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    let r = s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    assert_eq!(r["documents"][0]["captions"], 1, "{r}");
+    let tr = s.active_sequence().unwrap().caption_tracks[0].clone();
+    assert_eq!(tr.styles.len(), 1);
+    assert_eq!(tr.captions[0].ext.layer, 1);
+    assert!(tr.extra.ass_script_info.iter().any(|(k, v)| k == "PlayResX" && v == "1280"));
+    let out = dir.join("out.ass").to_string_lossy().to_string();
+    s.execute("captions.export", json!({"path": out})).unwrap();
+    let back = cfa4_captions::ass::parse(&std::fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(back.info("PlayResX"), Some("1280"));
+    assert_eq!(back.styles.len(), 1);
+    assert_eq!(back.styles[0].values[7], "-1", "bold survives the round trip");
+    assert_eq!(back.events[0].layer, 1);
+    assert_eq!(back.events[0].text, "Hello\\Nworld");
 }
