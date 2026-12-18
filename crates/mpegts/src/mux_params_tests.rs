@@ -374,3 +374,39 @@ fn the_pcr_does_not_wait_for_a_packet_of_its_own_pid() {
     let gap = longest_gap(&packets, |p| p.2.is_some()) as f64 * 188.0 * 8.0 / rate as f64 * 1000.0;
     assert!(gap <= 41.0, "PCR every {gap} ms");
 }
+
+/// Long-GOP copy (SCE-001 audit 4.2/10, P2a.2 point 7): the audio of a source arrives only after
+/// 70 MiB of video, more than the 64 MiB queue limit. Measured result: the order across streams is
+/// kept, because the packet scheduler holds the video back until the stalled stream has a unit
+/// (the units that pass the queue limit wait in the per-stream send queues); the queue limit does
+/// not bound the memory in that case, which is a separate finding (see the PR).
+#[test]
+fn a_stalled_stream_does_not_break_the_decode_time_order() {
+    let streams = [MuxCodec::Mpeg2Video, MuxCodec::AacAdts];
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &TsParams::default()).unwrap();
+    const PICS: i64 = 70;
+    for k in 0..PICS {
+        let frame = mpeg2_frame(if k % 25 == 0 { 1 } else { 2 }, k as u16 % 5, false, 1 << 20);
+        m.write(0, &frame, 63_000 + k * FRAME, None, k % 25 == 0).unwrap();
+    }
+    // the audio of the same 2.8 s arrives only now
+    let mut t = 63_000 - 1920;
+    let mut a = 0u8;
+    while t < 63_000 + PICS * FRAME {
+        m.write(1, &adts_frame(a), t, None, true).unwrap();
+        t += 1920;
+        a = a.wrapping_add(1);
+    }
+    let out = m.finish().unwrap();
+    let video_pid = TsParams::default().first_es_pid;
+    let (mut video_units, mut first_audio) = (0usize, None);
+    for (pid, start, _) in scan(&out) {
+        if start && pid == video_pid {
+            video_units += 1;
+        } else if start && pid == video_pid + 1 && first_audio.is_none() {
+            first_audio = Some(video_units);
+        }
+    }
+    // the first audio frame is due before the first picture
+    assert!(first_audio.is_some_and(|n| n <= 1), "video units ahead of the first audio: {first_audio:?}");
+}
