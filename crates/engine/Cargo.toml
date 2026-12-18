@@ -60,6 +60,7 @@ cfa4-credits = { workspace = true }
 cfa4-surface-model = { workspace = true }
 cfa4-live = { workspace = true }
 cfa4-speech = { workspace = true }
+cfa4-ai-workers = { workspace = true }
 cfa4-tasks = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }
