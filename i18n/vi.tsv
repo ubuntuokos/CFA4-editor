@@ -6075,3 +6075,9 @@ export.summary	Low	thấp
 	Service name	Tên dịch vụ
 	Service provider	Nhà cung cấp dịch vụ
 	Timestamps	Dấu thời gian
+	HSL Qualifier	Bộ phân loại HSL
+	Lightness Min	Độ sáng tối thiểu
+	Lightness Max	Độ sáng tối đa
+	Keep Selection	Giữ vùng chọn
+	Remove Selection	Xóa vùng chọn
+	Matte View	Chế độ xem nền mờ

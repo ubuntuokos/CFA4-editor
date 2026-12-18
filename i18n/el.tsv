@@ -6077,3 +6077,9 @@ export.summary	Low	χαμηλή
 	Service name	Όνομα υπηρεσίας
 	Service provider	Πάροχος υπηρεσίας
 	Timestamps	Χρονοσημάνσεις
+	HSL Qualifier	Επιλογέας HSL
+	Lightness Min	Ελάχιστη φωτεινότητα
+	Lightness Max	Μέγιστη φωτεινότητα
+	Keep Selection	Διατήρηση επιλογής
+	Remove Selection	Αφαίρεση επιλογής
+	Matte View	Προβολή ματ

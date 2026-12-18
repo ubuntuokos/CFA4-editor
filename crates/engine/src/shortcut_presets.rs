@@ -2,16 +2,17 @@
 //!
 //! Key assignments are functional facts about how other editors are operated; these tables map
 //! them onto CFA4's own command ids. No files from any other application are used.
-//! Keys use CFA4's canonical notation (`Cmd` = ⌘ on macOS / Ctrl elsewhere, `Ctrl` = the
-//! macOS Control key, `Alt` = ⌥ Option / Alt; `Backspace` = the Mac "delete" key, `Delete` = the
-//! forward-delete key).
+//! Keys use CFA4's canonical notation: `Cmd` = the Ctrl key, `Alt`, `Shift`; `Backspace` = the
+//! backspace key, `Delete` = the forward-delete key. `Ctrl` is read as the same Ctrl key; the few
+//! rows still written with it lose their key wherever a `Cmd` binding already holds it (see
+//! `drop_control_collisions` in [`crate::shortcuts`]).
 
 pub type Entry = (&'static str, &'static str, &'static str);
 
 /// CFA4 additions to the per-command defaults: panel-specific shortcuts.
 pub const CFA4_PANEL: &[Entry] = &[
     ("project.delete", "Backspace", "Project"),
-    // the forward-delete key (Delete on Windows and Linux keyboards) clears timeline clips too;
+    // the forward-delete key (Delete) clears timeline clips too;
     // application-wide it is Project ▸ Clear (#243)
     ("edit.clear", "Delete", "Timeline"),
     ("file.newBin", "Cmd+B", "Project"),
@@ -20,8 +21,8 @@ pub const CFA4_PANEL: &[Entry] = &[
     ("sequence.close", "Cmd+W", "Timeline"),
     // AC-17 (István Horváth, 2026-12-05): the V-19 gesture commands get a key beside their menu item.
     // Audio, targeted tracks: Sequence ▸ Mute / Solo Targeted Audio. The first pair (`Ctrl+Alt+M` /
-    // `Ctrl+Alt+S`) collided off macOS with `Cmd+Alt+M` (`markers.clearCurrent`) and `Cmd+Alt+S`
-    // (`file.saveCopy`); István chose `Alt+Shift+U` / `Alt+Shift+S` on every platform (2026-12-05).
+    // `Ctrl+Alt+S`) landed on the same keys as `Cmd+Alt+M` (`markers.clearCurrent`) and `Cmd+Alt+S`
+    // (`file.saveCopy`); István chose `Alt+Shift+U` / `Alt+Shift+S` (2026-12-05).
     ("timeline.toggleMuteTargetedAudio", "Alt+Shift+U", ""),
     ("timeline.toggleSoloTargetedAudio", "Alt+Shift+S", ""),
     // Clip ▸ Apply Effect / Remove Effect (the Qt GUI fills `effect` / `clip` + `index` from the panels)
@@ -37,7 +38,7 @@ pub const CFA4_PANEL: &[Entry] = &[
     ("mediaBrowser.toggleFavorite", "Alt+Shift+F", "Media Browser"),
 ];
 
-/// Premiere Pro's default keyboard (macOS) mapped onto CFA4 commands. CFA4 Default takes
+/// Premiere Pro's default keyboard mapped onto CFA4 commands. CFA4 Default takes
 /// every entry whose command has no shortcut yet and whose key is free (the shortcut audit);
 /// the "Premiere Pro Compatible" preset applies all of them.
 pub const PREMIERE: &[Entry] = &[
@@ -65,14 +66,16 @@ pub const PREMIERE: &[Entry] = &[
     ("multicam.selectCamera7", "7", ""),
     ("multicam.selectCamera8", "8", ""),
     ("multicam.selectCamera9", "9", ""),
-    ("multicam.cutToCamera1", "Ctrl+1", ""),
-    ("multicam.cutToCamera2", "Ctrl+2", ""),
-    ("multicam.cutToCamera3", "Ctrl+3", ""),
-    ("multicam.cutToCamera4", "Ctrl+4", ""),
-    ("multicam.cutToCamera5", "Ctrl+5", ""),
-    ("multicam.cutToCamera6", "Ctrl+6", ""),
-    ("multicam.cutToCamera7", "Ctrl+7", ""),
-    ("multicam.cutToCamera8", "Ctrl+8", ""),
+    ("multicam.cutToCamera1", "Cmd+1", ""),
+    ("multicam.cutToCamera2", "Cmd+2", ""),
+    ("multicam.cutToCamera3", "Cmd+3", ""),
+    ("multicam.cutToCamera4", "Cmd+4", ""),
+    ("multicam.cutToCamera5", "Cmd+5", ""),
+    ("multicam.cutToCamera6", "Cmd+6", ""),
+    ("multicam.cutToCamera7", "Cmd+7", ""),
+    ("multicam.cutToCamera8", "Cmd+8", ""),
+    // `Ctrl+9`: the same key as Toggle All Audio Targets (`Cmd+9`, below), which keeps it
+    // (CFA4-LINUX-ONLY-001 F2: kept as written)
     ("multicam.cutToCamera9", "Ctrl+9", ""),
     ("multicam.recordToggle", "0", ""),
     ("multicam.toggleView", "Shift+0", ""),
@@ -143,6 +146,8 @@ pub const PREMIERE: &[Entry] = &[
     ("markers.goPrev", "Cmd+Shift+M", ""),
     ("markers.clearCurrent", "Alt+M", ""),
     ("markers.clearAll", "Cmd+Alt+M", ""),
+    // `Ctrl+Shift+M` / `Ctrl+M`: the same keys as Go to Previous Marker (`Cmd+Shift+M`, above) and
+    // Export Media (`Cmd+M`, Qt GUI), which keep them (CFA4-LINUX-ONLY-001 F2: kept as written)
     ("markers.addRange", "Ctrl+Shift+M", ""),
     ("markers.addRangeInOut", "Ctrl+M", ""),
     ("sequence.reverseMatchFrame", "Shift+R", ""),
@@ -194,6 +199,8 @@ pub const PREMIERE: &[Entry] = &[
     ("trim.rippleNext", "W", ""),
     ("trim.previous", "Alt+Q", ""),
     ("trim.next", "Alt+W", ""),
+    // `Ctrl+T`: the same key as New Text (`Cmd+T`, below), which keeps it (CFA4-LINUX-ONLY-001 F2: kept
+    // as written)
     ("trim.toggleType", "Ctrl+T", ""),
     ("trim.backward", "Alt+Left", ""),
     ("trim.backwardMany", "Alt+Shift+Left", ""),
@@ -250,17 +257,17 @@ pub const PREMIERE: &[Entry] = &[
     ("playhead.selectedClipEnd", "Shift+End", ""),
     ("window.maximizeFrame", "Shift+`", ""),
     ("window.maximizeFrameUnderCursor", "`", ""),
-    ("window.toggleFullScreen", "Ctrl+`", ""),
+    ("window.toggleFullScreen", "Cmd+`", ""),
     ("window.openSearch", "Cmd+Shift+F", ""),
     ("panel.selectFindBox", "Shift+F", ""),
     ("playback.inToOutPreroll", "Shift+Space", ""),
-    ("playback.toOut", "Ctrl+Space", ""),
+    ("playback.toOut", "Cmd+Space", ""),
     ("sequence.revealNested", "Cmd+Alt+F", ""),
     ("timeline.selectClipAtPlayhead", "D", ""),
     ("timeline.selectNextClip", "Cmd+Down", ""),
     ("timeline.selectPrevClip", "Cmd+Up", ""),
-    ("window.nextPanel", "Ctrl+Shift+.", ""),
-    ("window.prevPanel", "Ctrl+Shift+,", ""),
+    ("window.nextPanel", "Cmd+Shift+.", ""),
+    ("window.prevPanel", "Cmd+Shift+,", ""),
     ("timeline.toggleAllAudioTargets", "Cmd+9", ""),
     ("timeline.toggleAllSourceAudio", "Cmd+Alt+9", ""),
     ("timeline.toggleAllSourceVideo", "Cmd+Alt+0", ""),
@@ -371,7 +378,7 @@ pub const PREMIERE_PANEL: &[Entry] = &[
     ("captions.split", "Alt+S", "Text"),
     ("playback.loop", "Cmd+L", "Audio Track Mixer"),
     ("mixer.showHideTracks", "Cmd+Alt+T", "Audio Track Mixer"),
-    ("mixer.meterInputOnly", "Ctrl+Shift+I", "Audio Track Mixer"),
+    ("mixer.meterInputOnly", "Cmd+Shift+I", "Audio Track Mixer"),
     ("playback.toggle", "Space", "Metadata"),
     ("playback.loop", "Cmd+L", "Metadata"),
     ("mediaBrowser.openInSource", "Shift+O", "Media Browser"),
@@ -417,8 +424,8 @@ pub const FINAL_CUT: &[Entry] = &[
     ("markers.markClip", "X", ""),
     ("markers.clearInOut", "Alt+X", ""),
     ("markers.add", "M", ""),
-    ("markers.goNext", "Ctrl+'", ""),
-    ("markers.goPrev", "Ctrl+;", ""),
+    ("markers.goNext", "Cmd+'", ""),
+    ("markers.goPrev", "Cmd+;", ""),
     ("playhead.nextEdit", "Down", ""),
     ("playhead.prevEdit", "Up", ""),
     ("playhead.stepForward5", "Shift+Right", ""),
@@ -445,6 +452,8 @@ pub const FINAL_CUT: &[Entry] = &[
     ("trim.forwardMany", "Shift+.", ""),
     ("file.newBin", "Alt+N", ""),
     ("mode.export", "Cmd+E", ""),
+    // `Ctrl+R` / `Ctrl+Shift+R`: the same keys as Speed/Duration (`Cmd+R`) and Align Text Right
+    // (`Cmd+Shift+R`), which keep them (CFA4-LINUX-ONLY-001 F2: kept as written)
     ("sequence.renderEffectsInToOut", "Ctrl+R", ""),
     ("sequence.renderInToOut", "Ctrl+Shift+R", ""),
 ];
