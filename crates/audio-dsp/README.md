@@ -77,6 +77,7 @@ id, name, range, default, `Unit`, log-scale hint and choice labels so UIs can be
 | `binauralizer` | ±angle virtual speakers through a spherical-head model (Woodworth ITD + Brown–Duda head shadow) |
 | `ambisonics_panner` | rotates a ±30° source pair (pan/tilt/roll) and re-pans to stereo; identity at 0/0/0 |
 | `loudness_meter` | pass-through BS.1770 meter (`LoudnessMeterFx::meter`) |
+| `bitcrusher`, `stutter` | CFA4's own glitch effects (Audio Effects ▸ Glitch): quantise to 1–24 bits and hold every n-th sample; repeat the first slice of randomly picked (seeded) cycles with short edge fades. Both follow the media position given by `sync_hi` / `sync_lo`, so a hold step or a stutter cycle falls on the same samples however playback started |
 
 `AudioEffect::response_db(freq)` (EQs and filters) and `transfer_db(band, input_db)` (dynamics)
 expose the analytic curves for the graphical effect editors. Modulation effects start their LFO

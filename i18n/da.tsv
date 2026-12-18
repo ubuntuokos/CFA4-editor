@@ -4225,6 +4225,16 @@ export.summary	Low	lav
 	Clear Legibility Markers	Ryd læsbarhedsmarkører
 	Text legibility: no problems found	Tekstens læsbarhed: ingen problemer fundet
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstens læsbarhed: {count} problemer markeret på tidslinjen (orange markører)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Lodret billedrul
+	Rolls per Second	Rul pr. sekund
+	Bar Height	Højde på synkbjælke
+	Tear	Flænge
+	TV Reception	Tv-modtagelse
+	Ghost Offset	Spøgelsesforskydning
+	Ghost Strength	Spøgelsesstyrke
+	Interference	Interferens
+	Old TV	Gammelt tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreduktion
 	Bits per Channel	Bit pr. kanal
@@ -4660,6 +4670,13 @@ export.summary	Low	lav
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	side {page}: grafikskabelonen “{template}” har ikke felt til al blokkens tekst; resten udelades
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	side {page}: skabelonfeltet “{control}” → “{part}” bruges ikke (ingen sådan tekstkontrol, eller ikke hoved, brødtekst eller hale)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	side {page}: billeder udelades på titel-, fortekst-, kapitel- og navneskiltsider
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stammen
+	Downsample	Nedsampling
+	Period	Periode
+	Slice Length	Udsnitslængde
+	Probability	Sandsynlighed
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatisk farve
 	Auto Contrast	Automatisk kontrast
@@ -4669,6 +4686,9 @@ export.summary	Low	lav
 	Black Clip	Sort klipning
 	White Clip	Hvid klipning
 	Snap Neutral Midtones	Neutraliser mellemtoner
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Flyt ned
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Flytter et 2,39:1-billede med sorte bjælker til bunden af billedet: begge sorte bjælker øverst, plads til undertekster
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% øverst til venstre
 	Picture-in-picture: 35 % scale in the upper left	Billede i billede: 35 % skalering øverst til venstre
@@ -4680,6 +4700,11 @@ export.summary	Low	lav
 	Split screen: the middle half of the picture fills the left half of the frame	Delt skærm: billedets midterste halvdel fylder venstre halvdel af rammen
 	Split Screen Right	Delt skærm højre
 	Split screen: the middle half of the picture fills the right half of the frame	Delt skærm: billedets midterste halvdel fylder højre halvdel af rammen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Gradientkort
+	Night Vision	Nattesyn
+	Midtone Color	Mellemtonefarve
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Scanlinjestyrke
@@ -4706,6 +4731,13 @@ export.summary	Low	lav
 	Lower Threshold	Nedre tærskel
 	Upper Threshold	Øvre tærskel
 	Ascending	Stigende
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Stjernestråler
+	Diffraction	Diffraktion
+	Light Trails	Lysspor
+	Trail Length	Sporlængde
+	Neon	Neon
+	Hue Drift	Nuancedrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tidsbaseret støjreduktion
 	Frames Each Side	Billeder på hver side
@@ -4857,6 +4889,8 @@ export.summary	Low	lav
 	24-bit	24 bit
 	32-bit float	32-bit flydende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual
@@ -4865,6 +4899,11 @@ export.summary	Low	lav
 	Encode Resolution	Kodningsopløsning
 	Half	Halv
 	Quarter	Kvart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hurtig glitch
+	Kaleidoscope Mirror	Kalejdoskopspejl
+	Glitch Amount	Glitch-mængde
+	Channel Shift	Kanalforskydning
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomstring
 	Start Time (seconds)	Starttid (sekunder)
@@ -5985,3 +6024,62 @@ export.summary	Low	lav
 	Show origins	Vis oprindelse
 	HLS ABR ladder	HLS ABR-stige
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stige: H.264 i 1080p, 720p, 480p og 360p (6, 3, 1,5 og 0,8 Mbps), AAC 160 kbps, segmenter på 6 sekunder; højere opløsninger end sekvensen udelades
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skærm til afspilning i fuld skærm
+	Warn when free space is below	Advar, når ledig plads er under
+	When a camera card is inserted	Når et kamerakort indsættes
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Hvid med kontur
+	White on a dark box	Hvid på mørk boks
+	Yellow, outlined	Gul med kontur
+	Make Captions	Lav undertekster
+	Transcribing…	Transskriberer…
+	{count} captions	Undertekster: {count}
+	No captions yet	Ingen undertekster endnu
+	Make Quick Clip Captions	Lav undertekster til hurtigklip
+	Quick Clip Caption Style	Undertekststil for hurtigklip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tilgængelig med denne GPU (eksperimentel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: kun CPU (ROCm-runtime kan ikke bruges)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: ikke installeret. Kørselsmiljøet er slukket.
+	Status: installed and off.	Status: installeret og slukket.
+	Status: running.	Status: kører.
+	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.
+	No sound folder	Ingen lydmappe
+	Search sounds	Søg efter lyde
+	Place at playhead	Placer ved afspilningshovedet
+	{n} sounds loaded.	{n} lyde indlæst.
+	{n} sounds were refused (first: {id}: {reason}).	{n} lyde blev afvist (første: {id}: {reason}).
+	{n} sounds	{n} lyde
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Kilde: {source}
+	Credit: {credit}	Kreditering: {credit}
+	Sound Effects	Lydeffekter
+	No style folder	Ingen stilmappe
+	No style	Ingen stil
+	Open styles…	Åbn stilarter…
+	{n} styles loaded.	{n} stilarter indlæst.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilarter blev afvist (første: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Streamkopi
+	Stream Copy failed.	Streamkopiering mislykkedes.
+	Bit-exact	Bitidentisk
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-profil
+	Preserve	Bevar
+	Verify	Kontrollér
+	Copying…	Kopierer…
+	Cancelling…	Annullerer…
+	Guarantee	Garanti
+	Multiplex	Multiplex
+	Service name	Tjenestenavn
+	Service provider	Tjenesteudbyder
+	Timestamps	Tidsstempler
+	HSL Qualifier	HSL-kvalificering
+	Lightness Min	Mindste lysstyrke
+	Lightness Max	Største lysstyrke
+	Keep Selection	Behold valg
+	Remove Selection	Fjern valg
+	Matte View	Mattevisning

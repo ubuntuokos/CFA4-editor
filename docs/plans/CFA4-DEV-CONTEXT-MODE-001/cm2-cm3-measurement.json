@@ -1,0 +1,1379 @@
+{
+ "plan": "CFA4-DEV-CONTEXT-MODE-001",
+ "phase": "CM2-CM3",
+ "repeats": 3,
+ "top_n": 5,
+ "token_proxy": "utf8_bytes/4",
+ "tasks": [
+  {
+   "id": "T01",
+   "category": "build/test-log",
+   "tool": "pytest",
+   "raw_sha256": "f74a0d055a4656d6a45719e8bf341d08b044a5ba9f29906f68c2a13243379633",
+   "raw_bytes": 10390,
+   "query": "FAILED assertion error failing test",
+   "facts": [
+    "test_case_077_decoder_round_trip",
+    "assert 77 == 78"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 2598,
+     "B_tokens": 663,
+     "B_plus_one_fetch_tokens": 1234,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10390,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 118784
+     }
+    },
+    {
+     "A_tokens": 2598,
+     "B_tokens": 663,
+     "B_plus_one_fetch_tokens": 1234,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10390,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 118784
+     }
+    },
+    {
+     "A_tokens": 2598,
+     "B_tokens": 663,
+     "B_plus_one_fetch_tokens": 1234,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10390,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 118784
+     }
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "build/test-log",
+   "tool": "pytest",
+   "raw_sha256": "95b8874d51ca99740f4de9c9b973b0d05dbcff693b6e1e6d8487bc870b883111",
+   "raw_bytes": 16796,
+   "query": "FAILED assertion error failing test",
+   "facts": [
+    "test_case_163_decoder_round_trip",
+    "assert 163 == 164"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 4199,
+     "B_tokens": 1017,
+     "B_plus_one_fetch_tokens": 1149,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 16796,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 163840
+     }
+    },
+    {
+     "A_tokens": 4199,
+     "B_tokens": 1017,
+     "B_plus_one_fetch_tokens": 1149,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 16796,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 163840
+     }
+    },
+    {
+     "A_tokens": 4199,
+     "B_tokens": 1017,
+     "B_plus_one_fetch_tokens": 1149,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 16796,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 163840
+     }
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "category": "build/test-log",
+   "tool": "pytest",
+   "raw_sha256": "8fffd515d03f58878f4ecfc7b5ceee9caf04cdddc94c83ff9753321894c8feee",
+   "raw_bytes": 24789,
+   "query": "FAILED assertion error failing test",
+   "facts": [
+    "test_case_012_decoder_round_trip",
+    "assert 12 == 13"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 6198,
+     "B_tokens": 975,
+     "B_plus_one_fetch_tokens": 1065,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 24789,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 196608
+     }
+    },
+    {
+     "A_tokens": 6198,
+     "B_tokens": 975,
+     "B_plus_one_fetch_tokens": 1065,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 24789,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 196608
+     }
+    },
+    {
+     "A_tokens": 6198,
+     "B_tokens": 975,
+     "B_plus_one_fetch_tokens": 1065,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 24789,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 196608
+     }
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "category": "build/test-log",
+   "tool": "pytest",
+   "raw_sha256": "6277cdd58f67f72c70ec3166430f0dbb328f7716c1870a32575bab139aa310a4",
+   "raw_bytes": 32797,
+   "query": "FAILED assertion error failing test",
+   "facts": [
+    "test_case_391_decoder_round_trip",
+    "assert 391 == 392"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 8200,
+     "B_tokens": 944,
+     "B_plus_one_fetch_tokens": 1958,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32797,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    },
+    {
+     "A_tokens": 8200,
+     "B_tokens": 944,
+     "B_plus_one_fetch_tokens": 1958,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32797,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    },
+    {
+     "A_tokens": 8200,
+     "B_tokens": 944,
+     "B_plus_one_fetch_tokens": 1958,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32797,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "category": "clippy/compile",
+   "tool": "cargo clippy",
+   "raw_sha256": "b0b6c839cb744c33855bfa3f76103230b9ff59ff9634963b17285761d387bd10",
+   "raw_bytes": 10668,
+   "query": "needless_return f9 ptr_arg Vec<u8>",
+   "facts": [
+    "src/lib.rs:48",
+    "clippy::needless_return"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 2667,
+     "B_tokens": 667,
+     "B_plus_one_fetch_tokens": 1665,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10668,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 126976
+     }
+    },
+    {
+     "A_tokens": 2667,
+     "B_tokens": 667,
+     "B_plus_one_fetch_tokens": 1665,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10668,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 126976
+     }
+    },
+    {
+     "A_tokens": 2667,
+     "B_tokens": 667,
+     "B_plus_one_fetch_tokens": 1665,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 10668,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 126976
+     }
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "category": "clippy/compile",
+   "tool": "cargo clippy",
+   "raw_sha256": "751b402bb05f454b153cda8c7259b2d460eef48a70ee96d1e3c864b9ed6db362",
+   "raw_bytes": 26293,
+   "query": "needless_return f24 ptr_arg Vec<u8>",
+   "facts": [
+    "src/lib.rs:123",
+    "clippy::needless_return"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 6574,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1593,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 26293,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    },
+    {
+     "A_tokens": 6574,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1593,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 26293,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    },
+    {
+     "A_tokens": 6574,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1593,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 26293,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "category": "clippy/compile",
+   "tool": "cargo clippy",
+   "raw_sha256": "e80c56a6042663260aa6677d184676fa3521ec0fb4ef81339c286da75d21be02",
+   "raw_bytes": 42208,
+   "query": "needless_return f39 ptr_arg Vec<u8>",
+   "facts": [
+    "src/lib.rs:198",
+    "clippy::needless_return"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 10552,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1544,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 42208,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 319488
+     }
+    },
+    {
+     "A_tokens": 10552,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1544,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 42208,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 319488
+     }
+    },
+    {
+     "A_tokens": 10552,
+     "B_tokens": 1093,
+     "B_plus_one_fetch_tokens": 1544,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 42208,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 319488
+     }
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "category": "clippy/compile",
+   "tool": "cargo clippy",
+   "raw_sha256": "7e9d2d668ad27c35decad598eaac9110ac6d6e4d48b3c5bcaa0cea9ee9171878",
+   "raw_bytes": 63428,
+   "query": "needless_return f59 ptr_arg Vec<u8>",
+   "facts": [
+    "src/lib.rs:298",
+    "clippy::needless_return"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 15857,
+     "B_tokens": 1094,
+     "B_plus_one_fetch_tokens": 1810,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 63428,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 425984
+     }
+    },
+    {
+     "A_tokens": 15857,
+     "B_tokens": 1094,
+     "B_plus_one_fetch_tokens": 1810,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 63428,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 425984
+     }
+    },
+    {
+     "A_tokens": 15857,
+     "B_tokens": 1094,
+     "B_plus_one_fetch_tokens": 1810,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 63428,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 425984
+     }
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "category": "git diff/status",
+   "tool": "git diff",
+   "raw_sha256": "3f7d0ae3b5673fa4c6e30c61a6344c6b247e2be4972a95ba44855ea17e22e2ee",
+   "raw_bytes": 435018,
+   "query": "diff --git crates/interchange/src/comp.rs",
+   "facts": [
+    "a/crates/interchange/src/comp.rs",
+    "crates/interchange/src/comp.rs"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 108755,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2104,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 12,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 435018,
+      "redactions": 12,
+      "evidence_sources": 0,
+      "db_bytes": 2940928
+     }
+    },
+    {
+     "A_tokens": 108755,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2104,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 12,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 435018,
+      "redactions": 12,
+      "evidence_sources": 0,
+      "db_bytes": 2940928
+     }
+    },
+    {
+     "A_tokens": 108755,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2104,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 12,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 435018,
+      "redactions": 12,
+      "evidence_sources": 0,
+      "db_bytes": 2940928
+     }
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "category": "git diff/status",
+   "tool": "git diff",
+   "raw_sha256": "5a7351e9ae011c057192e7ff684ec747d93fd035d23a68c06eeab6f9de062d58",
+   "raw_bytes": 728906,
+   "query": "diff --git docs/coordination-log.md",
+   "facts": [
+    "a/docs/coordination-log.md",
+    "docs/coordination-log.md"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 182227,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2090,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 2,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 728906,
+      "redactions": 2,
+      "evidence_sources": 0,
+      "db_bytes": 5599232
+     }
+    },
+    {
+     "A_tokens": 182227,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2090,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 2,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 728906,
+      "redactions": 2,
+      "evidence_sources": 0,
+      "db_bytes": 5599232
+     }
+    },
+    {
+     "A_tokens": 182227,
+     "B_tokens": 1089,
+     "B_plus_one_fetch_tokens": 2090,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 2,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 728906,
+      "redactions": 2,
+      "evidence_sources": 0,
+      "db_bytes": 5599232
+     }
+    }
+   ]
+  },
+  {
+   "id": "T11",
+   "category": "git diff/status",
+   "tool": "git diff",
+   "raw_sha256": "734387cec76109382108ab2966eeb049d97d50899daa5253ded7a9af126d4b7d",
+   "raw_bytes": 1768230,
+   "query": "diff --git docs/plans/CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md",
+   "facts": [
+    "a/docs/plans/CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md",
+    "docs/plans/CFA4-CONTROL-SURFACE-GESTURE-001-MG9-TERV.md"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 442058,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2066,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 6,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 1768230,
+      "redactions": 6,
+      "evidence_sources": 0,
+      "db_bytes": 12013568
+     }
+    },
+    {
+     "A_tokens": 442058,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2066,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 6,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 1768230,
+      "redactions": 6,
+      "evidence_sources": 0,
+      "db_bytes": 12013568
+     }
+    },
+    {
+     "A_tokens": 442058,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2066,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 6,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 1768230,
+      "redactions": 6,
+      "evidence_sources": 0,
+      "db_bytes": 12013568
+     }
+    }
+   ]
+  },
+  {
+   "id": "T12",
+   "category": "git diff/status",
+   "tool": "git diff",
+   "raw_sha256": "b7c75a0c147b14aec8579f11b6fdbe1c025bc4464bb97baa89a1c52722a64f08",
+   "raw_bytes": 918840,
+   "query": "diff --git docs/development/deferred-physical-tests.md",
+   "facts": [
+    "a/docs/development/deferred-physical-tests.md",
+    "docs/development/deferred-physical-tests.md"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 229710,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2112,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 31,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 918840,
+      "redactions": 31,
+      "evidence_sources": 0,
+      "db_bytes": 6352896
+     }
+    },
+    {
+     "A_tokens": 229710,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2112,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 31,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 918840,
+      "redactions": 31,
+      "evidence_sources": 0,
+      "db_bytes": 6352896
+     }
+    },
+    {
+     "A_tokens": 229710,
+     "B_tokens": 1090,
+     "B_plus_one_fetch_tokens": 2112,
+     "facts_total": 2,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 31,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 918840,
+      "redactions": 31,
+      "evidence_sources": 0,
+      "db_bytes": 6352896
+     }
+    }
+   ]
+  },
+  {
+   "id": "T13",
+   "category": "gh JSON",
+   "tool": "gh api",
+   "raw_sha256": "f7f4aaba2dc43a6d4d37175247e95f125ffc3d2ac696540813104c12ccbc00ec",
+   "raw_bytes": 20064,
+   "query": "Köteg 20: terv/docs",
+   "facts": [
+    "\"number\":477,",
+    "Köteg 20: terv/docs PR-ok (RAW-sorrend, T1, WF-6, RENDER-PLA"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 5016,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2065,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 20064,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    },
+    {
+     "A_tokens": 5016,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2065,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 20064,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    },
+    {
+     "A_tokens": 5016,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2065,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 20064,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 233472
+     }
+    }
+   ]
+  },
+  {
+   "id": "T14",
+   "category": "gh JSON",
+   "tool": "gh api",
+   "raw_sha256": "72a83d51fdd498f59977c0b1fcbfdd8fb6b9ca21574bd73d1fb3fb16207b14ed",
+   "raw_bytes": 19457,
+   "query": "Köteg 10 (20261207)",
+   "facts": [
+    "\"number\":313,",
+    "Köteg 10 (20261207)"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 4865,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 19457,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 212992
+     }
+    },
+    {
+     "A_tokens": 4865,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 19457,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 212992
+     }
+    },
+    {
+     "A_tokens": 4865,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 19457,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 212992
+     }
+    }
+   ]
+  },
+  {
+   "id": "T15",
+   "category": "gh JSON",
+   "tool": "gh api",
+   "raw_sha256": "dcef9fd5571b4d1f7443a84a927535c0a3bb95337df48000308ebed3024df0df",
+   "raw_bytes": 15396,
+   "query": "UNDO-S7: elhalasztott fizikai",
+   "facts": [
+    "\"number\":701,",
+    "UNDO-S7: elhalasztott fizikai teszt sora (undo K1-K3)"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 3849,
+     "B_tokens": 240,
+     "B_plus_one_fetch_tokens": 1222,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15396,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 176128
+     }
+    },
+    {
+     "A_tokens": 3849,
+     "B_tokens": 240,
+     "B_plus_one_fetch_tokens": 1222,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15396,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 176128
+     }
+    },
+    {
+     "A_tokens": 3849,
+     "B_tokens": 240,
+     "B_plus_one_fetch_tokens": 1222,
+     "facts_total": 2,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15396,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 176128
+     }
+    }
+   ]
+  },
+  {
+   "id": "T16",
+   "category": "gh JSON",
+   "tool": "gh api",
+   "raw_sha256": "b95ca8adabbeb00fd974e8f8c17434bfe0847c4226b0899f05132a734db9d33b",
+   "raw_bytes": 32558,
+   "query": "Merge #552 into",
+   "facts": [
+    "6fe1049af74a1d673960ab990366c985b734f7ee",
+    "Merge #552 into bundle 23"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 8140,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2102,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32558,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 339968
+     }
+    },
+    {
+     "A_tokens": 8140,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2102,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32558,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 339968
+     }
+    },
+    {
+     "A_tokens": 8140,
+     "B_tokens": 1086,
+     "B_plus_one_fetch_tokens": 2102,
+     "facts_total": 2,
+     "facts_in_reply": 2,
+     "facts_in_hit_chunks": 2,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 32558,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 339968
+     }
+    }
+   ]
+  },
+  {
+   "id": "T17",
+   "category": "plan/ADR (hu)",
+   "tool": "read",
+   "raw_sha256": "d0526642337dae4f4102e7bca6d47b0ad4baa215d0fb8dd135eae4bbf41d92f6",
+   "raw_bytes": 34182,
+   "query": "G11 Magyar nyelvű keresés trigram",
+   "facts": [
+    "unicode61 remove_diacritics 2"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2058,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    },
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2058,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    },
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2058,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    }
+   ]
+  },
+  {
+   "id": "T18",
+   "category": "plan/ADR (hu)",
+   "tool": "read",
+   "raw_sha256": "d0526642337dae4f4102e7bca6d47b0ad4baa215d0fb8dd135eae4bbf41d92f6",
+   "raw_bytes": 34182,
+   "query": "CM-L5 Gateway fiók előfizetés hosztolt hívás",
+   "facts": [
+    "Nincs Gateway, fiók, előfizetés"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2063,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    },
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2063,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    },
+    {
+     "A_tokens": 8546,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2063,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 1,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 34182,
+      "redactions": 1,
+      "evidence_sources": 0,
+      "db_bytes": 331776
+     }
+    }
+   ]
+  },
+  {
+   "id": "T19",
+   "category": "plan/ADR (hu)",
+   "tool": "read",
+   "raw_sha256": "cff7bda6d7f92f2c28741ebbea84dc4b2b42d48c4cade02298faf3b2fed194b1",
+   "raw_bytes": 22907,
+   "query": "gazda beolvasztás jóváhagyás tulajdonos",
+   "facts": [
+    "beolvasztási gazda"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 5727,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 22907,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    },
+    {
+     "A_tokens": 5727,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 22907,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    },
+    {
+     "A_tokens": 5727,
+     "B_tokens": 1083,
+     "B_plus_one_fetch_tokens": 2106,
+     "facts_total": 1,
+     "facts_in_reply": 1,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 22907,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 245760
+     }
+    }
+   ]
+  },
+  {
+   "id": "T20",
+   "category": "plan/ADR (hu)",
+   "tool": "read",
+   "raw_sha256": "8f60b28ae19767682427e41ddb64ab959bd51eaa6fe538635e6db7f3b0743dea",
+   "raw_bytes": 15431,
+   "query": "R1.14b egy projektnek egy tervfájlja",
+   "facts": [
+    "docs/plans/<PROJEKT-ID>.md"
+   ],
+   "repeats": [
+    {
+     "A_tokens": 3858,
+     "B_tokens": 872,
+     "B_plus_one_fetch_tokens": 1873,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15431,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 188416
+     }
+    },
+    {
+     "A_tokens": 3858,
+     "B_tokens": 872,
+     "B_plus_one_fetch_tokens": 1873,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15431,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 188416
+     }
+    },
+    {
+     "A_tokens": 3858,
+     "B_tokens": 872,
+     "B_plus_one_fetch_tokens": 1873,
+     "facts_total": 1,
+     "facts_in_reply": 0,
+     "facts_in_hit_chunks": 1,
+     "sha_ok": true,
+     "redactions": 0,
+     "stats": {
+      "sources": 1,
+      "orig_bytes": 15431,
+      "redactions": 0,
+      "evidence_sources": 0,
+      "db_bytes": 188416
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "A_tokens": 1068142,
+  "B_tokens": 19523,
+  "B_plus_fetch_tokens": 35985,
+  "ratio_B_over_A": 0.0183,
+  "facts_total": 36,
+  "facts_in_reply": 24,
+  "facts_in_hit_chunks": 36,
+  "evidence_sha_all_ok": true,
+  "repeats_identical": true
+ },
+ "hungarian": [
+  {
+   "query": "ellenőrzés",
+   "fact": "Ellenőrzés",
+   "rank": 1,
+   "pass_top3": true
+  },
+  {
+   "query": "jóváhagyás",
+   "fact": "jóváhagy",
+   "rank": 1,
+   "pass_top3": true
+  },
+  {
+   "query": "ellenorzes jovahagyas",
+   "fact": "jóváhagy",
+   "rank": 2,
+   "pass_top3": true
+  },
+  {
+   "query": "titokszűrés",
+   "fact": "Titokszűrés",
+   "rank": 1,
+   "pass_top3": true
+  },
+  {
+   "query": "titokszures FAIL",
+   "fact": "Titokszűrés (G6)",
+   "rank": null,
+   "pass_top3": false
+  },
+  {
+   "query": "beolvasztási gazda",
+   "fact": "beolvasztási gazda",
+   "rank": 2,
+   "pass_top3": true
+  },
+  {
+   "query": "beolvasztasi gazda main",
+   "fact": "beolvasztási gazda",
+   "rank": 3,
+   "pass_top3": true
+  },
+  {
+   "query": "tervfájlja",
+   "fact": "tervfájl",
+   "rank": 1,
+   "pass_top3": true
+  },
+  {
+   "query": "megőrzés napos retention",
+   "fact": "retention",
+   "rank": null,
+   "pass_top3": false
+  },
+  {
+   "query": "kihagyva mérés",
+   "fact": "Kihagyva",
+   "rank": 1,
+   "pass_top3": true
+  }
+ ],
+ "hungarian_pass": 8
+}

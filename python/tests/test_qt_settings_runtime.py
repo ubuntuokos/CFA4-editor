@@ -1,6 +1,7 @@
-"""Local AI ▸ Inference Runtime (MAGNITUDE-RUNTIME-ADOPTION-001 F6): the page warns, shows the
-runtime as off and its switch disabled, lists Experimental and unavailable capabilities, and
-makes no engine call of its own."""
+"""Local AI ▸ Inference Runtime (MAGNITUDE-RUNTIME-ADOPTION-001 F6): the page warns, lists
+Experimental and unavailable capabilities, and drives the runtime only through the engine
+commands ``aiRuntime.status|start|stop`` (never HTTP). Without an installed runtime, or an engine
+that does not know the commands, the switch stays off and disabled."""
 
 from __future__ import annotations
 
@@ -61,6 +62,80 @@ def test_the_page_warns_shows_the_runtime_off_and_keeps_the_switch_disabled(app:
     assert "Experimental" in find(d, QtWidgets.QLabel, "settings.runtime.capabilities.experimental").text()
     assert "Not available" in find(d, QtWidgets.QLabel, "settings.runtime.capabilities.unavailable").text()
     assert "no network access" in find(d, QtWidgets.QLabel, "settings.runtime.isolation").text()
-    # nothing about a runtime was asked of the engine
-    assert not [c for c, _p in engine.sent if "runtime" in c.lower() or "magnitude" in c.lower()]
+    # the only thing asked of the engine is the runtime's status
+    assert [c for c, _p in engine.sent if "runtime" in c.lower()] == ["aiRuntime.status"]
+    d.close()
+
+
+class RuntimeEngine(AiEngine):
+    """An engine that answers ``aiRuntime.*`` from a small script."""
+
+    def __init__(self, state: dict[str, Any], start_error: str | None = None) -> None:
+        super().__init__()
+        self.state = state
+        self.start_error = start_error
+
+    def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+        if not command.startswith("aiRuntime."):
+            return super().execute(command, params, on_reply, on_error)
+        self.sent.append((command, params or {}))
+        if command == "aiRuntime.start":
+            if self.start_error:
+                on_error(self.start_error)
+                return len(self.sent)
+            self.state = {"state": "running", "installed": True}
+        elif command == "aiRuntime.stop":
+            self.state = {"state": "stopped", "installed": True}
+        on_reply(self.state, None)
+        return len(self.sent)
+
+
+def _boxes(d: Any) -> tuple[Any, Any, Any, Any]:
+    return (
+        find(d, QtWidgets.QLabel, "settings.runtime.status"),
+        find(d, QtWidgets.QCheckBox, "settings.runtime.confirm"),
+        find(d, QtWidgets.QCheckBox, "settings.runtime.enable"),
+        find(d, QtWidgets.QLabel, "settings.runtime.error"),
+    )
+
+
+def test_an_installed_runtime_needs_the_confirmation_then_starts_and_stops_through_the_engine(app: Any) -> None:
+    engine = RuntimeEngine({"state": "stopped", "installed": True})
+    d = PreferencesDialog(None, engine, RUNTIME_PAGE, devices=audio)
+    status, confirm, enable, _err = _boxes(d)
+    assert "installed and off" in status.text()
+    assert confirm.isEnabled() and not enable.isEnabled()
+    confirm.setChecked(True)
+    assert enable.isEnabled() and not enable.isChecked()
+    enable.setChecked(True)
+    assert ("aiRuntime.start", {"confirmExpert": True}) in engine.sent
+    assert enable.isChecked() and "running" in status.text()
+    enable.setChecked(False)
+    assert "aiRuntime.stop" in [c for c, _p in engine.sent]
+    assert not enable.isChecked() and "installed and off" in status.text()
+    d.close()
+
+
+def test_a_failed_start_shows_the_engines_message_and_leaves_the_switch_off(app: Any) -> None:
+    engine = RuntimeEngine({"state": "stopped", "installed": True}, start_error="the AI service did not report ready")
+    d = PreferencesDialog(None, engine, RUNTIME_PAGE, devices=audio)
+    _status, confirm, enable, err = _boxes(d)
+    confirm.setChecked(True)
+    enable.setChecked(True)
+    assert "did not report ready" in err.text() and err.isVisibleTo(d)
+    assert not enable.isChecked()
+    d.close()
+
+
+def test_an_engine_that_does_not_know_the_commands_shows_not_installed(app: Any) -> None:
+    class Old(AiEngine):
+        def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+            if command.startswith("aiRuntime."):
+                on_error("unknown command")
+                return 0
+            return super().execute(command, params, on_reply, on_error)
+
+    d = PreferencesDialog(None, Old(), RUNTIME_PAGE, devices=audio)
+    status, confirm, enable, _err = _boxes(d)
+    assert "not installed" in status.text() and not confirm.isEnabled() and not enable.isEnabled()
     d.close()

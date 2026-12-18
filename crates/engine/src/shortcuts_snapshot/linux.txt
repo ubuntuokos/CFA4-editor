@@ -1,0 +1,1969 @@
+### engine / audit: 5
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+### engine / CFA4 Default: 194 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	G	clip.audioGain	G	G
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	Shift+E	clip.enable	Shift+E	Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	F	sequence.matchFrame	F	F
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Cmd+K	sequence.addEdit	Ctrl+K	Cmd+K
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	;	sequence.lift	;	;
+Application	'	sequence.extract	'	'
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	S	sequence.snap	S	S
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	/	markers.markSelection	/	/
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Cmd+Shift+I	markers.clearIn	Ctrl+Shift+I	Cmd+Shift+I
+Application	Cmd+Shift+O	markers.clearOut	Ctrl+Shift+O	Cmd+Shift+O
+Application	Cmd+Shift+X	markers.clearInOut	Ctrl+Shift+X	Cmd+Shift+X
+Application	M	markers.add	M	M
+Application	Ctrl+M	markers.addRangeInOut	Ctrl+M	Cmd+M
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Right	playhead.stepForward	Right	Right
+Application	Left	playhead.stepBack	Left	Left
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	,	source.insert	,	,
+Application	.	source.overwrite	.	.
+Application	Alt+Left	trim.backward	Alt+Left	Alt+Left
+Application	Alt+Right	trim.forward	Alt+Right	Alt+Right
+Application	Alt+Shift+Left	trim.backwardMany	Alt+Shift+Left	Alt+Shift+Left
+Application	Alt+Shift+Right	trim.forwardMany	Alt+Shift+Right	Alt+Shift+Right
+Application	E	trim.extendToPlayhead	E	E
+Application	Q	trim.ripplePrevious	Q	Q
+Application	W	trim.rippleNext	W	W
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	1	multicam.selectCamera1	1	1
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	2	multicam.selectCamera2	2	2
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	3	multicam.selectCamera3	3	3
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	4	multicam.selectCamera4	4	4
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	D	timeline.selectClipAtPlayhead	D	D
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+### engine / CFA4 Default: 0 conflicts
+### engine / CFA4 Default: 18 panel overrides
+Project	Backspace	project.delete	edit.clear
+Timeline	Delete	edit.clear	project.delete
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Cmd+W	sequence.close	file.close
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+Project	Shift+O	source.open	markers.goToOut
+History	Backspace	history.deleteRedoable	edit.clear
+### engine / Premiere Pro Compatible: 197 bindings
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Application	1	multicam.selectCamera1	1	1
+Application	2	multicam.selectCamera2	2	2
+Application	3	multicam.selectCamera3	3	3
+Application	4	multicam.selectCamera4	4	4
+Application	5	multicam.selectCamera5	5	5
+Application	6	multicam.selectCamera6	6	6
+Application	7	multicam.selectCamera7	7	7
+Application	8	multicam.selectCamera8	8	8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	Cmd+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	Cmd+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	Cmd+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	Cmd+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	Cmd+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	Cmd+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	Cmd+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+/	file.newBin	Ctrl+/	Cmd+/
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Delete	edit.clear	Delete	Delete
+Timeline	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Timeline	Alt+Backspace	edit.rippleDelete	Alt+Backspace	Alt+Backspace
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	,	source.insert	,	,
+Application	.	source.overwrite	.	.
+Application	Cmd+Shift+E	clip.enable	Ctrl+Shift+E	Cmd+Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	G	clip.audioGain	G	G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	F	sequence.matchFrame	F	F
+Application	Cmd+K	sequence.addEdit	Ctrl+K	Cmd+K
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	E	trim.extendToPlayhead	E	E
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	;	sequence.lift	;	;
+Application	'	sequence.extract	'	'
+Application	S	sequence.snap	S	S
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	/	markers.markSelection	/	/
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Alt+I	markers.clearIn	Alt+I	Alt+I
+Application	Alt+O	markers.clearOut	Alt+O	Alt+O
+Application	Alt+X	markers.clearInOut	Alt+X	Alt+X
+Application	M	markers.add	M	M
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Alt+M	markers.clearCurrent	Alt+M	Alt+M
+Application	Cmd+Alt+M	markers.clearAll	Ctrl+Alt+M	Cmd+Alt+M
+Application	Ctrl+M	markers.addRangeInOut	Ctrl+M	Cmd+M
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Alt+;	sequence.goToPrevGap	Alt+;	Alt+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Timeline	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Timeline	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Left	playhead.stepBack	Left	Left
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	Right	playhead.stepForward	Right	Right
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Q	trim.ripplePrevious	Q	Q
+Application	W	trim.rippleNext	W	W
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Alt+Left	trim.backward	Alt+Left	Alt+Left
+Application	Alt+Shift+Left	trim.backwardMany	Alt+Shift+Left	Alt+Shift+Left
+Application	Alt+Right	trim.forward	Alt+Right	Alt+Right
+Application	Alt+Shift+Right	trim.forwardMany	Alt+Shift+Right	Alt+Shift+Right
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+E	file.exportFrame	Shift+E	Shift+E
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	D	timeline.selectClipAtPlayhead	D	D
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Project	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Timeline	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Timeline	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Project	Backspace	project.delete	Backspace	Backspace
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+### engine / Premiere Pro Compatible: 0 conflicts
+### engine / Premiere Pro Compatible: 16 panel overrides
+Timeline	Cmd+W	sequence.close	file.close
+Project	Shift+O	source.open	markers.goToOut
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Text	Alt+M	captions.merge	markers.clearCurrent
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+### engine / Final Cut Pro Compatible: 190 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	G	clip.audioGain	G	G
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	'	sequence.extract	'	'
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	/	markers.markSelection	/	/
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Cmd+Shift+I	markers.clearIn	Ctrl+Shift+I	Cmd+Shift+I
+Application	Cmd+Shift+O	markers.clearOut	Ctrl+Shift+O	Cmd+Shift+O
+Application	Ctrl+Shift+M	markers.addRange	Ctrl+Shift+M	Cmd+Shift+M
+Application	Ctrl+M	markers.addRangeInOut	Ctrl+M	Cmd+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Right	playhead.stepForward	Right	Right
+Application	Left	playhead.stepBack	Left	Left
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Q	trim.ripplePrevious	Q	Q
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	1	multicam.selectCamera1	1	1
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	2	multicam.selectCamera2	2	2
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	3	multicam.selectCamera3	3	3
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	4	multicam.selectCamera4	4	4
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Application	W	source.insert	W	W
+Application	D	source.overwrite	D	D
+Application	Cmd+B	sequence.addEdit	Ctrl+B	Cmd+B
+Application	Cmd+Shift+B	sequence.addEditAllTracks	Ctrl+Shift+B	Cmd+Shift+B
+Application	Backspace	edit.rippleDelete	Backspace	Backspace
+Application	Shift+Backspace	sequence.lift	Shift+Backspace	Shift+Backspace
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	Alt+X	markers.clearInOut	Alt+X	Alt+X
+Application	M	markers.add	M	M
+Application	Cmd+'	markers.goNext	Ctrl+'	Cmd+'
+Application	Cmd+;	markers.goPrev	Ctrl+;	Cmd+;
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	N	sequence.snap	N	N
+Application	Cmd+T	sequence.applyVideoTransition	Ctrl+T	Cmd+T
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	V	clip.enable	V	V
+Application	Alt+G	clip.nest	Alt+G	Alt+G
+Application	Shift+F	sequence.matchFrame	Shift+F	Shift+F
+Application	Shift+X	trim.extendToPlayhead	Shift+X	Shift+X
+Application	,	trim.backward	,	,
+Application	.	trim.forward	.	.
+Application	Shift+,	trim.backwardMany	Shift+,	Shift+,
+Application	Shift+.	trim.forwardMany	Shift+.	Shift+.
+Application	Alt+N	file.newBin	Alt+N	Alt+N
+### engine / Final Cut Pro Compatible: 0 conflicts
+### engine / Final Cut Pro Compatible: 19 panel overrides
+Project	Backspace	project.delete	edit.rippleDelete
+Timeline	Delete	edit.clear	project.delete
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Cmd+W	sequence.close	file.close
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Backspace	edit.clear	edit.rippleDelete
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+Project	Shift+O	source.open	markers.goToOut
+History	Backspace	history.deleteRedoable	edit.rippleDelete
+### engine / Avid Media Composer Compatible: 184 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	Shift+E	clip.enable	Shift+E	Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	Ctrl+M	markers.addRangeInOut	Ctrl+M	Cmd+M
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Application	I	markers.markIn	I	I
+Application	E	markers.markIn	E	E
+Application	O	markers.markOut	O	O
+Application	R	markers.markOut	R	R
+Application	T	markers.markClip	T	T
+Application	D	markers.clearIn	D	D
+Application	F	markers.clearOut	F	F
+Application	G	markers.clearInOut	G	G
+Application	Q	markers.goToIn	Q	Q
+Application	W	markers.goToOut	W	W
+Application	V	source.insert	V	V
+Application	B	source.overwrite	B	B
+Application	Z	sequence.lift	Z	Z
+Application	X	sequence.extract	X	X
+Application	H	sequence.addEdit	H	H
+Application	1	playhead.stepBack5	1	1
+Application	2	playhead.stepForward5	2	2
+Application	3	playhead.stepBack	3	3
+Application	4	playhead.stepForward	4	4
+Application	A	playhead.prevEdit	A	A
+Application	S	playhead.nextEdit	S	S
+Application	U	trim.edit	U	U
+Application	M	trim.backwardMany	M	M
+Application	,	trim.backward	,	,
+Application	.	trim.forward	.	.
+Application	/	trim.forwardMany	/	/
+Application	F5	markers.add	F5	F5
+### engine / Avid Media Composer Compatible: 0 conflicts
+### engine / Avid Media Composer Compatible: 14 panel overrides
+Project	Backspace	project.delete	edit.clear
+Timeline	Delete	edit.clear	project.delete
+Timeline	Cmd+W	sequence.close	file.close
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+History	Backspace	history.deleteRedoable	edit.clear
+### engine+qt / audit: 6
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+### engine+qt / CFA4 Default: 260 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	G	clip.audioGain	G	G
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	Shift+E	clip.enable	Shift+E	Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	F	sequence.matchFrame	F	F
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Cmd+K	sequence.addEdit	Ctrl+K	Cmd+K
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	;	sequence.lift	;	;
+Application	'	sequence.extract	'	'
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	S	sequence.snap	S	S
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	/	markers.markSelection	/	/
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Cmd+Shift+I	markers.clearIn	Ctrl+Shift+I	Cmd+Shift+I
+Application	Cmd+Shift+O	markers.clearOut	Ctrl+Shift+O	Cmd+Shift+O
+Application	Cmd+Shift+X	markers.clearInOut	Ctrl+Shift+X	Cmd+Shift+X
+Application	M	markers.add	M	M
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Right	playhead.stepForward	Right	Right
+Application	Left	playhead.stepBack	Left	Left
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	,	source.insert	,	,
+Application	.	source.overwrite	.	.
+Application	Alt+Left	trim.backward	Alt+Left	Alt+Left
+Application	Alt+Right	trim.forward	Alt+Right	Alt+Right
+Application	Alt+Shift+Left	trim.backwardMany	Alt+Shift+Left	Alt+Shift+Left
+Application	Alt+Shift+Right	trim.forwardMany	Alt+Shift+Right	Alt+Shift+Right
+Application	E	trim.extendToPlayhead	E	E
+Application	Q	trim.ripplePrevious	Q	Q
+Application	W	trim.rippleNext	W	W
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	1	multicam.selectCamera1	1	1
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	2	multicam.selectCamera2	2	2
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	3	multicam.selectCamera3	3	3
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	4	multicam.selectCamera4	4	4
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	D	timeline.selectClipAtPlayhead	D	D
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Application	Space	playback.toggle	Space	Space
+Application	J	playback.reverse	J	J
+Application	K	playback.stop	K	K
+Application	L	playback.forward	L	L
+Application	Shift+J	playback.slowReverse	Shift+J	Shift+J
+Application	Shift+L	playback.slowForward	Shift+L	Shift+L
+Application	Shift+K	playback.playAround	Shift+K	Shift+K
+Application	Alt+K	playback.inToOut	Alt+K	Alt+K
+Application	Cmd+M	mode.export	Ctrl+M	Cmd+M
+Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
+Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
+Application	0	multicam.recordToggle	0	0
+Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	=	view.zoomIn	=	=
+Application	-	view.zoomOut	-	-
+Application	\	view.zoomToSequence	\	\
+Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
+Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-
+Application	Cmd+,	app.settings.general	Ctrl+,	Cmd+,
+Application	V	tool.selection	V	V
+Application	A	tool.trackSelectForward	A	A
+Application	Shift+A	tool.trackSelectBackward	Shift+A	Shift+A
+Application	B	tool.ripple	B	B
+Application	N	tool.rolling	N	N
+Application	R	tool.rateStretch	R	R
+Application	C	tool.razor	C	C
+Application	Y	tool.slip	Y	Y
+Application	U	tool.slide	U	U
+Application	P	tool.pen	P	P
+Application	H	tool.hand	H	H
+Application	Z	tool.zoom	Z	Z
+Application	T	tool.type	T	T
+Application	Alt+Shift+1	window.workspace.editing	Alt+Shift+1	Alt+Shift+1
+Application	Alt+Shift+2	window.workspace.assembly	Alt+Shift+2	Alt+Shift+2
+Application	Alt+Shift+3	window.workspace.color	Alt+Shift+3	Alt+Shift+3
+Application	Alt+Shift+4	window.workspace.effects	Alt+Shift+4	Alt+Shift+4
+Application	Alt+Shift+5	window.workspace.audio	Alt+Shift+5	Alt+Shift+5
+Application	Alt+Shift+6	window.workspace.captionsandgraphics	Alt+Shift+6	Alt+Shift+6
+Application	Alt+Shift+0	window.workspace.reset	Alt+Shift+0	Alt+Shift+0
+Application	Shift+1	window.panel.Project	Shift+1	Shift+1
+Application	Shift+8	window.panel.MediaBrowser	Shift+8	Shift+8
+Application	Shift+7	window.panel.Effects	Shift+7	Shift+7
+Application	Shift+2	window.panel.Source	Shift+2	Shift+2
+Application	Shift+5	window.panel.EffectControls	Shift+5	Shift+5
+Application	Shift+9	window.panel.AudioClipMixer	Shift+9	Shift+9
+Application	Shift+4	window.panel.Program	Shift+4	Shift+4
+Application	Shift+3	window.panel.Timeline	Shift+3	Shift+3
+Application	Shift+6	window.panel.AudioTrackMixer	Shift+6	Shift+6
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Application	Alt+Shift+E	effects.applySelected	Alt+Shift+E	Alt+Shift+E
+Application	Cmd+Alt+Shift+E	effects.removeSelected	Ctrl+Alt+Shift+E	Cmd+Alt+Shift+E
+Application	Alt+Shift+B	effects.toggleSelected	Alt+Shift+B	Alt+Shift+B
+Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
+Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
+Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
+Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Cmd+=	timeline.increaseVideoHeight	Ctrl+=	Cmd+=
+Timeline	Cmd+-	timeline.decreaseVideoHeight	Ctrl+-	Cmd+-
+Timeline	Alt+=	timeline.increaseAudioHeight	Alt+=	Alt+=
+Timeline	Alt+-	timeline.decreaseAudioHeight	Alt+-	Alt+-
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Program	Cmd+R	view.showRulers	Ctrl+R	Cmd+R
+Program	Cmd+;	view.showGuides	Ctrl+;	Cmd+;
+Program	Cmd+Shift+;	view.snapInProgramMonitor	Ctrl+Shift+;	Cmd+Shift+;
+Program	Cmd+Alt+Shift+R	view.lockGuides	Ctrl+Alt+Shift+R	Cmd+Alt+Shift+R
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Audio Track Mixer	Cmd+Alt+T	mixer.showHideTracks	Ctrl+Alt+T	Cmd+Alt+T
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	Ctrl+Shift+I	Cmd+Shift+I
+Metadata	Space	playback.toggle	Space	Space
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+### engine+qt / CFA4 Default: 0 conflicts
+### engine+qt / CFA4 Default: 24 panel overrides
+Project	Backspace	project.delete	edit.clear
+Timeline	Delete	edit.clear	project.delete
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Cmd+W	sequence.close	file.close
+Media Browser	Alt+Left	mediaBrowser.goBack	trim.backward
+Media Browser	Alt+Right	mediaBrowser.goForward	trim.forward
+Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Program	Cmd+R	view.showRulers	clip.speedDuration
+Program	Cmd+Shift+;	view.snapInProgramMonitor	sequence.goToPrevGap
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	markers.clearIn
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+Project	Shift+O	source.open	markers.goToOut
+History	Backspace	history.deleteRedoable	edit.clear
+### engine+qt / Premiere Pro Compatible: 263 bindings
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Application	Alt+Shift+E	effects.applySelected	Alt+Shift+E	Alt+Shift+E
+Application	Cmd+Alt+Shift+E	effects.removeSelected	Ctrl+Alt+Shift+E	Cmd+Alt+Shift+E
+Application	Alt+Shift+B	effects.toggleSelected	Alt+Shift+B	Alt+Shift+B
+Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
+Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
+Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
+Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Application	V	tool.selection	V	V
+Application	Shift+A	tool.trackSelectBackward	Shift+A	Shift+A
+Application	A	tool.trackSelectForward	A	A
+Application	B	tool.ripple	B	B
+Application	N	tool.rolling	N	N
+Application	R	tool.rateStretch	R	R
+Application	C	tool.razor	C	C
+Application	Y	tool.slip	Y	Y
+Application	U	tool.slide	U	U
+Application	P	tool.pen	P	P
+Application	H	tool.hand	H	H
+Application	Z	tool.zoom	Z	Z
+Application	T	tool.type	T	T
+Application	1	multicam.selectCamera1	1	1
+Application	2	multicam.selectCamera2	2	2
+Application	3	multicam.selectCamera3	3	3
+Application	4	multicam.selectCamera4	4	4
+Application	5	multicam.selectCamera5	5	5
+Application	6	multicam.selectCamera6	6	6
+Application	7	multicam.selectCamera7	7	7
+Application	8	multicam.selectCamera8	8	8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	Cmd+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	Cmd+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	Cmd+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	Cmd+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	Cmd+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	Cmd+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	Cmd+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	0	multicam.recordToggle	0	0
+Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
+Application	Cmd+,	app.settings.general	Ctrl+,	Cmd+,
+Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+/	file.newBin	Ctrl+/	Cmd+/
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Cmd+M	mode.export	Ctrl+M	Cmd+M
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Delete	edit.clear	Delete	Delete
+Timeline	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Timeline	Alt+Backspace	edit.rippleDelete	Alt+Backspace	Alt+Backspace
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	,	source.insert	,	,
+Application	.	source.overwrite	.	.
+Application	Cmd+Shift+E	clip.enable	Ctrl+Shift+E	Cmd+Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	G	clip.audioGain	G	G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	F	sequence.matchFrame	F	F
+Application	Cmd+K	sequence.addEdit	Ctrl+K	Cmd+K
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	E	trim.extendToPlayhead	E	E
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	;	sequence.lift	;	;
+Application	'	sequence.extract	'	'
+Application	=	view.zoomIn	=	=
+Application	-	view.zoomOut	-	-
+Application	S	sequence.snap	S	S
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	/	markers.markSelection	/	/
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Alt+I	markers.clearIn	Alt+I	Alt+I
+Application	Alt+O	markers.clearOut	Alt+O	Alt+O
+Application	Alt+X	markers.clearInOut	Alt+X	Alt+X
+Application	M	markers.add	M	M
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Alt+M	markers.clearCurrent	Alt+M	Alt+M
+Application	Cmd+Alt+M	markers.clearAll	Ctrl+Alt+M	Cmd+Alt+M
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Alt+;	sequence.goToPrevGap	Alt+;	Alt+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	Alt+Shift+0	window.workspace.reset	Alt+Shift+0	Alt+Shift+0
+Application	Alt+Shift+1	window.workspace.editing	Alt+Shift+1	Alt+Shift+1
+Application	Alt+Shift+2	window.workspace.assembly	Alt+Shift+2	Alt+Shift+2
+Application	Alt+Shift+3	window.workspace.color	Alt+Shift+3	Alt+Shift+3
+Application	Alt+Shift+4	window.workspace.effects	Alt+Shift+4	Alt+Shift+4
+Application	Alt+Shift+5	window.workspace.audio	Alt+Shift+5	Alt+Shift+5
+Application	Alt+Shift+6	window.workspace.captionsandgraphics	Alt+Shift+6	Alt+Shift+6
+Application	Shift+1	window.panel.Project	Shift+1	Shift+1
+Application	Shift+2	window.panel.Source	Shift+2	Shift+2
+Application	Shift+3	window.panel.Timeline	Shift+3	Shift+3
+Application	Shift+4	window.panel.Program	Shift+4	Shift+4
+Application	Shift+5	window.panel.EffectControls	Shift+5	Shift+5
+Application	Shift+6	window.panel.AudioTrackMixer	Shift+6	Shift+6
+Application	Shift+7	window.panel.Effects	Shift+7	Shift+7
+Application	Shift+8	window.panel.MediaBrowser	Shift+8	Shift+8
+Application	Shift+9	window.panel.AudioClipMixer	Shift+9	Shift+9
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Timeline	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Timeline	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Left	playhead.stepBack	Left	Left
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	Right	playhead.stepForward	Right	Right
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Space	playback.toggle	Space	Space
+Application	J	playback.reverse	J	J
+Application	K	playback.stop	K	K
+Application	L	playback.forward	L	L
+Application	Shift+J	playback.slowReverse	Shift+J	Shift+J
+Application	Shift+L	playback.slowForward	Shift+L	Shift+L
+Application	Shift+K	playback.playAround	Shift+K	Shift+K
+Application	Alt+K	playback.inToOut	Alt+K	Alt+K
+Application	\	view.zoomToSequence	\	\
+Application	Q	trim.ripplePrevious	Q	Q
+Application	W	trim.rippleNext	W	W
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Alt+Left	trim.backward	Alt+Left	Alt+Left
+Application	Alt+Shift+Left	trim.backwardMany	Alt+Shift+Left	Alt+Shift+Left
+Application	Alt+Right	trim.forward	Alt+Right	Alt+Right
+Application	Alt+Shift+Right	trim.forwardMany	Alt+Shift+Right	Alt+Shift+Right
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
+Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-
+Application	Shift+E	file.exportFrame	Shift+E	Shift+E
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	D	timeline.selectClipAtPlayhead	D	D
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
+Project	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Timeline	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Timeline	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Project	Backspace	project.delete	Backspace	Backspace
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Cmd+=	timeline.increaseVideoHeight	Ctrl+=	Cmd+=
+Timeline	Cmd+-	timeline.decreaseVideoHeight	Ctrl+-	Cmd+-
+Timeline	Alt+=	timeline.increaseAudioHeight	Alt+=	Alt+=
+Timeline	Alt+-	timeline.decreaseAudioHeight	Alt+-	Alt+-
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Program	Cmd+R	view.showRulers	Ctrl+R	Cmd+R
+Program	Cmd+;	view.showGuides	Ctrl+;	Cmd+;
+Program	Cmd+Shift+;	view.snapInProgramMonitor	Ctrl+Shift+;	Cmd+Shift+;
+Program	Cmd+Alt+Shift+R	view.lockGuides	Ctrl+Alt+Shift+R	Cmd+Alt+Shift+R
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Audio Track Mixer	Cmd+Alt+T	mixer.showHideTracks	Ctrl+Alt+T	Cmd+Alt+T
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	Ctrl+Shift+I	Cmd+Shift+I
+Metadata	Space	playback.toggle	Space	Space
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+### engine+qt / Premiere Pro Compatible: 0 conflicts
+### engine+qt / Premiere Pro Compatible: 20 panel overrides
+Timeline	Cmd+W	sequence.close	file.close
+Media Browser	Alt+Left	mediaBrowser.goBack	trim.backward
+Media Browser	Alt+Right	mediaBrowser.goForward	trim.forward
+Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Project	Shift+O	source.open	markers.goToOut
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Program	Cmd+R	view.showRulers	clip.speedDuration
+Text	Alt+M	captions.merge	markers.clearCurrent
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+### engine+qt / Final Cut Pro Compatible: 251 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	G	clip.audioGain	G	G
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Shift+T	trim.edit	Shift+T	Shift+T
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	'	sequence.extract	'	'
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	Shift+I	markers.goToIn	Shift+I	Shift+I
+Application	Shift+O	markers.goToOut	Shift+O	Shift+O
+Application	Cmd+Shift+I	markers.clearIn	Ctrl+Shift+I	Cmd+Shift+I
+Application	Cmd+Shift+O	markers.clearOut	Ctrl+Shift+O	Cmd+Shift+O
+Application	Ctrl+Shift+M	markers.addRange	Ctrl+Shift+M	Cmd+Shift+M
+Application	Ctrl+M	markers.addRangeInOut	Ctrl+M	Cmd+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Right	playhead.stepForward	Right	Right
+Application	Left	playhead.stepBack	Left	Left
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Q	trim.ripplePrevious	Q	Q
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	1	multicam.selectCamera1	1	1
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	2	multicam.selectCamera2	2	2
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	3	multicam.selectCamera3	3	3
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	4	multicam.selectCamera4	4	4
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+]	graphics.bringForward	Ctrl+]	Cmd+]
+Application	Cmd+[	graphics.sendBackward	Ctrl+[	Cmd+[
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Application	Shift+J	playback.slowReverse	Shift+J	Shift+J
+Application	Shift+L	playback.slowForward	Shift+L	Shift+L
+Application	Shift+K	playback.playAround	Shift+K	Shift+K
+Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
+Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
+Application	0	multicam.recordToggle	0	0
+Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
+Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-
+Application	Cmd+,	app.settings.general	Ctrl+,	Cmd+,
+Application	Shift+A	tool.trackSelectBackward	Shift+A	Shift+A
+Application	R	tool.rateStretch	R	R
+Application	Y	tool.slip	Y	Y
+Application	U	tool.slide	U	U
+Application	P	tool.pen	P	P
+Application	Alt+Shift+1	window.workspace.editing	Alt+Shift+1	Alt+Shift+1
+Application	Alt+Shift+2	window.workspace.assembly	Alt+Shift+2	Alt+Shift+2
+Application	Alt+Shift+3	window.workspace.color	Alt+Shift+3	Alt+Shift+3
+Application	Alt+Shift+4	window.workspace.effects	Alt+Shift+4	Alt+Shift+4
+Application	Alt+Shift+5	window.workspace.audio	Alt+Shift+5	Alt+Shift+5
+Application	Alt+Shift+6	window.workspace.captionsandgraphics	Alt+Shift+6	Alt+Shift+6
+Application	Alt+Shift+0	window.workspace.reset	Alt+Shift+0	Alt+Shift+0
+Application	Shift+1	window.panel.Project	Shift+1	Shift+1
+Application	Shift+8	window.panel.MediaBrowser	Shift+8	Shift+8
+Application	Shift+7	window.panel.Effects	Shift+7	Shift+7
+Application	Shift+2	window.panel.Source	Shift+2	Shift+2
+Application	Shift+5	window.panel.EffectControls	Shift+5	Shift+5
+Application	Shift+9	window.panel.AudioClipMixer	Shift+9	Shift+9
+Application	Shift+4	window.panel.Program	Shift+4	Shift+4
+Application	Shift+3	window.panel.Timeline	Shift+3	Shift+3
+Application	Shift+6	window.panel.AudioTrackMixer	Shift+6	Shift+6
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Application	Alt+Shift+E	effects.applySelected	Alt+Shift+E	Alt+Shift+E
+Application	Cmd+Alt+Shift+E	effects.removeSelected	Ctrl+Alt+Shift+E	Cmd+Alt+Shift+E
+Application	Alt+Shift+B	effects.toggleSelected	Alt+Shift+B	Alt+Shift+B
+Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
+Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
+Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
+Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Cmd+=	timeline.increaseVideoHeight	Ctrl+=	Cmd+=
+Timeline	Cmd+-	timeline.decreaseVideoHeight	Ctrl+-	Cmd+-
+Timeline	Alt+=	timeline.increaseAudioHeight	Alt+=	Alt+=
+Timeline	Alt+-	timeline.decreaseAudioHeight	Alt+-	Alt+-
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Program	Cmd+R	view.showRulers	Ctrl+R	Cmd+R
+Program	Cmd+;	view.showGuides	Ctrl+;	Cmd+;
+Program	Cmd+Shift+;	view.snapInProgramMonitor	Ctrl+Shift+;	Cmd+Shift+;
+Program	Cmd+Alt+Shift+R	view.lockGuides	Ctrl+Alt+Shift+R	Cmd+Alt+Shift+R
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Audio Track Mixer	Cmd+Alt+T	mixer.showHideTracks	Ctrl+Alt+T	Cmd+Alt+T
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	Ctrl+Shift+I	Cmd+Shift+I
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Application	A	tool.selection	A	A
+Application	B	tool.razor	B	B
+Application	T	tool.ripple	T	T
+Application	Z	tool.zoom	Z	Z
+Application	H	tool.hand	H	H
+Application	W	source.insert	W	W
+Application	D	source.overwrite	D	D
+Application	Cmd+B	sequence.addEdit	Ctrl+B	Cmd+B
+Application	Cmd+Shift+B	sequence.addEditAllTracks	Ctrl+Shift+B	Cmd+Shift+B
+Application	Backspace	edit.rippleDelete	Backspace	Backspace
+Application	Shift+Backspace	sequence.lift	Shift+Backspace	Shift+Backspace
+Application	I	markers.markIn	I	I
+Application	O	markers.markOut	O	O
+Application	X	markers.markClip	X	X
+Application	Alt+X	markers.clearInOut	Alt+X	Alt+X
+Application	M	markers.add	M	M
+Application	Cmd+'	markers.goNext	Ctrl+'	Cmd+'
+Application	Cmd+;	markers.goPrev	Ctrl+;	Cmd+;
+Application	Down	playhead.nextEdit	Down	Down
+Application	Up	playhead.prevEdit	Up	Up
+Application	Shift+Right	playhead.stepForward5	Shift+Right	Shift+Right
+Application	Shift+Left	playhead.stepBack5	Shift+Left	Shift+Left
+Application	Space	playback.toggle	Space	Space
+Application	J	playback.reverse	J	J
+Application	K	playback.stop	K	K
+Application	L	playback.forward	L	L
+Application	/	playback.inToOut	/	/
+Application	N	sequence.snap	N	N
+Application	Cmd+=	view.zoomIn	Ctrl+=	Cmd+=
+Application	Cmd+-	view.zoomOut	Ctrl+-	Cmd+-
+Application	Shift+Z	view.zoomToSequence	Shift+Z	Shift+Z
+Application	Cmd+T	sequence.applyVideoTransition	Ctrl+T	Cmd+T
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	V	clip.enable	V	V
+Application	Alt+G	clip.nest	Alt+G	Alt+G
+Application	Shift+F	sequence.matchFrame	Shift+F	Shift+F
+Application	Shift+X	trim.extendToPlayhead	Shift+X	Shift+X
+Application	,	trim.backward	,	,
+Application	.	trim.forward	.	.
+Application	Shift+,	trim.backwardMany	Shift+,	Shift+,
+Application	Shift+.	trim.forwardMany	Shift+.	Shift+.
+Application	Alt+N	file.newBin	Alt+N	Alt+N
+Application	Cmd+E	mode.export	Ctrl+E	Cmd+E
+### engine+qt / Final Cut Pro Compatible: 0 conflicts
+### engine+qt / Final Cut Pro Compatible: 26 panel overrides
+Project	Backspace	project.delete	edit.rippleDelete
+Timeline	Delete	edit.clear	project.delete
+History	Left	edit.undo	playhead.stepBack
+History	Right	edit.redo	playhead.stepForward
+Timeline	Cmd+W	sequence.close	file.close
+Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Timeline	Cmd+=	timeline.increaseVideoHeight	view.zoomIn
+Timeline	Cmd+-	timeline.decreaseVideoHeight	view.zoomOut
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Backspace	edit.clear	edit.rippleDelete
+Program	Cmd+R	view.showRulers	clip.speedDuration
+Program	Cmd+;	view.showGuides	markers.goPrev
+Program	Cmd+Shift+;	view.snapInProgramMonitor	sequence.goToPrevGap
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	markers.clearIn
+Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
+Project	Shift+O	source.open	markers.goToOut
+History	Backspace	history.deleteRedoable	edit.rippleDelete
+### engine+qt / Avid Media Composer Compatible: 239 bindings
+Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
+Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
+Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
+Application	Cmd+O	file.open	Ctrl+O	Cmd+O
+Application	Cmd+W	file.close	Ctrl+W	Cmd+W
+Application	Cmd+Shift+W	file.closeProject	Ctrl+Shift+W	Cmd+Shift+W
+Application	Cmd+S	file.save	Ctrl+S	Cmd+S
+Application	Cmd+Shift+S	file.saveAs	Ctrl+Shift+S	Cmd+Shift+S
+Application	Cmd+Alt+S	file.saveCopy	Ctrl+Alt+S	Cmd+Alt+S
+Application	Cmd+Z	edit.undo	Ctrl+Z	Cmd+Z
+Application	Cmd+Shift+Z	edit.redo	Ctrl+Shift+Z	Cmd+Shift+Z
+Application	Cmd+X	edit.cut	Ctrl+X	Cmd+X
+Application	Cmd+C	edit.copy	Ctrl+C	Cmd+C
+Application	Cmd+V	edit.paste	Ctrl+V	Cmd+V
+Application	Cmd+Shift+V	edit.pasteInsert	Ctrl+Shift+V	Cmd+Shift+V
+Application	Cmd+Alt+V	edit.pasteAttributes	Ctrl+Alt+V	Cmd+Alt+V
+Application	Backspace	edit.clear	Backspace	Backspace
+Application	Shift+Delete	edit.rippleDelete	Shift+Delete	Shift+Delete
+Application	Cmd+A	edit.selectAll	Ctrl+A	Cmd+A
+Application	Cmd+Shift+A	edit.deselectAll	Ctrl+Shift+A	Cmd+Shift+A
+Application	Cmd+F	edit.find	Ctrl+F	Cmd+F
+Application	Cmd+Shift+/	edit.duplicate	Ctrl+Shift+/	Cmd+Shift+/
+Application	Cmd+E	edit.editOriginal	Ctrl+E	Cmd+E
+Application	Cmd+U	clip.makeSubclip	Ctrl+U	Cmd+U
+Application	Shift+G	clip.audioChannels	Shift+G	Shift+G
+Application	Cmd+R	clip.speedDuration	Ctrl+R	Cmd+R
+Application	Shift+E	clip.enable	Shift+E	Shift+E
+Application	Cmd+L	clip.link	Ctrl+L	Cmd+L
+Application	Cmd+G	clip.group	Ctrl+G	Cmd+G
+Application	Cmd+Shift+G	clip.ungroup	Ctrl+Shift+G	Cmd+Shift+G
+Application	Enter	sequence.renderEffectsInToOut	Enter	Enter
+Application	Shift+R	sequence.reverseMatchFrame	Shift+R	Shift+R
+Application	Cmd+Shift+K	sequence.addEditAllTracks	Ctrl+Shift+K	Cmd+Shift+K
+Application	Cmd+D	sequence.applyVideoTransition	Ctrl+D	Cmd+D
+Application	Cmd+Shift+D	sequence.applyAudioTransition	Ctrl+Shift+D	Cmd+Shift+D
+Application	Shift+;	sequence.goToNextGap	Shift+;	Shift+;
+Application	Cmd+Shift+;	sequence.goToPrevGap	Ctrl+Shift+;	Cmd+Shift+;
+Application	Shift+U	sequence.makeSubsequence	Shift+U	Shift+U
+Application	Shift+M	markers.goNext	Shift+M	Shift+M
+Application	Cmd+Shift+M	markers.goPrev	Ctrl+Shift+M	Cmd+Shift+M
+Application	Cmd+Alt+M	markers.clearCurrent	Ctrl+Alt+M	Cmd+Alt+M
+Application	Cmd+Alt+Shift+M	markers.clearAll	Ctrl+Alt+Shift+M	Cmd+Alt+Shift+M
+Application	Home	playhead.start	Home	Home
+Application	End	playhead.end	End	End
+Application	Alt+Q	trim.previous	Alt+Q	Alt+Q
+Application	Alt+W	trim.next	Alt+W	Alt+W
+Application	Delete	project.delete	Delete	Delete
+Application	Cmd+Alt+A	captions.newTrack	Ctrl+Alt+A	Cmd+Alt+A
+Application	Cmd+Alt+C	captions.add	Ctrl+Alt+C	Cmd+Alt+C
+Application	Cmd+Alt+Down	captions.next	Ctrl+Alt+Down	Cmd+Alt+Down
+Application	Cmd+Alt+Up	captions.previous	Ctrl+Alt+Up	Cmd+Alt+Up
+Application	Ctrl+1	multicam.cutToCamera1	Ctrl+1	Cmd+1
+Application	Ctrl+2	multicam.cutToCamera2	Ctrl+2	Cmd+2
+Application	Ctrl+3	multicam.cutToCamera3	Ctrl+3	Cmd+3
+Application	Ctrl+4	multicam.cutToCamera4	Ctrl+4	Cmd+4
+Application	5	multicam.selectCamera5	5	5
+Application	Ctrl+5	multicam.cutToCamera5	Ctrl+5	Cmd+5
+Application	6	multicam.selectCamera6	6	6
+Application	Ctrl+6	multicam.cutToCamera6	Ctrl+6	Cmd+6
+Application	7	multicam.selectCamera7	7	7
+Application	Ctrl+7	multicam.cutToCamera7	Ctrl+7	Cmd+7
+Application	8	multicam.selectCamera8	8	8
+Application	Ctrl+8	multicam.cutToCamera8	Ctrl+8	Cmd+8
+Application	9	multicam.selectCamera9	9	9
+Application	Cmd+T	graphics.newText	Ctrl+T	Cmd+T
+Application	Cmd+Alt+R	graphics.newRectangle	Ctrl+Alt+R	Cmd+Alt+R
+Application	Cmd+Alt+E	graphics.newEllipse	Ctrl+Alt+E	Cmd+Alt+E
+Application	Cmd+Shift+]	graphics.bringToFront	Ctrl+Shift+]	Cmd+Shift+]
+Application	Cmd+Shift+[	graphics.sendToBack	Ctrl+Shift+[	Cmd+Shift+[
+Application	Cmd+Alt+]	graphics.selectNextLayer	Ctrl+Alt+]	Cmd+Alt+]
+Application	Cmd+Alt+[	graphics.selectPreviousLayer	Ctrl+Alt+[	Cmd+Alt+[
+Application	Cmd+Alt+I	file.importFromMediaBrowser	Ctrl+Alt+I	Cmd+Alt+I
+Application	Cmd+I	file.import	Ctrl+I	Cmd+I
+Application	Shift+Down	playhead.nextEditAnyTrack	Shift+Down	Shift+Down
+Application	Shift+Up	playhead.prevEditAnyTrack	Shift+Up	Shift+Up
+Application	Shift+Home	playhead.selectedClipStart	Shift+Home	Shift+Home
+Application	Shift+End	playhead.selectedClipEnd	Shift+End	Shift+End
+Application	Cmd+Alt+F	sequence.revealNested	Ctrl+Alt+F	Cmd+Alt+F
+Application	Cmd+Down	timeline.selectNextClip	Ctrl+Down	Cmd+Down
+Application	Cmd+Up	timeline.selectPrevClip	Ctrl+Up	Cmd+Up
+Application	Shift+Q	trim.extendPreviousEdit	Shift+Q	Shift+Q
+Application	Shift+W	trim.extendNextEdit	Shift+W	Shift+W
+Application	Cmd+0	timeline.toggleAllVideoTargets	Ctrl+0	Cmd+0
+Application	Cmd+9	timeline.toggleAllAudioTargets	Ctrl+9	Cmd+9
+Application	Cmd+Alt+0	timeline.toggleAllSourceVideo	Ctrl+Alt+0	Cmd+Alt+0
+Application	Cmd+Alt+9	timeline.toggleAllSourceAudio	Ctrl+Alt+9	Cmd+Alt+9
+Application	]	clip.volumeUp	]	]
+Application	[	clip.volumeDown	[	[
+Application	Shift+]	clip.volumeUpMany	Shift+]	Shift+]
+Application	Shift+[	clip.volumeDownMany	Shift+[	Shift+[
+Application	Shift+S	audio.toggleScrubbing	Shift+S	Shift+S
+Application	Cmd+Alt+Right	graphics.fontSizeUp	Ctrl+Alt+Right	Cmd+Alt+Right
+Application	Cmd+Alt+Left	graphics.fontSizeDown	Ctrl+Alt+Left	Cmd+Alt+Left
+Application	Cmd+Alt+Shift+Right	graphics.fontSizeUp5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Application	Cmd+Alt+Shift+Left	graphics.fontSizeDown5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Application	Alt+Up	graphics.leadingUp	Alt+Up	Alt+Up
+Application	Alt+Down	graphics.leadingDown	Alt+Down	Alt+Down
+Application	Alt+Shift+Up	graphics.leadingUp5	Alt+Shift+Up	Alt+Shift+Up
+Application	Alt+Shift+Down	graphics.leadingDown5	Alt+Shift+Down	Alt+Shift+Down
+Application	Cmd+Shift+L	graphics.alignTextLeft	Ctrl+Shift+L	Cmd+Shift+L
+Application	Cmd+Shift+C	graphics.alignTextCenter	Ctrl+Shift+C	Cmd+Shift+C
+Application	Cmd+Shift+R	graphics.alignTextRight	Ctrl+Shift+R	Cmd+Shift+R
+Application	Cmd+P	clip.setPosterFrame	Ctrl+P	Cmd+P
+Application	Alt+P	clip.clearPosterFrame	Alt+P	Alt+P
+Application	Shift+J	playback.slowReverse	Shift+J	Shift+J
+Application	Shift+L	playback.slowForward	Shift+L	Shift+L
+Application	Shift+K	playback.playAround	Shift+K	Shift+K
+Application	Alt+K	playback.inToOut	Alt+K	Alt+K
+Application	Cmd+M	mode.export	Ctrl+M	Cmd+M
+Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
+Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
+Application	0	multicam.recordToggle	0	0
+Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	\	view.zoomToSequence	\	\
+Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
+Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-
+Application	Cmd+,	app.settings.general	Ctrl+,	Cmd+,
+Application	Shift+A	tool.trackSelectBackward	Shift+A	Shift+A
+Application	N	tool.rolling	N	N
+Application	C	tool.razor	C	C
+Application	Y	tool.slip	Y	Y
+Application	P	tool.pen	P	P
+Application	Alt+Shift+1	window.workspace.editing	Alt+Shift+1	Alt+Shift+1
+Application	Alt+Shift+2	window.workspace.assembly	Alt+Shift+2	Alt+Shift+2
+Application	Alt+Shift+3	window.workspace.color	Alt+Shift+3	Alt+Shift+3
+Application	Alt+Shift+4	window.workspace.effects	Alt+Shift+4	Alt+Shift+4
+Application	Alt+Shift+5	window.workspace.audio	Alt+Shift+5	Alt+Shift+5
+Application	Alt+Shift+6	window.workspace.captionsandgraphics	Alt+Shift+6	Alt+Shift+6
+Application	Alt+Shift+0	window.workspace.reset	Alt+Shift+0	Alt+Shift+0
+Application	Shift+1	window.panel.Project	Shift+1	Shift+1
+Application	Shift+8	window.panel.MediaBrowser	Shift+8	Shift+8
+Application	Shift+7	window.panel.Effects	Shift+7	Shift+7
+Application	Shift+2	window.panel.Source	Shift+2	Shift+2
+Application	Shift+5	window.panel.EffectControls	Shift+5	Shift+5
+Application	Shift+9	window.panel.AudioClipMixer	Shift+9	Shift+9
+Application	Shift+4	window.panel.Program	Shift+4	Shift+4
+Application	Shift+3	window.panel.Timeline	Shift+3	Shift+3
+Application	Shift+6	window.panel.AudioTrackMixer	Shift+6	Shift+6
+Project	Backspace	project.delete	Backspace	Backspace
+Timeline	Delete	edit.clear	Delete	Delete
+Project	Cmd+B	file.newBin	Ctrl+B	Cmd+B
+History	Left	edit.undo	Left	Left
+History	Right	edit.redo	Right	Right
+Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
+Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
+Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
+Application	Alt+Shift+E	effects.applySelected	Alt+Shift+E	Alt+Shift+E
+Application	Cmd+Alt+Shift+E	effects.removeSelected	Ctrl+Alt+Shift+E	Cmd+Alt+Shift+E
+Application	Alt+Shift+B	effects.toggleSelected	Alt+Shift+B	Alt+Shift+B
+Media Browser	Alt+Left	mediaBrowser.goBack	Alt+Left	Alt+Left
+Media Browser	Alt+Right	mediaBrowser.goForward	Alt+Right	Alt+Right
+Media Browser	Alt+Up	mediaBrowser.goUp	Alt+Up	Alt+Up
+Media Browser	Alt+Shift+F	mediaBrowser.toggleFavorite	Alt+Shift+F	Alt+Shift+F
+Timeline	Cmd+Left	timeline.nudgeLeft	Ctrl+Left	Cmd+Left
+Timeline	Cmd+Right	timeline.nudgeRight	Ctrl+Right	Cmd+Right
+Timeline	Cmd+Shift+Left	timeline.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Timeline	Cmd+Shift+Right	timeline.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Timeline	Alt+Up	timeline.nudgeUp	Alt+Up	Alt+Up
+Timeline	Alt+Down	timeline.nudgeDown	Alt+Down	Alt+Down
+Timeline	Cmd+Alt+Left	timeline.slipLeft	Ctrl+Alt+Left	Cmd+Alt+Left
+Timeline	Cmd+Alt+Right	timeline.slipRight	Ctrl+Alt+Right	Cmd+Alt+Right
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	Ctrl+Alt+Shift+Left	Cmd+Alt+Shift+Left
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	Ctrl+Alt+Shift+Right	Cmd+Alt+Shift+Right
+Timeline	Alt+,	timeline.slideLeft	Alt+,	Alt+,
+Timeline	Alt+.	timeline.slideRight	Alt+.	Alt+.
+Timeline	Alt+Shift+,	timeline.slideLeft5	Alt+Shift+,	Alt+Shift+,
+Timeline	Alt+Shift+.	timeline.slideRight5	Alt+Shift+.	Alt+Shift+.
+Timeline	Cmd+=	timeline.increaseVideoHeight	Ctrl+=	Cmd+=
+Timeline	Cmd+-	timeline.decreaseVideoHeight	Ctrl+-	Cmd+-
+Timeline	Alt+=	timeline.increaseAudioHeight	Alt+=	Alt+=
+Timeline	Alt+-	timeline.decreaseAudioHeight	Alt+-	Alt+-
+Timeline	Alt+[	sequence.setWorkAreaIn	Alt+[	Alt+[
+Timeline	Alt+]	sequence.setWorkAreaOut	Alt+]	Alt+]
+Program	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Program	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Program	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Program	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Program	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Program	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Program	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Program	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Cmd+Left	graphics.nudgeLeft	Ctrl+Left	Cmd+Left
+Properties	Cmd+Right	graphics.nudgeRight	Ctrl+Right	Cmd+Right
+Properties	Cmd+Up	graphics.nudgeUp	Ctrl+Up	Cmd+Up
+Properties	Cmd+Down	graphics.nudgeDown	Ctrl+Down	Cmd+Down
+Properties	Cmd+Shift+Left	graphics.nudgeLeft5	Ctrl+Shift+Left	Cmd+Shift+Left
+Properties	Cmd+Shift+Right	graphics.nudgeRight5	Ctrl+Shift+Right	Cmd+Shift+Right
+Properties	Cmd+Shift+Up	graphics.nudgeUp5	Ctrl+Shift+Up	Cmd+Shift+Up
+Properties	Cmd+Shift+Down	graphics.nudgeDown5	Ctrl+Shift+Down	Cmd+Shift+Down
+Properties	Backspace	edit.clear	Backspace	Backspace
+Program	Cmd+R	view.showRulers	Ctrl+R	Cmd+R
+Program	Cmd+;	view.showGuides	Ctrl+;	Cmd+;
+Program	Cmd+Shift+;	view.snapInProgramMonitor	Ctrl+Shift+;	Cmd+Shift+;
+Program	Cmd+Alt+Shift+R	view.lockGuides	Ctrl+Alt+Shift+R	Cmd+Alt+Shift+R
+Text	Alt+M	captions.merge	Alt+M	Alt+M
+Text	Alt+S	captions.split	Alt+S	Alt+S
+Audio Track Mixer	Cmd+Alt+T	mixer.showHideTracks	Ctrl+Alt+T	Cmd+Alt+T
+Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	Ctrl+Shift+I	Cmd+Shift+I
+Media Browser	Shift+O	mediaBrowser.openInSource	Shift+O	Shift+O
+Application	Shift+D	trim.applyDefaultTransition	Shift+D	Shift+D
+Application	Alt+Shift+M	export.queue.add	Alt+Shift+M	Alt+Shift+M
+Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
+Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
+Project	Shift+O	source.open	Shift+O	Shift+O
+History	Backspace	history.deleteRedoable	Backspace	Backspace
+Application	J	playback.reverse	J	J
+Application	K	playback.stop	K	K
+Application	L	playback.forward	L	L
+Application	Space	playback.toggle	Space	Space
+Application	I	markers.markIn	I	I
+Application	E	markers.markIn	E	E
+Application	O	markers.markOut	O	O
+Application	R	markers.markOut	R	R
+Application	T	markers.markClip	T	T
+Application	D	markers.clearIn	D	D
+Application	F	markers.clearOut	F	F
+Application	G	markers.clearInOut	G	G
+Application	Q	markers.goToIn	Q	Q
+Application	W	markers.goToOut	W	W
+Application	V	source.insert	V	V
+Application	B	source.overwrite	B	B
+Application	Z	sequence.lift	Z	Z
+Application	X	sequence.extract	X	X
+Application	H	sequence.addEdit	H	H
+Application	1	playhead.stepBack5	1	1
+Application	2	playhead.stepForward5	2	2
+Application	3	playhead.stepBack	3	3
+Application	4	playhead.stepForward	4	4
+Application	A	playhead.prevEdit	A	A
+Application	S	playhead.nextEdit	S	S
+Application	U	trim.edit	U	U
+Application	M	trim.backwardMany	M	M
+Application	,	trim.backward	,	,
+Application	.	trim.forward	.	.
+Application	/	trim.forwardMany	/	/
+Application	Cmd+]	view.zoomIn	Ctrl+]	Cmd+]
+Application	Cmd+[	view.zoomOut	Ctrl+[	Cmd+[
+Application	F5	markers.add	F5	F5
+### engine+qt / Avid Media Composer Compatible: 0 conflicts
+### engine+qt / Avid Media Composer Compatible: 17 panel overrides
+Project	Backspace	project.delete	edit.clear
+Timeline	Delete	edit.clear	project.delete
+Timeline	Cmd+W	sequence.close	file.close
+Media Browser	Alt+Up	mediaBrowser.goUp	graphics.leadingUp
+Timeline	Alt+Up	timeline.nudgeUp	graphics.leadingUp
+Timeline	Alt+Down	timeline.nudgeDown	graphics.leadingDown
+Timeline	Cmd+Alt+Left	timeline.slipLeft	graphics.fontSizeDown
+Timeline	Cmd+Alt+Right	timeline.slipRight	graphics.fontSizeUp
+Timeline	Cmd+Alt+Shift+Left	timeline.slipLeft5	graphics.fontSizeDown5
+Timeline	Cmd+Alt+Shift+Right	timeline.slipRight5	graphics.fontSizeUp5
+Program	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Program	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Properties	Cmd+Up	graphics.nudgeUp	timeline.selectPrevClip
+Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
+Program	Cmd+R	view.showRulers	clip.speedDuration
+Program	Cmd+Shift+;	view.snapInProgramMonitor	sequence.goToPrevGap
+History	Backspace	history.deleteRedoable	edit.clear

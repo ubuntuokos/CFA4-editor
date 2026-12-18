@@ -23,19 +23,21 @@ fájlok listája bővül.
 | `AV2-CODEC-PLAN` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AI-200-TERV-002` | [CFA4-AI-200-TERV-002.md](CFA4-AI-200-TERV-002.md) | nincs megadva | – |
 | `CFA4-AI-FOLEY-MMAUDIO-2026-10-26` | [CFA4-AI-FOLEY-MMAUDIO-2026-10-26.md](CFA4-AI-FOLEY-MMAUDIO-2026-10-26.md) | nincs megadva | – |
+| `CFA4-AI-JOBS-001` | [CFA4-AI-JOBS-001.md](CFA4-AI-JOBS-001.md) | vár | 2026-12-14 |
 | `CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11` | [CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md](CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md) | nincs megadva | – |
 | `CFA4-AI-MODULES-ATHELYEZES-001` | [CFA4-AI-MODULES-ATHELYEZES-001.md](CFA4-AI-MODULES-ATHELYEZES-001.md) | fut | 2026-12-12 |
 | `CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11` | [CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md](CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md) | nincs megadva | – |
 | `CFA4-AI-UTEMTERV-2026-11-27` | [CFA4-AI-UTEMTERV-2026-11-27.md](CFA4-AI-UTEMTERV-2026-11-27.md) | nincs megadva | – |
+| `CFA4-AMPERITE-INTEGRATION-001` | [CFA4-AMPERITE-INTEGRATION-001.md](CFA4-AMPERITE-INTEGRATION-001.md) | vár | 2026-12-17 |
 | `CFA4-DEV-OPENSET-LLM-001-rekonstrukcio` | [CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md](CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md) | nincs megadva | – |
 | `CFA4-MODEL-MANAGER-001` | [CFA4-MODEL-MANAGER-001.md](CFA4-MODEL-MANAGER-001.md) | nincs megadva | – |
 | `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
-| `CFA4-TERV-ELLENORZES-2026-12-06` | [CFA4-TERV-ELLENORZES-2026-12-06.md](CFA4-TERV-ELLENORZES-2026-12-06.md) | nincs megadva | – |
 | `CFA4-AACS-001` | [CFA4-AACS-001.md](CFA4-AACS-001.md) | fut | 2026-12-12 |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
 | `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-ACCEL-G5-IV1-001.md](CFA4-ACCEL-G5-IV1-001.md) | nincs megadva | – |
 | `CFA4-ACCEL-G5-PATCH-REVIEW-001` | [CFA4-ACCEL-G5-PATCH-REVIEW-001.md](CFA4-ACCEL-G5-PATCH-REVIEW-001.md) | nincs megadva | – |
+| `CFA4-ACCEL-G5-REMAINING-001` | [CFA4-ACCEL-G5-REMAINING-001.md](CFA4-ACCEL-G5-REMAINING-001.md) | fut | 2026-12-11 |
 | `CFA4-ACCOUNT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ADAPTIVE-CAPABILITY-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AGENT-RULES-001` | [CFA4-AGENT-RULES-001.md](CFA4-AGENT-RULES-001.md) | nincs megadva | – |
@@ -84,6 +86,7 @@ fájlok listája bővül.
 | `CFA4-DEV-NVIDIA-SKILLEVALUATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-OPENSET-LLM-002` | [CFA4-DEV-OPENSET-LLM-002.md](CFA4-DEV-OPENSET-LLM-002.md) | összevonandó | – |
 | `CFA4-DEV-PLANNOTATOR-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-DEV-REUSE-POLICY-001` | [CFA4-DEV-REUSE-POLICY-001.md](CFA4-DEV-REUSE-POLICY-001.md) | nincs megadva | – |
 | `CFA4-DEV-RULES-BEFEJEZES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-RULES-SYNC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DEV-WORKTRUNK-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -133,6 +136,7 @@ fájlok listája bővül.
 | `CFA4-LCEVC-001` | [CFA4-LCEVC-001.md](CFA4-LCEVC-001.md) | fut | 2026-12-12 |
 | `CFA4-LINEART-001` | [CFA4-LINEART-001.md](CFA4-LINEART-001.md) | összevonandó | – |
 | `CFA4-LINTS-001` | [CFA4-LINTS-001.md](CFA4-LINTS-001.md) | nincs megadva | – |
+| `CFA4-LINUX-ONLY-001` | [CFA4-LINUX-ONLY-001.md](CFA4-LINUX-ONLY-001.md) | fut | 2026-12-13 |
 | `CFA4-LIVE-STUDIO-001` | [CFA4-LIVE-STUDIO-001.md](CFA4-LIVE-STUDIO-001.md) | összevonandó | – |
 | `CFA4-LOSSLESS-MEDIA-TOOLS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-MEDIA-INTELLIGENCE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |

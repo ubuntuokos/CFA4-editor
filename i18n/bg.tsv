@@ -4226,6 +4226,16 @@ export.summary	Low	ниско
 	Clear Legibility Markers	Изчистване на маркерите за четливост
 	Text legibility: no problems found	Четливост на текста: не са открити проблеми
 	Text legibility: {count} problems marked on the timeline (orange markers)	Четливост на текста: {count} проблема са маркирани на времевата линия (оранжеви маркери)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикално превъртане
+	Rolls per Second	Превъртания в секунда
+	Bar Height	Височина на синхро лентата
+	Tear	Разкъсване
+	TV Reception	ТВ приемане
+	Ghost Offset	Отместване на призрака
+	Ghost Strength	Сила на призрака
+	Interference	Смущения
+	Old TV	Стар телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Намаляване на битовете
 	Bits per Channel	Битове на канал
@@ -4661,6 +4671,13 @@ export.summary	Low	ниско
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	страница {page}: графичният шаблон „{template}“ няма поле за целия текст на блока; останалото се пропуска
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	страница {page}: полето на шаблона „{control}“ → „{part}“ не се използва (няма такава текстова контрола или не е глава, тяло или опашка)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	страница {page}: картините се пропускат на страниците със заглавие, начални надписи, глава и долен надпис
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Битов трошач
+	Stutter	Заекване
+	Downsample	Понижаване на дискретизацията
+	Period	Период
+	Slice Length	Дължина на отрязъка
+	Probability	Вероятност
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоматичен цвят
 	Auto Contrast	Автоматичен контраст
@@ -4670,6 +4687,9 @@ export.summary	Low	ниско
 	Black Clip	Отрязване на черното
 	White Clip	Отрязване на бялото
 	Snap Neutral Midtones	Неутрални средни тонове
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Сваляне надолу
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Премества кадър 2,39:1 с черни ленти към долния край на кадъра: двете черни ленти са отгоре, има място за субтитри
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Картина в картината 35% горе вляво
 	Picture-in-picture: 35 % scale in the upper left	Картина в картината: мащаб 35 % горе вляво
@@ -4681,6 +4701,11 @@ export.summary	Low	ниско
 	Split screen: the middle half of the picture fills the left half of the frame	Разделен екран: средната половина на картината запълва лявата половина на кадъра
 	Split Screen Right	Разделен екран вдясно
 	Split screen: the middle half of the picture fills the right half of the frame	Разделен екран: средната половина на картината запълва дясната половина на кадъра
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Двутонов
+	Gradient Map	Градиентна карта
+	Night Vision	Нощно виждане
+	Midtone Color	Цвят на средните тонове
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила на редовете
@@ -4707,6 +4732,13 @@ export.summary	Low	ниско
 	Lower Threshold	Долен праг
 	Upper Threshold	Горен праг
 	Ascending	Възходящо
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Звездни лъчи
+	Diffraction	Дифракция
+	Light Trails	Светлинни следи
+	Trail Length	Дължина на следата
+	Neon	Неон
+	Hue Drift	Отместване на оттенъка
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Времево обезшумяване
 	Frames Each Side	Кадри от всяка страна
@@ -4858,6 +4890,8 @@ export.summary	Low	ниско
 	24-bit	24 бита
 	32-bit float	32 бита с плаваща запетая
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глич поп
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остатък
@@ -4866,6 +4900,11 @@ export.summary	Low	ниско
 	Encode Resolution	Резолюция на кодиране
 	Half	Половина
 	Quarter	Четвърт
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Бърз глич
+	Kaleidoscope Mirror	Калейдоскопно огледало
+	Glitch Amount	Сила на смущението
+	Channel Shift	Отместване на каналите
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh разцъфване
 	Start Time (seconds)	Начално време (секунди)
@@ -5986,3 +6025,62 @@ export.summary	Low	ниско
 	Show origins	Показване на произхода
 	HLS ABR ladder	HLS ABR стълба
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming стълба: H.264 при 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Mbps), AAC 160 kbps, 6-секундни сегменти; версиите с по-голяма височина от секвенцията се пропускат
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Екран за възпроизвеждане на цял екран
+	Warn when free space is below	Предупреждение, когато свободното място е под
+	When a camera card is inserted	При поставяне на карта на камера
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Бяло, с контур
+	White on a dark box	Бяло върху тъмно поле
+	Yellow, outlined	Жълто, с контур
+	Make Captions	Създаване на субтитри
+	Transcribing…	Транскрибиране…
+	{count} captions	Субтитри: {count}
+	No captions yet	Все още няма субтитри
+	Make Quick Clip Captions	Създаване на субтитри за бърз клип
+	Quick Clip Caption Style	Стил на субтитрите на бързия клип
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD ускорение: достъпно с този GPU (експериментално)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD ускорение: само CPU (ROCm средата не е използваема)
+	ROCm runtime: {version}	ROCm среда: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Състояние: не е инсталирано. Средата за изпълнение е изключена.
+	Status: installed and off.	Състояние: инсталирано и изключено.
+	Status: running.	Състояние: работи.
+	I understand the warning above and want to use the runtime.	Разбирам предупреждението по-горе и искам да използвам средата за изпълнение.
+	No sound folder	Няма папка със звуци
+	Search sounds	Търсене на звуци
+	Place at playhead	Постави на курсора
+	{n} sounds loaded.	Заредени звуци: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отхвърлени звуци: {n} (първият: {id}: {reason}).
+	{n} sounds	Звуци: {n}
+	Licence: {spdx}	Лиценз: {spdx}
+	Source: {source}	Източник: {source}
+	Credit: {credit}	Авторство: {credit}
+	Sound Effects	Звукови ефекти
+	No style folder	Няма папка със стилове
+	No style	Без стил
+	Open styles…	Отваряне на стилове…
+	{n} styles loaded.	Заредени стилове: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отхвърлени стилове: {n} (първият: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}
+	Stream Copy	Копиране на потока
+	Stream Copy failed.	Копирането на потока не успя.
+	Bit-exact	Битово идентично
+	Compatible	Съвместимо
+	MPEG-TS profile	MPEG-TS профил
+	Preserve	Запазване
+	Verify	Проверка
+	Copying…	Копиране…
+	Cancelling…	Отмяна…
+	Guarantee	Гаранция
+	Multiplex	Мултиплекс
+	Service name	Име на услугата
+	Service provider	Доставчик на услугата
+	Timestamps	Времеви отпечатъци
+	HSL Qualifier	HSL квалификатор
+	Lightness Min	Минимална яркост
+	Lightness Max	Максимална яркост
+	Keep Selection	Запазване на селекцията
+	Remove Selection	Премахване на селекцията
+	Matte View	Изглед на маската

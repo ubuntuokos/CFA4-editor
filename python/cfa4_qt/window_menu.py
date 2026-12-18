@@ -70,6 +70,7 @@ PANELS = (
     PanelEntry(N_("Task Manager")),
     PanelEntry(N_("Plan Review")),
     PanelEntry(N_("Recipes")),
+    PanelEntry(N_("Sound Effects")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),

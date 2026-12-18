@@ -15,6 +15,7 @@ use cfa4_geom::Vec2;
 use cfa4_project::TrackMethod;
 
 use crate::cftrack::{CorrTracker, Follow, Follower};
+use crate::template::TemplateTracker;
 use crate::track::{Gray, Prepared, track_step};
 
 const W: usize = 320;
@@ -214,6 +215,19 @@ fn run_points(s: &Scenario) -> Score {
     score(&errs, s.frames - 1)
 }
 
+fn run_template(s: &Scenario) -> Score {
+    let f0 = render(s.look, (s.pose)(0), 0, s.dmg);
+    let Some(mut t) = TemplateTracker::new(&f0, &circle((s.pose)(0).c, R)) else { return score(&[], s.frames - 1) };
+    let mut errs = Vec::new();
+    for k in 1..s.frames {
+        if t.update(&render(s.look, (s.pose)(k), k, s.dmg)).is_none() {
+            break;
+        }
+        errs.push((t.center() - (s.pose)(0).c - ((s.pose)(k).c - (s.pose)(0).c)).length());
+    }
+    score(&errs, s.frames - 1)
+}
+
 fn run_correlation(s: &Scenario) -> Score {
     let f0 = render(s.look, (s.pose)(0), 0, s.dmg);
     let Some(mut t) = CorrTracker::new(&f0, &circle((s.pose)(0).c, R), true) else { return score(&[], s.frames - 1) };
@@ -261,6 +275,22 @@ const POINTS: &[Baseline] = &[
     Baseline { scenario: "partial occlusion", followed: 7, mean: 0.5, max: 0.5 },
 ];
 
+/// The template tracker is exact on translation (also plain and noisy objects) and, by design,
+/// does not follow scale or rotation or an occlusion: those rows record the known limits.
+const TEMPLATE: &[Baseline] = &[
+    Baseline { scenario: "slow drift", followed: 24, mean: 0.8, max: 0.9 },
+    Baseline { scenario: "fast move", followed: 19, mean: 0.8, max: 0.8 },
+    Baseline { scenario: "accelerating", followed: 19, mean: 0.9, max: 2.6 },
+    Baseline { scenario: "plain object", followed: 24, mean: 0.8, max: 0.8 },
+    Baseline { scenario: "motion blur", followed: 19, mean: 0.8, max: 0.9 },
+    Baseline { scenario: "noise", followed: 19, mean: 0.9, max: 1.0 },
+    // known limits: the template does not scale or turn, and an occluded object ends the track
+    // (it stops instead of wandering off: the match score falls below MIN_ZNCC)
+    Baseline { scenario: "growing", followed: 9, mean: 4.5, max: 8.5 },
+    Baseline { scenario: "turning", followed: 8, mean: 0.8, max: 0.9 },
+    Baseline { scenario: "partial occlusion", followed: 7, mean: 0.8, max: 0.9 },
+];
+
 const CORRELATION: &[Baseline] = &[
     Baseline { scenario: "slow drift", followed: 24, mean: 1.2, max: 1.6 },
     Baseline { scenario: "fast move", followed: 19, mean: 3.7, max: 5.1 },
@@ -278,6 +308,7 @@ fn check(tracker: &str, baselines: &[Baseline], run: fn(&Scenario) -> Score) {
     for b in baselines {
         let s = all.iter().find(|s| s.scenario_name() == b.scenario).expect("known scenario");
         let r = run(s);
+        println!("{tracker} / {}: followed {} of {}, mean {:.2}, max {:.2} px", b.scenario, r.followed, s.frames - 1, r.mean_err, r.max_err);
         assert!(r.followed >= b.followed, "{tracker} / {}: followed {} frames, baseline {}", b.scenario, r.followed, b.followed);
         assert!(r.mean_err <= b.mean, "{tracker} / {}: mean error {:.2} px, baseline {}", b.scenario, r.mean_err, b.mean);
         assert!(r.max_err <= b.max, "{tracker} / {}: worst error {:.2} px, baseline {}", b.scenario, r.max_err, b.max);
@@ -297,6 +328,11 @@ fn point_tracker_keeps_its_baseline() {
     // is the answer there)
     let plain = scenarios().into_iter().find(|s| s.name == "plain object").expect("scenario");
     assert_eq!(run_points(&plain).followed, 0);
+}
+
+#[test]
+fn template_tracker_keeps_its_baseline() {
+    check("template", TEMPLATE, run_template);
 }
 
 #[test]

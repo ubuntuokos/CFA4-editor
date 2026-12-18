@@ -1239,10 +1239,12 @@ dependencies = [
 name = "cfa4-account-client"
 version = "0.10.0"
 dependencies = [
+ "base64 0.23.1",
  "cfa4-external",
  "cfa4-fetch-client",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -1267,6 +1269,13 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-alsa-announce"
+version = "0.10.0"
+dependencies = [
+ "alsa",
 ]
 
 [[package]]
@@ -1654,6 +1663,7 @@ dependencies = [
  "cfa4-realmedia",
  "cfa4-realvideo",
  "cfa4-roq",
+ "cfa4-route",
  "cfa4-shorten",
  "cfa4-smacker",
  "cfa4-speex",
@@ -1901,9 +1911,11 @@ dependencies = [
  "cfa4-fetch-client",
  "cfa4-format",
  "cfa4-frame",
+ "cfa4-gate",
  "cfa4-geom",
  "cfa4-h264enc",
  "cfa4-hevc",
+ "cfa4-hte",
  "cfa4-iab",
  "cfa4-interchange",
  "cfa4-isobmff",
@@ -2057,6 +2069,7 @@ name = "cfa4-ffmpeg"
 version = "0.10.0"
 dependencies = [
  "cfa4-audio-dsp",
+ "cfa4-codecs",
  "cfa4-color",
  "cfa4-dng",
  "cfa4-frame",
@@ -2133,6 +2146,15 @@ name = "cfa4-g729"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-gate"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
  "thiserror 2.0.21",
 ]
 
@@ -2265,6 +2287,15 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-iab",
  "cfa4-truehd",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-hte"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -2468,8 +2499,10 @@ name = "cfa4-media-ops"
 version = "0.10.0"
 dependencies = [
  "chrono",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
@@ -3024,6 +3057,7 @@ version = "0.10.0"
 dependencies = [
  "alsa",
  "base64 0.22.1",
+ "cfa4-alsa-announce",
  "cfa4-surface-adapters",
  "cfa4-surface-model",
  "rustix 1.1.6",
@@ -3180,6 +3214,15 @@ version = "0.10.0"
 dependencies = [
  "proptest",
  "serde",
+]
+
+[[package]]
+name = "cfa4-tlx"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

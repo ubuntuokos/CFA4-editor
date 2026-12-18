@@ -122,6 +122,10 @@ contents:
   - src: ${STAGE}/usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     dst: /usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     file_info: { mode: 0644 }
+  # the adapter-driven decks (AJAZZ / MiraBox); generated from the catalogue (AC-12)
+  - src: ${STAGE}/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules
+    dst: /usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules
+    file_info: { mode: 0644 }
   # the root helper of the Settings root page (ADR-0018); its polkit action is in usr/share
   - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper
     dst: /usr/libexec/cfa4/cfa4-system-helper

@@ -30,10 +30,17 @@ pub fn set_helper(path: Option<PathBuf>) {
     *HELPER_OVERRIDE.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = path;
 }
 
-/// The helper in use: [`set_helper`], else the one named by [`DECODER_ENV`].
+/// The helper in use: [`set_helper`], else the one named by [`DECODER_ENV`], else the one the
+/// `cfa4-restricted-extras` package installs ([`crate::vvc::DEFAULT_HELPER`]).
 pub fn configured_helper() -> Option<PathBuf> {
     let set = HELPER_OVERRIDE.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone();
-    set.or_else(|| crate::external_decoder::configured_helper(DECODER_ENV))
+    set.or_else(|| crate::external_decoder::configured_helper(DECODER_ENV)).or_else(installed_helper)
+}
+
+/// The helper the `cfa4-restricted-extras` package installs, when it is there.
+fn installed_helper() -> Option<PathBuf> {
+    let p = PathBuf::from(crate::vvc::DEFAULT_HELPER);
+    p.is_file().then_some(p)
 }
 
 fn annexb_random_access(sample: &[u8]) -> bool {

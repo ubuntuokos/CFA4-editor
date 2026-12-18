@@ -88,6 +88,12 @@ pub enum HostEvent {
         /// The loudest RMS since the last report, in dB.
         rms_db: f32,
     },
+    /// The portal gave a screen source a new restore token (S2d). Never in the status or the logs.
+    SourceToken {
+        /// The project's source id.
+        id: u64,
+        token: String,
+    },
     /// The answer to a [`HostCommand::Devices`].
     Devices {
         /// The request it answers.
@@ -261,6 +267,8 @@ struct Shared {
     /// Answers to device list requests, by request number (S2).
     devices: Mutex<HashMap<u64, std::result::Result<Vec<Device>, String>>>,
     devices_ready: Condvar,
+    /// New portal restore tokens (source id, token) not yet taken by the engine.
+    tokens: Mutex<Vec<(u64, String)>>,
     next_request: AtomicU64,
 }
 
@@ -331,6 +339,7 @@ impl Supervisor {
             wake: Condvar::new(),
             wake_lock: Mutex::new(()),
             devices_ready: Condvar::new(),
+            tokens: Mutex::new(Vec::new()),
         });
         let s2 = shared.clone();
         let rp = ring_path.clone();
@@ -352,6 +361,12 @@ impl Supervisor {
     /// The current status.
     pub fn status(&self) -> HostStatus {
         self.shared.status.lock().unwrap_or_else(PoisonError::into_inner).clone()
+    }
+
+    /// The restore tokens the portal gave screen sources since the last call (S2d). The engine
+    /// keeps them in the user's keyring; they are never in [`HostStatus`].
+    pub fn take_tokens(&self) -> Vec<(u64, String)> {
+        std::mem::take(&mut *self.shared.tokens.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
     /// The newest frame in the ring (`None`: none yet, or torn and dropped).
@@ -491,8 +506,7 @@ fn read_events(shared: Arc<Shared>, out: std::process::ChildStdout) {
                 }
                 Ok(HostEvent::SceneShown { revision, layers }) => {
                     // the sources the shown scene no longer has are forgotten
-                    let wanted =
-                        shared.scene.lock().unwrap_or_else(PoisonError::into_inner).as_ref().map(|sc| sc.audio.iter().map(|a| a.id).collect::<Vec<_>>());
+                    let wanted = shared.scene.lock().unwrap_or_else(PoisonError::into_inner).as_ref().map(|sc| sc.capture_ids());
                     shared.update(|s| {
                         s.scene_revision = Some(revision);
                         s.scene_layers = layers;
@@ -508,6 +522,12 @@ fn read_events(shared: Arc<Shared>, out: std::process::ChildStdout) {
                         x.message = message;
                     });
                 }),
+                Ok(HostEvent::SourceToken { id, token }) => {
+                    let mut t = shared.tokens.lock().unwrap_or_else(PoisonError::into_inner);
+                    if token.len() <= crate::sources::MAX_TOKEN_BYTES && t.len() < 64 {
+                        t.push((id, token));
+                    }
+                }
                 Ok(HostEvent::SourceLevel { id, peak_db, rms_db }) => shared.update(|s| {
                     source_entry(s, id, |x| {
                         x.peak_db = Some(peak_db);

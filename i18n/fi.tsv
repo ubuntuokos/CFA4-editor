@@ -4225,6 +4225,16 @@ export.summary	Low	matala
 	Clear Legibility Markers	Poista luettavuusmerkit
 	Text legibility: no problems found	Tekstin luettavuus: ongelmia ei löytynyt
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstin luettavuus: {count} ongelmaa merkitty aikajanalle (oranssit merkit)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Pystytahdistuksen vieritys
+	Rolls per Second	Vierityksiä sekunnissa
+	Bar Height	Tahdistuspalkin korkeus
+	Tear	Repeämä
+	TV Reception	TV-vastaanotto
+	Ghost Offset	Haamukuvan siirtymä
+	Ghost Strength	Haamukuvan voimakkuus
+	Interference	Häiriö
+	Old TV	Vanha televisio
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bittimäärän vähennys
 	Bits per Channel	Bittiä kanavaa kohden
@@ -4660,6 +4670,13 @@ export.summary	Low	matala
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sivu {page}: grafiikkamallissa “{template}” ei ole kenttää lohkon kaikelle tekstille; loput jätetään pois
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sivu {page}: mallin kenttää “{control}” → “{part}” ei käytetä (tekstiohjainta ei ole, tai se ei ole otsake, runko tai loppu)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sivu {page}: kuvat jätetään pois otsikko-, alkuteksti-, luku- ja nimiplanssisivuilta
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bittimurskain
+	Stutter	Änkytys
+	Downsample	Alinäytteistys
+	Period	Jakso
+	Slice Length	Pätkän pituus
+	Probability	Todennäköisyys
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automaattinen väri
 	Auto Contrast	Automaattinen kontrasti
@@ -4669,6 +4686,9 @@ export.summary	Low	matala
 	Black Clip	Mustan leikkaus
 	White Clip	Valkoisen leikkaus
 	Snap Neutral Midtones	Neutraalit keskisävyt
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alas siirto
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siirtää mustin palkein rajatun 2,39:1-kuvan ruudun alareunaan: molemmat mustat palkit ylhäällä, tilaa tekstityksille
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% ylhäällä vasemmalla
 	Picture-in-picture: 35 % scale in the upper left	Kuva kuvassa: 35 %:n skaalaus ylhäällä vasemmalla
@@ -4680,6 +4700,11 @@ export.summary	Low	matala
 	Split screen: the middle half of the picture fills the left half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun vasemman puolen
 	Split Screen Right	Jaettu näyttö oikea
 	Split screen: the middle half of the picture fills the right half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun oikean puolen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kaksisävy
+	Gradient Map	Liukuvärikartta
+	Night Vision	Pimeänäkö
+	Midtone Color	Keskisävyjen väri
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Juovien voimakkuus
@@ -4706,6 +4731,13 @@ export.summary	Low	matala
 	Lower Threshold	Alaraja
 	Upper Threshold	Yläraja
 	Ascending	Nouseva
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tähtisäteet
+	Diffraction	Diffraktio
+	Light Trails	Valojäljet
+	Trail Length	Jäljen pituus
+	Neon	Neon
+	Hue Drift	Sävyn ajautuminen
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Ajallinen kohinanpoisto
 	Frames Each Side	Kuvia kummallakin puolella
@@ -4857,6 +4889,8 @@ export.summary	Low	matala
 	24-bit	24-bittinen
 	32-bit float	32-bittinen liukuluku
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Häiriöpomppu
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jäännös
@@ -4865,6 +4899,11 @@ export.summary	Low	matala
 	Encode Resolution	Koodaustarkkuus
 	Half	Puolikas
 	Quarter	Neljännes
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Pikahäiriö
+	Kaleidoscope Mirror	Kaleidoskooppipeili
+	Glitch Amount	Häiriön määrä
+	Channel Shift	Kanavasiirto
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-kukinta
 	Start Time (seconds)	Aloitusaika (sekuntia)
@@ -5985,3 +6024,62 @@ export.summary	Low	matala
 	Show origins	Näytä alkuperä
 	HLS ABR ladder	HLS ABR -tikapuut
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming -tikapuut: H.264 1080p, 720p, 480p ja 360p (6, 3, 1,5 ja 0,8 Mbps), AAC 160 kbps, 6 sekunnin segmentit; sekvenssiä korkeammat versiot jätetään pois
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Koko näytön toiston näyttö
+	Warn when free space is below	Varoita, kun vapaata tilaa on alle
+	When a camera card is inserted	Kun kamerakortti asetetaan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valkoinen, ääriviivoin
+	White on a dark box	Valkoinen tummalla laatikolla
+	Yellow, outlined	Keltainen, ääriviivoin
+	Make Captions	Luo tekstitykset
+	Transcribing…	Litteroidaan…
+	{count} captions	Tekstityksiä: {count}
+	No captions yet	Ei vielä tekstityksiä
+	Make Quick Clip Captions	Luo pikaleikkeen tekstitykset
+	Quick Clip Caption Style	Pikaleikkeen tekstitystyyli
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-kiihdytys: käytettävissä tällä GPU:lla (kokeellinen)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-kiihdytys: vain CPU (ROCm-ajonaikaista ympäristöä ei voi käyttää)
+	ROCm runtime: {version}	ROCm-ajonaikainen ympäristö: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Tila: ei asennettu. Suoritusympäristö on pois päältä.
+	Status: installed and off.	Tila: asennettu ja pois päältä.
+	Status: running.	Tila: käynnissä.
+	I understand the warning above and want to use the runtime.	Ymmärrän yllä olevan varoituksen ja haluan käyttää suoritusympäristöä.
+	No sound folder	Ei äänikansiota
+	Search sounds	Hae ääniä
+	Place at playhead	Aseta toistopäähän
+	{n} sounds loaded.	{n} ääntä ladattu.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ääntä hylättiin (ensimmäinen: {id}: {reason}).
+	{n} sounds	{n} ääntä
+	Licence: {spdx}	Lisenssi: {spdx}
+	Source: {source}	Lähde: {source}
+	Credit: {credit}	Tekijän maininta: {credit}
+	Sound Effects	Äänitehosteet
+	No style folder	Ei tyylikansiota
+	No style	Ei tyyliä
+	Open styles…	Avaa tyylit…
+	{n} styles loaded.	{n} tyyliä ladattu.
+	{n} styles were refused (first: {folder}: {message}).	{n} tyyliä hylättiin (ensimmäinen: {folder}: {message}).
+	Roles: {roles}	Roolit: {roles}
+	Stream Copy	Virran kopiointi
+	Stream Copy failed.	Virran kopiointi epäonnistui.
+	Bit-exact	Bittitarkka
+	Compatible	Yhteensopiva
+	MPEG-TS profile	MPEG-TS-profiili
+	Preserve	Säilytä
+	Verify	Tarkista
+	Copying…	Kopioidaan…
+	Cancelling…	Perutaan…
+	Guarantee	Takuu
+	Multiplex	Multipleksi
+	Service name	Palvelun nimi
+	Service provider	Palvelun tarjoaja
+	Timestamps	Aikaleimat
+	HSL Qualifier	HSL-kvalifioija
+	Lightness Min	Vähimmäisvaaleus
+	Lightness Max	Enimmäisvaaleus
+	Keep Selection	Säilytä valinta
+	Remove Selection	Poista valinta
+	Matte View	Matta-näkymä

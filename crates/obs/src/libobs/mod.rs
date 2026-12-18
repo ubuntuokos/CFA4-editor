@@ -19,7 +19,7 @@
 pub mod ffi;
 mod sys;
 
-use crate::sources::{AudioKind, AudioRef, CameraSpec, Device, DeviceKind, SourceEvent, SourceState, camera_devices, clamp_db};
+use crate::sources::{AudioKind, AudioRef, CameraSpec, Device, DeviceKind, ScreenSpec, SourceEvent, SourceState, camera_devices, clamp_db};
 use crate::{Frame, Result, StudioBackend, StudioError, VideoSettings};
 use std::ffi::CString;
 use std::path::{Path, PathBuf};
@@ -68,6 +68,10 @@ pub struct LibObsBackend {
     cameras: Vec<sys::Camera>,
     /// What each camera of the shown scene reports.
     camera_status: Vec<CameraStatus>,
+    /// The running portal captures (S2d), kept across scenes: the person is asked once.
+    screens: Vec<sys::Screen>,
+    screen_status: Vec<ScreenStatus>,
+    last_screen_check: Instant,
     /// Events that came from a scene change, handed over by `set_cameras`.
     pending: Vec<SourceEvent>,
     started: bool,
@@ -101,6 +105,22 @@ struct CameraStatus {
     spec: CameraSpec,
     state: SourceState,
     message: String,
+}
+
+/// How long the portal's dialog may stay unanswered before the source is an error (plan S2 §5).
+const PORTAL_TIMEOUT: Duration = Duration::from_secs(120);
+/// How often the portal captures are looked at (the first frame, the end of the stream, a new token).
+const SCREEN_CHECK: Duration = Duration::from_millis(500);
+
+/// A screen layer of the shown scene and how it is doing.
+struct ScreenStatus {
+    spec: ScreenSpec,
+    state: SourceState,
+    message: String,
+    /// When the source started waiting for the person.
+    since: Instant,
+    /// The last token reported, so only a new one is.
+    token: String,
 }
 
 /// Whether a camera's device is there now.
@@ -149,6 +169,93 @@ impl LibObsBackend {
         self.camera_status = status;
         let keep = |id: u64| wanted.iter().any(|s| s.id == id && !s.device.is_empty());
         self.cameras.iter().map(|c| c.spec.id).filter(|id| !keep(*id)).collect()
+    }
+
+    /// Brings the portal captures to what `layers` show (as [`Self::sync_cameras`] does for
+    /// cameras). A capture is the same while its id and target are; a changed pointer setting
+    /// updates it. Returns the (id, target) pairs the scene no longer needs.
+    fn sync_screens(&mut self, layers: &[crate::scene::LoadedLayer], events: &mut Vec<SourceEvent>) -> Vec<(u64, crate::sources::ScreenTarget)> {
+        let wanted: Vec<&ScreenSpec> = layers.iter().filter_map(|l| l.screen.as_ref()).collect();
+        let mut status = Vec::with_capacity(wanted.len());
+        for spec in &wanted {
+            let known = self.screen_status.iter().position(|s| s.spec.id == spec.id && s.spec.target == spec.target);
+            let running = self.screens.iter().position(|c| c.spec.id == spec.id && c.spec.target == spec.target);
+            let (mut state, mut message, mut since, token) = match known {
+                Some(i) => {
+                    let o = &self.screen_status[i];
+                    (o.state, o.message.clone(), o.since, o.token.clone())
+                }
+                None => (SourceState::Waiting, "waiting for you to choose what to share in the system's dialog".into(), Instant::now(), spec.token.clone()),
+            };
+            match running {
+                Some(i) if self.screens[i].spec.cursor == spec.cursor => {}
+                Some(i) => {
+                    if let Err(e) = self.api.update_screen(&mut self.screens[i], spec) {
+                        (state, message) = (SourceState::Error, e.to_string());
+                    }
+                }
+                None => match self.api.create_screen(spec) {
+                    Ok(c) => {
+                        self.screens.push(c);
+                        (state, message, since) =
+                            (SourceState::Waiting, "waiting for you to choose what to share in the system's dialog".into(), Instant::now());
+                    }
+                    Err(e) => (state, message) = (SourceState::Error, e.to_string()),
+                },
+            }
+            if known.is_none_or(|i| (self.screen_status[i].state, &self.screen_status[i].message) != (state, &message)) {
+                events.push(SourceEvent::Status { id: spec.id, state, message: message.clone() });
+            }
+            status.push(ScreenStatus { spec: ScreenSpec { token: String::new(), ..(*spec).clone() }, state, message, since, token });
+        }
+        self.screen_status = status;
+        self.screens.iter().map(|c| (c.spec.id, c.spec.target)).filter(|k| !wanted.iter().any(|s| (s.id, s.target) == *k)).collect()
+    }
+
+    fn stop_screens(&mut self, gone: &[(u64, crate::sources::ScreenTarget)]) {
+        let old = std::mem::take(&mut self.screens);
+        for c in old {
+            if gone.contains(&(c.spec.id, c.spec.target)) {
+                self.api.destroy_screen(c);
+            } else {
+                self.screens.push(c);
+            }
+        }
+    }
+
+    /// The portal captures' news: the first frame (`ok`), the end of the stream (`lost`), an
+    /// unanswered dialog (`error` after 120 s) and a new restore token.
+    fn poll_screens(&mut self, events: &mut Vec<SourceEvent>) {
+        let now = Instant::now();
+        if self.screen_status.is_empty() || now.duration_since(self.last_screen_check) < SCREEN_CHECK {
+            return;
+        }
+        self.last_screen_check = now;
+        for st in &mut self.screen_status {
+            let Some(scr) = self.screens.iter().find(|c| c.spec.id == st.spec.id && c.spec.target == st.spec.target) else { continue };
+            if st.state == SourceState::Error {
+                continue;
+            }
+            let shown = self.api.screen_width(scr) > 0;
+            let next = match (st.state, shown) {
+                (SourceState::Waiting | SourceState::Lost, true) => Some((SourceState::Ok, String::new())),
+                (SourceState::Ok, false) => Some((SourceState::Lost, "the shared screen or window is gone (share it again)".to_string())),
+                (SourceState::Waiting, false) if now.duration_since(st.since) >= PORTAL_TIMEOUT => {
+                    Some((SourceState::Error, "nobody chose what to share within 2 minutes, or the portal refused; change the source to ask again".to_string()))
+                }
+                _ => None,
+            };
+            if let Some((state, message)) = next {
+                (st.state, st.message) = (state, message.clone());
+                events.push(SourceEvent::Status { id: st.spec.id, state, message });
+            }
+            // the module keeps the portal's restore token in its settings: pass on a new one
+            let token = self.api.screen_token(scr);
+            if !token.is_empty() && token != st.token && token.len() <= crate::sources::MAX_TOKEN_BYTES {
+                st.token.clone_from(&token);
+                events.push(SourceEvent::Token { id: st.spec.id, token });
+            }
+        }
     }
 
     fn stop_cameras(&mut self, ids: &[u64]) {
@@ -210,6 +317,9 @@ impl LibObsBackend {
             audio: Vec::new(),
             cameras: Vec::new(),
             camera_status: Vec::new(),
+            screens: Vec::new(),
+            screen_status: Vec::new(),
+            last_screen_check: Instant::now(),
             pending: Vec::new(),
             started: false,
             last_presence: Instant::now(),
@@ -268,13 +378,15 @@ impl StudioBackend for LibObsBackend {
     fn set_scene(&mut self, scene: &crate::scene::LoadedScene) -> Result<()> {
         let mut events = Vec::new();
         let stale = self.sync_cameras(&scene.layers, &mut events);
-        let new = self.api.show_layers(&format!("CFA4 scene {}", scene.revision), &scene.layers, &self.cameras)?;
+        let gone = self.sync_screens(&scene.layers, &mut events);
+        let new = self.api.show_layers(&format!("CFA4 scene {}", scene.revision), &scene.layers, &self.cameras, &self.screens)?;
         if let Some(old) = self.scene.replace(new) {
             // already off the output: `show_layers` put the new scene there
             self.api.release_offscreen_scene(old);
         }
         // the cameras only the old scene showed stop now that it is gone
         self.stop_cameras(&stale);
+        self.stop_screens(&gone);
         self.pending.append(&mut events);
         Ok(())
     }
@@ -321,13 +433,14 @@ impl StudioBackend for LibObsBackend {
         events
     }
 
-    fn set_cameras(&mut self, _scene: &crate::scene::LoadedScene) -> Vec<SourceEvent> {
+    fn set_captures(&mut self, _scene: &crate::scene::LoadedScene) -> Vec<SourceEvent> {
         // `set_scene` already did it; this hands over what it found
         std::mem::take(&mut self.pending)
     }
 
     fn poll_sources(&mut self) -> Vec<SourceEvent> {
         let mut events = std::mem::take(&mut self.pending);
+        self.poll_screens(&mut events);
         let now = Instant::now();
         for e in &mut self.audio {
             let Some(c) = &e.capture else { continue };
@@ -408,6 +521,9 @@ impl StudioBackend for LibObsBackend {
         }
         for c in std::mem::take(&mut self.cameras) {
             self.api.destroy_camera(c);
+        }
+        for c in std::mem::take(&mut self.screens) {
+            self.api.destroy_screen(c);
         }
         if self.started {
             self.api.shutdown();

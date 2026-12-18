@@ -4223,6 +4223,16 @@ export.summary	Low	nízká
 	Clear Legibility Markers	Vymazat značky čitelnosti
 	Text legibility: no problems found	Čitelnost textu: nenalezeny žádné problémy
 	Text legibility: {count} problems marked on the timeline (orange markers)	Čitelnost textu: {count} problémů označeno na časové ose (oranžové značky)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Svislé rolování synchronizace
+	Rolls per Second	Převinutí za sekundu
+	Bar Height	Výška synchronizačního pruhu
+	Tear	Roztržení
+	TV Reception	Televizní příjem
+	Ghost Offset	Posun duchu
+	Ghost Strength	Síla duchu
+	Interference	Rušení
+	Old TV	Stará televize
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Snížení bitové hloubky
 	Bits per Channel	Bitů na kanál
@@ -4658,6 +4668,13 @@ export.summary	Low	nízká
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	strana {page}: grafická šablona „{template}“ nemá pole pro celý text bloku; zbytek se vynechá
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	strana {page}: pole šablony „{control}“ → „{part}“ se nepoužije (takový textový ovládací prvek neexistuje, nebo to není hlavička, tělo ani pata)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	strana {page}: na stránkách titulu, úvodních titulků, kapitoly a jmenovky se obrázky vynechávají
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Zadrhávání
+	Downsample	Podvzorkování
+	Period	Perioda
+	Slice Length	Délka výřezu
+	Probability	Pravděpodobnost
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatická barva
 	Auto Contrast	Automatický kontrast
@@ -4667,6 +4684,9 @@ export.summary	Low	nízká
 	Black Clip	Oříznutí černé
 	White Clip	Oříznutí bílé
 	Snap Neutral Midtones	Neutralizovat střední tóny
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Posun dolů
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Přesune obraz 2,39:1 s černými pruhy ke spodnímu okraji snímku: oba černé pruhy nahoře, místo pro titulky
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Obraz v obraze 35% vlevo nahoře
 	Picture-in-picture: 35 % scale in the upper left	Obraz v obraze: měřítko 35 % vlevo nahoře
@@ -4678,6 +4698,11 @@ export.summary	Low	nízká
 	Split screen: the middle half of the picture fills the left half of the frame	Rozdělená obrazovka: prostřední polovina obrazu vyplní levou polovinu snímku
 	Split Screen Right	Rozdělená obrazovka vpravo
 	Split screen: the middle half of the picture fills the right half of the frame	Rozdělená obrazovka: prostřední polovina obrazu vyplní pravou polovinu snímku
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotón
+	Gradient Map	Mapa přechodu
+	Night Vision	Noční vidění
+	Midtone Color	Barva středních tónů
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Síla řádků
@@ -4704,6 +4729,13 @@ export.summary	Low	nízká
 	Lower Threshold	Dolní práh
 	Upper Threshold	Horní práh
 	Ascending	Vzestupně
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Hvězdicové paprsky
+	Diffraction	Difrakce
+	Light Trails	Světelné stopy
+	Trail Length	Délka stopy
+	Neon	Neon
+	Hue Drift	Posun odstínu
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Časové odšumění
 	Frames Each Side	Snímků na každou stranu
@@ -4855,6 +4887,8 @@ export.summary	Low	nízká
 	24-bit	24bitový
 	32-bit float	32bitový s plovoucí desetinnou čárkou
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch pop
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reziduum
@@ -4863,6 +4897,11 @@ export.summary	Low	nízká
 	Encode Resolution	Rozlišení kódování
 	Half	Poloviční
 	Quarter	Čtvrtinové
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Rychlý glitch
+	Kaleidoscope Mirror	Kaleidoskopické zrcadlo
+	Glitch Amount	Míra glitche
+	Channel Shift	Posun kanálů
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh rozkvět
 	Start Time (seconds)	Čas začátku (sekundy)
@@ -5983,3 +6022,62 @@ export.summary	Low	nízká
 	Show origins	Zobrazit původ
 	HLS ABR ladder	HLS ABR žebříček
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Žebříček HTTP Live Streaming: H.264 ve 1080p, 720p, 480p a 360p (6, 3, 1,5 a 0,8 Mbps), AAC 160 kbps, 6sekundové segmenty; varianty vyšší než sekvence se vynechají
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Displej pro přehrávání na celou obrazovku
+	Warn when free space is below	Upozornit, když je volného místa méně než
+	When a camera card is inserted	Po vložení karty kamery
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Bílé s obrysem
+	White on a dark box	Bílé na tmavém poli
+	Yellow, outlined	Žluté s obrysem
+	Make Captions	Vytvořit titulky
+	Transcribing…	Přepisuji…
+	{count} captions	Titulky: {count}
+	No captions yet	Zatím žádné titulky
+	Make Quick Clip Captions	Vytvořit titulky rychlého klipu
+	Quick Clip Caption Style	Styl titulků rychlého klipu
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD akcelerace: dostupná s tímto GPU (experimentální)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD akcelerace: pouze CPU (běhové prostředí ROCm nelze použít)
+	ROCm runtime: {version}	Běhové prostředí ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stav: není nainstalováno. Běhové prostředí je vypnuté.
+	Status: installed and off.	Stav: nainstalováno a vypnuto.
+	Status: running.	Stav: běží.
+	I understand the warning above and want to use the runtime.	Rozumím výše uvedenému upozornění a chci běhové prostředí používat.
+	No sound folder	Žádná složka se zvuky
+	Search sounds	Hledat zvuky
+	Place at playhead	Umístit na přehrávací hlavu
+	{n} sounds loaded.	Načteno zvuků: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odmítnuto zvuků: {n} (první: {id}: {reason}).
+	{n} sounds	Zvuků: {n}
+	Licence: {spdx}	Licence: {spdx}
+	Source: {source}	Zdroj: {source}
+	Credit: {credit}	Uvedení autorství: {credit}
+	Sound Effects	Zvukové efekty
+	No style folder	Žádná složka stylů
+	No style	Bez stylu
+	Open styles…	Otevřít styly…
+	{n} styles loaded.	Načteno stylů: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odmítnuto stylů: {n} (první: {folder}: {message}).
+	Roles: {roles}	Role: {roles}
+	Stream Copy	Kopie streamu
+	Stream Copy failed.	Kopie streamu se nezdařila.
+	Bit-exact	Bitově shodné
+	Compatible	Kompatibilní
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Zachovat
+	Verify	Ověřit
+	Copying…	Kopírování…
+	Cancelling…	Rušení…
+	Guarantee	Záruka
+	Multiplex	Multiplex
+	Service name	Název služby
+	Service provider	Poskytovatel služby
+	Timestamps	Časové značky
+	HSL Qualifier	Kvalifikátor HSL
+	Lightness Min	Minimální jas
+	Lightness Max	Maximální jas
+	Keep Selection	Ponechat výběr
+	Remove Selection	Odebrat výběr
+	Matte View	Zobrazení podkladu

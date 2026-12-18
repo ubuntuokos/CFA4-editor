@@ -4232,6 +4232,16 @@
 	Clear Legibility Markers	読みやすさマーカーを消去
 	Text legibility: no problems found	テキストの読みやすさ: 問題は見つかりませんでした
 	Text legibility: {count} problems marked on the timeline (orange markers)	テキストの読みやすさ: {count} 件の問題をタイムラインにマークしました（オレンジのマーカー）
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同期ロール
+	Rolls per Second	1 秒あたりのロール数
+	Bar Height	同期バーの高さ
+	Tear	ティアリング
+	TV Reception	TV 受信
+	Ghost Offset	ゴーストのオフセット
+	Ghost Strength	ゴーストの強さ
+	Interference	干渉
+	Old TV	古いテレビ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	ビットクラッシュ
 	Bits per Channel	チャンネルあたりのビット数
@@ -4667,6 +4677,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	ページ {page}: グラフィックテンプレート“{template}”にはブロックの全テキスト用のフィールドがありません。残りは省略します
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	ページ {page}: テンプレートフィールド“{control}”→“{part}”は使用されません（そのテキストコントロールがないか、ヘッド・本文・テールではありません）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	ページ {page}: タイトル、オープニング、チャプター、ローワーサードのページでは画像を省略します
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	ビットクラッシャー
+	Stutter	スタッター
+	Downsample	ダウンサンプル
+	Period	周期
+	Slice Length	スライスの長さ
+	Probability	確率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自動カラー
 	Auto Contrast	自動コントラスト
@@ -4676,6 +4693,9 @@
 	Black Clip	黒のクリップ
 	White Clip	白のクリップ
 	Snap Neutral Midtones	中間色をニュートラルに
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下寄せ
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	黒帯付きの 2.39:1 映像をフレームの下端に寄せます。黒帯は両方とも上に移り、字幕のスペースができます
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	ピクチャーインピクチャー: スケール 35 % で左上に配置
@@ -4687,6 +4707,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分割画面: 映像の中央半分をフレームの左半分に配置
 	Split Screen Right	分割画面 右
 	Split screen: the middle half of the picture fills the right half of the frame	分割画面: 映像の中央半分をフレームの右半分に配置
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ダブルトーン
+	Gradient Map	グラデーションマップ
+	Night Vision	暗視
+	Midtone Color	中間調の色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	走査線の強さ
@@ -4713,6 +4738,13 @@
 	Lower Threshold	下限しきい値
 	Upper Threshold	上限しきい値
 	Ascending	昇順
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	スターバースト
+	Diffraction	回折
+	Light Trails	光跡
+	Trail Length	光跡の長さ
+	Neon	ネオン
+	Hue Drift	色相ドリフト
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	時間的ノイズ除去
 	Frames Each Side	片側のフレーム数
@@ -4864,6 +4896,8 @@
 	24-bit	24 ビット
 	32-bit float	32 ビット浮動小数点
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	グリッチポップ
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	データモッシュ
 	Residual	残差
@@ -4872,6 +4906,11 @@
 	Encode Resolution	エンコード解像度
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	クイックグリッチ
+	Kaleidoscope Mirror	万華鏡ミラー
+	Glitch Amount	グリッチ量
+	Channel Shift	チャンネルずらし
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	データモッシュブルーム
 	Start Time (seconds)	開始時間 (秒)
@@ -5992,3 +6031,62 @@
 	Show origins	出所を表示
 	HLS ABR ladder	HLS ABR ラダー
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming ラダー：H.264、1080p・720p・480p・360p（6、3、1.5、0.8 Mbps）、AAC 160 kbps、6 秒セグメント。シーケンスより高い解像度は除外されます
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	フルスクリーン再生のディスプレイ
+	Warn when free space is below	空き容量がこれを下回ると警告
+	When a camera card is inserted	カメラカードが挿入されたとき
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白・縁取りあり
+	White on a dark box	白・暗いボックス
+	Yellow, outlined	黄・縁取りあり
+	Make Captions	キャプションを作成
+	Transcribing…	文字起こし中…
+	{count} captions	キャプション {count} 件
+	No captions yet	キャプションはまだありません
+	Make Quick Clip Captions	クイッククリップのキャプションを作成
+	Quick Clip Caption Style	クイッククリップのキャプションスタイル
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD アクセラレーション: この GPU で利用可能（試験的）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD アクセラレーション: CPU のみ（ROCm ランタイムを使用できません）
+	ROCm runtime: {version}	ROCm ランタイム: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状態：未インストール。ランタイムはオフです。
+	Status: installed and off.	状態：インストール済み、オフ。
+	Status: running.	状態：実行中。
+	I understand the warning above and want to use the runtime.	上記の警告を理解したうえで、ランタイムを使用します。
+	No sound folder	サウンドフォルダーがありません
+	Search sounds	サウンドを検索
+	Place at playhead	再生ヘッドの位置に配置
+	{n} sounds loaded.	{n} 件のサウンドを読み込みました。
+	{n} sounds were refused (first: {id}: {reason}).	{n} 件のサウンドを拒否しました（最初: {id}: {reason}）。
+	{n} sounds	{n} 件のサウンド
+	Licence: {spdx}	ライセンス: {spdx}
+	Source: {source}	出典: {source}
+	Credit: {credit}	クレジット: {credit}
+	Sound Effects	サウンドエフェクト
+	No style folder	スタイルフォルダーがありません
+	No style	スタイルなし
+	Open styles…	スタイルを開く…
+	{n} styles loaded.	{n} 件のスタイルを読み込みました。
+	{n} styles were refused (first: {folder}: {message}).	{n} 件のスタイルを拒否しました（最初: {folder}: {message}）。
+	Roles: {roles}	役割: {roles}
+	Stream Copy	ストリームコピー
+	Stream Copy failed.	ストリームコピーに失敗しました。
+	Bit-exact	ビット単位で同一
+	Compatible	互換
+	MPEG-TS profile	MPEG-TS プロファイル
+	Preserve	保持
+	Verify	検証
+	Copying…	コピー中…
+	Cancelling…	キャンセル中…
+	Guarantee	保証
+	Multiplex	多重化
+	Service name	サービス名
+	Service provider	サービスプロバイダー
+	Timestamps	タイムスタンプ
+	HSL Qualifier	HSL クオリファイア
+	Lightness Min	明度の最小値
+	Lightness Max	明度の最大値
+	Keep Selection	選択範囲を保持
+	Remove Selection	選択範囲を削除
+	Matte View	マット表示

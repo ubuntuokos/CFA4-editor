@@ -932,8 +932,8 @@ impl Default for MemoryPrefs {
     }
 }
 
-/// Hardware & Devices ▸ Displays (Qt editor only, CFA4-SETTINGS-HW-004 R4): the display the
-/// editor's full-screen view goes to.
+/// Hardware & Devices ▸ Displays (CFA4-SETTINGS-HW-004 R4; its own category since HW-009): the
+/// display the Qt editor's full-screen view goes to.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct DisplayPrefs {
@@ -959,7 +959,7 @@ impl DisplayPrefs {
     }
 }
 
-/// Hardware & Devices ▸ Storage Devices (Qt editor only, CFA4-SETTINGS-HW-004 R4).
+/// Hardware & Devices ▸ Storage Devices (CFA4-SETTINGS-HW-004 R4; its own category since HW-009).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct StoragePrefs {
@@ -977,7 +977,8 @@ impl StoragePrefs {
     }
 }
 
-/// Hardware & Devices ▸ Cameras & Card Readers (Qt editor only, CFA4-SETTINGS-HW-005 R5).
+/// Hardware & Devices ▸ Cameras & Card Readers (CFA4-SETTINGS-HW-005 R5; its own category since
+/// HW-009).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct CameraPrefs {
@@ -992,12 +993,13 @@ impl Default for CameraPrefs {
     }
 }
 
-/// The values of [`CameraPrefs::on_card_inserted`].
-pub const CARD_INSERTED: &[&str] = &["nothing", "notify", "openMediaBrowser"];
+/// The values of [`CameraPrefs::on_card_inserted`] and their labels (the `cameras` category's
+/// choice, CFA4-SETTINGS-HW-009).
+pub const CARD_INSERTED: &[(&str, &str)] = &[("nothing", "Nothing"), ("notify", "Notify"), ("openMediaBrowser", "Open the Media Browser")];
 
 impl CameraPrefs {
     pub(crate) fn clamp(&mut self) {
-        if !CARD_INSERTED.contains(&self.on_card_inserted.as_str()) {
+        if !CARD_INSERTED.iter().any(|(v, _)| *v == self.on_card_inserted) {
             self.on_card_inserted = "notify".into();
         }
     }
@@ -1506,6 +1508,30 @@ static CATEGORIES: &[Category] = &[
             ),
             Row::Group("Render Edit in Audition files to:", &[f("audio.editInAuditionLocation", "Location", Kind::Choice(AUDITION), false)]),
         ],
+    },
+    // CFA4-SETTINGS-HW-009: the device pages of the Qt Settings window; the custom row is the
+    // device list, the field sits on its Settings tab
+    Category {
+        id: "displays",
+        group: "hardware",
+        title: "Displays",
+        rows: &[
+            Row::Custom("displayDevices"),
+            // `auto` or a display's system name; Qt offers the connected displays
+            f("displays.fullscreenPlayback", "Full-screen playback display", Kind::Text, true),
+        ],
+    },
+    Category {
+        id: "storage",
+        group: "hardware",
+        title: "Storage Devices",
+        rows: &[Row::Custom("storageDevices"), f("storage.lowSpaceGb", "Warn when free space is below", int(0.0, LOW_SPACE_GB_MAX as f64, "GB"), true)],
+    },
+    Category {
+        id: "cameras",
+        group: "hardware",
+        title: "Cameras & Card Readers",
+        rows: &[Row::Custom("cameraDevices"), f("cameras.onCardInserted", "When a camera card is inserted", Kind::Choice(CARD_INSERTED), true)],
     },
     Category {
         id: "audioHardware",

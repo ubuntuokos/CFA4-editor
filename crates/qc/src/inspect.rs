@@ -2,9 +2,10 @@
 //! file says about itself (streams, timing, colour) and what a full decode finds. No judgement
 //! here; [`crate::checks`] turns facts into check results.
 //!
-//! Sample-level analysis (timestamps, full decode) covers MP4 / MOV, the containers CFA4 exports
-//! H.264, HEVC and AV1 to. For other containers the facts say so, and the checks that need them
-//! report NOT_RUN instead of passing on what playback would conceal.
+//! Sample-level analysis of the container (timestamps) covers MP4 / MOV, the containers CFA4 exports
+//! H.264, HEVC and AV1 to. Other containers are decoded through the playback reader
+//! ([`Facts::generic`]); the checks that need the MP4 index report NOT_RUN there instead of passing
+//! on what playback would conceal.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
@@ -195,6 +196,10 @@ pub struct Facts {
     /// The file looks like MP4 / MOV but its index could not be read.
     pub mp4_error: Option<String>,
     pub decode: Option<DecodeFacts>,
+    /// `decode` came from the playback reader (MXF, Matroska, …), not from an MP4 sample index:
+    /// every picture and audio block is decoded and measured, but the container-index facts
+    /// (`mp4`) do not exist.
+    pub generic: bool,
     pub cancelled: bool,
 }
 
@@ -512,18 +517,93 @@ fn decode_audio(file: &Mp4File, src: &Src, ti: usize, cancel: &AtomicBool) -> (S
     (out, Some(analyzer.finish()), false)
 }
 
+/// Most pictures decoded through the playback reader (a hostile duration must not run forever).
+const MAX_GENERIC_PICTURES: i64 = 1 << 22;
+/// Audio frames read per call through the playback reader.
+const AUDIO_BLOCK: usize = 48_000;
+
+/// Decode every picture and audio block through the playback reader: the sample-level analysis for
+/// containers without an index reader of their own (MXF, Matroska, …).
+fn decode_generic(src: &dyn cfa4_media::MediaSource, cancel: &AtomicBool) -> (DecodeFacts, bool) {
+    use cfa4_media::FrameRequest;
+    let info = src.info();
+    let mut d = DecodeFacts::default();
+    if let Some(v) = &info.video {
+        let rate = v.frame_rate.sane();
+        let frames = rate.frame_at(info.duration).clamp(0, MAX_GENERIC_PICTURES);
+        let mut pics = Pictures::new(usize::try_from(frames).unwrap_or(0));
+        let mut out = StreamDecode { track: 0, decoder: info.container.clone(), samples: usize::try_from(frames).unwrap_or(0), ..StreamDecode::default() };
+        for i in 0..frames {
+            if cancel.load(Ordering::Relaxed) {
+                return (d, true);
+            }
+            let t = rate.tick_of(i);
+            let at = Some(t.seconds() * 1000.0);
+            match guarded(|| src.video_frame(FrameRequest::full(t)).map_err(|e| e.to_string())) {
+                Ok(f) => pics.take_at(&f, at, true),
+                Err(message) => out.errors.push(Found { index: i as u64, ms: at, end_ms: None, message }),
+            }
+        }
+        out.decoded = pics.decoded;
+        pics.analysis = pics.analyzer.take().map(|a| a.finish(Some(info.duration.seconds() * 1000.0)));
+        d.longest_repeat = pics.longest;
+        d.repeated = pics.repeated;
+        d.decoded_size = pics.size;
+        d.size_changes = pics.size_changes;
+        d.picture = pics.analysis;
+        d.video = Some(out);
+    }
+    for (si, a) in info.audio_streams.iter().enumerate() {
+        let total = (info.duration.seconds() * f64::from(a.sample_rate)).max(0.0) as u64;
+        let mut out = StreamDecode { track: si, decoder: a.codec.clone(), ..StreamDecode::default() };
+        let mut analyzer = AudioAnalyzer::new(si, a.sample_rate, 0, None, 0.0);
+        let mut pos: u64 = 0;
+        while pos < total && a.sample_rate > 0 {
+            if cancel.load(Ordering::Relaxed) {
+                return (d, true);
+            }
+            let n = usize::try_from((total - pos).min(AUDIO_BLOCK as u64)).unwrap_or(AUDIO_BLOCK);
+            let start = i64::try_from(pos).unwrap_or(i64::MAX);
+            match guarded(|| src.audio_stream(si, start, n, a.sample_rate).map_err(|e| e.to_string())) {
+                Ok(buf) => {
+                    out.decoded = out.decoded.saturating_add(1);
+                    analyzer.push(&buf.channels);
+                }
+                Err(message) => {
+                    out.errors.push(Found { index: pos / AUDIO_BLOCK as u64, ms: Some(pos as f64 * 1000.0 / f64::from(a.sample_rate)), end_ms: None, message })
+                }
+            }
+            pos = pos.saturating_add(n as u64);
+        }
+        out.samples = usize::try_from(total / AUDIO_BLOCK as u64 + 1).unwrap_or(0);
+        d.audio.push(out);
+        d.audio_facts.push(analyzer.finish());
+    }
+    (d, false)
+}
+
 /// Gather the facts. `decode`: also decode every sample (the expensive part).
 pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBool) -> Facts {
     let mut facts = Facts::default();
     let opened =
         catch_unwind(AssertUnwindSafe(|| cfa4_media::reader::open_reader(name, reader.clone(), &cfa4_codecs::reader_openers(), &cfa4_codecs::openers())));
+    let mut source = None;
     match opened {
-        Ok(Ok(src)) => facts.info = Some(src.info().clone()),
+        Ok(Ok(src)) => {
+            facts.info = Some(src.info().clone());
+            source = Some(src);
+        }
         Ok(Err(e)) => facts.open_error = Some(e.to_string()),
         Err(_) => facts.open_error = Some("the demuxer crashed on this file".into()),
     }
     let head = cfa4_media::reader::read_range(&*reader, 0, 16).unwrap_or_default();
     if !is_mp4(&head) {
+        if decode && let Some(src) = source {
+            facts.generic = true;
+            let (d, cancelled) = decode_generic(&*src, cancel);
+            facts.decode = Some(d);
+            facts.cancelled = cancelled;
+        }
         return facts;
     }
     let src = Src(reader);

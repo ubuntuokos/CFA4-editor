@@ -4204,6 +4204,16 @@
 	Clear Legibility Markers	Удалить маркеры читаемости
 	Text legibility: no problems found	Читаемость текста: проблем не найдено
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читаемость текста: проблем отмечено на таймлайне: {count} (оранжевые маркеры)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикальная прокрутка синхронизации
+	Rolls per Second	Прокруток в секунду
+	Bar Height	Высота синхрополосы
+	Tear	Разрыв
+	TV Reception	Телеприём
+	Ghost Offset	Смещение двоения
+	Ghost Strength	Сила двоения
+	Interference	Помехи
+	Old TV	Старый телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Снижение разрядности
 	Bits per Channel	Бит на канал
@@ -4641,6 +4651,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	страница {page}: в графическом шаблоне “{template}” нет поля для всего текста блока; остальное пропущено
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	страница {page}: поле шаблона “{control}” → “{part}” не используется (нет такого текстового элемента или это не заголовок, основной текст или подпись)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	страница {page}: на страницах заглавия, начальных титров, главы и плашки изображения пропускаются
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Биткрашер
+	Stutter	Заикание
+	Downsample	Понижение частоты дискретизации
+	Period	Период
+	Slice Length	Длина фрагмента
+	Probability	Вероятность
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоцвет
 	Auto Contrast	Автоконтраст
@@ -4650,6 +4667,9 @@
 	Black Clip	Отсечение чёрного
 	White Clip	Отсечение белого
 	Snap Neutral Midtones	Нейтральные средние тона
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Сдвиг вниз
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Сдвигает изображение 2,39:1 с чёрными полосами к нижнему краю кадра: обе чёрные полосы сверху, остаётся место для субтитров
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	«Картинка в картинке» 35% слева вверху
 	Picture-in-picture: 35 % scale in the upper left	«Картинка в картинке»: масштаб 35 % в левом верхнем углу
@@ -4661,6 +4681,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Разделённый экран: средняя половина изображения заполняет левую половину кадра
 	Split Screen Right	Разделённый экран справа
 	Split screen: the middle half of the picture fills the right half of the frame	Разделённый экран: средняя половина изображения заполняет правую половину кадра
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Дуплекс
+	Gradient Map	Карта градиента
+	Night Vision	Ночное видение
+	Midtone Color	Цвет средних тонов
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила строк
@@ -4687,6 +4712,13 @@
 	Lower Threshold	Нижний порог
 	Upper Threshold	Верхний порог
 	Ascending	По возрастанию
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Звёздные лучи
+	Diffraction	Дифракция
+	Light Trails	Световые следы
+	Trail Length	Длина следа
+	Neon	Неон
+	Hue Drift	Дрейф оттенка
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Временное шумоподавление
 	Frames Each Side	Кадров с каждой стороны
@@ -4834,6 +4866,8 @@
 	24-bit	24 бит
 	32-bit float	32 бит с плавающей точкой
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глитч-рывок
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остаток
@@ -4842,6 +4876,11 @@
 	Encode Resolution	Разрешение кодирования
 	Half	Половина
 	Quarter	Четверть
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Быстрый сбой
+	Kaleidoscope Mirror	Калейдоскопное зеркало
+	Glitch Amount	Сила сбоя
+	Channel Shift	Сдвиг каналов
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-расцвет
 	Start Time (seconds)	Время начала (секунды)
@@ -5966,3 +6005,62 @@
 	Show origins	Показать источники
 	HLS ABR ladder	Лестница HLS ABR
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Лестница HTTP Live Streaming: H.264 в 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Мбит/с), AAC 160 кбит/с, сегменты по 6 секунд; версии выше разрешения последовательности пропускаются
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Экран для полноэкранного воспроизведения
+	Warn when free space is below	Предупреждать, когда свободно меньше
+	When a camera card is inserted	При вставке карты камеры
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Белый, с обводкой
+	White on a dark box	Белый на тёмной плашке
+	Yellow, outlined	Жёлтый, с обводкой
+	Make Captions	Создать субтитры
+	Transcribing…	Расшифровка…
+	{count} captions	Субтитров: {count}
+	No captions yet	Субтитров пока нет
+	Make Quick Clip Captions	Создать субтитры быстрого клипа
+	Quick Clip Caption Style	Стиль субтитров быстрого клипа
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Ускорение AMD: доступно с этим GPU (экспериментально)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Ускорение AMD: только CPU (среда выполнения ROCm непригодна)
+	ROCm runtime: {version}	Среда выполнения ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Состояние: не установлено. Среда выполнения выключена.
+	Status: installed and off.	Состояние: установлено и выключено.
+	Status: running.	Состояние: работает.
+	I understand the warning above and want to use the runtime.	Я понимаю предупреждение выше и хочу использовать среду выполнения.
+	No sound folder	Нет папки со звуками
+	Search sounds	Поиск звуков
+	Place at playhead	Поместить на указатель воспроизведения
+	{n} sounds loaded.	Загружено звуков: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отклонено звуков: {n} (первый: {id}: {reason}).
+	{n} sounds	Звуков: {n}
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Источник: {source}
+	Credit: {credit}	Указание авторства: {credit}
+	Sound Effects	Звуковые эффекты
+	No style folder	Нет папки со стилями
+	No style	Без стиля
+	Open styles…	Открыть стили…
+	{n} styles loaded.	Загружено стилей: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отклонено стилей: {n} (первый: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}
+	Stream Copy	Копирование потока
+	Stream Copy failed.	Не удалось скопировать поток.
+	Bit-exact	Побитово точно
+	Compatible	Совместимо
+	MPEG-TS profile	Профиль MPEG-TS
+	Preserve	Сохранить
+	Verify	Проверить
+	Copying…	Копирование…
+	Cancelling…	Отмена…
+	Guarantee	Гарантия
+	Multiplex	Мультиплекс
+	Service name	Название службы
+	Service provider	Поставщик службы
+	Timestamps	Метки времени
+	HSL Qualifier	Квалификатор HSL
+	Lightness Min	Минимальная яркость
+	Lightness Max	Максимальная яркость
+	Keep Selection	Сохранить выделение
+	Remove Selection	Убрать выделение
+	Matte View	Вид мата

@@ -4217,6 +4217,16 @@
 	Clear Legibility Markers	가독성 마커 지우기
 	Text legibility: no problems found	텍스트 가독성: 문제가 없습니다
 	Text legibility: {count} problems marked on the timeline (orange markers)	텍스트 가독성: 타임라인에 문제 {count}개를 표시했습니다(주황색 마커)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	수직 동기 롤
+	Rolls per Second	초당 롤 수
+	Bar Height	동기 막대 높이
+	Tear	찢어짐
+	TV Reception	TV 수신
+	Ghost Offset	고스트 오프셋
+	Ghost Strength	고스트 강도
+	Interference	간섭
+	Old TV	오래된 TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	비트 크러시
 	Bits per Channel	채널당 비트
@@ -4652,6 +4662,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}페이지: 그래픽 템플릿 “{template}”에 블록의 모든 텍스트를 넣을 필드가 없습니다. 나머지는 생략됩니다
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}페이지: 템플릿 필드 “{control}” → “{part}”은(는) 사용되지 않습니다(그런 텍스트 컨트롤이 없거나 머리, 본문, 꼬리가 아님)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}페이지: 제목, 오프닝, 챕터, 로어 서드 페이지에서는 그림이 생략됩니다
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	비트크러셔
+	Stutter	스터터
+	Downsample	다운샘플
+	Period	주기
+	Slice Length	슬라이스 길이
+	Probability	확률
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	자동 색상
 	Auto Contrast	자동 대비
@@ -4661,6 +4678,9 @@
 	Black Clip	검정 클립
 	White Clip	흰색 클립
 	Snap Neutral Midtones	중간 톤 중립화
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	아래로 정렬
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	검은 띠가 있는 2.39:1 화면을 프레임 아래쪽으로 옮깁니다. 두 검은 띠가 모두 위로 가서 자막 공간이 생깁니다
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% 왼쪽 위
 	Picture-in-picture: 35 % scale in the upper left	화면 속 화면: 왼쪽 위에 35 % 비율
@@ -4672,6 +4692,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	분할 화면: 영상의 가운데 절반이 프레임의 왼쪽 절반을 채움
 	Split Screen Right	분할 화면 오른쪽
 	Split screen: the middle half of the picture fills the right half of the frame	분할 화면: 영상의 가운데 절반이 프레임의 오른쪽 절반을 채움
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	듀오톤
+	Gradient Map	그레이디언트 맵
+	Night Vision	야간 투시
+	Midtone Color	중간 톤 색상
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	주사선 강도
@@ -4698,6 +4723,13 @@
 	Lower Threshold	하한 임계값
 	Upper Threshold	상한 임계값
 	Ascending	오름차순
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	스타버스트
+	Diffraction	회절
+	Light Trails	빛 궤적
+	Trail Length	궤적 길이
+	Neon	네온
+	Hue Drift	색조 드리프트
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	시간적 노이즈 제거
 	Frames Each Side	양쪽 프레임 수
@@ -4849,6 +4881,8 @@
 	24-bit	24비트
 	32-bit float	32비트 부동 소수점
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	글리치 팝
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	데이터모시
 	Residual	잔차
@@ -4857,6 +4891,11 @@
 	Encode Resolution	인코딩 해상도
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	빠른 글리치
+	Kaleidoscope Mirror	만화경 미러
+	Glitch Amount	글리치 양
+	Channel Shift	채널 이동
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	데이터모시 블룸
 	Start Time (seconds)	시작 시간(초)
@@ -5977,3 +6016,62 @@
 	Show origins	출처 표시
 	HLS ABR ladder	HLS ABR 래더
 	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 래더: H.264 1080p, 720p, 480p, 360p(6, 3, 1.5, 0.8 Mbps), AAC 160 kbps, 6초 세그먼트. 시퀀스보다 높은 해상도는 제외됩니다
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	전체 화면 재생 디스플레이
+	Warn when free space is below	여유 공간이 다음보다 적으면 경고
+	When a camera card is inserted	카메라 카드를 삽입하면
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	흰색, 윤곽선
+	White on a dark box	어두운 상자 위 흰색
+	Yellow, outlined	노란색, 윤곽선
+	Make Captions	자막 만들기
+	Transcribing…	기록하는 중…
+	{count} captions	자막 {count}개
+	No captions yet	아직 자막이 없습니다
+	Make Quick Clip Captions	빠른 클립 자막 만들기
+	Quick Clip Caption Style	빠른 클립 자막 스타일
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 가속: 이 GPU에서 사용 가능 (실험적)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 가속: CPU만 사용 (ROCm 런타임을 사용할 수 없음)
+	ROCm runtime: {version}	ROCm 런타임: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	상태: 설치되지 않음. 런타임이 꺼져 있습니다.
+	Status: installed and off.	상태: 설치됨, 꺼짐.
+	Status: running.	상태: 실행 중.
+	I understand the warning above and want to use the runtime.	위 경고를 이해했으며 런타임을 사용하겠습니다.
+	No sound folder	소리 폴더 없음
+	Search sounds	소리 검색
+	Place at playhead	재생 헤드에 배치
+	{n} sounds loaded.	소리 {n}개를 불러왔습니다.
+	{n} sounds were refused (first: {id}: {reason}).	소리 {n}개가 거부되었습니다(첫 번째: {id}: {reason}).
+	{n} sounds	소리 {n}개
+	Licence: {spdx}	라이선스: {spdx}
+	Source: {source}	출처: {source}
+	Credit: {credit}	크레딧: {credit}
+	Sound Effects	사운드 효과
+	No style folder	스타일 폴더 없음
+	No style	스타일 없음
+	Open styles…	스타일 열기…
+	{n} styles loaded.	스타일 {n}개를 불러왔습니다.
+	{n} styles were refused (first: {folder}: {message}).	스타일 {n}개가 거부되었습니다(첫 번째: {folder}: {message}).
+	Roles: {roles}	역할: {roles}
+	Stream Copy	스트림 복사
+	Stream Copy failed.	스트림 복사에 실패했습니다.
+	Bit-exact	비트 단위 동일
+	Compatible	호환
+	MPEG-TS profile	MPEG-TS 프로필
+	Preserve	유지
+	Verify	확인
+	Copying…	복사 중…
+	Cancelling…	취소 중…
+	Guarantee	보장
+	Multiplex	멀티플렉스
+	Service name	서비스 이름
+	Service provider	서비스 제공자
+	Timestamps	타임스탬프
+	HSL Qualifier	HSL 한정자
+	Lightness Min	최소 밝기
+	Lightness Max	최대 밝기
+	Keep Selection	선택 유지
+	Remove Selection	선택 제거
+	Matte View	매트 보기
