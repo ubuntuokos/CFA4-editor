@@ -122,3 +122,37 @@ def test_parity_style_sheets_are_unchanged(kind: str) -> None:
         pytest.skip(f"Qt not loadable: {e}")
     digest = hashlib.sha256(theme.style_sheet(theme.BY_KIND[kind]).encode()).hexdigest()
     assert digest == PARITY_STYLE_SHEET[kind]
+
+
+# DS3: panels already moved onto the design system's tokens. A panel is added here in the PR that migrates it, and
+# the DS4 guard then takes over for every file; until then this keeps a migrated panel from slipping back.
+MIGRATED_PANELS = ("panels/timeline.py",)
+LITERAL_COLOUR = re.compile(
+    r"""["']\#[0-9a-fA-F]{3,8}["']"""  # "#rrggbb"
+    r"|QColor\(\s*(?:0[xX][0-9a-fA-F]+|\d+)\s*,"  # QColor(r, g, b[, a]) with number literals (decimal or 0x..)
+    r"|Qt\.GlobalColor\.\w+|Qt\.(?:white|black|red|green|blue|yellow|gray|darkGray|lightGray|transparent)\b"
+)
+
+
+@pytest.mark.parametrize("panel", MIGRATED_PANELS)
+def test_migrated_panels_have_no_literal_colours(panel: str) -> None:
+    src = (Path(T.__file__).resolve().parents[1] / panel).read_text(encoding="utf-8")
+    hits = [(n, line.strip()) for n, line in enumerate(src.splitlines(), 1) if not line.lstrip().startswith("#") and LITERAL_COLOUR.search(line)]
+    assert not hits, f"{panel} has literal colours (use theme tokens or cfa4_qt.design.content): {hits[:5]}"
+
+
+def test_content_colours() -> None:
+    from cfa4_qt.design import content as C
+
+    hexes = {n: v for n, v in vars(C).items() if isinstance(v, str) and v.startswith("#")}
+    assert hexes and all(HEX.match(v) for v in hexes.values()), [n for n, v in hexes.items() if not HEX.match(v)]
+    rgba = {n: v for n, v in vars(C).items() if isinstance(v, tuple) and len(v) == 4 and all(isinstance(x, int) for x in v)}
+    assert rgba and all(all(0 <= x <= 255 for x in v) for v in rgba.values())
+    assert len(C.LABEL_COLORS) == 16 and all(HEX.match(v) for v in C.LABEL_COLORS.values())
+    assert len(C.DUPLICATE_FRAME_COLORS) == 10 and all(HEX.match(v) for v in C.DUPLICATE_FRAME_COLORS)
+
+
+def test_content_needs_no_qt() -> None:
+    code = "import sys, cfa4_qt.design.content; sys.exit('PySide6' in sys.modules)"
+    src = Path(T.__file__).resolve().parents[2]
+    assert subprocess.run([sys.executable, "-c", code], cwd=src, check=False).returncode == 0
