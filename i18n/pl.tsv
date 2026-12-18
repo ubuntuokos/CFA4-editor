@@ -4902,6 +4902,14 @@ export.summary	Low	niska
 	Kaleidoscope Mirror	Lustro kalejdoskopu
 	Glitch Amount	Siła glitcha
 	Channel Shift	Przesunięcie kanałów
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapowanie tonów
+	Source Peak	Szczyt źródła
+	Hue Preservation	Zachowanie odcienia
+	Highlight Desaturation	Desaturacja świateł
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmowy
+	Soft Filmic	Miękki filmowy
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Rozkwit datamosh
 	Start Time (seconds)	Czas rozpoczęcia (sekundy)

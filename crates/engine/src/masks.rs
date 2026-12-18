@@ -129,7 +129,7 @@ pub fn path_to_json(p: &MaskPath) -> Value {
 }
 
 /// Resolve the target clip (and its source size in pixels).
-fn target_clip(s: &Session, p: &Value) -> Result<ClipId> {
+pub(crate) fn target_clip(s: &Session, p: &Value) -> Result<ClipId> {
     if let Some(c) = clip_p(p, "clip") {
         return Ok(c);
     }

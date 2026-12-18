@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QHBoxLayout, QLabel, QMainWindow, QPushButton, QSplitter, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
@@ -15,6 +16,7 @@ from .backend import Backend, BackendError
 from .dashboard import DashboardPage
 from .detail import TaskPanel
 from .dialogs import AssignDialog, NewPersonDialog, NewTaskDialog
+from .search import SearchPage
 
 PAGE, MAX_PAGES = 500, 100
 CATEGORIES = ("", "planned", "active", "on_hold", "closed", "cancelled")
@@ -70,6 +72,8 @@ class BacklotWindow(QMainWindow):
         split.addWidget(left)
         split.addWidget(self.panel)
         split.setSizes([520, 480])
+        self.tasks_page = split
+        self.search = SearchPage(backend)
         self.overview = DashboardPage(backend, "overview")
         self.dashboard = DashboardPage(backend, "production")
         self.drill_filter: dict[str, Any] = {}
@@ -87,13 +91,17 @@ class BacklotWindow(QMainWindow):
         lay.insertWidget(1, self.drill_row)
         self.tabs = QTabWidget()
         self.tabs.setObjectName("backlot.tabs")
-        for page, name in ((self.overview, N_("Overview")), (self.dashboard, N_("Dashboard")), (split, N_("Tasks"))):
+        for page, name in ((self.overview, N_("Overview")), (self.dashboard, N_("Dashboard")), (self.search, N_("Search")), (split, N_("Tasks"))):
             self.tabs.addTab(page, tr(name))
         self.setCentralWidget(self.tabs)
         for page in (self.overview, self.dashboard):
             page.drill.connect(self._drill)
             page.failed.connect(self.say)
         self.overview.open_production.connect(self._open_production)
+        self.search.open_hit.connect(self._open_hit)
+        self.search.failed.connect(self.say)
+        self.find_shortcut = QShortcut(QKeySequence("Ctrl+K"), self)  # the search box, from anywhere in the window
+        self.find_shortcut.activated.connect(self._focus_search)
         self.resize(1100, 640)
 
         self.production.currentIndexChanged.connect(lambda _i: self._production_changed())
@@ -113,6 +121,7 @@ class BacklotWindow(QMainWindow):
         self._load_productions(production_id)
         self.overview.set_production(None)
         self.dashboard.set_production(self.production.currentData())
+        self.search.set_production(self.production.currentData())
         if task_id:
             self.tabs.setCurrentWidget(split)
             self.select(task_id)
@@ -121,7 +130,28 @@ class BacklotWindow(QMainWindow):
     def _production_changed(self) -> None:
         self.set_drill({}, refresh=False)
         self.dashboard.set_production(self.production.currentData())
+        self.search.set_production(self.production.currentData())
         self.refresh()
+
+    def _focus_search(self) -> None:
+        self.tabs.setCurrentWidget(self.search)
+        self.search.focus_text()
+
+    def _open_hit(self, kind: str, ident: str, production_id: object) -> None:
+        """A search hit was opened: a task in the task list, an element as a task filter, a production on its dashboard."""
+        if isinstance(production_id, str) and self.production.currentData() != production_id:
+            index = self.production.findData(production_id)
+            if index >= 0:
+                self.production.setCurrentIndex(index)
+        if kind == "production":
+            self._open_production(ident)
+        elif kind in ("task", "entity"):
+            self.set_drill({"under_entity_id": ident} if kind == "entity" else {})
+            self.tabs.setCurrentWidget(self.tasks_page)
+            if kind == "task":
+                self.select(ident)
+        else:
+            self.say(tr(N_("There is nothing to open for this kind of object.")))
 
     def _refresh_all(self) -> None:
         self.overview.refresh(force=True)
@@ -159,7 +189,7 @@ class BacklotWindow(QMainWindow):
     def ui_state(self) -> dict[str, Any]:
         return {"production_id": self.production.currentData(), "tasks": list(self._items), "mine": self.mine.isChecked(),
                 "overdue": self.overdue.isChecked(), "category": self.category.currentData(), "panel": self.panel.ui_state(),
-                "drill": self.drill_filter, "dashboard": self.dashboard.ui_state(), "overview": self.overview.ui_state()}
+                "drill": self.drill_filter, "dashboard": self.dashboard.ui_state(), "overview": self.overview.ui_state(), "search": self.search.ui_state()}
 
     def _load_productions(self, wanted: str | None) -> None:
         try:

@@ -4905,6 +4905,14 @@ export.summary	Low	nizka
 	Kaleidoscope Mirror	Kalejdoskopsko zrcalo
 	Glitch Amount	Moč motnje
 	Channel Shift	Zamik kanalov
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Preslikava tonov
+	Source Peak	Vrh vira
+	Hue Preservation	Ohranjanje odtenka
+	Highlight Desaturation	Razbarvanje svetlih tonov
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmski
+	Soft Filmic	Mehki filmski
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh razcvet
 	Start Time (seconds)	Začetni čas (sekunde)

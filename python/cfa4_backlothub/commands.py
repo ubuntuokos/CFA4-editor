@@ -27,6 +27,7 @@ from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
 from .dashboard import handlers as dh
+from .search import handlers as sh
 from .task import handlers as th
 from .workflow import generated as wf_generated
 from .workflow import service as wf
@@ -645,6 +646,21 @@ COMMANDS: dict[str, Command] = {
                 (Param("id", "uuid", True),), dh.layout_delete),
         Command("backlot.dashboard.layout.set_default", "command.backlot.dashboard.layout.set_default", ("Dashboard", "Views", "Default"),
                 (Param("id", "uuid", True),), dh.layout_set_default),
+        # ---- Search (step 7, G2-07 section 7)
+        Command("backlot.search.query", "command.backlot.search.query", ("Search", "Query"),
+                (Param("text", "str"), Param("types", "array"), Param("production_id", "uuid"), Param("where", "json"), Param("sort", "array"),
+                 Param("limit", "int"), Param("after", "str"), Param("include_retired", "bool"), Param("facets", "bool")), sh.query, modifies=False),
+        Command("backlot.search.types", "command.backlot.search.types", ("Search", "Types"), (), sh.types, modifies=False),
+        Command("backlot.search.related", "command.backlot.search.related", ("Search", "Related"),
+                (Param("type", "str", True), Param("id", "uuid", True)), sh.related, modifies=False),
+        Command("backlot.search.saved.list", "command.backlot.search.saved.list", ("Search", "Saved", "List"),
+                (Param("production_id", "uuid"),), sh.saved_list, modifies=False),
+        Command("backlot.search.saved.save", "command.backlot.search.saved.save", ("Search", "Saved", "Save"),
+                (Param("name", "str", True), Param("query", "json", True), Param("production_id", "uuid"), Param("shared", "bool"), Param("id", "uuid"), Param("row_version", "int")), sh.saved_save),
+        Command("backlot.search.saved.delete", "command.backlot.search.saved.delete", ("Search", "Saved", "Delete"),
+                (Param("id", "uuid", True),), sh.saved_delete),
+        Command("backlot.search.saved.run", "command.backlot.search.saved.run", ("Search", "Saved", "Run"),
+                (Param("id", "uuid", True), Param("limit", "int"), Param("after", "str"), Param("facets", "bool")), sh.saved_run, modifies=False),
         Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
                 (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),

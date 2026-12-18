@@ -4904,6 +4904,14 @@ export.summary	Low	madal
 	Kaleidoscope Mirror	Kaleidoskoobipeegel
 	Glitch Amount	Tõrke tugevus
 	Channel Shift	Kanalite nihe
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Toonivastendus
+	Source Peak	Allika tipp
+	Hue Preservation	Tooni säilitamine
+	Highlight Desaturation	Heledate alade küllastuse vähendamine
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmilik
+	Soft Filmic	Pehme filmilik
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamoshi õitsemine
 	Start Time (seconds)	Algusaeg (sekundites)

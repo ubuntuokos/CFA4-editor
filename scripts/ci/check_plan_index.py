@@ -15,27 +15,40 @@ The project register is `docs/plans/README.md`. This check fails when:
      list (the list only shrinks; a project merges its files and removes their lines). A `--base`
      that names no commit is an error; a base commit without a register is the first rollout.
 
-    python3 scripts/ci/check_plan_index.py [--root DIR] [--base GIT-REF]
+    The check also reads `docs/coordination-exceptions.md` (owner exceptions, coordination.md
+    §2.15): when an exception is valid for this check and PR at the current time, the check passes
+    (`--pr N` or the pull request number from the GitHub event). An expired exception does not count.
+
+    python3 scripts/ci/check_plan_index.py [--root DIR] [--base GIT-REF] [--pr NUMBER]
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PLANS = Path("docs/plans")
 REGISTER = PLANS / "README.md"
+EXCEPTIONS = Path("docs/coordination-exceptions.md")
+EXCEPTIONS_HEADING = "## Kivételek"
+CHECK_NAMES = {"cfa4-plan-index", "cargo-check"}
+TIMEZONE = ZoneInfo("Europe/Budapest")
 STATES = {"fut", "vár", "lezárt", "összevonandó", "nincs megadva"}
 ID_FORMAT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ROW = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$")
 PENDING = re.compile(r"^- \[`([^`]+)`\]\(([^)\s]+)\) → `?([^`\s]+)`?\s*$")
 # The first register (plan 1.1) listed pending files without a link; accepted only when reading a base register.
 LEGACY_PENDING = re.compile(r"^- `([^`]+)` → `?([^`\s]+)`?\s*$")
+# Exception target: `#PR`, `<check name>` or `#PR/<check name>` (a slash needs a check name).
+EXCEPTION_TARGET = re.compile(r"^(?:#[0-9]+(?:/[A-Za-z0-9._-]+)?|[A-Za-z0-9][A-Za-z0-9._-]*)$")
 PROJECTS_HEADING = "## Projektek"
 PENDING_HEADING = "## Összevonandó fájlok"
 
@@ -182,10 +195,106 @@ def load_base(root: Path, ref: str) -> Base | str:
     return Base(register=shown.stdout, files=files)
 
 
+@dataclass
+class ExceptionEntry:
+    target: str
+    reason: str
+    owner: str
+    expires: datetime
+    line: int
+
+
+def parse_exceptions(text: str) -> tuple[list[ExceptionEntry], list[str]]:
+    """Read the `## Kivételek` section: one `- target | reason | owner | expiry` line per exception."""
+    entries: list[ExceptionEntry] = []
+    errors: list[str] = []
+    in_section = False
+    for number, line in enumerate(text.splitlines(), start=1):
+        if line.startswith("## "):
+            in_section = line.strip() == EXCEPTIONS_HEADING
+            continue
+        if not in_section or not line.strip():
+            continue
+        if not line.startswith("- "):
+            errors.append(f"{EXCEPTIONS}:{number}: only `- target | reason | owner | expiry` lines belong here")
+            continue
+        parts = [p.strip() for p in line[2:].split("|")]
+        if len(parts) != 4 or not all(parts):
+            errors.append(f"{EXCEPTIONS}:{number}: expected 4 non-empty fields separated by `|`")
+            continue
+        target, reason, owner, expiry_text = parts
+        if not EXCEPTION_TARGET.match(target):
+            errors.append(f"{EXCEPTIONS}:{number}: target {target!r} is not `#PR`, `<check name>` or `#PR/<check name>`")
+            continue
+        try:
+            # An ambiguous repeated local time (DST fall-back) is its first occurrence: fold=0.
+            expires = datetime.strptime(expiry_text, "%Y-%m-%d %H:%M").replace(tzinfo=TIMEZONE, fold=0)
+        except ValueError:
+            errors.append(f"{EXCEPTIONS}:{number}: expiry {expiry_text!r} is not `YYYY-MM-DD HH:MM`")
+            continue
+        entries.append(ExceptionEntry(target=target, reason=reason, owner=owner, expires=expires, line=number))
+    return entries, errors
+
+
+def _target_matches(target: str, check_name: str, pr: int | None) -> bool:
+    if check_name not in CHECK_NAMES:
+        return False
+    if target.startswith("#"):
+        pr_text, _, check_part = target[1:].partition("/")
+        # A PR-scoped exception needs a known, matching PR; without one it does not count.
+        if not pr_text.isdigit() or pr is None or int(pr_text) != pr:
+            return False
+        return check_part == check_name if check_part else True
+    return target == check_name
+
+
+def _utc_instant(value: datetime) -> datetime | None:
+    """The UTC instant of `value`, or None when it falls below year 1 (always in the past)."""
+    try:
+        return value.astimezone(UTC)
+    except OverflowError:
+        return None
+
+
+def valid_exceptions(
+    root: Path, check_name: str, pr: int | None, now: datetime | None = None
+) -> tuple[list[str], list[ExceptionEntry]]:
+    """Return (malformed-line errors, active exceptions) for this check and PR."""
+    path = root / EXCEPTIONS
+    if not path.is_file():
+        return [], []
+    entries, errors = parse_exceptions(path.read_text(encoding="utf-8"))
+    if now is None:
+        now = datetime.now(TIMEZONE)
+    # Compare instants in UTC: equal tzinfo objects would otherwise compare wall times and ignore fold.
+    now_utc = _utc_instant(now)
+    if now_utc is None:
+        return errors, []
+    active = []
+    for e in entries:
+        expires_utc = _utc_instant(e.expires)
+        if expires_utc is not None and expires_utc > now_utc and _target_matches(e.target, check_name, pr):
+            active.append(e)
+    return errors, active
+
+
+def _pr_from_event() -> int | None:
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        return None
+    try:
+        event = json.loads(Path(event_path).read_text(encoding="utf-8"))
+        number = event.get("pull_request", {}).get("number") or event.get("number")
+        return int(number) if number is not None else None
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--base", help="git ref of the PR base; enables the shrink-only check")
+    parser.add_argument("--pr", type=int, help="pull request number for owner exceptions")
     args = parser.parse_args(argv)
     base: Base | None = None
     if args.base:
@@ -195,6 +304,14 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         base = loaded
     errors = check(args.root, base)
+    if errors:
+        pr = args.pr if args.pr is not None else _pr_from_event()
+        exception_errors, active = valid_exceptions(args.root, "cfa4-plan-index", pr)
+        errors.extend(exception_errors)
+        if active and not exception_errors:
+            for entry in active:
+                print(f"plan index: ok (tulajdonosi kivétel, lejár: {entry.expires:%Y-%m-%d %H:%M}, sor {entry.line})")
+            return 0
     for error in errors:
         print(f"::error::{error}" if "GITHUB_ACTIONS" in os.environ else error)
     if errors:

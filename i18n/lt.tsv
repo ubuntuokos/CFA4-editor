@@ -4905,6 +4905,14 @@ export.summary	Low	žema
 	Kaleidoscope Mirror	Kaleidoskopo veidrodis
 	Glitch Amount	Gedimo stiprumas
 	Channel Shift	Kanalų poslinkis
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonų atvaizdavimas
+	Source Peak	Šaltinio smailė
+	Hue Preservation	Atspalvio išsaugojimas
+	Highlight Desaturation	Šviesiųjų tonų blukinimas
+	BT.2390	BT.2390
+	ACES Filmic	ACES kino
+	Soft Filmic	Švelnus kino
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh žydėjimas
 	Start Time (seconds)	Pradžios laikas (sekundės)

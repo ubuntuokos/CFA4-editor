@@ -4904,6 +4904,14 @@ export.summary	Low	låg
 	Kaleidoscope Mirror	Kalejdoskopspegel
 	Glitch Amount	Glitch-mängd
 	Channel Shift	Kanalförskjutning
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonmappning
+	Source Peak	Källans topp
+	Hue Preservation	Bevara nyans
+	Highlight Desaturation	Avmättning av högdagrar
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Mjuk film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomning
 	Start Time (seconds)	Starttid (sekunder)

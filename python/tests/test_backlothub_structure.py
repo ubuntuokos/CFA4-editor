@@ -94,7 +94,7 @@ def test_core_tables_match_the_database(engine: Engine) -> None:
     insp = inspect(engine)
     for name in ("entity_type", "structure_template", "structure_template_rule", "production_structure_rule", "production_entity", "entity_timing", "entity_link"):
         db_cols = {c["name"] for c in insp.get_columns(name, schema="backlot")}
-        assert db_cols == {c.name for c in getattr(t, name).columns}, name
+        assert db_cols - {"search_vector"} == {c.name for c in getattr(t, name).columns}, name  # generated search column (0008)
 
 
 # ------------------------------------------------------------ templates and rules
