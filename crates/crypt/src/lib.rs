@@ -11,6 +11,9 @@
 //! Only audited RustCrypto primitives are used; nothing here is a cipher of our own. A forgotten
 //! password cannot be recovered.
 
+mod cenc_key;
+pub use cenc_key::CencKey;
+
 use std::io::{self, Read, Write};
 
 use aes_gcm::Aes256Gcm;
