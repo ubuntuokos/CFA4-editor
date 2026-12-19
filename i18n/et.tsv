@@ -6129,6 +6129,40 @@ export.summary	Low	madal
 	Clamp	Piirang
 	Wrap	Ümbermähkimine
 	Transparent	Läbipaistev
+	Template tracker	Mallijälgija
+	Production Board	Tootmistahvel
+	Ready for approval	Valmis kinnitamiseks
+	Not ready for approval: {reason}	Pole kinnitamiseks valmis: {reason}
+	Blur Type	Hägustüüp
+	Blur Center	Hägu keskpunkt
+	Best	Parim
+	Text Reveal	Tekstiga paljastus
+	Bold	Paks
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	pikkusele lähedal
+	whole sentences	terved laused
+	few pauses	vähe pause
+	lively	elav
+	keywords	märksõnad
+	Keywords (optional)	Märksõnad (valikuline)
+	Find Clips	Otsi klippe
+	Find stretches of this length in what is said (transcribes the clip first)	Otsib öeldust selle pikkusega lõike (transkribeerib klipi esmalt)
+	Clip Suggestions	Klipisoovitused
+	Play	Esita
+	Use This Clip	Kasuta seda klippi
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Jäta kiirklipist alles ainult see lõik (Võta tagasi toob ülejäänu tagasi)
+	{count} suggestions	{count} soovitust
+	No stretch of this length was found: try another length	Selle pikkusega lõiku ei leitud: proovi teist pikkust
+	Looking for clips…	Klippide otsimine…
+	Clip kept. Undo brings the whole video back.	Klipp jäeti alles. Võta tagasi toob kogu video tagasi.
+	The clip changed: find clips again	Klipp muutus: otsi klippe uuesti
+	Suggest Quick Clips	Soovita kiirklippe
+	Use Clip Suggestion	Kasuta klipisoovitust
+	Debugging	Silumine
+	Information	Teave
+	Log level	Logitase
+	Logs and Diagnostics	Logid ja diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mootor kirjutab oma logi andmekataloogi kausta Logs, üks fail päevas, säilitatakse 14 päeva. Keskkonnamuutuja RUST_LOG, kui see on määratud, tühistab selle taseme.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakett kirjutatud: {path} ({files} faili). CFA4 ei saada seda kuhugi.
 	CFA4 editor	CFA4 redaktor
@@ -6144,8 +6178,4 @@ export.summary	Low	madal
 	not found on this computer	ei leitud sellest arvutist
 	not known	teadmata
 	not part of this build	ei kuulu sellesse järku
-	Logs and Diagnostics	Logid ja diagnostika
-	Log level	Logitase
-	Information	Teave
-	Debugging	Silumine
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mootor kirjutab oma logi andmekausta kausta Logs, üks fail päevas, säilitatakse 14 päeva. Keskkonnamuutuja RUST_LOG, kui see on määratud, tühistab selle taseme.

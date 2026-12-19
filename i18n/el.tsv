@@ -6129,6 +6129,40 @@ export.summary	Low	χαμηλή
 	Clamp	Περιορισμός
 	Wrap	Αναδίπλωση
 	Transparent	Διαφανές
+	Template tracker	Παρακολούθηση προτύπου
+	Production Board	Πίνακας παραγωγής
+	Ready for approval	Έτοιμο για έγκριση
+	Not ready for approval: {reason}	Δεν είναι έτοιμο για έγκριση: {reason}
+	Blur Type	Τύπος θαμπώματος
+	Blur Center	Κέντρο θαμπώματος
+	Best	Καλύτερη
+	Text Reveal	Αποκάλυψη με κείμενο
+	Bold	Έντονα
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	κοντά στη διάρκεια
+	whole sentences	ολόκληρες προτάσεις
+	few pauses	λίγες παύσεις
+	lively	ζωντανό
+	keywords	λέξεις-κλειδιά
+	Keywords (optional)	Λέξεις-κλειδιά (προαιρετικά)
+	Find Clips	Εύρεση κλιπ
+	Find stretches of this length in what is said (transcribes the clip first)	Αναζητά τμήματα αυτής της διάρκειας σε όσα λέγονται (πρώτα μεταγράφει το κλιπ)
+	Clip Suggestions	Προτάσεις κλιπ
+	Play	Αναπαραγωγή
+	Use This Clip	Χρήση αυτού του κλιπ
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Διατήρηση μόνο αυτού του τμήματος του γρήγορου κλιπ (η Αναίρεση επαναφέρει τα υπόλοιπα)
+	{count} suggestions	{count} προτάσεις
+	No stretch of this length was found: try another length	Δεν βρέθηκε τμήμα αυτής της διάρκειας: δοκιμάστε άλλη διάρκεια
+	Looking for clips…	Αναζήτηση κλιπ…
+	Clip kept. Undo brings the whole video back.	Το κλιπ διατηρήθηκε. Η Αναίρεση επαναφέρει ολόκληρο το βίντεο.
+	The clip changed: find clips again	Το κλιπ άλλαξε: αναζητήστε ξανά κλιπ
+	Suggest Quick Clips	Πρόταση γρήγορων κλιπ
+	Use Clip Suggestion	Χρήση πρότασης κλιπ
+	Debugging	Αποσφαλμάτωση
+	Information	Πληροφορίες
+	Log level	Επίπεδο καταγραφής
+	Logs and Diagnostics	Αρχεία καταγραφής και διαγνωστικά
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει το αρχείο καταγραφής της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, με διατήρηση 14 ημερών. Η μεταβλητή περιβάλλοντος RUST_LOG, όταν οριστεί, παρακάμπτει αυτό το επίπεδο.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Το πακέτο γράφτηκε: {path} ({files} αρχεία). Το CFA4 δεν το στέλνει πουθενά.
 	CFA4 editor	Επεξεργαστής CFA4
@@ -6145,7 +6179,4 @@ export.summary	Low	χαμηλή
 	not known	άγνωστη
 	not part of this build	δεν περιλαμβάνεται σε αυτήν την έκδοση
 	Logs and Diagnostics	Αρχεία καταγραφής και διάγνωση
-	Log level	Επίπεδο καταγραφής
-	Information	Πληροφορίες
-	Debugging	Αποσφαλμάτωση
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει την καταγραφή της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, για 14 ημέρες. Η μεταβλητή περιβάλλοντος RUST_LOG, αν οριστεί, αντικαθιστά αυτό το επίπεδο.

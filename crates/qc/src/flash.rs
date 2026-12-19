@@ -17,7 +17,7 @@ pub const WINDOW_MS: f64 = 1000.0;
 const FALLBACK_MS: f64 = 40.0;
 
 /// A stretch with too many flashes.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FlashRun {
     pub first: u64,
     pub start_ms: Option<f64>,

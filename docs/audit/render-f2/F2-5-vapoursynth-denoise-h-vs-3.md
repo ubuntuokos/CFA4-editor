@@ -1,5 +1,7 @@
 # F2-5: VapourSynth zajszűrés (H-VS-3) az FFmpeg legjobb szűrőjéhez képest, és a licenc-döntési pont
 
+> **Javítás (2026-12-19):** a VapourSynth-oldali számok tartománytévesztés (limited/full) miatt hibásak voltak; a javított eredmény és a következtetés az [F2-7](F2-7-vapoursynth-javitas-es-forrasok.md) jelentésben van. Ez a jelentés az F2-7-ig tévesen szerepelt.
+
 **Dátum:** 2026-12-13 · **Állapot:** JÓVÁHAGYVA (István, 2026-12-13), változatlan tartalommal. A licencpont 1. kérdésére (mérés kizárólag mérési célra, eldobható környezetben; D1-ben GPL-2.0-only esetén a komponens kizárt marad) István a „jóváhagyom, mehet” válasszal igent mondott. Jelleg: mérés, nem integrációs döntés (D1 dönt).
 **Jelleg:** mérés, nem integrációs döntés (D1 dönt). Az előregisztráció (2026-11-23) VapourSynth sorát nem módosítja.
 

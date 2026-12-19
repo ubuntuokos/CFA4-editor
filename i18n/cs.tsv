@@ -6127,6 +6127,40 @@ export.summary	Low	nízká
 	Clamp	Oříznutí
 	Wrap	Zalomení
 	Transparent	Průhledné
+	Template tracker	Sledování šablony
+	Production Board	Tabule produkce
+	Ready for approval	Připraveno ke schválení
+	Not ready for approval: {reason}	Není připraveno ke schválení: {reason}
+	Blur Type	Typ rozostření
+	Blur Center	Střed rozostření
+	Best	Nejlepší
+	Text Reveal	Odhalení textem
+	Bold	Tučné
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blízko délce
+	whole sentences	celé věty
+	few pauses	málo pauz
+	lively	živé
+	keywords	klíčová slova
+	Keywords (optional)	Klíčová slova (volitelné)
+	Find Clips	Najít klipy
+	Find stretches of this length in what is said (transcribes the clip first)	Hledá úseky této délky v tom, co zazní (nejprve klip přepíše)
+	Clip Suggestions	Návrhy klipů
+	Play	Přehrát
+	Use This Clip	Použít tento klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Ponechat z rychlého klipu jen tento úsek (Zpět vrátí zbytek)
+	{count} suggestions	Návrhy: {count}
+	No stretch of this length was found: try another length	Úsek této délky nebyl nalezen: zkuste jinou délku
+	Looking for clips…	Hledání klipů…
+	Clip kept. Undo brings the whole video back.	Klip ponechán. Zpět vrátí celé video.
+	The clip changed: find clips again	Klip se změnil: vyhledejte klipy znovu
+	Suggest Quick Clips	Navrhnout rychlé klipy
+	Use Clip Suggestion	Použít návrh klipu
+	Debugging	Ladění
+	Information	Informace
+	Log level	Úroveň protokolu
+	Logs and Diagnostics	Protokoly a diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Balíček zapsán: {path} ({files} souborů). CFA4 ho nikam neodesílá.
 	CFA4 editor	Editor CFA4
@@ -6142,8 +6176,4 @@ export.summary	Low	nízká
 	not found on this computer	na tomto počítači nenalezeno
 	not known	neznámá
 	not part of this build	není součástí tohoto sestavení
-	Logs and Diagnostics	Protokoly a diagnostika
-	Log level	Úroveň protokolu
-	Information	Informace
-	Debugging	Ladění
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datové složce, jeden soubor denně, uchovávaný 14 dní. Proměnná prostředí RUST_LOG, je-li nastavena, tuto úroveň přepíše.

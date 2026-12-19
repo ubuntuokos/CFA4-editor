@@ -540,10 +540,56 @@ Szabályok:
 
 Az F2 (motor: modellbővítés, ASS/SSA olvasó-író fuzzal, kiegészítő tár, veszteségjelentés, revízióellenőrzött parancsok) csak a jelen specifikáció jóváhagyása után indul (R1.1, R1.2).
 
+## 17. F3 specifikáció: Qt6 felület és külön indítható feliratozó (2026-12-19)
+
+**Állapot:** jóváhagyva (István, 2026-12-19)
+**Dátum:** 2026-12-19 · **Alap:** FINAL 1.2 §10 (F3), F1 specifikáció (16. fejezet), D1, D5, AC-13–AC-15, AC-25, AC-26
+**Belépési feltétel:** F2 (motor) kész: #630, #698, #820, #834, #936 beolvasztva, #978 (F2.5) Ready for review.
+
+### 1. Mi van már (ellenőrizve a `main`-en, 2026-12-19)
+
+- `python/cfa4_qt/panels/text.py` (882 sor): `TextPanel` három lappal: `TranscriptTab`, `CaptionsTab`, `GraphicsTab`.
+- `python/cfa4_qt/panels/caption_properties.py` (134 sor): a feliratsáv tulajdonságai.
+- A motorparancsok (`captions.*`, `text.inspect`) készek; az F2 óta van `captions.changes`, revíziók és `Format::Ass`.
+- Nincs: az új modellmezők (stílusnév, réteg, szereplő, review-állapot, szó-időzítés) felülete, ASS/SSA megnyitás és veszteségjelentés a felületen, külön indítható feliratozó.
+- Nem ellenőriztem még: a `test_text_panel` futását (F0 nyitott tétele), és hogy a `cfa4-cli serve` a videószerkesztő-projekt nélkül, feliratdokumentummal elindítható-e (az F3.0 lépés dönti el).
+
+### 2. Lépések (egy lépés = egy PR, egy téma)
+
+| Lépés | Tartalom | Átvételi feltétel |
+|---|---|---|
+| F3.0 | **Előfeltétel-ellenőrzés:** `test_text_panel` és a Qt-tesztek futtatása a jelenlegi `main`-en; a `cfa4-cli serve` indítása üres projekttel feliratszerkesztéshez; eredmény jelentésként a tervfájl fejezetében | Mért eredmény; ha a külön indítás motoroldali változást kér, az F3.5 előtt külön, jóváhagyott lépés |
+| F3.1 | **Captions lap bővítése:** stílusnév és réteg oszlop, szereplő, review-állapot (Draft/Approved…), szerkesztészár; minden elem automatizálási azonosítóval (AC-25) | A meglévő `captions.*` parancsokon át; új parancs csak ha hiányzik; Qt-teszt az új oszlopokra |
+| F3.2 | **Formátum megnyitás/mentés a felületen:** ASS/SSA beolvasás és írás a fájlpárbeszédből, a `losses` és a figyelmeztetések megjelenítése (AC-02); az átfedő események vágásának jelzése | Veszteségjelentés látható, nem csendes |
+| F3.3 | **Stílusszerkesztő:** a sáv `NamedStyle` listája (betűtípus, méret, szín, igazítás, perem, margó), cue–stílus hozzárendelés | A stílus a motorban él, a felület csak parancsot hív (AC-14) |
+| F3.4 | **Konfliktuskezelés a felületen:** a `CONFLICT_STALE_REVISION` hiba és a `captions.changes` lista megjelenítése, választás: újratöltés / saját változat megtartása (a kötelező `expectedRevision` a külső belépéseknél itt kapcsol be) | AC-16; a CLI/MCP kötelezővé tétele csak ezzel együtt |
+| F3.5 | **Külön indítható Feliratozó (D1):** saját menübejegyzés, ikon, ablak és fájltársítás (`.ass .ssa .srt .vtt`), a videószerkesztő-projekt megnyitása nélkül; ugyanaz a motor, modell, parancsok és beállítások (VISION 2.7); indítás az ADR 0014 (`cfa4-launcher`) szerint, ha az AL-1 elkészült, addig a `cfa4` saját indítási módjával | AC-13, AC-14; a döntést (külön programfájl vagy `cfa4` indítási mód) az F3.0 eredménye után hozom ide jóváhagyásra |
+| F3.6 | **Átadás oda-vissza:** a feliratozóból a CFA4-be és vissza egy lépésben, cue-azonosság (`cue_uuid`), stílus és revízió megőrzésével | AC-15 |
+| F3.7 | **Paritás az örökölt feliratozóval:** tételes összevetés a `docs/captions.md` parancsaival és a `docs/qt-parity.md` sorával; az egui/örökölt felület törlése nem része (külön tulajdonosi jóváhagyás) | AC-26 |
+
+Az i18n (R5.8): minden új felirat az `i18n/<nyelv>.tsv`-be kerül, csak a saját sorokkal (R1.10); a magyar nyelv hiánya nem blokkol kiadást (D4).
+
+### 3. Nem része az F3-nak
+
+NLE-kötés, vágáskövetés és QC (F4); ASR, fordítás, OCR, narráció (F5); karaoke és vizuális ASS-eszközök (F6); beágyazás és beégetés exportja (F7); a régi felület eltávolítása.
+
+### 4. Kockázatok
+
+- A Qt-tesztek jelenleg nem blokkolnak, és az F0 óta nem futtattam őket; az F3.0 ezt rögzíti, mielőtt UI-t építek.
+- A külön indítás (F3.5) érintheti a közös indítót (ADR 0014, AL-1) vagy a `cfa4-cli serve`-t; átfedés esetén jelzem, és az érintett részen nem dolgozom tovább (R1.4).
+- Új UI-munka Qt6/PySide6-ban készül (R5.7), az egui csak hibajavítást kap.
+
+### 5. Döntés István számára
+
+1. **Jóváhagyod ezt az F3 specifikációt** (lépéssorrend F3.0–F3.7)? A sorrendet ajánlom: előbb a CFA4-en belüli Captions lap (F3.1–F3.4), utána a külön indítás (F3.5), mert az előbbi nem függ az indítótól.
+2. Ha a sorrendet cserélnéd (a külön indítható alkalmazás előre), jelezd; ez a terv szerint jóváhagyást igénylő módosítás (R1.2).
+
+Nyitott PR-ok száma jelenleg 45 (R1.11, 30 fölött): az F3.0-t a jóváhagyásoddal indítom, mint a projekt már jóváhagyott fázisát.
+
 ## Változásnapló
 
 | Dátum | Változás | Jóváhagyás |
 |---|---|---|
 | 2026-12-12 | 15. fejezet: az F0 audit jelentése (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |
-
 | 2026-12-12 | 16. fejezet: az F1 specifikáció (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |
+| 2026-12-19 | 17. fejezet: az F3 specifikáció (a jóváhagyott szöveg; a címsorszintek eggyel mélyebbek, az állapotsor „jóváhagyva”-ra változott) | István, 2026-12-19 |

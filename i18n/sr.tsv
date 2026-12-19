@@ -6127,6 +6127,40 @@ export.summary	Low	низак
 	Clamp	Ограничи
 	Wrap	Омотај
 	Transparent	Провидно
+	Template tracker	Праћење шаблона
+	Production Board	Производна табла
+	Ready for approval	Спремно за одобрење
+	Not ready for approval: {reason}	Није спремно за одобрење: {reason}
+	Blur Type	Врста замућења
+	Blur Center	Средиште замућења
+	Best	Најбоља
+	Text Reveal	Откривање текстом
+	Bold	Подебљано
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близу дужине
+	whole sentences	целе реченице
+	few pauses	мало пауза
+	lively	живахно
+	keywords	кључне речи
+	Keywords (optional)	Кључне речи (опционо)
+	Find Clips	Пронађи клипове
+	Find stretches of this length in what is said (transcribes the clip first)	Тражи делове ове дужине у изговореном (прво транскрибује клип)
+	Clip Suggestions	Предлози клипова
+	Play	Пусти
+	Use This Clip	Користи овај клип
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Задржи само овај део брзог клипа (Опозови враћа остатак)
+	{count} suggestions	Предлози: {count}
+	No stretch of this length was found: try another length	Није пронађен део ове дужине: пробајте другу дужину
+	Looking for clips…	Тражење клипова…
+	Clip kept. Undo brings the whole video back.	Клип је задржан. Опозови враћа цео видео.
+	The clip changed: find clips again	Клип се променио: поново потражите клипове
+	Suggest Quick Clips	Предложи брзе клипове
+	Use Clip Suggestion	Користи предлог клипа
+	Debugging	Отклањање грешака
+	Information	Информације
+	Log level	Ниво дневника
+	Logs and Diagnostics	Дневници и дијагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Језгро уписује свој дневник у фасциклу Logs у директоријуму података, једна датотека дневно, чува се 14 дана. Променљива окружења RUST_LOG, ако је постављена, надјачава овај ниво.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакет је уписан: {path} ({files} датотека). CFA4 га нигде не шаље.
 	CFA4 editor	CFA4 уређивач
@@ -6142,8 +6176,4 @@ export.summary	Low	низак
 	not found on this computer	није пронађено на овом рачунару
 	not known	непознато
 	not part of this build	није део ове верзије
-	Logs and Diagnostics	Дневници и дијагностика
-	Log level	Ниво дневника
-	Information	Информације
-	Debugging	Отклањање грешака
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Мотор уписује дневник у фасциклу Logs у фасцикли података, по једна датотека дневно, чува се 14 дана. Променљива окружења RUST_LOG, ако је постављена, надјачава овај ниво.

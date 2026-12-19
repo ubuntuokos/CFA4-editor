@@ -6129,6 +6129,40 @@ export.summary	Low	låg
 	Clamp	Begränsa
 	Wrap	Slå runt
 	Transparent	Transparent
+	Template tracker	Mallspårare
+	Production Board	Produktionstavla
+	Ready for approval	Redo för godkännande
+	Not ready for approval: {reason}	Inte redo för godkännande: {reason}
+	Blur Type	Oskärpetyp
+	Blur Center	Oskärpecentrum
+	Best	Bäst
+	Text Reveal	Textavslöjande
+	Bold	Fet
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	nära längden
+	whole sentences	hela meningar
+	few pauses	få pauser
+	lively	livlig
+	keywords	nyckelord
+	Keywords (optional)	Nyckelord (valfritt)
+	Find Clips	Hitta klipp
+	Find stretches of this length in what is said (transcribes the clip first)	Söker avsnitt av den här längden i det som sägs (transkriberar klippet först)
+	Clip Suggestions	Klippförslag
+	Play	Spela upp
+	Use This Clip	Använd det här klippet
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behåll bara det här avsnittet av snabbklippet (Ångra hämtar tillbaka resten)
+	{count} suggestions	{count} förslag
+	No stretch of this length was found: try another length	Inget avsnitt av den här längden hittades: prova en annan längd
+	Looking for clips…	Söker efter klipp…
+	Clip kept. Undo brings the whole video back.	Klippet behölls. Ångra hämtar tillbaka hela videon.
+	The clip changed: find clips again	Klippet har ändrats: sök efter klipp igen
+	Suggest Quick Clips	Föreslå snabbklipp
+	Use Clip Suggestion	Använd klippförslag
+	Debugging	Felsökning
+	Information	Information
+	Log level	Loggnivå
+	Logs and Diagnostics	Loggar och diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg till mappen Logs i datakatalogen, en fil per dag, sparas i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketet skrevs: {path} ({files} filer). CFA4 skickar det inte någonstans.
 	CFA4 editor	CFA4-redigerare
@@ -6144,8 +6178,4 @@ export.summary	Low	låg
 	not found on this computer	hittades inte på den här datorn
 	not known	okänd
 	not part of this build	ingår inte i det här bygget
-	Logs and Diagnostics	Loggar och diagnostik
-	Log level	Loggnivå
-	Information	Information
-	Debugging	Felsökning
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg i mappen Logs i datamappen, en fil per dag, sparad i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.

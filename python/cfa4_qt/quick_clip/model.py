@@ -1,4 +1,5 @@
-"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and framing, F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §3, §5).
+"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and framing, F3 clip suggestions, F4
+Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2–§5).
 
 Everything shown in the quick-mode window comes from the engine's ``quickClip.state``; this module
 turns that reply into plain values (a malformed or hostile reply gives an empty state, never an
@@ -41,6 +42,19 @@ SPLIT_LAYOUTS: dict[str, str] = {
     "stacked": N_("Top and bottom"),
     "sideBySide": N_("Side by Side"),
 }
+# the target lengths of the clip suggestions in seconds (the engine's quick_clip_suggest::LENGTHS),
+# the default first
+SUGGEST_LENGTHS: tuple[int, ...] = (30, 15, 60)
+# why a stretch is suggested (the engine's reason codes), in the engine's order
+SUGGEST_REASONS: dict[str, str] = {
+    "length": N_("close to the length"),
+    "boundaries": N_("whole sentences"),
+    "flow": N_("few pauses"),
+    "energy": N_("lively"),
+    "keywords": N_("keywords"),
+}
+# at most this many keywords go to the engine (its limit)
+MAX_KEYWORDS = 32
 DEFAULT_ZONE = "tiktok"
 # files the window takes from a drop or the Open dialog; anything else is left to the engine,
 # which says what it cannot read
@@ -100,6 +114,23 @@ class CaptionLine:
 
 
 @dataclass(frozen=True)
+class Suggestion:
+    """One clip suggestion (``quickClip.suggestClips``): a stretch of the quick clip and why."""
+
+    rank: int
+    start: int
+    end: int
+    score: int
+    text: str
+    reasons: tuple[str, ...]
+    keyword_hits: tuple[str, ...]
+
+    @property
+    def duration(self) -> int:
+        return self.end - self.start
+
+
+@dataclass(frozen=True)
 class QuickState:
     """A ``quickClip.state`` reply."""
 
@@ -117,6 +148,8 @@ class QuickState:
     captions: tuple[CaptionLine, ...] = ()
     # what the quick clip's Auto Reframe follows: "face", "saliency", or None without Auto Reframe
     reframe_subject: str | None = None
+    # the media of the quick clip's sound that has no transcript yet (clip suggestions need one)
+    untranscribed: tuple[int, ...] = ()
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -161,6 +194,9 @@ def parse_state(result: Any) -> QuickState:
         caption_style=style,
         captions=captions,
         reframe_subject=subject if (subject := result.get("reframeSubject")) in ("face", "saliency") else None,
+        untranscribed=tuple(
+            i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
+        ),
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -309,3 +345,44 @@ def face_model_plan(record: Any) -> str:
     if record.get("installed") is True:
         return "ready"
     return "download" if record.get("downloadAvailable") is True else "unavailable"
+
+
+def suggest_request(length: int, keywords: str) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.suggestClips`` request: a known target length (anything else: the default)
+    and the keywords typed, split at commas and spaces (at most the engine's limit)."""
+    params: dict[str, Any] = {"length": length if length in SUGGEST_LENGTHS else SUGGEST_LENGTHS[0]}
+    words: list[str] = []
+    for w in keywords.replace(",", " ").split():
+        w = w[:64]
+        if w and w not in words:
+            words.append(w)
+    if words:
+        params["keywords"] = words[:MAX_KEYWORDS]
+    return "quickClip.suggestClips", params
+
+
+def parse_suggestions(result: Any) -> tuple[Suggestion, ...]:
+    """The suggestions of a ``quickClip.suggestClips`` reply, best first; malformed entries (and a
+    reply that is not an object) are left out."""
+    if not isinstance(result, dict):
+        return ()
+    out: list[Suggestion] = []
+    for c in _list(result.get("suggestions")):
+        if not isinstance(c, dict):
+            continue
+        rank, start, end, score = (_int(c.get(k)) for k in ("rank", "start", "end", "score"))
+        if rank is None or start is None or end is None or score is None or start < 0 or end <= start:
+            continue
+        text = c.get("text")
+        reasons = tuple(r for r in _list(c.get("reasons")) if isinstance(r, str) and r in SUGGEST_REASONS)
+        hits = tuple(h for h in _list(c.get("keywordHits")) if isinstance(h, str))
+        out.append(
+            Suggestion(rank, start, end, min(max(score, 0), 100), text if isinstance(text, str) else "", reasons, hits)
+        )
+    out.sort(key=lambda c: (c.rank, c.start))
+    return tuple(out)
+
+
+def apply_suggestion_request(suggestion: Suggestion) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.applySuggestion`` request: keep only this stretch (one undo step)."""
+    return "quickClip.applySuggestion", {"start": suggestion.start, "end": suggestion.end}

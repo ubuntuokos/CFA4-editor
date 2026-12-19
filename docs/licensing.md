@@ -403,3 +403,15 @@ codecs and containers, the hardware paths, the FFmpeg and GStreamer backends and
 `cfa4-restricted-extras` – is reviewed, and each result is recorded in
 [`patent-review.md`](patent-review.md) with its date, reviewer and source. A public release needs a
 recorded result for every format of the base package (release gate `patent_review_recorded`).
+
+## 8. Blu-ray and AACS
+
+CFA4 exports only **unencrypted** BDMV folders. It neither writes AACS nor removes it, holds no AACS
+keys and looks for none (plan CFA4-AACS-001, owner decision 2026-12-12). The reasons: the AACS LA
+licence carries robustness, compliance and confidentiality rules and a patent licence that cannot be
+reconciled with GPL-3.0-or-later (section 11 of the GPL: no further restrictions, no discriminatory
+patent licence), and the distribution channels of a public repository would carry the risk. A
+reader of a disc folder first asks `cfa4_bluray::check_unprotected`: a folder with an `AACS`
+directory or a `Unit_Key_RO.inf` is reported as "AACS-protected disc: it cannot be imported" and is
+not read further. A disc that needs AACS protection is made from the raw BDMV folder with separately
+and officially licensed authoring software.

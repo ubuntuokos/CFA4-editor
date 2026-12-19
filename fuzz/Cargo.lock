@@ -310,6 +310,7 @@ dependencies = [
 name = "cfa4-color"
 version = "0.10.0"
 dependencies = [
+ "roxmltree",
  "serde",
 ]
 

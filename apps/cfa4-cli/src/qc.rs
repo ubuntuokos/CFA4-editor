@@ -58,7 +58,18 @@ fn same_file(a: &str, b: &str) -> bool {
 
 /// Run the QC. `decode`: false skips the full decode (integrity, audio and picture checks report
 /// NOT_RUN). `sheet`: where to write the contact sheet PNG (its path goes into the report).
-pub fn run(media: &str, profile_arg: Option<&str>, expect_arg: Option<&str>, decode: bool, sheet: Option<&str>) -> Result<QcReport, String> {
+///
+/// `checkpoint`: a file that keeps the progress of the decode (`cfa4-qc-checkpoint/1`, written
+/// atomically after every finished stream). If it exists and belongs to this very file, the run
+/// continues from it; when the run ends, it is removed. A cancelled or killed run leaves it.
+pub fn run(
+    media: &str,
+    profile_arg: Option<&str>,
+    expect_arg: Option<&str>,
+    decode: bool,
+    sheet: Option<&str>,
+    checkpoint: Option<&str>,
+) -> Result<QcReport, String> {
     if let Some(path) = sheet
         && same_file(path, media)
     {
@@ -70,7 +81,24 @@ pub fn run(media: &str, profile_arg: Option<&str>, expect_arg: Option<&str>, dec
     let t0 = Instant::now();
     let tool_path = std::env::current_exe().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
     let opts = Options { decode, run: RunInfo { started_unix_ms: started, tool_path, compute: ComputeMode::Cpu, ..RunInfo::default() }, ..Options::default() };
-    let checked = cfa4_qc::check_file_with_outputs(Path::new(media), &profile, &expect, opts, &AtomicBool::new(false)).map_err(|e| e.to_string())?;
+    // an unreadable or foreign checkpoint is not an error: the run just starts afresh
+    let resume = checkpoint.and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| cfa4_qc::Checkpoint::from_json(&t).ok());
+    let mut save_failed: Option<String> = None;
+    let checked = cfa4_qc::check_file_resumable(Path::new(media), &profile, &expect, opts, &AtomicBool::new(false), resume, &mut |c| {
+        if let (Some(path), Ok(json)) = (checkpoint, c.to_json())
+            && let Err(e) = cfa4_format::atomic::atomic_write(Path::new(path), json.as_bytes())
+        {
+            save_failed.get_or_insert(format!("{path}: {e}"));
+        }
+    })
+    .map_err(|e| e.to_string())?;
+    if let Some(e) = save_failed {
+        return Err(format!("the checkpoint could not be saved: {e}"));
+    }
+    if let Some(path) = checkpoint {
+        // finished (not cancelled): the progress is no longer needed
+        std::fs::remove_file(path).ok();
+    }
     let mut report = checked.report;
     if let (Some(path), Some(png)) = (sheet, checked.contact_sheet) {
         cfa4_format::atomic::atomic_write(Path::new(path), &png).map_err(|e| format!("{path}: {e}"))?;
@@ -104,7 +132,7 @@ mod tests {
         let other = dir.join("sub").join("..").join("clip.mp4").to_string_lossy().into_owned();
         assert!(same_file(&m, &m) && same_file(&other, &m));
         assert!(!same_file(&dir.join("clip.png").to_string_lossy(), &m));
-        let err = run(&m, None, None, false, Some(&other)).unwrap_err();
+        let err = run(&m, None, None, false, Some(&other), None).unwrap_err();
         assert!(err.contains("would overwrite"), "{err}");
         assert_eq!(std::fs::read(&media).unwrap(), b"not really a movie");
         std::fs::remove_dir_all(&dir).ok();

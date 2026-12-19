@@ -19,6 +19,8 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+pub mod tm;
+
 /// Longest accepted source text, in bytes.
 pub const MAX_TEXT_BYTES: usize = 64 * 1024;
 /// Longest accepted language code (BCP-47 primary subtag, ISO 639-1/-3).
@@ -255,6 +257,8 @@ impl Orchestrator {
         }
     }
 }
+
+pub mod glossary;
 
 #[cfg(test)]
 mod tests {

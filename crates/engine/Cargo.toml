@@ -46,6 +46,7 @@ cfa4-scopes = { workspace = true }
 cfa4-text = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-export = { workspace = true }
+zeroize = { workspace = true }
 cfa4-atracenc = { workspace = true }
 cfa4-matroska = { workspace = true }
 cfa4-mpegts = { workspace = true }
@@ -60,6 +61,7 @@ cfa4-rawadapter = { workspace = true }
 cfa4-redline = { workspace = true }
 cfa4-interchange = { workspace = true }
 cfa4-captions = { workspace = true }
+uuid = { version = "1", default-features = false, features = ["std", "v7"] }
 cfa4-credits = { workspace = true }
 cfa4-surface-model = { workspace = true }
 cfa4-live = { workspace = true }

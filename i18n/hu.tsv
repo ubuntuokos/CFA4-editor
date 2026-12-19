@@ -1238,6 +1238,7 @@
 	Position, Scale & Rotation	Pozíció, méretezés és forgatás
 	Point tracker	Pontkövető
 	Correlation tracker	Korrelációs követő
+	Template tracker	Sablonkövető
 	Show graphs	Grafikonok megjelenítése
 	Stop tracking	Követés leállítása
 	Track selected mask backward	Kijelölt maszk követése visszafelé
@@ -6407,6 +6408,34 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Clamp	Rögzítés
 	Wrap	Körbefordulás
 	Transparent	Átlátszó
+	Production Board	Gyártási tábla
+	Ready for approval	Jóváhagyásra kész
+	Not ready for approval: {reason}	Még nem kész a jóváhagyásra: {reason}
+	Blur Type	Elmosás típusa
+	Blur Center	Elmosás középpontja
+	Best	Legjobb
+	Text Reveal	Szöveges feltárás
+	Bold	Félkövér
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	közel a hosszhoz
+	whole sentences	egész mondatok
+	few pauses	kevés szünet
+	lively	élénk
+	keywords	kulcsszavak
+	Keywords (optional)	Kulcsszavak (nem kötelező)
+	Find Clips	Klipek keresése
+	Find stretches of this length in what is said (transcribes the clip first)	Ilyen hosszú szakaszokat keres abban, ami elhangzik (előbb átírja a klipet)
+	Clip Suggestions	Klipjavaslatok
+	Play	Lejátszás
+	Use This Clip	Ez a klip legyen
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Csak ez a szakasz marad meg a gyors klipből (a Visszavonás visszahozza a többit)
+	{count} suggestions	{count} javaslat
+	No stretch of this length was found: try another length	Nincs ilyen hosszú szakasz: próbálj más hosszt
+	Looking for clips…	Klipek keresése…
+	Clip kept. Undo brings the whole video back.	A klip megmaradt. A Visszavonás visszahozza a teljes videót.
+	The clip changed: find clips again	A klip megváltozott: keress újra klipeket
+	Suggest Quick Clips	Gyors klipek javaslata
+	Use Clip Suggestion	Klipjavaslat használata
 # CFA4-SETTINGS-PAGES-001 §8 O
 	Logs and Diagnostics	Napló és diagnosztika
 	Log level	Naplószint

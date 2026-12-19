@@ -6136,6 +6136,40 @@
 	Clamp	クランプ
 	Wrap	ラップ
 	Transparent	透明
+	Template tracker	テンプレートトラッカー
+	Production Board	制作ボード
+	Ready for approval	承認の準備ができています
+	Not ready for approval: {reason}	承認の準備ができていません: {reason}
+	Blur Type	ぼかしの種類
+	Blur Center	ぼかしの中心
+	Best	最高
+	Text Reveal	テキストリビール
+	Bold	太字
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	長さに近い
+	whole sentences	完全な文
+	few pauses	間が少ない
+	lively	活気がある
+	keywords	キーワード
+	Keywords (optional)	キーワード（任意）
+	Find Clips	クリップを検索
+	Find stretches of this length in what is said (transcribes the clip first)	話された内容からこの長さの区間を探します（先にクリップを文字起こしします）
+	Clip Suggestions	クリップの候補
+	Play	再生
+	Use This Clip	このクリップを使用
+	Keep only this stretch of the quick clip (Undo brings the rest back)	クイッククリップのこの区間だけを残す（取り消すと残りが戻ります）
+	{count} suggestions	{count} 件の候補
+	No stretch of this length was found: try another length	この長さの区間は見つかりませんでした。別の長さを試してください
+	Looking for clips…	クリップを検索中…
+	Clip kept. Undo brings the whole video back.	クリップを残しました。取り消すと動画全体が戻ります。
+	The clip changed: find clips again	クリップが変更されました。もう一度検索してください
+	Suggest Quick Clips	クイッククリップを提案
+	Use Clip Suggestion	クリップの候補を使用
+	Debugging	デバッグ
+	Information	情報
+	Log level	ログレベル
+	Logs and Diagnostics	ログと診断
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	パッケージを書き込みました: {path}（{files} ファイル）。CFA4 はこれをどこにも送信しません。
 	CFA4 editor	CFA4 エディター
@@ -6151,8 +6185,4 @@
 	not found on this computer	このコンピューターで見つかりません
 	not known	不明
 	not part of this build	このビルドには含まれていません
-	Logs and Diagnostics	ログと診断
-	Log level	ログレベル
-	Information	情報
-	Debugging	デバッグ
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータフォルダーの Logs フォルダーに 1 日 1 ファイルで書き込み、14 日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。

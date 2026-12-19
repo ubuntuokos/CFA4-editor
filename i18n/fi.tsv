@@ -6129,6 +6129,40 @@ export.summary	Low	matala
 	Clamp	Rajoita
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
+	Template tracker	Mallinseuranta
+	Production Board	Tuotantotaulu
+	Ready for approval	Valmis hyväksyttäväksi
+	Not ready for approval: {reason}	Ei valmis hyväksyttäväksi: {reason}
+	Blur Type	Sumennuksen tyyppi
+	Blur Center	Sumennuksen keskipiste
+	Best	Paras
+	Text Reveal	Tekstipaljastus
+	Bold	Lihavoitu
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	lähellä pituutta
+	whole sentences	kokonaiset lauseet
+	few pauses	vähän taukoja
+	lively	eloisa
+	keywords	avainsanat
+	Keywords (optional)	Avainsanat (valinnainen)
+	Find Clips	Etsi leikkeet
+	Find stretches of this length in what is said (transcribes the clip first)	Etsii tämän pituisia jaksoja puheesta (litteroi leikkeen ensin)
+	Clip Suggestions	Leike-ehdotukset
+	Play	Toista
+	Use This Clip	Käytä tätä leikettä
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Säilytä pikaleikkeestä vain tämä jakso (Kumoa palauttaa loput)
+	{count} suggestions	{count} ehdotusta
+	No stretch of this length was found: try another length	Tämän pituista jaksoa ei löytynyt: kokeile toista pituutta
+	Looking for clips…	Etsitään leikkeitä…
+	Clip kept. Undo brings the whole video back.	Leike säilytettiin. Kumoa palauttaa koko videon.
+	The clip changed: find clips again	Leike muuttui: etsi leikkeet uudelleen
+	Suggest Quick Clips	Ehdota pikaleikkeitä
+	Use Clip Suggestion	Käytä leike-ehdotusta
+	Debugging	Vianetsintä
+	Information	Tiedot
+	Log level	Lokitaso
+	Logs and Diagnostics	Lokit ja diagnostiikka
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datahakemiston Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. Ympäristömuuttuja RUST_LOG ohittaa tämän tason, jos se on asetettu.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketti kirjoitettu: {path} ({files} tiedostoa). CFA4 ei lähetä sitä minnekään.
 	CFA4 editor	CFA4-editori
@@ -6144,8 +6178,5 @@ export.summary	Low	matala
 	not found on this computer	ei löytynyt tältä tietokoneelta
 	not known	tuntematon
 	not part of this build	ei kuulu tähän koontiversioon
-	Logs and Diagnostics	Lokit ja diagnostiikka
-	Log level	Lokitaso
-	Information	Tiedot
 	Debugging	Virheenkorjaus
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datakansion Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. RUST_LOG-ympäristömuuttuja ohittaa tämän tason, jos se on asetettu.

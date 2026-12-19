@@ -449,6 +449,14 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         }
         settings.dvd_subtitle_language = v.to_string();
     }
+    // Password-encrypted export: the password comes from a file the user names (one line, the
+    // trailing newline is dropped), never inline, so it is not in command logs or automation state.
+    if let Some(v) = str_p(p, "encryptionPasswordFile") {
+        let raw = zeroize::Zeroizing::new(std::fs::read(v).map_err(|e| bad(cmd, format!("encryptionPasswordFile: {e}")))?);
+        let line = raw.split(|&b| b == b'\n').next().unwrap_or(&[]);
+        let line = line.strip_suffix(b"\r").unwrap_or(line);
+        settings.encryption = Some(cfa4_export::Encryption::new(line).ok_or_else(|| bad(cmd, "encryptionPasswordFile: the file holds an empty password"))?);
+    }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
             "420" | "4:2:0" => false,

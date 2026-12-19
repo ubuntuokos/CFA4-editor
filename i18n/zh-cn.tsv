@@ -6125,6 +6125,39 @@
 	Clamp	限制
 	Wrap	环绕
 	Transparent	透明
+	Template tracker	模板跟踪器
+	Production Board	制作看板
+	Ready for approval	可以审批
+	Not ready for approval: {reason}	尚不能审批：{reason}
+	Blur Type	模糊类型
+	Blur Center	模糊中心
+	Best	最佳
+	Text Reveal	文字显现
+	Bold	粗体
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	接近目标时长
+	whole sentences	完整句子
+	few pauses	停顿少
+	lively	生动
+	keywords	关键词
+	Keywords (optional)	关键词（可选）
+	Find Clips	查找片段
+	Find stretches of this length in what is said (transcribes the clip first)	在所说内容中查找此时长的段落（先转录片段）
+	Clip Suggestions	片段建议
+	Play	播放
+	Use This Clip	使用此片段
+	Keep only this stretch of the quick clip (Undo brings the rest back)	只保留快速剪辑中的这一段（撤销可恢复其余部分）
+	{count} suggestions	{count} 条建议
+	No stretch of this length was found: try another length	未找到此时长的段落：请尝试其他时长
+	Looking for clips…	正在查找片段…
+	Clip kept. Undo brings the whole video back.	已保留片段。撤销可恢复整个视频。
+	The clip changed: find clips again	片段已更改：请重新查找片段
+	Suggest Quick Clips	建议快速片段
+	Use Clip Suggestion	使用片段建议
+	Debugging	调试
+	Information	信息
+	Log level	日志级别
+	Logs and Diagnostics	日志与诊断
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已写入软件包：{path}（{files} 个文件）。CFA4 不会将其发送到任何地方。
 	CFA4 editor	CFA4 编辑器
@@ -6141,7 +6174,4 @@
 	not known	未知
 	not part of this build	不属于此版本
 	Logs and Diagnostics	日志和诊断
-	Log level	日志级别
-	Information	信息
-	Debugging	调试
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。

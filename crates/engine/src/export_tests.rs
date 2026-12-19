@@ -1850,3 +1850,25 @@ fn the_dvd_subtitle_parameters_are_checked() {
     assert!(set.dvd_subtitles && set.dvd_subtitle_language == "hu");
     assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
 }
+
+/// CFA4-NYILT-TITKOSITAS-001 E1b: the password comes from a file, never inline, and is not shown anywhere.
+#[test]
+fn the_encryption_password_is_read_from_a_file_and_not_shown() {
+    let s = demo();
+    let dir = std::env::temp_dir().join(format!("cfa4-enc-pw-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let pw = dir.join("pw");
+    std::fs::write(&pw, "s3cret-pass\nignored\n").unwrap();
+    let run = |p: &std::path::Path| {
+        crate::export_tools::settings_from_params(&s, &json!({"format": "h264", "encryptionPasswordFile": p.to_str().unwrap()}), "file.exportMedia")
+    };
+    let (_, set) = run(&pw).unwrap();
+    assert!(set.encryption.is_some());
+    assert!(!format!("{set:?}").contains("s3cret"));
+    assert!(!serde_json::to_string(&set).unwrap().contains("s3cret"));
+    let empty = dir.join("empty");
+    std::fs::write(&empty, "\n").unwrap();
+    assert!(run(&empty).unwrap_err().to_string().contains("encryptionPasswordFile"));
+    assert!(run(&dir.join("missing")).unwrap_err().to_string().contains("encryptionPasswordFile"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

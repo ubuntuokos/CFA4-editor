@@ -6130,6 +6130,40 @@ export.summary	Low	ниско
 	Clamp	Ограничаване
 	Wrap	Обвиване
 	Transparent	Прозрачно
+	Template tracker	Проследяване по шаблон
+	Production Board	Табло на продукцията
+	Ready for approval	Готово за одобрение
+	Not ready for approval: {reason}	Не е готово за одобрение: {reason}
+	Blur Type	Тип размазване
+	Blur Center	Център на размазване
+	Best	Най-добро
+	Text Reveal	Разкриване с текст
+	Bold	Удебелен
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близо до продължителността
+	whole sentences	цели изречения
+	few pauses	малко паузи
+	lively	живо
+	keywords	ключови думи
+	Keywords (optional)	Ключови думи (по избор)
+	Find Clips	Намиране на клипове
+	Find stretches of this length in what is said (transcribes the clip first)	Търси откъси с тази продължителност в казаното (първо транскрибира клипа)
+	Clip Suggestions	Предложения за клипове
+	Play	Възпроизвеждане
+	Use This Clip	Използване на този клип
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Запазване само на този откъс от бързия клип (Отмяна връща останалото)
+	{count} suggestions	Предложения: {count}
+	No stretch of this length was found: try another length	Не е намерен откъс с тази продължителност: опитайте друга
+	Looking for clips…	Търсене на клипове…
+	Clip kept. Undo brings the whole video back.	Клипът е запазен. Отмяна връща цялото видео.
+	The clip changed: find clips again	Клипът се промени: потърсете клипове отново
+	Suggest Quick Clips	Предлагане на бързи клипове
+	Use Clip Suggestion	Използване на предложен клип
+	Debugging	Отстраняване на грешки
+	Information	Информация
+	Log level	Ниво на журнала
+	Logs and Diagnostics	Журнал и диагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Машината записва журнала си в папката Logs на директорията с данни, по един файл на ден, за 14 дни. Променливата на средата RUST_LOG, ако е зададена, замества това ниво.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакетът е записан: {path} ({files} файла). CFA4 не го изпраща никъде.
 	CFA4 editor	Редактор CFA4
@@ -6146,7 +6180,4 @@ export.summary	Low	ниско
 	not known	неизвестна
 	not part of this build	не е част от тази версия
 	Logs and Diagnostics	Журнали и диагностика
-	Log level	Ниво на журнала
-	Information	Информация
-	Debugging	Отстраняване на грешки
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Ядрото записва журнала си в папка Logs на папката с данни, по един файл на ден, пазен 14 дни. Променливата на средата RUST_LOG, ако е зададена, замества това ниво.

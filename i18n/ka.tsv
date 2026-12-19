@@ -6130,6 +6130,40 @@ export.summary	Low	დაბალი
 	Clamp	შეზღუდვა
 	Wrap	გადატარება
 	Transparent	გამჭვირვალე
+	Template tracker	შაბლონის ტრეკერი
+	Production Board	წარმოების დაფა
+	Ready for approval	მზადაა დასამტკიცებლად
+	Not ready for approval: {reason}	არ არის მზად დასამტკიცებლად: {reason}
+	Blur Type	დაბურვის ტიპი
+	Blur Center	დაბურვის ცენტრი
+	Best	საუკეთესო
+	Text Reveal	ტექსტით გამოჩენა
+	Bold	მუქი
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	სიგრძესთან ახლოს
+	whole sentences	მთლიანი წინადადებები
+	few pauses	ცოტა პაუზა
+	lively	ცოცხალი
+	keywords	საკვანძო სიტყვები
+	Keywords (optional)	საკვანძო სიტყვები (არასავალდებულო)
+	Find Clips	კლიპების პოვნა
+	Find stretches of this length in what is said (transcribes the clip first)	ეძებს ამ სიგრძის მონაკვეთებს ნათქვამში (ჯერ კლიპს ტრანსკრიბირებს)
+	Clip Suggestions	კლიპების შეთავაზებები
+	Play	დაკვრა
+	Use This Clip	ამ კლიპის გამოყენება
+	Keep only this stretch of the quick clip (Undo brings the rest back)	სწრაფი კლიპიდან მხოლოდ ამ მონაკვეთის დატოვება (გაუქმება დანარჩენს დააბრუნებს)
+	{count} suggestions	შეთავაზებები: {count}
+	No stretch of this length was found: try another length	ამ სიგრძის მონაკვეთი ვერ მოიძებნა: სცადეთ სხვა სიგრძე
+	Looking for clips…	კლიპების ძებნა…
+	Clip kept. Undo brings the whole video back.	კლიპი დარჩა. გაუქმება მთელ ვიდეოს დააბრუნებს.
+	The clip changed: find clips again	კლიპი შეიცვალა: კლიპები ხელახლა მოძებნეთ
+	Suggest Quick Clips	სწრაფი კლიპების შეთავაზება
+	Use Clip Suggestion	კლიპის შეთავაზების გამოყენება
+	Debugging	გამართვა
+	Information	ინფორმაცია
+	Log level	ჟურნალის დონე
+	Logs and Diagnostics	ჟურნალები და დიაგნოსტიკა
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა ჟურნალს წერს მონაცემთა დირექტორიის Logs საქაღალდეში, დღეში ერთ ფაილად, 14 დღით ინახება. თუ დაყენებულია გარემოს ცვლადი RUST_LOG, ის ამ დონეს ცვლის.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	პაკეტი ჩაიწერა: {path} ({files} ფაილი). CFA4 მას არსად აგზავნის.
 	CFA4 editor	CFA4 რედაქტორი
@@ -6145,8 +6179,4 @@ export.summary	Low	დაბალი
 	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
 	not known	უცნობი
 	not part of this build	არ შედის ამ აგებაში
-	Logs and Diagnostics	ჟურნალები და დიაგნოსტიკა
-	Log level	ჟურნალის დონე
-	Information	ინფორმაცია
-	Debugging	გამართვა
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა წერს ჟურნალს მონაცემთა საქაღალდის Logs საქაღალდეში, დღეში ერთ ფაილს, 14 დღის განმავლობაში. გარემოს ცვლადი RUST_LOG, თუ დაყენებულია, ამ დონეს გადაფარავს.

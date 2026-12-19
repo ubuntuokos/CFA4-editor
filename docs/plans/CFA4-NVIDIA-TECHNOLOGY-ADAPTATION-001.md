@@ -1,6 +1,7 @@
-# CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001 – optimalizált terv a `main` jelenlegi állapotához – VÉGLEGES 1.0
+# CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001 – optimalizált terv a `main` jelenlegi állapotához – VÉGLEGES 1.1
 
 > **Állapot:** JÓVÁHAGYVA (István, 2026-12-12 03:50, Europe/Budapest: „jóváhagyom véglegesítsd és mehet”), VÉGLEGES 1.0. Az §5 D1–D6 javaslatai a döntések. A jóváhagyott, változatlan tartalom kerül a `main`-re (R1.14a); a gazda olvasztja be (R1.7). **Kód nem módosult.**
+> **1.1 (2026-12-19):** a G4 és G5 csak-dokumentum előtanulmányai (§7, §8) a GPU-mérések elé kerültek (István, 2026-12-18, döntéskártya „Igen, csak dokumentumok”; 2026-12-19: „jóváhagyom véglegesítsd mehet”). A kapuk többi része, a G2/G3 és minden kód- vagy mérési lépés változatlanul a GPU-s méréseken áll.
 > **Dátum:** 2026-12-11 · **Kérte:** István · **Alap:** `CFA4-editor` `main` @ `a2385623` (2026-12-08), `CFA4-AI_modules` `main` @ `f03b2b21`.
 > Fejlesztést ez a dokumentum **nem** engedélyez: minden fázis külön tulajdonosi engedélyt kér (coordination §2.10).
 
@@ -53,8 +54,8 @@ A referenciagép: RTX A1000 (kijelző) + RTX A4000 (számítás), meghajtó 615.
 | **G1** | **Valódi GPU-s mérések** (referenciagép, A4000): (i) NVENC (a) munkamenet: UHQ/lookahead/uni-B kódolás lefut, PSNR/méret a régi úthoz; (ii) interop N3 bitazonos export, N6 sebesség; jelentés a `docs/audit/` alatt | G0; a gép elérhető | három jelentés; ha elmarad: sor a `deferred-physical-tests.md`-ben |
 | **G2** | **Döntés az interop alapértékéről** (be/ki) a G1 mérése alapján; B2 (importált tömb) igen/nem | G1 | tulajdonosi döntés + egy kis, külön PR a beállításra |
 | **G3** | **NVENC 13.1 (b)**: hierarchikus B + temporal filter; `bframes` darabszám, késleltetés/ctts/hang-szinkron tesztek | G1(i) zöld | az NVENC-131-002 §3 szerinti tesztek; CodeRabbit-review kötelező (`crates/platform`) |
-| **G4** | **VA-API DMA-BUF-pár** a GPU-interophoz (gyártófüggetlen) – külön, kis terv | G2 | terv jóváhagyva; fizikai mérés halasztva (nincs AMD/Intel gép) |
-| **G5** | **Előtanulmány (F0, csak dokumentum):** AV1 NVENC (#1830), H.264 High10/4:2:2 és MV-HEVC (#1832), NVDEC-statisztika (#1834) | G3 | egy-egy 0.1 terv, igen/nem döntéssel, becsléssel |
+| **G4** | **VA-API DMA-BUF-pár** (az előtanulmány §7, 1.1-től előrehozva; a fejlesztés G2 után) a GPU-interophoz (gyártófüggetlen) – külön, kis terv | G2 | terv jóváhagyva; fizikai mérés halasztva (nincs AMD/Intel gép) |
+| **G5** | **Előtanulmány (F0, csak dokumentum; §8, 1.1-től előrehozva):** AV1 NVENC (#1830), H.264 High10/4:2:2 és MV-HEVC (#1832), NVDEC-statisztika (#1834) | G3 | egy-egy 0.1 terv, igen/nem döntéssel, becsléssel |
 | **G6** | AI-oldal: SkillEvaluator D2–D5 és NVIDIA-modellek a saját tervük szerint, az ACS/NVML kapuval | AI_modules saját engedélyei | nem része e terv fejlesztésének |
 | – | F2k optikai folyam, CUARRAY mint alapérték, NVIDIA-only funkció | – | **nincs scope** (R5.3) |
 
@@ -81,8 +82,63 @@ Never crash (R2): meghajtó-, CUDA- vagy FFI-hiba soha nem állítja le az alkal
 - Nem futtattam GPU-s tesztet (a felhő-konténerben nincs NVIDIA GPU); az állapot a repóban lévő jelentésekből és a kódból következik.
 - A #83 issue tényleges állapotát a GitHubon láttam (nyitott), de a miértjét nem.
 
+## 7. G4 előtanulmány: VA-API DMA-BUF-pár a GPU-interophoz (csak dokumentum, 1.1)
+
+**Cél.** Az NVDEC→wgpu interop (GPU-INTEROP-001) gyártófüggetlen párja: a VA-API-val (Intel/AMD) dekódolt kép se menjen át a CPU-memórián, ha úgyis a GPU-s kompozitor dolgozza fel (R5.3).
+
+**Ténylegesen a `main`-ben (ellenőrizve a kódból):** a VA-API-dekóder (`crates/platform/src/vaapi`) ma `vaGetImage`-dzsel a CPU-memóriába másol vissza (`va.rs`); `vaExportSurfaceHandle` kötés és DMA-BUF-import a `crates/`-ban nincs. A GPU-s képábrázolás (`PixelData::Gpu`, `SlotPool`, a `cfa4-gpu` biplanáris mintavételezése) a GPU-INTEROP P3–P5-ből megvan, és gyártófüggetlen.
+
+**Változatok.**
+
+| Változat | Mit jelent | Megítélés |
+|---|---|---|
+| **V1 (javaslat)** | `vaExportSurfaceHandle` (DRM PRIME 2) → DMA-BUF fd-k → a wgpu Vulkan-eszközén importálás (`VULKAN_EXTERNAL_MEMORY_DMA_BUF`), a kép a meglévő `PixelData::Gpu` rétegen át a kompozitorba | a legkisebb új felület; a Qt6/CPU-s fogyasztók a lusta letöltést kapják (N4) |
+| V2 | VA-API → Vulkan Video közvetlenül | nagyobb, a wgpu nem ad rá biztonságos API-t; nem javasolt most |
+| V3 | nincs gyártófüggetlen pár, az interop csak NVIDIA marad | R5.3 szerint az alapértékként nem kapcsolható be |
+
+**Kapuk és korlátok.** (1) A fejlesztés a G2 döntése után indul (az interop alapértéke és a B2 sorsa). (2) A referenciagépen nincs Intel/AMD GPU: az import fizikailag nem mérhető, a bitazonosság csak szoftveres adapteren és unit-teszttel igazolható; a fizikai mérés sora a `deferred-physical-tests.md`-be kerül (R1.15). (3) Új `unsafe` (libva, Vulkan külső memória) csak a `crates/platform`-ban, `// SAFETY:` megjegyzéssel, CodeRabbit-review kötelező. (4) Bármely hiba esetén a mai CPU-s út fut, naplóval (never crash).
+
+**Becslés:** kb. 14–20 ügynökóra (kötés + import + teszt + dokumentáció), mérés nélkül.
+
+## 8. G5 előtanulmány: AV1 NVENC, H.264 High10/4:2:2 és MV-HEVC, NVDEC-statisztika (csak dokumentum, 1.1)
+
+**Állapot a `main`-ben:** az NVENC `Params.bframes` már darabszám, a `Caps.max_bframes` képesség is megvan; a `Config.bframes` viszont még `bool` (`nvenc/mod.rs`), ezért a G3 (hierarchikus B, `frameIntervalP ≥ 5`) a `Config` változtatását igényli. Saját szoftveres AV1-kódoló van az exportban (SCE-001 audit); hardveres AV1-kódoló nincs. A H.264 10 bit/4:2:2 dekódolás elutasítva (hardware-parity, gaps G3).
+
+| Pont | Mi lenne | Javaslat | Kockázat |
+|---|---|---|---|
+| **A. AV1 NVENC (#1830)** | NVENC AV1 a `crates/platform/src/nvenc`-ben, a Codec bővítésével | **KÉSŐBB**, a G3 után; csak ha a mért sebességelőny a szoftveres AV1-hez képest igazolt (R5.5); AMD/Intel-pár (VA-API AV1) nélkül nem alapérték | közepes (ABI) |
+| **B. H.264 High10 / 4:2:2 és MV-HEVC (#1832)** | NVDEC-képesség (`cuvidGetDecoderCaps`) szerinti 10 bit/4:2:2 dekódolás, kódolás csak ahol a GPU tudja | **IGEN, előbb képességfelmérés** (csak a kártya jelzése, nincs kódváltozás); a G3 gap szoftveres fallbackja külön döntés | közepes; Blackwell-függő, a referenciagépen (Ampere) nem mérhető |
+| **C. NVDEC-statisztika (#1834)** | az NVDEC-számlálók (hardveres/szoftveres kép, elutasítás) a `perf.stats`-ban | **IGEN**, kicsi, GPU nélkül tesztelhető; a meglévő `bench-decode` számlálókra épül | alacsony |
+| **D. CUarray-felületek (#1833)** | marad kikapcsolva (D4) | **NEM MOST**, az interop N6 után | – |
+
+**Sorrend, ha jóváhagyod:** C (kicsi, mérés nélkül) → B felmérése → A. Mindegyik külön engedélyt kér; ez a fejezet nem implementációs engedély.
+
+**Nyitott döntések a tulajdonosnak (D7–D9).**
+
+| # | Kérdés | Javaslat |
+|---|---|---|
+| D7 | A G4 V1 változata (VA-API DMA-BUF → meglévő `PixelData::Gpu`) az irány? | Igen |
+| D8 | A C pont (NVDEC-statisztika) indulhat-e a G2 előtt, mivel GPU nélkül tesztelhető? | Igen, külön engedéllyel |
+| D9 | Az AV1 NVENC maradjon a G3 utánra, mért előnyhöz kötve? | Igen |
+
+## 9. AGENTS R8 leképezés (1.1, a 2026-12-19-i szabálykiegészítés szerint)
+
+A hiányzó bizonyíték nem `PASS` (R8). Az állapot a repóban lévő jelentésekből következik; semmit nem jelölök teljesítettnek, amit nem mértek.
+
+| R8 lépés | NVIDIA-technológia (NVENC 13.1, NVDEC/CUARRAY, GPU-interop) | Állapot |
+|---|---|---|
+| R8.1 funkcionális átvétel | §1 táblázat és §3 kapuk (UHQ, lookahead, uni-B, hierarchikus B, interop) | kész (terv) |
+| R8.2 technikai integráció | `crates/platform` (nvenc, nvdec, interop), `cfa4-gpu`, `cfa4-route`; Rust/Qt6 adapter: `export.hardwareCaps`, `playback.gpuInterop` | kész a (a) lépésre és az interopra; (b), G4, G5 §7–8 szerint nyitott |
+| R8.3 licenc/függőség | NVIDIA nyilvános dokumentáció és MIT-fejlécek (nv-codec-headers); nincs kódátvétel | kész; új komponensnél (VA-API-kötés) újra kell |
+| R8.4 kompatibilitás | Ubuntu 26.04 amd64, RTX A4000/A1000, meghajtó 615.71.09 | CUARRAY és interop M0 igazolt; **NVENC (a) munkamenet és interop N3/N6 nyitott** (halasztott-lista) |
+| R8.5 teljesítmény | CUARRAY mérés (5–14 % lassulás), interop M0 másolási idők | részleges; **interop N6 nyitott** |
+| R8.6 biztonság/adatkezelés | lokális, nincs hálózat; `unsafe` csak `crates/platform`-ban, SAFETY-megjegyzéssel | tervszinten kész; G4 új `unsafe`-nál külön átnézés |
+| R8.7 elfogadási döntés | tulajdonosi döntések D1–D6 (jóváhagyva); D7–D9 nyitott | részleges: a G2 döntése a mérések után |
+
 ## Változásnapló
 
 | Dátum | Változás |
 |---|---|
 | 2026-12-12 | 1.0: a jóváhagyott terv (István: „jóváhagyom véglegesítsd és mehet”); a projekt egy tervfájlja (R1.14b). |
+| 2026-12-19 | 1.1: új §7 (G4 előtanulmány) és §8 (G5 előtanulmány) fejezet, a G4/G5 sor megjegyzése; a kapusorrend (G2/G3 a GPU-méréseken) változatlan. Jóváhagyás: István, 2026-12-18 (döntéskártya) és 2026-12-19. |
+| 2026-12-19 | 1.1: új §9 (az AGENTS R8 leképezése, a hiányzó bizonyítékok jelölésével). |

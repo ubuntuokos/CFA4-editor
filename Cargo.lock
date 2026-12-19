@@ -1272,6 +1272,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-afd"
+version = "0.10.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-alsa-announce"
 version = "0.10.0"
 dependencies = [
@@ -1961,7 +1968,9 @@ dependencies = [
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
+ "uuid",
  "web-time",
+ "zeroize",
 ]
 
 [[package]]
@@ -1987,6 +1996,7 @@ dependencies = [
  "cfa4-cineform",
  "cfa4-codecs",
  "cfa4-color",
+ "cfa4-crypt",
  "cfa4-dnx",
  "cfa4-dsd",
  "cfa4-dv",
@@ -2025,6 +2035,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "web-time",
+ "zeroize",
 ]
 
 [[package]]
@@ -2196,6 +2207,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-render",
  "cfa4-testkit",
+ "cfa4-text",
  "cfa4-time",
  "pollster 0.4.0",
  "serde",
@@ -2311,6 +2323,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+ "unicode-normalization",
 ]
 
 [[package]]
@@ -2519,6 +2532,7 @@ dependencies = [
 name = "cfa4-media-ops"
 version = "0.10.0"
 dependencies = [
+ "cfa4-sandbox",
  "chrono",
  "rustix 1.1.6",
  "serde",

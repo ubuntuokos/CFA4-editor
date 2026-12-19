@@ -6134,6 +6134,40 @@
 	Clamp	Ajustar
 	Wrap	Envolver
 	Transparent	Transparente
+	Template tracker	Seguidor por plantilla
+	Production Board	Panel de producción
+	Ready for approval	Listo para aprobar
+	Not ready for approval: {reason}	No está listo para aprobar: {reason}
+	Blur Type	Tipo de desenfoque
+	Blur Center	Centro del desenfoque
+	Best	Mejor
+	Text Reveal	Revelado con texto
+	Bold	Negrita
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	cerca de la duración
+	whole sentences	frases completas
+	few pauses	pocas pausas
+	lively	animado
+	keywords	palabras clave
+	Keywords (optional)	Palabras clave (opcional)
+	Find Clips	Buscar clips
+	Find stretches of this length in what is said (transcribes the clip first)	Busca tramos de esta duración en lo que se dice (primero transcribe el clip)
+	Clip Suggestions	Sugerencias de clips
+	Play	Reproducir
+	Use This Clip	Usar este clip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Conservar solo este tramo del clip rápido (Deshacer recupera el resto)
+	{count} suggestions	{count} sugerencias
+	No stretch of this length was found: try another length	No se encontró ningún tramo de esta duración: pruebe otra duración
+	Looking for clips…	Buscando clips…
+	Clip kept. Undo brings the whole video back.	Clip conservado. Deshacer recupera todo el vídeo.
+	The clip changed: find clips again	El clip ha cambiado: busque clips de nuevo
+	Suggest Quick Clips	Sugerir clips rápidos
+	Use Clip Suggestion	Usar sugerencia de clip
+	Debugging	Depuración
+	Information	Información
+	Log level	Nivel de registro
+	Logs and Diagnostics	Registros y diagnóstico
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	El motor escribe su registro en la carpeta Logs del directorio de datos, un archivo al día, conservado 14 días. La variable de entorno RUST_LOG, si está definida, sustituye este nivel.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paquete creado: {path} ({files} archivos). CFA4 no lo envía a ninguna parte.
 	CFA4 editor	Editor CFA4
@@ -6149,8 +6183,4 @@
 	not found on this computer	no se encontró en este equipo
 	not known	desconocida
 	not part of this build	no forma parte de esta compilación
-	Logs and Diagnostics	Registros y diagnóstico
-	Log level	Nivel de registro
-	Information	Información
-	Debugging	Depuración
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	El motor escribe su registro en la carpeta Logs del directorio de datos, un archivo por día, durante 14 días. La variable de entorno RUST_LOG, si está definida, anula este nivel.

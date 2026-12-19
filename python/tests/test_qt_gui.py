@@ -5201,6 +5201,45 @@ def test_real_engine_mask_reveal_transition_masks_in_effect_controls(app, tmp_pa
         win.close()
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_text_reveal_takes_typed_text_in_effect_controls(app, tmp_path: Path):
+    """F10-C20b: Text Reveal's text is a line edit in the transition's Effect Controls; finishing
+    the edit sets the transition's text (one ``sequence.setTransition``)."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    view = win.effect_controls.transition_view
+
+    def ask(cmd: str, params: dict) -> dict:
+        got: list = []
+        engine.execute(cmd, params, on_reply=lambda r, _b: got.append(r), on_error=lambda m: got.append({"error": m}))
+        assert wait_until(app, lambda: bool(got), 10_000)
+        return got[0]
+
+    def text() -> str | None:
+        return next((p.get("value") for p in (view.data or {}).get("params") or [] if p.get("id") == "text"), None)
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        b = ask("transitions.inspect", {"transition": 900_002})["b"]["clip"]
+        tid = ask("sequence.applyVideoTransition", {"clip": b, "edge": "in", "effect": "text_reveal"})["transition"]
+        win.execute("timeline.select", {"transitions": [tid]})
+        assert wait_until(app, lambda: view.isVisible() and (view.data or {}).get("effect") == "text_reveal", 10_000)
+        line = view.findChild(QtWidgets.QLineEdit, "effectControls.transition.param.text")
+        assert line is not None and line.text() == "TITLE"
+        line.setText("THE END")
+        line.editingFinished.emit()
+        assert wait_until(app, lambda: text() == "THE END", 10_000)
+    finally:
+        win._quit_confirmed = True
+        win.close()
+
+
 def format_tc(ticks: int, frame: int) -> str:
     from cfa4_qt.timecode import format_timecode
 
@@ -5676,7 +5715,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Object View"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Production Board", "Object View"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():

@@ -126,11 +126,12 @@ def test_parity_style_sheets_are_unchanged(kind: str) -> None:
 
 # DS3: panels already moved onto the design system's tokens. A panel is added here in the PR that migrates it, and
 # the DS4 guard then takes over for every file; until then this keeps a migrated panel from slipping back.
-MIGRATED_PANELS = ("panels/timeline.py",)
+MIGRATED_PANELS = ("panels/timeline.py", "panels/project.py", "panels/media_browser.py", "panels/info.py")
 LITERAL_COLOUR = re.compile(
     r"""["']\#[0-9a-fA-F]{3,8}["']"""  # "#rrggbb"
     r"|QColor\(\s*(?:0[xX][0-9a-fA-F]+|\d+)\s*,"  # QColor(r, g, b[, a]) with number literals (decimal or 0x..)
-    r"|Qt\.GlobalColor\.\w+|Qt\.(?:white|black|red|green|blue|yellow|gray|darkGray|lightGray|transparent)\b"
+    r"|QColor\(\s*[\"'][A-Za-z#]"  # QColor("white")
+    r"|Qt\.GlobalColor\.(?!transparent\b)\w+|Qt\.(?:white|black|red|green|blue|yellow|gray|darkGray|lightGray)\b"  # transparent is no colour
 )
 
 
