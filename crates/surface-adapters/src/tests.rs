@@ -503,3 +503,30 @@ fn every_error_code_has_a_message_and_an_action() {
         | ErrorCode::Internal => (),
     };
 }
+
+/// AC-12 (plan 13.8.2): every adapter error message and action has a Hungarian translation in
+/// `i18n/hu.tsv` (English is the source text); a new or reworded message without one fails here.
+#[test]
+fn every_error_hint_has_a_hungarian_translation() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../i18n/hu.tsv");
+    let text = std::fs::read_to_string(&path).unwrap_or_default();
+    let translated: std::collections::BTreeMap<&str, &str> = text
+        .lines()
+        .filter(|l| !l.starts_with('#'))
+        .filter_map(|l| {
+            let mut cols = l.split('\t');
+            match (cols.next(), cols.next(), cols.next(), cols.next()) {
+                (Some(""), Some(source), Some(hu), None) if !source.is_empty() && !hu.is_empty() => Some((source, hu)),
+                _ => None,
+            }
+        })
+        .collect();
+    assert!(!translated.is_empty(), "no entries read from {}", path.display());
+    for code in ErrorCode::ALL {
+        let (what, action) = code.hint();
+        for source in [what, action] {
+            let hu = translated.get(source).copied();
+            assert!(hu.is_some_and(|t| t != source), "{code:?}: no Hungarian translation of {source:?} in i18n/hu.tsv");
+        }
+    }
+}
