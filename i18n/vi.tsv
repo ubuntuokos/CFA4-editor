@@ -6127,3 +6127,6 @@ export.summary	Low	thấp
 	Clamp	Giới hạn
 	Wrap	Cuộn vòng
 	Transparent	Trong suốt
+	Production Board	Bảng sản xuất
+	Ready for approval	Sẵn sàng để phê duyệt
+	Not ready for approval: {reason}	Chưa sẵn sàng để phê duyệt: {reason}

@@ -6129,3 +6129,6 @@ export.summary	Low	låg
 	Clamp	Begränsa
 	Wrap	Slå runt
 	Transparent	Transparent
+	Production Board	Produktionstavla
+	Ready for approval	Redo för godkännande
+	Not ready for approval: {reason}	Inte redo för godkännande: {reason}

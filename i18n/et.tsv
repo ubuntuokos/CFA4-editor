@@ -6129,3 +6129,6 @@ export.summary	Low	madal
 	Clamp	Piirang
 	Wrap	Ümbermähkimine
 	Transparent	Läbipaistev
+	Production Board	Tootmistahvel
+	Ready for approval	Valmis kinnitamiseks
+	Not ready for approval: {reason}	Pole kinnitamiseks valmis: {reason}

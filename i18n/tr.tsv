@@ -6128,3 +6128,6 @@ export.summary	Low	düşük
 	Clamp	Sınırla
 	Wrap	Sar
 	Transparent	Saydam
+	Production Board	Prodüksiyon Panosu
+	Ready for approval	Onaya hazır
+	Not ready for approval: {reason}	Onaya hazır değil: {reason}

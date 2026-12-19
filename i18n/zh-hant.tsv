@@ -6126,3 +6126,6 @@ export.summary	Low	低
 	Clamp	限制
 	Wrap	環繞
 	Transparent	透明
+	Production Board	製作看板
+	Ready for approval	可以核准
+	Not ready for approval: {reason}	尚不能核准：{reason}

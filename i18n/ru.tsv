@@ -6110,3 +6110,6 @@
 	Clamp	Ограничить
 	Wrap	Обернуть
 	Transparent	Прозрачный
+	Production Board	Панель производства
+	Ready for approval	Готово к утверждению
+	Not ready for approval: {reason}	Не готово к утверждению: {reason}

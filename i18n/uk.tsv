@@ -6110,3 +6110,6 @@
 	Clamp	Обмежити
 	Wrap	Обернути
 	Transparent	Прозорий
+	Production Board	Дошка виробництва
+	Ready for approval	Готово до затвердження
+	Not ready for approval: {reason}	Не готово до затвердження: {reason}

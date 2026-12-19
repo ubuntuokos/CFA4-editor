@@ -6127,3 +6127,6 @@ export.summary	Low	laag
 	Clamp	Vastklemmen
 	Wrap	Omwikkelen
 	Transparent	Transparant
+	Production Board	Productiebord
+	Ready for approval	Klaar voor goedkeuring
+	Not ready for approval: {reason}	Niet klaar voor goedkeuring: {reason}

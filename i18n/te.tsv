@@ -6115,3 +6115,6 @@ export.summary	Low	తక్కువ
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	ముఖ మోడల్ ({kb} KB, {licence}) డౌన్‌లోడ్ కాలేదు: లైసెన్స్ చదివి, అంగీకరించి, డౌన్‌లోడ్ చేయండి.
 	Downloading the face model…	ముఖ మోడల్ డౌన్‌లోడ్ అవుతోంది…
 	The face model was downloaded.	ముఖ మోడల్ డౌన్‌లోడ్ అయింది.
+	Production Board	ప్రొడక్షన్ బోర్డ్
+	Ready for approval	ఆమోదానికి సిద్ధం
+	Not ready for approval: {reason}	ఆమోదానికి సిద్ధంగా లేదు: {reason}

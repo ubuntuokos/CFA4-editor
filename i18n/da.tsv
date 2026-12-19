@@ -6129,3 +6129,6 @@ export.summary	Low	lav
 	Clamp	Fastlås
 	Wrap	Ombryd
 	Transparent	Gennemsigtig
+	Production Board	Produktionstavle
+	Ready for approval	Klar til godkendelse
+	Not ready for approval: {reason}	Ikke klar til godkendelse: {reason}

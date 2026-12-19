@@ -6127,3 +6127,6 @@
 	Clamp	Limita
 	Wrap	Avvolgi
 	Transparent	Trasparente
+	Production Board	Bacheca di produzione
+	Ready for approval	Pronto per l’approvazione
+	Not ready for approval: {reason}	Non pronto per l’approvazione: {reason}

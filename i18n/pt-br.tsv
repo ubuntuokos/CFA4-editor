@@ -6137,3 +6137,6 @@
 	Clamp	Limitar
 	Wrap	Repetir
 	Transparent	Transparente
+	Production Board	Quadro de produção
+	Ready for approval	Pronto para aprovação
+	Not ready for approval: {reason}	Não está pronto para aprovação: {reason}

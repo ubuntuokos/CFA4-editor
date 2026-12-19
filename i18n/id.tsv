@@ -6135,3 +6135,6 @@
 	Clamp	Batasi
 	Wrap	Bungkus
 	Transparent	Transparan
+	Production Board	Papan Produksi
+	Ready for approval	Siap disetujui
+	Not ready for approval: {reason}	Belum siap disetujui: {reason}

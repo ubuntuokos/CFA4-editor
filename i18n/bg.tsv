@@ -6130,3 +6130,6 @@ export.summary	Low	ниско
 	Clamp	Ограничаване
 	Wrap	Обвиване
 	Transparent	Прозрачно
+	Production Board	Табло на продукцията
+	Ready for approval	Готово за одобрение
+	Not ready for approval: {reason}	Не е готово за одобрение: {reason}

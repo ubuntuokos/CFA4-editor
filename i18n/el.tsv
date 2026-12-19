@@ -6129,3 +6129,6 @@ export.summary	Low	χαμηλή
 	Clamp	Περιορισμός
 	Wrap	Αναδίπλωση
 	Transparent	Διαφανές
+	Production Board	Πίνακας παραγωγής
+	Ready for approval	Έτοιμο για έγκριση
+	Not ready for approval: {reason}	Δεν είναι έτοιμο για έγκριση: {reason}

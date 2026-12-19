@@ -6130,3 +6130,6 @@ export.summary	Low	დაბალი
 	Clamp	შეზღუდვა
 	Wrap	გადატარება
 	Transparent	გამჭვირვალე
+	Production Board	წარმოების დაფა
+	Ready for approval	მზადაა დასამტკიცებლად
+	Not ready for approval: {reason}	არ არის მზად დასამტკიცებლად: {reason}

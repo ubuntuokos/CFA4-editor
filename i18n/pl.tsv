@@ -6127,3 +6127,6 @@ export.summary	Low	niska
 	Clamp	Ogranicz
 	Wrap	Zawiń
 	Transparent	Przezroczysty
+	Production Board	Tablica produkcji
+	Ready for approval	Gotowe do zatwierdzenia
+	Not ready for approval: {reason}	Niegotowe do zatwierdzenia: {reason}

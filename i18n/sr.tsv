@@ -6127,3 +6127,6 @@ export.summary	Low	низак
 	Clamp	Ограничи
 	Wrap	Омотај
 	Transparent	Провидно
+	Production Board	Производна табла
+	Ready for approval	Спремно за одобрење
+	Not ready for approval: {reason}	Није спремно за одобрење: {reason}

@@ -6129,3 +6129,6 @@ export.summary	Low	matala
 	Clamp	Rajoita
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
+	Production Board	Tuotantotaulu
+	Ready for approval	Valmis hyväksyttäväksi
+	Not ready for approval: {reason}	Ei valmis hyväksyttäväksi: {reason}

@@ -6129,3 +6129,6 @@ export.summary	Low	төмен
 	Clamp	Шектеу
 	Wrap	Айналдыру
 	Transparent	Мөлдір
+	Production Board	Өндіріс тақтасы
+	Ready for approval	Бекітуге дайын
+	Not ready for approval: {reason}	Бекітуге дайын емес: {reason}

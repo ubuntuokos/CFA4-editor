@@ -6136,3 +6136,6 @@
 	Clamp	クランプ
 	Wrap	ラップ
 	Transparent	透明
+	Production Board	制作ボード
+	Ready for approval	承認の準備ができています
+	Not ready for approval: {reason}	承認の準備ができていません: {reason}

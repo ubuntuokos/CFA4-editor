@@ -6127,3 +6127,6 @@ export.summary	Low	nízká
 	Clamp	Oříznutí
 	Wrap	Zalomení
 	Transparent	Průhledné
+	Production Board	Tabule produkce
+	Ready for approval	Připraveno ke schválení
+	Not ready for approval: {reason}	Není připraveno ke schválení: {reason}

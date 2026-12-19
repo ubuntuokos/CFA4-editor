@@ -6134,3 +6134,6 @@
 	Clamp	Begrenzen
 	Wrap	Umbrechen
 	Transparent	Transparent
+	Production Board	Produktionsübersicht
+	Ready for approval	Bereit zur Freigabe
+	Not ready for approval: {reason}	Nicht bereit zur Freigabe: {reason}

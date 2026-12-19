@@ -6130,3 +6130,6 @@ export.summary	Low	nizka
 	Clamp	Omeji
 	Wrap	Ovij
 	Transparent	Prozorno
+	Production Board	Produkcijska tabla
+	Ready for approval	Pripravljeno za potrditev
+	Not ready for approval: {reason}	Ni pripravljeno za potrditev: {reason}

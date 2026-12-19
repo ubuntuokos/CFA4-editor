@@ -6132,3 +6132,6 @@
 	Clamp	Limiter
 	Wrap	Boucler
 	Transparent	Transparent
+	Production Board	Tableau de production
+	Ready for approval	Prêt pour l’approbation
+	Not ready for approval: {reason}	Pas prêt pour l’approbation : {reason}
