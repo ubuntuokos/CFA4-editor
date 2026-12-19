@@ -6202,4 +6202,3 @@ export.summary	Low	madal
 	not found on this computer	ei leitud sellest arvutist
 	not known	teadmata
 	not part of this build	ei kuulu sellesse järku
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mootor kirjutab oma logi andmekausta kausta Logs, üks fail päevas, säilitatakse 14 päeva. Keskkonnamuutuja RUST_LOG, kui see on määratud, tühistab selle taseme.

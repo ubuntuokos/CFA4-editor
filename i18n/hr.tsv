@@ -6202,7 +6202,3 @@ export.summary	Low	niska
 	not found on this computer	nije pronađeno na ovom računalu
 	not known	nepoznato
 	not part of this build	nije dio ove inačice
-	Logs and Diagnostics	Dnevnici i dijagnostika
-	Log level	Razina dnevnika
-	Debugging	Ispravljanje pogrešaka
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgra zapisuje dnevnik u mapu Logs u mapi podataka, jedna datoteka dnevno, čuva se 14 dana. Varijabla okoline RUST_LOG, ako je postavljena, nadjačava ovu razinu.

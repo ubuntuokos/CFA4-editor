@@ -6202,5 +6202,3 @@ export.summary	Low	χαμηλή
 	not found on this computer	δεν βρέθηκε σε αυτόν τον υπολογιστή
 	not known	άγνωστη
 	not part of this build	δεν περιλαμβάνεται σε αυτήν την έκδοση
-	Logs and Diagnostics	Αρχεία καταγραφής και διάγνωση
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει την καταγραφή της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, για 14 ημέρες. Η μεταβλητή περιβάλλοντος RUST_LOG, αν οριστεί, αντικαθιστά αυτό το επίπεδο.

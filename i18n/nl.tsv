@@ -6200,5 +6200,3 @@ export.summary	Low	laag
 	not found on this computer	niet gevonden op deze computer
 	not known	onbekend
 	not part of this build	geen onderdeel van deze build
-	Logs and Diagnostics	Logboeken en diagnose
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	De engine schrijft zijn log naar de map Logs van de gegevensmap, één bestand per dag, 14 dagen bewaard. De omgevingsvariabele RUST_LOG overschrijft dit niveau als die is ingesteld.

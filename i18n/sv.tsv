@@ -6202,4 +6202,3 @@ export.summary	Low	låg
 	not found on this computer	hittades inte på den här datorn
 	not known	okänd
 	not part of this build	ingår inte i det här bygget
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg i mappen Logs i datamappen, en fil per dag, sparad i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.

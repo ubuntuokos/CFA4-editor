@@ -6183,4 +6183,3 @@
 	not found on this computer	не знайдено на цьому комп'ютері
 	not known	невідома
 	not part of this build	не входить до цієї збірки
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Рушій пише журнал у теку Logs каталогу даних, по одному файлу на день, зберігає 14 днів. Змінна середовища RUST_LOG, якщо задана, перевизначає цей рівень.

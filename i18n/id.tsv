@@ -6208,4 +6208,3 @@
 	not found on this computer	tidak ditemukan di komputer ini
 	not known	tidak diketahui
 	not part of this build	bukan bagian dari build ini
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mesin menulis lognya ke folder Logs di direktori data, satu berkas per hari, disimpan 14 hari. Variabel lingkungan RUST_LOG, jika diatur, menimpa tingkat ini.

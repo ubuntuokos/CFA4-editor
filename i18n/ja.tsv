@@ -6209,4 +6209,3 @@
 	not found on this computer	このコンピューターで見つかりません
 	not known	不明
 	not part of this build	このビルドには含まれていません
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータフォルダーの Logs フォルダーに 1 日 1 ファイルで書き込み、14 日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。

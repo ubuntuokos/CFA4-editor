@@ -6202,6 +6202,3 @@ export.summary	Low	lav
 	not found on this computer	ikke fundet på denne computer
 	not known	ukendt
 	not part of this build	ikke en del af dette build
-	Logs and Diagnostics	Logge og diagnosticering
-	Debugging	Fejlsøgning
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log i mappen Logs i datamappen, én fil om dagen, gemt i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.

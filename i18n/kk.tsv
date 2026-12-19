@@ -6202,5 +6202,3 @@ export.summary	Low	төмен
 	not found on this computer	бұл компьютерден табылмады
 	not known	белгісіз
 	not part of this build	бұл құрастырымға кірмейді
-	Debugging	Жөндеу
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер қалтасындағы Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, осы деңгейді басып тастайды.
