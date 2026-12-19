@@ -34,7 +34,7 @@ fájlok listája bővül.
 | `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
 | `CFA4-AACS-001` | [CFA4-AACS-001.md](CFA4-AACS-001.md) | fut | 2026-12-12 |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
-| `backlothub` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `backlothub` | [backlothub.md](backlothub.md) | fut | 2026-12-19 |
 | `CFA4-ACCEL-G5-IV1-001` | [CFA4-ACCEL-G5-IV1-001.md](CFA4-ACCEL-G5-IV1-001.md) | nincs megadva | – |
 | `CFA4-ACCEL-G5-PATCH-REVIEW-001` | [CFA4-ACCEL-G5-PATCH-REVIEW-001.md](CFA4-ACCEL-G5-PATCH-REVIEW-001.md) | nincs megadva | – |
 | `CFA4-ACCEL-G5-REMAINING-001` | [CFA4-ACCEL-G5-REMAINING-001.md](CFA4-ACCEL-G5-REMAINING-001.md) | fut | 2026-12-11 |
