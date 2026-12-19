@@ -6136,3 +6136,23 @@
 	Clamp	クランプ
 	Wrap	ラップ
 	Transparent	透明
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	パッケージを書き込みました: {path}（{files} ファイル）。CFA4 はこれをどこにも送信しません。
+	CFA4 editor	CFA4 エディター
+	Collecting…	収集中…
+	Component	コンポーネント
+	Copied.	コピーしました。
+	Create Diagnostics Bundle…	診断パッケージを作成…
+	Log folder: {path}	ログフォルダー: {path}
+	Open Log Folder	ログフォルダーを開く
+	The bundle could not be written: {message}	パッケージを書き込めませんでした: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	この CFA4 が動作しているプログラムとライブラリのバージョンです。不具合報告にコピーしてください。
+	Versions	バージョン
+	not found on this computer	このコンピューターで見つかりません
+	not known	不明
+	not part of this build	このビルドには含まれていません
+	Logs and Diagnostics	ログと診断
+	Log level	ログレベル
+	Information	情報
+	Debugging	デバッグ
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータフォルダーの Logs フォルダーに 1 日 1 ファイルで書き込み、14 日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。

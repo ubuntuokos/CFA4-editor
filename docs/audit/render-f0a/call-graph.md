@@ -120,6 +120,7 @@ graph LR
 | `cfa4-cli/binaural.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-cli/codecs_cmd.rs` | `cfa4-gstreamer` | `compiled_in`, `probe` |
+| `cfa4-cli/engine_log.rs` | `cfa4-engine` | `settings` |
 | `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render` |
@@ -979,7 +980,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 820 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

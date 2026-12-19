@@ -6132,3 +6132,23 @@
 	Clamp	Limiter
 	Wrap	Boucler
 	Transparent	Transparent
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paquet écrit : {path} ({files} fichiers). CFA4 ne l’envoie nulle part.
+	CFA4 editor	Éditeur CFA4
+	Collecting…	Collecte…
+	Component	Composant
+	Copied.	Copié.
+	Create Diagnostics Bundle…	Créer un paquet de diagnostic…
+	Log folder: {path}	Dossier des journaux : {path}
+	Open Log Folder	Ouvrir le dossier des journaux
+	The bundle could not be written: {message}	Le paquet n’a pas pu être écrit : {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Les versions des programmes et bibliothèques sur lesquels ce CFA4 fonctionne. Copiez-les dans un rapport de bogue.
+	Versions	Versions
+	not found on this computer	introuvable sur cet ordinateur
+	not known	inconnue
+	not part of this build	ne fait pas partie de cette version
+	Logs and Diagnostics	Journaux et diagnostic
+	Log level	Niveau de journalisation
+	Information	Information
+	Debugging	Débogage
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.

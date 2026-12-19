@@ -6129,3 +6129,23 @@ export.summary	Low	matala
 	Clamp	Rajoita
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketti kirjoitettu: {path} ({files} tiedostoa). CFA4 ei lähetä sitä minnekään.
+	CFA4 editor	CFA4-editori
+	Collecting…	Kerätään…
+	Component	Osa
+	Copied.	Kopioitu.
+	Create Diagnostics Bundle…	Luo diagnostiikkapaketti…
+	Log folder: {path}	Lokikansio: {path}
+	Open Log Folder	Avaa lokikansio
+	The bundle could not be written: {message}	Pakettia ei voitu kirjoittaa: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Ohjelmien ja kirjastojen versiot, joilla tämä CFA4 toimii. Kopioi ne virheraporttiin.
+	Versions	Versiot
+	not found on this computer	ei löytynyt tältä tietokoneelta
+	not known	tuntematon
+	not part of this build	ei kuulu tähän koontiversioon
+	Logs and Diagnostics	Lokit ja diagnostiikka
+	Log level	Lokitaso
+	Information	Tiedot
+	Debugging	Virheenkorjaus
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datakansion Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. RUST_LOG-ympäristömuuttuja ohittaa tämän tason, jos se on asetettu.

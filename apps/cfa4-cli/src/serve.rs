@@ -1118,6 +1118,9 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
         "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
         "hardware.memory" => Reply::ok(id, crate::settings_cmd::memory()),
+        // Settings ▸ System ▸ Versions (CFA4-SETTINGS-PAGES-001 §8, P8): this engine's own version;
+        // the backends' come from `media.backends`, the editor adds its own
+        "app.versions" => Reply::ok(id, json!({"engine": env!("CARGO_PKG_VERSION"), "program": "cfa4-cli"})),
         // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR-0018)
         "system.components" => Reply::ok(id, crate::serve_system::components(&params)),
         "system.plan" => match crate::serve_system::plan(&params) {
@@ -1303,6 +1306,14 @@ mod tests {
         assert_eq!(r.json["ok"], json!(true), "{}", r.json);
         assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
         assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+    }
+
+    #[test]
+    fn serve_answers_the_versions() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "app.versions", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert_eq!(r.json["result"]["engine"], json!(env!("CARGO_PKG_VERSION")), "{}", r.json);
     }
 
     #[test]

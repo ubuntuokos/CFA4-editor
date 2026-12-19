@@ -6130,3 +6130,23 @@ export.summary	Low	žema
 	Clamp	Apriboti
 	Wrap	Apgaubti
 	Transparent	Skaidru
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketas įrašytas: {path} ({files} failai). CFA4 jo niekur nesiunčia.
+	CFA4 editor	CFA4 redaktorius
+	Collecting…	Renkama…
+	Component	Komponentas
+	Copied.	Nukopijuota.
+	Create Diagnostics Bundle…	Sukurti diagnostikos paketą…
+	Log folder: {path}	Žurnalų aplankas: {path}
+	Open Log Folder	Atidaryti žurnalų aplanką
+	The bundle could not be written: {message}	Nepavyko įrašyti paketo: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Programų ir bibliotekų, kuriomis veikia šis CFA4, versijos. Nukopijuokite jas į pranešimą apie klaidą.
+	Versions	Versijos
+	not found on this computer	šiame kompiuteryje nerasta
+	not known	nežinoma
+	not part of this build	nėra šio darinio dalis
+	Logs and Diagnostics	Žurnalai ir diagnostika
+	Log level	Žurnalo lygis
+	Information	Informacija
+	Debugging	Derinimas
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis rašo žurnalą į duomenų aplanko aplanką Logs, po vieną failą per dieną, saugomą 14 dienų. Aplinkos kintamasis RUST_LOG, jei nustatytas, pakeičia šį lygį.

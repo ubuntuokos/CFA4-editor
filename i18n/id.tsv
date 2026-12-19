@@ -6135,3 +6135,23 @@
 	Clamp	Batasi
 	Wrap	Bungkus
 	Transparent	Transparan
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket ditulis: {path} ({files} berkas). CFA4 tidak mengirimkannya ke mana pun.
+	CFA4 editor	Editor CFA4
+	Collecting…	Mengumpulkan…
+	Component	Komponen
+	Copied.	Disalin.
+	Create Diagnostics Bundle…	Buat paket diagnostik…
+	Log folder: {path}	Folder log: {path}
+	Open Log Folder	Buka folder log
+	The bundle could not be written: {message}	Paket tidak dapat ditulis: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versi program dan pustaka tempat CFA4 ini berjalan. Salin ke laporan bug.
+	Versions	Versi
+	not found on this computer	tidak ditemukan di komputer ini
+	not known	tidak diketahui
+	not part of this build	bukan bagian dari build ini
+	Logs and Diagnostics	Log dan diagnostik
+	Log level	Tingkat log
+	Information	Informasi
+	Debugging	Debugging
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mesin menulis lognya ke folder Logs di direktori data, satu berkas per hari, disimpan 14 hari. Variabel lingkungan RUST_LOG, jika diatur, menimpa tingkat ini.

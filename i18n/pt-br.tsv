@@ -6137,3 +6137,23 @@
 	Clamp	Limitar
 	Wrap	Repetir
 	Transparent	Transparente
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pacote gravado: {path} ({files} arquivos). O CFA4 não o envia a lugar nenhum.
+	CFA4 editor	Editor CFA4
+	Collecting…	Coletando…
+	Component	Componente
+	Copied.	Copiado.
+	Create Diagnostics Bundle…	Criar pacote de diagnóstico…
+	Log folder: {path}	Pasta de logs: {path}
+	Open Log Folder	Abrir a pasta de logs
+	The bundle could not be written: {message}	Não foi possível gravar o pacote: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	As versões dos programas e bibliotecas em que este CFA4 é executado. Copie-as para um relatório de erro.
+	Versions	Versões
+	not found on this computer	não encontrado neste computador
+	not known	desconhecida
+	not part of this build	não faz parte desta compilação
+	Logs and Diagnostics	Logs e diagnóstico
+	Log level	Nível de log
+	Information	Informações
+	Debugging	Depuração
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	O motor grava seu log na pasta Logs do diretório de dados, um arquivo por dia, mantido por 14 dias. A variável de ambiente RUST_LOG, se definida, substitui este nível.

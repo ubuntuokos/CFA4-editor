@@ -6127,3 +6127,23 @@ export.summary	Low	niska
 	Clamp	Ogranicz
 	Wrap	Zawiń
 	Transparent	Przezroczysty
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakiet zapisany: {path} ({files} plików). CFA4 nigdzie go nie wysyła.
+	CFA4 editor	Edytor CFA4
+	Collecting…	Zbieranie…
+	Component	Składnik
+	Copied.	Skopiowano.
+	Create Diagnostics Bundle…	Utwórz pakiet diagnostyczny…
+	Log folder: {path}	Folder dzienników: {path}
+	Open Log Folder	Otwórz folder dzienników
+	The bundle could not be written: {message}	Nie udało się zapisać pakietu: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Wersje programów i bibliotek, na których działa ten CFA4. Skopiuj je do zgłoszenia błędu.
+	Versions	Wersje
+	not found on this computer	nie znaleziono na tym komputerze
+	not known	nieznana
+	not part of this build	nie jest częścią tej kompilacji
+	Logs and Diagnostics	Dzienniki i diagnostyka
+	Log level	Poziom dziennika
+	Information	Informacje
+	Debugging	Debugowanie
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Silnik zapisuje dziennik w folderze Logs folderu danych, jeden plik dziennie, przechowywany 14 dni. Zmienna środowiskowa RUST_LOG, jeśli jest ustawiona, zastępuje ten poziom.

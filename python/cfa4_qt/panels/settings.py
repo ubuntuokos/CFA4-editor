@@ -63,6 +63,7 @@ from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display,
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
 from .settings_runtime import RUNTIME_PAGE, runtime_page
+from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 
@@ -1046,6 +1047,10 @@ class PreferencesDialog(QDialog):
             return self._appearance(parent)
         if name == RUNTIME_PAGE:
             return runtime_page(parent, _label, self.engine)
+        if name == "diagnosticsTools":
+            return tools_row(parent, _label, self.engine)
+        if name == VERSIONS_PAGE:
+            return versions_page(parent, _label, self.engine)
         if name == "accelerators":
             return self.hardware.accelerators(parent)
         if name == "codecs":

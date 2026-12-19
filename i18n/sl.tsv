@@ -6130,3 +6130,23 @@ export.summary	Low	nizka
 	Clamp	Omeji
 	Wrap	Ovij
 	Transparent	Prozorno
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket je zapisan: {path} ({files} datotek). CFA4 ga ne pošilja nikamor.
+	CFA4 editor	Urejevalnik CFA4
+	Collecting…	Zbiranje …
+	Component	Komponenta
+	Copied.	Kopirano.
+	Create Diagnostics Bundle…	Ustvari diagnostični paket …
+	Log folder: {path}	Mapa dnevnikov: {path}
+	Open Log Folder	Odpri mapo dnevnikov
+	The bundle could not be written: {message}	Paketa ni bilo mogoče zapisati: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Različice programov in knjižnic, na katerih deluje ta CFA4. Kopirajte jih v poročilo o napaki.
+	Versions	Različice
+	not found on this computer	na tem računalniku ni najdeno
+	not known	neznana
+	not part of this build	ni del te izdaje
+	Logs and Diagnostics	Dnevniki in diagnostika
+	Log level	Raven dnevnika
+	Information	Informacije
+	Debugging	Razhroščevanje
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Pogon zapisuje dnevnik v mapo Logs v mapi podatkov, ena datoteka na dan, hrani se 14 dni. Spremenljivka okolja RUST_LOG, če je nastavljena, preglasi to raven.

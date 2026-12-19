@@ -2004,6 +2004,7 @@ static CATEGORIES: &[Category] = &[
         title: "Logs and Diagnostics",
         rows: &[
             f("diagnostics.logLevel", "Log level", Kind::Choice(LOG_LEVELS), true),
+            Row::Custom("diagnosticsTools"),
             Row::Note(
                 "The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.",
             ),
