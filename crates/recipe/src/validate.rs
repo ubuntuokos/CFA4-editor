@@ -85,6 +85,13 @@ pub fn validate(r: &Recipe) -> Result<(), RecipeError> {
     validate_steps(r, &params)
 }
 
+fn needs_v3(r: &Recipe, what: &str, path: impl Into<String>) -> Result<(), RecipeError> {
+    if r.schema_version < 3 {
+        return Err(RecipeError::new(ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3", format!("{what} needs schema_version 3")).at(path));
+    }
+    Ok(())
+}
+
 fn needs_v2(r: &Recipe, what: &str, path: impl Into<String>) -> Result<(), RecipeError> {
     if r.schema_version < 2 {
         return Err(RecipeError::new(ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2", format!("{what} needs schema_version 2")).at(path));
@@ -161,6 +168,7 @@ fn easing_name(e: Easing) -> &'static str {
         Easing::Back => "back",
         Easing::Elastic => "elastic",
         Easing::Bounce => "bounce",
+        Easing::CubicBezier => "cubic_bezier",
     }
 }
 
@@ -284,6 +292,20 @@ fn validate_steps(r: &Recipe, params: &BTreeMap<&str, &ParamKind>) -> Result<(),
             prev = Some(k.at);
             if k.easing.needs_v2() {
                 needs_v2(r, &format!("the easing `{}`", easing_name(k.easing)), format!("{kat}.easing"))?;
+            }
+            if k.easing.needs_v3() {
+                needs_v3(r, &format!("the easing `{}`", easing_name(k.easing)), format!("{kat}.easing"))?;
+            }
+            match (k.easing == Easing::CubicBezier, k.curve) {
+                (true, None) => return Err(sem("RECIPE_CURVE_MISSING", "the easing cubic_bezier needs `curve` [x1, y1, x2, y2]", format!("{kat}.curve"))),
+                (false, Some(_)) => return Err(sem("RECIPE_CURVE_EASING", "`curve` goes with the easing cubic_bezier", format!("{kat}.curve"))),
+                (true, Some(c)) => {
+                    check_range(c[0], 0.0, 1.0, &format!("{kat}.curve"))?;
+                    check_range(c[2], 0.0, 1.0, &format!("{kat}.curve"))?;
+                    check_range(c[1], -2.0, 3.0, &format!("{kat}.curve"))?;
+                    check_range(c[3], -2.0, 3.0, &format!("{kat}.curve"))?;
+                }
+                (false, None) => {}
             }
             if let Some(inf) = k.influence {
                 needs_v2(r, "`influence`", format!("{kat}.influence"))?;
