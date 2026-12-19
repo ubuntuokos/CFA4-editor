@@ -116,6 +116,53 @@ pub fn slit_scan(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     }
 }
 
+/// Time Displacement (B6 H-14, own code): the brightness of a map layer (Video 1-4, display luma) picks the
+/// moment each pixel shows, from `-Max Displacement` (black) through now (mid grey) to `+Max Displacement`
+/// (white) seconds. The clip is sampled at `Slices` moments (2-32), fetched and accumulated one at a time,
+/// so memory stays at three images whatever the slice count; neighbouring moments cross-fade linearly.
+/// A moment outside the media falls back to the current picture. No map or no time span: unchanged.
+pub fn time_displacement(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let Some(env) = cx.env else { return };
+    let idx = chv(e, "map") as usize;
+    let span = fv(e, "max_time", cx) as f64;
+    if idx == 0 || !span.is_finite() || span.abs() < 1e-6 {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    if w == 0 || h == 0 || img.px.len() != w * h * 4 {
+        return;
+    }
+    let Some(map) = env.track(idx - 1) else { return };
+    let n = (fv(e, "slices", cx).clamp(2.0, 32.0) as usize).max(2);
+    let last = (n - 1) as f32;
+    // per pixel position of the map's brightness along the slices (0 = black ... n - 1 = white)
+    let m = env.layer_to_output();
+    let pos: Vec<f32> = (0..w * h)
+        .into_par_iter()
+        .map(|i| {
+            let o = m.apply(Vec2::new((i % w) as f64 + 0.5, (i / w) as f64 + 0.5));
+            let s = map.sample_bilinear(o.x as f32, o.y as f32);
+            let a = s[3];
+            let l = if a > 1e-6 { crate::effects::enc([cfa4_color::luma709(s[0] / a, s[1] / a, s[2] / a); 3])[0] } else { 0.0 };
+            (if l.is_finite() { l.clamp(0.0, 1.0) } else { 0.5 }) * last
+        })
+        .collect();
+    let current = std::mem::replace(img, Image::new(w, h));
+    for k in 0..n {
+        let dt = span * (2.0 * k as f64 / (n - 1) as f64 - 1.0);
+        let fetched = env.frame(dt, e).filter(|f| f.w == w && f.h == h && f.px.len() == current.px.len());
+        let src = fetched.as_ref().unwrap_or(&current);
+        img.px.par_chunks_mut(4).zip(src.px.par_chunks(4)).enumerate().for_each(|(i, (o, p))| {
+            let wk = (1.0 - (pos[i] - k as f32).abs()).max(0.0);
+            if wk > 0.0 {
+                for (o, p) in o.iter_mut().zip(p) {
+                    *o += p * wk;
+                }
+            }
+        });
+    }
+}
+
 /// Combine echo layers (index 0 = the current frame) with an Echo Operator.
 pub(crate) fn combine_echoes(layers: &[(Image, f32)], op: u32) -> Image {
     let (w, h) = (layers[0].0.w, layers[0].0.h);

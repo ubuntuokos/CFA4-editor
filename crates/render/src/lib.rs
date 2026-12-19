@@ -924,4 +924,6 @@ mod radial_blur_tests;
 #[cfg(test)]
 mod spill_tests;
 #[cfg(test)]
+mod time_displacement_tests;
+#[cfg(test)]
 mod translucent_tests;

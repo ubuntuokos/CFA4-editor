@@ -6538,3 +6538,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose a control the device has (see the Compatibility tab).	Válasszon olyan vezérlőt, amellyel az eszköz rendelkezik (lásd a Kompatibilitás lapot).
 	The adapter failed unexpectedly.	Az adapter váratlanul leállt.
 	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.
+	Time Displacement	Időeltolás-térkép
+	Max Displacement (seconds)	Legnagyobb eltolás (mp)
