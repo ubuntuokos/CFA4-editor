@@ -6159,3 +6159,8 @@ export.summary	Low	nizka
 	The clip changed: find clips again	Posnetek se je spremenil: znova poiščite posnetke
 	Suggest Quick Clips	Predlagaj hitre posnetke
 	Use Clip Suggestion	Uporabi predlog posnetka
+	Debugging	Odpravljanje napak
+	Information	Informacije
+	Log level	Raven dnevnika
+	Logs and Diagnostics	Dnevniki in diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Pogon zapisuje dnevnik v mapo Logs podatkovnega imenika, ena datoteka na dan, hranjena 14 dni. Spremenljivka okolja RUST_LOG, če je nastavljena, preglasi to raven.

@@ -6165,3 +6165,8 @@
 	The clip changed: find clips again	クリップが変更されました。もう一度検索してください
 	Suggest Quick Clips	クイッククリップを提案
 	Use Clip Suggestion	クリップの候補を使用
+	Debugging	デバッグ
+	Information	情報
+	Log level	ログレベル
+	Logs and Diagnostics	ログと診断
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。

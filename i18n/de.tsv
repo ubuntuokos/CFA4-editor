@@ -6163,3 +6163,8 @@
 	The clip changed: find clips again	Der Clip hat sich geändert: Clips erneut suchen
 	Suggest Quick Clips	Schnellclips vorschlagen
 	Use Clip Suggestion	Clip-Vorschlag verwenden
+	Debugging	Fehlersuche
+	Information	Information
+	Log level	Protokollstufe
+	Logs and Diagnostics	Protokolle und Diagnose
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Die Engine schreibt ihr Protokoll in den Ordner Logs des Datenverzeichnisses, eine Datei pro Tag, 14 Tage lang aufbewahrt. Die Umgebungsvariable RUST_LOG überschreibt diese Stufe, wenn sie gesetzt ist.

@@ -6158,3 +6158,8 @@ export.summary	Low	nizak
 	The clip changed: find clips again	Klip se promenio: ponovo potražite klipove
 	Suggest Quick Clips	Predloži brze klipove
 	Use Clip Suggestion	Koristi predlog klipa
+	Debugging	Otklanjanje grešaka
+	Information	Informacije
+	Log level	Nivo dnevnika
+	Logs and Diagnostics	Dnevnici i dijagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgro upisuje svoj dnevnik u fasciklu Logs u direktorijumu podataka, jedna datoteka dnevno, čuva se 14 dana. Promenljiva okruženja RUST_LOG, ako je postavljena, nadjačava ovaj nivo.

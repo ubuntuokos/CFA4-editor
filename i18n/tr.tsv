@@ -6157,3 +6157,8 @@ export.summary	Low	düşük
 	The clip changed: find clips again	Klip değişti: klipleri yeniden arayın
 	Suggest Quick Clips	Hızlı klip öner
 	Use Clip Suggestion	Klip önerisini kullan
+	Debugging	Hata ayıklama
+	Information	Bilgi
+	Log level	Günlük düzeyi
+	Logs and Diagnostics	Günlükler ve tanılama
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlanmışsa bu düzeyi geçersiz kılar.

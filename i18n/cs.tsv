@@ -6156,3 +6156,8 @@ export.summary	Low	nízká
 	The clip changed: find clips again	Klip se změnil: vyhledejte klipy znovu
 	Suggest Quick Clips	Navrhnout rychlé klipy
 	Use Clip Suggestion	Použít návrh klipu
+	Debugging	Ladění
+	Information	Informace
+	Log level	Úroveň protokolu
+	Logs and Diagnostics	Protokoly a diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.

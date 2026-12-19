@@ -6156,3 +6156,8 @@ export.summary	Low	laag
 	The clip changed: find clips again	De clip is gewijzigd: zoek opnieuw naar clips
 	Suggest Quick Clips	Snelle clips voorstellen
 	Use Clip Suggestion	Clipsuggestie gebruiken
+	Debugging	Foutopsporing
+	Information	Informatie
+	Log level	Logniveau
+	Logs and Diagnostics	Logboeken en diagnostiek
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	De engine schrijft zijn logboek naar de map Logs in de gegevensmap, één bestand per dag, 14 dagen bewaard. De omgevingsvariabele RUST_LOG overschrijft dit niveau als die is ingesteld.

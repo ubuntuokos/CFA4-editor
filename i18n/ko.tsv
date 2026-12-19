@@ -6150,3 +6150,8 @@
 	The clip changed: find clips again	클립이 바뀌었습니다. 클립을 다시 찾으세요
 	Suggest Quick Clips	빠른 클립 제안
 	Use Clip Suggestion	클립 제안 사용
+	Debugging	디버깅
+	Information	정보
+	Log level	로그 수준
+	Logs and Diagnostics	로그 및 진단
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	엔진은 로그를 데이터 디렉터리의 Logs 폴더에 하루에 파일 하나씩 기록하며 14일간 보관합니다. 환경 변수 RUST_LOG가 설정되어 있으면 이 수준보다 우선합니다.

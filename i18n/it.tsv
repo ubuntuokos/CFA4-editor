@@ -6156,3 +6156,8 @@
 	The clip changed: find clips again	La clip è cambiata: cerca di nuovo le clip
 	Suggest Quick Clips	Suggerisci clip rapide
 	Use Clip Suggestion	Usa suggerimento di clip
+	Debugging	Debug
+	Information	Informazioni
+	Log level	Livello del registro
+	Logs and Diagnostics	Registri e diagnostica
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Il motore scrive il proprio registro nella cartella Logs della directory dei dati, un file al giorno, conservato per 14 giorni. La variabile d’ambiente RUST_LOG, se impostata, sostituisce questo livello.

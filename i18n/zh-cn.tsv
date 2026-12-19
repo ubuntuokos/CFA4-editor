@@ -6154,3 +6154,8 @@
 	The clip changed: find clips again	片段已更改：请重新查找片段
 	Suggest Quick Clips	建议快速片段
 	Use Clip Suggestion	使用片段建议
+	Debugging	调试
+	Information	信息
+	Log level	日志级别
+	Logs and Diagnostics	日志与诊断
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。

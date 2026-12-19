@@ -6158,3 +6158,8 @@ export.summary	Low	madal
 	The clip changed: find clips again	Klipp muutus: otsi klippe uuesti
 	Suggest Quick Clips	Soovita kiirklippe
 	Use Clip Suggestion	Kasuta klipisoovitust
+	Debugging	Silumine
+	Information	Teave
+	Log level	Logitase
+	Logs and Diagnostics	Logid ja diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mootor kirjutab oma logi andmekataloogi kausta Logs, üks fail päevas, säilitatakse 14 päeva. Keskkonnamuutuja RUST_LOG, kui see on määratud, tühistab selle taseme.

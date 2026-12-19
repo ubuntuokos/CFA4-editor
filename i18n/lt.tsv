@@ -6159,3 +6159,8 @@ export.summary	Low	žema
 	The clip changed: find clips again	Klipas pasikeitė: ieškokite klipų iš naujo
 	Suggest Quick Clips	Siūlyti greituosius klipus
 	Use Clip Suggestion	Naudoti klipo pasiūlymą
+	Debugging	Derinimas
+	Information	Informacija
+	Log level	Žurnalo lygis
+	Logs and Diagnostics	Žurnalai ir diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis žurnalą rašo į duomenų katalogo aplanką Logs, po vieną failą per dieną, saugoma 14 dienų. Jei nustatytas aplinkos kintamasis RUST_LOG, jis pakeičia šį lygį.

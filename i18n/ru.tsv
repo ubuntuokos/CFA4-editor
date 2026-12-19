@@ -6139,3 +6139,8 @@
 	The clip changed: find clips again	Клип изменился: найдите клипы заново
 	Suggest Quick Clips	Предложить быстрые клипы
 	Use Clip Suggestion	Использовать предложенный клип
+	Debugging	Отладка
+	Information	Информация
+	Log level	Уровень журнала
+	Logs and Diagnostics	Журналы и диагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Движок записывает журнал в папку Logs каталога данных, по одному файлу в день, хранится 14 дней. Переменная окружения RUST_LOG, если она задана, переопределяет этот уровень.

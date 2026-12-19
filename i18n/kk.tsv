@@ -6158,3 +6158,8 @@ export.summary	Low	төмен
 	The clip changed: find clips again	Клип өзгерді: клиптерді қайта іздеңіз
 	Suggest Quick Clips	Жылдам клиптерді ұсыну
 	Use Clip Suggestion	Клип ұсынысын пайдалану
+	Debugging	Түзету
+	Information	Ақпарат
+	Log level	Журнал деңгейі
+	Logs and Diagnostics	Журналдар және диагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер каталогының Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, ол осы деңгейді басып тастайды.

@@ -6158,3 +6158,8 @@ export.summary	Low	låg
 	The clip changed: find clips again	Klippet har ändrats: sök efter klipp igen
 	Suggest Quick Clips	Föreslå snabbklipp
 	Use Clip Suggestion	Använd klippförslag
+	Debugging	Felsökning
+	Information	Information
+	Log level	Loggnivå
+	Logs and Diagnostics	Loggar och diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg till mappen Logs i datakatalogen, en fil per dag, sparas i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.
