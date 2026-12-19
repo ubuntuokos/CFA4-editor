@@ -793,6 +793,27 @@ pub fn paste(s: &mut Session, insert: bool) -> Result<Value> {
     Ok(json!({"captions": ids.iter().map(|c| c.0).collect::<Vec<_>>()}))
 }
 
+fn review_name(r: cfa4_project::ReviewState) -> &'static str {
+    use cfa4_project::ReviewState::*;
+    match r {
+        Draft => "draft",
+        NeedsReview => "needsReview",
+        NeedsFix => "needsFix",
+        Approved => "approved",
+    }
+}
+
+fn review_from(name: &str) -> Option<cfa4_project::ReviewState> {
+    use cfa4_project::ReviewState::*;
+    Some(match name {
+        "draft" => Draft,
+        "needsReview" => NeedsReview,
+        "needsFix" => NeedsFix,
+        "approved" => Approved,
+        _ => return None,
+    })
+}
+
 fn caption_json(s: &Session, c: &cfa4_project::Caption) -> Value {
     let q = s.active_sequence();
     let (rate, df) = q.map(|q| (q.settings.frame_rate, q.settings.drop_frame)).unwrap_or_default();
@@ -807,6 +828,11 @@ fn caption_json(s: &Session, c: &cfa4_project::Caption) -> Value {
         "text": c.text,
         "speaker": c.speaker,
         "settings": c.settings,
+        "style": c.ext.style_name,
+        "layer": c.ext.layer,
+        "review": review_name(c.ext.review),
+        "editLock": c.ext.edit_lock,
+        "cueUuid": c.ext.cue_uuid,
     })
 }
 
@@ -821,6 +847,7 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
         "enabled": t.enabled,
         "locked": t.locked,
         "syncLock": t.sync_lock,
+        "styles": t.styles.iter().map(|n| n.name.clone()).collect::<Vec<_>>(),
         "style": {
             "font": t.style.font, "size": t.style.size, "color": hex(t.style.color),
             "background": t.style.background, "backgroundColor": hex(t.style.background_color),
@@ -1070,6 +1097,39 @@ pub fn commands() -> Vec<CommandSpec> {
             s.edit_sequence("Edit Caption", |q, _, _| Ok(edit::captions::set_caption(q, id, text.as_deref(), speaker.as_ref().map(|o| o.as_deref()))?))?;
             Ok(Value::Null)
         }),
+        spec(
+            "captions.setCue",
+            "Set Caption Style/Layer/Review/Lock",
+            &[],
+            None,
+            r#"{"caption":id?,"style":str|null?,"layer":int?,"review":"draft|needsReview|needsFix|approved"?,"editLock":bool?}"#,
+            has_captions,
+            |s, p| {
+                let id = one_caption(s, p, "captions.setCue")?;
+                let mut meta = edit::captions::CueMeta::default();
+                match p.get("style") {
+                    None => {}
+                    Some(Value::Null) => meta.style = Some(None),
+                    Some(v) => meta.style = Some(Some(v.as_str().ok_or_else(|| bad("captions.setCue", "`style` must be a string or null"))?.to_string())),
+                }
+                if let Some(v) = p.get("layer") {
+                    let n = v.as_i64().ok_or_else(|| bad("captions.setCue", "`layer` must be an integer"))?;
+                    meta.layer = Some(i32::try_from(n).map_err(|_| bad("captions.setCue", "`layer` out of range"))?);
+                }
+                if let Some(v) = p.get("review") {
+                    let name = v.as_str().ok_or_else(|| bad("captions.setCue", "`review` must be a string"))?;
+                    meta.review = Some(review_from(name).ok_or_else(|| bad("captions.setCue", "unknown `review` state"))?);
+                }
+                if let Some(v) = p.get("editLock") {
+                    meta.edit_lock = Some(v.as_bool().ok_or_else(|| bad("captions.setCue", "`editLock` must be a boolean"))?);
+                }
+                if meta.style.is_none() && meta.layer.is_none() && meta.review.is_none() && meta.edit_lock.is_none() {
+                    return Err(bad("captions.setCue", "need `style`, `layer`, `review` or `editLock`"));
+                }
+                s.edit_sequence("Edit Caption Properties", |q, _, _| Ok(edit::captions::set_caption_meta(q, id, &meta)?))?;
+                Ok(Value::Null)
+            },
+        ),
         spec(
             "captions.setTimes",
             "Set Caption In/Out",

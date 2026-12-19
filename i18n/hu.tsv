@@ -6488,3 +6488,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Fractal	Fraktál
 	Gate	Kapu
 	Measure Production	Gyártás mérése
+	Layer	Réteg
+	Lock	Zár
+	Needs review	Ellenőrzésre vár
+	Needs fix	Javítandó
