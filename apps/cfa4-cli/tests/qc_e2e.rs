@@ -182,7 +182,7 @@ fn render_qc_review_gate_the_quality_checked_state() {
     assert_eq!(m.states(item).1, "incomplete");
     let report_path = format!("{cut}.cfa4qc.json");
     let on_disk: Value = serde_json::from_str(&std::fs::read_to_string(&report_path).unwrap()).unwrap();
-    assert_eq!(on_disk["schema"], "cfa4-qc-report/1");
+    assert_eq!(on_disk["schema"], "cfa4-qc-report/2");
     assert_eq!(on_disk["profile"]["id"], "e2e-structure");
     assert_eq!(on_disk["render"]["status"], "done");
     let check = |r: &Value, id: &str| r["checks"].as_array().and_then(|a| a.iter().find(|c| c["id"] == id)).map(|c| c["status"].clone());

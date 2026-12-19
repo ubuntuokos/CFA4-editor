@@ -134,7 +134,7 @@ SUBCOMMANDS
      [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
                                 checks with a QC profile (default delivery-web) against an
-                                optional render plan; prints the cfa4-qc-report/1 JSON, or saves
+                                optional render plan; prints the cfa4-qc-report/2 JSON, or saves
                                 it with --out; --contact-sheet writes the frame overview PNG;
                                 --checkpoint keeps the decode progress per stream, so an
                                 interrupted run of the same file continues (removed when done).

@@ -109,6 +109,11 @@ fn silent_channel_warns_in_layout() {
     let l = get(&r, "audio.layout");
     assert_eq!(l.status, Status::Warn, "{l:?}");
     assert!(l.events[0].message.contains("channel 1 is silent"));
+    // report /2: the event says how serious it is and which track and channel it is about
+    assert_eq!(l.events[0].severity, Some(cfa4_qc::report::EventSeverity::Warn));
+    assert_eq!((l.events[0].track, l.events[0].channel), (Some(1), Some(1)));
+    let json = r.to_json().unwrap();
+    assert!(json.contains("\"severity\": \"warn\"") && json.contains("\"channel\": 1"), "{json}");
 }
 
 #[test]
