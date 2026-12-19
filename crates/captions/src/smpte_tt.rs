@@ -177,6 +177,38 @@ pub fn cea608_pairs(data: &SmpteData) -> Option<Vec<[u8; 2]>> {
     Some(data.bytes.chunks_exact(2).map(|c| [c[0], c[1]]).collect())
 }
 
+/// The caption cues carried by the CEA-608 tunnel blocks of `ext` (RP 2052-10 §5.4 to §5.9): the
+/// byte pairs alternate between field 1 and field 2, starting at `m608:fieldStart`, one pair of each
+/// field per frame; the pairs of the field of `m608:channel` (CC1/CC2: field 1, CC3/CC4: field 2;
+/// CC1/CC3: data channel 1, CC2/CC4: data channel 2) are decoded to cues at `rate`. Without an
+/// `m608:channel` the document is read as CC1. Returns no cues when there is no tunnel block.
+pub fn cea608_cues(ext: &SmpteTt, rate: FrameRate) -> Vec<crate::Cue> {
+    let info = ext.information.as_ref().and_then(|i| i.cea608.as_ref());
+    let channel = info.and_then(|c| c.channel).unwrap_or(Cea608Channel::Cc1);
+    let first_field = info.and_then(|c| c.field_start).filter(|f| (1..=2).contains(f)).unwrap_or(1);
+    let (field, second_channel) = match channel {
+        Cea608Channel::Cc1 => (1, false),
+        Cea608Channel::Cc2 => (1, true),
+        Cea608Channel::Cc3 => (2, false),
+        Cea608Channel::Cc4 => (2, true),
+    };
+    let mut frame = 0_i64;
+    let mut pairs = Vec::new();
+    for block in &ext.data {
+        let Some(block_pairs) = cea608_pairs(block) else { continue };
+        for (i, pair) in block_pairs.iter().enumerate() {
+            // Even positions are `first_field`, odd ones the other field; two pairs per frame.
+            let pair_field = if i % 2 == 0 { first_field } else { 3 - first_field };
+            let pair_frame = frame + (i / 2) as i64;
+            if pair_field == field {
+                pairs.push((pair_frame, pair[0], pair[1]));
+            }
+        }
+        frame = frame.saturating_add(block_pairs.len().div_ceil(2) as i64);
+    }
+    crate::scc::decode_channel(pairs, rate, second_channel)
+}
+
 /// `smpte:information`: details of the conversion that produced the document.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct SmpteInformation {
@@ -754,5 +786,38 @@ mod tests {
         assert_eq!(r.information.as_ref().map(|i| i.cea608.is_none()), Some(true));
         assert_eq!(r.warnings.len(), 1);
         assert_eq!(cea608_pairs(&SmpteData { id: None, datatype: "x".into(), bytes: vec![1, 2] }), None);
+    }
+
+    fn field1_stream(pairs: &[[u8; 2]]) -> Vec<[u8; 2]> {
+        // One pair of each field per frame; field 2 carries null pairs.
+        pairs.iter().flat_map(|p| [*p, [0, 0]]).collect()
+    }
+
+    #[test]
+    fn cea608_tunnel_decodes_to_cues() {
+        let (p1, p2) = crate::cea608::encode_pac(14, 0);
+        let stream = field1_stream(&[[0x14, 0x20], [0x14, 0x20], [p1, p2], [0x48, 0x49], [0x14, 0x2f], [0x14, 0x2f], [0, 0], [0x14, 0x2c], [0x14, 0x2c]]);
+        let ext = SmpteTt { information: Some(info608()), data: vec![cea608_tunnel(&stream)], ..SmpteTt::default() };
+        let cues = cea608_cues(&ext, FrameRate::FPS_30);
+        assert_eq!(cues.len(), 1);
+        assert!(cues[0].text.contains("HI"));
+        assert!(cues[0].end > cues[0].start);
+    }
+
+    #[test]
+    fn cea608_cues_ignore_the_other_field_and_other_blocks() {
+        let (p1, p2) = crate::cea608::encode_pac(14, 0);
+        let stream = field1_stream(&[[0x14, 0x20], [p1, p2], [0x48, 0x49], [0x14, 0x2f], [0x14, 0x2c]]);
+        let mut info = info608();
+        if let Some(c) = info.cea608.as_mut() {
+            c.channel = Some(Cea608Channel::Cc3); // field 2: only the null pairs
+        }
+        let ext = SmpteTt {
+            information: Some(info),
+            data: vec![cea608_tunnel(&stream), SmpteData { id: None, datatype: "x".into(), bytes: vec![1, 2] }],
+            ..SmpteTt::default()
+        };
+        assert!(cea608_cues(&ext, FrameRate::FPS_30).is_empty());
+        assert!(cea608_cues(&SmpteTt::default(), FrameRate::FPS_30).is_empty());
     }
 }
