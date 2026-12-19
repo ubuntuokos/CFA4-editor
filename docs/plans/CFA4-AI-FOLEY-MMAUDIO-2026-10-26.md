@@ -21,4 +21,4 @@ Forrás: az [Anil-matcha/Video-to-Audio-API](https://github.com/Anil-matcha/Vide
 ## Kapcsolódó
 
 - `docs/gaps.md` G12 (AI features), G12 "Auto-Tag Audio Types".
-- [Háttér elmosása / cseréje (videó-matting)](hatter-elmosas-csere-rvm.md)
+- [Háttér elmosása / cseréje (videó-matting)](CFA4-AI-MATTING-ENGINE-001-1.0.md)

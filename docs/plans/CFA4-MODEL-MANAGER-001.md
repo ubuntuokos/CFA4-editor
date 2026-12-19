@@ -9,7 +9,7 @@
 ## 0. Röviden
 
 - A megbízás nagy része **már le van fektetve** az ADR 0008 2. pontjában (`cfa4-ai-models`), a
-  [PostgreSQL-tervben](postgresql-adatreteg.md) (`ai.model`, `ai.model_use`), az SDK manifestjében (pontos revízió, SHA-256,
+  [PostgreSQL-tervben](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/ai/postgresql-adatreteg.md) (`ai.model`, `ai.model_use`), az SDK manifestjében (pontos revízió, SHA-256,
   négyrészes licenc) és a CFA4 meglévő `cfa4-fetch` letöltőjében. Ezeket **bővítem, nem duplikálom**.
 - **Új** a megbízásból: a katalógus (keresés, szűrés, adatlap), az importfolyamat és a karantén, a
   tárolóterületek szétválasztása (store, cache, staging, quarantine), a frissítés és az eltávolítás szabályai, a
