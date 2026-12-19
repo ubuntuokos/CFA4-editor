@@ -6516,3 +6516,25 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Output Height	Kimenet magassága
 	Mirror Edges	Élek tükrözése
 	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása
+
+# Control surface adapter errors (CFA4-HW-CONTROL-SURFACES-001, AC-12 13.8.2 and AC-13): ErrorCode::hint of cfa4-surface-adapters.
+	CFA4 may not open the device.	A CFA4 nem nyithatja meg az eszközt.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Csatlakoztassa újra az eszközt. Ha a CFA4-et nem a .deb csomagból telepítette, a Vezérlők oldalon látja a telepítendő udev-szabályt.
+	Another program is using the device.	Egy másik program használja az eszközt.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Zárja be a másik programot (például a Bitfocus Companiont), és csatlakoztassa újra az eszközt; a CFA4 nem veszi át.
+	The device's firmware does not answer as expected.	Az eszköz firmware-e nem a várt módon válaszol.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Frissítse vagy állítsa vissza az eszközt a gyártó eszközével, majd csatlakoztassa újra; ha a hiba marad, küldje el a Diagnosztika adatait.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Az eszköz vagy az adapter olyan protokollt használ, amelyet ez a CFA4 nem ismer.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Frissítse a CFA4-et és az adaptereit ugyanarra a verzióra, majd indítsa újra az adaptert.
+	The device stopped answering.	Az eszköz nem válaszol többé.
+	Check the cable and the USB port, then plug the device in again.	Ellenőrizze a kábelt és az USB-portot, majd csatlakoztassa újra az eszközt.
+	Reading or writing the device failed.	Az eszköz olvasása vagy írása nem sikerült.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Csatlakoztassa újra az eszközt; ha ismétlődik, mentse el a Diagnosztika adatait.
+	The adapter received a command it could not read.	Az adapter olyan parancsot kapott, amelyet nem tudott értelmezni.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Indítsa újra az adaptert; ha ismétlődik, jelentse a Diagnosztika adataival.
+	The device is no longer connected.	Az eszköz már nincs csatlakoztatva.
+	Connect the device again.	Csatlakoztassa újra az eszközt.
+	The device has no such key or output.	Az eszköznek nincs ilyen gombja vagy kimenete.
+	Choose a control the device has (see the Compatibility tab).	Válasszon olyan vezérlőt, amellyel az eszköz rendelkezik (lásd a Kompatibilitás lapot).
+	The adapter failed unexpectedly.	Az adapter váratlanul leállt.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.

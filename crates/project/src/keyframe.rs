@@ -123,6 +123,14 @@ pub enum Interpolation {
     Overshoot,
     Elastic,
     Bounce,
+    /// A free cubic Bezier ease (recipe schema 3), like CSS `cubic-bezier(x1, y1, x2, y2)`: the time
+    /// handles are the keyframes' influences (`x1` = this key's `out_influence`, `x2` = 1 - the next key's
+    /// `in_influence`), the value handles are `y1` and `y2` here, in thousandths (so `500` is 0.5; a value
+    /// below 0 or above 1000 overshoots on purpose). Additive: older projects have no such key.
+    Curve {
+        y1: i16,
+        y2: i16,
+    },
 }
 
 impl Interpolation {
@@ -156,6 +164,7 @@ impl Interpolation {
             Interpolation::Overshoot => "Overshoot",
             Interpolation::Elastic => "Elastic",
             Interpolation::Bounce => "Bounce",
+            Interpolation::Curve { .. } => "Custom Curve",
         }
     }
 
@@ -370,6 +379,11 @@ fn ease(a: &Keyframe, b: &Keyframe, u: f64) -> f64 {
         let v = curve(if u.is_finite() { u.clamp(0.0, 1.0) } else { 0.0 });
         return if v.is_finite() { v } else { u };
     }
+    if let Interpolation::Curve { y1, y2 } = a.interp {
+        let x1 = a.out_influence.clamp(0.01, 1.0);
+        let x2 = 1.0 - b.in_influence.clamp(0.01, 1.0);
+        return cubic_bezier_y_for_x(x1, f64::from(y1) / 1000.0, x2, f64::from(y2) / 1000.0, u);
+    }
     let out_ease = matches!(a.interp, Interpolation::Bezier | Interpolation::AutoBezier | Interpolation::ContinuousBezier | Interpolation::EaseOut);
     let in_ease = matches!(b.interp, Interpolation::Bezier | Interpolation::AutoBezier | Interpolation::ContinuousBezier | Interpolation::EaseIn)
         || matches!(a.interp, Interpolation::Bezier | Interpolation::ContinuousBezier);
@@ -484,6 +498,20 @@ mod tests {
         assert_eq!(p.f64_at(Tick(500)), 10.0);
         p.keyframes[0].interp = Interpolation::Hold;
         assert_eq!(p.f64_at(Tick(99)), 0.0);
+    }
+
+    #[test]
+    fn a_custom_curve_overshoots_and_lands() {
+        let mut p = Param::new(ParamValue::Float(0.0));
+        p.toggle_animation(Tick(0));
+        p.set_at(Tick(1000), ParamValue::Float(100.0));
+        p.keyframes[0].interp = Interpolation::Curve { y1: 1500, y2: 1000 };
+        p.keyframes[0].out_influence = 0.2;
+        p.keyframes[1].in_influence = 0.6;
+        let peak = (1..100).map(|i| p.f64_at(Tick(i * 10))).fold(f64::MIN, f64::max);
+        assert!(peak > 100.0, "{peak}");
+        assert!((p.f64_at(Tick(1000)) - 100.0).abs() < 1e-9);
+        assert!((p.f64_at(Tick(0))).abs() < 1e-9);
     }
 
     #[test]

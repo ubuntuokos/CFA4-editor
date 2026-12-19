@@ -37,6 +37,11 @@ def doc_entries(base: str) -> dict[str, bytes]:
     return {f"{base}/{name}": b"licence text" for name in audit.package_docs()}
 
 
+def catalog_entries(python_dir: str, size=b"tsv") -> dict:
+    """Every translation catalog of the checkout under `<python_dir>/cfa4_qt/i18n`."""
+    return {f"{python_dir}/cfa4_qt/i18n/{name}": size for name in audit.repo_catalogs()}
+
+
 def dcpomatic_entries() -> dict[str, int]:
     """The .deb's DCP-o-matic folder (D9), one file for each required entry."""
     files = {}
@@ -95,6 +100,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/LICENSE.md": b"licence",
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/AMF-LICENSE.txt": b"MIT",
             **doc_entries(DOC),
+            **catalog_entries("lib/cfa4/python"),
             **{name: b"fixture" for name in extra},
         }
         with tarfile.open(path, "w:gz") as archive:
@@ -137,6 +143,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             **{f"{ffmpeg}/{doc}": b"text" for doc in audit.FFMPEG_DOCS},
             **doc_entries(f"usr/{DOC}"),
             **{f"usr/{DOC}/pyside6/{doc}": b"LGPL" for doc in audit.PYSIDE6_DOCS},
+            **catalog_entries("usr/lib/cfa4/python"),
             **{name: b"fixture" for name in extra},
         }
         for name, content in entries.items():
@@ -188,6 +195,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 f"{audit.FFMPEG_DEB_DIR}/lib/libavutil.so.60": 9,
                 **{f"{audit.FFMPEG_DEB_DIR}/{doc}": 9 for doc in audit.FFMPEG_DOCS},
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
+                **catalog_entries("usr/lib/cfa4/python", 9),
                 **dcpomatic_entries(),
             }
             lines = ["drwxr-xr-x root/root 0 2026-11-10 12:00 ./usr/"]
@@ -266,6 +274,45 @@ class FourFormatArtifactTests(unittest.TestCase):
         self.make_appimage(path, egui=True)  # Q4.3: no egui editor in the AppImage
         with self.assertRaisesRegex(audit.AuditError, "not the Qt GUI launcher"):
             audit.verify_appimage(path)
+
+    def test_every_format_needs_the_catalogs_and_the_cli_for_the_controllers_page(self):
+        """AC-12 (13.8.1): a missing translation catalog or `cfa4-cli` stops the package check."""
+        hu_tar = "lib/cfa4/python/cfa4_qt/i18n/hu.tsv"
+        path = self.dist / self.names[2]
+        self.make_tar(path)
+        audit.verify_tarball(path, VERSION)
+        for missing, message in ((hu_tar, "translation catalogs.*hu.tsv"), ("bin/cfa4-cli", "cfa4-cli")):
+            with self.subTest(format="tarball", missing=missing):
+                self.make_tar(path, remove={missing})
+                with self.assertRaisesRegex(audit.AuditError, message):
+                    audit.verify_tarball(path, VERSION)
+        # the .deb and the shared check: a listing without one catalog
+        sizes = {"usr/bin/cfa4-cli": 9, **catalog_entries("usr/lib/cfa4/python", 9)}
+        audit.verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+        sizes.pop("usr/lib/cfa4/python/cfa4_qt/i18n/hu.tsv")
+        with self.assertRaisesRegex(audit.AuditError, ".deb lacks translation catalogs"):
+            audit.verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "lacks usr/bin/cfa4-cli"):
+            audit.verify_surface_runtime({}, "usr/bin", "usr/lib/cfa4/python", ".deb")
+
+    @unittest.skipUnless(HAVE_SQUASHFS, "squashfs-tools (mksquashfs, unsquashfs) not installed")
+    def test_appimage_without_a_catalog_is_refused(self):
+        app = self.dist / self.names[1]
+        self.make_appimage(app, remove={"usr/lib/cfa4/python/cfa4_qt/i18n/hu.tsv"})
+        with self.assertRaisesRegex(audit.AuditError, "translation catalogs.*hu.tsv"):
+            audit.verify_appimage(app)
+
+    def test_flatpak_manifests_still_bring_the_cli_and_the_catalogs(self):
+        audit.verify_flatpak_manifests()
+        root = Path(self.tmp.name) / "repo"
+        target = root / "packaging/linux/flatpak"
+        target.mkdir(parents=True)
+        for name, lines in audit.FLATPAK_MANIFEST_LINES.items():
+            (target / name).write_text("\n".join(lines), encoding="utf-8")
+        audit.verify_flatpak_manifests(root)
+        (target / "io.github.ubuntuokos.cfa4.yml").write_text("nothing", encoding="utf-8")
+        with self.assertRaisesRegex(audit.AuditError, "no longer has"):
+            audit.verify_flatpak_manifests(root)
 
     def test_reject_appimage_without_squashfs(self):
         path = self.dist / self.names[1]

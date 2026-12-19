@@ -58,3 +58,30 @@ Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → 
 1. A terv és a sorrend (#172 → F4 → F3 → F2 döntések → F5; F6 a PG-4 után) jóváhagyva.
 2. **K-1 nyitott:** a szolgáltatók listáját István még nem adta meg; nélküle az F2 nem indul, és az F5 sem.
 3. Az F3 kód nélküli felmérése (4. fejezet, első lépés) a jóváhagyással indítható; a felmérés eredménye (eltérési táblázat) külön md-fájl, és a fő terv 5. fejezete csak külön jóváhagyással módosul.
+
+4. (2026-12-19) A leírók szövegének nyelve az (a) változat; a felhasználó nem adhat saját leírót; a leírók a csomag `share` könyvtárából jönnek (10. fejezet).
+
+## 10. Fordítás és csomagolás (István jóváhagyta, 2026-12-19)
+Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NYELV-CSOMAGOLAS-ELLENORZES-2026-12-19.md` (N-1, N-2/1, N-3, C-1, C-3).
+
+**10.1 Fordítás (N-1, N-2/1).** Minden Qt-t érintő lépés (F3.5, F4-Qt, F5 importpanel és szolgáltatóválasztó, F6) átvételi feltétele:
+- az új `tr()`/`fmt()`/`N_()` szövegek **mind a 31 kész katalógusban** és a magyarban megvannak ugyanabban a PR-ban (`python/tests/test_qt_translations.py`: a magyar 100%, a többi legalább 98%);
+- csak a saját sorok, a fájl végére (R1.10);
+- a motor soha nem ad angol mondatot a felhasználónak szánt mezőben: a „mi hagyja el a gépet” és hasonló mezők **kódok** (`url`, `ip`, `user_agent`), a Qt fordított mondatot mutat (az F3.5-ben megvalósítva).
+
+**10.2 Leírók nyelve (N-3, döntés: a).** A leíró TOML mezői (`licence_note`, `setup_note`, ÁSZF-forrás) angolul, a szolgáltató szavaival (idézet, mint a `legal_gate` anyaga); a körülöttük lévő felirat fordított. Nincs `licence_note.<nyelv>` változat (jogi szöveg fordítása jogi kockázat).
+
+**10.3 `cfa4-fetch` csomagolása (C-1).** A `cfa4-fetch` a main-en benne van a csomagban (`package.sh`, `nfpm.yaml`, flatpak és bundle, `deb-contents-check.sh`, `test_install.py`). Az F3 és F5 átvételi feltétele: a `deb-contents-check` és a `test_install` tartalmazza a `cfa4-fetch`-et és a leírókat.
+
+**10.4 Leírók terjesztése (C-3, F5 előfeltétele).**
+1. Telepítés: deb `/usr/share/cfa4/external-providers/`, flatpak `/app/share/cfa4/external-providers/`.
+2. Keresés: a futó program melletti `../share/cfa4/external-providers/`; fejlesztéshez felülírás a `CFA4_EXTERNAL_PROVIDERS` környezeti változóval (a `CFA4_FETCH` mintájára); PATH-keresés nincs.
+3. Csomaglépések: `package.sh`, `nfpm.yaml`, flatpak és bundle, `deb-contents-check.sh`, `test_install.py`.
+4. A 365 napos ÁSZF-elévülés a csomagban is él: a régi kiadás leírója „ÁSZF-ellenőrzés esedékes” állapotba kerül, ez látszik a Beállításokban.
+5. **Döntés:** a felhasználó **nem adhat** saját szolgáltatói leírót (a jogi kapu megkerülése lenne); a leírók csak a csomag `share` könyvtárából jönnek.
+6. Licenc/SBOM (C-4): az új programok függőségei a teljes workspace `cargo metadata`-ból automatikusan bekerülnek; a tényleges megjelenést az F5 átvételénél ellenőrzöm, `cargo deny` zöld.
+
+## 11. Változásnapló
+| Dátum | Változás |
+|---|---|
+| 2026-12-19 | 10. fejezet (Fordítás és csomagolás) és a 9. fejezet kiegészítése: István jóváhagyta az N-3 (a) és C-3 (nincs felhasználói leíró) döntést és a javaslatokat. |

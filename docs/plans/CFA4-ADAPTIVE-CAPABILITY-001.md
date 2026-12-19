@@ -147,8 +147,8 @@ A korábbi `CFA4-ADAPTIVE-CAPABILITY-001-OSSZEVETES.md` változatlan szövege (L
 > **Utolsó átnézés:** 2026-11-13 · **Szerző:** Horváth H. István (tulajdonos), Claude ·
 > **Beépítve:** [CFA4-AI_modules ADR 0008](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/adr/ADR-0008-ai-processing-layer.md),
 > [ACS-terv](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/ai/acs-adaptiv-eroforras.md) (ACS-0…ACS-7),
-> CFA4-AI_modules #50, CFA4-sdk #15 · **Kapcsolódik:** [`CFA4-TASKSTORE-PG-001`](CFA4-TASKSTORE-PG-001.md),
-> [`CFA4-AI-MODEL-TRAINING-001`](CFA4-AI-MODEL-TRAINING-001.md), CFA4-ADAPTIVE-CAPABILITY-001 (tulajdonosi
+> CFA4-AI_modules #50, CFA4-sdk #15 · **Kapcsolódik:** [`CFA4-TASKSTORE-PG-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-TASKSTORE-PG-001.md),
+> [`CFA4-AI-MODEL-TRAINING-001`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-AI-MODEL-TRAINING-001.md), CFA4-ADAPTIVE-CAPABILITY-001 (tulajdonosi
 > specifikáció, 2026-11-07; a szövege még nincs a tárolóban)
 >
 > Ez az ACS-0 fázis (architektúra-ellenőrzés) összevetése, a megosztott dokumentum 2026-11-13-i állapotában.
@@ -161,7 +161,7 @@ A két terv nagyrészt ugyanabba az irányba mutat: helyi futás, nincs automati
 
 **A legnagyobb ütközés:** az ADR 0006 szerint ami a felhasználó VRAM-szintjén nem fér el, az nem elérhető, és a 12 GB-os gép a működési minimum. Az ACS szerint egy funkciót nem szabad letiltani pusztán a lassúság miatt, a CPU-s út is elfogadható. Itt az ACS valójában a VISION.md-vel egyezik (2.4: „mindig legyen CPU-s tartalék”), így az ADR 0006 már most is eltér a VISION-től.
 
-**Hét ütközés, kilenc hiány.** Az ütközések közül négyet egyszerű átnevezéssel vagy pontosítással fel lehet oldani (kapuszámozás, jobállapotok, automatikus visszalépés, a terv elhelyezése). Kettő tulajdonosi döntés volt (elérhetőségi szabály, 12 GB-os minimum). A tartós tárnál az AI-terv redb-je ütközik a CFA4 elfogadott **PostgreSQL-döntésével** (CFA4 ADR 0006, BacklotHub); erre külön terv készült: [CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz](CFA4-TASKSTORE-PG-001.md).
+**Hét ütközés, kilenc hiány.** Az ütközések közül négyet egyszerű átnevezéssel vagy pontosítással fel lehet oldani (kapuszámozás, jobállapotok, automatikus visszalépés, a terv elhelyezése). Kettő tulajdonosi döntés volt (elérhetőségi szabály, 12 GB-os minimum). A tartós tárnál az AI-terv redb-je ütközik a CFA4 elfogadott **PostgreSQL-döntésével** (CFA4 ADR 0006, BacklotHub); erre külön terv készült: [CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-TASKSTORE-PG-001.md).
 
 **Amit ellenőriztem:** a CFA4-AI_modules `VISION.md`, `AGENTS.md`, `docs/adr/ADR-0006-ai-processing-layer.md`, `crates/accel`; a cfa4-sdk `docs/protocol.md`, `schemas/host.schema.json`, `schemas/manifest.schema.json` (v4); a CFA4 AI tervdokumentum; a `FareedKhan-dev/kimi-k3-in-c` repó adatai. A kért `docs/coordination.md` **egyik repóban sincs meg** (és a GitHub-keresés a CinemaFundArchitecture4-ben sem találja), ezért azt nem tudtam figyelembe venni.
 
@@ -253,7 +253,7 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 - **ACS:** 10: „A CFA4 meglévő PostgreSQL-alapú architektúráját kell használni, nem új adatbázismotort bevezetni”; 7.3: PostgreSQL és pgvector a Media Intelligence-hez.
 - **Tény (javítva 2026-11-07):** a CinemaFundArchitecture4-ben van elfogadott PostgreSQL-döntés: `docs/adr/ADR-0006-backlothub-postgresql.md` (2026-11-02), de csak a BacklotHub produkciókezelőre, egygépes módban is, Ubuntu-rendszercsomagból. A feladatsorra, az AI-jobokra és a Media Intelligence-re nincs PostgreSQL-terv, és a kódban még nincs adatbázis-crate. Az AI ADR 0006 redb-t, a tervdokumentum SQLite-ot említ. (Az első változat tévesen állította, hogy nincs PostgreSQL: a CFA4 fő repóját akkor még nem néztem át.)
 
-**Frissített javaslat:** a feladatsor, az ütemezés és az AI-jobtár a BacklotHub által bevezetett **közös CFA4 PostgreSQL-klasztert** használja, saját sémákkal; a redb és az SQLite kikerül, így nincs új adatbázismotor. Részletek: [CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz](CFA4-TASKSTORE-PG-001.md). Mellékesen kiderült: az AI ADR 0006 száma ütközik a CFA4 ADR 0006-tal, és a benne álló 0004/0005-hivatkozások sem stimmelnek.
+**Frissített javaslat:** a feladatsor, az ütemezés és az AI-jobtár a BacklotHub által bevezetett **közös CFA4 PostgreSQL-klasztert** használja, saját sémákkal; a redb és az SQLite kikerül, így nincs új adatbázismotor. Részletek: [CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-TASKSTORE-PG-001.md). Mellékesen kiderült: az AI ADR 0006 száma ütközik a CFA4 ADR 0006-tal, és a benne álló 0004/0005-hivatkozások sem stimmelnek.
 
 #### 6. Kapuszámozás
 
