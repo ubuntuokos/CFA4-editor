@@ -256,6 +256,8 @@ impl Orchestrator {
     }
 }
 
+pub mod glossary;
+
 #[cfg(test)]
 mod tests {
     use super::*;
