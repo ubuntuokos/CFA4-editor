@@ -9,11 +9,13 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod error;
+pub mod measure;
 pub mod production;
 pub mod rules;
 pub mod stage;
 
 pub use error::GateError;
+pub use measure::{MEASURED, Shot, measure};
 pub use production::{ApprovalInput, Artifact, BeatGrid, GateRun, HumanReview, Production};
 pub use rules::{Rule, RuleKind, RuleMode, Verdict, audit_table, default_rules};
 pub use stage::{Stage, StageState};
