@@ -10,11 +10,11 @@ A tartalmi döntés már megvan: [dontesek-2026-11-27.md](dontesek-2026-11-27.md
 
 **Jelenleg a `main`-en:**
 
-> | R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), az NVDEC CUDA Array hatása a referenciagépen (RTX A1000). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) listában (§2.14). |
+> | R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), az NVDEC CUDA Array hatása a referenciagépen (RTX A1000). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../../development/deferred-physical-tests.md) listában (§2.14). |
 
 **Javasolt:**
 
-> | R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), a referenciagépen: fő mérés az RTX A1000-en (a gyengébb kártya, alsó korlát), kiegészítő mérés az RTX A4000-en (`CFA4_NVIDIA_GPU` választja a kártyát; tulajdonosi döntés, 2026-11-27). Az NVDEC CUDA Array mérése az F2f-fel együtt jön (D10: később). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) listában (§2.14). |
+> | R9 | Hardveres gyorsítás felmérése a 9.1-gyel (`scripts/dev/audit-ffmpeg-hwaccel.sh`), a referenciagépen: fő mérés az RTX A1000-en (a gyengébb kártya, alsó korlát), kiegészítő mérés az RTX A4000-en (`CFA4_NVIDIA_GPU` választja a kártyát; tulajdonosi döntés, 2026-11-27). Az NVDEC CUDA Array mérése az F2f-fel együtt jön (D10: később). | Mérési jelentés a `docs/audit/` alatt; ha a fizikai mérés kimarad, sor a [`deferred-physical-tests.md`](../../development/deferred-physical-tests.md) listában (§2.14). |
 
 Az átvételi feltétel (második oszlop) nem változik.
 

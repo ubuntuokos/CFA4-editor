@@ -1,5 +1,7 @@
 # CFA4-OPENUSD-3D-001 – OpenUSD és 3D-jelenetcsere, 0.1
 
+> **Felváltva: 1.1** ([`CFA4-OPENUSD-3D-001-1.1.md`](CFA4-OPENUSD-3D-001-1.1.md), 2026-11-22). Ez a szöveg történeti; ahol eltér az 1.1-től (pl. a P-A1 elfogadási feltétel: a mentés nem bájtazonos, a boríték `schema_version` v16→v17-re nő; U1-A3, U1-A4 pontosítás), az 1.1 érvényes (CFA4-PLANS-DUPLIKACIO-001, 2.3).
+
 > **[MÓD-6] MÓDOSÍTÁS JÓVÁHAGYÁSRA VÁR** (egyeztetés: [`CFA4-DNEG-VFX-EGYEZTETES-001`](CFA4-DNEG-VFX-EGYEZTETES-001-0.1.md) K-3, K-4, K-5, D-4). A jóváhagyásig a 0.1 szöveg érvényes; utána:
 > - **Két út az USD-hez.** **A) Külső EXR-csere (alap):** a `CFA4-VFX-001` VFX-8/X-5 szerint a külső backend (Blender, majd Gaffer) maga olvassa az USD/glTF fájlt és EXR AOV-t ad; a CFA4-nek nincs USD-értelmezője. **B) Natív import (U2):** csak akkor indul, ha a tulajdonos VISION §8 / X-4 döntése natív 3D-szerkesztést kér. Az U1 (glTF/OBJ/STL) marad.
 > - A 3D → kép útvonal (§3 4. pont) a render-terv C0 job-szerződésén és a VFX-001 X-5 EXR/USD-szerződésén megy, nem külön worker-protokollon.

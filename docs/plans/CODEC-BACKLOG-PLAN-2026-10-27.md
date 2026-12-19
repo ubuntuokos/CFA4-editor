@@ -1,5 +1,7 @@
 # Kodek-backlog végrehajtási terv
 
+> **Elsőbbség és érvényesség:** az élő lista és az állapot a [CFA4-editor-kodek-allapot-es-terv.md](CFA4-editor-kodek-allapot-es-terv.md) (JÓVÁHAGYVA, 2026-12-06); ez a fájl a 2026-11-21-i alap; a heti 2 tétel és a 2027-08-15-i végdátum **elavult**. István 2026-11-30-i döntése szerint **nincs határidő**: a heti ütem, a „Kezdete” dátumok és a ⚖️/📄 határidők érvénytelenek, csak a sorrend érvényes. (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta 2026-12-19)
+
 > **Utolsó frissítés:** 2026-11-21 · **Változás:** minor (Matroska-lefedettségi kiegészítés a heti ütemen kívül) · **Forrás:** [CODEC-BACKLOG-2026-10-27.md](CODEC-BACKLOG-2026-10-27.md)
 
 A [CODEC-BACKLOG-2026-10-27.md](CODEC-BACKLOG-2026-10-27.md) 82 tétele heti ütemezésben. **Követelmény: minden héten
@@ -9,7 +11,7 @@ legalább 2 tétel elkészül** (a tulajdonos döntése, 2026-10-27). Így a bac
 Az ütemterv a meglévő kodekmunkával (M9, B3) **párhuzamosan, alacsony prioritással** fut. Ha a
 backlognak meg kell várnia az M9 és a B3 lezárását, minden dátum ugyanannyi héttel tolódik.
 
-> **Állapotfelmérés, 2026-12-06 (jóváhagyásra, CFA4-editor `main` 00922291 alapján):** István 2026-11-30-i döntése szerint
+> **Állapotfelmérés, 2026-12-06 (jóváhagyva: [CFA4-editor-kodek-allapot-es-terv.md](CFA4-editor-kodek-allapot-es-terv.md), CFA4-editor `main` 00922291 alapján):** István 2026-11-30-i döntése szerint
 > **nincs határidő, minden azonnal**: a „Kezdete” oszlop dátumai, a heti 2 tétel és a 📄/⚖️ határidők érvénytelenek, csak a sorrend
 > marad. A ✅ jelölések a `crates/` tényleges tartalmához igazítva (a WavPack és a Monkey's Audio ✅ jelölése korábban téves
 > volt, nem volt kód; PR: CB-5.1, CB-5.2). Hátralévő tételek: EVS, AVS Audio / AVS2 Audio / AVS3 Audio, Audio Vivid, DRA,

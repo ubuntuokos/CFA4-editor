@@ -1,5 +1,7 @@
 # CFA4-VIDEO-EXTERNAL-SOURCES-001 v1.0: külső videóforrások (metaadat, felirat, átirat, engedélyes letöltés)
 
+> **Elsőbbség (felülírási sorrend):** ez az alap-terv < [F1-1.0](CFA4-VIDEO-EXTERNAL-SOURCES-001-F1-1.0.md) < [F2–F6-1.0](CFA4-VIDEO-EXTERNAL-SOURCES-001-F2-F6-1.0.md) < [DÖNTÉSEK 2026-12-10](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md); ütközés esetén a későbbi, a legfrissebben elfogadott érvényes. (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta 2026-12-19)
+
 > **Állapot:** JÓVÁHAGYVA – végleges (FINAL-1.0). Horváth István 2026-11-15-én 23:40-kor (Europe/Budapest) jóváhagyta. A V-1–V-14 döntéseket István 2026-11-15-én meghozta (11. fejezet). A jóváhagyás a tervre szól, nem megvalósítási engedély: minden fázis (F0–F6) külön engedélyt igényel, automatikus merge vagy kiadás nincs. A dokumentum a `main`-en van.
 > **Döntés (2026-12-10, István, D-1):** a jóváhagyott eredeti azonosítója `b48d7eb2…` marad (`b48d7eb25f2b8fa57a3df1f08cd1cb1551ce93e597827a9cdd5ebe273cbc4e9e`). A tárolóbeli szöveg ennek a későbbi, jóváhagyott módosítása: a 2026-12-06-i pontosítás, a 2026-12-07-i 5.1 szabály és a 2026-12-10-i átvezetés. A döntéslista: [CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md](CFA4-VIDEO-EXTERNAL-SOURCES-001-DONTESEK-2026-12-10.md).
 > **Megerősítés (2026-12-10, István, D-2):** az 5.1 keresési szabálya marad. A `CFA4_FETCH` környezeti változó, ha nem üres, a futtatható fájl útja; különben a futó program melletti `cfa4-fetch`.
