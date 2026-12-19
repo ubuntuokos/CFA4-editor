@@ -33,6 +33,7 @@ const GUARDED: &[&str] = &[
     "captions.split",
     "captions.merge",
     "captions.setText",
+    "captions.setCue",
     "captions.setTimes",
     "captions.trim",
     "captions.move",

@@ -6414,3 +6414,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Blur Type	Elmosás típusa
 	Blur Center	Elmosás középpontja
 	Best	Legjobb
+	Layer	Réteg
+	Lock	Zár
+	Needs review	Ellenőrzésre vár
+	Needs fix	Javítandó
