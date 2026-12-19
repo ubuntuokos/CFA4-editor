@@ -121,9 +121,24 @@ Never crash (R2): meghajtó-, CUDA- vagy FFI-hiba soha nem állítja le az alkal
 | D8 | A C pont (NVDEC-statisztika) indulhat-e a G2 előtt, mivel GPU nélkül tesztelhető? | Igen, külön engedéllyel |
 | D9 | Az AV1 NVENC maradjon a G3 utánra, mért előnyhöz kötve? | Igen |
 
+## 9. AGENTS R8 leképezés (1.1, a 2026-12-19-i szabálykiegészítés szerint)
+
+A hiányzó bizonyíték nem `PASS` (R8). Az állapot a repóban lévő jelentésekből következik; semmit nem jelölök teljesítettnek, amit nem mértek.
+
+| R8 lépés | NVIDIA-technológia (NVENC 13.1, NVDEC/CUARRAY, GPU-interop) | Állapot |
+|---|---|---|
+| R8.1 funkcionális átvétel | §1 táblázat és §3 kapuk (UHQ, lookahead, uni-B, hierarchikus B, interop) | kész (terv) |
+| R8.2 technikai integráció | `crates/platform` (nvenc, nvdec, interop), `cfa4-gpu`, `cfa4-route`; Rust/Qt6 adapter: `export.hardwareCaps`, `playback.gpuInterop` | kész a (a) lépésre és az interopra; (b), G4, G5 §7–8 szerint nyitott |
+| R8.3 licenc/függőség | NVIDIA nyilvános dokumentáció és MIT-fejlécek (nv-codec-headers); nincs kódátvétel | kész; új komponensnél (VA-API-kötés) újra kell |
+| R8.4 kompatibilitás | Ubuntu 26.04 amd64, RTX A4000/A1000, meghajtó 615.71.09 | CUARRAY és interop M0 igazolt; **NVENC (a) munkamenet és interop N3/N6 nyitott** (halasztott-lista) |
+| R8.5 teljesítmény | CUARRAY mérés (5–14 % lassulás), interop M0 másolási idők | részleges; **interop N6 nyitott** |
+| R8.6 biztonság/adatkezelés | lokális, nincs hálózat; `unsafe` csak `crates/platform`-ban, SAFETY-megjegyzéssel | tervszinten kész; G4 új `unsafe`-nál külön átnézés |
+| R8.7 elfogadási döntés | tulajdonosi döntések D1–D6 (jóváhagyva); D7–D9 nyitott | részleges: a G2 döntése a mérések után |
+
 ## Változásnapló
 
 | Dátum | Változás |
 |---|---|
 | 2026-12-12 | 1.0: a jóváhagyott terv (István: „jóváhagyom véglegesítsd és mehet”); a projekt egy tervfájlja (R1.14b). |
 | 2026-12-19 | 1.1: új §7 (G4 előtanulmány) és §8 (G5 előtanulmány) fejezet, a G4/G5 sor megjegyzése; a kapusorrend (G2/G3 a GPU-méréseken) változatlan. Jóváhagyás: István, 2026-12-18 (döntéskártya) és 2026-12-19. |
+| 2026-12-19 | 1.1: új §9 (az AGENTS R8 leképezése, a hiányzó bizonyítékok jelölésével). |
