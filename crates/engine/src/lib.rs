@@ -81,6 +81,7 @@ mod opatom;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod plane_track;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
@@ -636,6 +637,8 @@ pub struct Session {
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
     pub segment_scans: Vec<segment_detect::Scan>,
+    /// Plane tracking jobs (`tracking.plane`) and their corner paths (the last few).
+    pub plane_tracks: Vec<plane_track::PlaneJob>,
     /// Effect presets (built-in + the user's, persisted in the data directory).
     pub presets: presets::PresetLibrary,
     /// Export presets (built-in + the user's, persisted in the data directory) and favourites.
@@ -765,6 +768,7 @@ impl Session {
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
+            plane_tracks: Vec::new(),
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
@@ -1759,6 +1763,8 @@ mod par_tests;
 mod paste_media_tests;
 #[cfg(test)]
 mod place_items_tests;
+#[cfg(test)]
+mod plane_track_tests;
 #[cfg(test)]
 mod presets_tests;
 #[cfg(test)]

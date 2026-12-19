@@ -4909,6 +4909,14 @@
 	Kaleidoscope Mirror	Espejo caleidoscopio
 	Glitch Amount	Cantidad de glitch
 	Channel Shift	Desplazamiento de canal
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapeo de tonos
+	Source Peak	Pico de origen
+	Hue Preservation	Conservar tono
+	Highlight Desaturation	Desaturación de altas luces
+	BT.2390	BT.2390
+	ACES Filmic	ACES fílmico
+	Soft Filmic	Fílmico suave
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Floración datamosh
 	Start Time (seconds)	Tiempo de inicio (segundos)

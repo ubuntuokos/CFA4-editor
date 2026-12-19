@@ -369,6 +369,12 @@ graph LR
 | `cfa4-engine/perf.rs` | `cfa4-export` | `hw_encode_stats`, `stage_times` |
 | `cfa4-engine/perf.rs` | `cfa4-frame` | `pool` |
 | `cfa4-engine/perf.rs` | `cfa4-route` | `report` |
+| `cfa4-engine/plane_track.rs` | `cfa4-export` | `Progress`, `Report` |
+| `cfa4-engine/plane_track.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/plane_track.rs` | `cfa4-media` | `FrameRequest` |
+| `cfa4-engine/plane_track.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/plane_track.rs` | `cfa4-render` | `plane`, `source_size`, `track` |
+| `cfa4-engine/plane_track.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/presets.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/presets.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `ParamKind`, `find_effect`, `graphic`, `legacy` |
 | `cfa4-engine/presets.rs` | `cfa4-render` | `source_size` |
@@ -781,6 +787,7 @@ graph LR
 | `cfa4-render/plan.rs` | `cfa4-media` | `FrameRequest`, `cancel` |
 | `cfa4-render/plan.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `MaskMode`, `find_effect`, `graphic` |
 | `cfa4-render/plan.rs` | `cfa4-time` | `Tick`, `TimeDisplay`, `format_time` |
+| `cfa4-render/plane.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/preview.rs` | `cfa4-media` | `MediaKind` |
 | `cfa4-render/preview.rs` | `cfa4-project` | `ClipId`, `Label`, `MediaRef` |
 | `cfa4-render/preview.rs` | `cfa4-time` | `FrameRate` |
@@ -843,6 +850,8 @@ graph LR
 | `cfa4-render/vfx/temporal.rs` | `cfa4-media` | `cancel` |
 | `cfa4-render/vfx/temporal.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/text.rs` | `cfa4-project` | `EffectInstance` |
+| `cfa4-render/vfx/tone_map.rs` | `cfa4-color` | `REFERENCE_WHITE_NITS` |
+| `cfa4-render/vfx/tone_map.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-smart-edit/capabilities.rs` | `cfa4-route` | `Family`, `Table`, `TaskId` |
 | `cfa4-smart-edit/copy_planner.rs` | `cfa4-time` | `Tick` |
 | `cfa4-smart-edit/edit_decision.rs` | `cfa4-time` | `Tick` |
@@ -1019,7 +1028,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (34)
+### Job, sor, folyamat, megszakítás (36)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1034,6 +1043,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `lib.rs` | struct | `Job` |
 | `cfa4-engine` | `lib.rs` | struct | `SteppedJob` |
 | `cfa4-engine` | `media_pool.rs` | struct | `OfflineStatus` |
+| `cfa4-engine` | `plane_track.rs` | struct | `PlaneJob` |
 | `cfa4-engine` | `proxies.rs` | struct | `PendingJob` |
 | `cfa4-engine` | `qc.rs` | enum | `QcStatus` |
 | `cfa4-engine` | `task_host.rs` | struct | `TaskHost` |
@@ -1050,6 +1060,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-qc` | `report.rs` | enum | `Status` |
 | `cfa4-render` | `cftrack.rs` | struct | `CorrStep` |
 | `cfa4-render` | `plan.rs` | enum | `PlanStep` |
+| `cfa4-render` | `plane.rs` | struct | `PlaneStep` |
 | `cfa4-render` | `template.rs` | struct | `TemplateStep` |
 | `cfa4-render` | `track.rs` | struct | `Step` |
 | `cfa4-route` | `gpu_unlock.rs` | enum | `Status` |
@@ -1122,7 +1133,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (18)
+### Szín (19)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1144,6 +1155,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
+| `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
 ### Render, kompozíció, előnézet, proxy (69)
 

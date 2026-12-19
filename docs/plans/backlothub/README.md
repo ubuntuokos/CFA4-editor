@@ -13,6 +13,7 @@ implementáció nincs. A G1 (funkcionális követelmények) jelentései, a nyito
 - 5–13. lépcső (a 11a-val): közös megvalósítási terv jóváhagyva 2026-12-11 (`CFA4-BACKLOTHUB-5-13-LEPCSO-MEGVALOSITASI-TERV-2026-12-08.md`); lépcsőnkénti újabb jóváhagyás nélkül, a mérési kapu (8., 13.) és az érdemi terveltérés kivételével.
 - 5. lépcső (Task Management): megvalósítva a 5–13. lépcső jóváhagyott terve szerint (TM-1…TM-8); modul: `python/cfa4_backlothub/task/README.md`; felület: `python/cfa4_backlothub/ui/`; mérés (jóváhagyva 2026-12-11): `CFA4-BACKLOTHUB-TM-8-MERES-2026-12-11.md`, szkript `scripts/dev/task-measure.py`.
 - 6. lépcső (Production Dashboard): megvalósítva a jóváhagyott terv szerint (DB-1…DB-4); modul: `python/cfa4_backlothub/dashboard/README.md`; mérés: szkript `scripts/dev/dashboard-measure.py`.
+- 7. lépcső (Search): megvalósítva a jóváhagyott terv szerint (SE-1…SE-3); modul: `python/cfa4_backlothub/search/README.md`; felület: `python/cfa4_backlothub/ui/search.py`; mérés: szkript `scripts/dev/search-measure.py`.
 - Hátravan a 8. lépcső G4 kapuja előtt: REV-05 A/V-szinkron mérés és a CFA4-MIN gépen végzett mérés.
 
 - `CFA4-BACKLOTHUB-G1-*.md`: funkcionális követelmények (27 jelentés + összefoglaló); `CFA4-BACKLOTHUB-NYITOTT-KERDESEK.md`, `…-NFR-JAVASLAT-…`, `…-SQL-OFFLINE-ELEMZES-…`, `CFA4-EVENT-FABRIC-001-ILLESZKEDES-…`: háttéranyagok; `v1-bench.sh`: a V1 mérés szkriptje.

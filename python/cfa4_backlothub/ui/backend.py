@@ -26,6 +26,13 @@ _MESSAGES = {
     "PERMISSION_DENIED": N_("You are not allowed to do this."),
     "STALE_REVISION": N_("Someone else changed this meanwhile. Refresh and try again."),
     "COMMENT_TOO_LONG": N_("The comment is too long."),
+    "SEARCH_QUERY_INVALID": N_("The search could not be understood."),
+    "SEARCH_FIELD_UNKNOWN": N_("This saved search uses a field that no longer exists. Edit it to continue."),
+    "SEARCH_OPERATOR_INVALID": N_("This comparison cannot be used on that field."),
+    "SEARCH_FILTER_TOO_COMPLEX": N_("The filter is too complex."),
+    "SEARCH_TIMEOUT": N_("The search took too long. Make it more specific."),
+    "SEARCH_TYPE_UNKNOWN": N_("This kind of object cannot be searched."),
+    "SAVED_SEARCH_NOT_FOUND": N_("The saved search no longer exists."),
     "DB_UNAVAILABLE": N_("The database is not reachable."),
 }
 

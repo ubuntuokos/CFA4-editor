@@ -287,14 +287,10 @@ def crosscheck_smoke(cli: Path, source: Path, sound: dict, work: Path, env: dict
     major = pinned_ffmpeg_version().split(".")[0]
     if not isinstance(version, str) or version.split(".")[0] != major:
         raise AuditError(f"QC smoke: the report names no packaged FFmpeg {major}.x (tools.ffmpeg={version!r})")
-    # The fixture's MPEG-2 video in MP4 is a codec CFA4's own MP4 reader does not name yet, so
-    # `crosscheck.streams` may legitimately FAIL there: what X3 proves is that the second reading
-    # ran (not NOT_RUN) and that the picture and sound comparisons agree.
     for check in CROSSCHECK:
-        status = qc_status(sound, check)
-        agrees = status in ("PASS", "WARN")
-        if status == "NOT_RUN" or (check != "crosscheck.streams" and not agrees):
-            raise AuditError(f"QC smoke: the packaged FFmpeg did not make {check} run and agree: {status}")
+        if qc_status(sound, check) not in ("PASS", "WARN"):
+            raise AuditError(f"QC smoke: the packaged FFmpeg did not make {check} run and agree: "
+                             f"{qc_status(sound, check)}")
     prefs = work / "ffmpeg-off"
     prefs.mkdir(parents=True, exist_ok=True)
     (prefs / "preferences.json").write_text(json.dumps({"mediaBackends": {"ffmpeg": False}}),

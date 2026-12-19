@@ -4902,6 +4902,14 @@ export.summary	Low	thấp
 	Kaleidoscope Mirror	Gương vạn hoa
 	Glitch Amount	Mức glitch
 	Channel Shift	Dịch kênh
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Ánh xạ tông màu
+	Source Peak	Đỉnh nguồn
+	Hue Preservation	Giữ sắc độ
+	Highlight Desaturation	Giảm bão hòa vùng sáng
+	BT.2390	BT.2390
+	ACES Filmic	ACES điện ảnh
+	Soft Filmic	Điện ảnh mềm
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh nở rộ
 	Start Time (seconds)	Thời gian bắt đầu (giây)

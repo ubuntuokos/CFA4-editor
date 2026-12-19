@@ -4904,6 +4904,14 @@ export.summary	Low	nizak
 	Kaleidoscope Mirror	Kaleidoskopsko ogledalo
 	Glitch Amount	Jačina smetnje
 	Channel Shift	Pomeranje kanala
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapiranje tonova
+	Source Peak	Vršna osvetljenost izvora
+	Hue Preservation	Očuvanje nijanse
+	Highlight Desaturation	Desaturacija svetlih tonova
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmski
+	Soft Filmic	Meki filmski
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh cvetanje
 	Start Time (seconds)	Vreme početka (sekunde)

@@ -4911,6 +4911,14 @@
 	Kaleidoscope Mirror	万華鏡ミラー
 	Glitch Amount	グリッチ量
 	Channel Shift	チャンネルずらし
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	トーンマッピング
+	Source Peak	ソースのピーク
+	Hue Preservation	色相の保持
+	Highlight Desaturation	ハイライトの彩度低下
+	BT.2390	BT.2390
+	ACES Filmic	ACES フィルミック
+	Soft Filmic	ソフトフィルミック
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	データモッシュブルーム
 	Start Time (seconds)	開始時間 (秒)

@@ -4881,6 +4881,14 @@
 	Kaleidoscope Mirror	Калейдоскопне дзеркало
 	Glitch Amount	Сила збою
 	Channel Shift	Зсув каналів
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Тональне відображення
+	Source Peak	Пік джерела
+	Hue Preservation	Збереження відтінку
+	Highlight Desaturation	Знебарвлення світлих тонів
+	BT.2390	BT.2390
+	ACES Filmic	ACES кінематографічний
+	Soft Filmic	М'який кінематографічний
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-розквіт
 	Start Time (seconds)	Час початку (секунди)
