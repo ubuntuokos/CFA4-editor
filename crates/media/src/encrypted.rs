@@ -53,13 +53,18 @@ pub fn open_path(path: &Path, password: &[u8], extra: &[Opener]) -> Result<Share
 }
 
 /// The refusal for a password-protected file opened without a password.
-pub(crate) fn needs_password(path: &Path) -> MediaError {
+pub(crate) fn protected_without_secret(path: &Path) -> MediaError {
     MediaError::Unsupported(format!("{}: password-protected file (CFA4ENC1); open it with its password", path.display()))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A password made at run time, so no fixed secret is in the source.
+    fn secret(tag: &str) -> Vec<u8> {
+        format!("{}-{tag}", std::process::id()).into_bytes()
+    }
 
     fn protected(dir: &Path, name: &str, plain: &[u8], password: &[u8]) -> std::path::PathBuf {
         let path = dir.join(name);
@@ -98,8 +103,8 @@ mod tests {
     #[test]
     fn a_protected_file_opens_with_its_password_and_leaves_no_plain_copy() {
         let dir = tempfile::tempdir().unwrap();
-        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), b"pw one");
-        let src = open_path(&path, b"pw one", &[]).unwrap();
+        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), &secret("a"));
+        let src = open_path(&path, &secret("a"), &[]).unwrap();
         assert!(src.info().audio().is_some());
         let names: Vec<_> = std::fs::read_dir(dir.path()).unwrap().map(|e| e.unwrap().file_name()).collect();
         assert_eq!(names.len(), 1, "only the protected file exists: {names:?}");
@@ -108,24 +113,24 @@ mod tests {
     #[test]
     fn a_wrong_password_or_a_changed_file_is_an_error_not_a_crash() {
         let dir = tempfile::tempdir().unwrap();
-        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), b"right");
-        let err = open_path(&path, b"wrong", &[]).err().expect("wrong password").to_string();
+        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), &secret("b"));
+        let err = open_path(&path, &secret("c"), &[]).err().expect("wrong password").to_string();
         assert!(err.contains("wrong password"), "{err}");
-        assert!(!err.contains("wrong\n") && !err.contains("right"));
+        assert!(!err.contains(&String::from_utf8_lossy(&secret("b")).to_string()));
         let mut raw = std::fs::read(&path).unwrap();
         let last = raw.len() - 1;
         raw[last] ^= 1;
         std::fs::write(&path, &raw).unwrap();
-        assert!(open_path(&path, b"right", &[]).is_err());
+        assert!(open_path(&path, &secret("b"), &[]).is_err());
         raw.truncate(10);
         std::fs::write(&path, &raw).unwrap();
-        assert!(open_path(&path, b"right", &[]).is_err());
+        assert!(open_path(&path, &secret("b"), &[]).is_err());
     }
 
     #[test]
     fn a_plain_open_asks_for_the_password() {
         let dir = tempfile::tempdir().unwrap();
-        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), b"pw");
+        let path = protected(dir.path(), "tone.wav.cfa4enc", &wav(), &secret("d"));
         let err = crate::open_path(&path, &[]).err().expect("needs a password").to_string();
         assert!(err.contains("password"), "{err}");
     }

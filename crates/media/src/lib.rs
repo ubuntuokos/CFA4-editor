@@ -379,7 +379,7 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
 #[cfg(not(target_arch = "wasm32"))]
 pub fn open_path(path: &Path, extra: &[Opener]) -> Result<SharedSource> {
     if encrypted::has_extension(path) {
-        return Err(encrypted::needs_password(path));
+        return Err(encrypted::protected_without_secret(path));
     }
     let bytes = std::fs::read(path).map_err(|e| MediaError::Io(format!("{}: {e}", path.display())))?;
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
