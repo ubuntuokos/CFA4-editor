@@ -1,0 +1,5 @@
+# Required interface strings of the CFA4-ACCEL-G5 project (docs/plans: CFA4-ACCEL-G5-REMAINING-001, R5.3).
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each phase's PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
