@@ -1321,3 +1321,47 @@ fn title_and_lower_third_pages_fill_graphics_templates() {
     assert_eq!(texts(&s, pages[1].id), vec!["Anna Kovács", "Történész"]);
     assert_eq!(texts(&s, pages[2].id), vec!["Ben Ode", "Curator"]);
 }
+
+// ----- F10-C20c: the light, blur, camera, mask and typographic transitions from a page style -----
+
+#[test]
+fn a_page_styles_transition_takes_its_parameters_onto_the_timeline() {
+    let mut s = demo("credits-c20c");
+    let dir = tmp_dir("credits-c20c");
+    let styling = r##"{"pageStyles":[
+        {"name":"Typed","behaviour":"card","transition":"szöveges feltárás","transitionFrames":12,
+         "background":{"kind":"color","color":"#202040"}},
+        {"name":"Hole","behaviour":"card","transition":"maszkos feltárás","transitionFrames":12,"transitionParams":{"start":30}},
+        {"name":"Flash","behaviour":"card","transition":"villanás","transitionFrames":12,"background":{"kind":"color","color":"#000000"}}
+    ]}"##;
+    std::fs::write(dir.join("c20c.csv"), "Body,Page Style\nFIRST,Typed\nCAST,Hole\nCREW,Flash\nEND,Flash\n").unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": dir.join("c20c.csv"), "styling": styling})).unwrap();
+    assert_eq!(v["warnings"].as_array().unwrap().len(), 0, "{v}");
+    let pages = clips(&v);
+    let bgs: Vec<Option<ClipId>> = v["clips"].as_array().unwrap().iter().map(|c| c["background"].as_u64().map(ClipId)).collect();
+    let on = |c: ClipId| {
+        let q = s.active_sequence().unwrap();
+        q.video_tracks.iter().flat_map(|t| t.transitions.iter()).find(|x| x.from == Some(c)).map(|x| x.effect.clone())
+    };
+    // Text Reveal types the next page's first line; its background gets the same
+    let t = on(pages[0]).unwrap();
+    assert_eq!(t.effect, "text_reveal");
+    assert_eq!(t.params["text"].value, ParamValue::Text("CAST".into()));
+    let b = on(bgs[0].unwrap());
+    assert_eq!(b.map(|b| b.effect), None, "the next page has no background to go into");
+    // Mask Reveal starts from 30 % of its shape
+    let t = on(pages[1]).unwrap();
+    assert_eq!(t.effect, "mask_reveal");
+    assert_eq!(t.params["start"].value, ParamValue::Float(30.0));
+    // a Hungarian name for a light transition, between the pages and between their backgrounds
+    assert_eq!(on(pages[2]).unwrap().effect, "flash");
+    assert_eq!(on(bgs[2].unwrap()).unwrap().effect, "flash");
+    for c in v["clips"].as_array().unwrap().iter().take(3) {
+        assert_eq!(c["transition"], json!(true));
+    }
+    // the preview names the parameters too
+    let p = s.execute("graphics.credits.preview", json!({"path": dir.join("c20c.csv"), "styling": styling})).unwrap();
+    let tr = &p["pages"][0]["transition"];
+    assert_eq!(tr["effect"], json!("text_reveal"), "{p}");
+    assert_eq!(tr["params"]["text"], json!("CAST"), "{tr}");
+}
