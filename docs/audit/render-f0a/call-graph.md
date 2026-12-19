@@ -816,6 +816,7 @@ graph LR
 | `cfa4-render/transitions/mosh.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/transitions/special.rs` | `cfa4-project` | `vtransition` |
 | `cfa4-render/transitions/wipe.rs` | `cfa4-project` | `MaskMode` |
 | `cfa4-render/transitions/wipe.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/vfx/adaptive_sharpen.rs` | `cfa4-project` | `EffectInstance` |

@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QPushButton,
     QScrollArea,
     QToolButton,
@@ -549,6 +550,13 @@ class TransitionControls(QWidget):
             for o in p.get("options") or []:
                 editor.addItem(tr(str(o)))
             editor.activated.connect(lambda i, pid=pid: self.send({"params": {pid: i}}))
+        elif kind == "text":
+            # typed text (Text Reveal, F10-C20b): sent when editing finishes
+            line = QLineEdit(parent)
+            line.setObjectName(eid)
+            line.setMinimumWidth(160)
+            line.editingFinished.connect(lambda pid=pid, line=line: self._send_text(pid, line))
+            editor = line
         elif kind == "color":
             editor = QToolButton(parent)
             editor.setObjectName(eid)
@@ -600,8 +608,18 @@ class TransitionControls(QWidget):
             c = color_to_qcolor(value)
             editor.setProperty("cfa4_color", value)
             editor.setStyleSheet(f"background: {c.name()}; border: 1px solid {theme.current().separator};")
+        elif isinstance(editor, QLineEdit):
+            if not editor.hasFocus():
+                editor.setText(value if isinstance(value, str) else "")
         elif isinstance(editor, QLabel):
             editor.setText(str(value))
+
+    def _send_text(self, pid: str, line: QLineEdit) -> None:
+        text = line.text()
+        current = next((p.get("value") for p in (self.data or {}).get("params") or []
+                        if isinstance(p, dict) and p.get("id") == pid), None)
+        if text != current:
+            self.send({"params": {pid: text}})
 
     def _pick_color(self, pid: str) -> None:
         editor = self.params.get(pid)

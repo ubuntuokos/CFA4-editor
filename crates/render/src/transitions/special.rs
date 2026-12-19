@@ -172,6 +172,7 @@ pub(super) fn apply(id: &str, t: &Tx<'_>) -> Option<Image> {
                 mix(a, b, smoothstep(0.0, 1.0, q))
             })
         }
+        "text_reveal" => text_reveal(t),
         "typewriter" => {
             let cols = t.num("columns").round().clamp(2.0, 128.0);
             let rows = t.num("rows").round().clamp(1.0, 64.0);
@@ -201,5 +202,92 @@ pub(super) fn apply(id: &str, t: &Tx<'_>) -> Option<Image> {
             })
         }
         _ => return None,
+    })
+}
+
+/// The longest Text Reveal text drawn (characters).
+const TEXT_REVEAL_MAX_CHARS: usize = 64;
+
+/// Text Reveal (CFA4's own, F10-C20b): the typed text appears over A filled with B, then the view
+/// flies into its thickest letter stroke (nearest the middle) until B fills the frame. The text is
+/// drawn once at its set size; the zoom samples its signed distance field, so the edges stay sharp.
+/// No text, or no glyphs, is a plain dissolve.
+fn text_reveal(t: &Tx<'_>) -> Image {
+    use cfa4_text::{Align, ParagraphStyle, TextStyle, layout, render};
+    let dissolve = || paint(t.w, t.h, |x, y| mix(t.pa(x, y), t.pb(x, y), t.p));
+    let text: String = t.text("text").chars().filter(|c| !c.is_control()).take(TEXT_REVEAL_MAX_CHARS).collect();
+    if text.trim().is_empty() {
+        return dissolve();
+    }
+    let family = cfa4_project::vtransition::TEXT_REVEAL_FONTS.get(t.choice("font") as usize).copied().unwrap_or("Inter");
+    let style = if t.flag("bold") { "Bold" } else { "Regular" };
+    let para = ParagraphStyle { align: Align::Center, ..Default::default() };
+    let mut px = (t.frac("size").clamp(0.05, 1.0) * t.hf).max(4.0);
+    let mut l = layout(&text, &TextStyle { family: family.into(), style: style.into(), size: px, ..Default::default() }, &para);
+    // a line wider than the frame is shrunk to fit
+    let wide = l.bounds[2] - l.bounds[0];
+    if wide.is_finite() && wide > t.wf * 0.92 {
+        px = (px * t.wf * 0.92 / wide).max(4.0);
+        l = layout(&text, &TextStyle { family: family.into(), style: style.into(), size: px, ..Default::default() }, &para);
+    }
+    let (m, mx0, my0) = render::rasterize(&l, &render::at(0.0, 0.0));
+    if m.w == 0 || m.h == 0 || m.w.saturating_mul(m.h) > 64 << 20 || !m.a.iter().any(|v| *v >= 0.5) {
+        return dissolve();
+    }
+    let sd = cfa4_text::mask::signed_distance(&m);
+    // the layout's box centred on Center: mask pixel (i, j) covers frame (i + ox, j + oy)
+    let (cx, cy) = t.center();
+    let b = l.bounds;
+    let (ox, oy) = (cx - (b[0] + b[2]) / 2.0 + mx0 as f32, cy - (b[1] + b[3]) / 2.0 + my0 as f32);
+    // the zoom target: the deepest point of a stroke, preferring the middle of the text
+    let (mcx, mcy) = (m.w as f32 / 2.0, m.h as f32 / 2.0);
+    let mut best: Option<(usize, f32)> = None;
+    for (i, d) in sd.iter().enumerate() {
+        if *d >= 0.0 {
+            continue;
+        }
+        let (x, y) = ((i % m.w) as f32 + 0.5, (i / m.w) as f32 + 0.5);
+        let score = -d - 0.02 * ((x - mcx).powi(2) + (y - mcy).powi(2)).sqrt();
+        if best.is_none_or(|(_, s)| score > s) {
+            best = Some((i, score));
+        }
+    }
+    let Some((bi, _)) = best else { return dissolve() };
+    let depth = sd.get(bi).map_or(0.5, |d| (-d).max(0.5));
+    let (zx, zy) = ((bi % m.w) as f32 + 0.5 + ox, (bi / m.w) as f32 + 0.5 + oy);
+    // zoomed in this far, the stroke around the target covers the whole frame
+    let reach = [(0.0, 0.0), (t.wf, 0.0), (0.0, t.hf), (t.wf, t.hf)].iter().map(|&(x, y)| ((x - zx).powi(2) + (y - zy).powi(2)).sqrt()).fold(0.0f32, f32::max);
+    let kmax = (reach / depth * 1.5).clamp(1.0, 1e6);
+    let p = t.p;
+    let appear = smoothstep(0.0, 0.3, p);
+    let q = ((p - 0.25) / 0.75).clamp(0.0, 1.0);
+    let k = (kmax.ln() * q * q).exp().clamp(1.0, kmax);
+    let end = smoothstep(0.85, 1.0, p);
+    let aa = 0.75 * t.scale.clamp(0.5, 1.0);
+    let (w, h) = (m.w, m.h);
+    let field = |u: f32, v: f32| -> f32 {
+        // bilinear signed distance, far outside the mask
+        let (fx, fy) = (u - 0.5, v - 0.5);
+        if !(fx > -1.0 && fy > -1.0 && fx < w as f32 && fy < h as f32) {
+            return 1e6;
+        }
+        let (x0, y0) = (fx.floor(), fy.floor());
+        let (tx, ty) = (fx - x0, fy - y0);
+        let at = |x: f32, y: f32| -> f32 {
+            if x < 0.0 || y < 0.0 || x >= w as f32 || y >= h as f32 {
+                return depth.max(1.0) + 1.0;
+            }
+            sd.get(y as usize * w + x as usize).copied().unwrap_or(1e6)
+        };
+        let top = at(x0, y0) * (1.0 - tx) + at(x0 + 1.0, y0) * tx;
+        let bot = at(x0, y0 + 1.0) * (1.0 - tx) + at(x0 + 1.0, y0 + 1.0) * tx;
+        top * (1.0 - ty) + bot * ty
+    };
+    paint(t.w, t.h, |x, y| {
+        let (a, bb) = (t.pa(x, y), t.pb(x, y));
+        let (u, v) = (zx + (x - zx) / k - ox, zy + (y - zy) / k - oy);
+        let d = field(u, v) * k;
+        let cov = (0.5 - d / aa).clamp(0.0, 1.0) * appear;
+        mix(mix(a, bb, cov), bb, end)
     })
 }
