@@ -252,3 +252,86 @@ fn ffprobe_reads_the_copy() {
     let s = String::from_utf8_lossy(&o.stdout);
     assert!(s.contains("h264") && s.contains("aac"), "{s}");
 }
+
+/// `src` rewritten with a `roll` group (pre-roll −1) on the audio track, `rap ` on the video track
+/// and `sdtp` on the video track, the way ffmpeg writes its AAC and Opus files (SCE-001 P6.1a).
+fn with_sample_groups(src: &Path, to: &Path, extra: Option<[u8; 4]>) {
+    use cfa4_isobmff::{Brand, Mp4Writer, SampleGroup, TrackConfig, WriteSample, WriterOptions};
+    let file = std::fs::File::open(src).unwrap();
+    let f = cfa4_isobmff::open(&file).unwrap();
+    let mut w = Mp4Writer::new(std::fs::File::create(to).unwrap(), WriterOptions::new(Brand::Mp4)).unwrap();
+    let mut ids = Vec::new();
+    for tr in &f.tracks {
+        let mut cfg = TrackConfig::new(tr.entries[0].clone(), tr.timescale);
+        cfg.edits = tr.edits.clone();
+        let n = tr.samples.len() as u32;
+        if tr.kind == cfa4_isobmff::TrackKind::Audio {
+            cfg.sample_groups.push(SampleGroup { grouping_type: cfa4_isobmff::FourCc(*b"roll"), runs: vec![(n, 1)], descriptions: vec![vec![0xFF, 0xFF]] });
+        } else {
+            cfg.sample_groups.push(SampleGroup {
+                grouping_type: cfa4_isobmff::FourCc(*b"rap "),
+                runs: vec![(1, 1), (n - 1, 0)],
+                descriptions: vec![vec![0x80], vec![0x00]],
+            });
+            cfg.sdtp = (0..n).map(|i| if i == 0 { 0x20 } else { 0x10 }).collect();
+            if let Some(g) = extra {
+                cfg.sample_groups.push(SampleGroup { grouping_type: cfa4_isobmff::FourCc(g), runs: vec![(n, 1)], descriptions: vec![vec![1, 2, 3, 4]] });
+            }
+        }
+        ids.push(w.add_track(cfg).unwrap());
+    }
+    for (t, tr) in f.tracks.iter().enumerate() {
+        for (i, s) in tr.samples.iter().enumerate() {
+            let data = f.read_sample(&file, t, i).unwrap();
+            let sample = WriteSample { data: &data, duration: s.duration, composition_offset: (s.pts - s.dts) as i32, is_sync: s.is_sync };
+            w.write_sample(ids[t], sample).unwrap();
+        }
+    }
+    w.finish().unwrap();
+}
+
+#[test]
+fn sample_groups_and_dependency_flags_are_carried_bit_exact() {
+    let d = dir("groups");
+    let plain = source(&d, Multiplexer::Mp4);
+    let src = d.join("groups.mp4");
+    with_sample_groups(&plain, &src, None);
+    let f = open(&src);
+    assert!(f.tracks.iter().all(|t| !t.sample_groups.is_empty()) && !f.tracks[0].sdtp.is_empty(), "the fixture has groups and sdtp");
+    for (container, ext) in [(CopyContainer::Mp4, "mp4"), (CopyContainer::Mov, "mov")] {
+        let out = d.join(format!("out.{ext}"));
+        let r = stream_copy_strict(&StrictCopyRequest::new(&src, &out, container), &Progress::default()).unwrap();
+        assert_eq!(r.validation.result, "PAYLOAD_BIT_EXACT: PASS");
+        let g = open(&out);
+        for t in 0..f.tracks.len() {
+            assert_eq!(g.tracks[t].sample_groups, f.tracks[t].sample_groups, "{ext} track {t} groups");
+            assert_eq!(g.tracks[t].sdtp, f.tracks[t].sdtp, "{ext} track {t} sdtp");
+        }
+    }
+}
+
+#[test]
+fn an_unknown_sample_group_is_refused_not_dropped() {
+    let d = dir("groups-unknown");
+    let plain = source(&d, Multiplexer::Mp4);
+    let src = d.join("groups.mp4");
+    with_sample_groups(&plain, &src, Some(*b"seig"));
+    let out = d.join("out.mp4");
+    let e = stream_copy_strict(&StrictCopyRequest::new(&src, &out, CopyContainer::Mp4), &Progress::default()).unwrap_err();
+    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported);
+    assert!(e.message.contains("seig"), "{}", e.message);
+    assert!(!out.exists());
+}
+
+#[test]
+fn two_sample_groups_of_one_type_are_refused_not_merged() {
+    let d = dir("groups-twice");
+    let plain = source(&d, Multiplexer::Mp4);
+    let src = d.join("groups.mp4");
+    with_sample_groups(&plain, &src, Some(*b"rap "));
+    let out = d.join("out.mp4");
+    let e = stream_copy_strict(&StrictCopyRequest::new(&src, &out, CopyContainer::Mp4), &Progress::default()).unwrap_err();
+    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported);
+    assert!(e.message.contains("several"), "{}", e.message);
+    assert!(!out.exists());
+}

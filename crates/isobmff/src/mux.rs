@@ -2,7 +2,7 @@
 
 use crate::bytes::BoxBuf;
 use crate::codec::{CodecConfig, SampleEntry, TimecodeConfig};
-use crate::demux::{Chapter, Edit};
+use crate::demux::{Chapter, Edit, SampleGroup};
 use crate::error::{Error, Result};
 use std::io::{Read, Seek, SeekFrom, Write};
 
@@ -73,6 +73,12 @@ pub struct TrackConfig {
     pub alternate_group: u16,
     /// `tkhd` volume (8.8 fixed point); `None` writes 1.0 for audio and 0 otherwise.
     pub volume: Option<i16>,
+    /// `sdtp` bytes, one per sample of the track (a copy of a source's sample dependency flags).
+    /// Empty writes none. The count must equal the number of samples written.
+    pub sdtp: Vec<u8>,
+    /// Sample groups (`sbgp` + `sgpd`) to write. The runs of each group must cover exactly the
+    /// samples written, and each run's description index must exist (or be 0, "no group").
+    pub sample_groups: Vec<SampleGroup>,
 }
 
 impl TrackConfig {
@@ -88,6 +94,8 @@ impl TrackConfig {
             enabled: true,
             alternate_group: 0,
             volume: None,
+            sdtp: Vec::new(),
+            sample_groups: Vec::new(),
         }
     }
 }
@@ -476,6 +484,15 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
         }
         b.end(m);
     }
+    let sample_total = if tb.const_size.is_some() { tb.sample_count } else { tb.sizes.len() as u64 };
+    if !t.cfg.sdtp.is_empty() {
+        if t.cfg.sdtp.len() as u64 != sample_total {
+            return Err(Error::Invalid(format!("sdtp has {} entries for {sample_total} samples", t.cfg.sdtp.len())));
+        }
+        let m = b.start_full(b"sdtp", 0, 0);
+        b.bytes(&t.cfg.sdtp);
+        b.end(m);
+    }
     let m = b.start_full(b"stsc", 0, 0);
     let mut runs: Vec<(u32, u32)> = Vec::new();
     for (i, &(_, n)) in tb.chunks.iter().enumerate() {
@@ -524,10 +541,61 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
         }
     }
     b.end(m);
+    write_sample_groups(b, &t.cfg.sample_groups, sample_total)?;
     b.end(stbl);
     b.end(minf);
     b.end(mdia);
     b.end(trak);
+    Ok(())
+}
+
+/// `sbgp` and `sgpd` (version 1) of each sample group, after checking that the runs cover exactly
+/// `sample_total` samples and point at existing descriptions.
+fn write_sample_groups(b: &mut BoxBuf, groups: &[SampleGroup], sample_total: u64) -> Result<()> {
+    for g in groups {
+        let name = String::from_utf8_lossy(&g.grouping_type.0).into_owned();
+        let covered: u64 = g.runs.iter().map(|&(n, _)| u64::from(n)).sum();
+        if covered != sample_total {
+            return Err(Error::Invalid(format!("sample group `{name}` covers {covered} samples of {sample_total}")));
+        }
+        if g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len()) {
+            return Err(Error::Invalid(format!("sample group `{name}` points at a description that does not exist")));
+        }
+        // an empty description cannot be told from "length follows" when it is read back
+        if g.descriptions.iter().any(Vec::is_empty) {
+            return Err(Error::Invalid(format!("sample group `{name}` has an empty description")));
+        }
+        let too_many = || Error::Invalid(format!("sample group `{name}` is too large"));
+        let run_count = u32::try_from(g.runs.len()).map_err(|_| too_many())?;
+        let description_count = u32::try_from(g.descriptions.len()).map_err(|_| too_many())?;
+        // a box size is a u32: add up both boxes with checked arithmetic before writing a byte
+        let sbgp_size = u64::from(run_count).checked_mul(8).and_then(|n| n.checked_add(20));
+        let sgpd_size = g.descriptions.iter().try_fold(24u64, |acc, d| acc.checked_add(d.len() as u64)?.checked_add(4));
+        if !matches!((sbgp_size, sgpd_size), (Some(a), Some(c)) if a <= u64::from(u32::MAX) && c <= u64::from(u32::MAX)) {
+            return Err(too_many());
+        }
+        let m = b.start_full(b"sbgp", 0, 0);
+        b.bytes(&g.grouping_type.0);
+        b.u32(run_count);
+        for &(n, d) in &g.runs {
+            b.u32(n);
+            b.u32(d);
+        }
+        b.end(m);
+        let m = b.start_full(b"sgpd", 1, 0);
+        b.bytes(&g.grouping_type.0);
+        let first = g.descriptions.first().map_or(0, Vec::len);
+        let uniform = first != 0 && g.descriptions.iter().all(|d| d.len() == first);
+        b.u32(if uniform { u32::try_from(first).map_err(|_| too_many())? } else { 0 });
+        b.u32(description_count);
+        for d in &g.descriptions {
+            if !uniform {
+                b.u32(u32::try_from(d.len()).map_err(|_| too_many())?);
+            }
+            b.bytes(d);
+        }
+        b.end(m);
+    }
     Ok(())
 }
 
@@ -1350,6 +1418,45 @@ mod tests {
                 assert!(f.moov_offset < t.samples[0].offset);
             }
         }
+    }
+
+    fn grouped(cfg_edit: impl FnOnce(&mut TrackConfig), samples: u8) -> Result<Vec<u8>> {
+        let mut w = Mp4Writer::new(std::io::Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+        let mut cfg = TrackConfig::new(avc_entry(), 1000);
+        cfg_edit(&mut cfg);
+        let v = w.add_track(cfg).unwrap();
+        for i in 0..samples {
+            w.write_sample(v, WriteSample { data: &[i; 10], duration: 40, composition_offset: 0, is_sync: i == 0 }).unwrap();
+        }
+        w.finish().map(|c| c.into_inner())
+    }
+
+    #[test]
+    fn sample_groups_and_sdtp_roundtrip_and_are_checked() {
+        let roll = |runs: Vec<(u32, u32)>, d: Vec<Vec<u8>>| SampleGroup { grouping_type: crate::FourCc(*b"roll"), runs, descriptions: d };
+        let ok = grouped(
+            |c| {
+                c.sample_groups = vec![
+                    roll(vec![(2, 1), (3, 0)], vec![vec![0xFF, 0xFF]]),
+                    SampleGroup { grouping_type: crate::FourCc(*b"rap "), runs: vec![(5, 2)], descriptions: vec![vec![1], vec![2, 3]] },
+                ];
+                c.sdtp = vec![0x20, 0x10, 0x10, 0x10, 0x10];
+            },
+            5,
+        )
+        .unwrap();
+        let f = crate::open(ok.as_slice()).unwrap();
+        let t = &f.tracks[0];
+        assert_eq!(t.sdtp, vec![0x20, 0x10, 0x10, 0x10, 0x10]);
+        assert_eq!(t.sample_groups.len(), 2);
+        assert_eq!(t.sample_groups[0], roll(vec![(2, 1), (3, 0)], vec![vec![0xFF, 0xFF]]));
+        // descriptions of different lengths keep their own lengths
+        assert_eq!(t.sample_groups[1].descriptions, vec![vec![1], vec![2, 3]]);
+        // runs that do not cover the samples, a missing description and a wrong sdtp are errors, not files
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(4, 1)], vec![vec![0]])], 5).is_err());
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 2)], vec![vec![0]])], 5).is_err());
+        assert!(grouped(|c| c.sdtp = vec![0x20; 4], 5).is_err());
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 1)], vec![vec![]])], 5).is_err());
     }
 
     #[test]

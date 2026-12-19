@@ -10,7 +10,7 @@
 //!   source (`PAYLOAD_BIT_EXACT: PASS`).
 //!
 //! - What the MP4 writer cannot carry yet is refused, not dropped: several sample descriptions
-//!   per track, encrypted entries, sample groups / `sdtp`, uncompressed PCM tracks and sources that do not start at decode time 0.
+//!   per track, encrypted entries, sample groups other than `roll`, `prol`, `rap ` and `sync`, uncompressed PCM tracks and sources that do not start at decode time 0.
 //!   The validator also compares the sample descriptions, edit lists and track headers.
 //!
 //! - **Compatible Stream Copy** ([`stream_copy_compatible`], `stream_copy_compatible`, §2.2):
