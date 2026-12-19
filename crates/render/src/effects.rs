@@ -361,6 +361,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "matte_refine" => matte_refine(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
         "radial_zoom_blur" => radial_blur(img, e, cx),
+        "box_blur" => box_blur_effect(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1245,6 +1246,25 @@ pub(crate) fn radial_blur(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             row[x * 4..x * 4 + 4].copy_from_slice(&[acc[0] / n, acc[1] / n, acc[2] / n, acc[3] / n]);
         }
     });
+}
+
+/// Box Blur (B6 H-8, own code): `Iterations` (1–5) equal box passes of `Blur Radius` (pixels, scaled to the
+/// working resolution) along the chosen axes; the radius is bounded by the image size so the cost stays
+/// O(1) per pixel whatever the value.
+pub(crate) fn box_blur_effect(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let r = f(e, "radius", cx);
+    let r = if r.is_finite() { (r.clamp(0.0, 500.0) * cx.px_scale).round() } else { 0.0 };
+    let it = f(e, "iterations", cx);
+    let it = if it.is_finite() { it.round().clamp(1.0, 5.0) as usize } else { 1 };
+    if r < 1.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let dims = choice(e, "dimensions");
+    let repeat = b(e, "repeat_edge");
+    let rx = (r as usize).min(img.w);
+    let ry = (r as usize).min(img.h);
+    let axis = |on: bool, r: usize| if on { vec![r as u32; it] } else { Vec::new() };
+    box_blur(img, &axis(dims != 2, rx), &axis(dims != 1, ry), repeat);
 }
 
 /// The grading signal of the effect's section: HDR White (`white_id`) applies in HDR working

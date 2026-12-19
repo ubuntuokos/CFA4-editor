@@ -892,6 +892,8 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod box_blur_tests;
+#[cfg(test)]
 mod channel_matte_tests;
 #[cfg(test)]
 mod difference_tests;
