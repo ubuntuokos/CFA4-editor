@@ -4894,6 +4894,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Netteté adaptative
+	Limit	Limite
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Résidu
@@ -6094,3 +6097,38 @@
 	Keep Selection	Conserver la sélection
 	Remove Selection	Supprimer la sélection
 	Matte View	Vue de matte
+	Object View	Vue des objets
+	{objects} objects, {beds} bed channels	{objects} objets, {beds} canaux de lit
+	Mask Reveal	Révélation par masque
+	Start Size	Taille de départ
+	Expansion	Expansion
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Sujet
+	Saliency	Saillance
+	Face	Visage
+	Largest	Le plus grand
+	Leftmost	Le plus à gauche
+	Rightmost	Le plus à droite
+	Custom Aspect	Format personnalisé
+	Quick Clip Split Screen	Écran partagé du clip rapide
+	Follow faces	Suivre les visages
+	Auto Reframe keeps a face in the picture instead of the busiest area	Le recadrage automatique garde un visage dans l’image au lieu de la zone la plus chargée
+	Top and bottom	Haut et bas
+	Split Screen	Écran partagé
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Deux intervenants dans les deux moitiés : le clip choisi (un plan à deux) ou le clip sous la tête de lecture
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Cette version ne détecte pas les visages : le recadrage automatique suit la zone la plus chargée
+	Face model	Modèle de visages
+	Download the face model	Télécharger le modèle de visages
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Le modèle de visages ({kb} Ko, {licence}) n’est pas téléchargé : lisez la licence, acceptez-la, puis téléchargez-le.
+	Downloading the face model…	Téléchargement du modèle de visages…
+	The face model was downloaded.	Le modèle de visages a été téléchargé.
+	Channel Matte	Cache par canal
+	Displacement Map	Carte de déplacement
+	Matte Channel	Canal du cache
+	Map	Carte
+	Horizontal Channel	Canal horizontal
+	Vertical Channel	Canal vertical
+	Edges	Bords
+	Clamp	Limiter
+	Wrap	Boucler
+	Transparent	Transparent

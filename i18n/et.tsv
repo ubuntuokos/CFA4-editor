@@ -4891,6 +4891,9 @@ export.summary	Low	madal
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Tõrkehüpe
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiivne teravustamine
+	Limit	Piirang
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jääk
@@ -6091,3 +6094,38 @@ export.summary	Low	madal
 	Keep Selection	Säilita valik
 	Remove Selection	Eemalda valik
 	Matte View	Mati vaade
+	Object View	Objektivaade
+	{objects} objects, {beds} bed channels	{objects} objekti, {beds} bed-kanalit
+	Mask Reveal	Maskiga paljastus
+	Start Size	Algsuurus
+	Expansion	Laiendus
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objekt
+	Saliency	Esiletõus
+	Face	Nägu
+	Largest	Suurim
+	Leftmost	Vasakpoolseim
+	Rightmost	Parempoolseim
+	Custom Aspect	Kohandatud kuvasuhe
+	Quick Clip Split Screen	Kiirklipi jagatud ekraan
+	Follow faces	Jälgi nägusid
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automaatne ümberkadreerimine hoiab pildil näo, mitte kõige rahutuma ala
+	Top and bottom	Üleval ja all
+	Split Screen	Jagatud ekraan
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Kaks kõnelejat kahes pooles: valitud klipp (kahene kaader) või esitusjärje all olev klipp
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Selles versioonis pole näotuvastust: automaatne ümberkadreerimine järgib kõige rahutumat ala
+	Face model	Näomudel
+	Download the face model	Laadi näomudel alla
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Näomudel ({kb} kB, {licence}) pole alla laaditud: loe litsentsi, nõustu sellega ja laadi mudel alla.
+	Downloading the face model…	Näomudeli allalaadimine…
+	The face model was downloaded.	Näomudel laaditi alla.
+	Channel Matte	Kanalimask
+	Matte Channel	Maskikanal
+	Displacement Map	Nihkekaart
+	Map	Kaart
+	Horizontal Channel	Horisontaalkanal
+	Vertical Channel	Vertikaalkanal
+	Edges	Servad
+	Clamp	Piirang
+	Wrap	Ümbermähkimine
+	Transparent	Läbipaistev

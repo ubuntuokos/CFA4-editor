@@ -4891,6 +4891,9 @@ export.summary	Low	nizak
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glič trzaj
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prilagodljivo izoštravanje
+	Limit	Ograničenje
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostatak
@@ -6091,3 +6094,38 @@ export.summary	Low	nizak
 	Keep Selection	Zadrži izbor
 	Remove Selection	Ukloni izbor
 	Matte View	Prikaz podloge
+	Object View	Prikaz objekata
+	{objects} objects, {beds} bed channels	{objects} objekata, {beds} bed kanala
+	Mask Reveal	Otkrivanje maskom
+	Start Size	Početna veličina
+	Expansion	Proširenje
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objekat
+	Saliency	Istaknutost
+	Face	Lice
+	Largest	Najveće
+	Leftmost	Krajnje levo
+	Rightmost	Krajnje desno
+	Custom Aspect	Prilagođeni odnos stranica
+	Quick Clip Split Screen	Podeljeni ekran brzog klipa
+	Follow faces	Prati lica
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatsko prekadriranje drži lice u kadru umesto najživljeg dela slike
+	Top and bottom	Gore i dole
+	Split Screen	Podeljeni ekran
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva govornika u dve polovine: izabrani klip (kadar dvoje) ili klip ispod glave za reprodukciju
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ova verzija nema prepoznavanje lica: automatsko prekadriranje prati najživlji deo slike
+	Face model	Model lica
+	Download the face model	Preuzmi model lica
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model lica ({kb} KB, {licence}) nije preuzet: pročitaj licencu, prihvati je i preuzmi ga.
+	Downloading the face model…	Preuzimanje modela lica…
+	The face model was downloaded.	Model lica je preuzet.
+	Channel Matte	Kanalna maska
+	Matte Channel	Kanal maske
+	Displacement Map	Mapa pomeraja
+	Map	Mapa
+	Horizontal Channel	Horizontalni kanal
+	Vertical Channel	Vertikalni kanal
+	Edges	Ivice
+	Clamp	Ograniči
+	Wrap	Omotaj
+	Transparent	Providno

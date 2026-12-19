@@ -173,3 +173,9 @@ fn production_roundtrips_through_serde() {
     fn is_serde<T: serde::Serialize + for<'a> serde::Deserialize<'a>>() {}
     is_serde::<Production>();
 }
+
+#[test]
+fn a_review_of_a_stage_not_reached_is_refused() {
+    let mut p = Production::new();
+    assert_eq!(p.record_review(Stage::Audio, "István", true, "", Tick(0)), Err(GateError::NotReached(Stage::Audio)));
+}

@@ -1573,6 +1573,8 @@ mod tests {
         let (meta, ears) = ask(&mut s, 480_000, 0.35);
         assert_eq!(meta["monitor"]["format"], json!("Dolby TrueHD Atmos"), "{meta}");
         assert!(meta["monitor"]["objects"].as_u64().is_some_and(|n| n >= 10), "{meta}");
+        // the object view's positions (B-08): every object that has a direction
+        assert!(meta["monitor"]["positions"].as_array().is_some_and(|p| p.len() >= 8 && p.iter().all(|o| o["azimuth"].is_number())), "{meta}");
         assert!(ears.iter().all(|x| x.is_finite()) && ears.iter().any(|x| x.abs() > 1e-4));
         // the next block goes on, a seek starts over
         let (next, _) = ask(&mut s, 489_600, 0.35);

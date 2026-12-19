@@ -29,7 +29,7 @@ Design principles:
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client
- L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · tts · tts-text · hte
+ L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte
  L1  frame · io-core · capture · media · project · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · tcsync · tlx · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
@@ -166,7 +166,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `speech` | L2 | speech-to-text: `Transcriber` trait, Whisper model catalogue (downloads run in `cfa4-fetch`), pure-Rust Whisper inference on candle with word timestamps (feature `whisper`), speaker labelling ([transcripts.md](transcripts.md)) |
 | `tts` | L2 | text to speech: `Voice` trait, voice catalogue, pause markers, built-in formant voices; Kokoro-82M natural voices on candle and their pinned package catalogue (feature `kokoro`). Same-layer edge to `tts-text` |
 | `tts-text` | L2 | text front end for narration: normalizer (numbers, money, dates, acronyms, pauses) and English pronunciation (CMUdict + letter-to-sound) to Kokoro phonemes |
-| `hte` | L2 | Hungarian Translation Engine core (HTE-001 P1): model-independent translation interface, validated requests, orchestrator engine choice; no model, no I/O. Commands `translate.text`, `hte.models.list` (in `cfa4-engine`) |
+| `hte` | L2 | Hungarian Translation Engine core (HTE-001 P1): model-independent translation interface, validated requests, orchestrator engine choice; no model, no I/O. Commands `translate.text` (a `cfa4-tasks` background job), `translate.result`, `translate.cancel`, `hte.models.list` (in `cfa4-engine`) |
 | `codecs` | L2 | container + codec hub: MP4/MOV, MKV, MXF, Ogg and MPEG TS / PS / video elementary stream sources, GOP-aware seeking, decoder registry, audio decoding |
 | `interchange` | L2 | EDL, FCP7 XML, FCPXML, OTIO, AAF (on `cfb`) and OMF 2.0 import/export (no file I/O; the engine supplies rendered audio essence) ([README](../crates/interchange/README.md)) |
 | `rawadapter` | L2 | Camera RAW adapter protocol (plan [CFA4-PROCODEC-002](plans/CFA4-PROCODEC-002-2026-11-11.md) 11.1): a vendor SDK runs in a separate adapter program (own process group, cleared environment, timeout) and talks versioned, bounded messages over stdin/stdout; crash, hang, garbage and oversized frames become `AdapterError`; includes a mock adapter ([README](../crates/rawadapter/README.md)) |
@@ -680,6 +680,10 @@ with different vertex counts hold). Feather, Opacity and Expansion are ordinary 
   Program monitor overlay drags vertices, Bézier handles, the whole mask and the feather /
   expansion handles; a marquee from outside the shape or Shift-click selects several vertices,
   which move together (`masks.moveVertex` `vertices`); drags merge into one undo step.
+- **Transition masks** (F10-C20a): a Mask Reveal transition (`mask_reveal`) carries its own masks
+  on its effect instance, in sequence pixels and not animated; `masks.*` address them with
+  `transition` (selection: `EditorState::selected_transition_mask`), and the transition grows the
+  first active mask about its centre until it covers the frame (`render::transitions::wipe`).
 - **Tracking** (`render::track`, `masks.track`): Shi–Tomasi features inside the mask, pyramidal
   Lucas–Kanade (4 levels, 15×15 window) with a forward–backward check, then RANSAC + least squares
   for Position / Position & Rotation / Position, Scale & Rotation (2D Procrustes). Each frame's

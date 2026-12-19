@@ -49,6 +49,7 @@ const OP_KALEIDOSCOPE: u32 = 68u;
 const OP_BOX: u32 = 20u;
 const OP_DIRECTIONAL: u32 = 22u;
 const OP_UNSHARP: u32 = 23u;
+const OP_ADAPTIVE_SHARPEN: u32 = 73u;
 const OP_CROP: u32 = 24u;
 const OP_RESAMPLE: u32 = 25u;
 const OP_HFLIP: u32 = 26u;
@@ -1351,6 +1352,28 @@ fn pixel(op: u32, p: vec2<i32>) -> vec4<f32> {
                 }
             }
             return o;
+        }
+        case OP_ADAPTIVE_SHARPEN: {
+            // `vfx::adaptive_sharpen::apply`: u.p0 = (amount, limit)
+            let o = ld(p);
+            let a = o.a;
+            if a <= 1e-6 {
+                return o;
+            }
+            let hi_p = s - vec2(1, 1);
+            let c = enc(o.rgb / a);
+            let n = straight_srgb(ld(clamp(p + vec2(0, -1), vec2(0, 0), hi_p)));
+            let so = straight_srgb(ld(clamp(p + vec2(0, 1), vec2(0, 0), hi_p)));
+            let e = straight_srgb(ld(clamp(p + vec2(1, 0), vec2(0, 0), hi_p)));
+            let w = straight_srgb(ld(clamp(p + vec2(-1, 0), vec2(0, 0), hi_p)));
+            let lo = min(c, min(min(n, so), min(e, w)));
+            let hi = max(c, max(max(n, so), max(e, w)));
+            let amp = sqrt(clamp(min(lo, vec3(1.0) - hi) / max(hi, vec3(1e-4)), vec3(0.0), vec3(1.0)));
+            let k = -0.2 * amp;
+            let sharp = (c + (n + so + e + w) * k) / (vec3(1.0) + 4.0 * k);
+            var r = c + (sharp - c) * u.p0.x;
+            r = r + (clamp(r, lo, hi) - r) * u.p0.y;
+            return vec4(dec(clamp(r, vec3(0.0), vec3(1.0))) * a, a);
         }
         case OP_LOW_LIGHT_PEAK: {
             // `gpufx::low_light_peak` of the straight sRGB colour, and its square

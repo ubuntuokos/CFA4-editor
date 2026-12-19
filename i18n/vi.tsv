@@ -4889,6 +4889,9 @@ export.summary	Low	thấp
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Giật glitch
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Làm nét thích ứng
+	Limit	Giới hạn
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Phần dư
@@ -6089,3 +6092,38 @@ export.summary	Low	thấp
 	Keep Selection	Giữ vùng chọn
 	Remove Selection	Xóa vùng chọn
 	Matte View	Chế độ xem nền mờ
+	Object View	Chế độ xem đối tượng
+	{objects} objects, {beds} bed channels	{objects} đối tượng, {beds} kênh bed
+	Mask Reveal	Hé lộ bằng mặt nạ
+	Start Size	Kích thước bắt đầu
+	Expansion	Mở rộng
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Chủ thể
+	Saliency	Độ nổi bật
+	Face	Khuôn mặt
+	Largest	Lớn nhất
+	Leftmost	Ngoài cùng bên trái
+	Rightmost	Ngoài cùng bên phải
+	Custom Aspect	Tỷ lệ tùy chỉnh
+	Quick Clip Split Screen	Chia đôi màn hình clip nhanh
+	Follow faces	Theo dõi khuôn mặt
+	Auto Reframe keeps a face in the picture instead of the busiest area	Tự động đóng khung lại giữ một khuôn mặt trong hình thay vì vùng nhiều chuyển động nhất
+	Top and bottom	Trên và dưới
+	Split Screen	Chia đôi màn hình
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Hai người nói ở hai nửa: clip đã chọn (cảnh hai người) hoặc clip dưới đầu phát
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Bản dựng này không có nhận diện khuôn mặt: tự động đóng khung lại theo vùng nhiều chuyển động nhất
+	Face model	Mô hình khuôn mặt
+	Download the face model	Tải xuống mô hình khuôn mặt
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Mô hình khuôn mặt ({kb} KB, {licence}) chưa được tải xuống: hãy đọc giấy phép, chấp nhận rồi tải xuống.
+	Downloading the face model…	Đang tải xuống mô hình khuôn mặt…
+	The face model was downloaded.	Đã tải xuống mô hình khuôn mặt.
+	Channel Matte	Mặt nạ kênh
+	Matte Channel	Kênh mặt nạ
+	Displacement Map	Bản đồ dịch chuyển
+	Map	Bản đồ
+	Horizontal Channel	Kênh ngang
+	Vertical Channel	Kênh dọc
+	Edges	Cạnh
+	Clamp	Giới hạn
+	Wrap	Cuộn vòng
+	Transparent	Trong suốt

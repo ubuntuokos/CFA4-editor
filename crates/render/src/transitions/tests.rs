@@ -730,3 +730,39 @@ fn gradient_wipe_luma_masks_change_the_reveal_and_the_default_is_unchanged() {
     }
     assert!(diffs >= 15, "the masks must produce different reveals, only {diffs} did");
 }
+
+/// F10-C20a: Mask Reveal grows the transition's own drawn mask; an inverted mask closes in from
+/// the frame's edges; hostile mask geometry never panics.
+#[test]
+fn mask_reveal_grows_the_transitions_own_mask() {
+    let (a, b) = (frame_a(), frame_b());
+    let mut e = cfa4_project::find_effect("mask_reveal").unwrap().instance();
+    // a small box in the left third: early on B shows there, not at the right edge
+    let mut mask = cfa4_project::Mask::new("Mask (1)", cfa4_project::MaskPath::rect(10.0, 26.0, 30.0, 46.0));
+    mask.feather = cfa4_project::Param::new(ParamValue::Float(0.0));
+    e.masks.push(mask);
+    let m = apply(&e, &a, &b, 0.3);
+    assert_eq!(m.get(20, 36), b.get(20, 36), "inside the mask is B");
+    assert_eq!(m.get(W - 2, 36), a.get(W - 2, 36), "far right is still A");
+    assert_eq!(apply(&e, &a, &b, 0.0), a);
+    assert_eq!(apply(&e, &a, &b, 1.0), b);
+    // Start Size 100 %: B fades in inside the drawn box first
+    e.params.get_mut("start").unwrap().value = ParamValue::Float(100.0);
+    let early = apply(&e, &a, &b, 0.05);
+    assert!(mean_abs(&early, &a) < 0.06, "no jump at the start");
+    let m = apply(&e, &a, &b, 0.3);
+    assert_eq!(m.get(20, 36), b.get(20, 36), "the drawn box is B");
+    e.params.get_mut("start").unwrap().value = ParamValue::Float(0.0);
+    // inverted: B arrives at the edges first, the box's inside last
+    e.masks[0].inverted = true;
+    let m = apply(&e, &a, &b, 0.3);
+    assert_eq!(m.get(W - 2, 2), b.get(W - 2, 2), "the far corner is B");
+    assert_eq!(m.get(20, 36), a.get(20, 36), "inside the box is still A");
+    // hostile geometry: a degenerate path and huge / NaN values render finite pixels
+    e.masks[0] = cfa4_project::Mask::new("Mask (1)", cfa4_project::MaskPath::rect(f64::NAN, 1e300, -1e300, f64::INFINITY));
+    for p in [0.2, 0.5, 0.8] {
+        assert!(apply(&e, &a, &b, p).px.iter().all(|v| v.is_finite()), "p={p}");
+    }
+    e.masks[0] = cfa4_project::Mask::new("Mask (1)", cfa4_project::MaskPath::rect(5.0, 5.0, 5.0, 5.0));
+    assert!(apply(&e, &a, &b, 0.5).px.iter().all(|v| v.is_finite()));
+}

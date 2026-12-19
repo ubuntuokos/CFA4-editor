@@ -1,0 +1,26 @@
+[package]
+name = "cfa4-face"
+description = "CFA4 face detection: the YuNet model record (downloaded by the user, never bundled), turning its outputs into face boxes, face picking, and pure-Rust inference (tract)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# YuNet inference on the CPU via tract (pure Rust, MIT OR Apache-2.0). Off by default; the model
+# itself is never bundled (see `yunet`).
+yunet = ["dep:tract-onnx"]
+
+[dependencies]
+serde = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tract-onnx = { version = "0.23", default-features = false, optional = true }
+
+[[example]]
+name = "probe"
+required-features = ["yunet"]

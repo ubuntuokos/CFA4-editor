@@ -4887,6 +4887,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	故障跳动
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自适应锐化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	数据损坏
 	Residual	残差
@@ -6087,3 +6090,38 @@
 	Keep Selection	保留选区
 	Remove Selection	移除选区
 	Matte View	遮罩视图
+	Object View	对象视图
+	{objects} objects, {beds} bed channels	{objects} 个对象，{beds} 个声床声道
+	Mask Reveal	遮罩显现
+	Start Size	起始大小
+	Expansion	扩展
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	主体
+	Saliency	显著性
+	Face	人脸
+	Largest	最大
+	Leftmost	最左侧
+	Rightmost	最右侧
+	Custom Aspect	自定义宽高比
+	Quick Clip Split Screen	快速剪辑分屏
+	Follow faces	跟随人脸
+	Auto Reframe keeps a face in the picture instead of the busiest area	自动重构图让人脸保持在画面中，而不是最繁忙的区域
+	Top and bottom	上下
+	Split Screen	分屏
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	两位讲话者分在两半：所选剪辑（双人镜头）或播放头下的剪辑
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	此版本没有人脸检测：自动重构图跟随最繁忙的区域
+	Face model	人脸模型
+	Download the face model	下载人脸模型
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人脸模型（{kb} KB，{licence}）尚未下载：请阅读许可证，接受后下载。
+	Downloading the face model…	正在下载人脸模型…
+	The face model was downloaded.	人脸模型已下载。
+	Channel Matte	通道遮罩
+	Displacement Map	置换贴图
+	Matte Channel	遮罩通道
+	Map	贴图
+	Horizontal Channel	水平通道
+	Vertical Channel	垂直通道
+	Edges	边缘
+	Clamp	限制
+	Wrap	环绕
+	Transparent	透明

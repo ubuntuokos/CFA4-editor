@@ -4891,6 +4891,9 @@ export.summary	Low	χαμηλή
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Αναπήδηση δυσλειτουργίας
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Προσαρμοστική όξυνση
+	Limit	Όριο
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Υπόλοιπο
@@ -6091,3 +6094,38 @@ export.summary	Low	χαμηλή
 	Keep Selection	Διατήρηση επιλογής
 	Remove Selection	Αφαίρεση επιλογής
 	Matte View	Προβολή ματ
+	Object View	Προβολή αντικειμένων
+	{objects} objects, {beds} bed channels	{objects} αντικείμενα, {beds} κανάλια bed
+	Mask Reveal	Αποκάλυψη με μάσκα
+	Start Size	Αρχικό μέγεθος
+	Expansion	Επέκταση
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Θέμα
+	Saliency	Εμφανότητα
+	Face	Πρόσωπο
+	Largest	Το μεγαλύτερο
+	Leftmost	Το πιο αριστερό
+	Rightmost	Το πιο δεξί
+	Custom Aspect	Προσαρμοσμένη αναλογία
+	Quick Clip Split Screen	Διαχωρισμένη οθόνη γρήγορου κλιπ
+	Follow faces	Παρακολούθηση προσώπων
+	Auto Reframe keeps a face in the picture instead of the busiest area	Το αυτόματο επανακαδράρισμα κρατά ένα πρόσωπο στο κάδρο αντί για την πιο πολυάσχολη περιοχή
+	Top and bottom	Πάνω και κάτω
+	Split Screen	Διαχωρισμένη οθόνη
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Δύο ομιλητές στα δύο μισά: το επιλεγμένο κλιπ (πλάνο δύο προσώπων) ή το κλιπ κάτω από την κεφαλή αναπαραγωγής
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Αυτή η έκδοση δεν έχει ανίχνευση προσώπων: το αυτόματο επανακαδράρισμα ακολουθεί την πιο πολυάσχολη περιοχή
+	Face model	Μοντέλο προσώπων
+	Download the face model	Λήψη του μοντέλου προσώπων
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Το μοντέλο προσώπων ({kb} KB, {licence}) δεν έχει ληφθεί: διάβασε την άδεια, αποδέξου την και κατέβασέ το.
+	Downloading the face model…	Λήψη του μοντέλου προσώπων…
+	The face model was downloaded.	Το μοντέλο προσώπων λήφθηκε.
+	Channel Matte	Μάσκα καναλιού
+	Matte Channel	Κανάλι μάσκας
+	Displacement Map	Χάρτης μετατόπισης
+	Map	Χάρτης
+	Horizontal Channel	Οριζόντιο κανάλι
+	Vertical Channel	Κάθετο κανάλι
+	Edges	Άκρες
+	Clamp	Περιορισμός
+	Wrap	Αναδίπλωση
+	Transparent	Διαφανές

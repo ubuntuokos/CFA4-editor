@@ -19,6 +19,7 @@ from cfa4_qt.quick_clip.model import (
     ASPECTS,
     CAPTION_STYLES,
     FIT_MODES,
+    SPLIT_LAYOUTS,
     STEP_LABELS,
     TICKS_PER_SECOND,
     CaptionLine,
@@ -27,12 +28,14 @@ from cfa4_qt.quick_clip.model import (
     caption_text_request,
     captions_request,
     clip_at,
+    face_model_plan,
     fit_request,
     launch_request,
     parse_captions,
     parse_narrations,
     parse_state,
     seconds_label,
+    split_request,
     swap_moves,
 )
 
@@ -558,4 +561,120 @@ def test_a_failed_transcription_is_shown_and_the_step_goes_on(qt: Any) -> None:
     w.make_captions_button.click()
     assert "no speech" in w.captions_status.text() and "no speech" in w.status.text()
     assert w.make_captions_button.isEnabled(), "the user can try again"
+    w.close_for_quit()
+
+
+# ----- framing (F2): follow faces, split screen -----
+
+FACE_MODEL = {
+    "id": "yunet",
+    "name": "YuNet face detector",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/ShiqiYu/libfacedetection.train",
+    "size": 322_906,
+    "installed": False,
+    "detectorAvailable": True,
+    "downloadAvailable": True,
+}
+
+
+def test_the_reframe_subject_is_read_and_hostile_values_left_out() -> None:
+    assert parse_state(reply(reframeSubject="face")).reframe_subject == "face"
+    assert parse_state(reply(reframeSubject="saliency")).reframe_subject == "saliency"
+    bad: Any
+    for bad in (None, "nose", 1, ["face"], {"face": True}):
+        assert parse_state(reply(reframeSubject=bad)).reframe_subject is None
+
+
+def test_split_and_face_model_requests() -> None:
+    assert list(SPLIT_LAYOUTS) == ["stacked", "sideBySide"]
+    assert split_request("stacked", None) == ("quickClip.splitScreen", {"layout": "stacked"})
+    assert split_request("sideBySide", 21) == ("quickClip.splitScreen", {"layout": "sideBySide", "clips": [21]})
+    assert split_request("diagonal", None)[1]["layout"] == "stacked", "an unknown layout falls back to the default"
+    assert face_model_plan({**FACE_MODEL, "installed": True}) == "ready"
+    assert face_model_plan(FACE_MODEL) == "download"
+    assert face_model_plan({**FACE_MODEL, "downloadAvailable": False}) == "unavailable"
+    assert face_model_plan({**FACE_MODEL, "detectorAvailable": False, "installed": True}) == "unavailable"
+    hostile: tuple[Any, ...] = (None, [], "x", {"installed": "yes"})
+    for bad_record in hostile:
+        assert face_model_plan(bad_record) == "unavailable"
+
+
+def test_follow_faces_with_an_installed_model_switches_the_subject(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = {**FACE_MODEL, "installed": True}
+    w.enter()
+    assert w.follow_faces.isEnabled() and not w.follow_faces.isChecked()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "face"}) in host.engine.sent
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="face")
+    w.refresh()
+    assert w.follow_faces.isChecked()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "saliency"}) in host.engine.sent
+    w.close_for_quit()
+
+
+def test_follow_faces_without_the_model_asks_for_the_licence_first(qt: Any) -> None:
+    from cfa4_qt.quick_clip.face_model_dialog import FaceModelDialog
+
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = FACE_MODEL
+    w.enter()
+    w.follow_faces.click()
+    assert not any(c in ("quickClip.reframeSubject", "face.downloadModel") for c, _p in host.engine.sent), (
+        "nothing before the licence"
+    )
+    dialog = w.findChildren(FaceModelDialog)[-1]
+    assert dialog.objectName() == "faceModel" and dialog.download.objectName() == "faceModel.download"
+    assert not dialog.download.isEnabled(), "download only after accepting the licence"
+    assert "323 KB" in dialog.info.text() and "BSD-3-Clause" in dialog.info.text()
+    dialog.accept_licence.setChecked(True)
+    host.engine.replies["face.downloadModel"] = {"model": "yunet", "following": True}
+    dialog.download.click()
+    assert ("face.downloadModel", {"licenseAccepted": True}) in host.engine.sent
+    sent = [c for c, _p in host.engine.sent]
+    assert sent.index("quickClip.reframeSubject") > sent.index("face.downloadModel"), (
+        "the subject switches after the download"
+    )
+    # a cancelled dialog leaves the box as the engine has it
+    w2, host2 = window(qt)
+    host2.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host2.engine.replies["face.model"] = FACE_MODEL
+    w2.enter()
+    w2.follow_faces.click()
+    w2.findChildren(FaceModelDialog)[-1].reject()
+    assert not w2.follow_faces.isChecked()
+    assert not any(c == "quickClip.reframeSubject" for c, _p in host2.engine.sent)
+    w.close_for_quit()
+    w2.close_for_quit()
+
+
+def test_follow_faces_in_a_build_without_face_detection_says_so(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = {**FACE_MODEL, "detectorAvailable": False}
+    w.enter()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "face"}) in host.engine.sent
+    assert "not available" in w.status.text()
+    w.close_for_quit()
+
+
+def test_split_screen_sends_the_chosen_clip_and_layout(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    assert w.split_button.isEnabled()
+    w.split_button.click()
+    assert ("quickClip.splitScreen", {"layout": "stacked"}) in host.engine.sent
+    w.clips.setCurrentRow(0)
+    w.split_layout.setCurrentIndex(1)
+    w.split_button.click()
+    assert ("quickClip.splitScreen", {"layout": "sideBySide", "clips": [20]}) in host.engine.sent
+    # no Auto Reframe yet (a 16:9 quick clip of 16:9 footage): nothing to follow
+    assert not w.follow_faces.isEnabled()
     w.close_for_quit()

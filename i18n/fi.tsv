@@ -4891,6 +4891,9 @@ export.summary	Low	matala
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Häiriöpomppu
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Mukautuva terävöinti
+	Limit	Rajoitus
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jäännös
@@ -6091,3 +6094,38 @@ export.summary	Low	matala
 	Keep Selection	Säilytä valinta
 	Remove Selection	Poista valinta
 	Matte View	Matta-näkymä
+	Object View	Objektinäkymä
+	{objects} objects, {beds} bed channels	{objects} objektia, {beds} bed-kanavaa
+	Mask Reveal	Maskipaljastus
+	Start Size	Aloituskoko
+	Expansion	Laajennus
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Kohde
+	Saliency	Huomiotaso
+	Face	Kasvot
+	Largest	Suurimmat
+	Leftmost	Vasemmanpuoleisimmat
+	Rightmost	Oikeanpuoleisimmat
+	Custom Aspect	Mukautettu kuvasuhde
+	Quick Clip Split Screen	Pikaleikkeen jaettu näyttö
+	Follow faces	Seuraa kasvoja
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automaattinen rajaus pitää kasvot kuvassa vilkkaimman alueen sijaan
+	Top and bottom	Ylhäällä ja alhaalla
+	Split Screen	Jaettu näyttö
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Kaksi puhujaa kahdessa puoliskossa: valittu leike (kahden kuva) tai toistokohdan alla oleva leike
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Tässä versiossa ei ole kasvojentunnistusta: automaattinen rajaus seuraa vilkkainta aluetta
+	Face model	Kasvomalli
+	Download the face model	Lataa kasvomalli
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Kasvomallia ({kb} kt, {licence}) ei ole ladattu: lue lisenssi, hyväksy se ja lataa malli.
+	Downloading the face model…	Ladataan kasvomallia…
+	The face model was downloaded.	Kasvomalli ladattiin.
+	Channel Matte	Kanavamaski
+	Matte Channel	Maskikanava
+	Displacement Map	Siirtymäkartta
+	Map	Kartta
+	Horizontal Channel	Vaakakanava
+	Vertical Channel	Pystykanava
+	Edges	Reunat
+	Clamp	Rajoita
+	Wrap	Kierrä ympäri
+	Transparent	Läpinäkyvä

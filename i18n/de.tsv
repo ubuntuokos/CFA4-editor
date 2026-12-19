@@ -4896,6 +4896,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch-Pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptives Schärfen
+	Limit	Begrenzung
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residuum
@@ -6096,3 +6099,38 @@
 	Keep Selection	Auswahl beibehalten
 	Remove Selection	Auswahl entfernen
 	Matte View	Matte-Ansicht
+	Object View	Objektansicht
+	{objects} objects, {beds} bed channels	{objects} Objekte, {beds} Bettkanäle
+	Mask Reveal	Maskenenthüllung
+	Start Size	Startgröße
+	Expansion	Ausweitung
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Auffälligkeit
+	Face	Gesicht
+	Largest	Größtes
+	Leftmost	Ganz links
+	Rightmost	Ganz rechts
+	Custom Aspect	Eigenes Seitenverhältnis
+	Quick Clip Split Screen	Geteilter Bildschirm des Schnellclips
+	Follow faces	Gesichtern folgen
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisch neu framen hält ein Gesicht im Bild statt des unruhigsten Bereichs
+	Top and bottom	Oben und unten
+	Split Screen	Geteilter Bildschirm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Zwei Sprecher in den beiden Hälften: der gewählte Clip (eine Zweier-Einstellung) oder der Clip unter der Abspielposition
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Diese Version hat keine Gesichtserkennung: Automatisch neu framen folgt dem unruhigsten Bereich
+	Face model	Gesichtsmodell
+	Download the face model	Gesichtsmodell herunterladen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Das Gesichtsmodell ({kb} KB, {licence}) ist nicht heruntergeladen: Lies die Lizenz, akzeptiere sie und lade es herunter.
+	Downloading the face model…	Gesichtsmodell wird heruntergeladen…
+	The face model was downloaded.	Das Gesichtsmodell wurde heruntergeladen.
+	Channel Matte	Kanalmaske
+	Displacement Map	Verschiebungskarte
+	Matte Channel	Maskenkanal
+	Map	Karte
+	Horizontal Channel	Horizontaler Kanal
+	Vertical Channel	Vertikaler Kanal
+	Edges	Ränder
+	Clamp	Begrenzen
+	Wrap	Umbrechen
+	Transparent	Transparent

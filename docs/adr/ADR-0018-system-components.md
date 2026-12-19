@@ -31,6 +31,12 @@ terv 3. pontjával azonos.
    GPU Unlock) csak opcionális lehet, és semmilyen CFA4-funkció nem függhet tőle. A gyártói GPU-meghajtót a
    CFA4 nem telepíti.
 7. Licenc: GPL-2.0-only komponenst (például a GPU Unlock) a CFA4 nem tartalmaz és nem terjeszt.
+8. A `deck-udev-rule` komponens (CFA4-HW-CONTROL-SURFACES-001, AC-12, 2026-12-18, a tulajdonos jóváhagyásával)
+   egyetlen fájlt ír: `/etc/udev/rules.d/71-cfa4-deck-adapters.rules`. A tartalma a segédprogramba fordításkor
+   rögzített, a katalógusból generált fájl; a hívó útvonalat vagy tartalmat nem ad. Zárt belső lépések
+   (`udev-rule install|remove`) és két `udevadm` parancs tartozik hozzá. Idegen fájlhoz és szimbolikus
+   hivatkozáshoz nem nyúl. A Beállítások gyökéroldalán nem szerepel, a Vezérlők oldal használja
+   ([`docs/control-surfaces-access.md`](../control-surfaces-access.md)).
 
 ## Következmények
 
