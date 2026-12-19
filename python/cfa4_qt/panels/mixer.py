@@ -21,6 +21,7 @@ from PySide6.QtGui import QColor, QFont, QIcon, QMouseEvent, QPainter, QPaintEve
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import content as C
 from ..hot_number import HotSpin
 from ..i18n import N_, tr
 from ..timecode import format_timecode, frame_ticks
@@ -35,7 +36,7 @@ FADER_MIN_DB, FADER_MAX_DB = -96.0, 15.0
 MAX_INSERTS = MAX_SENDS = 5
 STRIP_W = 98
 SLOT_H = 15
-RED = QColor(0xD8, 0x50, 0x3F)
+RED = QColor(C.MIXER_RED)
 
 
 def record_icon(on: bool) -> QIcon:
@@ -52,8 +53,8 @@ def record_icon(on: bool) -> QIcon:
     p.drawEllipse(QPointF(14, 14), 12, 12)
     p.end()
     return QIcon(pm)
-MUTE_ON = QColor(0x2D, 0x9D, 0x78)
-SOLO_ON = QColor(0xF0, 0xF0, 0x4F)
+MUTE_ON = QColor(C.MIXER_MUTE_ON)
+SOLO_ON = QColor(C.MIXER_SOLO_ON)
 MODES = ("Off", "Read", "Latch", "Touch", "Write")
 INPUT_MAPS = ("Stereo", "Left", "Right", "Swap", "Mono")
 
@@ -330,12 +331,11 @@ class Strip(QWidget):
             box(r["output"], tr("Mix") if out == "Mix" else self.panel.strip_name(out))
             if "pan51" in r:
                 sq = r["pan51"]
-                grey = (lambda g: QColor(g, g, g))
-                p.setPen(QPen(T.c("tab_text_active") if self._drag == "pan51" else grey(96 if T.dark else 150), 1))
-                p.setBrush(grey(22 if T.dark else 196))
+                p.setPen(QPen(T.c("tab_text_active") if self._drag == "pan51" else QColor(C.pick(C.PAN51_BORDER, T.dark)), 1))
+                p.setBrush(QColor(C.pick(C.PAN51_FILL, T.dark)))
                 p.drawRoundedRect(sq.adjusted(0.5, 0.5, -0.5, -0.5), 3, 3)
                 p.setPen(Qt.PenStyle.NoPen)
-                p.setBrush(grey(144 if T.dark else 100))
+                p.setBrush(QColor(C.pick(C.PAN51_MARK, T.dark)))
                 for sx, sy in ((-100, 100), (0, 100), (100, 100), (-100, -100), (100, -100)):
                     c = self.puck_pos(sx, sy)
                     p.drawRoundedRect(QRectF(c.x() - 2, c.y() - 2, 4, 4), 1, 1)
@@ -372,13 +372,13 @@ class Strip(QWidget):
             for key, letter, on, color in (
                 ("mute", "M", bool((self.data.get("at") or {}).get("mute", self.data.get("muted"))), MUTE_ON),
                 ("solo", "S", bool(self.data.get("solo")), SOLO_ON),
-                ("third", "◆" if submix else "R", bool(self.data.get("soloSafe") if submix else self.data.get("recordArm")), QColor(0xC8, 0xC8, 0xC8) if submix else RED),
+                ("third", "◆" if submix else "R", bool(self.data.get("soloSafe") if submix else self.data.get("recordArm")), QColor(C.MIXER_SAFE_ON) if submix else RED),
             ):
                 rect = r[key]
                 p.setPen(QPen(T.c("button_border"), 1))
                 p.setBrush(color if on else T.c("field_bg"))
                 p.drawRoundedRect(rect, 3, 3)
-                p.setPen(QColor("#111111") if on else T.c("text_dim"))
+                p.setPen(QColor(C.SWITCH_TEXT_ON) if on else T.c("text_dim"))
                 p.drawText(rect, Qt.AlignmentFlag.AlignCenter, letter)
         self._paint_fader(p, T)
         nr = r["name"]
@@ -414,15 +414,15 @@ class Strip(QWidget):
             p.setPen(QPen(T.c("text_faint"), 1))
             p.drawLine(QPointF(28, y), QPointF(31, y))
         p.setPen(QPen(T.c("separator"), 1))
-        p.setBrush(QColor(0x10, 0x10, 0x10) if T.dark else QColor(0xC4, 0xC4, 0xC4))
+        p.setBrush(QColor(C.pick(C.FADER_TRACK, T.dark)))
         p.drawRoundedRect(track, 2, 2)
         vol = self.volume()
         cy = self.fader_y(vol)
         cap = QRectF(track.center().x() - 9, cy - 13, 18, 26)
         r["cap"] = cap
-        col = T.c("accent") if self._drag == "fader" else (QColor(0xE0, 0xE0, 0xE0) if T.dark else QColor(0x32, 0x32, 0x32))
+        col = T.c("accent") if self._drag == "fader" else (QColor(C.pick(C.FADER_CAP_EDGE, T.dark)))
         p.setPen(QPen(col, 2))
-        p.setBrush(QColor(0x2A, 0x2A, 0x2A) if T.dark else QColor(0xCD, 0xCD, 0xCD))
+        p.setBrush(QColor(C.pick(C.FADER_CAP_FILL, T.dark)))
         p.drawRoundedRect(cap.adjusted(1, 1, -1, -1), 3, 3)
         p.drawLine(QPointF(cap.left() + 5, cy), QPointF(cap.right() - 5, cy))
         # meters (0 … -54 dB scale on the right), a clip light over each bar
@@ -436,7 +436,7 @@ class Strip(QWidget):
             hd = self.holds[c] if c < len(self.holds) else -90.0
             br = QRectF(m.left() + c * (bw + gap), m.top() + 6, bw, m.height() - 6)
             AudioMetersPanel._bar(p, br, lv, hd)
-            p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else (QColor(0x30, 0x30, 0x30) if T.dark else QColor(0x9B, 0x9B, 0x9B)))
+            p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else (QColor(C.pick(C.CLIP_LIGHT_OFF, T.dark))))
         top, h = m.top() + 6, m.height() - 6
         step = 6 if tall else 18
         small.setPixelSize(8)
@@ -1072,7 +1072,7 @@ class ClipStrip(QWidget):
             p.setPen(QPen(T.c("button_border"), 1))
             p.setBrush(color if on else T.c("field_bg"))
             p.drawRoundedRect(r[key], 3, 3)
-            p.setPen(QColor("#111111") if on and key != "keyframe" else (QColor("#ffffff") if on else T.c("text_dim")))
+            p.setPen(QColor(C.SWITCH_TEXT_ON) if on and key != "keyframe" else (QColor(C.ON_CONTENT) if on else T.c("text_dim")))
             p.drawText(r[key], Qt.AlignmentFlag.AlignCenter, letter)
         area, track = r["area"], r["track"]
         if area.height() > 40:
@@ -1083,14 +1083,14 @@ class ClipStrip(QWidget):
                 p.setPen(T.c("text_dim"))
                 p.drawText(QRectF(0, y - 6, 26, 12), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, "-∞" if d <= FADER_MIN_DB else str(int(d)))
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor(0x10, 0x10, 0x10) if T.dark else QColor(0xC4, 0xC4, 0xC4))
+            p.setBrush(QColor(C.pick(C.FADER_TRACK, T.dark)))
             p.drawRoundedRect(track, 2, 2)
             cy = self.fader_y(self.volume())
             cap = QRectF(track.center().x() - 9, cy - 13, 18, 26)
             r["cap"] = cap
-            col = dim(T.c("accent") if self._drag == "fader" else (QColor(0xE0, 0xE0, 0xE0) if T.dark else QColor(0x32, 0x32, 0x32)))
+            col = dim(T.c("accent") if self._drag == "fader" else (QColor(C.pick(C.FADER_CAP_EDGE, T.dark))))
             p.setPen(QPen(col, 2))
-            p.setBrush(QColor(0x2A, 0x2A, 0x2A) if T.dark else QColor(0xCD, 0xCD, 0xCD))
+            p.setBrush(QColor(C.pick(C.FADER_CAP_FILL, T.dark)))
             p.drawRoundedRect(cap.adjusted(1, 1, -1, -1), 3, 3)
             p.drawLine(QPointF(cap.left() + 5, cy), QPointF(cap.right() - 5, cy))
             m = r["meter"]
@@ -1103,7 +1103,7 @@ class ClipStrip(QWidget):
                 hd = self.holds[c] if c < len(self.holds) else -90.0
                 br = QRectF(m.left() + c * (bw + gap), m.top() + 6, bw, m.height() - 6)
                 AudioMetersPanel._bar(p, br, lv, hd)
-                p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else (QColor(0x30, 0x30, 0x30) if T.dark else QColor(0x9B, 0x9B, 0x9B)))
+                p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else (QColor(C.pick(C.CLIP_LIGHT_OFF, T.dark))))
         f.setPixelSize(12)
         p.setFont(f)
         p.setPen(T.c("text"))

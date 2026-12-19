@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QFont, QFontMetricsF, QPainter, QPaintEvent, Q
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from .. import theme
+from ..design import content as C
 from ..i18n import tr
 
 FLOOR = -90.0
@@ -28,10 +29,10 @@ SCALE_PX = 11
 READOUT_PX = 12
 
 # egui's colours (theme.rs / widgets.rs meter_bar)
-TP_OVER = QColor(0xE0, 0x50, 0x40)
-RED = QColor(0xE3, 0x48, 0x50)
-YELLOW = QColor(0xF0, 0xF0, 0x4F)
-DANGER = QColor(0xE3, 0x48, 0x50)
+TP_OVER = QColor(C.METER_TP_OVER)
+RED = QColor(C.METER_RED)
+YELLOW = QColor(C.METER_YELLOW)
+DANGER = QColor(C.METER_RED)
 
 CHANNEL_NAMES = {
     1: ("M",),
@@ -346,6 +347,7 @@ class AudioMetersPanel(QWidget):
         def norm(d: float) -> float:
             return min(1.0, max(0.0, (d + 60.0) / 60.0))
 
+        g0, g1 = QColor(C.METER_GREEN_LOW), QColor(C.METER_GREEN_HIGH)
         h = rect.height() * norm(db)
         if h > 0:
             n = 40
@@ -366,7 +368,7 @@ class AudioMetersPanel(QWidget):
                     def lerp(a: int, b: int, k: float = k) -> int:
                         return int(a + (b - a) * k)
 
-                    c = QColor(lerp(0x57, 0x70), lerp(0x9F, 0xDC), lerp(0x51, 0x5D))
+                    c = QColor(lerp(g0.red(), g1.red()), lerp(g0.green(), g1.green()), lerp(g0.blue(), g1.blue()))
                 p.fillRect(QRectF(QPointF(rect.left(), y0), QPointF(rect.right(), y1)), c)
         py = min(rect.bottom() - 1.0, rect.bottom() - rect.height() * norm(peak_db))
         p.setPen(QPen(DANGER if peak_db > -0.5 else YELLOW, 1.0))

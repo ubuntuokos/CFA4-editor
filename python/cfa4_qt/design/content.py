@@ -112,3 +112,60 @@ LABEL_RGB: Final[dict[str, str]] = {
     "Purple": "#590db0", "Blue": "#192d94", "Teal": "#1f4d45", "Magenta": "#791c56",
     "Tan": "#6c5b47", "Green": "#295c2d", "Brown": "#583d14", "Yellow": "#6e6628",
 }  # fmt: skip
+
+
+def pick(pair: tuple[str, str], dark: bool) -> str:
+    """The value of a ``(dark, light)`` pair for the theme being painted."""
+    return pair[0] if dark else pair[1]
+
+
+# --- mixer, meters (DS3c) ---------------------------------------------------------------------------------------
+MIXER_RED: Final = "#d8503f"  # record arm, the record button, a lit clip light
+MIXER_MUTE_ON: Final = "#2d9d78"  # M switch lit
+MIXER_SOLO_ON: Final = "#f0f04f"  # S switch lit
+MIXER_SAFE_ON: Final = "#c8c8c8"  # ◆ solo-safe switch lit
+SWITCH_TEXT_ON: Final = "#111111"  # the letter on a lit switch
+PAN51_BORDER: Final = ("#606060", "#969696")  # (dark, light) the 5.1 panner's square
+PAN51_FILL: Final = ("#161616", "#c4c4c4")
+PAN51_MARK: Final = ("#909090", "#646464")  # the 5.1 panner's speaker marks
+FADER_TRACK: Final = ("#101010", "#c4c4c4")  # the fader's groove
+FADER_CAP_EDGE: Final = ("#e0e0e0", "#323232")  # the fader cap's outline while not dragged
+FADER_CAP_FILL: Final = ("#2a2a2a", "#cdcdcd")
+CLIP_LIGHT_OFF: Final = ("#303030", "#9b9b9b")  # the clip light over a meter bar, not lit
+METER_TP_OVER: Final = "#e05040"
+METER_RED: Final = "#e34850"  # above -3 dB, and the peak line near 0 dB
+METER_YELLOW: Final = "#f0f04f"  # above -12 dB
+METER_GREEN_LOW: Final = "#579f51"  # egui's green gradient, bottom ...
+METER_GREEN_HIGH: Final = "#70dc5d"  # ... and top
+
+# --- Lumetri ------------------------------------------------------------------------------------------------------
+CURVE_BG: Final = "#161616"
+CURVE_GRID: Final = "#2a2a2a"
+SLIDER_TRACK: Final = "#6e6e6e"
+SLIDER_KNOB: Final = "#b0b0b0"
+SLIDER_GROOVE: Final = "#4b4b4b"
+SWITCH_OFF: Final = "#555555"
+CURVE_LUMA: Final = "#ffffff"
+CURVE_RED: Final = "#e64646"
+CURVE_GREEN: Final = "#50c85a"
+CURVE_BLUE: Final = "#5082fa"
+TEMP_COOL: Final = "#4678e6"  # the temperature slider's gradient ...
+TEMP_WARM: Final = "#f09632"
+TINT_GREEN: Final = "#3cbe50"  # ... and the tint slider's
+TINT_MAGENTA: Final = "#dc46c8"
+
+# --- scopes -------------------------------------------------------------------------------------------------------
+SCOPE_GRATICULE: Final = "#2a2a2a"
+SCOPE_LABEL: Final = "#b0b0b0"
+SCOPE_TITLE: Final = "#6e6e6e"
+SCOPE_BLACK: Final = "#000000"
+SCOPE_GRID_DARK: Final = "#181818"
+SCOPE_GRID: Final = "#282828"
+SCOPE_AXIS: Final = "#404040"
+SCOPE_NITS_203: Final[RGBA] = (255, 200, 80, 90)  # the 203-nit reference line
+SCOPE_ZERO_LINE: Final[RGBA] = (220, 170, 120, 110)
+
+# --- effect editor ------------------------------------------------------------------------------------------------
+RESPONSE_BLUE: Final = "#4da3ff"
+TRANSFER_ORANGE: Final = "#ffb347"
+EQ_BAND_COLOURS: Final = ("#3d6eb4", "#3da06e", "#b49a3d", "#b44f3d")
