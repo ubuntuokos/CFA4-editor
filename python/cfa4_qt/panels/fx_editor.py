@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import fmt, tr
 
@@ -54,9 +55,9 @@ HAS_EDITOR = frozenset({"parametric_eq", "graphic_eq", "graphic_eq_20", "graphic
 
 F_MIN = 20.0
 F_MAX = 20000.0
-RESPONSE_BLUE = QColor(0x4D, 0xA3, 0xFF)
-TRANSFER_ORANGE = QColor(0xFF, 0xB3, 0x47)
-BAND_COLOURS = (QColor(0x3D, 0x6E, 0xB4), QColor(0x3D, 0xA0, 0x6E), QColor(0xB4, 0x9A, 0x3D), QColor(0xB4, 0x4F, 0x3D))
+RESPONSE_BLUE = QColor(content.RESPONSE_BLUE)
+TRANSFER_ORANGE = QColor(content.TRANSFER_ORANGE)
+BAND_COLOURS = tuple(QColor(c) for c in content.EQ_BAND_COLOURS)
 
 # (node label, parameter prefix, has gain)
 PEQ_NODES = (
