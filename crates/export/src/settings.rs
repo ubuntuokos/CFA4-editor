@@ -1151,7 +1151,12 @@ impl ExportSettings {
             Format::H264 | Format::Hevc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
-            Format::Dv => "QuickTime",
+            Format::Dv => match crate::dv_out::container(self) {
+                Some(crate::dv_out::Container::Raw) => "DIF stream",
+                Some(crate::dv_out::Container::AviType1) => "AVI (DV type 1)",
+                Some(crate::dv_out::Container::AviType2) => "AVI (DV type 2)",
+                None => "QuickTime",
+            },
             Format::MxfOp1a | Format::MxfOpAtom => self.mxf_video_codec.label(),
             Format::Mpeg2 => match crate::Mpeg2Container::of(self) {
                 crate::Mpeg2Container::Ps => "Program Stream",

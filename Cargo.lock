@@ -1981,6 +1981,7 @@ dependencies = [
  "cfa4-apv",
  "cfa4-audio-dsp",
  "cfa4-av1",
+ "cfa4-avi",
  "cfa4-bitstream",
  "cfa4-bluray",
  "cfa4-captions",
