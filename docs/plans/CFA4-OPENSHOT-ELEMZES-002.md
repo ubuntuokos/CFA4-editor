@@ -2,7 +2,7 @@
 
 Állapot: **Jóváhagyva** 2026-12-12, ubuntuokos (István): „jóváhagyom véglegesítsd és kezd a fejlesztést haladj a véglegesített tervnek megfelelően soha többet ne nyúlj más projekt feladatához és csak döntésnél állj le”. Végrehajtási hatókör: csak a saját projekt lépései, **OSR-4, OSR-5, OSR-6**. Az OSR-1…3 (GPU-INTEROP/G5) és az OSR-7 (ADR 0008) más projekt feladata: nem végzem, a gazdának jelzem (R1.3, R1.4).
 Dátum: 2026-12-11 · Tulajdonos, jóváhagyó: ubuntuokos (István)
-Kiegészíti: [OBJECT-MASK-PLAN-001](OBJECT-MASK-PLAN-001-2026-11-03-OM-A6b-elfogadva.md) (2026-11-03 elemzése a libopenshot `develop` 528ebb1 (2026-11-01) állapotáról).
+Kiegészíti: [OBJECT-MASK-PLAN-001](OBJECT-MASK-PLAN-001-2026-11-03.md) (2026-11-03 elemzése a libopenshot `develop` 528ebb1 (2026-11-01) állapotáról).
 Vizsgálta: a hat OpenShot-tároló sekély/300 kommitos klónja, 2026-12-11. Kódot nem futtattam, mérést nem végeztem; ahol a leírás csak a tároló szövegén alapul, jelzem.
 
 ## 1. Összefoglaló

@@ -23,10 +23,10 @@
 
 ## CFA4-MEDIA-INTELLIGENCE-001 — Végrehajtási terv 0.1 (JÓVÁHAGYVA 2026-11-24)
 
-**Státusz:** JÓVÁHAGYVA István által 2026-11-24-én, a javítások és kiegészítések átvezetése után (H1–H10 javaslatok, D1–D8 az ajánlás szerint, F0.1/H1/D2 törölve, 2.4 és 9. pont beírva). **Az F0 dokumentumai kész; a fejlesztés (F1) 2026-11-25-től kezdhető** (István jóváhagyta a [hézagrendezési tervet](CFA4-MEDIA-INTELLIGENCE-001-F0-HEZAGRENDEZES-0.1.md), és kimondta: kezdhető a fejlesztés). Az F0.5–F0.8 ([licenc- és méréstervek](CFA4-MEDIA-INTELLIGENCE-001-F0-5-8-LICENC-MERES-TERV-0.1.md)) jóváhagyása párhuzamosan nyitott; az F2 (magyar ASR kapu) és az F3 (modellek) ezekre épül.
+**Státusz:** JÓVÁHAGYVA István által 2026-11-24-én, a javítások és kiegészítések átvezetése után (H1–H10 javaslatok, D1–D8 az ajánlás szerint, F0.1/H1/D2 törölve, 2.4 és 9. pont beírva). **Az F0 dokumentumai kész; a fejlesztés (F1) 2026-11-25-től kezdhető** (István jóváhagyta a hézagrendezési tervet, és kimondta: kezdhető a fejlesztés). Az F0.5–F0.8 (licenc- és méréstervek) jóváhagyása párhuzamosan nyitott; az F2 (magyar ASR kapu) és az F3 (modellek) ezekre épül.
 **Készült:** 2026-11-24, a `main` fe96750a állapota alapján. **Tulajdonos:** ubuntuokos.
 **Forma:** Markdown-fájl, nem PR (István szabálya: a tervet sosem PR-ben nyújtjuk be, hanem jóváhagyásra .md-ben).
-**Alap:** [`docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md`](../../docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md) (jóváhagyott, a `main`-ben van). Ez a dokumentum **nem írja át** a FINAL 2.0-t: a célokat, a képességeket (DM-01–18, MI-01–18), a fázisokat és az elfogadási teszteket (AC-01–20) változatlanul hagyja, és ráépít egy végrehajtható ütemet, a repó mai állapotának leltárát és a döntési pontokat.
+**Alap:** `docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md` (jóváhagyott, a `main`-ben van). Ez a dokumentum **nem írja át** a FINAL 2.0-t: a célokat, a képességeket (DM-01–18, MI-01–18), a fázisokat és az elfogadási teszteket (AC-01–20) változatlanul hagyja, és ráépít egy végrehajtható ütemet, a repó mai állapotának leltárát és a döntési pontokat.
 
 ---
 
@@ -510,7 +510,7 @@ A tulajdonos 2026-11-22-én adta át az eredeti szöveget, és azt kérte, hogy 
 
 **Státusz:** felmérés, István jóváhagyta 2026-11-25-én. **Nem PR, nem a repóba kerül** (István szabálya: tervek és felmérések jóváhagyásra .md-ben).
 **Készült:** 2026-11-24, a `main` fe96750a állapotán, csak olvasással; kódot nem futtattam és nem módosítottam.
-**Kapcsolódás:** [`CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md`](CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md) F0.2 (DEV-01), a FINAL 2.0 (`docs/plans/`) alapján.
+**Kapcsolódás:** `CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md` F0.2 (DEV-01), a FINAL 2.0 (`docs/plans/`) alapján.
 **Módszer:** crate-README-k, `lib.rs` nyilvános elemei, a `migrate.rs`, a `docs/transcripts.md` és a `docs/qt-parity.md` olvasása. Ami így nem látszik, „nem igazolt”-ként van jelölve. A „kész” szó itt azt jelenti: **a forrás alapján megvan**, nem azt, hogy mérés igazolja (VISION 2.5).
 
 ### 1. Összefoglaló
@@ -608,7 +608,7 @@ A Media Intelligence (MI) építőkockái közül **négy megvan, három részbe
 
 **Státusz:** **VÉGLEGES.** István 2026-11-25-én jóváhagyta a módosítások rögzítése után, és a fejlesztés kezdését engedélyezte. **Nem PR, nem kerül a repóba** (István szabálya: tervek .md-ben, jóváhagyásra). Fejlesztés nem indul.
 **Készült:** 2026-11-25, a `main` fe96750a állapotán, csak olvasással.
-**Alap:** [F0.2 leltár](CFA4-MEDIA-INTELLIGENCE-001-F0-2-KOMPONENSLELTAR-0.1.md) L1–L8 hézagai; [végrehajtási terv](CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md); FINAL 2.0 és DATA-PG 4.5 (`docs/plans/`).
+**Alap:** F0.2 leltár L1–L8 hézagai; végrehajtási terv; FINAL 2.0 és DATA-PG 4.5 (`docs/plans/`).
 **Cél:** mind a nyolc hézagra egyértelmű **döntési javaslat** (ajánlott változat + indok + ki dönt), a crate-térkép (F0.3) és a `mi` sémabővítés (F0.4). Ami másik projektet érint, azt a coordination §2.8 szerint a tulajdonossal és a gazdával kell eldönteni; ezt külön jelzem.
 
 ### 1. A hézagok rendezése egy oldalon
@@ -768,7 +768,7 @@ A DATA-PG 4.5 táblái (`mi.asset`, `mi.project_link`, `mi.segment`, `mi.transcr
 ## CFA4-MEDIA-INTELLIGENCE-001 — F0.5–F0.8: licenc-, mérés- és tesztterv 0.1 (JÓVÁHAGYÁSRA)
 
 **Státusz:** javaslat, jóváhagyásra vár. **.md fájl, nem PR, a repóba nem kerül.** Fejlesztés és mérés nem indult.
-**Készült:** 2026-11-25. **Alap:** [hézagrendezési terv](CFA4-MEDIA-INTELLIGENCE-001-F0-HEZAGRENDEZES-0.1.md), [végrehajtási terv](CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md), FINAL 2.0 §5, §13.
+**Készült:** 2026-11-25. **Alap:** hézagrendezési terv, végrehajtási terv, FINAL 2.0 §5, §13.
 **Ellenőrzési szint (fontos):** a licenceket webes keresés **másodlagos forrásaiból** (Hugging Face modellkártya-metaadat, katalógusoldalak, csomagleírások) vettem. Az eredeti licencfájl olvasása **nem történt meg**, ezért a táblázat „ellenőrzött” oszlopa azt jelenti: *a keresés alapján konzisztens*, nem azt, hogy jogilag lezárt. Minden tételnél a letöltés előtt az eredeti licencfájlt kell elolvasni és a SHA-256-ot rögzíteni (AGENTS.md: automatikus licencfeltételezés tilos).
 
 ---
@@ -893,7 +893,7 @@ A **„Nem romlik a szerkesztés”** szabály (FINAL 2.0 §10; AGENTS.md nem Ru
 
 **Státusz:** jelentés, jóváhagyásra vár. **.md fájl, nem PR, a repóba nem kerül** (István szabálya; AGENTS.md R1.14a).
 **Készült:** 2026-12-06, a `ubuntuokos/CFA4-editor` `main` (f57c0347) állapotán, csak olvasással. Kódot nem futtattam (nem volt Postgres és fordítás), ezért a „megvan” a forrás olvasásán alapul, nem mérésen.
-**Alap:** [végrehajtási terv](CFA4-MEDIA-INTELLIGENCE-001-VEGREHAJTASI-TERV-0.1.md), [hézagrendezés](CFA4-MEDIA-INTELLIGENCE-001-F0-HEZAGRENDEZES-0.1.md), [komponensleltár](CFA4-MEDIA-INTELLIGENCE-001-F0-2-KOMPONENSLELTAR-0.1.md), [licenc-/méréstervek](CFA4-MEDIA-INTELLIGENCE-001-F0-5-8-LICENC-MERES-TERV-0.1.md), FINAL 2.0.
+**Alap:** végrehajtási terv, hézagrendezés, komponensleltár, licenc-/méréstervek, FINAL 2.0.
 
 ### 1. Rövid válasz
 

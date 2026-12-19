@@ -1,5 +1,8 @@
 # CFA4-SKILLS-PLAN-001 – A CFA4 skill-terveinek újraelemzése és új, összevont skill-terv
 
+> **Felváltva (a három tároló szerinti átdolgozás): [FINAL 1.1](CFA4-SKILLS-PLAN-001-FINAL-1.1.md)** (2026-12-06). Ez a szöveg a változatlan alap; ahol az 1.1 eltér (egy tároló helyett három), az 1.1 érvényes (CFA4-PLANS-DUPLIKACIO-001, 2.5).
+
+
 **Állapot:** **FINAL 1.0, JÓVÁHAGYVA** (István, 2026-11-29 12:58, Europe/Budapest: „a javaslatait elfogadom,
 vezesd be a tervbe”). A 7. fejezet D1–D9 döntése a javaslatok szerint eldőlt. A további módosítás újabb
 jóváhagyást kér (`docs/coordination.md` §2.10). A szabályfájlokat (pl. a §2.11 kiegészítése) ez a terv nem

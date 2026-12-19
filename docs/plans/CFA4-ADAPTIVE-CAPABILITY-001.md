@@ -1,4 +1,147 @@
-# CFA4-ADAPTIVE-CAPABILITY-001 és az AI-terv összevetése (CFA4-ADAPTIVE-CAPABILITY-001, ACS-0)
+# CFA4-ADAPTIVE-CAPABILITY-001 és az AI-terv összevetése (projektfájl)
+
+> **Projektfájl (R1.14b, 2026-12-19):** ez a projekt egyetlen tervfájlja; a korábbi két, csak kis/nagybetűben különböző fájlt (`…-osszevetes.md`, `…-OSSZEVETES.md`) egyesíti. Az 1.–6. fejezet a **2026-11-14-i, érvényes állapot**; a 7. fejezet (függelék) a 2026-11-07/13-i részletes döntési napló, tartalmilag nem ütközik, de ahol eltér, az 1.–6. fejezet érvényes (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet).
+
+Az első változat 2026-11-07-én készült Claude Doc-ként; ez a fájl a 2026-11-14-i állapotra frissített,
+a repóban tartott változat. Az ACS-terv a CFA4-AI_modules repóban él:
+`docs/ai/acs-adaptiv-eroforras.md` (fázisok, ami elkészült), a döntések az ADR 0008-ban.
+
+## 1. Röviden
+
+A két terv nagyrészt ugyanabba az irányba mutat:
+
+- helyi futás, nincs automatikus modellletöltés;
+- közös modelltár és determinisztikus erőforrás-kezelő;
+- nincs néma minőségcsökkentés;
+- szakaszolás és folytathatóság.
+
+Az adaptív terv (a továbbiakban: **ACS**) viszont **szélesebb**: nem AI-modul, hanem a CFA4 egészének
+közös feladat- és erőforrás-infrastruktúrája.
+
+Az összevetés **hét ütközést és kilenc hiányt** talált. Mára:
+
+- mind a hét ütközés a javaslat szerint dőlt el (István, 2026-11-07, 2026-11-13);
+- a kilenc hiányból nyolc kész, a kilencedik szabálya kész, a mérése a workerekkel jön.
+
+## 2. Állapot 2026-11-14
+
+### 2.1 A kilenc hiány
+
+| # | Hiány | Hol van most | Állapot |
+|---|---|---|---|
+| 1 | Időbecslés tartománnyal és megbízhatósággal | `cfa4-tasks` `Estimate`; SDK gazdajelentés 4: `estimate`, `elapsed_s`, `remaining` | Kész (SDK #15) |
+| 2 | Tájékoztatási kategóriák | `cfa4-tasks` `Plan::outlook`, `OutlookSettings` (10 perc, 4 óra); SDK `outlook` | Kész a tervezőben (AI #50, SDK #15); a feladatkezelőben még nem látszik |
+| 3 | Időpont szerinti ütemezés | `cfa4-tasks` `StartMode`, `MissedStart`, IANA-időzóna; időzíthető exportsor; `tasks.decide` | Kész (ACS-4, ACS-5) |
+| 4 | Felhasználói prioritás | `cfa4-tasks` `Priority`; SDK `class`, `priority` | Kész (ACS-4) |
+| 5 | Folyamatos erőforrásfigyelés | `cfa4-tasks` `Monitor` (PSI, swap, hiszterézis), NVML, amdgpu sysfs | Kész (ACS-1, ACS-3) |
+| 6 | Részleges betöltés, offload, utankénti RAM | SDK manifest 5–6 `paths[]` | Kész |
+| 7 | Kétszeri indítás elleni védelem | `cfa4-store`: tranzakció, bérlet, `SKIP LOCKED` | Kész (ACS-4, ACS-7) |
+| 8 | Eredményhelyesség CPU és GPU között | SDK manifest 7 `validated.golden`; `cfa4-tasks` `Tolerance::admits` | A szabály kész; a mérések a workerekkel jönnek |
+| 9 | Nem AI-feladatok ugyanabban a sorban | motor: `task_host`, `background`, az exportsor kliensként | Kész (ACS-6) |
+
+### 2.2 ACS-fázisok
+
+| Fázis | Állapot |
+|---|---|
+| ACS-0 | Kész: összevetés (ez a dokumentum), ADR 0008 |
+| ACS-1 | Kész (AI #40) |
+| ACS-2 | Kész (AI #42) |
+| ACS-3 | Kész (AI #44); tájékoztatási kategória és arany kimenet: AI #50 |
+| ACS-4 | Kész: sor (AI #45), lezárás: ébresztés, kimenőtár, időzónák (AI #52) |
+| ACS-5 | A felület és a motor kész (CFA4 #1172, AI #52): előzetes tájékoztatás (`tasks.check`), várakozás oka, hátralévő idő, megszakítás, döntés a lekésett indításról (`tasks.decide`) |
+| ACS-6 | Folyamatban: az exportsor és a motor háttérfeladatai a közös soron (AI #49); az AI-modulok a workerekkel jönnek |
+| ACS-7 | Folyamatban: a sor stabilitási próbája kész (AI #49), a referenciagépes futtató is (AI #52) |
+
+### 2.3 Ami még nyitva van
+
+1. **Az ACS-crate-ek a CFA4 főágában.** A `cfa4-tasks` a főágon van (#1423, `jiff` időzóna-adatbázissal).
+   A motor `TaskHost`-ja, a háttérfeladatok, az exportsor mint kliens és a `tasks.list`, `tasks.check`,
+   `tasks.decide` parancsok az ACS-6 átvételével kerülnek a főágba; ezzel a feladatkezelő panel a
+   várakozási okot, a hátralévő időt és a döntési lehetőséget is mutatja. Még hiányzik a `cfa4-store`
+   (PostgreSQL), lásd a 3. pontot. Az átvétel másik projekt területe: a tulajdonos és a merge
+   koordinátor dönt róla (`docs/coordination.md` §2.8).
+2. **Tájékoztatási kategória a feladatkezelőben** (normál / lassabb / nagyon hosszú / nem
+   végrehajtható). Az AI #50 után; a kategória a manifest útjaiból számolt becslésből jön, ezért
+   az AI-feladatoknál lesz értelme.
+3. **A `cfa4-store` bekötése az alkalmazásba.** A motor feladatai most memóriában vannak, mert a
+   vágás, a lejátszás és a mentés nem függhet az adatbázistól. A tartós sor az AI-workerekkel jön.
+4. **Arany kimenetes CPU/GPU-mérések** (8. hiány): a workerekkel.
+5. **A tulajdonos teendője:** a `scripts/dev/acs7-stability.sh` lefuttatása a referenciagépen
+   (16 és 32 GB-os profil).
+
+## 3. Egyezések
+
+| ACS követelmény | Az AI-tervben már megvan |
+|---|---|
+| Local-first, nincs kötelező felhő (9.1) | VISION 2.3; a „felhős AI alapértelmezésként” elvetve |
+| Nincs automatikus modellletöltés, a felhasználó dönt (9.1, 15) | A CFA4 modellt nem terjeszt; a felhasználó tölti le, egyszeri licencelfogadással |
+| Közös modellkezelő, nincs párhuzamos modellcache (9.1, 15) | `cfa4-ai-models`: közös modelltár, SHA-256 deduplikáció |
+| Az AI nem helyettesíti a determinisztikus erőforrás-kezelőt (9) | Minden `ai.*` parancson át fut; az LLM-méretválasztó is pontozó |
+| Csak validált útvonal hajtható végre (2.1, 3.5) | Hiányzó mérés vagy ismeretlen feltétel elutasítást jelent; a `route_decision` feltételenként indokol |
+| Nincs észrevétlen minőségcsökkentés (3.4, 4.3, 12) | „Nincs néma visszalépés” |
+| Képességlekérdezés futtatás nélkül (3.5) | `route_decision`; a motorban `tasks.check` |
+| Szakaszolás, ellenőrzőpont, folytatás (5.3) | `chunk`, `behavior.checkpoint`, `resume` |
+| Tartós állapot újraindítás után (5.3, 10) | Tartós jobtár (PostgreSQL, `cfa4-store`) |
+| Prioritások (5.2) | P0 interaktív, R végső render, P1 háttér, P2 spekulatív |
+| Stabilitás (2.4) | Atomi foglalás, nincs „tartok és várok”, a kijelzőt hajtó GPU alapból kimarad |
+| Mérhető tesztek gyengébb gépen is (13) | `run-minspec.sh` cgroup-korlátokkal (16 és 32 GB, 8 CPU, egy GPU) |
+| Gyártófüggetlen gyorsítás | `accel`: sysfs-leltár, a médiamotor tartaléklánca mindig CPU-val zárul |
+
+## 4. Az ütközések és a döntések
+
+1. **Elérhetőségi szabály.** Eldöntve (2026-11-07): egy funkció elérhető, ha van validált
+   végrehajtási útja a 12 GB VRAM / 16 GB RAM alsó határ felett. A felhasználó a becsült idő
+   ismeretében dönt, és a „nincs néma visszalépés” megmarad.
+2. **12 GB-os minimum.** Eldöntve (2026-11-07):
+   - 12 GB VRAM alsó határ;
+   - RAM minimum 16 GB, ajánlott 32 GB;
+   - tisztán CPU-s AI-út nem cél (a VISION 2.4 CPU-s tartaléka a médiamotorra vonatkozik);
+   - két tesztprofil.
+3. **OOM-visszalépési létra.** Eldöntve: két részre bomlik. Automatikus az, ami az eredményt nem
+   változtatja: kisebb köteg, csempézés átfedéssel, szakaszos futás, várakozás. Jóváhagyás kell a
+   pontosság, a felbontás vagy a minőség csökkentéséhez, és a CPU-ra váltáshoz.
+4. **Jobállapotok.** Eldöntve:
+   - a sémabeli nevek maradnak;
+   - új állapot a `scheduled` és a `paused` (SDK gazdajelentés);
+   - a `blocked`, a `preparing_model`, a `loading` és a `cancelling` megmarad.
+5. **Tartós állapot.** Eldöntve: a közös CFA4 PostgreSQL-klaszter, saját sémákkal; a redb és az
+   SQLite kikerült (`docs/plans/CFA4-TASKSTORE-PG-001.md`). Driver: tokio-postgres +
+   deadpool-postgres (2026-11-11).
+6. **Kapuszámozás.** Eldöntve: előtag mindenhol, AI-F0…AI-F6, ACS-0…ACS-7, PG-0…PG-4.
+7. **Hol él az erőforrás-kezelő.** Eldöntve: a nem AI-s `cfa4-tasks` crate-ben (L2). A
+   hardverfelmérés az `accel` bővítése, a tartós tár a `cfa4-store` (L5). Az AI ennek kliense. Az
+   ACS-1…ACS-4 a Qt 6 átállás alatt is mehetett.
+
+Eldöntve 2026-11-13: az R (végső render) a P1 előtt áll a sorban (P0, R, P1, P2).
+
+## 5. Amit az AI-terv tud, és az ACS-be is érdemes átvezetni
+
+- Licencelfogadás egyszer modellenként és súlyhash-enként (`blocked` állapot, licenc okkal).
+- Projektverzió-ellenőrzés az alkalmazás előtt, egyetlen visszavonható lépés.
+- Vízjel és export utáni lépés a zárt workerekhez.
+- Modellmegtartás LRU-val és azonos modellű feladatok kötegelése (a render is kötegelhető).
+
+## 6. Kimi K3 donor
+
+A `FareedKhan-dev/kimi-k3-in-c` Apache-2.0 licencű, hordozható C99 kód, GPU nélkül. A súlyokat
+rétegenként olvassa a lemezről. Eldöntve (2026-11-07): a fogalmai Rustban kerülnek a közös
+infrastruktúrába:
+
+- memóriakeret;
+- rétegstreaming;
+- gyűrűpuffer;
+- direkt I/O;
+- telemetria.
+
+Egy helyi LLM-workerről később, külön döntés lesz. A súlyokat a CFA4 nem terjeszti: a felhasználó
+tölti le, és egyszer elfogadja a feltételeket.
+
+---
+
+## 7. Függelék: a 2026-11-07/13-i döntési napló
+
+A korábbi `CFA4-ADAPTIVE-CAPABILITY-001-OSSZEVETES.md` változatlan szövege (LEZÁRVA, 2026-11-13; a fejezetcímek lejjebb kerültek, a saját számozás megmaradt).
+
 
 > **Állapot:** LEZÁRVA; az összes pont eldőlt (István, 2026-11-07 és 2026-11-13) · **Készült:** 2026-11-07 ·
 > **Utolsó átnézés:** 2026-11-13 · **Szerző:** Horváth H. István (tulajdonos), Claude ·
@@ -12,7 +155,7 @@
 > A szövegben az „ADR 0006” az AI-modulok ADR-jének akkori száma; ma **ADR 0008**. A „Döntések Istvántól”
 > lista a 2026-11-07-i kérdéseket mutatja, az eredményük az „Állapot 2026-11-13” részben áll.
 
-## Röviden
+### Röviden
 
 A két terv nagyrészt ugyanabba az irányba mutat: helyi futás, nincs automatikus modellletöltés, közös modelltár, determinisztikus erőforrás-kezelő, nincs néma minőségcsökkentés, szakaszolás és folytathatóság. Az adaptív terv (a továbbiakban: **ACS**) viszont **szélesebb**: nem AI-modul, hanem a CFA4 egészének közös feladat- és erőforrás-infrastruktúrája, és **más alapelvre** épül a funkciók elérhetőségében.
 
@@ -22,7 +165,7 @@ A két terv nagyrészt ugyanabba az irányba mutat: helyi futás, nincs automati
 
 **Amit ellenőriztem:** a CFA4-AI_modules `VISION.md`, `AGENTS.md`, `docs/adr/ADR-0006-ai-processing-layer.md`, `crates/accel`; a cfa4-sdk `docs/protocol.md`, `schemas/host.schema.json`, `schemas/manifest.schema.json` (v4); a CFA4 AI tervdokumentum; a `FareedKhan-dev/kimi-k3-in-c` repó adatai. A kért `docs/coordination.md` **egyik repóban sincs meg** (és a GitHub-keresés a CinemaFundArchitecture4-ben sem találja), ezért azt nem tudtam figyelembe venni.
 
-## Állapot 2026-11-13: a hiányok pótolva
+### Állapot 2026-11-13: a hiányok pótolva
 
 A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS-1…ACS-7, PostgreSQL). A maradék kettőt és az elavult részeket most pótoltam, a javaslatok szerint. Az ütközések 1–7. pontja mind a javaslat szerint dőlt el.
 
@@ -42,7 +185,7 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 
 **Eldöntve (István, 2026-11-13):** az R (végső render) a P1 előtt áll a sorban (P0, R, P1, P2). Az ADR 0008 3. pontja és az ACS-terv tulajdonosi döntésként rögzíti (AI-modulok #50).
 
-## Egyezések
+### Egyezések
 
 | ACS követelmény | Az AI-tervben már megvan |
 | --- | --- |
@@ -61,9 +204,9 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 | Gyártófüggetlen gyorsítás, CPU-s tartalék | VISION 2.4 és a meglévő `accel` crate: sysfs-leltár, a tartaléklánc mindig CPU-val zárul |
 | A Kimi K3 nem kötelező, a modell licence külön kezelendő (8) | Rendezett szabály: a súly licence a felhasználó felelőssége, a kódé GPL-politika szerint |
 
-## Ütközések és javaslatok
+### Ütközések és javaslatok
 
-### 1. Elérhetőségi szabály: „nem elérhető” vagy „lassabb, de elérhető”
+#### 1. Elérhetőségi szabály: „nem elérhető” vagy „lassabb, de elérhető”
 
 - **AI-terv:** ADR 0006 3. pont: „Ami nem fér el, az nem elérhető.” István 2026-10-25-i döntése: nincs kényszerített visszalépés. Az első kör futtatói: ONNX CUDA EP és CPU EP.
 - **ACS:** 2.1 és 2.3: nem lehet mesterséges funkciókorlátozás a teljesítménykategória miatt; a CPU-s vagy GPU nélküli végrehajtás elfogadható; a felhasználó dönt a becsült idő ismeretében.
@@ -71,7 +214,7 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 
 **Javaslat:** az ACS szabálya legyen az új alapelv, a „nincs néma visszalépés” megtartásával. Egy funkció akkor elérhető, ha van legalább egy **validált végrehajtási útvonala** (GPU, CPU, rétegenkénti offload, csempézés, proxy). „Nem végrehajtható jelenleg” csak akkor, ha egyik validált útvonal sem fut a gépen (például nincs elég RAM a CPU-s úthoz sem). Az útvonalat a manifest deklarálja, mérésekkel; a felhasználó a becsült időt látja és dönt. A nagy generatív videómodellek CPU-n gyakorlatilag órákig, napokig futnak: ezek „nagyon hosszú végrehajtás” jelölést kapnak, nem tiltást, de csak akkor, ha a CPU-s utat valóban lemértük.
 
-### 2. A 12 GB-os működési minimum
+#### 2. A 12 GB-os működési minimum
 
 - **AI-terv:** ADR 0006 9. pont: NVIDIA Ampere 12 GB, 32 GB RAM, 8 mag a működési minimum; minden ingyenes funkciónak 2K-ban működnie kell rajta; 8 GB-os profil nincs.
 - **ACS:** 13.1: ugyanazt a funkciót GPU nélküli és kevés RAM-os gépen is ellenőrizni kell.
@@ -80,14 +223,14 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 
 **Frissített javaslat:** a 12 GB VRAM **alsó határ marad**, a RAM-ban pedig két szint lesz (István, 2026-11-07): **minimum 16 GB, ajánlott 32 GB**. A minimum alatt a CFA4 AI-funkciói nem támogatottak (a nem AI-s CFA4 természetesen fut). Az ACS funkciómegőrzési elve **e határ felett** érvényes: ha egy funkció nem fér el a 12 GB-os kártyán vagy a 16 GB RAM-ban, de van validált lassabb útja (rétegenkénti offload, csempézés, szakaszos futás), akkor nem tiltjuk le, hanem a becsült idővel felajánljuk. A tisztán CPU-s, GPU nélküli AI-út nem cél. A VISION 2.4 „CPU-s tartaléka” a médiamotorra (dekódolás, render) vonatkozik, az AI-ra a 12 GB-os alsó határ. **Tesztelés:** a `run-minspec.sh` két profilt kap: 32 GB (ajánlott, az ingyenes funkciók 2K-s teljesítményígérete erre szól) és 16 GB (minimum: minden funkció lefut, lassabban is, összeomlás és rendszerlefagyás nélkül).
 
-### 3. Automatikus OOM-visszalépési létra
+#### 3. Automatikus OOM-visszalépési létra
 
 - **AI-terv belső ellentmondás:** az SDK `docs/protocol.md` 3. pontja szerint `oom` esetén a gazda magától visszalép: kisebb felbontás, csempézés, kisebb pontosság, végül CPU. A tervdokumentum ugyanígy ír. Az ADR 0006 3. pontja viszont tiltja a néma visszalépést.
 - **ACS:** 12: automatikus módváltás csak akkor, ha nem veszélyezteti az eredmény helyességét; ha eltérést okozhat, jóváhagyás kell.
 
 **Javaslat:** a létrát két részre kell bontani. **Automatikus** az, ami az eredményt nem változtatja (vagy a manifestben rögzített tűrésen belül marad): kisebb köteg, csempézés átfedéssel, szakaszos futás, várakozás erőforrásra. **Jóváhagyás kell** a pontosság (fp16 → int8), a felbontás vagy a minőségi szint csökkentéséhez, és a CPU-ra váltáshoz, hacsak a manifest nem igazolja, hogy a CPU-s eredmény tűrésen belül azonos. Az SDK `protocol.md` 3. pontját ennek megfelelően javítani kell.
 
-### 4. Jobállapotok
+#### 4. Jobállapotok
 
 | ACS állapot | AI-terv (`host.schema.json`) | Megjegyzés |
 | --- | --- | --- |
@@ -105,20 +248,20 @@ A kilenc hiányból hetet már a 2026-11-07 utáni munka lefedett (ADR 0008, ACS
 
 **Javaslat:** a sémabeli nevek maradjanak (a séma szerződés, az átnevezés törő változás lenne), a felület mutathatja az ACS magyar elnevezéseit. A gazdajelentés 2. változata vegye fel a `scheduled` és a `paused` állapotot, és legyen `created` is, ha a naplózásnak kell. A `blocked`, `preparing_model`, `loading` és `cancelling` maradjon, mert olyan helyzetet írnak le, amelyet az ACS nem kezel (licencelfogadás, modell-előkészítés). A `paused` workertámogatást igényel: legegyszerűbben szakaszhatáron megállás és `resume`, így új protokollüzenet nélkül is működik.
 
-### 5. Tartós állapot: PostgreSQL
+#### 5. Tartós állapot: PostgreSQL
 
 - **ACS:** 10: „A CFA4 meglévő PostgreSQL-alapú architektúráját kell használni, nem új adatbázismotort bevezetni”; 7.3: PostgreSQL és pgvector a Media Intelligence-hez.
 - **Tény (javítva 2026-11-07):** a CinemaFundArchitecture4-ben van elfogadott PostgreSQL-döntés: `docs/adr/ADR-0006-backlothub-postgresql.md` (2026-11-02), de csak a BacklotHub produkciókezelőre, egygépes módban is, Ubuntu-rendszercsomagból. A feladatsorra, az AI-jobokra és a Media Intelligence-re nincs PostgreSQL-terv, és a kódban még nincs adatbázis-crate. Az AI ADR 0006 redb-t, a tervdokumentum SQLite-ot említ. (Az első változat tévesen állította, hogy nincs PostgreSQL: a CFA4 fő repóját akkor még nem néztem át.)
 
 **Frissített javaslat:** a feladatsor, az ütemezés és az AI-jobtár a BacklotHub által bevezetett **közös CFA4 PostgreSQL-klasztert** használja, saját sémákkal; a redb és az SQLite kikerül, így nincs új adatbázismotor. Részletek: [CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz](CFA4-TASKSTORE-PG-001.md). Mellékesen kiderült: az AI ADR 0006 száma ütközik a CFA4 ADR 0006-tal, és a benne álló 0004/0005-hivatkozások sem stimmelnek.
 
-### 6. Kapuszámozás
+#### 6. Kapuszámozás
 
 Az AI-terv F0–F6 kapukat használ, az ACS F0–F7 fázisokat, a CFA4 auditjai pedig F3–F10 néven futnak (ADR-F8, F9 kiadási döntés, F10). Három, egymást átfedő „F” sorozat van.
 
 **Javaslat:** előtag mindenhol. Az AI-kapuk **AI-F0…AI-F6** (a commitok már így hivatkoznak: „AI-F3”), az ACS fázisai **ACS-0…ACS-7**. Az ADR 0006 és a tervdokumentum szövegében egyszer kell átírni.
 
-### 7. Hol él az erőforrás-kezelő
+#### 7. Hol él az erőforrás-kezelő
 
 - **AI-terv:** az erőforrás-kezelő, a VRAM-nyilvántartás és a tartós jobtár a `cfa4-ai-jobs` crate-ben (L2) van, vagyis AI-specifikus.
 - **ACS:** 3, 7, 16: közös infrastruktúra minden erőforrásigényes modulnak (render, proxy, kodekkonverzió, Media Intelligence), és az AI nem hozhat létre vele versengő rendszert.
@@ -127,7 +270,7 @@ Az AI-terv F0–F6 kapukat használ, az ACS F0–F7 fázisokat, a CFA4 auditjai 
 
 **Következmény az ADR 0006 F0 kapujára:** ott az áll, hogy a Qt 6 átállás végéig nem indul AI-crate. A `cfa4-tasks` és az `accel` bővítése nem AI és nem felület, ezért az átállás alatt is mehetne (ACS-1…ACS-4), a feladatkezelő nézet (ACS-5) pedig az átállás után. **Ez is tulajdonosi döntés**, és az ACS 15. fejezete szerint a terv maga nem ad kódolási engedélyt.
 
-## Hiányok az AI-tervben
+### Hiányok az AI-tervben
 
 1. **Időbecslés tartománnyal és megbízhatósággal (4.2, 4.3).** A manifestben csak `fps_hint` van felbontásonként, CPU-s útra nincs. A `route_decision`-ben és a `job_status`-ban nincs becslés. Javaslat: `estimate {min_s, max_s, confidence}` a `route_decision`-be, `elapsed_s` és `remaining {min_s, max_s}` a `job_status`-ba; a manifest `fps_hint`-je végrehajtási útvonalanként.
 2. **Tájékoztatási kategóriák (4.1).** Normál, lassabb, nagyon hosszú, nem végrehajtható jelenleg: a `route_decision` egy `outlook` mezőjéből származtatható, a küszöböket a felület állítja.
@@ -139,7 +282,7 @@ Az AI-terv F0–F6 kapukat használ, az ACS F0–F7 fázisokat, a CFA4 auditjai 
 8. **Eredményhelyességi tesztek CPU és GPU között (13.5).** Nincs. Javaslat: implementációnként arany kimenet és tűrés, a `behavior.deterministic` mező alapján bitazonos vagy tűréses összevetés.
 9. **Nem AI-feladatok ugyanabban a sorban (5, 7.4).** Render, proxygenerálás, kodekkonverzió. Az `export` crate-nek már van saját jobja; ezt a `cfa4-tasks` kliensévé kell tenni, nem lecserélni.
 
-## Amit az AI-terv tud, és az ACS-ből hiányzik (megtartandó)
+### Amit az AI-terv tud, és az ACS-ből hiányzik (megtartandó)
 
 - Licencelfogadás egyszer modellenként és súlyhash-enként, `blocked` állapot `license` okkal.
 - Projektverzió-ellenőrzés az Alkalmazás előtt, egyetlen visszavonható lépés.
@@ -149,16 +292,16 @@ Az AI-terv F0–F6 kapukat használ, az ACS F0–F7 fázisokat, a CFA4 auditjai 
 
 Ezeket az ACS-be is érdemes átvezetni, mert a nem AI-feladatokra is érvényesek (például a render is kötegelhető).
 
-## Kimi K3 donor
+### Kimi K3 donor
 
 - **Ellenőrzött adatok:** `FareedKhan-dev/kimi-k3-in-c`, Apache-2.0, hordozható C99, BLAS, keretrendszer és GPU nélkül. A leírása szerint a 2,78 billió paraméteres Kimi K3-at egyetlen CPU-n, 8,24 GB RAM-ban futtatja, a súlyokat rétegenként a lemezről olvasva. Létezik Rust-újraírása is (`mohdhasnain-pixel/kimirust`, Apache-2.0), de az még nagyon kezdetleges.
 - **Licenc:** az Apache-2.0 GPL-3.0-kompatibilis, a kód felhasználható, eredeti fejlécekkel és a `docs/licensing.md` 5. pontja szerinti nyilvántartási sorral.
 - **Hogyan illeszkedik:** a CFA4 terméke tiszta Rust, ezért a C-kód nem kerülhet a CFA4 folyamatába. Két út van: a fogalmakat (memóriakeret, rétegstreaming, gyűrűpuffer, direkt I/O, telemetria) Rustban újraírjuk az ACS-1…ACS-3 részeként; vagy a motor egy **külön worker-folyamat** lesz, mert a worker-protokoll bármilyen nyelvű workert enged. Az első a közös infrastruktúrához, a második egy esetleges helyi LLM-képességhez (AI-F6) illik.
 - **A modell:** a CFA4 a Kimi K3 súlyait nem terjeszti. A felhasználó tölti le első használatkor, a feltételeit megismeri, és egyszer elfogadja a figyelmeztetést (a 2026-11-07-i rendezett szabály szerint). A Kimi K3 nem kötelező modell, és a súlyok saját licencét a letöltés előtt ellenőrizni kell (nem azonos a C-motor Apache-2.0 licencével).
 
-## Mit kellene módosítani
+### Mit kellene módosítani
 
-### ADR 0006 (CFA4-AI_modules)
+#### ADR 0006 (CFA4-AI_modules)
 
 - 3. pont: új elérhetőségi szabály (validált végrehajtási útvonal), a létra kettébontása (automatikus vagy jóváhagyásos).
 - 9. pont: a 12 GB referencia- és teljesítményígéret, nem belépési kapu; új tesztprofilok.
@@ -167,18 +310,18 @@ Ezeket az ACS-be is érdemes átvezetni, mert a nem AI-feladatokra is érvényes
 - Kapuk átnevezése AI-F0…AI-F6-ra, utalás az ACS-0…ACS-7 fázisokra.
 - **Elavult részek javítása (a 2026-11-07-i döntés óta):** az F3 bekezdés végén „A #91 videó-felskálázás későbbi kapuban jön, saját tanítású súllyal”, és a nyitott kérdések között „Melyik saját tanítású modell legyen a #91 alapja”. Saját modell nincs, ezeket ki kell venni.
 
-### CFA4-sdk
+#### CFA4-sdk
 
 - `protocol.md` 3. pont: az `oom` létra javítása (csak az eredményt nem változtató lépés automatikus).
 - `host.schema.json` 2. változat: `scheduled`, `paused` (esetleg `created`), becslés és hátralévő idő, `outlook` a `route_decision`-ben, ütemezési adatok (időpont, időzóna, mód, elmaradt indítás szabálya, prioritás).
 - `manifest.schema.json` 5. változat: végrehajtási útvonalak (`paths[]`) RAM-, VRAM- és sebességadattal, offload, tűrés.
 
-### Tervdokumentum
+#### Tervdokumentum
 
 - Az „Ütemezés, VRAM, cache” rész OOM-létrája és a SQLite-os gyorsítótár-index a fentiek szerint.
 - A „Havi bevezetés” rész már elavult (kapuk vannak), egy mondattal az ADR-re kell utalni.
 
-## Döntések Istvántól
+### Döntések Istvántól
 
 1. **Elérhetőségi szabály:** átvesszük az ACS elvét (validált útvonal esetén elérhető, a felhasználó dönt a becsült idő alapján), a „nincs néma visszalépés” megtartásával?
 2. **12 GB / RAM:** eldöntve (István, 2026-11-07): 12 GB VRAM alsó határ, RAM minimum 16 GB, ajánlott 32 GB; a funkciómegőrzés e felett érvényes, két tesztprofillal.
@@ -187,3 +330,9 @@ Ezeket az ACS-be is érdemes átvezetni, mert a nem AI-feladatokra is érvényes
 5. **Ütemezés:** az ACS-1…ACS-4 (nem felület) indulhat-e a Qt 6 átállás alatt, vagy minden az AI-F0 kapu után?
 6. **Elnevezés:** AI-F0…AI-F6 és ACS-0…ACS-7 előtagok, a sémabeli állapotnevek változatlanok maradnak?
 7. **Kimi K3:** fogalmak Rustban a közös infrastruktúrába, és csak később, külön döntéssel worker egy helyi LLM-hez?
+
+---
+
+## 8. Változásnapló
+
+- 2026-12-19: a két fájl egy projektfájlba egyesítve (kis/nagybetűs névütközés megszüntetve; CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta).

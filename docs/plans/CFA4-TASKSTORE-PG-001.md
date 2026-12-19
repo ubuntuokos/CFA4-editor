@@ -6,7 +6,7 @@
 > [`ADR 0006`](../adr/ADR-0006-backlothub-postgresql.md) (BacklotHub: PostgreSQL, 2026-11-02),
 > [`CFA4-EVENT-FABRIC-001`](CFA4-EVENT-FABRIC-001-1.0.md) és [illesztési melléklete](CFA4-EVENT-FABRIC-001-1.0-CFA4-ILLESZTES.md),
 > CFA4-ADAPTIVE-CAPABILITY-001 (adaptív erőforrás-kezelés, tulajdonosi specifikáció, 2026-11-07;
-> [összevetése az AI-tervvel](CFA4-ADAPTIVE-CAPABILITY-001-OSSZEVETES.md))
+> [összevetése az AI-tervvel](CFA4-ADAPTIVE-CAPABILITY-001.md))
 
 ## 1. Kiindulás
 
