@@ -6182,3 +6182,8 @@ export.summary	Low	lav
 	Log level	Logniveau
 	Logs and Diagnostics	Logge og diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.
+	Expressions…	Udtryk…
+	Functions:	Funktioner:
+	Run on a volume…	Kør på et volumen…
+	This machine trusts this source.	Denne maskine har tillid til denne kilde.
+	This machine does not trust this source yet: it cannot be run here.	Denne maskine har endnu ikke tillid til denne kilde: den kan ikke køres her.

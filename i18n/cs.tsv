@@ -6180,3 +6180,8 @@ export.summary	Low	nízká
 	Log level	Úroveň protokolu
 	Logs and Diagnostics	Protokoly a diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.
+	Expressions…	Výrazy…
+	Functions:	Funkce:
+	Run on a volume…	Spustit na objemu…
+	This machine trusts this source.	Tento počítač tomuto zdroji důvěřuje.
+	This machine does not trust this source yet: it cannot be run here.	Tento počítač tomuto zdroji zatím nedůvěřuje: nelze zde spustit.

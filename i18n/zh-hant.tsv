@@ -6179,3 +6179,8 @@ export.summary	Low	低
 	Log level	記錄層級
 	Logs and Diagnostics	記錄與診斷
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆寫此層級。
+	Expressions…	運算式…
+	Functions:	函式：
+	Run on a volume…	在體積上執行…
+	This machine trusts this source.	此電腦信任此來源。
+	This machine does not trust this source yet: it cannot be run here.	此電腦尚未信任此來源，無法在此執行。

@@ -6182,3 +6182,8 @@ export.summary	Low	төмен
 	Log level	Журнал деңгейі
 	Logs and Diagnostics	Журналдар және диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер каталогының Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, ол осы деңгейді басып тастайды.
+	Expressions…	Өрнектер…
+	Functions:	Функциялар:
+	Run on a volume…	Көлемде орындау…
+	This machine trusts this source.	Бұл компьютер осы көзге сенеді.
+	This machine does not trust this source yet: it cannot be run here.	Бұл компьютер осы көзге әлі сенбейді: мұнда орындау мүмкін емес.

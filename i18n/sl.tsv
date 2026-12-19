@@ -6183,3 +6183,8 @@ export.summary	Low	nizka
 	Log level	Raven dnevnika
 	Logs and Diagnostics	Dnevniki in diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Pogon zapisuje dnevnik v mapo Logs podatkovnega imenika, ena datoteka na dan, hranjena 14 dni. Spremenljivka okolja RUST_LOG, če je nastavljena, preglasi to raven.
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Zaženi na volumnu…
+	This machine trusts this source.	Ta računalnik zaupa temu viru.
+	This machine does not trust this source yet: it cannot be run here.	Ta računalnik temu viru še ne zaupa: tukaj ga ni mogoče zagnati.

@@ -6183,3 +6183,8 @@ export.summary	Low	žema
 	Log level	Žurnalo lygis
 	Logs and Diagnostics	Žurnalai ir diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis žurnalą rašo į duomenų katalogo aplanką Logs, po vieną failą per dieną, saugoma 14 dienų. Jei nustatytas aplinkos kintamasis RUST_LOG, jis pakeičia šį lygį.
+	Expressions…	Išraiškos…
+	Functions:	Funkcijos:
+	Run on a volume…	Vykdyti su tūriu…
+	This machine trusts this source.	Šis kompiuteris pasitiki šiuo šaltiniu.
+	This machine does not trust this source yet: it cannot be run here.	Šis kompiuteris dar nepasitiki šiuo šaltiniu: čia jo vykdyti negalima.

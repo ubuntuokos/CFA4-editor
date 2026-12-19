@@ -6188,3 +6188,8 @@
 	Log level	Tingkat log
 	Logs and Diagnostics	Log dan diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mesin menulis lognya ke folder Logs di direktori data, satu berkas per hari, disimpan selama 14 hari. Variabel lingkungan RUST_LOG, jika diatur, menimpa tingkat ini.
+	Expressions…	Ekspresi…
+	Functions:	Fungsi:
+	Run on a volume…	Jalankan pada volume…
+	This machine trusts this source.	Mesin ini mempercayai sumber ini.
+	This machine does not trust this source yet: it cannot be run here.	Mesin ini belum mempercayai sumber ini: tidak dapat dijalankan di sini.

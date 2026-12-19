@@ -6182,3 +6182,8 @@ export.summary	Low	nizak
 	Log level	Nivo dnevnika
 	Logs and Diagnostics	Dnevnici i dijagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgro upisuje svoj dnevnik u fasciklu Logs u direktorijumu podataka, jedna datoteka dnevno, čuva se 14 dana. Promenljiva okruženja RUST_LOG, ako je postavljena, nadjačava ovaj nivo.
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Pokreni na zapremini…
+	This machine trusts this source.	Ovaj računar veruje ovom izvoru.
+	This machine does not trust this source yet: it cannot be run here.	Ovaj računar još ne veruje ovom izvoru: ovde se ne može pokrenuti.

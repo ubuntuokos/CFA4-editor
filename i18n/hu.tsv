@@ -6461,3 +6461,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Information	Információ
 	Debugging	Hibakeresés
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	A motor a naplóját az adatmappa Logs mappájába írja, naponta egy fájlba, 14 napig megőrizve. A RUST_LOG környezeti változó, ha meg van adva, felülírja ezt a szintet.
+	Expressions…	Kifejezések…
+	Functions:	Függvények:
+	Run on a volume…	Futtatás egy térfogaton…
+	This machine trusts this source.	Ez a gép megbízik ebben a forrásban.
+	This machine does not trust this source yet: it cannot be run here.	Ez a gép még nem bízik ebben a forrásban: itt nem futtatható.

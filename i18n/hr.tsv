@@ -6182,3 +6182,8 @@ export.summary	Low	niska
 	Log level	Razina zapisnika
 	Logs and Diagnostics	Zapisnici i dijagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mehanizam zapisuje svoj zapisnik u mapu Logs u podatkovnom direktoriju, jedna datoteka dnevno, čuvana 14 dana. Varijabla okoline RUST_LOG, ako je postavljena, nadjačava ovu razinu.
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Pokreni na volumenu…
+	This machine trusts this source.	Ovo računalo vjeruje ovom izvoru.
+	This machine does not trust this source yet: it cannot be run here.	Ovo računalo još ne vjeruje ovom izvoru: ovdje se ne može pokrenuti.

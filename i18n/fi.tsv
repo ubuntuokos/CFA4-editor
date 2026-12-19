@@ -6182,3 +6182,8 @@ export.summary	Low	matala
 	Log level	Lokitaso
 	Logs and Diagnostics	Lokit ja diagnostiikka
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datahakemiston Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. Ympäristömuuttuja RUST_LOG ohittaa tämän tason, jos se on asetettu.
+	Expressions…	Lausekkeet…
+	Functions:	Funktiot:
+	Run on a volume…	Suorita tilavuudelle…
+	This machine trusts this source.	Tämä kone luottaa tähän lähteeseen.
+	This machine does not trust this source yet: it cannot be run here.	Tämä kone ei vielä luota tähän lähteeseen: sitä ei voi ajaa täällä.

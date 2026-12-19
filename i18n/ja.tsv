@@ -6189,3 +6189,8 @@
 	Log level	ログレベル
 	Logs and Diagnostics	ログと診断
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。
+	Expressions…	式…
+	Functions:	関数:
+	Run on a volume…	ボリュームで実行…
+	This machine trusts this source.	このマシンはこのソースを信頼しています。
+	This machine does not trust this source yet: it cannot be run here.	このマシンはまだこのソースを信頼していません。ここでは実行できません。

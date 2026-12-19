@@ -6182,3 +6182,8 @@ export.summary	Low	χαμηλή
 	Log level	Επίπεδο καταγραφής
 	Logs and Diagnostics	Αρχεία καταγραφής και διαγνωστικά
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει το αρχείο καταγραφής της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, με διατήρηση 14 ημερών. Η μεταβλητή περιβάλλοντος RUST_LOG, όταν οριστεί, παρακάμπτει αυτό το επίπεδο.
+	Expressions…	Εκφράσεις…
+	Functions:	Συναρτήσεις:
+	Run on a volume…	Εκτέλεση σε όγκο…
+	This machine trusts this source.	Αυτό το μηχάνημα εμπιστεύεται αυτήν την πηγή.
+	This machine does not trust this source yet: it cannot be run here.	Αυτό το μηχάνημα δεν εμπιστεύεται ακόμη αυτήν την πηγή: δεν μπορεί να εκτελεστεί εδώ.

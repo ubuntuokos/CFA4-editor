@@ -6183,3 +6183,8 @@ export.summary	Low	ниско
 	Log level	Ниво на журнала
 	Logs and Diagnostics	Журнал и диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Машината записва журнала си в папката Logs на директорията с данни, по един файл на ден, за 14 дни. Променливата на средата RUST_LOG, ако е зададена, замества това ниво.
+	Expressions…	Изрази…
+	Functions:	Функции:
+	Run on a volume…	Изпълни върху обем…
+	This machine trusts this source.	Тази машина има доверие на този източник.
+	This machine does not trust this source yet: it cannot be run here.	Тази машина още няма доверие на този източник: не може да се изпълни тук.
