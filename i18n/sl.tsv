@@ -6134,3 +6134,6 @@ export.summary	Low	nizka
 	Production Board	Produkcijska tabla
 	Ready for approval	Pripravljeno za potrditev
 	Not ready for approval: {reason}	Ni pripravljeno za potrditev: {reason}
+	Blur Type	Vrsta zameglitve
+	Blur Center	Središče zameglitve
+	Best	Najboljša

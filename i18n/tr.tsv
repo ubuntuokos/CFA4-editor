@@ -6132,3 +6132,6 @@ export.summary	Low	düşük
 	Production Board	Prodüksiyon Panosu
 	Ready for approval	Onaya hazır
 	Not ready for approval: {reason}	Onaya hazır değil: {reason}
+	Blur Type	Bulanıklık türü
+	Blur Center	Bulanıklık merkezi
+	Best	En iyi

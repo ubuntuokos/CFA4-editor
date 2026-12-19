@@ -6133,3 +6133,6 @@ export.summary	Low	χαμηλή
 	Production Board	Πίνακας παραγωγής
 	Ready for approval	Έτοιμο για έγκριση
 	Not ready for approval: {reason}	Δεν είναι έτοιμο για έγκριση: {reason}
+	Blur Type	Τύπος θαμπώματος
+	Blur Center	Κέντρο θαμπώματος
+	Best	Καλύτερη

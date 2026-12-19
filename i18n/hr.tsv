@@ -6133,3 +6133,6 @@ export.summary	Low	niska
 	Production Board	Produkcijska ploča
 	Ready for approval	Spremno za odobrenje
 	Not ready for approval: {reason}	Nije spremno za odobrenje: {reason}
+	Blur Type	Vrsta zamućenja
+	Blur Center	Središte zamućenja
+	Best	Najbolja

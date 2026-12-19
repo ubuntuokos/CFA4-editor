@@ -6133,3 +6133,6 @@ export.summary	Low	matala
 	Production Board	Tuotantotaulu
 	Ready for approval	Valmis hyväksyttäväksi
 	Not ready for approval: {reason}	Ei valmis hyväksyttäväksi: {reason}
+	Blur Type	Sumennuksen tyyppi
+	Blur Center	Sumennuksen keskipiste
+	Best	Paras
