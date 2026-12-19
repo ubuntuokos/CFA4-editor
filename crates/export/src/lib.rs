@@ -521,6 +521,10 @@ pub struct ExportSettings {
     /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
     #[serde(default)]
     pub dv_profile: String,
+    /// DV exported to a `.avi` path: 1 = type 1 (one `iavs` stream, the sound in the DIF frames);
+    /// anything else (0 or 2) = type 2 (a video stream and a PCM stream).
+    #[serde(default)]
+    pub dv_avi_type: u8,
     /// Video codec of the MXF formats (DNxHR unless set; the ProRes / DNxHR profile fields apply).
     #[serde(default)]
     pub mxf_video_codec: MxfVideoCodec,
@@ -1021,6 +1025,7 @@ impl Default for ExportSettings {
             cineform_profile: String::new(),
             cineform_quality: String::new(),
             dv_profile: String::new(),
+            dv_avi_type: 0,
             mxf_video_codec: MxfVideoCodec::default(),
             mxf_anc_captions: false,
             mxf_as11_core: String::new(),
