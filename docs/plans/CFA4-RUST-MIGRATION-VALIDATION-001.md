@@ -1,7 +1,7 @@
 # CFA4-RUST-MIGRATION-VALIDATION-001 – Rust-migráció és teljesítményvalidáció (CFA4-kompatibilis átdolgozás)
 
-**Állapot:** FINAL 1.2 – a tulajdonos jóváhagyta (István, 2026-12-15: „jóváhagyom véglegesítsd mehet”; 2026-12-18: „a javaslataid elfogadom rögzítsd a tervben”). A jóváhagyás **nem indít fejlesztést**: F1 és a további fázisok külön jóváhagyást igényelnek (R1.1, R1.2); az első engedélyezett lépés az F0 lezárása (lásd 9. fejezet: a még nyitott kérdések).
-**Verzió:** 1.2 (jóváhagyott; 1.1 átdolgozás + döntések rögzítése) · **Dátum:** 2026-12-18 · **Tulajdonos:** ubuntuokos
+**Állapot:** FINAL 1.3 – a tulajdonos jóváhagyta (István, 2026-12-15: „jóváhagyom véglegesítsd mehet”; 2026-12-18: „a javaslataid elfogadom rögzítsd a tervben”). A jóváhagyás **nem indít fejlesztést**: F1 és a további fázisok külön jóváhagyást igényelnek (R1.1, R1.2); az első engedélyezett lépés az F0 lezárása (lásd 9. fejezet: a még nyitott kérdések).
+**Verzió:** 1.3 (1.2 + a nyitott kérdések lezárása) · **Dátum:** 2026-12-19 · **Tulajdonos:** ubuntuokos
 **Alap:** CFA4-editor `main` @ `5d1e9936`, CFA4-AI_modules `main` @ `fbd336c`, CFA4-sdk `main` @ `4bbee8b` (mind 2026-12-13, csak olvasás)
 **Elolvasva:** `VISION.md`, `docs/coordination.md`, `AGENTS.md` (mind a három tárolóban), `docs/rules/platform.md`, `docs/rules/never-crash.md`, `docs/testing.md`, `docs/performance.md`, `CFA4-RULE-PERF-GATE-001`, `CFA4-ADAPTIVE-CAPABILITY-001-OSSZEVETES`, ADR 0004, `docs/plans/README.md`, `docs/development/reference-machine.md`, `docs/excluded-technologies.md`, CI-workflow-k, `xtask`, `fuzz/`.
 **Nyelv:** magyar. Ami a tárolókból nem derül ki, azt **nyitott kérdésként** jelölöm (9. fejezet), nem találom ki.
@@ -287,21 +287,21 @@ A kapuk az 1.0-ból maradnak (A baseline, B funkció, C teljesítmény, D robusz
 | 9/8 | Nincs gépi `human_only` kikényszerítés; a tervfejezetben idézett tulajdonosi jóváhagyás elég |
 | 9/10 | Árnyékfuttatás csak offline, rögzített korpuszon; a felhasználó gépén nem |
 
-### 9.1 Még nyitott kérdések (F0 lezárásához kellenek; nem találtam ki őket)
+### 9.1 A korábban nyitott kérdések lezárása (1.3, tulajdonosi utasítás: 2026-12-19)
 
-A következő kérdésekre a repókból nem derül ki a válasz, és nem volt rájuk javaslatom: 1, 2, 4, 6, 9, 11. A **kérdések eredeti számozása alább megmaradt**; a 3, 5, 7, 8, 10 a 9.0 szerint eldőlt (az ott szereplő szöveg archív).
+A tulajdonos jelezte, hogy ezekre már válaszolt, és nem kérdezzük újra: ahol nem adott külön választ, a terv szerinti alapértelmezés érvényes. A **változásról a főcsevegésben** adunk jelzést.
 
-1. **rust-anything azonosítása.** Nem találom egyik tárolóban sem, és a nyílt webes keresés sem azonosít ilyen eszközt. Kérdés: pontos forrás (URL/tároló), verzió, licenc (az MIT-t és a függőségek licencét ellenőrizni kell), tényleges képességei (`record/bridge/diff/fuzz/bench/gate` valóban léteznek-e), és a minimális Rust-verzió. Amíg ez nincs meg, a terv nem használja (3. fejezet).
-2. **A „Rust 1.95” forrása.** A repó 1.97.1-et ír elő. Ha van olyan gép/környezet, ahol 1.95 fut (például a rust-anything saját környezete), melyik és miért? A repóból nem derül ki.
-3. **Hol él a keretrendszer?** Javaslat: az **editor** tároló (itt az `xtask`, `golden`, `testkit`, `fuzz/`). A CFA4-AI_modules sajátos másolata/crate-készlete miatt kell-e külön lefutás ott is? Az AI-workerek migrációját az AI_modules gazdájának tervében lehet csak végezni.
-4. **Az `spdk` és az `mlt` szerepe.** A CFA4-dokumentációból nem derül ki az `spdk` célja, az `mlt` csak mint donor/SC5-import szerepel. Vizsgálandó-e egyáltalán, vagy kizárandók a jelöltek köréből?
-5. **Új projekt jóváhagyása.** A `CFA4-RUST-MIGRATION-VALIDATION-001` új projektsor a `docs/plans/README.md` jegyzékében (R1.14b: csak tulajdonosi jóváhagyással, a jóváhagyás idézetével a PR-ban). Jóváhagyod-e új projektként? Továbbá: az egyes komponensek **önálló projektek** (saját jóváhagyás) vagy **fejezetek** ebben a tervben (R1.14b szerint ez utóbbi az alapértelmezés)?
-6. **Aktiválási kapcsoló helye:** a `cfa4-route` (ADR 0004), a beállítások (`Preferences`) vagy komponensenkénti fejlesztői konfiguráció? Nem-média komponensnél (például indexelés) a router nem biztos, hogy a megfelelő hely.
-7. **A javasolt kapuküszöbök (4.2) elfogadása** kiinduló értékként: T1 ≥ 1,15× + CI > 1,0×, p95 ≤ +5%, RSS ≤ +10%, soak 8 óra, ≥ 10 ismétlés. Más értékeket kérsz-e?
-8. **`human_only` kikényszerítés** a migrációs döntésekre (R5.12) szükséges-e gépileg, vagy elég a tervfejezetben idézett tulajdonosi jóváhagyás?
-9. **Referenciagépes mérések ütemezése:** a tulajdonos géphasználata (egy referenciagép, kézi futtatás): ki és mikor futtatja a Gate C méréseket, és mi legyen az ütemterv, ha ez szűk keresztmetszet? (A hiányzó mérés a `deferred-physical-tests` listába kerül.)
-10. **Árnyékfuttatás a felhasználó gépén** (4.8/3): szükséges-e egyáltalán, vagy csak offline (rögzített korpusz) legyen?
-11. **Kapcsolat a meglévő tervekkel (R1.4):** átfed-e a projekt a `CFA4-RULE-PERF-GATE-001`, `CFA4-SECURITY-001` (B2 fuzz), `CFA4-PY-TYPING-001`, `CFA4-ADAPTIVE-CAPABILITY-001` és a `CFA4-CODEC-FELMERES-RUSTAV` hatáskörével? Ezeket **nem módosítom**, de a gazdával/tulajdonossal egyeztetni kell, ha a migrációs keretrendszer a szabályukat érinti (R1.4).
+| # | Kérdés | Rögzített válasz |
+|---|---|---|
+| 1 | rust-anything azonosítása | Forrás: https://github.com/erkamyaman/rust-anything (a tulajdonos megadta, 2026-12-15). A tároló oldala szerint: MIT licenc; parancsok `record`, `bridge`, `diff`, `fuzz`, `bench`, `gate` (nyelvek: Python, C és más); telepítés `cargo install rust-anything`; a minimális Rust-verzió **nincs kiírva**; a saját önteszthez Node.js 22.6+ kell; a `gate` futtathat `cargo deny`/`cargo audit` ellenőrzést. **A használat előtt még ellenőrizendő (F0):** a konkrét verzió, a függőségei és azok licence, a minimális Rust-verzió (`cargo install` után, izoláltan, 4.1 szerint). A 3. fejezet (D1) változatlan: opcionális segéd, kaput nem dönt el |
+| 2 | „Rust 1.95” eredete | Az irányadó a repó: **Rust 1.97.1** (`rust-toolchain.toml`). Az 1.95 elavultnak minősül, nincs teendő |
+| 3, 5, 7, 8, 10 | – | a 9.0 szerint eldőlt |
+| 4 | `spdk`, `mlt` szerepe | Alapértelmezés (5. fejezet): **nem jelölt**, amíg a szerepük dokumentálva nincs; az `mlt` csak donor/SC5-import |
+| 6 | Aktiválási kapcsoló helye | Alapértelmezés: **komponensenkénti fejlesztői konfiguráció**; a `cfa4-route` csak a médiaszámítási családoknál (ADR 0004), a komponensterv dönt |
+| 9 | Referenciagépes mérések ütemezése | Alapértelmezés: kézi futtatás a referenciagépen a tulajdonos/gazda által; ha elmarad, sor a `deferred-physical-tests.md`-ben (R1.15) |
+| 11 | Átfedés a meglévő tervekkel | Alapértelmezés: a `CFA4-RULE-PERF-GATE-001`, `CFA4-SECURITY-001`, `CFA4-PY-TYPING-001`, `CFA4-ADAPTIVE-CAPABILITY-001`, `CFA4-CODEC-FELMERES-RUSTAV` terveket **nem módosítjuk**; átfedésnél PR-ban jelezzük (R1.4) |
+
+Következmény: az F0 nyitott kérdései lezártak. Az F1 és a további fázisok továbbra is külön, kifejezett jóváhagyásra indulnak (R1.1, R1.2a).
 
 ---
 
@@ -318,5 +318,6 @@ A következő kérdésekre a repókból nem derül ki a válasz, és nem volt r�
 | Dátum | Verzió | Változás |
 |---|---|---|
 | 2026-12-12 | 1.0 | Eredeti terv (a tulajdonos beküldése, projektchat) |
+| 2026-12-19 | 1.3 | A 9.1 nyitott kérdései lezárva a tulajdonos utasítása szerint (válaszok és terv szerinti alapértelmezések); a rust-anything forrása és a tároló oldalán olvasható adatai rögzítve (MIT, nincs kiírt minimális Rust-verzió); ellenőrzése az F0-ban marad |
 | 2026-12-18 | 1.2 | Tulajdonosi jóváhagyás (2026-12-15) és a javaslatok elfogadása (2026-12-18) rögzítve: D1–D4, 9/3, 9/5, 9/7, 9/8, 9/10 eldőlt; nyitott marad: 1, 2, 4, 6, 9, 11 |
 | 2026-12-13 | 1.1 | CFA4-kompatibilis átdolgozás: F0-leletek a három tárolóból, a komponensek leképezése a meglévő eszközökre, a nyolc ismert gyengeség javítása (4. fejezet), a CI-szabály az R6.2-hez igazítva, jelöltek valós állapota, nyitott kérdések |
