@@ -38,6 +38,17 @@ def app() -> Any:
     return QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
+@pytest.fixture(autouse=True)
+def _no_leftover_windows(app: Any) -> Any:
+    """The other GUI tests look at the application's top-level widgets; leave none behind."""
+    yield
+    for w in QtWidgets.QApplication.topLevelWidgets():
+        w.close()
+        w.deleteLater()
+    QtWidgets.QApplication.sendPostedEvents(None, 0)
+    QtWidgets.QApplication.processEvents()
+
+
 class FakeEngine:
     def __init__(self, pending: list[Any]) -> None:
         self.pending = pending
