@@ -81,3 +81,34 @@ LABEL_COLORS: Final[dict[str, str]] = {
 # Duplicate frame marker colours, one per master clip with repeated frames in the order they appear in the sequence
 # (the engine's DUPLICATE_FRAME_COLORS)
 DUPLICATE_FRAME_COLORS: Final = ("#e84a4a", "#3d9be9", "#4cc25a", "#f2c22e", "#b05ce0", "#f08a2c", "#2cd4c8", "#ec5eb0", "#9acd32", "#f5f5f5")
+
+# --- project panel, media browser, info panel (DS3b) ------------------------------------------------------------
+BIN_FOLDER: Final = "#ed963a"  # the bin / folder glyph
+OFFLINE_RED: Final = "#e85c5c"  # an offline item
+IN_OUT_BLUE: Final = "#5a9bf0"  # the In/Out bar and the hover-scrub line
+ICON_DEFAULT: Final = "#9aa4b2"  # a kind icon without a colour of its own
+BADGE_ICON: Final = "#8fb8f5"  # a kind badge on a thumbnail
+THUMB_BG: Final = "#0c0c0c"  # behind a card's thumbnail
+BIN_CARD_BG: Final = "#1a1a1a"  # a bin's card
+PREVIEW_BG: Final = "#0a0a0a"  # behind the preview thumbnail
+GRID_THUMB_BG: Final = "#0e0e0e"  # a media browser cell
+PROXY_BADGE: Final = "#464646"  # the "P" proxy badge
+BADGE_SCRIM: Final[RGBA] = (0, 0, 0, 160)  # behind a kind badge
+OFFLINE_BAND: Final[RGBA] = (0x5C, 0x10, 0x16, 230)  # the offline band along a card's thumbnail
+
+# Marker colours (the egui Markers panel's) and item label colours (cfa4_project::Label::rgb)
+MARKER_RGB: Final[dict[str, str]] = {
+    **dict.fromkeys(("Rose", "Magenta"), "#c13c3d"),
+    **dict.fromkeys(("Purple", "Violet", "Lavender"), "#a98caf"),
+    **dict.fromkeys(("Mango", "Brown", "Tan"), "#da7639"),
+    "Yellow": "#c9a344",
+    **dict.fromkeys(("Blue", "Iris", "Cerulean"), "#568bf4"),
+    **dict.fromkeys(("Teal", "Caribbean"), "#72f0d7"),
+}
+DEFAULT_MARKER_RGB: Final = "#758542"
+LABEL_RGB: Final[dict[str, str]] = {
+    "Violet": "#380ea7", "Iris": "#1d4a64", "Caribbean": "#355418", "Lavender": "#6b1c82",
+    "Cerulean": "#23535a", "Forest": "#404a11", "Rose": "#801836", "Mango": "#803f17",
+    "Purple": "#590db0", "Blue": "#192d94", "Teal": "#1f4d45", "Magenta": "#791c56",
+    "Tan": "#6c5b47", "Green": "#295c2d", "Brown": "#583d14", "Yellow": "#6e6628",
+}  # fmt: skip

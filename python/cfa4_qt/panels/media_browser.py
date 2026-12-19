@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..i18n import N_, fmt, tr
 
 FILES_MIME = "application/x-cfa4-files"  # newline-separated paths (Media Browser drags)
@@ -49,7 +50,7 @@ SECTION_ROLE = Qt.ItemDataRole.UserRole + 2
 POLL_MS = 3000  # egui re-lists every 3 s
 PROBE_AGAIN_MS = 150
 THUMB_CACHE_BYTES = 128 * 1024 * 1024  # decoded thumbnails kept (scrub frames add up)
-FOLDER = QColor(237, 150, 58)
+FOLDER = QColor(content.BIN_FOLDER)
 SECTIONS = (
     ("favorites", N_("Favorites")),
     ("localDrives", N_("Local Drives")),
@@ -598,7 +599,7 @@ class MediaBrowserPanel(QWidget):
     def _placeholder(self, e: dict[str, Any]) -> QIcon:
         size = self.grid.iconSize()
         pm = QPixmap(size)
-        pm.fill(QColor(14, 14, 14))
+        pm.fill(QColor(content.GRID_THUMB_BG))
         p = QPainter(pm)
         icon = kind_icon(self, "folder" if e.get("isDir") else str(e.get("kind")))
         edge = min(size.height() * 6 // 10, 48) if e.get("isDir") else 26
@@ -855,13 +856,13 @@ class MediaBrowserPanel(QWidget):
             return
         size = self.grid.iconSize()
         canvas = QPixmap(size)
-        canvas.fill(QColor(14, 14, 14))
+        canvas.fill(QColor(content.GRID_THUMB_BG))
         p = QPainter(canvas)
         fitted = pm.scaled(size, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
         p.drawPixmap((size.width() - fitted.width()) // 2, (size.height() - fitted.height()) // 2, fitted)
         if self._hover and self._hover[0] == path:
             x = int(size.width() * self._hover[1])
-            p.setPen(QColor(0x5A, 0x9B, 0xF0))
+            p.setPen(QColor(content.IN_OUT_BLUE))
             p.drawLine(x, 0, x, size.height())
         p.end()
         for i in range(self.grid.count()):
