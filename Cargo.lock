@@ -2780,6 +2780,7 @@ dependencies = [
  "cfa4-h264enc",
  "cfa4-isobmff",
  "cfa4-media",
+ "cfa4-mxf",
  "cfa4-testkit",
  "cfa4-time",
  "png",
