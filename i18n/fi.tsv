@@ -6225,3 +6225,14 @@ export.summary	Low	matala
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sivu {page}: siirtymällä “{name}” ei ole parametria “{param}”; se jätetään pois
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sivu {page}: siirtymä “{name}”: “{param}” ei voi olla “{value}”; se pitää oletusarvonsa
 	page {page}: transition “{name}”: only the first {count} parameters are read	sivu {page}: siirtymä “{name}”: vain {count} ensimmäistä parametria luetaan
+	Conversion	Muunnos
+	Mirror Edges	Peilaa reunat
+	Motion Tile	Liikkuva laatta
+	Output Height	Tulosteen korkeus
+	Output Width	Tulosteen leveys
+	Polar Coordinates	Napakoordinaatit
+	Polar to Rectangular	Navoista suorakulmaisiin
+	Rectangular to Polar	Suorakulmaisista napakoordinaatteihin
+	Tile Center	Laatan keskipiste
+	Tile Height	Laatan korkeus
+	Tile Width	Laatan leveys

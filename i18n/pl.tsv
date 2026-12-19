@@ -6223,3 +6223,14 @@ export.summary	Low	niska
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strona {page}: przejście “{name}” nie ma parametru “{param}”; zostaje pominięty
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strona {page}: przejście “{name}”: “{param}” nie może mieć wartości “{value}”; zostaje wartość domyślna
 	page {page}: transition “{name}”: only the first {count} parameters are read	strona {page}: przejście “{name}”: odczytywanych jest tylko pierwszych {count} parametrów
+	Conversion	Konwersja
+	Mirror Edges	Odbij krawędzie
+	Motion Tile	Ruchoma kafelka
+	Output Height	Wysokość wyjściowa
+	Output Width	Szerokość wyjściowa
+	Polar Coordinates	Współrzędne biegunowe
+	Polar to Rectangular	Z biegunowych na prostokątne
+	Rectangular to Polar	Z prostokątnych na biegunowe
+	Tile Center	Środek kafelka
+	Tile Height	Wysokość kafelka
+	Tile Width	Szerokość kafelka

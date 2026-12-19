@@ -6226,3 +6226,14 @@ export.summary	Low	დაბალი
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	გვერდი {page}: გადასვლას “{name}” არ აქვს პარამეტრი “{param}”; გამოტოვებულია
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	გვერდი {page}: გადასვლა “{name}”: “{param}” ვერ იქნება “{value}”; რჩება ნაგულისხმევი
 	page {page}: transition “{name}”: only the first {count} parameters are read	გვერდი {page}: გადასვლა “{name}”: იკითხება მხოლოდ პირველი {count} პარამეტრი
+	Conversion	კონვერტაცია
+	Mirror Edges	კიდეების ასახვა
+	Motion Tile	მოძრავი ფილა
+	Output Height	გამოსავლის სიმაღლე
+	Output Width	გამოსავლის სიგანე
+	Polar Coordinates	პოლარული კოორდინატები
+	Polar to Rectangular	პოლარულიდან მართკუთხაში
+	Rectangular to Polar	მართკუთხადან პოლარულში
+	Tile Center	ფილის ცენტრი
+	Tile Height	ფილის სიმაღლე
+	Tile Width	ფილის სიგანე

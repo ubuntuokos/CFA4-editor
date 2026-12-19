@@ -6206,3 +6206,14 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	сторінка {page}: перехід “{name}” не має параметра “{param}”; його пропущено
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	сторінка {page}: перехід “{name}”: “{param}” не може бути “{value}”; лишається типове значення
 	page {page}: transition “{name}”: only the first {count} parameters are read	сторінка {page}: перехід “{name}”: читаються лише перші {count} параметрів
+	Conversion	Перетворення
+	Mirror Edges	Відображати краї
+	Motion Tile	Рухома плитка
+	Output Height	Висота виводу
+	Output Width	Ширина виводу
+	Polar Coordinates	Полярні координати
+	Polar to Rectangular	З полярних у прямокутні
+	Rectangular to Polar	З прямокутних у полярні
+	Tile Center	Центр плитки
+	Tile Height	Висота плитки
+	Tile Width	Ширина плитки

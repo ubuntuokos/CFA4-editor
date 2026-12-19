@@ -6225,3 +6225,14 @@ export.summary	Low	madal
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	lehekülg {page}: üleminekul “{name}” pole parameetrit “{param}”; see jäetakse välja
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	lehekülg {page}: üleminek “{name}”: “{param}” ei saa olla “{value}”; jääb vaikeväärtus
 	page {page}: transition “{name}”: only the first {count} parameters are read	lehekülg {page}: üleminek “{name}”: loetakse ainult esimesed {count} parameetrit
+	Conversion	Teisendus
+	Mirror Edges	Peegelda servad
+	Motion Tile	Liikuv plaat
+	Output Height	Väljundi kõrgus
+	Output Width	Väljundi laius
+	Polar Coordinates	Polaarkoordinaadid
+	Polar to Rectangular	Polaarsest ristkülikukujuliseks
+	Rectangular to Polar	Ristkülikukujulisest polaarseks
+	Tile Center	Plaadi keskpunkt
+	Tile Height	Plaadi kõrgus
+	Tile Width	Plaadi laius

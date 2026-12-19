@@ -6223,3 +6223,14 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: la transizione “{name}” non ha il parametro “{param}”; viene ignorato
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: transizione “{name}”: “{param}” non può essere “{value}”; mantiene il valore predefinito
 	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: transizione “{name}”: vengono letti solo i primi {count} parametri
+	Conversion	Conversione
+	Mirror Edges	Rifletti i bordi
+	Motion Tile	Mosaico in movimento
+	Output Height	Altezza di uscita
+	Output Width	Larghezza di uscita
+	Polar Coordinates	Coordinate polari
+	Polar to Rectangular	Da polari a rettangolari
+	Rectangular to Polar	Da rettangolari a polari
+	Tile Center	Centro del mosaico
+	Tile Height	Altezza del mosaico
+	Tile Width	Larghezza del mosaico

@@ -6226,3 +6226,14 @@ export.summary	Low	žema
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page} puslapis: perėjimas “{name}” neturi parametro “{param}”; jis praleidžiamas
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page} puslapis: perėjimas “{name}”: “{param}” negali būti “{value}”; lieka numatytoji reikšmė
 	page {page}: transition “{name}”: only the first {count} parameters are read	{page} puslapis: perėjimas “{name}”: skaitomi tik pirmieji {count} parametrai
+	Conversion	Konvertavimas
+	Mirror Edges	Atspindėti kraštus
+	Motion Tile	Judanti plytelė
+	Output Height	Išvesties aukštis
+	Output Width	Išvesties plotis
+	Polar Coordinates	Polinės koordinatės
+	Polar to Rectangular	Iš polinių į stačiakampes
+	Rectangular to Polar	Iš stačiakampių į polines
+	Tile Center	Plytelės centras
+	Tile Height	Plytelės aukštis
+	Tile Width	Plytelės plotis

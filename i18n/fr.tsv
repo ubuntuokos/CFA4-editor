@@ -6229,3 +6229,14 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	page {page} : la transition “{name}” n’a pas de paramètre “{param}” ; il est ignoré
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	page {page} : transition “{name}” : “{param}” ne peut pas valoir “{value}” ; il garde sa valeur par défaut
 	page {page}: transition “{name}”: only the first {count} parameters are read	page {page} : transition “{name}” : seuls les {count} premiers paramètres sont lus
+	Conversion	Conversion
+	Mirror Edges	Réfléchir les bords
+	Motion Tile	Mosaïque animée
+	Output Height	Hauteur de sortie
+	Output Width	Largeur de sortie
+	Polar Coordinates	Coordonnées polaires
+	Polar to Rectangular	Polaire vers rectangulaire
+	Rectangular to Polar	Rectangulaire vers polaire
+	Tile Center	Centre de la mosaïque
+	Tile Height	Hauteur de la mosaïque
+	Tile Width	Largeur de la mosaïque

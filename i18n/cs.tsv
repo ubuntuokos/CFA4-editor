@@ -6223,3 +6223,14 @@ export.summary	Low	nízká
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: přechod “{name}” nemá parametr “{param}”; vynechává se
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: přechod “{name}”: “{param}” nemůže být “{value}”; ponechává výchozí hodnotu
 	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: přechod “{name}”: čte se jen prvních {count} parametrů
+	Conversion	Převod
+	Mirror Edges	Zrcadlit okraje
+	Motion Tile	Pohyblivá dlaždice
+	Output Height	Výstupní výška
+	Output Width	Výstupní šířka
+	Polar Coordinates	Polární souřadnice
+	Polar to Rectangular	Z polárních na pravoúhlé
+	Rectangular to Polar	Z pravoúhlých na polární
+	Tile Center	Střed dlaždice
+	Tile Height	Výška dlaždice
+	Tile Width	Šířka dlaždice

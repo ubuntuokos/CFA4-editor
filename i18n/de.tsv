@@ -6231,3 +6231,14 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	Seite {page}: Der Übergang “{name}” hat keinen Parameter “{param}”; er wird ausgelassen
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	Seite {page}: Übergang “{name}”: “{param}” kann nicht “{value}” sein; er behält seinen Standardwert
 	page {page}: transition “{name}”: only the first {count} parameters are read	Seite {page}: Übergang “{name}”: Nur die ersten {count} Parameter werden gelesen
+	Conversion	Umwandlung
+	Mirror Edges	Ränder spiegeln
+	Motion Tile	Bewegungskachel
+	Output Height	Ausgabehöhe
+	Output Width	Ausgabebreite
+	Polar Coordinates	Polarkoordinaten
+	Polar to Rectangular	Polar zu rechtwinklig
+	Rectangular to Polar	Rechtwinklig zu polar
+	Tile Center	Kachelmitte
+	Tile Height	Kachelhöhe
+	Tile Width	Kachelbreite

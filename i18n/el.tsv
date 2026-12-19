@@ -6225,3 +6225,14 @@ export.summary	Low	χαμηλή
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	σελίδα {page}: η μετάβαση “{name}” δεν έχει παράμετρο “{param}”; παραλείπεται
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	σελίδα {page}: μετάβαση “{name}”: η “{param}” δεν μπορεί να είναι “{value}”; κρατά την προεπιλογή
 	page {page}: transition “{name}”: only the first {count} parameters are read	σελίδα {page}: μετάβαση “{name}”: διαβάζονται μόνο οι πρώτες {count} παράμετροι
+	Conversion	Μετατροπή
+	Mirror Edges	Κατοπτρισμός άκρων
+	Motion Tile	Κινούμενο πλακίδιο
+	Output Height	Ύψος εξόδου
+	Output Width	Πλάτος εξόδου
+	Polar Coordinates	Πολικές συντεταγμένες
+	Polar to Rectangular	Από πολικές σε ορθογώνιες
+	Rectangular to Polar	Από ορθογώνιες σε πολικές
+	Tile Center	Κέντρο πλακιδίου
+	Tile Height	Ύψος πλακιδίου
+	Tile Width	Πλάτος πλακιδίου

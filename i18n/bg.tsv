@@ -6226,3 +6226,14 @@ export.summary	Low	ниско
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страница {page}: преходът “{name}” няма параметър “{param}”; пропуска се
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страница {page}: преход “{name}”: “{param}” не може да е “{value}”; остава стойността по подразбиране
 	page {page}: transition “{name}”: only the first {count} parameters are read	страница {page}: преход “{name}”: четат се само първите {count} параметъра
+	Conversion	Преобразуване
+	Mirror Edges	Огледални краища
+	Motion Tile	Движеща се плочка
+	Output Height	Изходна височина
+	Output Width	Изходна ширина
+	Polar Coordinates	Полярни координати
+	Polar to Rectangular	От полярни към правоъгълни
+	Rectangular to Polar	От правоъгълни към полярни
+	Tile Center	Център на плочката
+	Tile Height	Височина на плочката
+	Tile Width	Ширина на плочката

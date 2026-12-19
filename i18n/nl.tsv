@@ -6223,3 +6223,14 @@ export.summary	Low	laag
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: overgang “{name}” heeft geen parameter “{param}”; die wordt weggelaten
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: overgang “{name}”: “{param}” kan niet “{value}” zijn; de standaardwaarde blijft
 	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: overgang “{name}”: alleen de eerste {count} parameters worden gelezen
+	Conversion	Conversie
+	Mirror Edges	Randen spiegelen
+	Motion Tile	Bewegende tegel
+	Output Height	Uitvoerhoogte
+	Output Width	Uitvoerbreedte
+	Polar Coordinates	Poolcoördinaten
+	Polar to Rectangular	Pool naar rechthoekig
+	Rectangular to Polar	Rechthoekig naar pool
+	Tile Center	Tegelmidden
+	Tile Height	Tegelhoogte
+	Tile Width	Tegelbreedte

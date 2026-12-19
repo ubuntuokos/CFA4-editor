@@ -6223,3 +6223,14 @@ export.summary	Low	низак
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страна {page}: прелаз “{name}” нема параметар “{param}”; изоставља се
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страна {page}: прелаз “{name}”: “{param}” не може бити “{value}”; задржава подразумевану вредност
 	page {page}: transition “{name}”: only the first {count} parameters are read	страна {page}: прелаз “{name}”: чита се само првих {count} параметара
+	Conversion	Конверзија
+	Mirror Edges	Огледај ивице
+	Motion Tile	Покретна плочица
+	Output Height	Излазна висина
+	Output Width	Излазна ширина
+	Polar Coordinates	Поларне координате
+	Polar to Rectangular	Из поларних у правоугаоне
+	Rectangular to Polar	Из правоугаоних у поларне
+	Tile Center	Центар плочице
+	Tile Height	Висина плочице
+	Tile Width	Ширина плочице

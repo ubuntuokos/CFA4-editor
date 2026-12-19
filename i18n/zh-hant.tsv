@@ -6222,3 +6222,14 @@ export.summary	Low	低
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 頁:轉場“{name}”沒有參數“{param}”;已略過
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 頁:轉場“{name}”:“{param}”不能是“{value}”;保留預設值
 	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 頁:轉場“{name}”:只讀取前 {count} 個參數
+	Conversion	轉換
+	Mirror Edges	鏡射邊緣
+	Motion Tile	動態拼貼
+	Output Height	輸出高度
+	Output Width	輸出寬度
+	Polar Coordinates	極座標
+	Polar to Rectangular	極座標轉直角座標
+	Rectangular to Polar	直角座標轉極座標
+	Tile Center	拼貼中心
+	Tile Height	拼貼高度
+	Tile Width	拼貼寬度

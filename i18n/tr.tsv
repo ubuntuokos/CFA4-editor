@@ -6224,3 +6224,14 @@ export.summary	Low	düşük
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sayfa {page}: “{name}” geçişinin “{param}” parametresi yok; atlanıyor
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sayfa {page}: “{name}” geçişi: “{param}” “{value}” olamaz; varsayılan değeri kalır
 	page {page}: transition “{name}”: only the first {count} parameters are read	sayfa {page}: “{name}” geçişi: yalnızca ilk {count} parametre okunur
+	Conversion	Dönüştürme
+	Mirror Edges	Kenarları yansıt
+	Motion Tile	Hareketli karo
+	Output Height	Çıkış yüksekliği
+	Output Width	Çıkış genişliği
+	Polar Coordinates	Kutupsal koordinatlar
+	Polar to Rectangular	Kutupsaldan dikdörtgene
+	Rectangular to Polar	Dikdörtgenden kutupsala
+	Tile Center	Karo merkezi
+	Tile Height	Karo yüksekliği
+	Tile Width	Karo genişliği

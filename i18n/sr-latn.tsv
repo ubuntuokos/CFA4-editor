@@ -6225,3 +6225,14 @@ export.summary	Low	nizak
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: prelaz “{name}” nema parametar “{param}”; izostavlja se
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: prelaz “{name}”: “{param}” ne može biti “{value}”; zadržava podrazumevanu vrednost
 	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: prelaz “{name}”: čita se samo prvih {count} parametara
+	Conversion	Konverzija
+	Mirror Edges	Ogledaj ivice
+	Motion Tile	Pokretna pločica
+	Output Height	Izlazna visina
+	Output Width	Izlazna širina
+	Polar Coordinates	Polarne koordinate
+	Polar to Rectangular	Iz polarnih u pravougaone
+	Rectangular to Polar	Iz pravougaonih u polarne
+	Tile Center	Centar pločice
+	Tile Height	Visina pločice
+	Tile Width	Širina pločice

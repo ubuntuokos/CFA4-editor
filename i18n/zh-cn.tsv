@@ -6222,3 +6222,14 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 页:过渡“{name}”没有参数“{param}”;已忽略
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 页:过渡“{name}”:“{param}”不能为“{value}”;保留默认值
 	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 页:过渡“{name}”:只读取前 {count} 个参数
+	Conversion	转换
+	Mirror Edges	镜像边缘
+	Motion Tile	运动平铺
+	Output Height	输出高度
+	Output Width	输出宽度
+	Polar Coordinates	极坐标
+	Polar to Rectangular	极坐标到直角坐标
+	Rectangular to Polar	直角坐标到极坐标
+	Tile Center	平铺中心
+	Tile Height	平铺高度
+	Tile Width	平铺宽度

@@ -6225,3 +6225,14 @@ export.summary	Low	låg
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sida {page}: övergången “{name}” har ingen parameter “{param}”; den utelämnas
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sida {page}: övergång “{name}”: “{param}” kan inte vara “{value}”; standardvärdet behålls
 	page {page}: transition “{name}”: only the first {count} parameters are read	sida {page}: övergång “{name}”: bara de första {count} parametrarna läses
+	Conversion	Konvertering
+	Mirror Edges	Spegla kanter
+	Motion Tile	Rörlig bricka
+	Output Height	Utdatahöjd
+	Output Width	Utdatabredd
+	Polar Coordinates	Polära koordinater
+	Polar to Rectangular	Polär till rätvinklig
+	Rectangular to Polar	Rätvinklig till polär
+	Tile Center	Brickans mitt
+	Tile Height	Brickans höjd
+	Tile Width	Brickans bredd

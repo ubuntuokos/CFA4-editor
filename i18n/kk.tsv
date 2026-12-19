@@ -6225,3 +6225,14 @@ export.summary	Low	төмен
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}-бет: “{name}” өтуінде “{param}” параметрі жоқ; ол өткізіліп жіберіледі
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}-бет: “{name}” өтуі: “{param}” мәні “{value}” бола алмайды; әдепкі мәні қалады
 	page {page}: transition “{name}”: only the first {count} parameters are read	{page}-бет: “{name}” өтуі: тек алғашқы {count} параметр оқылады
+	Conversion	Түрлендіру
+	Mirror Edges	Жиектерді айналау
+	Motion Tile	Қозғалмалы тақта
+	Output Height	Шығыс биіктігі
+	Output Width	Шығыс ені
+	Polar Coordinates	Полярлық координаттар
+	Polar to Rectangular	Полярлықтан тікбұрышқа
+	Rectangular to Polar	Тікбұрыштан полярлыққа
+	Tile Center	Тақта центрі
+	Tile Height	Тақта биіктігі
+	Tile Width	Тақта ені
