@@ -1,6 +1,8 @@
-# CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.2)
+# CFA4-DESIGN-SYSTEM-001 – A Qt6-felület tervezési rendszerének kinyerése és új tervezési rendszer (1.3)
 
-> **Állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd” (R1.2a); a **D-DS6** (legkisebb felirat 13 pt-on) döntése: **10 pt** (István, 2026-12-12: „D-DS6: 10 pt”). Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
+> **Állapot:** az **1.3** (nyelvi modulok, fordítások és terjesztési csomagok: új §10, a DS4–DS6 sorok bővítése, új döntések D-DS7 és D-DS8) **jóváhagyva** – István, 2026-12-19: „jóváhagyva, D-DS7: mind a 32, D-DS8: a javaslat szerint” (R1.2a). Az alábbi állapotjegyzet az 1.2-ig érvényes.
+>
+> **Korábbi állapot:** az **1.2** („Felület mérete” beállítás 7–24 pt-os tartománnyal, betűméret-egységek javítása) **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd” (R1.2a); a **D-DS6** (legkisebb felirat 13 pt-on) döntése: **10 pt** (István, 2026-12-12: „D-DS6: 10 pt”). Az 1.0 **jóváhagyva** – István, 2026-12-12: „jóváhagyom véglegesítsd mehet a fejlesztés” (R1.2a). Az új projekt
 > felvétele a projektjegyzékbe ugyanezzel a jóváhagyással történt (R1.14b). Az **1.1** (közérthető összefoglaló a terv
 > elején, és a D-DS1–D-DS5 döntések rögzítése) **jóváhagyva** – István, 2026-12-12: „jóváhagyva, véglegesítsd mehet”. A D-DS1–D-DS5 döntéseket István 2026-12-12-én
 > meghozta: „1a, 2a, 3a, 4a, 5a” (mind a javaslat szerint, §6).
@@ -31,6 +33,11 @@ használ. Az átrendezés után egy téma mindent egységesen átszínez, és a 
 
 **Mi nem változik?** Az egui-szerkesztő, a betűtípusok (Inter, JetBrains Mono, Noto Serif), a CFA4-logó, az ikonok,
 a funkciók.
+
+**Nyelvek és csomagok (1.3).** A programnak ma 34 nyelvi katalógusa van. Minden új felirat (az új téma neve, a „Felület mérete”
+beállítás neve) fordítást kér, különben a tesztek elbuknak (24 katalógusban kötelezően). A telepíthető csomagok (tar/`.deb` és
+Flatpak) a Python-könyvtárat egészében másolják, ezért az új `design/` mappa magától bekerül; ezt eddig nem ellenőriztük, a terv most
+beírja. Új: a téma és a méret beállítás a motort is érinti (kis Rust-rész). A két új kérdésre (D-DS7, D-DS8) válaszoltál (§6).
 
 **A döntéseid** (2026-12-12, „1a, 2a, 3a, 4a, 5a”; részletesen: §6):
 
@@ -121,11 +128,11 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 | **DS1 – Tokencsomag** | `design/primitives.py`, `design/tokens.py`; a három mai téma **ugyanazokkal az értékekkel**; `theme.py` homlokzat | **képpont-azonos** kinézet: offscreen képernyőképek (főablak + 10 fő panel, 3 téma) eltérése 0; a meglévő tesztek zöldek | 4–6 h |
 | **DS2 – QSS és tipográfia** | a `style_sheet()` a tokenekből generálva; tipográfiai és térközskála; `text.on_accent` stb. | képpont-azonos a DS1-hez; egységteszt: minden QSS-ben használt érték tokenből jön | 3–5 h |
 | **DS3 – Panelmigráció** | a panelek átállítása tokenekre, kötegekben: (a) `timeline`, (b) `project`, `media_browser`, `info`, (c) `mixer`, `meters`, `lumetri`, `scopes`, `fx_editor`, (d) export/DCP/credits panelek, (e) a többi | kötegenként képpont-azonos vagy indokolt, listázott eltérés (pl. két közeli piros összevonása); `theme.py`-n és `design/`-on kívül nem marad nevesítetlen szín | 10–16 h |
-| **DS4 – Őr és teszt** | `scripts/ci/check_design_tokens.py`: új `#rrggbb` / `QColor(r,g,b)` a `design/`-on kívül hiba (a DS0-leltár maradéka engedélyezőlistán, fogyó); kontrasztteszt: minden témában a szöveg/háttér párok ≥ 4.5:1, nagy szöveg és ikon ≥ 3:1 | az őr a `cargo-check` kapuban fut; a kontrasztteszt zöld minden témára (a hibás párokat a DS4 javítja vagy D-DS3 szerint dokumentálja) | 3–4 h |
-| **DS6 – Felület mérete** | új beállítás `appearance.uiFontSize` (alapbetűméret pontban, 7–24, egész lépések; alap 13 = a mai méret; a szorzó = érték / 13, tehát 54 %–185 %) a motor beállításai közt (`crates/engine/src/settings.rs`, a `appearance.accessibleContrast` mellett), Qt6-os választó a Beállítások ▸ Megjelenés alatt; a token-réteg a betűméreteket, térközöket, lekerekítéseket és a vezérlőmagasságot a szorzóval méretezi, a legkisebb felirat 7 pt alá nem megy; élő váltás (a `theme.apply` újrastílusoz), újraindítás nélkül | 13 pt-on **képpont-azonos** a DS3 utánival; 7, 18 és 24 pt-on a főablak és 10 fő panel képernyőképe szövegvágás és átfedés nélkül; teszt: a szorzó minden tokenre hat, és a beállítás a 7–24 tartományon kívül nem fogadható el; **Rust-oldali változás** (egy beállítás-kulcs) → `cargo xtask ci`, `cargo test`; az egui nem kap új felületet (csak a kulcs létezik) | 6–10 h |
-| **DS5 – Új CFA4-téma** | saját kinézet a D-DS1 döntés szerint (§5); `THEMES` bővítése; `i18n/*.tsv` sorok (R5.8, R1.10); `docs/design-system.md` | kontrasztteszt zöld; képernyőképek mind a 4 témáról a PR-ban; a tulajdonos a valódi asztalon megnézte (különben sor a `deferred-physical-tests.md`-be, R1.15) | 6–10 h |
+| **DS4 – Őr és teszt** | `scripts/ci/check_design_tokens.py`: új `#rrggbb` / `QColor(r,g,b)` a `design/`-on kívül hiba (a DS0-leltár maradéka engedélyezőlistán, fogyó); kontrasztteszt: minden témában a szöveg/háttér párok ≥ 4.5:1, nagy szöveg és ikon ≥ 3:1 Csomag- és katalógusőr (§10): a `test_install.py` ellenőrzi, hogy a csomagban ott a `cfa4_qt/design/` (`tokens.py`, `qss.py`, `content.py`), a `package.sh` smoke-ja Qt nélkül importálja a `cfa4_qt.design`-t a kicsomagolt példányból; egy teszt kéri, hogy a `design/`-ban és a témalistában minden `N_()` felirat szerepeljen az `es.tsv`-ben és a `hu.tsv`-ben. | az őr a `cargo-check` kapuban fut; a kontrasztteszt zöld minden témára (a hibás párokat a DS4 javítja vagy D-DS3 szerint dokumentálja) A csomagteszt és a katalógusteszt zöld; a PR kockázatos (CI-kapu és csomagolás): CodeRabbit (R1.13). | 4–6 h |
+| **DS6 – Felület mérete** | új beállítás `appearance.uiFontSize` (alapbetűméret pontban, 7–24, egész lépések; alap 13 = a mai méret; a szorzó = érték / 13, tehát 54 %–185 %) a motor beállításai közt (`crates/engine/src/settings.rs`, a `appearance.accessibleContrast` mellett), Qt6-os választó a Beállítások ▸ Megjelenés alatt; a token-réteg a betűméreteket, térközöket, lekerekítéseket és a vezérlőmagasságot a szorzóval méretezi, a legkisebb felirat 7 pt alá nem megy; élő váltás (a `theme.apply` újrastílusoz), újraindítás nélkül Rust-rész külön, kis PR (R1.6): `crates/engine/src/settings.rs` + `settings_tests.rs`; a kulcs hiánya (régi beállításfájl, régi motor) = 13 pt. Fordítás (§10): a beállítás neve, a leírás és a lépésenkénti feliratok az `es.tsv`-be és a további katalógusokba (D-DS7). | 13 pt-on **képpont-azonos** a DS3 utánival; 7, 18 és 24 pt-on a főablak és 10 fő panel képernyőképe szövegvágás és átfedés nélkül; teszt: a szorzó minden tokenre hat, és a beállítás a 7–24 tartományon kívül nem fogadható el; **Rust-oldali változás** (egy beállítás-kulcs) → `cargo xtask ci`, `cargo test`; az egui nem kap új felületet (csak a kulcs létezik) A beállításfájl régi tartalommal betölt (teszt); a Qt-felület régi motorral is indul (13 pt); fordítási teszt zöld; csomagteszt zöld. | 6–10 h |
+| **DS5 – Új CFA4-téma** | saját kinézet a D-DS1 döntés szerint (§5); `THEMES` bővítése; `i18n/*.tsv` sorok (R5.8, R1.10); `docs/design-system.md` Rust-rész külön, kis PR (R1.6): a téma felvétele a motor `THEMES` listájába (`appearance.colorTheme`, `crates/engine/src/settings.rs`); az egui változatlan marad, ismeretlen értéknél a mai tartalék működik (teszt). Fordítás (§10): a téma neve és a `view.theme.<név>` menüsor az `es.tsv`-be és a további katalógusokba (D-DS7); `docs/localization-parity.md` és `docs/qt-gui.md` (a `design/` sor) frissítése. | kontrasztteszt zöld; képernyőképek mind a 4 témáról a PR-ban; a tulajdonos a valódi asztalon megnézte (különben sor a `deferred-physical-tests.md`-be, R1.15) A fordítási és csomagteszt zöld; a motor teszt: a régi `colorTheme` értékek változatlanul működnek. | 8–13 h |
 
-**Összesen:** kb. 34–54 h. A DS1–DS4 viselkedéssemleges átszervezés; látható változás a DS5-ben (új téma) és a DS6-ban (Felület mérete), továbbá a D-DS6 szerinti legkisebb betűméret miatt a DS3-ban.
+**Összesen:** kb. 38–60 h (1.3: a csomag- és katalógusőr a DS4-ben, a Rust-rész és a fordítás a DS5-ben és DS6-ban). A DS1–DS4 viselkedéssemleges átszervezés; látható változás a DS5-ben (új téma) és a DS6-ban (Felület mérete), továbbá a D-DS6 szerinti legkisebb betűméret miatt a DS3-ban.
 
 **A DS6 hatásköre:** a beállítás a CFA4 saját beállítása, programonként külön állítható (nem a rendszeré). A szorzó csak azt méretezi, ami a tokenekből jön. A DS3 előtt a panelek beégetett méretei nem követik; ezért a DS6 a DS3 (panelmigráció) után kerül sorra. A motor beállításainak közös helye miatt a kulcs hozzáadása Rust-változás: ezt a DS6 PR-ja külön jelzi (R1.4), és nem nyúl az egui-hoz.
 
@@ -152,6 +159,8 @@ a `.venv/bin/`-ből (R6.1, R6.6); bizonyíték a szűretlen napló (R6.3).
 | **D-DS4** | Kell-e gépi export (`design-tokens.json`) más eszközöknek (pl. Figma, dokumentáció)? | Most nem; csak ha konkrét felhasználó van. | **(a)** – most nem |
 | **D-DS5** | Legyen-e „kényelmes” sűrűségű változat (nagyobb vezérlők, érintőképernyő/HiDPI)? | Most nem; a tokenrendszer lehetővé teszi később. | ~~(a) most nem~~ **módosítva (1.2, István: „a felület mérete az inkább valós”):** „Felület mérete” beállítás, alapbetűméret 7–24 pt (DS6) |
 | **D-DS6** | Legkisebb betűméret az alapértéken, 13 pt-on (ma 7–9 pt-os feliratok is vannak). | 10 pt; a 7–9 pt-os feliratok emelkednek (a DS3 köteg-PR-jaiban listázva). | **(a) 10 pt** (István, 2026-12-12) |
+| **D-DS7** | Mely katalógusokba kerüljenek az új feliratok (§10)? | (b) mind a 32 nyelvi katalógusba (a 24 kötelezőbe és a további nyolcba: de, fr, id, it, ja, ko, pt-br, te); az `en-gb`/`en-au` csak akkor, ha a szó írásmódja eltér. | **(b) mind a 32** (István, 2026-12-19) |
+| **D-DS8** | Ki fordít és ellenőriz? | A fordítást az ügynök írja (a katalógusok „clean-room” fejléce szerint, hétköznapi szakszavakkal), natív átnézés nem kötelező (ma sem az); a magyar sorokat a tulajdonos olvassa át a PR-ban. | **a javaslat szerint** (István, 2026-12-19) |
 
 ## 7. Ütközések, függőségek
 
@@ -209,6 +218,33 @@ javasolt token.
 - A betűméretek 7–16 között szóródnak; a 7, 8 és 9 a javasolt tipográfiai skálán kívül esik (mérők, idővonal-feliratok):
   ezekhez a DS2-ben egy `type.micro` lépcső kell, vagy egyedi indoklás.
 
+## 10. Nyelvi modulok és terjesztési csomagok (1.3)
+
+**Felmérés (a `main` `71a346e0` állapotán).** Az 1.2 nyelvekről csak a DS5 sorában szólt („`i18n/*.tsv` sorok”), a DS6-ról és a
+csomagokról sehol. A hiányok:
+
+| # | Hiány | Következmény | Bekerül |
+|---|---|---|---|
+| 1 | A DS6 új beállításának neve (a motor regisztere adja: `f("appearance.uiFontSize", …)`) és a leírása nem szerepelt fordítandóként | a regiszternevek fordítását a tesztek kérik, az `es.tsv` hiányában elbukik | DS6 |
+| 2 | Az új téma neve (`THEMES`, `view.theme.<név>`) és a motor `appearance.colorTheme` választólistája (Rust) nem szerepelt | a téma a Beállításokban nem választható, ha a motor nem ismeri | DS5 |
+| 3 | Mely katalógusok kötelezők, nem volt leírva | a Rust-teszt (`complete_languages_cover_the_whole_interface`) a spanyol katalógus **minden** sorát kéri 21 „kész” nyelven; ezen felül `es`, `hu`, `zh-cn` kötelező | §10 szabály |
+| 4 | A csomagok tartalmát semmi sem ellenőrizte a `design/` mappára | ma a `package.sh` és a Flatpak a `python/cfa4_qt` mappát egészében másolja (`cp -R`), a `pyproject.toml` a `cfa4_qt*`-ot csomagolja, tehát a `design/` bekerül; de ha egy későbbi változás szűkítené a másolást, senki sem venné észre | DS4 |
+| 5 | A `docs/qt-gui.md` fájltáblája nem sorolja a `design/` mappát; a `docs/localization-parity.md` sorszámai nem frissülnek | elavult dokumentáció | DS5 |
+
+**Szabályok az új feliratokra (R5.8, R1.10, `docs/rules/platform.md`, `docs/localization-parity.md`):**
+- Minden új felirat angol forrásszöveggel `N_()`/`tr()` hívásban van; fordítás csak az `i18n/<kód>.tsv`-be kerül, máshol nincs fordítási könyvtár.
+- **Kötelező** (tesztek): `es`, `hu`, `zh-cn` és a 21 „kész” nyelv: bg, cs, da, el, et, fi, hr, ka, kk, lt, nl, pl, ru, sl, sr, sr-latn, sv, tr, uk, vi, zh-hant (összesen 24).
+- A további nyolc (de, fr, id, it, ja, ko, pt-br, te) nem kötelező, de nem tarthat olyan sort, amelynek nincs spanyol megfelelője; a D-DS7 szerint ide is írjuk.
+- Csak a saját sorainkat adjuk hozzá, a fájlokat nem rendezzük át és nem formázzuk újra (R1.10); a „clean-room” fejléc szerint írjuk (nincs idegen termék-szöveg átvéve).
+- A `.attribution` kísérőfájlok nem változnak (az új sor saját munka); a `cargo xtask assets` zöld kell maradjon.
+- A „Felület mérete” szövegei és a témanév ne tartalmazzon brit/amerikai írásmódú szót (color/colour), hogy az `en-gb` ne kérjen külön sort.
+
+**Csomagolás és terjesztés:**
+- Tar/`.deb` (`packaging/linux/package.sh`, `nfpm.yaml`) és Flatpak: nem kell új fájllista, a `design/` a könyvtárral együtt megy; a DS4 csomagőre ezt teszi tartóssá (a `test_install.py` fájllistája, a `package.sh` smoke).
+- A motor (`cfa4-cli`) a csomagban van: a DS5/DS6 Rust-változásai a szokásos kiadási útvonalon mennek, külön csomagolási lépés nincs.
+- Régi motorral vagy régi beállításfájllal a Qt-felület a mai állapotban indul (13 pt, mai témák); ezt a DS5/DS6 tesztelni fogja.
+- Csak Ubuntu 26.04 x86_64 (R5.1): más platformú csomag nem készül.
+
 ## Változásnapló
 
 | Dátum | Verzió | Változás |
@@ -219,3 +255,4 @@ javasolt token.
 | 2026-12-12 | 1.2 | Betűméret-egységek javítása (a kódban jórészt pont, nem px; §2, §3); D-DS5 módosítva: „Felület mérete” beállítás (István: „a felület mérete az inkább valós”; tartomány: 7–24 pt, mert 50 és 65 colos monitorokon használják, programonként állítva) → új DS6 szakasz (§4), becslés frissítve; új D-DS6 (legkisebb betűméret, döntésre vár); §5 sűrűség, §9.1 DS6 sor. |
 | 2026-12-12 | 1.2 (jóváhagyás) | Tulajdonosi jóváhagyás: „jóváhagyom véglegesítsd”. Az alapbetűméret tartománya 7–24 pt (István: 50 és 65 colos monitorokon használják, programonként állítva). A D-DS6 nyitott marad. |
 | 2026-12-12 | 1.2 (D-DS6) | A D-DS6 döntés rögzítése: legkisebb felirat az alapértéken (13 pt) **10 pt** (István: „D-DS6: 10 pt”); a 7–9 pt-os feliratok 10 pt-ra emelkednek (a DS3 köteg-PR-jaiban listázva); az alapbetűméret csökkentésekor sem lesz felirat 7 pt alatt. Más változás nincs. |
+| 2026-12-19 | 1.3 | Nyelvi modulok, fordítások és terjesztési csomagok: új §10 (felmérés, szabályok, csomagolás); a DS4–DS6 sorok bővítése (csomag- és katalógusőr, Rust-rész, fordítás); új döntési pontok D-DS7, D-DS8; becslés 38–60 h. Jóváhagyva (István, 2026-12-19: „jóváhagyva, D-DS7: mind a 32, D-DS8: a javaslat szerint”). |
