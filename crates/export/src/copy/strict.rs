@@ -134,6 +134,12 @@ fn check_track(f: &Mp4File, t: usize, mp4_target: bool) -> Result<(), CopyError>
                 format!("track {t} has several `{}` sample groups that the writer cannot carry yet", String::from_utf8_lossy(&g.grouping_type.0)),
             ));
         }
+        if tr.sample_group_extras {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                format!("track {t} has sample group data (grouping type parameter or default description index) that the writer cannot carry yet"),
+            ));
+        }
         let samples = tr.samples.len() as u64;
         let bad_group = tr.sample_groups.iter().any(|g| {
             g.runs.iter().map(|&(n, _)| u64::from(n)).sum::<u64>() != samples || g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len())
