@@ -892,11 +892,17 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod box_blur_tests;
+#[cfg(test)]
 mod channel_matte_tests;
 #[cfg(test)]
 mod difference_tests;
 #[cfg(test)]
 mod displacement_map_tests;
+#[cfg(test)]
+mod fractal_noise_tests;
+#[cfg(test)]
+mod glow_tests;
 #[cfg(test)]
 mod hsl_qualifier_tests;
 #[cfg(test)]

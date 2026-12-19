@@ -8,7 +8,7 @@
 //!   them, only the GUI's own gesture path (`Session::execute_human`) runs them.
 //! * Nothing runs a provider: a stage without its media reports WAITING_FOR_MEDIA, never a pass.
 
-use cfa4_gate::{Production, Stage, Verdict};
+use cfa4_gate::{MEASURED, Production, Shot, Stage, Verdict};
 use cfa4_time::Tick;
 use serde_json::{Value, json};
 
@@ -88,6 +88,40 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"run": run, "production": view(&load(s, CMD)?)}))
 }
 
+/// The shots on the active sequence's video tracks: enabled clips, in track order.
+fn shots(s: &Session, cmd: &str) -> Result<Vec<Shot>> {
+    let seq = s.active_sequence().ok_or_else(|| bad(cmd, "no active sequence"))?;
+    let mut out = Vec::new();
+    for t in &seq.video_tracks {
+        for c in t.items.iter().filter(|c| c.enabled) {
+            let still =
+                matches!(s.project.item(c.item).map(|i| &i.kind), Some(cfa4_project::ItemKind::Media(m)) if m.info.kind == cfa4_media::MediaKind::Still);
+            out.push(Shot { item: c.item.0, source_in: c.source_in.0, duration: c.duration.0, still });
+        }
+    }
+    Ok(out)
+}
+
+fn measure_cmd(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "gate.measure";
+    let wanted: Vec<String> = match str_p(p, "rule") {
+        Some(r) if MEASURED.contains(&r) => vec![r.to_string()],
+        Some(r) => return Err(bad(CMD, format!("`{r}` has no measurement (measured: {})", MEASURED.join(", ")))),
+        None => MEASURED.iter().map(|r| r.to_string()).collect(),
+    };
+    let shots = shots(s, CMD)?;
+    let mut results = Vec::new();
+    for rule in wanted {
+        let Some((verdict, note)) = cfa4_gate::measure(&rule, &shots) else { continue };
+        // a stage that is not reached yet refuses the run: say so, don't fail the others
+        match update(s, CMD, "Measure Production", |g| g.record_run(&rule, verdict, &note)) {
+            Ok(run) => results.push(json!({"rule": rule, "verdict": verdict, "note": note, "run": run})),
+            Err(e) => results.push(json!({"rule": rule, "skipped": e.to_string()})),
+        }
+    }
+    Ok(json!({"shots": shots.len(), "results": results}))
+}
+
 fn media_missing(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "gate.mediaMissing";
     let stage = stage_p(p, CMD)?;
@@ -145,6 +179,7 @@ pub fn commands() -> Vec<CommandSpec> {
         c("gate.get", "Production Gate State", "{}", get, false),
         c("gate.setArtifact", "Set Production Artifact", r#"{"stage":s,"id":s,"sha256":s}"#, set_artifact, true),
         c("gate.run", "Record Gate Run", r#"{"rule":s,"verdict":"PASS|WARN|BLOCK|REVIEW","note":s?}"#, run, true),
+        c("gate.measure", "Measure Production", r#"{"rule":s?}"#, measure_cmd, true),
         c("gate.mediaMissing", "Set Production Media State", r#"{"stage":s,"missing":b?}"#, media_missing, true),
         c("gate.beatGrid", "Set Beat Grid", r#"{"beats":[ticks]}"#, beat_grid, true),
         c("gate.review", "Record Production Review", r#"{"stage":s,"reviewer":s,"pass":b,"note":s?,"at":ticks?}"#, review, true),

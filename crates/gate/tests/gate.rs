@@ -179,3 +179,26 @@ fn a_review_of_a_stage_not_reached_is_refused() {
     let mut p = Production::new();
     assert_eq!(p.record_review(Stage::Audio, "István", true, "", Tick(0)), Err(GateError::NotReached(Stage::Audio)));
 }
+
+fn shot(item: u64, src: i64, dur: i64, still: bool) -> Shot {
+    Shot { item, source_in: src, duration: dur, still }
+}
+
+#[test]
+fn the_measured_checks_have_correct_answers() {
+    let even: Vec<Shot> = (0..6).map(|i| shot(i, 0, 100, false)).collect();
+    assert_eq!(measure("clips.tempo_distribution", &even).unwrap().0, Verdict::Block);
+    let varied: Vec<Shot> = [50, 200, 80, 400, 120].iter().enumerate().map(|(i, d)| shot(i as u64, 0, *d, false)).collect();
+    assert_eq!(measure("clips.tempo_distribution", &varied).unwrap().0, Verdict::Pass);
+    assert_eq!(measure("clips.tempo_distribution", &even[..3]).unwrap().0, Verdict::Pass, "too few shots to judge");
+    let stills: Vec<Shot> = (0..5).map(|i| shot(i, 0, 100 + i as i64, true)).collect();
+    assert_eq!(measure("clips.slideshow_risk", &stills).unwrap().0, Verdict::Block);
+    assert_eq!(measure("clips.slideshow_risk", &varied).unwrap().0, Verdict::Pass);
+    let mut rep = varied.clone();
+    rep.push(rep[0]);
+    assert_eq!(measure("keyframes.repeated_variant", &rep).unwrap().0, Verdict::Block);
+    assert_eq!(measure("keyframes.repeated_variant", &varied).unwrap().0, Verdict::Pass);
+    assert!(measure("final.look", &varied).is_none());
+    assert_eq!(measure("clips.tempo_distribution", &[]).unwrap().0, Verdict::Pass, "no shots: nothing to block");
+    assert_eq!(measure("clips.tempo_distribution", &[shot(1, 0, 0, false); 5]).unwrap().0, Verdict::Block, "zero-length shots do not divide by zero");
+}

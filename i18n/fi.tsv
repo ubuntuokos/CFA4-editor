@@ -6202,3 +6202,10 @@ export.summary	Low	matala
 	not found on this computer	ei löytynyt tältä tietokoneelta
 	not known	tuntematon
 	not part of this build	ei kuulu tähän koontiversioon
+	Box Blur	Laatikkosumennus
+	Blur Radius	Sumennussäde
+	Iterations	Toistot
+	Fractal Noise	Fraktaalikohina
+	Fractal	Fraktaali
+	Gate	Portti
+	Measure Production	Mittaa tuotanto

@@ -6202,3 +6202,10 @@ export.summary	Low	madal
 	not found on this computer	ei leitud sellest arvutist
 	not known	teadmata
 	not part of this build	ei kuulu sellesse järku
+	Box Blur	Kasthägu
+	Blur Radius	Hägu raadius
+	Iterations	Iteratsioonid
+	Fractal Noise	Fraktaalmüra
+	Fractal	Fraktaalne
+	Gate	Värav
+	Measure Production	Mõõda tootmist

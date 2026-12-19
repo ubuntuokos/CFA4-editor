@@ -6199,3 +6199,10 @@ export.summary	Low	低
 	not found on this computer	在此電腦上找不到
 	not known	未知
 	not part of this build	不屬於此組建
+	Box Blur	方框模糊
+	Blur Radius	模糊半徑
+	Iterations	迭代次數
+	Fractal Noise	碎形雜訊
+	Fractal	碎形
+	Gate	閘門
+	Measure Production	測量製作

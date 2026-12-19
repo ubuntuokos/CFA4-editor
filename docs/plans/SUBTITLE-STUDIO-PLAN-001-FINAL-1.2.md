@@ -586,6 +586,37 @@ NLE-kötés, vágáskövetés és QC (F4); ASR, fordítás, OCR, narráció (F5)
 
 Nyitott PR-ok száma jelenleg 45 (R1.11, 30 fölött): az F3.0-t a jóváhagyásoddal indítom, mint a projekt már jóváhagyott fázisát.
 
+## 18. F3.0 jelentés: előfeltétel-ellenőrzés (2026-12-19)
+
+**Állapot:** jóváhagyva (István, 2026-12-19)
+**Alap:** a tervfájl 17. fejezete (F3 specifikáció, F3.0 lépés), `main` 5d1e9936b + a #936 beolvasztása után.
+
+### 1. Mért eredmények
+
+| Ellenőrzés | Parancs | Eredmény |
+|---|---|---|
+| A valódi motor lefordul | `cargo build --release -p cfa4-cli` | rendben (8 perc 23 mp); az alsa-függőségek is fordulnak (a `libasound2-dev` az `apt-get update` után telepíthető volt) |
+| Text panel Qt-teszt (az F0 nyitott tétele) | `pytest python/tests/test_qt_gui.py -k test_text_panel` a valódi motorral (`CFA4_ENGINE`) | **1 passed** |
+| Felirat- és szövegpanel-tesztek | `-k "caption or text_ or subtitle"` | **17 passed** |
+| Feliratozás videószerkesztő-projekt nélkül | `cfa4-cli run` üres projekttel: `file.import` egy `.ass` fájlra, majd `captions.export` `.ass`-be | az import új sorozatot és sávot hoz létre, 1 felirat, nincs figyelmeztetés; a kimenet a bemenettel szó szerint azonos stílussorral (félkövér, árnyék, igazítás, margó), `[Script Info]`-val és eseménnyel; `losses: []` |
+
+### 2. Következtetések az F3 lépésekre
+
+- **F3.5 (külön indítható Feliratozó):** a motor oldaláról nincs akadály. A feliratszerkesztés a `cfa4-cli serve` / `cfa4-cli run` motorral videóprojekt nélkül működik; az import maga hoz létre sorozatot. A külön program indítása tehát Qt-oldali és indítói (ADR 0014) feladat, motorváltoztatás nem kell. A programfájl-vagy-indítási-mód kérdésben (VISION 2.7) a döntést az F3.5 elején hozom elő. Az indító (ADR 0014, AL-1) még nincs meg: a `main`-en nincs `cfa4-launcher` crate, csak az ADR és a terv. Az F3.5 ezért az indító nélkül, a `cfa4` saját indítási módjával készülne, és később kerülne az indítóra.
+- **F3.2 (ASS a felületen):** a motor a veszteséget és a figyelmeztetést a válaszban már adja (`losses`, `warnings`); a felületnek csak meg kell jelenítenie.
+- Az `CFA4_ENGINE` környezeti változó a tesztekhez a motor útját adja meg; a tesztek a `target/release/cfa4-cli`-t is megtalálják, ha oda épül.
+
+### 3. Ami nincs mérve
+
+- A teljes `test_qt_gui.py` (295 teszt) nem futott le; csak a feliratot és szöveget érintő 17+1.
+- Wayland/X11 és más Ubuntu-változatok (F8).
+- Az `.ass` fájlok nagy mintán (valódi anime-feliratok) és az átfedő események viselkedése a felületen; a motor oldalán a mutációs fuzz-teszt lefut (AC-24).
+- A külön indítás az ADR 0014 indítójával: az AL-1 nem készült el, ezért nem mérhető.
+
+### 4. Döntés István számára
+
+Nincs: az F3.1 a jóváhagyott specifikáció szerint indul. A jelentés jóváhagyását kérem a tervfájlba vitelhez (R1.14a).
+
 ## Változásnapló
 
 | Dátum | Változás | Jóváhagyás |
@@ -593,3 +624,4 @@ Nyitott PR-ok száma jelenleg 45 (R1.11, 30 fölött): az F3.0-t a jóváhagyás
 | 2026-12-12 | 15. fejezet: az F0 audit jelentése (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |
 | 2026-12-12 | 16. fejezet: az F1 specifikáció (a jóváhagyott szöveg, változatlanul; csak a címsorszintek lettek eggyel mélyebbek) | István, 2026-12-12 |
 | 2026-12-19 | 17. fejezet: az F3 specifikáció (a jóváhagyott szöveg; a címsorszintek eggyel mélyebbek, az állapotsor „jóváhagyva”-ra változott) | István, 2026-12-19 |
+| 2026-12-19 | 18. fejezet: az F3.0 jelentés (a jóváhagyott szöveg; a címsorszintek eggyel mélyebbek, az állapotsor „jóváhagyva”-ra változott) | István, 2026-12-19 |

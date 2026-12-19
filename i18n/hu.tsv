@@ -6481,3 +6481,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	not found on this computer	nem található ezen a számítógépen
 	not known	nem ismert
 	not part of this build	nem része ennek a kiadásnak
+	Box Blur	Négyzetes elmosás
+	Blur Radius	Elmosás sugara
+	Iterations	Ismétlések
+	Fractal Noise	Fraktálzaj
+	Fractal	Fraktál
+	Gate	Kapu
+	Measure Production	Gyártás mérése
