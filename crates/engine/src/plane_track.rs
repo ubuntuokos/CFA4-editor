@@ -36,6 +36,13 @@ pub struct PlaneJob {
     progress: Arc<cfa4_export::Progress>,
 }
 
+impl PlaneJob {
+    /// The corner path so far: (media time, corners in clip pixels), in the order it was found.
+    pub(crate) fn moments(&self) -> Vec<(Tick, [Vec2; 4])> {
+        lock(&self.path).clone()
+    }
+}
+
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
         CommandSpec {

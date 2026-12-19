@@ -89,17 +89,29 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     seq.find_item(target).ok_or_else(|| bad(C, "no such clip"))?;
 
     // where the tracking came from
-    // The plane source (`tracking.plane`, #923) joins once that command is on main.
-    if p.get("plane").is_some() {
-        return Err(bad(C, "`plane` is not available yet: pass `object`"));
-    }
-    let id = u64_p(p, "object").ok_or_else(|| bad(C, "need `object` (an object id)"))?;
-    let (item, track) =
-        s.project.objects.iter().find_map(|(i, v)| v.iter().find(|t| t.id.0 == id).map(|t| (*i, t))).ok_or_else(|| bad(C, format!("no object {id}")))?;
-    let moments: Vec<Moment> = track.samples().iter().map(|x| (x.time, quad_of_box(&x.bbox))).collect();
-    let source_clip: ClipId = match clip_p(p, "sourceClip") {
-        Some(c) => c,
-        None => only_clip_showing(s, item).ok_or_else(|| bad(C, "pass `sourceClip`: the clip this object was tracked in"))?,
+    let (moments, source_clip): (Vec<Moment>, ClipId) = match (p.get("plane"), p.get("object")) {
+        (Some(_), Some(_)) => return Err(bad(C, "pass `plane` or `object`, not both")),
+        (Some(_), None) => {
+            let job = u64_p(p, "plane").ok_or_else(|| bad(C, "`plane` is a job number"))?;
+            let j = s.plane_tracks.iter().find(|j| j.job == job).ok_or_else(|| bad(C, format!("no plane track {job}")))?;
+            (j.moments(), j.clip)
+        }
+        (None, Some(_)) => {
+            let id = u64_p(p, "object").ok_or_else(|| bad(C, "`object` is an object id"))?;
+            let (item, track) = s
+                .project
+                .objects
+                .iter()
+                .find_map(|(i, v)| v.iter().find(|t| t.id.0 == id).map(|t| (*i, t)))
+                .ok_or_else(|| bad(C, format!("no object {id}")))?;
+            let moments: Vec<Moment> = track.samples().iter().map(|x| (x.time, quad_of_box(&x.bbox))).collect();
+            let clip = match clip_p(p, "sourceClip") {
+                Some(c) => c,
+                None => only_clip_showing(s, item).ok_or_else(|| bad(C, "pass `sourceClip`: the clip this object was tracked in"))?,
+            };
+            (moments, clip)
+        }
+        (None, None) => return Err(bad(C, "need `plane` (a job of tracking.plane) or `object` (an object id)")),
     };
     if moments.is_empty() {
         return Err(bad(C, "the track has no frames yet"));
@@ -110,7 +122,7 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     if moments.iter().any(|(_, q)| !q.iter().all(vec_ok)) {
         return Err(bad(C, "the track holds a corner that is not a usable number"));
     }
-    let to = str_p(p, "to").unwrap_or("motion");
+    let to = str_p(p, "to").unwrap_or(if p.get("plane").is_some() { "cornerPin" } else { "motion" });
     if !matches!(to, "cornerPin" | "motion") {
         return Err(bad(C, format!("`to` is `{to}`: cornerPin or motion")));
     }
