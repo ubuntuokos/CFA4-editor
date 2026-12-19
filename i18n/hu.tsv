@@ -6508,3 +6508,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Conversion	Átalakítás
 	Rectangular to Polar	Derékszögűből polárisba
 	Polar to Rectangular	Polárisból derékszögűbe
+	Motion Tile	Mozgó csempe
+	Tile Center	Csempe középpontja
+	Tile Width	Csempe szélessége
+	Tile Height	Csempe magassága
+	Output Width	Kimenet szélessége
+	Output Height	Kimenet magassága
+	Mirror Edges	Élek tükrözése

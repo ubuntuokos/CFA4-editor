@@ -6236,3 +6236,10 @@
 	Conversion	変換
 	Rectangular to Polar	直交座標から極座標へ
 	Polar to Rectangular	極座標から直交座標へ
+	Motion Tile	モーションタイル
+	Tile Center	タイルの中心
+	Tile Width	タイルの幅
+	Tile Height	タイルの高さ
+	Output Width	出力の幅
+	Output Height	出力の高さ
+	Mirror Edges	エッジをミラー

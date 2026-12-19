@@ -359,6 +359,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
+        "motion_tile" => motion_tile(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
         "polar_coordinates" => polar_coordinates(img, e, cx),
         "radial_zoom_blur" => radial_blur(img, e, cx),
@@ -1145,6 +1146,51 @@ pub(crate) fn channel_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>)
                     *c *= v;
                 }
             }
+        }
+    });
+}
+
+/// Motion Tile (B6 H-13, own code): the source rectangle of `Tile Width` × `Tile Height` (percent of the
+/// layer, centred on `Tile Center`) is repeated over the output area of `Output Width` × `Output Height`
+/// (percent of the layer, centred on the layer); outside the output area the layer is transparent. `Mirror
+/// Edges` flips every other tile so the seams are continuous. Modulo sampling per pixel, bilinear taps,
+/// clamped to the layer; non-finite or non-positive sizes fall back to the defaults.
+pub(crate) fn motion_tile(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    if img.w == 0 || img.h == 0 {
+        return;
+    }
+    let pct = |id: &str, lo: f32, d: f32| {
+        let v = f(e, id, cx);
+        (if v.is_finite() { v.clamp(lo, 1000.0) } else { d }) / 100.0
+    };
+    let (wf, hf) = (img.w as f32, img.h as f32);
+    let (tw, th) = ((pct("tile_w", 1.0, 100.0) * wf).max(1.0), (pct("tile_h", 1.0, 100.0) * hf).max(1.0));
+    let (ow, oh) = (pct("out_w", 0.0, 100.0) * wf, pct("out_h", 0.0, 100.0) * hf);
+    let c = point(e, "center", cx, img);
+    let (tx, ty) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (wf / 2.0, hf / 2.0) };
+    let mirror = b(e, "mirror");
+    let (mx, my) = (wf / 2.0, hf / 2.0);
+    let fold = |u: f32| {
+        if mirror {
+            let t = u.rem_euclid(2.0);
+            if t > 1.0 { 2.0 - t } else { t }
+        } else {
+            u.rem_euclid(1.0)
+        }
+    };
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let out = if (px - mx).abs() > ow / 2.0 || (py - my).abs() > oh / 2.0 {
+                [0.0; 4]
+            } else {
+                let (u, v) = ((px - tx) / tw + 0.5, (py - ty) / th + 0.5);
+                let (sx, sy) = (tx + (fold(u) - 0.5) * tw, ty + (fold(v) - 0.5) * th);
+                if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { [0.0; 4] }
+            };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
         }
     });
 }

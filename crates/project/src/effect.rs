@@ -301,6 +301,7 @@ pub const CFA4_OWN: &[&str] = &[
     "translucent_key",
     "matte_refine",
     "six_point_pin",
+    "motion_tile",
     "tone_map",
     "film_gate",
     "particles",
@@ -981,6 +982,19 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video("mirror", "Mirror", DISTORT, vec![pt("center", "Reflection Center", f64::NAN, f64::NAN), ang("angle", "Reflection Angle", 0.0)]),
+        video(
+            "motion_tile",
+            "Motion Tile",
+            STYLIZE,
+            vec![
+                pt("center", "Tile Center", f64::NAN, f64::NAN),
+                fs("tile_w", "Tile Width", 100.0, (1.0, 1000.0), (1.0, 400.0), "%", 0),
+                fs("tile_h", "Tile Height", 100.0, (1.0, 1000.0), (1.0, 400.0), "%", 0),
+                fs("out_w", "Output Width", 100.0, (0.0, 1000.0), (0.0, 400.0), "%", 0),
+                fs("out_h", "Output Height", 100.0, (0.0, 1000.0), (0.0, 400.0), "%", 0),
+                b("mirror", "Mirror Edges", false),
+            ],
+        ),
         video("offset", "Offset", TRANSFORM, vec![pt("shift", "Shift Center To", f64::NAN, f64::NAN), f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%")]),
         video(
             "lens_distortion",
