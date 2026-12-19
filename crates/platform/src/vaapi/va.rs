@@ -17,6 +17,7 @@ use cfa4_frame::VideoFrame;
 use libloading::Library;
 
 use super::Accel;
+use super::encode_caps::{self, EncodeCaps};
 use super::ffi::{self, VAConfigAttrib, VAImage, VAImageFormat, VASurfaceID};
 use crate::biplanar::{self, Biplanar, Geometry};
 
@@ -31,6 +32,8 @@ struct Api {
     set_info_callback: ffi::vaSetInfoCallback,
     set_error_callback: ffi::vaSetErrorCallback,
     get_config_attributes: ffi::vaGetConfigAttributes,
+    query_config_entrypoints: ffi::vaQueryConfigEntrypoints,
+    max_num_entrypoints: ffi::vaMaxNumEntrypoints,
     create_config: ffi::vaCreateConfig,
     destroy_config: ffi::vaDestroyConfig,
     create_surfaces: ffi::vaCreateSurfaces,
@@ -81,6 +84,8 @@ fn load() -> Result<Api, String> {
         set_info_callback: sym!(va, vaSetInfoCallback),
         set_error_callback: sym!(va, vaSetErrorCallback),
         get_config_attributes: sym!(va, vaGetConfigAttributes),
+        query_config_entrypoints: sym!(va, vaQueryConfigEntrypoints),
+        max_num_entrypoints: sym!(va, vaMaxNumEntrypoints),
         create_config: sym!(va, vaCreateConfig),
         destroy_config: sym!(va, vaDestroyConfig),
         create_surfaces: sym!(va, vaCreateSurfaces),
@@ -219,6 +224,31 @@ impl Display {
     /// The driver's description ("Intel iHD driver …").
     pub fn vendor(&self) -> &str {
         &self.vendor
+    }
+
+    /// What the driver encodes for `profile` (ADR 0004 phase 3): the encode entry point, rate
+    /// control, packed headers and limits, or why it cannot.
+    pub fn encode_caps(&self, profile: ffi::VAProfile) -> Result<EncodeCaps, String> {
+        // SAFETY: `dpy` is an initialised display.
+        let max = unsafe { (self.api.max_num_entrypoints)(self.dpy) };
+        let max = usize::try_from(max).ok().filter(|n| (1..=64).contains(n)).ok_or_else(|| format!("vaMaxNumEntrypoints: {max}"))?;
+        let mut entrypoints = vec![0 as ffi::VAEntrypoint; max];
+        let mut n: c_int = 0;
+        // SAFETY: `entrypoints` has room for the `max` entry points libva may write, `n` is a live local.
+        let st = unsafe { (self.api.query_config_entrypoints)(self.dpy, profile, entrypoints.as_mut_ptr(), &mut n) };
+        if st == ffi::VA_STATUS_ERROR_UNSUPPORTED_PROFILE {
+            return Err("the driver does not know this profile".into());
+        }
+        self.check(st, "vaQueryConfigEntrypoints")?;
+        entrypoints.truncate(usize::try_from(n).unwrap_or(0).min(max));
+        EncodeCaps::from_driver(&entrypoints, |entry| {
+            let mut attribs: Vec<VAConfigAttrib> = encode_caps::ASKED.iter().map(|&type_| VAConfigAttrib { type_, value: 0 }).collect();
+            let count = c_int::try_from(attribs.len()).unwrap_or(0);
+            // SAFETY: `attribs` holds `count` initialised attributes that libva fills in.
+            let st = unsafe { (self.api.get_config_attributes)(self.dpy, profile, entry, attribs.as_mut_ptr(), count) };
+            self.check(st, "vaGetConfigAttributes")?;
+            Ok(attribs)
+        })
     }
 
     fn check(&self, st: ffi::VAStatus, what: &str) -> Result<(), String> {
@@ -582,4 +612,10 @@ pub fn probe() -> &'static Result<String, String> {
     static PROBE: OnceLock<Result<String, String>> = OnceLock::new();
     // the display opened to answer is the one sessions share
     PROBE.get_or_init(|| shared().map(|d| d.vendor().to_string()))
+}
+
+/// What the shared display's driver encodes for `profile` (a `VAProfile*` constant), or why it
+/// cannot; opens the display on first use like [`probe`].
+pub fn encode_capabilities(profile: ffi::VAProfile) -> Result<EncodeCaps, String> {
+    shared()?.encode_caps(profile)
 }
