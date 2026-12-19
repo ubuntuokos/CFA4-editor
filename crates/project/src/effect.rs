@@ -296,6 +296,7 @@ pub const CFA4_OWN: &[&str] = &[
     "radial_zoom_blur",
     "box_blur",
     "fractal_noise",
+    "glow_bloom",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -697,6 +698,17 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("brightness", "Brightness", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 0),
                 f("evolution", "Evolution", 0.0, -10000.0, 10000.0, ""),
                 f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%"),
+            ],
+        ),
+        video(
+            "glow_bloom",
+            "Glow",
+            STYLIZE,
+            vec![
+                fs("threshold", "Threshold", 60.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("radius", "Glow Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 500.0), (0.0, 300.0), "%", 0),
+                b("glow_only", "Glow Only", false),
             ],
         ),
         video(

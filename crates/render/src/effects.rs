@@ -363,6 +363,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "radial_zoom_blur" => radial_blur(img, e, cx),
         "box_blur" => box_blur_effect(img, e, cx),
         "fractal_noise" => fractal_noise(img, e, cx),
+        "glow_bloom" => glow(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1341,6 +1342,53 @@ pub(crate) fn fractal_noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>)
                 p[c] = p[c] + (g * a - p[c]) * (1.0 - blend);
             }
         }
+    });
+}
+
+/// Glow (B6 H-10, own code): the part of the picture brighter than `Threshold` (display luma, soft knee of
+/// 10 % of the range) is blurred by `Glow Radius` (Gaussian) and added back, scaled by `Intensity`; `Glow
+/// Only` shows just the glow. The glow adds light and coverage (premultiplied add, alpha capped at 1), so
+/// it spreads past the layer's edge. Linear light, no state between frames.
+pub(crate) fn glow(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let th = fin("threshold", 0.0, 100.0, 60.0) / 100.0;
+    let radius = fin("radius", 0.0, 500.0, 20.0) * cx.px_scale;
+    let k = fin("intensity", 0.0, 500.0, 100.0) / 100.0;
+    let only = b(e, "glow_only");
+    if img.w == 0 || img.h == 0 || k <= 0.0 {
+        if only {
+            img.px.iter_mut().for_each(|v| *v = 0.0);
+        }
+        return;
+    }
+    let knee = 0.1f32;
+    let mut hi = img.clone();
+    hi.px.par_chunks_mut(4).for_each(|p| {
+        let a = p[3];
+        if a <= 0.0 {
+            p.fill(0.0);
+            return;
+        }
+        let l = enc([luma709(p[0] / a, p[1] / a, p[2] / a); 3])[0];
+        let t = ((l - (th - knee)) / (2.0 * knee)).clamp(0.0, 1.0);
+        let w = t * t * (3.0 - 2.0 * t);
+        for v in p.iter_mut() {
+            *v *= w;
+        }
+    });
+    if radius > 0.3 {
+        gaussian(&mut hi, radius, radius, false);
+    }
+    img.px.par_chunks_mut(4).zip(hi.px.par_chunks(4)).for_each(|(p, g)| {
+        for i in 0..4 {
+            let base = if only { 0.0 } else { p[i] };
+            let v = base + g[i] * k;
+            p[i] = if v.is_finite() { v.max(0.0) } else { 0.0 };
+        }
+        p[3] = p[3].min(1.0);
     });
 }
 

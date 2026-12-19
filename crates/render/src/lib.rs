@@ -902,6 +902,8 @@ mod displacement_map_tests;
 #[cfg(test)]
 mod fractal_noise_tests;
 #[cfg(test)]
+mod glow_tests;
+#[cfg(test)]
 mod hsl_qualifier_tests;
 #[cfg(test)]
 mod inner_outer_tests;
