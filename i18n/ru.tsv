@@ -6144,3 +6144,6 @@
 	Log level	Уровень журнала
 	Logs and Diagnostics	Журналы и диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Движок записывает журнал в папку Logs каталога данных, по одному файлу в день, хранится 14 дней. Переменная окружения RUST_LOG, если она задана, переопределяет этот уровень.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страница {page}: у перехода “{name}” нет параметра “{param}”; он пропущен
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страница {page}: переход “{name}”: “{param}” не может быть “{value}”; остаётся значение по умолчанию
+	page {page}: transition “{name}”: only the first {count} parameters are read	страница {page}: переход “{name}”: читаются только первые {count} параметров

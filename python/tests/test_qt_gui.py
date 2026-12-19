@@ -15289,6 +15289,10 @@ def test_credits_page_look_texts(monkeypatch):
     assert transition_text(None) == "" and transition_text([]) == ""
     assert transition_text({"effect": "cross_dissolve", "duration": TICKS_PER_SECOND // 2}) == "Dissolve, 0:00.5"
     assert transition_text({"effect": "iris_round", "duration": TICKS_PER_SECOND}) == "iris round, 0:01.0"
+    # F10-C20c: a Text Reveal shows what it types; a bad params value is ignored
+    text_reveal = {"effect": "text_reveal", "duration": TICKS_PER_SECOND, "params": {"text": "CAST"}}
+    assert transition_text(text_reveal) == "Text Reveal “CAST”, 0:01.0"
+    assert transition_text({"effect": "mask_reveal", "duration": TICKS_PER_SECOND, "params": [1]}) == "Mask Reveal, 0:01.0"
     on_bg = issue_text({"code": "low-contrast", "values": {"text": "A", "ratio": "1.2", "against": "background"}})
     on_black = issue_text({"code": "low-contrast", "values": {"text": "A", "ratio": "1.2", "against": "black"}})
     assert "background" in on_bg and "black" in on_black
@@ -15296,6 +15300,7 @@ def test_credits_page_look_texts(monkeypatch):
     try:
         assert background_text({"kind": "gradient", "opacity": 12.5}) == "Színátmenet (12,5 %)"
         assert transition_text({"effect": "push", "duration": TICKS_PER_SECOND}) == "Tolás, 0:01,0"
+        assert transition_text(text_reveal) == "Szöveges feltárás “CAST”, 0:01,0"
     finally:
         i18n.TR.set_language("en")
 

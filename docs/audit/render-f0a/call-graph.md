@@ -234,7 +234,7 @@ graph LR
 | `cfa4-engine/credits.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/credits.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-engine/credits.rs` | `cfa4-media` | `open_path`, `still` |
-| `cfa4-engine/credits.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `GraphicMeta`, `ItemKind`, `Label`, `Project`, `Track`, `TrackId`, `TrackItem`, `TrackKind`, `Transition`, `TransitionId`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `vtransition` |
+| `cfa4-engine/credits.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `GraphicMeta`, `ItemKind`, `Label`, `Param`, `ParamValue`, `Project`, `Track`, `TrackId`, `TrackItem`, `TrackKind`, `Transition`, `TransitionId`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `vtransition` |
 | `cfa4-engine/credits.rs` | `cfa4-render` | `SourceProvider`, `audio`, `graphic_clip`, `image` |
 | `cfa4-engine/credits.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `TimeRange` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-export` | `DcpAspect`, `DcpStereo`, `dcp_export_rate`, `export_range` |

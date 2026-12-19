@@ -6164,3 +6164,6 @@ export.summary	Low	žema
 	Log level	Žurnalo lygis
 	Logs and Diagnostics	Žurnalai ir diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis žurnalą rašo į duomenų katalogo aplanką Logs, po vieną failą per dieną, saugoma 14 dienų. Jei nustatytas aplinkos kintamasis RUST_LOG, jis pakeičia šį lygį.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page} puslapis: perėjimas “{name}” neturi parametro “{param}”; jis praleidžiamas
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page} puslapis: perėjimas “{name}”: “{param}” negali būti “{value}”; lieka numatytoji reikšmė
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page} puslapis: perėjimas “{name}”: skaitomi tik pirmieji {count} parametrai

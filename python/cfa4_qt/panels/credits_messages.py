@@ -57,6 +57,13 @@ NOTES: tuple[tuple[re.Pattern[str], str], ...] = (
     (_p(r"page (?P<page>\d+): the transition needs the pages to touch \(page gap 0\); it is left out"),
      N_("page {page}: the transition needs the pages to touch (page gap 0); it is left out")),
     (_p(r"page (?P<page>\d+): there is no transition " + V.format("name") + "; the pages cut"), N_("page {page}: there is no transition “{name}”; the pages cut")),
+    # F10-C20c: the transition's own parameters in a page style (`transitionParams`)
+    (_p(r"page (?P<page>\d+): transition " + V.format("name") + " has no parameter " + V.format("param") + "; it is left out"),
+     N_("page {page}: transition “{name}” has no parameter “{param}”; it is left out")),
+    (_p(r"page (?P<page>\d+): transition " + V.format("name") + ": " + V.format("param") + " cannot be " + V.format("value") + "; it keeps its default"),
+     N_("page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default")),
+    (_p(r"page (?P<page>\d+): transition " + V.format("name") + r": only the first (?P<count>\d+) parameters are read"),
+     N_("page {page}: transition “{name}”: only the first {count} parameters are read")),
     (_p("spine position " + V.format("value") + r" is not supported \(a pixel offset, optionally `parallel`, or `Hook N Bottom-Top dx dy` is\)"),
      N_("spine position “{value}” is not supported (a pixel offset, optionally “parallel”, or “Hook N Bottom-Top dx dy” is)")),
     (_p(r"page (?P<page>\d+): the hook reaches back further than there are spines; it hooks onto the first spine, or starts its own"),

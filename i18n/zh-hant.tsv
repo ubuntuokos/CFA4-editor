@@ -6160,3 +6160,6 @@ export.summary	Low	低
 	Log level	記錄層級
 	Logs and Diagnostics	記錄與診斷
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆寫此層級。
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 頁:轉場“{name}”沒有參數“{param}”;已略過
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 頁:轉場“{name}”:“{param}”不能是“{value}”;保留預設值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 頁:轉場“{name}”:只讀取前 {count} 個參數

@@ -6170,3 +6170,6 @@
 	Log level	ログレベル
 	Logs and Diagnostics	ログと診断
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	ページ{page}:トランジション“{name}”にパラメーター“{param}”はありません。省略されます
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	ページ{page}:トランジション“{name}”:“{param}”を“{value}”にはできません。既定値のままです
+	page {page}: transition “{name}”: only the first {count} parameters are read	ページ{page}:トランジション“{name}”:最初の{count}個のパラメーターだけが読み込まれます

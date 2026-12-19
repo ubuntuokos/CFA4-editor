@@ -6161,3 +6161,6 @@ export.summary	Low	laag
 	Log level	Logniveau
 	Logs and Diagnostics	Logboeken en diagnostiek
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	De engine schrijft zijn logboek naar de map Logs in de gegevensmap, één bestand per dag, 14 dagen bewaard. De omgevingsvariabele RUST_LOG overschrijft dit niveau als die is ingesteld.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: overgang “{name}” heeft geen parameter “{param}”; die wordt weggelaten
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: overgang “{name}”: “{param}” kan niet “{value}” zijn; de standaardwaarde blijft
+	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: overgang “{name}”: alleen de eerste {count} parameters worden gelezen

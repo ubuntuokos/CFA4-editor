@@ -6159,3 +6159,6 @@
 	Log level	日志级别
 	Logs and Diagnostics	日志与诊断
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 页:过渡“{name}”没有参数“{param}”;已忽略
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 页:过渡“{name}”:“{param}”不能为“{value}”;保留默认值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 页:过渡“{name}”:只读取前 {count} 个参数

@@ -6161,3 +6161,6 @@ export.summary	Low	thấp
 	Log level	Mức nhật ký
 	Logs and Diagnostics	Nhật ký và chẩn đoán
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Bộ máy ghi nhật ký vào thư mục Logs của thư mục dữ liệu, mỗi ngày một tệp, giữ trong 14 ngày. Biến môi trường RUST_LOG, nếu được đặt, sẽ ghi đè mức này.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	trang {page}: chuyển cảnh “{name}” không có tham số “{param}”; bị bỏ qua
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	trang {page}: chuyển cảnh “{name}”: “{param}” không thể là “{value}”; giữ giá trị mặc định
+	page {page}: transition “{name}”: only the first {count} parameters are read	trang {page}: chuyển cảnh “{name}”: chỉ đọc {count} tham số đầu tiên

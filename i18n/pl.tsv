@@ -6161,3 +6161,6 @@ export.summary	Low	niska
 	Log level	Poziom dziennika
 	Logs and Diagnostics	Dzienniki i diagnostyka
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Silnik zapisuje dziennik w folderze Logs katalogu danych, jeden plik dziennie, przechowywany przez 14 dni. Zmienna środowiskowa RUST_LOG, jeśli jest ustawiona, zastępuje ten poziom.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strona {page}: przejście “{name}” nie ma parametru “{param}”; zostaje pominięty
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strona {page}: przejście “{name}”: “{param}” nie może mieć wartości “{value}”; zostaje wartość domyślna
+	page {page}: transition “{name}”: only the first {count} parameters are read	strona {page}: przejście “{name}”: odczytywanych jest tylko pierwszych {count} parametrów

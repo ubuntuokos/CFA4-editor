@@ -6141,3 +6141,6 @@ export.summary	Low	తక్కువ
 	The clip changed: find clips again	క్లిప్ మారింది: మళ్లీ క్లిప్‌లను వెతకండి
 	Suggest Quick Clips	త్వరిత క్లిప్‌లను సూచించు
 	Use Clip Suggestion	క్లిప్ సూచనను ఉపయోగించు
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
+	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి

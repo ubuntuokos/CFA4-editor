@@ -6166,3 +6166,6 @@
 	Log level	Niveau de journalisation
 	Logs and Diagnostics	Journaux et diagnostic
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	page {page} : la transition “{name}” n’a pas de paramètre “{param}” ; il est ignoré
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	page {page} : transition “{name}” : “{param}” ne peut pas valoir “{value}” ; il garde sa valeur par défaut
+	page {page}: transition “{name}”: only the first {count} parameters are read	page {page} : transition “{name}” : seuls les {count} premiers paramètres sont lus

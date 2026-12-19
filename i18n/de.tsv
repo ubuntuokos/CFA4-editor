@@ -6168,3 +6168,6 @@
 	Log level	Protokollstufe
 	Logs and Diagnostics	Protokolle und Diagnose
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Die Engine schreibt ihr Protokoll in den Ordner Logs des Datenverzeichnisses, eine Datei pro Tag, 14 Tage lang aufbewahrt. Die Umgebungsvariable RUST_LOG überschreibt diese Stufe, wenn sie gesetzt ist.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	Seite {page}: Der Übergang “{name}” hat keinen Parameter “{param}”; er wird ausgelassen
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	Seite {page}: Übergang “{name}”: “{param}” kann nicht “{value}” sein; er behält seinen Standardwert
+	page {page}: transition “{name}”: only the first {count} parameters are read	Seite {page}: Übergang “{name}”: Nur die ersten {count} Parameter werden gelesen

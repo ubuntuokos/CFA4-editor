@@ -6171,3 +6171,6 @@
 	Log level	Nível de registro
 	Logs and Diagnostics	Registros e diagnóstico
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	O motor grava seu registro na pasta Logs do diretório de dados, um arquivo por dia, mantido por 14 dias. A variável de ambiente RUST_LOG, quando definida, substitui este nível.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	página {page}: a transição “{name}” não tem o parâmetro “{param}”; ele é ignorado
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	página {page}: transição “{name}”: “{param}” não pode ser “{value}”; mantém o valor padrão
+	page {page}: transition “{name}”: only the first {count} parameters are read	página {page}: transição “{name}”: só os primeiros {count} parâmetros são lidos

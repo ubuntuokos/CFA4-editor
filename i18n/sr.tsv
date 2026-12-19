@@ -6161,3 +6161,6 @@ export.summary	Low	низак
 	Log level	Ниво дневника
 	Logs and Diagnostics	Дневници и дијагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Језгро уписује свој дневник у фасциклу Logs у директоријуму података, једна датотека дневно, чува се 14 дана. Променљива окружења RUST_LOG, ако је постављена, надјачава овај ниво.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страна {page}: прелаз “{name}” нема параметар “{param}”; изоставља се
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страна {page}: прелаз “{name}”: “{param}” не може бити “{value}”; задржава подразумевану вредност
+	page {page}: transition “{name}”: only the first {count} parameters are read	страна {page}: прелаз “{name}”: чита се само првих {count} параметара

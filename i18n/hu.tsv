@@ -6442,3 +6442,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Information	Információ
 	Debugging	Hibakeresés
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	A motor a naplóját az adatmappa Logs mappájába írja, naponta egy fájlba, 14 napig megőrizve. A RUST_LOG környezeti változó, ha meg van adva, felülírja ezt a szintet.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}. oldal: a(z) “{name}” átmenetnek nincs “{param}” paramétere; kimarad
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}. oldal: “{name}” átmenet: a(z) “{param}” nem lehet “{value}”; az alapértéke marad
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}. oldal: “{name}” átmenet: csak az első {count} paraméter számít

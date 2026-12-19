@@ -6163,3 +6163,6 @@ export.summary	Low	lav
 	Log level	Logniveau
 	Logs and Diagnostics	Logge og diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	side {page}: overgangen “{name}” har ingen parameter “{param}”; den udelades
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	side {page}: overgang “{name}”: “{param}” kan ikke være “{value}”; den beholder sin standardværdi
+	page {page}: transition “{name}”: only the first {count} parameters are read	side {page}: overgang “{name}”: kun de første {count} parametre læses

@@ -6162,3 +6162,6 @@ export.summary	Low	düşük
 	Log level	Günlük düzeyi
 	Logs and Diagnostics	Günlükler ve tanılama
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlanmışsa bu düzeyi geçersiz kılar.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sayfa {page}: “{name}” geçişinin “{param}” parametresi yok; atlanıyor
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sayfa {page}: “{name}” geçişi: “{param}” “{value}” olamaz; varsayılan değeri kalır
+	page {page}: transition “{name}”: only the first {count} parameters are read	sayfa {page}: “{name}” geçişi: yalnızca ilk {count} parametre okunur

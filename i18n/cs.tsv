@@ -6161,3 +6161,6 @@ export.summary	Low	nízká
 	Log level	Úroveň protokolu
 	Logs and Diagnostics	Protokoly a diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: přechod “{name}” nemá parametr “{param}”; vynechává se
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: přechod “{name}”: “{param}” nemůže být “{value}”; ponechává výchozí hodnotu
+	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: přechod “{name}”: čte se jen prvních {count} parametrů

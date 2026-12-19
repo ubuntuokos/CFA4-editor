@@ -6164,3 +6164,6 @@ export.summary	Low	დაბალი
 	Log level	ჟურნალის დონე
 	Logs and Diagnostics	ჟურნალები და დიაგნოსტიკა
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა ჟურნალს წერს მონაცემთა დირექტორიის Logs საქაღალდეში, დღეში ერთ ფაილად, 14 დღით ინახება. თუ დაყენებულია გარემოს ცვლადი RUST_LOG, ის ამ დონეს ცვლის.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	გვერდი {page}: გადასვლას “{name}” არ აქვს პარამეტრი “{param}”; გამოტოვებულია
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	გვერდი {page}: გადასვლა “{name}”: “{param}” ვერ იქნება “{value}”; რჩება ნაგულისხმევი
+	page {page}: transition “{name}”: only the first {count} parameters are read	გვერდი {page}: გადასვლა “{name}”: იკითხება მხოლოდ პირველი {count} პარამეტრი

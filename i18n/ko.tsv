@@ -6155,3 +6155,6 @@
 	Log level	로그 수준
 	Logs and Diagnostics	로그 및 진단
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	엔진은 로그를 데이터 디렉터리의 Logs 폴더에 하루에 파일 하나씩 기록하며 14일간 보관합니다. 환경 변수 RUST_LOG가 설정되어 있으면 이 수준보다 우선합니다.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}페이지: 전환 “{name}”에 매개변수 “{param}”가 없습니다. 생략됩니다
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}페이지: 전환 “{name}”: “{param}”는 “{value}”일 수 없습니다. 기본값을 유지합니다
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}페이지: 전환 “{name}”: 처음 {count}개의 매개변수만 읽습니다

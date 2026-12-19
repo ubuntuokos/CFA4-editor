@@ -63,7 +63,22 @@ BEHAVIOURS = {
 }
 BACKGROUNDS = {"color": N_("Color"), "gradient": N_("Gradient"), "image": N_("Picture: {file}"), "video": N_("Video: {file}")}
 LOOPED_VIDEO = N_("Looped video: {file}")
-TRANSITIONS = {"cross_dissolve": N_("Dissolve"), "push": N_("Push"), "slide": N_("Slide"), "wipe": N_("Wipe"), "dip_to_black": N_("Dip to Black")}
+TRANSITIONS = {
+    "cross_dissolve": N_("Dissolve"),
+    "push": N_("Push"),
+    "slide": N_("Slide"),
+    "wipe": N_("Wipe"),
+    "dip_to_black": N_("Dip to Black"),
+    # F10-C20c: the light, blur, camera, mask and typographic transitions a page style names
+    "flash": N_("Flash"),
+    "light_leak": N_("Light Leak"),
+    "glow": N_("Glow"),
+    "blur_dissolve": N_("Blur Dissolve"),
+    "cross_zoom": N_("Cross Zoom"),
+    "motion_camera": N_("Motion Camera"),
+    "mask_reveal": N_("Mask Reveal"),
+    "text_reveal": N_("Text Reveal"),
+}
 PREVIEW_WIDTH = 480
 # The engine's checks (crates/credits/src/validate.rs), worded from their code and values.
 ISSUE_TEXT = {
@@ -135,6 +150,11 @@ def transition_text(tr_: Any) -> str:
         return ""
     effect = str(tr_.get("effect") or "")
     name = tr(TRANSITIONS[effect]) if effect in TRANSITIONS else effect.replace("_", " ")
+    params = tr_.get("params")
+    text = params.get("text") if isinstance(params, dict) else None
+    if isinstance(text, str) and text.strip():
+        # the typed text of a Text Reveal (F10-C20c)
+        name = f"{name} “{text.strip()}”"
     return f"{name}, {format_seconds(tr_.get('duration'))}"
 
 

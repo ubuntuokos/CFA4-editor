@@ -6163,3 +6163,6 @@ export.summary	Low	төмен
 	Log level	Журнал деңгейі
 	Logs and Diagnostics	Журналдар және диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер каталогының Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, ол осы деңгейді басып тастайды.
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}-бет: “{name}” өтуінде “{param}” параметрі жоқ; ол өткізіліп жіберіледі
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}-бет: “{name}” өтуі: “{param}” мәні “{value}” бола алмайды; әдепкі мәні қалады
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}-бет: “{name}” өтуі: тек алғашқы {count} параметр оқылады
