@@ -31,6 +31,7 @@ pub mod mosh;
 pub mod multicam;
 pub mod offline;
 pub mod plan;
+pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
@@ -891,7 +892,11 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod channel_matte_tests;
+#[cfg(test)]
 mod difference_tests;
+#[cfg(test)]
+mod displacement_map_tests;
 #[cfg(test)]
 mod hsl_qualifier_tests;
 #[cfg(test)]

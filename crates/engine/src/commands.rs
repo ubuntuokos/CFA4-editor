@@ -56,7 +56,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
-pub const HUMAN_ONLY: &[&str] = &["expr.approve", "expr.revoke", "ai.job.approve"];
+pub const HUMAN_ONLY: &[&str] = &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "ai.job.approve"];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -4188,6 +4188,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::masks::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
@@ -5195,6 +5196,7 @@ fn select_effect(s: &mut Session, p: &Value) -> Result<Value> {
     .ok_or_else(|| bad(CMD, "no such effect on clip"))?;
     s.state.selected_effect = crate::EffectSel::of(clip, &it.effects, effect);
     s.state.selected_mask = None;
+    s.state.selected_transition_mask = None;
     Ok(Value::Null)
 }
 
@@ -5496,6 +5498,16 @@ fn inspect_transition(s: &Session, p: &Value) -> Result<Value> {
         "b": clip(x.to),
         "playhead": s.playhead().0,
         "params": params,
+        // Mask Reveal's own masks (F10-C20a), edited with `masks.*` and `"transition"`
+        "takesMasks": cfa4_project::vtransition::MASKED_TRANSITIONS.contains(&x.effect.effect.as_str()),
+        "masks": x.effect.masks.iter().enumerate().map(|(k, m)| json!({
+            "mask": k,
+            "name": m.name,
+            "inverted": m.inverted,
+            "feather": m.feather.f64_at(Tick::ZERO),
+            "expansion": m.expansion.f64_at(Tick::ZERO),
+            "selected": s.state.selected_transition_mask == Some(crate::masks::TransitionMaskSel { transition: id, mask: k }),
+        })).collect::<Vec<_>>(),
     }))
 }
 

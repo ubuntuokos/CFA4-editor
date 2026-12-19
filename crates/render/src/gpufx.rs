@@ -153,6 +153,11 @@ pub enum FxOp {
         max_gain: f32,
         show: bool,
     },
+    /// Adaptive Sharpen ([`crate::vfx::adaptive_sharpen`], CFA4-SHADERS-001 SP2).
+    AdaptiveSharpen {
+        amount: f32,
+        limit: f32,
+    },
     /// Unsharp mask over a repeat-edge Gaussian of the given box radii (per axis).
     Unsharp {
         rx: Vec<u32>,
@@ -171,6 +176,8 @@ pub enum FxOp {
     Resample(Resample),
     HFlip,
     VFlip,
+    /// Tone Map ([`crate::vfx::tone_map`], CFA4-SHADERS-001 SP1).
+    ToneMap(crate::vfx::tone_map::ToneParams),
     /// Swap Eyes: the left and right views of an over/under (`sbs` false) or side-by-side frame
     /// trade places ([`swap_eyes_src`]).
     SwapEyes {
@@ -496,11 +503,13 @@ pub const GPU_EFFECTS: &[&str] = &[
     "directional_blur_legacy",
     "sharpen",
     "unsharp_mask",
+    "adaptive_sharpen",
     "crop",
     "edge_feather",
     "transform",
     "horizontal_flip",
     "vertical_flip",
+    "tone_map",
     "stereo_swap_eyes",
     "stereo_to_2d",
     "stereo_parallax",
@@ -1150,6 +1159,7 @@ impl FxOp {
                 let (rx, ry) = gaussian_boxes(w, h, r, r);
                 FxOp::Unsharp { rx, ry, amount: f(e, "amount", cx) / 100.0, threshold: 0.0 }
             }
+            "adaptive_sharpen" => return crate::vfx::adaptive_sharpen::eval(e, cx),
             "unsharp_mask" => {
                 let r = f(e, "radius", cx) * cx.px_scale;
                 let (rx, ry) = gaussian_boxes(w, h, r, r);
@@ -1204,6 +1214,7 @@ impl FxOp {
             }
             "horizontal_flip" => FxOp::HFlip,
             "vertical_flip" => FxOp::VFlip,
+            "tone_map" => return crate::vfx::tone_map::eval(e, cx),
             "stereo_swap_eyes" => FxOp::SwapEyes { sbs: choice(e, "frame_layout") == 1 },
             "skin_smoothing" => {
                 let r = (f(e, "radius", cx) * cx.px_scale).clamp(0.0, 500.0);
@@ -1554,6 +1565,7 @@ impl FxOp {
             FxOp::Duotone { sh, hi, k, g, blend } => fin(sh) && fin(hi) && fin(&[*k, *g, *blend]),
             FxOp::GradientMap { sh, mid, hi, m, blend } => fin(sh) && fin(mid) && fin(hi) && fin(&[*m, *blend]) && *m > 0.0 && *m < 1.0,
             FxOp::NightVision { tint, gain, noise, vignette, .. } => fin(tint) && fin(&[*gain, *noise, *vignette]),
+            FxOp::ToneMap(t) => t.is_finite(),
             FxOp::BlackWhite | FxOp::HFlip | FxOp::VFlip | FxOp::SwapEyes { .. } | FxOp::StereoTo2d { .. } => true,
             FxOp::StereoParallax { shift, .. } => shift.is_finite(),
             FxOp::QuickGlitch { prob, .. } => prob.is_finite(),
@@ -1572,6 +1584,7 @@ impl FxOp {
             FxOp::Gaussian { .. } => true,
             FxOp::DirectionalBlur { dx, dy, .. } => fin(&[*dx, *dy]),
             FxOp::Unsharp { amount, threshold, .. } => fin(&[*amount, *threshold]),
+            FxOp::AdaptiveSharpen { amount, limit } => fin(&[*amount, *limit]),
             FxOp::LowLight { k, max_gain, .. } => fin(&[*k, *max_gain]),
             FxOp::SkinSmoothing { eps, amount, keep, mask, .. } => fin(&[*eps, *amount, *keep, mask.cb, mask.cr, mask.tol, mask.soft]),
             FxOp::Crop { x0, x1, y0, y1, feather } => fin(&[*x0, *x1, *y0, *y1, *feather]),
@@ -1793,6 +1806,7 @@ impl FxOp {
             FxOp::Gaussian { rx, ry, repeat } => crate::effects::box_blur(img, rx, ry, *repeat),
             FxOp::DirectionalBlur { dx, dy, steps } => crate::effects::directional_taps(img, *dx, *dy, *steps as usize),
             FxOp::Unsharp { rx, ry, amount, threshold } => crate::effects::unsharp_boxes(img, rx, ry, *amount, *threshold),
+            FxOp::AdaptiveSharpen { amount, limit } => crate::vfx::adaptive_sharpen::apply(img, *amount, *limit),
             FxOp::SkinSmoothing { rx, ry, eps, amount, keep, mask, show } => {
                 let (amount, keep, eps, mask) = (*amount, *keep, *eps, *mask);
                 let straight = |p: &[f32]| enc(Image::unpremul([p[0], p[1], p[2], p[3]]));
@@ -1892,6 +1906,7 @@ impl FxOp {
                     a[y * w * 4..(y + 1) * w * 4].swap_with_slice(&mut bb[..w * 4]);
                 }
             }
+            FxOp::ToneMap(t) => crate::vfx::tone_map::apply(img, t),
             FxOp::SwapEyes { sbs } => {
                 let (sbs, src) = (*sbs, img.clone());
                 let (w, h) = (img.w, img.h);

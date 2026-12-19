@@ -4892,6 +4892,9 @@ export.summary	Low	დაბალი
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	გლიჩ-ბიძგი
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	ადაპტური სიმკვეთრე
+	Limit	შეზღუდვა
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	ნარჩენი
@@ -4905,6 +4908,14 @@ export.summary	Low	დაბალი
 	Kaleidoscope Mirror	კალეიდოსკოპური სარკე
 	Glitch Amount	გლიჩის სიძლიერე
 	Channel Shift	არხების წანაცვლება
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	ტონების ასახვა
+	Source Peak	წყაროს პიკი
+	Hue Preservation	ელფერის შენარჩუნება
+	Highlight Desaturation	ნათელი ტონების გაუფერულება
+	BT.2390	BT.2390
+	ACES Filmic	ACES კინემატოგრაფიული
+	Soft Filmic	რბილი კინემატოგრაფიული
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-ის აყვავება
 	Start Time (seconds)	დაწყების დრო (წამი)
@@ -6084,3 +6095,38 @@ export.summary	Low	დაბალი
 	Keep Selection	მონიშვნის შენარჩუნება
 	Remove Selection	მონიშვნის მოცილება
 	Matte View	მატის ხედი
+	Object View	ობიექტების ხედი
+	{objects} objects, {beds} bed channels	{objects} ობიექტი, {beds} ბედ არხი
+	Mask Reveal	ნიღბით გამოჩენა
+	Start Size	საწყისი ზომა
+	Expansion	გაფართოება
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	ობიექტი
+	Saliency	თვალსაჩინოობა
+	Face	სახე
+	Largest	უდიდესი
+	Leftmost	ყველაზე მარცხენა
+	Rightmost	ყველაზე მარჯვენა
+	Custom Aspect	საკუთარი პროპორცია
+	Quick Clip Split Screen	სწრაფი კლიპის გაყოფილი ეკრანი
+	Follow faces	სახეების თვალყურის დევნება
+	Auto Reframe keeps a face in the picture instead of the busiest area	ავტომატური ჩარჩოს მორგება კადრში სახეს ინარჩუნებს და არა ყველაზე დატვირთულ არეს
+	Top and bottom	ზემოთ და ქვემოთ
+	Split Screen	გაყოფილი ეკრანი
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	ორი მოსაუბრე ორ ნახევარში: არჩეული კლიპი (ორის კადრი) ან კლიპი დაკვრის კურსორის ქვეშ
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	ამ ვერსიაში სახის ამოცნობა არ არის: ავტომატური ჩარჩოს მორგება ყველაზე დატვირთულ არეს მიჰყვება
+	Face model	სახის მოდელი
+	Download the face model	სახის მოდელის ჩამოტვირთვა
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	სახის მოდელი ({kb} KB, {licence}) ჩამოტვირთული არ არის: წაიკითხეთ ლიცენზია, მიიღეთ და ჩამოტვირთეთ.
+	Downloading the face model…	მიმდინარეობს სახის მოდელის ჩამოტვირთვა…
+	The face model was downloaded.	სახის მოდელი ჩამოიტვირთა.
+	Channel Matte	არხის მატი
+	Matte Channel	მატის არხი
+	Displacement Map	გადაადგილების რუკა
+	Map	რუკა
+	Horizontal Channel	ჰორიზონტალური არხი
+	Vertical Channel	ვერტიკალური არხი
+	Edges	კიდეები
+	Clamp	შეზღუდვა
+	Wrap	გადატარება
+	Transparent	გამჭვირვალე

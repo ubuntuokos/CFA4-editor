@@ -261,6 +261,8 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "lineart",
+    "crypt",
     "alsa-announce",
     "gate",
     "hte",
@@ -359,6 +361,7 @@ const NOT_CODECS: &[&str] = &[
     "tts-text",
     "ui-egui",
     "sfx",
+    "face",
 ];
 
 /// The report: the hardware decoder found, the GStreamer backend, and one row per codec.

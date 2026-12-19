@@ -49,6 +49,7 @@ const OP_KALEIDOSCOPE: u32 = 68;
 const OP_BOX: u32 = 20;
 const OP_DIRECTIONAL: u32 = 22;
 const OP_UNSHARP: u32 = 23;
+const OP_ADAPTIVE_SHARPEN: u32 = 73;
 const OP_CROP: u32 = 24;
 const OP_RESAMPLE: u32 = 25;
 const OP_HFLIP: u32 = 26;
@@ -57,6 +58,7 @@ const OP_MIRROR: u32 = 28;
 const OP_OFFSET: u32 = 29;
 const OP_VIDEO_LIMITER: u32 = 30;
 const OP_LUMETRI: u32 = 31;
+const OP_TONE_MAP: u32 = 72;
 const OP_SWAP_EYES: u32 = 32;
 const OP_STEREO_TO_2D: u32 = 33;
 const OP_FILM_GRAIN: u32 = 34;
@@ -227,6 +229,11 @@ fn steps(op: &FxOp) -> Vec<Step> {
                 out.push(step(OP_DIRECTIONAL, [*steps, 0, 0, 0], &[*dx, *dy]));
             }
         }
+        FxOp::AdaptiveSharpen { amount, limit } => {
+            if *amount > 0.0 {
+                out.push(step(OP_ADAPTIVE_SHARPEN, [0; 4], &[*amount, *limit]));
+            }
+        }
         FxOp::Unsharp { rx, ry, amount, threshold } => {
             boxes(rx, false, true, &mut out);
             boxes(ry, true, true, &mut out);
@@ -295,6 +302,7 @@ fn steps(op: &FxOp) -> Vec<Step> {
         }
         FxOp::HFlip => out.push(step(OP_HFLIP, [0; 4], &[])),
         FxOp::VFlip => out.push(step(OP_VFLIP, [0; 4], &[])),
+        FxOp::ToneMap(t) => out.push(step(OP_TONE_MAP, [t.curve, 0, 0, 0], &[t.gain, t.white, t.smax, t.ks, t.max_lum, t.hue, t.desat])),
         FxOp::SwapEyes { sbs } => out.push(step(OP_SWAP_EYES, [*sbs as u32, 0, 0, 0], &[])),
         FxOp::StereoTo2d { sbs, right } => out.push(step(OP_STEREO_TO_2D, [*sbs as u32, *right as u32, 0, 0], &[])),
         FxOp::StereoParallax { sbs, shift, repeat } => out.push(step(OP_STEREO_PARALLAX, [*sbs as u32, *repeat as u32, 0, 0], &[*shift])),

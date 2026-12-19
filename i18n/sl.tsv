@@ -4892,6 +4892,9 @@ export.summary	Low	nizka
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Motnja s sunkom
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prilagodljivo ostrenje
+	Limit	Omejitev
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostanek
@@ -4905,6 +4908,14 @@ export.summary	Low	nizka
 	Kaleidoscope Mirror	Kalejdoskopsko zrcalo
 	Glitch Amount	Moč motnje
 	Channel Shift	Zamik kanalov
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Preslikava tonov
+	Source Peak	Vrh vira
+	Hue Preservation	Ohranjanje odtenka
+	Highlight Desaturation	Razbarvanje svetlih tonov
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmski
+	Soft Filmic	Mehki filmski
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh razcvet
 	Start Time (seconds)	Začetni čas (sekunde)
@@ -6084,3 +6095,38 @@ export.summary	Low	nizka
 	Keep Selection	Ohrani izbiro
 	Remove Selection	Odstrani izbiro
 	Matte View	Pogled mata
+	Object View	Pogled objektov
+	{objects} objects, {beds} bed channels	{objects} objektov, {beds} kanalov bed
+	Mask Reveal	Razkritje z masko
+	Start Size	Začetna velikost
+	Expansion	Razširitev
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Izrazitost
+	Face	Obraz
+	Largest	Največji
+	Leftmost	Najbolj levo
+	Rightmost	Najbolj desno
+	Custom Aspect	Razmerje po meri
+	Quick Clip Split Screen	Deljen zaslon hitrega posnetka
+	Follow faces	Sledi obrazom
+	Auto Reframe keeps a face in the picture instead of the busiest area	Samodejno preokvirjanje ohrani obraz v sliki namesto najbolj živahnega območja
+	Top and bottom	Zgoraj in spodaj
+	Split Screen	Deljen zaslon
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva govorca v dveh polovicah: izbrani posnetek (dvojni kader) ali posnetek pod predvajalno glavo
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ta različica nima zaznavanja obrazov: samodejno preokvirjanje sledi najbolj živahnemu območju
+	Face model	Model obrazov
+	Download the face model	Prenesi model obrazov
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obrazov ({kb} KB, {licence}) ni prenesen: preberi licenco, jo sprejmi in ga prenesi.
+	Downloading the face model…	Prenašanje modela obrazov…
+	The face model was downloaded.	Model obrazov je prenesen.
+	Channel Matte	Kanalna maska
+	Matte Channel	Kanal maske
+	Displacement Map	Zemljevid premika
+	Map	Zemljevid
+	Horizontal Channel	Vodoravni kanal
+	Vertical Channel	Navpični kanal
+	Edges	Robovi
+	Clamp	Omeji
+	Wrap	Ovij
+	Transparent	Prozorno

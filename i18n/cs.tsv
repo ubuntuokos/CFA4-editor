@@ -4889,6 +4889,9 @@ export.summary	Low	nízká
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptivní doostření
+	Limit	Omezení
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reziduum
@@ -4902,6 +4905,14 @@ export.summary	Low	nízká
 	Kaleidoscope Mirror	Kaleidoskopické zrcadlo
 	Glitch Amount	Míra glitche
 	Channel Shift	Posun kanálů
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapování tónů
+	Source Peak	Špička zdroje
+	Hue Preservation	Zachování odstínu
+	Highlight Desaturation	Odbarvení světel
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmový
+	Soft Filmic	Měkký filmový
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh rozkvět
 	Start Time (seconds)	Čas začátku (sekundy)
@@ -6081,3 +6092,38 @@ export.summary	Low	nízká
 	Keep Selection	Ponechat výběr
 	Remove Selection	Odebrat výběr
 	Matte View	Zobrazení podkladu
+	Object View	Zobrazení objektů
+	{objects} objects, {beds} bed channels	{objects} objektů, {beds} kanálů bedu
+	Mask Reveal	Odhalení maskou
+	Start Size	Počáteční velikost
+	Expansion	Rozšíření
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objekt
+	Saliency	Výraznost
+	Face	Obličej
+	Largest	Největší
+	Leftmost	Nejvíce vlevo
+	Rightmost	Nejvíce vpravo
+	Custom Aspect	Vlastní poměr stran
+	Quick Clip Split Screen	Rozdělená obrazovka rychlého klipu
+	Follow faces	Sledovat obličeje
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatické přerámování drží v záběru obličej místo nejrušnější oblasti
+	Top and bottom	Nahoře a dole
+	Split Screen	Rozdělená obrazovka
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva mluvčí ve dvou polovinách: vybraný klip (dvojzáběr) nebo klip pod přehrávací hlavou
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Tato verze nemá rozpoznávání obličejů: automatické přerámování sleduje nejrušnější oblast
+	Face model	Model obličejů
+	Download the face model	Stáhnout model obličejů
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obličejů ({kb} kB, {licence}) není stažen: přečti si licenci, přijmi ji a stáhni ho.
+	Downloading the face model…	Stahuje se model obličejů…
+	The face model was downloaded.	Model obličejů byl stažen.
+	Channel Matte	Kanálová matrice
+	Matte Channel	Kanál matrice
+	Displacement Map	Posunová mapa
+	Map	Mapa
+	Horizontal Channel	Vodorovný kanál
+	Vertical Channel	Svislý kanál
+	Edges	Okraje
+	Clamp	Oříznutí
+	Wrap	Zalomení
+	Transparent	Průhledné

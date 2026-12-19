@@ -12,7 +12,7 @@ workspace = true
 [dependencies]
 thiserror = { workspace = true }
 # zlib inflate for Matroska `ContentCompression` (mkvmerge compresses S_VOBSUB blocks by default)
-miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }

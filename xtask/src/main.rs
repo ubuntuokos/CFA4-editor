@@ -45,6 +45,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("mpegts", 0),
     ("dvd", 0),
     ("bluray", 0),
+    ("crypt", 0),
     ("st2110", 0),
     ("mpeg2v", 0),
     ("dv", 0),
@@ -188,7 +189,9 @@ const LAYERS: &[(&str, u8)] = &[
     ("captions", 2),
     ("external", 2),
     ("credits", 2),
+    ("lineart", 2), // CFA4-LINEART-001: depends on nothing (pure maths); hosted by the renderer (L3) only
     ("speech", 2),
+    ("face", 2),
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),

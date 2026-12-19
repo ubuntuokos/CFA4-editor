@@ -56,6 +56,7 @@ from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
+from .panels.object_view import ObjectViewPanel
 from .panels.sfx import SfxPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
@@ -173,7 +174,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 24  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects
+LAYOUT_VERSION = 25  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -203,6 +204,7 @@ DOCK_PLAN = (
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Sound Effects", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -376,6 +378,12 @@ class MainWindow(QMainWindow):
             mon.program_peer = self.monitor
         self.meters = AudioMetersPanel(self)
         self.meters.watch(self.monitor, self.source_monitor)
+        self.object_view = ObjectViewPanel(self)
+        for mon in (self.monitor, self.source_monitor):
+            mon.object_positions.connect(self.object_view.set_positions)
+        self.object_view.mix_changed.connect(
+            lambda: [setattr(m, "object_mix", self.object_view.mix.params()) for m in (self.monitor, self.source_monitor)]
+        )
         self.project_panel = ProjectPanel(engine, self)
         self.effects = EffectsPanel(engine, self)
         self.effects.attach_settings(self.settings)
@@ -478,6 +486,7 @@ class MainWindow(QMainWindow):
             "Task Manager": self.task_manager,
             "Recipes": self.recipes,
             "Sound Effects": self.sfx,
+            "Object View": self.object_view,
             "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
@@ -682,7 +691,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
         win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
         win.tabifyDockWidget(d["Recipes"], d["Sound Effects"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Sound Effects"], d["Object View"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Object View"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)

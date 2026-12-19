@@ -23,6 +23,9 @@ gstreamer = ["cfa4-gstreamer/gstreamer"]
 ffmpeg = ["cfa4-ffmpeg/ffmpeg"]
 # Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
 whisper = ["cfa4-engine/whisper", "cfa4-engine/speech-download"]
+# Face detection (YuNet on the CPU via tract) for Auto Reframe's Face subject and the Quick Clip
+# split screen, and the model's download (CFA4-CFA3-CREATIVE-001 0.4 §3).
+face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
 
 [dependencies]
 sha2 = { workspace = true }
@@ -67,4 +70,5 @@ wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan",
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
+cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }

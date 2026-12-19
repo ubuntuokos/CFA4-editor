@@ -60,7 +60,7 @@ class SfxPanel(QWidget):
 
     def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setObjectName("panel.Sound Effects")
+        self.setObjectName("panel.SoundEffects")
         self.engine = engine
         self.settings: QSettings | None = None
         self.folder = ""

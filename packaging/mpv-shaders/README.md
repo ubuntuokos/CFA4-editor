@@ -18,6 +18,7 @@ GPL-3.0-or-later like the rest of CFA4.
 | `cfa4-black-bar-filler.glsl` | Stretches a letterboxed (or pillarboxed) picture over the black bars, keeping the middle 1:1 and stretching the edges the most (cylinder profile). |
 | `cfa4-spot-correction.glsl` | Corrects an elliptical spot whose colour is off (a hot spot, a tinted patch): per-channel gain and offset with a soft rim. |
 | `cfa4-screenxizer-cylinder.glsl` | Spreads a normal picture over three screens: the middle on the main screen, the edges stretched over the two side screens. |
+| `cfa4-adaptive-sharpen.glsl` | Contrast-adaptive sharpening for projection (for example 2K material on a 4K projector): sharpens less where the neighbourhood already has contrast, so edges neither ring nor clip. The same filter as the editor's Blur & Sharpen ▸ Adaptive Sharpen. |
 
 ## Use
 
@@ -47,6 +48,11 @@ frame (0 to 1, origin at the top left) unless the description says otherwise.
   share of the picture shown on the main screen, `curve` 0 = linear, 1 = cylinder wrap. The shader
   keeps the frame size, so play it with the aspect ratio of the whole screen row, for example
   `--video-aspect-override=48:9 --keepaspect=no` for three 16:9 screens.
+
+- **Adaptive sharpen:** `amount` 0 = off, 1 = full strength (up to 4); `limit` 0..1 keeps each
+  pixel inside the range of its four neighbours (no ringing at the price of less bite). It
+  works on the video signal as decoded, at the source resolution (before mpv's scaler and
+  colour management).
 
 ## Tests
 

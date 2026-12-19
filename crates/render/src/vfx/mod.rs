@@ -11,6 +11,7 @@
 //! Stabilizer (frames for analysis, sequence geometry) — read it through [`FxEnv`]; without an
 //! environment (isolated tests, adjustment layers) they leave the image unchanged.
 
+pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
 mod color;
@@ -30,6 +31,7 @@ mod stylize;
 mod subspace_warp;
 mod temporal;
 mod text;
+pub(crate) mod tone_map;
 
 #[cfg(test)]
 mod tests;
@@ -43,7 +45,7 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{StabilizerPath, clear_stabilizer_cache, set_analysis_cache_dir, stabilizer_path};
+pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {

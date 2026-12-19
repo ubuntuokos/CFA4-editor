@@ -279,18 +279,24 @@ pub const STARBURST_RAYS: &[&str] = &["4", "6", "8"];
 pub const ENHANCE: &[&str] = &["Video Effects", "Enhance"];
 /// CFA4's own folder (not in Premiere's bin): digital and analogue damage looks.
 pub const GLITCH: &[&str] = &["Video Effects", "Glitch"];
+/// Tone Map: the tone curves (BT.2390, Narkowicz's ACES fit, extended Reinhard to the source peak).
+pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 /// CFA4's own Video Effects folders, which Premiere's catalogue does not have.
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
+    "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",
+    "channel_matte",
     "difference_matte",
     "inner_outer_matte",
+    "displacement_map",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
+    "tone_map",
     "film_gate",
     "particles",
     "bit_crush",
@@ -553,6 +559,13 @@ fn build_effects() -> Vec<EffectDef> {
             vec![ang("direction", "Direction", 0.0), fs("length", "Blur Length", 0.0, (0.0, 1000.0), (0.0, 20.0), "", 1)],
         ),
         video("sharpen", "Sharpen", BLUR, vec![fs("amount", "Sharpen Amount", 0.0, (0.0, 4000.0), (0.0, 100.0), "", 0)]),
+        // CFA4-SHADERS-001 SP2: contrast-adaptive sharpening (also an mpv playback shader)
+        video(
+            "adaptive_sharpen",
+            "Adaptive Sharpen",
+            BLUR,
+            vec![fs("amount", "Amount", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0), fs("limit", "Limit", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0)],
+        ),
         video(
             "unsharp_mask",
             "Unsharp Mask",
@@ -669,6 +682,19 @@ fn build_effects() -> Vec<EffectDef> {
         ),
         video("horizontal_flip", "Horizontal Flip", TRANSFORM, vec![]),
         video("vertical_flip", "Vertical Flip", TRANSFORM, vec![]),
+        // CFA4-SHADERS-001 SP1: HDR → SDR tone mapping with a choice of curve
+        video(
+            "tone_map",
+            "Tone Map",
+            COLOR_CORR,
+            vec![
+                ch("curve", "Curve", TONE_CURVES, 0),
+                fs("exposure", "Exposure", 0.0, (-8.0, 8.0), (-4.0, 4.0), "", 2),
+                fs("source_peak", "Source Peak", 1000.0, (203.0, 10_000.0), (203.0, 4000.0), "nits", 0),
+                fs("hue_preservation", "Hue Preservation", 100.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("highlight_desaturation", "Highlight Desaturation", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+            ],
+        ),
         video("stereo_swap_eyes", "Swap Eyes", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0)]),
         video("stereo_to_2d", "Stereo to 2D", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0), ch("eye", "Eye", STEREO_EYES, 0)]),
         video(
@@ -879,6 +905,19 @@ fn build_effects() -> Vec<EffectDef> {
                 f("shutter_angle", "Shutter Angle", 180.0, 0.0, 360.0, ""),
             ],
         ),
+        video(
+            "displacement_map",
+            "Displacement Map",
+            DISTORT,
+            vec![
+                ch("map", "Map", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("h_channel", "Horizontal Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 1),
+                ch("v_channel", "Vertical Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 2),
+                f("h_amount", "Horizontal Displacement", 0.0, -500.0, 500.0, "px"),
+                f("v_amount", "Vertical Displacement", 0.0, -500.0, 500.0, "px"),
+                ch("edges", "Edges", &["Clamp", "Wrap", "Transparent"], 0),
+            ],
+        ),
         video("mirror", "Mirror", DISTORT, vec![pt("center", "Reflection Center", f64::NAN, f64::NAN), ang("angle", "Reflection Angle", 0.0)]),
         video("offset", "Offset", TRANSFORM, vec![pt("shift", "Shift Center To", f64::NAN, f64::NAN), f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%")]),
         video(
@@ -1031,6 +1070,17 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),
+        video(
+            "channel_matte",
+            "Channel Matte",
+            KEYING,
+            vec![
+                ch("matte", "Matte", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("channel", "Matte Channel", &["Alpha", "Red", "Green", "Blue", "Luma"], 0),
+                b("reverse", "Reverse", false),
+                ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
         video(
             "inner_outer_matte",
             "Inner/Outer Matte",

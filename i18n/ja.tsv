@@ -4898,6 +4898,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	グリッチポップ
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	アダプティブシャープ
+	Limit	制限
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	データモッシュ
 	Residual	残差
@@ -4911,6 +4914,14 @@
 	Kaleidoscope Mirror	万華鏡ミラー
 	Glitch Amount	グリッチ量
 	Channel Shift	チャンネルずらし
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	トーンマッピング
+	Source Peak	ソースのピーク
+	Hue Preservation	色相の保持
+	Highlight Desaturation	ハイライトの彩度低下
+	BT.2390	BT.2390
+	ACES Filmic	ACES フィルミック
+	Soft Filmic	ソフトフィルミック
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	データモッシュブルーム
 	Start Time (seconds)	開始時間 (秒)
@@ -6090,3 +6101,38 @@
 	Keep Selection	選択範囲を保持
 	Remove Selection	選択範囲を削除
 	Matte View	マット表示
+	Object View	オブジェクトビュー
+	{objects} objects, {beds} bed channels	オブジェクト {objects} 個、ベッドチャンネル {beds} 個
+	Channel Matte	チャンネルマット
+	Matte Channel	マットチャンネル
+	Mask Reveal	マスクリビール
+	Start Size	開始サイズ
+	Expansion	拡張
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	被写体
+	Saliency	顕著性
+	Face	顔
+	Largest	最大
+	Leftmost	最も左
+	Rightmost	最も右
+	Custom Aspect	カスタム縦横比
+	Quick Clip Split Screen	クイッククリップの分割画面
+	Follow faces	顔を追従
+	Auto Reframe keeps a face in the picture instead of the busiest area	自動リフレームは最も動きの多い領域ではなく顔を画面内に保ちます
+	Top and bottom	上下
+	Split Screen	分割画面
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	2 つの半分に話者 2 人：選択したクリップ（ツーショット）または再生ヘッドの下のクリップ
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	このビルドには顔検出がありません：自動リフレームは最も動きの多い領域を追従します
+	Face model	顔モデル
+	Download the face model	顔モデルをダウンロード
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	顔モデル（{kb} KB、{licence}）はダウンロードされていません：ライセンスを読み、同意してからダウンロードしてください。
+	Downloading the face model…	顔モデルをダウンロード中…
+	The face model was downloaded.	顔モデルをダウンロードしました。
+	Displacement Map	ディスプレイスメントマップ
+	Map	マップ
+	Horizontal Channel	水平チャンネル
+	Vertical Channel	垂直チャンネル
+	Edges	エッジ
+	Clamp	クランプ
+	Wrap	ラップ
+	Transparent	透明

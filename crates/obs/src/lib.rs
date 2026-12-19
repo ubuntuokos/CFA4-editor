@@ -34,6 +34,7 @@ pub mod ring;
 pub mod scene;
 pub mod software;
 pub mod sources;
+pub mod sync;
 
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
