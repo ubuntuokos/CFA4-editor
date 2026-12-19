@@ -6515,3 +6515,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Output Width	Kimenet szélessége
 	Output Height	Kimenet magassága
 	Mirror Edges	Élek tükrözése
+	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása
