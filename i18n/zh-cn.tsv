@@ -6183,3 +6183,19 @@
 	Run on a volume…	在体积上运行…
 	This machine trusts this source.	此计算机信任此来源。
 	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已写入软件包：{path}（{files} 个文件）。CFA4 不会将其发送到任何地方。
+	CFA4 editor	CFA4 编辑器
+	Collecting…	正在收集…
+	Component	组件
+	Copied.	已复制。
+	Create Diagnostics Bundle…	创建诊断包…
+	Log folder: {path}	日志文件夹：{path}
+	Open Log Folder	打开日志文件夹
+	The bundle could not be written: {message}	无法写入软件包：{message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	此 CFA4 所运行的程序和库的版本。请将它们复制到错误报告中。
+	Versions	版本
+	not found on this computer	在此计算机上未找到
+	not known	未知
+	not part of this build	不属于此版本
+	Logs and Diagnostics	日志和诊断

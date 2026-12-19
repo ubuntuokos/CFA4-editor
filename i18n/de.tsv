@@ -6192,3 +6192,18 @@
 	Run on a volume…	Auf Volumen anwenden…
 	This machine trusts this source.	Dieser Rechner vertraut dieser Quelle.
 	This machine does not trust this source yet: it cannot be run here.	Dieser Rechner vertraut dieser Quelle noch nicht: Sie kann hier nicht ausgeführt werden.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket geschrieben: {path} ({files} Dateien). CFA4 sendet es nirgendwohin.
+	CFA4 editor	CFA4-Editor
+	Collecting…	Sammle…
+	Component	Komponente
+	Copied.	Kopiert.
+	Create Diagnostics Bundle…	Diagnosepaket erstellen…
+	Log folder: {path}	Protokollordner: {path}
+	Open Log Folder	Protokollordner öffnen
+	The bundle could not be written: {message}	Das Paket konnte nicht geschrieben werden: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Die Versionen der Programme und Bibliotheken, auf denen dieses CFA4 läuft. Kopieren Sie sie in einen Fehlerbericht.
+	Versions	Versionen
+	not found on this computer	auf diesem Computer nicht gefunden
+	not known	unbekannt
+	not part of this build	nicht Teil dieses Builds

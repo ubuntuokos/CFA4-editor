@@ -6187,3 +6187,20 @@ export.summary	Low	χαμηλή
 	Run on a volume…	Εκτέλεση σε όγκο…
 	This machine trusts this source.	Αυτό το μηχάνημα εμπιστεύεται αυτήν την πηγή.
 	This machine does not trust this source yet: it cannot be run here.	Αυτό το μηχάνημα δεν εμπιστεύεται ακόμη αυτήν την πηγή: δεν μπορεί να εκτελεστεί εδώ.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Το πακέτο γράφτηκε: {path} ({files} αρχεία). Το CFA4 δεν το στέλνει πουθενά.
+	CFA4 editor	Επεξεργαστής CFA4
+	Collecting…	Συλλογή…
+	Component	Στοιχείο
+	Copied.	Αντιγράφηκε.
+	Create Diagnostics Bundle…	Δημιουργία πακέτου διάγνωσης…
+	Log folder: {path}	Φάκελος αρχείων καταγραφής: {path}
+	Open Log Folder	Άνοιγμα φακέλου καταγραφής
+	The bundle could not be written: {message}	Δεν ήταν δυνατή η εγγραφή του πακέτου: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Οι εκδόσεις των προγραμμάτων και των βιβλιοθηκών στα οποία εκτελείται αυτό το CFA4. Αντιγράψτε τες σε μια αναφορά σφάλματος.
+	Versions	Εκδόσεις
+	not found on this computer	δεν βρέθηκε σε αυτόν τον υπολογιστή
+	not known	άγνωστη
+	not part of this build	δεν περιλαμβάνεται σε αυτήν την έκδοση
+	Logs and Diagnostics	Αρχεία καταγραφής και διάγνωση
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει την καταγραφή της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, για 14 ημέρες. Η μεταβλητή περιβάλλοντος RUST_LOG, αν οριστεί, αντικαθιστά αυτό το επίπεδο.

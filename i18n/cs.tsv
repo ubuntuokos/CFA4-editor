@@ -6185,3 +6185,19 @@ export.summary	Low	nízká
 	Run on a volume…	Spustit na objemu…
 	This machine trusts this source.	Tento počítač tomuto zdroji důvěřuje.
 	This machine does not trust this source yet: it cannot be run here.	Tento počítač tomuto zdroji zatím nedůvěřuje: nelze zde spustit.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Balíček zapsán: {path} ({files} souborů). CFA4 ho nikam neodesílá.
+	CFA4 editor	Editor CFA4
+	Collecting…	Shromažďuji…
+	Component	Součást
+	Copied.	Zkopírováno.
+	Create Diagnostics Bundle…	Vytvořit diagnostický balíček…
+	Log folder: {path}	Složka protokolů: {path}
+	Open Log Folder	Otevřít složku protokolů
+	The bundle could not be written: {message}	Balíček se nepodařilo zapsat: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Verze programů a knihoven, na kterých tento CFA4 běží. Zkopírujte je do hlášení o chybě.
+	Versions	Verze
+	not found on this computer	na tomto počítači nenalezeno
+	not known	neznámá
+	not part of this build	není součástí tohoto sestavení
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datové složce, jeden soubor denně, uchovávaný 14 dní. Proměnná prostředí RUST_LOG, je-li nastavena, tuto úroveň přepíše.

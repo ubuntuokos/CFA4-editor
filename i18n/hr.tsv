@@ -6187,3 +6187,22 @@ export.summary	Low	niska
 	Run on a volume…	Pokreni na volumenu…
 	This machine trusts this source.	Ovo računalo vjeruje ovom izvoru.
 	This machine does not trust this source yet: it cannot be run here.	Ovo računalo još ne vjeruje ovom izvoru: ovdje se ne može pokrenuti.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket je zapisan: {path} ({files} datoteka). CFA4 ga nikamo ne šalje.
+	CFA4 editor	CFA4 uređivač
+	Collecting…	Prikupljanje…
+	Component	Komponenta
+	Copied.	Kopirano.
+	Create Diagnostics Bundle…	Izradi dijagnostički paket…
+	Log folder: {path}	Mapa dnevnika: {path}
+	Open Log Folder	Otvori mapu dnevnika
+	The bundle could not be written: {message}	Paket se nije mogao zapisati: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Verzije programa i biblioteka na kojima ovaj CFA4 radi. Kopirajte ih u izvješće o pogrešci.
+	Versions	Verzije
+	not found on this computer	nije pronađeno na ovom računalu
+	not known	nepoznato
+	not part of this build	nije dio ove inačice
+	Logs and Diagnostics	Dnevnici i dijagnostika
+	Log level	Razina dnevnika
+	Debugging	Ispravljanje pogrešaka
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgra zapisuje dnevnik u mapu Logs u mapi podataka, jedna datoteka dnevno, čuva se 14 dana. Varijabla okoline RUST_LOG, ako je postavljena, nadjačava ovu razinu.

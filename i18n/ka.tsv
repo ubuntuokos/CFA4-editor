@@ -6188,3 +6188,19 @@ export.summary	Low	დაბალი
 	Run on a volume…	მოცულობაზე გაშვება…
 	This machine trusts this source.	ეს მანქანა ენდობა ამ წყაროს.
 	This machine does not trust this source yet: it cannot be run here.	ეს მანქანა ჯერ არ ენდობა ამ წყაროს: აქ ვერ გაეშვება.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	პაკეტი ჩაიწერა: {path} ({files} ფაილი). CFA4 მას არსად აგზავნის.
+	CFA4 editor	CFA4 რედაქტორი
+	Collecting…	შეგროვება…
+	Component	კომპონენტი
+	Copied.	დაკოპირდა.
+	Create Diagnostics Bundle…	დიაგნოსტიკური პაკეტის შექმნა…
+	Log folder: {path}	ჟურნალების საქაღალდე: {path}
+	Open Log Folder	ჟურნალების საქაღალდის გახსნა
+	The bundle could not be written: {message}	პაკეტის ჩაწერა ვერ მოხერხდა: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	პროგრამებისა და ბიბლიოთეკების ვერსიები, რომლებზეც ეს CFA4 მუშაობს. დააკოპირეთ ისინი შეცდომის ანგარიშში.
+	Versions	ვერსიები
+	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
+	not known	უცნობი
+	not part of this build	არ შედის ამ აგებაში
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა წერს ჟურნალს მონაცემთა საქაღალდის Logs საქაღალდეში, დღეში ერთ ფაილს, 14 დღის განმავლობაში. გარემოს ცვლადი RUST_LOG, თუ დაყენებულია, ამ დონეს გადაფარავს.

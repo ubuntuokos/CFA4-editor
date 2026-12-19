@@ -6466,3 +6466,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Run on a volume…	Futtatás egy térfogaton…
 	This machine trusts this source.	Ez a gép megbízik ebben a forrásban.
 	This machine does not trust this source yet: it cannot be run here.	Ez a gép még nem bízik ebben a forrásban: itt nem futtatható.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	A csomag elkészült: {path} ({files} fájl). A CFA4 sehová nem küldi el.
+	CFA4 editor	CFA4 szerkesztő
+	Collecting…	Gyűjtés…
+	Component	Összetevő
+	Copied.	Másolva.
+	Create Diagnostics Bundle…	Diagnosztikai csomag készítése…
+	Log folder: {path}	Naplómappa: {path}
+	Open Log Folder	Naplómappa megnyitása
+	The bundle could not be written: {message}	A csomagot nem sikerült megírni: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Azoknak a programoknak és könyvtáraknak a verziója, amelyeken ez a CFA4 fut. Másold be őket a hibajelentésbe.
+	Versions	Verziók
+	not found on this computer	nem található ezen a számítógépen
+	not known	nem ismert
+	not part of this build	nem része ennek a kiadásnak

@@ -6165,3 +6165,23 @@ export.summary	Low	తక్కువ
 	Run on a volume…	వాల్యూమ్‌పై అమలు చేయండి…
 	This machine trusts this source.	ఈ యంత్రం ఈ మూలాన్ని విశ్వసిస్తుంది.
 	This machine does not trust this source yet: it cannot be run here.	ఈ యంత్రం ఈ మూలాన్ని ఇంకా విశ్వసించదు: ఇక్కడ అమలు చేయలేరు.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	ప్యాకేజీ వ్రాయబడింది: {path} ({files} ఫైళ్లు). CFA4 దీన్ని ఎక్కడికీ పంపదు.
+	CFA4 editor	CFA4 ఎడిటర్
+	Collecting…	సేకరిస్తోంది…
+	Component	భాగం
+	Copied.	కాపీ చేయబడింది.
+	Create Diagnostics Bundle…	డయాగ్నోస్టిక్ ప్యాకేజీని సృష్టించండి…
+	Log folder: {path}	లాగ్ ఫోల్డర్: {path}
+	Open Log Folder	లాగ్ ఫోల్డర్‌ను తెరవండి
+	The bundle could not be written: {message}	ప్యాకేజీని వ్రాయలేకపోయింది: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	ఈ CFA4 నడిచే ప్రోగ్రామ్‌లు మరియు లైబ్రరీల వెర్షన్‌లు. వాటిని బగ్ రిపోర్ట్‌లో కాపీ చేయండి.
+	Versions	వెర్షన్‌లు
+	not found on this computer	ఈ కంప్యూటర్‌లో కనుగొనబడలేదు
+	not known	తెలియదు
+	not part of this build	ఈ బిల్డ్‌లో భాగం కాదు
+	Logs and Diagnostics	లాగ్‌లు మరియు డయాగ్నోస్టిక్స్
+	Log level	లాగ్ స్థాయి
+	Information	సమాచారం
+	Debugging	డీబగ్గింగ్
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ఇంజిన్ తన లాగ్‌ను డేటా డైరెక్టరీలోని Logs ఫోల్డర్‌లో రోజుకు ఒక ఫైల్‌గా వ్రాస్తుంది, 14 రోజులు ఉంచబడుతుంది. RUST_LOG ఎన్విరాన్‌మెంట్ వేరియబుల్ సెట్ చేయబడితే, ఈ స్థాయిని అధిగమిస్తుంది.

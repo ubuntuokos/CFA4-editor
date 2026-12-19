@@ -29,6 +29,7 @@ import os
 import warnings
 from collections.abc import Callable
 from dataclasses import asdict
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QObject, QPoint, QPointF, QRect, Qt
@@ -455,6 +456,16 @@ class ControlServer(QObject):
         elif method == "ui.resize":
             win.resize(int(_number(p, "width", 200, 20_000)), int(_number(p, "height", 150, 20_000)))
             reply(True, {"width": win.width(), "height": win.height()})
+        elif method == "diagnostics.bundle":
+            # Settings ▸ System ▸ Logs and Diagnostics ▸ Create Diagnostics Bundle (CFA4-SETTINGS-PAGES-001 P7):
+            # a local .zip, never sent anywhere
+            target = p.get("path")
+            if not isinstance(target, str) or not target.endswith(".zip") or "\0" in target:
+                raise ControlError("diagnostics.bundle needs `path`, a file name ending in .zip")
+            from .panels.settings_diagnostics import create_bundle
+
+            create_bundle(win.engine, Path(target).expanduser(), lambda _text: None,
+                          lambda result: reply(True, result) if result is not None else reply(False, "the bundle could not be written"))
         elif method == "app.quit":
             reply(True, {})
             win._quit_confirmed = True

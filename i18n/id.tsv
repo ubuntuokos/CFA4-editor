@@ -6193,3 +6193,19 @@
 	Run on a volume…	Jalankan pada volume…
 	This machine trusts this source.	Mesin ini mempercayai sumber ini.
 	This machine does not trust this source yet: it cannot be run here.	Mesin ini belum mempercayai sumber ini: tidak dapat dijalankan di sini.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket ditulis: {path} ({files} berkas). CFA4 tidak mengirimkannya ke mana pun.
+	CFA4 editor	Editor CFA4
+	Collecting…	Mengumpulkan…
+	Component	Komponen
+	Copied.	Disalin.
+	Create Diagnostics Bundle…	Buat paket diagnostik…
+	Log folder: {path}	Folder log: {path}
+	Open Log Folder	Buka folder log
+	The bundle could not be written: {message}	Paket tidak dapat ditulis: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versi program dan pustaka tempat CFA4 ini berjalan. Salin ke laporan bug.
+	Versions	Versi
+	not found on this computer	tidak ditemukan di komputer ini
+	not known	tidak diketahui
+	not part of this build	bukan bagian dari build ini
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mesin menulis lognya ke folder Logs di direktori data, satu berkas per hari, disimpan 14 hari. Variabel lingkungan RUST_LOG, jika diatur, menimpa tingkat ini.

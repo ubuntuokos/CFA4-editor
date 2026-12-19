@@ -6179,3 +6179,19 @@
 	Run on a volume…	볼륨에서 실행…
 	This machine trusts this source.	이 컴퓨터는 이 소스를 신뢰합니다.
 	This machine does not trust this source yet: it cannot be run here.	이 컴퓨터는 아직 이 소스를 신뢰하지 않으므로 여기서 실행할 수 없습니다.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	패키지를 기록했습니다: {path} (파일 {files}개). CFA4는 이를 어디에도 전송하지 않습니다.
+	CFA4 editor	CFA4 편집기
+	Collecting…	수집 중…
+	Component	구성 요소
+	Copied.	복사했습니다.
+	Create Diagnostics Bundle…	진단 패키지 만들기…
+	Log folder: {path}	로그 폴더: {path}
+	Open Log Folder	로그 폴더 열기
+	The bundle could not be written: {message}	패키지를 기록할 수 없습니다: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	이 CFA4가 실행되는 프로그램과 라이브러리의 버전입니다. 버그 보고서에 복사하세요.
+	Versions	버전
+	not found on this computer	이 컴퓨터에서 찾을 수 없음
+	not known	알 수 없음
+	not part of this build	이 빌드에 포함되지 않음
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	엔진은 로그를 데이터 폴더의 Logs 폴더에 하루에 파일 하나씩 기록하고 14일 동안 보관합니다. 환경 변수 RUST_LOG가 설정되어 있으면 이 수준보다 우선합니다.

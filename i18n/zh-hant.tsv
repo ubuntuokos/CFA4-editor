@@ -6184,3 +6184,19 @@ export.summary	Low	低
 	Run on a volume…	在體積上執行…
 	This machine trusts this source.	此電腦信任此來源。
 	This machine does not trust this source yet: it cannot be run here.	此電腦尚未信任此來源，無法在此執行。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已寫入套件：{path}（{files} 個檔案）。CFA4 不會將其傳送到任何地方。
+	CFA4 editor	CFA4 編輯器
+	Collecting…	正在收集…
+	Component	元件
+	Copied.	已複製。
+	Create Diagnostics Bundle…	建立診斷套件…
+	Log folder: {path}	記錄資料夾：{path}
+	Open Log Folder	開啟記錄資料夾
+	The bundle could not be written: {message}	無法寫入套件：{message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	此 CFA4 所執行的程式與函式庫的版本。請將它們複製到錯誤回報中。
+	Versions	版本
+	not found on this computer	在此電腦上找不到
+	not known	未知
+	not part of this build	不屬於此組建
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎會將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆蓋此層級。
