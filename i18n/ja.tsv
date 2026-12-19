@@ -6244,3 +6244,9 @@
 	Output Height	出力の高さ
 	Mirror Edges	エッジをミラー
 	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定
+	Background Blur	背景ぼかし
+	Matte Layer	マスクレイヤー
+	Matte From	マスクの元
+	Matte Feather	マスクのぼかし
+	Stretch Matte to Fit	マスクを合わせて拡大縮小
+	Invert Matte	マスクを反転

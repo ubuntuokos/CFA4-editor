@@ -277,6 +277,21 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 b("invert", "Invert Blur", false),
             ],
         ),
+        // CFA4's own (matting plan 1.1, BG-1): blur the background around a foreground matte on
+        // another track (a key, a track matte, later an AI matte); the foreground stays sharp.
+        video(
+            "background_blur",
+            "Background Blur",
+            BLUR,
+            vec![
+                ch("layer", "Matte Layer", TRACK_CHOICES, 0),
+                ch("source", "Matte From", &["Alpha", "Luminance"], 0),
+                px("max", "Maximum Blur", 30.0, 500.0, 100.0),
+                px("feather", "Matte Feather", 4.0, 100.0, 50.0),
+                b("stretch", "Stretch Matte to Fit", true),
+                b("invert", "Invert Matte", false),
+            ],
+        ),
         video(
             "focus_blur",
             "Focus Blur",
@@ -1501,6 +1516,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
         let a32 = matches!(
             id,
             "bokeh_blur"
+                | "background_blur"
                 | "channel_blur"
                 | "compound_blur"
                 | "directional_blur"

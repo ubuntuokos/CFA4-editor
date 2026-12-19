@@ -6234,3 +6234,9 @@ export.summary	Low	低
 	Tile Height	拼貼高度
 	Tile Width	拼貼寬度
 	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
+	Background Blur	背景模糊
+	Matte Layer	遮罩圖層
+	Matte From	遮罩來源
+	Matte Feather	遮罩羽化
+	Stretch Matte to Fit	拉伸遮罩以符合
+	Invert Matte	反轉遮罩

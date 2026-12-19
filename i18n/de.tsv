@@ -6243,3 +6243,9 @@
 	Tile Height	Kachelhöhe
 	Tile Width	Kachelbreite
 	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
+	Background Blur	Hintergrund-Weichzeichnung
+	Matte Layer	Maskenebene
+	Matte From	Maske aus
+	Matte Feather	Maskenkante weichzeichnen
+	Stretch Matte to Fit	Maske einpassen
+	Invert Matte	Maske umkehren

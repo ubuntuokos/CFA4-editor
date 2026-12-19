@@ -6237,3 +6237,9 @@ export.summary	Low	madal
 	Tile Height	Plaadi kõrgus
 	Tile Width	Plaadi laius
 	Set Caption Style/Layer/Review/Lock	Määra subtiitri stiil/kiht/ülevaatus/lukk
+	Background Blur	Tausta hägustamine
+	Matte Layer	Maskikiht
+	Matte From	Mask allikast
+	Matte Feather	Maski pehmendus
+	Stretch Matte to Fit	Venita mask sobivaks
+	Invert Matte	Pööra mask ümber

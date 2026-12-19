@@ -6241,3 +6241,9 @@
 	Tile Height	Hauteur de la mosaïque
 	Tile Width	Largeur de la mosaïque
 	Set Caption Style/Layer/Review/Lock	Définir le style/calque/révision/verrou du sous-titre
+	Background Blur	Flou d'arrière-plan
+	Matte Layer	Calque de masque
+	Matte From	Masque issu de
+	Matte Feather	Adoucissement du masque
+	Stretch Matte to Fit	Étirer le masque pour ajuster
+	Invert Matte	Inverser le masque

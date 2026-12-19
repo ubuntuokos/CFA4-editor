@@ -6235,3 +6235,9 @@ export.summary	Low	thấp
 	Tile Height	Chiều cao ô lát
 	Tile Width	Chiều rộng ô lát
 	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề
+	Background Blur	Làm mờ nền
+	Matte Layer	Lớp mặt nạ
+	Matte From	Mặt nạ từ
+	Matte Feather	Làm mềm mặt nạ
+	Stretch Matte to Fit	Kéo giãn mặt nạ cho vừa
+	Invert Matte	Đảo ngược mặt nạ

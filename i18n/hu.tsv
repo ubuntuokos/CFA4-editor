@@ -6516,3 +6516,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Output Height	Kimenet magassága
 	Mirror Edges	Élek tükrözése
 	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása
+	Background Blur	Háttér elmosása
+	Matte Layer	Maszkréteg
+	Matte From	Maszk forrása
+	Matte Feather	Maszk lágyítása
+	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
+	Invert Matte	Maszk invertálása

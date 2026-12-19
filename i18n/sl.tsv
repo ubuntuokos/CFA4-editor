@@ -6238,3 +6238,9 @@ export.summary	Low	nizka
 	Tile Height	Višina ploščice
 	Tile Width	Širina ploščice
 	Set Caption Style/Layer/Review/Lock	Nastavi slog/plast/pregled/zaklep podnapisa
+	Background Blur	Zameglitev ozadja
+	Matte Layer	Plast maske
+	Matte From	Maska iz
+	Matte Feather	Mehčanje maske
+	Stretch Matte to Fit	Raztegni masko do velikosti
+	Invert Matte	Obrni masko

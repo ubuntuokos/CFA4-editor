@@ -6235,3 +6235,9 @@ export.summary	Low	niska
 	Tile Height	Wysokość kafelka
 	Tile Width	Szerokość kafelka
 	Set Caption Style/Layer/Review/Lock	Ustaw styl/warstwę/przegląd/blokadę napisu
+	Background Blur	Rozmycie tła
+	Matte Layer	Warstwa maski
+	Matte From	Maska z
+	Matte Feather	Zmiękczenie maski
+	Stretch Matte to Fit	Rozciągnij maskę do dopasowania
+	Invert Matte	Odwróć maskę

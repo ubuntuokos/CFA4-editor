@@ -6245,3 +6245,9 @@
 	Tile Height	Altura do mosaico
 	Tile Width	Largura do mosaico
 	Set Caption Style/Layer/Review/Lock	Definir estilo/camada/revisão/bloqueio da legenda
+	Background Blur	Desfoque de fundo
+	Matte Layer	Camada de máscara
+	Matte From	Máscara a partir de
+	Matte Feather	Suavização da máscara
+	Stretch Matte to Fit	Esticar máscara para ajustar
+	Invert Matte	Inverter máscara

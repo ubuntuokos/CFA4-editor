@@ -6237,3 +6237,9 @@ export.summary	Low	låg
 	Tile Height	Brickans höjd
 	Tile Width	Brickans bredd
 	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås
+	Background Blur	Oskärpa i bakgrunden
+	Matte Layer	Masklager
+	Matte From	Mask från
+	Matte Feather	Mjuka upp masken
+	Stretch Matte to Fit	Sträck masken till passform
+	Invert Matte	Invertera mask

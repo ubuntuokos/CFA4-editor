@@ -161,6 +161,45 @@ pub fn compound(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// Background Blur: the foreground matte of another track (alpha or luminance, optionally
+/// feathered) keeps the picture sharp; everything outside it is blurred up to `max`. Without a
+/// matte track the effect does nothing (the picture is all foreground).
+pub fn background(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let max = fv(e, "max", cx) * cx.px_scale * 0.5;
+    let layer = chv(e, "layer") as usize;
+    let Some(env) = cx.env else { return };
+    if layer == 0 {
+        return;
+    }
+    let Some(track) = env.track(layer - 1) else { return };
+    let m = env.layer_to_output();
+    let (iw, ih) = (img.w, img.h);
+    let (stretch, invert, luma_src) = (bv(e, "stretch"), bv(e, "invert"), chv(e, "source") == 1);
+    // the matte as an image-sized plane in `.a`, so the feather is one Gaussian
+    let mut plane = Image::new(iw, ih);
+    plane.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..iw {
+            let p = if stretch {
+                m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5))
+            } else {
+                Vec2::new((x as f64 + 0.5) / iw as f64 * track.w as f64, (y as f64 + 0.5) / ih as f64 * track.h as f64)
+            };
+            let s = track.sample_bilinear_clamped(p.x as f32, p.y as f32);
+            let v = if luma_src { cfa4_color::linear_to_srgb(luma([s[0], s[1], s[2]]).clamp(0.0, 1.0)) } else { s[3] };
+            row[x * 4 + 3] = v.clamp(0.0, 1.0);
+        }
+    });
+    let feather = fv(e, "feather", cx) * cx.px_scale;
+    if feather > 0.3 {
+        gaussian(&mut plane, feather, feather, true);
+    }
+    // amount 0 = sharp (foreground), 1 = fully blurred (background)
+    variable_blur(img, max, |x, y| {
+        let fg = plane.get(x, y)[3].clamp(0.0, 1.0);
+        if invert { fg } else { 1.0 - fg }
+    });
+}
+
 /// Focus Blur: sharp inside a radial or linear focus area, blurring smoothly outside it.
 pub fn focus(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let amount = fv(e, "amount", cx) * cx.px_scale * 0.5;

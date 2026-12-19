@@ -286,6 +286,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
+    "background_blur",
     "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",

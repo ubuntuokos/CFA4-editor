@@ -6229,3 +6229,9 @@
 	Tile Height	타일 높이
 	Tile Width	타일 너비
 	Set Caption Style/Layer/Review/Lock	자막 스타일/레이어/검토/잠금 설정
+	Background Blur	배경 흐림
+	Matte Layer	마스크 레이어
+	Matte From	마스크 원본
+	Matte Feather	마스크 부드럽게
+	Stretch Matte to Fit	마스크를 맞춰 늘리기
+	Invert Matte	마스크 반전

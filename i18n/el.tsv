@@ -6237,3 +6237,9 @@ export.summary	Low	χαμηλή
 	Tile Height	Ύψος πλακιδίου
 	Tile Width	Πλάτος πλακιδίου
 	Set Caption Style/Layer/Review/Lock	Ορισμός στυλ/επιπέδου/ελέγχου/κλειδώματος υποτίτλου
+	Background Blur	Θάμπωμα φόντου
+	Matte Layer	Επίπεδο μάσκας
+	Matte From	Μάσκα από
+	Matte Feather	Εξομάλυνση μάσκας
+	Stretch Matte to Fit	Προσαρμογή μάσκας στο μέγεθος
+	Invert Matte	Αντιστροφή μάσκας

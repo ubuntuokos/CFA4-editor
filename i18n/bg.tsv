@@ -6238,3 +6238,9 @@ export.summary	Low	ниско
 	Tile Height	Височина на плочката
 	Tile Width	Ширина на плочката
 	Set Caption Style/Layer/Review/Lock	Задаване на стил/слой/преглед/заключване на надписа
+	Background Blur	Размазване на фона
+	Matte Layer	Слой на маската
+	Matte From	Маска от
+	Matte Feather	Омекотяване на маската
+	Stretch Matte to Fit	Разтягане на маската до побиране
+	Invert Matte	Обръщане на маската

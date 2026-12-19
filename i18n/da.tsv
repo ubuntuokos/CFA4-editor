@@ -6237,3 +6237,9 @@ export.summary	Low	lav
 	Tile Height	Flisehøjde
 	Tile Width	Flisebredde
 	Set Caption Style/Layer/Review/Lock	Angiv undertekstens stil/lag/gennemgang/lås
+	Background Blur	Sløring af baggrund
+	Matte Layer	Maskelag
+	Matte From	Maske fra
+	Matte Feather	Maskens blødgøring
+	Stretch Matte to Fit	Stræk maske til at passe
+	Invert Matte	Inverter maske

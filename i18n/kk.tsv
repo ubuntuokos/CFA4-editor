@@ -6237,3 +6237,9 @@ export.summary	Low	төмен
 	Tile Height	Тақта биіктігі
 	Tile Width	Тақта ені
 	Set Caption Style/Layer/Review/Lock	Тақырыптың мәнерін/қабатын/тексерісін/құлпын орнату
+	Background Blur	Фонды бұлдырату
+	Matte Layer	Маска қабаты
+	Matte From	Маска көзі
+	Matte Feather	Маска жиегін жұмсарту
+	Stretch Matte to Fit	Маскаға сыйғызу үшін созу
+	Invert Matte	Маскаға инверсия

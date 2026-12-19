@@ -6235,3 +6235,9 @@ export.summary	Low	низак
 	Tile Height	Висина плочице
 	Tile Width	Ширина плочице
 	Set Caption Style/Layer/Review/Lock	Подеси стил/слој/преглед/закључавање титла
+	Background Blur	Замућење позадине
+	Matte Layer	Слој маске
+	Matte From	Маска из
+	Matte Feather	Омекшавање маске
+	Stretch Matte to Fit	Развуци маску до величине
+	Invert Matte	Обрни маску

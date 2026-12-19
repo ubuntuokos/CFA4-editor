@@ -6236,3 +6236,9 @@ export.summary	Low	düşük
 	Tile Height	Karo yüksekliği
 	Tile Width	Karo genişliği
 	Set Caption Style/Layer/Review/Lock	Altyazı stilini/katmanını/incelemesini/kilidini ayarla
+	Background Blur	Arka plan bulanıklığı
+	Matte Layer	Maske katmanı
+	Matte From	Maske kaynağı
+	Matte Feather	Maske yumuşatma
+	Stretch Matte to Fit	Maskeyi sığacak şekilde uzat
+	Invert Matte	Maskeyi ters çevir

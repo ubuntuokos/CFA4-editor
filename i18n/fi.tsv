@@ -6237,3 +6237,9 @@ export.summary	Low	matala
 	Tile Height	Laatan korkeus
 	Tile Width	Laatan leveys
 	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus
+	Background Blur	Taustan sumennus
+	Matte Layer	Maskitaso
+	Matte From	Maski lähteestä
+	Matte Feather	Maskin pehmennys
+	Stretch Matte to Fit	Venytä maski sopivaksi
+	Invert Matte	Käännä maski

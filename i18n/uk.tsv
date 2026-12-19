@@ -6218,3 +6218,9 @@
 	Tile Height	Висота плитки
 	Tile Width	Ширина плитки
 	Set Caption Style/Layer/Review/Lock	Задати стиль/шар/перевірку/блокування субтитру
+	Background Blur	Розмиття тла
+	Matte Layer	Шар маски
+	Matte From	Маска з
+	Matte Feather	М'якість краю маски
+	Stretch Matte to Fit	Розтягнути маску за розміром
+	Invert Matte	Інвертувати маску

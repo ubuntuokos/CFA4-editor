@@ -6235,3 +6235,9 @@
 	Tile Height	Altezza del mosaico
 	Tile Width	Larghezza del mosaico
 	Set Caption Style/Layer/Review/Lock	Imposta stile/livello/revisione/blocco del sottotitolo
+	Background Blur	Sfocatura dello sfondo
+	Matte Layer	Livello maschera
+	Matte From	Maschera da
+	Matte Feather	Sfumatura della maschera
+	Stretch Matte to Fit	Adatta la maschera
+	Invert Matte	Inverti maschera
