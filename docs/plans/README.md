@@ -27,10 +27,8 @@ fájlok listája bővül.
 | `CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11` | [CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md](CFA4-AI-MATTING-ENGINE-001-F0-AUDIT-LICENCKAPU-2026-12-11.md) | nincs megadva | – |
 | `CFA4-AI-MODULES-ATHELYEZES-001` | [CFA4-AI-MODULES-ATHELYEZES-001.md](CFA4-AI-MODULES-ATHELYEZES-001.md) | fut | 2026-12-12 |
 | `CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11` | [CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md](CFA4-AI-MODULES-ATHELYEZES-001-MODOSITAS-2026-12-11.md) | nincs megadva | – |
-| `CFA4-AI-UTEMTERV-2026-11-27` | [CFA4-AI-UTEMTERV-2026-11-27.md](CFA4-AI-UTEMTERV-2026-11-27.md) | nincs megadva | – |
 | `CFA4-AMPERITE-INTEGRATION-001` | [CFA4-AMPERITE-INTEGRATION-001.md](CFA4-AMPERITE-INTEGRATION-001.md) | vár | 2026-12-17 |
 | `CFA4-DEV-OPENSET-LLM-001-rekonstrukcio` | [CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md](CFA4-DEV-OPENSET-LLM-001-rekonstrukcio.md) | nincs megadva | – |
-| `CFA4-MODEL-MANAGER-001` | [CFA4-MODEL-MANAGER-001.md](CFA4-MODEL-MANAGER-001.md) | nincs megadva | – |
 | `CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001` | [CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md](CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md) | fut | 2026-12-12 |
 | `CFA4-AACS-001` | [CFA4-AACS-001.md](CFA4-AACS-001.md) | fut | 2026-12-12 |
 | `avs-audio-folytatas` | [avs-audio-folytatas.md](avs-audio-folytatas.md) | nincs megadva | – |
@@ -42,7 +40,6 @@ fájlok listája bővül.
 | `CFA4-ADAPTIVE-CAPABILITY-001` | [CFA4-ADAPTIVE-CAPABILITY-001.md](CFA4-ADAPTIVE-CAPABILITY-001.md) | lezárt | 2026-11-14 |
 | `CFA4-AGENT-RULES-001` | [CFA4-AGENT-RULES-001.md](CFA4-AGENT-RULES-001.md) | nincs megadva | – |
 | `CFA4-AI-MATTING-ENGINE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-AI-MODEL-TRAINING-001` | [CFA4-AI-MODEL-TRAINING-001.md](CFA4-AI-MODEL-TRAINING-001.md) | nincs megadva | – |
 | `CFA4-AI-MODULES-HIANYLISTA` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AI-MODULES-POTLASI-TERV` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AI-ORCHESTRATION-F2-001` | [CFA4-AI-ORCHESTRATION-F2-001.md](CFA4-AI-ORCHESTRATION-F2-001.md) | nincs megadva | – |
@@ -52,7 +49,6 @@ fájlok listája bővül.
 | `CFA4-APP-CONTEXT-MODE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-APP-LAUNCHER-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-ARF-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
-| `CFA4-AUDIT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-AX-INTERPRETER-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-BINAURAL-MONITOR-001` | [CFA4-BINAURAL-MONITOR-001.md](CFA4-BINAURAL-MONITOR-001.md) | nincs megadva | – |
 | `CFA4-BLURAY-001` | [CFA4-BLURAY-001.md](CFA4-BLURAY-001.md) | nincs megadva | – |
@@ -72,7 +68,6 @@ fájlok listája bővül.
 | `CFA4-CONTROL-SURFACE-HID-EVALUATION` | [CFA4-CONTROL-SURFACE-HID-EVALUATION.md](CFA4-CONTROL-SURFACE-HID-EVALUATION.md) | nincs megadva | – |
 | `CFA4-CONTROL-SURFACE-PROFILE-SCHEMA` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-CONTROL-SURFACE-PROTOCOL-CONTRACT` | [CFA4-CONTROL-SURFACE-PROTOCOL-CONTRACT.md](CFA4-CONTROL-SURFACE-PROTOCOL-CONTRACT.md) | nincs megadva | – |
-| `CFA4-DATA-PG-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCI-FIPS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCPOMATIC-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-DCPOMATIC-002-FINAL-1.0` | [CFA4-DCPOMATIC-002-FINAL-1.0.md](CFA4-DCPOMATIC-002-FINAL-1.0.md) | nincs megadva | – |
@@ -189,7 +184,6 @@ fájlok listája bővül.
 | `CFA4-STABILIZER-001` | [CFA4-STABILIZER-001.md](CFA4-STABILIZER-001.md) | nincs megadva | – |
 | `CFA4-SUPERPOWERS-COST-001` | [CFA4-SUPERPOWERS-COST-001.md](CFA4-SUPERPOWERS-COST-001.md) | nincs megadva | – |
 | `CFA4-SZABALY-MERES-2026-12-11` | [CFA4-SZABALY-MERES-2026-12-11.md](CFA4-SZABALY-MERES-2026-12-11.md) | nincs megadva | – |
-| `CFA4-TASKSTORE-PG-001` | [CFA4-TASKSTORE-PG-001.md](CFA4-TASKSTORE-PG-001.md) | nincs megadva | – |
 | `CFA4-TITLE-CREDITS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-TV-EDITING-STUDIO-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-TV-INGEST-RUNDOWN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
@@ -253,7 +247,6 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-APP-CONTEXT-MODE-001-DATA-PG-JAVASLAT.md`](CFA4-APP-CONTEXT-MODE-001-DATA-PG-JAVASLAT.md) → `CFA4-APP-CONTEXT-MODE-001`
 - [`CFA4-APP-LAUNCHER-001-1.0.md`](CFA4-APP-LAUNCHER-001-1.0.md) → `CFA4-APP-LAUNCHER-001`
 - [`CFA4-ARF-001-0.1.md`](CFA4-ARF-001-0.1.md) → `CFA4-ARF-001`
-- [`CFA4-AUDIT-001-1.0.md`](CFA4-AUDIT-001-1.0.md) → `CFA4-AUDIT-001`
 - [`CFA4-AX-INTERPRETER-001-0.1.md`](CFA4-AX-INTERPRETER-001-0.1.md) → `CFA4-AX-INTERPRETER-001`
 - [`CFA4-BRANCH-OWNERSHIP-001-BO1-REPORT-2026-11-15.md`](CFA4-BRANCH-OWNERSHIP-001-BO1-REPORT-2026-11-15.md) → `CFA4-BRANCH-OWNERSHIP-001`
 - [`CFA4-BRANCH-OWNERSHIP-001-data/`](CFA4-BRANCH-OWNERSHIP-001-data/) → `CFA4-BRANCH-OWNERSHIP-001`
@@ -277,7 +270,6 @@ változik. Ha egy fájl valójában egy másik projekthez tartozik, a sora oda k
 - [`CFA4-CONTROL-SURFACE-GESTURE-001-MG9-VALIDACIO.md`](CFA4-CONTROL-SURFACE-GESTURE-001-MG9-VALIDACIO.md) → `CFA4-CONTROL-SURFACE-GESTURE-001`
 - [`CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-GESTURE-PROFILE-SCHEMA`
 - [`CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json`](CFA4-CONTROL-SURFACE-PROFILE-SCHEMA.json) → `CFA4-CONTROL-SURFACE-PROFILE-SCHEMA`
-- [`CFA4-DATA-PG-001-1.0.md`](CFA4-DATA-PG-001-1.0.md) → `CFA4-DATA-PG-001`
 - [`CFA4-DCI-FIPS-001-2026-11-29.md`](CFA4-DCI-FIPS-001-2026-11-29.md) → `CFA4-DCI-FIPS-001`
 - [`CFA4-DCPOMATIC-001-FINAL-1.0.md`](CFA4-DCPOMATIC-001-FINAL-1.0.md) → `CFA4-DCPOMATIC-001`
 - [`CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md`](CFA4-DCPVAL-LIBDCP-001-FINAL-1.0.md) → `CFA4-DCPVAL-LIBDCP-001`
