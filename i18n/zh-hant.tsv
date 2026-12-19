@@ -4888,6 +4888,9 @@ export.summary	Low	低
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	故障跳動
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自適應銳利化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	資料損毀
 	Residual	殘差
@@ -6107,3 +6110,38 @@ export.summary	Low	低
 	The called address, with the video address inside it	呼叫的位址（內含影片位址）
 	This computer's IP address	此電腦的 IP 位址
 	The program name (User-Agent: CFA4)	程式名稱 (User-Agent: CFA4)
+	Object View	物件檢視
+	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道
+	Mask Reveal	遮罩顯現
+	Start Size	起始大小
+	Expansion	擴展
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	主體
+	Saliency	顯著性
+	Face	人臉
+	Largest	最大
+	Leftmost	最左側
+	Rightmost	最右側
+	Custom Aspect	自訂長寬比
+	Quick Clip Split Screen	快速剪輯分割畫面
+	Follow faces	跟隨人臉
+	Auto Reframe keeps a face in the picture instead of the busiest area	自動重構圖讓人臉保持在畫面中，而不是最繁忙的區域
+	Top and bottom	上下
+	Split Screen	分割畫面
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	兩位講者分在兩半：所選剪輯（雙人鏡頭）或播放頭下的剪輯
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	此版本沒有人臉偵測：自動重構圖跟隨最繁忙的區域
+	Face model	人臉模型
+	Download the face model	下載人臉模型
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人臉模型（{kb} KB，{licence}）尚未下載：請閱讀授權條款，接受後下載。
+	Downloading the face model…	正在下載人臉模型…
+	The face model was downloaded.	人臉模型已下載。
+	Channel Matte	色版遮罩
+	Matte Channel	遮罩色版
+	Displacement Map	位移貼圖
+	Map	貼圖
+	Horizontal Channel	水平色版
+	Vertical Channel	垂直色版
+	Edges	邊緣
+	Clamp	限制
+	Wrap	環繞
+	Transparent	透明

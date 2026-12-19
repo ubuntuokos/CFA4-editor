@@ -4892,6 +4892,9 @@ export.summary	Low	ниско
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Глич поп
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивно изостряне
+	Limit	Ограничение
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остатък
@@ -6111,3 +6114,38 @@ export.summary	Low	ниско
 	The called address, with the video address inside it	Извиканият адрес с адреса на видеото в него
 	This computer's IP address	IP адресът на този компютър
 	The program name (User-Agent: CFA4)	Името на програмата (User-Agent: CFA4)
+	Object View	Изглед на обектите
+	{objects} objects, {beds} bed channels	{objects} обекта, {beds} канала на леглото
+	Mask Reveal	Разкриване с маска
+	Start Size	Начален размер
+	Expansion	Разширение
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Обект
+	Saliency	Изпъкналост
+	Face	Лице
+	Largest	Най-голямото
+	Leftmost	Най-лявото
+	Rightmost	Най-дясното
+	Custom Aspect	Потребителско съотношение
+	Quick Clip Split Screen	Разделен екран на бързия клип
+	Follow faces	Следване на лица
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автоматичното прекадриране държи лице в кадъра вместо най-оживената област
+	Top and bottom	Горе и долу
+	Split Screen	Разделен екран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Двама говорещи в двете половини: избраният клип (кадър с двама) или клипът под курсора за възпроизвеждане
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Тази версия няма разпознаване на лица: автоматичното прекадриране следва най-оживената област
+	Face model	Модел за лица
+	Download the face model	Изтегляне на модела за лица
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Моделът за лица ({kb} KB, {licence}) не е изтеглен: прочетете лиценза, приемете го и го изтеглете.
+	Downloading the face model…	Изтегляне на модела за лица…
+	The face model was downloaded.	Моделът за лица е изтеглен.
+	Channel Matte	Матиране по канал
+	Matte Channel	Канал за матиране
+	Displacement Map	Карта на изместване
+	Map	Карта
+	Horizontal Channel	Хоризонтален канал
+	Vertical Channel	Вертикален канал
+	Edges	Краища
+	Clamp	Ограничаване
+	Wrap	Обвиване
+	Transparent	Прозрачно

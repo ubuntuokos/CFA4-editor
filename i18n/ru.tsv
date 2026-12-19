@@ -4868,6 +4868,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Глитч-рывок
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивная резкость
+	Limit	Ограничение
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остаток
@@ -6091,3 +6094,38 @@
 	The called address, with the video address inside it	Вызываемый адрес с адресом видео внутри
 	This computer's IP address	IP-адрес этого компьютера
 	The program name (User-Agent: CFA4)	Название программы (User-Agent: CFA4)
+	Object View	Вид объектов
+	{objects} objects, {beds} bed channels	{objects} объектов, {beds} каналов бэда
+	Mask Reveal	Проявление по маске
+	Start Size	Начальный размер
+	Expansion	Расширение
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Объект
+	Saliency	Заметность
+	Face	Лицо
+	Largest	Самое крупное
+	Leftmost	Крайнее слева
+	Rightmost	Крайнее справа
+	Custom Aspect	Своё соотношение сторон
+	Quick Clip Split Screen	Разделённый экран быстрого клипа
+	Follow faces	Следить за лицами
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автокадрирование держит в кадре лицо, а не самую оживлённую область
+	Top and bottom	Сверху и снизу
+	Split Screen	Разделённый экран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Два собеседника в двух половинах: выбранный клип (общий план двоих) или клип под указателем воспроизведения
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	В этой сборке нет распознавания лиц: автокадрирование следит за самой оживлённой областью
+	Face model	Модель лиц
+	Download the face model	Скачать модель лиц
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модель лиц ({kb} КБ, {licence}) не скачана: прочитайте лицензию, примите её и скачайте модель.
+	Downloading the face model…	Скачивание модели лиц…
+	The face model was downloaded.	Модель лиц скачана.
+	Channel Matte	Канальная маска
+	Matte Channel	Канал маски
+	Displacement Map	Карта смещения
+	Map	Карта
+	Horizontal Channel	Горизонтальный канал
+	Vertical Channel	Вертикальный канал
+	Edges	Края
+	Clamp	Ограничить
+	Wrap	Обернуть
+	Transparent	Прозрачный

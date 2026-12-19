@@ -4892,6 +4892,9 @@ export.summary	Low	žema
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Gedimo trūktelėjimas
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prisitaikantis ryškinimas
+	Limit	Riba
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Liekana
@@ -6111,3 +6114,38 @@ export.summary	Low	žema
 	The called address, with the video address inside it	Kviečiamas adresas su jame esančiu vaizdo įrašo adresu
 	This computer's IP address	Šio kompiuterio IP adresas
 	The program name (User-Agent: CFA4)	Programos pavadinimas (User-Agent: CFA4)
+	Object View	Objektų rodinys
+	{objects} objects, {beds} bed channels	{objects} objektų, {beds} bed kanalų
+	Mask Reveal	Atidengimas kauke
+	Start Size	Pradinis dydis
+	Expansion	Išplėtimas
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objektas
+	Saliency	Ryškumas
+	Face	Veidas
+	Largest	Didžiausias
+	Leftmost	Kairiausias
+	Rightmost	Dešiniausias
+	Custom Aspect	Pasirinktinis kraštinių santykis
+	Quick Clip Split Screen	Greitojo klipo padalytas ekranas
+	Follow faces	Sekti veidus
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatinis perkadravimas laiko kadre veidą, o ne judriausią sritį
+	Top and bottom	Viršuje ir apačioje
+	Split Screen	Padalytas ekranas
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Du kalbėtojai dviejose pusėse: pasirinktas klipas (dviejų žmonių planas) arba klipas po atkūrimo žymekliu
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Šioje versijoje nėra veidų atpažinimo: automatinis perkadravimas seka judriausią sritį
+	Face model	Veidų modelis
+	Download the face model	Atsisiųsti veidų modelį
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Veidų modelis ({kb} KB, {licence}) neatsisiųstas: perskaitykite licenciją, sutikite su ja ir atsisiųskite.
+	Downloading the face model…	Atsisiunčiamas veidų modelis…
+	The face model was downloaded.	Veidų modelis atsisiųstas.
+	Channel Matte	Kanalo kaukė
+	Matte Channel	Kaukės kanalas
+	Displacement Map	Poslinkio žemėlapis
+	Map	Žemėlapis
+	Horizontal Channel	Horizontalusis kanalas
+	Vertical Channel	Vertikalusis kanalas
+	Edges	Kraštai
+	Clamp	Apriboti
+	Wrap	Apgaubti
+	Transparent	Skaidru

@@ -1008,7 +1008,13 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 ch("preset", "Motion Preset", &["Slower Motion", "Default", "Faster Motion"], 1),
                 pt("offset", "Reframe Offset", 0.0, 0.0),
                 fs("zoom", "Reframe Zoom", 100.0, (100.0, 400.0), (100.0, 200.0), "%", 1),
-                ch("aspect", "Target Aspect", &["Sequence", "Vertical 9:16", "Square 1:1", "Vertical 4:5", "Horizontal 16:9"], 0),
+                ch("aspect", "Target Aspect", &["Sequence", "Vertical 9:16", "Square 1:1", "Vertical 4:5", "Horizontal 16:9", "Custom"], 0),
+                // CFA4-CFA3-CREATIVE-001 0.4 §3 (F2): follow a detected face (YuNet) instead of the
+                // saliency centroid; frames without a face (or without the model) keep the centroid
+                ch("subject", "Subject", &["Saliency", "Face"], 0),
+                ch("face", "Face", &["Largest", "Leftmost", "Rightmost"], 0),
+                // width ÷ height of the Custom target aspect (the split-screen layouts' halves)
+                fs("custom_aspect", "Custom Aspect", 1.0, (0.1, 10.0), (0.25, 4.0), "", 3),
             ],
         ),
         video(

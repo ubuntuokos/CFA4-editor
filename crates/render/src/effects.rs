@@ -354,10 +354,12 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
         "hsl_qualifier" => hsl_qualifier(img, e, cx),
+        "channel_matte" => channel_matte(img, e, cx),
         "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
+        "displacement_map" => displacement_map(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1089,6 +1091,111 @@ pub(crate) fn hsl_qualifier(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>)
                 }
                 p[3] = na;
             }
+        }
+    });
+}
+
+/// Channel Matte: the layer's alpha becomes one channel (Alpha, Red, Green, Blue or Luma) of another
+/// layer (Video 1-4), mapped through the layer-to-output transform. Channels are taken straight (unpremultiplied)
+/// in the display signal, so a grey matte of 0.5 means half alpha. `Alpha Channel` shows the matte as a grey
+/// picture. Missing environment or matte, or `None`, leaves the layer unchanged. Own implementation (B6 H-2).
+pub(crate) fn channel_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "matte") as usize;
+    if idx == 0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(matte) = env.track(idx - 1) else { return };
+    let (chan, reverse, show) = (choice(e, "channel"), b(e, "reverse"), choice(e, "output") == 1);
+    let m = env.layer_to_output();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = matte.sample_bilinear(o.x as f32, o.y as f32);
+            let a = s[3];
+            let un = if a > 1e-6 { [s[0] / a, s[1] / a, s[2] / a] } else { [0.0; 3] };
+            let mut v = match chan {
+                0 => a,
+                1 => enc(un)[0],
+                2 => enc(un)[1],
+                3 => enc(un)[2],
+                _ => enc([luma709(un[0], un[1], un[2]); 3])[0],
+            };
+            if !v.is_finite() {
+                v = 0.0;
+            }
+            v = v.clamp(0.0, 1.0);
+            if reverse {
+                v = 1.0 - v;
+            }
+            let px = &mut row[x * 4..x * 4 + 4];
+            if px.iter().any(|q| !q.is_finite()) {
+                px.fill(0.0);
+            } else if show {
+                let g = dec([v, v, v]);
+                px.copy_from_slice(&[g[0], g[1], g[2], 1.0]);
+            } else {
+                for c in px.iter_mut() {
+                    *c *= v;
+                }
+            }
+        }
+    });
+}
+
+/// Displacement Map: every pixel is taken from the layer at an offset read from another layer (Video 1-4).
+/// A map channel (Red, Green, Blue, Alpha or Luma, straight, display signal) of 0.5 moves nothing; 0 and 1
+/// move by `-amount` and `+amount` pixels (scaled with the playback resolution). `Edges` decides what a
+/// lookup outside the layer returns: the edge pixel, the wrapped pixel, or transparent. With no map, no
+/// environment, or both channels Off, the layer is unchanged. Own implementation (B6 H-6).
+pub(crate) fn displacement_map(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "map") as usize;
+    let (hc, vc) = (choice(e, "h_channel"), choice(e, "v_channel"));
+    if idx == 0 || (hc == 0 && vc == 0) || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(map) = env.track(idx - 1) else { return };
+    let fin = |id: &str| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(-4000.0, 4000.0) } else { 0.0 }
+    };
+    let (ha, va) = (fin("h_amount") * cx.px_scale, fin("v_amount") * cx.px_scale);
+    let edges = choice(e, "edges");
+    let m = env.layer_to_output();
+    let src = img.clone();
+    let (w, h) = (img.w, img.h);
+    let read = |s: [f32; 4], chan: u32| -> f32 {
+        let a = s[3];
+        let un = if a > 1e-6 { [s[0] / a, s[1] / a, s[2] / a] } else { [0.0; 3] };
+        let v = match chan {
+            1 => enc(un)[0],
+            2 => enc(un)[1],
+            3 => enc(un)[2],
+            4 => a,
+            5 => enc([luma709(un[0], un[1], un[2]); 3])[0],
+            _ => 0.5,
+        };
+        if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.5 }
+    };
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = map.sample_bilinear(o.x as f32, o.y as f32);
+            let dx = (read(s, hc) - 0.5) * 2.0 * ha;
+            let dy = (read(s, vc) - 0.5) * 2.0 * va;
+            let (mut sx, mut sy) = (x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+            let out = if edges == 1 {
+                sx = sx.rem_euclid(w as f32);
+                sy = sy.rem_euclid(h as f32);
+                src.sample_bilinear_clamped(sx, sy)
+            } else if edges == 2 && (sx < 0.0 || sy < 0.0 || sx > w as f32 || sy > h as f32) {
+                [0.0; 4]
+            } else {
+                src.sample_bilinear_clamped(sx, sy)
+            };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
         }
     });
 }

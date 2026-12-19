@@ -170,10 +170,11 @@ pub struct Translation {
 
 /// One translation engine: a model adapter behind a model-independent interface.
 ///
+/// Engines are `Send + Sync`: a translation runs on a background thread (`cfa4-tasks` job).
 /// Implementations (supervised workers, plan §4.3) must return an error instead of
 /// panicking; the orchestrator additionally never trusts a panic-free engine blindly
 /// and reports engine errors as [`TranslateError::Engine`].
-pub trait TranslationEngine {
+pub trait TranslationEngine: Send + Sync {
     /// A stable id (`[A-Za-z0-9._-]`, at most [`MAX_ENGINE_ID_CHARS`] chars).
     fn id(&self) -> &str;
     /// The language pairs this engine can translate.
@@ -221,6 +222,18 @@ impl Orchestrator {
     /// The ids of the registered engines that support `source -> target`, in preference order.
     pub fn engines_for(&self, source: &LangCode, target: &LangCode) -> Vec<&str> {
         self.engines.iter().filter(|e| e.pairs().iter().any(|p| &p.source == source && &p.target == target)).map(|e| e.id()).collect()
+    }
+
+    /// Validates the request and checks that an engine could take it, without running anything.
+    pub fn check(&self, req: &TranslateRequest) -> Result<(), TranslateFailure> {
+        let fail = |error| TranslateFailure { error, source_text: req.text.clone() };
+        req.validate().map_err(fail)?;
+        let candidates = self.engines_for(&req.source, &req.target);
+        let ok = match &req.engine {
+            Some(want) => candidates.iter().any(|c| c == want),
+            None => !candidates.is_empty(),
+        };
+        if ok { Ok(()) } else { Err(fail(TranslateError::NoEngine { source_lang: req.source.to_string(), target_lang: req.target.to_string() })) }
     }
 
     /// Validates the request, picks the engine and translates. The source text survives any error.

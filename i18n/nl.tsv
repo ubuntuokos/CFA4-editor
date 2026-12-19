@@ -4889,6 +4889,9 @@ export.summary	Low	laag
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch-pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptief verscherpen
+	Limit	Begrenzing
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu
@@ -6108,3 +6111,38 @@ export.summary	Low	laag
 	The called address, with the video address inside it	Het opgeroepen adres, met het videoadres erin
 	This computer's IP address	Het IP-adres van deze computer
 	The program name (User-Agent: CFA4)	De programmanaam (User-Agent: CFA4)
+	Object View	Objectweergave
+	{objects} objects, {beds} bed channels	{objects} objecten, {beds} bedkanalen
+	Mask Reveal	Maskeronthulling
+	Start Size	Beginformaat
+	Expansion	Uitbreiding
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Onderwerp
+	Saliency	Opvallendheid
+	Face	Gezicht
+	Largest	Grootste
+	Leftmost	Meest links
+	Rightmost	Meest rechts
+	Custom Aspect	Aangepaste beeldverhouding
+	Quick Clip Split Screen	Gesplitst scherm van snelle clip
+	Follow faces	Gezichten volgen
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisch herkadreren houdt een gezicht in beeld in plaats van het drukste deel
+	Top and bottom	Boven en onder
+	Split Screen	Gesplitst scherm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Twee sprekers in de twee helften: de gekozen clip (een tweeshot) of de clip onder de afspeelkop
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Deze versie heeft geen gezichtsherkenning: automatisch herkadreren volgt het drukste deel
+	Face model	Gezichtsmodel
+	Download the face model	Het gezichtsmodel downloaden
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Het gezichtsmodel ({kb} kB, {licence}) is niet gedownload: lees de licentie, accepteer die en download het.
+	Downloading the face model…	Gezichtsmodel downloaden…
+	The face model was downloaded.	Het gezichtsmodel is gedownload.
+	Channel Matte	Kanaalmasker
+	Matte Channel	Maskerkanaal
+	Displacement Map	Verplaatsingskaart
+	Map	Kaart
+	Horizontal Channel	Horizontaal kanaal
+	Vertical Channel	Verticaal kanaal
+	Edges	Randen
+	Clamp	Vastklemmen
+	Wrap	Omwikkelen
+	Transparent	Transparant

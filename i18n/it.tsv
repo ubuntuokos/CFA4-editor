@@ -4889,6 +4889,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Nitidezza adattiva
+	Limit	Limite
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residuo
@@ -6108,3 +6111,38 @@
 	The called address, with the video address inside it	L’indirizzo richiamato, con l’indirizzo del video al suo interno
 	This computer's IP address	L’indirizzo IP di questo computer
 	The program name (User-Agent: CFA4)	Il nome del programma (User-Agent: CFA4)
+	Object View	Vista oggetti
+	{objects} objects, {beds} bed channels	{objects} oggetti, {beds} canali bed
+	Mask Reveal	Rivelazione con maschera
+	Start Size	Dimensione iniziale
+	Expansion	Espansione
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Soggetto
+	Saliency	Salienza
+	Face	Volto
+	Largest	Il più grande
+	Leftmost	Il più a sinistra
+	Rightmost	Il più a destra
+	Custom Aspect	Proporzioni personalizzate
+	Quick Clip Split Screen	Schermo diviso della clip rapida
+	Follow faces	Segui i volti
+	Auto Reframe keeps a face in the picture instead of the busiest area	La ricomposizione automatica tiene un volto nell’inquadratura invece della zona più movimentata
+	Top and bottom	Sopra e sotto
+	Split Screen	Schermo diviso
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Due persone nelle due metà: la clip scelta (un piano a due) o la clip sotto l’indicatore di riproduzione
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Questa versione non rileva i volti: la ricomposizione automatica segue la zona più movimentata
+	Face model	Modello dei volti
+	Download the face model	Scarica il modello dei volti
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Il modello dei volti ({kb} KB, {licence}) non è scaricato: leggi la licenza, accettala e scaricalo.
+	Downloading the face model…	Download del modello dei volti…
+	The face model was downloaded.	Il modello dei volti è stato scaricato.
+	Channel Matte	Matte per canale
+	Displacement Map	Mappa di spostamento
+	Matte Channel	Canale matte
+	Map	Mappa
+	Horizontal Channel	Canale orizzontale
+	Vertical Channel	Canale verticale
+	Edges	Bordi
+	Clamp	Limita
+	Wrap	Avvolgi
+	Transparent	Trasparente

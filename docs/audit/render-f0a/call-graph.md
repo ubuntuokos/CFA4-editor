@@ -290,6 +290,7 @@ graph LR
 | `cfa4-engine/graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Project`, `Track`, `TrackId`, `TrackItem`, `effect`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `resolve_auto_points`, `text_animator` |
 | `cfa4-engine/graphics.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix` |
 | `cfa4-engine/graphics.rs` | `cfa4-time` | `FrameRate`, `Tick` |
+| `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
 | `cfa4-engine/keyboard.rs` | `cfa4-export` | `still` |
 | `cfa4-engine/keyboard.rs` | `cfa4-geom` | `Vec2` |
@@ -322,7 +323,7 @@ graph LR
 | `cfa4-engine/masks.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/masks.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-engine/masks.rs` | `cfa4-media` | `FrameRequest` |
-| `cfa4-engine/masks.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project`, `object` |
+| `cfa4-engine/masks.rs` | `cfa4-project` | `EffectKind`, `ItemId`, `ItemKind`, `Param`, `Project`, `object`, `vtransition` |
 | `cfa4-engine/masks.rs` | `cfa4-render` | `cftrack`, `source_size`, `template`, `track` |
 | `cfa4-engine/masks.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/media_browser.rs` | `cfa4-media` | `MediaInfo`, `STILL_EXTENSIONS`, `audio_extensions`, `importable_extensions`, `sequence`, `video_extensions` |
@@ -387,7 +388,7 @@ graph LR
 | `cfa4-engine/previews.rs` | `cfa4-render` | `SourceProvider`, `audio`, `mixer`, `preview` |
 | `cfa4-engine/previews.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-engine/program_overlay.rs` | `cfa4-project` | `ClipId`, `graphic` |
+| `cfa4-engine/program_overlay.rs` | `cfa4-project` | `ClipId`, `Mask`, `graphic` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-render` | `graphic_clip`, `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/program_overlay.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/project_check.rs` | `cfa4-media` | `MediaKind` |
@@ -414,6 +415,11 @@ graph LR
 | `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-color` | `linear_to_srgb` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Sequence`, `TrackItem`, `find_effect`, `par_ratio`, `sane_par` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-render` | `image`, `source_par`, `source_size`, `vfx` |
+| `cfa4-engine/quick_clip_reframe.rs` | `cfa4-time` | `TimeRange` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -810,6 +816,9 @@ graph LR
 | `cfa4-render/transitions/mosh.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/transitions/mosh.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/transitions/wipe.rs` | `cfa4-project` | `MaskMode` |
+| `cfa4-render/transitions/wipe.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/vfx/adaptive_sharpen.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-color` | `luma709` |
 | `cfa4-render/vfx/auto.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/blur.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -970,7 +979,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 821 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -1157,7 +1166,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (69)
+### Render, kompozíció, előnézet, proxy (70)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1167,6 +1176,7 @@ A többi 818 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `gesture_evdev.rs` | enum | `HandSource` |
 | `cfa4-engine` | `lib.rs` | trait | `DisplayRenderer` |
 | `cfa4-engine` | `lib.rs` | struct | `EffectSel` |
+| `cfa4-engine` | `masks.rs` | struct | `TransitionMaskSel` |
 | `cfa4-engine` | `media_pool.rs` | struct | `ProxySource` |
 | `cfa4-engine` | `media_pool.rs` | struct | `SlateSource` |
 | `cfa4-engine` | `presets.rs` | struct | `EffectPreset` |

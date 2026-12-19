@@ -4899,6 +4899,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Nitidez adaptativa
+	Limit	Limite
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Resíduo
@@ -6118,3 +6121,38 @@
 	The called address, with the video address inside it	O endereço chamado, com o endereço do vídeo dentro dele
 	This computer's IP address	O endereço IP deste computador
 	The program name (User-Agent: CFA4)	O nome do programa (User-Agent: CFA4)
+	Object View	Visualização de objetos
+	{objects} objects, {beds} bed channels	{objects} objetos, {beds} canais de cama
+	Mask Reveal	Revelação por máscara
+	Start Size	Tamanho inicial
+	Expansion	Expansão
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Assunto
+	Saliency	Saliência
+	Face	Rosto
+	Largest	O maior
+	Leftmost	O mais à esquerda
+	Rightmost	O mais à direita
+	Custom Aspect	Proporção personalizada
+	Quick Clip Split Screen	Tela dividida do clipe rápido
+	Follow faces	Seguir rostos
+	Auto Reframe keeps a face in the picture instead of the busiest area	O reenquadramento automático mantém um rosto na imagem em vez da área mais movimentada
+	Top and bottom	Em cima e embaixo
+	Split Screen	Tela dividida
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Duas pessoas nas duas metades: o clipe escolhido (um plano a dois) ou o clipe sob a agulha de reprodução
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Esta versão não tem detecção de rostos: o reenquadramento automático segue a área mais movimentada
+	Face model	Modelo de rostos
+	Download the face model	Baixar o modelo de rostos
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	O modelo de rostos ({kb} KB, {licence}) não foi baixado: leia a licença, aceite-a e baixe-o.
+	Downloading the face model…	Baixando o modelo de rostos…
+	The face model was downloaded.	O modelo de rostos foi baixado.
+	Channel Matte	Matte de canal
+	Displacement Map	Mapa de deslocamento
+	Matte Channel	Canal do matte
+	Map	Mapa
+	Horizontal Channel	Canal horizontal
+	Vertical Channel	Canal vertical
+	Edges	Bordas
+	Clamp	Limitar
+	Wrap	Repetir
+	Transparent	Transparente

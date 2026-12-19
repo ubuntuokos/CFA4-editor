@@ -95,6 +95,7 @@ pub mod qc;
 pub mod quick_clip;
 pub mod quick_clip_captions;
 pub mod quick_clip_fit;
+pub mod quick_clip_reframe;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -502,6 +503,10 @@ pub struct EditorState {
     /// The mask being edited on the Program monitor (Effect Controls selection).
     #[serde(default)]
     pub selected_mask: Option<masks::MaskSel>,
+    /// The mask of a transition being edited on the Program monitor (F10-C20a, Mask Reveal);
+    /// selecting it clears `selected_mask` and the other way round.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_transition_mask: Option<masks::TransitionMaskSel>,
     /// The effect selected in Effect Controls (its header or one of its properties): Motion and
     /// Transform show their handles on the Program monitor. Selecting a mask clears it, and
     /// selecting an effect clears the mask selection.
@@ -648,6 +653,8 @@ pub struct Session {
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
+    /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
+    pub hte: hte::HteState,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -773,6 +780,7 @@ impl Session {
             export_presets: Default::default(),
             export_queue: Default::default(),
             tasks: Default::default(),
+            hte: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
@@ -833,6 +841,8 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
+        crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
         self.sync_persistence();
         Ok(())
@@ -1366,6 +1376,15 @@ impl Session {
                 self.state.selected_mask = None;
             }
         }
+        if let Some(m) = self.state.selected_transition_mask {
+            let ok = self
+                .active_sequence()
+                .and_then(|q| q.all_tracks().find_map(|t| t.transitions.iter().find(|x| x.id == m.transition)))
+                .is_some_and(|x| m.mask < x.effect.masks.len());
+            if !ok {
+                self.state.selected_transition_mask = None;
+            }
+        }
         if let Some(e) = &self.state.selected_effect
             && self.active_sequence().and_then(|q| q.find_item(e.clip)).and_then(|(_, it)| e.index(&it.effects)).is_none()
         {
@@ -1787,6 +1806,8 @@ mod qc_tests;
 mod quick_clip_captions_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
+#[cfg(test)]
+mod quick_clip_reframe_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]

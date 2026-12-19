@@ -4,7 +4,7 @@ in one window, without the full editor.
 The window borrows the full editor's Program monitor while it is open (the same widget, with its
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
-quick clip's clips (cut, delete, order), the step list (Trim → Captions → Audio → Export; F1 enables
+quick clip's clips (cut, delete, order) with its framing (follow faces, split screen; F2), the step list (Trim → Captions → Audio → Export; F1 enables
 Trim and Export, F2 the Captions step, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
 Every interactive widget has an automation id (``quickClip.*``).
@@ -18,6 +18,7 @@ from typing import Any, Protocol
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -39,6 +40,7 @@ from .model import (
     CAPTION_STYLES,
     DEFAULT_ZONE,
     FIT_MODES,
+    SPLIT_LAYOUTS,
     STEP_LABELS,
     CaptionLine,
     Narration,
@@ -46,9 +48,11 @@ from .model import (
     caption_text_request,
     captions_request,
     clip_at,
+    face_model_plan,
     fit_request,
     parse_state,
     seconds_label,
+    split_request,
     swap_moves,
 )
 
@@ -210,9 +214,28 @@ class QuickClipWindow(QWidget):
         self.delete_button = self._button("quickClip.delete", tr("Delete"), self.delete_clip)
         self.earlier_button = self._button("quickClip.moveEarlier", tr("Move Earlier"), lambda: self.move_clip(-1))
         self.later_button = self._button("quickClip.moveLater", tr("Move Later"), lambda: self.move_clip(1))
+        # framing (F2): Auto Reframe follows faces (YuNet), two speakers in a split screen
+        self.follow_faces = QCheckBox(tr("Follow faces"), page)
+        self.follow_faces.setObjectName("quickClip.followFaces")
+        self.follow_faces.setToolTip(tr("Auto Reframe keeps a face in the picture instead of the busiest area"))
+        self.follow_faces.clicked.connect(self.set_follow_faces)
+        self.split_layout = QComboBox(page)
+        self.split_layout.setObjectName("quickClip.splitLayout")
+        for key, label in SPLIT_LAYOUTS.items():
+            self.split_layout.addItem(tr(label), key)
+        self.split_button = self._button("quickClip.splitScreen", tr("Split Screen"), self.split_screen)
+        self.split_button.setToolTip(
+            tr("Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead")
+        )
         v = QVBoxLayout(page)
         for b in (self.cut_button, self.delete_button, self.earlier_button, self.later_button):
             v.addWidget(b)
+        v.addSpacing(8)
+        v.addWidget(self.follow_faces)
+        split_row = QHBoxLayout()
+        split_row.addWidget(self.split_layout, 1)
+        split_row.addWidget(self.split_button)
+        v.addLayout(split_row)
         v.addStretch(1)
         return page
 
@@ -428,6 +451,9 @@ class QuickClipWindow(QWidget):
         n = len(self.state.clips)
         chosen = 0 <= index < n
         self.cut_button.setEnabled(n > 0)
+        self.follow_faces.setEnabled(self.state.reframe_subject is not None)
+        self.follow_faces.setChecked(self.state.reframe_subject == "face")
+        self.split_button.setEnabled(n > 0)
         self.delete_button.setEnabled(chosen)
         self.earlier_button.setEnabled(chosen and index > 0)
         self.later_button.setEnabled(chosen and index < n - 1)
@@ -508,6 +534,36 @@ class QuickClipWindow(QWidget):
         moves = swap_moves(self.state.clips, self.clips.currentRow(), direction)
         if moves is not None:
             self.run("timeline.move", {"moves": moves})
+
+    def set_follow_faces(self, on: bool) -> None:
+        """Follow faces on: the face model first (licence and download) when it is missing, then
+        ``quickClip.reframeSubject``; off: back to the saliency centre. Without a model this build
+        can run, Auto Reframe keeps the saliency centre and the window says so."""
+        if not on:
+            self.run("quickClip.reframeSubject", {"subject": "saliency"})
+            return
+
+        def apply(_model_id: str | None = None) -> None:
+            self.run("quickClip.reframeSubject", {"subject": "face"})
+
+        def record(result: Any, _b: bytes | None) -> None:
+            plan = face_model_plan(result)
+            if plan == "download" and isinstance(result, dict):
+                from .face_model_dialog import FaceModelDialog
+
+                dialog = FaceModelDialog(self.engine, result, apply, self)
+                dialog.rejected.connect(lambda: self.follow_faces.setChecked(self.state.reframe_subject == "face"))
+                dialog.open()
+                return
+            if plan == "unavailable":
+                self._say(tr("Face detection is not available in this build: Auto Reframe keeps the busiest area"))
+            apply()
+
+        self.engine.execute("face.model", {}, on_reply=record, on_error=self._failed)
+
+    def split_screen(self) -> None:
+        """Two speakers in the two halves (``quickClip.splitScreen``)."""
+        self.run(*split_request(str(self.split_layout.currentData() or ""), self.selected_clip()))
 
     def check_and_export(self) -> None:
         """Check Before Export for the chosen platform, then the Quick Export popup."""

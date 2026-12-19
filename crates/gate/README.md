@@ -27,7 +27,7 @@ all in OBSERVE mode.
 ## Open items (registered, not forgotten)
 
 - **Engine commands**: `gate.get/setArtifact/run/mediaMissing/beatGrid` are built (stored in the sequence item's metadata).
-- **`gate.review`, `gate.promote`, `gate.notApplicable`** are decisions of a person: they must be `human_only` (R5.12), which needs the owner's approval to extend `HUMAN_ONLY` (decision card asked). Not built until then.
+- **`gate.review`, `gate.promote`, `gate.notApplicable`** are built as `human_only` (owner approval 2026-12-14). The GUI confirmation dialog (challenge, audit event, ADR 0017 §5–6) comes with the Production Board.
 - **Production Board** view in the Qt GUI (name per H-22): after the commands.
 - **The measurements themselves** (contact-sheet check, tempo distribution, slideshow risk, repeated variant) as
   engine checks that call `record_run`: next F8 PRs; this crate only holds the verdict logic.

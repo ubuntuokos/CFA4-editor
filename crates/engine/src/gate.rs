@@ -3,9 +3,9 @@
 //!
 //! * The production state is stored as JSON on the active sequence's project item (`gate.production`
 //!   metadata), so it is saved with the project, undoable, and the timeline stays the source of truth.
-//! * Machine-side only. The decisions that belong to a person (`gate.review`, `gate.promote`,
-//!   `gate.notApplicable`) are not here: they are `human_only` commands (R5.12) and wait for the owner's
-//!   approval of the registry change (see `crates/gate/README.md`).
+//! * The decisions that belong to a person (`gate.review`, `gate.promote`, `gate.notApplicable`) are
+//!   `human_only` (R5.12, ADR 0017; the owner approved the registry change): the shared entry point refuses
+//!   them, only the GUI's own gesture path (`Session::execute_human`) runs them.
 //! * Nothing runs a provider: a stage without its media reports WAITING_FOR_MEDIA, never a pass.
 
 use cfa4_gate::{Production, Stage, Verdict};
@@ -113,6 +113,32 @@ fn beat_grid(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"beats": n}))
 }
 
+fn review(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "gate.review";
+    let stage = stage_p(p, CMD)?;
+    let reviewer = str_p(p, "reviewer").ok_or_else(|| bad(CMD, "need `reviewer` (the person's name)"))?.to_string();
+    let pass = crate::commands::bool_p(p, "pass").ok_or_else(|| bad(CMD, "need `pass` (true or false)"))?;
+    let note = str_p(p, "note").unwrap_or("").chars().take(500).collect::<String>();
+    let at = Tick(p.get("at").and_then(Value::as_i64).unwrap_or(0));
+    update(s, CMD, "Record Production Review", |g| g.record_review(stage, &reviewer, pass, &note, at))?;
+    Ok(json!({"stage": stage.name(), "pass": pass, "production": view(&load(s, CMD)?)}))
+}
+
+fn promote(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "gate.promote";
+    let rule = str_p(p, "rule").ok_or_else(|| bad(CMD, "need `rule` (a rule id from gate.get)"))?.to_string();
+    update(s, CMD, "Enforce Gate Rule", |g| g.promote_rule(&rule))?;
+    Ok(json!({"rule": rule, "mode": "enforce"}))
+}
+
+fn not_applicable(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "gate.notApplicable";
+    let stage = stage_p(p, CMD)?;
+    let why = str_p(p, "justification").ok_or_else(|| bad(CMD, "need `justification` (why the stage does not apply)"))?.chars().take(500).collect::<String>();
+    update(s, CMD, "Mark Stage Not Applicable", |g| g.mark_not_applicable(stage, &why))?;
+    Ok(json!({"stage": stage.name()}))
+}
+
 pub fn commands() -> Vec<CommandSpec> {
     let c = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
     vec![
@@ -121,5 +147,8 @@ pub fn commands() -> Vec<CommandSpec> {
         c("gate.run", "Record Gate Run", r#"{"rule":s,"verdict":"PASS|WARN|BLOCK|REVIEW","note":s?}"#, run, true),
         c("gate.mediaMissing", "Set Production Media State", r#"{"stage":s,"missing":b?}"#, media_missing, true),
         c("gate.beatGrid", "Set Beat Grid", r#"{"beats":[ticks]}"#, beat_grid, true),
+        c("gate.review", "Record Production Review", r#"{"stage":s,"reviewer":s,"pass":b,"note":s?,"at":ticks?}"#, review, true),
+        c("gate.promote", "Enforce Gate Rule", r#"{"rule":s}"#, promote, true),
+        c("gate.notApplicable", "Mark Stage Not Applicable", r#"{"stage":s,"justification":s}"#, not_applicable, true),
     ]
 }

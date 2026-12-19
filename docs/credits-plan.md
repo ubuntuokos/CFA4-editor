@@ -504,6 +504,26 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   `graphics.newCamera`. Qt6: *Camera* gomb és szakasz, *Depth* sor; új szöveg nem kellett. **A C19
   ezzel kész.**
 
+### C20 – Átmenetek (CFA4-TITLE-CREDITS-001 2.1 F, TC-F2) – folyamatban
+
+A közös átmenet-rendszerben (az idővonalon külön szerkeszthető objektum) a fény- (*Flash*,
+*Flare*, *Light Leak*, *Glow*…), elmosásos (*Blur Dissolve*, *Zoom Blur*, *Directional Blur*…) és
+kameramozgásos (*Motion Camera*, *Cross Zoom*) átmenet már megvan; a C20 a hiányzókat adja hozzá,
+egymás utáni PR-okban, friss main-ből: C20a maszkos átmenet, C20b tipográfiai átmenet (begépelt
+szöveg), C20c az átmenetek a stáblista-oldalstílusból.
+
+- **C20a – maszkos átmenet:** új átmenet (*Mask Reveal*, `mask_reveal`, a *Wipe* mappában): az
+  átmenetnek saját maszkja van (ellipszis, téglalap vagy a Program monitoron szerkesztett útvonal,
+  sorozatpixelben), a B kép ebben jelenik meg, és a maszk a középpontja körül nő, amíg a képet be
+  nem fedi. *Start Size* > 0: a rajzolt méret adott részéről indul (B előbb abban tűnik fel);
+  fordított maszk: a kép széleitől zár a maszk felé; a maszk *Feather* és *Expansion* értéke, a
+  szegély és az élsimítás hat. A maszk nem animált (az átmenet animálja), nem követhető, objektumból
+  nem vágható. Parancsok: `masks.*` `transition` címzéssel (`add`, `select`, `set`, `remove`,
+  `list`, a csúcs- és mozgatóparancsok), `transitions.inspect` `takesMasks` / `masks`. Qt6: az
+  átmenet Effect Controls nézetében *Mask* sor (ellipszis / téglalap), maszkonként kijelölés a
+  Program monitorhoz, *Inverted*, *Feather*, *Expansion*, törlés; új szöveg: *Mask Reveal*, *Start
+  Size*, *Expansion* (32 katalógus).
+
 ## 5. Sorrend és függőségek
 
 ```text

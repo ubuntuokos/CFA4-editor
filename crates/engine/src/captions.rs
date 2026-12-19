@@ -103,7 +103,7 @@ fn hex(c: [u8; 4]) -> String {
 /// `.stl` / `.ttml` / `.dfxp` / `.xml`, confirmed by content).
 pub fn detect(path: &str, bytes: &[u8]) -> Option<Format> {
     let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
-    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "xml")) {
+    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml")) {
         return None;
     }
     cfa4_captions::detect(bytes, ext.as_deref())
@@ -112,8 +112,41 @@ pub fn detect(path: &str, bytes: &[u8]) -> Option<Format> {
 /// Import a caption file as a new caption track in the active sequence (a new sequence is made
 /// when none is open), snapped to the sequence's frames. One undo step.
 pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, name: Option<&str>) -> Result<Value> {
+    if format == Format::Ass {
+        return import_ass(s, path, bytes, name);
+    }
     let doc = cfa4_captions::parse(bytes, format).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     import_document(s, path, doc, format.name(), format.track_format(), format == Format::Scc, name)
+}
+
+/// Import an ASS/SSA file: styles, script info and unknown lines are kept on the track (AC-02), and
+/// times stay as written (not snapped to frames).
+fn import_ass(s: &mut Session, path: &str, bytes: &[u8], name: Option<&str>) -> Result<Value> {
+    let ass = cfa4_captions::ass::parse(&cfa4_captions::decode_text(bytes)).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let stem = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "Captions".into());
+    let track_name = name.map(str::to_string).unwrap_or_else(|| stem.clone());
+    let seq_id = target_sequence(s, &stem)?;
+    let mut warnings = Vec::new();
+    let mut count = 0usize;
+    let tid = s.edit(&format!("Import Captions {stem}"), |p, st| {
+        let tid = TrackId(p.alloc_id());
+        let mut next = p.next_id;
+        let mut alloc = || {
+            let v = next;
+            next += 1;
+            v
+        };
+        let (track, w) = cfa4_captions::ass_track::track_from_ass(&ass, tid, &track_name, &mut alloc);
+        warnings = w;
+        count = track.captions.len();
+        p.next_id = next;
+        let q = p.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        q.caption_tracks.insert(0, track);
+        q.check().map_err(EngineError::Other)?;
+        st.caption_selection.clear();
+        Ok(tid)
+    })?;
+    Ok(json!({"format": Format::Ass.name(), "sequence": seq_id.0, "track": tid.0, "captions": count, "warnings": warnings}))
 }
 
 /// Bytes of a timed text document read from an MXF file, at most this many.
@@ -807,10 +840,17 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     let track = seq.caption_track(tid).ok_or_else(|| bad("captions.export", "no such caption track"))?;
     let doc: Document = cfa4_captions::document_from_track(track, Tick::ZERO);
     let df = bool_p(p, "dropFrame").unwrap_or(true);
-    let bytes = cfa4_captions::write(&doc, format, WriteOptions { drop_frame: df, rate: Some(seq.settings.frame_rate) });
+    let mut losses: Vec<String> = Vec::new();
+    let bytes = if format == Format::Ass {
+        let rep = cfa4_captions::ass::write(&cfa4_captions::ass_track::ass_from_track(track, Tick::ZERO));
+        losses = rep.losses;
+        rep.text.into_bytes()
+    } else {
+        cfa4_captions::write(&doc, format, WriteOptions { drop_frame: df, rate: Some(seq.settings.frame_rate) })
+    };
     let n = doc.cues.len();
     s.services.write_file(&path, &bytes).map_err(|e| EngineError::Other(e.to_string()))?;
-    Ok(json!({"path": path, "format": format.name(), "captions": n, "bytes": bytes.len()}))
+    Ok(json!({"path": path, "format": format.name(), "captions": n, "bytes": bytes.len(), "losses": losses}))
 }
 
 fn delta_p(s: &Session, p: &Value) -> Option<Tick> {

@@ -4883,6 +4883,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	글리치 팝
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	적응형 선명하게
+	Limit	제한
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	데이터모시
 	Residual	잔차
@@ -6102,3 +6105,38 @@
 	The called address, with the video address inside it	호출하는 주소(동영상 주소 포함)
 	This computer's IP address	이 컴퓨터의 IP 주소
 	The program name (User-Agent: CFA4)	프로그램 이름(User-Agent: CFA4)
+	Object View	오브젝트 보기
+	{objects} objects, {beds} bed channels	오브젝트 {objects}개, 베드 채널 {beds}개
+	Mask Reveal	마스크 드러내기
+	Start Size	시작 크기
+	Expansion	확장
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	피사체
+	Saliency	두드러짐
+	Face	얼굴
+	Largest	가장 큰 얼굴
+	Leftmost	가장 왼쪽
+	Rightmost	가장 오른쪽
+	Custom Aspect	사용자 지정 비율
+	Quick Clip Split Screen	빠른 클립 화면 분할
+	Follow faces	얼굴 따라가기
+	Auto Reframe keeps a face in the picture instead of the busiest area	자동 리프레임이 가장 복잡한 영역 대신 얼굴을 화면에 유지합니다
+	Top and bottom	위아래
+	Split Screen	화면 분할
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	두 절반에 화자 두 명: 선택한 클립(투샷) 또는 재생 헤드 아래의 클립
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	이 빌드에는 얼굴 감지가 없습니다: 자동 리프레임이 가장 복잡한 영역을 따라갑니다
+	Face model	얼굴 모델
+	Download the face model	얼굴 모델 다운로드
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	얼굴 모델({kb} KB, {licence})이 다운로드되지 않았습니다: 라이선스를 읽고 동의한 뒤 다운로드하세요.
+	Downloading the face model…	얼굴 모델 다운로드 중…
+	The face model was downloaded.	얼굴 모델을 다운로드했습니다.
+	Channel Matte	채널 매트
+	Displacement Map	변위 맵
+	Matte Channel	매트 채널
+	Map	맵
+	Horizontal Channel	가로 채널
+	Vertical Channel	세로 채널
+	Edges	가장자리
+	Clamp	고정
+	Wrap	반복
+	Transparent	투명
