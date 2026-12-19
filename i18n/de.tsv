@@ -6243,3 +6243,15 @@
 	Tile Height	Kachelhöhe
 	Tile Width	Kachelbreite
 	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Schnellsynchronisation
+	Lower the original voice	Originalstimme leiser
+	Mute the original voice	Originalstimme stumm
+	Keep the original voice	Originalstimme behalten
+	The transcript's language	Sprache des Transkripts
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Für die Übersetzung ist ein Übersetzungsmodell nötig; keines ist installiert, daher bleibt die Synchronisation in der Sprache des Transkripts
+	Dubbing…	Synchronisiere…
+	Dubbed: {count} sentences ({language})	Synchronisiert: {count} Sätze ({language})
+	{count} sentences dubbed	{count} Sätze synchronisiert
+	{count} too long: shorten them with Fit to Clip	{count} zu lang: mit „An Clip anpassen“ kürzen
+	Transcribe the clip first: Captions ▸ Make Captions	Transkribieren Sie den Clip zuerst: Untertitel ▸ Untertitel erstellen

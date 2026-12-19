@@ -6201,3 +6201,15 @@ export.summary	Low	తక్కువ
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
 	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	త్వరిత డబ్బింగ్
+	Lower the original voice	అసలు గొంతు తగ్గించు
+	Mute the original voice	అసలు గొంతు మ్యూట్ చేయి
+	Keep the original voice	అసలు గొంతు ఉంచు
+	The transcript's language	ట్రాన్స్‌క్రిప్ట్ భాష
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	అనువాదానికి అనువాద మోడల్ కావాలి; ఏదీ ఇన్‌స్టాల్ కాలేదు, కాబట్టి డబ్బింగ్ ట్రాన్స్‌క్రిప్ట్ భాషలోనే ఉంటుంది
+	Dubbing…	డబ్బింగ్ అవుతోంది…
+	Dubbed: {count} sentences ({language})	డబ్ చేయబడింది: {count} వాక్యాలు ({language})
+	{count} sentences dubbed	{count} వాక్యాలు డబ్ చేయబడ్డాయి
+	{count} too long: shorten them with Fit to Clip	{count} చాలా పొడవుగా ఉన్నాయి: క్లిప్‌కు సరిపెట్టుతో కుదించండి
+	Transcribe the clip first: Captions ▸ Make Captions	ముందుగా క్లిప్‌ను ట్రాన్స్‌క్రైబ్ చేయండి: క్యాప్షన్‌లు ▸ క్యాప్షన్‌లు సృష్టించు

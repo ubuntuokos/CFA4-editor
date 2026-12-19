@@ -12,6 +12,7 @@
 //! | `quickClip.reframeSubject`, `quickClip.splitScreen`, `face.model`, `face.downloadModel` | face-framed Auto Reframe (YuNet) and the split-screen layout (F2, [`crate::quick_clip_reframe`]) |
 //! | `quickClip.suggestClips`, `quickClip.applySuggestion` | candidate stretches for a short video from the transcript, and keeping one of them (F3, [`crate::quick_clip_suggest`]) |
 //! | `quickClip.templateFromReference`, `quickClip.replaceShot` | a reference video's shots and beats as an editable skeleton, and the user's own picture in a shot (F3, [`crate::quick_clip_template`]) |
+//! | `quickClip.dub` | the quick clip's speech spoken again by a narration voice, sentence by sentence, optionally translated (F4, [`crate::quick_clip_dub`]) |
 //!
 //! There is no own file format: the quick clip is an ordinary sequence of the `.fcproj`, and the
 //! only thing stored is a marker in that sequence's item metadata ([`QUICK_CLIP_KEY`]). At most one
@@ -240,6 +241,9 @@ pub fn state_json(s: &Session) -> Value {
         "untranscribed": crate::quick_clip_captions::untranscribed(s, seq, false),
         "suggestLengths": crate::quick_clip_suggest::LENGTHS,
         "template": crate::quick_clip_template::template_json(s, seq),
+        "dub": crate::quick_clip_dub::dub_json(s, seq),
+        "dubLanguages": crate::quick_clip_dub::translation_targets(s),
+        "dubOriginal": crate::quick_clip_dub::ORIGINAL,
         "active": s.state.active_sequence == Some(seq),
         "steps": steps,
         "aspects": QUICK_ASPECTS,
@@ -295,5 +299,6 @@ pub fn commands() -> Vec<CommandSpec> {
     .chain(crate::quick_clip_reframe::commands())
     .chain(crate::quick_clip_suggest::commands())
     .chain(crate::quick_clip_template::commands())
+    .chain(crate::quick_clip_dub::commands())
     .collect()
 }

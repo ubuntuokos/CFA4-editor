@@ -414,7 +414,10 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign`, `CaptionTrack` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/quick_clip_dub.rs` | `cfa4-project` | `ItemId`, `essential` |
+| `cfa4-engine/quick_clip_dub.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -991,7 +994,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 832 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 833 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

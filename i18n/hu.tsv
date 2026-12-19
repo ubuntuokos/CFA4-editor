@@ -6516,3 +6516,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Output Height	Kimenet magassága
 	Mirror Edges	Élek tükrözése
 	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Gyors szinkron
+	Lower the original voice	Eredeti hang halkítása
+	Mute the original voice	Eredeti hang némítása
+	Keep the original voice	Eredeti hang megtartása
+	The transcript's language	Az átirat nyelve
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	A fordításhoz fordítómodell kell; nincs telepítve, ezért a szinkron az átirat nyelvén marad
+	Dubbing…	Szinkronizálás…
+	Dubbed: {count} sentences ({language})	Szinkronizálva: {count} mondat ({language})
+	{count} sentences dubbed	{count} mondat szinkronizálva
+	{count} too long: shorten them with Fit to Clip	{count} túl hosszú: rövidítsd a(z) Illesztés a kliphez funkcióval
+	Transcribe the clip first: Captions ▸ Make Captions	Előbb írasd át a klipet: Feliratok ▸ Feliratok készítése

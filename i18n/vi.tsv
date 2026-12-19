@@ -6235,3 +6235,15 @@ export.summary	Low	thấp
 	Tile Height	Chiều cao ô lát
 	Tile Width	Chiều rộng ô lát
 	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Lồng tiếng nhanh
+	Lower the original voice	Giảm giọng gốc
+	Mute the original voice	Tắt giọng gốc
+	Keep the original voice	Giữ giọng gốc
+	The transcript's language	Ngôn ngữ của bản ghi
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Dịch cần một mô hình dịch; chưa cài mô hình nào, nên bản lồng tiếng giữ ngôn ngữ của bản ghi
+	Dubbing…	Đang lồng tiếng…
+	Dubbed: {count} sentences ({language})	Đã lồng tiếng: {count} câu ({language})
+	{count} sentences dubbed	Đã lồng tiếng {count} câu
+	{count} too long: shorten them with Fit to Clip	{count} quá dài: rút ngắn bằng “Khớp với clip”
+	Transcribe the clip first: Captions ▸ Make Captions	Hãy chép lời clip trước: Phụ đề ▸ Tạo phụ đề

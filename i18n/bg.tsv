@@ -6238,3 +6238,15 @@ export.summary	Low	ниско
 	Tile Height	Височина на плочката
 	Tile Width	Ширина на плочката
 	Set Caption Style/Layer/Review/Lock	Задаване на стил/слой/преглед/заключване на надписа
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Бърз дублаж
+	Lower the original voice	Заглушаване на оригиналния глас
+	Mute the original voice	Изключване на оригиналния глас
+	Keep the original voice	Запазване на оригиналния глас
+	The transcript's language	Езикът на транскрипцията
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	За превод е нужен модел за превод; няма инсталиран, затова дублажът остава на езика на транскрипцията
+	Dubbing…	Дублиране…
+	Dubbed: {count} sentences ({language})	Дублирано: {count} изречения ({language})
+	{count} sentences dubbed	{count} изречения са дублирани
+	{count} too long: shorten them with Fit to Clip	{count} са твърде дълги: съкратете ги с „Напасване към клипа“
+	Transcribe the clip first: Captions ▸ Make Captions	Първо транскрибирайте клипа: Субтитри ▸ Създаване на субтитри

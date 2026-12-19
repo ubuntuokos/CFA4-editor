@@ -6242,3 +6242,15 @@
 	Output Height	Alto de salida
 	Mirror Edges	Reflejar bordes
 	Set Caption Style/Layer/Review/Lock	Definir estilo/capa/revisión/bloqueo del subtítulo
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Doblaje rápido
+	Lower the original voice	Bajar la voz original
+	Mute the original voice	Silenciar la voz original
+	Keep the original voice	Mantener la voz original
+	The transcript's language	El idioma de la transcripción
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	La traducción necesita un modelo de traducción; no hay ninguno instalado, así que el doblaje mantiene el idioma de la transcripción
+	Dubbing…	Doblando…
+	Dubbed: {count} sentences ({language})	Doblado: {count} frases ({language})
+	{count} sentences dubbed	{count} frases dobladas
+	{count} too long: shorten them with Fit to Clip	{count} demasiado largas: acórtalas con «Ajustar al clip»
+	Transcribe the clip first: Captions ▸ Make Captions	Primero transcribe el clip: Subtítulos ▸ Crear subtítulos
