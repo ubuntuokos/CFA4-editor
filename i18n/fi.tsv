@@ -6178,5 +6178,3 @@ export.summary	Low	matala
 	not found on this computer	ei löytynyt tältä tietokoneelta
 	not known	tuntematon
 	not part of this build	ei kuulu tähän koontiversioon
-	Debugging	Virheenkorjaus
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datakansion Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. RUST_LOG-ympäristömuuttuja ohittaa tämän tason, jos se on asetettu.

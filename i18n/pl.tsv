@@ -6176,4 +6176,3 @@ export.summary	Low	niska
 	not found on this computer	nie znaleziono na tym komputerze
 	not known	nieznana
 	not part of this build	nie jest częścią tej kompilacji
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Silnik zapisuje dziennik w folderze Logs folderu danych, jeden plik dziennie, przechowywany 14 dni. Zmienna środowiskowa RUST_LOG, jeśli jest ustawiona, zastępuje ten poziom.

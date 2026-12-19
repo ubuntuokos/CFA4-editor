@@ -6186,7 +6186,3 @@
 	not found on this computer	não encontrado neste computador
 	not known	desconhecida
 	not part of this build	não faz parte desta compilação
-	Logs and Diagnostics	Logs e diagnóstico
-	Log level	Nível de log
-	Information	Informações
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	O motor grava seu log na pasta Logs do diretório de dados, um arquivo por dia, mantido por 14 dias. A variável de ambiente RUST_LOG, se definida, substitui este nível.

@@ -6179,4 +6179,3 @@ export.summary	Low	žema
 	not found on this computer	šiame kompiuteryje nerasta
 	not known	nežinoma
 	not part of this build	nėra šio darinio dalis
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis rašo žurnalą į duomenų aplanko aplanką Logs, po vieną failą per dieną, saugomą 14 dienų. Aplinkos kintamasis RUST_LOG, jei nustatytas, pakeičia šį lygį.

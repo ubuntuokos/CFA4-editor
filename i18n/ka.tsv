@@ -6179,4 +6179,3 @@ export.summary	Low	დაბალი
 	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
 	not known	უცნობი
 	not part of this build	არ შედის ამ აგებაში
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა წერს ჟურნალს მონაცემთა საქაღალდის Logs საქაღალდეში, დღეში ერთ ფაილს, 14 დღის განმავლობაში. გარემოს ცვლადი RUST_LOG, თუ დაყენებულია, ამ დონეს გადაფარავს.

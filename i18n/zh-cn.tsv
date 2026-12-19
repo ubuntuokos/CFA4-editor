@@ -6173,5 +6173,4 @@
 	not found on this computer	在此计算机上未找到
 	not known	未知
 	not part of this build	不属于此版本
-	Logs and Diagnostics	日志和诊断
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。

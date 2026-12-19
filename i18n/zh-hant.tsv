@@ -6175,4 +6175,3 @@ export.summary	Low	低
 	not found on this computer	在此電腦上找不到
 	not known	未知
 	not part of this build	不屬於此組建
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎會將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆蓋此層級。

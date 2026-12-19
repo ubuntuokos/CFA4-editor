@@ -6177,4 +6177,3 @@ export.summary	Low	düşük
 	not found on this computer	bu bilgisayarda bulunamadı
 	not known	bilinmiyor
 	not part of this build	bu derlemenin parçası değil
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlıysa bu düzeyin yerine geçer.

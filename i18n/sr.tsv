@@ -6176,4 +6176,3 @@ export.summary	Low	низак
 	not found on this computer	није пронађено на овом рачунару
 	not known	непознато
 	not part of this build	није део ове верзије
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Мотор уписује дневник у фасциклу Logs у фасцикли података, по једна датотека дневно, чува се 14 дана. Променљива окружења RUST_LOG, ако је постављена, надјачава овај ниво.
