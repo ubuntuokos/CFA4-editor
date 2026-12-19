@@ -2103,6 +2103,7 @@ dependencies = [
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",
+ "cfa4-vvc",
  "log",
  "rsmedia",
  "rsmpeg",
