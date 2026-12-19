@@ -6407,3 +6407,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Clamp	Rögzítés
 	Wrap	Körbefordulás
 	Transparent	Átlátszó
+	Blur Type	Elmosás típusa
+	Blur Center	Elmosás középpontja
+	Best	Legjobb

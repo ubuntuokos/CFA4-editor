@@ -360,6 +360,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
+        "radial_zoom_blur" => radial_blur(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1196,6 +1197,52 @@ pub(crate) fn displacement_map(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'
                 src.sample_bilinear_clamped(sx, sy)
             };
             row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
+}
+
+/// Radial Blur (B6 H-7, own code). `Spin` averages the picture rotated about the centre over a span of
+/// `amount` degrees (centred on the pixel); `Zoom` averages it scaled from 1 down to `1 - amount/100`
+/// about the centre. Premultiplied linear colour, bilinear taps with clamped edges; the tap count comes
+/// from `Quality` (8, 16, 32), so the cost is bounded whatever the amount.
+pub(crate) fn radial_blur(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let amount = f(e, "amount", cx);
+    let amount = if amount.is_finite() { amount.clamp(0.0, 100.0) } else { 0.0 };
+    if amount <= 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (cxp, cyp) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let taps = match choice(e, "quality") {
+        0 => 8usize,
+        2 => 32,
+        _ => 16,
+    };
+    let zoom = choice(e, "kind") == 1;
+    let span = amount;
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (dx, dy) = (x as f32 + 0.5 - cxp, y as f32 + 0.5 - cyp);
+            let mut acc = [0.0f32; 4];
+            for k in 0..taps {
+                let t = k as f32 / (taps - 1) as f32;
+                let (sx, sy) = if zoom {
+                    let s = 1.0 - span / 100.0 * t;
+                    (cxp + dx * s, cyp + dy * s)
+                } else {
+                    let a = (t - 0.5) * span.to_radians();
+                    let (sn, cs) = a.sin_cos();
+                    (cxp + dx * cs - dy * sn, cyp + dx * sn + dy * cs)
+                };
+                let p = src.sample_bilinear_clamped(sx, sy);
+                for i in 0..4 {
+                    acc[i] += p[i];
+                }
+            }
+            let n = taps as f32;
+            row[x * 4..x * 4 + 4].copy_from_slice(&[acc[0] / n, acc[1] / n, acc[2] / n, acc[3] / n]);
         }
     });
 }

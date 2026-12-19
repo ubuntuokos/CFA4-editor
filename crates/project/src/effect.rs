@@ -293,6 +293,7 @@ pub const CFA4_OWN: &[&str] = &[
     "difference_matte",
     "inner_outer_matte",
     "displacement_map",
+    "radial_zoom_blur",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -557,6 +558,17 @@ fn build_effects() -> Vec<EffectDef> {
             "Directional Blur",
             BLUR,
             vec![ang("direction", "Direction", 0.0), fs("length", "Blur Length", 0.0, (0.0, 1000.0), (0.0, 20.0), "", 1)],
+        ),
+        video(
+            "radial_zoom_blur",
+            "Radial Blur",
+            BLUR,
+            vec![
+                ch("kind", "Blur Type", &["Spin", "Zoom"], 0),
+                fs("amount", "Amount", 0.0, (0.0, 100.0), (0.0, 100.0), "", 1),
+                pt("center", "Blur Center", f64::NAN, f64::NAN),
+                ch("quality", "Quality", &["Draft", "Good", "Best"], 1),
+            ],
         ),
         video("sharpen", "Sharpen", BLUR, vec![fs("amount", "Sharpen Amount", 0.0, (0.0, 4000.0), (0.0, 100.0), "", 0)]),
         // CFA4-SHADERS-001 SP2: contrast-adaptive sharpening (also an mpv playback shader)
