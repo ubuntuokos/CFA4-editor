@@ -6184,12 +6184,6 @@
 	Information	Information
 	Log level	Niveau de journalisation
 	Logs and Diagnostics	Journaux et diagnostic
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.
-	Expressions…	Expressions…
-	Functions:	Fonctions :
-	Run on a volume…	Exécuter sur un volume…
-	This machine trusts this source.	Cette machine fait confiance à cette source.
-	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paquet écrit : {path} ({files} fichiers). CFA4 ne l’envoie nulle part.
 	CFA4 editor	Éditeur CFA4
@@ -6205,6 +6199,13 @@
 	not found on this computer	introuvable sur cet ordinateur
 	not known	inconnue
 	not part of this build	ne fait pas partie de cette version
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.
+	Expressions…	Expressions…
+	Functions:	Fonctions :
+	Run on a volume…	Exécuter sur un volume…
+	This machine trusts this source.	Cette machine fait confiance à cette source.
+	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.
+# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	Flou par boîte
 	Blur Radius	Rayon du flou
 	Iterations	Itérations

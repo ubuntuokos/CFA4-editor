@@ -6177,12 +6177,6 @@
 	Information	信息
 	Log level	日志级别
 	Logs and Diagnostics	日志与诊断
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
-	Expressions…	表达式…
-	Functions:	函数：
-	Run on a volume…	在体积上运行…
-	This machine trusts this source.	此计算机信任此来源。
-	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已写入软件包：{path}（{files} 个文件）。CFA4 不会将其发送到任何地方。
 	CFA4 editor	CFA4 编辑器
@@ -6198,6 +6192,13 @@
 	not found on this computer	在此计算机上未找到
 	not known	未知
 	not part of this build	不属于此版本
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
+	Expressions…	表达式…
+	Functions:	函数：
+	Run on a volume…	在体积上运行…
+	This machine trusts this source.	此计算机信任此来源。
+	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
+# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	方框模糊
 	Blur Radius	模糊半径
 	Iterations	迭代次数
