@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -250,7 +252,7 @@ def test_without_base_no_exception_is_applied(tmp_path: Path) -> None:
     assert CHECK.main(["--root", str(root), "--pr", "42"]) == 1
 
 
-def test_the_pr_number_from_a_merge_group_event(tmp_path: Path, monkeypatch) -> None:
+def test_the_pr_number_from_a_merge_group_event(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     event = tmp_path / "event.json"
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
     event.write_text(
