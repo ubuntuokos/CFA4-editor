@@ -595,3 +595,62 @@ fn ass_import_keeps_styles_and_export_writes_them_back() {
     assert_eq!(back.events[0].layer, 1);
     assert_eq!(back.events[0].text, "Hello\\Nworld");
 }
+
+/// F2.5: a stale-revision error says what changed since the caller's revision, and
+/// `captions.changes` returns the logged steps with a UUIDv7 `opId`.
+#[test]
+fn stale_revision_error_lists_the_changed_cues() {
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let one = s.execute("captions.add", json!({"text": "One"})).unwrap()["caption"].as_u64().unwrap();
+    let rev = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].revision;
+    let seen = rev(&s);
+    s.execute("captions.setText", json!({"caption": one, "text": "Uno"})).unwrap();
+    s.execute("captions.setTimes", json!({"caption": one, "startSeconds": 1.5, "endSeconds": 3.0})).ok();
+    let err = s.execute("captions.setText", json!({"caption": one, "text": "late", "expectedRevision": seen})).unwrap_err();
+    let msg = err.to_string();
+    assert!(msg.starts_with("CONFLICT_STALE_REVISION"), "{msg}");
+    assert!(msg.contains("changed (text"), "the error names the changed field: {msg}");
+
+    let r = s.execute("captions.changes", json!({"sinceRevision": seen})).unwrap();
+    assert_eq!(r["complete"], true, "{r}");
+    let entries = r["entries"].as_array().unwrap();
+    assert!(!entries.is_empty());
+    assert_eq!(entries[0]["command"], "captions.setText");
+    assert_eq!(entries[0]["baseRevision"], seen);
+    let op = entries[0]["opId"].as_str().unwrap();
+    assert_eq!(op.len(), 36);
+    assert_eq!(op.as_bytes()[14], b'7', "UUIDv7: {op}");
+    assert_eq!(entries[0]["changes"][0]["kind"], "changed");
+    assert_eq!(entries[0]["changes"][0]["fields"][0], "text");
+
+    // since 0 also shows the add; a deleted cue is logged as removed
+    let all = s.execute("captions.changes", json!({"sinceRevision": 0})).unwrap();
+    assert_eq!(all["entries"][0]["changes"][0]["kind"], "added", "{all}");
+    s.execute("captions.delete", json!({"captions": [one]})).unwrap();
+    let last = s.execute("captions.changes", json!({"sinceRevision": rev(&s) - 1})).unwrap();
+    assert_eq!(last["entries"][0]["changes"][0]["kind"], "removed", "{last}");
+    assert!(s.execute("captions.changes", json!({"track": 999_999})).is_err());
+}
+
+#[test]
+fn change_log_is_bounded() {
+    use crate::caption_revision::{ChangeEntry, ChangeLog, CueChange, MAX_LOGGED_CUES};
+    let mut log = ChangeLog::default();
+    for i in 0..(MAX_LOGGED_CUES as u64 / 100 + 50) {
+        log.push_for_test(ChangeEntry {
+            op_id: String::new(),
+            track: 1,
+            command: "x".into(),
+            base_revision: i,
+            revision: i + 1,
+            track_changed: false,
+            changes: (0..100).map(|c| CueChange { caption: c, cue_uuid: String::new(), kind: "changed", fields: vec!["text"] }).collect(),
+            truncated: false,
+        });
+    }
+    let (entries, complete) = log.since(1, 0);
+    assert!(entries.len() * 100 <= MAX_LOGGED_CUES + 100, "{} entries kept", entries.len());
+    assert!(!complete, "dropped entries are reported as an incomplete list");
+}
