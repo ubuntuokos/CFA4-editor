@@ -6075,6 +6075,25 @@
 	Keep Selection	Зберегти виділення
 	Remove Selection	Прибрати виділення
 	Matte View	Вигляд мата
+	Allow this external request?	Дозволити цей зовнішній запит?
+	Provider	Постачальник
+	Purpose	Мета
+	Address called	Адреса виклику
+	Host	Хост
+	Leaves this computer	Залишає цей комп’ютер
+	Size limit	Обмеження розміру
+	Size reported	Заявлений розмір
+	Terms	Умови
+	Target	Призначення
+	Only project metadata	Лише метадані проєкту
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадані (oEmbed)
+	Size check	Перевірка розміру
+	I allow this one request	Дозволяю цей один запит
+	Approval is not connected yet; nothing is sent.	Підтвердження ще не підключено; нічого не надсилається.
+	The called address, with the video address inside it	Адреса виклику з адресою відео всередині
+	This computer's IP address	IP-адреса цього комп’ютера
+	The program name (User-Agent: CFA4)	Назва програми (User-Agent: CFA4)
 	Object View	Вигляд об’єктів
 	{objects} objects, {beds} bed channels	{objects} об’єктів, {beds} каналів беда
 	Mask Reveal	Проявлення за маскою

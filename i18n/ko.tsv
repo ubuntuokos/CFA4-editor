@@ -6086,6 +6086,25 @@
 	Keep Selection	선택 유지
 	Remove Selection	선택 제거
 	Matte View	매트 보기
+	Allow this external request?	이 외부 요청을 허용하시겠습니까?
+	Provider	제공자
+	Purpose	목적
+	Address called	호출하는 주소
+	Host	호스트
+	Leaves this computer	이 컴퓨터를 떠나는 정보
+	Size limit	크기 제한
+	Size reported	보고된 크기
+	Terms	약관
+	Target	대상
+	Only project metadata	프로젝트 메타데이터만
+	File: {path}	파일: {path}
+	Metadata (oEmbed)	메타데이터(oEmbed)
+	Size check	크기 확인
+	I allow this one request	이 요청 한 건만 허용합니다
+	Approval is not connected yet; nothing is sent.	승인이 아직 연결되지 않았습니다. 아무것도 전송되지 않습니다.
+	The called address, with the video address inside it	호출하는 주소(동영상 주소 포함)
+	This computer's IP address	이 컴퓨터의 IP 주소
+	The program name (User-Agent: CFA4)	프로그램 이름(User-Agent: CFA4)
 	Object View	오브젝트 보기
 	{objects} objects, {beds} bed channels	오브젝트 {objects}개, 베드 채널 {beds}개
 	Mask Reveal	마스크 드러내기

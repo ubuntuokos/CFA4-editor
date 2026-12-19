@@ -6091,6 +6091,25 @@ export.summary	Low	低
 	Keep Selection	保留選取範圍
 	Remove Selection	移除選取範圍
 	Matte View	遮罩檢視
+	Allow this external request?	允許此外部要求嗎？
+	Provider	提供者
+	Purpose	目的
+	Address called	呼叫的位址
+	Host	主機
+	Leaves this computer	離開此電腦的內容
+	Size limit	大小上限
+	Size reported	回報的大小
+	Terms	條款
+	Target	目標
+	Only project metadata	僅限專案中繼資料
+	File: {path}	檔案：{path}
+	Metadata (oEmbed)	中繼資料 (oEmbed)
+	Size check	大小檢查
+	I allow this one request	我允許這一個要求
+	Approval is not connected yet; nothing is sent.	核准尚未接上；不會傳送任何內容。
+	The called address, with the video address inside it	呼叫的位址（內含影片位址）
+	This computer's IP address	此電腦的 IP 位址
+	The program name (User-Agent: CFA4)	程式名稱 (User-Agent: CFA4)
 	Object View	物件檢視
 	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道
 	Mask Reveal	遮罩顯現

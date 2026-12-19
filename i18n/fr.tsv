@@ -6097,6 +6097,25 @@
 	Keep Selection	Conserver la sélection
 	Remove Selection	Supprimer la sélection
 	Matte View	Vue de matte
+	Allow this external request?	Autoriser cette requête externe ?
+	Provider	Fournisseur
+	Purpose	Objet
+	Address called	Adresse appelée
+	Host	Hôte
+	Leaves this computer	Quitte cet ordinateur
+	Size limit	Limite de taille
+	Size reported	Taille indiquée
+	Terms	Conditions
+	Target	Destination
+	Only project metadata	Métadonnées du projet uniquement
+	File: {path}	Fichier : {path}
+	Metadata (oEmbed)	Métadonnées (oEmbed)
+	Size check	Vérification de la taille
+	I allow this one request	J’autorise cette seule requête
+	Approval is not connected yet; nothing is sent.	L’approbation n’est pas encore raccordée ; rien n’est envoyé.
+	The called address, with the video address inside it	L’adresse appelée, avec l’adresse de la vidéo à l’intérieur
+	This computer's IP address	L’adresse IP de cet ordinateur
+	The program name (User-Agent: CFA4)	Le nom du programme (User-Agent: CFA4)
 	Object View	Vue des objets
 	{objects} objects, {beds} bed channels	{objects} objets, {beds} canaux de lit
 	Mask Reveal	Révélation par masque

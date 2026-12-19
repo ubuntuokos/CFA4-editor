@@ -6100,6 +6100,25 @@
 	Keep Selection	Pertahankan Pilihan
 	Remove Selection	Hapus Pilihan
 	Matte View	Tampilan Matte
+	Allow this external request?	Izinkan permintaan eksternal ini?
+	Provider	Penyedia
+	Purpose	Tujuan
+	Address called	Alamat yang dipanggil
+	Host	Host
+	Leaves this computer	Keluar dari komputer ini
+	Size limit	Batas ukuran
+	Size reported	Ukuran yang dilaporkan
+	Terms	Ketentuan
+	Target	Target
+	Only project metadata	Hanya metadata proyek
+	File: {path}	Berkas: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Pemeriksaan ukuran
+	I allow this one request	Saya izinkan satu permintaan ini
+	Approval is not connected yet; nothing is sent.	Persetujuan belum terhubung; tidak ada yang dikirim.
+	The called address, with the video address inside it	Alamat yang dipanggil, dengan alamat video di dalamnya
+	This computer's IP address	Alamat IP komputer ini
+	The program name (User-Agent: CFA4)	Nama program (User-Agent: CFA4)
 	Object View	Tampilan Objek
 	{objects} objects, {beds} bed channels	{objects} objek, {beds} saluran bed
 	Mask Reveal	Penyingkapan Masker

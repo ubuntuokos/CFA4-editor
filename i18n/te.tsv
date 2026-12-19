@@ -6090,6 +6090,25 @@ export.summary	Low	తక్కువ
 	Service name	సేవ పేరు
 	Service provider	సేవ ప్రదాత
 	Timestamps	టైమ్‌స్టాంపులు
+	Allow this external request?	ఈ బాహ్య అభ్యర్థనను అనుమతించాలా?
+	Provider	ప్రొవైడర్
+	Purpose	ఉద్దేశ్యం
+	Address called	పిలిచే చిరునామా
+	Host	హోస్ట్
+	Leaves this computer	ఈ కంప్యూటర్ నుండి బయటకు వెళ్లేవి
+	Size limit	పరిమాణ పరిమితి
+	Size reported	నివేదించిన పరిమాణం
+	Terms	నిబంధనలు
+	Target	గమ్యం
+	Only project metadata	ప్రాజెక్ట్ మెటాడేటా మాత్రమే
+	File: {path}	ఫైల్: {path}
+	Metadata (oEmbed)	మెటాడేటా (oEmbed)
+	Size check	పరిమాణ తనిఖీ
+	I allow this one request	ఈ ఒక్క అభ్యర్థనను అనుమతిస్తున్నాను
+	Approval is not connected yet; nothing is sent.	ఆమోదం ఇంకా అనుసంధానించబడలేదు; ఏదీ పంపబడదు.
+	The called address, with the video address inside it	పిలిచే చిరునామా, అందులో వీడియో చిరునామాతో సహా
+	This computer's IP address	ఈ కంప్యూటర్ యొక్క IP చిరునామా
+	The program name (User-Agent: CFA4)	ప్రోగ్రామ్ పేరు (User-Agent: CFA4)
 	Object View	ఆబ్జెక్ట్ వ్యూ
 	{objects} objects, {beds} bed channels	{objects} ఆబ్జెక్ట్‌లు, {beds} బెడ్ ఛానెల్‌లు
 	Mask Reveal	మాస్క్ వెల్లడి

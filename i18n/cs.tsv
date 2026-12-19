@@ -6092,6 +6092,25 @@ export.summary	Low	nízká
 	Keep Selection	Ponechat výběr
 	Remove Selection	Odebrat výběr
 	Matte View	Zobrazení podkladu
+	Allow this external request?	Povolit tento externí požadavek?
+	Provider	Poskytovatel
+	Purpose	Účel
+	Address called	Volaná adresa
+	Host	Hostitel
+	Leaves this computer	Opouští tento počítač
+	Size limit	Limit velikosti
+	Size reported	Hlášená velikost
+	Terms	Podmínky
+	Target	Cíl
+	Only project metadata	Pouze metadata projektu
+	File: {path}	Soubor: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Kontrola velikosti
+	I allow this one request	Povoluji tento jeden požadavek
+	Approval is not connected yet; nothing is sent.	Schválení zatím není připojeno; nic se neodesílá.
+	The called address, with the video address inside it	Volaná adresa s adresou videa uvnitř
+	This computer's IP address	IP adresa tohoto počítače
+	The program name (User-Agent: CFA4)	Název programu (User-Agent: CFA4)
 	Object View	Zobrazení objektů
 	{objects} objects, {beds} bed channels	{objects} objektů, {beds} kanálů bedu
 	Mask Reveal	Odhalení maskou

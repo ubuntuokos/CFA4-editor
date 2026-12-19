@@ -6092,6 +6092,25 @@ export.summary	Low	thấp
 	Keep Selection	Giữ vùng chọn
 	Remove Selection	Xóa vùng chọn
 	Matte View	Chế độ xem nền mờ
+	Allow this external request?	Cho phép yêu cầu bên ngoài này?
+	Provider	Nhà cung cấp
+	Purpose	Mục đích
+	Address called	Địa chỉ được gọi
+	Host	Máy chủ
+	Leaves this computer	Rời khỏi máy tính này
+	Size limit	Giới hạn kích thước
+	Size reported	Kích thước được báo
+	Terms	Điều khoản
+	Target	Đích
+	Only project metadata	Chỉ siêu dữ liệu dự án
+	File: {path}	Tệp: {path}
+	Metadata (oEmbed)	Siêu dữ liệu (oEmbed)
+	Size check	Kiểm tra kích thước
+	I allow this one request	Tôi cho phép một yêu cầu này
+	Approval is not connected yet; nothing is sent.	Việc phê duyệt chưa được kết nối; không có gì được gửi.
+	The called address, with the video address inside it	Địa chỉ được gọi, kèm địa chỉ video bên trong
+	This computer's IP address	Địa chỉ IP của máy tính này
+	The program name (User-Agent: CFA4)	Tên chương trình (User-Agent: CFA4)
 	Object View	Chế độ xem đối tượng
 	{objects} objects, {beds} bed channels	{objects} đối tượng, {beds} kênh bed
 	Mask Reveal	Hé lộ bằng mặt nạ

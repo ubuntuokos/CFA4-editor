@@ -6345,6 +6345,22 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Keep Selection	Kijelölés megtartása
 	Remove Selection	Kijelölés eltávolítása
 	Matte View	Matte-nézet
+	Allow this external request?	Engedélyezi ezt a külső kérést?
+	Provider	Szolgáltató
+	Purpose	Cél
+	Address called	Hívott cím
+	Host	Kiszolgáló
+	Leaves this computer	Elhagyja a számítógépet
+	Size limit	Méretkorlát
+	Size reported	Jelzett méret
+	Terms	Felhasználási feltételek
+	Target	Úti cél
+	Only project metadata	Csak projektmetaadat
+	File: {path}	Fájl: {path}
+	Metadata (oEmbed)	Metaadat (oEmbed)
+	Size check	Méretlekérdezés
+	I allow this one request	Ezt az egy kérést engedélyezem
+	Approval is not connected yet; nothing is sent.	A jóváhagyás útvonala még nincs bekötve; semmi nem megy ki.
 	The search could not be understood.	A keresést nem lehetett értelmezni.
 	This saved search uses a field that no longer exists. Edit it to continue.	Ez a mentett keresés olyan mezőt használ, amely már nem létezik. A folytatáshoz szerkeszd.
 	This comparison cannot be used on that field.	Ez az összehasonlítás nem használható azon a mezőn.
@@ -6373,6 +6389,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	shared	megosztott
 	Name of the search	A keresés neve
 	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
+	The called address, with the video address inside it	A hívott cím, benne a videó címével
+	This computer's IP address	A számítógép IP-címe
+	The program name (User-Agent: CFA4)	A program neve (User-Agent: CFA4)
 	Object View	Objektumnézet
 	{objects} objects, {beds} bed channels	{objects} objektum, {beds} ágycsatorna
 	Channel Matte	Csatorna-matte

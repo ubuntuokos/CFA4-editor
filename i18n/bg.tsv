@@ -6095,6 +6095,25 @@ export.summary	Low	ниско
 	Keep Selection	Запазване на селекцията
 	Remove Selection	Премахване на селекцията
 	Matte View	Изглед на маската
+	Allow this external request?	Разрешавате ли тази външна заявка?
+	Provider	Доставчик
+	Purpose	Цел
+	Address called	Извикан адрес
+	Host	Хост
+	Leaves this computer	Напуска този компютър
+	Size limit	Ограничение на размера
+	Size reported	Съобщен размер
+	Terms	Условия
+	Target	Местоназначение
+	Only project metadata	Само метаданни на проекта
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метаданни (oEmbed)
+	Size check	Проверка на размера
+	I allow this one request	Разрешавам тази една заявка
+	Approval is not connected yet; nothing is sent.	Одобрението още не е свързано; нищо не се изпраща.
+	The called address, with the video address inside it	Извиканият адрес с адреса на видеото в него
+	This computer's IP address	IP адресът на този компютър
+	The program name (User-Agent: CFA4)	Името на програмата (User-Agent: CFA4)
 	Object View	Изглед на обектите
 	{objects} objects, {beds} bed channels	{objects} обекта, {beds} канала на леглото
 	Mask Reveal	Разкриване с маска

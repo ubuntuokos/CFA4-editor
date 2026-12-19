@@ -6093,6 +6093,25 @@ export.summary	Low	düşük
 	Keep Selection	Seçimi Koru
 	Remove Selection	Seçimi Kaldır
 	Matte View	Mat Görünümü
+	Allow this external request?	Bu harici isteğe izin verilsin mi?
+	Provider	Sağlayıcı
+	Purpose	Amaç
+	Address called	Çağrılan adres
+	Host	Ana makine
+	Leaves this computer	Bu bilgisayardan çıkanlar
+	Size limit	Boyut sınırı
+	Size reported	Bildirilen boyut
+	Terms	Koşullar
+	Target	Hedef
+	Only project metadata	Yalnızca proje üstverisi
+	File: {path}	Dosya: {path}
+	Metadata (oEmbed)	Üstveri (oEmbed)
+	Size check	Boyut denetimi
+	I allow this one request	Bu tek isteğe izin veriyorum
+	Approval is not connected yet; nothing is sent.	Onay henüz bağlanmadı; hiçbir şey gönderilmez.
+	The called address, with the video address inside it	Çağrılan adres, içinde videonun adresiyle
+	This computer's IP address	Bu bilgisayarın IP adresi
+	The program name (User-Agent: CFA4)	Program adı (User-Agent: CFA4)
 	Object View	Nesne Görünümü
 	{objects} objects, {beds} bed channels	{objects} nesne, {beds} bed kanalı
 	Mask Reveal	Maskeyle Açılma

@@ -6094,6 +6094,25 @@ export.summary	Low	niska
 	Keep Selection	Zadrži odabir
 	Remove Selection	Ukloni odabir
 	Matte View	Prikaz mata
+	Allow this external request?	Dopustiti ovaj vanjski zahtjev?
+	Provider	Pružatelj
+	Purpose	Svrha
+	Address called	Pozvana adresa
+	Host	Poslužitelj
+	Leaves this computer	Napušta ovo računalo
+	Size limit	Ograničenje veličine
+	Size reported	Prijavljena veličina
+	Terms	Uvjeti
+	Target	Odredište
+	Only project metadata	Samo metapodaci projekta
+	File: {path}	Datoteka: {path}
+	Metadata (oEmbed)	Metapodaci (oEmbed)
+	Size check	Provjera veličine
+	I allow this one request	Dopuštam ovaj jedan zahtjev
+	Approval is not connected yet; nothing is sent.	Odobrenje još nije povezano; ništa se ne šalje.
+	The called address, with the video address inside it	Pozvana adresa s adresom videa u njoj
+	This computer's IP address	IP adresa ovog računala
+	The program name (User-Agent: CFA4)	Naziv programa (User-Agent: CFA4)
 	Object View	Prikaz objekata
 	{objects} objects, {beds} bed channels	{objects} objekata, {beds} bed kanala
 	Mask Reveal	Otkrivanje maskom

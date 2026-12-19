@@ -6092,6 +6092,25 @@
 	Keep Selection	Mantieni selezione
 	Remove Selection	Rimuovi selezione
 	Matte View	Vista matte
+	Allow this external request?	Consentire questa richiesta esterna?
+	Provider	Fornitore
+	Purpose	Scopo
+	Address called	Indirizzo richiamato
+	Host	Host
+	Leaves this computer	Esce da questo computer
+	Size limit	Limite di dimensione
+	Size reported	Dimensione dichiarata
+	Terms	Termini
+	Target	Destinazione
+	Only project metadata	Solo metadati del progetto
+	File: {path}	File: {path}
+	Metadata (oEmbed)	Metadati (oEmbed)
+	Size check	Verifica della dimensione
+	I allow this one request	Consento questa singola richiesta
+	Approval is not connected yet; nothing is sent.	L’approvazione non è ancora collegata; non viene inviato nulla.
+	The called address, with the video address inside it	L’indirizzo richiamato, con l’indirizzo del video al suo interno
+	This computer's IP address	L’indirizzo IP di questo computer
+	The program name (User-Agent: CFA4)	Il nome del programma (User-Agent: CFA4)
 	Object View	Vista oggetti
 	{objects} objects, {beds} bed channels	{objects} oggetti, {beds} canali bed
 	Mask Reveal	Rivelazione con maschera
