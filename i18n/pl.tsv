@@ -6235,3 +6235,6 @@ export.summary	Low	niska
 	Tile Height	Wysokość kafelka
 	Tile Width	Szerokość kafelka
 	Set Caption Style/Layer/Review/Lock	Ustaw styl/warstwę/przegląd/blokadę napisu
+	Mask feather	Wtapianie maski
+	Mask opacity	Krycie maski
+	Mask expansion	Rozszerzenie maski

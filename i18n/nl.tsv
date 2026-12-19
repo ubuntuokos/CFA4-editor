@@ -6235,3 +6235,6 @@ export.summary	Low	laag
 	Tile Height	Tegelhoogte
 	Tile Width	Tegelbreedte
 	Set Caption Style/Layer/Review/Lock	Ondertitelstijl/-laag/-controle/-vergrendeling instellen
+	Mask feather	Maskerrand zachtheid
+	Mask opacity	Maskerdekking
+	Mask expansion	Maskeruitbreiding

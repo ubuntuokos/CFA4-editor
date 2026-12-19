@@ -6201,3 +6201,6 @@ export.summary	Low	తక్కువ
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
 	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి
+	Mask feather	మాస్క్ ఫెదర్
+	Mask opacity	మాస్క్ అపారదర్శకత
+	Mask expansion	మాస్క్ విస్తరణ

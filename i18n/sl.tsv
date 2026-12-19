@@ -6238,3 +6238,6 @@ export.summary	Low	nizka
 	Tile Height	Višina ploščice
 	Tile Width	Širina ploščice
 	Set Caption Style/Layer/Review/Lock	Nastavi slog/plast/pregled/zaklep podnapisa
+	Mask feather	Mehkoba maske
+	Mask opacity	Motnost maske
+	Mask expansion	Razširitev maske

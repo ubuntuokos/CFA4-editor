@@ -6234,3 +6234,6 @@ export.summary	Low	低
 	Tile Height	拼貼高度
 	Tile Width	拼貼寬度
 	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
+	Mask feather	遮色片羽化
+	Mask opacity	遮色片不透明度
+	Mask expansion	遮色片擴展

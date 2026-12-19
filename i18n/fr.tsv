@@ -6241,3 +6241,6 @@
 	Tile Height	Hauteur de la mosaïque
 	Tile Width	Largeur de la mosaïque
 	Set Caption Style/Layer/Review/Lock	Définir le style/calque/révision/verrou du sous-titre
+	Mask feather	Contour progressif du masque
+	Mask opacity	Opacité du masque
+	Mask expansion	Extension du masque

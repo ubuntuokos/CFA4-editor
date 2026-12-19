@@ -6234,3 +6234,6 @@
 	Tile Height	平铺高度
 	Tile Width	平铺宽度
 	Set Caption Style/Layer/Review/Lock	设置字幕样式/图层/审阅/锁定
+	Mask feather	蒙版羽化
+	Mask opacity	蒙版不透明度
+	Mask expansion	蒙版扩展

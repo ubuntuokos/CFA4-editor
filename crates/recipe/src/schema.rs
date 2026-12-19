@@ -132,6 +132,28 @@ pub struct Step {
     /// The curve a `position_path` step walks along (schema 2, J-4); absent for every other property.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub path: Option<PathSpec>,
+    /// The mask a `mask_shape` step makes (schema 3); absent for every other property.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mask: Option<MaskSpec>,
+}
+
+/// A mask shape (schema 3): drawn once on the clip's Opacity effect when the clip has no mask yet;
+/// the `mask_feather`, `mask_opacity` and `mask_expansion` steps then animate it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MaskSpec {
+    pub shape: MaskShape,
+    /// Centre in clip pixels.
+    pub center: [f64; 2],
+    /// Width and height in pixels (an ellipse's full axes).
+    pub size: [f64; 2],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MaskShape {
+    Ellipse,
+    Rect,
 }
 
 /// A curved motion path: waypoints joined by a smooth curve, walked from the step's start to its
@@ -177,6 +199,12 @@ pub enum Property {
     Swivel,
     Tilt,
     Distance,
+    /// A mask drawn on the clip (schema 3); the step carries `mask`, not keys.
+    MaskShape,
+    /// The first mask's feather in pixels, opacity (0..1) and expansion in pixels (schema 3).
+    MaskFeather,
+    MaskOpacity,
+    MaskExpansion,
 }
 
 impl Property {
@@ -196,6 +224,10 @@ impl Property {
             Property::Swivel => "swivel",
             Property::Tilt => "tilt",
             Property::Distance => "distance",
+            Property::MaskShape => "mask_shape",
+            Property::MaskFeather => "mask_feather",
+            Property::MaskOpacity => "mask_opacity",
+            Property::MaskExpansion => "mask_expansion",
         }
     }
 
@@ -205,6 +237,11 @@ impl Property {
             self,
             Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath | Property::Swivel | Property::Tilt | Property::Distance
         )
+    }
+
+    /// Whether the property needs schema version 3.
+    pub fn needs_v3(self) -> bool {
+        matches!(self, Property::MaskShape | Property::MaskFeather | Property::MaskOpacity | Property::MaskExpansion)
     }
 
     /// Inclusive range of values the property may take.
@@ -218,6 +255,10 @@ impl Property {
             Property::ShutterAngle => (0.0, 360.0),
             Property::Swivel | Property::Tilt => (-90.0, 90.0),
             Property::Distance => (-10_000.0, 10_000.0),
+            Property::MaskShape => (0.0, 0.0),
+            Property::MaskFeather => (0.0, 2_000.0),
+            Property::MaskOpacity => (0.0, 1.0),
+            Property::MaskExpansion => (-2_000.0, 2_000.0),
         }
     }
 }

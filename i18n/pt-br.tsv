@@ -6245,3 +6245,6 @@
 	Tile Height	Altura do mosaico
 	Tile Width	Largura do mosaico
 	Set Caption Style/Layer/Review/Lock	Definir estilo/camada/revisão/bloqueio da legenda
+	Mask feather	Suavização da máscara
+	Mask opacity	Opacidade da máscara
+	Mask expansion	Expansão da máscara

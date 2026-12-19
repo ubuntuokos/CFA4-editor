@@ -6244,3 +6244,6 @@
 	Output Height	出力の高さ
 	Mirror Edges	エッジをミラー
 	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定
+	Mask feather	マスクの境界のぼかし
+	Mask opacity	マスクの不透明度
+	Mask expansion	マスクの拡張

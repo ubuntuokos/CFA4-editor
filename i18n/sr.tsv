@@ -6235,3 +6235,6 @@ export.summary	Low	низак
 	Tile Height	Висина плочице
 	Tile Width	Ширина плочице
 	Set Caption Style/Layer/Review/Lock	Подеси стил/слој/преглед/закључавање титла
+	Mask feather	Мекоћа маске
+	Mask opacity	Непровидност маске
+	Mask expansion	Проширење маске

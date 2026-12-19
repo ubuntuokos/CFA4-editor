@@ -6237,3 +6237,6 @@ export.summary	Low	matala
 	Tile Height	Laatan korkeus
 	Tile Width	Laatan leveys
 	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus
+	Mask feather	Maskin sulkeus
+	Mask opacity	Maskin peittävyys
+	Mask expansion	Maskin laajennus

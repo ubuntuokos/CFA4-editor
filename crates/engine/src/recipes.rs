@@ -48,7 +48,7 @@ pub(crate) struct PropTrack {
 /// The native value of a recipe value (unit conversion of the mapping table).
 fn native(property: Property, v: f64) -> f64 {
     match property {
-        Property::ScaleX | Property::ScaleY | Property::Opacity => v * 100.0,
+        Property::ScaleX | Property::ScaleY | Property::Opacity | Property::MaskOpacity => v * 100.0,
         _ => v,
     }
 }
@@ -156,6 +156,10 @@ fn step_keys(cmd: &str, s: &Step, params: &BTreeMap<String, f64>, origin: Tick) 
         let xs = baked.iter().map(|k| (k.time, k.value.x, Easing::Linear, None, None)).collect();
         let ys = baked.iter().map(|k| (k.time, k.value.y, Easing::Linear, None, None)).collect();
         return Ok(vec![(Property::PositionX, xs), (Property::PositionY, ys)]);
+    }
+    if s.property == Property::MaskShape {
+        // drawn once at apply time (`write_slot`), nothing to animate
+        return Ok(Vec::new());
     }
     let (lo, hi) = s.property.range();
     let mut keys = Vec::with_capacity(s.keys.len());
@@ -311,7 +315,9 @@ fn unit(property: Property) -> &'static str {
         Property::PositionX | Property::PositionY | Property::PositionPath | Property::AnchorX | Property::AnchorY | Property::Blur | Property::Distance => {
             "px"
         }
-        Property::ScaleX | Property::ScaleY | Property::Opacity => "%",
+        Property::ScaleX | Property::ScaleY | Property::Opacity | Property::MaskOpacity => "%",
+        Property::MaskFeather | Property::MaskExpansion => "px",
+        Property::MaskShape => "",
         Property::Rotation | Property::ShutterAngle | Property::Swivel | Property::Tilt => "°",
     }
 }
@@ -323,39 +329,44 @@ fn unit(property: Property) -> &'static str {
 /// would be overwritten, so that needs `replace`; without it the whole apply is refused and nothing
 /// changes. Returns the keyframe count written.
 fn put_param(e: &mut cfa4_project::EffectInstance, id: &str, static_value: ParamValue, keys: Vec<Keyframe>, replace: bool) -> Result<usize> {
-    let n = keys.len();
-    let span = keys.first().zip(keys.last()).map(|(a, b)| (a.time, b.time));
     match e.params.get_mut(id) {
-        Some(p) => {
-            let kept: Vec<Keyframe> = match span {
-                Some((lo, hi)) => {
-                    let inside = p.keyframes.iter().filter(|k| k.time >= lo && k.time <= hi).count();
-                    if inside > 0 && !replace {
-                        return Err(bad(
-                            "recipe.apply",
-                            format!(
-                                "`{id}` already has {inside} keyframe(s) inside the recipe's time range; give `replace: true` to overwrite them (keyframes outside the range always stay)"
-                            ),
-                        ));
-                    }
-                    p.keyframes.iter().filter(|k| k.time < lo || k.time > hi).cloned().collect()
-                }
-                None => Vec::new(),
-            };
-            if kept.is_empty() {
-                p.value = static_value;
-            }
-            let mut all = kept;
-            all.extend(keys);
-            all.sort_by_key(|k| k.time);
-            p.keyframes = all;
-        }
+        Some(p) => put_keys(p, id, static_value, keys, replace),
         None => {
+            let n = keys.len();
             let mut p = Param::new(static_value);
             p.keyframes = keys;
             e.params.insert(id.to_string(), p);
+            Ok(n)
         }
     }
+}
+
+/// [`put_param`] on a parameter that exists (an effect's, or a mask's own).
+fn put_keys(p: &mut Param, id: &str, static_value: ParamValue, keys: Vec<Keyframe>, replace: bool) -> Result<usize> {
+    let n = keys.len();
+    let span = keys.first().zip(keys.last()).map(|(a, b)| (a.time, b.time));
+    let kept: Vec<Keyframe> = match span {
+        Some((lo, hi)) => {
+            let inside = p.keyframes.iter().filter(|k| k.time >= lo && k.time <= hi).count();
+            if inside > 0 && !replace {
+                return Err(bad(
+                    "recipe.apply",
+                    format!(
+                        "`{id}` already has {inside} keyframe(s) inside the recipe's time range; give `replace: true` to overwrite them (keyframes outside the range always stay)"
+                    ),
+                ));
+            }
+            p.keyframes.iter().filter(|k| k.time < lo || k.time > hi).cloned().collect()
+        }
+        None => Vec::new(),
+    };
+    if kept.is_empty() {
+        p.value = static_value;
+    }
+    let mut all = kept;
+    all.extend(keys);
+    all.sort_by_key(|k| k.time);
+    p.keyframes = all;
     Ok(n)
 }
 
@@ -411,7 +422,13 @@ fn point_keys(xt: Option<&PropTrack>, yt: Option<&PropTrack>, cur: Vec2, media_o
 }
 
 /// Writes the tracks of one slot onto one clip. Returns how many keyframes were written.
-fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u32, u32), replace: bool) -> Result<usize> {
+fn write_slot(
+    it: &mut cfa4_project::TrackItem,
+    tracks: &[&PropTrack],
+    shapes: &[&cfa4_recipe::schema::MaskSpec],
+    frame: (u32, u32),
+    replace: bool,
+) -> Result<usize> {
     // the timeline → media times of every key, taken before the effects are borrowed
     let map: BTreeMap<Tick, Tick> = tracks.iter().flat_map(|t| t.keys.iter().map(|k| (k.0, it.source_time_at(k.0)))).collect();
     let to_media = |t: Tick| map.get(&t).copied().unwrap_or(t);
@@ -439,7 +456,12 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     let (ax, ay) = (find(Property::AnchorX), find(Property::AnchorY));
     let shutter = find(Property::ShutterAngle);
     let (swivel, tilt, dist) = (find(Property::Swivel), find(Property::Tilt), find(Property::Distance));
+    let mask_tracks = [(find(Property::MaskFeather), "feather"), (find(Property::MaskOpacity), "opacity"), (find(Property::MaskExpansion), "expansion")];
+    let wants_mask = !shapes.is_empty() || mask_tracks.iter().any(|(t, _)| t.is_some());
     let mut missing = Vec::new();
+    if wants_mask && !ensure_effect(it, "opacity") {
+        missing.push("opacity");
+    }
     if px.is_some() || py.is_some() || ax.is_some() || ay.is_some() || sx.is_some() || sy.is_some() || rot.is_some() {
         // work on a copy so a missing effect cannot leave half an apply behind
         if !ensure_effect(it, "motion") {
@@ -463,6 +485,29 @@ fn write_slot(it: &mut cfa4_project::TrackItem, tracks: &[&PropTrack], frame: (u
     }
     let centre = Vec2::new(frame.0 as f64 / 2.0, frame.1 as f64 / 2.0);
     let media_of = to_media;
+    if wants_mask {
+        // a mask on the Opacity effect: drawn when the clip has none, then animated
+        let e = effect_mut(it, "opacity").ok_or_else(|| bad("recipe.apply", "no opacity effect"))?;
+        if e.masks.is_empty() {
+            let Some(m) = shapes.first() else {
+                return Err(bad("recipe.apply", "the recipe animates a mask, but the clip has none and the recipe draws none (add a mask_shape step)"));
+            };
+            let (c, h) = (Vec2::new(m.center[0], m.center[1]), Vec2::new(m.size[0] / 2.0, m.size[1] / 2.0));
+            let path = match m.shape {
+                cfa4_recipe::schema::MaskShape::Ellipse => cfa4_project::mask::MaskPath::ellipse(c, h),
+                cfa4_recipe::schema::MaskShape::Rect => cfa4_project::mask::MaskPath::rect(c.x - h.x, c.y - h.y, c.x + h.x, c.y + h.y),
+            };
+            e.masks.push(cfa4_project::mask::Mask::new("Recipe mask", path));
+        }
+        let mask = e.masks.first_mut().ok_or_else(|| bad("recipe.apply", "no mask"))?;
+        for (track, id) in mask_tracks {
+            if let Some(t) = track {
+                let p = mask.param_mut(id).ok_or_else(|| bad("recipe.apply", format!("no mask parameter `{id}`")))?;
+                let cur = p.value.clone();
+                written += put_keys(p, id, cur, mk(t, &ParamValue::Float), replace)?;
+            }
+        }
+    }
     if px.is_some() || py.is_some() {
         let first = [px, py].into_iter().flatten().flat_map(|t| t.keys.first().map(|k| k.0)).min().unwrap_or(Tick::ZERO);
         let e = effect_mut(it, "motion").ok_or_else(|| bad("recipe.apply", "no motion effect"))?;
@@ -877,7 +922,9 @@ fn apply_bound(
                 .collect();
             let mine: Vec<&PropTrack> = mine.iter().collect();
             let (_, it) = q.find_item_mut(*c).ok_or(cfa4_edit::EditError::NoItem(*c))?;
-            let n = write_slot(it, &mine, (fw, fh), replace)?;
+            let shapes: Vec<&cfa4_recipe::schema::MaskSpec> =
+                r.steps.iter().filter(|st| st.property == Property::MaskShape && &st.target == slot).filter_map(|st| st.mask.as_ref()).collect();
+            let n = write_slot(it, &mine, &shapes, (fw, fh), replace)?;
             written.push(json!({"slot": slot, "clip": c.0, "keyframes": n}));
         }
         Ok(written)

@@ -6243,3 +6243,6 @@
 	Tile Height	Kachelhöhe
 	Tile Width	Kachelbreite
 	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
+	Mask feather	Maskenkante weichzeichnen
+	Mask opacity	Maskendeckkraft
+	Mask expansion	Maskenausdehnung
