@@ -294,6 +294,7 @@ pub const CFA4_OWN: &[&str] = &[
     "inner_outer_matte",
     "displacement_map",
     "radial_zoom_blur",
+    "glow_bloom",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -670,6 +671,17 @@ fn build_effects() -> Vec<EffectDef> {
                 f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%"),
                 fs("duration", "Strobe Duration (secs)", 0.05, (0.0, 30.0), (0.0, 1.0), "", 2),
                 fs("period", "Strobe Period (secs)", 0.5, (0.0, 30.0), (0.0, 2.0), "", 2),
+            ],
+        ),
+        video(
+            "glow_bloom",
+            "Glow",
+            STYLIZE,
+            vec![
+                fs("threshold", "Threshold", 60.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("radius", "Glow Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 500.0), (0.0, 300.0), "%", 0),
+                b("glow_only", "Glow Only", false),
             ],
         ),
         video(
