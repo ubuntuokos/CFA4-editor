@@ -4538,6 +4538,13 @@
   {
    "class": "other",
    "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "Encryption"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
    "kind": "enum",
    "module": "lib.rs",
    "name": "ExportError"
@@ -10354,6 +10361,11 @@
   {
    "from": "cfa4-engine/export_tools.rs",
    "item": "DcpStereo",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_tools.rs",
+   "item": "Encryption",
    "to": "cfa4-export"
   },
   {

@@ -6116,3 +6116,6 @@ export.summary	Low	తక్కువ
 	Downloading the face model…	ముఖ మోడల్ డౌన్‌లోడ్ అవుతోంది…
 	The face model was downloaded.	ముఖ మోడల్ డౌన్‌లోడ్ అయింది.
 	Template tracker	టెంప్లేట్ ట్రాకర్
+	Production Board	ప్రొడక్షన్ బోర్డ్
+	Ready for approval	ఆమోదానికి సిద్ధం
+	Not ready for approval: {reason}	ఆమోదానికి సిద్ధంగా లేదు: {reason}

@@ -910,6 +910,8 @@ mod key_tests;
 #[cfg(test)]
 mod matte_refine_tests;
 #[cfg(test)]
+mod radial_blur_tests;
+#[cfg(test)]
 mod spill_tests;
 #[cfg(test)]
 mod translucent_tests;

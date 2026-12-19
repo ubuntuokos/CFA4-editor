@@ -6135,3 +6135,9 @@
 	Wrap	Umbrechen
 	Transparent	Transparent
 	Template tracker	Vorlagen-Tracker
+	Production Board	Produktionsübersicht
+	Ready for approval	Bereit zur Freigabe
+	Not ready for approval: {reason}	Nicht bereit zur Freigabe: {reason}
+	Blur Type	Unschärfetyp
+	Blur Center	Unschärfezentrum
+	Best	Beste

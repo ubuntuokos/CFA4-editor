@@ -6130,3 +6130,9 @@ export.summary	Low	χαμηλή
 	Wrap	Αναδίπλωση
 	Transparent	Διαφανές
 	Template tracker	Παρακολούθηση προτύπου
+	Production Board	Πίνακας παραγωγής
+	Ready for approval	Έτοιμο για έγκριση
+	Not ready for approval: {reason}	Δεν είναι έτοιμο για έγκριση: {reason}
+	Blur Type	Τύπος θαμπώματος
+	Blur Center	Κέντρο θαμπώματος
+	Best	Καλύτερη

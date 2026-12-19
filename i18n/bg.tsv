@@ -6131,3 +6131,9 @@ export.summary	Low	ниско
 	Wrap	Обвиване
 	Transparent	Прозрачно
 	Template tracker	Проследяване по шаблон
+	Production Board	Табло на продукцията
+	Ready for approval	Готово за одобрение
+	Not ready for approval: {reason}	Не е готово за одобрение: {reason}
+	Blur Type	Тип размазване
+	Blur Center	Център на размазване
+	Best	Най-добро

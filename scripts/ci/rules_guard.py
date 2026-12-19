@@ -25,8 +25,10 @@ import bisect
 import fnmatch
 import os
 import re
+from collections import Counter
 import shlex
 import stat
+import string
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -54,7 +56,7 @@ CONDA_FILES = ("environment.yml", "environment.yaml", ".condarc", "conda-lock.ym
 RELEASE_URL = re.compile(
     r"github\.com/(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|[^/\s\"'`$]+/[^/\s\"'`]+)/releases/(download|latest)\b([^\s\"'`)]*)"
 )
-GH_DOWNLOAD = re.compile(r"\bgh\s+release\s+download\b")
+GH_DOWNLOAD = re.compile(r"\bgh[ \t]+release[ \t]+download\b")  # a newline ends the command
 # `gh release download` options that take a value; every other option is a switch.
 GH_VALUE_FLAGS = ("-R", "--repo", "-p", "--pattern", "-D", "--dir", "-O", "--output", "-A", "--archive")
 # A shell control operator ends the gh command (`;`, `&&`, `||`, `|`, `&`, `(`, `)`).
@@ -109,8 +111,6 @@ FOREIGN_TARGET = re.compile(
     r"|wasm32-[a-z]|[a-z0-9_]+-unknown-freebsd|[a-z0-9_]+-linux-android)",
     re.IGNORECASE,
 )
-# The command before a quoted argument prints it (echo or printf, with options): the text does not run.
-PRINTED = re.compile(r"(?:^|[;&|(`\s])(?:echo|printf)(?:\s+-[A-Za-z]+)*$")
 # Command substitutions nested deeper than this are not unpicked (no unbounded recursion).
 MAX_NESTING = 32
 # A YAML mapping key (optionally a list item) and the rest of its line.
@@ -265,6 +265,33 @@ def substitution_end(text: str, start: int) -> int:
     return len(text)
 
 
+PRINT_TOKEN = re.compile(r"[^\s;&|(`]+|[;&|(`]")
+
+
+def printed_at(words: str, positions: list[int]) -> list[bool]:
+    """For each position (ascending), whether the command word before it (skipping its `-x` options) is echo
+    or printf, so quoted text there is only printed. One forward pass over the words of the line, however
+    many positions there are (a backward scan per position would be quadratic on long blanked quotes)."""
+    result: list[bool] = []
+    state = False  # the words so far end in echo/printf followed only by options
+    k = 0
+    for token in PRINT_TOKEN.finditer(words):
+        while k < len(positions) and positions[k] <= token.start():
+            result.append(state)
+            k += 1
+        word = token.group(0)
+        while k < len(positions) and positions[k] < token.end():
+            part = word[: positions[k] - token.start()]
+            result.append(state if part.startswith("-") and part[1:].isalpha() else part in ("echo", "printf"))
+            k += 1
+        if word in ("echo", "printf"):
+            state = True
+        elif not (state and word.startswith("-") and word[1:].isalpha()):
+            state = False
+    result.extend([state] * (len(positions) - k))
+    return result
+
+
 def command_words(text: str, depth: int = 0) -> str:
     """The text with quoted strings blanked, except command substitutions inside double quotes.
 
@@ -315,7 +342,7 @@ def has_argument(text: str, at: int) -> bool:
     """
     n = len(text)
     j = at
-    while j < n and text[j].isspace():
+    while j < n and text[j] in " \t":  # a newline ends the command
         j += 1
     k = j
     while k < n and text[k].isdigit():
@@ -337,8 +364,247 @@ class _Scope:
     redirect: bool
 
 
+# YAML double-quoted escapes: `\\x41` (2 hex digits), `\\u0041` (4), `\\U00000041` (8), and the one-letter ones.
+YAML_HEX_ESCAPES = {"x": 2, "u": 4, "U": 8}
+YAML_ESCAPES = {
+    "0": "\x00",
+    "a": "\x07",
+    "b": "\x08",
+    "t": "\t",
+    "\t": "\t",
+    "n": "\n",
+    "v": "\x0b",
+    "f": "\x0c",
+    "r": "\r",
+    "e": "\x1b",
+    "N": "\x85",
+    "_": "\xa0",
+    "L": "\u2028",
+    "P": "\u2029",
+}
+
+
+def yaml_decoded(value: str) -> tuple[str, list[int]]:
+    """A YAML scalar as the text YAML gives (`'it''s'` is `it's`, `"a\\"b"` is `a"b`, `"\\x63url"` is `curl`;
+    an escaped newline `\\n`, also `\\x0a`, stays a newline, which ends a command and a shell comment), and for each
+    character of it, plus one past the end, its index in `value`, so that findings still point into the source.
+    A plain scalar is returned as it is; text after a closing quote is dropped."""
+    quote = value[:1]
+    if quote not in ("'", '"'):
+        return value, list(range(len(value) + 1))
+    out: list[str] = []
+    positions: list[int] = []
+    i = 1
+    while i < len(value):
+        char = value[i]
+        if quote == "'" and char == "'":
+            if value[i + 1 : i + 2] != "'":
+                break
+            i += 1  # `''` is one quote
+        elif quote == '"' and char == "\\" and i + 1 < len(value):
+            escape = value[i + 1]
+            digits = YAML_HEX_ESCAPES.get(escape, 0)
+            code = value[i + 2 : i + 2 + digits]
+            if digits and len(code) == digits and all(c in string.hexdigits for c in code):
+                decoded = chr(min(int(code, 16), sys.maxunicode))
+                step = 2 + digits
+            else:
+                decoded = YAML_ESCAPES.get(escape, escape)
+                step = 2
+            out.append(" " if decoded == "\t" else decoded)
+            positions.append(i)
+            i += step
+            continue
+        elif quote == '"' and char == '"':
+            break
+        out.append(value[i])
+        positions.append(i)
+        i += 1
+    positions.append(i)
+    return "".join(out), positions
+
+
+def flow_item_brace(line: str) -> int:
+    """The index of the `{` of a YAML flow-mapping list item (`- {…}`, `-   {…}`, `-\\t{…}`), or -1."""
+    item = line.lstrip(" \t")
+    if item[:1] == "-" and item[1:2] in (" ", "\t") and item[1:].lstrip(" \t").startswith("{"):
+        return line.index("{")
+    return -1
+
+
+def run_value(line: str) -> tuple[int, int] | None:
+    """Where the YAML `run` value of a workflow line is: (start, end) indexes of the value of a flow-mapping step
+    (`- {shell: sh, run: 'cmd'}`, also `{…}` on the line after a bare `-`) or of a `run:` key; (-1, -1) for a
+    flow-mapping step without `run` (no command on the line); None for any other line."""
+    brace = flow_item_brace(line)
+    flow = line.lstrip(" \t").startswith("{")  # `{run: …}` on the line after a bare `-`
+    base = brace if brace >= 0 else (line.index("{") if flow else -1)
+    span = flow_spans(line[base:]).get("run") if base >= 0 else None
+    if brace >= 0 and span is None:
+        return -1, -1
+    if span is not None:
+        start, end = base + span[0], base + span[1]
+        while start < end and line[start] in " \t":
+            start += 1
+        while end > start and line[end - 1] in " \t":
+            end -= 1
+        return start, end
+    key = RUN_KEY.match(line)
+    return (key.end(), len(line)) if key else None
+
+
+def decoded_line(line: str) -> tuple[str, list[int]]:
+    """The line with its YAML `run` value decoded as YAML gives it to the shell (see `yaml_decoded`), and for
+    each character, plus one past the end, its index in `line`. Any other line is returned as it is."""
+    span = run_value(line)
+    if span is None or span[0] < 0:
+        return line, list(range(len(line) + 1))
+    start, end = span
+    text, positions = yaml_decoded(line[start:end])
+    text = blank_shell_comments(text)
+    source = list(range(start)) + [start + at for at in positions[:-1]] + list(range(end, len(line) + 1))
+    return line[:start] + text + line[end:], source
+
+
+def blank_shell_comments(text: str) -> str:
+    """`text` (shell lines) with each comment, a `#` starting a word outside quotes up to the end of its line,
+    replaced by spaces of the same length, so that its URLs and names are not searched and indexes stay the
+    same. One linear scan. An escaped character belongs to its word (`x\\ #tag` has no comment), and a
+    `$(…)` has its own quote state (`"$(echo " #tag")"`: the `#` is quoted inside the substitution)."""
+    out = list(text)
+    quote = ""
+    # The quote state and the open parentheses outside each `$(` that is still open.
+    frames: list[tuple[str, int]] = []
+    parens = 0
+    escaped = -1  # index of the last character taken literally by a backslash
+    i = 0
+    n = len(text)
+    while i < n:
+        char = text[i]
+        if char == "\\" and quote != "'":
+            escaped = i + 1
+            i += 2
+            continue
+        if quote == "'":
+            if char == "'":
+                quote = ""
+        elif char == "$" and text.startswith("$(", i) and len(frames) < MAX_NESTING:
+            frames.append((quote, parens))
+            quote = ""
+            parens = 0
+            i += 2
+            continue
+        elif quote == '"':
+            if char == '"':
+                quote = ""
+        elif char in "'\"":
+            quote = char
+        elif char == "(":
+            parens += 1
+        elif char == ")":
+            if parens:
+                parens -= 1
+            elif frames:
+                quote, parens = frames.pop()
+        elif char == "#" and (i == 0 or (i - 1 != escaped and (text[i - 1].isspace() or text[i - 1] in ";&|()<>"))):
+            stop = text.find("\n", i)
+            stop = n if stop < 0 else stop
+            out[i:stop] = " " * (stop - i)
+            i = stop
+            continue
+        i += 1
+    return "".join(out)
+
+
+def command_line_end(text: str, start: int, end: int) -> int:
+    """The index of the first newline in `text[start:end]` outside quotes and not escaped (a newline inside
+    `'ffmpeg\\ncache'` is part of the argument), or `end`."""
+    quote = ""
+    i = start
+    while i < end:
+        char = text[i]
+        if char == "\\" and quote != "'":
+            i += 2
+            continue
+        if quote:
+            if char == quote:
+                quote = ""
+        elif char in "'\"":
+            quote = char
+        elif char == "\n":
+            return i
+        i += 1
+    return end
+
+
+def drop_continuations(text: str) -> str:
+    """`text` without its backslash-newline pairs outside single quotes, as the shell joins continued lines
+    (`download \\` + newline + `latest` gives the tag `latest`); a quoted newline stays."""
+    out: list[str] = []
+    quote = ""
+    i = 0
+    n = len(text)
+    while i < n:
+        char = text[i]
+        if char == "\\" and quote != "'" and i + 1 < n:
+            if text[i + 1] != "\n":
+                out.append(text[i : i + 2])
+            i += 2
+            continue
+        if quote and char == quote:
+            quote = ""
+        elif not quote and char in "'\"":
+            quote = char
+        out.append(char)
+        i += 1
+    return "".join(out)
+
+
+def shell_unquoted(text: str) -> tuple[str, list[int]]:
+    """`text` with its quote characters and escaping backslashes removed, as the shell joins a word
+    (`"gh"`, `'gh'` and `g\\h` are all `gh`; a backslash-newline outside single quotes joins lines), and for
+    each kept character its index in `text`."""
+    kept: list[str] = []
+    source: list[int] = []
+    quote = ""
+    i = 0
+    n = len(text)
+    while i < n:
+        char = text[i]
+        if char == "\\" and quote != "'" and i + 1 < n:
+            if text[i + 1] != "\n":  # a backslash-newline is a line continuation: both go
+                kept.append(text[i + 1])
+                source.append(i + 1)
+            i += 2
+            continue
+        if quote and char == quote:
+            quote = ""
+        elif not quote and char in "'\"":
+            quote = char
+        else:
+            kept.append(char)
+            source.append(i)
+        i += 1
+    return "".join(kept), source
+
+
+# Every line is read both as bash and as POSIX sh (dash) would read it, and a finding in either counts (the
+# stricter reading, R0.1; owner decision 2026-12-19): which shell a file, step or recipe really uses is not
+# worked out. The two differ for example in `&>` (bash: redirection; sh: `&` then `>`).
+SHELL_READINGS: tuple[bool, ...] = (True, False)
+
+
+# Characters that never change the scanner's state inside or at the start of a word.
+PLAIN_RUN = re.compile(r"""[^\\$`'"<>&;|()#\s]+""")
+
+
 def command_segments(
-    line: str, tools: frozenset[str], needs_argument: bool = False, makefile: bool = False, first: bool = False
+    line: str,
+    tools: frozenset[str],
+    needs_argument: bool = False,
+    makefile: bool = False,
+    first: bool = False,
+    bash: bool = True,
 ) -> list[tuple[int, int]]:
     """The simple commands on the line whose command word is one of `tools`: (start, end) indexes into the
     line, from that word to the end of its command.
@@ -351,22 +617,21 @@ def command_segments(
     close of the substitution or subshell it runs in. With `first`, the scan stops at the first match (its
     segment then ends there).
     """
-    text = line
-    key = RUN_KEY.match(text)
-    if key:
-        start = key.end()
-        if text[start : start + 1] in ("'", '"'):
-            # A quoted YAML `run:` value is the command line itself.
-            end = quote_end(text, start)
-            closes = end - 1 > start and text[end - 1] == text[start]
-            text = (
-                text[:start] + " " + text[start + 1 : end - 1] + (" " if closes else text[end - 1 : end]) + text[end:]
-            )
-        text = text[start:]
+    span = run_value(line)
+    source: list[int]  # the index in `line` of each character of `text`, plus one past its end
+    if span is not None and span[0] < 0:
+        return []  # a flow-mapping step without `run`: no command on the line
+    if span is not None:
+        # A YAML `run` value (a `run:` key or a flow-mapping step's `run`) is the command line itself, as YAML
+        # decodes it; the rest of a flow-mapping step is not a command.
+        start, end = span
+        text, positions = yaml_decoded(line[start:end])
+        source = [start + at for at in positions]
     else:
-        text = (MAKE_RECIPE_PREFIX if makefile else RECIPE_PREFIX).sub("", text, count=1)
+        text = (MAKE_RECIPE_PREFIX if makefile else RECIPE_PREFIX).sub("", line, count=1)
+        offset = len(line) - len(text)  # only a prefix was cut; the rest keeps the line's indexes
+        source = [offset + at for at in range(len(text) + 1)]
     n = len(text)
-    offset = len(line) - len(text)  # only a prefix was cut; the rest keeps the line's indexes
     stack: list[_Scope] = []
     expecting = True
     in_double = False
@@ -391,7 +656,7 @@ def command_segments(
         """End the matched commands nested at `depth` or deeper at index `at`."""
         while open_segments and open_segments[-1][1] >= depth:
             start, _ = open_segments.pop()
-            segments.append((start + offset, at + offset))
+            segments.append((source[start], source[at]))
 
     def end_word(at: int) -> bool:
         nonlocal in_word, expecting, word, redirect
@@ -479,7 +744,8 @@ def command_segments(
             add("")
             in_double = True
             i += 1
-        elif c in "<>" and not text.startswith("(", i + 1):
+        elif (c in "<>" or (bash and text.startswith("&>", i))) and not text.startswith("(", i + 1 + (c == "&")):
+            # In bash `&>`/`&>>` redirect both streams; in a POSIX sh (dash) the `&` ends the command.
             # A redirection (`>`, `2>>`, `>&2`, `<<EOF`): its operator and target are not command words, but
             # a substitution in the target still runs (`>"$(conda info --base)/log"`). `<(…)`/`>(…)` run
             # their command and are read as a subshell.
@@ -492,25 +758,85 @@ def command_segments(
             while i < n and text[i] in "<>&|":
                 i += 1
             redirect = True
-        elif c == "(" or c == ")" or c in ";&|" or c.isspace():
+        elif c == "#" and not in_word:
+            # A shell comment (`# it's`) runs to the end of the line: its words are no command, its quotes
+            # open nothing. Inside a word (`a#b`, `${#x}`) `#` is a plain character.
+            end = text.find("\n", i)
+            i = n if end < 0 else end
+        elif c == "(" or c == ")" or c in ";&|\n" or c.isspace():
             end_word(i)
             if c == "(":
                 open_scope("(")
-            elif c in ";&|)":
+            elif c in ";&|)\n":
                 close_segments(len(stack), i)
                 expecting = True
             i += 1
         else:
-            add(c)
-            i += 1
+            plain = PLAIN_RUN.match(text, i)  # a run of ordinary word characters is added at once
+            chunk = plain.group() if plain else c
+            add(chunk)
+            i += len(chunk)
     end_word(n)
     close_segments(0, n)
     return segments
 
 
-def runs_command(line: str, tools: frozenset[str], needs_argument: bool = False, makefile: bool = False) -> bool:
-    """Whether one of `tools` is the command word of a simple command on the line (see command_segments)."""
-    return bool(command_segments(line, tools, needs_argument, makefile, first=True))
+def runs_command(
+    line: str,
+    tools: frozenset[str],
+    needs_argument: bool = False,
+    makefile: bool = False,
+) -> bool:
+    """Whether one of `tools` is the command word of a simple command on the line (see command_segments), in
+    either shell reading (SHELL_READINGS)."""
+    return any(
+        command_segments(line, tools, needs_argument, makefile, first=True, bash=bash) for bash in SHELL_READINGS
+    )
+
+
+def yaml_key(line: str) -> str:
+    """A YAML line without its trailing comment and surrounding spaces (`defaults:  # x` -> `defaults:`)."""
+    for index, char in enumerate(line):
+        if char == "#" and (index == 0 or line[index - 1] in " \t"):
+            return line[:index].strip()
+    return line.strip()
+
+
+def flow_spans(text: str) -> dict[str, tuple[int, int]]:
+    """The top-level keys of a YAML flow mapping that starts `text` (`{run: {shell: sh}, x: 'a,b'}`) and the
+    (start, end) indexes of each raw value in `text`. In double quotes a backslash escapes the next character.
+    Anything that does not start with `{` gives no keys."""
+    if not text.startswith("{"):
+        return {}
+    spans: dict[str, tuple[int, int]] = {}
+    depth = 0
+    start = 1
+    quote = ""
+    escaped = False
+    for index, char in enumerate(text):
+        if quote:
+            if escaped:
+                escaped = False
+            elif quote == '"' and char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = ""
+            continue
+        if char in "\"'":
+            quote = char
+        elif char in "{[":
+            depth += 1
+        elif char in "}]" or (char == "," and depth == 1):
+            if depth == 1:
+                colon = text.find(":", start, index)
+                if colon >= 0:
+                    spans[text[start:colon].strip().strip("\"'")] = (colon + 1, index)
+                start = index + 1
+            if char != ",":
+                depth -= 1
+                if depth == 0:
+                    break
+    return spans
 
 
 def gh_tokens(args: str) -> list[str]:
@@ -596,15 +922,18 @@ def is_makefile(name: str) -> bool:
     return name in ("makefile", "gnumakefile") or name.endswith(".mk")
 
 
-def names_ffmpeg(line: str, segments: list[tuple[int, int]]) -> list[tuple[int, int, bool]]:
+def names_ffmpeg(view: str, source: list[int], segments: list[tuple[int, int]]) -> list[tuple[int, int, bool]]:
     """Each segment with whether its own words name FFmpeg (not a command nested in it: the outer curl of
-    `curl "$(curl …ffmpeg…)" https://x/health` downloads health). Counted by bisecting the `ffmpeg`
-    positions of the line itself (case-insensitive, no lower-cased copy whose indexes could shift).
+    `curl "$(curl …ffmpeg…)" https://x/health` downloads health). `view` is the line as the shell gets it
+    (`decoded_line`) and `source` maps its indexes to the line's, in which the segments are given. Counted by
+    bisecting the line positions where an `ffmpeg` of the view starts (case-insensitive, no lower-cased copy
+    whose indexes could shift); a word starts inside a segment only if it is in it, as segments end at a
+    separator.
     """
-    found = [m.start() for m in re.finditer("ffmpeg", line, re.IGNORECASE)]
+    found = [source[m.start()] for m in re.finditer("ffmpeg", view, re.IGNORECASE)]
 
     def count(start: int, end: int) -> int:
-        return max(0, bisect.bisect_right(found, end - len("ffmpeg")) - bisect.bisect_left(found, start))
+        return max(0, bisect.bisect_left(found, end) - bisect.bisect_left(found, start))
 
     # Segments nest or follow one another (command_segments); a stack sweep finds each one's parent.
     order = sorted(range(len(segments)), key=lambda k: (segments[k][0], -segments[k][1]))
@@ -653,68 +982,96 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
         # In scripts and config files a comment is not run, so it is not a download; a redirection target is
         # kept, because it can run one (`>"$(curl …)"`).
         line = strip_comments(raw) if script else raw
-        line_names_ffmpeg = path_names_ffmpeg or "ffmpeg" in line.lower()
-        # The curl/wget commands of the line; a URL inside one belongs to that download only.
-        fetches = command_segments(line, FETCH_TOOLS, makefile=is_makefile(name)) if script else []
-        fetch_names = names_ffmpeg(line, fetches)
-        releases = list(RELEASE_URL.finditer(line))
-        release_in_fetch = enclosing_flags([m.start() for m in releases], fetch_names)
-        for m in releases:
-            repo, kind, rest = m.group(1), m.group(2), m.group(3)
-            # An FFmpeg download: the URL or the file (e.g. fetch-ffmpeg.sh) names FFmpeg, or the download
-            # command it is in does (`curl …/health.tgz && ffmpeg -version` is not one); outside a curl/wget
-            # command (an assignment, a document), the line does.
-            in_fetch = release_in_fetch.get(m.start())
-            context = line_names_ffmpeg if in_fetch is None else path_names_ffmpeg or in_fetch
-            if not context and "ffmpeg" not in (repo + rest).lower():
-                continue
-            if kind == "latest" or "/latest/" in rest:
-                findings.append(Finding("R5.11", path, "FFmpeg release pinned to `latest`", lineno))
-            elif not ffmpeg_repo_ok(repo, configured):
-                shown = describe_repo(repo, configured)
-                findings.append(Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno))
+        # A YAML `run` value is read as YAML gives it to the shell (`"\\x63url https:\\/\\/…"` is `curl https://…`):
+        # URLs and FFmpeg names are searched in that view, and their positions mapped back to the line.
+        view, source = decoded_line(line)
+        line_names_ffmpeg = path_names_ffmpeg or "ffmpeg" in view.lower()
+        # Each shell reading is checked on its own and the findings are merged: one reading's nested command
+        # must not hide a download that the other reading sees (SHELL_READINGS).
+        # The gh downloads do not depend on the shell reading: they are found once per line.
+        gh_findings: list[Finding] = []
         # Every `gh release download` on the line is checked (`a && b` runs both).
         # A quoted gh command can still run (`bash -c '…'`, a quoted YAML `run:`), so it is checked; only
         # quoted text printed by echo or printf (`echo 'gh release download done'`) is skipped.
-        words = command_words(line)
-        downloads = list(GH_DOWNLOAD.finditer(line)) if line_names_ffmpeg else []
-        for index, dl in enumerate(downloads):
+        # They are searched in the decoded view too (`"\\x67h release download …"` runs gh).
+        words = command_words(view)
+        # The command name is searched as the shell joins it (`"gh"`, `'gh'`, `g\\h` run gh), and each match
+        # is mapped back to the view.
+        joined, joined_source = shell_unquoted(view) if line_names_ffmpeg else ("", [])
+        downloads = [(joined_source[m.start()], joined_source[m.end() - 1] + 1) for m in GH_DOWNLOAD.finditer(joined)]
+        printed = printed_at(words, [start for start, _ in downloads])
+        for index, (dl_start, dl_end) in enumerate(downloads):
             # A gh command's arguments end at the next `gh release download` at the latest, so every part of
             # the line is read once (linear in the number of commands, not quadratic).
-            end = downloads[index + 1].start() if index + 1 < len(downloads) else len(line)
-            args = line[dl.end() : end]
-            quoted = words[dl.start() : dl.end()] != line[dl.start() : dl.end()]
-            if quoted and PRINTED.search(words[: dl.start()].rstrip()):
+            end = downloads[index + 1][0] if index + 1 < len(downloads) else len(view)
+            # The arguments start after the whole shell word (`release "download" …`: after its closing quote).
+            while dl_end < len(view) and not view[dl_end].isspace() and view[dl_end] not in ";&|()<>":
+                dl_end += 1
+            end = max(end, dl_end)
+            # A decoded newline ends the command, unless it is quoted or escaped (part of an argument).
+            args = drop_continuations(view[dl_end : command_line_end(view, dl_end, end)])
+            quoted = words[dl_start:dl_end] != view[dl_start:dl_end]
+            if quoted and printed[index]:
                 continue
             repo, tag = gh_download_args(args)
             if not ffmpeg_repo_ok(repo, configured):
                 shown = describe_repo(repo, configured)
-                findings.append(Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno))
+                gh_findings.append(Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno))
             if not tag or tag.lower() == "latest":
-                findings.append(
+                gh_findings.append(
                     Finding("R5.11", path, "FFmpeg release without a pinned tag (gh falls back to latest)", lineno)
                 )
-        if fetches:
-            # A URL inside a curl/wget command is an FFmpeg download when the file or that command names FFmpeg
-            # (not another command: `curl …/health && curl -o ffmpeg.tar.xz …` flags only the second URL). A URL
-            # elsewhere on the line (`URL=…; curl "$URL"`) counts when it, the file or any download names FFmpeg.
-            # The line is read once, however many URLs or nested commands it has.
-            urls = list(ANY_URL.finditer(line))
-            url_in_fetch = enclosing_flags([m.start() for m in urls], fetch_names)
-            any_fetch_names_ffmpeg = any(names for _, _, names in fetch_names)
-            for m in urls:
-                host = m.group(1).lower()
-                url_path = m.group(2)
-                if host in FFMPEG_SOURCE_HOSTS or (
-                    host in GITHUB_HOSTS and github_url_checked_or_source(host, url_path)
-                ):
+        merged: Counter[Finding] = Counter()
+        for bash in SHELL_READINGS:
+            line_findings: list[Finding] = []
+            # The curl/wget commands of the line; a URL inside one belongs to that download only.
+            fetches = command_segments(line, FETCH_TOOLS, makefile=is_makefile(name), bash=bash) if script else []
+            fetch_names = names_ffmpeg(view, source, fetches)
+            releases = list(RELEASE_URL.finditer(view))
+            release_in_fetch = enclosing_flags([source[m.start()] for m in releases], fetch_names)
+            for m in releases:
+                repo, kind, rest = m.group(1), m.group(2), m.group(3)
+                # An FFmpeg download: the URL or the file (e.g. fetch-ffmpeg.sh) names FFmpeg, or the download
+                # command it is in does (`curl …/health.tgz && ffmpeg -version` is not one); outside a curl/wget
+                # command (an assignment, a document), the line does.
+                in_fetch = release_in_fetch.get(source[m.start()])
+                context = line_names_ffmpeg if in_fetch is None else path_names_ffmpeg or in_fetch
+                if not context and "ffmpeg" not in (repo + rest).lower():
                     continue
-                if m.start() in url_in_fetch:
-                    ffmpeg = path_names_ffmpeg or url_in_fetch[m.start()]
-                else:
-                    ffmpeg = path_names_ffmpeg or any_fetch_names_ffmpeg or "ffmpeg" in m.group(0).lower()
-                if ffmpeg:
-                    findings.append(Finding("R5.11", path, f"FFmpeg downloaded from {host}, not {FFMPEG_HOME}", lineno))
+                if kind == "latest" or "/latest/" in rest:
+                    line_findings.append(Finding("R5.11", path, "FFmpeg release pinned to `latest`", lineno))
+                elif not ffmpeg_repo_ok(repo, configured):
+                    shown = describe_repo(repo, configured)
+                    line_findings.append(
+                        Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno)
+                    )
+            if fetches:
+                # A URL inside a curl/wget command is an FFmpeg download when the file or that command names FFmpeg
+                # (not another command: `curl …/health && curl -o ffmpeg.tar.xz …` flags only the second URL). A URL
+                # elsewhere on the line (`URL=…; curl "$URL"`) counts when it, the file or any download names FFmpeg.
+                # The line is read once, however many URLs or nested commands it has.
+                urls = list(ANY_URL.finditer(view))
+                url_in_fetch = enclosing_flags([source[m.start()] for m in urls], fetch_names)
+                any_fetch_names_ffmpeg = any(names for _, _, names in fetch_names)
+                for m in urls:
+                    host = m.group(1).lower()
+                    url_path = m.group(2)
+                    if host in FFMPEG_SOURCE_HOSTS or (
+                        host in GITHUB_HOSTS and github_url_checked_or_source(host, url_path)
+                    ):
+                        continue
+                    if source[m.start()] in url_in_fetch:
+                        ffmpeg = path_names_ffmpeg or url_in_fetch[source[m.start()]]
+                    else:
+                        ffmpeg = path_names_ffmpeg or any_fetch_names_ffmpeg or "ffmpeg" in m.group(0).lower()
+                    if ffmpeg:
+                        line_findings.append(
+                            Finding("R5.11", path, f"FFmpeg downloaded from {host}, not {FFMPEG_HOME}", lineno)
+                        )
+            merged |= Counter(line_findings)  # the larger count of each finding
+        merged += Counter(gh_findings)
+        for finding, count in merged.items():
+            findings.extend([finding] * count)
     return findings
 
 

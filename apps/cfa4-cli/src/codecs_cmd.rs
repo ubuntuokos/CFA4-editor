@@ -321,6 +321,7 @@ const NOT_CODECS: &[&str] = &[
     "gstreamer",
     "interchange",
     "io-core",
+    "afd",
     "anc",
     "capture",
     "isobmff",

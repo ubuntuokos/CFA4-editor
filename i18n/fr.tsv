@@ -6133,3 +6133,9 @@
 	Wrap	Boucler
 	Transparent	Transparent
 	Template tracker	Suivi par modèle
+	Production Board	Tableau de production
+	Ready for approval	Prêt pour l’approbation
+	Not ready for approval: {reason}	Pas prêt pour l’approbation : {reason}
+	Blur Type	Type de flou
+	Blur Center	Centre du flou
+	Best	Meilleure

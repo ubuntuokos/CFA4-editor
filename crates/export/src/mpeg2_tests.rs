@@ -930,3 +930,29 @@ fn dvd_subtitles_are_off_by_default_and_need_the_dvd_container_and_a_caption_tra
     let bad = ExportSettings { dvd_subtitles: true, dvd_subtitle_language: "English".into(), ..dvd_settings(&dir) };
     assert!(bad.validate().unwrap_err().to_string().contains("ISO 639-1"));
 }
+
+/// CFA4-NYILT-TITKOSITAS-001 E1b: with a password the export is a `.cfa4enc` file that decrypts to
+/// the very file an unencrypted export writes; the plain file is gone; a wrong password fails.
+#[test]
+fn an_encrypted_export_decrypts_to_the_plain_export_and_leaves_no_plain_file() {
+    let (p, seq, m) = project();
+    let plain = tmp("enc-plain.mpg");
+    let sealed = tmp("enc-sealed.mpg");
+    for f in [&plain, &sealed, &format!("{sealed}.cfa4enc")] {
+        let _ = std::fs::remove_file(f);
+    }
+    let _ = export(&p, seq, &settings(&plain), &m, &Progress::default()).unwrap();
+    let s = ExportSettings { encryption: crate::Encryption::new(b"correct horse"), ..settings(&sealed) };
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert_eq!(r.path, format!("{sealed}.cfa4enc"));
+    assert!(!Path::new(&sealed).exists(), "the plain file must be removed");
+    let blob = std::fs::read(&r.path).unwrap();
+    assert_eq!(blob.len() as u64, r.bytes);
+    let mut back = Vec::new();
+    cfa4_crypt::decrypt(&blob[..], &mut back, b"correct horse").unwrap();
+    assert_eq!(back, std::fs::read(&plain).unwrap(), "decrypted = the unencrypted export, byte for byte");
+    assert!(cfa4_crypt::decrypt(&blob[..], &mut Vec::new(), b"wrong").is_err());
+    let hls = ExportSettings { format: Format::Hls, ..s };
+    assert!(hls.validate().is_err(), "multi-file exports refuse encryption");
+}

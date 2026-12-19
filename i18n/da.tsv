@@ -6130,3 +6130,9 @@ export.summary	Low	lav
 	Wrap	Ombryd
 	Transparent	Gennemsigtig
 	Template tracker	Skabelonsporing
+	Production Board	Produktionstavle
+	Ready for approval	Klar til godkendelse
+	Not ready for approval: {reason}	Ikke klar til godkendelse: {reason}
+	Blur Type	Sløringstype
+	Blur Center	Sløringscenter
+	Best	Bedst
