@@ -16,8 +16,10 @@ The project register is `docs/plans/README.md`. This check fails when:
      that names no commit is an error; a base commit without a register is the first rollout.
 
     The check also reads `docs/coordination-exceptions.md` (owner exceptions, coordination.md
-    §2.15): when an exception is valid for this check and PR at the current time, the check passes
-    (`--pr N` or the pull request number from the GitHub event). An expired exception does not count.
+    §2.15) from the base commit (`--base`), not from the PR's own files: when an exception in the
+    base is valid for this check and PR at the current time, the check passes (`--pr N` or the pull
+    request number from the GitHub event). An expired exception does not count. Without `--base`
+    the check applies no exception (there is no base source).
 
     python3 scripts/ci/check_plan_index.py [--root DIR] [--base GIT-REF] [--pr NUMBER]
 """
@@ -108,6 +110,7 @@ def _covered(rel: str, pending: dict[str, str]) -> bool:
 class Base:
     register: str | None  # the base's register text; None when the base has none (first rollout)
     files: set[str]  # paths under docs/plans in the base commit, relative to docs/plans
+    exceptions: str | None = None  # the base's exceptions text; None when the base has none
 
 
 def check(root: Path, base: Base | None = None) -> list[str]:
@@ -187,12 +190,22 @@ def load_base(root: Path, ref: str) -> Base | str:
         return f"--base {ref}: cannot list {PLANS}: {listing.stderr.strip()}"
     prefix = PLANS.as_posix() + "/"
     files = {line[len(prefix) :] for line in listing.stdout.splitlines() if line.startswith(prefix)}
-    if REGISTER.relative_to(PLANS).as_posix() not in files:
-        return Base(register=None, files=files)
-    shown = _git(root, "show", f"{sha}:{REGISTER.as_posix()}")
-    if shown.returncode != 0:
-        return f"--base {ref}: cannot read {REGISTER}: {shown.stderr.strip()}"
-    return Base(register=shown.stdout, files=files)
+    register: str | None = None
+    if REGISTER.relative_to(PLANS).as_posix() in files:
+        shown = _git(root, "show", f"{sha}:{REGISTER.as_posix()}")
+        if shown.returncode != 0:
+            return f"--base {ref}: cannot read {REGISTER}: {shown.stderr.strip()}"
+        register = shown.stdout
+    listed_exceptions = _git(root, "ls-tree", sha, "--", EXCEPTIONS.as_posix())
+    if listed_exceptions.returncode != 0:
+        return f"--base {ref}: cannot list {EXCEPTIONS}: {listed_exceptions.stderr.strip()}"
+    exceptions: str | None = None
+    if listed_exceptions.stdout.strip():
+        shown_exceptions = _git(root, "show", f"{sha}:{EXCEPTIONS.as_posix()}")
+        if shown_exceptions.returncode != 0:
+            return f"--base {ref}: cannot read {EXCEPTIONS}: {shown_exceptions.stderr.strip()}"
+        exceptions = shown_exceptions.stdout
+    return Base(register=register, files=files, exceptions=exceptions)
 
 
 @dataclass
@@ -257,13 +270,15 @@ def _utc_instant(value: datetime) -> datetime | None:
 
 
 def valid_exceptions(
-    root: Path, check_name: str, pr: int | None, now: datetime | None = None
+    text: str | None, check_name: str, pr: int | None, now: datetime | None = None
 ) -> tuple[list[str], list[ExceptionEntry]]:
-    """Return (malformed-line errors, active exceptions) for this check and PR."""
-    path = root / EXCEPTIONS
-    if not path.is_file():
+    """Return (malformed-line errors, active exceptions) for this check and PR.
+
+    `text` is the exceptions register of the base commit; None means no source, so no exception.
+    """
+    if text is None:
         return [], []
-    entries, errors = parse_exceptions(path.read_text(encoding="utf-8"))
+    entries, errors = parse_exceptions(text)
     if now is None:
         now = datetime.now(TIMEZONE)
     # Compare instants in UTC: equal tzinfo objects would otherwise compare wall times and ignore fold.
@@ -278,6 +293,9 @@ def valid_exceptions(
     return errors, active
 
 
+MERGE_GROUP_REF = re.compile(r"refs/heads/gh-readonly-queue/(?:[^/]+/)*pr-([0-9]+)-[0-9a-fA-F]+")
+
+
 def _pr_from_event() -> int | None:
     event_path = os.environ.get("GITHUB_EVENT_PATH")
     if not event_path:
@@ -285,7 +303,15 @@ def _pr_from_event() -> int | None:
     try:
         event = json.loads(Path(event_path).read_text(encoding="utf-8"))
         number = event.get("pull_request", {}).get("number") or event.get("number")
-        return int(number) if number is not None else None
+        if number is not None:
+            return int(number)
+        # merge_group has no pull_request object: the PR is only in head_ref
+        # (`refs/heads/gh-readonly-queue/<base>/pr-<N>-<sha>`); match a single-PR group only.
+        head_ref = event.get("merge_group", {}).get("head_ref")
+        found = MERGE_GROUP_REF.fullmatch(head_ref) if isinstance(head_ref, str) else None
+        if found and head_ref.count("/pr-") == 1:
+            return int(found.group(1))
+        return None
     except (OSError, ValueError, TypeError, AttributeError):
         return None
 
@@ -306,7 +332,11 @@ def main(argv: list[str] | None = None) -> int:
     errors = check(args.root, base)
     if errors:
         pr = args.pr if args.pr is not None else _pr_from_event()
-        exception_errors, active = valid_exceptions(args.root, "cfa4-plan-index", pr)
+        if base is None:
+            print("plan index: a tulajdonosi kivételhez --base kell (a nyilvántartás a báziscommitból olvasódik)")
+        exception_errors, active = valid_exceptions(
+            base.exceptions if base is not None else None, "cfa4-plan-index", pr
+        )
         errors.extend(exception_errors)
         if active and not exception_errors:
             for entry in active:

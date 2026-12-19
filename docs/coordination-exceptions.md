@@ -11,6 +11,11 @@ kivétel ehhez a PR-hoz és ehhez az ellenőrzéshez szól, érvényes és nem j
 ellenőrzés a §2.15 szerint zöldnek számít, és a gazda ezt a beolvasztás jelentésében rögzíti. Ha a
 kivétel lejárt, a korábban zöld eredmény nem számít: az ellenőrzést újra kell futtatni.
 
+A `check_plan_index.py` a nyilvántartást a báziscommitból olvassa (`--base`, `git show
+<bázis>:docs/coordination-exceptions.md`), nem a PR saját fájljából: a PR-ban felvett kivétel nem
+érvényesül, ezért a kivételt előbb a `main`-be kell beolvasztani. `--base` nélküli helyi futás nem
+alkalmaz kivételt.
+
 A `## Kivételek` szakasz után minden sor egy kivétel, négy mezővel, `|`-vel elválasztva:
 
 `- <cél> | <indoklás> | <a tulajdonos szavának helye és ideje> | <lejárat>`
