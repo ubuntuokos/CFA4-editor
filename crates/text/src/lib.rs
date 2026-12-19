@@ -21,6 +21,7 @@ pub mod charfx;
 pub mod fonts;
 pub mod layout;
 pub mod mask;
+pub mod pen;
 pub mod raster;
 pub mod render;
 pub mod sfnt;

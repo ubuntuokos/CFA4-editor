@@ -37,7 +37,7 @@ const GAP: usize = 4;
 const BACKGROUND: [u8; 4] = [24, 24, 24, 255];
 
 /// A run of black pictures, in presentation order.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BlackRun {
     pub first: u64,
     pub frames: u64,
@@ -52,7 +52,7 @@ pub const COMB_PICTURE: f64 = 0.005;
 /// that counts as combing at one pixel.
 const COMB_STEP: i16 = 24;
 /// A run of identical pictures (a frozen picture), in presentation order.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FrozenRun {
     pub first: u64,
     pub frames: u64,
@@ -61,8 +61,9 @@ pub struct FrozenRun {
 }
 
 /// The contact sheet: a PNG and the frames on it, in reading order.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct ContactSheet {
+    #[serde(with = "crate::checkpoint::hex")]
     pub png: Vec<u8>,
     pub width: u32,
     pub height: u32,
@@ -71,7 +72,7 @@ pub struct ContactSheet {
 }
 
 /// What the picture analysis found.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct PictureFacts {
     pub analysed: u64,
     pub luma_samples: u64,

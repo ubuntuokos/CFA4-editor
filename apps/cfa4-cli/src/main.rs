@@ -131,11 +131,13 @@ SUBCOMMANDS
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
-     [--contact-sheet sheet.png] [--no-decode]
+     [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
                                 checks with a QC profile (default delivery-web) against an
-                                optional render plan; prints the cfa4-qc-report/1 JSON, or saves
-                                it with --out; --contact-sheet writes the frame overview PNG.
+                                optional render plan; prints the cfa4-qc-report/2 JSON, or saves
+                                it with --out; --contact-sheet writes the frame overview PNG;
+                                --checkpoint keeps the decode progress per stream, so an
+                                interrupted run of the same file continues (removed when done).
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
@@ -550,11 +552,12 @@ async fn cli() {
         }
         "qc" => {
             let path = a.pos(1).unwrap_or_else(|| {
-                usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--no-decode]")
+                usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]")
             });
             // the media backend switches (Settings ▸ Media Backends) decide whether the second-opinion engine reads
             settings_cmd::apply_media_backend_switches(a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir));
-            let report = qc::run(path, a.opt("--profile"), a.opt("--expect"), !a.flag("--no-decode"), a.opt("--contact-sheet")).unwrap_or_else(|e| fail(e));
+            let report = qc::run(path, a.opt("--profile"), a.opt("--expect"), !a.flag("--no-decode"), a.opt("--contact-sheet"), a.opt("--checkpoint"))
+                .unwrap_or_else(|e| fail(e));
             match a.opt("--out") {
                 Some(out) => {
                     qc::save(&report, out).unwrap_or_else(|e| fail(e));

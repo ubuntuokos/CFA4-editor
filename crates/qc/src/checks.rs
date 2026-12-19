@@ -35,10 +35,12 @@ fn events(list: &Findings, rate: Option<FrameRate>, frame_index: bool, prefix: &
     let ev = list
         .kept
         .iter()
-        .map(|f| Event {
-            at: position(f, rate, frame_index),
-            end: f.end_ms.map(|ms| position(&Found { index: 0, ms: Some(ms), end_ms: None, message: String::new() }, rate, false)),
-            message: format!("{prefix}{}", f.message),
+        .map(|f| {
+            Event::new(
+                position(f, rate, frame_index),
+                f.end_ms.map(|ms| position(&Found { index: 0, ms: Some(ms), end_ms: None, message: String::new() }, rate, false)),
+                format!("{prefix}{}", f.message),
+            )
         })
         .collect();
     (ev, list.total.saturating_sub(list.kept.len() as u64))
@@ -56,7 +58,7 @@ fn judged(id: &str, spec: &CheckSpec, status_if_any: Status, ev: Vec<Event>, dro
 }
 
 fn finding(msg: impl Into<String>) -> Event {
-    Event { at: Position::default(), end: None, message: msg.into() }
+    Event::new(Position::default(), None, msg)
 }
 
 struct Ctx<'a> {
@@ -550,7 +552,7 @@ fn per_track(c: &Ctx<'_>, id: &str, spec: &CheckSpec, measure: impl Fn(&AudioFac
             Ok((v, note)) => {
                 let mut r = CheckResult::measured(id, spec, v);
                 if let Some(n) = note {
-                    r.push_event(finding(format!("audio track {}: {n}", a.track)));
+                    r.push_event(finding(format!("audio track {}: {n}", a.track)).on_track(a.track));
                 }
                 r
             }
@@ -618,7 +620,7 @@ fn audio_clipping(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut r = CheckResult::measured(id, spec, total as f64);
     for t in tracks {
         let (ev, dropped) = events(&t.clip_runs, c.rate, false, &format!("audio track {}: ", t.track));
-        ev.into_iter().for_each(|e| r.push_event(e));
+        ev.into_iter().for_each(|e| r.push_event(e.on_track(t.track)));
         r.events_dropped = r.events_dropped.saturating_add(dropped);
     }
     let per: Vec<_> = tracks.iter().map(|t| json!({"track": t.track, "clipped": t.clipped, "samplePeakDbfs": finite(t.sample_peak_dbfs)})).collect();
@@ -645,11 +647,11 @@ fn audio_silence(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut dropped = 0;
     for t in tracks {
         if t.sample_peak_dbfs.is_nan() || t.sample_peak_dbfs < audio::SILENCE_DBFS {
-            fail.push(finding(format!("audio track {} is silent (peak below {} dBFS)", t.track, audio::SILENCE_DBFS)));
+            fail.push(finding(format!("audio track {} is silent (peak below {} dBFS)", t.track, audio::SILENCE_DBFS)).on_track(t.track));
             continue;
         }
         let (ev, n) = events(&t.silence, c.rate, false, &format!("audio track {}: ", t.track));
-        warn.extend(ev);
+        warn.extend(ev.into_iter().map(|e| e.on_track(t.track)));
         dropped += n;
     }
     let status = if fail.is_empty() { Status::Warn } else { Status::Fail };
@@ -671,14 +673,16 @@ fn audio_layout(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut warn = Vec::new();
     for t in tracks {
         if let Some(want) = c.expect.audio_channels.filter(|w| *w as usize != t.channels) {
-            fail.push(finding(format!("audio track {}: {} decoded channel(s) instead of {want}", t.track, t.channels)));
+            fail.push(finding(format!("audio track {}: {} decoded channel(s) instead of {want}", t.track, t.channels)).on_track(t.track));
         }
         // a channel without signal next to one with signal: a routing or layout mistake
         let loudest = t.channel_peak_dbfs.iter().copied().filter(|d| d.is_finite()).fold(f64::NEG_INFINITY, f64::max);
         if loudest >= audio::SILENCE_DBFS {
             for (ch, p) in t.channel_peak_dbfs.iter().enumerate().filter(|(_, p)| **p < audio::SILENCE_DBFS) {
                 let level = if p.is_finite() { format!("{p:.1} dBFS") } else { "digital silence".into() };
-                warn.push(finding(format!("audio track {}: channel {ch} is silent ({level}) while others carry signal", t.track)));
+                warn.push(
+                    finding(format!("audio track {}: channel {ch} is silent ({level}) while others carry signal", t.track)).on_track(t.track).on_channel(ch),
+                );
             }
         }
     }
@@ -747,14 +751,14 @@ fn video_scan(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     };
     let mostly_declared = p.declared_interlaced.saturating_mul(2) >= p.analysed;
     if !mostly_declared && p.combed_frames.saturating_mul(10) >= p.combed_measured {
-        ev.push(Event {
-            at: mk("", p.first_combed_progressive),
-            end: None,
-            message: format!("{} of {} pictures show combing but the stream is declared progressive", p.combed_frames, p.combed_measured),
-        });
+        ev.push(Event::new(
+            mk("", p.first_combed_progressive),
+            None,
+            format!("{} of {} pictures show combing but the stream is declared progressive", p.combed_frames, p.combed_measured),
+        ));
     }
     if mostly_declared && p.combed_frames == 0 {
-        ev.push(Event { at: mk("", p.first_clean_interlaced), end: None, message: "the stream is declared interlaced but no picture shows combing".into() });
+        ev.push(Event::new(mk("", p.first_clean_interlaced), None, "the stream is declared interlaced but no picture shows combing"));
     }
     let mut r = judged(id, spec, Status::Warn, ev, 0);
     r.detail.insert("declaredInterlacedFrames".into(), json!(p.declared_interlaced));
@@ -807,7 +811,7 @@ fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResu
     let mut r = CheckResult::measured(id, spec, n as f64 * 100.0 / p.luma_samples as f64);
     if let Some((frame, pct, ms)) = worst {
         let at = position(&Found { index: frame, ms, end_ms: None, message: String::new() }, c.rate, true);
-        r.push_event(Event { at, end: None, message: format!("worst picture: {pct:.2} % of its pixels") });
+        r.push_event(Event::new(at, None, format!("worst picture: {pct:.2} % of its pixels")));
     }
     let (_, (under, over)) = picture::limits(p.bits, p.full_range);
     let limit = if white { format!("above {over:.1}") } else { format!("below {under:.1}") };

@@ -30,11 +30,15 @@ pub enum ProcessKind {
     /// `cfa4-account`: the sign-in to the user's own provider account (CFA4-ACCOUNT-001): HTTPS out,
     /// the secret store's socket and nothing else.
     Account,
+    /// The ffmpeg-skill adapter (`cfa4-media-ops`, CFA4-FFMPEG-SKILL-PLAN-001): `python3` running the
+    /// pinned skill scripts, which start CFA4's own `ffmpeg` and `ffprobe`. Reads the approved inputs and
+    /// the program files, writes only into its work directory, no network, starts only the named programs.
+    MediaOps,
 }
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 10] = [
+    pub const ALL: [ProcessKind; 11] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
@@ -45,6 +49,7 @@ impl ProcessKind {
         ProcessKind::PluginHost,
         ProcessKind::ModelConverter,
         ProcessKind::Account,
+        ProcessKind::MediaOps,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -60,6 +65,7 @@ impl ProcessKind {
             ProcessKind::PluginHost => "pluginHost",
             ProcessKind::ModelConverter => "modelConverter",
             ProcessKind::Account => "account",
+            ProcessKind::MediaOps => "mediaOps",
         }
     }
 
@@ -76,6 +82,7 @@ impl ProcessKind {
             ProcessKind::PluginHost => "Plug-in host",
             ProcessKind::ModelConverter => "Model converter",
             ProcessKind::Account => "Account sign-in",
+            ProcessKind::MediaOps => "Media operations (ffmpeg-skill adapter)",
         }
     }
 
@@ -160,6 +167,10 @@ pub struct Context {
     /// socket needs write access to its file). Its TLS roots are [`Context::tls_roots`], its extra
     /// proxy port [`Context::fetch_ports`].
     pub secret_socket: Option<PathBuf>,
+    /// Media operations: the one directory the adapter writes into (staging files and its private
+    /// home). Its inputs are [`Context::media`], its program files [`Context::app_dirs`], the
+    /// programs it may start [`Context::helper_exes`].
+    pub media_ops_work_dir: Option<PathBuf>,
 }
 
 /// One process's rules.
@@ -288,6 +299,12 @@ impl Profile {
                 write.extend(some(&ctx.secret_socket));
                 let ports = if ctx.fetch_ports.is_empty() { vec![443] } else { ctx.fetch_ports.clone() };
                 (Network::Outbound { ports }, false)
+            }
+            ProcessKind::MediaOps => {
+                read.extend(ctx.media.iter().cloned());
+                write.extend(some(&ctx.media_ops_work_dir));
+                exec.extend(ctx.helper_exes.iter().cloned());
+                (Network::None, false)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }

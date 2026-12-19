@@ -5,6 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use cfa4_media::SharedReader;
 
+use crate::checkpoint::Checkpoint;
 use crate::crosscheck::{CrossCheck, Foreign};
 use crate::expect::Expectation;
 use crate::profile::QcProfile;
@@ -59,6 +60,24 @@ pub fn check_with_outputs(
     opts: Options,
     cancel: &AtomicBool,
 ) -> Result<Checked, Error> {
+    check_resumable(path, reader, profile, expect, opts, cancel, None, &mut |_| {})
+}
+
+/// [`check_with_outputs`] that can continue an earlier, interrupted run: `resume` is the last
+/// [`Checkpoint`] that run handed to `on_checkpoint` (one per finished stream). The checkpoint is
+/// used only when it belongs to this very file (SHA-256 and size) and the run decodes, otherwise
+/// the run starts afresh. The file is hashed again every time; the decode is what is saved.
+#[allow(clippy::too_many_arguments)]
+pub fn check_resumable(
+    path: &str,
+    reader: SharedReader,
+    profile: &QcProfile,
+    expect: &Expectation,
+    opts: Options,
+    cancel: &AtomicBool,
+    resume: Option<Checkpoint>,
+    on_checkpoint: &mut dyn FnMut(&Checkpoint),
+) -> Result<Checked, Error> {
     let bytes = reader.len();
     let sha256 = match hash::sha256_reader(&*reader, cancel) {
         Ok(h) => h,
@@ -69,7 +88,8 @@ pub fn check_with_outputs(
     let facts = if cancel.load(Ordering::Relaxed) {
         inspect::Facts { cancelled: true, ..inspect::Facts::default() }
     } else {
-        inspect::inspect(&name, reader.clone(), opts.decode, cancel)
+        let start = resume.filter(|c| opts.decode && c.matches(&sha256, bytes)).unwrap_or_else(|| Checkpoint::new(&sha256, bytes));
+        inspect::inspect_resumable(&name, reader.clone(), opts.decode, cancel, start, on_checkpoint)
     };
     let foreign = second_reading(path, &reader, profile, &facts, opts.crosscheck.clone(), cancel);
     let mut results = checks::evaluate_with(profile, &facts, expect, &foreign);
@@ -141,4 +161,19 @@ pub fn check_file_with_outputs(
 ) -> Result<Checked, Error> {
     let reader = cfa4_media::reader::FileReader::open(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
     check_with_outputs(&path.to_string_lossy(), std::sync::Arc::new(reader), profile, expect, opts, cancel)
+}
+
+/// [`check_file_with_outputs`] that can continue an interrupted run (see [`check_resumable`]).
+#[cfg(any(unix, windows))]
+pub fn check_file_resumable(
+    path: &std::path::Path,
+    profile: &QcProfile,
+    expect: &Expectation,
+    opts: Options,
+    cancel: &AtomicBool,
+    resume: Option<Checkpoint>,
+    on_checkpoint: &mut dyn FnMut(&Checkpoint),
+) -> Result<Checked, Error> {
+    let reader = cfa4_media::reader::FileReader::open(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
+    check_resumable(&path.to_string_lossy(), std::sync::Arc::new(reader), profile, expect, opts, cancel, resume, on_checkpoint)
 }

@@ -9,12 +9,22 @@
 use cfa4_media_ops::catalog::{Kind, OPERATIONS, Output};
 use cfa4_media_ops::plan;
 use cfa4_media_ops::request::Request;
+use cfa4_media_ops::run::RunOptions;
 use cfa4_media_ops::runtime::{self, Runtime};
 use serde_json::{Value, json};
 
 use crate::args::Args;
 
 const USAGE: &str = "media-ops list | doctor | plan '<request json>' | run [--unconfined] '<request json>'";
+
+/// The confining launcher: `CFA4_MEDIA_OPS_LAUNCHER`, else `cfa4-media-ops-launch` beside this program.
+fn launcher() -> Option<std::path::PathBuf> {
+    if let Some(p) = std::env::var_os("CFA4_MEDIA_OPS_LAUNCHER") {
+        return Some(p.into());
+    }
+    let beside = std::env::current_exe().ok()?.parent()?.join("cfa4-media-ops-launch");
+    beside.is_file().then_some(beside)
+}
 
 fn runtime() -> Runtime {
     Runtime::discover(cfa4_ffmpeg::MIN_VERSION)
@@ -81,11 +91,19 @@ pub fn run(a: &Args) {
             };
             if sub == "plan" {
                 print(&json!({"status": "planned", "plan": p}));
-            } else {
-                print(
-                    &json!({"status": "failed", "error": {"kind": "not_available", "message": "running an operation is phase F2 of CFA4-FFMPEG-SKILL-PLAN-001; `plan` shows what would run"}, "plan": p}),
-                );
-                std::process::exit(1);
+                return;
+            }
+            let rt = runtime();
+            let opts = RunOptions { launcher: launcher(), allow_unconfined: a.flag("--unconfined"), ..RunOptions::default() };
+            match cfa4_media_ops::run::run(&p, &rt, &opts) {
+                Err(e) => rejected(&e),
+                Ok(report) => {
+                    let done = report.outcome.completed;
+                    print(&json!({"status": if done { "done" } else { "failed" }, "report": report}));
+                    if !done {
+                        std::process::exit(1);
+                    }
+                }
             }
         }
         _ => crate::usage(USAGE),
