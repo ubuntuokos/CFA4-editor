@@ -360,6 +360,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
+        "polar_coordinates" => polar_coordinates(img, e, cx),
         "radial_zoom_blur" => radial_blur(img, e, cx),
         "box_blur" => box_blur_effect(img, e, cx),
         "fractal_noise" => fractal_noise(img, e, cx),
@@ -1389,6 +1390,44 @@ pub(crate) fn glow(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             p[i] = if v.is_finite() { v.max(0.0) } else { 0.0 };
         }
         p[3] = p[3].min(1.0);
+    });
+}
+
+/// Polar Coordinates (B6 H-11, own code), an inverse-mapped warp about `Center`. `Rectangular to Polar`
+/// wraps the picture into a disc: the output angle (0 = up, clockwise) reads the source columns, the
+/// output radius (0 at the centre to the half diagonal) reads the source rows. `Polar to Rectangular`
+/// is the reverse unrolling. `Interpolation` blends the source position between the identity (0 %) and
+/// the full conversion (100 %). Bilinear taps, clamped edges, non-finite values fall back to the identity.
+pub(crate) fn polar_coordinates(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let amt = f(e, "interpolation", cx);
+    let amt = if amt.is_finite() { amt.clamp(0.0, 100.0) / 100.0 } else { 0.0 };
+    if amt <= 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (ox, oy) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let (wf, hf) = (img.w as f32, img.h as f32);
+    let max_r = (wf * wf + hf * hf).sqrt() / 2.0;
+    let tau = std::f32::consts::TAU;
+    let to_polar = choice(e, "kind") == 0;
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let (mx, my) = if to_polar {
+                let (dx, dy) = (px - ox, py - oy);
+                let ang = dx.atan2(-dy);
+                (((ang / tau) + 0.5).rem_euclid(1.0) * wf, (dx.hypot(dy) / max_r).min(1.0) * hf)
+            } else {
+                let ang = (px / wf - 0.5) * tau;
+                let r = (py / hf) * max_r;
+                (ox + r * ang.sin(), oy - r * ang.cos())
+            };
+            let (sx, sy) = (px + (mx - px) * amt, py + (my - py) * amt);
+            let out = if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { src.sample_bilinear_clamped(px, py) };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
     });
 }
 
