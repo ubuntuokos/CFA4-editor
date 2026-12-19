@@ -78,3 +78,15 @@ fn the_persons_decisions_are_human_only_and_work_through_the_gui_path() {
     assert!(s.execute_human("gate.promote", json!({"rule": "nope"})).is_err());
     assert!(s.execute_human("gate.review", json!({"stage": "REF", "reviewer": " ", "pass": true})).is_err());
 }
+
+#[test]
+fn gate_measure_records_runs_for_reached_stages_and_skips_the_rest() {
+    let mut s = demo();
+    let r = s.execute("gate.measure", json!({})).unwrap();
+    let rows = r["results"].as_array().unwrap();
+    assert_eq!(rows.len(), 3);
+    // CLIPS and KEYFRAMES are not reached on a fresh production
+    assert!(rows.iter().all(|x| x.get("skipped").is_some()), "{r}");
+    assert!(s.execute("gate.measure", json!({"rule": "final.look"})).is_err());
+    assert!(r["shots"].as_u64().is_some());
+}
