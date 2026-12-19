@@ -561,9 +561,16 @@ fn write_sample_groups(b: &mut BoxBuf, groups: &[SampleGroup], sample_total: u64
         if g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len()) {
             return Err(Error::Invalid(format!("sample group `{name}` points at a description that does not exist")));
         }
+        // an empty description cannot be told from "length follows" when it is read back
+        if g.descriptions.iter().any(Vec::is_empty) {
+            return Err(Error::Invalid(format!("sample group `{name}` has an empty description")));
+        }
+        let too_many = || Error::Invalid(format!("sample group `{name}` is too large"));
+        let run_count = u32::try_from(g.runs.len()).map_err(|_| too_many())?;
+        let description_count = u32::try_from(g.descriptions.len()).map_err(|_| too_many())?;
         let m = b.start_full(b"sbgp", 0, 0);
         b.bytes(&g.grouping_type.0);
-        b.u32(g.runs.len() as u32);
+        b.u32(run_count);
         for &(n, d) in &g.runs {
             b.u32(n);
             b.u32(d);
@@ -573,11 +580,11 @@ fn write_sample_groups(b: &mut BoxBuf, groups: &[SampleGroup], sample_total: u64
         b.bytes(&g.grouping_type.0);
         let first = g.descriptions.first().map_or(0, Vec::len);
         let uniform = first != 0 && g.descriptions.iter().all(|d| d.len() == first);
-        b.u32(if uniform { first as u32 } else { 0 });
-        b.u32(g.descriptions.len() as u32);
+        b.u32(if uniform { u32::try_from(first).map_err(|_| too_many())? } else { 0 });
+        b.u32(description_count);
         for d in &g.descriptions {
             if !uniform {
-                b.u32(d.len() as u32);
+                b.u32(u32::try_from(d.len()).map_err(|_| too_many())?);
             }
             b.bytes(d);
         }
@@ -1443,6 +1450,7 @@ mod tests {
         assert!(grouped(|c| c.sample_groups = vec![roll(vec![(4, 1)], vec![vec![0]])], 5).is_err());
         assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 2)], vec![vec![0]])], 5).is_err());
         assert!(grouped(|c| c.sdtp = vec![0x20; 4], 5).is_err());
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 1)], vec![vec![]])], 5).is_err());
     }
 
     #[test]

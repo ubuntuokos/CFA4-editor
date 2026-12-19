@@ -322,3 +322,16 @@ fn an_unknown_sample_group_is_refused_not_dropped() {
     assert!(e.message.contains("seig"), "{}", e.message);
     assert!(!out.exists());
 }
+
+#[test]
+fn two_sample_groups_of_one_type_are_refused_not_merged() {
+    let d = dir("groups-twice");
+    let plain = source(&d, Multiplexer::Mp4);
+    let src = d.join("groups.mp4");
+    with_sample_groups(&plain, &src, Some(*b"rap "));
+    let out = d.join("out.mp4");
+    let e = stream_copy_strict(&StrictCopyRequest::new(&src, &out, CopyContainer::Mp4), &Progress::default()).unwrap_err();
+    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported);
+    assert!(e.message.contains("several"), "{}", e.message);
+    assert!(!out.exists());
+}

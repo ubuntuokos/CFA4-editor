@@ -127,6 +127,13 @@ fn check_track(f: &Mp4File, t: usize, mp4_target: bool) -> Result<(), CopyError>
                 format!("track {t} has a `{}` sample group that the writer cannot carry yet", String::from_utf8_lossy(&g.grouping_type.0)),
             ));
         }
+        // two groups of one type (a grouping type parameter, sbgp v1) are not modelled: refuse, do not merge
+        if let Some((_, g)) = tr.sample_groups.iter().enumerate().find(|(i, g)| tr.sample_groups.iter().take(*i).any(|h| h.grouping_type == g.grouping_type)) {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                format!("track {t} has several `{}` sample groups that the writer cannot carry yet", String::from_utf8_lossy(&g.grouping_type.0)),
+            ));
+        }
         let samples = tr.samples.len() as u64;
         let bad_group = tr
             .sample_groups
