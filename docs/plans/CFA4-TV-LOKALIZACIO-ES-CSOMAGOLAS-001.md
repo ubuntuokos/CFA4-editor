@@ -1,5 +1,7 @@
 # CFA4-TV-LOKALIZACIO-ES-CSOMAGOLAS-001 – A TV-tervek fordítási és terjesztési csomag-pótlása
 
+> **RÉSZBEN FELVÁLTVA (2026-12-19 összevetés, JÓVÁHAGYVA, István, 2026-12-19):** az általános (nem TV-specifikus) fordítási és csomagolási szabályok a `CFA4-FINAL-PLAN` 18. szakaszának 18.1 alszakaszába (L-9…L-19) kerülnek közös szabályként; ez a fájl a **TV-alkalmazást** tartja meg (TV-szószedet, `tv.*` névtér, QC-/validátor-jelentés, `cfa4-ingest`, TV-profilok, TV kiadásgate-sorok). Az alább „Felváltva” jelölt bekezdések tartalma megmarad, de a közös szabály érvényes; ütközésnél a 8. fejezet táblája dönt. Törlés nincs.
+
 > **Állapot: JÓVÁHAGYVA (István, 2026-12-19: „jóváhagyom mehet”).** A fejlesztés a fázisok kapui szerint indulhat. A dokumentum címe a hivatkozás. Terv, nem PR (R1.14a).
 > **Dátum:** 2026-12-19 · **Érintett tervek:** CFA4-TV-EDITING-STUDIO-001 (összevetés és javaslat), CFA4-TV-INGEST-RUNDOWN-001, CFA4-TV-RUNDOWN-STORY-RS-G1-001, CFA4-TV-REPO-ALLAPOT-ES-POTLAS-001, CFA4-AI-MODULES-TERVMEGFELELES-001.
 > **Vizsgált repók:** CFA4-editor, CFA4-sdk, CFA4-AI_modules (olvasás; a main-hez senki nem nyúl).
@@ -63,12 +65,16 @@ Az új lépések a meglévő TV-F/IN/RS lépések **mellé** kerülnek, nem hely
 
 ### TV-L0 – Honosítási szabály és szószedet (dokumentum, kód nélkül)
 
+> **Felváltva részben:** az első két pont (magyar fordítás kötelező, stabil azonosító és emberi szöveg szétválasztása) közös szabály: FINAL-PLAN L-9…L-12. A TV-szószedet a közös szószedet (L-13) TV-fejezete. Itt marad: a TV-kulcsok névtere és a TV-szakszavak.
+
 - Minden TV-lépés „kész” feltétele: a felületi szöveg `tl!`/`tr` hívással, `i18n/<nyelv>.tsv` bejegyzéssel és **magyar fordítással** készül (R5.8). A katalógus sorait csak a lépés saját soraival bővítjük, nem rendezzük át (R1.10).
 - Stabil azonosító és emberi szöveg szétválasztása: a QC-/validátor-szabály **azonosítója és hibakódja angol, stabil, nem fordítható**; a cím és a magyarázat fordítható katalógus-kulcs. A jelentés fájlja az azonosítót és az angol szöveget tárolja (reprodukálható, nem nyelvfüggő); a megjelenítő fordít (L2, L3 javaslata; **döntés: Q-L1**).
 - TV-szószedet (`docs/` alatt, kb. 60–80 kifejezés): rundown, story, ingest, karantén, growing media, fallback, severity és társaik magyar megfelelői. A szószedet a `hu.tsv` meglévő szóhasználatához igazodik (clean-room, a fejléc szerint).
 - Átvételi feltétel: szószedet jóváhagyva; a TV-szövegekre megállapodott kulcs-névtér a katalógusban (pl. `tv.qc.*`, `tv.ingest.*`, `tv.rundown.*`).
 
 ### TV-L1 – Felületi honosítás a TV-lépésekkel együtt (a lépések átvételi feltétele)
+
+> **Felváltva részben:** a teszt- és Python-oldali szabályok, valamint a gépi fordítás tilalma közös szabály (L-12, L-14). Itt marad: mely TV-lépések szövegeire vonatkozik.
 
 - A TV-F1 (QC), IN-1/IN-2 (ingest), TV-F2 (csomag), RS-G* felületi szövegei: magyar kötelező, a spanyol kötelező a meglévő teszt szerint; a többi nyelv opcionális, de nem lehet bennük spanyol nélküli bejegyzés.
 - Python-oldali szövegek (BacklotHub, Qt6 panelek) ugyanazt a `python/cfa4_qt/i18n.py` katalógust használják; ha a BacklotHub szerkesztőfolyamaton kívül fut, a szövegeit a Qt6 panel fordítja, a modul angol kulcsot ad vissza (R5.4a nem sérül).
@@ -78,11 +84,15 @@ Az új lépések a meglévő TV-F/IN/RS lépések **mellé** kerülnek, nem hely
 
 ### TV-L2 – Honosítási kapu (CI)
 
+> **Felváltva:** az L-12 közös honosítási teszt példánya; a `tv.*` névtérre ugyanaz a teszt fut.
+
 - A TV-lépések PR-jaiban a kapu futtatja az i18n-pariteszteket és a magyar-teljesség ellenőrzést a `tv.*` névtérre.
 - Egy PR akkor sem kerülhet átadásra, ha új felületi szöveg magyar fordítás nélkül maradt (R6.1: csak zöld állapot).
 - Hiányzó fizikai teszt (pl. valós anyanyelvi átnézés) sor a `docs/development/deferred-physical-tests.md`-be (R1.15).
 
 ### TV-K1 – Csomagtartalom-leltár (dokumentum)
+
+> **Felváltva részben:** a leltár formája közös (L-16); ez a TV-sorok.
 
 - Táblázat: minden TV-összetevő → melyik csomagformátumba kerül (deb / AppImage / tar / Flatpak), hova települ, milyen jogosultságot kér.
 - Új összetevők: `cfa4-ingest` (bináris vagy `cfa4-cli` alparancs, **döntés: Q-K1**), `broadcast-*` profilok (adatfájl, nem kód), szabálykatalógus, BacklotHub rundown-modul, honosítási katalógusok.
@@ -91,6 +101,8 @@ Az új lépések a meglévő TV-F/IN/RS lépések **mellé** kerülnek, nem hely
 
 ### TV-K2 – Csomagolás bővítése (kód, PR)
 
+> **Felváltva részben:** az x86_64-szabály (L-15), a `schema_version` és az integritás (L-17) közös; itt a TV-összetevők csomagba illesztése marad.
+
 - `packaging/linux/package.sh` és `nfpm.yaml` bővítése a TV-összetevőkkel; `.deb`-ben a profilok és a katalógusok a `/usr/share/cfa4/` alá, AppImage/tar/Flatpak ugyanazzal a tartalommal.
 - Csak x86_64 (R5.1); az aarch64/riscv64 ágakat ez a munka nem bővíti.
 - Verziózás: a profil- és jelentés-séma saját `schema_version`-t kap, amit a csomag-validátor ellenőriz (P5); a CFA4-verzió továbbra is egyetlen helyről jön (`cargo xtask version`).
@@ -98,6 +110,8 @@ Az új lépések a meglévő TV-F/IN/RS lépések **mellé** kerülnek, nem hely
 - Átvételi feltétel: a telepített csomagban a magyar nyelv kiválasztható, a TV-szövegek magyarul látszanak, hiányzó katalógusnál az angol forrásszöveg jelenik meg (nincs összeomlás, R2.1).
 
 ### TV-K3 – TV kiadásgate-pontok
+
+> **Felváltva részben:** a közös kiadásgate-lista L-18; az alábbi sorok a TV-példányok.
 
 Az A-terv 26. sorának egyesített kapulistájába (TV-EDITING-STUDIO-001 8. fejezet) új sorok:
 
@@ -111,6 +125,8 @@ Az A-terv 26. sorának egyesített kapulistájába (TV-EDITING-STUDIO-001 8. fej
 | Licenc | `cargo deny check` és attribúció az új függőségekre és profilokra (R3.3, R4.2) |
 
 ### TV-K4 – SDK és AI_modules viszony
+
+> **Felváltva:** közös szabály, L-19.
 
 - A TV-lépések nem nyúlnak SDK-fájlhoz a saját PR-jukban (R1.7, SDK 11. pont). Ha a TV új protokollüzenetet vagy manifestmezőt kér, az új protokoll-/manifestverzió, külön SDK PR az SDK gazdájától; az AI_modules-beli másolat az SDK `main`-jéhez igazodik.
 - Az AI_modules-ban a TV AI-s része (memória: ide kerül) ugyanazt az i18n-szabályt követi (a repóban saját `i18n/` van); csomagolása a `packaging/` szerint, külön leltár nélkül nem indul.
@@ -126,8 +142,8 @@ TV-L0 (azonnal, kód nélkül) → TV-K1 (leltár) → TV-L1 a TV-F1/IN-1/TV-F2/
 | Q-L1 | A QC-jelentés fájlja angol, stabil azonosítókkal és angol szöveggel készüljön, a megjelenítő fordítson? | **Igen**: reprodukálható, nyelvfüggetlen; a Qt6 nézet magyarul mutat |
 | Q-L2 | Kötelező nyelvek a TV-szövegekre | **hu + en (forrás) + es** (a meglévő teszt miatt); a többi opcionális |
 | Q-L3 | Qt Linguist (`.ts`/`.qm`) bevezetése a TSV helyett | **Nem** (R5.8, 2026-11-09 döntés); csak külön tulajdonosi döntéssel |
-| Q-K1 | `cfa4-ingest` önálló bináris vagy `cfa4-cli` alparancs | A leltárban (TV-K1) dől el, a hordozhatóság és a Flatpak-jogosultságok alapján |
-| Q-K2 | Az aarch64/riscv64 ágak (`releasing.md`) auditált eltávolítása külön projekt legyen-e | **Igen, külön**; a TV rájuk nem épít |
+| Q-K1 | `cfa4-ingest` önálló bináris vagy `cfa4-cli` alparancs | **Alapértelmezés: `cfa4-cli` alparancs** (egy bináris, egy csomagtartalom). Önálló bináris csak akkor, ha a TV-K1 leltár indokolja (külön Flatpak-jogosultság vagy külön folyamat-életciklus); az indokot a leltár sora rögzíti |
+| Q-K2 | Az aarch64/riscv64 ágak (`releasing.md`) auditált eltávolítása külön projekt legyen-e | **Igen, külön**; a TV rájuk nem épít (közös szabály: FINAL-PLAN L-15; a `package.sh` már csak x86_64-et enged) |
 | Q-K3 | A TV-profilok (TOML) saját verziót és aláírást kapjanak-e | Saját `schema_version` igen; új aláírási rendszer nem |
 
 ## 7. Ellenőrzési bizonyíték (mit néztem meg)
@@ -136,7 +152,35 @@ TV-L0 (azonnal, kód nélkül) → TV-K1 (leltár) → TV-L1 a TV-F1/IN-1/TV-F2/
 - CFA4-editor: `i18n/` (34 katalógus, TSV), `docs/localization-parity.md`, `docs/rules/platform.md` (R5.8-szöveg), `python/cfa4_qt/i18n.py`, `docs/releasing.md`, `packaging/`.
 - CFA4-sdk: nincs csomagolási vagy i18n tartalma a TV-hez; saját szabályai az AGENTS.md-ben.
 - CFA4-AI_modules: saját `i18n/` és `packaging/` van.
+- Összevetés (8. fejezet): az editor `main` (`docs/localization-parity.md`, `docs/releasing.md`, `packaging/linux/package.sh`, `python/tests/test_qt_translations.py`, `i18n/`), az editor #1071 és #1073 ágai.
 - Nem futtattam kódot, nem módosítottam a repókat.
+
+## 8. Összevetés a CFA4-FINAL-PLAN 18. szakaszával (2026-12-19, jóváhagyva)
+
+Forrás: a `CFA4-FINAL-PLAN` 18. szakasza (editor #1071, L-1…L-8, H-23, H-24) és ez a terv. A cél: egy funkcióhalmaz, a professzionálisabb pont marad. A közös szabályok a FINAL-PLAN 18.1 alszakaszában vannak (L-9…L-19, ELDÖNTVE).
+
+| Funkció | FINAL-PLAN 18. szakasz | Ez a terv | Végleges |
+|---|---|---|---|
+| Fordítási rendszer | `i18n/*.tsv` (L-3, L-2), Qt Linguistról nem szól | részletes indoklás, `.ts`/`.qm` nem (2. fejezet, Q-L3) | **TV-LOK**: L-9 |
+| Kötelező nyelvek | `hu` + `es` (L-2) | `hu` + `en` (forrás) + `es` (Q-L2) | egyező: L-2 érvényes |
+| Kulcs-névterek | `recipe.<id>.name` (L-3) | `tv.qc.*`, `tv.ingest.*`, `tv.rundown.*` (TV-L0) | **TV-LOK** általánosítva: L-10 |
+| Stabil azonosító és fordítható szöveg | nincs | szabályazonosító/hibakód angol és stabil; a megjelenítő fordít (TV-L0, Q-L1) | **TV-LOK**: L-11 |
+| Honosítási teszt | `test_qt_translations.py` zöld (L-2) | kulcsonként hu+es, helyőrző-egyezés, árva fordítás tilos, Python-oldal (TV-L1, TV-L2) | **TV-LOK**: L-12 |
+| Hiányzó fordítások pótlása | ~300 sor/nyelv (L-1, H-23) | nincs | **FINAL-PLAN**: L-1; a gépi fordítás szabálya **TV-LOK**-ból: L-14 |
+| Szószedet | nincs | TV-szószedet (TV-L0) | **TV-LOK**, közössé téve: L-13 |
+| Hiányzó katalógus viselkedése | nincs | angol forrásszöveg, nincs összeomlás (TV-K2) | **TV-LOK**: L-12 |
+| Felületi betű | `cfa4-doctor --strict` jelzi (L-7) | nincs | **FINAL-PLAN**: L-7 |
+| Paritás-dokumentum | frissítés a tényleges számokkal (L-8) | nincs | **FINAL-PLAN**: L-8 |
+| Csomagformátumok és célplatform | `packaging/linux/`, négy formátum (L-4) | csak x86_64, aarch64/riscv64 nem (P4, Q-K2) | **TV-LOK**: L-15 |
+| Telepítési hely | `usr/share/cfa4/` (L-4) | `/usr/share/cfa4/` (TV-K2) | egyező |
+| Csomag-tartalomleltár | nincs | leltár formátumonként, jogosultsággal, tesztlépéssel (TV-K1) | **TV-LOK**: L-16 |
+| Adatverzió és integritás | recept-séma additív verzió (J-4) | `schema_version`, `SHA256SUMS.txt`, nincs új aláírás (TV-K2) | **TV-LOK**: L-17 |
+| Kiadásgate | F15 binary License Gate, SBOM, `cargo deny`, FFmpeg-rögzítés (L-5), csomagolt `--smoke` | telepített csomagból QC/validátor, nyelv, tartalom-hash, formátum-egyezés (TV-K3) | **mindkettő egyesítve**: L-18 |
+| Modell a csomagban | nincs modell, letöltés jóváhagyással (L-6, H-24) | nincs szabály | **FINAL-PLAN**: L-6; a TV AI-része ezt követi (L-19) |
+| SDK/AI_modules viszony | nincs | TV-K4 | **TV-LOK**: L-19 |
+| TV-specifikus tartalom | nincs | QC-jelentés, `cfa4-ingest`, TV-profilok, rundown | **TV-LOK** marad |
+
+Ütközés nincs: a két terv egyetlen ponton sem mond ellent egymásnak; a különbség a részletesség és a hibaállóság.
 
 ## Változásnapló
 
@@ -144,3 +188,4 @@ TV-L0 (azonnal, kód nélkül) → TV-K1 (leltár) → TV-L1 a TV-F1/IN-1/TV-F2/
 |---|---|
 | 2026-12-19 | Első változat, jóváhagyásra (nem végleges). |
 | 2026-12-19 | Jóváhagyva (István); a tartalom változatlan, csak az állapotsor és ez a sor változott. |
+| 2026-12-19 | **Összevetés a CFA4-FINAL-PLAN 18. szakaszával (JÓVÁHAGYVA, István, 2026-12-19):** fejléc („részben felváltva”), „Felváltva” jelölések a TV-L0…TV-K4 alatt, Q-K1 lezárva (alapértelmezés: `cfa4-cli` alparancs), Q-K2 kiegészítve, új 8. fejezet (összevetési tábla). A korábbi szöveg nem törlődött. |
