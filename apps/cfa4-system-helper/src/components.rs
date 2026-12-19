@@ -18,7 +18,9 @@ use crate::sys::{self, Node, User};
 pub const GPU_ACCESS: &str = "gpu-access";
 pub const VAAPI_DRIVERS: &str = "vaapi-drivers";
 pub const NPU_CHECK: &str = "npu-check";
-/// Every component, in the order the Settings page lists them.
+/// The udev rule of the adapter-driven decks (AC-12). Not on the Settings page: the Controllers page shows it.
+pub const DECK_RULE: &str = "deck-udev-rule";
+/// Every component of the Settings page, in the order it lists them.
 pub const COMPONENTS: &[&str] = &[GPU_ACCESS, VAAPI_DRIVERS, NPU_CHECK];
 
 /// Where Ubuntu's VA-API drivers live (Linux x86_64 only).
@@ -89,7 +91,43 @@ fn s(x: &str) -> String {
 }
 
 pub fn known(component: &str) -> bool {
-    COMPONENTS.contains(&component)
+    COMPONENTS.contains(&component) || component == DECK_RULE
+}
+
+fn reload_actions() -> Vec<Action> {
+    vec![
+        Action { describe: s("Reload the udev rules"), argv: vec![s("udevadm"), s("control"), s("--reload-rules")], undo: None },
+        Action {
+            describe: s("Apply the rules to the connected HID devices"),
+            argv: vec![s("udevadm"), s("trigger"), s("--subsystem-match=hidraw"), s("--action=add")],
+            undo: None,
+        },
+    ]
+}
+
+/// The check of the deck udev rule.
+fn deck_rule(root: &Path) -> Check {
+    use crate::deck_rule::{ETC_PATH, Status};
+    let mut check = Check { component: s(DECK_RULE), state: State::Ok, details: Vec::new(), guidance: Vec::new(), can_apply: true };
+    match crate::deck_rule::status(root) {
+        Status::Packaged => check.details.push(s("The package installs the rule.")),
+        Status::Installed => check.details.push(format!("{ETC_PATH}: installed")),
+        Status::Outdated => {
+            check.state = State::Missing;
+            check.details.push(format!("{ETC_PATH}: older than this CFA4's rule"));
+        }
+        Status::Missing => {
+            check.state = State::Missing;
+            check.details.push(s("The rule for the AJAZZ / MiraBox decks is not installed."));
+        }
+        Status::Foreign => {
+            check.state = State::Missing;
+            check.can_apply = false;
+            check.details.push(format!("{ETC_PATH}: a file that is not CFA4's is in the way"));
+            check.guidance.push(format!("Move or delete {ETC_PATH} yourself, or add the rule lines by hand."));
+        }
+    }
+    check
 }
 
 pub fn check(ctx: &Ctx<'_>, component: &str) -> Result<Check, String> {
@@ -97,6 +135,7 @@ pub fn check(ctx: &Ctx<'_>, component: &str) -> Result<Check, String> {
         GPU_ACCESS => Ok(gpu_access(ctx).0),
         VAAPI_DRIVERS => Ok(vaapi(ctx.root).0),
         NPU_CHECK => Ok(npu(ctx.root)),
+        DECK_RULE => Ok(deck_rule(ctx.root)),
         _ => Err(format!("unknown component: {component}")),
     }
 }
@@ -131,6 +170,23 @@ pub fn plan(ctx: &Ctx<'_>, component: &str) -> Result<Plan, String> {
             }
         }
         NPU_CHECK => return Err(s("npu-check only checks: the page shows what to install")),
+        DECK_RULE => {
+            use crate::deck_rule::{ETC_PATH, Status, status};
+            match status(ctx.root) {
+                Status::Missing | Status::Outdated => {
+                    plan.actions.push(Action {
+                        describe: format!("Write {ETC_PATH} (the udev rule of the AJAZZ / MiraBox decks, TAG uaccess for listed USB ids only)"),
+                        argv: vec![s("udev-rule"), s("install")],
+                        undo: Some(vec![s("udev-rule"), s("remove")]),
+                    });
+                    plan.actions.extend(reload_actions());
+                    plan.notes.push(s("Plug the device in again afterwards."));
+                    plan.notes.push(format!("The file content:\n{}", crate::deck_rule::RULE_TEXT.trim_end()));
+                }
+                Status::Foreign => return Err(format!("{ETC_PATH} is not CFA4's file: the helper does not touch it")),
+                Status::Packaged | Status::Installed => {}
+            }
+        }
         _ => return Err(format!("unknown component: {component}")),
     }
     if plan.actions.is_empty() {
@@ -151,6 +207,10 @@ pub fn undo_plan(ctx: &Ctx<'_>, component: &str, applied: &[Action]) -> Result<P
         }
     }
     plan.logout_needed = component == GPU_ACCESS && !plan.actions.is_empty();
+    if component == DECK_RULE && !plan.actions.is_empty() {
+        // the file is gone: let udev forget the rule
+        plan.actions.extend(reload_actions());
+    }
     if plan.actions.is_empty() {
         plan.notes.push(s("Nothing to undo: the helper changed nothing for this component."));
     }

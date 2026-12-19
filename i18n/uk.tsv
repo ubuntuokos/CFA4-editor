@@ -4868,6 +4868,9 @@
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Глітч-ривок
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивна різкість
+	Limit	Обмеження
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Залишок
@@ -6072,3 +6075,38 @@
 	Keep Selection	Зберегти виділення
 	Remove Selection	Прибрати виділення
 	Matte View	Вигляд мата
+	Object View	Вигляд об’єктів
+	{objects} objects, {beds} bed channels	{objects} об’єктів, {beds} каналів беда
+	Mask Reveal	Проявлення за маскою
+	Start Size	Початковий розмір
+	Expansion	Розширення
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Об’єкт
+	Saliency	Помітність
+	Face	Обличчя
+	Largest	Найбільше
+	Leftmost	Крайнє ліворуч
+	Rightmost	Крайнє праворуч
+	Custom Aspect	Власне співвідношення сторін
+	Quick Clip Split Screen	Розділений екран швидкого кліпу
+	Follow faces	Стежити за обличчями
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автокадрування тримає в кадрі обличчя, а не найжвавішу ділянку
+	Top and bottom	Згори й знизу
+	Split Screen	Розділений екран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Двоє співрозмовників у двох половинах: вибраний кліп (загальний план двох) або кліп під курсором відтворення
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	У цій збірці немає розпізнавання облич: автокадрування стежить за найжвавішою ділянкою
+	Face model	Модель облич
+	Download the face model	Завантажити модель облич
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модель облич ({kb} КБ, {licence}) не завантажено: прочитайте ліцензію, прийміть її та завантажте модель.
+	Downloading the face model…	Завантаження моделі облич…
+	The face model was downloaded.	Модель облич завантажено.
+	Channel Matte	Канальна маска
+	Matte Channel	Канал маски
+	Displacement Map	Карта зсуву
+	Map	Карта
+	Horizontal Channel	Горизонтальний канал
+	Vertical Channel	Вертикальний канал
+	Edges	Краї
+	Clamp	Обмежити
+	Wrap	Обернути
+	Transparent	Прозорий

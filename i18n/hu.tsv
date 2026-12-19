@@ -4947,6 +4947,9 @@ export.summary	Low	alacsony
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch-rándulás
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptív élesítés
+	Limit	Korlátozás
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Maradék
@@ -6369,3 +6372,38 @@ gesture.error	{key} is required	{key} megadása kötelező
 	shared	megosztott
 	Name of the search	A keresés neve
 	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
+	Object View	Objektumnézet
+	{objects} objects, {beds} bed channels	{objects} objektum, {beds} ágycsatorna
+	Channel Matte	Csatorna-matte
+	Matte Channel	Matte-csatorna
+	Mask Reveal	Maszkos feltárás
+	Start Size	Kezdőméret
+	Expansion	Kiterjesztés
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Alany
+	Saliency	Kiemeltség
+	Face	Arc
+	Largest	Legnagyobb
+	Leftmost	Bal szélső
+	Rightmost	Jobb szélső
+	Custom Aspect	Egyéni képarány
+	Quick Clip Split Screen	Gyors klip osztott képernyő
+	Follow faces	Arcok követése
+	Auto Reframe keeps a face in the picture instead of the busiest area	Az automatikus újrakeretezés egy arcot tart a képen a legmozgalmasabb terület helyett
+	Top and bottom	Fent és lent
+	Split Screen	Osztott képernyő
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Két beszélő a két képfélben: a kiválasztott klip (kettes plán) vagy a lejátszófej alatti klip
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ebben a változatban nincs arcfelismerés: az automatikus újrakeretezés a legmozgalmasabb területet követi
+	Face model	Arcmodell
+	Download the face model	Az arcmodell letöltése
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Az arcmodell ({kb} KB, {licence}) nincs letöltve: olvasd el a licencét, fogadd el, majd töltsd le.
+	Downloading the face model…	Az arcmodell letöltése…
+	The face model was downloaded.	Az arcmodell letöltve.
+	Displacement Map	Eltolástérkép
+	Map	Térkép
+	Horizontal Channel	Vízszintes csatorna
+	Vertical Channel	Függőleges csatorna
+	Edges	Szélek
+	Clamp	Rögzítés
+	Wrap	Körbefordulás
+	Transparent	Átlátszó

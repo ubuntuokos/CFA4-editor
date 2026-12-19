@@ -4890,6 +4890,9 @@ export.summary	Low	düşük
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch sarsıntısı
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Uyarlanabilir Keskinleştirme
+	Limit	Sınır
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Artık
@@ -6090,3 +6093,38 @@ export.summary	Low	düşük
 	Keep Selection	Seçimi Koru
 	Remove Selection	Seçimi Kaldır
 	Matte View	Mat Görünümü
+	Object View	Nesne Görünümü
+	{objects} objects, {beds} bed channels	{objects} nesne, {beds} bed kanalı
+	Mask Reveal	Maskeyle Açılma
+	Start Size	Başlangıç Boyutu
+	Expansion	Genişletme
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Özne
+	Saliency	Belirginlik
+	Face	Yüz
+	Largest	En büyük
+	Leftmost	En soldaki
+	Rightmost	En sağdaki
+	Custom Aspect	Özel en-boy oranı
+	Quick Clip Split Screen	Hızlı klip bölünmüş ekranı
+	Follow faces	Yüzleri izle
+	Auto Reframe keeps a face in the picture instead of the busiest area	Otomatik yeniden çerçeveleme en hareketli alan yerine bir yüzü kadrede tutar
+	Top and bottom	Üstte ve altta
+	Split Screen	Bölünmüş ekran
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	İki konuşmacı iki yarıda: seçilen klip (ikili çekim) veya oynatma kafasının altındaki klip
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Bu sürümde yüz algılama yok: otomatik yeniden çerçeveleme en hareketli alanı izler
+	Face model	Yüz modeli
+	Download the face model	Yüz modelini indir
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Yüz modeli ({kb} KB, {licence}) indirilmemiş: lisansı oku, kabul et ve indir.
+	Downloading the face model…	Yüz modeli indiriliyor…
+	The face model was downloaded.	Yüz modeli indirildi.
+	Channel Matte	Kanal maskesi
+	Matte Channel	Maske kanalı
+	Displacement Map	Yer değiştirme haritası
+	Map	Harita
+	Horizontal Channel	Yatay kanal
+	Vertical Channel	Dikey kanal
+	Edges	Kenarlar
+	Clamp	Sınırla
+	Wrap	Sar
+	Transparent	Saydam

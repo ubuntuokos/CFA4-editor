@@ -4891,6 +4891,9 @@ export.summary	Low	låg
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch-pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiv skärpa
+	Limit	Begränsning
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual
@@ -6091,3 +6094,38 @@ export.summary	Low	låg
 	Keep Selection	Behåll markering
 	Remove Selection	Ta bort markering
 	Matte View	Mattevy
+	Object View	Objektvy
+	{objects} objects, {beds} bed channels	{objects} objekt, {beds} bed-kanaler
+	Mask Reveal	Maskavslöjande
+	Start Size	Startstorlek
+	Expansion	Utvidgning
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Framträdande
+	Face	Ansikte
+	Largest	Största
+	Leftmost	Längst till vänster
+	Rightmost	Längst till höger
+	Custom Aspect	Anpassat bildformat
+	Quick Clip Split Screen	Delad skärm för snabbklipp
+	Follow faces	Följ ansikten
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisk omkomponering håller ett ansikte i bild i stället för det livligaste området
+	Top and bottom	Upptill och nedtill
+	Split Screen	Delad skärm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Två talare i de två halvorna: det valda klippet (en tvåbild) eller klippet under uppspelningshuvudet
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Den här versionen har ingen ansiktsigenkänning: automatisk omkomponering följer det livligaste området
+	Face model	Ansiktsmodell
+	Download the face model	Ladda ned ansiktsmodellen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansiktsmodellen ({kb} kB, {licence}) är inte nedladdad: läs licensen, godkänn den och ladda ned den.
+	Downloading the face model…	Laddar ned ansiktsmodellen…
+	The face model was downloaded.	Ansiktsmodellen har laddats ned.
+	Channel Matte	Kanalmask
+	Matte Channel	Maskkanal
+	Displacement Map	Förskjutningskarta
+	Map	Karta
+	Horizontal Channel	Horisontell kanal
+	Vertical Channel	Vertikal kanal
+	Edges	Kanter
+	Clamp	Begränsa
+	Wrap	Slå runt
+	Transparent	Transparent

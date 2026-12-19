@@ -4889,6 +4889,9 @@ export.summary	Low	niska
 
 # Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
 	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptacyjne wyostrzanie
+	Limit	Ograniczenie
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reszta
@@ -6089,3 +6092,38 @@ export.summary	Low	niska
 	Keep Selection	Zachowaj zaznaczenie
 	Remove Selection	Usuń zaznaczenie
 	Matte View	Widok mata
+	Object View	Widok obiektów
+	{objects} objects, {beds} bed channels	{objects} obiektów, {beds} kanałów bed
+	Mask Reveal	Odsłonięcie maską
+	Start Size	Rozmiar początkowy
+	Expansion	Rozszerzenie
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Obiekt
+	Saliency	Wyrazistość
+	Face	Twarz
+	Largest	Największa
+	Leftmost	Skrajnie lewa
+	Rightmost	Skrajnie prawa
+	Custom Aspect	Własne proporcje
+	Quick Clip Split Screen	Podzielony ekran szybkiego klipu
+	Follow faces	Śledź twarze
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatyczne kadrowanie trzyma w kadrze twarz zamiast najbardziej ruchliwego obszaru
+	Top and bottom	Góra i dół
+	Split Screen	Podzielony ekran
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dwie osoby w dwóch połowach: wybrany klip (ujęcie dwóch osób) lub klip pod głowicą odtwarzania
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ta wersja nie wykrywa twarzy: automatyczne kadrowanie śledzi najbardziej ruchliwy obszar
+	Face model	Model twarzy
+	Download the face model	Pobierz model twarzy
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model twarzy ({kb} KB, {licence}) nie jest pobrany: przeczytaj licencję, zaakceptuj ją i pobierz model.
+	Downloading the face model…	Pobieranie modelu twarzy…
+	The face model was downloaded.	Model twarzy został pobrany.
+	Channel Matte	Maska kanału
+	Matte Channel	Kanał maski
+	Displacement Map	Mapa przemieszczenia
+	Map	Mapa
+	Horizontal Channel	Kanał poziomy
+	Vertical Channel	Kanał pionowy
+	Edges	Krawędzie
+	Clamp	Ogranicz
+	Wrap	Zawiń
+	Transparent	Przezroczysty

@@ -59,9 +59,22 @@ fn missing_media_waits_and_the_beat_grid_is_checked() {
 }
 
 #[test]
-fn no_gate_command_is_human_only_yet_and_none_can_review() {
+fn the_persons_decisions_are_human_only_and_work_through_the_gui_path() {
     let mut s = demo();
     for id in ["gate.review", "gate.promote", "gate.notApplicable"] {
-        assert!(s.execute(id, json!({})).is_err(), "{id} must not exist yet");
+        let e = s.execute(id, json!({})).unwrap_err();
+        assert!(matches!(e, crate::EngineError::HumanOnlyRefused(_)), "{id}: {e}");
     }
+    // a refused call changed nothing
+    assert_eq!(state(&s.execute("gate.get", json!({})).unwrap(), "STORY"), "NOT_STARTED");
+    s.execute("gate.run", json!({"rule": "ref.present", "verdict": "PASS"})).unwrap();
+    s.execute_human("gate.notApplicable", json!({"stage": "STORY", "justification": "a loop has no story"})).unwrap();
+    assert!(s.execute_human("gate.notApplicable", json!({"stage": "CHARACTER", "justification": " "})).is_err());
+    s.execute_human("gate.notApplicable", json!({"stage": "CHARACTER", "justification": "no character"})).unwrap();
+    assert_eq!(state(&s.execute("gate.get", json!({})).unwrap(), "STORY"), "NOT_APPLICABLE");
+    // the review needs the machine part done first; a pass then makes a stage that waits for a person pass
+    assert!(s.execute_human("gate.review", json!({"stage": "AUDIO", "reviewer": "István", "pass": true})).is_err());
+    s.execute_human("gate.promote", json!({"rule": "keyframes.contact_sheet"})).unwrap();
+    assert!(s.execute_human("gate.promote", json!({"rule": "nope"})).is_err());
+    assert!(s.execute_human("gate.review", json!({"stage": "REF", "reviewer": " ", "pass": true})).is_err());
 }

@@ -286,10 +286,13 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
+    "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",
+    "channel_matte",
     "difference_matte",
     "inner_outer_matte",
+    "displacement_map",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -556,6 +559,13 @@ fn build_effects() -> Vec<EffectDef> {
             vec![ang("direction", "Direction", 0.0), fs("length", "Blur Length", 0.0, (0.0, 1000.0), (0.0, 20.0), "", 1)],
         ),
         video("sharpen", "Sharpen", BLUR, vec![fs("amount", "Sharpen Amount", 0.0, (0.0, 4000.0), (0.0, 100.0), "", 0)]),
+        // CFA4-SHADERS-001 SP2: contrast-adaptive sharpening (also an mpv playback shader)
+        video(
+            "adaptive_sharpen",
+            "Adaptive Sharpen",
+            BLUR,
+            vec![fs("amount", "Amount", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0), fs("limit", "Limit", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0)],
+        ),
         video(
             "unsharp_mask",
             "Unsharp Mask",
@@ -895,6 +905,19 @@ fn build_effects() -> Vec<EffectDef> {
                 f("shutter_angle", "Shutter Angle", 180.0, 0.0, 360.0, ""),
             ],
         ),
+        video(
+            "displacement_map",
+            "Displacement Map",
+            DISTORT,
+            vec![
+                ch("map", "Map", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("h_channel", "Horizontal Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 1),
+                ch("v_channel", "Vertical Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 2),
+                f("h_amount", "Horizontal Displacement", 0.0, -500.0, 500.0, "px"),
+                f("v_amount", "Vertical Displacement", 0.0, -500.0, 500.0, "px"),
+                ch("edges", "Edges", &["Clamp", "Wrap", "Transparent"], 0),
+            ],
+        ),
         video("mirror", "Mirror", DISTORT, vec![pt("center", "Reflection Center", f64::NAN, f64::NAN), ang("angle", "Reflection Angle", 0.0)]),
         video("offset", "Offset", TRANSFORM, vec![pt("shift", "Shift Center To", f64::NAN, f64::NAN), f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%")]),
         video(
@@ -1047,6 +1070,17 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),
+        video(
+            "channel_matte",
+            "Channel Matte",
+            KEYING,
+            vec![
+                ch("matte", "Matte", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("channel", "Matte Channel", &["Alpha", "Red", "Green", "Blue", "Luma"], 0),
+                b("reverse", "Reverse", false),
+                ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
         video(
             "inner_outer_matte",
             "Inner/Outer Matte",

@@ -69,6 +69,44 @@ pub fn truehd_state(state: &ObjectState, mode: HeadphoneMode) -> SceneState {
     SceneState { placement, gain: state.gain, mode }
 }
 
+/// Where an object is heard from, for an object view (`docs/plans/CFA4-BINAURAL-MONITOR-001.md` B-08).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ObjectDirection {
+    pub object: usize,
+    /// A bed channel (a fixed loudspeaker), not a dynamic object.
+    pub bed: bool,
+    /// Degrees counterclockwise from straight ahead (left positive), -180 ..= 180.
+    pub azimuth: f32,
+    /// Degrees up.
+    pub elevation: f32,
+    /// 0 (at the listener) ..= about 1.4 (a room corner), in half room widths.
+    pub distance: f32,
+    /// Linear gain; 0 for an inactive object.
+    pub gain: f32,
+}
+
+/// The directions of the objects whose latest state is in `current` (the LFE has none and is
+/// left out).
+pub fn object_directions(current: &[Event]) -> Vec<ObjectDirection> {
+    current
+        .iter()
+        .filter_map(|e| {
+            let state = truehd_state(&e.state, HeadphoneMode::Mid);
+            let (bed, azimuth, elevation, distance) = match state.placement {
+                Placement::Speaker(s) => {
+                    let (a, el) = s.direction()?;
+                    (true, a, el, 1.0)
+                }
+                Placement::Room { position, .. } => {
+                    let (a, el, d) = room_direction(position, 1.0);
+                    (false, a, el, d)
+                }
+            };
+            Some(ObjectDirection { object: e.object, bed, azimuth, elevation, distance, gain: state.gain })
+        })
+        .collect()
+}
+
 /// Schedules TrueHD events (offsets from the start of the stream) on `scene`. Events for objects
 /// past the scene's limit are skipped.
 pub fn schedule_truehd(scene: &mut SceneRenderer, events: &[Event], mode: HeadphoneMode) {
@@ -180,5 +218,33 @@ impl IabScene {
         let frames = n.min(left.len()).min(right.len());
         scene.render(start, &inputs, &mut left[..frames], &mut right[..frames]);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod direction_tests {
+    use super::*;
+
+    fn event(object: usize, source: Source, gain: f32) -> Event {
+        Event { offset: 0, object, state: ObjectState { source, gain }, ramp: 0 }
+    }
+
+    #[test]
+    fn beds_and_objects_have_directions_and_the_lfe_none() {
+        let point = Source::Point { position: [0.0, 0.0, 0.0], size: 0.0, zone: 0, snap: false, elevation: true };
+        let d = object_directions(&[event(0, Source::Bed(SpeakerLabels::L), 1.0), event(1, Source::Bed(SpeakerLabels::LFE), 1.0), event(2, point, 0.5)]);
+        assert_eq!(d.len(), 2, "the LFE has no direction");
+        assert!(d[0].bed && d[0].azimuth > 0.0, "{:?}", d[0]);
+        // the front left corner of the cube is ahead and to the left
+        assert!(!d[1].bed && d[1].object == 2 && d[1].azimuth > 0.0 && d[1].gain == 0.5, "{:?}", d[1]);
+        assert!(object_directions(&[]).is_empty());
+    }
+
+    #[test]
+    fn hostile_positions_do_not_panic() {
+        let p = Source::Point { position: [f32::NAN, f32::INFINITY, -9.0], size: 9.0, zone: 9, snap: false, elevation: true };
+        let d = object_directions(&[event(0, p, f32::NAN)]);
+        assert_eq!(d.len(), 1);
+        assert!(d[0].azimuth.is_finite() && d[0].elevation.is_finite() && d[0].distance.is_finite());
     }
 }

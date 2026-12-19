@@ -9,6 +9,7 @@
 //! | `quickClip.state` | the quick clip as the quick-mode window shows it (serde, read through the control channel) |
 //! | `quickClip.fitToClip` | fits a narration to a clip's length (F4, [`crate::quick_clip_fit`]) |
 //! | `quickClip.captions`, `quickClip.captionStyle` | the captions step: transcribe and caption in a phone-readable style (F2, [`crate::quick_clip_captions`]) |
+//! | `quickClip.reframeSubject`, `quickClip.splitScreen`, `face.model`, `face.downloadModel` | face-framed Auto Reframe (YuNet) and the split-screen layout (F2, [`crate::quick_clip_reframe`]) |
 //!
 //! There is no own file format: the quick clip is an ordinary sequence of the `.fcproj`, and the
 //! only thing stored is a marker in that sequence's item metadata ([`QUICK_CLIP_KEY`]). At most one
@@ -233,6 +234,7 @@ pub fn state_json(s: &Session) -> Value {
         "narrations": crate::quick_clip_fit::narrations_json(s, q),
         "captions": crate::quick_clip_captions::captions_json(s, seq, q),
         "captionStyles": crate::quick_clip_captions::STYLES,
+        "reframeSubject": crate::quick_clip_reframe::subject_of(q),
         "active": s.state.active_sequence == Some(seq),
         "steps": steps,
         "aspects": QUICK_ASPECTS,
@@ -285,5 +287,6 @@ pub fn commands() -> Vec<CommandSpec> {
     .into_iter()
     .chain(crate::quick_clip_fit::commands())
     .chain(crate::quick_clip_captions::commands())
+    .chain(crate::quick_clip_reframe::commands())
     .collect()
 }
