@@ -424,6 +424,8 @@ graph LR
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-project` | `ClipId`, `transcript` |
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/quick_clip_template.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/quick_clip_template.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
