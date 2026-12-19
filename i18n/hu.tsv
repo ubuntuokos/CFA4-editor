@@ -6484,3 +6484,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Box Blur	Négyzetes elmosás
 	Blur Radius	Elmosás sugara
 	Iterations	Ismétlések
+	Fractal Noise	Fraktálzaj
+	Fractal	Fraktál
