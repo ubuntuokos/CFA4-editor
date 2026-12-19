@@ -135,10 +135,11 @@ fn check_track(f: &Mp4File, t: usize, mp4_target: bool) -> Result<(), CopyError>
             ));
         }
         let samples = tr.samples.len() as u64;
-        let bad_group = tr
-            .sample_groups
-            .iter()
-            .any(|g| g.runs.iter().map(|&(n, _)| u64::from(n)).sum::<u64>() != samples || g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len()));
+        let bad_group = tr.sample_groups.iter().any(|g| {
+            g.runs.iter().map(|&(n, _)| u64::from(n)).sum::<u64>() != samples || g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len())
+                // an empty description cannot be written back (the writer would fail late)
+                || g.descriptions.iter().any(Vec::is_empty)
+        });
         if bad_group || (!tr.sdtp.is_empty() && tr.sdtp.len() as u64 != samples) {
             return Err(CopyError::new(Code::ContainerUnsupported, format!("track {t} has sample group or dependency tables that do not match its samples")));
         }

@@ -568,6 +568,12 @@ fn write_sample_groups(b: &mut BoxBuf, groups: &[SampleGroup], sample_total: u64
         let too_many = || Error::Invalid(format!("sample group `{name}` is too large"));
         let run_count = u32::try_from(g.runs.len()).map_err(|_| too_many())?;
         let description_count = u32::try_from(g.descriptions.len()).map_err(|_| too_many())?;
+        // a box size is a u32: add up both boxes with checked arithmetic before writing a byte
+        let sbgp_size = u64::from(run_count).checked_mul(8).and_then(|n| n.checked_add(20));
+        let sgpd_size = g.descriptions.iter().try_fold(24u64, |acc, d| acc.checked_add(d.len() as u64)?.checked_add(4));
+        if !matches!((sbgp_size, sgpd_size), (Some(a), Some(c)) if a <= u64::from(u32::MAX) && c <= u64::from(u32::MAX)) {
+            return Err(too_many());
+        }
         let m = b.start_full(b"sbgp", 0, 0);
         b.bytes(&g.grouping_type.0);
         b.u32(run_count);
