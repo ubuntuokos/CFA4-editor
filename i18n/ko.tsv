@@ -6121,3 +6121,8 @@
 	Clamp	고정
 	Wrap	반복
 	Transparent	투명
+	Expressions…	표현식…
+	Functions:	함수:
+	Run on a volume…	볼륨에서 실행…
+	This machine trusts this source.	이 컴퓨터는 이 소스를 신뢰합니다.
+	This machine does not trust this source yet: it cannot be run here.	이 컴퓨터는 아직 이 소스를 신뢰하지 않으므로 여기서 실행할 수 없습니다.

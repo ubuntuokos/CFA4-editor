@@ -6407,3 +6407,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Clamp	Rögzítés
 	Wrap	Körbefordulás
 	Transparent	Átlátszó
+	Expressions…	Kifejezések…
+	Functions:	Függvények:
+	Run on a volume…	Futtatás egy térfogaton…
+	This machine trusts this source.	Ez a gép megbízik ebben a forrásban.
+	This machine does not trust this source yet: it cannot be run here.	Ez a gép még nem bízik ebben a forrásban: itt nem futtatható.

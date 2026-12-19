@@ -6132,3 +6132,8 @@
 	Clamp	Limiter
 	Wrap	Boucler
 	Transparent	Transparent
+	Expressions…	Expressions…
+	Functions:	Fonctions :
+	Run on a volume…	Exécuter sur un volume…
+	This machine trusts this source.	Cette machine fait confiance à cette source.
+	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.

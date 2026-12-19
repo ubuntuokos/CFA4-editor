@@ -6125,3 +6125,8 @@
 	Clamp	限制
 	Wrap	环绕
 	Transparent	透明
+	Expressions…	表达式…
+	Functions:	函数：
+	Run on a volume…	在体积上运行…
+	This machine trusts this source.	此计算机信任此来源。
+	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。

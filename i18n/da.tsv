@@ -6129,3 +6129,8 @@ export.summary	Low	lav
 	Clamp	Fastlås
 	Wrap	Ombryd
 	Transparent	Gennemsigtig
+	Expressions…	Udtryk…
+	Functions:	Funktioner:
+	Run on a volume…	Kør på et volumen…
+	This machine trusts this source.	Denne maskine har tillid til denne kilde.
+	This machine does not trust this source yet: it cannot be run here.	Denne maskine har endnu ikke tillid til denne kilde: den kan ikke køres her.

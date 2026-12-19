@@ -6110,3 +6110,8 @@
 	Clamp	Обмежити
 	Wrap	Обернути
 	Transparent	Прозорий
+	Expressions…	Вирази…
+	Functions:	Функції:
+	Run on a volume…	Виконати на об’ємі…
+	This machine trusts this source.	Цей комп’ютер довіряє цьому джерелу.
+	This machine does not trust this source yet: it cannot be run here.	Цей комп’ютер ще не довіряє цьому джерелу: тут його не можна запустити.

@@ -6126,3 +6126,8 @@ export.summary	Low	低
 	Clamp	限制
 	Wrap	環繞
 	Transparent	透明
+	Expressions…	運算式…
+	Functions:	函式：
+	Run on a volume…	在體積上執行…
+	This machine trusts this source.	此電腦信任此來源。
+	This machine does not trust this source yet: it cannot be run here.	此電腦尚未信任此來源，無法在此執行。

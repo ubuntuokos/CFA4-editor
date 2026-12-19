@@ -6127,3 +6127,8 @@
 	Clamp	Limita
 	Wrap	Avvolgi
 	Transparent	Trasparente
+	Expressions…	Espressioni…
+	Functions:	Funzioni:
+	Run on a volume…	Esegui su un volume…
+	This machine trusts this source.	Questo computer si fida di questa sorgente.
+	This machine does not trust this source yet: it cannot be run here.	Questo computer non si fida ancora di questa sorgente: non può essere eseguita qui.

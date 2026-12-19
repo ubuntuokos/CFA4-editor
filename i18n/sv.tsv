@@ -6129,3 +6129,8 @@ export.summary	Low	låg
 	Clamp	Begränsa
 	Wrap	Slå runt
 	Transparent	Transparent
+	Expressions…	Uttryck…
+	Functions:	Funktioner:
+	Run on a volume…	Kör på en volym…
+	This machine trusts this source.	Den här datorn litar på den här källan.
+	This machine does not trust this source yet: it cannot be run here.	Den här datorn litar inte på den här källan ännu: den kan inte köras här.

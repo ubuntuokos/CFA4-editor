@@ -6130,3 +6130,8 @@ export.summary	Low	ниско
 	Clamp	Ограничаване
 	Wrap	Обвиване
 	Transparent	Прозрачно
+	Expressions…	Изрази…
+	Functions:	Функции:
+	Run on a volume…	Изпълни върху обем…
+	This machine trusts this source.	Тази машина има доверие на този източник.
+	This machine does not trust this source yet: it cannot be run here.	Тази машина още няма доверие на този източник: не може да се изпълни тук.

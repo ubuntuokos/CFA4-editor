@@ -6137,3 +6137,8 @@
 	Clamp	Limitar
 	Wrap	Repetir
 	Transparent	Transparente
+	Expressions…	Expressões…
+	Functions:	Funções:
+	Run on a volume…	Executar em um volume…
+	This machine trusts this source.	Esta máquina confia nesta fonte.
+	This machine does not trust this source yet: it cannot be run here.	Esta máquina ainda não confia nesta fonte: ela não pode ser executada aqui.

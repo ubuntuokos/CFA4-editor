@@ -6130,3 +6130,8 @@ export.summary	Low	დაბალი
 	Clamp	შეზღუდვა
 	Wrap	გადატარება
 	Transparent	გამჭვირვალე
+	Expressions…	გამოსახულებები…
+	Functions:	ფუნქციები:
+	Run on a volume…	მოცულობაზე გაშვება…
+	This machine trusts this source.	ეს მანქანა ენდობა ამ წყაროს.
+	This machine does not trust this source yet: it cannot be run here.	ეს მანქანა ჯერ არ ენდობა ამ წყაროს: აქ ვერ გაეშვება.

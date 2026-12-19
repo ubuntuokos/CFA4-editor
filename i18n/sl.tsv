@@ -6130,3 +6130,8 @@ export.summary	Low	nizka
 	Clamp	Omeji
 	Wrap	Ovij
 	Transparent	Prozorno
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Zaženi na volumnu…
+	This machine trusts this source.	Ta računalnik zaupa temu viru.
+	This machine does not trust this source yet: it cannot be run here.	Ta računalnik temu viru še ne zaupa: tukaj ga ni mogoče zagnati.

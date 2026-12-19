@@ -6127,3 +6127,8 @@ export.summary	Low	низак
 	Clamp	Ограничи
 	Wrap	Омотај
 	Transparent	Провидно
+	Expressions…	Изрази…
+	Functions:	Функције:
+	Run on a volume…	Покрени на запремини…
+	This machine trusts this source.	Овај рачунар верује овом извору.
+	This machine does not trust this source yet: it cannot be run here.	Овај рачунар још не верује овом извору: овде се не може покренути.

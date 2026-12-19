@@ -6127,3 +6127,8 @@ export.summary	Low	thấp
 	Clamp	Giới hạn
 	Wrap	Cuộn vòng
 	Transparent	Trong suốt
+	Expressions…	Biểu thức…
+	Functions:	Hàm:
+	Run on a volume…	Chạy trên một thể tích…
+	This machine trusts this source.	Máy này tin cậy nguồn này.
+	This machine does not trust this source yet: it cannot be run here.	Máy này chưa tin cậy nguồn này: không thể chạy ở đây.

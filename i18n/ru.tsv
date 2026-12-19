@@ -6110,3 +6110,8 @@
 	Clamp	Ограничить
 	Wrap	Обернуть
 	Transparent	Прозрачный
+	Expressions…	Выражения…
+	Functions:	Функции:
+	Run on a volume…	Выполнить на объёме…
+	This machine trusts this source.	Этот компьютер доверяет этому источнику.
+	This machine does not trust this source yet: it cannot be run here.	Этот компьютер ещё не доверяет этому источнику: здесь его нельзя запустить.

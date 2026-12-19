@@ -6129,3 +6129,8 @@ export.summary	Low	madal
 	Clamp	Piirang
 	Wrap	Ümbermähkimine
 	Transparent	Läbipaistev
+	Expressions…	Avaldised…
+	Functions:	Funktsioonid:
+	Run on a volume…	Käivita ruumalal…
+	This machine trusts this source.	See arvuti usaldab seda allikat.
+	This machine does not trust this source yet: it cannot be run here.	See arvuti ei usalda seda allikat veel: siin ei saa seda käivitada.

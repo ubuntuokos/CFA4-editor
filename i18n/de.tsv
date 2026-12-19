@@ -6134,3 +6134,8 @@
 	Clamp	Begrenzen
 	Wrap	Umbrechen
 	Transparent	Transparent
+	Expressions…	Ausdrücke…
+	Functions:	Funktionen:
+	Run on a volume…	Auf Volumen anwenden…
+	This machine trusts this source.	Dieser Rechner vertraut dieser Quelle.
+	This machine does not trust this source yet: it cannot be run here.	Dieser Rechner vertraut dieser Quelle noch nicht: Sie kann hier nicht ausgeführt werden.

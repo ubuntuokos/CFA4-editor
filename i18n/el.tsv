@@ -6129,3 +6129,8 @@ export.summary	Low	χαμηλή
 	Clamp	Περιορισμός
 	Wrap	Αναδίπλωση
 	Transparent	Διαφανές
+	Expressions…	Εκφράσεις…
+	Functions:	Συναρτήσεις:
+	Run on a volume…	Εκτέλεση σε όγκο…
+	This machine trusts this source.	Αυτό το μηχάνημα εμπιστεύεται αυτήν την πηγή.
+	This machine does not trust this source yet: it cannot be run here.	Αυτό το μηχάνημα δεν εμπιστεύεται ακόμη αυτήν την πηγή: δεν μπορεί να εκτελεστεί εδώ.

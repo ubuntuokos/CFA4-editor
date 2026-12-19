@@ -6127,3 +6127,8 @@ export.summary	Low	niska
 	Clamp	Ogranicz
 	Wrap	Zawiń
 	Transparent	Przezroczysty
+	Expressions…	Wyrażenia…
+	Functions:	Funkcje:
+	Run on a volume…	Uruchom na woluminie…
+	This machine trusts this source.	Ten komputer ufa temu źródłu.
+	This machine does not trust this source yet: it cannot be run here.	Ten komputer jeszcze nie ufa temu źródłu: nie można go tu uruchomić.

@@ -6136,3 +6136,8 @@
 	Clamp	クランプ
 	Wrap	ラップ
 	Transparent	透明
+	Expressions…	式…
+	Functions:	関数:
+	Run on a volume…	ボリュームで実行…
+	This machine trusts this source.	このマシンはこのソースを信頼しています。
+	This machine does not trust this source yet: it cannot be run here.	このマシンはまだこのソースを信頼していません。ここでは実行できません。

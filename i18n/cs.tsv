@@ -6127,3 +6127,8 @@ export.summary	Low	nízká
 	Clamp	Oříznutí
 	Wrap	Zalomení
 	Transparent	Průhledné
+	Expressions…	Výrazy…
+	Functions:	Funkce:
+	Run on a volume…	Spustit na objemu…
+	This machine trusts this source.	Tento počítač tomuto zdroji důvěřuje.
+	This machine does not trust this source yet: it cannot be run here.	Tento počítač tomuto zdroji zatím nedůvěřuje: nelze zde spustit.

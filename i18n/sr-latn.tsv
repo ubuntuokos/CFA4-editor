@@ -6129,3 +6129,8 @@ export.summary	Low	nizak
 	Clamp	Ograniči
 	Wrap	Omotaj
 	Transparent	Providno
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Pokreni na zapremini…
+	This machine trusts this source.	Ovaj računar veruje ovom izvoru.
+	This machine does not trust this source yet: it cannot be run here.	Ovaj računar još ne veruje ovom izvoru: ovde se ne može pokrenuti.

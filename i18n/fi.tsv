@@ -6129,3 +6129,8 @@ export.summary	Low	matala
 	Clamp	Rajoita
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
+	Expressions…	Lausekkeet…
+	Functions:	Funktiot:
+	Run on a volume…	Suorita tilavuudelle…
+	This machine trusts this source.	Tämä kone luottaa tähän lähteeseen.
+	This machine does not trust this source yet: it cannot be run here.	Tämä kone ei vielä luota tähän lähteeseen: sitä ei voi ajaa täällä.

@@ -6130,3 +6130,8 @@ export.summary	Low	žema
 	Clamp	Apriboti
 	Wrap	Apgaubti
 	Transparent	Skaidru
+	Expressions…	Išraiškos…
+	Functions:	Funkcijos:
+	Run on a volume…	Vykdyti su tūriu…
+	This machine trusts this source.	Šis kompiuteris pasitiki šiuo šaltiniu.
+	This machine does not trust this source yet: it cannot be run here.	Šis kompiuteris dar nepasitiki šiuo šaltiniu: čia jo vykdyti negalima.

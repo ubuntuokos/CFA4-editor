@@ -6127,3 +6127,8 @@ export.summary	Low	laag
 	Clamp	Vastklemmen
 	Wrap	Omwikkelen
 	Transparent	Transparant
+	Expressions…	Expressies…
+	Functions:	Functies:
+	Run on a volume…	Uitvoeren op een volume…
+	This machine trusts this source.	Deze machine vertrouwt deze bron.
+	This machine does not trust this source yet: it cannot be run here.	Deze machine vertrouwt deze bron nog niet: hij kan hier niet worden uitgevoerd.

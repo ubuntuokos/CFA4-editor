@@ -6129,3 +6129,8 @@ export.summary	Low	төмен
 	Clamp	Шектеу
 	Wrap	Айналдыру
 	Transparent	Мөлдір
+	Expressions…	Өрнектер…
+	Functions:	Функциялар:
+	Run on a volume…	Көлемде орындау…
+	This machine trusts this source.	Бұл компьютер осы көзге сенеді.
+	This machine does not trust this source yet: it cannot be run here.	Бұл компьютер осы көзге әлі сенбейді: мұнда орындау мүмкін емес.
