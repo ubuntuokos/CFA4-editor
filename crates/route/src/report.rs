@@ -10,7 +10,7 @@ use std::sync::{OnceLock, PoisonError, RwLock};
 
 use serde::Serialize;
 
-use crate::{Chain, Inventory, TaskId};
+use crate::{Chain, Inventory, Preferences, TaskId};
 
 /// Most tasks the report keeps.
 pub const MAX_TASKS: usize = 256;
@@ -19,6 +19,7 @@ pub const MAX_TASKS: usize = 256;
 struct State {
     chains: BTreeMap<TaskId, Chain>,
     inventory: Option<Inventory>,
+    preferences: Option<Preferences>,
     rocm: Option<crate::rocm::Runtime>,
 }
 
@@ -41,6 +42,12 @@ pub fn publish_inventory(inventory: Inventory) {
     state().write().unwrap_or_else(PoisonError::into_inner).inventory = Some(inventory);
 }
 
+/// Records the user's device choices the routes were made with (they apply from the start of the
+/// process; Settings shows when the saved ones differ).
+pub fn publish_preferences(preferences: Preferences) {
+    state().write().unwrap_or_else(PoisonError::into_inner).preferences = Some(preferences);
+}
+
 /// Records the ROCm runtime found (read-only probe, `crate::rocm`).
 pub fn publish_rocm(runtime: crate::rocm::Runtime) {
     state().write().unwrap_or_else(PoisonError::into_inner).rocm = Some(runtime);
@@ -55,6 +62,8 @@ pub struct Snapshot {
     pub inventory: Option<Inventory>,
     /// The vendor-neutrality report of the workspace.
     pub coverage: Vec<crate::Coverage>,
+    /// The device choices the routes were made with, `None` before anything was routed.
+    pub preferences: Option<Preferences>,
     /// The ROCm runtime found, `None` before it was probed; with the AMD assessment.
     pub rocm: Option<crate::rocm::Runtime>,
     pub amd: Option<crate::rocm::Assessment>,
@@ -67,7 +76,14 @@ pub fn snapshot() -> Snapshot {
         (Some(inv), Some(rt)) => Some(crate::rocm::assess(inv, rt)),
         _ => None,
     };
-    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage(), rocm: s.rocm.clone(), amd }
+    Snapshot {
+        chains: s.chains.values().cloned().collect(),
+        inventory: s.inventory.clone(),
+        coverage: crate::coverage(),
+        preferences: s.preferences.clone(),
+        rocm: s.rocm.clone(),
+        amd,
+    }
 }
 
 #[cfg(test)]
