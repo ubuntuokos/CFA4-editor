@@ -6129,3 +6129,23 @@ export.summary	Low	төмен
 	Clamp	Шектеу
 	Wrap	Айналдыру
 	Transparent	Мөлдір
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	ұзақтыққа жақын
+	whole sentences	толық сөйлемдер
+	few pauses	кідіріс аз
+	lively	жанды
+	keywords	кілт сөздер
+	Keywords (optional)	Кілт сөздер (міндетті емес)
+	Find Clips	Клиптерді табу
+	Find stretches of this length in what is said (transcribes the clip first)	Айтылғаннан осы ұзақтықтағы үзінділерді іздейді (алдымен клипті транскрипциялайды)
+	Clip Suggestions	Клип ұсыныстары
+	Play	Ойнату
+	Use This Clip	Осы клипті пайдалану
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Жылдам клиптен тек осы үзіндіні қалдыру (Болдырмау қалғанын қайтарады)
+	{count} suggestions	Ұсыныстар: {count}
+	No stretch of this length was found: try another length	Осы ұзақтықтағы үзінді табылмады: басқа ұзақтықты көріңіз
+	Looking for clips…	Клиптер ізделуде…
+	Clip kept. Undo brings the whole video back.	Клип қалдырылды. Болдырмау бүкіл бейнені қайтарады.
+	The clip changed: find clips again	Клип өзгерді: клиптерді қайта іздеңіз
+	Suggest Quick Clips	Жылдам клиптерді ұсыну
+	Use Clip Suggestion	Клип ұсынысын пайдалану

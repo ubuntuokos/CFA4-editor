@@ -6129,3 +6129,23 @@ export.summary	Low	nizak
 	Clamp	Ograniči
 	Wrap	Omotaj
 	Transparent	Providno
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blizu dužine
+	whole sentences	cele rečenice
+	few pauses	malo pauza
+	lively	živahno
+	keywords	ključne reči
+	Keywords (optional)	Ključne reči (opciono)
+	Find Clips	Pronađi klipove
+	Find stretches of this length in what is said (transcribes the clip first)	Traži delove ove dužine u izgovorenom (prvo transkribuje klip)
+	Clip Suggestions	Predlozi klipova
+	Play	Pusti
+	Use This Clip	Koristi ovaj klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Zadrži samo ovaj deo brzog klipa (Opozovi vraća ostatak)
+	{count} suggestions	Predlozi: {count}
+	No stretch of this length was found: try another length	Nije pronađen deo ove dužine: probajte drugu dužinu
+	Looking for clips…	Traženje klipova…
+	Clip kept. Undo brings the whole video back.	Klip je zadržan. Opozovi vraća ceo video.
+	The clip changed: find clips again	Klip se promenio: ponovo potražite klipove
+	Suggest Quick Clips	Predloži brze klipove
+	Use Clip Suggestion	Koristi predlog klipa

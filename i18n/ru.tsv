@@ -6110,3 +6110,23 @@
 	Clamp	Ограничить
 	Wrap	Обернуть
 	Transparent	Прозрачный
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близко к длительности
+	whole sentences	целые предложения
+	few pauses	мало пауз
+	lively	живо
+	keywords	ключевые слова
+	Keywords (optional)	Ключевые слова (необязательно)
+	Find Clips	Найти клипы
+	Find stretches of this length in what is said (transcribes the clip first)	Ищет фрагменты такой длительности в сказанном (сначала расшифровывает клип)
+	Clip Suggestions	Предложения клипов
+	Play	Воспроизвести
+	Use This Clip	Использовать этот клип
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Оставить только этот фрагмент быстрого клипа (Отмена вернёт остальное)
+	{count} suggestions	Предложений: {count}
+	No stretch of this length was found: try another length	Фрагмент такой длительности не найден: попробуйте другую длительность
+	Looking for clips…	Поиск клипов…
+	Clip kept. Undo brings the whole video back.	Клип оставлен. Отмена вернёт всё видео.
+	The clip changed: find clips again	Клип изменился: найдите клипы заново
+	Suggest Quick Clips	Предложить быстрые клипы
+	Use Clip Suggestion	Использовать предложенный клип

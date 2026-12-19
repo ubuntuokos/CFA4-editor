@@ -6129,3 +6129,23 @@ export.summary	Low	lav
 	Clamp	Fastlås
 	Wrap	Ombryd
 	Transparent	Gennemsigtig
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	tæt på længden
+	whole sentences	hele sætninger
+	few pauses	få pauser
+	lively	livlig
+	keywords	nøgleord
+	Keywords (optional)	Nøgleord (valgfrit)
+	Find Clips	Find klip
+	Find stretches of this length in what is said (transcribes the clip first)	Finder afsnit af denne længde i det, der bliver sagt (transskriberer klippet først)
+	Clip Suggestions	Klipforslag
+	Play	Afspil
+	Use This Clip	Brug dette klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behold kun dette afsnit af hurtigklippet (Fortryd henter resten tilbage)
+	{count} suggestions	{count} forslag
+	No stretch of this length was found: try another length	Der blev ikke fundet et afsnit af denne længde: prøv en anden længde
+	Looking for clips…	Søger efter klip…
+	Clip kept. Undo brings the whole video back.	Klippet er beholdt. Fortryd henter hele videoen tilbage.
+	The clip changed: find clips again	Klippet er ændret: søg efter klip igen
+	Suggest Quick Clips	Foreslå hurtigklip
+	Use Clip Suggestion	Brug klipforslag

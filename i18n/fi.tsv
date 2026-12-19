@@ -6129,3 +6129,23 @@ export.summary	Low	matala
 	Clamp	Rajoita
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	lähellä pituutta
+	whole sentences	kokonaiset lauseet
+	few pauses	vähän taukoja
+	lively	eloisa
+	keywords	avainsanat
+	Keywords (optional)	Avainsanat (valinnainen)
+	Find Clips	Etsi leikkeet
+	Find stretches of this length in what is said (transcribes the clip first)	Etsii tämän pituisia jaksoja puheesta (litteroi leikkeen ensin)
+	Clip Suggestions	Leike-ehdotukset
+	Play	Toista
+	Use This Clip	Käytä tätä leikettä
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Säilytä pikaleikkeestä vain tämä jakso (Kumoa palauttaa loput)
+	{count} suggestions	{count} ehdotusta
+	No stretch of this length was found: try another length	Tämän pituista jaksoa ei löytynyt: kokeile toista pituutta
+	Looking for clips…	Etsitään leikkeitä…
+	Clip kept. Undo brings the whole video back.	Leike säilytettiin. Kumoa palauttaa koko videon.
+	The clip changed: find clips again	Leike muuttui: etsi leikkeet uudelleen
+	Suggest Quick Clips	Ehdota pikaleikkeitä
+	Use Clip Suggestion	Käytä leike-ehdotusta

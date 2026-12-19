@@ -6115,3 +6115,23 @@ export.summary	Low	తక్కువ
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	ముఖ మోడల్ ({kb} KB, {licence}) డౌన్‌లోడ్ కాలేదు: లైసెన్స్ చదివి, అంగీకరించి, డౌన్‌లోడ్ చేయండి.
 	Downloading the face model…	ముఖ మోడల్ డౌన్‌లోడ్ అవుతోంది…
 	The face model was downloaded.	ముఖ మోడల్ డౌన్‌లోడ్ అయింది.
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	పొడవుకు దగ్గరగా
+	whole sentences	పూర్తి వాక్యాలు
+	few pauses	తక్కువ విరామాలు
+	lively	ఉత్సాహంగా
+	keywords	కీలక పదాలు
+	Keywords (optional)	కీలక పదాలు (ఐచ్ఛికం)
+	Find Clips	క్లిప్‌లను కనుగొను
+	Find stretches of this length in what is said (transcribes the clip first)	చెప్పిన దానిలో ఈ పొడవు గల భాగాలను వెతుకుతుంది (ముందుగా క్లిప్‌ను లిప్యంతరీకరిస్తుంది)
+	Clip Suggestions	క్లిప్ సూచనలు
+	Play	ప్లే చేయి
+	Use This Clip	ఈ క్లిప్‌ను ఉపయోగించు
+	Keep only this stretch of the quick clip (Undo brings the rest back)	త్వరిత క్లిప్‌లో ఈ భాగాన్ని మాత్రమే ఉంచు (రద్దు చేయడం మిగతాది తిరిగి తెస్తుంది)
+	{count} suggestions	{count} సూచనలు
+	No stretch of this length was found: try another length	ఈ పొడవు గల భాగం కనబడలేదు: వేరే పొడవు ప్రయత్నించండి
+	Looking for clips…	క్లిప్‌ల కోసం వెతుకుతోంది…
+	Clip kept. Undo brings the whole video back.	క్లిప్ ఉంచబడింది. రద్దు చేయడం మొత్తం వీడియోను తిరిగి తెస్తుంది.
+	The clip changed: find clips again	క్లిప్ మారింది: మళ్లీ క్లిప్‌లను వెతకండి
+	Suggest Quick Clips	త్వరిత క్లిప్‌లను సూచించు
+	Use Clip Suggestion	క్లిప్ సూచనను ఉపయోగించు

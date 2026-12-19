@@ -6135,3 +6135,23 @@
 	Clamp	Batasi
 	Wrap	Bungkus
 	Transparent	Transparan
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	mendekati durasi
+	whole sentences	kalimat utuh
+	few pauses	sedikit jeda
+	lively	hidup
+	keywords	kata kunci
+	Keywords (optional)	Kata kunci (opsional)
+	Find Clips	Cari klip
+	Find stretches of this length in what is said (transcribes the clip first)	Mencari bagian dengan durasi ini dalam ucapan (mentranskripsi klip terlebih dahulu)
+	Clip Suggestions	Saran klip
+	Play	Putar
+	Use This Clip	Gunakan klip ini
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Simpan hanya bagian ini dari klip cepat (Urungkan mengembalikan sisanya)
+	{count} suggestions	{count} saran
+	No stretch of this length was found: try another length	Tidak ada bagian dengan durasi ini: coba durasi lain
+	Looking for clips…	Mencari klip…
+	Clip kept. Undo brings the whole video back.	Klip disimpan. Urungkan mengembalikan seluruh video.
+	The clip changed: find clips again	Klip berubah: cari klip lagi
+	Suggest Quick Clips	Sarankan klip cepat
+	Use Clip Suggestion	Gunakan saran klip

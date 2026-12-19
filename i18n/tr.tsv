@@ -6128,3 +6128,23 @@ export.summary	Low	düşük
 	Clamp	Sınırla
 	Wrap	Sar
 	Transparent	Saydam
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	süreye yakın
+	whole sentences	tam cümleler
+	few pauses	az duraklama
+	lively	canlı
+	keywords	anahtar sözcükler
+	Keywords (optional)	Anahtar sözcükler (isteğe bağlı)
+	Find Clips	Klip bul
+	Find stretches of this length in what is said (transcribes the clip first)	Söylenenlerde bu uzunlukta bölümler arar (önce klibi yazıya döker)
+	Clip Suggestions	Klip önerileri
+	Play	Oynat
+	Use This Clip	Bu klibi kullan
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Hızlı klipten yalnızca bu bölümü tut (Geri al gerisini geri getirir)
+	{count} suggestions	{count} öneri
+	No stretch of this length was found: try another length	Bu uzunlukta bölüm bulunamadı: başka bir uzunluk deneyin
+	Looking for clips…	Klipler aranıyor…
+	Clip kept. Undo brings the whole video back.	Klip tutuldu. Geri al tüm videoyu geri getirir.
+	The clip changed: find clips again	Klip değişti: klipleri yeniden arayın
+	Suggest Quick Clips	Hızlı klip öner
+	Use Clip Suggestion	Klip önerisini kullan

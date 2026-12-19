@@ -55,7 +55,11 @@ checks it, the video stretched, or the original timing; `quickClip.fitToClip`). 
 transcribes the quick clip's sound (after the speech model's licence and download, as Transcribe) and makes
 captions in a phone-readable style (white or yellow with an outline, or white on a dark box), sized so a full line
 fits and placed above every platform's covered bottom; the style can be changed later and a caption's text
-edited (`quickClip.captions`, `quickClip.captionStyle`, `captions.setText`). F2's framing is on the Trim step:
+edited (`quickClip.captions`, `quickClip.captionStyle`, `captions.setText`). F3 adds Clip Suggestions to the Trim step: Find Clips
+transcribes the sound that has no transcript yet (after the speech model's licence and download) and lists stretches of
+the chosen length (30, 15 or 60 s, optional keywords) with their score and why; Play plays one in the monitor without
+changing anything, and Use This Clip keeps only that stretch in one undo step (`quickClip.suggestClips`,
+`quickClip.applySuggestion`). F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a

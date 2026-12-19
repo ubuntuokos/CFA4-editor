@@ -6132,3 +6132,23 @@
 	Clamp	Limiter
 	Wrap	Boucler
 	Transparent	Transparent
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	proche de la durée
+	whole sentences	phrases entières
+	few pauses	peu de pauses
+	lively	dynamique
+	keywords	mots-clés
+	Keywords (optional)	Mots-clés (facultatif)
+	Find Clips	Trouver des clips
+	Find stretches of this length in what is said (transcribes the clip first)	Cherche des passages de cette durée dans ce qui est dit (transcrit d’abord le clip)
+	Clip Suggestions	Suggestions de clips
+	Play	Lire
+	Use This Clip	Utiliser ce clip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Ne garder que ce passage du clip rapide (Annuler rétablit le reste)
+	{count} suggestions	{count} suggestions
+	No stretch of this length was found: try another length	Aucun passage de cette durée : essayez une autre durée
+	Looking for clips…	Recherche de clips…
+	Clip kept. Undo brings the whole video back.	Clip conservé. Annuler rétablit toute la vidéo.
+	The clip changed: find clips again	Le clip a changé : cherchez de nouveau des clips
+	Suggest Quick Clips	Suggérer des clips rapides
+	Use Clip Suggestion	Utiliser la suggestion de clip

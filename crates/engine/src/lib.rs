@@ -95,6 +95,7 @@ pub mod quick_clip;
 pub mod quick_clip_captions;
 pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
+pub mod quick_clip_suggest;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -1804,6 +1805,8 @@ mod quick_clip_captions_tests;
 mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_reframe_tests;
+#[cfg(test)]
+mod quick_clip_suggest_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]

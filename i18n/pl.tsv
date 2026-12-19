@@ -6127,3 +6127,23 @@ export.summary	Low	niska
 	Clamp	Ogranicz
 	Wrap	Zawiń
 	Transparent	Przezroczysty
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blisko długości
+	whole sentences	całe zdania
+	few pauses	mało pauz
+	lively	żywe
+	keywords	słowa kluczowe
+	Keywords (optional)	Słowa kluczowe (opcjonalnie)
+	Find Clips	Znajdź klipy
+	Find stretches of this length in what is said (transcribes the clip first)	Szuka fragmentów tej długości w tym, co zostało powiedziane (najpierw transkrybuje klip)
+	Clip Suggestions	Propozycje klipów
+	Play	Odtwórz
+	Use This Clip	Użyj tego klipu
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Zachowaj tylko ten fragment szybkiego klipu (Cofnij przywraca resztę)
+	{count} suggestions	Propozycje: {count}
+	No stretch of this length was found: try another length	Nie znaleziono fragmentu tej długości: spróbuj innej długości
+	Looking for clips…	Szukanie klipów…
+	Clip kept. Undo brings the whole video back.	Klip zachowany. Cofnij przywraca cały film.
+	The clip changed: find clips again	Klip się zmienił: wyszukaj klipy ponownie
+	Suggest Quick Clips	Zaproponuj szybkie klipy
+	Use Clip Suggestion	Użyj propozycji klipu

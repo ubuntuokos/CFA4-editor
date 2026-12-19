@@ -6130,3 +6130,23 @@ export.summary	Low	დაბალი
 	Clamp	შეზღუდვა
 	Wrap	გადატარება
 	Transparent	გამჭვირვალე
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	სიგრძესთან ახლოს
+	whole sentences	მთლიანი წინადადებები
+	few pauses	ცოტა პაუზა
+	lively	ცოცხალი
+	keywords	საკვანძო სიტყვები
+	Keywords (optional)	საკვანძო სიტყვები (არასავალდებულო)
+	Find Clips	კლიპების პოვნა
+	Find stretches of this length in what is said (transcribes the clip first)	ეძებს ამ სიგრძის მონაკვეთებს ნათქვამში (ჯერ კლიპს ტრანსკრიბირებს)
+	Clip Suggestions	კლიპების შეთავაზებები
+	Play	დაკვრა
+	Use This Clip	ამ კლიპის გამოყენება
+	Keep only this stretch of the quick clip (Undo brings the rest back)	სწრაფი კლიპიდან მხოლოდ ამ მონაკვეთის დატოვება (გაუქმება დანარჩენს დააბრუნებს)
+	{count} suggestions	შეთავაზებები: {count}
+	No stretch of this length was found: try another length	ამ სიგრძის მონაკვეთი ვერ მოიძებნა: სცადეთ სხვა სიგრძე
+	Looking for clips…	კლიპების ძებნა…
+	Clip kept. Undo brings the whole video back.	კლიპი დარჩა. გაუქმება მთელ ვიდეოს დააბრუნებს.
+	The clip changed: find clips again	კლიპი შეიცვალა: კლიპები ხელახლა მოძებნეთ
+	Suggest Quick Clips	სწრაფი კლიპების შეთავაზება
+	Use Clip Suggestion	კლიპის შეთავაზების გამოყენება
