@@ -274,7 +274,14 @@ class TranscriptTab(QWidget):
 class CaptionsTab(QWidget):
     # the caption the list last brought into view as the playhead reached it (upstream #3042)
     _followed: Any = None
-    COLUMNS = (N_("#"), N_("In"), N_("Out"), N_("Speaker"), N_("Text"))
+    COLUMNS = (N_("#"), N_("In"), N_("Out"), N_("Speaker"), N_("Text"), N_("Style"), N_("Layer"), N_("Review"), N_("Lock"))
+    REVIEW = ("draft", "needsReview", "needsFix", "approved")
+    REVIEW_LABELS = {
+        "draft": N_("Draft"),
+        "needsReview": N_("Needs review"),
+        "needsFix": N_("Needs fix"),
+        "approved": N_("Approved"),
+    }
 
     def __init__(self, panel: TextPanel) -> None:
         super().__init__(panel)
@@ -329,8 +336,9 @@ class CaptionsTab(QWidget):
         self.table.setAlternatingRowColors(True)
         self.table.setWordWrap(True)
         head = self.table.horizontalHeader()
-        for i, w in enumerate((28, 84, 84, 64)):
-            self.table.setColumnWidth(i, w)
+        for i, w in enumerate((28, 84, 84, 64, 0, 70, 40, 70, 28)):
+            if w:
+                self.table.setColumnWidth(i, w)
         head.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
         self.table.itemChanged.connect(self._edited)
         self.table.itemSelectionChanged.connect(self._selected)
@@ -461,13 +469,27 @@ class CaptionsTab(QWidget):
                 bold = QFont(self.table.font())
                 bold.setBold(True)
                 for r, (n, c) in enumerate(rows):
-                    cells = (str(n + 1), str(c.get("in") or ""), str(c.get("out") or ""), str(c.get("speaker") or ""), str(c.get("text") or ""))
+                    review = str(c.get("review") or "draft")
+                    cells = (
+                        str(n + 1),
+                        str(c.get("in") or ""),
+                        str(c.get("out") or ""),
+                        str(c.get("speaker") or ""),
+                        str(c.get("text") or ""),
+                        str(c.get("style") or ""),
+                        str(int(c.get("layer") or 0)),
+                        tr(self.REVIEW_LABELS.get(review, review)),
+                        "",
+                    )
                     for col, text in enumerate(cells):
                         item = QTableWidgetItem(text)
                         item.setData(ID_ROLE, c.get("id"))
                         flags = Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
-                        if col in (1, 2, 4):
+                        if col in (1, 2, 4, 5, 6):
                             flags |= Qt.ItemFlag.ItemIsEditable
+                        if col == 8:
+                            flags |= Qt.ItemFlag.ItemIsUserCheckable
+                            item.setCheckState(Qt.CheckState.Checked if c.get("editLock") else Qt.CheckState.Unchecked)
                         item.setFlags(flags)
                         if col == 1:
                             item.setForeground(theme.current().c("hot_text"))
@@ -476,10 +498,13 @@ class CaptionsTab(QWidget):
                         self.table.setItem(r, col, item)
                     self.table.item(r, 0).setToolTip(tr("Go to caption"))
                 self.table.resizeRowsToContents()
+                # selecting rows must not scroll the list: _follow() alone decides that
+                scroll = self.table.verticalScrollBar().value()
                 self.table.clearSelection()
                 for r, (_n, c) in enumerate(rows):
                     if c.get("id") in sel:
                         self.table.selectRow(r) if len(sel) == 1 else self._add_row(r)
+                self.table.verticalScrollBar().setValue(scroll)
                 self.table.blockSignals(False)
                 self._follow(rows, under)
             if not rows:
@@ -569,6 +594,9 @@ class CaptionsTab(QWidget):
             self.panel.send("captions.split", {"caption": under.get("id"), "time": self.panel.playhead()})
 
     def _cell_clicked(self, row: int, col: int) -> None:
+        if col == 7:
+            self._cycle_review(row)
+            return
         if col != 0:
             return
         item = self.table.item(row, 0)
@@ -580,6 +608,22 @@ class CaptionsTab(QWidget):
             self.panel.send("captions.select", {"captions": [cid], "add": True})
         else:
             self.panel.send("captions.goTo", {"caption": cid})
+
+    def _caption_of(self, item: QTableWidgetItem | None) -> dict[str, Any] | None:
+        cid = item.data(ID_ROLE) if item is not None else None
+        return next((c for c in self.track().get("captions") or [] if c.get("id") == cid), None)
+
+    def _set_cue(self, caption: dict[str, Any], params: dict[str, Any]) -> None:
+        self.panel.send("captions.setCue", {"caption": caption.get("id"), **params})
+
+    def _cycle_review(self, row: int) -> None:
+        """A click on the Review cell steps draft → needs review → needs fix → approved."""
+        caption = self._caption_of(self.table.item(row, 7))
+        if caption is None:
+            return
+        cur = str(caption.get("review") or "draft")
+        i = self.REVIEW.index(cur) if cur in self.REVIEW else 0
+        self._set_cue(caption, {"review": self.REVIEW[(i + 1) % len(self.REVIEW)]})
 
     def _selected(self) -> None:
         if self._filling:
@@ -597,7 +641,21 @@ class CaptionsTab(QWidget):
             return
         text = item.text()
         col = item.column()
-        if col == 4 and text != caption.get("text"):
+        if col == 5 and text.strip() != str(caption.get("style") or ""):
+            self._set_cue(caption, {"style": text.strip() or None})
+        elif col == 6:
+            try:
+                layer = int(text.strip())
+            except ValueError:
+                self._fill()
+                return
+            if layer != int(caption.get("layer") or 0):
+                self._set_cue(caption, {"layer": layer})
+        elif col == 8:
+            on = item.checkState() == Qt.CheckState.Checked
+            if on != bool(caption.get("editLock")):
+                self._set_cue(caption, {"editLock": on})
+        elif col == 4 and text != caption.get("text"):
             self.panel.send("captions.setText", {"caption": cid, "text": text})
         elif col in (1, 2) and text.strip() != caption.get("in" if col == 1 else "out"):
             self.panel.send("captions.setTimes", {"caption": cid, "startTimecode" if col == 1 else "endTimecode": text.strip()})

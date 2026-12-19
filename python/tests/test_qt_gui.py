@@ -11042,6 +11042,18 @@ def test_text_panel(app, tmp_path: Path):
         QtTest.QTest.keyClicks(editor, "Hello captions")
         QtTest.QTest.keyClick(editor, QtCore.Qt.Key.Key_Return)
         assert wait_until(app, lambda: [c.get("text") for c in captions()] == ["Hello captions"], 10_000), captions()
+        # F3.1: style, layer, review state and edit lock columns
+        assert [table.horizontalHeaderItem(i).text() for i in range(5, 9)] == ["Style", "Layer", "Review", "Lock"]
+        assert table.item(0, 6).text() == "0" and table.item(0, 7).text() == "Draft"
+        tp.captions._cell_clicked(0, 7)
+        assert wait_until(app, lambda: captions()[0].get("review") == "needsReview", 10_000), captions()
+        assert wait_until(app, lambda: table.item(0, 7).text() == "Needs review", 10_000)
+        table.item(0, 6).setText("3")
+        assert wait_until(app, lambda: captions()[0].get("layer") == 3, 10_000), captions()
+        table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Checked)
+        assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
+        table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
+        assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
         tp.captions.search.setText("nothing like it")
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()
