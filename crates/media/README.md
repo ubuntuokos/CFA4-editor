@@ -38,3 +38,11 @@ the MPF index, the XMP GContainer directory and the version-only ISO block, laid
 `jpeg_mpf` muxer and Ultra HDR v1.1 expect. `cfa4-export` (`still_gainmap.rs`) computes the SDR base
 and the gain map for File ▸ Export ▸ Frame, „JPEG + gain map (Ultra HDR)”; its output is checked by our
 reader and by FFmpeg (`crates/export/tests/ultrahdr_oracle.rs`).
+
+## BWF / ADM chunks (`adm.rs`)
+
+`adm::read` and `adm::write` carry the `chna` and `axml` chunks of a WAV file as laid out in
+ITU-R BS.2088-2 (11/2025), §5 (`axml`) and §8 (`chna`; the 40-byte `audioID` structure, `ckSize = 4 + 40 N`).
+Reading accepts RIFF, RF64 and BW64 (sizes from `ds64`), writing produces 32-bit RIFF only. The XML itself
+(ITU-R BS.2076, the Audio Definition Model) is carried as text and not interpreted; the `bxml` and `sxml`
+chunks and Dolby Atmos specifics are out of scope. Plan: CFA4-SMPTE-GAP-002, chapter B, SZ-E (E1).
