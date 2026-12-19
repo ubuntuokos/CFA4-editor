@@ -6234,3 +6234,6 @@
 	Tile Height	平铺高度
 	Tile Width	平铺宽度
 	Set Caption Style/Layer/Review/Lock	设置字幕样式/图层/审阅/锁定
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短视频制作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 编辑器的快速模式，在一个窗口中制作竖屏短视频

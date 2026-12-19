@@ -6243,3 +6243,6 @@
 	Tile Height	Tinggi ubin
 	Tile Width	Lebar ubin
 	Set Caption Style/Layer/Review/Lock	Atur gaya/lapisan/tinjauan/kunci teks
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Pembuat Video Pendek
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Buat video vertikal pendek dalam satu jendela dengan mode cepat editor CFA4 Qt

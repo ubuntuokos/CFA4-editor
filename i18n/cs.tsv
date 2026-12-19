@@ -6235,3 +6235,6 @@ export.summary	Low	nízká
 	Tile Height	Výška dlaždice
 	Tile Width	Šířka dlaždice
 	Set Caption Style/Layer/Review/Lock	Nastavit styl/vrstvu/kontrolu/zámek titulku
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Tvůrce krátkých videí
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Krátké svislé video v jednom okně v rychlém režimu editoru CFA4 Qt

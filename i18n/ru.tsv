@@ -6218,3 +6218,6 @@
 	Tile Height	Высота плитки
 	Tile Width	Ширина плитки
 	Set Caption Style/Layer/Review/Lock	Задать стиль/слой/проверку/блокировку субтитра
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Создание коротких видео
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Создание короткого вертикального видео в одном окне в быстром режиме редактора CFA4 Qt

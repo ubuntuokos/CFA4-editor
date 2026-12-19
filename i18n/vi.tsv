@@ -6235,3 +6235,6 @@ export.summary	Low	thấp
 	Tile Height	Chiều cao ô lát
 	Tile Width	Chiều rộng ô lát
 	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Trình tạo video ngắn
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Tạo video dọc ngắn trong một cửa sổ bằng chế độ nhanh của trình chỉnh sửa CFA4 Qt

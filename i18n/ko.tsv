@@ -6229,3 +6229,6 @@
 	Tile Height	타일 높이
 	Tile Width	타일 너비
 	Set Caption Style/Layer/Review/Lock	자막 스타일/레이어/검토/잠금 설정
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	숏폼 동영상 제작기
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt 편집기의 빠른 모드로 하나의 창에서 짧은 세로 동영상을 만듭니다

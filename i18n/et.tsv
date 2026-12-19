@@ -6237,3 +6237,6 @@ export.summary	Low	madal
 	Tile Height	Plaadi kõrgus
 	Tile Width	Plaadi laius
 	Set Caption Style/Layer/Review/Lock	Määra subtiitri stiil/kiht/ülevaatus/lukk
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Lühivideote looja
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Loo lühike püstvideo ühes aknas CFA4 Qt redaktori kiirrežiimis

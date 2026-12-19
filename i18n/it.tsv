@@ -6235,3 +6235,6 @@
 	Tile Height	Altezza del mosaico
 	Tile Width	Larghezza del mosaico
 	Set Caption Style/Layer/Review/Lock	Imposta stile/livello/revisione/blocco del sottotitolo
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Creatore di video brevi
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Crea un breve video verticale in un’unica finestra con la modalità rapida dell’editor CFA4 Qt

@@ -6234,3 +6234,6 @@ export.summary	Low	低
 	Tile Height	拼貼高度
 	Tile Width	拼貼寬度
 	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短影片製作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 編輯器的快速模式，在單一視窗中製作直式短影片

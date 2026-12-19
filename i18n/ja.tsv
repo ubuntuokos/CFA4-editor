@@ -6244,3 +6244,6 @@
 	Output Height	出力の高さ
 	Mirror Edges	エッジをミラー
 	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	ショート動画作成
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt エディターのクイックモードで、短い縦型動画を1つのウィンドウで作成します

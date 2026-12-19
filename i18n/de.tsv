@@ -6243,3 +6243,6 @@
 	Tile Height	Kachelhöhe
 	Tile Width	Kachelbreite
 	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kurzvideo-Ersteller
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Ein kurzes Hochformatvideo in einem Fenster mit dem Schnellmodus des CFA4-Qt-Editors erstellen
