@@ -6107,3 +6107,6 @@ export.summary	Low	låg
 	Size check	Storlekskontroll
 	I allow this one request	Jag tillåter just den här begäran
 	Approval is not connected yet; nothing is sent.	Godkännandet är inte anslutet än; ingenting skickas.
+	The called address, with the video address inside it	Den anropade adressen med videons adress inbäddad
+	This computer's IP address	Den här datorns IP-adress
+	The program name (User-Agent: CFA4)	Programnamnet (User-Agent: CFA4)

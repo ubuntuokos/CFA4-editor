@@ -6103,3 +6103,6 @@ export.summary	Low	తక్కువ
 	Size check	పరిమాణ తనిఖీ
 	I allow this one request	ఈ ఒక్క అభ్యర్థనను అనుమతిస్తున్నాను
 	Approval is not connected yet; nothing is sent.	ఆమోదం ఇంకా అనుసంధానించబడలేదు; ఏదీ పంపబడదు.
+	The called address, with the video address inside it	పిలిచే చిరునామా, అందులో వీడియో చిరునామాతో సహా
+	This computer's IP address	ఈ కంప్యూటర్ యొక్క IP చిరునామా
+	The program name (User-Agent: CFA4)	ప్రోగ్రామ్ పేరు (User-Agent: CFA4)

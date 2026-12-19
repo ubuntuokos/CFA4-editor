@@ -6385,3 +6385,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	shared	megosztott
 	Name of the search	A keresés neve
 	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
+	The called address, with the video address inside it	A hívott cím, benne a videó címével
+	This computer's IP address	A számítógép IP-címe
+	The program name (User-Agent: CFA4)	A program neve (User-Agent: CFA4)

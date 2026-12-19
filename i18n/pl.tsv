@@ -6105,3 +6105,6 @@ export.summary	Low	niska
 	Size check	Sprawdzenie rozmiaru
 	I allow this one request	Zezwalam na to jedno żądanie
 	Approval is not connected yet; nothing is sent.	Zatwierdzanie nie jest jeszcze podłączone; nic nie jest wysyłane.
+	The called address, with the video address inside it	Wywoływany adres z zawartym w nim adresem wideo
+	This computer's IP address	Adres IP tego komputera
+	The program name (User-Agent: CFA4)	Nazwa programu (User-Agent: CFA4)

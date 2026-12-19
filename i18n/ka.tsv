@@ -6108,3 +6108,6 @@ export.summary	Low	დაბალი
 	Size check	ზომის შემოწმება
 	I allow this one request	ვუშვებ ამ ერთ მოთხოვნას
 	Approval is not connected yet; nothing is sent.	დამტკიცება ჯერ არ არის დაკავშირებული; არაფერი იგზავნება.
+	The called address, with the video address inside it	გამოძახებული მისამართი, რომელშიც ვიდეოს მისამართია
+	This computer's IP address	ამ კომპიუტერის IP მისამართი
+	The program name (User-Agent: CFA4)	პროგრამის სახელი (User-Agent: CFA4)

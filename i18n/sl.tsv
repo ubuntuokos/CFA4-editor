@@ -6108,3 +6108,6 @@ export.summary	Low	nizka
 	Size check	Preverjanje velikosti
 	I allow this one request	Dovolim to eno zahtevo
 	Approval is not connected yet; nothing is sent.	Odobritev še ni povezana; nič se ne pošlje.
+	The called address, with the video address inside it	Klicani naslov z naslovom videa v njem
+	This computer's IP address	IP-naslov tega računalnika
+	The program name (User-Agent: CFA4)	Ime programa (User-Agent: CFA4)

@@ -6106,3 +6106,6 @@ export.summary	Low	düşük
 	Size check	Boyut denetimi
 	I allow this one request	Bu tek isteğe izin veriyorum
 	Approval is not connected yet; nothing is sent.	Onay henüz bağlanmadı; hiçbir şey gönderilmez.
+	The called address, with the video address inside it	Çağrılan adres, içinde videonun adresiyle
+	This computer's IP address	Bu bilgisayarın IP adresi
+	The program name (User-Agent: CFA4)	Program adı (User-Agent: CFA4)

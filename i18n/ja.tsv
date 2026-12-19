@@ -6114,3 +6114,6 @@
 	Size check	サイズの確認
 	I allow this one request	このリクエスト1件を許可する
 	Approval is not connected yet; nothing is sent.	承認はまだ接続されていません。何も送信されません。
+	The called address, with the video address inside it	呼び出すアドレス（動画のアドレスを含む）
+	This computer's IP address	このコンピューターのIPアドレス
+	The program name (User-Agent: CFA4)	プログラム名 (User-Agent: CFA4)

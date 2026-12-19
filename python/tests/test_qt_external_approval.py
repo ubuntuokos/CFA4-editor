@@ -24,7 +24,7 @@ INFO: dict[str, Any] = {
     "purpose": "oembed",
     "url": "https://example.org/oembed?url=https%3A%2F%2Fexample.org%2Fv%2F1",
     "host": "example.org",
-    "leaves_machine": ["the called address", "this machine's IP address", "User-Agent: CFA4/0"],
+    "leaves_machine": ["url", "ip", "user_agent", "unknown"],
     "max_bytes": 1048576,
     "licence_note": "see the provider",
     "tos_source": "https://example.org/terms",
@@ -71,7 +71,9 @@ def test_rows_show_what_leaves_and_the_limit() -> None:
     labelled = dict(rows(INFO))
     assert "Example (oembed:example)" in labelled["Provider"]
     assert labelled["Address called"] == INFO["url"]
-    assert "this machine's IP address" in labelled["Leaves this computer"]
+    assert "IP address" in labelled["Leaves this computer"]
+    assert "unknown" not in labelled["Leaves this computer"]
+    assert labelled["Leaves this computer"].count("\n") == 2
     assert labelled["Size limit"] == "1 MiB"
     assert "Size reported" not in labelled
     assert labelled["Target"] == "Only project metadata"

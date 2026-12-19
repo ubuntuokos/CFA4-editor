@@ -6107,3 +6107,6 @@ export.summary	Low	madal
 	Size check	Suuruse kontroll
 	I allow this one request	Luban selle ühe päringu
 	Approval is not connected yet; nothing is sent.	Kinnitus pole veel ühendatud; midagi ei saadeta.
+	The called address, with the video address inside it	Kutsutav aadress koos selles oleva video aadressiga
+	This computer's IP address	Selle arvuti IP-aadress
+	The program name (User-Agent: CFA4)	Programmi nimi (User-Agent: CFA4)

@@ -21,6 +21,11 @@ from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFormLayout, QLabel, QP
 
 from .i18n import N_, fmt, tr
 
+LEAVES = {
+    "url": N_("The called address, with the video address inside it"),
+    "ip": N_("This computer's IP address"),
+    "user_agent": N_("The program name (User-Agent: CFA4)"),
+}
 PURPOSES = {"oembed": N_("Metadata (oEmbed)"), "probe": N_("Size check"), "download": N_("Download")}
 
 
@@ -48,7 +53,10 @@ def rows(info: dict[str, Any]) -> list[tuple[str, str]]:
         (tr("Purpose"), tr(PURPOSES.get(str(info.get("purpose")), str(info.get("purpose") or "")))),
         (tr("Address called"), str(info.get("url") or "")),
         (tr("Host"), str(info.get("host") or "")),
-        (tr("Leaves this computer"), "\n".join(str(x) for x in leaves) if isinstance(leaves, list) else ""),
+        (
+            tr("Leaves this computer"),
+            "\n".join(tr(LEAVES[x]) for x in leaves if x in LEAVES) if isinstance(leaves, list) else "",
+        ),
         (tr("Size limit"), size_text(info.get("max_bytes"))),
     ]
     if info.get("content_length") is not None:

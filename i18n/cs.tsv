@@ -6105,3 +6105,6 @@ export.summary	Low	nízká
 	Size check	Kontrola velikosti
 	I allow this one request	Povoluji tento jeden požadavek
 	Approval is not connected yet; nothing is sent.	Schválení zatím není připojeno; nic se neodesílá.
+	The called address, with the video address inside it	Volaná adresa s adresou videa uvnitř
+	This computer's IP address	IP adresa tohoto počítače
+	The program name (User-Agent: CFA4)	Název programu (User-Agent: CFA4)

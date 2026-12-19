@@ -6103,3 +6103,6 @@
 	Size check	大小检查
 	I allow this one request	我允许这一个请求
 	Approval is not connected yet; nothing is sent.	审批尚未接入；不会发送任何内容。
+	The called address, with the video address inside it	调用的地址（其中包含视频地址）
+	This computer's IP address	此计算机的 IP 地址
+	The program name (User-Agent: CFA4)	程序名称 (User-Agent: CFA4)

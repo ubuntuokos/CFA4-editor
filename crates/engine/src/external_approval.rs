@@ -20,7 +20,8 @@ pub const MAX_PENDING: usize = 16;
 /// The most single-use grants kept (the oldest is dropped).
 pub const MAX_GRANTS: usize = 16;
 const MAX_TEXT: usize = 500;
-const MAX_LINES: usize = 8;
+/// The codes `leaves_machine` may hold.
+pub const LEAVES: [&str; 3] = ["url", "ip", "user_agent"];
 
 /// Where the result goes.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -44,8 +45,9 @@ pub struct ApprovalInfo {
     /// The exact address that is called.
     pub url: String,
     pub host: String,
-    /// What leaves the machine: the called address with the encoded video address, the machine's
-    /// IP address, the `User-Agent`.
+    /// What leaves the machine, as codes from [`LEAVES`] (`url`: the called address with the
+    /// encoded video address, `ip`: the machine's IP address, `user_agent`: the program name). The
+    /// window turns each code into a translated sentence; the engine sends no prose.
     pub leaves_machine: Vec<String>,
     /// The upper limit of the answer (oEmbed) or the download.
     pub max_bytes: u64,
@@ -84,8 +86,8 @@ impl ApprovalInfo {
         if authority.contains('@') || self.host.is_empty() {
             return Err("url must not carry user information and host must be set".into());
         }
-        if self.leaves_machine.len() > MAX_LINES || self.leaves_machine.iter().any(|t| !plain(t)) {
-            return Err("leaves_machine is too long".into());
+        if self.leaves_machine.len() > LEAVES.len() || self.leaves_machine.iter().any(|t| !LEAVES.contains(&t.as_str())) {
+            return Err("leaves_machine holds only the codes url, ip and user_agent".into());
         }
         if let Target::File { path } = &self.target
             && !plain(path)

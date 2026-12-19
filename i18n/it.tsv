@@ -6105,3 +6105,6 @@
 	Size check	Verifica della dimensione
 	I allow this one request	Consento questa singola richiesta
 	Approval is not connected yet; nothing is sent.	L’approvazione non è ancora collegata; non viene inviato nulla.
+	The called address, with the video address inside it	L’indirizzo richiamato, con l’indirizzo del video al suo interno
+	This computer's IP address	L’indirizzo IP di questo computer
+	The program name (User-Agent: CFA4)	Il nome del programma (User-Agent: CFA4)

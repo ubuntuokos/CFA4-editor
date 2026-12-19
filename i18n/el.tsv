@@ -6107,3 +6107,6 @@ export.summary	Low	χαμηλή
 	Size check	Έλεγχος μεγέθους
 	I allow this one request	Επιτρέπω αυτό το ένα αίτημα
 	Approval is not connected yet; nothing is sent.	Η έγκριση δεν έχει συνδεθεί ακόμη· δεν στέλνεται τίποτα.
+	The called address, with the video address inside it	Η διεύθυνση που καλείται, με τη διεύθυνση του βίντεο μέσα της
+	This computer's IP address	Η διεύθυνση IP αυτού του υπολογιστή
+	The program name (User-Agent: CFA4)	Το όνομα του προγράμματος (User-Agent: CFA4)

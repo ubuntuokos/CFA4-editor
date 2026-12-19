@@ -6112,3 +6112,6 @@
 	Size check	Größenprüfung
 	I allow this one request	Ich erlaube diese eine Anfrage
 	Approval is not connected yet; nothing is sent.	Die Freigabe ist noch nicht angebunden; es wird nichts gesendet.
+	The called address, with the video address inside it	Die aufgerufene Adresse mit der darin enthaltenen Videoadresse
+	This computer's IP address	Die IP-Adresse dieses Computers
+	The program name (User-Agent: CFA4)	Der Programmname (User-Agent: CFA4)

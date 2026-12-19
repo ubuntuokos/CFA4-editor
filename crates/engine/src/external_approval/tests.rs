@@ -9,7 +9,7 @@ fn info(id: &str) -> ApprovalInfo {
         purpose: Purpose::Oembed,
         host: "example.org".into(),
         url: "https://example.org/oembed?url=https%3A%2F%2Fexample.org%2Fv%2F1".into(),
-        leaves_machine: vec!["the called address".into(), "this machine's IP address".into(), "User-Agent: CFA4/0".into()],
+        leaves_machine: vec!["url".into(), "ip".into(), "user_agent".into()],
         max_bytes: 1 << 20,
         content_length: None,
         licence_note: Some("see the provider".into()),
@@ -106,12 +106,13 @@ fn the_queue_is_bounded_and_ids_are_unique() {
 #[test]
 fn a_malformed_request_is_not_queued() {
     let mut s = Session::default();
-    let mut bad = [info("a"), info("b"), info("c"), info("d"), info("e")];
+    let mut bad = [info("a"), info("b"), info("c"), info("d"), info("e"), info("f")];
     bad[0].url = "http://example.org/x".into();
     bad[1].url = "https://user:pw@example.org/x".into();
     bad[2].provider = "not an id".into();
     bad[3].provider_name = "line\nbreak".into();
     bad[4].request_id = String::new();
+    bad[5].leaves_machine = vec!["the called address".into()];
     for b in bad {
         assert!(s.enqueue_approval(b).is_err());
     }

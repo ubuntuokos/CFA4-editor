@@ -6104,3 +6104,6 @@ export.summary	Low	低
 	Size check	大小檢查
 	I allow this one request	我允許這一個要求
 	Approval is not connected yet; nothing is sent.	核准尚未接上；不會傳送任何內容。
+	The called address, with the video address inside it	呼叫的位址（內含影片位址）
+	This computer's IP address	此電腦的 IP 位址
+	The program name (User-Agent: CFA4)	程式名稱 (User-Agent: CFA4)

@@ -6088,3 +6088,6 @@
 	Size check	Перевірка розміру
 	I allow this one request	Дозволяю цей один запит
 	Approval is not connected yet; nothing is sent.	Підтвердження ще не підключено; нічого не надсилається.
+	The called address, with the video address inside it	Адреса виклику з адресою відео всередині
+	This computer's IP address	IP-адреса цього комп’ютера
+	The program name (User-Agent: CFA4)	Назва програми (User-Agent: CFA4)

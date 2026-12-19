@@ -6105,3 +6105,6 @@ export.summary	Low	thấp
 	Size check	Kiểm tra kích thước
 	I allow this one request	Tôi cho phép một yêu cầu này
 	Approval is not connected yet; nothing is sent.	Việc phê duyệt chưa được kết nối; không có gì được gửi.
+	The called address, with the video address inside it	Địa chỉ được gọi, kèm địa chỉ video bên trong
+	This computer's IP address	Địa chỉ IP của máy tính này
+	The program name (User-Agent: CFA4)	Tên chương trình (User-Agent: CFA4)
