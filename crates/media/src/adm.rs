@@ -214,13 +214,16 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
                     table.push(([t[0], t[1], t[2], t[3]], u64::from(le32(t, 4)) | u64::from(le32(t, 8)) << 32));
                 }
             }
-            b"chna" if out.chna.is_none() => {
+            b"chna" | b"axml" if (&id == b"chna" && out.chna.is_some()) || (&id == b"axml" && out.axml.is_some()) => {
+                return Err(bad(format_args!("more than one {:?} chunk", String::from_utf8_lossy(&id))));
+            }
+            b"chna" => {
                 if clen > CHNA_MAX {
                     return Err(bad("chna chunk is larger than 65535 structures"));
                 }
                 out.chna = Some(Chna::parse(&read_range(reader, body, clen as usize).map_err(io)?)?);
             }
-            b"axml" if out.axml.is_none() => {
+            b"axml" => {
                 if clen > AXML_MAX {
                     return Err(MediaError::Unsupported(format!("ADM: axml chunk of {clen} bytes is over the {AXML_MAX} byte limit")));
                 }
@@ -264,8 +267,11 @@ pub fn write(wav: &[u8], adm: &AdmMetadata) -> Result<Vec<u8>> {
     if wav.len() < 12 || &wav[0..4] != b"RIFF" || &wav[8..12] != b"WAVE" {
         return Err(MediaError::Unsupported("ADM: only 32-bit RIFF WAVE files can be written".into()));
     }
+    // the declared RIFF size bounds the walk, as in `read`; bytes after it are dropped
+    let limit = wav.len().min(usize::try_from(le32(wav, 4)).unwrap_or(usize::MAX).saturating_add(8));
     let mut out = wav[..12].to_vec();
     let mut pos = 12usize;
+    let (mut kept, mut seen_chna, mut seen_axml) = (0usize, false, false);
     let mut chna_done = adm.chna.is_none();
     let chna_body = adm.chna.as_ref().map(Chna::to_bytes).transpose()?;
     let emit_chna = |out: &mut Vec<u8>, done: &mut bool| -> Result<()> {
@@ -278,7 +284,7 @@ pub fn write(wav: &[u8], adm: &AdmMetadata) -> Result<Vec<u8>> {
         Ok(())
     };
     for n in 0..=MAX_CHUNKS {
-        if pos + 8 > wav.len() {
+        if pos + 8 > limit {
             break;
         }
         if n == MAX_CHUNKS {
@@ -286,19 +292,32 @@ pub fn write(wav: &[u8], adm: &AdmMetadata) -> Result<Vec<u8>> {
         }
         let id: [u8; 4] = [wav[pos], wav[pos + 1], wav[pos + 2], wav[pos + 3]];
         let clen = le32(wav, pos + 4) as usize;
-        let end = (pos + 8).checked_add(clen).filter(|&e| e <= wav.len()).ok_or_else(|| bad("chunk runs past the end of the file"))?;
-        let next = (end + (clen & 1)).min(wav.len());
+        let end = (pos + 8).checked_add(clen).filter(|&e| e <= limit).ok_or_else(|| bad("chunk runs past the end of the file"))?;
+        let next = (end + (clen & 1)).min(limit);
         match &id {
-            b"chna" | b"axml" => {}
+            b"chna" | b"axml" => {
+                let seen = if &id == b"chna" { &mut seen_chna } else { &mut seen_axml };
+                if std::mem::replace(seen, true) {
+                    return Err(bad(format_args!("more than one {:?} chunk", String::from_utf8_lossy(&id))));
+                }
+            }
             b"data" => {
                 emit_chna(&mut out, &mut chna_done)?;
                 out.extend_from_slice(&wav[pos..next]);
+                kept += 1;
             }
-            _ => out.extend_from_slice(&wav[pos..next]),
+            _ => {
+                out.extend_from_slice(&wav[pos..next]);
+                kept += 1;
+            }
         }
         pos = next;
     }
     emit_chna(&mut out, &mut chna_done)?;
+    // the retained and the new chunks together must stay within what `read` walks
+    if kept + usize::from(adm.chna.is_some()) + usize::from(adm.axml.is_some()) > MAX_CHUNKS {
+        return Err(MediaError::Unsupported(format!("ADM: the result would have more than {MAX_CHUNKS} chunks")));
+    }
     if let Some(x) = &adm.axml {
         if x.len() as u64 > AXML_MAX {
             return Err(MediaError::Unsupported(format!("ADM: axml of {} bytes is over the {AXML_MAX} byte limit", x.len())));
@@ -441,6 +460,70 @@ mod tests {
         w[4..8].copy_from_slice(&n.to_le_bytes());
         assert!(read_bytes(&w).is_err());
         assert!(write(&w, &adm()).is_err());
+    }
+
+    #[test]
+    fn second_review_findings() {
+        // a second chna or axml is an error in read and write, not a silent skip
+        let once = write(&wav(), &adm()).unwrap();
+        let mut twice = once.clone();
+        twice.extend_from_slice(b"axml\x04\0\0\0<b/>");
+        let twice = sized(twice);
+        assert!(read_bytes(&twice).is_err());
+        assert!(write(&twice, &adm()).is_err());
+        // write ignores bytes after the declared RIFF size, like read
+        let mut tail = wav();
+        tail.extend_from_slice(b"bad-tail");
+        assert_eq!(write(&tail, &AdmMetadata::default()).unwrap(), wav());
+        // the output chunk count is bounded together with the new chunks
+        let mut w = wav();
+        for _ in 0..MAX_CHUNKS - 2 {
+            w.extend_from_slice(b"JUNK\0\0\0\0");
+        }
+        let w = sized(w);
+        assert!(write(&w, &AdmMetadata { chna: None, axml: Some("<a/>".into()) }).is_err());
+        assert!(read_bytes(&write(&w, &AdmMetadata::default()).unwrap()).is_ok());
+    }
+
+    /// Truncation, bit flips and size-field mutations must give an error or a value, never a panic.
+    #[test]
+    fn mutated_input_does_not_panic() {
+        use std::panic::{AssertUnwindSafe, catch_unwind};
+        let good = write(&wav(), &adm()).unwrap();
+        let body = chna().to_bytes().unwrap();
+        let mut cases: Vec<Vec<u8>> = Vec::new();
+        for n in 0..good.len() {
+            cases.push(good[..n].to_vec());
+        }
+        for i in 0..good.len() {
+            let mut v = good.clone();
+            v[i] ^= 0xFF;
+            cases.push(v);
+        }
+        for pos in (12..good.len().saturating_sub(8)).step_by(2) {
+            for big in [0xFFFF_FFFFu32, 0x8000_0000, 1 << 24] {
+                let mut v = good.clone();
+                v[pos + 4..pos + 8].copy_from_slice(&big.to_le_bytes());
+                cases.push(v);
+            }
+        }
+        for c in &cases {
+            assert!(
+                catch_unwind(AssertUnwindSafe(|| {
+                    let _ = read_bytes(c);
+                    let _ = write(c, &adm());
+                }))
+                .is_ok()
+            );
+        }
+        for n in 0..body.len() {
+            assert!(catch_unwind(AssertUnwindSafe(|| drop(Chna::parse(&body[..n])))).is_ok());
+        }
+        for i in 0..body.len() {
+            let mut v = body.clone();
+            v[i] ^= 0xFF;
+            assert!(catch_unwind(AssertUnwindSafe(|| drop(Chna::parse(&v)))).is_ok());
+        }
     }
 
     #[test]
