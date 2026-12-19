@@ -29,6 +29,7 @@
 pub mod audio;
 pub mod captions;
 pub mod catalog;
+pub mod checkpoint;
 pub mod checks;
 pub mod crosscheck;
 pub mod expect;
@@ -42,12 +43,13 @@ pub mod profile;
 pub mod report;
 pub mod run;
 
+pub use checkpoint::Checkpoint;
 pub use expect::Expectation;
 pub use profile::{Bounds, CheckSpec, ProfileRef, QcProfile, Requirement};
 pub use report::{CheckResult, FileRef, HumanReview, Parts, QcReport, Status, Verdict};
-pub use run::{Checked, Options, check, check_with_outputs};
+pub use run::{Checked, Options, check, check_resumable, check_with_outputs};
 #[cfg(any(unix, windows))]
-pub use run::{check_file, check_file_with_outputs};
+pub use run::{check_file, check_file_resumable, check_file_with_outputs};
 
 /// Errors of the QC crate. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

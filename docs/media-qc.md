@@ -191,6 +191,18 @@ no clipped samples, loudness range reported (optional), frame count exact, durat
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
 
+## Resumable run (TV-F1)
+
+The full decode is the slow part, and it runs stream by stream (the video stream, then each audio
+stream). After every finished stream `cfa4_qc::check_resumable` hands out a `Checkpoint`
+(`cfa4-qc-checkpoint/1`, JSON: the file's SHA-256 and size, and the decoded facts of the finished
+streams). A later run given the last checkpoint of the same file skips those streams and decodes
+only the rest; the report is the same as an uninterrupted run's. A checkpoint is trusted only when
+its SHA-256 and size match the file being checked (the file is hashed again each run) and the run
+decodes; otherwise it is ignored and the run starts afresh. The unit is a stream: the stream that
+was cut off is decoded again from its start. `cfa4-cli qc --checkpoint progress.json` keeps the
+checkpoint in a file (written atomically after every stream, removed when the run ends).
+
 ## Report (`cfa4-qc-report/1`)
 
 JSON with: the profile reference; the checked file (`output`: path, SHA-256, size) and

@@ -17,6 +17,7 @@ use cfa4_isobmff::{CodecConfig, Mp4File, TrackKind};
 use cfa4_media::{MediaInfo, SharedReader};
 
 use crate::audio::{AudioAnalyzer, AudioFacts};
+use crate::checkpoint::Checkpoint;
 use crate::picture::{PictureAnalyzer, PictureFacts};
 
 /// Most decode errors and timing anomalies kept per stream (the rest are counted).
@@ -35,7 +36,7 @@ impl cfa4_isobmff::ByteSource for Src {
 }
 
 /// Something found at a frame (video) or packet (audio) index, in presentation order.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Found {
     pub index: u64,
     /// Media time of the frame / packet, in milliseconds (when known).
@@ -46,7 +47,7 @@ pub struct Found {
 }
 
 /// A bounded list of findings plus how many there were in all.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct Findings {
     pub kept: Vec<Found>,
     pub total: u64,
@@ -158,7 +159,7 @@ pub struct Mp4Facts {
 }
 
 /// A full decode of one stream.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct StreamDecode {
     pub track: usize,
     pub decoder: String,
@@ -171,7 +172,7 @@ pub struct StreamDecode {
 }
 
 /// A full decode of the file.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct DecodeFacts {
     pub video: Option<StreamDecode>,
     pub audio: Vec<StreamDecode>,
@@ -524,11 +525,11 @@ const AUDIO_BLOCK: usize = 48_000;
 
 /// Decode every picture and audio block through the playback reader: the sample-level analysis for
 /// containers without an index reader of their own (MXF, Matroska, …).
-fn decode_generic(src: &dyn cfa4_media::MediaSource, cancel: &AtomicBool) -> (DecodeFacts, bool) {
+fn decode_generic(src: &dyn cfa4_media::MediaSource, cancel: &AtomicBool, cp: &mut Checkpoint, sink: &mut dyn FnMut(&Checkpoint)) -> (DecodeFacts, bool) {
     use cfa4_media::FrameRequest;
     let info = src.info();
-    let mut d = DecodeFacts::default();
-    if let Some(v) = &info.video {
+    let mut d = cp.decode.clone();
+    if let Some(v) = info.video.as_ref().filter(|_| !cp.video_done) {
         let rate = v.frame_rate.sane();
         let frames = rate.frame_at(info.duration).clamp(0, MAX_GENERIC_PICTURES);
         let mut pics = Pictures::new(usize::try_from(frames).unwrap_or(0));
@@ -552,8 +553,11 @@ fn decode_generic(src: &dyn cfa4_media::MediaSource, cancel: &AtomicBool) -> (De
         d.size_changes = pics.size_changes;
         d.picture = pics.analysis;
         d.video = Some(out);
+        cp.decode = d.clone();
+        cp.video_done = true;
+        sink(cp);
     }
-    for (si, a) in info.audio_streams.iter().enumerate() {
+    for (si, a) in info.audio_streams.iter().enumerate().skip(cp.audio_done) {
         let total = (info.duration.seconds() * f64::from(a.sample_rate)).max(0.0) as u64;
         let mut out = StreamDecode { track: si, decoder: a.codec.clone(), ..StreamDecode::default() };
         let mut analyzer = AudioAnalyzer::new(si, a.sample_rate, 0, None, 0.0);
@@ -578,12 +582,22 @@ fn decode_generic(src: &dyn cfa4_media::MediaSource, cancel: &AtomicBool) -> (De
         out.samples = usize::try_from(total / AUDIO_BLOCK as u64 + 1).unwrap_or(0);
         d.audio.push(out);
         d.audio_facts.push(analyzer.finish());
+        cp.decode = d.clone();
+        cp.audio_done = si.saturating_add(1);
+        sink(cp);
     }
     (d, false)
 }
 
 /// Gather the facts. `decode`: also decode every sample (the expensive part).
 pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBool) -> Facts {
+    inspect_resumable(name, reader, decode, cancel, Checkpoint::new("", 0), &mut |_| {})
+}
+
+/// [`inspect`] that continues from `start` (a checkpoint already matched to this file) and hands
+/// out a new checkpoint after every finished stream.
+pub fn inspect_resumable(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBool, start: Checkpoint, sink: &mut dyn FnMut(&Checkpoint)) -> Facts {
+    let mut cp = start;
     let mut facts = Facts::default();
     let opened =
         catch_unwind(AssertUnwindSafe(|| cfa4_media::reader::open_reader(name, reader.clone(), &cfa4_codecs::reader_openers(), &cfa4_codecs::openers())));
@@ -600,7 +614,7 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
     if !is_mp4(&head) {
         if decode && let Some(src) = source {
             facts.generic = true;
-            let (d, cancelled) = decode_generic(&*src, cancel);
+            let (d, cancelled) = decode_generic(&*src, cancel, &mut cp, sink);
             facts.decode = Some(d);
             facts.cancelled = cancelled;
         }
@@ -623,8 +637,8 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
     if !decode || facts.open_error.is_some() {
         return facts;
     }
-    let mut d = DecodeFacts::default();
-    if let Some(vi) = file.track_of_kind(TrackKind::Video) {
+    let mut d = cp.decode.clone();
+    if let Some(vi) = file.track_of_kind(TrackKind::Video).filter(|_| !cp.video_done) {
         let (v, pics, cancelled) = decode_video(&file, &src, vi, cancel);
         d.video = Some(v);
         d.longest_repeat = pics.longest;
@@ -637,9 +651,18 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
             facts.decode = Some(d);
             return facts;
         }
+        cp.decode = d.clone();
+        cp.video_done = true;
+        sink(&cp);
     }
+    let mut ordinal = 0usize;
     for (ai, t) in file.tracks.iter().enumerate() {
         if t.kind != TrackKind::Audio {
+            continue;
+        }
+        let k = ordinal;
+        ordinal = ordinal.saturating_add(1);
+        if k < cp.audio_done {
             continue;
         }
         let (a, analysis, cancelled) = decode_audio(&file, &src, ai, cancel);
@@ -649,6 +672,9 @@ pub fn inspect(name: &str, reader: SharedReader, decode: bool, cancel: &AtomicBo
             facts.cancelled = true;
             break;
         }
+        cp.decode = d.clone();
+        cp.audio_done = k.saturating_add(1);
+        sink(&cp);
     }
     facts.decode = Some(d);
     facts
