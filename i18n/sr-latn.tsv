@@ -6091,3 +6091,19 @@ export.summary	Low	nizak
 	Keep Selection	Zadrži izbor
 	Remove Selection	Ukloni izbor
 	Matte View	Prikaz podloge
+	Allow this external request?	Dozvoliti ovaj spoljni zahtev?
+	Provider	Pružalac
+	Purpose	Svrha
+	Address called	Pozvana adresa
+	Host	Host
+	Leaves this computer	Napušta ovaj računar
+	Size limit	Ograničenje veličine
+	Size reported	Prijavljena veličina
+	Terms	Uslovi
+	Target	Odredište
+	Only project metadata	Samo metapodaci projekta
+	File: {path}	Datoteka: {path}
+	Metadata (oEmbed)	Metapodaci (oEmbed)
+	Size check	Provera veličine
+	I allow this one request	Dozvoljavam ovaj jedan zahtev
+	Approval is not connected yet; nothing is sent.	Odobrenje još nije povezano; ništa se ne šalje.

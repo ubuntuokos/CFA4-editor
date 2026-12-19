@@ -6091,3 +6091,19 @@ export.summary	Low	χαμηλή
 	Keep Selection	Διατήρηση επιλογής
 	Remove Selection	Αφαίρεση επιλογής
 	Matte View	Προβολή ματ
+	Allow this external request?	Να επιτραπεί αυτό το εξωτερικό αίτημα;
+	Provider	Πάροχος
+	Purpose	Σκοπός
+	Address called	Διεύθυνση που καλείται
+	Host	Διακομιστής
+	Leaves this computer	Φεύγει από αυτόν τον υπολογιστή
+	Size limit	Όριο μεγέθους
+	Size reported	Αναφερόμενο μέγεθος
+	Terms	Όροι
+	Target	Προορισμός
+	Only project metadata	Μόνο μεταδεδομένα έργου
+	File: {path}	Αρχείο: {path}
+	Metadata (oEmbed)	Μεταδεδομένα (oEmbed)
+	Size check	Έλεγχος μεγέθους
+	I allow this one request	Επιτρέπω αυτό το ένα αίτημα
+	Approval is not connected yet; nothing is sent.	Η έγκριση δεν έχει συνδεθεί ακόμη· δεν στέλνεται τίποτα.

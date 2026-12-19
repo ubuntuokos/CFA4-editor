@@ -6091,3 +6091,19 @@ export.summary	Low	төмен
 	Keep Selection	Таңдауды сақтау
 	Remove Selection	Таңдауды жою
 	Matte View	Мата көрінісі
+	Allow this external request?	Осы сыртқы сұранысқа рұқсат бересіз бе?
+	Provider	Жеткізуші
+	Purpose	Мақсаты
+	Address called	Шақырылатын мекенжай
+	Host	Хост
+	Leaves this computer	Осы компьютерден шығады
+	Size limit	Өлшем шегі
+	Size reported	Хабарланған өлшем
+	Terms	Шарттар
+	Target	Тағайындалу орны
+	Only project metadata	Тек жоба метадеректері
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадеректер (oEmbed)
+	Size check	Өлшемді тексеру
+	I allow this one request	Осы бір сұранысқа рұқсат беремін
+	Approval is not connected yet; nothing is sent.	Бекіту әлі қосылмаған; ештеңе жіберілмейді.

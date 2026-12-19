@@ -6091,3 +6091,19 @@ export.summary	Low	matala
 	Keep Selection	Säilytä valinta
 	Remove Selection	Poista valinta
 	Matte View	Matta-näkymä
+	Allow this external request?	Sallitaanko tämä ulkoinen pyyntö?
+	Provider	Palveluntarjoaja
+	Purpose	Tarkoitus
+	Address called	Kutsuttu osoite
+	Host	Isäntä
+	Leaves this computer	Poistuu tältä tietokoneelta
+	Size limit	Kokoraja
+	Size reported	Ilmoitettu koko
+	Terms	Ehdot
+	Target	Kohde
+	Only project metadata	Vain projektin metatiedot
+	File: {path}	Tiedosto: {path}
+	Metadata (oEmbed)	Metatiedot (oEmbed)
+	Size check	Koon tarkistus
+	I allow this one request	Sallin tämän yhden pyynnön
+	Approval is not connected yet; nothing is sent.	Hyväksyntää ei ole vielä yhdistetty; mitään ei lähetetä.

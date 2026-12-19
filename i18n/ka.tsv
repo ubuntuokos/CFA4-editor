@@ -6092,3 +6092,19 @@ export.summary	Low	დაბალი
 	Keep Selection	მონიშვნის შენარჩუნება
 	Remove Selection	მონიშვნის მოცილება
 	Matte View	მატის ხედი
+	Allow this external request?	დაუშვებთ ამ გარე მოთხოვნას?
+	Provider	პროვაიდერი
+	Purpose	მიზანი
+	Address called	გამოძახებული მისამართი
+	Host	ჰოსტი
+	Leaves this computer	ტოვებს ამ კომპიუტერს
+	Size limit	ზომის ლიმიტი
+	Size reported	მითითებული ზომა
+	Terms	პირობები
+	Target	დანიშნულება
+	Only project metadata	მხოლოდ პროექტის მეტამონაცემები
+	File: {path}	ფაილი: {path}
+	Metadata (oEmbed)	მეტამონაცემები (oEmbed)
+	Size check	ზომის შემოწმება
+	I allow this one request	ვუშვებ ამ ერთ მოთხოვნას
+	Approval is not connected yet; nothing is sent.	დამტკიცება ჯერ არ არის დაკავშირებული; არაფერი იგზავნება.

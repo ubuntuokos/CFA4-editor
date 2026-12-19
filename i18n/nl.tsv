@@ -6089,3 +6089,19 @@ export.summary	Low	laag
 	Keep Selection	Selectie behouden
 	Remove Selection	Selectie verwijderen
 	Matte View	Matweergave
+	Allow this external request?	Dit externe verzoek toestaan?
+	Provider	Aanbieder
+	Purpose	Doel
+	Address called	Opgeroepen adres
+	Host	Host
+	Leaves this computer	Verlaat deze computer
+	Size limit	Groottelimiet
+	Size reported	Gemelde grootte
+	Terms	Voorwaarden
+	Target	Bestemming
+	Only project metadata	Alleen projectmetadata
+	File: {path}	Bestand: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Groottecontrole
+	I allow this one request	Ik sta dit ene verzoek toe
+	Approval is not connected yet; nothing is sent.	De goedkeuring is nog niet gekoppeld; er wordt niets verzonden.

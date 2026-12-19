@@ -6087,3 +6087,19 @@
 	Keep Selection	保留选区
 	Remove Selection	移除选区
 	Matte View	遮罩视图
+	Allow this external request?	允许此外部请求吗？
+	Provider	提供方
+	Purpose	目的
+	Address called	调用的地址
+	Host	主机
+	Leaves this computer	离开此计算机的内容
+	Size limit	大小上限
+	Size reported	报告的大小
+	Terms	条款
+	Target	目标
+	Only project metadata	仅项目元数据
+	File: {path}	文件：{path}
+	Metadata (oEmbed)	元数据 (oEmbed)
+	Size check	大小检查
+	I allow this one request	我允许这一个请求
+	Approval is not connected yet; nothing is sent.	审批尚未接入；不会发送任何内容。

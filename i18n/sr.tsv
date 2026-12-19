@@ -6089,3 +6089,19 @@ export.summary	Low	низак
 	Keep Selection	Задржи избор
 	Remove Selection	Уклони избор
 	Matte View	Приказ подлоге
+	Allow this external request?	Дозволити овај спољни захтев?
+	Provider	Пружалац
+	Purpose	Сврха
+	Address called	Позвана адреса
+	Host	Хост
+	Leaves this computer	Напушта овај рачунар
+	Size limit	Ограничење величине
+	Size reported	Пријављена величина
+	Terms	Услови
+	Target	Одредиште
+	Only project metadata	Само метаподаци пројекта
+	File: {path}	Датотека: {path}
+	Metadata (oEmbed)	Метаподаци (oEmbed)
+	Size check	Провера величине
+	I allow this one request	Дозвољавам овај један захтев
+	Approval is not connected yet; nothing is sent.	Одобрење још није повезано; ништа се не шаље.

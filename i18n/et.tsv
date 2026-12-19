@@ -6091,3 +6091,19 @@ export.summary	Low	madal
 	Keep Selection	Säilita valik
 	Remove Selection	Eemalda valik
 	Matte View	Mati vaade
+	Allow this external request?	Kas lubada see väline päring?
+	Provider	Pakkuja
+	Purpose	Eesmärk
+	Address called	Kutsutav aadress
+	Host	Host
+	Leaves this computer	Lahkub sellest arvutist
+	Size limit	Suuruse piir
+	Size reported	Teatatud suurus
+	Terms	Tingimused
+	Target	Sihtkoht
+	Only project metadata	Ainult projekti metaandmed
+	File: {path}	Fail: {path}
+	Metadata (oEmbed)	Metaandmed (oEmbed)
+	Size check	Suuruse kontroll
+	I allow this one request	Luban selle ühe päringu
+	Approval is not connected yet; nothing is sent.	Kinnitus pole veel ühendatud; midagi ei saadeta.

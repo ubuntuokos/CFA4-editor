@@ -6092,3 +6092,19 @@ export.summary	Low	nizka
 	Keep Selection	Ohrani izbiro
 	Remove Selection	Odstrani izbiro
 	Matte View	Pogled mata
+	Allow this external request?	Dovolite to zunanjo zahtevo?
+	Provider	Ponudnik
+	Purpose	Namen
+	Address called	Klicani naslov
+	Host	Gostitelj
+	Leaves this computer	Zapusti ta računalnik
+	Size limit	Omejitev velikosti
+	Size reported	Sporočena velikost
+	Terms	Pogoji
+	Target	Cilj
+	Only project metadata	Samo metapodatki projekta
+	File: {path}	Datoteka: {path}
+	Metadata (oEmbed)	Metapodatki (oEmbed)
+	Size check	Preverjanje velikosti
+	I allow this one request	Dovolim to eno zahtevo
+	Approval is not connected yet; nothing is sent.	Odobritev še ni povezana; nič se ne pošlje.

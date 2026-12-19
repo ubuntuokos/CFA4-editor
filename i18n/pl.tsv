@@ -6089,3 +6089,19 @@ export.summary	Low	niska
 	Keep Selection	Zachowaj zaznaczenie
 	Remove Selection	Usuń zaznaczenie
 	Matte View	Widok mata
+	Allow this external request?	Zezwolić na to żądanie zewnętrzne?
+	Provider	Dostawca
+	Purpose	Cel
+	Address called	Wywoływany adres
+	Host	Host
+	Leaves this computer	Opuszcza ten komputer
+	Size limit	Limit rozmiaru
+	Size reported	Zgłoszony rozmiar
+	Terms	Warunki
+	Target	Miejsce docelowe
+	Only project metadata	Tylko metadane projektu
+	File: {path}	Plik: {path}
+	Metadata (oEmbed)	Metadane (oEmbed)
+	Size check	Sprawdzenie rozmiaru
+	I allow this one request	Zezwalam na to jedno żądanie
+	Approval is not connected yet; nothing is sent.	Zatwierdzanie nie jest jeszcze podłączone; nic nie jest wysyłane.

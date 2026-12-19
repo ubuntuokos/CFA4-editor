@@ -6092,3 +6092,19 @@ export.summary	Low	žema
 	Keep Selection	Išsaugoti pasirinkimą
 	Remove Selection	Pašalinti pasirinkimą
 	Matte View	Matinis rodinys
+	Allow this external request?	Leisti šią išorinę užklausą?
+	Provider	Tiekėjas
+	Purpose	Paskirtis
+	Address called	Kviečiamas adresas
+	Host	Serveris
+	Leaves this computer	Palieka šį kompiuterį
+	Size limit	Dydžio riba
+	Size reported	Nurodytas dydis
+	Terms	Sąlygos
+	Target	Paskirties vieta
+	Only project metadata	Tik projekto metaduomenys
+	File: {path}	Failas: {path}
+	Metadata (oEmbed)	Metaduomenys (oEmbed)
+	Size check	Dydžio patikra
+	I allow this one request	Leidžiu šią vieną užklausą
+	Approval is not connected yet; nothing is sent.	Patvirtinimas dar neprijungtas; nieko nesiunčiama.

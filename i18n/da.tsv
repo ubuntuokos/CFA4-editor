@@ -6091,3 +6091,19 @@ export.summary	Low	lav
 	Keep Selection	Behold valg
 	Remove Selection	Fjern valg
 	Matte View	Mattevisning
+	Allow this external request?	Tillad denne eksterne anmodning?
+	Provider	Udbyder
+	Purpose	Formål
+	Address called	Kaldt adresse
+	Host	Vært
+	Leaves this computer	Forlader denne computer
+	Size limit	Størrelsesgrænse
+	Size reported	Oplyst størrelse
+	Terms	Vilkår
+	Target	Mål
+	Only project metadata	Kun projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Størrelseskontrol
+	I allow this one request	Jeg tillader denne ene anmodning
+	Approval is not connected yet; nothing is sent.	Godkendelsen er ikke tilsluttet endnu; intet sendes.

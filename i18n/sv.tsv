@@ -6091,3 +6091,19 @@ export.summary	Low	låg
 	Keep Selection	Behåll markering
 	Remove Selection	Ta bort markering
 	Matte View	Mattevy
+	Allow this external request?	Tillåt den här externa begäran?
+	Provider	Leverantör
+	Purpose	Syfte
+	Address called	Anropad adress
+	Host	Värd
+	Leaves this computer	Lämnar den här datorn
+	Size limit	Storleksgräns
+	Size reported	Rapporterad storlek
+	Terms	Villkor
+	Target	Mål
+	Only project metadata	Endast projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Storlekskontroll
+	I allow this one request	Jag tillåter just den här begäran
+	Approval is not connected yet; nothing is sent.	Godkännandet är inte anslutet än; ingenting skickas.
