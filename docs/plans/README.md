@@ -193,6 +193,7 @@ fájlok listája bővül.
 | `CFA4-TITLE-CREDITS-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-TV-EDITING-STUDIO-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-TV-INGEST-RUNDOWN-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-TV-LOKALIZACIO-ES-CSOMAGOLAS-001` | [CFA4-TV-LOKALIZACIO-ES-CSOMAGOLAS-001.md](CFA4-TV-LOKALIZACIO-ES-CSOMAGOLAS-001.md) | vár | 2026-12-19 |
 | `CFA4-TV-REPO-ALLAPOT-ES-POTLAS-001` | [CFA4-TV-REPO-ALLAPOT-ES-POTLAS-001.md](CFA4-TV-REPO-ALLAPOT-ES-POTLAS-001.md) | nincs megadva | – |
 | `CFA4-UNDO-STRUCTURE-SHARING-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-UPSTREAM-SYNC-001` | [CFA4-UPSTREAM-SYNC-001.md](CFA4-UPSTREAM-SYNC-001.md) | nincs megadva | – |
