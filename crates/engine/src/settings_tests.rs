@@ -112,7 +112,8 @@ fn categories_follow_premiere_order() {
             "timecodeSync",
             "timeline",
             "trim",
-            "externalPrograms"
+            "externalPrograms",
+            "diagnostics"
         ]
     );
 }
@@ -1054,6 +1055,27 @@ fn locations_and_external_programs_pages() {
     assert!(p.set("externalPrograms.imageEditor", json!("gimp\u{0}x")).is_err(), "no control characters");
     assert!(p.set("locations.temp", json!("x".repeat(5000))).is_err(), "bounded length");
     assert!(p.set("locations.temp", json!(7)).is_err());
+}
+
+/// CFA4-SETTINGS-PAGES-001 §8 P7: Logs and Diagnostics holds the engine's log level, warnings by
+/// default, and refuses anything but the three levels.
+#[test]
+fn diagnostics_log_level_page() {
+    let mut p = Preferences::default();
+    assert_eq!(p.get("diagnostics.logLevel"), Some(json!("warn")));
+    assert_eq!(p.diagnostics.level_filter(), log::LevelFilter::Warn);
+    let f = settings::field("diagnostics.logLevel").expect("diagnostics.logLevel");
+    assert!(f.wired);
+    assert_eq!(settings::category("diagnostics").map(|c| c.group), Some("system"));
+    for (value, level) in [("info", log::LevelFilter::Info), ("debug", log::LevelFilter::Debug), ("warn", log::LevelFilter::Warn)] {
+        assert!(p.set("diagnostics.logLevel", json!(value)).is_ok(), "{value}");
+        assert_eq!(p.diagnostics.level_filter(), level);
+    }
+    assert!(p.set("diagnostics.logLevel", json!("trace")).is_err());
+    assert!(p.set("diagnostics.logLevel", json!(3)).is_err());
+    // a hand-edited file with an unknown level logs warnings
+    p.diagnostics.log_level = "verbose".into();
+    assert_eq!(p.diagnostics.level_filter(), log::LevelFilter::Warn);
 }
 
 #[test]

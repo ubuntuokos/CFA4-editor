@@ -33,6 +33,7 @@ macro_rules! out {
 mod args;
 mod binaural;
 mod codecs_cmd;
+mod engine_log;
 mod ff_args;
 mod ff_cmd;
 mod media_ops;
@@ -878,6 +879,10 @@ async fn cli() {
                 usage(format!("unknown serve option `{opt}`"));
             }
             let Backend::Local(mut s) = Backend::open(&a) else { usage("serve is headless; it cannot use --bridge") };
+            // the engine's log file, `<data dir>/Logs/engine-<day>.log`, at the Settings ▸ Logs and Diagnostics level
+            if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
+                engine_log::install(&dir);
+            }
             if a.flag("--autosave") {
                 match a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
                     Some(dir) => {
