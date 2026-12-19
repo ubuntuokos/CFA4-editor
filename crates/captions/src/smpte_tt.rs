@@ -66,6 +66,117 @@ pub enum ConversionMode {
     Enhanced,
 }
 
+/// The namespace of the `m608:` attributes (RP 2052-10 §5.2); it is also the `origin` URI of a
+/// document converted from CEA-608 and the `datatype` of its tunnelled data.
+pub const NS_M608: &str = "http://www.smpte-ra.org/schemas/2052-1/2013/smpte-tt#cea608";
+/// The `smpte:data@datatype` (and `smpte:information@origin`) of CEA-608 data (RP 2052-10 §5.10).
+pub const DATATYPE_CEA608: &str = NS_M608;
+
+/// The CEA-608 caption channel a document was converted from (`m608:channel`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Cea608Channel {
+    Cc1,
+    Cc2,
+    Cc3,
+    Cc4,
+}
+
+impl Cea608Channel {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Cc1 => "CC1",
+            Self::Cc2 => "CC2",
+            Self::Cc3 => "CC3",
+            Self::Cc4 => "CC4",
+        }
+    }
+
+    fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "CC1" => Some(Self::Cc1),
+            "CC2" => Some(Self::Cc2),
+            "CC3" => Some(Self::Cc3),
+            "CC4" => Some(Self::Cc4),
+            _ => None,
+        }
+    }
+}
+
+/// The `m608:` attributes of `smpte:information` (RP 2052-10 §5.3). Every field is the text of the
+/// attribute; the XDS values keep the form the recommended practice gives them.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Cea608Info {
+    /// `m608:channel` (default CC1 when absent).
+    pub channel: Option<Cea608Channel>,
+    /// `m608:fieldStart`: the field (1 or 2) of the first byte pair of tunnelled data; required
+    /// when the document tunnels CEA-608 data.
+    pub field_start: Option<u8>,
+    /// `m608:programName`: ASCII text of the XDS program name.
+    pub program_name: Option<String>,
+    /// `m608:programType`: space-separated 2-character hex codes.
+    pub program_type: Option<String>,
+    /// `m608:contentAdvisory`: 4 hex characters.
+    pub content_advisory: Option<String>,
+    /// `m608:captionService`: 1 to 7 of `F1C1CC F1C1TX F1C2CC F1C2TX F2C1CC F2C1TX F2C2CC F2C2TX`.
+    pub caption_service: Option<String>,
+    /// `m608:copyAndRedistributionControl`: 4 hex characters.
+    pub copy_and_redistribution_control: Option<String>,
+}
+
+fn is_hex(s: &str, len: usize) -> bool {
+    s.len() == len && s.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+fn valid_caption_service(s: &str) -> bool {
+    const FIELDS: [&str; 8] = ["F1C1CC", "F1C1TX", "F1C2CC", "F1C2TX", "F2C1CC", "F2C1TX", "F2C2CC", "F2C2TX"];
+    let n = s.split_whitespace().count();
+    (1..=7).contains(&n) && s.split_whitespace().all(|t| FIELDS.contains(&t))
+}
+
+impl Cea608Info {
+    /// Checks the attribute values against RP 2052-10 §5.3.
+    pub fn validate(&self) -> std::result::Result<(), String> {
+        if self.field_start.is_some_and(|f| !(1..=2).contains(&f)) {
+            return Err("m608:fieldStart must be 1 or 2".into());
+        }
+        if let Some(n) = &self.program_name
+            && !(n.is_ascii() && n.bytes().all(|b| (0x20..0x7F).contains(&b)))
+        {
+            return Err("m608:programName must be printable ASCII".into());
+        }
+        if let Some(t) = &self.program_type
+            && !(t.split_whitespace().count() > 0 && t.split_whitespace().all(|c| is_hex(c, 2)))
+        {
+            return Err("m608:programType must be 2-character hex codes".into());
+        }
+        for (name, v) in [("contentAdvisory", &self.content_advisory), ("copyAndRedistributionControl", &self.copy_and_redistribution_control)] {
+            if v.as_deref().is_some_and(|v| !is_hex(v, 4)) {
+                return Err(format!("m608:{name} must be 4 hex characters"));
+            }
+        }
+        if self.caption_service.as_deref().is_some_and(|c| !valid_caption_service(c)) {
+            return Err("m608:captionService must be 1 to 7 field values (F1C1CC, F1C1TX, …)".into());
+        }
+        Ok(())
+    }
+}
+
+/// Builds the `smpte:data` block that tunnels CEA-608 byte pairs (RP 2052-10 §5.10): the pairs in
+/// order (field 1, field 2, field 1, …, starting at the field named by `m608:fieldStart`). The bytes
+/// are kept as given (with their parity bits).
+pub fn cea608_tunnel(pairs: &[[u8; 2]]) -> SmpteData {
+    SmpteData { id: None, datatype: DATATYPE_CEA608.to_string(), bytes: pairs.iter().flatten().copied().collect() }
+}
+
+/// The byte pairs of a CEA-608 tunnel block; `None` when the block is not CEA-608 data or has an
+/// odd length.
+pub fn cea608_pairs(data: &SmpteData) -> Option<Vec<[u8; 2]>> {
+    if data.datatype != DATATYPE_CEA608 || !data.bytes.len().is_multiple_of(2) {
+        return None;
+    }
+    Some(data.bytes.chunks_exact(2).map(|c| [c[0], c[1]]).collect())
+}
+
 /// `smpte:information`: details of the conversion that produced the document.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct SmpteInformation {
@@ -75,6 +186,9 @@ pub struct SmpteInformation {
     /// not edit time).
     pub threshold: Option<String>,
     pub mode: ConversionMode,
+    /// The `m608:` attributes of a document converted from CEA-608 (RP 2052-10). Present, the
+    /// `origin` is the CEA-608 URI.
+    pub cea608: Option<Cea608Info>,
 }
 
 /// An image caption: a `div` that shows image `image` between `start` and `end`.
@@ -219,7 +333,28 @@ pub fn read(text: &str) -> Result<SmpteTt> {
                     Some(m) if m.eq_ignore_ascii_case("Enhanced") => ConversionMode::Enhanced,
                     _ => ConversionMode::Preserved,
                 };
-                out.information = Some(SmpteInformation { origin, threshold, mode });
+                let m = |name: &str| n.attributes().find(|a| a.name() == name && a.namespace() == Some(NS_M608)).map(|a| a.value().trim().to_string());
+                let cea608 = if n.attributes().any(|a| a.namespace() == Some(NS_M608)) {
+                    let info = Cea608Info {
+                        channel: m("channel").and_then(|c| Cea608Channel::parse(&c)),
+                        field_start: m("fieldStart").and_then(|f| f.parse().ok()),
+                        program_name: m("programName").filter(|v| v != "none"),
+                        program_type: m("programType").filter(|v| v != "none"),
+                        content_advisory: m("contentAdvisory").filter(|v| v != "none"),
+                        caption_service: m("captionService"),
+                        copy_and_redistribution_control: m("copyAndRedistributionControl"),
+                    };
+                    match info.validate() {
+                        Ok(()) => Some(info),
+                        Err(e) => {
+                            out.warnings.push(format!("smpte:information: {e}; the m608 attributes are skipped"));
+                            None
+                        }
+                    }
+                } else {
+                    None
+                };
+                out.information = Some(SmpteInformation { origin, threshold, mode, cea608 });
             }
             _ => {}
         }
@@ -318,15 +453,49 @@ pub fn write(doc: &Document, rate: Option<FrameRate>, lang: &str, ext: &SmpteTt)
         return Err(bad(format!("smpte:information threshold \"{t}\" is not a decimal number")));
     }
 
+    let tunnels = ext.data.iter().filter(|d| d.datatype == DATATYPE_CEA608).count();
+    if tunnels > 0 || ext.information.as_ref().is_some_and(|i| i.cea608.is_some()) {
+        let info = ext.information.as_ref().and_then(|i| i.cea608.as_ref());
+        let Some(info) = info else {
+            return Err(bad("CEA-608 data needs smpte:information with m608:fieldStart".into()));
+        };
+        info.validate().map_err(bad)?;
+        if tunnels > 0 && info.field_start.is_none() {
+            return Err(bad("tunnelled CEA-608 data needs m608:fieldStart".into()));
+        }
+        if ext.information.as_ref().and_then(|i| i.origin.as_deref()).is_some_and(|o| o != NS_M608) {
+            return Err(bad("the origin of a CEA-608 conversion must be the CEA-608 URI".into()));
+        }
+        if ext.data.iter().any(|d| d.datatype == DATATYPE_CEA608 && !d.bytes.len().is_multiple_of(2)) {
+            return Err(bad("CEA-608 data must be whole byte pairs".into()));
+        }
+    }
+
     let base = ttml::write(doc, Flavor::Imsc1, rate, lang);
     let mut metadata = String::new();
     if let Some(info) = &ext.information {
         metadata.push_str("      <smpte:information");
-        metadata.push_str(&format!(" origin=\"{}\"", ttml::esc(info.origin.as_deref().unwrap_or("NONE"))));
+        let origin = if info.cea608.is_some() { NS_M608 } else { info.origin.as_deref().unwrap_or("NONE") };
+        metadata.push_str(&format!(" origin=\"{}\"", ttml::esc(origin)));
         if let Some(t) = &info.threshold {
             metadata.push_str(&format!(" threshold=\"{t}\""));
         }
-        metadata.push_str(&format!(" mode=\"{}\"/>\n", if info.mode == ConversionMode::Enhanced { "Enhanced" } else { "Preserved" }));
+        metadata.push_str(&format!(" mode=\"{}\"", if info.mode == ConversionMode::Enhanced { "Enhanced" } else { "Preserved" }));
+        if let Some(c) = &info.cea608 {
+            let mut attr = |name: &str, v: Option<String>| {
+                if let Some(v) = v {
+                    metadata.push_str(&format!(" m608:{name}=\"{}\"", ttml::esc(&v)));
+                }
+            };
+            attr("channel", c.channel.map(|c| c.name().to_string()));
+            attr("fieldStart", c.field_start.map(|f| f.to_string()));
+            attr("programName", c.program_name.clone());
+            attr("programType", c.program_type.clone());
+            attr("contentAdvisory", c.content_advisory.clone());
+            attr("captionService", c.caption_service.clone());
+            attr("copyAndRedistributionControl", c.copy_and_redistribution_control.clone());
+        }
+        metadata.push_str("/>\n");
     }
     for i in &ext.images {
         metadata.push_str(&format!("      <smpte:image xml:id=\"{}\" imageType=\"PNG\" encoding=\"Base64\">{}</smpte:image>\n", i.id, STANDARD.encode(&i.png)));
@@ -354,7 +523,8 @@ pub fn write(doc: &Document, rate: Option<FrameRate>, lang: &str, ext: &SmpteTt)
         ));
     }
 
-    let mut o = base.replacen("<tt xmlns=", &format!("<tt xmlns:smpte=\"{NS_SMPTE}\" xmlns="), 1).replacen(IMSC1_TEXT_PROFILE, PROFILE_SMPTE_TT_FULL, 1);
+    let m608 = if ext.information.as_ref().is_some_and(|i| i.cea608.is_some()) { format!(" xmlns:m608=\"{NS_M608}\"") } else { String::new() };
+    let mut o = base.replacen("<tt xmlns=", &format!("<tt xmlns:smpte=\"{NS_SMPTE}\"{m608} xmlns="), 1).replacen(IMSC1_TEXT_PROFILE, PROFILE_SMPTE_TT_FULL, 1);
     if !metadata.is_empty() {
         o = o.replacen("  <head>\n", &format!("  <head>\n    <metadata>\n{metadata}    </metadata>\n"), 1);
     }
@@ -390,6 +560,7 @@ mod tests {
                 origin: Some("http://example.org/dvb".into()),
                 threshold: Some("0.05".into()),
                 mode: ConversionMode::Enhanced,
+                cea608: None,
             }),
             images: vec![SmpteImage { id: "logo".into(), png: png() }],
             data: vec![SmpteData { id: Some("d1".into()), datatype: "x-private".into(), bytes: vec![0, 1, 2, 254, 255] }],
@@ -505,5 +676,83 @@ mod tests {
         let back = read(&write(&doc(), None, "en", &ext).expect("write")).expect("read");
         assert_eq!(back.information, ext.information);
         assert_eq!(back.image_cues[0].alt, ext.image_cues[0].alt);
+    }
+
+    fn info608() -> SmpteInformation {
+        SmpteInformation {
+            origin: None,
+            threshold: None,
+            mode: ConversionMode::Preserved,
+            cea608: Some(Cea608Info {
+                channel: Some(Cea608Channel::Cc1),
+                field_start: Some(1),
+                program_name: Some("News & Weather".into()),
+                program_type: Some("20 21".into()),
+                content_advisory: Some("0A1B".into()),
+                caption_service: Some("F1C1CC F1C2TX".into()),
+                copy_and_redistribution_control: Some("ff00".into()),
+            }),
+        }
+    }
+
+    #[test]
+    fn cea608_attributes_and_tunnel_round_trip() {
+        let pairs = [[0x94, 0x20], [0x94, 0xAE], [0xC8, 0xE5], [0x80, 0x80]];
+        let ext = SmpteTt { information: Some(info608()), data: vec![cea608_tunnel(&pairs)], ..SmpteTt::default() };
+        let text = write(&doc(), None, "en", &ext).expect("write");
+        assert!(text.contains("m608:fieldStart=\"1\""));
+        assert!(text.contains(&format!("origin=\"{NS_M608}\"")));
+        let back = read(&text).expect("read");
+        assert!(back.warnings.is_empty(), "{:?}", back.warnings);
+        assert_eq!(back.information.as_ref().and_then(|i| i.cea608.clone()), info608().cea608);
+        assert_eq!(back.information.as_ref().and_then(|i| i.origin.as_deref()), Some(NS_M608));
+        assert_eq!(cea608_pairs(&back.data[0]), Some(pairs.to_vec()));
+    }
+
+    #[test]
+    fn cea608_writer_refuses_inconsistent_input() {
+        let d = doc();
+        // tunnel without information
+        let ext = SmpteTt { data: vec![cea608_tunnel(&[[1, 2]])], ..SmpteTt::default() };
+        assert!(write(&d, None, "en", &ext).is_err());
+        // tunnel without fieldStart
+        let mut info = info608();
+        if let Some(c) = info.cea608.as_mut() {
+            c.field_start = None;
+        }
+        let ext = SmpteTt { information: Some(info), data: vec![cea608_tunnel(&[[1, 2]])], ..SmpteTt::default() };
+        assert!(write(&d, None, "en", &ext).is_err());
+        // odd byte count, wrong origin, bad attribute values
+        let odd = SmpteData { id: None, datatype: DATATYPE_CEA608.into(), bytes: vec![1, 2, 3] };
+        assert!(write(&d, None, "en", &SmpteTt { information: Some(info608()), data: vec![odd], ..SmpteTt::default() }).is_err());
+        let mut wrong = info608();
+        wrong.origin = Some("http://example.org/other".into());
+        assert!(write(&d, None, "en", &SmpteTt { information: Some(wrong), ..SmpteTt::default() }).is_err());
+        for edit in [
+            |c: &mut Cea608Info| c.field_start = Some(3),
+            |c: &mut Cea608Info| c.content_advisory = Some("12".into()),
+            |c: &mut Cea608Info| c.caption_service = Some("F3C1CC".into()),
+            |c: &mut Cea608Info| c.caption_service = Some("F1C1CC F1C1TX F1C2CC F1C2TX F2C1CC F2C1TX F2C2CC F2C2TX".into()),
+            |c: &mut Cea608Info| c.program_type = Some("2".into()),
+            |c: &mut Cea608Info| c.program_name = Some("caf\u{e9}".into()),
+        ] {
+            let mut i = info608();
+            if let Some(c) = i.cea608.as_mut() {
+                edit(c);
+            }
+            assert!(write(&d, None, "en", &SmpteTt { information: Some(i), ..SmpteTt::default() }).is_err());
+        }
+    }
+
+    #[test]
+    fn bad_m608_attributes_on_read_are_skipped_with_a_warning() {
+        let text = format!(
+            "<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:smpte=\"{NS_SMPTE}\" xmlns:m608=\"{NS_M608}\"><head><metadata>\
+             <smpte:information origin=\"{NS_M608}\" m608:fieldStart=\"9\"/></metadata></head><body/></tt>"
+        );
+        let r = read(&text).expect("read");
+        assert_eq!(r.information.as_ref().map(|i| i.cea608.is_none()), Some(true));
+        assert_eq!(r.warnings.len(), 1);
+        assert_eq!(cea608_pairs(&SmpteData { id: None, datatype: "x".into(), bytes: vec![1, 2] }), None);
     }
 }
