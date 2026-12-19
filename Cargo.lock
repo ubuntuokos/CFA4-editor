@@ -2435,11 +2435,14 @@ dependencies = [
 name = "cfa4-isobmff"
 version = "0.10.0"
 dependencies = [
+ "aes",
  "cfa4-bitstream",
  "cfa4-testkit",
+ "ctr",
  "proptest",
  "serde_json",
  "thiserror 2.0.21",
+ "zeroize",
 ]
 
 [[package]]

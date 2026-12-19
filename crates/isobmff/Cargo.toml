@@ -10,7 +10,10 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+aes = { workspace = true }
 cfa4-bitstream = { workspace = true }
+ctr = { workspace = true }
+zeroize = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
