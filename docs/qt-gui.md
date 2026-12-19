@@ -59,7 +59,9 @@ edited (`quickClip.captions`, `quickClip.captionStyle`, `captions.setText`). F3 
 transcribes the sound that has no transcript yet (after the speech model's licence and download) and lists stretches of
 the chosen length (30, 15 or 60 s, optional keywords) with their score and why; Play plays one in the monitor without
 changing anything, and Use This Clip keeps only that stretch in one undo step (`quickClip.suggestClips`,
-`quickClip.applySuggestion`). F2's framing is on the Trim step:
+`quickClip.applySuggestion`). Template from Reference… (also on the Trim step) turns a reference video into a
+skeleton: its shots are cut at the scene changes, its beats marked, and Replace Shot… puts your own picture into the
+chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a

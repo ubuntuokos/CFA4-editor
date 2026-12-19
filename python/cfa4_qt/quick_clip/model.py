@@ -150,6 +150,8 @@ class QuickState:
     reframe_subject: str | None = None
     # the media of the quick clip's sound that has no transcript yet (clip suggestions need one)
     untranscribed: tuple[int, ...] = ()
+    # the shots of a quick clip made from a reference video (F3), None when it was not
+    template_shots: tuple[int, ...] | None = None
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -194,6 +196,7 @@ def parse_state(result: Any) -> QuickState:
         caption_style=style,
         captions=captions,
         reframe_subject=subject if (subject := result.get("reframeSubject")) in ("face", "saliency") else None,
+        template_shots=parse_template(result.get("template")),
         untranscribed=tuple(
             i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
         ),
@@ -386,3 +389,30 @@ def parse_suggestions(result: Any) -> tuple[Suggestion, ...]:
 def apply_suggestion_request(suggestion: Suggestion) -> tuple[str, dict[str, Any]]:
     """The ``quickClip.applySuggestion`` request: keep only this stretch (one undo step)."""
     return "quickClip.applySuggestion", {"start": suggestion.start, "end": suggestion.end}
+
+
+def parse_template(value: Any) -> tuple[int, ...] | None:
+    """The shots of the ``template`` of a ``quickClip.state`` reply (F3, a quick clip made from a
+    reference video), or None when the quick clip is not a template or the entry is malformed."""
+    if not isinstance(value, dict) or not isinstance(value.get("shots"), list):
+        return None
+    return tuple(c for c in (_int(v) for v in value["shots"]) if c is not None and c >= 0)
+
+
+def template_request(path: str, aspect: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.templateFromReference`` request for a reference video (None without a path);
+    an unknown aspect is left to the engine's default."""
+    if not path:
+        return None
+    params: dict[str, Any] = {"path": path}
+    if aspect in ASPECTS:
+        params["aspect"] = aspect
+    return "quickClip.templateFromReference", params
+
+
+def replace_shot_request(clip: int | None, path: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.replaceShot`` request: the chosen shot takes the file's picture (None without
+    a shot or a path)."""
+    if clip is None or not path:
+        return None
+    return "quickClip.replaceShot", {"clip": clip, "path": path}
