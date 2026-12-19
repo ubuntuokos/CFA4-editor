@@ -294,6 +294,7 @@ pub const CFA4_OWN: &[&str] = &[
     "inner_outer_matte",
     "displacement_map",
     "radial_zoom_blur",
+    "fractal_noise",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -670,6 +671,20 @@ fn build_effects() -> Vec<EffectDef> {
                 f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%"),
                 fs("duration", "Strobe Duration (secs)", 0.05, (0.0, 30.0), (0.0, 1.0), "", 2),
                 fs("period", "Strobe Period (secs)", 0.5, (0.0, 30.0), (0.0, 2.0), "", 2),
+            ],
+        ),
+        video(
+            "fractal_noise",
+            "Fractal Noise",
+            GENERATE,
+            vec![
+                ch("kind", "Noise Type", &["Fractal", "Turbulent"], 0),
+                fs("scale", "Scale", 100.0, (2.0, 4000.0), (10.0, 1000.0), "px", 0),
+                fs("complexity", "Complexity", 4.0, (1.0, 8.0), (1.0, 8.0), "", 0),
+                fs("contrast", "Contrast", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
+                fs("brightness", "Brightness", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 0),
+                f("evolution", "Evolution", 0.0, -10000.0, 10000.0, ""),
+                f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%"),
             ],
         ),
         video(

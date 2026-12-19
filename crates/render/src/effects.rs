@@ -361,6 +361,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "matte_refine" => matte_refine(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
         "radial_zoom_blur" => radial_blur(img, e, cx),
+        "fractal_noise" => fractal_noise(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1243,6 +1244,82 @@ pub(crate) fn radial_blur(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             }
             let n = taps as f32;
             row[x * 4..x * 4 + 4].copy_from_slice(&[acc[0] / n, acc[1] / n, acc[2] / n, acc[3] / n]);
+        }
+    });
+}
+
+/// One octave of smooth value noise in 0…1 at lattice position (`x`, `y`), blended between the lattice
+/// seeds `seed` and `seed + 1` by `t` so that `Evolution` changes the picture continuously.
+fn value_noise(x: f32, y: f32, seed: u64, t: f32) -> f32 {
+    let (xi, yi) = (x.floor(), y.floor());
+    let (fx, fy) = (x - xi, y - yi);
+    let (ux, uy) = (fx * fx * (3.0 - 2.0 * fx), fy * fy * (3.0 - 2.0 * fy));
+    let (xi, yi) = (xi as i64, yi as i64);
+    let corner = |dx: i64, dy: i64| {
+        let (cx, cy) = ((xi + dx) as usize, (yi + dy) as usize);
+        let a = hash3(cx, cy, seed);
+        let b = hash3(cx, cy, seed.wrapping_add(1));
+        a + (b - a) * t
+    };
+    let top = corner(0, 0) + (corner(1, 0) - corner(0, 0)) * ux;
+    let bot = corner(0, 1) + (corner(1, 1) - corner(0, 1)) * ux;
+    top + (bot - top) * uy
+}
+
+/// Fractal Noise (B6 H-9, own code): fractal sum of `Complexity` octaves of smooth value noise
+/// (`Fractal`) or of its folded absolute value (`Turbulent`), grey, drawn over the layer's alpha
+/// and mixed with the original by `Blend With Original`. `Scale` is the feature size in pixels at the
+/// working resolution; `Evolution` moves the pattern smoothly. Deterministic, no state between frames.
+pub(crate) fn fractal_noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let scale = fin("scale", 2.0, 4000.0, 100.0) * cx.px_scale;
+    let octaves = fin("complexity", 1.0, 8.0, 4.0).round() as usize;
+    let contrast = fin("contrast", 0.0, 400.0, 100.0) / 100.0;
+    let bright = fin("brightness", -100.0, 100.0, 0.0) / 100.0;
+    let evo = fin("evolution", -10000.0, 10000.0, 0.0);
+    let blend = fin("blend", 0.0, 100.0, 0.0) / 100.0;
+    let turbulent = choice(e, "kind") == 1;
+    let (seed, t) = {
+        let fl = evo.floor();
+        ((fl as i64 + 20000) as u64, evo - fl)
+    };
+    if img.w == 0 || img.h == 0 {
+        return;
+    }
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let p = &mut row[x * 4..x * 4 + 4];
+            let a = p[3];
+            if a <= 0.0 {
+                continue;
+            }
+            let (mut sum, mut amp, mut norm, mut freq) = (0.0f32, 1.0f32, 0.0f32, 1.0f32);
+            for o in 0..octaves {
+                let n = value_noise(
+                    (x as f32 + 0.5) / scale * freq + o as f32 * 17.3,
+                    (y as f32 + 0.5) / scale * freq + o as f32 * 31.7,
+                    seed.wrapping_add(o as u64 * 977),
+                    t,
+                );
+                let n = if turbulent { (n - 0.5).abs() * 2.0 } else { n };
+                sum += n * amp;
+                norm += amp;
+                amp *= 0.5;
+                freq *= 2.0;
+            }
+            let mut v = sum / norm.max(1e-6);
+            if turbulent {
+                v = (v * 1.6).min(1.0);
+            }
+            let v = ((v - 0.5) * contrast + 0.5 + bright).clamp(0.0, 1.0);
+            let g = dec([v; 3])[0];
+            for c in 0..3 {
+                p[c] = p[c] + (g * a - p[c]) * (1.0 - blend);
+            }
         }
     });
 }
