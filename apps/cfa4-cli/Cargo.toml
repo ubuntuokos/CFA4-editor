@@ -51,6 +51,7 @@ cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
 cfa4-media-ops = { workspace = true }
 log = { workspace = true }
+chrono = { workspace = true }
 cfa4-mxf = { workspace = true }
 cfa4-mpegts = { workspace = true }
 cfa4-ogg = { workspace = true }
