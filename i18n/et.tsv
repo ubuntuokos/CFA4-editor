@@ -6119,3 +6119,13 @@ export.summary	Low	madal
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Näomudel ({kb} kB, {licence}) pole alla laaditud: loe litsentsi, nõustu sellega ja laadi mudel alla.
 	Downloading the face model…	Näomudeli allalaadimine…
 	The face model was downloaded.	Näomudel laaditi alla.
+	Channel Matte	Kanalimask
+	Matte Channel	Maskikanal
+	Displacement Map	Nihkekaart
+	Map	Kaart
+	Horizontal Channel	Horisontaalkanal
+	Vertical Channel	Vertikaalkanal
+	Edges	Servad
+	Clamp	Piirang
+	Wrap	Ümbermähkimine
+	Transparent	Läbipaistev

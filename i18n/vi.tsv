@@ -6117,3 +6117,13 @@ export.summary	Low	thấp
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Mô hình khuôn mặt ({kb} KB, {licence}) chưa được tải xuống: hãy đọc giấy phép, chấp nhận rồi tải xuống.
 	Downloading the face model…	Đang tải xuống mô hình khuôn mặt…
 	The face model was downloaded.	Đã tải xuống mô hình khuôn mặt.
+	Channel Matte	Mặt nạ kênh
+	Matte Channel	Kênh mặt nạ
+	Displacement Map	Bản đồ dịch chuyển
+	Map	Bản đồ
+	Horizontal Channel	Kênh ngang
+	Vertical Channel	Kênh dọc
+	Edges	Cạnh
+	Clamp	Giới hạn
+	Wrap	Cuộn vòng
+	Transparent	Trong suốt

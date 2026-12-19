@@ -6100,3 +6100,13 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модель облич ({kb} КБ, {licence}) не завантажено: прочитайте ліцензію, прийміть її та завантажте модель.
 	Downloading the face model…	Завантаження моделі облич…
 	The face model was downloaded.	Модель облич завантажено.
+	Channel Matte	Канальна маска
+	Matte Channel	Канал маски
+	Displacement Map	Карта зсуву
+	Map	Карта
+	Horizontal Channel	Горизонтальний канал
+	Vertical Channel	Вертикальний канал
+	Edges	Краї
+	Clamp	Обмежити
+	Wrap	Обернути
+	Transparent	Прозорий

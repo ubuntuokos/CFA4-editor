@@ -6117,3 +6117,13 @@ export.summary	Low	niska
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model twarzy ({kb} KB, {licence}) nie jest pobrany: przeczytaj licencję, zaakceptuj ją i pobierz model.
 	Downloading the face model…	Pobieranie modelu twarzy…
 	The face model was downloaded.	Model twarzy został pobrany.
+	Channel Matte	Maska kanału
+	Matte Channel	Kanał maski
+	Displacement Map	Mapa przemieszczenia
+	Map	Mapa
+	Horizontal Channel	Kanał poziomy
+	Vertical Channel	Kanał pionowy
+	Edges	Krawędzie
+	Clamp	Ogranicz
+	Wrap	Zawiń
+	Transparent	Przezroczysty

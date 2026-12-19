@@ -6119,3 +6119,13 @@ export.summary	Low	χαμηλή
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Το μοντέλο προσώπων ({kb} KB, {licence}) δεν έχει ληφθεί: διάβασε την άδεια, αποδέξου την και κατέβασέ το.
 	Downloading the face model…	Λήψη του μοντέλου προσώπων…
 	The face model was downloaded.	Το μοντέλο προσώπων λήφθηκε.
+	Channel Matte	Μάσκα καναλιού
+	Matte Channel	Κανάλι μάσκας
+	Displacement Map	Χάρτης μετατόπισης
+	Map	Χάρτης
+	Horizontal Channel	Οριζόντιο κανάλι
+	Vertical Channel	Κάθετο κανάλι
+	Edges	Άκρες
+	Clamp	Περιορισμός
+	Wrap	Αναδίπλωση
+	Transparent	Διαφανές

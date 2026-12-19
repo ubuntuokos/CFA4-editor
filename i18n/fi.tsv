@@ -6119,3 +6119,13 @@ export.summary	Low	matala
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Kasvomallia ({kb} kt, {licence}) ei ole ladattu: lue lisenssi, hyväksy se ja lataa malli.
 	Downloading the face model…	Ladataan kasvomallia…
 	The face model was downloaded.	Kasvomalli ladattiin.
+	Channel Matte	Kanavamaski
+	Matte Channel	Maskikanava
+	Displacement Map	Siirtymäkartta
+	Map	Kartta
+	Horizontal Channel	Vaakakanava
+	Vertical Channel	Pystykanava
+	Edges	Reunat
+	Clamp	Rajoita
+	Wrap	Kierrä ympäri
+	Transparent	Läpinäkyvä

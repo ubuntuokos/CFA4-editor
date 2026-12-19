@@ -6119,3 +6119,13 @@ export.summary	Low	lav
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansigtsmodellen ({kb} KB, {licence}) er ikke hentet: læs licensen, accepter den, og hent den.
 	Downloading the face model…	Henter ansigtsmodellen…
 	The face model was downloaded.	Ansigtsmodellen blev hentet.
+	Channel Matte	Kanalmaske
+	Matte Channel	Maskekanal
+	Displacement Map	Forskydningskort
+	Map	Kort
+	Horizontal Channel	Vandret kanal
+	Vertical Channel	Lodret kanal
+	Edges	Kanter
+	Clamp	Fastlås
+	Wrap	Ombryd
+	Transparent	Gennemsigtig

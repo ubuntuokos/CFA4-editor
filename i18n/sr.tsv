@@ -6117,3 +6117,13 @@ export.summary	Low	низак
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модел лица ({kb} KB, {licence}) није преузет: прочитај лиценцу, прихвати је и преузми га.
 	Downloading the face model…	Преузимање модела лица…
 	The face model was downloaded.	Модел лица је преузет.
+	Channel Matte	Канална маска
+	Matte Channel	Канал маске
+	Displacement Map	Мапа помераја
+	Map	Мапа
+	Horizontal Channel	Хоризонтални канал
+	Vertical Channel	Вертикални канал
+	Edges	Ивице
+	Clamp	Ограничи
+	Wrap	Омотај
+	Transparent	Провидно

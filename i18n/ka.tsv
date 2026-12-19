@@ -6120,3 +6120,13 @@ export.summary	Low	დაბალი
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	სახის მოდელი ({kb} KB, {licence}) ჩამოტვირთული არ არის: წაიკითხეთ ლიცენზია, მიიღეთ და ჩამოტვირთეთ.
 	Downloading the face model…	მიმდინარეობს სახის მოდელის ჩამოტვირთვა…
 	The face model was downloaded.	სახის მოდელი ჩამოიტვირთა.
+	Channel Matte	არხის მატი
+	Matte Channel	მატის არხი
+	Displacement Map	გადაადგილების რუკა
+	Map	რუკა
+	Horizontal Channel	ჰორიზონტალური არხი
+	Vertical Channel	ვერტიკალური არხი
+	Edges	კიდეები
+	Clamp	შეზღუდვა
+	Wrap	გადატარება
+	Transparent	გამჭვირვალე

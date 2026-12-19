@@ -6116,3 +6116,13 @@ export.summary	Low	低
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人臉模型（{kb} KB，{licence}）尚未下載：請閱讀授權條款，接受後下載。
 	Downloading the face model…	正在下載人臉模型…
 	The face model was downloaded.	人臉模型已下載。
+	Channel Matte	色版遮罩
+	Matte Channel	遮罩色版
+	Displacement Map	位移貼圖
+	Map	貼圖
+	Horizontal Channel	水平色版
+	Vertical Channel	垂直色版
+	Edges	邊緣
+	Clamp	限制
+	Wrap	環繞
+	Transparent	透明

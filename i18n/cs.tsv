@@ -6117,3 +6117,13 @@ export.summary	Low	nízká
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obličejů ({kb} kB, {licence}) není stažen: přečti si licenci, přijmi ji a stáhni ho.
 	Downloading the face model…	Stahuje se model obličejů…
 	The face model was downloaded.	Model obličejů byl stažen.
+	Channel Matte	Kanálová matrice
+	Matte Channel	Kanál matrice
+	Displacement Map	Posunová mapa
+	Map	Mapa
+	Horizontal Channel	Vodorovný kanál
+	Vertical Channel	Svislý kanál
+	Edges	Okraje
+	Clamp	Oříznutí
+	Wrap	Zalomení
+	Transparent	Průhledné

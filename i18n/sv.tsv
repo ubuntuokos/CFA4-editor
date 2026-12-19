@@ -6119,3 +6119,13 @@ export.summary	Low	låg
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansiktsmodellen ({kb} kB, {licence}) är inte nedladdad: läs licensen, godkänn den och ladda ned den.
 	Downloading the face model…	Laddar ned ansiktsmodellen…
 	The face model was downloaded.	Ansiktsmodellen har laddats ned.
+	Channel Matte	Kanalmask
+	Matte Channel	Maskkanal
+	Displacement Map	Förskjutningskarta
+	Map	Karta
+	Horizontal Channel	Horisontell kanal
+	Vertical Channel	Vertikal kanal
+	Edges	Kanter
+	Clamp	Begränsa
+	Wrap	Slå runt
+	Transparent	Transparent

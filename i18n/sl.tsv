@@ -6120,3 +6120,13 @@ export.summary	Low	nizka
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obrazov ({kb} KB, {licence}) ni prenesen: preberi licenco, jo sprejmi in ga prenesi.
 	Downloading the face model…	Prenašanje modela obrazov…
 	The face model was downloaded.	Model obrazov je prenesen.
+	Channel Matte	Kanalna maska
+	Matte Channel	Kanal maske
+	Displacement Map	Zemljevid premika
+	Map	Zemljevid
+	Horizontal Channel	Vodoravni kanal
+	Vertical Channel	Navpični kanal
+	Edges	Robovi
+	Clamp	Omeji
+	Wrap	Ovij
+	Transparent	Prozorno

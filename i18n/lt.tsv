@@ -6120,3 +6120,13 @@ export.summary	Low	žema
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Veidų modelis ({kb} KB, {licence}) neatsisiųstas: perskaitykite licenciją, sutikite su ja ir atsisiųskite.
 	Downloading the face model…	Atsisiunčiamas veidų modelis…
 	The face model was downloaded.	Veidų modelis atsisiųstas.
+	Channel Matte	Kanalo kaukė
+	Matte Channel	Kaukės kanalas
+	Displacement Map	Poslinkio žemėlapis
+	Map	Žemėlapis
+	Horizontal Channel	Horizontalusis kanalas
+	Vertical Channel	Vertikalusis kanalas
+	Edges	Kraštai
+	Clamp	Apriboti
+	Wrap	Apgaubti
+	Transparent	Skaidru

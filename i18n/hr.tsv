@@ -6119,3 +6119,13 @@ export.summary	Low	niska
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model lica ({kb} KB, {licence}) nije preuzet: pročitaj licencu, prihvati je i preuzmi ga.
 	Downloading the face model…	Preuzimanje modela lica…
 	The face model was downloaded.	Model lica je preuzet.
+	Channel Matte	Kanalna maska
+	Matte Channel	Kanal maske
+	Displacement Map	Mapa pomaka
+	Map	Mapa
+	Horizontal Channel	Vodoravni kanal
+	Vertical Channel	Okomiti kanal
+	Edges	Rubovi
+	Clamp	Ograniči
+	Wrap	Omotaj
+	Transparent	Prozirno

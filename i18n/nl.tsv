@@ -6117,3 +6117,13 @@ export.summary	Low	laag
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Het gezichtsmodel ({kb} kB, {licence}) is niet gedownload: lees de licentie, accepteer die en download het.
 	Downloading the face model…	Gezichtsmodel downloaden…
 	The face model was downloaded.	Het gezichtsmodel is gedownload.
+	Channel Matte	Kanaalmasker
+	Matte Channel	Maskerkanaal
+	Displacement Map	Verplaatsingskaart
+	Map	Kaart
+	Horizontal Channel	Horizontaal kanaal
+	Vertical Channel	Verticaal kanaal
+	Edges	Randen
+	Clamp	Vastklemmen
+	Wrap	Omwikkelen
+	Transparent	Transparant

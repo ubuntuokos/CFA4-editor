@@ -6118,3 +6118,13 @@ export.summary	Low	düşük
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Yüz modeli ({kb} KB, {licence}) indirilmemiş: lisansı oku, kabul et ve indir.
 	Downloading the face model…	Yüz modeli indiriliyor…
 	The face model was downloaded.	Yüz modeli indirildi.
+	Channel Matte	Kanal maskesi
+	Matte Channel	Maske kanalı
+	Displacement Map	Yer değiştirme haritası
+	Map	Harita
+	Horizontal Channel	Yatay kanal
+	Vertical Channel	Dikey kanal
+	Edges	Kenarlar
+	Clamp	Sınırla
+	Wrap	Sar
+	Transparent	Saydam

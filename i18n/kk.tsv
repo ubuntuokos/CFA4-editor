@@ -6119,3 +6119,13 @@ export.summary	Low	төмен
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Бет моделі ({kb} КБ, {licence}) жүктеп алынбаған: лицензияны оқып, қабылдап, модельді жүктеп алыңыз.
 	Downloading the face model…	Бет моделі жүктеліп жатыр…
 	The face model was downloaded.	Бет моделі жүктеп алынды.
+	Channel Matte	Арна маскасы
+	Matte Channel	Маска арнасы
+	Displacement Map	Жылжыту картасы
+	Map	Карта
+	Horizontal Channel	Көлденең арна
+	Vertical Channel	Тік арна
+	Edges	Жиектер
+	Clamp	Шектеу
+	Wrap	Айналдыру
+	Transparent	Мөлдір
