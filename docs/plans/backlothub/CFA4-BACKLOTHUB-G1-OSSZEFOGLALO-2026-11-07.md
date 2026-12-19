@@ -8,7 +8,7 @@ A 16. lépcső jóváhagyva (István, 2026-11-07). **A G1-jelentésekben rögzí
 
 | Lépcső | G1 | Függ |
 |---|---|---|
-| [1. Audit Trail](CFA4-BACKLOTHUB-G1-01-AUDIT-TRAIL-2026-11-06.md) | Feltételes PASS | #40, #41 ([CFA4-AUDIT-001 vázlat](../CFA4-AUDIT-001-1.0.md)) |
+| [1. Audit Trail](CFA4-BACKLOTHUB-G1-01-AUDIT-TRAIL-2026-11-06.md) | Feltételes PASS | #40, #41 ([CFA4-AUDIT-001 vázlat](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-AUDIT-001-1.0.md)) |
 | [2. Production Management](CFA4-BACKLOTHUB-G1-02-PRODUCTION-MANAGEMENT-2026-11-06.md) | Feltételes PASS | #42 |
 | [3. Production Structure](CFA4-BACKLOTHUB-G1-03-PRODUCTION-STRUCTURE-2026-11-06.md) | PASS | – |
 | [4. Workflow Engine (mag)](CFA4-BACKLOTHUB-G1-04-WORKFLOW-ENGINE-MAG-2026-11-06.md) | PASS | – |
