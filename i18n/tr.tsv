@@ -6129,3 +6129,6 @@ export.summary	Low	düşük
 	Wrap	Sar
 	Transparent	Saydam
 	Template tracker	Şablon izleyici
+	Production Board	Prodüksiyon Panosu
+	Ready for approval	Onaya hazır
+	Not ready for approval: {reason}	Onaya hazır değil: {reason}

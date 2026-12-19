@@ -6408,3 +6408,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Clamp	Rögzítés
 	Wrap	Körbefordulás
 	Transparent	Átlátszó
+	Production Board	Gyártási tábla
+	Ready for approval	Jóváhagyásra kész
+	Not ready for approval: {reason}	Még nem kész a jóváhagyásra: {reason}

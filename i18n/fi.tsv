@@ -6130,3 +6130,6 @@ export.summary	Low	matala
 	Wrap	Kierrä ympäri
 	Transparent	Läpinäkyvä
 	Template tracker	Mallinseuranta
+	Production Board	Tuotantotaulu
+	Ready for approval	Valmis hyväksyttäväksi
+	Not ready for approval: {reason}	Ei valmis hyväksyttäväksi: {reason}

@@ -6130,3 +6130,6 @@ export.summary	Low	madal
 	Wrap	Ümbermähkimine
 	Transparent	Läbipaistev
 	Template tracker	Mallijälgija
+	Production Board	Tootmistahvel
+	Ready for approval	Valmis kinnitamiseks
+	Not ready for approval: {reason}	Pole kinnitamiseks valmis: {reason}

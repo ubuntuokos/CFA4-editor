@@ -6130,3 +6130,6 @@ export.summary	Low	niska
 	Wrap	Omotaj
 	Transparent	Prozirno
 	Template tracker	Praćenje predloška
+	Production Board	Produkcijska ploča
+	Ready for approval	Spremno za odobrenje
+	Not ready for approval: {reason}	Nije spremno za odobrenje: {reason}

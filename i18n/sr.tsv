@@ -6128,3 +6128,6 @@ export.summary	Low	низак
 	Wrap	Омотај
 	Transparent	Провидно
 	Template tracker	Праћење шаблона
+	Production Board	Производна табла
+	Ready for approval	Спремно за одобрење
+	Not ready for approval: {reason}	Није спремно за одобрење: {reason}

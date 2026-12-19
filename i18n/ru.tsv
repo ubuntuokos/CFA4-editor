@@ -6111,3 +6111,6 @@
 	Wrap	Обернуть
 	Transparent	Прозрачный
 	Template tracker	Трекер по шаблону
+	Production Board	Панель производства
+	Ready for approval	Готово к утверждению
+	Not ready for approval: {reason}	Не готово к утверждению: {reason}

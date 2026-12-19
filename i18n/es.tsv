@@ -6135,3 +6135,6 @@
 	Wrap	Envolver
 	Transparent	Transparente
 	Template tracker	Seguidor por plantilla
+	Production Board	Panel de producción
+	Ready for approval	Listo para aprobar
+	Not ready for approval: {reason}	No está listo para aprobar: {reason}

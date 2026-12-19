@@ -6126,3 +6126,6 @@
 	Wrap	环绕
 	Transparent	透明
 	Template tracker	模板跟踪器
+	Production Board	制作看板
+	Ready for approval	可以审批
+	Not ready for approval: {reason}	尚不能审批：{reason}

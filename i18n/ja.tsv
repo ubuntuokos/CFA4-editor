@@ -6137,3 +6137,6 @@
 	Wrap	ラップ
 	Transparent	透明
 	Template tracker	テンプレートトラッカー
+	Production Board	制作ボード
+	Ready for approval	承認の準備ができています
+	Not ready for approval: {reason}	承認の準備ができていません: {reason}

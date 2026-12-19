@@ -6128,3 +6128,6 @@ export.summary	Low	niska
 	Wrap	Zawiń
 	Transparent	Przezroczysty
 	Template tracker	Śledzenie szablonu
+	Production Board	Tablica produkcji
+	Ready for approval	Gotowe do zatwierdzenia
+	Not ready for approval: {reason}	Niegotowe do zatwierdzenia: {reason}

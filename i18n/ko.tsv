@@ -6122,3 +6122,6 @@
 	Wrap	반복
 	Transparent	투명
 	Template tracker	템플릿 트래커
+	Production Board	제작 보드
+	Ready for approval	승인 준비 완료
+	Not ready for approval: {reason}	승인 준비가 되지 않음: {reason}

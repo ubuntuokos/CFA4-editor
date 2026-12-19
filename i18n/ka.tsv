@@ -6131,3 +6131,6 @@ export.summary	Low	დაბალი
 	Wrap	გადატარება
 	Transparent	გამჭვირვალე
 	Template tracker	შაბლონის ტრეკერი
+	Production Board	წარმოების დაფა
+	Ready for approval	მზადაა დასამტკიცებლად
+	Not ready for approval: {reason}	არ არის მზად დასამტკიცებლად: {reason}

@@ -6130,3 +6130,6 @@ export.summary	Low	төмен
 	Wrap	Айналдыру
 	Transparent	Мөлдір
 	Template tracker	Үлгі трекері
+	Production Board	Өндіріс тақтасы
+	Ready for approval	Бекітуге дайын
+	Not ready for approval: {reason}	Бекітуге дайын емес: {reason}
