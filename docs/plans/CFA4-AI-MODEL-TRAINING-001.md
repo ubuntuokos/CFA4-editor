@@ -1,5 +1,8 @@
 # CFA4 helyi AI-modellképzés, finomhangolás és tanulás (CFA4-AI-MODEL-TRAINING-001)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-AI-MODEL-TRAINING-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-AI-MODEL-TRAINING-001.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 > **Állapot:** JÓVÁHAGYVA 1.2 (István, 2026-11-22); a fejlesztés a 11. fejezet kapui szerint indulhat,
 > az előfeltételek teljesülése után. Egy függő pont: a D5 hivatkozás átírása a CFA4-MEDIA-INTELLIGENCE-001
 > tervre, amint az a `docs/plans`-ban van · **Utolsó átnézés:** 2026-11-22 · **Változás:** az 1.0 vázlat (István,

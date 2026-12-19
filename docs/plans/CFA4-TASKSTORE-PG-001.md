@@ -1,5 +1,8 @@
 # CFA4 PostgreSQL-adatréteg a feladatsorhoz és az AI-jobtárhoz (CFA4-TASKSTORE-PG-001)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-TASKSTORE-PG-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-TASKSTORE-PG-001.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 > **Állapot:** ELFOGADVA (István, 2026-11-07); KÓD MÉG NINCS · **Utolsó átnézés:** 2026-11-07 ·
 > **Változás:** major (első változat; a tartós jobtár redb helyett PostgreSQL; a Media Intelligence és a pgvector a tervben, István, 2026-11-07) · **Beépítve:**
 > [CFA4-AI_modules ADR 0008 (korábban 0006)](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/adr/ADR-0008-ai-processing-layer.md) F1, F2, F4 és F5 kapu · **Kapcsolódik:** CFA4

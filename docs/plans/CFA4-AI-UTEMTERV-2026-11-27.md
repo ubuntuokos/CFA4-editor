@@ -1,5 +1,8 @@
 # CFA4 AI – összehangolt ütemterv v1.1 (v1.0 VÉGLEGES + OpenSet-LLM és PG sor, 2026-11-28)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-AI-UTEMTERV-2026-11-27.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-AI-UTEMTERV-2026-11-27.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 **Állapot:** JÓVÁHAGYVA és véglegesítve (István, 2026-11-27, 23:26 CET); a fejlesztés a tervek és szabályok szerint indulhat, a 8. pont válaszai szerint (a #63 beolvadása után). `.md` fájl, **nem PR** (István szabálya). Dátum: 2026-11-27, 22:30 körül (UTC). Az adatok élő GitHub-forrásból, ma ellenőrizve.
 Alap: `CFA4-AI-200-TERV-002.md` v1.0 (D1–D13 elfogadva), `ADR-0008-kiegeszites-S1-S3-TERVEZET.md` (jóváhagyásra vár), `CFA4-MODEL-MANAGER-001.md` v1.0.
 

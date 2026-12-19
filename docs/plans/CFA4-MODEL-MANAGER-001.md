@@ -1,5 +1,8 @@
 # CFA4-MODEL-MANAGER-001: az egységes modellkezelő és -letöltő, F0-audit és adaptáció
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-MODEL-MANAGER-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-MODEL-MANAGER-001.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 > **Állapot:** **véglegesítve, 1.0** · **jóváhagyta: István, 2026-11-22** (D1–D11, lásd a 6a, 6b, 7. pont és a 2a pont D9-e) · **Készült:** 2026-11-22 · **Nyelv:** magyar
 > **Indítás:** a jóváhagyás a **tervet** véglegesíti, **nem indít megvalósítást**. A megvalósítás az F0 kapu (Qt6 kész, egui kint,
 > [ADR 0008](../adr/ADR-0008-ai-processing-layer.md)) és külön indítási engedély után kezdődik. Ez a dokumentum a megbízás

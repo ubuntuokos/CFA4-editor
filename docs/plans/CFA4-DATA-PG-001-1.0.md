@@ -1,5 +1,8 @@
 # CFA4 PostgreSQL- és pgvector-adatréteg: egyesített terv (CFA4-DATA-PG-001, VÉGLEGES 1.0)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-DATA-PG-001-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-DATA-PG-001-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 > **Állapot:** VÉGLEGES 1.0, jóváhagyta István 2026-11-15 (22:09 CET). Kódolási engedélyt továbbra sem ad: minden fázis külön engedélyt igényel (coordination.md §2.10, 73–85. sor).
 > **Dátum:** 2026-11-15 · **Döntések:** István, 2026-11-15 (P1–P17; D-1…D-8 és D-14 az ajánlás szerint) · **Szerző:** Horváth H. István (tulajdonos), Grok Bot
 > **Repóállapot (git fetch 2026-11-15 ~21:55 CET):**

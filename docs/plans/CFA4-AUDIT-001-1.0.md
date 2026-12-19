@@ -1,5 +1,8 @@
 # CFA4-AUDIT-001 – Közös CFA4-auditnapló (1.0)
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-AUDIT-001-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-AUDIT-001-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 **Dátum:** 2026-11-08 · **Állapot:** a tulajdonos (`ubuntuokos`) jóváhagyta 2026-11-08-án (BacklotHub #40: a
 napló közös CFA4-szolgáltatás; #41: M1-ben a szereplő a helyi OS-felhasználó). Döntés: [ADR 0008](../adr/ADR-0008-cfa4-audit.md).
 **Előzmény:** a BacklotHub 1. lépcső (Audit Trail) G1-forrásvizsgálata (projekt-munkaanyag)

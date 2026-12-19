@@ -1,5 +1,8 @@
 # CFA4-APP-CONTEXT-MODE-001 – Context Mode-szerű képesség a CFA4 alkalmazásban (ellenőrzés és javított terv), VÉGLEGES 1.0
 
+> **Kanonikus példány: [CFA4-Plans `CFA4-AI_modules/docs/plans/CFA4-APP-CONTEXT-MODE-001-1.0.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AI_modules/docs/plans/CFA4-APP-CONTEXT-MODE-001-1.0.md); ez a másolat nem érvényes** (a CFA4-Plans-ban a másik tároló példánya a legfrissebben elfogadott; István, 2026-12-19, CFA4-PLANS-DUPLIKACIO-001 10. fejezet). A szöveg alatta változatlan.
+
+
 > **Állapot:** VÉGLEGES 1.0, jóváhagyta István (ubuntuokos) 2026-11-28-án (D1–D9 az ajánlás szerint; a „véglegesítsd, és utána kezdheted a fejlesztést” utasítással). Ez a szöveg a 0.3 változata; a 0.1–0.3 a munkamenet előzménye, a repóban ez a fájl az irányadó (`docs/coordination.md` §2.11).
 > **Dátum:** 2026-11-28 · **Kérte:** István (ubuntuokos) · **Előzmény:** `CFA4-APP-CONTEXT-MODE-001-0.1.md`
 > **Hatókör:** a CFA4 **mint termék** (Qt6 UI, Rust-motor, helyi MI, helyi PostgreSQL). A fejlesztési folyamatra (agentek, CI) ez nem vonatkozik.
