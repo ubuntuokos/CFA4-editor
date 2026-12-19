@@ -154,6 +154,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("audit", 1),
     ("tcsync", 1),
     ("tlx", 1),
+    ("afd", 1),
     ("surface-catalog", 1),
     ("tcsync-io", 5),
     ("alsa-announce", 5),
