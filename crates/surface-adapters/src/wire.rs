@@ -83,7 +83,7 @@ impl ErrorCode {
                 // no source-tree path: only a source checkout has one (AC-12, AC-13)
                 (
                     "CFA4 may not open the device.",
-                    "Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install (docs/control-surfaces-access.md).",
+                    "Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.",
                 )
             }
             ErrorCode::DeviceBusy => (
