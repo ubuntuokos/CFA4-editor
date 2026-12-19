@@ -1961,6 +1961,7 @@ dependencies = [
  "sha2",
  "thiserror 2.0.21",
  "web-time",
+ "zeroize",
 ]
 
 [[package]]
@@ -1986,6 +1987,7 @@ dependencies = [
  "cfa4-cineform",
  "cfa4-codecs",
  "cfa4-color",
+ "cfa4-crypt",
  "cfa4-dnx",
  "cfa4-dsd",
  "cfa4-dv",
@@ -2024,6 +2026,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "web-time",
+ "zeroize",
 ]
 
 [[package]]
