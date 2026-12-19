@@ -462,6 +462,24 @@ fn custom_handles_reach_the_native_keyframes() {
 }
 
 #[test]
+fn a_cubic_bezier_key_becomes_a_native_curve_keyframe() {
+    let step = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity",
+                        "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "cubic_bezier", "curve": [0.2, 1.5, 0.4, 1.0] } ] }]);
+    let mut rec = recipe_of("bez", step);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    s.execute("recipe.apply", json!({"recipe": "bez", "clips": [c[0]]})).unwrap();
+    let p = param(&s, c[0], "opacity", "opacity");
+    assert_eq!(p.keyframes[0].interp, cfa4_project::Interpolation::Curve { y1: 1500, y2: 1000 });
+    assert!((p.keyframes[0].out_influence - 0.2).abs() < 1e-9);
+    assert!((p.keyframes[1].in_influence - 0.6).abs() < 1e-9);
+    // y1 > 1 overshoots the target somewhere on the way
+    let t0 = p.keyframes[0].time.0;
+    let peak = (1..100).map(|i| p.f64_at(Tick(t0 + SEC * i / 100))).fold(f64::MIN, f64::max);
+    assert!(peak > 1.0, "{peak}");
+}
+
+#[test]
 fn the_anchor_and_the_shutter_angle_are_native_parameters() {
     let steps = json!([
         { "target": "a", "start": 0, "duration": SEC, "property": "anchor_x", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 200.0 } ] },

@@ -113,7 +113,7 @@ fn rejections_have_stable_class_and_code() {
     v["duration"] = json!("long");
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA");
     let mut v = recipe_json("x");
-    v["schema_version"] = json!(3);
+    v["schema_version"] = json!(4);
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA_VERSION");
     // semantic
     let mut v = recipe_json("Bad Id");
@@ -447,7 +447,7 @@ fn schema_two_features_need_schema_two() {
     infl["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
     infl["steps"][0]["keys"][1]["influence"] = json!([0.5, 0.5]);
     expect_err(&infl, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
-    expect_err(&v2(json!({"schema_version": 3})), ErrorClass::Schema, "RECIPE_SCHEMA");
+    expect_err(&v2(json!({"schema_version": 4})), ErrorClass::Schema, "RECIPE_SCHEMA");
 }
 
 #[test]
@@ -538,4 +538,36 @@ fn the_compatibility_record_is_checked() {
     let mut extra = v;
     extra["compat"]["os"] = json!("linux");
     expect_err(&extra, ErrorClass::Schema, "RECIPE_SCHEMA");
+}
+
+// ---------- schema 3: free cubic Bézier easing ----------
+
+fn v3(mut v: Value) -> Value {
+    v["schema_version"] = json!(3);
+    v
+}
+
+fn bezier_recipe(curve: Value) -> Value {
+    let mut v = v3(recipe_json("x"));
+    v["steps"][0]["keys"][1]["easing"] = json!("cubic_bezier");
+    if !curve.is_null() {
+        v["steps"][0]["keys"][1]["curve"] = curve;
+    }
+    v
+}
+
+#[test]
+fn a_cubic_bezier_key_needs_schema_3_and_a_valid_curve() {
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([0.2, 1.4, 0.4, 1.0])))).is_ok());
+    let mut v2r = bezier_recipe(json!([0.2, 1.4, 0.4, 1.0]));
+    v2r["schema_version"] = json!(2);
+    expect_err(&v2r, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    expect_err(&bezier_recipe(Value::Null), ErrorClass::Semantic, "RECIPE_CURVE_MISSING");
+    let mut stray = v3(recipe_json("x"));
+    stray["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
+    stray["steps"][0]["keys"][1]["curve"] = json!([0.2, 0.0, 0.4, 1.0]);
+    expect_err(&stray, ErrorClass::Semantic, "RECIPE_CURVE_EASING");
+    // x outside 0..=1 and y outside -2..=3 are refused
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([1.5, 0.0, 0.4, 1.0])))).is_err());
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([0.2, 5.0, 0.4, 1.0])))).is_err());
 }

@@ -4773,6 +4773,7 @@ fn interpolation_id(i: cfa4_project::Interpolation) -> &'static str {
         I::Overshoot => "overshoot",
         I::Elastic => "elastic",
         I::Bounce => "bounce",
+        I::Curve { .. } => "curve",
     }
 }
 

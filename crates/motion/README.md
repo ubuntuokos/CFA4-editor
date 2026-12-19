@@ -10,7 +10,7 @@ is missing is built. Pure Rust (layer L2), no UI, no file or clock access; all t
 | anchor, position, scale (uniform or width/height), rotation | effect `motion` and effect `transform` (`crates/project/src/effect.rs`) | keyframed; position is a point, `NaN` means "centre" |
 | opacity | effect `opacity` (0–100 %) and `transform` | |
 | motion blur | `transform` effect, `shutter_angle` / `shutter_override` | shutter-angle blur |
-| easing | `Interpolation` (`crates/project/src/keyframe.rs`): Linear, Hold, Bezier (influence handles), AutoBezier, ContinuousBezier, EaseIn, EaseOut, Sine, Expo, Circ, Overshoot, Elastic, Bounce | the curve of a segment is set by the key it *leaves* (and, for ease-in, by the key it arrives at) |
+| easing | `Interpolation` (`crates/project/src/keyframe.rs`): Linear, Hold, Bezier (influence handles), AutoBezier, ContinuousBezier, EaseIn, EaseOut, Sine, Expo, Circ, Overshoot, Elastic, Bounce, Curve (free cubic Bézier, y handles in thousandths) | the curve of a segment is set by the key it *leaves* (and, for ease-in, by the key it arrives at) |
 | mask | `crates/project/src/mask.rs`, keyframed path values | |
 | layer order, blend mode | tracks and `opacity` effect | |
 | 2.5D tilt | effect `basic_3d` (swivel, tilt, distance) | one plane only, no camera |
