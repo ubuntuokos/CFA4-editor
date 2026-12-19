@@ -10716,7 +10716,17 @@
   },
   {
    "from": "cfa4-engine/gate.rs",
+   "item": "MediaKind",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/gate.rs",
    "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/gate.rs",
+   "item": "ItemKind",
    "to": "cfa4-project"
   },
   {
