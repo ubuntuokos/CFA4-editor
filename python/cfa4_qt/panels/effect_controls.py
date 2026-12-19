@@ -665,8 +665,9 @@ class ParamRow(LinedRow):
 
 MASK_MODES = (N_("None"), N_("Add"), N_("Subtract"), N_("Intersect"), N_("Lighten"), N_("Darken"), N_("Difference"))
 TRACK_METHODS = (N_("Position"), N_("Position & Rotation"), N_("Position, Scale & Rotation"))
-# (engine label, menu text): the point tracker (default) or the correlation-filter object tracker
-TRACKERS = (("Points", N_("Point tracker")), ("Correlation", N_("Correlation tracker")))
+# (engine label, menu text): the point tracker (default), the correlation-filter object tracker or the
+# template tracker (zero-normalised cross-correlation, position only)
+TRACKERS = (("Points", N_("Point tracker")), ("Correlation", N_("Correlation tracker")), ("Template", N_("Template tracker")))
 MASK_GLYPHS = {"ellipse": "◯", "polygon": "▭", "bezier": "✎"}
 
 
