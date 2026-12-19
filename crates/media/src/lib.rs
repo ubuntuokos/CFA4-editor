@@ -19,6 +19,7 @@ pub mod cache;
 pub mod cancel;
 pub mod digits;
 pub mod dpx;
+pub mod encrypted;
 pub mod fallback;
 pub mod generators;
 pub mod oma;
@@ -377,6 +378,9 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
 /// Open a file from disk (native only).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn open_path(path: &Path, extra: &[Opener]) -> Result<SharedSource> {
+    if encrypted::has_extension(path) {
+        return Err(encrypted::needs_password(path));
+    }
     let bytes = std::fs::read(path).map_err(|e| MediaError::Io(format!("{}: {e}", path.display())))?;
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     open_with_fallback(path, open_bytes(&name, bytes.into(), extra))

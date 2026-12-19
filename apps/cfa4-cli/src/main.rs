@@ -33,6 +33,7 @@ macro_rules! out {
 mod args;
 mod binaural;
 mod codecs_cmd;
+mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
@@ -128,9 +129,17 @@ SUBCOMMANDS
   export --list-presets [query] list export presets (name, category, format) as JSON
   render --seconds S --out f.png [--scale 0.5] [--allow-offline]
                                 render one Program frame to PNG (offline media: as for export)
-  probe <media> [--image-sequence]
+  decrypt <in.cfa4enc> --password-file f [--out file] [--force]
+                                decrypt a password-protected file (CFA4ENC1); the password is the first
+                                line of the file, never an argument; the result is written to a private
+                                temporary file and renamed, nothing is left behind on failure;
+                                forgotten passwords cannot be recovered
+  encrypt <in> --password-file f [--out file.cfa4enc] [--force]
+                                protect a file with a password (AES-256-GCM, Argon2id); keeps the input
+  probe <media> [--image-sequence] [--password-file f]
                                 media info as JSON, with MXF / Ogg / BWF details; with
-                                --image-sequence <media> is the first numbered still of a sequence
+                                --image-sequence <media> is the first numbered still of a sequence;
+                                a .cfa4enc file is read with --password-file, without an unencrypted copy
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
      [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
@@ -544,9 +553,18 @@ async fn cli() {
     match cmd {
         "help" | "-h" => out!("{HELP}"),
         "version" => outln!("CFA4 CLI {}", env!("CARGO_PKG_VERSION")),
+        "decrypt" | "encrypt" => {
+            let r = if cmd == "decrypt" { crypt_cmd::decrypt(&a) } else { crypt_cmd::encrypt(&a) };
+            match r {
+                Ok(v) => print(&a, &v),
+                Err(crypt_cmd::Refusal::Usage(e)) => usage(e),
+                Err(crypt_cmd::Refusal::Failed(e)) => fail(format!("{cmd}: {e}")),
+            }
+        }
         "probe" => {
-            let path = a.pos(1).unwrap_or_else(|| usage("probe <media> [--image-sequence]"));
-            match probe::probe(path, a.flag("--image-sequence")) {
+            let path = a.pos(1).unwrap_or_else(|| usage("probe <media> [--image-sequence] [--password-file f]"));
+            let password = a.opt("--password-file").map(|f| crypt_cmd::read_password(f).unwrap_or_else(|e| fail(format!("probe: {e}"))));
+            match probe::probe(path, a.flag("--image-sequence"), password.as_deref().map(Vec::as_slice)) {
                 Ok(v) => print(&a, &v),
                 Err(e) => fail(e),
             }
