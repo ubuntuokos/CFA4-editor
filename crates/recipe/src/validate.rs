@@ -128,6 +128,9 @@ fn validate_compat(r: &Recipe) -> Result<(), RecipeError> {
     Ok(())
 }
 
+/// The longest a path handle may reach, in pixels.
+const MAX_HANDLE_PX: f64 = 20_000.0;
+
 fn validate_path(r: &Recipe, s: &Step, at: &str) -> Result<(), RecipeError> {
     if s.property == Property::PositionPath {
         let Some(p) = &s.path else {
@@ -147,6 +150,17 @@ fn validate_path(r: &Recipe, s: &Step, at: &str) -> Result<(), RecipeError> {
         }
         if let Some(w) = p.points.windows(2).position(|w| w[0] == w[1]) {
             return Err(sem("RECIPE_PATH_POINTS", "neighbouring points of a path must differ", format!("{at}.path.points[{}]", w + 1)));
+        }
+        if let Some(h) = &p.handles {
+            needs_v3(r, "`path.handles`", format!("{at}.path.handles"))?;
+            if h.len() != p.points.len() {
+                return Err(sem("RECIPE_PATH_HANDLES", "`handles` needs one entry per point (null for automatic)", format!("{at}.path.handles")));
+            }
+            for (i, e) in h.iter().enumerate() {
+                for v in e.iter().flatten() {
+                    check_range(*v, -MAX_HANDLE_PX, MAX_HANDLE_PX, &format!("{at}.path.handles[{i}]"))?;
+                }
+            }
         }
         needs_v2(r, "`position_path`", format!("{at}.property"))?;
     } else if s.path.is_some() {

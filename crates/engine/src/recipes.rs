@@ -143,7 +143,19 @@ fn step_keys(cmd: &str, s: &Step, params: &BTreeMap<String, f64>, origin: Tick) 
     let slot = &s.target;
     if s.property == Property::PositionPath {
         let spec = s.path.as_ref().ok_or_else(|| bad(cmd, format!("`{slot}`: a position_path step has no path")))?;
-        let pts: Vec<cfa4_motion::path::Waypoint> = spec.points.iter().map(|p| cfa4_motion::path::Waypoint::new(p[0], p[1])).collect();
+        let pts: Vec<cfa4_motion::path::Waypoint> = spec
+            .points
+            .iter()
+            .enumerate()
+            .map(|(i, p)| {
+                let mut w = cfa4_motion::path::Waypoint::new(p[0], p[1]);
+                if let Some(h) = spec.handles.as_ref().and_then(|h| h.get(i)).copied().flatten() {
+                    w.handle_in = Some(cfa4_geom::Vec2::new(h[0], h[1]));
+                    w.handle_out = Some(cfa4_geom::Vec2::new(h[2], h[3]));
+                }
+                w
+            })
+            .collect();
         let path = cfa4_motion::path::MotionPath::new(&pts).map_err(|e| bad(cmd, format!("`{slot}`: {e}")))?;
         let ease = match spec.ease {
             RPathEase::Linear => cfa4_motion::path::PathEase::Linear,

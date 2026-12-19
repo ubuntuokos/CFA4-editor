@@ -571,3 +571,22 @@ fn a_cubic_bezier_key_needs_schema_3_and_a_valid_curve() {
     assert!(parse_recipe(&bytes(&bezier_recipe(json!([1.5, 0.0, 0.4, 1.0])))).is_err());
     assert!(parse_recipe(&bytes(&bezier_recipe(json!([0.2, 5.0, 0.4, 1.0])))).is_err());
 }
+
+#[test]
+fn spline_handles_need_schema_3_one_entry_per_point_and_sane_values() {
+    let mut v = v3(with_step(recipe_json("x"), path_step(json!([[0.0, 0.0], [300.0, 100.0], [600.0, 0.0]]))));
+    v["steps"][0]["path"]["handles"] = json!([null, [-80.0, 0.0, 80.0, 0.0], null]);
+    assert!(parse_recipe(&bytes(&v)).is_ok());
+    let mut v2r = v.clone();
+    v2r["schema_version"] = json!(2);
+    expect_err(&v2r, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    let mut short = v.clone();
+    short["steps"][0]["path"]["handles"] = json!([null, null]);
+    expect_err(&short, ErrorClass::Semantic, "RECIPE_PATH_HANDLES");
+    let mut wild = v.clone();
+    wild["steps"][0]["path"]["handles"] = json!([null, [1.0e9, 0.0, 0.0, 0.0], null]);
+    assert!(parse_recipe(&bytes(&wild)).is_err());
+    // a schema 2 path without handles reads and serialises as before
+    let plain = v2(with_step(recipe_json("y"), path_step(json!([[0.0, 0.0], [300.0, 100.0]]))));
+    assert!(!serde_json::to_string(&parse_recipe(&bytes(&plain)).unwrap()).unwrap().contains("handles"));
+}
