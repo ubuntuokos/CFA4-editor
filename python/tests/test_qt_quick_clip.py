@@ -38,10 +38,13 @@ from cfa4_qt.quick_clip.model import (
     parse_narrations,
     parse_state,
     parse_suggestions,
+    parse_template,
+    replace_shot_request,
     seconds_label,
     split_request,
     suggest_request,
     swap_moves,
+    template_request,
 )
 
 S = TICKS_PER_SECOND
@@ -812,4 +815,55 @@ def test_a_failed_search_is_shown_and_the_step_goes_on(qt: Any) -> None:
     w.suggest_button.click()
     assert "no transcript" in w.suggest_status.text() and "no transcript" in w.status.text()
     assert w.suggest_button.isEnabled()
+    w.close_for_quit()
+
+
+# ----- template from a reference video (F3) -----
+
+
+def test_template_state_and_requests() -> None:
+    assert parse_state(reply()).template_shots is None
+    st = parse_state(reply(template={"shots": [21, "x", -4, True, 20], "count": 2}))
+    assert st.template_shots == (21, 20)
+    bads: tuple[Any, ...] = (None, 5, [], {"shots": "x"}, {"count": 3})
+    for bad in bads:
+        assert parse_template(bad) is None
+    assert template_request("", "9:16") is None
+    assert template_request("/m/ref.mp4", "9:16") == (
+        "quickClip.templateFromReference",
+        {"path": "/m/ref.mp4", "aspect": "9:16"},
+    )
+    assert template_request("/m/ref.mp4", "2:1") == ("quickClip.templateFromReference", {"path": "/m/ref.mp4"})
+    assert replace_shot_request(None, "/m/mine.mp4") is None
+    assert replace_shot_request(21, "") is None
+    assert replace_shot_request(21, "/m/mine.mp4") == ("quickClip.replaceShot", {"clip": 21, "path": "/m/mine.mp4"})
+
+
+def test_template_from_reference_and_replace_shot(qt: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    from PySide6.QtWidgets import QFileDialog
+
+    w, host = window(qt)
+    w.enter()
+    assert w.replace_shot_button.isHidden(), "only a template has shots to replace"
+    picked = ["/m/ref.mp4"]
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *_a, **_k: (picked[0], ""))
+    template = reply(template={"shots": [20, 21], "count": 2})
+    host.engine.replies["quickClip.templateFromReference"] = {**template, "template": {"shots": 2, "beats": 0}}
+    host.engine.replies["quickClip.state"] = template
+    w.template_button.click()
+    assert ("quickClip.templateFromReference", {"path": "/m/ref.mp4", "aspect": "9:16"}) in host.engine.sent
+    assert "2" in w.status.text()
+    w.show_state(parse_state(template))
+    assert not w.replace_shot_button.isHidden() and not w.replace_shot_button.isEnabled(), "choose a shot first"
+    w.clips.setCurrentRow(1)
+    assert w.replace_shot_button.isEnabled()
+    picked[0] = "/m/mine.mp4"
+    w.replace_shot_button.click()
+    assert last(host) == ("quickClip.replaceShot", {"clip": 21, "path": "/m/mine.mp4"})
+    # a cancelled file dialog sends nothing
+    picked[0] = ""
+    n = len(host.engine.sent)
+    w.replace_shot_button.click()
+    w.template_button.click()
+    assert len(host.engine.sent) == n
     w.close_for_quit()
