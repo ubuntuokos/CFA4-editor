@@ -243,6 +243,14 @@ without the SDK.
   (identity at neutral parameters, determinism, range, a known value each, temporal/track effects through
   the compositor). `scenes_are_distinct` guards against blank or duplicate
   scenes.
+- **Line-art pen** (CFA4-LINEART-001 L2; `crates/text/src/pen.rs`, `crates/golden/tests/pen.rs`): open strokes
+  with round caps and joins, ink wobble in the geometry and the stripe hatch. Unit tests check caps and
+  joins (round, not square or mitred; coverage never above 1), orientation independence, the wobble bound
+  and determinism, the hatch duty (1.0 / 2.2) and hostile input (NaN, infinity, huge values) without a panic.
+  The golden test draws one figure at 1080p (8 px per unit) and at 4K (16 px per unit); only a 640×360
+  window of each frame is committed (goldens stay under 50 KB), and the 4K frame averaged 2×2 must match the
+  1080p frame (resolution independence). Coverage masks are the whole interface to the compositor, so CPU
+  and GPU receive the same input.
 - **Video transitions** (`crates/render/src/transitions/tests.rs`) are checked for every transition
   (84 modern, 21 Legacy, 7 hidden Obsolete): p = 0 is exactly the outgoing frame and p = 1 exactly
   the incoming one, near both ends the output is close to that frame (continuity), the midpoint differs
