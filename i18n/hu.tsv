@@ -6504,3 +6504,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}. oldal: a(z) “{name}” átmenetnek nincs “{param}” paramétere; kimarad
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}. oldal: “{name}” átmenet: a(z) “{param}” nem lehet “{value}”; az alapértéke marad
 	page {page}: transition “{name}”: only the first {count} parameters are read	{page}. oldal: “{name}” átmenet: csak az első {count} paraméter számít
+	Polar Coordinates	Poláris koordináták
+	Conversion	Átalakítás
+	Rectangular to Polar	Derékszögűből polárisba
+	Polar to Rectangular	Polárisból derékszögűbe

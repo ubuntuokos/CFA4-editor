@@ -6232,3 +6232,7 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	ページ{page}:トランジション“{name}”にパラメーター“{param}”はありません。省略されます
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	ページ{page}:トランジション“{name}”:“{param}”を“{value}”にはできません。既定値のままです
 	page {page}: transition “{name}”: only the first {count} parameters are read	ページ{page}:トランジション“{name}”:最初の{count}個のパラメーターだけが読み込まれます
+	Polar Coordinates	極座標
+	Conversion	変換
+	Rectangular to Polar	直交座標から極座標へ
+	Polar to Rectangular	極座標から直交座標へ

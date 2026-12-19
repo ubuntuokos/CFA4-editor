@@ -6230,3 +6230,7 @@
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	página {page}: la transición “{name}” no tiene el parámetro “{param}”; se omite
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	página {page}: transición “{name}”: “{param}” no puede ser “{value}”; conserva su valor predeterminado
 	page {page}: transition “{name}”: only the first {count} parameters are read	página {page}: transición “{name}”: solo se leen los primeros {count} parámetros
+	Polar Coordinates	Coordenadas polares
+	Conversion	Conversión
+	Rectangular to Polar	De rectangulares a polares
+	Polar to Rectangular	De polares a rectangulares
