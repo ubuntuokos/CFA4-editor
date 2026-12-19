@@ -9,9 +9,9 @@ use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
 
 /// The newest schema version this crate reads and writes.
-pub const SCHEMA_VERSION: u32 = 2;
-/// The oldest one it still reads. Version 2 only adds optional fields and variants (J-4, J-6); a
-/// recipe that uses one of them must say `schema_version: 2`.
+pub const SCHEMA_VERSION: u32 = 3;
+/// The oldest one it still reads. Versions 2 and 3 only add optional fields and variants (J-4, J-6; the
+/// free cubic Bezier ease); a recipe that uses one of them must say the version that introduced it.
 pub const MIN_SCHEMA_VERSION: u32 = 1;
 
 /// What this engine can apply, by name: the strings a recipe may list in `compat.requires`.
@@ -23,6 +23,7 @@ pub const FEATURES: &[&str] = &[
     "easing.elastic",
     "easing.bounce",
     "easing.influence",
+    "easing.cubic_bezier",
     "property.anchor",
     "property.shutter_angle",
     "property.position_path",
@@ -234,6 +235,10 @@ pub struct Key {
     /// the default handles reach one third.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub influence: Option<[f64; 2]>,
+    /// Free cubic Bezier (schema 3), `[x1, y1, x2, y2]` as in CSS `cubic-bezier`: `x1` and `x2` in 0..=1,
+    /// `y1` and `y2` in -2..=3 (below 0 or above 1 overshoots). Only with the easing `cubic_bezier`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub curve: Option<[f64; 4]>,
 }
 
 /// A literal number or a reference to a [`Parameter`] resolved when the recipe is applied.
@@ -263,12 +268,19 @@ pub enum Easing {
     Back,
     Elastic,
     Bounce,
+    /// A free cubic Bezier (schema 3); the key carries `curve`.
+    CubicBezier,
 }
 
 impl Easing {
     /// Whether the easing needs schema version 2.
     pub fn needs_v2(self) -> bool {
         matches!(self, Easing::Sine | Easing::Expo | Easing::Circ | Easing::Back | Easing::Elastic | Easing::Bounce)
+    }
+
+    /// Whether the easing needs schema version 3.
+    pub fn needs_v3(self) -> bool {
+        self == Easing::CubicBezier
     }
 }
 

@@ -131,7 +131,8 @@ pub(crate) fn slots(r: &Recipe) -> Vec<String> {
 }
 
 /// A key before the easing is mapped: time, native value, the easing arriving at it and its custom handles.
-type RawKey = (Tick, f64, Easing, Option<[f64; 2]>);
+/// (time, native value, easing, influence handles, value handles `[y1, y2]` of a free cubic Bezier)
+type RawKey = (Tick, f64, Easing, Option<[f64; 2]>, Option<[f64; 2]>);
 
 /// The largest distance (pixels) a baked path may stray from the curve between two keys.
 const PATH_TOLERANCE_PX: f64 = 0.5;
@@ -152,8 +153,8 @@ fn step_keys(cmd: &str, s: &Step, params: &BTreeMap<String, f64>, origin: Tick) 
         };
         let start = Tick(origin.0.saturating_add(s.start.0));
         let baked = path.bake_within(start, s.duration, ease, PATH_TOLERANCE_PX).map_err(|e| bad(cmd, format!("`{slot}`: {e}")))?;
-        let xs = baked.iter().map(|k| (k.time, k.value.x, Easing::Linear, None)).collect();
-        let ys = baked.iter().map(|k| (k.time, k.value.y, Easing::Linear, None)).collect();
+        let xs = baked.iter().map(|k| (k.time, k.value.x, Easing::Linear, None, None)).collect();
+        let ys = baked.iter().map(|k| (k.time, k.value.y, Easing::Linear, None, None)).collect();
         return Ok(vec![(Property::PositionX, xs), (Property::PositionY, ys)]);
     }
     let (lo, hi) = s.property.range();
@@ -170,7 +171,12 @@ fn step_keys(cmd: &str, s: &Step, params: &BTreeMap<String, f64>, origin: Tick) 
         if matches!(s.property, Property::ScaleX | Property::ScaleY) && nv < 0.0 {
             return Err(bad(cmd, format!("`{slot}` {}: a negative scale cannot be applied (the clip scale starts at 0 %)", s.property.as_str())));
         }
-        keys.push((t, nv, k.easing, k.influence));
+        // a free cubic Bezier is the key's `curve` [x1, y1, x2, y2]: x1 and x2 become the handle influences
+        let (influence, ys) = match k.curve {
+            Some(c) if k.easing == Easing::CubicBezier => (Some([c[0].clamp(0.01, 1.0), (1.0 - c[2]).clamp(0.01, 1.0)]), Some([c[1], c[3]])),
+            _ => (k.influence, None),
+        };
+        keys.push((t, nv, k.easing, influence, ys));
     }
     Ok(vec![(s.property, keys)])
 }
@@ -237,13 +243,20 @@ pub(crate) fn build_tracks(cmd: &str, r: &Recipe, params: &BTreeMap<String, f64>
                     }
                 }
                 Easing::Hold => hold[i - 1] = true,
+                Easing::CubicBezier => {
+                    if let (Some(inf), Some(y)) = (raw[i].3, raw[i].4) {
+                        influence.insert(raw[i].0, inf);
+                        let milli = |v: f64| (v * 1000.0).round().clamp(-2000.0, 3000.0) as i16;
+                        shaped[i - 1] = Some(Interpolation::Curve { y1: milli(y[0]), y2: milli(y[1]) });
+                    }
+                }
                 other => shaped[i - 1] = preset(other),
             }
         }
         let keys = raw
             .iter()
             .enumerate()
-            .map(|(i, (t, v, _, _))| {
+            .map(|(i, (t, v, _, _, _))| {
                 let interp = if hold[i] {
                     Interpolation::Hold
                 } else if let Some(p) = shaped[i] {
