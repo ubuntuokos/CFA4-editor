@@ -2227,3 +2227,51 @@ fn subspace_warp_ignores_damaged_or_foreign_trajectory_files() {
     assert!(subspace_warp::decode(1, &bytes).is_none());
     assert!(subspace_warp::decode(u64::from_le_bytes(bytes[8..16].try_into().unwrap()), &bytes).is_some());
 }
+
+/// One stabilised frame (Smooth Motion, Stabilize Only) of the shaky clip, at the given size.
+fn smooth_frame(method: u32, w: usize, h: usize, key: u64, edit: impl Fn(&mut EffectInstance)) -> Image {
+    let now = 12.0 / 24.0;
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now, key, seq: (w as u32, h as u32), pic: shaky };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "result", ParamValue::Choice(0));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    set(&mut e, "method", ParamValue::Choice(method));
+    edit(&mut e);
+    clear_stabilizer_cache();
+    let mut img = env.render(now, 1.0);
+    crate::effects::apply(&mut img, &e, &FxCtx { seconds: now, env: Some(&env), ..cx() });
+    img
+}
+
+fn mean_abs_diff(a: &Image, b: &Image) -> f64 {
+    a.px.iter().zip(&b.px).map(|(x, y)| f64::from((x - y).abs())).sum::<f64>() / a.px.len().max(1) as f64
+}
+
+/// CFA4-STABILIZER-001 S5: `Crop Less <-> Smooth More` changes the result of every method.
+#[test]
+fn crop_less_changes_the_result_of_every_stabilizer_method() {
+    for method in 0..4u32 {
+        let key = 0x5A50 + u64::from(method);
+        let loose = smooth_frame(method, 192, 128, key, |e| setf(e, "crop_less", 0.0));
+        let tight = smooth_frame(method, 192, 128, key, |e| setf(e, "crop_less", 100.0));
+        let d = mean_abs_diff(&loose, &tight);
+        eprintln!("S5 crop_less, method {method}: mean difference {d:.5}");
+        assert!(loose.px.iter().chain(&tight.px).all(|v| v.is_finite()), "method {method}");
+        assert!(d > 1e-4, "method {method}: Crop Less has no effect ({d})");
+    }
+}
+
+/// CFA4-STABILIZER-001 S5: `Detailed Analysis` analyses at 960 px instead of 480 px, so it only
+/// matters for clips wider than 480 px; there it changes the result of every method.
+#[test]
+fn detailed_analysis_changes_the_result_of_every_method_on_a_wide_clip() {
+    for method in 0..4u32 {
+        let key = 0x5A60 + u64::from(method);
+        let plain = smooth_frame(method, 960, 540, key, |_| {});
+        let detailed = smooth_frame(method, 960, 540, key, |e| set(e, "detailed", ParamValue::Bool(true)));
+        let d = mean_abs_diff(&plain, &detailed);
+        eprintln!("S5 detailed, method {method}: mean difference {d:.6}");
+        assert!(plain.px.iter().chain(&detailed.px).all(|v| v.is_finite()), "method {method}");
+        assert!(d > 1e-6, "method {method}: Detailed Analysis has no effect ({d})");
+    }
+}
