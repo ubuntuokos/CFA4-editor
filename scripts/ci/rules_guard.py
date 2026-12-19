@@ -470,11 +470,13 @@ def blank_shell_comments(text: str) -> str:
     """`text` (shell lines) with each comment, a `#` starting a word outside quotes up to the end of its line,
     replaced by spaces of the same length, so that its URLs and names are not searched and indexes stay the
     same. One linear scan. An escaped character belongs to its word (`x\\ #tag` has no comment), and a
-    `$(…)` has its own quote state (`"$(echo " #tag")"`: the `#` is quoted inside the substitution)."""
+    `$(…)` or backquoted command has its own quote state (`"$(echo " #tag")"`, `` "`echo " #tag"`" ``: the `#`
+    is quoted inside the substitution)."""
     out = list(text)
     quote = ""
-    # The quote state and the open parentheses outside each `$(` that is still open.
-    frames: list[tuple[str, int]] = []
+    # The quote state and the open parentheses outside each `$(` or backquote that is still open, and which of
+    # the two opened it.
+    frames: list[tuple[str, int, str]] = []
     parens = 0
     escaped = -1  # index of the last character taken literally by a backslash
     i = 0
@@ -488,8 +490,16 @@ def blank_shell_comments(text: str) -> str:
         if quote == "'":
             if char == "'":
                 quote = ""
+        elif char == "`":
+            # A backquote closes the innermost backquoted command whatever its inner quotes, else opens one.
+            if frames and frames[-1][2] == "`":
+                quote, parens, _ = frames.pop()
+            elif len(frames) < MAX_NESTING:
+                frames.append((quote, parens, "`"))
+                quote = ""
+                parens = 0
         elif char == "$" and text.startswith("$(", i) and len(frames) < MAX_NESTING:
-            frames.append((quote, parens))
+            frames.append((quote, parens, "("))
             quote = ""
             parens = 0
             i += 2
@@ -504,8 +514,8 @@ def blank_shell_comments(text: str) -> str:
         elif char == ")":
             if parens:
                 parens -= 1
-            elif frames:
-                quote, parens = frames.pop()
+            elif frames and frames[-1][2] == "(":
+                quote, parens, _ = frames.pop()
         elif char == "#" and (i == 0 or (i - 1 != escaped and (text[i - 1].isspace() or text[i - 1] in ";&|()<>"))):
             stop = text.find("\n", i)
             stop = n if stop < 0 else stop
@@ -540,7 +550,13 @@ def command_line_end(text: str, start: int, end: int) -> int:
 def drop_continuations(text: str) -> str:
     """`text` without its backslash-newline pairs outside single quotes, as the shell joins continued lines
     (`download \\` + newline + `latest` gives the tag `latest`); a quoted newline stays."""
+    return joined_continuations(text)[0]
+
+
+def joined_continuations(text: str) -> tuple[str, list[int]]:
+    """`drop_continuations(text)` and, for each kept character, its index in `text`."""
     out: list[str] = []
+    source: list[int] = []
     quote = ""
     i = 0
     n = len(text)
@@ -549,6 +565,7 @@ def drop_continuations(text: str) -> str:
         if char == "\\" and quote != "'" and i + 1 < n:
             if text[i + 1] != "\n":
                 out.append(text[i : i + 2])
+                source.extend((i, i + 1))
             i += 2
             continue
         if quote and char == quote:
@@ -556,8 +573,9 @@ def drop_continuations(text: str) -> str:
         elif not quote and char in "'\"":
             quote = char
         out.append(char)
+        source.append(i)
         i += 1
-    return "".join(out)
+    return "".join(out), source
 
 
 def shell_unquoted(text: str) -> tuple[str, list[int]]:
@@ -714,7 +732,8 @@ def command_segments(
             break  # one match answers runs_command; the segment's end is not needed
         c = text[i]
         if c == "\\":
-            add(text[i : i + 2])
+            if text[i + 1 : i + 2] != "\n":  # a backslash-newline joins lines: `cu\` + newline + `rl` is curl
+                add(text[i : i + 2])
             i += 2
         elif text.startswith("$(", i):
             open_scope(")")
@@ -839,9 +858,130 @@ def flow_spans(text: str) -> dict[str, tuple[int, int]]:
     return spans
 
 
+# Stands for a command substitution in gh arguments (`gh_tokens`): its value is not known here.
+SUBSTITUTION = "\x00"
+# The repository of a gh command whose arguments cannot be read (`mark_substitutions`).
+UNRESOLVED_REPO = "unresolved-case-substitution"
+CASE_WORD = re.compile(r"(?<![\w$-])case(?![\w-])")
+# What may stand before a `case` that the shell reads as the reserved word (in command position).
+CASE_OPENERS = frozenset(";&|(){}!\n")
+CASE_KEYWORDS = ("do", "then", "else", "elif", "if", "while", "until", "time")
+
+
+def unquoted_view(text: str, start: int, end: int) -> str:
+    """`text[start:end]` with the quoted characters (and backslash-escaped ones) replaced by `x`, length kept, so
+    a `;` or `case` inside quotes is not read as shell syntax. A `$(` inside double quotes ends the masking of that
+    quoted string (its command substitution runs; the stricter reading)."""
+    out = list(text[start:end])
+    quote = ""
+    i = start
+    while i < end:
+        char = text[i]
+        if quote == "'":
+            if char == "'":
+                quote = ""
+            else:
+                out[i - start] = "x"
+        elif char == "\\":
+            if i + 1 < end:
+                out[i + 1 - start] = "x"
+            i += 2
+            continue
+        elif quote == '"':
+            if char == '"':
+                quote = ""
+            elif text.startswith("$(", i):
+                quote = ""  # the substitution inside the quotes is read as unquoted from here on
+            else:
+                out[i - start] = "x"
+        elif char in "'\"":
+            quote = char
+        i += 1
+    return "".join(out)
+
+
+def runs_case(text: str, start: int, end: int) -> bool:
+    """Whether `text[start:end]` (a command substitution's body) has a `case` in command position: at the
+    start, or after a control operator, a parenthesis or brace, `!`, a newline or `do`/`then`/`else`/`elif`.
+    An argument (`$(printf case)`) or quoted text (`$(printf '; case')`) is not a `case` command."""
+    body = unquoted_view(text, start, end)
+    for found in CASE_WORD.finditer(body):
+        before = found.start()
+        while before > 0 and body[before - 1] in " \t":
+            before -= 1
+        if before == 0 or body[before - 1] in CASE_OPENERS:
+            return True
+        if keyword_in_command_position(body, before):
+            return True
+    return False
+
+
+def keyword_in_command_position(body: str, before: int) -> bool:
+    """Whether the word that ends at `before` (blanks skipped) is a reserved word (`if`, `then`, `time`, …) that
+    the shell reads in command position itself, so the word after it is in command position too. An argument
+    (`printf while case`) is not. Each step looks at most five characters back."""
+    while True:
+        word_start = before
+        while word_start > max(0, before - 5) and not (
+            body[word_start - 1].isspace() or body[word_start - 1] in CASE_OPENERS
+        ):
+            word_start -= 1
+        boundary = word_start == 0 or body[word_start - 1].isspace() or body[word_start - 1] in CASE_OPENERS
+        if not boundary or body[word_start:before] not in CASE_KEYWORDS:
+            return False
+        before = word_start
+        while before > 0 and body[before - 1] in " \t":
+            before -= 1
+        if before == 0 or body[before - 1] in CASE_OPENERS:
+            return True
+
+
+def mark_substitutions(text: str) -> str:
+    """`text` with each command substitution that the shell runs (`$(…)` or a backquoted command, unquoted or
+    in double quotes, not in single quotes) replaced by SUBSTITUTION, so it stays inside its shell word
+    (`ffmpeg$(printf '')bundle` is one word) and its own quotes and parentheses do not split the arguments."""
+    out: list[str] = []
+    index = 0
+    double = False
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            out.append(text[index : index + 2])
+            index += 2
+        elif char == "'" and not double:
+            close = text.find("'", index + 1)
+            end = len(text) if close < 0 else close + 1
+            out.append(text[index:end])
+            index = end
+        elif char == '"':
+            double = not double
+            out.append(char)
+            index += 1
+        elif text.startswith("$(", index):
+            end = substitution_end(text, index + 2)
+            if runs_case(text, index + 2, end):
+                # A `case` pattern's `)` is not a closing parenthesis, so where the substitution ends is not known:
+                # the rest of the command is read as a download from an unknown repository (a finding).
+                out.append(f"{SUBSTITUTION} -R {UNRESOLVED_REPO}")
+                break
+            out.append(SUBSTITUTION)
+            index = end
+        elif char == "`":
+            close = index + 1
+            while close < len(text) and text[close] != "`":
+                close += 2 if text[close] == "\\" else 1
+            out.append(SUBSTITUTION)
+            index = close + 1
+        else:
+            out.append(char)
+            index += 1
+    return "".join(out)
+
+
 def gh_tokens(args: str) -> list[str]:
-    """Shell words of the gh arguments, quotes kept together, up to a control operator or comment."""
-    text = strip_shell(args)
+    """Shell words of the gh arguments, quotes kept together, up to a control operator or comment. A command
+    substitution stays in its word as SUBSTITUTION (`mark_substitutions`)."""
+    text = mark_substitutions(strip_shell(args))
     lexer = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
     lexer.whitespace_split = True
     lexer.commenters = ""  # comments are already gone; a `#` inside a word is literal
@@ -876,27 +1016,228 @@ def gh_download_args(args: str) -> tuple[str, str]:
         elif token and not token.startswith("-") and not tag:
             tag = token
         i += 1
+    if SUBSTITUTION in tag:
+        tag = ""  # a command substitution can expand to nothing (`$(echo)`), and gh then takes `latest`
     return repo, tag
 
 
-def logical_lines(text: str) -> list[tuple[int, str]]:
-    """Lines with shell continuations (a trailing backslash) joined, numbered by their first line."""
-    joined: list[tuple[int, str]] = []
+# The end of a key line that opens a block scalar: `run: |`, `- run: >-`, `key: >+2` (comment removed); group 1 is
+# the style (`|` literal, `>` folded), group 2 the indentation indicator, if any.
+YAML_BLOCK = re.compile(r":[ \t]+([|>])[-+]?([1-9]?)[-+]?$")
+
+
+def yaml_indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def yaml_key_column(line: str) -> int:
+    """The column of a block mapping key, after any `- ` sequence entries (`  - run: …` -> 4)."""
+    column = yaml_indent(line)
+    while line[column : column + 1] == "-" and line[column + 1 : column + 2] in (" ", "\t"):
+        column += 1
+        while line[column : column + 1] in (" ", "\t"):
+            column += 1
+    return column
+
+
+def yaml_quote_end(text: str, quote: str, start: int) -> int:
+    """The index just past the closing `quote` of a YAML quoted scalar whose content starts at `start`, or -1
+    when it does not close in `text` (`\\` escapes in double quotes, `''` is a quote in single quotes)."""
+    i = start
+    while i < len(text):
+        char = text[i]
+        if quote == '"' and char == "\\":
+            i += 2
+            continue
+        if char == quote:
+            if quote == "'" and text[i + 1 : i + 2] == "'":
+                i += 2
+                continue
+            return i + 1
+        i += 1
+    return -1
+
+
+def yaml_rstrip(text: str, quote: str) -> str:
+    """`text` without its trailing blanks, but in double quotes a blank escaped by a backslash (`curl\\ `) stays."""
+    stripped = text.rstrip(" \t")
+    if quote == '"' and len(stripped) < len(text) and (len(stripped) - len(stripped.rstrip("\\"))) % 2 == 1:
+        return text[: len(stripped) + 1]
+    return stripped
+
+
+def as_double_quoted(text: str) -> str:
+    """Single-quoted YAML content written as double-quoted content (`''` is `'`; `\\` and `"` escaped)."""
+    return text.replace("''", "'").replace("\\", "\\\\").replace('"', '\\"')
+
+
+def flow_run_start(line: str) -> int:
+    """Where the value of the `run` key of a flow-mapping step starts (`- {shell: sh, run: "…`), or -1 if the line
+    has none. Quoted text is skipped."""
+    brace = flow_item_brace(line)
+    if brace < 0 and line.lstrip(" \t").startswith("{"):
+        brace = line.index("{")
+    if brace < 0:
+        return -1
+    quote = ""
+    previous = "{"  # the last character outside quotes that is not blank
+    i = brace + 1
+    while i < len(line):
+        char = line[i]
+        if quote:
+            if quote == '"' and char == "\\":
+                i += 2
+                continue
+            if char == quote:
+                quote = ""
+        elif char in "'\"":
+            quote = char
+        elif previous in "{," and line.startswith("run:", i):
+            i += 4
+            while i < len(line) and line[i] in " \t":
+                i += 1
+            return i
+        elif not char.isspace():
+            previous = char
+        i += 1
+    return -1
+
+
+def fold_quoted_run(lines: list[str], index: int, origins: dict[int, list[tuple[int, int]]]) -> int:
+    """If `lines[index]` has a `run:` value in quotes that goes on to the next lines, fold it as YAML gives it to
+    the shell: onto that line, the other lines left empty (line numbers stay). A line break with the blanks
+    around it becomes one space; each empty line becomes a newline (`\\n`); in double quotes a trailing `\\`
+    (escaped line break) drops the break itself. A single-quoted value is written double-quoted, so that a
+    newline can be kept. Returns the index of the next line to read."""
+    line = lines[index]
+    key = RUN_KEY.match(line)
+    start = key.end() if key else flow_run_start(line)
+    if start < 0 or line[start : start + 1] not in ('"', "'"):
+        return index + 1
+    quote = line[start]
+    if yaml_quote_end(line, quote, start + 1) >= 0:
+        return index + 1
+    first = yaml_rstrip(line, quote)
+    if quote == "'":
+        first = first[:start] + '"' + as_double_quoted(first[start + 1 :])
+    pieces = [first]
+    width = len(first)
+    following = index + 1
+    blanks = 0
+    while following < len(lines):
+        raw = lines[following].lstrip(" \t")
+        if not raw.strip(" \t"):
+            blanks += 1
+            following += 1
+            continue
+        closing = yaml_quote_end(raw, quote, 0)
+        inside, rest = (raw, "") if closing < 0 else (raw[: closing - 1], raw[closing - 1 :])
+        if closing < 0:
+            inside = yaml_rstrip(inside, quote)
+        content = (as_double_quoted(inside) + ('"' + rest[1:] if rest else "")) if quote == "'" else inside + rest
+        tail = pieces[-1]
+        escaped = quote == '"' and (len(tail) - len(tail.rstrip("\\"))) % 2 == 1
+        if escaped:
+            pieces[-1] = tail[:-1]
+            width -= 1
+        separator = "\\n" * blanks if blanks else ("" if escaped else " ")
+        blanks = 0
+        width += len(separator)
+        origins.setdefault(index + 1, [(0, index + 1)]).append((width, following + 1))
+        pieces.extend((separator, content))
+        width += len(content)
+        lines[following] = ""
+        following += 1
+        if closing >= 0:
+            break
+    lines[index] = "".join(pieces)
+    return following
+
+
+def fold_yaml_blocks(text: str) -> tuple[str, dict[int, list[tuple[int, int]]]]:
+    """`text` (YAML) with each folded block scalar (`run: >-`) folded as YAML gives it to the shell: a run of
+    lines at the block's indentation becomes one line (joined by spaces, on the run's first line; the others
+    are left empty, so line numbers stay). Blank and more-indented lines keep their newlines, as in YAML.
+    The block's indentation is its indentation indicator (`>2-`: the key's column plus 2) or else that of its
+    first non-blank line. Literal (`|`) blocks are not changed, and their content is not read as YAML (a
+    `: >-` inside one is shell text): their lines are already the shell's lines. One linear pass.
+
+    Also returned: for each joined line (by 1-based number), where each original line starts in it, as
+    (column, line number) pairs, so a finding names the line its text came from."""
+    lines = text.split("\n")
+    origins: dict[int, list[tuple[int, int]]] = {}
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        block = YAML_BLOCK.search(yaml_key(line))
+        if block is None:
+            index = fold_quoted_run(lines, index - 1, origins)
+            continue
+        key_indent = yaml_key_column(line)  # the block ends at a line not indented past its key (a sibling key)
+        folded = block.group(1) == ">"
+        base = key_indent + int(block.group(2)) if block.group(2) else -1
+        target = -1  # the line that the current run of lines is folded into
+        pieces: list[str] = []  # the run's text, joined once when the run ends (linear)
+        width = 0
+        while index < len(lines) and (not lines[index].strip() or yaml_indent(lines[index]) > key_indent):
+            content = lines[index]
+            if folded and content.strip():
+                base = yaml_indent(content) if base < 0 else base
+            if folded and content.strip() and yaml_indent(content) == base:
+                if target >= 0:
+                    width += 1
+                    origins.setdefault(target + 1, [(0, target + 1)]).append((width, index + 1))
+                    pieces.extend((" ", content.strip()))
+                    width += len(content.strip())
+                    lines[index] = ""
+                else:
+                    target, pieces, width = index, [content], len(content)
+            elif target >= 0:  # a blank or more-indented line keeps its newline
+                lines[target] = "".join(pieces)
+                target = -1
+            index += 1
+        if target >= 0:
+            lines[target] = "".join(pieces)
+    return "\n".join(lines), origins
+
+
+def logical_lines(
+    text: str, origins: dict[int, list[tuple[int, int]]] | None = None
+) -> list[tuple[int, str, list[tuple[int, int]]]]:
+    """Lines with shell continuations (a trailing backslash) joined, numbered by their first line, each with
+    where its original lines start in it, as (column, line number) pairs (see `line_at`). `origins` are the
+    origins of lines that were already joined (`fold_yaml_blocks`)."""
+    joined: list[tuple[int, str, list[tuple[int, int]]]] = []
     start = 0
     parts: list[str] = []
+    starts: list[tuple[int, int]] = []
+    width = 0
     for lineno, line in enumerate(text.splitlines(), start=1):
         if not parts:
             start = lineno
+            starts = []
+            width = 0
+        for column, origin in (origins or {}).get(lineno, [(0, lineno)]):
+            starts.append((width + column, origin))
         # Only the backslash-newline pair is removed, as the shell does (`lat\` + `est` is `latest`).
         if line.endswith("\\") and not line.endswith("\\\\"):
             parts.append(line[:-1])
+            width += len(line) - 1
             continue
         parts.append(line)
-        joined.append((start, "".join(parts)))
+        joined.append((start, "".join(parts), starts))
         parts = []
     if parts:
-        joined.append((start, "".join(parts)))
+        joined.append((start, "".join(parts), starts))
     return joined
+
+
+def line_at(starts: list[tuple[int, int]], column: int) -> int:
+    """The original line number of `column` in a logical line (`logical_lines`); a binary search on `starts`,
+    which is sorted by column."""
+    index = bisect.bisect_right(starts, (column, sys.maxsize)) - 1
+    return starts[max(index, 0)][1]
 
 
 def describe_repo(repo: str, configured: str | None) -> str:
@@ -978,7 +1319,10 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
     name = path.rsplit("/", 1)[-1].lower()
     script = name.endswith(SCRIPT_SUFFIXES) or name == "dockerfile" or is_makefile(name)
     path_names_ffmpeg = "ffmpeg" in path.lower()
-    for lineno, raw in logical_lines(text):
+    origins: dict[int, list[tuple[int, int]]] = {}
+    if name.endswith((".yml", ".yaml")):
+        text, origins = fold_yaml_blocks(text)
+    for _, raw, starts in logical_lines(text, origins):
         # In scripts and config files a comment is not run, so it is not a download; a redirection target is
         # kept, because it can run one (`>"$(curl …)"`).
         line = strip_comments(raw) if script else raw
@@ -988,8 +1332,9 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
         line_names_ffmpeg = path_names_ffmpeg or "ffmpeg" in view.lower()
         # Each shell reading is checked on its own and the findings are merged: one reading's nested command
         # must not hide a download that the other reading sees (SHELL_READINGS).
-        # The gh downloads do not depend on the shell reading: they are found once per line.
-        gh_findings: list[Finding] = []
+        # The gh downloads are found once per line; their arguments are read per shell reading (in sh, `&>` is
+        # `&` then `>`, so a tag after it is not gh's).
+        gh_findings: dict[bool, list[Finding]] = {bash: [] for bash in SHELL_READINGS}
         # Every `gh release download` on the line is checked (`a && b` runs both).
         # A quoted gh command can still run (`bash -c '…'`, a quoted YAML `run:`), so it is checked; only
         # quoted text printed by echo or printf (`echo 'gh release download done'`) is skipped.
@@ -1004,23 +1349,30 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
             # A gh command's arguments end at the next `gh release download` at the latest, so every part of
             # the line is read once (linear in the number of commands, not quadratic).
             end = downloads[index + 1][0] if index + 1 < len(downloads) else len(view)
-            # The arguments start after the whole shell word (`release "download" …`: after its closing quote).
+            # The arguments start after the whole shell word (`release "download" …`: after its closing quote; a
+            # backslash-newline continuation ends the word and joins the next line).
             while dl_end < len(view) and not view[dl_end].isspace() and view[dl_end] not in ";&|()<>":
-                dl_end += 1
+                if view[dl_end] == "\\" and view[dl_end + 1 : dl_end + 2] in ("\n", ""):
+                    break
+                dl_end += 1 + (view[dl_end] == "\\")
             end = max(end, dl_end)
             # A decoded newline ends the command, unless it is quoted or escaped (part of an argument).
             args = drop_continuations(view[dl_end : command_line_end(view, dl_end, end)])
             quoted = words[dl_start:dl_end] != view[dl_start:dl_end]
             if quoted and printed[index]:
                 continue
-            repo, tag = gh_download_args(args)
-            if not ffmpeg_repo_ok(repo, configured):
-                shown = describe_repo(repo, configured)
-                gh_findings.append(Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno))
-            if not tag or tag.lower() == "latest":
-                gh_findings.append(
-                    Finding("R5.11", path, "FFmpeg release without a pinned tag (gh falls back to latest)", lineno)
-                )
+            lineno = line_at(starts, source[dl_start])  # the line of the gh command word
+            for bash in SHELL_READINGS:
+                repo, tag = gh_download_args(args if bash else args.replace("&>", "& >"))
+                if not ffmpeg_repo_ok(repo, configured):
+                    shown = describe_repo(repo, configured)
+                    gh_findings[bash].append(
+                        Finding("R5.11", path, f"FFmpeg downloaded from {shown}, not {FFMPEG_HOME}", lineno)
+                    )
+                if not tag or tag.lower() == "latest":
+                    gh_findings[bash].append(
+                        Finding("R5.11", path, "FFmpeg release without a pinned tag (gh falls back to latest)", lineno)
+                    )
         merged: Counter[Finding] = Counter()
         for bash in SHELL_READINGS:
             line_findings: list[Finding] = []
@@ -1038,6 +1390,7 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
                 context = line_names_ffmpeg if in_fetch is None else path_names_ffmpeg or in_fetch
                 if not context and "ffmpeg" not in (repo + rest).lower():
                     continue
+                lineno = line_at(starts, source[m.start()])  # the line of the URL
                 if kind == "latest" or "/latest/" in rest:
                     line_findings.append(Finding("R5.11", path, "FFmpeg release pinned to `latest`", lineno))
                 elif not ffmpeg_repo_ok(repo, configured):
@@ -1065,24 +1418,56 @@ def check_ffmpeg_source(path: str, text: str, configured: str | None) -> list[Fi
                     else:
                         ffmpeg = path_names_ffmpeg or any_fetch_names_ffmpeg or "ffmpeg" in m.group(0).lower()
                     if ffmpeg:
+                        lineno = line_at(starts, source[m.start()])  # the line of the URL
                         line_findings.append(
                             Finding("R5.11", path, f"FFmpeg downloaded from {host}, not {FFMPEG_HOME}", lineno)
                         )
             merged |= Counter(line_findings)  # the larger count of each finding
-        merged += Counter(gh_findings)
+        gh_merged: Counter[Finding] = Counter()
+        for found in gh_findings.values():
+            gh_merged |= Counter(found)  # a finding in either reading, counted once
+        merged += gh_merged
         for finding, count in merged.items():
             findings.extend([finding] * count)
     return findings
 
 
+def conda_position(line: str, makefile: bool) -> int:
+    """Where the conda command of a flagged line starts: the first simple command run by a conda tool, else the
+    first conda pattern in the decoded run value, else the setup action, else the line's start."""
+    # With `first`, each reading stops at its earliest command word (left to right, so an outer command comes
+    # before the commands nested in it); the earlier of the two readings is taken.
+    starts = [
+        start
+        for bash in SHELL_READINGS
+        for start, _ in command_segments(line, CONDA_TOOLS, True, makefile, first=True, bash=bash)
+    ]
+    if starts:
+        return min(starts)
+    decoded, source = decoded_line(line)
+    view, joined = joined_continuations(decoded)  # searched as `check_conda` does: continued lines joined
+    found = CONDA_CMD.search(view)
+    if found:
+        return source[joined[found.start()]]
+    action = CONDA_ACTION.search(line)
+    return action.start() if action else 0
+
+
 def check_conda(path: str, text: str) -> list[Finding]:
-    makefile = is_makefile(path.rsplit("/", 1)[-1].lower())
+    name = path.rsplit("/", 1)[-1].lower()
+    makefile = is_makefile(name)
     findings: list[Finding] = []
-    for lineno, raw in logical_lines(text):
+    origins: dict[int, list[tuple[int, int]]] = {}
+    if name.endswith((".yml", ".yaml")):
+        text, origins = fold_yaml_blocks(text)  # `run: >-` lines reach the shell joined
+    for _, raw, starts in logical_lines(text, origins):
         # A comment (`# Previously: conda install numpy`) does not run; quoted text and redirection targets
         # (which can run a substitution) are kept (the stricter reading).
         line = strip_comments(raw)
-        if CONDA_CMD.search(line) or runs_command(line, CONDA_TOOLS, True, makefile) or CONDA_ACTION.search(line):
+        # The pattern is searched in the run value as the shell gets it (decoded, comments blanked, lines joined).
+        view = drop_continuations(decoded_line(line)[0])
+        if CONDA_CMD.search(view) or runs_command(line, CONDA_TOOLS, True, makefile) or CONDA_ACTION.search(line):
+            lineno = line_at(starts, conda_position(line, makefile))
             findings.append(Finding("R5.6", path, "conda/mamba is never used", lineno))
     return findings
 
