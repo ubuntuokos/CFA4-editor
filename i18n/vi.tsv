@@ -6092,6 +6092,25 @@ export.summary	Low	thấp
 	Keep Selection	Giữ vùng chọn
 	Remove Selection	Xóa vùng chọn
 	Matte View	Chế độ xem nền mờ
+	Allow this external request?	Cho phép yêu cầu bên ngoài này?
+	Provider	Nhà cung cấp
+	Purpose	Mục đích
+	Address called	Địa chỉ được gọi
+	Host	Máy chủ
+	Leaves this computer	Rời khỏi máy tính này
+	Size limit	Giới hạn kích thước
+	Size reported	Kích thước được báo
+	Terms	Điều khoản
+	Target	Đích
+	Only project metadata	Chỉ siêu dữ liệu dự án
+	File: {path}	Tệp: {path}
+	Metadata (oEmbed)	Siêu dữ liệu (oEmbed)
+	Size check	Kiểm tra kích thước
+	I allow this one request	Tôi cho phép một yêu cầu này
+	Approval is not connected yet; nothing is sent.	Việc phê duyệt chưa được kết nối; không có gì được gửi.
+	The called address, with the video address inside it	Địa chỉ được gọi, kèm địa chỉ video bên trong
+	This computer's IP address	Địa chỉ IP của máy tính này
+	The program name (User-Agent: CFA4)	Tên chương trình (User-Agent: CFA4)
 	Object View	Chế độ xem đối tượng
 	{objects} objects, {beds} bed channels	{objects} đối tượng, {beds} kênh bed
 	Mask Reveal	Hé lộ bằng mặt nạ
@@ -6161,3 +6180,23 @@ export.summary	Low	thấp
 	Log level	Mức nhật ký
 	Logs and Diagnostics	Nhật ký và chẩn đoán
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Bộ máy ghi nhật ký vào thư mục Logs của thư mục dữ liệu, mỗi ngày một tệp, giữ trong 14 ngày. Biến môi trường RUST_LOG, nếu được đặt, sẽ ghi đè mức này.
+	Expressions…	Biểu thức…
+	Functions:	Hàm:
+	Run on a volume…	Chạy trên một thể tích…
+	This machine trusts this source.	Máy này tin cậy nguồn này.
+	This machine does not trust this source yet: it cannot be run here.	Máy này chưa tin cậy nguồn này: không thể chạy ở đây.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Đã ghi gói: {path} ({files} tệp). CFA4 không gửi nó đi đâu cả.
+	CFA4 editor	Trình biên tập CFA4
+	Collecting…	Đang thu thập…
+	Component	Thành phần
+	Copied.	Đã sao chép.
+	Create Diagnostics Bundle…	Tạo gói chẩn đoán…
+	Log folder: {path}	Thư mục nhật ký: {path}
+	Open Log Folder	Mở thư mục nhật ký
+	The bundle could not be written: {message}	Không thể ghi gói: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Phiên bản của các chương trình và thư viện mà CFA4 này chạy trên đó. Hãy sao chép chúng vào báo cáo lỗi.
+	Versions	Phiên bản
+	not found on this computer	không tìm thấy trên máy tính này
+	not known	không rõ
+	not part of this build	không thuộc bản dựng này

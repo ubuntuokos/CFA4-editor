@@ -6094,6 +6094,25 @@ export.summary	Low	lav
 	Keep Selection	Behold valg
 	Remove Selection	Fjern valg
 	Matte View	Mattevisning
+	Allow this external request?	Tillad denne eksterne anmodning?
+	Provider	Udbyder
+	Purpose	Formål
+	Address called	Kaldt adresse
+	Host	Vært
+	Leaves this computer	Forlader denne computer
+	Size limit	Størrelsesgrænse
+	Size reported	Oplyst størrelse
+	Terms	Vilkår
+	Target	Mål
+	Only project metadata	Kun projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Størrelseskontrol
+	I allow this one request	Jeg tillader denne ene anmodning
+	Approval is not connected yet; nothing is sent.	Godkendelsen er ikke tilsluttet endnu; intet sendes.
+	The called address, with the video address inside it	Den kaldte adresse med videoens adresse indlejret
+	This computer's IP address	Denne computers IP-adresse
+	The program name (User-Agent: CFA4)	Programnavnet (User-Agent: CFA4)
 	Object View	Objektvisning
 	{objects} objects, {beds} bed channels	{objects} objekter, {beds} bed-kanaler
 	Mask Reveal	Maskeafsløring
@@ -6163,3 +6182,23 @@ export.summary	Low	lav
 	Log level	Logniveau
 	Logs and Diagnostics	Logge og diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.
+	Expressions…	Udtryk…
+	Functions:	Funktioner:
+	Run on a volume…	Kør på et volumen…
+	This machine trusts this source.	Denne maskine har tillid til denne kilde.
+	This machine does not trust this source yet: it cannot be run here.	Denne maskine har endnu ikke tillid til denne kilde: den kan ikke køres her.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakken er skrevet: {path} ({files} filer). CFA4 sender den ingen steder hen.
+	CFA4 editor	CFA4-editor
+	Collecting…	Indsamler…
+	Component	Komponent
+	Copied.	Kopieret.
+	Create Diagnostics Bundle…	Opret diagnosticeringspakke…
+	Log folder: {path}	Logmappe: {path}
+	Open Log Folder	Åbn logmappen
+	The bundle could not be written: {message}	Pakken kunne ikke skrives: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versionerne af de programmer og biblioteker, som denne CFA4 kører på. Kopiér dem ind i en fejlrapport.
+	Versions	Versioner
+	not found on this computer	ikke fundet på denne computer
+	not known	ukendt
+	not part of this build	ikke en del af dette build

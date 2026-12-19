@@ -6092,6 +6092,25 @@
 	Keep Selection	Mantieni selezione
 	Remove Selection	Rimuovi selezione
 	Matte View	Vista matte
+	Allow this external request?	Consentire questa richiesta esterna?
+	Provider	Fornitore
+	Purpose	Scopo
+	Address called	Indirizzo richiamato
+	Host	Host
+	Leaves this computer	Esce da questo computer
+	Size limit	Limite di dimensione
+	Size reported	Dimensione dichiarata
+	Terms	Termini
+	Target	Destinazione
+	Only project metadata	Solo metadati del progetto
+	File: {path}	File: {path}
+	Metadata (oEmbed)	Metadati (oEmbed)
+	Size check	Verifica della dimensione
+	I allow this one request	Consento questa singola richiesta
+	Approval is not connected yet; nothing is sent.	L’approvazione non è ancora collegata; non viene inviato nulla.
+	The called address, with the video address inside it	L’indirizzo richiamato, con l’indirizzo del video al suo interno
+	This computer's IP address	L’indirizzo IP di questo computer
+	The program name (User-Agent: CFA4)	Il nome del programma (User-Agent: CFA4)
 	Object View	Vista oggetti
 	{objects} objects, {beds} bed channels	{objects} oggetti, {beds} canali bed
 	Mask Reveal	Rivelazione con maschera
@@ -6161,3 +6180,23 @@
 	Log level	Livello del registro
 	Logs and Diagnostics	Registri e diagnostica
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Il motore scrive il proprio registro nella cartella Logs della directory dei dati, un file al giorno, conservato per 14 giorni. La variabile d’ambiente RUST_LOG, se impostata, sostituisce questo livello.
+	Expressions…	Espressioni…
+	Functions:	Funzioni:
+	Run on a volume…	Esegui su un volume…
+	This machine trusts this source.	Questo computer si fida di questa sorgente.
+	This machine does not trust this source yet: it cannot be run here.	Questo computer non si fida ancora di questa sorgente: non può essere eseguita qui.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pacchetto scritto: {path} ({files} file). CFA4 non lo invia da nessuna parte.
+	CFA4 editor	Editor CFA4
+	Collecting…	Raccolta in corso…
+	Component	Componente
+	Copied.	Copiato.
+	Create Diagnostics Bundle…	Crea pacchetto di diagnostica…
+	Log folder: {path}	Cartella dei log: {path}
+	Open Log Folder	Apri la cartella dei log
+	The bundle could not be written: {message}	Impossibile scrivere il pacchetto: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Le versioni dei programmi e delle librerie su cui funziona questo CFA4. Copiale in una segnalazione di errore.
+	Versions	Versioni
+	not found on this computer	non trovato su questo computer
+	not known	sconosciuta
+	not part of this build	non incluso in questa build

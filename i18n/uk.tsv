@@ -6075,6 +6075,25 @@
 	Keep Selection	Зберегти виділення
 	Remove Selection	Прибрати виділення
 	Matte View	Вигляд мата
+	Allow this external request?	Дозволити цей зовнішній запит?
+	Provider	Постачальник
+	Purpose	Мета
+	Address called	Адреса виклику
+	Host	Хост
+	Leaves this computer	Залишає цей комп’ютер
+	Size limit	Обмеження розміру
+	Size reported	Заявлений розмір
+	Terms	Умови
+	Target	Призначення
+	Only project metadata	Лише метадані проєкту
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадані (oEmbed)
+	Size check	Перевірка розміру
+	I allow this one request	Дозволяю цей один запит
+	Approval is not connected yet; nothing is sent.	Підтвердження ще не підключено; нічого не надсилається.
+	The called address, with the video address inside it	Адреса виклику з адресою відео всередині
+	This computer's IP address	IP-адреса цього комп’ютера
+	The program name (User-Agent: CFA4)	Назва програми (User-Agent: CFA4)
 	Object View	Вигляд об’єктів
 	{objects} objects, {beds} bed channels	{objects} об’єктів, {beds} каналів беда
 	Mask Reveal	Проявлення за маскою
@@ -6144,3 +6163,23 @@
 	Log level	Рівень журналу
 	Logs and Diagnostics	Журнали та діагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Рушій записує журнал у теку Logs каталогу даних, по одному файлу на день, зберігається 14 днів. Змінна середовища RUST_LOG, якщо її задано, перевизначає цей рівень.
+	Expressions…	Вирази…
+	Functions:	Функції:
+	Run on a volume…	Виконати на об’ємі…
+	This machine trusts this source.	Цей комп’ютер довіряє цьому джерелу.
+	This machine does not trust this source yet: it cannot be run here.	Цей комп’ютер ще не довіряє цьому джерелу: тут його не можна запустити.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакет записано: {path} ({files} файлів). CFA4 нікуди його не надсилає.
+	CFA4 editor	Редактор CFA4
+	Collecting…	Збирання…
+	Component	Компонент
+	Copied.	Скопійовано.
+	Create Diagnostics Bundle…	Створити діагностичний пакет…
+	Log folder: {path}	Тека журналів: {path}
+	Open Log Folder	Відкрити теку журналів
+	The bundle could not be written: {message}	Не вдалося записати пакет: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Версії програм і бібліотек, на яких працює цей CFA4. Скопіюйте їх у повідомлення про помилку.
+	Versions	Версії
+	not found on this computer	не знайдено на цьому комп'ютері
+	not known	невідома
+	not part of this build	не входить до цієї збірки

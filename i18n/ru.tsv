@@ -6075,6 +6075,25 @@
 	Keep Selection	Сохранить выделение
 	Remove Selection	Убрать выделение
 	Matte View	Вид мата
+	Allow this external request?	Разрешить этот внешний запрос?
+	Provider	Поставщик
+	Purpose	Цель
+	Address called	Вызываемый адрес
+	Host	Хост
+	Leaves this computer	Покидает этот компьютер
+	Size limit	Ограничение размера
+	Size reported	Заявленный размер
+	Terms	Условия
+	Target	Назначение
+	Only project metadata	Только метаданные проекта
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метаданные (oEmbed)
+	Size check	Проверка размера
+	I allow this one request	Разрешаю этот один запрос
+	Approval is not connected yet; nothing is sent.	Подтверждение ещё не подключено; ничего не отправляется.
+	The called address, with the video address inside it	Вызываемый адрес с адресом видео внутри
+	This computer's IP address	IP-адрес этого компьютера
+	The program name (User-Agent: CFA4)	Название программы (User-Agent: CFA4)
 	Object View	Вид объектов
 	{objects} objects, {beds} bed channels	{objects} объектов, {beds} каналов бэда
 	Mask Reveal	Проявление по маске
@@ -6144,3 +6163,23 @@
 	Log level	Уровень журнала
 	Logs and Diagnostics	Журналы и диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Движок записывает журнал в папку Logs каталога данных, по одному файлу в день, хранится 14 дней. Переменная окружения RUST_LOG, если она задана, переопределяет этот уровень.
+	Expressions…	Выражения…
+	Functions:	Функции:
+	Run on a volume…	Выполнить на объёме…
+	This machine trusts this source.	Этот компьютер доверяет этому источнику.
+	This machine does not trust this source yet: it cannot be run here.	Этот компьютер ещё не доверяет этому источнику: здесь его нельзя запустить.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакет записан: {path} ({files} файлов). CFA4 никуда его не отправляет.
+	CFA4 editor	Редактор CFA4
+	Collecting…	Сбор данных…
+	Component	Компонент
+	Copied.	Скопировано.
+	Create Diagnostics Bundle…	Создать диагностический пакет…
+	Log folder: {path}	Папка журналов: {path}
+	Open Log Folder	Открыть папку журналов
+	The bundle could not be written: {message}	Не удалось записать пакет: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Версии программ и библиотек, на которых работает этот CFA4. Скопируйте их в сообщение об ошибке.
+	Versions	Версии
+	not found on this computer	не найдено на этом компьютере
+	not known	неизвестна
+	not part of this build	не входит в эту сборку

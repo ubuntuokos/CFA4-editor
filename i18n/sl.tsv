@@ -6095,6 +6095,25 @@ export.summary	Low	nizka
 	Keep Selection	Ohrani izbiro
 	Remove Selection	Odstrani izbiro
 	Matte View	Pogled mata
+	Allow this external request?	Dovolite to zunanjo zahtevo?
+	Provider	Ponudnik
+	Purpose	Namen
+	Address called	Klicani naslov
+	Host	Gostitelj
+	Leaves this computer	Zapusti ta računalnik
+	Size limit	Omejitev velikosti
+	Size reported	Sporočena velikost
+	Terms	Pogoji
+	Target	Cilj
+	Only project metadata	Samo metapodatki projekta
+	File: {path}	Datoteka: {path}
+	Metadata (oEmbed)	Metapodatki (oEmbed)
+	Size check	Preverjanje velikosti
+	I allow this one request	Dovolim to eno zahtevo
+	Approval is not connected yet; nothing is sent.	Odobritev še ni povezana; nič se ne pošlje.
+	The called address, with the video address inside it	Klicani naslov z naslovom videa v njem
+	This computer's IP address	IP-naslov tega računalnika
+	The program name (User-Agent: CFA4)	Ime programa (User-Agent: CFA4)
 	Object View	Pogled objektov
 	{objects} objects, {beds} bed channels	{objects} objektov, {beds} kanalov bed
 	Mask Reveal	Razkritje z masko
@@ -6164,3 +6183,23 @@ export.summary	Low	nizka
 	Log level	Raven dnevnika
 	Logs and Diagnostics	Dnevniki in diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Pogon zapisuje dnevnik v mapo Logs podatkovnega imenika, ena datoteka na dan, hranjena 14 dni. Spremenljivka okolja RUST_LOG, če je nastavljena, preglasi to raven.
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Zaženi na volumnu…
+	This machine trusts this source.	Ta računalnik zaupa temu viru.
+	This machine does not trust this source yet: it cannot be run here.	Ta računalnik temu viru še ne zaupa: tukaj ga ni mogoče zagnati.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket je zapisan: {path} ({files} datotek). CFA4 ga ne pošilja nikamor.
+	CFA4 editor	Urejevalnik CFA4
+	Collecting…	Zbiranje …
+	Component	Komponenta
+	Copied.	Kopirano.
+	Create Diagnostics Bundle…	Ustvari diagnostični paket …
+	Log folder: {path}	Mapa dnevnikov: {path}
+	Open Log Folder	Odpri mapo dnevnikov
+	The bundle could not be written: {message}	Paketa ni bilo mogoče zapisati: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Različice programov in knjižnic, na katerih deluje ta CFA4. Kopirajte jih v poročilo o napaki.
+	Versions	Različice
+	not found on this computer	na tem računalniku ni najdeno
+	not known	neznana
+	not part of this build	ni del te izdaje

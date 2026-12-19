@@ -6094,6 +6094,25 @@ export.summary	Low	төмен
 	Keep Selection	Таңдауды сақтау
 	Remove Selection	Таңдауды жою
 	Matte View	Мата көрінісі
+	Allow this external request?	Осы сыртқы сұранысқа рұқсат бересіз бе?
+	Provider	Жеткізуші
+	Purpose	Мақсаты
+	Address called	Шақырылатын мекенжай
+	Host	Хост
+	Leaves this computer	Осы компьютерден шығады
+	Size limit	Өлшем шегі
+	Size reported	Хабарланған өлшем
+	Terms	Шарттар
+	Target	Тағайындалу орны
+	Only project metadata	Тек жоба метадеректері
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадеректер (oEmbed)
+	Size check	Өлшемді тексеру
+	I allow this one request	Осы бір сұранысқа рұқсат беремін
+	Approval is not connected yet; nothing is sent.	Бекіту әлі қосылмаған; ештеңе жіберілмейді.
+	The called address, with the video address inside it	Шақырылатын мекенжай, ішінде бейненің мекенжайы бар
+	This computer's IP address	Осы компьютердің IP мекенжайы
+	The program name (User-Agent: CFA4)	Бағдарлама атауы (User-Agent: CFA4)
 	Object View	Нысандар көрінісі
 	{objects} objects, {beds} bed channels	{objects} нысан, {beds} бед арнасы
 	Mask Reveal	Маскамен ашу
@@ -6163,3 +6182,23 @@ export.summary	Low	төмен
 	Log level	Журнал деңгейі
 	Logs and Diagnostics	Журналдар және диагностика
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер каталогының Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, ол осы деңгейді басып тастайды.
+	Expressions…	Өрнектер…
+	Functions:	Функциялар:
+	Run on a volume…	Көлемде орындау…
+	This machine trusts this source.	Бұл компьютер осы көзге сенеді.
+	This machine does not trust this source yet: it cannot be run here.	Бұл компьютер осы көзге әлі сенбейді: мұнда орындау мүмкін емес.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Бума жазылды: {path} ({files} файл). CFA4 оны ешқайда жібермейді.
+	CFA4 editor	CFA4 редакторы
+	Collecting…	Жиналуда…
+	Component	Құрамдас
+	Copied.	Көшірілді.
+	Create Diagnostics Bundle…	Диагностикалық бума жасау…
+	Log folder: {path}	Журнал қалтасы: {path}
+	Open Log Folder	Журнал қалтасын ашу
+	The bundle could not be written: {message}	Буманы жазу мүмкін болмады: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Осы CFA4 жұмыс істейтін бағдарламалар мен кітапханалардың нұсқалары. Оларды қате туралы есепке көшіріңіз.
+	Versions	Нұсқалар
+	not found on this computer	бұл компьютерден табылмады
+	not known	белгісіз
+	not part of this build	бұл құрастырымға кірмейді

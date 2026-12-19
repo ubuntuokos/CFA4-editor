@@ -6094,6 +6094,25 @@ export.summary	Low	madal
 	Keep Selection	Säilita valik
 	Remove Selection	Eemalda valik
 	Matte View	Mati vaade
+	Allow this external request?	Kas lubada see väline päring?
+	Provider	Pakkuja
+	Purpose	Eesmärk
+	Address called	Kutsutav aadress
+	Host	Host
+	Leaves this computer	Lahkub sellest arvutist
+	Size limit	Suuruse piir
+	Size reported	Teatatud suurus
+	Terms	Tingimused
+	Target	Sihtkoht
+	Only project metadata	Ainult projekti metaandmed
+	File: {path}	Fail: {path}
+	Metadata (oEmbed)	Metaandmed (oEmbed)
+	Size check	Suuruse kontroll
+	I allow this one request	Luban selle ühe päringu
+	Approval is not connected yet; nothing is sent.	Kinnitus pole veel ühendatud; midagi ei saadeta.
+	The called address, with the video address inside it	Kutsutav aadress koos selles oleva video aadressiga
+	This computer's IP address	Selle arvuti IP-aadress
+	The program name (User-Agent: CFA4)	Programmi nimi (User-Agent: CFA4)
 	Object View	Objektivaade
 	{objects} objects, {beds} bed channels	{objects} objekti, {beds} bed-kanalit
 	Mask Reveal	Maskiga paljastus
@@ -6163,3 +6182,23 @@ export.summary	Low	madal
 	Log level	Logitase
 	Logs and Diagnostics	Logid ja diagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mootor kirjutab oma logi andmekataloogi kausta Logs, üks fail päevas, säilitatakse 14 päeva. Keskkonnamuutuja RUST_LOG, kui see on määratud, tühistab selle taseme.
+	Expressions…	Avaldised…
+	Functions:	Funktsioonid:
+	Run on a volume…	Käivita ruumalal…
+	This machine trusts this source.	See arvuti usaldab seda allikat.
+	This machine does not trust this source yet: it cannot be run here.	See arvuti ei usalda seda allikat veel: siin ei saa seda käivitada.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakett kirjutatud: {path} ({files} faili). CFA4 ei saada seda kuhugi.
+	CFA4 editor	CFA4 redaktor
+	Collecting…	Kogun…
+	Component	Komponent
+	Copied.	Kopeeritud.
+	Create Diagnostics Bundle…	Loo diagnostikapakett…
+	Log folder: {path}	Logikaust: {path}
+	Open Log Folder	Ava logikaust
+	The bundle could not be written: {message}	Paketti ei õnnestunud kirjutada: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Programmide ja teekide versioonid, millel see CFA4 töötab. Kopeeri need veateatesse.
+	Versions	Versioonid
+	not found on this computer	ei leitud sellest arvutist
+	not known	teadmata
+	not part of this build	ei kuulu sellesse järku

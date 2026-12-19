@@ -113,10 +113,30 @@ fn hostile_parameters_are_refused_and_change_nothing() {
         json!({"clip": clip_id.0, "object": "x"}),
         json!({"clip": clip_id.0, "object": id, "to": "sideways"}),
         json!({"clip": clip_id.0, "object": id, "plane": 1}),
-        json!({"clip": clip_id.0, "plane": 1}),
+        json!({"clip": clip_id.0, "plane": 999_999}),
     ] {
         assert!(s.execute("tracking.applyToEffect", p.clone()).is_err(), "{p} must be an error");
     }
     assert_eq!(s.history.undo.len(), undo, "nothing was changed");
     assert!(keys(&clip(&s), "motion", "position").is_empty());
+}
+
+#[test]
+fn a_plane_track_becomes_corner_pin_keyframes() {
+    let (mut s, clip_id) = tracking_session();
+    let corners = [[100.0, 80.0], [140.0, 80.0], [140.0, 120.0], [100.0, 120.0]];
+    let r = s.execute("tracking.plane", json!({"corners": corners, "frame": 10, "frames": 4, "wait": true})).unwrap();
+    let job = r["job"].as_u64().unwrap();
+    let found = s.execute("tracking.planeResult", json!({"job": job})).unwrap()["frames"].as_array().unwrap().len();
+    let undo = s.history.undo.len();
+    let r = s.execute("tracking.applyToEffect", json!({"clip": clip_id.0, "plane": job})).unwrap();
+    assert_eq!(r["keyframes"], found);
+    assert_eq!(s.history.undo.len(), undo + 1, "one undo step");
+    let it = clip(&s);
+    for name in ["upper_left", "upper_right", "lower_right", "lower_left"] {
+        assert_eq!(keys(&it, "corner_pin", name).len(), found, "{name}");
+    }
+    let ParamValue::Vec2(first) = keys(&it, "corner_pin", "upper_left")[0].1 else { panic!() };
+    assert!((first.x - 100.0).abs() < 1e-6 && (first.y - 80.0).abs() < 1e-6, "the first frame is the corner we gave: {first:?}");
+    assert!(s.execute("tracking.applyToEffect", json!({"clip": clip_id.0, "plane": job + 100})).is_err());
 }

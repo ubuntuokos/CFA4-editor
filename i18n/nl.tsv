@@ -6092,6 +6092,25 @@ export.summary	Low	laag
 	Keep Selection	Selectie behouden
 	Remove Selection	Selectie verwijderen
 	Matte View	Matweergave
+	Allow this external request?	Dit externe verzoek toestaan?
+	Provider	Aanbieder
+	Purpose	Doel
+	Address called	Opgeroepen adres
+	Host	Host
+	Leaves this computer	Verlaat deze computer
+	Size limit	Groottelimiet
+	Size reported	Gemelde grootte
+	Terms	Voorwaarden
+	Target	Bestemming
+	Only project metadata	Alleen projectmetadata
+	File: {path}	Bestand: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Groottecontrole
+	I allow this one request	Ik sta dit ene verzoek toe
+	Approval is not connected yet; nothing is sent.	De goedkeuring is nog niet gekoppeld; er wordt niets verzonden.
+	The called address, with the video address inside it	Het opgeroepen adres, met het videoadres erin
+	This computer's IP address	Het IP-adres van deze computer
+	The program name (User-Agent: CFA4)	De programmanaam (User-Agent: CFA4)
 	Object View	Objectweergave
 	{objects} objects, {beds} bed channels	{objects} objecten, {beds} bedkanalen
 	Mask Reveal	Maskeronthulling
@@ -6161,3 +6180,23 @@ export.summary	Low	laag
 	Log level	Logniveau
 	Logs and Diagnostics	Logboeken en diagnostiek
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	De engine schrijft zijn logboek naar de map Logs in de gegevensmap, één bestand per dag, 14 dagen bewaard. De omgevingsvariabele RUST_LOG overschrijft dit niveau als die is ingesteld.
+	Expressions…	Expressies…
+	Functions:	Functies:
+	Run on a volume…	Uitvoeren op een volume…
+	This machine trusts this source.	Deze machine vertrouwt deze bron.
+	This machine does not trust this source yet: it cannot be run here.	Deze machine vertrouwt deze bron nog niet: hij kan hier niet worden uitgevoerd.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakket geschreven: {path} ({files} bestanden). CFA4 verstuurt het nergens naartoe.
+	CFA4 editor	CFA4-editor
+	Collecting…	Verzamelen…
+	Component	Onderdeel
+	Copied.	Gekopieerd.
+	Create Diagnostics Bundle…	Diagnosepakket maken…
+	Log folder: {path}	Logmap: {path}
+	Open Log Folder	Logmap openen
+	The bundle could not be written: {message}	Het pakket kon niet worden geschreven: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	De versies van de programma's en bibliotheken waarop deze CFA4 draait. Kopieer ze in een bugrapport.
+	Versions	Versies
+	not found on this computer	niet gevonden op deze computer
+	not known	onbekend
+	not part of this build	geen onderdeel van deze build

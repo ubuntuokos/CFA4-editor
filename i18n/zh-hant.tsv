@@ -6091,6 +6091,25 @@ export.summary	Low	低
 	Keep Selection	保留選取範圍
 	Remove Selection	移除選取範圍
 	Matte View	遮罩檢視
+	Allow this external request?	允許此外部要求嗎？
+	Provider	提供者
+	Purpose	目的
+	Address called	呼叫的位址
+	Host	主機
+	Leaves this computer	離開此電腦的內容
+	Size limit	大小上限
+	Size reported	回報的大小
+	Terms	條款
+	Target	目標
+	Only project metadata	僅限專案中繼資料
+	File: {path}	檔案：{path}
+	Metadata (oEmbed)	中繼資料 (oEmbed)
+	Size check	大小檢查
+	I allow this one request	我允許這一個要求
+	Approval is not connected yet; nothing is sent.	核准尚未接上；不會傳送任何內容。
+	The called address, with the video address inside it	呼叫的位址（內含影片位址）
+	This computer's IP address	此電腦的 IP 位址
+	The program name (User-Agent: CFA4)	程式名稱 (User-Agent: CFA4)
 	Object View	物件檢視
 	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道
 	Mask Reveal	遮罩顯現
@@ -6160,3 +6179,23 @@ export.summary	Low	低
 	Log level	記錄層級
 	Logs and Diagnostics	記錄與診斷
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆寫此層級。
+	Expressions…	運算式…
+	Functions:	函式：
+	Run on a volume…	在體積上執行…
+	This machine trusts this source.	此電腦信任此來源。
+	This machine does not trust this source yet: it cannot be run here.	此電腦尚未信任此來源，無法在此執行。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已寫入套件：{path}（{files} 個檔案）。CFA4 不會將其傳送到任何地方。
+	CFA4 editor	CFA4 編輯器
+	Collecting…	正在收集…
+	Component	元件
+	Copied.	已複製。
+	Create Diagnostics Bundle…	建立診斷套件…
+	Log folder: {path}	記錄資料夾：{path}
+	Open Log Folder	開啟記錄資料夾
+	The bundle could not be written: {message}	無法寫入套件：{message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	此 CFA4 所執行的程式與函式庫的版本。請將它們複製到錯誤回報中。
+	Versions	版本
+	not found on this computer	在此電腦上找不到
+	not known	未知
+	not part of this build	不屬於此組建

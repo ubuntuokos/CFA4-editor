@@ -6094,6 +6094,25 @@ export.summary	Low	matala
 	Keep Selection	Säilytä valinta
 	Remove Selection	Poista valinta
 	Matte View	Matta-näkymä
+	Allow this external request?	Sallitaanko tämä ulkoinen pyyntö?
+	Provider	Palveluntarjoaja
+	Purpose	Tarkoitus
+	Address called	Kutsuttu osoite
+	Host	Isäntä
+	Leaves this computer	Poistuu tältä tietokoneelta
+	Size limit	Kokoraja
+	Size reported	Ilmoitettu koko
+	Terms	Ehdot
+	Target	Kohde
+	Only project metadata	Vain projektin metatiedot
+	File: {path}	Tiedosto: {path}
+	Metadata (oEmbed)	Metatiedot (oEmbed)
+	Size check	Koon tarkistus
+	I allow this one request	Sallin tämän yhden pyynnön
+	Approval is not connected yet; nothing is sent.	Hyväksyntää ei ole vielä yhdistetty; mitään ei lähetetä.
+	The called address, with the video address inside it	Kutsuttu osoite, jonka sisällä on videon osoite
+	This computer's IP address	Tämän tietokoneen IP-osoite
+	The program name (User-Agent: CFA4)	Ohjelman nimi (User-Agent: CFA4)
 	Object View	Objektinäkymä
 	{objects} objects, {beds} bed channels	{objects} objektia, {beds} bed-kanavaa
 	Mask Reveal	Maskipaljastus
@@ -6163,3 +6182,23 @@ export.summary	Low	matala
 	Log level	Lokitaso
 	Logs and Diagnostics	Lokit ja diagnostiikka
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datahakemiston Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. Ympäristömuuttuja RUST_LOG ohittaa tämän tason, jos se on asetettu.
+	Expressions…	Lausekkeet…
+	Functions:	Funktiot:
+	Run on a volume…	Suorita tilavuudelle…
+	This machine trusts this source.	Tämä kone luottaa tähän lähteeseen.
+	This machine does not trust this source yet: it cannot be run here.	Tämä kone ei vielä luota tähän lähteeseen: sitä ei voi ajaa täällä.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketti kirjoitettu: {path} ({files} tiedostoa). CFA4 ei lähetä sitä minnekään.
+	CFA4 editor	CFA4-editori
+	Collecting…	Kerätään…
+	Component	Osa
+	Copied.	Kopioitu.
+	Create Diagnostics Bundle…	Luo diagnostiikkapaketti…
+	Log folder: {path}	Lokikansio: {path}
+	Open Log Folder	Avaa lokikansio
+	The bundle could not be written: {message}	Pakettia ei voitu kirjoittaa: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Ohjelmien ja kirjastojen versiot, joilla tämä CFA4 toimii. Kopioi ne virheraporttiin.
+	Versions	Versiot
+	not found on this computer	ei löytynyt tältä tietokoneelta
+	not known	tuntematon
+	not part of this build	ei kuulu tähän koontiversioon

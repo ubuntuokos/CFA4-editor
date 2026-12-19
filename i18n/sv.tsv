@@ -6094,6 +6094,25 @@ export.summary	Low	låg
 	Keep Selection	Behåll markering
 	Remove Selection	Ta bort markering
 	Matte View	Mattevy
+	Allow this external request?	Tillåt den här externa begäran?
+	Provider	Leverantör
+	Purpose	Syfte
+	Address called	Anropad adress
+	Host	Värd
+	Leaves this computer	Lämnar den här datorn
+	Size limit	Storleksgräns
+	Size reported	Rapporterad storlek
+	Terms	Villkor
+	Target	Mål
+	Only project metadata	Endast projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Storlekskontroll
+	I allow this one request	Jag tillåter just den här begäran
+	Approval is not connected yet; nothing is sent.	Godkännandet är inte anslutet än; ingenting skickas.
+	The called address, with the video address inside it	Den anropade adressen med videons adress inbäddad
+	This computer's IP address	Den här datorns IP-adress
+	The program name (User-Agent: CFA4)	Programnamnet (User-Agent: CFA4)
 	Object View	Objektvy
 	{objects} objects, {beds} bed channels	{objects} objekt, {beds} bed-kanaler
 	Mask Reveal	Maskavslöjande
@@ -6163,3 +6182,23 @@ export.summary	Low	låg
 	Log level	Loggnivå
 	Logs and Diagnostics	Loggar och diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg till mappen Logs i datakatalogen, en fil per dag, sparas i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.
+	Expressions…	Uttryck…
+	Functions:	Funktioner:
+	Run on a volume…	Kör på en volym…
+	This machine trusts this source.	Den här datorn litar på den här källan.
+	This machine does not trust this source yet: it cannot be run here.	Den här datorn litar inte på den här källan ännu: den kan inte köras här.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketet skrevs: {path} ({files} filer). CFA4 skickar det inte någonstans.
+	CFA4 editor	CFA4-redigerare
+	Collecting…	Samlar in…
+	Component	Komponent
+	Copied.	Kopierat.
+	Create Diagnostics Bundle…	Skapa diagnostikpaket…
+	Log folder: {path}	Loggmapp: {path}
+	Open Log Folder	Öppna loggmappen
+	The bundle could not be written: {message}	Paketet kunde inte skrivas: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versionerna av de program och bibliotek som denna CFA4 körs på. Kopiera dem till en felrapport.
+	Versions	Versioner
+	not found on this computer	hittades inte på den här datorn
+	not known	okänd
+	not part of this build	ingår inte i det här bygget

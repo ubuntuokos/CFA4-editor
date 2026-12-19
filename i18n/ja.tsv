@@ -6101,6 +6101,25 @@
 	Keep Selection	選択範囲を保持
 	Remove Selection	選択範囲を削除
 	Matte View	マット表示
+	Allow this external request?	この外部リクエストを許可しますか？
+	Provider	プロバイダー
+	Purpose	目的
+	Address called	呼び出すアドレス
+	Host	ホスト
+	Leaves this computer	このコンピューターから出るもの
+	Size limit	サイズ上限
+	Size reported	報告されたサイズ
+	Terms	利用規約
+	Target	保存先
+	Only project metadata	プロジェクトのメタデータのみ
+	File: {path}	ファイル: {path}
+	Metadata (oEmbed)	メタデータ (oEmbed)
+	Size check	サイズの確認
+	I allow this one request	このリクエスト1件を許可する
+	Approval is not connected yet; nothing is sent.	承認はまだ接続されていません。何も送信されません。
+	The called address, with the video address inside it	呼び出すアドレス（動画のアドレスを含む）
+	This computer's IP address	このコンピューターのIPアドレス
+	The program name (User-Agent: CFA4)	プログラム名 (User-Agent: CFA4)
 	Object View	オブジェクトビュー
 	{objects} objects, {beds} bed channels	オブジェクト {objects} 個、ベッドチャンネル {beds} 個
 	Channel Matte	チャンネルマット
@@ -6170,3 +6189,23 @@
 	Log level	ログレベル
 	Logs and Diagnostics	ログと診断
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。
+	Expressions…	式…
+	Functions:	関数:
+	Run on a volume…	ボリュームで実行…
+	This machine trusts this source.	このマシンはこのソースを信頼しています。
+	This machine does not trust this source yet: it cannot be run here.	このマシンはまだこのソースを信頼していません。ここでは実行できません。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	パッケージを書き込みました: {path}（{files} ファイル）。CFA4 はこれをどこにも送信しません。
+	CFA4 editor	CFA4 エディター
+	Collecting…	収集中…
+	Component	コンポーネント
+	Copied.	コピーしました。
+	Create Diagnostics Bundle…	診断パッケージを作成…
+	Log folder: {path}	ログフォルダー: {path}
+	Open Log Folder	ログフォルダーを開く
+	The bundle could not be written: {message}	パッケージを書き込めませんでした: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	この CFA4 が動作しているプログラムとライブラリのバージョンです。不具合報告にコピーしてください。
+	Versions	バージョン
+	not found on this computer	このコンピューターで見つかりません
+	not known	不明
+	not part of this build	このビルドには含まれていません

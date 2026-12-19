@@ -6094,6 +6094,25 @@ export.summary	Low	χαμηλή
 	Keep Selection	Διατήρηση επιλογής
 	Remove Selection	Αφαίρεση επιλογής
 	Matte View	Προβολή ματ
+	Allow this external request?	Να επιτραπεί αυτό το εξωτερικό αίτημα;
+	Provider	Πάροχος
+	Purpose	Σκοπός
+	Address called	Διεύθυνση που καλείται
+	Host	Διακομιστής
+	Leaves this computer	Φεύγει από αυτόν τον υπολογιστή
+	Size limit	Όριο μεγέθους
+	Size reported	Αναφερόμενο μέγεθος
+	Terms	Όροι
+	Target	Προορισμός
+	Only project metadata	Μόνο μεταδεδομένα έργου
+	File: {path}	Αρχείο: {path}
+	Metadata (oEmbed)	Μεταδεδομένα (oEmbed)
+	Size check	Έλεγχος μεγέθους
+	I allow this one request	Επιτρέπω αυτό το ένα αίτημα
+	Approval is not connected yet; nothing is sent.	Η έγκριση δεν έχει συνδεθεί ακόμη· δεν στέλνεται τίποτα.
+	The called address, with the video address inside it	Η διεύθυνση που καλείται, με τη διεύθυνση του βίντεο μέσα της
+	This computer's IP address	Η διεύθυνση IP αυτού του υπολογιστή
+	The program name (User-Agent: CFA4)	Το όνομα του προγράμματος (User-Agent: CFA4)
 	Object View	Προβολή αντικειμένων
 	{objects} objects, {beds} bed channels	{objects} αντικείμενα, {beds} κανάλια bed
 	Mask Reveal	Αποκάλυψη με μάσκα
@@ -6163,3 +6182,23 @@ export.summary	Low	χαμηλή
 	Log level	Επίπεδο καταγραφής
 	Logs and Diagnostics	Αρχεία καταγραφής και διαγνωστικά
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει το αρχείο καταγραφής της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, με διατήρηση 14 ημερών. Η μεταβλητή περιβάλλοντος RUST_LOG, όταν οριστεί, παρακάμπτει αυτό το επίπεδο.
+	Expressions…	Εκφράσεις…
+	Functions:	Συναρτήσεις:
+	Run on a volume…	Εκτέλεση σε όγκο…
+	This machine trusts this source.	Αυτό το μηχάνημα εμπιστεύεται αυτήν την πηγή.
+	This machine does not trust this source yet: it cannot be run here.	Αυτό το μηχάνημα δεν εμπιστεύεται ακόμη αυτήν την πηγή: δεν μπορεί να εκτελεστεί εδώ.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Το πακέτο γράφτηκε: {path} ({files} αρχεία). Το CFA4 δεν το στέλνει πουθενά.
+	CFA4 editor	Επεξεργαστής CFA4
+	Collecting…	Συλλογή…
+	Component	Στοιχείο
+	Copied.	Αντιγράφηκε.
+	Create Diagnostics Bundle…	Δημιουργία πακέτου διάγνωσης…
+	Log folder: {path}	Φάκελος αρχείων καταγραφής: {path}
+	Open Log Folder	Άνοιγμα φακέλου καταγραφής
+	The bundle could not be written: {message}	Δεν ήταν δυνατή η εγγραφή του πακέτου: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Οι εκδόσεις των προγραμμάτων και των βιβλιοθηκών στα οποία εκτελείται αυτό το CFA4. Αντιγράψτε τες σε μια αναφορά σφάλματος.
+	Versions	Εκδόσεις
+	not found on this computer	δεν βρέθηκε σε αυτόν τον υπολογιστή
+	not known	άγνωστη
+	not part of this build	δεν περιλαμβάνεται σε αυτήν την έκδοση

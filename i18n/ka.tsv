@@ -6095,6 +6095,25 @@ export.summary	Low	დაბალი
 	Keep Selection	მონიშვნის შენარჩუნება
 	Remove Selection	მონიშვნის მოცილება
 	Matte View	მატის ხედი
+	Allow this external request?	დაუშვებთ ამ გარე მოთხოვნას?
+	Provider	პროვაიდერი
+	Purpose	მიზანი
+	Address called	გამოძახებული მისამართი
+	Host	ჰოსტი
+	Leaves this computer	ტოვებს ამ კომპიუტერს
+	Size limit	ზომის ლიმიტი
+	Size reported	მითითებული ზომა
+	Terms	პირობები
+	Target	დანიშნულება
+	Only project metadata	მხოლოდ პროექტის მეტამონაცემები
+	File: {path}	ფაილი: {path}
+	Metadata (oEmbed)	მეტამონაცემები (oEmbed)
+	Size check	ზომის შემოწმება
+	I allow this one request	ვუშვებ ამ ერთ მოთხოვნას
+	Approval is not connected yet; nothing is sent.	დამტკიცება ჯერ არ არის დაკავშირებული; არაფერი იგზავნება.
+	The called address, with the video address inside it	გამოძახებული მისამართი, რომელშიც ვიდეოს მისამართია
+	This computer's IP address	ამ კომპიუტერის IP მისამართი
+	The program name (User-Agent: CFA4)	პროგრამის სახელი (User-Agent: CFA4)
 	Object View	ობიექტების ხედი
 	{objects} objects, {beds} bed channels	{objects} ობიექტი, {beds} ბედ არხი
 	Mask Reveal	ნიღბით გამოჩენა
@@ -6164,3 +6183,23 @@ export.summary	Low	დაბალი
 	Log level	ჟურნალის დონე
 	Logs and Diagnostics	ჟურნალები და დიაგნოსტიკა
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა ჟურნალს წერს მონაცემთა დირექტორიის Logs საქაღალდეში, დღეში ერთ ფაილად, 14 დღით ინახება. თუ დაყენებულია გარემოს ცვლადი RUST_LOG, ის ამ დონეს ცვლის.
+	Expressions…	გამოსახულებები…
+	Functions:	ფუნქციები:
+	Run on a volume…	მოცულობაზე გაშვება…
+	This machine trusts this source.	ეს მანქანა ენდობა ამ წყაროს.
+	This machine does not trust this source yet: it cannot be run here.	ეს მანქანა ჯერ არ ენდობა ამ წყაროს: აქ ვერ გაეშვება.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	პაკეტი ჩაიწერა: {path} ({files} ფაილი). CFA4 მას არსად აგზავნის.
+	CFA4 editor	CFA4 რედაქტორი
+	Collecting…	შეგროვება…
+	Component	კომპონენტი
+	Copied.	დაკოპირდა.
+	Create Diagnostics Bundle…	დიაგნოსტიკური პაკეტის შექმნა…
+	Log folder: {path}	ჟურნალების საქაღალდე: {path}
+	Open Log Folder	ჟურნალების საქაღალდის გახსნა
+	The bundle could not be written: {message}	პაკეტის ჩაწერა ვერ მოხერხდა: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	პროგრამებისა და ბიბლიოთეკების ვერსიები, რომლებზეც ეს CFA4 მუშაობს. დააკოპირეთ ისინი შეცდომის ანგარიშში.
+	Versions	ვერსიები
+	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
+	not known	უცნობი
+	not part of this build	არ შედის ამ აგებაში

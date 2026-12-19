@@ -230,6 +230,7 @@ getrandom = "0.4"
 hmac = "0.13"
 sha1 = "0.11"
 sha2 = "0.11"
+blake3 = { version = "1.8", default-features = false, features = ["std", "prefer_intrinsics"] }
 rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
 base64 = "0.23"
 cfa4-docpath = { version = "0.1.0", path = "vendor/cfa4-libs/docpath" }

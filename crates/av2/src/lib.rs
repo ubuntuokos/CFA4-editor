@@ -15,6 +15,7 @@ pub mod cdf_set;
 pub mod frame;
 pub mod intra_mode;
 pub mod obu;
+pub mod palette_dip;
 pub mod partition;
 pub mod seq;
 pub mod seq_tools;

@@ -1,6 +1,6 @@
-# CFA4 SMPTE hiánypótlási terv, 2. rész (a D-Cinema családon kívül) — FINAL 2.0 (GAP-003 beépítve fejezetként)
+# CFA4 SMPTE hiánypótlási terv, 2. rész (a D-Cinema családon kívül) — FINAL 2.1 (GAP-003 beépítve fejezetként; SG-11 lezárva)
 
-2026-12-11 · Állapot: **VÉGLEGES (FINAL 1.0), JÓVÁHAGYVA** (István, 2026-12-11 21:16 UTC; a fejlesztés a véglegesítés után indul, legkésőbb 2026-12-31-én) · Előzmény: [`CFA4-SMPTE-GAP-001`](CFA4-SMPTE-GAP-001.md) (ST 428 / ST 429, jóváhagyva 2026-11-29)
+2026-12-11 · Állapot: **VÉGLEGES (FINAL 2.1), JÓVÁHAGYVA** (a 2.1 változást István 2026-12-19-én jóváhagyta: „jóváhagyom véglegesítsd”); eredeti jóváhagyás: (István, 2026-12-11 21:16 UTC; a fejlesztés a véglegesítés után indul, legkésőbb 2026-12-31-én) · Előzmény: [`CFA4-SMPTE-GAP-001`](CFA4-SMPTE-GAP-001.md) (ST 428 / ST 429, jóváhagyva 2026-11-29)
 
 ## Összefoglaló
 
@@ -82,6 +82,17 @@ A PCD-tervezetek változhatnak. Ahol van kiadott változat (pl. ST 2136-1 előzm
 | RDD 59-2 | A proponensek kérésére leállt projekt |
 | ST 2067-60, ST 2067-72, ST 2126, RP 2129, ST 12-4, ST 377-2, EG 2098-3 | A mappában csak üres README van, tárgy és tartalom nem ellenőrizhető. Ha kellenek, a szöveg beszerzése után újra felmérendők |
 
+## Végrehajtási állapot (2026-12-19)
+
+| Csomag | Állapot | PR |
+| --- | --- | --- |
+| SG-01 CLF olvasás/írás | kész, beolvasztva | #622 |
+| SG-02 CLF broadcast-profil | kész, beolvasztva | #844 |
+| SG-03 TLX | kész, beolvasztva | #773 |
+| SG-05 ST 2095-1 zaj | kész, beolvasztva; az RP 200 referenciaszint (−20 dBFS) a szabványszöveggel még ellenőrizendő | #710 |
+| SG-11 VC-5 megfelelőség | lezárva, lásd a csomagtáblát | #784 |
+| SG-04, SG-06 … SG-10 | gazdaprojektek javaslata, ez a projekt nem viszi | – |
+
 ## Munkacsomagok
 
 | Csomag | Szabvány | Feladat | Érintett terület | Gazdaprojekt | Prioritás |
@@ -96,7 +107,7 @@ A PCD-tervezetek változhatnak. Ahol van kiadott változat (pl. ST 2136-1 előzm
 | **SG-08** | ST 2067-70, RDD 59-1, ST 2067-204, ST 2131 | IMF kiegészítések: App VC-3 (a meglévő `dnx` + ST 2019-4 alapján), DPP ProRes alkalmazás, ADM-hang plug-in, ADM RIFF-chunkok MXF-ben | `crates/export/src/imf_out.rs`, `crates/mxf` | CINECERT / PROCODEC-002 5b | P3 (csak a gazda döntése után) |
 | **SG-09** | ST 2140-1/-2/-3 | DMS-II identitás és integritás MXF-ben (KLV és JUMBF), a C2PA-íróhoz kapcsolva | `crates/mxf`, leendő `cfa4-c2pa` | OXIMEDIA-FOLLOWUP / ADR-0015 | P3 (a C2PA C2-1 után) |
 | **SG-10** | RDD 55, RIS OSVP camdkit | Kamera- és lencsemetaadat egységes modellje (fókusz, írisz, objektív, T-stop, követés), ARRI-metaadat MXF-ből | `crates/media`, `crates/ingest` | PROCODEC-002 11 (egyeztetés) | P3 |
-| **SG-11** | ST 2073 (VC-5), RP 2073-2 | A `cineform` crate megfelelőségi ellenőrzése a referenciadekóderrel, **csak helyben** (licenc miatt), eredmény a crate README-be | `crates/cineform` (csak teszt) | nincs | P3 |
+| **SG-11** | ST 2073 (VC-5), RP 2073-2 | **LEZÁRVA (2026-12-13, 2.1):** a `crates/cineform` GoPro CineForm (CFHD), nem VC-5/ST 2073, a referenciadekóder (RP 2073-2) pedig csak VC-5-öt dekódol, ezért a megfelelőségi ellenőrzés a szándékolt módon nem végezhető el; a referenciakód nem kerül a repóba. Eredmény: a `crates/cineform/README.md` „Not VC-5” szakasza (PR #784, beolvasztva). Önálló VC-5-kodek csak külön tulajdonosi döntéssel (a referenciadekóder nem terjeszthető). | `crates/cineform` (README) | nincs | lezárva |
 
 ## Elfogadás (minden csomagnál)
 
@@ -239,3 +250,4 @@ Munkamenet: https://claude.ai/code/session_01NntqCJ5A7qNG1m6PtmhGbt
 ## Változásnapló
 
 - 2.0 (2026-12-12, jóváhagyva): a CFA4-SMPTE-GAP-003 beépítve a GAP-002 B. fejezeteként; tartalmi változás nincs. Ok: tulajdonosi döntés (R1.14b, egy projekt egy tervfájl).
+- 2.1 (2026-12-19, jóváhagyva): SG-11 lezárva (a `crates/cineform` CFHD, nem VC-5; a referenciadekóder csak VC-5-öt dekódol és nem terjeszthető); új „Végrehajtási állapot” táblázat (SG-01, -02, -03, -05 kész). A többi fejezet változatlan.

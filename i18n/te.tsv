@@ -6090,6 +6090,25 @@ export.summary	Low	తక్కువ
 	Service name	సేవ పేరు
 	Service provider	సేవ ప్రదాత
 	Timestamps	టైమ్‌స్టాంపులు
+	Allow this external request?	ఈ బాహ్య అభ్యర్థనను అనుమతించాలా?
+	Provider	ప్రొవైడర్
+	Purpose	ఉద్దేశ్యం
+	Address called	పిలిచే చిరునామా
+	Host	హోస్ట్
+	Leaves this computer	ఈ కంప్యూటర్ నుండి బయటకు వెళ్లేవి
+	Size limit	పరిమాణ పరిమితి
+	Size reported	నివేదించిన పరిమాణం
+	Terms	నిబంధనలు
+	Target	గమ్యం
+	Only project metadata	ప్రాజెక్ట్ మెటాడేటా మాత్రమే
+	File: {path}	ఫైల్: {path}
+	Metadata (oEmbed)	మెటాడేటా (oEmbed)
+	Size check	పరిమాణ తనిఖీ
+	I allow this one request	ఈ ఒక్క అభ్యర్థనను అనుమతిస్తున్నాను
+	Approval is not connected yet; nothing is sent.	ఆమోదం ఇంకా అనుసంధానించబడలేదు; ఏదీ పంపబడదు.
+	The called address, with the video address inside it	పిలిచే చిరునామా, అందులో వీడియో చిరునామాతో సహా
+	This computer's IP address	ఈ కంప్యూటర్ యొక్క IP చిరునామా
+	The program name (User-Agent: CFA4)	ప్రోగ్రామ్ పేరు (User-Agent: CFA4)
 	Object View	ఆబ్జెక్ట్ వ్యూ
 	{objects} objects, {beds} bed channels	{objects} ఆబ్జెక్ట్‌లు, {beds} బెడ్ ఛానెల్‌లు
 	Mask Reveal	మాస్క్ వెల్లడి
@@ -6141,3 +6160,28 @@ export.summary	Low	తక్కువ
 	The clip changed: find clips again	క్లిప్ మారింది: మళ్లీ క్లిప్‌లను వెతకండి
 	Suggest Quick Clips	త్వరిత క్లిప్‌లను సూచించు
 	Use Clip Suggestion	క్లిప్ సూచనను ఉపయోగించు
+	Expressions…	వ్యక్తీకరణలు…
+	Functions:	ఫంక్షన్లు:
+	Run on a volume…	వాల్యూమ్‌పై అమలు చేయండి…
+	This machine trusts this source.	ఈ యంత్రం ఈ మూలాన్ని విశ్వసిస్తుంది.
+	This machine does not trust this source yet: it cannot be run here.	ఈ యంత్రం ఈ మూలాన్ని ఇంకా విశ్వసించదు: ఇక్కడ అమలు చేయలేరు.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	ప్యాకేజీ వ్రాయబడింది: {path} ({files} ఫైళ్లు). CFA4 దీన్ని ఎక్కడికీ పంపదు.
+	CFA4 editor	CFA4 ఎడిటర్
+	Collecting…	సేకరిస్తోంది…
+	Component	భాగం
+	Copied.	కాపీ చేయబడింది.
+	Create Diagnostics Bundle…	డయాగ్నోస్టిక్ ప్యాకేజీని సృష్టించండి…
+	Log folder: {path}	లాగ్ ఫోల్డర్: {path}
+	Open Log Folder	లాగ్ ఫోల్డర్‌ను తెరవండి
+	The bundle could not be written: {message}	ప్యాకేజీని వ్రాయలేకపోయింది: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	ఈ CFA4 నడిచే ప్రోగ్రామ్‌లు మరియు లైబ్రరీల వెర్షన్‌లు. వాటిని బగ్ రిపోర్ట్‌లో కాపీ చేయండి.
+	Versions	వెర్షన్‌లు
+	not found on this computer	ఈ కంప్యూటర్‌లో కనుగొనబడలేదు
+	not known	తెలియదు
+	not part of this build	ఈ బిల్డ్‌లో భాగం కాదు
+	Logs and Diagnostics	లాగ్‌లు మరియు డయాగ్నోస్టిక్స్
+	Log level	లాగ్ స్థాయి
+	Information	సమాచారం
+	Debugging	డీబగ్గింగ్
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ఇంజిన్ తన లాగ్‌ను డేటా డైరెక్టరీలోని Logs ఫోల్డర్‌లో రోజుకు ఒక ఫైల్‌గా వ్రాస్తుంది, 14 రోజులు ఉంచబడుతుంది. RUST_LOG ఎన్విరాన్‌మెంట్ వేరియబుల్ సెట్ చేయబడితే, ఈ స్థాయిని అధిగమిస్తుంది.

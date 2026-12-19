@@ -6092,6 +6092,25 @@ export.summary	Low	niska
 	Keep Selection	Zachowaj zaznaczenie
 	Remove Selection	Usuń zaznaczenie
 	Matte View	Widok mata
+	Allow this external request?	Zezwolić na to żądanie zewnętrzne?
+	Provider	Dostawca
+	Purpose	Cel
+	Address called	Wywoływany adres
+	Host	Host
+	Leaves this computer	Opuszcza ten komputer
+	Size limit	Limit rozmiaru
+	Size reported	Zgłoszony rozmiar
+	Terms	Warunki
+	Target	Miejsce docelowe
+	Only project metadata	Tylko metadane projektu
+	File: {path}	Plik: {path}
+	Metadata (oEmbed)	Metadane (oEmbed)
+	Size check	Sprawdzenie rozmiaru
+	I allow this one request	Zezwalam na to jedno żądanie
+	Approval is not connected yet; nothing is sent.	Zatwierdzanie nie jest jeszcze podłączone; nic nie jest wysyłane.
+	The called address, with the video address inside it	Wywoływany adres z zawartym w nim adresem wideo
+	This computer's IP address	Adres IP tego komputera
+	The program name (User-Agent: CFA4)	Nazwa programu (User-Agent: CFA4)
 	Object View	Widok obiektów
 	{objects} objects, {beds} bed channels	{objects} obiektów, {beds} kanałów bed
 	Mask Reveal	Odsłonięcie maską
@@ -6161,3 +6180,23 @@ export.summary	Low	niska
 	Log level	Poziom dziennika
 	Logs and Diagnostics	Dzienniki i diagnostyka
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Silnik zapisuje dziennik w folderze Logs katalogu danych, jeden plik dziennie, przechowywany przez 14 dni. Zmienna środowiskowa RUST_LOG, jeśli jest ustawiona, zastępuje ten poziom.
+	Expressions…	Wyrażenia…
+	Functions:	Funkcje:
+	Run on a volume…	Uruchom na woluminie…
+	This machine trusts this source.	Ten komputer ufa temu źródłu.
+	This machine does not trust this source yet: it cannot be run here.	Ten komputer jeszcze nie ufa temu źródłu: nie można go tu uruchomić.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakiet zapisany: {path} ({files} plików). CFA4 nigdzie go nie wysyła.
+	CFA4 editor	Edytor CFA4
+	Collecting…	Zbieranie…
+	Component	Składnik
+	Copied.	Skopiowano.
+	Create Diagnostics Bundle…	Utwórz pakiet diagnostyczny…
+	Log folder: {path}	Folder dzienników: {path}
+	Open Log Folder	Otwórz folder dzienników
+	The bundle could not be written: {message}	Nie udało się zapisać pakietu: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Wersje programów i bibliotek, na których działa ten CFA4. Skopiuj je do zgłoszenia błędu.
+	Versions	Wersje
+	not found on this computer	nie znaleziono na tym komputerze
+	not known	nieznana
+	not part of this build	nie jest częścią tej kompilacji
