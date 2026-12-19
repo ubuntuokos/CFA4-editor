@@ -1012,20 +1012,25 @@ impl Exporter {
             }
         };
         note_stage(Stage::Finish, finishing.elapsed());
+        // Password-encrypted export: the finished files become `<name>.cfa4enc`, the plain ones are removed.
+        let (final_path, bytes, extra_files) = match self.settings.encryption.as_ref() {
+            None => (self.settings.path.clone(), bytes, extra_files),
+            Some(enc) => {
+                let (p, size) = crate::encrypted::encrypt_file(std::path::Path::new(&self.settings.path), enc)?;
+                let mut extras = Vec::with_capacity(extra_files.len());
+                for f in &extra_files {
+                    extras.push(crate::encrypted::encrypt_file(std::path::Path::new(f), enc)?.0.to_string_lossy().into_owned());
+                }
+                (p.to_string_lossy().into_owned(), size, extras)
+            }
+        };
         let secs = self.t0.elapsed().as_secs_f64();
         let nframes = self.frames();
         if !self.settings.part_of_batch {
             progress.finished.store(true, Ordering::Relaxed);
             progress.set_status(format!("Done in {secs:.1}s"));
         }
-        Ok(Step::Done(Report {
-            path: self.settings.path.clone(),
-            frames: nframes,
-            seconds: secs,
-            bytes,
-            render_fps: nframes as f64 / secs.max(1e-6),
-            extra_files,
-        }))
+        Ok(Step::Done(Report { path: final_path, frames: nframes, seconds: secs, bytes, render_fps: nframes as f64 / secs.max(1e-6), extra_files }))
     }
 
     /// Encode (and mux) the batch starting at `self.next`, rendering the one after it meanwhile.

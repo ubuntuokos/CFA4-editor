@@ -41,6 +41,7 @@ mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
 mod dvd_subtitle;
+pub mod encrypted;
 mod hls_out;
 mod hls_vtt;
 mod imf_out;
@@ -469,6 +470,28 @@ pub struct HlsAudioRendition {
     pub default: bool,
 }
 
+/// The password of an encrypted export ([`ExportSettings::encryption`]). Wiped on drop; `Debug`
+/// never shows it.
+#[derive(Clone)]
+pub struct Encryption(zeroize::Zeroizing<Vec<u8>>);
+
+impl Encryption {
+    /// `None` for an empty password.
+    pub fn new(password: &[u8]) -> Option<Self> {
+        (!password.is_empty()).then(|| Self(zeroize::Zeroizing::new(password.to_vec())))
+    }
+
+    pub(crate) fn bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for Encryption {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Encryption(<hidden>)")
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ExportSettings {
@@ -609,6 +632,11 @@ pub struct ExportSettings {
     /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
     #[serde(default)]
     pub dvd_subtitle_language: String,
+    /// Password-encrypt the finished file as `<path>.cfa4enc` (CFA4ENC1, `docs/formats/cfa4enc.md`)
+    /// and remove the unencrypted file. Never serialised: the password is not part of any project,
+    /// preset, log or control-channel state. `None` (the default): the output is unchanged.
+    #[serde(skip)]
+    pub encryption: Option<Encryption>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -1041,6 +1069,7 @@ impl Default for ExportSettings {
             dvd_menu: None,
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
+            encryption: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1178,6 +1207,11 @@ impl ExportSettings {
     }
 
     pub fn validate(&self) -> Result<()> {
+        if self.encryption.is_some() && matches!(self.format, Format::Hls | Format::Dcp | Format::Imf) {
+            return Err(ExportError::Unsupported(
+                "password encryption (encryptionPasswordFile) covers single-file exports; HLS, DCP and IMF write a set of files".into(),
+            ));
+        }
         if let Some(range) = self.range {
             validate_range(range)?;
         }
