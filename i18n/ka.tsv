@@ -6203,3 +6203,8 @@ export.summary	Low	დაბალი
 	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
 	not known	უცნობი
 	not part of this build	არ შედის ამ აგებაში
+	Box Blur	ყუთისებრი დაბურვა
+	Blur Radius	დაბურვის რადიუსი
+	Iterations	იტერაციები
+	Fractal Noise	ფრაქტალური ხმაური
+	Fractal	ფრაქტალური

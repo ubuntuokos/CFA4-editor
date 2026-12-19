@@ -6202,3 +6202,8 @@ export.summary	Low	låg
 	not found on this computer	hittades inte på den här datorn
 	not known	okänd
 	not part of this build	ingår inte i det här bygget
+	Box Blur	Boxoskärpa
+	Blur Radius	Oskärperadie
+	Iterations	Iterationer
+	Fractal Noise	Fraktalt brus
+	Fractal	Fraktal
