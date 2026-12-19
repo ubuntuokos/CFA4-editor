@@ -133,6 +133,7 @@ pub mod surface_runtime;
 pub mod sync;
 pub mod task_host;
 pub mod timecode_sync;
+pub mod track_apply;
 pub mod transcript;
 pub mod trim;
 pub mod variants;
@@ -1877,6 +1878,8 @@ mod styles_tests;
 mod tests;
 #[cfg(test)]
 mod timeline_move_tests;
+#[cfg(test)]
+mod track_apply_tests;
 #[cfg(test)]
 mod track_params_tests;
 #[cfg(test)]
