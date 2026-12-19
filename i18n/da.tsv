@@ -6163,3 +6163,18 @@ export.summary	Low	lav
 	Log level	Logniveau
 	Logs and Diagnostics	Logge og diagnostik
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakken er skrevet: {path} ({files} filer). CFA4 sender den ingen steder hen.
+	CFA4 editor	CFA4-editor
+	Collecting…	Indsamler…
+	Component	Komponent
+	Copied.	Kopieret.
+	Create Diagnostics Bundle…	Opret diagnosticeringspakke…
+	Log folder: {path}	Logmappe: {path}
+	Open Log Folder	Åbn logmappen
+	The bundle could not be written: {message}	Pakken kunne ikke skrives: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versionerne af de programmer og biblioteker, som denne CFA4 kører på. Kopiér dem ind i en fejlrapport.
+	Versions	Versioner
+	not found on this computer	ikke fundet på denne computer
+	not known	ukendt
+	not part of this build	ikke en del af dette build

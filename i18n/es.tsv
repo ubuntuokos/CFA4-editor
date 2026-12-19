@@ -6168,3 +6168,18 @@
 	Log level	Nivel de registro
 	Logs and Diagnostics	Registros y diagnóstico
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	El motor escribe su registro en la carpeta Logs del directorio de datos, un archivo al día, conservado 14 días. La variable de entorno RUST_LOG, si está definida, sustituye este nivel.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paquete creado: {path} ({files} archivos). CFA4 no lo envía a ninguna parte.
+	CFA4 editor	Editor CFA4
+	Collecting…	Recopilando…
+	Component	Componente
+	Copied.	Copiado.
+	Create Diagnostics Bundle…	Crear paquete de diagnóstico…
+	Log folder: {path}	Carpeta de registros: {path}
+	Open Log Folder	Abrir carpeta de registros
+	The bundle could not be written: {message}	No se pudo crear el paquete: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Las versiones de los programas y bibliotecas en los que se ejecuta este CFA4. Cópielas en un informe de error.
+	Versions	Versiones
+	not found on this computer	no se encontró en este equipo
+	not known	desconocida
+	not part of this build	no forma parte de esta compilación

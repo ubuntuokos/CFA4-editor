@@ -6163,3 +6163,18 @@ export.summary	Low	nizak
 	Log level	Nivo dnevnika
 	Logs and Diagnostics	Dnevnici i dijagnostika
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgro upisuje svoj dnevnik u fasciklu Logs u direktorijumu podataka, jedna datoteka dnevno, čuva se 14 dana. Promenljiva okruženja RUST_LOG, ako je postavljena, nadjačava ovaj nivo.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket je upisan: {path} ({files} datoteka). CFA4 ga nigde ne šalje.
+	CFA4 editor	CFA4 uređivač
+	Collecting…	Prikupljanje…
+	Component	Komponenta
+	Copied.	Kopirano.
+	Create Diagnostics Bundle…	Napravi dijagnostički paket…
+	Log folder: {path}	Fascikla dnevnika: {path}
+	Open Log Folder	Otvori fasciklu dnevnika
+	The bundle could not be written: {message}	Paket nije mogao da se upiše: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Verzije programa i biblioteka na kojima ovaj CFA4 radi. Kopirajte ih u izveštaj o grešci.
+	Versions	Verzije
+	not found on this computer	nije pronađeno na ovom računaru
+	not known	nepoznato
+	not part of this build	nije deo ove verzije

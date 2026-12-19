@@ -6162,3 +6162,18 @@ export.summary	Low	düşük
 	Log level	Günlük düzeyi
 	Logs and Diagnostics	Günlükler ve tanılama
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlanmışsa bu düzeyi geçersiz kılar.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket yazıldı: {path} ({files} dosya). CFA4 bunu hiçbir yere göndermez.
+	CFA4 editor	CFA4 düzenleyicisi
+	Collecting…	Toplanıyor…
+	Component	Bileşen
+	Copied.	Kopyalandı.
+	Create Diagnostics Bundle…	Tanılama paketi oluştur…
+	Log folder: {path}	Günlük klasörü: {path}
+	Open Log Folder	Günlük klasörünü aç
+	The bundle could not be written: {message}	Paket yazılamadı: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Bu CFA4'ün üzerinde çalıştığı programların ve kitaplıkların sürümleri. Bunları bir hata raporuna kopyalayın.
+	Versions	Sürümler
+	not found on this computer	bu bilgisayarda bulunamadı
+	not known	bilinmiyor
+	not part of this build	bu derlemenin parçası değil
