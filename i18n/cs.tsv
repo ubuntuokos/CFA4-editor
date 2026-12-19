@@ -6134,3 +6134,30 @@ export.summary	Low	nízká
 	Blur Type	Typ rozostření
 	Blur Center	Střed rozostření
 	Best	Nejlepší
+	Text Reveal	Odhalení textem
+	Bold	Tučné
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blízko délce
+	whole sentences	celé věty
+	few pauses	málo pauz
+	lively	živé
+	keywords	klíčová slova
+	Keywords (optional)	Klíčová slova (volitelné)
+	Find Clips	Najít klipy
+	Find stretches of this length in what is said (transcribes the clip first)	Hledá úseky této délky v tom, co zazní (nejprve klip přepíše)
+	Clip Suggestions	Návrhy klipů
+	Play	Přehrát
+	Use This Clip	Použít tento klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Ponechat z rychlého klipu jen tento úsek (Zpět vrátí zbytek)
+	{count} suggestions	Návrhy: {count}
+	No stretch of this length was found: try another length	Úsek této délky nebyl nalezen: zkuste jinou délku
+	Looking for clips…	Hledání klipů…
+	Clip kept. Undo brings the whole video back.	Klip ponechán. Zpět vrátí celé video.
+	The clip changed: find clips again	Klip se změnil: vyhledejte klipy znovu
+	Suggest Quick Clips	Navrhnout rychlé klipy
+	Use Clip Suggestion	Použít návrh klipu
+	Debugging	Ladění
+	Information	Informace
+	Log level	Úroveň protokolu
+	Logs and Diagnostics	Protokoly a diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.

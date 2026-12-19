@@ -6135,3 +6135,30 @@ export.summary	Low	düşük
 	Blur Type	Bulanıklık türü
 	Blur Center	Bulanıklık merkezi
 	Best	En iyi
+	Text Reveal	Metinle Açılma
+	Bold	Kalın
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	süreye yakın
+	whole sentences	tam cümleler
+	few pauses	az duraklama
+	lively	canlı
+	keywords	anahtar sözcükler
+	Keywords (optional)	Anahtar sözcükler (isteğe bağlı)
+	Find Clips	Klip bul
+	Find stretches of this length in what is said (transcribes the clip first)	Söylenenlerde bu uzunlukta bölümler arar (önce klibi yazıya döker)
+	Clip Suggestions	Klip önerileri
+	Play	Oynat
+	Use This Clip	Bu klibi kullan
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Hızlı klipten yalnızca bu bölümü tut (Geri al gerisini geri getirir)
+	{count} suggestions	{count} öneri
+	No stretch of this length was found: try another length	Bu uzunlukta bölüm bulunamadı: başka bir uzunluk deneyin
+	Looking for clips…	Klipler aranıyor…
+	Clip kept. Undo brings the whole video back.	Klip tutuldu. Geri al tüm videoyu geri getirir.
+	The clip changed: find clips again	Klip değişti: klipleri yeniden arayın
+	Suggest Quick Clips	Hızlı klip öner
+	Use Clip Suggestion	Klip önerisini kullan
+	Debugging	Hata ayıklama
+	Information	Bilgi
+	Log level	Günlük düzeyi
+	Logs and Diagnostics	Günlükler ve tanılama
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlanmışsa bu düzeyi geçersiz kılar.

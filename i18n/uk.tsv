@@ -6117,3 +6117,30 @@
 	Blur Type	Тип розмиття
 	Blur Center	Центр розмиття
 	Best	Найкраща
+	Text Reveal	Проявлення через текст
+	Bold	Жирний
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близько до тривалості
+	whole sentences	цілі речення
+	few pauses	мало пауз
+	lively	жваво
+	keywords	ключові слова
+	Keywords (optional)	Ключові слова (необов’язково)
+	Find Clips	Знайти кліпи
+	Find stretches of this length in what is said (transcribes the clip first)	Шукає фрагменти такої тривалості в сказаному (спершу розшифровує кліп)
+	Clip Suggestions	Пропозиції кліпів
+	Play	Відтворити
+	Use This Clip	Використати цей кліп
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Залишити лише цей фрагмент швидкого кліпу (Скасування поверне решту)
+	{count} suggestions	Пропозицій: {count}
+	No stretch of this length was found: try another length	Фрагмент такої тривалості не знайдено: спробуйте іншу тривалість
+	Looking for clips…	Пошук кліпів…
+	Clip kept. Undo brings the whole video back.	Кліп залишено. Скасування поверне все відео.
+	The clip changed: find clips again	Кліп змінився: знайдіть кліпи знову
+	Suggest Quick Clips	Запропонувати швидкі кліпи
+	Use Clip Suggestion	Використати запропонований кліп
+	Debugging	Налагодження
+	Information	Інформація
+	Log level	Рівень журналу
+	Logs and Diagnostics	Журнали та діагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Рушій записує журнал у теку Logs каталогу даних, по одному файлу на день, зберігається 14 днів. Змінна середовища RUST_LOG, якщо її задано, перевизначає цей рівень.

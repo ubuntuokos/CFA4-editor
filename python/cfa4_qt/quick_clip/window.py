@@ -4,8 +4,10 @@ in one window, without the full editor.
 The window borrows the full editor's Program monitor while it is open (the same widget, with its
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
-quick clip's clips (cut, delete, order) with its framing (follow faces, split screen; F2), the step list (Trim → Captions → Audio → Export; F1 enables
-Trim and Export, F2 the Captions step, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
+quick clip's clips (cut, delete, order) with its framing (follow faces, split screen; F2) and its clip
+suggestions (F3: stretches of a target length found in the transcript, played before one is kept), the step
+list (Trim → Captions → Audio → Export; F1 enables Trim and Export, F2 the Captions step, F4 the Audio step
+with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
 Every interactive widget has an automation id (``quickClip.*``).
 """
@@ -23,6 +25,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QPlainTextEdit,
@@ -42,17 +45,23 @@ from .model import (
     FIT_MODES,
     SPLIT_LAYOUTS,
     STEP_LABELS,
+    SUGGEST_LENGTHS,
+    SUGGEST_REASONS,
     CaptionLine,
     Narration,
     QuickState,
+    Suggestion,
+    apply_suggestion_request,
     caption_text_request,
     captions_request,
     clip_at,
     face_model_plan,
     fit_request,
     parse_state,
+    parse_suggestions,
     seconds_label,
     split_request,
+    suggest_request,
     swap_moves,
 )
 
@@ -93,6 +102,8 @@ class Host(Protocol):
 
     def play_tts_preview(self) -> None: ...
 
+    def play_program_range(self, start: int, end: int) -> None: ...
+
 
 class QuickClipWindow(QWidget):
     """Load, preview, cut and export a short vertical clip."""
@@ -111,6 +122,9 @@ class QuickClipWindow(QWidget):
         self._quitting = False
         self._refresh_due = False
         self._transcribing = False
+        self.suggestions: tuple[Suggestion, ...] = ()
+        # the quick clip (sequence, length) the suggestions were found in: an edit makes them stale
+        self._suggested_for: tuple[int | None, int] | None = None
 
         # ----- top bar -----
         self.open_button = self._button("quickClip.openMedia", tr("Open…"), self.choose_media)
@@ -236,8 +250,48 @@ class QuickClipWindow(QWidget):
         split_row.addWidget(self.split_layout, 1)
         split_row.addWidget(self.split_button)
         v.addLayout(split_row)
-        v.addStretch(1)
+        v.addSpacing(8)
+        v.addWidget(self._suggest_box(page))
         return page
+
+    def _suggest_box(self, page: QWidget) -> QWidget:
+        """Clip suggestions (F3): stretches of the target length found in the transcript; one is
+        played first and kept only with Use This Clip (one undo step)."""
+        box = QWidget(page)
+        box.setObjectName("quickClip.suggestBox")
+        self.suggest_length = QComboBox(box)
+        self.suggest_length.setObjectName("quickClip.suggestLength")
+        for seconds in SUGGEST_LENGTHS:
+            self.suggest_length.addItem(fmt("{seconds} s", seconds=seconds), seconds)
+        self.suggest_keywords = QLineEdit(box)
+        self.suggest_keywords.setObjectName("quickClip.suggestKeywords")
+        self.suggest_keywords.setPlaceholderText(tr("Keywords (optional)"))
+        self.suggest_button = self._button("quickClip.suggestClips", tr("Find Clips"), self.find_clips)
+        self.suggest_button.setToolTip(tr("Find stretches of this length in what is said (transcribes the clip first)"))
+        self.suggest_status = QLabel(box)
+        self.suggest_status.setObjectName("quickClip.suggestStatus")
+        self.suggest_status.setWordWrap(True)
+        self.suggest_list = QListWidget(box)
+        self.suggest_list.setObjectName("quickClip.suggestions")
+        self.suggest_list.currentRowChanged.connect(lambda _r: self._update_buttons())
+        self.suggest_play_button = self._button("quickClip.playSuggestion", tr("Play"), self.play_suggestion)
+        self.suggest_use_button = self._button("quickClip.useSuggestion", tr("Use This Clip"), self.use_suggestion)
+        self.suggest_use_button.setToolTip(tr("Keep only this stretch of the quick clip (Undo brings the rest back)"))
+        v = QVBoxLayout(box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(QLabel(tr("Clip Suggestions"), box))
+        row = QHBoxLayout()
+        row.addWidget(self.suggest_length)
+        row.addWidget(self.suggest_keywords, 1)
+        v.addLayout(row)
+        v.addWidget(self.suggest_button)
+        v.addWidget(self.suggest_status)
+        v.addWidget(self.suggest_list, 1)
+        row = QHBoxLayout()
+        row.addWidget(self.suggest_play_button)
+        row.addWidget(self.suggest_use_button)
+        v.addLayout(row)
+        return box
 
     def _captions_page(self) -> QWidget:
         """Captions (F2): one button transcribes and captions in a phone-readable style; the style
@@ -437,6 +491,9 @@ class QuickClipWindow(QWidget):
             if chosen is not None and n.clip == chosen.clip:
                 self.narration.setCurrentIndex(self.narration.count() - 1)
         self._show_captions(state)
+        if self.suggestions and self._suggested_for != (state.sequence, state.duration):
+            self._show_suggestions(())
+            self.suggest_status.setText(tr("The clip changed: find clips again"))
         for row in range(self.steps.count()):
             item = self.steps.item(row)
             sid = str(item.data(CLIP_ROLE))
@@ -464,6 +521,10 @@ class QuickClipWindow(QWidget):
         self.editor_button.setEnabled(self.state.sequence is not None)
         self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
         self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
+        self.suggest_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        chosen_suggestion = self.chosen_suggestion() is not None
+        self.suggest_play_button.setEnabled(chosen_suggestion)
+        self.suggest_use_button.setEnabled(chosen_suggestion and not self._transcribing)
 
     def selected_clip(self) -> int | None:
         item = self.clips.currentItem()
@@ -700,12 +761,23 @@ class QuickClipWindow(QWidget):
         if c is not None:
             self.run("playhead.set", {"time": c.start})
 
-    def make_captions(self) -> None:
-        """Transcribe and caption: with an installed speech model at once; else the model's licence
-        and download first (G19: the model is never bundled, never fetched without the user's yes)."""
+    def _with_speech_model(self, start: Callable[[str | None], None]) -> None:
+        """Run ``start`` with an installed speech model at once; else the model's licence and download
+        first (G19: the model is never bundled, never fetched without the user's yes)."""
         from ..speech_model_dialog import SpeechModelDialog
         from ..speech_models import plan_transcribe
 
+        def models(record: Any, _b: bytes | None) -> None:
+            action, model = plan_transcribe(record)
+            if action == "download" and model is not None:
+                SpeechModelDialog(self.engine, model, start, self).open()
+            else:
+                start(str(model["id"]) if model else None)
+
+        self.engine.execute("transcript.models", {}, on_reply=models, on_error=lambda _m: start(None))
+
+    def make_captions(self) -> None:
+        """Transcribe and caption, after the speech model's licence and download when it is missing."""
         style = str(self.caption_style.currentData() or "")
 
         def start(model_id: str | None) -> None:
@@ -729,14 +801,7 @@ class QuickClipWindow(QWidget):
 
             self.engine.execute(command, params, on_reply=made, on_error=failed)
 
-        def models(record: Any, _b: bytes | None) -> None:
-            action, model = plan_transcribe(record)
-            if action == "download" and model is not None:
-                SpeechModelDialog(self.engine, model, start, self).open()
-            else:
-                start(str(model["id"]) if model else None)
-
-        self.engine.execute("transcript.models", {}, on_reply=models, on_error=lambda _m: start(None))
+        self._with_speech_model(start)
 
     def _caption_style_chosen(self, _index: int) -> None:
         style = str(self.caption_style.currentData() or "")
@@ -748,3 +813,94 @@ class QuickClipWindow(QWidget):
         request = caption_text_request(c, self.caption_text.toPlainText()) if c is not None else None
         if request is not None:
             self.run(*request)
+
+    # ----- clip suggestions (F3) -----
+    def chosen_suggestion(self) -> Suggestion | None:
+        row = self.suggest_list.currentRow()
+        return self.suggestions[row] if 0 <= row < len(self.suggestions) else None
+
+    def _show_suggestions(self, suggestions: tuple[Suggestion, ...]) -> None:
+        self.suggestions = suggestions
+        self.suggest_list.clear()
+        for c in suggestions:
+            why = ", ".join(tr(SUGGEST_REASONS[r]) for r in c.reasons)
+            if c.keyword_hits:
+                why = f"{why} ({', '.join(c.keyword_hits)})" if why else ", ".join(c.keyword_hits)
+            text = c.text if len(c.text) <= 80 else c.text[:79] + "…"
+            line = f"{c.score} · {seconds_label(c.start)}–{seconds_label(c.end)} · {seconds_label(c.duration)}"
+            item = QListWidgetItem(f"{line}\n{text}" + (f"\n{why}" if why else ""))
+            item.setData(CLIP_ROLE, c.rank)
+            self.suggest_list.addItem(item)
+        if suggestions:
+            self.suggest_list.setCurrentRow(0)
+        self.suggest_status.setText(
+            fmt("{count} suggestions", count=len(suggestions))
+            if suggestions
+            else tr("No stretch of this length was found: try another length")
+        )
+        self._update_buttons()
+
+    def find_clips(self) -> None:
+        """Clip suggestions for the chosen length and keywords; the sound that has no transcript
+        yet is transcribed first (after the speech model's licence and download when it is missing).
+        Listing changes nothing in the project."""
+        length = self.suggest_length.currentData()
+        command, params = suggest_request(length if isinstance(length, int) else 0, self.suggest_keywords.text())
+
+        def listed(result: Any, _b: bytes | None) -> None:
+            self._suggested_for = (self.state.sequence, self.state.duration)
+            self._show_suggestions(parse_suggestions(result))
+
+        def failed(message: str) -> None:
+            self._transcribing = False
+            self.suggest_status.setText(str(message))
+            self._update_buttons()
+            self._failed(message)
+
+        def suggest() -> None:
+            self.suggest_status.setText(tr("Looking for clips…"))
+            self.engine.execute(command, params, on_reply=listed, on_error=failed)
+
+        items = list(self.state.untranscribed)
+        if not items:
+            suggest()
+            return
+
+        def transcribe(model_id: str | None) -> None:
+            self._transcribing = True
+            self.suggest_status.setText(tr("Transcribing…"))
+            self._update_buttons()
+            generate: dict[str, Any] = {"items": items}
+            if model_id:
+                generate["model"] = model_id
+
+            def done(_r: Any, _b: bytes | None) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                self.host.schedule_refresh()
+                self.schedule_refresh()
+                suggest()
+
+            self.engine.execute("transcript.generate", generate, on_reply=done, on_error=failed)
+
+        self._with_speech_model(transcribe)
+
+    def play_suggestion(self) -> None:
+        """Play the chosen stretch once in the Program monitor; the project does not change."""
+        c = self.chosen_suggestion()
+        if c is not None:
+            self.host.play_program_range(c.start, c.end)
+
+    def use_suggestion(self) -> None:
+        """Keep only the chosen stretch of the quick clip (one undo step)."""
+        c = self.chosen_suggestion()
+        if c is None:
+            return
+        command, params = apply_suggestion_request(c)
+
+        def used(result: Any, _b: bytes | None) -> None:
+            self._show_suggestions(())
+            self.suggest_status.setText(tr("Clip kept. Undo brings the whole video back."))
+            self._done(command, result)
+
+        self.engine.execute(command, params, on_reply=used, on_error=self._failed)

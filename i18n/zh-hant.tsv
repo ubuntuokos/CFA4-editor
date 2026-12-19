@@ -6133,3 +6133,30 @@ export.summary	Low	低
 	Blur Type	模糊類型
 	Blur Center	模糊中心
 	Best	最佳
+	Text Reveal	文字顯現
+	Bold	粗體
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	接近目標長度
+	whole sentences	完整句子
+	few pauses	停頓少
+	lively	生動
+	keywords	關鍵字
+	Keywords (optional)	關鍵字（選填）
+	Find Clips	尋找片段
+	Find stretches of this length in what is said (transcribes the clip first)	在所說內容中尋找此長度的段落（先轉錄片段）
+	Clip Suggestions	片段建議
+	Play	播放
+	Use This Clip	使用此片段
+	Keep only this stretch of the quick clip (Undo brings the rest back)	只保留快速剪輯中的這一段（復原可取回其餘部分）
+	{count} suggestions	{count} 個建議
+	No stretch of this length was found: try another length	找不到此長度的段落：請嘗試其他長度
+	Looking for clips…	正在尋找片段…
+	Clip kept. Undo brings the whole video back.	已保留片段。復原可取回整段影片。
+	The clip changed: find clips again	片段已變更：請重新尋找片段
+	Suggest Quick Clips	建議快速片段
+	Use Clip Suggestion	使用片段建議
+	Debugging	除錯
+	Information	資訊
+	Log level	記錄層級
+	Logs and Diagnostics	記錄與診斷
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆寫此層級。

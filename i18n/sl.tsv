@@ -6137,3 +6137,30 @@ export.summary	Low	nizka
 	Blur Type	Vrsta zameglitve
 	Blur Center	Središče zameglitve
 	Best	Najboljša
+	Text Reveal	Razkritje z besedilom
+	Bold	Krepko
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blizu dolžine
+	whole sentences	cele povedi
+	few pauses	malo premorov
+	lively	živahno
+	keywords	ključne besede
+	Keywords (optional)	Ključne besede (neobvezno)
+	Find Clips	Najdi posnetke
+	Find stretches of this length in what is said (transcribes the clip first)	Išče odseke te dolžine v izgovorjenem (najprej prepiše posnetek)
+	Clip Suggestions	Predlogi posnetkov
+	Play	Predvajaj
+	Use This Clip	Uporabi ta posnetek
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Ohrani samo ta odsek hitrega posnetka (Razveljavi vrne ostalo)
+	{count} suggestions	Predlogi: {count}
+	No stretch of this length was found: try another length	Odseka te dolžine ni bilo mogoče najti: poskusite drugo dolžino
+	Looking for clips…	Iskanje posnetkov…
+	Clip kept. Undo brings the whole video back.	Posnetek ohranjen. Razveljavi vrne celoten video.
+	The clip changed: find clips again	Posnetek se je spremenil: znova poiščite posnetke
+	Suggest Quick Clips	Predlagaj hitre posnetke
+	Use Clip Suggestion	Uporabi predlog posnetka
+	Debugging	Odpravljanje napak
+	Information	Informacije
+	Log level	Raven dnevnika
+	Logs and Diagnostics	Dnevniki in diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Pogon zapisuje dnevnik v mapo Logs podatkovnega imenika, ena datoteka na dan, hranjena 14 dni. Spremenljivka okolja RUST_LOG, če je nastavljena, preglasi to raven.

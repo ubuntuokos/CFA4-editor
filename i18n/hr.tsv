@@ -6136,3 +6136,30 @@ export.summary	Low	niska
 	Blur Type	Vrsta zamućenja
 	Blur Center	Središte zamućenja
 	Best	Najbolja
+	Text Reveal	Otkrivanje tekstom
+	Bold	Podebljano
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blizu duljine
+	whole sentences	cijele rečenice
+	few pauses	malo stanki
+	lively	živahno
+	keywords	ključne riječi
+	Keywords (optional)	Ključne riječi (neobavezno)
+	Find Clips	Pronađi isječke
+	Find stretches of this length in what is said (transcribes the clip first)	Traži dijelove ove duljine u izgovorenome (najprije prepisuje isječak)
+	Clip Suggestions	Prijedlozi isječaka
+	Play	Reproduciraj
+	Use This Clip	Koristi ovaj isječak
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Zadrži samo ovaj dio brzog isječka (Poništi vraća ostatak)
+	{count} suggestions	Prijedlozi: {count}
+	No stretch of this length was found: try another length	Nije pronađen dio ove duljine: pokušajte drugu duljinu
+	Looking for clips…	Traženje isječaka…
+	Clip kept. Undo brings the whole video back.	Isječak zadržan. Poništi vraća cijeli videozapis.
+	The clip changed: find clips again	Isječak se promijenio: ponovno potražite isječke
+	Suggest Quick Clips	Predloži brze isječke
+	Use Clip Suggestion	Koristi prijedlog isječka
+	Debugging	Otklanjanje pogrešaka
+	Information	Informacije
+	Log level	Razina zapisnika
+	Logs and Diagnostics	Zapisnici i dijagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mehanizam zapisuje svoj zapisnik u mapu Logs u podatkovnom direktoriju, jedna datoteka dnevno, čuvana 14 dana. Varijabla okoline RUST_LOG, ako je postavljena, nadjačava ovu razinu.

@@ -6136,3 +6136,30 @@ export.summary	Low	lav
 	Blur Type	Sløringstype
 	Blur Center	Sløringscenter
 	Best	Bedst
+	Text Reveal	Tekstafsløring
+	Bold	Fed
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	tæt på længden
+	whole sentences	hele sætninger
+	few pauses	få pauser
+	lively	livlig
+	keywords	nøgleord
+	Keywords (optional)	Nøgleord (valgfrit)
+	Find Clips	Find klip
+	Find stretches of this length in what is said (transcribes the clip first)	Finder afsnit af denne længde i det, der bliver sagt (transskriberer klippet først)
+	Clip Suggestions	Klipforslag
+	Play	Afspil
+	Use This Clip	Brug dette klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behold kun dette afsnit af hurtigklippet (Fortryd henter resten tilbage)
+	{count} suggestions	{count} forslag
+	No stretch of this length was found: try another length	Der blev ikke fundet et afsnit af denne længde: prøv en anden længde
+	Looking for clips…	Søger efter klip…
+	Clip kept. Undo brings the whole video back.	Klippet er beholdt. Fortryd henter hele videoen tilbage.
+	The clip changed: find clips again	Klippet er ændret: søg efter klip igen
+	Suggest Quick Clips	Foreslå hurtigklip
+	Use Clip Suggestion	Brug klipforslag
+	Debugging	Fejlfinding
+	Information	Information
+	Log level	Logniveau
+	Logs and Diagnostics	Logge og diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.

@@ -2613,6 +2613,13 @@
   {
    "class": "other",
    "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "engine_log.rs",
+   "name": "EngineLog"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
    "kind": "enum",
    "module": "ff_cmd.rs",
    "name": "Refusal"
@@ -3762,6 +3769,27 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "quick_clip_suggest.rs",
+   "name": "Candidate"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "quick_clip_suggest.rs",
+   "name": "Options"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "quick_clip_suggest.rs",
+   "name": "Parts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "relink.rs",
    "name": "Candidate"
   },
@@ -3869,6 +3897,13 @@
    "kind": "enum",
    "module": "settings.rs",
    "name": "DeviceList"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "settings.rs",
+   "name": "DiagnosticsPrefs"
   },
   {
    "class": "other",
@@ -8484,6 +8519,11 @@
    "to": "cfa4-gstreamer"
   },
   {
+   "from": "cfa4-cli/engine_log.rs",
+   "item": "settings",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/ff_args.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
@@ -12394,6 +12434,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/quick_clip_suggest.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_suggest.rs",
+   "item": "transcript",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_suggest.rs",
+   "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_suggest.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/recipes.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -16127,6 +16187,11 @@
    "from": "cfa4-render/transitions/mosh.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/transitions/special.rs",
+   "item": "vtransition",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/transitions/wipe.rs",
