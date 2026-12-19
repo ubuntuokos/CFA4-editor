@@ -6139,3 +6139,23 @@ export.summary	Low	žema
 	Best	Geriausia
 	Text Reveal	Atidengimas tekstu
 	Bold	Pusjuodis
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	artima trukmei
+	whole sentences	ištisi sakiniai
+	few pauses	mažai pauzių
+	lively	gyva
+	keywords	raktažodžiai
+	Keywords (optional)	Raktažodžiai (nebūtina)
+	Find Clips	Rasti klipus
+	Find stretches of this length in what is said (transcribes the clip first)	Ieško tokios trukmės atkarpų tame, kas pasakyta (pirmiausia transkribuoja klipą)
+	Clip Suggestions	Klipų pasiūlymai
+	Play	Leisti
+	Use This Clip	Naudoti šį klipą
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Palikti tik šią greitojo klipo atkarpą (Atšaukti grąžina likusią dalį)
+	{count} suggestions	Pasiūlymų: {count}
+	No stretch of this length was found: try another length	Tokios trukmės atkarpos nerasta: bandykite kitą trukmę
+	Looking for clips…	Ieškoma klipų…
+	Clip kept. Undo brings the whole video back.	Klipas paliktas. Atšaukti grąžina visą vaizdo įrašą.
+	The clip changed: find clips again	Klipas pasikeitė: ieškokite klipų iš naujo
+	Suggest Quick Clips	Siūlyti greituosius klipus
+	Use Clip Suggestion	Naudoti klipo pasiūlymą

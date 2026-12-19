@@ -6138,3 +6138,23 @@ export.summary	Low	låg
 	Best	Bäst
 	Text Reveal	Textavslöjande
 	Bold	Fet
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	nära längden
+	whole sentences	hela meningar
+	few pauses	få pauser
+	lively	livlig
+	keywords	nyckelord
+	Keywords (optional)	Nyckelord (valfritt)
+	Find Clips	Hitta klipp
+	Find stretches of this length in what is said (transcribes the clip first)	Söker avsnitt av den här längden i det som sägs (transkriberar klippet först)
+	Clip Suggestions	Klippförslag
+	Play	Spela upp
+	Use This Clip	Använd det här klippet
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behåll bara det här avsnittet av snabbklippet (Ångra hämtar tillbaka resten)
+	{count} suggestions	{count} förslag
+	No stretch of this length was found: try another length	Inget avsnitt av den här längden hittades: prova en annan längd
+	Looking for clips…	Söker efter klipp…
+	Clip kept. Undo brings the whole video back.	Klippet behölls. Ångra hämtar tillbaka hela videon.
+	The clip changed: find clips again	Klippet har ändrats: sök efter klipp igen
+	Suggest Quick Clips	Föreslå snabbklipp
+	Use Clip Suggestion	Använd klippförslag

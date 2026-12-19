@@ -139,7 +139,7 @@ fn frame(q: &Sequence) -> (u32, u32) {
 
 /// The media of the quick clip's enabled sound clips that has no transcript yet (all of it with
 /// `again`).
-fn untranscribed(s: &Session, seq: ItemId, again: bool) -> Vec<u64> {
+pub(crate) fn untranscribed(s: &Session, seq: ItemId, again: bool) -> Vec<u64> {
     let Some(q) = s.project.sequence(seq) else { return Vec::new() };
     let mut out: Vec<u64> = Vec::new();
     for it in q.audio_tracks.iter().flat_map(|t| t.items.iter()).filter(|it| it.enabled) {

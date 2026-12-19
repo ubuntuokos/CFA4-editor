@@ -6139,3 +6139,23 @@ export.summary	Low	ниско
 	Best	Най-добро
 	Text Reveal	Разкриване с текст
 	Bold	Удебелен
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близо до продължителността
+	whole sentences	цели изречения
+	few pauses	малко паузи
+	lively	живо
+	keywords	ключови думи
+	Keywords (optional)	Ключови думи (по избор)
+	Find Clips	Намиране на клипове
+	Find stretches of this length in what is said (transcribes the clip first)	Търси откъси с тази продължителност в казаното (първо транскрибира клипа)
+	Clip Suggestions	Предложения за клипове
+	Play	Възпроизвеждане
+	Use This Clip	Използване на този клип
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Запазване само на този откъс от бързия клип (Отмяна връща останалото)
+	{count} suggestions	Предложения: {count}
+	No stretch of this length was found: try another length	Не е намерен откъс с тази продължителност: опитайте друга
+	Looking for clips…	Търсене на клипове…
+	Clip kept. Undo brings the whole video back.	Клипът е запазен. Отмяна връща цялото видео.
+	The clip changed: find clips again	Клипът се промени: потърсете клипове отново
+	Suggest Quick Clips	Предлагане на бързи клипове
+	Use Clip Suggestion	Използване на предложен клип

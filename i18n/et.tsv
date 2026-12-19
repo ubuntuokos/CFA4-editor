@@ -6138,3 +6138,23 @@ export.summary	Low	madal
 	Best	Parim
 	Text Reveal	Tekstiga paljastus
 	Bold	Paks
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	pikkusele lähedal
+	whole sentences	terved laused
+	few pauses	vähe pause
+	lively	elav
+	keywords	märksõnad
+	Keywords (optional)	Märksõnad (valikuline)
+	Find Clips	Otsi klippe
+	Find stretches of this length in what is said (transcribes the clip first)	Otsib öeldust selle pikkusega lõike (transkribeerib klipi esmalt)
+	Clip Suggestions	Klipisoovitused
+	Play	Esita
+	Use This Clip	Kasuta seda klippi
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Jäta kiirklipist alles ainult see lõik (Võta tagasi toob ülejäänu tagasi)
+	{count} suggestions	{count} soovitust
+	No stretch of this length was found: try another length	Selle pikkusega lõiku ei leitud: proovi teist pikkust
+	Looking for clips…	Klippide otsimine…
+	Clip kept. Undo brings the whole video back.	Klipp jäeti alles. Võta tagasi toob kogu video tagasi.
+	The clip changed: find clips again	Klipp muutus: otsi klippe uuesti
+	Suggest Quick Clips	Soovita kiirklippe
+	Use Clip Suggestion	Kasuta klipisoovitust

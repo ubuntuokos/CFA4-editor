@@ -6138,3 +6138,23 @@ export.summary	Low	χαμηλή
 	Best	Καλύτερη
 	Text Reveal	Αποκάλυψη με κείμενο
 	Bold	Έντονα
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	κοντά στη διάρκεια
+	whole sentences	ολόκληρες προτάσεις
+	few pauses	λίγες παύσεις
+	lively	ζωντανό
+	keywords	λέξεις-κλειδιά
+	Keywords (optional)	Λέξεις-κλειδιά (προαιρετικά)
+	Find Clips	Εύρεση κλιπ
+	Find stretches of this length in what is said (transcribes the clip first)	Αναζητά τμήματα αυτής της διάρκειας σε όσα λέγονται (πρώτα μεταγράφει το κλιπ)
+	Clip Suggestions	Προτάσεις κλιπ
+	Play	Αναπαραγωγή
+	Use This Clip	Χρήση αυτού του κλιπ
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Διατήρηση μόνο αυτού του τμήματος του γρήγορου κλιπ (η Αναίρεση επαναφέρει τα υπόλοιπα)
+	{count} suggestions	{count} προτάσεις
+	No stretch of this length was found: try another length	Δεν βρέθηκε τμήμα αυτής της διάρκειας: δοκιμάστε άλλη διάρκεια
+	Looking for clips…	Αναζήτηση κλιπ…
+	Clip kept. Undo brings the whole video back.	Το κλιπ διατηρήθηκε. Η Αναίρεση επαναφέρει ολόκληρο το βίντεο.
+	The clip changed: find clips again	Το κλιπ άλλαξε: αναζητήστε ξανά κλιπ
+	Suggest Quick Clips	Πρόταση γρήγορων κλιπ
+	Use Clip Suggestion	Χρήση πρότασης κλιπ

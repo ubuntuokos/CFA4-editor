@@ -3686,6 +3686,19 @@ class MainWindow(QMainWindow):
         """Play the last ``tts.preview`` (the quick mode's Listen) through the Text to Speech panel."""
         self.tts.play_preview()
 
+    def play_program_range(self, start: int, end: int) -> None:
+        """Play ``start``..``end`` (ticks, end exclusive) once in the Program monitor and rest at its
+        last frame; the sequence's In/Out marks stay as they are (the quick mode's clip suggestions)."""
+        mon = self.monitor
+        if not mon.has_content() or end <= start:
+            return
+        if mon.playing:
+            mon.stop(notify=False)
+        mon.set_playhead(start)
+        mon.play(1.0)
+        mon.stop_at = end
+        mon.rest_at = max(start, end - mon.frame())
+
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""
         if self.centralWidget() is not self.monitor:

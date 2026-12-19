@@ -6143,3 +6143,23 @@
 	Best	Mejor
 	Text Reveal	Revelado con texto
 	Bold	Negrita
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	cerca de la duración
+	whole sentences	frases completas
+	few pauses	pocas pausas
+	lively	animado
+	keywords	palabras clave
+	Keywords (optional)	Palabras clave (opcional)
+	Find Clips	Buscar clips
+	Find stretches of this length in what is said (transcribes the clip first)	Busca tramos de esta duración en lo que se dice (primero transcribe el clip)
+	Clip Suggestions	Sugerencias de clips
+	Play	Reproducir
+	Use This Clip	Usar este clip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Conservar solo este tramo del clip rápido (Deshacer recupera el resto)
+	{count} suggestions	{count} sugerencias
+	No stretch of this length was found: try another length	No se encontró ningún tramo de esta duración: pruebe otra duración
+	Looking for clips…	Buscando clips…
+	Clip kept. Undo brings the whole video back.	Clip conservado. Deshacer recupera todo el vídeo.
+	The clip changed: find clips again	El clip ha cambiado: busque clips de nuevo
+	Suggest Quick Clips	Sugerir clips rápidos
+	Use Clip Suggestion	Usar sugerencia de clip

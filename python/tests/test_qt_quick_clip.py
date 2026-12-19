@@ -1,4 +1,5 @@
-"""Quick Clip F1, F2 captions and F4 Fit-to-Clip (CFA4-CFA3-CREATIVE-001 0.4 §2, §3, §5): the quick mode of the Qt GUI.
+"""Quick Clip F1, F2 captions, F3 clip suggestions and F4 Fit-to-Clip (CFA4-CFA3-CREATIVE-001 0.4 §2–§5): the
+quick mode of the Qt GUI.
 
 The model tests need no Qt (they run in the plain Python job): a hostile ``quickClip.state`` reply
 gives an empty state, the clip swap keeps the pair's span, and ``--quick-clip`` files become the
@@ -21,10 +22,12 @@ from cfa4_qt.quick_clip.model import (
     FIT_MODES,
     SPLIT_LAYOUTS,
     STEP_LABELS,
+    SUGGEST_LENGTHS,
     TICKS_PER_SECOND,
     CaptionLine,
     Clip,
     QuickState,
+    apply_suggestion_request,
     caption_text_request,
     captions_request,
     clip_at,
@@ -34,8 +37,10 @@ from cfa4_qt.quick_clip.model import (
     parse_captions,
     parse_narrations,
     parse_state,
+    parse_suggestions,
     seconds_label,
     split_request,
+    suggest_request,
     swap_moves,
 )
 
@@ -302,6 +307,9 @@ class FakeHost:
 
     def play_tts_preview(self) -> None:
         self.calls.append("playPreview")
+
+    def play_program_range(self, start: int, end: int) -> None:
+        self.calls.append(f"playRange {start} {end}")
 
 
 def last(host: FakeHost) -> Any:
@@ -677,4 +685,131 @@ def test_split_screen_sends_the_chosen_clip_and_layout(qt: Any) -> None:
     assert ("quickClip.splitScreen", {"layout": "sideBySide", "clips": [20]}) in host.engine.sent
     # no Auto Reframe yet (a 16:9 quick clip of 16:9 footage): nothing to follow
     assert not w.follow_faces.isEnabled()
+    w.close_for_quit()
+
+
+# ----- clip suggestions (F3) -----
+
+SUGGESTIONS: dict[str, Any] = {
+    "sequence": 7,
+    "length": 15 * S,
+    "energy": True,
+    "suggestions": [
+        {
+            "rank": 2,
+            "start": 20 * S,
+            "end": 34 * S,
+            "duration": 14 * S,
+            "score": 71,
+            "text": "Second stretch.",
+            "reasons": ["boundaries"],
+            "keywordHits": [],
+        },
+        {
+            "rank": 1,
+            "start": 2 * S,
+            "end": 17 * S,
+            "duration": 15 * S,
+            "score": 88,
+            "text": "The best stretch.",
+            "reasons": ["length", "keywords", "rm -rf"],
+            "keywordHits": ["best"],
+        },
+        None,
+        {"rank": 3, "start": 5 * S, "end": 5 * S, "score": 50},
+        {"rank": 4, "start": -1, "end": 9, "score": 50},
+        {"rank": True, "start": 1, "end": 9, "score": 50},
+    ],
+}
+
+
+def test_suggestions_are_read_best_first_and_hostile_entries_left_out() -> None:
+    found = parse_suggestions(SUGGESTIONS)
+    assert [c.rank for c in found] == [1, 2]
+    best = found[0]
+    assert (best.start, best.end, best.duration, best.score) == (2 * S, 17 * S, 15 * S, 88)
+    assert best.reasons == ("length", "keywords"), "an unknown reason code is left out"
+    assert best.keyword_hits == ("best",)
+    bads: tuple[Any, ...] = (None, [], "x", {"suggestions": "x"}, {"suggestions": [{"rank": 1}]})
+    for bad in bads:
+        assert parse_suggestions(bad) == ()
+    assert parse_suggestions({"suggestions": [{"rank": 1, "start": 0, "end": 9, "score": 900}]})[0].score == 100
+
+
+def test_suggestion_requests() -> None:
+    assert SUGGEST_LENGTHS[0] == 30
+    assert suggest_request(15, "") == ("quickClip.suggestClips", {"length": 15})
+    assert suggest_request(7, "  ") == ("quickClip.suggestClips", {"length": 30}), "an unknown length: the default"
+    assert suggest_request(60, "launch, price  launch,demo") == (
+        "quickClip.suggestClips",
+        {"length": 60, "keywords": ["launch", "price", "demo"]},
+    )
+    many = " ".join(f"k{i}" for i in range(50))
+    assert len(suggest_request(30, many)[1]["keywords"]) == 32
+    assert len(suggest_request(30, "x" * 500)[1]["keywords"][0]) == 64
+    best = parse_suggestions(SUGGESTIONS)[0]
+    assert apply_suggestion_request(best) == ("quickClip.applySuggestion", {"start": 2 * S, "end": 17 * S})
+
+
+def test_find_clips_lists_plays_and_keeps_only_on_use(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.suggestClips"] = SUGGESTIONS
+    w.enter()
+    assert w.suggest_button.isEnabled() and not w.suggest_use_button.isEnabled()
+    w.suggest_length.setCurrentIndex(w.suggest_length.findData(15))
+    w.suggest_keywords.setText("best")
+    w.suggest_button.click()
+    assert last(host) == ("quickClip.suggestClips", {"length": 15, "keywords": ["best"]})
+    assert not any(c == "transcript.generate" for c, _p in host.engine.sent), "already transcribed"
+    assert w.suggest_list.count() == 2 and w.suggest_list.currentRow() == 0
+    assert "88" in w.suggest_list.item(0).text() and "best" in w.suggest_list.item(0).text()
+    # listing and playing change nothing: only Use sends an edit
+    n = len(host.engine.sent)
+    w.suggest_play_button.click()
+    assert host.calls[-1] == f"playRange {2 * S} {17 * S}"
+    assert len(host.engine.sent) == n
+    host.engine.replies["quickClip.applySuggestion"] = reply(duration=15 * S)
+    w.suggest_list.setCurrentRow(1)
+    w.suggest_use_button.click()
+    assert last(host) == ("quickClip.applySuggestion", {"start": 20 * S, "end": 34 * S})
+    assert w.suggest_list.count() == 0 and "Undo" in w.suggest_status.text()
+    w.close_for_quit()
+
+
+def test_find_clips_transcribes_first_and_an_edit_makes_the_list_stale(qt: Any) -> None:
+    w, host = window(qt)
+    state = reply(untranscribed=[3])
+    host.engine.replies["quickClip.open"] = state
+    host.engine.replies["transcript.models"] = MODELS
+    host.engine.replies["transcript.generate"] = {"items": [3]}
+    host.engine.replies["quickClip.suggestClips"] = SUGGESTIONS
+    w.enter()
+    assert w.state.untranscribed == (3,)
+    w.suggest_button.click()
+    sent = [c for c, _p in host.engine.sent]
+    assert sent.index("transcript.generate") < sent.index("quickClip.suggestClips")
+    assert ("transcript.generate", {"items": [3], "model": "whisper-base"}) in host.engine.sent
+    assert w.suggest_list.count() == 2
+    # the quick clip changed length: the list goes
+    w.show_state(parse_state(reply(duration=3 * S)))
+    assert w.suggest_list.count() == 0 and not w.suggest_use_button.isEnabled()
+    w.close_for_quit()
+
+
+def test_a_failed_search_is_shown_and_the_step_goes_on(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    real = host.engine.execute
+
+    def failing(command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command == "quickClip.suggestClips":
+            host.engine.sent.append((command, params))
+            on_error("the quick clip has no transcript yet")
+            return
+        real(command, params, on_reply, on_error)
+
+    host.engine.execute = failing  # type: ignore[method-assign]
+    w.suggest_button.click()
+    assert "no transcript" in w.suggest_status.text() and "no transcript" in w.status.text()
+    assert w.suggest_button.isEnabled()
     w.close_for_quit()

@@ -6130,3 +6130,23 @@
 	Best	최고
 	Text Reveal	텍스트 드러내기
 	Bold	굵게
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	길이에 가까움
+	whole sentences	완전한 문장
+	few pauses	쉼이 적음
+	lively	활기참
+	keywords	키워드
+	Keywords (optional)	키워드(선택 사항)
+	Find Clips	클립 찾기
+	Find stretches of this length in what is said (transcribes the clip first)	말한 내용에서 이 길이의 구간을 찾습니다(먼저 클립을 받아쓰기합니다)
+	Clip Suggestions	클립 제안
+	Play	재생
+	Use This Clip	이 클립 사용
+	Keep only this stretch of the quick clip (Undo brings the rest back)	빠른 클립에서 이 구간만 남기기(실행 취소하면 나머지가 돌아옴)
+	{count} suggestions	제안 {count}개
+	No stretch of this length was found: try another length	이 길이의 구간을 찾지 못했습니다. 다른 길이를 시도하세요
+	Looking for clips…	클립 찾는 중…
+	Clip kept. Undo brings the whole video back.	클립을 남겼습니다. 실행 취소하면 전체 동영상이 돌아옵니다.
+	The clip changed: find clips again	클립이 바뀌었습니다. 클립을 다시 찾으세요
+	Suggest Quick Clips	빠른 클립 제안
+	Use Clip Suggestion	클립 제안 사용

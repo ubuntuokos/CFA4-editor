@@ -6136,3 +6136,23 @@ export.summary	Low	thấp
 	Best	Tốt nhất
 	Text Reveal	Hé lộ bằng chữ
 	Bold	Đậm
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	gần với độ dài
+	whole sentences	câu trọn vẹn
+	few pauses	ít khoảng lặng
+	lively	sôi nổi
+	keywords	từ khóa
+	Keywords (optional)	Từ khóa (không bắt buộc)
+	Find Clips	Tìm clip
+	Find stretches of this length in what is said (transcribes the clip first)	Tìm các đoạn có độ dài này trong lời nói (chép lời clip trước)
+	Clip Suggestions	Gợi ý clip
+	Play	Phát
+	Use This Clip	Dùng clip này
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Chỉ giữ đoạn này của clip nhanh (Hoàn tác sẽ đưa phần còn lại trở lại)
+	{count} suggestions	{count} gợi ý
+	No stretch of this length was found: try another length	Không tìm thấy đoạn có độ dài này: hãy thử độ dài khác
+	Looking for clips…	Đang tìm clip…
+	Clip kept. Undo brings the whole video back.	Đã giữ clip. Hoàn tác sẽ đưa toàn bộ video trở lại.
+	The clip changed: find clips again	Clip đã thay đổi: hãy tìm clip lại
+	Suggest Quick Clips	Gợi ý clip nhanh
+	Use Clip Suggestion	Dùng gợi ý clip
