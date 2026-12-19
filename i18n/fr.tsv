@@ -6122,3 +6122,5 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Le modèle de visages ({kb} Ko, {licence}) n’est pas téléchargé : lisez la licence, acceptez-la, puis téléchargez-le.
 	Downloading the face model…	Téléchargement du modèle de visages…
 	The face model was downloaded.	Le modèle de visages a été téléchargé.
+	Channel Matte	Cache par canal
+	Displacement Map	Carte de déplacement

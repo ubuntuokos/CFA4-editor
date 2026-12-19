@@ -6111,3 +6111,5 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	얼굴 모델({kb} KB, {licence})이 다운로드되지 않았습니다: 라이선스를 읽고 동의한 뒤 다운로드하세요.
 	Downloading the face model…	얼굴 모델 다운로드 중…
 	The face model was downloaded.	얼굴 모델을 다운로드했습니다.
+	Channel Matte	채널 매트
+	Displacement Map	변위 맵

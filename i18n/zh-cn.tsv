@@ -6115,3 +6115,5 @@
 	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人脸模型（{kb} KB，{licence}）尚未下载：请阅读许可证，接受后下载。
 	Downloading the face model…	正在下载人脸模型…
 	The face model was downloaded.	人脸模型已下载。
+	Channel Matte	通道遮罩
+	Displacement Map	置换贴图
