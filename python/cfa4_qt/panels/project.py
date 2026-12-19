@@ -77,6 +77,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
@@ -90,9 +91,9 @@ TYPE_ROLE = Qt.ItemDataRole.UserRole + 2
 ROW_ROLE = Qt.ItemDataRole.UserRole + 3
 BIN_MIME = "application/x-cfa4-bin"  # comma-separated bin ids dragged in the Project panel
 
-BIN_COLOR = QColor(237, 150, 58)
-OFFLINE = QColor(0xE8, 0x5C, 0x5C)
-INOUT = QColor(0x5A, 0x9B, 0xF0)
+BIN_COLOR = QColor(content.BIN_FOLDER)
+OFFLINE = QColor(content.OFFLINE_RED)
+INOUT = QColor(content.IN_OUT_BLUE)
 MIN_ICON, MAX_ICON = 48, 400
 
 NEW_ITEMS = (
@@ -165,7 +166,7 @@ def label_color(row: dict[str, Any]) -> QColor:
     c = QColor(str(row.get("labelColor") or ""))
     if c.isValid():
         return c
-    return QColor(LABEL_COLORS.get(str(row.get("label") or "").lower(), "#8f6fd8"))
+    return QColor(LABEL_COLORS.get(str(row.get("label") or "").lower(), content.LABEL_COLORS["violet"]))
 
 
 def name_matches(name: str, needle: str) -> bool:
@@ -218,7 +219,7 @@ def kind_icon(kind: str, color: QColor | None = None, size: int = 16) -> QIcon:
     pm.fill(Qt.GlobalColor.transparent)
     p = QPainter(pm)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    c = color or QColor(0x9A, 0xA4, 0xB2)
+    c = color or QColor(content.ICON_DEFAULT)
     s = size / 16.0
     p.setPen(QPen(c, 1.2 * s))
     if kind == "bin":
@@ -587,7 +588,7 @@ def paint_clip(p: QPainter, view: BinView, row: dict[str, Any], th: QRectF, pal:
     """A clip card's thumbnail (hover scrub, poster frame), In/Out bar, badges, name and duration
     (egui's ``card``), for the Icon and Freeform views."""
     text_y = th.bottom() + 12
-    p.fillRect(th, QColor(12, 12, 12))
+    p.fillRect(th, QColor(content.THUMB_BG))
     item = row.get("item")
     hover = view.hover if view.hover_scrub else None
     at = hover[1] if hover is not None and hover[0] == item else None
@@ -620,19 +621,19 @@ def paint_clip(p: QPainter, view: BinView, row: dict[str, Any], th: QRectF, pal:
     for has, kind in ((row.get("hasAudio"), "audio"), (row.get("hasVideo") and not row.get("sequence"), "film"), (row.get("sequence"), "sequence")):
         if has:
             br = QRectF(bx - 15, th.bottom() - 17, 15, 12)
-            p.fillRect(br, QColor(0, 0, 0, 160))
-            kind_icon(kind, QColor(0x8F, 0xB8, 0xF5), 16).paint(p, br.adjusted(1.5, 0, -1.5, 0).toRect())
+            p.fillRect(br, QColor(*content.BADGE_SCRIM))
+            kind_icon(kind, QColor(content.BADGE_ICON), 16).paint(p, br.adjusted(1.5, 0, -1.5, 0).toRect())
             bx -= 17
     offline = row.get("offline")
     if offline:
         band = QRectF(th.left(), th.bottom() - 20, th.width(), 20)
-        p.fillRect(band, QColor(0x5C, 0x10, 0x16, 230))
-        p.setPen(QColor("white"))
+        p.fillRect(band, QColor(*content.OFFLINE_BAND))
+        p.setPen(QColor(content.ON_CONTENT))
         p.drawText(band.adjusted(8, 0, 0, 0), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, tr(str(offline)))
     if row.get("proxy"):
         pr = QRectF(th.right() - 22, th.top() + 4, 18, 14)
-        p.fillRect(pr, QColor(70, 70, 70))
-        p.setPen(QColor("white"))
+        p.fillRect(pr, QColor(content.PROXY_BADGE))
+        p.setPen(QColor(content.ON_CONTENT))
         p.drawText(pr, Qt.AlignmentFlag.AlignCenter, "P")
     dw = 0
     if show_dur:
@@ -685,7 +686,7 @@ class CardDelegate(QStyledItemDelegate):
         font.setPixelSize(max(8, round(self.view.font_points - 1)))
         p.setFont(font)
         if row.get("bin") is not None:
-            p.fillRect(th, QColor(26, 26, 26))
+            p.fillRect(th, QColor(content.BIN_CARD_BG))
             g = th.height() * 0.6
             kind_icon("bin", BIN_COLOR, 64).paint(p, QRect(int(th.center().x() - g / 2), int(th.center().y() - g / 2), int(g), int(g)))
             if not self.view.editing(index):
@@ -842,7 +843,7 @@ class FreeformCanvas(QWidget):
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(pal.highlight())
                 p.drawRoundedRect(br, 3, 3)
-                p.setPen(QColor("white"))
+                p.setPen(QColor(theme.current().c("text_on_accent")))
                 p.drawText(br, Qt.AlignmentFlag.AlignCenter, f"×{counts[item]}")
             p.restore()
         if self._marquee is not None:
@@ -1061,7 +1062,7 @@ class PreviewArea(QWidget):
             p.drawText(r, Qt.AlignmentFlag.AlignCenter, tr("Select an item to preview it"))
             return
         th = QRectF(6, 6, (r.height() - 12) * 16 / 9, r.height() - 12)
-        p.fillRect(th, QColor(10, 10, 10))
+        p.fillRect(th, QColor(content.PREVIEW_BG))
         img = self.view.thumbnail(row, None, int(th.height()))
         if img is not None and not img.isNull():
             scale = min(th.width() / max(1, img.width()), th.height() / max(1, img.height()))
