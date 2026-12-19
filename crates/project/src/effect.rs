@@ -294,6 +294,7 @@ pub const CFA4_OWN: &[&str] = &[
     "inner_outer_matte",
     "displacement_map",
     "radial_zoom_blur",
+    "box_blur",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
@@ -549,6 +550,17 @@ fn build_effects() -> Vec<EffectDef> {
             BLUR,
             vec![
                 fs("blurriness", "Blurriness", 0.0, (0.0, 3000.0), (0.0, 100.0), "", 1),
+                ch("dimensions", "Blur Dimensions", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
+                b("repeat_edge", "Repeat Edge Pixels", false),
+            ],
+        ),
+        video(
+            "box_blur",
+            "Box Blur",
+            BLUR,
+            vec![
+                fs("radius", "Blur Radius", 0.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("iterations", "Iterations", 1.0, (1.0, 5.0), (1.0, 5.0), "", 0),
                 ch("dimensions", "Blur Dimensions", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
                 b("repeat_edge", "Repeat Edge Pixels", false),
             ],
