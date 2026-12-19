@@ -15,7 +15,8 @@ tartalma (`CINEMA-SHADER-PACK-2026-10-26.md`, `GLITCH-EFFECT-REVIEW-2026-10-26.m
 4. Repó-értékelések összefoglalója (2026-12-06)
 5. Hátralék és folytatás (2026-12-12)
 6. Shader-pack téma: a Cinema Shader Pack-funkciók bővítése (2026-12-13)
-7. Változásnapló
+7. Cinema Shader Pack – frissítés-ellenőrzés (2026-12-13)
+8. Változásnapló
 
 ## 1. Cinema Shader Pack funkciók a CFA4-ben – megvalósítási terv
 
@@ -576,7 +577,52 @@ Jóváhagyva (tulajdonos, 2026-12-13, „jóváhagyom véglegesítsd és mehet a
 sorrendben; az AgX kimarad, amíg nincs tisztázott licencű forrás; a fejlesztés a 30 feletti nyitott PR-szám mellett is
 indul.
 
-## 7. Változásnapló
+## 7. Cinema Shader Pack – frissítés-ellenőrzés (2026-12-13)
+
+Projekt: CFA4-SHADERS-001 (1. fejezet: Cinema Shader Pack). Jelentés jóváhagyásra (R1.14a); kódváltozás nincs.
+
+### Eredmény röviden
+
+**A VoidXH/Cinema-Shader-Pack nem frissült.** Az utolsó commit 2024-04-27-i (`37a0b0c`, „Black bar filler link”),
+vagyis másfél évvel régebbi, mint a CFA4-es terv (2026-10-26). Az elkészült munkán **nem kell változtatni**, új
+feladat nem keletkezik.
+
+### Mit ellenőriztem
+
+| Ellenőrzés | Eredmény |
+|---|---|
+| Friss klón, `git log` (minden ág) | Egyetlen ág (`master`), fej `37a0b0c57188e06a8bb6a0e1c8661cfd750f5226`, 2024-04-27 04:22 (+0200) |
+| Commitok 2024-04-27 után | nincs |
+| Címkék / kiadások (`git ls-remote`) | nincs egy címke sem, így GitHub-kiadás sincs |
+| Shaderek száma | 29 `.hlsl` fájl, azonos a terv 1. fejezetének leltárával |
+| Licenc (README 4. fejezet) | változatlan (utolsó README-módosítás 2024-04-27); továbbra sem GPL-kompatibilis, a tiszta szobás szabály marad |
+
+### A legutóbbi upstream változások (2024-04) és a CFA4-állapot
+
+Ezek a változások már a 2026-10-26-i felmérés előtt megvoltak, így a terv eleve a mostani állapotra épült:
+
+| Upstream commit (2024-04) | Mit változtatott | CFA4-ben |
+|---|---|---|
+| `09adec7` Black bar filler | új shader | megvan: `packaging/mpv-shaders/cfa4-black-bar-filler.glsl` (S5) |
+| `3d1735c` Refactor | ScreenXizer – Cinerama átdolgozás | megvan: `packaging/mpv-shaders/cfa4-screenxizer-cylinder.glsl` (S5) |
+| `c6f874d`, `f74584c` | fájlnevek kisbetűsítése (Gamma, Screen file, Spot correction) | nincs hatása (kódot nem vettünk át) |
+| `37a0b0c` | README-hivatkozás | nincs hatása |
+
+### Az elkészült munka állapota (CFA4-editor `main`, `5d1e9936`, 2026-12-13)
+
+- S1 Swap Eyes, S2 Stereo to 2D, S3 Stereo Parallax, S4 Six-Point Pin, S5 négy mpv GLSL shader: mind a `main`-ben.
+- Korábban is lefedve: Gamma, Corner Pin, BT.2390 tone mapping, Reframe, VR OU/SBS.
+- Bottomizer („kiváltható” sor): H8 preset, editor PR #821, nyitott, a gazdára vár (nem e szál dolga).
+- Anaglif shaderek: István döntése szerint kimaradnak (változatlan).
+- Nem szerkesztői / későbbre hagyott: Resolution demo, ScreenXizer – Cubemap; ezeken a frissítés hiánya miatt nincs mit újraértékelni.
+
+### Javaslat
+
+1. Nincs teendő a kódban; a CFA4-SHADERS-001 1. fejezete érvényes marad.
+2. Ha István kéri, a tervfájl Változásnaplójába egy sor kerülhet: „2026-12-13 – Cinema Shader Pack upstream ellenőrizve: 2024-04-27 óta nincs változás, a terv érvényes.” (Ez R1.14a szerint a tervfájl teljes új változataként menne jóváhagyásra; most nem készítettem el, mert tartalmi változás nincs.)
+3. Újraellenőrzés: ha szükséges, néhány havonta egy `git ls-remote` elég (fej-hash összevetése a fenti `37a0b0c`-vel).
+
+## 8. Változásnapló
 
 | Dátum | Változás | Jóváhagyás |
 |---|---|---|
@@ -587,3 +633,4 @@ indul.
 | 2026-12-12 | T0: a négy tervfájl összevonása ebbe a fájlba (R1.14b); 5. fejezet: hátralék H1–H8 | tulajdonos, 2026-12-12 |
 | 2026-12-13 | Cinema Shader Pack upstream-ellenőrzés: 2024-04-27 óta nincs változás (fej `37a0b0c`, címke és kiadás nincs, licenc változatlan); az 1. fejezet munkája érvényes, módosítás nem kell | tulajdonos, 2026-12-13 |
 | 2026-12-13 | 6. fejezet: a github.com/topics/shader-pack 13 repójának értékelése; SP1 Tone Map, SP2 Adaptive Sharpen + mpv shader | tulajdonos, 2026-12-13 |
+| 2026-12-19 | 7. fejezet: a Cinema Shader Pack frissítés-ellenőrzés jelentése (2026-12-13) változatlan tartalommal; a Változásnapló 8. fejezet lett | tulajdonos, 2026-12-19 („Cinema Shader Pack – frissítés-ellenőrzés (2026-12-13) jóváhagyom véglegesítsd és mehet”) |
