@@ -169,6 +169,50 @@ def verify_launcher_is_qt(sizes: dict[str, int], bindir: str, package: str) -> N
                          "the egui editor must not ship")
 
 
+def repo_catalogs(root: Path = ROOT) -> tuple[str, ...]:
+    """The translation catalogs of the checkout (`i18n/<code>.tsv`); every package carries all of them."""
+    return tuple(sorted(path.name for path in (root / "i18n").glob("*.tsv")))
+
+
+def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, package: str,
+                           catalogs: tuple[str, ...] | None = None) -> None:
+    """AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): what the Controllers page needs is in the
+    package: `cfa4-cli` (its `surfaces --adapter <family>` is the adapter child process) and every
+    translation catalog under `<pythondir>/cfa4_qt/i18n`. A missing file stops the build."""
+    wanted = repo_catalogs() if catalogs is None else catalogs
+    if not wanted or "hu.tsv" not in wanted:
+        raise AuditError("the checkout has no i18n/hu.tsv: the package check has nothing to compare")
+    if sizes.get(f"{bindir}/cfa4-cli", 0) <= 0:
+        raise AuditError(f"{package} lacks {bindir}/cfa4-cli (the adapter child process: cfa4-cli surfaces --adapter)")
+    missing = [name for name in wanted if sizes.get(f"{pythondir}/cfa4_qt/i18n/{name}", 0) <= 0]
+    if missing:
+        raise AuditError(f"{package} lacks translation catalogs in {pythondir}/cfa4_qt/i18n: {missing}")
+
+
+# What each Flatpak manifest must still do: the bundle copies the tarball's Python tree (with its
+# catalogs) and cfa4-cli; the from-source manifest copies the catalogs itself.
+FLATPAK_MANIFEST_LINES = {
+    "io.github.ubuntuokos.cfa4.bundle.yml": ("install -Dm755 bin/cfa4-cli /app/bin/cfa4-cli",
+                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/"),
+    "io.github.ubuntuokos.cfa4.yml": ("install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli",
+                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/"),
+}
+
+
+def verify_flatpak_manifests(root: Path = ROOT) -> None:
+    """The Flatpak is not built here: its two manifests are read for the lines that bring
+    `cfa4-cli` and the catalogs into the app."""
+    for name, lines in FLATPAK_MANIFEST_LINES.items():
+        path = root / "packaging/linux/flatpak" / name
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            raise AuditError(f"Flatpak manifest unreadable: {path}: {exc}") from exc
+        missing = [line for line in lines if line not in text]
+        if missing:
+            raise AuditError(f"Flatpak manifest {name} no longer has: {missing}")
+
+
 def parse_listing(listing: str, strip: str) -> dict[str, int]:
     """Regular files and links of a `dpkg-deb --contents` / `unsquashfs -lls` listing
     ("-rw-r--r-- root/root 1234 2026-11-08 07:00 ./usr/bin/cfa4"), relative to `strip`, with their
@@ -223,6 +267,7 @@ def verify_tarball(path: Path, version: str) -> None:
             raise AuditError(f"tarball missing required entries: {sorted(missing)}")
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
+        verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
                 raise AuditError(f"tarball executable invalid: {name}")
@@ -287,6 +332,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_ffmpeg(names, FFMPEG_DEB_DIR, ".deb")
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
+    verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):
         raise AuditError(".deb bundles PySide6; it depends on python3-pyside6.* instead")
@@ -337,6 +383,7 @@ def verify_appimage(path: Path) -> None:
     verify_launcher_is_qt(sizes, "usr/bin", "AppImage")
     verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
     verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
+    verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
     missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
     if missing:
         raise AuditError(f"AppImage lacks the bundled PySide6 / Qt licences: {missing}")
@@ -349,6 +396,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
     verify_deb(dist / f"{prefix}.deb", version)
     verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
+    verify_flatpak_manifests()
     # Flatpak bundle internal metadata and launch are checked during F5 clean installation.
     return {
         "application": "CFA4",
