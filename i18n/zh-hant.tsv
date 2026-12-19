@@ -6206,3 +6206,31 @@ export.summary	Low	低
 	Fractal	碎形
 	Gate	閘門
 	Measure Production	測量製作
+	Layer	圖層
+	Lock	鎖定
+	Needs review	需要審閱
+	Needs fix	需要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	從參考影片建立範本…
+	A video's shots and beats become a skeleton; then give each shot your own picture	影片的鏡頭與節拍成為骨架，再為每個鏡頭放入你自己的畫面
+	Replace Shot…	替換鏡頭…
+	The chosen shot takes your picture and keeps its place and length	所選鏡頭換成你的畫面，位置和長度保持不變
+	Finding the reference's shots…	正在尋找參考影片的鏡頭…
+	{count} shots found: choose a shot, then Replace Shot…	找到 {count} 個鏡頭：選擇一個鏡頭，然後替換鏡頭…
+	Quick Clip Template from Reference…	從參考影片建立快速剪輯範本…
+	Replace Quick Clip Shot…	替換快速剪輯的鏡頭…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 頁:轉場“{name}”沒有參數“{param}”;已略過
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 頁:轉場“{name}”:“{param}”不能是“{value}”;保留預設值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 頁:轉場“{name}”:只讀取前 {count} 個參數
+	Conversion	轉換
+	Mirror Edges	鏡射邊緣
+	Motion Tile	動態拼貼
+	Output Height	輸出高度
+	Output Width	輸出寬度
+	Polar Coordinates	極座標
+	Polar to Rectangular	極座標轉直角座標
+	Rectangular to Polar	直角座標轉極座標
+	Tile Center	拼貼中心
+	Tile Height	拼貼高度
+	Tile Width	拼貼寬度
+	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定

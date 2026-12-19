@@ -504,7 +504,7 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   `graphics.newCamera`. Qt6: *Camera* gomb és szakasz, *Depth* sor; új szöveg nem kellett. **A C19
   ezzel kész.**
 
-### C20 – Átmenetek (CFA4-TITLE-CREDITS-001 2.1 F, TC-F2) – folyamatban
+### C20 – Átmenetek (CFA4-TITLE-CREDITS-001 2.1 F, TC-F2) – kész
 
 A közös átmenet-rendszerben (az idővonalon külön szerkeszthető objektum) a fény- (*Flash*,
 *Flare*, *Light Leak*, *Glow*…), elmosásos (*Blur Dissolve*, *Zoom Blur*, *Directional Blur*…) és
@@ -531,6 +531,16 @@ szöveg), C20c az átmenetek a stáblista-oldalstílusból.
   kisebb lesz, üres szöveg sima áttűnés, a túl hosszú szöveg 64 karakternél véget ér. Qt6: az
   átmenet Effect Controls nézetében szövegmező a *Text* paraméterhez; új szöveg: *Text Reveal*,
   *Bold* (32 katalógus).
+- **C20c – átmenetek a stáblista-oldalstílusból:** az oldalstílus `transition` mezője a fény-,
+  elmosásos, kamera-, maszkos és tipográfiai átmenetet magyar és rövid névvel is elfogadja
+  (`villanás`, `fényszivárgás`, `ragyogás`, `elmosás`, `kamera`, `kameramozgás`, `maszkos
+  feltárás`, `szöveges feltárás`…), az új `transitionParams` mező az átmenet saját paramétereit
+  állítja azonosító vagy név szerint (számot a tartományán belül, igaz/hamis, szöveg, `#rrggbb`,
+  `[x, y]`, opció neve vagy sorszáma; ismeretlen paraméter vagy rossz típusú érték figyelmeztetés
+  és alapérték). A *Text Reveal* saját szöveg nélkül a következő oldal első sorát gépeli. Az
+  átmenet a paramétereivel kerül a vágásra (és a hátterek közé), a stáblista-előnézet JSON-ja
+  `params` mezőt kap; a Qt6 Credits munkaterület az átmenet nevét (az új típusokét is,
+  fordítva) és a Text Reveal szövegét mutatja. **A C20 ezzel kész.**
 
 ## 5. Sorrend és függőségek
 

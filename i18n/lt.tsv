@@ -6210,3 +6210,31 @@ export.summary	Low	žema
 	Fractal	Fraktalinis
 	Gate	Vartai
 	Measure Production	Matuoti gamybą
+	Layer	Sluoksnis
+	Lock	Užraktas
+	Needs review	Reikia peržiūros
+	Needs fix	Reikia taisyti
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Šablonas iš pavyzdžio…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Vaizdo įrašo kadrai ir taktai tampa karkasu; tada kiekvienam kadrui duokite savo vaizdą
+	Replace Shot…	Pakeisti kadrą…
+	The chosen shot takes your picture and keeps its place and length	Pasirinktas kadras gauna jūsų vaizdą ir išlaiko vietą bei trukmę
+	Finding the reference's shots…	Ieškoma pavyzdžio kadrų…
+	{count} shots found: choose a shot, then Replace Shot…	Rasta kadrų: {count}; pasirinkite kadrą, tada Pakeisti kadrą…
+	Quick Clip Template from Reference…	Greitojo klipo šablonas iš pavyzdžio…
+	Replace Quick Clip Shot…	Pakeisti greitojo klipo kadrą…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page} puslapis: perėjimas “{name}” neturi parametro “{param}”; jis praleidžiamas
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page} puslapis: perėjimas “{name}”: “{param}” negali būti “{value}”; lieka numatytoji reikšmė
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page} puslapis: perėjimas “{name}”: skaitomi tik pirmieji {count} parametrai
+	Conversion	Konvertavimas
+	Mirror Edges	Atspindėti kraštus
+	Motion Tile	Judanti plytelė
+	Output Height	Išvesties aukštis
+	Output Width	Išvesties plotis
+	Polar Coordinates	Polinės koordinatės
+	Polar to Rectangular	Iš polinių į stačiakampes
+	Rectangular to Polar	Iš stačiakampių į polines
+	Tile Center	Plytelės centras
+	Tile Height	Plytelės aukštis
+	Tile Width	Plytelės plotis
+	Set Caption Style/Layer/Review/Lock	Nustatyti subtitro stilių/sluoksnį/peržiūrą/užraktą

@@ -6209,3 +6209,31 @@ export.summary	Low	matala
 	Fractal	Fraktaali
 	Gate	Portti
 	Measure Production	Mittaa tuotanto
+	Layer	Taso
+	Lock	Lukitus
+	Needs review	Tarkistettava
+	Needs fix	Korjattava
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Malli viitteestä…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Videon otoksista ja iskuista tulee runko; anna sitten jokaiselle otokselle oma kuvasi
+	Replace Shot…	Korvaa otos…
+	The chosen shot takes your picture and keeps its place and length	Valittu otos saa kuvasi ja säilyttää paikkansa ja pituutensa
+	Finding the reference's shots…	Etsitään viitteen otoksia…
+	{count} shots found: choose a shot, then Replace Shot…	Löytyi {count} otosta: valitse otos ja sitten Korvaa otos…
+	Quick Clip Template from Reference…	Pikaleikkeen malli viitteestä…
+	Replace Quick Clip Shot…	Korvaa pikaleikkeen otos…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sivu {page}: siirtymällä “{name}” ei ole parametria “{param}”; se jätetään pois
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sivu {page}: siirtymä “{name}”: “{param}” ei voi olla “{value}”; se pitää oletusarvonsa
+	page {page}: transition “{name}”: only the first {count} parameters are read	sivu {page}: siirtymä “{name}”: vain {count} ensimmäistä parametria luetaan
+	Conversion	Muunnos
+	Mirror Edges	Peilaa reunat
+	Motion Tile	Liikkuva laatta
+	Output Height	Tulosteen korkeus
+	Output Width	Tulosteen leveys
+	Polar Coordinates	Napakoordinaatit
+	Polar to Rectangular	Navoista suorakulmaisiin
+	Rectangular to Polar	Suorakulmaisista napakoordinaatteihin
+	Tile Center	Laatan keskipiste
+	Tile Height	Laatan korkeus
+	Tile Width	Laatan leveys
+	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus

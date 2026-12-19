@@ -11081,6 +11081,18 @@ def test_text_panel(app, tmp_path: Path):
         QtTest.QTest.keyClicks(editor, "Hello captions")
         QtTest.QTest.keyClick(editor, QtCore.Qt.Key.Key_Return)
         assert wait_until(app, lambda: [c.get("text") for c in captions()] == ["Hello captions"], 10_000), captions()
+        # F3.1: style, layer, review state and edit lock columns
+        assert [table.horizontalHeaderItem(i).text() for i in range(5, 9)] == ["Style", "Layer", "Review", "Lock"]
+        assert table.item(0, 6).text() == "0" and table.item(0, 7).text() == "Draft"
+        tp.captions._cell_clicked(0, 7)
+        assert wait_until(app, lambda: captions()[0].get("review") == "needsReview", 10_000), captions()
+        assert wait_until(app, lambda: table.item(0, 7).text() == "Needs review", 10_000)
+        table.item(0, 6).setText("3")
+        assert wait_until(app, lambda: captions()[0].get("layer") == 3, 10_000), captions()
+        table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Checked)
+        assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
+        table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
+        assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
         tp.captions.search.setText("nothing like it")
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()
@@ -15289,6 +15301,10 @@ def test_credits_page_look_texts(monkeypatch):
     assert transition_text(None) == "" and transition_text([]) == ""
     assert transition_text({"effect": "cross_dissolve", "duration": TICKS_PER_SECOND // 2}) == "Dissolve, 0:00.5"
     assert transition_text({"effect": "iris_round", "duration": TICKS_PER_SECOND}) == "iris round, 0:01.0"
+    # F10-C20c: a Text Reveal shows what it types; a bad params value is ignored
+    text_reveal = {"effect": "text_reveal", "duration": TICKS_PER_SECOND, "params": {"text": "CAST"}}
+    assert transition_text(text_reveal) == "Text Reveal “CAST”, 0:01.0"
+    assert transition_text({"effect": "mask_reveal", "duration": TICKS_PER_SECOND, "params": [1]}) == "Mask Reveal, 0:01.0"
     on_bg = issue_text({"code": "low-contrast", "values": {"text": "A", "ratio": "1.2", "against": "background"}})
     on_black = issue_text({"code": "low-contrast", "values": {"text": "A", "ratio": "1.2", "against": "black"}})
     assert "background" in on_bg and "black" in on_black
@@ -15296,6 +15312,7 @@ def test_credits_page_look_texts(monkeypatch):
     try:
         assert background_text({"kind": "gradient", "opacity": 12.5}) == "Színátmenet (12,5 %)"
         assert transition_text({"effect": "push", "duration": TICKS_PER_SECOND}) == "Tolás, 0:01,0"
+        assert transition_text(text_reveal) == "Szöveges feltárás “CAST”, 0:01,0"
     finally:
         i18n.TR.set_language("en")
 

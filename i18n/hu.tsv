@@ -6488,3 +6488,31 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Fractal	Fraktál
 	Gate	Kapu
 	Measure Production	Gyártás mérése
+	Layer	Réteg
+	Lock	Zár
+	Needs review	Ellenőrzésre vár
+	Needs fix	Javítandó
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Sablon referenciából…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Egy videó snittjeiből és ütemeiből váz készül; utána minden snittbe a saját képed kerül
+	Replace Shot…	Snitt cseréje…
+	The chosen shot takes your picture and keeps its place and length	A kiválasztott snitt a te képedet kapja, a helye és a hossza marad
+	Finding the reference's shots…	A referencia snittjeinek keresése…
+	{count} shots found: choose a shot, then Replace Shot…	{count} snitt: válassz egyet, majd Snitt cseréje…
+	Quick Clip Template from Reference…	Gyors klip sablon referenciából…
+	Replace Quick Clip Shot…	Gyors klip snittjének cseréje…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}. oldal: a(z) “{name}” átmenetnek nincs “{param}” paramétere; kimarad
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}. oldal: “{name}” átmenet: a(z) “{param}” nem lehet “{value}”; az alapértéke marad
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}. oldal: “{name}” átmenet: csak az első {count} paraméter számít
+	Polar Coordinates	Poláris koordináták
+	Conversion	Átalakítás
+	Rectangular to Polar	Derékszögűből polárisba
+	Polar to Rectangular	Polárisból derékszögűbe
+	Motion Tile	Mozgó csempe
+	Tile Center	Csempe középpontja
+	Tile Width	Csempe szélessége
+	Tile Height	Csempe magassága
+	Output Width	Kimenet szélessége
+	Output Height	Kimenet magassága
+	Mirror Edges	Élek tükrözése
+	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása

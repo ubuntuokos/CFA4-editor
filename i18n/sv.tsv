@@ -6209,3 +6209,31 @@ export.summary	Low	låg
 	Fractal	Fraktal
 	Gate	Grind
 	Measure Production	Mät produktion
+	Layer	Lager
+	Lock	Lås
+	Needs review	Behöver granskas
+	Needs fix	Behöver rättas
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Mall från referens…
+	A video's shots and beats become a skeleton; then give each shot your own picture	En videos tagningar och taktslag blir ett skelett; ge sedan varje tagning din egen bild
+	Replace Shot…	Ersätt tagning…
+	The chosen shot takes your picture and keeps its place and length	Den valda tagningen får din bild och behåller plats och längd
+	Finding the reference's shots…	Söker referensens tagningar…
+	{count} shots found: choose a shot, then Replace Shot…	{count} tagningar hittades: välj en tagning, sedan Ersätt tagning…
+	Quick Clip Template from Reference…	Snabbklippsmall från referens…
+	Replace Quick Clip Shot…	Ersätt snabbklippets tagning…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sida {page}: övergången “{name}” har ingen parameter “{param}”; den utelämnas
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sida {page}: övergång “{name}”: “{param}” kan inte vara “{value}”; standardvärdet behålls
+	page {page}: transition “{name}”: only the first {count} parameters are read	sida {page}: övergång “{name}”: bara de första {count} parametrarna läses
+	Conversion	Konvertering
+	Mirror Edges	Spegla kanter
+	Motion Tile	Rörlig bricka
+	Output Height	Utdatahöjd
+	Output Width	Utdatabredd
+	Polar Coordinates	Polära koordinater
+	Polar to Rectangular	Polär till rätvinklig
+	Rectangular to Polar	Rätvinklig till polär
+	Tile Center	Brickans mitt
+	Tile Height	Brickans höjd
+	Tile Width	Brickans bredd
+	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås

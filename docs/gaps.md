@@ -258,6 +258,12 @@ distributions are not targets.
   path and the render hookup of object masks (OM-A6; `GpuMask` still covers path masks only),
   and the Qt6 object panel (phase C, needs its own plan). Segmentation and detection models are
   phase B/C and stay behind the ADR 0008 F0 gate.
+- **Classic (non-AI) trackers (plan CFA4-CLASSIC-TRACKERS-001):** done: a tracker benchmark (T1), a
+  correlation follower with patience and coasting (T2), a template tracker (`tracker: template`,
+  T3), a plane tracker (`tracking.plane`, T4), `tracking.applyToEffect` that turns an object or
+  plane track into Motion or Corner Pin keyframes (T5, T5b) and the template entry in the Qt6
+  tracker menu (T6, first part). Open: Qt6 buttons for plane tracking and for applying a track to
+  an effect (T6, second part).
 - **Candidates from the glitch-effect review (2026-10-30):** a subject-masked glitch (Pixel Sort,
   Block Glitch or Databend only on a person or object) needs the same segmentation model as Object
   Mask; the reviewed example, h43lb1t0/PixelSorter, uses YOLOv8 (AGPL-3.0), which CFA4 can offer
@@ -437,3 +443,4 @@ distributions are not targets.
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
 | 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |
 | 2026-12-11 | minor | G19: speech-to-text in the release packages, licence-gated model download (`cfa4-fetch` shipped) |
+| 2026-12-19 | minor | G12: classic trackers (template, plane, apply to effect; CFA4-CLASSIC-TRACKERS-001 T1–T5b, T6 first part) |

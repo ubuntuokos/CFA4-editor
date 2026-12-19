@@ -5,7 +5,9 @@ The window borrows the full editor's Program monitor while it is open (the same 
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
 quick clip's clips (cut, delete, order) with its framing (follow faces, split screen; F2) and its clip
-suggestions (F3: stretches of a target length found in the transcript, played before one is kept), the step
+suggestions (F3: stretches of a target length found in the transcript, played before one is kept) and its
+template from a reference video (F3: the reference's shots and beats, each shot then given the user's own
+picture), the step
 list (Trim → Captions → Audio → Export; F1 enables Trim and Export, F2 the Captions step, F4 the Audio step
 with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
@@ -59,10 +61,12 @@ from .model import (
     fit_request,
     parse_state,
     parse_suggestions,
+    replace_shot_request,
     seconds_label,
     split_request,
     suggest_request,
     swap_moves,
+    template_request,
 )
 
 MEDIA_FILTER = (
@@ -251,6 +255,19 @@ class QuickClipWindow(QWidget):
         split_row.addWidget(self.split_button)
         v.addLayout(split_row)
         v.addSpacing(8)
+        template_row = QHBoxLayout()
+        self.template_button = self._button(
+            "quickClip.templateFromReference", tr("Template from Reference…"), self.template_from_reference
+        )
+        self.template_button.setToolTip(
+            tr("A video's shots and beats become a skeleton; then give each shot your own picture")
+        )
+        self.replace_shot_button = self._button("quickClip.replaceShot", tr("Replace Shot…"), self.replace_shot)
+        self.replace_shot_button.setToolTip(tr("The chosen shot takes your picture and keeps its place and length"))
+        template_row.addWidget(self.template_button)
+        template_row.addWidget(self.replace_shot_button)
+        v.addLayout(template_row)
+        v.addSpacing(8)
         v.addWidget(self._suggest_box(page))
         return page
 
@@ -433,6 +450,11 @@ class QuickClipWindow(QWidget):
             errors = [e for e in result.get("importErrors") or [] if isinstance(e, str)]
             if errors:
                 self._say(fmt("Some files were not imported: {errors}", errors="; ".join(errors)))
+        if command == "quickClip.templateFromReference" and isinstance(result, dict):
+            template = result.get("template")
+            shots = template.get("shots") if isinstance(template, dict) else None
+            if isinstance(shots, int) and not isinstance(shots, bool):
+                self._say(fmt("{count} shots found: choose a shot, then Replace Shot…", count=shots))
         if command.startswith("quickClip.") and isinstance(result, dict) and "steps" in result:
             self.show_state(parse_state(result))
         self.host.schedule_refresh()  # the editor's panels (Timeline, monitor) follow the edit
@@ -512,6 +534,8 @@ class QuickClipWindow(QWidget):
         self.follow_faces.setChecked(self.state.reframe_subject == "face")
         self.split_button.setEnabled(n > 0)
         self.delete_button.setEnabled(chosen)
+        self.replace_shot_button.setVisible(self.state.template_shots is not None)
+        self.replace_shot_button.setEnabled(chosen and self.state.template_shots is not None)
         self.earlier_button.setEnabled(chosen and index > 0)
         self.later_button.setEnabled(chosen and index < n - 1)
         self.check_button.setEnabled(n > 0)
@@ -904,3 +928,22 @@ class QuickClipWindow(QWidget):
             self._done(command, result)
 
         self.engine.execute(command, params, on_reply=used, on_error=self._failed)
+
+    # ----- template from a reference video (F3) -----
+    def template_from_reference(self) -> None:
+        """A reference video's shots and beats as the quick clip (one undo step)."""
+        path, _f = QFileDialog.getOpenFileName(self, tr("Template from Reference…"), "", MEDIA_FILTER)
+        request = template_request(path, str(self.aspect.currentData() or ""))
+        if request is not None:
+            self._say(tr("Finding the reference's shots…"))
+            self.run(*request)
+
+    def replace_shot(self) -> None:
+        """The chosen shot takes the picture of a file the user picks."""
+        clip = self.selected_clip()
+        if clip is None:
+            return
+        path, _f = QFileDialog.getOpenFileName(self, tr("Replace Shot…"), "", MEDIA_FILTER)
+        request = replace_shot_request(clip, path)
+        if request is not None:
+            self.run(*request)

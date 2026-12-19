@@ -6215,3 +6215,31 @@
 	Fractal	Fraktal
 	Gate	Gerbang
 	Measure Production	Ukur produksi
+	Layer	Lapisan
+	Lock	Kunci
+	Needs review	Perlu ditinjau
+	Needs fix	Perlu diperbaiki
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Templat dari referensi…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Shot dan ketukan sebuah video menjadi kerangka; lalu beri setiap shot gambar Anda sendiri
+	Replace Shot…	Ganti shot…
+	The chosen shot takes your picture and keeps its place and length	Shot yang dipilih memakai gambar Anda dan tetap di posisi dan durasinya
+	Finding the reference's shots…	Mencari shot referensi…
+	{count} shots found: choose a shot, then Replace Shot…	{count} shot ditemukan: pilih shot, lalu Ganti shot…
+	Quick Clip Template from Reference…	Templat klip cepat dari referensi…
+	Replace Quick Clip Shot…	Ganti shot klip cepat…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	halaman {page}: transisi “{name}” tidak punya parameter “{param}”; diabaikan
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	halaman {page}: transisi “{name}”: “{param}” tidak bisa “{value}”; tetap memakai nilai bawaan
+	page {page}: transition “{name}”: only the first {count} parameters are read	halaman {page}: transisi “{name}”: hanya {count} parameter pertama yang dibaca
+	Conversion	Konversi
+	Mirror Edges	Cerminkan tepi
+	Motion Tile	Ubin bergerak
+	Output Height	Tinggi keluaran
+	Output Width	Lebar keluaran
+	Polar Coordinates	Koordinat polar
+	Polar to Rectangular	Polar ke persegi panjang
+	Rectangular to Polar	Persegi panjang ke polar
+	Tile Center	Pusat ubin
+	Tile Height	Tinggi ubin
+	Tile Width	Lebar ubin
+	Set Caption Style/Layer/Review/Lock	Atur gaya/lapisan/tinjauan/kunci teks

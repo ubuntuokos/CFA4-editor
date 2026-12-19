@@ -6207,3 +6207,31 @@ export.summary	Low	thấp
 	Fractal	Fractal
 	Gate	Cổng
 	Measure Production	Đo sản xuất
+	Layer	Lớp
+	Lock	Khóa
+	Needs review	Cần xem xét
+	Needs fix	Cần sửa
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Mẫu từ video tham chiếu…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Các cảnh và nhịp của một video thành bộ khung; sau đó đặt hình của bạn vào từng cảnh
+	Replace Shot…	Thay cảnh…
+	The chosen shot takes your picture and keeps its place and length	Cảnh được chọn nhận hình của bạn và giữ vị trí cùng độ dài
+	Finding the reference's shots…	Đang tìm các cảnh của video tham chiếu…
+	{count} shots found: choose a shot, then Replace Shot…	Đã tìm thấy {count} cảnh: chọn một cảnh rồi Thay cảnh…
+	Quick Clip Template from Reference…	Mẫu clip nhanh từ video tham chiếu…
+	Replace Quick Clip Shot…	Thay cảnh của clip nhanh…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	trang {page}: chuyển cảnh “{name}” không có tham số “{param}”; bị bỏ qua
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	trang {page}: chuyển cảnh “{name}”: “{param}” không thể là “{value}”; giữ giá trị mặc định
+	page {page}: transition “{name}”: only the first {count} parameters are read	trang {page}: chuyển cảnh “{name}”: chỉ đọc {count} tham số đầu tiên
+	Conversion	Chuyển đổi
+	Mirror Edges	Phản chiếu cạnh
+	Motion Tile	Ô lát chuyển động
+	Output Height	Chiều cao đầu ra
+	Output Width	Chiều rộng đầu ra
+	Polar Coordinates	Tọa độ cực
+	Polar to Rectangular	Từ cực sang chữ nhật
+	Rectangular to Polar	Từ chữ nhật sang cực
+	Tile Center	Tâm ô lát
+	Tile Height	Chiều cao ô lát
+	Tile Width	Chiều rộng ô lát
+	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề

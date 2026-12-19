@@ -6214,3 +6214,31 @@
 	Fractal	Fractal
 	Gate	Puerta
 	Measure Production	Medir producción
+	Layer	Capa
+	Lock	Bloqueo
+	Needs review	Requiere revisión
+	Needs fix	Requiere corrección
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Plantilla a partir de referencia…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Los planos y pulsos de un vídeo forman un esqueleto; luego dé a cada plano su propia imagen
+	Replace Shot…	Reemplazar plano…
+	The chosen shot takes your picture and keeps its place and length	El plano elegido toma su imagen y conserva su posición y duración
+	Finding the reference's shots…	Buscando los planos de la referencia…
+	{count} shots found: choose a shot, then Replace Shot…	{count} planos encontrados: elija un plano y luego Reemplazar plano…
+	Quick Clip Template from Reference…	Plantilla de clip rápido a partir de referencia…
+	Replace Quick Clip Shot…	Reemplazar plano del clip rápido…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	página {page}: la transición “{name}” no tiene el parámetro “{param}”; se omite
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	página {page}: transición “{name}”: “{param}” no puede ser “{value}”; conserva su valor predeterminado
+	page {page}: transition “{name}”: only the first {count} parameters are read	página {page}: transición “{name}”: solo se leen los primeros {count} parámetros
+	Polar Coordinates	Coordenadas polares
+	Conversion	Conversión
+	Rectangular to Polar	De rectangulares a polares
+	Polar to Rectangular	De polares a rectangulares
+	Motion Tile	Mosaico en movimiento
+	Tile Center	Centro del mosaico
+	Tile Width	Ancho del mosaico
+	Tile Height	Alto del mosaico
+	Output Width	Ancho de salida
+	Output Height	Alto de salida
+	Mirror Edges	Reflejar bordes
+	Set Caption Style/Layer/Review/Lock	Definir estilo/capa/revisión/bloqueo del subtítulo

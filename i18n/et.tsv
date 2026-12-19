@@ -6209,3 +6209,31 @@ export.summary	Low	madal
 	Fractal	Fraktaalne
 	Gate	Värav
 	Measure Production	Mõõda tootmist
+	Layer	Kiht
+	Lock	Lukk
+	Needs review	Vajab ülevaatust
+	Needs fix	Vajab parandamist
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Mall viitest…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Video kaadrid ja löögid saavad karkassiks; seejärel anna igale kaadrile oma pilt
+	Replace Shot…	Asenda kaader…
+	The chosen shot takes your picture and keeps its place and length	Valitud kaader saab sinu pildi ning säilitab koha ja pikkuse
+	Finding the reference's shots…	Viite kaadrite otsimine…
+	{count} shots found: choose a shot, then Replace Shot…	Leiti {count} kaadrit: vali kaader, siis Asenda kaader…
+	Quick Clip Template from Reference…	Kiirklipi mall viitest…
+	Replace Quick Clip Shot…	Asenda kiirklipi kaader…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	lehekülg {page}: üleminekul “{name}” pole parameetrit “{param}”; see jäetakse välja
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	lehekülg {page}: üleminek “{name}”: “{param}” ei saa olla “{value}”; jääb vaikeväärtus
+	page {page}: transition “{name}”: only the first {count} parameters are read	lehekülg {page}: üleminek “{name}”: loetakse ainult esimesed {count} parameetrit
+	Conversion	Teisendus
+	Mirror Edges	Peegelda servad
+	Motion Tile	Liikuv plaat
+	Output Height	Väljundi kõrgus
+	Output Width	Väljundi laius
+	Polar Coordinates	Polaarkoordinaadid
+	Polar to Rectangular	Polaarsest ristkülikukujuliseks
+	Rectangular to Polar	Ristkülikukujulisest polaarseks
+	Tile Center	Plaadi keskpunkt
+	Tile Height	Plaadi kõrgus
+	Tile Width	Plaadi laius
+	Set Caption Style/Layer/Review/Lock	Määra subtiitri stiil/kiht/ülevaatus/lukk

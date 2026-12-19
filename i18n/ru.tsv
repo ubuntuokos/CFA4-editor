@@ -6190,3 +6190,31 @@
 	Fractal	Фрактальный
 	Gate	Шлюз
 	Measure Production	Измерение производства
+	Layer	Слой
+	Lock	Блокировка
+	Needs review	Нужна проверка
+	Needs fix	Нужна правка
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Шаблон по образцу…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Планы и доли видео становятся каркасом; затем вставьте в каждый план своё изображение
+	Replace Shot…	Заменить план…
+	The chosen shot takes your picture and keeps its place and length	Выбранный план получает ваше изображение и сохраняет место и длительность
+	Finding the reference's shots…	Поиск планов образца…
+	{count} shots found: choose a shot, then Replace Shot…	Найдено планов: {count}; выберите план, затем Заменить план…
+	Quick Clip Template from Reference…	Шаблон быстрого клипа по образцу…
+	Replace Quick Clip Shot…	Заменить план быстрого клипа…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страница {page}: у перехода “{name}” нет параметра “{param}”; он пропущен
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страница {page}: переход “{name}”: “{param}” не может быть “{value}”; остаётся значение по умолчанию
+	page {page}: transition “{name}”: only the first {count} parameters are read	страница {page}: переход “{name}”: читаются только первые {count} параметров
+	Conversion	Преобразование
+	Mirror Edges	Отражать края
+	Motion Tile	Движущаяся плитка
+	Output Height	Высота вывода
+	Output Width	Ширина вывода
+	Polar Coordinates	Полярные координаты
+	Polar to Rectangular	Из полярных в прямоугольные
+	Rectangular to Polar	Из прямоугольных в полярные
+	Tile Center	Центр плитки
+	Tile Height	Высота плитки
+	Tile Width	Ширина плитки
+	Set Caption Style/Layer/Review/Lock	Задать стиль/слой/проверку/блокировку субтитра

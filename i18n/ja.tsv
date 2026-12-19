@@ -6216,3 +6216,31 @@
 	Fractal	フラクタル
 	Gate	ゲート
 	Measure Production	制作の計測
+	Layer	レイヤー
+	Lock	ロック
+	Needs review	要確認
+	Needs fix	要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	参照からテンプレート…
+	A video's shots and beats become a skeleton; then give each shot your own picture	動画のショットとビートを骨組みにし、各ショットに自分の映像を入れます
+	Replace Shot…	ショットを置き換え…
+	The chosen shot takes your picture and keeps its place and length	選んだショットがあなたの映像になり、位置と長さは保たれます
+	Finding the reference's shots…	参照のショットを検出中…
+	{count} shots found: choose a shot, then Replace Shot…	{count} 個のショットが見つかりました。ショットを選び、ショットを置き換え…
+	Quick Clip Template from Reference…	参照からクイッククリップのテンプレート…
+	Replace Quick Clip Shot…	クイッククリップのショットを置き換え…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	ページ{page}:トランジション“{name}”にパラメーター“{param}”はありません。省略されます
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	ページ{page}:トランジション“{name}”:“{param}”を“{value}”にはできません。既定値のままです
+	page {page}: transition “{name}”: only the first {count} parameters are read	ページ{page}:トランジション“{name}”:最初の{count}個のパラメーターだけが読み込まれます
+	Polar Coordinates	極座標
+	Conversion	変換
+	Rectangular to Polar	直交座標から極座標へ
+	Polar to Rectangular	極座標から直交座標へ
+	Motion Tile	モーションタイル
+	Tile Center	タイルの中心
+	Tile Width	タイルの幅
+	Tile Height	タイルの高さ
+	Output Width	出力の幅
+	Output Height	出力の高さ
+	Mirror Edges	エッジをミラー
+	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定

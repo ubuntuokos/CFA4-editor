@@ -6201,3 +6201,31 @@
 	Fractal	프랙탈
 	Gate	게이트
 	Measure Production	제작 측정
+	Layer	레이어
+	Lock	잠금
+	Needs review	검토 필요
+	Needs fix	수정 필요
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	참조에서 템플릿…
+	A video's shots and beats become a skeleton; then give each shot your own picture	동영상의 샷과 비트가 뼈대가 되고, 각 샷에 내 영상을 넣습니다
+	Replace Shot…	샷 바꾸기…
+	The chosen shot takes your picture and keeps its place and length	선택한 샷이 내 영상으로 바뀌고 위치와 길이는 유지됩니다
+	Finding the reference's shots…	참조의 샷을 찾는 중…
+	{count} shots found: choose a shot, then Replace Shot…	샷 {count}개를 찾았습니다. 샷을 고른 뒤 샷 바꾸기…
+	Quick Clip Template from Reference…	참조에서 빠른 클립 템플릿…
+	Replace Quick Clip Shot…	빠른 클립 샷 바꾸기…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}페이지: 전환 “{name}”에 매개변수 “{param}”가 없습니다. 생략됩니다
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}페이지: 전환 “{name}”: “{param}”는 “{value}”일 수 없습니다. 기본값을 유지합니다
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}페이지: 전환 “{name}”: 처음 {count}개의 매개변수만 읽습니다
+	Conversion	변환
+	Mirror Edges	가장자리 반사
+	Motion Tile	모션 타일
+	Output Height	출력 높이
+	Output Width	출력 너비
+	Polar Coordinates	극좌표
+	Polar to Rectangular	극좌표에서 직교좌표로
+	Rectangular to Polar	직교좌표에서 극좌표로
+	Tile Center	타일 중심
+	Tile Height	타일 높이
+	Tile Width	타일 너비
+	Set Caption Style/Layer/Review/Lock	자막 스타일/레이어/검토/잠금 설정

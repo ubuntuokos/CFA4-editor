@@ -6207,3 +6207,31 @@ export.summary	Low	laag
 	Fractal	Fractaal
 	Gate	Gate
 	Measure Production	Productie meten
+	Layer	Laag
+	Lock	Slot
+	Needs review	Controle nodig
+	Needs fix	Correctie nodig
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Sjabloon uit referentie…
+	A video's shots and beats become a skeleton; then give each shot your own picture	De shots en beats van een video worden een skelet; geef daarna elk shot je eigen beeld
+	Replace Shot…	Shot vervangen…
+	The chosen shot takes your picture and keeps its place and length	Het gekozen shot krijgt jouw beeld en houdt zijn plaats en lengte
+	Finding the reference's shots…	Shots van de referentie zoeken…
+	{count} shots found: choose a shot, then Replace Shot…	{count} shots gevonden: kies een shot, daarna Shot vervangen…
+	Quick Clip Template from Reference…	Snelle-clipsjabloon uit referentie…
+	Replace Quick Clip Shot…	Shot van snelle clip vervangen…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: overgang “{name}” heeft geen parameter “{param}”; die wordt weggelaten
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: overgang “{name}”: “{param}” kan niet “{value}” zijn; de standaardwaarde blijft
+	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: overgang “{name}”: alleen de eerste {count} parameters worden gelezen
+	Conversion	Conversie
+	Mirror Edges	Randen spiegelen
+	Motion Tile	Bewegende tegel
+	Output Height	Uitvoerhoogte
+	Output Width	Uitvoerbreedte
+	Polar Coordinates	Poolcoördinaten
+	Polar to Rectangular	Pool naar rechthoekig
+	Rectangular to Polar	Rechthoekig naar pool
+	Tile Center	Tegelmidden
+	Tile Height	Tegelhoogte
+	Tile Width	Tegelbreedte
+	Set Caption Style/Layer/Review/Lock	Ondertitelstijl/-laag/-controle/-vergrendeling instellen

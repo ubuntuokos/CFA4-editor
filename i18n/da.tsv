@@ -6209,3 +6209,31 @@ export.summary	Low	lav
 	Fractal	Fraktal
 	Gate	Gate
 	Measure Production	Mål produktion
+	Layer	Lag
+	Lock	Lås
+	Needs review	Skal gennemses
+	Needs fix	Skal rettes
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Skabelon fra reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	En videos indstillinger og beats bliver et skelet; giv derefter hver indstilling dit eget billede
+	Replace Shot…	Erstat indstilling…
+	The chosen shot takes your picture and keeps its place and length	Den valgte indstilling får dit billede og beholder plads og længde
+	Finding the reference's shots…	Finder referencens indstillinger…
+	{count} shots found: choose a shot, then Replace Shot…	{count} indstillinger fundet: vælg en, derefter Erstat indstilling…
+	Quick Clip Template from Reference…	Hurtigklipskabelon fra reference…
+	Replace Quick Clip Shot…	Erstat hurtigklippets indstilling…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	side {page}: overgangen “{name}” har ingen parameter “{param}”; den udelades
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	side {page}: overgang “{name}”: “{param}” kan ikke være “{value}”; den beholder sin standardværdi
+	page {page}: transition “{name}”: only the first {count} parameters are read	side {page}: overgang “{name}”: kun de første {count} parametre læses
+	Conversion	Konvertering
+	Mirror Edges	Spejl kanter
+	Motion Tile	Bevægelsesfliser
+	Output Height	Outputhøjde
+	Output Width	Outputbredde
+	Polar Coordinates	Polære koordinater
+	Polar to Rectangular	Polær til retvinklet
+	Rectangular to Polar	Retvinklet til polær
+	Tile Center	Flisecenter
+	Tile Height	Flisehøjde
+	Tile Width	Flisebredde
+	Set Caption Style/Layer/Review/Lock	Angiv undertekstens stil/lag/gennemgang/lås

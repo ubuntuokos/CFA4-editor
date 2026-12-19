@@ -6207,3 +6207,31 @@ export.summary	Low	niska
 	Fractal	Fraktalny
 	Gate	Bramka
 	Measure Production	Pomiar produkcji
+	Layer	Warstwa
+	Lock	Blokada
+	Needs review	Wymaga przeglądu
+	Needs fix	Wymaga poprawy
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Szablon z odniesienia…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Ujęcia i bity filmu stają się szkieletem; potem każde ujęcie dostaje twój obraz
+	Replace Shot…	Zastąp ujęcie…
+	The chosen shot takes your picture and keeps its place and length	Wybrane ujęcie dostaje twój obraz i zachowuje miejsce oraz długość
+	Finding the reference's shots…	Szukanie ujęć odniesienia…
+	{count} shots found: choose a shot, then Replace Shot…	Znalezione ujęcia: {count}; wybierz ujęcie, potem Zastąp ujęcie…
+	Quick Clip Template from Reference…	Szablon szybkiego klipu z odniesienia…
+	Replace Quick Clip Shot…	Zastąp ujęcie szybkiego klipu…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strona {page}: przejście “{name}” nie ma parametru “{param}”; zostaje pominięty
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strona {page}: przejście “{name}”: “{param}” nie może mieć wartości “{value}”; zostaje wartość domyślna
+	page {page}: transition “{name}”: only the first {count} parameters are read	strona {page}: przejście “{name}”: odczytywanych jest tylko pierwszych {count} parametrów
+	Conversion	Konwersja
+	Mirror Edges	Odbij krawędzie
+	Motion Tile	Ruchoma kafelka
+	Output Height	Wysokość wyjściowa
+	Output Width	Szerokość wyjściowa
+	Polar Coordinates	Współrzędne biegunowe
+	Polar to Rectangular	Z biegunowych na prostokątne
+	Rectangular to Polar	Z prostokątnych na biegunowe
+	Tile Center	Środek kafelka
+	Tile Height	Wysokość kafelka
+	Tile Width	Szerokość kafelka
+	Set Caption Style/Layer/Review/Lock	Ustaw styl/warstwę/przegląd/blokadę napisu

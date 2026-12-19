@@ -118,6 +118,8 @@ pub struct PageOut {
     /// The transition into the next page (video transition id and length), when it has one
     /// and the pages touch.
     pub transition: Option<(String, Tick)>,
+    /// Values for that transition's own parameters (`transitionParams`, checked; F10-C20c).
+    pub transition_params: Vec<(String, cfa4_project::ParamValue)>,
     /// Length of the transition from the previous page into this one (zero for none).
     pub transition_in: Tick,
     /// A card's entrance: where its content starts relative to where it ends (frame pixels) and
@@ -1388,6 +1390,10 @@ fn lay_page(ctx: &mut Ctx<'_>, styling: &Styling, page: &Page, frame: Frame, ind
         }
         _ => None,
     };
+    let transition_params = match &transition {
+        Some((id, _)) => crate::style::transition_params(id, &ps.transition_params, (index + 1, page.row), &mut |row, m| ctx.warn(row, m)),
+        None => Vec::new(),
+    };
     let (fade_in, fade_out) = if ps.behaviour == Behaviour::Card {
         let (mut fin, mut fout) = (frames(rate, i64::from(ps.fade_in_frames)), frames(rate, i64::from(ps.fade_out_frames)));
         let both = fin.0.saturating_add(fout.0);
@@ -1515,10 +1521,26 @@ fn lay_page(ctx: &mut Ctx<'_>, styling: &Styling, page: &Page, frame: Frame, ind
         spine_points,
         background,
         transition,
+        transition_params,
         transition_in: Tick::ZERO,
         entrance: motion,
         block_tops,
     })
+}
+
+/// Give a Text Reveal transition from `prev` into `next` without its own `text` the next page's
+/// first line (its first block's head or first body line, without markup).
+pub(crate) fn type_next_page(prev: &mut PageOut, next: &crate::sheet::Page) {
+    if !prev.transition.as_ref().is_some_and(|(id, _)| id == "text_reveal") || prev.transition_params.iter().any(|(k, _)| k == "text") {
+        return;
+    }
+    let line = next.blocks.iter().flat_map(|b| b.head.iter().chain(b.body.iter())).map(|t| crate::markup::plain(t)).find_map(|t| {
+        let line = t.lines().map(str::trim).find(|l| !l.is_empty())?.to_string();
+        Some(line)
+    });
+    if let Some(line) = line {
+        prev.transition_params.push(("text".into(), cfa4_project::ParamValue::Text(line.chars().take(64).collect())));
+    }
 }
 
 /// Lay out `credits` for `frame` with `styling`.
@@ -1566,6 +1588,10 @@ pub fn layout(credits: &Credits, styling: &Styling, frame: Frame, measure: &dyn 
         let incoming = pages.last().and_then(|x| x.transition.as_ref().map(|(_, d)| *d));
         let mut page = lay_page(&mut ctx, styling, p, frame, i, i + 1 == n, incoming.is_some())?;
         page.transition_in = incoming.unwrap_or(Tick::ZERO);
+        // a Text Reveal into this page that names no text types this page's first line
+        if let Some(prev) = pages.last_mut() {
+            type_next_page(prev, p);
+        }
         pages.push(page);
     }
     Ok(Laid { pages, warnings: ctx.warnings })

@@ -6207,3 +6207,31 @@ export.summary	Low	nízká
 	Fractal	Fraktální
 	Gate	Brána
 	Measure Production	Měření produkce
+	Layer	Vrstva
+	Lock	Zámek
+	Needs review	Vyžaduje kontrolu
+	Needs fix	Vyžaduje opravu
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Šablona z reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Záběry a doby videa se stanou kostrou; pak dejte každému záběru vlastní obraz
+	Replace Shot…	Nahradit záběr…
+	The chosen shot takes your picture and keeps its place and length	Vybraný záběr dostane váš obraz a zachová si místo a délku
+	Finding the reference's shots…	Hledání záběrů reference…
+	{count} shots found: choose a shot, then Replace Shot…	Nalezené záběry: {count}; vyberte záběr, pak Nahradit záběr…
+	Quick Clip Template from Reference…	Šablona rychlého klipu z reference…
+	Replace Quick Clip Shot…	Nahradit záběr rychlého klipu…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: přechod “{name}” nemá parametr “{param}”; vynechává se
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: přechod “{name}”: “{param}” nemůže být “{value}”; ponechává výchozí hodnotu
+	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: přechod “{name}”: čte se jen prvních {count} parametrů
+	Conversion	Převod
+	Mirror Edges	Zrcadlit okraje
+	Motion Tile	Pohyblivá dlaždice
+	Output Height	Výstupní výška
+	Output Width	Výstupní šířka
+	Polar Coordinates	Polární souřadnice
+	Polar to Rectangular	Z polárních na pravoúhlé
+	Rectangular to Polar	Z pravoúhlých na polární
+	Tile Center	Střed dlaždice
+	Tile Height	Výška dlaždice
+	Tile Width	Šířka dlaždice
+	Set Caption Style/Layer/Review/Lock	Nastavit styl/vrstvu/kontrolu/zámek titulku

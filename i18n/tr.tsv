@@ -6208,3 +6208,31 @@ export.summary	Low	düşük
 	Fractal	Fraktal
 	Gate	Geçit
 	Measure Production	Üretimi ölç
+	Layer	Katman
+	Lock	Kilit
+	Needs review	İnceleme gerekli
+	Needs fix	Düzeltme gerekli
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Referanstan şablon…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Bir videonun çekimleri ve vuruşları iskelete dönüşür; sonra her çekime kendi görüntünüzü verin
+	Replace Shot…	Çekimi değiştir…
+	The chosen shot takes your picture and keeps its place and length	Seçilen çekim sizin görüntünüzü alır, yerini ve süresini korur
+	Finding the reference's shots…	Referansın çekimleri aranıyor…
+	{count} shots found: choose a shot, then Replace Shot…	{count} çekim bulundu: bir çekim seçin, sonra Çekimi değiştir…
+	Quick Clip Template from Reference…	Referanstan hızlı klip şablonu…
+	Replace Quick Clip Shot…	Hızlı klip çekimini değiştir…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sayfa {page}: “{name}” geçişinin “{param}” parametresi yok; atlanıyor
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sayfa {page}: “{name}” geçişi: “{param}” “{value}” olamaz; varsayılan değeri kalır
+	page {page}: transition “{name}”: only the first {count} parameters are read	sayfa {page}: “{name}” geçişi: yalnızca ilk {count} parametre okunur
+	Conversion	Dönüştürme
+	Mirror Edges	Kenarları yansıt
+	Motion Tile	Hareketli karo
+	Output Height	Çıkış yüksekliği
+	Output Width	Çıkış genişliği
+	Polar Coordinates	Kutupsal koordinatlar
+	Polar to Rectangular	Kutupsaldan dikdörtgene
+	Rectangular to Polar	Dikdörtgenden kutupsala
+	Tile Center	Karo merkezi
+	Tile Height	Karo yüksekliği
+	Tile Width	Karo genişliği
+	Set Caption Style/Layer/Review/Lock	Altyazı stilini/katmanını/incelemesini/kilidini ayarla

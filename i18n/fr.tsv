@@ -6184,12 +6184,6 @@
 	Information	Information
 	Log level	Niveau de journalisation
 	Logs and Diagnostics	Journaux et diagnostic
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.
-	Expressions…	Expressions…
-	Functions:	Fonctions :
-	Run on a volume…	Exécuter sur un volume…
-	This machine trusts this source.	Cette machine fait confiance à cette source.
-	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paquet écrit : {path} ({files} fichiers). CFA4 ne l’envoie nulle part.
 	CFA4 editor	Éditeur CFA4
@@ -6205,6 +6199,13 @@
 	not found on this computer	introuvable sur cet ordinateur
 	not known	inconnue
 	not part of this build	ne fait pas partie de cette version
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Le moteur écrit son journal dans le dossier Logs du répertoire de données, un fichier par jour, conservé 14 jours. La variable d’environnement RUST_LOG, si elle est définie, remplace ce niveau.
+	Expressions…	Expressions…
+	Functions:	Fonctions :
+	Run on a volume…	Exécuter sur un volume…
+	This machine trusts this source.	Cette machine fait confiance à cette source.
+	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.
+# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	Flou par boîte
 	Blur Radius	Rayon du flou
 	Iterations	Itérations
@@ -6212,3 +6213,31 @@
 	Fractal	Fractal
 	Gate	Porte
 	Measure Production	Mesurer la production
+	Layer	Calque
+	Lock	Verrou
+	Needs review	À réviser
+	Needs fix	À corriger
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Modèle à partir d’une référence…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Les plans et les temps d’une vidéo forment un squelette ; donnez ensuite votre propre image à chaque plan
+	Replace Shot…	Remplacer le plan…
+	The chosen shot takes your picture and keeps its place and length	Le plan choisi prend votre image et garde sa place et sa durée
+	Finding the reference's shots…	Recherche des plans de la référence…
+	{count} shots found: choose a shot, then Replace Shot…	{count} plans trouvés : choisissez un plan, puis Remplacer le plan…
+	Quick Clip Template from Reference…	Modèle de clip rapide à partir d’une référence…
+	Replace Quick Clip Shot…	Remplacer un plan du clip rapide…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	page {page} : la transition “{name}” n’a pas de paramètre “{param}” ; il est ignoré
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	page {page} : transition “{name}” : “{param}” ne peut pas valoir “{value}” ; il garde sa valeur par défaut
+	page {page}: transition “{name}”: only the first {count} parameters are read	page {page} : transition “{name}” : seuls les {count} premiers paramètres sont lus
+	Conversion	Conversion
+	Mirror Edges	Réfléchir les bords
+	Motion Tile	Mosaïque animée
+	Output Height	Hauteur de sortie
+	Output Width	Largeur de sortie
+	Polar Coordinates	Coordonnées polaires
+	Polar to Rectangular	Polaire vers rectangulaire
+	Rectangular to Polar	Rectangulaire vers polaire
+	Tile Center	Centre de la mosaïque
+	Tile Height	Hauteur de la mosaïque
+	Tile Width	Largeur de la mosaïque
+	Set Caption Style/Layer/Review/Lock	Définir le style/calque/révision/verrou du sous-titre

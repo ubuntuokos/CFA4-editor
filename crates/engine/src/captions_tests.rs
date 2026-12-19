@@ -654,3 +654,37 @@ fn change_log_is_bounded() {
     assert!(entries.len() * 100 <= MAX_LOGGED_CUES + 100, "{} entries kept", entries.len());
     assert!(!complete, "dropped entries are reported as an incomplete list");
 }
+
+/// F3.1: `captions.setCue` edits style/layer/review/lock, listing exposes them, a locked cue
+/// refuses text edits, and the command is revision-guarded.
+#[test]
+fn set_cue_edits_properties_and_edit_lock_refuses_edits() {
+    let dir = std::env::temp_dir().join(format!("fc-cue-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("cue.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,30,1\nStyle: Sign,Arial,30,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,Hello\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    let list = s.execute("captions.list", json!({})).unwrap();
+    let cue = list["tracks"][0]["captions"][0]["id"].as_u64().unwrap();
+    assert_eq!(list["tracks"][0]["styles"], json!(["Default", "Sign"]));
+    assert_eq!(list["tracks"][0]["captions"][0]["review"], "draft");
+    let rev = list["tracks"][0]["revision"].as_u64().unwrap();
+
+    s.execute("captions.setCue", json!({"caption": cue, "style": "Sign", "layer": 2, "review": "approved", "expectedRevision": rev})).unwrap();
+    let c = &s.execute("captions.list", json!({})).unwrap()["tracks"][0]["captions"][0].clone();
+    assert_eq!((c["style"].as_str(), c["layer"].as_i64(), c["review"].as_str()), (Some("Sign"), Some(2), Some("approved")));
+    // stale revision is refused
+    let err = s.execute("captions.setCue", json!({"caption": cue, "layer": 5, "expectedRevision": rev})).unwrap_err();
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"));
+    // unknown style, review and bad types are refused
+    assert!(s.execute("captions.setCue", json!({"caption": cue, "style": "Nope"})).is_err());
+    assert!(s.execute("captions.setCue", json!({"caption": cue, "review": "x"})).is_err());
+    assert!(s.execute("captions.setCue", json!({"caption": cue})).is_err());
+
+    s.execute("captions.setCue", json!({"caption": cue, "editLock": true})).unwrap();
+    assert!(s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).is_err());
+    s.execute("captions.setCue", json!({"caption": cue, "editLock": false})).unwrap();
+    s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).unwrap();
+}

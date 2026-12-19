@@ -35,7 +35,7 @@ A munka megvan a CFA4-editor repóban, és megfelel a tervnek. Kódot pótolni n
 
 - **P1.** `docs/credits-plan.md` C12: az állapot „TERVEZET” helyett „JÓVÁHAGYOTT TERV (2026-11-14),
   megvalósítás a jövő évi kiadásban”, és az „Ütemezés” pont helyére hivatkozás:
-  „Részletes terv: [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) v1.1 (D1–D7 eldöntve).”
+  „Részletes terv: [`CFA4-LINEART-001`](CFA4-LINEART-001.md) v1.1 (D1–D7 eldöntve).”
 - **P2.** `docs/plans/CFA4-LINEART-001.md`: a `(#1015)` és `(#981)` jelölések törlése (a régi
   tároló PR-számai), a fájlhivatkozások maradnak. Verzió: 1.2, tartalmi változás nincs.
 

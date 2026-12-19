@@ -6207,3 +6207,31 @@
 	Fractal	Frattale
 	Gate	Gate
 	Measure Production	Misura produzione
+	Layer	Livello
+	Lock	Blocco
+	Needs review	Da rivedere
+	Needs fix	Da correggere
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Modello da riferimento…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Le inquadrature e i battiti di un video diventano uno scheletro; poi dai a ogni inquadratura la tua immagine
+	Replace Shot…	Sostituisci inquadratura…
+	The chosen shot takes your picture and keeps its place and length	L’inquadratura scelta prende la tua immagine e mantiene posizione e durata
+	Finding the reference's shots…	Ricerca delle inquadrature del riferimento…
+	{count} shots found: choose a shot, then Replace Shot…	{count} inquadrature trovate: scegline una, poi Sostituisci inquadratura…
+	Quick Clip Template from Reference…	Modello di clip rapida da riferimento…
+	Replace Quick Clip Shot…	Sostituisci inquadratura della clip rapida…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: la transizione “{name}” non ha il parametro “{param}”; viene ignorato
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: transizione “{name}”: “{param}” non può essere “{value}”; mantiene il valore predefinito
+	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: transizione “{name}”: vengono letti solo i primi {count} parametri
+	Conversion	Conversione
+	Mirror Edges	Rifletti i bordi
+	Motion Tile	Mosaico in movimento
+	Output Height	Altezza di uscita
+	Output Width	Larghezza di uscita
+	Polar Coordinates	Coordinate polari
+	Polar to Rectangular	Da polari a rettangolari
+	Rectangular to Polar	Da rettangolari a polari
+	Tile Center	Centro del mosaico
+	Tile Height	Altezza del mosaico
+	Tile Width	Larghezza del mosaico
+	Set Caption Style/Layer/Review/Lock	Imposta stile/livello/revisione/blocco del sottotitolo

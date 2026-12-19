@@ -9386,6 +9386,11 @@
   },
   {
    "from": "cfa4-engine/captions.rs",
+   "item": "ReviewState",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/captions.rs",
    "item": "Track",
    "to": "cfa4-project"
   },
@@ -9987,6 +9992,16 @@
   {
    "from": "cfa4-engine/credits.rs",
    "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/credits.rs",
+   "item": "Param",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/credits.rs",
+   "item": "ParamValue",
    "to": "cfa4-project"
   },
   {
@@ -12482,6 +12497,16 @@
   {
    "from": "cfa4-engine/quick_clip_suggest.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_template.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_template.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {

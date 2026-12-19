@@ -4742,7 +4742,7 @@ fn list_effects(p: &Value) -> Value {
 
 /// A parameter value as the JSON `effects.setParam` takes back: numbers, `[x, y]` points (an
 /// automatic coordinate is `null`), `[r, g, b, a]` colours, booleans, choice indexes, text, curves.
-fn param_value_json(v: &ParamValue) -> Value {
+pub(crate) fn param_value_json(v: &ParamValue) -> Value {
     let num = |x: f64| if x.is_finite() { json!(x) } else { Value::Null };
     match v {
         ParamValue::Float(x) => num(*x),

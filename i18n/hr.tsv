@@ -6209,3 +6209,31 @@ export.summary	Low	niska
 	Fractal	Fraktalni
 	Gate	Vrata
 	Measure Production	Mjerenje produkcije
+	Layer	Sloj
+	Lock	Zaključavanje
+	Needs review	Treba pregled
+	Needs fix	Treba ispravak
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Predložak iz reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Kadrovi i taktovi videozapisa postaju kostur; zatim svakom kadru dajte svoju sliku
+	Replace Shot…	Zamijeni kadar…
+	The chosen shot takes your picture and keeps its place and length	Odabrani kadar dobiva vašu sliku i zadržava mjesto i duljinu
+	Finding the reference's shots…	Traženje kadrova reference…
+	{count} shots found: choose a shot, then Replace Shot…	Pronađeni kadrovi: {count}; odaberite kadar, zatim Zamijeni kadar…
+	Quick Clip Template from Reference…	Predložak brzog isječka iz reference…
+	Replace Quick Clip Shot…	Zamijeni kadar brzog isječka…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	stranica {page}: prijelaz “{name}” nema parametar “{param}”; izostavlja se
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	stranica {page}: prijelaz “{name}”: “{param}” ne može biti “{value}”; zadržava zadanu vrijednost
+	page {page}: transition “{name}”: only the first {count} parameters are read	stranica {page}: prijelaz “{name}”: čita se samo prvih {count} parametara
+	Conversion	Pretvorba
+	Mirror Edges	Zrcali rubove
+	Motion Tile	Pomična pločica
+	Output Height	Izlazna visina
+	Output Width	Izlazna širina
+	Polar Coordinates	Polarne koordinate
+	Polar to Rectangular	Iz polarnih u pravokutne
+	Rectangular to Polar	Iz pravokutnih u polarne
+	Tile Center	Središte pločice
+	Tile Height	Visina pločice
+	Tile Width	Širina pločice
+	Set Caption Style/Layer/Review/Lock	Postavi stil/sloj/pregled/zaključavanje titla

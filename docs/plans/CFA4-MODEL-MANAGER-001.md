@@ -2,14 +2,14 @@
 
 > **Állapot:** **véglegesítve, 1.0** · **jóváhagyta: István, 2026-11-22** (D1–D11, lásd a 6a, 6b, 7. pont és a 2a pont D9-e) · **Készült:** 2026-11-22 · **Nyelv:** magyar
 > **Indítás:** a jóváhagyás a **tervet** véglegesíti, **nem indít megvalósítást**. A megvalósítás az F0 kapu (Qt6 kész, egui kint,
-> [ADR 0008](../adr/ADR-0008-ai-processing-layer.md)) és külön indítási engedély után kezdődik. Ez a dokumentum a megbízás
+> [ADR 0008](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/adr/ADR-0008-ai-processing-layer.md)) és külön indítási engedély után kezdődik. Ez a dokumentum a megbízás
 > (CFA4-MODEL-MANAGER-001, 2026-11-22) **F0 – Architecture & Audit** szakasza és az abból következő, CFA4-hez igazított terv.
 > A „megbízás N. pontja” a tulajdonos eredeti szövegének számozása; a „N. pont” ennek a dokumentumnak a számozása.
 
 ## 0. Röviden
 
 - A megbízás nagy része **már le van fektetve** az ADR 0008 2. pontjában (`cfa4-ai-models`), a
-  [PostgreSQL-tervben](postgresql-adatreteg.md) (`ai.model`, `ai.model_use`), az SDK manifestjében (pontos revízió, SHA-256,
+  [PostgreSQL-tervben](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/ai/postgresql-adatreteg.md) (`ai.model`, `ai.model_use`), az SDK manifestjében (pontos revízió, SHA-256,
   négyrészes licenc) és a CFA4 meglévő `cfa4-fetch` letöltőjében. Ezeket **bővítem, nem duplikálom**.
 - **Új** a megbízásból: a katalógus (keresés, szűrés, adatlap), az importfolyamat és a karantén, a
   tárolóterületek szétválasztása (store, cache, staging, quarantine), a frissítés és az eltávolítás szabályai, a

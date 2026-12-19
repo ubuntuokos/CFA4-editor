@@ -162,7 +162,7 @@ Graphics.
 in that many frames after the one before. Pictures and videos come in with their block. They are
 ordinary keyframes on the layers, editable afterwards. Page style fields: `behaviour` (`scroll`, `card`, `crawl`, and `title`, `opening`, `chapter`, `lowerThird` with `template` and `fields`, see below), `scrollPxPerFrame` (rolls
 and crawls), `cardFrames`, `fadeInFrames`, `fadeOutFrames`, `gapAfterFrames`, `crawlLine`,
-`crawlGap`, `background`, `transition`, `transitionFrames` (see below).
+`crawlGap`, `background`, `transition`, `transitionFrames`, `transitionParams` (see below).
 
 ## Backgrounds, transitions and crawls
 
@@ -218,6 +218,27 @@ takes the place of the fade at that cut. All pages of the credits go on one trac
 `track`, else the first above everything the credits cover), their backgrounds on the track
 below, so every transition finds its two pages. Pictures (`{{Pic …}}`) fade out and in across
 half of each transition.
+
+The light, blur, camera, mask and typographic transitions have Hungarian and short names too:
+`villanás` (Flash), `fényszivárgás` (Light Leak), `ragyogás` (Glow), `elmosás` (Blur Dissolve),
+`kamera` / `zoom` (Cross Zoom), `kameramozgás` (Motion Camera), `maszkos feltárás` / `mask` (Mask
+Reveal), `szöveges feltárás` / `tipográfia` / `text` (Text Reveal); English names (`Light Leak`)
+work as they are. `transitionParams` sets the transition's own parameters, by id or name, as on
+the timeline: a number (kept in its range), `true`/`false`, a text, `#rrggbb`, `[x, y]` pixels,
+or an option's name or index. A parameter the transition does not have, or a value of the wrong
+kind, is a warning and keeps its default. A Text Reveal without a `text` types the next page's
+first line (its first head or name, without markup):
+
+```json
+{ "name": "Words", "behaviour": "card", "transition": "szöveges feltárás", "transitionFrames": 24,
+  "transitionParams": { "size": 30, "font": "Inter" } },
+{ "name": "Hole", "behaviour": "card", "transition": "mask reveal",
+  "transitionParams": { "start": 20, "border_width": 4, "border_color": "#ffffff" } }
+```
+
+A Mask Reveal from a page style opens as a centred circle; draw its mask afterwards on the
+timeline (Effect Controls) to change the shape. The Credits workspace names the transition into
+the next page, and the text a Text Reveal types.
 
 **Crawl.** A `crawl` page puts its blocks side by side on one line – each block as it would look
 on a roll (head above or beside the body), `crawlGap` pixels (default 120) plus the block's own

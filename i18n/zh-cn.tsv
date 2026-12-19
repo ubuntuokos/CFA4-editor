@@ -6177,12 +6177,6 @@
 	Information	信息
 	Log level	日志级别
 	Logs and Diagnostics	日志与诊断
-	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
-	Expressions…	表达式…
-	Functions:	函数：
-	Run on a volume…	在体积上运行…
-	This machine trusts this source.	此计算机信任此来源。
-	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
 # CFA4-SETTINGS-PAGES-001 §8
 	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已写入软件包：{path}（{files} 个文件）。CFA4 不会将其发送到任何地方。
 	CFA4 editor	CFA4 编辑器
@@ -6198,6 +6192,13 @@
 	not found on this computer	在此计算机上未找到
 	not known	未知
 	not part of this build	不属于此版本
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
+	Expressions…	表达式…
+	Functions:	函数：
+	Run on a volume…	在体积上运行…
+	This machine trusts this source.	此计算机信任此来源。
+	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
+# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	方框模糊
 	Blur Radius	模糊半径
 	Iterations	迭代次数
@@ -6205,3 +6206,31 @@
 	Fractal	分形
 	Gate	闸门
 	Measure Production	测量制作
+	Layer	图层
+	Lock	锁定
+	Needs review	需要审阅
+	Needs fix	需要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	从参考视频创建模板…
+	A video's shots and beats become a skeleton; then give each shot your own picture	视频的镜头和节拍成为骨架，然后为每个镜头放入你自己的画面
+	Replace Shot…	替换镜头…
+	The chosen shot takes your picture and keeps its place and length	所选镜头换成你的画面，位置和时长保持不变
+	Finding the reference's shots…	正在查找参考视频的镜头…
+	{count} shots found: choose a shot, then Replace Shot…	找到 {count} 个镜头：选择一个镜头，然后替换镜头…
+	Quick Clip Template from Reference…	从参考视频创建快速剪辑模板…
+	Replace Quick Clip Shot…	替换快速剪辑的镜头…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 页:过渡“{name}”没有参数“{param}”;已忽略
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 页:过渡“{name}”:“{param}”不能为“{value}”;保留默认值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 页:过渡“{name}”:只读取前 {count} 个参数
+	Conversion	转换
+	Mirror Edges	镜像边缘
+	Motion Tile	运动平铺
+	Output Height	输出高度
+	Output Width	输出宽度
+	Polar Coordinates	极坐标
+	Polar to Rectangular	极坐标到直角坐标
+	Rectangular to Polar	直角坐标到极坐标
+	Tile Center	平铺中心
+	Tile Height	平铺高度
+	Tile Width	平铺宽度
+	Set Caption Style/Layer/Review/Lock	设置字幕样式/图层/审阅/锁定

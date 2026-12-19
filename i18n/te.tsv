@@ -6185,3 +6185,19 @@ export.summary	Low	తక్కువ
 	Information	సమాచారం
 	Debugging	డీబగ్గింగ్
 	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ఇంజిన్ తన లాగ్‌ను డేటా డైరెక్టరీలోని Logs ఫోల్డర్‌లో రోజుకు ఒక ఫైల్‌గా వ్రాస్తుంది, 14 రోజులు ఉంచబడుతుంది. RUST_LOG ఎన్విరాన్‌మెంట్ వేరియబుల్ సెట్ చేయబడితే, ఈ స్థాయిని అధిగమిస్తుంది.
+	Layer	లేయర్
+	Lock	లాక్
+	Needs review	సమీక్ష అవసరం
+	Needs fix	సరిదిద్దాలి
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	సూచన నుండి టెంప్లేట్…
+	A video's shots and beats become a skeleton; then give each shot your own picture	వీడియో యొక్క షాట్‌లు మరియు బీట్‌లు అస్థిపంజరంగా మారతాయి; తర్వాత ప్రతి షాట్‌కు మీ స్వంత చిత్రం ఇవ్వండి
+	Replace Shot…	షాట్‌ను మార్చు…
+	The chosen shot takes your picture and keeps its place and length	ఎంచుకున్న షాట్ మీ చిత్రాన్ని తీసుకుంటుంది, దాని స్థానం మరియు పొడవు అలాగే ఉంటాయి
+	Finding the reference's shots…	సూచన షాట్‌ల కోసం వెతుకుతోంది…
+	{count} shots found: choose a shot, then Replace Shot…	{count} షాట్‌లు కనబడ్డాయి: ఒక షాట్‌ను ఎంచుకుని, షాట్‌ను మార్చు…
+	Quick Clip Template from Reference…	సూచన నుండి త్వరిత క్లిప్ టెంప్లేట్…
+	Replace Quick Clip Shot…	త్వరిత క్లిప్ షాట్‌ను మార్చు…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
+	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి

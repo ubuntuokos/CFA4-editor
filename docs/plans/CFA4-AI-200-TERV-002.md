@@ -4,7 +4,7 @@
 
 **Állapot:** **VÉGLEGES** (v1.0, István jóváhagyta 2026-11-27; D1–D13 elfogadva) · **Kérte:** István · **Forma:** `.md` fájl, nem PR (István szabálya) · **Implementáció és PR csak külön indítási engedéllyel** (a kapuk szerint, ADR-0008).
 
-Kísérő fájl: [`cfa4-ai-200-osszevetes.csv`](cfa4-ai-200-osszevetes.csv), a 200 sor típusonkénti összevetése (üres helyek, jelöltek javaslat szerint, motorcsalád, kapu).
+Kísérő fájl: [`cfa4-ai-200-osszevetes.csv`](CFA4-AI-200-TERV-002/cfa4-ai-200-osszevetes.csv), a 200 sor típusonkénti összevetése (üres helyek, jelöltek javaslat szerint, motorcsalád, kapu).
 
 ---
 
@@ -306,7 +306,7 @@ A lista öt helye csak jelölt volt; a terv minden típushoz **egy kiválasztott
 
 ### 7.8 Élő ellenőrzés (2026-11-27)
 
-István szabálya szerint nem emlékezetből dolgozunk. A 47 érintett repót (32 kiválasztott, 13 donor-jelölt, SAM 2, gsplat) a GitHub-oldalukról ellenőriztem; a teljes táblázat forrás-linkkel és dátummal: [`cfa4-ai-200-ellenorzes.csv`](cfa4-ai-200-ellenorzes.csv).
+István szabálya szerint nem emlékezetből dolgozunk. A 47 érintett repót (32 kiválasztott, 13 donor-jelölt, SAM 2, gsplat) a GitHub-oldalukról ellenőriztem; a teljes táblázat forrás-linkkel és dátummal: [`cfa4-ai-200-ellenorzes.csv`](CFA4-AI-200-TERV-002/cfa4-ai-200-ellenorzes.csv).
 
 **Állapot (frissítve):** a licencet és a követelményeket mind a 47 repónál sikerült ellenőrizni, ebből 4 csak részben (ECHO2, MOTIONCTRL, REEL, MDV). **Négy hivatkozás a feltöltött listában rossz volt** (a projekt máshol él): MimicMotion (Tencent/MimicMotion, nem TencentARC), Practical-RIFE (hzwer, nem hankhank10), TokenFlow (omerbt, nem TokenFlow-Vid), Pixelle-Video (AIDC-AI, nem AiuniAI); a LivePortrait pedig átkerült a KlingAIResearch alá. Ezeket a CSV-ben kijavítottam. Mind a négy javított projekt licence rendben (Apache-2.0, MIT, MIT, Apache-2.0). Az MDV licence MIT, a README nem látható.
 

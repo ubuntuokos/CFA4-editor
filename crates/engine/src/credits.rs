@@ -418,7 +418,8 @@ fn behaviour_name(b: cfa4_credits::Behaviour) -> &'static str {
 /// A page's background and transition, as JSON for the preview.
 fn look_json(pg: &cfa4_credits::PageOut) -> (Value, Value) {
     let bg = pg.background.as_ref().map(|b| serde_json::to_value(b).unwrap_or(Value::Null)).unwrap_or(Value::Null);
-    let tr = pg.transition.as_ref().map(|(id, d)| json!({"effect": id, "duration": d.0})).unwrap_or(Value::Null);
+    let params: serde_json::Map<String, Value> = pg.transition_params.iter().map(|(k, v)| (k.clone(), crate::commands::param_value_json(v))).collect();
+    let tr = pg.transition.as_ref().map(|(id, d)| json!({"effect": id, "duration": d.0, "params": params})).unwrap_or(Value::Null);
     (bg, tr)
 }
 
@@ -574,7 +575,8 @@ fn place_pages(
     let mut items: Vec<(std::path::PathBuf, ItemId)> = Vec::new();
     let mut group = 0u64;
     // (page clip, background clips (first, last), transition into the next page)
-    let mut cuts: Vec<(ClipId, Option<(ClipId, ClipId)>, Option<(String, Tick)>)> = Vec::new();
+    type Cut = (ClipId, Option<(ClipId, ClipId)>, Option<(String, Tick)>, Vec<(String, cfa4_project::ParamValue)>);
+    let mut cuts: Vec<Cut> = Vec::new();
     // every page on one track (so transitions can join them), backgrounds on the one below:
     // the asked track, or the first above everything the credits cover
     let any_bg = laid.pages.iter().any(|p| p.background.is_some());
@@ -655,18 +657,18 @@ fn place_pages(
             "backgroundClips": bg_clips.iter().map(|b| b.0).collect::<Vec<_>>(),
             "keptEdits": kept,
         }));
-        cuts.push((clip, bg.zip(bg_clips.last().copied()), pg.transition.clone()));
+        cuts.push((clip, bg.zip(bg_clips.last().copied()), pg.transition.clone(), pg.transition_params.clone()));
         t = rate.snap(Tick(t.0.saturating_add(dur.0).saturating_add(pg.gap_after.0).max(0)));
     }
     let mut applied = vec![false; placed.len()];
     for (i, w) in cuts.windows(2).enumerate() {
         let (Some(a), Some(b)) = (w.first(), w.get(1)) else { continue };
         let Some((id, d)) = &a.2 else { continue };
-        let done = add_cut_transition(s, label, a.0, b.0, id, *d)?;
+        let done = add_cut_transition(s, label, a.0, b.0, (id, *d), &a.3)?;
         // the backgrounds follow the pages when both have one (from the last clip of a looped
         // video into the first of the next)
         if let (Some((_, x)), Some((y, _))) = (a.1, b.1) {
-            add_cut_transition(s, label, x, y, id, *d)?;
+            add_cut_transition(s, label, x, y, (id, *d), &a.3)?;
         }
         if let Some(f) = applied.get_mut(i) {
             *f = done;
@@ -701,8 +703,16 @@ fn clip_track(s: &Session, c: ClipId) -> Option<usize> {
 }
 
 /// Put transition `id` on the cut between `from` and `to`, centred, when they are adjacent on
-/// one track. Returns whether it was placed.
-fn add_cut_transition(s: &mut Session, label: &str, from: ClipId, to: ClipId, id: &str, d: Tick) -> Result<bool> {
+/// one track, with the page style's values for its parameters (`params`, already checked).
+/// Returns whether it was placed.
+fn add_cut_transition(
+    s: &mut Session,
+    label: &str,
+    from: ClipId,
+    to: ClipId,
+    (id, d): (&str, Tick),
+    params: &[(String, cfa4_project::ParamValue)],
+) -> Result<bool> {
     let Some(def) = cfa4_project::vtransition::find_transition(id, cfa4_project::EffectKind::VideoTransition) else { return Ok(false) };
     let rate = s.sequence_rate();
     let Some(q) = s.active_sequence() else { return Ok(false) };
@@ -713,9 +723,15 @@ fn add_cut_transition(s: &mut Session, label: &str, from: ClipId, to: ClipId, id
     });
     let Some((track, cut, room)) = found else { return Ok(false) };
     let d = rate.snap(d.min(room)).max(rate.frame_duration());
+    let mut effect = def.instance();
+    for (k, v) in params {
+        if let Some(p) = effect.params.get_mut(k) {
+            *p = cfa4_project::Param::new(v.clone());
+        }
+    }
     let tr = cfa4_project::Transition {
         id: cfa4_project::TransitionId(0),
-        effect: def.instance(),
+        effect,
         start: rate.snap(cut - d.mul_ratio(1, 2)),
         duration: d,
         from: Some(from),

@@ -169,6 +169,55 @@ fn transition_names() {
     assert_eq!(transition_id("áttűnés").as_deref(), Some("cross_dissolve"));
     assert_eq!(transition_id("push").as_deref(), Some("push"));
     assert_eq!(transition_id(" iris_round ").as_deref(), Some("iris_round"));
+    // F10-C20c: the light, blur, camera, mask and typographic transitions by Hungarian name
+    for (name, id) in [
+        ("villanás", "flash"),
+        ("Fényszivárgás", "light_leak"),
+        ("elmosás", "blur_dissolve"),
+        ("kamera", "cross_zoom"),
+        ("kameramozgás", "motion_camera"),
+        ("maszkos feltárás", "mask_reveal"),
+        ("Szöveges feltárás", "text_reveal"),
+        ("tipográfia", "text_reveal"),
+    ] {
+        assert_eq!(transition_id(name).as_deref(), Some(id), "{name}");
+        assert!(cfa4_project::vtransition::find_transition(id, cfa4_project::EffectKind::VideoTransition).is_some(), "{id}");
+    }
+}
+
+#[test]
+fn a_page_style_sets_its_transitions_parameters() {
+    use cfa4_project::ParamValue;
+    let st = styling(
+        r##"{"pageStyles":[
+        {"name":"Words","behaviour":"card","transition":"szöveges feltárás","transitionFrames":24,
+         "transitionParams":{"text":"THE END","Size":500,"bold":false,"font":"JetBrains Mono","center":[100,50]}},
+        {"name":"Typed","behaviour":"card","transition":"text reveal"},
+        {"name":"Hole","behaviour":"card","transition":"mask reveal","transitionParams":{"Start Size":25,"border_color":"#ff0000","nope":1,"feather":"soft"}}
+    ]}"##,
+    );
+    let c = read("Body,Page Style\nA,Words\nB,Typed\n{{Style Bold}}Cast{{Style}},Hole\nD,Card\n".as_bytes(), &st).unwrap();
+    let l = layout(&c, &st, FRAME, &M).unwrap();
+    let ids: Vec<Option<String>> = l.pages.iter().map(|p| p.transition.clone().map(|(id, _)| id)).collect();
+    assert_eq!(ids, vec![Some("text_reveal".into()), Some("text_reveal".into()), Some("mask_reveal".into()), None]);
+    let get = |i: usize, k: &str| l.pages[i].transition_params.iter().find(|(id, _)| id == k).map(|(_, v)| v.clone());
+    // given values, by id or label, the size kept within its range, the font by its name
+    assert_eq!(get(0, "text"), Some(ParamValue::Text("THE END".into())));
+    assert_eq!(get(0, "size"), Some(ParamValue::Float(100.0)));
+    assert_eq!(get(0, "bold"), Some(ParamValue::Bool(false)));
+    assert_eq!(get(0, "font"), Some(ParamValue::Choice(1)));
+    assert_eq!(get(0, "center"), Some(ParamValue::Vec2(cfa4_geom::Vec2::new(100.0, 50.0))));
+    // no text of its own: the next page's first line, without its markup
+    assert_eq!(get(1, "text"), Some(ParamValue::Text("Cast".into())));
+    // the mask reveal: its start size and border colour; the rest warned about and left out
+    assert_eq!(get(2, "start"), Some(ParamValue::Float(25.0)));
+    assert_eq!(get(2, "border_color"), Some(ParamValue::Color([1.0, 0.0, 0.0, 1.0])));
+    assert_eq!(get(2, "feather"), None);
+    assert_eq!(l.pages[2].transition_params.len(), 2);
+    let w: Vec<&str> = l.warnings.iter().map(|w| w.message.as_str()).collect();
+    assert!(w.iter().any(|m| m.contains("no parameter `nope`")), "{w:?}");
+    assert!(w.iter().any(|m| m.contains("`feather` cannot be")), "{w:?}");
+    assert_eq!(w.len(), 2, "{w:?}");
 }
 
 #[test]
@@ -187,6 +236,7 @@ fn hostile_page_styles_do_not_crash() {
         r#"{"pageStyles":[{"name":"X","behaviour":"crawl","scrollPxPerFrame":1e308,"crawlLine":-5,"crawlGap":1e300}]}"#,
         r#"{"pageStyles":[{"name":"X","behaviour":"crawl","scrollPxPerFrame":0,"crawlLine":1e9,"crawlGap":-1}]}"#,
         r#"{"pageStyles":[{"name":"X","transition":"no such thing","transitionFrames":4294967295}]}"#,
+        r#"{"pageStyles":[{"name":"X","transition":"text reveal","transitionParams":{"size":1e308,"center":[1e308,-1e308],"text":7,"font":4294967296}}]}"#,
         r#"{"pageStyles":[{"name":"X","background":{"kind":"gradient","angle":1e308,"opacity":-1e9,"blur":1e308}}]}"#,
     ] {
         let st = styling(json);
