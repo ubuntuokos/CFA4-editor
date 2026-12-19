@@ -6214,3 +6214,10 @@
 	Fractal	Fractal
 	Gate	Puerta
 	Measure Production	Medir producción
+	Motion Tile	Mosaico en movimiento
+	Tile Center	Centro del mosaico
+	Tile Width	Ancho del mosaico
+	Tile Height	Alto del mosaico
+	Output Width	Ancho de salida
+	Output Height	Alto de salida
+	Mirror Edges	Reflejar bordes
