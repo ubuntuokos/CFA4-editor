@@ -517,7 +517,7 @@ impl<W: Write> Muxer<W> {
         }
         // what passed the queue limit waits in the send queues until the slowest stream has a unit
         // (the packet scheduler keeps the decode-time order); that memory is bounded too
-        if self.queued_bytes + self.pending_bytes > MAX_QUEUED {
+        if self.queued_bytes.saturating_add(self.pending_bytes) > MAX_QUEUED {
             return Err(MuxError::Unsupported(format!(
                 "more than {} MiB wait for a stream that has no unit yet (stream {})",
                 MAX_QUEUED >> 20,
@@ -575,7 +575,7 @@ impl<W: Write> Muxer<W> {
         let pes = pes_packet(stream_id(st.codec), u, true, &[], 0);
         let removal = tstd::sys(if video { u.dts } else { u.pts });
         let release = tstd::sys(u.dts - Self::DELAY);
-        self.pending_bytes += pes.len();
+        self.pending_bytes = self.pending_bytes.saturating_add(pes.len());
         if let Some(q) = self.pending.get_mut(u.stream) {
             q.push_back(Pending { pes, at: 0, first: true, key: u.key, release, removal });
         }
