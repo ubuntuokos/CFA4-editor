@@ -36,7 +36,8 @@ use serde_json::{Value, json};
 
 use crate::commands::{bad, bool_p, str_p};
 use crate::export_tools::sequence_param;
-use crate::smart_cut::{POLICY, Source, encoding_p, guarantee_p, open_source};
+use crate::smart_cut::{POLICY, Source, encoding_p, guarantee_p};
+use crate::smart_cut_mkv::open_timeline_source as open_source;
 use crate::{EngineError, Result, Session};
 
 /// A sequence's Smart Render plan, with the sources its copied ranges read.
@@ -130,7 +131,7 @@ fn clip_causes<'p>(project: &'p Project, seq: &Sequence, item: &TrackItem) -> (V
                 }
             }
             match &m.media {
-                MediaRef::File { path } if is_mp4(path) && !m.offline => Some(path.as_str()),
+                MediaRef::File { path } if is_copy_source(path) && !m.offline => Some(path.as_str()),
                 _ => {
                     causes.insert(RenderCause::Source);
                     None
@@ -143,6 +144,11 @@ fn clip_causes<'p>(project: &'p Project, seq: &Sequence, item: &TrackItem) -> (V
         }
     };
     (causes.into_iter().collect(), path)
+}
+
+/// A file the timeline Smart Render may copy from: MP4 / MOV, or Matroska (R2-06b).
+fn is_copy_source(path: &str) -> bool {
+    is_mp4(path) || path.to_ascii_lowercase().ends_with(".mkv")
 }
 
 fn is_mp4(path: &str) -> bool {

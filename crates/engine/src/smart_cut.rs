@@ -146,6 +146,12 @@ pub(crate) fn open_source(s: &Session, path: &str, cmd: &str) -> Result<Source> 
         Some(r) => Box::new(Reader(r.map_err(|e| fail(e.to_string()))?)),
         None => Box::new(s.services.read_file(path).map_err(|e| fail(e.to_string()))?),
     };
+    open_source_bytes(path, bytes, cmd)
+}
+
+/// [`open_source`] of an MP4 / MOV already in `bytes` (`path` names it in messages and the index).
+pub(crate) fn open_source_bytes(path: &str, bytes: Box<dyn ByteSource>, cmd: &str) -> Result<Source> {
+    let fail = |e: String| EngineError::Other(format!("{path}: {e}"));
     let file = cfa4_isobmff::open(&*bytes).map_err(|e| fail(format!("not an MP4 / MOV file Smart Cut can read ({e})")))?;
     let track = file.tracks.iter().position(|t| t.kind == TrackKind::Video).ok_or_else(|| bad(cmd, format!("{path} has no video track")))?;
     let t = file.tracks.get(track).ok_or_else(|| bad(cmd, format!("{path} has no video track")))?;
