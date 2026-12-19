@@ -100,6 +100,9 @@ impl Chna {
         let le16 = |o: usize| body.get(o..o + 2).and_then(|s| s.try_into().ok()).map_or(0, u16::from_le_bytes);
         let (num_tracks, num_uids) = (le16(0), usize::from(le16(2)));
         let n = (body.len() - 4) / ENTRY;
+        if n > usize::from(u16::MAX) {
+            return Err(bad(format_args!("chna holds {n} structures, more than 65535")));
+        }
         if num_uids > n {
             return Err(bad(format_args!("chna numUIDs {num_uids} exceeds its {n} structures")));
         }
@@ -111,6 +114,9 @@ impl Chna {
                     return Err(bad(format_args!("chna structure {i} is unused (trackIndex 0) but not zero")));
                 }
                 continue;
+            }
+            if track_index > num_tracks {
+                return Err(bad(format_args!("chna structure {i} names track {track_index} but numTracks is {num_tracks}")));
             }
             entries.push(ChnaEntry {
                 track_index,
@@ -135,6 +141,9 @@ impl Chna {
         for e in &self.entries {
             if e.track_index == 0 {
                 return Err(bad("chna trackIndex is 1-based"));
+            }
+            if e.track_index > self.num_tracks {
+                return Err(bad(format_args!("chna entry names track {} but numTracks is {}", e.track_index, self.num_tracks)));
             }
             let (u, t, p) = (e.uid.as_bytes(), e.track_ref.as_bytes(), e.pack_ref.as_bytes());
             if !uid_ok(u) || !track_ref_ok(t) || !(p.is_empty() || pack_ref_ok(p)) {
@@ -172,9 +181,14 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
     let mut out = AdmMetadata::default();
     let mut ds64_data: Option<u64> = None;
     let mut table: Vec<([u8; 4], u64)> = Vec::new();
+    // a RIFF's declared size bounds the walk (bytes after it are not part of the file)
+    let limit = if &head[0..4] == b"RIFF" { len.min(8 + u64::from(le32(&head, 4))) } else { len };
     let mut pos: u64 = 12;
-    for _ in 0..MAX_CHUNKS {
-        let Some(body) = pos.checked_add(8).filter(|&b| b <= len) else { break };
+    for n in 0..=MAX_CHUNKS {
+        let Some(body) = pos.checked_add(8).filter(|&b| b <= limit) else { break };
+        if n == MAX_CHUNKS {
+            return Err(MediaError::Unsupported(format!("ADM: more than {MAX_CHUNKS} chunks")));
+        }
         let h = read_range(reader, pos, 8).map_err(io)?;
         let id: [u8; 4] = [h[0], h[1], h[2], h[3]];
         let mut clen = u64::from(le32(&h, 4));
@@ -182,7 +196,7 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
             clen = if &id == b"data" { ds64_data } else { table.iter().find(|(i, _)| *i == id).map(|&(_, s)| s) }
                 .ok_or_else(|| MediaError::Unsupported(format!("ADM: 64-bit size of chunk {:?} has no ds64 entry", String::from_utf8_lossy(&id))))?;
         }
-        let rest = len - body;
+        let rest = limit - body;
         if clen > rest {
             // a data chunk may run to the end of a truncated recording; any other overrun is damage
             if &id == b"data" {
@@ -195,7 +209,8 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
                 let b = read_range(reader, body, clen.min(28 + 12 * DS64_TABLE_MAX as u64) as usize).map_err(io)?;
                 ds64_data = Some(u64::from(le32(&b, 8)) | u64::from(le32(&b, 12)) << 32);
                 let count = usize::try_from(le32(&b, 24)).unwrap_or(usize::MAX).min(DS64_TABLE_MAX);
-                for t in b.get(28..).unwrap_or(&[]).chunks_exact(12).take(count) {
+                let room = DS64_TABLE_MAX.saturating_sub(table.len());
+                for t in b.get(28..).unwrap_or(&[]).chunks_exact(12).take(count.min(room)) {
                     table.push(([t[0], t[1], t[2], t[3]], u64::from(le32(t, 4)) | u64::from(le32(t, 8)) << 32));
                 }
             }
@@ -212,6 +227,9 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
                 let b = read_range(reader, body, clen as usize).map_err(io)?;
                 // writers pad with NULs; the XML text ends at the first one
                 let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+                if b[end..].iter().any(|&c| c != 0) {
+                    return Err(bad("axml has data after a NUL byte"));
+                }
                 out.axml = Some(String::from_utf8(b[..end].to_vec()).map_err(|_| bad("axml is not UTF-8"))?);
             }
             _ => {}
@@ -226,6 +244,10 @@ pub fn read(reader: &dyn ByteReader) -> Result<AdmMetadata> {
 
 fn push_chunk(out: &mut Vec<u8>, id: &[u8; 4], body: &[u8]) -> Result<()> {
     let n = u32::try_from(body.len()).map_err(|_| MediaError::Unsupported("ADM: chunk over 4 GiB".into()))?;
+    // the previous chunk may have come without its pad byte
+    if out.len() & 1 == 1 {
+        out.push(0);
+    }
     out.extend_from_slice(id);
     out.extend_from_slice(&n.to_le_bytes());
     out.extend_from_slice(body);
@@ -255,9 +277,12 @@ pub fn write(wav: &[u8], adm: &AdmMetadata) -> Result<Vec<u8>> {
         }
         Ok(())
     };
-    for _ in 0..MAX_CHUNKS {
+    for n in 0..=MAX_CHUNKS {
         if pos + 8 > wav.len() {
             break;
+        }
+        if n == MAX_CHUNKS {
+            return Err(MediaError::Unsupported(format!("ADM: more than {MAX_CHUNKS} chunks")));
         }
         let id: [u8; 4] = [wav[pos], wav[pos + 1], wav[pos + 2], wav[pos + 3]];
         let clen = le32(wav, pos + 4) as usize;
@@ -275,6 +300,12 @@ pub fn write(wav: &[u8], adm: &AdmMetadata) -> Result<Vec<u8>> {
     }
     emit_chna(&mut out, &mut chna_done)?;
     if let Some(x) = &adm.axml {
+        if x.len() as u64 > AXML_MAX {
+            return Err(MediaError::Unsupported(format!("ADM: axml of {} bytes is over the {AXML_MAX} byte limit", x.len())));
+        }
+        if x.as_bytes().contains(&0) {
+            return Err(bad("axml contains a NUL byte"));
+        }
         push_chunk(&mut out, b"axml", x.as_bytes())?;
     }
     let riff = u32::try_from(out.len() - 8).map_err(|_| MediaError::Unsupported("ADM: result over 4 GiB needs RF64".into()))?;
@@ -292,6 +323,13 @@ mod tests {
         let mut v = b"RIFF\0\0\0\0WAVE".to_vec();
         v.extend_from_slice(b"fmt \x10\0\0\0\x01\0\x02\0\x80\xbb\0\0\0\xee\x02\0\x04\0\x10\0");
         v.extend_from_slice(b"data\x08\0\0\0\x01\0\x02\0\x03\0\x04\0");
+        let n = (v.len() - 8) as u32;
+        v[4..8].copy_from_slice(&n.to_le_bytes());
+        v
+    }
+
+    /// Set the RIFF size to the bytes present.
+    fn sized(mut v: Vec<u8>) -> Vec<u8> {
         let n = (v.len() - 8) as u32;
         v[4..8].copy_from_slice(&n.to_le_bytes());
         v
@@ -360,8 +398,49 @@ mod tests {
         assert!(read_bytes(&out).is_err());
         let mut w = wav();
         w.extend_from_slice(b"axml\x02\0\0\0\xff\xfe");
-        assert!(read_bytes(&w).is_err());
+        assert!(read_bytes(&sized(w)).is_err());
         assert!(read_bytes(b"not a wav file at all").is_err());
+    }
+
+    #[test]
+    fn review_findings() {
+        // parse caps the structure count like to_bytes
+        assert!(Chna::parse(&vec![0u8; 4 + 65_536 * 40]).is_err());
+        // track index must fit numTracks, both ways
+        let mut c = chna();
+        c.num_tracks = 1;
+        assert!(c.to_bytes().is_err());
+        let mut body = chna().to_bytes().unwrap();
+        body[0] = 1;
+        assert!(Chna::parse(&body).is_err());
+        // NUL padding only after the XML; junk after a NUL is an error, as is NUL in written text
+        let mut w = wav();
+        w.extend_from_slice(b"axml\x06\0\0\0<a/>\0\xff");
+        assert!(read_bytes(&sized(w)).is_err());
+        let mut w = wav();
+        w.extend_from_slice(b"axml\x06\0\0\0<a/>\0\0");
+        assert_eq!(read_bytes(&sized(w)).unwrap().axml.as_deref(), Some("<a/>"));
+        assert!(write(&wav(), &AdmMetadata { chna: None, axml: Some("<a/>\0<b/>".into()) }).is_err());
+        // bytes after the declared RIFF size are not read
+        let mut w = write(&wav(), &AdmMetadata::default()).unwrap();
+        w.extend_from_slice(b"axml\x04\0\0\0<a/>");
+        assert_eq!(read_bytes(&w).unwrap().axml, None);
+        // an odd last chunk without its pad byte still yields a readable axml
+        let mut w = wav();
+        w.extend_from_slice(b"junk\x01\0\0\0x");
+        let n = (w.len() - 8) as u32;
+        w[4..8].copy_from_slice(&n.to_le_bytes());
+        let out = write(&w, &adm()).unwrap();
+        assert_eq!(read_bytes(&out).unwrap(), adm());
+        // too many chunks is an error, not silent truncation
+        let mut w = wav();
+        for _ in 0..=MAX_CHUNKS {
+            w.extend_from_slice(b"JUNK\0\0\0\0");
+        }
+        let n = (w.len() - 8) as u32;
+        w[4..8].copy_from_slice(&n.to_le_bytes());
+        assert!(read_bytes(&w).is_err());
+        assert!(write(&w, &adm()).is_err());
     }
 
     #[test]
