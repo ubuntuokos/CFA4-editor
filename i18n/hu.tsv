@@ -6411,3 +6411,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Production Board	Gyártási tábla
 	Ready for approval	Jóváhagyásra kész
 	Not ready for approval: {reason}	Még nem kész a jóváhagyásra: {reason}
+	Blur Type	Elmosás típusa
+	Blur Center	Elmosás középpontja
+	Best	Legjobb
