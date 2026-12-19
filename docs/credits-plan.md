@@ -523,6 +523,14 @@ szöveg), C20c az átmenetek a stáblista-oldalstílusból.
   átmenet Effect Controls nézetében *Mask* sor (ellipszis / téglalap), maszkonként kijelölés a
   Program monitorhoz, *Inverted*, *Feather*, *Expansion*, törlés; új szöveg: *Mask Reveal*, *Start
   Size*, *Expansion* (32 katalógus).
+- **C20b – tipográfiai átmenet:** új átmenet (*Text Reveal*, `text_reveal`, a *Text* mappában):
+  a begépelt szöveg (*Text*, *Font*, *Bold*, *Size* a képmagasság százalékában, *Center*) előbb az A
+  képen jelenik meg, a betűiben a B képpel, aztán a nézet berepül a szöveg közepéhez legközelebbi
+  legvastagabb betűszárba, amíg a B be nem tölti a képet. A szöveg egyszer rajzolódik, a nagyítás az
+  előjeles távolságmezőjét mintavételezi, így az élek nagyításkor is élesek; a képnél szélesebb sor
+  kisebb lesz, üres szöveg sima áttűnés, a túl hosszú szöveg 64 karakternél véget ér. Qt6: az
+  átmenet Effect Controls nézetében szövegmező a *Text* paraméterhez; új szöveg: *Text Reveal*,
+  *Bold* (32 katalógus).
 
 ## 5. Sorrend és függőségek
 

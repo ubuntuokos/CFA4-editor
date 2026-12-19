@@ -766,3 +766,38 @@ fn mask_reveal_grows_the_transitions_own_mask() {
     e.masks[0] = cfa4_project::Mask::new("Mask (1)", cfa4_project::MaskPath::rect(5.0, 5.0, 5.0, 5.0));
     assert!(apply(&e, &a, &b, 0.5).px.iter().all(|v| v.is_finite()));
 }
+
+/// F10-C20b: Text Reveal shows B inside the typed letters first, then flies into a letter until
+/// B fills the frame; no text is a dissolve; hostile text and sizes never panic.
+#[test]
+fn text_reveal_shows_b_through_the_typed_text_then_fills_the_frame() {
+    // a larger frame, so the letters are a few dozen pixels high
+    let (w, h) = (480usize, 270usize);
+    let a = paint(w, h, |_, _| [0.8, 0.1, 0.1, 1.0]);
+    let b = paint(w, h, |_, _| [0.1, 0.2, 0.9, 1.0]);
+    let mut e = cfa4_project::find_effect("text_reveal").unwrap().instance();
+    e.params.get_mut("text").unwrap().value = ParamValue::Text("HI".into());
+    let blue = |m: &Image| m.px.chunks(4).filter(|p| p[2] > 0.5).count() as f32 / (w * h) as f32;
+    // early: B only inside the letters (some, but far from all, of the frame)
+    let early = apply(&e, &a, &b, 0.3);
+    let share = blue(&early);
+    assert!(share > 0.01 && share < 0.4, "early B share {share}");
+    // the outside stays A
+    assert_eq!(early.get(2, 2), a.get(2, 2));
+    // late: the zoom has filled the frame with B
+    let late = apply(&e, &a, &b, 0.95);
+    assert!(blue(&late) > 0.98, "late B share {}", blue(&late));
+    assert_eq!(apply(&e, &a, &b, 0.0), a);
+    assert_eq!(apply(&e, &a, &b, 1.0), b);
+    // no text: a plain dissolve
+    e.params.get_mut("text").unwrap().value = ParamValue::Text("   ".into());
+    let m = apply(&e, &a, &b, 0.5);
+    assert!((m.get(w / 2, h / 2)[0] - 0.45).abs() < 0.01);
+    // hostile: a very long text, control characters, extreme size, off-frame centre
+    e.params.get_mut("text").unwrap().value = ParamValue::Text("W\u{0}\n".repeat(5000));
+    e.params.get_mut("size").unwrap().value = ParamValue::Float(1e9);
+    e.params.get_mut("center").unwrap().value = ParamValue::Vec2(Vec2::new(-1e12, f64::NAN));
+    for p in [0.1, 0.5, 0.9] {
+        assert!(apply(&e, &a, &b, p).px.iter().all(|v| v.is_finite()), "p={p}");
+    }
+}

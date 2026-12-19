@@ -19,7 +19,8 @@
 //! Immersive (VR) transitions are flat approximations on the equirectangular frame: sampling wraps
 //! horizontally and the iris uses great-circle distance, but there is no sphere re-projection.
 //! Morph Cut morphs with dense optical flow ([`crate::flow`]) but has no face tracking, and the
-//! Smart Tools / Text transitions are procedural stand-ins (no content analysis, no typed text).
+//! Smart Tools / Text transitions are procedural stand-ins (no content analysis); CFA4's own Text
+//! Reveal draws typed text.
 
 use cfa4_project::{EffectInstance, ParamValue};
 use cfa4_time::Tick;
@@ -118,6 +119,13 @@ impl Tx<'_> {
         match self.value(id) {
             Some(ParamValue::Choice(c)) => c,
             _ => 0,
+        }
+    }
+    /// A text parameter (empty when missing).
+    pub fn text(&self, id: &str) -> String {
+        match self.value(id) {
+            Some(ParamValue::Text(s)) => s,
+            _ => String::new(),
         }
     }
     pub fn flag(&self, id: &str) -> bool {
