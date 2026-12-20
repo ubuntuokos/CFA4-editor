@@ -38,7 +38,7 @@ import sys
 MAIN = {"main", "master"}
 HOST_VAR = "CFA4_MERGE_HOST"
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
-SEPARATORS = {";", "&", "&&", "|", "||", "\n", "(", ")"}
+PUNCTUATION = set(";&|()\n")
 MAX_DEPTH = 4
 
 GIT_VALUE_OPTS = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
@@ -54,11 +54,14 @@ GATE_ENDPOINT = re.compile(r"(branches/[^/\s]+/protection|/rulesets?)(/|\?|$)")
 
 
 def _tokens(command: str) -> list[str]:
-    lex = shlex.shlex(command, posix=True, punctuation_chars=";&|()\n")
+    # A file-descriptor redirection (`2>&1`, `>&2`, `&>log`) is not a command separator: hide its `&`.
+    protected = re.sub(r"([<>])&", "\\1\x00", command)
+    protected = re.sub(r"(?<!&)&>", "\x00>", protected)
+    lex = shlex.shlex(protected, posix=True, punctuation_chars=";&|()\n")
     lex.whitespace = " \t\r"
     lex.whitespace_split = True
     lex.commenters = ""  # a comment must not swallow the newline: its text is scanned too (blocks more, never less)
-    return list(lex)
+    return [word.replace("\x00", "&") for word in lex]
 
 
 def _segments(command: str) -> list[list[str]]:
@@ -69,7 +72,7 @@ def _segments(command: str) -> list[list[str]]:
         words = command.split()
     out: list[list[str]] = [[]]
     for word in words:
-        if word in SEPARATORS:
+        if set(word) <= PUNCTUATION:  # also runs such as `);` or `&&`
             out.append([])
         else:
             out[-1].append(word)
@@ -256,7 +259,7 @@ WRAPPERS: dict[str, set[str]] = {
     **PREFIX_OPTS,
 }  # fmt: skip
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
-REDIRECT_ALONE = re.compile(r"^\d*(>>?|<<?<?|>\||<>|&>>?)$")
+REDIRECT_ALONE = re.compile(r"^\d*(>>?|<<?<?|>\||<>|[<>]&|&>>?)$")
 REDIRECT_WITH_TARGET = re.compile(r"^\d*(>>?|<<?<?|>\||<>|&>>?)\S")
 
 
@@ -351,6 +354,7 @@ def _sub_end(command: str, i: int) -> int:
     """Index of the `)` that closes the `$(` opened just before `i` (len(command) when none). Quotes,
     escapes and nested substitutions are followed, so a `)` in a quoted argument does not end it."""
     n = len(command)
+    groups = 0  # open plain grouping parentheses `( ... )` inside the substitution
     while i < n:
         char = command[i]
         if char == "\\":
@@ -364,6 +368,12 @@ def _sub_end(command: str, i: int) -> int:
             i = _sub_end(command, i + 2) + 1
         elif char == "`":
             i = _backtick_end(command, i + 1) + 1
+        elif char == "(":
+            groups += 1
+            i += 1
+        elif char == ")" and groups:
+            groups -= 1
+            i += 1
         elif char == ")":
             return i
         else:

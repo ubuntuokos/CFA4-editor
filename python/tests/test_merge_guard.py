@@ -18,6 +18,13 @@ sys.modules[_spec.name] = GUARD
 _spec.loader.exec_module(GUARD)
 
 BLOCKED = [
+    'echo "$( (printf ok); gh pr merge 1)"',
+    "2>&1 gh pr merge 1",
+    ">&2 gh pr merge 1",
+    "1>&- git push origin main",
+    "&> /tmp/x gh pr merge 1",
+    "ls 2>&1 && gh pr merge 1",
+    "ls &> /tmp/x & gh pr merge 1",
     "command -- gh pr merge 1",
     "exec -- gh pr merge 1",
     "time -p gh pr merge 1",
@@ -87,6 +94,9 @@ BLOCKED = [
     "if true; then sudo -u root gh pr merge 1; fi",
 ]
 ALLOWED = [
+    "gh pr view 1 2>&1",
+    "echo hi >&2",
+    "ls &> /tmp/x",
     "command -v gh",
     "echo \"'\" '$(gh pr merge 1)'",
     "wget --method=GET https://api.github.com/repos/o/r/pulls/1/merge",
