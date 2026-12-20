@@ -220,6 +220,10 @@ if has tar; then
   echo "wrote $DIST/$BASENAME.tar.gz"
 fi
 
+# D10 / EX-060 (CFA4-LIVE-STUDIO-001 XII.5): no JPEG XS in any package. Every staged tree is checked
+# before it is packed; the AppImage copy is made from $STAGE, so it is covered too.
+python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$STAGE" --tree "$FFMPEG_DEB" --tree "$DCPOM_DEB"
+
 # ---- .deb ----------------------------------------------------------------------------------------
 if has deb; then
   export VERSION
@@ -240,6 +244,7 @@ if has restricted; then
   # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
   # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
   bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$RESTRICTED"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"
