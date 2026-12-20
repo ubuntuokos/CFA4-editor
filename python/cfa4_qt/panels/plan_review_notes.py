@@ -3,15 +3,13 @@ the engine wants, and an annotation's place back into a document range.
 
 The offsets are Unicode **scalar** offsets in the section's canonical text (the blocks' texts joined by
 ``\\n``), the same as ``cfa4_plan_review::anchor`` in Rust; the document counts UTF-16 units, so every
-conversion goes through the block text of a :class:`Segment`. A selection is moved out to grapheme
-boundaries first (F2 plan 3.1), so an annotation never cuts a letter and its accent, or an emoji, apart.
+conversion goes through the block text of a :class:`Segment`. A selection can start and end between any two
+scalars (project plan G-5: grapheme alignment is a later item), but never inside a surrogate pair.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-
-from PySide6.QtCore import QTextBoundaryFinder
 
 from .plan_review_view import Segment
 
@@ -39,27 +37,21 @@ def _u16_units(ch: str) -> int:
     return 2 if ord(ch) > 0xFFFF else 1
 
 
-def _boundaries(text: str) -> list[int]:
-    """The grapheme boundaries of ``text`` in UTF-16 units, ascending, including 0 and the end."""
-    finder = QTextBoundaryFinder(QTextBoundaryFinder.BoundaryType.Grapheme, text)
-    out = [0]
-    while True:
-        pos = finder.toNextBoundary()
-        if pos < 0:
-            break
-        out.append(pos)
-    end = sum(_u16_units(c) for c in text)
-    if out[-1] != end:
-        out.append(end)
-    return out
-
-
 def snap(text: str, unit: int, down: bool) -> int:
-    """``unit`` (UTF-16 units into ``text``) moved to the previous (``down``) or next grapheme boundary."""
-    bounds = _boundaries(text)
-    if down:
-        return max((b for b in bounds if b <= unit), default=0)
-    return min((b for b in bounds if b >= unit), default=bounds[-1])
+    """``unit`` (UTF-16 units into ``text``) moved to the previous (``down``) or next scalar boundary.
+
+    Only a position between the two halves of a surrogate pair is moved: the selection may cut between
+    scalars (project plan G-5: grapheme alignment is a later item), but never inside one.
+    """
+    seen = 0
+    for ch in text:
+        step = _u16_units(ch)
+        if seen == unit:
+            return unit
+        if seen < unit < seen + step:
+            return seen if down else seen + step
+        seen += step
+    return min(unit, seen)
 
 
 def _scalars_before(text: str, unit: int) -> int:

@@ -138,12 +138,17 @@ def test_selection_becomes_scalar_offsets_in_the_canonical_text(app: QApplicatio
     # the second block starts after "ship it" and a newline, and the table text counts in the offsets
     list_text = [s for s in segments if s.text.startswith("e\u0301")][0]
     assert list_text.canon_start == len("ship it") + 1 + len("a\tb") + 1
-    # an emoji is one scalar, the accent pair "é" (e + combining) is two scalars but one grapheme
+    # an emoji is one scalar; a cut inside its surrogate pair is moved out to the scalar boundary
     start = _where(doc, "😀")
     got = selection_to_range(segments, start, start + 2)
     assert (got.end - got.start) == 1
+    got = selection_to_range(segments, start + 1, start + 2)
+    assert (got.end - got.start) == 1
+    # the accent pair "é" (e + combining) is two scalars; the letter alone is one (no grapheme alignment, G-5)
     start = _where(doc, "e\u0301")
-    got = selection_to_range(segments, start, start + 1)  # only the letter: moved out to the whole grapheme
+    got = selection_to_range(segments, start, start + 1)
+    assert (got.end - got.start) == 1
+    got = selection_to_range(segments, start, start + 2)
     assert (got.end - got.start) == 2
     # the same range comes back as the same document range
     assert range_to_doc(segments, "goal", got.start, got.end) == (start, start + 2)
