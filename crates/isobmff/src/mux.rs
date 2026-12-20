@@ -2,7 +2,7 @@
 
 use crate::bytes::BoxBuf;
 use crate::codec::{CodecConfig, SampleEntry, TimecodeConfig};
-use crate::demux::{Chapter, Edit};
+use crate::demux::{Chapter, Edit, SampleGroup};
 use crate::error::{Error, Result};
 use std::io::{Read, Seek, SeekFrom, Write};
 
@@ -73,6 +73,14 @@ pub struct TrackConfig {
     pub alternate_group: u16,
     /// `tkhd` volume (8.8 fixed point); `None` writes 1.0 for audio and 0 otherwise.
     pub volume: Option<i16>,
+    /// `sdtp` bytes, one per sample of the track (a copy of a source's sample dependency flags).
+    /// Empty writes none. The count must equal the number of samples written.
+    pub sdtp: Vec<u8>,
+    /// Sample groups (`sbgp` + `sgpd`) to write. The runs of each group must cover exactly the
+    /// samples written, and each run's description index must exist (or be 0, "no group").
+    pub sample_groups: Vec<SampleGroup>,
+    /// Encrypt the track with `cenc` (progressive writer only; AVC, HEVC and compressed audio).
+    pub encryption: Option<crate::cenc::CencConfig>,
 }
 
 impl TrackConfig {
@@ -88,6 +96,9 @@ impl TrackConfig {
             enabled: true,
             alternate_group: 0,
             volume: None,
+            sdtp: Vec::new(),
+            sample_groups: Vec::new(),
+            encryption: None,
         }
     }
 }
@@ -177,6 +188,8 @@ struct WTrack {
     chap_ref: Option<u32>,
     /// For chapter tracks: the chapters, written as samples at finish.
     chapter_source: Option<Vec<Chapter>>,
+    /// `cenc` state of an encrypted track.
+    enc: Option<crate::cenc::TrackEnc>,
 }
 
 fn pack_language(lang: &str) -> u16 {
@@ -263,7 +276,7 @@ fn write_mvhd(b: &mut BoxBuf, timescale: u32, duration: u64, next_id: u32) {
     b.end(m);
 }
 
-fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, force_co64: bool) -> Result<()> {
+fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, force_co64: bool, moov_at: u64) -> Result<()> {
     let trak = b.start(b"trak");
     let dur = presentation_duration(t, movie_ts);
     let v1 = dur > u32::MAX as u64;
@@ -448,7 +461,20 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
     let stbl = b.start(b"stbl");
     let m = b.start_full(b"stsd", 0, 0);
     b.u32(1);
-    t.cfg.entry.write(b, qt)?;
+    match &t.enc {
+        None => t.cfg.entry.write(b, qt)?,
+        Some(e) => {
+            // the protected entry: `encv` / `enca`, the original format in `sinf/frma`
+            let mut entry = t.cfg.entry.clone();
+            entry.format = crate::bytes::FourCc(if t.handler == Handler::Video { *b"encv" } else { *b"enca" });
+            let mut tmp = BoxBuf::new();
+            entry.write(&mut tmp, qt)?;
+            e.write_sinf(&mut tmp);
+            let len = tmp.buf.len() as u32;
+            tmp.buf.get_mut(..4).ok_or_else(|| Error::Mux("empty sample entry".into()))?.copy_from_slice(&len.to_be_bytes());
+            b.bytes(&tmp.buf);
+        }
+    }
     b.end(m);
     let tb = &t.t;
     let m = b.start_full(b"stts", 0, 0);
@@ -474,6 +500,15 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
         for &s in &tb.sync {
             b.u32(s);
         }
+        b.end(m);
+    }
+    let sample_total = if tb.const_size.is_some() { tb.sample_count } else { tb.sizes.len() as u64 };
+    if !t.cfg.sdtp.is_empty() {
+        if t.cfg.sdtp.len() as u64 != sample_total {
+            return Err(Error::Invalid(format!("sdtp has {} entries for {sample_total} samples", t.cfg.sdtp.len())));
+        }
+        let m = b.start_full(b"sdtp", 0, 0);
+        b.bytes(&t.cfg.sdtp);
         b.end(m);
     }
     let m = b.start_full(b"stsc", 0, 0);
@@ -524,10 +559,64 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
         }
     }
     b.end(m);
+    write_sample_groups(b, &t.cfg.sample_groups, sample_total)?;
+    if let Some(e) = &t.enc {
+        e.write_aux(b, moov_at);
+    }
     b.end(stbl);
     b.end(minf);
     b.end(mdia);
     b.end(trak);
+    Ok(())
+}
+
+/// `sbgp` and `sgpd` (version 1) of each sample group, after checking that the runs cover exactly
+/// `sample_total` samples and point at existing descriptions.
+fn write_sample_groups(b: &mut BoxBuf, groups: &[SampleGroup], sample_total: u64) -> Result<()> {
+    for g in groups {
+        let name = String::from_utf8_lossy(&g.grouping_type.0).into_owned();
+        let covered: u64 = g.runs.iter().map(|&(n, _)| u64::from(n)).sum();
+        if covered != sample_total {
+            return Err(Error::Invalid(format!("sample group `{name}` covers {covered} samples of {sample_total}")));
+        }
+        if g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len()) {
+            return Err(Error::Invalid(format!("sample group `{name}` points at a description that does not exist")));
+        }
+        // an empty description cannot be told from "length follows" when it is read back
+        if g.descriptions.iter().any(Vec::is_empty) {
+            return Err(Error::Invalid(format!("sample group `{name}` has an empty description")));
+        }
+        let too_many = || Error::Invalid(format!("sample group `{name}` is too large"));
+        let run_count = u32::try_from(g.runs.len()).map_err(|_| too_many())?;
+        let description_count = u32::try_from(g.descriptions.len()).map_err(|_| too_many())?;
+        // a box size is a u32: add up both boxes with checked arithmetic before writing a byte
+        let sbgp_size = u64::from(run_count).checked_mul(8).and_then(|n| n.checked_add(20));
+        let sgpd_size = g.descriptions.iter().try_fold(24u64, |acc, d| acc.checked_add(d.len() as u64)?.checked_add(4));
+        if !matches!((sbgp_size, sgpd_size), (Some(a), Some(c)) if a <= u64::from(u32::MAX) && c <= u64::from(u32::MAX)) {
+            return Err(too_many());
+        }
+        let m = b.start_full(b"sbgp", 0, 0);
+        b.bytes(&g.grouping_type.0);
+        b.u32(run_count);
+        for &(n, d) in &g.runs {
+            b.u32(n);
+            b.u32(d);
+        }
+        b.end(m);
+        let m = b.start_full(b"sgpd", 1, 0);
+        b.bytes(&g.grouping_type.0);
+        let first = g.descriptions.first().map_or(0, Vec::len);
+        let uniform = first != 0 && g.descriptions.iter().all(|d| d.len() == first);
+        b.u32(if uniform { u32::try_from(first).map_err(|_| too_many())? } else { 0 });
+        b.u32(description_count);
+        for d in &g.descriptions {
+            if !uniform {
+                b.u32(u32::try_from(d.len()).map_err(|_| too_many())?);
+            }
+            b.bytes(d);
+        }
+        b.end(m);
+    }
     Ok(())
 }
 
@@ -737,6 +826,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
     pub fn add_track(&mut self, cfg: TrackConfig) -> Result<usize> {
         let pcm = validate_track(&cfg)?;
         let handler = handler_of(&cfg.entry);
+        let enc = match &cfg.encryption {
+            Some(c) if pcm.is_some() => {
+                let _ = c;
+                return Err(Error::Mux("PCM tracks cannot be encrypted".into()));
+            }
+            Some(c) => Some(crate::cenc::TrackEnc::new(c, &cfg.entry)?),
+            None => None,
+        };
         let mut t = Tables::new();
         t.const_size = pcm;
         self.tracks.push(WTrack {
@@ -749,6 +846,7 @@ impl<W: Write + Seek> Mp4Writer<W> {
             tmcd_source: None,
             chap_ref: None,
             chapter_source: None,
+            enc,
         });
         Ok(self.tracks.len() - 1)
     }
@@ -850,9 +948,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
         if count == 0 {
             return Ok(());
         }
-        self.w.write_all(s.data)?;
+        let sealed = match self.tracks.get_mut(track).and_then(|t| t.enc.as_mut()) {
+            Some(e) => Some(e.encrypt(s.data)?),
+            None => None,
+        };
+        let bytes: &[u8] = sealed.as_deref().unwrap_or(s.data);
+        self.w.write_all(bytes)?;
         let offset = self.pos;
-        self.pos += s.data.len() as u64;
+        self.pos += bytes.len() as u64;
         let contiguous = self.last_track == Some(track);
         self.last_track = Some(track);
         let tr = &mut self.tracks[track];
@@ -973,14 +1076,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
         Ok(())
     }
 
-    fn build_moov(&self, shift: u64, force_co64: bool) -> Result<Vec<u8>> {
+    fn build_moov(&self, shift: u64, force_co64: bool, moov_at: u64) -> Result<Vec<u8>> {
         let qt = self.opts.brand == Brand::Mov;
         let ts = self.opts.movie_timescale.max(1);
         let mut b = BoxBuf::new();
         let m = b.start(b"moov");
         write_mvhd(&mut b, ts, movie_duration(&self.tracks, ts), self.tracks.len() as u32 + 1);
         for t in &self.tracks {
-            write_trak(&mut b, t, ts, qt, shift, force_co64)?;
+            write_trak(&mut b, t, ts, qt, shift, force_co64, moov_at)?;
         }
         write_udta(&mut b, &self.opts);
         b.end(m);
@@ -990,7 +1093,7 @@ impl<W: Write + Seek> Mp4Writer<W> {
     /// Finish the file with `moov` after `mdat`. Returns the underlying writer.
     pub fn finish(mut self) -> Result<W> {
         self.finish_mdat()?;
-        let moov = self.build_moov(0, false)?;
+        let moov = self.build_moov(0, false, self.pos)?;
         self.w.write_all(&moov)?;
         self.w.flush()?;
         Ok(self.w)
@@ -1001,11 +1104,11 @@ impl<W: Read + Write + Seek> Mp4Writer<W> {
     /// Finish with `moov` in front of `mdat` ("fast start"): media data is shifted forward in place.
     pub fn finish_faststart(mut self) -> Result<W> {
         self.finish_mdat()?;
-        let mut moov = self.build_moov(0, false)?;
+        let mut moov = self.build_moov(0, false, self.pad_pos)?;
         let mut force = false;
         loop {
             let shift = moov.len() as u64;
-            let next = self.build_moov(shift, force)?;
+            let next = self.build_moov(shift, force, self.pad_pos)?;
             if next.len() == moov.len() {
                 moov = next;
                 break;
@@ -1063,6 +1166,9 @@ impl<W: Write> FragmentedWriter<W> {
         if validate_track(&cfg)?.is_some() {
             return Err(Error::Mux("PCM is not supported by the fragmented writer".into()));
         }
+        if cfg.encryption.is_some() {
+            return Err(Error::Mux("the fragmented writer does not encrypt".into()));
+        }
         let handler = handler_of(&cfg.entry);
         self.tracks.push(WTrack {
             id: self.tracks.len() as u32 + 1,
@@ -1074,6 +1180,7 @@ impl<W: Write> FragmentedWriter<W> {
             tmcd_source: None,
             chap_ref: None,
             chapter_source: None,
+            enc: None,
         });
         self.pending.push(Vec::new());
         self.next_dts.push(0);
@@ -1088,7 +1195,7 @@ impl<W: Write> FragmentedWriter<W> {
         let m = b.start(b"moov");
         write_mvhd(&mut b, ts, 0, self.tracks.len() as u32 + 1);
         for t in &self.tracks {
-            write_trak(&mut b, t, ts, qt, 0, false)?;
+            write_trak(&mut b, t, ts, qt, 0, false, 0)?;
         }
         let mv = b.start(b"mvex");
         for t in &self.tracks {
@@ -1350,6 +1457,45 @@ mod tests {
                 assert!(f.moov_offset < t.samples[0].offset);
             }
         }
+    }
+
+    fn grouped(cfg_edit: impl FnOnce(&mut TrackConfig), samples: u8) -> Result<Vec<u8>> {
+        let mut w = Mp4Writer::new(std::io::Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+        let mut cfg = TrackConfig::new(avc_entry(), 1000);
+        cfg_edit(&mut cfg);
+        let v = w.add_track(cfg).unwrap();
+        for i in 0..samples {
+            w.write_sample(v, WriteSample { data: &[i; 10], duration: 40, composition_offset: 0, is_sync: i == 0 }).unwrap();
+        }
+        w.finish().map(|c| c.into_inner())
+    }
+
+    #[test]
+    fn sample_groups_and_sdtp_roundtrip_and_are_checked() {
+        let roll = |runs: Vec<(u32, u32)>, d: Vec<Vec<u8>>| SampleGroup { grouping_type: crate::FourCc(*b"roll"), runs, descriptions: d };
+        let ok = grouped(
+            |c| {
+                c.sample_groups = vec![
+                    roll(vec![(2, 1), (3, 0)], vec![vec![0xFF, 0xFF]]),
+                    SampleGroup { grouping_type: crate::FourCc(*b"rap "), runs: vec![(5, 2)], descriptions: vec![vec![1], vec![2, 3]] },
+                ];
+                c.sdtp = vec![0x20, 0x10, 0x10, 0x10, 0x10];
+            },
+            5,
+        )
+        .unwrap();
+        let f = crate::open(ok.as_slice()).unwrap();
+        let t = &f.tracks[0];
+        assert_eq!(t.sdtp, vec![0x20, 0x10, 0x10, 0x10, 0x10]);
+        assert_eq!(t.sample_groups.len(), 2);
+        assert_eq!(t.sample_groups[0], roll(vec![(2, 1), (3, 0)], vec![vec![0xFF, 0xFF]]));
+        // descriptions of different lengths keep their own lengths
+        assert_eq!(t.sample_groups[1].descriptions, vec![vec![1], vec![2, 3]]);
+        // runs that do not cover the samples, a missing description and a wrong sdtp are errors, not files
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(4, 1)], vec![vec![0]])], 5).is_err());
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 2)], vec![vec![0]])], 5).is_err());
+        assert!(grouped(|c| c.sdtp = vec![0x20; 4], 5).is_err());
+        assert!(grouped(|c| c.sample_groups = vec![roll(vec![(5, 1)], vec![vec![]])], 5).is_err());
     }
 
     #[test]

@@ -155,6 +155,10 @@ fn compare(n: &IsdcfName, c: &Composition, f: &Facts) -> Vec<String> {
     {
         out.push(format!("the name claims {}, the composition is {}", standard_name(s), standard_name(c.standard)));
     }
+    let unknown = n.unknown_audio_codes();
+    if !unknown.is_empty() {
+        out.push(format!("the audio field has codes that are not in the ISDCF registry: {}", unknown.join(", ")));
+    }
     audio(n, f, &mut out);
     languages(n, f, &mut out);
     match (n.package, f.external) {

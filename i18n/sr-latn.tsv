@@ -5843,6 +5843,8 @@ export.summary	Low	nizak
 	Quality tuning	Podešavanje kvaliteta
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosmerni B-kadrovi
+	Hierarchical B-frames	Hijerarhijski B-kadrovi
+	Temporal filter	Vremenski filter
 	High quality	Visok kvalitet
 	Ultra high quality	Ultra visok kvalitet
 	Headphone monitor	Praćenje na slušalicama
@@ -6250,3 +6252,9 @@ export.summary	Low	nizak
 	Invert Matte	Obrni masku
 	Ripple	Talasi
 	Ripple Center	Centar talasa
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Izrada kratkih video-snimaka
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Napravite kratak uspravni video-snimak u jednom prozoru brzim režimom uređivača CFA4 Qt
+	DIF stream	DIF tok
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)

@@ -201,6 +201,8 @@ pub struct Facts {
     /// every picture and audio block is decoded and measured, but the container-index facts
     /// (`mp4`) do not exist.
     pub generic: bool,
+    /// The MXF container's own facts (AS-11 metadata, MCA labels), when the file is MXF.
+    pub mxf: Option<crate::mxf::MxfFacts>,
     pub cancelled: bool,
 }
 
@@ -612,6 +614,8 @@ pub fn inspect_resumable(name: &str, reader: SharedReader, decode: bool, cancel:
     }
     let head = cfa4_media::reader::read_range(&*reader, 0, 16).unwrap_or_default();
     if !is_mp4(&head) {
+        facts.mxf = catch_unwind(AssertUnwindSafe(|| crate::mxf::read(&reader, &head)))
+            .unwrap_or_else(|_| Some(crate::mxf::MxfFacts { error: Some("the MXF demuxer crashed on this file".into()), ..Default::default() }));
         if decode && let Some(src) = source {
             facts.generic = true;
             let (d, cancelled) = decode_generic(&*src, cancel, &mut cp, sink);

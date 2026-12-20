@@ -5844,6 +5844,8 @@ export.summary	Low	დაბალი
 	Quality tuning	ხარისხის რეგულირება
 	Lookahead	წინასწარი ნახვა
 	Unidirectional B-frames	ცალმხრივი B-კადრები
+	Hierarchical B-frames	იერარქიული B-კადრები
+	Temporal filter	დროითი ფილტრი
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
 	Headphone monitor	ყურსასმენის მონიტორი
@@ -6251,3 +6253,9 @@ export.summary	Low	დაბალი
 	Invert Matte	ნიღბის ინვერსია
 	Ripple	ტალღები
 	Ripple Center	ტალღების ცენტრი
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	მოკლე ვიდეოების შემქმნელი
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	შექმენით მოკლე ვერტიკალური ვიდეო ერთ ფანჯარაში CFA4 Qt რედაქტორის სწრაფი რეჟიმით
+	DIF stream	DIF ნაკადი
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)

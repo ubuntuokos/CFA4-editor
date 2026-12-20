@@ -5020,6 +5020,27 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "Config"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "enum",
+   "module": "vvenc.rs",
+   "name": "Preset"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "VvcEncoder"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-frame",
    "kind": "struct",
    "module": "biplanar.rs",
@@ -6772,6 +6793,13 @@
    "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
+   "module": "mxf.rs",
+   "name": "MxfFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
    "module": "patterns.rs",
    "name": "Picture"
   },
@@ -8468,6 +8496,13 @@
    "kind": "struct",
    "module": "timecode_sync.rs",
    "name": "TimecodeSyncPrefs"
+  },
+  {
+   "class": "time",
+   "crate": "cfa4-ffmpeg",
+   "kind": "enum",
+   "module": "vvenc.rs",
+   "name": "Rate"
   },
   {
    "class": "time",
@@ -15374,6 +15409,16 @@
   },
   {
    "from": "cfa4-qc/inspect.rs",
+   "item": "reader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/mxf.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/mxf.rs",
    "item": "reader",
    "to": "cfa4-media"
   },

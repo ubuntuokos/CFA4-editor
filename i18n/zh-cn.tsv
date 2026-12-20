@@ -5839,6 +5839,8 @@
 	Quality tuning	画质调优
 	Lookahead	预读
 	Unidirectional B-frames	单向 B 帧
+	Hierarchical B-frames	分层 B 帧
+	Temporal filter	时间滤波
 	High quality	高质量
 	Ultra high quality	超高质量
 	Headphone monitor	耳机监听
@@ -6247,3 +6249,9 @@
 	Invert Matte	反转遮罩
 	Ripple	波纹
 	Ripple Center	波纹中心
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短视频制作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 编辑器的快速模式，在一个窗口中制作竖屏短视频
+	DIF stream	DIF 流
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)

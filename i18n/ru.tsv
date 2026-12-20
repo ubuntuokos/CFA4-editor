@@ -5824,6 +5824,8 @@
 	Quality tuning	Настройка качества
 	Lookahead	Упреждающий анализ
 	Unidirectional B-frames	Однонаправленные B-кадры
+	Hierarchical B-frames	Иерархические B-кадры
+	Temporal filter	Временной фильтр
 	High quality	Высокое качество
 	Ultra high quality	Сверхвысокое качество
 	Headphone monitor	Мониторинг в наушниках
@@ -6231,3 +6233,9 @@
 	Invert Matte	Инвертировать маску
 	Ripple	Рябь
 	Ripple Center	Центр ряби
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Создание коротких видео
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Создание короткого вертикального видео в одном окне в быстром режиме редактора CFA4 Qt
+	DIF stream	поток DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
