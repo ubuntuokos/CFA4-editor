@@ -6250,3 +6250,6 @@ export.summary	Low	низак
 	Invert Matte	Обрни маску
 	Ripple	Таласи
 	Ripple Center	Центар таласа
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Израда кратких видео-снимака
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Направите кратак усправни видео-снимак у једном прозору брзим режимом уређивача CFA4 Qt

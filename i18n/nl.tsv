@@ -6250,3 +6250,6 @@ export.summary	Low	laag
 	Invert Matte	Masker omkeren
 	Ripple	Rimpeling
 	Ripple Center	Midden van rimpeling
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Maker van korte video’s
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Maak een korte verticale video in één venster met de snelle modus van de CFA4 Qt-editor

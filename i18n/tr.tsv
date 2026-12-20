@@ -6251,3 +6251,6 @@ export.summary	Low	düşük
 	Invert Matte	Maskeyi ters çevir
 	Ripple	Dalgacık
 	Ripple Center	Dalgacık merkezi
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kısa Video Oluşturucu
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt düzenleyicisinin hızlı moduyla tek pencerede kısa dikey video oluşturun

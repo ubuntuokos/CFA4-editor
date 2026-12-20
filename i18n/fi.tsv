@@ -6252,3 +6252,6 @@ export.summary	Low	matala
 	Invert Matte	Käännä maski
 	Ripple	Väreily
 	Ripple Center	Väreilyn keskipiste
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Lyhytvideoiden tekijä
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Tee lyhyt pystyvideo yhdessä ikkunassa CFA4 Qt -editorin pikatilassa

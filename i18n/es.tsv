@@ -6257,3 +6257,6 @@
 	Matte Feather	Suavizado de la máscara
 	Stretch Matte to Fit	Ajustar la máscara al tamaño
 	Invert Matte	Invertir máscara
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Creador de vídeos cortos
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Crea un vídeo vertical corto en una sola ventana con el modo rápido del editor CFA4 Qt
