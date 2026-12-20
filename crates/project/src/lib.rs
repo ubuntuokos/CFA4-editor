@@ -58,6 +58,9 @@ pub use narration::{Narration, VocalPitch};
 pub use shared::Shared;
 pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
+/// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
+/// type lives in one place.
+pub use cfa4_camera_core as camera;
 
 macro_rules! id_type {
     ($name:ident) => {
@@ -1434,6 +1437,10 @@ pub struct Project {
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// Cameras (CFA4-CAMERA-INTELLIGENCE-001 F1; Camera Entity, pose, calibration, ...).
+    /// Schema v21. Additive: missing in old projects, defaults to empty.
+    #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
+    pub camera: camera::CameraProject,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1544,6 +1551,7 @@ impl Project {
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            camera: camera::CameraProject::default(),
         }
     }
 
@@ -1583,6 +1591,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {

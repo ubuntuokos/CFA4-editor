@@ -107,6 +107,7 @@ pub mod remix;
 pub mod render_events;
 pub mod render_job;
 pub mod scene3d;
+pub mod camera;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
