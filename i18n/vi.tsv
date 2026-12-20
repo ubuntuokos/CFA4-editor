@@ -6262,3 +6262,6 @@ export.summary	Low	thấp
 	Short password: use at least 12 characters.	Mật khẩu ngắn: hãy dùng ít nhất 12 ký tự.
 	Enter a password.	Hãy nhập mật khẩu.
 	The passwords do not match.	Hai mật khẩu không khớp.
+	Import pack…	Nhập gói…
+	Open a recipe folder first; the pack is unpacked into it.	Hãy mở thư mục công thức trước; gói sẽ được giải nén vào đó.
+	{n} files unpacked into {dest}.	Đã giải nén {n} tệp vào {dest}.

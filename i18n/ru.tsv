@@ -6245,3 +6245,6 @@
 	Short password: use at least 12 characters.	Короткий пароль: используйте не менее 12 символов.
 	Enter a password.	Введите пароль.
 	The passwords do not match.	Пароли не совпадают.
+	Import pack…	Импортировать пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Сначала откройте папку рецептов: пакет будет распакован в неё.
+	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.

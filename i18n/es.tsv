@@ -6269,3 +6269,6 @@
 	Short password: use at least 12 characters.	Contraseña corta: use al menos 12 caracteres.
 	Enter a password.	Escriba una contraseña.
 	The passwords do not match.	Las contraseñas no coinciden.
+	Import pack…	Importar paquete…
+	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
+	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.

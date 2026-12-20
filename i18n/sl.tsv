@@ -6265,3 +6265,6 @@ export.summary	Low	nizka
 	Short password: use at least 12 characters.	Kratko geslo: uporabite vsaj 12 znakov.
 	Enter a password.	Vnesite geslo.
 	The passwords do not match.	Gesli se ne ujemata.
+	Import pack…	Uvozi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Najprej odprite mapo z recepti; paket se razpakira vanjo.
+	{n} files unpacked into {dest}.	{n} datotek razpakiranih v {dest}.

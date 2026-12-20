@@ -6268,3 +6268,6 @@
 	Short password: use at least 12 characters.	Mot de passe court : utilisez au moins 12 caractères.
 	Enter a password.	Saisissez un mot de passe.
 	The passwords do not match.	Les mots de passe ne correspondent pas.
+	Import pack…	Importer un pack…
+	Open a recipe folder first; the pack is unpacked into it.	Ouvrez d’abord un dossier de recettes ; le pack y est décompressé.
+	{n} files unpacked into {dest}.	{n} fichiers décompressés dans {dest}.

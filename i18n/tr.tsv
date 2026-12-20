@@ -6263,3 +6263,6 @@ export.summary	Low	düşük
 	Short password: use at least 12 characters.	Kısa parola: en az 12 karakter kullanın.
 	Enter a password.	Bir parola girin.
 	The passwords do not match.	Parolalar eşleşmiyor.
+	Import pack…	Paketi içe aktar…
+	Open a recipe folder first; the pack is unpacked into it.	Önce bir tarif klasörü açın; paket onun içine çıkarılır.
+	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.

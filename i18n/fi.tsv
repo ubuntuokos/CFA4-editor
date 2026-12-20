@@ -6264,3 +6264,6 @@ export.summary	Low	matala
 	Short password: use at least 12 characters.	Lyhyt salasana: käytä vähintään 12 merkkiä.
 	Enter a password.	Anna salasana.
 	The passwords do not match.	Salasanat eivät täsmää.
+	Import pack…	Tuo paketti…
+	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
+	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.

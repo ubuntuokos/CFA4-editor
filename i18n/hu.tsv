@@ -6565,3 +6565,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Short password: use at least 12 characters.	Rövid jelszó: legalább 12 karaktert használjon.
 	Enter a password.	Adjon meg egy jelszót.
 	The passwords do not match.	A két jelszó nem egyezik.
+	Import pack…	Csomag importálása…
+	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
+	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.

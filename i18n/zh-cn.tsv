@@ -6261,3 +6261,6 @@
 	Short password: use at least 12 characters.	密码过短：请使用至少 12 个字符。
 	Enter a password.	请输入密码。
 	The passwords do not match.	两次输入的密码不一致。
+	Import pack…	导入包…
+	Open a recipe folder first; the pack is unpacked into it.	请先打开配方文件夹；包会解压到其中。
+	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。

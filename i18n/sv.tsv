@@ -6264,3 +6264,6 @@ export.summary	Low	låg
 	Short password: use at least 12 characters.	Kort lösenord: använd minst 12 tecken.
 	Enter a password.	Ange ett lösenord.
 	The passwords do not match.	Lösenorden stämmer inte överens.
+	Import pack…	Importera paket…
+	Open a recipe folder first; the pack is unpacked into it.	Öppna först en receptmapp; paketet packas upp i den.
+	{n} files unpacked into {dest}.	{n} filer uppackade i {dest}.

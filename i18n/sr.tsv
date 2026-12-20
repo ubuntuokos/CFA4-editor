@@ -6262,3 +6262,6 @@ export.summary	Low	низак
 	Short password: use at least 12 characters.	Кратка лозинка: употребите најмање 12 знакова.
 	Enter a password.	Унесите лозинку.
 	The passwords do not match.	Лозинке се не подударају.
+	Import pack…	Увези пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Прво отворите фасциклу са рецептима; пакет се распакује у њу.
+	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.

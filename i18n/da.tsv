@@ -6264,3 +6264,6 @@ export.summary	Low	lav
 	Short password: use at least 12 characters.	Kort adgangskode: brug mindst 12 tegn.
 	Enter a password.	Indtast en adgangskode.
 	The passwords do not match.	Adgangskoderne er ikke ens.
+	Import pack…	Importér pakke…
+	Open a recipe folder first; the pack is unpacked into it.	Åbn først en opskriftsmappe; pakken pakkes ud i den.
+	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.

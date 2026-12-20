@@ -6270,3 +6270,6 @@
 	Short password: use at least 12 characters.	Kata sandi pendek: gunakan minimal 12 karakter.
 	Enter a password.	Masukkan kata sandi.
 	The passwords do not match.	Kata sandi tidak cocok.
+	Import pack…	Impor paket…
+	Open a recipe folder first; the pack is unpacked into it.	Buka folder resep terlebih dahulu; paket diekstrak ke dalamnya.
+	{n} files unpacked into {dest}.	{n} berkas diekstrak ke {dest}.

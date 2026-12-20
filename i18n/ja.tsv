@@ -6271,3 +6271,6 @@
 	Short password: use at least 12 characters.	短いパスワード: 12 文字以上を使用してください。
 	Enter a password.	パスワードを入力してください。
 	The passwords do not match.	パスワードが一致しません。
+	Import pack…	パックをインポート…
+	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
+	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。

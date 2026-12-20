@@ -6224,3 +6224,6 @@ export.summary	Low	తక్కువ
 	Short password: use at least 12 characters.	చిన్న పాస్‌వర్డ్: కనీసం 12 అక్షరాలు ఉపయోగించండి.
 	Enter a password.	పాస్‌వర్డ్ నమోదు చేయండి.
 	The passwords do not match.	పాస్‌వర్డ్‌లు సరిపోలడం లేదు.
+	Import pack…	ప్యాక్ దిగుమతి చేయండి…
+	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
+	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.

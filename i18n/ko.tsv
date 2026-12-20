@@ -6256,3 +6256,6 @@
 	Short password: use at least 12 characters.	짧은 암호: 12자 이상을 사용하세요.
 	Enter a password.	암호를 입력하세요.
 	The passwords do not match.	암호가 일치하지 않습니다.
+	Import pack…	팩 가져오기…
+	Open a recipe folder first; the pack is unpacked into it.	먼저 레시피 폴더를 여세요. 팩은 그 안에 압축 해제됩니다.
+	{n} files unpacked into {dest}.	파일 {n}개를 {dest}에 압축 해제했습니다.

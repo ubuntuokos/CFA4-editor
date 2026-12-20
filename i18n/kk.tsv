@@ -6264,3 +6264,6 @@ export.summary	Low	төмен
 	Short password: use at least 12 characters.	Қысқа құпиясөз: кемінде 12 таңба қолданыңыз.
 	Enter a password.	Құпиясөзді енгізіңіз.
 	The passwords do not match.	Құпиясөздер сәйкес келмейді.
+	Import pack…	Пакетті импорттау…
+	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
+	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.

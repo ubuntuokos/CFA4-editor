@@ -6262,3 +6262,6 @@ export.summary	Low	niska
 	Short password: use at least 12 characters.	Krótkie hasło: użyj co najmniej 12 znaków.
 	Enter a password.	Wpisz hasło.
 	The passwords do not match.	Hasła nie są zgodne.
+	Import pack…	Importuj pakiet…
+	Open a recipe folder first; the pack is unpacked into it.	Najpierw otwórz folder z przepisami; pakiet zostanie w nim rozpakowany.
+	{n} files unpacked into {dest}.	Rozpakowano pliki: {n} do {dest}.

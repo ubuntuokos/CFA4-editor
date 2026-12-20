@@ -6265,3 +6265,6 @@ export.summary	Low	დაბალი
 	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
 	Enter a password.	შეიყვანეთ პაროლი.
 	The passwords do not match.	პაროლები არ ემთხვევა.
+	Import pack…	პაკეტის იმპორტი…
+	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
+	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.

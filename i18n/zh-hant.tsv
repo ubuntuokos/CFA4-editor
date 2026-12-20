@@ -6261,3 +6261,6 @@ export.summary	Low	低
 	Short password: use at least 12 characters.	密碼過短：請使用至少 12 個字元。
 	Enter a password.	請輸入密碼。
 	The passwords do not match.	兩次輸入的密碼不一致。
+	Import pack…	匯入套件…
+	Open a recipe folder first; the pack is unpacked into it.	請先開啟配方資料夾；套件會解壓縮到其中。
+	{n} files unpacked into {dest}.	已將 {n} 個檔案解壓縮到 {dest}。

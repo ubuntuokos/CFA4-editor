@@ -6262,3 +6262,6 @@ export.summary	Low	laag
 	Short password: use at least 12 characters.	Kort wachtwoord: gebruik minstens 12 tekens.
 	Enter a password.	Voer een wachtwoord in.
 	The passwords do not match.	De wachtwoorden komen niet overeen.
+	Import pack…	Pakket importeren…
+	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
+	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.

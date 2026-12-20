@@ -6264,3 +6264,6 @@ export.summary	Low	madal
 	Short password: use at least 12 characters.	Lühike parool: kasuta vähemalt 12 märki.
 	Enter a password.	Sisesta parool.
 	The passwords do not match.	Paroolid ei klapi.
+	Import pack…	Impordi pakett…
+	Open a recipe folder first; the pack is unpacked into it.	Avage esmalt retseptikaust; pakett pakitakse sinna lahti.
+	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.
