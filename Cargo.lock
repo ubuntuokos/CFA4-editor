@@ -2447,6 +2447,7 @@ dependencies = [
  "cfa4-bitstream",
  "cfa4-testkit",
  "ctr",
+ "getrandom 0.4.3",
  "proptest",
  "serde_json",
  "thiserror 2.0.21",
