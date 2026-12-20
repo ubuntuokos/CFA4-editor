@@ -4842,6 +4842,32 @@ def test_lumetri_white_balance_selector_arms_and_lets_go(app):
     assert not btn.isChecked() and panel.wb_target is None and len(armed) == count
 
 
+def test_lumetri_lut_export_button_sends_lut_export(app, monkeypatch):
+    """Each Lumetri LUT row has an Export… button (``lumetri.<key>.export``): off for None/Browse…,
+    on for a library or built-in LUT, and it sends ``lut.export`` with the format the file name or
+    the chosen filter names (SG-U1, GAP-002 2.3)."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    luts = {"input": [{"ref": "", "name": "None"}, {"ref": "builtin:x", "name": "X"}], "look": []}
+    panel.set_state({"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": luts})
+    btn = panel.export_buttons["input_lut"]
+    assert btn.objectName() == "lumetri.input_lut.export" and not btn.isEnabled()
+    panel.set_state({"clip": 7, "effect": 0, "params": {"input_lut": {"value": "builtin:x"}}, "luts": luts})
+    assert btn.isEnabled() and not panel.export_buttons["look_lut"].isEnabled()
+    picks = iter([("/tmp/out.CLF", ""), ("/tmp/plain", "Cube LUT (*.cube)"), ("", "")])
+    monkeypatch.setattr(lm.QFileDialog, "getSaveFileName", lambda *a, **k: next(picks))
+    btn.click()
+    btn.click()
+    btn.click()  # cancelled: nothing is sent
+    assert sent == [
+        ("lut.export", {"lut": "builtin:x", "path": "/tmp/out.CLF", "format": "clf"}),
+        ("lut.export", {"lut": "builtin:x", "path": "/tmp/plain.cube", "format": "cube"}),
+    ]
+
+
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_lumetri_white_balance_selector_sets_temperature_and_tint(app, tmp_path: Path):
     """The armed selector's next click on the Program picture sets Temperature and Tint in one

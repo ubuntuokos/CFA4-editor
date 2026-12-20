@@ -59,7 +59,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("lut.import", "Import LUT…", &[], r#"{"path":str,"name":str?}"#, always, import),
         query("lut.list", "List LUTs", "{}", list),
         spec("lut.remove", "Remove LUT", &[], r#"{"id":str}"#, always, remove),
-        query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"?}"#, export),
+        query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"|"clf"?}"#, export),
         spec("lumetri.setInputLut", "Set Input LUT", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
             set_lut(s, p, "input_lut")
         }),
@@ -160,6 +160,12 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
         Some(o) => return Err(bad("lut.export", format!("unknown format `{o}`"))),
         None => LutFormat::from_path(path).unwrap_or(LutFormat::Cube),
     };
+    // An explicit `format` must agree with a known file extension (a `.clf` file holding cube text is a trap).
+    if let Some(by_ext) = LutFormat::from_path(path)
+        && by_ext != fmt
+    {
+        return Err(bad("lut.export", format!("`format` does not match the file extension of `{path}`")));
+    }
     let text = match fmt {
         LutFormat::Cube => lut.to_cube(),
         LutFormat::ThreeDl => lut.to_3dl().map_err(|e| bad("lut.export", e))?,

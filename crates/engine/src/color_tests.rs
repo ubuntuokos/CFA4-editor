@@ -93,7 +93,7 @@ fn import_lut_set_input_and_look_then_undo() {
 #[test]
 fn export_builtin_and_library_luts() {
     let mut s = demo();
-    for (fmt, ext) in [("cube", "cube"), ("3dl", "3dl")] {
+    for (fmt, ext) in [("cube", "cube"), ("3dl", "3dl"), ("clf", "clf")] {
         let path = tmp(&format!("slog3.{ext}"));
         s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": fmt})).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
@@ -108,10 +108,10 @@ fn export_builtin_and_library_luts() {
         assert!(r["ref"].as_str().unwrap().starts_with("lib:"));
         let _ = std::fs::remove_file(&path);
     }
-    assert_eq!(s.project.luts.len(), 2);
+    assert_eq!(s.project.luts.len(), 3);
     let id = s.project.luts[0].id.clone();
     s.execute("lut.remove", json!({"id": id})).unwrap();
-    assert_eq!(s.project.luts.len(), 1);
+    assert_eq!(s.project.luts.len(), 2);
     assert!(s.execute("lut.import", json!({"path": "/nonexistent.cube"})).is_err());
 }
 
@@ -277,4 +277,37 @@ fn hdr_lumetri_and_mastering_metadata_through_commands() {
     let item = it.item;
     let r = s.execute("media.colorInfo", json!({"item": item.0})).unwrap();
     assert!(r["hdrMetadata"].is_null() && r["toneMapPeakNits"].is_null(), "{r}");
+}
+
+#[test]
+fn export_format_must_match_the_file_extension() {
+    let mut s = demo();
+    let path = tmp("mismatch.clf");
+    let r = s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": "cube"}));
+    assert!(r.is_err(), "a cube body in a .clf file must be refused");
+    assert!(!std::path::Path::new(&path).exists());
+    assert!(s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": path, "format": "bogus"})).is_err());
+    // without `format` the extension decides
+    let ok = tmp("by-extension.clf");
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": ok})).unwrap();
+    let text = std::fs::read_to_string(&ok).unwrap();
+    assert!(text.contains("ProcessList"), "{text}");
+    let _ = std::fs::remove_file(&ok);
+}
+
+#[test]
+fn cube_to_clf_to_cube_is_stable() {
+    let mut s = demo();
+    let (a, b, c) = (tmp("rt-a.cube"), tmp("rt-b.clf"), tmp("rt-c.cube"));
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": a})).unwrap();
+    let r = s.execute("lut.import", json!({"path": a})).unwrap();
+    let lib = r["ref"].as_str().unwrap().to_string();
+    s.execute("lut.export", json!({"lut": lib, "path": b})).unwrap();
+    let r = s.execute("lut.import", json!({"path": b})).unwrap();
+    let lib = r["ref"].as_str().unwrap().to_string();
+    s.execute("lut.export", json!({"lut": lib, "path": c})).unwrap();
+    assert_eq!(std::fs::read_to_string(&a).unwrap(), std::fs::read_to_string(&c).unwrap());
+    for p in [a, b, c] {
+        let _ = std::fs::remove_file(p);
+    }
 }

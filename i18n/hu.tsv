@@ -6540,3 +6540,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.
 	Time Displacement	Időeltolás-térkép
 	Max Displacement (seconds)	Legnagyobb eltolás (mp)
+	Export this LUT as a CLF, cube or 3DL file	A LUT exportálása CLF-, cube- vagy 3DL-fájlba
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	LUT exportálása

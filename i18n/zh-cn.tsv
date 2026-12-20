@@ -6236,3 +6236,8 @@
 	Set Caption Style/Layer/Review/Lock	设置字幕样式/图层/审阅/锁定
 	Time Displacement	时间置换
 	Max Displacement (seconds)	最大位移（秒）
+	Export this LUT as a CLF, cube or 3DL file	将此 LUT 导出为 CLF、cube 或 3DL 文件
+	Common LUT Format	通用 LUT 格式（CLF）
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	导出 LUT

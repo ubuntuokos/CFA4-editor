@@ -6244,3 +6244,8 @@
 	Set Caption Style/Layer/Review/Lock	Definir estilo/capa/revisión/bloqueo del subtítulo
 	Time Displacement	Desplazamiento temporal
 	Max Displacement (seconds)	Desplazamiento máximo (segundos)
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como archivo CLF, cube o 3DL
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	LUT cube
+	3DL LUT	LUT 3DL
+	Export LUT	Exportar LUT
