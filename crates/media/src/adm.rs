@@ -92,6 +92,33 @@ fn text(field: &[u8], what: &str, ok: fn(&[u8]) -> bool, nul_allowed: bool) -> R
 }
 
 impl Chna {
+    /// Swaps the tracks `a` and `b` (1-based `trackIndex`): every structure on `a` moves to `b`
+    /// and the other way round, so the objects exchange tracks while the audio stays as it is.
+    /// Returns how many structures moved; an error when a track is 0, beyond `numTracks`, equal to
+    /// the other, or when no structure uses either of them.
+    pub fn swap_tracks(&mut self, a: u16, b: u16) -> Result<usize> {
+        if a == 0 || b == 0 || a == b {
+            return Err(bad(format_args!("tracks {a} and {b}: two different tracks from 1 are needed")));
+        }
+        if a > self.num_tracks || b > self.num_tracks {
+            return Err(bad(format_args!("tracks {a} and {b}: the file has {} tracks", self.num_tracks)));
+        }
+        let mut moved = 0usize;
+        for e in &mut self.entries {
+            if e.track_index == a {
+                e.track_index = b;
+                moved += 1;
+            } else if e.track_index == b {
+                e.track_index = a;
+                moved += 1;
+            }
+        }
+        if moved == 0 {
+            return Err(bad(format_args!("tracks {a} and {b}: no object is assigned to either")));
+        }
+        Ok(moved)
+    }
+
     /// Parse the body of a `chna` chunk (without the 8-byte chunk header).
     pub fn parse(body: &[u8]) -> Result<Self> {
         if body.len() < 4 || !(body.len() - 4).is_multiple_of(ENTRY) {
@@ -166,6 +193,11 @@ impl Chna {
 
 fn le32(b: &[u8], o: usize) -> u32 {
     b.get(o..o + 4).and_then(|s| s.try_into().ok()).map_or(0, u32::from_le_bytes)
+}
+
+/// [`read`] over a file already in memory.
+pub fn read_slice(wav: &[u8]) -> Result<AdmMetadata> {
+    read(&crate::reader::MemReader(std::sync::Arc::from(wav)))
 }
 
 /// Read the ADM chunks of the WAV file behind `reader`; absent chunks are `None`. A file without
@@ -337,6 +369,21 @@ mod tests {
     use super::*;
     use crate::reader::MemReader;
     use std::sync::Arc;
+
+    #[test]
+    fn swap_tracks_exchanges_objects_and_rejects_bad_input() {
+        let e = |t: u16, u: &str| ChnaEntry { track_index: t, uid: u.into(), track_ref: "AT_00010001_01".into(), pack_ref: "AP_00010001".into() };
+        let mut c = Chna { num_tracks: 3, entries: vec![e(1, "ATU_00000001"), e(2, "ATU_00000002"), e(2, "ATU_00000003")], spare: 1 };
+        assert_eq!(c.swap_tracks(1, 2).unwrap(), 3);
+        let t: Vec<u16> = c.entries.iter().map(|x| x.track_index).collect();
+        assert_eq!(t, [2, 1, 1]);
+        assert!(Chna::parse(&c.to_bytes().unwrap()).is_ok());
+        for (a, b) in [(0, 1), (1, 1), (1, 4), (4, 1), (3, 1 + 2)] {
+            assert!(c.clone().swap_tracks(a, b).is_err(), "{a},{b}");
+        }
+        let mut d = Chna { num_tracks: 3, entries: vec![e(1, "ATU_00000001")], spare: 0 };
+        assert!(d.swap_tracks(2, 3).is_err(), "no object on either track");
+    }
 
     fn wav() -> Vec<u8> {
         let mut v = b"RIFF\0\0\0\0WAVE".to_vec();

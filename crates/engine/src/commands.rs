@@ -4110,6 +4110,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::relink::commands());
     v.extend(crate::kdm::commands());
     v.extend(crate::atrac_convert::commands());
+    v.extend(crate::adm_swap::commands());
     v.extend(crate::dcpomatic::commands());
     v.extend(crate::proxies::commands());
     v.extend(crate::camera_proxies::commands());

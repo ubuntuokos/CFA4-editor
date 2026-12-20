@@ -6540,3 +6540,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.
 	Time Displacement	Időeltolás-térkép
 	Max Displacement (seconds)	Legnagyobb eltolás (mp)
+	Swap ADM Tracks	ADM-sávok cseréje
+	Swap ADM Tracks…	ADM-sávok cseréje…
+	ADM file:	ADM-fájl:
+	First track:	Első sáv:
+	Second track:	Második sáv:
+	Objects (track: UID, format, pack):	Objektumok (sáv: UID, formátum, csomag):
+	{n} tracks, {m} objects	{n} sáv, {m} objektum
+	Choose two different tracks.	Válasszon két különböző sávot.
+	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
+	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
