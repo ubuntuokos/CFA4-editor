@@ -6,7 +6,7 @@ Runs as a Claude Code `PreToolUse` hook on Bash (`.claude/settings.json`). It re
 splits the command line into commands (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline), looks at the
 program of each command (wrappers, `then`, `do` cannot hide it), into `sh -c '...'`, `eval` and `$(...)` and blocks, with the reason on stderr (exit 2):
 
-* a merge into the repository: `gh pr merge`, a write to a `/pulls/N/merge`, `/merges` or `/auto_merge`
+* a merge into the repository: `gh pr merge`, a write to a `/pulls/N/merge`, `/pulls/N/merge-async`, `/pulls/N/ccr/auto_merge` or `/merges`
   endpoint (`gh api`, `curl`, `wget`);
 * a `git push` whose target is `main` or `master`, also an implicit one (a bare `git push`, `HEAD`) and
   `--all` / `--mirror` (AGENTS.md R1.7: only the merge host merges);
@@ -49,7 +49,7 @@ GH_API_VALUE_OPTS = {
 }  # fmt: skip
 GH_API_FIELD_OPTS = {"-f", "--raw-field", "-F", "--field", "--input"}
 CURL_DATA = re.compile(r"^(-d|--data(-\w+)?|--json|-F|--form|-T|--upload-file)$")
-MERGE_ENDPOINT = re.compile(r"/(pulls/\d+/(merge|ccr/auto_merge)|merges)(\?.*)?$")
+MERGE_ENDPOINT = re.compile(r"/(pulls/\d+/(merge(-async)?|ccr/auto_merge)|merges)(\?.*)?$")
 GATE_ENDPOINT = re.compile(r"(branches/[^/\s]+/protection|/rulesets?)(/|\?|$)")
 
 
@@ -164,9 +164,9 @@ def _http(args: list[str]) -> tuple[str, list[str]]:
     data = False
     urls: list[str] = []
     for index, arg in enumerate(args):
-        if arg in {"-X", "--request"} and index + 1 < len(args):
+        if arg in {"-X", "--request", "--method"} and index + 1 < len(args):
             method = args[index + 1]
-        elif arg.startswith("--request="):
+        elif arg.startswith(("--request=", "--method=")):
             method = arg.split("=", 1)[1]
         elif arg.startswith("-X") and len(arg) > 2 and not arg.startswith("--"):
             method = arg[2:]
@@ -233,7 +233,14 @@ def _gh_problem(args: list[str], merge_host: bool) -> str | None:
     return None
 
 
-CONTROL = {"then", "do", "else", "elif", "!", "{", "}", "if", "while", "until", "time", "builtin", "exec", "command"}
+CONTROL = {"then", "do", "else", "elif", "!", "{", "}", "if", "while", "until"}
+# Words that run the next command and may take options of their own (`time -p`, `exec -a name`, `command --`).
+PREFIX_OPTS: dict[str, set[str]] = {
+    "time": {"-f", "--format", "-o", "--output"},
+    "exec": {"-a"},
+    "command": set(),
+    "builtin": set(),
+}
 # Wrappers that run the next command, with the options that take an operand (the operand is not the program).
 WRAPPERS: dict[str, set[str]] = {
     "sudo": {"-u", "-g", "-C", "-h", "-p", "-U", "-D", "-R", "-T", "-r", "-t"},
@@ -246,25 +253,39 @@ WRAPPERS: dict[str, set[str]] = {
     "stdbuf": {"-i", "-o", "-e"},
     "timeout": {"-s", "-k", "--signal", "--kill-after"},
     "xargs": {"-n", "-I", "-P", "-L", "-d", "-E", "-s", "-a", "--max-args", "--max-procs"},
+    **PREFIX_OPTS,
 }  # fmt: skip
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+REDIRECT_ALONE = re.compile(r"^\d*(>>?|<<?<?|>\||<>|&>>?)$")
+REDIRECT_WITH_TARGET = re.compile(r"^\d*(>>?|<<?<?|>\||<>|&>>?)\S")
 
 
 def _program_index(words: list[str]) -> int | None:
-    """Where the program of a command is: past shell control words (`then`, `do`), variable assignments and
-    wrappers with their options (`sudo -u root`, `timeout 5`). The words after the program are its arguments,
-    so `printf '%s' gh pr merge` is not a merge, while `then sudo -u root gh pr merge` is."""
+    """Where the program of a command is: past shell control words (`then`, `do`), variable assignments,
+    leading redirections (`2>log gh ...`) and wrappers with their options (`sudo -u root`, `timeout 5`,
+    `command --`). The words after the program are its arguments, so `printf '%s' gh pr merge` is not a
+    merge, while `then sudo -u root gh pr merge` is. `command -v gh` only looks the program up: None."""
     i = 0
     while i < len(words):
         word = words[i]
         base = os.path.basename(word)
         if word in CONTROL or ASSIGNMENT.match(word):
             i += 1
+        elif REDIRECT_ALONE.match(word):
+            i += 2
+        elif REDIRECT_WITH_TARGET.match(word):
+            i += 1
         elif base in WRAPPERS:
             value_opts = WRAPPERS[base]
             i += 1
             while i < len(words) and words[i].startswith("-"):
-                i += 2 if words[i] in value_opts else 1
+                opt = words[i]
+                if opt == "--":
+                    i += 1
+                    break
+                if base == "command" and opt in {"-v", "-V"}:
+                    return None
+                i += 2 if opt in value_opts else 1
             if base == "timeout":
                 i += 1  # the duration
         else:
@@ -313,11 +334,23 @@ def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> s
     return None
 
 
-def _substitution_bodies(command: str) -> list[str]:
-    """The text of every `$(...)` and backtick substitution in the raw command line, also inside double
-    quotes (where the shell still runs them). Single-quoted text is literal and skipped."""
-    bodies: list[str] = []
-    i, n = 0, len(command)
+def _backtick_end(command: str, i: int) -> int:
+    """Index of the backtick that closes the one opened just before `i` (len(command) when none)."""
+    n = len(command)
+    while i < n:
+        if command[i] == "\\":
+            i += 2
+        elif command[i] == "`":
+            return i
+        else:
+            i += 1
+    return n
+
+
+def _sub_end(command: str, i: int) -> int:
+    """Index of the `)` that closes the `$(` opened just before `i` (len(command) when none). Quotes,
+    escapes and nested substitutions are followed, so a `)` in a quoted argument does not end it."""
+    n = len(command)
     while i < n:
         char = command[i]
         if char == "\\":
@@ -325,16 +358,60 @@ def _substitution_bodies(command: str) -> list[str]:
         elif char == "'":
             end = command.find("'", i + 1)
             i = n if end < 0 else end + 1
+        elif char == '"':
+            i = _dq_end(command, i + 1) + 1
         elif char == "$" and command.startswith("$(", i):
-            level, j = 1, i + 2
-            while j < n and level:
-                level += {"(": 1, ")": -1}.get(command[j], 0)
-                j += 1
-            bodies.append(command[i + 2 : j - 1 if level == 0 else j])
-            i += 2  # the body itself is scanned again for nested substitutions by the caller's recursion
+            i = _sub_end(command, i + 2) + 1
         elif char == "`":
-            end = command.find("`", i + 1)
-            end = n if end < 0 else end
+            i = _backtick_end(command, i + 1) + 1
+        elif char == ")":
+            return i
+        else:
+            i += 1
+    return n
+
+
+def _dq_end(command: str, i: int) -> int:
+    """Index of the `"` that closes the double quote opened just before `i` (len(command) when none)."""
+    n = len(command)
+    while i < n:
+        char = command[i]
+        if char == "\\":
+            i += 2
+        elif char == '"':
+            return i
+        elif char == "$" and command.startswith("$(", i):
+            i = _sub_end(command, i + 2) + 1
+        elif char == "`":
+            i = _backtick_end(command, i + 1) + 1
+        else:
+            i += 1
+    return n
+
+
+def _substitution_bodies(command: str) -> list[str]:
+    """The text of the outermost `$(...)` and backtick substitutions of the raw command line, also inside
+    double quotes (where the shell still runs them). Single-quoted text is literal. The substitutions
+    inside a body are found when the body is scanned itself."""
+    bodies: list[str] = []
+    i, n = 0, len(command)
+    in_dq = False
+    while i < n:
+        char = command[i]
+        if char == "\\":
+            i += 2
+        elif char == '"':
+            in_dq = not in_dq
+            i += 1
+        elif char == "'" and not in_dq:
+            end = command.find("'", i + 1)
+            i = n if end < 0 else end + 1
+        elif char == "$" and command.startswith("$(", i):
+            end = _sub_end(command, i + 2)
+            bodies.append(command[i + 2 : end])
+            i = end + 1
+        elif char == "`":
+            end = _backtick_end(command, i + 1)
             bodies.append(command[i + 1 : end])
             i = end + 1
         else:
@@ -364,7 +441,10 @@ def _scan(command: str, merge_host: bool, cwd: str | None, depth: int) -> str | 
 
 def violation(command: str, merge_host: bool, cwd: str | None = None) -> str | None:
     """The reason the command must be stopped, or None when it may run."""
-    return _scan(command, merge_host, cwd, 0)
+    try:
+        return _scan(command, merge_host, cwd, 0)
+    except RecursionError:
+        return TOO_DEEP
 
 
 def main() -> int:

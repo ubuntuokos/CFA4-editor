@@ -18,6 +18,16 @@ sys.modules[_spec.name] = GUARD
 _spec.loader.exec_module(GUARD)
 
 BLOCKED = [
+    "command -- gh pr merge 1",
+    "exec -- gh pr merge 1",
+    "time -p gh pr merge 1",
+    "exec -a x gh pr merge 1",
+    "wget --method=PUT https://api.github.com/repos/o/r/pulls/1/merge",
+    "gh api -X PUT repos/o/r/pulls/5/merge-async",
+    "2>/tmp/m.log gh pr merge 1",
+    "> /tmp/m.log gh pr merge 1",
+    'echo "don\'t $(gh pr merge 1)"',
+    "echo \"$(printf '%s' ')'; gh pr merge 1)\"",
     "if true; then gh pr merge 1; fi",
     "for i in 1; do git push origin main; done",
     "echo ok # comment\ngh pr merge 1",
@@ -77,6 +87,9 @@ BLOCKED = [
     "if true; then sudo -u root gh pr merge 1; fi",
 ]
 ALLOWED = [
+    "command -v gh",
+    "echo \"'\" '$(gh pr merge 1)'",
+    "wget --method=GET https://api.github.com/repos/o/r/pulls/1/merge",
     "git commit --allow-empty -m '-n'",
     "git commit -m '-n' --allow-empty",
     "gh api -X GET repos/o/r/rulesets -fper_page=100",
