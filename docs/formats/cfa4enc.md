@@ -41,3 +41,10 @@ A reader takes the final chunk to be the one that runs to the end of the file (1
 ## Test vector (the chunk layer)
 
 Key 32 × `09`, header with 8 KiB / 1 pass / 1 lane, salt 16 × `07`, nonce prefix `01 02 03 04 05 06 07`; the one chunk `CFA4 test vector` (the last, number 0) seals to `c62a5d424c2a57e30180b8f4264fc20f970ff0116607b4d0b67e154455179e3e` (computed with an independent AES-GCM, Python `cryptography`). The header is `43464134454e43310101100000080000000100000001000000070707070707070707070707070707070102030405060700` in hex.
+
+## Reading and decrypting on the command line
+
+- `cfa4-cli decrypt <in.cfa4enc> --password-file <file> [--out <file>] [--force]` writes the plain file (private staged file, then rename; nothing is left behind on failure; an existing output needs `--force`).
+- `cfa4-cli encrypt <in> --password-file <file> [--out <file.cfa4enc>] [--force]` protects a file; the input is kept.
+- `cfa4-cli probe <file.cfa4enc> --password-file <file>` and `cfa4_media::encrypted::open_path` read the media straight from the decrypted stream in memory; no unencrypted copy is written to disk.
+- The password is the first line of the password file; it is never a command-line argument, and is not kept in a project, a log or an error message.

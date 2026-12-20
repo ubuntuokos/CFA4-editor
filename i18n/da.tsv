@@ -6239,3 +6239,14 @@ export.summary	Low	lav
 	Set Caption Style/Layer/Review/Lock	Angiv undertekstens stil/lag/gennemgang/lås
 	Time Displacement	Tidsforskydning
 	Max Displacement (seconds)	Maks. forskydning (sekunder)
+	Mask feather	Maskefjer
+	Mask opacity	Maskeopacitet
+	Mask expansion	Maskeudvidelse
+	Background Blur	Sløring af baggrund
+	Matte Layer	Maskelag
+	Matte From	Maske fra
+	Matte Feather	Maskens blødgøring
+	Stretch Matte to Fit	Stræk maske til at passe
+	Invert Matte	Inverter maske
+	Ripple	Krusninger
+	Ripple Center	Midte af krusninger

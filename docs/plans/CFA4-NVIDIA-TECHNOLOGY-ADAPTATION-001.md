@@ -1,5 +1,7 @@
 # CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001 – optimalizált terv a `main` jelenlegi állapotához – VÉGLEGES 1.1
 
+> **Kanonikus: CFA4-Plans** (`CFA4-NVIDIA-TECHNOLOGY-ADAPTATION-001.md` a tároló gyökerében, 1.3 VÉGLEGES, CFA4-Plans PR #47). Ez a példány másolat (R1.14); az érvényes tartalom a CFA4-Plansban van. Törlése csak István jóváhagyásával.
+
 > **Állapot:** JÓVÁHAGYVA (István, 2026-12-12 03:50, Europe/Budapest: „jóváhagyom véglegesítsd és mehet”), VÉGLEGES 1.0. Az §5 D1–D6 javaslatai a döntések. A jóváhagyott, változatlan tartalom kerül a `main`-re (R1.14a); a gazda olvasztja be (R1.7). **Kód nem módosult.**
 > **1.1 (2026-12-19):** a G4 és G5 csak-dokumentum előtanulmányai (§7, §8) a GPU-mérések elé kerültek (István, 2026-12-18, döntéskártya „Igen, csak dokumentumok”; 2026-12-19: „jóváhagyom véglegesítsd mehet”). A kapuk többi része, a G2/G3 és minden kód- vagy mérési lépés változatlanul a GPU-s méréseken áll.
 > **Dátum:** 2026-12-11 · **Kérte:** István · **Alap:** `CFA4-editor` `main` @ `a2385623` (2026-12-08), `CFA4-AI_modules` `main` @ `f03b2b21`.

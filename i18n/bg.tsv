@@ -6240,3 +6240,14 @@ export.summary	Low	ниско
 	Set Caption Style/Layer/Review/Lock	Задаване на стил/слой/преглед/заключване на надписа
 	Time Displacement	Времево преместване
 	Max Displacement (seconds)	Максимално преместване (секунди)
+	Mask feather	Омекотяване на маската
+	Mask opacity	Непрозрачност на маската
+	Mask expansion	Разширяване на маската
+	Background Blur	Размазване на фона
+	Matte Layer	Слой на маската
+	Matte From	Маска от
+	Matte Feather	Омекотяване на маската
+	Stretch Matte to Fit	Разтягане на маската до побиране
+	Invert Matte	Обръщане на маската
+	Ripple	Вълнички
+	Ripple Center	Център на вълничките

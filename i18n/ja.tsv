@@ -6246,3 +6246,14 @@
 	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定
 	Time Displacement	タイムディスプレイスメント
 	Max Displacement (seconds)	最大変位（秒）
+	Ripple	波紋
+	Ripple Center	波紋の中心
+	Mask feather	マスクの境界のぼかし
+	Mask opacity	マスクの不透明度
+	Mask expansion	マスクの拡張
+	Background Blur	背景ぼかし
+	Matte Layer	マスクレイヤー
+	Matte From	マスクの元
+	Matte Feather	マスクのぼかし
+	Stretch Matte to Fit	マスクを合わせて拡大縮小
+	Invert Matte	マスクを反転

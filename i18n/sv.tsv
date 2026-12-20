@@ -6239,3 +6239,14 @@ export.summary	Low	låg
 	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås
 	Time Displacement	Tidsförskjutning
 	Max Displacement (seconds)	Maximal förskjutning (sekunder)
+	Mask feather	Maskfjäder
+	Mask opacity	Maskopacitet
+	Mask expansion	Maskutvidgning
+	Background Blur	Oskärpa i bakgrunden
+	Matte Layer	Masklager
+	Matte From	Mask från
+	Matte Feather	Mjuka upp masken
+	Stretch Matte to Fit	Sträck masken till passform
+	Invert Matte	Invertera mask
+	Ripple	Krusning
+	Ripple Center	Krusningens mittpunkt

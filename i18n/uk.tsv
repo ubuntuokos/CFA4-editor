@@ -6220,3 +6220,14 @@
 	Set Caption Style/Layer/Review/Lock	Задати стиль/шар/перевірку/блокування субтитру
 	Time Displacement	Часове зміщення
 	Max Displacement (seconds)	Максимальне зміщення (секунди)
+	Mask feather	Розтушовка маски
+	Mask opacity	Непрозорість маски
+	Mask expansion	Розширення маски
+	Background Blur	Розмиття тла
+	Matte Layer	Шар маски
+	Matte From	Маска з
+	Matte Feather	М'якість краю маски
+	Stretch Matte to Fit	Розтягнути маску за розміром
+	Invert Matte	Інвертувати маску
+	Ripple	Брижі
+	Ripple Center	Центр брижів

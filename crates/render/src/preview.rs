@@ -410,6 +410,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "median"
         // M5.11 (multi-pass, multi-frame or analysis effects)
         | "bokeh_blur"
+        | "background_blur"
         | "compound_blur"
         | "focus_blur"
         | "rack_focus"

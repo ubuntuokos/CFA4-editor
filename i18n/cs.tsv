@@ -6237,3 +6237,14 @@ export.summary	Low	nízká
 	Set Caption Style/Layer/Review/Lock	Nastavit styl/vrstvu/kontrolu/zámek titulku
 	Time Displacement	Časový posun
 	Max Displacement (seconds)	Maximální posun (sekundy)
+	Mask feather	Prolnutí masky
+	Mask opacity	Průhlednost masky
+	Mask expansion	Rozšíření masky
+	Background Blur	Rozostření pozadí
+	Matte Layer	Vrstva masky
+	Matte From	Maska z
+	Matte Feather	Změkčení masky
+	Stretch Matte to Fit	Roztáhnout masku na velikost
+	Invert Matte	Invertovat masku
+	Ripple	Vlnky
+	Ripple Center	Střed vlnek

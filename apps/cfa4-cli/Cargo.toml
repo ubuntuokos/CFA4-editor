@@ -40,6 +40,8 @@ cfa4-audio-dsp = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-gpu = { workspace = true }
 cfa4-media = { workspace = true }
+cfa4-crypt = { workspace = true }
+zeroize = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-hrtf = { workspace = true }
 cfa4-codecs = { workspace = true }
@@ -70,6 +72,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan", "gles"] }
 
 [dev-dependencies]
+tempfile = "3.27"
 cfa4-testkit = { workspace = true }
 cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }

@@ -6240,3 +6240,14 @@ export.summary	Low	žema
 	Set Caption Style/Layer/Review/Lock	Nustatyti subtitro stilių/sluoksnį/peržiūrą/užraktą
 	Time Displacement	Laiko poslinkis
 	Max Displacement (seconds)	Didžiausias poslinkis (sekundėmis)
+	Mask feather	Kaukės išblukinimas
+	Mask opacity	Kaukės nepermatomumas
+	Mask expansion	Kaukės išplėtimas
+	Background Blur	Fono suliejimas
+	Matte Layer	Kaukės sluoksnis
+	Matte From	Kaukė iš
+	Matte Feather	Kaukės švelninimas
+	Stretch Matte to Fit	Ištempti kaukę, kad tilptų
+	Invert Matte	Apversti kaukę
+	Ripple	Bangavimas
+	Ripple Center	Bangavimo centras

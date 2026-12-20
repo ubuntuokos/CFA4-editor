@@ -112,3 +112,59 @@ LABEL_RGB: Final[dict[str, str]] = {
     "Purple": "#590db0", "Blue": "#192d94", "Teal": "#1f4d45", "Magenta": "#791c56",
     "Tan": "#6c5b47", "Green": "#295c2d", "Brown": "#583d14", "Yellow": "#6e6628",
 }  # fmt: skip
+
+# --- mixer, meters, Lumetri, effect editor, scopes (DS3c) ---------------------------------------------------------
+# A pair is (dark theme, light theme); ``pick`` chooses by the theme's ``dark`` flag.
+ThemePair = tuple[str, str]
+
+
+def pick(pair: ThemePair, dark: bool) -> str:
+    return pair[0] if dark else pair[1]
+
+
+MIXER_RED: Final = "#d8503f"  # record arm, a level at the ceiling
+MUTE_ON: Final = "#2d9d78"
+SOLO_ON: Final = "#f0f04f"
+SUBMIX_BADGE: Final = "#c8c8c8"  # a submix track's solo-safe diamond
+ON_LIT_SWITCH: Final = "#111111"  # the letter on a lit switch
+FADER_SLOT: Final[ThemePair] = ("#101010", "#c4c4c4")
+FADER_HANDLE: Final[ThemePair] = ("#e0e0e0", "#323232")
+FADER_BED: Final[ThemePair] = ("#2a2a2a", "#cdcdcd")
+HEADROOM_OFF: Final[ThemePair] = ("#303030", "#9b9b9b")
+PAN51_LINE: Final[ThemePair] = ("#606060", "#969696")
+PAN51_BED: Final[ThemePair] = ("#161616", "#c4c4c4")
+PAN51_DOT: Final[ThemePair] = ("#909090", "#646464")
+
+METER_TP_OVER: Final = "#e05040"  # true peak over
+METER_RED: Final = "#e34850"
+METER_YELLOW: Final = SOLO_ON
+METER_DANGER: Final = METER_RED
+
+CURVE_BG: Final = "#161616"
+CURVE_GRID: Final = "#2a2a2a"
+SLIDER_TRACK: Final = "#6e6e6e"
+SLIDER_KNOB: Final = "#b0b0b0"
+SWITCH_OFF: Final = "#555555"
+CURVE_HANDLE_FILL: Final = "#4b4b4b"
+CURVE_LUMA: Final = "#ffffff"
+CURVE_RED: Final = "#e64646"
+CURVE_GREEN: Final = "#50c85a"
+CURVE_BLUE: Final = "#5082fa"
+TEMP_COLD: Final = "#4678e6"  # the temperature slider's gradient
+TEMP_WARM: Final = "#f09632"
+TINT_GREEN: Final = "#3cbe50"  # the tint slider's gradient
+TINT_MAGENTA: Final = "#dc46c8"
+
+RESPONSE_BLUE: Final = "#4da3ff"
+TRANSFER_ORANGE: Final = "#ffb347"
+EQ_BAND_COLOURS: Final = ("#3d6eb4", "#3da06e", "#b49a3d", "#b44f3d")
+
+SCOPE_BG: Final = "#000000"
+SCOPE_GRATICULE: Final = "#2a2a2a"
+SCOPE_LABEL: Final = "#b0b0b0"
+SCOPE_TITLE: Final = "#6e6e6e"
+SCOPE_GRID_FAINT: Final = "#181818"
+SCOPE_GRID: Final = "#282828"
+SCOPE_GRID_STRONG: Final = "#404040"
+SCOPE_HDR_203: Final[RGBA] = (255, 200, 80, 90)  # the 203 nit reference line
+SCOPE_SKIN_LINE: Final[RGBA] = (220, 170, 120, 110)  # the skin-tone line of the vectorscope

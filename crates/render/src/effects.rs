@@ -359,6 +359,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
+        "ripple" => ripple(img, e, cx),
         "motion_tile" => motion_tile(img, e, cx),
         "displacement_map" => displacement_map(img, e, cx),
         "polar_coordinates" => polar_coordinates(img, e, cx),
@@ -1190,6 +1191,46 @@ pub(crate) fn motion_tile(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                 let (sx, sy) = (tx + (fold(u) - 0.5) * tw, ty + (fold(v) - 0.5) * th);
                 if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { [0.0; 4] }
             };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
+}
+
+/// Ripple (B6 H-16, own code): concentric sine displacement about `Ripple Center`. Every pixel is taken
+/// from the layer displaced along the radial direction by `Amplitude * sin(2π r / Wavelength - Phase)`
+/// (pixels, scaled to the working resolution); with a `Radius` above 0 the ripple fades smoothly to nothing
+/// at that distance, with 0 it reaches the whole layer. The centre itself does not move. Bilinear taps,
+/// clamped edges, non-finite values fall back to the identity (R2.4).
+pub(crate) fn ripple(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let amp = fin("amplitude", -1000.0, 1000.0, 0.0) * cx.px_scale;
+    let wave = (fin("wavelength", 2.0, 4000.0, 60.0) * cx.px_scale).max(1.0);
+    let phase = fin("phase", -100000.0, 100000.0, 0.0).to_radians();
+    let radius = fin("radius", 0.0, 8000.0, 0.0) * cx.px_scale;
+    if amp == 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (ox, oy) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let (dx, dy) = (px - ox, py - oy);
+            let r = dx.hypot(dy);
+            let fall = if radius > 0.0 {
+                let t = (1.0 - r / radius).clamp(0.0, 1.0);
+                t * t * (3.0 - 2.0 * t)
+            } else {
+                1.0
+            };
+            let d = amp * fall * (std::f32::consts::TAU * r / wave - phase).sin();
+            let (sx, sy) = if r > 1e-4 { (px + dx / r * d, py + dy / r * d) } else { (px, py) };
+            let out = if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { src.sample_bilinear_clamped(px, py) };
             row[x * 4..x * 4 + 4].copy_from_slice(&out);
         }
     });

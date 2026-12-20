@@ -38,6 +38,7 @@ cfa4-recipe = { workspace = true }
 cfa4-motion = { workspace = true }
 cfa4-style = { workspace = true }
 cfa4-gate = { workspace = true }
+cfa4-pack = { workspace = true }
 cfa4-sfx = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
@@ -47,6 +48,7 @@ cfa4-text = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-export = { workspace = true }
 zeroize = { workspace = true }
+cfa4-crypt = { workspace = true }
 cfa4-atracenc = { workspace = true }
 cfa4-matroska = { workspace = true }
 cfa4-mpegts = { workspace = true }
@@ -88,6 +90,7 @@ sha2 = { workspace = true }
 web-time = "1"
 
 [dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }
 cfa4-testkit = { workspace = true }
 cfa4-h264enc = { workspace = true }

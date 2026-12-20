@@ -11,6 +11,9 @@
 //! Only audited RustCrypto primitives are used; nothing here is a cipher of our own. A forgotten
 //! password cannot be recovered.
 
+mod cenc_key;
+pub use cenc_key::CencKey;
+
 use std::io::{self, Read, Write};
 
 use aes_gcm::Aes256Gcm;
@@ -285,6 +288,14 @@ pub fn decrypt<R: Read, W: Write>(input: R, mut output: W, password: &[u8]) -> R
     }
     output.flush()?;
     Ok(total)
+}
+
+/// The password held by the contents of a password file: the first line, without its line end
+/// (`\n` or `\r\n`). Empty when the file holds no password. Passwords are never taken inline, so they
+/// stay out of command logs and automation state.
+pub fn password_line(raw: &[u8]) -> &[u8] {
+    let line = raw.split(|&b| b == b'\n').next().unwrap_or(&[]);
+    line.strip_suffix(b"\r").unwrap_or(line)
 }
 
 /// Whether `head` (the first bytes of a file) starts like an encrypted file.

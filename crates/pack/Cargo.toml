@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-pack"
+description = "CFA4 content-pack extraction (layer L2): safe unpacking of a zip archive of recipes, styles or sound-effect folders into a fresh directory; path, size, count and link protection, SHA-256 check, nothing is ever executed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate"] }

@@ -6239,3 +6239,14 @@ export.summary	Low	niska
 	Set Caption Style/Layer/Review/Lock	Postavi stil/sloj/pregled/zaključavanje titla
 	Time Displacement	Vremenski pomak
 	Max Displacement (seconds)	Maksimalni pomak (sekunde)
+	Mask feather	Mekoća maske
+	Mask opacity	Neprozirnost maske
+	Mask expansion	Proširenje maske
+	Background Blur	Zamućenje pozadine
+	Matte Layer	Sloj maske
+	Matte From	Maska iz
+	Matte Feather	Omekšavanje maske
+	Stretch Matte to Fit	Razvuci masku do veličine
+	Invert Matte	Obrni masku
+	Ripple	Valovi
+	Ripple Center	Središte valova

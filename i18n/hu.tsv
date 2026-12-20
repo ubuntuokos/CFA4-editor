@@ -6540,3 +6540,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.
 	Time Displacement	Időeltolás-térkép
 	Max Displacement (seconds)	Legnagyobb eltolás (mp)
+	Ripple	Hullámgyűrű
+	Ripple Center	Hullámgyűrű középpontja
+	Mask feather	Maszk lágyítása
+	Mask opacity	Maszk átlátszatlansága
+	Mask expansion	Maszk kiterjesztése
+	Background Blur	Háttér elmosása
+	Matte Layer	Maszkréteg
+	Matte From	Maszk forrása
+	Matte Feather	Maszk lágyítása
+	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
+	Invert Matte	Maszk invertálása

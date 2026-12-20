@@ -922,6 +922,8 @@ mod polar_coordinates_tests;
 #[cfg(test)]
 mod radial_blur_tests;
 #[cfg(test)]
+mod ripple_tests;
+#[cfg(test)]
 mod spill_tests;
 #[cfg(test)]
 mod time_displacement_tests;

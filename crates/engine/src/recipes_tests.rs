@@ -479,6 +479,46 @@ fn a_cubic_bezier_key_becomes_a_native_curve_keyframe() {
     assert!(peak > 1.0, "{peak}");
 }
 
+fn first_mask(s: &Session, id: u64) -> cfa4_project::mask::Mask {
+    clip(s, id).effects.iter().find(|e| e.effect == "opacity").unwrap().masks.first().unwrap().clone()
+}
+
+#[test]
+fn a_mask_recipe_draws_a_mask_and_animates_it() {
+    let steps = json!([
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_shape", "mask": { "shape": "rect", "center": [500.0, 300.0], "size": [400.0, 200.0] } },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 100.0 }, { "at": SEC, "value": 0.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_expansion", "keys": [ { "at": 0, "value": -50.0 }, { "at": SEC, "value": 0.0 } ] }
+    ]);
+    let mut rec = recipe_of("masked", steps);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    let out = s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]]})).unwrap();
+    assert_eq!(out["applied"][0]["keyframes"], 6);
+    let m = first_mask(&s, c[0]);
+    assert_eq!(m.feather.keyframes.len(), 2);
+    assert!((m.feather.keyframes[0].value.as_f64().unwrap() - 100.0).abs() < 1e-9);
+    // opacity 0..1 in the recipe is 0..100 % natively
+    assert!((m.opacity.keyframes[1].value.as_f64().unwrap() - 100.0).abs() < 1e-9);
+    assert!((m.expansion.keyframes[0].value.as_f64().unwrap() + 50.0).abs() < 1e-9);
+    assert_eq!(m.path.value_at(cfa4_time::Tick::ZERO).as_path().map(|p| p.vertices.len()), Some(4));
+    // a second apply reuses the mask (it needs `replace` for the keyframes inside the range)
+    assert!(s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]]})).is_err());
+    s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]], "replace": true})).unwrap();
+    assert_eq!(clip(&s, c[0]).effects.iter().find(|e| e.effect == "opacity").unwrap().masks.len(), 1);
+}
+
+#[test]
+fn animating_a_mask_the_clip_does_not_have_is_refused() {
+    let steps = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 100.0 }, { "at": SEC, "value": 0.0 } ] }]);
+    let mut rec = recipe_of("nomask", steps);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    let e = s.execute("recipe.apply", json!({"recipe": "nomask", "clips": [c[0]]})).unwrap_err();
+    assert!(e.to_string().contains("mask_shape"), "{e}");
+}
+
 #[test]
 fn the_anchor_and_the_shutter_angle_are_native_parameters() {
     let steps = json!([
@@ -548,6 +588,26 @@ fn a_position_path_is_baked_into_native_position_keys() {
     // the preview shows the two axes
     let r = s.execute("recipe.curves", json!({"recipe": "arc"})).unwrap();
     assert_eq!(r["tracks"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn spline_handles_bend_the_baked_path() {
+    let plain = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
+                         "path": { "points": [[100.0, 100.0], [700.0, 100.0]], "ease": "linear" } }]);
+    let mut bent_steps = plain.clone();
+    bent_steps[0]["path"]["handles"] = json!([[0.0, 0.0, 0.0, 400.0], [0.0, 400.0, 0.0, 0.0]]);
+    let mut bent = recipe_of("bent", bent_steps);
+    bent["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![recipe_of("flat", plain), bent]);
+    s.execute("recipe.apply", json!({"recipe": "flat", "clips": [c[0]]})).unwrap();
+    let flat = param(&s, c[0], "motion", "position");
+    assert!(flat.keyframes.iter().all(|k| flat.value_at(k.time).as_vec2().is_some_and(|v| (v.y - 100.0).abs() < 1e-6)), "a straight path stays straight");
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "bent", "clips": [c[0]]})).unwrap();
+    let b = param(&s, c[0], "motion", "position");
+    let (f, l) = (b.value_at(b.keyframes.first().unwrap().time).as_vec2().unwrap(), b.value_at(b.keyframes.last().unwrap().time).as_vec2().unwrap());
+    assert!((f.x - 100.0).abs() < 1e-6 && (l.x - 700.0).abs() < 1e-6, "the ends stay put");
+    assert!(b.keyframes.iter().any(|k| b.value_at(k.time).as_vec2().is_some_and(|v| v.y > 150.0)), "the handles pull the path off the line");
 }
 
 #[test]

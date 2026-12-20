@@ -6240,3 +6240,14 @@ export.summary	Low	დაბალი
 	Set Caption Style/Layer/Review/Lock	სუბტიტრის სტილის/ფენის/შემოწმების/დაბლოკვის დაყენება
 	Time Displacement	დროის წანაცვლება
 	Max Displacement (seconds)	მაქსიმალური წანაცვლება (წამი)
+	Mask feather	ნიღბის დარბილება
+	Mask opacity	ნიღბის გაუმჭვირვალობა
+	Mask expansion	ნიღბის გაფართოება
+	Background Blur	ფონის დაბინდვა
+	Matte Layer	ნიღბის ფენა
+	Matte From	ნიღაბი წყაროდან
+	Matte Feather	ნიღბის დარბილება
+	Stretch Matte to Fit	ნიღბის გაწელვა ზომაზე მისადაგებით
+	Invert Matte	ნიღბის ინვერსია
+	Ripple	ტალღები
+	Ripple Center	ტალღების ცენტრი

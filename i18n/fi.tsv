@@ -6239,3 +6239,14 @@ export.summary	Low	matala
 	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus
 	Time Displacement	Aikasiirtymä
 	Max Displacement (seconds)	Enimmäissiirtymä (sekuntia)
+	Mask feather	Maskin sulkeus
+	Mask opacity	Maskin peittävyys
+	Mask expansion	Maskin laajennus
+	Background Blur	Taustan sumennus
+	Matte Layer	Maskitaso
+	Matte From	Maski lähteestä
+	Matte Feather	Maskin pehmennys
+	Stretch Matte to Fit	Venytä maski sopivaksi
+	Invert Matte	Käännä maski
+	Ripple	Väreily
+	Ripple Center	Väreilyn keskipiste
