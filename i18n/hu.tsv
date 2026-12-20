@@ -6570,3 +6570,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.
 	Background Replace	Háttér cseréje
 	Replacement Layer	Cserélő réteg
+	Swap ADM Tracks	ADM-sávok cseréje
+	Swap ADM Tracks…	ADM-sávok cseréje…
+	ADM file:	ADM-fájl:
+	First track:	Első sáv:
+	Second track:	Második sáv:
+	Objects (track: UID, format, pack):	Objektumok (sáv: UID, formátum, csomag):
+	{n} tracks, {m} objects	{n} sáv, {m} objektum
+	Choose two different tracks.	Válasszon két különböző sávot.
+	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
+	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
