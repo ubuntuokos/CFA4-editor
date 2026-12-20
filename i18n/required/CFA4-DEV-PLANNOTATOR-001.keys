@@ -1,0 +1,48 @@
+# Required interface strings of the CFA4-DEV-PLANNOTATOR-001 project (Plan Review, PLR-F2 WP6: annotations and Compare Versions).
+# Same rules as CFA4-ACCEL-G5.keys: every key is translated in all 32 full catalogs (owner decision 2026-12-19).
+A note stays inside one section.
+Acceptance change
+Accepted
+Add note on selection
+Annotations
+Blocking issue
+Comment {n}: {body}
+Compare versions
+Compare with this version
+Decision
+Deferred
+Dependency
+Missing requirement
+New version: {place}
+Place on selection
+Question
+Resolve
+Risk
+Save comment
+Scope violation
+Select some text first.
+The scope changed: {fields}
+The selection is not in text that can carry a note (tables and quotes can not).
+The selection is too long for a note.
+The two versions have the same content.
+Version {n}: {title}
+Withdraw
+Write a comment first.
+You
+Your comment on the selected text
+added
+answered by the agent
+carried here
+changed
+here
+moved
+needs a new place
+no longer provided
+now provided
+open
+placed by you
+removed
+resolved
+text not found
+too large for a word comparison
+withdrawn
