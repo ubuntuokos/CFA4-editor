@@ -403,9 +403,14 @@ class FourFormatArtifactTests(unittest.TestCase):
 
 
 class RestrictedSbomTests(unittest.TestCase):
-    """SECURITY-001 C6: the SBOM of cfa4-restricted-extras is checked against the pinned FFmpeg."""
+    """SECURITY-001 C6: the SBOM of cfa4-restricted-extras is checked against the pinned FFmpeg
+    and against the content of the packaged files."""
 
-    def sbom(self, drop: str | None = None) -> str:
+    FILE = "opt/cfa4/vvc/bin/h"
+    DOC = "opt/cfa4/ffmpeg-9.1-restricted/share/doc/ffmpeg/BUILDINFO"
+    ACTUAL = {FILE: "0" * 64, DOC: "1" * 64}
+
+    def sbom(self, drop: str | None = None, hashes: dict | None = None) -> str:
         env = {k.strip(): v.strip() for k, _, v in
                (line.partition("=") for line in (audit.ROOT / "packaging/ffmpeg-version.env").read_text().splitlines())}
         components = [
@@ -414,27 +419,93 @@ class RestrictedSbomTests(unittest.TestCase):
             {"bom-ref": "pkg:deb/ubuntu/libx264-165", "name": "x264"},
             {"bom-ref": "pkg:deb/ubuntu/libx265-209", "name": "x265"},
             {"bom-ref": "pkg:generic/vvdec@0", "name": "vvdec"},
-            {"bom-ref": "file:/opt/cfa4/vvc/bin/h", "type": "file", "name": "/opt/cfa4/vvc/bin/h",
-             "hashes": [{"alg": "SHA-256", "content": "0" * 64}]},
         ]
+        for path, digest in (hashes or self.ACTUAL).items():
+            components.append({"bom-ref": f"file:/{path}", "type": "file", "name": f"/{path}",
+                               "hashes": digest if isinstance(digest, list) else [{"alg": "SHA-256", "content": digest}]})
         components = [c for c in components if c["name"] != drop]
         return json.dumps({"bomFormat": "CycloneDX", "components": components})
 
     def test_complete_sbom_passes(self):
-        audit.check_restricted_sbom(self.sbom(), {"opt/cfa4/vvc/bin/h"})
+        audit.check_restricted_sbom(self.sbom(), self.ACTUAL)
 
     def test_missing_component_fails(self):
         for name in ("ffmpeg", "x264", "x265", "vvdec"):
             with self.subTest(name), self.assertRaisesRegex(audit.AuditError, "lacks"):
-                audit.check_restricted_sbom(self.sbom(drop=name), set())
+                audit.check_restricted_sbom(self.sbom(drop=name), {})
 
     def test_unhashed_shipped_file_fails(self):
         with self.assertRaisesRegex(audit.AuditError, "no SHA-256"):
-            audit.check_restricted_sbom(self.sbom(), {"opt/cfa4/vvc/bin/h", "opt/cfa4/vvc/lib/libvvdec.so.3"})
+            audit.check_restricted_sbom(self.sbom(), {**self.ACTUAL, "opt/cfa4/vvc/lib/libvvdec.so.3": "2" * 64})
+
+    def test_ffmpeg_documents_are_covered(self):
+        only_lib = {self.FILE: "0" * 64}
+        with self.assertRaisesRegex(audit.AuditError, "no SHA-256"):
+            audit.check_restricted_sbom(self.sbom(hashes=only_lib), self.ACTUAL)
+
+    def test_wrong_hash_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "differs from the packaged file"):
+            audit.check_restricted_sbom(self.sbom(), {**self.ACTUAL, self.FILE: "3" * 64})
+
+    def test_only_a_real_sha256_counts(self):
+        sha1 = [{"alg": "SHA-1", "content": "a" * 40}]
+        bad = [{"alg": "SHA-256", "content": "xyz"}]
+        for name, entry in (("sha1", sha1), ("malformed", bad)):
+            with self.subTest(name), self.assertRaisesRegex(audit.AuditError, "no SHA-256"):
+                audit.check_restricted_sbom(self.sbom(hashes={**self.ACTUAL, self.FILE: entry}), self.ACTUAL)
 
     def test_not_cyclonedx_fails(self):
         with self.assertRaisesRegex(audit.AuditError, "not a valid CycloneDX"):
-            audit.check_restricted_sbom("{}", set())
+            audit.check_restricted_sbom("{}", {})
+
+
+@unittest.skipUnless(shutil.which("dpkg-deb"), "dpkg-deb is not installed")
+class RestrictedDebTests(unittest.TestCase):
+    """verify_restricted_deb on a real (synthetic) .deb: fields, files and the SBOM against the content."""
+
+    def build(self, *, tamper: bool = False, version: str = VERSION, arch: str = "amd64") -> Path:
+        work = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, work, True)
+        root = work / "pkg"
+        restricted = root / f"opt/cfa4/ffmpeg-{audit.FFMPEG_VERSION}-restricted"
+        files = {f"lib/{name}": name.encode() for name in ("libavcodec.so.62", "libavformat.so.62", "libavutil.so.60")}
+        files["share/doc/ffmpeg/BUILDINFO"] = b"buildinfo"
+        for name, data in files.items():
+            (restricted / name).parent.mkdir(parents=True, exist_ok=True)
+            (restricted / name).write_bytes(data)
+        digests = {f"opt/cfa4/ffmpeg-{audit.FFMPEG_VERSION}-restricted/{n}": hashlib.sha256(d).hexdigest()
+                   for n, d in files.items()}
+        env = {k.strip(): v.strip() for k, _, v in
+               (line.partition("=") for line in (audit.ROOT / "packaging/ffmpeg-version.env").read_text().splitlines())}
+        components = [
+            {"bom-ref": f"pkg:generic/ffmpeg@{audit.FFMPEG_VERSION}", "name": "ffmpeg",
+             "hashes": [{"alg": "SHA-256", "content": env["CFA4_FFMPEG_SOURCE_SHA256"]}]},
+            {"bom-ref": "x264", "name": "x264"}, {"bom-ref": "x265", "name": "x265"}, {"bom-ref": "vvdec", "name": "vvdec"},
+        ] + [{"bom-ref": f"file:/{n}", "type": "file", "name": f"/{n}",
+              "hashes": [{"alg": "SHA-256", "content": "0" * 64 if tamper else d}]} for n, d in digests.items()]
+        sbom = root / audit.RESTRICTED_SBOM
+        sbom.parent.mkdir(parents=True)
+        sbom.write_text(json.dumps({"bomFormat": "CycloneDX", "components": components}), encoding="utf-8")
+        (root / "DEBIAN").mkdir()
+        (root / "DEBIAN/control").write_text(
+            f"Package: cfa4-restricted-extras\nVersion: {version}-1\nArchitecture: {arch}\n"
+            "Maintainer: t <t@example.org>\nDescription: test\n", encoding="utf-8")
+        deb = work / "extras.deb"
+        subprocess.run(["dpkg-deb", "--root-owner-group", "-b", str(root), str(deb)], check=True, capture_output=True)
+        return deb
+
+    def test_matching_package_passes(self):
+        audit.verify_restricted_deb(self.build(), VERSION)
+
+    def test_tampered_file_hash_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "differs from the packaged file"):
+            audit.verify_restricted_deb(self.build(tamper=True), VERSION)
+
+    def test_wrong_version_or_architecture_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "Version"):
+            audit.verify_restricted_deb(self.build(version="9.9.9"), VERSION)
+        with self.assertRaisesRegex(audit.AuditError, "Architecture"):
+            audit.verify_restricted_deb(self.build(arch="arm64"), VERSION)
 
 
 if __name__ == "__main__":

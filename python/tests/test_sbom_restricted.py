@@ -23,13 +23,16 @@ def stage(tmp_path: Path, vvdec: str | None = VVDEC) -> Path:
     (lib / "libavcodec.so.62").write_bytes(b"avcodec")
     (lib / "libavutil.so.60").write_bytes(b"avutil")
     (lib / "libavutil.so").symlink_to("libavutil.so.60")
+    doc = lib.parent / "share/doc/ffmpeg"
+    doc.mkdir(parents=True)
+    (doc / "BUILDINFO").write_bytes(b"buildinfo")
     vvc = tmp_path / "opt/cfa4/vvc"
     (vvc / "bin").mkdir(parents=True)
     (vvc / "bin/cfa4-vvc-decode").write_bytes(b"helper")
-    doc = tmp_path / "usr/share/doc/cfa4-restricted-extras/vvdec"
-    doc.mkdir(parents=True)
+    vdoc = tmp_path / "usr/share/doc/cfa4-restricted-extras/vvdec"
+    vdoc.mkdir(parents=True)
     if vvdec is not None:
-        (doc / "SOURCE-COMMIT").write_text(vvdec + "\n", encoding="utf-8")
+        (vdoc / "SOURCE-COMMIT").write_text(vvdec + "\n", encoding="utf-8")
     return tmp_path
 
 
@@ -55,6 +58,8 @@ def test_hashes_every_shipped_file_and_skips_links(tmp_path: Path) -> None:
     assert refs[name]["hashes"][0]["content"] == hashlib.sha256(b"avcodec").hexdigest()
     assert not any(r.endswith("/lib/libavutil.so") for r in refs)
     assert "file:/opt/cfa4/vvc/bin/cfa4-vvc-decode" in refs
+    # the licence and BUILDINFO files of the install directory are shipped too
+    assert any(r.endswith("/share/doc/ffmpeg/BUILDINFO") for r in refs)
 
 
 def test_lists_x264_x265_and_vvdec_as_restricted(tmp_path: Path) -> None:
@@ -78,8 +83,9 @@ def test_missing_or_bad_vvdec_commit_is_an_error(tmp_path: Path, commit: str | N
 
 def test_missing_ffmpeg_libraries_is_an_error(tmp_path: Path) -> None:
     root = stage(tmp_path)
-    for path in sorted(root.rglob("lib/*"), reverse=True):
-        path.unlink()
+    for path in sorted(root.rglob("*"), reverse=True):
+        if "ffmpeg-" in path.as_posix() and (path.is_file() or path.is_symlink()):
+            path.unlink()
     with pytest.raises(mod.RestrictedSbomError, match="holds no files"):
         build(root)
 

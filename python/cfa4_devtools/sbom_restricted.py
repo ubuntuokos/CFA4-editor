@@ -168,7 +168,8 @@ def build_sbom(
     }
 
     encoders = encoder_components(depends)
-    files = file_components(stage, f"opt/cfa4/ffmpeg-{ffmpeg_version}-restricted/lib", ffmpeg_ref)
+    # the whole install directory: the libraries and the licence and BUILDINFO files under share/doc
+    files = file_components(stage, f"opt/cfa4/ffmpeg-{ffmpeg_version}-restricted", ffmpeg_ref)
     files += file_components(stage, "opt/cfa4/vvc", vvdec_ref)
     components = sorted([ffmpeg, vvdec, *encoders, *files], key=lambda c: c["bom-ref"])
 
