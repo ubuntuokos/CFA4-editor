@@ -6256,3 +6256,9 @@ export.summary	Low	niska
 	DIF stream	strumień DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Chroń hasłem
+	Repeat the password	Powtórz hasło
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zapomnianego hasła nie można odzyskać. Chroniony plik otworzy tylko CFA4.
+	Short password: use at least 12 characters.	Krótkie hasło: użyj co najmniej 12 znaków.
+	Enter a password.	Wpisz hasło.
+	The passwords do not match.	Hasła nie są zgodne.

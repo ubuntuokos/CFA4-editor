@@ -6262,3 +6262,9 @@
 	DIF stream	flux DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Protéger par un mot de passe
+	Repeat the password	Répétez le mot de passe
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Un mot de passe oublié ne peut pas être récupéré. Seul CFA4 ouvre le fichier protégé.
+	Short password: use at least 12 characters.	Mot de passe court : utilisez au moins 12 caractères.
+	Enter a password.	Saisissez un mot de passe.
+	The passwords do not match.	Les mots de passe ne correspondent pas.

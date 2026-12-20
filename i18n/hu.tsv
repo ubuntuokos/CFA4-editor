@@ -6559,3 +6559,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	DIF stream	DIF-folyam
 	AVI (DV type 1)	AVI (DV 1. típus)
 	AVI (DV type 2)	AVI (DV 2. típus)
+	Protect with a password	Védelem jelszóval
+	Repeat the password	Jelszó még egyszer
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Az elfelejtett jelszó nem állítható vissza. A védett fájlt csak a CFA4 nyitja meg.
+	Short password: use at least 12 characters.	Rövid jelszó: legalább 12 karaktert használjon.
+	Enter a password.	Adjon meg egy jelszót.
+	The passwords do not match.	A két jelszó nem egyezik.

@@ -6257,3 +6257,9 @@ export.summary	Low	düşük
 	DIF stream	DIF akışı
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Parola ile koru
+	Repeat the password	Parolayı yineleyin
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unutulan parola kurtarılamaz. Korumalı dosyayı yalnızca CFA4 açar.
+	Short password: use at least 12 characters.	Kısa parola: en az 12 karakter kullanın.
+	Enter a password.	Bir parola girin.
+	The passwords do not match.	Parolalar eşleşmiyor.

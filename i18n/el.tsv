@@ -6258,3 +6258,9 @@ export.summary	Low	χαμηλή
 	DIF stream	Ροή DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Προστασία με κωδικό πρόσβασης
+	Repeat the password	Επανάληψη του κωδικού
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ένας ξεχασμένος κωδικός δεν μπορεί να ανακτηθεί. Μόνο το CFA4 ανοίγει το προστατευμένο αρχείο.
+	Short password: use at least 12 characters.	Σύντομος κωδικός: χρησιμοποιήστε τουλάχιστον 12 χαρακτήρες.
+	Enter a password.	Εισαγάγετε έναν κωδικό πρόσβασης.
+	The passwords do not match.	Οι κωδικοί δεν ταιριάζουν.

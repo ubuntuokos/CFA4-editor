@@ -6258,3 +6258,9 @@ export.summary	Low	matala
 	DIF stream	DIF-virta
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Suojaa salasanalla
+	Repeat the password	Toista salasana
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unohtunutta salasanaa ei voi palauttaa. Suojatun tiedoston avaa vain CFA4.
+	Short password: use at least 12 characters.	Lyhyt salasana: käytä vähintään 12 merkkiä.
+	Enter a password.	Anna salasana.
+	The passwords do not match.	Salasanat eivät täsmää.

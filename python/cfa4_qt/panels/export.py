@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_dcpomatic import ExportDcpomatic
+from .export_encryption import EncryptionRows, wipe
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
@@ -424,6 +425,8 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setMaxLength(2)
         for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
+        # a single-file export can be protected with a password (never part of params())
+        self.encryption = EncryptionRows(self)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -737,6 +740,7 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu_chapters)
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
+        self.encryption.add_to(f)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
@@ -1609,8 +1613,13 @@ class ExportDialog(QDialog):
         for w in (self.width_spin, self.size_times, self.height_spin):
             w.setVisible(not match)
 
+    def _sync_encryption(self) -> None:
+        """A password protects one file: not HLS, a DCP or IMF package or a disc folder."""
+        self.encryption.sync(bool(self.format.currentData()) and self.format.currentData() != "hls" and not self._package())
+
     def _sync_rows(self) -> None:
         self.rows.sync(self._rows_shown())
+        self._sync_encryption()
         # egui: Quality (CRF) takes the Target Bitrate's place
         self.video_form.setRowVisible(self.bitrate_box, self.bitrate_mode.currentData() != "crf")
 
@@ -1734,6 +1743,7 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self._sync_encryption()
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -2026,6 +2036,10 @@ class ExportDialog(QDialog):
         if not params.get("path"):
             self._summary_error(tr("Choose a file name and location."))
             return
+        why = self.encryption.problem()
+        if why:
+            self._summary_error(why)
+            return
         # the engine completes the path (an extension, a folder's sequence-named file): ask it
         # which file the export will write before checking whether that one exists
         self.engine.execute(
@@ -2060,7 +2074,22 @@ class ExportDialog(QDialog):
         if unconfirmed and not self._confirm_replace(out, unconfirmed[0], existing):
             return
         params["start"] = start
-        self.engine.execute("export.queue.add", params, on_reply=lambda r, b: self._on_queue(r, b), on_error=self._summary_error)
+        pw_file = self.encryption.write_file() if self.encryption.active() else None
+        if pw_file is not None:
+            params["encryptionPasswordFile"] = str(pw_file)
+
+        def added(r: Any, b: bytes | None) -> None:
+            if pw_file is not None:
+                wipe(pw_file)
+                self.encryption.clear()
+            self._on_queue(r, b)
+
+        def refused(message: str) -> None:
+            if pw_file is not None:
+                wipe(pw_file)
+            self._summary_error(message)
+
+        self.engine.execute("export.queue.add", params, on_reply=added, on_error=refused)
         self._poll.start()
 
     def _confirm_replace(self, out: Path, existing: Path | None = None, replaced: list[Path] | None = None) -> bool:

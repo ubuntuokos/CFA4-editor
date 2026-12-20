@@ -6259,3 +6259,9 @@ export.summary	Low	ниско
 	DIF stream	DIF поток
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Защита с парола
+	Repeat the password	Повторете паролата
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Забравена парола не може да бъде възстановена. Защитеният файл се отваря само с CFA4.
+	Short password: use at least 12 characters.	Къса парола: използвайте поне 12 знака.
+	Enter a password.	Въведете парола.
+	The passwords do not match.	Паролите не съвпадат.

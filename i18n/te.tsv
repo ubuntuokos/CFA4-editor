@@ -6218,3 +6218,9 @@ export.summary	Low	తక్కువ
 	DIF stream	DIF స్ట్రీమ్
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	పాస్‌వర్డ్‌తో రక్షించండి
+	Repeat the password	పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	మరచిపోయిన పాస్‌వర్డ్‌ను తిరిగి పొందలేరు. రక్షిత ఫైల్‌ను CFA4 మాత్రమే తెరుస్తుంది.
+	Short password: use at least 12 characters.	చిన్న పాస్‌వర్డ్: కనీసం 12 అక్షరాలు ఉపయోగించండి.
+	Enter a password.	పాస్‌వర్డ్ నమోదు చేయండి.
+	The passwords do not match.	పాస్‌వర్డ్‌లు సరిపోలడం లేదు.

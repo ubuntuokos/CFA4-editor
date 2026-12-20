@@ -6258,3 +6258,9 @@ export.summary	Low	lav
 	DIF stream	DIF-strøm
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Beskyt med adgangskode
+	Repeat the password	Gentag adgangskoden
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	En glemt adgangskode kan ikke gendannes. Kun CFA4 kan åbne den beskyttede fil.
+	Short password: use at least 12 characters.	Kort adgangskode: brug mindst 12 tegn.
+	Enter a password.	Indtast en adgangskode.
+	The passwords do not match.	Adgangskoderne er ikke ens.

@@ -6250,3 +6250,9 @@
 	DIF stream	DIF 스트림
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	암호로 보호
+	Repeat the password	암호 다시 입력
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	잊어버린 암호는 복구할 수 없습니다. 보호된 파일은 CFA4에서만 열 수 있습니다.
+	Short password: use at least 12 characters.	짧은 암호: 12자 이상을 사용하세요.
+	Enter a password.	암호를 입력하세요.
+	The passwords do not match.	암호가 일치하지 않습니다.
