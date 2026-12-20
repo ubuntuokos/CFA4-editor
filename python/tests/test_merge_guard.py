@@ -18,6 +18,14 @@ sys.modules[_spec.name] = GUARD
 _spec.loader.exec_module(GUARD)
 
 BLOCKED = [
+    "git commit --allow-empty --allow-empty-message -m '' --no-verify",
+    "echo \\>& gh pr merge 1",
+    "echo \\<& gh pr merge 1",
+    "gh api graphql -f query='mutation { mergePullRequest(input:{pullRequestId:\"X\"}) { clientMutationId } }'",
+    "gh api graphql -f query='mutation { enablePullRequestAutoMerge(input:{pullRequestId:\"X\"}) { clientMutationId } }'",
+    "gh api graphql -F query=@merge.graphql",
+    "gh api graphql --input q.json",
+    "gh api graphql -f query='mutation { deleteBranchProtectionRule(input:{branchProtectionRuleId:\"X\"}) { clientMutationId } }'",
     'echo "$( (printf ok); gh pr merge 1)"',
     "2>&1 gh pr merge 1",
     ">&2 gh pr merge 1",
@@ -94,6 +102,8 @@ BLOCKED = [
     "if true; then sudo -u root gh pr merge 1; fi",
 ]
 ALLOWED = [
+    "printf '%s\\n' '' gh pr merge 1",
+    "gh api graphql -f query='query { viewer { login } }'",
     "gh pr view 1 2>&1",
     "echo hi >&2",
     "ls &> /tmp/x",
@@ -187,3 +197,19 @@ def test_hook_exit_codes(monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capture
     monkeypatch.setenv("CFA4_MERGE_HOST", "1")
     monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps({"tool_input": {"command": "gh pr merge 1"}})))
     assert GUARD.main() == 0
+
+
+def test_cd_changes_the_directory_an_implicit_push_is_judged_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    """`cd /elsewhere && git push` is judged in /elsewhere; an unknown target makes the branch unknown."""
+
+    def branch_in(repo: str | None, cwd: str | None) -> str | None:
+        if cwd == GUARD.UNKNOWN_DIR:
+            return None
+        return "main" if cwd == "/elsewhere" else "feature/x"
+
+    monkeypatch.setattr(GUARD, "_current_branch", branch_in)
+    assert GUARD.violation("cd /elsewhere && git push", merge_host=False) is not None
+    assert GUARD.violation("cd - && git push", merge_host=False) is not None
+    assert GUARD.violation("cd $HOME && git push", merge_host=False) is not None
+    assert GUARD.violation("cd /elsewhere && git push origin feature/x", merge_host=False) is None
+    assert GUARD.violation("git push", merge_host=False) is None

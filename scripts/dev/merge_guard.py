@@ -55,8 +55,8 @@ GATE_ENDPOINT = re.compile(r"(branches/[^/\s]+/protection|/rulesets?)(/|\?|$)")
 
 def _tokens(command: str) -> list[str]:
     # A file-descriptor redirection (`2>&1`, `>&2`, `&>log`) is not a command separator: hide its `&`.
-    protected = re.sub(r"([<>])&", "\\1\x00", command)
-    protected = re.sub(r"(?<!&)&>", "\x00>", protected)
+    protected = re.sub(r"(?<!\\)([<>])&", "\\1\x00", command)
+    protected = re.sub(r"(?<![&\\])&>", "\x00>", protected)
     lex = shlex.shlex(protected, posix=True, punctuation_chars=";&|()\n")
     lex.whitespace = " \t\r"
     lex.whitespace_split = True
@@ -72,7 +72,7 @@ def _segments(command: str) -> list[list[str]]:
         words = command.split()
     out: list[list[str]] = [[]]
     for word in words:
-        if set(word) <= PUNCTUATION:  # also runs such as `);` or `&&`
+        if word and set(word) <= PUNCTUATION:  # also runs such as `);` or `&&`
             out.append([])
         else:
             out[-1].append(word)
@@ -121,7 +121,9 @@ def _push_problem(args: list[str], repo: str | None, cwd: str | None, merge_host
     specs = positional[1:]  # the first positional is the remote
     current = _current_branch(repo, cwd)
     if not specs:
-        specs = ["HEAD"] if current is None else [current]
+        if current is None:
+            return "The branch this push goes to cannot be told (detached HEAD, unknown directory); name it explicitly."
+        specs = [current]
     for spec in specs:
         src, _, dst = spec.lstrip("+").partition(":")
         target = (dst or src).removeprefix("refs/heads/")
@@ -232,7 +234,28 @@ def _gh_problem(args: list[str], merge_host: bool) -> str | None:
         return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
     if gargs[:1] == ["api"]:
         method, endpoint = _gh_api(gargs[1:])
+        if endpoint.strip("/").endswith("graphql"):
+            return _graphql_problem(" ".join(gargs[2:]), merge_host)
         return _endpoint_problem(method, endpoint, merge_host)
+    return None
+
+
+GRAPHQL_GATE = re.compile(r"(create|update|delete)(BranchProtectionRule|RepositoryRuleset)", re.IGNORECASE)
+GRAPHQL_MERGE = re.compile(r"mergePullRequest|enablePullRequestAutoMerge|enqueuePullRequest|mergeBranch", re.IGNORECASE)
+GRAPHQL_HIDDEN = re.compile(r"--input|=@|\bquery=\$|(^|\s)@")
+
+
+def _graphql_problem(text: str, merge_host: bool) -> str | None:
+    """A GraphQL request: the mutation is in the query text. A query that cannot be read (`--input`, `@file`)
+    is blocked for a development session, because it could hold any mutation."""
+    if GRAPHQL_GATE.search(text):
+        return "Changing branch protection or rulesets gets round the CI gates (AGENTS.md R6.2)."
+    if merge_host:
+        return None
+    if GRAPHQL_MERGE.search(text):
+        return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
+    if GRAPHQL_HIDDEN.search(text):
+        return "A GraphQL query read from a file or stdin cannot be checked; write it inline (AGENTS.md R1.7)."
     return None
 
 
@@ -331,7 +354,10 @@ def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> s
     elif prog in {"curl", "wget", "http", "https"}:
         method, urls = _http(words[index + 1 :])
         for url in urls:
-            problem = _endpoint_problem(method, url, merge_host)
+            if method != "GET" and url.rstrip("/").endswith("/graphql"):
+                problem = _graphql_problem(" ".join(words[index + 1 :]), merge_host)
+            else:
+                problem = _endpoint_problem(method, url, merge_host)
             if problem:
                 return problem
     return None
@@ -446,7 +472,26 @@ def _scan(command: str, merge_host: bool, cwd: str | None, depth: int) -> str | 
         problem = _check(words, merge_host, cwd, depth)
         if problem:
             return problem
+        cwd = _after_cd(words, cwd)
     return None
+
+
+UNKNOWN_DIR = "/nonexistent/cfa4-merge-guard-unknown-directory"
+
+
+def _after_cd(words: list[str], cwd: str | None) -> str | None:
+    """The directory the following commands of the line run in: a `cd` / `pushd` changes it. When the target
+    cannot be worked out (`cd -`, `cd ~`, `cd $X`) the directory is unknown, so an implicit push is blocked."""
+    index = _program_index(words)
+    if index is None or os.path.basename(words[index]) not in {"cd", "pushd"}:
+        return cwd
+    targets = [w for w in words[index + 1 :] if not w.startswith("-")]
+    if not targets:
+        return UNKNOWN_DIR
+    target = targets[0]
+    if target.startswith(("~", "$", "`")) or target == "-":
+        return UNKNOWN_DIR
+    return os.path.normpath(os.path.join(cwd or os.getcwd(), target))
 
 
 def violation(command: str, merge_host: bool, cwd: str | None = None) -> str | None:
