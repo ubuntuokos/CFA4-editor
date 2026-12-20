@@ -76,3 +76,23 @@ fn caption_markers_and_audio_codes_of_the_isdcf_registry() {
     let n = parse("MyFilm_FTR-1_F_EN-XX_US-G_51-ZZ_2K_ST_20261114_FAC_SMPTE_OV").unwrap();
     assert_eq!(n.unknown_audio_codes(), ["ZZ"]);
 }
+
+#[test]
+fn language_codes_map_between_dcnc_and_bcp47() {
+    assert_eq!(language_bcp47("EN"), Some("en"));
+    assert_eq!(language_bcp47("gsfr"), Some("gsw-FR"));
+    assert_eq!(language_bcp47("QQQ"), None);
+    assert_eq!(language_dcnc("gsw-FR"), Some("GSFR"));
+    assert_eq!(language_dcnc("ase"), None, "a sign language has no DCNC code");
+    // an obsolete code maps to its current code
+    assert_eq!(language_bcp47("ALB"), Some("sq"));
+    assert!(language_obsolete("ALB") && !language_obsolete("SQ"));
+    // RFC 4647 basic filtering: the range en covers en-US, but gsw-FR is not gsw
+    assert!(language_matches("EN", "en-US") && language_matches("EN", "en"));
+    assert!(!language_matches("EN", "fr") && !language_matches("GSFR", "gsw"));
+    assert!(language_matches("GSFR", "gsw-FR"));
+    // a code outside the registry is compared by its primary subtag
+    assert!(language_matches("QZZ", "qzz-X"));
+    let n = parse("MyFilm_FTR-1_F_GSFR-fr_US-G_51_2K_ST_20261114_FAC_SMPTE_OV").unwrap();
+    assert_eq!(n.audio_language.as_deref(), Some("GSFR"));
+}
