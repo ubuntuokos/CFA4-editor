@@ -83,6 +83,14 @@ pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real li
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
 notices are stand-ins) and audits it, and runs the AppImage audit on a real squashfs image.
 
+**SBOM of both `.deb` packages (CFA4-SECURITY-001 C6).** `cfa4.cdx.json` lists the Rust crates of
+the base package. The separate `cfa4-restricted-extras` package (built on request with
+`package.sh --formats "deb restricted"`) ships its own `cfa4-restricted-extras.cdx.json`
+(`python/cfa4_devtools/sbom_restricted.py`): FFmpeg with its pinned source SHA-256 and git commit,
+x264, x265, VVdeC and the SHA-256 of every file under `/opt/cfa4`. The build stops if x264, x265 or
+a file is missing, and `verify_cfa4_packages.py` checks the SBOM of a restricted `.deb` found in
+the distribution directory.
+
 The Linux tarball includes `install.sh`. Extract it, open a terminal in the extracted
 directory and run `./install.sh` to install both programs and their desktop integration
 under `~/.local` (no administrator permissions needed). The application-menu entry uses

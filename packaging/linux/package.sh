@@ -240,6 +240,12 @@ if has restricted; then
   # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
   # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
   bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
+  # The SBOM of this package (CFA4-SECURITY-001 C6): FFmpeg from its pinned source hash and commit,
+  # x264/x265, VVdeC and the SHA-256 of every shipped file. Without it the package stays outside
+  # the supply-chain record, so a missing x264/x265 or file stops the build.
+  PYTHONPATH="$ROOT/python" python3 -m cfa4_devtools.sbom_restricted "$RESTRICTED" --version "$VERSION" \
+    --ffmpeg-env "$ROOT/packaging/ffmpeg-version.env" --depends "$WORK/restricted-depends.txt" \
+    -o "$RESTRICTED/usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"

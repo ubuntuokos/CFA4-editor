@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -399,6 +400,41 @@ class FourFormatArtifactTests(unittest.TestCase):
         (self.dist / self.names[0]).write_bytes(b"WRONG")
         with self.assertRaisesRegex(audit.AuditError, "invalid .deb"):
             audit.verify_deb(self.dist / self.names[0], VERSION)
+
+
+class RestrictedSbomTests(unittest.TestCase):
+    """SECURITY-001 C6: the SBOM of cfa4-restricted-extras is checked against the pinned FFmpeg."""
+
+    def sbom(self, drop: str | None = None) -> str:
+        env = {k.strip(): v.strip() for k, _, v in
+               (line.partition("=") for line in (audit.ROOT / "packaging/ffmpeg-version.env").read_text().splitlines())}
+        components = [
+            {"bom-ref": f"pkg:generic/ffmpeg@{audit.FFMPEG_VERSION}", "name": "ffmpeg",
+             "hashes": [{"alg": "SHA-256", "content": env["CFA4_FFMPEG_SOURCE_SHA256"]}]},
+            {"bom-ref": "pkg:deb/ubuntu/libx264-165", "name": "x264"},
+            {"bom-ref": "pkg:deb/ubuntu/libx265-209", "name": "x265"},
+            {"bom-ref": "pkg:generic/vvdec@0", "name": "vvdec"},
+            {"bom-ref": "file:/opt/cfa4/vvc/bin/h", "type": "file", "name": "/opt/cfa4/vvc/bin/h",
+             "hashes": [{"alg": "SHA-256", "content": "0" * 64}]},
+        ]
+        components = [c for c in components if c["name"] != drop]
+        return json.dumps({"bomFormat": "CycloneDX", "components": components})
+
+    def test_complete_sbom_passes(self):
+        audit.check_restricted_sbom(self.sbom(), {"opt/cfa4/vvc/bin/h"})
+
+    def test_missing_component_fails(self):
+        for name in ("ffmpeg", "x264", "x265", "vvdec"):
+            with self.subTest(name), self.assertRaisesRegex(audit.AuditError, "lacks"):
+                audit.check_restricted_sbom(self.sbom(drop=name), set())
+
+    def test_unhashed_shipped_file_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "no SHA-256"):
+            audit.check_restricted_sbom(self.sbom(), {"opt/cfa4/vvc/bin/h", "opt/cfa4/vvc/lib/libvvdec.so.3"})
+
+    def test_not_cyclonedx_fails(self):
+        with self.assertRaisesRegex(audit.AuditError, "not a valid CycloneDX"):
+            audit.check_restricted_sbom("{}", set())
 
 
 if __name__ == "__main__":
