@@ -211,6 +211,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("playback", 3),
     ("export", 3),
     ("dcp-validate", 3),
+    ("pkg-validate", 3),
     ("dcp-inspect", 3),
     ("dcpomatic", 3),
     ("smart-edit", 3),
