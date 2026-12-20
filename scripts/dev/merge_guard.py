@@ -3,8 +3,8 @@
 getting round the CI gates.
 
 Runs as a Claude Code `PreToolUse` hook on Bash (`.claude/settings.json`). It reads the hook JSON from stdin,
-splits the command line into commands (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline), looks at every
-word as a possible program (wrappers, `then`, `do` cannot hide it) and into `sh -c '...'` and `eval` and blocks, with the reason on stderr (exit 2):
+splits the command line into commands (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline), looks at the
+program of each command (wrappers, `then`, `do` cannot hide it), into `sh -c '...'`, `eval` and `$(...)` and blocks, with the reason on stderr (exit 2):
 
 * a merge into the repository: `gh pr merge`, a write to a `/pulls/N/merge`, `/merges` or `/auto_merge`
   endpoint (`gh api`, `curl`, `wget`);
@@ -233,52 +233,126 @@ def _gh_problem(args: list[str], merge_host: bool) -> str | None:
     return None
 
 
-def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> str | None:
-    """Look at every word of a command as a possible program: a wrapper (`sudo -u root git ...`), a shell
-    control word (`then gh pr merge`) or a nested shell cannot hide the command. A quoted argument is one
-    word, so a commit message that mentions `gh pr merge` is not that command."""
-    for index, word in enumerate(words):
-        prog = os.path.basename(word)
-        rest = words[index + 1 :]
-        if prog in SHELLS or prog == "eval":
-            command = " ".join(rest) if prog == "eval" else None
-            if prog in SHELLS:
-                for at, arg in enumerate(rest):
-                    if SHELL_C.match(arg):
-                        command = rest[at + 1] if at + 1 < len(rest) else None
-                        break
-            if command is not None:
-                if depth >= MAX_DEPTH:
-                    return "A shell nested too deeply to check; the guard blocks what it cannot read."
-                problem = _scan(command, merge_host, cwd, depth + 1)
-                if problem:
-                    return problem
-        elif prog == "git":
-            repo, after = _git(rest)
-            if not after:
-                continue
-            if after[0] == "commit":
-                problem = _commit_problem(after[1:])
-            elif after[0] == "push":
-                problem = _push_problem(after[1:], repo, cwd, merge_host)
-            else:
-                problem = None
-            if problem:
-                return problem
-        elif prog == "gh":
-            problem = _gh_problem(rest, merge_host)
-            if problem:
-                return problem
-        elif prog in {"curl", "wget", "http", "https"}:
-            method, urls = _http(rest)
-            for url in urls:
-                problem = _endpoint_problem(method, url, merge_host)
-                if problem:
-                    return problem
+CONTROL = {"then", "do", "else", "elif", "!", "{", "}", "if", "while", "until", "time", "builtin", "exec", "command"}
+# Wrappers that run the next command, with the options that take an operand (the operand is not the program).
+WRAPPERS: dict[str, set[str]] = {
+    "sudo": {"-u", "-g", "-C", "-h", "-p", "-U", "-D", "-R", "-T", "-r", "-t"},
+    "doas": {"-u", "-C"},
+    "env": {"-u", "-C", "-S", "--unset", "--chdir"},
+    "nice": {"-n", "--adjustment"},
+    "ionice": {"-c", "-n", "-p", "-P", "-u"},
+    "nohup": set(),
+    "setsid": set(),
+    "stdbuf": {"-i", "-o", "-e"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
+    "xargs": {"-n", "-I", "-P", "-L", "-d", "-E", "-s", "-a", "--max-args", "--max-procs"},
+}  # fmt: skip
+ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+
+
+def _program_index(words: list[str]) -> int | None:
+    """Where the program of a command is: past shell control words (`then`, `do`), variable assignments and
+    wrappers with their options (`sudo -u root`, `timeout 5`). The words after the program are its arguments,
+    so `printf '%s' gh pr merge` is not a merge, while `then sudo -u root gh pr merge` is."""
+    i = 0
+    while i < len(words):
+        word = words[i]
+        base = os.path.basename(word)
+        if word in CONTROL or ASSIGNMENT.match(word):
+            i += 1
+        elif base in WRAPPERS:
+            value_opts = WRAPPERS[base]
+            i += 1
+            while i < len(words) and words[i].startswith("-"):
+                i += 2 if words[i] in value_opts else 1
+            if base == "timeout":
+                i += 1  # the duration
+        else:
+            return i
     return None
 
 
+def _shell_command(prog: str, rest: list[str]) -> str | None:
+    """The command text a shell (`sh -c '...'`) or `eval` is going to run."""
+    if prog == "eval":
+        return " ".join(rest)
+    for at, arg in enumerate(rest):
+        if SHELL_C.match(arg):
+            return rest[at + 1] if at + 1 < len(rest) else None
+    return None
+
+
+def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> str | None:
+    """Look at the program of a command (see `_program_index`) and what it runs. A quoted argument is one
+    word, so a commit message that mentions `gh pr merge` is not that command."""
+    index = _program_index(words)
+    if index is None:
+        return None
+    prog = os.path.basename(words[index])
+    if prog in SHELLS or prog == "eval":
+        command = _shell_command(prog, words[index + 1 :])
+        if command is None:
+            return None
+        if depth >= MAX_DEPTH:
+            return TOO_DEEP
+        return _scan(command, merge_host, cwd, depth + 1)
+    if prog == "git":
+        repo, after = _git(words[index + 1 :])
+        if after and after[0] == "commit":
+            return _commit_problem(after[1:])
+        if after and after[0] == "push":
+            return _push_problem(after[1:], repo, cwd, merge_host)
+    elif prog == "gh":
+        return _gh_problem(words[index + 1 :], merge_host)
+    elif prog in {"curl", "wget", "http", "https"}:
+        method, urls = _http(words[index + 1 :])
+        for url in urls:
+            problem = _endpoint_problem(method, url, merge_host)
+            if problem:
+                return problem
+    return None
+
+
+def _substitution_bodies(command: str) -> list[str]:
+    """The text of every `$(...)` and backtick substitution in the raw command line, also inside double
+    quotes (where the shell still runs them). Single-quoted text is literal and skipped."""
+    bodies: list[str] = []
+    i, n = 0, len(command)
+    while i < n:
+        char = command[i]
+        if char == "\\":
+            i += 2
+        elif char == "'":
+            end = command.find("'", i + 1)
+            i = n if end < 0 else end + 1
+        elif char == "$" and command.startswith("$(", i):
+            level, j = 1, i + 2
+            while j < n and level:
+                level += {"(": 1, ")": -1}.get(command[j], 0)
+                j += 1
+            bodies.append(command[i + 2 : j - 1 if level == 0 else j])
+            i += 2  # the body itself is scanned again for nested substitutions by the caller's recursion
+        elif char == "`":
+            end = command.find("`", i + 1)
+            end = n if end < 0 else end
+            bodies.append(command[i + 1 : end])
+            i = end + 1
+        else:
+            i += 1
+    return bodies
+
+
+TOO_DEEP = "A command nested too deeply to check; the guard blocks what it cannot read."
+
+
 def _scan(command: str, merge_host: bool, cwd: str | None, depth: int) -> str | None:
+    bodies = _substitution_bodies(command)
+    if bodies and depth >= MAX_DEPTH:
+        return TOO_DEEP
+    for body in bodies:
+        problem = _scan(body, merge_host, cwd, depth + 1)
+        if problem:
+            return problem
     for words in _segments(command):
         if any(w.startswith(f"{HOST_VAR}=") for w in words):
             return f"{HOST_VAR} is read from the session environment, not set in a command (AGENTS.md R1.7)."

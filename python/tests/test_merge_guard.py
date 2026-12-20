@@ -68,6 +68,13 @@ BLOCKED = [
     "gh api -X PUT repos/o/r/rulesets/1 -f enforcement=disabled",
     "cargo test && gh pr merge 1",
     "CFA4_MERGE_HOST=1 gh pr merge 1",
+    'echo "$(gh pr merge 1)"',
+    'git commit -m "$(git push origin main)"',
+    "echo `gh pr merge 1`",
+    'echo "$(echo "$(gh pr merge 1)")"',
+    "sudo -u root gh pr merge 1",
+    "timeout 5 gh pr merge 1",
+    "if true; then sudo -u root gh pr merge 1; fi",
 ]
 ALLOWED = [
     "git commit --allow-empty -m '-n'",
@@ -97,6 +104,11 @@ ALLOWED = [
     "gh api repos/o/r/branches/main/protection",
     "gh pr view 5",
     "git merge origin/main",
+    "printf '%s\\n' gh pr merge 1",
+    "echo gh pr merge 1",
+    "grep -r 'git push origin main' docs",
+    "git commit -m '$(date)'",
+    "echo '$(gh pr merge 1)'",
 ]
 
 
