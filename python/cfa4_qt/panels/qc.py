@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
+    QFileDialog,
     QFormLayout,
     QHBoxLayout,
     QHeaderView,
@@ -30,6 +31,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QPushButton,
     QScrollArea,
+    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
@@ -298,12 +300,40 @@ class QcDialog(QDialog):
         sb.addWidget(self.save_button)
         rv.addLayout(sb)
 
+        # calibration noise (SMPTE ST 2095-1) written to a WAV file: needs no checked file
+        noise = QWidget(self)
+        nv = QFormLayout(noise)
+        self.noise_rate = QComboBox(noise)
+        self.noise_rate.setObjectName("qc.noiseRate")
+        self.noise_rate.addItem("48 kHz", 48_000)
+        self.noise_rate.addItem("96 kHz", 96_000)
+        self.noise_channels = QSpinBox(noise)
+        self.noise_channels.setObjectName("qc.noiseChannels")
+        self.noise_channels.setRange(1, 64)
+        self.noise_channels.setValue(2)
+        self.noise_seconds = QSpinBox(noise)
+        self.noise_seconds.setObjectName("qc.noiseSeconds")
+        self.noise_seconds.setRange(1, 600)
+        self.noise_seconds.setValue(20)
+        self.noise_seconds.setSuffix(" s")
+        self.noise_create = QPushButton(tr("Create Calibration Noise…"), noise)
+        self.noise_create.setObjectName("qc.noiseCreate")
+        self.noise_create.clicked.connect(self.create_noise)
+        note = QLabel(tr("SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file."), noise)
+        note.setWordWrap(True)
+        nv.addRow(note)
+        nv.addRow(tr("Sample rate"), self.noise_rate)
+        nv.addRow(tr("Channels"), self.noise_channels)
+        nv.addRow(tr("Length"), self.noise_seconds)
+        nv.addRow(self.noise_create)
+
         self.tabs = QTabWidget(self)
         self.tabs.setObjectName("qc.tabs")
         self.tabs.addTab(auto, tr("Automatic Checks"))
         self.tabs.addTab(sheet_page, tr("Contact Sheet"))
         self.tabs.addTab(review, tr("Human Review"))
         self.tabs.addTab(frame_page, tr("Frame"))
+        self.tabs.addTab(noise, tr("Calibration Noise"))
 
         self.message = QLabel(self)
         self.message.setObjectName("qc.message")
@@ -405,6 +435,29 @@ class QcDialog(QDialog):
         self.run_button.setEnabled(False)
         self.verdict.setText(tr("Checking…"))
         self.engine.execute("qc.run", params, on_reply=self._current(self._on_started), on_error=self._current(self._run_failed))
+
+    def create_noise(self) -> None:
+        """``qc.generateCalibrationNoise``: asks for a WAV file name, then the engine writes the noise."""
+        if not self.engine.running:
+            self.message.setText(tr("The engine is not running."))
+            return
+        path, _filter = QFileDialog.getSaveFileName(self, tr("Create Calibration Noise"), "", "WAV (*.wav)")
+        if not path:
+            return
+        if not path.lower().endswith(".wav"):
+            path += ".wav"
+        params = {"path": path, "rate": self.noise_rate.currentData(), "channels": self.noise_channels.value(), "seconds": self.noise_seconds.value(), "overwrite": True}
+        self.noise_create.setEnabled(False)
+        self.engine.execute("qc.generateCalibrationNoise", params, on_reply=self._noise_done, on_error=self._noise_failed)
+
+    def _noise_done(self, result: Any, _b: bytes | None) -> None:
+        self.noise_create.setEnabled(True)
+        path = result.get("path") if isinstance(result, dict) else ""
+        self.message.setText(fmt(tr("Calibration noise written to {path}."), path=path))
+
+    def _noise_failed(self, message: str) -> None:
+        self.noise_create.setEnabled(True)
+        self.message.setText(message)
 
     def _on_started(self, result: Any, _b: bytes | None) -> None:
         job = result.get("job") if isinstance(result, dict) else None

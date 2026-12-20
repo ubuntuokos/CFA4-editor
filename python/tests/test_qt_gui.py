@@ -2844,6 +2844,46 @@ def test_qc_window_helpers():
     assert parse_position("00:01:00:00", ntsc)["frame"] == 1800  # non-drop at 29.97 counts every label
 
 
+def test_qc_window_creates_calibration_noise(app, monkeypatch):
+    """The Calibration Noise tab asks for a WAV name and sends ``qc.generateCalibrationNoise``
+    with the chosen rate, channels and length; the engine's answer and its errors reach the message
+    line and the button is usable again (SG-U3, GAP-002 2.4)."""
+    from cfa4_qt.panels import qc as qcmod
+
+    sent: list = []
+
+    class Engine:
+        running = True
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    dlg = qcmod.QcDialog(Engine())  # type: ignore[arg-type]
+    try:
+        assert dlg.noise_create.objectName() == "qc.noiseCreate"
+        picks = iter([("", ""), ("/tmp/noise", "WAV (*.wav)")])
+        monkeypatch.setattr(qcmod.QFileDialog, "getSaveFileName", lambda *a, **k: next(picks))
+        dlg.create_noise()  # cancelled: nothing is sent
+        assert sent == []
+        dlg.noise_rate.setCurrentIndex(1)
+        dlg.noise_channels.setValue(6)
+        dlg.noise_seconds.setValue(30)
+        dlg.create_noise()
+        cmd, params, ok, err = sent[0]
+        assert cmd == "qc.generateCalibrationNoise"
+        assert params == {"path": "/tmp/noise.wav", "rate": 96000, "channels": 6, "seconds": 30, "overwrite": True}
+        assert not dlg.noise_create.isEnabled()
+        ok({"path": "/tmp/noise.wav"}, None)
+        assert dlg.noise_create.isEnabled() and "/tmp/noise.wav" in dlg.message.text()
+        monkeypatch.setattr(qcmod.QFileDialog, "getSaveFileName", lambda *a, **k: ("/tmp/x.wav", ""))
+        dlg.create_noise()
+        sent[1][3]("the file would be too big")
+        assert dlg.noise_create.isEnabled() and dlg.message.text() == "the file would be too big"
+    finally:
+        dlg.close()
+
+
 def test_qc_window_drops_stale_replies_and_reports_failures(app):
     """Regressions from the stage E2 review: a reply for the file the window showed before must
     not replace the current report; a failed run, a missing report, a failed save and a time code

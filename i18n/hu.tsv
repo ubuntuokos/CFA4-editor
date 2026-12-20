@@ -6559,3 +6559,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	DIF stream	DIF-folyam
 	AVI (DV type 1)	AVI (DV 1. típus)
 	AVI (DV type 2)	AVI (DV 2. típus)
+	Create Calibration Noise…	Kalibrációs zaj létrehozása…
+	Create Calibration Noise	Kalibrációs zaj létrehozása
+	Calibration Noise	Kalibrációs zaj
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
+	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.

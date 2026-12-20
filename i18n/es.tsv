@@ -6263,3 +6263,8 @@
 	DIF stream	flujo DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Create Calibration Noise…	Crear ruido de calibración…
+	Create Calibration Noise	Crear ruido de calibración
+	Calibration Noise	Ruido de calibración
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
+	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
