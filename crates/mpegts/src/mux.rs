@@ -163,6 +163,8 @@ pub struct Muxer<W: Write> {
     rate: u64,
     queue: Vec<Unit>,
     queued_bytes: usize,
+    /// Bytes of PES packets cut for sending and not yet sent (the per-stream send queues).
+    pending_bytes: usize,
     /// The system clock (27 MHz) at the next byte.
     clock: i64,
     last_psi: Option<i64>,
@@ -290,6 +292,7 @@ impl<W: Write> Muxer<W> {
             rate,
             queue: Vec::new(),
             queued_bytes: 0,
+            pending_bytes: 0,
             clock: 0,
             last_psi: None,
             last_pcr: None,
@@ -512,6 +515,15 @@ impl<W: Write> Muxer<W> {
                 break;
             }
         }
+        // what passed the queue limit waits in the send queues until the slowest stream has a unit
+        // (the packet scheduler keeps the decode-time order); that memory is bounded too
+        if self.queued_bytes.saturating_add(self.pending_bytes) > MAX_QUEUED {
+            return Err(MuxError::Unsupported(format!(
+                "more than {} MiB wait for a stream that has no unit yet (stream {})",
+                MAX_QUEUED >> 20,
+                self.streams.iter().enumerate().min_by_key(|(_, s)| s.last_dts).map_or(0, |(k, _)| k)
+            )));
+        }
         Ok(())
     }
 
@@ -563,6 +575,7 @@ impl<W: Write> Muxer<W> {
         let pes = pes_packet(stream_id(st.codec), u, true, &[], 0);
         let removal = tstd::sys(if video { u.dts } else { u.pts });
         let release = tstd::sys(u.dts - Self::DELAY);
+        self.pending_bytes = self.pending_bytes.saturating_add(pes.len());
         if let Some(q) = self.pending.get_mut(u.stream) {
             q.push_back(Pending { pes, at: 0, first: true, key: u.key, release, removal });
         }
@@ -685,6 +698,7 @@ impl<W: Write> Muxer<W> {
         }
         self.packet(&pk)?;
         let mut late = None;
+        self.pending_bytes = self.pending_bytes.saturating_sub(take);
         if let Some(q) = self.pending.get_mut(i) {
             let done = match q.front_mut() {
                 Some(p) => {
