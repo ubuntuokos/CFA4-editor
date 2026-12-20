@@ -17,6 +17,7 @@ from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QP
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import content
 from ..i18n import N_, fmt, tr
 from .transport import icon_color, transport_icon
 
@@ -45,9 +46,9 @@ PRESETS = (
     (N_("HLS Vectorscope + Histogram"), ["vectorscopeHls", "histogram"], "rgb", "rgb", "bits8", True),
 )
 ORDER = [k for k, _l in KINDS]
-GRATICULE = QColor(0x2A, 0x2A, 0x2A)
-LABEL = QColor(0xB0, 0xB0, 0xB0)
-TITLE = QColor(110, 110, 110)
+GRATICULE = QColor(content.SCOPE_GRATICULE)
+LABEL = QColor(content.SCOPE_LABEL)
+TITLE = QColor(content.SCOPE_TITLE)
 FOOTER_H = 30
 
 
@@ -244,14 +245,14 @@ class ScopesView(QWidget):
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.fillRect(self.rect(), QColor(0, 0, 0))
+        p.fillRect(self.rect(), QColor(content.SCOPE_BG))
         if self.time is None:
             p.setPen(theme.current().c("text_faint"))
             p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, tr("(no sequence)"))
             return
         cells = self.cells()
         if len(cells) > 1:
-            p.setPen(QPen(QColor(24, 24, 24), 1))
+            p.setPen(QPen(QColor(content.SCOPE_GRID_FAINT), 1))
             for _k, c in cells:
                 p.drawRect(c.adjusted(-1, -1, 1, 1))
         for kind, cell in cells:
@@ -275,7 +276,7 @@ class ScopesView(QWidget):
                 p.drawImage(plot, img_entry[1])
             if kind == "parade":
                 n = int(meta.get("parades") or (4 if self.st.parade_type == "rgbWhite" else 3))
-                p.setPen(QPen(QColor(40, 40, 40), 1))
+                p.setPen(QPen(QColor(content.SCOPE_GRID), 1))
                 for i in range(1, n):
                     x = plot.left() + plot.width() * i / n
                     p.drawLine(QPointF(x, plot.top()), QPointF(x, plot.bottom()))
@@ -304,7 +305,7 @@ class ScopesView(QWidget):
         if ticks:
             for nits, pq in ticks:
                 y = y_of(float(pq))
-                p.setPen(QPen(QColor(255, 200, 80, 90) if float(nits) == 203.0 else GRATICULE, 1))
+                p.setPen(QPen(QColor(*content.SCOPE_HDR_203) if float(nits) == 203.0 else GRATICULE, 1))
                 p.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y))
                 p.setPen(LABEL)
                 p.drawText(QRectF(plot.left() - 34, y - 7, 30, 14), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, str(int(nits)))
@@ -332,13 +333,13 @@ class ScopesView(QWidget):
 
         ring = 0.5 * scale
         p.setBrush(Qt.BrushStyle.NoBrush)
-        p.setPen(QPen(QColor(64, 64, 64), 1))
+        p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         p.drawEllipse(c, ring, ring)
         p.setPen(QPen(GRATICULE, 1))
         p.drawEllipse(c, ring * 0.5, ring * 0.5)
         p.drawLine(QPointF(c.x() - ring, c.y()), QPointF(c.x() + ring, c.y()))
         p.drawLine(QPointF(c.x(), c.y() - ring), QPointF(c.x(), c.y() + ring))
-        p.setPen(QPen(QColor(64, 64, 64), 1))
+        p.setPen(QPen(QColor(content.SCOPE_GRID_STRONG), 1))
         for d in range(0, 360, 10):
             a = math.radians(d)
             ix, iy = math.cos(a), math.sin(a)
@@ -354,7 +355,7 @@ class ScopesView(QWidget):
                 p.drawText(QRectF(pt.x() - 12, pt.y() - 7, 24, 14), Qt.AlignmentFlag.AlignCenter, str(t["name"]))
             return
         a = math.radians(float(meta.get("skinToneDeg") or 123.0))
-        p.setPen(QPen(QColor(220, 170, 120, 110), 1))
+        p.setPen(QPen(QColor(*content.SCOPE_SKIN_LINE), 1))
         p.drawLine(c, QPointF(c.x() + math.cos(a) * ring, c.y() - math.sin(a) * ring))
         for group in meta.get("targets") or []:
             amp = float(group.get("amplitude") or 1.0)

@@ -126,11 +126,15 @@ def test_parity_style_sheets_are_unchanged(kind: str) -> None:
 
 # DS3: panels already moved onto the design system's tokens. A panel is added here in the PR that migrates it, and
 # the DS4 guard then takes over for every file; until then this keeps a migrated panel from slipping back.
-MIGRATED_PANELS = ("panels/timeline.py", "panels/project.py", "panels/media_browser.py", "panels/info.py")
+MIGRATED_PANELS = (
+    "panels/timeline.py", "panels/project.py", "panels/media_browser.py", "panels/info.py",
+    "panels/mixer.py", "panels/meters.py", "panels/lumetri.py", "panels/fx_editor.py", "panels/scopes.py",
+)
 LITERAL_COLOUR = re.compile(
     r"""["']\#[0-9a-fA-F]{3,8}["']"""  # "#rrggbb"
     r"|QColor\(\s*(?:0[xX][0-9a-fA-F]+|\d+)\s*,"  # QColor(r, g, b[, a]) with number literals (decimal or 0x..)
     r"|QColor\(\s*[\"'][A-Za-z#]"  # QColor("white")
+    r"|\bgr[ae]y\(\s*\d"  # grey(96): a grey by number
     r"|Qt\.GlobalColor\.(?!transparent\b)\w+|Qt\.(?:white|black|red|green|blue|yellow|gray|darkGray|lightGray)\b"  # transparent is no colour
 )
 
@@ -149,6 +153,9 @@ def test_content_colours() -> None:
     assert hexes and all(HEX.match(v) for v in hexes.values()), [n for n, v in hexes.items() if not HEX.match(v)]
     rgba = {n: v for n, v in vars(C).items() if isinstance(v, tuple) and len(v) == 4 and all(isinstance(x, int) for x in v)}
     assert rgba and all(all(0 <= x <= 255 for x in v) for v in rgba.values())
+    pairs = [v for n, v in vars(C).items() if n.isupper() and isinstance(v, tuple) and len(v) == 2 and all(isinstance(x, str) for x in v)]
+    assert pairs and all(HEX.match(x) for v in pairs for x in v)  # (dark, light) pairs
+    assert C.pick(C.FADER_SLOT, True) != C.pick(C.FADER_SLOT, False) and len(C.EQ_BAND_COLOURS) == 4 and all(HEX.match(x) for x in C.EQ_BAND_COLOURS)
     assert len(C.LABEL_COLORS) == 16 and all(HEX.match(v) for v in C.LABEL_COLORS.values())
     assert len(C.DUPLICATE_FRAME_COLORS) == 10 and all(HEX.match(v) for v in C.DUPLICATE_FRAME_COLORS)
 
