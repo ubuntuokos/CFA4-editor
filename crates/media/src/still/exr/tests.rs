@@ -600,3 +600,32 @@ fn aces_container_writer_keeps_scan_lines_the_decoder_can_read() {
     // allocation, whatever the buffer
     assert!(write_aces_container(33_554_433, 1, &[]).is_err());
 }
+
+#[test]
+fn written_aces_alpha_stays_in_range_and_colour_keeps_hdr() {
+    let f = write_aces_container(2, 1, &[8.0, -0.5, 0.25, 2.0, 1.0, 1.0, 1.0, f32::NAN]).unwrap();
+    assert!(aces_container_issues(&f).is_empty());
+    let p = floats(&decode("a.exr", &f).unwrap()).to_vec();
+    assert_eq!(p[3], 1.0);
+    assert_eq!(p[7], 0.0);
+    // colour above 1.0 and below 0 survives (the decoder converts the primaries, so check the sign
+    // and size loosely)
+    assert!(p[0] > 4.0 && p[1] < 0.0);
+}
+
+#[test]
+fn aces_container_multi_view_must_be_right_then_left() {
+    let ok = b"\x05\0\0\0right\x04\0\0\0left".to_vec();
+    let stereo: &[Chan] = &[("B", 1), ("G", 1), ("R", 1), ("left.B", 1), ("left.G", 1), ("left.R", 1)];
+    let issues = |mv: Option<(&'static str, Vec<u8>)>| {
+        let mut extra = aces_extra(1, AP0);
+        if let Some((ty, v)) = mv {
+            extra.push(("multiView", ty, v));
+        }
+        aces_container_issues(&exr_file_with(stereo, [0, 0, 1, 0], [0, 0, 1, 0], 0, &extra, pattern)).join("; ")
+    };
+    assert!(!issues(Some(("stringVector", ok.clone()))).contains("multiView"));
+    assert!(issues(None).contains("multiView"));
+    assert!(issues(Some(("int", vec![0; 4]))).contains("multiView"));
+    assert!(issues(Some(("stringVector", b"\x04\0\0\0left\x05\0\0\0right".to_vec()))).contains("multiView"));
+}

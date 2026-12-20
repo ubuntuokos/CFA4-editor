@@ -703,7 +703,8 @@ pub fn aces_container_issues(b: &[u8]) -> Vec<String> {
                 chans = Some(channels(value));
                 seen.insert("channels".to_string());
             }
-            ("multiView", _) => multi_view = true,
+            // stringVector holding "right" then "left" (length-prefixed strings)
+            ("multiView", "stringVector") => multi_view = value == b"\x05\0\0\0right\x04\0\0\0left",
             _ => {}
         }
     }
@@ -837,6 +838,8 @@ pub fn write_aces_container(width: u32, height: u32, rgba: &[f32]) -> Result<Vec
         for c in [3usize, 2, 1, 0] {
             for x in 0..w {
                 let v = rgba.get((y * w + x) * 4 + c).copied().unwrap_or(0.0);
+                // alpha is limited to [0, 1] by the profile; colour keeps its full HDR range
+                let v = if c == 3 { if v.is_nan() { 0.0 } else { v.clamp(0.0, 1.0) } } else { v };
                 f.extend_from_slice(&to_half(v).to_le_bytes());
             }
         }
