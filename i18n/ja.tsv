@@ -6265,3 +6265,9 @@
 	DIF stream	DIFストリーム
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	パスワードで保護
+	Repeat the password	パスワードを再入力
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘れたパスワードは復元できません。保護されたファイルは CFA4 でのみ開けます。
+	Short password: use at least 12 characters.	短いパスワード: 12 文字以上を使用してください。
+	Enter a password.	パスワードを入力してください。
+	The passwords do not match.	パスワードが一致しません。

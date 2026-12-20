@@ -6259,3 +6259,9 @@ export.summary	Low	დაბალი
 	DIF stream	DIF ნაკადი
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	დაცვა პაროლით
+	Repeat the password	გაიმეორეთ პაროლი
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	დავიწყებული პაროლის აღდგენა შეუძლებელია. დაცულ ფაილს მხოლოდ CFA4 ხსნის.
+	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
+	Enter a password.	შეიყვანეთ პაროლი.
+	The passwords do not match.	პაროლები არ ემთხვევა.

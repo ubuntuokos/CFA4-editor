@@ -6255,3 +6255,9 @@
 	DIF stream	DIF 流
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	使用密码保护
+	Repeat the password	再次输入密码
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘记的密码无法找回。受保护的文件只有 CFA4 能打开。
+	Short password: use at least 12 characters.	密码过短：请使用至少 12 个字符。
+	Enter a password.	请输入密码。
+	The passwords do not match.	两次输入的密码不一致。

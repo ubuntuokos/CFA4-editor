@@ -6259,3 +6259,9 @@ export.summary	Low	žema
 	DIF stream	DIF srautas
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Apsaugoti slaptažodžiu
+	Repeat the password	Pakartokite slaptažodį
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Pamiršto slaptažodžio atkurti neįmanoma. Apsaugotą failą atveria tik CFA4.
+	Short password: use at least 12 characters.	Trumpas slaptažodis: naudokite bent 12 simbolių.
+	Enter a password.	Įveskite slaptažodį.
+	The passwords do not match.	Slaptažodžiai nesutampa.
