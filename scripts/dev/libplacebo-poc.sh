@@ -7,7 +7,7 @@
 # Two cases, each 8 frames of a synthetic 640x360 clip, framehash as evidence:
 #   plain    libplacebo makes its own Vulkan device (as scripts/dev/recheck-libplacebo.sh);
 #   inherit  FFmpeg's Vulkan device is chosen by index, frames are uploaded to it and libplacebo
-#            uses it with inherit_device=1 (an option of FFmpeg n9.1, absent in n9.0).
+#            uses it with inherit_device=1 (an option of the pinned FFmpeg, see packaging/ffmpeg-version.env).
 # A case passes only if the log proves the chosen physical GPU ("Device Name: <GPU_NAME>") and 8 real
 # output frames exist. A failure is never reported as a CPU-fallback pass (R6.3).
 #
