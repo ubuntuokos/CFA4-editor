@@ -6267,3 +6267,5 @@ export.summary	Low	lav
 	Import pack…	Importér pakke…
 	Open a recipe folder first; the pack is unpacked into it.	Åbn først en opskriftsmappe; pakken pakkes ud i den.
 	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.
+	Background Replace	Udskift baggrund
+	Replacement Layer	Erstatningslag

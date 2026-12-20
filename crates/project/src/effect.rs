@@ -288,6 +288,7 @@ pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "time_displacement",
     "background_blur",
+    "background_replace",
     "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",

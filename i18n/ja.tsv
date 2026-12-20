@@ -6274,3 +6274,5 @@
 	Import pack…	パックをインポート…
 	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
 	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Background Replace	背景の置き換え
+	Replacement Layer	置き換えレイヤー

@@ -6267,3 +6267,5 @@ export.summary	Low	төмен
 	Import pack…	Пакетті импорттау…
 	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
 	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.
+	Background Replace	Фонды ауыстыру
+	Replacement Layer	Алмастыру қабаты

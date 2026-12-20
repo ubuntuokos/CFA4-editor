@@ -6266,3 +6266,5 @@ export.summary	Low	düşük
 	Import pack…	Paketi içe aktar…
 	Open a recipe folder first; the pack is unpacked into it.	Önce bir tarif klasörü açın; paket onun içine çıkarılır.
 	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.
+	Background Replace	Arka plan değiştirme
+	Replacement Layer	Yedek katman

@@ -6268,3 +6268,5 @@ export.summary	Low	žema
 	Import pack…	Importuoti paketą…
 	Open a recipe folder first; the pack is unpacked into it.	Pirmiausia atidarykite receptų aplanką; paketas bus išpakuotas į jį.
 	{n} files unpacked into {dest}.	{n} failų išpakuota į {dest}.
+	Background Replace	Fono pakeitimas
+	Replacement Layer	Pakeitimo sluoksnis

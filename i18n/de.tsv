@@ -6273,3 +6273,5 @@
 	Import pack…	Paket importieren…
 	Open a recipe folder first; the pack is unpacked into it.	Öffnen Sie zuerst einen Rezeptordner; das Paket wird darin entpackt.
 	{n} files unpacked into {dest}.	{n} Dateien in {dest} entpackt.
+	Background Replace	Hintergrund ersetzen
+	Replacement Layer	Ersatzebene

@@ -6265,3 +6265,5 @@ export.summary	Low	низак
 	Import pack…	Увези пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Прво отворите фасциклу са рецептима; пакет се распакује у њу.
 	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.
+	Background Replace	Замена позадине
+	Replacement Layer	Замењски слој

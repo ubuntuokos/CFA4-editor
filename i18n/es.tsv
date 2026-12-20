@@ -6272,3 +6272,5 @@
 	Import pack…	Importar paquete…
 	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
 	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.
+	Background Replace	Reemplazo de fondo
+	Replacement Layer	Capa de reemplazo

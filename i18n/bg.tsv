@@ -6268,3 +6268,5 @@ export.summary	Low	ниско
 	Import pack…	Импортиране на пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Първо отворете папка с рецепти; пакетът се разархивира в нея.
 	{n} files unpacked into {dest}.	{n} файла са разархивирани в {dest}.
+	Background Replace	Замяна на фона
+	Replacement Layer	Заместващ слой

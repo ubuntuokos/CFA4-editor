@@ -6265,3 +6265,5 @@ export.summary	Low	laag
 	Import pack…	Pakket importeren…
 	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
 	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Background Replace	Achtergrond vervangen
+	Replacement Layer	Vervangende laag

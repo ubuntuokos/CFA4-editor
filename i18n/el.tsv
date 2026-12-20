@@ -6267,3 +6267,5 @@ export.summary	Low	χαμηλή
 	Import pack…	Εισαγωγή πακέτου…
 	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
 	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.
+	Background Replace	Αντικατάσταση φόντου
+	Replacement Layer	Επίπεδο αντικατάστασης

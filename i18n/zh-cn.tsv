@@ -6264,3 +6264,5 @@
 	Import pack…	导入包…
 	Open a recipe folder first; the pack is unpacked into it.	请先打开配方文件夹；包会解压到其中。
 	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。
+	Background Replace	背景替换
+	Replacement Layer	替换图层

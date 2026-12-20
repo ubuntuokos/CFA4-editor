@@ -6265,3 +6265,5 @@ export.summary	Low	niska
 	Import pack…	Importuj pakiet…
 	Open a recipe folder first; the pack is unpacked into it.	Najpierw otwórz folder z przepisami; pakiet zostanie w nim rozpakowany.
 	{n} files unpacked into {dest}.	Rozpakowano pliki: {n} do {dest}.
+	Background Replace	Zamiana tła
+	Replacement Layer	Warstwa zastępcza

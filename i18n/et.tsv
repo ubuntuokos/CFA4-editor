@@ -6267,3 +6267,5 @@ export.summary	Low	madal
 	Import pack…	Impordi pakett…
 	Open a recipe folder first; the pack is unpacked into it.	Avage esmalt retseptikaust; pakett pakitakse sinna lahti.
 	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.
+	Background Replace	Tausta asendamine
+	Replacement Layer	Asenduskiht

@@ -6268,3 +6268,5 @@ export.summary	Low	დაბალი
 	Import pack…	პაკეტის იმპორტი…
 	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
 	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.
+	Background Replace	ფონის ჩანაცვლება
+	Replacement Layer	შემცვლელი ფენა

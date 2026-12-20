@@ -6268,3 +6268,5 @@ export.summary	Low	nizka
 	Import pack…	Uvozi paket…
 	Open a recipe folder first; the pack is unpacked into it.	Najprej odprite mapo z recepti; paket se razpakira vanjo.
 	{n} files unpacked into {dest}.	{n} datotek razpakiranih v {dest}.
+	Background Replace	Zamenjava ozadja
+	Replacement Layer	Nadomestna plast

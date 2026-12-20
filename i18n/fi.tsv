@@ -6267,3 +6267,5 @@ export.summary	Low	matala
 	Import pack…	Tuo paketti…
 	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
 	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
+	Background Replace	Taustan korvaus
+	Replacement Layer	Korvaava taso
