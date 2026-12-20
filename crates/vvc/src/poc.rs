@@ -66,16 +66,33 @@ fn pps_sps_ids(nal: &[u8]) -> Option<(u32, u32)> {
     Some((pps, sps))
 }
 
-/// The picture order of every access unit (layer 0), in decoding order. `None` for an access unit
-/// whose picture header cannot be read (missing parameter sets, no picture).
-pub fn picture_orders(aus: &[AccessUnit<'_>]) -> Vec<Option<PictureOrder>> {
-    let mut spses: HashMap<u32, Sps> = HashMap::new();
-    let mut ppses: HashMap<u32, u32> = HashMap::new();
-    let mut prev_tid0_poc = 0i64;
-    let mut after_eos = true;
-    let mut cvs_starter_is_cra = false;
-    let mut out = Vec::with_capacity(aus.len());
-    for au in aus {
+/// Picture order counts of access units fed one by one (layer 0): the state of
+/// [`picture_orders`], for a muxer that sees the stream as an encoder produces it.
+#[derive(Debug)]
+pub struct PocTracker {
+    spses: HashMap<u32, Sps>,
+    ppses: HashMap<u32, u32>,
+    prev_tid0_poc: i64,
+    after_eos: bool,
+    cvs_starter_is_cra: bool,
+    /// POC of the latest picture that started a coded video sequence.
+    starter_poc: Option<i64>,
+}
+
+impl Default for PocTracker {
+    fn default() -> Self {
+        Self { spses: HashMap::new(), ppses: HashMap::new(), prev_tid0_poc: 0, after_eos: true, cvs_starter_is_cra: false, starter_poc: None }
+    }
+}
+
+impl PocTracker {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// The order of the next access unit in decoding order; `None` when its picture header cannot
+    /// be read (missing parameter sets, no picture).
+    pub fn push(&mut self, au: &AccessUnit<'_>) -> Option<PictureOrder> {
         let mut header: Option<(NalHeader, PicHeader)> = None;
         let mut pending_ph: Option<Vec<u8>> = None;
         let mut eos = false;
@@ -87,18 +104,18 @@ pub fn picture_orders(aus: &[AccessUnit<'_>]) -> Vec<Option<PictureOrder>> {
             match h.nal_type {
                 NalType::Sps => {
                     if let Ok(s) = Sps::parse(nal) {
-                        spses.insert(u32::from(s.id), s);
+                        self.spses.insert(u32::from(s.id), s);
                     }
                 }
                 NalType::Pps => {
                     if let Some((p, s)) = pps_sps_ids(nal) {
-                        ppses.insert(p, s);
+                        self.ppses.insert(p, s);
                     }
                 }
                 NalType::PictureHeader => pending_ph = nal.get(2..nal.len().min(2 + 64)).map(unescape_rbsp),
                 NalType::EndOfSequence => eos = true,
                 t if t.is_vcl() && header.is_none() => {
-                    let lookup = |pps: u32| ppses.get(&pps).and_then(|s| spses.get(s)).cloned();
+                    let lookup = |pps: u32| self.ppses.get(&pps).and_then(|s| self.spses.get(s)).cloned();
                     let parsed = match pending_ph.take() {
                         Some(ph) => parse_picture_header(&mut BitReader::new(&ph), &lookup),
                         None => {
@@ -119,26 +136,23 @@ pub fn picture_orders(aus: &[AccessUnit<'_>]) -> Vec<Option<PictureOrder>> {
             }
         }
         let Some((h, ph)) = header else {
-            out.push(None);
-            after_eos |= eos;
-            continue;
+            self.after_eos |= eos;
+            return None;
         };
-        let sps = ppses.get(&ph.pps_id).and_then(|s| spses.get(s));
-        let Some(sps) = sps else {
-            out.push(None);
-            after_eos |= eos;
-            continue;
+        let Some(sps) = self.ppses.get(&ph.pps_id).and_then(|s| self.spses.get(s)) else {
+            self.after_eos |= eos;
+            return None;
         };
         let max_lsb = 1i64 << sps.poc_lsb_bits;
         let irap = matches!(h.nal_type, NalType::IdrWRadl | NalType::IdrNLp | NalType::Cra);
-        let starts_cvs = matches!(h.nal_type, NalType::IdrWRadl | NalType::IdrNLp) || ((irap || h.nal_type == NalType::Gdr) && after_eos);
+        let starts_cvs = matches!(h.nal_type, NalType::IdrWRadl | NalType::IdrNLp) || ((irap || h.nal_type == NalType::Gdr) && self.after_eos);
         let lsb = i64::from(ph.lsb);
         let msb = match ph.msb_cycle {
             Some(c) => i64::from(c) * max_lsb,
             None if starts_cvs => 0,
             None => {
-                let prev_lsb = prev_tid0_poc & (max_lsb - 1);
-                let prev_msb = prev_tid0_poc - prev_lsb;
+                let prev_lsb = self.prev_tid0_poc & (max_lsb - 1);
+                let prev_msb = self.prev_tid0_poc - prev_lsb;
                 if lsb < prev_lsb && prev_lsb - lsb >= max_lsb / 2 {
                     prev_msb + max_lsb
                 } else if lsb > prev_lsb && lsb - prev_lsb > max_lsb / 2 {
@@ -150,23 +164,24 @@ pub fn picture_orders(aus: &[AccessUnit<'_>]) -> Vec<Option<PictureOrder>> {
         };
         let poc = msb + lsb;
         if starts_cvs {
-            cvs_starter_is_cra = h.nal_type == NalType::Cra || h.nal_type == NalType::Gdr;
+            self.cvs_starter_is_cra = h.nal_type == NalType::Cra || h.nal_type == NalType::Gdr;
+            self.starter_poc = Some(poc);
         }
-        let dropped = h.nal_type == NalType::Rasl && cvs_starter_is_cra && !starts_cvs && poc_before_start(&out, poc);
+        let dropped = h.nal_type == NalType::Rasl && self.cvs_starter_is_cra && !starts_cvs && self.starter_poc.is_some_and(|s| poc < s);
         if h.temporal_id == 0 && !matches!(h.nal_type, NalType::Rasl | NalType::Radl) && !ph.non_ref {
-            prev_tid0_poc = poc;
+            self.prev_tid0_poc = poc;
         }
         let _ = ph.gdr_or_irap;
-        out.push(Some(PictureOrder { poc, starts_cvs, dropped }));
-        after_eos = eos;
+        self.after_eos = eos;
+        Some(PictureOrder { poc, starts_cvs, dropped })
     }
-    out
 }
 
-/// Whether a RASL picture with `poc` belongs to the sequence start whose picture came last as a
-/// CVS starter (its POC is below the starter's).
-fn poc_before_start(done: &[Option<PictureOrder>], poc: i64) -> bool {
-    done.iter().rev().flatten().find(|p| p.starts_cvs).is_some_and(|p| poc < p.poc)
+/// The picture order of every access unit (layer 0), in decoding order. `None` for an access unit
+/// whose picture header cannot be read (missing parameter sets, no picture).
+pub fn picture_orders(aus: &[AccessUnit<'_>]) -> Vec<Option<PictureOrder>> {
+    let mut t = PocTracker::new();
+    aus.iter().map(|au| t.push(au)).collect()
 }
 
 /// The presentation order of access units: `order[k]` is the decoding index of the k-th picture

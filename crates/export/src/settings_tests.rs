@@ -1428,9 +1428,15 @@ fn builtin_presets_are_valid_and_unique() {
 }
 
 /// CFA4-PROCODEC-002 WP0: every listed format has an encoder in this build, so none carries a reason.
+/// The exception is H.266: its encoder (VVenC through FFmpeg) is registered by `cfa4-ffmpeg` when the
+/// application starts and only when the linked FFmpeg has `libvvenc`, so here it says why it is missing.
 #[test]
 fn unavailable_formats_say_why() {
     for f in Format::ALL {
+        if f == Format::Vvc {
+            assert!(!available(f) && unavailable_reason(f).is_some(), "{}", f.label());
+            continue;
+        }
         assert_eq!(unavailable_reason(f), None, "{}", f.label());
     }
 }
@@ -1502,7 +1508,7 @@ fn h265_is_a_format_with_a_built_in_encoder() {
     }
     assert_eq!(Format::from_name(Format::Hevc.id()), Some(Format::Hevc));
     assert_eq!((Format::Hevc.extension(), Format::Hevc.label()), ("mp4", "H.265 (HEVC)"));
-    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 30);
+    assert!(Format::ALL.contains(&Format::Hevc) && Format::ALL.len() == 31);
     let s: ExportSettings = serde_json::from_value(serde_json::json!({"format": "hevc"})).unwrap();
     assert_eq!(s.format, Format::Hevc);
     assert_eq!(serde_json::to_value(&s).unwrap()["format"], "hevc");

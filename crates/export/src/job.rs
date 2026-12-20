@@ -325,6 +325,7 @@ pub fn stepped(format: Format) -> bool {
         format,
         Format::H264
             | Format::Hevc
+            | Format::Vvc
             | Format::Av1
             | Format::WebM
             | Format::Hls
