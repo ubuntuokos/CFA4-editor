@@ -407,7 +407,7 @@ class RestrictedSbomTests(unittest.TestCase):
     and against the content of the packaged files."""
 
     FILE = "opt/cfa4/vvc/bin/h"
-    DOC = "opt/cfa4/ffmpeg-9.1-restricted/share/doc/ffmpeg/BUILDINFO"
+    DOC = f"opt/cfa4/ffmpeg-{audit.FFMPEG_VERSION}-restricted/share/doc/ffmpeg/BUILDINFO"
     ACTUAL = {FILE: "0" * 64, DOC: "1" * 64}
 
     def sbom(self, drop: str | None = None, hashes: dict | None = None) -> str:
