@@ -2613,6 +2613,13 @@
   {
    "class": "other",
    "crate": "cfa4-cli",
+   "kind": "enum",
+   "module": "crypt_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
    "kind": "struct",
    "module": "engine_log.rs",
    "name": "EngineLog"
@@ -8702,6 +8709,11 @@
   },
   {
    "from": "cfa4-cli/probe.rs",
+   "item": "encrypted",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-cli/probe.rs",
    "item": "open_with_fallback",
    "to": "cfa4-media"
   },
@@ -12558,6 +12570,11 @@
   {
    "from": "cfa4-engine/recipes.rs",
    "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/recipes.rs",
+   "item": "mask",
    "to": "cfa4-project"
   },
   {
