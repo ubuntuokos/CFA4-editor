@@ -2,20 +2,25 @@
 """CFA4-AI-ORCHESTRATION-001 F2 / WP4 (TC-01): stop a development session from merging into `main` or
 getting round the CI gates.
 
-Runs as a Claude Code `PreToolUse` hook on Bash (`.claude/settings.json`). It reads the hook JSON from stdin
-and blocks, with the reason on stderr (exit 2):
+Runs as a Claude Code `PreToolUse` hook on Bash (`.claude/settings.json`). It reads the hook JSON from stdin,
+splits the command into the commands that really run (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline;
+`sh -c '...'` is looked into) and blocks, with the reason on stderr (exit 2):
 
-* a merge into the repository: `gh pr merge`, a REST call that ends in `/merge` or `/auto_merge`
-  (`gh api .../pulls/N/merge`, `.../ccr/auto_merge`);
-* a `git push` whose target branch is `main` or `master` (AGENTS.md R1.7: only the merge host merges);
-* getting round the gates (AGENTS.md R6.1, R6.2): `--no-verify` on `git commit` / `git push`,
-  `gh workflow disable`, and writes to branch protection or rulesets.
+* a merge into the repository: `gh pr merge`, a write to a `/pulls/N/merge`, `/merges` or `/auto_merge`
+  endpoint (`gh api`, `curl`, `wget`);
+* a `git push` whose target is `main` or `master`, also an implicit one (a bare `git push`, `HEAD`) and
+  `--all` / `--mirror` (AGENTS.md R1.7: only the merge host merges);
+* getting round the gates (AGENTS.md R6.1, R6.2): `--no-verify` / `-n` on `git commit`, `--no-verify` on
+  `git push`, `gh workflow disable`, and writes to branch protection or rulesets.
+
+Reading is allowed: `gh api` with an explicit or implied GET is not a write, and a command that only mentions
+a phrase (a commit message, `grep`) is not that command.
 
 The merge host (the `/gazda` session, which acts only on the owner's instruction, R1.17) is the one session
 that may merge. It is recognised by the environment variable `CFA4_MERGE_HOST=1` in the session itself.
-Setting it inside the command (`CFA4_MERGE_HOST=1 gh pr merge ...`) does not count: the command text is
-checked, not only the environment. This is a guard against slips, not a security boundary; the repository
-rules and the owner's approval remain the real control.
+Assigning it inside a command (`CFA4_MERGE_HOST=1 gh pr merge ...`) is blocked: the role comes from the
+session, not from the command. This is a guard against slips, not a security boundary; the repository
+permissions and the owner's approval remain the real control.
 
 Exit 0 = allow, exit 2 = block. Any error of its own allows the command with a warning (the CI and the
 repository permissions still apply).
@@ -27,74 +32,247 @@ import json
 import os
 import re
 import shlex
+import subprocess
 import sys
 
 MAIN = {"main", "master"}
 HOST_VAR = "CFA4_MERGE_HOST"
+SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
+WRAPPERS = {"env", "sudo", "command", "nohup", "time", "exec", "nice", "stdbuf"}
+SEPARATORS = {";", "&", "&&", "|", "||", "\n", "(", ")"}
+MAX_DEPTH = 4
+
+GIT_VALUE_OPTS = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
+PUSH_VALUE_OPTS = {"-o", "--push-option", "--receive-pack", "--exec", "--repo", "--force-with-lease-x"}
+GH_API_VALUE_OPTS = {
+    "-X", "--method", "-f", "--raw-field", "-F", "--field", "-H", "--header", "-q", "--jq",
+    "-t", "--template", "--input", "--hostname", "--cache", "-p", "--preview",
+}  # fmt: skip
+GH_API_FIELD_OPTS = {"-f", "--raw-field", "-F", "--field", "--input"}
+CURL_DATA = re.compile(r"^(-d|--data(-\w+)?|--json|-F|--form|-T|--upload-file)$")
+MERGE_ENDPOINT = re.compile(r"/(pulls/\d+/(merge|ccr/auto_merge)|merges)(\?.*)?$")
+GATE_ENDPOINT = re.compile(r"(branches/[^/\s]+/protection|/rulesets?)(/|\?|$)")
 
 
-def _words(part: str) -> list[str]:
+def _tokens(command: str) -> list[str]:
+    lex = shlex.shlex(command, posix=True, punctuation_chars=";&|()\n")
+    lex.whitespace = " \t\r"
+    lex.whitespace_split = True
+    return list(lex)
+
+
+def _segments(command: str) -> list[list[str]]:
+    """The commands of a command line, each as its words. Unbalanced quotes fall back to a plain split."""
     try:
-        return shlex.split(part)
+        words = _tokens(command)
     except ValueError:
-        return part.split()
+        words = command.split()
+    out: list[list[str]] = [[]]
+    for word in words:
+        if word in SEPARATORS:
+            out.append([])
+        else:
+            out[-1].append(word)
+    return [seg for seg in out if seg]
 
 
-def _git_words(words: list[str]) -> list[str] | None:
-    """The words after `git` (and its leading options), or None when the command is not git."""
-    if "git" not in words:
+def _strip_prefix(words: list[str]) -> list[str]:
+    """Drop leading `VAR=value` words and wrappers such as `env`, `sudo`, `command`."""
+    words = list(words)
+    while words:
+        head = words[0]
+        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", head):
+            words.pop(0)
+        elif os.path.basename(head) in WRAPPERS:
+            words.pop(0)
+            while words and (words[0].startswith("-") or re.match(r"^[A-Za-z_]\w*=", words[0])):
+                words.pop(0)
+        else:
+            break
+    return words
+
+
+def _current_branch(repo: str | None, cwd: str | None) -> str | None:
+    """The checked-out branch of the repository the command runs in, or None when it cannot be told."""
+    cmd = ["git"] + (["-C", repo] if repo else []) + ["symbolic-ref", "--short", "-q", "HEAD"]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd, timeout=5, check=False)
+    except (OSError, subprocess.SubprocessError):
         return None
-    rest = words[words.index("git") + 1 :]
+    return out.stdout.strip() or None
+
+
+def _git(words: list[str]) -> tuple[str | None, list[str]]:
+    """(repo from -C, the words after git's own options, starting with the subcommand)."""
+    rest = list(words[1:])
+    repo: str | None = None
     while rest and rest[0].startswith("-"):
         opt = rest.pop(0)
-        if opt in {"-C", "-c"} and rest:
-            rest.pop(0)
-    return rest
+        if opt in GIT_VALUE_OPTS and rest:
+            value = rest.pop(0)
+            if opt == "-C":
+                repo = value
+    return repo, rest
 
 
-def _push_to_main(rest: list[str]) -> bool:
-    args = [w for w in rest[1:] if not w.startswith("-")]
-    if len(args) < 2:
-        return False  # a bare push goes to the current branch's upstream; the branch guard covers it
-    for spec in args[1:]:
+def _push_problem(args: list[str], repo: str | None, cwd: str | None, merge_host: bool) -> str | None:
+    if "--no-verify" in args:
+        return "--no-verify gets round the gates (AGENTS.md R6.1)."
+    if merge_host:
+        return None
+    if "--all" in args or "--mirror" in args:
+        return "A push of all branches can write to main (AGENTS.md R1.7); push your own branch by name."
+    positional: list[str] = []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in PUSH_VALUE_OPTS:
+            skip = True
+        elif not arg.startswith("-"):
+            positional.append(arg)
+    specs = positional[1:]  # the first positional is the remote
+    current = _current_branch(repo, cwd)
+    if not specs:
+        specs = ["HEAD"] if current is None else [current]
+    for spec in specs:
         src, _, dst = spec.lstrip("+").partition(":")
         target = (dst or src).removeprefix("refs/heads/")
+        if target == "HEAD" or (not dst and src == "HEAD"):
+            target = current or ""
         if target in MAIN:
-            return True
-    return False
-
-
-def violation(command: str, merge_host: bool) -> str | None:
-    """The reason the command must be stopped, or None when it may run."""
-    if HOST_VAR in command:
-        return f"{HOST_VAR} is read from the session environment, not from the command (AGENTS.md R1.7)."
-    for part in re.split(r"&&|\|\||;|\n", command):
-        words = _words(part)
-        text = " ".join(words)
-        rest = _git_words(words)
-        if rest and rest[0] in {"commit", "push"} and "--no-verify" in rest:
-            return "--no-verify gets round the gates (AGENTS.md R6.1)."
-        if "gh" in words and re.search(r"\bgh\s+workflow\s+disable\b", text):
-            return "Disabling a workflow gets round the CI gates (AGENTS.md R6.2)."
-        if "gh" in words and re.search(r"(branches/[^ ]+/protection|/rulesets?)\b", text):
-            if re.search(r"(-X|--method)\s*(PUT|PATCH|POST|DELETE)|\s-f\s|\s-F\s|--input", text):
-                return "Changing branch protection or rulesets gets round the CI gates (AGENTS.md R6.2)."
-        if merge_host:
-            continue
-        if re.search(r"\bgh\s+pr\s+merge\b", text):
-            return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
-        if "gh" in words and re.search(r"/(pulls/\d+/(merge|ccr/auto_merge)|merges)\b", text):
-            return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
-        if rest and rest[0] == "push" and _push_to_main(rest):
             return "Only the merge host writes to main (AGENTS.md R1.7); push your own branch and open a PR."
     return None
+
+
+def _gh_api(args: list[str]) -> tuple[str, str]:
+    """(effective HTTP method, endpoint) of a `gh api` call."""
+    method = ""
+    fields = False
+    endpoint = ""
+    skip = False
+    for index, arg in enumerate(args):
+        if skip:
+            skip = False
+            continue
+        if arg.startswith("--method="):
+            method = arg.split("=", 1)[1]
+        elif arg.startswith("-X") and len(arg) > 2 and not arg.startswith("--"):
+            method = arg[2:]
+        elif arg in {"-X", "--method"}:
+            method = args[index + 1] if index + 1 < len(args) else ""
+            skip = True
+        elif arg in GH_API_VALUE_OPTS:
+            fields = fields or arg in GH_API_FIELD_OPTS
+            skip = True
+        elif arg.split("=", 1)[0] in GH_API_FIELD_OPTS and "=" in arg and arg.startswith("--"):
+            fields = True
+        elif not arg.startswith("-") and not endpoint:
+            endpoint = arg
+    return (method.upper() or ("POST" if fields else "GET")), endpoint
+
+
+def _http(prog: str, args: list[str]) -> tuple[str, str]:
+    """(method, url) of a curl/wget call."""
+    method = ""
+    data = False
+    url = ""
+    for index, arg in enumerate(args):
+        if arg in {"-X", "--request"} and index + 1 < len(args):
+            method = args[index + 1]
+        elif arg.startswith("--request="):
+            method = arg.split("=", 1)[1]
+        elif CURL_DATA.match(arg) or arg.startswith("--data") or arg.startswith("--post"):
+            data = True
+        elif arg.startswith(("http://", "https://")):
+            url = arg
+    return (method.upper() or ("POST" if data else "GET")), url
+
+
+def _endpoint_problem(method: str, endpoint: str, merge_host: bool) -> str | None:
+    if method == "GET":
+        return None
+    if GATE_ENDPOINT.search(endpoint):
+        return "Changing branch protection or rulesets gets round the CI gates (AGENTS.md R6.2)."
+    if not merge_host and MERGE_ENDPOINT.search(endpoint):
+        return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
+    return None
+
+
+def _gh_flags_dropped(args: list[str]) -> list[str]:
+    out: list[str] = []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in {"-R", "--repo", "--hostname"}:
+            skip = True
+        elif not arg.startswith(("--repo=", "--hostname=")):
+            out.append(arg)
+    return out
+
+
+def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> str | None:
+    words = _strip_prefix(words)
+    if not words:
+        return None
+    prog = os.path.basename(words[0])
+    args = words[1:]
+    if prog in SHELLS:
+        for index, arg in enumerate(args):
+            if arg == "-c" or (arg.startswith("-") and not arg.startswith("--") and arg.endswith("c")):
+                if index + 1 < len(args) and depth < MAX_DEPTH:
+                    return _scan(args[index + 1], merge_host, cwd, depth + 1)
+        return None
+    if prog == "git":
+        repo, rest = _git(words)
+        if not rest:
+            return None
+        sub, sargs = rest[0], rest[1:]
+        if sub == "commit":
+            short = any(re.match(r"^-[A-Za-z]*n[A-Za-z]*$", a) for a in sargs if not a.startswith("--"))
+            if "--no-verify" in sargs or short:
+                return "--no-verify gets round the gates (AGENTS.md R6.1)."
+        elif sub == "push":
+            return _push_problem(sargs, repo, cwd, merge_host)
+        return None
+    if prog == "gh":
+        gargs = _gh_flags_dropped(args)
+        if gargs[:2] == ["workflow", "disable"]:
+            return "Disabling a workflow gets round the CI gates (AGENTS.md R6.2)."
+        if gargs[:2] == ["pr", "merge"] and not merge_host:
+            return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
+        if gargs[:1] == ["api"]:
+            method, endpoint = _gh_api(gargs[1:])
+            return _endpoint_problem(method, endpoint, merge_host)
+        return None
+    if prog in {"curl", "wget", "http", "https"}:
+        method, url = _http(prog, args)
+        return _endpoint_problem(method, url, merge_host)
+    return None
+
+
+def _scan(command: str, merge_host: bool, cwd: str | None, depth: int) -> str | None:
+    for words in _segments(command):
+        if any(w.startswith(f"{HOST_VAR}=") for w in words):
+            return f"{HOST_VAR} is read from the session environment, not set in a command (AGENTS.md R1.7)."
+        problem = _check(words, merge_host, cwd, depth)
+        if problem:
+            return problem
+    return None
+
+
+def violation(command: str, merge_host: bool, cwd: str | None = None) -> str | None:
+    """The reason the command must be stopped, or None when it may run."""
+    return _scan(command, merge_host, cwd, 0)
 
 
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
         command = str((payload.get("tool_input") or {}).get("command", ""))
-        reason = violation(command, os.environ.get(HOST_VAR) == "1")
+        cwd = payload.get("cwd") if isinstance(payload.get("cwd"), str) else None
+        reason = violation(command, os.environ.get(HOST_VAR) == "1", cwd)
     except Exception as error:  # noqa: BLE001 - a guard must never become the thing that breaks the session
         print(f"merge_guard: skipped ({error})", file=sys.stderr)
         return 0

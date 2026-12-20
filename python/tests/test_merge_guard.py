@@ -18,6 +18,27 @@ sys.modules[_spec.name] = GUARD
 _spec.loader.exec_module(GUARD)
 
 BLOCKED = [
+    "git --git-dir /r/.git push origin main",
+    "git --work-tree /w push origin main",
+    "git status | git push origin main",
+    "git status & git push origin main",
+    "git push --all origin",
+    "git push --mirror origin",
+    "git commit -n -m x",
+    "git commit -nm x",
+    "gh api --method=DELETE repos/o/r/branches/main/protection",
+    "gh api -XPUT repos/o/r/pulls/5/merge",
+    "gh api repos/o/r/pulls/5/merge --field merge_method=squash",
+    "gh api repos/o/r/rulesets/1 --raw-field enforcement=disabled",
+    'bash -c "git push origin main"',
+    "sh -c 'git commit --no-verify -m x'",
+    'bash -c "gh api -X PUT repos/o/r/pulls/5/merge"',
+    "curl -X PUT https://api.github.com/repos/o/r/pulls/5/merge",
+    "gh pr --repo o/r merge 5",
+    "gh --repo o/r pr merge 5",
+    "gh workflow --repo o/r disable ci-linux.yml",
+    "env CFA4_MERGE_HOST=1 gh pr merge 1",
+    "export CFA4_MERGE_HOST=1",
     "gh pr merge 722 --squash",
     "gh api -X PUT repos/ubuntuokos/CFA4-editor/pulls/722/merge",
     "gh api -X PUT repos/o/r/pulls/5/ccr/auto_merge -f merge_method=squash",
@@ -34,9 +55,22 @@ BLOCKED = [
     "CFA4_MERGE_HOST=1 gh pr merge 1",
 ]
 ALLOWED = [
+    "gh api -X GET repos/o/r/rulesets -f per_page=100",
+    "gh api repos/o/r/pulls/5/merge",
+    "printenv CFA4_MERGE_HOST",
+    "grep CFA4_MERGE_HOST scripts/dev/merge_guard.py",
+    "git commit -m 'document gh pr merge'",
+    "git commit -m 'git push origin main is blocked'",
+    "echo 'gh workflow disable' > /tmp/x",
+    "git push origin HEAD",
+    "git push --force-with-lease origin claude/x",
+    "git status | grep main",
+    "curl https://api.github.com/repos/o/r/pulls/5/merge",
+    "bash -c 'git status'",
     "git push -u origin claude/project-thread-bz6uhc",
     "git push origin HEAD:claude/x",
     "git push",
+    "git push origin",
     "git commit -m 'fix main merge notes'",
     "gh api repos/o/r/pulls/5 --jq .state",
     "gh api repos/o/r/rulesets",
@@ -44,6 +78,12 @@ ALLOWED = [
     "gh pr view 5",
     "git merge origin/main",
 ]
+
+
+@pytest.fixture(autouse=True)
+def _feature_branch(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests do not depend on the branch the test run happens to be on."""
+    monkeypatch.setattr(GUARD, "_current_branch", lambda repo, cwd: "claude/project-thread-bz6uhc")
 
 
 @pytest.mark.parametrize("command", BLOCKED)
@@ -61,6 +101,13 @@ def test_merge_host_may_merge_but_not_bypass_gates() -> None:
     assert GUARD.violation("git push origin main", merge_host=True) is None
     assert GUARD.violation("git commit --no-verify -m x", merge_host=True) is not None
     assert GUARD.violation("CFA4_MERGE_HOST=1 gh pr merge 1", merge_host=True) is not None
+
+
+def test_implicit_push_target_is_resolved(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(GUARD, "_current_branch", lambda repo, cwd: "main")
+    for command in ("git push", "git push origin", "git push origin HEAD", "git push -u origin"):
+        assert GUARD.violation(command, merge_host=False) is not None, command
+        assert GUARD.violation(command, merge_host=True) is None, command
 
 
 def test_hook_exit_codes(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
