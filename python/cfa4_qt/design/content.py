@@ -168,3 +168,31 @@ SCOPE_GRID: Final = "#282828"
 SCOPE_GRID_STRONG: Final = "#404040"
 SCOPE_HDR_203: Final[RGBA] = (255, 200, 80, 90)  # the 203 nit reference line
 SCOPE_SKIN_LINE: Final[RGBA] = (220, 170, 120, 110)  # the skin-tone line of the vectorscope
+
+# --- export, DCP and credits panels (DS3d) -----------------------------------------------------------------------
+ERROR_TEXT: Final = "#d04040"  # an error line in the export panel (range warning, problem, failed summary)
+SMART_COPY: Final = "#3fa36b"  # smart export: a stream-copied stretch
+SMART_BOUNDARY: Final = "#d9a33a"  # re-encoded at a cut
+SMART_RENDER: Final = "#d05a4a"  # rendered
+SMART_ERROR: Final = "#e08a6a"
+DCP_NEUTRAL: Final = "#7a7a7a"  # an unknown or unfinished DCP verdict
+DCP_VERDICT_COLOURS: Final[dict[str, str]] = {
+    "PASS": "#3a9a50",
+    "FAIL": "#c83c3c",
+    "WARNING": "#c8961e",
+    "INCOMPLETE": DCP_NEUTRAL,
+    "INTERRUPTED": DCP_NEUTRAL,
+}
+CREDITS_PICTURE_BG: Final = "#000000"  # the credits preview picture and its placeholder text
+CREDITS_PICTURE_FG: Final = "#888888"
+CREDITS_PREVIEW_BG: Final = "#111111"  # behind the template preview
+CREDITS_OTHER: Final = "#808080"  # a page strip of an unknown behaviour
+CREDITS_KIND: Final[dict[str, str]] = {  # the page strip by behaviour; neutral, readable on light and dark
+    "scroll": "#4f7cac",
+    "card": "#8a6fb0",
+    "crawl": "#5f9c74",
+    "title": "#b0864f",
+    "opening": "#a8794a",
+    "chapter": "#9c6f5f",
+    "lowerThird": "#4f9ca0",
+}
