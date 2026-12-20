@@ -23,8 +23,25 @@ pub struct CencConfig {
     pub key: [u8; 16],
     /// Key id written to `tenc`.
     pub kid: [u8; 16],
-    /// First per-sample IV; sample `n` uses `iv_seed + n` (wrapping). Must be random per file and key.
-    pub iv_seed: u64,
+    /// First per-sample IV; sample `n` uses `iv_seed + n` (wrapping). Random per file and key
+    /// ([`CencConfig::new`]); never set by the caller, so it cannot be reused by mistake.
+    iv_seed: u64,
+}
+
+impl CencConfig {
+    /// A configuration with a fresh random IV seed from the operating system.
+    pub fn new(key: [u8; 16], kid: [u8; 16]) -> Result<Self> {
+        let mut b = [0u8; 8];
+        getrandom::fill(&mut b).map_err(|e| Error::Mux(format!("no random numbers: {e}")))?;
+        Ok(Self { key, kid, iv_seed: u64::from_be_bytes(b) })
+    }
+
+    /// A configuration with a chosen IV seed. Only for tests that compare against a reference
+    /// encoder; reusing a seed with the same key repeats the key stream.
+    #[doc(hidden)]
+    pub fn with_iv_seed(key: [u8; 16], kid: [u8; 16], iv_seed: u64) -> Self {
+        Self { key, kid, iv_seed }
+    }
 }
 
 impl std::fmt::Debug for CencConfig {
@@ -87,9 +104,10 @@ impl TrackEnc {
         let seed = self.cfg.iv_seed.wrapping_add(self.n);
         self.n += 1;
         let iv = seed.to_be_bytes();
-        let mut full = [0u8; 16];
-        full[..8].copy_from_slice(&iv);
-        let mut c = Ctr64BE::<Aes128>::new((&self.cfg.key).into(), (&full).into());
+        // ISO/IEC 23001-7 9.2: with an 8-byte IV the 128-bit counter block is the IV in the high
+        // 8 bytes and a block counter that starts at zero in the low 8 bytes (`Ctr64BE` counts it).
+        let block = (u128::from(seed) << 64).to_be_bytes();
+        let mut c = Ctr64BE::<Aes128>::new((&self.cfg.key).into(), (&block).into());
         let mut out = data.to_vec();
         let mut subs = Vec::new();
         match self.nals {
@@ -214,6 +232,13 @@ fn subsamples(data: &[u8], n: Nals) -> Result<Vec<(u16, u32)>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_draws_a_fresh_iv_seed_each_time() {
+        let a = CencConfig::new([1; 16], [2; 16]).unwrap();
+        let b = CencConfig::new([1; 16], [2; 16]).unwrap();
+        assert_ne!(a.iv_seed, b.iv_seed);
+    }
 
     #[test]
     fn a_slice_keeps_prefix_and_header_clear_and_other_nals_are_clear() {
