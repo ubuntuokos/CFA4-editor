@@ -683,13 +683,26 @@ pub fn aces_container_issues(b: &[u8]) -> Vec<String> {
         pos += 4;
         let Some(value) = b.get(pos..pos.saturating_add(size)) else { break };
         pos += size;
-        seen.insert(attr.to_string());
+        // a required attribute counts only with the type and size the profile fixes
+        let typed = match attr {
+            "dataWindow" | "displayWindow" => ty == "box2i" && value.len() == 16,
+            "pixelAspectRatio" | "screenWindowWidth" => ty == "float" && value.len() == 4,
+            "screenWindowCenter" => ty == "v2f" && value.len() == 8,
+            "channels" => false, // counted below, only when it is a readable chlist
+            _ => true,
+        };
+        if typed {
+            seen.insert(attr.to_string());
+        }
         match (attr, ty) {
             ("acesImageContainerFlag", "int") => flag = le32(value, 0),
             ("compression", "compression") => comp = value.first().copied(),
             ("chromaticities", "chromaticities") => chroma = chromaticities(value),
             ("lineOrder", "lineOrder") => line_order = value.first().copied(),
-            ("channels", "chlist") => chans = Some(channels(value)),
+            ("channels", "chlist") => {
+                chans = Some(channels(value));
+                seen.insert("channels".to_string());
+            }
             ("multiView", _) => multi_view = true,
             _ => {}
         }
@@ -770,7 +783,8 @@ fn to_half(v: f32) -> u16 {
 /// `rgba` is `width × height` linear ACES2065-1 pixels, four floats each.
 pub fn write_aces_container(width: u32, height: u32, rgba: &[f32]) -> Result<Vec<u8>> {
     let (w, h) = (width as usize, height as usize);
-    let count = w.checked_mul(h).filter(|&n| n > 0 && (n as u64) <= MAX_PIXELS);
+    // a scan line must stay within what the decoder reads back (4 half samples = 8 bytes a pixel)
+    let count = w.checked_mul(h).filter(|&n| n > 0 && (n as u64) <= MAX_PIXELS && w.saturating_mul(8) <= MAX_CHUNK_BYTES);
     let Some(count) = count else {
         return Err(MediaError::Unsupported(format!("an ACES container of {width}×{height} pixels")));
     };

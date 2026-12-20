@@ -551,3 +551,52 @@ fn aces_container_writer_refuses_bad_sizes() {
     assert!(write_aces_container(2, 2, &[0.0; 7]).is_err());
     assert!(write_aces_container(u32::MAX, u32::MAX, &[]).is_err());
 }
+
+#[test]
+fn aces_container_profile_survives_mutation() {
+    let f = exr_file_with(RGBA_HALF, [0, 0, 3, 1], [0, 0, 3, 1], 0, &aces_extra(1, AP0), pattern);
+    let header_end = f.len().min(600);
+    let run = |b: Vec<u8>| assert!(std::panic::catch_unwind(|| aces_container_issues(&b)).is_ok());
+    for n in 0..=header_end {
+        run(f[..n].to_vec());
+    }
+    for i in 0..header_end {
+        for bit in 0..8 {
+            let mut m = f.clone();
+            m[i] ^= 1 << bit;
+            run(m);
+        }
+    }
+    // corrupt attribute sizes: every 4-byte window set to huge values
+    for i in 8..header_end.saturating_sub(4) {
+        let mut m = f.clone();
+        m[i..i + 4].copy_from_slice(&u32::MAX.to_le_bytes());
+        run(m);
+    }
+}
+
+#[test]
+fn aces_container_required_attributes_need_the_right_type() {
+    // a required name with the wrong type or size does not count as present
+    let mut extra = aces_extra(1, AP0);
+    for e in &mut extra {
+        if e.0 == "screenWindowWidth" {
+            *e = ("screenWindowWidth", "string", b"x".to_vec());
+        }
+    }
+    let f = exr_file_with(RGBA_HALF, [0, 0, 3, 1], [0, 0, 3, 1], 0, &extra, pattern);
+    assert!(aces_container_issues(&f).iter().any(|i| i.contains("screenWindowWidth")));
+    // channels that is not a chlist is missing, not a silent pass
+    let mut g = exr_file_with(RGBA_HALF, [0, 0, 3, 1], [0, 0, 3, 1], 0, &aces_extra(1, AP0), pattern);
+    let at = g.windows(9).position(|w| w == b"channels\0").unwrap();
+    let ty = at + 9;
+    g[ty..ty + 6].copy_from_slice(b"strin\0");
+    assert!(aces_container_issues(&g).iter().any(|i| i.contains("channels")));
+}
+
+#[test]
+fn aces_container_writer_keeps_scan_lines_the_decoder_can_read() {
+    // 33 554 433 pixels of width would give a scan line above MAX_CHUNK_BYTES; refused before any
+    // allocation, whatever the buffer
+    assert!(write_aces_container(33_554_433, 1, &[]).is_err());
+}
