@@ -79,6 +79,8 @@ pub struct TrackConfig {
     /// Sample groups (`sbgp` + `sgpd`) to write. The runs of each group must cover exactly the
     /// samples written, and each run's description index must exist (or be 0, "no group").
     pub sample_groups: Vec<SampleGroup>,
+    /// Encrypt the track with `cenc` (progressive writer only; AVC, HEVC and compressed audio).
+    pub encryption: Option<crate::cenc::CencConfig>,
 }
 
 impl TrackConfig {
@@ -96,6 +98,7 @@ impl TrackConfig {
             volume: None,
             sdtp: Vec::new(),
             sample_groups: Vec::new(),
+            encryption: None,
         }
     }
 }
@@ -185,6 +188,8 @@ struct WTrack {
     chap_ref: Option<u32>,
     /// For chapter tracks: the chapters, written as samples at finish.
     chapter_source: Option<Vec<Chapter>>,
+    /// `cenc` state of an encrypted track.
+    enc: Option<crate::cenc::TrackEnc>,
 }
 
 fn pack_language(lang: &str) -> u16 {
@@ -271,7 +276,7 @@ fn write_mvhd(b: &mut BoxBuf, timescale: u32, duration: u64, next_id: u32) {
     b.end(m);
 }
 
-fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, force_co64: bool) -> Result<()> {
+fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, force_co64: bool, moov_at: u64) -> Result<()> {
     let trak = b.start(b"trak");
     let dur = presentation_duration(t, movie_ts);
     let v1 = dur > u32::MAX as u64;
@@ -456,7 +461,20 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
     let stbl = b.start(b"stbl");
     let m = b.start_full(b"stsd", 0, 0);
     b.u32(1);
-    t.cfg.entry.write(b, qt)?;
+    match &t.enc {
+        None => t.cfg.entry.write(b, qt)?,
+        Some(e) => {
+            // the protected entry: `encv` / `enca`, the original format in `sinf/frma`
+            let mut entry = t.cfg.entry.clone();
+            entry.format = crate::bytes::FourCc(if t.handler == Handler::Video { *b"encv" } else { *b"enca" });
+            let mut tmp = BoxBuf::new();
+            entry.write(&mut tmp, qt)?;
+            e.write_sinf(&mut tmp);
+            let len = tmp.buf.len() as u32;
+            tmp.buf.get_mut(..4).ok_or_else(|| Error::Mux("empty sample entry".into()))?.copy_from_slice(&len.to_be_bytes());
+            b.bytes(&tmp.buf);
+        }
+    }
     b.end(m);
     let tb = &t.t;
     let m = b.start_full(b"stts", 0, 0);
@@ -542,6 +560,9 @@ fn write_trak(b: &mut BoxBuf, t: &WTrack, movie_ts: u32, qt: bool, shift: u64, f
     }
     b.end(m);
     write_sample_groups(b, &t.cfg.sample_groups, sample_total)?;
+    if let Some(e) = &t.enc {
+        e.write_aux(b, moov_at);
+    }
     b.end(stbl);
     b.end(minf);
     b.end(mdia);
@@ -805,6 +826,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
     pub fn add_track(&mut self, cfg: TrackConfig) -> Result<usize> {
         let pcm = validate_track(&cfg)?;
         let handler = handler_of(&cfg.entry);
+        let enc = match &cfg.encryption {
+            Some(c) if pcm.is_some() => {
+                let _ = c;
+                return Err(Error::Mux("PCM tracks cannot be encrypted".into()));
+            }
+            Some(c) => Some(crate::cenc::TrackEnc::new(c, &cfg.entry)?),
+            None => None,
+        };
         let mut t = Tables::new();
         t.const_size = pcm;
         self.tracks.push(WTrack {
@@ -817,6 +846,7 @@ impl<W: Write + Seek> Mp4Writer<W> {
             tmcd_source: None,
             chap_ref: None,
             chapter_source: None,
+            enc,
         });
         Ok(self.tracks.len() - 1)
     }
@@ -918,9 +948,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
         if count == 0 {
             return Ok(());
         }
-        self.w.write_all(s.data)?;
+        let sealed = match self.tracks.get_mut(track).and_then(|t| t.enc.as_mut()) {
+            Some(e) => Some(e.encrypt(s.data)?),
+            None => None,
+        };
+        let bytes: &[u8] = sealed.as_deref().unwrap_or(s.data);
+        self.w.write_all(bytes)?;
         let offset = self.pos;
-        self.pos += s.data.len() as u64;
+        self.pos += bytes.len() as u64;
         let contiguous = self.last_track == Some(track);
         self.last_track = Some(track);
         let tr = &mut self.tracks[track];
@@ -1041,14 +1076,14 @@ impl<W: Write + Seek> Mp4Writer<W> {
         Ok(())
     }
 
-    fn build_moov(&self, shift: u64, force_co64: bool) -> Result<Vec<u8>> {
+    fn build_moov(&self, shift: u64, force_co64: bool, moov_at: u64) -> Result<Vec<u8>> {
         let qt = self.opts.brand == Brand::Mov;
         let ts = self.opts.movie_timescale.max(1);
         let mut b = BoxBuf::new();
         let m = b.start(b"moov");
         write_mvhd(&mut b, ts, movie_duration(&self.tracks, ts), self.tracks.len() as u32 + 1);
         for t in &self.tracks {
-            write_trak(&mut b, t, ts, qt, shift, force_co64)?;
+            write_trak(&mut b, t, ts, qt, shift, force_co64, moov_at)?;
         }
         write_udta(&mut b, &self.opts);
         b.end(m);
@@ -1058,7 +1093,7 @@ impl<W: Write + Seek> Mp4Writer<W> {
     /// Finish the file with `moov` after `mdat`. Returns the underlying writer.
     pub fn finish(mut self) -> Result<W> {
         self.finish_mdat()?;
-        let moov = self.build_moov(0, false)?;
+        let moov = self.build_moov(0, false, self.pos)?;
         self.w.write_all(&moov)?;
         self.w.flush()?;
         Ok(self.w)
@@ -1069,11 +1104,11 @@ impl<W: Read + Write + Seek> Mp4Writer<W> {
     /// Finish with `moov` in front of `mdat` ("fast start"): media data is shifted forward in place.
     pub fn finish_faststart(mut self) -> Result<W> {
         self.finish_mdat()?;
-        let mut moov = self.build_moov(0, false)?;
+        let mut moov = self.build_moov(0, false, self.pad_pos)?;
         let mut force = false;
         loop {
             let shift = moov.len() as u64;
-            let next = self.build_moov(shift, force)?;
+            let next = self.build_moov(shift, force, self.pad_pos)?;
             if next.len() == moov.len() {
                 moov = next;
                 break;
@@ -1131,6 +1166,9 @@ impl<W: Write> FragmentedWriter<W> {
         if validate_track(&cfg)?.is_some() {
             return Err(Error::Mux("PCM is not supported by the fragmented writer".into()));
         }
+        if cfg.encryption.is_some() {
+            return Err(Error::Mux("the fragmented writer does not encrypt".into()));
+        }
         let handler = handler_of(&cfg.entry);
         self.tracks.push(WTrack {
             id: self.tracks.len() as u32 + 1,
@@ -1142,6 +1180,7 @@ impl<W: Write> FragmentedWriter<W> {
             tmcd_source: None,
             chap_ref: None,
             chapter_source: None,
+            enc: None,
         });
         self.pending.push(Vec::new());
         self.next_dts.push(0);
@@ -1156,7 +1195,7 @@ impl<W: Write> FragmentedWriter<W> {
         let m = b.start(b"moov");
         write_mvhd(&mut b, ts, 0, self.tracks.len() as u32 + 1);
         for t in &self.tracks {
-            write_trak(&mut b, t, ts, qt, 0, false)?;
+            write_trak(&mut b, t, ts, qt, 0, false, 0)?;
         }
         let mv = b.start(b"mvex");
         for t in &self.tracks {
