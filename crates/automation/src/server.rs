@@ -83,6 +83,29 @@ pub struct RunParams {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+pub struct PlanReviseParams {
+    /// The revised plan as Markdown (the whole plan, not a patch).
+    pub content: String,
+    /// Optional structured fields, as for `plan_submit`.
+    #[serde(default)]
+    pub fields: Option<std::collections::BTreeMap<String, String>>,
+    /// The version this one is made on. It must be the latest version of the plan, or the call is refused with
+    /// `REVISE_STALE_BASE`.
+    pub based_on_version_id: String,
+    /// What changed and why, in the agent's words (required, not empty).
+    pub change_summary: String,
+    /// Which agent revises (announced, not authenticated), e.g. `claude-code`.
+    pub agent_kind: String,
+    /// The agent's own id.
+    pub agent_id: String,
+    /// The agent's session id.
+    pub session_id: String,
+    /// The task this revision is for, if any.
+    #[serde(default)]
+    pub task_id: Option<String>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 pub struct PlanSubmitParams {
     /// The plan as Markdown.
     pub content: String,
@@ -441,6 +464,25 @@ impl Cfa4Mcp {
             "taskId": p.task_id, "planKind": p.plan_kind,
         });
         let r = tokio::task::spawn_blocking(move || cfa4_store::plan_api::handle("plan.submit", &params)).await;
+        Ok(match r {
+            Ok(Ok(v)) => ok_json(&v),
+            Ok(Err(e)) => fail(format!("{}: {}", e.code, e.message)),
+            Err(e) => fail(join_error(e)),
+        })
+    }
+
+    #[tool(
+        title = "Revise a plan",
+        description = "Submit a revised version of a plan to the Plan Review of the CFA4 app, made on the latest version (`based_on_version_id`; a stale base is refused) with a change summary. The new version is in review and inherits no state; the user's open annotations are carried to it where their text is found exactly, and otherwise wait for the user. There is no tool to approve a plan, to write or resolve annotations, or to authorize execution: only the user can, in the app.",
+        annotations(read_only_hint = false, destructive_hint = false, idempotent_hint = false, open_world_hint = false)
+    )]
+    async fn plan_revise(&self, Parameters(p): Parameters<PlanReviseParams>) -> Result<CallToolResult, McpError> {
+        let params = json!({
+            "content": p.content, "fields": p.fields.unwrap_or_default(), "basedOnVersionId": p.based_on_version_id,
+            "changeSummary": p.change_summary, "agentKind": p.agent_kind, "agentId": p.agent_id,
+            "sessionId": p.session_id, "taskId": p.task_id,
+        });
+        let r = tokio::task::spawn_blocking(move || cfa4_store::plan_api::handle("plan.revise", &params)).await;
         Ok(match r {
             Ok(Ok(v)) => ok_json(&v),
             Ok(Err(e)) => fail(format!("{}: {}", e.code, e.message)),
@@ -964,7 +1006,9 @@ mod tests {
         for want in ["command_list", "command_run", "command_batch", "doc_inspect", "render_preview", "project_inspect", "render_frame", "ui_click"] {
             assert!(names.contains(&want), "{want} not listed");
         }
-        assert!(names.contains(&"plan_submit"), "plan_submit not listed");
+        assert!(names.contains(&"plan_submit") && names.contains(&"plan_revise"), "plan_submit or plan_revise not listed");
+        // annotating is the user's: no annotation tool, and no tool that writes a decision
+        assert!(!names.iter().any(|n| n.contains("annotation") || n.contains("resolve") || n.contains("reanchor")), "an annotation tool is listed: {names:?}");
         assert!(!names.iter().any(|n| n.contains("approv") || n.contains("authoriz")), "an approval tool is listed: {names:?}");
         let ro = |n: &str| tools.iter().find(|t| t["name"] == n).map(|t| t["annotations"]["readOnlyHint"].clone());
         assert_eq!((ro("command_list"), ro("command_run")), (Some(json!(true)), Some(json!(false))));

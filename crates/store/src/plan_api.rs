@@ -4,6 +4,7 @@
 //! commands (ADR 0017) with no method here.
 
 use crate::plan::SubmitContext;
+use crate::plan_annotations::{NewAnnotation, ReviseContext};
 use crate::{Store, StoreConfig, StoreError};
 use cfa4_plan_review::{PlanSubmission, validate_submission};
 use serde_json::{Value, json};
@@ -19,10 +20,30 @@ fn bad(message: impl Into<String>) -> PlanError {
     PlanError { code: "PLAN_BAD_PARAMS", message: message.into() }
 }
 
+/// Stable refusal codes the annotation layer puts in front of a `Query` detail (`CODE: message`).
+const REFUSAL_CODES: &[&str] = &[
+    "ANNOTATION_BAD_ANCHOR",
+    "ANNOTATION_BAD_TARGET",
+    "ANNOTATION_DELETED",
+    "ANNOTATION_EVENT_NOT_ALLOWED",
+    "ANNOTATION_RESPONSE_REQUIRED",
+    "ANNOTATION_SECTION_NOT_FOUND",
+    "DIFF_DIFFERENT_PLANS",
+    "PLAN_BAD_PARAMS",
+    "PLAN_NOT_FOUND",
+    "REVISE_STALE_BASE",
+    "REVISE_SUMMARY_REQUIRED",
+];
+
+fn refusal_code(detail: &str) -> Option<&'static str> {
+    let head = detail.split(':').next()?;
+    REFUSAL_CODES.iter().copied().find(|c| *c == head)
+}
+
 fn store_error(e: StoreError) -> PlanError {
     let code = match &e {
         StoreError::Unavailable { .. } => "PLAN_STORE_UNAVAILABLE",
-        StoreError::Query { .. } => "PLAN_STORE_REFUSED",
+        StoreError::Query { detail } => refusal_code(detail).unwrap_or("PLAN_STORE_REFUSED"),
         _ => "PLAN_STORE_ERROR",
     };
     let message = match &e {
@@ -86,12 +107,148 @@ where
 
 /// Whether `method` is one of ours.
 pub fn owns(method: &str) -> bool {
-    matches!(method, "plan.submit" | "plan.list" | "plan.get" | "plan.outline")
+    matches!(
+        method,
+        "plan.submit"
+            | "plan.list"
+            | "plan.get"
+            | "plan.outline"
+            | "plan.revise"
+            | "plan.versions"
+            | "plan.diff"
+            | "plan.annotation.add"
+            | "plan.annotation.edit"
+            | "plan.annotation.event"
+            | "plan.annotation.reanchor"
+            | "plan.annotation.list"
+            | "plan.annotation.history"
+    )
+}
+
+fn usize_param(p: &Value, key: &str) -> Result<usize, PlanError> {
+    p.get(key).and_then(Value::as_u64).and_then(|n| usize::try_from(n).ok()).ok_or_else(|| bad(format!("`{key}` must be a non-negative integer")))
+}
+
+fn fields_param(p: &Value) -> Result<std::collections::BTreeMap<String, String>, PlanError> {
+    let mut fields = std::collections::BTreeMap::new();
+    if let Some(obj) = p.get("fields") {
+        let obj = obj.as_object().ok_or_else(|| bad("`fields` must be an object of strings"))?;
+        for (k, v) in obj {
+            let v = v.as_str().ok_or_else(|| bad(format!("field `{k}` must be a string")))?;
+            fields.insert(k.clone(), v.to_owned());
+        }
+    }
+    Ok(fields)
+}
+
+fn revise(p: &Value) -> Result<Value, PlanError> {
+    let content = text(p, "content")?.to_owned();
+    let plan = validate_submission(&PlanSubmission { content, fields: fields_param(p)? }).map_err(|e| PlanError { code: e.code(), message: e.to_string() })?;
+    let ctx = ReviseContext {
+        version_id: uuid_v7()?,
+        session_ref_id: uuid_v7()?,
+        based_on_version_id: text(p, "basedOnVersionId")?.to_owned(),
+        agent_kind: text(p, "agentKind")?.to_owned(),
+        agent_id: text(p, "agentId")?.to_owned(),
+        session_id: text(p, "sessionId")?.to_owned(),
+        task_id: opt_text(p, "taskId")?.unwrap_or("").to_owned(),
+        change_summary: opt_text(p, "changeSummary")?.unwrap_or("").to_owned(),
+    };
+    run(|store| async move {
+        let done = store.plan().revise(&ctx, &plan).await.map_err(store_error)?;
+        Ok(json!({
+            "planId": done.submitted.plan_id, "versionId": done.submitted.version_id, "versionNo": done.submitted.version_no,
+            "state": done.submitted.state, "carried": done.carried, "needsReanchor": done.needs_reanchor, "orphaned": done.orphaned,
+            "contentSha256": plan.content_sha256, "scopeSha256": plan.scope_sha256, "approved": false,
+        }))
+    })
+}
+
+fn annotation(method: &str, p: &Value) -> Result<Value, PlanError> {
+    match method {
+        "plan.annotation.add" => {
+            let n = NewAnnotation {
+                annotation_id: uuid_v7()?,
+                version_id: text(p, "versionId")?.to_owned(),
+                section_key: text(p, "sectionKey")?.to_owned(),
+                kind: opt_text(p, "kind")?.unwrap_or("comment").to_owned(),
+                start: usize_param(p, "start")?,
+                end: usize_param(p, "end")?,
+                body: text(p, "body")?.to_owned(),
+                author_ref: text(p, "authorRef")?.to_owned(),
+            };
+            run(|store| async move {
+                store.plan().annotation_add(&n).await.map_err(store_error)?;
+                Ok(json!({ "annotationId": n.annotation_id }))
+            })
+        }
+        "plan.annotation.edit" => {
+            let (id, body, who) = (text(p, "annotationId")?.to_owned(), text(p, "body")?.to_owned(), text(p, "authorRef")?.to_owned());
+            run(|store| async move {
+                let rev = store.plan().annotation_edit(&id, &body, &who).await.map_err(store_error)?;
+                Ok(json!({ "annotationId": id, "revNo": rev }))
+            })
+        }
+        "plan.annotation.event" => {
+            let id = text(p, "annotationId")?.to_owned();
+            let event = text(p, "event")?.to_owned();
+            let resolution = opt_text(p, "resolution")?.unwrap_or("none").to_owned();
+            let response = opt_text(p, "agentResponse")?.map(str::to_owned);
+            let actor_kind = text(p, "actorKind")?.to_owned();
+            let actor_ref = text(p, "actorRef")?.to_owned();
+            run(|store| async move {
+                let seq = store.plan().annotation_event(&id, &event, &resolution, response.as_deref(), &actor_kind, &actor_ref).await.map_err(store_error)?;
+                Ok(json!({ "annotationId": id, "seq": seq }))
+            })
+        }
+        "plan.annotation.reanchor" => {
+            let id = text(p, "annotationId")?.to_owned();
+            let to = text(p, "toVersionId")?.to_owned();
+            let key = text(p, "sectionKey")?.to_owned();
+            let (start, end) = (usize_param(p, "start")?, usize_param(p, "end")?);
+            let who = text(p, "actorRef")?.to_owned();
+            run(|store| async move {
+                store.plan().annotation_reanchor(&id, &to, &key, start, end, &who).await.map_err(store_error)?;
+                Ok(json!({ "annotationId": id, "toVersionId": to }))
+            })
+        }
+        "plan.annotation.list" => {
+            let id = text(p, "versionId")?.to_owned();
+            run(|store| async move {
+                let rows = store.plan().annotations(&id).await.map_err(store_error)?;
+                Ok(json!({ "versionId": id, "annotations": rows }))
+            })
+        }
+        "plan.annotation.history" => {
+            let id = text(p, "annotationId")?.to_owned();
+            run(|store| async move {
+                let history = store.plan().annotation_history(&id).await.map_err(store_error)?;
+                Ok(json!({ "annotationId": id, "history": history }))
+            })
+        }
+        _ => Err(bad(format!("unknown plan method `{method}`"))),
+    }
 }
 
 pub fn handle(method: &str, p: &Value) -> Result<Value, PlanError> {
     match method {
         "plan.submit" => submit(p),
+        "plan.revise" => revise(p),
+        "plan.versions" => {
+            let id = text(p, "planId")?.to_owned();
+            run(|store| async move {
+                let versions = store.plan().versions(&id).await.map_err(store_error)?;
+                Ok(json!({ "planId": id, "versions": versions }))
+            })
+        }
+        "plan.diff" => {
+            let (from, to) = (text(p, "fromVersionId")?.to_owned(), text(p, "toVersionId")?.to_owned());
+            run(|store| async move {
+                let diff = store.plan().diff(&from, &to).await.map_err(store_error)?;
+                Ok(json!(diff))
+            })
+        }
+        m if m.starts_with("plan.annotation.") => annotation(m, p),
         "plan.list" => {
             let project = opt_text(p, "projectRef")?.map(str::to_owned);
             run(|store| async move {

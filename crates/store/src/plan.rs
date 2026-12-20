@@ -83,11 +83,11 @@ pub struct SectionRow {
 }
 
 pub struct PlanStore {
-    store: Store,
+    pub(crate) store: Store,
 }
 
 const GENESIS: &str = "0000000000000000000000000000000000000000000000000000000000000000";
-const KINDS: &[&str] = &["dev", "dev_import", "film", "script", "edit", "production"];
+pub(crate) const KINDS: &[&str] = &["dev", "dev_import", "film", "script", "edit", "production"];
 
 fn corrupt(id: &str, e: impl std::fmt::Display) -> StoreError {
     StoreError::Corrupt { id: id.to_owned(), detail: e.to_string() }
@@ -280,7 +280,7 @@ fn event_json(seq: i64, prev: &str, kind: &str, subject: Option<&str>, actor_kin
     json!({"seq": seq, "prev_hash": prev, "kind": kind, "subject_id": subject, "actor_kind": actor_kind, "actor_ref": actor_ref, "payload": payload, "at_ms": at_ms})
 }
 
-async fn append_audit(
+pub(crate) async fn append_audit(
     tx: &tokio_postgres::Transaction<'_>,
     kind: &str,
     subject: Option<&str>,
