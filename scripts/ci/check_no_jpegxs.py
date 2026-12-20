@@ -24,7 +24,9 @@ from pathlib import Path
 NAME_RE = re.compile(r"(?i)(jpeg[-_ ]?xs|svt[-_]?jpegxs|libjxs|\bjxs[-_]?(enc|dec)\b|\bjxsv\b)")
 # Build sources that must never switch JPEG XS on (comments are ignored).
 REPO_SOURCES = ["scripts/dev", "packaging"]
-SELF = {"check_no_jpegxs.py", "test_check_no_jpegxs.py"}
+# the checker and its test, and the live-studio staging guard that refuses a JPEG XS library (and its test): they name
+# JPEG XS only to detect or refuse it
+SELF = {"check_no_jpegxs.py", "test_check_no_jpegxs.py", "stage-libobs.sh", "test_stage_libobs.py"}
 TEXT_SUFFIXES = {".sh", ".yaml", ".yml", ".env", ".txt", ".cmake", ".toml", ".in", ".py", ".rules", ""}
 
 

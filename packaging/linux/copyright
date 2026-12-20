@@ -45,7 +45,7 @@ License: GPL-2.0-or-later
  under GPL-3.0-or-later. Some files are ISC, MIT, BSD or LGPL-2.1-or-later (COPYING). The corresponding source
  is the unmodified upstream release named in /usr/share/doc/cfa4-live-studio/libobs/BUILDINFO (plus the
  build allow-list scripts/dev/libobs-modules.cmake); its licence text and the checksums of the shipped
- libraries are in the same directory. Contains no JPEG XS code.
+ libraries are in the same directory. Contains none of the video codecs CFA4 excludes (register row EX-060).
 
 Files: opt/cfa4/ffmpeg-*-restricted/* (cfa4-restricted-extras only)
 Copyright: the FFmpeg developers; x264 and x265 come from Ubuntu's archive
