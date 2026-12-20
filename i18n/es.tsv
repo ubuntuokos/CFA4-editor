@@ -6249,3 +6249,9 @@
 	Mask feather	Desvanecimiento de máscara
 	Mask opacity	Opacidad de máscara
 	Mask expansion	Expansión de máscara
+	Background Blur	Desenfoque de fondo
+	Matte Layer	Capa de máscara
+	Matte From	Máscara a partir de
+	Matte Feather	Suavizado de la máscara
+	Stretch Matte to Fit	Ajustar la máscara al tamaño
+	Invert Matte	Invertir máscara

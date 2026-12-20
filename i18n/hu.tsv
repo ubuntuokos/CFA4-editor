@@ -6545,3 +6545,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Mask feather	Maszk lágyítása
 	Mask opacity	Maszk átlátszatlansága
 	Mask expansion	Maszk kiterjesztése
+	Background Blur	Háttér elmosása
+	Matte Layer	Maszkréteg
+	Matte From	Maszk forrása
+	Matte Feather	Maszk lágyítása
+	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
+	Invert Matte	Maszk invertálása

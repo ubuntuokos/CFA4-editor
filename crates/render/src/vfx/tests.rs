@@ -70,6 +70,7 @@ const NEW_IDS: &[&str] = &[
     "adaptive_sharpen",
     "channel_blur",
     "compound_blur",
+    "background_blur",
     "focus_blur",
     "rack_focus",
     "quick_glitch",
@@ -564,6 +565,84 @@ fn track_matte_uses_the_other_tracks_alpha_and_luma() {
     set(&mut e, "composite", ParamValue::Choice(1));
     let o = run("track_matte", &e, &img, &c);
     assert!(close(o.get(1, 1)[3], 1.0, 1e-3) && close(o.get(6, 1)[3], 0.0, 1e-4));
+}
+
+#[test]
+fn background_blur_keeps_the_matte_sharp_and_blurs_the_rest() {
+    struct Env(Image);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            (i == 0).then(|| self.0.clone())
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // foreground matte: the left half is opaque, the right half transparent
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let env = Env(matte);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = picture(64, 64);
+    let mut e = inst("background_blur");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    setf(&mut e, "max", 24.0);
+    setf(&mut e, "feather", 0.0);
+    let o = run("background_blur", &e, &pic, &c);
+    // deep inside the foreground: untouched; deep inside the background: blurred
+    let (fg, bg) = (o.get(8, 32), o.get(56, 32));
+    assert!((0..4).all(|k| close(fg[k], pic.get(8, 32)[k], 1e-4)), "foreground changed {fg:?}");
+    assert!((0..4).any(|k| !close(bg[k], pic.get(56, 32)[k], 1e-3)), "background not blurred {bg:?}");
+    // Invert Matte swaps the roles
+    set(&mut e, "invert", ParamValue::Bool(true));
+    let o = run("background_blur", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], pic.get(56, 32)[k], 1e-4)));
+    assert!((0..4).any(|k| !close(o.get(8, 32)[k], pic.get(8, 32)[k], 1e-3)));
+    // no matte layer chosen: the picture is all foreground
+    set(&mut e, "layer", ParamValue::Choice(0));
+    assert!(max_diff(&run("background_blur", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: a zero-sized matte plane must not panic
+    let tiny = Env(Image::new(1, 1));
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "layer", ParamValue::Choice(1));
+    let _ = run("background_blur", &e, &pic, &c2);
 }
 
 #[test]

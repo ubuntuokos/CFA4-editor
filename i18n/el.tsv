@@ -6242,3 +6242,9 @@ export.summary	Low	χαμηλή
 	Mask feather	Σκληρότητα άκρων μάσκας
 	Mask opacity	Αδιαφάνεια μάσκας
 	Mask expansion	Επέκταση μάσκας
+	Background Blur	Θάμπωμα φόντου
+	Matte Layer	Επίπεδο μάσκας
+	Matte From	Μάσκα από
+	Matte Feather	Εξομάλυνση μάσκας
+	Stretch Matte to Fit	Προσαρμογή μάσκας στο μέγεθος
+	Invert Matte	Αντιστροφή μάσκας

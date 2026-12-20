@@ -6242,3 +6242,9 @@ export.summary	Low	matala
 	Mask feather	Maskin sulkeus
 	Mask opacity	Maskin peittävyys
 	Mask expansion	Maskin laajennus
+	Background Blur	Taustan sumennus
+	Matte Layer	Maskitaso
+	Matte From	Maski lähteestä
+	Matte Feather	Maskin pehmennys
+	Stretch Matte to Fit	Venytä maski sopivaksi
+	Invert Matte	Käännä maski

@@ -6239,3 +6239,9 @@ export.summary	Low	低
 	Mask feather	遮色片羽化
 	Mask opacity	遮色片不透明度
 	Mask expansion	遮色片擴展
+	Background Blur	背景模糊
+	Matte Layer	遮罩圖層
+	Matte From	遮罩來源
+	Matte Feather	遮罩羽化
+	Stretch Matte to Fit	拉伸遮罩以符合
+	Invert Matte	反轉遮罩

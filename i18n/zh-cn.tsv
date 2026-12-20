@@ -6239,3 +6239,9 @@
 	Mask feather	蒙版羽化
 	Mask opacity	蒙版不透明度
 	Mask expansion	蒙版扩展
+	Background Blur	背景模糊
+	Matte Layer	遮罩图层
+	Matte From	遮罩来源
+	Matte Feather	遮罩羽化
+	Stretch Matte to Fit	拉伸遮罩以适应
+	Invert Matte	反转遮罩

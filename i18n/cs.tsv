@@ -6240,3 +6240,9 @@ export.summary	Low	nízká
 	Mask feather	Prolnutí masky
 	Mask opacity	Průhlednost masky
 	Mask expansion	Rozšíření masky
+	Background Blur	Rozostření pozadí
+	Matte Layer	Vrstva masky
+	Matte From	Maska z
+	Matte Feather	Změkčení masky
+	Stretch Matte to Fit	Roztáhnout masku na velikost
+	Invert Matte	Invertovat masku

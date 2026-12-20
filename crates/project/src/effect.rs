@@ -287,6 +287,7 @@ pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhanc
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
     "time_displacement",
+    "background_blur",
     "adaptive_sharpen",
     "spill_suppress",
     "hsl_qualifier",
