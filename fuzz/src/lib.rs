@@ -1242,6 +1242,28 @@ pub fn captions(data: &[u8]) {
     let _ = cfa4_captions::parse(i.rest(), format);
 }
 
+/// Plan Review (PLR-F2): two plan texts (split at the first NUL; invalid UTF-8 becomes U+FFFD, as it does
+/// in the JSON that reaches the store), an anchor on every section of the first plan with hostile
+/// offsets, re-anchoring in the second, and the diff of the two. None of it may panic.
+pub fn plan_review(data: &[u8]) {
+    let mut i = Input::new(data);
+    let (start, end) = (usize::from(i.u16()), usize::from(i.u16()));
+    let rest = i.rest();
+    let split = rest.iter().position(|b| *b == 0).unwrap_or(rest.len());
+    let (a, b) = rest.split_at(split);
+    let sub = |bytes: &[u8]| cfa4_plan_review::PlanSubmission { content: String::from_utf8_lossy(bytes).into_owned(), fields: Default::default() };
+    let b = b.get(1..).unwrap_or(&[]);
+    let (Ok(old), Ok(new)) = (cfa4_plan_review::validate_submission(&sub(a)), cfa4_plan_review::validate_submission(&sub(b))) else { return };
+    for section in &old.model.sections {
+        for (s, e) in [(start, end), (start % 7, start % 7 + end), (usize::MAX, usize::MAX), (0, usize::MAX)] {
+            if let Ok(anchor) = cfa4_plan_review::make_anchor(section, s, e) {
+                let _ = cfa4_plan_review::reanchor(&anchor, &new.model);
+            }
+        }
+    }
+    let _ = cfa4_plan_review::diff_plans(&old, &new);
+}
+
 /// Recipe parser and registry (F1, layer A): every input goes through the full import path, and a
 /// rejected one must leave the registry as it was.
 pub fn recipe(data: &[u8]) {
@@ -1372,6 +1394,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("captions", "cfa4-captions", captions),
     ("credits", "cfa4-credits", credits),
     ("recipe", "cfa4-recipe", recipe),
+    ("plan_review", "cfa4-plan-review", plan_review),
     ("graphics_template", "cfa4-project", graphics_template),
 ];
 

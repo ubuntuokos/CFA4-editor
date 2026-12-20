@@ -105,6 +105,10 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
             b"\x01WEBVTT\n\n00:01.000 --> 00:02.000\nHi\n",
             b"\x05<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0s\" end=\"1s\">x</p></div></body></tt>",
         ],
+        "plan_review" => &[
+            b"\x00\x00\x00\x04# P\n\n## Goal\n\nship it\n\n- [ ] one\0# P\n\n## Goal\n\nship it now\n\n- [x] one\n",
+            "\u{0}\u{0}\u{0}\u{3}## e\u{301}\n\n\u{1F600} \u{1F600}\0## \u{e9}\n\n\u{1F600}\n".as_bytes(),
+        ],
         "credits" => &[b"Page,Role,Name\n1,Director,A\n", b"PK\x03\x04"],
         "recipe" => &[
             br#"{"schema_version":1,"id":"r","name":"R","category":"typography","summary":"s","duration":254016000000,"steps":[{"target":"title","start":0,"duration":254016000000,"property":"opacity","keys":[{"at":0,"value":0.0},{"at":254016000000,"value":1.0}]}],"license":{"spdx":"LicenseRef-CFA4-Own","source":"x"},"provenance":{"origin":"own","author":"a"}}"#,

@@ -69,6 +69,7 @@ cfa4-theora = { path = "../crates/theora" }
 cfa4-dirac = { path = "../crates/dirac" }
 cfa4-speex = { path = "../crates/speex" }
 cfa4-opus = { path = "../crates/opus" }
+cfa4-plan-review = { path = "../crates/plan-review" }
 cfa4-project = { path = "../crates/project" }
 cfa4-recipe = { path = "../crates/recipe" }
 cfa4-prores = { path = "../crates/prores" }
@@ -836,6 +837,13 @@ bench = false
 [[bin]]
 name = "recipe"
 path = "fuzz_targets/recipe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "plan_review"
+path = "fuzz_targets/plan_review.rs"
 test = false
 doc = false
 bench = false
