@@ -6250,3 +6250,6 @@ export.summary	Low	nizak
 	Invert Matte	Obrni masku
 	Ripple	Talasi
 	Ripple Center	Centar talasa
+	Import pack…	Uvezi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite fasciklu sa receptima; paket se raspakuje u nju.
+	{n} files unpacked into {dest}.	{n} datoteka raspakovano u {dest}.

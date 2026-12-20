@@ -6250,3 +6250,6 @@ export.summary	Low	χαμηλή
 	Invert Matte	Αντιστροφή μάσκας
 	Ripple	Κυματισμός
 	Ripple Center	Κέντρο κυματισμού
+	Import pack…	Εισαγωγή πακέτου…
+	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
+	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.

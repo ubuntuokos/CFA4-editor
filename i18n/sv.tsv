@@ -6250,3 +6250,6 @@ export.summary	Low	låg
 	Invert Matte	Invertera mask
 	Ripple	Krusning
 	Ripple Center	Krusningens mittpunkt
+	Import pack…	Importera paket…
+	Open a recipe folder first; the pack is unpacked into it.	Öppna först en receptmapp; paketet packas upp i den.
+	{n} files unpacked into {dest}.	{n} filer uppackade i {dest}.

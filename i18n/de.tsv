@@ -6256,3 +6256,6 @@
 	Invert Matte	Maske umkehren
 	Ripple	Wellen
 	Ripple Center	Wellenzentrum
+	Import pack…	Paket importieren…
+	Open a recipe folder first; the pack is unpacked into it.	Öffnen Sie zuerst einen Rezeptordner; das Paket wird darin entpackt.
+	{n} files unpacked into {dest}.	{n} Dateien in {dest} entpackt.

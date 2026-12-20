@@ -6248,3 +6248,6 @@ export.summary	Low	laag
 	Invert Matte	Masker omkeren
 	Ripple	Rimpeling
 	Ripple Center	Midden van rimpeling
+	Import pack…	Pakket importeren…
+	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
+	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.

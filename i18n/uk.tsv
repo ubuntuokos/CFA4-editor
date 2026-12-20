@@ -6231,3 +6231,6 @@
 	Invert Matte	Інвертувати маску
 	Ripple	Брижі
 	Ripple Center	Центр брижів
+	Import pack…	Імпортувати пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Спершу відкрийте теку рецептів: пакет буде розпаковано в неї.
+	{n} files unpacked into {dest}.	Файлів розпаковано: {n}, тека {dest}.

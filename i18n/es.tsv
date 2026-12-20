@@ -6255,3 +6255,6 @@
 	Matte Feather	Suavizado de la máscara
 	Stretch Matte to Fit	Ajustar la máscara al tamaño
 	Invert Matte	Invertir máscara
+	Import pack…	Importar paquete…
+	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
+	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.

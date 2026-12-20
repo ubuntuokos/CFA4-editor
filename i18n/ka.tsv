@@ -6251,3 +6251,6 @@ export.summary	Low	დაბალი
 	Invert Matte	ნიღბის ინვერსია
 	Ripple	ტალღები
 	Ripple Center	ტალღების ცენტრი
+	Import pack…	პაკეტის იმპორტი…
+	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
+	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.

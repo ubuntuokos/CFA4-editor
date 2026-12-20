@@ -6231,3 +6231,6 @@
 	Invert Matte	Инвертировать маску
 	Ripple	Рябь
 	Ripple Center	Центр ряби
+	Import pack…	Импортировать пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Сначала откройте папку рецептов: пакет будет распакован в неё.
+	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.

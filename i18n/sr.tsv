@@ -6248,3 +6248,6 @@ export.summary	Low	низак
 	Invert Matte	Обрни маску
 	Ripple	Таласи
 	Ripple Center	Центар таласа
+	Import pack…	Увези пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Прво отворите фасциклу са рецептима; пакет се распакује у њу.
+	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.

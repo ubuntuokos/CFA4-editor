@@ -6551,3 +6551,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Matte Feather	Maszk lágyítása
 	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
 	Invert Matte	Maszk invertálása
+	Import pack…	Csomag importálása…
+	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
+	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.

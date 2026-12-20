@@ -6250,3 +6250,6 @@ export.summary	Low	төмен
 	Invert Matte	Маскаға инверсия
 	Ripple	Толқындар
 	Ripple Center	Толқындар центрі
+	Import pack…	Пакетті импорттау…
+	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
+	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.

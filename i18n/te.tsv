@@ -6210,3 +6210,6 @@ export.summary	Low	తక్కువ
 	Matte Feather	మాస్క్ మృదువుగా చేయడం
 	Stretch Matte to Fit	మాస్క్‌ను సరిపోయేలా సాగదీయండి
 	Invert Matte	మాస్క్ తిరగేయండి
+	Import pack…	ప్యాక్ దిగుమతి చేయండి…
+	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
+	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.

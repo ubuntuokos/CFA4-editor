@@ -6257,3 +6257,6 @@
 	Matte Feather	マスクのぼかし
 	Stretch Matte to Fit	マスクを合わせて拡大縮小
 	Invert Matte	マスクを反転
+	Import pack…	パックをインポート…
+	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
+	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。

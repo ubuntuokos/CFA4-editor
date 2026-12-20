@@ -6250,3 +6250,6 @@ export.summary	Low	niska
 	Invert Matte	Obrni masku
 	Ripple	Valovi
 	Ripple Center	Središte valova
+	Import pack…	Uvezi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite mapu s receptima; paket se raspakira u nju.
+	{n} files unpacked into {dest}.	{n} datoteka raspakirano u {dest}.

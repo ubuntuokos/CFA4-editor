@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from collections.abc import Callable
 from typing import Any
 
@@ -259,6 +260,8 @@ class RecipeBrowserPanel(QWidget):
         self._autoloaded = False
         # a file dialog tests replace: (title, start) -> folder or ""
         self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
+        # a file dialog tests replace: (title, start) -> a .zip file or ""
+        self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
         root.setContentsMargins(6, 6, 6, 6)
@@ -271,6 +274,10 @@ class RecipeBrowserPanel(QWidget):
         self.open_button.setObjectName("recipes.open")
         self.open_button.clicked.connect(self.choose_folder)
         top.addWidget(self.open_button)
+        self.import_button = QPushButton(tr("Import pack…"), self)
+        self.import_button.setObjectName("recipes.importPack")
+        self.import_button.clicked.connect(self.import_pack)
+        top.addWidget(self.import_button)
         root.addLayout(top)
         # the style: a folder of style packages; the chosen one fills the parameters the call leaves (F6c)
         style_row = QHBoxLayout()
@@ -494,6 +501,32 @@ class RecipeBrowserPanel(QWidget):
         path = self.pick_folder(tr("Open folder…"), self.folder)
         if path:
             self.load_folder(path)
+
+    def import_pack(self) -> None:
+        """Unpacks a zip of recipes into a new folder of the open recipe folder (``pack.extract``), then reloads."""
+        if not self.folder:
+            self._say(tr("Open a recipe folder first; the pack is unpacked into it."))
+            return
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        archive = self.pick_archive(tr("Import pack…"), self.folder)
+        if not archive:
+            return
+        stem = os.path.splitext(os.path.basename(archive))[0] or "pack"
+        dest = os.path.join(self.folder, stem)
+        n = 2
+        while os.path.exists(dest):  # never into an existing folder: the engine refuses it
+            dest = os.path.join(self.folder, f"{stem}-{n}")
+            n += 1
+        library = self.folder
+
+        def unpacked(result: Any, _b: Any = None) -> None:
+            count = len(_list(result.get("files"))) if isinstance(result, dict) else 0
+            self.load_folder(library)
+            self._say(fmt("{n} files unpacked into {dest}.", n=count, dest=dest))
+
+        self.engine.execute("pack.extract", {"archive": archive, "dest": dest}, on_reply=unpacked, on_error=lambda m: self._say(str(m)))
 
     def load_folder(self, path: str) -> None:
         if not self._ready():

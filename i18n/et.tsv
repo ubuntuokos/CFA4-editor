@@ -6250,3 +6250,6 @@ export.summary	Low	madal
 	Invert Matte	Pööra mask ümber
 	Ripple	Lainetus
 	Ripple Center	Laineduse keskpunkt
+	Import pack…	Impordi pakett…
+	Open a recipe folder first; the pack is unpacked into it.	Avage esmalt retseptikaust; pakett pakitakse sinna lahti.
+	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.

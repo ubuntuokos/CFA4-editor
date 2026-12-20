@@ -6248,3 +6248,6 @@ export.summary	Low	niska
 	Invert Matte	Odwróć maskę
 	Ripple	Fale
 	Ripple Center	Środek fal
+	Import pack…	Importuj pakiet…
+	Open a recipe folder first; the pack is unpacked into it.	Najpierw otwórz folder z przepisami; pakiet zostanie w nim rozpakowany.
+	{n} files unpacked into {dest}.	Rozpakowano pliki: {n} do {dest}.

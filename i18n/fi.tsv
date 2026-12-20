@@ -6250,3 +6250,6 @@ export.summary	Low	matala
 	Invert Matte	Käännä maski
 	Ripple	Väreily
 	Ripple Center	Väreilyn keskipiste
+	Import pack…	Tuo paketti…
+	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
+	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.

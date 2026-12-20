@@ -6249,3 +6249,6 @@ export.summary	Low	düşük
 	Invert Matte	Maskeyi ters çevir
 	Ripple	Dalgacık
 	Ripple Center	Dalgacık merkezi
+	Import pack…	Paketi içe aktar…
+	Open a recipe folder first; the pack is unpacked into it.	Önce bir tarif klasörü açın; paket onun içine çıkarılır.
+	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.

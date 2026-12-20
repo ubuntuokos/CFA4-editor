@@ -6242,3 +6242,6 @@
 	Invert Matte	마스크 반전
 	Ripple	잔물결
 	Ripple Center	잔물결 중심
+	Import pack…	팩 가져오기…
+	Open a recipe folder first; the pack is unpacked into it.	먼저 레시피 폴더를 여세요. 팩은 그 안에 압축 해제됩니다.
+	{n} files unpacked into {dest}.	파일 {n}개를 {dest}에 압축 해제했습니다.

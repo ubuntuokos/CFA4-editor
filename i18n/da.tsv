@@ -6250,3 +6250,6 @@ export.summary	Low	lav
 	Invert Matte	Inverter maske
 	Ripple	Krusninger
 	Ripple Center	Midte af krusninger
+	Import pack…	Importér pakke…
+	Open a recipe folder first; the pack is unpacked into it.	Åbn først en opskriftsmappe; pakken pakkes ud i den.
+	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.
