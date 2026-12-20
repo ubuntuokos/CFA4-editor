@@ -52,6 +52,15 @@ class CheckNoJpegXsTests(unittest.TestCase):
             self.assertEqual(len(found), 1)
             self.assertIn("build-ffmpeg.sh:2", found[0])
 
+    def test_the_call_of_this_checker_is_not_a_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "packaging/linux").mkdir(parents=True)
+            (root / "packaging/linux/package.sh").write_text(
+                'python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$STAGE"\n', encoding="utf-8"
+            )
+            self.assertEqual(check.scan_repo(root), [])
+
     def test_main_exit_codes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(check.main(["--tree", tmp]), 0)

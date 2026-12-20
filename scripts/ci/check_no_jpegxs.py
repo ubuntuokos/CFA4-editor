@@ -64,7 +64,8 @@ def scan_repo(root: Path) -> list[str]:
             except (OSError, UnicodeDecodeError):
                 continue
             for number, line in enumerate(text.splitlines(), 1):
-                code = line.split("#", 1)[0]
+                # the call of this checker is not a JPEG XS switch: drop its own name before matching
+                code = line.split("#", 1)[0].replace("check_no_jpegxs", "")
                 if NAME_RE.search(code):
                     findings.append(f"{path.relative_to(root)}:{number}: {line.strip()}")
     return findings

@@ -222,7 +222,12 @@ fi
 
 # D10 / EX-060 (CFA4-LIVE-STUDIO-001 XII.5): no JPEG XS in any package. Every staged tree is checked
 # before it is packed; the AppImage copy is made from $STAGE, so it is covered too.
-python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$STAGE" --tree "$FFMPEG_DEB" --tree "$DCPOM_DEB"
+stage_trees=()
+for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
+  # the FFmpeg and DCP-o-matic trees do not exist in a --without-ffmpeg test tarball
+  [[ -d "$tree" ]] && stage_trees+=(--tree "$tree")
+done
+python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" "${stage_trees[@]}"
 
 # ---- .deb ----------------------------------------------------------------------------------------
 if has deb; then
