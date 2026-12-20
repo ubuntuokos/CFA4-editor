@@ -152,7 +152,7 @@ SUBCOMMANDS
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   plan revise <plan.md> --based-on <versionId> --summary <text> [--agent-kind K] [--agent-id ID] [--session-id ID] [--task-id ID]
   plan versions <planId> | plan diff <fromVersionId> <toVersionId>
-                                Plan Review (docs/plans/CFA4-DEV-PLANNOTATOR-001.md): a new version of a plan
+                                Plan Review (docs/plans/CFA4-DEV-PLANNOTATOR-001-F2-RESZLETTERV.md): a new version of a plan
                                 made on its latest version (stale base refused), the version list of a plan,
                                 or the difference between two versions; JSON out. Approval is the user's, in the app.
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
