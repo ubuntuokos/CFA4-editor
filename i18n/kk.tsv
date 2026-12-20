@@ -6255,3 +6255,6 @@ export.summary	Low	төмен
 # CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
 	Short Video Maker	Қысқа бейне жасаушы
 	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt редакторының жылдам режимінде бір терезеде қысқа тік бейне жасау
+	DIF stream	DIF ағыны
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
