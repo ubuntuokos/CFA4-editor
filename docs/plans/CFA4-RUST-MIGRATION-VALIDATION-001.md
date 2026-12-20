@@ -313,11 +313,16 @@ Következmény: az F0 nyitott kérdései lezártak. Az F1 és a további fáziso
 
 ---
 
+## 11. F1 – nyilvántartás (jelentés, 2026-12-20)
+
+A tulajdonos jóváhagyta az F1-et („Jóváhagyva, mérés dönt”, 2026-12-19, döntéskártya): komponens nincs előre kijelölve. Eredmény: [`registry-F1-2026-12-19.json`](CFA4-RUST-MIGRATION-VALIDATION-001/registry-F1-2026-12-19.json), statikus leltár a nem-Rust részekről (Qt6 GUI, BacklotHub, `cfa4_audit`, `cfa4_devtools`, USD/VDB-workerek, `mlt`, `spdk`). **Egy komponens sem kerül P0–P2-be**: mért probléma nincs, ezért minden NEM MIGRÁLANDÓ (2.1, 5.). Érvényes profilozás nem készült, mert az F1 környezete nem a referenciagép; a mérés a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) új sorában vár (R1.15). Az F2 külön jóváhagyást igényel.
+
 ## Változásnapló
 
 | Dátum | Verzió | Változás |
 |---|---|---|
 | 2026-12-12 | 1.0 | Eredeti terv (a tulajdonos beküldése, projektchat) |
+| 2026-12-20 | 1.3 (F1) | 11. fejezet: F1 nyilvántartás és a hozzá tartozó gépi adat; referenciagépes mérés a deferred-listában |
 | 2026-12-19 | 1.3 | A 9.1 nyitott kérdései lezárva a tulajdonos utasítása szerint (válaszok és terv szerinti alapértelmezések); a rust-anything forrása és a tároló oldalán olvasható adatai rögzítve (MIT, nincs kiírt minimális Rust-verzió); ellenőrzése az F0-ban marad |
 | 2026-12-18 | 1.2 | Tulajdonosi jóváhagyás (2026-12-15) és a javaslatok elfogadása (2026-12-18) rögzítve: D1–D4, 9/3, 9/5, 9/7, 9/8, 9/10 eldőlt; nyitott marad: 1, 2, 4, 6, 9, 11 |
 | 2026-12-13 | 1.1 | CFA4-kompatibilis átdolgozás: F0-leletek a három tárolóból, a komponensek leképezése a meglévő eszközökre, a nyolc ismert gyengeség javítása (4. fejezet), a CI-szabály az R6.2-hez igazítva, jelöltek valós állapota, nyitott kérdések |

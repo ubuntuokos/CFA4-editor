@@ -1,0 +1,132 @@
+{
+ "schema": "cfa4-migration-registry/1",
+ "plan": "CFA4-RUST-MIGRATION-VALIDATION-001 FINAL 1.3",
+ "phase": "F1",
+ "date": "2026-12-19",
+ "base": "CFA4-editor main @ ff15a273 (a leltár alapja; a `main` azóta előrébb van)",
+ "method": "statikus leltár (fájlszám, sorszám, szerep); nincs referenciagépes mérés, ezért minden prioritás alapértelmezés (NEM MIGRÁLANDÓ); jelölt csak mérésből kerül P0–P2-be",
+ "profiling_note": "A `cargo xtask bench` itt nem futtatható érvényesen: a környezet 4 magos, 15 GiB, nem a referenciagép (2×Xeon E5-2696 v4, 512 GiB). Referenciagépes futás kézi, hiányában deferred-physical-tests sor (R1.15).",
+ "existing_rust_perf_tests": [
+  "crates/av1/tests",
+  "crates/dnx/tests",
+  "crates/engine/src",
+  "crates/h264/tests",
+  "crates/hevc/tests",
+  "crates/mpeg2v/tests",
+  "crates/prores/tests",
+  "crates/truehd/src/utils",
+  "crates/ui-egui/src",
+  "crates/vp9/tests"
+ ],
+ "components": [
+  {
+   "id": "PY-QT-GUI",
+   "path": "python/cfa4_qt",
+   "language": "Python (PySide6)",
+   "loc": 74011,
+   "role": "Qt6 GUI",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "GUI nem migrálandó (R5.7, terv 5.)"
+  },
+  {
+   "id": "PY-BACKLOTHUB",
+   "path": "python/cfa4_backlothub",
+   "language": "Python",
+   "loc": 11347,
+   "role": "BacklotHub szolgáltatás, szerkesztőfolyamaton kívül",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "szándékosan Python (R5.4a)"
+  },
+  {
+   "id": "PY-AUDIT",
+   "path": "python/cfa4_audit",
+   "language": "Python",
+   "loc": 1498,
+   "role": "közös audit-könyvtár",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "szándékosan Python (R5.4a)"
+  },
+  {
+   "id": "PY-DEVTOOLS",
+   "path": "python/cfa4_devtools",
+   "language": "Python",
+   "loc": 5549,
+   "role": "fejlesztői eszközök",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "fejlesztői eszköz, nem a termék futásideje"
+  },
+  {
+   "id": "WK-USD-IMPORT",
+   "path": "workers/usd-import",
+   "language": "C++ (main.cc)",
+   "loc": 269,
+   "role": "külön folyamatú USD-worker",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "nincs mért teljesítmény- vagy stabilitási probléma (terv 5. fejezet, 2.1)"
+  },
+  {
+   "id": "WK-USD-PROBE",
+   "path": "workers/usd-probe",
+   "language": "C++ (main.cc)",
+   "loc": 167,
+   "role": "külön folyamatú USD-worker",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "nincs mért teljesítmény- vagy stabilitási probléma (terv 5. fejezet, 2.1)"
+  },
+  {
+   "id": "WK-VDB",
+   "path": "workers/vdb",
+   "language": "C++ (main.cc)",
+   "loc": 351,
+   "role": "külön folyamatú VDB-worker",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "nincs mért teljesítmény- vagy stabilitási probléma (terv 5. fejezet, 2.1)"
+  },
+  {
+   "id": "EXT-MLT",
+   "path": "(külön tároló: mlt)",
+   "language": "C/C++",
+   "loc": 179081,
+   "role": "donor / SC5 import; nem része a futásidőnek",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "nem jelölt: szerepe donor (terv 5.)"
+  },
+  {
+   "id": "EXT-SPDK",
+   "path": "(külön tároló: spdk)",
+   "language": "C",
+   "loc": 479739,
+   "role": "szerepe a CFA4-dokumentációból nem derül ki",
+   "in_editor_process": false,
+   "measured_problem": null,
+   "benchmark_status": "nem futott (nem referenciagép)",
+   "priority": "NEM MIGRÁLANDÓ",
+   "reason": "nem jelölt, amíg a szerepe nincs dokumentálva (terv 9.1/4)"
+  }
+ ],
+ "next": "F2 (baseline) külön jóváhagyást igényel; komponens csak mért probléma alapján vehető fel P0–P2-be"
+}
