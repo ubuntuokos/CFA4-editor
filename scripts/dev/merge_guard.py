@@ -3,8 +3,8 @@
 getting round the CI gates.
 
 Runs as a Claude Code `PreToolUse` hook on Bash (`.claude/settings.json`). It reads the hook JSON from stdin,
-splits the command into the commands that really run (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline;
-`sh -c '...'` is looked into) and blocks, with the reason on stderr (exit 2):
+splits the command line into commands (quotes respected; `&&`, `||`, `;`, `|`, `&`, newline), looks at every
+word as a possible program (wrappers, `then`, `do` cannot hide it) and into `sh -c '...'` and `eval` and blocks, with the reason on stderr (exit 2):
 
 * a merge into the repository: `gh pr merge`, a write to a `/pulls/N/merge`, `/merges` or `/auto_merge`
   endpoint (`gh api`, `curl`, `wget`);
@@ -38,7 +38,6 @@ import sys
 MAIN = {"main", "master"}
 HOST_VAR = "CFA4_MERGE_HOST"
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
-WRAPPERS = {"env", "sudo", "command", "nohup", "time", "exec", "nice", "stdbuf"}
 SEPARATORS = {";", "&", "&&", "|", "||", "\n", "(", ")"}
 MAX_DEPTH = 4
 
@@ -58,6 +57,7 @@ def _tokens(command: str) -> list[str]:
     lex = shlex.shlex(command, posix=True, punctuation_chars=";&|()\n")
     lex.whitespace = " \t\r"
     lex.whitespace_split = True
+    lex.commenters = ""  # a comment must not swallow the newline: its text is scanned too (blocks more, never less)
     return list(lex)
 
 
@@ -76,22 +76,6 @@ def _segments(command: str) -> list[list[str]]:
     return [seg for seg in out if seg]
 
 
-def _strip_prefix(words: list[str]) -> list[str]:
-    """Drop leading `VAR=value` words and wrappers such as `env`, `sudo`, `command`."""
-    words = list(words)
-    while words:
-        head = words[0]
-        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", head):
-            words.pop(0)
-        elif os.path.basename(head) in WRAPPERS:
-            words.pop(0)
-            while words and (words[0].startswith("-") or re.match(r"^[A-Za-z_]\w*=", words[0])):
-                words.pop(0)
-        else:
-            break
-    return words
-
-
 def _current_branch(repo: str | None, cwd: str | None) -> str | None:
     """The checked-out branch of the repository the command runs in, or None when it cannot be told."""
     cmd = ["git"] + (["-C", repo] if repo else []) + ["symbolic-ref", "--short", "-q", "HEAD"]
@@ -102,9 +86,9 @@ def _current_branch(repo: str | None, cwd: str | None) -> str | None:
     return out.stdout.strip() or None
 
 
-def _git(words: list[str]) -> tuple[str | None, list[str]]:
+def _git(after: list[str]) -> tuple[str | None, list[str]]:
     """(repo from -C, the words after git's own options, starting with the subcommand)."""
-    rest = list(words[1:])
+    rest = list(after)
     repo: str | None = None
     while rest and rest[0].startswith("-"):
         opt = rest.pop(0)
@@ -167,26 +151,30 @@ def _gh_api(args: list[str]) -> tuple[str, str]:
             skip = True
         elif arg.split("=", 1)[0] in GH_API_FIELD_OPTS and "=" in arg and arg.startswith("--"):
             fields = True
+        elif re.match(r"^-[fF].+", arg):
+            fields = True  # compact -fname=value / -Fname=value
         elif not arg.startswith("-") and not endpoint:
             endpoint = arg
     return (method.upper() or ("POST" if fields else "GET")), endpoint
 
 
-def _http(prog: str, args: list[str]) -> tuple[str, str]:
-    """(method, url) of a curl/wget call."""
+def _http(args: list[str]) -> tuple[str, list[str]]:
+    """(method, every URL) of a curl/wget call."""
     method = ""
     data = False
-    url = ""
+    urls: list[str] = []
     for index, arg in enumerate(args):
         if arg in {"-X", "--request"} and index + 1 < len(args):
             method = args[index + 1]
         elif arg.startswith("--request="):
             method = arg.split("=", 1)[1]
+        elif arg.startswith("-X") and len(arg) > 2 and not arg.startswith("--"):
+            method = arg[2:]
         elif CURL_DATA.match(arg) or arg.startswith("--data") or arg.startswith("--post"):
             data = True
         elif arg.startswith(("http://", "https://")):
-            url = arg
-    return (method.upper() or ("POST" if data else "GET")), url
+            urls.append(arg)
+    return (method.upper() or ("POST" if data else "GET")), urls
 
 
 def _endpoint_problem(method: str, endpoint: str, merge_host: bool) -> str | None:
@@ -212,43 +200,81 @@ def _gh_flags_dropped(args: list[str]) -> list[str]:
     return out
 
 
+COMMIT_VALUE_OPTS = {
+    "-m", "-F", "-C", "-c", "-t", "--message", "--file", "--reuse-message", "--reedit-message",
+    "--template", "--author", "--date", "--cleanup", "--fixup", "--squash",
+}  # fmt: skip
+SHELL_C = re.compile(r"^-[A-Za-z]*c[A-Za-z]*$")
+
+
+def _commit_problem(args: list[str]) -> str | None:
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg == "--":
+            break
+        elif arg in COMMIT_VALUE_OPTS:
+            skip = True
+        elif arg == "--no-verify" or re.match(r"^-[A-Za-z]*n[A-Za-z]*$", arg):
+            return "--no-verify gets round the gates (AGENTS.md R6.1)."
+    return None
+
+
+def _gh_problem(args: list[str], merge_host: bool) -> str | None:
+    gargs = _gh_flags_dropped(args)
+    if gargs[:2] == ["workflow", "disable"]:
+        return "Disabling a workflow gets round the CI gates (AGENTS.md R6.2)."
+    if gargs[:2] == ["pr", "merge"] and not merge_host:
+        return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
+    if gargs[:1] == ["api"]:
+        method, endpoint = _gh_api(gargs[1:])
+        return _endpoint_problem(method, endpoint, merge_host)
+    return None
+
+
 def _check(words: list[str], merge_host: bool, cwd: str | None, depth: int) -> str | None:
-    words = _strip_prefix(words)
-    if not words:
-        return None
-    prog = os.path.basename(words[0])
-    args = words[1:]
-    if prog in SHELLS:
-        for index, arg in enumerate(args):
-            if arg == "-c" or (arg.startswith("-") and not arg.startswith("--") and arg.endswith("c")):
-                if index + 1 < len(args) and depth < MAX_DEPTH:
-                    return _scan(args[index + 1], merge_host, cwd, depth + 1)
-        return None
-    if prog == "git":
-        repo, rest = _git(words)
-        if not rest:
-            return None
-        sub, sargs = rest[0], rest[1:]
-        if sub == "commit":
-            short = any(re.match(r"^-[A-Za-z]*n[A-Za-z]*$", a) for a in sargs if not a.startswith("--"))
-            if "--no-verify" in sargs or short:
-                return "--no-verify gets round the gates (AGENTS.md R6.1)."
-        elif sub == "push":
-            return _push_problem(sargs, repo, cwd, merge_host)
-        return None
-    if prog == "gh":
-        gargs = _gh_flags_dropped(args)
-        if gargs[:2] == ["workflow", "disable"]:
-            return "Disabling a workflow gets round the CI gates (AGENTS.md R6.2)."
-        if gargs[:2] == ["pr", "merge"] and not merge_host:
-            return "Only the merge host merges into main (AGENTS.md R1.7); mark the PR Ready for review instead."
-        if gargs[:1] == ["api"]:
-            method, endpoint = _gh_api(gargs[1:])
-            return _endpoint_problem(method, endpoint, merge_host)
-        return None
-    if prog in {"curl", "wget", "http", "https"}:
-        method, url = _http(prog, args)
-        return _endpoint_problem(method, url, merge_host)
+    """Look at every word of a command as a possible program: a wrapper (`sudo -u root git ...`), a shell
+    control word (`then gh pr merge`) or a nested shell cannot hide the command. A quoted argument is one
+    word, so a commit message that mentions `gh pr merge` is not that command."""
+    for index, word in enumerate(words):
+        prog = os.path.basename(word)
+        rest = words[index + 1 :]
+        if prog in SHELLS or prog == "eval":
+            command = " ".join(rest) if prog == "eval" else None
+            if prog in SHELLS:
+                for at, arg in enumerate(rest):
+                    if SHELL_C.match(arg):
+                        command = rest[at + 1] if at + 1 < len(rest) else None
+                        break
+            if command is not None:
+                if depth >= MAX_DEPTH:
+                    return "A shell nested too deeply to check; the guard blocks what it cannot read."
+                problem = _scan(command, merge_host, cwd, depth + 1)
+                if problem:
+                    return problem
+        elif prog == "git":
+            repo, after = _git(rest)
+            if not after:
+                continue
+            if after[0] == "commit":
+                problem = _commit_problem(after[1:])
+            elif after[0] == "push":
+                problem = _push_problem(after[1:], repo, cwd, merge_host)
+            else:
+                problem = None
+            if problem:
+                return problem
+        elif prog == "gh":
+            problem = _gh_problem(rest, merge_host)
+            if problem:
+                return problem
+        elif prog in {"curl", "wget", "http", "https"}:
+            method, urls = _http(rest)
+            for url in urls:
+                problem = _endpoint_problem(method, url, merge_host)
+                if problem:
+                    return problem
     return None
 
 

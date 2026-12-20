@@ -18,6 +18,21 @@ sys.modules[_spec.name] = GUARD
 _spec.loader.exec_module(GUARD)
 
 BLOCKED = [
+    "if true; then gh pr merge 1; fi",
+    "for i in 1; do git push origin main; done",
+    "echo ok # comment\ngh pr merge 1",
+    "sudo -u root git push origin main",
+    "nice -n 5 gh pr merge 1",
+    "bash -ce 'gh pr merge 1'",
+    "bash -ec 'gh pr merge 1'",
+    "eval 'git push origin main'",
+    "curl -XPUT https://api.github.com/repos/o/r/pulls/5/merge",
+    "curl -X PUT https://api.github.com/repos/o/r/pulls/5/merge https://example.com/",
+    "curl -X PUT https://example.com/ https://api.github.com/repos/o/r/pulls/5/merge",
+    "gh api repos/o/r/rulesets -fname=test",
+    "gh api repos/o/r/rulesets -Fname=test",
+    "git commit -nm x",
+    "git commit --no-verify",
     "git --git-dir /r/.git push origin main",
     "git --work-tree /w push origin main",
     "git status | git push origin main",
@@ -55,6 +70,11 @@ BLOCKED = [
     "CFA4_MERGE_HOST=1 gh pr merge 1",
 ]
 ALLOWED = [
+    "git commit --allow-empty -m '-n'",
+    "git commit -m '-n' --allow-empty",
+    "gh api -X GET repos/o/r/rulesets -fper_page=100",
+    "echo a#b",
+    "git log --oneline -n 5",
     "gh api -X GET repos/o/r/rulesets -f per_page=100",
     "gh api repos/o/r/pulls/5/merge",
     "printenv CFA4_MERGE_HOST",
@@ -101,6 +121,16 @@ def test_merge_host_may_merge_but_not_bypass_gates() -> None:
     assert GUARD.violation("git push origin main", merge_host=True) is None
     assert GUARD.violation("git commit --no-verify -m x", merge_host=True) is not None
     assert GUARD.violation("CFA4_MERGE_HOST=1 gh pr merge 1", merge_host=True) is not None
+
+
+def test_too_deep_nesting_is_blocked() -> None:
+    import shlex
+
+    command = "git push origin main"
+    for _ in range(6):
+        command = "bash -c " + shlex.quote(command)
+    assert GUARD.violation(command, merge_host=False) is not None
+    assert GUARD.violation("bash -c " + shlex.quote("git status"), merge_host=False) is None
 
 
 def test_implicit_push_target_is_resolved(monkeypatch: pytest.MonkeyPatch) -> None:
