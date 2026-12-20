@@ -6268,3 +6268,14 @@ export.summary	Low	düşük
 	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.
 	Background Replace	Arka plan değiştirme
 	Replacement Layer	Yedek katman
+	ADM file:	ADM dosyası:
+	Choose an output file other than the source.	Kaynaktan farklı bir çıktı dosyası seçin.
+	Choose two different tracks.	İki farklı iz seçin.
+	First track:	Birinci iz:
+	Objects (track: UID, format, pack):	Nesneler (iz: UID, biçim, paket):
+	Output file:	Çıktı dosyası:
+	Second track:	İkinci iz:
+	Swap ADM Tracks	ADM izlerini değiştir
+	Swap ADM Tracks…	ADM izlerini değiştir…
+	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
+	{n} tracks, {m} objects	{n} iz, {m} nesne

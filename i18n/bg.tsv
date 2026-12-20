@@ -6270,3 +6270,14 @@ export.summary	Low	ниско
 	{n} files unpacked into {dest}.	{n} файла са разархивирани в {dest}.
 	Background Replace	Замяна на фона
 	Replacement Layer	Заместващ слой
+	ADM file:	ADM файл:
+	Choose an output file other than the source.	Изберете изходен файл, различен от източника.
+	Choose two different tracks.	Изберете две различни писти.
+	First track:	Първа писта:
+	Objects (track: UID, format, pack):	Обекти (писта: UID, формат, пакет):
+	Output file:	Изходен файл:
+	Second track:	Втора писта:
+	Swap ADM Tracks	Размяна на ADM писти
+	Swap ADM Tracks…	Размяна на ADM писти…
+	Swapped ({n} objects moved): {file}	Разменено ({n} обекта преместени): {file}
+	{n} tracks, {m} objects	{n} писти, {m} обекта

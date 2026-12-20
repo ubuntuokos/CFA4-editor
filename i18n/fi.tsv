@@ -6269,3 +6269,14 @@ export.summary	Low	matala
 	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
 	Background Replace	Taustan korvaus
 	Replacement Layer	Korvaava taso
+	ADM file:	ADM-tiedosto:
+	Choose an output file other than the source.	Valitse lähteestä poikkeava tulostiedosto.
+	Choose two different tracks.	Valitse kaksi eri raitaa.
+	First track:	Ensimmäinen raita:
+	Objects (track: UID, format, pack):	Objektit (raita: UID, muoto, paketti):
+	Output file:	Tulostiedosto:
+	Second track:	Toinen raita:
+	Swap ADM Tracks	Vaihda ADM-raidat
+	Swap ADM Tracks…	Vaihda ADM-raidat…
+	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
+	{n} tracks, {m} objects	{n} raitaa, {m} objektia

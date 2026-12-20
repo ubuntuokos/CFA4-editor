@@ -6267,3 +6267,14 @@ export.summary	Low	низак
 	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.
 	Background Replace	Замена позадине
 	Replacement Layer	Замењски слој
+	ADM file:	ADM датотека:
+	Choose an output file other than the source.	Изаберите излазну датотеку различиту од извора.
+	Choose two different tracks.	Изаберите две различите нумере.
+	First track:	Прва нумера:
+	Objects (track: UID, format, pack):	Објекти (нумера: UID, формат, пакет):
+	Output file:	Излазна датотека:
+	Second track:	Друга нумера:
+	Swap ADM Tracks	Замени ADM нумере
+	Swap ADM Tracks…	Замени ADM нумере…
+	Swapped ({n} objects moved): {file}	Замењено (премештено објеката: {n}): {file}
+	{n} tracks, {m} objects	Нумера: {n}, објеката: {m}

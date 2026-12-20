@@ -6269,3 +6269,14 @@ export.summary	Low	madal
 	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.
 	Background Replace	Tausta asendamine
 	Replacement Layer	Asenduskiht
+	ADM file:	ADM-fail:
+	Choose an output file other than the source.	Valige lähtefailist erinev väljundfail.
+	Choose two different tracks.	Valige kaks erinevat rada.
+	First track:	Esimene rada:
+	Objects (track: UID, format, pack):	Objektid (rada: UID, vorming, pakett):
+	Output file:	Väljundfail:
+	Second track:	Teine rada:
+	Swap ADM Tracks	Vaheta ADM-i radu
+	Swap ADM Tracks…	Vaheta ADM-i radu…
+	Swapped ({n} objects moved): {file}	Vahetatud ({n} objekti teisaldatud): {file}
+	{n} tracks, {m} objects	{n} rada, {m} objekti

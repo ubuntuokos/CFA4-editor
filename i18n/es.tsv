@@ -6274,3 +6274,14 @@
 	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.
 	Background Replace	Reemplazo de fondo
 	Replacement Layer	Capa de reemplazo
+	ADM file:	Archivo ADM:
+	Choose an output file other than the source.	Elija un archivo de salida distinto del origen.
+	Choose two different tracks.	Elija dos pistas diferentes.
+	First track:	Primera pista:
+	Objects (track: UID, format, pack):	Objetos (pista: UID, formato, paquete):
+	Output file:	Archivo de salida:
+	Second track:	Segunda pista:
+	Swap ADM Tracks	Intercambiar pistas ADM
+	Swap ADM Tracks…	Intercambiar pistas ADM…
+	Swapped ({n} objects moved): {file}	Intercambiado ({n} objetos movidos): {file}
+	{n} tracks, {m} objects	{n} pistas, {m} objetos

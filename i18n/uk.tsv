@@ -6250,3 +6250,14 @@
 	{n} files unpacked into {dest}.	Файлів розпаковано: {n}, тека {dest}.
 	Background Replace	Заміна тла
 	Replacement Layer	Шар заміни
+	ADM file:	Файл ADM:
+	Choose an output file other than the source.	Виберіть вихідний файл, відмінний від джерела.
+	Choose two different tracks.	Виберіть дві різні доріжки.
+	First track:	Перша доріжка:
+	Objects (track: UID, format, pack):	Об’єкти (доріжка: UID, формат, пакет):
+	Output file:	Вихідний файл:
+	Second track:	Друга доріжка:
+	Swap ADM Tracks	Поміняти доріжки ADM
+	Swap ADM Tracks…	Поміняти доріжки ADM…
+	Swapped ({n} objects moved): {file}	Замінено (переміщено об’єктів: {n}): {file}
+	{n} tracks, {m} objects	Доріжок: {n}, об’єктів: {m}

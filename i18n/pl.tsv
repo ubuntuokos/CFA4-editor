@@ -6267,3 +6267,14 @@ export.summary	Low	niska
 	{n} files unpacked into {dest}.	Rozpakowano pliki: {n} do {dest}.
 	Background Replace	Zamiana tła
 	Replacement Layer	Warstwa zastępcza
+	ADM file:	Plik ADM:
+	Choose an output file other than the source.	Wybierz plik wyjściowy inny niż źródło.
+	Choose two different tracks.	Wybierz dwie różne ścieżki.
+	First track:	Pierwsza ścieżka:
+	Objects (track: UID, format, pack):	Obiekty (ścieżka: UID, format, pakiet):
+	Output file:	Plik wyjściowy:
+	Second track:	Druga ścieżka:
+	Swap ADM Tracks	Zamień ścieżki ADM
+	Swap ADM Tracks…	Zamień ścieżki ADM…
+	Swapped ({n} objects moved): {file}	Zamieniono (przeniesiono obiektów: {n}): {file}
+	{n} tracks, {m} objects	Ścieżek: {n}, obiektów: {m}

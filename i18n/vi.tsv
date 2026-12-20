@@ -6267,3 +6267,14 @@ export.summary	Low	thấp
 	{n} files unpacked into {dest}.	Đã giải nén {n} tệp vào {dest}.
 	Background Replace	Thay nền
 	Replacement Layer	Lớp thay thế
+	ADM file:	Tệp ADM:
+	Choose an output file other than the source.	Chọn tệp đầu ra khác với nguồn.
+	Choose two different tracks.	Chọn hai rãnh khác nhau.
+	First track:	Rãnh thứ nhất:
+	Objects (track: UID, format, pack):	Đối tượng (rãnh: UID, định dạng, gói):
+	Output file:	Tệp đầu ra:
+	Second track:	Rãnh thứ hai:
+	Swap ADM Tracks	Hoán đổi rãnh ADM
+	Swap ADM Tracks…	Hoán đổi rãnh ADM…
+	Swapped ({n} objects moved): {file}	Đã hoán đổi (đã chuyển {n} đối tượng): {file}
+	{n} tracks, {m} objects	{n} rãnh, {m} đối tượng

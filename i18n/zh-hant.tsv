@@ -6266,3 +6266,14 @@ export.summary	Low	低
 	{n} files unpacked into {dest}.	已將 {n} 個檔案解壓縮到 {dest}。
 	Background Replace	背景替換
 	Replacement Layer	替換圖層
+	ADM file:	ADM 檔案：
+	Choose an output file other than the source.	請選擇與來源不同的輸出檔案。
+	Choose two different tracks.	請選擇兩條不同的音軌。
+	First track:	第一條音軌：
+	Objects (track: UID, format, pack):	物件（音軌：UID、格式、包）：
+	Output file:	輸出檔案：
+	Second track:	第二條音軌：
+	Swap ADM Tracks	交換 ADM 音軌
+	Swap ADM Tracks…	交換 ADM 音軌…
+	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
+	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件

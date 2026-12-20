@@ -6261,3 +6261,14 @@
 	{n} files unpacked into {dest}.	파일 {n}개를 {dest}에 압축 해제했습니다.
 	Background Replace	배경 교체
 	Replacement Layer	대체 레이어
+	ADM file:	ADM 파일:
+	Choose an output file other than the source.	소스와 다른 출력 파일을 선택하세요.
+	Choose two different tracks.	서로 다른 두 트랙을 선택하세요.
+	First track:	첫 번째 트랙:
+	Objects (track: UID, format, pack):	오브젝트(트랙: UID, 형식, 팩):
+	Output file:	출력 파일:
+	Second track:	두 번째 트랙:
+	Swap ADM Tracks	ADM 트랙 바꾸기
+	Swap ADM Tracks…	ADM 트랙 바꾸기…
+	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
+	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개

@@ -6269,3 +6269,14 @@ export.summary	Low	lav
 	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.
 	Background Replace	Udskift baggrund
 	Replacement Layer	Erstatningslag
+	ADM file:	ADM-fil:
+	Choose an output file other than the source.	Vælg en outputfil, der er forskellig fra kilden.
+	Choose two different tracks.	Vælg to forskellige spor.
+	First track:	Første spor:
+	Objects (track: UID, format, pack):	Objekter (spor: UID, format, pakke):
+	Output file:	Outputfil:
+	Second track:	Andet spor:
+	Swap ADM Tracks	Byt ADM-spor
+	Swap ADM Tracks…	Byt ADM-spor…
+	Swapped ({n} objects moved): {file}	Byttet ({n} objekter flyttet): {file}
+	{n} tracks, {m} objects	{n} spor, {m} objekter

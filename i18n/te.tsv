@@ -6229,3 +6229,14 @@ export.summary	Low	తక్కువ
 	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.
 	Background Replace	నేపథ్య భర్తీ
 	Replacement Layer	భర్తీ లేయర్
+	ADM file:	ADM file:
+	Choose an output file other than the source.	Choose an output file other than the source.
+	Choose two different tracks.	Choose two different tracks.
+	First track:	First track:
+	Objects (track: UID, format, pack):	Objects (track: UID, format, pack):
+	Output file:	Output file:
+	Second track:	Second track:
+	Swap ADM Tracks	Swap ADM Tracks
+	Swap ADM Tracks…	Swap ADM Tracks…
+	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
+	{n} tracks, {m} objects	{n} tracks, {m} objects

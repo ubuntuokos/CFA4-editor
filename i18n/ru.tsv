@@ -6250,3 +6250,14 @@
 	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.
 	Background Replace	Замена фона
 	Replacement Layer	Слой замены
+	ADM file:	Файл ADM:
+	Choose an output file other than the source.	Выберите выходной файл, отличный от источника.
+	Choose two different tracks.	Выберите две разные дорожки.
+	First track:	Первая дорожка:
+	Objects (track: UID, format, pack):	Объекты (дорожка: UID, формат, пакет):
+	Output file:	Выходной файл:
+	Second track:	Вторая дорожка:
+	Swap ADM Tracks	Поменять дорожки ADM
+	Swap ADM Tracks…	Поменять дорожки ADM…
+	Swapped ({n} objects moved): {file}	Заменено (перемещено объектов: {n}): {file}
+	{n} tracks, {m} objects	Дорожек: {n}, объектов: {m}

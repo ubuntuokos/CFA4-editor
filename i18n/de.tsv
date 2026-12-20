@@ -6275,3 +6275,14 @@
 	{n} files unpacked into {dest}.	{n} Dateien in {dest} entpackt.
 	Background Replace	Hintergrund ersetzen
 	Replacement Layer	Ersatzebene
+	ADM file:	ADM-Datei:
+	Choose an output file other than the source.	Wählen Sie eine andere Ausgabedatei als die Quelle.
+	Choose two different tracks.	Wählen Sie zwei verschiedene Spuren.
+	First track:	Erste Spur:
+	Objects (track: UID, format, pack):	Objekte (Spur: UID, Format, Paket):
+	Output file:	Ausgabedatei:
+	Second track:	Zweite Spur:
+	Swap ADM Tracks	ADM-Spuren tauschen
+	Swap ADM Tracks…	ADM-Spuren tauschen…
+	Swapped ({n} objects moved): {file}	Getauscht ({n} Objekte verschoben): {file}
+	{n} tracks, {m} objects	{n} Spuren, {m} Objekte

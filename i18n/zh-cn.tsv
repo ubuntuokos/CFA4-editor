@@ -6266,3 +6266,14 @@
 	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。
 	Background Replace	背景替换
 	Replacement Layer	替换图层
+	ADM file:	ADM 文件：
+	Choose an output file other than the source.	请选择与源不同的输出文件。
+	Choose two different tracks.	请选择两条不同的音轨。
+	First track:	第一条音轨：
+	Objects (track: UID, format, pack):	对象（音轨：UID、格式、包）：
+	Output file:	输出文件：
+	Second track:	第二条音轨：
+	Swap ADM Tracks	交换 ADM 音轨
+	Swap ADM Tracks…	交换 ADM 音轨…
+	Swapped ({n} objects moved): {file}	已交换（移动了 {n} 个对象）：{file}
+	{n} tracks, {m} objects	{n} 条音轨，{m} 个对象

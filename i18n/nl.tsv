@@ -6267,3 +6267,14 @@ export.summary	Low	laag
 	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
 	Background Replace	Achtergrond vervangen
 	Replacement Layer	Vervangende laag
+	ADM file:	ADM-bestand:
+	Choose an output file other than the source.	Kies een uitvoerbestand dat verschilt van de bron.
+	Choose two different tracks.	Kies twee verschillende sporen.
+	First track:	Eerste spoor:
+	Objects (track: UID, format, pack):	Objecten (spoor: UID, formaat, pakket):
+	Output file:	Uitvoerbestand:
+	Second track:	Tweede spoor:
+	Swap ADM Tracks	ADM-sporen verwisselen
+	Swap ADM Tracks…	ADM-sporen verwisselen…
+	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
+	{n} tracks, {m} objects	{n} sporen, {m} objecten
