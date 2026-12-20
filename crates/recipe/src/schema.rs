@@ -24,6 +24,7 @@ pub const FEATURES: &[&str] = &[
     "easing.bounce",
     "easing.influence",
     "easing.cubic_bezier",
+    "path.handles",
     "property.anchor",
     "property.shutter_angle",
     "property.position_path",
@@ -144,6 +145,11 @@ pub struct PathSpec {
     /// How the speed along the path changes over the step.
     #[serde(default)]
     pub ease: PathEase,
+    /// Spline handles (schema 3): one entry per point, `[in_x, in_y, out_x, out_y]` as offsets from
+    /// the point in pixels (`handle_in` points back, `handle_out` forward), or `null` for the
+    /// automatic smooth handles of that point. Absent: every point is automatic.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub handles: Option<Vec<Option<[f64; 4]>>>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

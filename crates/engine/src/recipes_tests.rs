@@ -551,6 +551,26 @@ fn a_position_path_is_baked_into_native_position_keys() {
 }
 
 #[test]
+fn spline_handles_bend_the_baked_path() {
+    let plain = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
+                         "path": { "points": [[100.0, 100.0], [700.0, 100.0]], "ease": "linear" } }]);
+    let mut bent_steps = plain.clone();
+    bent_steps[0]["path"]["handles"] = json!([[0.0, 0.0, 0.0, 400.0], [0.0, 400.0, 0.0, 0.0]]);
+    let mut bent = recipe_of("bent", bent_steps);
+    bent["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![recipe_of("flat", plain), bent]);
+    s.execute("recipe.apply", json!({"recipe": "flat", "clips": [c[0]]})).unwrap();
+    let flat = param(&s, c[0], "motion", "position");
+    assert!(flat.keyframes.iter().all(|k| flat.value_at(k.time).as_vec2().is_some_and(|v| (v.y - 100.0).abs() < 1e-6)), "a straight path stays straight");
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "bent", "clips": [c[0]]})).unwrap();
+    let b = param(&s, c[0], "motion", "position");
+    let (f, l) = (b.value_at(b.keyframes.first().unwrap().time).as_vec2().unwrap(), b.value_at(b.keyframes.last().unwrap().time).as_vec2().unwrap());
+    assert!((f.x - 100.0).abs() < 1e-6 && (l.x - 700.0).abs() < 1e-6, "the ends stay put");
+    assert!(b.keyframes.iter().any(|k| b.value_at(k.time).as_vec2().is_some_and(|v| v.y > 150.0)), "the handles pull the path off the line");
+}
+
+#[test]
 fn a_recipe_that_needs_more_than_this_cfa4_has_is_listed_but_not_applied() {
     let mut newer = recipe_of("newer", json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity", "keys": [ { "at": 0, "value": 1.0 } ] }]));
     newer["compat"] = json!({ "min_app_version": "99.0.0" });
