@@ -6248,3 +6248,6 @@
 	Max Displacement (seconds)	最大変位（秒）
 	Ripple	波紋
 	Ripple Center	波紋の中心
+	Mask feather	マスクの境界のぼかし
+	Mask opacity	マスクの不透明度
+	Mask expansion	マスクの拡張

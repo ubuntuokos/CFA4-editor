@@ -6236,3 +6236,6 @@ export.summary	Low	低
 	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
 	Time Displacement	時間位移
 	Max Displacement (seconds)	最大位移（秒）
+	Mask feather	遮色片羽化
+	Mask opacity	遮色片不透明度
+	Mask expansion	遮色片擴展

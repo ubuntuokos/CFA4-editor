@@ -6239,3 +6239,6 @@ export.summary	Low	χαμηλή
 	Set Caption Style/Layer/Review/Lock	Ορισμός στυλ/επιπέδου/ελέγχου/κλειδώματος υποτίτλου
 	Time Displacement	Χρονική μετατόπιση
 	Max Displacement (seconds)	Μέγιστη μετατόπιση (δευτερόλεπτα)
+	Mask feather	Σκληρότητα άκρων μάσκας
+	Mask opacity	Αδιαφάνεια μάσκας
+	Mask expansion	Επέκταση μάσκας

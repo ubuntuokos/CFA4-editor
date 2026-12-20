@@ -6239,3 +6239,6 @@ export.summary	Low	төмен
 	Set Caption Style/Layer/Review/Lock	Тақырыптың мәнерін/қабатын/тексерісін/құлпын орнату
 	Time Displacement	Уақыт ығысуы
 	Max Displacement (seconds)	Ең жоғары ығысу (секунд)
+	Mask feather	Маска жиегін бұлдырату
+	Mask opacity	Маска мөлдірсіздігі
+	Mask expansion	Маска кеңейту

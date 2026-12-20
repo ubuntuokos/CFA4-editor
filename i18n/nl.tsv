@@ -6237,3 +6237,6 @@ export.summary	Low	laag
 	Set Caption Style/Layer/Review/Lock	Ondertitelstijl/-laag/-controle/-vergrendeling instellen
 	Time Displacement	Tijdverplaatsing
 	Max Displacement (seconds)	Maximale verplaatsing (seconden)
+	Mask feather	Maskerrand zachtheid
+	Mask opacity	Maskerdekking
+	Mask expansion	Maskeruitbreiding

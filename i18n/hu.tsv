@@ -6542,3 +6542,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Max Displacement (seconds)	Legnagyobb eltolás (mp)
 	Ripple	Hullámgyűrű
 	Ripple Center	Hullámgyűrű középpontja
+	Mask feather	Maszk lágyítása
+	Mask opacity	Maszk átlátszatlansága
+	Mask expansion	Maszk kiterjesztése

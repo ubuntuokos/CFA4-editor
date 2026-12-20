@@ -6239,3 +6239,6 @@ export.summary	Low	låg
 	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås
 	Time Displacement	Tidsförskjutning
 	Max Displacement (seconds)	Maximal förskjutning (sekunder)
+	Mask feather	Maskfjäder
+	Mask opacity	Maskopacitet
+	Mask expansion	Maskutvidgning

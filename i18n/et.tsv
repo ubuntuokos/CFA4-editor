@@ -6239,3 +6239,6 @@ export.summary	Low	madal
 	Set Caption Style/Layer/Review/Lock	Määra subtiitri stiil/kiht/ülevaatus/lukk
 	Time Displacement	Ajanihe
 	Max Displacement (seconds)	Maksimaalne nihe (sekundites)
+	Mask feather	Maski pehmendus
+	Mask opacity	Maski läbipaistmatus
+	Mask expansion	Maski laiendus

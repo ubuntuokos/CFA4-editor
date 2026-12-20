@@ -6243,3 +6243,6 @@
 	Set Caption Style/Layer/Review/Lock	Définir le style/calque/révision/verrou du sous-titre
 	Time Displacement	Déplacement temporel
 	Max Displacement (seconds)	Déplacement maximal (secondes)
+	Mask feather	Contour progressif du masque
+	Mask opacity	Opacité du masque
+	Mask expansion	Extension du masque

@@ -6237,3 +6237,6 @@ export.summary	Low	низак
 	Set Caption Style/Layer/Review/Lock	Подеси стил/слој/преглед/закључавање титла
 	Time Displacement	Временски помак
 	Max Displacement (seconds)	Максимални помак (секунде)
+	Mask feather	Мекоћа маске
+	Mask opacity	Непровидност маске
+	Mask expansion	Проширење маске

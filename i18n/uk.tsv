@@ -6220,3 +6220,6 @@
 	Set Caption Style/Layer/Review/Lock	Задати стиль/шар/перевірку/блокування субтитру
 	Time Displacement	Часове зміщення
 	Max Displacement (seconds)	Максимальне зміщення (секунди)
+	Mask feather	Розтушовка маски
+	Mask opacity	Непрозорість маски
+	Mask expansion	Розширення маски

@@ -590,3 +590,47 @@ fn spline_handles_need_schema_3_one_entry_per_point_and_sane_values() {
     let plain = v2(with_step(recipe_json("y"), path_step(json!([[0.0, 0.0], [300.0, 100.0]]))));
     assert!(!serde_json::to_string(&parse_recipe(&bytes(&plain)).unwrap()).unwrap().contains("handles"));
 }
+
+// ---------- schema 3: masks ----------
+
+fn mask_steps() -> Value {
+    json!([
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_shape", "mask": { "shape": "ellipse", "center": [960.0, 540.0], "size": [800.0, 500.0] } },
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 200.0 }, { "at": SEC, "value": 10.0 } ] },
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0 } ] }
+    ])
+}
+
+fn mask_recipe(steps: Value) -> Value {
+    let mut v = v3(recipe_json("x"));
+    v["steps"] = steps;
+    v
+}
+
+#[test]
+fn mask_steps_need_schema_3_a_shape_and_sane_values() {
+    assert!(parse_recipe(&bytes(&mask_recipe(mask_steps()))).is_ok());
+    let mut old = mask_recipe(mask_steps());
+    old["schema_version"] = json!(2);
+    expect_err(&old, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    // the shape step needs `mask` and no keys; `mask` elsewhere is refused
+    let mut s = mask_steps();
+    s[0].as_object_mut().unwrap().remove("mask");
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_MISSING");
+    let mut s = mask_steps();
+    s[0]["keys"] = json!([{ "at": 0, "value": 1.0 }]);
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_KEYS");
+    let mut s = mask_steps();
+    s[1]["mask"] = s[0]["mask"].clone();
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_UNEXPECTED");
+    let mut s = mask_steps();
+    s[0]["mask"]["size"] = json!([0.0, 100.0]);
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_SIZE");
+    // the animated values keep their ranges (opacity 0..1, feather 0..2000)
+    let mut s = mask_steps();
+    s[2]["keys"][1]["value"] = json!(1.5);
+    assert!(parse_recipe(&bytes(&mask_recipe(s))).is_err());
+    let mut s = mask_steps();
+    s[1]["keys"][0]["value"] = json!(-1.0);
+    assert!(parse_recipe(&bytes(&mask_recipe(s))).is_err());
+}

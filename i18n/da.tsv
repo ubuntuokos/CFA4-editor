@@ -6239,3 +6239,6 @@ export.summary	Low	lav
 	Set Caption Style/Layer/Review/Lock	Angiv undertekstens stil/lag/gennemgang/lås
 	Time Displacement	Tidsforskydning
 	Max Displacement (seconds)	Maks. forskydning (sekunder)
+	Mask feather	Maskefjer
+	Mask opacity	Maskeopacitet
+	Mask expansion	Maskeudvidelse

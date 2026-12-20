@@ -83,6 +83,9 @@ PROPERTIES = {
     "swivel": N_("Swivel"),
     "tilt": N_("Tilt"),
     "distance": N_("Distance to Image"),
+    "mask_feather": N_("Mask feather"),
+    "mask_opacity": N_("Mask opacity"),
+    "mask_expansion": N_("Mask expansion"),
 }
 STATUSES = {
     "DRAFT": N_("Draft"),

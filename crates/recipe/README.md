@@ -68,6 +68,15 @@ Spline paths (schema 3): `path.handles` gives one entry per point, `[in_x, in_y,
 point; `null` = the automatic smooth handles). Wrong length is `RECIPE_PATH_HANDLES`; a recipe with handles and
 `schema_version` below 3 is `RECIPE_NEEDS_SCHEMA_3`. The engine passes them to `cfa4-motion`'s `Waypoint` handles.
 
+## Masks (schema 3)
+
+Properties `mask_shape`, `mask_feather` (0..2000 px), `mask_opacity` (0..1, native 0..100 %) and `mask_expansion`
+(-2000..2000 px). A `mask_shape` step has no keys but `mask: {shape: ellipse|rect, center: [x, y], size: [w, h]}`
+(clip pixels; `RECIPE_MASK_MISSING` / `_KEYS` / `_SIZE` / `_UNEXPECTED`). On apply the shape is drawn on the clip's
+Opacity effect only when it has no mask yet; the other three steps then animate that effect's first mask, with the
+same keyframe protection as every property. Animating a mask the clip lacks and the recipe does not draw is refused.
+Open: animating the shape itself (a mask path track) and other shapes.
+
 ## Schema 2 (J-4, J-6)
 
 `schema_version: 2` adds optional parts; a version 1 recipe reads, serialises and hashes exactly as before, and
@@ -92,7 +101,7 @@ Source: `CFA4-FINAL-PLAN.md` section 17. Only the items that live in this crate 
 | J-1 `recipe.apply` replaces a parameter's whole keyframe list | done in the engine and the panel; F4 stays partly open for E1 | the plan's "protected keyframes" requirement forbids it; decided: keep the existing keyframes, or warn and ask for confirmation. F4 is not complete until this is done |
 | J-2 `cfa4-motion`, `cfa4-preview`, `cfa4-approval` are not wired in | recorded | F2, F3 and F4 acceptance is met at crate level; the user level (rendered preview, route baking, the approval gate) is not |
 | J-3 `ApprovalStatus` exists twice | done | one `ApprovalStatus` in `cfa4-approval`; the recipe-specific `usable()` is the `RecipeUse` trait (PR #373) |
-| J-4 the schema is narrower than the F2 primitive list | partly done, schema 2 | done: preset easings (sine, expo, circ, back, elastic, bounce), custom handles (`influence`), anchor, motion blur (`shutter_angle`), curved path (`position_path`). Schema 3 (István 2026-12-19): arbitrary four-point cubic Bézier (`easing: cubic_bezier` + `curve: [x1,y1,x2,y2]`, see "Schema 3"). Spline handles (schema 3, `path.handles`) done; open: mask recipes (a mask recipe needs a mask-shape vocabulary in the schema). The 2.5D depth is J-8 (below). See "Schema 2" below |
+| J-4 the schema is narrower than the F2 primitive list | partly done, schema 2 | done: preset easings (sine, expo, circ, back, elastic, bounce), custom handles (`influence`), anchor, motion blur (`shutter_angle`), curved path (`position_path`). Schema 3 (István 2026-12-19): arbitrary four-point cubic Bézier (`easing: cubic_bezier` + `curve: [x1,y1,x2,y2]`, see "Schema 3"). Spline handles (schema 3, `path.handles`) done; mask recipes (schema 3, see "Masks") done. The 2.5D depth is J-8 (below). See "Schema 2" below |
 | J-5 F5 gaps: favourites, recently used, user/donor filter, search by motion type or target | done | `recipe.search` takes `origin`, `property`, `target` and `ids`, the free text reaches property and slot names, and the panel has the Show (all, favourites, recently used), Origin and Motion filters and a favourite button. Favourites and the 12 most recent recipes are the user's own lists in the Qt settings (`panels/recipes/favourites`, `panels/recipes/recent`), not part of a project |
 | J-6 F1 gaps: a compatibility field, archive-extraction checks | compatibility field and archive extraction done | `compat` (`min_app_version`, `requires`) is checked on apply and shown in `recipe.search`; the archive import was approved on 2026-12-19 and is built in `cfa4-pack` (`pack.extract`, `crates/pack/README.md`); the Qt import button is open |
 | J-8 2.5D depth (parallax) | partly done | done: the properties `swivel`, `tilt`, `distance` (the existing Basic 3D plane). Open and not ours (R1.4): the camera and parallax depth belong to TITLE-CREDITS C19 / VFX-001; a recipe can use them once that exists |

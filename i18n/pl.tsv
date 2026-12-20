@@ -6237,3 +6237,6 @@ export.summary	Low	niska
 	Set Caption Style/Layer/Review/Lock	Ustaw styl/warstwę/przegląd/blokadę napisu
 	Time Displacement	Przesunięcie w czasie
 	Max Displacement (seconds)	Maksymalne przesunięcie (sekundy)
+	Mask feather	Wtapianie maski
+	Mask opacity	Krycie maski
+	Mask expansion	Rozszerzenie maski

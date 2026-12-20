@@ -6245,3 +6245,6 @@
 	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
 	Time Displacement	Zeitversatz
 	Max Displacement (seconds)	Maximaler Versatz (Sekunden)
+	Mask feather	Maskenkante weichzeichnen
+	Mask opacity	Maskendeckkraft
+	Mask expansion	Maskenausdehnung

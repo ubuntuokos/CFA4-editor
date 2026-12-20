@@ -6237,3 +6237,6 @@ export.summary	Low	thấp
 	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề
 	Time Displacement	Dịch chuyển thời gian
 	Max Displacement (seconds)	Dịch chuyển tối đa (giây)
+	Mask feather	Làm mờ viền mặt nạ
+	Mask opacity	Độ mờ đục mặt nạ
+	Mask expansion	Mở rộng mặt nạ

@@ -6238,3 +6238,6 @@ export.summary	Low	düşük
 	Set Caption Style/Layer/Review/Lock	Altyazı stilini/katmanını/incelemesini/kilidini ayarla
 	Time Displacement	Zaman kaydırma
 	Max Displacement (seconds)	En fazla kaydırma (saniye)
+	Mask feather	Maske yumuşatma
+	Mask opacity	Maske opaklığı
+	Mask expansion	Maske genişletme
