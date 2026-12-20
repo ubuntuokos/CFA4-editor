@@ -48,6 +48,7 @@ cfa4-text = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-export = { workspace = true }
 zeroize = { workspace = true }
+cfa4-crypt = { workspace = true }
 cfa4-atracenc = { workspace = true }
 cfa4-matroska = { workspace = true }
 cfa4-mpegts = { workspace = true }

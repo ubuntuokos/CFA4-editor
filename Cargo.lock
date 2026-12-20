@@ -1571,6 +1571,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-automation",
  "cfa4-codecs",
+ "cfa4-crypt",
  "cfa4-engine",
  "cfa4-export",
  "cfa4-ffmpeg",
@@ -1607,8 +1608,10 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "tempfile",
  "tokio",
  "wgpu",
+ "zeroize",
 ]
 
 [[package]]
@@ -1922,6 +1925,7 @@ dependencies = [
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-credits",
+ "cfa4-crypt",
  "cfa4-dcp",
  "cfa4-dcp-validate",
  "cfa4-dcpomatic",
@@ -2523,6 +2527,7 @@ dependencies = [
  "cfa4-adpcm",
  "cfa4-auro",
  "cfa4-color",
+ "cfa4-crypt",
  "cfa4-dng",
  "cfa4-frame",
  "cfa4-heif",
@@ -2542,6 +2547,7 @@ dependencies = [
  "rayon",
  "roxmltree",
  "serde",
+ "tempfile",
  "thiserror 2.0.21",
 ]
 
