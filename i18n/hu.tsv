@@ -6551,3 +6551,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Matte Feather	Maszk lágyítása
 	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
 	Invert Matte	Maszk invertálása
+	Background Replace	Háttér cseréje
+	Replacement Layer	Cserélő réteg
