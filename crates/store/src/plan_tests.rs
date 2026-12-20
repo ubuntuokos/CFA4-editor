@@ -324,3 +324,31 @@ async fn bad_annotations_are_refused() {
     }
     assert_eq!(count(&store, "SELECT count(*) FROM plan.annotation").await, 0);
 }
+
+/// PLR-T07, fourth outcome: a note whose text was rewritten is placed again by the user, only on a later
+/// version of the same plan, and the old placement stays in the history.
+#[tokio::test]
+async fn a_user_can_place_an_orphaned_annotation_again() {
+    let Some((_db, store)) = setup().await else { return };
+    let plans = store.plan();
+    let v1 = plans.submit(&ctx(1), &plan(TEXT)).await.expect("submit");
+    plans.annotation_add(&note(2, &v1.version_id, "steps", 0, 5)).await.expect("annotate");
+    let next = "# My plan\n\n## Goal\n\nship\n\n## Steps\n\n- [ ] uno\n- [x] dos\n";
+    let v2 = plans.revise(&revise_ctx(2, &v1.version_id), &plan(next)).await.expect("revise").submitted;
+    let id = uuid(7002);
+    // not onto the version it was made in, and not onto a section that is not there
+    let e = plans.annotation_reanchor(&id, &v1.version_id, "steps", 0, 3, "user").await.expect_err("same version");
+    assert!(e.to_string().contains("ANNOTATION_BAD_TARGET"), "{e}");
+    let e = plans.annotation_reanchor(&id, &v2.version_id, "nope", 0, 3, "user").await.expect_err("no section");
+    assert!(e.to_string().contains("ANNOTATION_SECTION_NOT_FOUND"), "{e}");
+    let e = plans.annotation_reanchor(&id, &v2.version_id, "steps", 5, 5, "user").await.expect_err("empty");
+    assert!(e.to_string().contains("ANNOTATION_BAD_ANCHOR"), "{e}");
+    plans.annotation_reanchor(&id, &v2.version_id, "steps", 4, 7, "user").await.expect("place");
+    let shown = plans.annotations(&v2.version_id).await.expect("list");
+    let place = &shown.iter().find(|a| a.annotation_id == id).expect("listed").place;
+    assert_eq!((place.status.as_str(), place.start, place.end), ("reanchored_by_user", Some(4), Some(7)));
+    let h = plans.annotation_history(&id).await.expect("history");
+    let outcomes: Vec<_> = h["links"].as_array().expect("links").iter().filter_map(|l| l["outcome"].as_str()).collect();
+    assert_eq!(outcomes, ["orphaned", "reanchored_by_user"]);
+    assert!(plans.verify_audit_chain().await.is_ok());
+}
