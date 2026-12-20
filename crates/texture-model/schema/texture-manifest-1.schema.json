@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cfa4.invalid/schemas/texture-manifest-1.schema.json",
+  "title": "CFA4 texture manifest, schema_version 1",
+  "description": "Plan CFA4-TECH-INTEL-TSNC-001, P2. The Rust validation in cfa4-texture-model is normative; this schema states the structural part (types, enums, patterns, bounds). Cross-field rules (colour space per semantic, normal/alpha convention, mip count, duplicates, mandatory fallback for neural backends, metrics only for existing channels) are checked by the Rust code only.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "material_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "texture_set_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "source_assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65536
+          }
+        },
+        "required": [
+          "asset_id",
+          "sha256",
+          "width",
+          "height"
+        ]
+      }
+    },
+    "channel_semantics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "semantic": {
+            "enum": [
+              "base_color",
+              "normal",
+              "roughness",
+              "metalness",
+              "ambient_occlusion",
+              "emissive",
+              "opacity",
+              "height"
+            ]
+          },
+          "source_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_channel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "color_space": {
+            "enum": [
+              "srgb",
+              "linear"
+            ]
+          }
+        },
+        "required": [
+          "semantic",
+          "source_index",
+          "source_channel",
+          "color_space"
+        ]
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
+    },
+    "mip_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "none",
+            "full",
+            "count"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 17
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "alpha_mode": {
+      "enum": [
+        "none",
+        "straight",
+        "premultiplied"
+      ]
+    },
+    "normal_map_convention": {
+      "enum": [
+        "open_gl",
+        "direct_x",
+        "not_applicable"
+      ]
+    },
+    "backend_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "backend_kind": {
+      "enum": [
+        "conventional",
+        "neural"
+      ]
+    },
+    "backend_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "encoder_parameters": {
+      "type": "object",
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": [
+          "boolean",
+          "integer",
+          "number",
+          "string"
+        ],
+        "maxLength": 256
+      }
+    },
+    "payload_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!/)(?!.*[\\\\:\\u0000-\\u001f\\u007f])(?!.*(^|/)\\.{0,2}(/|$)).+$"
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runtime_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decode_mode": {
+          "enum": [
+            "load_time",
+            "stream_time",
+            "sample_time"
+          ]
+        },
+        "gpu_features": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^\\S+$"
+          }
+        },
+        "min_vram_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "decode_mode"
+      ]
+    },
+    "fallback_variants": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "enum": [
+              "ktx2_uastc",
+              "ktx2_etc1s",
+              "bc1",
+              "bc3",
+              "bc4",
+              "bc5",
+              "bc7",
+              "astc4x4",
+              "astc6x6",
+              "uncompressed"
+            ]
+          },
+          "payload_uri": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^(?!/)(?!.*[\\\\:\\u0000-\\u001f\\u007f])(?!.*(^|/)\\.{0,2}(/|$)).+$"
+          },
+          "payload_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "format",
+          "payload_uri",
+          "payload_hash"
+        ]
+      }
+    },
+    "quality_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payload_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "package_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "channels": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "base_color",
+              "normal",
+              "roughness",
+              "metalness",
+              "ambient_occlusion",
+              "emissive",
+              "opacity",
+              "height"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "psnr_db": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ssim": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "delta_e": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": []
+          }
+        }
+      },
+      "required": []
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "created_unix_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "donor_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "tool",
+        "created_unix_s"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "material_id",
+    "texture_set_id",
+    "source_assets",
+    "channel_semantics",
+    "dimensions",
+    "mip_policy",
+    "alpha_mode",
+    "normal_map_convention",
+    "backend_id",
+    "backend_kind",
+    "backend_version",
+    "payload_uri",
+    "payload_hash",
+    "runtime_requirements",
+    "provenance"
+  ]
+}
