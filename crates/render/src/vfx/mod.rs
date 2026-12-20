@@ -104,7 +104,18 @@ fn resize(img: Image, w: usize, h: usize) -> Image {
 
 /// Effects that read other frames (skipped when rendering another frame for one of them).
 pub fn is_temporal(id: &str) -> bool {
-    matches!(id, "posterize_time" | "echo" | "slit_scan" | "warp_stabilizer" | "auto_reframe" | "temporal_denoise" | "datamosh_bloom" | "light_trails")
+    matches!(
+        id,
+        "posterize_time"
+            | "echo"
+            | "slit_scan"
+            | "time_displacement"
+            | "warp_stabilizer"
+            | "auto_reframe"
+            | "temporal_denoise"
+            | "datamosh_bloom"
+            | "light_trails"
+    )
 }
 
 impl FxEnv for ItemEnv<'_> {
@@ -581,6 +592,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "echo" => temporal::echo(img, e, cx),
         "light_trails" => light_looks::light_trails(img, e, cx),
         "slit_scan" => temporal::slit_scan(img, e, cx),
+        "time_displacement" => temporal::time_displacement(img, e, cx),
         "temporal_denoise" => denoise::temporal_denoise(img, e, cx),
         "warp_stabilizer" => temporal::warp_stabilizer(img, e, cx),
         "auto_reframe" => temporal::auto_reframe(img, e, cx),

@@ -867,7 +867,7 @@ graph LR
 | `cfa4-render/vfx/subspace_warp.rs` | `cfa4-color` | `linear_to_srgb` |
 | `cfa4-render/vfx/subspace_warp.rs` | `cfa4-media` | `cancel` |
 | `cfa4-render/vfx/subspace_warp.rs` | `cfa4-project` | `EffectInstance` |
-| `cfa4-render/vfx/temporal.rs` | `cfa4-color` | `linear_to_srgb` |
+| `cfa4-render/vfx/temporal.rs` | `cfa4-color` | `linear_to_srgb`, `luma709` |
 | `cfa4-render/vfx/temporal.rs` | `cfa4-media` | `cancel` |
 | `cfa4-render/vfx/temporal.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/text.rs` | `cfa4-project` | `EffectInstance` |
@@ -991,7 +991,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 832 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 835 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

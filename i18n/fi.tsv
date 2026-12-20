@@ -6237,3 +6237,5 @@ export.summary	Low	matala
 	Tile Height	Laatan korkeus
 	Tile Width	Laatan leveys
 	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus
+	Time Displacement	Aikasiirtymä
+	Max Displacement (seconds)	Enimmäissiirtymä (sekuntia)

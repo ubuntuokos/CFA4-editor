@@ -419,6 +419,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "auto_reframe"
         | "echo"
         | "slit_scan"
+        | "time_displacement"
         | "temporal_denoise"
         | "datamosh_bloom"
         | "echo_glow"

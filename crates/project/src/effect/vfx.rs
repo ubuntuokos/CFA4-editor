@@ -986,6 +986,17 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 b("smooth", "Blend Slices", true),
             ],
         ),
+        // CFA4's own (B6 H-14): a map layer's brightness picks the moment each pixel shows.
+        video(
+            "time_displacement",
+            "Time Displacement",
+            TIME,
+            vec![
+                ch("map", "Map", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                fs("max_time", "Max Displacement (seconds)", 1.0, (-10.0, 10.0), (-4.0, 4.0), "", 3),
+                fs("slices", "Slices", 8.0, (2.0, 32.0), (2.0, 32.0), "", 0),
+            ],
+        ),
         // ---- Transform ----
         video(
             "rotate_3d",

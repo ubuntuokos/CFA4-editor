@@ -5273,6 +5273,27 @@
   {
    "class": "other",
    "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "adm.rs",
+   "name": "AdmMetadata"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "adm.rs",
+   "name": "Chna"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "adm.rs",
+   "name": "ChnaEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
    "kind": "enum",
    "module": "animated.rs",
    "name": "Format"
@@ -16512,6 +16533,11 @@
   {
    "from": "cfa4-render/vfx/temporal.rs",
    "item": "linear_to_srgb",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/vfx/temporal.rs",
+   "item": "luma709",
    "to": "cfa4-color"
   },
   {
