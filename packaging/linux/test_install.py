@@ -405,6 +405,12 @@ class InstallTests(unittest.TestCase):
                          "lib/cfa4/python/cfa4_qt/i18n/de.tsv",
                          "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
+            # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
+            shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
+            self.assertEqual(len(shaders), 5, shaders)
+            for shader in [*shaders, "README.md"]:
+                path = "share/cfa4/mpv-shaders/" + shader
+                self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             self.assertFalse([n for n in names if "__pycache__" in n])
             self.assertTrue(any(n.endswith("/share/doc/cfa4/THIRD-PARTY-LICENSES.txt") for n in names), names)
             self.assertTrue(any(n.endswith("/share/doc/cfa4/cfa4.cdx.json") for n in names), names)
