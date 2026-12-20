@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 
@@ -56,11 +57,11 @@ STATUSES = {
     "FAIL": N_("Fail"),
 }
 COLORS = {
-    "PASS": "#3a9a50",
-    "FAIL": "#c83c3c",
-    "WARNING": "#c8961e",
-    "INCOMPLETE": "#7a7a7a",
-    "INTERRUPTED": "#7a7a7a",
+    "PASS": content.DCP_PASS,
+    "FAIL": content.DCP_FAIL,
+    "WARNING": content.DCP_WARNING,
+    "INCOMPLETE": content.DCP_UNKNOWN,
+    "INTERRUPTED": content.DCP_UNKNOWN,
 }
 FILE_STATES = {
     "file": N_("OK"),
@@ -427,7 +428,7 @@ class DcpValidationDialog(QDialog):
         self.markdown = str(result.get("markdown") or "")
         verdict = str(report.get("verdict") or "")
         self.verdict.setText(tr(VERDICTS.get(verdict, verdict)))
-        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, '#7a7a7a')};")
+        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, content.DCP_UNKNOWN)};")
         profile = report.get("profile") or {}
         counts = report.get("counts") or {}
         parts = [fmt("Profile: {id} v{version}", id=profile.get("id", ""), version=profile.get("version", ""))]

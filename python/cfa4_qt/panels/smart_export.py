@@ -18,6 +18,7 @@ from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QPaintEvent
 from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QMessageBox, QSizePolicy, QWidget
 
+from ..design import content
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 
@@ -30,9 +31,9 @@ MODES = (
 )
 # segment mode → (colour, legend)
 KINDS = {
-    "copy": (QColor("#3fa36b"), N_("copied")),
-    "boundary": (QColor("#d9a33a"), N_("re-encoded at a cut")),
-    "render": (QColor("#d05a4a"), N_("rendered")),
+    "copy": (QColor(content.SMART_COPY), N_("copied")),
+    "boundary": (QColor(content.SMART_BOUNDARY), N_("re-encoded at a cut")),
+    "render": (QColor(content.SMART_RENDER), N_("rendered")),
 }
 CAUSES = {
     "effect": N_("effects"),
