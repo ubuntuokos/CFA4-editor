@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import tr
 from .live_studio import LiveStudioPreview
+from ..design import content_panels as CP
 
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.tif *.tiff *.bmp *.gif *.exr *.dpx *.tga);;All files (*)"
 VIDEO_FILTER = "Video (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.mpg *.mpeg *.ts *.m2ts);;All files (*)"
@@ -68,7 +69,7 @@ def color_of(value: Any) -> QColor:
     """A source's ``[r, g, b, a]`` as a QColor (a bad value gives opaque white)."""
     if isinstance(value, list) and len(value) == 4 and all(isinstance(v, int) and 0 <= v <= 255 for v in value):
         return QColor(value[0], value[1], value[2], value[3])
-    return QColor(255, 255, 255, 255)
+    return QColor(*CP.WHITE_RGBA)
 
 
 def color_hex(color: QColor) -> str:

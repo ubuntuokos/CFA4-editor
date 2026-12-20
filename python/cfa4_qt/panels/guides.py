@@ -37,13 +37,14 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 if TYPE_CHECKING:
     from .monitor import FrameView
 
 RULER = 16.0
-GUIDE_COLOR = QColor(0x3D, 0xA5, 0xFF)
-SNAP_COLOR = QColor(0xFF, 0x4F, 0xD8)
+GUIDE_COLOR = QColor(CP.GUIDE_BLUE)
+SNAP_COLOR = QColor(CP.GUIDE_SNAP)
 SNAP_PX = 6.0  # snap distance (screen px)
 HIT = 3.0  # a guide's grab distance either side (screen px)
 MAX_GUIDES = 256
@@ -392,7 +393,7 @@ class SaveGuidesDialog(QDialog):
         n.addWidget(self.name)
         lay.addLayout(n)
         self.error = QLabel("", self)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.hide()
         lay.addWidget(self.error)
         b = _row_buttons(self, "guides.save", [("cancel", "Cancel"), ("ok", "OK")])

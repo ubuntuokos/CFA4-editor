@@ -51,10 +51,11 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
-YELLOW = QColor(0xF2, 0xC9, 0x4C)  # the active angle
-RED = QColor(0xE0, 0x3A, 0x3A)  # the active angle while recording
-DIM_RED = QColor(0x9A, 0x3A, 0x3A)  # Multi-Camera Record on, not recording
+YELLOW = QColor(CP.ANGLE_YELLOW)  # the active angle
+RED = QColor(CP.ANGLE_RED)  # the active angle while recording
+DIM_RED = QColor(CP.ANGLE_DIM_RED)  # Multi-Camera Record on, not recording
 PAGE_BAR = 24
 # Synchronize Point choices: (key, label)
 METHODS: tuple[tuple[str, str], ...] = (
@@ -111,7 +112,7 @@ class AngleCell(QWidget):
     def paintEvent(self, _e: QPaintEvent) -> None:
         if self.underMouse():
             p = QPainter(self)
-            p.setPen(QPen(QColor(255, 255, 255, 90), 1.0))
+            p.setPen(QPen(QColor(*CP.ANGLE_FRAME_LINE), 1.0))
             p.drawRect(QRectF(self.rect()).adjusted(1.5, 1.5, -1.5, -1.5))
 
 
@@ -194,7 +195,7 @@ class MulticamGrid(QWidget):
         self.record_button.setIcon(pm)
         self.record_button.setText(text)
         self.record_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.record_button.setStyleSheet("QToolButton { color: white; background: rgba(0,0,0,140); border-radius: 3px; padding: 1px 6px; }")
+        self.record_button.setStyleSheet(f"QToolButton {{ color: {CP.WHITE}; background: {CP.RECORD_BUTTON_SCRIM_QSS}; border-radius: 3px; padding: 1px 6px; }}")
         self.record_button.adjustSize()
 
     # ----- frames -----
@@ -323,7 +324,7 @@ class MulticamGrid(QWidget):
             p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap, tr("No multi-camera clip at the playhead"))
             return
         pic = self.picture_rect()
-        p.fillRect(pic, QColor("#000000"))
+        p.fillRect(pic, QColor(CP.BLACK))
         if self.image is not None:
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.drawImage(pic, self.image)
@@ -339,9 +340,9 @@ class MulticamGrid(QWidget):
             m = p.fontMetrics()
             lr = QRectF(r.left() + 6, r.bottom() - m.height() - 12, m.horizontalAdvance(label) + 8, m.height() + 4)
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor(0, 0, 0, 160))
+            p.setBrush(QColor(*CP.ANGLE_LABEL_SCRIM))
             p.drawRoundedRect(lr, 3, 3)
-            p.setPen(QColor("#ffffff"))
+            p.setPen(QColor(CP.WHITE))
             p.drawText(lr, Qt.AlignmentFlag.AlignCenter, label)
 
 
@@ -514,7 +515,7 @@ class SyncDialog(QDialog):
             lay.addWidget(self.processed_bin)
         self.error = QLabel("", self)
         self.error.setObjectName(f"{pre}.message")
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)
@@ -669,7 +670,7 @@ class EditCamerasDialog(QDialog):
         scroll.setMaximumHeight(420)
         lay.addWidget(scroll)
         self.error = QLabel("", self)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.hide()
         lay.addWidget(self.error)
         row = QHBoxLayout()

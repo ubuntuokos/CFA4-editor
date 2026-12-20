@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 from .. import export_summary, theme
 from ..i18n import fmt, tr
 from .export import existing_outputs, sidecar_output
+from ..design import content_panels as CP
 
 DEFAULT_PRESET = "Match Source – Adaptive High Bitrate"  # the engine names its default in `export.presets.list`
 QUICK_CATEGORIES = ("Match Source", "Web & Social")
@@ -183,7 +184,7 @@ class QuickExport(QFrame):
         # egui's list rows: the chosen one on the accent, the hovered one lighter
         row_style = (f"QPushButton {{ text-align: left; padding: 2px 6px; border: none; border-radius: 3px; min-height: 18px; background: transparent; }}"
                      f"QPushButton:hover {{ background: {t.c('hover').name()}; }}"
-                     f"QPushButton:checked {{ background: {t.c('accent').name()}; color: white; }}")
+                     f"QPushButton:checked {{ background: {t.c('accent').name()}; color: {CP.WHITE}; }}")
         names = quick_presets(self.presets)
         self.scroll.setMinimumHeight(min(220, 22 * len(names) + 2))
         for name in names:

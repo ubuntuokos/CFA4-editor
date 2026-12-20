@@ -40,6 +40,7 @@ from PySide6.QtGui import (
 )
 
 from .. import theme
+from ..design import content_panels as CP
 
 if TYPE_CHECKING:
     from .program_overlay import ProgramOverlay
@@ -810,7 +811,7 @@ class GraphicsTools:
         if not self.active():
             return
         accent = theme.current().c("accent")
-        white = QColor("white")
+        white = QColor(CP.WHITE)
         p.setBrush(Qt.BrushStyle.NoBrush)
         ev = self.edit_view()
         if ev is not None:
@@ -859,23 +860,23 @@ class GraphicsTools:
         n = len(str((v.text or {}).get("text") or ""))
         caret, anchor = min(e.get("caret", 0), n), min(e.get("anchor", 0), n)
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(80, 140, 255, 90))
+        p.setBrush(QColor(*CP.TEXT_SELECTION))
         for x0, y0, x1, y1 in selection_rects(lines, anchor, caret):
             p.drawPolygon(QPolygonF([v.map(x0, y0), v.map(x1, y0), v.map(x1, y1), v.map(x0, y1)]))
         x, base, li = caret_xy(lines, caret)
         asc, desc = (lines[li]["ascent"], lines[li]["descent"]) if lines else (_num((v.text or {}).get("size"), 40.0), 0.0)
         top, bottom = v.map(x, base - asc), v.map(x, base + desc)
         p.setBrush(Qt.BrushStyle.NoBrush)
-        p.setPen(QPen(QColor("white"), 1.5))
+        p.setPen(QPen(QColor(CP.WHITE), 1.5))
         p.drawLine(top, bottom)
-        p.setPen(QPen(QColor("black"), 0.5))
+        p.setPen(QPen(QColor(CP.BLACK), 0.5))
         p.drawLine(top + QPointF(1, 0), bottom + QPointF(1, 0))
 
     def _paint_drag(self, p: QPainter) -> None:
         d = self.drag
         if d is None or d.get("cur") is None:
             return
-        white = QPen(QColor("white"), 1)
+        white = QPen(QColor(CP.WHITE), 1)
         p.setPen(white)
         p.setBrush(Qt.BrushStyle.NoBrush)
         start, cur, kind, v = d["start"], d["cur"], d["kind"], d.get("view")
@@ -925,7 +926,7 @@ class GraphicsTools:
             p.setPen(QPen(dim, 1))
             p.drawLine(pts[-1], self.hover)
         for i, q in enumerate(pts):
-            p.fillRect(QRectF(q.x() - 3, q.y() - 3, 6, 6), accent if i == 0 else QColor("white"))
+            p.fillRect(QRectF(q.x() - 3, q.y() - 3, 6, 6), accent if i == 0 else QColor(CP.WHITE))
 
     # ----- mouse -----
     def press(self, e: QMouseEvent) -> bool:

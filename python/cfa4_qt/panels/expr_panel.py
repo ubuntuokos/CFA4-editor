@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import TR, tr
+from ..design import content_panels as CP
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 CHECK_DELAY_MS = 300
@@ -95,14 +96,14 @@ class CfxHighlighter(QSyntaxHighlighter):
         super().__init__(document)
         names = "|".join(re.escape(n) for n, _ in FUNCTIONS)
         self._rules: list[tuple[re.Pattern[str], QTextCharFormat]] = [
-            (re.compile(r"\b\d+(\.\d+)?([eE][+-]?\d+)?\b"), _fmt("#b5651d")),
-            (re.compile(rf"\b({names})\b(?=\s*\()"), _fmt("#7a3e9d")),
-            (re.compile(r"\b(" + "|".join(TYPES) + r")\b"), _fmt("#1f6f8b", bold=True)),
-            (re.compile(r"\b(" + "|".join(KEYWORDS) + r")\b"), _fmt("#a12b2b", bold=True)),
-            (re.compile(r"@[A-Za-z_][A-Za-z0-9_]*"), _fmt("#2f7d32")),
-            (re.compile(r"//[^\n]*"), _fmt("#7f7f7f", italic=True)),
+            (re.compile(r"\b\d+(\.\d+)?([eE][+-]?\d+)?\b"), _fmt(CP.EXPR_NUMBER)),
+            (re.compile(rf"\b({names})\b(?=\s*\()"), _fmt(CP.EXPR_FUNCTION)),
+            (re.compile(r"\b(" + "|".join(TYPES) + r")\b"), _fmt(CP.EXPR_TYPE, bold=True)),
+            (re.compile(r"\b(" + "|".join(KEYWORDS) + r")\b"), _fmt(CP.EXPR_KEYWORD, bold=True)),
+            (re.compile(r"@[A-Za-z_][A-Za-z0-9_]*"), _fmt(CP.EXPR_VARIABLE)),
+            (re.compile(r"//[^\n]*"), _fmt(CP.EXPR_COMMENT, italic=True)),
         ]
-        self._comment = _fmt("#7f7f7f", italic=True)
+        self._comment = _fmt(CP.EXPR_COMMENT, italic=True)
 
     def highlightBlock(self, text: str) -> None:  # noqa: N802 (Qt override)
         for pattern, fmt_ in self._rules:

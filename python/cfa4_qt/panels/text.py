@@ -45,6 +45,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 TABS = (("Transcript", N_("Transcript")), ("Captions", N_("Captions")), ("Graphics", N_("Graphics")))
 ID_ROLE = Qt.ItemDataRole.UserRole
@@ -60,7 +61,7 @@ def rgba_color(value: Any) -> QColor:
             return QColor(int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16))
     except ValueError:
         pass
-    return QColor("#ffffff")
+    return QColor(CP.WHITE)
 
 
 def word_at(words: list[dict[str, Any]], t: int) -> int | None:
@@ -111,7 +112,7 @@ def _empty_state(parent: QWidget, title: str, note: str, buttons: list[tuple[str
         b.setFixedWidth(200)
         if i == 0:
             t = theme.current()
-            b.setStyleSheet(f"QPushButton {{ background: {t.accent}; color: white; border-radius: 13px; padding: 5px; }}")
+            b.setStyleSheet(f"QPushButton {{ background: {t.accent}; color: {CP.WHITE}; border-radius: 13px; padding: 5px; }}")
         v.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
         made.append(b)
     v.addStretch(2)
@@ -565,7 +566,7 @@ class CaptionsTab(QWidget):
             self.panel.send("captions.setStyle", {"track": track["id"], **params})
 
     def _pick_color(self) -> None:
-        current = QColor(str(self.color.property("cfa4_color") or "#ffffff"))
+        current = QColor(str(self.color.property("cfa4_color") or CP.WHITE))
         color = QColorDialog.getColor(current, self, tr("Text colour"))
         if color.isValid():
             self._style({"color": [color.red(), color.green(), color.blue(), 255]})

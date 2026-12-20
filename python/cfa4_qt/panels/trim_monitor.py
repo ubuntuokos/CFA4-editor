@@ -28,9 +28,11 @@ from ..engine import EngineClient
 from ..i18n import N_, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
 from .transport import icon_color, transport_icon
+from ..design import content_panels as CP
+from ..design import content
 
-RIPPLE_RED = QColor(0xE5, 0x3E, 0x3E)
-ROLL_YELLOW = QColor(0xF2, 0xC4, 0x3D)
+RIPPLE_RED = QColor(content.RIPPLE_RED)
+ROLL_YELLOW = QColor(content.ROLL_YELLOW)
 PX_PER_FRAME = 6.0  # a drag in the Trim Monitor: 6 px a frame (egui's)
 TICK_MS = 16
 
@@ -138,7 +140,7 @@ class TrimPicture(QWidget):
         T = theme.current()
         if self.which != "roll":
             pic = self.picture_rect()
-            p.fillRect(pic, QColor("#000000") if self.text == tr("(gap)") else T.c("monitor_bg"))
+            p.fillRect(pic, QColor(CP.BLACK) if self.text == tr("(gap)") else T.c("monitor_bg"))
             if self.image is not None and not self.image.isNull() and not self.text:
                 fw, fh = self.frame_size or (float(self.image.width()), float(self.image.height()))
                 p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)

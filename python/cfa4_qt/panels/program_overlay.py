@@ -43,8 +43,9 @@ from PySide6.QtWidgets import QWidget
 from .. import theme
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
+from ..design import content_panels as CP
 
-MASK_COLOR = QColor(0x5A, 0xB4, 0xFF)
+MASK_COLOR = QColor(CP.MASK_BLUE)
 # how close (points) the pointer must be to a handle or the anchor point to grab it
 GRAB = 8.0
 ANCHOR_GRAB = 11.0
@@ -511,7 +512,7 @@ class ProgramOverlay(QObject):
         for n, h in enumerate(pl["handles"]):
             s = CORNER if n < 4 else EDGE
             p.setPen(QPen(accent, 1) if n < 4 else Qt.PenStyle.NoPen)
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawRect(QRectF(h.x() - s / 2, h.y() - s / 2, s, s))
         a = pl["anchorAt"]
         p.setPen(QPen(accent, 1))
@@ -527,7 +528,7 @@ class ProgramOverlay(QObject):
         shade.addPolygon(QPolygonF([*g["full"], g["full"][0]]))
         shade.addPolygon(QPolygonF([*g["quad"], g["quad"][0]]))
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(0, 0, 0, 110))
+        p.setBrush(QColor(*CP.PICTURE_SHADE))
         p.drawPath(shade)
         p.setPen(QPen(accent, 1))
         p.setBrush(Qt.BrushStyle.NoBrush)
@@ -535,7 +536,7 @@ class ProgramOverlay(QObject):
         for n, h in enumerate(g["handles"]):
             s = CORNER if n < 4 else EDGE
             p.setPen(QPen(accent, 1) if n < 4 else Qt.PenStyle.NoPen)
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawRect(QRectF(h.x() - s / 2, h.y() - s / 2, s, s))
 
     def _paint_mask(self, p: QPainter, g: dict[str, Any]) -> None:
@@ -552,7 +553,7 @@ class ProgramOverlay(QObject):
                 p.setPen(pen)
                 p.drawPolygon(QPolygonF(g[key]))
         if self.drag is not None and self.drag.get("kind") == "roundness" and len(g["rounded"]) >= 2:
-            p.setPen(QPen(QColor("white"), 1.5))
+            p.setPen(QPen(QColor(CP.WHITE), 1.5))
             p.drawPolygon(QPolygonF(g["rounded"]))
         for which, h in g["handles"].items():
             p.setPen(QPen(col, 1))
@@ -572,7 +573,7 @@ class ProgramOverlay(QObject):
             p.setPen(QPen(dim, 1))
             p.drawLine(r["anchor"], r["pos"])
             p.setPen(QPen(col, 1.5))
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawEllipse(r["pos"], 4.0, 4.0)
         for v in g["vertices"]:
             if v["corner"]:
@@ -580,12 +581,12 @@ class ProgramOverlay(QObject):
             for which in ("in", "out"):
                 p.setPen(QPen(col, 1))
                 p.drawLine(v["p"], v[which])
-                p.setBrush(QColor("white"))
+                p.setBrush(QColor(CP.WHITE))
                 p.drawEllipse(v[which], 3.5, 3.5)
         chosen = self.vertex_selection(len(g["vertices"]))
         for i, v in enumerate(g["vertices"]):
             p.setPen(QPen(col, 1))
-            p.setBrush(col if i in chosen else QColor("white"))
+            p.setBrush(col if i in chosen else QColor(CP.WHITE))
             p.drawRect(QRectF(v["p"].x() - 3.5, v["p"].y() - 3.5, 7, 7))
         d = self.drag
         if d is not None and d.get("kind") == "marquee" and d.get("cur") is not None:
@@ -628,10 +629,10 @@ class ProgramOverlay(QObject):
                     h = to_screen.map(QPointF(q[0] + q[2] * sign, q[1] + q[3] * sign))
                     p.setPen(QPen(col, 1))
                     p.drawLine(s, h)
-                    p.setBrush(QColor("white"))
+                    p.setBrush(QColor(CP.WHITE))
                     p.drawEllipse(h, 3.0, 3.0)
             p.setPen(QPen(col, 1))
-            p.setBrush(col if i == 0 else QColor("white"))
+            p.setBrush(col if i == 0 else QColor(CP.WHITE))
             p.drawRect(QRectF(s.x() - 3.5, s.y() - 3.5, 7, 7))
 
     # ----- pen -----

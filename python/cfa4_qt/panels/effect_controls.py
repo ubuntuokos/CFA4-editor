@@ -63,6 +63,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
+from ..design import content_panels as CP
 
 TEXT_LAYER = "graphic_text"  # cfa4_project::graphic::TEXT_LAYER
 # a pause longer than this starts a new undo step for the next change of the same value
@@ -100,7 +101,7 @@ LANE_PAD_R = 6
 # keyframe hit radius and the Shift snap distance, in pixels
 KEY_HIT = 7.0
 SNAP_PX = 8.0
-UNSELECTED_KEY = QColor("#b0b0b0")
+UNSELECTED_KEY = QColor(CP.UNSELECTED_KEY)
 
 
 def color_to_qcolor(value: Any) -> QColor:
@@ -111,7 +112,7 @@ def color_to_qcolor(value: Any) -> QColor:
             return QColor.fromRgbF(r, g, b, a)
         except (TypeError, ValueError):
             pass
-    return QColor("#000000")
+    return QColor(CP.BLACK)
 
 
 def eyedropper_icon() -> QIcon:
@@ -597,7 +598,7 @@ class ParamRow(LinedRow):
             elif isinstance(w, QPushButton):
                 c = color_to_qcolor(value)
                 w.setText(c.name().upper())
-                w.setStyleSheet(f"background: {c.name()}; color: {'#000' if c.lightness() > 128 else '#fff'};")
+                w.setStyleSheet(f"background: {c.name()}; color: {CP.BLACK if c.lightness() > 128 else CP.WHITE};")
                 w.setProperty("cfa4_color", value)
             elif isinstance(w, QLineEdit):
                 w.setText("" if value is None else str(value))
@@ -968,8 +969,8 @@ class GraphRow(LinedRow):
         p.drawText(QRectF(right.x(), vh + 4, right.width(), 14), Qt.AlignmentFlag.AlignRight, f"{self.vmax:.1f}/s")
 
 
-Y_CURVE = QColor(0x60, 0xC0, 0x80)
-VELOCITY_CURVE = QColor(0xD0, 0xA0, 0x40)
+Y_CURVE = QColor(CP.CURVE_Y)
+VELOCITY_CURVE = QColor(CP.CURVE_VELOCITY)
 
 
 class KeyLane(QWidget):

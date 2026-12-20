@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _num
+from ..design import content_panels as CP
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -212,12 +213,12 @@ class MenuDialog(ClipDialog):
 
         def show() -> None:
             c = QColor(_str(self.params.get(key)))
-            c = c if c.isValid() else QColor("#000000")
-            b.setStyleSheet(f"background: {c.name()}; border: 1px solid #888;")
+            c = c if c.isValid() else QColor(CP.BLACK)
+            b.setStyleSheet(f"background: {c.name()}; border: 1px solid {CP.GREY_SWATCH_FALLBACK};")
             hex_label.setText(c.name())
 
         def pick() -> None:
-            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or "#000000"), self, tr(label))
+            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
             if c.isValid():
                 self.params[key] = c.name()
                 show()

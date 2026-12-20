@@ -12,11 +12,12 @@ from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalet
 from PySide6.QtWidgets import QMenu, QToolButton, QWidget
 
 from ..i18n import N_, tr
+from ..design import content_panels as CP
 
 BUTTON = 28  # egui's TRANSPORT_BUTTON
 ICON = 18
-ICON_COLOR = QColor(0xC8, 0xC8, 0xC8)
-ACCENT = QColor(0x40, 0x96, 0xF3)
+ICON_COLOR = QColor(CP.TRANSPORT_ICON)
+ACCENT = QColor(CP.TRANSPORT_ACCENT)
 
 
 @dataclass(frozen=True)
@@ -220,7 +221,7 @@ class TransportBar(QWidget):
         self.more.setMenu(self.more_menu)
         self.editor = QToolButton(self)
         self.editor.setObjectName(f"{prefix}.transport.editor")
-        self.editor.setIcon(transport_icon("plus", QColor(0x8C, 0x8C, 0x8C)))
+        self.editor.setIcon(transport_icon("plus", QColor(CP.DIM_GREY)))
         self.editor.setToolTip(tr("Button Editor"))
         self.editor.setFixedSize(22, 22)
         self.editor.setAutoRaise(True)

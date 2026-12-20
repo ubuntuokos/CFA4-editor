@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 
 def number(value: Any, default: float) -> float:
@@ -68,7 +69,7 @@ class RemixPropertiesDialog(QDialog):
         self.info.setEnabled(False)
         lay.addWidget(self.info)
         self.error = QLabel("", self)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)

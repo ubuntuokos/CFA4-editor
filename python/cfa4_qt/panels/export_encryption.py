@@ -17,6 +17,7 @@ from pathlib import Path
 from PySide6.QtWidgets import QCheckBox, QFormLayout, QLabel, QLineEdit, QWidget
 
 from ..i18n import tr
+from ..design import content_panels as CP
 
 MIN_LENGTH = 12
 
@@ -38,7 +39,7 @@ class EncryptionRows:
         self.note.setWordWrap(True)
         self.warning = QLabel(tr("Short password: use at least 12 characters."), parent)
         self.warning.setObjectName("export.encryptWarning")
-        self.warning.setStyleSheet("color: #c08000")
+        self.warning.setStyleSheet(f"color: {CP.WARN_AMBER_ENCRYPTION}")
         self.warning.setVisible(False)
         self.password.textChanged.connect(lambda _t: self.warning.setVisible(self.weak()))
         self.enable.setEnabled(False)

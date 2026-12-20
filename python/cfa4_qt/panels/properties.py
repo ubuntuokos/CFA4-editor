@@ -34,6 +34,7 @@ from ..i18n import N_, fmt, tr
 from .caption_properties import CaptionProperties
 from .essential_graphics import EssentialGraphicsPanel, SectionHeader
 from .timeline import LABEL_COLORS
+from ..design import content
 
 SEND_DELAY_MS = 30  # scrub values are coalesced this long
 GESTURE_GAP_MS = 600  # values further apart than this are separate undo steps
@@ -438,7 +439,7 @@ class PropertiesPanel(QWidget):
             return
         self.title.setText(str((self.clip or self.audio_clip or {}).get("name") or ""))
         label = next((c.get("label") for c, _k in self.selected() if c.get("clip") == (self.clip or {}).get("clip")), None)
-        color = QColor(LABEL_COLORS.get(str(label or "").lower(), "#5b7fb8" if self.video else "#4f9a6a"))
+        color = QColor(LABEL_COLORS.get(str(label or "").lower(), content.CLIP_VIDEO if self.video else content.CLIP_AUDIO))
         self.swatch.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
         for title, (header, rows, kind, reset) in self.sections.items():
             shown = self.video if kind == "video" else self.audio_clip is not None

@@ -22,6 +22,7 @@ from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 from .. import theme
 from ..hardware_report import Device, GpuUnlock, Hardware, pci_name
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 STATUS_TITLES = {
     "measured": N_("Upstream measurement"),
@@ -42,7 +43,7 @@ WATCH_STATES = {
     "partly_works": N_("Partly works, not installable"),
 }
 # the plan's colours: green, yellow, orange, orange, grey
-STATUS_COLOURS = {"measured": "#2e9d4f", "reported": "#c9a227", "experimental": "#d9822b", "untested": "#d9822b"}
+STATUS_COLOURS = {"measured": CP.GPU_MEASURED, "reported": CP.GPU_REPORTED, "experimental": CP.GPU_EXPERIMENTAL, "untested": CP.GPU_EXPERIMENTAL}
 
 
 def status_text(g: GpuUnlock) -> str:

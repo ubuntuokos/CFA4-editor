@@ -21,6 +21,7 @@ from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 MAX_OBJECTS = 128
 # Distance of the room's wall from the listener, in the engine's units (half room widths)
@@ -141,15 +142,15 @@ class RoomView(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         side = min(self.width(), self.height()) - 16.0
         cx, cy = self.width() / 2.0, self.height() / 2.0
-        painter.setPen(QPen(QColor(0x70, 0x70, 0x78), 1))
+        painter.setPen(QPen(QColor(CP.OBJECT_VIEW_FRAME), 1))
         painter.drawRect(QRectF(cx - side / 2.0, cy - side / 2.0, side, side))
         painter.drawLine(QPointF(cx - 4, cy), QPointF(cx + 4, cy))
         painter.drawLine(QPointF(cx, cy - 4), QPointF(cx, cy + 4))
         for p in self.points:
             q = self._map(p)
             alpha = int(60 + 195 * min(1.0, max(0.0, p.gain)))
-            colour = QColor(0x4C, 0xC0, 0x5A, alpha) if p.audible else QColor(0x88, 0x88, 0x88, 90)
-            painter.setPen(QPen(QColor(0xE0, 0xE0, 0xE0), 1))
+            colour = QColor(*CP.OBJECT_VIEW_POINT_RGB, alpha) if p.audible else QColor(*CP.OBJECT_VIEW_MUTED)
+            painter.setPen(QPen(QColor(CP.OBJECT_VIEW_OUTLINE), 1))
             painter.setBrush(colour)
             if p.bed:
                 painter.drawRect(QRectF(q.x() - RADIUS / 1.4, q.y() - RADIUS / 1.4, RADIUS * 1.4, RADIUS * 1.4))

@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 # command -> (title, automation prefix)
 DIALOGS: dict[str, tuple[str, str]] = {
@@ -147,7 +148,7 @@ class ClipDialog(QDialog):
         self.error = QLabel(self)
         self.error.setObjectName(f"{self.pre}.error")
         self.error.setWordWrap(True)
-        self.error.setStyleSheet("color: #e06060;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_RED_CLIP};")
         self.error.hide()
         self.lay.addWidget(self.error)
         buttons = QHBoxLayout()

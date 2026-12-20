@@ -39,6 +39,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 MAX_FRAME_SIDE = 32_768  # cfa4_project::MAX_FRAME_SIDE
 MAX_TERM = 2**31 - 1  # QSpinBox's range; profile terms are u32 in the engine
@@ -214,7 +215,7 @@ class ProfileEditor(QDialog):
         self.error = QLabel(self)
         self.error.setObjectName("profileEditor.error")
         self.error.setWordWrap(True)
-        self.error.setStyleSheet("color: #e06c6c")
+        self.error.setStyleSheet(f"color: {CP.ERROR_RED_PROFILE}")
         lay.addWidget(self.error)
         buttons = QHBoxLayout()
         buttons.addStretch(1)
