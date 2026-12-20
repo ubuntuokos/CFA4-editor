@@ -34,6 +34,10 @@ blocks, the Text panel list when not being edited) are laid out in reading order
 itself is never mirrored right to left. The title engine (`crates/text`, harfrust + bidi) lays out
 right to left, but Arabic titles are reported broken (#395).
 
+## New strings: complete catalog rule (owner decision 2026-12-19)
+
+Nobody wants an application that mixes languages, so a **new** interface string is not done until the whole catalog has it: all **32 full** catalogs (`i18n/<code>.tsv` except `en-gb`/`en-au`; the US-English source is in the code, and `en-gb`/`en-au` list only the spellings that differ). There is no "translated into three languages" state. `python/tests/test_i18n_complete.py` enforces it for every key in `i18n/required/*.keys` (100%, not the 98% of `test_qt_translations.py`), rejects a translation that is a copy of the English source, checks placeholders and British spellings, and keeps the number of Qt strings a catalog lacks from growing (`i18n/required/baseline-missing.json`, shrink-only). Strings added by AI translation without native review are marked in the project's plan (CFA4-ACCEL-G5-REMAINING-001, D12). The old gap (Hungarian has 296 keys the other 30 catalogs lack, Telugu 325) is not covered by this rule.
+
 ## Status
 
 Measured 2026-10-10 by counting entries in each catalog. The denominator is the union of all
