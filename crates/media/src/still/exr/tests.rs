@@ -469,3 +469,85 @@ fn luminance_files_ignore_chromaticities() {
     assert_eq!(floats(&d), &[0.5, 0.5, 0.5, 1.0, 1.5, 1.5, 1.5, 1.0]);
     assert_eq!(d.pixel_format, "Y 16-bit float");
 }
+
+fn aces_extra(flag: i32, chroma: [f32; 8]) -> Vec<(&'static str, &'static str, Vec<u8>)> {
+    vec![
+        ("acesImageContainerFlag", "int", flag.to_le_bytes().to_vec()),
+        chroma_attr(chroma),
+        ("screenWindowCenter", "v2f", [0f32, 0.0].iter().flat_map(|v| v.to_le_bytes()).collect()),
+        ("screenWindowWidth", "float", 1f32.to_le_bytes().to_vec()),
+    ]
+}
+
+const AP0: [f32; 8] = [0.7347, 0.2653, 0.0, 1.0, 0.0001, -0.0770, 0.32168, 0.33767];
+
+#[test]
+fn aces_container_profile_accepts_a_compliant_file() {
+    for chans in [RGBA_HALF, &[("B", 1), ("G", 1), ("R", 1)][..]] {
+        let f = exr_file_with(chans, [0, 0, 3, 1], [0, 0, 3, 1], 0, &aces_extra(1, AP0), pattern);
+        assert_eq!(aces_container_issues(&f), Vec::<String>::new());
+    }
+}
+
+#[test]
+fn aces_container_profile_names_every_violation() {
+    let bad = |extra: &[(&str, &str, Vec<u8>)], chans: &[Chan], comp: u8| {
+        aces_container_issues(&exr_file_with(chans, [0, 0, 3, 1], [0, 0, 3, 1], comp, extra, pattern)).join("; ")
+    };
+    // no flag, wrong primaries, compressed, float channels: all reported
+    let rec709 = [0.64, 0.33, 0.30, 0.60, 0.15, 0.06, 0.3127, 0.3290];
+    assert!(bad(&aces_extra(0, AP0), RGBA_HALF, 0).contains("acesImageContainerFlag"));
+    assert!(bad(&aces_extra(1, rec709), RGBA_HALF, 0).contains("chromaticities are not"));
+    assert!(bad(&aces_extra(1, AP0), RGBA_HALF, 3).contains("compression"));
+    assert!(bad(&aces_extra(1, AP0), &[("B", 2), ("G", 2), ("R", 2)], 0).contains("half"));
+    assert!(bad(&aces_extra(1, AP0), &[("B", 1), ("G", 1)], 0).contains("channels must be"));
+    assert!(bad(&[], RGBA_HALF, 0).contains("screenWindowWidth"));
+    // an OpenEXR default file (Rec.709, no flag) fails on several counts
+    assert!(aces_container_issues(&exr_file(RGBA_HALF, [0, 0, 3, 1], [0, 0, 3, 1], 0, pattern)).len() >= 3);
+}
+
+#[test]
+fn aces_container_profile_is_total_on_hostile_input() {
+    assert_eq!(aces_container_issues(b"").len(), 1);
+    assert_eq!(aces_container_issues(b"not exr").len(), 1);
+    let f = exr_file_with(RGBA_HALF, [0, 0, 3, 1], [0, 0, 3, 1], 0, &aces_extra(1, AP0), pattern);
+    for n in 0..f.len().min(400) {
+        let _ = aces_container_issues(&f[..n]);
+    }
+    let mut tiled = f.clone();
+    tiled[5] |= 0x02; // version bit 9
+    assert!(aces_container_issues(&tiled).iter().any(|i| i.contains("tiled")));
+}
+
+#[test]
+fn to_half_rounds_and_saturates() {
+    for v in [0.0f32, 1.0, -2.5, 0.5, 65504.0, 1.0 / 1024.0, 6.1035156e-5] {
+        assert_eq!(half(to_half(v)), v, "{v}");
+    }
+    assert_eq!(half(to_half(1e9)), 65504.0);
+    assert_eq!(half(to_half(f32::NAN)), 0.0);
+    assert_eq!(half(to_half(f32::INFINITY)), 65504.0);
+    // a value between two halves rounds to the nearest, and a subnormal half survives
+    assert_eq!(half(to_half(1.0 + 1.0 / 4096.0)), 1.0);
+    assert!((half(to_half(3e-6)) - 3e-6).abs() < 6e-8);
+}
+
+#[test]
+fn written_aces_container_passes_the_check_and_reads_back() {
+    // ACES white (0.5 grey) and an alpha ramp
+    let px: Vec<f32> = (0..6).flat_map(|i| [0.5, 0.5, 0.5, i as f32 / 5.0]).collect();
+    let f = write_aces_container(3, 2, &px).unwrap();
+    assert_eq!(aces_container_issues(&f), Vec::<String>::new());
+    let d = decode("aces.exr", &f).unwrap();
+    assert_eq!(d.pixel_format, "RGBA 16-bit float, ACES AP0");
+    let p = floats(&d);
+    assert!((p[0] - 0.5).abs() < 1e-3 && (p[1] - 0.5).abs() < 1e-3 && (p[2] - 0.5).abs() < 1e-3);
+    assert!((p[4 * 5 + 3] - 1.0).abs() < 1e-3 && p[3] == 0.0);
+}
+
+#[test]
+fn aces_container_writer_refuses_bad_sizes() {
+    assert!(write_aces_container(0, 4, &[]).is_err());
+    assert!(write_aces_container(2, 2, &[0.0; 7]).is_err());
+    assert!(write_aces_container(u32::MAX, u32::MAX, &[]).is_err());
+}
