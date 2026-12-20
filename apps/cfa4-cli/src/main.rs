@@ -38,7 +38,6 @@ mod engine_log;
 mod ff_args;
 mod ff_cmd;
 mod media_ops;
-mod plan_cmd;
 mod probe;
 mod qc;
 mod serve;
@@ -150,11 +149,6 @@ SUBCOMMANDS
                                 --checkpoint keeps the decode progress per stream, so an
                                 interrupted run of the same file continues (removed when done).
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
-  plan revise <plan.md> --based-on <versionId> --summary <text> [--agent-kind K] [--agent-id ID] [--session-id ID] [--task-id ID]
-  plan versions <planId> | plan diff <fromVersionId> <toVersionId>
-                                Plan Review (docs/plans/CFA4-DEV-PLANNOTATOR-001-F2-RESZLETTERV.md): a new version of a plan
-                                made on its latest version (stale base refused), the version list of a plan,
-                                or the difference between two versions; JSON out. Approval is the user's, in the app.
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
   media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
@@ -593,13 +587,6 @@ async fn cli() {
             let _ = std::io::Write::flush(&mut std::io::stdout());
             std::process::exit(qc::exit_code(report.summary.verdict));
         }
-        "plan" => match plan_cmd::request(&a) {
-            Ok((method, params)) => match cfa4_store::plan_api::handle(method, &params) {
-                Ok(v) => print(&a, &v),
-                Err(e) => fail(format_args!("{}: {}", e.code, e.message)),
-            },
-            Err(e) => usage(e),
-        },
         "binaural" => {
             let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
                 usage("binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]")
