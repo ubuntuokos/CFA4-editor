@@ -302,6 +302,7 @@ pub const CFA4_OWN: &[&str] = &[
     "translucent_key",
     "matte_refine",
     "six_point_pin",
+    "ripple",
     "motion_tile",
     "tone_map",
     "film_gate",
@@ -1026,6 +1027,18 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("width", "Wave Width", 40.0, (1.0, 4000.0), (1.0, 400.0), "", 0),
                 ang("direction", "Direction", 90.0),
                 fs("speed", "Wave Speed", 1.0, (-100.0, 100.0), (-10.0, 10.0), "", 1),
+            ],
+        ),
+        video(
+            "ripple",
+            "Ripple",
+            DISTORT,
+            vec![
+                pt("center", "Ripple Center", f64::NAN, f64::NAN),
+                fs("amplitude", "Amplitude", 10.0, (-1000.0, 1000.0), (-100.0, 100.0), "px", 1),
+                fs("wavelength", "Wavelength", 60.0, (2.0, 4000.0), (4.0, 400.0), "px", 0),
+                ang("phase", "Phase", 0.0),
+                fs("radius", "Radius", 0.0, (0.0, 8000.0), (0.0, 2000.0), "px", 0),
             ],
         ),
         video(
