@@ -21,6 +21,7 @@ for script in \
   scripts/dev/probe-gpu-interop.sh \
   scripts/dev/measure-gpu-interop.sh \
   scripts/dev/recheck-libplacebo.sh \
+  scripts/dev/libplacebo-poc.sh \
   scripts/dev/audit-native-media-e2e.sh \
   scripts/dev/setup-dcp-inspect.sh \
   scripts/ci/read-ffmpeg-audit-sha256.sh \
