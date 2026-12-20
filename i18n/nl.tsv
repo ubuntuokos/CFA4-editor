@@ -6237,3 +6237,9 @@ export.summary	Low	laag
 	Set Caption Style/Layer/Review/Lock	Ondertitelstijl/-laag/-controle/-vergrendeling instellen
 	Time Displacement	Tijdverplaatsing
 	Max Displacement (seconds)	Maximale verplaatsing (seconden)
+	Protect with a password	Beveiligen met een wachtwoord
+	Repeat the password	Herhaal het wachtwoord
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Een vergeten wachtwoord kan niet worden hersteld. Alleen CFA4 opent het beveiligde bestand.
+	Short password: use at least 12 characters.	Kort wachtwoord: gebruik minstens 12 tekens.
+	Enter a password.	Voer een wachtwoord in.
+	The passwords do not match.	De wachtwoorden komen niet overeen.

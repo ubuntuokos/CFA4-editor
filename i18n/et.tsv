@@ -6239,3 +6239,9 @@ export.summary	Low	madal
 	Set Caption Style/Layer/Review/Lock	Määra subtiitri stiil/kiht/ülevaatus/lukk
 	Time Displacement	Ajanihe
 	Max Displacement (seconds)	Maksimaalne nihe (sekundites)
+	Protect with a password	Kaitse parooliga
+	Repeat the password	Korda parooli
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unustatud parooli ei saa taastada. Kaitstud faili avab ainult CFA4.
+	Short password: use at least 12 characters.	Lühike parool: kasuta vähemalt 12 märki.
+	Enter a password.	Sisesta parool.
+	The passwords do not match.	Paroolid ei klapi.

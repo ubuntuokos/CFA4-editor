@@ -6240,3 +6240,9 @@ export.summary	Low	ниско
 	Set Caption Style/Layer/Review/Lock	Задаване на стил/слой/преглед/заключване на надписа
 	Time Displacement	Времево преместване
 	Max Displacement (seconds)	Максимално преместване (секунди)
+	Protect with a password	Защита с парола
+	Repeat the password	Повторете паролата
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Забравена парола не може да бъде възстановена. Защитеният файл се отваря само с CFA4.
+	Short password: use at least 12 characters.	Къса парола: използвайте поне 12 знака.
+	Enter a password.	Въведете парола.
+	The passwords do not match.	Паролите не съвпадат.

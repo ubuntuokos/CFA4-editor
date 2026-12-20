@@ -6201,3 +6201,9 @@ export.summary	Low	తక్కువ
 	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
 	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
 	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి
+	Protect with a password	పాస్‌వర్డ్‌తో రక్షించండి
+	Repeat the password	పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	మరచిపోయిన పాస్‌వర్డ్‌ను తిరిగి పొందలేరు. రక్షిత ఫైల్‌ను CFA4 మాత్రమే తెరుస్తుంది.
+	Short password: use at least 12 characters.	చిన్న పాస్‌వర్డ్: కనీసం 12 అక్షరాలు ఉపయోగించండి.
+	Enter a password.	పాస్‌వర్డ్ నమోదు చేయండి.
+	The passwords do not match.	పాస్‌వర్డ్‌లు సరిపోలడం లేదు.

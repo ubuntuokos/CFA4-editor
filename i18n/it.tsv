@@ -6237,3 +6237,9 @@
 	Set Caption Style/Layer/Review/Lock	Imposta stile/livello/revisione/blocco del sottotitolo
 	Time Displacement	Spostamento temporale
 	Max Displacement (seconds)	Spostamento massimo (secondi)
+	Protect with a password	Proteggi con password
+	Repeat the password	Ripeti la password
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Una password dimenticata non si può recuperare. Solo CFA4 apre il file protetto.
+	Short password: use at least 12 characters.	Password corta: usa almeno 12 caratteri.
+	Enter a password.	Inserisci una password.
+	The passwords do not match.	Le password non coincidono.

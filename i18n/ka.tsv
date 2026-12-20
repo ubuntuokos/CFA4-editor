@@ -6240,3 +6240,9 @@ export.summary	Low	დაბალი
 	Set Caption Style/Layer/Review/Lock	სუბტიტრის სტილის/ფენის/შემოწმების/დაბლოკვის დაყენება
 	Time Displacement	დროის წანაცვლება
 	Max Displacement (seconds)	მაქსიმალური წანაცვლება (წამი)
+	Protect with a password	დაცვა პაროლით
+	Repeat the password	გაიმეორეთ პაროლი
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	დავიწყებული პაროლის აღდგენა შეუძლებელია. დაცულ ფაილს მხოლოდ CFA4 ხსნის.
+	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
+	Enter a password.	შეიყვანეთ პაროლი.
+	The passwords do not match.	პაროლები არ ემთხვევა.

@@ -6220,3 +6220,9 @@
 	Set Caption Style/Layer/Review/Lock	Задати стиль/шар/перевірку/блокування субтитру
 	Time Displacement	Часове зміщення
 	Max Displacement (seconds)	Максимальне зміщення (секунди)
+	Protect with a password	Захистити паролем
+	Repeat the password	Повторіть пароль
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Забутий пароль відновити неможливо. Захищений файл відкриває лише CFA4.
+	Short password: use at least 12 characters.	Короткий пароль: використовуйте щонайменше 12 символів.
+	Enter a password.	Введіть пароль.
+	The passwords do not match.	Паролі не збігаються.

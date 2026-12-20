@@ -6236,3 +6236,9 @@ export.summary	Low	低
 	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
 	Time Displacement	時間位移
 	Max Displacement (seconds)	最大位移（秒）
+	Protect with a password	以密碼保護
+	Repeat the password	再次輸入密碼
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘記的密碼無法復原。受保護的檔案只有 CFA4 能開啟。
+	Short password: use at least 12 characters.	密碼過短：請使用至少 12 個字元。
+	Enter a password.	請輸入密碼。
+	The passwords do not match.	兩次輸入的密碼不一致。

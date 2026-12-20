@@ -6237,3 +6237,9 @@ export.summary	Low	thấp
 	Set Caption Style/Layer/Review/Lock	Đặt kiểu/lớp/duyệt/khóa của phụ đề
 	Time Displacement	Dịch chuyển thời gian
 	Max Displacement (seconds)	Dịch chuyển tối đa (giây)
+	Protect with a password	Bảo vệ bằng mật khẩu
+	Repeat the password	Nhập lại mật khẩu
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Mật khẩu đã quên không thể khôi phục. Chỉ CFA4 mới mở được tệp được bảo vệ.
+	Short password: use at least 12 characters.	Mật khẩu ngắn: hãy dùng ít nhất 12 ký tự.
+	Enter a password.	Hãy nhập mật khẩu.
+	The passwords do not match.	Hai mật khẩu không khớp.

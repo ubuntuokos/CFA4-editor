@@ -6245,3 +6245,9 @@
 	Set Caption Style/Layer/Review/Lock	Atur gaya/lapisan/tinjauan/kunci teks
 	Time Displacement	Pergeseran waktu
 	Max Displacement (seconds)	Pergeseran maksimum (detik)
+	Protect with a password	Lindungi dengan kata sandi
+	Repeat the password	Ulangi kata sandi
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Kata sandi yang terlupa tidak dapat dipulihkan. Hanya CFA4 yang dapat membuka berkas terlindungi.
+	Short password: use at least 12 characters.	Kata sandi pendek: gunakan minimal 12 karakter.
+	Enter a password.	Masukkan kata sandi.
+	The passwords do not match.	Kata sandi tidak cocok.

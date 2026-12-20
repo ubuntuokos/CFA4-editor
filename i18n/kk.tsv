@@ -6239,3 +6239,9 @@ export.summary	Low	төмен
 	Set Caption Style/Layer/Review/Lock	Тақырыптың мәнерін/қабатын/тексерісін/құлпын орнату
 	Time Displacement	Уақыт ығысуы
 	Max Displacement (seconds)	Ең жоғары ығысу (секунд)
+	Protect with a password	Құпиясөзбен қорғау
+	Repeat the password	Құпиясөзді қайталаңыз
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ұмытылған құпиясөзді қалпына келтіру мүмкін емес. Қорғалған файлды тек CFA4 ашады.
+	Short password: use at least 12 characters.	Қысқа құпиясөз: кемінде 12 таңба қолданыңыз.
+	Enter a password.	Құпиясөзді енгізіңіз.
+	The passwords do not match.	Құпиясөздер сәйкес келмейді.

@@ -171,7 +171,9 @@ def modifiers_of(value: Any) -> Qt.KeyboardModifier:
 
 
 def label_of(w: QWidget) -> str:
-    if isinstance(w, (QAbstractButton, QLabel, QLineEdit)):
+    if isinstance(w, QLineEdit) and w.echoMode() != QLineEdit.EchoMode.Normal:
+        text = ""  # a password is never read back
+    elif isinstance(w, (QAbstractButton, QLabel, QLineEdit)):
         text = w.text()
     elif isinstance(w, QComboBox):
         text = w.currentText()
@@ -230,6 +232,8 @@ def set_dialog_field(dialog: Any, name: str, value: Any) -> None:
             raise ControlError(f"{name} takes true or false")
         w.setChecked(value)
     elif isinstance(w, QLineEdit):
+        if w.echoMode() != QLineEdit.EchoMode.Normal:
+            raise ControlError(f"{name} is a password field: only the user types it")
         w.setText(str(value))
     elif isinstance(w, QPlainTextEdit):
         w.setPlainText(str(value))

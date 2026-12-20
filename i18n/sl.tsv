@@ -6240,3 +6240,9 @@ export.summary	Low	nizka
 	Set Caption Style/Layer/Review/Lock	Nastavi slog/plast/pregled/zaklep podnapisa
 	Time Displacement	Časovni premik
 	Max Displacement (seconds)	Največji premik (sekunde)
+	Protect with a password	Zaščiti z geslom
+	Repeat the password	Ponovite geslo
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Pozabljenega gesla ni mogoče obnoviti. Zaščiteno datoteko odpre samo CFA4.
+	Short password: use at least 12 characters.	Kratko geslo: uporabite vsaj 12 znakov.
+	Enter a password.	Vnesite geslo.
+	The passwords do not match.	Gesli se ne ujemata.

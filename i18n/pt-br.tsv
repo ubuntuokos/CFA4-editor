@@ -6247,3 +6247,9 @@
 	Set Caption Style/Layer/Review/Lock	Definir estilo/camada/revisão/bloqueio da legenda
 	Time Displacement	Deslocamento temporal
 	Max Displacement (seconds)	Deslocamento máximo (segundos)
+	Protect with a password	Proteger com senha
+	Repeat the password	Repita a senha
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Uma senha esquecida não pode ser recuperada. Somente o CFA4 abre o arquivo protegido.
+	Short password: use at least 12 characters.	Senha curta: use pelo menos 12 caracteres.
+	Enter a password.	Digite uma senha.
+	The passwords do not match.	As senhas não coincidem.

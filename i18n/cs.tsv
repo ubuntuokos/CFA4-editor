@@ -6237,3 +6237,9 @@ export.summary	Low	nízká
 	Set Caption Style/Layer/Review/Lock	Nastavit styl/vrstvu/kontrolu/zámek titulku
 	Time Displacement	Časový posun
 	Max Displacement (seconds)	Maximální posun (sekundy)
+	Protect with a password	Chránit heslem
+	Repeat the password	Zopakujte heslo
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zapomenuté heslo nelze obnovit. Chráněný soubor otevře jen CFA4.
+	Short password: use at least 12 characters.	Krátké heslo: použijte alespoň 12 znaků.
+	Enter a password.	Zadejte heslo.
+	The passwords do not match.	Hesla se neshodují.

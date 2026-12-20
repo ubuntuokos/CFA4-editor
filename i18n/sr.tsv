@@ -6237,3 +6237,9 @@ export.summary	Low	низак
 	Set Caption Style/Layer/Review/Lock	Подеси стил/слој/преглед/закључавање титла
 	Time Displacement	Временски помак
 	Max Displacement (seconds)	Максимални помак (секунде)
+	Protect with a password	Заштити лозинком
+	Repeat the password	Поновите лозинку
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Заборављена лозинка не може да се поврати. Заштићену датотеку отвара само CFA4.
+	Short password: use at least 12 characters.	Кратка лозинка: употребите најмање 12 знакова.
+	Enter a password.	Унесите лозинку.
+	The passwords do not match.	Лозинке се не подударају.

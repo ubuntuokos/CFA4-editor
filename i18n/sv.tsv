@@ -6239,3 +6239,9 @@ export.summary	Low	låg
 	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås
 	Time Displacement	Tidsförskjutning
 	Max Displacement (seconds)	Maximal förskjutning (sekunder)
+	Protect with a password	Skydda med lösenord
+	Repeat the password	Upprepa lösenordet
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ett glömt lösenord kan inte återställas. Bara CFA4 öppnar den skyddade filen.
+	Short password: use at least 12 characters.	Kort lösenord: använd minst 12 tecken.
+	Enter a password.	Ange ett lösenord.
+	The passwords do not match.	Lösenorden stämmer inte överens.
