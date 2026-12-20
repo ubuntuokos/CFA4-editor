@@ -16,6 +16,7 @@ from PySide6.QtGui import QColor, QImage, QPainter, QPaintEvent
 from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QSizePolicy, QWidget
 
 from .. import export_summary
+from ..design import content
 from ..i18n import N_, decimal, fmt, tr
 
 SCALINGS = (("scaleToFit", N_("Scale To Fit")), ("scaleToFill", N_("Scale To Fill")), ("stretchToFill", N_("Stretch To Fill")))
@@ -68,7 +69,7 @@ class PreviewView(QWidget):
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
         pic = self.pic()
-        p.fillRect(pic, QColor(0, 0, 0))
+        p.fillRect(pic, QColor(content.EXPORT_PICTURE_BG))
         if self.audio_only:
             p.setPen(self.palette().placeholderText().color())
             p.drawText(pic, Qt.AlignmentFlag.AlignCenter, tr("Audio only"))

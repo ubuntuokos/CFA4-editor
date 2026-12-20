@@ -168,3 +168,24 @@ SCOPE_GRID: Final = "#282828"
 SCOPE_GRID_STRONG: Final = "#404040"
 SCOPE_HDR_203: Final[RGBA] = (255, 200, 80, 90)  # the 203 nit reference line
 SCOPE_SKIN_LINE: Final[RGBA] = (220, 170, 120, 110)  # the skin-tone line of the vectorscope
+
+# --- credits, DCP validation, smart export, export preview (DS3d) ------------------------------------------------
+CREDITS_SCROLL: Final = "#4f7cac"  # a credits page strip by page type (neutral, readable on light and dark)
+CREDITS_CARD: Final = "#8a6fb0"
+CREDITS_CRAWL: Final = "#5f9c74"
+CREDITS_TITLE: Final = "#b0864f"
+CREDITS_OPENING: Final = "#a8794a"
+CREDITS_CHAPTER: Final = "#9c6f5f"
+CREDITS_LOWER_THIRD: Final = "#4f9ca0"
+CREDITS_OTHER: Final = "#808080"
+
+DCP_PASS: Final = "#3a9a50"  # a DCP validation verdict
+DCP_FAIL: Final = "#c83c3c"
+DCP_WARNING: Final = "#c8961e"
+DCP_UNKNOWN: Final = "#7a7a7a"  # incomplete, interrupted, or no verdict yet
+
+SMART_COPY: Final = "#3fa36b"  # smart export segment modes
+SMART_BOUNDARY: Final = "#d9a33a"
+SMART_RENDER: Final = "#d05a4a"
+
+EXPORT_PICTURE_BG: Final = "#000000"  # behind the export preview picture
