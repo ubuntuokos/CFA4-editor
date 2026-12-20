@@ -67,7 +67,17 @@ pub fn sound_mca(src: &(impl ByteSource + ?Sized)) -> Result<SoundMca> {
         .filter(|s| s.kind == Some(st::SOURCE_PACKAGE))
         .find_map(|p| p.props.iter().find(|(t, _, _)| *t == 0x4701).and_then(|(_, _, v)| bytes16(Some(v))))
         .ok_or_else(|| Error::Invalid("no file package with an essence descriptor".into()))?;
-    let root = raw.iter().find(|s| s.uid == descriptor).ok_or_else(|| Error::Invalid("the essence descriptor set is missing".into()))?;
+    let mut root = raw.iter().find(|s| s.uid == descriptor).ok_or_else(|| Error::Invalid("the essence descriptor set is missing".into()))?;
+    // an OP1a file with picture and sound describes its essence by a Multiple Descriptor: the sound
+    // is its (first) Wave descriptor
+    if root.kind == Some(st::MULTIPLE_DESCRIPTOR) {
+        let parts = root.props.iter().find(|(t, _, _)| *t == 0x3F01).map(|(_, _, v)| batch_of(v)).unwrap_or_default();
+        if let Some(wave) =
+            parts.iter().filter_map(|r| bytes16(Some(r))).find_map(|uid| raw.iter().find(|s| s.uid == uid && s.kind == Some(st::WAVE_DESCRIPTOR)))
+        {
+            root = wave;
+        }
+    }
     let mut out = SoundMca::default();
     if root.kind != Some(st::WAVE_DESCRIPTOR) {
         return Ok(out);

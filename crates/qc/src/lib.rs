@@ -36,6 +36,7 @@ pub mod expect;
 pub mod flash;
 pub mod hash;
 pub mod inspect;
+pub mod mxf;
 pub mod patterns;
 pub mod picture;
 pub mod pink2095;
