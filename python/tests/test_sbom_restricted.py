@@ -6,6 +6,7 @@ import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import pytest
 from cfa4_devtools import sbom_restricted as mod
@@ -32,11 +33,11 @@ def stage(tmp_path: Path, vvdec: str | None = VVDEC) -> Path:
     return tmp_path
 
 
-def build(root: Path, depends: list[str] | None = None) -> dict:
+def build(root: Path, depends: list[str] | None = None) -> dict[str, Any]:
     return mod.build_sbom(root, "0.1.0", mod.read_env(ENV), DEPENDS if depends is None else depends)
 
 
-def by_ref(sbom: dict) -> dict:
+def by_ref(sbom: dict[str, Any]) -> dict[str, Any]:
     return {c["bom-ref"]: c for c in sbom["components"]}
 
 
