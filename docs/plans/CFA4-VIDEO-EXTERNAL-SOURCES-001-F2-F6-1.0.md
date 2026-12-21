@@ -65,7 +65,7 @@ Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → 
 Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NYELV-CSOMAGOLAS-ELLENORZES-2026-12-19.md` (N-1, N-2/1, N-3, C-1, C-3).
 
 **10.1 Fordítás (N-1, N-2/1).** Minden Qt-t érintő lépés (F3.5, F4-Qt, F5 importpanel és szolgáltatóválasztó, F6) átvételi feltétele:
-- az új `tr()`/`fmt()`/`N_()` szövegek **mind a 31 kész katalógusban** és a magyarban megvannak ugyanabban a PR-ban (`python/tests/test_qt_translations.py`: a magyar 100%, a többi legalább 98%);
+- az új `tr()`/`fmt()`/`N_()` szövegek **mind a 32 teljes katalógusban** (`i18n/<nyelv>.tsv`, plusz brit eltérésnél `en-gb.tsv`) **100%-on** megvannak ugyanabban a PR-ban (`python/tests/test_i18n_complete.py` kapuval: 100%, nincs 98%-os engedmény, angol forrásmásolat elutasítva, helyőrző- és brit helyesírás-ellenőrzés, az `i18n/required/baseline-missing.json` küszöb csak csökkenhet; István döntése, 2026-12-21);
 - csak a saját sorok, a fájl végére (R1.10);
 - a motor soha nem ad angol mondatot a felhasználónak szánt mezőben: a „mi hagyja el a gépet” és hasonló mezők **kódok** (`url`, `ip`, `user_agent`), a Qt fordított mondatot mutat (az F3.5-ben megvalósítva).
 
