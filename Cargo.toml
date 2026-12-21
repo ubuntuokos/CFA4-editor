@@ -204,6 +204,8 @@ cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
 cfa4-usd-import = { path = "crates/usd-import" }
 cfa4-model3d = { path = "crates/model3d" }
+cfa4-texture-model = { path = "crates/texture-model" }
+cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
@@ -228,6 +230,7 @@ aes = "0.9"
 aes-gcm = "0.11"
 argon2 = "0.6"
 zeroize = "1"
+ctr = "0.10"
 getrandom = "0.4"
 hmac = "0.13"
 sha1 = "0.11"

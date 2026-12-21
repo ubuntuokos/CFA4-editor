@@ -5843,6 +5843,8 @@ export.summary	Low	χαμηλή
 	Quality tuning	Ρύθμιση ποιότητας
 	Lookahead	Lookahead
 	Unidirectional B-frames	Μονοκατευθυντικά B-frames
+	Hierarchical B-frames	Ιεραρχικά B-καρέ
+	Temporal filter	Χρονικό φίλτρο
 	High quality	Υψηλή ποιότητα
 	Ultra high quality	Εξαιρετικά υψηλή ποιότητα
 	Headphone monitor	Παρακολούθηση ακουστικών
@@ -6250,3 +6252,31 @@ export.summary	Low	χαμηλή
 	Invert Matte	Αντιστροφή μάσκας
 	Ripple	Κυματισμός
 	Ripple Center	Κέντρο κυματισμού
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Δημιουργία σύντομων βίντεο
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Δημιουργία σύντομου κάθετου βίντεο σε ένα παράθυρο με τη γρήγορη λειτουργία του επεξεργαστή CFA4 Qt
+	DIF stream	Ροή DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Προστασία με κωδικό πρόσβασης
+	Repeat the password	Επανάληψη του κωδικού
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ένας ξεχασμένος κωδικός δεν μπορεί να ανακτηθεί. Μόνο το CFA4 ανοίγει το προστατευμένο αρχείο.
+	Short password: use at least 12 characters.	Σύντομος κωδικός: χρησιμοποιήστε τουλάχιστον 12 χαρακτήρες.
+	Enter a password.	Εισαγάγετε έναν κωδικό πρόσβασης.
+	The passwords do not match.	Οι κωδικοί δεν ταιριάζουν.
+	Import pack…	Εισαγωγή πακέτου…
+	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
+	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.
+	Background Replace	Αντικατάσταση φόντου
+	Replacement Layer	Επίπεδο αντικατάστασης
+	ADM file:	Αρχείο ADM:
+	Choose an output file other than the source.	Επιλέξτε αρχείο εξόδου διαφορετικό από την πηγή.
+	Choose two different tracks.	Επιλέξτε δύο διαφορετικά κομμάτια.
+	First track:	Πρώτο κομμάτι:
+	Objects (track: UID, format, pack):	Αντικείμενα (κομμάτι: UID, μορφή, πακέτο):
+	Output file:	Αρχείο εξόδου:
+	Second track:	Δεύτερο κομμάτι:
+	Swap ADM Tracks	Εναλλαγή κομματιών ADM
+	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
+	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
+	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα

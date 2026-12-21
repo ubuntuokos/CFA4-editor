@@ -5848,6 +5848,8 @@
 	Quality tuning	Ajuste de calidad
 	Lookahead	Lookahead
 	Unidirectional B-frames	Fotogramas B unidireccionales
+	Hierarchical B-frames	Fotogramas B jerárquicos
+	Temporal filter	Filtro temporal
 	High quality	Calidad alta
 	Ultra high quality	Calidad ultra alta
 	Headphone monitor	Monitor de auriculares
@@ -6255,3 +6257,31 @@
 	Matte Feather	Suavizado de la máscara
 	Stretch Matte to Fit	Ajustar la máscara al tamaño
 	Invert Matte	Invertir máscara
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Creador de vídeos cortos
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Crea un vídeo vertical corto en una sola ventana con el modo rápido del editor CFA4 Qt
+	DIF stream	flujo DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Proteger con contraseña
+	Repeat the password	Repita la contraseña
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Una contraseña olvidada no se puede recuperar. Solo CFA4 abre el archivo protegido.
+	Short password: use at least 12 characters.	Contraseña corta: use al menos 12 caracteres.
+	Enter a password.	Escriba una contraseña.
+	The passwords do not match.	Las contraseñas no coinciden.
+	Import pack…	Importar paquete…
+	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
+	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.
+	Background Replace	Reemplazo de fondo
+	Replacement Layer	Capa de reemplazo
+	ADM file:	Archivo ADM:
+	Choose an output file other than the source.	Elija un archivo de salida distinto del origen.
+	Choose two different tracks.	Elija dos pistas diferentes.
+	First track:	Primera pista:
+	Objects (track: UID, format, pack):	Objetos (pista: UID, formato, paquete):
+	Output file:	Archivo de salida:
+	Second track:	Segunda pista:
+	Swap ADM Tracks	Intercambiar pistas ADM
+	Swap ADM Tracks…	Intercambiar pistas ADM…
+	Swapped ({n} objects moved): {file}	Intercambiado ({n} objetos movidos): {file}
+	{n} tracks, {m} objects	{n} pistas, {m} objetos

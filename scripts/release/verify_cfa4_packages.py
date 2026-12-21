@@ -343,6 +343,105 @@ def verify_deb(path: Path, version: str) -> None:
         raise AuditError(f".deb Depends lacks the system libraries: {depends}")
 
 
+HEX64 = re.compile(r"[0-9a-f]{64}")
+RESTRICTED_SBOM = "usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json"
+
+
+def check_restricted_sbom(text: str, actual: dict[str, str]) -> None:
+    """SECURITY-001 C6: the SBOM of cfa4-restricted-extras names FFmpeg with its pinned source SHA-256,
+    x264, x265 and VVdeC, and holds the SHA-256 of every file the package ships under /opt/cfa4.
+    `actual` maps each regular file of the package under opt/cfa4 to the SHA-256 of its content: the
+    SBOM must list every one, with that value."""
+    try:
+        sbom = json.loads(text)
+        components = sbom["components"]
+        if sbom["bomFormat"] != "CycloneDX" or not isinstance(components, list):
+            raise ValueError("not a CycloneDX document")
+        by_name = {c["bom-ref"]: c for c in components}
+    except (ValueError, KeyError, TypeError) as exc:
+        raise AuditError(f"cfa4-restricted-extras SBOM is not a valid CycloneDX document: {exc}") from exc
+    source_sha = ""
+    for line in (ROOT / "packaging" / "ffmpeg-version.env").read_text(encoding="utf-8").splitlines():
+        name, sep, value = line.partition("=")
+        if sep and name.strip() == "CFA4_FFMPEG_SOURCE_SHA256":
+            source_sha = value.strip()
+    ffmpeg = by_name.get(f"pkg:generic/ffmpeg@{FFMPEG_VERSION}")
+    if ffmpeg is None or {"alg": "SHA-256", "content": source_sha} not in ffmpeg.get("hashes", []):
+        raise AuditError(f"cfa4-restricted-extras SBOM lacks FFmpeg {FFMPEG_VERSION} with its pinned source SHA-256")
+    for encoder in ("x264", "x265", "vvdec"):
+        if not any(c.get("name") == encoder for c in components):
+            raise AuditError(f"cfa4-restricted-extras SBOM lacks {encoder}")
+    listed: dict[str, str] = {}
+    for component in components:
+        if component.get("type") != "file":
+            continue
+        for entry in component.get("hashes") or []:
+            content = entry.get("content") if isinstance(entry, dict) else None
+            if (isinstance(entry, dict) and entry.get("alg") == "SHA-256" and isinstance(content, str)
+                    and HEX64.fullmatch(content)):
+                listed[str(component.get("name", "")).lstrip("/")] = content
+    unlisted = sorted(name for name in actual if name not in listed)
+    if unlisted:
+        raise AuditError(f"cfa4-restricted-extras SBOM has no SHA-256 for: {unlisted[:5]}")
+    wrong = sorted(name for name, digest in actual.items() if listed[name] != digest)
+    if wrong:
+        raise AuditError(f"cfa4-restricted-extras SBOM SHA-256 differs from the packaged file: {wrong[:5]}")
+
+
+def verify_restricted_deb(path: Path, version: str) -> None:
+    """The separate cfa4-restricted-extras .deb (built on request): its FFmpeg is the restricted build
+    and its SBOM covers it (SECURITY-001 C6)."""
+    def dpkg(*args: str) -> bytes:
+        try:
+            return subprocess.check_output(["dpkg-deb", *args], stderr=subprocess.STDOUT, timeout=60)
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise AuditError(f"dpkg-deb validation of the restricted .deb unavailable or failed: {exc}") from exc
+
+    def field(name: str) -> str:
+        return dpkg("--field", str(path), name).decode("utf-8").strip()
+
+    if field("Package") != "cfa4-restricted-extras":
+        raise AuditError(f"restricted .deb Package: expected cfa4-restricted-extras, got {field('Package')}")
+    if field("Architecture") != "amd64":
+        raise AuditError(f"restricted .deb Architecture: expected amd64, got {field('Architecture')}")
+    # nfpm writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1 (package.sh)
+    expected = {f"{version}-1", f"{version.replace('-', '~', 1)}-1", version}
+    if field("Version") not in expected:
+        raise AuditError(f"restricted .deb Version: expected one of {sorted(expected)}, got {field('Version')}")
+    sizes = parse_listing(dpkg("--contents", str(path)).decode("utf-8"), "./")
+    names = set(sizes)
+    restricted_dir = f"{FFMPEG_DEB_DIR}-restricted"
+    for prefix in FFMPEG_REQUIRED:
+        if not any(name.startswith(f"{restricted_dir}/{prefix}") for name in names):
+            raise AuditError(f"restricted .deb lacks FFmpeg {FFMPEG_VERSION} {prefix}* in {restricted_dir}")
+    if sizes.get(RESTRICTED_SBOM, 0) <= 0:
+        raise AuditError(f"restricted .deb lacks its SBOM ./{RESTRICTED_SBOM}")
+    # one pass over the package contents: the SBOM and the SHA-256 of every regular file under /opt/cfa4
+    text = ""
+    actual: dict[str, str] = {}
+    try:
+        with subprocess.Popen(["dpkg-deb", "--fsys-tarfile", str(path)], stdout=subprocess.PIPE) as proc:
+            assert proc.stdout is not None
+            with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+                for member in archive:
+                    name = member.name.removeprefix("./")
+                    if not member.isfile():
+                        continue
+                    stream = archive.extractfile(member)
+                    if stream is None:
+                        continue
+                    if name == RESTRICTED_SBOM:
+                        text = stream.read().decode("utf-8")
+                    elif name.startswith("opt/cfa4/"):
+                        digest = hashlib.sha256()
+                        for block in iter(lambda: stream.read(1024 * 1024), b""):
+                            digest.update(block)
+                        actual[name] = digest.hexdigest()
+    except (OSError, tarfile.TarError, UnicodeError) as exc:
+        raise AuditError(f"cannot read the contents of the restricted .deb: {exc}") from exc
+    check_restricted_sbom(text, actual)
+
+
 def appimage_offset(path: Path) -> int:
     """Where the squashfs starts: right after the runtime ELF's section header table."""
     with path.open("rb") as file:
@@ -397,6 +496,11 @@ def verify_package_set(dist: Path, version: str) -> dict:
     verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
     verify_flatpak_manifests()
+    # The restricted extras are built only on request (package.sh --formats "deb restricted"): checked
+    # when present, never required.
+    restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"
+    if restricted.is_file():
+        verify_restricted_deb(restricted, version)
     # Flatpak bundle internal metadata and launch are checked during F5 clean installation.
     return {
         "application": "CFA4",

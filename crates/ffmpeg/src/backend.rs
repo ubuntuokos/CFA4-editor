@@ -38,7 +38,7 @@ pub(crate) fn probe() -> Status {
     status_from(version, license, configuration, hwaccels, restricted)
 }
 
-fn has_encoder(name: &str) -> bool {
+pub(crate) fn has_encoder(name: &str) -> bool {
     CString::new(name).ok().is_some_and(|n| rsmpeg::avcodec::AVCodec::find_encoder_by_name(&n).is_some())
 }
 

@@ -5849,6 +5849,8 @@
 	Quality tuning	Penyetelan kualitas
 	Lookahead	Lookahead
 	Unidirectional B-frames	B-frame searah
+	Hierarchical B-frames	B-frame hierarkis
+	Temporal filter	Filter temporal
 	High quality	Kualitas tinggi
 	Ultra high quality	Kualitas ultra tinggi
 	Headphone monitor	Monitor headphone
@@ -6256,3 +6258,31 @@
 	Invert Matte	Balikkan masker
 	Ripple	Riak
 	Ripple Center	Pusat riak
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Pembuat Video Pendek
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Buat video vertikal pendek dalam satu jendela dengan mode cepat editor CFA4 Qt
+	DIF stream	Aliran DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Lindungi dengan kata sandi
+	Repeat the password	Ulangi kata sandi
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Kata sandi yang terlupa tidak dapat dipulihkan. Hanya CFA4 yang dapat membuka berkas terlindungi.
+	Short password: use at least 12 characters.	Kata sandi pendek: gunakan minimal 12 karakter.
+	Enter a password.	Masukkan kata sandi.
+	The passwords do not match.	Kata sandi tidak cocok.
+	Import pack…	Impor paket…
+	Open a recipe folder first; the pack is unpacked into it.	Buka folder resep terlebih dahulu; paket diekstrak ke dalamnya.
+	{n} files unpacked into {dest}.	{n} berkas diekstrak ke {dest}.
+	Background Replace	Ganti latar belakang
+	Replacement Layer	Lapisan pengganti
+	ADM file:	Berkas ADM:
+	Choose an output file other than the source.	Pilih berkas keluaran yang berbeda dari sumber.
+	Choose two different tracks.	Pilih dua trek yang berbeda.
+	First track:	Trek pertama:
+	Objects (track: UID, format, pack):	Objek (trek: UID, format, paket):
+	Output file:	Berkas keluaran:
+	Second track:	Trek kedua:
+	Swap ADM Tracks	Tukar trek ADM
+	Swap ADM Tracks…	Tukar trek ADM…
+	Swapped ({n} objects moved): {file}	Ditukar ({n} objek dipindahkan): {file}
+	{n} tracks, {m} objects	{n} trek, {m} objek

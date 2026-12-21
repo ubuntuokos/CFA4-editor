@@ -46,3 +46,6 @@ contents:
   - src: ${RESTRICTED}/usr/share/doc/cfa4-restricted-extras/vvdec/
     dst: /usr/share/doc/cfa4-restricted-extras/vvdec/
     type: tree
+  # the SBOM of this package (CycloneDX; python/cfa4_devtools/sbom_restricted.py, SECURITY-001 C6)
+  - src: ${RESTRICTED}/usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json
+    dst: /usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json

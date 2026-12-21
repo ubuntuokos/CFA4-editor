@@ -5844,6 +5844,8 @@ export.summary	Low	nizka
 	Quality tuning	Uglaševanje kakovosti
 	Lookahead	Lookahead
 	Unidirectional B-frames	Enosmerni B-sličice
+	Hierarchical B-frames	Hierarhične B-sličice
+	Temporal filter	Časovni filter
 	High quality	Visoka kakovost
 	Ultra high quality	Ultravisoka kakovost
 	Headphone monitor	Nadzor na slušalkah
@@ -6251,3 +6253,31 @@ export.summary	Low	nizka
 	Invert Matte	Obrni masko
 	Ripple	Valovanje
 	Ripple Center	Središče valovanja
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Ustvarjalnik kratkih videoposnetkov
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Ustvarite kratek navpični videoposnetek v enem oknu s hitrim načinom urejevalnika CFA4 Qt
+	DIF stream	tok DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Zaščiti z geslom
+	Repeat the password	Ponovite geslo
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Pozabljenega gesla ni mogoče obnoviti. Zaščiteno datoteko odpre samo CFA4.
+	Short password: use at least 12 characters.	Kratko geslo: uporabite vsaj 12 znakov.
+	Enter a password.	Vnesite geslo.
+	The passwords do not match.	Gesli se ne ujemata.
+	Import pack…	Uvozi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Najprej odprite mapo z recepti; paket se razpakira vanjo.
+	{n} files unpacked into {dest}.	{n} datotek razpakiranih v {dest}.
+	Background Replace	Zamenjava ozadja
+	Replacement Layer	Nadomestna plast
+	ADM file:	Datoteka ADM:
+	Choose an output file other than the source.	Izberite izhodno datoteko, ki se razlikuje od vira.
+	Choose two different tracks.	Izberite dve različni sledi.
+	First track:	Prva sled:
+	Objects (track: UID, format, pack):	Objekti (sled: UID, oblika, paket):
+	Output file:	Izhodna datoteka:
+	Second track:	Druga sled:
+	Swap ADM Tracks	Zamenjaj sledi ADM
+	Swap ADM Tracks…	Zamenjaj sledi ADM…
+	Swapped ({n} objects moved): {file}	Zamenjano (premaknjenih objektov: {n}): {file}
+	{n} tracks, {m} objects	Sledi: {n}, objektov: {m}

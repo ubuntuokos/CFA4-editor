@@ -5843,6 +5843,8 @@ export.summary	Low	madal
 	Quality tuning	Kvaliteedi häälestus
 	Lookahead	Lookahead
 	Unidirectional B-frames	Ühesuunalised B-kaadrid
+	Hierarchical B-frames	Hierarhilised B-kaadrid
+	Temporal filter	Ajafilter
 	High quality	Kõrge kvaliteet
 	Ultra high quality	Ülikõrge kvaliteet
 	Headphone monitor	Kõrvaklappide monitor
@@ -6250,3 +6252,31 @@ export.summary	Low	madal
 	Invert Matte	Pööra mask ümber
 	Ripple	Lainetus
 	Ripple Center	Laineduse keskpunkt
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Lühivideote looja
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Loo lühike püstvideo ühes aknas CFA4 Qt redaktori kiirrežiimis
+	DIF stream	DIF-voog
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Kaitse parooliga
+	Repeat the password	Korda parooli
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unustatud parooli ei saa taastada. Kaitstud faili avab ainult CFA4.
+	Short password: use at least 12 characters.	Lühike parool: kasuta vähemalt 12 märki.
+	Enter a password.	Sisesta parool.
+	The passwords do not match.	Paroolid ei klapi.
+	Import pack…	Impordi pakett…
+	Open a recipe folder first; the pack is unpacked into it.	Avage esmalt retseptikaust; pakett pakitakse sinna lahti.
+	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.
+	Background Replace	Tausta asendamine
+	Replacement Layer	Asenduskiht
+	ADM file:	ADM-fail:
+	Choose an output file other than the source.	Valige lähtefailist erinev väljundfail.
+	Choose two different tracks.	Valige kaks erinevat rada.
+	First track:	Esimene rada:
+	Objects (track: UID, format, pack):	Objektid (rada: UID, vorming, pakett):
+	Output file:	Väljundfail:
+	Second track:	Teine rada:
+	Swap ADM Tracks	Vaheta ADM-i radu
+	Swap ADM Tracks…	Vaheta ADM-i radu…
+	Swapped ({n} objects moved): {file}	Vahetatud ({n} objekti teisaldatud): {file}
+	{n} tracks, {m} objects	{n} rada, {m} objekti

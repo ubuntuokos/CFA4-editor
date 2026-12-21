@@ -5845,6 +5845,8 @@ export.summary	Low	తక్కువ
 	Quality tuning	నాణ్యత ట్యూనింగ్
 	Lookahead	లుక్‌అహెడ్
 	Unidirectional B-frames	ఏకదిశ B-ఫ్రేమ్‌లు
+	Hierarchical B-frames	శ్రేణి B-ఫ్రేమ్‌లు
+	Temporal filter	కాలిక ఫిల్టర్
 	High quality	అధిక నాణ్యత
 	Ultra high quality	అత్యధిక నాణ్యత
 	Headphone monitor	హెడ్‌ఫోన్ మానిటర్
@@ -6210,3 +6212,31 @@ export.summary	Low	తక్కువ
 	Matte Feather	మాస్క్ మృదువుగా చేయడం
 	Stretch Matte to Fit	మాస్క్‌ను సరిపోయేలా సాగదీయండి
 	Invert Matte	మాస్క్ తిరగేయండి
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	చిన్న వీడియో తయారీ
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt ఎడిటర్ యొక్క త్వరిత మోడ్‌తో ఒకే విండోలో చిన్న నిలువు వీడియోను తయారు చేయండి
+	DIF stream	DIF స్ట్రీమ్
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	పాస్‌వర్డ్‌తో రక్షించండి
+	Repeat the password	పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	మరచిపోయిన పాస్‌వర్డ్‌ను తిరిగి పొందలేరు. రక్షిత ఫైల్‌ను CFA4 మాత్రమే తెరుస్తుంది.
+	Short password: use at least 12 characters.	చిన్న పాస్‌వర్డ్: కనీసం 12 అక్షరాలు ఉపయోగించండి.
+	Enter a password.	పాస్‌వర్డ్ నమోదు చేయండి.
+	The passwords do not match.	పాస్‌వర్డ్‌లు సరిపోలడం లేదు.
+	Import pack…	ప్యాక్ దిగుమతి చేయండి…
+	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
+	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.
+	Background Replace	నేపథ్య భర్తీ
+	Replacement Layer	భర్తీ లేయర్
+	ADM file:	ADM file:
+	Choose an output file other than the source.	Choose an output file other than the source.
+	Choose two different tracks.	Choose two different tracks.
+	First track:	First track:
+	Objects (track: UID, format, pack):	Objects (track: UID, format, pack):
+	Output file:	Output file:
+	Second track:	Second track:
+	Swap ADM Tracks	Swap ADM Tracks
+	Swap ADM Tracks…	Swap ADM Tracks…
+	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
+	{n} tracks, {m} objects	{n} tracks, {m} objects

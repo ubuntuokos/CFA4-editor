@@ -5020,6 +5020,27 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "Config"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "enum",
+   "module": "vvenc.rs",
+   "name": "Preset"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "VvcEncoder"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-frame",
    "kind": "struct",
    "module": "biplanar.rs",
@@ -6772,6 +6793,13 @@
    "class": "other",
    "crate": "cfa4-qc",
    "kind": "struct",
+   "module": "mxf.rs",
+   "name": "MxfFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
    "module": "patterns.rs",
    "name": "Picture"
   },
@@ -8471,6 +8499,13 @@
   },
   {
    "class": "time",
+   "crate": "cfa4-ffmpeg",
+   "kind": "enum",
+   "module": "vvenc.rs",
+   "name": "Rate"
+  },
+  {
+   "class": "time",
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "expect.rs",
@@ -9301,6 +9336,11 @@
    "from": "cfa4-engine/aaf_omf.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/adm_swap.rs",
+   "item": "adm",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-engine/as02_import.rs",
@@ -15374,6 +15414,16 @@
   },
   {
    "from": "cfa4-qc/inspect.rs",
+   "item": "reader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/mxf.rs",
+   "item": "SharedReader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/mxf.rs",
    "item": "reader",
    "to": "cfa4-media"
   },

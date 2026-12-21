@@ -188,6 +188,7 @@ graph LR
 | `cfa4-engine/aaf_omf.rs` | `cfa4-export` | `ExportSettings`, `Format`, `OutputSink`, `export` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/adm_swap.rs` | `cfa4-media` | `adm` |
 | `cfa4-engine/as02_import.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/as02_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/atrac_convert.rs` | `cfa4-export` | `Progress`, `Report`, `write_wav` |
@@ -733,6 +734,7 @@ graph LR
 | `cfa4-qc/hash.rs` | `cfa4-media` | `ByteReader`, `reader` |
 | `cfa4-qc/inspect.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-qc/inspect.rs` | `cfa4-media` | `FrameRequest`, `MediaInfo`, `MediaSource`, `reader` |
+| `cfa4-qc/mxf.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-qc/patterns.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/picture.rs` | `cfa4-color` | `ColorInfo`, `Range` |
 | `cfa4-qc/picture.rs` | `cfa4-frame` | `Chroma`, `FieldOrder`, `PixelData` |
@@ -991,7 +993,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 836 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 840 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -1035,11 +1037,12 @@ A többi 836 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (9)
+### Idő (10)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-engine` | `timecode_sync.rs` | struct | `TimecodeSyncPrefs` |
+| `cfa4-ffmpeg` | `vvenc.rs` | enum | `Rate` |
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |
 | `cfa4-qc` | `inspect.rs` | struct | `TimecodeFacts` |
 | `cfa4-render` | `remix.rs` | struct | `TickPiece` |

@@ -5841,6 +5841,8 @@ export.summary	Low	laag
 	Quality tuning	Kwaliteitsafstemming
 	Lookahead	Lookahead
 	Unidirectional B-frames	Unidirectionele B-frames
+	Hierarchical B-frames	Hiërarchische B-frames
+	Temporal filter	Temporeel filter
 	High quality	Hoge kwaliteit
 	Ultra high quality	Ultrahoge kwaliteit
 	Headphone monitor	Hoofdtelefoonmonitor
@@ -6248,3 +6250,31 @@ export.summary	Low	laag
 	Invert Matte	Masker omkeren
 	Ripple	Rimpeling
 	Ripple Center	Midden van rimpeling
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Maker van korte video’s
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Maak een korte verticale video in één venster met de snelle modus van de CFA4 Qt-editor
+	DIF stream	DIF-stroom
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Beveiligen met een wachtwoord
+	Repeat the password	Herhaal het wachtwoord
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Een vergeten wachtwoord kan niet worden hersteld. Alleen CFA4 opent het beveiligde bestand.
+	Short password: use at least 12 characters.	Kort wachtwoord: gebruik minstens 12 tekens.
+	Enter a password.	Voer een wachtwoord in.
+	The passwords do not match.	De wachtwoorden komen niet overeen.
+	Import pack…	Pakket importeren…
+	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
+	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Background Replace	Achtergrond vervangen
+	Replacement Layer	Vervangende laag
+	ADM file:	ADM-bestand:
+	Choose an output file other than the source.	Kies een uitvoerbestand dat verschilt van de bron.
+	Choose two different tracks.	Kies twee verschillende sporen.
+	First track:	Eerste spoor:
+	Objects (track: UID, format, pack):	Objecten (spoor: UID, formaat, pakket):
+	Output file:	Uitvoerbestand:
+	Second track:	Tweede spoor:
+	Swap ADM Tracks	ADM-sporen verwisselen
+	Swap ADM Tracks…	ADM-sporen verwisselen…
+	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
+	{n} tracks, {m} objects	{n} sporen, {m} objecten

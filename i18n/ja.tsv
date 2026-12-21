@@ -5850,6 +5850,8 @@
 	Quality tuning	画質チューニング
 	Lookahead	先読み
 	Unidirectional B-frames	単方向Bフレーム
+	Hierarchical B-frames	階層Bフレーム
+	Temporal filter	時間フィルター
 	High quality	高画質
 	Ultra high quality	超高画質
 	Headphone monitor	ヘッドホンモニター
@@ -6257,3 +6259,31 @@
 	Matte Feather	マスクのぼかし
 	Stretch Matte to Fit	マスクを合わせて拡大縮小
 	Invert Matte	マスクを反転
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	ショート動画作成
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt エディターのクイックモードで、短い縦型動画を1つのウィンドウで作成します
+	DIF stream	DIFストリーム
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	パスワードで保護
+	Repeat the password	パスワードを再入力
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘れたパスワードは復元できません。保護されたファイルは CFA4 でのみ開けます。
+	Short password: use at least 12 characters.	短いパスワード: 12 文字以上を使用してください。
+	Enter a password.	パスワードを入力してください。
+	The passwords do not match.	パスワードが一致しません。
+	Import pack…	パックをインポート…
+	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
+	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Background Replace	背景の置き換え
+	Replacement Layer	置き換えレイヤー
+	ADM file:	ADMファイル:
+	Choose an output file other than the source.	ソースとは別の出力ファイルを選んでください。
+	Choose two different tracks.	異なる2つのトラックを選んでください。
+	First track:	1つ目のトラック:
+	Objects (track: UID, format, pack):	オブジェクト (トラック: UID、フォーマット、パック):
+	Output file:	出力ファイル:
+	Second track:	2つ目のトラック:
+	Swap ADM Tracks	ADMトラックを入れ替え
+	Swap ADM Tracks…	ADMトラックを入れ替え…
+	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
+	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個

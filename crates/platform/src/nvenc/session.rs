@@ -143,6 +143,10 @@ pub struct Caps {
     pub lookahead_level: u32,
     /// API 13.1: unidirectional B-frames.
     pub unidirectional_b: bool,
+    /// API 13.1: hierarchical B-frames as references.
+    pub bframe_ref_hierarchical: bool,
+    /// API 13.1: the temporal filter.
+    pub temporal_filter: bool,
     /// API 13.1 on a Turing (CUDA compute capability 7.5) or newer GPU: what the ultra high quality tuning needs
     /// besides HEVC.
     pub uhq_gpu: bool,
@@ -157,10 +161,23 @@ pub struct Tuning {
     pub lookahead_level: Option<u32>,
     /// `enableUniDirectionalB`.
     pub unidirectional_b: bool,
+    /// `useBFramesAsRef = NV_ENC_BFRAME_REF_MODE_HIERARCHICAL`: needs four B-frames (`frameIntervalP` 5).
+    pub hierarchical_b: bool,
+    /// `tfLevel = NV_ENC_TEMPORAL_FILTER_LEVEL_4`: needs four B-frames (`frameIntervalP` 5).
+    pub temporal_filter: bool,
 }
+
+/// B-frames between references that the hierarchical references and the temporal filter need
+/// (`frameIntervalP` 5, the header's minimum for both).
+pub const B_FRAMES_DEEP: u32 = 4;
 
 impl Tuning {
     /// Whether any picture needs a `frameIdx` (lookahead and the UHQ tuning do, per the header).
+    /// Whether this tuning asks for the deep B-frame pattern ([`B_FRAMES_DEEP`]).
+    pub fn needs_deep_b(&self) -> bool {
+        self.hierarchical_b || self.temporal_filter
+    }
+
     pub fn needs_frame_index(&self) -> bool {
         self.ultra_high_quality || self.lookahead_level.is_some_and(|l| l > 0)
     }
@@ -184,6 +201,20 @@ impl Tuning {
         }
         if self.unidirectional_b && !caps.unidirectional_b {
             return Err("this encoder has no unidirectional B-frames".into());
+        }
+        if self.hierarchical_b && !caps.bframe_ref_hierarchical {
+            return Err("this encoder cannot use hierarchical B-frames as references".into());
+        }
+        if self.temporal_filter && !caps.temporal_filter {
+            return Err("this encoder has no temporal filter".into());
+        }
+        if self.needs_deep_b() {
+            if self.unidirectional_b {
+                return Err("unidirectional B-frames and the hierarchical / temporal filter options exclude each other (they need regular B-frames)".into());
+            }
+            if caps.max_bframes < B_FRAMES_DEEP {
+                return Err(format!("hierarchical B-frames and the temporal filter need {B_FRAMES_DEEP} B-frames; this encoder takes {}", caps.max_bframes));
+            }
         }
         Ok(())
     }
@@ -371,6 +402,8 @@ impl Session {
             // the 13.1 capabilities do not exist in a 12.1 session: a failing query means none
             lookahead_level: if self.api.level >= ApiLevel::V13_1 { get(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL).unwrap_or(0) } else { 0 },
             unidirectional_b: self.api.level >= ApiLevel::V13_1 && get(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B).unwrap_or(0) != 0,
+            bframe_ref_hierarchical: self.api.level >= ApiLevel::V13_1 && get(NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE).unwrap_or(0) != 0,
+            temporal_filter: self.api.level >= ApiLevel::V13_1 && get(NV_ENC_CAPS_SUPPORT_TEMPORAL_FILTER).unwrap_or(0) != 0,
             uhq_gpu: self.api.level >= ApiLevel::V13_1 && self._device.compute_capability().is_some_and(|cc| cc >= (7, 5)),
         })
     }
@@ -455,6 +488,9 @@ impl Session {
                     h.flags &= !(H264_OUTPUT_AUD | H264_REPEAT_SPSPPS);
                     h.entropyCodingMode = if p.profile == 0 { 2 } else { NV_ENC_H264_ENTROPY_CODING_MODE_CABAC };
                     h.maxNumRefFrames = 0;
+                    if p.tuning.hierarchical_b {
+                        h.useBFramesAsRef = NV_ENC_BFRAME_REF_MODE_HIERARCHICAL;
+                    }
                     // BT.709 limited range, like our own encoder's default signalling
                     let vui = &mut h.h264VUIParameters;
                     vui.videoSignalTypePresentFlag = 1;
@@ -498,6 +534,13 @@ impl Session {
                         h.flags |= 2 << HEVC_PIXEL_BIT_DEPTH_SHIFT;
                     }
                     h.maxNumRefFramesInDPB = 0;
+                    if p.tuning.hierarchical_b {
+                        h.useBFramesAsRef = NV_ENC_BFRAME_REF_MODE_HIERARCHICAL;
+                    }
+                    if p.tuning.temporal_filter {
+                        // `tfLevel` is a 13.1 field (reserved at 12.1): check() has refused it there
+                        h.tfLevel = NV_ENC_TEMPORAL_FILTER_LEVEL_4;
+                    }
                     // the stream's colour description (BT.709 unless the signal says otherwise), limited
                     // range; an HEVC VUI counts frames, not fields: frame rate = time_scale / num_units_in_tick
                     let vui = &mut h.hevcVUIParameters;

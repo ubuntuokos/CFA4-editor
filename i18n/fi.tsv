@@ -5843,6 +5843,8 @@ export.summary	Low	matala
 	Quality tuning	Laadun viritys
 	Lookahead	Lookahead
 	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	Hierarchical B-frames	Hierarkkiset B-kuvat
+	Temporal filter	Ajallinen suodatin
 	High quality	Korkea laatu
 	Ultra high quality	Erittäin korkea laatu
 	Headphone monitor	Kuulokevalvonta
@@ -6250,3 +6252,31 @@ export.summary	Low	matala
 	Invert Matte	Käännä maski
 	Ripple	Väreily
 	Ripple Center	Väreilyn keskipiste
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Lyhytvideoiden tekijä
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Tee lyhyt pystyvideo yhdessä ikkunassa CFA4 Qt -editorin pikatilassa
+	DIF stream	DIF-virta
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Suojaa salasanalla
+	Repeat the password	Toista salasana
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unohtunutta salasanaa ei voi palauttaa. Suojatun tiedoston avaa vain CFA4.
+	Short password: use at least 12 characters.	Lyhyt salasana: käytä vähintään 12 merkkiä.
+	Enter a password.	Anna salasana.
+	The passwords do not match.	Salasanat eivät täsmää.
+	Import pack…	Tuo paketti…
+	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
+	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
+	Background Replace	Taustan korvaus
+	Replacement Layer	Korvaava taso
+	ADM file:	ADM-tiedosto:
+	Choose an output file other than the source.	Valitse lähteestä poikkeava tulostiedosto.
+	Choose two different tracks.	Valitse kaksi eri raitaa.
+	First track:	Ensimmäinen raita:
+	Objects (track: UID, format, pack):	Objektit (raita: UID, muoto, paketti):
+	Output file:	Tulostiedosto:
+	Second track:	Toinen raita:
+	Swap ADM Tracks	Vaihda ADM-raidat
+	Swap ADM Tracks…	Vaihda ADM-raidat…
+	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
+	{n} tracks, {m} objects	{n} raitaa, {m} objektia

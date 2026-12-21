@@ -5840,6 +5840,8 @@ export.summary	Low	低
 	Quality tuning	畫質調校
 	Lookahead	預讀
 	Unidirectional B-frames	單向 B 影格
+	Hierarchical B-frames	階層式 B 影格
+	Temporal filter	時間濾波
 	High quality	高品質
 	Ultra high quality	超高品質
 	Headphone monitor	耳機監聽
@@ -6247,3 +6249,31 @@ export.summary	Low	低
 	Invert Matte	反轉遮罩
 	Ripple	波紋
 	Ripple Center	波紋中心
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短影片製作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 編輯器的快速模式，在單一視窗中製作直式短影片
+	DIF stream	DIF 串流
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	以密碼保護
+	Repeat the password	再次輸入密碼
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘記的密碼無法復原。受保護的檔案只有 CFA4 能開啟。
+	Short password: use at least 12 characters.	密碼過短：請使用至少 12 個字元。
+	Enter a password.	請輸入密碼。
+	The passwords do not match.	兩次輸入的密碼不一致。
+	Import pack…	匯入套件…
+	Open a recipe folder first; the pack is unpacked into it.	請先開啟配方資料夾；套件會解壓縮到其中。
+	{n} files unpacked into {dest}.	已將 {n} 個檔案解壓縮到 {dest}。
+	Background Replace	背景替換
+	Replacement Layer	替換圖層
+	ADM file:	ADM 檔案：
+	Choose an output file other than the source.	請選擇與來源不同的輸出檔案。
+	Choose two different tracks.	請選擇兩條不同的音軌。
+	First track:	第一條音軌：
+	Objects (track: UID, format, pack):	物件（音軌：UID、格式、包）：
+	Output file:	輸出檔案：
+	Second track:	第二條音軌：
+	Swap ADM Tracks	交換 ADM 音軌
+	Swap ADM Tracks…	交換 ADM 音軌…
+	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
+	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件

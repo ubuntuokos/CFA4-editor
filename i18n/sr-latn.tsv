@@ -5843,6 +5843,8 @@ export.summary	Low	nizak
 	Quality tuning	Podešavanje kvaliteta
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosmerni B-kadrovi
+	Hierarchical B-frames	Hijerarhijski B-kadrovi
+	Temporal filter	Vremenski filter
 	High quality	Visok kvalitet
 	Ultra high quality	Ultra visok kvalitet
 	Headphone monitor	Praćenje na slušalicama
@@ -6250,3 +6252,31 @@ export.summary	Low	nizak
 	Invert Matte	Obrni masku
 	Ripple	Talasi
 	Ripple Center	Centar talasa
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Izrada kratkih video-snimaka
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Napravite kratak uspravni video-snimak u jednom prozoru brzim režimom uređivača CFA4 Qt
+	DIF stream	DIF tok
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Zaštiti lozinkom
+	Repeat the password	Ponovite lozinku
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zaboravljena lozinka ne može da se povrati. Zaštićenu datoteku otvara samo CFA4.
+	Short password: use at least 12 characters.	Kratka lozinka: upotrebite najmanje 12 znakova.
+	Enter a password.	Unesite lozinku.
+	The passwords do not match.	Lozinke se ne podudaraju.
+	Import pack…	Uvezi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite fasciklu sa receptima; paket se raspakuje u nju.
+	{n} files unpacked into {dest}.	{n} datoteka raspakovano u {dest}.
+	Background Replace	Zamena pozadine
+	Replacement Layer	Zamenski sloj
+	ADM file:	ADM datoteka:
+	Choose an output file other than the source.	Izaberite izlaznu datoteku različitu od izvora.
+	Choose two different tracks.	Izaberite dve različite numere.
+	First track:	Prva numera:
+	Objects (track: UID, format, pack):	Objekti (numera: UID, format, paket):
+	Output file:	Izlazna datoteka:
+	Second track:	Druga numera:
+	Swap ADM Tracks	Zameni ADM numere
+	Swap ADM Tracks…	Zameni ADM numere…
+	Swapped ({n} objects moved): {file}	Zamenjeno (premešteno objekata: {n}): {file}
+	{n} tracks, {m} objects	Numera: {n}, objekata: {m}

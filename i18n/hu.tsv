@@ -5907,6 +5907,8 @@ export.summary	Low	alacsony
 	Quality tuning	Minőségi hangolás
 	Lookahead	Előreolvasás
 	Unidirectional B-frames	Egyirányú B-képkockák
+	Hierarchical B-frames	Hierarchikus B-képkockák
+	Temporal filter	Időbeli szűrő
 	High quality	Magas minőség
 	Ultra high quality	Ultramagas minőség
 	Headphone monitor	Fejhallgató-monitor
@@ -6551,3 +6553,31 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Matte Feather	Maszk lágyítása
 	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
 	Invert Matte	Maszk invertálása
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Rövidvideó-készítő
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Rövid, álló videó készítése egy ablakban, a CFA4 Qt szerkesztő gyors módjával
+	DIF stream	DIF-folyam
+	AVI (DV type 1)	AVI (DV 1. típus)
+	AVI (DV type 2)	AVI (DV 2. típus)
+	Protect with a password	Védelem jelszóval
+	Repeat the password	Jelszó még egyszer
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Az elfelejtett jelszó nem állítható vissza. A védett fájlt csak a CFA4 nyitja meg.
+	Short password: use at least 12 characters.	Rövid jelszó: legalább 12 karaktert használjon.
+	Enter a password.	Adjon meg egy jelszót.
+	The passwords do not match.	A két jelszó nem egyezik.
+	Import pack…	Csomag importálása…
+	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
+	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.
+	Background Replace	Háttér cseréje
+	Replacement Layer	Cserélő réteg
+	Swap ADM Tracks	ADM-sávok cseréje
+	Swap ADM Tracks…	ADM-sávok cseréje…
+	ADM file:	ADM-fájl:
+	First track:	Első sáv:
+	Second track:	Második sáv:
+	Objects (track: UID, format, pack):	Objektumok (sáv: UID, formátum, csomag):
+	{n} tracks, {m} objects	{n} sáv, {m} objektum
+	Choose two different tracks.	Válasszon két különböző sávot.
+	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
+	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
+	Output file:	Kimeneti fájl:

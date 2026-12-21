@@ -5844,6 +5844,8 @@ export.summary	Low	დაბალი
 	Quality tuning	ხარისხის რეგულირება
 	Lookahead	წინასწარი ნახვა
 	Unidirectional B-frames	ცალმხრივი B-კადრები
+	Hierarchical B-frames	იერარქიული B-კადრები
+	Temporal filter	დროითი ფილტრი
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
 	Headphone monitor	ყურსასმენის მონიტორი
@@ -6251,3 +6253,31 @@ export.summary	Low	დაბალი
 	Invert Matte	ნიღბის ინვერსია
 	Ripple	ტალღები
 	Ripple Center	ტალღების ცენტრი
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	მოკლე ვიდეოების შემქმნელი
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	შექმენით მოკლე ვერტიკალური ვიდეო ერთ ფანჯარაში CFA4 Qt რედაქტორის სწრაფი რეჟიმით
+	DIF stream	DIF ნაკადი
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	დაცვა პაროლით
+	Repeat the password	გაიმეორეთ პაროლი
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	დავიწყებული პაროლის აღდგენა შეუძლებელია. დაცულ ფაილს მხოლოდ CFA4 ხსნის.
+	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
+	Enter a password.	შეიყვანეთ პაროლი.
+	The passwords do not match.	პაროლები არ ემთხვევა.
+	Import pack…	პაკეტის იმპორტი…
+	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
+	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.
+	Background Replace	ფონის ჩანაცვლება
+	Replacement Layer	შემცვლელი ფენა
+	ADM file:	ADM ფაილი:
+	Choose an output file other than the source.	აირჩიეთ გამოსატანი ფაილი, რომელიც წყაროსგან განსხვავდება.
+	Choose two different tracks.	აირჩიეთ ორი განსხვავებული ტრეკი.
+	First track:	პირველი ტრეკი:
+	Objects (track: UID, format, pack):	ობიექტები (ტრეკი: UID, ფორმატი, პაკეტი):
+	Output file:	გამოსატანი ფაილი:
+	Second track:	მეორე ტრეკი:
+	Swap ADM Tracks	ADM ტრეკების გაცვლა
+	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
+	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
+	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი

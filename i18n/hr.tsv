@@ -5843,6 +5843,8 @@ export.summary	Low	niska
 	Quality tuning	Ugađanje kvalitete
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosmjerni B-okviri
+	Hierarchical B-frames	Hijerarhijski B-okviri
+	Temporal filter	Vremenski filtar
 	High quality	Visoka kvaliteta
 	Ultra high quality	Ultravisoka kvaliteta
 	Headphone monitor	Praćenje na slušalicama
@@ -6250,3 +6252,31 @@ export.summary	Low	niska
 	Invert Matte	Obrni masku
 	Ripple	Valovi
 	Ripple Center	Središte valova
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Izrada kratkih videozapisa
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Izradite kratki okomiti videozapis u jednom prozoru brzim načinom uređivača CFA4 Qt
+	DIF stream	DIF tok
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Zaštiti lozinkom
+	Repeat the password	Ponovite lozinku
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zaboravljena lozinka ne može se vratiti. Zaštićenu datoteku otvara samo CFA4.
+	Short password: use at least 12 characters.	Kratka lozinka: upotrijebite najmanje 12 znakova.
+	Enter a password.	Unesite lozinku.
+	The passwords do not match.	Lozinke se ne podudaraju.
+	Import pack…	Uvezi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite mapu s receptima; paket se raspakira u nju.
+	{n} files unpacked into {dest}.	{n} datoteka raspakirano u {dest}.
+	Background Replace	Zamjena pozadine
+	Replacement Layer	Zamjenski sloj
+	ADM file:	ADM datoteka:
+	Choose an output file other than the source.	Odaberite izlaznu datoteku različitu od izvora.
+	Choose two different tracks.	Odaberite dva različita zapisa.
+	First track:	Prvi zapis:
+	Objects (track: UID, format, pack):	Objekti (zapis: UID, format, paket):
+	Output file:	Izlazna datoteka:
+	Second track:	Drugi zapis:
+	Swap ADM Tracks	Zamijeni ADM zapise
+	Swap ADM Tracks…	Zamijeni ADM zapise…
+	Swapped ({n} objects moved): {file}	Zamijenjeno (premješteno objekata: {n}): {file}
+	{n} tracks, {m} objects	Zapisa: {n}, objekata: {m}

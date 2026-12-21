@@ -3,7 +3,7 @@
 # Outputs: AppImage (+ optional .zsync), .deb and .tar.gz; Flatpak uses flatpak-bundle.sh.
 # Distribution remains blocked by the attribution/branding gate below.
 # Other distributions and architectures are not CFA4 release targets.
-# Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb tar restricted"]
+# Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb tar restricted live-studio"]
 #        [--without-ffmpeg].
 # Prerequisites: cargo; for deb the pinned nfpm (nfpm.lock, scripts/release/install-nfpm.sh); for AppImage: reviewed local appimagetool
 # plus CFA4_APPIMAGETOOL_SHA256, and CFA4_PYSIDE6_WHEELS (a local wheelhouse with the PySide6 6.12
@@ -13,6 +13,8 @@
 # packaging/ffmpeg-version.env; CFA4_FFMPEG_BUILD, default /opt/cfa4/ffmpeg-VERSION) ships in every
 # format: the .deb installs it into /opt/cfa4/ffmpeg-VERSION, the tarball/AppImage/Flatpak carry it
 # in lib/cfa4/ffmpeg-VERSION.
+# `live-studio` (not a default format) builds cfa4-live-studio, the separate .deb with CFA4's own libobs build
+# (CFA4_LIBOBS_PREFIX, default /opt/cfa4/libobs-33.0.1) and cfa4-studio-host (CFA4-LIVE-STUDIO-001 S0p).
 # `restricted` (not a default format) builds cfa4-restricted-extras, the separate .deb with the same
 # FFmpeg plus x264/x265 (`--restricted` build) in /opt/cfa4/ffmpeg-VERSION-restricted (Ubuntu
 # model, docs/licensing.md §7). --without-ffmpeg is for local tests of the tarball only.
@@ -49,13 +51,13 @@ done
 
 read -r -a requested_formats <<< "$FORMATS"
 if (( ${#requested_formats[@]} == 0 )); then
-  echo "error: --formats requires one or more of: appimage deb tar restricted" >&2
+  echo "error: --formats requires one or more of: appimage deb tar restricted live-studio" >&2
   exit 2
 fi
 for format in "${requested_formats[@]}"; do
   case "$format" in
-    appimage|deb|tar|restricted) ;;
-    *) echo "error: unsupported CFA4 package format: $format (supported: appimage deb tar restricted; Flatpak uses flatpak-bundle.sh)" >&2; exit 2 ;;
+    appimage|deb|tar|restricted|live-studio) ;;
+    *) echo "error: unsupported CFA4 package format: $format (supported: appimage deb tar restricted live-studio; Flatpak uses flatpak-bundle.sh)" >&2; exit 2 ;;
   esac
   if [[ "$WITH_FFMPEG" == 0 && "$format" != tar ]]; then
     echo "error: --without-ffmpeg is for local tarball tests only; release formats ship CFA4's FFmpeg (ADR 0005)" >&2
@@ -118,6 +120,10 @@ if [ "$SKIP_BUILD" = 0 ]; then
       cargo build --release --locked -p cfa4-cli --features "$features")
   else
     (cd "$ROOT" && cargo build --release --locked -p cfa4-cli --features "$features")
+  fi
+  # the live studio's host process (cfa4-live-studio package; the engine looks for it next to cfa4-cli)
+  if has live-studio; then
+    (cd "$ROOT" && cargo build --release --locked -p cfa4-studio-host)
   fi
   # the root helper of the Settings root page (ADR-0018)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
@@ -224,6 +230,15 @@ if has tar; then
   echo "wrote $DIST/$BASENAME.tar.gz"
 fi
 
+# D10 / EX-060 (CFA4-LIVE-STUDIO-001 XII.5): no JPEG XS in any package. Every staged tree is checked
+# before it is packed; the AppImage copy is made from $STAGE, so it is covered too.
+stage_trees=()
+for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
+  # the FFmpeg and DCP-o-matic trees do not exist in a --without-ffmpeg test tarball
+  [[ -d "$tree" ]] && stage_trees+=(--tree "$tree")
+done
+python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" "${stage_trees[@]}"
+
 # ---- .deb ----------------------------------------------------------------------------------------
 if has deb; then
   export VERSION
@@ -244,12 +259,35 @@ if has restricted; then
   # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
   # any setting. Its build: scripts/dev/vvc-decoder.py build (CFA4_VVC_BUILD moves it).
   bash "$HERE/stage-vvc.sh" --build "${CFA4_VVC_BUILD:-$ROOT/target/vvc-decoder}" --dest "$RESTRICTED"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$RESTRICTED"
+  # The SBOM of this package (CFA4-SECURITY-001 C6): FFmpeg from its pinned source hash and commit,
+  # x264/x265, VVdeC and the SHA-256 of every shipped file. Without it the package stays outside
+  # the supply-chain record, so a missing x264/x265 or file stops the build.
+  PYTHONPATH="$ROOT/python" python3 -m cfa4_devtools.sbom_restricted "$RESTRICTED" --version "$VERSION" \
+    --ffmpeg-env "$ROOT/packaging/ffmpeg-version.env" --depends "$WORK/restricted-depends.txt" \
+    -o "$RESTRICTED/usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json"
   # Exactly this cfa4: the extras replace its FFmpeg libraries through the binaries' RUNPATH.
   # nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1, release 1.
   deb_version="${VERSION/-/\~}-1"
   export VERSION
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm-restricted.yaml" "$WORK/restricted-depends.txt" \
     "$DIST/cfa4-restricted-extras-$VERSION-linux-$ARCH.deb" RESTRICTED="$RESTRICTED" CFA4_DEB_VERSION="$deb_version"
+fi
+
+# ---- cfa4-live-studio .deb (only on request: --formats "... live-studio"; CFA4-LIVE-STUDIO-001 S0p) ----
+if has live-studio; then
+  bash "$HERE/check-nfpm.sh" >/dev/null
+  LIVE="$WORK/live-studio"
+  # CFA4's own libobs build (scripts/dev/build-libobs-33.0.1.sh); its prefix name is its install path
+  LIBOBS_BUILD="${CFA4_LIBOBS_PREFIX:-/opt/cfa4/libobs-33.0.1}"
+  bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE" --depends-out "$WORK/live-depends.txt"
+  install -Dm755 "$BIN/cfa4-studio-host" "$LIVE/usr/bin/cfa4-studio-host"
+  strip "$LIVE/usr/bin/cfa4-studio-host" 2>/dev/null || true
+  # Exactly this cfa4 (the host speaks its engine's protocol); nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1.
+  deb_version="${VERSION/-/\~}-1"
+  export VERSION
+  bash "$HERE/nfpm-package.sh" "$HERE/nfpm-live-studio.yaml" "$WORK/live-depends.txt" \
+    "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb" LIVE="$LIVE" LIBOBS_NAME="$(basename "$LIBOBS_BUILD")" CFA4_DEB_VERSION="$deb_version"
 fi
 
 # ---- AppImage -----------------------------------------------------------------------------------

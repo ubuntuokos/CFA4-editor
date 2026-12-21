@@ -5841,6 +5841,8 @@
 	Quality tuning	Ottimizzazione della qualità
 	Lookahead	Lookahead
 	Unidirectional B-frames	Fotogrammi B unidirezionali
+	Hierarchical B-frames	Fotogrammi B gerarchici
+	Temporal filter	Filtro temporale
 	High quality	Qualità alta
 	Ultra high quality	Qualità ultra alta
 	Headphone monitor	Monitor in cuffia
@@ -6248,3 +6250,31 @@
 	Invert Matte	Inverti maschera
 	Ripple	Increspatura
 	Ripple Center	Centro dell’increspatura
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Creatore di video brevi
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Crea un breve video verticale in un’unica finestra con la modalità rapida dell’editor CFA4 Qt
+	DIF stream	flusso DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Proteggi con password
+	Repeat the password	Ripeti la password
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Una password dimenticata non si può recuperare. Solo CFA4 apre il file protetto.
+	Short password: use at least 12 characters.	Password corta: usa almeno 12 caratteri.
+	Enter a password.	Inserisci una password.
+	The passwords do not match.	Le password non coincidono.
+	Import pack…	Importa pacchetto…
+	Open a recipe folder first; the pack is unpacked into it.	Apri prima una cartella di ricette; il pacchetto viene estratto al suo interno.
+	{n} files unpacked into {dest}.	{n} file estratti in {dest}.
+	Background Replace	Sostituzione dello sfondo
+	Replacement Layer	Livello sostitutivo
+	ADM file:	File ADM:
+	Choose an output file other than the source.	Scegli un file di output diverso dall’origine.
+	Choose two different tracks.	Scegli due tracce diverse.
+	First track:	Prima traccia:
+	Objects (track: UID, format, pack):	Oggetti (traccia: UID, formato, pacchetto):
+	Output file:	File di output:
+	Second track:	Seconda traccia:
+	Swap ADM Tracks	Scambia tracce ADM
+	Swap ADM Tracks…	Scambia tracce ADM…
+	Swapped ({n} objects moved): {file}	Scambiato ({n} oggetti spostati): {file}
+	{n} tracks, {m} objects	{n} tracce, {m} oggetti

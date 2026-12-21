@@ -782,6 +782,51 @@ fn video_frozen(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// The MXF facts, or the finished result that says why there are none.
+fn mxf_facts<'a>(c: &'a Ctx<'_>, id: &str, spec: &CheckSpec) -> Result<&'a crate::mxf::MxfFacts, Box<CheckResult>> {
+    if let Some(e) = c.not_open() {
+        return Err(Box::new(CheckResult::not_run(id, spec, &e)));
+    }
+    let Some(m) = &c.facts.mxf else {
+        return Err(Box::new(CheckResult::findings(id, spec, Status::Fail, vec![finding("the file is not MXF")])));
+    };
+    if let Some(e) = &m.error {
+        return Err(Box::new(CheckResult::findings(id, spec, Status::Fail, vec![finding(format!("the MXF structure could not be read: {e}"))])));
+    }
+    Ok(m)
+}
+
+fn mxf_as11(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let m = match mxf_facts(c, id, spec) {
+        Ok(m) => m,
+        Err(r) => return *r,
+    };
+    if !m.has_as11 {
+        return CheckResult::findings(id, spec, Status::Fail, vec![finding("the file carries no AS-11 metadata")]);
+    }
+    let ev = m.as11_problems.iter().map(|p| finding(p.clone())).collect();
+    let mut r = CheckResult::findings(id, spec, Status::Fail, ev);
+    r.detail.insert("shim".into(), json!(m.shim.clone().unwrap_or_default()));
+    r.detail.insert("operationalPattern".into(), json!(m.pattern));
+    r
+}
+
+fn mxf_mca(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let m = match mxf_facts(c, id, spec) {
+        Ok(m) => m,
+        Err(r) => return *r,
+    };
+    let mut r = if m.channel_labels == 0 {
+        CheckResult::findings(id, spec, Status::Warn, vec![finding("the sound has no MCA channel labels")])
+    } else {
+        CheckResult::findings(id, spec, Status::Fail, m.mca_problems.iter().map(|p| finding(p.clone())).collect())
+    };
+    r.detail.insert("channels".into(), json!(m.channels));
+    r.detail.insert("channelLabels".into(), json!(m.channel_labels));
+    r.detail.insert("soundfieldGroups".into(), json!(m.groups));
+    r
+}
+
 fn video_flash(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -1029,6 +1074,8 @@ pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, f
             "video.scan" => video_scan(&c, id, spec),
             "video.frozen" => video_frozen(&c, id, spec),
             "video.flash" => video_flash(&c, id, spec),
+            "mxf.as11" => mxf_as11(&c, id, spec),
+            "mxf.mca" => mxf_mca(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),

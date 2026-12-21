@@ -5835,6 +5835,8 @@
 	Quality tuning	화질 튜닝
 	Lookahead	룩어헤드
 	Unidirectional B-frames	단방향 B 프레임
+	Hierarchical B-frames	계층형 B 프레임
+	Temporal filter	시간 필터
 	High quality	고화질
 	Ultra high quality	초고화질
 	Headphone monitor	헤드폰 모니터
@@ -6242,3 +6244,31 @@
 	Invert Matte	마스크 반전
 	Ripple	잔물결
 	Ripple Center	잔물결 중심
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	숏폼 동영상 제작기
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt 편집기의 빠른 모드로 하나의 창에서 짧은 세로 동영상을 만듭니다
+	DIF stream	DIF 스트림
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	암호로 보호
+	Repeat the password	암호 다시 입력
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	잊어버린 암호는 복구할 수 없습니다. 보호된 파일은 CFA4에서만 열 수 있습니다.
+	Short password: use at least 12 characters.	짧은 암호: 12자 이상을 사용하세요.
+	Enter a password.	암호를 입력하세요.
+	The passwords do not match.	암호가 일치하지 않습니다.
+	Import pack…	팩 가져오기…
+	Open a recipe folder first; the pack is unpacked into it.	먼저 레시피 폴더를 여세요. 팩은 그 안에 압축 해제됩니다.
+	{n} files unpacked into {dest}.	파일 {n}개를 {dest}에 압축 해제했습니다.
+	Background Replace	배경 교체
+	Replacement Layer	대체 레이어
+	ADM file:	ADM 파일:
+	Choose an output file other than the source.	소스와 다른 출력 파일을 선택하세요.
+	Choose two different tracks.	서로 다른 두 트랙을 선택하세요.
+	First track:	첫 번째 트랙:
+	Objects (track: UID, format, pack):	오브젝트(트랙: UID, 형식, 팩):
+	Output file:	출력 파일:
+	Second track:	두 번째 트랙:
+	Swap ADM Tracks	ADM 트랙 바꾸기
+	Swap ADM Tracks…	ADM 트랙 바꾸기…
+	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
+	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개
