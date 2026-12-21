@@ -28,7 +28,7 @@ impl Rational {
             return None;
         }
         // normalise sign so den > 0
-        let (n, d) = if den < 0 { (-num, -den) } else { (num, den) };
+        let (n, d) = if den < 0 { (num.checked_neg()?, den.checked_neg()?) } else { (num, den) };
         if d <= 0 {
             return None;
         }
@@ -40,10 +40,7 @@ impl Rational {
         if g == 0 {
             return self;
         }
-        Self {
-            num: self.num / g,
-            den: self.den / g,
-        }
+        Self { num: self.num / g, den: self.den / g }
     }
 
     pub fn is_valid(&self) -> bool {
@@ -69,6 +66,15 @@ pub fn quat_normalize(q: Quat) -> Option<Quat> {
         return None;
     }
     Some([q[0] / n, q[1] / n, q[2] / n, q[3] / n])
+}
+
+/// Stored rotations must already be unit quaternions (F1 §7). Non-finite or non-unit values fail.
+pub fn quat_is_unit(q: Quat) -> bool {
+    if !all_finite(&q) {
+        return false;
+    }
+    let n = quat_norm(q);
+    n.is_finite() && (n - 1.0).abs() <= 1e-6
 }
 
 pub fn is_finite_f64(v: f64) -> bool {

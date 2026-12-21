@@ -27,41 +27,64 @@ impl CameraProject {
 
 impl Default for CameraProject {
     fn default() -> Self {
-        Self {
-            schema_version: 1,
-            cameras: std::collections::BTreeMap::new(),
-            active_camera: None,
-        }
+        Self { schema_version: 1, cameras: std::collections::BTreeMap::new(), active_camera: None }
     }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CameraEntity {
+    /// Optional in JSON: omitted or `0` means a new camera (`camera.set` allocates via `alloc_id`).
+    #[serde(default)]
     pub id: CameraId,
+    #[serde(default)]
     pub identity: Identity,
+    #[serde(default)]
     pub intrinsics: Intrinsics,
+    #[serde(default)]
     pub extrinsics: Extrinsics,
+    #[serde(default)]
     pub optics: Optics,
+    #[serde(default)]
     pub motion: Motion,
+    #[serde(default)]
     pub tracking: Tracking,
+    #[serde(default)]
     pub calibration: Calibration,
+    #[serde(default)]
     pub timeline: Timeline,
+    #[serde(default)]
     pub reconstruction: Reconstruction,
+    #[serde(default)]
     pub equipment: Equipment,
+    #[serde(default)]
     pub provenance: Provenance,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+impl Default for CameraEntity {
+    fn default() -> Self {
+        Self::new(CameraId(0))
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Identity {
     #[serde(default)]
     pub name: String,
+    #[serde(default)]
     pub source: CameraSource,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub enum CameraSource {
-    Dng { make: String, model: String },
-    Imported { format: String, path_hash: Option<String> },
+    Dng {
+        make: String,
+        model: String,
+    },
+    Imported {
+        format: String,
+        path_hash: Option<String>,
+    },
+    #[default]
     Manual,
     Virtual,
 }
@@ -81,14 +104,7 @@ pub struct Intrinsics {
 
 impl Default for Intrinsics {
     fn default() -> Self {
-        Self {
-            focal_length_mm: 50.0,
-            sensor_width_mm: 36.0,
-            sensor_height_mm: 24.0,
-            principal_point_px: [0.0, 0.0],
-            distortion: Distortion::None,
-            skew: 0.0,
-        }
+        Self { focal_length_mm: 50.0, sensor_width_mm: 36.0, sensor_height_mm: 24.0, principal_point_px: [0.0, 0.0], distortion: Distortion::None, skew: 0.0 }
     }
 }
 
@@ -97,10 +113,17 @@ impl Default for Intrinsics {
 pub enum Distortion {
     #[default]
     None,
-    BrownConrady { k1: f64, k2: f64, k3: f64, p1: f64, p2: f64 },
-    Rational { coeffs: Vec<f64> },
+    BrownConrady {
+        k1: f64,
+        k2: f64,
+        k3: f64,
+        p1: f64,
+        p2: f64,
+    },
+    Rational {
+        coeffs: Vec<f64>,
+    },
 }
-
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Extrinsics {
@@ -118,11 +141,7 @@ fn default_quat() -> Quat {
 
 impl Default for Extrinsics {
     fn default() -> Self {
-        Self {
-            position: [0.0, 0.0, 0.0],
-            rotation: [1.0, 0.0, 0.0, 0.0],
-            parent: None,
-        }
+        Self { position: [0.0, 0.0, 0.0], rotation: [1.0, 0.0, 0.0, 0.0], parent: None }
     }
 }
 
@@ -146,13 +165,7 @@ fn default_one() -> f64 {
 
 impl Default for Optics {
     fn default() -> Self {
-        Self {
-            aperture_f: None,
-            focus_distance_m: None,
-            lens_model: None,
-            anamorphic: false,
-            squeeze: 1.0,
-        }
+        Self { aperture_f: None, focus_distance_m: None, lens_model: None, anamorphic: false, squeeze: 1.0 }
     }
 }
 
@@ -168,11 +181,7 @@ pub struct Motion {
 
 impl Default for Motion {
     fn default() -> Self {
-        Self {
-            keyframes: Vec::new(),
-            interpolation: Interpolation::Linear,
-            smoothing: None,
-        }
+        Self { keyframes: Vec::new(), interpolation: Interpolation::Linear, smoothing: None }
     }
 }
 
@@ -199,7 +208,6 @@ pub struct Tracking {
     #[serde(default)]
     pub last_solve: Option<Tick>,
 }
-
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TrackRef {
@@ -264,9 +272,11 @@ pub struct CalibrationSource {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Timeline {
+    #[serde(default)]
     pub start: Tick,
     #[serde(default)]
     pub end: Option<Tick>,
+    #[serde(default = "default_frame_rate")]
     pub frame_rate: Rational,
     #[serde(default)]
     pub timecode_format: TimecodeFormat,
@@ -274,15 +284,13 @@ pub struct Timeline {
     pub drop_frame: bool,
 }
 
+fn default_frame_rate() -> Rational {
+    Rational { num: 24, den: 1 }
+}
+
 impl Default for Timeline {
     fn default() -> Self {
-        Self {
-            start: Tick(0),
-            end: None,
-            frame_rate: Rational { num: 24, den: 1 },
-            timecode_format: TimecodeFormat::Unknown,
-            drop_frame: false,
-        }
+        Self { start: Tick(0), end: None, frame_rate: Rational { num: 24, den: 1 }, timecode_format: TimecodeFormat::Unknown, drop_frame: false }
     }
 }
 
@@ -310,7 +318,6 @@ pub struct Reconstruction {
     pub bounds: Option<([f64; 3], [f64; 3])>,
 }
 
-
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PointCloudRef {
     pub path: String,
@@ -331,7 +338,6 @@ pub struct Equipment {
     pub notes: String,
 }
 
-
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Provenance {
     pub source: SourceRef,
@@ -340,7 +346,6 @@ pub struct Provenance {
     #[serde(default)]
     pub revision: u64,
 }
-
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct SourceRef {
@@ -365,10 +370,7 @@ impl CameraEntity {
     pub fn new(id: CameraId) -> Self {
         Self {
             id,
-            identity: Identity {
-                name: String::new(),
-                source: CameraSource::Manual,
-            },
+            identity: Identity { name: String::new(), source: CameraSource::Manual },
             intrinsics: Intrinsics::default(),
             extrinsics: Extrinsics::default(),
             optics: Optics::default(),

@@ -19,6 +19,7 @@ mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
+pub mod camera;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -108,7 +109,6 @@ pub mod remix;
 pub mod render_events;
 pub mod render_job;
 pub mod scene3d;
-pub mod camera;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -1691,6 +1691,8 @@ mod avi_import_tests;
 mod beat_markers_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
+#[cfg(test)]
+mod camera_tests;
 #[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]

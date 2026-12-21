@@ -46,5 +46,3 @@ pub struct CameraDeleteInput {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CameraDeleteOutput {}
-
-
