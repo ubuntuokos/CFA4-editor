@@ -16,8 +16,18 @@ use cfa4_project::{ItemId, ItemKind, Label, MediaClip, MediaRef, Project, Sequen
 use cfa4_render::SourceMap;
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 
+/// Missing libvvenc: only `CFA4_REQUIRE_VVC_ORACLE=1` forbids skipping (the generic switch allows it).
 fn skip(reason: &str) {
-    for var in ["CFA4_REQUIRE_VVC_ORACLE", "CFA4_REQUIRE_ORACLES"] {
+    forbid_skip(reason, &["CFA4_REQUIRE_VVC_ORACLE"]);
+}
+
+/// A missing ffmpeg CLI: both switches forbid skipping.
+fn skip_cli(reason: &str) {
+    forbid_skip(reason, &["CFA4_REQUIRE_VVC_ORACLE", "CFA4_REQUIRE_ORACLES"]);
+}
+
+fn forbid_skip(reason: &str, vars: &[&str]) {
+    for var in vars {
         if std::env::var(var).is_ok_and(|v| matches!(v.trim(), "1" | "true" | "yes" | "on")) {
             panic!("{reason}, and {var}=1 forbids skipping");
         }
@@ -113,7 +123,7 @@ fn a_sequence_exports_to_vvc_mp4_and_reads_back() {
         let ffmpeg = std::env::var("CFA4_FFMPEG").unwrap_or_else(|_| "ffmpeg".into());
         let o = Command::new(&ffmpeg).args(["-v", "error", "-i"]).arg(&path).args(["-f", "rawvideo", "-pix_fmt", "gray", "-"]).output();
         let Ok(o) = o else {
-            skip("no ffmpeg CLI");
+            skip_cli("no ffmpeg CLI");
             return;
         };
         assert!(o.status.success() && o.stderr.is_empty(), "{name}: {}", String::from_utf8_lossy(&o.stderr));
