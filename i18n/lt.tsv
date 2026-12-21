@@ -6281,3 +6281,24 @@ export.summary	Low	žema
 	Swap ADM Tracks…	Sukeisti ADM takelius…
 	Swapped ({n} objects moved): {file}	Sukeista (perkelta objektų: {n}): {file}
 	{n} tracks, {m} objects	Takelių: {n}, objektų: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Subtitrai keliami į aktyvią seką. Transkripcijos arba oEmbed failui reikalingas elementas.
+	Imported ({provider}).	Importuota ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elementas {item}): {provider}, versija {revision}, {file}
+	Add to selection	Pridėti prie žymėjimo
+	Area selection	Srities žymėjimas
+	Combination	Kombinacija
+	Deselect	Panaikinti žymėjimą
+	Multi-button gesture	Kelių mygtukų gestas
+	On release	Atleidus
+	Rocker	Sūpuoklinis gestas
+	Wheel	Ratukas
+	Wheel down	Ratukas žemyn
+	Wheel left	Ratukas kairėn
+	Wheel right	Ratukas dešinėn
+	Wheel up	Ratukas aukštyn
+	after {gesture}	po {gesture}
+	area	sritis
+	gesture	gestas
+	rocker	sūpuoklė
+	selection	žymėjimas
+	Goal	Tikslas

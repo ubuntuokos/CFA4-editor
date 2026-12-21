@@ -6278,3 +6278,24 @@ export.summary	Low	laag
 	Swap ADM Tracks…	ADM-sporen verwisselen…
 	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
 	{n} tracks, {m} objects	{n} sporen, {m} objecten
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Ondertitels gaan naar de actieve sequentie. Een transcriptie- of oEmbed-bestand vereist een item.
+	Imported ({provider}).	Geïmporteerd ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisie {revision}, {file}
+	Add to selection	Toevoegen aan selectie
+	Area selection	Gebiedsselectie
+	Combination	Combinatie
+	Deselect	Deselecteren
+	Multi-button gesture	Meervoudige knopgebaar
+	On release	Bij loslaten
+	Rocker	Wipgebaar
+	Wheel	Muiswiel
+	Wheel down	Wiel omlaag
+	Wheel left	Wiel naar links
+	Wheel right	Wiel naar rechts
+	Wheel up	Wiel omhoog
+	after {gesture}	na {gesture}
+	area	gebied
+	gesture	gebaar
+	rocker	wip
+	selection	selectie
+	Goal	Doel

@@ -6278,3 +6278,24 @@ export.summary	Low	thấp
 	Swap ADM Tracks…	Hoán đổi rãnh ADM…
 	Swapped ({n} objects moved): {file}	Đã hoán đổi (đã chuyển {n} đối tượng): {file}
 	{n} tracks, {m} objects	{n} rãnh, {m} đối tượng
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Phụ đề đi vào chuỗi đang hoạt động. Tệp bản ghi hoặc oEmbed cần một mục.
+	Imported ({provider}).	Đã nhập ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (mục {item}): {provider}, phiên bản {revision}, {file}
+	Add to selection	Thêm vào vùng chọn
+	Area selection	Chọn vùng
+	Combination	Tổ hợp
+	Deselect	Bỏ chọn
+	Multi-button gesture	Cử chỉ nhiều nút
+	On release	Khi thả nút
+	Rocker	Cử chỉ bập bênh
+	Wheel	Con lăn
+	Wheel down	Con lăn xuống
+	Wheel left	Con lăn trái
+	Wheel right	Con lăn phải
+	Wheel up	Con lăn lên
+	after {gesture}	sau {gesture}
+	area	vùng
+	gesture	cử chỉ
+	rocker	bập bênh
+	selection	vùng chọn
+	Goal	Mục tiêu

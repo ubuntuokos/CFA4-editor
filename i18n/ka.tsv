@@ -6281,3 +6281,24 @@ export.summary	Low	დაბალი
 	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
 	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
 	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	სუბტიტრები აქტიურ მიმდევრობაში გადადის. ტრანსკრიპტის ან oEmbed ფაილს ელემენტი სჭირდება.
+	Imported ({provider}).	იმპორტირებულია ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (ელემენტი {item}): {provider}, რევიზია {revision}, {file}
+	Add to selection	მონიშვნაში დამატება
+	Area selection	არის მონიშვნა
+	Combination	კომბინაცია
+	Deselect	მონიშვნის მოხსნა
+	Multi-button gesture	მრავალღილაკიანი ჟესტი
+	On release	გაშვებისას
+	Rocker	გადართვის ჟესტი
+	Wheel	გორგოლაჭი
+	Wheel down	გორგოლაჭი ქვემოთ
+	Wheel left	გორგოლაჭი მარცხნივ
+	Wheel right	გორგოლაჭი მარჯვნივ
+	Wheel up	გორგოლაჭი ზემოთ
+	after {gesture}	{gesture}-ის შემდეგ
+	area	არე
+	gesture	ჟესტი
+	rocker	გადართვა
+	selection	მონიშვნა
+	Goal	მიზანი

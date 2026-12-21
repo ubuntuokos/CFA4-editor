@@ -6277,3 +6277,24 @@
 	Swap ADM Tracks…	交换 ADM 音轨…
 	Swapped ({n} objects moved): {file}	已交换（移动了 {n} 个对象）：{file}
 	{n} tracks, {m} objects	{n} 条音轨，{m} 个对象
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕将添加到当前活动序列。文字稿或 oEmbed 文件需要关联一个项目。
+	Imported ({provider}).	已导入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（项目 {item}）：{provider}，修订版 {revision}，{file}
+	Add to selection	添加到选区
+	Area selection	区域选择
+	Combination	组合
+	Deselect	取消选择
+	Multi-button gesture	多键手势
+	On release	释放时
+	Rocker	摇杆手势
+	Wheel	滚轮
+	Wheel down	滚轮向下
+	Wheel left	滚轮向左
+	Wheel right	滚轮向右
+	Wheel up	滚轮向上
+	after {gesture}	在 {gesture} 之后
+	area	区域
+	gesture	手势
+	rocker	摇杆
+	selection	选区
+	Goal	目标

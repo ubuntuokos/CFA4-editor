@@ -6281,3 +6281,24 @@ export.summary	Low	ниско
 	Swap ADM Tracks…	Размяна на ADM писти…
 	Swapped ({n} objects moved): {file}	Разменено ({n} обекта преместени): {file}
 	{n} tracks, {m} objects	{n} писти, {m} обекта
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитрите отиват в активната секвенция. Файл с транскрипция или oEmbed изисква елемент.
+	Imported ({provider}).	Импортирано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (елемент {item}): {provider}, ревизия {revision}, {file}
+	Add to selection	Добавяне към избора
+	Area selection	Избор на област
+	Combination	Комбинация
+	Deselect	Премахване на избора
+	Multi-button gesture	Жест с няколко бутона
+	On release	При отпускане
+	Rocker	Люлеещ жест
+	Wheel	Колелце
+	Wheel down	Колелце надолу
+	Wheel left	Колелце наляво
+	Wheel right	Колелце надясно
+	Wheel up	Колелце нагоре
+	after {gesture}	след {gesture}
+	area	област
+	gesture	жест
+	rocker	люлеене
+	selection	избор
+	Goal	Цел

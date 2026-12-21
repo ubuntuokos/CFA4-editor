@@ -6280,3 +6280,24 @@ export.summary	Low	niska
 	Swap ADM Tracks…	Zamijeni ADM zapise…
 	Swapped ({n} objects moved): {file}	Zamijenjeno (premješteno objekata: {n}): {file}
 	{n} tracks, {m} objects	Zapisa: {n}, objekata: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Titlovi idu u aktivnu sekvencu. Datoteka transkripta ili oEmbed zahtijeva stavku.
+	Imported ({provider}).	Uvezeno ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (stavka {item}): {provider}, revizija {revision}, {file}
+	Add to selection	Dodaj u odabir
+	Area selection	Odabir područja
+	Combination	Kombinacija
+	Deselect	Poništi odabir
+	Multi-button gesture	Gesta s više gumba
+	On release	Pri otpuštanju
+	Rocker	Klackalica
+	Wheel	Kotačić
+	Wheel down	Kotačić dolje
+	Wheel left	Kotačić lijevo
+	Wheel right	Kotačić desno
+	Wheel up	Kotačić gore
+	after {gesture}	nakon {gesture}
+	area	područje
+	gesture	gesta
+	rocker	klackalica
+	selection	odabir
+	Goal	Cilj

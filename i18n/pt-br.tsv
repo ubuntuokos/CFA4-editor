@@ -6288,3 +6288,24 @@
 	Swap ADM Tracks…	Trocar faixas ADM…
 	Swapped ({n} objects moved): {file}	Trocado ({n} objetos movidos): {file}
 	{n} tracks, {m} objects	{n} faixas, {m} objetos
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	As legendas vão para a sequência ativa. Um arquivo de transcrição ou oEmbed precisa de um item.
+	Imported ({provider}).	Importado ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisão {revision}, {file}
+	Add to selection	Adicionar à seleção
+	Area selection	Seleção de área
+	Combination	Combinação
+	Deselect	Desmarcar
+	Multi-button gesture	Gesto multibotão
+	On release	Ao soltar
+	Rocker	Balanço
+	Wheel	Roda
+	Wheel down	Roda para baixo
+	Wheel left	Roda para a esquerda
+	Wheel right	Roda para a direita
+	Wheel up	Roda para cima
+	after {gesture}	após {gesture}
+	area	área
+	gesture	gesto
+	rocker	balanço
+	selection	seleção
+	Goal	Objetivo

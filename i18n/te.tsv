@@ -6240,3 +6240,24 @@ export.summary	Low	తక్కువ
 	Swap ADM Tracks…	Swap ADM Tracks…
 	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
 	{n} tracks, {m} objects	{n} tracks, {m} objects
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	ఉపశీర్షికలు సక్రియ సీక్వెన్స్‌కు వెళ్తాయి. ట్రాన్స్‌క్రిప్ట్ లేదా oEmbed ఫైల్‌కు ఒక అంశం అవసరం.
+	Imported ({provider}).	దిగుమతి చేయబడింది ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (అంశం {item}): {provider}, సవరణ {revision}, {file}
+	Add to selection	ఎంపికకు జోడించు
+	Area selection	ప్రాంత ఎంపిక
+	Combination	కలయిక
+	Deselect	ఎంపికను తొలగించు
+	Multi-button gesture	బహుళ-బటన్ సంజ్ఞ
+	On release	విడుదల చేసినప్పుడు
+	Rocker	రాకర్ సంజ్ఞ
+	Wheel	చక్రం
+	Wheel down	చక్రం క్రిందికి
+	Wheel left	చక్రం ఎడమకు
+	Wheel right	చక్రం కుడికి
+	Wheel up	చక్రం పైకి
+	after {gesture}	{gesture} తర్వాత
+	area	ప్రాంతం
+	gesture	సంజ్ఞ
+	rocker	రాకర్
+	selection	ఎంపిక
+	Goal	లక్ష్యం

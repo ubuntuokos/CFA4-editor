@@ -6279,3 +6279,24 @@ export.summary	Low	düşük
 	Swap ADM Tracks…	ADM izlerini değiştir…
 	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
 	{n} tracks, {m} objects	{n} iz, {m} nesne
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Altyazılar etkin sekansta yer alır. Transkript veya oEmbed dosyası bir öğe gerektirir.
+	Imported ({provider}).	İçe aktarıldı ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (öğe {item}): {provider}, revizyon {revision}, {file}
+	Add to selection	Seçime ekle
+	Area selection	Alan seçimi
+	Combination	Kombinasyon
+	Deselect	Seçimi kaldır
+	Multi-button gesture	Çok düğmeli hareket
+	On release	Bırakıldığında
+	Rocker	Tahterevalli hareketi
+	Wheel	Tekerlek
+	Wheel down	Tekerlek aşağı
+	Wheel left	Tekerlek sola
+	Wheel right	Tekerlek sağa
+	Wheel up	Tekerlek yukarı
+	after {gesture}	{gesture} sonrası
+	area	alan
+	gesture	hareket
+	rocker	tahterevalli
+	selection	seçim
+	Goal	Hedef

@@ -6278,3 +6278,24 @@ export.summary	Low	niska
 	Swap ADM Tracks…	Zamień ścieżki ADM…
 	Swapped ({n} objects moved): {file}	Zamieniono (przeniesiono obiektów: {n}): {file}
 	{n} tracks, {m} objects	Ścieżek: {n}, obiektów: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Napisy trafiają do aktywnej sekwencji. Plik transkrypcji lub oEmbed wymaga elementu.
+	Imported ({provider}).	Zaimportowano ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (element {item}): {provider}, wersja {revision}, {file}
+	Add to selection	Dodaj do zaznaczenia
+	Area selection	Zaznaczenie obszaru
+	Combination	Kombinacja
+	Deselect	Odznacz
+	Multi-button gesture	Gest wieloprzyciskowy
+	On release	Przy zwolnieniu
+	Rocker	Kołyska
+	Wheel	Kółko
+	Wheel down	Kółko w dół
+	Wheel left	Kółko w lewo
+	Wheel right	Kółko w prawo
+	Wheel up	Kółko w górę
+	after {gesture}	po {gesture}
+	area	obszar
+	gesture	gest
+	rocker	kołyska
+	selection	zaznaczenie
+	Goal	Cel

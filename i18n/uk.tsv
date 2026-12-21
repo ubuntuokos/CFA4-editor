@@ -6261,3 +6261,24 @@
 	Swap ADM Tracks…	Поміняти доріжки ADM…
 	Swapped ({n} objects moved): {file}	Замінено (переміщено об’єктів: {n}): {file}
 	{n} tracks, {m} objects	Доріжок: {n}, об’єктів: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитри додаються до активної секвенції. Файл транскрипції або oEmbed потребує елемент.
+	Imported ({provider}).	Імпортовано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (елемент {item}): {provider}, ревізія {revision}, {file}
+	Add to selection	Додати до виділення
+	Area selection	Виділення області
+	Combination	Комбінація
+	Deselect	Зняти виділення
+	Multi-button gesture	Багатокнопковий жест
+	On release	При відпусканні
+	Rocker	Гойдалка
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо вліво
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вгору
+	after {gesture}	після {gesture}
+	area	область
+	gesture	жест
+	rocker	гойдалка
+	selection	виділення
+	Goal	Мета

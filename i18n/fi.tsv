@@ -6280,3 +6280,24 @@ export.summary	Low	matala
 	Swap ADM Tracks…	Vaihda ADM-raidat…
 	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
 	{n} tracks, {m} objects	{n} raitaa, {m} objektia
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Tekstitykset menevät aktiiviseen sekvenssiin. Litterointi- tai oEmbed-tiedosto tarvitsee kohteen.
+	Imported ({provider}).	Tuotu ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (kohde {item}): {provider}, versio {revision}, {file}
+	Add to selection	Lisää valintaan
+	Area selection	Aluevalinta
+	Combination	Yhdistelmä
+	Deselect	Poista valinta
+	Multi-button gesture	Monipainike-ele
+	On release	Vapautettaessa
+	Rocker	Keinuele
+	Wheel	Rulla
+	Wheel down	Rulla alas
+	Wheel left	Rulla vasemmalle
+	Wheel right	Rulla oikealle
+	Wheel up	Rulla ylös
+	after {gesture}	{gesture} jälkeen
+	area	alue
+	gesture	ele
+	rocker	keinu
+	selection	valinta
+	Goal	Tavoite

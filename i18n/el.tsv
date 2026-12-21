@@ -6280,3 +6280,24 @@ export.summary	Low	χαμηλή
 	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
 	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
 	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Οι υπότιτλοι μεταφέρονται στην ενεργή ακολουθία. Ένα αρχείο απομαγνητοφώνησης ή oEmbed απαιτεί στοιχείο.
+	Imported ({provider}).	Εισήχθη ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (στοιχείο {item}): {provider}, αναθεώρηση {revision}, {file}
+	Add to selection	Προσθήκη στην επιλογή
+	Area selection	Επιλογή περιοχής
+	Combination	Συνδυασμός
+	Deselect	Αποεπιλογή
+	Multi-button gesture	Κίνηση πολλών κουμπιών
+	On release	Κατά την απελευθέρωση
+	Rocker	Ταλάντωση
+	Wheel	Τροχός
+	Wheel down	Τροχός κάτω
+	Wheel left	Τροχός αριστερά
+	Wheel right	Τροχός δεξιά
+	Wheel up	Τροχός πάνω
+	after {gesture}	μετά από {gesture}
+	area	περιοχή
+	gesture	κίνηση
+	rocker	ταλάντωση
+	selection	επιλογή
+	Goal	Στόχος

@@ -6278,3 +6278,24 @@ export.summary	Low	nízká
 	Swap ADM Tracks…	Vyměnit stopy ADM…
 	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
 	{n} tracks, {m} objects	Stop: {n}, objektů: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Titulky se vloží do aktivní sekvence. Soubor s přepisem nebo oEmbed vyžaduje položku.
+	Imported ({provider}).	Importováno ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (položka {item}): {provider}, revize {revision}, {file}
+	Add to selection	Přidat do výběru
+	Area selection	Výběr oblasti
+	Combination	Kombinace
+	Deselect	Zrušit výběr
+	Multi-button gesture	Víceklávesové gesto
+	On release	Při uvolnění
+	Rocker	Kolébka
+	Wheel	Kolečko
+	Wheel down	Kolečko dolů
+	Wheel left	Kolečko doleva
+	Wheel right	Kolečko doprava
+	Wheel up	Kolečko nahoru
+	after {gesture}	po {gesture}
+	area	oblast
+	gesture	gesto
+	rocker	kolébka
+	selection	výběr
+	Goal	Cíl

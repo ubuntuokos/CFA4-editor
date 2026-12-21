@@ -6280,3 +6280,24 @@ export.summary	Low	төмен
 	Swap ADM Tracks…	ADM тректерін алмастыру…
 	Swapped ({n} objects moved): {file}	Алмастырылды ({n} нысан жылжытылды): {file}
 	{n} tracks, {m} objects	{n} трек, {m} нысан
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитрлер белсенді тізбекке қосылады. Транскрипт немесе oEmbed файлына элемент қажет.
+	Imported ({provider}).	Импортталды ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} ({item}-элемент): {provider}, {revision}-нұсқа, {file}
+	Add to selection	Таңдауға қосу
+	Area selection	Аймақты таңдау
+	Combination	Комбинация
+	Deselect	Таңдауды алып тастау
+	Multi-button gesture	Көп батырмалы қимыл
+	On release	Босатқанда
+	Rocker	Ауыспалы қимыл
+	Wheel	Дөңгелек
+	Wheel down	Дөңгелек төмен
+	Wheel left	Дөңгелек солға
+	Wheel right	Дөңгелек оңға
+	Wheel up	Дөңгелек жоғары
+	after {gesture}	{gesture} кейін
+	area	аймақ
+	gesture	қимыл
+	rocker	ауысу
+	selection	таңдау
+	Goal	Мақсат

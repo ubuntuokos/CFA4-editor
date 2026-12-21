@@ -6278,3 +6278,24 @@
 	Swap ADM Tracks…	Scambia tracce ADM…
 	Swapped ({n} objects moved): {file}	Scambiato ({n} oggetti spostati): {file}
 	{n} tracks, {m} objects	{n} tracce, {m} oggetti
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	I sottotitoli vengono inseriti nella sequenza attiva. Un file di trascrizione o oEmbed richiede un elemento.
+	Imported ({provider}).	Importato ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elemento {item}): {provider}, revisione {revision}, {file}
+	Add to selection	Aggiungi alla selezione
+	Area selection	Selezione zona
+	Combination	Combinazione
+	Deselect	Deseleziona
+	Multi-button gesture	Gesto multipulsante
+	On release	Al rilascio
+	Rocker	Bascula
+	Wheel	Rotella
+	Wheel down	Rotella giù
+	Wheel left	Rotella sinistra
+	Wheel right	Rotella destra
+	Wheel up	Rotella su
+	after {gesture}	dopo {gesture}
+	area	zona
+	gesture	gesto
+	rocker	bascula
+	selection	selezione
+	Goal	Obiettivo

@@ -6272,3 +6272,24 @@
 	Swap ADM Tracks…	ADM 트랙 바꾸기…
 	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
 	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	자막은 활성 시퀀스로 들어갑니다. 대본 또는 oEmbed 파일에는 항목이 필요합니다.
+	Imported ({provider}).	가져왔습니다 ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (항목 {item}): {provider}, 리비전 {revision}, {file}
+	Add to selection	선택에 추가
+	Area selection	영역 선택
+	Combination	조합
+	Deselect	선택 해제
+	Multi-button gesture	다중 버튼 제스처
+	On release	놓을 때
+	Rocker	로커
+	Wheel	휠
+	Wheel down	휠 아래로
+	Wheel left	휠 왼쪽으로
+	Wheel right	휠 오른쪽으로
+	Wheel up	휠 위로
+	after {gesture}	{gesture} 후
+	area	영역
+	gesture	제스처
+	rocker	로커
+	selection	선택
+	Goal	목표

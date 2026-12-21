@@ -6287,3 +6287,24 @@
 	Swap ADM Tracks…	ADMトラックを入れ替え…
 	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
 	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕はアクティブなシーケンスに追加されます。文字起こしまたは oEmbed ファイルには項目が必要です。
+	Imported ({provider}).	インポートしました ({provider})。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (項目 {item}): {provider}、リビジョン {revision}、{file}
+	Add to selection	選択に追加
+	Area selection	範囲選択
+	Combination	組み合わせ
+	Deselect	選択解除
+	Multi-button gesture	複数ボタンジェスチャー
+	On release	離したとき
+	Rocker	ロッカー
+	Wheel	ホイール
+	Wheel down	ホイール下
+	Wheel left	ホイール左
+	Wheel right	ホイール右
+	Wheel up	ホイール上
+	after {gesture}	{gesture} の後
+	area	範囲
+	gesture	ジェスチャー
+	rocker	ロッカー
+	selection	選択
+	Goal	目標

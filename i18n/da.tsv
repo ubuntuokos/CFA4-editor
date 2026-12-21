@@ -6280,3 +6280,24 @@ export.summary	Low	lav
 	Swap ADM Tracks…	Byt ADM-spor…
 	Swapped ({n} objects moved): {file}	Byttet ({n} objekter flyttet): {file}
 	{n} tracks, {m} objects	{n} spor, {m} objekter
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertekster går til den aktive sekvens. En transskriptions- eller oEmbed-fil kræver et element.
+	Imported ({provider}).	Importeret ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (element {item}): {provider}, revision {revision}, {file}
+	Add to selection	Tilføj til markering
+	Area selection	Områdemarkering
+	Combination	Kombination
+	Deselect	Fravælg
+	Multi-button gesture	Flerknapsbevægelse
+	On release	Ved slip
+	Rocker	Vippebevægelse
+	Wheel	Hjul
+	Wheel down	Hjul ned
+	Wheel left	Hjul til venstre
+	Wheel right	Hjul til højre
+	Wheel up	Hjul op
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	bevægelse
+	rocker	vippe
+	selection	markering
+	Goal	Mål

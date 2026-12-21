@@ -6280,3 +6280,24 @@ export.summary	Low	madal
 	Swap ADM Tracks…	Vaheta ADM-i radu…
 	Swapped ({n} objects moved): {file}	Vahetatud ({n} objekti teisaldatud): {file}
 	{n} tracks, {m} objects	{n} rada, {m} objekti
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Subtiitrid lisatakse aktiivsesse jadasse. Transkriptsiooni- või oEmbed-fail vajab üksust.
+	Imported ({provider}).	Imporditud ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (üksus {item}): {provider}, versioon {revision}, {file}
+	Add to selection	Lisa valikusse
+	Area selection	Ala valik
+	Combination	Kombinatsioon
+	Deselect	Tühista valik
+	Multi-button gesture	Mitme nupu žest
+	On release	Vabastamisel
+	Rocker	Kiikžest
+	Wheel	Rullik
+	Wheel down	Rullik alla
+	Wheel left	Rullik vasakule
+	Wheel right	Rullik paremale
+	Wheel up	Rullik üles
+	after {gesture}	pärast {gesture}
+	area	ala
+	gesture	žest
+	rocker	kiik
+	selection	valik
+	Goal	Eesmärk

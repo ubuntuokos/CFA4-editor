@@ -6261,3 +6261,24 @@
 	Swap ADM Tracks…	Поменять дорожки ADM…
 	Swapped ({n} objects moved): {file}	Заменено (перемещено объектов: {n}): {file}
 	{n} tracks, {m} objects	Дорожек: {n}, объектов: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитры добавляются в активную секвенцию. Для файла транскрипции или oEmbed требуется элемент.
+	Imported ({provider}).	Импортировано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (элемент {item}): {provider}, ревизия {revision}, {file}
+	Add to selection	Добавить к выделению
+	Area selection	Выделение области
+	Combination	Комбинация
+	Deselect	Снять выделение
+	Multi-button gesture	Многокнопочный жест
+	On release	При отпускании
+	Rocker	Качание
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо влево
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вверх
+	after {gesture}	после {gesture}
+	area	область
+	gesture	жест
+	rocker	качание
+	selection	выделение
+	Goal	Цель

@@ -6280,3 +6280,24 @@ export.summary	Low	låg
 	Swap ADM Tracks…	Byt ADM-spår…
 	Swapped ({n} objects moved): {file}	Bytt ({n} objekt flyttade): {file}
 	{n} tracks, {m} objects	{n} spår, {m} objekt
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertexter går till den aktiva sekvensen. En transkriptions- eller oEmbed-fil kräver ett objekt.
+	Imported ({provider}).	Importerat ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (objekt {item}): {provider}, revision {revision}, {file}
+	Add to selection	Lägg till i markering
+	Area selection	Områdesmarkering
+	Combination	Kombination
+	Deselect	Avmarkera
+	Multi-button gesture	Flerknappsgest
+	On release	Vid släpp
+	Rocker	Vippgest
+	Wheel	Hjul
+	Wheel down	Hjul nedåt
+	Wheel left	Hjul åt vänster
+	Wheel right	Hjul åt höger
+	Wheel up	Hjul uppåt
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	gest
+	rocker	vipp
+	selection	markering
+	Goal	Mål
