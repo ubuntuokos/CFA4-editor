@@ -39,6 +39,7 @@ Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → 
 - Importpanel a `python/cfa4_qt/`-ban (R5.7), SRT, VTT, átirat-JSON, oEmbed-JSON **fájlból**; `ExternalRecord` `UserFile` eredettel, az F1 `repair_external` szabályaival (csak engedélyezett mezők, https-URL).
 - Parancsok a motorban (minden parancs; id, címke, menüút, paraméterek), `cfa4-cli serve` felett, automation-id minden widgethez; fordítások az `i18n/*.tsv`-be (R5.8, R1.10: csak a saját sorok).
 - Tesztek: Qt6 valódi motoros teszt, hálózat nélkül; hibás/ellenséges bemenet (R2.4) regressziós tesztekkel.
+- **Bemeneti korlátok** (DP-17, Horváth István, 2026-12-13 20:43; ellenőrizve a `main` `05dcbbb` kódján, `crates/engine/src/external_import.rs`): egy fájl legfeljebb 32 MiB (`MAX_FILE_BYTES = 32 << 20`, 27–28. sor); egy átirat legfeljebb 2 000 000 szó (`MAX_WORDS`, 30. sor); legfeljebb 256 beszélő (`MAX_SPEAKERS`, 32. sor); egy szó `start` és `end` ideje 0 és 10⁶ másodperc között, a határokat beleértve (`MAX_SECONDS = 1.0e6`, 34. és 137. sor). oEmbed-JSON csak `version == "1.0"` és érvényes `type` mellett fogadható el; az érvényes `type` a kódban `photo`, `video`, `link` vagy `rich` (114–120. sor).
 - **Ütközés-jelzés:** a Qt GUI nem blokkoló tesztjei ma pirosak (egui-paritás); az F4 új tesztjei ezektől függetlenek legyenek.
 
 ## 6. F5 – S1 és engedélyes letöltés
@@ -65,7 +66,7 @@ Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → 
 Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NYELV-CSOMAGOLAS-ELLENORZES-2026-12-19.md` (N-1, N-2/1, N-3, C-1, C-3).
 
 **10.1 Fordítás (N-1, N-2/1).** Minden Qt-t érintő lépés (F3.5, F4-Qt, F5 importpanel és szolgáltatóválasztó, F6) átvételi feltétele:
-- az új `tr()`/`fmt()`/`N_()` szövegek **mind a 31 kész katalógusban** és a magyarban megvannak ugyanabban a PR-ban (`python/tests/test_qt_translations.py`: a magyar 100%, a többi legalább 98%);
+- az új `tr()`/`fmt()`/`N_()` szövegek **mind a 32 teljes katalógusban** (`i18n/<nyelv>.tsv`, plusz brit eltérésnél `en-gb.tsv`) **100%-on** megvannak ugyanabban a PR-ban (`python/tests/test_i18n_complete.py` kapuval: 100%, nincs 98%-os engedmény, angol forrásmásolat elutasítva, helyőrző- és brit helyesírás-ellenőrzés, az `i18n/required/baseline-missing.json` küszöb csak csökkenhet; István döntése, 2026-12-21);
 - csak a saját sorok, a fájl végére (R1.10);
 - a motor soha nem ad angol mondatot a felhasználónak szánt mezőben: a „mi hagyja el a gépet” és hasonló mezők **kódok** (`url`, `ip`, `user_agent`), a Qt fordított mondatot mutat (az F3.5-ben megvalósítva).
 
