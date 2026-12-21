@@ -93,6 +93,7 @@ cfa4-canopus = { path = "crates/canopus" }
 cfa4-theora = { path = "crates/theora" }
 cfa4-sstp = { path = "crates/sstp" }
 cfa4-evc = { path = "crates/evc" }
+cfa4-ac4 = { path = "crates/ac4" }
 cfa4-cavs = { path = "crates/cavs" }
 cfa4-avs2 = { path = "crates/avs2" }
 cfa4-avs3 = { path = "crates/avs3" }

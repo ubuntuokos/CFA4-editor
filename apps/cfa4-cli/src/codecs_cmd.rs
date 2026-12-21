@@ -215,6 +215,13 @@ static ROWS: &[Row] = &[
     audio("Speex", &["speex"], Ported, Sw("Ogg Speex"), NoEnc),
     audio("TTA (True Audio)", &["tta"], Ported, Sw(""), NoEnc),
     audio("WavPack", &["wavpack"], Ported, Sw(""), NoEnc),
+    audio(
+        "Dolby AC-4",
+        &["ac4"],
+        Ported,
+        Detect("decoder crate only (library API): SIMPLE mono / stereo ASF; no A-SPX, A-CPL, SSF, immersive channel modes"),
+        NoEnc,
+    ),
     audio("Monkey's Audio (APE)", &["ape"], Ported, Sw(""), NoEnc),
     audio("NTT TwinVQ, Voxware MetaSound", &["twinvq"], Ported, Sw("in .vqf, .vql, .vqe and WAV (0x0075) files"), NoEnc),
     audio("Nintendo DSP ADPCM / PCM streams", &["nstream"], Ported, Sw("in .brstm, .bfstm and .bcstm files"), NoEnc),
