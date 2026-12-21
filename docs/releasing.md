@@ -125,13 +125,13 @@ After packaging, the job prints the `.deb`'s metadata and contents, runs `ldd` o
 runs each AppImage with `--version`.
 
 **AppImage updates.** Each AppImage embeds update information,
-`gh-releases-zsync|ubuntuokos|CinemaFundArchitecture4|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
+`gh-releases-zsync|ubuntuokos|CFA4-editor|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
 `appimagetool` writes the matching `.zsync` beside it (the job installs `zsync` for
 `zsyncmake`). [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) and
 AppImageLauncher then fetch only the changed blocks from the newest published (non-pre-release)
 release. The job checks both with `--appimage-updateinformation` and `test -s`.
 
-**Flatpak.** The `flatpak` jobs (x86_64 on `ubuntu-24.04`, aarch64 on `ubuntu-24.04-arm`) run
+**Flatpak.** The `flatpak` job (x86_64 on `ubuntu-24.04`) runs
 `packaging/linux/flatpak-bundle.sh` on the Linux job's tarball: it installs the binaries with
 `packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml` into a single-file bundle,
 `cfa4-<v>-linux-<arch>.flatpak` (no Rust build, so it takes a minute), then installs it and
