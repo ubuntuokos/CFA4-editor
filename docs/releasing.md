@@ -42,10 +42,8 @@ their artifacts to the run, and the draft-release job is skipped.
 | Platform | Artifacts | Built on |
 |---|---|---|
 | Linux x86_64 | `cfa4-<v>-linux-x86_64.{AppImage,deb,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `cfa4-<v>-linux-aarch64.{AppImage,deb,tar.gz}` | `ubuntu-22.04-arm` |
-| Linux riscv64 | `cfa4-<v>-linux-riscv64.tar.gz` | `ubuntu-24.04`, cross-compiled (glibc 2.39+; CLI smoke-tested under QEMU) |
-| AppImage updates | `cfa4-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImage |
-| Flatpak | `cfa4-<v>-linux-x86_64.flatpak`, `cfa4-<v>-linux-aarch64.flatpak` | `ubuntu-24.04`, `ubuntu-24.04-arm` (repackaged Linux tarball) |
+| AppImage updates | `cfa4-<v>-linux-x86_64.AppImage.zsync` | with the AppImage |
+| Flatpak | `cfa4-<v>-linux-x86_64.flatpak` | `ubuntu-24.04` (repackaged Linux tarball) |
 
 `cfa4 --version` and `cfa4-cli --version` print the version from `Cargo.toml`.
 
