@@ -56,6 +56,7 @@ pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
+pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -1735,6 +1736,8 @@ mod human_only_tests;
 mod image_sequence_tests;
 #[cfg(test)]
 mod individual_selection_tests;
+#[cfg(test)]
+mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]
