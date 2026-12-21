@@ -6264,3 +6264,19 @@ export.summary	Low	låg
 	Short password: use at least 12 characters.	Kort lösenord: använd minst 12 tecken.
 	Enter a password.	Ange ett lösenord.
 	The passwords do not match.	Lösenorden stämmer inte överens.
+	Import pack…	Importera paket…
+	Open a recipe folder first; the pack is unpacked into it.	Öppna först en receptmapp; paketet packas upp i den.
+	{n} files unpacked into {dest}.	{n} filer uppackade i {dest}.
+	Background Replace	Byt bakgrund
+	Replacement Layer	Ersättningslager
+	ADM file:	ADM-fil:
+	Choose an output file other than the source.	Välj en utdatafil som skiljer sig från källan.
+	Choose two different tracks.	Välj två olika spår.
+	First track:	Första spåret:
+	Objects (track: UID, format, pack):	Objekt (spår: UID, format, paket):
+	Output file:	Utdatafil:
+	Second track:	Andra spåret:
+	Swap ADM Tracks	Byt ADM-spår
+	Swap ADM Tracks…	Byt ADM-spår…
+	Swapped ({n} objects moved): {file}	Bytt ({n} objekt flyttade): {file}
+	{n} tracks, {m} objects	{n} spår, {m} objekt

@@ -6264,3 +6264,19 @@ export.summary	Low	χαμηλή
 	Short password: use at least 12 characters.	Σύντομος κωδικός: χρησιμοποιήστε τουλάχιστον 12 χαρακτήρες.
 	Enter a password.	Εισαγάγετε έναν κωδικό πρόσβασης.
 	The passwords do not match.	Οι κωδικοί δεν ταιριάζουν.
+	Import pack…	Εισαγωγή πακέτου…
+	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
+	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.
+	Background Replace	Αντικατάσταση φόντου
+	Replacement Layer	Επίπεδο αντικατάστασης
+	ADM file:	Αρχείο ADM:
+	Choose an output file other than the source.	Επιλέξτε αρχείο εξόδου διαφορετικό από την πηγή.
+	Choose two different tracks.	Επιλέξτε δύο διαφορετικά κομμάτια.
+	First track:	Πρώτο κομμάτι:
+	Objects (track: UID, format, pack):	Αντικείμενα (κομμάτι: UID, μορφή, πακέτο):
+	Output file:	Αρχείο εξόδου:
+	Second track:	Δεύτερο κομμάτι:
+	Swap ADM Tracks	Εναλλαγή κομματιών ADM
+	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
+	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
+	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα

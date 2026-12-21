@@ -6268,3 +6268,19 @@
 	Short password: use at least 12 characters.	Mot de passe court : utilisez au moins 12 caractères.
 	Enter a password.	Saisissez un mot de passe.
 	The passwords do not match.	Les mots de passe ne correspondent pas.
+	Import pack…	Importer un pack…
+	Open a recipe folder first; the pack is unpacked into it.	Ouvrez d’abord un dossier de recettes ; le pack y est décompressé.
+	{n} files unpacked into {dest}.	{n} fichiers décompressés dans {dest}.
+	Background Replace	Remplacement d'arrière-plan
+	Replacement Layer	Calque de remplacement
+	ADM file:	Fichier ADM :
+	Choose an output file other than the source.	Choisissez un fichier de sortie différent de la source.
+	Choose two different tracks.	Choisissez deux pistes différentes.
+	First track:	Première piste :
+	Objects (track: UID, format, pack):	Objets (piste : UID, format, pack) :
+	Output file:	Fichier de sortie :
+	Second track:	Deuxième piste :
+	Swap ADM Tracks	Échanger les pistes ADM
+	Swap ADM Tracks…	Échanger les pistes ADM…
+	Swapped ({n} objects moved): {file}	Échangé ({n} objets déplacés) : {file}
+	{n} tracks, {m} objects	{n} pistes, {m} objets

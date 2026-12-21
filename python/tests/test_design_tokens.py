@@ -129,6 +129,7 @@ def test_parity_style_sheets_are_unchanged(kind: str) -> None:
 MIGRATED_PANELS = (
     "panels/timeline.py", "panels/project.py", "panels/media_browser.py", "panels/info.py",
     "panels/mixer.py", "panels/meters.py", "panels/lumetri.py", "panels/fx_editor.py", "panels/scopes.py",
+    "panels/credits_workspace.py", "panels/dcp_validation.py", "panels/smart_export.py", "panels/export_preview.py",
 )
 LITERAL_COLOUR = re.compile(
     r"""["']\#[0-9a-fA-F]{3,8}["']"""  # "#rrggbb"

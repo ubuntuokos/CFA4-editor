@@ -6265,3 +6265,19 @@ export.summary	Low	ниско
 	Short password: use at least 12 characters.	Къса парола: използвайте поне 12 знака.
 	Enter a password.	Въведете парола.
 	The passwords do not match.	Паролите не съвпадат.
+	Import pack…	Импортиране на пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Първо отворете папка с рецепти; пакетът се разархивира в нея.
+	{n} files unpacked into {dest}.	{n} файла са разархивирани в {dest}.
+	Background Replace	Замяна на фона
+	Replacement Layer	Заместващ слой
+	ADM file:	ADM файл:
+	Choose an output file other than the source.	Изберете изходен файл, различен от източника.
+	Choose two different tracks.	Изберете две различни писти.
+	First track:	Първа писта:
+	Objects (track: UID, format, pack):	Обекти (писта: UID, формат, пакет):
+	Output file:	Изходен файл:
+	Second track:	Втора писта:
+	Swap ADM Tracks	Размяна на ADM писти
+	Swap ADM Tracks…	Размяна на ADM писти…
+	Swapped ({n} objects moved): {file}	Разменено ({n} обекта преместени): {file}
+	{n} tracks, {m} objects	{n} писти, {m} обекта

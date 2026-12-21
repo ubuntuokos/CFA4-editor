@@ -6264,3 +6264,19 @@ export.summary	Low	төмен
 	Short password: use at least 12 characters.	Қысқа құпиясөз: кемінде 12 таңба қолданыңыз.
 	Enter a password.	Құпиясөзді енгізіңіз.
 	The passwords do not match.	Құпиясөздер сәйкес келмейді.
+	Import pack…	Пакетті импорттау…
+	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
+	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.
+	Background Replace	Фонды ауыстыру
+	Replacement Layer	Алмастыру қабаты
+	ADM file:	ADM файлы:
+	Choose an output file other than the source.	Көзден басқа шығыс файлын таңдаңыз.
+	Choose two different tracks.	Екі түрлі трек таңдаңыз.
+	First track:	Бірінші трек:
+	Objects (track: UID, format, pack):	Нысандар (трек: UID, пішім, пакет):
+	Output file:	Шығыс файлы:
+	Second track:	Екінші трек:
+	Swap ADM Tracks	ADM тректерін алмастыру
+	Swap ADM Tracks…	ADM тректерін алмастыру…
+	Swapped ({n} objects moved): {file}	Алмастырылды ({n} нысан жылжытылды): {file}
+	{n} tracks, {m} objects	{n} трек, {m} нысан

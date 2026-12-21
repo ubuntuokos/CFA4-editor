@@ -6264,3 +6264,19 @@ export.summary	Low	matala
 	Short password: use at least 12 characters.	Lyhyt salasana: käytä vähintään 12 merkkiä.
 	Enter a password.	Anna salasana.
 	The passwords do not match.	Salasanat eivät täsmää.
+	Import pack…	Tuo paketti…
+	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
+	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
+	Background Replace	Taustan korvaus
+	Replacement Layer	Korvaava taso
+	ADM file:	ADM-tiedosto:
+	Choose an output file other than the source.	Valitse lähteestä poikkeava tulostiedosto.
+	Choose two different tracks.	Valitse kaksi eri raitaa.
+	First track:	Ensimmäinen raita:
+	Objects (track: UID, format, pack):	Objektit (raita: UID, muoto, paketti):
+	Output file:	Tulostiedosto:
+	Second track:	Toinen raita:
+	Swap ADM Tracks	Vaihda ADM-raidat
+	Swap ADM Tracks…	Vaihda ADM-raidat…
+	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
+	{n} tracks, {m} objects	{n} raitaa, {m} objektia

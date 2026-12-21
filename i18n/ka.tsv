@@ -6265,3 +6265,19 @@ export.summary	Low	დაბალი
 	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
 	Enter a password.	შეიყვანეთ პაროლი.
 	The passwords do not match.	პაროლები არ ემთხვევა.
+	Import pack…	პაკეტის იმპორტი…
+	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
+	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.
+	Background Replace	ფონის ჩანაცვლება
+	Replacement Layer	შემცვლელი ფენა
+	ADM file:	ADM ფაილი:
+	Choose an output file other than the source.	აირჩიეთ გამოსატანი ფაილი, რომელიც წყაროსგან განსხვავდება.
+	Choose two different tracks.	აირჩიეთ ორი განსხვავებული ტრეკი.
+	First track:	პირველი ტრეკი:
+	Objects (track: UID, format, pack):	ობიექტები (ტრეკი: UID, ფორმატი, პაკეტი):
+	Output file:	გამოსატანი ფაილი:
+	Second track:	მეორე ტრეკი:
+	Swap ADM Tracks	ADM ტრეკების გაცვლა
+	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
+	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
+	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი

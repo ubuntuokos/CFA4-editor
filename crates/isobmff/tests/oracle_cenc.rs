@@ -31,7 +31,7 @@ fn remux(src: &Path, enc: bool, faststart: bool) -> Vec<u8> {
         let mut cfg = TrackConfig::new(t.entries[0].clone(), t.timescale);
         cfg.edits = t.edits.clone();
         if enc {
-            cfg.encryption = Some(CencConfig { key: KEY, kid: KID, iv_seed: 0x0102_0304_0506_0708 });
+            cfg.encryption = Some(CencConfig::with_iv_seed(KEY, KID, 0x0102_0304_0506_0708));
         }
         map[i] = w.add_track(cfg).unwrap();
     }
@@ -105,7 +105,7 @@ fn pcm_and_the_fragmented_writer_refuse_encryption() {
     let cfg = |i: usize| {
         let t = &f.tracks[i];
         let mut c = TrackConfig::new(t.entries[0].clone(), t.timescale);
-        c.encryption = Some(CencConfig { key: KEY, kid: KID, iv_seed: 1 });
+        c.encryption = Some(CencConfig::with_iv_seed(KEY, KID, 1));
         c
     };
     let pcm = f.tracks.iter().position(|t| t.kind == TrackKind::Audio).unwrap();

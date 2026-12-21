@@ -6262,3 +6262,19 @@ export.summary	Low	низак
 	Short password: use at least 12 characters.	Кратка лозинка: употребите најмање 12 знакова.
 	Enter a password.	Унесите лозинку.
 	The passwords do not match.	Лозинке се не подударају.
+	Import pack…	Увези пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Прво отворите фасциклу са рецептима; пакет се распакује у њу.
+	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.
+	Background Replace	Замена позадине
+	Replacement Layer	Замењски слој
+	ADM file:	ADM датотека:
+	Choose an output file other than the source.	Изаберите излазну датотеку различиту од извора.
+	Choose two different tracks.	Изаберите две различите нумере.
+	First track:	Прва нумера:
+	Objects (track: UID, format, pack):	Објекти (нумера: UID, формат, пакет):
+	Output file:	Излазна датотека:
+	Second track:	Друга нумера:
+	Swap ADM Tracks	Замени ADM нумере
+	Swap ADM Tracks…	Замени ADM нумере…
+	Swapped ({n} objects moved): {file}	Замењено (премештено објеката: {n}): {file}
+	{n} tracks, {m} objects	Нумера: {n}, објеката: {m}

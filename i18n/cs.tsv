@@ -6262,3 +6262,19 @@ export.summary	Low	nízká
 	Short password: use at least 12 characters.	Krátké heslo: použijte alespoň 12 znaků.
 	Enter a password.	Zadejte heslo.
 	The passwords do not match.	Hesla se neshodují.
+	Import pack…	Importovat balíček…
+	Open a recipe folder first; the pack is unpacked into it.	Nejdřív otevřete složku s recepty; balíček se rozbalí do ní.
+	{n} files unpacked into {dest}.	Rozbaleno souborů: {n} do {dest}.
+	Background Replace	Výměna pozadí
+	Replacement Layer	Náhradní vrstva
+	ADM file:	Soubor ADM:
+	Choose an output file other than the source.	Vyberte výstupní soubor odlišný od zdroje.
+	Choose two different tracks.	Vyberte dvě různé stopy.
+	First track:	První stopa:
+	Objects (track: UID, format, pack):	Objekty (stopa: UID, formát, balík):
+	Output file:	Výstupní soubor:
+	Second track:	Druhá stopa:
+	Swap ADM Tracks	Vyměnit stopy ADM
+	Swap ADM Tracks…	Vyměnit stopy ADM…
+	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
+	{n} tracks, {m} objects	Stop: {n}, objektů: {m}

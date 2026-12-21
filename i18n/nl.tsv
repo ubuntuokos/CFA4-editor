@@ -6262,3 +6262,19 @@ export.summary	Low	laag
 	Short password: use at least 12 characters.	Kort wachtwoord: gebruik minstens 12 tekens.
 	Enter a password.	Voer een wachtwoord in.
 	The passwords do not match.	De wachtwoorden komen niet overeen.
+	Import pack…	Pakket importeren…
+	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
+	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Background Replace	Achtergrond vervangen
+	Replacement Layer	Vervangende laag
+	ADM file:	ADM-bestand:
+	Choose an output file other than the source.	Kies een uitvoerbestand dat verschilt van de bron.
+	Choose two different tracks.	Kies twee verschillende sporen.
+	First track:	Eerste spoor:
+	Objects (track: UID, format, pack):	Objecten (spoor: UID, formaat, pakket):
+	Output file:	Uitvoerbestand:
+	Second track:	Tweede spoor:
+	Swap ADM Tracks	ADM-sporen verwisselen
+	Swap ADM Tracks…	ADM-sporen verwisselen…
+	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
+	{n} tracks, {m} objects	{n} sporen, {m} objecten

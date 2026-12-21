@@ -188,6 +188,7 @@ graph LR
 | `cfa4-engine/aaf_omf.rs` | `cfa4-export` | `ExportSettings`, `Format`, `OutputSink`, `export` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/adm_swap.rs` | `cfa4-media` | `adm` |
 | `cfa4-engine/as02_import.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/as02_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/atrac_convert.rs` | `cfa4-export` | `Progress`, `Report`, `write_wav` |

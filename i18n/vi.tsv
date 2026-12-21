@@ -6262,3 +6262,19 @@ export.summary	Low	thấp
 	Short password: use at least 12 characters.	Mật khẩu ngắn: hãy dùng ít nhất 12 ký tự.
 	Enter a password.	Hãy nhập mật khẩu.
 	The passwords do not match.	Hai mật khẩu không khớp.
+	Import pack…	Nhập gói…
+	Open a recipe folder first; the pack is unpacked into it.	Hãy mở thư mục công thức trước; gói sẽ được giải nén vào đó.
+	{n} files unpacked into {dest}.	Đã giải nén {n} tệp vào {dest}.
+	Background Replace	Thay nền
+	Replacement Layer	Lớp thay thế
+	ADM file:	Tệp ADM:
+	Choose an output file other than the source.	Chọn tệp đầu ra khác với nguồn.
+	Choose two different tracks.	Chọn hai rãnh khác nhau.
+	First track:	Rãnh thứ nhất:
+	Objects (track: UID, format, pack):	Đối tượng (rãnh: UID, định dạng, gói):
+	Output file:	Tệp đầu ra:
+	Second track:	Rãnh thứ hai:
+	Swap ADM Tracks	Hoán đổi rãnh ADM
+	Swap ADM Tracks…	Hoán đổi rãnh ADM…
+	Swapped ({n} objects moved): {file}	Đã hoán đổi (đã chuyển {n} đối tượng): {file}
+	{n} tracks, {m} objects	{n} rãnh, {m} đối tượng

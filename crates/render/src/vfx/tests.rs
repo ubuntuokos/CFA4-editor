@@ -71,6 +71,7 @@ const NEW_IDS: &[&str] = &[
     "channel_blur",
     "compound_blur",
     "background_blur",
+    "background_replace",
     "focus_blur",
     "rack_focus",
     "quick_glitch",
@@ -643,6 +644,85 @@ fn background_blur_keeps_the_matte_sharp_and_blurs_the_rest() {
     let c2 = FxCtx { env: Some(&tiny), ..cx() };
     set(&mut e, "layer", ParamValue::Choice(1));
     let _ = run("background_blur", &e, &pic, &c2);
+}
+
+#[test]
+fn background_replace_puts_the_other_track_behind_the_matte() {
+    struct Env(Vec<Image>);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            self.0.get(i).cloned()
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // track 1: foreground matte (left half opaque); track 2: a flat green replacement
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let green = solid(64, 64, [0.0, 1.0, 0.0]);
+    let env = Env(vec![matte, green.clone()]);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = picture(64, 64);
+    let mut e = inst("background_replace");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    setf(&mut e, "feather", 0.0);
+    let o = run("background_replace", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(8, 32)[k], pic.get(8, 32)[k], 1e-4)), "foreground changed");
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], green.get(56, 32)[k], 1e-4)), "background not replaced {:?}", o.get(56, 32));
+    // Invert Matte swaps the roles
+    set(&mut e, "invert", ParamValue::Bool(true));
+    let o = run("background_replace", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], pic.get(56, 32)[k], 1e-4)));
+    assert!((0..4).all(|k| close(o.get(8, 32)[k], green.get(8, 32)[k], 1e-4)));
+    // a missing matte or replacement track leaves the picture alone
+    set(&mut e, "replacement", ParamValue::Choice(0));
+    assert!(max_diff(&run("background_replace", &e, &pic, &c), &pic) == 0.0);
+    set(&mut e, "replacement", ParamValue::Choice(5));
+    assert!(max_diff(&run("background_replace", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: a 1x1 matte and a 1x1 replacement plane must not panic
+    let tiny = Env(vec![Image::new(1, 1), Image::new(1, 1)]);
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    let _ = run("background_replace", &e, &pic, &c2);
 }
 
 #[test]

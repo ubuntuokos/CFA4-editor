@@ -6265,3 +6265,19 @@ export.summary	Low	žema
 	Short password: use at least 12 characters.	Trumpas slaptažodis: naudokite bent 12 simbolių.
 	Enter a password.	Įveskite slaptažodį.
 	The passwords do not match.	Slaptažodžiai nesutampa.
+	Import pack…	Importuoti paketą…
+	Open a recipe folder first; the pack is unpacked into it.	Pirmiausia atidarykite receptų aplanką; paketas bus išpakuotas į jį.
+	{n} files unpacked into {dest}.	{n} failų išpakuota į {dest}.
+	Background Replace	Fono pakeitimas
+	Replacement Layer	Pakeitimo sluoksnis
+	ADM file:	ADM failas:
+	Choose an output file other than the source.	Pasirinkite šaltiniui nepanašų išvesties failą.
+	Choose two different tracks.	Pasirinkite du skirtingus takelius.
+	First track:	Pirmasis takelis:
+	Objects (track: UID, format, pack):	Objektai (takelis: UID, formatas, paketas):
+	Output file:	Išvesties failas:
+	Second track:	Antrasis takelis:
+	Swap ADM Tracks	Sukeisti ADM takelius
+	Swap ADM Tracks…	Sukeisti ADM takelius…
+	Swapped ({n} objects moved): {file}	Sukeista (perkelta objektų: {n}): {file}
+	{n} tracks, {m} objects	Takelių: {n}, objektų: {m}

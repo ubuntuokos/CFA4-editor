@@ -6262,3 +6262,19 @@
 	Short password: use at least 12 characters.	Password corta: usa almeno 12 caratteri.
 	Enter a password.	Inserisci una password.
 	The passwords do not match.	Le password non coincidono.
+	Import pack…	Importa pacchetto…
+	Open a recipe folder first; the pack is unpacked into it.	Apri prima una cartella di ricette; il pacchetto viene estratto al suo interno.
+	{n} files unpacked into {dest}.	{n} file estratti in {dest}.
+	Background Replace	Sostituzione dello sfondo
+	Replacement Layer	Livello sostitutivo
+	ADM file:	File ADM:
+	Choose an output file other than the source.	Scegli un file di output diverso dall’origine.
+	Choose two different tracks.	Scegli due tracce diverse.
+	First track:	Prima traccia:
+	Objects (track: UID, format, pack):	Oggetti (traccia: UID, formato, pacchetto):
+	Output file:	File di output:
+	Second track:	Seconda traccia:
+	Swap ADM Tracks	Scambia tracce ADM
+	Swap ADM Tracks…	Scambia tracce ADM…
+	Swapped ({n} objects moved): {file}	Scambiato ({n} oggetti spostati): {file}
+	{n} tracks, {m} objects	{n} tracce, {m} oggetti

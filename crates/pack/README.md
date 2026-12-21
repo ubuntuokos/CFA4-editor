@@ -27,4 +27,4 @@ Engine command: `pack.extract {archive, dest, sha256?}` (`docs/control-protocol.
 
 ## Open
 
-- A Qt "import pack" button in the Recipes, Styles and SFX panels (the command exists; the panels still ask for a folder).
+- Done: the Recipes panel has "Import pack…" (unpacks into a new subfolder of the open recipe folder, then reloads). Open: the same button in the Styles and SFX panels.

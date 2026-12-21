@@ -6271,3 +6271,19 @@
 	Short password: use at least 12 characters.	短いパスワード: 12 文字以上を使用してください。
 	Enter a password.	パスワードを入力してください。
 	The passwords do not match.	パスワードが一致しません。
+	Import pack…	パックをインポート…
+	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
+	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Background Replace	背景の置き換え
+	Replacement Layer	置き換えレイヤー
+	ADM file:	ADMファイル:
+	Choose an output file other than the source.	ソースとは別の出力ファイルを選んでください。
+	Choose two different tracks.	異なる2つのトラックを選んでください。
+	First track:	1つ目のトラック:
+	Objects (track: UID, format, pack):	オブジェクト (トラック: UID、フォーマット、パック):
+	Output file:	出力ファイル:
+	Second track:	2つ目のトラック:
+	Swap ADM Tracks	ADMトラックを入れ替え
+	Swap ADM Tracks…	ADMトラックを入れ替え…
+	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
+	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個
