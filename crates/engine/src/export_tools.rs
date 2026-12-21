@@ -470,6 +470,15 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
                 .ok_or_else(|| bad(cmd, "encryptionPasswordFile: the file holds an empty password"))?,
         );
     }
+    // CENC (cenc, AES-128-CTR) encryption with the user's own key: the file holds `key=` and `kid=`
+    // (32 hexadecimal digits each). A file that does not exist yet is created with a fresh random
+    // key (mode 0600), so the user can keep and share it.
+    if let Some(v) = str_p(p, "cencKeyFile") {
+        let path = std::path::Path::new(v);
+        let key =
+            if path.exists() { cfa4_crypt::CencKey::read_file(path) } else { cfa4_crypt::CencKey::generate().and_then(|k| k.write_new_file(path).map(|()| k)) };
+        settings.cenc = Some(key.map_err(|e| bad(cmd, format!("cencKeyFile: {e}")))?);
+    }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
             "420" | "4:2:0" => false,

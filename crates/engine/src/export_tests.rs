@@ -1881,3 +1881,27 @@ fn the_encryption_password_is_read_from_a_file_and_not_shown() {
     assert!(run(&dir.join("missing")).unwrap_err().to_string().contains("encryptionPasswordFile"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// CFA4-NYILT-TITKOSITAS-001 E2a: `cencKeyFile` reads an existing key file, creates a fresh one when
+/// the file is missing (never overwrites), and the key is not shown or serialised.
+#[test]
+fn the_cenc_key_file_is_read_created_and_not_shown() {
+    let s = demo();
+    let dir = std::env::temp_dir().join(format!("cfa4-cenc-key-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let run =
+        |p: &std::path::Path| crate::export_tools::settings_from_params(&s, &json!({"format": "h264", "cencKeyFile": p.to_str().unwrap()}), "file.exportMedia");
+    let made = dir.join("new.key");
+    let (_, a) = run(&made).unwrap();
+    assert!(made.exists(), "a missing key file is created");
+    let (_, b) = run(&made).unwrap();
+    assert_eq!(a.cenc, b.cenc, "the second run reads the file it made");
+    assert!(a.cenc.is_some());
+    assert!(!format!("{a:?}").contains(&std::fs::read_to_string(&made).unwrap().lines().next().unwrap_or("zz")[4..]));
+    assert!(!serde_json::to_string(&a).unwrap().contains("cenc"));
+    let bad = dir.join("bad.key");
+    std::fs::write(&bad, "key=1234\n").unwrap();
+    assert!(run(&bad).unwrap_err().to_string().contains("cencKeyFile"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
