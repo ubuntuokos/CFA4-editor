@@ -71,12 +71,15 @@ Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NY
 
 **10.2 Leírók nyelve (N-3, döntés: a).** A leíró TOML mezői (`licence_note`, `setup_note`, ÁSZF-forrás) angolul, a szolgáltató szavaival (idézet, mint a `legal_gate` anyaga); a körülöttük lévő felirat fordított. Nincs `licence_note.<nyelv>` változat (jogi szöveg fordítása jogi kockázat).
 
-**10.3 `cfa4-fetch` csomagolása (C-1).** A `cfa4-fetch` a main-en benne van a csomagban (`package.sh`, `nfpm.yaml`, flatpak és bundle, `deb-contents-check.sh`, `test_install.py`). Az F3 és F5 átvételi feltétele: a `deb-contents-check` és a `test_install` tartalmazza a `cfa4-fetch`-et és a leírókat.
+**10.3 `cfa4-fetch` csomagolása, Flatpak-hálózat és TLS/CA (C-1).** A `cfa4-fetch` a main-en benne van a csomagban (`package.sh`, `nfpm.yaml`, flatpak és bundle, `scripts/release/verify_cfa4_packages.py`, `test_install.py`).
+- **Flatpak hálózati engedély (István döntése, 2026-12-21):** mindkét Flatpak manifest (`packaging/linux/flatpak/io.github.ubuntuokos.cfa4.yml` és `io.github.ubuntuokos.cfa4.bundle.yml`) megkapja a `--share=network` engedélyt, hogy a felhasználó által bekapcsolt és kérésenként jóváhagyott, saját sandboxban futó `cfa4-fetch` működjön Flatpak alatt is (a hálózat alapértelmezés szerint továbbra is KI, host-szintű fájlrendszer-elérés továbbra sincs).
+- **Csomagolt TLS/CA-ellátás (AppImage és Flatpak):** a `cfa4-fetch` `rustls` + `RootCerts::PlatformVerifier` hitelesítést használ (`apps/cfa4-fetch/src/main.rs`), és a sandbox profil a `SSL_CERT_FILE` / `SSL_CERT_DIR` útvonalakat olvasható `tls_roots`-ként átengedi. **AppImage** alatt a futtató host rendszer CA-tanúsítványtárát (`/etc/ssl/certs`, ill. `SSL_CERT_FILE`/`SSL_CERT_DIR`) használja, az AppImage nem csomagol külön elavuló CA-köteget és az `AppRun` nem írja felül a host CA-változóit. **Flatpak** alatt az `org.freedesktop.Platform` futtatókörnyezet `/etc/ssl/certs` CA-tárát (valamint opcionális `SSL_CERT_FILE`/`SSL_CERT_DIR` beállítást) használja.
+- **Átvételi feltétel (F3, F5):** a `scripts/release/verify_cfa4_packages.py` (mind a 4 csomagformátumra: `.deb`, AppImage, Flatpak, `tar.gz`) és a `packaging/linux/test_install.py` tartalmazza és ellenőrzi a `cfa4-fetch`-et és a leírókat; AppImage és Flatpak alatt HTTPS TLS/CA-ellenőrzéssel igazolt.
 
 **10.4 Leírók terjesztése (C-3, F5 előfeltétele).**
 1. Telepítés: deb `/usr/share/cfa4/external-providers/`, flatpak `/app/share/cfa4/external-providers/`.
 2. Keresés: a futó program melletti `../share/cfa4/external-providers/`; fejlesztéshez felülírás a `CFA4_EXTERNAL_PROVIDERS` környezeti változóval (a `CFA4_FETCH` mintájára); PATH-keresés nincs.
-3. Csomaglépések: `package.sh`, `nfpm.yaml`, flatpak és bundle, `deb-contents-check.sh`, `test_install.py`.
+3. Csomaglépések: `package.sh`, `nfpm.yaml`, flatpak és bundle, `scripts/release/verify_cfa4_packages.py`, `test_install.py`.
 4. A 365 napos ÁSZF-elévülés a csomagban is él: a régi kiadás leírója „ÁSZF-ellenőrzés esedékes” állapotba kerül, ez látszik a Beállításokban.
 5. **Döntés:** a felhasználó **nem adhat** saját szolgáltatói leírót (a jogi kapu megkerülése lenne); a leírók csak a csomag `share` könyvtárából jönnek.
 6. Licenc/SBOM (C-4): az új programok függőségei a teljes workspace `cargo metadata`-ból automatikusan bekerülnek; a tényleges megjelenést az F5 átvételénél ellenőrzöm, `cargo deny` zöld.
@@ -85,3 +88,4 @@ Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NY
 | Dátum | Változás |
 |---|---|
 | 2026-12-19 | 10. fejezet (Fordítás és csomagolás) és a 9. fejezet kiegészítése: István jóváhagyta az N-3 (a) és C-3 (nincs felhasználói leíró) döntést és a javaslatokat. |
+| 2026-12-21 | §10.1 egységesítve a 100%-os `test_i18n_complete.py` kapura; §10.3–10.4 frissítve (`--share=network` Flatpakban, `scripts/release/verify_cfa4_packages.py`, TLS/CA AppImage és Flatpak alatt; István, 2026-12-21). |
