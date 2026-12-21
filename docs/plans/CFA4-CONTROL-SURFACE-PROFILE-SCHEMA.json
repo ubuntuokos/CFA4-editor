@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ubuntuokos/CinemaFundArchitecture4/schemas/cfa4-surface-profile-1.json",
+  "$id": "https://github.com/ubuntuokos/CFA4-editor/schemas/cfa4-surface-profile-1.json",
   "title": "CFA4 control surface profile, version 1",
   "description": "CFA4-CONTROL-SURFACE-001 F0 (2026-11-13). Stored in $XDG_DATA_HOME/cfa4/Control Surfaces/<name>.json; the active profile of a device is active-<device>.json. Written with cfa4_format::atomic_write. A file with a higher version is opened read-only.",
   "type": "object",

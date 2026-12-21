@@ -113,7 +113,7 @@ Minden lépcső közös átvételi alapja (R6.1): `cargo xtask ci`, `cargo test 
 - Kockázat: a gyártói leírás és a valódi firmware eltérése – ezért a profil „szoftveresen igazolt”, a valódi eszközös próba a feljegyzésben (D-3), és a Qt-felület nem állítja, hogy mért.
 
 ### F2-C – Qt profilszerkesztő, bank, i18n
-- Szerkesztőfelület az F2-A parancsaira (kötéstábla, Learn, ütközések, bank, import/export, undo/redo); új sztringek mind a 31 nyelven.
+- Szerkesztőfelület az F2-A parancsaira (kötéstábla, Learn, ütközések, bank, import/export, undo/redo); új sztringek mind a 32 teljes katalógusban (`test_i18n_complete.py`, 100%).
 - **F2 FEJLESZTÉS KÉSZ**: átvétel mint a közös alap + Qt-képernyőkép + AC-ellenőrzés a szerződés szerint.
 
 ### F2 ELFOGADÁS (kapu: M1–M10 kitöltve, D-1)
@@ -122,7 +122,7 @@ Minden lépcső közös átvételi alapja (R6.1): `cargo xtask ci`, `cargo test 
 ### F-OSC – OSC-modul (D-5)
 - L1: I/O-mentes OSC-értelmező/-író (típusok: i, f, s, b, T, F, csomag/időcímke), fuzz-szerű hibás bemenet-tesztek (R2.4: korlátos hossz, rekurzió, foglalás).
 - L5: UDP-forrás `127.0.0.1`-en alapból kikapcsolva, port beállítható; LAN csak külön, GUI-gesztussal adott engedéllyel és forráscím-engedélylistával; ugyanaz a `SurfaceEvent`/`SurfaceFeedback` modell, saját leképezőmotor nélkül; kimenő visszajelzés a kliens címére.
-- Qt: OSC-lap (be/ki, port, LAN-engedély figyelmeztetéssel), i18n 31 nyelven; dokumentáció (cím-tér táblázat).
+- Qt: OSC-lap (be/ki, port, LAN-engedély figyelmeztetéssel), i18n mind a 32 teljes katalógusban (`test_i18n_complete.py`, 100%); dokumentáció (cím-tér táblázat).
 - Átvétel: localhost-körút (küldés → `surfaceAction`), hibás csomag nem okoz leállást, LAN-mód engedély nélkül nem kapcsol be, a nem-localhost forrás eldobva számlálóval, `surface.inject` és OSC azonos validációt kap.
 - Kockázat: hálózati támadási felület – alapból ki, localhost, engedélylista, csomagméret-korlát. A kockázatos PR-on (coordination §2.9) CodeRabbit-ellenőrzés kérése és hibátlan átadás (R1.13).
 
@@ -137,7 +137,7 @@ Minden lépcső közös átvételi alapja (R6.1): `cargo xtask ci`, `cargo test 
 | Átfedés a HW-CONTROL-SURFACES-001-gyel (X-Touch/Mackie) | dupla profil | az F2 csak X-Touch Mini **Standard** módot és nanoKONTROL2-t érint; Mackie/MCU a HW-terv M3-ában marad; eltérés → PR-ban jelzés (R1.4) |
 | Közös fájlok (`Cargo.toml`, `Cargo.lock`, `i18n/*.tsv`, `*-parity.md`) | merge-ütközés | csak saját sorok, nincs átrendezés (R1.10) |
 | Eszköz nélküli igazolás hézagai | hamis magabiztosság | szoftveres igazolás explicit címkézve, fizikai tételek a feljegyzésben, a parity-% nem emelkedik |
-| `i18n` hiányzási keret | CI-bukás | minden Qt-sztring azonnal mind a 31 nyelven |
+| `i18n` hiányzási keret | CI-bukás | minden Qt-sztring azonnal mind a 32 teljes katalógusban (100%, `test_i18n_complete.py`) |
 | Rétegsértés (ALSA/udev crate L5 alatt) | `xtask layers` bukik | az új crate a `LAYERS`-be és a tiltólistába kerül ugyanabban a PR-ban |
 
 ## 7. István fizikai közreműködése
@@ -163,7 +163,7 @@ Minden lépcső közös átvételi alapja (R6.1): `cargo xtask ci`, `cargo test 
 | F1b-B | kódoló-, visszhang-, újraküldés-tesztek (virtuális port) | motoros fader/LED valódi eszközön: halasztott |
 | F1b-C | determinisztikus feedback-tesztek, `surface.state` számlálók | nincs |
 | F1b-D | projekt-körút, régi projekt betölt | nincs |
-| F1b-E | Qt-képernyőkép, 31 nyelv, dokumentáció | nincs |
+| F1b-E | Qt-képernyőkép, 32 teljes katalógus, dokumentáció | nincs |
 | F2-A | parancsok engine/MCP/CLI-n, undo/redo, import/export | nincs |
 | F2-B | séma-, audit-, inject-tesztek profilonként | eszközös próba: halasztott |
 | F2-C | Qt-szerkesztő, 31 nyelv | nincs |

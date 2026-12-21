@@ -109,7 +109,7 @@ Mindegyik lépés külön commit, külön vagy egy PR a gazdának (R1.6: egy té
 - A Secret Broker protokollja és kódja (6. fejezet), SecretRef típusa.
 - Névjavaslatok (`cfa4-account`, `Account` kind); a `test-root` feature (D-A3).
 - Szolgáltatónként: van-e hivatalos belépési út, kell-e kliensregisztráció (F2 feladata); a Dailymotion hitelesítési módját [ellenőrizendő].
-- Fordítás (A3, A4; István jóváhagyta 2026-12-19): a Qt minden `ErrorCode`-hoz (`denied`, `timeout`, `no_secret_store` …) fordított üzenetet rendel, az új szövegek mind a 31 kész katalógusban és a magyarban megvannak ugyanabban a PR-ban (`test_qt_translations`); a program csak kódot küld.
+- Fordítás (A3, A4; István jóváhagyta 2026-12-19): a Qt minden `ErrorCode`-hoz (`denied`, `timeout`, `no_secret_store` …) fordított üzenetet rendel, az új szövegek mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak ugyanabban a PR-ban (`test_i18n_complete.py` és `test_qt_translations.py`); a program csak kódot küld.
 - A Qt6 oldal (Beállítások ▸ Fiókok és tokenek) és a jóváhagyó ablak új sora külön terv/lépés (A3, A4), nem része ennek.
 
 ## 11. Döntések (István, 2026-12-07)
