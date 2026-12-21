@@ -17,8 +17,10 @@ use cfa4_render::SourceMap;
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 
 fn skip(reason: &str) {
-    if std::env::var("CFA4_REQUIRE_VVC_ORACLE").is_ok_and(|v| matches!(v.trim(), "1" | "true" | "yes" | "on")) {
-        panic!("{reason}, and CFA4_REQUIRE_VVC_ORACLE=1 forbids skipping");
+    for var in ["CFA4_REQUIRE_VVC_ORACLE", "CFA4_REQUIRE_ORACLES"] {
+        if std::env::var(var).is_ok_and(|v| matches!(v.trim(), "1" | "true" | "yes" | "on")) {
+            panic!("{reason}, and {var}=1 forbids skipping");
+        }
     }
     eprintln!("SKIPPED: {reason}");
 }

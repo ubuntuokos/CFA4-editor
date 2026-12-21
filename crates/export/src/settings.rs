@@ -1059,7 +1059,7 @@ impl ExportSettings {
                     v += &match self.bitrate_mode {
                         BitrateMode::Cbr => format!(", {}", mbps(r.target_kbps)),
                         BitrateMode::Crf => format!(" {}", self.crf),
-                        _ => format!(", Target {}, Max {}", mbps(r.target_kbps), mbps(r.max_kbps)),
+                        _ => format!(", Target {}", mbps(r.target_kbps)),
                     };
                     v += &format!(", keyframe every {} frames", r.keyint);
                 }

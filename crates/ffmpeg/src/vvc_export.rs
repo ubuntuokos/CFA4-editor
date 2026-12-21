@@ -48,6 +48,7 @@ fn config(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Result<Config>
     };
     let r = match s.bitrate_mode {
         BitrateMode::Crf => Rate::Qp(if s.crf.is_finite() { s.crf.round().clamp(0.0, 63.0) as u8 } else { 32 }),
+        // VVenC is given the target only: the maximum the job derives is not passed on (the summary does not show it)
         _ => Rate::Kbps(s.bitrate_kbps.max(100)),
     };
     let gop = s.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| (f64::from(num) / f64::from(den.max(1)) * 2.0).round().max(1.0) as u32);
@@ -191,7 +192,7 @@ impl VvcExport {
             self.n += 1;
             // A decoder starts outputting once more than `delay` pictures wait: the first one it
             // shows is the lowest POC of the sequence, so that is known now.
-            if self.min_poc.is_none() && self.pending.len() as i64 > self.delay {
+            if self.min_poc.is_some() || self.pending.len() as i64 > self.delay {
                 self.release(&mut out)?;
             }
         }
@@ -216,8 +217,12 @@ impl VvcExport {
             // output index = pictures of earlier sequences + pictures of this one with a lower POC
             let shown = self.cvs_n + (p.poc - min);
             let offset = shown + self.delay - p.n;
+            if offset < 0 {
+                return Err(enc_err("a picture is shown before it is decoded (reorder depth exceeded)"));
+            }
+            // the muxer's unit is the track timescale (`rate.num`); one frame is `rate.den` of them
             let composition_offset =
-                i32::try_from(offset).ok().filter(|o| *o >= 0).ok_or_else(|| enc_err("a picture is shown before it is decoded (reorder depth exceeded)"))?;
+                offset.checked_mul(self.rate.den).and_then(|o| i32::try_from(o).ok()).ok_or_else(|| enc_err("the composition offset does not fit"))?;
             out.push(EncodedPacket { data: p.data, key: p.key, duration: self.rate.den as u32, composition_offset });
         }
         Ok(())
@@ -257,7 +262,7 @@ impl VideoEncoder for VvcExport {
                 cfa4_export::rgba_to_yuv420_8(f.rgba, w, h, &mut y, &mut u, &mut v);
                 let up = |p: &[u8], out: &mut Vec<u16>| {
                     out.clear();
-                    out.extend(p.iter().map(|b| (u16::from(*b) << 2) | (u16::from(*b) >> 6)));
+                    out.extend(p.iter().map(|b| u16::from(*b) << 2));
                 };
                 up(&y, &mut self.y);
                 up(&u, &mut self.u);
