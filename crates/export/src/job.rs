@@ -137,8 +137,8 @@ struct Ahead {
 /// so each needs its own IV range). `None` without `cencKeyFile`.
 fn cenc_config(settings: &ExportSettings) -> Result<Option<cfa4_isobmff::CencConfig>> {
     let Some(k) = &settings.cenc else { return Ok(None) };
-    let iv_seed = cfa4_crypt::CencKey::random_iv_seed().map_err(|e| ExportError::Unsupported(e.to_string()))?;
-    Ok(Some(cfa4_isobmff::CencConfig { key: k.key, kid: k.kid, iv_seed }))
+    let cfg = cfa4_isobmff::CencConfig::new(k.key, k.kid).map_err(|e| ExportError::Unsupported(e.to_string()))?;
+    Ok(Some(cfg))
 }
 
 fn render_batch(pipe: &Pipeline, f: i64, end: i64, sources: &dyn SourceProvider, prepare: Option<&PrepareAhead>, f0: i64) -> Option<Vec<Frame>> {
