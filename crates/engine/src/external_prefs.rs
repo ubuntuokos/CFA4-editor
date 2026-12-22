@@ -12,6 +12,11 @@
 //! engine builds no request and starts no process. `external.status` reports the switches and
 //! whether the `cfa4-fetch` program is installed (the build-level switch: without it nothing starts
 //! and everything else works).
+//!
+//! The three switches are `human_only` (R5.12, ADR 0017; DP-14, Horváth István, 2026-12-13 20:41):
+//! the shared entry point (`Session::execute`: control channel, MCP, CLI, automation) refuses a
+//! `prefs.set` that names any of them with `HUMAN_ONLY_REFUSED`; only the GUI's own user-gesture
+//! path (`Session::execute_human`) sets them.
 
 use std::collections::BTreeMap;
 
@@ -92,6 +97,18 @@ impl ExternalPrefs {
     pub fn provider_key(key: &str) -> Option<&str> {
         key.strip_prefix("external.providers.")?.strip_suffix(".enabled")
     }
+}
+
+/// Whether `key` is one of the three `human_only` switches (DP-14).
+pub fn is_switch_key(key: &str) -> bool {
+    key == "external.network.enabled" || key == "external.download.enabled" || ExternalPrefs::provider_key(key).is_some()
+}
+
+/// The first `human_only` switch a `prefs.set` parameter object names (`key` or `values`), if any.
+pub fn switch_key_in(params: &Value) -> Option<String> {
+    let single = params.get("key").and_then(Value::as_str).filter(|k| is_switch_key(k));
+    let many = params.get("values").and_then(Value::as_object).and_then(|m| m.keys().find(|k| is_switch_key(k)).map(String::as_str));
+    single.or(many).map(str::to_string)
 }
 
 /// `external.status`: the switches and whether `cfa4-fetch` is installed.
@@ -195,9 +212,40 @@ mod tests {
         if v["fetch"]["available"] == json!(false) {
             assert!(v["fetch"]["reason"].as_str().unwrap().contains("cfa4-fetch"));
         }
-        s.execute("prefs.set", json!({"values": {"external.network.enabled": true, "external.providers.oembed:pelda.enabled": true}})).unwrap();
+        s.execute_human("prefs.set", json!({"values": {"external.network.enabled": true, "external.providers.oembed:pelda.enabled": true}})).unwrap();
         let v = s.execute("external.status", json!({})).unwrap();
         assert_eq!(v["network"], json!(true));
         assert_eq!(v["providers"]["oembed:pelda"], json!(true));
+    }
+
+    #[test]
+    fn the_switches_are_human_only() {
+        let mut s = Session::default();
+        let keys = ["external.network.enabled", "external.download.enabled", "external.providers.oembed:pelda.enabled"];
+        for key in keys {
+            for value in [true, false] {
+                let err = s.execute("prefs.set", json!({"key": key, "value": value})).unwrap_err();
+                assert!(matches!(err, crate::EngineError::HumanOnlyPrefRefused(ref k) if k == key), "{err}");
+                assert!(err.to_string().starts_with("HUMAN_ONLY_REFUSED"), "{err}");
+            }
+            // hidden among other keys, the whole call is refused and nothing changes
+            let err = s.execute("prefs.set", json!({"values": {"autoSave.maxVersions": 7, key: true}})).unwrap_err();
+            assert!(matches!(err, crate::EngineError::HumanOnlyPrefRefused(_)), "{err}");
+            assert_ne!(s.prefs.get("autoSave.maxVersions"), Some(json!(7)));
+        }
+        let v = s.execute("external.status", json!({})).unwrap();
+        assert_eq!((v["network"].clone(), v["download"].clone()), (json!(false), json!(false)));
+        // the GUI's own path sets them, in order (download only while the network is on)
+        for key in keys {
+            s.execute_human("prefs.set", json!({"key": key, "value": true})).unwrap();
+        }
+        let v = s.execute("external.status", json!({})).unwrap();
+        assert_eq!((v["network"].clone(), v["download"].clone(), v["providers"]["oembed:pelda"].clone()), (json!(true), json!(true), json!(true)));
+        // other preferences stay open to every caller, and reading the switches is not refused
+        s.execute("prefs.set", json!({"key": "autoSave.maxVersions", "value": 9})).unwrap();
+        assert_eq!(s.execute("prefs.get", json!({"key": "external.network.enabled"})).unwrap(), json!(true));
+        // the guard is conservative: any provider-shaped key is caught, even one `set` would reject
+        assert!(is_switch_key("external.providers..enabled") && !is_switch_key("external.network"));
+        assert_eq!(switch_key_in(&json!({"key": "autoSave.maxVersions", "value": 1})), None);
     }
 }
