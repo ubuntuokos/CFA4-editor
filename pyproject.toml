@@ -38,6 +38,7 @@ include = ["cfa4_devtools*", "cfa4_qt*", "cfa4_audit*", "cfa4_backlothub*"]
 
 [tool.setuptools.package-data]
 cfa4_audit = ["migrations/*.sql"]
+cfa4_qt = ["data/drawing_tablets/*.json"]
 cfa4_backlothub = ["data/*.json", "migrations/*.ini", "migrations/*.mako", "migrations/versions/*.py"]
 
 [tool.ruff]
