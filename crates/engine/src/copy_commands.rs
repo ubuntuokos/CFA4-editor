@@ -1,7 +1,8 @@
 //! Stream Copy of a whole source file (CFA4-SCE-001 P7a): the `"scope": "copy"` of
 //! `export.analyze`, `export.plan` and `export.start`, and `export.cancel` and `export.validate`.
 //!
-//! - Strict (`"guarantee": "bit-exact"`): MP4 / QuickTime into MP4 / QuickTime, payload bytes unchanged.
+//! - Strict (`"guarantee": "bit-exact"`): MP4 / QuickTime into MP4 / QuickTime, and a Matroska / WebM
+//!   source into Matroska or WebM, payload bytes unchanged.
 //! - Compatible (`"guarantee": "compatible"`): MP4 / QuickTime H.264, HEVC and AAC into MPEG-TS or
 //!   M2TS through the allowlisted adapters, optionally with an MPEG-TS profile (`"tsProfile"`).
 //!
@@ -15,7 +16,10 @@ use std::sync::atomic::Ordering;
 
 use cfa4_export::atomic::Overwrite;
 use cfa4_export::copy::adapter::Adapter;
-use cfa4_export::copy::{CopyContainer, CopyError, CopyErrorCode, CopyReport, StrictCopyRequest, stream_copy_compatible, stream_copy_strict, validate_copy};
+use cfa4_export::copy::{
+    CopyContainer, CopyError, CopyErrorCode, CopyReport, StrictCopyRequest, is_matroska, matroska_copy_tracks, stream_copy_compatible, stream_copy_strict,
+    validate_copy,
+};
 use cfa4_export::mpegts_profile::MpegTsProfile;
 use cfa4_export::{Progress, Report};
 use cfa4_isobmff::TrackKind;
@@ -60,6 +64,7 @@ fn container_id(c: CopyContainer) -> &'static str {
         CopyContainer::Mp4 => "mp4",
         CopyContainer::Mov => "mov",
         CopyContainer::Matroska => "mkv",
+        CopyContainer::WebM => "webm",
         CopyContainer::MpegTs => "ts",
         CopyContainer::M2ts => "m2ts",
     }
@@ -71,7 +76,8 @@ fn container_by_name(name: &str) -> Option<CopyContainer> {
         "mov" => Some(CopyContainer::Mov),
         "ts" | "mpegts" => Some(CopyContainer::MpegTs),
         "m2ts" => Some(CopyContainer::M2ts),
-        "mkv" | "matroska" => Some(CopyContainer::Matroska),
+        "mkv" | "mka" | "matroska" => Some(CopyContainer::Matroska),
+        "webm" => Some(CopyContainer::WebM),
         _ => None,
     }
 }
@@ -82,7 +88,7 @@ fn container_p(p: &Value, cmd: &str, profile: Option<&MpegTsProfile>) -> Result<
     let named = str_p(p, "container").filter(|c| !c.is_empty());
     let by_ext = || str_p(p, "output").and_then(|o| std::path::Path::new(o).extension()).and_then(|e| e.to_str()).and_then(container_by_name);
     let c = match named {
-        Some(n) => container_by_name(n).ok_or_else(|| bad(cmd, format!("unknown `container` {n:?}: mp4, mov, ts or m2ts")))?,
+        Some(n) => container_by_name(n).ok_or_else(|| bad(cmd, format!("unknown `container` {n:?}: mp4, mov, mkv, webm, ts or m2ts")))?,
         None => by_ext().unwrap_or(match profile.map(|pr| pr.output) {
             Some(cfa4_export::mpegts_profile::TsOutput::M2ts192) => CopyContainer::M2ts,
             Some(cfa4_export::mpegts_profile::TsOutput::Ts188) => CopyContainer::MpegTs,
@@ -191,7 +197,10 @@ fn gate(
 ) -> std::result::Result<Vec<Option<&'static str>>, (CopyErrorCode, String)> {
     let ts = matches!(container, CopyContainer::MpegTs | CopyContainer::M2ts);
     match (guarantee, container) {
-        (_, CopyContainer::Matroska) => Err((CopyErrorCode::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet".into())),
+        (_, CopyContainer::Matroska | CopyContainer::WebM) => Err((
+            CopyErrorCode::ContainerUnsupported,
+            "an MP4 / QuickTime source into Matroska / WebM is not implemented for Stream Copy yet (a Matroska source is)".into(),
+        )),
         (Guarantee::Strict, CopyContainer::MpegTs | CopyContainer::M2ts) => Err((
             CopyErrorCode::PayloadModificationRequired,
             "a transport stream needs Annex B video and ADTS audio; Strict Stream Copy cannot write it (use the compatible guarantee)".into(),
@@ -210,9 +219,79 @@ fn gate(
     }
 }
 
+/// What a guarantee does with `container` for a Matroska / WebM source: only the Strict copy into
+/// Matroska or WebM exists, and it is checked the way the copy itself checks.
+fn gate_matroska(
+    source: &std::path::Path,
+    tracks: Option<&[usize]>,
+    guarantee: Guarantee,
+    container: CopyContainer,
+) -> std::result::Result<Vec<usize>, (CopyErrorCode, String)> {
+    if guarantee == Guarantee::Compatible {
+        return Err((
+            CopyErrorCode::ContainerUnsupported,
+            "Compatible Stream Copy reads MP4 / QuickTime sources; a Matroska / WebM source is copied bit-exactly".into(),
+        ));
+    }
+    matroska_copy_tracks(source, container, tracks).map_err(|e| (e.code, e.message))
+}
+
+fn matroska_kind(k: cfa4_matroska::TrackKind) -> &'static str {
+    match k {
+        cfa4_matroska::TrackKind::Video => "video",
+        cfa4_matroska::TrackKind::Audio => "audio",
+        _ => "other",
+    }
+}
+
+/// `export.analyze` of a Matroska / WebM source.
+fn analysis_matroska(source: &std::path::Path) -> Result<Value> {
+    let file = std::fs::File::open(source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
+    let src = cfa4_matroska::ReadSeekSource::new(&file).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
+    let f = cfa4_matroska::open(src).map_err(|e| EngineError::Other(format!("{}: not a readable Matroska / WebM file ({e})", source.display())))?;
+    let tracks: Vec<Value> = f
+        .tracks
+        .iter()
+        .enumerate()
+        .map(|(i, t)| json!({"track": i, "kind": matroska_kind(t.kind), "codec": if t.codec_name.is_empty() { t.codec_id.clone() } else { t.codec_name.clone() }, "samples": t.samples.len()}))
+        .collect();
+    Ok(
+        json!({"scope": "copy", "path": source.display().to_string(), "tracks": tracks, "targets": target_matrix(|g, c| gate_matroska(source, None, g, c).map(|t| vec![None; t.len()]))}),
+    )
+}
+
+const TARGETS: [CopyContainer; 6] =
+    [CopyContainer::Mp4, CopyContainer::Mov, CopyContainer::Matroska, CopyContainer::WebM, CopyContainer::MpegTs, CopyContainer::M2ts];
+
+/// The (guarantee, container) rows of an analysis: `verdict` says what each pair allows.
+fn target_matrix(verdict: impl Fn(Guarantee, CopyContainer) -> std::result::Result<Vec<Option<&'static str>>, (CopyErrorCode, String)>) -> Vec<Value> {
+    let mut matrix = Vec::new();
+    for guarantee in [Guarantee::Strict, Guarantee::Compatible] {
+        for container in TARGETS {
+            let mut v = json!({"guarantee": guarantee.id(), "container": container_id(container)});
+            match verdict(guarantee, container) {
+                Ok(a) => {
+                    v["allowed"] = json!(true);
+                    v["adapters"] = json!(a);
+                }
+                Err((code, why)) => {
+                    v["allowed"] = json!(false);
+                    v["code"] = json!(code.code());
+                    v["reason"] = json!(why);
+                }
+            }
+            matrix.push(v);
+        }
+    }
+    matrix
+}
+
 /// Open the source and describe its tracks and, per target container and guarantee, what is allowed.
 fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
     let source = source_path(s, p, cmd)?;
+    if is_matroska(&source) {
+        return analysis_matroska(&source);
+    }
     let file = std::fs::File::open(&source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", source.display())))?;
     let all = copyable(&f);
@@ -222,23 +301,7 @@ fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
         .enumerate()
         .map(|(i, t)| json!({"track": i, "kind": kind_id(t.kind), "codec": t.codec().map(|c| format!("{c:?}").split(['(', ' ', '{']).next().unwrap_or_default().to_string()), "samples": t.samples.len()}))
         .collect();
-    let mut matrix = Vec::new();
-    for guarantee in [Guarantee::Strict, Guarantee::Compatible] {
-        for container in [CopyContainer::Mp4, CopyContainer::Mov, CopyContainer::MpegTs, CopyContainer::M2ts] {
-            let verdict = match gate(&f, &all, guarantee, container) {
-                Ok(a) => json!({"allowed": true, "adapters": a}),
-                Err((code, why)) => json!({"allowed": false, "code": code.code(), "reason": why}),
-            };
-            let mut v = json!({"guarantee": guarantee.id(), "container": container_id(container)});
-            v["allowed"] = verdict["allowed"].clone();
-            for k in ["adapters", "code", "reason"] {
-                if let Some(x) = verdict.get(k) {
-                    v[k] = x.clone();
-                }
-            }
-            matrix.push(v);
-        }
-    }
+    let matrix = target_matrix(|g, c| gate(&f, &all, g, c));
     Ok(json!({"scope": "copy", "path": source.display().to_string(), "tracks": tracks, "targets": matrix}))
 }
 
@@ -246,9 +309,30 @@ pub(crate) fn analyze(s: &mut Session, p: &Value) -> Result<Value> {
     analysis(s, p, "export.analyze")
 }
 
+/// `export.plan` of a Matroska / WebM source.
+fn plan_matroska(req: &StrictCopyRequest, guarantee: Guarantee) -> Result<Value> {
+    let mut out = json!({"scope": "copy", "guarantee": guarantee.id(), "container": container_id(req.container)});
+    match gate_matroska(&req.source, req.tracks.as_deref(), guarantee, req.container) {
+        Ok(chosen) => {
+            out["tracks"] = json!(chosen);
+            out["executable"] = json!(true);
+            out["transformations"] = json!([]);
+        }
+        Err((code, why)) => {
+            out["tracks"] = json!(req.tracks.clone().unwrap_or_default());
+            out["executable"] = json!(false);
+            out["blockers"] = json!([{"code": code.code(), "reason": why}]);
+        }
+    }
+    Ok(out)
+}
+
 pub(crate) fn plan(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "export.plan";
     let (req, guarantee) = request(s, p, cmd, false)?;
+    if is_matroska(&req.source) {
+        return plan_matroska(&req, guarantee);
+    }
     let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
     let chosen: Vec<usize> = match &req.tracks {
@@ -347,14 +431,20 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
     if !req.output.is_file() {
         return Err(bad(cmd, format!("{}: no such file", req.output.display())));
     }
-    // the guarantee and the container must go together, as for a copy
-    let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
-    let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
-    if let Err((code, why)) = gate(&f, &copyable(&f), guarantee, req.container) {
-        return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
-    }
-    if let Some(list) = &req.tracks {
-        check_tracks(&f, list, cmd)?;
+    if is_matroska(&req.source) {
+        if let Err((code, why)) = gate_matroska(&req.source, req.tracks.as_deref(), guarantee, req.container) {
+            return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
+        }
+    } else {
+        // the guarantee and the container must go together, as for a copy
+        let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
+        let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
+        if let Err((code, why)) = gate(&f, &copyable(&f), guarantee, req.container) {
+            return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
+        }
+        if let Some(list) = &req.tracks {
+            check_tracks(&f, list, cmd)?;
+        }
     }
     let progress = Progress::default();
     match validate_copy(&req, &progress) {

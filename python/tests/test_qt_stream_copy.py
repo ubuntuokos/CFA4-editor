@@ -35,6 +35,8 @@ ANALYSIS = {
     "targets": [
         {"guarantee": "bit-exact", "container": "mp4", "allowed": True},
         {"guarantee": "bit-exact", "container": "mov", "allowed": True},
+        {"guarantee": "bit-exact", "container": "mkv", "allowed": False, "code": "COPY_CONTAINER_UNSUPPORTED", "reason": "x"},
+        {"guarantee": "bit-exact", "container": "webm", "allowed": False, "code": "COPY_CONTAINER_UNSUPPORTED", "reason": "x"},
         {"guarantee": "bit-exact", "container": "ts", "allowed": False, "code": "COPY_PAYLOAD_MODIFICATION_REQUIRED", "reason": "x"},
         {"guarantee": "bit-exact", "container": "m2ts", "allowed": False, "code": "COPY_PAYLOAD_MODIFICATION_REQUIRED", "reason": "x"},
         {"guarantee": "compatible", "container": "mp4", "allowed": True},
@@ -100,6 +102,8 @@ def test_helpers() -> None:
     assert default_output("/a/clip.mp4", "ts") == "/a/clip-copy.ts"
     assert default_output("", "mp4") == ""
     assert default_output("/a.b/clip", "mov") == "/a.b/clip-copy.mov"
+    assert default_output("/a/clip.mkv", "webm") == "/a/clip-copy.webm"
+    assert default_output("/a/clip.mp4", "mkv") == "/a/clip-copy.mkv"
     t = allowed_targets(ANALYSIS)
     assert t[("bit-exact", "ts")]["code"] == "COPY_PAYLOAD_MODIFICATION_REQUIRED"
     assert allowed_targets(None) == {}
@@ -115,7 +119,7 @@ def test_analyze_fills_the_tracks_and_greys_out_refused_containers(app: Any, win
     assert d.tracks.count() == 3
     model = d.container.model()
     enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
-    assert enabled == {"mp4": True, "mov": True, "ts": False, "m2ts": False}
+    assert enabled == {"mp4": True, "mov": True, "mkv": False, "webm": False, "ts": False, "m2ts": False}
     assert "COPY_PAYLOAD_MODIFICATION_REQUIRED" in d.why.text()
     # Compatible allows the transport streams
     d.set_ui_state({"guarantee": "compatible", "container": "ts"})

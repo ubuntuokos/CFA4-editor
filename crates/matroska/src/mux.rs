@@ -35,6 +35,16 @@ pub struct TrackSpec {
     pub audio: Option<(f64, u64, Option<u64>)>,
     pub codec_delay_ns: u64,
     pub seek_pre_roll_ns: u64,
+    /// `FlagEnabled` (default true): written only when false.
+    pub enabled: bool,
+    /// `FlagDefault` (default true): written only when false.
+    pub default: bool,
+    /// `FlagForced` (default false): written only when true.
+    pub forced: bool,
+    /// Video `FlagInterlaced` (0 undetermined, 1 interlaced, 2 progressive): written when not 0.
+    pub flag_interlaced: u64,
+    /// Video `FieldOrder`, when known.
+    pub field_order: Option<u64>,
 }
 
 impl TrackSpec {
@@ -50,6 +60,11 @@ impl TrackSpec {
             audio: None,
             codec_delay_ns: 0,
             seek_pre_roll_ns: 0,
+            enabled: true,
+            default: true,
+            forced: false,
+            flag_interlaced: 0,
+            field_order: None,
         }
     }
 }
@@ -203,6 +218,15 @@ impl<W: Write + Seek> MkvWriter<W> {
                 TrackKind::Other(n) => n as u64,
             };
             el_uint(&mut e, TRACK_TYPE, ty);
+            if !t.enabled {
+                el_uint(&mut e, FLAG_ENABLED, 0);
+            }
+            if !t.default {
+                el_uint(&mut e, FLAG_DEFAULT, 0);
+            }
+            if t.forced {
+                el_uint(&mut e, FLAG_FORCED, 1);
+            }
             el_uint(&mut e, FLAG_LACING, (t.kind == TrackKind::Audio && opts.lacing != LacingMode::None) as u64);
             if let Some(l) = &t.language {
                 el_str(&mut e, LANGUAGE, l);
@@ -225,6 +249,12 @@ impl<W: Write + Seek> MkvWriter<W> {
             }
             if let Some((pw, ph)) = t.video_size {
                 let mut v = Vec::new();
+                if t.flag_interlaced != 0 {
+                    el_uint(&mut v, FLAG_INTERLACED, t.flag_interlaced);
+                }
+                if let Some(o) = t.field_order {
+                    el_uint(&mut v, FIELD_ORDER, o);
+                }
                 el_uint(&mut v, PIXEL_WIDTH, pw as u64);
                 el_uint(&mut v, PIXEL_HEIGHT, ph as u64);
                 el(&mut e, VIDEO, &v);

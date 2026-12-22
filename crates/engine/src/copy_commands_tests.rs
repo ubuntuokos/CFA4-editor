@@ -171,3 +171,90 @@ fn an_explicit_track_list_is_checked_like_the_copy_checks_it() {
     }
     assert_eq!(s.execute("export.plan", copy(&src, &out, json!({"tracks": [0]}))).unwrap()["executable"], true);
 }
+
+/// A 1 s H.264 + AAC Matroska file made by ffmpeg, or `None` without it.
+fn mkv_source(name: &str) -> Option<(std::path::PathBuf, std::path::PathBuf)> {
+    let ffmpeg = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy")?;
+    let dir = crate::media_test_util::tmp_dir(name);
+    let src = dir.join("clip.mkv");
+    let st = std::process::Command::new(ffmpeg)
+        .args([
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=size=128x96:rate=25",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:sample_rate=48000",
+            "-t",
+            "1",
+        ])
+        .args(["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac"])
+        .arg(&src)
+        .stdin(std::process::Stdio::null())
+        .status()
+        .unwrap();
+    assert!(st.success());
+    Some((src, dir))
+}
+
+#[test]
+fn a_matroska_source_is_analysed_planned_copied_and_validated() {
+    let Some((src, dir)) = mkv_source("copy-mkv") else { return };
+    let mut s = Session::default();
+    let r = s.execute("export.analyze", json!({"scope": "copy", "path": src.to_str().unwrap()})).unwrap();
+    assert_eq!(r["tracks"][0]["kind"], "video");
+    assert_eq!(r["tracks"][1]["kind"], "audio");
+    let target = |g: &str, c: &str| r["targets"].as_array().unwrap().iter().find(|t| t["guarantee"] == g && t["container"] == c).cloned().unwrap();
+    assert_eq!(target("bit-exact", "mkv")["allowed"], true);
+    // H.264 and AAC are not WebM codecs; the cross-container copy is Smart Cut's; Compatible reads MP4
+    assert_eq!(target("bit-exact", "webm")["allowed"], false);
+    assert_eq!(target("bit-exact", "mp4")["allowed"], false);
+    assert!(target("bit-exact", "mp4")["reason"].as_str().unwrap().contains("Smart Cut"));
+    assert_eq!(target("compatible", "mkv")["allowed"], false);
+
+    let out = dir.join("copy.mkv");
+    let plan = s.execute("export.plan", copy(&src, &out, json!({}))).unwrap();
+    assert_eq!(plan["executable"], true);
+    assert_eq!(plan["tracks"], json!([0, 1]));
+    assert!(!out.exists(), "the plan writes nothing");
+    let r = s.execute("export.start", copy(&src, &out, json!({}))).unwrap();
+    assert_eq!(r["report"]["validation"]["result"], "PAYLOAD_BIT_EXACT: PASS");
+    assert_eq!(r["report"]["container"], "matroska");
+    assert!(out.is_file());
+    let v = s.execute("export.validate", copy(&src, &out, json!({}))).unwrap();
+    assert_eq!(v["passed"], true);
+
+    // an audio-only selection, and a refusal that writes no file
+    let audio = dir.join("audio.mkv");
+    let r = s.execute("export.start", copy(&src, &audio, json!({"tracks": [1]}))).unwrap();
+    assert_eq!(r["report"]["tracks"].as_array().unwrap().len(), 1);
+    let webm = dir.join("copy.webm");
+    let plan = s.execute("export.plan", copy(&src, &webm, json!({}))).unwrap();
+    assert_eq!(plan["executable"], false);
+    assert_eq!(plan["blockers"][0]["code"], "COPY_CONTAINER_UNSUPPORTED");
+    let e = s.execute("export.start", copy(&src, &webm, json!({}))).unwrap_err().to_string();
+    assert!(e.contains("COPY_CONTAINER_UNSUPPORTED"), "{e}");
+    assert!(!webm.exists());
+}
+
+#[test]
+fn validate_fails_a_tampered_matroska_copy() {
+    let Some((src, dir)) = mkv_source("copy-mkv-tamper") else { return };
+    let mut s = Session::default();
+    let out = dir.join("copy.mkv");
+    s.execute("export.start", copy(&src, &out, json!({}))).unwrap();
+    let mut bytes = std::fs::read(&out).unwrap();
+    let at = bytes.len() / 2;
+    bytes[at] ^= 0xFF;
+    std::fs::write(&out, bytes).unwrap();
+    let v = s.execute("export.validate", copy(&src, &out, json!({})));
+    // either the damage is read as a changed payload (a failed check) or the file no longer opens (an error)
+    if let Ok(v) = v {
+        assert_eq!(v["passed"], false);
+    }
+}

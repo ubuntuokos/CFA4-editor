@@ -47,7 +47,7 @@ GUARANTEES = (
     ("bit-exact", N_("Bit-exact")),
     ("compatible", N_("Compatible")),
 )
-CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
+CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("mkv", "Matroska (MKV)"), ("webm", "WebM"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
 TS_CONTAINERS = ("ts", "m2ts")
 # acronyms and format names are not translated
 MUX_MODES = (("vbr", "VBR"), ("cbr", "CBR"))
@@ -60,7 +60,7 @@ CBR_MBIT = (1, 200)
 
 
 def extension(container: str) -> str:
-    return {"mp4": ".mp4", "mov": ".mov", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
+    return {"mp4": ".mp4", "mov": ".mov", "mkv": ".mkv", "webm": ".webm", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
 
 
 def default_output(source: str, container: str) -> str:
