@@ -352,6 +352,48 @@ jobs:
       - name: R5.11, R4.5, R5.6, R5.1, R6.4 (CFA4-DEV-RULES-BEFEJEZES-001)
         run: python3 -I scripts/ci/rules_guard.py
 
+  i18n:
+    # Plan CFA4-FEJLESZTESI-ELLENOR-001 ch. 5, points 16-17. Does not compile, no network, no auto-fix.
+    # Blocking: catalog format, placeholders, required hu/es keys, translation files only in i18n/ (R5.8).
+    # Report-only: coverage and missing attribution (REVIEW REQUIRED).
+    name: Translations (i18n catalogs)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      findings: ${{ steps.check.outputs.findings }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Catalog checks
+        id: check
+        run: |
+          rc=0
+          python3 -I scripts/ci/i18n_check.py | tee i18n-report.txt | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
+          if grep -q '^FINDINGS' i18n-report.txt; then echo "findings=true" >> "$GITHUB_OUTPUT"; else echo "findings=false" >> "$GITHUB_OUTPUT"; fi
+          exit "$rc"
+      - name: Unit tests of the checker
+        run: python3 -I -m unittest discover -s scripts/ci -p 'test_i18n_check.py'
+      - name: Localisation tests (no Qt import)
+        run: |
+          python -m pip install "pytest>=8,<10"
+          PYTHONPATH=python python -m pytest -q python/tests/test_qt_translations.py \
+            python/tests/test_qt_gesture_hu_translations.py python/tests/test_polkit_policy_translations.py \
+            python/tests/test_i18n_complete.py
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i18n-report
+          path: i18n-report.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
   p3-triggers:
     # P3 modules (npm/Yarn, Clazy, qmllint) wait for an event. This job reports when the event
     # has happened and the module job is still missing. It never blocks and never installs anything.
@@ -374,7 +416,7 @@ jobs:
   cfa4-gate:
     name: cfa4-gate
     if: always()
-    needs: [rust-fmt, rust-deps, python, python-typing, workflows, agents-core, suppressions, python-security, c-cpp, python-deps, rules-guard, p3-triggers]
+    needs: [rust-fmt, rust-deps, python, python-typing, workflows, agents-core, suppressions, python-security, c-cpp, python-deps, rules-guard, i18n, p3-triggers]
     runs-on: ubuntu-26.04
     timeout-minutes: 2
     steps:
