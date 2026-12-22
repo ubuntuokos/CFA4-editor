@@ -6349,3 +6349,49 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	A note stays inside one section.	Ескертпе бір бөлімнің ішінде қалады.
+	Acceptance change	Қабылдау өлшемдерінің өзгеруі
+	Accepted	Қабылданды
+	Add note on selection	Таңдауға ескертпе қосу
+	Annotations	Ескертпелер
+	Blocking issue	Бөгейтін мәселе
+	Comment {n}: {body}	Пікір {n}: {body}
+	Compare versions	Нұсқаларды салыстыру
+	Compare with this version	Осы нұсқамен салыстыру
+	Decision	Шешім
+	Deferred	Кейінге қалдырылды
+	Dependency	Тәуелділік
+	Missing requirement	Жетіспейтін талап
+	New version: {place}	Жаңа нұсқа: {place}
+	Place on selection	Таңдауға орналастыру
+	Question	Сұрақ
+	Resolve	Шешу
+	Risk	Қауіп
+	Save comment	Пікірді сақтау
+	Scope violation	Көлемді бұзу
+	Select some text first.	Алдымен мәтінді таңдаңыз.
+	The scope changed: {fields}	Көлем өзгерді: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Таңдау ескертпе көтере алатын мәтінде емес (кестелер мен дәйексөздер болмайды).
+	The selection is too long for a note.	Таңдау ескертпе үшін тым ұзын.
+	The two versions have the same content.	Екі нұсқаның мазмұны бірдей.
+	Version {n}: {title}	Нұсқа {n}: {title}
+	Withdraw	Қайтарып алу
+	Write a comment first.	Алдымен пікір жазыңыз.
+	You	Сіз
+	Your comment on the selected text	Таңдалған мәтінге пікіріңіз
+	added	қосылды
+	answered by the agent	агент жауап берді
+	carried here	осында көшірілді
+	changed	өзгертілді
+	here	осы жерде
+	moved	жылжытылды
+	needs a new place	жаңа орын қажет
+	no longer provided	енді көрсетілмейді
+	now provided	енді көрсетілген
+	open	ашық
+	placed by you	сіз орналастырдыңыз
+	removed	жойылды
+	resolved	шешілді
+	text not found	мәтін табылмады
+	too large for a word comparison	сөздік салыстыру үшін тым үлкен
+	withdrawn	қайтарып алынды

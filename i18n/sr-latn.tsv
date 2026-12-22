@@ -6349,3 +6349,49 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	A note stays inside one section.	Beleška ostaje unutar jednog odeljka.
+	Acceptance change	Promena kriterijuma prihvatanja
+	Accepted	Prihvaćeno
+	Add note on selection	Dodaj belešku na izbor
+	Annotations	Beleške
+	Blocking issue	Blokirajući problem
+	Comment {n}: {body}	Komentar {n}: {body}
+	Compare versions	Uporedi verzije
+	Compare with this version	Uporedi sa ovom verzijom
+	Decision	Odluka
+	Deferred	Odloženo
+	Dependency	Zavisnost
+	Missing requirement	Zahtev koji nedostaje
+	New version: {place}	Nova verzija: {place}
+	Place on selection	Postavi na izbor
+	Question	Pitanje
+	Resolve	Reši
+	Risk	Rizik
+	Save comment	Sačuvaj komentar
+	Scope violation	Kršenje obima
+	Select some text first.	Prvo izaberite tekst.
+	The scope changed: {fields}	Obim se promenio: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Izbor nije u tekstu koji može da nosi belešku (tabele i citati ne mogu).
+	The selection is too long for a note.	Izbor je predug za belešku.
+	The two versions have the same content.	Obe verzije imaju isti sadržaj.
+	Version {n}: {title}	Verzija {n}: {title}
+	Withdraw	Povuci
+	Write a comment first.	Prvo napišite komentar.
+	You	Vi
+	Your comment on the selected text	Vaš komentar na izabrani tekst
+	added	dodato
+	answered by the agent	odgovorio je agent
+	carried here	preneto ovamo
+	changed	promenjeno
+	here	ovde
+	moved	premešteno
+	needs a new place	treba novo mesto
+	no longer provided	više nije navedeno
+	now provided	sada je navedeno
+	open	otvorena
+	placed by you	postavili ste
+	removed	uklonjeno
+	resolved	rešena
+	text not found	tekst nije pronađen
+	too large for a word comparison	preveliko za poređenje po rečima
+	withdrawn	povučena

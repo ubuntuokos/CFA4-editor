@@ -6347,3 +6347,49 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	A note stays inside one section.	Белешка остаје унутар једног одељка.
+	Acceptance change	Промена критеријума прихватања
+	Accepted	Прихваћено
+	Add note on selection	Додај белешку на избор
+	Annotations	Белешке
+	Blocking issue	Блокирајући проблем
+	Comment {n}: {body}	Коментар {n}: {body}
+	Compare versions	Упореди верзије
+	Compare with this version	Упореди са овом верзијом
+	Decision	Одлука
+	Deferred	Одложено
+	Dependency	Зависност
+	Missing requirement	Захтев који недостаје
+	New version: {place}	Нова верзија: {place}
+	Place on selection	Постави на избор
+	Question	Питање
+	Resolve	Реши
+	Risk	Ризик
+	Save comment	Сачувај коментар
+	Scope violation	Кршење обима
+	Select some text first.	Прво изаберите текст.
+	The scope changed: {fields}	Обим се променио: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Избор није у тексту који може да носи белешку (табеле и цитати не могу).
+	The selection is too long for a note.	Избор је предуг за белешку.
+	The two versions have the same content.	Обе верзије имају исти садржај.
+	Version {n}: {title}	Верзија {n}: {title}
+	Withdraw	Повуци
+	Write a comment first.	Прво напишите коментар.
+	You	Ви
+	Your comment on the selected text	Ваш коментар на изабрани текст
+	added	додато
+	answered by the agent	одговорио је агент
+	carried here	пренето овамо
+	changed	промењено
+	here	овде
+	moved	премештено
+	needs a new place	треба ново место
+	no longer provided	више није наведено
+	now provided	сада је наведено
+	open	отворена
+	placed by you	поставили сте
+	removed	уклоњено
+	resolved	решена
+	text not found	текст није пронађен
+	too large for a word comparison	превелико за поређење по речима
+	withdrawn	повучена

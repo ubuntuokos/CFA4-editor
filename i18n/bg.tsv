@@ -6350,3 +6350,49 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	A note stays inside one section.	Бележката остава в рамките на един раздел.
+	Acceptance change	Промяна на критериите за приемане
+	Accepted	Прието
+	Add note on selection	Добави бележка към избора
+	Annotations	Бележки
+	Blocking issue	Блокиращ проблем
+	Comment {n}: {body}	Коментар {n}: {body}
+	Compare versions	Сравни версиите
+	Compare with this version	Сравни с тази версия
+	Decision	Решение
+	Deferred	Отложено
+	Dependency	Зависимост
+	Missing requirement	Липсващо изискване
+	New version: {place}	Нова версия: {place}
+	Place on selection	Постави върху избора
+	Question	Въпрос
+	Resolve	Реши
+	Risk	Риск
+	Save comment	Запази коментара
+	Scope violation	Нарушение на обхвата
+	Select some text first.	Първо изберете текст.
+	The scope changed: {fields}	Обхватът се промени: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Изборът не е в текст, който може да носи бележка (таблици и цитати не могат).
+	The selection is too long for a note.	Изборът е твърде дълъг за бележка.
+	The two versions have the same content.	Двете версии имат еднакво съдържание.
+	Version {n}: {title}	Версия {n}: {title}
+	Withdraw	Оттегли
+	Write a comment first.	Първо напишете коментар.
+	You	Вие
+	Your comment on the selected text	Вашият коментар към избрания текст
+	added	добавено
+	answered by the agent	отговори агентът
+	carried here	пренесено тук
+	changed	променено
+	here	тук
+	moved	преместено
+	needs a new place	се нуждае от ново място
+	no longer provided	вече не е посочено
+	now provided	сега е посочено
+	open	отворена
+	placed by you	поставена от вас
+	removed	премахнато
+	resolved	решена
+	text not found	текстът не е намерен
+	too large for a word comparison	твърде голям за сравнение по думи
+	withdrawn	оттеглена

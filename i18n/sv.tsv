@@ -6349,3 +6349,49 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	A note stays inside one section.	En anteckning stannar inom ett avsnitt.
+	Acceptance change	Ändrat acceptanskriterium
+	Accepted	Godkänd
+	Add note on selection	Lägg till anteckning på markeringen
+	Annotations	Anteckningar
+	Blocking issue	Blockerande problem
+	Comment {n}: {body}	Kommentar {n}: {body}
+	Compare versions	Jämför versioner
+	Compare with this version	Jämför med den här versionen
+	Decision	Beslut
+	Deferred	Uppskjuten
+	Dependency	Beroende
+	Missing requirement	Saknat krav
+	New version: {place}	Ny version: {place}
+	Place on selection	Placera på markeringen
+	Question	Fråga
+	Resolve	Lös
+	Risk	Riskpunkt
+	Save comment	Spara kommentaren
+	Scope violation	Överträdelse av omfattningen
+	Select some text first.	Markera först lite text.
+	The scope changed: {fields}	Omfattningen har ändrats: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Markeringen ligger inte i text som kan bära en anteckning (tabeller och citat kan inte).
+	The selection is too long for a note.	Markeringen är för lång för en anteckning.
+	The two versions have the same content.	De två versionerna har samma innehåll.
+	Version {n}: {title}	Version nr {n}: {title}
+	Withdraw	Dra tillbaka
+	Write a comment first.	Skriv först en kommentar.
+	You	Du
+	Your comment on the selected text	Din kommentar till den markerade texten
+	added	tillagd
+	answered by the agent	besvarad av agenten
+	carried here	förd hit
+	changed	ändrad
+	here	här
+	moved	flyttad
+	needs a new place	behöver en ny plats
+	no longer provided	anges inte längre
+	now provided	anges nu
+	open	öppen
+	placed by you	placerad av dig
+	removed	borttagen
+	resolved	löst
+	text not found	texten hittades inte
+	too large for a word comparison	för stor för en ordjämförelse
+	withdrawn	tillbakadragen

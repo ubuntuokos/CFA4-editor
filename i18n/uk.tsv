@@ -6330,3 +6330,49 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	A note stays inside one section.	Нотатка лишається в межах одного розділу.
+	Acceptance change	Зміна критеріїв приймання
+	Accepted	Прийнято
+	Add note on selection	Додати нотатку до виділення
+	Annotations	Нотатки
+	Blocking issue	Блокувальна проблема
+	Comment {n}: {body}	Коментар {n}: {body}
+	Compare versions	Порівняти версії
+	Compare with this version	Порівняти з цією версією
+	Decision	Рішення
+	Deferred	Відкладено
+	Dependency	Залежність
+	Missing requirement	Відсутня вимога
+	New version: {place}	Нова версія: {place}
+	Place on selection	Розмістити на виділенні
+	Question	Питання
+	Resolve	Закрити
+	Risk	Ризик
+	Save comment	Зберегти коментар
+	Scope violation	Порушення обсягу
+	Select some text first.	Спершу виділіть текст.
+	The scope changed: {fields}	Обсяг змінився: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Виділення не в тексті, який може нести нотатку (таблиці й цитати не можуть).
+	The selection is too long for a note.	Виділення задовге для нотатки.
+	The two versions have the same content.	Обидві версії мають однаковий вміст.
+	Version {n}: {title}	Версія {n}: {title}
+	Withdraw	Відкликати
+	Write a comment first.	Спершу напишіть коментар.
+	You	Ви
+	Your comment on the selected text	Ваш коментар до виділеного тексту
+	added	додано
+	answered by the agent	відповів агент
+	carried here	перенесено сюди
+	changed	змінено
+	here	тут
+	moved	переміщено
+	needs a new place	потрібне нове місце
+	no longer provided	більше не вказано
+	now provided	тепер вказано
+	open	відкрита
+	placed by you	розміщена вами
+	removed	вилучено
+	resolved	закрита
+	text not found	текст не знайдено
+	too large for a word comparison	завеликий для порівняння за словами
+	withdrawn	відкликана

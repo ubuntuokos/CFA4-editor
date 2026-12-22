@@ -6353,3 +6353,49 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	A note stays inside one section.	Une note reste dans une seule section.
+	Acceptance change	Changement des critères d'acceptation
+	Accepted	Accepté
+	Add note on selection	Ajouter une note à la sélection
+	Annotations	Remarques
+	Blocking issue	Problème bloquant
+	Comment {n}: {body}	Commentaire {n} : {body}
+	Compare versions	Comparer les versions
+	Compare with this version	Comparer avec cette version
+	Decision	Décision
+	Deferred	Reporté
+	Dependency	Dépendance
+	Missing requirement	Exigence manquante
+	New version: {place}	Nouvelle version : {place}
+	Place on selection	Placer sur la sélection
+	Question	Question ouverte
+	Resolve	Résoudre
+	Risk	Risque
+	Save comment	Enregistrer le commentaire
+	Scope violation	Dépassement du périmètre
+	Select some text first.	Sélectionnez d'abord du texte.
+	The scope changed: {fields}	Le périmètre a changé : {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	La sélection n'est pas dans un texte pouvant porter une note (ni tableaux ni citations).
+	The selection is too long for a note.	La sélection est trop longue pour une note.
+	The two versions have the same content.	Les deux versions ont le même contenu.
+	Version {n}: {title}	Version {n} : {title}
+	Withdraw	Retirer
+	Write a comment first.	Écrivez d'abord un commentaire.
+	You	Vous
+	Your comment on the selected text	Votre commentaire sur le texte sélectionné
+	added	ajouté
+	answered by the agent	traité par l'agent
+	carried here	reporté ici
+	changed	modifié
+	here	ici
+	moved	déplacé
+	needs a new place	demande un nouvel emplacement
+	no longer provided	n'est plus fourni
+	now provided	est maintenant fourni
+	open	ouvert
+	placed by you	placé par vous
+	removed	supprimé
+	resolved	résolu
+	text not found	texte introuvable
+	too large for a word comparison	trop volumineux pour une comparaison mot à mot
+	withdrawn	retiré

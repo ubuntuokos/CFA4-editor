@@ -6347,3 +6347,49 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	A note stays inside one section.	Poznámka zůstává uvnitř jedné sekce.
+	Acceptance change	Změna kritérií přijetí
+	Accepted	Přijato
+	Add note on selection	Přidat poznámku k výběru
+	Annotations	Poznámky
+	Blocking issue	Blokující problém
+	Comment {n}: {body}	Komentář {n}: {body}
+	Compare versions	Porovnat verze
+	Compare with this version	Porovnat s touto verzí
+	Decision	Rozhodnutí
+	Deferred	Odloženo
+	Dependency	Závislost
+	Missing requirement	Chybějící požadavek
+	New version: {place}	Nová verze: {place}
+	Place on selection	Umístit na výběr
+	Question	Otázka
+	Resolve	Vyřešit
+	Risk	Riziko
+	Save comment	Uložit komentář
+	Scope violation	Porušení rozsahu
+	Select some text first.	Nejprve vyberte text.
+	The scope changed: {fields}	Rozsah se změnil: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Výběr není v textu, který může nést poznámku (tabulky a citace nelze).
+	The selection is too long for a note.	Výběr je na poznámku příliš dlouhý.
+	The two versions have the same content.	Obě verze mají stejný obsah.
+	Version {n}: {title}	Verze {n}: {title}
+	Withdraw	Stáhnout
+	Write a comment first.	Nejprve napište komentář.
+	You	Vy
+	Your comment on the selected text	Váš komentář k vybranému textu
+	added	přidáno
+	answered by the agent	odpověděl agent
+	carried here	převzato sem
+	changed	změněno
+	here	zde
+	moved	přesunuto
+	needs a new place	potřebuje nové místo
+	no longer provided	už není uvedeno
+	now provided	nyní je uvedeno
+	open	otevřená
+	placed by you	umístěno vámi
+	removed	odebráno
+	resolved	vyřešená
+	text not found	text nenalezen
+	too large for a word comparison	příliš velké pro porovnání po slovech
+	withdrawn	stažená

@@ -6350,3 +6350,49 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	A note stays inside one section.	Opomba ostane znotraj enega razdelka.
+	Acceptance change	Sprememba meril sprejemljivosti
+	Accepted	Sprejeto
+	Add note on selection	Dodaj opombo na izbor
+	Annotations	Opombe
+	Blocking issue	Blokirajoča težava
+	Comment {n}: {body}	Komentar {n}: {body}
+	Compare versions	Primerjaj različice
+	Compare with this version	Primerjaj s to različico
+	Decision	Odločitev
+	Deferred	Preloženo
+	Dependency	Odvisnost
+	Missing requirement	Manjkajoča zahteva
+	New version: {place}	Nova različica: {place}
+	Place on selection	Postavi na izbor
+	Question	Vprašanje
+	Resolve	Reši
+	Risk	Tveganje
+	Save comment	Shrani komentar
+	Scope violation	Kršitev obsega
+	Select some text first.	Najprej izberite besedilo.
+	The scope changed: {fields}	Obseg se je spremenil: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Izbor ni v besedilu, ki lahko nosi opombo (tabele in citati ne morejo).
+	The selection is too long for a note.	Izbor je za opombo predolg.
+	The two versions have the same content.	Obe različici imata enako vsebino.
+	Version {n}: {title}	Različica {n}: {title}
+	Withdraw	Umakni
+	Write a comment first.	Najprej napišite komentar.
+	You	Vi
+	Your comment on the selected text	Vaš komentar k izbranemu besedilu
+	added	dodano
+	answered by the agent	odgovoril je agent
+	carried here	prenesena sem
+	changed	spremenjeno
+	here	tukaj
+	moved	premaknjeno
+	needs a new place	potrebuje novo mesto
+	no longer provided	ni več podano
+	now provided	zdaj podano
+	open	odprta
+	placed by you	postavljena z vaše strani
+	removed	odstranjeno
+	resolved	rešena
+	text not found	besedilo ni najdeno
+	too large for a word comparison	preveliko za primerjavo po besedah
+	withdrawn	umaknjena

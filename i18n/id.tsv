@@ -6355,3 +6355,49 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	A note stays inside one section.	Catatan tetap berada dalam satu bagian.
+	Acceptance change	Perubahan kriteria penerimaan
+	Accepted	Diterima
+	Add note on selection	Tambah catatan pada pilihan
+	Annotations	Anotasi
+	Blocking issue	Masalah penghalang
+	Comment {n}: {body}	Komentar {n}: {body}
+	Compare versions	Bandingkan versi
+	Compare with this version	Bandingkan dengan versi ini
+	Decision	Keputusan
+	Deferred	Ditunda
+	Dependency	Ketergantungan
+	Missing requirement	Persyaratan yang hilang
+	New version: {place}	Versi baru: {place}
+	Place on selection	Tempatkan pada pilihan
+	Question	Pertanyaan
+	Resolve	Selesaikan
+	Risk	Risiko
+	Save comment	Simpan komentar
+	Scope violation	Pelanggaran cakupan
+	Select some text first.	Pilih teks terlebih dahulu.
+	The scope changed: {fields}	Cakupan berubah: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Pilihan tidak berada dalam teks yang dapat memuat catatan (tabel dan kutipan tidak bisa).
+	The selection is too long for a note.	Pilihan terlalu panjang untuk sebuah catatan.
+	The two versions have the same content.	Kedua versi memiliki isi yang sama.
+	Version {n}: {title}	Versi ke-{n}: {title}
+	Withdraw	Tarik kembali
+	Write a comment first.	Tulis komentar terlebih dahulu.
+	You	Anda
+	Your comment on the selected text	Komentar Anda untuk teks yang dipilih
+	added	ditambahkan
+	answered by the agent	dijawab oleh agen
+	carried here	dibawa ke sini
+	changed	diubah
+	here	di sini
+	moved	dipindahkan
+	needs a new place	perlu tempat baru
+	no longer provided	tidak lagi diberikan
+	now provided	kini diberikan
+	open	terbuka
+	placed by you	ditempatkan oleh Anda
+	removed	dihapus
+	resolved	diselesaikan
+	text not found	teks tidak ditemukan
+	too large for a word comparison	terlalu besar untuk perbandingan kata demi kata
+	withdrawn	ditarik kembali

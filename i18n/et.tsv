@@ -6349,3 +6349,49 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	A note stays inside one section.	Märkus jääb ühe jaotise piiresse.
+	Acceptance change	Vastuvõtukriteeriumi muutus
+	Accepted	Vastu võetud
+	Add note on selection	Lisa märkus valikule
+	Annotations	Märkused
+	Blocking issue	Blokeeriv probleem
+	Comment {n}: {body}	Kommentaar {n}: {body}
+	Compare versions	Võrdle versioone
+	Compare with this version	Võrdle selle versiooniga
+	Decision	Otsus
+	Deferred	Edasi lükatud
+	Dependency	Sõltuvus
+	Missing requirement	Puuduv nõue
+	New version: {place}	Uus versioon: {place}
+	Place on selection	Aseta valikule
+	Question	Küsimus
+	Resolve	Lahenda
+	Risk	Riskikoht
+	Save comment	Salvesta kommentaar
+	Scope violation	Ulatuse rikkumine
+	Select some text first.	Vali kõigepealt tekst.
+	The scope changed: {fields}	Ulatus muutus: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Valik ei ole tekstis, mis saaks märkust kanda (tabelid ja tsitaadid ei saa).
+	The selection is too long for a note.	Valik on märkuse jaoks liiga pikk.
+	The two versions have the same content.	Mõlemal versioonil on sama sisu.
+	Version {n}: {title}	Versioon {n}: {title}
+	Withdraw	Tõmba tagasi
+	Write a comment first.	Kirjuta kõigepealt kommentaar.
+	You	Sina
+	Your comment on the selected text	Sinu kommentaar valitud tekstile
+	added	lisatud
+	answered by the agent	agent vastas
+	carried here	toodud siia
+	changed	muudetud
+	here	siin
+	moved	teisaldatud
+	needs a new place	vajab uut kohta
+	no longer provided	enam ei ole antud
+	now provided	nüüd antud
+	open	avatud
+	placed by you	sinu asetatud
+	removed	eemaldatud
+	resolved	lahendatud
+	text not found	teksti ei leitud
+	too large for a word comparison	sõnavõrdluseks liiga suur
+	withdrawn	tagasi tõmmatud
