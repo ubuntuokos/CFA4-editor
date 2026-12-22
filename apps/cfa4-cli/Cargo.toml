@@ -52,6 +52,8 @@ cfa4-gstreamer = { workspace = true }
 cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
 cfa4-media-ops = { workspace = true }
+cfa4-media-host-client = { workspace = true }
+cfa4-sandbox = { workspace = true }
 log = { workspace = true }
 chrono = { workspace = true }
 cfa4-mxf = { workspace = true }

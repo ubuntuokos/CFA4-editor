@@ -1581,6 +1581,7 @@ dependencies = [
  "cfa4-gstreamer",
  "cfa4-hrtf",
  "cfa4-media",
+ "cfa4-media-host-client",
  "cfa4-media-ops",
  "cfa4-metrics",
  "cfa4-mpegts",
@@ -1592,6 +1593,7 @@ dependencies = [
  "cfa4-qc",
  "cfa4-render",
  "cfa4-route",
+ "cfa4-sandbox",
  "cfa4-scopes",
  "cfa4-store",
  "cfa4-surface",
@@ -2553,6 +2555,37 @@ dependencies = [
  "rayon",
  "roxmltree",
  "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-media-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-ffmpeg",
+ "cfa4-frame",
+ "cfa4-gstreamer",
+ "cfa4-io-core",
+ "cfa4-media",
+ "cfa4-media-host-client",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "cfa4-media-host-client"
+version = "0.10.0"
+dependencies = [
+ "cfa4-frame",
+ "cfa4-io-core",
+ "cfa4-media",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde",
+ "serde_json",
  "tempfile",
  "thiserror 2.0.21",
 ]
