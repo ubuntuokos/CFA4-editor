@@ -4123,6 +4123,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::marker_exports::commands());
     v.extend(crate::captions_titles::commands());
     v.extend(crate::contact_sheet::commands());
+    v.extend(crate::calibration_noise::commands());
     v.extend(crate::pack::commands());
     v.extend(crate::recipes::commands());
     v.extend(crate::styles::commands());

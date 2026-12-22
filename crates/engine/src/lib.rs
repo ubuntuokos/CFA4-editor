@@ -19,6 +19,7 @@ mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
+pub mod calibration_noise;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -1699,6 +1700,8 @@ mod autosave_tests;
 mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
+#[cfg(test)]
+mod calibration_noise_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
 #[cfg(test)]

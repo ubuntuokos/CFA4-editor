@@ -6632,3 +6632,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	text not found	a szöveg nem található
 	too large for a word comparison	túl nagy a szó szintű összehasonlításhoz
 	withdrawn	visszavonva
+	Create Calibration Noise…	Kalibrációs zaj létrehozása…
+	Create Calibration Noise	Kalibrációs zaj létrehozása
+	Calibration Noise	Kalibrációs zaj
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
+	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
