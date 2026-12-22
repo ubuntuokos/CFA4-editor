@@ -45,6 +45,9 @@ pub use caption_model::{
     CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
     is_valid_language_tag,
 };
+/// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
+/// type lives in one place.
+pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect};
 pub use essential::{AudioType, EssentialSound};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
@@ -1434,6 +1437,10 @@ pub struct Project {
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// Cameras (CFA4-CAMERA-INTELLIGENCE-001 F1; Camera Entity, pose, calibration, ...).
+    /// Schema v22. Additive: missing in old projects, defaults to empty.
+    #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
+    pub camera: camera::CameraProject,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1544,6 +1551,7 @@ impl Project {
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            camera: camera::CameraProject::default(),
         }
     }
 
@@ -1583,6 +1591,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
@@ -2498,5 +2507,32 @@ mod tests {
         assert_eq!(p.source_par(adj), None);
         assert_eq!(p.conformed_source_size(adj, (4, 3)), Some((1440.0, 1080.0)));
         assert_eq!(p.source_par(ItemId(987_654_321)), None);
+    }
+
+    /// F1 §11: a project JSON without a `camera` key opens with an empty default section.
+    #[test]
+    fn project_json_without_camera_key_loads_empty_camera_section() {
+        let p = Project::new("Legacy cameras");
+        let mut v = serde_json::to_value(&p).unwrap();
+        v.as_object_mut().unwrap().remove("camera");
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert!(back.camera.is_empty());
+        assert_eq!(back.name, "Legacy cameras");
+    }
+
+    /// F1 §11: a newer file that carries `camera` is still readable by a reader that ignores unknown fields.
+    #[test]
+    fn project_json_with_camera_key_is_ignored_by_old_reader() {
+        #[derive(serde::Deserialize)]
+        struct OldProject {
+            name: String,
+        }
+        let mut p = Project::new("With cameras");
+        let id = camera::CameraId(p.alloc_id());
+        p.camera.cameras.insert(id, camera::CameraEntity::new(id));
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera").is_some());
+        let old: OldProject = serde_json::from_value(v).unwrap();
+        assert_eq!(old.name, "With cameras");
     }
 }

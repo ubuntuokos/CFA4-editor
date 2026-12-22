@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-camera-core"
+description = "CFA4 Camera Core: Camera Entity, tracking quality, calibration, markers and sparse SfM (CFA4-CAMERA-INTELLIGENCE-001 F1/F2/F3)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
