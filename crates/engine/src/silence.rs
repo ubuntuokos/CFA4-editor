@@ -632,7 +632,7 @@ fn download_vad_model(_: &mut Session, p: &Value) -> Result<Value> {
     #[cfg(feature = "speech-download")]
     {
         let files = m.files.iter().map(|f| (f.name.to_string(), f.url.to_string(), f.sha256.to_string(), f.size));
-        crate::security::download(&cfa4_speech::models::model_dir(&dir, m), files, &mut |_, _, _| true)
+        crate::security::download_whisper(&cfa4_speech::models::model_dir(&dir, m), files, &mut |_, _, _| true)
             .map_err(|e| EngineError::Other(format!("downloading the Silero VAD model: {e}")))?;
         Ok(json!({"model": m.id, "dir": cfa4_speech::models::model_dir(&dir, m).to_string_lossy()}))
     }
