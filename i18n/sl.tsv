@@ -6350,3 +6350,47 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Object Tracking and Control	Sledenje in upravljanje predmetov
+	Camera Tracking	Sledenje kameri
+	Camera Marks	Oznake kamere
+	Camera Tools	Orodja kamere
+	Object Tracking and Control…	Sledenje in upravljanje predmetov…
+	Camera Tracking…	Sledenje kameri…
+	Camera Marks…	Oznake kamere…
+	Tracking boxes	Okvirji sledenja
+	Track list	Seznam sledenja
+	Script	Skript
+	Output log	Izhodni dnevnik
+	Clip or image sequence	Posnetek ali zaporedje slik
+	Motion type	Vrsta gibanja
+	Calibration pattern	Kalibracijski vzorec
+	Metrics	Meritve
+	Plan View	Tloris
+	Inventory	Inventar
+	Viewfinder	Iskalo
+	Shot list	Seznam posnetkov
+	Checks	Preverjanja
+	Units	Enote
+	Metres	Metri
+	Feet	Čevlji
+	This panel is a skeleton. Tracking starts in a later phase.	Ta plošča je ogrodje. Sledenje se začne v poznejši fazi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ta plošča je ogrodje. Reševanje čaka na sledenje in rekonstrukcijo.
+	This panel is a skeleton. Plan tools start in a later phase.	Ta plošča je ogrodje. Orodja načrta se začnejo v poznejši fazi.
+	Follow objects in the picture, run a script, and fire control commands.	Sledite predmetom na sliki, zaženite skript in sprožite krmilne ukaze.
+	Clip or camera	Posnetek ali kamera
+	Add box	Dodaj okvir
+	Start tracking	Začni sledenje
+	Clear tracks	Počisti sledi
+	Load script…	Naloži skript…
+	Run script	Zaženi skript
+	Stop script	Ustavi skript
+	Set binding	Nastavi povezavo
+	Load a Python script	Naloži skript Python
+	Tracking started	Sledenje zagnano
+	Tracking stopped	Sledenje ustavljeno
+	Script failed	Skript ni uspel
+	Script stopped	Skript ustavljen
+	The box is empty or not a number.	Okvir je prazen ali ni število.
+	Lost	Izgubljeno
+	Drift	Zanos
+	Confidence	Zanesljivost

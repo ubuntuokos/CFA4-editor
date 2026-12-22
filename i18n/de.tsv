@@ -6355,3 +6355,47 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	Object Tracking and Control	Objektverfolgung und Steuerung
+	Camera Tracking	Kameraverfolgung
+	Camera Marks	Kameramarken
+	Camera Tools	Kamerawerkzeuge
+	Object Tracking and Control…	Objektverfolgung und Steuerung…
+	Camera Tracking…	Kameraverfolgung…
+	Camera Marks…	Kameramarken…
+	Tracking boxes	Verfolgungsrahmen
+	Track list	Verfolgungsliste
+	Script	Skript
+	Output log	Ausgabeprotokoll
+	Clip or image sequence	Clip oder Bildsequenz
+	Motion type	Bewegungsart
+	Calibration pattern	Kalibriermuster
+	Metrics	Kennzahlen
+	Plan View	Grundrissansicht
+	Inventory	Inventar
+	Viewfinder	Sucher
+	Shot list	Einstellungsliste
+	Checks	Prüfungen
+	Units	Einheiten
+	Metres	Meter
+	Feet	Fuß
+	This panel is a skeleton. Tracking starts in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Verfolgung beginnt in einer späteren Phase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dieses Bedienfeld ist ein Gerüst. Die Lösung wartet auf Verfolgung und Rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Planwerkzeuge beginnen in einer späteren Phase.
+	Follow objects in the picture, run a script, and fire control commands.	Objekte im Bild verfolgen, ein Skript ausführen und Steuerbefehle auslösen.
+	Clip or camera	Clip oder Kamera
+	Add box	Rahmen hinzufügen
+	Start tracking	Verfolgung starten
+	Clear tracks	Spuren löschen
+	Load script…	Skript laden…
+	Run script	Skript ausführen
+	Stop script	Skript stoppen
+	Set binding	Zuordnung setzen
+	Load a Python script	Python-Skript laden
+	Tracking started	Verfolgung gestartet
+	Tracking stopped	Verfolgung gestoppt
+	Script failed	Skript fehlgeschlagen
+	Script stopped	Skript gestoppt
+	The box is empty or not a number.	Der Rahmen ist leer oder keine Zahl.
+	Lost	Verloren
+	Drift	Abdrift
+	Confidence	Konfidenz

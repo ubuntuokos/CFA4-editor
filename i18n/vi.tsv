@@ -6347,3 +6347,47 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Object Tracking and Control	Theo dõi và điều khiển đối tượng
+	Camera Tracking	Theo dõi máy quay
+	Camera Marks	Đánh dấu máy quay
+	Camera Tools	Công cụ máy quay
+	Object Tracking and Control…	Theo dõi và điều khiển đối tượng…
+	Camera Tracking…	Theo dõi máy quay…
+	Camera Marks…	Đánh dấu máy quay…
+	Tracking boxes	Hộp theo dõi
+	Track list	Danh sách theo dõi
+	Script	Tập lệnh
+	Output log	Nhật ký đầu ra
+	Clip or image sequence	Clip hoặc chuỗi ảnh
+	Motion type	Loại chuyển động
+	Calibration pattern	Mẫu hiệu chuẩn
+	Metrics	Số đo
+	Plan View	Mặt bằng
+	Inventory	Danh mục
+	Viewfinder	Ống ngắm
+	Shot list	Danh sách cảnh
+	Checks	Kiểm tra
+	Units	Đơn vị
+	Metres	Mét
+	Feet	Feet
+	This panel is a skeleton. Tracking starts in a later phase.	Bảng này mới là khung. Việc theo dõi bắt đầu ở giai đoạn sau.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bảng này mới là khung. Việc giải chờ theo dõi và tái tạo.
+	This panel is a skeleton. Plan tools start in a later phase.	Bảng này mới là khung. Công cụ mặt bằng bắt đầu ở giai đoạn sau.
+	Follow objects in the picture, run a script, and fire control commands.	Theo dõi đối tượng trong hình, chạy tập lệnh và kích hoạt lệnh điều khiển.
+	Clip or camera	Clip hoặc máy quay
+	Add box	Thêm khung
+	Start tracking	Bắt đầu theo dõi
+	Clear tracks	Xóa các vết
+	Load script…	Tải tập lệnh…
+	Run script	Chạy tập lệnh
+	Stop script	Dừng tập lệnh
+	Set binding	Đặt liên kết
+	Load a Python script	Tải tập lệnh Python
+	Tracking started	Đã bắt đầu theo dõi
+	Tracking stopped	Đã dừng theo dõi
+	Script failed	Tập lệnh thất bại
+	Script stopped	Tập lệnh đã dừng
+	The box is empty or not a number.	Khung trống hoặc không phải là số.
+	Lost	Mất
+	Drift	Trôi
+	Confidence	Độ tin cậy

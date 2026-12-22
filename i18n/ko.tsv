@@ -6341,3 +6341,47 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Object Tracking and Control	객체 추적 및 제어
+	Camera Tracking	카메라 추적
+	Camera Marks	카메라 마크
+	Camera Tools	카메라 도구
+	Object Tracking and Control…	객체 추적 및 제어…
+	Camera Tracking…	카메라 추적…
+	Camera Marks…	카메라 마크…
+	Tracking boxes	추적 상자
+	Track list	트랙 목록
+	Script	스크립트
+	Output log	출력 로그
+	Clip or image sequence	클립 또는 이미지 시퀀스
+	Motion type	움직임 유형
+	Calibration pattern	보정 패턴
+	Metrics	지표
+	Plan View	평면도
+	Inventory	인벤토리
+	Viewfinder	뷰파인더
+	Shot list	샷 목록
+	Checks	검사
+	Units	단위
+	Metres	미터
+	Feet	피트
+	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
+	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.
+	Follow objects in the picture, run a script, and fire control commands.	화면의 객체를 추적하고 스크립트를 실행하며 제어 명령을 보냅니다.
+	Clip or camera	클립 또는 카메라
+	Add box	상자 추가
+	Start tracking	추적 시작
+	Clear tracks	트랙 지우기
+	Load script…	스크립트 불러오기…
+	Run script	스크립트 실행
+	Stop script	스크립트 중지
+	Set binding	바인딩 설정
+	Load a Python script	Python 스크립트 불러오기
+	Tracking started	추적이 시작됨
+	Tracking stopped	추적이 중지됨
+	Script failed	스크립트 실패
+	Script stopped	스크립트가 중지됨
+	The box is empty or not a number.	상자가 비어 있거나 숫자가 아닙니다.
+	Lost	손실
+	Drift	드리프트
+	Confidence	신뢰도

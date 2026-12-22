@@ -6348,3 +6348,47 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Object Tracking and Control	Nesne izleme ve denetim
+	Camera Tracking	Kamera izleme
+	Camera Marks	Kamera işaretleri
+	Camera Tools	Kamera araçları
+	Object Tracking and Control…	Nesne izleme ve denetim…
+	Camera Tracking…	Kamera izleme…
+	Camera Marks…	Kamera işaretleri…
+	Tracking boxes	İzleme kutuları
+	Track list	İz listesi
+	Script	Betik
+	Output log	Çıkış günlüğü
+	Clip or image sequence	Klip veya görüntü dizisi
+	Motion type	Hareket türü
+	Calibration pattern	Kalibrasyon deseni
+	Metrics	Ölçütler
+	Plan View	Plan görünümü
+	Inventory	Envanter
+	Viewfinder	Vizör
+	Shot list	Çekim listesi
+	Checks	Denetimler
+	Units	Birimler
+	Metres	Metre
+	Feet	Fit
+	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
+	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Follow objects in the picture, run a script, and fire control commands.	Görüntüdeki nesneleri izleyin, betik çalıştırın ve kontrol komutları tetikleyin.
+	Clip or camera	Klip veya kamera
+	Add box	Kutu ekle
+	Start tracking	İzlemeyi başlat
+	Clear tracks	İzleri temizle
+	Load script…	Betik yükle…
+	Run script	Betiği çalıştır
+	Stop script	Betiği durdur
+	Set binding	Bağlamayı ayarla
+	Load a Python script	Python betiği yükle
+	Tracking started	İzleme başladı
+	Tracking stopped	İzleme durdu
+	Script failed	Betik başarısız oldu
+	Script stopped	Betik durduruldu
+	The box is empty or not a number.	Kutu boş veya sayı değil.
+	Lost	Kayıp
+	Drift	Kayma
+	Confidence	Güven

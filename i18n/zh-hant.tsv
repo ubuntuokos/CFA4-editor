@@ -6346,3 +6346,47 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Object Tracking and Control	物件追蹤與控制
+	Camera Tracking	攝影機追蹤
+	Camera Marks	攝影機標記
+	Camera Tools	攝影機工具
+	Object Tracking and Control…	物件追蹤與控制…
+	Camera Tracking…	攝影機追蹤…
+	Camera Marks…	攝影機標記…
+	Tracking boxes	追蹤框
+	Track list	追蹤清單
+	Script	指令碼
+	Output log	輸出日誌
+	Clip or image sequence	剪輯或影像序列
+	Motion type	運動類型
+	Calibration pattern	校準圖案
+	Metrics	指標
+	Plan View	平面視圖
+	Inventory	清單
+	Viewfinder	觀景窗
+	Shot list	鏡頭清單
+	Checks	檢查
+	Units	單位
+	Metres	公尺
+	Feet	英尺
+	This panel is a skeleton. Tracking starts in a later phase.	此面板為骨架。追蹤將在後續階段開始。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	此面板為骨架。求解等待追蹤與重建。
+	This panel is a skeleton. Plan tools start in a later phase.	此面板為骨架。平面工具將在後續階段開始。
+	Follow objects in the picture, run a script, and fire control commands.	在畫面中追蹤物件、執行指令碼並觸發控制命令。
+	Clip or camera	剪輯或攝影機
+	Add box	新增方框
+	Start tracking	開始追蹤
+	Clear tracks	清除軌跡
+	Load script…	載入指令碼…
+	Run script	執行指令碼
+	Stop script	停止指令碼
+	Set binding	設定繫結
+	Load a Python script	載入 Python 指令碼
+	Tracking started	追蹤已開始
+	Tracking stopped	追蹤已停止
+	Script failed	指令碼失敗
+	Script stopped	指令碼已停止
+	The box is empty or not a number.	方框為空或不是數字。
+	Lost	遺失
+	Drift	漂移
+	Confidence	置信度

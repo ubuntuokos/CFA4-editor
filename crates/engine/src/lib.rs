@@ -19,6 +19,9 @@ mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
+pub mod camera;
+pub mod camera_apps;
+pub mod camera_ctrl;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -648,6 +651,8 @@ pub struct Session {
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
+    /// CAM-CTRL tracking and script runtime (CFA4-CAMERA-APPS-001 CA2; not saved).
+    pub camera_ctrl: camera_ctrl::CtrlRuntime,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
@@ -785,6 +790,7 @@ impl Session {
             media_jobs: Vec::new(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
+            camera_ctrl: camera_ctrl::CtrlRuntime::default(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
             plane_tracks: Vec::new(),
@@ -1700,7 +1706,13 @@ mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
 #[cfg(test)]
+mod camera_apps_tests;
+#[cfg(test)]
+mod camera_ctrl_tests;
+#[cfg(test)]
 mod camera_proxies_tests;
+#[cfg(test)]
+mod camera_tests;
 #[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]

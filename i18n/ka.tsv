@@ -6350,3 +6350,47 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Object Tracking and Control	ობიექტის თვალყურის დევნება და მართვა
+	Camera Tracking	კამერის თვალყურის დევნება
+	Camera Marks	კამერის ნიშნულები
+	Camera Tools	კამერის ხელსაწყოები
+	Object Tracking and Control…	ობიექტის თვალყურის დევნება და მართვა…
+	Camera Tracking…	კამერის თვალყურის დევნება…
+	Camera Marks…	კამერის ნიშნულები…
+	Tracking boxes	თვალყურის დევნების ჩარჩოები
+	Track list	თვალყურის დევნების სია
+	Script	სკრიპტი
+	Output log	გამოტანის ჟურნალი
+	Clip or image sequence	კლიპი ან სურათების მიმდევრობა
+	Motion type	მოძრაობის ტიპი
+	Calibration pattern	კალიბრაციის ნიმუში
+	Metrics	მაჩვენებლები
+	Plan View	გეგმის ხედი
+	Inventory	ინვენტარი
+	Viewfinder	ვიზირი
+	Shot list	კადრების სია
+	Checks	შემოწმებები
+	Units	ერთეულები
+	Metres	მეტრები
+	Feet	ფუტები
+	This panel is a skeleton. Tracking starts in a later phase.	ეს პანელი ჩონჩხია. თვალყურის დევნება მოგვიანებით ფაზაში იწყება.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	ეს პანელი ჩონჩხია. ამოხსნა თვალყურის დევნებას და რეკონსტრუქციას ელოდება.
+	This panel is a skeleton. Plan tools start in a later phase.	ეს პანელი ჩონჩხია. გეგმის ხელსაწყოები მოგვიანებით ფაზაში იწყება.
+	Follow objects in the picture, run a script, and fire control commands.	თვალყური ადევნეთ ობიექტებს კადრში, გაუშვით სკრიპტი და გაუშვით მართვის ბრძანებები.
+	Clip or camera	კლიპი ან კამერა
+	Add box	ჩარჩოს დამატება
+	Start tracking	თვალყურის დევნების დაწყება
+	Clear tracks	კვალის გასუფთავება
+	Load script…	სკრიპტის ჩატვირთვა…
+	Run script	სკრიპტის გაშვება
+	Stop script	სკრიპტის შეჩერება
+	Set binding	მიბმის დაყენება
+	Load a Python script	Python სკრიპტის ჩატვირთვა
+	Tracking started	თვალყურის დევნება დაიწყო
+	Tracking stopped	თვალყურის დევნება შეჩერდა
+	Script failed	სკრიპტი ჩაიშალა
+	Script stopped	სკრიპტი შეჩერდა
+	The box is empty or not a number.	ჩარჩო ცარიელია ან რიცხვი არ არის.
+	Lost	დაკარგული
+	Drift	დრიფტი
+	Confidence	სანდოობა

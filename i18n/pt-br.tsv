@@ -6357,3 +6357,47 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Object Tracking and Control	Rastreamento e controle de objetos
+	Camera Tracking	Rastreamento de câmera
+	Camera Marks	Marcas de câmera
+	Camera Tools	Ferramentas de câmera
+	Object Tracking and Control…	Rastreamento e controle de objetos…
+	Camera Tracking…	Rastreamento de câmera…
+	Camera Marks…	Marcas de câmera…
+	Tracking boxes	Caixas de rastreamento
+	Track list	Lista de rastreamentos
+	Script	Script
+	Output log	Log de saída
+	Clip or image sequence	Clipe ou sequência de imagens
+	Motion type	Tipo de movimento
+	Calibration pattern	Padrão de calibração
+	Metrics	Métricas
+	Plan View	Vista de planta
+	Inventory	Inventário
+	Viewfinder	Visor
+	Shot list	Lista de tomadas
+	Checks	Verificações
+	Units	Unidades
+	Metres	Metros
+	Feet	Pés
+	This panel is a skeleton. Tracking starts in a later phase.	Este painel é um esqueleto. O rastreamento começa numa fase posterior.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Este painel é um esqueleto. A solução espera o rastreamento e a reconstrução.
+	This panel is a skeleton. Plan tools start in a later phase.	Este painel é um esqueleto. As ferramentas de planta começam numa fase posterior.
+	Follow objects in the picture, run a script, and fire control commands.	Siga objetos na imagem, execute um script e dispare comandos de controle.
+	Clip or camera	Clipe ou câmera
+	Add box	Adicionar caixa
+	Start tracking	Iniciar rastreamento
+	Clear tracks	Limpar rastreamentos
+	Load script…	Carregar script…
+	Run script	Executar script
+	Stop script	Parar script
+	Set binding	Definir vinculação
+	Load a Python script	Carregar um script Python
+	Tracking started	Rastreamento iniciado
+	Tracking stopped	Rastreamento parado
+	Script failed	O script falhou
+	Script stopped	Script parado
+	The box is empty or not a number.	A caixa está vazia ou não é um número.
+	Lost	Perdido
+	Drift	Deriva
+	Confidence	Confiança

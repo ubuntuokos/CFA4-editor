@@ -6350,3 +6350,47 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	Object Tracking and Control	Проследяване и управление на обекти
+	Camera Tracking	Проследяване на камера
+	Camera Marks	Маркировки на камера
+	Camera Tools	Инструменти за камера
+	Object Tracking and Control…	Проследяване и управление на обекти…
+	Camera Tracking…	Проследяване на камера…
+	Camera Marks…	Маркировки на камера…
+	Tracking boxes	Рамки за проследяване
+	Track list	Списък с проследявания
+	Script	Скрипт
+	Output log	Изходен дневник
+	Clip or image sequence	Клип или поредица от изображения
+	Motion type	Тип движение
+	Calibration pattern	Калибрационен шаблон
+	Metrics	Показатели
+	Plan View	Изглед отгоре
+	Inventory	Инвентар
+	Viewfinder	Визьор
+	Shot list	Списък с кадри
+	Checks	Проверки
+	Units	Единици
+	Metres	Метри
+	Feet	Футове
+	This panel is a skeleton. Tracking starts in a later phase.	Този панел е скелет. Проследяването започва в по-късна фаза.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Този панел е скелет. Решението чака проследяване и реконструкция.
+	This panel is a skeleton. Plan tools start in a later phase.	Този панел е скелет. Инструментите за план започват в по-късна фаза.
+	Follow objects in the picture, run a script, and fire control commands.	Следете обекти в картината, изпълнете скрипт и задействайте команди за управление.
+	Clip or camera	Клип или камера
+	Add box	Добавяне на рамка
+	Start tracking	Стартиране на проследяване
+	Clear tracks	Изчистване на следите
+	Load script…	Зареждане на скрипт…
+	Run script	Изпълнение на скрипт
+	Stop script	Спиране на скрипт
+	Set binding	Задаване на връзка
+	Load a Python script	Зареждане на Python скрипт
+	Tracking started	Проследяването е стартирано
+	Tracking stopped	Проследяването е спряно
+	Script failed	Скриптът е неуспешен
+	Script stopped	Скриптът е спрян
+	The box is empty or not a number.	Рамката е празна или не е число.
+	Lost	Загубен
+	Drift	Дрейф отместване
+	Confidence	Увереност
