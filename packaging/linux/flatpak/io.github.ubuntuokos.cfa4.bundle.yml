@@ -86,6 +86,10 @@ modules:
       # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
       - install -Dm755 bin/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 share/applications/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
+      # credits files open in the Qt GUI's Credits workspace (hidden from the menus), with the
+      # translations package.sh wrote into it, as in the .deb, the tarball and the from-source
+      # manifest (CFA4-TITLE-CREDITS-001 1.1 §18 C25d, L-15)
+      - install -Dm644 share/applications/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
       # The same MIME file the .deb installs: it defines the .fcproj project type (the
       # runtime's shared-mime-info already knows the video and audio formats).
       - install -Dm644 share/mime/packages/io.github.ubuntuokos.cfa4.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
