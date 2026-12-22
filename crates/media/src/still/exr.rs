@@ -12,6 +12,9 @@
 //! primaries (normalised primary matrix per SMPTE RP 177, Bradford white adaptation), keeping
 //! values outside the Rec.709 gamut as negative or above-1.0 floats.
 //!
+//! [`aces_container_issues`] checks a file against the ACES image container profile (SMPTE ST 2065-4)
+//! and [`write_aces_container`] writes a compliant file (half-float B, G, R, A, uncompressed, AP0).
+//!
 //! The display window is the frame; pixels of the data window outside it are cut, and the parts of
 //! it the data window does not cover are transparent. Tiled, deep and multi-part files, chroma
 //! subsampled channels and the B44 and DWA compressions are refused with a clear error.
@@ -648,6 +651,200 @@ pub fn decode(name: &str, b: &[u8]) -> Result<Decoded> {
     let mut frame = VideoFrame::rgba_f32(fw32, fh32, px);
     frame.color = LINEAR_709;
     Ok(Decoded { frame, has_alpha, pixel_format, timing: h.timing })
+}
+
+/// Checks a file against the ACES image container profile (SMPTE ST 2065-4): returns what is
+/// wrong, one text per problem, so an empty list means "compliant". Only the header is read (the
+/// profile fixes the layout, not the pixels); a file that is not an EXR at all returns one problem.
+/// Never panics on hostile input.
+pub fn aces_container_issues(b: &[u8]) -> Vec<String> {
+    let mut issues = Vec::new();
+    if !sniff(b) {
+        return vec!["not an OpenEXR file (magic number)".into()];
+    }
+    match le32(b, 4) {
+        Some(2 | 1026) => {}
+        Some(v) => issues.push(format!("version field is {v}; the profile allows 2 or 1026")),
+        None => return vec!["file ends inside the version field".into()],
+    }
+    let (mut flag, mut comp, mut chroma, mut line_order) = (None, None, None, None);
+    let (mut chans, mut multi_view) = (None, false);
+    let mut seen = std::collections::BTreeSet::new();
+    let mut pos = 8;
+    let mut ended = false;
+    for _ in 0..MAX_ATTRIBUTES {
+        let Some(attr) = cstr(b, &mut pos) else { break };
+        if attr.is_empty() {
+            ended = true;
+            break;
+        }
+        let (Some(ty), size) = (cstr(b, &mut pos), le32(b, pos).map(|v| v as usize)) else { break };
+        let Some(size) = size else { break };
+        pos += 4;
+        let Some(value) = b.get(pos..pos.saturating_add(size)) else { break };
+        pos += size;
+        // a required attribute counts only with the type and size the profile fixes
+        let typed = match attr {
+            "dataWindow" | "displayWindow" => ty == "box2i" && value.len() == 16,
+            "pixelAspectRatio" | "screenWindowWidth" => ty == "float" && value.len() == 4,
+            "screenWindowCenter" => ty == "v2f" && value.len() == 8,
+            "channels" => false, // counted below, only when it is a readable chlist
+            _ => true,
+        };
+        if typed {
+            seen.insert(attr.to_string());
+        }
+        match (attr, ty) {
+            ("acesImageContainerFlag", "int") => flag = le32(value, 0),
+            ("compression", "compression") => comp = value.first().copied(),
+            ("chromaticities", "chromaticities") => chroma = chromaticities(value),
+            ("lineOrder", "lineOrder") => line_order = value.first().copied(),
+            ("channels", "chlist") => {
+                chans = Some(channels(value));
+                seen.insert("channels".to_string());
+            }
+            // stringVector holding "right" then "left" (length-prefixed strings)
+            ("multiView", "stringVector") => multi_view = value == b"\x05\0\0\0right\x04\0\0\0left",
+            _ => {}
+        }
+    }
+    if !ended {
+        issues.push("header is damaged or has no end".into());
+    }
+    if le32(b, 4).is_some_and(|v| v & 0x200 != 0) {
+        issues.push("tiled files are not allowed".into());
+    }
+    if flag != Some(1) {
+        issues.push("acesImageContainerFlag (int) must be present and 1".into());
+    }
+    if comp != Some(0) {
+        issues.push("compression must be 0 (no compression)".into());
+    }
+    if line_order.is_none_or(|l| l > 1) {
+        issues.push("lineOrder must be present (0 or 1)".into());
+    }
+    match chroma {
+        Some(c) if c.iter().zip(&NAMED_CHROMATICITIES[1].1).all(|(x, y)| (x - y).abs() < 1e-5) => {}
+        Some(_) => issues.push("chromaticities are not the ACES AP0 primaries and white point".into()),
+        None => issues.push("chromaticities must be present".into()),
+    }
+    for need in ["channels", "dataWindow", "displayWindow", "pixelAspectRatio", "screenWindowCenter", "screenWindowWidth"] {
+        if !seen.contains(need) {
+            issues.push(format!("required attribute {need} is missing"));
+        }
+    }
+    match chans {
+        Some(Ok(list)) => {
+            let names: Vec<&str> = list.iter().map(|c| c.name.as_str()).collect();
+            let stereo = names.iter().any(|n| n.starts_with("left."));
+            let mono: &[&[&str]] = &[&["B", "G", "R"], &["A", "B", "G", "R"]];
+            let both: &[&[&str]] = &[&["B", "G", "R", "left.B", "left.G", "left.R"], &["A", "B", "G", "R", "left.A", "left.B", "left.G", "left.R"]];
+            if !(if stereo { both } else { mono }).contains(&names.as_slice()) {
+                issues.push("channels must be B, G, R (with A first, and the left.* set for stereo), in that order".into());
+            }
+            if list.iter().any(|c| c.ty != PixelType::Half) {
+                issues.push("every channel must be 16-bit half float".into());
+            }
+            if stereo != multi_view {
+                issues.push("multiView must be present exactly when the file is stereoscopic".into());
+            }
+        }
+        Some(Err(e)) => issues.push(format!("channel list: {e}")),
+        None => {}
+    }
+    issues
+}
+
+/// f32 → half (round to nearest even; finite values saturate at ±65504, NaN becomes 0).
+fn to_half(v: f32) -> u16 {
+    let v = if v.is_nan() { 0.0 } else { v.clamp(-65504.0, 65504.0) };
+    let b = v.to_bits();
+    let sign = ((b >> 16) & 0x8000) as u16;
+    let exp = ((b >> 23) & 0xFF) as i32 - 127;
+    let man = b & 0x7F_FFFF;
+    if exp < -25 {
+        return sign;
+    }
+    if exp < -14 {
+        // subnormal half: shift the implicit-one mantissa into place, rounding to nearest even
+        let m = man | 0x80_0000;
+        let shift = (-14 - exp) as u32 + 13;
+        let (q, rem, half_way) = (m >> shift, m & ((1 << shift) - 1), 1u32 << (shift - 1));
+        let q = q + u32::from(rem > half_way || (rem == half_way && q & 1 == 1));
+        return sign | q as u16;
+    }
+    let (q, rem) = ((((exp + 15) as u32) << 10) | (man >> 13), man & 0x1FFF);
+    // a carry out of the mantissa correctly bumps the exponent; the clamp above keeps it finite
+    let q = q + u32::from(rem > 0x1000 || (rem == 0x1000 && q & 1 == 1));
+    sign | q as u16
+}
+
+/// Writes an ACES image container file (SMPTE ST 2065-4): half-float B, G, R and A (premultiplied)
+/// scan lines, uncompressed, with the ACES AP0 `chromaticities` and the `acesImageContainerFlag`.
+/// `rgba` is `width × height` linear ACES2065-1 pixels, four floats each.
+pub fn write_aces_container(width: u32, height: u32, rgba: &[f32]) -> Result<Vec<u8>> {
+    let (w, h) = (width as usize, height as usize);
+    // a scan line must stay within what the decoder reads back (4 half samples = 8 bytes a pixel)
+    let count = w.checked_mul(h).filter(|&n| n > 0 && (n as u64) <= MAX_PIXELS && w.saturating_mul(8) <= MAX_CHUNK_BYTES);
+    let Some(count) = count else {
+        return Err(MediaError::Unsupported(format!("an ACES container of {width}×{height} pixels")));
+    };
+    if rgba.len() != count.saturating_mul(4) {
+        return Err(MediaError::Decode("ACES container: the pixel buffer does not match the size".into()));
+    }
+    let attr = |f: &mut Vec<u8>, name: &str, ty: &str, value: &[u8]| {
+        for s in [name, ty] {
+            f.extend_from_slice(s.as_bytes());
+            f.push(0);
+        }
+        f.extend_from_slice(&(value.len() as u32).to_le_bytes());
+        f.extend_from_slice(value);
+    };
+    let le = |vals: &[f32]| -> Vec<u8> { vals.iter().flat_map(|v| v.to_le_bytes()).collect() };
+    let window = [0, 0, width as i32 - 1, height as i32 - 1].iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<u8>>();
+    let mut chlist = Vec::new();
+    for name in ["A", "B", "G", "R"] {
+        chlist.extend_from_slice(name.as_bytes());
+        chlist.push(0);
+        for v in [1u32, 0, 1, 1] {
+            // pixel type half, pLinear 0 + 3 reserved bytes, x and y sampling 1
+            chlist.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+    chlist.push(0);
+    let mut f = MAGIC.to_vec();
+    f.extend_from_slice(&2u32.to_le_bytes());
+    attr(&mut f, "acesImageContainerFlag", "int", &1i32.to_le_bytes());
+    attr(&mut f, "channels", "chlist", &chlist);
+    attr(&mut f, "chromaticities", "chromaticities", &le(&[0.7347, 0.2653, 0.0, 1.0, 0.0001, -0.0770, 0.32168, 0.33767]));
+    attr(&mut f, "compression", "compression", &[0]);
+    attr(&mut f, "dataWindow", "box2i", &window);
+    attr(&mut f, "displayWindow", "box2i", &window);
+    attr(&mut f, "lineOrder", "lineOrder", &[0]);
+    attr(&mut f, "pixelAspectRatio", "float", &1f32.to_le_bytes());
+    attr(&mut f, "screenWindowCenter", "v2f", &le(&[0.0, 0.0]));
+    attr(&mut f, "screenWindowWidth", "float", &1f32.to_le_bytes());
+    f.push(0);
+    let line_bytes = w * 4 * 2;
+    let table = f.len();
+    let first = table + h * 8;
+    for y in 0..h {
+        f.extend_from_slice(&((first + y * (8 + line_bytes)) as u64).to_le_bytes());
+    }
+    for y in 0..h {
+        f.extend_from_slice(&(y as i32).to_le_bytes());
+        f.extend_from_slice(&(line_bytes as u32).to_le_bytes());
+        // channel planes in file order: A, B, G, R
+        for c in [3usize, 2, 1, 0] {
+            for x in 0..w {
+                let v = rgba.get((y * w + x) * 4 + c).copied().unwrap_or(0.0);
+                // alpha is limited to [0, 1] by the profile; colour keeps its full HDR range
+                let v = if c == 3 { if v.is_nan() { 0.0 } else { v.clamp(0.0, 1.0) } } else { v };
+                f.extend_from_slice(&to_half(v).to_le_bytes());
+            }
+        }
+    }
+    Ok(f)
 }
 
 #[cfg(test)]
