@@ -54,6 +54,7 @@ pub const QUERY_COMMANDS: &[&str] = &[
     "camera.mark.plan.get",
     "camera.mark.shot.list",
     "camera.mark.viewfinder.preview",
+    "camera.mark.checks.run",
 ];
 
 /// Every CA1 command id, ctrl then track then mark.

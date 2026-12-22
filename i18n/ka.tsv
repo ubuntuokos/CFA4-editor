@@ -6398,3 +6398,22 @@ export.summary	Low	დაბალი
 	Place equipment	აღჭურვილობის განთავსება
 	Set path key	გზის გასაღების დაყენება
 	Import JSON	JSON-ის იმპორტი
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	გეგმა, ვიზირი, კადრების სია, შემოწმებები, დროის ხაზი, სტორიბორდი და ექსპორტი.
+	City	ქალაქი
+	Park	პარკი
+	Downtown	ცენტრი
+	Countryside	სოფელი
+	Day	დღე
+	Golden hour	ოქროს საათი
+	Time of day	დღის დრო
+	Refresh preview	გადახედვის განახლება
+	Shot name	კადრის სახელი
+	Add shot	კადრის დამატება
+	Remove shot	კადრის წაშლა
+	Advisory only. Checks never block saving or editing.	მხოლოდ გაფრთხილება. შემოწმებები არასოდეს ბლოკავს შენახვას ან რედაქტირებას.
+	Run checks	შემოწმებების გაშვება
+	Storyboard	სტორიბორდი
+	Add storyboard frame	სტორიბორდის კადრის დამატება
+	Export PDF	PDF ექსპორტი
+	Export CSV	CSV ექსპორტი
+	Export animatics	ანიმატიკის ექსპორტი

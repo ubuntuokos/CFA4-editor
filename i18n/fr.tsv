@@ -6401,3 +6401,22 @@
 	Place equipment	Placer l’équipement
 	Set path key	Définir une clé de trajectoire
 	Import JSON	Importer JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, viseur, liste des plans, contrôles, timeline, storyboard et export.
+	City	Ville
+	Park	Parc
+	Downtown	Centre-ville
+	Countryside	Campagne
+	Day	Jour
+	Golden hour	Heure dorée
+	Time of day	Moment de la journée
+	Refresh preview	Actualiser l'aperçu
+	Shot name	Nom du plan
+	Add shot	Ajouter un plan
+	Remove shot	Retirer le plan
+	Advisory only. Checks never block saving or editing.	Avertissement seulement. Les contrôles ne bloquent jamais l'enregistrement ni l'édition.
+	Run checks	Lancer les contrôles
+	Storyboard	Storyboard illustré
+	Add storyboard frame	Ajouter une image au storyboard
+	Export PDF	Exporter en PDF
+	Export CSV	Exporter en CSV
+	Export animatics	Exporter l'animatique

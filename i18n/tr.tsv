@@ -6396,3 +6396,22 @@ export.summary	Low	düşük
 	Place equipment	Ekipman yerleştir
 	Set path key	Yol anahtarı ayarla
 	Import JSON	JSON içe aktar
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, vizör, çekim listesi, denetimler, zaman çizelgesi, storyboard ve dışa aktarma.
+	City	Şehir
+	Park	Park alanı
+	Downtown	Şehir merkezi
+	Countryside	Kırsal
+	Day	Gündüz
+	Golden hour	Altın saat
+	Time of day	Günün saati
+	Refresh preview	Önizlemeyi yenile
+	Shot name	Çekim adı
+	Add shot	Çekim ekle
+	Remove shot	Çekimi kaldır
+	Advisory only. Checks never block saving or editing.	Yalnızca uyarı. Denetimler kaydetmeyi veya düzenlemeyi asla engellemez.
+	Run checks	Denetimleri çalıştır
+	Storyboard	Öykü panosu
+	Add storyboard frame	Storyboard karesi ekle
+	Export PDF	PDF dışa aktar
+	Export CSV	CSV dışa aktar
+	Export animatics	Animatik dışa aktar

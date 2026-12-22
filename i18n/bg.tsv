@@ -6398,3 +6398,22 @@ export.summary	Low	ниско
 	Place equipment	Поставяне на оборудване
 	Set path key	Задаване на ключ на пътя
 	Import JSON	Импортиране на JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	План, визьор, списък с кадри, проверки, времева линия, сториборд и експорт.
+	City	Град
+	Park	Парк
+	Downtown	Център
+	Countryside	Провинция
+	Day	Ден
+	Golden hour	Златен час
+	Time of day	Част от деня
+	Refresh preview	Обнови прегледа
+	Shot name	Име на кадър
+	Add shot	Добави кадър
+	Remove shot	Премахни кадър
+	Advisory only. Checks never block saving or editing.	Само предупреждение. Проверките никога не блокират запис или редакция.
+	Run checks	Пусни проверките
+	Storyboard	Сториборд
+	Add storyboard frame	Добави кадър към сториборда
+	Export PDF	Експорт на PDF
+	Export CSV	Експорт на CSV
+	Export animatics	Експорт на аниматик

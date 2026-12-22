@@ -6397,3 +6397,22 @@ export.summary	Low	lav
 	Place equipment	Placer udstyr
 	Set path key	Sæt stinøgle
 	Import JSON	Importer JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, søger, shotliste, tjek, tidslinje, storyboard og eksport.
+	City	By
+	Park	Parkområde
+	Downtown	Centrum
+	Countryside	Land
+	Day	Dag
+	Golden hour	Gylden time
+	Time of day	Tidspunkt
+	Refresh preview	Opdater forhåndsvisning
+	Shot name	Shotnavn
+	Add shot	Tilføj shot
+	Remove shot	Fjern shot
+	Advisory only. Checks never block saving or editing.	Kun vejledning. Tjek blokerer aldrig gem eller redigering.
+	Run checks	Kør tjek
+	Storyboard	Storyboard-sæt
+	Add storyboard frame	Tilføj storyboardbillede
+	Export PDF	Eksporter PDF
+	Export CSV	Eksporter CSV
+	Export animatics	Eksporter animatics

@@ -6397,3 +6397,22 @@ export.summary	Low	nizak
 	Place equipment	Postavi opremu
 	Set path key	Postavi ključ putanje
 	Import JSON	Uvezi JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, trazilo, lista kadrova, provere, vremenska linija, storyboard i izvoz.
+	City	Grad
+	Park	Gradski park
+	Downtown	Centar
+	Countryside	Selo
+	Day	Dan
+	Golden hour	Zlatni sat
+	Time of day	Doba dana
+	Refresh preview	Osvezi pregled
+	Shot name	Naziv kadra
+	Add shot	Dodaj kadar
+	Remove shot	Ukloni kadar
+	Advisory only. Checks never block saving or editing.	Samo upozorenje. Provere nikad ne blokiraju cuvanje ili izmenu.
+	Run checks	Pokreni provere
+	Storyboard	Storyboard set
+	Add storyboard frame	Dodaj kadar storyboarda
+	Export PDF	Izvezi PDF
+	Export CSV	Izvezi CSV
+	Export animatics	Izvezi animatik

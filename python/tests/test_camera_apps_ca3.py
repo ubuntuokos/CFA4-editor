@@ -14,7 +14,7 @@ from cfa4_qt.i18n import LANGUAGES, Translator
 ROOT = Path(__file__).resolve().parents[2]
 PANEL = ROOT / "python" / "cfa4_qt" / "panels" / "camera_mark_panel.py"
 CA3_STRINGS = (
-    "Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.",
+    "Plan, viewfinder, shot list, checks, timeline, storyboard and export.",
     "Zoom out",
     "Zoom in",
     "Add plan",

@@ -1,10 +1,10 @@
-"""Tools ▸ Camera Tools ▸ Camera Marks… (CFA4-CAMERA-APPS-001 CA3).
+"""Tools ▸ Camera Tools ▸ Camera Marks… (CFA4-CAMERA-APPS-001 CA3–CA4).
 
-CAM-MARK base panel: 2D Plan View with grid, ft/m, zoom/fit, Inventory, Library, and
-camera / FOV / marker placement. Every change goes through ``camera.mark.*`` engine
-commands. Viewfinder, shot list, checks and export stay in CA4. Lengths stay in metres
-in the project. Every widget has an automation id (``camera.mark.*``) and the state
-reads and sets as JSON.
+CAM-MARK panel: 2D Plan View with grid, ft/m, zoom/fit, Inventory, Library, camera /
+FOV / marker placement, viewfinder, shot list, continuity checks, timeline, storyboard
+sets and PDF/CSV/animatics export. Every change goes through ``camera.mark.*`` engine
+commands. Lengths stay in metres in the project. Every widget has an automation id
+(``camera.mark.*``) and the state reads and sets as JSON.
 """
 
 from __future__ import annotations
@@ -15,13 +15,16 @@ from typing import Any
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPainter, QPaintEvent, QPen, QPolygonF
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QDialog,
     QDoubleSpinBox,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QListWidget,
     QPushButton,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -39,6 +42,14 @@ INVENTORY = (
     ("label", N_("Label")),
 )
 METRES_PER_FOOT = 0.3048
+LOCATIONS = (
+    ("grid", N_("Grid")),
+    ("city", N_("City")),
+    ("park", N_("Park")),
+    ("downtown", N_("Downtown")),
+    ("countryside", N_("Countryside")),
+)
+TIMES = (("day", N_("Day")), ("golden_hour", N_("Golden hour")), ("night", N_("Night")))
 
 
 def _as_float(value: Any, default: float = 0.0) -> float:
@@ -195,7 +206,7 @@ class CameraMarkPanel(QDialog):
         self._snapshot: dict[str, Any] = {}
 
         root = QVBoxLayout(self)
-        self.hint = QLabel(tr("Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase."))
+        self.hint = QLabel(tr("Plan, viewfinder, shot list, checks, timeline, storyboard and export."))
         self.hint.setObjectName("camera.mark.hint")
         self.hint.setWordWrap(True)
         root.addWidget(self.hint)
@@ -315,20 +326,130 @@ class CameraMarkPanel(QDialog):
         body.addLayout(right, 1)
         root.addLayout(body, 1)
 
-        later = QHBoxLayout()
-        later.addWidget(QLabel(tr("Viewfinder")))
+        tabs = QTabWidget()
+        tabs.setObjectName("camera.mark.tabs")
+
+        vf = QWidget()
+        vf_l = QVBoxLayout(vf)
+        vf_l.addWidget(QLabel(tr("Viewfinder")))
         self.viewfinder = QLabel("")
         self.viewfinder.setObjectName("camera.mark.viewfinder")
-        later.addWidget(self.viewfinder)
-        later.addWidget(QLabel(tr("Shot list")))
+        self.viewfinder.setWordWrap(True)
+        vf_l.addWidget(self.viewfinder)
+        loc_row = QHBoxLayout()
+        loc_row.addWidget(QLabel(tr("Location")))
+        self.location = QComboBox()
+        self.location.setObjectName("camera.mark.location")
+        for key, label in LOCATIONS:
+            self.location.addItem(tr(label), key)
+        loc_row.addWidget(self.location)
+        loc_row.addWidget(QLabel(tr("Time of day")))
+        self.time_of_day = QComboBox()
+        self.time_of_day.setObjectName("camera.mark.time")
+        for key, label in TIMES:
+            self.time_of_day.addItem(tr(label), key)
+        loc_row.addWidget(self.time_of_day)
+        vf_l.addLayout(loc_row)
+        aspect_row = QHBoxLayout()
+        aspect_row.addWidget(QLabel(tr("Aspect ratio")))
+        self.aspect_w = QDoubleSpinBox()
+        self.aspect_w.setObjectName("camera.mark.aspect.w")
+        self.aspect_w.setRange(1.0, 3.0)
+        self.aspect_w.setValue(16.0)
+        self.aspect_h = QDoubleSpinBox()
+        self.aspect_h.setObjectName("camera.mark.aspect.h")
+        self.aspect_h.setRange(1.0, 3.0)
+        self.aspect_h.setValue(9.0)
+        aspect_row.addWidget(self.aspect_w)
+        aspect_row.addWidget(self.aspect_h)
+        self.preview_button = QPushButton(tr("Refresh preview"))
+        self.preview_button.setObjectName("camera.mark.viewfinder.refresh")
+        self.preview_button.clicked.connect(lambda _c=False: self.refresh())
+        aspect_row.addWidget(self.preview_button)
+        vf_l.addLayout(aspect_row)
+        tabs.addTab(vf, tr("Viewfinder"))
+
+        shots_tab = QWidget()
+        shots_l = QVBoxLayout(shots_tab)
+        shots_l.addWidget(QLabel(tr("Shot list")))
         self.shots = QListWidget()
         self.shots.setObjectName("camera.mark.shots")
-        later.addWidget(self.shots, 1)
-        later.addWidget(QLabel(tr("Checks")))
+        shots_l.addWidget(self.shots, 1)
+        self.shot_name = QLineEdit()
+        self.shot_name.setObjectName("camera.mark.shot.name")
+        self.shot_name.setPlaceholderText(tr("Shot name"))
+        shots_l.addWidget(self.shot_name)
+        shot_btns = QHBoxLayout()
+        self.add_shot = QPushButton(tr("Add shot"))
+        self.add_shot.setObjectName("camera.mark.shot.add")
+        self.add_shot.clicked.connect(lambda _c=False: self._add_shot())
+        self.remove_shot = QPushButton(tr("Remove shot"))
+        self.remove_shot.setObjectName("camera.mark.shot.remove")
+        self.remove_shot.clicked.connect(lambda _c=False: self._remove_shot())
+        shot_btns.addWidget(self.add_shot)
+        shot_btns.addWidget(self.remove_shot)
+        shots_l.addLayout(shot_btns)
+        tabs.addTab(shots_tab, tr("Shot list"))
+
+        checks_tab = QWidget()
+        checks_l = QVBoxLayout(checks_tab)
+        checks_l.addWidget(QLabel(tr("Checks")))
+        advisory = QLabel(tr("Advisory only. Checks never block saving or editing."))
+        advisory.setObjectName("camera.mark.checks.advisory")
+        advisory.setWordWrap(True)
+        checks_l.addWidget(advisory)
         self.checks = QListWidget()
         self.checks.setObjectName("camera.mark.checks")
-        later.addWidget(self.checks, 1)
-        root.addLayout(later)
+        checks_l.addWidget(self.checks, 1)
+        self.run_checks = QPushButton(tr("Run checks"))
+        self.run_checks.setObjectName("camera.mark.checks.run")
+        self.run_checks.clicked.connect(lambda _c=False: self._run_checks())
+        checks_l.addWidget(self.run_checks)
+        tabs.addTab(checks_tab, tr("Checks"))
+
+        time_tab = QWidget()
+        time_l = QVBoxLayout(time_tab)
+        time_l.addWidget(QLabel(tr("Timeline")))
+        self.timeline = QLabel("")
+        self.timeline.setObjectName("camera.mark.timeline")
+        time_l.addWidget(self.timeline)
+        self.looped = QCheckBox(tr("Loop"))
+        self.looped.setObjectName("camera.mark.timeline.loop")
+        self.looped.toggled.connect(lambda _c=False: self._set_loop())
+        time_l.addWidget(self.looped)
+        time_l.addStretch(1)
+        tabs.addTab(time_tab, tr("Timeline"))
+
+        board_tab = QWidget()
+        board_l = QVBoxLayout(board_tab)
+        board_l.addWidget(QLabel(tr("Storyboard")))
+        self.storyboard = QListWidget()
+        self.storyboard.setObjectName("camera.mark.storyboard")
+        board_l.addWidget(self.storyboard, 1)
+        self.add_frame = QPushButton(tr("Add storyboard frame"))
+        self.add_frame.setObjectName("camera.mark.storyboard.add")
+        self.add_frame.clicked.connect(lambda _c=False: self._add_storyboard())
+        board_l.addWidget(self.add_frame)
+        tabs.addTab(board_tab, tr("Storyboard"))
+
+        export_tab = QWidget()
+        export_l = QVBoxLayout(export_tab)
+        export_l.addWidget(QLabel(tr("Export")))
+        self.export_pdf = QPushButton(tr("Export PDF"))
+        self.export_pdf.setObjectName("camera.mark.export.pdf")
+        self.export_pdf.clicked.connect(lambda _c=False: self._export("camera.mark.export.pdf"))
+        self.export_csv = QPushButton(tr("Export CSV"))
+        self.export_csv.setObjectName("camera.mark.export.csv")
+        self.export_csv.clicked.connect(lambda _c=False: self._export("camera.mark.export.csv"))
+        self.export_video = QPushButton(tr("Export animatics"))
+        self.export_video.setObjectName("camera.mark.export.video")
+        self.export_video.clicked.connect(lambda _c=False: self._export("camera.mark.export.video"))
+        export_l.addWidget(self.export_pdf)
+        export_l.addWidget(self.export_csv)
+        export_l.addWidget(self.export_video)
+        export_l.addStretch(1)
+        tabs.addTab(export_tab, tr("Export"))
+        root.addWidget(tabs)
 
         self.status = QLabel("")
         self.status.setObjectName("camera.mark.status")
@@ -371,17 +492,49 @@ class CameraMarkPanel(QDialog):
             for row in rows if isinstance(rows, list) else []:
                 if isinstance(row, dict):
                     self.shots.addItem(str(row.get("name") or row.get("id") or ""))
+            timeline = result.get("timeline") if isinstance(result, dict) else None
+            if isinstance(timeline, dict):
+                duration = timeline.get("duration") or 0
+                looped = bool(timeline.get("looped"))
+                self.timeline.setText(f"{tr('Duration')}: {duration}")
+                self.looped.blockSignals(True)
+                self.looped.setChecked(looped)
+                self.looped.blockSignals(False)
+            self.storyboard.clear()
+            sets = result.get("storyboard_sets") if isinstance(result, dict) else None
+            for item in sets if isinstance(sets, list) else []:
+                if isinstance(item, dict):
+                    raw_frames = item.get("frames")
+                    frames = raw_frames if isinstance(raw_frames, list) else []
+                    self.storyboard.addItem(f"{item.get('name') or item.get('id')} ({len(frames)})")
 
         def got_preview(result: Any, _blob: bytes | None) -> None:
-            cameras = result.get("cameras") if isinstance(result, dict) else 0
-            self.viewfinder.setText(str(cameras if isinstance(cameras, int) else 0))
+            if not isinstance(result, dict):
+                self.viewfinder.setText("0")
+                return
+            if result.get("preview") is None and "hfov_deg" not in result:
+                cameras = result.get("cameras")
+                self.viewfinder.setText(str(cameras if isinstance(cameras, int) else 0))
+                return
+            hfov = _as_float(result.get("hfov_deg"))
+            vfov = _as_float(result.get("vfov_deg"))
+            focal = _as_float(result.get("focal_length_mm"))
+            self.viewfinder.setText(f"{focal:.1f} mm  FOV {hfov:.1f}×{vfov:.1f}")
 
         def failed(message: str) -> None:
             self.status.setText(message)
 
         self.engine.execute("camera.mark.plan.get", {}, on_reply=got_plan, on_error=failed)
         self.engine.execute("camera.mark.shot.list", {}, on_reply=got_shots, on_error=failed)
-        self.engine.execute("camera.mark.viewfinder.preview", {}, on_reply=got_preview, on_error=failed)
+        preview_params = {
+            "location": self.location.currentData() or "grid",
+            "time": self.time_of_day.currentData() or "day",
+            "aspect_w": float(self.aspect_w.value()),
+            "aspect_h": float(self.aspect_h.value()),
+            "png": True,
+        }
+        self.engine.execute("camera.mark.viewfinder.preview", preview_params, on_reply=got_preview, on_error=failed)
+        self._run_checks()
 
     def _run(self, command: str, params: dict[str, Any]) -> None:
         def ok(_result: Any, _blob: bytes | None) -> None:
@@ -485,8 +638,64 @@ class CameraMarkPanel(QDialog):
                 {k: v for k, v in cam.items() if k != "fov"} for cam in (self._snapshot.get("cameras") or []) if isinstance(cam, dict)
             ],
             "markers": self._snapshot.get("markers") or [],
+            "shots": self._snapshot.get("shots") or [],
+            "storyboard": self._snapshot.get("storyboard") or [],
+            "viewfinder": self._snapshot.get("viewfinder") or {},
+            "timeline": self._snapshot.get("timeline") or {},
+            "storyboard_sets": self._snapshot.get("storyboard_sets") or [],
         }
         self._run("camera.mark.import.json", {"json": json.dumps(payload)})
+
+    def _add_shot(self) -> None:
+        name = self.shot_name.text().strip() or "Shot"
+        cameras = self._snapshot.get("cameras")
+        camera_id = 0
+        if isinstance(cameras, list) and cameras and isinstance(cameras[-1], dict):
+            camera_id = int(cameras[-1].get("id") or 0)
+        self._run("camera.mark.shot.add", {"name": name, "camera_id": camera_id, "duration": 24})
+
+    def _remove_shot(self) -> None:
+        item = self.shots.currentItem()
+        shots = self._snapshot.get("shots")
+        if item is None or not isinstance(shots, list):
+            if isinstance(shots, list) and shots and isinstance(shots[-1], dict) and shots[-1].get("id"):
+                self._run("camera.mark.shot.remove", {"id": shots[-1]["id"]})
+            return
+        row = self.shots.currentRow()
+        if 0 <= row < len(shots) and isinstance(shots[row], dict) and shots[row].get("id"):
+            self._run("camera.mark.shot.remove", {"id": shots[row]["id"]})
+
+    def _run_checks(self) -> None:
+        def got(result: Any, _blob: bytes | None) -> None:
+            self.checks.clear()
+            findings = result.get("findings") if isinstance(result, dict) else None
+            for row in findings if isinstance(findings, list) else []:
+                if isinstance(row, dict):
+                    self.checks.addItem(str(row.get("reason") or row.get("rule_id") or ""))
+
+        def failed(message: str) -> None:
+            self.status.setText(message)
+
+        self.engine.execute("camera.mark.checks.run", {}, on_reply=got, on_error=failed)
+
+    def _set_loop(self) -> None:
+        timeline = dict(self._snapshot.get("timeline") or {})
+        timeline["looped"] = bool(self.looped.isChecked())
+        self._run("camera.mark.import.json", {"merge": True, "json": json.dumps({"timeline": timeline})})
+
+    def _add_storyboard(self) -> None:
+        self._run("camera.mark.storyboard.add", {"set": "Storyboard"})
+
+    def _export(self, command: str) -> None:
+        def ok(result: Any, _blob: bytes | None) -> None:
+            if isinstance(result, dict):
+                self.status.setText(str(result.get("path") or result.get("pages") or result.get("frames") or "ok"))
+            self.refresh()
+
+        def failed(message: str) -> None:
+            self.status.setText(message)
+
+        self.engine.execute(command, {}, on_reply=ok, on_error=failed)
 
     def ui_state(self) -> dict[str, Any]:
         return {
@@ -497,6 +706,8 @@ class CameraMarkPanel(QDialog):
             "viewfinder": self.viewfinder.text(),
             "shots": [self.shots.item(i).text() for i in range(self.shots.count())],
             "checks": [self.checks.item(i).text() for i in range(self.checks.count())],
+            "timeline": self.timeline.text(),
+            "storyboard": [self.storyboard.item(i).text() for i in range(self.storyboard.count())],
             "status": self.status.text(),
         }
 

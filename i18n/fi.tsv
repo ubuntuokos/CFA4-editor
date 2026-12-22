@@ -6397,3 +6397,22 @@ export.summary	Low	matala
 	Place equipment	Sijoita kalusto
 	Set path key	Aseta polun avain
 	Import JSON	Tuo JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Pohja, etsin, otosluettelo, tarkistukset, aikajana, kuvakäsikirjoitus ja vienti.
+	City	Kaupunki
+	Park	Puisto
+	Downtown	Keskusta
+	Countryside	Maaseutu
+	Day	Päivä
+	Golden hour	Kultainen hetki
+	Time of day	Vuorokaudenaika
+	Refresh preview	Päivitä esikatselu
+	Shot name	Otoksen nimi
+	Add shot	Lisää otos
+	Remove shot	Poista otos
+	Advisory only. Checks never block saving or editing.	Vain huomautus. Tarkistukset eivät koskaan estä tallennusta tai muokkausta.
+	Run checks	Suorita tarkistukset
+	Storyboard	Kuvakäsikirjoitus
+	Add storyboard frame	Lisää kuvakäsikirjoitusruutu
+	Export PDF	Vie PDF
+	Export CSV	Vie CSV
+	Export animatics	Vie animatics

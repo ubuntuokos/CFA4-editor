@@ -6404,3 +6404,22 @@
 	Place equipment	機材を配置
 	Set path key	パスのキーを設定
 	Import JSON	JSON を読み込む
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	平面図、ビューファインダー、ショットリスト、チェック、タイムライン、ストーリーボード、書き出し。
+	City	都市
+	Park	公園
+	Downtown	繁華街
+	Countryside	田園
+	Day	昼
+	Golden hour	ゴールデンアワー
+	Time of day	時間帯
+	Refresh preview	プレビューを更新
+	Shot name	ショット名
+	Add shot	ショットを追加
+	Remove shot	ショットを削除
+	Advisory only. Checks never block saving or editing.	助言のみ。チェックは保存や編集を止めません。
+	Run checks	チェックを実行
+	Storyboard	ストーリーボード
+	Add storyboard frame	ストーリーボードにフレームを追加
+	Export PDF	PDFを書き出す
+	Export CSV	CSVを書き出す
+	Export animatics	アニマティクスを書き出す

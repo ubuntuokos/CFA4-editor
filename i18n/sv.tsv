@@ -6397,3 +6397,22 @@ export.summary	Low	låg
 	Place equipment	Placera utrustning
 	Set path key	Ange bansnyckel
 	Import JSON	Importera JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, sökare, tagningslista, kontroller, tidslinje, storyboard och export.
+	City	Stad
+	Park	Parkområde
+	Downtown	Centrum
+	Countryside	Landsbygd
+	Day	Dag
+	Golden hour	Gyllene timmen
+	Time of day	Tid på dagen
+	Refresh preview	Uppdatera förhandsvisning
+	Shot name	Tagningsnamn
+	Add shot	Lägg till tagning
+	Remove shot	Ta bort tagning
+	Advisory only. Checks never block saving or editing.	Endast råd. Kontroller blockerar aldrig sparande eller redigering.
+	Run checks	Kör kontroller
+	Storyboard	Storyboardset
+	Add storyboard frame	Lägg till storyboardruta
+	Export PDF	Exportera PDF
+	Export CSV	Exportera CSV
+	Export animatics	Exportera animatics

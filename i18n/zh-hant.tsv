@@ -6394,3 +6394,22 @@ export.summary	Low	低
 	Place equipment	放置設備
 	Set path key	設定路徑關鍵影格
 	Import JSON	匯入 JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	平面圖、觀景窗、鏡頭清單、檢查、時間軸、故事板與匯出。
+	City	城市
+	Park	公園
+	Downtown	市中心
+	Countryside	鄉村
+	Day	白天
+	Golden hour	黃金時段
+	Time of day	時段
+	Refresh preview	重新整理預覽
+	Shot name	鏡頭名稱
+	Add shot	新增鏡頭
+	Remove shot	移除鏡頭
+	Advisory only. Checks never block saving or editing.	僅提示。檢查從不阻止儲存或編輯。
+	Run checks	執行檢查
+	Storyboard	故事板
+	Add storyboard frame	新增故事板影格
+	Export PDF	匯出 PDF
+	Export CSV	匯出 CSV
+	Export animatics	匯出動畫分鏡

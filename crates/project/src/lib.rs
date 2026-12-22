@@ -1615,6 +1615,10 @@ impl Project {
         self.camera_mark.cameras.iter().for_each(|c| see(c.id));
         self.camera_mark.markers.iter().for_each(|m| see(m.id));
         self.camera_mark.shots.iter().for_each(|s| see(s.id));
+        self.camera_mark.storyboard_sets.iter().for_each(|s| {
+            see(s.id);
+            s.frames.iter().for_each(|f| see(f.id));
+        });
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {

@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-camera-apps"
-description = "CFA4 camera applications skeleton: CAM-CTRL, CAM-TRACK, CAM-MARK (CFA4-CAMERA-APPS-001 CA1)"
+description = "CFA4 camera applications: CAM-CTRL, CAM-TRACK, CAM-MARK (CFA4-CAMERA-APPS-001)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

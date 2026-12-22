@@ -6397,3 +6397,22 @@ export.summary	Low	χαμηλή
 	Place equipment	Τοποθέτηση εξοπλισμού
 	Set path key	Ορισμός κλειδιού διαδρομής
 	Import JSON	Εισαγωγή JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Κάτοψη, σκόπευτρο, λίστα λήψεων, έλεγχοι, χρονογραμμή, storyboard και εξαγωγή.
+	City	Πόλη
+	Park	Πάρκο
+	Downtown	Κέντρο
+	Countryside	Ύπαιθρος
+	Day	Ημέρα
+	Golden hour	Χρυσή ώρα
+	Time of day	Ώρα της ημέρας
+	Refresh preview	Ανανέωση προεπισκόπησης
+	Shot name	Όνομα λήψης
+	Add shot	Προσθήκη λήψης
+	Remove shot	Αφαίρεση λήψης
+	Advisory only. Checks never block saving or editing.	Μόνο προειδοποίηση. Οι έλεγχοι δεν εμποδίζουν ποτέ αποθήκευση ή επεξεργασία.
+	Run checks	Εκτέλεση ελέγχων
+	Storyboard	Εικονογραφημένο σενάριο
+	Add storyboard frame	Προσθήκη καρέ storyboard
+	Export PDF	Εξαγωγή PDF
+	Export CSV	Εξαγωγή CSV
+	Export animatics	Εξαγωγή animatic

@@ -1,7 +1,7 @@
 //! CAM-MARK project section (`camera_mark`): plans, inventory, library, cameras, markers, paths.
 //!
-//! CA3 is the Plan View / Inventory / camera-marking base. Shot list, viewfinder, checks,
-//! storyboard and export stay in later phases; their fields remain so old CA1 files still load.
+//! CA3 is the Plan View / Inventory / camera-marking base. CA4 fills shot list, viewfinder,
+//! checks, storyboard and export. Older CA1/CA3 files still load through serde defaults.
 //! Lengths are stored in metres (plan §3.5). Time is [`Tick`] (R5.10).
 
 use cfa4_time::Tick;
@@ -17,8 +17,12 @@ pub const MAX_CAMERAS: usize = 256;
 pub const MAX_MARKERS: usize = 1024;
 pub const MAX_LIBRARY: usize = 256;
 pub const MAX_PATH_KEYS: usize = 1024;
+pub const MAX_SHOTS: usize = 1024;
+pub const MAX_STORYBOARD_SETS: usize = 64;
+pub const MAX_STORYBOARD_FRAMES: usize = 256;
 pub const MAX_IMPORT_BYTES: usize = 1_000_000;
 pub const MAX_NAME_CHARS: usize = 256;
+pub const MAX_PNG_BASE64: usize = 2_000_000;
 
 const DEFAULT_GRID_M: f64 = 1.0;
 const DEFAULT_PLAN_M: f64 = 20.0;
@@ -286,6 +290,12 @@ pub struct MarkMarker {
     pub x_m: f64,
     #[serde(default)]
     pub y_m: f64,
+    /// Facing or light heading in degrees. CA3 files omit this (defaults to 0).
+    #[serde(default)]
+    pub heading_deg: f64,
+    /// True when this equipment marker is a light (CA4 continuity).
+    #[serde(default)]
+    pub light: bool,
 }
 
 /// Computed field-of-view cone on the plan (metres, degrees).
@@ -303,8 +313,19 @@ pub struct FovCone {
     pub right_y_m: f64,
 }
 
-/// One shot-list row. Length is exact time (R5.10). Filled in CA4.
+/// Per-shot blocking of a marker. Empty blocking falls back to the plan marker pose.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct MarkBlocking {
+    #[serde(default)]
+    pub marker_id: u64,
+    #[serde(default)]
+    pub x_m: f64,
+    #[serde(default)]
+    pub y_m: f64,
+}
+
+/// One shot-list row. Length is exact time (R5.10).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MarkShot {
     #[serde(default)]
     pub id: u64,
@@ -316,6 +337,132 @@ pub struct MarkShot {
     pub duration: Tick,
     #[serde(default)]
     pub notes: String,
+    #[serde(default)]
+    pub order: u32,
+    #[serde(default)]
+    pub focal_length_mm: f64,
+    #[serde(default = "default_fps")]
+    pub fps: f64,
+    #[serde(default = "default_aspect_w")]
+    pub aspect_w: f64,
+    #[serde(default = "default_aspect_h")]
+    pub aspect_h: f64,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub actor_ids: Vec<u64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub element_ids: Vec<u64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub equipment_ids: Vec<u64>,
+    #[serde(default)]
+    pub subject_id: u64,
+    #[serde(default)]
+    pub light_heading_deg: f64,
+    #[serde(default)]
+    pub has_light: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub blocking: Vec<MarkBlocking>,
+}
+
+fn default_fps() -> f64 {
+    24.0
+}
+fn default_aspect_w() -> f64 {
+    16.0
+}
+fn default_aspect_h() -> f64 {
+    9.0
+}
+
+impl Default for MarkShot {
+    fn default() -> Self {
+        Self {
+            id: 0,
+            name: String::new(),
+            camera_id: 0,
+            duration: Tick(0),
+            notes: String::new(),
+            order: 0,
+            focal_length_mm: 0.0,
+            fps: 24.0,
+            aspect_w: 16.0,
+            aspect_h: 9.0,
+            actor_ids: Vec::new(),
+            element_ids: Vec::new(),
+            equipment_ids: Vec::new(),
+            subject_id: 0,
+            light_heading_deg: 0.0,
+            has_light: false,
+            blocking: Vec::new(),
+        }
+    }
+}
+
+/// Viewfinder location / time / aspect stored with the plan.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct MarkViewfinder {
+    #[serde(default)]
+    pub location: crate::viewfinder::ViewLocation,
+    #[serde(default)]
+    pub time: crate::viewfinder::ViewTime,
+    #[serde(default = "default_aspect_w")]
+    pub aspect_w: f64,
+    #[serde(default = "default_aspect_h")]
+    pub aspect_h: f64,
+    #[serde(default)]
+    pub camera_id: u64,
+}
+
+impl Default for MarkViewfinder {
+    fn default() -> Self {
+        Self { location: crate::viewfinder::ViewLocation::Grid, time: crate::viewfinder::ViewTime::Day, aspect_w: 16.0, aspect_h: 9.0, camera_id: 0 }
+    }
+}
+
+/// Playback timeline metadata. Does not drive editor playback (R5.5).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct MarkTimeline {
+    #[serde(default)]
+    pub duration: Tick,
+    #[serde(default)]
+    pub looped: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub keys: Vec<Tick>,
+}
+
+impl Default for MarkTimeline {
+    fn default() -> Self {
+        Self { duration: Tick(0), looped: false, keys: Vec::new() }
+    }
+}
+
+/// One saved viewfinder frame.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct MarkStoryboardFrame {
+    #[serde(default)]
+    pub id: u64,
+    #[serde(default)]
+    pub shot_id: u64,
+    #[serde(default)]
+    pub camera_id: u64,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub width: u32,
+    #[serde(default)]
+    pub height: u32,
+    #[serde(default)]
+    pub png_base64: String,
+}
+
+/// Named storyboard set of viewfinder frames.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct MarkStoryboardSet {
+    #[serde(default)]
+    pub id: u64,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub frames: Vec<MarkStoryboardFrame>,
 }
 
 /// Additive `Project.camera_mark` section.
@@ -341,6 +488,12 @@ pub struct CameraMarkProject {
     pub shots: Vec<MarkShot>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub storyboard: Vec<String>,
+    #[serde(default)]
+    pub viewfinder: MarkViewfinder,
+    #[serde(default)]
+    pub timeline: MarkTimeline,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub storyboard_sets: Vec<MarkStoryboardSet>,
 }
 
 impl Default for CameraMarkProject {
@@ -356,6 +509,9 @@ impl Default for CameraMarkProject {
             markers: Vec::new(),
             shots: Vec::new(),
             storyboard: Vec::new(),
+            viewfinder: MarkViewfinder::default(),
+            timeline: MarkTimeline::default(),
+            storyboard_sets: Vec::new(),
         }
     }
 }
@@ -492,6 +648,9 @@ impl CameraMarkProject {
             && self.markers.is_empty()
             && self.shots.is_empty()
             && self.storyboard.is_empty()
+            && self.viewfinder == MarkViewfinder::default()
+            && self.timeline == MarkTimeline::default()
+            && self.storyboard_sets.is_empty()
     }
 
     pub fn validate(&self) -> Result<(), CameraAppsError> {
@@ -500,8 +659,25 @@ impl CameraMarkProject {
             || self.cameras.len() > MAX_CAMERAS
             || self.markers.len() > MAX_MARKERS
             || self.library.len() > MAX_LIBRARY
+            || self.shots.len() > MAX_SHOTS
+            || self.storyboard_sets.len() > MAX_STORYBOARD_SETS
         {
             return Err(CameraAppsError::Invalid("camera_mark collection exceeds the size limit".into()));
+        }
+        if !self.viewfinder.aspect_w.is_finite() || !self.viewfinder.aspect_h.is_finite() || self.viewfinder.aspect_w <= 0.0 || self.viewfinder.aspect_h <= 0.0
+        {
+            return Err(CameraAppsError::Invalid("camera_mark viewfinder aspect is invalid".into()));
+        }
+        if self.timeline.duration.0 < 0 {
+            return Err(CameraAppsError::Invalid("camera_mark timeline duration is negative".into()));
+        }
+        if self.timeline.keys.len() > MAX_PATH_KEYS {
+            return Err(CameraAppsError::Invalid("camera_mark timeline has too many keys".into()));
+        }
+        for k in &self.timeline.keys {
+            if k.0 < 0 {
+                return Err(CameraAppsError::Invalid("camera_mark timeline key time is negative".into()));
+            }
         }
         if !finite(self.viewport.zoom) || self.viewport.zoom <= 0.0 || !finite(self.viewport.pan_x_m) || !finite(self.viewport.pan_y_m) {
             return Err(CameraAppsError::Invalid("camera_mark viewport is invalid".into()));
@@ -550,13 +726,38 @@ impl CameraMarkProject {
         }
         for m in &self.markers {
             check_name(&m.name)?;
-            if ![m.x_m, m.y_m].iter().all(|v| finite(*v)) {
+            if ![m.x_m, m.y_m, m.heading_deg].iter().all(|v| finite(*v)) {
                 return Err(CameraAppsError::Invalid("camera_mark marker position is not finite".into()));
             }
         }
         for s in &self.shots {
+            check_name(&s.name)?;
+            check_name(&s.notes)?;
             if s.duration.0 < 0 {
                 return Err(CameraAppsError::Invalid("camera_mark shot duration is negative".into()));
+            }
+            if ![s.focal_length_mm, s.fps, s.aspect_w, s.aspect_h, s.light_heading_deg].iter().all(|v| finite(*v)) {
+                return Err(CameraAppsError::Invalid("camera_mark shot lens or timing is not finite".into()));
+            }
+            if s.fps < 0.0 || s.aspect_w < 0.0 || s.aspect_h < 0.0 {
+                return Err(CameraAppsError::Invalid("camera_mark shot fps or aspect is invalid".into()));
+            }
+            for b in &s.blocking {
+                if ![b.x_m, b.y_m].iter().all(|v| finite(*v)) {
+                    return Err(CameraAppsError::Invalid("camera_mark shot blocking is not finite".into()));
+                }
+            }
+        }
+        for set in &self.storyboard_sets {
+            check_name(&set.name)?;
+            if set.frames.len() > MAX_STORYBOARD_FRAMES {
+                return Err(CameraAppsError::Invalid("camera_mark storyboard set is too large".into()));
+            }
+            for f in &set.frames {
+                check_name(&f.name)?;
+                if f.png_base64.len() > MAX_PNG_BASE64 {
+                    return Err(CameraAppsError::Invalid("camera_mark storyboard PNG is too large".into()));
+                }
             }
         }
         Ok(())
@@ -863,6 +1064,15 @@ impl CameraMarkProject {
             if value.get("storyboard").is_some() {
                 self.storyboard = incoming.storyboard;
             }
+            if value.get("viewfinder").is_some() {
+                self.viewfinder = incoming.viewfinder;
+            }
+            if value.get("timeline").is_some() {
+                self.timeline = incoming.timeline;
+            }
+            if value.get("storyboard_sets").is_some() {
+                self.storyboard_sets = incoming.storyboard_sets;
+            }
         } else {
             *self = incoming;
         }
@@ -896,6 +1106,179 @@ impl CameraMarkProject {
             "markers": self.markers,
             "shots": self.shots,
             "storyboard": self.storyboard,
+            "viewfinder": self.viewfinder,
+            "timeline": self.timeline,
+            "storyboard_sets": self.storyboard_sets,
         }))
+    }
+
+    pub fn add_shot(&mut self, mut shot: MarkShot, alloc: &mut impl FnMut() -> u64) -> Result<u64, CameraAppsError> {
+        if self.shots.len() >= MAX_SHOTS {
+            return Err(CameraAppsError::Invalid("too many camera_mark shots".into()));
+        }
+        check_name(&shot.name)?;
+        check_name(&shot.notes)?;
+        if shot.duration.0 < 0 {
+            return Err(CameraAppsError::Invalid("camera_mark shot duration is negative".into()));
+        }
+        if shot.camera_id != 0 && !self.cameras.iter().any(|c| c.id == shot.camera_id || c.camera_id == shot.camera_id) {
+            return Err(CameraAppsError::Invalid("unknown camera_mark camera id".into()));
+        }
+        if shot.focal_length_mm == 0.0
+            && let Some(cam) = self.cameras.iter().find(|c| c.id == shot.camera_id).or_else(|| self.cameras.first())
+        {
+            shot.focal_length_mm = cam.focal_length_mm;
+            if shot.camera_id == 0 {
+                shot.camera_id = cam.id;
+            }
+        }
+        if shot.fps <= 0.0 {
+            shot.fps = 24.0;
+        }
+        if shot.aspect_w <= 0.0 {
+            shot.aspect_w = self.viewfinder.aspect_w;
+        }
+        if shot.aspect_h <= 0.0 {
+            shot.aspect_h = self.viewfinder.aspect_h;
+        }
+        let id = if shot.id == 0 { alloc() } else { shot.id };
+        if self.shots.iter().any(|s| s.id == id) {
+            return Err(CameraAppsError::Invalid("camera_mark shot id is already used".into()));
+        }
+        shot.id = id;
+        if shot.order == 0 {
+            shot.order = (self.shots.len() as u32).saturating_add(1);
+        }
+        if shot.name.is_empty() {
+            shot.name = format!("Shot {id}");
+        }
+        self.shots.push(shot);
+        self.refresh_timeline();
+        Ok(id)
+    }
+
+    pub fn set_shot(&mut self, id: u64, patch: &MarkShot) -> Result<(), CameraAppsError> {
+        if id == 0 {
+            return Err(CameraAppsError::Invalid("camera_mark shot id is missing".into()));
+        }
+        check_name(&patch.name)?;
+        check_name(&patch.notes)?;
+        if patch.duration.0 < 0 {
+            return Err(CameraAppsError::Invalid("camera_mark shot duration is negative".into()));
+        }
+        let slot = self.shots.iter_mut().find(|s| s.id == id).ok_or_else(|| CameraAppsError::Invalid("unknown camera_mark shot id".into()))?;
+        if !patch.name.is_empty() {
+            slot.name = patch.name.clone();
+        }
+        if patch.camera_id != 0 {
+            slot.camera_id = patch.camera_id;
+        }
+        slot.duration = patch.duration;
+        slot.notes = patch.notes.clone();
+        if patch.order != 0 {
+            slot.order = patch.order;
+        }
+        if patch.focal_length_mm > 0.0 {
+            slot.focal_length_mm = patch.focal_length_mm;
+        }
+        if patch.fps > 0.0 {
+            slot.fps = patch.fps;
+        }
+        if patch.aspect_w > 0.0 {
+            slot.aspect_w = patch.aspect_w;
+        }
+        if patch.aspect_h > 0.0 {
+            slot.aspect_h = patch.aspect_h;
+        }
+        slot.actor_ids = patch.actor_ids.clone();
+        slot.element_ids = patch.element_ids.clone();
+        slot.equipment_ids = patch.equipment_ids.clone();
+        slot.subject_id = patch.subject_id;
+        slot.light_heading_deg = patch.light_heading_deg;
+        slot.has_light = patch.has_light;
+        slot.blocking = patch.blocking.clone();
+        self.refresh_timeline();
+        Ok(())
+    }
+
+    pub fn remove_shot(&mut self, id: u64) -> Result<(), CameraAppsError> {
+        if id == 0 {
+            return Err(CameraAppsError::Invalid("camera_mark shot id is missing".into()));
+        }
+        let before = self.shots.len();
+        self.shots.retain(|s| s.id != id);
+        if self.shots.len() == before {
+            return Err(CameraAppsError::Invalid("unknown camera_mark shot id".into()));
+        }
+        self.refresh_timeline();
+        Ok(())
+    }
+
+    pub fn set_timeline(&mut self, timeline: MarkTimeline) -> Result<(), CameraAppsError> {
+        if timeline.duration.0 < 0 {
+            return Err(CameraAppsError::Invalid("camera_mark timeline duration is negative".into()));
+        }
+        if timeline.keys.len() > MAX_PATH_KEYS {
+            return Err(CameraAppsError::Invalid("camera_mark timeline has too many keys".into()));
+        }
+        self.timeline = timeline;
+        Ok(())
+    }
+
+    pub fn set_viewfinder(&mut self, view: MarkViewfinder) -> Result<(), CameraAppsError> {
+        if !view.aspect_w.is_finite() || !view.aspect_h.is_finite() || view.aspect_w <= 0.0 || view.aspect_h <= 0.0 {
+            return Err(CameraAppsError::Invalid("camera_mark viewfinder aspect is invalid".into()));
+        }
+        self.viewfinder = view;
+        Ok(())
+    }
+
+    fn refresh_timeline(&mut self) {
+        let mut t = 0i64;
+        let mut keys = Vec::new();
+        let mut shots = self.shots.clone();
+        shots.sort_by_key(|s| (s.order, s.id));
+        for s in &shots {
+            keys.push(Tick(t));
+            t = t.saturating_add(s.duration.0.max(0));
+        }
+        self.timeline.duration = Tick(t);
+        self.timeline.keys = keys;
+    }
+
+    pub fn add_storyboard_frame(
+        &mut self,
+        set_name: String,
+        mut frame: MarkStoryboardFrame,
+        alloc: &mut impl FnMut() -> u64,
+    ) -> Result<(u64, u64), CameraAppsError> {
+        check_name(&set_name)?;
+        check_name(&frame.name)?;
+        if frame.png_base64.len() > MAX_PNG_BASE64 {
+            return Err(CameraAppsError::Invalid("camera_mark storyboard PNG is too large".into()));
+        }
+        let set_id = if let Some(existing) = self.storyboard_sets.iter().find(|s| s.name == set_name || (set_name.is_empty() && s.id != 0)) {
+            existing.id
+        } else {
+            if self.storyboard_sets.len() >= MAX_STORYBOARD_SETS {
+                return Err(CameraAppsError::Invalid("too many camera_mark storyboard sets".into()));
+            }
+            let id = alloc();
+            let name = if set_name.is_empty() { format!("Storyboard {id}") } else { set_name };
+            self.storyboard_sets.push(MarkStoryboardSet { id, name, frames: Vec::new() });
+            id
+        };
+        let frame_id = if frame.id == 0 { alloc() } else { frame.id };
+        frame.id = frame_id;
+        if frame.name.is_empty() {
+            frame.name = format!("Frame {frame_id}");
+        }
+        let set =
+            self.storyboard_sets.iter_mut().find(|s| s.id == set_id).ok_or_else(|| CameraAppsError::Invalid("unknown camera_mark storyboard set".into()))?;
+        if set.frames.len() >= MAX_STORYBOARD_FRAMES {
+            return Err(CameraAppsError::Invalid("camera_mark storyboard set is too large".into()));
+        }
+        set.frames.push(frame);
+        Ok((set_id, frame_id))
     }
 }

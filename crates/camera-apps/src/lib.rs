@@ -5,7 +5,8 @@
 //! `cfa4-camera-core` (F1); this crate does not duplicate it.
 //!
 //! CA3 fills the CAM-MARK Plan View, Inventory, Library and camera-marking base.
-//! Tracking, solving, viewfinder, shot list and export belong to later phases.
+//! CA4 fills the viewfinder, shot list, continuity checks, timeline, storyboard and export.
+//! Tracking and solving belong to later phases.
 //!
 //! Layer: L1, same as `camera-core` and `project`, so the document model can
 //! store the sections without an upward edge (R5.9).
@@ -14,17 +15,23 @@
 
 use thiserror::Error;
 
+pub mod checks;
 pub mod commands;
+pub mod csv;
 pub mod ctrl;
 pub mod mark;
+pub mod pdf;
+pub mod png;
+pub mod report;
 pub mod track;
 pub mod units;
+pub mod viewfinder;
 
 pub use commands::{CTRL_COMMANDS, MARK_COMMANDS, TRACK_COMMANDS, all_command_ids};
 pub use ctrl::CameraCtrlProject;
 pub use mark::{
-    CameraMarkProject, FovCone, MarkCamera, MarkElement, MarkElementKind, MarkLibraryItem, MarkMarker, MarkMarkerKind, MarkPathKey, MarkPlan, MarkViewport,
-    fov_cone, fov_degrees,
+    CameraMarkProject, FovCone, MarkBlocking, MarkCamera, MarkElement, MarkElementKind, MarkLibraryItem, MarkMarker, MarkMarkerKind, MarkPathKey, MarkPlan,
+    MarkShot, MarkStoryboardFrame, MarkStoryboardSet, MarkTimeline, MarkViewfinder, MarkViewport, fov_cone, fov_degrees,
 };
 pub use track::CameraTrackProject;
 pub use units::{DisplayUnit, feet_to_metres, metres_to_feet};

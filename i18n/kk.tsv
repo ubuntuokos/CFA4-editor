@@ -6397,3 +6397,22 @@ export.summary	Low	төмен
 	Place equipment	Жабдықты орналастыру
 	Set path key	Жол кілтін орнату
 	Import JSON	JSON импорттау
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Жоспар, көріністапқыш, кадрлар тізімі, тексерулер, уақыт шкаласы, сториборд және экспорт.
+	City	Қала
+	Park	Саябақ
+	Downtown	Қала орталығы
+	Countryside	Ауыл
+	Day	Күн
+	Golden hour	Алтын сағат
+	Time of day	Тәулік уақыты
+	Refresh preview	Алдын ала қарауды жаңарту
+	Shot name	Кадр атауы
+	Add shot	Кадр қосу
+	Remove shot	Кадрды жою
+	Advisory only. Checks never block saving or editing.	Тек ескерту. Тексерулер сақтауды немесе өңдеуді ешқашан бөгемейді.
+	Run checks	Тексерулерді іске қосу
+	Storyboard	Сториборд
+	Add storyboard frame	Сториборд кадрын қосу
+	Export PDF	PDF экспорттау
+	Export CSV	CSV экспорттау
+	Export animatics	Аниматикті экспорттау

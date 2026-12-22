@@ -6378,3 +6378,22 @@
 	Place equipment	Разместить оборудование
 	Set path key	Задать ключ пути
 	Import JSON	Импорт JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	План, видоискатель, список кадров, проверки, таймлайн, раскадровка и экспорт.
+	City	Город
+	Park	Парк
+	Downtown	Центр города
+	Countryside	Сельская местность
+	Day	День
+	Golden hour	Золотой час
+	Time of day	Время суток
+	Refresh preview	Обновить предпросмотр
+	Shot name	Имя кадра
+	Add shot	Добавить кадр
+	Remove shot	Удалить кадр
+	Advisory only. Checks never block saving or editing.	Только предупреждение. Проверки никогда не блокируют сохранение или правку.
+	Run checks	Запустить проверки
+	Storyboard	Раскадровка
+	Add storyboard frame	Добавить кадр раскадровки
+	Export PDF	Экспорт PDF
+	Export CSV	Экспорт CSV
+	Export animatics	Экспорт аниматика

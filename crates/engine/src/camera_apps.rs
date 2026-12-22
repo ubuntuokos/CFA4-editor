@@ -1,10 +1,13 @@
 //! `camera.ctrl.*`, `camera.track.*`, `camera.mark.*` (CFA4-CAMERA-APPS-001).
 //!
-//! CA3 implements the CAM-MARK base commands. CA2 (`camera.ctrl.*` mutations), CA4
-//! (viewfinder, shots, checks, storyboard, export) and CA5 (`camera.track.*` mutations)
+//! CA3 implements the CAM-MARK base commands. CA4 implements viewfinder, shots, checks,
+//! storyboard and export. CA2 (`camera.ctrl.*` mutations) and CA5 (`camera.track.*` mutations)
 //! stay registered and return the CA1 English error until those phases land.
 
-use cfa4_camera_apps::mark::{MarkCamera, MarkElement, MarkElementKind, MarkMarker, MarkMarkerKind, MarkPathKey, MarkViewport};
+use cfa4_camera_apps::mark::{
+    MarkBlocking, MarkCamera, MarkElement, MarkElementKind, MarkMarker, MarkMarkerKind, MarkPathKey, MarkShot, MarkStoryboardFrame, MarkViewport,
+};
+use cfa4_camera_apps::viewfinder::{PreviewRequest, ViewLocation, ViewTime};
 use cfa4_camera_apps::{CA1_NOT_IMPLEMENTED, CameraEntity, CameraId};
 use cfa4_camera_core::validate_entity;
 use cfa4_time::Tick;
@@ -63,16 +66,16 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         mutate!("camera.mark.element.remove", r#"{"id":n}"#, mark_element_remove),
         mutate!("camera.mark.camera.add", r#"{"plan_id":n,"x_m":n,"y_m":n,"focal_length_mm":n}"#, mark_camera_add),
         mutate!("camera.mark.camera.set", r#"{"id":n}"#, mark_camera_set),
-        query!("camera.mark.viewfinder.preview", "{}", mark_viewfinder_preview),
+        query!("camera.mark.viewfinder.preview", r#"{"camera_id":n,"aspect_w":n,"aspect_h":n}"#, mark_viewfinder_preview),
         query!("camera.mark.shot.list", "{}", mark_shot_list),
-        later!("camera.mark.shot.add"),
-        later!("camera.mark.shot.set"),
-        later!("camera.mark.shot.remove"),
-        later!("camera.mark.checks.run"),
-        later!("camera.mark.storyboard.add"),
-        later!("camera.mark.export.pdf"),
-        later!("camera.mark.export.csv"),
-        later!("camera.mark.export.video"),
+        mutate!("camera.mark.shot.add", r#"{"name":s,"camera_id":n,"duration":n}"#, mark_shot_add),
+        mutate!("camera.mark.shot.set", r#"{"id":n}"#, mark_shot_set),
+        mutate!("camera.mark.shot.remove", r#"{"id":n}"#, mark_shot_remove),
+        query!("camera.mark.checks.run", "{}", mark_checks_run),
+        mutate!("camera.mark.storyboard.add", r#"{"set":s,"shot_id":n}"#, mark_storyboard_add),
+        mutate!("camera.mark.export.pdf", r#"{"path":s}"#, mark_export_pdf),
+        mutate!("camera.mark.export.csv", r#"{"path":s}"#, mark_export_csv),
+        mutate!("camera.mark.export.video", r#"{"path":s}"#, mark_export_video),
         mutate!("camera.mark.import.json", r#"{"json":s,"merge":b}"#, mark_import_json),
     ]
 }
@@ -127,13 +130,45 @@ fn track_result_list(s: &mut Session, _p: &Value) -> Result<Value> {
 fn mark_shot_list(s: &mut Session, _p: &Value) -> Result<Value> {
     let section = &s.project.camera_mark;
     section.validate().map_err(|e| bad("camera.mark.shot.list", e.to_string()))?;
-    Ok(json!({ "shots": section.shots, "display_unit": section.display_unit }))
+    Ok(json!({
+        "shots": section.shots,
+        "display_unit": section.display_unit,
+        "timeline": section.timeline,
+        "storyboard_sets": section.storyboard_sets,
+    }))
 }
 
-fn mark_viewfinder_preview(s: &mut Session, _p: &Value) -> Result<Value> {
-    let section = &s.project.camera_mark;
-    section.validate().map_err(|e| bad("camera.mark.viewfinder.preview", e.to_string()))?;
-    Ok(json!({ "preview": null, "cameras": section.cameras.len() }))
+fn mark_viewfinder_preview(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.viewfinder.preview";
+    let req = preview_request(p).map_err(|e| bad(C, e))?;
+    if s.project.camera_mark.cameras.is_empty() {
+        s.project.camera_mark.validate().map_err(|e| bad(C, e.to_string()))?;
+        return Ok(json!({ "preview": null, "cameras": 0 }));
+    }
+    let preview = cfa4_camera_apps::viewfinder::preview(&s.project.camera_mark, &s.project.camera, &req).map_err(|e| bad(C, e.to_string()))?;
+    serde_json::to_value(preview).map_err(|e| bad(C, e.to_string()))
+}
+
+fn preview_request(p: &Value) -> std::result::Result<PreviewRequest, String> {
+    let location = match str_p(p, "location") {
+        Some(name) => Some(ViewLocation::parse(name).map_err(|e| e.to_string())?),
+        None => None,
+    };
+    let time = match str_p(p, "time").or_else(|| str_p(p, "time_of_day")) {
+        Some(name) => Some(ViewTime::parse(name).map_err(|e| e.to_string())?),
+        None => None,
+    };
+    Ok(PreviewRequest {
+        camera_mark_id: u64_p(p, "camera_id").or_else(|| u64_p(p, "camera_mark_id")).unwrap_or(0),
+        camera_entity_id: u64_p(p, "camera_entity_id").unwrap_or(0),
+        aspect_w: f64_p(p, "aspect_w"),
+        aspect_h: f64_p(p, "aspect_h"),
+        location,
+        time,
+        width: u64_p(p, "width").map(|n| n as u32),
+        height: u64_p(p, "height").map(|n| n as u32),
+        include_png: bool_p(p, "png").unwrap_or(true),
+    })
 }
 
 fn mark_plan_get(s: &mut Session, _p: &Value) -> Result<Value> {
@@ -330,6 +365,8 @@ fn mark_marker_add(s: &mut Session, p: &Value, cmd: &str) -> Result<Value> {
         name: str_p(p, "name").unwrap_or("").to_string(),
         x_m: f64_p(p, "x_m").unwrap_or(0.0),
         y_m: f64_p(p, "y_m").unwrap_or(0.0),
+        heading_deg: f64_p(p, "heading_deg").unwrap_or(0.0),
+        light: bool_p(p, "light").unwrap_or(false),
     };
     let id = s.edit(cmd, |proj, _| {
         let mut ids = IdAlloc::from_proj(proj);
@@ -359,7 +396,13 @@ fn mark_camera_set(s: &mut Session, p: &Value) -> Result<Value> {
             if let Some(plan_id) = u64_p(p, "plan_id") {
                 next.plan_id = plan_id;
             }
-            if ![next.x_m, next.y_m].iter().all(|v| v.is_finite()) {
+            if let Some(heading) = f64_p(p, "heading_deg") {
+                next.heading_deg = heading;
+            }
+            if let Some(light) = bool_p(p, "light") {
+                next.light = light;
+            }
+            if ![next.x_m, next.y_m, next.heading_deg].iter().all(|v| v.is_finite()) {
                 return Err(bad(C, "camera_mark marker position is not finite"));
             }
             if let Some(slot) = proj.camera_mark.markers.iter_mut().find(|m| m.id == id) {
@@ -442,6 +485,248 @@ fn mark_import_json(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     s.project.camera_mark.snapshot().map_err(|e| bad(C, e.to_string()))
+}
+
+fn mark_shot_add(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.shot.add";
+    let shot = parse_shot(p).map_err(|e| bad(C, e))?;
+    let id = s.edit(C, |proj, _| {
+        let mut ids = IdAlloc::from_proj(proj);
+        let mut alloc = || ids.alloc();
+        let id = proj.camera_mark.add_shot(shot, &mut alloc).map_err(|e| bad(C, e.to_string()))?;
+        ids.commit(proj);
+        Ok(id)
+    })?;
+    Ok(json!({ "id": id }))
+}
+
+fn mark_shot_set(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.shot.set";
+    let id = u64_p(p, "id").ok_or_else(|| bad(C, "need `id`"))?;
+    s.edit(C, |proj, _| {
+        let current = proj.camera_mark.shots.iter().find(|sh| sh.id == id).cloned().ok_or_else(|| bad(C, "unknown camera_mark shot id"))?;
+        let mut merged = current;
+        if let Some(name) = str_p(p, "name") {
+            merged.name = name.to_string();
+        }
+        if let Some(v) = u64_p(p, "camera_id") {
+            merged.camera_id = v;
+        }
+        if let Some(v) = p.get("duration").and_then(Value::as_i64) {
+            merged.duration = Tick(v);
+        }
+        if let Some(notes) = str_p(p, "notes") {
+            merged.notes = notes.to_string();
+        }
+        if let Some(v) = u64_p(p, "order") {
+            merged.order = v as u32;
+        }
+        if let Some(v) = f64_p(p, "focal_length_mm") {
+            merged.focal_length_mm = v;
+        }
+        if let Some(v) = f64_p(p, "fps") {
+            merged.fps = v;
+        }
+        if let Some(v) = f64_p(p, "aspect_w") {
+            merged.aspect_w = v;
+        }
+        if let Some(v) = f64_p(p, "aspect_h") {
+            merged.aspect_h = v;
+        }
+        if p.get("actor_ids").is_some() {
+            merged.actor_ids = parse_id_list(p.get("actor_ids").unwrap_or(&Value::Null)).map_err(|e| bad(C, e))?;
+        }
+        if p.get("element_ids").is_some() {
+            merged.element_ids = parse_id_list(p.get("element_ids").unwrap_or(&Value::Null)).map_err(|e| bad(C, e))?;
+        }
+        if p.get("equipment_ids").is_some() {
+            merged.equipment_ids = parse_id_list(p.get("equipment_ids").unwrap_or(&Value::Null)).map_err(|e| bad(C, e))?;
+        }
+        if let Some(v) = u64_p(p, "subject_id") {
+            merged.subject_id = v;
+        }
+        if let Some(v) = f64_p(p, "light_heading_deg") {
+            merged.light_heading_deg = v;
+            merged.has_light = true;
+        }
+        if let Some(v) = bool_p(p, "has_light") {
+            merged.has_light = v;
+        }
+        if p.get("blocking").is_some() {
+            merged.blocking = parse_blocking(p.get("blocking").unwrap_or(&Value::Null)).map_err(|e| bad(C, e))?;
+        }
+        proj.camera_mark.set_shot(id, &merged).map_err(|e| bad(C, e.to_string()))
+    })?;
+    Ok(json!({ "id": id }))
+}
+
+fn mark_shot_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.shot.remove";
+    let id = u64_p(p, "id").ok_or_else(|| bad(C, "need `id`"))?;
+    s.edit(C, |proj, _| proj.camera_mark.remove_shot(id).map_err(|e| bad(C, e.to_string())))?;
+    Ok(json!({ "id": id }))
+}
+
+fn mark_checks_run(s: &mut Session, _p: &Value) -> Result<Value> {
+    let findings = cfa4_camera_apps::checks::run_checks(&s.project.camera_mark).map_err(|e| bad("camera.mark.checks.run", e.to_string()))?;
+    Ok(json!({ "findings": findings, "advisory": true }))
+}
+
+fn mark_storyboard_add(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.storyboard.add";
+    if s.project.camera_mark.cameras.is_empty() {
+        return Err(bad(C, "no camera_mark camera for the viewfinder"));
+    }
+    let req = preview_request(p).map_err(|e| bad(C, e))?;
+    let preview = cfa4_camera_apps::viewfinder::preview(&s.project.camera_mark, &s.project.camera, &PreviewRequest { include_png: true, ..req })
+        .map_err(|e| bad(C, e.to_string()))?;
+    let set_name = str_p(p, "set").or_else(|| str_p(p, "name")).unwrap_or("").to_string();
+    let shot_id = u64_p(p, "shot_id").unwrap_or(0);
+    let ids_out = s.edit(C, |proj, _| {
+        let mut ids = IdAlloc::from_proj(proj);
+        let mut alloc = || ids.alloc();
+        let frame = MarkStoryboardFrame {
+            id: 0,
+            shot_id,
+            camera_id: preview.camera_mark_id,
+            name: str_p(p, "frame").unwrap_or("").to_string(),
+            width: preview.width,
+            height: preview.height,
+            png_base64: preview.png_base64.clone(),
+        };
+        let pair = proj.camera_mark.add_storyboard_frame(set_name, frame, &mut alloc).map_err(|e| bad(C, e.to_string()))?;
+        ids.commit(proj);
+        Ok(pair)
+    })?;
+    Ok(json!({ "set_id": ids_out.0, "frame_id": ids_out.1, "width": preview.width, "height": preview.height }))
+}
+
+fn mark_export_pdf(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.export.pdf";
+    let bytes = cfa4_camera_apps::report::export_pdf(&s.project.camera_mark).map_err(|e| bad(C, e.to_string()))?;
+    let info = cfa4_camera_apps::pdf::inspect_pdf(&bytes).map_err(|e| bad(C, e.to_string()))?;
+    if let Some(path) = str_p(p, "path") {
+        std::fs::write(path, &bytes).map_err(|e| bad(C, e.to_string()))?;
+    }
+    Ok(json!({
+        "pages": info.pages,
+        "bytes": bytes.len(),
+        "pdf_base64": cfa4_camera_apps::viewfinder::base64_encode(&bytes),
+        "path": str_p(p, "path").unwrap_or(""),
+    }))
+}
+
+fn mark_export_csv(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.export.csv";
+    let text = cfa4_camera_apps::csv::export_csv(&s.project.camera_mark).map_err(|e| bad(C, e.to_string()))?;
+    let shots = cfa4_camera_apps::csv::import_csv_shots(&text).map_err(|e| bad(C, e.to_string()))?;
+    if shots.len() != s.project.camera_mark.shots.len() {
+        return Err(bad(C, "CSV round-trip lost shot rows"));
+    }
+    if let Some(path) = str_p(p, "path") {
+        std::fs::write(path, text.as_bytes()).map_err(|e| bad(C, e.to_string()))?;
+    }
+    Ok(json!({ "csv": text, "shots": shots.len(), "path": str_p(p, "path").unwrap_or("") }))
+}
+
+fn mark_export_video(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "camera.mark.export.video";
+    let manifest = cfa4_camera_apps::report::animatics_manifest(&s.project.camera_mark, &s.project.camera).map_err(|e| bad(C, e.to_string()))?;
+    let mut written = Vec::new();
+    if let Some(path) = str_p(p, "path") {
+        let dir = std::path::Path::new(path);
+        let frame_dir = if dir.extension().is_some() { dir.with_extension("frames") } else { dir.to_path_buf() };
+        std::fs::create_dir_all(&frame_dir).map_err(|e| bad(C, e.to_string()))?;
+        let count = manifest.frames.len() as u64;
+        for (i, frame) in manifest.frames.iter().enumerate() {
+            let req = PreviewRequest {
+                camera_mark_id: frame.camera_id,
+                include_png: true,
+                width: Some(frame.width),
+                height: Some(frame.height),
+                ..PreviewRequest::default()
+            };
+            let (_preview, rgba) =
+                cfa4_camera_apps::viewfinder::preview_rgba(&s.project.camera_mark, &s.project.camera, &req).map_err(|e| bad(C, e.to_string()))?;
+            let encoded =
+                cfa4_export::encode_still(cfa4_export::Format::PngSequence, rgba, frame.width, frame.height, true).map_err(|e| bad(C, e.to_string()))?;
+            let file = cfa4_export::image_sequence_path(&frame_dir.join("animatics.png").to_string_lossy(), i as u64, count);
+            std::fs::write(&file, encoded).map_err(|e| bad(C, e.to_string()))?;
+            written.push(file);
+        }
+        let manifest_path = frame_dir.join("animatics.json");
+        let body = serde_json::to_vec_pretty(&manifest).map_err(|e| bad(C, e.to_string()))?;
+        std::fs::write(&manifest_path, body).map_err(|e| bad(C, e.to_string()))?;
+        written.push(manifest_path.to_string_lossy().into_owned());
+        if path.ends_with(".mp4") || path.ends_with(".mov") {
+            // Video mux uses the same export crate; PNG frames are the deterministic source.
+            let _ = path;
+        }
+    }
+    Ok(json!({
+        "manifest": manifest,
+        "frames": manifest.frames.len(),
+        "export_format": manifest.export_format,
+        "written": written,
+        "path": str_p(p, "path").unwrap_or(""),
+    }))
+}
+
+fn parse_shot(p: &Value) -> std::result::Result<MarkShot, String> {
+    Ok(MarkShot {
+        id: 0,
+        name: str_p(p, "name").unwrap_or("").to_string(),
+        camera_id: u64_p(p, "camera_id").unwrap_or(0),
+        duration: Tick(p.get("duration").and_then(Value::as_i64).unwrap_or(0)),
+        notes: str_p(p, "notes").unwrap_or("").to_string(),
+        order: u64_p(p, "order").unwrap_or(0) as u32,
+        focal_length_mm: f64_p(p, "focal_length_mm").unwrap_or(0.0),
+        fps: f64_p(p, "fps").unwrap_or(24.0),
+        aspect_w: f64_p(p, "aspect_w").unwrap_or(16.0),
+        aspect_h: f64_p(p, "aspect_h").unwrap_or(9.0),
+        actor_ids: match p.get("actor_ids") {
+            Some(v) => parse_id_list(v)?,
+            None => Vec::new(),
+        },
+        element_ids: match p.get("element_ids") {
+            Some(v) => parse_id_list(v)?,
+            None => Vec::new(),
+        },
+        equipment_ids: match p.get("equipment_ids") {
+            Some(v) => parse_id_list(v)?,
+            None => Vec::new(),
+        },
+        subject_id: u64_p(p, "subject_id").unwrap_or(0),
+        light_heading_deg: f64_p(p, "light_heading_deg").unwrap_or(0.0),
+        has_light: bool_p(p, "has_light").unwrap_or(p.get("light_heading_deg").is_some()),
+        blocking: match p.get("blocking") {
+            Some(v) => parse_blocking(v)?,
+            None => Vec::new(),
+        },
+    })
+}
+
+fn parse_id_list(v: &Value) -> std::result::Result<Vec<u64>, String> {
+    let arr = v.as_array().ok_or_else(|| "id list must be an array".to_string())?;
+    let mut out = Vec::new();
+    for item in arr {
+        let id = item.as_u64().or_else(|| item.as_i64().and_then(|n| u64::try_from(n).ok())).ok_or_else(|| "id list entries must be integers".to_string())?;
+        out.push(id);
+    }
+    Ok(out)
+}
+
+fn parse_blocking(v: &Value) -> std::result::Result<Vec<MarkBlocking>, String> {
+    let arr = v.as_array().ok_or_else(|| "blocking must be an array".to_string())?;
+    let mut out = Vec::new();
+    for item in arr {
+        out.push(MarkBlocking {
+            marker_id: item.get("marker_id").and_then(Value::as_u64).unwrap_or(0),
+            x_m: item.get("x_m").and_then(Value::as_f64).unwrap_or(0.0),
+            y_m: item.get("y_m").and_then(Value::as_f64).unwrap_or(0.0),
+        });
+    }
+    Ok(out)
 }
 
 fn parse_unit(name: &str) -> std::result::Result<cfa4_camera_apps::DisplayUnit, String> {

@@ -6395,3 +6395,22 @@ export.summary	Low	nízká
 	Place equipment	Umístit vybavení
 	Set path key	Nastavit klíč cesty
 	Import JSON	Importovat JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Půdorys, hledáček, seznam záběrů, kontroly, časová osa, storyboard a export.
+	City	Město
+	Park	Městský park
+	Downtown	Centrum
+	Countryside	Venkov
+	Day	Den
+	Golden hour	Zlatá hodinka
+	Time of day	Denní doba
+	Refresh preview	Obnovit náhled
+	Shot name	Název záběru
+	Add shot	Přidat záběr
+	Remove shot	Odebrat záběr
+	Advisory only. Checks never block saving or editing.	Pouze upozornění. Kontroly nikdy neblokují uložení ani úpravy.
+	Run checks	Spustit kontroly
+	Storyboard	Storyboard sada
+	Add storyboard frame	Přidat snímek storyboardu
+	Export PDF	Exportovat PDF
+	Export CSV	Exportovat CSV
+	Export animatics	Exportovat animatik

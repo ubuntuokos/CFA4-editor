@@ -6397,3 +6397,22 @@ export.summary	Low	madal
 	Place equipment	Paiguta varustus
 	Set path key	Määra raja võti
 	Import JSON	Impordi JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plaan, pildiotsija, võtete nimekiri, kontrollid, ajajoon, storyboard ja eksport.
+	City	Linn
+	Park	Pargiala
+	Downtown	Kesklinn
+	Countryside	Maapiirkond
+	Day	Päev
+	Golden hour	Kuldne tund
+	Time of day	Päevaaeg
+	Refresh preview	Värskenda eelvaadet
+	Shot name	Võtte nimi
+	Add shot	Lisa võte
+	Remove shot	Eemalda võte
+	Advisory only. Checks never block saving or editing.	Ainult hoiatus. Kontrollid ei blokeeri kunagi salvestamist ega muutmist.
+	Run checks	Käivita kontrollid
+	Storyboard	Storyboard komplekt
+	Add storyboard frame	Lisa storyboardi kaader
+	Export PDF	Ekspordi PDF
+	Export CSV	Ekspordi CSV
+	Export animatics	Ekspordi animatics

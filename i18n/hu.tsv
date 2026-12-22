@@ -6629,3 +6629,22 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Place equipment	Felszerelés elhelyezése
 	Set path key	Pályakulcs beállítása
 	Import JSON	JSON importálása
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Alaprajz, kereső, beállításlista, ellenőrzések, idővonal, képes forgatókönyv és export.
+	City	Város
+	Park	Városi park
+	Downtown	Belváros
+	Countryside	Vidék
+	Day	Nappal
+	Golden hour	Aranyóra
+	Time of day	Napszak
+	Refresh preview	Előnézet frissítése
+	Shot name	Beállítás neve
+	Add shot	Beállítás hozzáadása
+	Remove shot	Beállítás eltávolítása
+	Advisory only. Checks never block saving or editing.	Csak jelzés. Az ellenőrzések soha nem tiltják a mentést vagy a szerkesztést.
+	Run checks	Ellenőrzések futtatása
+	Storyboard	Képes forgatókönyv
+	Add storyboard frame	Képeskocka hozzáadása
+	Export PDF	PDF exportálása
+	Export CSV	CSV exportálása
+	Export animatics	Animatik exportálása

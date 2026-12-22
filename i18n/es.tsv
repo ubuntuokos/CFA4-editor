@@ -6402,3 +6402,22 @@
 	Place equipment	Colocar equipo
 	Set path key	Fijar clave de trayectoria
 	Import JSON	Importar JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plano, visor, lista de tomas, comprobaciones, línea de tiempo, storyboard y exportación.
+	City	Ciudad
+	Park	Parque
+	Downtown	Centro
+	Countryside	Campo
+	Day	Día
+	Golden hour	Hora dorada
+	Time of day	Hora del día
+	Refresh preview	Actualizar vista previa
+	Shot name	Nombre de la toma
+	Add shot	Añadir toma
+	Remove shot	Quitar toma
+	Advisory only. Checks never block saving or editing.	Solo aviso. Las comprobaciones nunca bloquean el guardado ni la edición.
+	Run checks	Ejecutar comprobaciones
+	Storyboard	Guion gráfico
+	Add storyboard frame	Añadir fotograma al storyboard
+	Export PDF	Exportar PDF
+	Export CSV	Exportar CSV
+	Export animatics	Exportar animática
