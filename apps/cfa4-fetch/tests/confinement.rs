@@ -189,3 +189,111 @@ fn a_failed_download_leaves_the_directory_as_it_was() {
     assert_eq!(names_in(root.path()), ["models", "neighbour.txt"]);
     assert_eq!(fs::read(root.path().join("neighbour.txt")).unwrap(), b"keep me too");
 }
+
+/// DP-5: --unprotected is rejected for every external request (oEmbed, probe, and
+/// allowed_hosts-pinned download) before any directory creation or network access.
+#[test]
+fn unprotected_is_refused_for_external_requests() {
+    let root = tempfile::tempdir().unwrap();
+    let target = root.path().join("ext");
+    let cases = [
+        serde_json::json!({
+            "kind": "oEmbed",
+            "url": "https://example.invalid/oembed?url=https://example.invalid/v/1",
+            "dir": target,
+            "files": [],
+            "allowed_hosts": ["example.invalid"],
+        }),
+        serde_json::json!({
+            "kind": "probe",
+            "url": "https://example.invalid/video.mp4",
+            "dir": target,
+            "files": [],
+            "allowed_hosts": ["example.invalid"],
+        }),
+        serde_json::json!({
+            "kind": "download",
+            "dir": target,
+            "files": [{ "name": "clip.mp4", "url": "https://example.invalid/clip.mp4", "sha256": SHA, "size": 10 }],
+            "allowed_hosts": ["example.invalid"],
+        }),
+    ];
+    for req in cases {
+        let r = run(&["--unprotected"], req.to_string().as_bytes());
+        assert_eq!(r.code, 2, "expected exit code 2 for {req}, got {} ({:?})", r.code, r.errors());
+        assert!(!r.done());
+        assert!(r.errors().iter().any(|m| m.contains("--unprotected is not allowed for external requests")), "unexpected errors for {req}: {:?}", r.errors());
+    }
+    assert!(!target.exists(), "rejected external request must not create target dir");
+}
+
+/// DP-2: external OEmbed, Probe and allowed_hosts-pinned Download requests ignore environment proxy
+/// variables (ALL_PROXY, HTTPS_PROXY, HTTP_PROXY) and never connect to a configured proxy.
+#[test]
+fn external_requests_ignore_proxy_env_vars() {
+    use std::net::TcpListener;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let proxy_url = format!("http://127.0.0.1:{port}");
+    let hit = Arc::new(AtomicBool::new(false));
+    let stop = Arc::new(AtomicBool::new(false));
+    let hit_bg = Arc::clone(&hit);
+    let stop_bg = Arc::clone(&stop);
+    let accept_thread = std::thread::spawn(move || {
+        while !stop_bg.load(Ordering::Relaxed) {
+            if listener.accept().is_ok() {
+                hit_bg.store(true, Ordering::SeqCst);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    });
+
+    let root = tempfile::tempdir().unwrap();
+    let target = root.path().join("ext-proxy");
+    fs::create_dir_all(&target).unwrap();
+    let cases = [
+        serde_json::json!({
+            "kind": "oEmbed",
+            "url": "https://example.invalid/oembed",
+            "dir": target,
+            "files": [],
+            "allowed_hosts": ["example.invalid"],
+        }),
+        serde_json::json!({
+            "kind": "probe",
+            "url": "https://example.invalid/video.mp4",
+            "dir": target,
+            "files": [],
+            "allowed_hosts": ["example.invalid"],
+        }),
+        serde_json::json!({
+            "kind": "download",
+            "dir": target,
+            "files": [{ "name": "clip.mp4", "url": "https://example.invalid/clip.mp4", "sha256": SHA, "size": 10 }],
+            "allowed_hosts": ["example.invalid"],
+        }),
+    ];
+
+    for req in cases {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_cfa4-fetch"))
+            .env("ALL_PROXY", &proxy_url)
+            .env("HTTPS_PROXY", &proxy_url)
+            .env("HTTP_PROXY", &proxy_url)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        child.stdin.take().unwrap().write_all(req.to_string().as_bytes()).unwrap();
+        let out = child.wait_with_output().unwrap();
+        assert!(!out.status.success(), "example.invalid must not succeed");
+    }
+
+    stop.store(true, Ordering::Relaxed);
+    accept_thread.join().unwrap();
+    assert!(!hit.load(Ordering::SeqCst), "external request connected to the environment proxy!");
+}

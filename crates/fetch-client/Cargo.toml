@@ -11,6 +11,8 @@ workspace = true
 
 # No network code here: the engine links this crate, the downloading happens in cfa4-fetch.
 [dependencies]
+# Process-group signals (SIGINT on cancel/timeout, SIGKILL after grace; DP-1).
+rustix = { version = "1", default-features = false, features = ["std", "process"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

@@ -1,9 +1,10 @@
-//! Normalising an oEmbed answer (oembed.com §2.3.4; plan §4.4 and §5.1 point 9).
+//! Normalising an oEmbed answer (oembed.com §2.3.4; plan §4.4, §5.1 point 9 and §14 DP-1).
 //!
 //! `cfa4-fetch` runs [`normalize`] on the answer, so the engine never sees the raw body: only the
 //! allowed fields come back, as text. `html` and every unknown key are dropped, an address that is
-//! not `https://` is dropped, a text is cut at [`MAX_FIELD_CHARS`]. The engine checks the result
-//! again (`repair_external`).
+//! not `https://` is dropped, a text is cut at [`MAX_FIELD_CHARS`], and the total normalised fields
+//! are bounded so the resulting [`crate::Event::OEmbed`] JSON line always fits within
+//! [`crate::MAX_LINE`]. The engine checks the result again (`repair_external`).
 
 use std::collections::BTreeMap;
 
@@ -26,14 +27,46 @@ pub const FIELDS: &[&str] = &[
     "height",
 ];
 
-/// The fields that hold an address: kept only as `https://`.
+/// The fields that hold an address: kept only as `https://`, and never truncated mid-URL.
 const URL_FIELDS: &[&str] = &["author_url", "provider_url", "thumbnail_url"];
+
+/// Free-text fields that may be truncated to fit within the total event line budget.
+const TRUNCATABLE_TEXT_FIELDS: &[&str] = &["title", "author_name", "provider_name"];
 
 /// The oEmbed `type` values (§2.3.4).
 const TYPES: &[&str] = &["photo", "video", "link", "rich"];
 
 /// The longest text kept per field (characters).
 pub const MAX_FIELD_CHARS: usize = 10_000;
+
+/// Byte length of the empty `Event::OEmbed` envelope: `{"event":"oEmbed","fields":{}}` plus `\n`.
+const EVENT_ENVELOPE_BYTES: usize = 31;
+
+/// Exact JSON-encoded byte length of a control-character-free string (including surrounding quotes).
+fn json_str_bytes(s: &str) -> usize {
+    let inner: usize = s.chars().map(|c| if matches!(c, '"' | '\\') { 2 } else { c.len_utf8() }).sum();
+    inner + 2
+}
+
+/// Truncate a control-character-free string to the longest prefix whose JSON-encoded form
+/// (including surrounding quotes) is at most `max_json_bytes`.
+fn truncate_to_json_bytes(s: &str, max_json_bytes: usize) -> String {
+    if max_json_bytes < 2 {
+        return String::new();
+    }
+    let limit = max_json_bytes - 2;
+    let mut used = 0usize;
+    let mut out = String::new();
+    for c in s.chars() {
+        let w = if matches!(c, '"' | '\\') { 2 } else { c.len_utf8() };
+        if used + w > limit {
+            break;
+        }
+        used += w;
+        out.push(c);
+    }
+    out
+}
 
 /// The kept fields of the oEmbed answer `body`, or why it is refused.
 pub fn normalize(body: &[u8]) -> Result<BTreeMap<String, String>, String> {
@@ -44,6 +77,9 @@ pub fn normalize(body: &[u8]) -> Result<BTreeMap<String, String>, String> {
         return Err("the oEmbed answer is not a JSON object".into());
     };
     let mut out: BTreeMap<String, String> = BTreeMap::new();
+    // Remaining byte budget for `"key":"value"` entries (with separating commas) so that
+    // `Event::OEmbed { fields: out }.to_line().len() + 1 <= crate::MAX_LINE`.
+    let mut remaining = (crate::MAX_LINE as usize).saturating_sub(EVENT_ENVELOPE_BYTES);
     for key in FIELDS {
         let Some(v) = map.get(*key) else { continue };
         let text = match v {
@@ -57,7 +93,20 @@ pub fn normalize(body: &[u8]) -> Result<BTreeMap<String, String>, String> {
         if URL_FIELDS.contains(key) && !text.starts_with("https://") {
             continue;
         }
-        out.insert((*key).to_string(), text.chars().take(MAX_FIELD_CHARS).collect());
+        let capped: String = text.chars().take(MAX_FIELD_CHARS).collect();
+        // Overhead for this entry: optional comma + `"key":`
+        let key_overhead = usize::from(!out.is_empty()) + json_str_bytes(key) + 1;
+        let val_bytes = json_str_bytes(&capped);
+        if key_overhead + val_bytes <= remaining {
+            remaining -= key_overhead + val_bytes;
+            out.insert((*key).to_string(), capped);
+        } else if TRUNCATABLE_TEXT_FIELDS.contains(key) && remaining > key_overhead + 2 {
+            let trimmed = truncate_to_json_bytes(&capped, remaining - key_overhead);
+            if !trimmed.is_empty() {
+                remaining -= key_overhead + json_str_bytes(&trimmed);
+                out.insert((*key).to_string(), trimmed);
+            }
+        }
     }
     match out.get("type") {
         Some(t) if TYPES.contains(&t.as_str()) => Ok(out),
@@ -99,5 +148,32 @@ mod tests {
         let f = normalize(body.as_bytes()).unwrap();
         assert_eq!(f["title"].chars().count(), MAX_FIELD_CHARS);
         assert!(!f.contains_key("author_name"));
+    }
+
+    #[test]
+    fn total_normalised_fields_always_fit_inside_max_line() {
+        // Multi-byte UTF-8 and JSON-escaped quotes across many fields would otherwise exceed the
+        // 64 KiB event line limit (DP-1).
+        let emoji = "😀".repeat(MAX_FIELD_CHARS);
+        let quoted = "\\\"".repeat(MAX_FIELD_CHARS / 2);
+        let long_url = format!("https://example.org/{}", "a".repeat(MAX_FIELD_CHARS - 20));
+        let body = serde_json::json!({
+            "type": "video",
+            "version": "1.0",
+            "title": emoji,
+            "author_name": quoted,
+            "provider_name": emoji,
+            "author_url": long_url,
+            "provider_url": long_url,
+            "thumbnail_url": long_url,
+            "width": 1920,
+            "height": 1080,
+        });
+        let raw = serde_json::to_vec(&body).unwrap();
+        let fields = normalize(&raw).unwrap();
+        assert_eq!(fields["type"], "video");
+        assert_eq!(fields["version"], "1.0");
+        let line = crate::Event::OEmbed { fields }.to_line();
+        assert!((line.len() + 1) as u64 <= crate::MAX_LINE, "normalised oEmbed line ({} bytes + newline) exceeded MAX_LINE ({})", line.len(), crate::MAX_LINE);
     }
 }

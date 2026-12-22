@@ -392,3 +392,184 @@ fn query_reports_errors_and_missing_answers_and_stops_a_silent_process() {
     // a download request is no query
     assert!(matches!(query(Path::new(SH_PATH), &[], &request(t.path())), Err(FetchError::Invalid(_))));
 }
+
+#[cfg(unix)]
+#[test]
+fn external_request_clears_env_and_uses_private_0700_workdir_that_is_removed() {
+    use std::os::unix::fs::PermissionsExt;
+    let t = tempfile::tempdir().unwrap();
+    let report = t.path().join("env-report.txt");
+    let env_dump = t.path().join("env-dump.txt");
+    let script = t.path().join("inspect-env");
+    // Use absolute paths so the script works with PATH completely unset in the child environment.
+    std::fs::write(
+        &script,
+        format!(
+            "#!/bin/sh\n\
+cat >/dev/null\n\
+/usr/bin/env > '{env_dump}'\n\
+{{ \
+  printf 'PWD=%s\n' \"$(/bin/pwd)\"; \
+  printf 'HOME=%s\n' \"$HOME\"; \
+  printf 'TMPDIR=%s\n' \"$TMPDIR\"; \
+  printf 'MODE_PWD=%s\n' \"$(/usr/bin/stat -c %a \"$(/bin/pwd)\")\"; \
+  printf 'MODE_HOME=%s\n' \"$(/usr/bin/stat -c %a \"$HOME\")\"; \
+  printf 'MODE_TMPDIR=%s\n' \"$(/usr/bin/stat -c %a \"$TMPDIR\")\"; \
+}} > '{report}'\n\
+printf '%s\n' '{{\"event\":\"oEmbed\",\"fields\":{{\"type\":\"video\"}}}}'\n\
+printf '%s\n' '{{\"event\":\"done\"}}'\n",
+            env_dump = env_dump.display(),
+            report = report.display()
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+
+    // Run directly (no /bin/sh wrapper) so PATH is genuinely absent as spawned by fetch-client,
+    // and also verify ETXTBSY retry handles a freshly written executable.
+    let reply = query(&script, &[], &ask(Kind::OEmbed, t.path())).unwrap();
+    assert_eq!(reply, Reply::OEmbed([("type".to_string(), "video".to_string())].into()));
+
+    let text = std::fs::read_to_string(&report).unwrap();
+    let get =
+        |k: &str| -> String { text.lines().find_map(|l| l.strip_prefix(&format!("{k}="))).unwrap_or_else(|| panic!("missing {k} in:\n{text}")).to_string() };
+    let pwd = PathBuf::from(get("PWD"));
+    assert_eq!(PathBuf::from(get("HOME")), pwd.join("home"));
+    assert_eq!(PathBuf::from(get("TMPDIR")), pwd.join("tmp"));
+    assert_eq!(get("MODE_PWD"), "700");
+    assert_eq!(get("MODE_HOME"), "700");
+    assert_eq!(get("MODE_TMPDIR"), "700");
+
+    // Only LANG/LC_ALL, HOME, TMPDIR (and shell-injected PWD/SHLVL/_) may be present; never PATH,
+    // LD_LIBRARY_PATH, proxy vars, or caller secrets.
+    let env_text = std::fs::read_to_string(&env_dump).unwrap();
+    let keys: Vec<&str> = env_text.lines().filter_map(|l| l.split_once('=').map(|(k, _)| k)).collect();
+    for forbidden in ["PATH", "LD_LIBRARY_PATH", "HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "USER", "CARGO_PKG_NAME"] {
+        assert!(!keys.contains(&forbidden), "forbidden env var {forbidden} leaked into child:\n{env_text}");
+    }
+    assert!(keys.contains(&"HOME") && keys.contains(&"TMPDIR"), "HOME/TMPDIR missing:\n{env_text}");
+    assert!(keys.contains(&"LANG") || keys.contains(&"LC_ALL"), "locale missing:\n{env_text}");
+    assert!(!pwd.exists(), "private workdir {} was not removed after query()", pwd.display());
+}
+
+#[cfg(unix)]
+#[test]
+fn stopping_sends_sigint_first_and_kills_process_group_after_grace() {
+    use std::os::unix::fs::PermissionsExt;
+    let t = tempfile::tempdir().unwrap();
+
+    // 1) Process that handles SIGINT cleanly + spawns a background child in the same process group.
+    let marker1 = t.path().join("sigint-marker");
+    let bg_pid_file1 = t.path().join("bg1.pid");
+    let script1 = t.path().join("trap-int");
+    std::fs::write(
+        &script1,
+        format!(
+            "#!/bin/sh\n\
+cat >/dev/null\n\
+/bin/sleep 60 &\n\
+printf '%s' \"$!\" > '{bg}'\n\
+trap 'printf got-sigint > \"{marker}\"; exit 0' INT\n\
+while true; do /bin/sleep 0.1; done\n",
+            bg = bg_pid_file1.display(),
+            marker = marker1.display()
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&script1, std::fs::Permissions::from_mode(0o755)).unwrap();
+
+    let err = query_with_grace(&script1, &[], &ask(Kind::OEmbed, t.path()), Duration::from_millis(350), Duration::from_secs(2)).unwrap_err();
+    assert!(err.to_string().contains("no answer within"), "{err}");
+    assert_eq!(std::fs::read_to_string(&marker1).unwrap_or_default(), "got-sigint");
+    if let Ok(pid_str) = std::fs::read_to_string(&bg_pid_file1)
+        && let Ok(pid_raw) = pid_str.trim().parse::<i32>()
+        && let Some(pid) = rustix::process::Pid::from_raw(pid_raw)
+    {
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(rustix::process::test_kill_process(pid).is_err(), "background child {pid_raw} survived group stop");
+    }
+
+    // 2) Process that ignores SIGINT -> must be killed by SIGKILL after stop_grace.
+    let bg_pid_file2 = t.path().join("bg2.pid");
+    let script2 = t.path().join("ignore-int");
+    std::fs::write(
+        &script2,
+        format!(
+            "#!/bin/sh\n\
+cat >/dev/null\n\
+trap '' INT\n\
+/bin/sleep 60 &\n\
+printf '%s' \"$!\" > '{bg}'\n\
+exec /bin/sleep 60\n",
+            bg = bg_pid_file2.display()
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&script2, std::fs::Permissions::from_mode(0o755)).unwrap();
+
+    let start = Instant::now();
+    let err = query_with_grace(&script2, &[], &ask(Kind::Probe, t.path()), Duration::from_millis(250), Duration::from_millis(400)).unwrap_err();
+    let elapsed = start.elapsed();
+    assert!(err.to_string().contains("no answer within"), "{err}");
+    assert!(elapsed >= Duration::from_millis(600), "did not wait for SIGINT grace ({elapsed:?})");
+    assert!(elapsed < Duration::from_secs(5), "took too long to SIGKILL ({elapsed:?})");
+    if let Ok(pid_str) = std::fs::read_to_string(&bg_pid_file2)
+        && let Ok(pid_raw) = pid_str.trim().parse::<i32>()
+        && let Some(pid) = rustix::process::Pid::from_raw(pid_raw)
+    {
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(rustix::process::test_kill_process(pid).is_err(), "background child {pid_raw} survived SIGKILL");
+    }
+}
+
+#[test]
+fn default_stall_is_120s_for_external_downloads_and_300s_for_model_downloads() {
+    let dir = tempfile::tempdir().unwrap();
+    let model = request(dir.path());
+    assert!(!model.is_external());
+    assert_eq!(STALL, Duration::from_secs(300));
+    assert_eq!(EXTERNAL_STALL, Duration::from_secs(120));
+    assert_eq!(default_stall(&model), STALL);
+
+    let mut ext = request(dir.path());
+    ext.allowed_hosts = Some(vec!["example.org".into()]);
+    assert!(ext.is_external());
+    assert_eq!(default_stall(&ext), EXTERNAL_STALL);
+}
+
+#[cfg(unix)]
+#[test]
+fn run_with_stall_enforces_parameterised_timeout_for_external_download() {
+    let t = tempfile::tempdir().unwrap();
+    let mut ext = request(t.path());
+    ext.allowed_hosts = Some(vec!["example.org".into()]);
+    let prog = fake(t.path(), &[r#"{"event":"progress","done":1,"total":10,"file":"model.safetensors"}"#], 60, 0);
+    let e = run_with_stall(Path::new(SH_PATH), &[prog.to_str().unwrap()], &ext, &mut |_, _, _| true, Duration::from_secs(1)).unwrap_err();
+    assert!(e.to_string().contains("received nothing for 1 s"), "{e}");
+}
+
+#[test]
+fn unprotected_is_rejected_for_external_requests_without_starting_process() {
+    let dir = tempfile::tempdir().unwrap();
+    let missing = dir.path().join("must-not-run");
+
+    for kind in [Kind::OEmbed, Kind::Probe] {
+        let e = query(&missing, &["--unprotected"], &ask(kind, dir.path())).unwrap_err();
+        assert!(matches!(e, FetchError::Invalid(_)), "expected Invalid for {kind:?}, got {e:?}");
+        assert!(e.to_string().contains("--unprotected"), "{e}");
+    }
+
+    let mut ext = request(dir.path());
+    ext.allowed_hosts = Some(vec!["example.org".into()]);
+    let e = run(&missing, &["--unprotected"], &ext, &mut |_, _, _| true).unwrap_err();
+    assert!(matches!(e, FetchError::Invalid(_)), "expected Invalid for external download, got {e:?}");
+    assert!(e.to_string().contains("--unprotected"), "{e}");
+
+    let e = run_with_stall(&missing, &["--unprotected"], &ext, &mut |_, _, _| true, EXTERNAL_STALL).unwrap_err();
+    assert!(matches!(e, FetchError::Invalid(_)), "expected Invalid for run_with_stall, got {e:?}");
+
+    // Model downloads keep opt-in --unprotected support (fails with NotFound, not Invalid).
+    let model = request(dir.path());
+    let e = run(&missing, &["--unprotected"], &model, &mut |_, _, _| true).unwrap_err();
+    assert!(matches!(e, FetchError::NotFound), "expected NotFound for model download, got {e:?}");
+}
