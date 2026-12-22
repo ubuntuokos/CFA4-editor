@@ -739,6 +739,23 @@ pub fn sstp(data: &[u8]) {
     }
 }
 
+/// AC-4: the table of contents, the sync-frame splitter and the decoder over a few frames of the input.
+pub fn ac4(data: &[u8]) {
+    let _ = cfa4_ac4::parse_toc(data);
+    let mut dec = cfa4_ac4::Decoder::new();
+    let mut rest = data;
+    for _ in 0..4 {
+        match dec.decode_syncframe(rest) {
+            Ok((frame, used)) if used > 0 && used <= rest.len() => {
+                drop(frame.samples.len());
+                rest = &rest[used..];
+            }
+            _ => break,
+        }
+    }
+    let _ = dec.decode_frame(data);
+}
+
 /// EVC: the probe, the picture scanner and the decoder over the input's NAL units (at most 64).
 pub fn evc(data: &[u8]) {
     let _ = cfa4_evc::probe(data);
@@ -1371,6 +1388,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("realvideo", "cfa4-realvideo", realvideo),
     ("sstp", "cfa4-sstp", sstp),
     ("evc", "cfa4-evc", evc),
+    ("ac4", "cfa4-ac4", ac4),
     ("cavs", "cfa4-cavs", cavs),
     ("lagarith", "cfa4-lagarith", lagarith),
     ("svq3", "cfa4-svq3", svq3),
