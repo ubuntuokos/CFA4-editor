@@ -6376,3 +6376,13 @@
 	text not found	текст не знайдено
 	too large for a word comparison	завеликий для порівняння за словами
 	withdrawn	відкликана
+	3DL LUT	3DL LUT
+	Calibration Noise	Калібрувальний шум
+	Calibration noise written to {path}.	Калібрувальний шум записано в {path}.
+	Common LUT Format	Загальний формат LUT
+	Create Calibration Noise	Створити калібрувальний шум
+	Create Calibration Noise…	Створити калібрувальний шум…
+	Cube LUT	Cube LUT
+	Export LUT	Експорт LUT
+	Export this LUT as a CLF, cube or 3DL file	Експортувати цей LUT як файл CLF, cube або 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Рожевий шум з обмеженою смугою за SMPTE ST 2095-1, приблизно −21,5 dBFS RMS, записаний як 24-бітний файл WAV.

@@ -6356,3 +6356,13 @@ export.summary	Low	తక్కువ
 	text not found	వచనం కనుగొనబడలేదు
 	too large for a word comparison	పదాల వారీ పోలికకు చాలా పెద్దది
 	withdrawn	ఉపసంహరించబడింది
+	3DL LUT	3DL LUT
+	Calibration Noise	Calibration Noise
+	Calibration noise written to {path}.	Calibration noise written to {path}.
+	Common LUT Format	Common LUT Format
+	Create Calibration Noise	Create Calibration Noise
+	Create Calibration Noise…	Create Calibration Noise…
+	Cube LUT	Cube LUT
+	Export LUT	Export LUT
+	Export this LUT as a CLF, cube or 3DL file	Export this LUT as a CLF, cube or 3DL file
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.

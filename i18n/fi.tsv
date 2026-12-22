@@ -6395,3 +6395,13 @@ export.summary	Low	matala
 	text not found	tekstiä ei löytynyt
 	too large for a word comparison	liian suuri sanatason vertailuun
 	withdrawn	peruttu
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrointikohina
+	Calibration noise written to {path}.	Kalibrointikohina kirjoitettu tiedostoon {path}.
+	Common LUT Format	Yhteinen LUT-muoto
+	Create Calibration Noise	Luo kalibrointikohina
+	Create Calibration Noise…	Luo kalibrointikohina…
+	Cube LUT	Cube LUT
+	Export LUT	Vie LUT
+	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.

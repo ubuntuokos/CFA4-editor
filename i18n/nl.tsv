@@ -6393,3 +6393,13 @@ export.summary	Low	laag
 	text not found	tekst niet gevonden
 	too large for a word comparison	te groot voor een woordvergelijking
 	withdrawn	ingetrokken
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibratieruis
+	Calibration noise written to {path}.	Kalibratieruis geschreven naar {path}.
+	Common LUT Format	Gemeenschappelijk LUT-formaat
+	Create Calibration Noise	Kalibratieruis maken
+	Create Calibration Noise…	Kalibratieruis maken…
+	Cube LUT	Cube LUT
+	Export LUT	LUT exporteren
+	Export this LUT as a CLF, cube or 3DL file	Deze LUT exporteren als CLF-, cube- of 3DL-bestand
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegrensde roze ruis volgens SMPTE ST 2095-1, ongeveer −21,5 dBFS RMS, geschreven als 24-bits WAV-bestand.

@@ -6393,3 +6393,13 @@ export.summary	Low	nízká
 	text not found	text nenalezen
 	too large for a word comparison	příliš velké pro porovnání po slovech
 	withdrawn	stažená
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrační šum
+	Calibration noise written to {path}.	Kalibrační šum zapsán do {path}.
+	Common LUT Format	Společný formát LUT
+	Create Calibration Noise	Vytvořit kalibrační šum
+	Create Calibration Noise…	Vytvořit kalibrační šum…
+	Cube LUT	Cube LUT
+	Export LUT	Exportovat LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportovat tuto LUT jako soubor CLF, cube nebo 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Růžový šum s omezeným pásmem podle SMPTE ST 2095-1, asi −21,5 dBFS RMS, zapsaný jako 24bitový soubor WAV.

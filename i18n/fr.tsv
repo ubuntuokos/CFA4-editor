@@ -6399,3 +6399,13 @@
 	text not found	texte introuvable
 	too large for a word comparison	trop volumineux pour une comparaison mot à mot
 	withdrawn	retiré
+	3DL LUT	3DL LUT
+	Calibration Noise	Bruit de calibration
+	Calibration noise written to {path}.	Bruit de calibration écrit dans {path}.
+	Common LUT Format	Format LUT commun
+	Create Calibration Noise	Créer un bruit de calibration
+	Create Calibration Noise…	Créer un bruit de calibration…
+	Cube LUT	Cube LUT
+	Export LUT	Exporter la LUT
+	Export this LUT as a CLF, cube or 3DL file	Exporter cette LUT en fichier CLF, cube ou 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bruit rose à bande limitée selon SMPTE ST 2095-1, environ −21,5 dBFS RMS, écrit en fichier WAV 24 bits.

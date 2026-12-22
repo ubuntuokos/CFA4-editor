@@ -6392,3 +6392,13 @@ export.summary	Low	低
 	text not found	找不到文字
 	too large for a word comparison	太大,無法逐詞比較
 	withdrawn	已撤回
+	3DL LUT	3DL LUT
+	Calibration Noise	校準雜訊
+	Calibration noise written to {path}.	校準雜訊已寫入 {path}。
+	Common LUT Format	通用 LUT 格式
+	Create Calibration Noise	建立校準雜訊
+	Create Calibration Noise…	建立校準雜訊…
+	Cube LUT	Cube LUT
+	Export LUT	匯出 LUT
+	Export this LUT as a CLF, cube or 3DL file	將此 LUT 匯出為 CLF、cube 或 3DL 檔案
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	依 SMPTE ST 2095-1 產生的帶限粉紅雜訊，約 −21.5 dBFS RMS，寫入為 24 位元 WAV 檔案。

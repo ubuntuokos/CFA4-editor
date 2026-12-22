@@ -6395,3 +6395,13 @@ export.summary	Low	madal
 	text not found	teksti ei leitud
 	too large for a word comparison	sõnavõrdluseks liiga suur
 	withdrawn	tagasi tõmmatud
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibreerimismüra
+	Calibration noise written to {path}.	Kalibreerimismüra kirjutati faili {path}.
+	Common LUT Format	Ühine LUT-vorming
+	Create Calibration Noise	Loo kalibreerimismüra
+	Create Calibration Noise…	Loo kalibreerimismüra…
+	Cube LUT	Cube LUT
+	Export LUT	Ekspordi LUT
+	Export this LUT as a CLF, cube or 3DL file	Ekspordi see LUT CLF-, cube- või 3DL-failina
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ribapiiratud roosa müra standardi SMPTE ST 2095-1 järgi, umbes −21,5 dBFS RMS, kirjutatud 24-bitise WAV-failina.

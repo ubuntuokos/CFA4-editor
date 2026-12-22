@@ -6396,3 +6396,13 @@ export.summary	Low	დაბალი
 	text not found	ტექსტი ვერ მოიძებნა
 	too large for a word comparison	სიტყვა-სიტყვით შესადარებლად ძალიან დიდია
 	withdrawn	გამოხმობილია
+	3DL LUT	3DL LUT
+	Calibration Noise	კალიბრაციის ხმაური
+	Calibration noise written to {path}.	კალიბრაციის ხმაური ჩაწერილია: {path}.
+	Common LUT Format	საერთო LUT ფორმატი
+	Create Calibration Noise	კალიბრაციის ხმაურის შექმნა
+	Create Calibration Noise…	კალიბრაციის ხმაურის შექმნა…
+	Cube LUT	Cube LUT
+	Export LUT	LUT-ის ექსპორტი
+	Export this LUT as a CLF, cube or 3DL file	ამ LUT-ის ექსპორტი CLF, cube ან 3DL ფაილად
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1-ის მიხედვით ზოლშეზღუდული ვარდისფერი ხმაური, დაახლოებით −21,5 dBFS RMS, ჩაწერილი 24-ბიტიან WAV ფაილად.

@@ -6403,3 +6403,13 @@
 	text not found	texto não encontrado
 	too large for a word comparison	grande demais para uma comparação por palavras
 	withdrawn	retirado
+	3DL LUT	3DL LUT
+	Calibration Noise	Ruído de calibração
+	Calibration noise written to {path}.	Ruído de calibração gravado em {path}.
+	Common LUT Format	Formato LUT comum
+	Create Calibration Noise	Criar ruído de calibração
+	Create Calibration Noise…	Criar ruído de calibração…
+	Cube LUT	Cube LUT
+	Export LUT	Exportar LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como arquivo CLF, cube ou 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruído rosa de banda limitada conforme SMPTE ST 2095-1, cerca de −21,5 dBFS RMS, gravado como arquivo WAV de 24 bits.

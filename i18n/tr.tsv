@@ -6394,3 +6394,13 @@ export.summary	Low	düşük
 	text not found	metin bulunamadı
 	too large for a word comparison	sözcük karşılaştırması için çok büyük
 	withdrawn	geri çekildi
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrasyon gürültüsü
+	Calibration noise written to {path}.	Kalibrasyon gürültüsü {path} dosyasına yazıldı.
+	Common LUT Format	Ortak LUT biçimi
+	Create Calibration Noise	Kalibrasyon gürültüsü oluştur
+	Create Calibration Noise…	Kalibrasyon gürültüsü oluştur…
+	Cube LUT	Cube LUT
+	Export LUT	LUT dışa aktar
+	Export this LUT as a CLF, cube or 3DL file	Bu LUT’u CLF, cube veya 3DL dosyası olarak dışa aktar
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1’e göre bant sınırlı pembe gürültü, yaklaşık −21,5 dBFS RMS, 24 bit WAV dosyası olarak yazılır.

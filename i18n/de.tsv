@@ -6401,3 +6401,13 @@
 	text not found	Text nicht gefunden
 	too large for a word comparison	zu groß für einen Wortvergleich
 	withdrawn	zurückgezogen
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrierrauschen
+	Calibration noise written to {path}.	Kalibrierrauschen nach {path} geschrieben.
+	Common LUT Format	Common LUT Format
+	Create Calibration Noise	Kalibrierrauschen erzeugen
+	Create Calibration Noise…	Kalibrierrauschen erzeugen…
+	Cube LUT	Cube LUT
+	Export LUT	LUT exportieren
+	Export this LUT as a CLF, cube or 3DL file	Diese LUT als CLF-, Cube- oder 3DL-Datei exportieren
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegrenztes rosa Rauschen nach SMPTE ST 2095-1, etwa −21,5 dBFS RMS, als 24-Bit-WAV-Datei geschrieben.

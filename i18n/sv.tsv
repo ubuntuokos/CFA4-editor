@@ -6395,3 +6395,13 @@ export.summary	Low	låg
 	text not found	texten hittades inte
 	too large for a word comparison	för stor för en ordjämförelse
 	withdrawn	tillbakadragen
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibreringsbrus
+	Calibration noise written to {path}.	Kalibreringsbrus skrivet till {path}.
+	Common LUT Format	Gemensamt LUT-format
+	Create Calibration Noise	Skapa kalibreringsbrus
+	Create Calibration Noise…	Skapa kalibreringsbrus…
+	Cube LUT	Cube LUT
+	Export LUT	Exportera LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportera denna LUT som en CLF-, cube- eller 3DL-fil
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegränsat rosa brus enligt SMPTE ST 2095-1, cirka −21,5 dBFS RMS, skrivet som en 24-bitars WAV-fil.

@@ -6393,3 +6393,13 @@ export.summary	Low	thấp
 	text not found	không tìm thấy văn bản
 	too large for a word comparison	quá lớn để so sánh theo từ
 	withdrawn	đã rút lại
+	3DL LUT	3DL LUT
+	Calibration Noise	Nhiễu hiệu chuẩn
+	Calibration noise written to {path}.	Đã ghi nhiễu hiệu chuẩn vào {path}.
+	Common LUT Format	Định dạng LUT chung
+	Create Calibration Noise	Tạo nhiễu hiệu chuẩn
+	Create Calibration Noise…	Tạo nhiễu hiệu chuẩn…
+	Cube LUT	Cube LUT
+	Export LUT	Xuất LUT
+	Export this LUT as a CLF, cube or 3DL file	Xuất LUT này thành tệp CLF, cube hoặc 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Nhiễu hồng giới hạn băng tần theo SMPTE ST 2095-1, khoảng −21,5 dBFS RMS, ghi thành tệp WAV 24 bit.

@@ -6395,3 +6395,13 @@ export.summary	Low	niska
 	text not found	tekst nije pronađen
 	too large for a word comparison	preveliko za usporedbu po riječima
 	withdrawn	povučena
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibracijski šum
+	Calibration noise written to {path}.	Kalibracijski šum zapisan u {path}.
+	Common LUT Format	Zajednički LUT format
+	Create Calibration Noise	Stvori kalibracijski šum
+	Create Calibration Noise…	Stvori kalibracijski šum…
+	Cube LUT	Cube LUT
+	Export LUT	Izvezi LUT
+	Export this LUT as a CLF, cube or 3DL file	Izvezi ovaj LUT kao CLF, cube ili 3DL datoteku
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ružičasti šum ograničenog pojasa prema SMPTE ST 2095-1, oko −21,5 dBFS RMS, zapisan kao 24-bitna WAV datoteka.

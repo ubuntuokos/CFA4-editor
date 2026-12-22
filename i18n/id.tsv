@@ -6401,3 +6401,13 @@
 	text not found	teks tidak ditemukan
 	too large for a word comparison	terlalu besar untuk perbandingan kata demi kata
 	withdrawn	ditarik kembali
+	3DL LUT	3DL LUT
+	Calibration Noise	Derau kalibrasi
+	Calibration noise written to {path}.	Derau kalibrasi ditulis ke {path}.
+	Common LUT Format	Format LUT umum
+	Create Calibration Noise	Buat derau kalibrasi
+	Create Calibration Noise…	Buat derau kalibrasi…
+	Cube LUT	Cube LUT
+	Export LUT	Ekspor LUT
+	Export this LUT as a CLF, cube or 3DL file	Ekspor LUT ini sebagai berkas CLF, cube, atau 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Derau merah muda terbatas pita menurut SMPTE ST 2095-1, sekitar −21,5 dBFS RMS, ditulis sebagai berkas WAV 24-bit.
