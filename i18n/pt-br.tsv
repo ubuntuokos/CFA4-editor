@@ -6357,3 +6357,6 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	External source: {summary}	Fonte externa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisão {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisão {revision}

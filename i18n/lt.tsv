@@ -6350,3 +6350,6 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	External source: {summary}	Išorinis šaltinis: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
+	{provider}, revision {revision}	{provider}, versija {revision}

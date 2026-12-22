@@ -6353,3 +6353,6 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	External source: {summary}	Source externe : {summary}
+	{provider}, revision {revision}, {file}	{provider}, révision {revision}, {file}
+	{provider}, revision {revision}	{provider}, révision {revision}

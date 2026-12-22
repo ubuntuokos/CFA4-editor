@@ -6355,3 +6355,6 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	External source: {summary}	Externe Quelle: {summary}
+	{provider}, revision {revision}, {file}	{provider}, Revision {revision}, {file}
+	{provider}, revision {revision}	{provider}, Revision {revision}

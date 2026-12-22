@@ -6330,3 +6330,6 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	External source: {summary}	Зовнішнє джерело: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревізія {revision}

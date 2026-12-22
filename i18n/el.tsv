@@ -6349,3 +6349,6 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	External source: {summary}	Εξωτερική πηγή: {summary}
+	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
+	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}

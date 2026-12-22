@@ -6355,3 +6355,6 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	External source: {summary}	Sumber eksternal: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisi {revision}

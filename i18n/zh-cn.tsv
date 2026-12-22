@@ -6346,3 +6346,6 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	External source: {summary}	外部来源：{summary}
+	{provider}, revision {revision}, {file}	{provider}，修订版 {revision}，{file}
+	{provider}, revision {revision}	{provider}，修订版 {revision}

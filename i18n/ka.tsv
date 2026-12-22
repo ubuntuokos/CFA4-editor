@@ -6350,3 +6350,6 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	External source: {summary}	გარე წყარო: {summary}
+	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
+	{provider}, revision {revision}	{provider}, რევიზია {revision}

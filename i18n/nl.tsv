@@ -6347,3 +6347,6 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	External source: {summary}	Externe bron: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisie {revision}

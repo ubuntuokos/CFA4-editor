@@ -6349,3 +6349,6 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	External source: {summary}	Ekstern kilde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, udgave {revision}, {file}
+	{provider}, revision {revision}	{provider}, udgave {revision}

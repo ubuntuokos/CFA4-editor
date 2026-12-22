@@ -6354,3 +6354,6 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	External source: {summary}	Fuente externa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisión {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisión {revision}

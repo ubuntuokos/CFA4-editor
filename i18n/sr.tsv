@@ -6347,3 +6347,6 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	External source: {summary}	Спољни извор: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизија {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизија {revision}
