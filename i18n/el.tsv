@@ -6375,3 +6375,25 @@ export.summary	Low	χαμηλή
 	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
 	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Κάτοψη, απόθεμα και σημάνσεις κάμερας. Το σκόπευτρο και η λίστα λήψεων ξεκινούν σε επόμενη φάση.
+	Zoom out	Σμίκρυνση
+	Zoom in	Μεγέθυνση
+	Add plan	Προσθήκη κάτοψης
+	Wall	Τοίχος
+	Rail	Ράγα
+	Road	Δρόμος
+	Sidewalk	Πεζοδρόμιο
+	Floor	Δάπεδο
+	Measure	Μέτρηση
+	Place element	Τοποθέτηση στοιχείου
+	Library	Βιβλιοθήκη
+	Place from Library	Τοποθέτηση από τη βιβλιοθήκη
+	Focal length	Εστιακή απόσταση
+	Sensor width	Πλάτος αισθητήρα
+	Sensor height	Ύψος αισθητήρα
+	Camera heading	Κατεύθυνση κάμερας
+	Place camera	Τοποθέτηση κάμερας
+	Place actor	Τοποθέτηση ηθοποιού
+	Place equipment	Τοποθέτηση εξοπλισμού
+	Set path key	Ορισμός κλειδιού διαδρομής
+	Import JSON	Εισαγωγή JSON

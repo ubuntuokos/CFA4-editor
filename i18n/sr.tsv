@@ -6373,3 +6373,25 @@ export.summary	Low	низак
 	This panel is a skeleton. Tracking starts in a later phase.	Овај панел је костур. Праћење почиње у каснијој фази.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Овај панел је костур. Решавање чека праћење и реконструкцију.
 	This panel is a skeleton. Plan tools start in a later phase.	Овај панел је костур. Алати плана почињу у каснијој фази.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Приказ плана, инвентар и ознаке камере. Тражило и листа кадрова почињу у каснијој фази.
+	Zoom out	Умањи
+	Zoom in	Увећај
+	Add plan	Додај план
+	Wall	Зид
+	Rail	Шина
+	Road	Пут
+	Sidewalk	Тротоар
+	Floor	Под
+	Measure	Мера
+	Place element	Постави елемент
+	Library	Библиотека
+	Place from Library	Постави из библиотеке
+	Focal length	Жижна даљина
+	Sensor width	Ширина сензора
+	Sensor height	Висина сензора
+	Camera heading	Смер камере
+	Place camera	Постави камеру
+	Place actor	Постави глумца
+	Place equipment	Постави опрему
+	Set path key	Постави кључ путање
+	Import JSON	Увези JSON

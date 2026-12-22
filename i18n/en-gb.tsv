@@ -255,3 +255,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	This panel is a skeleton. Tracking starts in a later phase.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	This panel is a skeleton. Solving waits for tracking and reconstruction.
 	This panel is a skeleton. Plan tools start in a later phase.	This panel is a skeleton. Plan tools start in a later phase.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.
+	Zoom out	Zoom out
+	Zoom in	Zoom in
+	Add plan	Add plan
+	Wall	Wall
+	Rail	Rail
+	Road	Road
+	Sidewalk	Sidewalk
+	Floor	Floor
+	Measure	Measure
+	Place element	Place element
+	Library	Library
+	Place from Library	Place from Library
+	Focal length	Focal length
+	Sensor width	Sensor width
+	Sensor height	Sensor height
+	Camera heading	Camera heading
+	Place camera	Place camera
+	Place actor	Place actor
+	Place equipment	Place equipment
+	Set path key	Set path key
+	Import JSON	Import JSON

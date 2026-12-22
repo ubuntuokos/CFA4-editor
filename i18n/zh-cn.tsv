@@ -6372,3 +6372,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	此面板为骨架。跟踪将在后续阶段开始。
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	此面板为骨架。求解等待跟踪与重建。
 	This panel is a skeleton. Plan tools start in a later phase.	此面板为骨架。平面工具将在后续阶段开始。
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	平面图、物料清单和摄像机标记。取景器和镜头列表将在后续阶段开始。
+	Zoom out	缩小
+	Zoom in	放大
+	Add plan	添加平面图
+	Wall	墙
+	Rail	轨道
+	Road	道路
+	Sidewalk	人行道
+	Floor	地面
+	Measure	测量
+	Place element	放置元素
+	Library	库
+	Place from Library	从库中放置
+	Focal length	焦距
+	Sensor width	传感器宽度
+	Sensor height	传感器高度
+	Camera heading	摄像机朝向
+	Place camera	放置摄像机
+	Place actor	放置演员
+	Place equipment	放置设备
+	Set path key	设置路径关键帧
+	Import JSON	导入 JSON

@@ -6336,3 +6336,25 @@ export.summary	Low	తక్కువ
 	This panel is a skeleton. Tracking starts in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ట్రాకింగ్ తర్వాతి దశలో ప్రారంభమవుతుంది.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	ఈ ప్యానెల్ అస్థిపంజరం. పరిష్కారం ట్రాకింగ్ మరియు పునర్నిర్మాణం కోసం వేచి ఉంటుంది.
 	This panel is a skeleton. Plan tools start in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ప్లాన్ సాధనాలు తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	ప్లాన్ వీక్షణ, ఇన్వెంటరీ మరియు కెమెరా గుర్తులు. వ్యూఫైండర్ మరియు షాట్ జాబితా తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Zoom out	జూమ్ అవుట్
+	Zoom in	జూమ్ ఇన్
+	Add plan	ప్లాన్ జోడించు
+	Wall	గోడ
+	Rail	రైలు పట్టా
+	Road	రహదారి
+	Sidewalk	కాలిబాట
+	Floor	నేల
+	Measure	కొలత
+	Place element	మూలకాన్ని ఉంచు
+	Library	లైబ్రరీ
+	Place from Library	లైబ్రరీ నుంచి ఉంచు
+	Focal length	ఫోకల్ పొడవు
+	Sensor width	సెన్సార్ వెడల్పు
+	Sensor height	సెన్సార్ ఎత్తు
+	Camera heading	కెమెరా దిశ
+	Place camera	కెమెరాను ఉంచు
+	Place actor	నటుడిని ఉంచు
+	Place equipment	పరికరాన్ని ఉంచు
+	Set path key	మార్గ కీని సెట్ చేయి
+	Import JSON	JSON దిగుమతి

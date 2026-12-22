@@ -6381,3 +6381,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Verfolgung beginnt in einer späteren Phase.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dieses Bedienfeld ist ein Gerüst. Die Lösung wartet auf Verfolgung und Rekonstruktion.
 	This panel is a skeleton. Plan tools start in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Planwerkzeuge beginnen in einer späteren Phase.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Planansicht, Inventar und Kameramarken. Sucher und Einstellungsliste folgen in einer späteren Phase.
+	Zoom out	Verkleinern
+	Zoom in	Vergrößern
+	Add plan	Plan hinzufügen
+	Wall	Wand
+	Rail	Schiene
+	Road	Straße
+	Sidewalk	Gehweg
+	Floor	Boden
+	Measure	Maß
+	Place element	Element platzieren
+	Library	Bibliothek
+	Place from Library	Aus der Bibliothek platzieren
+	Focal length	Brennweite
+	Sensor width	Sensorbreite
+	Sensor height	Sensorhöhe
+	Camera heading	Kamerarichtung
+	Place camera	Kamera platzieren
+	Place actor	Darsteller platzieren
+	Place equipment	Ausrüstung platzieren
+	Set path key	Pfadschlüssel setzen
+	Import JSON	JSON importieren

@@ -6356,3 +6356,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Эта панель — каркас. Слежение начнётся на следующем этапе.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Эта панель — каркас. Решение ждёт слежения и реконструкции.
 	This panel is a skeleton. Plan tools start in a later phase.	Эта панель — каркас. Инструменты плана начнутся на следующем этапе.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	План, инвентарь и метки камеры. Видоискатель и список кадров появятся на следующем этапе.
+	Zoom out	Уменьшить
+	Zoom in	Увеличить
+	Add plan	Добавить план
+	Wall	Стена
+	Rail	Рельс
+	Road	Дорога
+	Sidewalk	Тротуар
+	Floor	Пол
+	Measure	Измерение
+	Place element	Разместить элемент
+	Library	Библиотека
+	Place from Library	Разместить из библиотеки
+	Focal length	Фокусное расстояние
+	Sensor width	Ширина сенсора
+	Sensor height	Высота сенсора
+	Camera heading	Направление камеры
+	Place camera	Разместить камеру
+	Place actor	Разместить актёра
+	Place equipment	Разместить оборудование
+	Set path key	Задать ключ пути
+	Import JSON	Импорт JSON

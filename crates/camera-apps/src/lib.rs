@@ -1,11 +1,11 @@
-//! Camera applications skeleton (CFA4-CAMERA-APPS-001 CA1).
+//! Camera applications (CFA4-CAMERA-APPS-001).
 //!
 //! Three modules — [`ctrl`], [`track`] and [`mark`] — hold the additive project
 //! sections and the engine command ids. Camera Entity data stays in
 //! `cfa4-camera-core` (F1); this crate does not duplicate it.
 //!
-//! Tracking, solving, plan editing and export belong to later phases (CA2–CA6).
-//! CA1 only stores defaults, round-trips the sections, and names the commands.
+//! CA3 fills the CAM-MARK Plan View, Inventory, Library and camera-marking base.
+//! Tracking, solving, viewfinder, shot list and export belong to later phases.
 //!
 //! Layer: L1, same as `camera-core` and `project`, so the document model can
 //! store the sections without an upward edge (R5.9).
@@ -22,7 +22,10 @@ pub mod units;
 
 pub use commands::{CTRL_COMMANDS, MARK_COMMANDS, TRACK_COMMANDS, all_command_ids};
 pub use ctrl::CameraCtrlProject;
-pub use mark::CameraMarkProject;
+pub use mark::{
+    CameraMarkProject, FovCone, MarkCamera, MarkElement, MarkElementKind, MarkLibraryItem, MarkMarker, MarkMarkerKind, MarkPathKey, MarkPlan, MarkViewport,
+    fov_cone, fov_degrees,
+};
 pub use track::CameraTrackProject;
 pub use units::{DisplayUnit, feet_to_metres, metres_to_feet};
 

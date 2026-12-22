@@ -6375,3 +6375,25 @@ export.summary	Low	matala
 	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
 	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Pohjakuva, kalusto ja kameramerkinnät. Etsin ja otoslista alkavat myöhemmässä vaiheessa.
+	Zoom out	Loitonna
+	Zoom in	Lähennä
+	Add plan	Lisää pohjakuva
+	Wall	Seinä
+	Rail	Kisko
+	Road	Tie
+	Sidewalk	Jalkakäytävä
+	Floor	Lattia
+	Measure	Mitta
+	Place element	Sijoita elementti
+	Library	Kirjasto
+	Place from Library	Sijoita kirjastosta
+	Focal length	Polttoväli
+	Sensor width	Kennon leveys
+	Sensor height	Kennon korkeus
+	Camera heading	Kameran suunta
+	Place camera	Sijoita kamera
+	Place actor	Sijoita näyttelijä
+	Place equipment	Sijoita kalusto
+	Set path key	Aseta polun avain
+	Import JSON	Tuo JSON

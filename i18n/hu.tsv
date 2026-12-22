@@ -6607,3 +6607,25 @@ gesture.error	{key} is required	{key} megadása kötelező
 	This panel is a skeleton. Tracking starts in a later phase.	Ez a panel váz. A követés egy későbbi fázisban indul.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ez a panel váz. A megoldás a követésre és a rekonstrukcióra vár.
 	This panel is a skeleton. Plan tools start in a later phase.	Ez a panel váz. A terv eszközei egy későbbi fázisban indulnak.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Alaprajz nézet, készlet és kamerajelölések. A kereső és a beállításlista egy későbbi fázisban indul.
+	Zoom out	Kicsinyítés
+	Zoom in	Nagyítás közelebb
+	Add plan	Alaprajz hozzáadása
+	Wall	Fal
+	Rail	Sín
+	Road	Út
+	Sidewalk	Járda
+	Floor	Padló
+	Measure	Mérő
+	Place element	Elem elhelyezése
+	Library	Könyvtár
+	Place from Library	Elhelyezés a könyvtárból
+	Focal length	Gyújtótávolság
+	Sensor width	Szenzor szélessége
+	Sensor height	Szenzor magassága
+	Camera heading	Kamera iránya
+	Place camera	Kamera elhelyezése
+	Place actor	Szereplő elhelyezése
+	Place equipment	Felszerelés elhelyezése
+	Set path key	Pályakulcs beállítása
+	Import JSON	JSON importálása

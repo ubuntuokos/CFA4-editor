@@ -6382,3 +6382,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	このパネルは骨組みです。追跡は後の段階で始まります。
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	このパネルは骨組みです。求解は追跡と再構成を待ちます。
 	This panel is a skeleton. Plan tools start in a later phase.	このパネルは骨組みです。平面ツールは後の段階で始まります。
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	平面図、インベントリ、カメラマーク。ビューファインダーとショットリストは後の段階で始まります。
+	Zoom out	縮小
+	Zoom in	拡大
+	Add plan	平面図を追加
+	Wall	壁
+	Rail	レール
+	Road	道路
+	Sidewalk	歩道
+	Floor	床
+	Measure	計測
+	Place element	要素を配置
+	Library	ライブラリ
+	Place from Library	ライブラリから配置
+	Focal length	焦点距離
+	Sensor width	センサー幅
+	Sensor height	センサー高さ
+	Camera heading	カメラの向き
+	Place camera	カメラを配置
+	Place actor	俳優を配置
+	Place equipment	機材を配置
+	Set path key	パスのキーを設定
+	Import JSON	JSON を読み込む

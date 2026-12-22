@@ -6367,3 +6367,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
 	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	평면도, 인벤토리, 카메라 마크. 뷰파인더와 샷 목록은 이후 단계에서 시작됩니다.
+	Zoom out	축소
+	Zoom in	확대
+	Add plan	평면도 추가
+	Wall	벽
+	Rail	레일
+	Road	도로
+	Sidewalk	인도
+	Floor	바닥
+	Measure	측정
+	Place element	요소 배치
+	Library	라이브러리
+	Place from Library	라이브러리에서 배치
+	Focal length	초점 거리
+	Sensor width	센서 너비
+	Sensor height	센서 높이
+	Camera heading	카메라 방향
+	Place camera	카메라 배치
+	Place actor	배우 배치
+	Place equipment	장비 배치
+	Set path key	경로 키 설정
+	Import JSON	JSON 가져오기

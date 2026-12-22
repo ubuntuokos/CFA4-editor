@@ -6373,3 +6373,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Questo pannello è uno scheletro. Il tracciamento inizia in una fase successiva.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Questo pannello è uno scheletro. La soluzione attende tracciamento e ricostruzione.
 	This panel is a skeleton. Plan tools start in a later phase.	Questo pannello è uno scheletro. Gli strumenti di pianta iniziano in una fase successiva.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Vista in pianta, inventario e marcature camera. Mirino ed elenco riprese arrivano in una fase successiva.
+	Zoom out	Riduci
+	Zoom in	Ingrandisci
+	Add plan	Aggiungi pianta
+	Wall	Parete
+	Rail	Binario
+	Road	Strada
+	Sidewalk	Marciapiede
+	Floor	Pavimento
+	Measure	Misura
+	Place element	Posiziona elemento
+	Library	Libreria
+	Place from Library	Posiziona dalla libreria
+	Focal length	Lunghezza focale
+	Sensor width	Larghezza sensore
+	Sensor height	Altezza sensore
+	Camera heading	Direzione camera
+	Place camera	Posiziona camera
+	Place actor	Posiziona attore
+	Place equipment	Posiziona attrezzatura
+	Set path key	Imposta chiave del percorso
+	Import JSON	Importa JSON

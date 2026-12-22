@@ -6373,3 +6373,25 @@ export.summary	Low	niska
 	This panel is a skeleton. Tracking starts in a later phase.	Ten panel jest szkieletem. Śledzenie zacznie się w późniejszej fazie.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ten panel jest szkieletem. Rozwiązanie czeka na śledzenie i rekonstrukcję.
 	This panel is a skeleton. Plan tools start in a later phase.	Ten panel jest szkieletem. Narzędzia planu zaczną się w późniejszej fazie.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Widok planu, inwentarz i znaczniki kamery. Wizjer i lista ujęć pojawią się w późniejszej fazie.
+	Zoom out	Pomniejsz
+	Zoom in	Powiększ
+	Add plan	Dodaj plan
+	Wall	Ściana
+	Rail	Szyna
+	Road	Droga
+	Sidewalk	Chodnik
+	Floor	Podłoga
+	Measure	Miara
+	Place element	Umieść element
+	Library	Biblioteka
+	Place from Library	Umieść z biblioteki
+	Focal length	Ogniskowa
+	Sensor width	Szerokość matrycy
+	Sensor height	Wysokość matrycy
+	Camera heading	Kierunek kamery
+	Place camera	Umieść kamerę
+	Place actor	Umieść aktora
+	Place equipment	Umieść sprzęt
+	Set path key	Ustaw klucz ścieżki
+	Import JSON	Importuj JSON

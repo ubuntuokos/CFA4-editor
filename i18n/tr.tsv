@@ -6374,3 +6374,25 @@ export.summary	Low	düşük
 	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
 	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plan görünümü, envanter ve kamera işaretleri. Vizör ve çekim listesi sonraki aşamada başlar.
+	Zoom out	Uzaklaştır
+	Zoom in	Yakınlaştır
+	Add plan	Plan ekle
+	Wall	Duvar
+	Rail	Ray
+	Road	Yol
+	Sidewalk	Kaldırım
+	Floor	Zemin
+	Measure	Ölçü
+	Place element	Öğe yerleştir
+	Library	Kitaplık
+	Place from Library	Kitaplıktan yerleştir
+	Focal length	Odak uzaklığı
+	Sensor width	Sensör genişliği
+	Sensor height	Sensör yüksekliği
+	Camera heading	Kamera yönü
+	Place camera	Kamera yerleştir
+	Place actor	Oyuncu yerleştir
+	Place equipment	Ekipman yerleştir
+	Set path key	Yol anahtarı ayarla
+	Import JSON	JSON içe aktar

@@ -6375,3 +6375,25 @@ export.summary	Low	niska
 	This panel is a skeleton. Tracking starts in a later phase.	Ova ploča je kostur. Praćenje počinje u kasnijoj fazi.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ova ploča je kostur. Rješavanje čeka praćenje i rekonstrukciju.
 	This panel is a skeleton. Plan tools start in a later phase.	Ova ploča je kostur. Alati plana počinju u kasnijoj fazi.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Prikaz plana, inventar i oznake kamere. Tražilo i popis kadrova počinju u kasnijoj fazi.
+	Zoom out	Umanji
+	Zoom in	Uvećaj
+	Add plan	Dodaj plan
+	Wall	Zid
+	Rail	Tračnica
+	Road	Cesta
+	Sidewalk	Nogostup
+	Floor	Pod
+	Measure	Mjera
+	Place element	Postavi element
+	Library	Knjižnica
+	Place from Library	Postavi iz knjižnice
+	Focal length	Žarišna duljina
+	Sensor width	Širina senzora
+	Sensor height	Visina senzora
+	Camera heading	Smjer kamere
+	Place camera	Postavi kameru
+	Place actor	Postavi glumca
+	Place equipment	Postavi opremu
+	Set path key	Postavi ključ putanje
+	Import JSON	Uvezi JSON

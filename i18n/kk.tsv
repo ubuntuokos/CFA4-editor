@@ -6375,3 +6375,25 @@ export.summary	Low	төмен
 	This panel is a skeleton. Tracking starts in a later phase.	Бұл панель — қаңқа. Бақылау кейінгі кезеңде басталады.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Бұл панель — қаңқа. Шешу бақылау мен қайта құруды күтеді.
 	This panel is a skeleton. Plan tools start in a later phase.	Бұл панель — қаңқа. Жоспар құралдары кейінгі кезеңде басталады.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Жоспар көрінісі, түгендеу және камера белгілері. Көздеуіш пен кадр тізімі кейінгі кезеңде басталады.
+	Zoom out	Кішірейту
+	Zoom in	Үлкейту
+	Add plan	Жоспар қосу
+	Wall	Қабырға
+	Rail	Рельс
+	Road	Жол
+	Sidewalk	Тротуар
+	Floor	Еден
+	Measure	Өлшем
+	Place element	Элементті орналастыру
+	Library	Кітапхана
+	Place from Library	Кітапханадан орналастыру
+	Focal length	Фокустық қашықтық
+	Sensor width	Сенсор ені
+	Sensor height	Сенсор биіктігі
+	Camera heading	Камера бағыты
+	Place camera	Камераны орналастыру
+	Place actor	Актерді орналастыру
+	Place equipment	Жабдықты орналастыру
+	Set path key	Жол кілтін орнату
+	Import JSON	JSON импорттау

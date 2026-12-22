@@ -126,6 +126,17 @@ def test_qt_panels_expose_automation_ids() -> None:
                 reply = {"results": []}
             elif command == "camera.mark.shot.list":
                 reply = {"shots": [], "display_unit": "metres"}
+            elif command == "camera.mark.plan.get":
+                reply = {
+                    "display_unit": "metres",
+                    "active_plan": 0,
+                    "viewport": {"zoom": 1.0, "pan_x_m": 0.0, "pan_y_m": 0.0, "fit": True},
+                    "plans": [],
+                    "elements": [],
+                    "library": [],
+                    "cameras": [],
+                    "markers": [],
+                }
             elif command == "camera.mark.viewfinder.preview":
                 reply = {"preview": None, "cameras": 0}
             if on_reply is not None:

@@ -6376,3 +6376,25 @@ export.summary	Low	žema
 	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
 	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plano vaizdas, inventorius ir kameros žymės. Vaizdo ieškiklis ir kadrų sąrašas prasideda vėlesniame etape.
+	Zoom out	Tolinti
+	Zoom in	Artinti
+	Add plan	Pridėti planą
+	Wall	Siena
+	Rail	Bėgis
+	Road	Kelias
+	Sidewalk	Šaligatvis
+	Floor	Grindys
+	Measure	Matas
+	Place element	Padėti elementą
+	Library	Biblioteka
+	Place from Library	Padėti iš bibliotekos
+	Focal length	Židinio nuotolis
+	Sensor width	Jutiklio plotis
+	Sensor height	Jutiklio aukštis
+	Camera heading	Kameros kryptis
+	Place camera	Padėti kamerą
+	Place actor	Padėti aktorių
+	Place equipment	Padėti įrangą
+	Set path key	Nustatyti kelio raktą
+	Import JSON	Importuoti JSON

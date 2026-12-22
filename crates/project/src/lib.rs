@@ -1609,8 +1609,11 @@ impl Project {
         self.camera_ctrl.boxes.iter().for_each(|b| see(b.id));
         self.camera_ctrl.tracks.iter().for_each(|t| see(t.id));
         self.camera_ctrl.bindings.iter().for_each(|b| see(b.id));
+        self.camera_mark.plans.iter().for_each(|p| see(p.id));
         self.camera_mark.elements.iter().for_each(|e| see(e.id));
+        self.camera_mark.library.iter().for_each(|i| see(i.id));
         self.camera_mark.cameras.iter().for_each(|c| see(c.id));
+        self.camera_mark.markers.iter().for_each(|m| see(m.id));
         self.camera_mark.shots.iter().for_each(|s| see(s.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
@@ -2587,5 +2590,33 @@ mod tests {
         assert_eq!(back.camera_ctrl.source, "clip-1");
         assert_eq!(back.camera_track.input, "seq");
         assert_eq!(back.camera_mark.display_unit, camera_apps::DisplayUnit::Feet);
+    }
+
+    /// CA3: plans, library, cameras and markers round-trip; a project without the keys still opens.
+    #[test]
+    fn camera_mark_ca3_fields_round_trip_and_legacy_json_opens() {
+        let mut p = Project::new("Marks");
+        let mut next = p.next_id;
+        let mut alloc = || {
+            let id = next;
+            next += 1;
+            id
+        };
+        let plan = p.camera_mark.add_plan("Stage".into(), None, None, None, &mut alloc).unwrap();
+        p.camera_mark
+            .add_element(camera_apps::MarkElement { plan_id: plan, name: "North".into(), x2_m: 4.0, ..camera_apps::MarkElement::default() }, &mut alloc)
+            .unwrap();
+        p.next_id = next;
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera_mark").is_some());
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert_eq!(back.camera_mark.plans.len(), 1);
+        assert_eq!(back.camera_mark.elements[0].name, "North");
+        assert!(!back.camera_mark.library.is_empty());
+
+        let mut legacy = serde_json::to_value(Project::new("Legacy")).unwrap();
+        legacy.as_object_mut().unwrap().remove("camera_mark");
+        let opened: Project = serde_json::from_value(legacy).unwrap();
+        assert!(opened.camera_mark.is_empty());
     }
 }

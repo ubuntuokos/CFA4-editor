@@ -6380,3 +6380,25 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Este panel es un esqueleto. El seguimiento empieza en una fase posterior.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Este panel es un esqueleto. La resolución espera al seguimiento y la reconstrucción.
 	This panel is a skeleton. Plan tools start in a later phase.	Este panel es un esqueleto. Las herramientas de plano empiezan en una fase posterior.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Vista de plano, inventario y marcas de cámara. El visor y la lista de tomas llegan en una fase posterior.
+	Zoom out	Alejar
+	Zoom in	Acercar
+	Add plan	Añadir plano
+	Wall	Pared
+	Rail	Raíl
+	Road	Carretera
+	Sidewalk	Acera
+	Floor	Suelo
+	Measure	Medida
+	Place element	Colocar elemento
+	Library	Biblioteca
+	Place from Library	Colocar desde la biblioteca
+	Focal length	Distancia focal
+	Sensor width	Ancho del sensor
+	Sensor height	Alto del sensor
+	Camera heading	Rumbo de la cámara
+	Place camera	Colocar cámara
+	Place actor	Colocar actor
+	Place equipment	Colocar equipo
+	Set path key	Fijar clave de trayectoria
+	Import JSON	Importar JSON

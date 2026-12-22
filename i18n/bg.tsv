@@ -6376,3 +6376,25 @@ export.summary	Low	ниско
 	This panel is a skeleton. Tracking starts in a later phase.	Този панел е скелет. Проследяването започва в по-късна фаза.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Този панел е скелет. Решението чака проследяване и реконструкция.
 	This panel is a skeleton. Plan tools start in a later phase.	Този панел е скелет. Инструментите за план започват в по-късна фаза.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	План, инвентар и маркировки на камера. Визьорът и списъкът с кадри започват в по-късна фаза.
+	Zoom out	Намаляване
+	Zoom in	Увеличаване
+	Add plan	Добавяне на план
+	Wall	Стена
+	Rail	Релса
+	Road	Път
+	Sidewalk	Тротоар
+	Floor	Под
+	Measure	Мярка
+	Place element	Поставяне на елемент
+	Library	Библиотека
+	Place from Library	Поставяне от библиотеката
+	Focal length	Фокусно разстояние
+	Sensor width	Ширина на сензора
+	Sensor height	Височина на сензора
+	Camera heading	Посока на камерата
+	Place camera	Поставяне на камера
+	Place actor	Поставяне на актьор
+	Place equipment	Поставяне на оборудване
+	Set path key	Задаване на ключ на пътя
+	Import JSON	Импортиране на JSON

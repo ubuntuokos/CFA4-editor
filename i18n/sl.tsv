@@ -6376,3 +6376,25 @@ export.summary	Low	nizka
 	This panel is a skeleton. Tracking starts in a later phase.	Ta plošča je ogrodje. Sledenje se začne v poznejši fazi.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ta plošča je ogrodje. Reševanje čaka na sledenje in rekonstrukcijo.
 	This panel is a skeleton. Plan tools start in a later phase.	Ta plošča je ogrodje. Orodja načrta se začnejo v poznejši fazi.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Tloris, inventar in oznake kamere. Iskalo in seznam posnetkov se začneta v poznejši fazi.
+	Zoom out	Pomanjšaj
+	Zoom in	Povečaj
+	Add plan	Dodaj tloris
+	Wall	Stena
+	Rail	Tirnica
+	Road	Cesta
+	Sidewalk	Pločnik
+	Floor	Tla
+	Measure	Mera
+	Place element	Postavi element
+	Library	Knjižnica
+	Place from Library	Postavi iz knjižnice
+	Focal length	Goriščna razdalja
+	Sensor width	Širina tipala
+	Sensor height	Višina tipala
+	Camera heading	Smer kamere
+	Place camera	Postavi kamero
+	Place actor	Postavi igralca
+	Place equipment	Postavi opremo
+	Set path key	Nastavi ključ poti
+	Import JSON	Uvozi JSON

@@ -25,6 +25,7 @@ pub const TRACK_COMMANDS: &[&str] = &[
 /// CAM-MARK command ids (`camera.mark.*`). Slash groups in the plan expand to one id each.
 pub const MARK_COMMANDS: &[&str] = &[
     "camera.mark.plan.add",
+    "camera.mark.plan.get",
     "camera.mark.element.add",
     "camera.mark.element.set",
     "camera.mark.element.remove",
@@ -50,6 +51,7 @@ pub const QUERY_COMMANDS: &[&str] = &[
     "camera.track.solve.status",
     "camera.track.result.get",
     "camera.track.result.list",
+    "camera.mark.plan.get",
     "camera.mark.shot.list",
     "camera.mark.viewfinder.preview",
 ];
