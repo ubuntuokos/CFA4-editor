@@ -499,6 +499,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "usf"
+path = "fuzz_targets/usf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "credits"
 path = "fuzz_targets/credits.rs"
 test = false

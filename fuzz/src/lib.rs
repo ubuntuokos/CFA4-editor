@@ -1264,6 +1264,27 @@ pub fn plan_review(data: &[u8]) {
     let _ = cfa4_plan_review::diff_plans(&old, &new);
 }
 
+/// USF subtitles (CB-M.10): a whole file, a Matroska header and a Matroska block.
+pub fn usf(data: &[u8]) {
+    let mut i = Input::new(data);
+    let pick = i.byte();
+    let rest = i.rest();
+    match pick % 3 {
+        0 => {
+            let _ = cfa4_captions::usf::parse_bytes(rest);
+        }
+        1 => {
+            let _ = cfa4_captions::usf::Header::parse(rest);
+        }
+        _ => {
+            let h = cfa4_captions::usf::Header::default();
+            if let (Some(start), Some(len)) = (cfa4_captions::parse_clock("0:01"), cfa4_captions::parse_clock("0:02")) {
+                let _ = h.decode_block(rest, start, Some(len));
+            }
+        }
+    }
+}
+
 /// Recipe parser and registry (F1, layer A): every input goes through the full import path, and a
 /// rejected one must leave the registry as it was.
 pub fn recipe(data: &[u8]) {
@@ -1392,6 +1413,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("project", "cfa4-project", project),
     ("interchange", "cfa4-interchange", interchange),
     ("captions", "cfa4-captions", captions),
+    ("usf", "cfa4-captions", usf),
     ("credits", "cfa4-credits", credits),
     ("recipe", "cfa4-recipe", recipe),
     ("plan_review", "cfa4-plan-review", plan_review),

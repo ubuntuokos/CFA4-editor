@@ -249,6 +249,12 @@ fidelity and the remaining work.
 | VobSub (DVD sub-pictures, `S_VOBSUB`, `.idx` / `.sub`) | own decoder ([`cfa4-vobsub`](../crates/vobsub/README.md), backlog CB-M.6) | sub-picture units, `.idx` text, `.sub` program-stream reader, zlib blocks | bit-exact vs ffmpeg on a FATE sample (Matroska); `.sub` reader synthetic only |
 | PGS (`S_HDMV/PGS`) | separate backlog item | | |
 
+## Text subtitles in Matroska
+
+| Format | Decode | Notes | Tests |
+|---|---|---|---|
+| USF (`S_TEXT/USF`, `.usf`) | own decoder (`cfa4_captions::usf`, backlog CB-M.10): whole `.usf` files and Matroska blocks (`CodecPrivate` header + `<subtitle>` per block) into text cues | `<br/>`, `<b>` / `<i>` / `<u>` and the `<style>` font style become inline tags; karaoke markers keep their text; image subtitles skipped with a warning; positions, colours, fonts and effects are not carried; not yet wired into the Matroska media source or the engine import | hand-written samples, damaged and hostile inputs (depth, size, DTD) without a panic; fuzz target `usf` |
+
 ## Summary
 
 - **Ahead of Premiere:** VP9, Opus, APV decode / encode; bit-exact software decoders everywhere,
@@ -290,6 +296,7 @@ fidelity and the remaining work.
 | 2026-11-30 | minor | DVB subtitle and VobSub bitmap subtitle decode (`cfa4-dvbsub`, `cfa4-vobsub`, codec backlog CB-M.6) |
 | 2026-11-22 | minor | Sorenson Video 1 decode (`cfa4-svq1`, codec backlog CB-34.1) |
 | 2026-11-30 | minor | PGS bitmap subtitle decode (`cfa4-pgs`, codec backlog CB-M.5) |
+| 2026-12-21 | minor | USF text subtitle decode (`cfa4_captions::usf`, codec backlog CB-M.10) |
 | 2026-11-30 | minor | Microsoft MPEG-4 v3 decode (`cfa4-msmpeg4`, codec backlog CB-M.4) |
 | 2026-11-22 | minor | Indeo 4 and 5 decode (`cfa4-indeo45`, codec backlog CB-33.2) |
 | 2026-11-22 | minor | Indeo 3 decode (`cfa4-indeo3`, codec backlog CB-33.1) |
