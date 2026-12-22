@@ -18,6 +18,7 @@
 
 pub mod components;
 pub mod deck_rule;
+pub mod secret_vault;
 pub mod state;
 pub mod sys;
 
@@ -43,6 +44,7 @@ pub fn program(name: &str) -> Option<&'static str> {
         "gpasswd" => Some("/usr/bin/gpasswd"),
         "apt-get" => Some("/usr/bin/apt-get"),
         "udevadm" => Some("/usr/bin/udevadm"),
+        "systemctl" => Some("/usr/bin/systemctl"),
         _ => None,
     }
 }
@@ -58,6 +60,9 @@ pub fn allowed(argv: &[String]) -> bool {
         // the deck udev rule (AC-12): internal steps with a fixed file and content, and the reloads
         ["udev-rule", "install" | "remove"] => true,
         ["udevadm", "control", "--reload-rules"] | ["udevadm", "trigger", "--subsystem-match=hidraw", "--action=add"] => true,
+        // optional LUKS2 + systemd-creds secret-vault hardening (ADR-0018 §9, D-SB2)
+        ["secret-vault", "install" | "remove"] => true,
+        ["systemctl", "daemon-reload"] => true,
         _ => false,
     }
 }
@@ -84,6 +89,14 @@ impl Runner for SystemRunner {
                 Some("install") => deck_rule::install(root),
                 Some("remove") => deck_rule::remove(root),
                 _ => Err("unknown udev-rule step".into()),
+            };
+        }
+        if name == "secret-vault" {
+            let root = Path::new("/");
+            return match argv.get(1).map(String::as_str) {
+                Some("install") => secret_vault::install(root),
+                Some("remove") => secret_vault::remove(root),
+                _ => Err("unknown secret-vault step".into()),
             };
         }
         let prog = program(name).ok_or_else(|| format!("unknown program {name}"))?;
@@ -116,12 +129,39 @@ impl Runner for SystemRunner {
     }
 }
 
-/// Runs nothing (dry run, or a fake root from the command line).
+/// Runs nothing (dry run, or tests that do not need file mutations).
 pub struct NoRunner;
 
 impl Runner for NoRunner {
     fn run(&mut self, argv: &[String]) -> Result<(), String> {
         if allowed(argv) { Ok(()) } else { Err(format!("command not on the helper's list: {}", argv.join(" "))) }
+    }
+}
+
+/// Runs only the helper's internal file steps against a fake `--root` directory, never spawning
+/// external host programs.
+pub struct FakeRootRunner {
+    root: PathBuf,
+}
+
+impl FakeRootRunner {
+    pub fn new(root: impl Into<PathBuf>) -> Self {
+        Self { root: root.into() }
+    }
+}
+
+impl Runner for FakeRootRunner {
+    fn run(&mut self, argv: &[String]) -> Result<(), String> {
+        if !allowed(argv) {
+            return Err(format!("command not on the helper's list: {}", argv.join(" ")));
+        }
+        match (argv.first().map(String::as_str), argv.get(1).map(String::as_str)) {
+            (Some("udev-rule"), Some("install")) => deck_rule::install(&self.root),
+            (Some("udev-rule"), Some("remove")) => deck_rule::remove(&self.root),
+            (Some("secret-vault"), Some("install")) => secret_vault::install(&self.root),
+            (Some("secret-vault"), Some("remove")) => secret_vault::remove(&self.root),
+            _ => Ok(()),
+        }
     }
 }
 
@@ -206,6 +246,7 @@ fn undo_verb(component: &str) -> Option<&'static str> {
         GPU_ACCESS => Some("disable"),
         VAAPI_DRIVERS => Some("uninstall"),
         components::DECK_RULE => Some("disable"),
+        components::SECRET_VAULT => Some("uninstall"),
         _ => None,
     }
 }
