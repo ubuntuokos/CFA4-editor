@@ -9,9 +9,8 @@ version = "9.1.0"
 sandbox_profile = "mediaHost"
 fallback_priority = 80
 route_backend_id = "ffmpeg"
-min_ffmpeg_version = "9.1"
 network = "none"
-notes = "Supplementary decoder; CFA4 own engine first (ADR 0005)."
+notes = "Supplementary decoder; CFA4 own engine first (ADR 0005). Min version: packaging/ffmpeg-version.env."
 
 [[capabilities]]
 id = "video.decode.fallback"
@@ -27,7 +26,6 @@ gpl3_compat = "Compatible"
 
 [entrypoint]
 library = "ffmpeg"
-min_version = "9.1"
 
 [resource_profile]
 cpu_threads_max = 16
@@ -38,7 +36,7 @@ npu = "none"
 
 [provenance]
 source = "packaging/ffmpeg-version.env"
-source_revision = "9.1"
+source_revision = "packaging/ffmpeg-version.env"
 build = "cfa4-prebuilt-or-system"
 sha256 = ""
 
