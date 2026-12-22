@@ -12,6 +12,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
 from cfa4_backlothub.creative.mapping import BACKLOT_TABLES_NOT_DUPLICATED, STORY_TABLES, production_link  # noqa: E402
+from cfa4_qt.i18n import TR, tr  # noqa: E402
 from cfa4_qt.panels.creative_canvas import object_rows  # noqa: E402
 from cfa4_qt.panels.creative_model_card import NOTICE, ModelRecommendCard  # noqa: E402
 from cfa4_qt.panels.creative_projects import step_rows  # noqa: E402
@@ -76,10 +77,16 @@ def test_story_schema_does_not_duplicate_backlot_tables() -> None:
 
 
 def test_model_card_states_cfa4_does_not_distribute_models(app: Any) -> None:
-    engine = FakeEngine()
-    card = ModelRecommendCard(engine)
-    card.refresh()
-    assert "does not distribute models" in NOTICE
-    assert "does not distribute models" in card.body.text()
-    assert "storyboard" in card.detail.text()
-    assert engine.calls[0][0] == "creative.model.recommend"
+    previous = TR.language
+    TR.set_language("en")
+    try:
+        engine = FakeEngine()
+        card = ModelRecommendCard(engine)
+        card.refresh()
+        assert "does not distribute models" in NOTICE
+        assert tr(NOTICE) in card.body.text()
+        assert "does not distribute models" in card.body.text()
+        assert "storyboard" in card.detail.text()
+        assert engine.calls[0][0] == "creative.model.recommend"
+    finally:
+        TR.set_language(previous)
