@@ -1192,6 +1192,7 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
+    s.interactive_gui = true;
     let rx = spawn_reader();
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
@@ -1980,5 +1981,14 @@ mod tests {
         let list = handle(&mut s, json!(9), "human.audit.list", json!({})).expect("reply");
         assert_eq!(list.json["result"]["chainValid"], json!(true));
         assert!(list.json["result"]["entries"].as_array().is_some_and(|a| a.len() >= 6));
+    }
+
+    #[test]
+    fn serve_refuses_external_fetch_run_when_headless() {
+        let mut s = Session::default();
+        let r =
+            handle(&mut s, json!(42), "engine.execute", json!({"command": "external.fetch.run", "params": {"requestId": "serve-headless-1"}})).expect("reply");
+        assert_eq!(r.json["ok"], json!(false), "{}", r.json);
+        assert_eq!(r.json["code"], json!("HUMAN_ONLY_REFUSED"), "{}", r.json);
     }
 }

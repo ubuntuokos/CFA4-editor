@@ -45,6 +45,7 @@ pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
+pub mod external_fetch;
 pub mod external_fetch_plan;
 pub mod external_import;
 pub mod external_log;
@@ -609,6 +610,10 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// External fetch planning, rate/concurrency counters, and injectable runner (memory only).
+    pub external_fetch: external_fetch::ExternalFetchState,
+    /// True only when the session is driven by an interactive desktop GUI (`cfa4-cli serve`).
+    pub interactive_gui: bool,
     /// ADR 0017 single-use challenges and hash-chained audit log for `human_only` commands.
     pub human_only: human_only::HumanOnlyState,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
@@ -769,6 +774,8 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            external_fetch: Default::default(),
+            interactive_gui: false,
             human_only: Default::default(),
             expr_trust: Default::default(),
             persistence: None,
@@ -1012,7 +1019,7 @@ impl Session {
 
     /// Issues a challenge with an explicit TTL (used by tests to verify expiry deterministically).
     pub fn issue_human_challenge_with_ttl(&mut self, id: &str, params: &Value, ttl: std::time::Duration) -> Result<human_only::HumanChallenge> {
-        if !commands::is_human_only(id) {
+        if !commands::is_human_only(id) && !(id == "prefs.set" && external_prefs::switch_key_in(params).is_some()) {
             return Err(EngineError::BadParams { cmd: id.to_string(), msg: "not a human_only command".into() });
         }
         Ok(self.human_only.issue(id, params, ttl))
@@ -1041,7 +1048,7 @@ impl Session {
     /// unexpired, single-use challenge bound to `(id, params)` issued by
     /// [`Session::issue_human_challenge`]. Every accepted and refused attempt is hash-chain audited.
     pub fn execute_human(&mut self, id: &str, params: Value, challenge: &str) -> Result<Value> {
-        if !commands::is_human_only(id) {
+        if !commands::is_human_only(id) && !(id == "prefs.set" && external_prefs::switch_key_in(&params).is_some()) {
             return Err(EngineError::BadParams { cmd: id.to_string(), msg: "not a human_only command".into() });
         }
         let req_hash = match self.human_only.verify_and_consume(id, &params, challenge) {

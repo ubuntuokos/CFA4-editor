@@ -212,7 +212,9 @@ mod tests {
         if v["fetch"]["available"] == json!(false) {
             assert!(v["fetch"]["reason"].as_str().unwrap().contains("cfa4-fetch"));
         }
-        s.execute_human("prefs.set", json!({"values": {"external.network.enabled": true, "external.providers.oembed:pelda.enabled": true}})).unwrap();
+        let p = json!({"values": {"external.network.enabled": true, "external.providers.oembed:pelda.enabled": true}});
+        let ch = s.issue_human_challenge("prefs.set", &p).unwrap();
+        s.execute_human("prefs.set", p, &ch.challenge).unwrap();
         let v = s.execute("external.status", json!({})).unwrap();
         assert_eq!(v["network"], json!(true));
         assert_eq!(v["providers"]["oembed:pelda"], json!(true));
@@ -237,7 +239,9 @@ mod tests {
         assert_eq!((v["network"].clone(), v["download"].clone()), (json!(false), json!(false)));
         // the GUI's own path sets them, in order (download only while the network is on)
         for key in keys {
-            s.execute_human("prefs.set", json!({"key": key, "value": true})).unwrap();
+            let p = json!({"key": key, "value": true});
+            let ch = s.issue_human_challenge("prefs.set", &p).unwrap();
+            s.execute_human("prefs.set", p, &ch.challenge).unwrap();
         }
         let v = s.execute("external.status", json!({})).unwrap();
         assert_eq!((v["network"].clone(), v["download"].clone(), v["providers"]["oembed:pelda"].clone()), (json!(true), json!(true), json!(true)));
