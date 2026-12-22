@@ -3907,6 +3907,8 @@ class MainWindow(QMainWindow):
         return super().event(e)
 
     def closeEvent(self, e: QCloseEvent) -> None:
+        # IA-05: drop an in-flight Timeline drag before the unsaved-changes prompt or engine stop.
+        self.timeline.canvas.cancel_drag("close")
         if self.engine.running and not self._quit_confirmed and self.voiceover.busy:
             # the take goes into the project first, so the unsaved-changes check includes it
             e.ignore()
