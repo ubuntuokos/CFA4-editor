@@ -6218,3 +6218,9 @@ export.summary	Low	తక్కువ
 	DIF stream	DIF స్ట్రీమ్
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 క్రెడిట్స్
+	Credits Editor	క్రెడిట్స్ ఎడిటర్
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 క్రెడిట్స్ ఫైల్ లేదా టెంప్లేట్‌ను CFA4 Qt ఎడిటర్ యొక్క క్రెడిట్స్ వర్క్‌స్పేస్‌లో తెరవండి
+	CFA4 credits file	CFA4 క్రెడిట్స్ ఫైల్
+	CFA4 credits template	CFA4 క్రెడిట్స్ టెంప్లేట్

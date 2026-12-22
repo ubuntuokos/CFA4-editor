@@ -79,7 +79,9 @@ mkdir -p "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
 find "$STAGE/usr/lib/cfa4/python" -name __pycache__ -type d -prune -exec rm -rf {} +
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
+# the credits types' comments are translated from the catalogs too (C25c)
+python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 install -d "$STAGE/usr/share/metainfo" "$STAGE/usr/share/icons" "$STAGE/usr/share/doc/cfa4"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"

@@ -6264,3 +6264,9 @@
 	DIF stream	Aliran DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Kredit
+	Credits Editor	Penyunting kredit
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Buka berkas atau templat kredit CFA4 di ruang kerja Kredit pada editor Qt CFA4
+	CFA4 credits file	Berkas kredit CFA4
+	CFA4 credits template	Templat kredit CFA4

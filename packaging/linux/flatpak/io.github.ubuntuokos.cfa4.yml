@@ -105,7 +105,7 @@ modules:
       - install -Dm755 target/release/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
       # credits files open in the Qt GUI's Credits workspace (hidden from the menus), as in package.sh
-      - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
+      - python3 packaging/linux/l10n_entries.py desktop --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
       # the Quick Clip menu entry (cfa4-qt --quick-clip), as in package.sh
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop /app/share/applications/io.github.ubuntuokos.cfa4.quickclip.desktop
       # The Qt 6 GUI (docs/qt-parity.md 1.10), staged as package.sh stages it: the cfa4-qt launcher
@@ -118,7 +118,7 @@ modules:
       - mkdir -p /app/lib/cfa4/python/cfa4_qt/i18n && cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/
       - mkdir -p /app/lib/cfa4/python/cfa4_qt/credits && cp contributors/contributors.json contributors/people.toml /app/lib/cfa4/python/cfa4_qt/credits/
       - python3 packaging/linux/stage-pyside6.py --wheels pyside6-wheels --licences gnu-licences --dest /app/lib/cfa4/pyside6 --doc /app/share/doc/cfa4/pyside6
-      - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
+      - python3 packaging/linux/l10n_entries.py mime --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
       # the mpv playback shaders with their README, as in package.sh (CFA4-SHADERS-001 Z1)
       - install -d /app/share/cfa4/mpv-shaders && install -m644 packaging/mpv-shaders/*.glsl packaging/mpv-shaders/README.md /app/share/cfa4/mpv-shaders/
       - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/

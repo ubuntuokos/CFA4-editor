@@ -6256,3 +6256,9 @@ export.summary	Low	niska
 	DIF stream	strumień DIF
 	AVI (DV type 1)	AVI (DV type 1)
 	AVI (DV type 2)	AVI (DV type 2)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Napisy końcowe
+	Credits Editor	Edytor napisów końcowych
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otwórz plik lub szablon napisów końcowych CFA4 w obszarze roboczym Napisy końcowe edytora CFA4 Qt
+	CFA4 credits file	Plik napisów końcowych CFA4
+	CFA4 credits template	Szablon napisów końcowych CFA4

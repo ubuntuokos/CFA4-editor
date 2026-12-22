@@ -489,6 +489,13 @@ GUI (`cfa4-qt FILE`, or `cfa4-qt --credits FILE` for a spreadsheet too): the ful
 workspace, with the file; a template is chosen as the template and, with no spreadsheet yet, its
 sample sheet opens.
 
+The entry's name, generic name and comment and the two types' descriptions are translated in every
+finished CFA4 language from the shared catalogs (`i18n/*.tsv`, plain entries, as the Quick Clip
+entry's): the files in `packaging/linux/` hold the English text only, and
+`packaging/linux/l10n_entries.py` adds the `Name[xx]`, `GenericName[xx]`, `Comment[xx]` and
+`<comment xml:lang="xx">` lines when `package.sh` or the from-source Flatpak stages them
+(`python/tests/test_credits_desktop_l10n.py`).
+
 The credits module is a library inside CFA4: no program, service, network port or settings of
 its own, and it claims no Cinecred file (spreadsheets, `Styling.toml`): Cinecred and CFA4 run
 side by side, each with its own settings, and removing one leaves the other working
