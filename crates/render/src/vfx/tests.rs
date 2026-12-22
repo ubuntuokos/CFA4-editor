@@ -1578,7 +1578,7 @@ fn perspective_stabilizer_framing_hides_the_borders_and_corrections_are_sane() {
     crate::effects::apply(&mut st, &e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
     assert!(st.px.as_chunks::<4>().0.iter().all(|p| p[3] > 0.99), "synthesised edges fill the frame");
     // corrections: one per frame, finite, and the identity for a path with no motion
-    let still = perspective::PerspectivePath { w: 64, h: 48, steps: vec![crate::homography::Homography::IDENTITY; 9], fps: 24.0 };
+    let still = perspective::PerspectivePath { w: 64, h: 48, steps: vec![crate::homography::Homography::IDENTITY; 9], fps: 24.0, band_residuals: Vec::new() };
     let c = perspective::corrections(&still, 3.0, false);
     assert_eq!(c.len(), 10);
     for m in &c {
@@ -2433,4 +2433,78 @@ fn detailed_analysis_changes_the_result_of_every_method_on_a_wide_clip() {
         assert!(plain.px.iter().chain(&detailed.px).all(|v| v.is_finite()), "method {method}");
         assert!(d > 1e-6, "method {method}: Detailed Analysis has no effect ({d})");
     }
+}
+
+/// A static scene seen through a rolling shutter: the camera wobbles (a few px at ~7 Hz) and row `y`
+/// is read `0.9 · y / 128` of a frame later than row 0, so the wobble bends the picture.
+fn rolling_shaky(x: f64, y: f64, t: f64) -> [f32; 3] {
+    let tt = t + 0.9 * (y / 128.0) / 24.0;
+    let w = |f: f64, p: f64| (std::f64::consts::TAU * f * tt + p).sin();
+    texture(x + 2.0 * w(7.0, 0.3) + 1.0 * w(11.0, 1.7), y + 1.2 * w(5.0, 0.9))
+}
+
+/// Frame-to-frame disagreement of the stabilised clip's interior (No Motion, Perspective).
+fn rolling_error(method: u32, edit: impl Fn(&mut EffectInstance)) -> (f64, f64) {
+    let (w, h) = (192, 128);
+    let mk = |now: f64| ClipEnv { w, h, fps: 24.0, secs: 2.0, now, key: 0xA50 + u64::from(method), seq: (w as u32, h as u32), pic: rolling_shaky };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "result", ParamValue::Choice(1));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    set(&mut e, "method", ParamValue::Choice(method));
+    edit(&mut e);
+    clear_stabilizer_cache();
+    let frames: Vec<(Image, Image)> = [6usize, 13, 20, 27, 34, 41]
+        .iter()
+        .map(|&f| {
+            let now = f as f64 / 24.0;
+            let env = mk(now);
+            let raw = env.render(now, 1.0);
+            let mut st = raw.clone();
+            crate::effects::apply(&mut st, &e, &FxCtx { seconds: now, env: Some(&env), ..cx() });
+            (raw, st)
+        })
+        .collect();
+    let interior = |a: &Image, b: &Image| {
+        let (mut s, mut n) = (0.0f64, 0);
+        for y in 24..h - 24 {
+            for x in 24..w - 24 {
+                s += (a.get(x, y)[0] - b.get(x, y)[0]).abs() as f64;
+                n += 1;
+            }
+        }
+        s / n as f64
+    };
+    let (mut raw_err, mut st_err) = (0.0, 0.0);
+    for i in 1..frames.len() {
+        raw_err += interior(&frames[0].0, &frames[i].0);
+        st_err += interior(&frames[0].1, &frames[i].1);
+    }
+    (raw_err, st_err)
+}
+
+/// CFA4-STABILIZER-001 S6: Rolling Shutter Repair brings the frames of a rolling-shutter clip
+/// closer to each other than the global-shutter Perspective method can.
+#[test]
+fn rolling_shutter_repair_straightens_a_clip_the_global_model_cannot() {
+    let (raw, global) = rolling_error(2, |_| {});
+    let (_, repaired) = rolling_error(2, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    let (_, subspace) = rolling_error(3, |_| {});
+    let (_, subspace_repaired) = rolling_error(3, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    eprintln!(
+        "S6 rolling shutter: raw {raw:.4}, perspective {global:.4}, with repair {repaired:.4}, subspace warp {subspace:.4}, with repair {subspace_repaired:.4}"
+    );
+    assert!(global < raw, "perspective {global} vs raw {raw}");
+    assert!(repaired < global * 0.85, "repair {repaired} vs perspective {global}");
+    // Subspace Warp is worse on this clip (its mesh does not follow the row-dependent skew); the repair helps it too
+    assert!(subspace_repaired < subspace * 0.95, "subspace repair {subspace_repaired} vs {subspace}");
+}
+
+/// With Rolling Shutter Repair off (the default) the output is exactly what it was without the switch.
+#[test]
+fn rolling_shutter_repair_off_changes_nothing() {
+    let a = smooth_frame(2, 192, 128, 0xA51, |_| {});
+    let b = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(false)));
+    assert_eq!(a.px, b.px);
+    let on = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    assert!(on.px.iter().all(|v| v.is_finite()));
 }
