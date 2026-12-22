@@ -6355,3 +6355,4 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Cakupan perlindungan: memblokir panggilan agen dan saluran kontrol, bukan proses lain yang berjalan sebagai pengguna OS yang sama.

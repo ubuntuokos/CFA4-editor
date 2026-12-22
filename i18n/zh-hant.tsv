@@ -6346,3 +6346,4 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保護範圍：阻擋代理與控制通道的呼叫，但無法防範以同一作業系統使用者執行的其他行程。

@@ -58,6 +58,7 @@ pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
+pub mod human_only;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -608,6 +609,8 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// ADR 0017 single-use challenges and hash-chained audit log for `human_only` commands.
+    pub human_only: human_only::HumanOnlyState,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -766,6 +769,7 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            human_only: Default::default(),
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -986,7 +990,7 @@ impl Session {
         // the shared entry point of the UI, the CLI, the control channel and MCP refuses a human-only command
         if commands::is_human_only(id) {
             let e = EngineError::HumanOnlyRefused(id.to_string());
-            self.log.push(panels::Level::Warning, id, e.to_string());
+            self.record_human_refusal(id, "shared", "human_only command refused on shared entry point", &params);
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
@@ -1000,10 +1004,57 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
-    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
-    pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+    /// Issues a short-lived, single-use challenge bound to `(id, params)` for a `human_only`
+    /// command (ADR 0017 §5).
+    pub fn issue_human_challenge(&mut self, id: &str, params: &Value) -> Result<human_only::HumanChallenge> {
+        self.issue_human_challenge_with_ttl(id, params, human_only::CHALLENGE_TTL)
+    }
+
+    /// Issues a challenge with an explicit TTL (used by tests to verify expiry deterministically).
+    pub fn issue_human_challenge_with_ttl(&mut self, id: &str, params: &Value, ttl: std::time::Duration) -> Result<human_only::HumanChallenge> {
+        if !commands::is_human_only(id) {
+            return Err(EngineError::BadParams { cmd: id.to_string(), msg: "not a human_only command".into() });
+        }
+        Ok(self.human_only.issue(id, params, ttl))
+    }
+
+    /// Records a refused `human_only` attempt in the hash-chained audit log, Events panel and
+    /// user-visible toast/inbox stream (ADR 0017 §6).
+    pub fn record_human_refusal(&mut self, id: &str, channel: &str, reason: &str, params: &Value) -> human_only::HumanAuditEntry {
+        let req_hash = human_only::request_hash(id, params);
+        let entry = self.human_only.record_audit(id, channel, "refused", Some(reason.to_string()), req_hash);
+        let msg = format!("HUMAN_ONLY_REFUSED ({channel}): `{id}` — {reason}");
+        self.log.push(panels::Level::Warning, id, msg.clone());
+        self.events.push(Event::Toast { message: msg, error: true });
+        entry
+    }
+
+    pub fn human_audit_entries(&self) -> &[human_only::HumanAuditEntry] {
+        self.human_only.audit_entries()
+    }
+
+    pub fn human_audit_valid(&self) -> bool {
+        self.human_only.verify_audit_chain()
+    }
+
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Requires a valid,
+    /// unexpired, single-use challenge bound to `(id, params)` issued by
+    /// [`Session::issue_human_challenge`]. Every accepted and refused attempt is hash-chain audited.
+    pub fn execute_human(&mut self, id: &str, params: Value, challenge: &str) -> Result<Value> {
+        if !commands::is_human_only(id) {
+            return Err(EngineError::BadParams { cmd: id.to_string(), msg: "not a human_only command".into() });
+        }
+        let req_hash = match self.human_only.verify_and_consume(id, &params, challenge) {
+            Ok(h) => h,
+            Err(why) => {
+                self.record_human_refusal(id, "gui_human", why, &params);
+                return Err(EngineError::HumanOnlyRefused(format!("{id} ({why})")));
+            }
+        };
+        let r = self.execute_unchecked(id, params);
+        let reason = r.as_ref().err().map(ToString::to_string);
+        self.human_only.record_audit(id, "gui_human", "accepted", reason, req_hash);
+        r
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {

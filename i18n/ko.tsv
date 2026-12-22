@@ -6341,3 +6341,4 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	보호 범위: 에이전트 및 제어 채널 호출은 차단하지만, 동일한 OS 사용자로 실행되는 다른 프로세스는 막지 못합니다.

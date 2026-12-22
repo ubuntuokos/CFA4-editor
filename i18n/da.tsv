@@ -6349,3 +6349,4 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Beskyttelsesområde: blokerer kald fra agenter og kontrolkanalen, men ikke en anden proces, der kører som samme OS-bruger.

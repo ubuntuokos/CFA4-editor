@@ -6350,3 +6350,4 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	დაცვის არეალი: ბლოკავს აგენტისა და მართვის არხის გამოძახებებს, მაგრამ არა იმავე OS მომხმარებლით გაშვებულ სხვა პროცესს.

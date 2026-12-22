@@ -275,6 +275,31 @@ class EngineClient(QObject):
         """Run an engine command by id (everything is a command)."""
         return self.call("engine.execute", {"command": command, "params": params or {}}, on_reply, on_error)
 
+    def human_execute(
+        self,
+        command: str,
+        params: dict[str, Any] | None = None,
+        on_reply: Reply | None = None,
+        on_error: Failure | None = None,
+    ) -> int:
+        """ADR 0017 GUI-only path: request a single-use engine challenge bound to ``(command, params)``
+        and immediately execute ``human.execute`` with it."""
+        payload = dict(params or {})
+
+        def got_challenge(ch: Any, _blob: bytes | None) -> None:
+            token = ch.get("challenge") if isinstance(ch, dict) else None
+            if not isinstance(token, str) or not token:
+                self._fail(on_error, "HUMAN_ONLY_REFUSED: missing engine challenge")
+                return
+            self.call(
+                "human.execute",
+                {"command": command, "params": payload, "challenge": token},
+                on_reply=on_reply,
+                on_error=on_error,
+            )
+
+        return self.call("human.challenge", {"command": command, "params": payload}, on_reply=got_challenge, on_error=on_error)
+
     def _write(self, request: dict[str, Any]) -> None:
         process = self._process
         if process is None or process.stdin is None or process.poll() is not None:

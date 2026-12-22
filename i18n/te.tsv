@@ -6310,3 +6310,4 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	రక్షణ పరిధి: ఏజెంట్ మరియు నియంత్రణ ఛానెల్ కాల్‌లను నిరోధిస్తుంది, కానీ అదే OS వినియోగదారుగా నడుస్తున్న మరో ప్రక్రియను కాదు.

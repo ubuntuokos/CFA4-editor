@@ -6350,3 +6350,4 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Apsaugos sritis: blokuoja agentų ir valdymo kanalo iškvietimus, bet ne kitą procesą, veikiantį tuo pačiu OS naudotoju.

@@ -6350,3 +6350,4 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Obseg zaščite: blokira klice agentov in nadzornega kanala, ne pa drugega procesa, ki teče pod istim uporabnikom operacijskega sistema.

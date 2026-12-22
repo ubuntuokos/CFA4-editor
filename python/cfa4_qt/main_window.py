@@ -350,6 +350,7 @@ class MainWindow(QMainWindow):
         self.live_studio: StudioWorkspace | None = None
         self.credits_refresh: CreditsRefreshDialog | None = None
         self.credits_fit: CreditsFitDialog | None = None
+        self.external_approval: Any = None
         # the monitor that keyboard commands with a `target` act on (the focused panel, as egui)
         self.active_monitor = "program"
         self._closing = False
@@ -2715,6 +2716,39 @@ class MainWindow(QMainWindow):
             mon.open_manage_guides()
             return {"dialog": "manageGuides"}
         raise ValueError(f"unknown guide command `{cid}`")
+
+    def human_execute(
+        self,
+        command: str,
+        params: dict[str, Any],
+        on_reply: Any = None,
+        on_error: Any = None,
+    ) -> None:
+        """ADR 0017 GUI-only path for ``human_only`` commands: only callable from a real user
+        gesture of a confirmation dialog (never while the control channel is dispatching)."""
+        ctrl = getattr(self, "control", None)
+        if ctrl is not None and (getattr(ctrl, "_dispatching", False) or (ctrl.input_gate is not None and ctrl.input_gate.own > 0)):
+            msg = f"HUMAN_ONLY_REFUSED: `{command}` cannot run from the control channel"
+            if callable(on_error):
+                on_error(msg)
+            return
+
+        def done(result: Any, blob: bytes | None = None) -> None:
+            self.schedule_refresh()
+            if callable(on_reply):
+                on_reply(result, blob)
+
+        self.engine.human_execute(command, params, on_reply=done, on_error=on_error)
+
+    def open_pending_external_approval(self) -> Any:
+        """Opens the first waiting external request in ExternalApprovalDialog (one window at a time)."""
+        if self.external_approval is not None and self.external_approval.isVisible():
+            self.external_approval.raise_()
+            self.external_approval.activateWindow()
+            return self.external_approval
+        from .external_approval_dialog import open_pending_approval
+
+        return open_pending_approval(self)
 
     def invoke(self, cid: str) -> None:
         if self.ui_command(cid):

@@ -6350,3 +6350,4 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Обхват на защитата: блокира извиквания от агенти и управляващия канал, но не и друг процес, работещ под същия потребител на ОС.
