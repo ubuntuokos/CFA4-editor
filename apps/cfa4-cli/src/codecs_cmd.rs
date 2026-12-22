@@ -261,6 +261,7 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "camera-core",
     "pkg-validate",
     "texture-backend",
     "texture-model",

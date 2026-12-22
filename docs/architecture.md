@@ -30,7 +30,7 @@ Design principles:
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client
  L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte
- L1  frame · io-core · capture · media · project · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
+ L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
      documents: dcp
@@ -137,6 +137,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `frame` | L1 | `VideoFrame` (planar YUV / RGBA8 / linear RGBA f32, colour metadata), `AudioBuffer` |
 | `media` | L1 | `MediaSource` trait, probing/openers, frame cache, generators, stills, image sequences, WAV / Broadcast WAV (PCM, G.711, G.722, ADPCM) |
 | `project` | L1 | document model, effect definitions, keyframes |
+| `camera-core` | L1 | `cfa4-camera-core`: Camera Entity data model, units, validation and adapter trait contracts (CFA4-CAMERA-INTELLIGENCE-001 F1); depends on `cfa4-time` only; same layer as `project`, which stores the additive `camera` section |
 | `audio-dsp` | L1 | loudness metering (BS.1770 / R128), audio effects, channel layouts (BS.775 up/downmix, 5.1 panner), music remix analysis; no dependencies |
 | `hrtf` | L1 | HRTF sets (`.maudhrtf`, built-in SADIE II KU100) and binaural rendering for the headphone monitor: moving sources with near field, virtual loudspeakers 2.0…7.1.4 (port of Maul Audio, MIT; `CFA4-BINAURAL-MONITOR-001`); the spatial scene renderer with TrueHD Atmos and IAB adapters (depends on truehd, iab and, same layer, audio-dsp for its room) |
 | `tcsync` | L1 | external timecode sync: SMPTE LTC frame, biphase-mark encoder and decoder (either direction, varying speed); MIDI Timecode quarter-frame / full-frame generation and parsing; chase state machine (locate, lock, drift re-seek, freewheel, scrub) ([plan](plans/TIMECODE-SYNC-LTC-MTC-2026-11-11.md)); depends only on `time` |
