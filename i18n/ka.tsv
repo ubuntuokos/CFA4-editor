@@ -6350,3 +6350,37 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Account ID	ანგარიშის ID
+	Accounts and tokens	ანგარიშები და ტოკენები
+	Accounts and tokens…	ანგარიშები და ტოკენები…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	ტოკენების დამატება, შეცვლა ან წაშლა ხდება პირდაპირ cfa4-secret-broker CLI-ით ბროკერის დადასტურებით (polkit ან საცავის პაროლი), ამიტომ ღია საიდუმლოები არასოდეს გადის Qt6 GUI-ში ან ძრავის IPC-ში.
+	Audit log	აუდიტის ჟურნალი
+	Backend	ფონური სერვისი
+	Caller PID	გამომძახებლის PID
+	Direct secret management	საიდუმლოების პირდაპირი მართვა
+	Expires	ვადა
+	Idle auto-lock	ავტომატური დაბლოკვა
+	Installed	დაყენებულია
+	Loading…	იტვირთება…
+	Lock vault	საცავის დაბლოკვა
+	Locking vault…	საცავი იბლოკება…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	ლოკალური Secret Broker-ის მხოლოდ მეტამონაცემების ხედი. ღია ტოკენები და პაროლები არასოდეს შედის Qt6 GUI-ში ან ძრავის IPC-ში.
+	No audit events recorded.	აუდიტის მოვლენები არ არის ჩაწერილი.
+	No stored account metadata.	შენახული ანგარიშის მეტამონაცემები არ არის.
+	Not installed	არ არის დაყენებული
+	Operation	ოპერაცია
+	Outcome	შედეგი
+	Root hardening (secret-vault)	Root გამაგრება (secret-vault)
+	Scopes	არეალები
+	Secret Broker and vault	Secret Broker და საცავი
+	Secret Broker error: {detail}	Secret Broker-ის შეცდომა: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker მუშაობს და საცავი განბლოკილია.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker მუშაობს, მაგრამ საცავი დაბლოკილია. განბლოკეთ cfa4-secret-broker-ით.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker მიუწვდომელია (no_secret_store). სარეზერვო საცავი არ გამოიყენება.
+	Stored account metadata	შენახული ანგარიშის მეტამონაცემები
+	Stored entries	შენახული ჩანაწერები
+	Timestamp	დროის ნიშნული
+	Unlock the vault to list stored account metadata.	განბლოკეთ საცავი შენახული ანგარიშის მეტამონაცემების სანახავად.
+	Unlocked	განბლოკილია
+	Updated	განახლდა
+	Vault locked.	საცავი დაბლოკილია.

@@ -6347,3 +6347,37 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	Account ID	ИД налога
+	Accounts and tokens	Налози и токени
+	Accounts and tokens…	Налози и токени…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Додавање, ротација или брисање токена обавља се директно преко cfa4-secret-broker CLI-ја уз одобрење брокера (polkit или лозинка трезора), тако да сирове тајне никада не пролазе кроз Qt6 GUI или IPC мотора.
+	Audit log	Дневник ревизије
+	Backend	Позадински сервис
+	Caller PID	ПИД позиваоца
+	Direct secret management	Директно управљање тајнама
+	Expires	Истиче
+	Idle auto-lock	Аутоматско закључавање
+	Installed	Инсталирано
+	Loading…	Учитавање…
+	Lock vault	Закључај трезор
+	Locking vault…	Закључавање трезора…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Приказ само метаподатака локалног Secret Broker-а. Сирови токени и лозинке никада не улазе у Qt6 GUI или IPC мотора.
+	No audit events recorded.	Нема забележених догађаја ревизије.
+	No stored account metadata.	Нема сачуваних метаподатака налога.
+	Not installed	Није инсталирано
+	Operation	Операција
+	Outcome	Исход
+	Root hardening (secret-vault)	Root ојачање (secret-vault)
+	Scopes	Опсези
+	Secret Broker and vault	Secret Broker и трезор
+	Secret Broker error: {detail}	Грешка Secret Broker-а: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker ради и трезор је откључан.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker ради, али је трезор закључан. Откључајте га помоћу cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker није доступан (no_secret_store). Резервно складиште се не користи.
+	Stored account metadata	Сачувани метаподаци налога
+	Stored entries	Сачувани уноси
+	Timestamp	Временска ознака
+	Unlock the vault to list stored account metadata.	Откључајте трезор да бисте видели сачуване метаподатке налога.
+	Unlocked	Откључано
+	Updated	Ажурирано
+	Vault locked.	Трезор закључан.

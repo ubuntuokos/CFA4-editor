@@ -63,6 +63,7 @@ from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display,
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
 from .settings_runtime import RUNTIME_PAGE, runtime_page
+from .settings_accounts import ACCOUNTS_PAGE, accounts_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
@@ -107,6 +108,7 @@ MENU = (
     (SURFACES_PAGE, N_("Controller Devices…")),
     (DECODING_PAGE, N_("Decoding & Encoding…")),
     (SYSTEM_PAGE, N_("System Settings (root)…")),
+    (ACCOUNTS_PAGE, N_("Accounts and tokens…")),
 )
 # prefs.schema's group titles (crates/engine/src/settings.rs groups()), translated in the list
 GROUP_TITLES = (N_("General"), N_("Appearance"), N_("Editing"), N_("Media & Playback"), N_("Hardware & Devices"), N_("Local AI"))
@@ -1049,6 +1051,8 @@ class PreferencesDialog(QDialog):
             return runtime_page(parent, _label, self.engine)
         if name == "diagnosticsTools":
             return tools_row(parent, _label, self.engine)
+        if name == ACCOUNTS_PAGE:
+            return accounts_page(parent, _label, self.engine, open_system=lambda: self.select_page(SYSTEM_PAGE))
         if name == VERSIONS_PAGE:
             return versions_page(parent, _label, self.engine)
         if name == "accelerators":

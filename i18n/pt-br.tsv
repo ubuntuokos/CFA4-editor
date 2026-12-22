@@ -6357,3 +6357,37 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Account ID	ID da conta
+	Accounts and tokens	Contas e tokens
+	Accounts and tokens…	Contas e tokens…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Adicionar, rotacionar ou excluir tokens acontece diretamente pela CLI cfa4-secret-broker com aprovação no broker (polkit ou senha do cofre), para que segredos brutos nunca passem pela GUI Qt6 ou IPC do motor.
+	Audit log	Registro de auditoria
+	Backend	Mecanismo interno
+	Caller PID	PID chamador
+	Direct secret management	Gerenciamento direto de segredos
+	Expires	Expira em
+	Idle auto-lock	Bloqueio por inatividade
+	Installed	Instalado
+	Loading…	Carregando…
+	Lock vault	Bloquear cofre
+	Locking vault…	Bloqueando cofre…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Visualização somente de metadados do Secret Broker local. Tokens e senhas brutos nunca entram na GUI Qt6 ou no IPC do motor.
+	No audit events recorded.	Nenhum evento de auditoria registrado.
+	No stored account metadata.	Nenhum metadado de conta armazenado.
+	Not installed	Não instalado
+	Operation	Operação
+	Outcome	Resultado
+	Root hardening (secret-vault)	Endurecimento root (secret-vault)
+	Scopes	Escopos
+	Secret Broker and vault	Secret Broker e cofre
+	Secret Broker error: {detail}	Erro do Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	O Secret Broker está em execução e o cofre está desbloqueado.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	O Secret Broker está em execução, mas o cofre está bloqueado. Desbloqueie com cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker indisponível (no_secret_store). Nenhum armazenamento alternativo é usado.
+	Stored account metadata	Metadados de contas armazenados
+	Stored entries	Entradas armazenadas
+	Timestamp	Carimbo de data/hora
+	Unlock the vault to list stored account metadata.	Desbloqueie o cofre para listar os metadados de contas armazenados.
+	Unlocked	Desbloqueado
+	Updated	Atualizado
+	Vault locked.	Cofre bloqueado.

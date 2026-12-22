@@ -6330,3 +6330,37 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Account ID	ID учётной записи
+	Accounts and tokens	Учётные записи и токены
+	Accounts and tokens…	Учётные записи и токены…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Добавление, ротация и удаление токенов выполняются напрямую через CLI cfa4-secret-broker с подтверждением со стороны брокера (polkit или пароль хранилища), поэтому открытые секреты никогда не попадают в Qt6 GUI или IPC движка.
+	Audit log	Журнал аудита
+	Backend	Фоновая служба
+	Caller PID	PID вызывающего
+	Direct secret management	Прямое управление секретами
+	Expires	Истекает
+	Idle auto-lock	Автоблокировка по простою
+	Installed	Установлено
+	Loading…	Загрузка…
+	Lock vault	Заблокировать хранилище
+	Locking vault…	Блокировка хранилища…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Просмотр только метаданных локального Secret Broker. Открытые токены и пароли никогда не передаются в Qt6 GUI или IPC движка.
+	No audit events recorded.	Записи аудита отсутствуют.
+	No stored account metadata.	Сохранённые метаданные учётных записей отсутствуют.
+	Not installed	Не установлено
+	Operation	Операция
+	Outcome	Результат
+	Root hardening (secret-vault)	Усиление root (secret-vault)
+	Scopes	Области действия
+	Secret Broker and vault	Secret Broker и хранилище
+	Secret Broker error: {detail}	Ошибка Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker запущен, хранилище разблокировано.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker запущен, но хранилище заблокировано. Разблокируйте его с помощью cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker недоступен (no_secret_store). Резервное хранилище секретов не используется.
+	Stored account metadata	Сохранённые метаданные учётных записей
+	Stored entries	Сохранённые записи
+	Timestamp	Метка времени
+	Unlock the vault to list stored account metadata.	Разблокируйте хранилище для просмотра сохранённых метаданных учётных записей.
+	Unlocked	Разблокировано
+	Updated	Обновлено
+	Vault locked.	Хранилище заблокировано.

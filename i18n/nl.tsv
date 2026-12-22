@@ -6347,3 +6347,37 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	Account ID	Account-ID
+	Accounts and tokens	Accounts en tokens
+	Accounts and tokens…	Accounts en tokens…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Tokens toevoegen, roteren of verwijderen gebeurt rechtstreeks via de cfa4-secret-broker CLI met goedkeuring door de broker (polkit of kluiswachtwoord), zodat ruwe geheimen nooit via de Qt6-GUI of engine-IPC lopen.
+	Audit log	Auditlogboek
+	Backend	Achtergrondservice
+	Caller PID	Aanroepende PID
+	Direct secret management	Direct geheimbeheer
+	Expires	Verloopt
+	Idle auto-lock	Automatische vergrendeling
+	Installed	Geïnstalleerd
+	Loading…	Laden…
+	Lock vault	Kluis vergrendelen
+	Locking vault…	Kluis vergrendelen…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Alleen-metadataweergave van de lokale Secret Broker. Ruwe tokens en wachtwoorden komen nooit in de Qt6-GUI of engine-IPC.
+	No audit events recorded.	Geen auditgebeurtenissen geregistreerd.
+	No stored account metadata.	Geen opgeslagen accountmetadata.
+	Not installed	Niet geïnstalleerd
+	Operation	Bewerking
+	Outcome	Uitkomst
+	Root hardening (secret-vault)	Root-hardening (secret-vault)
+	Scopes	Bereiken
+	Secret Broker and vault	Secret Broker en kluis
+	Secret Broker error: {detail}	Secret Broker-fout: {detail}
+	Secret Broker is running and the vault is unlocked.	De Secret Broker draait en de kluis is ontgrendeld.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	De Secret Broker draait, maar de kluis is vergrendeld. Ontgrendel met cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker niet beschikbaar (no_secret_store). Er wordt geen reserveopslag gebruikt.
+	Stored account metadata	Opgeslagen accountmetadata
+	Stored entries	Opgeslagen items
+	Timestamp	Tijdstempel
+	Unlock the vault to list stored account metadata.	Ontgrendel de kluis om opgeslagen accountmetadata weer te geven.
+	Unlocked	Ontgrendeld
+	Updated	Bijgewerkt
+	Vault locked.	Kluis vergrendeld.

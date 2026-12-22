@@ -6355,3 +6355,37 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	Account ID	Konto-ID
+	Accounts and tokens	Konten und Token
+	Accounts and tokens…	Konten und Token…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Das Hinzufügen, Rotieren oder Löschen von Token erfolgt direkt über die cfa4-secret-broker-CLI mit Broker-seitiger Bestätigung (polkit oder Tresor-Passphrase), sodass Klartext-Geheimnisse niemals die Qt6-GUI oder Engine-IPC passieren.
+	Audit log	Audit-Protokoll
+	Backend	Hintergrunddienst
+	Caller PID	Aufrufer-PID
+	Direct secret management	Direkte Geheimnisverwaltung
+	Expires	Läuft ab
+	Idle auto-lock	Inaktivitäts-Sperre
+	Installed	Installiert
+	Loading…	Wird geladen…
+	Lock vault	Tresor sperren
+	Locking vault…	Tresor wird gesperrt…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Nur-Metadaten-Ansicht des lokalen Secret Brokers. Rohe Token und Passphrasen gelangen niemals in die Qt6-GUI oder Engine-IPC.
+	No audit events recorded.	Keine Audit-Ereignisse aufgezeichnet.
+	No stored account metadata.	Keine gespeicherten Konto-Metadaten.
+	Not installed	Nicht installiert
+	Operation	Vorgang
+	Outcome	Ergebnis
+	Root hardening (secret-vault)	Root-Härtung (secret-vault)
+	Scopes	Bereiche
+	Secret Broker and vault	Secret Broker und Tresor
+	Secret Broker error: {detail}	Secret-Broker-Fehler: {detail}
+	Secret Broker is running and the vault is unlocked.	Der Secret Broker läuft und der Tresor ist entsperrt.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Der Secret Broker läuft, aber der Tresor ist gesperrt. Entsperren Sie ihn mit cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker nicht verfügbar (no_secret_store). Es wird kein Ersatz-Schlüsselspeicher verwendet.
+	Stored account metadata	Gespeicherte Konto-Metadaten
+	Stored entries	Gespeicherte Einträge
+	Timestamp	Zeitstempel
+	Unlock the vault to list stored account metadata.	Entsperren Sie den Tresor, um gespeicherte Konto-Metadaten aufzulisten.
+	Unlocked	Entsperrt
+	Updated	Aktualisiert
+	Vault locked.	Tresor gesperrt.

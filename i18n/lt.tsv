@@ -6350,3 +6350,37 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Account ID	Paskyros ID
+	Accounts and tokens	Paskyros ir žetonai
+	Accounts and tokens…	Paskyros ir žetonai…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Žetonų pridėjimas, keitimas ar šalinimas atliekamas tiesiogiai per cfa4-secret-broker CLI su tarpininko patvirtinimu (polkit arba saugyklos slaptažodžiu), todėl neapdorotos paslaptys niekada nepraeina per Qt6 GUI ar variklio IPC.
+	Audit log	Audito žurnalas
+	Backend	Fono tarnyba
+	Caller PID	Kvietėjo PID
+	Direct secret management	Tiesioginis paslapčių valdymas
+	Expires	Galioja iki
+	Idle auto-lock	Automatinis užrakinimas
+	Installed	Įdiegta
+	Loading…	Įkeliama…
+	Lock vault	Užrakinti saugyklą
+	Locking vault…	Rakinama saugykla…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Tik metaduomenų rodinys vietiniam Secret Broker. Neapdoroti žetonai ir slaptažodžiai niekada nepatenka į Qt6 GUI ar variklio IPC.
+	No audit events recorded.	Audito įvykių neįrašyta.
+	No stored account metadata.	Nėra išsaugotų paskyrų metaduomenų.
+	Not installed	Neįdiegta
+	Operation	Veiksmas
+	Outcome	Rezultatas
+	Root hardening (secret-vault)	Root sustiprinimas (secret-vault)
+	Scopes	Aprėptys
+	Secret Broker and vault	Secret Broker ir saugykla
+	Secret Broker error: {detail}	Secret Broker klaida: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker veikia ir saugykla atrakinta.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker veikia, bet saugykla užrakinta. Atrakinkite ją su cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker nepasiekiamas (no_secret_store). Atsarginė saugykla nenaudojama.
+	Stored account metadata	Išsaugoti paskyrų metaduomenys
+	Stored entries	Išsaugoti įrašai
+	Timestamp	Laiko žyma
+	Unlock the vault to list stored account metadata.	Atrakinkite saugyklą, kad matytumėte išsaugotus paskyrų metaduomenis.
+	Unlocked	Atrakinta
+	Updated	Atnaujinta
+	Vault locked.	Saugykla užrakinta.

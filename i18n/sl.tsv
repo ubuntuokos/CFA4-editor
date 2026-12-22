@@ -6350,3 +6350,37 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Account ID	ID računa
+	Accounts and tokens	Računi in žetoni
+	Accounts and tokens…	Računi in žetoni…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Dodajanje, menjava ali brisanje žetonov poteka neposredno prek CLI cfa4-secret-broker z odobritvijo posrednika (polkit ali geslo trezorja), tako da surove skrivnosti nikoli ne preidejo skozi Qt6 GUI ali IPC pogona.
+	Audit log	Revizijski dnevnik
+	Backend	Zaledna storitev
+	Caller PID	PID klicatelja
+	Direct secret management	Neposredno upravljanje skrivnosti
+	Expires	Poteče
+	Idle auto-lock	Samodejno zaklepanje
+	Installed	Nameščeno
+	Loading…	Nalaganje…
+	Lock vault	Zakleni trezor
+	Locking vault…	Zaklepanje trezorja…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Pogled samo metapodatkov lokalnega Secret Brokerja. Surovi žetoni in gesla nikoli ne vstopijo v Qt6 GUI ali IPC pogona.
+	No audit events recorded.	Ni zabeleženih revizijskih dogodkov.
+	No stored account metadata.	Ni shranjenih metapodatkov računov.
+	Not installed	Ni nameščeno
+	Operation	Dejanje
+	Outcome	Izid
+	Root hardening (secret-vault)	Root utrditev (secret-vault)
+	Scopes	Obsegi
+	Secret Broker and vault	Secret Broker in trezor
+	Secret Broker error: {detail}	Napaka Secret Brokerja: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker deluje in trezor je odklenjen.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker deluje, vendar je trezor zaklenjen. Odklenite ga s cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker ni na voljo (no_secret_store). Nadomestna shramba se ne uporablja.
+	Stored account metadata	Shranjeni metapodatki računov
+	Stored entries	Shranjeni vnosi
+	Timestamp	Časovni žig
+	Unlock the vault to list stored account metadata.	Odklenite trezor za prikaz shranjenih metapodatkov računov.
+	Unlocked	Odklenjeno
+	Updated	Posodobljeno
+	Vault locked.	Trezor zaklenjen.

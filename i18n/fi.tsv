@@ -6349,3 +6349,37 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	Account ID	Tilin tunnus
+	Accounts and tokens	Tilit ja tunnukset
+	Accounts and tokens…	Tilit ja tunnukset…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Tunnusten lisääminen, kierrätys tai poistaminen tapahtuu suoraan cfa4-secret-broker CLI:n kautta brokerin hyväksynnällä (polkit tai holvin salasana), joten raakoja salaisuuksia ei koskaan kulje Qt6-käyttöliittymän tai moottorin IPC:n läpi.
+	Audit log	Tarkastusloki
+	Backend	Taustapalvelu
+	Caller PID	Kutsujan PID
+	Direct secret management	Suora salaisuuksien hallinta
+	Expires	Vanhenee
+	Idle auto-lock	Automaattilukitus
+	Installed	Asennettu
+	Loading…	Ladataan…
+	Lock vault	Lukitse holvi
+	Locking vault…	Lukitaan holvia…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Vain metatiedot näyttävä näkymä paikalliseen Secret Brokeriin. Raa'at tunnukset ja salasanat eivät koskaan päädy Qt6-käyttöliittymään tai moottorin IPC:hen.
+	No audit events recorded.	Ei tallennettuja tarkastustapahtumia.
+	No stored account metadata.	Ei tallennettuja tilin metatietoja.
+	Not installed	Ei asennettu
+	Operation	Toiminto
+	Outcome	Tulos
+	Root hardening (secret-vault)	Root-kovennus (secret-vault)
+	Scopes	Laajuudet
+	Secret Broker and vault	Secret Broker ja holvi
+	Secret Broker error: {detail}	Secret Broker -virhe: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker on käynnissä ja holvi on avattu.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker on käynnissä, mutta holvi on lukittu. Avaa se cfa4-secret-brokerilla.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker ei ole käytettävissä (no_secret_store). Varasäilöä ei käytetä.
+	Stored account metadata	Tallennetut tilin metatiedot
+	Stored entries	Tallennetut merkinnät
+	Timestamp	Aikaleima
+	Unlock the vault to list stored account metadata.	Avaa holvi nähdäksesi tallennetut tilin metatiedot.
+	Unlocked	Avattu
+	Updated	Päivitetty
+	Vault locked.	Holvi lukittu.

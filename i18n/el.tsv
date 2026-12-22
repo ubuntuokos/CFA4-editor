@@ -6349,3 +6349,37 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	Account ID	Αναγνωριστικό λογαριασμού
+	Accounts and tokens	Λογαριασμοί και διακριτικά
+	Accounts and tokens…	Λογαριασμοί και διακριτικά…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Η προσθήκη, εναλλαγή ή διαγραφή διακριτικών γίνεται απευθείας μέσω του CLI cfa4-secret-broker με έγκριση από τον διαμεσολαβητή (polkit ή φράση πρόσβασης θησαυροφυλακίου), ώστε τα ανεπεξέργαστα μυστικά να μην περνούν ποτέ από το Qt6 GUI ή το IPC της μηχανής.
+	Audit log	Αρχείο ελέγχου
+	Backend	Υπηρεσία παρασκηνίου
+	Caller PID	PID καλούντος
+	Direct secret management	Άμεση διαχείριση μυστικών
+	Expires	Λήγει
+	Idle auto-lock	Αυτόματο κλείδωμα αδράνειας
+	Installed	Εγκατεστημένο
+	Loading…	Φόρτωση…
+	Lock vault	Κλείδωμα θησαυροφυλακίου
+	Locking vault…	Κλείδωμα θησαυροφυλακίου…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Προβολή μόνο μεταδεδομένων του τοπικού Secret Broker. Ανεπεξέργαστα διακριτικά και κωδικοί δεν εισέρχονται ποτέ στο Qt6 GUI ή το IPC της μηχανής.
+	No audit events recorded.	Δεν έχουν καταγραφεί συμβάντα ελέγχου.
+	No stored account metadata.	Δεν υπάρχουν αποθηκευμένα μεταδεδομένα λογαριασμών.
+	Not installed	Μη εγκατεστημένο
+	Operation	Ενέργεια
+	Outcome	Αποτέλεσμα
+	Root hardening (secret-vault)	Θωράκιση root (secret-vault)
+	Scopes	Πεδία
+	Secret Broker and vault	Secret Broker και θησαυροφυλάκιο
+	Secret Broker error: {detail}	Σφάλμα Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	Το Secret Broker εκτελείται και το θησαυροφυλάκιο είναι ξεκλείδωτο.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Το Secret Broker εκτελείται, αλλά το θησαυροφυλάκιο είναι κλειδωμένο. Ξεκλειδώστε το με cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Το Secret Broker δεν είναι διαθέσιμο (no_secret_store). Δεν χρησιμοποιείται εφεδρικός χώρος αποθήκευσης.
+	Stored account metadata	Αποθηκευμένα μεταδεδομένα λογαριασμών
+	Stored entries	Αποθηκευμένες καταχωρίσεις
+	Timestamp	Χρονική σήμανση
+	Unlock the vault to list stored account metadata.	Ξεκλειδώστε το θησαυροφυλάκιο για προβολή αποθηκευμένων μεταδεδομένων λογαριασμών.
+	Unlocked	Ξεκλείδωτο
+	Updated	Ενημερώθηκε
+	Vault locked.	Το θησαυροφυλάκιο κλειδώθηκε.

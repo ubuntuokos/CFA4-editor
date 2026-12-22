@@ -6347,3 +6347,37 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	Account ID	ID účtu
+	Accounts and tokens	Účty a tokeny
+	Accounts and tokens…	Účty a tokeny…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Přidávání, rotace nebo mazání tokenů probíhá přímo přes CLI cfa4-secret-broker se schválením na straně brokeru (polkit nebo heslo trezoru), takže surová tajemství nikdy neprocházejí Qt6 GUI ani IPC enginu.
+	Audit log	Protokol auditu
+	Backend	Služba na pozadí
+	Caller PID	PID volajícího
+	Direct secret management	Přímá správa tajemství
+	Expires	Vyprší
+	Idle auto-lock	Automatické zamčení
+	Installed	Nainstalováno
+	Loading…	Načítání…
+	Lock vault	Zamknout trezor
+	Locking vault…	Zamykání trezoru…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Pouze metadatový pohled na místní Secret Broker. Surové tokeny a hesla nikdy nevstupují do Qt6 GUI ani IPC enginu.
+	No audit events recorded.	Žádné zaznamenané události auditu.
+	No stored account metadata.	Žádná uložená metadata účtů.
+	Not installed	Nenainstalováno
+	Operation	Operace
+	Outcome	Výsledek
+	Root hardening (secret-vault)	Root zabezpečení (secret-vault)
+	Scopes	Rozsahy
+	Secret Broker and vault	Secret Broker a trezor
+	Secret Broker error: {detail}	Chyba Secret Brokeru: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker běží a trezor je odemčen.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker běží, ale trezor je zamčen. Odemkněte jej pomocí cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker není dostupný (no_secret_store). Nepoužívá se žádné záložní úložiště.
+	Stored account metadata	Uložená metadata účtů
+	Stored entries	Uložené položky
+	Timestamp	Časové razítko
+	Unlock the vault to list stored account metadata.	Odemkněte trezor pro zobrazení uložených metadat účtů.
+	Unlocked	Odemčeno
+	Updated	Aktualizováno
+	Vault locked.	Trezor zamčen.

@@ -6310,3 +6310,37 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	Account ID	ఖాతా ID
+	Accounts and tokens	ఖాతాలు మరియు టోకెన్లు
+	Accounts and tokens…	ఖాతాలు మరియు టోకెన్లు…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	టోకెన్లను జోడించడం, మార్చడం లేదా తొలగించడం బ్రోకర్ అనుమతితో (polkit లేదా వాల్ట్ పాస్‌ఫ్రేజ్) నేరుగా cfa4-secret-broker CLI ద్వారా జరుగుతుంది, కాబట్టి ముడి రహస్యాలు Qt6 GUI లేదా ఇంజిన్ IPC ద్వారా ఎప్పుడూ వెళ్ళవు.
+	Audit log	ఆడిట్ లాగ్
+	Backend	బ్యాకెండ్ సేవ
+	Caller PID	కాలర్ PID
+	Direct secret management	నేరుగా రహస్య నిర్వహణ
+	Expires	గడువు
+	Idle auto-lock	నిష్క్రియ ఆటో-లాక్
+	Installed	ఇన్‌స్టాల్ చేయబడింది
+	Loading…	లోడ్ అవుతోంది…
+	Lock vault	వాల్ట్‌ను లాక్ చేయి
+	Locking vault…	వాల్ట్ లాక్ అవుతోంది…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	స్థానిక Secret Broker యొక్క మెటాడేటా-మాత్రమే వీక్షణ. ముడి టోకెన్లు మరియు పాస్‌ఫ్రేజ్‌లు Qt6 GUI లేదా ఇంజిన్ IPC లోకి ఎప్పుడూ ప్రవేశించవు.
+	No audit events recorded.	ఆడిట్ సంఘటనలు నమోదు కాలేదు.
+	No stored account metadata.	నిల్వ చేసిన ఖాతా మెటాడేటా లేదు.
+	Not installed	ఇన్‌స్టాల్ కాలేదు
+	Operation	చర్య
+	Outcome	ఫలితం
+	Root hardening (secret-vault)	Root భద్రత (secret-vault)
+	Scopes	పరిధులు
+	Secret Broker and vault	Secret Broker మరియు వాల్ట్
+	Secret Broker error: {detail}	Secret Broker లోపం: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker నడుస్తోంది మరియు వాల్ట్ అన్‌లాక్ చేయబడింది.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker నడుస్తోంది, కానీ వాల్ట్ లాక్ చేయబడింది. cfa4-secret-broker తో అన్‌లాక్ చేయండి.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker అందుబాటులో లేదు (no_secret_store). ప్రత్యామ్నాయ రహస్య నిల్వ ఉపయోగించబడదు.
+	Stored account metadata	నిల్వ చేసిన ఖాతా మెటాడేటా
+	Stored entries	నిల్వ చేసిన నమోదులు
+	Timestamp	సమయ ముద్ర
+	Unlock the vault to list stored account metadata.	నిల్వ చేసిన ఖాతా మెటాడేటాను చూడటానికి వాల్ట్‌ను అన్‌లాక్ చేయండి.
+	Unlocked	అన్‌లాక్ చేయబడింది
+	Updated	నవీకరించబడింది
+	Vault locked.	వాల్ట్ లాక్ చేయబడింది.

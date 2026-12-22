@@ -6346,3 +6346,37 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Account ID	账户 ID
+	Accounts and tokens	账户与令牌
+	Accounts and tokens…	账户与令牌…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	添加、轮换或删除令牌直接通过 cfa4-secret-broker CLI 并经由代理端授权（polkit 或保管库口令）完成，原始密钥绝不经过 Qt6 GUI 或引擎 IPC。
+	Audit log	审计日志
+	Backend	后端服务
+	Caller PID	调用方 PID
+	Direct secret management	直接密钥管理
+	Expires	过期时间
+	Idle auto-lock	空闲自动锁定
+	Installed	已安装
+	Loading…	正在加载…
+	Lock vault	锁定保管库
+	Locking vault…	正在锁定保管库…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	本地 Secret Broker 的仅元数据视图。原始令牌和口令绝不会进入 Qt6 GUI 或引擎 IPC。
+	No audit events recorded.	未记录审计事件。
+	No stored account metadata.	没有已存储的账户元数据。
+	Not installed	未安装
+	Operation	操作
+	Outcome	结果
+	Root hardening (secret-vault)	Root 加固 (secret-vault)
+	Scopes	权限范围
+	Secret Broker and vault	Secret Broker 与保管库
+	Secret Broker error: {detail}	Secret Broker 错误：{detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker 正在运行且保管库已解锁。
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker 正在运行，但保管库已锁定。请使用 cfa4-secret-broker 解锁。
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker 不可用 (no_secret_store)。不使用备用密钥库。
+	Stored account metadata	已存储的账户元数据
+	Stored entries	已存储条目
+	Timestamp	时间戳
+	Unlock the vault to list stored account metadata.	请解锁保管库以列出已存储的账户元数据。
+	Unlocked	已解锁
+	Updated	更新时间
+	Vault locked.	保管库已锁定。
