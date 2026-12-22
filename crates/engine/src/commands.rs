@@ -4134,6 +4134,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
     v.extend(crate::camera::commands());
+    v.extend(crate::camera_apps::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::fx_editor::commands());

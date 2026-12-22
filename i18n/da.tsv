@@ -6280,3 +6280,29 @@ export.summary	Low	lav
 	Swap ADM Tracks…	Byt ADM-spor…
 	Swapped ({n} objects moved): {file}	Byttet ({n} objekter flyttet): {file}
 	{n} tracks, {m} objects	{n} spor, {m} objekter
+	Object Tracking and Control	Objektsporing og styring
+	Camera Tracking	Kamerasporing
+	Camera Marks	Kameramærker
+	Camera Tools	Kameraværktøjer
+	Object Tracking and Control…	Objektsporing og styring…
+	Camera Tracking…	Kamerasporing…
+	Camera Marks…	Kameramærker…
+	Tracking boxes	Sporingsbokse
+	Track list	Sporingsliste
+	Script	Script
+	Output log	Outputlog
+	Clip or image sequence	Klip eller billedsekvens
+	Motion type	Bevægelsestype
+	Calibration pattern	Kalibreringsmønster
+	Metrics	Måletal
+	Plan View	Plantegning
+	Inventory	Inventar
+	Viewfinder	Søger
+	Shot list	Optagelsesliste
+	Checks	Kontroller
+	Units	Enheder
+	Metres	Meter
+	Feet	Fod
+	This panel is a skeleton. Tracking starts in a later phase.	Dette panel er et skelet. Sporing starter i en senere fase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dette panel er et skelet. Løsning venter på sporing og rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Dette panel er et skelet. Planværktøjer starter i en senere fase.

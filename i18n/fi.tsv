@@ -6280,3 +6280,29 @@ export.summary	Low	matala
 	Swap ADM Tracks…	Vaihda ADM-raidat…
 	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
 	{n} tracks, {m} objects	{n} raitaa, {m} objektia
+	Object Tracking and Control	Kohteen seuranta ja ohjaus
+	Camera Tracking	Kameran seuranta
+	Camera Marks	Kameramerkinnät
+	Camera Tools	Kameratyökalut
+	Object Tracking and Control…	Kohteen seuranta ja ohjaus…
+	Camera Tracking…	Kameran seuranta…
+	Camera Marks…	Kameramerkinnät…
+	Tracking boxes	Seurantalaatikot
+	Track list	Seurantalista
+	Script	Skripti
+	Output log	Tulosteloki
+	Clip or image sequence	Leike tai kuvasarja
+	Motion type	Liikkeen tyyppi
+	Calibration pattern	Kalibrointikuvio
+	Metrics	Mittarit
+	Plan View	Pohjanäkymä
+	Inventory	Inventaario
+	Viewfinder	Etsin
+	Shot list	Otosluettelo
+	Checks	Tarkistukset
+	Units	Yksiköt
+	Metres	Metrit
+	Feet	Jalat
+	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
+	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.

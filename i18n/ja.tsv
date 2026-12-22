@@ -6287,3 +6287,29 @@
 	Swap ADM Tracks…	ADMトラックを入れ替え…
 	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
 	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個
+	Object Tracking and Control	オブジェクト追跡と制御
+	Camera Tracking	カメラトラッキング
+	Camera Marks	カメラマーク
+	Camera Tools	カメラツール
+	Object Tracking and Control…	オブジェクト追跡と制御…
+	Camera Tracking…	カメラトラッキング…
+	Camera Marks…	カメラマーク…
+	Tracking boxes	追跡ボックス
+	Track list	トラック一覧
+	Script	スクリプト
+	Output log	出力ログ
+	Clip or image sequence	クリップまたは画像シーケンス
+	Motion type	動きの種類
+	Calibration pattern	キャリブレーションパターン
+	Metrics	指標
+	Plan View	平面図
+	Inventory	インベントリ
+	Viewfinder	ビューファインダー
+	Shot list	ショットリスト
+	Checks	チェック
+	Units	単位
+	Metres	メートル
+	Feet	フィート
+	This panel is a skeleton. Tracking starts in a later phase.	このパネルは骨組みです。追跡は後の段階で始まります。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	このパネルは骨組みです。求解は追跡と再構成を待ちます。
+	This panel is a skeleton. Plan tools start in a later phase.	このパネルは骨組みです。平面ツールは後の段階で始まります。

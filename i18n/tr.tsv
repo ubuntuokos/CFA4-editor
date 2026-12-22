@@ -6279,3 +6279,29 @@ export.summary	Low	düşük
 	Swap ADM Tracks…	ADM izlerini değiştir…
 	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
 	{n} tracks, {m} objects	{n} iz, {m} nesne
+	Object Tracking and Control	Nesne izleme ve denetim
+	Camera Tracking	Kamera izleme
+	Camera Marks	Kamera işaretleri
+	Camera Tools	Kamera araçları
+	Object Tracking and Control…	Nesne izleme ve denetim…
+	Camera Tracking…	Kamera izleme…
+	Camera Marks…	Kamera işaretleri…
+	Tracking boxes	İzleme kutuları
+	Track list	İz listesi
+	Script	Betik
+	Output log	Çıkış günlüğü
+	Clip or image sequence	Klip veya görüntü dizisi
+	Motion type	Hareket türü
+	Calibration pattern	Kalibrasyon deseni
+	Metrics	Ölçütler
+	Plan View	Plan görünümü
+	Inventory	Envanter
+	Viewfinder	Vizör
+	Shot list	Çekim listesi
+	Checks	Denetimler
+	Units	Birimler
+	Metres	Metre
+	Feet	Fit
+	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
+	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.

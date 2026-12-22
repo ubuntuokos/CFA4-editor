@@ -45,6 +45,8 @@ pub use caption_model::{
     CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
     is_valid_language_tag,
 };
+/// Camera applications (CFA4-CAMERA-APPS-001 CA1): `camera_ctrl`, `camera_track`, `camera_mark`.
+pub use cfa4_camera_apps as camera_apps;
 /// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
 /// type lives in one place.
 pub use cfa4_camera_core as camera;
@@ -1441,6 +1443,15 @@ pub struct Project {
     /// Schema v22. Additive: missing in old projects, defaults to empty.
     #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
     pub camera: camera::CameraProject,
+    /// CAM-CTRL (CFA4-CAMERA-APPS-001 CA1). Schema v23. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "camera_apps::CameraCtrlProject::is_empty")]
+    pub camera_ctrl: camera_apps::CameraCtrlProject,
+    /// CAM-TRACK (CFA4-CAMERA-APPS-001 CA1). Schema v23. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "camera_apps::CameraTrackProject::is_empty")]
+    pub camera_track: camera_apps::CameraTrackProject,
+    /// CAM-MARK (CFA4-CAMERA-APPS-001 CA1). Schema v23. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "camera_apps::CameraMarkProject::is_empty")]
+    pub camera_mark: camera_apps::CameraMarkProject,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1552,6 +1563,9 @@ impl Project {
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
+            camera_ctrl: camera_apps::CameraCtrlProject::default(),
+            camera_track: camera_apps::CameraTrackProject::default(),
+            camera_mark: camera_apps::CameraMarkProject::default(),
         }
     }
 
@@ -1592,6 +1606,12 @@ impl Project {
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
         self.camera.cameras.keys().for_each(|id| see(id.0));
+        self.camera_ctrl.boxes.iter().for_each(|b| see(b.id));
+        self.camera_ctrl.tracks.iter().for_each(|t| see(t.id));
+        self.camera_ctrl.bindings.iter().for_each(|b| see(b.id));
+        self.camera_mark.elements.iter().for_each(|e| see(e.id));
+        self.camera_mark.cameras.iter().for_each(|c| see(c.id));
+        self.camera_mark.shots.iter().for_each(|s| see(s.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
@@ -2534,5 +2554,38 @@ mod tests {
         assert!(v.get("camera").is_some());
         let old: OldProject = serde_json::from_value(v).unwrap();
         assert_eq!(old.name, "With cameras");
+    }
+
+    /// CA1: a project JSON without the camera-apps keys opens with empty default sections.
+    #[test]
+    fn project_json_without_camera_apps_keys_loads_empty_sections() {
+        let p = Project::new("Legacy camera apps");
+        let mut v = serde_json::to_value(&p).unwrap();
+        let obj = v.as_object_mut().unwrap();
+        obj.remove("camera_ctrl");
+        obj.remove("camera_track");
+        obj.remove("camera_mark");
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert!(back.camera_ctrl.is_empty());
+        assert!(back.camera_track.is_empty());
+        assert!(back.camera_mark.is_empty());
+        assert_eq!(back.name, "Legacy camera apps");
+    }
+
+    /// CA1: camera-apps sections round-trip through project JSON.
+    #[test]
+    fn camera_apps_sections_round_trip_on_project() {
+        let mut p = Project::new("Apps");
+        p.camera_ctrl.source = "clip-1".into();
+        p.camera_track.input = "seq".into();
+        p.camera_mark.display_unit = camera_apps::DisplayUnit::Feet;
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera_ctrl").is_some());
+        assert!(v.get("camera_track").is_some());
+        assert!(v.get("camera_mark").is_some());
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert_eq!(back.camera_ctrl.source, "clip-1");
+        assert_eq!(back.camera_track.input, "seq");
+        assert_eq!(back.camera_mark.display_unit, camera_apps::DisplayUnit::Feet);
     }
 }

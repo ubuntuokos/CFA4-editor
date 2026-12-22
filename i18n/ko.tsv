@@ -6272,3 +6272,29 @@
 	Swap ADM Tracks…	ADM 트랙 바꾸기…
 	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
 	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개
+	Object Tracking and Control	객체 추적 및 제어
+	Camera Tracking	카메라 추적
+	Camera Marks	카메라 마크
+	Camera Tools	카메라 도구
+	Object Tracking and Control…	객체 추적 및 제어…
+	Camera Tracking…	카메라 추적…
+	Camera Marks…	카메라 마크…
+	Tracking boxes	추적 상자
+	Track list	트랙 목록
+	Script	스크립트
+	Output log	출력 로그
+	Clip or image sequence	클립 또는 이미지 시퀀스
+	Motion type	움직임 유형
+	Calibration pattern	보정 패턴
+	Metrics	지표
+	Plan View	평면도
+	Inventory	인벤토리
+	Viewfinder	뷰파인더
+	Shot list	샷 목록
+	Checks	검사
+	Units	단위
+	Metres	미터
+	Feet	피트
+	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
+	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.

@@ -6281,3 +6281,29 @@ export.summary	Low	ниско
 	Swap ADM Tracks…	Размяна на ADM писти…
 	Swapped ({n} objects moved): {file}	Разменено ({n} обекта преместени): {file}
 	{n} tracks, {m} objects	{n} писти, {m} обекта
+	Object Tracking and Control	Проследяване и управление на обекти
+	Camera Tracking	Проследяване на камера
+	Camera Marks	Маркировки на камера
+	Camera Tools	Инструменти за камера
+	Object Tracking and Control…	Проследяване и управление на обекти…
+	Camera Tracking…	Проследяване на камера…
+	Camera Marks…	Маркировки на камера…
+	Tracking boxes	Рамки за проследяване
+	Track list	Списък с проследявания
+	Script	Скрипт
+	Output log	Изходен дневник
+	Clip or image sequence	Клип или поредица от изображения
+	Motion type	Тип движение
+	Calibration pattern	Калибрационен шаблон
+	Metrics	Показатели
+	Plan View	Изглед отгоре
+	Inventory	Инвентар
+	Viewfinder	Визьор
+	Shot list	Списък с кадри
+	Checks	Проверки
+	Units	Единици
+	Metres	Метри
+	Feet	Футове
+	This panel is a skeleton. Tracking starts in a later phase.	Този панел е скелет. Проследяването започва в по-късна фаза.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Този панел е скелет. Решението чака проследяване и реконструкция.
+	This panel is a skeleton. Plan tools start in a later phase.	Този панел е скелет. Инструментите за план започват в по-късна фаза.

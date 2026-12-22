@@ -367,6 +367,8 @@ const NOT_CODECS: &[&str] = &[
     "ui-egui",
     "sfx",
     "face",
+    "camera-core",
+    "camera-apps",
 ];
 
 /// The report: the hardware decoder found, the GStreamer backend, and one row per codec.

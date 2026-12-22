@@ -6281,3 +6281,29 @@ export.summary	Low	nizka
 	Swap ADM Tracks…	Zamenjaj sledi ADM…
 	Swapped ({n} objects moved): {file}	Zamenjano (premaknjenih objektov: {n}): {file}
 	{n} tracks, {m} objects	Sledi: {n}, objektov: {m}
+	Object Tracking and Control	Sledenje in upravljanje predmetov
+	Camera Tracking	Sledenje kameri
+	Camera Marks	Oznake kamere
+	Camera Tools	Orodja kamere
+	Object Tracking and Control…	Sledenje in upravljanje predmetov…
+	Camera Tracking…	Sledenje kameri…
+	Camera Marks…	Oznake kamere…
+	Tracking boxes	Okvirji sledenja
+	Track list	Seznam sledenja
+	Script	Skript
+	Output log	Izhodni dnevnik
+	Clip or image sequence	Posnetek ali zaporedje slik
+	Motion type	Vrsta gibanja
+	Calibration pattern	Kalibracijski vzorec
+	Metrics	Meritve
+	Plan View	Tloris
+	Inventory	Inventar
+	Viewfinder	Iskalo
+	Shot list	Seznam posnetkov
+	Checks	Preverjanja
+	Units	Enote
+	Metres	Metri
+	Feet	Čevlji
+	This panel is a skeleton. Tracking starts in a later phase.	Ta plošča je ogrodje. Sledenje se začne v poznejši fazi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ta plošča je ogrodje. Reševanje čaka na sledenje in rekonstrukcijo.
+	This panel is a skeleton. Plan tools start in a later phase.	Ta plošča je ogrodje. Orodja načrta se začnejo v poznejši fazi.

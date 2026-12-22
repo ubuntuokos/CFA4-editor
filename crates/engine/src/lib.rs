@@ -20,6 +20,7 @@ pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod camera;
+pub mod camera_apps;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -1689,6 +1690,8 @@ mod autosave_tests;
 mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
+#[cfg(test)]
+mod camera_apps_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
 #[cfg(test)]

@@ -229,3 +229,29 @@
 # same here, so this catalog needs no entry for it (shown as written).
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error "No applied effect under the pointer" and the
 # Clip menu item "Toggle Effect" are spelt the same here, so this catalog needs no entry for them (shown as written).
+	Object Tracking and Control	Object Tracking and Control
+	Camera Tracking	Camera Tracking
+	Camera Marks	Camera Marks
+	Camera Tools	Camera Tools
+	Object Tracking and Control…	Object Tracking and Control…
+	Camera Tracking…	Camera Tracking…
+	Camera Marks…	Camera Marks…
+	Tracking boxes	Tracking boxes
+	Track list	Track list
+	Script	Script
+	Output log	Output log
+	Clip or image sequence	Clip or image sequence
+	Motion type	Motion type
+	Calibration pattern	Calibration pattern
+	Metrics	Metrics
+	Plan View	Plan View
+	Inventory	Inventory
+	Viewfinder	Viewfinder
+	Shot list	Shot list
+	Checks	Checks
+	Units	Units
+	Metres	Metres
+	Feet	Feet
+	This panel is a skeleton. Tracking starts in a later phase.	This panel is a skeleton. Tracking starts in a later phase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	This panel is a skeleton. Solving waits for tracking and reconstruction.
+	This panel is a skeleton. Plan tools start in a later phase.	This panel is a skeleton. Plan tools start in a later phase.

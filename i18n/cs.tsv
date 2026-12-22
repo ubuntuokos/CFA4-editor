@@ -6278,3 +6278,29 @@ export.summary	Low	nízká
 	Swap ADM Tracks…	Vyměnit stopy ADM…
 	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
 	{n} tracks, {m} objects	Stop: {n}, objektů: {m}
+	Object Tracking and Control	Sledování a ovládání objektů
+	Camera Tracking	Sledování kamery
+	Camera Marks	Značky kamery
+	Camera Tools	Nástroje kamery
+	Object Tracking and Control…	Sledování a ovládání objektů…
+	Camera Tracking…	Sledování kamery…
+	Camera Marks…	Značky kamery…
+	Tracking boxes	Sledovací rámečky
+	Track list	Seznam stop
+	Script	Skript
+	Output log	Výstupní protokol
+	Clip or image sequence	Klip nebo sekvence snímků
+	Motion type	Typ pohybu
+	Calibration pattern	Kalibrační vzor
+	Metrics	Metriky
+	Plan View	Půdorys
+	Inventory	Inventář
+	Viewfinder	Hledáček
+	Shot list	Seznam záběrů
+	Checks	Kontroly
+	Units	Jednotky
+	Metres	Metry
+	Feet	Stopy
+	This panel is a skeleton. Tracking starts in a later phase.	Tento panel je kostra. Sledování začne v pozdější fázi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tento panel je kostra. Řešení čeká na sledování a rekonstrukci.
+	This panel is a skeleton. Plan tools start in a later phase.	Tento panel je kostra. Nástroje plánu začnou v pozdější fázi.

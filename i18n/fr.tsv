@@ -6284,3 +6284,29 @@
 	Swap ADM Tracks…	Échanger les pistes ADM…
 	Swapped ({n} objects moved): {file}	Échangé ({n} objets déplacés) : {file}
 	{n} tracks, {m} objects	{n} pistes, {m} objets
+	Object Tracking and Control	Suivi et contrôle d'objets
+	Camera Tracking	Suivi de caméra
+	Camera Marks	Marques de caméra
+	Camera Tools	Outils caméra
+	Object Tracking and Control…	Suivi et contrôle d'objets…
+	Camera Tracking…	Suivi de caméra…
+	Camera Marks…	Marques de caméra…
+	Tracking boxes	Cadres de suivi
+	Track list	Liste des suivis
+	Script	Script
+	Output log	Journal de sortie
+	Clip or image sequence	Clip ou séquence d'images
+	Motion type	Type de mouvement
+	Calibration pattern	Mire d'étalonnage
+	Metrics	Mesures
+	Plan View	Vue en plan
+	Inventory	Inventaire
+	Viewfinder	Viseur
+	Shot list	Liste des plans
+	Checks	Contrôles
+	Units	Unités
+	Metres	Mètres
+	Feet	Pieds
+	This panel is a skeleton. Tracking starts in a later phase.	Ce panneau est une ossature. Le suivi commence dans une phase ultérieure.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ce panneau est une ossature. La résolution attend le suivi et la reconstruction.
+	This panel is a skeleton. Plan tools start in a later phase.	Ce panneau est une ossature. Les outils de plan commencent dans une phase ultérieure.
