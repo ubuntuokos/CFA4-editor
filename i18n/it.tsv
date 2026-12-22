@@ -6347,3 +6347,45 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+	Object Tracking and Control	Tracciamento e controllo oggetti
+	Camera Tracking	Tracciamento camera
+	Camera Marks	Marcature camera
+	Camera Tools	Strumenti camera
+	Object Tracking and Control…	Tracciamento e controllo oggetti…
+	Camera Tracking…	Tracciamento camera…
+	Camera Marks…	Marcature camera…
+	Tracking boxes	Riquadri di tracciamento
+	Track list	Elenco tracce
+	Script	Script
+	Output log	Registro di output
+	Clip or image sequence	Clip o sequenza di immagini
+	Motion type	Tipo di movimento
+	Calibration pattern	Motivo di calibrazione
+	Metrics	Metriche
+	Plan View	Vista in pianta
+	Inventory	Inventario
+	Viewfinder	Mirino
+	Shot list	Elenco inquadrature
+	Checks	Controlli
+	Units	Unità
+	Metres	Metri
+	Feet	Piedi
+	This panel is a skeleton. Tracking starts in a later phase.	Questo pannello è uno scheletro. Il tracciamento inizia in una fase successiva.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Questo pannello è uno scheletro. La soluzione attende tracciamento e ricostruzione.
+	This panel is a skeleton. Plan tools start in a later phase.	Questo pannello è uno scheletro. Gli strumenti di pianta iniziano in una fase successiva.
+	Solve the camera path from the selected clip or image sequence.	Risolvi il percorso camera dalla clip o sequenza di immagini selezionata.
+	Tripod	Treppiede
+	Handheld	A mano
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Avvia risoluzione
+	Stop Solve	Ferma risoluzione
+	Export JSON	Esporta JSON
+	Export CSV	Esporta CSV
+	Choose clip or image sequence	Scegli clip o sequenza di immagini
+	Reprojection RMS	RMS di riproiezione
+	Track survival	Sopravvivenza tracce
+	Drift	Deriva
+	Pose count	Numero di pose
+	Point count	Numero di punti
+	Exported {format} ({bytes} bytes)	Esportato {format} ({bytes} byte)

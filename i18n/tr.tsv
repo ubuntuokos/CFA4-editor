@@ -6348,3 +6348,45 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Object Tracking and Control	Nesne izleme ve denetim
+	Camera Tracking	Kamera izleme
+	Camera Marks	Kamera işaretleri
+	Camera Tools	Kamera araçları
+	Object Tracking and Control…	Nesne izleme ve denetim…
+	Camera Tracking…	Kamera izleme…
+	Camera Marks…	Kamera işaretleri…
+	Tracking boxes	İzleme kutuları
+	Track list	İz listesi
+	Script	Betik
+	Output log	Çıkış günlüğü
+	Clip or image sequence	Klip veya görüntü dizisi
+	Motion type	Hareket türü
+	Calibration pattern	Kalibrasyon deseni
+	Metrics	Ölçütler
+	Plan View	Plan görünümü
+	Inventory	Envanter
+	Viewfinder	Vizör
+	Shot list	Çekim listesi
+	Checks	Denetimler
+	Units	Birimler
+	Metres	Metre
+	Feet	Fit
+	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
+	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Solve the camera path from the selected clip or image sequence.	Seçilen klipten veya görüntü dizisinden kamera yolunu çöz.
+	Tripod	Tripod
+	Handheld	Elde
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Çözümü başlat
+	Stop Solve	Çözümü durdur
+	Export JSON	JSON dışa aktar
+	Export CSV	CSV dışa aktar
+	Choose clip or image sequence	Klip veya görüntü dizisi seç
+	Reprojection RMS	Yeniden izdüşüm RMS
+	Track survival	İz hayatta kalma
+	Drift	Kayma
+	Pose count	Poz sayısı
+	Point count	Nokta sayısı
+	Exported {format} ({bytes} bytes)	{format} dışa aktarıldı ({bytes} bayt)

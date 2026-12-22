@@ -6349,3 +6349,45 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Object Tracking and Control	Objektsporing og styring
+	Camera Tracking	Kamerasporing
+	Camera Marks	Kameramærker
+	Camera Tools	Kameraværktøjer
+	Object Tracking and Control…	Objektsporing og styring…
+	Camera Tracking…	Kamerasporing…
+	Camera Marks…	Kameramærker…
+	Tracking boxes	Sporingsbokse
+	Track list	Sporingsliste
+	Script	Script
+	Output log	Outputlog
+	Clip or image sequence	Klip eller billedsekvens
+	Motion type	Bevægelsestype
+	Calibration pattern	Kalibreringsmønster
+	Metrics	Måletal
+	Plan View	Plantegning
+	Inventory	Inventar
+	Viewfinder	Søger
+	Shot list	Optagelsesliste
+	Checks	Kontroller
+	Units	Enheder
+	Metres	Meter
+	Feet	Fod
+	This panel is a skeleton. Tracking starts in a later phase.	Dette panel er et skelet. Sporing starter i en senere fase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dette panel er et skelet. Løsning venter på sporing og rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Dette panel er et skelet. Planværktøjer starter i en senere fase.
+	Solve the camera path from the selected clip or image sequence.	Løs kamerabanen ud fra det valgte klip eller den valgte billedsekvens.
+	Tripod	Stativ
+	Handheld	Håndholdt
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Start løsning
+	Stop Solve	Stop løsning
+	Export JSON	Eksporter JSON
+	Export CSV	Eksporter CSV
+	Choose clip or image sequence	Vælg klip eller billedsekvens
+	Reprojection RMS	Reprojektions-RMS
+	Track survival	Spor-overlevelse
+	Drift	Drift
+	Pose count	Antal poser
+	Point count	Antal punkter
+	Exported {format} ({bytes} bytes)	Eksporteret {format} ({bytes} byte)

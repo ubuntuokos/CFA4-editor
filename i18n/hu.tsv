@@ -6581,3 +6581,45 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Object Tracking and Control	Objektumkövetés és vezérlés
+	Camera Tracking	Kamerakövetés
+	Camera Marks	Kamerajelölések
+	Camera Tools	Kameraeszközök
+	Object Tracking and Control…	Objektumkövetés és vezérlés…
+	Camera Tracking…	Kamerakövetés…
+	Camera Marks…	Kamerajelölések…
+	Tracking boxes	Követődobozok
+	Track list	Követési lista
+	Script	Szkript
+	Output log	Kimeneti napló
+	Clip or image sequence	Klip vagy képsorozat
+	Motion type	Mozgás típusa
+	Calibration pattern	Kalibrációs minta
+	Metrics	Mérőszámok
+	Plan View	Alaprajz nézet
+	Inventory	Készlet
+	Viewfinder	Kereső
+	Shot list	Beállításlista
+	Checks	Ellenőrzések
+	Units	Mértékegység
+	Metres	Méter
+	Feet	Láb
+	This panel is a skeleton. Tracking starts in a later phase.	Ez a panel váz. A követés egy későbbi fázisban indul.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ez a panel váz. A megoldás a követésre és a rekonstrukcióra vár.
+	This panel is a skeleton. Plan tools start in a later phase.	Ez a panel váz. A terv eszközei egy későbbi fázisban indulnak.
+	Solve the camera path from the selected clip or image sequence.	A kamerapálya megoldása a kijelölt klipből vagy képsorozatból.
+	Tripod	Állvány
+	Handheld	Kézi
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Megoldás indítása
+	Stop Solve	Megoldás leállítása
+	Export JSON	JSON exportálása
+	Export CSV	CSV exportálása
+	Choose clip or image sequence	Klip vagy képsorozat választása
+	Reprojection RMS	Visszavetítési RMS
+	Track survival	Követés túlélése
+	Drift	Elsodródás
+	Pose count	Pózok száma
+	Point count	Pontok száma
+	Exported {format} ({bytes} bytes)	Exportálva: {format} ({bytes} bájt)

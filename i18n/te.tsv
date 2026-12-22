@@ -6310,3 +6310,45 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	Object Tracking and Control	వస్తు ట్రాకింగ్ మరియు నియంత్రణ
+	Camera Tracking	కెమెరా ట్రాకింగ్
+	Camera Marks	కెమెరా గుర్తులు
+	Camera Tools	కెమెరా సాధనాలు
+	Object Tracking and Control…	వస్తు ట్రాకింగ్ మరియు నియంత్రణ…
+	Camera Tracking…	కెమెరా ట్రాకింగ్…
+	Camera Marks…	కెమెరా గుర్తులు…
+	Tracking boxes	ట్రాకింగ్ పెట్టెలు
+	Track list	ట్రాక్ జాబితా
+	Script	స్క్రిప్ట్
+	Output log	అవుట్‌పుట్ లాగ్
+	Clip or image sequence	క్లిప్ లేదా చిత్ర క్రమం
+	Motion type	కదలిక రకం
+	Calibration pattern	కాలిబ్రేషన్ నమూనా
+	Metrics	కొలమానాలు
+	Plan View	ప్లాన్ వీక్షణ
+	Inventory	ఇన్వెంటరీ
+	Viewfinder	వ్యూఫైండర్
+	Shot list	షాట్ జాబితా
+	Checks	తనిఖీలు
+	Units	యూనిట్లు
+	Metres	మీటర్లు
+	Feet	అడుగులు
+	This panel is a skeleton. Tracking starts in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ట్రాకింగ్ తర్వాతి దశలో ప్రారంభమవుతుంది.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	ఈ ప్యానెల్ అస్థిపంజరం. పరిష్కారం ట్రాకింగ్ మరియు పునర్నిర్మాణం కోసం వేచి ఉంటుంది.
+	This panel is a skeleton. Plan tools start in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ప్లాన్ సాధనాలు తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Solve the camera path from the selected clip or image sequence.	ఎంచుకున్న క్లిప్ లేదా చిత్ర క్రమం నుండి కెమెరా మార్గాన్ని పరిష్కరించండి.
+	Tripod	త్రిపాదం
+	Handheld	చేతిలో
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	పరిష్కారం ప్రారంభించు
+	Stop Solve	పరిష్కారం ఆపు
+	Export JSON	JSON ఎగుమతి
+	Export CSV	CSV ఎగుమతి
+	Choose clip or image sequence	క్లిప్ లేదా చిత్ర క్రమాన్ని ఎంచుకోండి
+	Reprojection RMS	రీప్రొజెక్షన్ RMS
+	Track survival	ట్రాక్ మనుగడ
+	Drift	డ్రిఫ్ట్
+	Pose count	భంగిమల సంఖ్య
+	Point count	పాయింట్ల సంఖ్య
+	Exported {format} ({bytes} bytes)	{format} ఎగుమతి అయింది ({bytes} బైట్లు)

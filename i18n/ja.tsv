@@ -6356,3 +6356,45 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Object Tracking and Control	オブジェクト追跡と制御
+	Camera Tracking	カメラトラッキング
+	Camera Marks	カメラマーク
+	Camera Tools	カメラツール
+	Object Tracking and Control…	オブジェクト追跡と制御…
+	Camera Tracking…	カメラトラッキング…
+	Camera Marks…	カメラマーク…
+	Tracking boxes	追跡ボックス
+	Track list	トラック一覧
+	Script	スクリプト
+	Output log	出力ログ
+	Clip or image sequence	クリップまたは画像シーケンス
+	Motion type	動きの種類
+	Calibration pattern	キャリブレーションパターン
+	Metrics	指標
+	Plan View	平面図
+	Inventory	インベントリ
+	Viewfinder	ビューファインダー
+	Shot list	ショットリスト
+	Checks	チェック
+	Units	単位
+	Metres	メートル
+	Feet	フィート
+	This panel is a skeleton. Tracking starts in a later phase.	このパネルは骨組みです。追跡は後の段階で始まります。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	このパネルは骨組みです。求解は追跡と再構成を待ちます。
+	This panel is a skeleton. Plan tools start in a later phase.	このパネルは骨組みです。平面ツールは後の段階で始まります。
+	Solve the camera path from the selected clip or image sequence.	選択したクリップまたは画像シーケンスからカメラパスを求解します。
+	Tripod	三脚
+	Handheld	手持ち
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	求解を開始
+	Stop Solve	求解を停止
+	Export JSON	JSON を書き出す
+	Export CSV	CSV を書き出す
+	Choose clip or image sequence	クリップまたは画像シーケンスを選択
+	Reprojection RMS	再投影 RMS
+	Track survival	トラック生存率
+	Drift	ドリフト
+	Pose count	ポーズ数
+	Point count	点数
+	Exported {format} ({bytes} bytes)	{format} を書き出しました（{bytes} バイト）

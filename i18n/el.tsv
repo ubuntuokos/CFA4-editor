@@ -6349,3 +6349,45 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	Object Tracking and Control	Παρακολούθηση και έλεγχος αντικειμένων
+	Camera Tracking	Παρακολούθηση κάμερας
+	Camera Marks	Σημάνσεις κάμερας
+	Camera Tools	Εργαλεία κάμερας
+	Object Tracking and Control…	Παρακολούθηση και έλεγχος αντικειμένων…
+	Camera Tracking…	Παρακολούθηση κάμερας…
+	Camera Marks…	Σημάνσεις κάμερας…
+	Tracking boxes	Πλαίσια παρακολούθησης
+	Track list	Λίστα ιχνών
+	Script	Σενάριο
+	Output log	Αρχείο εξόδου
+	Clip or image sequence	Κλιπ ή ακολουθία εικόνων
+	Motion type	Τύπος κίνησης
+	Calibration pattern	Μοτίβο βαθμονόμησης
+	Metrics	Μετρήσεις
+	Plan View	Κάτοψη
+	Inventory	Απόθεμα
+	Viewfinder	Σκόπευτρο
+	Shot list	Λίστα λήψεων
+	Checks	Έλεγχοι
+	Units	Μονάδες
+	Metres	Μέτρα
+	Feet	Πόδια
+	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
+	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Solve the camera path from the selected clip or image sequence.	Επίλυση διαδρομής κάμερας από το επιλεγμένο κλιπ ή ακολουθία εικόνων.
+	Tripod	Τρίποδο
+	Handheld	Στο χέρι
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Έναρξη επίλυσης
+	Stop Solve	Διακοπή επίλυσης
+	Export JSON	Εξαγωγή JSON
+	Export CSV	Εξαγωγή CSV
+	Choose clip or image sequence	Επιλογή κλιπ ή ακολουθίας εικόνων
+	Reprojection RMS	RMS επανπροβολής
+	Track survival	Επιβίωση ιχνών
+	Drift	Ολίσθηση
+	Pose count	Πλήθος στάσεων
+	Point count	Πλήθος σημείων
+	Exported {format} ({bytes} bytes)	Εξήχθη {format} ({bytes} byte)
