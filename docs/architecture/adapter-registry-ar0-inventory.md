@@ -355,6 +355,6 @@ Következő lépés a terv szerint: AR-1 (`cfa4.adapter/v1`, `crates/adapters`),
 
 ## 8. Ellenőrzés ebben a körben
 
-- Kód, CI-workflow, szabályfájl és FilmCraft upstream fájl nem változott.
+- Kód, CI-workflow, szabályfájl és az eredeti upstream tároló fájljai nem változtak.
 - `python3 scripts/ci/check_plan_index.py`: a `docs/architecture/` új fájlja nem `docs/plans/` bejegyzés, a plan-indexnek zöldnek kell maradnia.
 - Rust/C++ fordítás és teszt szándékosan nem futott.
