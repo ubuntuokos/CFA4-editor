@@ -6373,3 +6373,21 @@ export.summary	Low	nízká
 	This panel is a skeleton. Tracking starts in a later phase.	Tento panel je kostra. Sledování začne v pozdější fázi.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tento panel je kostra. Řešení čeká na sledování a rekonstrukci.
 	This panel is a skeleton. Plan tools start in a later phase.	Tento panel je kostra. Nástroje plánu začnou v pozdější fázi.
+	Follow objects in the picture, run a script, and fire control commands.	Sledujte objekty v obraze, spusťte skript a vyvolejte řídicí příkazy.
+	Clip or camera	Klip nebo kamera
+	Add box	Přidat rámeček
+	Start tracking	Spustit sledování
+	Clear tracks	Vymazat stopy
+	Load script…	Načíst skript…
+	Run script	Spustit skript
+	Stop script	Zastavit skript
+	Set binding	Nastavit vazbu
+	Load a Python script	Načíst skript Python
+	Tracking started	Sledování spuštěno
+	Tracking stopped	Sledování zastaveno
+	Script failed	Skript selhal
+	Script stopped	Skript zastaven
+	The box is empty or not a number.	Rámeček je prázdný nebo to není číslo.
+	Lost	Ztraceno
+	Drift	Driftování
+	Confidence	Spolehlivost

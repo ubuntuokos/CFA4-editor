@@ -6336,3 +6336,21 @@ export.summary	Low	తక్కువ
 	This panel is a skeleton. Tracking starts in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ట్రాకింగ్ తర్వాతి దశలో ప్రారంభమవుతుంది.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	ఈ ప్యానెల్ అస్థిపంజరం. పరిష్కారం ట్రాకింగ్ మరియు పునర్నిర్మాణం కోసం వేచి ఉంటుంది.
 	This panel is a skeleton. Plan tools start in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ప్లాన్ సాధనాలు తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Follow objects in the picture, run a script, and fire control commands.	చిత్రంలో వస్తువులను అనుసరించండి, స్క్రిప్ట్ నడపండి మరియు నియంత్రణ ఆదేశాలను ప్రారంభించండి.
+	Clip or camera	క్లిప్ లేదా కెమెరా
+	Add box	పెట్టెను జోడించు
+	Start tracking	ట్రాకింగ్ ప్రారంభించు
+	Clear tracks	ట్రాక్‌లను తుడిచివేయి
+	Load script…	స్క్రిప్ట్ లోడ్ చేయి…
+	Run script	స్క్రిప్ట్ నడుపు
+	Stop script	స్క్రిప్ట్ ఆపు
+	Set binding	బైండింగ్ సెట్ చేయి
+	Load a Python script	Python స్క్రిప్ట్ లోడ్ చేయి
+	Tracking started	ట్రాకింగ్ ప్రారంభమైంది
+	Tracking stopped	ట్రాకింగ్ ఆగింది
+	Script failed	స్క్రిప్ట్ విఫలమైంది
+	Script stopped	స్క్రిప్ట్ ఆగింది
+	The box is empty or not a number.	పెట్టె ఖాళీగా ఉంది లేదా సంఖ్య కాదు.
+	Lost	కోల్పోయింది
+	Drift	డ్రిఫ్ట్
+	Confidence	విశ్వాసం

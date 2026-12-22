@@ -6375,3 +6375,21 @@ export.summary	Low	χαμηλή
 	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
 	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Follow objects in the picture, run a script, and fire control commands.	Παρακολουθήστε αντικείμενα στην εικόνα, εκτελέστε σενάριο και ενεργοποιήστε εντολές ελέγχου.
+	Clip or camera	Κλιπ ή κάμερα
+	Add box	Προσθήκη πλαισίου
+	Start tracking	Έναρξη παρακολούθησης
+	Clear tracks	Εκκαθάριση ιχνών
+	Load script…	Φόρτωση σεναρίου…
+	Run script	Εκτέλεση σεναρίου
+	Stop script	Διακοπή σεναρίου
+	Set binding	Ορισμός σύνδεσης
+	Load a Python script	Φόρτωση σεναρίου Python
+	Tracking started	Η παρακολούθηση ξεκίνησε
+	Tracking stopped	Η παρακολούθηση σταμάτησε
+	Script failed	Το σενάριο απέτυχε
+	Script stopped	Το σενάριο σταμάτησε
+	The box is empty or not a number.	Το πλαίσιο είναι κενό ή δεν είναι αριθμός.
+	Lost	Χάθηκε
+	Drift	Απόκλιση
+	Confidence	Βεβαιότητα

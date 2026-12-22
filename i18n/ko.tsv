@@ -6367,3 +6367,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
 	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.
+	Follow objects in the picture, run a script, and fire control commands.	화면의 객체를 추적하고 스크립트를 실행하며 제어 명령을 보냅니다.
+	Clip or camera	클립 또는 카메라
+	Add box	상자 추가
+	Start tracking	추적 시작
+	Clear tracks	트랙 지우기
+	Load script…	스크립트 불러오기…
+	Run script	스크립트 실행
+	Stop script	스크립트 중지
+	Set binding	바인딩 설정
+	Load a Python script	Python 스크립트 불러오기
+	Tracking started	추적이 시작됨
+	Tracking stopped	추적이 중지됨
+	Script failed	스크립트 실패
+	Script stopped	스크립트가 중지됨
+	The box is empty or not a number.	상자가 비어 있거나 숫자가 아닙니다.
+	Lost	손실
+	Drift	드리프트
+	Confidence	신뢰도

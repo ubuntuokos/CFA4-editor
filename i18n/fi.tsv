@@ -6375,3 +6375,21 @@ export.summary	Low	matala
 	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
 	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.
+	Follow objects in the picture, run a script, and fire control commands.	Seuraa kohteita kuvassa, suorita komentosarja ja käynnistä ohjauskomennot.
+	Clip or camera	Leike tai kamera
+	Add box	Lisää kehys
+	Start tracking	Aloita seuranta
+	Clear tracks	Tyhjennä seurannat
+	Load script…	Lataa komentosarja…
+	Run script	Suorita komentosarja
+	Stop script	Pysäytä komentosarja
+	Set binding	Aseta sidonta
+	Load a Python script	Lataa Python-komentosarja
+	Tracking started	Seuranta aloitettu
+	Tracking stopped	Seuranta pysäytetty
+	Script failed	Komentosarja epäonnistui
+	Script stopped	Komentosarja pysäytetty
+	The box is empty or not a number.	Kehys on tyhjä tai ei ole luku.
+	Lost	Kadonneet
+	Drift	Ajautuminen
+	Confidence	Luottamus

@@ -6373,3 +6373,21 @@ export.summary	Low	niska
 	This panel is a skeleton. Tracking starts in a later phase.	Ten panel jest szkieletem. Śledzenie zacznie się w późniejszej fazie.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ten panel jest szkieletem. Rozwiązanie czeka na śledzenie i rekonstrukcję.
 	This panel is a skeleton. Plan tools start in a later phase.	Ten panel jest szkieletem. Narzędzia planu zaczną się w późniejszej fazie.
+	Follow objects in the picture, run a script, and fire control commands.	Śledź obiekty na obrazie, uruchamiaj skrypt i wywołuj polecenia sterujące.
+	Clip or camera	Klip lub kamera
+	Add box	Dodaj ramkę
+	Start tracking	Rozpocznij śledzenie
+	Clear tracks	Wyczyść ścieżki
+	Load script…	Wczytaj skrypt…
+	Run script	Uruchom skrypt
+	Stop script	Zatrzymaj skrypt
+	Set binding	Ustaw powiązanie
+	Load a Python script	Wczytaj skrypt Python
+	Tracking started	Śledzenie rozpoczęte
+	Tracking stopped	Śledzenie zatrzymane
+	Script failed	Skrypt nie powiódł się
+	Script stopped	Skrypt zatrzymany
+	The box is empty or not a number.	Ramka jest pusta lub wartość nie jest liczbą.
+	Lost	Utracony
+	Drift	Dryf
+	Confidence	Ufność

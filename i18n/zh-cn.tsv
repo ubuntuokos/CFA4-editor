@@ -6372,3 +6372,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	此面板为骨架。跟踪将在后续阶段开始。
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	此面板为骨架。求解等待跟踪与重建。
 	This panel is a skeleton. Plan tools start in a later phase.	此面板为骨架。平面工具将在后续阶段开始。
+	Follow objects in the picture, run a script, and fire control commands.	在画面中跟踪对象、运行脚本并触发控制命令。
+	Clip or camera	剪辑或摄像机
+	Add box	添加框
+	Start tracking	开始跟踪
+	Clear tracks	清除轨迹
+	Load script…	加载脚本…
+	Run script	运行脚本
+	Stop script	停止脚本
+	Set binding	设置绑定
+	Load a Python script	加载 Python 脚本
+	Tracking started	跟踪已开始
+	Tracking stopped	跟踪已停止
+	Script failed	脚本失败
+	Script stopped	脚本已停止
+	The box is empty or not a number.	框为空或不是数字。
+	Lost	丢失
+	Drift	漂移
+	Confidence	置信度

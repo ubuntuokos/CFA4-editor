@@ -6356,3 +6356,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Ця панель — каркас. Стеження почнеться на наступному етапі.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ця панель — каркас. Розв'язання чекає на стеження та реконструкцію.
 	This panel is a skeleton. Plan tools start in a later phase.	Ця панель — каркас. Інструменти плану почнуться на наступному етапі.
+	Follow objects in the picture, run a script, and fire control commands.	Відстежуйте об'єкти в кадрі, запускайте скрипт і викликайте команди керування.
+	Clip or camera	Кліп або камера
+	Add box	Додати рамку
+	Start tracking	Почати відстеження
+	Clear tracks	Очистити треки
+	Load script…	Завантажити скрипт…
+	Run script	Запустити скрипт
+	Stop script	Зупинити скрипт
+	Set binding	Задати прив'язку
+	Load a Python script	Завантажити скрипт Python
+	Tracking started	Відстеження запущено
+	Tracking stopped	Відстеження зупинено
+	Script failed	Скрипт завершився з помилкою
+	Script stopped	Скрипт зупинено
+	The box is empty or not a number.	Рамка порожня або значення не є числом.
+	Lost	Втрачено
+	Drift	Дрейф
+	Confidence	Достовірність

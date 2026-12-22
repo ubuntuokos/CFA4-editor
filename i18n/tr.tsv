@@ -6374,3 +6374,21 @@ export.summary	Low	düşük
 	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
 	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Follow objects in the picture, run a script, and fire control commands.	Görüntüdeki nesneleri izleyin, betik çalıştırın ve kontrol komutları tetikleyin.
+	Clip or camera	Klip veya kamera
+	Add box	Kutu ekle
+	Start tracking	İzlemeyi başlat
+	Clear tracks	İzleri temizle
+	Load script…	Betik yükle…
+	Run script	Betiği çalıştır
+	Stop script	Betiği durdur
+	Set binding	Bağlamayı ayarla
+	Load a Python script	Python betiği yükle
+	Tracking started	İzleme başladı
+	Tracking stopped	İzleme durdu
+	Script failed	Betik başarısız oldu
+	Script stopped	Betik durduruldu
+	The box is empty or not a number.	Kutu boş veya sayı değil.
+	Lost	Kayıp
+	Drift	Kayma
+	Confidence	Güven

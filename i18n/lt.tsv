@@ -6376,3 +6376,21 @@ export.summary	Low	žema
 	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
 	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.
+	Follow objects in the picture, run a script, and fire control commands.	Sekite objektus vaizde, vykdykite scenarijų ir paleiskite valdymo komandas.
+	Clip or camera	Klipas arba kamera
+	Add box	Pridėti rėmelį
+	Start tracking	Pradėti sekimą
+	Clear tracks	Išvalyti pėdsakus
+	Load script…	Įkelti scenarijų…
+	Run script	Vykdyti scenarijų
+	Stop script	Stabdyti scenarijų
+	Set binding	Nustatyti susiejimą
+	Load a Python script	Įkelti Python scenarijų
+	Tracking started	Sekimas pradėtas
+	Tracking stopped	Sekimas sustabdytas
+	Script failed	Scenarijus nepavyko
+	Script stopped	Scenarijus sustabdytas
+	The box is empty or not a number.	Rėmelis tuščias arba tai ne skaičius.
+	Lost	Prarasta
+	Drift	Dreifas
+	Confidence	Patikimumas

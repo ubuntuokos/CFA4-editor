@@ -6375,3 +6375,21 @@ export.summary	Low	madal
 	This panel is a skeleton. Tracking starts in a later phase.	See paneel on karkass. Jälgimine algab hilisemas etapis.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	See paneel on karkass. Lahendamine ootab jälgimist ja rekonstrueerimist.
 	This panel is a skeleton. Plan tools start in a later phase.	See paneel on karkass. Plaani tööriistad algavad hilisemas etapis.
+	Follow objects in the picture, run a script, and fire control commands.	Jälgi objekte pildil, käivita skript ja anna juhtkäske.
+	Clip or camera	Klipp või kaamera
+	Add box	Lisa kast
+	Start tracking	Alusta jälgimist
+	Clear tracks	Tühjenda jäljed
+	Load script…	Laadi skript…
+	Run script	Käivita skript
+	Stop script	Peata skript
+	Set binding	Sea sidumine
+	Load a Python script	Laadi Pythoni skript
+	Tracking started	Jälgimine algas
+	Tracking stopped	Jälgimine peatatud
+	Script failed	Skript ebaõnnestus
+	Script stopped	Skript peatatud
+	The box is empty or not a number.	Kast on tühi või pole arv.
+	Lost	Kadunud
+	Drift	Triiv
+	Confidence	Kindlus

@@ -6607,3 +6607,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	This panel is a skeleton. Tracking starts in a later phase.	Ez a panel váz. A követés egy későbbi fázisban indul.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ez a panel váz. A megoldás a követésre és a rekonstrukcióra vár.
 	This panel is a skeleton. Plan tools start in a later phase.	Ez a panel váz. A terv eszközei egy későbbi fázisban indulnak.
+	Follow objects in the picture, run a script, and fire control commands.	Objektumok követése a képen, szkript futtatása és vezérlőparancsok indítása.
+	Clip or camera	Klip vagy kamera
+	Add box	Doboz hozzáadása
+	Start tracking	Követés indítása
+	Clear tracks	Követések törlése
+	Load script…	Szkript betöltése…
+	Run script	Szkript futtatása
+	Stop script	Szkript leállítása
+	Set binding	Hozzárendelés beállítása
+	Load a Python script	Python-szkript betöltése
+	Tracking started	A követés elindult
+	Tracking stopped	A követés leállt
+	Script failed	A szkript hibára futott
+	Script stopped	A szkript leállt
+	The box is empty or not a number.	A doboz üres vagy nem szám.
+	Lost	Elveszett
+	Drift	Elsodródás
+	Confidence	Bizalom

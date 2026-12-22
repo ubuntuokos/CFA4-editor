@@ -6382,3 +6382,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	このパネルは骨組みです。追跡は後の段階で始まります。
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	このパネルは骨組みです。求解は追跡と再構成を待ちます。
 	This panel is a skeleton. Plan tools start in a later phase.	このパネルは骨組みです。平面ツールは後の段階で始まります。
+	Follow objects in the picture, run a script, and fire control commands.	画面内の物体を追跡し、スクリプトを実行して制御コマンドを発行します。
+	Clip or camera	クリップまたはカメラ
+	Add box	ボックスを追加
+	Start tracking	追跡を開始
+	Clear tracks	トラックを消去
+	Load script…	スクリプトを読み込む…
+	Run script	スクリプトを実行
+	Stop script	スクリプトを停止
+	Set binding	割り当てを設定
+	Load a Python script	Pythonスクリプトを読み込む
+	Tracking started	追跡を開始しました
+	Tracking stopped	追跡を停止しました
+	Script failed	スクリプトが失敗しました
+	Script stopped	スクリプトを停止しました
+	The box is empty or not a number.	ボックスが空か、数値ではありません。
+	Lost	喪失
+	Drift	ドリフト
+	Confidence	信頼度

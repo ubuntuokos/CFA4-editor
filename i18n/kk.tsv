@@ -6375,3 +6375,21 @@ export.summary	Low	төмен
 	This panel is a skeleton. Tracking starts in a later phase.	Бұл панель — қаңқа. Бақылау кейінгі кезеңде басталады.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Бұл панель — қаңқа. Шешу бақылау мен қайта құруды күтеді.
 	This panel is a skeleton. Plan tools start in a later phase.	Бұл панель — қаңқа. Жоспар құралдары кейінгі кезеңде басталады.
+	Follow objects in the picture, run a script, and fire control commands.	Кадрдағы нысандарды қадағалап, скриптті іске қосып, басқару командаларын жіберіңіз.
+	Clip or camera	Клип немесе камера
+	Add box	Жақтау қосу
+	Start tracking	Қадағалауды бастау
+	Clear tracks	Іздерді тазалау
+	Load script…	Скриптті жүктеу…
+	Run script	Скриптті іске қосу
+	Stop script	Скриптті тоқтату
+	Set binding	Байланысты орнату
+	Load a Python script	Python скриптін жүктеу
+	Tracking started	Қадағалау басталды
+	Tracking stopped	Қадағалау тоқтатылды
+	Script failed	Скрипт сәтсіз аяқталды
+	Script stopped	Скрипт тоқтатылды
+	The box is empty or not a number.	Жақтау бос немесе сан емес.
+	Lost	Жоғалған
+	Drift	Ығысу
+	Confidence	Сенімділік

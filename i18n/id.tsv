@@ -6381,3 +6381,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Panel ini masih kerangka. Pelacakan dimulai pada fase berikutnya.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Panel ini masih kerangka. Penyelesaian menunggu pelacakan dan rekonstruksi.
 	This panel is a skeleton. Plan tools start in a later phase.	Panel ini masih kerangka. Alat denah dimulai pada fase berikutnya.
+	Follow objects in the picture, run a script, and fire control commands.	Ikuti objek di gambar, jalankan skrip, dan picu perintah kontrol.
+	Clip or camera	Klip atau kamera
+	Add box	Tambah kotak
+	Start tracking	Mulai pelacakan
+	Clear tracks	Hapus jejak
+	Load script…	Muat skrip…
+	Run script	Jalankan skrip
+	Stop script	Hentikan skrip
+	Set binding	Atur pengikatan
+	Load a Python script	Muat skrip Python
+	Tracking started	Pelacakan dimulai
+	Tracking stopped	Pelacakan dihentikan
+	Script failed	Skrip gagal
+	Script stopped	Skrip dihentikan
+	The box is empty or not a number.	Kotak kosong atau bukan angka.
+	Lost	Hilang
+	Drift	Hanyutan
+	Confidence	Keyakinan

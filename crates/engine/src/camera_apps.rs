@@ -1,11 +1,11 @@
-//! `camera.ctrl.*`, `camera.track.*`, `camera.mark.*` (CFA4-CAMERA-APPS-001 CA1).
+//! `camera.ctrl.*`, `camera.track.*`, `camera.mark.*` (CFA4-CAMERA-APPS-001).
 //!
-//! Query commands return the skeleton project sections. Mutating commands are registered so
-//! dispatch works; they return an English error until later phases fill them in.
+//! CA2 fills the CAM-CTRL commands. CAM-TRACK and CAM-MARK stay at the CA1 skeleton.
 
 use cfa4_camera_apps::CA1_NOT_IMPLEMENTED;
 use serde_json::{Value, json};
 
+use crate::camera_ctrl;
 use crate::commands::{CommandSpec, always, bad};
 use crate::{Result, Session};
 
@@ -30,16 +30,27 @@ macro_rules! later {
     };
 }
 
+macro_rules! ctrl {
+    ($id:literal, $params:literal, $run:expr, $journal:expr) => {
+        CommandSpec { id: $id, label: $id, menu: &[], shortcut: None, params: $params, enabled: always, run: $run, journal: $journal }
+    };
+}
+
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        later!("camera.ctrl.track.start"),
-        later!("camera.ctrl.track.stop"),
-        query!("camera.ctrl.track.list", ctrl_track_list),
-        later!("camera.ctrl.track.clear"),
-        later!("camera.ctrl.script.run"),
-        later!("camera.ctrl.script.stop"),
-        later!("camera.ctrl.binding.set"),
-        query!("camera.ctrl.binding.list", ctrl_binding_list),
+        ctrl!(
+            "camera.ctrl.track.start",
+            r#"{"source":str?,"boxes":[]?,"frames":n?,"fps":n?,"tracker":"points|correlation|template"?,"synthetic":{}?,"detections":bool?}"#,
+            camera_ctrl::track_start,
+            true
+        ),
+        ctrl!("camera.ctrl.track.stop", "{}", camera_ctrl::track_stop, true),
+        query!("camera.ctrl.track.list", camera_ctrl::track_list),
+        ctrl!("camera.ctrl.track.clear", "{}", camera_ctrl::track_clear, true),
+        ctrl!("camera.ctrl.script.run", r#"{"source":str?,"path":str?}"#, camera_ctrl::script_run, true),
+        ctrl!("camera.ctrl.script.stop", "{}", camera_ctrl::script_stop, true),
+        ctrl!("camera.ctrl.binding.set", r#"{"event":str,"command":str,"id":n?,"params":{}?,"track":n?,"zone":{}?}"#, camera_ctrl::binding_set, true),
+        query!("camera.ctrl.binding.list", camera_ctrl::binding_list),
         later!("camera.track.solve.start"),
         query!("camera.track.solve.status", track_status),
         later!("camera.track.solve.stop"),
@@ -64,18 +75,6 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         later!("camera.mark.export.video"),
         later!("camera.mark.import.json"),
     ]
-}
-
-fn ctrl_track_list(s: &mut Session, _p: &Value) -> Result<Value> {
-    let section = &s.project.camera_ctrl;
-    section.validate().map_err(|e| bad("camera.ctrl.track.list", e.to_string()))?;
-    Ok(json!({ "tracks": section.tracks, "boxes": section.boxes, "source": section.source }))
-}
-
-fn ctrl_binding_list(s: &mut Session, _p: &Value) -> Result<Value> {
-    let section = &s.project.camera_ctrl;
-    section.validate().map_err(|e| bad("camera.ctrl.binding.list", e.to_string()))?;
-    Ok(json!({ "bindings": section.bindings }))
 }
 
 fn track_status(s: &mut Session, _p: &Value) -> Result<Value> {

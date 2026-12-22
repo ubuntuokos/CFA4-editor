@@ -6373,3 +6373,21 @@ export.summary	Low	низак
 	This panel is a skeleton. Tracking starts in a later phase.	Овај панел је костур. Праћење почиње у каснијој фази.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Овај панел је костур. Решавање чека праћење и реконструкцију.
 	This panel is a skeleton. Plan tools start in a later phase.	Овај панел је костур. Алати плана почињу у каснијој фази.
+	Follow objects in the picture, run a script, and fire control commands.	Пратите објекте на слици, покрените скрипту и активирајте управљачке команде.
+	Clip or camera	Клип или камера
+	Add box	Додај оквир
+	Start tracking	Покрени праћење
+	Clear tracks	Обриши трагове
+	Load script…	Учитај скрипту…
+	Run script	Покрени скрипту
+	Stop script	Заустави скрипту
+	Set binding	Постави повезивање
+	Load a Python script	Учитај Python скрипту
+	Tracking started	Праћење покренуто
+	Tracking stopped	Праћење заустављено
+	Script failed	Скрипта није успела
+	Script stopped	Скрипта заустављена
+	The box is empty or not a number.	Оквир је празан или није број.
+	Lost	Изгубљено
+	Drift	Заношење
+	Confidence	Поузданост

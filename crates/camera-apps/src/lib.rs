@@ -1,14 +1,15 @@
-//! Camera applications skeleton (CFA4-CAMERA-APPS-001 CA1).
+//! Camera applications (CFA4-CAMERA-APPS-001).
 //!
 //! Three modules — [`ctrl`], [`track`] and [`mark`] — hold the additive project
 //! sections and the engine command ids. Camera Entity data stays in
 //! `cfa4-camera-core` (F1); this crate does not duplicate it.
 //!
-//! Tracking, solving, plan editing and export belong to later phases (CA2–CA6).
-//! CA1 only stores defaults, round-trips the sections, and names the commands.
+//! CA2 fills CAM-CTRL (tracking state, bindings, schema). Solving, plan editing
+//! and export belong to later phases (CA3–CA6).
 //!
 //! Layer: L1, same as `camera-core` and `project`, so the document model can
-//! store the sections without an upward edge (R5.9).
+//! store the sections without an upward edge (R5.9). The SORT and 2D trackers
+//! live in higher layers; the engine wires them.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 

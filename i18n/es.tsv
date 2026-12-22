@@ -6380,3 +6380,21 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Este panel es un esqueleto. El seguimiento empieza en una fase posterior.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Este panel es un esqueleto. La resolución espera al seguimiento y la reconstrucción.
 	This panel is a skeleton. Plan tools start in a later phase.	Este panel es un esqueleto. Las herramientas de plano empiezan en una fase posterior.
+	Follow objects in the picture, run a script, and fire control commands.	Siga objetos en la imagen, ejecute un script y dispare comandos de control.
+	Clip or camera	Clip o cámara
+	Add box	Añadir recuadro
+	Start tracking	Iniciar seguimiento
+	Clear tracks	Borrar seguimientos
+	Load script…	Cargar script…
+	Run script	Ejecutar script
+	Stop script	Detener script
+	Set binding	Establecer asignación
+	Load a Python script	Cargar un script de Python
+	Tracking started	Seguimiento iniciado
+	Tracking stopped	Seguimiento detenido
+	Script failed	El script falló
+	Script stopped	Script detenido
+	The box is empty or not a number.	El recuadro está vacío o no es un número.
+	Lost	Perdido
+	Drift	Deriva
+	Confidence	Confianza
