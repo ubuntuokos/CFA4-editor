@@ -10,7 +10,11 @@ Code: [`crates/credits`](../crates/credits/README.md), `crates/engine/src/credit
 ## The spreadsheet
 
 A header row names the columns; rows above it are ignored. Names are case-insensitive, a
-leading `@` is allowed, and Hungarian names work too.
+leading `@` is allowed, and Hungarian names work too. Since F10-C25b every column, the built-in
+page styles and the page transitions are also recognised in all 32 finished languages of the CFA4
+interface (`Rolle`, `Namen`, `Seitenstil`; `見出し`, `名前`; `Nazwiska`, `Stopka` …; page styles
+such as `Bauchbinde` or `Vorspann`; transitions such as `Überblendung` or `Fondu au noir`). Case,
+spaces, `-` and `_` do not matter; the list is in `crates/credits/src/lexicon.rs`.
 
 | Column | Hungarian | Meaning |
 |---|---|---|
@@ -209,7 +213,8 @@ eye, or lower the background's opacity). A line-art layer drawn by CFA4 itself i
 next year's release (plan C12).
 
 **Transition.** `transition` names the transition into the next page – `dissolve` (or
-`áttűnés`), `push` (`eltolás`), `slide`, `wipe`, `dip to black`, or any video transition's id
+`áttűnés`), `push` (`eltolás`), `slide`, `wipe`, `dip to black` (each also in CFA4's other
+languages, see above), or any video transition's id
 (`iris_round`, …) – and `transitionFrames` its length (default 12). It is an ordinary transition
 on the cut, centred, from the transition library, so it can be changed or removed on the
 timeline; when both pages have a background, their backgrounds get the same transition. It needs

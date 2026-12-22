@@ -30,6 +30,7 @@ pub mod doc;
 pub mod fit;
 pub mod genre;
 pub mod layout;
+pub mod lexicon;
 pub mod markup;
 pub mod office;
 pub mod scene;
@@ -142,6 +143,9 @@ mod scene_tests;
 
 #[cfg(test)]
 mod voice_tests;
+
+#[cfg(test)]
+mod lexicon_tests;
 
 #[cfg(test)]
 mod typography_tests;
