@@ -6354,3 +6354,8 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como archivo CLF, cube o 3DL
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	LUT cube
+	3DL LUT	LUT 3DL
+	Export LUT	Exportar LUT

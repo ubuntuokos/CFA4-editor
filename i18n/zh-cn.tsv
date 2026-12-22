@@ -6346,3 +6346,8 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Export this LUT as a CLF, cube or 3DL file	将此 LUT 导出为 CLF、cube 或 3DL 文件
+	Common LUT Format	通用 LUT 格式（CLF）
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	导出 LUT

@@ -6581,3 +6581,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Export this LUT as a CLF, cube or 3DL file	A LUT exportálása CLF-, cube- vagy 3DL-fájlba
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	LUT exportálása
