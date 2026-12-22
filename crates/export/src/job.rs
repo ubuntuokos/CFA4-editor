@@ -133,6 +133,14 @@ struct Ahead {
 /// must be rendered again.
 /// `prepare` (the encoder's [`VideoEncoder::prepare_ahead`]) then works on each frame, numbered
 /// from `f0` like [`EncoderFrame::index`].
+/// The CENC setup of one track: the user's key and a fresh random IV seed (the tracks share the key,
+/// so each needs its own IV range). `None` without `cencKeyFile`.
+fn cenc_config(settings: &ExportSettings) -> Result<Option<cfa4_isobmff::CencConfig>> {
+    let Some(k) = &settings.cenc else { return Ok(None) };
+    let iv_seed = cfa4_crypt::CencKey::random_iv_seed().map_err(|e| ExportError::Unsupported(e.to_string()))?;
+    Ok(Some(cfa4_isobmff::CencConfig { key: k.key, kid: k.kid, iv_seed }))
+}
+
 fn render_batch(pipe: &Pipeline, f: i64, end: i64, sources: &dyn SourceProvider, prepare: Option<&PrepareAhead>, f0: i64) -> Option<Vec<Frame>> {
     let pending = AtomicBool::new(false);
     let frames: Vec<Frame> = (f..end)
@@ -879,12 +887,14 @@ impl Exporter {
         let mut mux = Mp4Writer::new(file, opts).map_err(|e| ExportError::Io(e.to_string()))?;
         let mut vcfg = TrackConfig::new(self.venc.sample_entry(), self.venc.timescale());
         vcfg.media_start = self.venc.media_start();
+        vcfg.encryption = cenc_config(&self.settings)?;
         self.vt = mux.add_track(vcfg).map_err(|e| ExportError::Io(e.to_string()))?;
         self.at = match (&self.audio, &self.aenc) {
             (None, _) => None,
             (Some(a), Some(enc)) => {
                 let mut c = TrackConfig::new(enc.sample_entry(), a.sr);
                 c.media_start = Some(enc.priming() as i64);
+                c.encryption = cenc_config(&self.settings)?;
                 Some(mux.add_track(c).map_err(|e| ExportError::Io(e.to_string()))?)
             }
             (Some(a), None) => {

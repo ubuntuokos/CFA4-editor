@@ -663,6 +663,10 @@ pub struct ExportSettings {
     /// preset, log or control-channel state. `None` (the default): the output is unchanged.
     #[serde(skip)]
     pub encryption: Option<Encryption>,
+    /// MPEG-CENC (`cenc`, AES-128-CTR) encryption of the MP4 tracks with the user's own key
+    /// (`cencKeyFile`). No licence server, no `pssh`. Never serialised. H.264 and H.265 with AAC only.
+    #[serde(skip)]
+    pub cenc: Option<cfa4_crypt::CencKey>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -1100,6 +1104,7 @@ impl Default for ExportSettings {
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
             encryption: None,
+            cenc: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1242,6 +1247,14 @@ impl ExportSettings {
             return Err(ExportError::Unsupported(
                 "password encryption (encryptionPasswordFile) covers single-file exports; HLS, DCP and IMF write a set of files".into(),
             ));
+        }
+        if self.cenc.is_some() {
+            if !self.format.is_h26x() {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) covers H.264 and H.265 MP4 exports only".into()));
+            }
+            if self.has_audio() && self.audio_codec() != AudioCodec::Aac {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) needs AAC audio, or audio switched off".into()));
+            }
         }
         if let Some(range) = self.range {
             validate_range(range)?;

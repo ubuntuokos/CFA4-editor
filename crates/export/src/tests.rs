@@ -828,3 +828,48 @@ fn a_paused_job_waits_until_it_is_resumed_or_cancelled() {
     p.cancel.store(true, Ordering::Relaxed);
     p.wait_while_paused();
 }
+
+/// CFA4-NYILT-TITKOSITAS-001 E2a: an H.264 + AAC export with `cenc` set decodes in ffmpeg (external
+/// test oracle only) with the key to the very pictures and samples the unencrypted export gives,
+/// and not without it; the settings refuse what the writer cannot encrypt.
+#[test]
+fn a_cenc_export_decodes_with_the_key_to_the_plain_export_in_ffmpeg() {
+    let Some(ffmpeg) = ["/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"].into_iter().find(|p| std::path::Path::new(p).exists()) else {
+        eprintln!("ffmpeg not found; skipping oracle test");
+        return;
+    };
+    let (p, seq, m) = project();
+    let key = cfa4_crypt::CencKey::from_hex("1337c0de0102030405060708090a0b0c", "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5").unwrap();
+    let plain = tmp("cenc-plain.mp4");
+    let sealed = tmp("cenc-sealed.mp4");
+    let base = |path: &str| ExportSettings { format: Format::H264, path: path.into(), ..Default::default() };
+    export(&p, seq, &base(&plain), &m, &Progress::default()).unwrap();
+    let s = ExportSettings { cenc: Some(key), ..base(&sealed) };
+    s.validate().unwrap();
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let md5 = |path: &str, key: Option<&str>, map: &str| -> Option<String> {
+        let mut c = std::process::Command::new(ffmpeg);
+        c.args(["-v", "error"]);
+        if let Some(k) = key {
+            c.args(["-decryption_key", k]);
+        }
+        let out = c.args(["-i", path, "-map", map, "-f", "md5", "-"]).output().unwrap();
+        out.status.success().then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
+    };
+    let k = "1337c0de0102030405060708090a0b0c";
+    for map in ["0:v:0", "0:a:0"] {
+        let want = md5(&plain, None, map).unwrap();
+        assert!(want.starts_with("MD5="), "{want}");
+        assert_eq!(md5(&sealed, Some(k), map).as_deref(), Some(want.as_str()), "{map}: decrypted = plain");
+        assert_ne!(md5(&sealed, None, map).as_deref(), Some(want.as_str()), "{map}: without the key it must not decode to the plain result");
+    }
+    assert!(!std::fs::read(&sealed).unwrap().windows(4).any(|w| w == b"pssh"), "no DRM box");
+    // what the writer cannot encrypt is refused up front
+    let hls = ExportSettings { format: Format::Hls, ..s.clone() };
+    assert!(hls.validate().is_err());
+    let av1 = ExportSettings { format: Format::Av1, ..s.clone() };
+    assert!(av1.validate().is_err());
+    let pcm = ExportSettings { multiplexer: Multiplexer::Mov, audio: AudioSettings { codec: AudioCodec::Pcm, ..s.audio.clone() }, ..s };
+    assert!(pcm.validate().is_err());
+    assert!(!format!("{:?}", pcm).contains("1337"), "the key is not shown");
+}
