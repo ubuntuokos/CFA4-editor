@@ -6349,3 +6349,51 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	Object Tracking and Control	Нысанды бақылау және басқару
+	Camera Tracking	Камераны бақылау
+	Camera Marks	Камера белгілері
+	Camera Tools	Камера құралдары
+	Object Tracking and Control…	Нысанды бақылау және басқару…
+	Camera Tracking…	Камераны бақылау…
+	Camera Marks…	Камера белгілері…
+	Tracking boxes	Бақылау жақтаулары
+	Track list	Бақылау тізімі
+	Script	Скрипт
+	Output log	Шығыс журналы
+	Clip or image sequence	Клип немесе сурет тізбегі
+	Motion type	Қозғалыс түрі
+	Calibration pattern	Калибрлеу үлгісі
+	Metrics	Көрсеткіштер
+	Plan View	Жоспар көрінісі
+	Inventory	Түгендеу
+	Viewfinder	Көздеуіш
+	Shot list	Кадрлар тізімі
+	Checks	Тексерулер
+	Units	Бірліктер
+	Metres	Метр
+	Feet	Фут
+	This panel is a skeleton. Tracking starts in a later phase.	Бұл панель — қаңқа. Бақылау кейінгі кезеңде басталады.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Бұл панель — қаңқа. Шешу бақылау мен қайта құруды күтеді.
+	This panel is a skeleton. Plan tools start in a later phase.	Бұл панель — қаңқа. Жоспар құралдары кейінгі кезеңде басталады.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Жоспар көрінісі, түгендеу және камера белгілері. Көздеуіш пен кадр тізімі кейінгі кезеңде басталады.
+	Zoom out	Кішірейту
+	Zoom in	Үлкейту
+	Add plan	Жоспар қосу
+	Wall	Қабырға
+	Rail	Рельс
+	Road	Жол
+	Sidewalk	Тротуар
+	Floor	Еден
+	Measure	Өлшем
+	Place element	Элементті орналастыру
+	Library	Кітапхана
+	Place from Library	Кітапханадан орналастыру
+	Focal length	Фокустық қашықтық
+	Sensor width	Сенсор ені
+	Sensor height	Сенсор биіктігі
+	Camera heading	Камера бағыты
+	Place camera	Камераны орналастыру
+	Place actor	Актерді орналастыру
+	Place equipment	Жабдықты орналастыру
+	Set path key	Жол кілтін орнату
+	Import JSON	JSON импорттау

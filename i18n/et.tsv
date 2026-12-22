@@ -6349,3 +6349,51 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	Object Tracking and Control	Objekti jälgimine ja juhtimine
+	Camera Tracking	Kaamera jälgimine
+	Camera Marks	Kaamera märgid
+	Camera Tools	Kaamera tööriistad
+	Object Tracking and Control…	Objekti jälgimine ja juhtimine…
+	Camera Tracking…	Kaamera jälgimine…
+	Camera Marks…	Kaamera märgid…
+	Tracking boxes	Jälgimisraamid
+	Track list	Jälgimisloend
+	Script	Skript
+	Output log	Väljundlogi
+	Clip or image sequence	Klipp või pildijada
+	Motion type	Liikumise tüüp
+	Calibration pattern	Kalibreerimismuster
+	Metrics	Mõõdikud
+	Plan View	Plaanivaade
+	Inventory	Inventar
+	Viewfinder	Pildiotsija
+	Shot list	Võtteloend
+	Checks	Kontrollid
+	Units	Ühikud
+	Metres	Meetrid
+	Feet	Jalad
+	This panel is a skeleton. Tracking starts in a later phase.	See paneel on karkass. Jälgimine algab hilisemas etapis.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	See paneel on karkass. Lahendamine ootab jälgimist ja rekonstrueerimist.
+	This panel is a skeleton. Plan tools start in a later phase.	See paneel on karkass. Plaani tööriistad algavad hilisemas etapis.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Põhiplaan, inventar ja kaameramärgid. Pildiotsija ja võtteloend algavad hilisemas etapis.
+	Zoom out	Vähenda
+	Zoom in	Suurenda
+	Add plan	Lisa põhiplaan
+	Wall	Sein
+	Rail	Rööbas
+	Road	Tee
+	Sidewalk	Kõnnitee
+	Floor	Põrand
+	Measure	Mõõt
+	Place element	Paiguta element
+	Library	Kogu
+	Place from Library	Paiguta kogust
+	Focal length	Fookuskaugus
+	Sensor width	Sensori laius
+	Sensor height	Sensori kõrgus
+	Camera heading	Kaamera suund
+	Place camera	Paiguta kaamera
+	Place actor	Paiguta näitleja
+	Place equipment	Paiguta varustus
+	Set path key	Määra raja võti
+	Import JSON	Impordi JSON

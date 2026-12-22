@@ -6357,3 +6357,51 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Object Tracking and Control	Rastreamento e controle de objetos
+	Camera Tracking	Rastreamento de câmera
+	Camera Marks	Marcas de câmera
+	Camera Tools	Ferramentas de câmera
+	Object Tracking and Control…	Rastreamento e controle de objetos…
+	Camera Tracking…	Rastreamento de câmera…
+	Camera Marks…	Marcas de câmera…
+	Tracking boxes	Caixas de rastreamento
+	Track list	Lista de rastreamentos
+	Script	Script
+	Output log	Log de saída
+	Clip or image sequence	Clipe ou sequência de imagens
+	Motion type	Tipo de movimento
+	Calibration pattern	Padrão de calibração
+	Metrics	Métricas
+	Plan View	Vista de planta
+	Inventory	Inventário
+	Viewfinder	Visor
+	Shot list	Lista de tomadas
+	Checks	Verificações
+	Units	Unidades
+	Metres	Metros
+	Feet	Pés
+	This panel is a skeleton. Tracking starts in a later phase.	Este painel é um esqueleto. O rastreamento começa numa fase posterior.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Este painel é um esqueleto. A solução espera o rastreamento e a reconstrução.
+	This panel is a skeleton. Plan tools start in a later phase.	Este painel é um esqueleto. As ferramentas de planta começam numa fase posterior.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Vista da planta, inventário e marcas de câmera. O visor e a lista de tomadas vêm numa fase posterior.
+	Zoom out	Reduzir zoom
+	Zoom in	Ampliar zoom
+	Add plan	Adicionar planta
+	Wall	Parede
+	Rail	Trilho
+	Road	Estrada
+	Sidewalk	Calçada
+	Floor	Piso
+	Measure	Medida
+	Place element	Posicionar elemento
+	Library	Biblioteca
+	Place from Library	Posicionar da biblioteca
+	Focal length	Distância focal
+	Sensor width	Largura do sensor
+	Sensor height	Altura do sensor
+	Camera heading	Direção da câmera
+	Place camera	Posicionar câmera
+	Place actor	Posicionar ator
+	Place equipment	Posicionar equipamento
+	Set path key	Definir chave do caminho
+	Import JSON	Importar JSON

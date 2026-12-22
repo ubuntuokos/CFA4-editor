@@ -6347,3 +6347,51 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	Object Tracking and Control	Праћење и управљање објектима
+	Camera Tracking	Праћење камере
+	Camera Marks	Ознаке камере
+	Camera Tools	Алати камере
+	Object Tracking and Control…	Праћење и управљање објектима…
+	Camera Tracking…	Праћење камере…
+	Camera Marks…	Ознаке камере…
+	Tracking boxes	Оквири праћења
+	Track list	Списак праћења
+	Script	Скрипта
+	Output log	Излазни дневник
+	Clip or image sequence	Клип или низ слика
+	Motion type	Врста кретања
+	Calibration pattern	Калибрациони узорак
+	Metrics	Метрике
+	Plan View	Поглед основе
+	Inventory	Инвентар
+	Viewfinder	Тражило
+	Shot list	Списак кадрова
+	Checks	Провере
+	Units	Јединице
+	Metres	Метри
+	Feet	Стопе
+	This panel is a skeleton. Tracking starts in a later phase.	Овај панел је костур. Праћење почиње у каснијој фази.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Овај панел је костур. Решавање чека праћење и реконструкцију.
+	This panel is a skeleton. Plan tools start in a later phase.	Овај панел је костур. Алати плана почињу у каснијој фази.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Приказ плана, инвентар и ознаке камере. Тражило и листа кадрова почињу у каснијој фази.
+	Zoom out	Умањи
+	Zoom in	Увећај
+	Add plan	Додај план
+	Wall	Зид
+	Rail	Шина
+	Road	Пут
+	Sidewalk	Тротоар
+	Floor	Под
+	Measure	Мера
+	Place element	Постави елемент
+	Library	Библиотека
+	Place from Library	Постави из библиотеке
+	Focal length	Жижна даљина
+	Sensor width	Ширина сензора
+	Sensor height	Висина сензора
+	Camera heading	Смер камере
+	Place camera	Постави камеру
+	Place actor	Постави глумца
+	Place equipment	Постави опрему
+	Set path key	Постави кључ путање
+	Import JSON	Увези JSON

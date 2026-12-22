@@ -6347,3 +6347,51 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	Object Tracking and Control	Object volgen en besturen
+	Camera Tracking	Cameratracking
+	Camera Marks	Cameramarkeringen
+	Camera Tools	Cameragereedschap
+	Object Tracking and Control…	Object volgen en besturen…
+	Camera Tracking…	Cameratracking…
+	Camera Marks…	Cameramarkeringen…
+	Tracking boxes	Volgkaders
+	Track list	Volglijst
+	Script	Script
+	Output log	Uitvoerlog
+	Clip or image sequence	Clip of beeldreeks
+	Motion type	Bewegingstype
+	Calibration pattern	Kalibratiepatroon
+	Metrics	Meetwaarden
+	Plan View	Plattegrond
+	Inventory	Inventaris
+	Viewfinder	Zoeker
+	Shot list	Shotlijst
+	Checks	Controles
+	Units	Eenheden
+	Metres	Meter
+	Feet	Voet
+	This panel is a skeleton. Tracking starts in a later phase.	Dit paneel is een skelet. Volgen begint in een latere fase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dit paneel is een skelet. Oplossen wacht op volgen en reconstructie.
+	This panel is a skeleton. Plan tools start in a later phase.	Dit paneel is een skelet. Plangereedschap begint in een latere fase.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plattegrond, inventaris en cameramarkeringen. Zoeker en shotlijst volgen in een latere fase.
+	Zoom out	Uitzoomen
+	Zoom in	Inzoomen
+	Add plan	Plattegrond toevoegen
+	Wall	Muur
+	Rail	Rails
+	Road	Weg
+	Sidewalk	Stoep
+	Floor	Vloer
+	Measure	Maat
+	Place element	Element plaatsen
+	Library	Bibliotheek
+	Place from Library	Plaatsen uit bibliotheek
+	Focal length	Brandpuntsafstand
+	Sensor width	Sensorbreedte
+	Sensor height	Sensorhoogte
+	Camera heading	Camerarichting
+	Place camera	Camera plaatsen
+	Place actor	Acteur plaatsen
+	Place equipment	Apparatuur plaatsen
+	Set path key	Padsleutel instellen
+	Import JSON	JSON importeren
