@@ -6347,3 +6347,9 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+	Apply this edit plan?	Applicare questo piano di montaggio?
+	Plan token	Token del piano
+	Base revision	Revisione di base
+	Changes	Modifiche
+	No changes	Nessuna modifica
+	The project changed; this plan was not applied.	Il progetto è cambiato; questo piano non è stato applicato.

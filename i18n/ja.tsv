@@ -6356,3 +6356,9 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Apply this edit plan?	この編集プランを適用しますか？
+	Plan token	プランのトークン
+	Base revision	基準リビジョン
+	Changes	変更内容
+	No changes	変更なし
+	The project changed; this plan was not applied.	プロジェクトが変わったため、このプランは適用されませんでした。

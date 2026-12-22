@@ -6349,3 +6349,9 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	Apply this edit plan?	Kas rakendada see montaažiplaan?
+	Plan token	Plaani tunnus
+	Base revision	Baasrevisjon
+	Changes	Muudatused
+	No changes	Muudatusi pole
+	The project changed; this plan was not applied.	Projekt muutus; seda plaani ei rakendatud.

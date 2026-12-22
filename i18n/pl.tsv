@@ -6347,3 +6347,9 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Apply this edit plan?	Zastosować ten plan edycji?
+	Plan token	Token planu
+	Base revision	Rewizja bazowa
+	Changes	Zmiany
+	No changes	Brak zmian
+	The project changed; this plan was not applied.	Projekt się zmienił; ten plan nie został zastosowany.

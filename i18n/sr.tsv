@@ -6347,3 +6347,9 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	Apply this edit plan?	Применити овај план монтаже?
+	Plan token	Токен плана
+	Base revision	Основна ревизија
+	Changes	Измене
+	No changes	Нема измена
+	The project changed; this plan was not applied.	Пројекат се променио; овај план није примењен.

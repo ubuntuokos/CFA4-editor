@@ -6581,3 +6581,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Apply this edit plan?	Alkalmazza ezt a szerkesztési tervet?
+	Plan token	Tervtoken
+	Base revision	Alaprevízió
+	Changes	Változások
+	No changes	Nincs változás
+	The project changed; this plan was not applied.	A projekt megváltozott; ez a terv nem lett alkalmazva.

@@ -6330,3 +6330,9 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Apply this edit plan?	Применить этот план правок?
+	Plan token	Токен плана
+	Base revision	Базовая ревизия
+	Changes	Изменения
+	No changes	Нет изменений
+	The project changed; this plan was not applied.	Проект изменился; этот план не был применён.

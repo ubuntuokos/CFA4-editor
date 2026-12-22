@@ -6349,3 +6349,9 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	Apply this edit plan?	Otetaanko tämä muokkaussuunnitelma käyttöön?
+	Plan token	Suunnitelman tunnus
+	Base revision	Perusrevisio
+	Changes	Muutokset
+	No changes	Ei muutoksia
+	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.

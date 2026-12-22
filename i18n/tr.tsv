@@ -6348,3 +6348,9 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Apply this edit plan?	Bu kurgu planı uygulansın mı?
+	Plan token	Plan belirteci
+	Base revision	Temel revizyon
+	Changes	Değişiklikler
+	No changes	Değişiklik yok
+	The project changed; this plan was not applied.	Proje değişti; bu plan uygulanmadı.

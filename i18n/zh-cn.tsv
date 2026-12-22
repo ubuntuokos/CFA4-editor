@@ -6346,3 +6346,9 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Apply this edit plan?	要应用此编辑计划吗？
+	Plan token	计划令牌
+	Base revision	基准修订号
+	Changes	更改
+	No changes	无更改
+	The project changed; this plan was not applied.	项目已更改；此计划未应用。

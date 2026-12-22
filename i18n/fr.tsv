@@ -6353,3 +6353,9 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	Apply this edit plan?	Appliquer ce plan de montage ?
+	Plan token	Jeton du plan
+	Base revision	Révision de base
+	Changes	Modifications
+	No changes	Aucune modification
+	The project changed; this plan was not applied.	Le projet a changé ; ce plan n’a pas été appliqué.

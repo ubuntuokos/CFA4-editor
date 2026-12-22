@@ -6350,3 +6350,9 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Apply this edit plan?	Uveljavim ta načrt montaže?
+	Plan token	Žeton načrta
+	Base revision	Osnovna revizija
+	Changes	Spremembe
+	No changes	Ni sprememb
+	The project changed; this plan was not applied.	Projekt se je spremenil; ta načrt ni bil uveljavljen.

@@ -6349,3 +6349,9 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Apply this edit plan?	Tillämpa den här redigeringsplanen?
+	Plan token	Plantoken
+	Base revision	Basrevision
+	Changes	Ändringar
+	No changes	Inga ändringar
+	The project changed; this plan was not applied.	Projektet ändrades; den här planen tillämpades inte.

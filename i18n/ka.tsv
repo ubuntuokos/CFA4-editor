@@ -6350,3 +6350,9 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Apply this edit plan?	გამოვიყენოთ ეს რედაქტირების გეგმა?
+	Plan token	გეგმის ტოკენი
+	Base revision	საბაზისო რევიზია
+	Changes	ცვლილებები
+	No changes	ცვლილება არ არის
+	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.

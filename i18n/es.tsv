@@ -6354,3 +6354,9 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	Apply this edit plan?	¿Aplicar este plan de edición?
+	Plan token	Token del plan
+	Base revision	Revisión base
+	Changes	Cambios
+	No changes	Sin cambios
+	The project changed; this plan was not applied.	El proyecto cambió; este plan no se aplicó.

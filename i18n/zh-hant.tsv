@@ -6346,3 +6346,9 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Apply this edit plan?	要套用此剪輯計畫嗎？
+	Plan token	計畫權杖
+	Base revision	基準修訂號
+	Changes	變更
+	No changes	無變更
+	The project changed; this plan was not applied.	專案已變更；此計畫未套用。

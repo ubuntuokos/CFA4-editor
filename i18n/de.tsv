@@ -6355,3 +6355,9 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	Apply this edit plan?	Diesen Schnittplan anwenden?
+	Plan token	Plan-Token
+	Base revision	Ausgangsrevision
+	Changes	Änderungen
+	No changes	Keine Änderungen
+	The project changed; this plan was not applied.	Das Projekt hat sich geändert; dieser Plan wurde nicht angewendet.

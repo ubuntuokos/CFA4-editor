@@ -6350,3 +6350,9 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	Apply this edit plan?	Да се приложи ли този план за редакция?
+	Plan token	Токен на плана
+	Base revision	Базова ревизия
+	Changes	Промени
+	No changes	Няма промени
+	The project changed; this plan was not applied.	Проектът се промени; този план не беше приложен.

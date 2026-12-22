@@ -6349,3 +6349,9 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Apply this edit plan?	Anvend denne redigeringsplan?
+	Plan token	Plantoken
+	Base revision	Basisrevision
+	Changes	Ændringer
+	No changes	Ingen ændringer
+	The project changed; this plan was not applied.	Projektet blev ændret; denne plan blev ikke anvendt.

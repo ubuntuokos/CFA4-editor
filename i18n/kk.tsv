@@ -6349,3 +6349,9 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	Apply this edit plan?	Осы өңдеу жоспарын қолдану керек пе?
+	Plan token	Жоспар токені
+	Base revision	Негізгі ревизия
+	Changes	Өзгерістер
+	No changes	Өзгеріс жоқ
+	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.
