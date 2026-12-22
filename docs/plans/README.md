@@ -41,6 +41,7 @@ fájlok listája bővül.
 | `CFA4-ACCEL-G5-PATCH-REVIEW-001` | [CFA4-ACCEL-G5-PATCH-REVIEW-001.md](CFA4-ACCEL-G5-PATCH-REVIEW-001.md) | nincs megadva | – |
 | `CFA4-ACCEL-G5-REMAINING-001` | [CFA4-ACCEL-G5-REMAINING-001.md](CFA4-ACCEL-G5-REMAINING-001.md) | fut | 2026-12-11 |
 | `CFA4-ACCOUNT-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-ADAPTER-REGISTRY-001` | [CFA4-ADAPTER-REGISTRY-001.md](CFA4-ADAPTER-REGISTRY-001.md) | vár | – |
 | `CFA4-ADAPTIVE-CAPABILITY-001` | [CFA4-ADAPTIVE-CAPABILITY-001.md](CFA4-ADAPTIVE-CAPABILITY-001.md) | lezárt | 2026-11-14 |
 | `CFA4-AGENT-RULES-001` | [CFA4-AGENT-RULES-001.md](CFA4-AGENT-RULES-001.md) | nincs megadva | – |
 | `CFA4-AI-MATTING-ENGINE-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
