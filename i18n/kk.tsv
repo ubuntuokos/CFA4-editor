@@ -6375,3 +6375,19 @@ export.summary	Low	төмен
 	This panel is a skeleton. Tracking starts in a later phase.	Бұл панель — қаңқа. Бақылау кейінгі кезеңде басталады.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Бұл панель — қаңқа. Шешу бақылау мен қайта құруды күтеді.
 	This panel is a skeleton. Plan tools start in a later phase.	Бұл панель — қаңқа. Жоспар құралдары кейінгі кезеңде басталады.
+	Solve the camera path from the selected clip or image sequence.	Таңдалған клиптен немесе кескін тізбегінен камера жолын шешу.
+	Tripod	Штатив
+	Handheld	Қолмен
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Шешуді бастау
+	Stop Solve	Шешуді тоқтату
+	Export JSON	JSON экспорттау
+	Export CSV	CSV экспорттау
+	Choose clip or image sequence	Клип немесе кескін тізбегін таңдау
+	Reprojection RMS	Қайта проекция RMS
+	Track survival	Тректің сақталуы
+	Drift	Дрейф
+	Pose count	Поза саны
+	Point count	Нүкте саны
+	Exported {format} ({bytes} bytes)	{format} экспортталды ({bytes} байт)

@@ -699,6 +699,8 @@ pub struct Session {
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
     /// The stamps being taken on a worker thread ([`Session::start_media_scan`]).
     pub media_scan: Option<media_watch::MediaScan>,
+    /// CAM-TRACK solve job (CFA4-CAMERA-APPS-001 CA5). Session-local, not saved.
+    pub camera_track_job: camera_apps::TrackJobSlot,
 }
 
 /// An export advanced a batch at a time on the host's thread ([`Session::pump_jobs`]).
@@ -810,6 +812,7 @@ impl Session {
             caption_log: Default::default(),
             media_stamps: Default::default(),
             media_scan: None,
+            camera_track_job: camera_apps::TrackJobSlot::default(),
         }
     }
 
@@ -902,6 +905,7 @@ impl Session {
         proxies::poll(self);
         masks::poll(self);
         objects_track::poll(self);
+        camera_apps::poll(self);
         scene_detect::poll(self);
         export_tools::pump_queue(self, false);
         qc::poll(self);

@@ -6381,3 +6381,19 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Verfolgung beginnt in einer späteren Phase.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dieses Bedienfeld ist ein Gerüst. Die Lösung wartet auf Verfolgung und Rekonstruktion.
 	This panel is a skeleton. Plan tools start in a later phase.	Dieses Bedienfeld ist ein Gerüst. Die Planwerkzeuge beginnen in einer späteren Phase.
+	Solve the camera path from the selected clip or image sequence.	Kamerapfad aus dem gewählten Clip oder der Bildsequenz lösen.
+	Tripod	Stativ
+	Handheld	Handgeführt
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Lösung starten
+	Stop Solve	Lösung stoppen
+	Export JSON	JSON exportieren
+	Export CSV	CSV exportieren
+	Choose clip or image sequence	Clip oder Bildsequenz wählen
+	Reprojection RMS	Rückprojektions-RMS
+	Track survival	Track-Überleben
+	Drift	Drift
+	Pose count	Anzahl Posen
+	Point count	Anzahl Punkte
+	Exported {format} ({bytes} bytes)	Exportiert: {format} ({bytes} Bytes)

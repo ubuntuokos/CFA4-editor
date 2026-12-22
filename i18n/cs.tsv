@@ -6373,3 +6373,19 @@ export.summary	Low	nízká
 	This panel is a skeleton. Tracking starts in a later phase.	Tento panel je kostra. Sledování začne v pozdější fázi.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tento panel je kostra. Řešení čeká na sledování a rekonstrukci.
 	This panel is a skeleton. Plan tools start in a later phase.	Tento panel je kostra. Nástroje plánu začnou v pozdější fázi.
+	Solve the camera path from the selected clip or image sequence.	Vyřešit dráhu kamery z vybraného klipu nebo obrazové sekvence.
+	Tripod	Stativ
+	Handheld	Z ruky
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Spustit řešení
+	Stop Solve	Zastavit řešení
+	Export JSON	Exportovat JSON
+	Export CSV	Exportovat CSV
+	Choose clip or image sequence	Vybrat klip nebo obrazovou sekvenci
+	Reprojection RMS	RMS zpětné projekce
+	Track survival	Přežití stop
+	Drift	Drift
+	Pose count	Počet póz
+	Point count	Počet bodů
+	Exported {format} ({bytes} bytes)	Exportováno {format} ({bytes} bajtů)

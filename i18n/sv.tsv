@@ -6375,3 +6375,19 @@ export.summary	Low	låg
 	This panel is a skeleton. Tracking starts in a later phase.	Den här panelen är ett skelett. Spårningen börjar i en senare fas.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Den här panelen är ett skelett. Lösningen väntar på spårning och rekonstruktion.
 	This panel is a skeleton. Plan tools start in a later phase.	Den här panelen är ett skelett. Planverktygen börjar i en senare fas.
+	Solve the camera path from the selected clip or image sequence.	Lös kamerabanan från det valda klippet eller bildsekvensen.
+	Tripod	Stativ
+	Handheld	Handhållen
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Starta lösning
+	Stop Solve	Stoppa lösning
+	Export JSON	Exportera JSON
+	Export CSV	Exportera CSV
+	Choose clip or image sequence	Välj klipp eller bildsekvens
+	Reprojection RMS	Återprojektions-RMS
+	Track survival	Spåröverlevnad
+	Drift	Drift
+	Pose count	Antal poser
+	Point count	Antal punkter
+	Exported {format} ({bytes} bytes)	Exporterade {format} ({bytes} byte)

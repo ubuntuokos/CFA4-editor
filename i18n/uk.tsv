@@ -6356,3 +6356,19 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Ця панель — каркас. Стеження почнеться на наступному етапі.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ця панель — каркас. Розв'язання чекає на стеження та реконструкцію.
 	This panel is a skeleton. Plan tools start in a later phase.	Ця панель — каркас. Інструменти плану почнуться на наступному етапі.
+	Solve the camera path from the selected clip or image sequence.	Розрахувати траєкторію камери з вибраного кліпу або послідовності зображень.
+	Tripod	Штатив
+	Handheld	З рук
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Запустити розрахунок
+	Stop Solve	Зупинити розрахунок
+	Export JSON	Експорт JSON
+	Export CSV	Експорт CSV
+	Choose clip or image sequence	Вибрати кліп або послідовність зображень
+	Reprojection RMS	RMS репроєкції
+	Track survival	Виживання треків
+	Drift	Дрейф
+	Pose count	Кількість поз
+	Point count	Кількість точок
+	Exported {format} ({bytes} bytes)	Експортовано {format} ({bytes} байт)

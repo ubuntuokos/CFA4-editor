@@ -6381,3 +6381,19 @@
 	This panel is a skeleton. Tracking starts in a later phase.	Panel ini masih kerangka. Pelacakan dimulai pada fase berikutnya.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Panel ini masih kerangka. Penyelesaian menunggu pelacakan dan rekonstruksi.
 	This panel is a skeleton. Plan tools start in a later phase.	Panel ini masih kerangka. Alat denah dimulai pada fase berikutnya.
+	Solve the camera path from the selected clip or image sequence.	Selesaikan jalur kamera dari klip atau urutan gambar yang dipilih.
+	Tripod	Tripod
+	Handheld	Genggam
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Mulai penyelesaian
+	Stop Solve	Hentikan penyelesaian
+	Export JSON	Ekspor JSON
+	Export CSV	Ekspor CSV
+	Choose clip or image sequence	Pilih klip atau urutan gambar
+	Reprojection RMS	RMS proyeksi ulang
+	Track survival	Kelangsungan trek
+	Drift	Drift
+	Pose count	Jumlah pose
+	Point count	Jumlah titik
+	Exported {format} ({bytes} bytes)	Diekspor {format} ({bytes} bita)

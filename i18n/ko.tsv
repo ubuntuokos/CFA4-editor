@@ -6367,3 +6367,19 @@
 	This panel is a skeleton. Tracking starts in a later phase.	이 패널은 골격입니다. 추적은 이후 단계에서 시작됩니다.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	이 패널은 골격입니다. 해석은 추적과 재구성을 기다립니다.
 	This panel is a skeleton. Plan tools start in a later phase.	이 패널은 골격입니다. 평면 도구는 이후 단계에서 시작됩니다.
+	Solve the camera path from the selected clip or image sequence.	선택한 클립 또는 이미지 시퀀스에서 카메라 경로를 계산합니다.
+	Tripod	삼각대
+	Handheld	핸드헬드
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	계산 시작
+	Stop Solve	계산 중지
+	Export JSON	JSON 내보내기
+	Export CSV	CSV 내보내기
+	Choose clip or image sequence	클립 또는 이미지 시퀀스 선택
+	Reprojection RMS	재투영 RMS
+	Track survival	트랙 생존율
+	Drift	드리프트
+	Pose count	포즈 수
+	Point count	점 수
+	Exported {format} ({bytes} bytes)	{format} 내보냄 ({bytes}바이트)

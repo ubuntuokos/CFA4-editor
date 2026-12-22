@@ -6376,3 +6376,19 @@ export.summary	Low	žema
 	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
 	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.
+	Solve the camera path from the selected clip or image sequence.	Išspręsti kameros kelią iš pasirinkto klipo ar vaizdų sekos.
+	Tripod	Trikojis
+	Handheld	Rankoje
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Pradėti sprendimą
+	Stop Solve	Stabdyti sprendimą
+	Export JSON	Eksportuoti JSON
+	Export CSV	Eksportuoti CSV
+	Choose clip or image sequence	Pasirinkti klipą ar vaizdų seką
+	Reprojection RMS	Pakartotinės projekcijos RMS
+	Track survival	Takelių išlikimas
+	Drift	Dreifas
+	Pose count	Pozų skaičius
+	Point count	Taškų skaičius
+	Exported {format} ({bytes} bytes)	Eksportuota {format} ({bytes} baitų)

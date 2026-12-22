@@ -6375,3 +6375,19 @@ export.summary	Low	matala
 	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
 	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.
+	Solve the camera path from the selected clip or image sequence.	Ratkaise kamerapolku valitusta leikkeestä tai kuvasarjasta.
+	Tripod	Jalusta
+	Handheld	Käsivara
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Aloita ratkaisu
+	Stop Solve	Pysäytä ratkaisu
+	Export JSON	Vie JSON
+	Export CSV	Vie CSV
+	Choose clip or image sequence	Valitse leike tai kuvasarja
+	Reprojection RMS	Takaisinprojektion RMS
+	Track survival	Seurannan säilyminen
+	Drift	Ryömintä
+	Pose count	Asentojen määrä
+	Point count	Pisteiden määrä
+	Exported {format} ({bytes} bytes)	Viety {format} ({bytes} tavua)

@@ -42,7 +42,7 @@ PANEL_STRINGS = (
     "Metres",
     "Feet",
     "This panel is a skeleton. Tracking starts in a later phase.",
-    "This panel is a skeleton. Solving waits for tracking and reconstruction.",
+    "Solve the camera path from the selected clip or image sequence.",
     "This panel is a skeleton. Plan tools start in a later phase.",
 )
 
@@ -121,7 +121,7 @@ def test_qt_panels_expose_automation_ids() -> None:
             if command == "camera.ctrl.track.list":
                 reply = {"tracks": [], "boxes": [], "source": ""}
             elif command == "camera.track.solve.status":
-                reply = {"state": "idle", "input": "", "motion": "tripod", "calibration": "none"}
+                reply = {"state": "idle", "input": "", "motion": "tripod", "calibration": "none", "metrics": {}}
             elif command == "camera.track.result.list":
                 reply = {"results": []}
             elif command == "camera.mark.shot.list":

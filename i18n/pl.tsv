@@ -6373,3 +6373,19 @@ export.summary	Low	niska
 	This panel is a skeleton. Tracking starts in a later phase.	Ten panel jest szkieletem. Śledzenie zacznie się w późniejszej fazie.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ten panel jest szkieletem. Rozwiązanie czeka na śledzenie i rekonstrukcję.
 	This panel is a skeleton. Plan tools start in a later phase.	Ten panel jest szkieletem. Narzędzia planu zaczną się w późniejszej fazie.
+	Solve the camera path from the selected clip or image sequence.	Rozwiąż tor kamery z wybranego klipu lub sekwencji obrazów.
+	Tripod	Statyw
+	Handheld	Z ręki
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Uruchom rozwiązywanie
+	Stop Solve	Zatrzymaj rozwiązywanie
+	Export JSON	Eksportuj JSON
+	Export CSV	Eksportuj CSV
+	Choose clip or image sequence	Wybierz klip lub sekwencję obrazów
+	Reprojection RMS	RMS reprojekcji
+	Track survival	Przeżywalność ścieżek
+	Drift	Dryf
+	Pose count	Liczba póz
+	Point count	Liczba punktów
+	Exported {format} ({bytes} bytes)	Wyeksportowano {format} ({bytes} bajtów)

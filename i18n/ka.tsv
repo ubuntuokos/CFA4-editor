@@ -6376,3 +6376,19 @@ export.summary	Low	დაბალი
 	This panel is a skeleton. Tracking starts in a later phase.	ეს პანელი ჩონჩხია. თვალყურის დევნება მოგვიანებით ფაზაში იწყება.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	ეს პანელი ჩონჩხია. ამოხსნა თვალყურის დევნებას და რეკონსტრუქციას ელოდება.
 	This panel is a skeleton. Plan tools start in a later phase.	ეს პანელი ჩონჩხია. გეგმის ხელსაწყოები მოგვიანებით ფაზაში იწყება.
+	Solve the camera path from the selected clip or image sequence.	კამერის ტრაექტორიის ამოხსნა არჩეული კლიპიდან ან სურათების მიმდევრობიდან.
+	Tripod	შტატივი
+	Handheld	ხელით
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	ამოხსნის დაწყება
+	Stop Solve	ამოხსნის შეჩერება
+	Export JSON	JSON ექსპორტი
+	Export CSV	CSV ექსპორტი
+	Choose clip or image sequence	აირჩიეთ კლიპი ან სურათების მიმდევრობა
+	Reprojection RMS	რეპროექციის RMS
+	Track survival	თვალთვალის გადარჩენა
+	Drift	დრიფტი
+	Pose count	პოზების რაოდენობა
+	Point count	წერტილების რაოდენობა
+	Exported {format} ({bytes} bytes)	ექსპორტირებულია {format} ({bytes} ბაიტი)

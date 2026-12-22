@@ -6336,3 +6336,19 @@ export.summary	Low	తక్కువ
 	This panel is a skeleton. Tracking starts in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ట్రాకింగ్ తర్వాతి దశలో ప్రారంభమవుతుంది.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	ఈ ప్యానెల్ అస్థిపంజరం. పరిష్కారం ట్రాకింగ్ మరియు పునర్నిర్మాణం కోసం వేచి ఉంటుంది.
 	This panel is a skeleton. Plan tools start in a later phase.	ఈ ప్యానెల్ అస్థిపంజరం. ప్లాన్ సాధనాలు తర్వాతి దశలో ప్రారంభమవుతాయి.
+	Solve the camera path from the selected clip or image sequence.	ఎంచుకున్న క్లిప్ లేదా చిత్ర క్రమం నుండి కెమెరా మార్గాన్ని పరిష్కరించండి.
+	Tripod	త్రిపాదం
+	Handheld	చేతిలో
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	పరిష్కారం ప్రారంభించు
+	Stop Solve	పరిష్కారం ఆపు
+	Export JSON	JSON ఎగుమతి
+	Export CSV	CSV ఎగుమతి
+	Choose clip or image sequence	క్లిప్ లేదా చిత్ర క్రమాన్ని ఎంచుకోండి
+	Reprojection RMS	రీప్రొజెక్షన్ RMS
+	Track survival	ట్రాక్ మనుగడ
+	Drift	డ్రిఫ్ట్
+	Pose count	భంగిమల సంఖ్య
+	Point count	పాయింట్ల సంఖ్య
+	Exported {format} ({bytes} bytes)	{format} ఎగుమతి అయింది ({bytes} బైట్లు)

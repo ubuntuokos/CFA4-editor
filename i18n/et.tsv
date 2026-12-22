@@ -6375,3 +6375,19 @@ export.summary	Low	madal
 	This panel is a skeleton. Tracking starts in a later phase.	See paneel on karkass. Jälgimine algab hilisemas etapis.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	See paneel on karkass. Lahendamine ootab jälgimist ja rekonstrueerimist.
 	This panel is a skeleton. Plan tools start in a later phase.	See paneel on karkass. Plaani tööriistad algavad hilisemas etapis.
+	Solve the camera path from the selected clip or image sequence.	Lahenda kaameratee valitud klipist või pildijadast.
+	Tripod	Statiiv
+	Handheld	Käes
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Alusta lahendamist
+	Stop Solve	Peata lahendamine
+	Export JSON	Ekspordi JSON
+	Export CSV	Ekspordi CSV
+	Choose clip or image sequence	Vali klipp või pildijada
+	Reprojection RMS	Tagasiprojektsiooni RMS
+	Track survival	Jälgede püsimine
+	Drift	Triiv
+	Pose count	Pooside arv
+	Point count	Punktide arv
+	Exported {format} ({bytes} bytes)	Eksporditud {format} ({bytes} baiti)

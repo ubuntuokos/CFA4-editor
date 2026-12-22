@@ -6375,3 +6375,19 @@ export.summary	Low	χαμηλή
 	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
 	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Solve the camera path from the selected clip or image sequence.	Επίλυση διαδρομής κάμερας από το επιλεγμένο κλιπ ή ακολουθία εικόνων.
+	Tripod	Τρίποδο
+	Handheld	Στο χέρι
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Έναρξη επίλυσης
+	Stop Solve	Διακοπή επίλυσης
+	Export JSON	Εξαγωγή JSON
+	Export CSV	Εξαγωγή CSV
+	Choose clip or image sequence	Επιλογή κλιπ ή ακολουθίας εικόνων
+	Reprojection RMS	RMS επανπροβολής
+	Track survival	Επιβίωση ιχνών
+	Drift	Ολίσθηση
+	Pose count	Πλήθος στάσεων
+	Point count	Πλήθος σημείων
+	Exported {format} ({bytes} bytes)	Εξήχθη {format} ({bytes} byte)

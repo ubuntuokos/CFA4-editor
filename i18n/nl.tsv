@@ -6373,3 +6373,19 @@ export.summary	Low	laag
 	This panel is a skeleton. Tracking starts in a later phase.	Dit paneel is een skelet. Volgen begint in een latere fase.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dit paneel is een skelet. Oplossen wacht op volgen en reconstructie.
 	This panel is a skeleton. Plan tools start in a later phase.	Dit paneel is een skelet. Plangereedschap begint in een latere fase.
+	Solve the camera path from the selected clip or image sequence.	Camerapad oplossen vanuit de geselecteerde clip of beeldreeks.
+	Tripod	Statief
+	Handheld	Uit de hand
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Oplossen starten
+	Stop Solve	Oplossen stoppen
+	Export JSON	JSON exporteren
+	Export CSV	CSV exporteren
+	Choose clip or image sequence	Clip of beeldreeks kiezen
+	Reprojection RMS	Herprojectie-RMS
+	Track survival	Track-overleving
+	Drift	Drift
+	Pose count	Aantal poses
+	Point count	Aantal punten
+	Exported {format} ({bytes} bytes)	Geëxporteerd {format} ({bytes} bytes)

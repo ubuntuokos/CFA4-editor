@@ -6375,3 +6375,19 @@ export.summary	Low	nizak
 	This panel is a skeleton. Tracking starts in a later phase.	Ovaj panel je kostur. Praćenje počinje u kasnijoj fazi.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ovaj panel je kostur. Rešavanje čeka praćenje i rekonstrukciju.
 	This panel is a skeleton. Plan tools start in a later phase.	Ovaj panel je kostur. Alati plana počinju u kasnijoj fazi.
+	Solve the camera path from the selected clip or image sequence.	Reši putanju kamere iz izabranog klipa ili niza slika.
+	Tripod	Stativ
+	Handheld	Iz ruke
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Pokreni rešavanje
+	Stop Solve	Zaustavi rešavanje
+	Export JSON	Izvezi JSON
+	Export CSV	Izvezi CSV
+	Choose clip or image sequence	Izaberi klip ili niz slika
+	Reprojection RMS	RMS reprojekcije
+	Track survival	Preživljavanje tragova
+	Drift	Drift
+	Pose count	Broj poza
+	Point count	Broj tačaka
+	Exported {format} ({bytes} bytes)	Izvezeno {format} ({bytes} bajtova)

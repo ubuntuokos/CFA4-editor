@@ -6374,3 +6374,19 @@ export.summary	Low	düşük
 	This panel is a skeleton. Tracking starts in a later phase.	Bu panel bir iskelettir. İzleme sonraki aşamada başlar.
 	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bu panel bir iskelettir. Çözüm, izleme ve yeniden oluşturmayı bekler.
 	This panel is a skeleton. Plan tools start in a later phase.	Bu panel bir iskelettir. Plan araçları sonraki aşamada başlar.
+	Solve the camera path from the selected clip or image sequence.	Seçilen klipten veya görüntü dizisinden kamera yolunu çöz.
+	Tripod	Tripod
+	Handheld	Elde
+	Charuco	Charuco
+	AprilTag	AprilTag
+	Start Solve	Çözümü başlat
+	Stop Solve	Çözümü durdur
+	Export JSON	JSON dışa aktar
+	Export CSV	CSV dışa aktar
+	Choose clip or image sequence	Klip veya görüntü dizisi seç
+	Reprojection RMS	Yeniden izdüşüm RMS
+	Track survival	İz hayatta kalma
+	Drift	Kayma
+	Pose count	Poz sayısı
+	Point count	Nokta sayısı
+	Exported {format} ({bytes} bytes)	{format} dışa aktarıldı ({bytes} bayt)
