@@ -8,7 +8,7 @@
 
 1. **Belső feldolgozás:** `32-bit float planar` (`cfa4_frame::AudioBuffer`, `cfa4-audio-dsp`).
 2. **Alapértelmezett projekt-mintavétel:** `48 kHz` (`SequenceSettings::sample_rate` alapértéke).
-3. **Megőrzött utak:** 44,1 / 88,2 / 96 / 176,4 kHz projektmintavétel, DSD (`FFMPEG-9.1` F2h-2) és IAB (`ST2098-IAB`) változatlan. Export: választható 16/24/32-bit WAV, FLAC, Opus, AAC – M1 nem szűkíti.
+3. **Megőrzött utak:** 44,1 / 88,2 / 96 / 176,4 kHz projektmintavétel, DSD (`CFA4-FFMPEG-9.1-001` F2h-2) és IAB (`ST2098-IAB`) változatlan. Export: választható 16/24/32-bit WAV, FLAC, Opus, AAC – M1 nem szűkíti.
 4. **TTS kimenet:** a `cfa4-tts` motor továbbra is mono 24 kHz `f32`. A mixer elé, a WAV megírása előtt a narráció a **szekvencia mintavételi frekvenciájára** konvertálódik a meglévő `cfa4_audio_dsp::resample::StreamResampler` úttal (`resample_planar`). A beszédidő `Tick`-ben marad (R5.10); a mintaszám a célráta szerint változik.
 5. **Azonos ráta:** ha a TTS ráta már egyezik a szekvenciáéval, nincs konverzió.
 6. **Előnézet:** `tts.preview` a motor 24 kHz-es puffere marad; a Qt `tts.previewAudio` a kimeneti eszköz rátájára viszi, mint eddig.
