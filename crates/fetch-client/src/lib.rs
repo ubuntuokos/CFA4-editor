@@ -112,6 +112,53 @@ pub enum Kind {
     Probe,
 }
 
+/// Default HTTP header name used when attaching a Secret Broker lease.
+fn default_auth_header() -> String {
+    "Authorization".to_string()
+}
+
+/// How `cfa4-fetch` attaches a secret leased from `cfa4-secret-broker` to an HTTPS request
+/// (CFA4-ACCOUNT-001 §6, D-SB1, D-5).
+///
+/// Carries ONLY a broker key name and header formatting — never a secret value!
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AuthLease {
+    /// Secret key name in `cfa4-secret-broker` (1..=128 ASCII `a-z0-9:._-/`, no empty/./.. segments).
+    pub secret_key: String,
+    /// HTTP header name (default `"Authorization"`; ASCII HTTP token, max 64 bytes).
+    #[serde(default = "default_auth_header")]
+    pub header: String,
+    /// Optional prefix prepended before the leased secret (e.g. `"Bearer "`; printable ASCII, max 64 bytes).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+impl AuthLease {
+    /// Validate the key reference and header formatting.
+    pub fn validate(&self) -> Result<(), String> {
+        let s = self.secret_key.as_str();
+        let key_ok = !s.is_empty()
+            && s.len() <= 128
+            && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b':' | b'.' | b'_' | b'-' | b'/'))
+            && s.split('/').all(|part| !part.is_empty() && part != "." && part != "..");
+        if !key_ok {
+            return Err("auth.secret_key: invalid secret key name".into());
+        }
+        let h = self.header.as_str();
+        let header_ok = !h.is_empty() && h.len() <= 64 && h.bytes().all(|b| b.is_ascii_alphanumeric() || b"!#$%&'*+-.^_`|~".contains(&b));
+        if !header_ok {
+            return Err("auth.header: invalid HTTP header name".into());
+        }
+        if let Some(p) = &self.prefix
+            && (p.len() > 64 || !p.bytes().all(|b| (0x20..=0x7e).contains(&b)))
+        {
+            return Err("auth.prefix: must be at most 64 printable ASCII bytes".into());
+        }
+        Ok(())
+    }
+}
+
 /// What `cfa4-fetch` does: download the missing files of `files` into `dir`, or (for [`Kind::OEmbed`]
 /// and [`Kind::Probe`]) make one request to `url`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -131,6 +178,9 @@ pub struct Request {
     /// downloads of the engine), only the `https://` rule applies, as before.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allowed_hosts: Option<Vec<String>>,
+    /// Optional Secret Broker lease reference (D-SB1, D-5; never carries a secret value).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auth: Option<AuthLease>,
 }
 
 /// One line `cfa4-fetch` writes to its standard output.
@@ -156,7 +206,12 @@ pub enum Event {
     /// Every file is in place (or the oEmbed or probe answer was sent).
     Done,
     /// The download failed; nothing half-written is left in place of a file.
-    Error { message: String },
+    Error {
+        message: String,
+        /// Optional machine-readable error code (e.g. `"no_secret_store"`, `"vault_locked"`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        code: Option<String>,
+    },
 }
 
 impl Event {
@@ -173,6 +228,10 @@ pub enum FetchError {
     Invalid(String),
     #[error("the downloader ({PROGRAM}) was not found next to this program; set {PROGRAM_ENV} to its path")]
     NotFound,
+    #[error("secret store unavailable (D-5): {0}")]
+    NoSecretStore(String),
+    #[error("secret vault is locked: {0}")]
+    VaultLocked(String),
     #[error("download failed: {0}")]
     Failed(String),
     #[error("download cancelled")]
@@ -205,6 +264,9 @@ impl Request {
         }
         if self.total_size().is_none() {
             return Err("the file sizes add up to more than 2^64 bytes".into());
+        }
+        if let Some(auth) = &self.auth {
+            auth.validate()?;
         }
         let host_policy = match &self.allowed_hosts {
             Some(hosts) => Some(policy::HostPolicy::new(hosts).map_err(|e| format!("allowed_hosts: {e}"))?),
@@ -362,9 +424,9 @@ fn run_with(program: &Path, extra_args: &[&str], req: &Request, progress: Progre
                 outcome.get_or_insert(Ok(()));
                 ended.get_or_insert_with(Instant::now);
             }
-            Ok(Ok(Event::Error { message })) => {
+            Ok(Ok(Event::Error { message, code })) => {
                 reported |= outcome.is_none();
-                outcome.get_or_insert(Err(FetchError::Failed(message)));
+                outcome.get_or_insert(Err(fetch_error_from_event(code, message)));
                 ended.get_or_insert_with(Instant::now);
                 // a failed downloader is stopped now, not when it closes its output
                 let _ = child.kill();
@@ -511,7 +573,7 @@ fn query_with(program: &Path, extra_args: &[&str], req: &Request, timeout: Durat
             Ok(Ok(Event::OEmbed { fields })) => reply = Some(Reply::OEmbed(fields)),
             Ok(Ok(Event::Probe { content_length, content_type })) => reply = Some(Reply::Probe { content_length, content_type }),
             Ok(Ok(Event::Done)) => break reply.take().ok_or_else(|| FetchError::Failed("the downloader sent no answer".into())),
-            Ok(Ok(Event::Error { message })) => break Err(FetchError::Failed(message)),
+            Ok(Ok(Event::Error { message, code })) => break Err(fetch_error_from_event(code, message)),
             Ok(Ok(Event::Progress { .. } | Event::Checking { .. })) => {}
             Ok(Err(e)) => break Err(FetchError::Failed(e)),
             Err(mpsc::RecvTimeoutError::Timeout) => {}
@@ -570,3 +632,12 @@ fn remove_parts(req: &Request, tag: &str, owned: &std::collections::HashSet<Stri
 
 #[cfg(test)]
 mod tests;
+
+fn fetch_error_from_event(code: Option<String>, message: String) -> FetchError {
+    match code.as_deref() {
+        Some("no_secret_store") => FetchError::NoSecretStore(message),
+        Some("vault_locked") => FetchError::VaultLocked(message),
+        Some(c) => FetchError::Failed(format!("{c}: {message}")),
+        None => FetchError::Failed(message),
+    }
+}

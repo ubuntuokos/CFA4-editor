@@ -21,6 +21,7 @@ use std::io::{Read, Write};
 use std::path::Path;
 use std::process::ExitCode;
 
+use cfa4_fetch::broker::{LeasedAuthHeader, call_with_auth, lease_auth_header, url_host};
 use cfa4_fetch_client::policy::HostPolicy;
 use cfa4_fetch_client::{Event, FileSpec, Kind, MAX_REQUEST, Request};
 use sha2::Digest;
@@ -34,8 +35,12 @@ fn emit(e: &Event) -> bool {
 }
 
 fn fail(message: String, code: u8) -> ExitCode {
-    emit(&Event::Error { message });
-    ExitCode::from(code)
+    fail_with_code(None, message, code)
+}
+
+fn fail_with_code(wire_code: Option<&str>, message: String, exit: u8) -> ExitCode {
+    emit(&Event::Error { message, code: wire_code.map(str::to_string) });
+    ExitCode::from(exit)
 }
 
 fn main() -> ExitCode {
@@ -70,6 +75,16 @@ fn main() -> ExitCode {
     if let Err(e) = req.validate() {
         return fail(e, 2);
     }
+    // D-SB1 + D-5: lease the single requested secret via SCM_RIGHTS sealed memfd BEFORE
+    // applying Landlock confinement, so once confined this process has zero access to the
+    // Secret Broker socket. No fallback store exists if the broker is missing or locked.
+    let leased_auth = match &req.auth {
+        Some(auth) => match lease_auth_header(auth, None) {
+            Ok(h) => Some(h),
+            Err(e) => return fail_with_code(Some(e.wire_code()), e.message, 4),
+        },
+        None => None,
+    };
     if let Err(e) = std::fs::create_dir_all(&req.dir) {
         return fail(format!("{}: {e}", req.dir.display()), 1);
     }
@@ -80,8 +95,8 @@ fn main() -> ExitCode {
         return fail(e, 3);
     }
     let result = match req.kind {
-        Kind::Download => download(&req, proxy, &tag),
-        Kind::OEmbed | Kind::Probe => ask(&req, proxy),
+        Kind::Download => download(&req, proxy, &tag, leased_auth.as_ref()),
+        Kind::OEmbed | Kind::Probe => ask(&req, proxy, leased_auth.as_ref()),
     };
     match result {
         Ok(()) => {
@@ -217,13 +232,20 @@ fn agent(proxy: Option<ureq::Proxy>, restricted: bool) -> ureq::Agent {
 
 /// `GET url`, following at most [`cfa4_fetch_client::policy::MAX_REDIRECTS`] redirects when a host
 /// policy is set, each target checked like the first address (no downgrade, no other host).
-fn get(agent: &ureq::Agent, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
-    send(agent, false, url, policy)
+fn get(agent: &ureq::Agent, url: &str, policy: Option<&HostPolicy>, auth: Option<&LeasedAuthHeader>) -> Result<ureq::http::Response<ureq::Body>, String> {
+    send(agent, false, url, policy, auth)
 }
 
 /// `GET` or (`head`) `HEAD`, see [`get`].
-fn send(agent: &ureq::Agent, head: bool, url: &str, policy: Option<&HostPolicy>) -> Result<ureq::http::Response<ureq::Body>, String> {
-    let call = |u: &str| if head { agent.head(u).call() } else { agent.get(u).call() };
+fn send(
+    agent: &ureq::Agent,
+    head: bool,
+    url: &str,
+    policy: Option<&HostPolicy>,
+    auth: Option<&LeasedAuthHeader>,
+) -> Result<ureq::http::Response<ureq::Body>, String> {
+    let initial_host = url_host(url);
+    let call = |u: &str| call_with_auth(agent, head, u, initial_host.as_deref(), auth);
     let Some(policy) = policy else {
         return call(url).map_err(|e| format!("{url}: {e}"));
     };
@@ -245,14 +267,14 @@ fn send(agent: &ureq::Agent, head: bool, url: &str, policy: Option<&HostPolicy>)
 }
 
 /// An oEmbed or probe request: one call, one answer line.
-fn ask(req: &Request, proxy: Option<ureq::Proxy>) -> Result<(), String> {
+fn ask(req: &Request, proxy: Option<ureq::Proxy>, auth: Option<&LeasedAuthHeader>) -> Result<(), String> {
     let (Some(url), Some(hosts)) = (&req.url, &req.allowed_hosts) else {
         return Err("an oEmbed or probe request needs a url and allowed_hosts".into());
     };
     let policy = HostPolicy::new(hosts).map_err(|e| e.to_string())?;
     let agent = agent(proxy, true);
     let event = if req.kind == Kind::Probe {
-        let resp = send(&agent, true, url, Some(&policy))?;
+        let resp = send(&agent, true, url, Some(&policy), auth)?;
         // the size is required (plan §5.5): without it there is nothing to bound a download by
         let length = resp
             .headers()
@@ -263,7 +285,7 @@ fn ask(req: &Request, proxy: Option<ureq::Proxy>) -> Result<(), String> {
         let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default();
         Event::Probe { content_length: length, content_type: kind.chars().filter(|c| !c.is_control()).take(200).collect() }
     } else {
-        let resp = get(&agent, url, Some(&policy))?;
+        let resp = get(&agent, url, Some(&policy), auth)?;
         let kind = resp.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or_default().to_ascii_lowercase();
         if !(kind == "application/json" || kind.starts_with("application/json;")) {
             return Err(format!("{url}: the answer is not application/json ({kind:?})"));
@@ -275,7 +297,7 @@ fn ask(req: &Request, proxy: Option<ureq::Proxy>) -> Result<(), String> {
     if emit(&event) { Ok(()) } else { Err("the engine stopped listening".into()) }
 }
 
-fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), String> {
+fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str, auth: Option<&LeasedAuthHeader>) -> Result<(), String> {
     let dir = &req.dir;
     let missing: Vec<&FileSpec> = req
         .files
@@ -316,7 +338,7 @@ fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), 
             let _ = std::fs::remove_file(&part);
             return Err("the engine stopped listening".into());
         }
-        let r = fetch_one(&agent, f, file, &part, done, total, policy.as_ref());
+        let r = fetch_one(&agent, f, file, &part, done, total, policy.as_ref(), auth);
         if let Err(e) = r {
             let _ = std::fs::remove_file(&part);
             return Err(e);
@@ -332,8 +354,17 @@ fn download(req: &Request, proxy: Option<ureq::Proxy>, tag: &str) -> Result<(), 
     Ok(())
 }
 
-fn fetch_one(agent: &ureq::Agent, f: &FileSpec, file: std::fs::File, part: &Path, done: u64, total: u64, policy: Option<&HostPolicy>) -> Result<(), String> {
-    let resp = get(agent, &f.url, policy)?;
+fn fetch_one(
+    agent: &ureq::Agent,
+    f: &FileSpec,
+    file: std::fs::File,
+    part: &Path,
+    done: u64,
+    total: u64,
+    policy: Option<&HostPolicy>,
+    auth: Option<&LeasedAuthHeader>,
+) -> Result<(), String> {
+    let resp = get(agent, &f.url, policy, auth)?;
     let mut body = resp.into_body();
     let mut reader = body.as_reader();
     let mut out = std::io::BufWriter::new(file);
@@ -403,9 +434,10 @@ mod tests {
         // nothing missing: no network needed
         assert_eq!(
             download(
-                &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+                &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None, auth: None },
                 None,
-                "t"
+                "t",
+                None,
             ),
             Ok(())
         );
@@ -419,9 +451,10 @@ mod tests {
         std::fs::write(&part, b"theirs").unwrap();
         // the partial file is created before any connection, so this needs no network
         let e = download(
-            &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None },
+            &Request { dir: t.path().to_path_buf(), files: vec![f], allowed_hosts: None, kind: cfa4_fetch_client::Kind::Download, url: None, auth: None },
             None,
             "t",
+            None,
         )
         .unwrap_err();
         assert!(e.contains("same tag"), "{e}");
@@ -434,7 +467,7 @@ mod tests {
         let policy = HostPolicy::new(&["example.org".to_string()]).unwrap();
         let agent = agent(None, true);
         for url in ["https://evil.example/x", "http://example.org/x", "https://127.0.0.1/x", "https://example.org:8443/x", "https://user@example.org/x"] {
-            let e = get(&agent, url, Some(&policy)).unwrap_err();
+            let e = get(&agent, url, Some(&policy), None).unwrap_err();
             assert!(e.contains(url), "{e}");
         }
     }
