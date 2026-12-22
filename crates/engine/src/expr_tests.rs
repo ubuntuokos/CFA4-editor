@@ -96,11 +96,15 @@ fn an_unapproved_source_does_not_run_and_approval_is_human_only() {
         assert!(matches!(t.execute(cmd, json!({"id": id})).unwrap_err(), EngineError::HumanOnlyRefused(_)));
     }
     assert!(t.execute("command.list", json!({})).unwrap().as_array().unwrap().iter().any(|c| c["id"] == "expr.approve" && c["humanOnly"] == true));
-    // the GUI's own gesture path can
-    assert_eq!(t.execute_human("expr.approve", json!({"id": id})).unwrap()["approved"], true);
+    // the GUI's own gesture path can (with a single-use engine challenge)
+    let p_approve = json!({"id": id});
+    let ch_approve = t.issue_human_challenge("expr.approve", &p_approve).unwrap();
+    assert_eq!(t.execute_human("expr.approve", p_approve, &ch_approve.challenge).unwrap()["approved"], true);
     let err = t.execute("expr.bake", bake).unwrap_err().to_string();
     assert!(!err.contains("EXPR_NOT_APPROVED"), "{err}");
-    assert_eq!(t.execute_human("expr.revoke", json!({"id": id})).unwrap()["approved"], false);
+    let p_revoke = json!({"id": id});
+    let ch_revoke = t.issue_human_challenge("expr.revoke", &p_revoke).unwrap();
+    assert_eq!(t.execute_human("expr.revoke", p_revoke, &ch_revoke.challenge).unwrap()["approved"], false);
 }
 
 #[test]

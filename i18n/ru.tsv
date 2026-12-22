@@ -6330,3 +6330,4 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Область защиты: блокирует вызовы агентов и канала управления, но не защищает от другого процесса под тем же пользователем ОС.

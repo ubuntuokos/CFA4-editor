@@ -6581,3 +6581,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Védelmi hatókör: az agent- és vezérlőcsatorna-hívásokat tiltja, az azonos OS-felhasználóként futó másik folyamat ellen nem véd.

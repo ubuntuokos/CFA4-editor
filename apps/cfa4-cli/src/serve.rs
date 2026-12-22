@@ -905,7 +905,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 // `surfaceAdapters` = `surface.catalog` and `surface.adapters`, `surfaceVirtual` = `surface.virtual.*`
                 // `surfaceKeyImages` = `surface.imageRing` and key images by reference in `surface.feedback`
                 // (HW-CONTROL-SURFACES-001)
-                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters", "surfaceVirtual", "surfaceKeyImages"],
+                "features": ["surface", "surfaceMonitor", "surfaceLearn", "hardware", "surfaceAdapters", "surfaceVirtual", "surfaceKeyImages", "humanExecute"],
             }),
         ),
         "engine.execute" => {
@@ -915,9 +915,43 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
             match s.execute(&cmd, p) {
                 Ok(v) => Reply::ok(id, v),
+                Err(e @ cfa4_engine::EngineError::HumanOnlyRefused(_)) => Reply::err_code(id, e, "HUMAN_ONLY_REFUSED"),
                 Err(e) => Reply::err(id, e),
             }
         }
+        "human.challenge" => {
+            let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
+                return Some(Reply::err(id, "human.challenge needs a string `command`"));
+            };
+            let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
+            match s.issue_human_challenge(&cmd, &p) {
+                Ok(ch) => Reply::ok(id, serde_json::to_value(ch).unwrap_or_default()),
+                Err(e) => Reply::err(id, e),
+            }
+        }
+        "human.execute" => {
+            let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
+                return Some(Reply::err(id, "human.execute needs a string `command`"));
+            };
+            let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
+            let challenge = params.get("challenge").and_then(Value::as_str).unwrap_or("");
+            match s.execute_human(&cmd, p, challenge) {
+                Ok(v) => Reply::ok(id, v),
+                Err(e @ cfa4_engine::EngineError::HumanOnlyRefused(_)) => Reply::err_code(id, e, "HUMAN_ONLY_REFUSED"),
+                Err(e) => Reply::err(id, e),
+            }
+        }
+        "human.audit.refusal" => {
+            let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
+                return Some(Reply::err(id, "human.audit.refusal needs a string `command`"));
+            };
+            let channel = params.get("channel").and_then(Value::as_str).unwrap_or("control");
+            let reason = params.get("reason").and_then(Value::as_str).unwrap_or("human_only refused");
+            let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
+            let entry = s.record_human_refusal(&cmd, channel, reason, &p);
+            Reply::ok(id, json!({"audited": true, "entry": entry}))
+        }
+        "human.audit.list" => Reply::ok(id, json!({"entries": s.human_audit_entries(), "chainValid": s.human_audit_valid()})),
         "engine.commands" => match s.execute("command.list", json!({})) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
@@ -1866,5 +1900,85 @@ mod tests {
             let auto = handle(&mut s, json!(id + 2), "frame.render", json!({"maxWidth": 480, "seconds": seconds})).expect("reply");
             assert_eq!(auto.json["result"]["renderer"], json!(if *software { "cpu" } else { "gpu" }));
         }
+    }
+
+    #[test]
+    fn human_only_wire_path_enforces_challenge_and_audits() {
+        use cfa4_engine::external_approval::{ApprovalInfo, Target};
+        use cfa4_engine::external_log::Purpose;
+
+        let log_path = std::env::temp_dir().join(format!("cfa4-serve-human-{}", std::process::id())).join("log").join("external-requests.log");
+        let _ = std::fs::remove_dir_all(log_path.parent().unwrap().parent().unwrap());
+        let mut s = Session::default();
+        s.external_log_path = Some(log_path);
+        s.enqueue_approval(ApprovalInfo {
+            request_id: "req-serve-1".into(),
+            provider: "oembed:example".into(),
+            provider_name: "Example".into(),
+            purpose: Purpose::Oembed,
+            host: "example.org".into(),
+            url: "https://example.org/oembed?url=https%3A%2F%2Fexample.org%2Fv%2F1".into(),
+            leaves_machine: vec!["url".into(), "ip".into(), "user_agent".into()],
+            max_bytes: 1 << 20,
+            content_length: None,
+            licence_note: None,
+            tos_source: "https://example.org/terms".into(),
+            tos_date: "2026-12-01".into(),
+            target: Target::MetadataOnly,
+        })
+        .unwrap();
+
+        let params = json!({"requestId": "req-serve-1", "decision": "approve"});
+
+        // 1. Shared engine.execute refuses HUMAN_ONLY with code HUMAN_ONLY_REFUSED
+        let refused = handle(&mut s, json!(1), "engine.execute", json!({"command": "external.approval.decide", "params": params})).expect("reply");
+        assert_eq!(refused.json["ok"], json!(false));
+        assert_eq!(refused.json["code"], json!("HUMAN_ONLY_REFUSED"));
+
+        // 2. human.execute without challenge refuses with HUMAN_ONLY_REFUSED
+        let no_ch = handle(&mut s, json!(2), "human.execute", json!({"command": "external.approval.decide", "params": params})).expect("reply");
+        assert_eq!(no_ch.json["ok"], json!(false));
+        assert_eq!(no_ch.json["code"], json!("HUMAN_ONLY_REFUSED"));
+
+        // 3. Issue challenge, then tamper params -> refused & consumed
+        let ch1 = handle(&mut s, json!(3), "human.challenge", json!({"command": "external.approval.decide", "params": params})).expect("reply");
+        assert_eq!(ch1.json["ok"], json!(true), "{}", ch1.json);
+        let tok1 = ch1.json["result"]["challenge"].as_str().expect("token").to_string();
+        let tampered = handle(
+            &mut s,
+            json!(4),
+            "human.execute",
+            json!({"command": "external.approval.decide", "params": {"requestId": "req-serve-1", "decision": "cancel"}, "challenge": tok1}),
+        )
+        .expect("reply");
+        assert_eq!(tampered.json["ok"], json!(false));
+        assert_eq!(tampered.json["code"], json!("HUMAN_ONLY_REFUSED"));
+
+        // 4. Fresh challenge + matching params -> succeeds
+        let ch2 = handle(&mut s, json!(5), "human.challenge", json!({"command": "external.approval.decide", "params": params})).expect("reply");
+        let tok2 = ch2.json["result"]["challenge"].as_str().expect("token").to_string();
+        let ok = handle(&mut s, json!(6), "human.execute", json!({"command": "external.approval.decide", "params": params, "challenge": tok2})).expect("reply");
+        assert_eq!(ok.json["ok"], json!(true), "{}", ok.json);
+        assert_eq!(ok.json["result"]["decision"], json!("approve"));
+        assert!(s.take_approval("req-serve-1"));
+
+        // 5. Reusing tok2 fails with HUMAN_ONLY_REFUSED
+        let replay =
+            handle(&mut s, json!(7), "human.execute", json!({"command": "external.approval.decide", "params": params, "challenge": tok2})).expect("reply");
+        assert_eq!(replay.json["ok"], json!(false));
+        assert_eq!(replay.json["code"], json!("HUMAN_ONLY_REFUSED"));
+
+        // 6. Control-channel refusal audit + chain validity
+        let aud = handle(
+            &mut s,
+            json!(8),
+            "human.audit.refusal",
+            json!({"command": "external.approval.decide", "channel": "control.engine.execute", "reason": "blocked", "params": params}),
+        )
+        .expect("reply");
+        assert_eq!(aud.json["ok"], json!(true));
+        let list = handle(&mut s, json!(9), "human.audit.list", json!({})).expect("reply");
+        assert_eq!(list.json["result"]["chainValid"], json!(true));
+        assert!(list.json["result"]["entries"].as_array().is_some_and(|a| a.len() >= 6));
     }
 }

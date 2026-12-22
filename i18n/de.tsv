@@ -6355,3 +6355,4 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Schutzbereich: Blockiert Agenten- und Steuerkanal-Aufrufe, jedoch keinen anderen Prozess desselben Betriebssystem-Benutzers.

@@ -6347,3 +6347,4 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Beschermingsbereik: blokkeert oproepen van agents en het besturingskanaal, maar geen ander proces onder dezelfde besturingssysteemgebruiker.

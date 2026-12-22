@@ -6357,3 +6357,4 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Escopo da proteção: bloqueia chamadas de agentes e do canal de controle, mas não outro processo em execução como o mesmo usuário do sistema operacional.

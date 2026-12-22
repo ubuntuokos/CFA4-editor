@@ -6347,3 +6347,4 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Rozsah ochrany: blokuje volání agentů a řídicího kanálu, nikoli jiný proces spuštěný pod stejným uživatelem operačního systému.

@@ -6349,3 +6349,4 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Εύρος προστασίας: αποκλείει κλήσεις πρακτόρων και καναλιού ελέγχου, όχι όμως άλλη διεργασία που εκτελείται ως ο ίδιος χρήστης λειτουργικού συστήματος.

@@ -6347,3 +6347,4 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Zakres ochrony: blokuje wywołania agentów i kanału sterowania, ale nie chroni przed innym procesem uruchomionym jako ten sam użytkownik systemu.
