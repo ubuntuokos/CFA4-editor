@@ -108,6 +108,7 @@ pub mod remix;
 pub mod render_events;
 pub mod render_job;
 pub mod scene3d;
+pub mod scene3d_core;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -143,6 +144,7 @@ pub mod transcript;
 pub mod trim;
 pub mod variants;
 pub mod vdb;
+pub mod viewport3d;
 pub mod voiceover;
 
 use std::sync::Arc;

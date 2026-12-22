@@ -14,6 +14,7 @@ cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-project = { workspace = true }
+cfa4-model3d = { workspace = true }
 cfa4-render = { workspace = true }
 cfa4-time = { workspace = true }
 wgpu = { version = "30", default-features = false, features = ["wgsl"] }
