@@ -110,7 +110,7 @@ pub(crate) fn frame_bytes(w: u32, h: u32, hdr: bool, deep: bool) -> u64 {
 /// R'G'B' floats along with the RGBA8 (CFA4-PROCODEC-002 1b): ProRes, DNxHR, APV and CineForm
 /// (10 / 12 bits), MXF (10-bit uncompressed and the deep coders in it) and the 12-bit DCP.
 pub(crate) fn deep_sdr_output(format: Format) -> bool {
-    matches!(format, Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::MxfOp1a | Format::MxfOpAtom | Format::Dcp)
+    matches!(format, Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::MxfOp1a | Format::MxfOpAtom | Format::Dcp | Format::Vvc)
 }
 
 /// Frames per batch when two batches are in flight: `batch` (what a sequential export would use),
@@ -325,6 +325,7 @@ pub fn stepped(format: Format) -> bool {
         format,
         Format::H264
             | Format::Hevc
+            | Format::Vvc
             | Format::Av1
             | Format::WebM
             | Format::Hls

@@ -885,7 +885,7 @@ impl ExportSettings {
         let px = r.width as f64 * r.height as f64;
         let video_bps = match self.video_format() {
             Format::Aac => 0.0,
-            Format::H264 | Format::Hevc | Format::Av1 | Format::WebM | Format::Hls | Format::Mpeg2 => r.target_kbps as f64 * 1000.0,
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 | Format::WebM | Format::Hls | Format::Mpeg2 => r.target_kbps as f64 * 1000.0,
             Format::ProRes => crate::prores_profile(&self.prores_profile).nominal_mbps_1080p30() * 1e6 * px / (1920.0 * 1080.0) * fps / 29.97,
             Format::DnxHr if crate::dnx_profile(&self.dnx_profile).hd_raster().is_some() => {
                 // DNxHD: a fixed frame size per ID
@@ -1054,6 +1054,15 @@ impl ExportSettings {
                     };
                     v += &format!(", keyframe every {} frames", r.keyint);
                 }
+                Format::Vvc => {
+                    v += &format!(", VVC Main 10 (VVenC), {}", self.bitrate_mode.label());
+                    v += &match self.bitrate_mode {
+                        BitrateMode::Cbr => format!(", {}", mbps(r.target_kbps)),
+                        BitrateMode::Crf => format!(" {}", self.crf),
+                        _ => format!(", Target {}", mbps(r.target_kbps)),
+                    };
+                    v += &format!(", keyframe every {} frames", r.keyint);
+                }
                 Format::Mpeg2 => {
                     v += if self.mpeg2_422 { ", MPEG-2 4:2:2 Profile" } else { ", MPEG-2 Main Profile 4:2:0" };
                     v += &match self.mpeg2_quantizer {
@@ -1156,7 +1165,7 @@ impl ExportSettings {
         };
         let container = match self.format {
             Format::H264 | Format::Hevc if self.multiplexer == Multiplexer::Mov => "QuickTime",
-            Format::H264 | Format::Hevc | Format::Av1 => "MP4",
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
             Format::Dv => match crate::dv_out::container(self) {
