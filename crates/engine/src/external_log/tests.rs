@@ -91,3 +91,14 @@ fn garbage_lines_are_skipped() {
     let ids: Vec<String> = log.read_last(10).into_iter().map(|e| e.request_id).collect();
     assert_eq!(ids, ["ok1", "ok2"]);
 }
+
+#[test]
+fn reading_the_log_is_the_guis_alone() {
+    let mut s = crate::Session::default();
+    let err = s.execute("external.log", serde_json::json!({"limit": 5})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::HumanOnlyRefused(ref id) if id == "external.log"), "{err}");
+    assert!(err.to_string().starts_with("HUMAN_ONLY_REFUSED"), "{err}");
+    assert!(crate::commands::is_human_only("external.log"));
+    // the GUI's own path still reads it
+    assert!(s.execute_human("external.log", serde_json::json!({"limit": 5})).is_ok());
+}

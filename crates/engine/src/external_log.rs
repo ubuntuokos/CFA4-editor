@@ -11,6 +11,10 @@
 //! The log is evidence, not a requirement: a write that fails never stops the work (the caller is
 //! told, nothing panics). `external.log` reads the newest entries; clearing the log belongs to the
 //! Settings page that shows it, never to agents.
+//!
+//! Reading is the GUI's alone (DP-15, Horváth István, 2026-12-13 20:42): `external.log` is a
+//! `human_only` command, so the shared entry point (control channel, MCP, CLI, automation) refuses
+//! it with `HUMAN_ONLY_REFUSED` and only the GUI's own path (`Session::execute_human`) reads it.
 
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
