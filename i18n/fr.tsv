@@ -6354,3 +6354,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Portée de la protection : bloque les appels d'agents et du canal de contrôle, mais pas un autre processus exécuté sous le même utilisateur du système.
+	External Sources	Sources externes
+	External Switches	Interrupteurs externes
+	Allow external network access	Autoriser l'accès réseau externe
+	Allow external downloads	Autoriser les téléchargements externes
+	Downloads require external network access to be enabled.	Les téléchargements nécessitent l'activation de l'accès réseau externe.
+	External Providers	Fournisseurs externes
+	No external providers are configured.	Aucun fournisseur externe n'est configuré.
+	External Request Log	Journal des requêtes externes
+	Time (UTC)	Heure (UTC)
+	Target / URL	Cible / URL
+	Decision	Décision
+	Bytes / Error	Octets / Erreur
+	No external requests logged.	Aucune requête externe enregistrée.
+	Refresh Log	Actualiser le journal
+	Clear Log	Effacer le journal
+	Clear External Request Log	Effacer le journal des requêtes externes
+	Delete the external request log and its rotated copies?	Supprimer le journal des requêtes externes et ses copies archivées ?
+	External request log cleared.	Journal des requêtes externes effacé.
+	Fetch helper: available ({path})	Assistant de récupération : disponible ({path})
+	Fetch helper: not installed	Assistant de récupération : non installé
+	Fetch helper: status unavailable	Assistant de récupération : état indisponible

@@ -6347,3 +6347,24 @@ export.summary	Low	低
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保護範圍：阻擋代理與控制通道的呼叫，但無法防範以同一作業系統使用者執行的其他行程。
+	External Sources	外部來源
+	External Switches	外部開關
+	Allow external network access	允許外部網路存取
+	Allow external downloads	允許外部下載
+	Downloads require external network access to be enabled.	下載需要啟用外部網路存取。
+	External Providers	外部提供者
+	No external providers are configured.	尚未設定任何外部提供者。
+	External Request Log	外部請求記錄
+	Time (UTC)	時間 (UTC)
+	Target / URL	目標 / URL
+	Decision	決定
+	Bytes / Error	位元組 / 錯誤
+	No external requests logged.	尚無外部請求記錄。
+	Refresh Log	重新整理記錄
+	Clear Log	清除記錄
+	Clear External Request Log	清除外部請求記錄
+	Delete the external request log and its rotated copies?	確定要刪除外部請求記錄及其輪替副本嗎？
+	External request log cleared.	已清除外部請求記錄。
+	Fetch helper: available ({path})	擷取輔助程式：可用 ({path})
+	Fetch helper: not installed	擷取輔助程式：未安裝
+	Fetch helper: status unavailable	擷取輔助程式：狀態無法取得

@@ -6350,3 +6350,24 @@ export.summary	Low	nizak
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Opseg zaštite: blokira pozive agenata i kontrolnog kanala, ali ne i drugi proces koji radi kao isti korisnik operativnog sistema.
+	External Sources	Spoljni izvori
+	External Switches	Spoljni prekidači
+	Allow external network access	Dozvoli spoljni mrežni pristup
+	Allow external downloads	Dozvoli spoljna preuzimanja
+	Downloads require external network access to be enabled.	Preuzimanja zahtevaju da spoljni mrežni pristup bude omogućen.
+	External Providers	Spoljni dobavljači
+	No external providers are configured.	Nijedan spoljni dobavljač nije podešen.
+	External Request Log	Dnevnik spoljnih zahteva
+	Time (UTC)	Vreme (UTC)
+	Target / URL	Cilj / URL
+	Decision	Odluka
+	Bytes / Error	Bajtovi / Greška
+	No external requests logged.	Nema zabeleženih spoljnih zahteva.
+	Refresh Log	Osveži dnevnik
+	Clear Log	Očisti dnevnik
+	Clear External Request Log	Očisti dnevnik spoljnih zahteva
+	Delete the external request log and its rotated copies?	Obrisati dnevnik spoljnih zahteva i njegove rotirane kopije?
+	External request log cleared.	Dnevnik spoljnih zahteva je očišćen.
+	Fetch helper: available ({path})	Pomoćnik za preuzimanje: dostupan ({path})
+	Fetch helper: not installed	Pomoćnik za preuzimanje: nije instaliran
+	Fetch helper: status unavailable	Pomoćnik za preuzimanje: status nedostupan

@@ -6582,3 +6582,24 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Védelmi hatókör: az agent- és vezérlőcsatorna-hívásokat tiltja, az azonos OS-felhasználóként futó másik folyamat ellen nem véd.
+	External Sources	Külső források
+	External Switches	Külső kapcsolók
+	Allow external network access	Külső hálózati hozzáférés engedélyezése
+	Allow external downloads	Külső letöltések engedélyezése
+	Downloads require external network access to be enabled.	A letöltésekhez a külső hálózati hozzáférés engedélyezése szükséges.
+	External Providers	Külső szolgáltatók
+	No external providers are configured.	Nincs beállított külső szolgáltató.
+	External Request Log	Külső kérések naplója
+	Time (UTC)	Időpont (UTC)
+	Target / URL	Cél / URL
+	Decision	Döntés
+	Bytes / Error	Bájtok / Hiba
+	No external requests logged.	Nincs naplózott külső kérés.
+	Refresh Log	Napló frissítése
+	Clear Log	Napló törlése
+	Clear External Request Log	Külső kérések naplójának törlése
+	Delete the external request log and its rotated copies?	Törli a külső kérések naplóját és annak rotált másolatait?
+	External request log cleared.	A külső kérések naplója törölve.
+	Fetch helper: available ({path})	Letöltő segédprogram: elérhető ({path})
+	Fetch helper: not installed	Letöltő segédprogram: nincs telepítve
+	Fetch helper: status unavailable	Letöltő segédprogram: állapot nem elérhető

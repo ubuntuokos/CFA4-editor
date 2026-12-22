@@ -1,0 +1,22 @@
+# CFA4-VIDEO-EXTERNAL-SOURCES-001 F3.5 (PR-E): Settings ▸ External Sources page
+External Sources
+External Switches
+Allow external network access
+Allow external downloads
+Downloads require external network access to be enabled.
+External Providers
+No external providers are configured.
+External Request Log
+Time (UTC)
+Target / URL
+Decision
+Bytes / Error
+No external requests logged.
+Refresh Log
+Clear Log
+Clear External Request Log
+Delete the external request log and its rotated copies?
+External request log cleared.
+Fetch helper: available ({path})
+Fetch helper: not installed
+Fetch helper: status unavailable

@@ -6331,3 +6331,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Область защиты: блокирует вызовы агентов и канала управления, но не защищает от другого процесса под тем же пользователем ОС.
+	External Sources	Внешние источники
+	External Switches	Внешние переключатели
+	Allow external network access	Разрешить внешний сетевой доступ
+	Allow external downloads	Разрешить внешние загрузки
+	Downloads require external network access to be enabled.	Для загрузок требуется включённый внешний сетевой доступ.
+	External Providers	Внешние провайдеры
+	No external providers are configured.	Внешние провайдеры не настроены.
+	External Request Log	Журнал внешних запросов
+	Time (UTC)	Время (UTC)
+	Target / URL	Цель / URL
+	Decision	Решение
+	Bytes / Error	Байты / Ошибка
+	No external requests logged.	Внешние запросы не записаны.
+	Refresh Log	Обновить журнал
+	Clear Log	Очистить журнал
+	Clear External Request Log	Очистить журнал внешних запросов
+	Delete the external request log and its rotated copies?	Удалить журнал внешних запросов и его ротированные копии?
+	External request log cleared.	Журнал внешних запросов очищен.
+	Fetch helper: available ({path})	Помощник загрузки: доступен ({path})
+	Fetch helper: not installed	Помощник загрузки: не установлен
+	Fetch helper: status unavailable	Помощник загрузки: статус недоступен

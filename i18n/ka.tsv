@@ -6351,3 +6351,24 @@ export.summary	Low	დაბალი
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	დაცვის არეალი: ბლოკავს აგენტისა და მართვის არხის გამოძახებებს, მაგრამ არა იმავე OS მომხმარებლით გაშვებულ სხვა პროცესს.
+	External Sources	გარე წყაროები
+	External Switches	გარე გადამრთველები
+	Allow external network access	გარე ქსელზე წვდომის დაშვება
+	Allow external downloads	გარე ჩამოტვირთვების დაშვება
+	Downloads require external network access to be enabled.	ჩამოტვირთვებისთვის საჭიროა გარე ქსელზე წვდომის ჩართვა.
+	External Providers	გარე პროვაიდერები
+	No external providers are configured.	გარე პროვაიდერები არ არის კონფიგურირებული.
+	External Request Log	გარე მოთხოვნების ჟურნალი
+	Time (UTC)	დრო (UTC)
+	Target / URL	მიზანი / URL
+	Decision	გადაწყვეტილება
+	Bytes / Error	ბაიტები / შეცდომა
+	No external requests logged.	გარე მოთხოვნები არ არის ჩაწერილი.
+	Refresh Log	ჟურნალის განახლება
+	Clear Log	ჟურნალის გასუფთავება
+	Clear External Request Log	გარე მოთხოვნების ჟურნალის გასუფთავება
+	Delete the external request log and its rotated copies?	წაიშალოს გარე მოთხოვნების ჟურნალი და მისი როტირებული ასლები?
+	External request log cleared.	გარე მოთხოვნების ჟურნალი გასუფთავდა.
+	Fetch helper: available ({path})	ჩამოტვირთვის დამხმარე: ხელმისაწვდომია ({path})
+	Fetch helper: not installed	ჩამოტვირთვის დამხმარე: არ არის დაყენებული
+	Fetch helper: status unavailable	ჩამოტვირთვის დამხმარე: სტატუსი მიუწვდომელია

@@ -6348,3 +6348,24 @@ export.summary	Low	laag
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Beschermingsbereik: blokkeert oproepen van agents en het besturingskanaal, maar geen ander proces onder dezelfde besturingssysteemgebruiker.
+	External Sources	Externe bronnen
+	External Switches	Externe schakelaars
+	Allow external network access	Externe netwerktoegang toestaan
+	Allow external downloads	Externe downloads toestaan
+	Downloads require external network access to be enabled.	Voor downloads moet externe netwerktoegang zijn ingeschakeld.
+	External Providers	Externe providers
+	No external providers are configured.	Er zijn geen externe providers geconfigureerd.
+	External Request Log	Logboek externe verzoeken
+	Time (UTC)	Tijd (UTC)
+	Target / URL	Doel / URL
+	Decision	Beslissing
+	Bytes / Error	Bytes / Fout
+	No external requests logged.	Geen externe verzoeken vastgelegd.
+	Refresh Log	Logboek vernieuwen
+	Clear Log	Logboek wissen
+	Clear External Request Log	Logboek externe verzoeken wissen
+	Delete the external request log and its rotated copies?	Het logboek met externe verzoeken en de geroteerde kopieën verwijderen?
+	External request log cleared.	Logboek met externe verzoeken gewist.
+	Fetch helper: available ({path})	Ophaalhulpprogramma: beschikbaar ({path})
+	Fetch helper: not installed	Ophaalhulpprogramma: niet geïnstalleerd
+	Fetch helper: status unavailable	Ophaalhulpprogramma: status niet beschikbaar

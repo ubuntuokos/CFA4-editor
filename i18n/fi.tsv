@@ -6350,3 +6350,24 @@ export.summary	Low	matala
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Suojauksen kattavuus: estää agentti- ja ohjauskanavakutsut, mutta ei toista samalla käyttöjärjestelmäkäyttäjällä ajettavaa prosessia.
+	External Sources	Ulkoiset lähteet
+	External Switches	Ulkoiset kytkimet
+	Allow external network access	Salli ulkoinen verkkoyhteys
+	Allow external downloads	Salli ulkoiset lataukset
+	Downloads require external network access to be enabled.	Lataukset edellyttävät, että ulkoinen verkkoyhteys on käytössä.
+	External Providers	Ulkoiset palveluntarjoajat
+	No external providers are configured.	Ulkoisia palveluntarjoajia ei ole määritetty.
+	External Request Log	Ulkoisten pyyntöjen loki
+	Time (UTC)	Aika (UTC)
+	Target / URL	Kohde / URL
+	Decision	Päätös
+	Bytes / Error	Tavut / Virhe
+	No external requests logged.	Ulkoisia pyyntöjä ei ole kirjattu.
+	Refresh Log	Päivitä loki
+	Clear Log	Tyhjennä loki
+	Clear External Request Log	Tyhjennä ulkoisten pyyntöjen loki
+	Delete the external request log and its rotated copies?	Poistetaanko ulkoisten pyyntöjen loki ja sen kierrätetyt kopiot?
+	External request log cleared.	Ulkoisten pyyntöjen loki tyhjennetty.
+	Fetch helper: available ({path})	Noutoapuohjelma: käytettävissä ({path})
+	Fetch helper: not installed	Noutoapuohjelma: ei asennettu
+	Fetch helper: status unavailable	Noutoapuohjelma: tila ei saatavilla

@@ -6348,3 +6348,24 @@ export.summary	Low	niska
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Zakres ochrony: blokuje wywołania agentów i kanału sterowania, ale nie chroni przed innym procesem uruchomionym jako ten sam użytkownik systemu.
+	External Sources	Źródła zewnętrzne
+	External Switches	Przełączniki zewnętrzne
+	Allow external network access	Zezwalaj na zewnętrzny dostęp do sieci
+	Allow external downloads	Zezwalaj na zewnętrzne pobieranie
+	Downloads require external network access to be enabled.	Pobieranie wymaga włączenia zewnętrznego dostępu do sieci.
+	External Providers	Zewnętrzni dostawcy
+	No external providers are configured.	Nie skonfigurowano żadnych zewnętrznych dostawców.
+	External Request Log	Dziennik żądań zewnętrznych
+	Time (UTC)	Czas (UTC)
+	Target / URL	Cel / URL
+	Decision	Decyzja
+	Bytes / Error	Bajty / Błąd
+	No external requests logged.	Brak zarejestrowanych żądań zewnętrznych.
+	Refresh Log	Odśwież dziennik
+	Clear Log	Wyczyść dziennik
+	Clear External Request Log	Wyczyść dziennik żądań zewnętrznych
+	Delete the external request log and its rotated copies?	Usunąć dziennik żądań zewnętrznych i jego rotowane kopie?
+	External request log cleared.	Dziennik żądań zewnętrznych został wyczyszczony.
+	Fetch helper: available ({path})	Program pomocniczy pobierania: dostępny ({path})
+	Fetch helper: not installed	Program pomocniczy pobierania: niezainstalowany
+	Fetch helper: status unavailable	Program pomocniczy pobierania: status niedostępny

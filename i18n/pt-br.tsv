@@ -6358,3 +6358,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Escopo da proteção: bloqueia chamadas de agentes e do canal de controle, mas não outro processo em execução como o mesmo usuário do sistema operacional.
+	External Sources	Fontes externas
+	External Switches	Chaves externas
+	Allow external network access	Permitir acesso à rede externa
+	Allow external downloads	Permitir downloads externos
+	Downloads require external network access to be enabled.	Downloads exigem que o acesso à rede externa esteja habilitado.
+	External Providers	Provedores externos
+	No external providers are configured.	Nenhum provedor externo está configurado.
+	External Request Log	Registro de solicitações externas
+	Time (UTC)	Hora (UTC)
+	Target / URL	Destino / URL
+	Decision	Decisão
+	Bytes / Error	Bytes / Erro
+	No external requests logged.	Nenhuma solicitação externa registrada.
+	Refresh Log	Atualizar registro
+	Clear Log	Limpar registro
+	Clear External Request Log	Limpar registro de solicitações externas
+	Delete the external request log and its rotated copies?	Excluir o registro de solicitações externas e suas cópias rotacionadas?
+	External request log cleared.	Registro de solicitações externas limpo.
+	Fetch helper: available ({path})	Auxiliar de obtenção: disponível ({path})
+	Fetch helper: not installed	Auxiliar de obtenção: não instalado
+	Fetch helper: status unavailable	Auxiliar de obtenção: status indisponível

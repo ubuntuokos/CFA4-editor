@@ -6357,3 +6357,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	保護範囲：エージェントおよび制御チャネルからの呼び出しを遮断しますが、同じOSユーザーとして実行される別プロセスは防ぎません。
+	External Sources	外部ソース
+	External Switches	外部スイッチ
+	Allow external network access	外部ネットワークアクセスを許可
+	Allow external downloads	外部ダウンロードを許可
+	Downloads require external network access to be enabled.	ダウンロードには外部ネットワークアクセスの有効化が必要です。
+	External Providers	外部プロバイダー
+	No external providers are configured.	設定されている外部プロバイダーはありません。
+	External Request Log	外部リクエストログ
+	Time (UTC)	時刻 (UTC)
+	Target / URL	対象 / URL
+	Decision	決定
+	Bytes / Error	バイト数 / エラー
+	No external requests logged.	記録された外部リクエストはありません。
+	Refresh Log	ログを更新
+	Clear Log	ログを消去
+	Clear External Request Log	外部リクエストログを消去
+	Delete the external request log and its rotated copies?	外部リクエストログとローテーションされたコピーを削除しますか？
+	External request log cleared.	外部リクエストログを消去しました。
+	Fetch helper: available ({path})	取得ヘルパー: 利用可能 ({path})
+	Fetch helper: not installed	取得ヘルパー: 未インストール
+	Fetch helper: status unavailable	取得ヘルパー: 状態を取得できません

@@ -6331,3 +6331,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Сфера захисту: блокує виклики агентів і каналу керування, але не захищає від іншого процесу під тим самим користувачем ОС.
+	External Sources	Зовнішні джерела
+	External Switches	Зовнішні перемикачі
+	Allow external network access	Дозволити зовнішній мережевий доступ
+	Allow external downloads	Дозволити зовнішні завантаження
+	Downloads require external network access to be enabled.	Для завантажень потрібно увімкнути зовнішній мережевий доступ.
+	External Providers	Зовнішні постачальники
+	No external providers are configured.	Зовнішніх постачальників не налаштовано.
+	External Request Log	Журнал зовнішніх запитів
+	Time (UTC)	Час (UTC)
+	Target / URL	Ціль / URL
+	Decision	Рішення
+	Bytes / Error	Байти / Помилка
+	No external requests logged.	Зовнішніх запитів не зафіксовано.
+	Refresh Log	Оновити журнал
+	Clear Log	Очистити журнал
+	Clear External Request Log	Очистити журнал зовнішніх запитів
+	Delete the external request log and its rotated copies?	Видалити журнал зовнішніх запитів та його ротовані копії?
+	External request log cleared.	Журнал зовнішніх запитів очищено.
+	Fetch helper: available ({path})	Помічник завантаження: доступний ({path})
+	Fetch helper: not installed	Помічник завантаження: не встановлено
+	Fetch helper: status unavailable	Помічник завантаження: стан недоступний

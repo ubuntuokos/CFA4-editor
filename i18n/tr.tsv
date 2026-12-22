@@ -6349,3 +6349,24 @@ export.summary	Low	düşük
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Koruma kapsamı: aracı ve denetim kanalı çağrılarını engeller, ancak aynı işletim sistemi kullanıcısıyla çalışan başka bir sürece karşı korumaz.
+	External Sources	Harici Kaynaklar
+	External Switches	Harici Anahtarlar
+	Allow external network access	Harici ağ erişimine izin ver
+	Allow external downloads	Harici indirmelere izin ver
+	Downloads require external network access to be enabled.	İndirmeler için harici ağ erişiminin etkin olması gerekir.
+	External Providers	Harici Sağlayıcılar
+	No external providers are configured.	Yapılandırılmış harici sağlayıcı yok.
+	External Request Log	Harici İstek Günlüğü
+	Time (UTC)	Zaman (UTC)
+	Target / URL	Hedef / URL
+	Decision	Karar
+	Bytes / Error	Bayt / Hata
+	No external requests logged.	Kayıtlı harici istek yok.
+	Refresh Log	Günlüğü Yenile
+	Clear Log	Günlüğü Temizle
+	Clear External Request Log	Harici İstek Günlüğünü Temizle
+	Delete the external request log and its rotated copies?	Harici istek günlüğü ve döndürülmüş kopyaları silinsin mi?
+	External request log cleared.	Harici istek günlüğü temizlendi.
+	Fetch helper: available ({path})	Alma yardımcısı: kullanılabilir ({path})
+	Fetch helper: not installed	Alma yardımcısı: yüklü değil
+	Fetch helper: status unavailable	Alma yardımcısı: durum kullanılamıyor

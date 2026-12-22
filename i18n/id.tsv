@@ -6356,3 +6356,24 @@
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Cakupan perlindungan: memblokir panggilan agen dan saluran kontrol, bukan proses lain yang berjalan sebagai pengguna OS yang sama.
+	External Sources	Sumber Eksternal
+	External Switches	Sakelar Eksternal
+	Allow external network access	Izinkan akses jaringan eksternal
+	Allow external downloads	Izinkan unduhan eksternal
+	Downloads require external network access to be enabled.	Unduhan memerlukan akses jaringan eksternal yang diaktifkan.
+	External Providers	Penyedia Eksternal
+	No external providers are configured.	Tidak ada penyedia eksternal yang dikonfigurasi.
+	External Request Log	Log Permintaan Eksternal
+	Time (UTC)	Waktu (UTC)
+	Target / URL	Tujuan / URL
+	Decision	Keputusan
+	Bytes / Error	Bita / Galat
+	No external requests logged.	Belum ada permintaan eksternal yang dicatat.
+	Refresh Log	Segarkan Log
+	Clear Log	Hapus Log
+	Clear External Request Log	Hapus Log Permintaan Eksternal
+	Delete the external request log and its rotated copies?	Hapus log permintaan eksternal beserta salinan rotasinya?
+	External request log cleared.	Log permintaan eksternal telah dihapus.
+	Fetch helper: available ({path})	Pembantu pengambilan: tersedia ({path})
+	Fetch helper: not installed	Pembantu pengambilan: tidak terpasang
+	Fetch helper: status unavailable	Pembantu pengambilan: status tidak tersedia

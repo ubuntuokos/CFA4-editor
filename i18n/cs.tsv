@@ -6348,3 +6348,24 @@ export.summary	Low	nízká
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Rozsah ochrany: blokuje volání agentů a řídicího kanálu, nikoli jiný proces spuštěný pod stejným uživatelem operačního systému.
+	External Sources	Externí zdroje
+	External Switches	Externí přepínače
+	Allow external network access	Povolit externí síťový přístup
+	Allow external downloads	Povolit externí stahování
+	Downloads require external network access to be enabled.	Stahování vyžaduje povolený externí síťový přístup.
+	External Providers	Externí poskytovatelé
+	No external providers are configured.	Nejsou nakonfigurováni žádní externí poskytovatelé.
+	External Request Log	Protokol externích požadavků
+	Time (UTC)	Čas (UTC)
+	Target / URL	Cíl / URL
+	Decision	Rozhodnutí
+	Bytes / Error	Bajty / Chyba
+	No external requests logged.	Nebyly zaznamenány žádné externí požadavky.
+	Refresh Log	Obnovit protokol
+	Clear Log	Vymazat protokol
+	Clear External Request Log	Vymazat protokol externích požadavků
+	Delete the external request log and its rotated copies?	Smazat protokol externích požadavků a jeho rotované kopie?
+	External request log cleared.	Protokol externích požadavků byl vymazán.
+	Fetch helper: available ({path})	Pomocník stahování: dostupný ({path})
+	Fetch helper: not installed	Pomocník stahování: nenainstalován
+	Fetch helper: status unavailable	Pomocník stahování: stav nedostupný

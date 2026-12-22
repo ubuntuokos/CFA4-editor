@@ -6350,3 +6350,24 @@ export.summary	Low	төмен
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Қорғау ауқымы: агент пен басқару арнасының шақыруларын бұғаттайды, бірақ сол ОЖ пайдаланушысымен істейтін басқа процесті емес.
+	External Sources	Сыртқы көздер
+	External Switches	Сыртқы қосқыштар
+	Allow external network access	Сыртқы желіге қол жеткізуге рұқсат беру
+	Allow external downloads	Сыртқы жүктеулерге рұқсат беру
+	Downloads require external network access to be enabled.	Жүктеулер үшін сыртқы желіге қол жеткізу қосылуы қажет.
+	External Providers	Сыртқы провайдерлер
+	No external providers are configured.	Сыртқы провайдерлер бапталмаған.
+	External Request Log	Сыртқы сұраулар журналы
+	Time (UTC)	Уақыт (UTC)
+	Target / URL	Мақсат / URL
+	Decision	Шешім
+	Bytes / Error	Байттар / Қате
+	No external requests logged.	Сыртқы сұраулар тіркелмеген.
+	Refresh Log	Журналды жаңарту
+	Clear Log	Журналды тазалау
+	Clear External Request Log	Сыртқы сұраулар журналын тазалау
+	Delete the external request log and its rotated copies?	Сыртқы сұраулар журналын және оның ротацияланған көшірмелерін жою керек пе?
+	External request log cleared.	Сыртқы сұраулар журналы тазаланды.
+	Fetch helper: available ({path})	Жүктеу көмекшісі: қолжетімді ({path})
+	Fetch helper: not installed	Жүктеу көмекшісі: орнатылмаған
+	Fetch helper: status unavailable	Жүктеу көмекшісі: күйі қолжетімсіз

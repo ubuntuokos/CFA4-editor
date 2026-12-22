@@ -6350,3 +6350,24 @@ export.summary	Low	madal
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
 	Protection scope: blocks agent and control-channel calls, not another process running as the same OS user.	Kaitse ulatus: blokeerib agendi ja juhtkanali kutsed, kuid mitte sama opsüsteemi kasutajana töötavat teist protsessi.
+	External Sources	Välised allikad
+	External Switches	Välised lülitid
+	Allow external network access	Luba väline võrgupääs
+	Allow external downloads	Luba välised allalaadimised
+	Downloads require external network access to be enabled.	Allalaadimised nõuavad, et väline võrgupääs oleks lubatud.
+	External Providers	Välised teenusepakkujad
+	No external providers are configured.	Ühtegi välist teenusepakkujat pole seadistatud.
+	External Request Log	Väliste päringute logi
+	Time (UTC)	Aeg (UTC)
+	Target / URL	Sihtkoht / URL
+	Decision	Otsus
+	Bytes / Error	Baidid / Viga
+	No external requests logged.	Ühtegi välist päringut pole logitud.
+	Refresh Log	Värskenda logi
+	Clear Log	Tühjenda logi
+	Clear External Request Log	Tühjenda väliste päringute logi
+	Delete the external request log and its rotated copies?	Kas kustutada väliste päringute logi ja selle roteeritud koopiad?
+	External request log cleared.	Väliste päringute logi tühjendati.
+	Fetch helper: available ({path})	Allalaadimise abiprogramm: saadaval ({path})
+	Fetch helper: not installed	Allalaadimise abiprogramm: pole paigaldatud
+	Fetch helper: status unavailable	Allalaadimise abiprogramm: olek pole saadaval
