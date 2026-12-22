@@ -13,6 +13,7 @@ workspace = true
 cfa4-time = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-color = { workspace = true }
+cfa4-camera-core = { workspace = true }
 cfa4-media = { workspace = true }
 log = { workspace = true }
 serde = { workspace = true }
