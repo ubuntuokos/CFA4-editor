@@ -6349,3 +6349,6 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Spectrogram	Spektrogram
+	No audio to show	Ingen lyd at vise
+	Sequence mix	Sekvensmix

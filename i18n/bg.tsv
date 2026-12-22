@@ -6350,3 +6350,6 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	Spectrogram	Спектрограма
+	No audio to show	Няма звук за показване
+	Sequence mix	Микс на секвенцията

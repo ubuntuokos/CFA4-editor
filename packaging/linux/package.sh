@@ -112,7 +112,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
   # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
   # face: YuNet face detection for Auto Reframe (Quick Clip F2); its model is downloaded the same way.
-  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face
+  # neural-voices / silero: Kokoro TTS and Silero VAD in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
+  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).

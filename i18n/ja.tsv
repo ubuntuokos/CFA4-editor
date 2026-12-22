@@ -6356,3 +6356,6 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Spectrogram	スペクトログラム
+	No audio to show	表示する音声がありません
+	Sequence mix	シーケンスミックス

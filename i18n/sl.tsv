@@ -6350,3 +6350,6 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Spectrogram	Spektrogram
+	No audio to show	Ni zvoka za prikaz
+	Sequence mix	Miks sekvence

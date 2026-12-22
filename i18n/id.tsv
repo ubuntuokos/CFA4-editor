@@ -6355,3 +6355,6 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Spectrogram	Spektrogram
+	No audio to show	Tidak ada audio untuk ditampilkan
+	Sequence mix	Campuran sekuens

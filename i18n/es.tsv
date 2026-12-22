@@ -6354,3 +6354,6 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	Spectrogram	Espectrograma
+	No audio to show	No hay audio que mostrar
+	Sequence mix	Mezcla de la secuencia

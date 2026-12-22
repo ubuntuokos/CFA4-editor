@@ -56,7 +56,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 pub const HUMAN_ONLY: &[&str] =
-    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log"];
+    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log", "tts.downloadVoices"];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -4166,6 +4166,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::variants::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::spectrogram::commands());
     v.extend(crate::hte::commands());
     v.extend(crate::keyboard::commands());
     v.extend(crate::project_panel::commands());

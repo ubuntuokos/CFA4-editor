@@ -6330,3 +6330,6 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Spectrogram	Спектрограмма
+	No audio to show	Нет звука для отображения
+	Sequence mix	Микс секвенции

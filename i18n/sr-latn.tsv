@@ -6349,3 +6349,6 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	Spectrogram	Spektrogram
+	No audio to show	Nema zvuka za prikaz
+	Sequence mix	Miks sekvence

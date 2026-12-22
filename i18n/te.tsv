@@ -6310,3 +6310,6 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	Spectrogram	స్పెక్ట్రోగ్రామ్
+	No audio to show	చూపించడానికి ఆడియో లేదు
+	Sequence mix	సీక్వెన్స్ మిక్స్

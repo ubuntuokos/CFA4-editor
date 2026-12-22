@@ -6353,3 +6353,6 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	Spectrogram	Spectrogramme
+	No audio to show	Aucun audio à afficher
+	Sequence mix	Mixage de la séquence

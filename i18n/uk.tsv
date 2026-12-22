@@ -6330,3 +6330,6 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	Spectrogram	Спектрограма
+	No audio to show	Немає звуку для відображення
+	Sequence mix	Мікс секвенції

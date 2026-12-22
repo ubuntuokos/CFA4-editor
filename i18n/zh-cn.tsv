@@ -6346,3 +6346,6 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Spectrogram	频谱图
+	No audio to show	没有可显示的音频
+	Sequence mix	序列混音

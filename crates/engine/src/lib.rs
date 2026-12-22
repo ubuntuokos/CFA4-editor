@@ -130,6 +130,7 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spectrogram;
 pub mod studio;
 pub mod styles;
 pub mod surface_feedback;
@@ -1000,7 +1001,8 @@ impl Session {
     }
 
     /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
-    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
+    /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
         self.execute_unchecked(id, params)
     }
@@ -1891,6 +1893,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spectrogram_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]

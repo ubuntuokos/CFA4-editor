@@ -6350,3 +6350,6 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Spectrogram	სპექტროგრამა
+	No audio to show	საჩვენებელი აუდიო არ არის
+	Sequence mix	სეკვენციის მიქსი

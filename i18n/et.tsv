@@ -6349,3 +6349,6 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	Spectrogram	Spektrogramm
+	No audio to show	Pole heli, mida näidata
+	Sequence mix	Jada miks

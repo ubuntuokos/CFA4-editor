@@ -6346,3 +6346,6 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Spectrogram	頻譜圖
+	No audio to show	沒有可顯示的音訊
+	Sequence mix	序列混音
