@@ -94,6 +94,51 @@ fn camera_delete_resets_active_camera() {
 }
 
 #[test]
+fn camera_exchange_json_and_csv_roundtrip() {
+    let mut s = session();
+    let id = s.execute("camera.set", json!({"camera": camera_json(None, "Rig")})).unwrap()["id"].as_u64().unwrap();
+    for format in ["json", "csv"] {
+        let trip = s.execute("camera.exchange.roundtrip", json!({"format": format})).unwrap();
+        assert_eq!(trip["identical"], true, "{format}: {trip}");
+        assert_eq!(trip["implemented"], true);
+    }
+    let exported = s.execute("camera.exchange.export", json!({"format": "json"})).unwrap();
+    assert_eq!(exported["exported"], true);
+    let doc = exported["document"].as_str().unwrap().to_string();
+    s.execute("camera.delete", json!({"id": id})).unwrap();
+    let imported = s.execute("camera.exchange.import", json!({"format": "json", "document": doc, "replace": true})).unwrap();
+    assert_eq!(imported["imported"], true);
+    let listed = s.execute("camera.list", json!({})).unwrap();
+    assert_eq!(listed["cameras"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn camera_exchange_unsupported_formats_report_and_do_not_change_project() {
+    let mut s = session();
+    s.execute("camera.set", json!({"camera": camera_json(None, "Keep")})).unwrap();
+    let formats = s.execute("camera.exchange.formats", json!({})).unwrap();
+    assert_eq!(formats["formats"].as_array().unwrap().len(), 7);
+    for format in ["usd", "alembic", "fbx", "blender", "nuke"] {
+        let imported = s.execute("camera.exchange.import", json!({"format": format, "document": "payload"})).unwrap();
+        assert_eq!(imported["imported"], false, "{format}");
+        assert!(imported["report"]["entries"].as_array().unwrap().iter().any(|e| e["class"] == "unsupported"), "{imported}");
+        let exported = s.execute("camera.exchange.export", json!({"format": format})).unwrap();
+        assert_eq!(exported["exported"], false, "{format}");
+        assert_eq!(s.project.camera.cameras.len(), 1);
+    }
+}
+
+#[test]
+fn camera_exchange_hostile_document_is_an_error() {
+    let mut s = session();
+    s.execute("camera.set", json!({"camera": camera_json(None, "Keep")})).unwrap();
+    assert!(s.execute("camera.exchange.import", json!({"format": "json", "document": "{"})).is_err());
+    assert!(s.execute("camera.exchange.import", json!({"format": "csv", "document": "nope"})).is_err());
+    assert!(s.execute("camera.exchange.import", json!({"format": "nope", "document": "{}"})).is_err());
+    assert_eq!(s.project.camera.cameras.len(), 1);
+}
+
+#[test]
 fn camera_ids_from_alloc_are_unique_and_monotonic() {
     let mut s = session();
     let a = s.execute("camera.set", json!({"camera": camera_json(None, "A")})).unwrap()["id"].as_u64().unwrap();
