@@ -193,7 +193,7 @@ pub enum DescriptorError {
 }
 
 /// The host of an `https://` URL, with the plan's URL rules applied to the part before the path.
-fn https_host(field: &str, url: &str) -> Result<String, DescriptorError> {
+pub(crate) fn https_host(field: &str, url: &str) -> Result<String, DescriptorError> {
     if url.len() >= 7 && url[..7].eq_ignore_ascii_case("http://") {
         return Err(DescriptorError::Http(field.into()));
     }
@@ -220,7 +220,7 @@ fn https_host(field: &str, url: &str) -> Result<String, DescriptorError> {
 }
 
 /// A plain, lowercase host name with at least one dot; never a wildcard or an IP address.
-fn check_host(field: &str, host: &str) -> Result<(), DescriptorError> {
+pub(crate) fn check_host(field: &str, host: &str) -> Result<(), DescriptorError> {
     if host.contains('*') {
         return Err(DescriptorError::Wildcard(field.into()));
     }
