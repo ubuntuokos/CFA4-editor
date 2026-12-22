@@ -3016,6 +3016,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-secret-broker"
+version = "0.10.0"
+dependencies = [
+ "aes-gcm",
+ "argon2",
+ "chrono",
+ "getrandom 0.4.3",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "zeroize",
+]
+
+[[package]]
+name = "cfa4-secret-broker-bin"
+version = "0.10.0"
+dependencies = [
+ "cfa4-secret-broker",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "zeroize",
+]
+
+[[package]]
 name = "cfa4-sfx"
 version = "0.10.0"
 dependencies = [
