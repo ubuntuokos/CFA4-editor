@@ -11,7 +11,7 @@
 **Platform:** Linux-only, Ubuntu 26.04, `x86_64-unknown-linux-gnu`  
 **Hatókör:** a CFA4 saját belső Adapter Registry specifikációja. Unsloth és külső projektek integrációja **nincs** a hatókörben. Az OxiMedia nem renderelőmotor-jelölt.
 
-Ez a dokumentum a szülőterv 4. fejezetének fejlesztőnek átadható kibontása (szülőterv 12. fejezet: F1-ben létrehozni). Kódot, CI-workflow-t, szabályfájlt és FilmCraft upstream fájlt nem módosít. A „kötelező” szó a későbbi, külön jóváhagyott implementációra vonatkozik.
+Ez a dokumentum a szülőterv 4. fejezetének fejlesztőnek átadható kibontása (szülőterv 12. fejezet: F1-ben létrehozni). Kódot, CI-workflow-t, szabályfájlt és az eredeti upstream tároló fájljait nem módosítja. A „kötelező” szó a későbbi, külön jóváhagyott implementációra vonatkozik.
 
 ---
 
