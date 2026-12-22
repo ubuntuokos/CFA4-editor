@@ -4229,6 +4229,16 @@ export.summary	Low	తక్కువ
 	Clear Legibility Markers	చదవగలత మార్కర్లను తొలగించు
 	Text legibility: no problems found	వచనం చదవగలత: సమస్యలు ఏవీ కనబడలేదు
 	Text legibility: {count} problems marked on the timeline (orange markers)	వచనం చదవగలత: టైమ్‌లైన్‌లో {count} సమస్యలు గుర్తించబడ్డాయి (నారింజ మార్కర్లు)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	నిలువు సింక్ రోల్
+	Rolls per Second	సెకనుకు రోల్‌లు
+	Bar Height	సింక్ పట్టీ ఎత్తు
+	Tear	చీలిక
+	TV Reception	టీవీ రిసెప్షన్
+	Ghost Offset	నీడ చిత్రం ఆఫ్‌సెట్
+	Ghost Strength	నీడ చిత్రం బలం
+	Interference	అంతరాయం
+	Old TV	పాత టీవీ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	బిట్ క్రష్
 	Bits per Channel	ఛానెల్‌కు బిట్‌లు
@@ -4259,6 +4269,17 @@ export.summary	Low	తక్కువ
 	Tiles	టైల్‌లు
 	Band Direction	పట్టీల దిశ
 	Jitter Direction	కంపనం దిశ
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	స్క్రీన్ జంప్
+	Jumps per Second	సెకనుకు జంప్‌లు
+	Wave Jitter	తరంగ కంపనం
+	Line Block	లైన్ బ్లాక్‌లు
+	Band Height	పట్టీ ఎత్తు
+	Analog Noise	అనలాగ్ శబ్దం
+	Digital Stripe	డిజిటల్ చార
+	Density	సాంద్రత
+	Stripe Height	చార ఎత్తు
+	Color Intensity	రంగు తీవ్రత
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	హాఫ్‌టోన్
 	Dither	డిథర్
@@ -4653,6 +4674,13 @@ export.summary	Low	తక్కువ
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	పేజీ {page}: గ్రాఫిక్స్ టెంప్లేట్ “{template}”లో బ్లాక్ మొత్తం వచనానికి ఫీల్డ్ లేదు; మిగిలినది వదిలివేయబడింది
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	పేజీ {page}: టెంప్లేట్ ఫీల్డ్ “{control}” → “{part}” వాడబడదు (అటువంటి వచన నియంత్రణ లేదు, లేదా అది హెడ్, బాడీ లేదా టెయిల్ కాదు)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	పేజీ {page}: శీర్షిక, ప్రారంభ, అధ్యాయ మరియు లోయర్ థర్డ్ పేజీలలో చిత్రాలు వదిలివేయబడతాయి
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	బిట్‌క్రషర్
+	Stutter	తడబాటు
+	Downsample	డౌన్‌శాంపుల్
+	Period	వ్యవధి చక్రం
+	Slice Length	ముక్క పొడవు
+	Probability	సంభావ్యత
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	స్వయంచాలక రంగు
 	Auto Contrast	స్వయంచాలక కాంట్రాస్ట్
@@ -4662,6 +4690,9 @@ export.summary	Low	తక్కువ
 	Black Clip	నలుపు కత్తిరింపు
 	White Clip	తెలుపు కత్తిరింపు
 	Snap Neutral Midtones	మధ్య టోన్లను తటస్థం చేయి
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	కిందికి జరపడం
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	నల్ల పట్టీలు ఉన్న 2.39:1 చిత్రాన్ని ఫ్రేమ్ కిందికి జరుపుతుంది: రెండు నల్ల పట్టీలూ పైన, ఉపశీర్షికలకు చోటు
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% పైన ఎడమ
 	Picture-in-picture: 35 % scale in the upper left	చిత్రంలో చిత్రం: పైన ఎడమవైపు 35 % స్కేల్
@@ -4673,6 +4704,11 @@ export.summary	Low	తక్కువ
 	Split screen: the middle half of the picture fills the left half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ ఎడమ సగాన్ని నింపుతుంది
 	Split Screen Right	విభజిత తెర కుడి
 	Split screen: the middle half of the picture fills the right half of the frame	విభజిత తెర: చిత్రం మధ్య సగం ఫ్రేమ్ కుడి సగాన్ని నింపుతుంది
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ద్వితోన
+	Gradient Map	గ్రేడియంట్ మ్యాప్
+	Night Vision	రాత్రి దృష్టి
+	Midtone Color	మధ్యస్థ టోన్ రంగు
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	స్కాన్‌లైన్ తీవ్రత
@@ -4699,6 +4735,13 @@ export.summary	Low	తక్కువ
 	Lower Threshold	దిగువ పరిమితి
 	Upper Threshold	ఎగువ పరిమితి
 	Ascending	ఆరోహణ
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	నక్షత్ర కిరణాలు
+	Diffraction	వివర్తనం
+	Light Trails	కాంతి జాడలు
+	Trail Length	జాడ పొడవు
+	Neon	నియాన్
+	Hue Drift	వర్ణ ఛాయ మార్పు
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	కాలపరమైన శబ్ద తొలగింపు
 	Frames Each Side	ప్రతి వైపు ఫ్రేమ్‌లు
@@ -4850,6 +4893,11 @@ export.summary	Low	తక్కువ
 	24-bit	24-బిట్
 	32-bit float	32-బిట్ ఫ్లోట్
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	గ్లిచ్ పాప్
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	అనుకూల పదును
+	Limit	పరిమితి
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	డేటామోష్
 	Residual	అవశేషం
@@ -4858,6 +4906,19 @@ export.summary	Low	తక్కువ
 	Encode Resolution	ఎన్‌కోడ్ రిజల్యూషన్
 	Half	సగం
 	Quarter	పావు
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	త్వరిత గ్లిచ్
+	Kaleidoscope Mirror	కాలిడోస్కోప్ అద్దం
+	Glitch Amount	గ్లిచ్ పరిమాణం
+	Channel Shift	ఛానల్ మార్పు
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	టోన్ మ్యాపింగ్
+	Source Peak	మూల శిఖరం
+	Hue Preservation	వర్ణఛాయ సంరక్షణ
+	Highlight Desaturation	హైలైట్ వర్ణ తగ్గింపు
+	BT.2390	BT.2390
+	ACES Filmic	ACES ఫిల్మిక్
+	Soft Filmic	మృదువైన ఫిల్మిక్
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	డేటామోష్ బ్లూమ్
 	Start Time (seconds)	ప్రారంభ సమయం (సెకన్లు)
@@ -5220,6 +5281,8 @@ export.summary	Low	తక్కువ
 	DVD menu	DVD మెనూ
 	Menu title	మెనూ శీర్షిక
 	Chapter menu	అధ్యాయాల మెనూ
+	DVD subtitles	DVD సబ్‌టైటిల్స్
+	Subtitle language (en)	సబ్‌టైటిల్ భాష (en)
 	System	సిస్టమ్
 	Locations	స్థానాలు
 	External Programs	బాహ్య ప్రోగ్రామ్‌లు
@@ -5782,6 +5845,8 @@ export.summary	Low	తక్కువ
 	Quality tuning	నాణ్యత ట్యూనింగ్
 	Lookahead	లుక్‌అహెడ్
 	Unidirectional B-frames	ఏకదిశ B-ఫ్రేమ్‌లు
+	Hierarchical B-frames	శ్రేణి B-ఫ్రేమ్‌లు
+	Temporal filter	కాలిక ఫిల్టర్
 	High quality	అధిక నాణ్యత
 	Ultra high quality	అత్యధిక నాణ్యత
 	Headphone monitor	హెడ్‌ఫోన్ మానిటర్
@@ -5891,3 +5956,357 @@ export.summary	Low	తక్కువ
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP సినిమా హాల్ స్పీకర్లలో ప్లే అవుతుంది: DCP-o-maticకి స్పీకర్ మిక్స్ అందుతుంది.
 # F10-C19b: media layer
 	New Media Layer	కొత్త మీడియా లేయర్
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D మౌస్
+	Adapter: {adapter}	అడాప్టర్: {adapter}
+	All statuses	అన్ని స్థితులు
+	All types	అన్ని రకాలు
+	All vendors	అన్ని తయారీదారులు
+	Best effort	సాధ్యమైనంత వరకు
+	Blocked: see the reason above.	నిరోధించబడింది: పై కారణాన్ని చూడండి.
+	Blocked: {reason}	నిరోధించబడింది: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	అనుకూలత
+	Connection	కనెక్షన్
+	Control surface	కంట్రోల్ సర్ఫేస్
+	Controller Devices	కంట్రోలర్ పరికరాలు
+	Controller Devices…	కంట్రోలర్ పరికరాలు…
+	Dial / key pad	డయల్ / కీ ప్యాడ్
+	In use by another program	మరొక ప్రోగ్రామ్ వాడుతోంది
+	Indirect (system driver)	పరోక్షం (సిస్టమ్ డ్రైవర్)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD కీ ప్యాడ్
+	Last test	చివరి పరీక్ష
+	Loading the device catalogue…	పరికరాల కేటలాగ్‌ను లోడ్ చేస్తోంది…
+	Model dependent	మోడల్‌పై ఆధారపడి ఉంటుంది
+	Network controller	నెట్‌వర్క్ కంట్రోలర్
+	No feature is listed for this model yet.	ఈ మోడల్‌కు ఇంకా ఏ ఫీచర్ జాబితా చేయబడలేదు.
+	No hardware test report yet.	ఇంకా హార్డ్‌వేర్ పరీక్ష నివేదిక లేదు.
+	Only part of it is verified by a hardware test report.	దానిలో కొంత భాగాన్ని మాత్రమే హార్డ్‌వేర్ పరీక్ష నివేదిక ధృవీకరిస్తోంది.
+	Partial	పాక్షికం
+	Partially verified	పాక్షికంగా ధృవీకరించబడింది
+	Pedal	పెడల్
+	Phase	దశ
+	Planned	ప్రణాళికలో ఉంది
+	Re-verification needed: the report is for another adapter version.	మళ్లీ ధృవీకరణ అవసరం: నివేదిక మరొక అడాప్టర్ వెర్షన్‌కు సంబంధించినది.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	చదవడానికి మాత్రమే: CFA4 ప్లాన్ చేసే లేదా సపోర్ట్ చేసే ప్రతి పరికరం, కనెక్ట్ చేసినా చేయకపోయినా. స్థితి హార్డ్‌వేర్ పరీక్ష నివేదికల నుండి లెక్కించబడుతుంది.
+	Reason	కారణం
+	Search by name…	పేరుతో వెతకండి…
+	Status: {status} · Goal: {goal}	స్థితి: {status} · లక్ష్యం: {goal}
+	The adapter does not offer this feature.	అడాప్టర్ ఈ ఫీచర్‌ను అందించదు.
+	The device catalogue could not be read: {error}	పరికరాల కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు: {error}
+	This engine does not offer the device catalogue.	ఈ ఇంజిన్ పరికరాల కేటలాగ్‌ను అందించదు.
+	USB	USB
+	Unavailable	అందుబాటులో లేదు
+	Unsupported	మద్దతు లేదు
+	Verified	ధృవీకరించబడింది
+	Verified with firmware {firmware}.	ఫర్మ్‌వేర్ {firmware}తో ధృవీకరించబడింది.
+	Virtual device	వర్చువల్ పరికరం
+	none yet	ఇంకా లేదు
+	{shown} of {total} device(s)	{total}లో {shown} పరికరాలు
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	సర్టిఫికెట్ గొలుసులు
+	Signer	సంతకందారు
+	Intermediate	మధ్యంతర
+	Root	మూలం
+	Valid until	చెల్లుబాటు వరకు
+	Thumbprint	వేలిముద్ర
+	Edit rate	ఎడిటింగ్ రేటు
+	Aspect ratio	కారక నిష్పత్తి
+	Encrypted	ఎన్‌క్రిప్ట్ చేయబడింది
+	Signature verifies	సంతకం చెల్లుతుంది
+	Signature does not verify: {error}	సంతకం చెల్లదు: {error}
+	Chain problem: {error}	గొలుసు సమస్య: {error}
+	Issuer	జారీ చేసినవారు
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	అనుమాన రన్‌టైమ్
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	ప్రయోగాత్మకం, నిపుణుల కోసం మాత్రమే. ఇది ఈ కంప్యూటర్‌లో మూడవ పక్షానికి చెందిన స్థానిక అనుమాన ఇంజిన్‌ను ప్రారంభిస్తుంది. మెమరీ, డిస్క్ స్థలం మరియు భద్రతకు దీని అర్థం ఏమిటో మీకు తెలిస్తేనే దీన్ని ఉపయోగించండి.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	స్థితి: ఇన్‌స్టాల్ చేయలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది, ఇక్కడి నుండి దీన్ని ఇంకా ఆన్ చేయలేరు.
+	Enable the local inference runtime	స్థానిక అనుమాన రన్‌టైమ్‌ను ప్రారంభించండి
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	ప్రయోగాత్మకం, ధృవీకరించలేదు: టెక్స్ట్ ఉత్పత్తి, చాట్, చిత్ర అవగాహన, నిర్మాణాత్మక వెలికితీత.
+	Not available: embeddings, audio and video.	అందుబాటులో లేదు: ఎంబెడ్డింగ్‌లు, ఆడియో మరియు వీడియో.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ఇంజిన్ ప్రత్యేక ప్రక్రియగా నడుస్తుంది, ఈ కంప్యూటర్‌లో ఈ అప్లికేషన్ మాత్రమే దాన్ని చేరుకోగలదు. నడుస్తున్నప్పుడు దానికి నెట్‌వర్క్ యాక్సెస్ ఉండదు, టెలిమెట్రీ పంపదు, మోడళ్లను డౌన్‌లోడ్ చేయదు. మీరే అందించిన మోడల్ ఫైళ్లు మాత్రమే ఉపయోగించబడతాయి.
+	Models are managed in the Model Manager, not here.	మోడళ్లను ఇక్కడ కాకుండా మోడల్ మేనేజర్‌లో నిర్వహించండి.
+# F10-C19c: layer groups
+	Stagger	అంచెల ఆలస్యం
+	Choose…	ఎంచుకోండి…
+	File:	ఫైల్:
+	Item:	అంశం:
+	Importing…	దిగుమతి అవుతోంది…
+	Import External File	బాహ్య ఫైల్‌ను దిగుమతి చేయండి
+	Import External File…	బాహ్య ఫైల్‌ను దిగుమతి చేయండి…
+	Show origins	మూలాలను చూపించు
+	HLS ABR ladder	HLS ABR నిచ్చెన
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming నిచ్చెన: H.264 1080p, 720p, 480p మరియు 360p (6, 3, 1.5 మరియు 0.8 Mbps), AAC 160 kbps, 6 సెకన్ల సెగ్మెంట్లు; సీక్వెన్స్ కంటే ఎత్తైన వెర్షన్లు వదిలివేయబడతాయి
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	పూర్తి స్క్రీన్ ప్లేబ్యాక్ డిస్‌ప్లే
+	Warn when free space is below	ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించు
+	When a camera card is inserted	కెమెరా కార్డ్ చొప్పించినప్పుడు
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	తెలుపు, అంచుతో
+	White on a dark box	ముదురు పెట్టెపై తెలుపు
+	Yellow, outlined	పసుపు, అంచుతో
+	Make Captions	క్యాప్షన్‌లు సృష్టించు
+	Transcribing…	ట్రాన్స్‌క్రైబ్ చేస్తోంది…
+	{count} captions	క్యాప్షన్‌లు: {count}
+	No captions yet	ఇంకా క్యాప్షన్‌లు లేవు
+	Make Quick Clip Captions	త్వరిత క్లిప్ క్యాప్షన్‌లు సృష్టించు
+	Quick Clip Caption Style	త్వరిత క్లిప్ క్యాప్షన్ శైలి
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD వేగవంతం: ఈ GPUతో అందుబాటులో ఉంది (ప్రయోగాత్మకం)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD వేగవంతం: CPU మాత్రమే (ROCm రన్‌టైమ్ ఉపయోగించలేము)
+	ROCm runtime: {version}	ROCm రన్‌టైమ్: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	స్థితి: ఇన్‌స్టాల్ కాలేదు. రన్‌టైమ్ ఆఫ్‌లో ఉంది.
+	Status: installed and off.	స్థితి: ఇన్‌స్టాల్ చేయబడింది, ఆఫ్‌లో ఉంది.
+	Status: running.	స్థితి: నడుస్తోంది.
+	I understand the warning above and want to use the runtime.	పై హెచ్చరికను అర్థం చేసుకున్నాను, రన్‌టైమ్‌ను ఉపయోగించాలనుకుంటున్నాను.
+	No sound folder	ధ్వనుల ఫోల్డర్ లేదు
+	Search sounds	ధ్వనులను వెతకండి
+	Place at playhead	ప్లేహెడ్ వద్ద ఉంచండి
+	{n} sounds loaded.	{n} ధ్వనులు లోడ్ అయ్యాయి.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ధ్వనులు తిరస్కరించబడ్డాయి (మొదటిది: {id}: {reason}).
+	{n} sounds	{n} ధ్వనులు
+	Licence: {spdx}	లైసెన్స్: {spdx}
+	Source: {source}	మూలం: {source}
+	Credit: {credit}	క్రెడిట్: {credit}
+	Sound Effects	సౌండ్ ఎఫెక్ట్స్
+	No style folder	శైలుల ఫోల్డర్ లేదు
+	No style	శైలి లేదు
+	Open styles…	శైలులను తెరవండి…
+	{n} styles loaded.	{n} శైలులు లోడ్ అయ్యాయి.
+	{n} styles were refused (first: {folder}: {message}).	{n} శైలులు తిరస్కరించబడ్డాయి (మొదటిది: {folder}: {message}).
+	Roles: {roles}	పాత్రలు: {roles}
+	Stream Copy	స్ట్రీమ్ కాపీ
+	Stream Copy failed.	స్ట్రీమ్ కాపీ విఫలమైంది.
+	Bit-exact	బిట్-ఖచ్చితమైన
+	Compatible	అనుకూలమైన
+	MPEG-TS profile	MPEG-TS ప్రొఫైల్
+	Preserve	నిలుపు
+	Verify	ధృవీకరించు
+	Copying…	కాపీ చేస్తోంది…
+	Cancelling…	రద్దు చేస్తోంది…
+	Guarantee	హామీ
+	Multiplex	మల్టీప్లెక్స్
+	Service name	సేవ పేరు
+	Service provider	సేవ ప్రదాత
+	Timestamps	టైమ్‌స్టాంపులు
+	Allow this external request?	ఈ బాహ్య అభ్యర్థనను అనుమతించాలా?
+	Provider	ప్రొవైడర్
+	Purpose	ఉద్దేశ్యం
+	Address called	పిలిచే చిరునామా
+	Host	హోస్ట్
+	Leaves this computer	ఈ కంప్యూటర్ నుండి బయటకు వెళ్లేవి
+	Size limit	పరిమాణ పరిమితి
+	Size reported	నివేదించిన పరిమాణం
+	Terms	నిబంధనలు
+	Target	గమ్యం
+	Only project metadata	ప్రాజెక్ట్ మెటాడేటా మాత్రమే
+	File: {path}	ఫైల్: {path}
+	Metadata (oEmbed)	మెటాడేటా (oEmbed)
+	Size check	పరిమాణ తనిఖీ
+	I allow this one request	ఈ ఒక్క అభ్యర్థనను అనుమతిస్తున్నాను
+	Approval is not connected yet; nothing is sent.	ఆమోదం ఇంకా అనుసంధానించబడలేదు; ఏదీ పంపబడదు.
+	The called address, with the video address inside it	పిలిచే చిరునామా, అందులో వీడియో చిరునామాతో సహా
+	This computer's IP address	ఈ కంప్యూటర్ యొక్క IP చిరునామా
+	The program name (User-Agent: CFA4)	ప్రోగ్రామ్ పేరు (User-Agent: CFA4)
+	Object View	ఆబ్జెక్ట్ వ్యూ
+	{objects} objects, {beds} bed channels	{objects} ఆబ్జెక్ట్‌లు, {beds} బెడ్ ఛానెల్‌లు
+	Mask Reveal	మాస్క్ వెల్లడి
+	Start Size	ప్రారంభ పరిమాణం
+	Expansion	విస్తరణ
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	విషయం
+	Saliency	ప్రాముఖ్యత
+	Face	ముఖం
+	Largest	అతిపెద్దది
+	Leftmost	అత్యంత ఎడమ
+	Rightmost	అత్యంత కుడి
+	Custom Aspect	అనుకూల నిష్పత్తి
+	Quick Clip Split Screen	త్వరిత క్లిప్ విభజిత తెర
+	Follow faces	ముఖాలను అనుసరించు
+	Auto Reframe keeps a face in the picture instead of the busiest area	ఆటో రీఫ్రేమ్ అత్యంత హడావిడి ప్రాంతం బదులు ఒక ముఖాన్ని చిత్రంలో ఉంచుతుంది
+	Top and bottom	పైన మరియు కింద
+	Split Screen	విభజిత తెర
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	రెండు భాగాల్లో ఇద్దరు వక్తలు: ఎంచుకున్న క్లిప్ (ఇద్దరి షాట్) లేదా ప్లేహెడ్ కింద ఉన్న క్లిప్
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	ఈ బిల్డ్‌లో ముఖ గుర్తింపు లేదు: ఆటో రీఫ్రేమ్ అత్యంత హడావిడి ప్రాంతాన్ని అనుసరిస్తుంది
+	Face model	ముఖ మోడల్
+	Download the face model	ముఖ మోడల్‌ను డౌన్‌లోడ్ చేయి
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	ముఖ మోడల్ ({kb} KB, {licence}) డౌన్‌లోడ్ కాలేదు: లైసెన్స్ చదివి, అంగీకరించి, డౌన్‌లోడ్ చేయండి.
+	Downloading the face model…	ముఖ మోడల్ డౌన్‌లోడ్ అవుతోంది…
+	The face model was downloaded.	ముఖ మోడల్ డౌన్‌లోడ్ అయింది.
+	Template tracker	టెంప్లేట్ ట్రాకర్
+	Production Board	ప్రొడక్షన్ బోర్డ్
+	Ready for approval	ఆమోదానికి సిద్ధం
+	Not ready for approval: {reason}	ఆమోదానికి సిద్ధంగా లేదు: {reason}
+	Text Reveal	టెక్స్ట్ వెల్లడి
+	Bold	బోల్డ్
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	పొడవుకు దగ్గరగా
+	whole sentences	పూర్తి వాక్యాలు
+	few pauses	తక్కువ విరామాలు
+	lively	ఉత్సాహంగా
+	keywords	కీలక పదాలు
+	Keywords (optional)	కీలక పదాలు (ఐచ్ఛికం)
+	Find Clips	క్లిప్‌లను కనుగొను
+	Find stretches of this length in what is said (transcribes the clip first)	చెప్పిన దానిలో ఈ పొడవు గల భాగాలను వెతుకుతుంది (ముందుగా క్లిప్‌ను లిప్యంతరీకరిస్తుంది)
+	Clip Suggestions	క్లిప్ సూచనలు
+	Play	ప్లే చేయి
+	Use This Clip	ఈ క్లిప్‌ను ఉపయోగించు
+	Keep only this stretch of the quick clip (Undo brings the rest back)	త్వరిత క్లిప్‌లో ఈ భాగాన్ని మాత్రమే ఉంచు (రద్దు చేయడం మిగతాది తిరిగి తెస్తుంది)
+	{count} suggestions	{count} సూచనలు
+	No stretch of this length was found: try another length	ఈ పొడవు గల భాగం కనబడలేదు: వేరే పొడవు ప్రయత్నించండి
+	Looking for clips…	క్లిప్‌ల కోసం వెతుకుతోంది…
+	Clip kept. Undo brings the whole video back.	క్లిప్ ఉంచబడింది. రద్దు చేయడం మొత్తం వీడియోను తిరిగి తెస్తుంది.
+	The clip changed: find clips again	క్లిప్ మారింది: మళ్లీ క్లిప్‌లను వెతకండి
+	Suggest Quick Clips	త్వరిత క్లిప్‌లను సూచించు
+	Use Clip Suggestion	క్లిప్ సూచనను ఉపయోగించు
+	Expressions…	వ్యక్తీకరణలు…
+	Functions:	ఫంక్షన్లు:
+	Run on a volume…	వాల్యూమ్‌పై అమలు చేయండి…
+	This machine trusts this source.	ఈ యంత్రం ఈ మూలాన్ని విశ్వసిస్తుంది.
+	This machine does not trust this source yet: it cannot be run here.	ఈ యంత్రం ఈ మూలాన్ని ఇంకా విశ్వసించదు: ఇక్కడ అమలు చేయలేరు.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	ప్యాకేజీ వ్రాయబడింది: {path} ({files} ఫైళ్లు). CFA4 దీన్ని ఎక్కడికీ పంపదు.
+	CFA4 editor	CFA4 ఎడిటర్
+	Collecting…	సేకరిస్తోంది…
+	Component	భాగం
+	Copied.	కాపీ చేయబడింది.
+	Create Diagnostics Bundle…	డయాగ్నోస్టిక్ ప్యాకేజీని సృష్టించండి…
+	Log folder: {path}	లాగ్ ఫోల్డర్: {path}
+	Open Log Folder	లాగ్ ఫోల్డర్‌ను తెరవండి
+	The bundle could not be written: {message}	ప్యాకేజీని వ్రాయలేకపోయింది: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	ఈ CFA4 నడిచే ప్రోగ్రామ్‌లు మరియు లైబ్రరీల వెర్షన్‌లు. వాటిని బగ్ రిపోర్ట్‌లో కాపీ చేయండి.
+	Versions	వెర్షన్‌లు
+	not found on this computer	ఈ కంప్యూటర్‌లో కనుగొనబడలేదు
+	not known	తెలియదు
+	not part of this build	ఈ బిల్డ్‌లో భాగం కాదు
+	Logs and Diagnostics	లాగ్‌లు మరియు డయాగ్నోస్టిక్స్
+	Log level	లాగ్ స్థాయి
+	Information	సమాచారం
+	Debugging	డీబగ్గింగ్
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ఇంజిన్ తన లాగ్‌ను డేటా డైరెక్టరీలోని Logs ఫోల్డర్‌లో రోజుకు ఒక ఫైల్‌గా వ్రాస్తుంది, 14 రోజులు ఉంచబడుతుంది. RUST_LOG ఎన్విరాన్‌మెంట్ వేరియబుల్ సెట్ చేయబడితే, ఈ స్థాయిని అధిగమిస్తుంది.
+	Layer	లేయర్
+	Lock	లాక్
+	Needs review	సమీక్ష అవసరం
+	Needs fix	సరిదిద్దాలి
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	సూచన నుండి టెంప్లేట్…
+	A video's shots and beats become a skeleton; then give each shot your own picture	వీడియో యొక్క షాట్‌లు మరియు బీట్‌లు అస్థిపంజరంగా మారతాయి; తర్వాత ప్రతి షాట్‌కు మీ స్వంత చిత్రం ఇవ్వండి
+	Replace Shot…	షాట్‌ను మార్చు…
+	The chosen shot takes your picture and keeps its place and length	ఎంచుకున్న షాట్ మీ చిత్రాన్ని తీసుకుంటుంది, దాని స్థానం మరియు పొడవు అలాగే ఉంటాయి
+	Finding the reference's shots…	సూచన షాట్‌ల కోసం వెతుకుతోంది…
+	{count} shots found: choose a shot, then Replace Shot…	{count} షాట్‌లు కనబడ్డాయి: ఒక షాట్‌ను ఎంచుకుని, షాట్‌ను మార్చు…
+	Quick Clip Template from Reference…	సూచన నుండి త్వరిత క్లిప్ టెంప్లేట్…
+	Replace Quick Clip Shot…	త్వరిత క్లిప్ షాట్‌ను మార్చు…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	పేజీ {page}: ట్రాన్సిషన్ “{name}”కు “{param}” పరామితి లేదు; అది వదిలేయబడింది
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	పేజీ {page}: ట్రాన్సిషన్ “{name}”: “{param}” విలువ “{value}” కాకూడదు; డిఫాల్ట్ విలువే ఉంటుంది
+	page {page}: transition “{name}”: only the first {count} parameters are read	పేజీ {page}: ట్రాన్సిషన్ “{name}”: మొదటి {count} పరామితులు మాత్రమే చదవబడతాయి
+	Mask feather	మాస్క్ ఫెదర్
+	Mask opacity	మాస్క్ అపారదర్శకత
+	Mask expansion	మాస్క్ విస్తరణ
+	Background Blur	నేపథ్య బ్లర్
+	Matte Layer	మాస్క్ లేయర్
+	Matte From	మాస్క్ మూలం
+	Matte Feather	మాస్క్ మృదువుగా చేయడం
+	Stretch Matte to Fit	మాస్క్‌ను సరిపోయేలా సాగదీయండి
+	Invert Matte	మాస్క్ తిరగేయండి
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	చిన్న వీడియో తయారీ
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt ఎడిటర్ యొక్క త్వరిత మోడ్‌తో ఒకే విండోలో చిన్న నిలువు వీడియోను తయారు చేయండి
+	DIF stream	DIF స్ట్రీమ్
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	పాస్‌వర్డ్‌తో రక్షించండి
+	Repeat the password	పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	మరచిపోయిన పాస్‌వర్డ్‌ను తిరిగి పొందలేరు. రక్షిత ఫైల్‌ను CFA4 మాత్రమే తెరుస్తుంది.
+	Short password: use at least 12 characters.	చిన్న పాస్‌వర్డ్: కనీసం 12 అక్షరాలు ఉపయోగించండి.
+	Enter a password.	పాస్‌వర్డ్ నమోదు చేయండి.
+	The passwords do not match.	పాస్‌వర్డ్‌లు సరిపోలడం లేదు.
+	Import pack…	ప్యాక్ దిగుమతి చేయండి…
+	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
+	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.
+	Background Replace	నేపథ్య భర్తీ
+	Replacement Layer	భర్తీ లేయర్
+	ADM file:	ADM file:
+	Choose an output file other than the source.	Choose an output file other than the source.
+	Choose two different tracks.	Choose two different tracks.
+	First track:	First track:
+	Objects (track: UID, format, pack):	Objects (track: UID, format, pack):
+	Output file:	Output file:
+	Second track:	Second track:
+	Swap ADM Tracks	Swap ADM Tracks
+	Swap ADM Tracks…	Swap ADM Tracks…
+	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
+	{n} tracks, {m} objects	{n} tracks, {m} objects
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	ఉపశీర్షికలు సక్రియ సీక్వెన్స్‌కు వెళ్తాయి. ట్రాన్స్‌క్రిప్ట్ లేదా oEmbed ఫైల్‌కు ఒక అంశం అవసరం.
+	Imported ({provider}).	దిగుమతి చేయబడింది ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (అంశం {item}): {provider}, సవరణ {revision}, {file}
+	Add to selection	ఎంపికకు జోడించు
+	Area selection	ప్రాంత ఎంపిక
+	Combination	కలయిక
+	Deselect	ఎంపికను తొలగించు
+	Multi-button gesture	బహుళ-బటన్ సంజ్ఞ
+	On release	విడుదల చేసినప్పుడు
+	Rocker	రాకర్ సంజ్ఞ
+	Wheel	చక్రం
+	Wheel down	చక్రం క్రిందికి
+	Wheel left	చక్రం ఎడమకు
+	Wheel right	చక్రం కుడికి
+	Wheel up	చక్రం పైకి
+	after {gesture}	{gesture} తర్వాత
+	area	ప్రాంతం
+	gesture	సంజ్ఞ
+	rocker	రాకర్
+	selection	ఎంపిక
+	Goal	లక్ష్యం
+	(start of the plan)	(ప్రణాళిక ప్రారంభం)
+	3D (ST 429-10)	స్టీరియోస్కోపిక్ 3D (ST 429-10)
+	Acceptance criteria	అంగీకార ప్రమాణాలు
+	Add to favourites	ఇష్టమైన వాటికి జోడించు
+	Agent	ఏజెంట్
+	All motion	అన్ని కదలికలు
+	All origins	అన్ని మూలాలు
+	All recipes	అన్ని రెసిపీలు
+	Anchor X	యాంకర్ X
+	Anchor Y	యాంకర్ Y
+	Apply Effect	ఎఫెక్ట్ వర్తింపజేయి
+	Caution	జాగ్రత్త
+	Certificates	ధృవపత్రాలు
+	Changes requested	మార్పులు కోరబడ్డాయి
+	Completed	పూర్తయింది
+	Content hash: {hash}	కంటెంట్ హ్యాష్: {hash}
+	Dependencies	ఆధారితాలు
+	Exclusions	మినహాయింపులు
+	Executing	అమలవుతోంది
+	Execution authorized	అమలుకు అనుమతి ఉంది
+	Expected output	ఆశించిన అవుట్‌పుట్
+	Favourites	ఇష్టమైనవి
+	HTML (shown as text, not run):	HTML (టెక్స్ట్‌గా చూపబడుతుంది, అమలు కాదు):
+	Import Report	దిగుమతి నివేదిక
+	Important	ముఖ్యమైనది
+	Imported	దిగుమతి చేసినవి
+	Mine	నావి
+	Motion blur	మోషన్ బ్లర్
+	Motion blur angle	మోషన్ బ్లర్ కోణం
+	No plans yet.	ఇంకా ప్రణాళికలు లేవు.
+	Not carried into the exported file:	ఎగుమతి చేసిన ఫైల్‌లోకి చేర్చబడనివి:
+	Nothing was changed: the clip keeps its keyframes.	ఏమీ మార్చబడలేదు: క్లిప్ తన కీఫ్రేమ్‌లను అలాగే ఉంచుతుంది.
+	Own	స్వంతం
+	Plan Review	ప్రణాళిక సమీక్ష
+	Plan scope	ప్రణాళిక పరిధి
+	Plans are not available: {why}	ప్రణాళికలు అందుబాటులో లేవు: {why}
+	Recently used	ఇటీవల ఉపయోగించినవి
+	Remove from favourites	ఇష్టమైన వాటి నుండి తీసివేయి
+	Replace keyframes	కీఫ్రేమ్‌లను భర్తీ చేయి
+	Risks	ప్రమాదాలు
+	Session	సెషన్
+	Show report	నివేదిక చూపు
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	ఈ రెసిపీ యానిమేట్ చేసే చోట క్లిప్‌కు ఇప్పటికే కీఫ్రేమ్‌లు ఉన్నాయి. వాటిని రెసిపీ కీఫ్రేమ్‌లతో భర్తీ చేయాలా? ఒకసారి రద్దు చేస్తే అవి తిరిగి వస్తాయి.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	ఫలితం మూల ప్రోగ్రామ్ అవుట్‌పుట్‌తో పూర్తిగా సమానంగా లేదు: {unsupported} అంశాలు దిగుమతి కాలేదు మరియు {converted} అంశాలు సుమారుగా మార్చబడ్డాయి.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	ఈ ప్రాజెక్ట్‌లో 3D ఆస్తులు లేవు. glTF, GLB, OBJ లేదా STL ఫైల్‌ను దిగుమతి చేయండి.
+	Tip	చిట్కా
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
+	{n} plans	{n} ప్రణాళికలు
+	Silence	నిశ్శబ్దం

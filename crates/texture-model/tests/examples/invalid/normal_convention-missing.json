@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "material_id": "paving-stones-141",
+  "texture_set_id": "paving-stones-141.1k",
+  "source_assets": [
+    {
+      "asset_id": "color",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "asset_id": "normal",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "asset_id": "rough",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "channel_semantics": [
+    {
+      "semantic": "base_color",
+      "source_index": 0,
+      "source_channel": 0,
+      "color_space": "srgb"
+    },
+    {
+      "semantic": "normal",
+      "source_index": 1,
+      "source_channel": 0,
+      "color_space": "linear"
+    },
+    {
+      "semantic": "roughness",
+      "source_index": 2,
+      "source_channel": 0,
+      "color_space": "linear"
+    }
+  ],
+  "dimensions": {
+    "width": 1024,
+    "height": 1024
+  },
+  "mip_policy": {
+    "mode": "full"
+  },
+  "alpha_mode": "none",
+  "normal_map_convention": "not_applicable",
+  "backend_id": "ktx2-uastc",
+  "backend_kind": "conventional",
+  "backend_version": "ktx 5.0-7078dfd",
+  "encoder_parameters": {
+    "encode": "uastc",
+    "zstd": 18,
+    "quality": "medium",
+    "rdo": false
+  },
+  "payload_uri": "materials/paving-stones-141/color.ktx2",
+  "payload_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "runtime_requirements": {
+    "decode_mode": "load_time",
+    "gpu_features": []
+  },
+  "fallback_variants": [],
+  "quality_metrics": {
+    "payload_bytes": 1027694,
+    "channels": {
+      "base_color": {
+        "psnr_db": 41.5,
+        "ssim": 0.98
+      }
+    }
+  },
+  "provenance": {
+    "tool": "cfa4-texture-host 0.1",
+    "created_unix_s": 1797800000
+  }
+}

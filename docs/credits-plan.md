@@ -370,7 +370,7 @@ renderelőjében, Chrome nélkül, a stáblistában, a címekben és az élő gr
 - **Elem:** új grafikus réteg (vonalrajzos figura vagy jelenet paraméterekkel), a grafikus klipek
   közös renderelőjével; a stáblista oldalstílusa háttérként vagy rétegként használhatja.
 - **Vezérlés:** motorparancsok és Qt6-felület, mint minden grafikánál.
-- **Ütemezés:** a jövő évi kiadás.
+- **Ütemezés:** a jövő évi kiadás; az L0–L2 a tulajdonos döntésére előrehozva, 2026 decemberétől (a terv v1.3, D7).
 - **Részletes terv:** [`CFA4-LINEART-001`](plans/CFA4-LINEART-001.md) (D1–D7 eldöntve, a
   tulajdonos jóváhagyásával).
 
@@ -463,7 +463,7 @@ A melléklet 0.3 pontja szerint, négy egymás utáni PR-ban (C18a–C18d), fris
   *Mask with Layer* nem kapott stílusmezőt: egy stáblistaoldalon a szöveg maszkként a többi
   blokkot takarná el.
 
-### C19 – Mozgás és kompozíció (CFA4-TITLE-CREDITS-001 2.1 C, D, TC-F2) – **FOLYAMATBAN (2026-12-08)**
+### C19 – Mozgás és kompozíció (CFA4-TITLE-CREDITS-001 2.1 C, D, TC-F2) – **KÉSZ (2026-12-13)**
 
 A C18 mintájára egymás utáni PR-okban, friss main-ből: C19a keverési módok, C19b médiaréteg,
 C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
@@ -483,6 +483,64 @@ C19c rétegcsoportok közös animációja, C19d 2.5D kamera.
   sablon esetén a réteg üres. Lejátszás, export és a GPU-út ugyanazt a képet kapja. Parancs:
   `graphics.newMedia` (alapból a Project panelen kijelölt elem). Qt6: *Media* szakasz és
   *New Media Layer* gomb az Essential Graphics panelen; az új szöveg mind a 32 katalógusban.
+- **C19c – rétegcsoportok közös animációja és szinkronja – KÉSZ (2026-12-12):** új rétegtípus
+  (`graphic_group`), amely maga nem rajzol: a tagjai (`layer.group` = a csoport uid-ja) vele
+  együtt mozognak, fordulnak, méreteződnek, halványulnak és rejtőznek. Szinkron: *Stagger*
+  (másodperc tagonként) és *Order* (Forward / Backward / From Center / Random): a `k`-adik tag
+  `k` × Stagger késéssel kapja a saját kulcsképkockáit és szövegeffektjét. Csoport nem kerül
+  csoportba; elveszett csoport tagja változatlanul látszik. A tagok saját sorrendje, maszkja és
+  keverési módja megmarad; gördülésnél a csoport a tagokkal együtt halad. Parancsok:
+  `graphics.group`, `graphics.ungroup` (egy-egy visszavonási lépés). Qt6: *Group* / *Ungroup*
+  gomb, behúzott tagok a rétegek listájában, *Group* szakasz (Stagger, Order); az új „Stagger”
+  szöveg mind a 32 katalógusban.
+- **C19d – 2.5D kamera – KÉSZ (2026-12-13):** minden rétegnek *Depth* tulajdonsága van, és a
+  grafikának lehet egy kameraréteg (`graphic_camera`, maga nem rajzol): *Position* (amit néz, a
+  kép közepén), *Rotation* (dőlés), *Z Position* (közelítés), *Perspective Distance*; mind
+  kulcsképkockázható, így kamerapálya rajzolható. A `z` mélységű réteg `Perspective Distance + z −
+  Z Position` távolságra van, és ezzel arányosan kicsinyedik vagy nő, ezért pásztázáskor a közeli
+  rétegek többet mozdulnak (parallaxis); a kamera mögötti réteg nem látszik. A rétegek sorrendje,
+  maszkja és keverési módja marad (nincs mélység szerinti rendezés); a csoport mélysége a tagokra
+  hat. A teljes 3D jelenet továbbra is a `VISION.md` 8. pontjának nyitott döntése. Parancs:
+  `graphics.newCamera`. Qt6: *Camera* gomb és szakasz, *Depth* sor; új szöveg nem kellett. **A C19
+  ezzel kész.**
+
+### C20 – Átmenetek (CFA4-TITLE-CREDITS-001 2.1 F, TC-F2) – kész
+
+A közös átmenet-rendszerben (az idővonalon külön szerkeszthető objektum) a fény- (*Flash*,
+*Flare*, *Light Leak*, *Glow*…), elmosásos (*Blur Dissolve*, *Zoom Blur*, *Directional Blur*…) és
+kameramozgásos (*Motion Camera*, *Cross Zoom*) átmenet már megvan; a C20 a hiányzókat adja hozzá,
+egymás utáni PR-okban, friss main-ből: C20a maszkos átmenet, C20b tipográfiai átmenet (begépelt
+szöveg), C20c az átmenetek a stáblista-oldalstílusból.
+
+- **C20a – maszkos átmenet:** új átmenet (*Mask Reveal*, `mask_reveal`, a *Wipe* mappában): az
+  átmenetnek saját maszkja van (ellipszis, téglalap vagy a Program monitoron szerkesztett útvonal,
+  sorozatpixelben), a B kép ebben jelenik meg, és a maszk a középpontja körül nő, amíg a képet be
+  nem fedi. *Start Size* > 0: a rajzolt méret adott részéről indul (B előbb abban tűnik fel);
+  fordított maszk: a kép széleitől zár a maszk felé; a maszk *Feather* és *Expansion* értéke, a
+  szegély és az élsimítás hat. A maszk nem animált (az átmenet animálja), nem követhető, objektumból
+  nem vágható. Parancsok: `masks.*` `transition` címzéssel (`add`, `select`, `set`, `remove`,
+  `list`, a csúcs- és mozgatóparancsok), `transitions.inspect` `takesMasks` / `masks`. Qt6: az
+  átmenet Effect Controls nézetében *Mask* sor (ellipszis / téglalap), maszkonként kijelölés a
+  Program monitorhoz, *Inverted*, *Feather*, *Expansion*, törlés; új szöveg: *Mask Reveal*, *Start
+  Size*, *Expansion* (32 katalógus).
+- **C20b – tipográfiai átmenet:** új átmenet (*Text Reveal*, `text_reveal`, a *Text* mappában):
+  a begépelt szöveg (*Text*, *Font*, *Bold*, *Size* a képmagasság százalékában, *Center*) előbb az A
+  képen jelenik meg, a betűiben a B képpel, aztán a nézet berepül a szöveg közepéhez legközelebbi
+  legvastagabb betűszárba, amíg a B be nem tölti a képet. A szöveg egyszer rajzolódik, a nagyítás az
+  előjeles távolságmezőjét mintavételezi, így az élek nagyításkor is élesek; a képnél szélesebb sor
+  kisebb lesz, üres szöveg sima áttűnés, a túl hosszú szöveg 64 karakternél véget ér. Qt6: az
+  átmenet Effect Controls nézetében szövegmező a *Text* paraméterhez; új szöveg: *Text Reveal*,
+  *Bold* (32 katalógus).
+- **C20c – átmenetek a stáblista-oldalstílusból:** az oldalstílus `transition` mezője a fény-,
+  elmosásos, kamera-, maszkos és tipográfiai átmenetet magyar és rövid névvel is elfogadja
+  (`villanás`, `fényszivárgás`, `ragyogás`, `elmosás`, `kamera`, `kameramozgás`, `maszkos
+  feltárás`, `szöveges feltárás`…), az új `transitionParams` mező az átmenet saját paramétereit
+  állítja azonosító vagy név szerint (számot a tartományán belül, igaz/hamis, szöveg, `#rrggbb`,
+  `[x, y]`, opció neve vagy sorszáma; ismeretlen paraméter vagy rossz típusú érték figyelmeztetés
+  és alapérték). A *Text Reveal* saját szöveg nélkül a következő oldal első sorát gépeli. Az
+  átmenet a paramétereivel kerül a vágásra (és a hátterek közé), a stáblista-előnézet JSON-ja
+  `params` mezőt kap; a Qt6 Credits munkaterület az átmenet nevét (az új típusokét is,
+  fordítva) és a Text Reveal szövegét mutatja. **A C20 ezzel kész.**
 
 ## 5. Sorrend és függőségek
 

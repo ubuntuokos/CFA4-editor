@@ -1,0 +1,45 @@
+# cfa4-live-studio: the live studio of CFA4 (CFA4-LIVE-STUDIO-001 1.7, S0p, D14), separate from the base
+# package: CFA4's own libobs build (the core of OBS Studio, GPL-2.0-or-later) and the cfa4-studio-host
+# process that runs it (plan D1, D2). The cfa4 package recommends it; the editor is complete without it,
+# and the studio workspace says the host is missing instead of failing. Built only on request:
+#
+#   packaging/linux/package.sh --formats "deb live-studio"
+#
+# package.sh substitutes ${LIVE}, @CFA4_DEB_VERSION@ and the @FFMPEG_DEPENDS@ line (the Ubuntu
+# packages libobs and its capture modules load). No JPEG XS (plan D10), no x264/x265, no OBS frontend.
+name: cfa4-live-studio
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: semver
+release: 1
+section: video
+priority: optional
+maintainer: ${CFA4_MAINTAINER}
+vendor: CFA4 contributors
+homepage: https://github.com/CFA4-video-editor/CinemaFundArchitecture4
+license: GPL-3.0-or-later
+description: |-
+  Live studio for CFA4: libobs 33 and the studio host
+  CFA4's own, unmodified build of libobs 33.0.1 (the core of OBS Studio; GPL-2.0-or-later, combined with
+  CFA4 under GPL-3.0-or-later) with the camera (V4L2), screen and window (PipeWire portal) and audio
+  (PulseAudio/PipeWire) capture modules, in /opt/cfa4/libobs-33.0.1, and the cfa4-studio-host process
+  that runs it apart from the editor. The licence, the unmodified source named in BUILDINFO and the
+  checksums are in /usr/share/doc/cfa4-live-studio/libobs.
+overrides:
+  deb:
+    depends:
+      - cfa4 (= @CFA4_DEB_VERSION@)
+      - libc6 (>= 2.43)
+      - libgcc-s1
+      - libstdc++6
+      # @FFMPEG_DEPENDS@
+contents:
+  - src: ${LIVE}/usr/bin/cfa4-studio-host
+    dst: /usr/bin/cfa4-studio-host
+  - src: ${LIVE}/opt/cfa4/${LIBOBS_NAME}/
+    dst: /opt/cfa4/${LIBOBS_NAME}/
+    type: tree
+  - src: ${LIVE}/usr/share/doc/cfa4-live-studio/
+    dst: /usr/share/doc/cfa4-live-studio/
+    type: tree

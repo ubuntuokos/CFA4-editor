@@ -297,7 +297,9 @@ impl MiStore {
 }
 
 mod catalog;
+mod changes;
 mod embedding;
+pub use changes::Reconciled;
 pub use embedding::{EmbeddingHit, EmbeddingModel, Metric, Modality, Storage};
 
 #[cfg(test)]

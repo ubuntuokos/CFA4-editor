@@ -27,6 +27,7 @@ NAMES = [
     "cfa4-black-bar-filler.glsl",
     "cfa4-spot-correction.glsl",
     "cfa4-screenxizer-cylinder.glsl",
+    "cfa4-adaptive-sharpen.glsl",
 ]
 # 8-bit output, bilinear taps on the GPU
 TOL = 3.0 / 255.0
@@ -316,3 +317,66 @@ def test_screenxizer_spreads_the_edges_over_the_side_screens(tmp_path: Path, cur
     compare(out, lambda x, y: (ramp(src((x + 0.5) / w), w), ramp((y + 0.5) / h, h), 0.5))
     # the far ends show the picture's own edges
     assert out[h // 2][0][0] < 2 / 255 and out[h // 2][w - 1][0] > 253 / 255
+
+
+def sharpen_channel(c: float, n: float, s: float, e: float, w: float, amount: float, limit: float) -> float:
+    """`vfx::adaptive_sharpen::channel`, the editor's CPU reference of the same filter."""
+    lo, hi = min(c, n, s, e, w), max(c, n, s, e, w)
+    amp = math.sqrt(min(max(min(lo, 1.0 - hi) / max(hi, 1e-4), 0.0), 1.0))
+    k = -0.2 * amp
+    sharp = (c + (n + s + e + w) * k) / (1.0 + 4.0 * k)
+    o = c + (sharp - c) * amount
+    o += (min(max(o, lo), hi) - o) * limit
+    return min(max(o, 0.0), 1.0)
+
+
+def test_adaptive_sharpen_keeps_a_linear_ramp(tmp_path: Path) -> None:
+    w, h = 64, 48
+    out = gpu("cfa4-adaptive-sharpen.glsl", {"amount": 2.0}, w, h, tmp_path)
+    compare(
+        out,
+        lambda x, y: (ramp((x + 0.5) / w, w), ramp((y + 0.5) / h, h), 0.5),
+        lambda x, y: x in (0, w - 1) or y in (0, h - 1),
+    )
+
+
+@pytest.mark.parametrize("limit", [0.0, 1.0])
+def test_adaptive_sharpen_steepens_edges_like_the_editor(tmp_path: Path, limit: float) -> None:
+    if not backend():
+        pytest.skip("FFmpeg with libplacebo and a Vulkan device is needed")
+    w, h = 48, 32
+
+    def level(x: int, y: int) -> int:
+        # soft vertical edges and a soft horizontal bar, away from the range ends
+        return 60 + (110 if (x // 6) % 2 else 0) + (40 if 12 <= y < 20 else 0)
+
+    frame = bytearray()
+    for y in range(h):
+        for x in range(w):
+            v = level(x, y)
+            frame += bytes((v, (v * 3) // 4, 200 - v // 2, 255))
+    amount = 1.5
+    shader = with_params("cfa4-adaptive-sharpen.glsl", {"amount": amount, "limit": limit}, tmp_path / "s.glsl")
+    r = run_ffmpeg(shader, w, h, bytes(frame))
+    size = w * h * 4
+    assert r.returncode == 0 and len(r.stdout) == 3 * size, r.stderr.decode(errors="replace")
+    px = r.stdout[2 * size :]
+
+    def src(x: int, y: int, ch: int) -> float:
+        x, y = min(max(x, 0), w - 1), min(max(y, 0), h - 1)
+        return frame[(y * w + x) * 4 + ch] / 255.0
+
+    changed = 0
+    worst = 0.0
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            for ch in range(3):
+                want = sharpen_channel(
+                    src(x, y, ch), src(x, y - 1, ch), src(x, y + 1, ch), src(x + 1, y, ch), src(x - 1, y, ch), amount, limit
+                )
+                got = px[(y * w + x) * 4 + ch] / 255.0
+                worst = max(worst, abs(got - want))
+                changed += abs(got - src(x, y, ch)) > 2 / 255
+    assert worst <= TOL, worst
+    assert changed > 0, "the edges were not sharpened"
+

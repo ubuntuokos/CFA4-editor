@@ -120,6 +120,29 @@ fn io_host_gets_devices_and_one_directory_and_nothing_else() {
 }
 
 #[test]
+fn media_ops_reads_inputs_writes_only_its_work_dir_and_starts_three_programs() {
+    let c = Context {
+        media: vec![PathBuf::from("/media/rushes/a.mov")],
+        app_dirs: vec![PathBuf::from("/home/u/.local/share/cfa4/ffmpeg-skill/2.22.1")],
+        media_ops_work_dir: Some(PathBuf::from("/work/out")),
+        helper_exes: vec![PathBuf::from("/usr/bin/python3"), PathBuf::from("/opt/cfa4/ffmpeg/bin/ffmpeg"), PathBuf::from("/opt/cfa4/ffmpeg/bin/ffprobe")],
+        project_dirs: vec![PathBuf::from("/work/film")],
+        export_targets: vec![PathBuf::from("/work/out/x.mp4")],
+        ..Context::default()
+    };
+    let p = Profile::for_process(ProcessKind::MediaOps, &c);
+    assert_eq!(p.network, Network::None);
+    assert!(!p.gpu && p.devices.is_empty() && p.outputs.is_empty());
+    assert_eq!(p.write, vec![PathBuf::from("/work/out")]);
+    assert!(p.read.contains(&PathBuf::from("/media/rushes/a.mov")));
+    assert!(!p.covers(&PathBuf::from("/work/film/project.fcproj")), "the project is not reachable");
+    assert_eq!(p.exec.len(), 3);
+    assert_eq!(ProcessKind::MediaOps.id(), "mediaOps");
+    // without a work directory nothing is writable
+    assert!(Profile::for_process(ProcessKind::MediaOps, &Context::default()).write.is_empty());
+}
+
+#[test]
 fn no_profile_reads_home_by_default() {
     let empty = Context::default();
     for k in ProcessKind::ALL {

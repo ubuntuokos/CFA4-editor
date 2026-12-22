@@ -4223,6 +4223,16 @@ export.summary	Low	laag
 	Clear Legibility Markers	Leesbaarheidsmarkeringen wissen
 	Text legibility: no problems found	Leesbaarheid van tekst: geen problemen gevonden
 	Text legibility: {count} problems marked on the timeline (orange markers)	Leesbaarheid van tekst: {count} problemen gemarkeerd op de tijdlijn (oranje markeringen)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Verticale sync-rol
+	Rolls per Second	Rollen per seconde
+	Bar Height	Hoogte van de syncbalk
+	Tear	Scheur
+	TV Reception	Tv-ontvangst
+	Ghost Offset	Spookbeeldverschuiving
+	Ghost Strength	Spookbeeldsterkte
+	Interference	Interferentie
+	Old TV	Oude tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreductie
 	Bits per Channel	Bits per kanaal
@@ -4253,6 +4263,17 @@ export.summary	Low	laag
 	Tiles	Tegels
 	Band Direction	Richting van banden
 	Jitter Direction	Richting van jitter
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Beeldsprong
+	Jumps per Second	Sprongen per seconde
+	Wave Jitter	Golfjitter
+	Line Block	Lijnblokken
+	Band Height	Bandhoogte
+	Analog Noise	Analoge ruis
+	Digital Stripe	Digitale streep
+	Density	Dichtheid
+	Stripe Height	Streephoogte
+	Color Intensity	Kleurintensiteit
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftoon
 	Dither	Dithering
@@ -4647,6 +4668,13 @@ export.summary	Low	laag
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	pagina {page}: grafische sjabloon “{template}” heeft geen veld voor alle tekst van het blok; de rest wordt weggelaten
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	pagina {page}: sjabloonveld “{control}” → “{part}” wordt niet gebruikt (geen tekstbesturing met die naam, of geen kop, hoofdtekst of staart)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	pagina {page}: afbeeldingen worden weggelaten op titel-, openings-, hoofdstuk- en onderbalkpagina’s
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stotteren
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Fragmentlengte
+	Probability	Waarschijnlijkheid
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatische kleur
 	Auto Contrast	Automatisch contrast
@@ -4656,6 +4684,9 @@ export.summary	Low	laag
 	Black Clip	Zwart afkappen
 	White Clip	Wit afkappen
 	Snap Neutral Midtones	Neutrale middentonen
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Naar onderen
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verplaatst een 2,39:1-beeld met zwarte balken naar de onderkant van het frame: beide zwarte balken boven, ruimte voor ondertitels
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% linksboven
 	Picture-in-picture: 35 % scale in the upper left	Beeld-in-beeld: 35 % schaal linksboven
@@ -4667,6 +4698,11 @@ export.summary	Low	laag
 	Split screen: the middle half of the picture fills the left half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de linkerhelft van het frame
 	Split Screen Right	Gesplitst scherm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Gesplitst scherm: de middelste helft van het beeld vult de rechterhelft van het frame
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotoon
+	Gradient Map	Verloop toewijzen
+	Night Vision	Nachtzicht
+	Midtone Color	Middentoonkleur
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Sterkte scanlijnen
@@ -4693,6 +4729,13 @@ export.summary	Low	laag
 	Lower Threshold	Ondergrens
 	Upper Threshold	Bovengrens
 	Ascending	Oplopend
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Sterstralen
+	Diffraction	Diffractie
+	Light Trails	Lichtsporen
+	Trail Length	Spoorlengte
+	Neon	Neon
+	Hue Drift	Tintverschuiving
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tijdelijke ruisonderdrukking
 	Frames Each Side	Frames aan elke kant
@@ -4844,6 +4887,11 @@ export.summary	Low	laag
 	24-bit	24-bits
 	32-bit float	32-bits drijvende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptief verscherpen
+	Limit	Begrenzing
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu
@@ -4852,6 +4900,19 @@ export.summary	Low	laag
 	Encode Resolution	Coderingsresolutie
 	Half	Half
 	Quarter	Kwart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Snelle glitch
+	Kaleidoscope Mirror	Caleidoscoopspiegel
+	Glitch Amount	Glitch-sterkte
+	Channel Shift	Kanaalverschuiving
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonemapping
+	Source Peak	Bronpiek
+	Hue Preservation	Tint behouden
+	Highlight Desaturation	Hooglichten ontverzadigen
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Zachte film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-bloei
 	Start Time (seconds)	Begintijd (seconden)
@@ -5216,6 +5277,8 @@ export.summary	Low	laag
 	DVD menu	Dvd-menu
 	Menu title	Menutitel
 	Chapter menu	Hoofdstukkenmenu
+	DVD subtitles	DVD-ondertitels
+	Subtitle language (en)	Taal van de ondertitels (en)
 	System	Systeem
 	Locations	Locaties
 	External Programs	Externe programma’s
@@ -5778,6 +5841,8 @@ export.summary	Low	laag
 	Quality tuning	Kwaliteitsafstemming
 	Lookahead	Lookahead
 	Unidirectional B-frames	Unidirectionele B-frames
+	Hierarchical B-frames	Hiërarchische B-frames
+	Temporal filter	Temporeel filter
 	High quality	Hoge kwaliteit
 	Ultra high quality	Ultrahoge kwaliteit
 	Headphone monitor	Hoofdtelefoonmonitor
@@ -5887,3 +5952,398 @@ export.summary	Low	laag
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Een DCP speelt via bioscoopluidsprekers: DCP-o-matic krijgt de luidsprekermix.
 # F10-C19b: media layer
 	New Media Layer	Nieuwe medialaag
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-muis
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statussen
+	All types	Alle typen
+	All vendors	Alle fabrikanten
+	Best effort	Naar beste vermogen
+	Blocked: see the reason above.	Geblokkeerd: zie de reden hierboven.
+	Blocked: {reason}	Geblokkeerd: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Compatibiliteit
+	Connection	Verbinding
+	Control surface	Bedieningspaneel
+	Controller Devices	Controllerapparaten
+	Controller Devices…	Controllerapparaten…
+	Dial / key pad	Draaiknop / toetsenblok
+	In use by another program	In gebruik door een ander programma
+	Indirect (system driver)	Indirect (systeemstuurprogramma)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-toetsenblok
+	Last test	Laatste test
+	Loading the device catalogue…	Apparaatcatalogus laden…
+	Model dependent	Afhankelijk van het model
+	Network controller	Netwerkcontroller
+	No feature is listed for this model yet.	Voor dit model is nog geen functie vermeld.
+	No hardware test report yet.	Nog geen hardwaretestrapport.
+	Only part of it is verified by a hardware test report.	Slechts een deel is geverifieerd door een hardwaretestrapport.
+	Partial	Gedeeltelijk
+	Partially verified	Gedeeltelijk geverifieerd
+	Pedal	Pedaal
+	Phase	Fase
+	Planned	Gepland
+	Re-verification needed: the report is for another adapter version.	Opnieuw verifiëren nodig: het rapport is voor een andere adapterversie.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Alleen-lezen: elk apparaat dat CFA4 plant of ondersteunt, aangesloten of niet. De status wordt berekend uit hardwaretestrapporten.
+	Reason	Reden
+	Search by name…	Zoeken op naam…
+	Status: {status} · Goal: {goal}	Status: {status} · Doel: {goal}
+	The adapter does not offer this feature.	De adapter biedt deze functie niet aan.
+	The device catalogue could not be read: {error}	De apparaatcatalogus kon niet worden gelezen: {error}
+	This engine does not offer the device catalogue.	Deze engine biedt de apparaatcatalogus niet aan.
+	USB	USB
+	Unavailable	Niet beschikbaar
+	Unsupported	Niet ondersteund
+	Verified	Geverifieerd
+	Verified with firmware {firmware}.	Geverifieerd met firmware {firmware}.
+	Virtual device	Virtueel apparaat
+	none yet	nog niet
+	{shown} of {total} device(s)	{shown} van {total} apparaat/apparaten
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certificaatketens
+	Signer	Ondertekenaar
+	Intermediate	Tussenliggend
+	Root	Basis
+	Valid until	Geldig tot
+	Thumbprint	Vingerafdruk
+	Edit rate	Montagesnelheid
+	Aspect ratio	Beeldverhouding
+	Encrypted	Versleuteld
+	Signature verifies	Handtekening is geldig
+	Signature does not verify: {error}	Handtekening is ongeldig: {error}
+	Chain problem: {error}	Probleem in de keten: {error}
+	Issuer	Uitgever
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferentie-runtime
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimenteel, alleen voor experts. Dit start een lokale inferentie-engine van derden op deze computer. Gebruik het alleen als u begrijpt wat dat betekent voor geheugen, schijfruimte en beveiliging.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: niet geïnstalleerd. De runtime staat uit en kan hier nog niet worden ingeschakeld.
+	Enable the local inference runtime	De lokale inferentie-runtime inschakelen
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimenteel, niet geverifieerd: tekstgeneratie, chat, beeldbegrip, gestructureerde extractie.
+	Not available: embeddings, audio and video.	Niet beschikbaar: embeddings, audio en video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	De engine draait als apart proces dat op deze computer alleen door deze toepassing bereikbaar is. Tijdens het draaien heeft hij geen netwerktoegang, stuurt hij geen telemetrie en downloadt hij geen modellen. Alleen modelbestanden die u zelf aanlevert worden gebruikt.
+	Models are managed in the Model Manager, not here.	Modellen worden beheerd in de Modelbeheerder, niet hier.
+# F10-C19c: layer groups
+	Stagger	Getrapt
+	Choose…	Kiezen…
+	File:	Bestand:
+	Item:	Item:
+	Importing…	Importeren…
+	Import External File	Extern bestand importeren
+	Import External File…	Extern bestand importeren…
+	Show origins	Herkomst tonen
+	HLS ABR ladder	HLS ABR-ladder
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-ladder: H.264 in 1080p, 720p, 480p en 360p (6, 3, 1,5 en 0,8 Mbps), AAC 160 kbps, segmenten van 6 seconden; versies die hoger zijn dan de sequentie worden weggelaten
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Scherm voor afspelen op volledig scherm
+	Warn when free space is below	Waarschuwen als de vrije ruimte kleiner is dan
+	When a camera card is inserted	Als een camerakaart wordt geplaatst
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Wit, met omlijning
+	White on a dark box	Wit op donker vlak
+	Yellow, outlined	Geel, met omlijning
+	Make Captions	Ondertitels maken
+	Transcribing…	Bezig met transcriberen…
+	{count} captions	Ondertitels: {count}
+	No captions yet	Nog geen ondertitels
+	Make Quick Clip Captions	Ondertitels voor snelle clip maken
+	Quick Clip Caption Style	Ondertitelstijl van snelle clip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-versnelling: beschikbaar met deze GPU (experimenteel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-versnelling: alleen CPU (ROCm-runtime niet bruikbaar)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: niet geïnstalleerd. De runtime staat uit.
+	Status: installed and off.	Status: geïnstalleerd en uit.
+	Status: running.	Status: actief.
+	I understand the warning above and want to use the runtime.	Ik begrijp de waarschuwing hierboven en wil de runtime gebruiken.
+	No sound folder	Geen geluidenmap
+	Search sounds	Geluiden zoeken
+	Place at playhead	Op de afspeelkop plaatsen
+	{n} sounds loaded.	{n} geluiden geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} geluiden geweigerd (eerste: {id}: {reason}).
+	{n} sounds	{n} geluiden
+	Licence: {spdx}	Licentie: {spdx}
+	Source: {source}	Bron: {source}
+	Credit: {credit}	Naamsvermelding: {credit}
+	Sound Effects	Geluidseffecten
+	No style folder	Geen stijlenmap
+	No style	Geen stijl
+	Open styles…	Stijlen openen…
+	{n} styles loaded.	{n} stijlen geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} stijlen geweigerd (eerste: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Streamkopie
+	Stream Copy failed.	Streamkopie mislukt.
+	Bit-exact	Bitgetrouw
+	Compatible	Compatibel
+	MPEG-TS profile	MPEG-TS-profiel
+	Preserve	Behouden
+	Verify	Controleren
+	Copying…	Kopiëren…
+	Cancelling…	Annuleren…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Servicenaam
+	Service provider	Serviceprovider
+	Timestamps	Tijdstempels
+	HSL Qualifier	HSL-kwalificatie
+	Lightness Min	Minimale helderheid
+	Lightness Max	Maximale helderheid
+	Keep Selection	Selectie behouden
+	Remove Selection	Selectie verwijderen
+	Matte View	Matweergave
+	Allow this external request?	Dit externe verzoek toestaan?
+	Provider	Aanbieder
+	Purpose	Doel
+	Address called	Opgeroepen adres
+	Host	Host
+	Leaves this computer	Verlaat deze computer
+	Size limit	Groottelimiet
+	Size reported	Gemelde grootte
+	Terms	Voorwaarden
+	Target	Bestemming
+	Only project metadata	Alleen projectmetadata
+	File: {path}	Bestand: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Groottecontrole
+	I allow this one request	Ik sta dit ene verzoek toe
+	Approval is not connected yet; nothing is sent.	De goedkeuring is nog niet gekoppeld; er wordt niets verzonden.
+	The called address, with the video address inside it	Het opgeroepen adres, met het videoadres erin
+	This computer's IP address	Het IP-adres van deze computer
+	The program name (User-Agent: CFA4)	De programmanaam (User-Agent: CFA4)
+	Object View	Objectweergave
+	{objects} objects, {beds} bed channels	{objects} objecten, {beds} bedkanalen
+	Mask Reveal	Maskeronthulling
+	Start Size	Beginformaat
+	Expansion	Uitbreiding
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Onderwerp
+	Saliency	Opvallendheid
+	Face	Gezicht
+	Largest	Grootste
+	Leftmost	Meest links
+	Rightmost	Meest rechts
+	Custom Aspect	Aangepaste beeldverhouding
+	Quick Clip Split Screen	Gesplitst scherm van snelle clip
+	Follow faces	Gezichten volgen
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisch herkadreren houdt een gezicht in beeld in plaats van het drukste deel
+	Top and bottom	Boven en onder
+	Split Screen	Gesplitst scherm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Twee sprekers in de twee helften: de gekozen clip (een tweeshot) of de clip onder de afspeelkop
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Deze versie heeft geen gezichtsherkenning: automatisch herkadreren volgt het drukste deel
+	Face model	Gezichtsmodel
+	Download the face model	Het gezichtsmodel downloaden
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Het gezichtsmodel ({kb} kB, {licence}) is niet gedownload: lees de licentie, accepteer die en download het.
+	Downloading the face model…	Gezichtsmodel downloaden…
+	The face model was downloaded.	Het gezichtsmodel is gedownload.
+	Channel Matte	Kanaalmasker
+	Matte Channel	Maskerkanaal
+	Displacement Map	Verplaatsingskaart
+	Map	Kaart
+	Horizontal Channel	Horizontaal kanaal
+	Vertical Channel	Verticaal kanaal
+	Edges	Randen
+	Clamp	Vastklemmen
+	Wrap	Omwikkelen
+	Transparent	Transparant
+	Template tracker	Sjabloonvolger
+	Production Board	Productiebord
+	Ready for approval	Klaar voor goedkeuring
+	Not ready for approval: {reason}	Niet klaar voor goedkeuring: {reason}
+	Blur Type	Type vervaging
+	Blur Center	Midden van vervaging
+	Best	Beste
+	Text Reveal	Tekstonthulling
+	Bold	Vet
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	dicht bij de lengte
+	whole sentences	hele zinnen
+	few pauses	weinig pauzes
+	lively	levendig
+	keywords	trefwoorden
+	Keywords (optional)	Trefwoorden (optioneel)
+	Find Clips	Clips zoeken
+	Find stretches of this length in what is said (transcribes the clip first)	Zoekt fragmenten van deze lengte in wat er gezegd wordt (transcribeert de clip eerst)
+	Clip Suggestions	Clipsuggesties
+	Play	Afspelen
+	Use This Clip	Deze clip gebruiken
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Alleen dit fragment van de snelle clip houden (Ongedaan maken brengt de rest terug)
+	{count} suggestions	{count} suggesties
+	No stretch of this length was found: try another length	Geen fragment van deze lengte gevonden: probeer een andere lengte
+	Looking for clips…	Clips zoeken…
+	Clip kept. Undo brings the whole video back.	Clip behouden. Ongedaan maken brengt de hele video terug.
+	The clip changed: find clips again	De clip is gewijzigd: zoek opnieuw naar clips
+	Suggest Quick Clips	Snelle clips voorstellen
+	Use Clip Suggestion	Clipsuggestie gebruiken
+	Debugging	Foutopsporing
+	Information	Informatie
+	Log level	Logniveau
+	Logs and Diagnostics	Logboeken en diagnostiek
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	De engine schrijft zijn logboek naar de map Logs in de gegevensmap, één bestand per dag, 14 dagen bewaard. De omgevingsvariabele RUST_LOG overschrijft dit niveau als die is ingesteld.
+	Expressions…	Expressies…
+	Functions:	Functies:
+	Run on a volume…	Uitvoeren op een volume…
+	This machine trusts this source.	Deze machine vertrouwt deze bron.
+	This machine does not trust this source yet: it cannot be run here.	Deze machine vertrouwt deze bron nog niet: hij kan hier niet worden uitgevoerd.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakket geschreven: {path} ({files} bestanden). CFA4 verstuurt het nergens naartoe.
+	CFA4 editor	CFA4-editor
+	Collecting…	Verzamelen…
+	Component	Onderdeel
+	Copied.	Gekopieerd.
+	Create Diagnostics Bundle…	Diagnosepakket maken…
+	Log folder: {path}	Logmap: {path}
+	Open Log Folder	Logmap openen
+	The bundle could not be written: {message}	Het pakket kon niet worden geschreven: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	De versies van de programma's en bibliotheken waarop deze CFA4 draait. Kopieer ze in een bugrapport.
+	Versions	Versies
+	not found on this computer	niet gevonden op deze computer
+	not known	onbekend
+	not part of this build	geen onderdeel van deze build
+	Box Blur	Boxvervaging
+	Blur Radius	Vervagingsstraal
+	Iterations	Iteraties
+	Fractal Noise	Fractale ruis
+	Fractal	Fractaal
+	Gate	Gate
+	Measure Production	Productie meten
+	Layer	Laag
+	Lock	Slot
+	Needs review	Controle nodig
+	Needs fix	Correctie nodig
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Sjabloon uit referentie…
+	A video's shots and beats become a skeleton; then give each shot your own picture	De shots en beats van een video worden een skelet; geef daarna elk shot je eigen beeld
+	Replace Shot…	Shot vervangen…
+	The chosen shot takes your picture and keeps its place and length	Het gekozen shot krijgt jouw beeld en houdt zijn plaats en lengte
+	Finding the reference's shots…	Shots van de referentie zoeken…
+	{count} shots found: choose a shot, then Replace Shot…	{count} shots gevonden: kies een shot, daarna Shot vervangen…
+	Quick Clip Template from Reference…	Snelle-clipsjabloon uit referentie…
+	Replace Quick Clip Shot…	Shot van snelle clip vervangen…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	pagina {page}: overgang “{name}” heeft geen parameter “{param}”; die wordt weggelaten
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	pagina {page}: overgang “{name}”: “{param}” kan niet “{value}” zijn; de standaardwaarde blijft
+	page {page}: transition “{name}”: only the first {count} parameters are read	pagina {page}: overgang “{name}”: alleen de eerste {count} parameters worden gelezen
+	Conversion	Conversie
+	Mirror Edges	Randen spiegelen
+	Motion Tile	Bewegende tegel
+	Output Height	Uitvoerhoogte
+	Output Width	Uitvoerbreedte
+	Polar Coordinates	Poolcoördinaten
+	Polar to Rectangular	Pool naar rechthoekig
+	Rectangular to Polar	Rechthoekig naar pool
+	Tile Center	Tegelmidden
+	Tile Height	Tegelhoogte
+	Tile Width	Tegelbreedte
+	Set Caption Style/Layer/Review/Lock	Ondertitelstijl/-laag/-controle/-vergrendeling instellen
+	Time Displacement	Tijdverplaatsing
+	Max Displacement (seconds)	Maximale verplaatsing (seconden)
+	Mask feather	Maskerrand zachtheid
+	Mask opacity	Maskerdekking
+	Mask expansion	Maskeruitbreiding
+	Background Blur	Achtergrond vervagen
+	Matte Layer	Maskerlaag
+	Matte From	Masker uit
+	Matte Feather	Masker verzachten
+	Stretch Matte to Fit	Masker uitrekken om te passen
+	Invert Matte	Masker omkeren
+	Ripple	Rimpeling
+	Ripple Center	Midden van rimpeling
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Maker van korte video’s
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Maak een korte verticale video in één venster met de snelle modus van de CFA4 Qt-editor
+	DIF stream	DIF-stroom
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Beveiligen met een wachtwoord
+	Repeat the password	Herhaal het wachtwoord
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Een vergeten wachtwoord kan niet worden hersteld. Alleen CFA4 opent het beveiligde bestand.
+	Short password: use at least 12 characters.	Kort wachtwoord: gebruik minstens 12 tekens.
+	Enter a password.	Voer een wachtwoord in.
+	The passwords do not match.	De wachtwoorden komen niet overeen.
+	Import pack…	Pakket importeren…
+	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
+	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Background Replace	Achtergrond vervangen
+	Replacement Layer	Vervangende laag
+	ADM file:	ADM-bestand:
+	Choose an output file other than the source.	Kies een uitvoerbestand dat verschilt van de bron.
+	Choose two different tracks.	Kies twee verschillende sporen.
+	First track:	Eerste spoor:
+	Objects (track: UID, format, pack):	Objecten (spoor: UID, formaat, pakket):
+	Output file:	Uitvoerbestand:
+	Second track:	Tweede spoor:
+	Swap ADM Tracks	ADM-sporen verwisselen
+	Swap ADM Tracks…	ADM-sporen verwisselen…
+	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
+	{n} tracks, {m} objects	{n} sporen, {m} objecten
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Ondertitels gaan naar de actieve sequentie. Een transcriptie- of oEmbed-bestand vereist een item.
+	Imported ({provider}).	Geïmporteerd ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisie {revision}, {file}
+	Add to selection	Toevoegen aan selectie
+	Area selection	Gebiedsselectie
+	Combination	Combinatie
+	Deselect	Deselecteren
+	Multi-button gesture	Meervoudige knopgebaar
+	On release	Bij loslaten
+	Rocker	Wipgebaar
+	Wheel	Muiswiel
+	Wheel down	Wiel omlaag
+	Wheel left	Wiel naar links
+	Wheel right	Wiel naar rechts
+	Wheel up	Wiel omhoog
+	after {gesture}	na {gesture}
+	area	gebied
+	gesture	gebaar
+	rocker	wip
+	selection	selectie
+	Goal	Doel
+	(start of the plan)	(begin van het plan)
+	3D (ST 429-10)	Stereoscopisch 3D (ST 429-10)
+	Acceptance criteria	Acceptatiecriteria
+	Add to favourites	Toevoegen aan favorieten
+	Agent	Software-agent
+	All motion	Alle bewegingen
+	All origins	Alle bronnen
+	All recipes	Alle recepten
+	Anchor X	Ankerpunt X
+	Anchor Y	Ankerpunt Y
+	Apply Effect	Effect toepassen
+	Caution	Let op
+	Certificates	Certificaten
+	Changes requested	Wijzigingen gevraagd
+	Completed	Voltooid
+	Content hash: {hash}	Inhoudshash: {hash}
+	Dependencies	Afhankelijkheden
+	Exclusions	Uitsluitingen
+	Executing	Bezig met uitvoeren
+	Execution authorized	Uitvoering goedgekeurd
+	Expected output	Verwachte uitvoer
+	Favourites	Favorieten
+	HTML (shown as text, not run):	HTML (als tekst weergegeven, niet uitgevoerd):
+	Import Report	Importrapport
+	Important	Belangrijk
+	Imported	Geïmporteerd
+	Mine	Van mij
+	Motion blur	Bewegingsonscherpte
+	Motion blur angle	Hoek bewegingsonscherpte
+	No plans yet.	Nog geen plannen.
+	Not carried into the exported file:	Niet meegenomen in het geëxporteerde bestand:
+	Nothing was changed: the clip keeps its keyframes.	Er is niets gewijzigd: de clip behoudt zijn keyframes.
+	Own	Eigen
+	Plan Review	Planbeoordeling
+	Plan scope	Planbereik
+	Plans are not available: {why}	Plannen zijn niet beschikbaar: {why}
+	Recently used	Recent gebruikt
+	Remove from favourites	Verwijderen uit favorieten
+	Replace keyframes	Keyframes vervangen
+	Risks	Risico's
+	Session	Sessie
+	Show report	Rapport tonen
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	De clip heeft al keyframes op de plek waar dit recept animeert. Vervangen door die van het recept? Eén keer Ongedaan maken zet ze terug.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Het resultaat is niet identiek aan de uitvoer van het bronprogramma: {unsupported} elementen zijn niet geïmporteerd en {converted} zijn bij benadering geconverteerd.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dit project heeft geen 3D-assets. Importeer een glTF-, GLB-, OBJ- of STL-bestand.
+	Tip	Aanwijzing
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
+	{n} plans	{n} plannen

@@ -6,17 +6,21 @@
 //! one entry point; that is what makes the UI swappable and the whole app agent-drivable.
 //!
 //! The project is an `Arc<Project>` edited copy-on-write; undo keeps whole-project snapshots (cheap
-//! thanks to structural sharing of untouched items).
+//! thanks to structural sharing: the tracks of a sequence and the clips of a track are
+//! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
+mod adm_swap;
+pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod camera_proxies;
+pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
@@ -24,6 +28,7 @@ pub mod color;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
+mod copy_commands;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -39,14 +44,19 @@ pub mod doc_path;
 pub mod essential_sound;
 pub mod export_tools;
 pub mod expr;
+pub mod external_approval;
+pub mod external_import;
+pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
+pub mod gate;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hte;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -69,9 +79,11 @@ pub mod narration;
 pub mod objects;
 pub mod objects_track;
 mod opatom;
+mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod plane_track;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
@@ -83,7 +95,11 @@ pub mod project_tools;
 pub mod proxies;
 pub mod qc;
 pub mod quick_clip;
+pub mod quick_clip_captions;
 pub mod quick_clip_fit;
+pub mod quick_clip_reframe;
+pub mod quick_clip_suggest;
+pub mod quick_clip_template;
 mod raw_adapter;
 pub mod recipes;
 mod redline;
@@ -108,6 +124,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod silence;
 pub mod smart_cut;
+mod smart_cut_mkv;
 mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
@@ -121,6 +138,7 @@ pub mod surface_runtime;
 pub mod sync;
 pub mod task_host;
 pub mod timecode_sync;
+pub mod track_apply;
 pub mod transcript;
 pub mod trim;
 pub mod variants;
@@ -196,6 +214,14 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
+    #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
+    HumanOnlyPrefRefused(String),
+    /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
+    #[error(
+        "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
+    )]
+    StaleRevision { track: u64, expected: u64, current: u64, changes: String },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -487,6 +513,10 @@ pub struct EditorState {
     /// The mask being edited on the Program monitor (Effect Controls selection).
     #[serde(default)]
     pub selected_mask: Option<masks::MaskSel>,
+    /// The mask of a transition being edited on the Program monitor (F10-C20a, Mask Reveal);
+    /// selecting it clears `selected_mask` and the other way round.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_transition_mask: Option<masks::TransitionMaskSel>,
     /// The effect selected in Effect Controls (its header or one of its properties): Motion and
     /// Transform show their handles on the Program monitor. Selecting a mask clears it, and
     /// selecting an effect clears the mask selection.
@@ -573,6 +603,10 @@ pub struct Session {
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
+    /// The external request log file (`None`: the default state directory path).
+    pub external_log_path: Option<std::path::PathBuf>,
+    /// External requests waiting for a person's decision, and the single-use grants (memory only).
+    pub external_approvals: external_approval::Approvals,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -618,6 +652,8 @@ pub struct Session {
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
     pub segment_scans: Vec<segment_detect::Scan>,
+    /// Plane tracking jobs (`tracking.plane`) and their corner paths (the last few).
+    pub plane_tracks: Vec<plane_track::PlaneJob>,
     /// Effect presets (built-in + the user's, persisted in the data directory).
     pub presets: presets::PresetLibrary,
     /// Export presets (built-in + the user's, persisted in the data directory) and favourites.
@@ -627,6 +663,8 @@ pub struct Session {
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
+    /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
+    pub hte: hte::HteState,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -650,6 +688,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
+    pub caption_log: caption_revision::ChangeLog,
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
@@ -723,6 +763,8 @@ impl Session {
             export_offline: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
+            external_log_path: None,
+            external_approvals: Default::default(),
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -745,10 +787,12 @@ impl Session {
             object_jobs: Vec::new(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
+            plane_tracks: Vec::new(),
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
             tasks: Default::default(),
+            hte: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
@@ -759,6 +803,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            caption_log: Default::default(),
             media_stamps: Default::default(),
             media_scan: None,
         }
@@ -809,6 +854,8 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
+        crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
         self.sync_persistence();
         Ok(())
@@ -941,6 +988,14 @@ impl Session {
             self.log.push(panels::Level::Warning, id, e.to_string());
             return Err(e);
         }
+        // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        if id == "prefs.set"
+            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+        {
+            let e = EngineError::HumanOnlyPrefRefused(key);
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
         self.execute_unchecked(id, params)
     }
 
@@ -962,6 +1017,14 @@ impl Session {
             }
             return Err(e);
         }
+        if self.exec_depth == 0
+            && let Err(e) = caption_revision::check_expected(self, id, &params)
+        {
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        // the project before a top-level command: caption tracks it changes get a new revision
+        let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -969,6 +1032,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if let (Some(before), true) = (&before, r.is_ok()) {
+            caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
         }
@@ -1331,6 +1397,15 @@ impl Session {
                 self.state.selected_mask = None;
             }
         }
+        if let Some(m) = self.state.selected_transition_mask {
+            let ok = self
+                .active_sequence()
+                .and_then(|q| q.all_tracks().find_map(|t| t.transitions.iter().find(|x| x.id == m.transition)))
+                .is_some_and(|x| m.mask < x.effect.masks.len());
+            if !ok {
+                self.state.selected_transition_mask = None;
+            }
+        }
         if let Some(e) = &self.state.selected_effect
             && self.active_sequence().and_then(|q| q.find_item(e.clip)).and_then(|(_, it)| e.index(&it.effects)).is_none()
         {
@@ -1635,9 +1710,13 @@ mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
 #[cfg(test)]
+mod copy_commands_tests;
+#[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]
 mod dnx_conventions_tests;
+#[cfg(test)]
+mod edit_latency_tests;
 #[cfg(test)]
 mod effect_toggle_tests;
 #[cfg(test)]
@@ -1651,9 +1730,13 @@ mod export_tests;
 #[cfg(test)]
 mod expr_tests;
 #[cfg(test)]
+mod external_import_tests;
+#[cfg(test)]
 mod file_tests;
 #[cfg(test)]
 mod gap_selection_tests;
+#[cfg(test)]
+mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
 #[cfg(test)]
@@ -1721,6 +1804,8 @@ mod paste_media_tests;
 #[cfg(test)]
 mod place_items_tests;
 #[cfg(test)]
+mod plane_track_tests;
+#[cfg(test)]
 mod presets_tests;
 #[cfg(test)]
 mod previews_tests;
@@ -1728,6 +1813,8 @@ mod previews_tests;
 mod project_archive_tests;
 #[cfg(test)]
 mod project_check_tests;
+#[cfg(test)]
+mod project_damage_tests;
 #[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
@@ -1737,7 +1824,15 @@ mod proxies_tests;
 #[cfg(test)]
 mod qc_tests;
 #[cfg(test)]
+mod quick_clip_captions_tests;
+#[cfg(test)]
 mod quick_clip_fit_tests;
+#[cfg(test)]
+mod quick_clip_reframe_tests;
+#[cfg(test)]
+mod quick_clip_suggest_tests;
+#[cfg(test)]
+mod quick_clip_template_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]
@@ -1752,6 +1847,8 @@ mod ripple_delete_tests;
 mod ripple_head_tests;
 #[cfg(test)]
 mod roll_linked_tests;
+#[cfg(test)]
+mod sc5_shotcut_tests;
 #[cfg(test)]
 mod scene3d_tests;
 #[cfg(test)]
@@ -1777,9 +1874,13 @@ mod sfx_tests;
 #[cfg(test)]
 mod short_clips_tests;
 #[cfg(test)]
+mod shortcuts_snapshot_tests;
+#[cfg(test)]
 mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
+#[cfg(test)]
+mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
 #[cfg(test)]
@@ -1800,6 +1901,8 @@ mod styles_tests;
 mod tests;
 #[cfg(test)]
 mod timeline_move_tests;
+#[cfg(test)]
+mod track_apply_tests;
 #[cfg(test)]
 mod track_params_tests;
 #[cfg(test)]

@@ -87,6 +87,7 @@ azt, amit a profil megad.
 | Letöltő (`fetch`) | ír: csak a letöltés célja | kimenő TCP csak a 443-as portra; UDP a névfeloldáshoz | nincs | tiltólista + `execve` + `socket(AF_INET*, SOCK_RAW)` |
 | Bővítmény (`pluginHost`) | olvas: a bővítmény saját fájljai | nincs | nincs | tiltólista + `execve` + `socket(AF_INET*)` |
 | Modell-átalakító (`modelConverter`) | olvas: forrásmodell; ír: a kimeneti fájl | nincs | nincs | tiltólista + `execve` + `socket(AF_INET*)` |
+| Médiaműveletek (`mediaOps`, ffmpeg-skill adapter) | olvas: a jóváhagyott bemenetek, a skill és az FFmpeg könyvtára; ír: csak a munkakönyvtár | nincs | csak `python3`, `ffmpeg`, `ffprobe` | tiltólista + `socket(AF_INET*)` |
 
 A seccomp-tiltólista (minden folyamatban, `EPERM`): `ptrace`, `process_vm_readv/writev`, kernelmodulok,
 `mount` és az új mount-API, `chroot`, `pivot_root`, névterek (`unshare`, `setns`; a stúdió kivételével),

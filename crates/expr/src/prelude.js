@@ -490,6 +490,37 @@ function nearestKey(t) { return thisProperty.nearestKey(t); }
 
   guard(Array.prototype, 'join');
   guard(Array.prototype, 'toLocaleString');
+
+  // A sparse array can claim a huge length for free (`a.length = 1e9`, `a[4e9] = 1`), and the
+  // natives that walk it (spread, `for…of`, `join`, `fill`, `map`, `sort`, `apply`, …) then loop
+  // that many times outside the instruction budget. Refuse such an array (or array-like) at the
+  // entry of every native that visits its elements; a real expression never builds one this long.
+  function wide(o) {
+    if (o === null || o === undefined || typeof o !== 'object' && typeof o !== 'function') return false;
+    var n = o.length;
+    return typeof n === 'number' && n > MAX_SIZE;
+  }
+  function sized(obj, name, argIndexes) {
+    var f = obj[name];
+    if (typeof f !== 'function') return;
+    replace(obj, name, function () {
+      if (wide(this)) throw new RangeError('array too large');
+      for (var i = 0; i < argIndexes.length; i++) {
+        if (wide(arguments[argIndexes[i]])) throw new RangeError('array too large');
+      }
+      return apply(f, this, arguments);
+    });
+  }
+  ['at', 'copyWithin', 'entries', 'every', 'fill', 'filter', 'find', 'findIndex', 'findLast', 'findLastIndex',
+    'flatMap', 'forEach', 'includes', 'indexOf', 'join', 'keys', 'lastIndexOf', 'map', 'reduce', 'reduceRight',
+    'reverse', 'slice', 'some', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted', 'toSpliced',
+    'toString', 'values', 'with', 'pop', 'push', 'shift', 'unshift', 'flat'
+  ].forEach(function (k) { sized(ArrayJs.prototype, k, []); });
+  sized(ArrayJs.prototype, 'concat', [0, 1, 2, 3, 4, 5, 6, 7]);
+  sized(ArrayGuard, 'from', [0]);
+  sized(Function.prototype, 'apply', [1]);
+  var values = ArrayJs.prototype.values;
+  define(ArrayJs.prototype, Symbol.iterator, { value: values, writable: true, enumerable: false, configurable: true });
   var flat = Array.prototype.flat;
   replace(Array.prototype, 'flat', function (d) {
     var n = d === undefined ? 1 : Number(d);
@@ -505,6 +536,7 @@ function nearestKey(t) { return thisProperty.nearestKey(t); }
       var top = stack.pop(), o = top[0], dpt = top[1];
       if (o === null || typeof o !== 'object') continue;
       if (dpt >= MAX_DEPTH || ++seen > 100000) throw new RangeError('value is nested too deeply');
+      if (wide(o)) throw new RangeError('array too large');
       var ks = Object.keys(o);
       for (var i = 0; i < ks.length; i++) stack.push([o[ks[i]], dpt + 1]);
     }

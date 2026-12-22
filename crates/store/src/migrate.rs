@@ -238,9 +238,10 @@ CREATE TABLE ai.license_acceptance (
 /// state events and the audit chain are append-only: triggers refuse `UPDATE`, `DELETE` and
 /// `TRUNCATE`, and `ensure_app_privileges` narrows the app role the same way. No foreign key leaves
 /// the schema (`task_id` and `project_ref` are text). The state of a version is its last event.
-const PLAN: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const PLAN: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA plan;
 CREATE FUNCTION plan.forbid_change() RETURNS trigger LANGUAGE plpgsql AS $f$
 BEGIN
@@ -335,8 +336,78 @@ END
 $f$;
 CREATE TRIGGER agent_session_ref_immutable BEFORE UPDATE OR DELETE ON plan.agent_session_ref FOR EACH ROW EXECUTE FUNCTION plan.agent_session_ref_only_seen();
 "#,
-    down: "DROP SCHEMA plan CASCADE;",
-}];
+        down: "DROP SCHEMA plan CASCADE;",
+    },
+    // PLR-F2 (WP4): annotations. Four append-only tables: the annotation with its version-bound anchor,
+    // its comment revisions, its events (the state is the last event) and its links to later versions.
+    // The comment text lives only in `annotation_revision`; the audit chain gets hashes (plan 3.4).
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE plan.annotation (
+    id uuid PRIMARY KEY,
+    plan_id uuid NOT NULL REFERENCES plan.plan (id),
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    section_key text NOT NULL CHECK (length(section_key) <= 512),
+    type text NOT NULL CHECK (type IN ('comment', 'correction', 'missing_requirement', 'scope_violation', 'risk', 'question', 'blocking_issue', 'acceptance_change', 'dependency', 'decision')),
+    anchor_exact text NOT NULL CHECK (length(anchor_exact) BETWEEN 1 AND 16000),
+    anchor_prefix text NOT NULL DEFAULT '' CHECK (length(anchor_prefix) <= 512),
+    anchor_suffix text NOT NULL DEFAULT '' CHECK (length(anchor_suffix) <= 512),
+    text_hash text NOT NULL CHECK (text_hash ~ '^[0-9a-f]{64}$'),
+    start_offset integer NOT NULL CHECK (start_offset >= 0),
+    end_offset integer NOT NULL CHECK (end_offset > start_offset),
+    author_ref text NOT NULL CHECK (length(author_ref) BETWEEN 1 AND 256),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE plan.annotation_revision (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    rev_no integer NOT NULL CHECK (rev_no >= 1),
+    body text NOT NULL CHECK (length(body) <= 16384),
+    editor_ref text NOT NULL CHECK (length(editor_ref) BETWEEN 1 AND 256),
+    edited_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (annotation_id, rev_no)
+);
+CREATE TABLE plan.annotation_event (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    event text NOT NULL CHECK (event IN ('opened', 'addressed', 'resolved', 'withdrawn', 'deleted')),
+    resolution text NOT NULL DEFAULT 'none' CHECK (resolution IN ('none', 'accepted', 'rejected', 'deferred')),
+    agent_response text CHECK (length(agent_response) <= 16384),
+    actor_kind text NOT NULL CHECK (actor_kind IN ('user', 'agent', 'system')),
+    actor_ref text NOT NULL CHECK (length(actor_ref) BETWEEN 1 AND 256),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (annotation_id, seq)
+);
+CREATE TABLE plan.annotation_link (
+    annotation_id uuid NOT NULL REFERENCES plan.annotation (id),
+    to_version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    outcome text NOT NULL CHECK (outcome IN ('carried', 'needs_reanchor', 'orphaned', 'reanchored_by_user')),
+    section_key text CHECK (length(section_key) <= 512),
+    start_offset integer CHECK (start_offset >= 0),
+    end_offset integer CHECK (end_offset > start_offset),
+    candidates jsonb NOT NULL DEFAULT '[]'::jsonb,
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (annotation_id, to_version_id, seq),
+    -- a place is given exactly when the annotation has one in the target version
+    CHECK ((outcome IN ('carried', 'reanchored_by_user')) = (start_offset IS NOT NULL AND end_offset IS NOT NULL AND section_key IS NOT NULL))
+);
+CREATE INDEX annotation_version ON plan.annotation (version_id);
+CREATE INDEX annotation_link_target ON plan.annotation_link (to_version_id);
+CREATE TRIGGER annotation_append_only BEFORE UPDATE OR DELETE ON plan.annotation FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_revision_append_only BEFORE UPDATE OR DELETE ON plan.annotation_revision FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_event_append_only BEFORE UPDATE OR DELETE ON plan.annotation_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_link_append_only BEFORE UPDATE OR DELETE ON plan.annotation_link FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_no_truncate BEFORE TRUNCATE ON plan.annotation FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_revision_no_truncate BEFORE TRUNCATE ON plan.annotation_revision FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_event_no_truncate BEFORE TRUNCATE ON plan.annotation_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER annotation_link_no_truncate BEFORE TRUNCATE ON plan.annotation_link FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+"#,
+        down: "DROP TABLE plan.annotation_link; DROP TABLE plan.annotation_event; DROP TABLE plan.annotation_revision; DROP TABLE plan.annotation;",
+    },
+];
 
 const CACHE: &[Step] = &[Step {
     version: 1,
@@ -361,9 +432,10 @@ CREATE INDEX entry_lru ON cache.entry (last_used_at, key);
 /// leaves the schema (one migration owner per schema); `model_id` and `weight_sha256` name rows of
 /// `ai.model` by value. Time is `cfa4_time::Tick` as `bigint`. `mi.embedding` needs pgvector and is
 /// created by a later step that tolerates a cluster without the extension.
-const MI: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const MI: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA mi;
 -- one row per media file, identified by its content hash, never by its path (R1: `sha256s1`);
 -- until the background indexer has computed the hash the asset is `pending_hash` and has none
@@ -480,8 +552,28 @@ CREATE TABLE mi.job_checkpoint (
     FOREIGN KEY (asset_id, generation) REFERENCES mi.index_generation (asset_id, generation) ON DELETE CASCADE
 );
 "#,
-    down: "DROP SCHEMA mi CASCADE;",
-}];
+        down: "DROP SCHEMA mi CASCADE;",
+    },
+    // DM-12: what a re-scan found out about a file (moved, rewritten, gone, back); the rows are history,
+    // never an input of a search
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE mi.change_event (
+    id bigserial PRIMARY KEY,
+    asset_id uuid NOT NULL REFERENCES mi.asset (id) ON DELETE CASCADE,
+    kind text NOT NULL CHECK (kind IN ('moved', 'content_changed', 'missing', 'restored')),
+    old_path text CHECK (length(old_path) BETWEEN 1 AND 4096),
+    new_path text CHECK (length(new_path) BETWEEN 1 AND 4096),
+    -- `content_changed`: the asset that now holds the path
+    successor uuid,
+    at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
+"#,
+        down: "DROP TABLE mi.change_event;",
+    },
+];
 
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (
@@ -620,7 +712,8 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         // append-only tables: the app role may INSERT and SELECT only; the sightings column of the
         // session reference is the one update it keeps (plan ch. 5.2). Fixed text, no input.
         tx.batch_execute(
-            "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event FROM cfa4_app_plan; \
+            "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event, \
+             plan.annotation, plan.annotation_revision, plan.annotation_event, plan.annotation_link FROM cfa4_app_plan; \
              REVOKE UPDATE, DELETE ON plan.agent_session_ref FROM cfa4_app_plan; \
              GRANT UPDATE (last_seen_at) ON plan.agent_session_ref TO cfa4_app_plan;",
         )

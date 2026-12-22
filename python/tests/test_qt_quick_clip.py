@@ -1,4 +1,5 @@
-"""Quick Clip F1 and F4 Fit-to-Clip (CFA4-CFA3-CREATIVE-001 0.4 §2, §5): the quick mode of the Qt GUI.
+"""Quick Clip F1, F2 captions, F3 clip suggestions and F4 Fit-to-Clip (CFA4-CFA3-CREATIVE-001 0.4 §2–§5): the
+quick mode of the Qt GUI.
 
 The model tests need no Qt (they run in the plain Python job): a hostile ``quickClip.state`` reply
 gives an empty state, the clip swap keeps the pair's span, and ``--quick-clip`` files become the
@@ -17,18 +18,33 @@ import pytest
 from cfa4_qt.__main__ import main
 from cfa4_qt.quick_clip.model import (
     ASPECTS,
+    CAPTION_STYLES,
     FIT_MODES,
+    SPLIT_LAYOUTS,
     STEP_LABELS,
+    SUGGEST_LENGTHS,
     TICKS_PER_SECOND,
+    CaptionLine,
     Clip,
     QuickState,
+    apply_suggestion_request,
+    caption_text_request,
+    captions_request,
     clip_at,
+    face_model_plan,
     fit_request,
     launch_request,
+    parse_captions,
     parse_narrations,
     parse_state,
+    parse_suggestions,
+    parse_template,
+    replace_shot_request,
     seconds_label,
+    split_request,
+    suggest_request,
     swap_moves,
+    template_request,
 )
 
 S = TICKS_PER_SECOND
@@ -93,7 +109,61 @@ def test_a_malformed_reply_gives_an_empty_state_never_an_error(bad: Any) -> None
     st = parse_state(bad)
     assert st.sequence is None and st.clips == () and st.aspect is None and st.mode == "editor"
     assert st.width >= 0 and st.duration >= 0
-    assert st.step_enabled("trim") and not st.step_enabled("captions"), "the F1 defaults"
+    assert all(st.step_enabled(x) for x in STEP_LABELS), "every step is live since F2"
+
+
+CAPTIONS: dict[str, Any] = {
+    "track": 90,
+    "style": "boxed",
+    "count": 2,
+    "items": [
+        {"caption": 92, "start": 2 * S, "duration": S, "text": "Second speaker\nhere."},
+        {"caption": 91, "start": 0, "duration": S, "text": "Hello world."},
+    ],
+}
+
+
+def test_captions_are_read_in_time_order_and_hostile_entries_left_out() -> None:
+    track, style, lines = parse_captions(CAPTIONS)
+    assert (track, style) == (90, "boxed")
+    assert [c.caption for c in lines] == [91, 92]
+    st = parse_state(reply(captions=CAPTIONS))
+    assert st.caption_track == 90 and st.caption_style == "boxed" and len(st.captions) == 2
+    hostile = {
+        "track": 90,
+        "style": "comic",
+        "items": [
+            None,
+            "x",
+            {"caption": "1"},
+            {"caption": 1, "start": 0, "duration": -1, "text": "a"},
+            {"caption": 2, "start": 0, "duration": 1, "text": 5},
+            {"caption": 3, "start": 0, "duration": 1, "text": "ok"},
+        ],
+    }
+    track, style, lines = parse_captions(hostile)
+    assert track == 90 and style is None and [c.caption for c in lines] == [3]
+    hostile_values: list[Any] = [None, [], "x", {"track": "90"}, {"track": True, "items": CAPTIONS["items"]}]
+    for bad in hostile_values:
+        assert parse_captions(bad) == (None, None, ())
+    assert parse_state(reply(captions=None)).caption_track is None
+
+
+def test_caption_requests() -> None:
+    assert list(CAPTION_STYLES) == ["bold", "boxed", "yellow"]
+    assert captions_request("yellow") == ("quickClip.captions", {"style": "yellow"})
+    assert captions_request("comic") == ("quickClip.captions", {"style": "bold"}), "an unknown style: the default"
+    assert captions_request("boxed", "whisper-base") == (
+        "quickClip.captions",
+        {"style": "boxed", "model": "whisper-base"},
+    )
+    line = CaptionLine(91, 0, S, "Hello world.")
+    assert caption_text_request(line, " Hello, world! ") == (
+        "captions.setText",
+        {"caption": 91, "text": "Hello, world!"},
+    )
+    assert caption_text_request(line, "Hello world.") is None, "unchanged"
+    assert caption_text_request(line, "   ") is None, "deleting is the full editor's job"
 
 
 def test_swapping_neighbours_keeps_the_pair_span_and_gaps() -> None:
@@ -241,6 +311,9 @@ class FakeHost:
     def play_tts_preview(self) -> None:
         self.calls.append("playPreview")
 
+    def play_program_range(self, start: int, end: int) -> None:
+        self.calls.append(f"playRange {start} {end}")
+
 
 def last(host: FakeHost) -> Any:
     """The engine request sent last (Any: each assertion compares it with another shape)."""
@@ -372,7 +445,7 @@ def test_every_interactive_widget_has_a_quick_clip_automation_id(qt: Any) -> Non
 
 def test_the_audio_step_fits_a_narration_and_applies_a_suggestion_only_on_apply(qt: Any) -> None:
     w, host = window(qt)
-    state = reply(narrations=[NARRATION], steps=[{"id": x, "enabled": x != "captions"} for x in STEP_LABELS])
+    state = reply(narrations=[NARRATION], steps=[{"id": x, "enabled": True} for x in STEP_LABELS])
     host.engine.replies["quickClip.open"] = state
     host.engine.replies["quickClip.state"] = state
     w.enter()
@@ -419,4 +492,378 @@ def test_add_narration_speaks_at_the_chosen_clip(qt: Any) -> None:
     w.clips.setCurrentRow(1)
     w.add_narration_button.click()
     assert last(host) == ("tts.create", {"text": "Hello.", "time": 2 * S})
+    w.close_for_quit()
+
+
+MODELS: dict[str, Any] = {
+    "available": True,
+    "default": "whisper-base",
+    "models": [{"id": "whisper-base", "name": "Whisper base", "license": "MIT", "size": 1, "installed": True}],
+}
+
+
+def test_the_captions_step_transcribes_captions_restyles_and_edits(qt: Any) -> None:
+    w, host = window(qt)
+    state = reply(captions=CAPTIONS, steps=[{"id": x, "enabled": True} for x in STEP_LABELS])
+    host.engine.replies["transcript.models"] = MODELS
+    host.engine.replies["quickClip.captions"] = {"track": 90, "captions": 2, "style": "bold", "transcribed": 1}
+    w.enter()
+    assert w.make_captions_button.isEnabled()
+    assert w.caption_list.count() == 0
+    # one button: the model record first, then the captions with the installed model
+    w.caption_style.setCurrentIndex(w.caption_style.findData("bold"))
+    w.make_captions_button.click()
+    assert ("transcript.models", {}) in host.engine.sent
+    assert ("quickClip.captions", {"style": "bold", "model": "whisper-base"}) in host.engine.sent
+    assert "2" in w.captions_status.text()
+    # the state lists the captions; the style follows the engine's
+    host.engine.replies["quickClip.state"] = state
+    w.show_state(parse_state(state))
+    assert w.caption_list.count() == 2 and w.caption_style.currentData() == "boxed"
+    assert "\n" not in w.caption_list.item(1).text(), "a two-line caption is shown on one line"
+    # another style restyles the existing track
+    w.caption_style.setCurrentIndex(w.caption_style.findData("yellow"))
+    w._caption_style_chosen(w.caption_style.currentIndex())
+    assert last(host) == ("quickClip.captionStyle", {"style": "yellow"})
+    # choosing a caption moves the playhead and shows its text; Apply sends only a change
+    w.caption_list.setCurrentRow(1)
+    assert ("playhead.set", {"time": 2 * S}) in host.engine.sent
+    assert w.caption_text.toPlainText() == "Second speaker\nhere."
+    n = len(host.engine.sent)
+    w.caption_apply_button.click()
+    assert len(host.engine.sent) == n, "unchanged text: nothing sent"
+    w.caption_text.setPlainText("Second speaker\nis here.")
+    w.caption_apply_button.click()
+    assert last(host) == ("captions.setText", {"caption": 92, "text": "Second speaker\nis here."})
+    w.close_for_quit()
+
+
+def test_without_an_installed_model_the_licence_dialog_comes_first(qt: Any) -> None:
+    from cfa4_qt.speech_model_dialog import SpeechModelDialog
+
+    w, host = window(qt)
+    host.engine.replies["transcript.models"] = {
+        **MODELS,
+        "models": [{**MODELS["models"][0], "installed": False}],
+    }
+    w.enter()
+    w.make_captions_button.click()
+    assert not any(c == "quickClip.captions" for c, _p in host.engine.sent), "nothing runs before the licence"
+    dialogs = w.findChildren(SpeechModelDialog)
+    assert dialogs and not dialogs[-1].download.isEnabled(), "download only after accepting the licence"
+    dialogs[-1].reject()
+    w.close_for_quit()
+
+
+def test_a_failed_transcription_is_shown_and_the_step_goes_on(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["transcript.models"] = MODELS
+    w.enter()
+    real = host.engine.execute
+
+    def failing(command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command == "quickClip.captions":
+            host.engine.sent.append((command, params))
+            on_error("no speech was found in the quick clip, so there is nothing to caption")
+            return
+        real(command, params, on_reply, on_error)
+
+    host.engine.execute = failing  # type: ignore[method-assign]
+    w.make_captions_button.click()
+    assert "no speech" in w.captions_status.text() and "no speech" in w.status.text()
+    assert w.make_captions_button.isEnabled(), "the user can try again"
+    w.close_for_quit()
+
+
+# ----- framing (F2): follow faces, split screen -----
+
+FACE_MODEL = {
+    "id": "yunet",
+    "name": "YuNet face detector",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/ShiqiYu/libfacedetection.train",
+    "size": 322_906,
+    "installed": False,
+    "detectorAvailable": True,
+    "downloadAvailable": True,
+}
+
+
+def test_the_reframe_subject_is_read_and_hostile_values_left_out() -> None:
+    assert parse_state(reply(reframeSubject="face")).reframe_subject == "face"
+    assert parse_state(reply(reframeSubject="saliency")).reframe_subject == "saliency"
+    bad: Any
+    for bad in (None, "nose", 1, ["face"], {"face": True}):
+        assert parse_state(reply(reframeSubject=bad)).reframe_subject is None
+
+
+def test_split_and_face_model_requests() -> None:
+    assert list(SPLIT_LAYOUTS) == ["stacked", "sideBySide"]
+    assert split_request("stacked", None) == ("quickClip.splitScreen", {"layout": "stacked"})
+    assert split_request("sideBySide", 21) == ("quickClip.splitScreen", {"layout": "sideBySide", "clips": [21]})
+    assert split_request("diagonal", None)[1]["layout"] == "stacked", "an unknown layout falls back to the default"
+    assert face_model_plan({**FACE_MODEL, "installed": True}) == "ready"
+    assert face_model_plan(FACE_MODEL) == "download"
+    assert face_model_plan({**FACE_MODEL, "downloadAvailable": False}) == "unavailable"
+    assert face_model_plan({**FACE_MODEL, "detectorAvailable": False, "installed": True}) == "unavailable"
+    hostile: tuple[Any, ...] = (None, [], "x", {"installed": "yes"})
+    for bad_record in hostile:
+        assert face_model_plan(bad_record) == "unavailable"
+
+
+def test_follow_faces_with_an_installed_model_switches_the_subject(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = {**FACE_MODEL, "installed": True}
+    w.enter()
+    assert w.follow_faces.isEnabled() and not w.follow_faces.isChecked()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "face"}) in host.engine.sent
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="face")
+    w.refresh()
+    assert w.follow_faces.isChecked()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "saliency"}) in host.engine.sent
+    w.close_for_quit()
+
+
+def test_follow_faces_without_the_model_asks_for_the_licence_first(qt: Any) -> None:
+    from cfa4_qt.quick_clip.face_model_dialog import FaceModelDialog
+
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["quickClip.state"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = FACE_MODEL
+    w.enter()
+    w.follow_faces.click()
+    assert not any(c in ("quickClip.reframeSubject", "face.downloadModel") for c, _p in host.engine.sent), (
+        "nothing before the licence"
+    )
+    dialog = w.findChildren(FaceModelDialog)[-1]
+    assert dialog.objectName() == "faceModel" and dialog.download.objectName() == "faceModel.download"
+    assert not dialog.download.isEnabled(), "download only after accepting the licence"
+    assert "323 KB" in dialog.info.text() and "BSD-3-Clause" in dialog.info.text()
+    dialog.accept_licence.setChecked(True)
+    host.engine.replies["face.downloadModel"] = {"model": "yunet", "following": True}
+    dialog.download.click()
+    assert ("face.downloadModel", {"licenseAccepted": True}) in host.engine.sent
+    sent = [c for c, _p in host.engine.sent]
+    assert sent.index("quickClip.reframeSubject") > sent.index("face.downloadModel"), (
+        "the subject switches after the download"
+    )
+    # a cancelled dialog leaves the box as the engine has it
+    w2, host2 = window(qt)
+    host2.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host2.engine.replies["face.model"] = FACE_MODEL
+    w2.enter()
+    w2.follow_faces.click()
+    w2.findChildren(FaceModelDialog)[-1].reject()
+    assert not w2.follow_faces.isChecked()
+    assert not any(c == "quickClip.reframeSubject" for c, _p in host2.engine.sent)
+    w.close_for_quit()
+    w2.close_for_quit()
+
+
+def test_follow_faces_in_a_build_without_face_detection_says_so(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.open"] = reply(reframeSubject="saliency")
+    host.engine.replies["face.model"] = {**FACE_MODEL, "detectorAvailable": False}
+    w.enter()
+    w.follow_faces.click()
+    assert ("quickClip.reframeSubject", {"subject": "face"}) in host.engine.sent
+    assert "not available" in w.status.text()
+    w.close_for_quit()
+
+
+def test_split_screen_sends_the_chosen_clip_and_layout(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    assert w.split_button.isEnabled()
+    w.split_button.click()
+    assert ("quickClip.splitScreen", {"layout": "stacked"}) in host.engine.sent
+    w.clips.setCurrentRow(0)
+    w.split_layout.setCurrentIndex(1)
+    w.split_button.click()
+    assert ("quickClip.splitScreen", {"layout": "sideBySide", "clips": [20]}) in host.engine.sent
+    # no Auto Reframe yet (a 16:9 quick clip of 16:9 footage): nothing to follow
+    assert not w.follow_faces.isEnabled()
+    w.close_for_quit()
+
+
+# ----- clip suggestions (F3) -----
+
+SUGGESTIONS: dict[str, Any] = {
+    "sequence": 7,
+    "length": 15 * S,
+    "energy": True,
+    "suggestions": [
+        {
+            "rank": 2,
+            "start": 20 * S,
+            "end": 34 * S,
+            "duration": 14 * S,
+            "score": 71,
+            "text": "Second stretch.",
+            "reasons": ["boundaries"],
+            "keywordHits": [],
+        },
+        {
+            "rank": 1,
+            "start": 2 * S,
+            "end": 17 * S,
+            "duration": 15 * S,
+            "score": 88,
+            "text": "The best stretch.",
+            "reasons": ["length", "keywords", "rm -rf"],
+            "keywordHits": ["best"],
+        },
+        None,
+        {"rank": 3, "start": 5 * S, "end": 5 * S, "score": 50},
+        {"rank": 4, "start": -1, "end": 9, "score": 50},
+        {"rank": True, "start": 1, "end": 9, "score": 50},
+    ],
+}
+
+
+def test_suggestions_are_read_best_first_and_hostile_entries_left_out() -> None:
+    found = parse_suggestions(SUGGESTIONS)
+    assert [c.rank for c in found] == [1, 2]
+    best = found[0]
+    assert (best.start, best.end, best.duration, best.score) == (2 * S, 17 * S, 15 * S, 88)
+    assert best.reasons == ("length", "keywords"), "an unknown reason code is left out"
+    assert best.keyword_hits == ("best",)
+    bads: tuple[Any, ...] = (None, [], "x", {"suggestions": "x"}, {"suggestions": [{"rank": 1}]})
+    for bad in bads:
+        assert parse_suggestions(bad) == ()
+    assert parse_suggestions({"suggestions": [{"rank": 1, "start": 0, "end": 9, "score": 900}]})[0].score == 100
+
+
+def test_suggestion_requests() -> None:
+    assert SUGGEST_LENGTHS[0] == 30
+    assert suggest_request(15, "") == ("quickClip.suggestClips", {"length": 15})
+    assert suggest_request(7, "  ") == ("quickClip.suggestClips", {"length": 30}), "an unknown length: the default"
+    assert suggest_request(60, "launch, price  launch,demo") == (
+        "quickClip.suggestClips",
+        {"length": 60, "keywords": ["launch", "price", "demo"]},
+    )
+    many = " ".join(f"k{i}" for i in range(50))
+    assert len(suggest_request(30, many)[1]["keywords"]) == 32
+    assert len(suggest_request(30, "x" * 500)[1]["keywords"][0]) == 64
+    best = parse_suggestions(SUGGESTIONS)[0]
+    assert apply_suggestion_request(best) == ("quickClip.applySuggestion", {"start": 2 * S, "end": 17 * S})
+
+
+def test_find_clips_lists_plays_and_keeps_only_on_use(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["quickClip.suggestClips"] = SUGGESTIONS
+    w.enter()
+    assert w.suggest_button.isEnabled() and not w.suggest_use_button.isEnabled()
+    w.suggest_length.setCurrentIndex(w.suggest_length.findData(15))
+    w.suggest_keywords.setText("best")
+    w.suggest_button.click()
+    assert last(host) == ("quickClip.suggestClips", {"length": 15, "keywords": ["best"]})
+    assert not any(c == "transcript.generate" for c, _p in host.engine.sent), "already transcribed"
+    assert w.suggest_list.count() == 2 and w.suggest_list.currentRow() == 0
+    assert "88" in w.suggest_list.item(0).text() and "best" in w.suggest_list.item(0).text()
+    # listing and playing change nothing: only Use sends an edit
+    n = len(host.engine.sent)
+    w.suggest_play_button.click()
+    assert host.calls[-1] == f"playRange {2 * S} {17 * S}"
+    assert len(host.engine.sent) == n
+    host.engine.replies["quickClip.applySuggestion"] = reply(duration=15 * S)
+    w.suggest_list.setCurrentRow(1)
+    w.suggest_use_button.click()
+    assert last(host) == ("quickClip.applySuggestion", {"start": 20 * S, "end": 34 * S})
+    assert w.suggest_list.count() == 0 and "Undo" in w.suggest_status.text()
+    w.close_for_quit()
+
+
+def test_find_clips_transcribes_first_and_an_edit_makes_the_list_stale(qt: Any) -> None:
+    w, host = window(qt)
+    state = reply(untranscribed=[3])
+    host.engine.replies["quickClip.open"] = state
+    host.engine.replies["transcript.models"] = MODELS
+    host.engine.replies["transcript.generate"] = {"items": [3]}
+    host.engine.replies["quickClip.suggestClips"] = SUGGESTIONS
+    w.enter()
+    assert w.state.untranscribed == (3,)
+    w.suggest_button.click()
+    sent = [c for c, _p in host.engine.sent]
+    assert sent.index("transcript.generate") < sent.index("quickClip.suggestClips")
+    assert ("transcript.generate", {"items": [3], "model": "whisper-base"}) in host.engine.sent
+    assert w.suggest_list.count() == 2
+    # the quick clip changed length: the list goes
+    w.show_state(parse_state(reply(duration=3 * S)))
+    assert w.suggest_list.count() == 0 and not w.suggest_use_button.isEnabled()
+    w.close_for_quit()
+
+
+def test_a_failed_search_is_shown_and_the_step_goes_on(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    real = host.engine.execute
+
+    def failing(command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command == "quickClip.suggestClips":
+            host.engine.sent.append((command, params))
+            on_error("the quick clip has no transcript yet")
+            return
+        real(command, params, on_reply, on_error)
+
+    host.engine.execute = failing  # type: ignore[method-assign]
+    w.suggest_button.click()
+    assert "no transcript" in w.suggest_status.text() and "no transcript" in w.status.text()
+    assert w.suggest_button.isEnabled()
+    w.close_for_quit()
+
+
+# ----- template from a reference video (F3) -----
+
+
+def test_template_state_and_requests() -> None:
+    assert parse_state(reply()).template_shots is None
+    st = parse_state(reply(template={"shots": [21, "x", -4, True, 20], "count": 2}))
+    assert st.template_shots == (21, 20)
+    bads: tuple[Any, ...] = (None, 5, [], {"shots": "x"}, {"count": 3})
+    for bad in bads:
+        assert parse_template(bad) is None
+    assert template_request("", "9:16") is None
+    assert template_request("/m/ref.mp4", "9:16") == (
+        "quickClip.templateFromReference",
+        {"path": "/m/ref.mp4", "aspect": "9:16"},
+    )
+    assert template_request("/m/ref.mp4", "2:1") == ("quickClip.templateFromReference", {"path": "/m/ref.mp4"})
+    assert replace_shot_request(None, "/m/mine.mp4") is None
+    assert replace_shot_request(21, "") is None
+    assert replace_shot_request(21, "/m/mine.mp4") == ("quickClip.replaceShot", {"clip": 21, "path": "/m/mine.mp4"})
+
+
+def test_template_from_reference_and_replace_shot(qt: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    from PySide6.QtWidgets import QFileDialog
+
+    w, host = window(qt)
+    w.enter()
+    assert w.replace_shot_button.isHidden(), "only a template has shots to replace"
+    picked = ["/m/ref.mp4"]
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *_a, **_k: (picked[0], ""))
+    template = reply(template={"shots": [20, 21], "count": 2})
+    host.engine.replies["quickClip.templateFromReference"] = {**template, "template": {"shots": 2, "beats": 0}}
+    host.engine.replies["quickClip.state"] = template
+    w.template_button.click()
+    assert ("quickClip.templateFromReference", {"path": "/m/ref.mp4", "aspect": "9:16"}) in host.engine.sent
+    assert "2" in w.status.text()
+    w.show_state(parse_state(template))
+    assert not w.replace_shot_button.isHidden() and not w.replace_shot_button.isEnabled(), "choose a shot first"
+    w.clips.setCurrentRow(1)
+    assert w.replace_shot_button.isEnabled()
+    picked[0] = "/m/mine.mp4"
+    w.replace_shot_button.click()
+    assert last(host) == ("quickClip.replaceShot", {"clip": 21, "path": "/m/mine.mp4"})
+    # a cancelled file dialog sends nothing
+    picked[0] = ""
+    n = len(host.engine.sent)
+    w.replace_shot_button.click()
+    w.template_button.click()
+    assert len(host.engine.sent) == n
     w.close_for_quit()

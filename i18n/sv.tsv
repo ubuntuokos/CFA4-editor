@@ -4225,6 +4225,16 @@ export.summary	Low	låg
 	Clear Legibility Markers	Rensa läsbarhetsmarkörer
 	Text legibility: no problems found	Textens läsbarhet: inga problem hittades
 	Text legibility: {count} problems marked on the timeline (orange markers)	Textens läsbarhet: {count} problem markerade på tidslinjen (orange markörer)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikal synkrullning
+	Rolls per Second	Rullningar per sekund
+	Bar Height	Synkbalkens höjd
+	Tear	Reva
+	TV Reception	Tv-mottagning
+	Ghost Offset	Spökbildsförskjutning
+	Ghost Strength	Spökbildsstyrka
+	Interference	Interferens
+	Old TV	Gammal tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreducering
 	Bits per Channel	Bitar per kanal
@@ -4255,6 +4265,17 @@ export.summary	Low	låg
 	Tiles	Plattor
 	Band Direction	Bandriktning
 	Jitter Direction	Skakningsriktning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Bildhopp
+	Jumps per Second	Hopp per sekund
+	Wave Jitter	Vågskakning
+	Line Block	Radblock
+	Band Height	Bandhöjd
+	Analog Noise	Analogt brus
+	Digital Stripe	Digital rand
+	Density	Täthet
+	Stripe Height	Randhöjd
+	Color Intensity	Färgintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvton
 	Dither	Dithering
@@ -4649,6 +4670,13 @@ export.summary	Low	låg
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sida {page}: grafikmallen “{template}” har inte fält för all text i blocket; resten utelämnas
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sida {page}: mallfältet “{control}” → “{part}” används inte (ingen sådan textkontroll, eller inte huvud, brödtext eller svans)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sida {page}: bilder utelämnas på titel-, förtext-, kapitel- och namnskyltssidor
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stamning
+	Downsample	Nedsampling
+	Period	Period
+	Slice Length	Snittlängd
+	Probability	Sannolikhet
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatisk färg
 	Auto Contrast	Automatisk kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	låg
 	Black Clip	Svartklippning
 	White Clip	Vitklippning
 	Snap Neutral Midtones	Neutrala mellantoner
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Flytta ned
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Flyttar en 2,39:1-bild med svarta fält till bildens nederkant: båda svarta fälten överst, plats för undertexter
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35 % uppe till vänster
 	Picture-in-picture: 35 % scale in the upper left	Bild-i-bild: 35 % skala uppe till vänster
@@ -4669,6 +4700,11 @@ export.summary	Low	låg
 	Split screen: the middle half of the picture fills the left half of the frame	Delad skärm: bildens mittersta halva fyller rutans vänstra halva
 	Split Screen Right	Delad skärm höger
 	Split screen: the middle half of the picture fills the right half of the frame	Delad skärm: bildens mittersta halva fyller rutans högra halva
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duoton
+	Gradient Map	Övertoningskarta
+	Night Vision	Mörkerseende
+	Midtone Color	Mellantonsfärg
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Styrka på sveplinjer
@@ -4695,6 +4731,13 @@ export.summary	Low	låg
 	Lower Threshold	Nedre tröskel
 	Upper Threshold	Övre tröskel
 	Ascending	Stigande
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Stjärnstrålar
+	Diffraction	Diffraktion
+	Light Trails	Ljusspår
+	Trail Length	Spårlängd
+	Neon	Neon
+	Hue Drift	Nyansdrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tidsbaserad brusreducering
 	Frames Each Side	Bildrutor på varje sida
@@ -4846,6 +4889,11 @@ export.summary	Low	låg
 	24-bit	24 bitar
 	32-bit float	32-bitars flyttal
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiv skärpa
+	Limit	Begränsning
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual
@@ -4854,6 +4902,19 @@ export.summary	Low	låg
 	Encode Resolution	Kodningsupplösning
 	Half	Halv
 	Quarter	Fjärdedel
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Snabb glitch
+	Kaleidoscope Mirror	Kalejdoskopspegel
+	Glitch Amount	Glitch-mängd
+	Channel Shift	Kanalförskjutning
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonmappning
+	Source Peak	Källans topp
+	Hue Preservation	Bevara nyans
+	Highlight Desaturation	Avmättning av högdagrar
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Mjuk film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomning
 	Start Time (seconds)	Starttid (sekunder)
@@ -5218,6 +5279,8 @@ export.summary	Low	låg
 	DVD menu	DVD-meny
 	Menu title	Menytitel
 	Chapter menu	Kapitelmeny
+	DVD subtitles	DVD-undertexter
+	Subtitle language (en)	Undertextspråk (en)
 	System	System
 	Locations	Platser
 	External Programs	Externa program
@@ -5780,6 +5843,8 @@ export.summary	Low	låg
 	Quality tuning	Kvalitetsinställning
 	Lookahead	Lookahead
 	Unidirectional B-frames	Enkelriktade B-bildrutor
+	Hierarchical B-frames	Hierarkiska B-bilder
+	Temporal filter	Temporalt filter
 	High quality	Hög kvalitet
 	Ultra high quality	Ultrahög kvalitet
 	Headphone monitor	Hörlursmonitor
@@ -5889,3 +5954,398 @@ export.summary	Low	låg
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP spelas i biografhögtalare: DCP-o-matic får högtalarmixen.
 # F10-C19b: media layer
 	New Media Layer	Nytt medielager
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-mus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alla statusar
+	All types	Alla typer
+	All vendors	Alla tillverkare
+	Best effort	Bästa möjliga
+	Blocked: see the reason above.	Blockerad: se orsaken ovan.
+	Blocked: {reason}	Blockerad: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitet
+	Connection	Anslutning
+	Control surface	Kontrollyta
+	Controller Devices	Kontrollenheter
+	Controller Devices…	Kontrollenheter…
+	Dial / key pad	Ratt / knappsats
+	In use by another program	Används av ett annat program
+	Indirect (system driver)	Indirekt (systemdrivrutin)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-knappsats
+	Last test	Senaste test
+	Loading the device catalogue…	Läser in enhetskatalogen…
+	Model dependent	Beror på modell
+	Network controller	Nätverkskontroll
+	No feature is listed for this model yet.	Inga funktioner är listade för den här modellen ännu.
+	No hardware test report yet.	Ingen hårdvarutestrapport ännu.
+	Only part of it is verified by a hardware test report.	Endast en del är verifierad av en hårdvarutestrapport.
+	Partial	Delvis
+	Partially verified	Delvis verifierad
+	Pedal	Pedal
+	Phase	Fas
+	Planned	Planerad
+	Re-verification needed: the report is for another adapter version.	Ny verifiering behövs: rapporten gäller en annan adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Skrivskyddad: alla enheter som CFA4 planerar eller stöder, anslutna eller inte. Statusen beräknas från hårdvarutestrapporter.
+	Reason	Orsak
+	Search by name…	Sök efter namn…
+	Status: {status} · Goal: {goal}	Status: {status} · Mål: {goal}
+	The adapter does not offer this feature.	Adaptern erbjuder inte den här funktionen.
+	The device catalogue could not be read: {error}	Enhetskatalogen kunde inte läsas: {error}
+	This engine does not offer the device catalogue.	Den här motorn erbjuder inte enhetskatalogen.
+	USB	USB
+	Unavailable	Inte tillgänglig
+	Unsupported	Stöds inte
+	Verified	Verifierad
+	Verified with firmware {firmware}.	Verifierad med firmware {firmware}.
+	Virtual device	Virtuell enhet
+	none yet	inte ännu
+	{shown} of {total} device(s)	{shown} av {total} enhet(er)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certifikatkedjor
+	Signer	Undertecknare
+	Intermediate	Mellanliggande
+	Root	Rot
+	Valid until	Giltig till
+	Thumbprint	Fingeravtryck
+	Edit rate	Redigeringshastighet
+	Aspect ratio	Bildformat
+	Encrypted	Krypterad
+	Signature verifies	Signaturen är giltig
+	Signature does not verify: {error}	Signaturen är ogiltig: {error}
+	Chain problem: {error}	Kedjeproblem: {error}
+	Issuer	Utfärdare
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenskörning
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimentell, endast för experter. Detta startar en lokal inferensmotor från tredje part på den här datorn. Använd den bara om du förstår vad det innebär för minne, diskutrymme och säkerhet.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: inte installerad. Körningen är avstängd och kan inte slås på härifrån ännu.
+	Enable the local inference runtime	Aktivera den lokala inferenskörningen
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimentell, inte verifierad: textgenerering, chatt, bildförståelse, strukturerad extraktion.
+	Not available: embeddings, audio and video.	Inte tillgängligt: inbäddningar, ljud och video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motorn körs som en separat process som bara det här programmet kan nå på den här datorn. Den har ingen nätverksåtkomst under körning, skickar ingen telemetri och laddar inte ner några modeller. Endast modellfiler som du själv tillhandahåller används.
+	Models are managed in the Model Manager, not here.	Modeller hanteras i Modellhanteraren, inte här.
+# F10-C19c: layer groups
+	Stagger	Förskjutning
+	Choose…	Välj…
+	File:	Fil:
+	Item:	Objekt:
+	Importing…	Importerar…
+	Import External File	Importera extern fil
+	Import External File…	Importera extern fil…
+	Show origins	Visa ursprung
+	HLS ABR ladder	HLS ABR-stege
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stege: H.264 i 1080p, 720p, 480p och 360p (6, 3, 1,5 och 0,8 Mbps), AAC 160 kbps, segment på 6 sekunder; versioner högre än sekvensen utelämnas
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skärm för uppspelning i helskärm
+	Warn when free space is below	Varna när ledigt utrymme är under
+	When a camera card is inserted	När ett kamerakort sätts i
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Vit, med kontur
+	White on a dark box	Vit på mörk ruta
+	Yellow, outlined	Gul, med kontur
+	Make Captions	Skapa undertexter
+	Transcribing…	Transkriberar…
+	{count} captions	Undertexter: {count}
+	No captions yet	Inga undertexter än
+	Make Quick Clip Captions	Skapa undertexter för snabbklipp
+	Quick Clip Caption Style	Undertextstil för snabbklipp
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tillgänglig med den här GPU:n (experimentell)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: endast CPU (ROCm-körmiljön kan inte användas)
+	ROCm runtime: {version}	ROCm-körmiljö: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: inte installerad. Körmiljön är avstängd.
+	Status: installed and off.	Status: installerad och avstängd.
+	Status: running.	Status: körs.
+	I understand the warning above and want to use the runtime.	Jag har förstått varningen ovan och vill använda körmiljön.
+	No sound folder	Ingen ljudmapp
+	Search sounds	Sök ljud
+	Place at playhead	Placera vid uppspelningshuvudet
+	{n} sounds loaded.	{n} ljud lästes in.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ljud avvisades (första: {id}: {reason}).
+	{n} sounds	{n} ljud
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Källa: {source}
+	Credit: {credit}	Erkännande: {credit}
+	Sound Effects	Ljudeffekter
+	No style folder	Ingen stilmapp
+	No style	Ingen stil
+	Open styles…	Öppna stilar…
+	{n} styles loaded.	{n} stilar lästes in.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilar avvisades (första: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Strömkopia
+	Stream Copy failed.	Strömkopieringen misslyckades.
+	Bit-exact	Bitidentisk
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-profil
+	Preserve	Behåll
+	Verify	Verifiera
+	Copying…	Kopierar…
+	Cancelling…	Avbryter…
+	Guarantee	Garanti
+	Multiplex	Multiplex
+	Service name	Tjänstenamn
+	Service provider	Tjänsteleverantör
+	Timestamps	Tidsstämplar
+	HSL Qualifier	HSL-kvalificerare
+	Lightness Min	Minsta ljushet
+	Lightness Max	Största ljushet
+	Keep Selection	Behåll markering
+	Remove Selection	Ta bort markering
+	Matte View	Mattevy
+	Allow this external request?	Tillåt den här externa begäran?
+	Provider	Leverantör
+	Purpose	Syfte
+	Address called	Anropad adress
+	Host	Värd
+	Leaves this computer	Lämnar den här datorn
+	Size limit	Storleksgräns
+	Size reported	Rapporterad storlek
+	Terms	Villkor
+	Target	Mål
+	Only project metadata	Endast projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Storlekskontroll
+	I allow this one request	Jag tillåter just den här begäran
+	Approval is not connected yet; nothing is sent.	Godkännandet är inte anslutet än; ingenting skickas.
+	The called address, with the video address inside it	Den anropade adressen med videons adress inbäddad
+	This computer's IP address	Den här datorns IP-adress
+	The program name (User-Agent: CFA4)	Programnamnet (User-Agent: CFA4)
+	Object View	Objektvy
+	{objects} objects, {beds} bed channels	{objects} objekt, {beds} bed-kanaler
+	Mask Reveal	Maskavslöjande
+	Start Size	Startstorlek
+	Expansion	Utvidgning
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Framträdande
+	Face	Ansikte
+	Largest	Största
+	Leftmost	Längst till vänster
+	Rightmost	Längst till höger
+	Custom Aspect	Anpassat bildformat
+	Quick Clip Split Screen	Delad skärm för snabbklipp
+	Follow faces	Följ ansikten
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisk omkomponering håller ett ansikte i bild i stället för det livligaste området
+	Top and bottom	Upptill och nedtill
+	Split Screen	Delad skärm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Två talare i de två halvorna: det valda klippet (en tvåbild) eller klippet under uppspelningshuvudet
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Den här versionen har ingen ansiktsigenkänning: automatisk omkomponering följer det livligaste området
+	Face model	Ansiktsmodell
+	Download the face model	Ladda ned ansiktsmodellen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansiktsmodellen ({kb} kB, {licence}) är inte nedladdad: läs licensen, godkänn den och ladda ned den.
+	Downloading the face model…	Laddar ned ansiktsmodellen…
+	The face model was downloaded.	Ansiktsmodellen har laddats ned.
+	Channel Matte	Kanalmask
+	Matte Channel	Maskkanal
+	Displacement Map	Förskjutningskarta
+	Map	Karta
+	Horizontal Channel	Horisontell kanal
+	Vertical Channel	Vertikal kanal
+	Edges	Kanter
+	Clamp	Begränsa
+	Wrap	Slå runt
+	Transparent	Transparent
+	Template tracker	Mallspårare
+	Production Board	Produktionstavla
+	Ready for approval	Redo för godkännande
+	Not ready for approval: {reason}	Inte redo för godkännande: {reason}
+	Blur Type	Oskärpetyp
+	Blur Center	Oskärpecentrum
+	Best	Bäst
+	Text Reveal	Textavslöjande
+	Bold	Fet
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	nära längden
+	whole sentences	hela meningar
+	few pauses	få pauser
+	lively	livlig
+	keywords	nyckelord
+	Keywords (optional)	Nyckelord (valfritt)
+	Find Clips	Hitta klipp
+	Find stretches of this length in what is said (transcribes the clip first)	Söker avsnitt av den här längden i det som sägs (transkriberar klippet först)
+	Clip Suggestions	Klippförslag
+	Play	Spela upp
+	Use This Clip	Använd det här klippet
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behåll bara det här avsnittet av snabbklippet (Ångra hämtar tillbaka resten)
+	{count} suggestions	{count} förslag
+	No stretch of this length was found: try another length	Inget avsnitt av den här längden hittades: prova en annan längd
+	Looking for clips…	Söker efter klipp…
+	Clip kept. Undo brings the whole video back.	Klippet behölls. Ångra hämtar tillbaka hela videon.
+	The clip changed: find clips again	Klippet har ändrats: sök efter klipp igen
+	Suggest Quick Clips	Föreslå snabbklipp
+	Use Clip Suggestion	Använd klippförslag
+	Debugging	Felsökning
+	Information	Information
+	Log level	Loggnivå
+	Logs and Diagnostics	Loggar och diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motorn skriver sin logg till mappen Logs i datakatalogen, en fil per dag, sparas i 14 dagar. Miljövariabeln RUST_LOG åsidosätter den här nivån om den är satt.
+	Expressions…	Uttryck…
+	Functions:	Funktioner:
+	Run on a volume…	Kör på en volym…
+	This machine trusts this source.	Den här datorn litar på den här källan.
+	This machine does not trust this source yet: it cannot be run here.	Den här datorn litar inte på den här källan ännu: den kan inte köras här.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketet skrevs: {path} ({files} filer). CFA4 skickar det inte någonstans.
+	CFA4 editor	CFA4-redigerare
+	Collecting…	Samlar in…
+	Component	Komponent
+	Copied.	Kopierat.
+	Create Diagnostics Bundle…	Skapa diagnostikpaket…
+	Log folder: {path}	Loggmapp: {path}
+	Open Log Folder	Öppna loggmappen
+	The bundle could not be written: {message}	Paketet kunde inte skrivas: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versionerna av de program och bibliotek som denna CFA4 körs på. Kopiera dem till en felrapport.
+	Versions	Versioner
+	not found on this computer	hittades inte på den här datorn
+	not known	okänd
+	not part of this build	ingår inte i det här bygget
+	Box Blur	Boxoskärpa
+	Blur Radius	Oskärperadie
+	Iterations	Iterationer
+	Fractal Noise	Fraktalt brus
+	Fractal	Fraktal
+	Gate	Grind
+	Measure Production	Mät produktion
+	Layer	Lager
+	Lock	Lås
+	Needs review	Behöver granskas
+	Needs fix	Behöver rättas
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Mall från referens…
+	A video's shots and beats become a skeleton; then give each shot your own picture	En videos tagningar och taktslag blir ett skelett; ge sedan varje tagning din egen bild
+	Replace Shot…	Ersätt tagning…
+	The chosen shot takes your picture and keeps its place and length	Den valda tagningen får din bild och behåller plats och längd
+	Finding the reference's shots…	Söker referensens tagningar…
+	{count} shots found: choose a shot, then Replace Shot…	{count} tagningar hittades: välj en tagning, sedan Ersätt tagning…
+	Quick Clip Template from Reference…	Snabbklippsmall från referens…
+	Replace Quick Clip Shot…	Ersätt snabbklippets tagning…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sida {page}: övergången “{name}” har ingen parameter “{param}”; den utelämnas
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sida {page}: övergång “{name}”: “{param}” kan inte vara “{value}”; standardvärdet behålls
+	page {page}: transition “{name}”: only the first {count} parameters are read	sida {page}: övergång “{name}”: bara de första {count} parametrarna läses
+	Conversion	Konvertering
+	Mirror Edges	Spegla kanter
+	Motion Tile	Rörlig bricka
+	Output Height	Utdatahöjd
+	Output Width	Utdatabredd
+	Polar Coordinates	Polära koordinater
+	Polar to Rectangular	Polär till rätvinklig
+	Rectangular to Polar	Rätvinklig till polär
+	Tile Center	Brickans mitt
+	Tile Height	Brickans höjd
+	Tile Width	Brickans bredd
+	Set Caption Style/Layer/Review/Lock	Ange textningens stil/lager/granskning/lås
+	Time Displacement	Tidsförskjutning
+	Max Displacement (seconds)	Maximal förskjutning (sekunder)
+	Mask feather	Maskfjäder
+	Mask opacity	Maskopacitet
+	Mask expansion	Maskutvidgning
+	Background Blur	Oskärpa i bakgrunden
+	Matte Layer	Masklager
+	Matte From	Mask från
+	Matte Feather	Mjuka upp masken
+	Stretch Matte to Fit	Sträck masken till passform
+	Invert Matte	Invertera mask
+	Ripple	Krusning
+	Ripple Center	Krusningens mittpunkt
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kortvideoverktyg
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Gör en kort stående video i ett fönster med CFA4 Qt-redigerarens snabbläge
+	DIF stream	DIF-ström
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Skydda med lösenord
+	Repeat the password	Upprepa lösenordet
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ett glömt lösenord kan inte återställas. Bara CFA4 öppnar den skyddade filen.
+	Short password: use at least 12 characters.	Kort lösenord: använd minst 12 tecken.
+	Enter a password.	Ange ett lösenord.
+	The passwords do not match.	Lösenorden stämmer inte överens.
+	Import pack…	Importera paket…
+	Open a recipe folder first; the pack is unpacked into it.	Öppna först en receptmapp; paketet packas upp i den.
+	{n} files unpacked into {dest}.	{n} filer uppackade i {dest}.
+	Background Replace	Byt bakgrund
+	Replacement Layer	Ersättningslager
+	ADM file:	ADM-fil:
+	Choose an output file other than the source.	Välj en utdatafil som skiljer sig från källan.
+	Choose two different tracks.	Välj två olika spår.
+	First track:	Första spåret:
+	Objects (track: UID, format, pack):	Objekt (spår: UID, format, paket):
+	Output file:	Utdatafil:
+	Second track:	Andra spåret:
+	Swap ADM Tracks	Byt ADM-spår
+	Swap ADM Tracks…	Byt ADM-spår…
+	Swapped ({n} objects moved): {file}	Bytt ({n} objekt flyttade): {file}
+	{n} tracks, {m} objects	{n} spår, {m} objekt
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertexter går till den aktiva sekvensen. En transkriptions- eller oEmbed-fil kräver ett objekt.
+	Imported ({provider}).	Importerat ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (objekt {item}): {provider}, revision {revision}, {file}
+	Add to selection	Lägg till i markering
+	Area selection	Områdesmarkering
+	Combination	Kombination
+	Deselect	Avmarkera
+	Multi-button gesture	Flerknappsgest
+	On release	Vid släpp
+	Rocker	Vippgest
+	Wheel	Hjul
+	Wheel down	Hjul nedåt
+	Wheel left	Hjul åt vänster
+	Wheel right	Hjul åt höger
+	Wheel up	Hjul uppåt
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	gest
+	rocker	vipp
+	selection	markering
+	Goal	Mål
+	(start of the plan)	(början av planen)
+	3D (ST 429-10)	Stereoskopisk 3D (ST 429-10)
+	Acceptance criteria	Acceptanskriterier
+	Add to favourites	Lägg till i favoriter
+	Agent	Programagent
+	All motion	Alla rörelser
+	All origins	Alla ursprung
+	All recipes	Alla recept
+	Anchor X	Ankare X
+	Anchor Y	Ankare Y
+	Apply Effect	Tillämpa effekt
+	Caution	Försiktighet
+	Certificates	Certifikat
+	Changes requested	Ändringar begärda
+	Completed	Slutförd
+	Content hash: {hash}	Innehållshash: {hash}
+	Dependencies	Beroenden
+	Exclusions	Undantag
+	Executing	Körs
+	Execution authorized	Körning godkänd
+	Expected output	Förväntat resultat
+	Favourites	Favoriter
+	HTML (shown as text, not run):	HTML (visas som text, körs inte):
+	Import Report	Importrapport
+	Important	Viktigt
+	Imported	Importerade
+	Mine	Mina
+	Motion blur	Rörelseoskärpa
+	Motion blur angle	Vinkel för rörelseoskärpa
+	No plans yet.	Inga planer ännu.
+	Not carried into the exported file:	Fördes inte med till den exporterade filen:
+	Nothing was changed: the clip keeps its keyframes.	Inget ändrades: klippet behåller sina nyckelbilder.
+	Own	Egna
+	Plan Review	Plangranskning
+	Plan scope	Planens omfattning
+	Plans are not available: {why}	Planer är inte tillgängliga: {why}
+	Recently used	Senast använda
+	Remove from favourites	Ta bort från favoriter
+	Replace keyframes	Ersätt nyckelbilder
+	Risks	Risker
+	Session	Arbetssession
+	Show report	Visa rapport
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klippet har redan nyckelbilder där det här receptet animerar. Ersätta dem med receptets? Ett Ångra tar tillbaka dem.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Resultatet är inte identiskt med källprogrammets utdata: {unsupported} element importerades inte och {converted} konverterades ungefärligt.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Det här projektet har inga 3D-tillgångar. Importera en glTF-, GLB-, OBJ- eller STL-fil.
+	Tip	Tips
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
+	{n} plans	{n} planer

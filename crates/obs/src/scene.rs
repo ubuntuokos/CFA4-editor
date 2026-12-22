@@ -18,7 +18,7 @@
 //! Everything in a [`HostScene`] comes from another process: [`HostScene::load`] checks every
 //! number and every file before anything is drawn, and a bad layer is an error, never a panic.
 
-use crate::sources::{AudioRef, CameraSpec, MAX_CAPTURES};
+use crate::sources::{AudioRef, CameraSpec, MAX_CAPTURES, ScreenSpec, ScreenTarget};
 use crate::{Frame, PixelFormat, Result, StudioError, VideoSettings};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -82,13 +82,24 @@ pub enum PictureRef {
         #[serde(default)]
         fps: u32,
     },
+    /// A screen or window (S2d) the host captures through the desktop portal: its own dialog asks
+    /// the person what to share, then the stream is the layer. `token` is the restore token of an
+    /// earlier permission (empty: ask).
+    Screen {
+        #[serde(default)]
+        target: ScreenTarget,
+        #[serde(default)]
+        cursor: bool,
+        #[serde(default)]
+        token: String,
+    },
 }
 
 impl PictureRef {
     fn size(&self) -> (u32, u32) {
         match self {
             // the placeholder picture; the camera's own frames have their own size
-            PictureRef::Camera { .. } => (1, 1),
+            PictureRef::Camera { .. } | PictureRef::Screen { .. } => (1, 1),
             PictureRef::Color { width, height, .. } | PictureRef::Raw { width, height, .. } | PictureRef::Feed { width, height, .. } => (*width, *height),
         }
     }
@@ -145,6 +156,8 @@ pub struct LoadedLayer {
     /// The camera behind the layer ([`PictureRef::Camera`]); `picture` is then a transparent
     /// placeholder until the camera delivers frames.
     pub camera: Option<CameraSpec>,
+    /// The screen or window behind the layer ([`PictureRef::Screen`]); a placeholder like a camera.
+    pub screen: Option<ScreenSpec>,
 }
 
 /// A scene whose pictures are loaded and checked.
@@ -195,6 +208,12 @@ pub fn write_raw(path: &Path, picture: &Picture) -> Result<()> {
 }
 
 impl HostScene {
+    /// The ids of the capture sources of the scene: its sound sources, cameras and screens.
+    pub fn capture_ids(&self) -> Vec<u64> {
+        let layers = self.layers.iter().filter(|l| matches!(l.picture, PictureRef::Camera { .. } | PictureRef::Screen { .. })).map(|l| l.id);
+        self.audio.iter().map(|a| a.id).chain(layers).collect()
+    }
+
     /// Checks the scene and loads its pictures. Any bad layer makes the whole scene an error, so
     /// the host keeps showing the scene it had.
     pub fn load(&self) -> Result<LoadedScene> {
@@ -207,9 +226,9 @@ impl HostScene {
         for a in &self.audio {
             a.check()?;
         }
-        let cameras = self.layers.iter().filter(|l| matches!(l.picture, PictureRef::Camera { .. })).count();
-        if cameras > MAX_CAPTURES {
-            return Err(StudioError::Invalid(format!("{cameras} cameras; at most {MAX_CAPTURES}")));
+        let captures = self.layers.iter().filter(|l| matches!(l.picture, PictureRef::Camera { .. } | PictureRef::Screen { .. })).count();
+        if captures > MAX_CAPTURES {
+            return Err(StudioError::Invalid(format!("{captures} cameras and screens; at most {MAX_CAPTURES}")));
         }
         // every number first, so nothing is read or allocated for a scene that will be refused
         let mut total = 0u64;
@@ -225,11 +244,18 @@ impl HostScene {
         let mut layers = Vec::with_capacity(self.layers.len());
         for l in &self.layers {
             let mut camera = None;
+            let mut screen = None;
             let (picture, feed) = match &l.picture {
                 PictureRef::Camera { device, width, height, fps } => {
                     let spec = CameraSpec { id: l.id, device: device.clone(), width: *width, height: *height, fps: *fps };
                     spec.check()?;
                     camera = Some(spec);
+                    (solid([0; 4], 1, 1), None)
+                }
+                PictureRef::Screen { target, cursor, token } => {
+                    let spec = ScreenSpec { id: l.id, target: *target, cursor: *cursor, token: token.clone() };
+                    spec.check()?;
+                    screen = Some(spec);
                     (solid([0; 4], 1, 1), None)
                 }
                 PictureRef::Color { rgba, width, height } => (solid(*rgba, *width, *height), None),
@@ -240,7 +266,7 @@ impl HostScene {
                     (newest.map_or_else(|| solid([0; 4], *width, *height), |(_, p)| p), Some(std::path::PathBuf::from(path)))
                 }
             };
-            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed, camera });
+            layers.push(LoadedLayer { id: l.id, picture, transform: l.transform, feed, camera, screen });
         }
         Ok(LoadedScene { revision: self.revision, layers, audio: self.audio.clone() })
     }
@@ -481,7 +507,7 @@ mod tests {
     }
 
     fn layer(id: u64, picture: Picture, transform: Transform) -> LoadedLayer {
-        LoadedLayer { id, picture, transform, feed: None, camera: None }
+        LoadedLayer { id, picture, transform, feed: None, camera: None, screen: None }
     }
 
     /// BGRA of the canvas pixel (x, y).
@@ -591,6 +617,28 @@ mod tests {
             ..Default::default()
         };
         assert!(many.load().is_err(), "too many cameras");
+    }
+
+    #[test]
+    fn screens_are_layers_the_host_captures() {
+        let screen = |token: &str| HostScene {
+            revision: 1,
+            layers: vec![Layer {
+                id: 8,
+                picture: PictureRef::Screen { target: ScreenTarget::Monitor, cursor: true, token: token.into() },
+                transform: Transform::default(),
+            }],
+            ..Default::default()
+        };
+        let loaded = screen("tok").load().expect("load");
+        assert_eq!(loaded.layers[0].screen, Some(ScreenSpec { id: 8, target: ScreenTarget::Monitor, cursor: true, token: "tok".into() }));
+        assert_eq!((loaded.layers[0].picture.width, loaded.layers[0].picture.height), (1, 1));
+        assert!(screen("").load().is_ok(), "no token: the portal asks");
+        assert!(screen("a\0b").load().is_err());
+        assert_eq!(screen("").capture_ids(), vec![8]);
+        let wire = r#"{"revision":1,"layers":[{"id":8,"picture":{"type":"screen"}}]}"#;
+        let parsed: HostScene = serde_json::from_str(wire).expect("wire form");
+        assert!(matches!(&parsed.layers[0].picture, PictureRef::Screen { target: ScreenTarget::Either, cursor: false, .. }));
     }
 
     #[test]

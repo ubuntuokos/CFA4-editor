@@ -26,7 +26,7 @@ G1/G2 kapujához tartozik.
 |---|---|
 | **V0** – Media Services meghatározása | **Kész:** ADR 0007, CFA4 #514, beolvasztva 2026-11-04. Az Asset lépcsőhöz az MS-1 fázis kell (probe, bélyegkép) |
 | **V1** – CPU-only megvalósíthatósági mérés (REV-01, -03, -04, -05; proxyformátum kiválasztása) | **Nincs még mérve.** A CFA4-MIN gépen kell futnia (István gépén, `scripts/dev/run-minspec.sh`). Lásd az 5. pontot |
-| **File Services** | **Tervvázlat kész:** [CFA4-FILE-SERVICES-001](CFA4-FILE-SERVICES-001-TERVVAZLAT-2026-11-06.md). Jóváhagyásra vár (#43, #45). Az Asset lépcsőhöz az FS-1 fázis kell |
+| **File Services** | **Tervvázlat kész:** [CFA4-FILE-SERVICES-001](../CFA4-FILE-SERVICES-001-1.0.md). Jóváhagyásra vár (#43, #45). Az Asset lépcsőhöz az FS-1 fázis kell |
 | 3. lépcső (Structure) | G1 PASS: az asset a produkcióhoz tartozik, a fán kívül, `EntityLink`-kel kapcsolódik |
 | 4. lépcső (Workflow) | G1 PASS: a verzió-jóváhagyás alapfolyamat |
 

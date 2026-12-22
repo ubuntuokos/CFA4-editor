@@ -11,9 +11,17 @@
 
 pub mod contract;
 pub mod events;
+pub mod growing;
+pub mod integrity;
+pub mod monitor;
+pub mod recover;
 pub mod session;
 pub mod testsrc;
 
-pub use contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder};
+pub use contract::{ExtentView, RecordError, RecordHandle, RecordJob, RecordReport, Recorder, SharedExtent};
 pub use events::Event;
+pub use growing::GrowingSource;
+pub use integrity::{Digest, DigestSource, HashingWriter, Verdict};
+pub use monitor::{Incident, Monitor};
+pub use recover::{RecoverError, RecoveryReport, recover, recover_file};
 pub use session::{Session, SessionError, State};

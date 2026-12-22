@@ -24,6 +24,11 @@ pub const MEDIA_LAYER: &str = "graphic_media";
 /// How a media layer's picture sits in its box: whole inside it, covering it (cut to the box),
 /// or stretched to it.
 pub const FIT_OPTS: &[&str] = &["Fit", "Fill", "Stretch"];
+/// A group of layers that move, fade and start together (F10-C19c). It draws nothing itself.
+pub const GROUP_LAYER: &str = "graphic_group";
+/// The graphic's 2.5D camera (F10-C19d): layers at a Depth are seen through it in perspective.
+/// It draws nothing itself; the first visible one is used.
+pub const CAMERA_LAYER: &str = "graphic_camera";
 
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
@@ -39,7 +44,12 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER
+}
+
+/// The uid of the group layer `e` belongs to (0 = none). A group is never in a group.
+pub fn layer_group(e: &EffectInstance) -> u64 {
+    if e.effect == GROUP_LAYER || e.effect == CAMERA_LAYER { 0 } else { e.layer.as_ref().map_or(0, |x| x.group) }
 }
 
 /// The project items the media layers of `effects` show (F10-C19b), so they count as used.
@@ -118,6 +128,8 @@ fn transform() -> Vec<ParamDef> {
         bo("uniform_scale", "Uniform Scale", true, T),
         p("rotation", "Rotation", ParamKind::Angle, ParamValue::Float(0.0), true, T),
         fl("opacity", "Opacity", 100.0, (0.0, 100.0), (0.0, 100.0), "%", T),
+        // F10-C19d: how far behind the frame the layer is, as the graphic's camera sees it
+        fl("depth", "Depth", 0.0, (-100_000.0, 100_000.0), (-5000.0, 5000.0), "", T),
         // F10-C19a: how the layer mixes with the layers below it in the graphic
         chc("blend", "Blend Mode", crate::effect::BLEND_MODES, 0, T),
     ]
@@ -133,6 +145,50 @@ fn mask_and_reveal() -> Vec<ParamDef> {
         fl("reveal_progress", "Reveal Progress", 100.0, (0.0, 100.0), (0.0, 100.0), "%", M),
         fl("reveal_softness", "Reveal Softness", 20.0, (0.0, 10_000.0), (0.0, 400.0), "", M),
     ]
+}
+
+/// F10-C19c: a group layer: its name, how its members start one after another, and a transform
+/// (without a blend mode: the members keep their own).
+fn group_def() -> EffectDef {
+    const G: &str = "Group";
+    let mut params = vec![
+        tx("name", "Layer Name", "", false, ""),
+        p(
+            "stagger",
+            "Stagger",
+            ParamKind::Float { min: 0.0, max: 600.0, soft_min: 0.0, soft_max: 5.0, unit: "s", decimals: 2 },
+            ParamValue::Float(0.0),
+            false,
+            G,
+        ),
+        chc("stagger_order", "Order", CHAR_ORDER_OPTS, 0, G),
+    ];
+    params.extend(transform().into_iter().filter(|d| d.id != "blend"));
+    EffectDef { id: GROUP_LAYER, name: "Group", kind: EffectKind::Video, category: &[], params, intrinsic: false, accelerated: true, float32: true, yuv: false }
+}
+
+/// F10-C19d: the camera layer: where it looks (Position), its roll (Rotation), how near it is
+/// (Z Position, toward the layers as it grows) and its Perspective Distance (focal length in px).
+fn camera_def() -> EffectDef {
+    const C: &str = "Camera";
+    let params = vec![
+        tx("name", "Layer Name", "", false, ""),
+        p("position", "Position", ParamKind::Point, ParamValue::Vec2(Vec2::new(f64::NAN, f64::NAN)), true, C),
+        p("rotation", "Rotation", ParamKind::Angle, ParamValue::Float(0.0), true, C),
+        fl("cam_z", "Z Position", 0.0, (-100_000.0, 100_000.0), (-5000.0, 5000.0), "", C),
+        fl("persp_distance", "Perspective Distance", 1000.0, (50.0, 100_000.0), (200.0, 5000.0), "", C),
+    ];
+    EffectDef {
+        id: CAMERA_LAYER,
+        name: "Camera",
+        kind: EffectKind::Video,
+        category: &[],
+        params,
+        intrinsic: false,
+        accelerated: true,
+        float32: true,
+        yuv: false,
+    }
 }
 
 fn layer_def(id: &'static str, name: &'static str, mut params: Vec<ParamDef>) -> EffectDef {
@@ -238,6 +294,8 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 bo("media_loop", "Loop", false, MEDIA),
             ],
         ),
+        group_def(),
+        camera_def(),
     ]
 }
 
@@ -398,6 +456,30 @@ pub enum LayerContent {
     Text(TextProps),
     Shape(ShapeProps),
     Media(MediaProps),
+    /// A group layer (F10-C19c): nothing to draw.
+    Group(GroupProps),
+    /// The camera (F10-C19d): nothing to draw.
+    Camera(CameraProps),
+}
+
+/// The graphic's camera (F10-C19d). Its Position (the point it looks at, shown at the frame's
+/// centre) and Rotation (roll) are in the layer's transform.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CameraProps {
+    /// How far the camera has moved toward the layers (px); a layer at Depth `z` is
+    /// `distance + z - z_position` from it.
+    pub z: f64,
+    /// Perspective Distance: a layer this far from the camera is shown at its own size.
+    pub distance: f64,
+}
+
+/// What a group layer does to its members' timing (F10-C19c).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroupProps {
+    /// How much later each member starts than the one before it.
+    pub stagger: Tick,
+    /// The members' start order: an index into [`CHAR_ORDER_OPTS`].
+    pub order: u32,
 }
 
 /// A layer evaluated at one time.
@@ -420,6 +502,13 @@ pub struct LayerSpec {
     /// Blend mode with the layers below it in the graphic (F10-C19a): index into
     /// [`crate::effect::BLEND_MODES`], 0 = Normal.
     pub blend: u32,
+    /// The uid of the group layer this layer belongs to (F10-C19c; 0 = none).
+    pub group: u64,
+    /// The group's transform, applied after the layer's own (F10-C19c; set when the graphic's
+    /// layers are put together, `None` for a layer evaluated on its own).
+    pub parent: Option<cfa4_geom::Affine>,
+    /// Depth behind the frame (F10-C19d); only a camera layer makes it count.
+    pub depth: f64,
 }
 
 fn val(e: &EffectInstance, id: &str, t: Tick) -> ParamValue {
@@ -466,6 +555,13 @@ pub fn eval_layer_source(e: &EffectInstance, t: Tick, frame: (u32, u32)) -> Opti
 }
 
 fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option<LayerSpec> {
+    // Glitch Pop (CFA4-SHADERS-001 H6): a sideways jolt (in font sizes) and a skew for this frame
+    let pop = if animate && e.effect == TEXT_LAYER && ch(e, "anim", t) == crate::text_animator::GLITCH_POP {
+        let pr = crate::text_animator::progress(t.seconds(), ff(e, "anim_delay", t) as f64, ff(e, "anim_duration", t) as f64);
+        crate::text_animator::glitch_pop(pr, t.seconds(), e.layer.as_ref().map_or(0, |x| x.uid))
+    } else {
+        (0.0, false)
+    };
     let content = match e.effect.as_str() {
         TEXT_LAYER => LayerContent::Text({
             let source = ss(e, "text", t);
@@ -496,7 +592,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 leading: ff(e, "leading", t),
                 baseline_shift: ff(e, "baseline_shift", t),
                 faux_bold: bb(e, "faux_bold", t),
-                faux_italic: bb(e, "faux_italic", t),
+                faux_italic: bb(e, "faux_italic", t) || pop.1,
                 caps: ch(e, "caps", t),
                 underline: bb(e, "underline", t),
                 strikethrough: bb(e, "strikethrough", t),
@@ -547,6 +643,11 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 looped: bb(e, "media_loop", t),
             })
         }
+        GROUP_LAYER => LayerContent::Group(GroupProps {
+            stagger: Tick::from_seconds_f64(f64::from(ff(e, "stagger", t)).clamp(0.0, 600.0)),
+            order: ch(e, "stagger_order", t).min(3),
+        }),
+        CAMERA_LAYER => LayerContent::Camera(CameraProps { z: f64::from(ff(e, "cam_z", t)), distance: f64::from(ff(e, "persp_distance", t)) }),
         _ => return None,
     };
     let mut strokes = Vec::new();
@@ -575,6 +676,8 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
     });
     let pos = vv(e, "position", t);
     let position = if pos.x.is_nan() || pos.y.is_nan() { Vec2::new(frame.0 as f64 / 2.0, frame.1 as f64 / 2.0) } else { pos };
+    let jolt = pop.0 * f64::from(ff(e, "size", t).max(0.1));
+    let position = if jolt.is_finite() && jolt != 0.0 { Vec2::new(position.x + jolt, position.y) } else { position };
     let s = ff(e, "scale", t) as f64 / 100.0;
     let sw = if bb(e, "uniform_scale", t) { s } else { ff(e, "scale_width", t) as f64 / 100.0 };
     Some(LayerSpec {
@@ -613,6 +716,9 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             let b = ch(e, "blend", t);
             if (b as usize) < crate::effect::BLEND_MODES.len() { b } else { 0 }
         },
+        group: layer_group(e),
+        parent: None,
+        depth: f64::from(ff(e, "depth", t)),
     })
 }
 
@@ -691,6 +797,23 @@ pub fn new_shape_layer(shape: u32, position: Vec2, size: Vec2, points: Vec<[f32;
     e
 }
 
+/// A new group layer turning about `center` (graphic canvas pixels) (F10-C19c): its position and
+/// anchor are both `center`, so it moves nothing until it is changed.
+pub fn new_group_layer(center: Vec2) -> EffectInstance {
+    let mut e = layer_instance(GROUP_LAYER);
+    set(&mut e, "position", ParamValue::Vec2(center));
+    set(&mut e, "anchor", ParamValue::Vec2(center));
+    e
+}
+
+/// A new camera looking at `center` (graphic canvas pixels) from the default distance (F10-C19d):
+/// it changes nothing until it moves or a layer gets a Depth.
+pub fn new_camera_layer(center: Vec2) -> EffectInstance {
+    let mut e = layer_instance(CAMERA_LAYER);
+    set(&mut e, "position", ParamValue::Vec2(center));
+    e
+}
+
 /// A new media layer showing project `item` in a `size` box at `position` (graphic canvas
 /// pixels) (F10-C19b).
 pub fn new_media_layer(item: crate::ItemId, position: Vec2, size: Vec2) -> EffectInstance {
@@ -713,6 +836,10 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         if first.is_empty() { "Text".into() } else { first.chars().take(40).collect() }
     } else if e.effect == MEDIA_LAYER {
         format!("Media {:02}", index + 1)
+    } else if e.effect == GROUP_LAYER {
+        format!("Group {:02}", index + 1)
+    } else if e.effect == CAMERA_LAYER {
+        "Camera".into()
     } else {
         format!("Shape {:02}", index + 1)
     }

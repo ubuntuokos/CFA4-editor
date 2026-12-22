@@ -217,6 +217,12 @@ fn coords(kind: Kind, sequences: usize, chan: usize, seq: usize, slot: usize, m:
     (x * 2, y * 2)
 }
 
+/// Position (in units of 8 pixels, x and y) of macroblock `m` of video segment `slot` of DIF
+/// sequence `seq` of channel `chan` in a DVCPRO 50 picture: a 16x8 pixel macroblock.
+pub(crate) fn sd422_position(sequences: usize, chan: usize, seq: usize, slot: usize, m: usize) -> (usize, usize) {
+    coords(Kind::Sd422, sequences, chan, seq, slot, m)
+}
+
 /// 720p: a 100 Mbit/s DIF frame carries two pictures; the first half (channels 0-1, signalled
 /// in the first DIF block's ID) sits 72 macroblock rows lower in FFmpeg's numbering.
 fn adjust_720(frame: &[u8], mb_y: usize) -> usize {

@@ -277,6 +277,36 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 b("invert", "Invert Blur", false),
             ],
         ),
+        // CFA4's own (matting plan 1.1, BG-1): blur the background around a foreground matte on
+        // another track (a key, a track matte, later an AI matte); the foreground stays sharp.
+        video(
+            "background_blur",
+            "Background Blur",
+            BLUR,
+            vec![
+                ch("layer", "Matte Layer", TRACK_CHOICES, 0),
+                ch("source", "Matte From", &["Alpha", "Luminance"], 0),
+                px("max", "Maximum Blur", 30.0, 500.0, 100.0),
+                px("feather", "Matte Feather", 4.0, 100.0, 50.0),
+                b("stretch", "Stretch Matte to Fit", true),
+                b("invert", "Invert Matte", false),
+            ],
+        ),
+        // CFA4's own (matting plan 1.1, BG-1): keep the foreground matte of one track and put
+        // another track's picture behind it.
+        video(
+            "background_replace",
+            "Background Replace",
+            BLUR,
+            vec![
+                ch("layer", "Matte Layer", TRACK_CHOICES, 0),
+                ch("source", "Matte From", &["Alpha", "Luminance"], 0),
+                ch("replacement", "Replacement Layer", TRACK_CHOICES, 0),
+                px("feather", "Matte Feather", 4.0, 100.0, 50.0),
+                b("stretch", "Stretch Matte to Fit", true),
+                b("invert", "Invert Matte", false),
+            ],
+        ),
         video(
             "focus_blur",
             "Focus Blur",
@@ -775,6 +805,30 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 seed(),
             ],
         ),
+        // CFA4-SHADERS-001 H4: one-knob Glitch (glitch-this idea) and Kaleidoscope as an effect
+        video(
+            "quick_glitch",
+            "Quick Glitch",
+            GLITCH,
+            vec![
+                pct("amount", "Glitch Amount", 30.0),
+                pct("channel", "Channel Shift", 30.0),
+                b("scanlines", "Scan Lines", false),
+                fs("rate", "Changes per Second", 10.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
+        video(
+            "kaleidoscope_mirror",
+            "Kaleidoscope Mirror",
+            DISTORT,
+            vec![
+                fs("segments", "Segments", 6.0, (2.0, 32.0), (2.0, 32.0), "", 0),
+                ang("rotation", "Rotation", 0.0),
+                pt("center", "Center", f64::NAN, f64::NAN),
+                fs("zoom", "Zoom", 100.0, (25.0, 1000.0), (25.0, 400.0), "%", 0),
+            ],
+        ),
         video(
             "databend",
             "Databend",
@@ -829,6 +883,65 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
             ],
         ),
+        // ---- Glitch II (CFA4-SHADERS-001 H1) ----
+        video(
+            "screen_jump",
+            "Screen Jump",
+            GLITCH,
+            vec![
+                pct("amount", "Amount", 20.0),
+                ch("direction", "Direction", GLITCH_AXES, 1),
+                fs("rate", "Jumps per Second", 2.0, (0.0, 60.0), (0.0, 30.0), "", 2),
+                ch("interval", "Interval", GLITCH_INTERVALS, 0),
+                fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
+            ],
+        ),
+        video(
+            "wave_jitter",
+            "Wave Jitter",
+            GLITCH,
+            vec![
+                px("amplitude", "Amplitude", 12.0, 2000.0, 200.0),
+                px("wavelength", "Wavelength", 120.0, 10000.0, 1000.0),
+                fs("speed", "Speed", 1.0, (-60.0, 60.0), (-10.0, 10.0), "", 2),
+                px("split", "RGB Split", 4.0, 500.0, 50.0),
+                ch("direction", "Direction", GLITCH_AXES, 0),
+                ch("interval", "Interval", GLITCH_INTERVALS, 0),
+                fs("frequency", "Frequency", 1.0, (0.0, 25.0), (0.0, 25.0), "", 2),
+            ],
+        ),
+        video(
+            "line_block",
+            "Line Block",
+            GLITCH,
+            vec![
+                pct("amount", "Amount", 30.0),
+                px("height", "Band Height", 12.0, 1024.0, 128.0),
+                px("distance", "Max Distance", 60.0, 4096.0, 1280.0),
+                pct("color", "Color Damage", 40.0),
+                fs("rate", "Changes per Second", 8.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
+        video(
+            "analog_noise",
+            "Analog Noise",
+            GLITCH,
+            vec![pct("amount", "Amount", 25.0), b("mono", "Monochrome", false), pct("flicker", "Flicker", 20.0), seed()],
+        ),
+        video(
+            "digital_stripe",
+            "Digital Stripe",
+            GLITCH,
+            vec![
+                pct("density", "Density", 15.0),
+                px("height", "Stripe Height", 3.0, 256.0, 32.0),
+                px("distance", "Max Distance", 40.0, 4096.0, 1280.0),
+                pct("intensity", "Color Intensity", 60.0),
+                fs("rate", "Changes per Second", 12.0, (0.0, 60.0), (0.0, 30.0), "", 1),
+                seed(),
+            ],
+        ),
         // A real codec datamosh: one P picture of CFA4's H.264 encoder decoded again and again.
         video(
             "datamosh_bloom",
@@ -854,6 +967,41 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 pct("blend", "Blend With Original", 0.0),
             ],
         ),
+        // ---- Analog TV faults (CFA4-SHADERS-001 H2) ----
+        video(
+            "vertical_sync_roll",
+            "Vertical Sync Roll",
+            GLITCH,
+            vec![
+                fs("speed", "Rolls per Second", 0.5, (-30.0, 30.0), (-5.0, 5.0), "", 2),
+                pct("bar", "Bar Height", 8.0),
+                px("tear", "Tear", 8.0, 1000.0, 100.0),
+            ],
+        ),
+        video(
+            "tv_reception",
+            "TV Reception",
+            GLITCH,
+            vec![
+                px("ghost_offset", "Ghost Offset", 14.0, 2000.0, 200.0),
+                pct("ghost", "Ghost Strength", 30.0),
+                pct("snow", "Snow", 20.0),
+                pct("interference", "Interference", 20.0),
+                seed(),
+            ],
+        ),
+        video(
+            "old_tv",
+            "Old TV",
+            GLITCH,
+            vec![
+                pct("vignette", "Vignette", 50.0),
+                pct("noise", "Noise", 15.0),
+                pct("flicker", "Flicker", 20.0),
+                f("saturation", "Saturation", 60.0, 0.0, 200.0, "%"),
+                seed(),
+            ],
+        ),
         // ---- Time ----
         video("posterize_time", "Posterize Time", TIME, vec![fs("rate", "Frame Rate", 12.0, (0.1, 99.0), (1.0, 60.0), "", 2)]),
         // CFA4's own (not in Premiere's bin): time displacement along one axis of the frame.
@@ -866,6 +1014,17 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("slices", "Slices", 16.0, (2.0, 60.0), (2.0, 60.0), "", 0),
                 ch("direction", "Current Frame At", SLIT_DIRECTIONS, 0),
                 b("smooth", "Blend Slices", true),
+            ],
+        ),
+        // CFA4's own (B6 H-14): a map layer's brightness picks the moment each pixel shows.
+        video(
+            "time_displacement",
+            "Time Displacement",
+            TIME,
+            vec![
+                ch("map", "Map", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                fs("max_time", "Max Displacement (seconds)", 1.0, (-10.0, 10.0), (-4.0, 4.0), "", 3),
+                fs("slices", "Slices", 8.0, (2.0, 32.0), (2.0, 32.0), "", 0),
             ],
         ),
         // ---- Transform ----
@@ -890,7 +1049,13 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 ch("preset", "Motion Preset", &["Slower Motion", "Default", "Faster Motion"], 1),
                 pt("offset", "Reframe Offset", 0.0, 0.0),
                 fs("zoom", "Reframe Zoom", 100.0, (100.0, 400.0), (100.0, 200.0), "%", 1),
-                ch("aspect", "Target Aspect", &["Sequence", "Vertical 9:16", "Square 1:1", "Vertical 4:5", "Horizontal 16:9"], 0),
+                ch("aspect", "Target Aspect", &["Sequence", "Vertical 9:16", "Square 1:1", "Vertical 4:5", "Horizontal 16:9", "Custom"], 0),
+                // CFA4-CFA3-CREATIVE-001 0.4 §3 (F2): follow a detected face (YuNet) instead of the
+                // saliency centroid; frames without a face (or without the model) keep the centroid
+                ch("subject", "Subject", &["Saliency", "Face"], 0),
+                ch("face", "Face", &["Largest", "Leftmost", "Rightmost"], 0),
+                // width ÷ height of the Custom target aspect (the split-screen layouts' halves)
+                fs("custom_aspect", "Custom Aspect", 1.0, (0.1, 10.0), (0.25, 4.0), "", 3),
             ],
         ),
         video(
@@ -1377,6 +1542,8 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
         let a32 = matches!(
             id,
             "bokeh_blur"
+                | "background_blur"
+                | "background_replace"
                 | "channel_blur"
                 | "compound_blur"
                 | "directional_blur"

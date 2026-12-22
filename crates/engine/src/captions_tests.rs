@@ -55,7 +55,7 @@ fn captions_import_edit_export_and_burn_in() {
     s.active_sequence().unwrap().check().unwrap();
 
     // export in all three formats and read back: same texts
-    for ext in ["srt", "vtt", "scc"] {
+    for ext in ["srt", "vtt", "scc", "ass"] {
         let path = dir.join(format!("out.{ext}")).to_string_lossy().to_string();
         let r = s.execute("captions.export", json!({"path": path})).unwrap();
         assert_eq!(r["captions"], 3, "{ext}: {r}");
@@ -511,4 +511,180 @@ fn fade_keyframes_share_a_short_clip() {
     // 60 + 60 in 100: 50 each, no plateau
     assert_eq!(fade_keyframes(t(100), t(60), t(60)), vec![(t(0), 0.0), (t(50), 100.0), (t(100), 0.0)]);
     assert_eq!(fade_keyframes(t(100), t(i64::MAX), t(-5)), vec![(t(0), 0.0), (t(100), 100.0)]);
+}
+
+/// AC-16: a caption command with a stale `expectedRevision` is refused and writes nothing; the
+/// revision goes up with every change, also through undo and redo, and never repeats for
+/// different content.
+#[test]
+fn caption_revisions_refuse_stale_writers_and_never_repeat() {
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    let rev = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].revision;
+    assert_eq!(rev(&s), 0);
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let r = s.execute("captions.add", json!({"text": "One"})).unwrap();
+    let one = r["caption"].as_u64().unwrap();
+    assert_eq!(rev(&s), 1, "the add changed the track");
+
+    // a writer that read revision 1 edits; a second one with the same stale revision is refused
+    s.execute("captions.setText", json!({"caption": one, "text": "A", "expectedRevision": 1})).unwrap();
+    assert_eq!(rev(&s), 2);
+    let before = s.active_sequence().unwrap().caption_tracks[0].clone();
+    let err = s.execute("captions.setText", json!({"caption": one, "text": "B", "expectedRevision": 1})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::StaleRevision { expected: 1, current: 2, .. }), "{err}");
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"), "{err}");
+    assert_eq!(s.active_sequence().unwrap().caption_tracks[0], before, "a refused command writes nothing");
+    let err = s.execute("captions.delete", json!({"captions": [one], "expectedRevision": 0})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::StaleRevision { .. }), "{err}");
+    assert!(matches!(
+        s.execute("captions.setText", json!({"caption": one, "text": "x", "expectedRevision": -1})).unwrap_err(),
+        crate::EngineError::BadParams { .. }
+    ));
+    // no expectedRevision: as before
+    s.execute("captions.setText", json!({"caption": one, "text": "C"})).unwrap();
+    assert_eq!(rev(&s), 3);
+
+    // a command that changes nothing leaves the revision alone
+    s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(rev(&s), 3);
+
+    // undo/redo: the revision keeps rising and the state it shows never reuses an old number
+    let text = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].captions[0].text.clone();
+    let mut seen = std::collections::HashMap::new();
+    seen.insert(rev(&s), text(&s));
+    for step in ["edit.undo", "edit.undo", "edit.redo", "edit.redo"] {
+        s.execute(step, json!({})).unwrap();
+        let (r, t) = (rev(&s), text(&s));
+        if let Some(prev) = seen.insert(r, t.clone()) {
+            assert_eq!(prev, t, "revision {r} was shown for different text after {step}");
+        }
+    }
+    // after undo the next edit gets a number no earlier state had
+    s.execute("edit.undo", json!({})).unwrap();
+    let after_undo = rev(&s);
+    s.execute("captions.setText", json!({"caption": one, "text": "D", "expectedRevision": after_undo})).unwrap();
+    assert!(rev(&s) > after_undo);
+    assert!(!seen.contains_key(&rev(&s)), "fresh number");
+
+    // the revision is part of captions.list
+    let r = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(r["tracks"][0]["revision"], rev(&s));
+}
+
+#[test]
+fn ass_import_keeps_styles_and_export_writes_them_back() {
+    let dir = std::env::temp_dir().join(format!("fc-ass-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("sign.ass");
+    let text = "[Script Info]\nTitle: T\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 1,0:00:01.00,0:00:02.50,Default,Bob,0,0,0,,Hello\\Nworld\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    let r = s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    assert_eq!(r["documents"][0]["captions"], 1, "{r}");
+    let tr = s.active_sequence().unwrap().caption_tracks[0].clone();
+    assert_eq!(tr.styles.len(), 1);
+    assert_eq!(tr.captions[0].ext.layer, 1);
+    assert!(tr.extra.ass_script_info.iter().any(|(k, v)| k == "PlayResX" && v == "1280"));
+    let out = dir.join("out.ass").to_string_lossy().to_string();
+    s.execute("captions.export", json!({"path": out})).unwrap();
+    let back = cfa4_captions::ass::parse(&std::fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(back.info("PlayResX"), Some("1280"));
+    assert_eq!(back.styles.len(), 1);
+    assert_eq!(back.styles[0].values[7], "-1", "bold survives the round trip");
+    assert_eq!(back.events[0].layer, 1);
+    assert_eq!(back.events[0].text, "Hello\\Nworld");
+}
+
+/// F2.5: a stale-revision error says what changed since the caller's revision, and
+/// `captions.changes` returns the logged steps with a UUIDv7 `opId`.
+#[test]
+fn stale_revision_error_lists_the_changed_cues() {
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let one = s.execute("captions.add", json!({"text": "One"})).unwrap()["caption"].as_u64().unwrap();
+    let rev = |s: &Session| s.active_sequence().unwrap().caption_tracks[0].revision;
+    let seen = rev(&s);
+    s.execute("captions.setText", json!({"caption": one, "text": "Uno"})).unwrap();
+    s.execute("captions.setTimes", json!({"caption": one, "startSeconds": 1.5, "endSeconds": 3.0})).ok();
+    let err = s.execute("captions.setText", json!({"caption": one, "text": "late", "expectedRevision": seen})).unwrap_err();
+    let msg = err.to_string();
+    assert!(msg.starts_with("CONFLICT_STALE_REVISION"), "{msg}");
+    assert!(msg.contains("changed (text"), "the error names the changed field: {msg}");
+
+    let r = s.execute("captions.changes", json!({"sinceRevision": seen})).unwrap();
+    assert_eq!(r["complete"], true, "{r}");
+    let entries = r["entries"].as_array().unwrap();
+    assert!(!entries.is_empty());
+    assert_eq!(entries[0]["command"], "captions.setText");
+    assert_eq!(entries[0]["baseRevision"], seen);
+    let op = entries[0]["opId"].as_str().unwrap();
+    assert_eq!(op.len(), 36);
+    assert_eq!(op.as_bytes()[14], b'7', "UUIDv7: {op}");
+    assert_eq!(entries[0]["changes"][0]["kind"], "changed");
+    assert_eq!(entries[0]["changes"][0]["fields"][0], "text");
+
+    // since 0 also shows the add; a deleted cue is logged as removed
+    let all = s.execute("captions.changes", json!({"sinceRevision": 0})).unwrap();
+    assert_eq!(all["entries"][0]["changes"][0]["kind"], "added", "{all}");
+    s.execute("captions.delete", json!({"captions": [one]})).unwrap();
+    let last = s.execute("captions.changes", json!({"sinceRevision": rev(&s) - 1})).unwrap();
+    assert_eq!(last["entries"][0]["changes"][0]["kind"], "removed", "{last}");
+    assert!(s.execute("captions.changes", json!({"track": 999_999})).is_err());
+}
+
+#[test]
+fn change_log_is_bounded() {
+    use crate::caption_revision::{ChangeEntry, ChangeLog, CueChange, MAX_LOGGED_CUES};
+    let mut log = ChangeLog::default();
+    for i in 0..(MAX_LOGGED_CUES as u64 / 100 + 50) {
+        log.push_for_test(ChangeEntry {
+            op_id: String::new(),
+            track: 1,
+            command: "x".into(),
+            base_revision: i,
+            revision: i + 1,
+            track_changed: false,
+            changes: (0..100).map(|c| CueChange { caption: c, cue_uuid: String::new(), kind: "changed", fields: vec!["text"] }).collect(),
+            truncated: false,
+        });
+    }
+    let (entries, complete) = log.since(1, 0);
+    assert!(entries.len() * 100 <= MAX_LOGGED_CUES + 100, "{} entries kept", entries.len());
+    assert!(!complete, "dropped entries are reported as an incomplete list");
+}
+
+/// F3.1: `captions.setCue` edits style/layer/review/lock, listing exposes them, a locked cue
+/// refuses text edits, and the command is revision-guarded.
+#[test]
+fn set_cue_edits_properties_and_edit_lock_refuses_edits() {
+    let dir = std::env::temp_dir().join(format!("fc-cue-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("cue.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,30,1\nStyle: Sign,Arial,30,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,Hello\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    let list = s.execute("captions.list", json!({})).unwrap();
+    let cue = list["tracks"][0]["captions"][0]["id"].as_u64().unwrap();
+    assert_eq!(list["tracks"][0]["styles"], json!(["Default", "Sign"]));
+    assert_eq!(list["tracks"][0]["captions"][0]["review"], "draft");
+    let rev = list["tracks"][0]["revision"].as_u64().unwrap();
+
+    s.execute("captions.setCue", json!({"caption": cue, "style": "Sign", "layer": 2, "review": "approved", "expectedRevision": rev})).unwrap();
+    let c = &s.execute("captions.list", json!({})).unwrap()["tracks"][0]["captions"][0].clone();
+    assert_eq!((c["style"].as_str(), c["layer"].as_i64(), c["review"].as_str()), (Some("Sign"), Some(2), Some("approved")));
+    // stale revision is refused
+    let err = s.execute("captions.setCue", json!({"caption": cue, "layer": 5, "expectedRevision": rev})).unwrap_err();
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"));
+    // unknown style, review and bad types are refused
+    assert!(s.execute("captions.setCue", json!({"caption": cue, "style": "Nope"})).is_err());
+    assert!(s.execute("captions.setCue", json!({"caption": cue, "review": "x"})).is_err());
+    assert!(s.execute("captions.setCue", json!({"caption": cue})).is_err());
+
+    s.execute("captions.setCue", json!({"caption": cue, "editLock": true})).unwrap();
+    assert!(s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).is_err());
+    s.execute("captions.setCue", json!({"caption": cue, "editLock": false})).unwrap();
+    s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).unwrap();
 }

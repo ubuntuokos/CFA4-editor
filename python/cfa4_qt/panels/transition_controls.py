@@ -10,6 +10,10 @@ clicking or dragging the ruler moves the playhead. Every change is one ``sequenc
 and a drag or a scrub is one undo step. Dragging the cut line where it crosses the transition moves
 the cut and the transition together (one ``timeline.roll`` on release: the clips' In and Out points
 change and the sequence keeps its length). The engine describes it with ``transitions.inspect``.
+
+A transition drawn through its own mask (Mask Reveal, F10-C20a) also lists its masks: create an
+ellipse or a rectangle, select one to edit it on the Program monitor, invert it, set its Feather and
+Expansion, or delete it (``masks.*`` with ``transition``).
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QPushButton,
     QScrollArea,
     QToolButton,
@@ -308,6 +313,8 @@ class TransitionControls(QWidget):
         self.data: dict[str, Any] | None = None
         self._shape: tuple[Any, ...] | None = None
         self.params: dict[str, Any] = {}  # param id -> its editor(s)
+        self.mask_rows: dict[int, dict[str, Any]] = {}  # mask index -> its editors
+        self._mask_gesture = 0
         self.left = QWidget(self)
         left = QVBoxLayout(self.left)
         left.setContentsMargins(10, 6, 10, 6)
@@ -354,6 +361,23 @@ class TransitionControls(QWidget):
         if self.data is not None:
             self.panel.command.emit("sequence.setTransition", {**params, "transition": self.data.get("transition")})
 
+    def mask_cmd(self, command: str, params: dict[str, Any]) -> None:
+        """A ``masks.*`` command on this transition's masks."""
+        if self.data is not None:
+            self.panel.command.emit(command, {**params, "transition": self.data.get("transition")})
+
+    def _mask_edit(self, k: int, key: str, value: float, begin: bool) -> None:
+        if begin:
+            self._mask_gesture += 1
+        self.mask_cmd("masks.set", {"mask": k, key: value, "merge": f"transition-{key}-{k}-{self._mask_gesture}"})
+
+    def _mask_select(self, k: int) -> None:
+        row = self.mask_rows.get(k)
+        if row is not None and row["selected"]:
+            self.mask_cmd("masks.select", {"none": True})
+        else:
+            self.mask_cmd("masks.select", {"mask": k})
+
     def _align(self, index: int) -> None:
         key = self.alignment.itemData(index)
         if key in ("center", "start", "end") and self.data is not None and key != self.data.get("align"):
@@ -365,10 +389,12 @@ class TransitionControls(QWidget):
         name = tr(str(data.get("name") or ""))
         self.title.setText(f"{data.get('sequenceName') or ''} · {name}")
         params = [p for p in data.get("params") or [] if isinstance(p, dict)]
-        shape = (data.get("transition"), data.get("effect"), tuple((p.get("id"), p.get("type")) for p in params))
+        masks = [m for m in data.get("masks") or [] if isinstance(m, dict)] if data.get("takesMasks") else []
+        shape = (data.get("transition"), data.get("effect"), tuple((p.get("id"), p.get("type")) for p in params),
+                 bool(data.get("takesMasks")), tuple(str(m.get("name") or "") for m in masks))
         if shape != self._shape:
             self._shape = shape
-            self._build(params)
+            self._build(params, masks if data.get("takesMasks") else None)
         self.duration.frame = max(1, as_int(data.get("frame"), 1))
         self.duration.drop = bool(data.get("dropFrame"))
         self.duration.setMaximum(max(1, as_int(data.get("maxFrames"), 1)))
@@ -383,15 +409,18 @@ class TransitionControls(QWidget):
         self.reverse.setChecked(bool(data.get("reverse")))
         for p in params:
             self._show_param(p)
+        for m in masks:
+            self._show_mask(m)
         self.lane.update()
 
-    def _build(self, params: list[dict[str, Any]]) -> None:
+    def _build(self, params: list[dict[str, Any]], masks: list[dict[str, Any]] | None = None) -> None:
         old = self.scroll.takeWidget()
         for w in (self.duration, self.alignment, self.reverse, self.reset):
             w.setParent(self)
         if old is not None:
             old.deleteLater()
         self.params = {}
+        self.mask_rows = {}
         column = QWidget()
         grid = QGridLayout(column)
         grid.setContentsMargins(0, 0, 0, 0)
@@ -416,10 +445,80 @@ class TransitionControls(QWidget):
             editor = self._param_editor(p, column)
             if editor is not None:
                 add(tr(str(p.get("label") or p.get("id") or "")), editor)
+        if masks is not None:
+            add(tr("Mask"), self._mask_tools(column))
+            for m in masks:
+                k = as_int(m.get("mask"))
+                add(str(m.get("name") or ""), self._mask_row(column, k))
         grid.addWidget(self.reset, row, 0, 1, 2, Qt.AlignmentFlag.AlignLeft)
         grid.setRowStretch(row + 1, 1)
         grid.setColumnStretch(1, 1)
         self.scroll.setWidget(column)
+
+    def _mask_tools(self, parent: QWidget) -> QWidget:
+        tools = QWidget(parent)
+        tools.setObjectName("effectControls.transition.maskTools")
+        h = QHBoxLayout(tools)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(2)
+        for text, kind, tip in (("◯", "ellipse", N_("Create ellipse mask")), ("▭", "rectangle", N_("Create 4-point polygon mask"))):
+            b = QToolButton(tools)
+            b.setObjectName(f"effectControls.transition.mask.{kind}")
+            b.setText(text)
+            b.setAutoRaise(True)
+            b.setToolTip(tr(tip))
+            b.clicked.connect(lambda _c=False, k=kind: self.mask_cmd("masks.add", {"shape": k}))
+            h.addWidget(b)
+        h.addStretch(1)
+        return tools
+
+    def _mask_row(self, parent: QWidget, k: int) -> QWidget:
+        """One mask: select it (for the Program monitor), Inverted, Feather, Expansion, delete."""
+        eid = f"effectControls.transition.mask.{k}"
+        row = QWidget(parent)
+        row.setObjectName(eid)
+        h = QHBoxLayout(row)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(6)
+        pick = QToolButton(row)
+        pick.setObjectName(f"{eid}.select")
+        pick.setText("⬚")
+        pick.setCheckable(True)
+        pick.setAutoRaise(True)
+        pick.setToolTip(tr("Mask"))
+        pick.clicked.connect(lambda _c=False: self._mask_select(k))
+        inverted = QCheckBox(tr("Inverted"), row)
+        inverted.setObjectName(f"{eid}.inverted")
+        inverted.clicked.connect(lambda on: self.mask_cmd("masks.set", {"mask": k, "inverted": bool(on)}))
+        feather = HotSpin(row, 0.0, 2000.0, 1, 0.5, "px")
+        feather.setObjectName(f"{eid}.feather")
+        feather.setToolTip(tr("Feather"))
+        feather.edited.connect(lambda v, begin: self._mask_edit(k, "feather", v, begin))
+        expansion = HotSpin(row, -10000.0, 10000.0, 1, 0.5, "px")
+        expansion.setObjectName(f"{eid}.expansion")
+        expansion.setToolTip(tr("Expansion"))
+        expansion.edited.connect(lambda v, begin: self._mask_edit(k, "expansion", v, begin))
+        delete = QToolButton(row)
+        delete.setObjectName(f"{eid}.delete")
+        delete.setText("✕")
+        delete.setAutoRaise(True)
+        delete.setToolTip(tr("Delete Mask"))
+        delete.clicked.connect(lambda _c=False: self.mask_cmd("masks.remove", {"mask": k}))
+        for w in (pick, inverted, feather, expansion, delete):
+            h.addWidget(w)
+        h.addStretch(1)
+        self.mask_rows[k] = {"select": pick, "inverted": inverted, "feather": feather, "expansion": expansion, "selected": False}
+        return row
+
+    def _show_mask(self, m: dict[str, Any]) -> None:
+        row = self.mask_rows.get(as_int(m.get("mask")))
+        if row is None:
+            return
+        row["selected"] = m.get("selected") is True
+        row["select"].setChecked(row["selected"])
+        row["inverted"].setChecked(m.get("inverted") is True)
+        row["feather"].set_value(finite(m.get("feather")))
+        row["expansion"].set_value(finite(m.get("expansion")))
 
     def _param_editor(self, p: dict[str, Any], parent: QWidget) -> QWidget | None:
         pid = str(p.get("id") or "")
@@ -451,6 +550,13 @@ class TransitionControls(QWidget):
             for o in p.get("options") or []:
                 editor.addItem(tr(str(o)))
             editor.activated.connect(lambda i, pid=pid: self.send({"params": {pid: i}}))
+        elif kind == "text":
+            # typed text (Text Reveal, F10-C20b): sent when editing finishes
+            line = QLineEdit(parent)
+            line.setObjectName(eid)
+            line.setMinimumWidth(160)
+            line.editingFinished.connect(lambda pid=pid, line=line: self._send_text(pid, line))
+            editor = line
         elif kind == "color":
             editor = QToolButton(parent)
             editor.setObjectName(eid)
@@ -502,8 +608,18 @@ class TransitionControls(QWidget):
             c = color_to_qcolor(value)
             editor.setProperty("cfa4_color", value)
             editor.setStyleSheet(f"background: {c.name()}; border: 1px solid {theme.current().separator};")
+        elif isinstance(editor, QLineEdit):
+            if not editor.hasFocus():
+                editor.setText(value if isinstance(value, str) else "")
         elif isinstance(editor, QLabel):
             editor.setText(str(value))
+
+    def _send_text(self, pid: str, line: QLineEdit) -> None:
+        text = line.text()
+        current = next((p.get("value") for p in (self.data or {}).get("params") or []
+                        if isinstance(p, dict) and p.get("id") == pid), None)
+        if text != current:
+            self.send({"params": {pid: text}})
 
     def _pick_color(self, pid: str) -> None:
         editor = self.params.get(pid)

@@ -275,6 +275,10 @@ pub(crate) fn lay_scene(
         }
         _ => None,
     };
+    let transition_params = match &transition {
+        Some((id, _)) => crate::style::transition_params(id, &ps.transition_params, (index + 1, page.row), &mut |row, m| warn(row, m)),
+        None => Vec::new(),
+    };
     let (mut fin, mut fout) = (frames(rate, i64::from(ps.fade_in_frames)), frames(rate, i64::from(ps.fade_out_frames)));
     let both = fin.0.saturating_add(fout.0);
     if both > duration.0 && both > 0 {
@@ -341,6 +345,7 @@ pub(crate) fn lay_scene(
         spine_points: Vec::new(),
         background,
         transition,
+        transition_params,
         transition_in: Tick::ZERO,
         entrance: None,
         block_tops: vec![(block.row, 0.0)],

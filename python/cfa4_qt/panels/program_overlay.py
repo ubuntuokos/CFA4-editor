@@ -16,7 +16,7 @@ the edits back as ordinary commands:
   an edge or two (Shift keeps the shape of the rectangle, Alt works from its centre) or drag
   inside it to move the rectangle. One drag is one undo step (``effects.setParam`` on Left, Top,
   Right and Bottom with a ``merge`` key).
-* Mask (selected in Effect Controls, its clip selected and under the playhead): drag inside it to
+* Mask (selected in Effect Controls, its clip, or its transition, selected and under the playhead): drag inside it to
   move it, a vertex or a Bezier handle to reshape it (Alt breaks the handles), the top handle for
   Feather, the bottom one for Expansion, the corner handle to round its sharp corners; Alt-click a
   vertex: smooth / corner, Ctrl-click a vertex: delete it, Ctrl-click an edge: add one there; Shift
@@ -761,7 +761,9 @@ class ProgramOverlay(QObject):
         g = self.mask_geometry()
         if g is not None:
             m = g["m"]
-            target = {"clip": m.get("clip"), "effect": m.get("effect"), "mask": m.get("mask")}
+            # a transition's mask (Mask Reveal, F10-C20a) is addressed by the transition
+            target = ({"transition": m.get("transition"), "mask": m.get("mask")} if m.get("transition") is not None
+                      else {"clip": m.get("clip"), "effect": m.get("effect"), "mask": m.get("mask")})
             for i, v in enumerate(g["vertices"]):
                 if v["corner"]:
                     continue

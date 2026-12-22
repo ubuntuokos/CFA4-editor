@@ -31,10 +31,12 @@ pub mod mosh;
 pub mod multicam;
 pub mod offline;
 pub mod plan;
+pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
 pub mod subspace;
+pub mod template;
 pub mod track;
 pub mod trajectories;
 pub mod transitions;
@@ -890,7 +892,19 @@ mod region_tests;
 mod par_tests;
 
 #[cfg(test)]
+mod box_blur_tests;
+#[cfg(test)]
+mod channel_matte_tests;
+#[cfg(test)]
 mod difference_tests;
+#[cfg(test)]
+mod displacement_map_tests;
+#[cfg(test)]
+mod fractal_noise_tests;
+#[cfg(test)]
+mod glow_tests;
+#[cfg(test)]
+mod hsl_qualifier_tests;
 #[cfg(test)]
 mod inner_outer_tests;
 #[cfg(test)]
@@ -902,6 +916,16 @@ mod key_tests;
 #[cfg(test)]
 mod matte_refine_tests;
 #[cfg(test)]
+mod motion_tile_tests;
+#[cfg(test)]
+mod polar_coordinates_tests;
+#[cfg(test)]
+mod radial_blur_tests;
+#[cfg(test)]
+mod ripple_tests;
+#[cfg(test)]
 mod spill_tests;
+#[cfg(test)]
+mod time_displacement_tests;
 #[cfg(test)]
 mod translucent_tests;

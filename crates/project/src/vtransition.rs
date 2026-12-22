@@ -7,6 +7,7 @@
 //! transition they replaced, e.g. `push`, `clock_wipe`, `page_peel`; the old behaviour lives on
 //! under a `*_legacy` id).
 
+use crate::ParamValue;
 use crate::effect::{EffectDef, EffectKind, ParamDef, ang, b, ch, col, fs, pt};
 
 /// Top-level Effects panel folders, in Premiere's order.
@@ -34,7 +35,13 @@ const TRANSFORMERS: &[&str] = &["Video Transitions", "Transformers"];
 const WIPE: &[&str] = &["Video Transitions", "Wipe"];
 
 /// CFA4's own transitions (not in Premiere's bin), shown in Premiere's folders beside its own.
-pub const CFA4_OWN_TRANSITIONS: &[&str] = &["keyhole", "burn_away", "tear_away", "stamp_cut", "datamosh"];
+pub const CFA4_OWN_TRANSITIONS: &[&str] = &["keyhole", "burn_away", "tear_away", "stamp_cut", "datamosh", "mask_reveal", "text_reveal"];
+
+/// Text Reveal's fonts (F10-C20b; the families every CFA4 build has).
+pub const TEXT_REVEAL_FONTS: &[&str] = &["Inter", "JetBrains Mono"];
+
+/// Transitions drawn through their own masks (F10-C20a): only these take `masks.add`.
+pub const MASKED_TRANSITIONS: &[&str] = &["mask_reveal"];
 
 /// Direction choices (index 3, "From West", moves left → right).
 pub const DIR_OPTS: &[&str] = &["From North", "From East", "From South", "From West"];
@@ -350,6 +357,21 @@ pub(crate) fn video_transition_defs() -> Vec<EffectDef> {
         tr("shape_flow", "Shape Flow", SMART, m, vec![ch("shape", "Shape", SHAPE_OPTS, 0), direction(), num("softness", "Softness", 4.0, 200.0, "px")]),
         // ---- Text ----
         tr("text_animator", "Text Animator", TEXT, m, vec![range("columns", "Columns", 24.0, 2.0, 128.0, ""), range("rows", "Rows", 10.0, 1.0, 64.0, "")]),
+        // CFA4's own (F10-C20b): the typed text appears over A filled with B, then the camera flies
+        // into one of its letters until B fills the frame.
+        tr(
+            "text_reveal",
+            "Text Reveal",
+            TEXT,
+            m,
+            vec![
+                ParamDef { default: ParamValue::Text("TITLE".into()), ..crate::effect::txt("text", "Text") },
+                fixed(ch("font", "Font", TEXT_REVEAL_FONTS, 0)),
+                fixed(b("bold", "Bold", true)),
+                range("size", "Size", 40.0, 5.0, 100.0, "%"),
+                centre(),
+            ],
+        ),
         tr(
             "typewriter",
             "Typewriter",
@@ -393,6 +415,9 @@ pub(crate) fn video_transition_defs() -> Vec<EffectDef> {
         tr("linear_wipe", "Linear Wipe", WIPE, m, with(vec![angle("angle", "Wipe Angle", 90.0), feather(0.0)], border())),
         // CFA4's own: an iris in the shape of a keyhole.
         tr("keyhole", "Keyhole", WIPE, m, with(vec![centre(), feather(0.0)], border())),
+        // CFA4's own (F10-C20a): B arrives inside the transition's own mask (drawn on the Program
+        // monitor), which grows from `Start Size` of its drawn shape until it covers the frame.
+        tr("mask_reveal", "Mask Reveal", WIPE, m, with(vec![num("start", "Start Size", 0.0, 100.0, "%"), feather(0.0)], border())),
         // CFA4's own: B arrives in a perforated postage-stamp shape whose tilt settles.
         tr(
             "stamp_cut",

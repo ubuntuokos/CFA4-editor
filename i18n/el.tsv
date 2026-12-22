@@ -4225,6 +4225,16 @@ export.summary	Low	χαμηλή
 	Clear Legibility Markers	Απαλοιφή δεικτών αναγνωσιμότητας
 	Text legibility: no problems found	Αναγνωσιμότητα κειμένου: δεν βρέθηκαν προβλήματα
 	Text legibility: {count} problems marked on the timeline (orange markers)	Αναγνωσιμότητα κειμένου: {count} προβλήματα σημειώθηκαν στη λωρίδα χρόνου (πορτοκαλί δείκτες)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Κατακόρυφη κύλιση συγχρονισμού
+	Rolls per Second	Κυλίσεις ανά δευτερόλεπτο
+	Bar Height	Ύψος μπάρας συγχρονισμού
+	Tear	Σκίσιμο
+	TV Reception	Τηλεοπτική λήψη
+	Ghost Offset	Μετατόπιση ειδώλου
+	Ghost Strength	Ένταση ειδώλου
+	Interference	Παρεμβολές
+	Old TV	Παλιά τηλεόραση
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Μείωση bit
 	Bits per Channel	Bit ανά κανάλι
@@ -4255,6 +4265,17 @@ export.summary	Low	χαμηλή
 	Tiles	Πλακίδια
 	Band Direction	Κατεύθυνση ζωνών
 	Jitter Direction	Κατεύθυνση τρεμοπαίγματος
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Άλμα οθόνης
+	Jumps per Second	Άλματα ανά δευτερόλεπτο
+	Wave Jitter	Κυματικό τρεμόπαιγμα
+	Line Block	Μπλοκ γραμμών
+	Band Height	Ύψος ζώνης
+	Analog Noise	Αναλογικός θόρυβος
+	Digital Stripe	Ψηφιακή λωρίδα
+	Density	Πυκνότητα
+	Stripe Height	Ύψος λωρίδας
+	Color Intensity	Ένταση χρώματος
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Ημιτόνιο
 	Dither	Διάχυση
@@ -4649,6 +4670,13 @@ export.summary	Low	χαμηλή
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	σελίδα {page}: το πρότυπο γραφικών “{template}” δεν έχει πεδίο για όλο το κείμενο του μπλοκ· το υπόλοιπο παραλείπεται
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	σελίδα {page}: το πεδίο προτύπου “{control}” → “{part}” δεν χρησιμοποιείται (δεν υπάρχει τέτοιο στοιχείο κειμένου ή δεν είναι κεφαλίδα, κύριο σώμα ή υποσέλιδο)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	σελίδα {page}: οι εικόνες παραλείπονται στις σελίδες τίτλου, τίτλων αρχής, κεφαλαίου και λεζάντας ονόματος
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Θρυμματιστής bit
+	Stutter	Τραύλισμα
+	Downsample	Υποδειγματοληψία
+	Period	Περίοδος
+	Slice Length	Μήκος τμήματος
+	Probability	Πιθανότητα
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Αυτόματο χρώμα
 	Auto Contrast	Αυτόματη αντίθεση
@@ -4658,6 +4686,9 @@ export.summary	Low	χαμηλή
 	Black Clip	Αποκοπή μαύρου
 	White Clip	Αποκοπή λευκού
 	Snap Neutral Midtones	Ουδέτεροι μεσαίοι τόνοι
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Μετακίνηση κάτω
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Μετακινεί μια εικόνα 2,39:1 με μαύρες λωρίδες στο κάτω μέρος του καρέ: και οι δύο μαύρες λωρίδες επάνω, χώρος για υπότιτλους
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% πάνω αριστερά
 	Picture-in-picture: 35 % scale in the upper left	Εικόνα σε εικόνα: κλίμακα 35 % πάνω αριστερά
@@ -4669,6 +4700,11 @@ export.summary	Low	χαμηλή
 	Split screen: the middle half of the picture fills the left half of the frame	Διαιρεμένη οθόνη: το μεσαίο μισό της εικόνας γεμίζει το αριστερό μισό του κάδρου
 	Split Screen Right	Διαιρεμένη οθόνη δεξιά
 	Split screen: the middle half of the picture fills the right half of the frame	Διαιρεμένη οθόνη: το μεσαίο μισό της εικόνας γεμίζει το δεξί μισό του κάδρου
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Δίτονο
+	Gradient Map	Χάρτης διαβάθμισης
+	Night Vision	Νυχτερινή όραση
+	Midtone Color	Χρώμα μεσαίων τόνων
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Ένταση γραμμών σάρωσης
@@ -4695,6 +4731,13 @@ export.summary	Low	χαμηλή
 	Lower Threshold	Κάτω κατώφλι
 	Upper Threshold	Άνω κατώφλι
 	Ascending	Αύξουσα
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Αστρικές ακτίνες
+	Diffraction	Περίθλαση
+	Light Trails	Ίχνη φωτός
+	Trail Length	Μήκος ίχνους
+	Neon	Νέον
+	Hue Drift	Ολίσθηση απόχρωσης
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Χρονική αποθορυβοποίηση
 	Frames Each Side	Καρέ σε κάθε πλευρά
@@ -4846,6 +4889,11 @@ export.summary	Low	χαμηλή
 	24-bit	24 bit
 	32-bit float	32 bit κινητής υποδιαστολής
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Αναπήδηση δυσλειτουργίας
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Προσαρμοστική όξυνση
+	Limit	Όριο
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Υπόλοιπο
@@ -4854,6 +4902,19 @@ export.summary	Low	χαμηλή
 	Encode Resolution	Ανάλυση κωδικοποίησης
 	Half	Μισή
 	Quarter	Τέταρτο
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Γρήγορη δυσλειτουργία
+	Kaleidoscope Mirror	Καλειδοσκοπικός καθρέφτης
+	Glitch Amount	Ένταση δυσλειτουργίας
+	Channel Shift	Μετατόπιση καναλιών
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Αντιστοίχιση τόνων
+	Source Peak	Μέγιστο πηγής
+	Hue Preservation	Διατήρηση απόχρωσης
+	Highlight Desaturation	Αποκορεσμός φωτεινών τόνων
+	BT.2390	BT.2390
+	ACES Filmic	ACES κινηματογραφική
+	Soft Filmic	Ήπια κινηματογραφική
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Άνθιση datamosh
 	Start Time (seconds)	Ώρα έναρξης (δευτερόλεπτα)
@@ -5218,6 +5279,8 @@ export.summary	Low	χαμηλή
 	DVD menu	Μενού DVD
 	Menu title	Τίτλος μενού
 	Chapter menu	Μενού κεφαλαίων
+	DVD subtitles	Υπότιτλοι DVD
+	Subtitle language (en)	Γλώσσα υποτίτλων (en)
 	System	Σύστημα
 	Locations	Τοποθεσίες
 	External Programs	Εξωτερικά προγράμματα
@@ -5780,6 +5843,8 @@ export.summary	Low	χαμηλή
 	Quality tuning	Ρύθμιση ποιότητας
 	Lookahead	Lookahead
 	Unidirectional B-frames	Μονοκατευθυντικά B-frames
+	Hierarchical B-frames	Ιεραρχικά B-καρέ
+	Temporal filter	Χρονικό φίλτρο
 	High quality	Υψηλή ποιότητα
 	Ultra high quality	Εξαιρετικά υψηλή ποιότητα
 	Headphone monitor	Παρακολούθηση ακουστικών
@@ -5889,3 +5954,398 @@ export.summary	Low	χαμηλή
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ένα DCP παίζει σε ηχεία κινηματογράφου: το DCP-o-matic παίρνει τη μίξη για ηχεία.
 # F10-C19b: media layer
 	New Media Layer	Νέο επίπεδο πολυμέσων
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Ποντίκι 3D
+	Adapter: {adapter}	Προσαρμογέας: {adapter}
+	All statuses	Όλες οι καταστάσεις
+	All types	Όλοι οι τύποι
+	All vendors	Όλοι οι κατασκευαστές
+	Best effort	Βέλτιστη προσπάθεια
+	Blocked: see the reason above.	Αποκλείστηκε: δείτε τον λόγο παραπάνω.
+	Blocked: {reason}	Αποκλείστηκε: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Συμβατότητα
+	Connection	Σύνδεση
+	Control surface	Επιφάνεια ελέγχου
+	Controller Devices	Συσκευές ελέγχου
+	Controller Devices…	Συσκευές ελέγχου…
+	Dial / key pad	Περιστροφικό / πληκτρολόγιο
+	In use by another program	Σε χρήση από άλλο πρόγραμμα
+	Indirect (system driver)	Έμμεση (πρόγραμμα οδήγησης συστήματος)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Πληκτρολόγιο με LCD
+	Last test	Τελευταία δοκιμή
+	Loading the device catalogue…	Φόρτωση του καταλόγου συσκευών…
+	Model dependent	Εξαρτάται από το μοντέλο
+	Network controller	Χειριστήριο δικτύου
+	No feature is listed for this model yet.	Δεν έχει καταχωριστεί ακόμη λειτουργία για αυτό το μοντέλο.
+	No hardware test report yet.	Δεν υπάρχει ακόμη αναφορά δοκιμής υλικού.
+	Only part of it is verified by a hardware test report.	Μόνο ένα μέρος επαληθεύεται από αναφορά δοκιμής υλικού.
+	Partial	Μερική
+	Partially verified	Μερικώς επαληθευμένο
+	Pedal	Πεντάλ
+	Phase	Φάση
+	Planned	Προγραμματισμένο
+	Re-verification needed: the report is for another adapter version.	Απαιτείται νέα επαλήθευση: η αναφορά αφορά άλλη έκδοση του προσαρμογέα.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Μόνο για ανάγνωση: κάθε συσκευή που σχεδιάζει ή υποστηρίζει το CFA4, συνδεδεμένη ή μη. Η κατάσταση υπολογίζεται από αναφορές δοκιμών υλικού.
+	Reason	Λόγος
+	Search by name…	Αναζήτηση με όνομα…
+	Status: {status} · Goal: {goal}	Κατάσταση: {status} · Στόχος: {goal}
+	The adapter does not offer this feature.	Ο προσαρμογέας δεν προσφέρει αυτή τη λειτουργία.
+	The device catalogue could not be read: {error}	Δεν ήταν δυνατή η ανάγνωση του καταλόγου συσκευών: {error}
+	This engine does not offer the device catalogue.	Αυτή η μηχανή δεν προσφέρει κατάλογο συσκευών.
+	USB	USB
+	Unavailable	Μη διαθέσιμο
+	Unsupported	Δεν υποστηρίζεται
+	Verified	Επαληθευμένο
+	Verified with firmware {firmware}.	Επαληθεύτηκε με υλικολογισμικό {firmware}.
+	Virtual device	Εικονική συσκευή
+	none yet	όχι ακόμη
+	{shown} of {total} device(s)	{shown} από {total} συσκευή/ές
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Αλυσίδες πιστοποιητικών
+	Signer	Υπογράφων
+	Intermediate	Ενδιάμεσο
+	Root	Ρίζα
+	Valid until	Ισχύει έως
+	Thumbprint	Αποτύπωμα
+	Edit rate	Ρυθμός μοντάζ
+	Aspect ratio	Λόγος διαστάσεων
+	Encrypted	Κρυπτογραφημένο
+	Signature verifies	Η υπογραφή είναι έγκυρη
+	Signature does not verify: {error}	Η υπογραφή δεν είναι έγκυρη: {error}
+	Chain problem: {error}	Πρόβλημα αλυσίδας: {error}
+	Issuer	Εκδότης
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Περιβάλλον εκτέλεσης συμπερασμού
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Πειραματικό, μόνο για ειδικούς. Εκκινεί μια τοπική μηχανή συμπερασμού τρίτου μέρους σε αυτόν τον υπολογιστή. Χρησιμοποιήστε την μόνο αν καταλαβαίνετε τι σημαίνει αυτό για τη μνήμη, τον χώρο στον δίσκο και την ασφάλεια.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Κατάσταση: δεν είναι εγκατεστημένο. Το περιβάλλον είναι απενεργοποιημένο και δεν μπορεί ακόμη να ενεργοποιηθεί από εδώ.
+	Enable the local inference runtime	Ενεργοποίηση του τοπικού περιβάλλοντος συμπερασμού
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Πειραματικό, μη επαληθευμένο: δημιουργία κειμένου, συνομιλία, κατανόηση εικόνας, δομημένη εξαγωγή.
+	Not available: embeddings, audio and video.	Μη διαθέσιμο: ενσωματώσεις, ήχος και βίντεο.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Η μηχανή εκτελείται ως ξεχωριστή διεργασία στην οποία έχει πρόσβαση σε αυτόν τον υπολογιστή μόνο αυτή η εφαρμογή. Κατά την εκτέλεση δεν έχει πρόσβαση στο δίκτυο, δεν στέλνει τηλεμετρία και δεν κατεβάζει μοντέλα. Χρησιμοποιούνται μόνο αρχεία μοντέλων που παρέχετε εσείς.
+	Models are managed in the Model Manager, not here.	Τα μοντέλα διαχειρίζονται στον Διαχειριστή μοντέλων, όχι εδώ.
+# F10-C19c: layer groups
+	Stagger	Κλιμάκωση
+	Choose…	Επιλογή…
+	File:	Αρχείο:
+	Item:	Στοιχείο:
+	Importing…	Εισαγωγή…
+	Import External File	Εισαγωγή εξωτερικού αρχείου
+	Import External File…	Εισαγωγή εξωτερικού αρχείου…
+	Show origins	Εμφάνιση προέλευσης
+	HLS ABR ladder	Κλίμακα HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Κλίμακα HTTP Live Streaming: H.264 σε 1080p, 720p, 480p και 360p (6, 3, 1,5 και 0,8 Mbps), AAC 160 kbps, τμήματα 6 δευτερολέπτων· οι αναλύσεις μεγαλύτερες από την ακολουθία παραλείπονται
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Οθόνη αναπαραγωγής σε πλήρη οθόνη
+	Warn when free space is below	Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από
+	When a camera card is inserted	Όταν τοποθετείται κάρτα κάμερας
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Λευκό, με περίγραμμα
+	White on a dark box	Λευκό σε σκούρο πλαίσιο
+	Yellow, outlined	Κίτρινο, με περίγραμμα
+	Make Captions	Δημιουργία υποτίτλων
+	Transcribing…	Απομαγνητοφώνηση…
+	{count} captions	Υπότιτλοι: {count}
+	No captions yet	Δεν υπάρχουν ακόμη υπότιτλοι
+	Make Quick Clip Captions	Δημιουργία υποτίτλων γρήγορου κλιπ
+	Quick Clip Caption Style	Στυλ υποτίτλων γρήγορου κλιπ
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Επιτάχυνση AMD: διαθέσιμη με αυτή την GPU (πειραματική)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Επιτάχυνση AMD: μόνο CPU (το περιβάλλον ROCm δεν είναι χρησιμοποιήσιμο)
+	ROCm runtime: {version}	Περιβάλλον ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Κατάσταση: δεν είναι εγκατεστημένο. Το περιβάλλον εκτέλεσης είναι απενεργοποιημένο.
+	Status: installed and off.	Κατάσταση: εγκατεστημένο και απενεργοποιημένο.
+	Status: running.	Κατάσταση: εκτελείται.
+	I understand the warning above and want to use the runtime.	Κατάλαβα την παραπάνω προειδοποίηση και θέλω να χρησιμοποιήσω το περιβάλλον εκτέλεσης.
+	No sound folder	Δεν υπάρχει φάκελος ήχων
+	Search sounds	Αναζήτηση ήχων
+	Place at playhead	Τοποθέτηση στην κεφαλή αναπαραγωγής
+	{n} sounds loaded.	Φορτώθηκαν {n} ήχοι.
+	{n} sounds were refused (first: {id}: {reason}).	Απορρίφθηκαν {n} ήχοι (πρώτος: {id}: {reason}).
+	{n} sounds	{n} ήχοι
+	Licence: {spdx}	Άδεια: {spdx}
+	Source: {source}	Πηγή: {source}
+	Credit: {credit}	Απόδοση: {credit}
+	Sound Effects	Ηχητικά εφέ
+	No style folder	Δεν υπάρχει φάκελος στυλ
+	No style	Χωρίς στυλ
+	Open styles…	Άνοιγμα στυλ…
+	{n} styles loaded.	Φορτώθηκαν {n} στυλ.
+	{n} styles were refused (first: {folder}: {message}).	Απορρίφθηκαν {n} στυλ (πρώτο: {folder}: {message}).
+	Roles: {roles}	Ρόλοι: {roles}
+	Stream Copy	Αντιγραφή ροής
+	Stream Copy failed.	Η αντιγραφή ροής απέτυχε.
+	Bit-exact	Ακριβής κατά bit
+	Compatible	Συμβατό
+	MPEG-TS profile	Προφίλ MPEG-TS
+	Preserve	Διατήρηση
+	Verify	Επαλήθευση
+	Copying…	Αντιγραφή…
+	Cancelling…	Ακύρωση…
+	Guarantee	Εγγύηση
+	Multiplex	Πολυπλεξία
+	Service name	Όνομα υπηρεσίας
+	Service provider	Πάροχος υπηρεσίας
+	Timestamps	Χρονοσημάνσεις
+	HSL Qualifier	Επιλογέας HSL
+	Lightness Min	Ελάχιστη φωτεινότητα
+	Lightness Max	Μέγιστη φωτεινότητα
+	Keep Selection	Διατήρηση επιλογής
+	Remove Selection	Αφαίρεση επιλογής
+	Matte View	Προβολή ματ
+	Allow this external request?	Να επιτραπεί αυτό το εξωτερικό αίτημα;
+	Provider	Πάροχος
+	Purpose	Σκοπός
+	Address called	Διεύθυνση που καλείται
+	Host	Διακομιστής
+	Leaves this computer	Φεύγει από αυτόν τον υπολογιστή
+	Size limit	Όριο μεγέθους
+	Size reported	Αναφερόμενο μέγεθος
+	Terms	Όροι
+	Target	Προορισμός
+	Only project metadata	Μόνο μεταδεδομένα έργου
+	File: {path}	Αρχείο: {path}
+	Metadata (oEmbed)	Μεταδεδομένα (oEmbed)
+	Size check	Έλεγχος μεγέθους
+	I allow this one request	Επιτρέπω αυτό το ένα αίτημα
+	Approval is not connected yet; nothing is sent.	Η έγκριση δεν έχει συνδεθεί ακόμη· δεν στέλνεται τίποτα.
+	The called address, with the video address inside it	Η διεύθυνση που καλείται, με τη διεύθυνση του βίντεο μέσα της
+	This computer's IP address	Η διεύθυνση IP αυτού του υπολογιστή
+	The program name (User-Agent: CFA4)	Το όνομα του προγράμματος (User-Agent: CFA4)
+	Object View	Προβολή αντικειμένων
+	{objects} objects, {beds} bed channels	{objects} αντικείμενα, {beds} κανάλια bed
+	Mask Reveal	Αποκάλυψη με μάσκα
+	Start Size	Αρχικό μέγεθος
+	Expansion	Επέκταση
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Θέμα
+	Saliency	Εμφανότητα
+	Face	Πρόσωπο
+	Largest	Το μεγαλύτερο
+	Leftmost	Το πιο αριστερό
+	Rightmost	Το πιο δεξί
+	Custom Aspect	Προσαρμοσμένη αναλογία
+	Quick Clip Split Screen	Διαχωρισμένη οθόνη γρήγορου κλιπ
+	Follow faces	Παρακολούθηση προσώπων
+	Auto Reframe keeps a face in the picture instead of the busiest area	Το αυτόματο επανακαδράρισμα κρατά ένα πρόσωπο στο κάδρο αντί για την πιο πολυάσχολη περιοχή
+	Top and bottom	Πάνω και κάτω
+	Split Screen	Διαχωρισμένη οθόνη
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Δύο ομιλητές στα δύο μισά: το επιλεγμένο κλιπ (πλάνο δύο προσώπων) ή το κλιπ κάτω από την κεφαλή αναπαραγωγής
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Αυτή η έκδοση δεν έχει ανίχνευση προσώπων: το αυτόματο επανακαδράρισμα ακολουθεί την πιο πολυάσχολη περιοχή
+	Face model	Μοντέλο προσώπων
+	Download the face model	Λήψη του μοντέλου προσώπων
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Το μοντέλο προσώπων ({kb} KB, {licence}) δεν έχει ληφθεί: διάβασε την άδεια, αποδέξου την και κατέβασέ το.
+	Downloading the face model…	Λήψη του μοντέλου προσώπων…
+	The face model was downloaded.	Το μοντέλο προσώπων λήφθηκε.
+	Channel Matte	Μάσκα καναλιού
+	Matte Channel	Κανάλι μάσκας
+	Displacement Map	Χάρτης μετατόπισης
+	Map	Χάρτης
+	Horizontal Channel	Οριζόντιο κανάλι
+	Vertical Channel	Κάθετο κανάλι
+	Edges	Άκρες
+	Clamp	Περιορισμός
+	Wrap	Αναδίπλωση
+	Transparent	Διαφανές
+	Template tracker	Παρακολούθηση προτύπου
+	Production Board	Πίνακας παραγωγής
+	Ready for approval	Έτοιμο για έγκριση
+	Not ready for approval: {reason}	Δεν είναι έτοιμο για έγκριση: {reason}
+	Blur Type	Τύπος θαμπώματος
+	Blur Center	Κέντρο θαμπώματος
+	Best	Καλύτερη
+	Text Reveal	Αποκάλυψη με κείμενο
+	Bold	Έντονα
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	κοντά στη διάρκεια
+	whole sentences	ολόκληρες προτάσεις
+	few pauses	λίγες παύσεις
+	lively	ζωντανό
+	keywords	λέξεις-κλειδιά
+	Keywords (optional)	Λέξεις-κλειδιά (προαιρετικά)
+	Find Clips	Εύρεση κλιπ
+	Find stretches of this length in what is said (transcribes the clip first)	Αναζητά τμήματα αυτής της διάρκειας σε όσα λέγονται (πρώτα μεταγράφει το κλιπ)
+	Clip Suggestions	Προτάσεις κλιπ
+	Play	Αναπαραγωγή
+	Use This Clip	Χρήση αυτού του κλιπ
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Διατήρηση μόνο αυτού του τμήματος του γρήγορου κλιπ (η Αναίρεση επαναφέρει τα υπόλοιπα)
+	{count} suggestions	{count} προτάσεις
+	No stretch of this length was found: try another length	Δεν βρέθηκε τμήμα αυτής της διάρκειας: δοκιμάστε άλλη διάρκεια
+	Looking for clips…	Αναζήτηση κλιπ…
+	Clip kept. Undo brings the whole video back.	Το κλιπ διατηρήθηκε. Η Αναίρεση επαναφέρει ολόκληρο το βίντεο.
+	The clip changed: find clips again	Το κλιπ άλλαξε: αναζητήστε ξανά κλιπ
+	Suggest Quick Clips	Πρόταση γρήγορων κλιπ
+	Use Clip Suggestion	Χρήση πρότασης κλιπ
+	Debugging	Αποσφαλμάτωση
+	Information	Πληροφορίες
+	Log level	Επίπεδο καταγραφής
+	Logs and Diagnostics	Αρχεία καταγραφής και διαγνωστικά
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Η μηχανή γράφει το αρχείο καταγραφής της στον φάκελο Logs του φακέλου δεδομένων, ένα αρχείο την ημέρα, με διατήρηση 14 ημερών. Η μεταβλητή περιβάλλοντος RUST_LOG, όταν οριστεί, παρακάμπτει αυτό το επίπεδο.
+	Expressions…	Εκφράσεις…
+	Functions:	Συναρτήσεις:
+	Run on a volume…	Εκτέλεση σε όγκο…
+	This machine trusts this source.	Αυτό το μηχάνημα εμπιστεύεται αυτήν την πηγή.
+	This machine does not trust this source yet: it cannot be run here.	Αυτό το μηχάνημα δεν εμπιστεύεται ακόμη αυτήν την πηγή: δεν μπορεί να εκτελεστεί εδώ.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Το πακέτο γράφτηκε: {path} ({files} αρχεία). Το CFA4 δεν το στέλνει πουθενά.
+	CFA4 editor	Επεξεργαστής CFA4
+	Collecting…	Συλλογή…
+	Component	Στοιχείο
+	Copied.	Αντιγράφηκε.
+	Create Diagnostics Bundle…	Δημιουργία πακέτου διάγνωσης…
+	Log folder: {path}	Φάκελος αρχείων καταγραφής: {path}
+	Open Log Folder	Άνοιγμα φακέλου καταγραφής
+	The bundle could not be written: {message}	Δεν ήταν δυνατή η εγγραφή του πακέτου: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Οι εκδόσεις των προγραμμάτων και των βιβλιοθηκών στα οποία εκτελείται αυτό το CFA4. Αντιγράψτε τες σε μια αναφορά σφάλματος.
+	Versions	Εκδόσεις
+	not found on this computer	δεν βρέθηκε σε αυτόν τον υπολογιστή
+	not known	άγνωστη
+	not part of this build	δεν περιλαμβάνεται σε αυτήν την έκδοση
+	Box Blur	Θάμπωμα πλαισίου
+	Blur Radius	Ακτίνα θαμπώματος
+	Iterations	Επαναλήψεις
+	Fractal Noise	Φράκταλ θόρυβος
+	Fractal	Φράκταλ
+	Gate	Πύλη
+	Measure Production	Μέτρηση παραγωγής
+	Layer	Επίπεδο
+	Lock	Κλείδωμα
+	Needs review	Χρειάζεται έλεγχο
+	Needs fix	Χρειάζεται διόρθωση
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Πρότυπο από αναφορά…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Τα πλάνα και οι χτύποι ενός βίντεο γίνονται σκελετός· μετά δώστε σε κάθε πλάνο τη δική σας εικόνα
+	Replace Shot…	Αντικατάσταση πλάνου…
+	The chosen shot takes your picture and keeps its place and length	Το επιλεγμένο πλάνο παίρνει την εικόνα σας και κρατά θέση και διάρκεια
+	Finding the reference's shots…	Αναζήτηση πλάνων της αναφοράς…
+	{count} shots found: choose a shot, then Replace Shot…	Βρέθηκαν {count} πλάνα: επιλέξτε πλάνο και μετά Αντικατάσταση πλάνου…
+	Quick Clip Template from Reference…	Πρότυπο γρήγορου κλιπ από αναφορά…
+	Replace Quick Clip Shot…	Αντικατάσταση πλάνου γρήγορου κλιπ…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	σελίδα {page}: η μετάβαση “{name}” δεν έχει παράμετρο “{param}”; παραλείπεται
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	σελίδα {page}: μετάβαση “{name}”: η “{param}” δεν μπορεί να είναι “{value}”; κρατά την προεπιλογή
+	page {page}: transition “{name}”: only the first {count} parameters are read	σελίδα {page}: μετάβαση “{name}”: διαβάζονται μόνο οι πρώτες {count} παράμετροι
+	Conversion	Μετατροπή
+	Mirror Edges	Κατοπτρισμός άκρων
+	Motion Tile	Κινούμενο πλακίδιο
+	Output Height	Ύψος εξόδου
+	Output Width	Πλάτος εξόδου
+	Polar Coordinates	Πολικές συντεταγμένες
+	Polar to Rectangular	Από πολικές σε ορθογώνιες
+	Rectangular to Polar	Από ορθογώνιες σε πολικές
+	Tile Center	Κέντρο πλακιδίου
+	Tile Height	Ύψος πλακιδίου
+	Tile Width	Πλάτος πλακιδίου
+	Set Caption Style/Layer/Review/Lock	Ορισμός στυλ/επιπέδου/ελέγχου/κλειδώματος υποτίτλου
+	Time Displacement	Χρονική μετατόπιση
+	Max Displacement (seconds)	Μέγιστη μετατόπιση (δευτερόλεπτα)
+	Mask feather	Σκληρότητα άκρων μάσκας
+	Mask opacity	Αδιαφάνεια μάσκας
+	Mask expansion	Επέκταση μάσκας
+	Background Blur	Θάμπωμα φόντου
+	Matte Layer	Επίπεδο μάσκας
+	Matte From	Μάσκα από
+	Matte Feather	Εξομάλυνση μάσκας
+	Stretch Matte to Fit	Προσαρμογή μάσκας στο μέγεθος
+	Invert Matte	Αντιστροφή μάσκας
+	Ripple	Κυματισμός
+	Ripple Center	Κέντρο κυματισμού
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Δημιουργία σύντομων βίντεο
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Δημιουργία σύντομου κάθετου βίντεο σε ένα παράθυρο με τη γρήγορη λειτουργία του επεξεργαστή CFA4 Qt
+	DIF stream	Ροή DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Προστασία με κωδικό πρόσβασης
+	Repeat the password	Επανάληψη του κωδικού
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ένας ξεχασμένος κωδικός δεν μπορεί να ανακτηθεί. Μόνο το CFA4 ανοίγει το προστατευμένο αρχείο.
+	Short password: use at least 12 characters.	Σύντομος κωδικός: χρησιμοποιήστε τουλάχιστον 12 χαρακτήρες.
+	Enter a password.	Εισαγάγετε έναν κωδικό πρόσβασης.
+	The passwords do not match.	Οι κωδικοί δεν ταιριάζουν.
+	Import pack…	Εισαγωγή πακέτου…
+	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
+	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.
+	Background Replace	Αντικατάσταση φόντου
+	Replacement Layer	Επίπεδο αντικατάστασης
+	ADM file:	Αρχείο ADM:
+	Choose an output file other than the source.	Επιλέξτε αρχείο εξόδου διαφορετικό από την πηγή.
+	Choose two different tracks.	Επιλέξτε δύο διαφορετικά κομμάτια.
+	First track:	Πρώτο κομμάτι:
+	Objects (track: UID, format, pack):	Αντικείμενα (κομμάτι: UID, μορφή, πακέτο):
+	Output file:	Αρχείο εξόδου:
+	Second track:	Δεύτερο κομμάτι:
+	Swap ADM Tracks	Εναλλαγή κομματιών ADM
+	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
+	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
+	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Οι υπότιτλοι μεταφέρονται στην ενεργή ακολουθία. Ένα αρχείο απομαγνητοφώνησης ή oEmbed απαιτεί στοιχείο.
+	Imported ({provider}).	Εισήχθη ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (στοιχείο {item}): {provider}, αναθεώρηση {revision}, {file}
+	Add to selection	Προσθήκη στην επιλογή
+	Area selection	Επιλογή περιοχής
+	Combination	Συνδυασμός
+	Deselect	Αποεπιλογή
+	Multi-button gesture	Κίνηση πολλών κουμπιών
+	On release	Κατά την απελευθέρωση
+	Rocker	Ταλάντωση
+	Wheel	Τροχός
+	Wheel down	Τροχός κάτω
+	Wheel left	Τροχός αριστερά
+	Wheel right	Τροχός δεξιά
+	Wheel up	Τροχός πάνω
+	after {gesture}	μετά από {gesture}
+	area	περιοχή
+	gesture	κίνηση
+	rocker	ταλάντωση
+	selection	επιλογή
+	Goal	Στόχος
+	(start of the plan)	(αρχή του σχεδίου)
+	3D (ST 429-10)	Στερεοσκοπικό 3D (ST 429-10)
+	Acceptance criteria	Κριτήρια αποδοχής
+	Add to favourites	Προσθήκη στα αγαπημένα
+	Agent	Πράκτορας
+	All motion	Όλες οι κινήσεις
+	All origins	Όλες οι προελεύσεις
+	All recipes	Όλες οι συνταγές
+	Anchor X	Άγκυρα X
+	Anchor Y	Άγκυρα Y
+	Apply Effect	Εφαρμογή εφέ
+	Caution	Προσοχή
+	Certificates	Πιστοποιητικά
+	Changes requested	Ζητήθηκαν αλλαγές
+	Completed	Ολοκληρώθηκε
+	Content hash: {hash}	Κατακερματισμός περιεχομένου: {hash}
+	Dependencies	Εξαρτήσεις
+	Exclusions	Εξαιρέσεις
+	Executing	Εκτελείται
+	Execution authorized	Εκτέλεση εγκεκριμένη
+	Expected output	Αναμενόμενο αποτέλεσμα
+	Favourites	Αγαπημένα
+	HTML (shown as text, not run):	HTML (εμφανίζεται ως κείμενο, δεν εκτελείται):
+	Import Report	Αναφορά εισαγωγής
+	Important	Σημαντικό
+	Imported	Εισηγμένα
+	Mine	Δικά μου
+	Motion blur	Θάμπωμα κίνησης
+	Motion blur angle	Γωνία θαμπώματος κίνησης
+	No plans yet.	Δεν υπάρχουν σχέδια ακόμη.
+	Not carried into the exported file:	Δεν μεταφέρθηκε στο εξαγόμενο αρχείο:
+	Nothing was changed: the clip keeps its keyframes.	Δεν άλλαξε τίποτα: το κλιπ διατηρεί τα καρέ-κλειδιά του.
+	Own	Ίδια
+	Plan Review	Ανασκόπηση σχεδίου
+	Plan scope	Εύρος σχεδίου
+	Plans are not available: {why}	Τα σχέδια δεν είναι διαθέσιμα: {why}
+	Recently used	Πρόσφατα χρησιμοποιημένα
+	Remove from favourites	Αφαίρεση από τα αγαπημένα
+	Replace keyframes	Αντικατάσταση καρέ-κλειδιών
+	Risks	Κίνδυνοι
+	Session	Συνεδρία
+	Show report	Εμφάνιση αναφοράς
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Το κλιπ έχει ήδη καρέ-κλειδιά εκεί όπου αυτή η συνταγή δημιουργεί κίνηση. Να αντικατασταθούν με της συνταγής; Μία Αναίρεση τα επαναφέρει.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Το αποτέλεσμα δεν είναι πανομοιότυπο με την έξοδο του προγράμματος προέλευσης: {unsupported} στοιχεία δεν εισήχθησαν και {converted} μετατράπηκαν κατά προσέγγιση.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Αυτό το έργο δεν διαθέτει 3D στοιχεία. Εισαγάγετε ένα αρχείο glTF, GLB, OBJ ή STL.
+	Tip	Συμβουλή
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
+	{n} plans	{n} σχέδια

@@ -44,6 +44,7 @@ from .dock_gutters import DockGutters
 from .engine import EngineClient, EngineError
 from .i18n import LANGUAGES, N_, TR, fmt, tr
 from .i18n import system_language as i18n_system_language
+from .import_report import open_import_report
 from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
 from .panels.about import AboutDialog
@@ -55,6 +56,9 @@ from .panels.credits_refresh import CreditsRefreshDialog
 from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
+from .panels.object_view import ObjectViewPanel
+from .panels.production_board import ProductionBoardPanel
+from .panels.sfx import SfxPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
 from .panels.essential_sound import EssentialSoundPanel
 from .panels.events import EventsPanel
@@ -171,7 +175,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 23  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes
+LAYOUT_VERSION = 26  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -200,6 +204,9 @@ DOCK_PLAN = (
     ("Progress", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Task Manager", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Sound Effects", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -373,6 +380,12 @@ class MainWindow(QMainWindow):
             mon.program_peer = self.monitor
         self.meters = AudioMetersPanel(self)
         self.meters.watch(self.monitor, self.source_monitor)
+        self.object_view = ObjectViewPanel(self)
+        for mon in (self.monitor, self.source_monitor):
+            mon.object_positions.connect(self.object_view.set_positions)
+        self.object_view.mix_changed.connect(
+            lambda: [setattr(m, "object_mix", self.object_view.mix.params()) for m in (self.monitor, self.source_monitor)]
+        )
         self.project_panel = ProjectPanel(engine, self)
         self.effects = EffectsPanel(engine, self)
         self.effects.attach_settings(self.settings)
@@ -397,6 +410,9 @@ class MainWindow(QMainWindow):
         self.task_manager.attach_settings(self.settings)
         self.recipes = RecipeBrowserPanel(engine, self)
         self.recipes.attach_settings(self.settings)
+        self.sfx = SfxPanel(engine, self)
+        self.sfx.attach_settings(self.settings)
+        self.production_board = ProductionBoardPanel(engine, self)
         self.plan_review = PlanReviewPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
@@ -472,6 +488,9 @@ class MainWindow(QMainWindow):
             "Progress": self.progress,
             "Task Manager": self.task_manager,
             "Recipes": self.recipes,
+            "Sound Effects": self.sfx,
+            "Production Board": self.production_board,
+            "Object View": self.object_view,
             "Plan Review": self.plan_review,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
@@ -533,6 +552,8 @@ class MainWindow(QMainWindow):
             self.progress,
             self.task_manager,
             self.recipes,
+            self.sfx,
+            self.production_board,
             self.plan_review,
             self.mixer,
             self.clip_mixer,
@@ -609,6 +630,8 @@ class MainWindow(QMainWindow):
         self.docks["Progress"].visibilityChanged.connect(lambda shown: shown and self.update_jobs())
         self.docks["Task Manager"].visibilityChanged.connect(self.task_manager.watch)
         self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
+        self.docks["Sound Effects"].visibilityChanged.connect(self.sfx.watch)
+        self.docks["Production Board"].visibilityChanged.connect(self.production_board.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
@@ -673,7 +696,10 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Progress"], d["Task Manager"])
         win.tabifyDockWidget(d["Task Manager"], d["Plan Review"])
         win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes"):  # opened from the Window menu
+        win.tabifyDockWidget(d["Recipes"], d["Sound Effects"])
+        win.tabifyDockWidget(d["Sound Effects"], d["Production Board"])
+        win.tabifyDockWidget(d["Production Board"], d["Object View"])
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Production Board", "Object View"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -1271,6 +1297,13 @@ class MainWindow(QMainWindow):
             else:
                 file_menu.menu().addMenu(browser)
             self._media_browser_menu = browser
+            if "external.import" in self.registry.commands:
+                from .external_import_dialog import open_external_import
+
+                external = QAction(tr("Import External File…"), file_menu.menu())
+                external.setObjectName("command.external.import")
+                external.triggered.connect(lambda _c=False: open_external_import(self))
+                file_menu.menu().insertAction(after, external) if after is not None else file_menu.menu().addAction(external)
         clip_menu = menus.get("menu.Clip")
         if clip_menu is not None:
             clip_menu.menu().addSeparator()
@@ -2447,6 +2480,10 @@ class MainWindow(QMainWindow):
         )
 
     def _command_done(self, command: str, result: Any = None) -> None:
+        if command == "file.import":
+            # an interchange document (Shotcut / Kdenlive .mlt, EDL, XML…) tells what did not come
+            # through exactly (SC-5.5)
+            open_import_report(self, result)
         if command == "graphics.checkLegibility" and isinstance(result, dict):
             # egui's status line for Graphics and Titles ▸ Check Text Legibility
             count = result.get("count")
@@ -3648,6 +3685,19 @@ class MainWindow(QMainWindow):
     def play_tts_preview(self) -> None:
         """Play the last ``tts.preview`` (the quick mode's Listen) through the Text to Speech panel."""
         self.tts.play_preview()
+
+    def play_program_range(self, start: int, end: int) -> None:
+        """Play ``start``..``end`` (ticks, end exclusive) once in the Program monitor and rest at its
+        last frame; the sequence's In/Out marks stay as they are (the quick mode's clip suggestions)."""
+        mon = self.monitor
+        if not mon.has_content() or end <= start:
+            return
+        if mon.playing:
+            mon.stop(notify=False)
+        mon.set_playhead(start)
+        mon.play(1.0)
+        mon.stop_at = end
+        mon.rest_at = max(start, end - mon.frame())
 
     def borrow_program_monitor(self) -> QWidget | None:
         """The Program monitor out of the central area, for the quick-mode window."""

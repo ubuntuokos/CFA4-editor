@@ -100,6 +100,7 @@ Az eszközkód kérése, `device_code` esemény a felhasználónak, lekérdezés
 | A2.3 | device code állapotgép | egységtesztek |
 | A2.4 | `SecretStore` trait és a broker-ügyfél (ha a protokoll ismert; különben csak a trait) | tesztek hamis tárral |
 | A2.5 | `apps/cfa4-account` főprogram, önlezárás, események, végpontok közötti teszt hamis szolgáltatóval | e2e, önlezárás- és „nincs titok” tesztek zöldek |
+| A2.5b | csomagolás: `package.sh` (build, install, strip), `nfpm.yaml`, flatpak és bundle, `deb-contents-check.sh`, `test_install.py`; a hálózati függőségek megjelennek a `THIRD-PARTY-LICENSES.txt`-ben és az SBOM-ban | `deb-contents-check` és `test_install` zöld; `cargo deny` zöld; az A2.5 része, nem új projekt |
 | A2.6 | dokumentáció (README, `docs/architecture.md`, SECURITY-001 D5 bővítés), render-leltár frissítés | doc-ellenőrzések zöldek |
 
 Mindegyik lépés külön commit, külön vagy egy PR a gazdának (R1.6: egy téma); a teljes validáció a `cfa4-full-validation` címkével, GitHubon (a projekt hosszú futásokra hozott döntése).
@@ -108,6 +109,7 @@ Mindegyik lépés külön commit, külön vagy egy PR a gazdának (R1.6: egy té
 - A Secret Broker protokollja és kódja (6. fejezet), SecretRef típusa.
 - Névjavaslatok (`cfa4-account`, `Account` kind); a `test-root` feature (D-A3).
 - Szolgáltatónként: van-e hivatalos belépési út, kell-e kliensregisztráció (F2 feladata); a Dailymotion hitelesítési módját [ellenőrizendő].
+- Fordítás (A3, A4; István jóváhagyta 2026-12-19): a Qt minden `ErrorCode`-hoz (`denied`, `timeout`, `no_secret_store` …) fordított üzenetet rendel, az új szövegek mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak ugyanabban a PR-ban (`test_i18n_complete.py` és `test_qt_translations.py`); a program csak kódot küld.
 - A Qt6 oldal (Beállítások ▸ Fiókok és tokenek) és a jóváhagyó ablak új sora külön terv/lépés (A3, A4), nem része ennek.
 
 ## 11. Döntések (István, 2026-12-07)
@@ -116,3 +118,8 @@ Mindegyik lépés külön commit, külön vagy egy PR a gazdának (R1.6: egy té
 3. A `test-root` Cargo-feature elfogadva a végpontok közötti teszthez (a kiadási építés nem tartalmazza).
 4. Az A2.1–A2.3 a Broker nélkül, trait mögött indulhat; az A2.4 a Broker-protokoll ismeretében; a gyakorlati belépés a Broker elkészültéig blokkolt.
 5. A megvalósítást külön szál végzi, a koordinátor indítja (István).
+
+## 12. Változásnapló
+| Dátum | Változás |
+|---|---|
+| 2026-12-19 | A2.5b csomagolási lépés a 9. fejezetben; a 10. fejezetben a hibaüzenetek fordítása (A3, A4). István jóváhagyta. |

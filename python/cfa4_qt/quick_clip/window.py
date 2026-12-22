@@ -4,8 +4,12 @@ in one window, without the full editor.
 The window borrows the full editor's Program monitor while it is open (the same widget, with its
 playback, frames and overlays), shows it with the social safe zone on, and gives it back when the
 user goes to the full editor. Around it: Open / drop, the aspect choice, a one-track timeline of the
-quick clip's clips (cut, delete, order), the step list (Trim → Captions → Audio → Export; F1 enables
-Trim and Export, F4 the Audio step with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
+quick clip's clips (cut, delete, order) with its framing (follow faces, split screen; F2) and its clip
+suggestions (F3: stretches of a target length found in the transcript, played before one is kept) and its
+template from a reference video (F3: the reference's shots and beats, each shot then given the user's own
+picture), the step
+list (Trim → Captions → Audio → Export; F1 enables Trim and Export, F2 the Captions step, F4 the Audio step
+with Fit-to-Clip) and the way to the full editor. Every edit is an existing engine command; the
 window reads ``quickClip.state`` after each one, so it never keeps its own copy of the project.
 Every interactive widget has an automation id (``quickClip.*``).
 """
@@ -18,10 +22,12 @@ from typing import Any, Protocol
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QPlainTextEdit,
@@ -36,16 +42,31 @@ from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from .model import (
     ASPECTS,
+    CAPTION_STYLES,
     DEFAULT_ZONE,
     FIT_MODES,
+    SPLIT_LAYOUTS,
     STEP_LABELS,
+    SUGGEST_LENGTHS,
+    SUGGEST_REASONS,
+    CaptionLine,
     Narration,
     QuickState,
+    Suggestion,
+    apply_suggestion_request,
+    caption_text_request,
+    captions_request,
     clip_at,
+    face_model_plan,
     fit_request,
     parse_state,
+    parse_suggestions,
+    replace_shot_request,
     seconds_label,
+    split_request,
+    suggest_request,
     swap_moves,
+    template_request,
 )
 
 MEDIA_FILTER = (
@@ -85,6 +106,8 @@ class Host(Protocol):
 
     def play_tts_preview(self) -> None: ...
 
+    def play_program_range(self, start: int, end: int) -> None: ...
+
 
 class QuickClipWindow(QWidget):
     """Load, preview, cut and export a short vertical clip."""
@@ -102,6 +125,10 @@ class QuickClipWindow(QWidget):
         self.monitor: QWidget | None = None
         self._quitting = False
         self._refresh_due = False
+        self._transcribing = False
+        self.suggestions: tuple[Suggestion, ...] = ()
+        # the quick clip (sequence, length) the suggestions were found in: an edit makes them stale
+        self._suggested_for: tuple[int | None, int] | None = None
 
         # ----- top bar -----
         self.open_button = self._button("quickClip.openMedia", tr("Open…"), self.choose_media)
@@ -150,12 +177,7 @@ class QuickClipWindow(QWidget):
         self.pages = QStackedWidget(self)
         self.pages.setObjectName("quickClip.stepPages")
         self.pages.addWidget(self._trim_page())
-        self.pages.addWidget(
-            self._later_page(
-                "quickClip.captionsPage",
-                tr("Comes in a later version of the quick mode"),
-            )
-        )
+        self.pages.addWidget(self._captions_page())
         self.pages.addWidget(self._audio_page())
         self.pages.addWidget(self._export_page())
         side = QWidget(self)
@@ -210,17 +232,113 @@ class QuickClipWindow(QWidget):
         self.delete_button = self._button("quickClip.delete", tr("Delete"), self.delete_clip)
         self.earlier_button = self._button("quickClip.moveEarlier", tr("Move Earlier"), lambda: self.move_clip(-1))
         self.later_button = self._button("quickClip.moveLater", tr("Move Later"), lambda: self.move_clip(1))
+        # framing (F2): Auto Reframe follows faces (YuNet), two speakers in a split screen
+        self.follow_faces = QCheckBox(tr("Follow faces"), page)
+        self.follow_faces.setObjectName("quickClip.followFaces")
+        self.follow_faces.setToolTip(tr("Auto Reframe keeps a face in the picture instead of the busiest area"))
+        self.follow_faces.clicked.connect(self.set_follow_faces)
+        self.split_layout = QComboBox(page)
+        self.split_layout.setObjectName("quickClip.splitLayout")
+        for key, label in SPLIT_LAYOUTS.items():
+            self.split_layout.addItem(tr(label), key)
+        self.split_button = self._button("quickClip.splitScreen", tr("Split Screen"), self.split_screen)
+        self.split_button.setToolTip(
+            tr("Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead")
+        )
         v = QVBoxLayout(page)
         for b in (self.cut_button, self.delete_button, self.earlier_button, self.later_button):
             v.addWidget(b)
-        v.addStretch(1)
+        v.addSpacing(8)
+        v.addWidget(self.follow_faces)
+        split_row = QHBoxLayout()
+        split_row.addWidget(self.split_layout, 1)
+        split_row.addWidget(self.split_button)
+        v.addLayout(split_row)
+        v.addSpacing(8)
+        template_row = QHBoxLayout()
+        self.template_button = self._button(
+            "quickClip.templateFromReference", tr("Template from Reference…"), self.template_from_reference
+        )
+        self.template_button.setToolTip(
+            tr("A video's shots and beats become a skeleton; then give each shot your own picture")
+        )
+        self.replace_shot_button = self._button("quickClip.replaceShot", tr("Replace Shot…"), self.replace_shot)
+        self.replace_shot_button.setToolTip(tr("The chosen shot takes your picture and keeps its place and length"))
+        template_row.addWidget(self.template_button)
+        template_row.addWidget(self.replace_shot_button)
+        v.addLayout(template_row)
+        v.addSpacing(8)
+        v.addWidget(self._suggest_box(page))
         return page
 
-    def _later_page(self, oid: str, text: str) -> QWidget:
-        page = QLabel(text, self)
-        page.setObjectName(oid)
-        page.setWordWrap(True)
-        page.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+    def _suggest_box(self, page: QWidget) -> QWidget:
+        """Clip suggestions (F3): stretches of the target length found in the transcript; one is
+        played first and kept only with Use This Clip (one undo step)."""
+        box = QWidget(page)
+        box.setObjectName("quickClip.suggestBox")
+        self.suggest_length = QComboBox(box)
+        self.suggest_length.setObjectName("quickClip.suggestLength")
+        for seconds in SUGGEST_LENGTHS:
+            self.suggest_length.addItem(fmt("{seconds} s", seconds=seconds), seconds)
+        self.suggest_keywords = QLineEdit(box)
+        self.suggest_keywords.setObjectName("quickClip.suggestKeywords")
+        self.suggest_keywords.setPlaceholderText(tr("Keywords (optional)"))
+        self.suggest_button = self._button("quickClip.suggestClips", tr("Find Clips"), self.find_clips)
+        self.suggest_button.setToolTip(tr("Find stretches of this length in what is said (transcribes the clip first)"))
+        self.suggest_status = QLabel(box)
+        self.suggest_status.setObjectName("quickClip.suggestStatus")
+        self.suggest_status.setWordWrap(True)
+        self.suggest_list = QListWidget(box)
+        self.suggest_list.setObjectName("quickClip.suggestions")
+        self.suggest_list.currentRowChanged.connect(lambda _r: self._update_buttons())
+        self.suggest_play_button = self._button("quickClip.playSuggestion", tr("Play"), self.play_suggestion)
+        self.suggest_use_button = self._button("quickClip.useSuggestion", tr("Use This Clip"), self.use_suggestion)
+        self.suggest_use_button.setToolTip(tr("Keep only this stretch of the quick clip (Undo brings the rest back)"))
+        v = QVBoxLayout(box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(QLabel(tr("Clip Suggestions"), box))
+        row = QHBoxLayout()
+        row.addWidget(self.suggest_length)
+        row.addWidget(self.suggest_keywords, 1)
+        v.addLayout(row)
+        v.addWidget(self.suggest_button)
+        v.addWidget(self.suggest_status)
+        v.addWidget(self.suggest_list, 1)
+        row = QHBoxLayout()
+        row.addWidget(self.suggest_play_button)
+        row.addWidget(self.suggest_use_button)
+        v.addLayout(row)
+        return box
+
+    def _captions_page(self) -> QWidget:
+        """Captions (F2): one button transcribes and captions in a phone-readable style; the style
+        can be changed afterwards, and a caption's text edited."""
+        page = QWidget(self)
+        page.setObjectName("quickClip.captionsPage")
+        self.caption_style = QComboBox(page)
+        self.caption_style.setObjectName("quickClip.captionStyle")
+        for style, label in CAPTION_STYLES.items():
+            self.caption_style.addItem(tr(label), style)
+        self.caption_style.activated.connect(self._caption_style_chosen)
+        self.make_captions_button = self._button("quickClip.makeCaptions", tr("Make Captions"), self.make_captions)
+        self.captions_status = QLabel(page)
+        self.captions_status.setObjectName("quickClip.captionsStatus")
+        self.captions_status.setWordWrap(True)
+        self.caption_list = QListWidget(page)
+        self.caption_list.setObjectName("quickClip.captionList")
+        self.caption_list.currentRowChanged.connect(self._caption_chosen)
+        self.caption_text = QPlainTextEdit(page)
+        self.caption_text.setObjectName("quickClip.captionText")
+        self.caption_text.setMaximumHeight(64)
+        self.caption_apply_button = self._button("quickClip.applyCaptionText", tr("Apply"), self.apply_caption_text)
+        v = QVBoxLayout(page)
+        v.addWidget(QLabel(tr("Style"), page))
+        v.addWidget(self.caption_style)
+        v.addWidget(self.make_captions_button)
+        v.addWidget(self.captions_status)
+        v.addWidget(self.caption_list, 1)
+        v.addWidget(self.caption_text)
+        v.addWidget(self.caption_apply_button)
         return page
 
     def _audio_page(self) -> QWidget:
@@ -332,6 +450,11 @@ class QuickClipWindow(QWidget):
             errors = [e for e in result.get("importErrors") or [] if isinstance(e, str)]
             if errors:
                 self._say(fmt("Some files were not imported: {errors}", errors="; ".join(errors)))
+        if command == "quickClip.templateFromReference" and isinstance(result, dict):
+            template = result.get("template")
+            shots = template.get("shots") if isinstance(template, dict) else None
+            if isinstance(shots, int) and not isinstance(shots, bool):
+                self._say(fmt("{count} shots found: choose a shot, then Replace Shot…", count=shots))
         if command.startswith("quickClip.") and isinstance(result, dict) and "steps" in result:
             self.show_state(parse_state(result))
         self.host.schedule_refresh()  # the editor's panels (Timeline, monitor) follow the edit
@@ -389,6 +512,10 @@ class QuickClipWindow(QWidget):
             self.narration.addItem(f"{words} · {seconds_label(n.speech)} / {clip}", n.clip)
             if chosen is not None and n.clip == chosen.clip:
                 self.narration.setCurrentIndex(self.narration.count() - 1)
+        self._show_captions(state)
+        if self.suggestions and self._suggested_for != (state.sequence, state.duration):
+            self._show_suggestions(())
+            self.suggest_status.setText(tr("The clip changed: find clips again"))
         for row in range(self.steps.count()):
             item = self.steps.item(row)
             sid = str(item.data(CLIP_ROLE))
@@ -403,7 +530,12 @@ class QuickClipWindow(QWidget):
         n = len(self.state.clips)
         chosen = 0 <= index < n
         self.cut_button.setEnabled(n > 0)
+        self.follow_faces.setEnabled(self.state.reframe_subject is not None)
+        self.follow_faces.setChecked(self.state.reframe_subject == "face")
+        self.split_button.setEnabled(n > 0)
         self.delete_button.setEnabled(chosen)
+        self.replace_shot_button.setVisible(self.state.template_shots is not None)
+        self.replace_shot_button.setEnabled(chosen and self.state.template_shots is not None)
         self.earlier_button.setEnabled(chosen and index > 0)
         self.later_button.setEnabled(chosen and index < n - 1)
         self.check_button.setEnabled(n > 0)
@@ -411,6 +543,12 @@ class QuickClipWindow(QWidget):
         self.add_narration_button.setEnabled(self.state.sequence is not None)
         self.fit_button.setEnabled(has_narration)
         self.editor_button.setEnabled(self.state.sequence is not None)
+        self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
+        self.suggest_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        chosen_suggestion = self.chosen_suggestion() is not None
+        self.suggest_play_button.setEnabled(chosen_suggestion)
+        self.suggest_use_button.setEnabled(chosen_suggestion and not self._transcribing)
 
     def selected_clip(self) -> int | None:
         item = self.clips.currentItem()
@@ -481,6 +619,36 @@ class QuickClipWindow(QWidget):
         moves = swap_moves(self.state.clips, self.clips.currentRow(), direction)
         if moves is not None:
             self.run("timeline.move", {"moves": moves})
+
+    def set_follow_faces(self, on: bool) -> None:
+        """Follow faces on: the face model first (licence and download) when it is missing, then
+        ``quickClip.reframeSubject``; off: back to the saliency centre. Without a model this build
+        can run, Auto Reframe keeps the saliency centre and the window says so."""
+        if not on:
+            self.run("quickClip.reframeSubject", {"subject": "saliency"})
+            return
+
+        def apply(_model_id: str | None = None) -> None:
+            self.run("quickClip.reframeSubject", {"subject": "face"})
+
+        def record(result: Any, _b: bytes | None) -> None:
+            plan = face_model_plan(result)
+            if plan == "download" and isinstance(result, dict):
+                from .face_model_dialog import FaceModelDialog
+
+                dialog = FaceModelDialog(self.engine, result, apply, self)
+                dialog.rejected.connect(lambda: self.follow_faces.setChecked(self.state.reframe_subject == "face"))
+                dialog.open()
+                return
+            if plan == "unavailable":
+                self._say(tr("Face detection is not available in this build: Auto Reframe keeps the busiest area"))
+            apply()
+
+        self.engine.execute("face.model", {}, on_reply=record, on_error=self._failed)
+
+    def split_screen(self) -> None:
+        """Two speakers in the two halves (``quickClip.splitScreen``)."""
+        self.run(*split_request(str(self.split_layout.currentData() or ""), self.selected_clip()))
 
     def check_and_export(self) -> None:
         """Check Before Export for the chosen platform, then the Quick Export popup."""
@@ -581,3 +749,201 @@ class QuickClipWindow(QWidget):
             self._done(command, result)
 
         self.engine.execute(command, params, on_reply=applied, on_error=self._fit_failed)
+
+    # ----- captions (F2) -----
+    def _show_captions(self, state: QuickState) -> None:
+        if state.caption_style is not None:
+            i = self.caption_style.findData(state.caption_style)
+            if i >= 0:
+                self.caption_style.setCurrentIndex(i)
+        chosen = self.chosen_caption()
+        self.caption_list.blockSignals(True)
+        self.caption_list.clear()
+        for c in state.captions:
+            item = QListWidgetItem(f"{seconds_label(c.start)}  {c.text.replace(chr(10), ' ')}")
+            item.setData(CLIP_ROLE, c.caption)
+            self.caption_list.addItem(item)
+            if chosen is not None and c.caption == chosen.caption:
+                self.caption_list.setCurrentItem(item)
+        self.caption_list.blockSignals(False)
+        if not self._transcribing:
+            self.captions_status.setText(
+                fmt("{count} captions", count=len(state.captions))
+                if state.caption_track is not None
+                else tr("No captions yet")
+            )
+
+    def chosen_caption(self) -> CaptionLine | None:
+        item = self.caption_list.currentItem()
+        value = item.data(CLIP_ROLE) if item is not None else None
+        return next((c for c in self.state.captions if c.caption == value), None)
+
+    def _caption_chosen(self, _row: int) -> None:
+        c = self.chosen_caption()
+        self.caption_text.setPlainText(c.text if c is not None else "")
+        self._update_buttons()
+        if c is not None:
+            self.run("playhead.set", {"time": c.start})
+
+    def _with_speech_model(self, start: Callable[[str | None], None]) -> None:
+        """Run ``start`` with an installed speech model at once; else the model's licence and download
+        first (G19: the model is never bundled, never fetched without the user's yes)."""
+        from ..speech_model_dialog import SpeechModelDialog
+        from ..speech_models import plan_transcribe
+
+        def models(record: Any, _b: bytes | None) -> None:
+            action, model = plan_transcribe(record)
+            if action == "download" and model is not None:
+                SpeechModelDialog(self.engine, model, start, self).open()
+            else:
+                start(str(model["id"]) if model else None)
+
+        self.engine.execute("transcript.models", {}, on_reply=models, on_error=lambda _m: start(None))
+
+    def make_captions(self) -> None:
+        """Transcribe and caption, after the speech model's licence and download when it is missing."""
+        style = str(self.caption_style.currentData() or "")
+
+        def start(model_id: str | None) -> None:
+            command, params = captions_request(style, model_id)
+            self._transcribing = True
+            self.captions_status.setText(tr("Transcribing…"))
+            self._update_buttons()
+
+            def made(result: Any, _b: bytes | None) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                count = result.get("captions") if isinstance(result, dict) else None
+                self.captions_status.setText(fmt("{count} captions", count=count if isinstance(count, int) else 0))
+                self._done(command, result)
+
+            def failed(message: str) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                self.captions_status.setText(str(message))
+                self._failed(message)
+
+            self.engine.execute(command, params, on_reply=made, on_error=failed)
+
+        self._with_speech_model(start)
+
+    def _caption_style_chosen(self, _index: int) -> None:
+        style = str(self.caption_style.currentData() or "")
+        if self.state.caption_track is not None and style and style != self.state.caption_style:
+            self.run("quickClip.captionStyle", {"style": style})
+
+    def apply_caption_text(self) -> None:
+        c = self.chosen_caption()
+        request = caption_text_request(c, self.caption_text.toPlainText()) if c is not None else None
+        if request is not None:
+            self.run(*request)
+
+    # ----- clip suggestions (F3) -----
+    def chosen_suggestion(self) -> Suggestion | None:
+        row = self.suggest_list.currentRow()
+        return self.suggestions[row] if 0 <= row < len(self.suggestions) else None
+
+    def _show_suggestions(self, suggestions: tuple[Suggestion, ...]) -> None:
+        self.suggestions = suggestions
+        self.suggest_list.clear()
+        for c in suggestions:
+            why = ", ".join(tr(SUGGEST_REASONS[r]) for r in c.reasons)
+            if c.keyword_hits:
+                why = f"{why} ({', '.join(c.keyword_hits)})" if why else ", ".join(c.keyword_hits)
+            text = c.text if len(c.text) <= 80 else c.text[:79] + "…"
+            line = f"{c.score} · {seconds_label(c.start)}–{seconds_label(c.end)} · {seconds_label(c.duration)}"
+            item = QListWidgetItem(f"{line}\n{text}" + (f"\n{why}" if why else ""))
+            item.setData(CLIP_ROLE, c.rank)
+            self.suggest_list.addItem(item)
+        if suggestions:
+            self.suggest_list.setCurrentRow(0)
+        self.suggest_status.setText(
+            fmt("{count} suggestions", count=len(suggestions))
+            if suggestions
+            else tr("No stretch of this length was found: try another length")
+        )
+        self._update_buttons()
+
+    def find_clips(self) -> None:
+        """Clip suggestions for the chosen length and keywords; the sound that has no transcript
+        yet is transcribed first (after the speech model's licence and download when it is missing).
+        Listing changes nothing in the project."""
+        length = self.suggest_length.currentData()
+        command, params = suggest_request(length if isinstance(length, int) else 0, self.suggest_keywords.text())
+
+        def listed(result: Any, _b: bytes | None) -> None:
+            self._suggested_for = (self.state.sequence, self.state.duration)
+            self._show_suggestions(parse_suggestions(result))
+
+        def failed(message: str) -> None:
+            self._transcribing = False
+            self.suggest_status.setText(str(message))
+            self._update_buttons()
+            self._failed(message)
+
+        def suggest() -> None:
+            self.suggest_status.setText(tr("Looking for clips…"))
+            self.engine.execute(command, params, on_reply=listed, on_error=failed)
+
+        items = list(self.state.untranscribed)
+        if not items:
+            suggest()
+            return
+
+        def transcribe(model_id: str | None) -> None:
+            self._transcribing = True
+            self.suggest_status.setText(tr("Transcribing…"))
+            self._update_buttons()
+            generate: dict[str, Any] = {"items": items}
+            if model_id:
+                generate["model"] = model_id
+
+            def done(_r: Any, _b: bytes | None) -> None:
+                self._transcribing = False
+                self._update_buttons()
+                self.host.schedule_refresh()
+                self.schedule_refresh()
+                suggest()
+
+            self.engine.execute("transcript.generate", generate, on_reply=done, on_error=failed)
+
+        self._with_speech_model(transcribe)
+
+    def play_suggestion(self) -> None:
+        """Play the chosen stretch once in the Program monitor; the project does not change."""
+        c = self.chosen_suggestion()
+        if c is not None:
+            self.host.play_program_range(c.start, c.end)
+
+    def use_suggestion(self) -> None:
+        """Keep only the chosen stretch of the quick clip (one undo step)."""
+        c = self.chosen_suggestion()
+        if c is None:
+            return
+        command, params = apply_suggestion_request(c)
+
+        def used(result: Any, _b: bytes | None) -> None:
+            self._show_suggestions(())
+            self.suggest_status.setText(tr("Clip kept. Undo brings the whole video back."))
+            self._done(command, result)
+
+        self.engine.execute(command, params, on_reply=used, on_error=self._failed)
+
+    # ----- template from a reference video (F3) -----
+    def template_from_reference(self) -> None:
+        """A reference video's shots and beats as the quick clip (one undo step)."""
+        path, _f = QFileDialog.getOpenFileName(self, tr("Template from Reference…"), "", MEDIA_FILTER)
+        request = template_request(path, str(self.aspect.currentData() or ""))
+        if request is not None:
+            self._say(tr("Finding the reference's shots…"))
+            self.run(*request)
+
+    def replace_shot(self) -> None:
+        """The chosen shot takes the picture of a file the user picks."""
+        clip = self.selected_clip()
+        if clip is None:
+            return
+        path, _f = QFileDialog.getOpenFileName(self, tr("Replace Shot…"), "", MEDIA_FILTER)
+        request = replace_shot_request(clip, path)
+        if request is not None:
+            self.run(*request)

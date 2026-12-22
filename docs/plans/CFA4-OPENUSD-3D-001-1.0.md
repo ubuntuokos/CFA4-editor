@@ -1,5 +1,7 @@
 # CFA4-OPENUSD-3D-001 – 3D-jelenetcsere (glTF/OBJ/STL, OpenUSD), projektfüggő 3D, 1.0
 
+> **Felváltva: 1.1** ([`CFA4-OPENUSD-3D-001-1.1.md`](CFA4-OPENUSD-3D-001-1.1.md), 2026-11-22). Ez a szöveg történeti; ahol eltér az 1.1-től (pl. a P-A1 elfogadási feltétel: a mentés nem bájtazonos, a boríték `schema_version` v16→v17-re nő; U1-A3, U1-A4 pontosítás), az 1.1 érvényes (CFA4-PLANS-DUPLIKACIO-001, 2.3).
+
 > **Állapot:** JÓVÁHAGYVA (István, 2026-11-22 18:01, Europe/Budapest); a §11 döntéseit István 16:55-kor zárta le. **Fázisengedélyek:** István 2026-11-22 18:03-kor megadta az U1, U2 és U3 fázisengedélyeket (`docs/coordination.md` §2.10). Ez **nem** kerüli meg a fázisok saját kapuit (§7): az U1 a tervnek a `main`-be kerülése után, friss `main`-ből indulhat; az U2-höz kell a render C0 és a G-USD-1 (most: nincs natív USD, §11 5. pont); az U3 elfogadási feltételeit az indítása előtt meg kell írni. Terv-változtatás (a fázisok lépéseinek, sorrendjének vagy feltételeinek módosítása) újra jóváhagyást kér. A 0.1 változat helyébe lép.
 > **Verzió:** 1.0 · **Dátum:** 2026-11-22 · **Kérte:** István (ubuntuokos). A 0.1 helyébe lép (a fájl átnevezve: `…-0.1.md` → `…-1.0.md`).
 > **Beépítve:** a `[MÓD-6]` (két USD-út) és `[MÓD-8]` (3D projektfüggő) javaslatok a [`CFA4-DNEG-VFX-EGYEZTETES-001`](CFA4-DNEG-VFX-EGYEZTETES-001-0.1.md)-ből (K-3, K-4, K-5, D-4, D-12) és a `CFA4-VFX-001` v1.1 (§3.1, §8a; VFX-8, X-4, X-5).

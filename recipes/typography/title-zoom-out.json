@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "title-zoom-out",
+  "name": "Title zoom out",
+  "category": "typography",
+  "summary": "The title drifts out while it grows slightly and fades.",
+  "tags": [
+    "zoom",
+    "out",
+    "fade"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "end_scale",
+      "label": "End scale (1 = full size)",
+      "kind": {
+        "type": "number",
+        "min": 0.01,
+        "max": 10.0,
+        "default": 1.3
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_scale"
+          },
+          "easing": "ease_in"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_y",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_scale"
+          },
+          "easing": "ease_in"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 1.0
+        },
+        {
+          "at": 254016000000,
+          "value": 0.0,
+          "easing": "ease_in"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

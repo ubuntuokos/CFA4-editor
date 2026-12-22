@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_dcpomatic import ExportDcpomatic
+from .export_encryption import EncryptionRows, wipe
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
@@ -145,6 +146,8 @@ FORMAT_CHOICES: tuple[tuple[str, str, str, tuple[tuple[str, str], ...]], ...] = 
 FORMAT_DEFAULTS = {"mxfVideoCodec": "dnxhr", "proresProfile": "hq", "dnxProfile": "hq", "apvProfile": "422-10", "cineformProfile": "422",
                    "cineformQuality": "filmscan1", "exrCompression": "none", "dpxBitDepth": "10"}
 MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
+HLS_LADDER_HEIGHTS = (1080, 720, 480, 360)  # the "HLS ABR ladder" preset's renditions
+HLS_SEGMENT_SECONDS = 6
 # the bitrates of D-10 / IMX (ST 356), Mbit/s
 D10_MBPS = (30.0, 40.0, 50.0)
 
@@ -413,8 +416,17 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters = QCheckBox(tr("Chapter menu"), self)
         self.dvd_menu_chapters.setObjectName("export.dvdMenuChapters")
         self.dvd_menu_chapters.setChecked(True)
-        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters):
+        # DVD-Video only: the sequence's caption track as a switchable subtitle stream
+        self.dvd_subtitles = QCheckBox(tr("DVD subtitles"), self)
+        self.dvd_subtitles.setObjectName("export.dvdSubtitles")
+        self.dvd_subtitle_language = QLineEdit(self)
+        self.dvd_subtitle_language.setObjectName("export.dvdSubtitleLanguage")
+        self.dvd_subtitle_language.setPlaceholderText(tr("Subtitle language (en)"))
+        self.dvd_subtitle_language.setMaxLength(2)
+        for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
+        # a single-file export can be protected with a password (never part of params())
+        self.encryption = EncryptionRows(self)
         # DCP only: resolution, container and content kind (the package is a folder)
         self.dcp_resolution = QComboBox(self)
         self.dcp_resolution.setObjectName("export.dcpResolution")
@@ -615,6 +627,37 @@ class ExportDialog(QDialog):
         # egui's "DASH Manifest" row: an HLS export also writes a DASH manifest over the same segments
         self.dash_manifest = QCheckBox(tr("Also write a DASH manifest (.mpd)"), self)
         self.dash_manifest.setObjectName("export.video.dashManifest")
+        # HLS: the picture renditions of an adaptive bitrate ladder and the segment length (HLS-ABR A4)
+        self.hls_ladder_row = QWidget(self)
+        ladder_layout = QHBoxLayout(self.hls_ladder_row)
+        ladder_layout.setContentsMargins(0, 0, 0, 0)
+        self.hls_ladder: dict[int, QCheckBox] = {}
+        for height in HLS_LADDER_HEIGHTS:
+            box = QCheckBox(f"{height}p", self.hls_ladder_row)
+            box.setObjectName(f"export.video.hlsLadder.{height}")
+            self.hls_ladder[height] = box
+            ladder_layout.addWidget(box)
+        ladder_layout.addStretch(1)
+        self.hls_segment = QSpinBox(self)
+        self.hls_segment.setObjectName("export.video.hlsSegmentSeconds")
+        self.hls_segment.setRange(1, 30)
+        self.hls_segment.setValue(HLS_SEGMENT_SECONDS)
+        self.hls_segment.setSuffix(tr(" seconds"))
+        # HLS: the caption tracks as WebVTT renditions, and alternative sounds from chosen audio tracks (HLS-ABR B3)
+        self.hls_subtitles = QCheckBox(tr("Subtitles"), self)
+        self.hls_subtitles.setObjectName("export.video.hlsSubtitles")
+        self.hls_subtitles.setChecked(True)
+        self.hls_audio_row = QWidget(self)
+        self.hls_audio_row.setObjectName("export.video.hlsAudioRenditions")
+        audio_layout = QVBoxLayout(self.hls_audio_row)
+        audio_layout.setContentsMargins(0, 0, 0, 0)
+        self.hls_audio_rows: list[QWidget] = []
+        self.hls_audio_list = QVBoxLayout()
+        audio_layout.addLayout(self.hls_audio_list)
+        self.hls_audio_add = QPushButton(tr("Add"), self.hls_audio_row)
+        self.hls_audio_add.setObjectName("export.video.hlsAudioAdd")
+        self.hls_audio_add.clicked.connect(lambda _c=False: self._add_hls_audio_row())
+        audio_layout.addWidget(self.hls_audio_add, 0, Qt.AlignmentFlag.AlignLeft)
         # MXF OP1a: the caption track as closed captions in an ANC data track (ST 436-1, CEA-608/708)
         self.mxf_anc = QCheckBox(tr("Write the captions as ANC data (CEA-608/708)"), self)
         self.mxf_anc.setObjectName("export.video.mxfAncCaptions")
@@ -695,6 +738,9 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu)
         f.addRow("", self.dvd_menu_title)
         f.addRow("", self.dvd_menu_chapters)
+        f.addRow("", self.dvd_subtitles)
+        f.addRow("", self.dvd_subtitle_language)
+        self.encryption.add_to(f)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
@@ -734,6 +780,10 @@ class ExportDialog(QDialog):
         QFormLayout(mux.body).addRow(tr("Multiplexer"), self.multiplexer)
         fv.addRow(tr("Alpha"), self.alpha)
         fv.addRow(tr("DASH Manifest"), self.dash_manifest)
+        fv.addRow(tr("Resolution"), self.hls_ladder_row)
+        fv.addRow(tr("Segments"), self.hls_segment)
+        fv.addRow(tr("Captions"), self.hls_subtitles)
+        fv.addRow(tr("Audio Tracks"), self.hls_audio_row)
         fv.addRow(tr("DNx Coding"), self.dnx_ffmpeg)
         fv.addRow(tr("Closed Captions"), self.mxf_anc)
         fv.addRow(tr("AS-02"), self.mxf_as02)
@@ -938,6 +988,8 @@ class ExportDialog(QDialog):
         self.dvd_menu.toggled.connect(self._container_changed)
         self.dvd_menu_title.textChanged.connect(self._changed)
         self.dvd_menu_chapters.toggled.connect(self._changed)
+        self.dvd_subtitles.toggled.connect(self._container_changed)
+        self.dvd_subtitle_language.textChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
         for w in (self.start, self.end):
             w.valueChanged.connect(self._changed)
@@ -962,6 +1014,10 @@ class ExportDialog(QDialog):
             c.currentIndexChanged.connect(lambda _i, k=key: self._touch(k))
         for key, b in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
             b.toggled.connect(lambda _on, k=key: self._touch(k))
+        for box in self.hls_ladder.values():
+            box.toggled.connect(lambda _on: self._touch("hlsLadder"))
+        self.hls_segment.valueChanged.connect(lambda _v: self._touch("hlsSegmentSeconds"))
+        self.hls_subtitles.toggled.connect(lambda _on: self._touch("hlsSubtitles"))
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
         for key, t in self.as11_text.items():
@@ -1208,6 +1264,8 @@ class ExportDialog(QDialog):
         menu = menu if isinstance(menu, dict) else {}
         self.dvd_menu_title.setText(str(menu.get("title") or ""))
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
+        self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
+        self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
@@ -1294,6 +1352,10 @@ class ExportDialog(QDialog):
         rows["alpha"] = supports_alpha(fmt, self._choice("proresProfile"), self._choice("cineformProfile"), self._choice("dpxBitDepth"))
         rows["quality"] = enc in QUALITY_FORMATS
         rows["dashManifest"] = fmt == "hls"
+        rows["hlsLadder"] = fmt == "hls"
+        rows["hlsSegmentSeconds"] = fmt == "hls"
+        rows["hlsSubtitles"] = fmt == "hls"
+        rows["hlsAudioRenditions"] = fmt == "hls"
         rows["mxfAncCaptions"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") != "d10"
         rows["dnxFfmpegCompat"] = enc == "dnxhr"
         rows["mxfAs02"] = fmt == "mxf-op1a" and self._choice("mxfVideoCodec") not in ("d10", "xdcamHd422")
@@ -1314,6 +1376,8 @@ class ExportDialog(QDialog):
         self.dvd_menu.setEnabled(dvd)
         self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_subtitles.setEnabled(dvd)
+        self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1341,6 +1405,94 @@ class ExportDialog(QDialog):
             self.bitrate.setSingleStep(0.1)
         self.bitrate.blockSignals(False)
 
+    def _sequence_height(self) -> int:
+        st = (self.sequence or {}).get("settings")
+        h = st.get("height") if isinstance(st, dict) else None
+        return h if isinstance(h, int) and not isinstance(h, bool) and h > 0 else 0
+
+    def _show_hls_settings(self, settings: dict[str, Any]) -> None:
+        """The ladder and segment length of the resolved settings, in the rows the user has not changed.
+        A rendition taller than the sequence cannot be ticked (no enlarging)."""
+        tall = self._sequence_height()
+        for height, box in self.hls_ladder.items():
+            box.setEnabled(not tall or height <= tall)
+        if "hlsLadder" not in self.touched and isinstance(settings.get("hlsLadder"), list):
+            heights = {r.get("height") for r in settings["hlsLadder"] if isinstance(r, dict)}
+            for height, box in self.hls_ladder.items():
+                box.blockSignals(True)
+                box.setChecked(height in heights)
+                box.blockSignals(False)
+        if "hlsSubtitles" not in self.touched and isinstance(settings.get("hlsSubtitles"), bool):
+            self.hls_subtitles.blockSignals(True)
+            self.hls_subtitles.setChecked(settings["hlsSubtitles"])
+            self.hls_subtitles.blockSignals(False)
+        renditions = settings.get("hlsAudioRenditions")
+        if "hlsAudioRenditions" not in self.touched and isinstance(renditions, list):
+            for row in list(self.hls_audio_rows):
+                self.hls_audio_rows.remove(row)
+                self.hls_audio_list.removeWidget(row)
+                row.hide()
+                row.deleteLater()
+            for r in renditions:
+                if isinstance(r, dict):
+                    ids = ", ".join(str(t) for t in r.get("tracks", []))
+                    self._add_hls_audio_row(str(r.get("name", "")), str(r.get("language", "")), ids, bool(r.get("default")), touch=False)
+        seconds = settings.get("hlsSegmentSeconds")
+        if "hlsSegmentSeconds" not in self.touched:
+            value = seconds if isinstance(seconds, int) and not isinstance(seconds, bool) and 1 <= seconds <= 30 else HLS_SEGMENT_SECONDS
+            self.hls_segment.blockSignals(True)
+            self.hls_segment.setValue(value)
+            self.hls_segment.blockSignals(False)
+
+    def _add_hls_audio_row(self, name: str = "", language: str = "", tracks: str = "", default: bool = False, *, touch: bool = True) -> None:
+        """One alternative sound: its name, language, the audio tracks mixed into it (A3, A4) and whether it plays by default."""
+        row = QWidget(self.hls_audio_row)
+        layout = QHBoxLayout(row)
+        layout.setContentsMargins(0, 0, 0, 0)
+        edits = []
+        for key, text, hint, width in (("name", name, "Name", 110), ("language", language, "Language", 70), ("tracks", tracks, "Tracks", 110)):
+            edit = QLineEdit(text, row)
+            edit.setPlaceholderText(tr(hint))
+            edit.setMinimumWidth(width)
+            edit.setObjectName(f"export.video.hlsAudio.{key}")
+            edit.textChanged.connect(lambda _t: self._touch("hlsAudioRenditions"))
+            layout.addWidget(edit)
+            edits.append(edit)
+        box = QCheckBox(tr("Default"), row)
+        box.setObjectName("export.video.hlsAudio.default")
+        box.setChecked(default)
+        box.toggled.connect(lambda _on: self._touch("hlsAudioRenditions"))
+        layout.addWidget(box)
+        remove = QPushButton(tr("Remove"), row)
+        remove.setObjectName("export.video.hlsAudio.remove")
+        remove.clicked.connect(lambda _c=False, r=row: self._remove_hls_audio_row(r))
+        layout.addWidget(remove)
+        self.hls_audio_rows.append(row)
+        self.hls_audio_list.addWidget(row)
+        if touch:
+            self._touch("hlsAudioRenditions")
+
+    def _remove_hls_audio_row(self, row: QWidget) -> None:
+        if row in self.hls_audio_rows:
+            self.hls_audio_rows.remove(row)
+        self.hls_audio_list.removeWidget(row)
+        row.hide()
+        row.deleteLater()
+        self._touch("hlsAudioRenditions")
+
+    def _hls_audio_params(self) -> list[dict[str, Any]]:
+        """The alternative sounds as the engine takes them; a row without a name or tracks is not sent."""
+        out: list[dict[str, Any]] = []
+        for row in self.hls_audio_rows:
+            name, language, tracks = (row.findChild(QLineEdit, f"export.video.hlsAudio.{k}") for k in ("name", "language", "tracks"))
+            default = row.findChild(QCheckBox, "export.video.hlsAudio.default")
+            if name is None or language is None or tracks is None or default is None:
+                continue
+            ids: list[Any] = [int(t) if t.isdigit() else t for t in re.split(r"[,;\s]+", tracks.text().strip()) if t]
+            if name.text().strip() and ids:
+                out.append({"name": name.text().strip(), "language": language.text().strip(), "tracks": ids, "default": default.isChecked()})
+        return out
+
     def _sync_format_rows(self) -> None:
         self._sync_mpeg2_rows()
         widgets: dict[str, QWidget] = {
@@ -1348,6 +1500,10 @@ class ExportDialog(QDialog):
             "alpha": self.alpha,
             "quality": self.quality,
             "dashManifest": self.dash_manifest,
+            "hlsLadder": self.hls_ladder_row,
+            "hlsSegmentSeconds": self.hls_segment,
+            "hlsSubtitles": self.hls_subtitles,
+            "hlsAudioRenditions": self.hls_audio_row,
             "mxfAncCaptions": self.mxf_anc,
             "dnxFfmpegCompat": self.dnx_ffmpeg,
             "mxfAs02": self.mxf_as02,
@@ -1371,6 +1527,7 @@ class ExportDialog(QDialog):
                 box.blockSignals(True)
                 box.setChecked(settings[key])
                 box.blockSignals(False)
+        self._show_hls_settings(settings)
         for key, t in self.as11_text.items():
             if key not in self.touched and isinstance(settings.get(key), str) and settings[key] != t.toPlainText():
                 t.blockSignals(True)
@@ -1421,7 +1578,7 @@ class ExportDialog(QDialog):
                                        self.hardware.isChecked())
         if fmt not in ("h264", "hevc"):
             # the engine takes the hardware options for these two formats only (HLS and MXF H.264 are other formats)
-            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB"):
+            for key in ("hwTuning", "hwLookahead", "hwUniDirectionalB", "hwBFrameRefs", "hwTemporalFilter"):
                 shown[key] = False
         if self._dcp():
             # the DCI specifications fix the J2K data rate and the sound (5.1 24-bit 48 kHz PCM)
@@ -1456,8 +1613,13 @@ class ExportDialog(QDialog):
         for w in (self.width_spin, self.size_times, self.height_spin):
             w.setVisible(not match)
 
+    def _sync_encryption(self) -> None:
+        """A password protects one file: not HLS, a DCP or IMF package or a disc folder."""
+        self.encryption.sync(bool(self.format.currentData()) and self.format.currentData() != "hls" and not self._package())
+
     def _sync_rows(self) -> None:
         self.rows.sync(self._rows_shown())
+        self._sync_encryption()
         # egui: Quality (CRF) takes the Target Bitrate's place
         self.video_form.setRowVisible(self.bitrate_box, self.bitrate_mode.currentData() != "crf")
 
@@ -1579,6 +1741,9 @@ class ExportDialog(QDialog):
         self.dvd_menu.setEnabled(dvd)
         self.dvd_menu_title.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
+        self.dvd_subtitles.setEnabled(dvd)
+        self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self._sync_encryption()
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1669,6 +1834,14 @@ class ExportDialog(QDialog):
             p["alpha"] = self.alpha.isChecked()
         if rows["dashManifest"] and "dashManifest" in self.touched:
             p["dashManifest"] = self.dash_manifest.isChecked()
+        if rows["hlsLadder"] and "hlsLadder" in self.touched:
+            p["hlsLadder"] = [h for h, box in self.hls_ladder.items() if box.isChecked() and box.isEnabled()]
+        if rows["hlsSegmentSeconds"] and "hlsSegmentSeconds" in self.touched:
+            p["hlsSegmentSeconds"] = self.hls_segment.value()
+        if rows["hlsSubtitles"] and "hlsSubtitles" in self.touched:
+            p["hlsSubtitles"] = self.hls_subtitles.isChecked()
+        if rows["hlsAudioRenditions"] and "hlsAudioRenditions" in self.touched:
+            p["hlsAudioRenditions"] = self._hls_audio_params()
         if rows["mxfAncCaptions"] and "mxfAncCaptions" in self.touched:
             p["mxfAncCaptions"] = self.mxf_anc.isChecked()
         if rows["dnxFfmpegCompat"] and "dnxFfmpegCompat" in self.touched:
@@ -1688,6 +1861,10 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_subtitles.isEnabled():
+            p["dvdSubtitles"] = self.dvd_subtitles.isChecked()
+            if self.dvd_subtitles.isChecked() and self.dvd_subtitle_language.text().strip():
+                p["dvdSubtitleLanguage"] = self.dvd_subtitle_language.text().strip().lower()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()
@@ -1859,6 +2036,10 @@ class ExportDialog(QDialog):
         if not params.get("path"):
             self._summary_error(tr("Choose a file name and location."))
             return
+        why = self.encryption.problem()
+        if why:
+            self._summary_error(why)
+            return
         # the engine completes the path (an extension, a folder's sequence-named file): ask it
         # which file the export will write before checking whether that one exists
         self.engine.execute(
@@ -1893,7 +2074,22 @@ class ExportDialog(QDialog):
         if unconfirmed and not self._confirm_replace(out, unconfirmed[0], existing):
             return
         params["start"] = start
-        self.engine.execute("export.queue.add", params, on_reply=lambda r, b: self._on_queue(r, b), on_error=self._summary_error)
+        pw_file = self.encryption.write_file() if self.encryption.active() else None
+        if pw_file is not None:
+            params["encryptionPasswordFile"] = str(pw_file)
+
+        def added(r: Any, b: bytes | None) -> None:
+            if pw_file is not None:
+                wipe(pw_file)
+                self.encryption.clear()
+            self._on_queue(r, b)
+
+        def refused(message: str) -> None:
+            if pw_file is not None:
+                wipe(pw_file)
+            self._summary_error(message)
+
+        self.engine.execute("export.queue.add", params, on_reply=added, on_error=refused)
         self._poll.start()
 
     def _confirm_replace(self, out: Path, existing: Path | None = None, replaced: list[Path] | None = None) -> bool:

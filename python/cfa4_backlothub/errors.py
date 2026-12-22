@@ -262,3 +262,47 @@ class PersonNotFound(BacklotError):
 
 class PersonInUse(BacklotError):
     code = "PERSON_IN_USE"
+
+
+class DashboardTileUnknown(BacklotError):
+    code = "DASHBOARD_TILE_UNKNOWN"
+
+
+class DashboardTileFailed(BacklotError):
+    code = "DASHBOARD_TILE_FAILED"
+
+
+class DashboardLayoutInvalid(BacklotError):
+    code = "DASHBOARD_LAYOUT_INVALID"
+
+
+class DashboardLayoutNotFound(BacklotError):
+    code = "DASHBOARD_LAYOUT_NOT_FOUND"
+
+
+class SearchQueryInvalid(BacklotError):
+    code = "SEARCH_QUERY_INVALID"
+
+
+class SearchFieldUnknown(BacklotError):
+    code = "SEARCH_FIELD_UNKNOWN"
+
+
+class SearchOperatorInvalid(BacklotError):
+    code = "SEARCH_OPERATOR_INVALID"
+
+
+class SearchFilterTooComplex(BacklotError):
+    code = "SEARCH_FILTER_TOO_COMPLEX"
+
+
+class SearchTimeout(BacklotError):
+    code = "SEARCH_TIMEOUT"
+
+
+class SearchTypeUnknown(BacklotError):
+    code = "SEARCH_TYPE_UNKNOWN"
+
+
+class SavedSearchNotFound(BacklotError):
+    code = "SAVED_SEARCH_NOT_FOUND"

@@ -49,10 +49,14 @@ pub enum LogCurve {
     FLog,
     /// Fujifilm F-Log2 (also the curve of F-Log2 C).
     FLog2,
+    /// ACEScc (AP1; the Academy's pure-log grading encoding).
+    AcesCc,
+    /// ACEScct (AP1; ACEScc with a toe, for grading with a lift).
+    AcesCct,
 }
 
 impl LogCurve {
-    pub const ALL: [LogCurve; 11] = [
+    pub const ALL: [LogCurve; 13] = [
         LogCurve::SLog3,
         LogCurve::VLog,
         LogCurve::CLog2,
@@ -64,6 +68,8 @@ impl LogCurve {
         LogCurve::Log3G10,
         LogCurve::FLog,
         LogCurve::FLog2,
+        LogCurve::AcesCc,
+        LogCurve::AcesCct,
     ];
 
     pub fn domain(self) -> Domain {
@@ -86,6 +92,8 @@ impl LogCurve {
             LogCurve::Log3G10 => "RED Log3G10",
             LogCurve::FLog => "Fujifilm F-Log",
             LogCurve::FLog2 => "Fujifilm F-Log2",
+            LogCurve::AcesCc => "ACEScc",
+            LogCurve::AcesCct => "ACEScct",
         }
     }
 
@@ -103,6 +111,8 @@ impl LogCurve {
             LogCurve::Log3G10 => log3g10_encode(x),
             LogCurve::FLog => fujifilm_encode(&FLOG, x),
             LogCurve::FLog2 => fujifilm_encode(&FLOG2, x),
+            LogCurve::AcesCc => acescc_encode(x),
+            LogCurve::AcesCct => acescct_encode(x),
         }
     }
 
@@ -120,6 +130,8 @@ impl LogCurve {
             LogCurve::Log3G10 => log3g10_decode(y),
             LogCurve::FLog => fujifilm_decode(&FLOG, y),
             LogCurve::FLog2 => fujifilm_decode(&FLOG2, y),
+            LogCurve::AcesCc => acescc_decode(y),
+            LogCurve::AcesCct => acescct_decode(y),
         }
     }
 
@@ -334,8 +346,52 @@ fn fujifilm_decode(k: &Fujifilm, y: f64) -> f64 {
     if y >= k.cut2 { 10f64.powf((y - k.d) / k.c) / k.a - k.b / k.a } else { (y - k.f) / k.e }
 }
 
+// ACEScc and ACEScct (Academy S-2014-003 and S-2016-001, public documents); 17.52 and 9.72 are the
+// published constants, 65504 is the largest half-float.
+fn acescc_encode(x: f64) -> f64 {
+    if x <= 0.0 {
+        ((2f64.powi(-16)).log2() + 9.72) / 17.52
+    } else if x < 2f64.powi(-15) {
+        ((2f64.powi(-16) + x * 0.5).log2() + 9.72) / 17.52
+    } else {
+        (x.log2() + 9.72) / 17.52
+    }
+}
+fn acescc_decode(y: f64) -> f64 {
+    if y <= (9.72 - 15.0) / 17.52 {
+        (2f64.powf(y * 17.52 - 9.72) - 2f64.powi(-16)) * 2.0
+    } else if y < (65504f64.log2() + 9.72) / 17.52 {
+        2f64.powf(y * 17.52 - 9.72)
+    } else {
+        65504.0
+    }
+}
+fn acescct_encode(x: f64) -> f64 {
+    if x <= 0.007_812_5 { 10.540_237_741_654_5 * x + 0.072_905_534_195_835_5 } else { (x.log2() + 9.72) / 17.52 }
+}
+fn acescct_decode(y: f64) -> f64 {
+    if y <= 0.155_251_141_552_511 { (y - 0.072_905_534_195_835_5) / 10.540_237_741_654_5 } else { 2f64.powf(y * 17.52 - 9.72) }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn aces_log_curves_hit_the_published_anchor_values() {
+        // 18 % grey encodes to 0.4135884 in both (the pure-log part is shared)
+        for c in [LogCurve::AcesCc, LogCurve::AcesCct] {
+            assert!((c.encode(0.18) - 0.413_588_4).abs() < 1e-6, "{c:?}");
+            assert!((c.decode(0.413_588_4) - 0.18).abs() < 1e-6, "{c:?}");
+        }
+        // ACEScct toe: linear 0 -> 0.0729055..., and the join at 0.0078125 is continuous
+        assert!((LogCurve::AcesCct.encode(0.0) - 0.072_905_534).abs() < 1e-9);
+        let (below, above) = (LogCurve::AcesCct.encode(0.007_812_5), LogCurve::AcesCct.encode(0.007_812_6));
+        assert!((below - above).abs() < 1e-5);
+        // ACEScc: zero and negatives clamp to the black code, never NaN
+        assert!(LogCurve::AcesCc.encode(-1.0).is_finite());
+        assert_eq!(LogCurve::AcesCc.encode(-1.0), LogCurve::AcesCc.encode(0.0));
+        assert_eq!(LogCurve::AcesCc.decode(2.0), 65504.0);
+    }
+
     use super::*;
 
     #[test]
@@ -344,6 +400,9 @@ mod tests {
             for i in 0..=400 {
                 // −1 % … 40× mid grey
                 let x = -0.01 + (i as f64 / 400.0).powi(3) * 8.0;
+                if c == LogCurve::AcesCc && x < 0.0 {
+                    continue; // ACEScc has no negative code values: below zero it clamps to black by definition
+                }
                 let y = c.encode(x);
                 let back = c.decode(y);
                 assert!((back - x).abs() <= 1e-6 * x.abs().max(1.0) + 1e-9, "{c:?}: {x} → {y} → {back}");

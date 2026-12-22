@@ -4204,6 +4204,16 @@
 	Clear Legibility Markers	Удалить маркеры читаемости
 	Text legibility: no problems found	Читаемость текста: проблем не найдено
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читаемость текста: проблем отмечено на таймлайне: {count} (оранжевые маркеры)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикальная прокрутка синхронизации
+	Rolls per Second	Прокруток в секунду
+	Bar Height	Высота синхрополосы
+	Tear	Разрыв
+	TV Reception	Телеприём
+	Ghost Offset	Смещение двоения
+	Ghost Strength	Сила двоения
+	Interference	Помехи
+	Old TV	Старый телевизор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Снижение разрядности
 	Bits per Channel	Бит на канал
@@ -4234,6 +4244,17 @@
 	Tiles	Плитки
 	Band Direction	Направление полос
 	Jitter Direction	Направление дрожания
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Скачок кадра
+	Jumps per Second	Скачков в секунду
+	Wave Jitter	Волновое дрожание
+	Line Block	Блоки строк
+	Band Height	Высота полосы
+	Analog Noise	Аналоговый шум
+	Digital Stripe	Цифровая полоса
+	Density	Плотность
+	Stripe Height	Высота цифровой полосы
+	Color Intensity	Интенсивность цвета
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Полутон
 	Dither	Дизеринг
@@ -4630,6 +4651,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	страница {page}: в графическом шаблоне “{template}” нет поля для всего текста блока; остальное пропущено
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	страница {page}: поле шаблона “{control}” → “{part}” не используется (нет такого текстового элемента или это не заголовок, основной текст или подпись)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	страница {page}: на страницах заглавия, начальных титров, главы и плашки изображения пропускаются
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Биткрашер
+	Stutter	Заикание
+	Downsample	Понижение частоты дискретизации
+	Period	Период
+	Slice Length	Длина фрагмента
+	Probability	Вероятность
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоцвет
 	Auto Contrast	Автоконтраст
@@ -4639,6 +4667,9 @@
 	Black Clip	Отсечение чёрного
 	White Clip	Отсечение белого
 	Snap Neutral Midtones	Нейтральные средние тона
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Сдвиг вниз
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Сдвигает изображение 2,39:1 с чёрными полосами к нижнему краю кадра: обе чёрные полосы сверху, остаётся место для субтитров
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	«Картинка в картинке» 35% слева вверху
 	Picture-in-picture: 35 % scale in the upper left	«Картинка в картинке»: масштаб 35 % в левом верхнем углу
@@ -4650,6 +4681,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Разделённый экран: средняя половина изображения заполняет левую половину кадра
 	Split Screen Right	Разделённый экран справа
 	Split screen: the middle half of the picture fills the right half of the frame	Разделённый экран: средняя половина изображения заполняет правую половину кадра
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Дуплекс
+	Gradient Map	Карта градиента
+	Night Vision	Ночное видение
+	Midtone Color	Цвет средних тонов
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила строк
@@ -4676,6 +4712,13 @@
 	Lower Threshold	Нижний порог
 	Upper Threshold	Верхний порог
 	Ascending	По возрастанию
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Звёздные лучи
+	Diffraction	Дифракция
+	Light Trails	Световые следы
+	Trail Length	Длина следа
+	Neon	Неон
+	Hue Drift	Дрейф оттенка
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Временное шумоподавление
 	Frames Each Side	Кадров с каждой стороны
@@ -4823,6 +4866,11 @@
 	24-bit	24 бит
 	32-bit float	32 бит с плавающей точкой
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глитч-рывок
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивная резкость
+	Limit	Ограничение
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Остаток
@@ -4831,6 +4879,19 @@
 	Encode Resolution	Разрешение кодирования
 	Half	Половина
 	Quarter	Четверть
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Быстрый сбой
+	Kaleidoscope Mirror	Калейдоскопное зеркало
+	Glitch Amount	Сила сбоя
+	Channel Shift	Сдвиг каналов
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Тональное отображение
+	Source Peak	Пик источника
+	Hue Preservation	Сохранение оттенка
+	Highlight Desaturation	Обесцвечивание светов
+	BT.2390	BT.2390
+	ACES Filmic	ACES кинематографический
+	Soft Filmic	Мягкий кинематографический
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-расцвет
 	Start Time (seconds)	Время начала (секунды)
@@ -5195,6 +5256,8 @@
 	DVD menu	Меню DVD
 	Menu title	Название меню
 	Chapter menu	Меню глав
+	DVD subtitles	Субтитры DVD
+	Subtitle language (en)	Язык субтитров (en)
 	System	Система
 	Locations	Расположения
 	External Programs	Внешние программы
@@ -5761,6 +5824,8 @@
 	Quality tuning	Настройка качества
 	Lookahead	Упреждающий анализ
 	Unidirectional B-frames	Однонаправленные B-кадры
+	Hierarchical B-frames	Иерархические B-кадры
+	Temporal filter	Временной фильтр
 	High quality	Высокое качество
 	Ultra high quality	Сверхвысокое качество
 	Headphone monitor	Мониторинг в наушниках
@@ -5870,3 +5935,398 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP воспроизводится через кинотеатральные громкоговорители: DCP-o-matic получает микс для громкоговорителей.
 # F10-C19b: media layer
 	New Media Layer	Новый медиаслой
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-мышь
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Все состояния
+	All types	Все типы
+	All vendors	Все производители
+	Best effort	По возможности
+	Blocked: see the reason above.	Заблокировано: см. причину выше.
+	Blocked: {reason}	Заблокировано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Совместимость
+	Connection	Подключение
+	Control surface	Пульт управления
+	Controller Devices	Устройства управления
+	Controller Devices…	Устройства управления…
+	Dial / key pad	Диск / клавишная панель
+	In use by another program	Используется другой программой
+	Indirect (system driver)	Косвенно (системный драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Клавишная панель с ЖК-дисплеем
+	Last test	Последний тест
+	Loading the device catalogue…	Загрузка каталога устройств…
+	Model dependent	Зависит от модели
+	Network controller	Сетевой контроллер
+	No feature is listed for this model yet.	Для этой модели функции пока не указаны.
+	No hardware test report yet.	Отчёта об аппаратном тесте пока нет.
+	Only part of it is verified by a hardware test report.	Подтверждена лишь часть отчётом об аппаратном тесте.
+	Partial	Частично
+	Partially verified	Частично подтверждено
+	Pedal	Педаль
+	Phase	Этап
+	Planned	Запланировано
+	Re-verification needed: the report is for another adapter version.	Требуется повторная проверка: отчёт относится к другой версии адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Только чтение: все устройства, которые CFA4 планирует или поддерживает, подключённые и нет. Состояние вычисляется по отчётам об аппаратных тестах.
+	Reason	Причина
+	Search by name…	Поиск по названию…
+	Status: {status} · Goal: {goal}	Состояние: {status} · Цель: {goal}
+	The adapter does not offer this feature.	Адаптер не предоставляет эту функцию.
+	The device catalogue could not be read: {error}	Не удалось прочитать каталог устройств: {error}
+	This engine does not offer the device catalogue.	Этот движок не предоставляет каталог устройств.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Не поддерживается
+	Verified	Подтверждено
+	Verified with firmware {firmware}.	Подтверждено с прошивкой {firmware}.
+	Virtual device	Виртуальное устройство
+	none yet	пока нет
+	{shown} of {total} device(s)	{shown} из {total} устройств
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Цепочки сертификатов
+	Signer	Подписант
+	Intermediate	Промежуточный
+	Root	Корневой
+	Valid until	Действителен до
+	Thumbprint	Отпечаток
+	Edit rate	Частота монтажа
+	Aspect ratio	Соотношение сторон
+	Encrypted	Зашифровано
+	Signature verifies	Подпись действительна
+	Signature does not verify: {error}	Подпись недействительна: {error}
+	Chain problem: {error}	Проблема в цепочке: {error}
+	Issuer	Издатель
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Среда вывода
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Экспериментально, только для специалистов. Это запускает на этом компьютере локальный сторонний движок вывода. Используйте его, только если понимаете, что это значит для памяти, места на диске и безопасности.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Состояние: не установлено. Среда выключена, и пока её нельзя включить отсюда.
+	Enable the local inference runtime	Включить локальную среду вывода
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Экспериментально, не проверено: генерация текста, чат, понимание изображений, структурированное извлечение.
+	Not available: embeddings, audio and video.	Недоступно: эмбеддинги, звук и видео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Движок работает как отдельный процесс, доступный на этом компьютере только этому приложению. Во время работы у него нет доступа к сети, он не отправляет телеметрию и не загружает модели. Используются только файлы моделей, которые вы предоставили сами.
+	Models are managed in the Model Manager, not here.	Моделями управляют в Менеджере моделей, а не здесь.
+# F10-C19c: layer groups
+	Stagger	Поочерёдность
+	Choose…	Выбрать…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорт…
+	Import External File	Импортировать внешний файл
+	Import External File…	Импортировать внешний файл…
+	Show origins	Показать источники
+	HLS ABR ladder	Лестница HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Лестница HTTP Live Streaming: H.264 в 1080p, 720p, 480p и 360p (6, 3, 1,5 и 0,8 Мбит/с), AAC 160 кбит/с, сегменты по 6 секунд; версии выше разрешения последовательности пропускаются
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Экран для полноэкранного воспроизведения
+	Warn when free space is below	Предупреждать, когда свободно меньше
+	When a camera card is inserted	При вставке карты камеры
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Белый, с обводкой
+	White on a dark box	Белый на тёмной плашке
+	Yellow, outlined	Жёлтый, с обводкой
+	Make Captions	Создать субтитры
+	Transcribing…	Расшифровка…
+	{count} captions	Субтитров: {count}
+	No captions yet	Субтитров пока нет
+	Make Quick Clip Captions	Создать субтитры быстрого клипа
+	Quick Clip Caption Style	Стиль субтитров быстрого клипа
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Ускорение AMD: доступно с этим GPU (экспериментально)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Ускорение AMD: только CPU (среда выполнения ROCm непригодна)
+	ROCm runtime: {version}	Среда выполнения ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Состояние: не установлено. Среда выполнения выключена.
+	Status: installed and off.	Состояние: установлено и выключено.
+	Status: running.	Состояние: работает.
+	I understand the warning above and want to use the runtime.	Я понимаю предупреждение выше и хочу использовать среду выполнения.
+	No sound folder	Нет папки со звуками
+	Search sounds	Поиск звуков
+	Place at playhead	Поместить на указатель воспроизведения
+	{n} sounds loaded.	Загружено звуков: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Отклонено звуков: {n} (первый: {id}: {reason}).
+	{n} sounds	Звуков: {n}
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Источник: {source}
+	Credit: {credit}	Указание авторства: {credit}
+	Sound Effects	Звуковые эффекты
+	No style folder	Нет папки со стилями
+	No style	Без стиля
+	Open styles…	Открыть стили…
+	{n} styles loaded.	Загружено стилей: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Отклонено стилей: {n} (первый: {folder}: {message}).
+	Roles: {roles}	Роли: {roles}
+	Stream Copy	Копирование потока
+	Stream Copy failed.	Не удалось скопировать поток.
+	Bit-exact	Побитово точно
+	Compatible	Совместимо
+	MPEG-TS profile	Профиль MPEG-TS
+	Preserve	Сохранить
+	Verify	Проверить
+	Copying…	Копирование…
+	Cancelling…	Отмена…
+	Guarantee	Гарантия
+	Multiplex	Мультиплекс
+	Service name	Название службы
+	Service provider	Поставщик службы
+	Timestamps	Метки времени
+	HSL Qualifier	Квалификатор HSL
+	Lightness Min	Минимальная яркость
+	Lightness Max	Максимальная яркость
+	Keep Selection	Сохранить выделение
+	Remove Selection	Убрать выделение
+	Matte View	Вид мата
+	Allow this external request?	Разрешить этот внешний запрос?
+	Provider	Поставщик
+	Purpose	Цель
+	Address called	Вызываемый адрес
+	Host	Хост
+	Leaves this computer	Покидает этот компьютер
+	Size limit	Ограничение размера
+	Size reported	Заявленный размер
+	Terms	Условия
+	Target	Назначение
+	Only project metadata	Только метаданные проекта
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метаданные (oEmbed)
+	Size check	Проверка размера
+	I allow this one request	Разрешаю этот один запрос
+	Approval is not connected yet; nothing is sent.	Подтверждение ещё не подключено; ничего не отправляется.
+	The called address, with the video address inside it	Вызываемый адрес с адресом видео внутри
+	This computer's IP address	IP-адрес этого компьютера
+	The program name (User-Agent: CFA4)	Название программы (User-Agent: CFA4)
+	Object View	Вид объектов
+	{objects} objects, {beds} bed channels	{objects} объектов, {beds} каналов бэда
+	Mask Reveal	Проявление по маске
+	Start Size	Начальный размер
+	Expansion	Расширение
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Объект
+	Saliency	Заметность
+	Face	Лицо
+	Largest	Самое крупное
+	Leftmost	Крайнее слева
+	Rightmost	Крайнее справа
+	Custom Aspect	Своё соотношение сторон
+	Quick Clip Split Screen	Разделённый экран быстрого клипа
+	Follow faces	Следить за лицами
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автокадрирование держит в кадре лицо, а не самую оживлённую область
+	Top and bottom	Сверху и снизу
+	Split Screen	Разделённый экран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Два собеседника в двух половинах: выбранный клип (общий план двоих) или клип под указателем воспроизведения
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	В этой сборке нет распознавания лиц: автокадрирование следит за самой оживлённой областью
+	Face model	Модель лиц
+	Download the face model	Скачать модель лиц
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модель лиц ({kb} КБ, {licence}) не скачана: прочитайте лицензию, примите её и скачайте модель.
+	Downloading the face model…	Скачивание модели лиц…
+	The face model was downloaded.	Модель лиц скачана.
+	Channel Matte	Канальная маска
+	Matte Channel	Канал маски
+	Displacement Map	Карта смещения
+	Map	Карта
+	Horizontal Channel	Горизонтальный канал
+	Vertical Channel	Вертикальный канал
+	Edges	Края
+	Clamp	Ограничить
+	Wrap	Обернуть
+	Transparent	Прозрачный
+	Template tracker	Трекер по шаблону
+	Production Board	Панель производства
+	Ready for approval	Готово к утверждению
+	Not ready for approval: {reason}	Не готово к утверждению: {reason}
+	Blur Type	Тип размытия
+	Blur Center	Центр размытия
+	Best	Лучшее
+	Text Reveal	Проявление через текст
+	Bold	Полужирный
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близко к длительности
+	whole sentences	целые предложения
+	few pauses	мало пауз
+	lively	живо
+	keywords	ключевые слова
+	Keywords (optional)	Ключевые слова (необязательно)
+	Find Clips	Найти клипы
+	Find stretches of this length in what is said (transcribes the clip first)	Ищет фрагменты такой длительности в сказанном (сначала расшифровывает клип)
+	Clip Suggestions	Предложения клипов
+	Play	Воспроизвести
+	Use This Clip	Использовать этот клип
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Оставить только этот фрагмент быстрого клипа (Отмена вернёт остальное)
+	{count} suggestions	Предложений: {count}
+	No stretch of this length was found: try another length	Фрагмент такой длительности не найден: попробуйте другую длительность
+	Looking for clips…	Поиск клипов…
+	Clip kept. Undo brings the whole video back.	Клип оставлен. Отмена вернёт всё видео.
+	The clip changed: find clips again	Клип изменился: найдите клипы заново
+	Suggest Quick Clips	Предложить быстрые клипы
+	Use Clip Suggestion	Использовать предложенный клип
+	Debugging	Отладка
+	Information	Информация
+	Log level	Уровень журнала
+	Logs and Diagnostics	Журналы и диагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Движок записывает журнал в папку Logs каталога данных, по одному файлу в день, хранится 14 дней. Переменная окружения RUST_LOG, если она задана, переопределяет этот уровень.
+	Expressions…	Выражения…
+	Functions:	Функции:
+	Run on a volume…	Выполнить на объёме…
+	This machine trusts this source.	Этот компьютер доверяет этому источнику.
+	This machine does not trust this source yet: it cannot be run here.	Этот компьютер ещё не доверяет этому источнику: здесь его нельзя запустить.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакет записан: {path} ({files} файлов). CFA4 никуда его не отправляет.
+	CFA4 editor	Редактор CFA4
+	Collecting…	Сбор данных…
+	Component	Компонент
+	Copied.	Скопировано.
+	Create Diagnostics Bundle…	Создать диагностический пакет…
+	Log folder: {path}	Папка журналов: {path}
+	Open Log Folder	Открыть папку журналов
+	The bundle could not be written: {message}	Не удалось записать пакет: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Версии программ и библиотек, на которых работает этот CFA4. Скопируйте их в сообщение об ошибке.
+	Versions	Версии
+	not found on this computer	не найдено на этом компьютере
+	not known	неизвестна
+	not part of this build	не входит в эту сборку
+	Box Blur	Прямоугольное размытие
+	Blur Radius	Радиус размытия
+	Iterations	Итерации
+	Fractal Noise	Фрактальный шум
+	Fractal	Фрактальный
+	Gate	Шлюз
+	Measure Production	Измерение производства
+	Layer	Слой
+	Lock	Блокировка
+	Needs review	Нужна проверка
+	Needs fix	Нужна правка
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Шаблон по образцу…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Планы и доли видео становятся каркасом; затем вставьте в каждый план своё изображение
+	Replace Shot…	Заменить план…
+	The chosen shot takes your picture and keeps its place and length	Выбранный план получает ваше изображение и сохраняет место и длительность
+	Finding the reference's shots…	Поиск планов образца…
+	{count} shots found: choose a shot, then Replace Shot…	Найдено планов: {count}; выберите план, затем Заменить план…
+	Quick Clip Template from Reference…	Шаблон быстрого клипа по образцу…
+	Replace Quick Clip Shot…	Заменить план быстрого клипа…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	страница {page}: у перехода “{name}” нет параметра “{param}”; он пропущен
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	страница {page}: переход “{name}”: “{param}” не может быть “{value}”; остаётся значение по умолчанию
+	page {page}: transition “{name}”: only the first {count} parameters are read	страница {page}: переход “{name}”: читаются только первые {count} параметров
+	Conversion	Преобразование
+	Mirror Edges	Отражать края
+	Motion Tile	Движущаяся плитка
+	Output Height	Высота вывода
+	Output Width	Ширина вывода
+	Polar Coordinates	Полярные координаты
+	Polar to Rectangular	Из полярных в прямоугольные
+	Rectangular to Polar	Из прямоугольных в полярные
+	Tile Center	Центр плитки
+	Tile Height	Высота плитки
+	Tile Width	Ширина плитки
+	Set Caption Style/Layer/Review/Lock	Задать стиль/слой/проверку/блокировку субтитра
+	Time Displacement	Смещение по времени
+	Max Displacement (seconds)	Максимальное смещение (секунды)
+	Mask feather	Растушёвка маски
+	Mask opacity	Непрозрачность маски
+	Mask expansion	Расширение маски
+	Background Blur	Размытие фона
+	Matte Layer	Слой маски
+	Matte From	Маска из
+	Matte Feather	Растушёвка маски
+	Stretch Matte to Fit	Растянуть маску по размеру
+	Invert Matte	Инвертировать маску
+	Ripple	Рябь
+	Ripple Center	Центр ряби
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Создание коротких видео
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Создание короткого вертикального видео в одном окне в быстром режиме редактора CFA4 Qt
+	DIF stream	поток DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Защитить паролем
+	Repeat the password	Повторите пароль
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Забытый пароль восстановить нельзя. Защищённый файл открывает только CFA4.
+	Short password: use at least 12 characters.	Короткий пароль: используйте не менее 12 символов.
+	Enter a password.	Введите пароль.
+	The passwords do not match.	Пароли не совпадают.
+	Import pack…	Импортировать пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Сначала откройте папку рецептов: пакет будет распакован в неё.
+	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.
+	Background Replace	Замена фона
+	Replacement Layer	Слой замены
+	ADM file:	Файл ADM:
+	Choose an output file other than the source.	Выберите выходной файл, отличный от источника.
+	Choose two different tracks.	Выберите две разные дорожки.
+	First track:	Первая дорожка:
+	Objects (track: UID, format, pack):	Объекты (дорожка: UID, формат, пакет):
+	Output file:	Выходной файл:
+	Second track:	Вторая дорожка:
+	Swap ADM Tracks	Поменять дорожки ADM
+	Swap ADM Tracks…	Поменять дорожки ADM…
+	Swapped ({n} objects moved): {file}	Заменено (перемещено объектов: {n}): {file}
+	{n} tracks, {m} objects	Дорожек: {n}, объектов: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитры добавляются в активную секвенцию. Для файла транскрипции или oEmbed требуется элемент.
+	Imported ({provider}).	Импортировано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (элемент {item}): {provider}, ревизия {revision}, {file}
+	Add to selection	Добавить к выделению
+	Area selection	Выделение области
+	Combination	Комбинация
+	Deselect	Снять выделение
+	Multi-button gesture	Многокнопочный жест
+	On release	При отпускании
+	Rocker	Качание
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо влево
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вверх
+	after {gesture}	после {gesture}
+	area	область
+	gesture	жест
+	rocker	качание
+	selection	выделение
+	Goal	Цель
+	(start of the plan)	(начало плана)
+	3D (ST 429-10)	Стереоскопическое 3D (ST 429-10)
+	Acceptance criteria	Критерии приёмки
+	Add to favourites	Добавить в избранное
+	Agent	Агент
+	All motion	Все движения
+	All origins	Все источники
+	All recipes	Все рецепты
+	Anchor X	Якорь X
+	Anchor Y	Якорь Y
+	Apply Effect	Применить эффект
+	Caution	Осторожно
+	Certificates	Сертификаты
+	Changes requested	Запрошены изменения
+	Completed	Завершено
+	Content hash: {hash}	Хеш содержимого: {hash}
+	Dependencies	Зависимости
+	Exclusions	Исключения
+	Executing	Выполняется
+	Execution authorized	Выполнение разрешено
+	Expected output	Ожидаемый результат
+	Favourites	Избранное
+	HTML (shown as text, not run):	HTML (показан как текст, не выполняется):
+	Import Report	Отчёт об импорте
+	Important	Важно
+	Imported	Импортированные
+	Mine	Мои
+	Motion blur	Размытие в движении
+	Motion blur angle	Угол размытия в движении
+	No plans yet.	Планов пока нет.
+	Not carried into the exported file:	Не перенесено в экспортированный файл:
+	Nothing was changed: the clip keeps its keyframes.	Ничего не изменено: клип сохраняет свои ключевые кадры.
+	Own	Собственные
+	Plan Review	Проверка плана
+	Plan scope	Область плана
+	Plans are not available: {why}	Планы недоступны: {why}
+	Recently used	Недавно использованные
+	Remove from favourites	Удалить из избранного
+	Replace keyframes	Заменить ключевые кадры
+	Risks	Риски
+	Session	Сеанс
+	Show report	Показать отчёт
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	У клипа уже есть ключевые кадры там, где анимирует этот рецепт. Заменить их кадрами рецепта? Одна отмена вернёт их обратно.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Результат не идентичен выводу исходной программы: {unsupported} элементов не импортировано, а {converted} преобразовано приближённо.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	В этом проекте нет 3D-ресурсов. Импортируйте файл glTF, GLB, OBJ или STL.
+	Tip	Совет
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
+	{n} plans	{n} планов

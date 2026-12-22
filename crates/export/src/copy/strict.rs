@@ -42,6 +42,10 @@ pub(super) fn codec_name(f: &Mp4File, t: usize) -> String {
     f.tracks.get(t).and_then(|t| t.codec()).map_or_else(|| "unknown".to_string(), |c| c.name().to_string())
 }
 
+/// Sample group types the MP4 writer carries (ISO/IEC 14496-12 §10): `roll` (audio pre-roll, the
+/// Opus and AAC priming of the fixtures in the P6.0 audit), `prol`, `rap ` and `sync`.
+const CARRIED_GROUPS: [[u8; 4]; 4] = [*b"roll", *b"prol", *b"rap ", *b"sync"];
+
 /// The tracks to copy, or why the request cannot be copied strictly.
 pub(super) fn select_tracks(f: &Mp4File, wanted: Option<&[usize]>, skipped: &mut Vec<SkippedTrack>, mp4_target: bool) -> Result<Vec<usize>, CopyError> {
     let candidates: Vec<usize> = match wanted {
@@ -114,12 +118,37 @@ fn check_track(f: &Mp4File, t: usize, mp4_target: bool) -> Result<(), CopyError>
     if tr.entries.first().is_some_and(|e| matches!(&e.format.0, b"encv" | b"enca" | b"enct" | b"encs")) {
         return Err(CopyError::new(Code::CodecUnsupported, format!("track {t} is encrypted; Strict Stream Copy cannot carry its protection scheme yet")));
     }
-    // the MP4 writer writes no sample groups (`roll`, `sync`, `rap `) and sample dependency flags
-    if mp4_target && (!tr.sample_groups.is_empty() || !tr.sdtp.is_empty()) {
-        return Err(CopyError::new(
-            Code::ContainerUnsupported,
-            format!("track {t} has sample groups or sample dependency flags that the writer cannot carry yet"),
-        ));
+    // the MP4 writer carries the sample groups of `CARRIED_GROUPS` and the sample dependency flags
+    // (`sdtp`); any other group would be dropped silently, so it is refused (SCE-001 P6.1a)
+    if mp4_target {
+        if let Some(g) = tr.sample_groups.iter().find(|g| !CARRIED_GROUPS.contains(&g.grouping_type.0)) {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                format!("track {t} has a `{}` sample group that the writer cannot carry yet", String::from_utf8_lossy(&g.grouping_type.0)),
+            ));
+        }
+        // two groups of one type (a grouping type parameter, sbgp v1) are not modelled: refuse, do not merge
+        if let Some((_, g)) = tr.sample_groups.iter().enumerate().find(|(i, g)| tr.sample_groups.iter().take(*i).any(|h| h.grouping_type == g.grouping_type)) {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                format!("track {t} has several `{}` sample groups that the writer cannot carry yet", String::from_utf8_lossy(&g.grouping_type.0)),
+            ));
+        }
+        if tr.sample_group_extras {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                format!("track {t} has sample group data (grouping type parameter or default description index) that the writer cannot carry yet"),
+            ));
+        }
+        let samples = tr.samples.len() as u64;
+        let bad_group = tr.sample_groups.iter().any(|g| {
+            g.runs.iter().map(|&(n, _)| u64::from(n)).sum::<u64>() != samples || g.runs.iter().any(|&(_, d)| d as usize > g.descriptions.len())
+                // an empty description cannot be written back (the writer would fail late)
+                || g.descriptions.iter().any(Vec::is_empty)
+        });
+        if bad_group || (!tr.sdtp.is_empty() && tr.sdtp.len() as u64 != samples) {
+            return Err(CopyError::new(Code::ContainerUnsupported, format!("track {t} has sample group or dependency tables that do not match its samples")));
+        }
     }
     // a sample table starts at decode time 0; a later start (a fragment's `tfdt`) is lost
     if mp4_target && tr.samples.first().is_some_and(|s| s.dts != 0) {
@@ -226,6 +255,10 @@ pub fn stream_copy_strict(req: &StrictCopyRequest, progress: &Progress) -> Resul
         cfg.enabled = tr.enabled;
         cfg.alternate_group = tr.alternate_group;
         cfg.volume = Some(tr.volume);
+        if matches!(req.container, CopyContainer::Mp4 | CopyContainer::Mov) {
+            cfg.sdtp = tr.sdtp.clone();
+            cfg.sample_groups = tr.sample_groups.clone();
+        }
         let k = w.add_track(cfg).map_err(|e| {
             CopyError::new(Code::ContainerUnsupported, format!("track {t} ({}) cannot be written to {:?}: {e}", codec_name(&f, t), req.container))
         })?;

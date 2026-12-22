@@ -93,3 +93,59 @@ A Plan Review jóváhagyása viszont **csak emberi döntés** lehet (handoff 10.
 István az A-1…A-5 ajánlásokat elfogadta; a döntések a „Nyitott kérdések a jóváhagyáshoz” táblában, az egyes kérdések mellett szerepelnek.
 
 **Következmény:** az `AGENTS.md` R5.12 sora és a `CLAUDE.md` kiegészítése az F1 első PR-jával kerül be. Az F0 terv 4.2 és 4.6 pontjának pontosítása tervmódosítás: az F0 terv 0.3 verziója rögzíti, újra jóváhagyás kell (`coordination.md` §2.10).
+
+## 1. módosítás: a `skill.*` kitettség-növelő parancsai (JÓVÁHAGYVA, István, 2026-12-12)
+
+Projekt: CFA4-SKILLS-PLAN-001, S3-0 3. pont (D11). Az ADR 8. pontja szerinti bővítés; kódot nem változtat, nem implementációs engedély. Hiteles forrás: `CFA4-ADR-0017-MODOSITAS-1-SKILL-HUMAN-ONLY-FINAL-1.0.md` (a projekt fájljai). A 1. pont első tagjai mellé kerülnek a skill-kezelés tagjai: `skill.activate`, `skill.override`, `skill.release`, `skill.harness.install`.
+
+### Döntés
+
+1. **Új `human_only` tagok:** `skill.activate`, `skill.override`, `skill.release`, `skill.harness.install`. Mindegyik az ügynök által látható/használható skillkészletet **növeli**, vagy a kapu ítéletét írja felül.
+2. **Nem `human_only`** (az ADR 8. pontja szerint: visszafordítható és nem jelent jogosultságot): `skill.list`, `skill.report`, `skill.import`, `skill.validate`, `skill.scan`, `skill.gate`, `skill.quarantine`, `skill.deactivate`. A `skill.import` nem aktivál; a Git URL-ről csak a `cfa4-fetch`-en át, külön engedéllyel tölt.
+3. **Challenge a döntés tárgyához kötve** (ADR 5. pont alkalmazása): a motor által kiadott, rövid életű, egyszer használatos challenge kivonata tartalmazza: a skill `input_sha256`-ját, a `report_id`-t és a jelentés `sha256`-ját, a gate ítéletét és a `policy_version`-t, a scanner verzióját (2.13.7 lock kivonata), valamint
+   - `skill.override`: az elfogadott megállapítások azonosítóit;
+   - `skill.harness.install`: a cél-harness nevét, a cél útvonalat (a fájlválasztó/portál adja) és a másolandó fa kivonatát;
+   - `skill.release`: a karantén-okot és a legutóbbi jelentést.
+   Új jelentés, új policy-verzió vagy változott forrásfa érvényteleníti a challenge-et.
+4. **Amit az ember lát, azt írja alá** (WYSIWYS): a megerősítő párbeszéd ugyanazt a tartalmat jeleníti meg, amelynek a kivonata a challenge-ben van (ítélet, megállapítások összefoglalója, hash-ek). A skill-eredetű szöveg **ellenséges adat**: a párbeszéd `PlainText` formában rajzolja, hossz- és vezérlőkarakter-szűrve, link és rich text nélkül.
+5. **Az indok az emberé:** a `skill.override` indoklását (`--override-reason`) a párbeszédben **az ember írja be**; az MCP/CLI nem adhat át indokot, mert a parancs ott úgyis `HUMAN_ONLY_REFUSED`. Az indok az audit-eseménybe kerül.
+6. **Audit, fail-closed:** minden hívás (elfogadott és elutasított) hash-láncolt auditeseményt ír a csatorna megnevezésével (ADR 6. pont); az elutasított kísérlet Inbox-eseményt is kap (A-4). Ha a napló nem írható, az **elfogadott** `human_only` művelet sem fut le (`AUDIT_UNAVAILABLE`); az elutasítás ilyenkor is elutasítás marad. A `skill.quarantine` és a `skill.deactivate` szintén fail-closed (S3 3. fejezet 5. pont).
+7. **A registry írása két rétegben védett (D12):** a `human_only` ellenőrzés és a challenge a motor parancsrétegében él; a registry egyetlen írója a Python `skillqa`. Ezért a `skillqa` exponáló műveletei (`activate`, `override`, `release`, `harness install`) **nem hívhatók közvetlenül parancssorból challenge nélkül**: csak a motor által adott, egyszer használatos megbízás (grant) mellett futnak, és a megbízás kivonata az audit-eseménybe kerül. A csökkentő műveletek (`quarantine`, `deactivate`) megbízás nélkül is futnak.
+8. **A védelem hatóköre (ADR 7. pont változatlan, kimondva):** ez protokoll- és felületszintű védelem. Aki ugyanazon OS-felhasználóként közvetlenül a `state.jsonl`-be vagy a registry-fába ír, azt ez nem akadályozza; az audit hash-lánc és a registry hash-ellenőrzése **észleli** (`INTEGRITY_MISMATCH` esetén a skill nem aktív). Megakadályozni OS-szintű elkülönítés tudja (CFA4-SECURITY-001 B1/B3). A felületen és a jelentésekben ezt ki kell mondani.
+9. **A védett felület nem automatizálható** (ADR 3–4. pont alkalmazása): az aktiválás, felülbírálás, kioldás és telepítés gombjai és párbeszédei nem kerülnek a `ui.elements` listába; nincs hozzájuk menüelem vagy billentyűparancs, amely `ui.menu.invoke`-kal vagy `ui.key`-jel elérhető. A párbeszéd alatt a kapuzár él.
+10. **A skill ettől sem fut:** az aktiválás jogosultság (kitettség), nem végrehajtás. A CFA4 a skill kódját soha nem futtatja (SK-X1/SK-X4).
+
+### Tesztek (az S3-1c kapuiba; a PLR-T21 paritásteszt kiterjesztése)
+
+
+| Teszt | Elvárt |
+|---|---|
+| `engine.execute skill.activate` a vezérlőcsatornán | `HUMAN_ONLY_REFUSED`, audit-esemény, Inbox-esemény |
+| Ugyanez az MCP-hídon, a headless MCP-n, a CLI-n, az egui csatornán | elutasítva |
+| `ui.menu.invoke`/`ui.click`/`ui.key`/`ui.type` az aktiváló párbeszéden | elutasítva a kapuzár alatt; a gombok nincsenek a `ui.elements` listában |
+| `skill.activate` challenge nélkül; lejárt, felhasznált, másik skillre, másik `report_id`-re, másik `policy_version`-re szóló challenge-dzsel | elutasítva |
+| Új jelentés a challenge kiadása után | a challenge érvénytelen |
+| `skill.override` ügynöktől, `--override-reason`-nel | elutasítva; indok nem kerül sehová |
+| `python -m cfa4_devtools.skillqa activate` megbízás nélkül | elutasítva (`GRANT_REQUIRED`) |
+| Nem írható audit-napló | elfogadott `skill.activate` nem fut (`AUDIT_UNAVAILABLE`), a registry változatlan |
+| Paritás: a parancstábla (`skills.md`/S3 terv) és a `HUMAN_ONLY` lista eltér | a teszt buksik |
+| `skill.quarantine`, `skill.deactivate` MCP-n | fut, auditálva |
+| Skill-eredetű szöveg (vezérlőkarakter, óriási mező, HTML) a párbeszédben | PlainText, szűrve, nincs panic (R2.2) |
+
+### Függőség és ütemezés
+
+
+A 2. fejezet szerint a `human_only` GUI-útvonal, a vezérlőcsatorna-védelem és az általános challenge még nincs a `main`-en. Az S3-1c ezek nélkül **használhatatlan** (nincs ember által hívható út), vagy ami rosszabb, kerülő utat nyitna. Javaslat: az S3-1c **nem indul**, amíg az ADR 0017 megvalósításának GUI-útvonala nincs beolvasztva; az S3-1a/1b (olvasó, nem kitettség-növelő) ettől függetlenül mehet. Ezt a sorrendet az S3 terv 1.3-ban rögzíteném (jóváhagyással).
+
+### Döntések (István, 2026-12-12: mind elfogadva)
+
+| # | Kérdés | Javaslat |
+|---|---|---|
+| **B-1** | A négy `human_only` tag (`skill.activate`, `skill.override`, `skill.release`, `skill.harness.install`) | igen |
+| **B-2** | `skill.quarantine` és `skill.deactivate` maradjon nem `human_only` (csökkenti a kitettséget), de fail-closed auditú | igen |
+| **B-3** | A `skill.override` csak `REVIEW` ítéletre és csak megállapításonként adható; `BLOCK`-ra, sérült forráshashre és `INCOMPLETE`-re nem (azokat új vizsgálat oldja) | igen (saját javaslatom: az S3 terv ezt nem mondja ki) |
+| **B-4** | Az `AGENTS.md` R5.12 és a `CLAUDE.md` változatlan | igen |
+| **B-5** | A `skillqa` exponáló műveletei csak motor-megbízással futnak (3. fejezet 7. pont) | igen |
+| **B-6** | Az S3-1c várja meg az ADR 0017 GUI-útvonalát (6. fejezet) | igen |
+| **B-7** | Hely és mód: az ADR 0017 végén „1. módosítás”, külön, csak dokumentumot érintő PR | igen |
+

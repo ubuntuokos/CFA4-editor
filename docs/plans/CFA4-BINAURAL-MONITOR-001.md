@@ -219,3 +219,6 @@ A vastagon szedett WP-k adják a minimális, használható kört: fejhallgatón 
 - `sofar`: <https://docs.rs/crate/sofar/0.3.0> · EAR: <https://pypi.org/project/ear/> · libear: <https://github.com/ebu/libear> · BEAR: <https://github.com/ebu/bear>
 - harletty-bridge (licenc szakasz, `eac3` crate): <https://github.com/harletty/harletty-bridge> · oxideav-dts: <https://github.com/OxideAV/oxideav-dts> (MIT)
 - AES69 (SOFA), ITU-R BS.2051 (elrendezések), ITU-R BS.2127 (ADM renderer), SMPTE ST 2098-2 (IAB).
+
+## 12. Állapot és hiánylista (2026-12-12)
+A `main`-ben van: B-00…B-03, B-04 (monitor-beállítások és `audio.render` `monitor` mező a Qt-ban), B-05 (`cfa4-cli binaural`, `audio.binaural` export, az Export ablak „Binaural stereo” doboza). Nyitott PR-ok (Gazda #609): B-04a/B-05d SOFA-betöltés (#607), B-03b 7.1.4 keverő (#626), B-06 DTS:X objektumok (#635; valódi mintán: 16 jel, energiaarány 1,015). Hátra: B-08 (objektumnézet panel), B-09 (jelentés megvan tervezetként, a hallgatási jóváhagyás a tulajdonosra vár), B-07 külön terv.

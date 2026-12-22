@@ -4,8 +4,11 @@
 //! construction from POC and temporal id, and output order.
 
 use crate::Error;
+use crate::params::Rpl;
 
-pub(crate) const MAX_PB: usize = 21 + 5 + 8;
+/// `MAX_PB_SIZE` (Baseline) and `MAXM_PB_SIZE` (Main, one more picture for DRA).
+const PB_BASE: usize = 21 + 5 + 8;
+const PB_MAIN: usize = PB_BASE + 1;
 pub(crate) const MAX_REFS: usize = 21;
 const MAX_ACTIVE_REFS: usize = 5;
 
@@ -59,9 +62,13 @@ pub(crate) struct Pic {
     pub(crate) need_for_out: bool,
     pub(crate) list_poc: [u32; MAX_REFS],
     pub(crate) map_mv: Vec<[[i16; 2]; 2]>,
+    /// The motion vectors before decoder-side refinement (equal to `map_mv` without DMVR).
+    pub(crate) map_umv: Vec<[[i16; 2]; 2]>,
     pub(crate) map_refi: Vec<[i8; 2]>,
     /// The caller's tag of the NAL unit the picture was decoded from.
     pub(crate) tag: i64,
+    /// The DRA APS id that maps this picture at output.
+    pub(crate) dra_id: Option<u8>,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -73,7 +80,9 @@ pub(crate) struct Refp {
 pub(crate) struct Dpb {
     /// Pictures, addressed by a stable id (the C pointers).
     pub(crate) arena: Vec<Pic>,
-    pic: [Option<usize>; MAX_PB],
+    pic: Vec<Option<usize>>,
+    /// Number of picture slots.
+    pb: usize,
     pic_ref: [Option<usize>; MAX_REFS],
     cur_num_ref_pics: usize,
     pub(crate) num_refp: [usize; 2],
@@ -83,8 +92,9 @@ pub(crate) struct Dpb {
 }
 
 impl Dpb {
-    pub(crate) fn new() -> Self {
-        Self { arena: Vec::new(), pic: [None; MAX_PB], pic_ref: [None; MAX_REFS], cur_num_ref_pics: 0, num_refp: [0; 2], poc_next_output: 0, lease: None }
+    pub(crate) fn new(main: bool) -> Self {
+        let pb = if main { PB_MAIN } else { PB_BASE };
+        Self { arena: Vec::new(), pic: vec![None; pb], pb, pic_ref: [None; MAX_REFS], cur_num_ref_pics: 0, num_refp: [0; 2], poc_next_output: 0, lease: None }
     }
 
     fn p(&self, id: usize) -> Option<&Pic> {
@@ -111,7 +121,7 @@ impl Dpb {
 
     fn marking_no_rpl(&mut self, ref_pic_gap_length: i32) {
         let mut i = 0usize;
-        while i < MAX_PB {
+        while i < self.pb {
             let unmark = match self.pic[i].and_then(|id| self.p(id)) {
                 Some(p) => p.is_ref && (p.temporal_id > 0 || (i > 0 && ref_pic_gap_length > 0 && p.poc % ref_pic_gap_length != 0)),
                 None => false,
@@ -120,7 +130,7 @@ impl Dpb {
                 if let Some(id) = self.pic[i] {
                     self.set_ref(id, false);
                 }
-                self.move_pic(i, MAX_PB - 1);
+                self.move_pic(i, self.pb - 1);
                 self.cur_num_ref_pics = self.cur_num_ref_pics.saturating_sub(1);
                 // Re-examine the slot: every pass unmarks one reference, so
                 // the loop ends.
@@ -129,26 +139,26 @@ impl Dpb {
             i += 1;
         }
         while self.cur_num_ref_pics >= MAX_ACTIVE_REFS {
-            let Some(i) = (0..MAX_PB).find(|&i| self.is_ref(i)) else {
+            let Some(i) = (0..self.pb).find(|&i| self.is_ref(i)) else {
                 self.cur_num_ref_pics = 0;
                 break;
             };
             if let Some(id) = self.pic[i] {
                 self.set_ref(id, false);
             }
-            self.move_pic(i, MAX_PB - 1);
+            self.move_pic(i, self.pb - 1);
             self.cur_num_ref_pics -= 1;
         }
     }
 
     fn flush_pb(&mut self) {
         let mut i = 0usize;
-        while i < MAX_PB {
+        while i < self.pb {
             if self.is_ref(i) {
                 if let Some(id) = self.pic[i] {
                     self.set_ref(id, false);
                 }
-                self.move_pic(i, MAX_PB - 1);
+                self.move_pic(i, self.pb - 1);
                 continue;
             }
             i += 1;
@@ -167,7 +177,7 @@ impl Dpb {
             max_poc = max_poc.wrapping_add(1);
         }
         let mut reordered_min = i32::MAX;
-        for slot in 0..MAX_PB {
+        for slot in 0..self.pb {
             let Some(id) = self.pic[slot] else { continue };
             if let Some(p) = self.arena.get_mut(id)
                 && p.need_for_out
@@ -184,7 +194,7 @@ impl Dpb {
 
     fn update_pic_ref(&mut self) {
         let mut refs: Vec<usize> = Vec::new();
-        for slot in 0..MAX_PB {
+        for slot in 0..self.pb {
             if self.is_ref(slot)
                 && let Some(id) = self.pic[slot]
             {
@@ -205,6 +215,82 @@ impl Dpb {
         for (d, s) in self.pic_ref.iter_mut().zip(refs) {
             *d = Some(s);
         }
+    }
+
+    /// `xevdm_picman_refpic_marking`: unmarks the reference pictures that
+    /// neither reference picture list of the slice names.
+    pub(crate) fn refpic_marking(&mut self, rpl: &[Rpl; 2], slice_type: u32, poc: i32) -> Result<(), Error> {
+        use crate::params::SLICE_I;
+        self.update_pic_ref();
+        if slice_type != SLICE_I && poc != 0 && self.cur_num_ref_pics == 0 {
+            return Err(Error::Malformed("inter picture without reference pictures"));
+        }
+        let mut n = self.cur_num_ref_pics;
+        let mut i = 0usize;
+        while i < n {
+            let id = self.pic.get(i).copied().flatten();
+            let Some(p) = id.and_then(|id| self.p(id)) else {
+                i += 1;
+                continue;
+            };
+            if p.is_ref {
+                let ppoc = p.poc;
+                let named = rpl.iter().any(|l| l.ref_pics.iter().take(l.ref_pic_num).any(|&d| ppoc == poc.wrapping_sub(d)));
+                if !named {
+                    if let Some(id) = id {
+                        self.set_ref(id, false);
+                    }
+                    self.move_pic(i, self.pb - 1);
+                    self.cur_num_ref_pics = self.cur_num_ref_pics.saturating_sub(1);
+                    n = n.saturating_sub(1);
+                    continue;
+                }
+            }
+            i += 1;
+        }
+        Ok(())
+    }
+
+    /// `xevdm_picman_refp_rpl_based_init`: the reference lists are the active
+    /// entries of the slice's reference picture lists.
+    pub(crate) fn refp_rpl_init(&mut self, refp: &mut [[Refp; 2]; MAX_REFS], rpl: &[Rpl; 2], slice_type: u32, poc: i32) -> Result<(), Error> {
+        use crate::params::{SLICE_B, SLICE_I, SLICE_P};
+        if slice_type == SLICE_I {
+            return Ok(());
+        }
+        self.update_pic_ref();
+        if self.cur_num_ref_pics == 0 {
+            return Err(Error::Malformed("inter picture without reference pictures"));
+        }
+        for r in refp.iter_mut() {
+            r[0].pic = None;
+            r[1].pic = None;
+        }
+        self.num_refp = [0, 0];
+        let lists = if slice_type == SLICE_P { 1 } else { 2 };
+        for (l, list) in rpl.iter().enumerate().take(lists) {
+            if list.active_num > MAX_REFS {
+                return Err(Error::Malformed("too many active reference pictures"));
+            }
+            for i in 0..list.active_num {
+                let want = poc.wrapping_sub(list.ref_pics.get(i).copied().unwrap_or(0));
+                let found = (0..self.cur_num_ref_pics.min(MAX_REFS)).find_map(|j| {
+                    let id = self.pic_ref.get(j).copied().flatten()?;
+                    let p = self.p(id)?;
+                    (p.poc == want).then_some((id, p.poc))
+                });
+                let Some((id, ppoc)) = found else {
+                    return Err(Error::Malformed("reference picture is not in the buffer"));
+                };
+                if let Some(r) = refp.get_mut(i) {
+                    r[l].pic = Some(id);
+                    r[l].poc = ppoc as u32;
+                }
+                self.num_refp[l] += 1;
+            }
+        }
+        let _ = SLICE_B;
+        Ok(())
     }
 
     /// `xevd_picman_refp_init`.
@@ -368,19 +454,19 @@ impl Dpb {
         if let Some(id) = self.lease {
             return Ok(id);
         }
-        let found = (0..MAX_PB).find(|&i| self.pic[i].and_then(|id| self.p(id)).is_some_and(|p| !p.is_ref && !p.need_for_out));
+        let found = (0..self.pb).find(|&i| self.pic[i].and_then(|id| self.p(id)).is_some_and(|p| !p.is_ref && !p.need_for_out));
         if let Some(pos) = found {
             let id = self.pic[pos];
-            for i in pos..MAX_PB - 1 {
+            for i in pos..self.pb - 1 {
                 self.pic[i] = self.pic[i + 1];
             }
-            self.pic[MAX_PB - 1] = None;
+            self.pic[self.pb - 1] = None;
             if let Some(id) = id {
                 self.lease = Some(id);
                 return Ok(id);
             }
         }
-        if self.allocated() < MAX_PB {
+        if self.allocated() < self.pb {
             self.arena.push(alloc());
             let id = self.arena.len() - 1;
             self.lease = Some(id);
@@ -391,10 +477,20 @@ impl Dpb {
 
     /// `xevd_picman_put_pic` (always with `need_for_output`).
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn put(&mut self, id: usize, is_idr: bool, poc: i32, temporal_id: u8, refp: &[[Refp; 2]; MAX_REFS], ref_pic: bool, ref_pic_gap_length: i32) {
+    pub(crate) fn put(
+        &mut self,
+        id: usize,
+        is_idr: bool,
+        poc: i32,
+        temporal_id: u8,
+        refp: &[[Refp; 2]; MAX_REFS],
+        ref_pic: bool,
+        ref_pic_gap_length: i32,
+        tool_rpl: bool,
+    ) {
         if is_idr {
             self.flush_pb();
-        } else if temporal_id == 0 {
+        } else if !tool_rpl && temporal_id == 0 {
             self.marking_no_rpl(ref_pic_gap_length);
         }
         let num_refp0 = self.num_refp[0].min(MAX_REFS);
@@ -409,9 +505,9 @@ impl Dpb {
         }
         let pos = if ref_pic { Some(self.cur_num_ref_pics) } else { None };
         match pos {
-            Some(pos) if pos < MAX_PB && self.pic[pos].is_none() => self.pic[pos] = Some(id),
+            Some(pos) if pos < self.pb && self.pic[pos].is_none() => self.pic[pos] = Some(id),
             _ => {
-                if let Some(slot) = (0..MAX_PB).rev().find(|&i| self.pic[i].is_none()) {
+                if let Some(slot) = (0..self.pb).rev().find(|&i| self.pic[i].is_none()) {
                     self.pic[slot] = Some(id);
                 }
             }
@@ -428,7 +524,7 @@ impl Dpb {
     /// its POC is past the next expected one (end of stream).
     pub(crate) fn out(&mut self, bump: bool) -> Option<usize> {
         let mut first_waiting = None;
-        for slot in 0..MAX_PB {
+        for slot in 0..self.pb {
             let Some(id) = self.pic[slot] else { continue };
             let Some(p) = self.arena.get(id) else { continue };
             if p.need_for_out {
@@ -464,6 +560,6 @@ impl Dpb {
     }
 
     pub(crate) fn clear(&mut self) {
-        *self = Self::new();
+        *self = Self::new(self.pb == PB_MAIN);
     }
 }

@@ -3,8 +3,8 @@
 > **Állapot:** a tulajdonos 2026-10-27-én jóváhagyta (V1–V10, a 5. pont javaslataival) · **Készült:** 2026-10-27 ·
 > **Forrás:** [VenturiVideo/Venturi](https://github.com/VenturiVideo/Venturi) `main` @ `cdc1c0f`
 > (2026-10-26, v0.8.1, alfa) · **CFA4:** `main` @ `16debf9` · **Kapcsolódik:**
-> [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](gaps.md) (G-számok),
-> [ADR 0004](adr/ADR-0004-compute-routing.md), [ADR 0005](adr/ADR-0005-media-backends.md)
+> [`CFA4-KDENLIVE-PLAN-001`](CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](../gaps.md) (G-számok),
+> [ADR 0004](../adr/ADR-0004-compute-routing.md), [ADR 0005](../adr/ADR-0005-media-backends.md)
 
 Ez a dokumentum a Kdenlive-terv mintájára veti össze a Venturi képességeit és működési elveit a
 CFA4-gyel. A Kdenlive-tervben már szereplő tételeket **nem ismétli**, csak hivatkozik rájuk
@@ -31,7 +31,7 @@ CFA4-gyel. A Kdenlive-tervben már szereplő tételeket **nem ismétli**, csak h
 
 | Rész | Licenc | Átvehető? | Megjegyzés |
 |---|---|:-:|---|
-| Venturi forráskód (`crates/*`) | GPL-3.0-or-later (`LICENSE`, `Cargo.toml` `license`) | ✅ | A fájlokban nincs SPDX-fejléc, ezért átvételkor **mi írjuk** a fejlécet: eredet (repó + commit), szerző (`morrolinux`, Venturi contributors), GPL-3.0-or-later. Bejegyzés a [`licensing.md` §5](licensing.md) nyilvántartásba ugyanabban a commitban |
+| Venturi forráskód (`crates/*`) | GPL-3.0-or-later (`LICENSE`, `Cargo.toml` `license`) | ✅ | A fájlokban nincs SPDX-fejléc, ezért átvételkor **mi írjuk** a fejlécet: eredet (repó + commit), szerző (`morrolinux`, Venturi contributors), GPL-3.0-or-later. Bejegyzés a [`licensing.md` §5](../licensing.md) nyilvántartásba ugyanabban a commitban |
 | Silero VAD modell (`vv-vad/model`) | MIT (`LICENSE-silero-vad`) | ✅ | A CFA4 a modellt **nem terjeszti és nem ágyazza be**: a felhasználó az első használatkor, a licenc megmutatása és egyszeri elfogadása után maga tölti le (V1-B, 2026-11-21; CFA4-AI_modules ADR 0008 F5). Ezért nem kerül modellfájl a repóba; a licenc a letöltőfelületen jelenik meg, a modell a közös modelltárba kerül |
 | `tract-onnx` (ONNX-futtató) | MIT OR Apache-2.0 | ✅ | Tiszta Rust, `cargo deny` szerint ellenőrizendő |
 | `vst3` crate, VST3 SDK | MIT (az SDK 2025 óta MIT) | ✅ | Csak V6-hoz, külön folyamatban; a Steinberg/VST logó nem kerülhet be |
@@ -55,7 +55,7 @@ szabályainak, ezért minden átvett részt át kell dolgozni:
 
 | Venturi-képesség | CFA4 | Bizonyíték |
 |---|:-:|---|
-| MCP-szerver ügynököknek (fejetlen és futó ablakhoz kötve) | ✅ | `crates/automation` (rmcp), `cfa4-cli mcp`, [`control-protocol.md`](control-protocol.md#mcp) |
+| MCP-szerver ügynököknek (fejetlen és futó ablakhoz kötve) | ✅ | `crates/automation` (rmcp), `cfa4-cli mcp`, [`control-protocol.md`](../control-protocol.md#mcp) |
 | Proxy háttérben, waveform, idővonal-gyorsítótár | ✅ | `media.createProxies`, `crates/ui-egui/src/frames.rs`, `play_ahead.rs` |
 | Hangmagasság-tartó gyorstekerés | ✅ | `crates/ui-egui/src/shuttle.rs` |
 | Normalizálás (csúcs, true peak, EBU R128), EQ, kompresszor | ✅ | saját DSP, `mixer.*`, `essentialSound.*` |
@@ -89,8 +89,8 @@ szűkíti. Szünettörlés csak átirattal van (`transcript.removePauses`), ehhe
    csökkenti a csendben „hallucinált” szöveget. **Kiegészíti a KDN-31–KDN-35-öt** (nagyobb
    modellek, élő mikrofonos felirat: ott a VAD dönti el, mikor zárul egy mondat).
 4. Teszt: generált beszéd+zaj fixture (`target/fixtures/`), a VAD-határok tűrése ±1 ablak (32 ms).
-5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
-   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
+5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
+   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
    - **Régióelőnézet:** az észlelt csendes régiók előnézete és markerként megjelenítése, mielőtt bármi törlődne.
    - **Szerkeszthető kijelölés:** a régiók törlés előtt szerkeszthetők és kijelölhetők; nincs automatikus romboló törlés.
    - **Kötegelt elemzés:** több klip elemzése egy lépésben.
@@ -243,14 +243,14 @@ V2, V3, V4, V5, V6, V9, V10 nem MI, ettől függetlenül indítható.
 
 Új Venturi-verziónál nézd át a `README.md` Features listáját, az `ARCHITECTURE.md` „Feature
 status” részét és a `plans/` mappát, és frissítsd a fejlécben a commitot. Minden átvett
-kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
+kódrészhez sor a [`licensing.md` §5](../licensing.md) nyilvántartásban.
 
 ## Források
 
 - Venturi: `README.md`, `ARCHITECTURE.md`, `TODO.md`, `plans/*.md`, `docs/MCP.md`,
   `crates/vv-vad`, `crates/vv-media/src/encode.rs` (`check_colors`) @ `cdc1c0f`.
-- CFA4: [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](gaps.md) G11,
-  [`control-protocol.md`](control-protocol.md), `crates/route`, `crates/speech`, `crates/automation`.
+- CFA4: [`CFA4-KDENLIVE-PLAN-001`](CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](../gaps.md) G11,
+  [`control-protocol.md`](../control-protocol.md), `crates/route`, `crates/speech`, `crates/automation`.
 
 ## Változásnapló
 
@@ -258,4 +258,4 @@ kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
 - 2026-10-27: a tulajdonos jóváhagyta; 5. pont döntésekké alakítva.
 - 2026-10-27: MI-réteg szabály: V1 és V7 az MI-réteg után; javasolt kezdés V2, V3.
 - 2026-11-21: V1-A (energiaalapú csend-eltávolítás, `CFA4-V1-SILENCE-REMOVAL-001`) megvalósítva: `audio.detectSpeech`, `silence.regions`, `silence.keep`, `silence.clear`, `clip.removeSilence`, Qt6 párbeszéd; az elfogadási teszt `v1_silence_removal_acceptance` (`crates/engine/src/silence_tests.rs`). A V1-B (Silero) az MI-réteg után marad.
-- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).
+- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).

@@ -261,6 +261,15 @@ fn h264_mp4_with_aac_ac3_and_eac3_is_cut_into_matroska() {
 }
 
 #[test]
+fn mp4_audio_without_a_matroska_mapping_is_named_as_dropped_not_a_failure() {
+    // K15: MP3 and Opus are copied into MP4 now, but have no Matroska mapping yet
+    let audio = [Audio { encoder: "aac", layout: "stereo" }, Audio { encoder: "libmp3lame", layout: "stereo" }, Audio { encoder: "libopus", layout: "stereo" }];
+    let Some(c) = check_mp4_to_mkv("h264-mp4-mp3-opus-mkv", &H264, &audio, Container::Matroska, &[("aac", false)]) else { return };
+    assert_eq!(c.audio.dropped.len(), 2, "{:?}", c.audio.dropped);
+    assert!(c.audio.dropped.iter().all(|d| d.reason.contains("Matroska")), "{:?}", c.audio.dropped);
+}
+
+#[test]
 fn hevc_mp4_with_truehd_is_cut_into_matroska_bit_for_bit() {
     let video = ["libx265", "-pix_fmt", "yuv420p", "-x265-params", "keyint=12:min-keyint=12:scenecut=0:open-gop=0:bframes=3:log-level=error"];
     let audio = [Audio { encoder: "truehd", layout: "5.1(side)" }];

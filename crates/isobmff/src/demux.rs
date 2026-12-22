@@ -93,6 +93,9 @@ pub struct Track {
     /// Raw `sdtp` bytes (one per sample) if present.
     pub sdtp: Vec<u8>,
     pub sample_groups: Vec<SampleGroup>,
+    /// A sample-group box carried data the model does not keep (an `sbgp` v1 grouping type parameter, a non-zero
+    /// `sgpd` v2 default description index). A copy must refuse such a track instead of dropping it.
+    pub sample_group_extras: bool,
     /// True if uncompressed audio samples were merged into one [`Sample`] per chunk.
     pub pcm_chunked: bool,
     sync_index: Vec<u32>,
@@ -481,6 +484,7 @@ fn parse_trak(p: &[u8], file: &Mp4File, file_len: u64) -> Result<Track> {
         references: Vec::new(),
         sdtp: Vec::new(),
         sample_groups: Vec::new(),
+        sample_group_extras: false,
         pcm_chunked: false,
         sync_index: Vec::new(),
         pts_order: Vec::new(),
@@ -730,8 +734,8 @@ fn parse_stbl(stbl: &[u8], t: &mut Track, is_qt: bool, file_len: u64) -> Result<
             b"sbgp" => {
                 let (v, _) = c.full_header()?;
                 let gt = c.fourcc()?;
-                if v == 1 {
-                    c.u32()?;
+                if v == 1 && c.u32()? != 0 {
+                    t.sample_group_extras = true;
                 }
                 let n = c.count(8)?;
                 let runs = (0..n).map(|_| Ok((c.u32()?, c.u32()?))).collect::<Result<_>>()?;
@@ -741,8 +745,8 @@ fn parse_stbl(stbl: &[u8], t: &mut Track, is_qt: bool, file_len: u64) -> Result<
                 let (v, _) = c.full_header()?;
                 let gt = c.fourcc()?;
                 let default_len = if v >= 1 { c.u32()? } else { 0 };
-                if v >= 2 {
-                    c.u32()?;
+                if v >= 2 && c.u32()? != 0 {
+                    t.sample_group_extras = true;
                 }
                 let n = c.count(0)?;
                 let mut descs = Vec::new();
@@ -1140,6 +1144,11 @@ mod tests {
     /// Hand-built file: uuid/wide/skip boxes, stz2 sizes, co64, ctts v1 with negative offsets,
     /// stss, sdtp, sbgp/sgpd, and an edit list with a leading empty edit.
     fn handmade(stsz_override: Option<(u32, u32)>) -> Vec<u8> {
+        handmade_with(stsz_override, false)
+    }
+
+    /// `group_extras`: write the `sbgp` as version 1 with a grouping type parameter.
+    fn handmade_with(stsz_override: Option<(u32, u32)>, group_extras: bool) -> Vec<u8> {
         let mut b = BoxBuf::new();
         let m = b.start(b"ftyp");
         b.bytes(b"isom");
@@ -1253,8 +1262,11 @@ mod tests {
             b.u64(data_start + 6);
         });
         full(&mut b, b"sdtp", 0, |b| b.bytes(&[0x20, 0x10, 0x10, 0x10]));
-        full(&mut b, b"sbgp", 0, |b| {
+        full(&mut b, b"sbgp", u8::from(group_extras), |b| {
             b.bytes(b"roll");
+            if group_extras {
+                b.u32(7);
+            }
             b.u32(1);
             b.u32(4);
             b.u32(1);
@@ -1275,6 +1287,15 @@ mod tests {
         b.bytes(b"free");
         b.bytes(&[9; 5]);
         b.buf
+    }
+
+    #[test]
+    fn a_sample_group_parameter_is_flagged_not_dropped_silently() {
+        let plain = open(handmade(None).as_slice()).unwrap();
+        assert!(!plain.tracks[0].sample_group_extras);
+        let f = open(handmade_with(None, true).as_slice()).unwrap();
+        assert!(f.tracks[0].sample_group_extras);
+        assert_eq!(f.tracks[0].sample_groups.len(), 1);
     }
 
     #[test]

@@ -33,7 +33,9 @@ pub fn xform(a: &Affine) -> Xform {
 /// Layer pixels → graphic canvas pixels (position / anchor / scale / rotation).
 pub fn layer_matrix(spec: &LayerSpec) -> Affine {
     let t = &spec.transform;
-    Affine::motion(t.position, t.scale, t.rotation, t.anchor)
+    let own = Affine::motion(t.position, t.scale, t.rotation, t.anchor);
+    // a group member also moves with its group (F10-C19c)
+    spec.parent.map_or(own, |p| p.then_apply(&own))
 }
 
 /// Text style + paragraph style of a text layer.
@@ -193,6 +195,8 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
             None => [0.0; 4],
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
+        // a group has no box of its own: a point at its anchor
+        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
     }
 }
 
@@ -407,7 +411,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some((pic, r, shown, md.corner_radius))
         }
-        (LayerContent::Media(_), _) => return None,
+        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
         _ => None,
     };
     let s = xform_scale(m).max(1e-6);
@@ -420,7 +424,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some(l)
         }
-        LayerContent::Shape(_) | LayerContent::Media(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -869,7 +873,7 @@ pub fn graphic_time(item: &TrackItem, mt: Tick) -> (Tick, Tick, Tick) {
 /// Union of the layers' bounds (with background padding) for rolls and crawls.
 fn content_bounds(specs: &[LayerSpec]) -> Option<[f64; 4]> {
     let mut b: Option<[f64; 4]> = None;
-    for s in specs.iter().filter(|s| s.enabled) {
+    for s in specs.iter().filter(|s| s.enabled && !matches!(s.content, LayerContent::Group(_) | LayerContent::Camera(_))) {
         let mut lb = layer_bounds(s);
         if let Some((_, pad, _)) = s.appearance.background {
             let k = s.transform.scale.x.abs().max(s.transform.scale.y.abs());
@@ -909,8 +913,115 @@ fn unrolled_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> (Vec<usize>
             specs.push(s);
         }
     }
+    stagger_groups(&item.effects, &idx, &mut specs, t, canvas);
     apply_pins(&mut specs, canvas);
+    apply_groups(&mut specs);
+    apply_camera(&mut specs, canvas);
     (idx, specs)
+}
+
+/// The groups of a graphic's layers (F10-C19c): `(index of the group layer, its members' indices
+/// in paint order)`, for groups with at least one member.
+fn group_members(specs: &[LayerSpec]) -> Vec<(usize, Vec<usize>)> {
+    specs
+        .iter()
+        .enumerate()
+        .filter(|(_, g)| matches!(g.content, LayerContent::Group(_)) && g.uid != 0)
+        .map(|(gi, g)| (gi, (0..specs.len()).filter(|&i| i != gi && specs.get(i).is_some_and(|m| m.group == g.uid)).collect::<Vec<_>>()))
+        .filter(|(_, m)| !m.is_empty())
+        .collect()
+}
+
+/// How many stagger steps the member at `rank` (of `n`, in paint order) waits: Forward,
+/// Backward, From Center or Random (a fixed shuffle by the members' uids).
+fn stagger_steps(order: u32, rank: usize, n: usize, uids: &[u64]) -> usize {
+    match order {
+        1 => n.saturating_sub(1).saturating_sub(rank),
+        2 => (2 * rank).abs_diff(n.saturating_sub(1)) / 2,
+        3 => {
+            let key = |u: u64| u.wrapping_mul(0x9E37_79B9_7F4A_7C15).rotate_left(17);
+            let me = uids.get(rank).copied().unwrap_or(0);
+            uids.iter().enumerate().filter(|&(j, u)| (key(*u), j) < (key(me), rank)).count()
+        }
+        _ => rank,
+    }
+}
+
+/// Re-evaluate group members at their staggered (earlier) times: the `k`-th to start is shown as
+/// it was `k` × Stagger ago, so keyframes and text animators run one member after another.
+fn stagger_groups(effects: &[EffectInstance], idx: &[usize], specs: &mut [LayerSpec], t: Tick, canvas: (u32, u32)) {
+    for (gi, members) in group_members(specs) {
+        let Some(LayerContent::Group(gp)) = specs.get(gi).map(|g| g.content.clone()) else { continue };
+        if gp.stagger.0 <= 0 {
+            continue;
+        }
+        let uids: Vec<u64> = members.iter().filter_map(|&i| specs.get(i).map(|m| m.uid)).collect();
+        for (rank, &mi) in members.iter().enumerate() {
+            let k = stagger_steps(gp.order, rank, members.len(), &uids);
+            let delay = gp.stagger.0.saturating_mul(i64::try_from(k).unwrap_or(i64::MAX));
+            let Some(e) = idx.get(mi).and_then(|&ei| effects.get(ei)) else { continue };
+            if delay > 0
+                && let Some(s) = eval_layer(e, Tick(t.0.saturating_sub(delay)), canvas)
+                && let Some(slot) = specs.get_mut(mi)
+            {
+                *slot = s;
+            }
+        }
+    }
+}
+
+/// Put each group's transform on its members: they move, turn and scale with the group, take its
+/// opacity, and are hidden with it.
+fn apply_groups(specs: &mut [LayerSpec]) {
+    for (gi, members) in group_members(specs) {
+        let Some(g) = specs.get(gi) else { continue };
+        let gt = &g.transform;
+        let m = Affine::motion(gt.position, gt.scale, gt.rotation, gt.anchor);
+        let (opacity, enabled, gdepth) = (gt.opacity, g.enabled, if g.depth.is_finite() { g.depth } else { 0.0 });
+        if !(m.a.is_finite() && m.b.is_finite() && m.c.is_finite() && m.d.is_finite() && m.e.is_finite() && m.f.is_finite()) {
+            continue;
+        }
+        for mi in members {
+            if let Some(s) = specs.get_mut(mi) {
+                s.parent = Some(m);
+                s.transform.opacity *= opacity;
+                s.enabled &= enabled;
+                // a group's Depth carries its layers (F10-C19d)
+                s.depth += gdepth;
+            }
+        }
+    }
+}
+
+/// The nearest a layer may come to the camera (px): closer, or behind it, it is not shown.
+const NEAR: f64 = 1.0;
+
+/// See the layers through the graphic's camera (F10-C19d), the first visible camera layer: a
+/// layer at Depth `z` is `Perspective Distance + z − Z Position` from it and shrinks or grows by
+/// Perspective Distance over that, about the camera's Position, which is shown at the frame's
+/// centre (turned by its Rotation). Moving the camera moves near layers more than far ones.
+/// Without a camera, Depth does nothing. The layers keep their stacking order.
+fn apply_camera(specs: &mut [LayerSpec], canvas: (u32, u32)) {
+    let Some(cam) = specs.iter().find(|s| s.enabled && matches!(s.content, LayerContent::Camera(_))) else { return };
+    let LayerContent::Camera(cp) = cam.content else { return };
+    let (pos, roll) = (cam.transform.position, cam.transform.rotation);
+    let f = cp.distance.clamp(50.0, 100_000.0);
+    if !(f.is_finite() && cp.z.is_finite() && pos.x.is_finite() && pos.y.is_finite() && roll.is_finite()) {
+        return;
+    }
+    let centre = Affine::translate(f64::from(canvas.0) / 2.0, f64::from(canvas.1) / 2.0).then_apply(&Affine::rotate_deg(-roll));
+    for s in specs.iter_mut().filter(|s| !matches!(s.content, LayerContent::Group(_) | LayerContent::Camera(_))) {
+        let z = if s.depth.is_finite() { s.depth } else { 0.0 };
+        let d = f + z - cp.z;
+        if d.is_nan() || d < NEAR {
+            // at or behind the camera
+            s.enabled = false;
+            continue;
+        }
+        let k = f / d;
+        let view = centre.then_apply(&Affine::scale(k, k)).then_apply(&Affine::translate(-pos.x, -pos.y));
+        s.parent = Some(view.then_apply(&s.parent.unwrap_or(Affine::IDENTITY)));
+    }
 }
 
 /// The roll / crawl offset [`item_layer_specs`] adds to every layer's position at media time
@@ -930,7 +1041,11 @@ pub fn apply_roll(meta: &GraphicMeta, specs: &mut [LayerSpec], u: Tick, d: Tick,
     let Some(cb) = content_bounds(specs) else { return };
     let (dx, dy) = roll_offset(&meta.roll, u, d, canvas, cb);
     for s in specs.iter_mut() {
-        s.transform.position = Vec2::new(s.transform.position.x + dx, s.transform.position.y + dy);
+        match &mut s.parent {
+            // a group member rolls with its group: the offset goes after the group's turn and scale
+            Some(p) => *p = Affine::translate(dx, dy).then_apply(p),
+            None => s.transform.position = Vec2::new(s.transform.position.x + dx, s.transform.position.y + dy),
+        }
     }
 }
 
@@ -1652,5 +1767,218 @@ mod tests {
             let it = graphic_item(vec![e]);
             let _ = render_graphic_tight_with(&it, Tick(i64::MIN), (400, 300), &Affine::IDENTITY, 400, 300, Some(&pic));
         }
+    }
+
+    /// A 40×40 shape at `x`, in group `group` (0 = none), with uid `uid`.
+    fn member(x: f64, uid: u64, group: u64) -> EffectInstance {
+        let mut e = new_shape_layer(0, Vec2::new(x, 150.0), Vec2::new(40.0, 40.0), vec![]);
+        set(&mut e, "fill_color", ParamValue::Color([1.0, 0.0, 0.0, 1.0]));
+        let x = e.layer.get_or_insert_with(Default::default);
+        x.uid = uid;
+        x.group = group;
+        e
+    }
+
+    fn group_layer(uid: u64, center: Vec2) -> EffectInstance {
+        let mut g = cfa4_project::graphic::new_group_layer(center);
+        g.layer.get_or_insert_with(Default::default).uid = uid;
+        g
+    }
+
+    fn draw_at(layers: Vec<EffectInstance>, t: Tick) -> Image {
+        let it = graphic_item(layers);
+        let mut img = Image::new(400, 300);
+        render_graphic(&it, t, (400, 300), &Affine::IDENTITY, &mut img);
+        img
+    }
+
+    #[test]
+    fn a_group_moves_turns_fades_and_hides_its_layers_together() {
+        let layers = |g: EffectInstance| vec![member(100.0, 1, 9), member(300.0, 2, 9), member(200.0, 3, 0), g];
+        // untouched, the group changes nothing
+        let plain = draw_at(layers(group_layer(9, Vec2::new(200.0, 150.0))), Tick::ZERO);
+        assert!(plain.get(100, 150)[3] > 0.9 && plain.get(300, 150)[3] > 0.9 && plain.get(200, 150)[3] > 0.9);
+        // moved 50 px down: both members go, the layer outside the group stays
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "position", ParamValue::Vec2(Vec2::new(200.0, 200.0)));
+        let img = draw_at(layers(g), Tick::ZERO);
+        assert!(img.get(100, 150)[3] == 0.0 && img.get(100, 200)[3] > 0.9 && img.get(300, 200)[3] > 0.9);
+        assert!(img.get(200, 150)[3] > 0.9, "a layer outside the group does not move");
+        // turned 180° about its anchor: the two members swap sides (a half-turn about (200, 150))
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "rotation", ParamValue::Float(180.0));
+        set(&mut g, "scale", ParamValue::Float(50.0));
+        let img = draw_at(layers(g.clone()), Tick::ZERO);
+        // at half size the members sit 50 px from the anchor, and are 20 px wide
+        assert!(img.get(150, 150)[3] > 0.9 && img.get(250, 150)[3] > 0.9 && img.get(100, 150)[3] == 0.0);
+        // the GPU path's tight image agrees
+        let it = graphic_item(layers(g));
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        assert!(tight.get(150 - x as usize, 150 - y as usize)[3] > 0.9);
+        // the group's opacity fades its members; a hidden group hides them
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "opacity", ParamValue::Float(50.0));
+        let img = draw_at(layers(g), Tick::ZERO);
+        let a = img.get(100, 150)[3];
+        assert!((a - 0.5).abs() < 0.02 && img.get(200, 150)[3] > 0.9, "{a}");
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        g.enabled = false;
+        let img = draw_at(layers(g), Tick::ZERO);
+        assert!(img.get(100, 150)[3] == 0.0 && img.get(300, 150)[3] == 0.0 && img.get(200, 150)[3] > 0.9);
+    }
+
+    #[test]
+    fn a_group_staggers_its_layers_one_after_another() {
+        // each member fades in over its first second
+        let fading = |x: f64, uid: u64| {
+            let mut e = member(x, uid, 9);
+            let p = e.params.get_mut("opacity").unwrap();
+            p.toggle_animation(Tick::ZERO);
+            p.set_at(Tick::ZERO, ParamValue::Float(0.0));
+            p.set_at(Tick::from_seconds_f64(1.0), ParamValue::Float(100.0));
+            e
+        };
+        let draw = |order: u32, t: f64| {
+            let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+            set(&mut g, "stagger", ParamValue::Float(1.0));
+            set(&mut g, "stagger_order", ParamValue::Choice(order));
+            let img = draw_at(vec![fading(60.0, 1), fading(200.0, 2), fading(340.0, 3), g], Tick::from_seconds_f64(t));
+            [img.get(60, 150)[3], img.get(200, 150)[3], img.get(340, 150)[3]]
+        };
+        let near = |a: [f32; 3], b: [f32; 3]| a.iter().zip(b).all(|(x, y)| (x - y).abs() < 0.02);
+        // Forward: the first layer is in at 1 s, the second half way at 1.5 s, the third at 3 s
+        assert!(near(draw(0, 1.0), [1.0, 0.0, 0.0]), "{:?}", draw(0, 1.0));
+        assert!(near(draw(0, 1.5), [1.0, 0.5, 0.0]), "{:?}", draw(0, 1.5));
+        assert!(near(draw(0, 3.0), [1.0, 1.0, 1.0]));
+        // Backward starts with the last; From Center with the middle one, then both ends
+        assert!(near(draw(1, 1.0), [0.0, 0.0, 1.0]), "{:?}", draw(1, 1.0));
+        assert!(near(draw(2, 1.0), [0.0, 1.0, 0.0]), "{:?}", draw(2, 1.0));
+        assert!(near(draw(2, 2.0), [1.0, 1.0, 1.0]));
+        // Random: a fixed order, each layer once
+        let r = draw(3, 1.0);
+        assert_eq!(r.iter().filter(|a| **a > 0.98).count(), 1, "{r:?}");
+        assert_eq!(draw(3, 1.0), r, "the same every time");
+        assert!(near(draw(3, 3.0), [1.0, 1.0, 1.0]));
+        // without a stagger they all run together
+        assert!(near(
+            {
+                let g = group_layer(9, Vec2::new(200.0, 150.0));
+                let img = draw_at(vec![fading(60.0, 1), fading(200.0, 2), g], Tick::from_seconds_f64(0.5));
+                [img.get(60, 150)[3], img.get(200, 150)[3], 0.5]
+            },
+            [0.5, 0.5, 0.5]
+        ));
+    }
+
+    #[test]
+    fn groups_with_hostile_values_never_panic_and_a_lost_group_changes_nothing() {
+        // a member of a group that is gone (deleted, damaged file) is drawn as it is
+        let img = draw_at(vec![member(100.0, 1, 77)], Tick::ZERO);
+        assert!(img.get(100, 150)[3] > 0.9);
+        for (pos, scale, rot, stagger, order) in [
+            (Vec2::new(f64::NAN, f64::INFINITY), f64::NAN, f64::INFINITY, f64::NAN, 9_999),
+            (Vec2::new(1e300, -1e300), 1e12, -1e12, 1e12, 3),
+            (Vec2::new(0.0, 0.0), 0.0, 0.0, -5.0, 2),
+        ] {
+            let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+            set(&mut g, "position", ParamValue::Vec2(pos));
+            set(&mut g, "scale", ParamValue::Float(scale));
+            set(&mut g, "rotation", ParamValue::Float(rot));
+            set(&mut g, "stagger", ParamValue::Float(stagger));
+            g.params.get_mut("stagger_order").unwrap().value = ParamValue::Choice(order);
+            let layers = vec![member(100.0, 1, 9), member(300.0, 2, 9), g];
+            for t in [Tick(i64::MIN), Tick::ZERO, Tick(i64::MAX)] {
+                let _ = draw_at(layers.clone(), t);
+                let it = graphic_item(layers.clone());
+                let _ = render_graphic_tight(&it, t, (400, 300), &Affine::IDENTITY, 400, 300);
+            }
+        }
+        // a group never takes another group in, and nobody's uid 0 makes a group
+        let mut g2 = group_layer(8, Vec2::new(0.0, 0.0));
+        g2.layer.get_or_insert_with(Default::default).group = 9;
+        assert_eq!(cfa4_project::graphic::layer_group(&g2), 0);
+        let mut g0 = group_layer(0, Vec2::new(0.0, 0.0));
+        set(&mut g0, "opacity", ParamValue::Float(0.0));
+        let img = draw_at(vec![member(100.0, 1, 0), g0], Tick::ZERO);
+        assert!(img.get(100, 150)[3] > 0.9);
+    }
+
+    fn camera(set_up: impl FnOnce(&mut EffectInstance)) -> EffectInstance {
+        let mut c = cfa4_project::graphic::new_camera_layer(Vec2::new(200.0, 150.0));
+        set_up(&mut c);
+        c
+    }
+
+    fn at_depth(x: f64, depth: f64) -> EffectInstance {
+        let mut e = member(x, 0, 0);
+        set(&mut e, "depth", ParamValue::Float(depth));
+        e
+    }
+
+    #[test]
+    fn the_camera_sees_layers_at_their_depth_in_perspective() {
+        let ink = |img: &Image| ink_box(img).unwrap();
+        // a camera that has not moved changes nothing, nor does Depth without a camera
+        let plain = draw_at(vec![member(100.0, 0, 0)], Tick::ZERO);
+        assert_eq!(draw_at(vec![member(100.0, 0, 0), camera(|_| {})], Tick::ZERO).px, plain.px);
+        assert_eq!(draw_at(vec![at_depth(100.0, 1000.0)], Tick::ZERO).px, plain.px);
+        // twice the Perspective Distance away: half size, half as far from the centre
+        // (the 40 px square at x 80..120 → 20 px at 140..160)
+        let far = ink(&draw_at(vec![at_depth(100.0, 1000.0), camera(|_| {})], Tick::ZERO));
+        assert!(far[0].abs_diff(140) <= 1 && far[2].abs_diff(159) <= 1 && far[1].abs_diff(140) <= 1, "{far:?}");
+        // parallax: the camera looks 100 px to the right; the near layer moves 100 px left, the far one 50
+        let pan =
+            |depth: f64| ink(&draw_at(vec![at_depth(200.0, depth), camera(|c| set(c, "position", ParamValue::Vec2(Vec2::new(300.0, 150.0))))], Tick::ZERO));
+        assert!(pan(0.0)[0].abs_diff(80) <= 1, "{:?}", pan(0.0));
+        assert!(pan(1000.0)[0].abs_diff(140) <= 1, "{:?}", pan(1000.0));
+        // a dolly: Z Position 500 brings a layer at Depth 0 to half the distance, twice the size
+        let near = ink(&draw_at(vec![at_depth(200.0, 0.0), camera(|c| set(c, "cam_z", ParamValue::Float(500.0)))], Tick::ZERO));
+        assert!((near[2] - near[0]).abs_diff(79) <= 2, "{near:?}");
+        // a roll turns the view: 90° turns a layer right of the centre to above it
+        let rolled = ink(&draw_at(vec![at_depth(300.0, 0.0), camera(|c| set(c, "rotation", ParamValue::Float(90.0)))], Tick::ZERO));
+        assert!(rolled[1] < 100 && rolled[0].abs_diff(180) <= 1, "{rolled:?}");
+        // at or behind the camera a layer is not drawn
+        assert!(ink_box(&draw_at(vec![at_depth(200.0, -1000.0), camera(|_| {})], Tick::ZERO)).is_none());
+        assert!(ink_box(&draw_at(vec![at_depth(200.0, -5000.0), camera(|_| {})], Tick::ZERO)).is_none());
+        // a hidden camera is no camera
+        let mut off = camera(|c| set(c, "cam_z", ParamValue::Float(500.0)));
+        off.enabled = false;
+        assert_eq!(draw_at(vec![member(100.0, 0, 0), off], Tick::ZERO).px, plain.px);
+        // a group's Depth carries its layers; the GPU path's tight image agrees
+        let mut g = group_layer(9, Vec2::new(200.0, 150.0));
+        set(&mut g, "depth", ParamValue::Float(1000.0));
+        let layers = vec![member(100.0, 1, 9), g, camera(|_| {})];
+        let grouped = ink(&draw_at(layers.clone(), Tick::ZERO));
+        assert_eq!(grouped, far);
+        let it = graphic_item(layers);
+        let (tight, x, y) = render_graphic_tight(&it, Tick::ZERO, (400, 300), &Affine::IDENTITY, 400, 300).unwrap();
+        assert!(tight.get(150 - x as usize, 150 - y as usize)[3] > 0.9);
+    }
+
+    #[test]
+    fn a_camera_with_hostile_values_never_panics() {
+        for (pos, rot, z, dist, depth) in [
+            (Vec2::new(f64::NAN, f64::INFINITY), f64::NAN, f64::NAN, f64::NAN, f64::NAN),
+            (Vec2::new(1e300, -1e300), 1e12, 1e12, 0.0, -1e12),
+            (Vec2::new(0.0, 0.0), 0.0, -1e300, 1e300, 1e300),
+            (Vec2::new(200.0, 150.0), 0.0, 999.0, 50.0, 0.0),
+        ] {
+            let cam = camera(|c| {
+                set(c, "position", ParamValue::Vec2(pos));
+                set(c, "rotation", ParamValue::Float(rot));
+                set(c, "cam_z", ParamValue::Float(z));
+                set(c, "persp_distance", ParamValue::Float(dist));
+            });
+            let layers = vec![at_depth(100.0, depth), at_depth(300.0, 0.0), cam.clone(), cam];
+            for t in [Tick(i64::MIN), Tick::ZERO, Tick(i64::MAX)] {
+                let _ = draw_at(layers.clone(), t);
+                let it = graphic_item(layers.clone());
+                let _ = render_graphic_tight(&it, t, (400, 300), &Affine::IDENTITY, 400, 300);
+            }
+        }
+        // a camera is never in a group
+        let mut c = camera(|_| {});
+        c.layer.get_or_insert_with(Default::default).group = 9;
+        assert_eq!(cfa4_project::graphic::layer_group(&c), 0);
     }
 }

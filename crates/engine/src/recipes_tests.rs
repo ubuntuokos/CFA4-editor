@@ -366,6 +366,28 @@ fn every_shipped_transition_loads_and_applies() {
     }
 }
 
+/// F6b: the shipped typography recipes are own work (no new font file), load without a rejection and
+/// apply to a clip as native keyframes in one undo step.
+#[test]
+fn every_shipped_typography_recipe_loads_and_applies() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("recipes/typography");
+    let mut s = Session::default();
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    let r = s.execute("recipe.loadDir", json!({"path": dir.to_string_lossy()})).unwrap();
+    assert_eq!(r["rejected"].as_array().unwrap().len(), 0, "{r}");
+    let list = s.execute("recipe.search", json!({"category": "typography"})).unwrap();
+    let ids: Vec<String> = list["recipes"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(ids.len(), 9, "{ids:?}");
+    let c = clips(&s, 1);
+    let before = s.project.clone();
+    for id in ids {
+        let r = s.execute("recipe.apply", json!({"recipe": id, "clips": [c[0]]})).unwrap_or_else(|e| panic!("{id}: {e}"));
+        assert!(!r["applied"].as_array().unwrap().is_empty(), "{id}: {r}");
+        s.execute("edit.undo", json!({})).unwrap();
+        assert_eq!(s.project, before, "{id}: one undo step takes it all back");
+    }
+}
+
 #[test]
 fn a_transition_takes_the_two_selected_clips_in_time_order() {
     let (mut s, c) = transition_library();
@@ -440,6 +462,64 @@ fn custom_handles_reach_the_native_keyframes() {
 }
 
 #[test]
+fn a_cubic_bezier_key_becomes_a_native_curve_keyframe() {
+    let step = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "opacity",
+                        "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0, "easing": "cubic_bezier", "curve": [0.2, 1.5, 0.4, 1.0] } ] }]);
+    let mut rec = recipe_of("bez", step);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    s.execute("recipe.apply", json!({"recipe": "bez", "clips": [c[0]]})).unwrap();
+    let p = param(&s, c[0], "opacity", "opacity");
+    assert_eq!(p.keyframes[0].interp, cfa4_project::Interpolation::Curve { y1: 1500, y2: 1000 });
+    assert!((p.keyframes[0].out_influence - 0.2).abs() < 1e-9);
+    assert!((p.keyframes[1].in_influence - 0.6).abs() < 1e-9);
+    // y1 > 1 overshoots the target somewhere on the way
+    let t0 = p.keyframes[0].time.0;
+    let peak = (1..100).map(|i| p.f64_at(Tick(t0 + SEC * i / 100))).fold(f64::MIN, f64::max);
+    assert!(peak > 1.0, "{peak}");
+}
+
+fn first_mask(s: &Session, id: u64) -> cfa4_project::mask::Mask {
+    clip(s, id).effects.iter().find(|e| e.effect == "opacity").unwrap().masks.first().unwrap().clone()
+}
+
+#[test]
+fn a_mask_recipe_draws_a_mask_and_animates_it() {
+    let steps = json!([
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_shape", "mask": { "shape": "rect", "center": [500.0, 300.0], "size": [400.0, 200.0] } },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 100.0 }, { "at": SEC, "value": 0.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "mask_expansion", "keys": [ { "at": 0, "value": -50.0 }, { "at": SEC, "value": 0.0 } ] }
+    ]);
+    let mut rec = recipe_of("masked", steps);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    let out = s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]]})).unwrap();
+    assert_eq!(out["applied"][0]["keyframes"], 6);
+    let m = first_mask(&s, c[0]);
+    assert_eq!(m.feather.keyframes.len(), 2);
+    assert!((m.feather.keyframes[0].value.as_f64().unwrap() - 100.0).abs() < 1e-9);
+    // opacity 0..1 in the recipe is 0..100 % natively
+    assert!((m.opacity.keyframes[1].value.as_f64().unwrap() - 100.0).abs() < 1e-9);
+    assert!((m.expansion.keyframes[0].value.as_f64().unwrap() + 50.0).abs() < 1e-9);
+    assert_eq!(m.path.value_at(cfa4_time::Tick::ZERO).as_path().map(|p| p.vertices.len()), Some(4));
+    // a second apply reuses the mask (it needs `replace` for the keyframes inside the range)
+    assert!(s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]]})).is_err());
+    s.execute("recipe.apply", json!({"recipe": "masked", "clips": [c[0]], "replace": true})).unwrap();
+    assert_eq!(clip(&s, c[0]).effects.iter().find(|e| e.effect == "opacity").unwrap().masks.len(), 1);
+}
+
+#[test]
+fn animating_a_mask_the_clip_does_not_have_is_refused() {
+    let steps = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 100.0 }, { "at": SEC, "value": 0.0 } ] }]);
+    let mut rec = recipe_of("nomask", steps);
+    rec["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![rec]);
+    let e = s.execute("recipe.apply", json!({"recipe": "nomask", "clips": [c[0]]})).unwrap_err();
+    assert!(e.to_string().contains("mask_shape"), "{e}");
+}
+
+#[test]
 fn the_anchor_and_the_shutter_angle_are_native_parameters() {
     let steps = json!([
         { "target": "a", "start": 0, "duration": SEC, "property": "anchor_x", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 200.0 } ] },
@@ -466,6 +546,28 @@ fn the_anchor_and_the_shutter_angle_are_native_parameters() {
 }
 
 #[test]
+fn swivel_tilt_and_distance_drive_the_basic_3d_effect() {
+    let steps = json!([
+        { "target": "a", "start": 0, "duration": SEC, "property": "tilt", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 40.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "swivel", "keys": [ { "at": 0, "value": -20.0 }, { "at": SEC, "value": 20.0 } ] },
+        { "target": "a", "start": 0, "duration": SEC, "property": "distance", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 50.0 } ] }
+    ]);
+    let (mut s, c) = session_with(vec![recipe_of("tilty", steps)]);
+    let r = s.execute("recipe.curves", json!({"recipe": "tilty"})).unwrap();
+    let units: Vec<String> = r["tracks"].as_array().unwrap().iter().map(|t| t["unit"].as_str().unwrap().into()).collect();
+    assert_eq!(units, ["°", "°", "px"]);
+    s.execute("recipe.apply", json!({"recipe": "tilty", "clips": [c[0]]})).unwrap();
+    let t = param(&s, c[0], "basic_3d", "tilt");
+    assert!((t.f64_at(t.keyframes[1].time) - 40.0).abs() < 1e-9);
+    let w = param(&s, c[0], "basic_3d", "swivel");
+    assert!((w.f64_at(w.keyframes[0].time) + 20.0).abs() < 1e-9);
+    assert_eq!(param(&s, c[0], "basic_3d", "distance").keyframes.len(), 2);
+    s.execute("edit.undo", json!({})).unwrap();
+    // the effect the recipe added goes with it
+    assert!(clip(&s, c[0]).effects.iter().all(|e| e.effect != "basic_3d"));
+}
+
+#[test]
 fn a_position_path_is_baked_into_native_position_keys() {
     let steps = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
                          "path": { "points": [[100.0, 100.0], [400.0, 300.0], [700.0, 100.0]], "ease": "linear" } }]);
@@ -486,6 +588,26 @@ fn a_position_path_is_baked_into_native_position_keys() {
     // the preview shows the two axes
     let r = s.execute("recipe.curves", json!({"recipe": "arc"})).unwrap();
     assert_eq!(r["tracks"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn spline_handles_bend_the_baked_path() {
+    let plain = json!([{ "target": "a", "start": 0, "duration": SEC, "property": "position_path",
+                         "path": { "points": [[100.0, 100.0], [700.0, 100.0]], "ease": "linear" } }]);
+    let mut bent_steps = plain.clone();
+    bent_steps[0]["path"]["handles"] = json!([[0.0, 0.0, 0.0, 400.0], [0.0, 400.0, 0.0, 0.0]]);
+    let mut bent = recipe_of("bent", bent_steps);
+    bent["schema_version"] = json!(3);
+    let (mut s, c) = session_with(vec![recipe_of("flat", plain), bent]);
+    s.execute("recipe.apply", json!({"recipe": "flat", "clips": [c[0]]})).unwrap();
+    let flat = param(&s, c[0], "motion", "position");
+    assert!(flat.keyframes.iter().all(|k| flat.value_at(k.time).as_vec2().is_some_and(|v| (v.y - 100.0).abs() < 1e-6)), "a straight path stays straight");
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("recipe.apply", json!({"recipe": "bent", "clips": [c[0]]})).unwrap();
+    let b = param(&s, c[0], "motion", "position");
+    let (f, l) = (b.value_at(b.keyframes.first().unwrap().time).as_vec2().unwrap(), b.value_at(b.keyframes.last().unwrap().time).as_vec2().unwrap());
+    assert!((f.x - 100.0).abs() < 1e-6 && (l.x - 700.0).abs() < 1e-6, "the ends stay put");
+    assert!(b.keyframes.iter().any(|k| b.value_at(k.time).as_vec2().is_some_and(|v| v.y > 150.0)), "the handles pull the path off the line");
 }
 
 #[test]

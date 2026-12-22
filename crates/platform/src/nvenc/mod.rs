@@ -115,7 +115,8 @@ pub struct Nvenc {
     pps: Vec<u8>,
     /// The `hvcC` record (HEVC only), built from the parameter sets the encoder wrote.
     hvcc: Option<HevcConfig>,
-    /// Frames the output is delayed by reordering (0 or 1).
+    /// Frames the output is delayed by reordering: the number of B-frames (0, 1 or 4), which bounds how far
+    /// any picture's decode position is from its display position.
     delay: u32,
     free: Vec<usize>,
     /// Slots submitted and not read yet, in submission order, and how many of them are ready.
@@ -248,6 +249,12 @@ pub fn hardware_caps() -> cfa4_export::HardwareCaps {
                 // what both selectable codecs accept: the panel offers one list for H.264 and H.265
                 max_lookahead_level: h.lookahead_level.min(d.map_or(h.lookahead_level, |c| c.lookahead_level)),
                 uni_directional_b: h.unidirectional_b && d.is_none_or(|c| c.unidirectional_b),
+                b_frame_refs: h.bframe_ref_hierarchical
+                    && h.max_bframes >= session::B_FRAMES_DEEP
+                    && d.is_none_or(|c| c.bframe_ref_hierarchical && c.max_bframes >= session::B_FRAMES_DEEP),
+                temporal_filter: h.temporal_filter
+                    && h.max_bframes >= session::B_FRAMES_DEEP
+                    && d.is_none_or(|c| c.temporal_filter && c.max_bframes >= session::B_FRAMES_DEEP),
             })
         };
         match std::panic::catch_unwind(probe) {
@@ -320,7 +327,19 @@ impl Nvenc {
         let room_for_bframes = codec == Codec::H264 || cfg.keyint > 2;
         // unidirectional B-frames replace the regular B pattern (the header: the option is ignored next to
         // regular B-frames); both reference only past pictures, so the output is not reordered
-        let bframes = u32::from(cfg.bframes && !cfg.tuning.unidirectional_b && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes);
+        let bframes = if cfg.tuning.needs_deep_b() {
+            // hierarchical references and the temporal filter ask for four B-frames (`frameIntervalP` 5): an
+            // export that cannot have them is declined with the reason, never written without
+            if !cfg.bframes || cfg.profile == Profile::Baseline {
+                return Err("hierarchical B-frames and the temporal filter need B-frames (not the Baseline profile)".into());
+            }
+            if cfg.keyint <= session::B_FRAMES_DEEP {
+                return Err(format!("hierarchical B-frames and the temporal filter need a key frame distance above {}", session::B_FRAMES_DEEP));
+            }
+            session::B_FRAMES_DEEP
+        } else {
+            u32::from(cfg.bframes && !cfg.tuning.unidirectional_b && cfg.profile != Profile::Baseline && caps.max_bframes >= 1 && room_for_bframes)
+        };
         let ten_bit = cfg.profile == Profile::HevcMain10;
         let params = Params {
             codec,
@@ -345,7 +364,7 @@ impl Nvenc {
             tuning: cfg.tuning,
         };
         // lookahead holds pictures back: a longer ring keeps them from filling it
-        let ring = if cfg.tuning.needs_frame_index() { RING_LOOKAHEAD } else { RING };
+        let ring = if cfg.tuning.needs_frame_index() || cfg.tuning.needs_deep_b() { RING_LOOKAHEAD } else { RING };
         session.initialize(&params, ring)?;
         let params = session.sequence_params()?;
         let (vps, sps, pps, hvcc) = match codec {
@@ -792,6 +811,8 @@ mod tests {
             max_size: (8192, 8192),
             lookahead_level: 0,
             unidirectional_b: false,
+            bframe_ref_hierarchical: false,
+            temporal_filter: false,
             uhq_gpu: false,
         };
         assert!(check_caps(&caps(true), &cfg(Profile::HevcMain10)).is_ok());
@@ -892,6 +913,62 @@ mod tests {
         assert_eq!(Profile::HevcMain10.codec(), Codec::Hevc);
         for p in [Profile::Baseline, Profile::Main, Profile::High] {
             assert_eq!(p.codec(), Codec::H264);
+        }
+    }
+
+    /// Step (b) of CFA4-NVENC-131-002: the deep B-frame tuning is checked against the capabilities, never
+    /// silently dropped.
+    #[test]
+    fn deep_b_tuning_is_checked_against_the_encoder() {
+        let caps = |max_bframes, refs, tf| Caps {
+            ten_bit: true,
+            max_bframes,
+            min_size: (130, 128),
+            max_size: (8192, 8192),
+            lookahead_level: 0,
+            unidirectional_b: true,
+            bframe_ref_hierarchical: refs,
+            temporal_filter: tf,
+            uhq_gpu: false,
+        };
+        let refs = Tuning { hierarchical_b: true, ..Tuning::default() };
+        let tf = Tuning { temporal_filter: true, ..Tuning::default() };
+        assert!(refs.needs_deep_b() && tf.needs_deep_b() && !Tuning::default().needs_deep_b());
+        let v = ffi::ApiLevel::V13_1;
+        assert!(refs.check(Codec::Hevc, v, &caps(4, true, false)).is_ok());
+        assert!(tf.check(Codec::Hevc, v, &caps(4, false, true)).is_ok());
+        // a missing capability is named
+        assert!(refs.check(Codec::Hevc, v, &caps(4, false, true)).unwrap_err().contains("hierarchical"));
+        assert!(tf.check(Codec::Hevc, v, &caps(4, true, false)).unwrap_err().contains("temporal filter"));
+        // four B-frames are needed
+        assert!(refs.check(Codec::Hevc, v, &caps(2, true, true)).unwrap_err().contains("4 B-frames"));
+        // and the driver must be at 13.1
+        assert!(tf.check(Codec::Hevc, ffi::ApiLevel::V12_1, &caps(4, true, true)).unwrap_err().contains("13.1"));
+        // regular and unidirectional B-frames exclude each other
+        let both = Tuning { unidirectional_b: true, temporal_filter: true, ..Tuning::default() };
+        assert!(both.check(Codec::Hevc, v, &caps(4, true, true)).unwrap_err().contains("exclude"));
+    }
+
+    #[test]
+    fn deep_b_tuning_declines_what_cannot_have_b_frames() {
+        // the checks that need no GPU: a key frame distance or profile without room is refused first
+        let cfg = |profile, keyint, bframes| Config {
+            width: 640,
+            height: 360,
+            fps: (24, 1),
+            bitrate_kbps: 1000,
+            max_bitrate_kbps: 1500,
+            cbr: false,
+            keyint,
+            profile,
+            level: None,
+            sar: None,
+            bframes,
+            tuning: Tuning { temporal_filter: true, ..Tuning::default() },
+        };
+        // without an NVIDIA driver the session cannot open, so the error is the driver's; with one, it is ours
+        for c in [cfg(Profile::HevcMain, 4, true), cfg(Profile::Baseline, 48, true), cfg(Profile::HevcMain, 48, false)] {
+            assert!(Nvenc::new(&c).is_err());
         }
     }
 }

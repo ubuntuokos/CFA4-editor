@@ -1,0 +1,120 @@
+{
+ "command": "cargo test --release -p cfa4-engine --lib edit_latency_tests::measure -- --ignored --nocapture",
+ "format": "cfa4.edit-latency",
+ "note": "cloud container, 1 run, release build; compare only on the same machine and profile",
+ "rows": [
+  {
+   "clips": 100,
+   "firstMs": 0.056681,
+   "medianMs": 0.016527,
+   "operation": "razor",
+   "p95Ms": 0.024651000000000003
+  },
+  {
+   "clips": 100,
+   "firstMs": 0.040907,
+   "medianMs": 0.015494,
+   "operation": "trim out (regular)",
+   "p95Ms": 0.023153999999999997
+  },
+  {
+   "clips": 100,
+   "firstMs": 0.283578,
+   "medianMs": 0.117056,
+   "operation": "trim out (ripple)",
+   "p95Ms": 0.159141
+  },
+  {
+   "clips": 100,
+   "firstMs": 0.104491,
+   "medianMs": 0.026889999999999997,
+   "operation": "move one frame",
+   "p95Ms": 0.030657999999999998
+  },
+  {
+   "clips": 500,
+   "firstMs": 0.09281299999999999,
+   "medianMs": 0.033763999999999995,
+   "operation": "razor",
+   "p95Ms": 0.058872
+  },
+  {
+   "clips": 500,
+   "firstMs": 0.059443,
+   "medianMs": 0.041887,
+   "operation": "trim out (regular)",
+   "p95Ms": 0.046151
+  },
+  {
+   "clips": 500,
+   "firstMs": 1.621865,
+   "medianMs": 0.7179989999999999,
+   "operation": "trim out (ripple)",
+   "p95Ms": 1.058152
+  },
+  {
+   "clips": 500,
+   "firstMs": 0.663002,
+   "medianMs": 0.254478,
+   "operation": "move one frame",
+   "p95Ms": 0.293686
+  },
+  {
+   "clips": 2000,
+   "firstMs": 0.335623,
+   "medianMs": 0.15304,
+   "operation": "razor",
+   "p95Ms": 0.200352
+  },
+  {
+   "clips": 2000,
+   "firstMs": 0.318414,
+   "medianMs": 0.30126200000000003,
+   "operation": "trim out (regular)",
+   "p95Ms": 0.359975
+  },
+  {
+   "clips": 2000,
+   "firstMs": 9.635993000000001,
+   "medianMs": 3.870118,
+   "operation": "trim out (ripple)",
+   "p95Ms": 7.261689
+  },
+  {
+   "clips": 2000,
+   "firstMs": 5.497376,
+   "medianMs": 3.1309240000000003,
+   "operation": "move one frame",
+   "p95Ms": 3.358238
+  },
+  {
+   "clips": 4000,
+   "firstMs": 0.7408399999999999,
+   "medianMs": 0.502204,
+   "operation": "razor",
+   "p95Ms": 0.588915
+  },
+  {
+   "clips": 4000,
+   "firstMs": 1.145246,
+   "medianMs": 1.083791,
+   "operation": "trim out (regular)",
+   "p95Ms": 1.15295
+  },
+  {
+   "clips": 4000,
+   "firstMs": 15.741389000000002,
+   "medianMs": 14.833406,
+   "operation": "trim out (ripple)",
+   "p95Ms": 18.940662
+  },
+  {
+   "clips": 4000,
+   "firstMs": 18.462442999999997,
+   "medianMs": 11.987986000000001,
+   "operation": "move one frame",
+   "p95Ms": 13.711876
+  }
+ ],
+ "version": 1
+}

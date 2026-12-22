@@ -1,0 +1,5 @@
+Environment
+- dav2d: 18641bb8134fa45fe1ba66ea50c4c9567de911e7 (2026-11-11), meson release build, gcc 13.3.0, Ubuntu 24.04, x86_64
+- Reference: AVM v1.0.0 (966a7d7), avmdec output
+- Source pictures: ffmpeg lavfi test patterns (352x288, 30 fps), generated locally
+- Columns in the attached *.md5cmp.txt: frame, md5 of the avmdec frame, md5 of the dav2d frame, OK/DIFF

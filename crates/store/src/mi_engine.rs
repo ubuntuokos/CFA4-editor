@@ -6,14 +6,28 @@
 //! answer. A database that is down, slow or full is an [`MiError::Unavailable`] value, never a
 //! panic and never a hang (R2.1, R2.5).
 //!
-//! `request_index` registers the file (`pending_hash`, or the known asset of that path) and
-//! reports its state; the index task itself is queued by the worker slice that follows.
+//! `request_index` registers the file (`pending_hash`, or the known asset of that path), opens a
+//! new index generation and hands the job to the indexer thread, which runs the hash and metadata
+//! stages ([`Indexer`]) with a connection of its own, so a long hash never delays `status` or
+//! `search`. An asset that is `indexing` or `indexed` is not started again. The job is not yet
+//! a row of the shared task queue: that link, and the scene and transcript stages, come with
+//! their own slices.
 
 use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, sync_channel};
 use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
-use cfa4_mi::{AssetStatus, IndexPriority, MediaIndex, MiError, SearchHit, TextQuery};
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+
+use cfa4_mi::stages::FsSource;
+use cfa4_mi::{AssetStatus, IndexPriority, IndexState, MediaIndex, MiError, SearchHit, TextQuery};
+use cfa4_tasks::index::IndexJob;
+
+use crate::mi_indexer::Indexer;
+
+mod probe;
+pub use probe::MediaProbe;
 
 use crate::{Store, StoreConfig, StoreError};
 
@@ -21,18 +35,22 @@ use crate::{Store, StoreConfig, StoreError};
 pub const CALL_TIMEOUT: Duration = Duration::from_secs(10);
 /// Calls waiting for the worker; more are refused at once.
 const QUEUE: usize = 64;
+/// Index jobs waiting for the indexer thread; more are refused (the caller asks again later).
+const JOBS: usize = 256;
 
 type Reply<T> = SyncSender<Result<T, StoreError>>;
 
 enum Request {
     Status(Option<String>, Reply<Vec<AssetStatus>>),
     Search(TextQuery, Reply<Vec<SearchHit>>),
-    Register(String, Reply<AssetStatus>),
+    Register(String, bool, Reply<AssetStatus>),
 }
 
 pub struct StoreIndex {
     tx: Mutex<Option<SyncSender<Request>>>,
     worker: Mutex<Option<std::thread::JoinHandle<()>>>,
+    indexer: Mutex<Option<std::thread::JoinHandle<()>>>,
+    stop: Arc<AtomicBool>,
 }
 
 fn unavailable(e: impl std::fmt::Display) -> MiError {
@@ -43,15 +61,24 @@ impl StoreIndex {
     /// Connect, bring the schema up to date and start the worker; waits at most `startup`.
     pub fn start(config: StoreConfig, startup: Duration) -> Result<StoreIndex, StoreError> {
         let (tx, rx) = sync_channel::<Request>(QUEUE);
+        let (job_tx, job_rx) = sync_channel::<IndexJob>(JOBS);
+        let stop = Arc::new(AtomicBool::new(false));
         let (ready_tx, ready_rx) = std::sync::mpsc::channel::<Result<(), StoreError>>();
+        let (indexer_config, indexer_stop) = (config.clone(), stop.clone());
+        let indexer = std::thread::Builder::new()
+            .name("cfa4-mi-indexer".into())
+            .spawn(move || {
+                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_indexer(indexer_config, job_rx, indexer_stop)));
+            })
+            .map_err(StoreError::unavailable)?;
         let worker = std::thread::Builder::new()
             .name("cfa4-mi-index".into())
             .spawn(move || {
-                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(config, rx, ready_tx)));
+                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(config, rx, job_tx, ready_tx)));
             })
             .map_err(StoreError::unavailable)?;
         match ready_rx.recv_timeout(startup) {
-            Ok(Ok(())) => Ok(StoreIndex { tx: Mutex::new(Some(tx)), worker: Mutex::new(Some(worker)) }),
+            Ok(Ok(())) => Ok(StoreIndex { tx: Mutex::new(Some(tx)), worker: Mutex::new(Some(worker)), indexer: Mutex::new(Some(indexer)), stop }),
             Ok(Err(e)) => Err(e),
             Err(_) => Err(StoreError::unavailable(std::io::Error::new(std::io::ErrorKind::TimedOut, "the media index did not start"))),
         }
@@ -71,9 +98,9 @@ impl StoreIndex {
 }
 
 impl MediaIndex for StoreIndex {
-    fn request_index(&self, path: &str, _priority: IndexPriority) -> Result<AssetStatus, MiError> {
+    fn request_index(&self, path: &str, priority: IndexPriority) -> Result<AssetStatus, MiError> {
         check_path(path)?;
-        self.call(|r| Request::Register(path.to_owned(), r))
+        self.call(|r| Request::Register(path.to_owned(), priority == IndexPriority::Requested, r))
     }
 
     fn status(&self, path: Option<&str>) -> Result<Vec<AssetStatus>, MiError> {
@@ -98,17 +125,20 @@ fn check_path(path: &str) -> Result<(), MiError> {
 
 impl Drop for StoreIndex {
     fn drop(&mut self) {
+        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
         drop(self.tx.lock().unwrap_or_else(PoisonError::into_inner).take());
-        if let Some(h) = self.worker.lock().unwrap_or_else(PoisonError::into_inner).take() {
-            let start = std::time::Instant::now();
-            while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
-                std::thread::sleep(Duration::from_millis(20));
+        for slot in [&self.worker, &self.indexer] {
+            if let Some(h) = slot.lock().unwrap_or_else(PoisonError::into_inner).take() {
+                let start = std::time::Instant::now();
+                while !h.is_finished() && start.elapsed() < Duration::from_secs(2) {
+                    std::thread::sleep(Duration::from_millis(20));
+                }
             }
         }
     }
 }
 
-fn run(config: StoreConfig, rx: Receiver<Request>, ready: std::sync::mpsc::Sender<Result<(), StoreError>>) {
+fn run(config: StoreConfig, rx: Receiver<Request>, jobs: SyncSender<IndexJob>, ready: std::sync::mpsc::Sender<Result<(), StoreError>>) {
     let rt = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
         Ok(rt) => rt,
         Err(e) => {
@@ -140,9 +170,41 @@ fn run(config: StoreConfig, rx: Receiver<Request>, ready: std::sync::mpsc::Sende
             Request::Search(query, reply) => {
                 let _ = reply.send(rt.block_on(search(&store, &query)));
             }
-            Request::Register(path, reply) => {
-                let _ = reply.send(rt.block_on(store.mi().register_path(&path)));
+            Request::Register(path, on_demand, reply) => {
+                let _ = reply.send(rt.block_on(register(&store, &jobs, &path, on_demand)));
             }
+        }
+    }
+}
+
+/// Register `path`; start an index job unless the asset is being indexed or is done.
+async fn register(store: &Store, jobs: &SyncSender<IndexJob>, path: &str, on_demand: bool) -> Result<AssetStatus, StoreError> {
+    let mut status = store.mi().register_path(path).await?;
+    if matches!(status.state, IndexState::Indexing | IndexState::Indexed) {
+        return Ok(status);
+    }
+    let generation = store.mi().begin_generation(&status.asset_id).await?;
+    let job = IndexJob::new(&status.asset_id, generation, on_demand).map_err(StoreError::from)?;
+    jobs.try_send(job).map_err(|_| StoreError::Query { detail: "the index queue is full".into() })?;
+    status.state = IndexState::Pending;
+    Ok(status)
+}
+
+/// The indexer thread: its own runtime and connection; ends when the senders are gone.
+fn run_indexer(config: StoreConfig, jobs: Receiver<IndexJob>, stop: Arc<AtomicBool>) {
+    let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() else { return };
+    let Ok(store) = rt.block_on(Store::connect(&config)) else {
+        log::warn!("media index: the indexer could not connect; index requests stay pending");
+        return;
+    };
+    let indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe));
+    while let Ok(job) = jobs.recv() {
+        if stop.load(std::sync::atomic::Ordering::Relaxed) {
+            return;
+        }
+        match rt.block_on(indexer.run(&job, stop.clone())) {
+            Ok(outcome) => log::info!("media index: {} -> {outcome:?}", job.task_id()),
+            Err(e) => log::warn!("media index: {} failed: {e}", job.task_id()),
         }
     }
 }

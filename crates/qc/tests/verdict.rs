@@ -242,7 +242,7 @@ fn reproducible_and_round_trips() {
         "audio.silence",
         &p.checks["audio.silence"],
         Status::Warn,
-        vec![Event { at: Position { frame: None, tick: Some(0), timecode: Some("00:00:00:00".into()) }, end: None, message: "2.0 s silence".into() }],
+        vec![Event::new(Position { frame: None, tick: Some(0), timecode: Some("00:00:00:00".into()) }, None, "2.0 s silence")],
     );
     gap.detail.insert("thresholdDb".into(), serde_json::json!(-60.0));
     replace(&mut checks, gap);
@@ -274,5 +274,7 @@ fn tampered_reports_are_refused() {
     // truncated
     assert!(QcReport::from_json(&json[..json.len() / 2]).is_err());
     // wrong schema
-    assert!(QcReport::from_json(&json.replace("cfa4-qc-report/1", "cfa4-qc-report/0")).is_err());
+    assert!(QcReport::from_json(&json.replace("cfa4-qc-report/2", "cfa4-qc-report/0")).is_err());
+    // a /1 report (no per-event fields) is still read
+    assert!(QcReport::from_json(&json.replace("cfa4-qc-report/2", "cfa4-qc-report/1")).is_ok());
 }

@@ -1,0 +1,255 @@
+"""Sound Effects (phase F7): search the licence-gated sound catalogue and place a sound.
+
+A catalogue is a folder with an ``sfx.json`` and the sound files it lists (``cfa4-sfx``); no sound
+ships with CFA4. The panel only asks and shows:
+
+* ``sfx.loadDir`` reads the catalogue folder the user picks (remembered in the settings); a sound
+  whose file is missing or changed, or whose licence is not open, is listed as refused with the reason,
+* ``sfx.search`` fills the list (one search box over the id, name and tags),
+* ``sfx.get`` fills the details: the licence, where the sound came from and the credit line,
+* Place sends ``sfx.place`` (the engine checks the file again, records the licence on the project
+  item and places the sound at the playhead, one undo step).
+
+Automation ids: ``sfx.folder``, ``sfx.open``, ``sfx.search``, ``sfx.list`` (rows are the parts
+``sfx.item.<id>``), ``sfx.name``, ``sfx.license``, ``sfx.source``, ``sfx.credit``, ``sfx.place``,
+``sfx.message``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from PySide6.QtCore import QRect, QSettings, Qt, Signal
+from PySide6.QtGui import QFontMetrics
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..i18n import fmt, tr
+
+SETTINGS_KEY = "sfx/folder"
+MAX_ROWS = 500  # what an engine sends is untrusted
+
+
+def _list(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _text(value: Any) -> str:
+    return value if isinstance(value, str) else ""
+
+
+class SfxPanel(QWidget):
+    """Window ▸ Sound Effects."""
+
+    command = Signal(str, dict)
+    message = Signal(str)
+
+    def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("panel.SoundEffects")
+        self.engine = engine
+        self.settings: QSettings | None = None
+        self.folder = ""
+        self.current: str | None = None
+        self._autoloaded = False
+        # a file dialog tests replace: (title, start) -> folder or ""
+        self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(6, 6, 6, 6)
+        top = QHBoxLayout()
+        self.folder_label = QLabel(tr("No sound folder"), self)
+        self.folder_label.setObjectName("sfx.folder")
+        self.folder_label.setEnabled(False)
+        top.addWidget(self.folder_label, 1)
+        self.open_button = QPushButton(tr("Open folder…"), self)
+        self.open_button.setObjectName("sfx.open")
+        self.open_button.clicked.connect(self.choose_folder)
+        top.addWidget(self.open_button)
+        root.addLayout(top)
+        self.search = QLineEdit(self)
+        self.search.setObjectName("sfx.search")
+        self.search.setPlaceholderText(tr("Search sounds"))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _t: self.refresh())
+        root.addWidget(self.search)
+        self.list = QListWidget(self)
+        self.list.setObjectName("sfx.list")
+        self.list.currentItemChanged.connect(self._row_changed)
+        root.addWidget(self.list, 1)
+        self.count = QLabel("", self)
+        self.count.setObjectName("sfx.count")
+        self.count.setEnabled(False)
+        root.addWidget(self.count)
+        self.name = QLabel("", self)
+        self.name.setObjectName("sfx.name")
+        f = self.name.font()
+        f.setBold(True)
+        self.name.setFont(f)
+        root.addWidget(self.name)
+        self.license = QLabel("", self)
+        self.license.setObjectName("sfx.license")
+        self.source = QLabel("", self)
+        self.source.setObjectName("sfx.source")
+        self.source.setWordWrap(True)
+        self.credit = QLabel("", self)
+        self.credit.setObjectName("sfx.credit")
+        self.credit.setWordWrap(True)
+        for w in (self.license, self.source, self.credit):
+            root.addWidget(w)
+        self.place_button = QPushButton(tr("Place at playhead"), self)
+        self.place_button.setObjectName("sfx.place")
+        self.place_button.setEnabled(False)
+        self.place_button.clicked.connect(self.place)
+        root.addWidget(self.place_button)
+        self.note = QLabel("", self)
+        self.note.setObjectName("sfx.message")
+        self.note.setWordWrap(True)
+        root.addWidget(self.note)
+
+    def attach_settings(self, settings: QSettings | None) -> None:
+        self.settings = settings
+
+    def watch(self, shown: bool) -> None:
+        """The first time the panel opens, load the folder remembered in the settings."""
+        if not shown or self._autoloaded or not self._ready():
+            return
+        self._autoloaded = True
+        saved = self.settings.value(SETTINGS_KEY, "") if self.settings is not None else ""
+        if isinstance(saved, str) and saved:
+            self.load_folder(saved)
+
+    def choose_folder(self) -> None:
+        path = self.pick_folder(tr("Open folder…"), self.folder)
+        if path:
+            self.load_folder(path)
+
+    def load_folder(self, path: str) -> None:
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        self.engine.execute("sfx.loadDir", {"path": path}, on_reply=lambda r, _b=None: self._loaded(path, r), on_error=lambda m: self._say(str(m)))
+
+    def _loaded(self, path: str, result: Any) -> None:
+        if not isinstance(result, dict):
+            return
+        self.folder = path
+        if self.settings is not None:
+            self.settings.setValue(SETTINGS_KEY, path)
+        self.folder_label.setText(path)
+        self.folder_label.setToolTip(path)
+        rejected = _list(result.get("rejected"))
+        sounds = result.get("sounds")
+        text = fmt("{n} sounds loaded.", n=int(sounds) if isinstance(sounds, int | float) else 0)
+        if rejected:
+            first = _dict(rejected[0])
+            text += " " + fmt("{n} sounds were refused (first: {id}: {reason}).", n=len(rejected), id=_text(first.get("id")), reason=_text(first.get("reason")))
+        self._say(text)
+        self.current = None
+        self._show_detail(None)
+        self.refresh()
+
+    def _ready(self) -> bool:
+        return bool(getattr(self.engine, "running", False))
+
+    def _say(self, text: str) -> None:
+        self.note.setText(text)
+        if text:
+            self.message.emit(text)
+
+    def refresh(self) -> None:
+        if not self._ready():
+            return
+        self.engine.execute("sfx.search", {"query": self.search.text(), "limit": 200}, on_reply=self._searched, on_error=lambda m: self._say(str(m)))
+
+    def _searched(self, result: Any, _b: Any = None) -> None:
+        r = _dict(result)
+        keep = self.current
+        self.list.blockSignals(True)
+        self.list.clear()
+        for row in _list(r.get("sounds"))[:MAX_ROWS]:
+            d = _dict(row)
+            sid = _text(d.get("id"))
+            if not sid:
+                continue
+            item = QListWidgetItem(_text(d.get("name")) or sid)
+            item.setData(Qt.ItemDataRole.UserRole, sid)
+            self.list.addItem(item)
+        self.list.blockSignals(False)
+        total = r.get("total")
+        self.count.setText(fmt("{n} sounds", n=int(total) if isinstance(total, int | float) else self.list.count()))
+        if keep is not None:
+            for i in range(self.list.count()):
+                it = self.list.item(i)
+                if it is not None and it.data(Qt.ItemDataRole.UserRole) == keep:
+                    self.list.setCurrentRow(i)
+                    return
+        self.current = None
+        self._show_detail(None)
+
+    def _row_changed(self, item: QListWidgetItem | None, _prev: Any = None) -> None:
+        sid = item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        if isinstance(sid, str):
+            self.select(sid)
+
+    def select(self, sid: str) -> None:
+        self.current = sid
+        if not self._ready():
+            return
+        self.engine.execute("sfx.get", {"sfx": sid}, on_reply=lambda r, _b=None: self._got(sid, r), on_error=lambda m: self._say(str(m)))
+
+    def _got(self, sid: str, result: Any) -> None:
+        if sid == self.current:
+            self._show_detail(_dict(result) or None)
+
+    def _show_detail(self, d: dict[str, Any] | None) -> None:
+        if d is None:
+            for w in (self.name, self.license, self.source, self.credit):
+                w.setText("")
+            self.place_button.setEnabled(False)
+            return
+        lic = _dict(d.get("license"))
+        self.name.setText(_text(d.get("name")))
+        self.license.setText(fmt("Licence: {spdx}", spdx=_text(lic.get("spdx"))))
+        self.source.setText(fmt("Source: {source}", source=_text(lic.get("source"))))
+        credit = _text(lic.get("attribution"))
+        self.credit.setText(fmt("Credit: {credit}", credit=credit) if credit else "")
+        self.place_button.setEnabled(True)
+
+    def place(self) -> None:
+        if self.current is not None:
+            self.command.emit("sfx.place", {"sfx": self.current})
+
+    def automation_parts(self) -> list[tuple[str, QRect, str]]:
+        out: list[tuple[str, QRect, str]] = []
+        view = self.list.viewport()
+        for i in range(self.list.count()):
+            item = self.list.item(i)
+            sid = item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+            if item is None or not isinstance(sid, str):
+                continue
+            r = self.list.visualItemRect(item).intersected(view.rect())
+            if r.isValid():
+                out.append((f"sfx.item.{sid}", r.translated(view.pos()), item.text()))
+        return out
+
+    def row_text(self, sid: str) -> str:
+        for i in range(self.list.count()):
+            item = self.list.item(i)
+            if item is not None and item.data(Qt.ItemDataRole.UserRole) == sid:
+                return QFontMetrics(self.font()).elidedText(item.text(), Qt.TextElideMode.ElideRight, 10_000)
+        return ""

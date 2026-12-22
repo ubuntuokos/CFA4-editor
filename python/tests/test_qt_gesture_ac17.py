@@ -7,7 +7,7 @@ A fake engine stands in for the real one (as in test_qt_gui.py): it lists the en
 and keys as the real ``command.list`` does, answers ``shortcuts.registerExternal`` / ``shortcuts.list`` with the
 keys of the engine's own CFA4_PANEL table (parsed from ``crates/engine/src/shortcut_presets.rs``, so the table is
 the single source) and records every command the window runs. The engine side (key resolution, scope, conflicts
-on macOS, Windows and Linux; File > Import from Media Browser) is covered by the Rust tests.
+on Linux; File > Import from Media Browser) is covered by the Rust tests.
 """
 
 from __future__ import annotations
@@ -71,8 +71,8 @@ ENGINE_COMMANDS = [
     ("file.importFromMediaBrowser", "Import from Media Browser", ["File"], ["Cmd+Alt+I"]),
     ("clip.enable", "Enable", ["Clip"], ["Shift+E"]),
     ("audio.toggleScrubbing", "Toggle Audio During Scrubbing", [], ["Shift+S"]),
-    # István, 2026-12-05: Alt+Shift+U / Alt+Shift+S on every platform (the earlier Ctrl+Alt+M / Ctrl+Alt+S
-    # pair collided off macOS with Cmd+Alt+M / Cmd+Alt+S)
+    # István, 2026-12-05: Alt+Shift+U / Alt+Shift+S (the earlier Ctrl+Alt+M / Ctrl+Alt+S pair collided on
+    # Linux with Cmd+Alt+M / Cmd+Alt+S, where Cmd is Ctrl)
     ("timeline.toggleMuteTargetedAudio", "Toggle Mute for All Targeted Audio Tracks", [], ["Alt+Shift+U"]),
     ("timeline.toggleSoloTargetedAudio", "Toggle Solo for All Targeted Audio Tracks", [], ["Alt+Shift+S"]),
     ("effects.apply", "Apply Effect", [], []),
@@ -237,7 +237,7 @@ def test_ac17_table_matches_the_engines_key_table() -> None:
         # MG11 [DÖNTÉS 6] (István, 2026-12-11)
         "effects.toggleSelected": (TOGGLE_EFFECT_KEY, ""),
     }
-    # mute / solo: Alt+Shift+U / Alt+Shift+S on every platform (István, 2026-12-05)
+    # mute / solo: Alt+Shift+U / Alt+Shift+S (István, 2026-12-05)
     assert table["timeline.toggleMuteTargetedAudio"] == ("Alt+Shift+U", "")
     assert table["timeline.toggleSoloTargetedAudio"] == ("Alt+Shift+S", "")
     qt_only = re.search(r"pub const QT_ONLY: &\[&str\] = &\[(.*?)\];", PRESETS.read_text(encoding="utf-8"), re.S)

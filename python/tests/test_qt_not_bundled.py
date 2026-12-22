@@ -83,7 +83,7 @@ def stage_module():
 
 
 def test_deb_ships_no_qt_payload() -> None:
-    for manifest in ("nfpm.yaml", "nfpm-restricted.yaml"):
+    for manifest in ("nfpm.yaml", "nfpm-restricted.yaml", "nfpm-live-studio.yaml"):
         contents = nfpm_contents(LINUX / manifest)
         assert contents, f"{manifest}: no contents entries parsed"
         for line in contents:

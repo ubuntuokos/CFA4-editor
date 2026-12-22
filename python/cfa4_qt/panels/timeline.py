@@ -48,6 +48,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..calc import evaluate
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks, parse_timecode
@@ -64,8 +65,8 @@ from .transport import icon_color, transport_icon
 
 ITEM_MIME = "application/x-cfa4-item"
 # egui's trim bracket colours (trim_monitor.rs)
-RIPPLE_RED = QColor(0xE5, 0x3E, 0x3E)
-ROLL_YELLOW = QColor(0xF2, 0xC4, 0x3D)
+RIPPLE_RED = QColor(content.RIPPLE_RED)
+ROLL_YELLOW = QColor(content.ROLL_YELLOW)
 
 HEADER_W = 200
 RULER_H = 26
@@ -91,8 +92,8 @@ DIVIDER_H = 5  # egui's DIVIDER_H: between the video and the audio tracks, and u
 CAPTION_DIVIDER_H = DIVIDER_H
 SPLIT_MIN, SPLIT_MAX = 0.1, 0.9  # egui's clamp of the video / audio split
 MAX_CAPTION_TRACKS = 64
-CAPTION_FILL = "#6b4f8f"  # egui's caption blocks (fill, selected fill)
-CAPTION_FILL_SEL = "#8c6cb4"
+CAPTION_FILL = content.CAPTION_FILL  # egui's caption blocks (fill, selected fill)
+CAPTION_FILL_SEL = content.CAPTION_FILL_SEL
 SNAP_PX = 8
 TRANSITION_TOP = 17  # a transition covers its row under the clips' name strip (egui's)
 TRANSITION_EDGE_PX = 7  # how far into a transition from either end a press grabs that end
@@ -101,9 +102,9 @@ TRANSITION_EDGE_PX = 7  # how far into a transition from either end a press grab
 # in real time, red = needs rendering, nothing = plays natively
 RENDER_BAR_H = 2
 RENDER_BAR = {
-    "yellow": ("#f0f04f", N_("Unrendered: should play back in real time")),
-    "red": ("#e34850", N_("Unrendered: render to play back in real time")),
-    "green": ("#2d9d78", N_("Rendered preview")),
+    "yellow": (content.RENDER_YELLOW, N_("Unrendered: should play back in real time")),
+    "red": (content.RENDER_RED, N_("Unrendered: render to play back in real time")),
+    "green": (content.RENDER_GREEN, N_("Rendered preview")),
 }
 
 # split edit points on the ruler (egui's): a short bracket with a V or A tag, video above, audio
@@ -114,27 +115,10 @@ SPLIT_MARKS = (
     ("audioIn", True, "A", "timeline.split.audioIn"),
     ("audioOut", False, "A", "timeline.split.audioOut"),
 )
-SPLIT_COLOR = "#d0d0d0"
+SPLIT_COLOR = content.SPLIT_MARK
 
 # label names (engine colour labels) -> display colour
-LABEL_COLORS = {
-    "violet": "#8f6fd8",
-    "iris": "#6f7fd8",
-    "caribbean": "#2bb6a5",
-    "lavender": "#b39ddb",
-    "cerulean": "#3a8fd9",
-    "forest": "#4f9a4a",
-    "rose": "#d9658f",
-    "mango": "#e39a3b",
-    "purple": "#9b59b6",
-    "blue": "#4a7fd0",
-    "teal": "#2f9e9e",
-    "magenta": "#c04fc0",
-    "tan": "#b89b72",
-    "green": "#5aaa55",
-    "brown": "#8d6748",
-    "yellow": "#d4bf3a",
-}
+LABEL_COLORS = content.LABEL_COLORS
 
 
 def ruler_step(frame: int, pps: float, min_px: float) -> int:
@@ -209,7 +193,7 @@ HEADER_SWITCHES = {
     "audio": (("locked", "", N_("Toggle Track Lock")), ("syncLock", "⇄", N_("Toggle Sync Lock")), ("muted", "M", N_("Mute Track")), ("solo", "S", N_("Solo Track"))),
 }
 CELL = 20
-VOICEOVER_RED = "#d8503f"
+VOICEOVER_RED = content.VOICEOVER_RED
 
 
 @dataclass
@@ -238,7 +222,7 @@ class Drag:
 
 # Duplicate frame marker colors, one per master clip with repeated frames in the order they appear
 # in the sequence (the engine's DUPLICATE_FRAME_COLORS)
-DUPLICATE_FRAME_COLORS = ("#e84a4a", "#3d9be9", "#4cc25a", "#f2c22e", "#b05ce0", "#f08a2c", "#2cd4c8", "#ec5eb0", "#9acd32", "#f5f5f5")
+DUPLICATE_FRAME_COLORS = content.DUPLICATE_FRAME_COLORS
 
 
 def as_int(v: Any, default: int = 0) -> int:
@@ -315,7 +299,7 @@ def thumbnail_tiles(
     return [(x, t) for x, t in tiles if x < visible[1] and x + tile_w > visible[0]]
 
 
-VOLUME_KEY = QColor(0xC8, 0xC8, 0xC8)
+VOLUME_KEY = QColor(content.VOLUME_KEY)
 
 
 def volume_band(r: QRectF) -> QRectF:
@@ -375,7 +359,7 @@ def _curve_points(curve: list[Any]) -> tuple[list[float], list[float]]:
     return xs, dbs
 
 
-LANE_COL = QColor(0xE8, 0xC5, 0x47)  # egui's track keyframe lane
+LANE_COL = QColor(content.LANE_KEY)  # egui's track keyframe lane
 
 
 def lane_label(lane: dict[str, Any]) -> str:
@@ -914,7 +898,7 @@ class TimelineCanvas(QWidget):
                     p.setPen(QPen(T.c("separator")))
                     p.drawLine(HEADER_W, row.top + row.height - 1, self.width(), row.top + row.height - 1)
                     if row.track.get("locked"):
-                        p.fillRect(band, QBrush(QColor(128, 128, 128, 90), Qt.BrushStyle.BDiagPattern))
+                        p.fillRect(band, QBrush(QColor(*content.LOCKED_HATCH), Qt.BrushStyle.BDiagPattern))
                     dim = row.kind == "video" and not row.track.get("enabled", True) or row.kind == "audio" and row.track.get("muted")
                     for clip in row.track.get("items") or []:
                         r = self.clip_rect(row, clip)
@@ -922,7 +906,7 @@ class TimelineCanvas(QWidget):
                             continue
                         base = QColor(
                             LABEL_COLORS.get(
-                                str(clip.get("label") or "").lower(), "#5b7fb8" if row.kind == "video" else "#4f9a6a"
+                                str(clip.get("label") or "").lower(), content.CLIP_VIDEO if row.kind == "video" else content.CLIP_AUDIO
                             )
                         )
                         if not clip.get("enabled", True) or dim:
@@ -932,7 +916,7 @@ class TimelineCanvas(QWidget):
                             ghost = r.translated(
                                 self._drag.delta * self.pps / TICKS_PER_SECOND, self._drag.row_delta * row.height
                             )
-                            p.setPen(QPen(QColor("#ffffff"), 1, Qt.PenStyle.DashLine))
+                            p.setPen(QPen(QColor(content.ON_CONTENT), 1, Qt.PenStyle.DashLine))
                             p.drawRect(ghost)
                         pen = QPen(
                             T.c("clip_selected_border") if clip.get("clip") in selected else base.darker(160),
@@ -949,7 +933,7 @@ class TimelineCanvas(QWidget):
                         text = str(clip.get("name") or "")
                         if clip.get("effects"):
                             text = "fx " + text
-                        p.setPen(QColor("#ffffff"))
+                        p.setPen(QColor(content.ON_CONTENT))
                         clip_text = fm.elidedText(text, Qt.TextElideMode.ElideRight, int(r.width()) - 8)
                         p.drawText(r.adjusted(4, 2, -4, -2), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, clip_text)
                     chosen = set(self.transition_selection)
@@ -977,8 +961,8 @@ class TimelineCanvas(QWidget):
                     t, row = self._drop_preview
                     x = self.x_of(t)
                     if row.track_id == "new":  # egui: the band of the track the drop adds
-                        p.fillRect(QRectF(HEADER_W, row.top, self.width() - HEADER_W, row.height), QColor(255, 255, 255, 18))
-                    p.fillRect(QRectF(x, row.top, 3, row.height), QColor("#ffd54a"))
+                        p.fillRect(QRectF(HEADER_W, row.top, self.width() - HEADER_W, row.height), QColor(*content.DROP_NEW_TRACK_BAND))
+                    p.fillRect(QRectF(x, row.top, 3, row.height), QColor(content.DROP_MARKER))
                 previews = self.new_track_previews()
                 if previews:
                     accent = QColor(theme.current().accent)
@@ -1002,7 +986,7 @@ class TimelineCanvas(QWidget):
         p.fillRect(self.divider_rect(), T.c("app_bg"))  # egui's divider between video and audio
         if self._drag and self._drag.kind in ("trim", "roll", "stretch", "remix") and self._drag.clip is not None:
             x = self.x_of(self._drag.origin_time + self.drag_preview_delta())
-            p.setPen(QPen(QColor("#ffd54a"), 2))
+            p.setPen(QPen(QColor(content.DROP_MARKER), 2))
             p.drawLine(int(x), RULER_H, int(x), self.height())
         p.restore()
         self._paint_captions(p)
@@ -1052,8 +1036,8 @@ class TimelineCanvas(QWidget):
         one wide enough, a light outline, the accent when selected."""
         p.save()
         p.setClipRect(r.intersected(QRectF(HEADER_W, self.tracks_top(), self.width() - HEADER_W, self.height())))
-        p.fillRect(r, QColor(0, 0, 0, 90))
-        p.setPen(QPen(QColor(0xD9, 0xD9, 0xD9, 110), 1))
+        p.fillRect(r, QColor(*content.TRANSITION_SCRIM))
+        p.setPen(QPen(QColor(*content.TRANSITION_HATCH), 1))
         hx = r.left() - r.height()
         for _ in range(4096):  # 4 px apart; the cap is for damaged geometry
             if hx >= r.right():
@@ -1062,7 +1046,7 @@ class TimelineCanvas(QWidget):
             hx += 4
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         if audio:
-            p.setPen(QPen(QColor("#ffffff"), 1))
+            p.setPen(QPen(QColor(content.ON_CONTENT), 1))
             for curve in (math.sin, math.cos):
                 path = QPainterPath()
                 for i in range(17):
@@ -1074,15 +1058,15 @@ class TimelineCanvas(QWidget):
                         path.lineTo(pt)
                 p.drawPath(path)
         p.setBrush(Qt.BrushStyle.NoBrush)
-        p.setPen(QPen(QColor(0xEB, 0xEB, 0xEB), 1))
+        p.setPen(QPen(QColor(content.TRANSITION_OUTLINE), 1))
         p.drawRect(r.adjusted(0.5, 0.5, -0.5, -0.5))
         if selected:
             p.setPen(QPen(theme.current().c("accent"), 2))
             p.drawRect(r.adjusted(1, 1, -1, -1))
         if r.width() > 34 and not audio:
             tag = QRectF(r.left() + 2, r.top() + 2, min(r.width() - 4, 80), 13)
-            p.fillRect(tag, QColor(0, 0, 0, 170))
-            p.setPen(QColor(0xD9, 0xD9, 0xD9))
+            p.fillRect(tag, QColor(*content.TAG_SCRIM))
+            p.setPen(QColor(content.TAG_TEXT))
             name = tr(str(x.get("name") or x.get("effect") or ""))
             p.drawText(tag.adjusted(3, 0, -2, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
                        QFontMetrics(p.font()).elidedText(name, Qt.TextElideMode.ElideRight, int(tag.width()) - 5))
@@ -1262,7 +1246,7 @@ class TimelineCanvas(QWidget):
         font.setPixelSize(12)
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
-        p.setPen(QColor("#ffffff"))
+        p.setPen(T.c("text_on_accent"))
         p.drawText(b, Qt.AlignmentFlag.AlignCenter, tr("Open Demo Project"))
         p.restore()
 
@@ -1297,9 +1281,9 @@ class TimelineCanvas(QWidget):
             x = self.x_of(t)
             if x < r.left() - 1 or x > r.right() + 1:
                 continue
-            p.setPen(QPen(QColor("#5ab8f0") if point.get("clean") else QColor("#d9a33a"), 1))
+            p.setPen(QPen(QColor(content.MARK_CLEAN) if point.get("clean") else QColor(content.MARK_WARN), 1))
             p.drawLine(QPointF(x, bottom - 7), QPointF(x, bottom))
-        head = QColor("#3fa36b") if marks.get("in") else QColor("#d9a33a")
+        head = QColor(content.MARK_IN) if marks.get("in") else QColor(content.MARK_WARN)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(head)
         p.drawPolygon(QPolygonF([QPointF(r.left() + 1, bottom - 6), QPointF(r.left() + 7, bottom), QPointF(r.left() + 1, bottom)]))
@@ -1577,7 +1561,7 @@ class TimelineCanvas(QWidget):
         p.fillRect(QRect(0, bottom, self.width(), CAPTION_DIVIDER_H), T.c("app_bg"))
         p.setFont(self.font_small)
         fm = QFontMetrics(self.font_small)
-        white = QColor("#ffffff")
+        white = QColor(content.ON_CONTENT)
         for i, t in enumerate(tracks):
             row = self.caption_row(i)
             lane = QRect(HEADER_W, row.top(), max(0, self.width() - HEADER_W), CAPTION_ROW_H)
@@ -1631,7 +1615,7 @@ class TimelineCanvas(QWidget):
                     p.drawText(body, Qt.AlignmentFlag.AlignVCenter | align,
                                fm.elidedText(text, Qt.TextElideMode.ElideRight, max(0, int(body.width()))))
             if locked:
-                p.fillRect(lane, QColor(0, 0, 0, 70))
+                p.fillRect(lane, QColor(*content.LOCKED_LANE_SCRIM))
             p.restore()
         p.setPen(T.c("separator"))
         p.drawLine(HEADER_W - 1, RULER_H, HEADER_W - 1, bottom)
@@ -1722,7 +1706,7 @@ class TimelineCanvas(QWidget):
                 if c.key in ("patch", "target"):
                     if c.on:
                         p.fillRect(c.rect, accent)
-                        p.setPen(QColor("#ffffff"))
+                        p.setPen(theme.current().c("text_on_accent"))
                     else:
                         p.setPen(QPen(pal.mid().color()))
                         p.drawRect(c.rect.adjusted(0, 0, -1, -1))
@@ -1730,8 +1714,8 @@ class TimelineCanvas(QWidget):
                 else:
                     warn = c.key in ("locked", "muted", "solo") and c.on or c.key == "enabled" and not c.on
                     if warn:
-                        p.fillRect(c.rect, QColor("#c8892b") if c.key != "solo" else QColor("#c8b32b"))
-                    p.setPen(QColor("#ffffff") if warn else (pal.buttonText().color() if c.on else pal.mid().color()))
+                        p.fillRect(c.rect, QColor(content.SWITCH_WARN) if c.key != "solo" else QColor(content.SWITCH_SOLO))
+                    p.setPen(QColor(content.ON_CONTENT) if warn else (pal.buttonText().color() if c.on else pal.mid().color()))
                 if c.key == "voiceover":
                     p.setPen(QColor(VOICEOVER_RED) if c.on else pal.buttonText().color())
                     self._draw_mic(p, c.rect)
@@ -1941,9 +1925,9 @@ class TimelineCanvas(QWidget):
         pts = [QPointF(x, self.volume_line_y(clip, r, x)) for x in (vis.left() + vis.width() * i / n for i in range(n + 1))]
         p.save()
         p.setClipRect(vis)
-        p.setPen(QPen(QColor(0, 0, 0), 1))
+        p.setPen(QPen(QColor(content.OUTLINE_BLACK), 1))
         p.drawPolyline(QPolygonF([q + QPointF(0, 1) for q in pts]))
-        p.setPen(QPen(QColor(255, 255, 255), 1))
+        p.setPen(QPen(QColor(content.ON_CONTENT), 1))
         p.drawPolyline(QPolygonF(pts))
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(VOLUME_KEY)
@@ -2139,7 +2123,7 @@ class TimelineCanvas(QWidget):
         n = max(1, min(4096, math.ceil(vis.width() / 2)))
         keys = lane_keys(lane)
         pts = [QPointF(x, self.lane_y(row, lane, lane_value(lane, self.time_at(x), keys))) for x in (vis.left() + vis.width() * i / n for i in range(n + 1))]
-        p.setPen(QPen(QColor(0, 0, 0), 1))
+        p.setPen(QPen(QColor(content.OUTLINE_BLACK), 1))
         p.drawPolyline(QPolygonF([q + QPointF(0, 1) for q in pts]))
         p.setPen(QPen(LANE_COL, 1.5))
         p.drawPolyline(QPolygonF(pts))
@@ -2153,7 +2137,7 @@ class TimelineCanvas(QWidget):
             if c.x() < vis.left() - 6 or c.x() > vis.right() + 6:
                 continue
             hot = d is not None and d.kind == "laneKey" and (d.volume or {}).get("time") == t and (d.volume or {}).get("track") == row.track_id
-            p.setBrush(QColor(255, 255, 255) if hot else LANE_COL)
+            p.setBrush(QColor(content.ON_CONTENT) if hot else LANE_COL)
             p.drawPolygon(QPolygonF([c + QPointF(0, -4.5), c + QPointF(4.5, 0), c + QPointF(0, 4.5), c + QPointF(-4.5, 0)]))
         p.restore()
 
@@ -2248,14 +2232,14 @@ class TimelineCanvas(QWidget):
             x = self.x_of(t)
             if x < HEADER_W - 6 or x > self.width() + 6:
                 continue
-            p.setPen(QPen(QColor(255, 255, 255, 140), 1))
+            p.setPen(QPen(QColor(*content.THROUGH_EDIT_DASH), 1))
             y = row.top + 2.0
             while y < row.top + row.height - 2:
                 p.drawLine(QPointF(x, y), QPointF(x, min(y + 3.0, row.top + row.height - 2.0)))
                 y += 6.0
             cy = max(row.top + row.height / 2, row.top + 10.0)
-            p.setPen(QPen(QColor(0, 0, 0), 0.5))
-            p.setBrush(QColor(255, 255, 255, 230))
+            p.setPen(QPen(QColor(content.OUTLINE_BLACK), 0.5))
+            p.setBrush(QColor(*content.THROUGH_EDIT_HEAD))
             p.drawPolygon(QPolygonF([QPointF(x - 4, cy - 4), QPointF(x, cy), QPointF(x - 4, cy + 4)]))
             p.drawPolygon(QPolygonF([QPointF(x + 4, cy - 4), QPointF(x + 4, cy + 4), QPointF(x, cy)]))
             p.setBrush(Qt.BrushStyle.NoBrush)

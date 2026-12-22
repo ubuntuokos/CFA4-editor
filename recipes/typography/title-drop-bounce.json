@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "title-drop-bounce",
+  "name": "Title drop and bounce",
+  "category": "typography",
+  "summary": "The title drops from above and bounces to rest.",
+  "tags": [
+    "drop",
+    "bounce"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "start_y",
+      "label": "Start y (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000,
+        "max": 100000,
+        "default": -200.0
+      }
+    },
+    {
+      "name": "end_y",
+      "label": "Resting y (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000,
+        "max": 100000,
+        "default": 540.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "position_y",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "start_y"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_y"
+          },
+          "easing": "bounce"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 31752000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

@@ -122,7 +122,7 @@ pub fn read_sources(scene: Option<&str>, values: Vec<serde_json::Value>) -> (Vec
 }
 
 /// The `type` names of [`SourceKind`].
-const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera"];
+const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera", "screen"];
 
 fn tolerant_sources<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<StudioSource>, D::Error> {
     let values = Vec::<serde_json::Value>::deserialize(d)?;
@@ -184,12 +184,47 @@ pub enum SourceKind {
         #[serde(default)]
         fps: u32,
     },
+    /// A screen or a window (S2d): the XDG desktop portal's ScreenCast asks the person what to
+    /// share (the system's own dialog, not CFA4's), `target` says what it offers. The permission
+    /// token the portal gives back is not here: the engine keeps it in the user's keyring (D-S2-3).
+    Screen {
+        #[serde(default)]
+        target: ScreenTarget,
+        /// Whether the mouse pointer is in the picture.
+        #[serde(default)]
+        cursor: bool,
+    },
     /// "What the computer plays" (S2b): the monitor of the output device `device` (a PulseAudio
     /// monitor source name; empty: the default output). Shows no picture.
     AudioOutput {
         #[serde(default)]
         device: String,
     },
+}
+
+/// What a screen source offers to share.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ScreenTarget {
+    /// A whole monitor.
+    Monitor,
+    /// One window.
+    Window,
+    /// The person picks either.
+    #[default]
+    Either,
+}
+
+impl ScreenTarget {
+    /// Parses `monitor`, `window` or `either`.
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "monitor" => Some(Self::Monitor),
+            "window" => Some(Self::Window),
+            "either" => Some(Self::Either),
+            _ => None,
+        }
+    }
 }
 
 fn default_font() -> String {
@@ -216,6 +251,7 @@ impl SourceKind {
             SourceKind::AudioInput { .. } => "audioInput",
             SourceKind::AudioOutput { .. } => "audioOutput",
             SourceKind::Camera { .. } => "camera",
+            SourceKind::Screen { .. } => "screen",
         }
     }
 
@@ -299,7 +335,7 @@ impl StudioSource {
                     return None;
                 }
             }
-            SourceKind::LiveGraphics {} => {}
+            SourceKind::LiveGraphics {} | SourceKind::Screen { .. } => {}
             SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => {
                 if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
                     return None;
@@ -476,6 +512,17 @@ mod tests {
         let (_, skipped) = read_sources(Some("S"), vec![long, serde_json::json!(42)]);
         assert!(skipped[0].len() < 1000, "{}", skipped[0].len());
         assert!(skipped[1].starts_with(r#"source "" in scene "S": it cannot be read"#), "{}", skipped[1]);
+    }
+
+    #[test]
+    fn screens_have_a_target_and_a_cursor() {
+        let k = SourceKind::Screen { target: ScreenTarget::Window, cursor: true };
+        assert_eq!(serde_json::to_string(&k).expect("json"), r#"{"type":"screen","target":"window","cursor":true}"#);
+        let back: SourceKind = serde_json::from_str(r#"{"type":"screen"}"#).expect("defaults");
+        assert_eq!(back, SourceKind::Screen { target: ScreenTarget::Either, cursor: false });
+        assert_eq!(ScreenTarget::parse("monitor"), Some(ScreenTarget::Monitor));
+        assert_eq!(ScreenTarget::parse("desktop"), None);
+        assert_eq!(k.type_name(), "screen");
     }
 
     #[test]

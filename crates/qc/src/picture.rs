@@ -37,7 +37,7 @@ const GAP: usize = 4;
 const BACKGROUND: [u8; 4] = [24, 24, 24, 255];
 
 /// A run of black pictures, in presentation order.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct BlackRun {
     pub first: u64,
     pub frames: u64,
@@ -52,7 +52,7 @@ pub const COMB_PICTURE: f64 = 0.005;
 /// that counts as combing at one pixel.
 const COMB_STEP: i16 = 24;
 /// A run of identical pictures (a frozen picture), in presentation order.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FrozenRun {
     pub first: u64,
     pub frames: u64,
@@ -61,8 +61,9 @@ pub struct FrozenRun {
 }
 
 /// The contact sheet: a PNG and the frames on it, in reading order.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct ContactSheet {
+    #[serde(with = "crate::checkpoint::hex")]
     pub png: Vec<u8>,
     pub width: u32,
     pub height: u32,
@@ -71,7 +72,7 @@ pub struct ContactSheet {
 }
 
 /// What the picture analysis found.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub struct PictureFacts {
     pub analysed: u64,
     pub luma_samples: u64,
@@ -99,6 +100,10 @@ pub struct PictureFacts {
     /// Frozen runs (at most [`crate::inspect::MAX_KEPT`]; `frozen_runs_total` counts all).
     pub frozen_runs: Vec<FrozenRun>,
     pub frozen_runs_total: u64,
+    /// Flash pre-screen (see [`crate::flash`]): flashes counted and the stretches with too many.
+    pub flash_total: u64,
+    pub flash_runs: Vec<crate::flash::FlashRun>,
+    pub flash_runs_total: u64,
     pub full_range: bool,
     pub bits: u32,
     pub sheet: Option<ContactSheet>,
@@ -196,6 +201,17 @@ fn signature(f: &VideoFrame) -> Vec<u8> {
     out
 }
 
+/// Mean relative luminance (0..1, display gamma 2.4 undone) of a signature of 8-bit luma codes.
+/// `bits` is the source depth (the signature is 8-bit either way); limited range puts black at 16.
+fn relative_luminance(sig: &[u8], full: bool, _bits: u32) -> f64 {
+    if sig.is_empty() {
+        return 0.0;
+    }
+    let (lo, span) = if full { (0.0, 255.0) } else { (16.0, 219.0) };
+    let sum: f64 = sig.iter().map(|y| ((f64::from(*y) - lo) / span).clamp(0.0, 1.0).powf(2.4)).sum();
+    sum / sig.len() as f64
+}
+
 /// Mean absolute difference of two signatures; `None` when they cannot be compared.
 fn signature_diff(a: &[u8], b: &[u8]) -> Option<f64> {
     if a.is_empty() || a.len() != b.len() {
@@ -287,6 +303,7 @@ pub(crate) struct PictureAnalyzer {
     /// The previous picture's signature and time (None after a black picture).
     prev: Option<(Vec<u8>, Option<f64>)>,
     frozen: Option<FrozenRun>,
+    flash: crate::flash::FlashTracker,
 }
 
 impl PictureAnalyzer {
@@ -295,7 +312,16 @@ impl PictureAnalyzer {
         let n = expected as u64;
         let k = SHEET_FRAMES as u64;
         let pick = if n <= k { (0..n).collect() } else { (0..k).map(|i| i * (n - 1) / (k - 1)).collect() };
-        PictureAnalyzer { facts: PictureFacts::default(), pick, thumbs: Vec::new(), run: None, last_ms: None, prev: None, frozen: None }
+        PictureAnalyzer {
+            facts: PictureFacts::default(),
+            pick,
+            thumbs: Vec::new(),
+            run: None,
+            last_ms: None,
+            prev: None,
+            frozen: None,
+            flash: crate::flash::FlashTracker::default(),
+        }
     }
 
     /// Analyse picture `index` (presentation order), shown at `ms`.
@@ -343,7 +369,9 @@ impl PictureAnalyzer {
         if f.layout.field_order.is_interlaced() {
             self.facts.declared_interlaced = self.facts.declared_interlaced.saturating_add(1);
         }
-        self.track_frozen(f, index, ms, black);
+        let sig = signature(f);
+        self.flash.push(index, ms, relative_luminance(&sig, full, bits));
+        self.track_frozen(&sig, index, ms, black);
         self.last_ms = ms;
         if self.pick.binary_search(&index).is_ok()
             && let Some((rgba, w, h)) = thumbnail(f)
@@ -353,21 +381,20 @@ impl PictureAnalyzer {
     }
 
     /// Extend or close the frozen run: this picture against the one before.
-    fn track_frozen(&mut self, f: &VideoFrame, index: u64, ms: Option<f64>, black: bool) {
+    fn track_frozen(&mut self, sig: &[u8], index: u64, ms: Option<f64>, black: bool) {
         if black {
             self.close_frozen(ms);
             self.prev = None;
             return;
         }
-        let sig = signature(f);
-        let same = self.prev.as_ref().and_then(|(p, _)| signature_diff(p, &sig)).is_some_and(|d| d <= FROZEN_DIFF);
+        let same = self.prev.as_ref().and_then(|(p, _)| signature_diff(p, sig)).is_some_and(|d| d <= FROZEN_DIFF);
         if same {
             let start = self.prev.as_ref().and_then(|p| p.1);
             let r = self.frozen.get_or_insert(FrozenRun { first: index.saturating_sub(1), frames: 1, start_ms: start, end_ms: None });
             r.frames = r.frames.saturating_add(1);
         } else {
             self.close_frozen(ms);
-            self.prev = Some((sig, ms));
+            self.prev = Some((sig.to_vec(), ms));
         }
     }
 
@@ -402,6 +429,10 @@ impl PictureAnalyzer {
     pub(crate) fn finish(mut self, end_ms: Option<f64>) -> PictureFacts {
         self.close_run(end_ms.or(self.last_ms));
         self.close_frozen(end_ms.or(self.last_ms));
+        let fl = std::mem::take(&mut self.flash).finish();
+        self.facts.flash_total = fl.flash_total;
+        self.facts.flash_runs_total = fl.runs_total;
+        self.facts.flash_runs = fl.runs;
         if self.thumbs.is_empty() {
             self.facts.sheet_error = Some("no picture could be turned into a thumbnail".into());
         } else {
@@ -452,6 +483,15 @@ pub fn black_findings(runs: &[BlackRun]) -> Findings {
     let mut f = Findings::default();
     for r in runs {
         f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} black picture(s)", r.frames) });
+    }
+    f
+}
+
+/// Flash stretches as findings: where they start and how many flashes fall in one second.
+pub fn flash_findings(runs: &[crate::flash::FlashRun]) -> Findings {
+    let mut f = Findings::default();
+    for r in runs {
+        f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} flashes within one second", r.flashes) });
     }
     f
 }

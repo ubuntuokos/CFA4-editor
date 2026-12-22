@@ -4204,6 +4204,16 @@
 	Clear Legibility Markers	Видалити маркери читабельності
 	Text legibility: no problems found	Читабельність тексту: проблем не знайдено
 	Text legibility: {count} problems marked on the timeline (orange markers)	Читабельність тексту: проблем позначено на таймлайні: {count} (помаранчеві маркери)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Вертикальне прокручування синхронізації
+	Rolls per Second	Прокручувань за секунду
+	Bar Height	Висота синхросмуги
+	Tear	Розрив
+	TV Reception	Телеприйом
+	Ghost Offset	Зсув двоїння
+	Ghost Strength	Сила двоїння
+	Interference	Перешкоди
+	Old TV	Старий телевізор
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Зниження розрядності
 	Bits per Channel	Біт на канал
@@ -4234,6 +4244,17 @@
 	Tiles	Плитки
 	Band Direction	Напрям смуг
 	Jitter Direction	Напрям тремтіння
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Стрибок кадру
+	Jumps per Second	Стрибків за секунду
+	Wave Jitter	Хвилясте тремтіння
+	Line Block	Блоки рядків
+	Band Height	Висота смуги
+	Analog Noise	Аналоговий шум
+	Digital Stripe	Цифрова смуга
+	Density	Щільність
+	Stripe Height	Висота цифрової смуги
+	Color Intensity	Інтенсивність кольору
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Півтон
 	Dither	Дизеринг
@@ -4630,6 +4651,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	сторінка {page}: у графічному шаблоні “{template}” немає поля для всього тексту блоку; решту пропущено
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	сторінка {page}: поле шаблону “{control}” → “{part}” не використовується (немає такого текстового елемента або це не заголовок, основний текст чи підпис)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	сторінка {page}: на сторінках заголовка, початкових титрів, розділу та плашки зображення пропускаються
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Біткрашер
+	Stutter	Заїкання
+	Downsample	Зниження частоти дискретизації
+	Period	Період
+	Slice Length	Довжина фрагмента
+	Probability	Ймовірність
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоколір
 	Auto Contrast	Автоконтраст
@@ -4639,6 +4667,9 @@
 	Black Clip	Відсікання чорного
 	White Clip	Відсікання білого
 	Snap Neutral Midtones	Нейтральні середні тони
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Зсув униз
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Зсуває зображення 2,39:1 з чорними смугами до нижнього краю кадру: обидві чорні смуги згори, є місце для субтитрів
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	«Картинка в картинці» 35% ліворуч угорі
 	Picture-in-picture: 35 % scale in the upper left	«Картинка в картинці»: масштаб 35 % у лівому верхньому куті
@@ -4650,6 +4681,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Розділений екран: середня половина зображення заповнює ліву половину кадру
 	Split Screen Right	Розділений екран праворуч
 	Split screen: the middle half of the picture fills the right half of the frame	Розділений екран: середня половина зображення заповнює праву половину кадру
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Дуотон
+	Gradient Map	Карта градієнта
+	Night Vision	Нічне бачення
+	Midtone Color	Колір середніх тонів
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Сила рядків
@@ -4676,6 +4712,13 @@
 	Lower Threshold	Нижній поріг
 	Upper Threshold	Верхній поріг
 	Ascending	За зростанням
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Зіркові промені
+	Diffraction	Дифракція
+	Light Trails	Світлові сліди
+	Trail Length	Довжина сліду
+	Neon	Неон
+	Hue Drift	Дрейф відтінку
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Часове шумозаглушення
 	Frames Each Side	Кадрів з кожного боку
@@ -4823,6 +4866,11 @@
 	24-bit	24 біт
 	32-bit float	32 біт з рухомою комою
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Глітч-ривок
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Адаптивна різкість
+	Limit	Обмеження
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Залишок
@@ -4831,6 +4879,19 @@
 	Encode Resolution	Роздільність кодування
 	Half	Половина
 	Quarter	Чверть
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Швидкий збій
+	Kaleidoscope Mirror	Калейдоскопне дзеркало
+	Glitch Amount	Сила збою
+	Channel Shift	Зсув каналів
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Тональне відображення
+	Source Peak	Пік джерела
+	Hue Preservation	Збереження відтінку
+	Highlight Desaturation	Знебарвлення світлих тонів
+	BT.2390	BT.2390
+	ACES Filmic	ACES кінематографічний
+	Soft Filmic	М'який кінематографічний
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-розквіт
 	Start Time (seconds)	Час початку (секунди)
@@ -5195,6 +5256,8 @@
 	DVD menu	Меню DVD
 	Menu title	Назва меню
 	Chapter menu	Меню розділів
+	DVD subtitles	Субтитри DVD
+	Subtitle language (en)	Мова субтитрів (en)
 	System	Система
 	Locations	Розташування
 	External Programs	Зовнішні програми
@@ -5761,6 +5824,8 @@
 	Quality tuning	Налаштування якості
 	Lookahead	Випереджальний аналіз
 	Unidirectional B-frames	Односпрямовані B-кадри
+	Hierarchical B-frames	Ієрархічні B-кадри
+	Temporal filter	Часовий фільтр
 	High quality	Висока якість
 	Ultra high quality	Надвисока якість
 	Headphone monitor	Моніторинг у навушниках
@@ -5870,3 +5935,398 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP відтворюється через кінотеатральні гучномовці: DCP-o-matic отримує мікс для гучномовців.
 # F10-C19b: media layer
 	New Media Layer	Новий медіашар
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-миша
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Усі стани
+	All types	Усі типи
+	All vendors	Усі виробники
+	Best effort	Наскільки можливо
+	Blocked: see the reason above.	Заблоковано: див. причину вище.
+	Blocked: {reason}	Заблоковано: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Сумісність
+	Connection	З’єднання
+	Control surface	Пульт керування
+	Controller Devices	Пристрої керування
+	Controller Devices…	Пристрої керування…
+	Dial / key pad	Диск / клавішна панель
+	In use by another program	Використовується іншою програмою
+	Indirect (system driver)	Опосередковано (системний драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Клавішна панель з РК-дисплеєм
+	Last test	Останній тест
+	Loading the device catalogue…	Завантаження каталогу пристроїв…
+	Model dependent	Залежить від моделі
+	Network controller	Мережевий контролер
+	No feature is listed for this model yet.	Для цієї моделі функції ще не вказано.
+	No hardware test report yet.	Звіту про апаратний тест ще немає.
+	Only part of it is verified by a hardware test report.	Лише частину підтверджено звітом про апаратний тест.
+	Partial	Частково
+	Partially verified	Частково підтверджено
+	Pedal	Педаль
+	Phase	Етап
+	Planned	Заплановано
+	Re-verification needed: the report is for another adapter version.	Потрібна повторна перевірка: звіт стосується іншої версії адаптера.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Лише читання: усі пристрої, які CFA4 планує або підтримує, підключені чи ні. Стан обчислюється зі звітів про апаратні тести.
+	Reason	Причина
+	Search by name…	Пошук за назвою…
+	Status: {status} · Goal: {goal}	Стан: {status} · Мета: {goal}
+	The adapter does not offer this feature.	Адаптер не надає цієї функції.
+	The device catalogue could not be read: {error}	Не вдалося прочитати каталог пристроїв: {error}
+	This engine does not offer the device catalogue.	Цей рушій не надає каталогу пристроїв.
+	USB	USB
+	Unavailable	Недоступно
+	Unsupported	Не підтримується
+	Verified	Підтверджено
+	Verified with firmware {firmware}.	Підтверджено з прошивкою {firmware}.
+	Virtual device	Віртуальний пристрій
+	none yet	ще немає
+	{shown} of {total} device(s)	{shown} із {total} пристроїв
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Ланцюжки сертифікатів
+	Signer	Підписувач
+	Intermediate	Проміжний
+	Root	Кореневий
+	Valid until	Дійсний до
+	Thumbprint	Відбиток
+	Edit rate	Частота монтажу
+	Aspect ratio	Співвідношення сторін
+	Encrypted	Зашифровано
+	Signature verifies	Підпис дійсний
+	Signature does not verify: {error}	Підпис недійсний: {error}
+	Chain problem: {error}	Проблема в ланцюжку: {error}
+	Issuer	Видавець
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Середовище виведення
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Експериментально, лише для фахівців. Це запускає на цьому комп'ютері локальний сторонній рушій виведення. Використовуйте його, лише якщо розумієте, що це означає для пам'яті, місця на диску та безпеки.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Стан: не встановлено. Середовище вимкнено, і поки що його не можна ввімкнути звідси.
+	Enable the local inference runtime	Увімкнути локальне середовище виведення
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Експериментально, не перевірено: генерація тексту, чат, розуміння зображень, структуроване вилучення.
+	Not available: embeddings, audio and video.	Недоступно: вбудовування, звук і відео.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Рушій працює як окремий процес, доступний на цьому комп'ютері лише цьому застосунку. Під час роботи він не має доступу до мережі, не надсилає телеметрію й не завантажує моделі. Використовуються лише файли моделей, які ви надали самі.
+	Models are managed in the Model Manager, not here.	Моделями керують у Менеджері моделей, а не тут.
+# F10-C19c: layer groups
+	Stagger	Почерговість
+	Choose…	Вибрати…
+	File:	Файл:
+	Item:	Елемент:
+	Importing…	Імпорт…
+	Import External File	Імпортувати зовнішній файл
+	Import External File…	Імпортувати зовнішній файл…
+	Show origins	Показати джерела
+	HLS ABR ladder	Драбина HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Драбина HTTP Live Streaming: H.264 у 1080p, 720p, 480p і 360p (6, 3, 1,5 і 0,8 Мбіт/с), AAC 160 кбіт/с, сегменти по 6 секунд; версії вищі за послідовність пропускаються
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Екран для повноекранного відтворення
+	Warn when free space is below	Попереджати, коли вільно менше ніж
+	When a camera card is inserted	Коли вставлено картку камери
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Білий, з обведенням
+	White on a dark box	Білий на темній плашці
+	Yellow, outlined	Жовтий, з обведенням
+	Make Captions	Створити субтитри
+	Transcribing…	Розшифрування…
+	{count} captions	Субтитрів: {count}
+	No captions yet	Субтитрів ще немає
+	Make Quick Clip Captions	Створити субтитри швидкого кліпу
+	Quick Clip Caption Style	Стиль субтитрів швидкого кліпу
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Прискорення AMD: доступне з цим GPU (експериментально)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Прискорення AMD: лише CPU (середовище виконання ROCm непридатне)
+	ROCm runtime: {version}	Середовище виконання ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Стан: не встановлено. Середовище виконання вимкнено.
+	Status: installed and off.	Стан: встановлено й вимкнено.
+	Status: running.	Стан: працює.
+	I understand the warning above and want to use the runtime.	Я розумію попередження вище й хочу використовувати середовище виконання.
+	No sound folder	Немає теки зі звуками
+	Search sounds	Пошук звуків
+	Place at playhead	Розмістити на покажчику відтворення
+	{n} sounds loaded.	Завантажено звуків: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Відхилено звуків: {n} (перший: {id}: {reason}).
+	{n} sounds	Звуків: {n}
+	Licence: {spdx}	Ліцензія: {spdx}
+	Source: {source}	Джерело: {source}
+	Credit: {credit}	Зазначення авторства: {credit}
+	Sound Effects	Звукові ефекти
+	No style folder	Немає теки зі стилями
+	No style	Без стилю
+	Open styles…	Відкрити стилі…
+	{n} styles loaded.	Завантажено стилів: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Відхилено стилів: {n} (перший: {folder}: {message}).
+	Roles: {roles}	Ролі: {roles}
+	Stream Copy	Копіювання потоку
+	Stream Copy failed.	Не вдалося скопіювати потік.
+	Bit-exact	Побітово точно
+	Compatible	Сумісно
+	MPEG-TS profile	Профіль MPEG-TS
+	Preserve	Зберегти
+	Verify	Перевірити
+	Copying…	Копіювання…
+	Cancelling…	Скасування…
+	Guarantee	Гарантія
+	Multiplex	Мультиплекс
+	Service name	Назва служби
+	Service provider	Постачальник служби
+	Timestamps	Мітки часу
+	HSL Qualifier	Кваліфікатор HSL
+	Lightness Min	Мінімальна яскравість
+	Lightness Max	Максимальна яскравість
+	Keep Selection	Зберегти виділення
+	Remove Selection	Прибрати виділення
+	Matte View	Вигляд мата
+	Allow this external request?	Дозволити цей зовнішній запит?
+	Provider	Постачальник
+	Purpose	Мета
+	Address called	Адреса виклику
+	Host	Хост
+	Leaves this computer	Залишає цей комп’ютер
+	Size limit	Обмеження розміру
+	Size reported	Заявлений розмір
+	Terms	Умови
+	Target	Призначення
+	Only project metadata	Лише метадані проєкту
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадані (oEmbed)
+	Size check	Перевірка розміру
+	I allow this one request	Дозволяю цей один запит
+	Approval is not connected yet; nothing is sent.	Підтвердження ще не підключено; нічого не надсилається.
+	The called address, with the video address inside it	Адреса виклику з адресою відео всередині
+	This computer's IP address	IP-адреса цього комп’ютера
+	The program name (User-Agent: CFA4)	Назва програми (User-Agent: CFA4)
+	Object View	Вигляд об’єктів
+	{objects} objects, {beds} bed channels	{objects} об’єктів, {beds} каналів беда
+	Mask Reveal	Проявлення за маскою
+	Start Size	Початковий розмір
+	Expansion	Розширення
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Об’єкт
+	Saliency	Помітність
+	Face	Обличчя
+	Largest	Найбільше
+	Leftmost	Крайнє ліворуч
+	Rightmost	Крайнє праворуч
+	Custom Aspect	Власне співвідношення сторін
+	Quick Clip Split Screen	Розділений екран швидкого кліпу
+	Follow faces	Стежити за обличчями
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автокадрування тримає в кадрі обличчя, а не найжвавішу ділянку
+	Top and bottom	Згори й знизу
+	Split Screen	Розділений екран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Двоє співрозмовників у двох половинах: вибраний кліп (загальний план двох) або кліп під курсором відтворення
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	У цій збірці немає розпізнавання облич: автокадрування стежить за найжвавішою ділянкою
+	Face model	Модель облич
+	Download the face model	Завантажити модель облич
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Модель облич ({kb} КБ, {licence}) не завантажено: прочитайте ліцензію, прийміть її та завантажте модель.
+	Downloading the face model…	Завантаження моделі облич…
+	The face model was downloaded.	Модель облич завантажено.
+	Channel Matte	Канальна маска
+	Matte Channel	Канал маски
+	Displacement Map	Карта зсуву
+	Map	Карта
+	Horizontal Channel	Горизонтальний канал
+	Vertical Channel	Вертикальний канал
+	Edges	Краї
+	Clamp	Обмежити
+	Wrap	Обернути
+	Transparent	Прозорий
+	Template tracker	Трекер за шаблоном
+	Production Board	Дошка виробництва
+	Ready for approval	Готово до затвердження
+	Not ready for approval: {reason}	Не готово до затвердження: {reason}
+	Blur Type	Тип розмиття
+	Blur Center	Центр розмиття
+	Best	Найкраща
+	Text Reveal	Проявлення через текст
+	Bold	Жирний
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	близько до тривалості
+	whole sentences	цілі речення
+	few pauses	мало пауз
+	lively	жваво
+	keywords	ключові слова
+	Keywords (optional)	Ключові слова (необов’язково)
+	Find Clips	Знайти кліпи
+	Find stretches of this length in what is said (transcribes the clip first)	Шукає фрагменти такої тривалості в сказаному (спершу розшифровує кліп)
+	Clip Suggestions	Пропозиції кліпів
+	Play	Відтворити
+	Use This Clip	Використати цей кліп
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Залишити лише цей фрагмент швидкого кліпу (Скасування поверне решту)
+	{count} suggestions	Пропозицій: {count}
+	No stretch of this length was found: try another length	Фрагмент такої тривалості не знайдено: спробуйте іншу тривалість
+	Looking for clips…	Пошук кліпів…
+	Clip kept. Undo brings the whole video back.	Кліп залишено. Скасування поверне все відео.
+	The clip changed: find clips again	Кліп змінився: знайдіть кліпи знову
+	Suggest Quick Clips	Запропонувати швидкі кліпи
+	Use Clip Suggestion	Використати запропонований кліп
+	Debugging	Налагодження
+	Information	Інформація
+	Log level	Рівень журналу
+	Logs and Diagnostics	Журнали та діагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Рушій записує журнал у теку Logs каталогу даних, по одному файлу на день, зберігається 14 днів. Змінна середовища RUST_LOG, якщо її задано, перевизначає цей рівень.
+	Expressions…	Вирази…
+	Functions:	Функції:
+	Run on a volume…	Виконати на об’ємі…
+	This machine trusts this source.	Цей комп’ютер довіряє цьому джерелу.
+	This machine does not trust this source yet: it cannot be run here.	Цей комп’ютер ще не довіряє цьому джерелу: тут його не можна запустити.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Пакет записано: {path} ({files} файлів). CFA4 нікуди його не надсилає.
+	CFA4 editor	Редактор CFA4
+	Collecting…	Збирання…
+	Component	Компонент
+	Copied.	Скопійовано.
+	Create Diagnostics Bundle…	Створити діагностичний пакет…
+	Log folder: {path}	Тека журналів: {path}
+	Open Log Folder	Відкрити теку журналів
+	The bundle could not be written: {message}	Не вдалося записати пакет: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Версії програм і бібліотек, на яких працює цей CFA4. Скопіюйте їх у повідомлення про помилку.
+	Versions	Версії
+	not found on this computer	не знайдено на цьому комп'ютері
+	not known	невідома
+	not part of this build	не входить до цієї збірки
+	Box Blur	Прямокутне розмиття
+	Blur Radius	Радіус розмиття
+	Iterations	Ітерації
+	Fractal Noise	Фрактальний шум
+	Fractal	Фрактальний
+	Gate	Шлюз
+	Measure Production	Вимірювання виробництва
+	Layer	Шар
+	Lock	Блокування
+	Needs review	Потрібна перевірка
+	Needs fix	Потрібне виправлення
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Шаблон за зразком…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Плани й долі відео стають каркасом; потім вставте в кожен план своє зображення
+	Replace Shot…	Замінити план…
+	The chosen shot takes your picture and keeps its place and length	Вибраний план отримує ваше зображення і зберігає місце й тривалість
+	Finding the reference's shots…	Пошук планів зразка…
+	{count} shots found: choose a shot, then Replace Shot…	Знайдено планів: {count}; виберіть план, потім Замінити план…
+	Quick Clip Template from Reference…	Шаблон швидкого кліпу за зразком…
+	Replace Quick Clip Shot…	Замінити план швидкого кліпу…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	сторінка {page}: перехід “{name}” не має параметра “{param}”; його пропущено
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	сторінка {page}: перехід “{name}”: “{param}” не може бути “{value}”; лишається типове значення
+	page {page}: transition “{name}”: only the first {count} parameters are read	сторінка {page}: перехід “{name}”: читаються лише перші {count} параметрів
+	Conversion	Перетворення
+	Mirror Edges	Відображати краї
+	Motion Tile	Рухома плитка
+	Output Height	Висота виводу
+	Output Width	Ширина виводу
+	Polar Coordinates	Полярні координати
+	Polar to Rectangular	З полярних у прямокутні
+	Rectangular to Polar	З прямокутних у полярні
+	Tile Center	Центр плитки
+	Tile Height	Висота плитки
+	Tile Width	Ширина плитки
+	Set Caption Style/Layer/Review/Lock	Задати стиль/шар/перевірку/блокування субтитру
+	Time Displacement	Часове зміщення
+	Max Displacement (seconds)	Максимальне зміщення (секунди)
+	Mask feather	Розтушовка маски
+	Mask opacity	Непрозорість маски
+	Mask expansion	Розширення маски
+	Background Blur	Розмиття тла
+	Matte Layer	Шар маски
+	Matte From	Маска з
+	Matte Feather	М'якість краю маски
+	Stretch Matte to Fit	Розтягнути маску за розміром
+	Invert Matte	Інвертувати маску
+	Ripple	Брижі
+	Ripple Center	Центр брижів
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Створення коротких відео
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Створення короткого вертикального відео в одному вікні у швидкому режимі редактора CFA4 Qt
+	DIF stream	потік DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Захистити паролем
+	Repeat the password	Повторіть пароль
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Забутий пароль відновити неможливо. Захищений файл відкриває лише CFA4.
+	Short password: use at least 12 characters.	Короткий пароль: використовуйте щонайменше 12 символів.
+	Enter a password.	Введіть пароль.
+	The passwords do not match.	Паролі не збігаються.
+	Import pack…	Імпортувати пакет…
+	Open a recipe folder first; the pack is unpacked into it.	Спершу відкрийте теку рецептів: пакет буде розпаковано в неї.
+	{n} files unpacked into {dest}.	Файлів розпаковано: {n}, тека {dest}.
+	Background Replace	Заміна тла
+	Replacement Layer	Шар заміни
+	ADM file:	Файл ADM:
+	Choose an output file other than the source.	Виберіть вихідний файл, відмінний від джерела.
+	Choose two different tracks.	Виберіть дві різні доріжки.
+	First track:	Перша доріжка:
+	Objects (track: UID, format, pack):	Об’єкти (доріжка: UID, формат, пакет):
+	Output file:	Вихідний файл:
+	Second track:	Друга доріжка:
+	Swap ADM Tracks	Поміняти доріжки ADM
+	Swap ADM Tracks…	Поміняти доріжки ADM…
+	Swapped ({n} objects moved): {file}	Замінено (переміщено об’єктів: {n}): {file}
+	{n} tracks, {m} objects	Доріжок: {n}, об’єктів: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитри додаються до активної секвенції. Файл транскрипції або oEmbed потребує елемент.
+	Imported ({provider}).	Імпортовано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (елемент {item}): {provider}, ревізія {revision}, {file}
+	Add to selection	Додати до виділення
+	Area selection	Виділення області
+	Combination	Комбінація
+	Deselect	Зняти виділення
+	Multi-button gesture	Багатокнопковий жест
+	On release	При відпусканні
+	Rocker	Гойдалка
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо вліво
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вгору
+	after {gesture}	після {gesture}
+	area	область
+	gesture	жест
+	rocker	гойдалка
+	selection	виділення
+	Goal	Мета
+	(start of the plan)	(початок плану)
+	3D (ST 429-10)	Стереоскопічне 3D (ST 429-10)
+	Acceptance criteria	Критерії приймання
+	Add to favourites	Додати до обраного
+	Agent	Агент
+	All motion	Усі рухи
+	All origins	Усі джерела
+	All recipes	Усі рецепти
+	Anchor X	Опорна точка X
+	Anchor Y	Опорна точка Y
+	Apply Effect	Застосувати ефект
+	Caution	Обережно
+	Certificates	Сертифікати
+	Changes requested	Потрібні зміни
+	Completed	Завершено
+	Content hash: {hash}	Хеш вмісту: {hash}
+	Dependencies	Залежності
+	Exclusions	Винятки
+	Executing	Виконується
+	Execution authorized	Виконання дозволено
+	Expected output	Очікуваний результат
+	Favourites	Обране
+	HTML (shown as text, not run):	HTML (показано як текст, не виконується):
+	Import Report	Звіт про імпорт
+	Important	Важливо
+	Imported	Імпортовані
+	Mine	Мої
+	Motion blur	Розмиття в русі
+	Motion blur angle	Кут розмиття в русі
+	No plans yet.	Планів ще немає.
+	Not carried into the exported file:	Не перенесено до експортованого файлу:
+	Nothing was changed: the clip keeps its keyframes.	Нічого не змінено: кліп зберігає свої ключові кадри.
+	Own	Власні
+	Plan Review	Огляд плану
+	Plan scope	Обсяг плану
+	Plans are not available: {why}	Плани недоступні: {why}
+	Recently used	Нещодавно використані
+	Remove from favourites	Вилучити з обраного
+	Replace keyframes	Замінити ключові кадри
+	Risks	Ризики
+	Session	Сеанс
+	Show report	Показати звіт
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Кліп уже має ключові кадри там, де анімує цей рецепт. Замінити їх кадрами рецепта? Одне «Скасувати» поверне їх.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Результат не ідентичний виводу вихідної програми: {unsupported} елементів не імпортовано, а {converted} перетворено наближено.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	У цьому проєкті немає 3D-ресурсів. Імпортуйте файл glTF, GLB, OBJ або STL.
+	Tip	Порада
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
+	{n} plans	{n} планів

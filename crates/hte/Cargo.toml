@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-hte"
+description = "CFA4 Hungarian Translation Engine core (HTE-001 P1): modell-independent translation interface, request validation and the orchestrator's engine selection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+unicode-normalization = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

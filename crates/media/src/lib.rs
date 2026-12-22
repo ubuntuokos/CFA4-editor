@@ -9,6 +9,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod adm;
 pub mod aea;
 pub mod animated;
 mod animated_webp;
@@ -19,6 +20,7 @@ pub mod cache;
 pub mod cancel;
 pub mod digits;
 pub mod dpx;
+pub mod encrypted;
 pub mod fallback;
 pub mod generators;
 pub mod oma;
@@ -58,6 +60,10 @@ pub enum MediaError {
     /// The request was cancelled (see [`cancel`]).
     #[error("cancelled")]
     Cancelled,
+    /// The time asked for is past what a growing file holds so far (a recording still running):
+    /// a controlled "not yet", neither a broken file nor a picture to invent (`cfa4-ingest`).
+    #[error("not yet recorded: {0}")]
+    NotYet(String),
 }
 
 pub type Result<T> = std::result::Result<T, MediaError>;
@@ -373,6 +379,9 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
 /// Open a file from disk (native only).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn open_path(path: &Path, extra: &[Opener]) -> Result<SharedSource> {
+    if encrypted::has_extension(path) {
+        return Err(encrypted::protected_file_refusal(path));
+    }
     let bytes = std::fs::read(path).map_err(|e| MediaError::Io(format!("{}: {e}", path.display())))?;
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     open_with_fallback(path, open_bytes(&name, bytes.into(), extra))

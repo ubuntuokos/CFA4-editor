@@ -51,9 +51,11 @@ finish-args:
   - --filesystem=/media
   - --filesystem=/run/media
   - --filesystem=/mnt
-  # Deliberately not granted: network (the optional --control server listens on 127.0.0.1 in
-  # the sandbox; `flatpak override --user --share=network io.github.ubuntuokos.cfa4` exposes it
-  # to host agents) and host-wide filesystem access.
+  # Network access for the opt-in, sandboxed cfa4-fetch external-source / model downloader
+  # (owner decision 2026-12-21; external network requests stay off by default and require
+  # explicit user opt-in and per-request approval).
+  - --share=network
+  # Deliberately not granted: host-wide filesystem access.
 build-options:
   append-path: /usr/lib/sdk/rust-stable/bin
 modules:
@@ -93,8 +95,9 @@ modules:
         CARGO_NET_OFFLINE: 'true'
     build-commands:
       - test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64
-      # whisper: speech-to-text as in the release packages (gaps.md G19); the model is downloaded by the user
-      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper
+      # whisper: speech-to-text, face: face detection, as in the release packages (gaps.md G19, Quick Clip F2);
+      # the models are downloaded by the user
+      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face
       - cargo --offline build --release --locked -p cfa4-fetch
       # `cfa4` starts the Qt GUI, as in the release packages (Q4.3)
       - install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4
@@ -118,6 +121,8 @@ modules:
       - mkdir -p /app/lib/cfa4/python/cfa4_qt/credits && cp contributors/contributors.json contributors/people.toml /app/lib/cfa4/python/cfa4_qt/credits/
       - python3 packaging/linux/stage-pyside6.py --wheels pyside6-wheels --licences gnu-licences --dest /app/lib/cfa4/pyside6 --doc /app/share/doc/cfa4/pyside6
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
+      # the mpv playback shaders with their README, as in package.sh (CFA4-SHADERS-001 Z1)
+      - install -d /app/share/cfa4/mpv-shaders && install -m644 packaging/mpv-shaders/*.glsl packaging/mpv-shaders/README.md /app/share/cfa4/mpv-shaders/
       - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);

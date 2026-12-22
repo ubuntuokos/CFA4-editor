@@ -265,11 +265,13 @@ id = "CFA4-RULE-019"
 title = "A finished PR is marked Ready for review; only the merge host merges"
 source = "docs/coordination.md"
 anchor = "**Kész PR-t ne olvassz be magad.**"
-level = "text"
+level = "hook"
+coverage = "partial"
+enforced_by = ["scripts/dev/merge_guard.py", "python/tests/test_merge_guard.py"]
 scope = ["claude-code"]
 pi = []
 status = "active"
-note = "Backed in part by repository permissions (F1 report, #650); the repository holds no check for it."
+note = "F2 WP4 (D-F2-3, owner approval 2026-12-19): a Bash hook stops gh pr merge, merge REST calls, a push to main/master and --no-verify / workflow disable / protection writes. The merge host sets CFA4_MERGE_HOST=1 in its own session. Partial: only Bash commands of a Claude Code session; the web UI, other tools and a changed environment are not covered. Repository permissions (F1 report, #650) back it in part."
 
 [[rule]]
 id = "CFA4-RULE-020"

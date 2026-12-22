@@ -530,7 +530,7 @@ mod tests {
     fn no_route_lists_every_reason() {
         let r = Router::new(Table::builtin().unwrap(), Inventory::default(), Preferences::default());
         match r.choose(&task("ai.upscale", Family::Ai)) {
-            Err(Error::NoRoute { declined, .. }) => assert_eq!(declined.len(), 4),
+            Err(Error::NoRoute { declined, .. }) => assert_eq!(declined.len(), 7),
             other => panic!("{other:?}"),
         }
         let empty = Router::new(Table::default(), Inventory::default(), Preferences::default());

@@ -161,6 +161,84 @@ pub fn compound(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// Background Blur: the foreground matte of another track (alpha or luminance, optionally
+/// feathered) keeps the picture sharp; everything outside it is blurred up to `max`. Without a
+/// matte track the effect does nothing (the picture is all foreground).
+pub fn background(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let max = fv(e, "max", cx) * cx.px_scale * 0.5;
+    let layer = chv(e, "layer") as usize;
+    let Some(env) = cx.env else { return };
+    if layer == 0 {
+        return;
+    }
+    let Some(track) = env.track(layer - 1) else { return };
+    let m = env.layer_to_output();
+    let plane = matte_plane(img, &track, &m, bv(e, "stretch"), chv(e, "source") == 1, fv(e, "feather", cx) * cx.px_scale);
+    let invert = bv(e, "invert");
+    // amount 0 = sharp (foreground), 1 = fully blurred (background)
+    variable_blur(img, max, |x, y| {
+        let fg = plane.get(x, y)[3].clamp(0.0, 1.0);
+        if invert { fg } else { 1.0 - fg }
+    });
+}
+
+/// The matte of `track` as an image-sized plane in `.a` (alpha or luminance), feathered by
+/// `feather` pixels. `stretch` maps the plane through the layer-to-output transform, otherwise it
+/// is stretched over the whole picture.
+fn matte_plane(img: &Image, track: &Image, m: &Affine, stretch: bool, luma_src: bool, feather: f32) -> Image {
+    let (iw, ih) = (img.w, img.h);
+    let mut plane = Image::new(iw, ih);
+    plane.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..iw {
+            let p = if stretch {
+                m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5))
+            } else {
+                Vec2::new((x as f64 + 0.5) / iw as f64 * track.w as f64, (y as f64 + 0.5) / ih as f64 * track.h as f64)
+            };
+            let s = track.sample_bilinear_clamped(p.x as f32, p.y as f32);
+            let v = if luma_src { cfa4_color::linear_to_srgb(luma([s[0], s[1], s[2]]).clamp(0.0, 1.0)) } else { s[3] };
+            row[x * 4 + 3] = v.clamp(0.0, 1.0);
+        }
+    });
+    if feather > 0.3 {
+        gaussian(&mut plane, feather, feather, true);
+    }
+    plane
+}
+
+/// Background Replace: the foreground matte of one track keeps the picture; everything outside
+/// it shows the Replacement Layer. Without a matte or replacement track the picture is unchanged.
+pub fn background_replace(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let (layer, repl) = (chv(e, "layer") as usize, chv(e, "replacement") as usize);
+    let Some(env) = cx.env else { return };
+    if layer == 0 || repl == 0 {
+        return;
+    }
+    let (Some(matte), Some(back)) = (env.track(layer - 1), env.track(repl - 1)) else { return };
+    let m = env.layer_to_output();
+    let stretch = bv(e, "stretch");
+    let plane = matte_plane(img, &matte, &m, stretch, chv(e, "source") == 1, fv(e, "feather", cx) * cx.px_scale);
+    let invert = bv(e, "invert");
+    let (iw, ih) = (img.w, img.h);
+    img.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..iw {
+            let fg = plane.get(x, y)[3].clamp(0.0, 1.0);
+            let k = if invert { 1.0 - fg } else { fg };
+            let p = if stretch {
+                m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5))
+            } else {
+                Vec2::new((x as f64 + 0.5) / iw as f64 * back.w as f64, (y as f64 + 0.5) / ih as f64 * back.h as f64)
+            };
+            let b = back.sample_bilinear_clamped(p.x as f32, p.y as f32);
+            // premultiplied "over": foreground (weighted by the matte) on top of the new background
+            let fa = row[x * 4 + 3] * k;
+            for c in 0..4 {
+                row[x * 4 + c] = row[x * 4 + c] * k + b[c] * (1.0 - fa);
+            }
+        }
+    });
+}
+
 /// Focus Blur: sharp inside a radial or linear focus area, blurring smoothly outside it.
 pub fn focus(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let amount = fv(e, "amount", cx) * cx.px_scale * 0.5;

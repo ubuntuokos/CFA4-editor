@@ -4232,6 +4232,16 @@
 	Clear Legibility Markers	読みやすさマーカーを消去
 	Text legibility: no problems found	テキストの読みやすさ: 問題は見つかりませんでした
 	Text legibility: {count} problems marked on the timeline (orange markers)	テキストの読みやすさ: {count} 件の問題をタイムラインにマークしました（オレンジのマーカー）
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同期ロール
+	Rolls per Second	1 秒あたりのロール数
+	Bar Height	同期バーの高さ
+	Tear	ティアリング
+	TV Reception	TV 受信
+	Ghost Offset	ゴーストのオフセット
+	Ghost Strength	ゴーストの強さ
+	Interference	干渉
+	Old TV	古いテレビ
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	ビットクラッシュ
 	Bits per Channel	チャンネルあたりのビット数
@@ -4262,6 +4272,17 @@
 	Tiles	タイル数
 	Band Direction	帯の方向
 	Jitter Direction	ジッターの方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	画面ジャンプ
+	Jumps per Second	1 秒あたりのジャンプ数
+	Wave Jitter	波状ジッター
+	Line Block	ラインブロック
+	Band Height	帯の高さ
+	Analog Noise	アナログノイズ
+	Digital Stripe	デジタルストライプ
+	Density	密度
+	Stripe Height	ストライプの高さ
+	Color Intensity	カラーの強さ
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	ハーフトーン
 	Dither	ディザ
@@ -4656,6 +4677,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	ページ {page}: グラフィックテンプレート“{template}”にはブロックの全テキスト用のフィールドがありません。残りは省略します
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	ページ {page}: テンプレートフィールド“{control}”→“{part}”は使用されません（そのテキストコントロールがないか、ヘッド・本文・テールではありません）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	ページ {page}: タイトル、オープニング、チャプター、ローワーサードのページでは画像を省略します
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	ビットクラッシャー
+	Stutter	スタッター
+	Downsample	ダウンサンプル
+	Period	周期
+	Slice Length	スライスの長さ
+	Probability	確率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自動カラー
 	Auto Contrast	自動コントラスト
@@ -4665,6 +4693,9 @@
 	Black Clip	黒のクリップ
 	White Clip	白のクリップ
 	Snap Neutral Midtones	中間色をニュートラルに
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下寄せ
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	黒帯付きの 2.39:1 映像をフレームの下端に寄せます。黒帯は両方とも上に移り、字幕のスペースができます
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	ピクチャーインピクチャー: スケール 35 % で左上に配置
@@ -4676,6 +4707,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分割画面: 映像の中央半分をフレームの左半分に配置
 	Split Screen Right	分割画面 右
 	Split screen: the middle half of the picture fills the right half of the frame	分割画面: 映像の中央半分をフレームの右半分に配置
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ダブルトーン
+	Gradient Map	グラデーションマップ
+	Night Vision	暗視
+	Midtone Color	中間調の色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	走査線の強さ
@@ -4702,6 +4738,13 @@
 	Lower Threshold	下限しきい値
 	Upper Threshold	上限しきい値
 	Ascending	昇順
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	スターバースト
+	Diffraction	回折
+	Light Trails	光跡
+	Trail Length	光跡の長さ
+	Neon	ネオン
+	Hue Drift	色相ドリフト
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	時間的ノイズ除去
 	Frames Each Side	片側のフレーム数
@@ -4853,6 +4896,11 @@
 	24-bit	24 ビット
 	32-bit float	32 ビット浮動小数点
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	グリッチポップ
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	アダプティブシャープ
+	Limit	制限
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	データモッシュ
 	Residual	残差
@@ -4861,6 +4909,19 @@
 	Encode Resolution	エンコード解像度
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	クイックグリッチ
+	Kaleidoscope Mirror	万華鏡ミラー
+	Glitch Amount	グリッチ量
+	Channel Shift	チャンネルずらし
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	トーンマッピング
+	Source Peak	ソースのピーク
+	Hue Preservation	色相の保持
+	Highlight Desaturation	ハイライトの彩度低下
+	BT.2390	BT.2390
+	ACES Filmic	ACES フィルミック
+	Soft Filmic	ソフトフィルミック
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	データモッシュブルーム
 	Start Time (seconds)	開始時間 (秒)
@@ -5225,6 +5286,8 @@
 	DVD menu	DVDメニュー
 	Menu title	メニューのタイトル
 	Chapter menu	チャプターメニュー
+	DVD subtitles	DVD字幕
+	Subtitle language (en)	字幕の言語 (en)
 	System	システム
 	Locations	場所
 	External Programs	外部プログラム
@@ -5787,6 +5850,8 @@
 	Quality tuning	画質チューニング
 	Lookahead	先読み
 	Unidirectional B-frames	単方向Bフレーム
+	Hierarchical B-frames	階層Bフレーム
+	Temporal filter	時間フィルター
 	High quality	高画質
 	Ultra high quality	超高画質
 	Headphone monitor	ヘッドホンモニター
@@ -5896,3 +5961,398 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP は映画館のスピーカーで再生されます。DCP-o-matic にはスピーカー用ミックスが渡されます。
 # F10-C19b: media layer
 	New Media Layer	新規メディアレイヤー
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3Dマウス
+	Adapter: {adapter}	アダプター: {adapter}
+	All statuses	すべての状態
+	All types	すべての種類
+	All vendors	すべてのメーカー
+	Best effort	ベストエフォート
+	Blocked: see the reason above.	ブロック中: 上の理由を参照してください。
+	Blocked: {reason}	ブロック中: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	互換性
+	Connection	接続
+	Control surface	コントロールサーフェス
+	Controller Devices	コントローラーデバイス
+	Controller Devices…	コントローラーデバイス…
+	Dial / key pad	ダイヤル / キーパッド
+	In use by another program	別のプログラムが使用中
+	Indirect (system driver)	間接 (システムドライバー)
+	Jog / shuttle	ジョグ / シャトル
+	LCD key pad	LCDキーパッド
+	Last test	最終テスト
+	Loading the device catalogue…	デバイスカタログを読み込み中…
+	Model dependent	モデルによる
+	Network controller	ネットワークコントローラー
+	No feature is listed for this model yet.	このモデルの機能はまだ登録されていません。
+	No hardware test report yet.	ハードウェアテストレポートはまだありません。
+	Only part of it is verified by a hardware test report.	一部のみハードウェアテストレポートで検証されています。
+	Partial	一部
+	Partially verified	部分的に検証済み
+	Pedal	ペダル
+	Phase	フェーズ
+	Planned	計画中
+	Re-verification needed: the report is for another adapter version.	再検証が必要です: レポートは別のアダプターバージョンのものです。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	読み取り専用: CFA4が計画またはサポートするすべてのデバイス (接続の有無を問わず)。状態はハードウェアテストレポートから算出されます。
+	Reason	理由
+	Search by name…	名前で検索…
+	Status: {status} · Goal: {goal}	状態: {status} · 目標: {goal}
+	The adapter does not offer this feature.	このアダプターはこの機能を提供していません。
+	The device catalogue could not be read: {error}	デバイスカタログを読み込めませんでした: {error}
+	This engine does not offer the device catalogue.	このエンジンはデバイスカタログを提供していません。
+	USB	USB
+	Unavailable	利用不可
+	Unsupported	非対応
+	Verified	検証済み
+	Verified with firmware {firmware}.	ファームウェア {firmware} で検証済み。
+	Virtual device	仮想デバイス
+	none yet	まだありません
+	{shown} of {total} device(s)	{total} 台中 {shown} 台
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	証明書チェーン
+	Signer	署名者
+	Intermediate	中間
+	Root	ルート
+	Valid until	有効期限
+	Thumbprint	フィンガープリント
+	Edit rate	編集レート
+	Aspect ratio	アスペクト比
+	Encrypted	暗号化
+	Signature verifies	署名は有効です
+	Signature does not verify: {error}	署名は無効です: {error}
+	Chain problem: {error}	チェーンの問題: {error}
+	Issuer	発行者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推論ランタイム
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	試験的機能です。専門知識のある方向けです。このコンピューター上で、サードパーティ製のローカル推論エンジンを起動します。メモリ、ディスク容量、セキュリティへの影響を理解している場合にのみ使用してください。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状態: 未インストール。ランタイムはオフで、ここからはまだオンにできません。
+	Enable the local inference runtime	ローカル推論ランタイムを有効にする
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	試験的、未検証: テキスト生成、チャット、画像理解、構造化抽出。
+	Not available: embeddings, audio and video.	利用不可: 埋め込み、音声、動画。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	エンジンは別プロセスとして動作し、このコンピューター上ではこのアプリケーションだけがアクセスできます。実行中はネットワークにアクセスせず、テレメトリーを送信せず、モデルをダウンロードしません。ご自身で用意したモデルファイルだけが使われます。
+	Models are managed in the Model Manager, not here.	モデルはここではなく、モデルマネージャーで管理します。
+# F10-C19c: layer groups
+	Stagger	時差
+	Choose…	選択…
+	File:	ファイル:
+	Item:	項目:
+	Importing…	読み込み中…
+	Import External File	外部ファイルを読み込む
+	Import External File…	外部ファイルを読み込む…
+	Show origins	出所を表示
+	HLS ABR ladder	HLS ABR ラダー
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming ラダー：H.264、1080p・720p・480p・360p（6、3、1.5、0.8 Mbps）、AAC 160 kbps、6 秒セグメント。シーケンスより高い解像度は除外されます
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	フルスクリーン再生のディスプレイ
+	Warn when free space is below	空き容量がこれを下回ると警告
+	When a camera card is inserted	カメラカードが挿入されたとき
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白・縁取りあり
+	White on a dark box	白・暗いボックス
+	Yellow, outlined	黄・縁取りあり
+	Make Captions	キャプションを作成
+	Transcribing…	文字起こし中…
+	{count} captions	キャプション {count} 件
+	No captions yet	キャプションはまだありません
+	Make Quick Clip Captions	クイッククリップのキャプションを作成
+	Quick Clip Caption Style	クイッククリップのキャプションスタイル
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD アクセラレーション: この GPU で利用可能（試験的）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD アクセラレーション: CPU のみ（ROCm ランタイムを使用できません）
+	ROCm runtime: {version}	ROCm ランタイム: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状態：未インストール。ランタイムはオフです。
+	Status: installed and off.	状態：インストール済み、オフ。
+	Status: running.	状態：実行中。
+	I understand the warning above and want to use the runtime.	上記の警告を理解したうえで、ランタイムを使用します。
+	No sound folder	サウンドフォルダーがありません
+	Search sounds	サウンドを検索
+	Place at playhead	再生ヘッドの位置に配置
+	{n} sounds loaded.	{n} 件のサウンドを読み込みました。
+	{n} sounds were refused (first: {id}: {reason}).	{n} 件のサウンドを拒否しました（最初: {id}: {reason}）。
+	{n} sounds	{n} 件のサウンド
+	Licence: {spdx}	ライセンス: {spdx}
+	Source: {source}	出典: {source}
+	Credit: {credit}	クレジット: {credit}
+	Sound Effects	サウンドエフェクト
+	No style folder	スタイルフォルダーがありません
+	No style	スタイルなし
+	Open styles…	スタイルを開く…
+	{n} styles loaded.	{n} 件のスタイルを読み込みました。
+	{n} styles were refused (first: {folder}: {message}).	{n} 件のスタイルを拒否しました（最初: {folder}: {message}）。
+	Roles: {roles}	役割: {roles}
+	Stream Copy	ストリームコピー
+	Stream Copy failed.	ストリームコピーに失敗しました。
+	Bit-exact	ビット単位で同一
+	Compatible	互換
+	MPEG-TS profile	MPEG-TS プロファイル
+	Preserve	保持
+	Verify	検証
+	Copying…	コピー中…
+	Cancelling…	キャンセル中…
+	Guarantee	保証
+	Multiplex	多重化
+	Service name	サービス名
+	Service provider	サービスプロバイダー
+	Timestamps	タイムスタンプ
+	HSL Qualifier	HSL クオリファイア
+	Lightness Min	明度の最小値
+	Lightness Max	明度の最大値
+	Keep Selection	選択範囲を保持
+	Remove Selection	選択範囲を削除
+	Matte View	マット表示
+	Allow this external request?	この外部リクエストを許可しますか？
+	Provider	プロバイダー
+	Purpose	目的
+	Address called	呼び出すアドレス
+	Host	ホスト
+	Leaves this computer	このコンピューターから出るもの
+	Size limit	サイズ上限
+	Size reported	報告されたサイズ
+	Terms	利用規約
+	Target	保存先
+	Only project metadata	プロジェクトのメタデータのみ
+	File: {path}	ファイル: {path}
+	Metadata (oEmbed)	メタデータ (oEmbed)
+	Size check	サイズの確認
+	I allow this one request	このリクエスト1件を許可する
+	Approval is not connected yet; nothing is sent.	承認はまだ接続されていません。何も送信されません。
+	The called address, with the video address inside it	呼び出すアドレス（動画のアドレスを含む）
+	This computer's IP address	このコンピューターのIPアドレス
+	The program name (User-Agent: CFA4)	プログラム名 (User-Agent: CFA4)
+	Object View	オブジェクトビュー
+	{objects} objects, {beds} bed channels	オブジェクト {objects} 個、ベッドチャンネル {beds} 個
+	Channel Matte	チャンネルマット
+	Matte Channel	マットチャンネル
+	Mask Reveal	マスクリビール
+	Start Size	開始サイズ
+	Expansion	拡張
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	被写体
+	Saliency	顕著性
+	Face	顔
+	Largest	最大
+	Leftmost	最も左
+	Rightmost	最も右
+	Custom Aspect	カスタム縦横比
+	Quick Clip Split Screen	クイッククリップの分割画面
+	Follow faces	顔を追従
+	Auto Reframe keeps a face in the picture instead of the busiest area	自動リフレームは最も動きの多い領域ではなく顔を画面内に保ちます
+	Top and bottom	上下
+	Split Screen	分割画面
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	2 つの半分に話者 2 人：選択したクリップ（ツーショット）または再生ヘッドの下のクリップ
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	このビルドには顔検出がありません：自動リフレームは最も動きの多い領域を追従します
+	Face model	顔モデル
+	Download the face model	顔モデルをダウンロード
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	顔モデル（{kb} KB、{licence}）はダウンロードされていません：ライセンスを読み、同意してからダウンロードしてください。
+	Downloading the face model…	顔モデルをダウンロード中…
+	The face model was downloaded.	顔モデルをダウンロードしました。
+	Displacement Map	ディスプレイスメントマップ
+	Map	マップ
+	Horizontal Channel	水平チャンネル
+	Vertical Channel	垂直チャンネル
+	Edges	エッジ
+	Clamp	クランプ
+	Wrap	ラップ
+	Transparent	透明
+	Template tracker	テンプレートトラッカー
+	Production Board	制作ボード
+	Ready for approval	承認の準備ができています
+	Not ready for approval: {reason}	承認の準備ができていません: {reason}
+	Blur Type	ぼかしの種類
+	Blur Center	ぼかしの中心
+	Best	最高
+	Text Reveal	テキストリビール
+	Bold	太字
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	長さに近い
+	whole sentences	完全な文
+	few pauses	間が少ない
+	lively	活気がある
+	keywords	キーワード
+	Keywords (optional)	キーワード（任意）
+	Find Clips	クリップを検索
+	Find stretches of this length in what is said (transcribes the clip first)	話された内容からこの長さの区間を探します（先にクリップを文字起こしします）
+	Clip Suggestions	クリップの候補
+	Play	再生
+	Use This Clip	このクリップを使用
+	Keep only this stretch of the quick clip (Undo brings the rest back)	クイッククリップのこの区間だけを残す（取り消すと残りが戻ります）
+	{count} suggestions	{count} 件の候補
+	No stretch of this length was found: try another length	この長さの区間は見つかりませんでした。別の長さを試してください
+	Looking for clips…	クリップを検索中…
+	Clip kept. Undo brings the whole video back.	クリップを残しました。取り消すと動画全体が戻ります。
+	The clip changed: find clips again	クリップが変更されました。もう一度検索してください
+	Suggest Quick Clips	クイッククリップを提案
+	Use Clip Suggestion	クリップの候補を使用
+	Debugging	デバッグ
+	Information	情報
+	Log level	ログレベル
+	Logs and Diagnostics	ログと診断
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	エンジンはログをデータディレクトリの Logs フォルダーに、1日1ファイルで14日間保存します。環境変数 RUST_LOG が設定されている場合は、このレベルより優先されます。
+	Expressions…	式…
+	Functions:	関数:
+	Run on a volume…	ボリュームで実行…
+	This machine trusts this source.	このマシンはこのソースを信頼しています。
+	This machine does not trust this source yet: it cannot be run here.	このマシンはまだこのソースを信頼していません。ここでは実行できません。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	パッケージを書き込みました: {path}（{files} ファイル）。CFA4 はこれをどこにも送信しません。
+	CFA4 editor	CFA4 エディター
+	Collecting…	収集中…
+	Component	コンポーネント
+	Copied.	コピーしました。
+	Create Diagnostics Bundle…	診断パッケージを作成…
+	Log folder: {path}	ログフォルダー: {path}
+	Open Log Folder	ログフォルダーを開く
+	The bundle could not be written: {message}	パッケージを書き込めませんでした: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	この CFA4 が動作しているプログラムとライブラリのバージョンです。不具合報告にコピーしてください。
+	Versions	バージョン
+	not found on this computer	このコンピューターで見つかりません
+	not known	不明
+	not part of this build	このビルドには含まれていません
+	Box Blur	ボックスぼかし
+	Blur Radius	ぼかしの半径
+	Iterations	反復回数
+	Fractal Noise	フラクタルノイズ
+	Fractal	フラクタル
+	Gate	ゲート
+	Measure Production	制作の計測
+	Layer	レイヤー
+	Lock	ロック
+	Needs review	要確認
+	Needs fix	要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	参照からテンプレート…
+	A video's shots and beats become a skeleton; then give each shot your own picture	動画のショットとビートを骨組みにし、各ショットに自分の映像を入れます
+	Replace Shot…	ショットを置き換え…
+	The chosen shot takes your picture and keeps its place and length	選んだショットがあなたの映像になり、位置と長さは保たれます
+	Finding the reference's shots…	参照のショットを検出中…
+	{count} shots found: choose a shot, then Replace Shot…	{count} 個のショットが見つかりました。ショットを選び、ショットを置き換え…
+	Quick Clip Template from Reference…	参照からクイッククリップのテンプレート…
+	Replace Quick Clip Shot…	クイッククリップのショットを置き換え…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	ページ{page}:トランジション“{name}”にパラメーター“{param}”はありません。省略されます
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	ページ{page}:トランジション“{name}”:“{param}”を“{value}”にはできません。既定値のままです
+	page {page}: transition “{name}”: only the first {count} parameters are read	ページ{page}:トランジション“{name}”:最初の{count}個のパラメーターだけが読み込まれます
+	Polar Coordinates	極座標
+	Conversion	変換
+	Rectangular to Polar	直交座標から極座標へ
+	Polar to Rectangular	極座標から直交座標へ
+	Motion Tile	モーションタイル
+	Tile Center	タイルの中心
+	Tile Width	タイルの幅
+	Tile Height	タイルの高さ
+	Output Width	出力の幅
+	Output Height	出力の高さ
+	Mirror Edges	エッジをミラー
+	Set Caption Style/Layer/Review/Lock	字幕のスタイル/レイヤー/確認/ロックを設定
+	Time Displacement	タイムディスプレイスメント
+	Max Displacement (seconds)	最大変位（秒）
+	Ripple	波紋
+	Ripple Center	波紋の中心
+	Mask feather	マスクの境界のぼかし
+	Mask opacity	マスクの不透明度
+	Mask expansion	マスクの拡張
+	Background Blur	背景ぼかし
+	Matte Layer	マスクレイヤー
+	Matte From	マスクの元
+	Matte Feather	マスクのぼかし
+	Stretch Matte to Fit	マスクを合わせて拡大縮小
+	Invert Matte	マスクを反転
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	ショート動画作成
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt エディターのクイックモードで、短い縦型動画を1つのウィンドウで作成します
+	DIF stream	DIFストリーム
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	パスワードで保護
+	Repeat the password	パスワードを再入力
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘れたパスワードは復元できません。保護されたファイルは CFA4 でのみ開けます。
+	Short password: use at least 12 characters.	短いパスワード: 12 文字以上を使用してください。
+	Enter a password.	パスワードを入力してください。
+	The passwords do not match.	パスワードが一致しません。
+	Import pack…	パックをインポート…
+	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
+	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Background Replace	背景の置き換え
+	Replacement Layer	置き換えレイヤー
+	ADM file:	ADMファイル:
+	Choose an output file other than the source.	ソースとは別の出力ファイルを選んでください。
+	Choose two different tracks.	異なる2つのトラックを選んでください。
+	First track:	1つ目のトラック:
+	Objects (track: UID, format, pack):	オブジェクト (トラック: UID、フォーマット、パック):
+	Output file:	出力ファイル:
+	Second track:	2つ目のトラック:
+	Swap ADM Tracks	ADMトラックを入れ替え
+	Swap ADM Tracks…	ADMトラックを入れ替え…
+	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
+	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕はアクティブなシーケンスに追加されます。文字起こしまたは oEmbed ファイルには項目が必要です。
+	Imported ({provider}).	インポートしました ({provider})。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (項目 {item}): {provider}、リビジョン {revision}、{file}
+	Add to selection	選択に追加
+	Area selection	範囲選択
+	Combination	組み合わせ
+	Deselect	選択解除
+	Multi-button gesture	複数ボタンジェスチャー
+	On release	離したとき
+	Rocker	ロッカー
+	Wheel	ホイール
+	Wheel down	ホイール下
+	Wheel left	ホイール左
+	Wheel right	ホイール右
+	Wheel up	ホイール上
+	after {gesture}	{gesture} の後
+	area	範囲
+	gesture	ジェスチャー
+	rocker	ロッカー
+	selection	選択
+	Goal	目標
+	(start of the plan)	(計画の先頭)
+	3D (ST 429-10)	ステレオ3D (ST 429-10)
+	Acceptance criteria	受け入れ基準
+	Add to favourites	お気に入りに追加
+	Agent	エージェント
+	All motion	すべてのモーション
+	All origins	すべての由来
+	All recipes	すべてのレシピ
+	Anchor X	アンカー X
+	Anchor Y	アンカー Y
+	Apply Effect	エフェクトを適用
+	Caution	注意
+	Certificates	証明書
+	Changes requested	変更要求あり
+	Completed	完了
+	Content hash: {hash}	コンテンツハッシュ: {hash}
+	Dependencies	依存関係
+	Exclusions	除外事項
+	Executing	実行中
+	Execution authorized	実行承認済み
+	Expected output	期待される出力
+	Favourites	お気に入り
+	HTML (shown as text, not run):	HTML (テキスト表示のみ、実行しません):
+	Import Report	インポートレポート
+	Important	重要
+	Imported	インポート済み
+	Mine	自分の作成
+	Motion blur	モーションブラー
+	Motion blur angle	モーションブラー角度
+	No plans yet.	計画はまだありません。
+	Not carried into the exported file:	エクスポートファイルに引き継がれなかった項目:
+	Nothing was changed: the clip keeps its keyframes.	変更されませんでした: クリップはキーフレームを保持します。
+	Own	自作
+	Plan Review	計画レビュー
+	Plan scope	計画の範囲
+	Plans are not available: {why}	計画を利用できません: {why}
+	Recently used	最近使用
+	Remove from favourites	お気に入りから削除
+	Replace keyframes	キーフレームを置換
+	Risks	リスク
+	Session	セッション
+	Show report	レポートを表示
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	このレシピがアニメーションする箇所に、クリップにはすでにキーフレームがあります。レシピのもので置き換えますか？「元に戻す」1回で復元できます。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	結果は元プログラムの出力と同一ではありません: {unsupported} 個の要素はインポートされず、{converted} 個は近似変換されました。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	このプロジェクトには3Dアセットがありません。glTF、GLB、OBJ、またはSTLファイルをインポートしてください。
+	Tip	ヒント
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
+	{n} plans	{n} 件の計画

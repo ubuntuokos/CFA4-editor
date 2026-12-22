@@ -10,6 +10,8 @@ use super::{A_AMP, A_DELAY, A_FILTER, A_NOISE, A_REVERB, A_SPECIAL, A_STEREO, A_
 const A_MOD: &[&str] = &["Audio Effects", "Modulation"];
 /// Loose items at the end of the Audio Effects bin.
 const A_ROOT: &[&str] = &["Audio Effects"];
+/// CFA4's own folder (not in Premiere's bin): glitch effects (CFA4-SHADERS-001 H7).
+pub const A_GLITCH: &[&str] = &["Audio Effects", "Glitch"];
 
 fn db(id: &'static str, label: &'static str, def: f64, min: f64, max: f64) -> ParamDef {
     fs(id, label, def, (min, max), (min, max), "dB", 1)
@@ -556,6 +558,29 @@ pub(super) fn defs() -> Vec<EffectDef> {
             A_TIME,
             vec![fs("semitones", "Semi-tones", 0.0, (-12.0, 12.0), (-12.0, 12.0), "", 0), fs("cents", "Cents", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 0)],
         ),
+        // ---- Glitch (CFA4's own folder, CFA4-SHADERS-001 H7) ----
+        audio(
+            "bitcrusher",
+            "Bitcrusher",
+            A_GLITCH,
+            vec![
+                num("bits", "Bit Depth", 8.0, 1.0, 24.0, "", 0),
+                num("downsample", "Downsample", 4.0, 1.0, 64.0, "×", 0),
+                pct("mix", "Mix", 100.0, 0.0, 100.0),
+            ],
+        ),
+        audio(
+            "stutter",
+            "Stutter",
+            A_GLITCH,
+            vec![
+                ms("period", "Period", 250.0, 50.0, 2000.0),
+                ms("slice", "Slice Length", 60.0, 5.0, 1000.0),
+                pct("probability", "Probability", 50.0, 0.0, 100.0),
+                fixed(num("seed", "Random Seed", 0.0, 0.0, 1000.0, "", 0)),
+                pct("mix", "Mix", 100.0, 0.0, 100.0),
+            ],
+        ),
         // ---- loose items ----
         audio("balance_a", "Balance", A_ROOT, vec![num("balance", "Balance", 0.0, -100.0, 100.0, "", 1)]),
         audio("mute", "Mute", A_ROOT, vec![mute_param()]),
@@ -657,6 +682,16 @@ mod tests {
         assert_eq!(folder("stereo_expander"), Some("Stereo Imagery"));
         assert_eq!(folder("pitch_shifter"), Some("Time and Pitch"));
         assert_eq!(folder("mute"), None, "loose item");
+    }
+
+    #[test]
+    fn glitch_folder_holds_the_cfa4_audio_glitch_effects() {
+        for id in ["bitcrusher", "stutter"] {
+            let d = find_effect(id).unwrap_or_else(|| panic!("missing {id}"));
+            assert_eq!(d.kind, EffectKind::Audio, "{id}");
+            assert_eq!(d.category, A_GLITCH, "{id}");
+            assert!(!PREMIERE_AUDIO_EFFECTS.contains(&id), "{id} is CFA4's own");
+        }
     }
 
     #[test]

@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "id": "title-pop",
+  "name": "Title pop",
+  "category": "typography",
+  "summary": "The title pops in from small, passes its size a little and settles.",
+  "tags": [
+    "pop",
+    "scale",
+    "overshoot"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "from_scale",
+      "label": "Start scale (1 = full size)",
+      "kind": {
+        "type": "number",
+        "min": 0.0,
+        "max": 10.0,
+        "default": 0.4
+      }
+    },
+    {
+      "name": "end_scale",
+      "label": "Resting scale (1 = full size)",
+      "kind": {
+        "type": "number",
+        "min": 0.01,
+        "max": 10.0,
+        "default": 1.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "from_scale"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_scale"
+          },
+          "easing": "back"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "scale_y",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "from_scale"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_scale"
+          },
+          "easing": "back"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 63504000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

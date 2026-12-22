@@ -114,9 +114,18 @@ impl Worker {
     /// # Errors
     /// [`Error::Unavailable`] when no worker executable is found.
     pub fn discover() -> Result<Self, Error> {
-        let exe = match std::env::var_os(WORKER_ENV) {
+        Self::discover_with(WORKER_ENV, INSTALLED_WORKER)
+    }
+
+    /// [`Worker::discover`] for another worker that shares this host plumbing (the U2 import worker): its executable
+    /// is `exe_env`, else `installed`; the launcher and the OpenUSD root are found the same way.
+    ///
+    /// # Errors
+    /// [`Error::Unavailable`] when no worker executable is found.
+    pub fn discover_with(exe_env: &str, installed: &str) -> Result<Self, Error> {
+        let exe = match std::env::var_os(exe_env) {
             Some(p) => PathBuf::from(p),
-            None => PathBuf::from(INSTALLED_WORKER),
+            None => PathBuf::from(installed),
         };
         if !exe.is_file() {
             return Err(Error::Unavailable);
@@ -203,6 +212,16 @@ impl Worker {
     /// Any [`Error`].
     pub fn write_cycle(&self, output: &Path) -> Result<(), Error> {
         self.ack(&["selftest-write-cycle".as_ref(), output.as_os_str()], output)
+    }
+
+    /// Runs one worker command that reads `file` (and, for references, its folder) and returns the worker's JSON
+    /// answer line, with the same time, output and memory bounds and the same confinement as every other command.
+    ///
+    /// # Errors
+    /// Any [`Error`]; a worker failure never panics the caller.
+    pub fn run_reading(&self, command: &str, file: &Path) -> Result<String, Error> {
+        let dir = file.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
+        self.run(&[command.as_ref(), file.as_os_str()], &[file, dir], &[])
     }
 
     fn ack(&self, args: &[&std::ffi::OsStr], output: &Path) -> Result<(), Error> {

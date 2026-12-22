@@ -752,6 +752,7 @@ class Monitor(QWidget):
     playback_stopped = Signal()  # stop(): a voice-over take ends with playback
     playback_started = Signal()  # play(): a multi-camera recording pass starts with playback
     status = Signal(str)  # a passing message for the status bar
+    object_positions = Signal(object)  # the headphone monitor's object positions (B-08); None: no objects
     view_set = Signal()  # a view setting changed (display mode, Comparison reference, …)
 
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
@@ -770,6 +771,8 @@ class Monitor(QWidget):
         self.draft_decode = False
         # Preferences ▸ Audio Hardware ▸ Headphone monitor: the `audio.render` monitor field, or None for speakers
         self.headphone_monitor: dict[str, Any] | None = None
+        # the Object View's solo / mute (monitor.objects), heard on the headphones only (B-08)
+        self.object_mix: dict[str, Any] | None = None
         self.view = new_frame_view(self.target, self.mv, self)
         self.view.view_changed.connect(self._view_changed)
         self.view.guides_changed.connect(self._guides_changed)
@@ -1737,7 +1740,7 @@ class Monitor(QWidget):
         self._audio_next += frames
         params = {**self.audio_params(start, frames), "meter": True}
         if self.headphone_monitor is not None:
-            params["monitor"] = self.headphone_monitor
+            params["monitor"] = {**self.headphone_monitor, "objects": self.object_mix} if self.object_mix else self.headphone_monitor
         if self.speed != 1.0:  # shuttling: no meters (egui's), the engine plays it faster
             params = {**self.audio_params(start, frames), "speed": self.speed}
         self.engine.call(
@@ -1751,6 +1754,8 @@ class Monitor(QWidget):
         self._audio_busy = False
         if not isinstance(result, dict):
             return
+        monitor = result.get("monitor")
+        self.object_positions.emit(monitor.get("positions") if isinstance(monitor, dict) else None)
         meter = result.get("meter")
         if self.playing and isinstance(meter, dict) and isinstance(result.get("start"), int):
             self.meter_blocks.append(

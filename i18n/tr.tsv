@@ -4224,6 +4224,16 @@ export.summary	Low	düşük
 	Clear Legibility Markers	Okunabilirlik İşaretçilerini Temizle
 	Text legibility: no problems found	Metin okunabilirliği: sorun bulunamadı
 	Text legibility: {count} problems marked on the timeline (orange markers)	Metin okunabilirliği: zaman çizelgesinde {count} sorun işaretlendi (turuncu işaretçiler)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Dikey Senkron Kayması
+	Rolls per Second	Saniyedeki Kayma
+	Bar Height	Senkron Çubuğu Yüksekliği
+	Tear	Yırtılma
+	TV Reception	TV Alımı
+	Ghost Offset	Hayalet Kayması
+	Ghost Strength	Hayalet Gücü
+	Interference	Parazit
+	Old TV	Eski TV
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit Azaltma
 	Bits per Channel	Kanal Başına Bit
@@ -4254,6 +4264,17 @@ export.summary	Low	düşük
 	Tiles	Döşemeler
 	Band Direction	Bant Yönü
 	Jitter Direction	Titreme Yönü
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Ekran Sıçraması
+	Jumps per Second	Saniyedeki Sıçrama
+	Wave Jitter	Dalgalı Titreme
+	Line Block	Satır Blokları
+	Band Height	Bant Yüksekliği
+	Analog Noise	Analog Gürültü
+	Digital Stripe	Dijital Şerit
+	Density	Yoğunluk
+	Stripe Height	Şerit Yüksekliği
+	Color Intensity	Renk Yoğunluğu
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Yarım Ton
 	Dither	Titreklik
@@ -4648,6 +4669,13 @@ export.summary	Low	düşük
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sayfa {page}: “{template}” grafik şablonunda bloğun tüm metni için alan yok; kalanı çıkarıldı
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sayfa {page}: “{control}” → “{part}” şablon alanı kullanılmıyor (böyle bir metin denetimi yok ya da başlık, gövde veya kuyruk değil)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sayfa {page}: başlık, açılış jeneriği, bölüm ve alt bant sayfalarında resimler çıkarılır
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bit Ezici
+	Stutter	Kekeleme
+	Downsample	Örnek Seyreltme
+	Period	Periyot
+	Slice Length	Dilim Uzunluğu
+	Probability	Olasılık
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Otomatik Renk
 	Auto Contrast	Otomatik Kontrast
@@ -4657,6 +4685,9 @@ export.summary	Low	düşük
 	Black Clip	Siyah Kırpma
 	White Clip	Beyaz Kırpma
 	Snap Neutral Midtones	Orta Tonları Nötrle
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alta Kaydır
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siyah bantlı 2,39:1 görüntüyü karenin altına taşır: iki siyah bant da üstte, altyazılar için yer kalır
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP %35 Sol Üst
 	Picture-in-picture: 35 % scale in the upper left	Resim içinde resim: sol üstte %35 ölçek
@@ -4668,6 +4699,11 @@ export.summary	Low	düşük
 	Split screen: the middle half of the picture fills the left half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sol yarısını doldurur
 	Split Screen Right	Bölünmüş Ekran Sağ
 	Split screen: the middle half of the picture fills the right half of the frame	Bölünmüş ekran: görüntünün orta yarısı karenin sağ yarısını doldurur
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Çift ton
+	Gradient Map	Degrade eşleme
+	Night Vision	Gece görüşü
+	Midtone Color	Orta ton rengi
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Tarama çizgisi gücü
@@ -4694,6 +4730,13 @@ export.summary	Low	düşük
 	Lower Threshold	Alt eşik
 	Upper Threshold	Üst eşik
 	Ascending	Artan
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Yıldız ışını
+	Diffraction	Kırınım
+	Light Trails	Işık izleri
+	Trail Length	İz uzunluğu
+	Neon	Neon
+	Hue Drift	Ton kayması
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zamansal Gürültü Azaltma
 	Frames Each Side	Her Yandaki Kare
@@ -4845,6 +4888,11 @@ export.summary	Low	düşük
 	24-bit	24 bit
 	32-bit float	32 bit kayan nokta
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch sarsıntısı
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Uyarlanabilir Keskinleştirme
+	Limit	Sınır
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Artık
@@ -4853,6 +4901,19 @@ export.summary	Low	düşük
 	Encode Resolution	Kodlama Çözünürlüğü
 	Half	Yarım
 	Quarter	Çeyrek
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hızlı glitch
+	Kaleidoscope Mirror	Kaleydoskop aynası
+	Glitch Amount	Glitch miktarı
+	Channel Shift	Kanal kaydırma
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Ton Eşleme
+	Source Peak	Kaynak Tepe Değeri
+	Hue Preservation	Renk Tonunu Koru
+	Highlight Desaturation	Vurgu Doygunluğunu Azalt
+	BT.2390	BT.2390
+	ACES Filmic	ACES Sinematik
+	Soft Filmic	Yumuşak Sinematik
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Çiçeklenmesi
 	Start Time (seconds)	Başlangıç Zamanı (saniye)
@@ -5217,6 +5278,8 @@ export.summary	Low	düşük
 	DVD menu	DVD menüsü
 	Menu title	Menü başlığı
 	Chapter menu	Bölüm menüsü
+	DVD subtitles	DVD altyazıları
+	Subtitle language (en)	Altyazı dili (en)
 	System	Sistem
 	Locations	Konumlar
 	External Programs	Harici Programlar
@@ -5779,6 +5842,8 @@ export.summary	Low	düşük
 	Quality tuning	Kalite ayarı
 	Lookahead	Lookahead
 	Unidirectional B-frames	Tek yönlü B kareleri
+	Hierarchical B-frames	Hiyerarşik B kareleri
+	Temporal filter	Zamansal filtre
 	High quality	Yüksek kalite
 	Ultra high quality	Ultra yüksek kalite
 	Headphone monitor	Kulaklık monitörü
@@ -5888,3 +5953,398 @@ export.summary	Low	düşük
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP sinema hoparlörlerinde çalar: DCP-o-matic hoparlör miksini alır.
 # F10-C19b: media layer
 	New Media Layer	Yeni Medya Katmanı
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D fare
+	Adapter: {adapter}	Bağdaştırıcı: {adapter}
+	All statuses	Tüm durumlar
+	All types	Tüm türler
+	All vendors	Tüm üreticiler
+	Best effort	En iyi çaba
+	Blocked: see the reason above.	Engellendi: yukarıdaki nedene bakın.
+	Blocked: {reason}	Engellendi: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Uyumluluk
+	Connection	Bağlantı
+	Control surface	Kontrol yüzeyi
+	Controller Devices	Denetleyici Aygıtlar
+	Controller Devices…	Denetleyici Aygıtlar…
+	Dial / key pad	Çevirmeli / tuş takımı
+	In use by another program	Başka bir program kullanıyor
+	Indirect (system driver)	Dolaylı (sistem sürücüsü)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tuş takımı
+	Last test	Son test
+	Loading the device catalogue…	Aygıt kataloğu yükleniyor…
+	Model dependent	Modele bağlı
+	Network controller	Ağ denetleyicisi
+	No feature is listed for this model yet.	Bu model için henüz listelenmiş bir özellik yok.
+	No hardware test report yet.	Henüz donanım testi raporu yok.
+	Only part of it is verified by a hardware test report.	Yalnızca bir kısmı donanım testi raporuyla doğrulanmıştır.
+	Partial	Kısmi
+	Partially verified	Kısmen doğrulandı
+	Pedal	Pedal
+	Phase	Aşama
+	Planned	Planlandı
+	Re-verification needed: the report is for another adapter version.	Yeniden doğrulama gerekli: rapor başka bir bağdaştırıcı sürümüne ait.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Salt okunur: CFA4'ün planladığı veya desteklediği, bağlı olsun olmasın her aygıt. Durum, donanım testi raporlarından hesaplanır.
+	Reason	Neden
+	Search by name…	Ada göre ara…
+	Status: {status} · Goal: {goal}	Durum: {status} · Hedef: {goal}
+	The adapter does not offer this feature.	Bağdaştırıcı bu özelliği sunmuyor.
+	The device catalogue could not be read: {error}	Aygıt kataloğu okunamadı: {error}
+	This engine does not offer the device catalogue.	Bu motor aygıt kataloğunu sunmuyor.
+	USB	USB
+	Unavailable	Kullanılamıyor
+	Unsupported	Desteklenmiyor
+	Verified	Doğrulandı
+	Verified with firmware {firmware}.	Aygıt yazılımı {firmware} ile doğrulandı.
+	Virtual device	Sanal aygıt
+	none yet	henüz yok
+	{shown} of {total} device(s)	{shown} / {total} aygıt
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifika zincirleri
+	Signer	İmzalayan
+	Intermediate	Ara
+	Root	Kök
+	Valid until	Geçerlilik sonu
+	Thumbprint	Parmak izi
+	Edit rate	Kurgu hızı
+	Aspect ratio	En boy oranı
+	Encrypted	Şifreli
+	Signature verifies	İmza geçerli
+	Signature does not verify: {error}	İmza geçerli değil: {error}
+	Chain problem: {error}	Zincir sorunu: {error}
+	Issuer	Veren
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Çıkarım çalışma zamanı
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Deneysel, yalnızca uzmanlar için. Bu, bu bilgisayarda üçüncü taraf bir yerel çıkarım motoru başlatır. Bunun bellek, disk alanı ve güvenlik için ne anlama geldiğini anlıyorsanız kullanın.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Durum: yüklü değil. Çalışma zamanı kapalı ve buradan henüz açılamaz.
+	Enable the local inference runtime	Yerel çıkarım çalışma zamanını etkinleştir
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Deneysel, doğrulanmadı: metin üretimi, sohbet, görüntü anlama, yapılandırılmış çıkarım.
+	Not available: embeddings, audio and video.	Kullanılamıyor: gömmeler, ses ve video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motor, bu bilgisayarda yalnızca bu uygulamanın erişebildiği ayrı bir işlem olarak çalışır. Çalışırken ağ erişimi yoktur, telemetri göndermez ve model indirmez. Yalnızca sizin sağladığınız model dosyaları kullanılır.
+	Models are managed in the Model Manager, not here.	Modeller burada değil, Model Yöneticisi'nde yönetilir.
+# F10-C19c: layer groups
+	Stagger	Kademe
+	Choose…	Seç…
+	File:	Dosya:
+	Item:	Öğe:
+	Importing…	İçe aktarılıyor…
+	Import External File	Harici dosyayı içe aktar
+	Import External File…	Harici dosyayı içe aktar…
+	Show origins	Kaynakları göster
+	HLS ABR ladder	HLS ABR merdiveni
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming merdiveni: 1080p, 720p, 480p ve 360p H.264 (6, 3, 1,5 ve 0,8 Mbps), AAC 160 kbps, 6 saniyelik bölümler; dizilimden daha yüksek sürümler dışarıda bırakılır
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Tam ekran oynatma ekranı
+	Warn when free space is below	Boş alan şunun altına düşünce uyar
+	When a camera card is inserted	Bir kamera kartı takıldığında
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Beyaz, dış çizgili
+	White on a dark box	Koyu kutu üzerinde beyaz
+	Yellow, outlined	Sarı, dış çizgili
+	Make Captions	Altyazı oluştur
+	Transcribing…	Yazıya dökülüyor…
+	{count} captions	Altyazı: {count}
+	No captions yet	Henüz altyazı yok
+	Make Quick Clip Captions	Hızlı klip altyazılarını oluştur
+	Quick Clip Caption Style	Hızlı klip altyazı stili
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD hızlandırma: bu GPU ile kullanılabilir (deneysel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD hızlandırma: yalnızca CPU (ROCm çalışma zamanı kullanılamıyor)
+	ROCm runtime: {version}	ROCm çalışma zamanı: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Durum: kurulu değil. Çalışma ortamı kapalı.
+	Status: installed and off.	Durum: kurulu ve kapalı.
+	Status: running.	Durum: çalışıyor.
+	I understand the warning above and want to use the runtime.	Yukarıdaki uyarıyı anladım ve çalışma ortamını kullanmak istiyorum.
+	No sound folder	Ses klasörü yok
+	Search sounds	Ses ara
+	Place at playhead	Oynatma kafasına yerleştir
+	{n} sounds loaded.	{n} ses yüklendi.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ses reddedildi (ilki: {id}: {reason}).
+	{n} sounds	{n} ses
+	Licence: {spdx}	Lisans: {spdx}
+	Source: {source}	Kaynak: {source}
+	Credit: {credit}	Atıf: {credit}
+	Sound Effects	Ses Efektleri
+	No style folder	Stil klasörü yok
+	No style	Stil yok
+	Open styles…	Stilleri aç…
+	{n} styles loaded.	{n} stil yüklendi.
+	{n} styles were refused (first: {folder}: {message}).	{n} stil reddedildi (ilki: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Akış kopyalama
+	Stream Copy failed.	Akış kopyalama başarısız oldu.
+	Bit-exact	Bit düzeyinde aynı
+	Compatible	Uyumlu
+	MPEG-TS profile	MPEG-TS profili
+	Preserve	Koru
+	Verify	Doğrula
+	Copying…	Kopyalanıyor…
+	Cancelling…	İptal ediliyor…
+	Guarantee	Garanti
+	Multiplex	Çoklama
+	Service name	Hizmet adı
+	Service provider	Hizmet sağlayıcı
+	Timestamps	Zaman damgaları
+	HSL Qualifier	HSL Sınıflandırıcı
+	Lightness Min	En Az Açıklık
+	Lightness Max	En Çok Açıklık
+	Keep Selection	Seçimi Koru
+	Remove Selection	Seçimi Kaldır
+	Matte View	Mat Görünümü
+	Allow this external request?	Bu harici isteğe izin verilsin mi?
+	Provider	Sağlayıcı
+	Purpose	Amaç
+	Address called	Çağrılan adres
+	Host	Ana makine
+	Leaves this computer	Bu bilgisayardan çıkanlar
+	Size limit	Boyut sınırı
+	Size reported	Bildirilen boyut
+	Terms	Koşullar
+	Target	Hedef
+	Only project metadata	Yalnızca proje üstverisi
+	File: {path}	Dosya: {path}
+	Metadata (oEmbed)	Üstveri (oEmbed)
+	Size check	Boyut denetimi
+	I allow this one request	Bu tek isteğe izin veriyorum
+	Approval is not connected yet; nothing is sent.	Onay henüz bağlanmadı; hiçbir şey gönderilmez.
+	The called address, with the video address inside it	Çağrılan adres, içinde videonun adresiyle
+	This computer's IP address	Bu bilgisayarın IP adresi
+	The program name (User-Agent: CFA4)	Program adı (User-Agent: CFA4)
+	Object View	Nesne Görünümü
+	{objects} objects, {beds} bed channels	{objects} nesne, {beds} bed kanalı
+	Mask Reveal	Maskeyle Açılma
+	Start Size	Başlangıç Boyutu
+	Expansion	Genişletme
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Özne
+	Saliency	Belirginlik
+	Face	Yüz
+	Largest	En büyük
+	Leftmost	En soldaki
+	Rightmost	En sağdaki
+	Custom Aspect	Özel en-boy oranı
+	Quick Clip Split Screen	Hızlı klip bölünmüş ekranı
+	Follow faces	Yüzleri izle
+	Auto Reframe keeps a face in the picture instead of the busiest area	Otomatik yeniden çerçeveleme en hareketli alan yerine bir yüzü kadrede tutar
+	Top and bottom	Üstte ve altta
+	Split Screen	Bölünmüş ekran
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	İki konuşmacı iki yarıda: seçilen klip (ikili çekim) veya oynatma kafasının altındaki klip
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Bu sürümde yüz algılama yok: otomatik yeniden çerçeveleme en hareketli alanı izler
+	Face model	Yüz modeli
+	Download the face model	Yüz modelini indir
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Yüz modeli ({kb} KB, {licence}) indirilmemiş: lisansı oku, kabul et ve indir.
+	Downloading the face model…	Yüz modeli indiriliyor…
+	The face model was downloaded.	Yüz modeli indirildi.
+	Channel Matte	Kanal maskesi
+	Matte Channel	Maske kanalı
+	Displacement Map	Yer değiştirme haritası
+	Map	Harita
+	Horizontal Channel	Yatay kanal
+	Vertical Channel	Dikey kanal
+	Edges	Kenarlar
+	Clamp	Sınırla
+	Wrap	Sar
+	Transparent	Saydam
+	Template tracker	Şablon izleyici
+	Production Board	Prodüksiyon Panosu
+	Ready for approval	Onaya hazır
+	Not ready for approval: {reason}	Onaya hazır değil: {reason}
+	Blur Type	Bulanıklık türü
+	Blur Center	Bulanıklık merkezi
+	Best	En iyi
+	Text Reveal	Metinle Açılma
+	Bold	Kalın
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	süreye yakın
+	whole sentences	tam cümleler
+	few pauses	az duraklama
+	lively	canlı
+	keywords	anahtar sözcükler
+	Keywords (optional)	Anahtar sözcükler (isteğe bağlı)
+	Find Clips	Klip bul
+	Find stretches of this length in what is said (transcribes the clip first)	Söylenenlerde bu uzunlukta bölümler arar (önce klibi yazıya döker)
+	Clip Suggestions	Klip önerileri
+	Play	Oynat
+	Use This Clip	Bu klibi kullan
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Hızlı klipten yalnızca bu bölümü tut (Geri al gerisini geri getirir)
+	{count} suggestions	{count} öneri
+	No stretch of this length was found: try another length	Bu uzunlukta bölüm bulunamadı: başka bir uzunluk deneyin
+	Looking for clips…	Klipler aranıyor…
+	Clip kept. Undo brings the whole video back.	Klip tutuldu. Geri al tüm videoyu geri getirir.
+	The clip changed: find clips again	Klip değişti: klipleri yeniden arayın
+	Suggest Quick Clips	Hızlı klip öner
+	Use Clip Suggestion	Klip önerisini kullan
+	Debugging	Hata ayıklama
+	Information	Bilgi
+	Log level	Günlük düzeyi
+	Logs and Diagnostics	Günlükler ve tanılama
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motor günlüğünü veri dizinindeki Logs klasörüne günde bir dosya olarak yazar ve 14 gün saklar. RUST_LOG ortam değişkeni ayarlanmışsa bu düzeyi geçersiz kılar.
+	Expressions…	İfadeler…
+	Functions:	İşlevler:
+	Run on a volume…	Bir hacim üzerinde çalıştır…
+	This machine trusts this source.	Bu makine bu kaynağa güveniyor.
+	This machine does not trust this source yet: it cannot be run here.	Bu makine bu kaynağa henüz güvenmiyor: burada çalıştırılamaz.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket yazıldı: {path} ({files} dosya). CFA4 bunu hiçbir yere göndermez.
+	CFA4 editor	CFA4 düzenleyicisi
+	Collecting…	Toplanıyor…
+	Component	Bileşen
+	Copied.	Kopyalandı.
+	Create Diagnostics Bundle…	Tanılama paketi oluştur…
+	Log folder: {path}	Günlük klasörü: {path}
+	Open Log Folder	Günlük klasörünü aç
+	The bundle could not be written: {message}	Paket yazılamadı: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Bu CFA4'ün üzerinde çalıştığı programların ve kitaplıkların sürümleri. Bunları bir hata raporuna kopyalayın.
+	Versions	Sürümler
+	not found on this computer	bu bilgisayarda bulunamadı
+	not known	bilinmiyor
+	not part of this build	bu derlemenin parçası değil
+	Box Blur	Kutu bulanıklığı
+	Blur Radius	Bulanıklık yarıçapı
+	Iterations	Yinelemeler
+	Fractal Noise	Fraktal gürültü
+	Fractal	Fraktal
+	Gate	Geçit
+	Measure Production	Üretimi ölç
+	Layer	Katman
+	Lock	Kilit
+	Needs review	İnceleme gerekli
+	Needs fix	Düzeltme gerekli
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Referanstan şablon…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Bir videonun çekimleri ve vuruşları iskelete dönüşür; sonra her çekime kendi görüntünüzü verin
+	Replace Shot…	Çekimi değiştir…
+	The chosen shot takes your picture and keeps its place and length	Seçilen çekim sizin görüntünüzü alır, yerini ve süresini korur
+	Finding the reference's shots…	Referansın çekimleri aranıyor…
+	{count} shots found: choose a shot, then Replace Shot…	{count} çekim bulundu: bir çekim seçin, sonra Çekimi değiştir…
+	Quick Clip Template from Reference…	Referanstan hızlı klip şablonu…
+	Replace Quick Clip Shot…	Hızlı klip çekimini değiştir…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sayfa {page}: “{name}” geçişinin “{param}” parametresi yok; atlanıyor
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sayfa {page}: “{name}” geçişi: “{param}” “{value}” olamaz; varsayılan değeri kalır
+	page {page}: transition “{name}”: only the first {count} parameters are read	sayfa {page}: “{name}” geçişi: yalnızca ilk {count} parametre okunur
+	Conversion	Dönüştürme
+	Mirror Edges	Kenarları yansıt
+	Motion Tile	Hareketli karo
+	Output Height	Çıkış yüksekliği
+	Output Width	Çıkış genişliği
+	Polar Coordinates	Kutupsal koordinatlar
+	Polar to Rectangular	Kutupsaldan dikdörtgene
+	Rectangular to Polar	Dikdörtgenden kutupsala
+	Tile Center	Karo merkezi
+	Tile Height	Karo yüksekliği
+	Tile Width	Karo genişliği
+	Set Caption Style/Layer/Review/Lock	Altyazı stilini/katmanını/incelemesini/kilidini ayarla
+	Time Displacement	Zaman kaydırma
+	Max Displacement (seconds)	En fazla kaydırma (saniye)
+	Mask feather	Maske yumuşatma
+	Mask opacity	Maske opaklığı
+	Mask expansion	Maske genişletme
+	Background Blur	Arka plan bulanıklığı
+	Matte Layer	Maske katmanı
+	Matte From	Maske kaynağı
+	Matte Feather	Maske yumuşatma
+	Stretch Matte to Fit	Maskeyi sığacak şekilde uzat
+	Invert Matte	Maskeyi ters çevir
+	Ripple	Dalgacık
+	Ripple Center	Dalgacık merkezi
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kısa Video Oluşturucu
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt düzenleyicisinin hızlı moduyla tek pencerede kısa dikey video oluşturun
+	DIF stream	DIF akışı
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Parola ile koru
+	Repeat the password	Parolayı yineleyin
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unutulan parola kurtarılamaz. Korumalı dosyayı yalnızca CFA4 açar.
+	Short password: use at least 12 characters.	Kısa parola: en az 12 karakter kullanın.
+	Enter a password.	Bir parola girin.
+	The passwords do not match.	Parolalar eşleşmiyor.
+	Import pack…	Paketi içe aktar…
+	Open a recipe folder first; the pack is unpacked into it.	Önce bir tarif klasörü açın; paket onun içine çıkarılır.
+	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.
+	Background Replace	Arka plan değiştirme
+	Replacement Layer	Yedek katman
+	ADM file:	ADM dosyası:
+	Choose an output file other than the source.	Kaynaktan farklı bir çıktı dosyası seçin.
+	Choose two different tracks.	İki farklı iz seçin.
+	First track:	Birinci iz:
+	Objects (track: UID, format, pack):	Nesneler (iz: UID, biçim, paket):
+	Output file:	Çıktı dosyası:
+	Second track:	İkinci iz:
+	Swap ADM Tracks	ADM izlerini değiştir
+	Swap ADM Tracks…	ADM izlerini değiştir…
+	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
+	{n} tracks, {m} objects	{n} iz, {m} nesne
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Altyazılar etkin sekansta yer alır. Transkript veya oEmbed dosyası bir öğe gerektirir.
+	Imported ({provider}).	İçe aktarıldı ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (öğe {item}): {provider}, revizyon {revision}, {file}
+	Add to selection	Seçime ekle
+	Area selection	Alan seçimi
+	Combination	Kombinasyon
+	Deselect	Seçimi kaldır
+	Multi-button gesture	Çok düğmeli hareket
+	On release	Bırakıldığında
+	Rocker	Tahterevalli hareketi
+	Wheel	Tekerlek
+	Wheel down	Tekerlek aşağı
+	Wheel left	Tekerlek sola
+	Wheel right	Tekerlek sağa
+	Wheel up	Tekerlek yukarı
+	after {gesture}	{gesture} sonrası
+	area	alan
+	gesture	hareket
+	rocker	tahterevalli
+	selection	seçim
+	Goal	Hedef
+	(start of the plan)	(planın başlangıcı)
+	3D (ST 429-10)	Stereoskopik 3D (ST 429-10)
+	Acceptance criteria	Kabul kriterleri
+	Add to favourites	Favorilere ekle
+	Agent	Yazılım ajanı
+	All motion	Tüm hareketler
+	All origins	Tüm kaynaklar
+	All recipes	Tüm tarifler
+	Anchor X	Bağlantı noktası X
+	Anchor Y	Bağlantı noktası Y
+	Apply Effect	Efekt Uygula
+	Caution	Dikkat
+	Certificates	Sertifikalar
+	Changes requested	Değişiklik istendi
+	Completed	Tamamlandı
+	Content hash: {hash}	İçerik özeti: {hash}
+	Dependencies	Bağımlılıklar
+	Exclusions	İstisnalar
+	Executing	Yürütülüyor
+	Execution authorized	Yürütme onaylandı
+	Expected output	Beklenen çıktı
+	Favourites	Favoriler
+	HTML (shown as text, not run):	HTML (metin olarak gösterilir, çalıştırılmaz):
+	Import Report	İçe Aktarma Raporu
+	Important	Önemli
+	Imported	İçe aktarılan
+	Mine	Benim
+	Motion blur	Hareket bulanıklığı
+	Motion blur angle	Hareket bulanıklığı açısı
+	No plans yet.	Henüz plan yok.
+	Not carried into the exported file:	Dışa aktarılan dosyaya aktarılmadı:
+	Nothing was changed: the clip keeps its keyframes.	Hiçbir şey değiştirilmedi: klip kendi anahtar karelerini koruyor.
+	Own	Kendi
+	Plan Review	Plan İncelemesi
+	Plan scope	Plan kapsamı
+	Plans are not available: {why}	Planlar kullanılamıyor: {why}
+	Recently used	Son kullanılanlar
+	Remove from favourites	Favorilerden kaldır
+	Replace keyframes	Anahtar kareleri değiştir
+	Risks	Riskler
+	Session	Oturum
+	Show report	Raporu göster
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klipte bu tarifin canlandırdığı yerde zaten anahtar kareler var. Tarifinkilerle değiştirilsin mi? Tek bir Geri Al onları geri getirir.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Sonuç kaynak programın çıktısıyla birebir aynı değil: {unsupported} öğe içe aktarılamadı ve {converted} öğe yaklaşık olarak dönüştürüldü.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Bu projede 3D varlık yok. Bir glTF, GLB, OBJ veya STL dosyası içe aktarın.
+	Tip	İpucu
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
+	{n} plans	{n} plan

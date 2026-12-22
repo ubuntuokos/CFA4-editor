@@ -53,7 +53,7 @@ A klónban csak a `main` ág látszik; a nyitott PR-ok (31 db a lekérdezéskor,
 | ASWF-sor | OpenColorIO A1/A2, OpenImageIO+OpenEXR A3, OpenFX A4; **MaterialX, OSL, OpenVDB, openqmc: A7, „3D/VFX-szakasz, külön tervezendő”**; saját EXR olvasó/író van | ADR-0003 §2, §7 |
 | Interchange | EDL, FCP7 XML, FCPXML, OTIO, **AAF import+export (saját, clean-room)**, OMF, ALE; `cfa4-cfb` (MS-CFB), `cfa4-mxf` | `crates/interchange/README.md`, `crates/interchange/src/aaf/mod.rs` |
 | OTIO terv | jóváhagyva 2026-10-24; hivatalos OTIO csak tesztorákulum | `docs/plans/OTIO-INTEGRATION-2026-10-24.md` |
-| Erőforrás-kezelés | CFA4-ADAPTIVE-CAPABILITY-001 (ACS-0…7) összevetése lezárva; feladatsor/jobtár: CFA4-TASKSTORE-PG-001; útválasztó: ADR-0004 (`cfa4-route`); az ACS-6 (engine → `cfa4-tasks` TaskHost) PR #1471 nyitott | `docs/plans/CFA4-ADAPTIVE-CAPABILITY-001-OSSZEVETES.md`, `CFA4-TASKSTORE-PG-001.md`, ADR-0004 |
+| Erőforrás-kezelés | CFA4-ADAPTIVE-CAPABILITY-001 (ACS-0…7) összevetése lezárva; feladatsor/jobtár: CFA4-TASKSTORE-PG-001; útválasztó: ADR-0004 (`cfa4-route`); az ACS-6 (engine → `cfa4-tasks` TaskHost) PR #1471 nyitott | `docs/plans/CFA4-ADAPTIVE-CAPABILITY-001.md`, `CFA4-TASKSTORE-PG-001.md`, ADR-0004 |
 | Biztonság | `cfa4-sandbox` (Landlock; B1 kész, folyamatok még nem alkalmazzák) | `crates/sandbox/README.md`, CFA4-SECURITY-001 |
 | Adatréteg | PostgreSQL/pgvector terv (Media Intelligence is), v1.0 VÉGLEGES | `docs/plans/CFA4-DATA-PG-001-1.0.md` |
 | 3D, pontfelhő, volumetria | **Nincs** terv sem kód. VISION §8: „a 3D és VFX mélysége” nyitott tulajdonosi döntés; §6: 3D/VFX az utolsó új terület | `VISION.md` §4, §6, §8 |

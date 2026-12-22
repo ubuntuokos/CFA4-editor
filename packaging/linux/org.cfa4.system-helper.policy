@@ -6,8 +6,8 @@
 <policyconfig>
   <vendor>CFA4</vendor>
   <action id="org.cfa4.system-helper">
-    <description>Change system settings for CFA4 (GPU access, VA-API drivers)</description>
-    <description xml:lang="hu">Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók)</description>
+    <description>Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault)</description>
+    <description xml:lang="hu">Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók, a vezérlőpultok udev-szabálya, opcionális titkosított titoktár)</description>
     <message>CFA4 needs your password to apply the change you approved</message>
     <message xml:lang="hu">A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához</message>
     <icon_name>io.github.ubuntuokos.cfa4</icon_name>

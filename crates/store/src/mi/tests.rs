@@ -175,11 +175,13 @@ async fn the_tables_refuse_what_the_rules_forbid() {
 #[tokio::test]
 async fn the_mi_schema_migrates_back_and_forth() {
     let Some((_db, store)) = setup().await else { return };
+    assert_eq!(store.rollback("mi").await.expect("down change events"), Some(2));
+    assert_eq!(count(&store, "SELECT count(*) FROM pg_namespace WHERE nspname = 'mi'").await, 1, "the schema stays until step 1 is undone");
     assert_eq!(store.rollback("mi").await.expect("down"), Some(1));
     assert_eq!(count(&store, "SELECT count(*) FROM pg_namespace WHERE nspname = 'mi'").await, 0);
     assert_eq!(store.rollback("mi").await.expect("nothing left"), None);
-    assert_eq!(store.migrate().await.expect("up"), vec![("mi".to_owned(), 1)]);
-    assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'mi'").await, 10);
+    assert_eq!(store.migrate().await.expect("up"), vec![("mi".to_owned(), 1), ("mi".to_owned(), 2)]);
+    assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'mi'").await, 11);
 }
 
 // ---- embeddings (PG-4) ----

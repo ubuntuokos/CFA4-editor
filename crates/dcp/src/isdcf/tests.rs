@@ -62,3 +62,17 @@ fn not_a_name() {
     assert_eq!(parse("A_XYZ-1_F_EN-XX_51_2K_20261114_SMPTE_OV"), None);
     assert_eq!(parse(""), None);
 }
+
+#[test]
+fn caption_markers_and_audio_codes_of_the_isdcf_registry() {
+    for (marker, closed) in [("CCAP", true), ("OCAP", false), ("OPNCAP", false)] {
+        let n = parse(&format!("MyFilm_FTR-1_F_EN-EN-{marker}_US-G_51-HI-VI-SL_2K_ST_20261114_FAC_SMPTE_OV")).unwrap();
+        assert_eq!((n.closed_captions, n.open_captions), (closed, !closed), "{marker}");
+        assert!(n.unknown.is_empty() && n.unknown_audio_codes().is_empty(), "{marker}: {n:?}");
+        assert_eq!(n.audio_language.as_deref(), Some("EN"));
+    }
+    let n = parse("MyFilm_FTR-1_F_EN-XX_US-G_20-HI_2K_ST_20261114_FAC_SMPTE_OV").unwrap();
+    assert_eq!((n.audio_channels(), n.unknown_audio_codes().is_empty()), (Some(2), true));
+    let n = parse("MyFilm_FTR-1_F_EN-XX_US-G_51-ZZ_2K_ST_20261114_FAC_SMPTE_OV").unwrap();
+    assert_eq!(n.unknown_audio_codes(), ["ZZ"]);
+}

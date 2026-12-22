@@ -188,6 +188,10 @@ class ExportRows(QObject):
         self.hw_lookahead = _combo(parent, "export.video.hwLookahead", HW_LOOKAHEADS)
         self.hw_uni_b = QCheckBox(tr("Unidirectional B-frames"), parent)
         self.hw_uni_b.setObjectName("export.video.hwUniDirectionalB")
+        self.hw_b_refs = QCheckBox(tr("Hierarchical B-frames"), parent)
+        self.hw_b_refs.setObjectName("export.video.hwBFrameRefs")
+        self.hw_tf = QCheckBox(tr("Temporal filter"), parent)
+        self.hw_tf.setObjectName("export.video.hwTemporalFilter")
         self.hw_caps: dict[str, Any] = {}
         self.profile_info = QLabel(parent)
         self.profile_info.setObjectName("export.video.profileInfo")
@@ -219,6 +223,8 @@ class ExportRows(QObject):
             combo_row("hwTuning", self.hw_tuning, ("hardwareTuning", "quality")),
             combo_row("hwLookahead", self.hw_lookahead, ("hardwareTuning", "lookahead")),
             check_row("hwUniDirectionalB", self.hw_uni_b, ("hardwareTuning", "uniDirectionalB")),
+            check_row("hwBFrameRefs", self.hw_b_refs, ("hardwareTuning", "hierarchicalB")),
+            check_row("hwTemporalFilter", self.hw_tf, ("hardwareTuning", "temporalFilter")),
             check_row("gpu", self.gpu, ("gpuRendering",), "auto", "off"),
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
@@ -249,6 +255,8 @@ class ExportRows(QObject):
         video.addRow(tr("Quality tuning"), self.hw_tuning)
         video.addRow(tr("Lookahead"), self.hw_lookahead)
         video.addRow(self.hw_uni_b)
+        video.addRow(self.hw_b_refs)
+        video.addRow(self.hw_tf)
         video.addRow(tr("GPU Rendering"), self.gpu)
         video.addRow(self.max_depth)
         video.addRow(self.max_quality)
@@ -360,6 +368,8 @@ class ExportRows(QObject):
             "hwTuning": hw and caps.get("ultraHighQuality") is True and enc == "hevc",
             "hwLookahead": hw and _level(caps) > 0,
             "hwUniDirectionalB": hw and caps.get("uniDirectionalB") is True,
+            "hwBFrameRefs": hw and caps.get("bFrameRefs") is True,
+            "hwTemporalFilter": hw and caps.get("temporalFilter") is True,
             "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
             "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio, "binaural": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,

@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -58,6 +60,8 @@ def test_a_new_stage_file_of_an_existing_project_fails(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x", "CFA4-A-001-F2-TERV.md": "x"})
     errors = CHECK.check(root)
     assert len(errors) == 1 and "CFA4-A-001-F2-TERV.md" in errors[0]
+    # The message also says how a new, owner-approved project is registered.
+    assert "docs/plans/README.md" in errors[0] and "approval" in errors[0]
 
 
 def test_markdown_in_a_project_folder_fails(tmp_path: Path) -> None:
@@ -124,11 +128,149 @@ def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
 
 
+def _exceptions(root: Path, body: str) -> str:
+    text = f"# Kivételek\n\n## Kivételek\n\n{body}"
+    (root / "docs/coordination-exceptions.md").write_text(text, encoding="utf-8")
+    return text
+
+
+def test_a_valid_owner_exception_makes_the_check_green(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x", "CFA4-A-001-F2-TERV.md": "x"})
+    text = _exceptions(root, "- #42 | indok | https://github.com/o/r/pull/42#issuecomment-1, 2026-12-17 10:00 | 2026-12-18 10:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now)
+    assert errors == [] and len(active) == 1
+    assert CHECK.valid_exceptions(text, "cfa4-plan-index", 43, now) == ([], [])
+
+
+def test_an_expired_exception_is_not_valid(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(root, "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-17 11:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now) == ([], [])
+    early = CHECK.datetime(2026, 12, 17, 10, 30, tzinfo=CHECK.TIMEZONE)
+    assert len(CHECK.valid_exceptions(text, "cfa4-plan-index", 42, early)[1]) == 1
+
+
+def test_a_check_name_exception_is_valid_and_a_typo_is_an_error(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(
+        root,
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42 | indok | 2026-12-17 10:00 | nem-datum\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now)
+    assert len(active) == 1 and any("nem-datum" in e for e in errors)
+
+
+def test_an_exception_for_another_check_does_not_match(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(
+        root,
+        "- cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42/cargo-check | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now) == ([], [])
+
+
+def test_a_pr_scoped_exception_needs_a_known_matching_pr(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(
+        root,
+        "- #42 | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n"
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    # Without a known PR only the general check-name entry counts.
+    _errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", None, now)
+    assert [e.target for e in active] == ["cfa4-plan-index"]
+    _errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now)
+    assert len(active) == 3
+
+
+def test_an_expiry_compares_utc_instants_across_the_dst_fall_back(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    # 2027-10-31 02:30 Budapest happens twice; the expiry is the first occurrence (00:30 UTC).
+    text = _exceptions(root, "- cfa4-plan-index | indok | 2026-12-17 10:00 | 2027-10-31 02:30\n")
+    before = CHECK.datetime(2027, 10, 30, 12, 0, tzinfo=CHECK.TIMEZONE)
+    assert len(CHECK.valid_exceptions(text, "cfa4-plan-index", 42, before)[1]) == 1
+    first_pass_after = CHECK.datetime(2027, 10, 31, 2, 45, tzinfo=CHECK.TIMEZONE, fold=0)
+    assert CHECK.valid_exceptions(text, "cfa4-plan-index", 42, first_pass_after) == ([], [])
+    second_pass = CHECK.datetime(2027, 10, 31, 2, 15, tzinfo=CHECK.TIMEZONE, fold=1)
+    assert CHECK.valid_exceptions(text, "cfa4-plan-index", 42, second_pass) == ([], [])
+
+
+def test_an_expiry_below_year_one_is_inactive_and_skipped(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(
+        root,
+        "- cfa4-plan-index | indok | 2026-12-17 10:00 | 0001-01-01 00:00\n"
+        "- #42/cfa4-plan-index | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n",
+    )
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now)
+    assert errors == [] and [e.target for e in active] == ["#42/cfa4-plan-index"]
+
+
+def test_a_target_with_a_slash_needs_a_check_name(tmp_path: Path) -> None:
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    text = _exceptions(root, "- #42/ | indok | 2026-12-17 10:00 | 2026-12-18 10:00\n")
+    now = CHECK.datetime(2026, 12, 17, 12, 0, tzinfo=CHECK.TIMEZONE)
+    errors, active = CHECK.valid_exceptions(text, "cfa4-plan-index", 42, now)
+    assert active == [] and any("#42/" in e for e in errors)
+
+
+def test_an_exception_in_the_pr_file_does_not_count(tmp_path: Path) -> None:
+    body = "- #42 | indok | 2026-12-17 10:00 | 2099-01-01 10:00\n"
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(root, body)
+    _git(root, "init", "-q")
+    _git(root, "add", "docs/plans/README.md", "docs/plans/CFA4-A-001.md")
+    _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    (root / "docs/plans/CFA4-A-001-F2-TERV.md").write_text("x", encoding="utf-8")
+    assert CHECK.main(["--root", str(root), "--base", "HEAD", "--pr", "42"]) == 1
+
+
+def test_a_base_exception_makes_the_check_green(tmp_path: Path) -> None:
+    body = "- #42 | indok | 2026-12-17 10:00 | 2099-01-01 10:00\n"
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
+    _exceptions(root, body)
+    _git(root, "init", "-q")
+    _git(root, "add", "docs/coordination-exceptions.md", "docs/plans/README.md", "docs/plans/CFA4-A-001.md")
+    _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    (root / "docs/plans/CFA4-A-001-F2-TERV.md").write_text("x", encoding="utf-8")
+    assert CHECK.main(["--root", str(root), "--base", "HEAD", "--pr", "42"]) == 0
+
+
+def test_without_base_no_exception_is_applied(tmp_path: Path) -> None:
+    body = "- #42 | indok | 2026-12-17 10:00 | 2099-01-01 10:00\n"
+    root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x", "CFA4-A-001-F2-TERV.md": "x"})
+    _exceptions(root, body)
+    assert CHECK.main(["--root", str(root), "--pr", "42"]) == 1
+
+
+def test_the_pr_number_from_a_merge_group_event(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    event = tmp_path / "event.json"
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+    event.write_text(
+        '{"merge_group": {"head_ref": "refs/heads/gh-readonly-queue/main/pr-918-3c183d06"}}', encoding="utf-8"
+    )
+    assert CHECK._pr_from_event() == 918
+    # A group with more than one PR does not give a single PR number.
+    event.write_text(
+        '{"merge_group": {"head_ref": "refs/heads/gh-readonly-queue/main/pr-1-abc/pr-2-def"}}', encoding="utf-8"
+    )
+    assert CHECK._pr_from_event() is None
+
+
 def test_a_base_that_names_no_commit_is_an_error(tmp_path: Path) -> None:
     root = _repo(tmp_path, ROW_A, files={"CFA4-A-001.md": "x"})
     _git(root, "init", "-q")
     _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "base")
     assert isinstance(CHECK.load_base(root, "nincs-ilyen-ref"), str)
     first = CHECK.load_base(root, "HEAD")
-    assert isinstance(first, CHECK.Base) and first.register is None
+    assert isinstance(first, CHECK.Base) and first.register is None and first.exceptions is None
     assert CHECK.main(["--root", str(root), "--base", "nincs-ilyen-ref"]) == 2

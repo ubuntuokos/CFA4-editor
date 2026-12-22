@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..i18n import N_, fmt, tr
 from ..timecode import format_timecode, frame_ticks
 
@@ -36,24 +37,12 @@ LABELS = (
     "Violet", "Iris", "Caribbean", "Lavender", "Cerulean", "Forest", "Rose", "Mango",
     "Purple", "Blue", "Teal", "Magenta", "Tan", "Green", "Brown", "Yellow",
 )  # fmt: skip
-MARKER_RGB = {
-    **dict.fromkeys(("Rose", "Magenta"), "#c13c3d"),
-    **dict.fromkeys(("Purple", "Violet", "Lavender"), "#a98caf"),
-    **dict.fromkeys(("Mango", "Brown", "Tan"), "#da7639"),
-    "Yellow": "#c9a344",
-    **dict.fromkeys(("Blue", "Iris", "Cerulean"), "#568bf4"),
-    **dict.fromkeys(("Teal", "Caribbean"), "#72f0d7"),
-}
-DEFAULT_MARKER_RGB = "#758542"
+MARKER_RGB = content.MARKER_RGB
+DEFAULT_MARKER_RGB = content.DEFAULT_MARKER_RGB
 # the Markers panel's colour filter (egui's MARKER_FILTER), one chip per marker colour
 MARKER_FILTER = ("Green", "Rose", "Purple", "Mango", "Yellow", "Blue", "Teal")
 # label colours of items (cfa4_project::Label::rgb), for the Metadata label menu swatches
-LABEL_RGB = {
-    "Violet": "#380ea7", "Iris": "#1d4a64", "Caribbean": "#355418", "Lavender": "#6b1c82",
-    "Cerulean": "#23535a", "Forest": "#404a11", "Rose": "#801836", "Mango": "#803f17",
-    "Purple": "#590db0", "Blue": "#192d94", "Teal": "#1f4d45", "Magenta": "#791c56",
-    "Tan": "#6c5b47", "Green": "#295c2d", "Brown": "#583d14", "Yellow": "#6e6628",
-}  # fmt: skip
+LABEL_RGB = content.LABEL_RGB
 
 
 def marker_rgb(label: Any) -> QColor:

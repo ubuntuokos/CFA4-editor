@@ -24,6 +24,7 @@ repository = "https://github.com/ubuntuokos/CFA4-editor"
 [workspace.dependencies]
 # internal
 cfa4-time = { path = "crates/time" }
+cfa4-tlx = { path = "crates/tlx" }
 cfa4-route = { path = "crates/route" }
 cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
@@ -33,6 +34,7 @@ cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
 cfa4-bitstream = { path = "crates/bitstream" }
+cfa4-crypt = { path = "crates/crypt" }
 cfa4-isobmff = { path = "crates/isobmff" }
 cfa4-avi = { path = "crates/avi" }
 cfa4-matroska = { path = "crates/matroska" }
@@ -53,7 +55,8 @@ cfa4-dts = { path = "crates/dts" }
 cfa4-auro = { path = "crates/auro" }
 cfa4-truehd = { path = "crates/truehd" }
 cfa4-tcsync = { path = "crates/tcsync" }
-cfa4-surface-adapters = { path = "crates/surface-adapters" }
+cfa4-alsa-announce = { path = "crates/alsa-announce" }
+cfa4-surface-adapters = { path = "crates/surface-adapters", default-features = false }
 cfa4-surface-catalog = { path = "crates/surface-catalog" }
 cfa4-tcsync-io = { path = "crates/tcsync-io" }
 cfa4-surface-model = { path = "crates/surface-model" }
@@ -161,8 +164,10 @@ cfa4-captions = { path = "crates/captions" }
 cfa4-credits = { path = "crates/credits" }
 cfa4-live = { path = "crates/live" }
 cfa4-speech = { path = "crates/speech" }
+cfa4-face = { path = "crates/face" }
 cfa4-tts = { path = "crates/tts" }
 cfa4-tts-text = { path = "crates/tts-text" }
+cfa4-hte = { path = "crates/hte" }
 cfa4-render = { path = "crates/render" }
 cfa4-gpu = { path = "crates/gpu" }
 cfa4-scopes = { path = "crates/scopes" }
@@ -171,6 +176,8 @@ cfa4-mi = { path = "crates/mi" }
 cfa4-recipe = { path = "crates/recipe" }
 cfa4-style = { path = "crates/style" }
 cfa4-sfx = { path = "crates/sfx" }
+cfa4-gate = { path = "crates/gate" }
+cfa4-pack = { path = "crates/pack" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
 cfa4-ingest = { path = "crates/ingest" }
@@ -191,9 +198,13 @@ rsmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rsmpeg", default-f
 rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg" }
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
+cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
+cfa4-usd-import = { path = "crates/usd-import" }
 cfa4-model3d = { path = "crates/model3d" }
+cfa4-texture-model = { path = "crates/texture-model" }
+cfa4-texture-backend = { path = "crates/texture-backend" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
@@ -214,9 +225,16 @@ proptest = "1"
 roxmltree = "0.21"
 # D-Cinema decryption (ST 429-6 encrypted triplets, ST 430-1 KDM; #933): RustCrypto, MIT OR Apache-2.0
 aes = "0.9"
+# Password-protected export files (CFA4-NYILT-TITKOSITAS-001, E1): RustCrypto, MIT OR Apache-2.0
+aes-gcm = "0.11"
+argon2 = "0.6"
+zeroize = "1"
+ctr = "0.10"
+getrandom = "0.4"
 hmac = "0.13"
 sha1 = "0.11"
 sha2 = "0.11"
+blake3 = { version = "1.8", default-features = false, features = ["std", "prefer_intrinsics"] }
 rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
 base64 = "0.23"
 cfa4-docpath = { version = "0.1.0", path = "vendor/cfa4-libs/docpath" }

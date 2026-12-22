@@ -5,6 +5,7 @@
 //! payload is read as it is. Reading past the end yields zero bits and sets
 //! [`Bits::overrun`], which the callers turn into an error.
 
+#[derive(Clone)]
 pub(crate) struct Bits<'a> {
     data: &'a [u8],
     /// Position in bits from the start of `data`.
@@ -64,6 +65,11 @@ impl<'a> Bits<'a> {
 
     pub(crate) fn is_byte_aligned(&self) -> bool {
         self.pos & 7 == 0
+    }
+
+    /// A reader `bytes` further on than the byte this one is in (the start of a tile's data).
+    pub(crate) fn offset(&self, bytes: usize) -> Self {
+        Self { data: self.data, pos: (self.pos >> 3).saturating_add(bytes).saturating_mul(8), overrun: false }
     }
 
     /// Bits left in the payload.

@@ -43,7 +43,7 @@ Implemented from the SMPTE documents (editions used):
 | SMPTE ST 2067-2 / 2067-5 | 2020 | IMF track files (writer): OP1a, KAG 1, at least 8 KiB of fill after the header, primary package, frame-wrapped pictures in 60 s essence partitions each followed by an index partition, clip-wrapped 24-bit sound at the sample rate with a constant-rate index, UMIDs, the MCA channel assignment, reference image edit rate and audio alignment level |
 | SMPTE ST 2067-21 | 2026 | IMF App 2E pictures (writer): RGBA (QE.1 / QE.2 component ranges) or CDCI (narrow-range levels) descriptor, the JPEG 2000 sub-descriptor with coding style, quantization and J2CLayout |
 | SMPTE ST 422 | 2022, Table 3 | the IMF JPEG 2000 picture coding labels (profile and level from Rsiz) |
-| SMPTE ST 377-4 | (via asdcplib's dictionary and real DCP-o-matic files) | MCA labels (writer): soundfield group and audio channel label sub-descriptors on the sound descriptor |
+| SMPTE ST 377-4 | (via asdcplib's dictionary and real DCP-o-matic files) | MCA labels (writer and reader): soundfield group and audio channel label sub-descriptors on the sound descriptor; `mca::sound_mca` reads the `ChannelAssignment`, the channel count and the label sub-descriptors back from the header partition |
 
 ## Timed text track files
 

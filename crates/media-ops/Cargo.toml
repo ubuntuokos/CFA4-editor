@@ -1,0 +1,20 @@
+[package]
+name = "cfa4-media-ops"
+description = "CFA4 media operations (layer L5): the allow-listed ffmpeg-skill operations as a Rust API with an isolated adapter (CFA4-FFMPEG-SKILL-PLAN-001, F1)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+cfa4-sandbox = { workspace = true }
+# Process groups and CPU affinity through the safe API (the same crate as cfa4-dcp-inspect).
+rustix = { version = "1", default-features = false, features = ["std", "process", "thread"] }

@@ -658,8 +658,8 @@ fn camera_keys_cut_and_select() {
         s.shortcuts.bindings.iter().filter(|b| b.command.starts_with("multicam.")).map(|b| (b.command.clone(), b.keys.clone())).collect();
     assert!(keys.contains(&("multicam.selectCamera1".into(), "1".into())), "{keys:?}");
     assert!(keys.contains(&("multicam.cutToCamera2".into(), "Ctrl+2".into())), "{keys:?}");
-    // ⌃9 is Premiere's macOS key; on Linux Ctrl+9 is Toggle All Audio Targets (⌘9 there), which
-    // wins, so Cut to Camera 9 has no default key
+    // the Premiere table's `Ctrl+9` lands on the same Ctrl key as Toggle All Audio Targets (`Cmd+9`),
+    // which wins, so Cut to Camera 9 has no default key
     let nine = keys.contains(&("multicam.cutToCamera9".into(), "Ctrl+9".into()));
     assert!(!nine, "{keys:?}");
 }

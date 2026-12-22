@@ -4230,6 +4230,16 @@
 	Clear Legibility Markers	Lesbarkeitsmarken löschen
 	Text legibility: no problems found	Textlesbarkeit: keine Probleme gefunden
 	Text legibility: {count} problems marked on the timeline (orange markers)	Textlesbarkeit: {count} Probleme in der Zeitleiste markiert (orange Marken)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikaler Bilddurchlauf
+	Rolls per Second	Durchläufe pro Sekunde
+	Bar Height	Höhe des Synchronbalkens
+	Tear	Riss
+	TV Reception	TV-Empfang
+	Ghost Offset	Geisterbild-Versatz
+	Ghost Strength	Geisterbild-Stärke
+	Interference	Störung
+	Old TV	Alter Fernseher
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bit-Crush
 	Bits per Channel	Bits pro Kanal
@@ -4260,6 +4270,17 @@
 	Tiles	Kacheln
 	Band Direction	Streifenrichtung
 	Jitter Direction	Jitter-Richtung
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Bildsprung
+	Jumps per Second	Sprünge pro Sekunde
+	Wave Jitter	Wellen-Jitter
+	Line Block	Zeilenblöcke
+	Band Height	Bandhöhe
+	Analog Noise	Analoges Rauschen
+	Digital Stripe	Digitale Streifen
+	Density	Dichte
+	Stripe Height	Streifenhöhe
+	Color Intensity	Farbintensität
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Rasterdruck
 	Dither	Dithering
@@ -4654,6 +4675,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	Seite {page}: Grafikvorlage “{template}” hat nicht für den ganzen Text des Blocks ein Feld; der Rest wird weggelassen
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	Seite {page}: Vorlagenfeld “{control}” → “{part}” wird nicht verwendet (kein solches Textfeld, oder nicht Kopf, Hauptteil oder Fuß)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	Seite {page}: auf Titel-, Vorspann-, Kapitel- und Bauchbindenseiten werden Bilder weggelassen
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stottern
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Abschnittslänge
+	Probability	Wahrscheinlichkeit
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Auto-Farbe
 	Auto Contrast	Auto-Kontrast
@@ -4663,6 +4691,9 @@
 	Black Clip	Schwarz beschneiden
 	White Clip	Weiß beschneiden
 	Snap Neutral Midtones	Neutrale Mitteltöne ausrichten
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nach unten
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Verschiebt ein 2,39:1-Bild mit schwarzen Balken an den unteren Bildrand: beide schwarzen Balken oben, Platz für Untertitel
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Bild-im-Bild 35 % oben links
 	Picture-in-picture: 35 % scale in the upper left	Bild-im-Bild: 35 % Skalierung oben links
@@ -4674,6 +4705,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Geteilter Bildschirm: die mittlere Hälfte des Bildes füllt die linke Bildhälfte
 	Split Screen Right	Geteilter Bildschirm rechts
 	Split screen: the middle half of the picture fills the right half of the frame	Geteilter Bildschirm: die mittlere Hälfte des Bildes füllt die rechte Bildhälfte
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duoton
+	Gradient Map	Verlaufsumsetzung
+	Night Vision	Nachtsicht
+	Midtone Color	Mitteltonfarbe
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Zeilenstärke
@@ -4700,6 +4736,13 @@
 	Lower Threshold	Untere Schwelle
 	Upper Threshold	Obere Schwelle
 	Ascending	Aufsteigend
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Sternstrahlen
+	Diffraction	Beugung
+	Light Trails	Lichtspuren
+	Trail Length	Spurlänge
+	Neon	Neon
+	Hue Drift	Farbtondrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Zeitliche Rauschminderung
 	Frames Each Side	Bilder je Seite
@@ -4851,6 +4894,11 @@
 	24-bit	24 Bit
 	32-bit float	32 Bit Gleitkomma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-Pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptives Schärfen
+	Limit	Begrenzung
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residuum
@@ -4859,6 +4907,19 @@
 	Encode Resolution	Kodierauflösung
 	Half	Halb
 	Quarter	Viertel
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Schneller Glitch
+	Kaleidoscope Mirror	Kaleidoskop-Spiegel
+	Glitch Amount	Glitch-Stärke
+	Channel Shift	Kanalversatz
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tone Mapping
+	Source Peak	Quellspitze
+	Hue Preservation	Farbton erhalten
+	Highlight Desaturation	Lichter entsättigen
+	BT.2390	BT.2390
+	ACES Filmic	ACES Film
+	Soft Filmic	Weicher Film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-Blüte
 	Start Time (seconds)	Startzeit (Sekunden)
@@ -5223,6 +5284,8 @@
 	DVD menu	DVD-Menü
 	Menu title	Menütitel
 	Chapter menu	Kapitelmenü
+	DVD subtitles	DVD-Untertitel
+	Subtitle language (en)	Untertitelsprache (en)
 	System	System
 	Locations	Orte
 	External Programs	Externe Programme
@@ -5785,6 +5848,8 @@
 	Quality tuning	Qualitätsabstimmung
 	Lookahead	Lookahead
 	Unidirectional B-frames	Unidirektionale B-Frames
+	Hierarchical B-frames	Hierarchische B-Frames
+	Temporal filter	Temporaler Filter
 	High quality	Hohe Qualität
 	Ultra high quality	Höchste Qualität
 	Headphone monitor	Kopfhörer-Monitor
@@ -5894,3 +5959,399 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	Ein DCP läuft über Kinolautsprecher: DCP-o-matic erhält die Lautsprechermischung.
 # F10-C19b: media layer
 	New Media Layer	Neue Medienebene
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-Maus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle Status
+	All types	Alle Typen
+	All vendors	Alle Hersteller
+	Best effort	Bestmöglich
+	Blocked: see the reason above.	Blockiert: siehe Grund oben.
+	Blocked: {reason}	Blockiert: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilität
+	Connection	Verbindung
+	Control surface	Bedienoberfläche
+	Controller Devices	Controller-Geräte
+	Controller Devices…	Controller-Geräte…
+	Dial / key pad	Drehregler / Tastenfeld
+	In use by another program	Von einem anderen Programm belegt
+	Indirect (system driver)	Indirekt (Systemtreiber)
+	Jog / shuttle	Jog / Shuttle
+	LCD key pad	LCD-Tastenfeld
+	Last test	Letzter Test
+	Loading the device catalogue…	Gerätekatalog wird geladen…
+	Model dependent	Modellabhängig
+	Network controller	Netzwerk-Controller
+	No feature is listed for this model yet.	Für dieses Modell ist noch keine Funktion aufgeführt.
+	No hardware test report yet.	Noch kein Hardware-Testbericht.
+	Only part of it is verified by a hardware test report.	Nur ein Teil ist durch einen Hardware-Testbericht belegt.
+	Partial	Teilweise
+	Partially verified	Teilweise geprüft
+	Pedal	Pedal
+	Phase	Phase
+	Planned	Geplant
+	Re-verification needed: the report is for another adapter version.	Neuprüfung nötig: Der Bericht gilt für eine andere Adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Schreibgeschützt: jedes Gerät, das CFA4 plant oder unterstützt, verbunden oder nicht. Der Status wird aus Hardware-Testberichten berechnet.
+	Reason	Grund
+	Search by name…	Nach Namen suchen…
+	Status: {status} · Goal: {goal}	Status: {status} · Ziel: {goal}
+	The adapter does not offer this feature.	Der Adapter bietet diese Funktion nicht an.
+	The device catalogue could not be read: {error}	Der Gerätekatalog konnte nicht gelesen werden: {error}
+	This engine does not offer the device catalogue.	Diese Engine bietet den Gerätekatalog nicht an.
+	USB	USB
+	Unavailable	Nicht verfügbar
+	Unsupported	Nicht unterstützt
+	Verified	Geprüft
+	Verified with firmware {firmware}.	Geprüft mit Firmware {firmware}.
+	Virtual device	Virtuelles Gerät
+	none yet	noch keine
+	{shown} of {total} device(s)	{shown} von {total} Gerät(en)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Zertifikatsketten
+	Signer	Unterzeichner
+	Intermediate	Zwischenzertifikat
+	Root	Wurzel
+	Valid until	Gültig bis
+	Thumbprint	Fingerabdruck
+	Edit rate	Schnittrate
+	Aspect ratio	Seitenverhältnis
+	Encrypted	Verschlüsselt
+	Signature verifies	Signatur gültig
+	Signature does not verify: {error}	Signatur ungültig: {error}
+	Chain problem: {error}	Kettenproblem: {error}
+	Issuer	Aussteller
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenz-Laufzeit
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimentell, nur für Fachleute. Dies startet eine lokale Inferenz-Engine eines Drittanbieters auf diesem Computer. Verwenden Sie sie nur, wenn Sie verstehen, was das für Speicher, Festplattenplatz und Sicherheit bedeutet.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: nicht installiert. Die Laufzeit ist aus und kann von hier noch nicht eingeschaltet werden.
+	Enable the local inference runtime	Lokale Inferenz-Laufzeit aktivieren
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimentell, nicht verifiziert: Textgenerierung, Chat, Bildverständnis, strukturierte Extraktion.
+	Not available: embeddings, audio and video.	Nicht verfügbar: Einbettungen, Audio und Video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Die Engine läuft als eigener Prozess, den nur diese Anwendung auf diesem Computer erreichen kann. Sie hat zur Laufzeit keinen Netzwerkzugriff, sendet keine Telemetrie und lädt keine Modelle herunter. Es werden nur Modelldateien verwendet, die Sie selbst bereitstellen.
+	Models are managed in the Model Manager, not here.	Modelle werden im Modellmanager verwaltet, nicht hier.
+# F10-C19c: layer groups
+	Stagger	Staffelung
+	Choose…	Auswählen…
+	File:	Datei:
+	Item:	Element:
+	Importing…	Importiere…
+	Import External File	Externe Datei importieren
+	Import External File…	Externe Datei importieren…
+	Show origins	Herkunft anzeigen
+	HLS ABR ladder	HLS-ABR-Leiter
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP-Live-Streaming-Leiter: H.264 in 1080p, 720p, 480p und 360p (6, 3, 1,5 und 0,8 Mbit/s), AAC 160 kbit/s, 6-Sekunden-Segmente; Varianten, die höher als die Sequenz sind, entfallen
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Bildschirm für Vollbildwiedergabe
+	Warn when free space is below	Warnen, wenn der freie Speicher unter
+	When a camera card is inserted	Wenn eine Kamerakarte eingelegt wird
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Weiß, mit Kontur
+	White on a dark box	Weiß auf dunklem Kasten
+	Yellow, outlined	Gelb, mit Kontur
+	Make Captions	Untertitel erstellen
+	Transcribing…	Transkribiere…
+	{count} captions	Untertitel: {count}
+	No captions yet	Noch keine Untertitel
+	Make Quick Clip Captions	Schnellclip-Untertitel erstellen
+	Quick Clip Caption Style	Untertitelstil des Schnellclips
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-Beschleunigung: mit dieser GPU verfügbar (experimentell)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-Beschleunigung: nur CPU (ROCm-Laufzeit nicht nutzbar)
+	ROCm runtime: {version}	ROCm-Laufzeit: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: nicht installiert. Die Laufzeit ist aus.
+	Status: installed and off.	Status: installiert und aus.
+	Status: running.	Status: läuft.
+	I understand the warning above and want to use the runtime.	Ich habe die obige Warnung verstanden und möchte die Laufzeit verwenden.
+	No sound folder	Kein Geräuschordner
+	Search sounds	Geräusche suchen
+	Place at playhead	An Abspielposition platzieren
+	{n} sounds loaded.	{n} Geräusche geladen.
+	{n} sounds were refused (first: {id}: {reason}).	{n} Geräusche wurden abgelehnt (erstes: {id}: {reason}).
+	{n} sounds	{n} Geräusche
+	Licence: {spdx}	Lizenz: {spdx}
+	Source: {source}	Quelle: {source}
+	Credit: {credit}	Namensnennung: {credit}
+	Sound Effects	Soundeffekte
+	No style folder	Kein Stilordner
+	No style	Kein Stil
+	Open styles…	Stile öffnen…
+	{n} styles loaded.	{n} Stile geladen.
+	{n} styles were refused (first: {folder}: {message}).	{n} Stile wurden abgelehnt (erster: {folder}: {message}).
+	Roles: {roles}	Rollen: {roles}
+	Stream Copy	Stream-Kopie
+	Stream Copy failed.	Stream-Kopie fehlgeschlagen.
+	Bit-exact	Bitgenau
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-Profil
+	Preserve	Beibehalten
+	Verify	Prüfen
+	Copying…	Kopieren…
+	Cancelling…	Wird abgebrochen…
+	Guarantee	Garantie
+	Multiplex	Multiplex
+	Service name	Dienstname
+	Service provider	Dienstanbieter
+	Timestamps	Zeitstempel
+	HSL Qualifier	HSL-Qualifizierer
+	Lightness Min	Minimale Helligkeit
+	Lightness Max	Maximale Helligkeit
+	Keep Selection	Auswahl beibehalten
+	Remove Selection	Auswahl entfernen
+	Matte View	Matte-Ansicht
+	Allow this external request?	Diese externe Anfrage zulassen?
+	Provider	Anbieter
+	Purpose	Zweck
+	Address called	Aufgerufene Adresse
+	Host	Host
+	Leaves this computer	Verlässt diesen Computer
+	Size limit	Größenlimit
+	Size reported	Gemeldete Größe
+	Terms	Bedingungen
+	Target	Ziel
+	Only project metadata	Nur Projektmetadaten
+	File: {path}	Datei: {path}
+	Metadata (oEmbed)	Metadaten (oEmbed)
+	Size check	Größenprüfung
+	I allow this one request	Ich erlaube diese eine Anfrage
+	Approval is not connected yet; nothing is sent.	Die Freigabe ist noch nicht angebunden; es wird nichts gesendet.
+	The called address, with the video address inside it	Die aufgerufene Adresse mit der darin enthaltenen Videoadresse
+	This computer's IP address	Die IP-Adresse dieses Computers
+	The program name (User-Agent: CFA4)	Der Programmname (User-Agent: CFA4)
+	Object View	Objektansicht
+	{objects} objects, {beds} bed channels	{objects} Objekte, {beds} Bettkanäle
+	Mask Reveal	Maskenenthüllung
+	Start Size	Startgröße
+	Expansion	Ausweitung
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Auffälligkeit
+	Face	Gesicht
+	Largest	Größtes
+	Leftmost	Ganz links
+	Rightmost	Ganz rechts
+	Custom Aspect	Eigenes Seitenverhältnis
+	Quick Clip Split Screen	Geteilter Bildschirm des Schnellclips
+	Follow faces	Gesichtern folgen
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisch neu framen hält ein Gesicht im Bild statt des unruhigsten Bereichs
+	Top and bottom	Oben und unten
+	Split Screen	Geteilter Bildschirm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Zwei Sprecher in den beiden Hälften: der gewählte Clip (eine Zweier-Einstellung) oder der Clip unter der Abspielposition
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Diese Version hat keine Gesichtserkennung: Automatisch neu framen folgt dem unruhigsten Bereich
+	Face model	Gesichtsmodell
+	Download the face model	Gesichtsmodell herunterladen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Das Gesichtsmodell ({kb} KB, {licence}) ist nicht heruntergeladen: Lies die Lizenz, akzeptiere sie und lade es herunter.
+	Downloading the face model…	Gesichtsmodell wird heruntergeladen…
+	The face model was downloaded.	Das Gesichtsmodell wurde heruntergeladen.
+	Channel Matte	Kanalmaske
+	Displacement Map	Verschiebungskarte
+	Matte Channel	Maskenkanal
+	Map	Karte
+	Horizontal Channel	Horizontaler Kanal
+	Vertical Channel	Vertikaler Kanal
+	Edges	Ränder
+	Clamp	Begrenzen
+	Wrap	Umbrechen
+	Transparent	Transparent
+	Template tracker	Vorlagen-Tracker
+	Production Board	Produktionsübersicht
+	Ready for approval	Bereit zur Freigabe
+	Not ready for approval: {reason}	Nicht bereit zur Freigabe: {reason}
+	Blur Type	Unschärfetyp
+	Blur Center	Unschärfezentrum
+	Best	Beste
+	Text Reveal	Textenthüllung
+	Bold	Fett
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	nah an der Länge
+	whole sentences	ganze Sätze
+	few pauses	wenige Pausen
+	lively	lebhaft
+	keywords	Stichwörter
+	Keywords (optional)	Stichwörter (optional)
+	Find Clips	Clips finden
+	Find stretches of this length in what is said (transcribes the clip first)	Sucht Abschnitte dieser Länge im Gesprochenen (transkribiert den Clip zuerst)
+	Clip Suggestions	Clip-Vorschläge
+	Play	Abspielen
+	Use This Clip	Diesen Clip verwenden
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Nur diesen Abschnitt des Schnellclips behalten (Rückgängig holt den Rest zurück)
+	{count} suggestions	{count} Vorschläge
+	No stretch of this length was found: try another length	Kein Abschnitt dieser Länge gefunden: versuchen Sie eine andere Länge
+	Looking for clips…	Clips werden gesucht…
+	Clip kept. Undo brings the whole video back.	Clip behalten. Rückgängig holt das ganze Video zurück.
+	The clip changed: find clips again	Der Clip hat sich geändert: Clips erneut suchen
+	Suggest Quick Clips	Schnellclips vorschlagen
+	Use Clip Suggestion	Clip-Vorschlag verwenden
+	Debugging	Fehlersuche
+	Information	Information
+	Log level	Protokollstufe
+	Logs and Diagnostics	Protokolle und Diagnose
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket geschrieben: {path} ({files} Dateien). CFA4 sendet es nirgendwohin.
+	CFA4 editor	CFA4-Editor
+	Collecting…	Sammle…
+	Component	Komponente
+	Copied.	Kopiert.
+	Create Diagnostics Bundle…	Diagnosepaket erstellen…
+	Log folder: {path}	Protokollordner: {path}
+	Open Log Folder	Protokollordner öffnen
+	The bundle could not be written: {message}	Das Paket konnte nicht geschrieben werden: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Die Versionen der Programme und Bibliotheken, auf denen dieses CFA4 läuft. Kopieren Sie sie in einen Fehlerbericht.
+	Versions	Versionen
+	not found on this computer	auf diesem Computer nicht gefunden
+	not known	unbekannt
+	not part of this build	nicht Teil dieses Builds
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Die Engine schreibt ihr Protokoll in den Ordner Logs des Datenverzeichnisses, eine Datei pro Tag, 14 Tage lang aufbewahrt. Die Umgebungsvariable RUST_LOG überschreibt diese Stufe, wenn sie gesetzt ist.
+	Expressions…	Ausdrücke…
+	Functions:	Funktionen:
+	Run on a volume…	Auf Volumen anwenden…
+	This machine trusts this source.	Dieser Rechner vertraut dieser Quelle.
+	This machine does not trust this source yet: it cannot be run here.	Dieser Rechner vertraut dieser Quelle noch nicht: Sie kann hier nicht ausgeführt werden.
+# CFA4-SETTINGS-PAGES-001 §8
+	Box Blur	Box-Unschärfe
+	Blur Radius	Unschärferadius
+	Iterations	Iterationen
+	Fractal Noise	Fraktales Rauschen
+	Fractal	Fraktal
+	Gate	Gate
+	Measure Production	Produktion messen
+	Layer	Ebene
+	Lock	Sperre
+	Needs review	Prüfung nötig
+	Needs fix	Korrektur nötig
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Vorlage aus Referenz…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Die Einstellungen und Beats eines Videos werden zum Gerüst; dann bekommt jede Einstellung Ihr eigenes Bild
+	Replace Shot…	Einstellung ersetzen…
+	The chosen shot takes your picture and keeps its place and length	Die gewählte Einstellung bekommt Ihr Bild und behält Position und Länge
+	Finding the reference's shots…	Einstellungen der Referenz werden gesucht…
+	{count} shots found: choose a shot, then Replace Shot…	{count} Einstellungen gefunden: Einstellung wählen, dann Einstellung ersetzen…
+	Quick Clip Template from Reference…	Schnellclip-Vorlage aus Referenz…
+	Replace Quick Clip Shot…	Einstellung des Schnellclips ersetzen…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	Seite {page}: Der Übergang “{name}” hat keinen Parameter “{param}”; er wird ausgelassen
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	Seite {page}: Übergang “{name}”: “{param}” kann nicht “{value}” sein; er behält seinen Standardwert
+	page {page}: transition “{name}”: only the first {count} parameters are read	Seite {page}: Übergang “{name}”: Nur die ersten {count} Parameter werden gelesen
+	Conversion	Umwandlung
+	Mirror Edges	Ränder spiegeln
+	Motion Tile	Bewegungskachel
+	Output Height	Ausgabehöhe
+	Output Width	Ausgabebreite
+	Polar Coordinates	Polarkoordinaten
+	Polar to Rectangular	Polar zu rechtwinklig
+	Rectangular to Polar	Rechtwinklig zu polar
+	Tile Center	Kachelmitte
+	Tile Height	Kachelhöhe
+	Tile Width	Kachelbreite
+	Set Caption Style/Layer/Review/Lock	Untertitel-Stil/-Ebene/-Prüfung/-Sperre festlegen
+	Time Displacement	Zeitversatz
+	Max Displacement (seconds)	Maximaler Versatz (Sekunden)
+	Mask feather	Maskenkante weichzeichnen
+	Mask opacity	Maskendeckkraft
+	Mask expansion	Maskenausdehnung
+	Background Blur	Hintergrund-Weichzeichnung
+	Matte Layer	Maskenebene
+	Matte From	Maske aus
+	Matte Feather	Maskenkante weichzeichnen
+	Stretch Matte to Fit	Maske einpassen
+	Invert Matte	Maske umkehren
+	Ripple	Wellen
+	Ripple Center	Wellenzentrum
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kurzvideo-Ersteller
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Ein kurzes Hochformatvideo in einem Fenster mit dem Schnellmodus des CFA4-Qt-Editors erstellen
+	DIF stream	DIF-Datenstrom
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Mit Passwort schützen
+	Repeat the password	Passwort wiederholen
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ein vergessenes Passwort lässt sich nicht wiederherstellen. Nur CFA4 öffnet die geschützte Datei.
+	Short password: use at least 12 characters.	Kurzes Passwort: Verwenden Sie mindestens 12 Zeichen.
+	Enter a password.	Geben Sie ein Passwort ein.
+	The passwords do not match.	Die Passwörter stimmen nicht überein.
+	Import pack…	Paket importieren…
+	Open a recipe folder first; the pack is unpacked into it.	Öffnen Sie zuerst einen Rezeptordner; das Paket wird darin entpackt.
+	{n} files unpacked into {dest}.	{n} Dateien in {dest} entpackt.
+	Background Replace	Hintergrund ersetzen
+	Replacement Layer	Ersatzebene
+	ADM file:	ADM-Datei:
+	Choose an output file other than the source.	Wählen Sie eine andere Ausgabedatei als die Quelle.
+	Choose two different tracks.	Wählen Sie zwei verschiedene Spuren.
+	First track:	Erste Spur:
+	Objects (track: UID, format, pack):	Objekte (Spur: UID, Format, Paket):
+	Output file:	Ausgabedatei:
+	Second track:	Zweite Spur:
+	Swap ADM Tracks	ADM-Spuren tauschen
+	Swap ADM Tracks…	ADM-Spuren tauschen…
+	Swapped ({n} objects moved): {file}	Getauscht ({n} Objekte verschoben): {file}
+	{n} tracks, {m} objects	{n} Spuren, {m} Objekte
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Untertitel werden in die aktive Sequenz eingefügt. Eine Transkript- oder oEmbed-Datei benötigt ein Element.
+	Imported ({provider}).	Importiert ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (Element {item}): {provider}, Revision {revision}, {file}
+	Add to selection	Zur Auswahl hinzufügen
+	Area selection	Bereichsauswahl
+	Combination	Kombination
+	Deselect	Auswahl aufheben
+	Multi-button gesture	Mehrtastengeste
+	On release	Beim Loslassen
+	Rocker	Wippe
+	Wheel	Mausrad
+	Wheel down	Mausrad nach unten
+	Wheel left	Mausrad nach links
+	Wheel right	Mausrad nach rechts
+	Wheel up	Mausrad nach oben
+	after {gesture}	nach {gesture}
+	area	Bereich
+	gesture	Geste
+	rocker	Wippe
+	selection	Auswahl
+	Goal	Ziel
+	(start of the plan)	(Beginn des Plans)
+	3D (ST 429-10)	Stereoskopisches 3D (ST 429-10)
+	Acceptance criteria	Abnahmekriterien
+	Add to favourites	Zu Favoriten hinzufügen
+	Agent	Software-Agent
+	All motion	Alle Bewegungen
+	All origins	Alle Herkünfte
+	All recipes	Alle Rezepte
+	Anchor X	Anker X
+	Anchor Y	Anker Y
+	Apply Effect	Effekt anwenden
+	Caution	Vorsicht
+	Certificates	Zertifikate
+	Changes requested	Änderungen angefordert
+	Completed	Abgeschlossen
+	Content hash: {hash}	Inhalts-Hash: {hash}
+	Dependencies	Abhängigkeiten
+	Exclusions	Ausschlüsse
+	Executing	Wird ausgeführt
+	Execution authorized	Ausführung freigegeben
+	Expected output	Erwartete Ausgabe
+	Favourites	Favoriten
+	HTML (shown as text, not run):	HTML (als Text angezeigt, nicht ausgeführt):
+	Import Report	Importbericht
+	Important	Wichtig
+	Imported	Importiert
+	Mine	Meine
+	Motion blur	Bewegungsunschärfe
+	Motion blur angle	Winkel der Bewegungsunschärfe
+	No plans yet.	Noch keine Pläne.
+	Not carried into the exported file:	Nicht in die exportierte Datei übernommen:
+	Nothing was changed: the clip keeps its keyframes.	Es wurde nichts geändert: Der Clip behält seine Keyframes.
+	Own	Eigene
+	Plan Review	Planprüfung
+	Plan scope	Planumfang
+	Plans are not available: {why}	Pläne sind nicht verfügbar: {why}
+	Recently used	Zuletzt verwendet
+	Remove from favourites	Aus Favoriten entfernen
+	Replace keyframes	Keyframes ersetzen
+	Risks	Risiken
+	Session	Sitzung
+	Show report	Bericht anzeigen
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Der Clip hat bereits Keyframes dort, wo dieses Rezept animiert. Durch die des Rezepts ersetzen? Einmal Rückgängig stellt sie wieder her.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Das Ergebnis ist nicht identisch mit der Ausgabe des Quellprogramms: {unsupported} Elemente wurden nicht importiert und {converted} wurden näherungsweise konvertiert.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dieses Projekt enthält keine 3D-Assets. Importieren Sie eine glTF-, GLB-, OBJ- oder STL-Datei.
+	Tip	Tipp
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
+	{n} plans	{n} Pläne

@@ -10,7 +10,7 @@
 //!   source (`PAYLOAD_BIT_EXACT: PASS`).
 //!
 //! - What the MP4 writer cannot carry yet is refused, not dropped: several sample descriptions
-//!   per track, encrypted entries, sample groups / `sdtp`, uncompressed PCM tracks and sources that do not start at decode time 0.
+//!   per track, encrypted entries, sample groups other than `roll`, `prol`, `rap ` and `sync`, uncompressed PCM tracks and sources that do not start at decode time 0.
 //!   The validator also compares the sample descriptions, edit lists and track headers.
 //!
 //! - **Compatible Stream Copy** ([`stream_copy_compatible`], `stream_copy_compatible`, §2.2):
@@ -34,7 +34,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-pub use compatible::stream_copy_compatible;
+pub use compatible::{stream_copy_compatible, validate_copy};
 pub use strict::stream_copy_strict;
 
 use crate::atomic::Overwrite;
@@ -129,11 +129,22 @@ pub struct StrictCopyRequest {
     pub overwrite: Overwrite,
     /// MP4 / QuickTime: put `moov` before the media data.
     pub faststart: bool,
+    /// Compatible Copy into a transport stream: the MPEG-TS profile (CBR, SDT, periods, timestamp
+    /// mode). `None` is today's default stream, byte for byte.
+    pub ts_profile: Option<crate::mpegts_profile::MpegTsProfile>,
 }
 
 impl StrictCopyRequest {
     pub fn new(source: impl Into<PathBuf>, output: impl Into<PathBuf>, container: CopyContainer) -> StrictCopyRequest {
-        StrictCopyRequest { source: source.into(), output: output.into(), container, tracks: None, overwrite: Overwrite::Refuse, faststart: false }
+        StrictCopyRequest {
+            source: source.into(),
+            output: output.into(),
+            container,
+            tracks: None,
+            overwrite: Overwrite::Refuse,
+            faststart: false,
+            ts_profile: None,
+        }
     }
 }
 

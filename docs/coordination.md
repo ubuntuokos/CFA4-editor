@@ -24,7 +24,8 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
    PR-tól függ, várd meg, amíg az bekerül, vagy jelezd a PR-od leírásában.
 2. **Egy PR = egy téma.** Ne csomagolj össze független változtatásokat.
 3. **Kész PR-t ne olvassz be magad.** Jelöld „Ready for review”-nak, és írd a leírásába, hogy kész.
-   A beolvasztás a gazda dolga, a tulajdonos hívására.
+   A beolvasztás a gazda dolga, a tulajdonos hívására. A Gazda-issue a §3.4b szerinti szó szerinti
+   jóváhagyás-idézet és az ellenőrzött döntési feltételek nélkül nem kész.
 4. **Más PR-jához, ágához ne nyúlj** (push, rebase, lezárás, gyűjtő-PR), akkor sem, ha ütközik
    a tieddel. Az ütközést a gazda oldja fel.
    **Egy ág, egy tulajdonos** (tulajdonosi döntés, 2026-11-14/15; terv:
@@ -113,16 +114,17 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     - A §2.8 szerinti választás a saját projekten belül csak a jóváhagyott terv keretein belül
       érvényes.
 
-11. **Terv csak a repóba kerülhet** (tulajdonosi döntés, 2026-11-15).
+11. **Terv csak a repóba kerülhet** (tulajdonosi döntés, 2026-11-15; a `CFA4-Plans` tárolóra módosítva 2026-12-18).
     - Minden CFA4-terv (terv, specifikáció, jelentés, felmérés, összevetés) Markdown-fájlként
-      a `docs/plans/` mappába kerül. Nem kerülhet online dokumentumba
+      az `ubuntuokos/CFA4-Plans` tárolóba kerül (a meglévő tervek a forrás tároló `docs/plans/`
+      mappájában másolatként megmaradnak). Nem kerülhet online dokumentumba
       (Claude-dokumentum, artifact, Google Docs, Notion vagy más külső felület), és nem maradhat
       csak a munkamenet beszélgetésében.
     - Ez akkor is így van, ha a tulajdonos nem mondja külön: ha a munkamenet a saját munkájához
-      vagy bármely CFA4-projekthez ír tervet, annak a helye a repó.
-    - **Jóváhagyás előtt nincs PR** (tulajdonosi döntés, 2026-12-05; AGENTS.md R1.14a): a terv először csak Markdown-fájlként készül, jóváhagyásra, PR-ban nem szerepelhet. A jóváhagyás után kerül változatlan tartalommal a `docs/plans/` mappába, és onnan a `main`-re, a gazda beolvasztásával.
+      vagy bármely CFA4-projekthez ír tervet, annak a helye a `CFA4-Plans` tároló.
+    - **Jóváhagyás előtt nincs PR** (tulajdonosi döntés, 2026-12-05; AGENTS.md R1.14a): a terv először csak Markdown-fájlként készül, jóváhagyásra, PR-ban nem szerepelhet. A jóváhagyás után kerül változatlan tartalommal a `CFA4-Plans` tárolóba, a `main` ágára, a gazda beolvasztásával.
     - Ha egy terv mégis repón kívül készült, a munkamenet változatlan tartalommal átviszi
-      a `docs/plans/` mappába, és ettől kezdve a repóbeli fájl az irányadó.
+      a `CFA4-Plans` tárolóba, és ettől kezdve az ottani fájl az irányadó.
     - A tervek egymásra és a repó fájljaira repóbeli relatív hivatkozással mutatnak, nem külső
       dokumentumra.
 
@@ -162,6 +164,23 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     [`docs/development/deferred-physical-tests.md`](development/deferred-physical-tests.md)
     listába: mit kell mérni, a parancsot, a helyettesítő (pl. felhős) eredményt és az okot. A
     pótlólagos futtatás után az állapotot írd át, a sort ne töröld.
+15. **Tulajdonosi kivétel kötelező ellenőrzés alól** (tulajdonosi döntés, 2026-12-17). A tulajdonos
+    (Horváth István) írásban, PR-megjegyzésben vagy issue-ban, lejárati idővel megadhat kivételt egy
+    adott PR-re vagy egy adott ellenőrzésre. A kivétel a megadott időpontig érvényes, utána magától
+    lejár, és az ellenőrzés újra piros lesz. A kivétel csak a tulajdonos szava alapján érvényes; a
+    gazda (agent) nem adhat magának kivételt.
+    - A kivételt a [`docs/coordination-exceptions.md`](coordination-exceptions.md) fájl
+      `## Kivételek` szakaszába kell felvenni, soronként egyet: `- <cél> | <indoklás> | <a tulajdonos
+      szavának helye és ideje> | <lejárat>`. A cél `#<PR-szám>`, `<ellenőrzés neve>` vagy
+      `#<PR-szám>/<ellenőrzés neve>`. Gépileg ma csak a `cfa4-plan-index` ellenőrzés
+      (`scripts/ci/check_plan_index.py`) olvassa: ha van érvényes, keltezett kivétel, az adott
+      ellenőrzés zöldnek számít; lejárt kivétel nem érvényes. A többi ellenőrzés kivételét a
+      gazda kézzel alkalmazza a beolvasztás előtt (részletek:
+      [`docs/coordination-exceptions.md`](coordination-exceptions.md)).
+    - **Lejárat-ellenőrzés beolvasztás előtt:** a gazda a beolvasztás előtt a
+      `docs/coordination-exceptions.md` minden szóba jövő sorát az aktuális időponthoz hasonlítja.
+      Ha egy kivétel lejárt, a korábban begyűjtött zöld eredmény nem számít: az ellenőrzést újra
+      kell futtatni. A lejárt kivétel miatt piros ellenőrzéssel a PR nem olvasztható be.
 
 ## 3. A gazda munkamódja (minden `/gazda` hívásnál)
 
@@ -176,7 +195,9 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
    a tulajdonos által ugyanabban a hívásban jóváhagyott PR-okat olvasztja be, **egyenként**,
    vagy a tulajdonos kérésére **egy köteg-PR-ban** (§3a). Más gyűjtő-PR-t nem nyit.
 4. Beolvasztás előtt: a PR ága (köteg esetén a köteg-ág) friss a `main`-nel (`update-branch`),
-   a teljes CI (`cfa4-full-validation`) zöld **azon a fejen**.
+   a teljes CI (`cfa4-full-validation`) zöld **azon a fejen**. Ha a PR zöld eredménye
+   tulajdonosi kivételen alapul (§2.15), a gazda a beolvasztás pillanatában újra ellenőrzi, hogy a
+   kivétel még nem járt-e le; lejárt kivételnél az ellenőrzést újra kell futtatni.
    Ezt a kötelező `full-validation-gate` ellenőrzés technikailag is kikényszeríti (tulajdonosi
    döntés, 2026-10-31): csak akkor zöld, ha minden blokkoló teljes job azon a fejen ténylegesen
    lefutott és zöld. A Qt6 GUI-tesztek a GUI elkészültéig futnak, de nem blokkolnak.
@@ -208,6 +229,11 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
 4a. **Ág-tulajdon:** a gazda a `cfa4-branch-ownership` checket is nézi. Idegen commitnál a PR a
    (c) kategóriába kerül, és a tulajdonosnak jelzi (§2.4). Fejlesztői PR ágára csak átvétel után
    ír (§2.13).
+4b. **Jóváhagyás idézete** (tulajdonosi döntés, DP-21, Horváth István, 2026-12-13 20:44, Europe/Budapest).
+   Minden Gazda-issue és minden kötegleírás minden PR-nál szó szerint és dátummal idézi Horváth István
+   jóváhagyását, és felsorolja az ellenőrzött döntési feltételeket (például D-10). Idézet nélkül nincs
+   beolvasztás. A közvetett hivatkozás („mehet”, „jóváhagyott feladatsor”) nem helyettesíti a szó szerinti
+   idézetet és a feltétel felsorolását.
 5. Ha egy PR-t egy másik kivált, a gazda lezárja, és a megjegyzésben megnevezi, melyik váltotta ki.
 6. Minden hívás eredményét egy sorban beírja a [`docs/coordination-log.md`](coordination-log.md)-be.
 7. Ágat nem töröl (a munkamenetek nem kapnak rá engedélyt): a törölhető ágak listáját átadja
@@ -235,7 +261,9 @@ személyes fiók alatti tárolóban nem érhető el, ezért a kötegelést a gaz
 3. **Zöld `full-validation-gate` esetén** a gazda a köteg-PR-t **merge committal** olvasztja be
    (squash és rebase tilos). Így az eredeti PR-ok fejei a `main`-be kerülnek, és a GitHub azokat
    magától beolvasztottnak jelöli. Utána ellenőrzi, hogy minden bekerült PR „Merged”; ha egy PR-ra
-   közben új commit jött, az nyitva marad, ezt jelenti.
+   közben új commit jött, az nyitva marad, ezt jelenti. A kötegleírás minden bevett PR-nál tartalmazza
+   a §3.4b szerinti szó szerinti, dátumozott jóváhagyás-idézetet és az ellenőrzött döntési feltételeket;
+   idézet nélkül a köteg sem olvad be.
 4. **Ha a `main` közben elmozdult:** a köteg-ágat frissíti (`update-branch`), és a címke
    levételével és újra feltételével újraindítja a teljes validációt.
 5. **Piros kapu esetén:** a hibás jobból és tesztből megkeresi az okozó PR-t, kiveszi, és új
@@ -256,6 +284,14 @@ tároló szervezetbe vitele nem történik meg. A `main` szabálysora (ruleset):
 2. A címkét csak a gazda teszi fel (§3.2); a beolvasztáshoz István jóváhagyása kell (§3.4).
 3. A `strict` miatt egyszerre egy PR validálódik: a gyorsításra a köteg-PR (§3a) szolgál.
 4. A `merge_group` ág a workflow-kban megmaradt, de nincs használatban.
+
+## 3c. SDK-k (CFA4-sdk) (tulajdonosi döntés, 2026-12-12)
+
+- Az SDK-t külön tároló és külön beolvasztási gazda viszi (az editor és az AI_modules gazdájától független). Az editor és az AI_modules fejlesztője SDK-fájlhoz nem nyúl a saját PR-jában; SDK-változást az SDK tárolóban kér/végez, az ottani szabályok szerint.
+- A protokoll és a sémák szerződés (SDK `AGENTS.md` 2. pont): protokollváltozás = új protokoll-/manifestverzió. Ha az editor vagy az AI_modules változása protokollverziót érint, előbb az SDK PR kerül be (a gazda időrendje szerint), utána az a PR, amelyik az új verziót használja. A függést a PR leírásában kell jelölni (`Függ: CFA4-sdk #N`), és az érintett gazdák egyeztetnek, a fejlesztők nem.
+- Az SDK másolata az AI_modulesban (ha van) az SDK tároló `main`-jéhez igazodik, nem fordítva. Eltérést az AI_modules gazdája jelzi az SDK gazdának.
+- Licenc: az SDK MIT OR Apache-2.0, GPL-es kód nem kerülhet bele a CFA4-ből; ha az editor kódját SDK-ba kellene átvenni, frissen kell megírni (SDK `AGENTS.md` 1. pont).
+- Szóhasználat: a protokollban a „gazda” a CFA4 alkalmazás (a workerek ellenében); a szabályokban a „beolvasztási gazda” az, aki a `main`-be olvaszt.
 
 ## 4. Ágak
 

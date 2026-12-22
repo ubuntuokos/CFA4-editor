@@ -890,8 +890,8 @@ pub fn menu_items_for(session: &cfa4_engine::Session) -> Vec<MenuItem> {
 
 /// Shortcut text for menus (`Ctrl+Shift+K`).
 pub fn shortcut_text(s: &str) -> String {
-    use cfa4_engine::shortcuts::{Chord, Platform};
-    Chord::parse(s).map(|c| c.display(Platform::current())).unwrap_or_else(|_| s.to_string())
+    use cfa4_engine::shortcuts::Chord;
+    Chord::parse(s).map(|c| c.display()).unwrap_or_else(|_| s.to_string())
 }
 
 /// Parse "Cmd+Shift+K" into the modifiers a chord requires + its key. The Control key is the

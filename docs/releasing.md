@@ -42,10 +42,8 @@ their artifacts to the run, and the draft-release job is skipped.
 | Platform | Artifacts | Built on |
 |---|---|---|
 | Linux x86_64 | `cfa4-<v>-linux-x86_64.{AppImage,deb,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `cfa4-<v>-linux-aarch64.{AppImage,deb,tar.gz}` | `ubuntu-22.04-arm` |
-| Linux riscv64 | `cfa4-<v>-linux-riscv64.tar.gz` | `ubuntu-24.04`, cross-compiled (glibc 2.39+; CLI smoke-tested under QEMU) |
-| AppImage updates | `cfa4-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImage |
-| Flatpak | `cfa4-<v>-linux-x86_64.flatpak`, `cfa4-<v>-linux-aarch64.flatpak` | `ubuntu-24.04`, `ubuntu-24.04-arm` (repackaged Linux tarball) |
+| AppImage updates | `cfa4-<v>-linux-x86_64.AppImage.zsync` | with the AppImage |
+| Flatpak | `cfa4-<v>-linux-x86_64.flatpak` | `ubuntu-24.04` (repackaged Linux tarball) |
 
 `cfa4 --version` and `cfa4-cli --version` print the version from `Cargo.toml`.
 
@@ -83,6 +81,14 @@ pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real li
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
 notices are stand-ins) and audits it, and runs the AppImage audit on a real squashfs image.
 
+**SBOM of both `.deb` packages (CFA4-SECURITY-001 C6).** `cfa4.cdx.json` lists the Rust crates of
+the base package. The separate `cfa4-restricted-extras` package (built on request with
+`package.sh --formats "deb restricted"`) ships its own `cfa4-restricted-extras.cdx.json`
+(`python/cfa4_devtools/sbom_restricted.py`): FFmpeg with its pinned source SHA-256 and git commit,
+x264, x265, VVdeC and the SHA-256 of every file under `/opt/cfa4`. The build stops if x264, x265 or
+a file is missing, and `verify_cfa4_packages.py` checks the SBOM of a restricted `.deb` found in
+the distribution directory.
+
 The Linux tarball includes `install.sh`. Extract it, open a terminal in the extracted
 directory and run `./install.sh` to install both programs and their desktop integration
 under `~/.local` (no administrator permissions needed). The application-menu entry uses
@@ -117,13 +123,13 @@ After packaging, the job prints the `.deb`'s metadata and contents, runs `ldd` o
 runs each AppImage with `--version`.
 
 **AppImage updates.** Each AppImage embeds update information,
-`gh-releases-zsync|ubuntuokos|CinemaFundArchitecture4|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
+`gh-releases-zsync|ubuntuokos|CFA4-editor|latest|cfa4-*-linux-<arch>.AppImage.zsync`, and
 `appimagetool` writes the matching `.zsync` beside it (the job installs `zsync` for
 `zsyncmake`). [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) and
 AppImageLauncher then fetch only the changed blocks from the newest published (non-pre-release)
 release. The job checks both with `--appimage-updateinformation` and `test -s`.
 
-**Flatpak.** The `flatpak` jobs (x86_64 on `ubuntu-24.04`, aarch64 on `ubuntu-24.04-arm`) run
+**Flatpak.** The `flatpak` job (x86_64 on `ubuntu-24.04`) runs
 `packaging/linux/flatpak-bundle.sh` on the Linux job's tarball: it installs the binaries with
 `packaging/linux/flatpak/io.github.ubuntuokos.cfa4.bundle.yml` into a single-file bundle,
 `cfa4-<v>-linux-<arch>.flatpak` (no Rust build, so it takes a minute), then installs it and

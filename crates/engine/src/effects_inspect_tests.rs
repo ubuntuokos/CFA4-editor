@@ -629,3 +629,59 @@ fn program_overlay_text_is_read_at_the_responsive_design_time() {
     assert!((size - f64::from(tp.size)).abs() < 0.01, "editor {size} vs drawn {}", tp.size);
     assert!(size < 450.0, "the design time runs behind the clip time (500 at five seconds): {size}");
 }
+
+/// F10-C20a: a Mask Reveal transition takes its own masks: `masks.*` with `transition` adds,
+/// selects, edits, lists and removes them, the Program monitor shows the selected one in sequence
+/// pixels, and they can be neither tracked nor cut from an object.
+#[test]
+fn a_mask_reveal_transition_is_drawn_through_its_own_mask() {
+    let mut s = demo();
+    let seq = s.state.active_sequence.unwrap();
+    let q = std::sync::Arc::make_mut(&mut s.project).sequence_mut(seq).unwrap();
+    for t in q.all_tracks_mut() {
+        for x in &mut t.transitions {
+            if x.id.0 == 900_003 {
+                x.effect = cfa4_project::find_effect("mask_reveal").unwrap().instance();
+            }
+        }
+    }
+    s.execute("timeline.select", json!({"transitions": [900_003]})).unwrap();
+    let v = s.execute("transitions.inspect", json!({})).unwrap();
+    assert_eq!((v["takesMasks"].as_bool(), v["masks"].as_array().map(Vec::len)), (Some(true), Some(0)));
+    // only a masked transition takes a mask
+    assert!(s.execute("masks.add", json!({"transition": 900_002, "shape": "rectangle"})).is_err());
+    let r = s.execute("masks.add", json!({"transition": 900_003, "shape": "rectangle"})).unwrap();
+    assert_eq!((r["transition"].as_u64(), r["mask"].as_u64()), (Some(900_003), Some(0)));
+    assert_eq!(s.state.selected_transition_mask.map(|t| (t.transition.0, t.mask)), Some((900_003, 0)));
+    assert!(s.state.selected_mask.is_none());
+    // edits default to the selected transition mask
+    s.execute("masks.set", json!({"inverted": true, "feather": 0.0})).unwrap();
+    s.execute("masks.translate", json!({"delta": [10.0, 0.0]})).unwrap();
+    let l = s.execute("masks.list", json!({"transition": 900_003})).unwrap();
+    let m = &l["masks"][0];
+    assert_eq!((m["inverted"].as_bool(), m["feather"].as_f64(), m["selected"].as_bool()), (Some(true), Some(0.0), Some(true)));
+    assert_eq!(l["masks"].as_array().unwrap().len(), 1, "only the transition's masks");
+    let v = s.execute("transitions.inspect", json!({})).unwrap();
+    assert_eq!(v["masks"][0]["selected"], json!(true));
+    // the Program monitor shows it while the playhead is inside the transition
+    let start = v["start"].as_u64().unwrap();
+    s.execute("playhead.set", json!({"time": start + 1})).unwrap();
+    let o = s.execute("program.overlay", json!({})).unwrap();
+    assert_eq!(o["mask"]["transition"].as_u64(), Some(900_003));
+    assert_eq!(o["mask"]["toFrame"], json!([1.0, 0.0, 0.0, 1.0, 0.0, 0.0]));
+    assert_eq!(o["mask"]["vertices"].as_array().unwrap().len(), 4);
+    // a drawn mask only: no tracking, no object source
+    assert!(s.execute("masks.track", json!({})).is_err());
+    assert!(s.execute("masks.setSource", json!({"source": {"object": 1}})).is_err());
+    // removing it clears the selection; undo brings it back
+    s.execute("masks.remove", json!({})).unwrap();
+    assert!(s.state.selected_transition_mask.is_none());
+    assert_eq!(s.execute("masks.list", json!({"transition": 900_003})).unwrap()["masks"].as_array().unwrap().len(), 0);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.execute("masks.list", json!({"transition": 900_003})).unwrap()["masks"].as_array().unwrap().len(), 1);
+    // selecting a clip's effect lets go of the transition mask
+    s.execute("masks.select", json!({"transition": 900_003, "mask": 0})).unwrap();
+    assert!(s.execute("masks.select", json!({"transition": 900_003, "mask": 7})).is_err());
+    s.execute("masks.select", json!({"none": true})).unwrap();
+    assert!(s.state.selected_transition_mask.is_none());
+}

@@ -1,5 +1,7 @@
 # CFA4-LOSSLESS-MEDIA-TOOLS-001 – a következő fázis terve
 
+> **Állapot (megerősítendő):** a következő fázis D8–D13 döntéseit István 2026-12-06-án meghozta (átvezetésük kérve: `docs/coordination-log.md`, 2026-12-12), és az állapotfelmérés ([2026-12-06, jóváhagyva](CFA4-LOSSLESS-MEDIA-TOOLS-001-allapotfelmeres-2026-12-06.md)) érvényesnek tartja. A terv saját fejléce nem rögzít jóváhagyási sort; a pontos jóváhagyási időpont a tulajdonosnál megerősítendő. Az [F4-jelentés](CFA4-LOSSLESS-MEDIA-TOOLS-001-F4-jelentes-2026-12-07.md) (2026-12-07) már megvalósult munkát ír le. (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta 2026-12-19)
+
 **Állapot:** TERVEZET, jóváhagyásra vár (István). Ez a dokumentum csak MD fájl, nem kerül PR-be. Kód nem készült, PR nem nyílt.
 **Dátum:** 2026-11-25
 **Alap:** az 1.1-es terv (`media-cutter-f0/…-1.1.md`), az F0-jelentés, a #1124 és a #1198 PR tartalma, valamint a `main` jelenlegi állása (`ba83d2fa`).

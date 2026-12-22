@@ -5,7 +5,7 @@
 mod support;
 
 use cfa4_interchange::{Class, Format, Imported, Report, detect, import};
-use cfa4_project::{Project, Sequence, Track};
+use cfa4_project::{ItemId, Project, Sequence, Track, TrackKind};
 use cfa4_time::{FrameRate, Tick};
 use support::*;
 
@@ -133,11 +133,59 @@ fn missing_media_is_kept_as_a_path_not_an_error() {
 }
 
 #[test]
-fn keyframes_and_nesting_open_without_panicking() {
-    for name in ["test-keyframes.kdenlive", "test-nesting.kdenlive"] {
-        let (imp, _rep) = load(name);
-        assert!(!imp.sequences.is_empty(), "{name}");
-    }
+fn keyframes_open_without_panicking() {
+    let (imp, _rep) = load("test-keyframes.kdenlive");
+    assert!(!imp.sequences.is_empty());
+}
+
+/// `test-nesting.kdenlive` holds three sequences in a chain, read off the XML: "Sequence 1"
+/// ({dd00…}, the active timeline) has one 125-frame colour clip; "Sequence 2" ({9228…}) plays Sequence 1
+/// on a video and an audio track (entries 0..4.96 s, grouped); "Sequence 3" ({147c…}) plays Sequence 2 the same way.
+#[test]
+fn nested_sequences_are_imported_as_nested_sequences() {
+    let (imp, rep) = load("test-nesting.kdenlive");
+    assert!(!rep.has_warnings(), "{rep}");
+    let names: Vec<&str> = imp.sequences.iter().map(|s| imp.project.item(*s).expect("item").name.as_str()).collect();
+    assert_eq!(names, ["Sequence 1", "Sequence 3", "Sequence 2"]);
+    let (one, three, two) = (imp.sequences[0], imp.sequences[1], imp.sequences[2]);
+    let r = FrameRate::new(25, 1);
+    let uses = |seq: ItemId| -> Vec<(TrackKind, ItemId, i64, i64)> {
+        let q = imp.project.sequence(seq).expect("sequence");
+        q.video_tracks
+            .iter()
+            .chain(q.audio_tracks.iter())
+            .flat_map(|t| t.items.iter().map(|i| (t.kind, i.item, r.frame_at(i.start), r.frame_at(i.duration))))
+            .collect()
+    };
+    // Sequence 1: one colour clip of 125 frames, no nesting
+    let base = uses(one);
+    assert_eq!(base.len(), 1, "{base:?}");
+    assert_eq!((base[0].2, base[0].3), (0, 125));
+    assert_ne!(base[0].1, two);
+    // Sequence 2 plays Sequence 1; Sequence 3 plays Sequence 2; picture and sound each
+    assert_eq!(uses(two), [(TrackKind::Video, one, 0, 125), (TrackKind::Audio, one, 0, 125)]);
+    assert_eq!(uses(three), [(TrackKind::Video, two, 0, 125), (TrackKind::Audio, two, 0, 125)]);
+    assert_eq!(imp.project.nest_cycle(), None);
+    assert_eq!(imp.project.sequence(three).expect("sequence").duration(), r.tick_of(125));
+}
+
+#[test]
+fn a_sequence_that_contains_itself_is_reported_not_followed() {
+    let seq = |me: &str, other: &str, list: &str| {
+        format!(
+            r#"<tractor id="{me}"><property name="kdenlive:uuid">{me}</property><property name="kdenlive:producer_type">17</property><track producer="{list}"/></tractor>
+<playlist id="{list}"><entry producer="{other}" in="0" out="24"/></playlist>"#
+        )
+    };
+    let xml = format!(
+        r#"<mlt><profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"/>{}{}</mlt>"#,
+        seq("{a}", "{b}", "pl_a"),
+        seq("{b}", "{a}", "pl_b")
+    );
+    let (imp, rep) = import(xml.as_bytes(), Format::Mlt, Some(BASE)).expect("import");
+    assert_eq!(imp.sequences.len(), 2);
+    assert_eq!(imp.project.nest_cycle(), None);
+    assert!(rep.mentions("contains itself"), "{rep}");
 }
 
 #[test]

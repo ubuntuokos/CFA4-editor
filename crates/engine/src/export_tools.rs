@@ -217,6 +217,9 @@ fn check_hardware_tuning(settings: &ExportSettings, cmd: &str) -> Result<()> {
     if t.is_default() {
         return Ok(());
     }
+    if t.uni_directional_b && (t.hierarchical_b || t.temporal_filter) {
+        return Err(bad(cmd, "hwUniDirectionalB excludes hwBFrameRefs and hwTemporalFilter (those need regular B-frames)"));
+    }
     match settings.format {
         Format::Hevc => {}
         Format::H264 => {
@@ -321,6 +324,12 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "hwUniDirectionalB") {
         settings.hardware_tuning.uni_directional_b = v;
     }
+    if let Some(v) = bool_p(p, "hwBFrameRefs") {
+        settings.hardware_tuning.hierarchical_b = v;
+    }
+    if let Some(v) = bool_p(p, "hwTemporalFilter") {
+        settings.hardware_tuning.temporal_filter = v;
+    }
     check_hardware_tuning(&settings, cmd)?;
     if let Some(v) = p.get("gpuRendering") {
         settings.gpu_rendering = match v {
@@ -339,6 +348,24 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
+    }
+    if let Some(v) = p.get("hlsSegmentSeconds") {
+        settings.hls_segment_seconds = match v {
+            Value::Null => None,
+            other => Some(other.as_u64().and_then(|n| u32::try_from(n).ok()).ok_or_else(|| bad(cmd, "hlsSegmentSeconds: whole seconds, 1 to 30"))?),
+        };
+    }
+    if let Some(v) = p.get("hlsLadder") {
+        settings.hls_ladder = hls_ladder_param(v).ok_or_else(|| bad(cmd, "hlsLadder: \"auto\", heights [1080, 720], or [{height, bitrateKbps}]"))?;
+    }
+    if let Some(v) = bool_p(p, "hlsSubtitles") {
+        settings.hls_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "hlsAudioLanguage") {
+        settings.hls_audio_language = v.to_string();
+    }
+    if let Some(v) = p.get("hlsAudioRenditions") {
+        settings.hls_audio_renditions = hls_audio_param(s, v).map_err(|e| bad(cmd, format!("hlsAudioRenditions: {e}")))?;
     }
     if let Some(v) = str_p(p, "proresProfile") {
         settings.prores_profile = v.to_string();
@@ -360,6 +387,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = str_p(p, "dvProfile") {
         settings.dv_profile = v.to_string();
+    }
+    if let Some(v) = crate::commands::checked_u32_p(p, "dvAviType", cmd)? {
+        settings.dv_avi_type = u8::try_from(v).map_err(|_| bad(cmd, "dvAviType: 1 or 2"))?;
     }
     if let Some(v) = str_p(p, "audioCodec") {
         settings.audio.codec = serde_json::from_value(json!(v)).map_err(|_| bad(cmd, "audioCodec: auto | aac | pcm | flac | opus | ac3 | mp2"))?;
@@ -420,6 +450,25 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     }
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
+    }
+    if let Some(v) = bool_p(p, "dvdSubtitles") {
+        settings.dvd_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "dvdSubtitleLanguage") {
+        let v = v.trim();
+        if !v.is_empty() && !(v.len() == 2 && v.bytes().all(|b| b.is_ascii_lowercase())) {
+            return Err(bad(cmd, "dvdSubtitleLanguage: two lowercase letters (ISO 639-1), for example en"));
+        }
+        settings.dvd_subtitle_language = v.to_string();
+    }
+    // Password-encrypted export: the password comes from a file the user names (one line, the
+    // trailing newline is dropped), never inline, so it is not in command logs or automation state.
+    if let Some(v) = str_p(p, "encryptionPasswordFile") {
+        let raw = zeroize::Zeroizing::new(std::fs::read(v).map_err(|e| bad(cmd, format!("encryptionPasswordFile: {e}")))?);
+        settings.encryption = Some(
+            cfa4_export::Encryption::new(cfa4_crypt::password_line(&raw))
+                .ok_or_else(|| bad(cmd, "encryptionPasswordFile: the file holds an empty password"))?,
+        );
     }
     if let Some(v) = str_p(p, "mpeg2Chroma") {
         settings.mpeg2_422 = match v {
@@ -1561,6 +1610,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdSubtitles": pr.settings.dvd_subtitles,
+        "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,
@@ -1781,7 +1832,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.hardwareCaps",
             "Hardware Encoder Options",
-            r#"{} → {api131: bool, ultraHighQuality: bool, maxLookaheadLevel: 0..3, uniDirectionalB: bool} (all false / 0 without an NVIDIA GPU or driver)"#,
+            r#"{} → {api131: bool, ultraHighQuality: bool, maxLookaheadLevel: 0..3, uniDirectionalB: bool, bFrameRefs: bool, temporalFilter: bool} (all false / 0 without an NVIDIA GPU or driver)"#,
             always,
             hardware_caps,
             false,
@@ -1836,6 +1887,64 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("export.queue.clear", "Clear Finished Exports", r#"{"all":bool=false}"#, always, queue_clear, true),
         spec("export.quick", "Quick Export", r#"{"preset":str?,"path":str?,"wait":bool?, …settings params}"#, has_seq, quick, true),
     ]
+}
+
+/// The `hlsAudioRenditions` parameter: null / `[]` for none, or a list of
+/// `{name, language?, tracks: ["A2", 17], default?}`; a track is named as in the timeline (`A2`, or
+/// its own name) or given by its id, and must be an audio track of the active sequence.
+fn hls_audio_param(s: &Session, v: &Value) -> std::result::Result<Vec<cfa4_export::HlsAudioRendition>, String> {
+    let items = match v {
+        Value::Null => return Ok(Vec::new()),
+        Value::Array(items) => items,
+        _ => return Err("a list of {name, language, tracks, default}".into()),
+    };
+    let tracks = s.active_sequence().map(|q| q.audio_tracks.as_slice()).unwrap_or_default();
+    let mut out = Vec::new();
+    for item in items {
+        let name = item.get("name").and_then(Value::as_str).ok_or("every rendition needs a `name`")?.to_string();
+        let language = item.get("language").and_then(Value::as_str).unwrap_or_default().to_string();
+        let default = item.get("default").and_then(Value::as_bool).unwrap_or(false);
+        let wanted = item.get("tracks").and_then(Value::as_array).ok_or_else(|| format!("`{name}`: `tracks` is a list of audio tracks (A1, A2, … or ids)"))?;
+        let mut ids = Vec::new();
+        for t in wanted {
+            let found = match t {
+                Value::Number(n) => tracks.iter().find(|x| Some(x.id.0) == n.as_u64()),
+                Value::String(label) => {
+                    let by_name = tracks.iter().find(|x| x.name.eq_ignore_ascii_case(label));
+                    let by_number = || {
+                        let n: usize = label.strip_prefix(['A', 'a'])?.parse().ok()?;
+                        tracks.get(n.checked_sub(1)?)
+                    };
+                    by_name.or_else(by_number)
+                }
+                _ => None,
+            };
+            ids.push(found.ok_or_else(|| format!("`{name}`: the sequence has no audio track {t}"))?.id);
+        }
+        out.push(cfa4_export::HlsAudioRendition { name, language, tracks: ids, default });
+    }
+    Ok(out)
+}
+
+/// The `hlsLadder` parameter: `"auto"` (the "HLS ABR ladder" preset's), a list of heights (their
+/// bitrates from [`cfa4_export::hls_rung_kbps`]), a list of `{height, bitrateKbps}`, or null / `[]` for
+/// no ladder.
+fn hls_ladder_param(v: &Value) -> Option<Vec<cfa4_export::HlsRung>> {
+    match v {
+        Value::Null => Some(Vec::new()),
+        Value::String(s) if s.eq_ignore_ascii_case("auto") => Some(cfa4_export::default_hls_ladder()),
+        Value::Array(items) => items
+            .iter()
+            .map(|item| match item {
+                Value::Number(n) => {
+                    let height = u32::try_from(n.as_u64()?).ok()?;
+                    Some(cfa4_export::HlsRung { height, bitrate_kbps: cfa4_export::hls_rung_kbps(height) })
+                }
+                other => serde_json::from_value(other.clone()).ok(),
+            })
+            .collect(),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

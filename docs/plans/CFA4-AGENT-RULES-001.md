@@ -19,7 +19,7 @@
    - `docs/rules/never-crash.md`: a `## 0. Never crash` szakasz;
    - `docs/rules/assets.md`: a `## 1.` és a `## 2.` szakasz.
    Mindhárom fájl első sora: `> Részletes szabályok; ugyanúgy kötelezők, mint az [`AGENTS.md`](../../AGENTS.md) (R0.5).`
-   Ellenőrzés szkripttel: a régi `AGENTS.md` minden nem üres sora pontosan egyszer megtalálható a három fájlban. A relatív hivatkozások célja `../../` előtagot kap; a `](#0-never-crash)` horgony a `platform.md`-ben `](never-crash.md#0-never-crash)` lesz.
+   Ellenőrzés szkripttel: a régi `AGENTS.md` minden nem üres sora pontosan egyszer megtalálható a három fájlban. A relatív hivatkozások célja `../../` előtagot kap; a `](#0-never-crash)` horgony a `platform.md`-ben `](../rules/never-crash.md#0-never-crash)` lesz.
 3. **Korábbi állapotra utaló megjegyzések törlése** (a szabály tartalma nem változik):
    - `platform.md`: a „This overrides every inherited "MIT OR Apache-2.0 only" / "no GPL/LGPL" rule below.” sor törlése; „(owner decision 2026-11-22, lifts the blanket AGPL ban)” → „(owner decision 2026-11-22)”; „(owner decision 2026-11-08, replaces the 2026-10-24 paid-extras model)” → „(owner decision 2026-11-08)”; „exceptions to the inherited "pure Rust in the product" rule” → „exceptions to the "Rust first" rule”; „A technology CFA4 earlier excluded or did not prefer” → „A technology CFA4 excludes or does not prefer”; „The catalogs have moved there (`crates/ui-egui/src/i18n/` now holds only the loader code, …)” → „`crates/ui-egui/src/i18n/` holds only the loader code, and `python/cfa4_qt/i18n.py` reads `i18n/`;”.
    - `docs/coordination.md`: a fejléc „Tulajdonosi döntés, 2026-10-27; módosítva 2026-11-01 (…)” → „Tulajdonosi döntés (2026-10-27, 2026-11-01).”; „(Tulajdonosi döntés, 2026-11-07: a korábbi 20-as határ 30-ra nőtt.)” → „(Tulajdonosi döntés, 2026-11-07.)”; „(szűkítve, tulajdonosi döntés D6, 2026-11-20)” → „(tulajdonosi döntés D6, 2026-11-20)”; a §4 Ágak szövege → „A GitHubon be van kapcsolva az „Automatically delete head branches”. Ha egy beolvasztott PR ága mégis megmarad, a gazda felveszi a tulajdonosnak átadott törölhető ágak listájára (§3.7).”
@@ -27,8 +27,8 @@
 4. **Az új `AGENTS.md`:** a lenti „Mag” rész, változatlanul.
 5. **`CLAUDE.md`:**
    - az első sor `@AGENTS.md`, utána egy üres sor;
-   - a „Platform, licence and backend rules are in the CFA4 section at the top of [`AGENTS.md`](AGENTS.md); setup is in” sor → „The binding rules are in [`AGENTS.md`](AGENTS.md) (the core, loaded above) and its detail files in `docs/rules/`; setup is in”;
-   - a „**Read [`AGENTS.md`](AGENTS.md) first; its rules override everything here.**” sor → „**[`AGENTS.md`](AGENTS.md) (the core) is loaded automatically at the top of this file; when the two disagree, it wins.** Its detail files in `docs/rules/` are just as binding (R0.5).”;
+   - a „Platform, licence and backend rules are in the CFA4 section at the top of [`AGENTS.md`](../../AGENTS.md); setup is in” sor → „The binding rules are in [`AGENTS.md`](../../AGENTS.md) (the core, loaded above) and its detail files in `docs/rules/`; setup is in”;
+   - a „**Read [`AGENTS.md`](../../AGENTS.md) first; its rules override everything here.**” sor → „**[`AGENTS.md`](../../AGENTS.md) (the core) is loaded automatically at the top of this file; when the two disagree, it wins.** Its detail files in `docs/rules/` are just as binding (R0.5).”;
    - a „The rules in AGENTS.md, each kept only there: …” pont a `docs/rules/never-crash.md`, a `docs/rules/assets.md` és a `docs/rules/platform.md` fájlra mutasson;
    - a többi `AGENTS.md` CFA4 section / `§0.3` hivatkozást a 6. lépés szkriptje intézi.
 6. **Minden szakaszszám-hivatkozás átírása** a repóban, a `docs/coordination-log.md` kivételével, a lenti `rewrite_refs.py` szkripttel: `§0` → `docs/rules/never-crash.md`; `§1`, `§2` → `docs/rules/assets.md`; CFA4-szakasz, CI-szabály → `docs/rules/platform.md`. Ezután:
@@ -66,12 +66,12 @@ Jelölés: **[CI]** = gép ellenőrzi, a PR nem olvasztható be nélküle; **[k�
 - **R0.2** Tulajdonosi döntést nem nyitsz újra, és nem kérdezel rá újra. Ha egy kérdésre van dokumentált döntés (ADR, `docs/coordination-log.md`, ez a fájl), azt követed. [kézi]
   - Ez NEM jelenti, hogy egy régebbi döntést követhetsz, ha egy újabb felülírta: mindig a legutóbbi dátumú döntés érvényes.
 - **R0.3** Ami itt nem szerepel, de a `VISION.md`-vel ellentétes, azt nem csinálod meg: jelzed a tulajdonosnak. [kézi]
-- **R0.4** A gép adatait a [`docs/development/reference-machine.md`](docs/development/reference-machine.md)-ből veszed, a tulajdonostól soha nem kérdezed meg. [kézi]
+- **R0.4** A gép adatait a [`docs/development/reference-machine.md`](../development/reference-machine.md)-ből veszed, a tulajdonostól soha nem kérdezed meg. [kézi]
 - **R0.5** **A hivatkozott részletes dokumentumok minden szabálya ugyanúgy kötelező, mint ez a fájl.** A mag összefoglal és sorrendet ad, de nem írja felül a részleteket. Mielőtt egy területen dolgozol (licenc, asset, CI, PR-kezelés, háttérmotor), elolvasod a hozzá tartozó részletes dokumentumot. [kézi]
   - Ez NEM jelenti, hogy ami csak a részletekben szerepel, az ajánlás: az is szabály.
 - **R0.6** Új „meglepetés” után a tulajdonos döntése egy új R-sorként és egy „Ez NEM jelenti” sorként kerül ide, nem új bekezdésként. [kézi]
 
-## 1. Munkamenet, ág, PR (részletek: [`docs/coordination.md`](docs/coordination.md))
+## 1. Munkamenet, ág, PR (részletek: [`docs/coordination.md`](../coordination.md))
 
 - **R1.1** Fejlesztés (kód, teszt, CI, csomagolás) csak tulajdonos által jóváhagyott terv alapján indul. [kézi]
   - Ez NEM jelenti, hogy egy általános „folytasd” vagy „haladj” engedély jóváhagyott terv nélküli munkára is vonatkozik.
@@ -91,11 +91,11 @@ Jelölés: **[CI]** = gép ellenőrzi, a PR nem olvasztható be nélküle; **[k�
 - **R1.12** Kész PR-t „Ready for review”-nak jelölsz; magad nem olvasztod be. Munka végén nem marad PR nélküli vagy ideiglenes ágad. [kézi]
 - **R1.13** Kockázatos PR-on (coordination §2.9 listája) CodeRabbit-ellenőrzést kérsz, és csak hibátlanul adod át; máshol nem kérsz. [kézi]
 - **R1.14** Minden terv, jelentés és felmérés Markdown-fájlként a `docs/plans/` mappába kerül, PR-ral; nem maradhat a beszélgetésben vagy külső felületen. [kézi]
-- **R1.15** Kihagyott fizikai tesztről sort írsz a [`docs/development/deferred-physical-tests.md`](docs/development/deferred-physical-tests.md)-be. [kézi]
+- **R1.15** Kihagyott fizikai tesztről sort írsz a [`docs/development/deferred-physical-tests.md`](../development/deferred-physical-tests.md)-be. [kézi]
 - **R1.16** A saját PR-od ágára csak addig pusholsz, amíg az a tiéd. Ha a tulajdonos másik munkamenetnek adta át (`Átadva:`), vagy a gazda átvette (`Gazda átvette:`), nem pusholsz rá többet, csak megjegyzést írsz (coordination §2.12–2.13). [CI: `cfa4-branch-ownership`]
 - **R1.17** A gazdát csak a tulajdonos jelöli ki (`/gazda`). Fejlesztő munkamenet nem lép gazda szerepbe, a gazda pedig csak a tulajdonos utasítására cselekszik. [kézi]
 
-## 2. Soha ne omoljon össze (részletek: [`docs/rules/never-crash.md`](docs/rules/never-crash.md))
+## 2. Soha ne omoljon össze (részletek: [`docs/rules/never-crash.md`](../rules/never-crash.md))
 
 Ez minden fejlesztési szabály előtt áll: összeomlás javítása előbb jön, mint új funkció.
 
@@ -106,7 +106,7 @@ Ez minden fejlesztési szabály előtt áll: összeomlás javítása előbb jön
 - **R2.5** Minden szál és háttérmunka `catch_unwind` alatt fut; a lock-mérgezés nem végzetes. [kézi]
 - **R2.6** Minden összeomlás-javításhoz regressziós teszt jár, amely a javítás előtt elbukott volna. [kézi]
 
-## 3. Licenc (részletek: [`docs/licensing.md`](docs/licensing.md))
+## 3. Licenc (részletek: [`docs/licensing.md`](../licensing.md))
 
 - **R3.1** A CFA4 GPL-3.0-or-later. Kód GPL-3-kompatibilis forrásból átvehető, ha a fájlfejlécet megtartod, és ugyanabban a commitban sort írsz az átvett-kód nyilvántartásba (licensing §5). [kézi]
 - **R3.2** **Soha** nem veszel át GPL-2.0-only (pl. HandBrake), AGPL, licenc nélküli vagy zárt kódot (Adobe, DaVinci Resolve) a CFA4 saját kódjába. [kézi]
@@ -115,7 +115,7 @@ Ez minden fejlesztési szabály előtt áll: összeomlás javítása előbb jön
 - **R3.4** Nincs fizetős vagy kereskedelmi rész: nincs licenckulcs, próbaidő, korlát, vízjel, fizetős támogatás, zárt kiegészítő vagy plugin. [kézi]
 - **R3.5** A felső projekt márkanevei és jelei nem kerülhetnek vissza; a felső MIT/Apache szerzői jogi közleményei maradnak. [CI: `test_independence.py`]
 
-## 4. Assetek (részletek: [`docs/rules/assets.md`](docs/rules/assets.md))
+## 4. Assetek (részletek: [`docs/rules/assets.md`](../rules/assets.md))
 
 - **R4.1** **Soha semmilyen Adobe-asset**: ikon, kép, betűtípus, LUT, preset, sablon, hang, képernyőkép, és ezek átrajzolt vagy „ihletett” másolata sem. [kézi]
 - **R4.2** Minden asset nyílt licencű (vagy saját munka, GPL alatt), és van `X.attribution` kísérőfájlja és `ATTRIBUTION.md`-sora. [CI: `cargo xtask assets`]
@@ -124,7 +124,7 @@ Ez minden fejlesztési szabály előtt áll: összeomlás javítása előbb jön
 - **R4.5** Új betűtípus-fájl nem kerül a repóba (extra-fonts, `CFA4_FONTS_DIR`); a `plan/premiere/` anyaga soha nem kerül commitba. [kézi]
 - **R4.6** Adobe-alkalmazáscsomag tartalmát nem olvasod, nem bontod szét, nem másolod; kodeket nyilvános specifikációból valósítasz meg. [kézi]
 
-## 5. Platform és architektúra (részletek: [`docs/rules/platform.md`](docs/rules/platform.md))
+## 5. Platform és architektúra (részletek: [`docs/rules/platform.md`](../rules/platform.md))
 
 - **R5.1** Egyetlen cél: Linux x86_64 (`x86_64-unknown-linux-gnu`). Más platformra build- vagy kiadási workflow nem kerül be. [kézi]
 - **R5.2** A saját Rust-motor az alap. FFmpeg és GStreamer csak kiegészítő háttér, kizárólag a `cfa4-route` routeren át; hívó soha nem hív hátteret közvetlenül. [kézi]

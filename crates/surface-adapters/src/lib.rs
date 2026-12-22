@@ -334,10 +334,11 @@ async fn device_task<D: DeviceIo>(mut dev: D, p: Profile, id: String, mut comman
         }
         match dev.read(slice).await {
             Ok(inputs) => {
+                let ts_ns = wire::monotonic_ns();
                 for (index, down) in inputs {
                     if let Some(c) = p.control_of_device(index) {
                         let action = if down { InputAction::Press } else { InputAction::Release };
-                        send(&out, Event::Input { device: id.clone(), control: c.group().into(), index: c.index(), action });
+                        send(&out, Event::Input { device: id.clone(), control: c.group().into(), index: c.index(), action, ts_ns: Some(ts_ns) });
                     }
                 }
             }

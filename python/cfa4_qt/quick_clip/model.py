@@ -1,4 +1,5 @@
-"""The quick mode's data, without Qt (Quick Clip F1 and F4 Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2, §5).
+"""The quick mode's data, without Qt (Quick Clip F1, F2 captions and framing, F3 clip suggestions, F4
+Fit-to-Clip, CFA4-CFA3-CREATIVE-001 0.4 §2–§5).
 
 Everything shown in the quick-mode window comes from the engine's ``quickClip.state``; this module
 turns that reply into plain values (a malformed or hostile reply gives an empty state, never an
@@ -15,7 +16,7 @@ from typing import Any
 from ..i18n import N_
 
 TICKS_PER_SECOND = 254_016_000_000
-# the step list on the right, in order (the engine's quick_clip::STEPS); F2 enables Captions
+# the step list on the right, in order (the engine's quick_clip::STEPS)
 STEP_LABELS: dict[str, str] = {
     "trim": N_("Trim"),
     "captions": N_("Captions"),
@@ -30,6 +31,30 @@ FIT_MODES: dict[str, str] = {
     "video": N_("Stretch the video"),
     "original": N_("Original timing"),
 }
+# the caption styles (the engine's quick_clip_captions::STYLES), the default first
+CAPTION_STYLES: dict[str, str] = {
+    "bold": N_("White, outlined"),
+    "boxed": N_("White on a dark box"),
+    "yellow": N_("Yellow, outlined"),
+}
+# the split-screen layouts (the engine's quickClip.splitScreen), the default first
+SPLIT_LAYOUTS: dict[str, str] = {
+    "stacked": N_("Top and bottom"),
+    "sideBySide": N_("Side by Side"),
+}
+# the target lengths of the clip suggestions in seconds (the engine's quick_clip_suggest::LENGTHS),
+# the default first
+SUGGEST_LENGTHS: tuple[int, ...] = (30, 15, 60)
+# why a stretch is suggested (the engine's reason codes), in the engine's order
+SUGGEST_REASONS: dict[str, str] = {
+    "length": N_("close to the length"),
+    "boundaries": N_("whole sentences"),
+    "flow": N_("few pauses"),
+    "energy": N_("lively"),
+    "keywords": N_("keywords"),
+}
+# at most this many keywords go to the engine (its limit)
+MAX_KEYWORDS = 32
 DEFAULT_ZONE = "tiktok"
 # files the window takes from a drop or the Open dialog; anything else is left to the engine,
 # which says what it cannot read
@@ -79,6 +104,33 @@ class Narration:
 
 
 @dataclass(frozen=True)
+class CaptionLine:
+    """One caption of the quick clip's own caption track."""
+
+    caption: int
+    start: int
+    duration: int
+    text: str
+
+
+@dataclass(frozen=True)
+class Suggestion:
+    """One clip suggestion (``quickClip.suggestClips``): a stretch of the quick clip and why."""
+
+    rank: int
+    start: int
+    end: int
+    score: int
+    text: str
+    reasons: tuple[str, ...]
+    keyword_hits: tuple[str, ...]
+
+    @property
+    def duration(self) -> int:
+        return self.end - self.start
+
+
+@dataclass(frozen=True)
 class QuickState:
     """A ``quickClip.state`` reply."""
 
@@ -91,9 +143,16 @@ class QuickState:
     duration: int = 0
     clips: tuple[Clip, ...] = ()
     narrations: tuple[Narration, ...] = ()
-    steps: tuple[tuple[str, bool], ...] = field(
-        default_factory=lambda: tuple((s, s in ("trim", "audio", "export")) for s in STEP_LABELS)
-    )
+    caption_track: int | None = None
+    caption_style: str | None = None
+    captions: tuple[CaptionLine, ...] = ()
+    # what the quick clip's Auto Reframe follows: "face", "saliency", or None without Auto Reframe
+    reframe_subject: str | None = None
+    # the media of the quick clip's sound that has no transcript yet (clip suggestions need one)
+    untranscribed: tuple[int, ...] = ()
+    # the shots of a quick clip made from a reference video (F3), None when it was not
+    template_shots: tuple[int, ...] | None = None
+    steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
         return any(s == step and on for s, on in self.steps)
@@ -115,6 +174,7 @@ def parse_state(result: Any) -> QuickState:
         clips.append(Clip(clip, item, name if isinstance(name, str) else "", start, duration))
     clips.sort(key=lambda c: (c.start, c.clip))
     narrations = parse_narrations(result.get("narrations"))
+    track, style, captions = parse_captions(result.get("captions"))
     steps: list[tuple[str, bool]] = []
     for s in _list(result.get("steps")):
         if isinstance(s, dict) and s.get("id") in STEP_LABELS:
@@ -132,6 +192,14 @@ def parse_state(result: Any) -> QuickState:
         duration=max(_int(result.get("duration")) or 0, 0),
         clips=tuple(clips),
         narrations=narrations,
+        caption_track=track,
+        caption_style=style,
+        captions=captions,
+        reframe_subject=subject if (subject := result.get("reframeSubject")) in ("face", "saliency") else None,
+        template_shots=parse_template(result.get("template")),
+        untranscribed=tuple(
+            i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
+        ),
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -171,6 +239,47 @@ def parse_narrations(value: Any) -> tuple[Narration, ...]:
         )
     out.sort(key=lambda n: (n.start, n.clip))
     return tuple(out)
+
+
+def parse_captions(value: Any) -> tuple[int | None, str | None, tuple[CaptionLine, ...]]:
+    """The ``captions`` of a ``quickClip.state`` reply: the quick mode's caption track, its style
+    and its captions in time order; (None, None, ()) when there is none or it is malformed."""
+    if not isinstance(value, dict):
+        return None, None, ()
+    track = _int(value.get("track"))
+    if track is None:
+        return None, None, ()
+    style = value.get("style")
+    lines: list[CaptionLine] = []
+    for c in _list(value.get("items")):
+        if not isinstance(c, dict):
+            continue
+        caption, start, duration = (_int(c.get(k)) for k in ("caption", "start", "duration"))
+        text = c.get("text")
+        if caption is None or start is None or duration is None or duration < 0 or not isinstance(text, str):
+            continue
+        lines.append(CaptionLine(caption, start, duration, text))
+    lines.sort(key=lambda c: (c.start, c.caption))
+    return track, style if isinstance(style, str) and style in CAPTION_STYLES else None, tuple(lines)
+
+
+def captions_request(style: str, model: str | None = None) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.captions`` request: transcribe what has no transcript yet and caption it in
+    ``style`` (an unknown style falls back to the default); ``model`` is the speech model the user
+    just downloaded, if any."""
+    params: dict[str, Any] = {"style": style if style in CAPTION_STYLES else next(iter(CAPTION_STYLES))}
+    if model:
+        params["model"] = model
+    return "quickClip.captions", params
+
+
+def caption_text_request(line: CaptionLine, text: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``captions.setText`` request for an edited caption, or None when nothing changed (or the
+    text is empty: deleting a caption is the full editor's job)."""
+    text = text.strip()
+    if not text or text == line.text:
+        return None
+    return "captions.setText", {"caption": line.caption, "text": text}
 
 
 def fit_request(narration: Narration, mode: str, text: str | None = None) -> tuple[str, dict[str, Any]] | None:
@@ -219,3 +328,91 @@ def launch_request(files: list[str]) -> tuple[str, dict[str, Any]]:
     if media:
         return "quickClip.newFromMedia", {"paths": media}
     return "quickClip.open", {}
+
+
+def split_request(layout: str, clip: int | None) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.splitScreen`` request: the chosen clip as a two-shot (none: the clip under
+    the playhead), in a known layout (anything else: the default)."""
+    params: dict[str, Any] = {"layout": layout if layout in SPLIT_LAYOUTS else next(iter(SPLIT_LAYOUTS))}
+    if clip is not None:
+        params["clips"] = [clip]
+    return "quickClip.splitScreen", params
+
+
+def face_model_plan(record: Any) -> str:
+    """What following faces needs first, from a ``face.model`` reply: ``"ready"`` (the model is
+    downloaded and this build runs it), ``"download"`` (the licence and the download first) or
+    ``"unavailable"`` (this build cannot run or fetch it: Auto Reframe keeps the saliency centre)."""
+    if not isinstance(record, dict) or record.get("detectorAvailable") is not True:
+        return "unavailable"
+    if record.get("installed") is True:
+        return "ready"
+    return "download" if record.get("downloadAvailable") is True else "unavailable"
+
+
+def suggest_request(length: int, keywords: str) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.suggestClips`` request: a known target length (anything else: the default)
+    and the keywords typed, split at commas and spaces (at most the engine's limit)."""
+    params: dict[str, Any] = {"length": length if length in SUGGEST_LENGTHS else SUGGEST_LENGTHS[0]}
+    words: list[str] = []
+    for w in keywords.replace(",", " ").split():
+        w = w[:64]
+        if w and w not in words:
+            words.append(w)
+    if words:
+        params["keywords"] = words[:MAX_KEYWORDS]
+    return "quickClip.suggestClips", params
+
+
+def parse_suggestions(result: Any) -> tuple[Suggestion, ...]:
+    """The suggestions of a ``quickClip.suggestClips`` reply, best first; malformed entries (and a
+    reply that is not an object) are left out."""
+    if not isinstance(result, dict):
+        return ()
+    out: list[Suggestion] = []
+    for c in _list(result.get("suggestions")):
+        if not isinstance(c, dict):
+            continue
+        rank, start, end, score = (_int(c.get(k)) for k in ("rank", "start", "end", "score"))
+        if rank is None or start is None or end is None or score is None or start < 0 or end <= start:
+            continue
+        text = c.get("text")
+        reasons = tuple(r for r in _list(c.get("reasons")) if isinstance(r, str) and r in SUGGEST_REASONS)
+        hits = tuple(h for h in _list(c.get("keywordHits")) if isinstance(h, str))
+        out.append(
+            Suggestion(rank, start, end, min(max(score, 0), 100), text if isinstance(text, str) else "", reasons, hits)
+        )
+    out.sort(key=lambda c: (c.rank, c.start))
+    return tuple(out)
+
+
+def apply_suggestion_request(suggestion: Suggestion) -> tuple[str, dict[str, Any]]:
+    """The ``quickClip.applySuggestion`` request: keep only this stretch (one undo step)."""
+    return "quickClip.applySuggestion", {"start": suggestion.start, "end": suggestion.end}
+
+
+def parse_template(value: Any) -> tuple[int, ...] | None:
+    """The shots of the ``template`` of a ``quickClip.state`` reply (F3, a quick clip made from a
+    reference video), or None when the quick clip is not a template or the entry is malformed."""
+    if not isinstance(value, dict) or not isinstance(value.get("shots"), list):
+        return None
+    return tuple(c for c in (_int(v) for v in value["shots"]) if c is not None and c >= 0)
+
+
+def template_request(path: str, aspect: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.templateFromReference`` request for a reference video (None without a path);
+    an unknown aspect is left to the engine's default."""
+    if not path:
+        return None
+    params: dict[str, Any] = {"path": path}
+    if aspect in ASPECTS:
+        params["aspect"] = aspect
+    return "quickClip.templateFromReference", params
+
+
+def replace_shot_request(clip: int | None, path: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.replaceShot`` request: the chosen shot takes the file's picture (None without
+    a shot or a path)."""
+    if clip is None or not path:
+        return None
+    return "quickClip.replaceShot", {"clip": clip, "path": path}

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from collections.abc import Callable
 from typing import Any
 
@@ -80,6 +81,12 @@ PROPERTIES = {
     "anchor_x": N_("Anchor X"),
     "anchor_y": N_("Anchor Y"),
     "shutter_angle": N_("Motion blur angle"),
+    "swivel": N_("Swivel"),
+    "tilt": N_("Tilt"),
+    "distance": N_("Distance to Image"),
+    "mask_feather": N_("Mask feather"),
+    "mask_opacity": N_("Mask opacity"),
+    "mask_expansion": N_("Mask expansion"),
 }
 STATUSES = {
     "DRAFT": N_("Draft"),
@@ -91,6 +98,7 @@ MAX_ROWS = 500  # what an engine sends is untrusted
 MAX_TRACKS = 64
 MAX_POINTS = 600
 SETTINGS_KEY = "panels/recipes/folder"
+STYLES_KEY = "panels/recipes/styles"
 FAVOURITES_KEY = "panels/recipes/favourites"
 RECENT_KEY = "panels/recipes/recent"
 MAX_FAVOURITES = 500
@@ -237,6 +245,8 @@ class RecipeBrowserPanel(QWidget):
         self.engine = engine
         self.settings: QSettings | None = None
         self.folder = ""
+        self.style_folder = ""
+        self.styles: list[dict[str, Any]] = []
         self.recipes: list[dict[str, Any]] = []
         self.current: str | None = None  # the recipe id shown
         self._memory: dict[str, list[str]] = {}  # favourites and recent when there are no settings
@@ -250,6 +260,8 @@ class RecipeBrowserPanel(QWidget):
         self._autoloaded = False
         # a file dialog tests replace: (title, start) -> folder or ""
         self.pick_folder: Callable[[str, str], str] = lambda title, start: QFileDialog.getExistingDirectory(self, title, start)
+        # a file dialog tests replace: (title, start) -> a .zip file or ""
+        self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
         root.setContentsMargins(6, 6, 6, 6)
@@ -262,7 +274,32 @@ class RecipeBrowserPanel(QWidget):
         self.open_button.setObjectName("recipes.open")
         self.open_button.clicked.connect(self.choose_folder)
         top.addWidget(self.open_button)
+        self.import_button = QPushButton(tr("Import pack…"), self)
+        self.import_button.setObjectName("recipes.importPack")
+        self.import_button.clicked.connect(self.import_pack)
+        top.addWidget(self.import_button)
         root.addLayout(top)
+        # the style: a folder of style packages; the chosen one fills the parameters the call leaves (F6c)
+        style_row = QHBoxLayout()
+        self.style_label = QLabel(tr("No style folder"), self)
+        self.style_label.setObjectName("recipes.styleFolder")
+        self.style_label.setEnabled(False)
+        style_row.addWidget(self.style_label, 1)
+        self.style_box = QComboBox(self)
+        self.style_box.setObjectName("recipes.style")
+        self.style_box.addItem(tr("No style"), "")
+        self.style_box.currentIndexChanged.connect(lambda _i: self._style_changed())
+        style_row.addWidget(self.style_box)
+        self.style_button = QPushButton(tr("Open styles…"), self)
+        self.style_button.setObjectName("recipes.openStyles")
+        self.style_button.clicked.connect(self.choose_style_folder)
+        style_row.addWidget(self.style_button)
+        root.addLayout(style_row)
+        self.style_note = QLabel("", self)
+        self.style_note.setObjectName("recipes.styleNote")
+        self.style_note.setWordWrap(True)
+        self.style_note.setEnabled(False)
+        root.addWidget(self.style_note)
 
         split = QSplitter(Qt.Orientation.Horizontal, self)
         root.addWidget(split, 1)
@@ -394,18 +431,102 @@ class RecipeBrowserPanel(QWidget):
         self.settings = settings
 
     def watch(self, shown: bool) -> None:
-        """The first time the panel opens, load the folder remembered in the settings."""
+        """The first time the panel opens, load the folders remembered in the settings."""
         if not shown or self._autoloaded or not self._ready():
             return
         self._autoloaded = True
         saved = self.settings.value(SETTINGS_KEY, "") if self.settings is not None else ""
         if isinstance(saved, str) and saved:
             self.load_folder(saved)
+        styles = self.settings.value(STYLES_KEY, "") if self.settings is not None else ""
+        if isinstance(styles, str) and styles:
+            self.load_styles(styles)
+
+    # ----- styles (F6c) -----
+    def choose_style_folder(self) -> None:
+        path = self.pick_folder(tr("Open styles…"), self.style_folder)
+        if path:
+            self.load_styles(path)
+
+    def load_styles(self, path: str) -> None:
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        self.engine.execute("style.loadDir", {"path": path}, on_reply=lambda r, _b=None: self._styles_loaded(path, r), on_error=lambda m: self._say(str(m)))
+
+    def _styles_loaded(self, path: str, result: Any) -> None:
+        r = _dict(result)
+        self.style_folder = path
+        if self.settings is not None:
+            self.settings.setValue(STYLES_KEY, path)
+        self.style_label.setText(path)
+        self.style_label.setToolTip(path)
+        keep = self.style_box.currentData()
+        self.styles = [_dict(s) for s in _list(r.get("accepted"))[:MAX_ROWS] if isinstance(s, dict) and isinstance(s.get("id"), str) and isinstance(s.get("hash"), str)]
+        self.style_box.blockSignals(True)
+        self.style_box.clear()
+        self.style_box.addItem(tr("No style"), "")
+        for s in self.styles:
+            self.style_box.addItem(str(s.get("name") or s["id"]), f"{s['id']}@{s['hash']}")
+        i = self.style_box.findData(keep) if isinstance(keep, str) else -1
+        self.style_box.setCurrentIndex(max(i, 0))
+        self.style_box.blockSignals(False)
+        rejected = _list(r.get("rejected"))
+        text = fmt("{n} styles loaded.", n=len(self.styles))
+        if rejected:
+            first = _dict(rejected[0])
+            text += " " + fmt("{n} styles were refused (first: {folder}: {message}).", n=len(rejected), folder=str(first.get("folder", "")), message=str(first.get("message", "")))
+        self._say(text)
+        self._style_changed()
+
+    def style_reference(self) -> str:
+        """``id@hash`` of the chosen style, or an empty string."""
+        ref = self.style_box.currentData()
+        return ref if isinstance(ref, str) else ""
+
+    def _style_changed(self) -> None:
+        ref = self.style_reference()
+        chosen = next((s for s in self.styles if f"{s['id']}@{s['hash']}" == ref), None)
+        if chosen is None:
+            self.style_note.setText("")
+            return
+        roles = ", ".join(str(x) for x in _list(chosen.get("roles")))
+        text = str(chosen.get("summary") or "")
+        if roles:
+            text = (text + " " if text else "") + fmt("Roles: {roles}", roles=roles)
+        self.style_note.setText(text)
+        self.style_note.setToolTip(str(chosen.get("license", "")))
 
     def choose_folder(self) -> None:
         path = self.pick_folder(tr("Open folder…"), self.folder)
         if path:
             self.load_folder(path)
+
+    def import_pack(self) -> None:
+        """Unpacks a zip of recipes into a new folder of the open recipe folder (``pack.extract``), then reloads."""
+        if not self.folder:
+            self._say(tr("Open a recipe folder first; the pack is unpacked into it."))
+            return
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        archive = self.pick_archive(tr("Import pack…"), self.folder)
+        if not archive:
+            return
+        stem = os.path.splitext(os.path.basename(archive))[0] or "pack"
+        dest = os.path.join(self.folder, stem)
+        n = 2
+        while os.path.exists(dest):  # never into an existing folder: the engine refuses it
+            dest = os.path.join(self.folder, f"{stem}-{n}")
+            n += 1
+        library = self.folder
+
+        def unpacked(result: Any, _b: Any = None) -> None:
+            count = len(_list(result.get("files"))) if isinstance(result, dict) else 0
+            self.load_folder(library)
+            self._say(fmt("{n} files unpacked into {dest}.", n=count, dest=dest))
+
+        self.engine.execute("pack.extract", {"archive": archive, "dest": dest}, on_reply=unpacked, on_error=lambda m: self._say(str(m)))
 
     def load_folder(self, path: str) -> None:
         if not self._ready():
@@ -752,7 +873,11 @@ class RecipeBrowserPanel(QWidget):
         self.remember_used(self.current)
         # a transition recipe goes across the edit of the two selected clips
         transition = any(r.get("id") == self.current and r.get("category") == "transition" for r in self.recipes)
-        self.command.emit("recipe.applyTransition" if transition else "recipe.apply", {"recipe": self.current, "params": dict(self.params)})
+        params: dict[str, Any] = {"recipe": self.current, "params": dict(self.params)}
+        style = self.style_reference()
+        if style:
+            params["style"] = style
+        self.command.emit("recipe.applyTransition" if transition else "recipe.apply", params)
 
     def apply_refused(self, command: str, params: dict[str, Any], message: str) -> bool:
         """The engine refused an Apply because the clip already has keyframes inside the recipe's

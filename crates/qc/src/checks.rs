@@ -35,10 +35,12 @@ fn events(list: &Findings, rate: Option<FrameRate>, frame_index: bool, prefix: &
     let ev = list
         .kept
         .iter()
-        .map(|f| Event {
-            at: position(f, rate, frame_index),
-            end: f.end_ms.map(|ms| position(&Found { index: 0, ms: Some(ms), end_ms: None, message: String::new() }, rate, false)),
-            message: format!("{prefix}{}", f.message),
+        .map(|f| {
+            Event::new(
+                position(f, rate, frame_index),
+                f.end_ms.map(|ms| position(&Found { index: 0, ms: Some(ms), end_ms: None, message: String::new() }, rate, false)),
+                format!("{prefix}{}", f.message),
+            )
         })
         .collect();
     (ev, list.total.saturating_sub(list.kept.len() as u64))
@@ -56,7 +58,7 @@ fn judged(id: &str, spec: &CheckSpec, status_if_any: Status, ev: Vec<Event>, dro
 }
 
 fn finding(msg: impl Into<String>) -> Event {
-    Event { at: Position::default(), end: None, message: msg.into() }
+    Event::new(Position::default(), None, msg)
 }
 
 struct Ctx<'a> {
@@ -87,7 +89,8 @@ impl Ctx<'_> {
     }
 
     fn no_decode(&self) -> Option<String> {
-        if let Some(r) = self.no_samples() {
+        // a decode through the playback reader needs no MP4 sample index
+        if let Some(r) = if self.facts.generic { self.not_open() } else { self.no_samples() } {
             return Some(r);
         }
         if self.facts.decode.is_none() {
@@ -549,7 +552,7 @@ fn per_track(c: &Ctx<'_>, id: &str, spec: &CheckSpec, measure: impl Fn(&AudioFac
             Ok((v, note)) => {
                 let mut r = CheckResult::measured(id, spec, v);
                 if let Some(n) = note {
-                    r.push_event(finding(format!("audio track {}: {n}", a.track)));
+                    r.push_event(finding(format!("audio track {}: {n}", a.track)).on_track(a.track));
                 }
                 r
             }
@@ -617,7 +620,7 @@ fn audio_clipping(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut r = CheckResult::measured(id, spec, total as f64);
     for t in tracks {
         let (ev, dropped) = events(&t.clip_runs, c.rate, false, &format!("audio track {}: ", t.track));
-        ev.into_iter().for_each(|e| r.push_event(e));
+        ev.into_iter().for_each(|e| r.push_event(e.on_track(t.track)));
         r.events_dropped = r.events_dropped.saturating_add(dropped);
     }
     let per: Vec<_> = tracks.iter().map(|t| json!({"track": t.track, "clipped": t.clipped, "samplePeakDbfs": finite(t.sample_peak_dbfs)})).collect();
@@ -644,11 +647,11 @@ fn audio_silence(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut dropped = 0;
     for t in tracks {
         if t.sample_peak_dbfs.is_nan() || t.sample_peak_dbfs < audio::SILENCE_DBFS {
-            fail.push(finding(format!("audio track {} is silent (peak below {} dBFS)", t.track, audio::SILENCE_DBFS)));
+            fail.push(finding(format!("audio track {} is silent (peak below {} dBFS)", t.track, audio::SILENCE_DBFS)).on_track(t.track));
             continue;
         }
         let (ev, n) = events(&t.silence, c.rate, false, &format!("audio track {}: ", t.track));
-        warn.extend(ev);
+        warn.extend(ev.into_iter().map(|e| e.on_track(t.track)));
         dropped += n;
     }
     let status = if fail.is_empty() { Status::Warn } else { Status::Fail };
@@ -670,14 +673,16 @@ fn audio_layout(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let mut warn = Vec::new();
     for t in tracks {
         if let Some(want) = c.expect.audio_channels.filter(|w| *w as usize != t.channels) {
-            fail.push(finding(format!("audio track {}: {} decoded channel(s) instead of {want}", t.track, t.channels)));
+            fail.push(finding(format!("audio track {}: {} decoded channel(s) instead of {want}", t.track, t.channels)).on_track(t.track));
         }
         // a channel without signal next to one with signal: a routing or layout mistake
         let loudest = t.channel_peak_dbfs.iter().copied().filter(|d| d.is_finite()).fold(f64::NEG_INFINITY, f64::max);
         if loudest >= audio::SILENCE_DBFS {
             for (ch, p) in t.channel_peak_dbfs.iter().enumerate().filter(|(_, p)| **p < audio::SILENCE_DBFS) {
                 let level = if p.is_finite() { format!("{p:.1} dBFS") } else { "digital silence".into() };
-                warn.push(finding(format!("audio track {}: channel {ch} is silent ({level}) while others carry signal", t.track)));
+                warn.push(
+                    finding(format!("audio track {}: channel {ch} is silent ({level}) while others carry signal", t.track)).on_track(t.track).on_channel(ch),
+                );
             }
         }
     }
@@ -746,14 +751,14 @@ fn video_scan(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     };
     let mostly_declared = p.declared_interlaced.saturating_mul(2) >= p.analysed;
     if !mostly_declared && p.combed_frames.saturating_mul(10) >= p.combed_measured {
-        ev.push(Event {
-            at: mk("", p.first_combed_progressive),
-            end: None,
-            message: format!("{} of {} pictures show combing but the stream is declared progressive", p.combed_frames, p.combed_measured),
-        });
+        ev.push(Event::new(
+            mk("", p.first_combed_progressive),
+            None,
+            format!("{} of {} pictures show combing but the stream is declared progressive", p.combed_frames, p.combed_measured),
+        ));
     }
     if mostly_declared && p.combed_frames == 0 {
-        ev.push(Event { at: mk("", p.first_clean_interlaced), end: None, message: "the stream is declared interlaced but no picture shows combing".into() });
+        ev.push(Event::new(mk("", p.first_clean_interlaced), None, "the stream is declared interlaced but no picture shows combing"));
     }
     let mut r = judged(id, spec, Status::Warn, ev, 0);
     r.detail.insert("declaredInterlacedFrames".into(), json!(p.declared_interlaced));
@@ -777,6 +782,68 @@ fn video_frozen(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// The MXF facts, or the finished result that says why there are none.
+fn mxf_facts<'a>(c: &'a Ctx<'_>, id: &str, spec: &CheckSpec) -> Result<&'a crate::mxf::MxfFacts, Box<CheckResult>> {
+    if let Some(e) = c.not_open() {
+        return Err(Box::new(CheckResult::not_run(id, spec, &e)));
+    }
+    let Some(m) = &c.facts.mxf else {
+        return Err(Box::new(CheckResult::findings(id, spec, Status::Fail, vec![finding("the file is not MXF")])));
+    };
+    if let Some(e) = &m.error {
+        return Err(Box::new(CheckResult::findings(id, spec, Status::Fail, vec![finding(format!("the MXF structure could not be read: {e}"))])));
+    }
+    Ok(m)
+}
+
+fn mxf_as11(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let m = match mxf_facts(c, id, spec) {
+        Ok(m) => m,
+        Err(r) => return *r,
+    };
+    if !m.has_as11 {
+        return CheckResult::findings(id, spec, Status::Fail, vec![finding("the file carries no AS-11 metadata")]);
+    }
+    let ev = m.as11_problems.iter().map(|p| finding(p.clone())).collect();
+    let mut r = CheckResult::findings(id, spec, Status::Fail, ev);
+    r.detail.insert("shim".into(), json!(m.shim.clone().unwrap_or_default()));
+    r.detail.insert("operationalPattern".into(), json!(m.pattern));
+    r
+}
+
+fn mxf_mca(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let m = match mxf_facts(c, id, spec) {
+        Ok(m) => m,
+        Err(r) => return *r,
+    };
+    let mut r = if m.channel_labels == 0 {
+        CheckResult::findings(id, spec, Status::Warn, vec![finding("the sound has no MCA channel labels")])
+    } else {
+        CheckResult::findings(id, spec, Status::Fail, m.mca_problems.iter().map(|p| finding(p.clone())).collect())
+    };
+    r.detail.insert("channels".into(), json!(m.channels));
+    r.detail.insert("channelLabels".into(), json!(m.channel_labels));
+    r.detail.insert("soundfieldGroups".into(), json!(m.groups));
+    r
+}
+
+fn video_flash(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let p = match picture_ready(c, id, spec) {
+        Ok(p) => p,
+        Err(r) => return *r,
+    };
+    let (ev, dropped) = events(&picture::flash_findings(&p.flash_runs), c.rate, true, "");
+    let more = p.flash_runs_total.saturating_sub(p.flash_runs.len() as u64);
+    let mut r = judged(id, spec, Status::Warn, ev, dropped.saturating_add(more));
+    r.detail.insert("flashes".into(), json!(p.flash_total));
+    r.detail.insert("flashRuns".into(), json!(p.flash_runs_total));
+    r.detail.insert("swing".into(), json!(crate::flash::SWING));
+    r.detail.insert("darkLimit".into(), json!(crate::flash::DARK));
+    r.detail.insert("maxFlashesPerSecond".into(), json!(crate::flash::MAX_FLASHES));
+    r.detail.insert("scope".into(), json!("pre-screen of general flashes on the whole picture (ITU-R BT.1702 style); not a certification"));
+    r
+}
+
 fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResult {
     let p = match picture_ready(c, id, spec) {
         Ok(p) => p,
@@ -789,7 +856,7 @@ fn video_clip(c: &Ctx<'_>, id: &str, spec: &CheckSpec, white: bool) -> CheckResu
     let mut r = CheckResult::measured(id, spec, n as f64 * 100.0 / p.luma_samples as f64);
     if let Some((frame, pct, ms)) = worst {
         let at = position(&Found { index: frame, ms, end_ms: None, message: String::new() }, c.rate, true);
-        r.push_event(Event { at, end: None, message: format!("worst picture: {pct:.2} % of its pixels") });
+        r.push_event(Event::new(at, None, format!("worst picture: {pct:.2} % of its pixels")));
     }
     let (_, (under, over)) = picture::limits(p.bits, p.full_range);
     let limit = if white { format!("above {over:.1}") } else { format!("below {under:.1}") };
@@ -1006,6 +1073,9 @@ pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, f
             "video.black" => video_black(&c, id, spec),
             "video.scan" => video_scan(&c, id, spec),
             "video.frozen" => video_frozen(&c, id, spec),
+            "video.flash" => video_flash(&c, id, spec),
+            "mxf.as11" => mxf_as11(&c, id, spec),
+            "mxf.mca" => mxf_mca(&c, id, spec),
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),

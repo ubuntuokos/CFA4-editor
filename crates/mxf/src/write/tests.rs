@@ -598,6 +598,47 @@ fn dcinema_sound_mca_labels() {
     assert_eq!(count(&group), 2);
 }
 
+/// ISDCF-05: the MCA labelling is read back from a D-Cinema sound track file.
+#[test]
+fn dcinema_sound_mca_read_back() {
+    const CFG4: [u8; 16] = [0x06, 0x0E, 0x2B, 0x34, 0x04, 0x01, 0x01, 0x0B, 0x04, 0x02, 0x02, 0x10, 0x03, 0x01, 0x04, 0x00];
+    let mut ids = PackageIds::from_seed("dcp-mca-read", "Reel 1");
+    ids.file = Umid::dcinema([0x24; 16]);
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(24, 1), ids);
+    cfg.sound = vec![SoundDesc { sample_rate: 48_000, channels: 16, bits: 24 }];
+    cfg.channel_assignment = Some(CFG4);
+    let group = [0x51; 16];
+    let label = |dict: u8, sym: &str, channel: Option<u32>, group: Option<[u8; 16]>| McaLabel {
+        dictionary: [0x06, 0x0E, 0x2B, 0x34, 0x04, 0x01, 0x01, 0x0D, 0x03, 0x02, dict, 0x01, 0, 0, 0, 0],
+        link: [channel.unwrap_or(0) as u8 + 0x60; 16],
+        symbol: sym.into(),
+        name: sym.into(),
+        channel,
+        language: Some("en-US".into()),
+        group,
+        titles: None,
+    };
+    cfg.mca = vec![label(2, "sg51", None, None), label(1, "chL", Some(1), Some(group)), label(1, "chC", Some(3), Some(group))];
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_sound(0, &vec![0u8; 2000 * 16 * 3]).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let m = crate::mca::sound_mca(&f[..]).unwrap();
+    assert_eq!((m.channel_assignment, m.channel_count), (Some(CFG4), Some(16)));
+    assert_eq!(m.labels.len(), 3, "{m:?}");
+    let g = m.labels.iter().find(|l| l.kind == crate::mca::McaKind::SoundfieldGroup).unwrap();
+    assert_eq!((g.tag_symbol.as_deref(), g.channel_id, g.link_id), (Some("sg51"), None, Some([0x60; 16])));
+    let c = m.labels.iter().find(|l| l.tag_symbol.as_deref() == Some("chC")).unwrap();
+    assert_eq!((c.kind, c.channel_id, c.group_link_id, c.language.as_deref()), (crate::mca::McaKind::Channel, Some(3), Some(group), Some("en-US")));
+    // a file without labels has none
+    let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(24, 1), PackageIds::from_seed("dcp-no-mca", "Reel 1"));
+    cfg.sound = vec![SoundDesc { sample_rate: 48_000, channels: 6, bits: 24 }];
+    let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+    w.push_sound(0, &vec![0u8; 100 * 6 * 3]).unwrap();
+    let f = w.finish().unwrap().into_inner();
+    let m = crate::mca::sound_mca(&f[..]).unwrap();
+    assert!(m.labels.is_empty() && m.channel_assignment.is_none(), "{m:?}");
+}
+
 #[test]
 fn dcinema_needs_one_essence_track() {
     let ids = PackageIds::from_seed("x", "x");

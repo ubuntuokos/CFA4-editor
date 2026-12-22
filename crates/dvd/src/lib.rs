@@ -18,8 +18,10 @@
 //! Soft 3:2 pulldown (D4): the scan reads `repeat_first_field` of every picture, so the VOBU, cell
 //! and title times count the displayed fields (a repeated one adds half a frame time); a cell that
 //! does not continue the system clock of the one before it is marked in its category, and DTS
-//! (sub-stream 0x88 + n) has its audio attributes like AC-3 and LPCM. The audio gap of the DSI
-//! (`vob_a_stp_ptm`) is not written.
+//! (sub-stream 0x88 + n) has its audio attributes like AC-3 and LPCM. The audio stop times and gap
+//! lengths of the DSI (`vob_a_stp_ptm1/2`, `vob_a_gap_len1/2`, libdvdread's `sml_pbi_t.vob_a`) are
+//! only for seamless connections between VOBs (interleaved units, angles, a cell that continues
+//! another VOB); a one-VOB title has none, so they stay zero.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -115,9 +117,32 @@ pub struct TitleSetSpec {
     /// 720, 704 or 352.
     pub width: u16,
     pub audio: Vec<Audio>,
+    /// The subpicture (subtitle) streams, in sub-stream order 0x20 + n: their ISO 639-1 languages
+    /// (`[0, 0]` for none). At most 32.
+    pub subtitles: Vec<[u8; 2]>,
     /// Chapter starts as 90 kHz offsets from the first picture; chapter 1 starts at 0. A chapter
     /// begins at the first VOBU that starts at or after its time.
     pub chapters: Vec<u64>,
+}
+
+/// One subtitle: a bitmap of `w * h` pixels with the values 0 (clear), 1 (text, white), 2 (outline,
+/// black) and 3 (anti-aliasing, grey) and its place on the 720-wide picture.
+#[derive(Clone, Debug)]
+pub struct Subtitle {
+    pub bitmap: Vec<u8>,
+    pub w: usize,
+    pub h: usize,
+    pub x: u16,
+    pub y: u16,
+    /// How long it shows, in 90 kHz ticks.
+    pub duration: u64,
+}
+
+/// The sub-picture unit of `s` for a subpicture stream: it starts to show at the PTS of the PES
+/// packet that carries it and stops `duration` later. Its colours are entries of the grey palette
+/// every program chain of ours has (0 black, 15 white).
+pub fn subtitle_unit(s: &Subtitle) -> Result<Vec<u8>> {
+    spu::encode_subtitle(&spu::Spu { bitmap: &s.bitmap, w: s.w, h: s.h, x: s.x, y: s.y, color: [0, 15, 0, 8], alpha: [0, 15, 15, 15] }, s.duration)
 }
 
 /// The IFO files built for a VOB.
@@ -140,7 +165,7 @@ fn author_parts<F: Read + Write + Seek>(vob: &mut F, spec: &TitleSetSpec) -> Res
         return Err(Error::Vob("a VOBU without a video picture".into()));
     }
     let cells = nav::cells(&scan.vobus, &spec.chapters);
-    nav::fill(vob, &scan, &cells, 1, spec.audio.len().min(8), spec.timing)?;
+    nav::fill(vob, &scan, &cells, 1, spec.audio.len().min(8), spec.subtitles.len().min(32), spec.timing)?;
     Ok((scan, cells))
 }
 

@@ -190,3 +190,42 @@ pub(crate) fn metadata(cpls: &[(String, Composition)]) -> (Vec<Finding>, String)
     }
     (out, format!("{} compositions have a CompositionMetadataAsset", cpls.len()))
 }
+
+/// `DCP.RDD52.009` (section 8.3): no `MainCaption` and no `ClosedSubtitle` (8.3.1); if a reel has a
+/// `MainSubtitle`, every reel has one, and every reel has as many closed caption tracks as the first
+/// (8.3.2). The reader keeps both forbidden kinds, so nothing is lost on import.
+pub(crate) fn tracks(cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        for (r, reel) in c.reels.iter().enumerate() {
+            for a in reel.assets.iter().filter(|a| matches!(a.kind, AssetKind::MainCaption | AssetKind::ClosedSubtitle)) {
+                out.push(Finding::new(RDD52_TRACKS, Status::Fail, format!("a {:?} is not allowed in an RDD 52 composition (8.3.1)", a.kind)).at(at(
+                    path,
+                    asset_element(r, a),
+                    Some(a.pos),
+                    c.id,
+                )));
+            }
+        }
+        let count = |reel: &cfa4_dcp::Reel, k: AssetKind| reel.assets.iter().filter(|a| a.kind == k).count();
+        for (kind, label) in [(AssetKind::MainSubtitle, "MainSubtitle"), (AssetKind::MainClosedCaption, "ClosedCaption")] {
+            let most = c.reels.iter().map(|reel| count(reel, kind)).max().unwrap_or(0);
+            // a subtitle track is all or nothing; closed captions must match the first reel
+            let want = if kind == AssetKind::MainSubtitle { most.min(1) } else { c.reels.first().map_or(0, |reel| count(reel, kind)) };
+            for (r, reel) in c.reels.iter().enumerate() {
+                let n = count(reel, kind);
+                if n != want && (kind != AssetKind::MainSubtitle || n < want) {
+                    out.push(
+                        Finding::new(
+                            RDD52_TRACKS,
+                            Status::Fail,
+                            format!("reel {} has {n} {label} track(s) where RDD 52 8.3.2 requires {want}, as on the other reels", r + 1),
+                        )
+                        .at(at(path, None, None, c.id)),
+                    );
+                }
+            }
+        }
+    }
+    (out, format!("{} compositions have allowed track kinds on every reel", cpls.len()))
+}

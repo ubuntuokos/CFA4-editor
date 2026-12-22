@@ -9,7 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
-use crate::sources::{AudioKind, CameraSpec, Device};
+use crate::sources::{AudioKind, CameraSpec, Device, ScreenSpec, ScreenTarget};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -74,6 +74,10 @@ pub struct Api {
     data_set_string: ffi::FnDataSetString,
     data_set_int: ffi::FnDataSetInt,
     source_update: ffi::FnSourceUpdate,
+    data_set_bool: ffi::FnDataSetBool,
+    data_get_string: ffi::FnDataGetString,
+    source_get_settings: ffi::FnSourceGetSettings,
+    source_get_width: ffi::FnSourceGetWidth,
     data_release: ffi::FnDataRelease,
     volmeter_create: ffi::FnVolmeterCreate,
     volmeter_destroy: ffi::FnVolmeterDestroy,
@@ -139,6 +143,10 @@ impl Api {
                 data_set_string: symbol(&lib, b"obs_data_set_string\0")?,
                 data_set_int: symbol(&lib, b"obs_data_set_int\0")?,
                 source_update: symbol(&lib, b"obs_source_update\0")?,
+                data_set_bool: symbol(&lib, b"obs_data_set_bool\0")?,
+                data_get_string: symbol(&lib, b"obs_data_get_string\0")?,
+                source_get_settings: symbol(&lib, b"obs_source_get_settings\0")?,
+                source_get_width: symbol(&lib, b"obs_source_get_width\0")?,
                 data_release: symbol(&lib, b"obs_data_release\0")?,
                 volmeter_create: symbol(&lib, b"obs_volmeter_create\0")?,
                 volmeter_destroy: symbol(&lib, b"obs_volmeter_destroy\0")?,
@@ -361,7 +369,7 @@ impl Api {
     /// Builds a private scene of `layers` (bottom first), each a CFA4 picture source placed as
     /// an OBS scene item, and puts it on output channel 0. The scene shown before stays the
     /// caller's to release.
-    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer], cameras: &[Camera]) -> Result<Scene> {
+    pub fn show_layers(&self, name: &str, layers: &[crate::scene::LoadedLayer], cameras: &[Camera], screens: &[Screen]) -> Result<Scene> {
         let name = CString::new(name).map_err(|_| StudioError::Invalid("scene name contains NUL".into()))?;
         // SAFETY: NUL-terminated name, copied by libobs.
         let scene = unsafe { (self.scene_create)(name.as_ptr()) };
@@ -370,7 +378,7 @@ impl Api {
         }
         let mut scene = Scene { ptr: scene, sources: Vec::with_capacity(layers.len()) };
         for layer in layers {
-            if let Err(e) = self.add_layer(&mut scene, layer, cameras) {
+            if let Err(e) = self.add_layer(&mut scene, layer, cameras, screens) {
                 // SAFETY: the reference `obs_scene_create_private` gave us, released once; the sources
                 // added so far go with it.
                 unsafe { (self.scene_release)(scene.ptr) };
@@ -390,16 +398,18 @@ impl Api {
         Ok(scene)
     }
 
-    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer, cameras: &[Camera]) -> Result<()> {
+    fn add_layer(&self, scene: &mut Scene, layer: &crate::scene::LoadedLayer, cameras: &[Camera], screens: &[Screen]) -> Result<()> {
         let pic = &layer.picture;
         if pic.rgba.len() != pic.width as usize * pic.height as usize * 4 {
             return Err(StudioError::Invalid(format!("layer {}: picture data does not match its size", layer.id)));
         }
         // a camera layer shows the pooled camera source (kept across scenes, so the device is
         // never opened twice); one whose camera could not start shows the placeholder instead
-        let camera = layer.camera.as_ref().and_then(|spec| cameras.iter().find(|c| c.spec.id == spec.id));
-        let source = match camera {
-            Some(c) => c.source,
+        let camera = layer.camera.as_ref().and_then(|spec| cameras.iter().find(|c| c.spec.id == spec.id)).map(|c| c.source);
+        let screen = layer.screen.as_ref().and_then(|spec| screens.iter().find(|c| c.spec.id == spec.id && c.spec.target == spec.target)).map(|c| c.source);
+        let pooled = camera.or(screen);
+        let source = match pooled {
+            Some(c) => c,
             None => {
                 let name = CString::new(format!("CFA4 layer {}", layer.id)).map_err(|_| StudioError::Invalid("layer name".into()))?;
                 // SAFETY: the id is the type registered by `register_picture_source`; NULL settings make
@@ -416,9 +426,9 @@ impl Api {
         };
         // SAFETY: both are alive; the scene takes its own reference to the source.
         let item = unsafe { (self.scene_add)(scene.ptr, source) };
-        if camera.is_none() {
+        if pooled.is_none() {
             // SAFETY: our reference from `obs_source_create_private`, released once; the scene item
-            // keeps the source alive. (A camera source stays the pool's.)
+            // keeps the source alive. (A camera or screen source stays the pool's.)
             unsafe { (self.source_release)(source) };
         }
         if item.is_null() {
@@ -758,6 +768,106 @@ impl Api {
         // SAFETY: our reference from `obs_source_create_private`, released once; a scene that still
         // shows the source keeps it alive until it is released.
         unsafe { (self.source_release)(cam.source) };
+    }
+}
+
+// -------------------------------------------------------------------------------------- screens
+
+/// A running portal capture: a PipeWire source of the `linux-pipewire` module that the pool keeps
+/// across scenes (the person is asked once, not at every scene change).
+pub struct Screen {
+    source: *mut ffi::obs_source_t,
+    /// What the source runs with now.
+    pub spec: ScreenSpec,
+}
+
+// SAFETY: as for `Camera`.
+unsafe impl Send for Screen {}
+
+/// The libobs source type behind a screen target.
+fn screen_type(target: ScreenTarget) -> &'static CStr {
+    match target {
+        ScreenTarget::Monitor => c"pipewire-desktop-capture-source",
+        ScreenTarget::Window => c"pipewire-window-capture-source",
+        ScreenTarget::Either => c"pipewire-screen-capture-source",
+    }
+}
+
+impl Api {
+    fn screen_settings(&self, spec: &ScreenSpec) -> Result<*mut ffi::obs_data_t> {
+        spec.check()?;
+        let token = CString::new(spec.token.as_str()).map_err(|_| StudioError::Invalid("token contains NUL".into()))?;
+        // SAFETY: no arguments; returns settings we own (the caller releases them).
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        // SAFETY: `settings` is live; the strings are NUL-terminated and copied by libobs.
+        unsafe {
+            (self.data_set_bool)(settings, c"ShowCursor".as_ptr(), spec.cursor);
+            if !spec.token.is_empty() {
+                (self.data_set_string)(settings, c"RestoreToken".as_ptr(), token.as_ptr());
+            }
+        }
+        Ok(settings)
+    }
+
+    /// Starts a portal capture; the system's dialog asks the person what to share (unless the
+    /// token still holds the permission). An error means the capture type is not there (no
+    /// PipeWire module, or no desktop portal on this machine).
+    pub fn create_screen(&self, spec: &ScreenSpec) -> Result<Screen> {
+        let name = CString::new(format!("CFA4 screen {}", spec.id)).map_err(|_| StudioError::Invalid("source name".into()))?;
+        let settings = self.screen_settings(spec)?;
+        let ty = screen_type(spec.target);
+        // SAFETY: a NUL-terminated id (NULL comes back when the type is not registered); the name
+        // and settings are valid for the call; we own the returned reference.
+        let source = unsafe { (self.source_create_private)(ty.as_ptr(), name.as_ptr(), settings) };
+        // SAFETY: our reference to the settings; the source holds its own.
+        unsafe { (self.data_release)(settings) };
+        if source.is_null() {
+            return Err(StudioError::Backend(format!(
+                "{} is not available (no desktop portal for screen capture on this machine, or the linux-pipewire module is not loaded)",
+                ty.to_string_lossy()
+            )));
+        }
+        Ok(Screen { source, spec: spec.clone() })
+    }
+
+    /// Applies a changed cursor setting to a running capture.
+    pub fn update_screen(&self, scr: &mut Screen, spec: &ScreenSpec) -> Result<()> {
+        let settings = self.screen_settings(spec)?;
+        // SAFETY: `scr.source` is a live source we own; `settings` is live for the call and copied.
+        unsafe { (self.source_update)(scr.source, settings) };
+        // SAFETY: our reference to the settings.
+        unsafe { (self.data_release)(settings) };
+        scr.spec = spec.clone();
+        Ok(())
+    }
+
+    /// The width of the stream now (0 until the person has chosen and the first frame is there).
+    pub fn screen_width(&self, scr: &Screen) -> u32 {
+        // SAFETY: a live source we own.
+        unsafe { (self.source_get_width)(scr.source) }
+    }
+
+    /// The restore token the module keeps in the source's settings (empty: none yet).
+    pub fn screen_token(&self, scr: &Screen) -> String {
+        // SAFETY: a live source we own; the settings come back with a reference we release.
+        let settings = unsafe { (self.source_get_settings)(scr.source) };
+        if settings.is_null() {
+            return String::new();
+        }
+        // SAFETY: `settings` is live; a NUL-terminated name; the returned string belongs to the settings (copied before release).
+        let token = unsafe { text((self.data_get_string)(settings, c"RestoreToken".as_ptr())) }.unwrap_or_default();
+        // SAFETY: our reference from `obs_source_get_settings`.
+        unsafe { (self.data_release)(settings) };
+        token
+    }
+
+    /// Stops a portal capture. Call after the scenes that show it are released.
+    pub fn destroy_screen(&self, scr: Screen) {
+        // SAFETY: our reference from `obs_source_create_private`, released once.
+        unsafe { (self.source_release)(scr.source) };
     }
 }
 

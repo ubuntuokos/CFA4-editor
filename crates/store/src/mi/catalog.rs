@@ -48,7 +48,7 @@ impl MiStore {
             Some(row) => row,
             None => client
                 .query_one(
-                    "INSERT INTO mi.asset (id, last_path, index_state) VALUES (gen_random_uuid(), $1, 'pending_hash') \
+                    "INSERT INTO mi.asset (id, last_path, index_state) VALUES (tasks.uuid7(), $1, 'pending_hash') \
                      RETURNING id::text AS id, last_path, index_state, 0::bigint AS segments",
                     &[&path],
                 )

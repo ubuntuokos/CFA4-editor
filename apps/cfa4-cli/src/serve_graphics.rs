@@ -62,7 +62,7 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         .enumerate()
         .map(|(li, &ei)| {
             let e = &it.effects[ei];
-            json!({"layer": li, "effectIndex": ei, "kind": layer_kind(e), "name": layer_display_name(e, li), "enabled": e.enabled})
+            json!({"layer": li, "effectIndex": ei, "kind": layer_kind(e), "name": layer_display_name(e, li), "enabled": e.enabled, "inGroup": graphic::layer_group(e) != 0})
         })
         .collect();
     let selected = s.state.graphic_layers.first().copied().filter(|l| *l < idx.len());
@@ -131,6 +131,8 @@ fn layer_kind(e: &cfa4_project::EffectInstance) -> &'static str {
     match e.effect.as_str() {
         graphic::TEXT_LAYER => "text",
         graphic::MEDIA_LAYER => "media",
+        graphic::GROUP_LAYER => "group",
+        graphic::CAMERA_LAYER => "camera",
         _ => "shape",
     }
 }

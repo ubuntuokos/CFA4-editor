@@ -23,6 +23,7 @@ pub mod catalog;
 pub mod model;
 pub mod report;
 pub mod status;
+pub mod udev;
 
 pub use catalog::{Catalog, Model};
 pub use model::{ConnectionState, ControlType, FeatureStatus, ModelStatus, Phase, SupportGoal, SystemPath};

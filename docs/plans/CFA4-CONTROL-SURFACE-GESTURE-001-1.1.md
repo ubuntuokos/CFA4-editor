@@ -1051,6 +1051,24 @@ A dokumentum egy jóváhagyott CFA4 fejlesztési terv. Felhasználható a CFA4 p
 
 A terv alapján semmilyen implementáció, kódmódosítás, repository-módosítás, telepítés vagy fejlesztési fázis nem indítható el automatikusan. A végrehajtás előtt ellenőrizni kell az aktuális CFA4 állapotot és az arra vonatkozó külön engedélyt.
 
+31. FORDÍTÁS (LOKALIZÁCIÓ) (István jóváhagyta, 2026-12-21)
+
+Minden gesztusos Qt6 felületi szöveg (`tr()`, `fmt()`, `N_()`, így különösen a `python/cfa4_qt/panels/gesture_settings.py` és a gesztus HUD/párbeszédpanelek) az egységes CFA4 lokalizációs szabály alá tartozik (István döntése, 2026-12-21: „Minden teljes katalógus 100%-on (`test_i18n_complete.py`)”):
+
+- Minden új vagy módosított felületi kulcsnak **mind a 32 teljes katalógusban** (`i18n/<nyelv>.tsv`, plusz brit helyesírási eltérésnél `en-gb.tsv`) **100%-on** szerepelnie kell ugyanabban a PR-ban; nincs 98%-os engedmény és nincs csak `hu`/`es` állapot.
+- A kapu a `python/tests/test_i18n_complete.py`: elutasítja az angol forrásszöveg másolatát (a névlistán lévő technológiai nevek kivételével), ellenőrzi a helyőrzők (`{...}`) egyezését és a brit helyesírást (`en-gb.tsv`), valamint biztosítja, hogy az `i18n/required/baseline-missing.json` küszöb soha nem nőhet.
+- R1.10 szerint egy PR csak a saját sorait fűzi a katalógusok végére, nem rendez át. A motorüzenetek, a CLI, a vezérlőcsatorna és az MCP angol nyelvűek maradnak.
+
+32. CSOMAGOLÁS ÉS UDEV-SZABÁLY (`70-cfa4-surfaces.rules`, `cfa4-system-helper` úttal) (István jóváhagyta, 2026-12-21)
+
+Az MG7 opcionális evdev-egérútjához szükséges udev-szabály (`packaging/linux/70-cfa4-surfaces.rules`: `ID_INPUT_MOUSE=="1"`, `ID_INPUT_KEYBOARD!="1"`, `TAG+="uaccess"`; nem `MODE="0666"` és nem `input` csoport) mind a négy Linux x86_64 csomagformátumban lefedett:
+
+- **`.deb`:** a csomag automatikusan telepíti a `/usr/lib/udev/rules.d/70-cfa4-surfaces.rules` fájlt (`packaging/linux/nfpm.yaml`, `packaging/linux/package.sh`), a `postinst.sh` pedig újratölti az udev-szabályokat. A jelenlétét a `scripts/release/verify_cfa4_packages.py`, a `scripts/release/test_four_formats.py` és a `scripts/release/deb-contents-check.sh` ellenőrzi.
+- **AppImage és `.tar.gz`:** mivel nincs root-szintű csomagtelepítés, a `70-cfa4-surfaces.rules` telepítése a deck-ekhez (`71-cfa4-deck-adapters.rules`, `CFA4-HW-CONTROL-SURFACES-001-FINAL-1.1.md` 13. fejezet, `apps/cfa4-system-helper/src/deck_rule.rs`) hasonlóan a **`cfa4-system-helper` (`org.cfa4.system-helper`, `pkexec`, ADR-0018)** úton történik:
+  - a segédprogram a binárisba fordításkor beégetett `packaging/linux/70-cfa4-surfaces.rules` tartalmat írja kizárólag a `/etc/udev/rules.d/70-cfa4-surfaces.rules` útvonalra (a hívó sem útvonalat, sem tartalmat nem adhat át), kizárólag kifejezett felhasználói jóváhagyással és `pkexec` hitelesítéssel;
+  - ha a `.deb` már telepítette a `/usr/lib/udev/rules.d/70-cfa4-surfaces.rules` fájlt (`Packaged`), nem ír a `/etc` alá; idegen fájlt vagy szimbolikus linket (`Foreign`) soha nem ír felül és nem töröl; sikeres telepítés/eltávolítás után `udevadm control --reload-rules` és célzott `udevadm trigger` fut.
+- **Flatpak:** mindkét Flatpak manifest (`packaging/linux/flatpak/io.github.ubuntuokos.cfa4.yml` és `.bundle.yml`) kéri a `--device=input` és `--require-version=1.15.6` engedélyeket (nem kér `--device=all` jogot és nem kér host-fájlrendszert). Mivel a Flatpak sandboxból a host `/etc/udev/rules.d/` nem írható közvetlenül, a `70-cfa4-surfaces.rules` telepítése host-oldalon a `cfa4-system-helper` úttal (ugyanazzal a beégetett szabálytartalommal) történik; hiányzó host `uaccess` ACL esetén a Qt6 felület érthető, fordított útmutatást mutat, összeomlás nincs (R2.1), és az alapértelmezett Qt6 alkalmazásszintű (A/B) gesztusút udev-szabály nélkül is teljes értékűen működik.
+
 VÁLTOZÁSTÖRTÉNET
 
 | Verzió | Dátum | Állapot | sha256 | Megjegyzés |
@@ -1058,5 +1076,6 @@ VÁLTOZÁSTÖRTÉNET
 | 1.0 FINAL | 2026-11-23 | jóváhagyva (Horváth István) | `c9a7f9d3ba3238e531c261fb602f59042530dd3068f0fa7deb5642f333c05a34` | eredeti terv; a repóba nem került |
 | 1.1 JAVASLAT | 2026-11-23 | javaslat | `da1588eea091ecc3507f76a0e2b32096e910ae99547f4e526467960d51872e0e` | V-01–V-29 (elemzés a `main` `3cdd81bc` ellen), V-30–V-38 (kezesség, István kérésére); tételesen: `docs/plans/CFA4-CONTROL-SURFACE-GESTURE-001-1.1-VALTOZASOK.md` |
 | 1.1 FINAL | 2026-11-23 | jóváhagyva (Horváth István: „a terveket jóváhagyom véglegesítsd”) | ez a fájl | a tartalom az 1.1 JAVASLAT-tal azonos; csak a verzió, a státusz, a jóváhagyás, a fájlhivatkozások és a 4.1 alapértékének jóváhagyási jelölése változott |
+| 1.1 FINAL + kieg. | 2026-12-21 | jóváhagyva (Horváth István, 2026-12-21 08:21 CET: „Egészítsük ki fordítási és csomagolási szakasszal (cfa4-system-helper úttal) — javasolt”) | ez a fájl | 31. fejezet (100%-os `test_i18n_complete.py` fordítási szabály) és 32. fejezet (`70-cfa4-surfaces.rules` telepítése `.deb`, AppImage, `.tar.gz` és Flatpak alatt, `cfa4-system-helper` úttal) hozzáadva |
 
 A [JAVÍTVA: V-xx] és [ÚJ: V-xx] jelölések az 1.0-hoz képesti változásokat mutatják. A szövegben maradt „javaslat” szavak a kidolgozás menetét őrzik; a jóváhagyás a teljes szövegre vonatkozik. Ahol a terv MG0-döntést vagy István külön döntését írja elő, az nyitott marad.

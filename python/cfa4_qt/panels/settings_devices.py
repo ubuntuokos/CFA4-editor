@@ -212,6 +212,8 @@ class DevicePages(QObject):
         self.open_page: Callable[[str], None] | None = None
         # set by the dialog: write a draft value (OK applies it with the rest)
         self.set_value: Callable[[str, Any], None] | None = None
+        # set by the dialog: the prefs.schema field of a key, drawn as the dialog draws fields (HW-009)
+        self.field: Callable[[QWidget, str], QWidget | None] | None = None
         self._watching = False
 
     # ----- reading -----
@@ -445,16 +447,24 @@ class DevicePages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        form = QFormLayout()
-        spin = QSpinBox(box)
-        spin.setObjectName("settings.storage.lowSpaceGb")
-        spin.setRange(0, LOW_SPACE_GB_MAX)
-        spin.setSuffix(" GB")
-        spin.setSpecialValueText(tr("Auto"))
-        spin.setValue(int(self.low_gb()))
-        spin.valueChanged.connect(lambda v: self._set("storage.lowSpaceGb", int(v)))
-        form.addRow(tr("Warn when free space is below:"), spin)
-        col.addLayout(form)
+        row = self.field(box, "storage.lowSpaceGb") if self.field is not None else None
+        if row is not None:
+            # the schema's field (CFA4-SETTINGS-HW-009); 0 reads as Auto
+            col.addWidget(row)
+            schema_spin = row.findChild(QSpinBox, "settings.storage.lowSpaceGb")
+            if schema_spin is not None:
+                schema_spin.setSpecialValueText(tr("Auto"))
+        else:
+            form = QFormLayout()
+            spin = QSpinBox(box)
+            spin.setObjectName("settings.storage.lowSpaceGb")
+            spin.setRange(0, LOW_SPACE_GB_MAX)
+            spin.setSuffix(" GB")
+            spin.setSpecialValueText(tr("Auto"))
+            spin.setValue(int(self.low_gb()))
+            spin.valueChanged.connect(lambda v: self._set("storage.lowSpaceGb", int(v)))
+            form.addRow(tr("Warn when free space is below:"), spin)
+            col.addLayout(form)
         col.addWidget(label(box, fmt("Auto: {gb} GB or {percent} % of the disk, whichever is more.", gb=LOW_GB, percent=LOW_PERCENT), dim=True))
         col.addWidget(label(box, tr("Where the media cache lives and how large it may grow is set on the Media Cache page."), dim=True))
         col.addWidget(_link(box, "settings.storage.cacheLink", tr("Media Cache…"), lambda: self._go("mediaCache")), 0, Qt.AlignmentFlag.AlignLeft)

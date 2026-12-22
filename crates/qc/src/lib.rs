@@ -7,7 +7,7 @@
 //! - [`catalog`]: every check CFA4 knows, with its stable id and unit.
 //! - [`profile`]: QC profiles (`cfa4-qc-profile/1`, TOML): which checks run, which are
 //!   mandatory, and the bounds for PASS / WARN / FAIL. Built-in: `profiles/*.toml`.
-//! - [`report`]: the report (`cfa4-qc-report/1`, JSON) and its verdict, which never passes a
+//! - [`report`]: the report (`cfa4-qc-report/2`, JSON) and its verdict, which never passes a
 //!   missing, skipped or failed mandatory result.
 //! - [`hash`]: SHA-256 of the checked files.
 //! - [`expect`]: the render plan a file is compared with.
@@ -29,23 +29,28 @@
 pub mod audio;
 pub mod captions;
 pub mod catalog;
+pub mod checkpoint;
 pub mod checks;
 pub mod crosscheck;
 pub mod expect;
+pub mod flash;
 pub mod hash;
 pub mod inspect;
+pub mod mxf;
 pub mod patterns;
 pub mod picture;
+pub mod pink2095;
 pub mod profile;
 pub mod report;
 pub mod run;
 
+pub use checkpoint::Checkpoint;
 pub use expect::Expectation;
 pub use profile::{Bounds, CheckSpec, ProfileRef, QcProfile, Requirement};
 pub use report::{CheckResult, FileRef, HumanReview, Parts, QcReport, Status, Verdict};
-pub use run::{Checked, Options, check, check_with_outputs};
+pub use run::{Checked, Options, check, check_resumable, check_with_outputs};
 #[cfg(any(unix, windows))]
-pub use run::{check_file, check_file_with_outputs};
+pub use run::{check_file, check_file_resumable, check_file_with_outputs};
 
 /// Errors of the QC crate. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

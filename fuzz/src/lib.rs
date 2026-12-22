@@ -157,6 +157,39 @@ pub fn tta(data: &[u8]) {
     }
 }
 
+pub fn ape(data: &[u8]) {
+    if let Ok(d) = cfa4_ape::decode_file(data) {
+        std::hint::black_box(d);
+    }
+}
+
+pub fn wavpack(data: &[u8]) {
+    if let Ok(d) = cfa4_wavpack::decode_file(data) {
+        std::hint::black_box(d);
+    }
+}
+
+pub fn anc(data: &[u8]) {
+    if let Ok(p) = cfa4_anc::decode_block(data) {
+        std::hint::black_box(p);
+    }
+}
+
+/// The Blu-ray authoring scan of an untrusted M2TS clip (the clip is cut to whole aligned units,
+/// as `author` requires; the spec is fixed).
+pub fn bluray(data: &[u8]) {
+    use cfa4_bluray::{Aspect, AudioLayout, AudioSpec, BdSpec, FrameRate, SampleRate, VideoCoding, VideoFormat, VideoSpec};
+    let spec = BdSpec {
+        video: VideoSpec { coding: VideoCoding::H264, format: VideoFormat::P1080, rate: FrameRate::F24, aspect: Aspect::W16x9 },
+        audio: vec![AudioSpec { layout: AudioLayout::Stereo, rate: SampleRate::Hz48, language: *b"eng" }],
+        chapters: vec![0, 90_000],
+    };
+    let whole = data.len() - data.len() % cfa4_bluray::ALIGNED_UNIT;
+    if let Ok(a) = cfa4_bluray::author(&data[..whole], &spec) {
+        std::hint::black_box(a);
+    }
+}
+
 pub fn qcelp(data: &[u8]) {
     if let Ok(f) = cfa4_qcelp::decode_file(data) {
         std::hint::black_box(f);
@@ -518,6 +551,39 @@ pub fn auro(data: &[u8]) {
     let planes: Vec<Vec<i32>> = (0..channels).map(|c| samples.iter().skip(c).step_by(channels).take(per).copied().collect()).collect();
     let refs: Vec<&[i32]> = planes.iter().map(Vec::as_slice).collect();
     let _ = cfa4_auro::cfa4::unfold(&refs);
+}
+
+// ---------------------------------------------------------------- CineCert package tools (CC-8f)
+
+pub fn cinema_digest(data: &[u8]) {
+    // the whole input, and the same bytes in small reads (the digest must not depend on the read size)
+    let whole = cfa4_cinema_pkg::mxf_digest(data);
+    let chunked = cfa4_cinema_pkg::mxf_digest(std::io::BufReader::with_capacity(7, data));
+    if let (Ok(a), Ok(b)) = (whole, chunked) {
+        assert_eq!(a, b, "the digest depends on how the input is read");
+    }
+}
+
+pub fn cinema_vtfp(data: &[u8]) {
+    let text = String::from_utf8_lossy(data);
+    if let Ok(tracks) = cfa4_cinema_pkg::virtual_tracks(&text) {
+        for t in tracks.iter().take(8) {
+            let _ = cfa4_cinema_pkg::fingerprint(&text, &t.track_id);
+        }
+    }
+    let _ = cfa4_cinema_pkg::fingerprint(&text, "11111111-2222-3333-4444-555555555555");
+}
+
+pub fn cinema_dcnc(data: &[u8]) {
+    let text = String::from_utf8_lossy(data);
+    let _ = cfa4_cinema_pkg::isdcf::dcnc::Name::parse(&text);
+    if let Ok(reg) = cfa4_cinema_pkg::isdcf::Registry::builtin() {
+        let _ = cfa4_cinema_pkg::isdcf::dcnc::check(&text, reg);
+    }
+}
+
+pub fn cinema_drive(data: &[u8]) {
+    let _ = cfa4_cinema_pkg::drive::inspect(std::io::Cursor::new(data));
 }
 
 // ---------------------------------------------------------------- RealMedia, MPEG-4 SStP, EVC, AVS and lossless
@@ -1116,15 +1182,24 @@ pub fn dvd(data: &[u8]) {
         widescreen: a & 8 != 0,
         width: [720, 704, 352][usize::from(a >> 4) % 3],
         audio,
+        subtitles: vec![*b"en"; usize::from(b >> 6)],
         chapters: vec![0, u64::from(b) * 90_000, u64::from(a) * 900_000],
     };
     let mut vob = std::io::Cursor::new(i.rest().to_vec());
     let _ = cfa4_dvd::author(&mut vob, &spec);
 }
 
+/// A header asking for more than `MAX_FLIC_PIXELS` is skipped, as for VP8: a 128-byte file may ask
+/// for a picture of up to 64 Mpixel (the decoder's cap), and `rgba()` per packet then allocates
+/// ~256 MiB each time, a `slow-unit` of several seconds (valid, not a crash).
+const MAX_FLIC_PIXELS: u64 = 1 << 20;
+
 pub fn flic(data: &[u8]) {
     let _ = cfa4_flic::probe(data);
     let Ok(h) = cfa4_flic::Header::parse(data) else { return };
+    if u64::from(h.width) * u64::from(h.height) > MAX_FLIC_PIXELS {
+        return;
+    }
     let Ok(mut d) = cfa4_flic::Decoder::new(&h) else { return };
     for pkt in packets(data.get(128..).unwrap_or_default()) {
         let _ = d.decode(pkt);
@@ -1199,6 +1274,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("st2110", "cfa4-st2110", st2110),
     ("tta", "cfa4-tta", tta),
     ("qcelp", "cfa4-qcelp", qcelp),
+    ("ape", "cfa4-ape", ape),
+    ("wavpack", "cfa4-wavpack", wavpack),
+    ("anc", "cfa4-anc", anc),
+    ("bluray", "cfa4-bluray", bluray),
     ("dsd", "cfa4-dsd", dsd),
     ("twinvq", "cfa4-twinvq", twinvq),
     ("amr", "cfa4-amr", amr),
@@ -1240,6 +1319,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("opus", "cfa4-opus", opus),
     ("adpcm", "cfa4-adpcm", adpcm),
     ("auro", "cfa4-auro", auro),
+    ("cinema_digest", "cfa4-cinema-pkg", cinema_digest),
+    ("cinema_vtfp", "cfa4-cinema-pkg", cinema_vtfp),
+    ("cinema_dcnc", "cfa4-cinema-pkg", cinema_dcnc),
+    ("cinema_drive", "cfa4-cinema-pkg", cinema_drive),
     ("realmedia", "cfa4-realmedia", realmedia),
     ("realaudio", "cfa4-realaudio", realaudio),
     ("realvideo", "cfa4-realvideo", realvideo),

@@ -232,6 +232,12 @@ pub fn builtin_presets() -> Vec<EffectPreset> {
         m.enabled = true;
         vec![effect("crop", &[("left", f(25.0)), ("right", f(25.0))]), m]
     };
+    // Bottomizer (CFA4-SHADERS-001 H8, after the Cinema Shader Pack idea): a scope (2.39:1)
+    // picture letterboxed in a 16:9 frame moves down by one bar, so both bars sit at the top
+    // and leave room for subtitles. Bar height = (1080 − 1920 / 2.39) / 2 on the HD source.
+    let bar = (1080.0 - 1920.0 / 2.39) / 2.0;
+    let mut bottomizer = effect("motion", &[("position", ParamValue::Vec2(Vec2::new(960.0, 540.0 + bar)))]);
+    bottomizer.enabled = true;
     vec![
         preset("Blur In", "Gaussian Blur from 60 to 0 over the first second", KeyframeMode::AnchorToIn, 10.0, vec![blur_in]),
         preset("Blur Out", "Gaussian Blur from 0 to 60 over the last second", KeyframeMode::AnchorToOut, 10.0, vec![blur_out]),
@@ -252,6 +258,13 @@ pub fn builtin_presets() -> Vec<EffectPreset> {
             KeyframeMode::Scale,
             10.0,
             split(1440.0),
+        ),
+        preset(
+            "Bottomizer",
+            "Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles",
+            KeyframeMode::Scale,
+            10.0,
+            vec![bottomizer],
         ),
     ]
 }

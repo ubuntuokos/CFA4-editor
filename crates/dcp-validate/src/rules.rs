@@ -54,6 +54,9 @@ pub const RDD52_PACKING_LIST: &str = "DCP.RDD52.005";
 pub const RDD52_ENCRYPTION: &str = "DCP.RDD52.006";
 pub const RDD52_METADATA: &str = "DCP.RDD52.007";
 pub const RDD52_MIC: &str = "DCP.RDD52.008";
+pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
+pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
+pub const RDD52_MCA: &str = "DCP.RDD52.011";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -104,6 +107,21 @@ pub const RULES: &[Rule] = &[
     r(RDD52_ENCRYPTION, "When any track file of a composition is encrypted, all are (RDD 52 section 10.1)", "ISDCF-01"),
     r(RDD52_METADATA, "The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)", "ISDCF-01"),
     r(RDD52_MIC, "Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)", "ISDCF-01"),
+    r(
+        RDD52_TRACKS,
+        "The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)",
+        "ISDCF-02",
+    ),
+    r(
+        RDD52_TIMED_TEXT,
+        "Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)",
+        "ISDCF-03",
+    ),
+    r(
+        RDD52_MCA,
+        "Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)",
+        "ISDCF-05",
+    ),
     r(REF_ENGINE, "Reference engine messages outside the catalogue rules", "DCP-04"),
 ];
 

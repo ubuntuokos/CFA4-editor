@@ -33,11 +33,18 @@ macro_rules! out {
 mod args;
 mod binaural;
 mod codecs_cmd;
+mod crypt_cmd;
+mod engine_log;
+mod ff_args;
+mod ff_cmd;
+mod media_ops;
 mod probe;
 mod qc;
 mod serve;
 mod serve_graphics;
 mod serve_io;
+mod serve_keyimg;
+mod serve_keyring;
 mod serve_live;
 mod serve_lumetri;
 mod serve_media_browser;
@@ -100,7 +107,8 @@ SUBCOMMANDS
   import <file>...              import media into the project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
-         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--queue] [--allow-offline]
+         [--scale f] [--quality 0-100] [--no-audio] [--dash] [--hls-ladder auto|1080,720] [--segment-seconds N]
+         [--hls-audio Name:lang:A3,A4] [--hls-audio-language l] [--no-hls-subtitles] [--queue] [--allow-offline]
                                 export the active sequence and wait for it to finish: with an
                                 export preset (`export --list-presets`; built-in or the user's), or
                                 a format (h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|png|tiff|bmp|gif|wav|aiff|aac, guessed
@@ -109,25 +117,49 @@ SUBCOMMANDS
                                 preset; --scale renders at a fraction of the frame size (0.5 =
                                 half); --quality 0-100 for the formats that take one; --no-audio
                                 leaves the sound out; --dash also writes a DASH manifest (.mpd)
-                                next to an HLS export; --queue adds to the export queue and runs it
+                                next to an HLS export; --hls-ladder writes several picture renditions
+                                (auto: 1080p, 720p, 480p, 360p, or a list of heights; taller ones than the
+                                sequence are left out); --segment-seconds N sets the HLS segment
+                                length in seconds (1-30, default 6); --hls-audio adds alternative
+                                sounds (name, language and the audio tracks mixed into it; several
+                                separated by `;`), --hls-audio-language is the main mix's language,
+                                --no-hls-subtitles leaves the caption tracks out; --queue adds to the export queue and runs it
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
   export --list-presets [query] list export presets (name, category, format) as JSON
   render --seconds S --out f.png [--scale 0.5] [--allow-offline]
                                 render one Program frame to PNG (offline media: as for export)
-  probe <media> [--image-sequence]
+  decrypt <in.cfa4enc> --password-file f [--out file] [--force]
+                                decrypt a password-protected file (CFA4ENC1); the password is the first
+                                line of the file, never an argument; the result is written to a private
+                                temporary file and renamed, nothing is left behind on failure;
+                                forgotten passwords cannot be recovered
+  encrypt <in> --password-file f [--out file.cfa4enc] [--force]
+                                protect a file with a password (AES-256-GCM, Argon2id); keeps the input
+  probe <media> [--image-sequence] [--password-file f]
                                 media info as JSON, with MXF / Ogg / BWF details; with
-                                --image-sequence <media> is the first numbered still of a sequence
+                                --image-sequence <media> is the first numbered still of a sequence;
+                                a .cfa4enc file is read with --password-file, without an unencrypted copy
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
-     [--contact-sheet sheet.png] [--no-decode]
+     [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
                                 checks with a QC profile (default delivery-web) against an
-                                optional render plan; prints the cfa4-qc-report/1 JSON, or saves
-                                it with --out; --contact-sheet writes the frame overview PNG.
+                                optional render plan; prints the cfa4-qc-report/2 JSON, or saves
+                                it with --out; --contact-sheet writes the frame overview PNG;
+                                --checkpoint keeps the decode progress per stream, so an
+                                interrupted run of the same file continues (removed when done).
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
+  media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
+                                the allow-listed ffmpeg-skill operations (probe, check, scenes,
+                                cropdetect, look, loudness, cut, silence, export), run as a
+                                separate process with CFA4's FFmpeg (CFA4-FFMPEG-SKILL-PLAN-001):
+                                `list` the operations, `doctor` what is installed, `plan` checks a
+                                request and prints the process it would start (exit 2: rejected);
+                                `run` executes it (needs the confining launcher
+                                CFA4_MEDIA_OPS_LAUNCHER; --unconfined for development)
   bench-decode <media> [--frames N] [--hash]
   gpu-interop-probe <media.mp4> [--frames N]
                                 CFA4-GPU-INTEROP-001 M0 (NVIDIA): can a decoded NVDEC picture
@@ -152,7 +184,9 @@ SUBCOMMANDS
   surfaces --adapter mirabox-family
                                 control surface adapter child (AJAZZ / MiraBox decks): JSON
                                 lines on stdin/stdout, started by its supervisor; --probe lists
-                                the family's HID devices (vid, pid, usage, path) and exits
+                                the family's HID devices (vid, pid, usage, path) and exits;
+                                --udev-rules [--catalog DIR] prints the udev rule file generated
+                                from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
   help                          this text
   --version                     print the version
 
@@ -457,8 +491,19 @@ async fn main() {
 /// child process its supervisor starts, speaking `cfa4-surface-adapter` JSON lines on stdin /
 /// stdout; `--probe` lists the family's HID devices without opening them.
 async fn surfaces(a: &Args) {
-    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact"]) {
+    if let Some(opt) = a.unknown_opt(&["--adapter", "--probe", "--compact", "--udev-rules", "--catalog"]) {
         usage(format!("unknown surfaces option `{opt}`"));
+    }
+    if a.flag("--udev-rules") {
+        // AC-12: the udev rule file, generated from the catalogue (packaging/linux/71-cfa4-deck-adapters.rules)
+        let dir = a
+            .opt("--catalog")
+            .map_or_else(|| std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/surface-catalog/catalog")), std::path::PathBuf::from);
+        match cfa4_surface_catalog::catalog::Catalog::load_dir(&dir) {
+            Ok(catalog) => out!("{}", cfa4_surface_catalog::udev::udev_rules(&catalog, &[cfa4_surface_adapters::MIRABOX_FAMILY])),
+            Err(e) => fail(e),
+        }
+        return;
     }
     let adapter = a.opt("--adapter").unwrap_or_else(|| usage("surfaces --adapter mirabox-family [--probe]"));
     if adapter != cfa4_surface_adapters::MIRABOX_FAMILY {
@@ -491,6 +536,11 @@ async fn cli() {
         outln!("CFA4 CLI {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+    // allow-listed ffmpeg-skill operations: a separate process, loads nothing of the media stack
+    if a.pos(0) == Some("media-ops") {
+        media_ops::run(&a);
+        return;
+    }
     // a control surface adapter child process: it loads nothing of the media stack
     if a.pos(0) == Some("surfaces") {
         surfaces(&a).await;
@@ -504,18 +554,30 @@ async fn cli() {
     match cmd {
         "help" | "-h" => out!("{HELP}"),
         "version" => outln!("CFA4 CLI {}", env!("CARGO_PKG_VERSION")),
+        "decrypt" | "encrypt" => {
+            let r = if cmd == "decrypt" { crypt_cmd::decrypt(&a) } else { crypt_cmd::encrypt(&a) };
+            match r {
+                Ok(v) => print(&a, &v),
+                Err(crypt_cmd::Refusal::Usage(e)) => usage(e),
+                Err(crypt_cmd::Refusal::Failed(e)) => fail(format!("{cmd}: {e}")),
+            }
+        }
         "probe" => {
-            let path = a.pos(1).unwrap_or_else(|| usage("probe <media> [--image-sequence]"));
-            match probe::probe(path, a.flag("--image-sequence")) {
+            let path = a.pos(1).unwrap_or_else(|| usage("probe <media> [--image-sequence] [--password-file f]"));
+            let password = a.opt("--password-file").map(|f| crypt_cmd::read_password(f).unwrap_or_else(|e| fail(format!("probe: {e}"))));
+            match probe::probe(path, a.flag("--image-sequence"), password.as_deref().map(Vec::as_slice)) {
                 Ok(v) => print(&a, &v),
                 Err(e) => fail(e),
             }
         }
         "qc" => {
             let path = a.pos(1).unwrap_or_else(|| {
-                usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--no-decode]")
+                usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]")
             });
-            let report = qc::run(path, a.opt("--profile"), a.opt("--expect"), !a.flag("--no-decode"), a.opt("--contact-sheet")).unwrap_or_else(|e| fail(e));
+            // the media backend switches (Settings ▸ Media Backends) decide whether the second-opinion engine reads
+            settings_cmd::apply_media_backend_switches(a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir));
+            let report = qc::run(path, a.opt("--profile"), a.opt("--expect"), !a.flag("--no-decode"), a.opt("--contact-sheet"), a.opt("--checkpoint"))
+                .unwrap_or_else(|e| fail(e));
             match a.opt("--out") {
                 Some(out) => {
                     qc::save(&report, out).unwrap_or_else(|e| fail(e));
@@ -691,6 +753,24 @@ async fn cli() {
             }
             b.finish(&a).await;
         }
+        "ff" => {
+            // ffmpeg-style options are single-dash, so they arrive as positionals after `ff`
+            let rest: Vec<String> = a.positionals.iter().skip(1).cloned().collect();
+            let job = ff_args::parse(&rest).unwrap_or_else(|e| usage(format!("ff: {e}")));
+            if a.flag("--dry-run") {
+                print(&a, &ff_cmd::plan(&job));
+                return;
+            }
+            let t0 = std::time::Instant::now();
+            match ff_cmd::run(&a, &job).await {
+                Ok(v) => {
+                    check_offline(&a, &offline_media(&v), &format!("ff: {}", job.output));
+                    diag(format_args!("{} written in {:.1}s", written_paths(&v, &job.output).join(", "), t0.elapsed().as_secs_f64()));
+                }
+                Err(ff_cmd::Refusal::Usage(e)) => usage(format!("ff: {e}")),
+                Err(ff_cmd::Refusal::Failed(e)) => fail(format!("ff: {e}")),
+            }
+        }
         "export" => {
             if a.flag("--list-presets") {
                 let mut b = Backend::open(&a);
@@ -732,6 +812,43 @@ async fn cli() {
             }
             if a.flag("--dash") {
                 p["dashManifest"] = json!(true);
+            }
+            if let Some(v) = a.opt("--hls-ladder") {
+                // auto | 1080,720,480
+                p["hlsLadder"] = if v == "auto" {
+                    json!("auto")
+                } else {
+                    let heights: Vec<u32> = v
+                        .split(',')
+                        .map(|h| h.trim().parse().unwrap_or_else(|_| usage(format!("--hls-ladder: auto or heights like 1080,720,480, not {v:?}"))))
+                        .collect();
+                    json!(heights)
+                };
+            }
+            if let Some(v) = a.opt("--segment-seconds") {
+                let n: u32 = v.parse().unwrap_or_else(|_| usage(format!("--segment-seconds: whole seconds, 1 to 30, not {v:?}")));
+                p["hlsSegmentSeconds"] = json!(n);
+            }
+            if let Some(v) = a.opt("--hls-audio") {
+                // Name:language:A3,A4 (language may be empty); several renditions are separated by `;`
+                let list: Vec<serde_json::Value> = v
+                    .split(';')
+                    .filter(|r| !r.trim().is_empty())
+                    .map(|r| {
+                        let mut f = r.splitn(3, ':');
+                        let (name, language, tracks) = (f.next().unwrap_or_default(), f.next(), f.next());
+                        let Some(tracks) = tracks else { usage(format!("--hls-audio: Name:language:A3,A4, not {r:?}")) };
+                        let tracks: Vec<&str> = tracks.split(',').map(str::trim).filter(|t| !t.is_empty()).collect();
+                        json!({"name": name.trim(), "language": language.unwrap_or_default().trim(), "tracks": tracks})
+                    })
+                    .collect();
+                p["hlsAudioRenditions"] = json!(list);
+            }
+            if let Some(v) = a.opt("--hls-audio-language") {
+                p["hlsAudioLanguage"] = json!(v);
+            }
+            if a.flag("--no-hls-subtitles") {
+                p["hlsSubtitles"] = json!(false);
             }
             if let Some(v) = a.opt("--gpu-rendering") {
                 p["gpuRendering"] = json!(v); // off | auto (validated by the export command)
@@ -784,6 +901,10 @@ async fn cli() {
                 usage(format!("unknown serve option `{opt}`"));
             }
             let Backend::Local(mut s) = Backend::open(&a) else { usage("serve is headless; it cannot use --bridge") };
+            // the engine's log file, `<data dir>/Logs/engine-<day>.log`, at the Settings ▸ Logs and Diagnostics level
+            if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
+                engine_log::install(&dir);
+            }
             if a.flag("--autosave") {
                 match a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
                     Some(dir) => {

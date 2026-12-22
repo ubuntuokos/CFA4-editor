@@ -4225,6 +4225,16 @@ export.summary	Low	төмен
 	Clear Legibility Markers	Оқылу белгілерін тазалау
 	Text legibility: no problems found	Мәтіннің оқылуы: ақау табылмады
 	Text legibility: {count} problems marked on the timeline (orange markers)	Мәтіннің оқылуы: уақыт сызығында {count} ақау белгіленді (қызғылт сары белгілер)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Тік синхрондау айналымы
+	Rolls per Second	Секундтағы айналымдар
+	Bar Height	Синхрондау жолағының биіктігі
+	Tear	Жыртылу
+	TV Reception	ТД қабылдауы
+	Ghost Offset	Елес ығысуы
+	Ghost Strength	Елес күші
+	Interference	Кедергі
+	Old TV	Ескі теледидар
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Бит тереңдігін азайту
 	Bits per Channel	Арнаға бит
@@ -4255,6 +4265,17 @@ export.summary	Low	төмен
 	Tiles	Плиткалар
 	Band Direction	Жолақтар бағыты
 	Jitter Direction	Діріл бағыты
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Экран секіруі
+	Jumps per Second	Секундтағы секірулер
+	Wave Jitter	Толқынды діріл
+	Line Block	Жол блоктары
+	Band Height	Жолақ биіктігі
+	Analog Noise	Аналогтық шу
+	Digital Stripe	Цифрлық жолақ
+	Density	Тығыздық
+	Stripe Height	Цифрлық жолақ биіктігі
+	Color Intensity	Түс қарқындылығы
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Жартылай тон
 	Dither	Дизеринг
@@ -4649,6 +4670,13 @@ export.summary	Low	төмен
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}-бет: «{template}» графикалық үлгісінде блоктың барлық мәтініне өріс жоқ; қалғаны алынып тасталды
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}-бет: «{control}» → «{part}» үлгі өрісі қолданылмайды (мұндай мәтін басқару элементі жоқ немесе ол тақырып, негізгі мәтін не соңғы бөлік емес)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}-бет: тақырып, бастапқы титр, тарау және төменгі жолақ беттерінде суреттер алынып тасталады
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Бит ұсақтағыш
+	Stutter	Тұтығу
+	Downsample	Дискреттеуді азайту
+	Period	Кезең
+	Slice Length	Үзінді ұзындығы
+	Probability	Ықтималдық
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Автоматты түс
 	Auto Contrast	Автоматты контраст
@@ -4658,6 +4686,9 @@ export.summary	Low	төмен
 	Black Clip	Қараны кесу
 	White Clip	Ақты кесу
 	Snap Neutral Midtones	Бейтарап орта реңктер
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Төменге жылжыту
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Қара жолақты 2,39:1 кескінді кадрдың төменгі шетіне жылжытады: екі қара жолақ та жоғарыда, субтитрлерге орын қалады
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% жоғарғы солда
 	Picture-in-picture: 35 % scale in the upper left	Кескін ішіндегі кескін: жоғарғы солда 35% масштаб
@@ -4669,6 +4700,11 @@ export.summary	Low	төмен
 	Split screen: the middle half of the picture fills the left half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың сол жартысын толтырады
 	Split Screen Right	Бөлінген экран оң жақ
 	Split screen: the middle half of the picture fills the right half of the frame	Бөлінген экран: кескіннің ортаңғы жартысы кадрдың оң жартысын толтырады
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Екі реңкті
+	Gradient Map	Градиент картасы
+	Night Vision	Түнгі көру
+	Midtone Color	Орта реңктер түсі
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Жолақтар күші
@@ -4695,6 +4731,13 @@ export.summary	Low	төмен
 	Lower Threshold	Төменгі шек
 	Upper Threshold	Жоғарғы шек
 	Ascending	Өсу бойынша
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Жұлдыз сәулелері
+	Diffraction	Дифракция
+	Light Trails	Жарық іздері
+	Trail Length	Із ұзындығы
+	Neon	Неон
+	Hue Drift	Реңк ығысуы
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Уақыттық шуды азайту
 	Frames Each Side	Әр жақтағы кадрлар
@@ -4846,6 +4889,11 @@ export.summary	Low	төмен
 	24-bit	24 бит
 	32-bit float	32 бит қалқымалы нүкте
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Ақау серпілісі
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Бейімделгіш айқындау
+	Limit	Шектеу
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Қалдық
@@ -4854,6 +4902,19 @@ export.summary	Low	төмен
 	Encode Resolution	Кодтау ажыратымдылығы
 	Half	Жарты
 	Quarter	Ширек
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Жылдам ақау
+	Kaleidoscope Mirror	Калейдоскоп айнасы
+	Glitch Amount	Ақау күші
+	Channel Shift	Арналардың ығысуы
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Тондарды бейнелеу
+	Source Peak	Дереккөз шыңы
+	Hue Preservation	Реңкті сақтау
+	Highlight Desaturation	Ашық тондардың қанықтығын азайту
+	BT.2390	BT.2390
+	ACES Filmic	ACES фильмдік
+	Soft Filmic	Жұмсақ фильмдік
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh гүлденуі
 	Start Time (seconds)	Басталу уақыты (секунд)
@@ -5218,6 +5279,8 @@ export.summary	Low	төмен
 	DVD menu	DVD мәзірі
 	Menu title	Мәзір атауы
 	Chapter menu	Тараулар мәзірі
+	DVD subtitles	DVD субтитрлері
+	Subtitle language (en)	Субтитр тілі (en)
 	System	Жүйе
 	Locations	Орындар
 	External Programs	Сыртқы бағдарламалар
@@ -5780,6 +5843,8 @@ export.summary	Low	төмен
 	Quality tuning	Сапаны баптау
 	Lookahead	Алдын ала қарау
 	Unidirectional B-frames	Бір бағытты B-кадрлар
+	Hierarchical B-frames	Иерархиялық B-кадрлар
+	Temporal filter	Уақыттық сүзгі
 	High quality	Жоғары сапа
 	Ultra high quality	Ультражоғары сапа
 	Headphone monitor	Құлаққап мониторы
@@ -5889,3 +5954,398 @@ export.summary	Low	төмен
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP кинотеатр динамиктерінде ойнатылады: DCP-o-matic динамиктерге арналған миксті алады.
 # F10-C19b: media layer
 	New Media Layer	Жаңа медиа қабаты
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D тінтуір
+	Adapter: {adapter}	Адаптер: {adapter}
+	All statuses	Барлық күйлер
+	All types	Барлық түрлер
+	All vendors	Барлық өндірушілер
+	Best effort	Мүмкіндігінше
+	Blocked: see the reason above.	Бұғатталған: жоғарыдағы себепті қараңыз.
+	Blocked: {reason}	Бұғатталған: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Үйлесімділік
+	Connection	Байланыс
+	Control surface	Басқару беті
+	Controller Devices	Контроллер құрылғылары
+	Controller Devices…	Контроллер құрылғылары…
+	Dial / key pad	Айналмалы тұтқа / пернетақта
+	In use by another program	Басқа бағдарлама пайдаланып жатыр
+	Indirect (system driver)	Жанама (жүйелік драйвер)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD пернетақта
+	Last test	Соңғы тест
+	Loading the device catalogue…	Құрылғылар каталогы жүктелуде…
+	Model dependent	Үлгіге байланысты
+	Network controller	Желілік контроллер
+	No feature is listed for this model yet.	Бұл үлгі үшін әлі ешбір функция көрсетілмеген.
+	No hardware test report yet.	Жабдықты тексеру есебі әлі жоқ.
+	Only part of it is verified by a hardware test report.	Тек бір бөлігін жабдықты тексеру есебі растайды.
+	Partial	Ішінара
+	Partially verified	Ішінара расталған
+	Pedal	Педаль
+	Phase	Кезең
+	Planned	Жоспарланған
+	Re-verification needed: the report is for another adapter version.	Қайта растау қажет: есеп адаптердің басқа нұсқасына арналған.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Тек оқу: CFA4 жоспарлайтын немесе қолдайтын барлық құрылғы, қосылған не қосылмаған. Күй жабдықты тексеру есептерінен есептеледі.
+	Reason	Себеп
+	Search by name…	Аты бойынша іздеу…
+	Status: {status} · Goal: {goal}	Күй: {status} · Мақсат: {goal}
+	The adapter does not offer this feature.	Адаптер бұл функцияны ұсынбайды.
+	The device catalogue could not be read: {error}	Құрылғылар каталогын оқу мүмкін болмады: {error}
+	This engine does not offer the device catalogue.	Бұл қозғалтқыш құрылғылар каталогын ұсынбайды.
+	USB	USB
+	Unavailable	Қолжетімсіз
+	Unsupported	Қолдау көрсетілмейді
+	Verified	Расталған
+	Verified with firmware {firmware}.	{firmware} микробағдарламасымен расталған.
+	Virtual device	Виртуалды құрылғы
+	none yet	әлі жоқ
+	{shown} of {total} device(s)	{shown} / {total} құрылғы
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Сертификат тізбектері
+	Signer	Қол қоюшы
+	Intermediate	Аралық
+	Root	Түбірлік
+	Valid until	Жарамдылық мерзімі
+	Thumbprint	Саусақ ізі
+	Edit rate	Монтаж жиілігі
+	Aspect ratio	Қатынас
+	Encrypted	Шифрланған
+	Signature verifies	Қол жарамды
+	Signature does not verify: {error}	Қол жарамсыз: {error}
+	Chain problem: {error}	Тізбек мәселесі: {error}
+	Issuer	Беруші
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Қорытынды шығару орындалу ортасы
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Эксперименттік, тек мамандарға арналған. Бұл осы компьютерде үшінші тараптың жергілікті қорытынды шығару қозғалтқышын іске қосады. Оны жад, диск орны және қауіпсіздік үшін мұның не білдіретінін түсінсеңіз ғана пайдаланыңыз.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Күйі: орнатылмаған. Орындалу ортасы өшірулі және оны әлі осы жерден қосу мүмкін емес.
+	Enable the local inference runtime	Жергілікті қорытынды шығару орындалу ортасын қосу
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Эксперименттік, тексерілмеген: мәтін жасау, чат, суретті түсіну, құрылымдалған алу.
+	Not available: embeddings, audio and video.	Қолжетімсіз: ендірулер, дыбыс және бейне.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Қозғалтқыш бөлек процесс ретінде жұмыс істейді, оған осы компьютерде тек осы қолданба қол жеткізе алады. Жұмыс кезінде желіге қолжетімділігі жоқ, телеметрия жібермейді және модельдерді жүктемейді. Тек өзіңіз берген модель файлдары пайдаланылады.
+	Models are managed in the Model Manager, not here.	Модельдер осында емес, Модель менеджерінде басқарылады.
+# F10-C19c: layer groups
+	Stagger	Сатылы кешігу
+	Choose…	Таңдау…
+	File:	Файл:
+	Item:	Элемент:
+	Importing…	Импорттау…
+	Import External File	Сыртқы файлды импорттау
+	Import External File…	Сыртқы файлды импорттау…
+	Show origins	Шығу тегін көрсету
+	HLS ABR ladder	HLS ABR баспалдағы
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming баспалдағы: H.264 1080p, 720p, 480p және 360p (6, 3, 1,5 және 0,8 Мбит/с), AAC 160 кбит/с, 6 секундтық сегменттер; реттіліктен биік нұсқалар алынып тасталады
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Толық экранда ойнату экраны
+	Warn when free space is below	Бос орын мынадан аз болса, ескерту
+	When a camera card is inserted	Камера картасы салынғанда
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Ақ, контурлы
+	White on a dark box	Қараңғы аядағы ақ
+	Yellow, outlined	Сары, контурлы
+	Make Captions	Субтитрлер жасау
+	Transcribing…	Транскрипциялануда…
+	{count} captions	Субтитрлер: {count}
+	No captions yet	Әзірге субтитр жоқ
+	Make Quick Clip Captions	Жылдам клип субтитрлерін жасау
+	Quick Clip Caption Style	Жылдам клип субтитрлерінің стилі
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD жеделдету: осы GPU-да қолжетімді (эксперименттік)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD жеделдету: тек CPU (ROCm орындау ортасы жарамсыз)
+	ROCm runtime: {version}	ROCm орындау ортасы: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Күйі: орнатылмаған. Орындау ортасы өшірулі.
+	Status: installed and off.	Күйі: орнатылған, өшірулі.
+	Status: running.	Күйі: жұмыс істеп тұр.
+	I understand the warning above and want to use the runtime.	Жоғарыдағы ескертуді түсіндім және орындау ортасын пайдаланғым келеді.
+	No sound folder	Дыбыс қалтасы жоқ
+	Search sounds	Дыбыстарды іздеу
+	Place at playhead	Ойнату басына орналастыру
+	{n} sounds loaded.	{n} дыбыс жүктелді.
+	{n} sounds were refused (first: {id}: {reason}).	{n} дыбыс қабылданбады (біріншісі: {id}: {reason}).
+	{n} sounds	{n} дыбыс
+	Licence: {spdx}	Лицензия: {spdx}
+	Source: {source}	Көзі: {source}
+	Credit: {credit}	Авторлық көрсету: {credit}
+	Sound Effects	Дыбыстық эффекттер
+	No style folder	Стиль қалтасы жоқ
+	No style	Стильсіз
+	Open styles…	Стильдерді ашу…
+	{n} styles loaded.	{n} стиль жүктелді.
+	{n} styles were refused (first: {folder}: {message}).	{n} стиль қабылданбады (біріншісі: {folder}: {message}).
+	Roles: {roles}	Рөлдер: {roles}
+	Stream Copy	Ағынды көшіру
+	Stream Copy failed.	Ағынды көшіру сәтсіз аяқталды.
+	Bit-exact	Биттік дәл
+	Compatible	Үйлесімді
+	MPEG-TS profile	MPEG-TS профилі
+	Preserve	Сақтау
+	Verify	Тексеру
+	Copying…	Көшіру…
+	Cancelling…	Бас тарту…
+	Guarantee	Кепілдік
+	Multiplex	Мультиплекс
+	Service name	Қызмет атауы
+	Service provider	Қызмет жеткізушісі
+	Timestamps	Уақыт белгілері
+	HSL Qualifier	HSL классификаторы
+	Lightness Min	Ең аз жарықтық
+	Lightness Max	Ең көп жарықтық
+	Keep Selection	Таңдауды сақтау
+	Remove Selection	Таңдауды жою
+	Matte View	Мата көрінісі
+	Allow this external request?	Осы сыртқы сұранысқа рұқсат бересіз бе?
+	Provider	Жеткізуші
+	Purpose	Мақсаты
+	Address called	Шақырылатын мекенжай
+	Host	Хост
+	Leaves this computer	Осы компьютерден шығады
+	Size limit	Өлшем шегі
+	Size reported	Хабарланған өлшем
+	Terms	Шарттар
+	Target	Тағайындалу орны
+	Only project metadata	Тек жоба метадеректері
+	File: {path}	Файл: {path}
+	Metadata (oEmbed)	Метадеректер (oEmbed)
+	Size check	Өлшемді тексеру
+	I allow this one request	Осы бір сұранысқа рұқсат беремін
+	Approval is not connected yet; nothing is sent.	Бекіту әлі қосылмаған; ештеңе жіберілмейді.
+	The called address, with the video address inside it	Шақырылатын мекенжай, ішінде бейненің мекенжайы бар
+	This computer's IP address	Осы компьютердің IP мекенжайы
+	The program name (User-Agent: CFA4)	Бағдарлама атауы (User-Agent: CFA4)
+	Object View	Нысандар көрінісі
+	{objects} objects, {beds} bed channels	{objects} нысан, {beds} бед арнасы
+	Mask Reveal	Маскамен ашу
+	Start Size	Бастапқы өлшем
+	Expansion	Кеңейту
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Нысан
+	Saliency	Көзге түсуі
+	Face	Бет
+	Largest	Ең үлкені
+	Leftmost	Ең сол жақтағы
+	Rightmost	Ең оң жақтағы
+	Custom Aspect	Өзіндік арақатынас
+	Quick Clip Split Screen	Жылдам клиптің бөлінген экраны
+	Follow faces	Беттерді бақылау
+	Auto Reframe keeps a face in the picture instead of the busiest area	Автоматты қайта кадрлау ең қозғалысты аймақтың орнына бетті кадрда ұстайды
+	Top and bottom	Жоғарыда және төменде
+	Split Screen	Бөлінген экран
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Екі сөйлеуші екі жартыда: таңдалған клип (екеуінің кадры) немесе ойнату курсорының астындағы клип
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Бұл нұсқада бетті тану жоқ: автоматты қайта кадрлау ең қозғалысты аймақты бақылайды
+	Face model	Бет моделі
+	Download the face model	Бет моделін жүктеп алу
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Бет моделі ({kb} КБ, {licence}) жүктеп алынбаған: лицензияны оқып, қабылдап, модельді жүктеп алыңыз.
+	Downloading the face model…	Бет моделі жүктеліп жатыр…
+	The face model was downloaded.	Бет моделі жүктеп алынды.
+	Channel Matte	Арна маскасы
+	Matte Channel	Маска арнасы
+	Displacement Map	Жылжыту картасы
+	Map	Карта
+	Horizontal Channel	Көлденең арна
+	Vertical Channel	Тік арна
+	Edges	Жиектер
+	Clamp	Шектеу
+	Wrap	Айналдыру
+	Transparent	Мөлдір
+	Template tracker	Үлгі трекері
+	Production Board	Өндіріс тақтасы
+	Ready for approval	Бекітуге дайын
+	Not ready for approval: {reason}	Бекітуге дайын емес: {reason}
+	Blur Type	Бұлдырату түрі
+	Blur Center	Бұлдырату орталығы
+	Best	Ең жақсы
+	Text Reveal	Мәтінмен ашу
+	Bold	Жуан
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	ұзақтыққа жақын
+	whole sentences	толық сөйлемдер
+	few pauses	кідіріс аз
+	lively	жанды
+	keywords	кілт сөздер
+	Keywords (optional)	Кілт сөздер (міндетті емес)
+	Find Clips	Клиптерді табу
+	Find stretches of this length in what is said (transcribes the clip first)	Айтылғаннан осы ұзақтықтағы үзінділерді іздейді (алдымен клипті транскрипциялайды)
+	Clip Suggestions	Клип ұсыныстары
+	Play	Ойнату
+	Use This Clip	Осы клипті пайдалану
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Жылдам клиптен тек осы үзіндіні қалдыру (Болдырмау қалғанын қайтарады)
+	{count} suggestions	Ұсыныстар: {count}
+	No stretch of this length was found: try another length	Осы ұзақтықтағы үзінді табылмады: басқа ұзақтықты көріңіз
+	Looking for clips…	Клиптер ізделуде…
+	Clip kept. Undo brings the whole video back.	Клип қалдырылды. Болдырмау бүкіл бейнені қайтарады.
+	The clip changed: find clips again	Клип өзгерді: клиптерді қайта іздеңіз
+	Suggest Quick Clips	Жылдам клиптерді ұсыну
+	Use Clip Suggestion	Клип ұсынысын пайдалану
+	Debugging	Түзету
+	Information	Ақпарат
+	Log level	Журнал деңгейі
+	Logs and Diagnostics	Журналдар және диагностика
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Қозғалтқыш журналын деректер каталогының Logs қалтасына күніне бір файл етіп жазады, 14 күн сақталады. RUST_LOG орта айнымалысы орнатылса, ол осы деңгейді басып тастайды.
+	Expressions…	Өрнектер…
+	Functions:	Функциялар:
+	Run on a volume…	Көлемде орындау…
+	This machine trusts this source.	Бұл компьютер осы көзге сенеді.
+	This machine does not trust this source yet: it cannot be run here.	Бұл компьютер осы көзге әлі сенбейді: мұнда орындау мүмкін емес.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Бума жазылды: {path} ({files} файл). CFA4 оны ешқайда жібермейді.
+	CFA4 editor	CFA4 редакторы
+	Collecting…	Жиналуда…
+	Component	Құрамдас
+	Copied.	Көшірілді.
+	Create Diagnostics Bundle…	Диагностикалық бума жасау…
+	Log folder: {path}	Журнал қалтасы: {path}
+	Open Log Folder	Журнал қалтасын ашу
+	The bundle could not be written: {message}	Буманы жазу мүмкін болмады: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Осы CFA4 жұмыс істейтін бағдарламалар мен кітапханалардың нұсқалары. Оларды қате туралы есепке көшіріңіз.
+	Versions	Нұсқалар
+	not found on this computer	бұл компьютерден табылмады
+	not known	белгісіз
+	not part of this build	бұл құрастырымға кірмейді
+	Box Blur	Қорап бұлдырату
+	Blur Radius	Бұлдырату радиусы
+	Iterations	Итерациялар
+	Fractal Noise	Фракталды шу
+	Fractal	Фракталды
+	Gate	Қақпа
+	Measure Production	Өндірісті өлшеу
+	Layer	Қабат
+	Lock	Бұғаттау
+	Needs review	Тексеруді қажет етеді
+	Needs fix	Түзетуді қажет етеді
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Үлгіден шаблон…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Бейненің кадрлары мен ырғақтары қаңқаға айналады; содан кейін әр кадрға өз бейнеңізді беріңіз
+	Replace Shot…	Кадрды ауыстыру…
+	The chosen shot takes your picture and keeps its place and length	Таңдалған кадр сіздің бейнеңізді алып, орны мен ұзақтығын сақтайды
+	Finding the reference's shots…	Үлгінің кадрлары ізделуде…
+	{count} shots found: choose a shot, then Replace Shot…	Табылған кадрлар: {count}; кадрды таңдап, Кадрды ауыстыру…
+	Quick Clip Template from Reference…	Үлгіден жылдам клип шаблоны…
+	Replace Quick Clip Shot…	Жылдам клип кадрын ауыстыру…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}-бет: “{name}” өтуінде “{param}” параметрі жоқ; ол өткізіліп жіберіледі
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}-бет: “{name}” өтуі: “{param}” мәні “{value}” бола алмайды; әдепкі мәні қалады
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}-бет: “{name}” өтуі: тек алғашқы {count} параметр оқылады
+	Conversion	Түрлендіру
+	Mirror Edges	Жиектерді айналау
+	Motion Tile	Қозғалмалы тақта
+	Output Height	Шығыс биіктігі
+	Output Width	Шығыс ені
+	Polar Coordinates	Полярлық координаттар
+	Polar to Rectangular	Полярлықтан тікбұрышқа
+	Rectangular to Polar	Тікбұрыштан полярлыққа
+	Tile Center	Тақта центрі
+	Tile Height	Тақта биіктігі
+	Tile Width	Тақта ені
+	Set Caption Style/Layer/Review/Lock	Тақырыптың мәнерін/қабатын/тексерісін/құлпын орнату
+	Time Displacement	Уақыт ығысуы
+	Max Displacement (seconds)	Ең жоғары ығысу (секунд)
+	Mask feather	Маска жиегін бұлдырату
+	Mask opacity	Маска мөлдірсіздігі
+	Mask expansion	Маска кеңейту
+	Background Blur	Фонды бұлдырату
+	Matte Layer	Маска қабаты
+	Matte From	Маска көзі
+	Matte Feather	Маска жиегін жұмсарту
+	Stretch Matte to Fit	Маскаға сыйғызу үшін созу
+	Invert Matte	Маскаға инверсия
+	Ripple	Толқындар
+	Ripple Center	Толқындар центрі
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Қысқа бейне жасаушы
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	CFA4 Qt редакторының жылдам режимінде бір терезеде қысқа тік бейне жасау
+	DIF stream	DIF ағыны
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Құпиясөзбен қорғау
+	Repeat the password	Құпиясөзді қайталаңыз
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Ұмытылған құпиясөзді қалпына келтіру мүмкін емес. Қорғалған файлды тек CFA4 ашады.
+	Short password: use at least 12 characters.	Қысқа құпиясөз: кемінде 12 таңба қолданыңыз.
+	Enter a password.	Құпиясөзді енгізіңіз.
+	The passwords do not match.	Құпиясөздер сәйкес келмейді.
+	Import pack…	Пакетті импорттау…
+	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
+	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.
+	Background Replace	Фонды ауыстыру
+	Replacement Layer	Алмастыру қабаты
+	ADM file:	ADM файлы:
+	Choose an output file other than the source.	Көзден басқа шығыс файлын таңдаңыз.
+	Choose two different tracks.	Екі түрлі трек таңдаңыз.
+	First track:	Бірінші трек:
+	Objects (track: UID, format, pack):	Нысандар (трек: UID, пішім, пакет):
+	Output file:	Шығыс файлы:
+	Second track:	Екінші трек:
+	Swap ADM Tracks	ADM тректерін алмастыру
+	Swap ADM Tracks…	ADM тректерін алмастыру…
+	Swapped ({n} objects moved): {file}	Алмастырылды ({n} нысан жылжытылды): {file}
+	{n} tracks, {m} objects	{n} трек, {m} нысан
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитрлер белсенді тізбекке қосылады. Транскрипт немесе oEmbed файлына элемент қажет.
+	Imported ({provider}).	Импортталды ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} ({item}-элемент): {provider}, {revision}-нұсқа, {file}
+	Add to selection	Таңдауға қосу
+	Area selection	Аймақты таңдау
+	Combination	Комбинация
+	Deselect	Таңдауды алып тастау
+	Multi-button gesture	Көп батырмалы қимыл
+	On release	Босатқанда
+	Rocker	Ауыспалы қимыл
+	Wheel	Дөңгелек
+	Wheel down	Дөңгелек төмен
+	Wheel left	Дөңгелек солға
+	Wheel right	Дөңгелек оңға
+	Wheel up	Дөңгелек жоғары
+	after {gesture}	{gesture} кейін
+	area	аймақ
+	gesture	қимыл
+	rocker	ауысу
+	selection	таңдау
+	Goal	Мақсат
+	(start of the plan)	(жоспардың басы)
+	3D (ST 429-10)	Стереоскопиялық 3D (ST 429-10)
+	Acceptance criteria	Қабылдау критерийлері
+	Add to favourites	Таңдаулыларға қосу
+	Agent	Агент
+	All motion	Барлық қозғалыстар
+	All origins	Барлық шығу көздері
+	All recipes	Барлық рецептілер
+	Anchor X	Тірек нүкте X
+	Anchor Y	Тірек нүкте Y
+	Apply Effect	Эффектіні қолдану
+	Caution	Абайлаңыз
+	Certificates	Сертификаттар
+	Changes requested	Өзгерістер сұралды
+	Completed	Аяқталды
+	Content hash: {hash}	Мазмұн хэші: {hash}
+	Dependencies	Тәуелділіктер
+	Exclusions	Ерекшеліктер
+	Executing	Орындалуда
+	Execution authorized	Орындауға рұқсат етілді
+	Expected output	Күтілетін нәтиже
+	Favourites	Таңдаулылар
+	HTML (shown as text, not run):	HTML (мәтін ретінде көрсетіледі, іске қосылмайды):
+	Import Report	Импорт есебі
+	Important	Маңызды
+	Imported	Импортталған
+	Mine	Менікі
+	Motion blur	Қозғалыс бұлдыры
+	Motion blur angle	Қозғалыс бұлдырының бұрышы
+	No plans yet.	Әзірге жоспарлар жоқ.
+	Not carried into the exported file:	Экспортталған файлға тасымалданбады:
+	Nothing was changed: the clip keeps its keyframes.	Ештеңе өзгермеді: клип өзінің негізгі кадрларын сақтайды.
+	Own	Өзімдікі
+	Plan Review	Жоспарды қарау
+	Plan scope	Жоспар ауқымы
+	Plans are not available: {why}	Жоспарлар қолжетімсіз: {why}
+	Recently used	Жақында пайдаланылған
+	Remove from favourites	Таңдаулылардан алып тастау
+	Replace keyframes	Негізгі кадрларды ауыстыру
+	Risks	Тәуекелдер
+	Session	Сессия
+	Show report	Есепті көрсету
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Клипте осы рецепт анимациялайтын жерде негізгі кадрлар бар. Оларды рецепттікімен ауыстыру керек пе? Бір «Болдырмау» оларды қайтарады.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Нәтиже бастапқы бағдарламаның шығысымен бірдей емес: {unsupported} элемент импортталмады, ал {converted} шамамен түрлендірілді.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Бұл жобада 3D ресурстар жоқ. glTF, GLB, OBJ немесе STL файлын импорттаңыз.
+	Tip	Кеңес
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
+	{n} plans	{n} жоспар

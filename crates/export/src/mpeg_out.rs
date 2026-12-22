@@ -216,7 +216,16 @@ pub(crate) fn dvd_spec(
     starts.extend(chapters.iter().copied().filter(|c| *c > 0));
     starts.sort_unstable();
     starts.dedup();
-    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, chapters: starts })
+    let subtitles = if settings.dvd_subtitles {
+        let l = settings.dvd_subtitle_language.trim().as_bytes();
+        vec![match l {
+            [a, b] => [*a, *b],
+            _ => [0, 0],
+        }]
+    } else {
+        Vec::new()
+    };
+    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, subtitles, chapters: starts })
 }
 
 /// The Blu-ray video format and frame rate codes of an export: 1920x1080 at 23.976 / 24 fps
@@ -344,6 +353,8 @@ pub(crate) struct MpegMux {
     /// Soft 3:2 pulldown: picture times follow the field cadence, not the picture number.
     pulldown: bool,
     bd: Option<BdStage>,
+    /// The muxer stream of the DVD subtitles, when there are any.
+    subtitle_stream: Option<usize>,
 }
 
 fn mux_err(e: cfa4_mpegts::MuxError) -> ExportError {
@@ -384,6 +395,7 @@ impl MpegMux {
         let container = Mpeg2Container::of(settings);
         let mut stage = None;
         let mut bd_stage = None;
+        let mut subtitle_streams = 0;
         let out = if container == Mpeg2Container::Bdmv {
             let spec = bd.ok_or_else(|| ExportError::Encode("internal: a Blu-ray export needs its spec".into()))?;
             if settings.sink.is_some() || settings.output_file.is_some() {
@@ -397,6 +409,7 @@ impl MpegMux {
             out
         } else if container == Mpeg2Container::Dvd {
             let spec = dvd.ok_or_else(|| ExportError::Encode("internal: a DVD-Video export needs its title set".into()))?;
+            subtitle_streams = spec.subtitles.len();
             if settings.sink.is_some() || settings.output_file.is_some() {
                 return Err(ExportError::Unsupported("a DVD-Video folder is written to disk, not to a stream or a sink".into()));
             }
@@ -410,6 +423,7 @@ impl MpegMux {
         } else {
             Out::create(settings)?
         };
+        let mut subtitle_first = None;
         let sink = match container {
             Mpeg2Container::Es => Sink::Es(out),
             Mpeg2Container::Bdmv => {
@@ -433,6 +447,9 @@ impl MpegMux {
                     Some(MpegAudio::Mp2 { .. }) => streams.push(MuxCodec::MpegAudio),
                     _ => {}
                 }
+                let subtitle_stream = streams.len();
+                streams.extend(std::iter::repeat_n(MuxCodec::DvdSubpicture, subtitle_streams));
+                subtitle_first = (subtitle_streams > 0).then_some(subtitle_stream);
                 Sink::Mux(Box::new(Muxer::new_dvd(out, &streams).map_err(mux_err)?))
             }
             c => {
@@ -482,8 +499,18 @@ impl MpegMux {
             pending: Vec::new(),
             dvd: stage,
             bd: bd_stage,
+            subtitle_stream: subtitle_first,
             pulldown: container == Mpeg2Container::Dvd && settings.dvd_soft_pulldown(),
         })
+    }
+
+    /// Queue the DVD subtitle units (all of them: their times are known from the start).
+    pub(crate) fn write_subtitles(&mut self, units: &[crate::dvd_subtitle::SubtitleUnit]) -> Result<()> {
+        let (Some(stream), Sink::Mux(m)) = (self.subtitle_stream, &mut self.sink) else { return Ok(()) };
+        for u in units {
+            m.write(stream, &u.data, u.pts, Some(u.dts), true).map_err(mux_err)?;
+        }
+        Ok(())
     }
 
     pub fn write_video(&mut self, packets: Vec<EncodedPacket>) -> Result<()> {

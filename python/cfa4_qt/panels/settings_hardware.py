@@ -37,20 +37,27 @@ from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
+from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
 from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
+from .settings_runtime import RUNTIME_PAGE, RUNTIME_TITLE
+from .settings_diagnostics import VERSIONS_PAGE, VERSIONS_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, DISPLAYS_PAGE, STORAGE_PAGE, CAMERAS_PAGE, TABLETS_PAGE, MIDI_PAGE, DECODING_PAGE, SYSTEM_PAGE})
+# the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
+# since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
+# the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
+DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
 ACCELERATORS_TITLE = N_("Accelerators (GPU / NPU)")
 DECODING_TITLE = N_("Decoding & Encoding")
 
 
-def _field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+def field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
     """The field rows of ``keys`` anywhere in ``rows`` (groups included), in the order of ``keys``."""
     found: dict[str, dict[str, Any]] = {}
 
@@ -71,7 +78,7 @@ def _field_rows(rows: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
 def _decoding_page(playback: dict[str, Any] | None) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     if playback is not None:
-        rows += _field_rows(playback.get("rows"), DECODING_FIELDS)
+        rows += field_rows(playback.get("rows"), DECODING_FIELDS)
         rows += [r for r in playback.get("rows") or [] if isinstance(r, dict) and r.get("type") == "note"
                  and str(r.get("text") or "").startswith("Hardware decoding")]
     rows.append({"type": "custom", "id": "codecs"})
@@ -97,6 +104,16 @@ def _system_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "system"}]}
 
 
+def _runtime_page() -> dict[str, Any]:
+    return {"id": RUNTIME_PAGE, "title": RUNTIME_TITLE, "group": "ai", "qtOnly": True,
+            "rows": [{"type": "custom", "id": RUNTIME_PAGE}]}
+
+
+def _versions_page() -> dict[str, Any]:
+    return {"id": VERSIONS_PAGE, "title": VERSIONS_TITLE, "group": "system", "qtOnly": True,
+            "rows": [{"type": "custom", "id": VERSIONS_PAGE}]}
+
+
 def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any]]]]:
     """``[(group, pages)]`` in display order; ``group`` is None for the flat list of an engine
     without groups. A page of a group the schema does not list goes under General."""
@@ -119,10 +136,24 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
         if g["id"] == "hardware":
             # Overview, then Accelerators first; System Settings (root) last (CFA4-SETTINGS-HW-003 R3, R4);
             # Displays and Storage Devices after Accelerators (CFA4-SETTINGS-HW-004), then Cameras, Drawing Tablets, MIDI (HW-005)
-            members[0:0] = [_overview_page(), _accelerators_page(), _device_page(DISPLAYS_PAGE, DISPLAYS_TITLE),
-                            _device_page(STORAGE_PAGE, STORAGE_TITLE), _device_page(CAMERAS_PAGE, CAMERAS_TITLE),
-                            _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE)]
+            # Displays, Storage Devices and Cameras are schema categories since HW-009 (their keys, defaults
+            # and Reset come from prefs.schema); an older engine without them gets the Qt-only page
+            def schema_or_qt(page: str, title: str, members: list[dict[str, Any]] = members) -> dict[str, Any]:
+                own = next((c for c in members if c.get("id") == page), None)
+                if own is None:
+                    return _device_page(page, title)
+                members.remove(own)
+                return own
+
+            members[0:0] = [_overview_page(), _accelerators_page(), schema_or_qt(DISPLAYS_PAGE, DISPLAYS_TITLE),
+                            schema_or_qt(STORAGE_PAGE, STORAGE_TITLE), schema_or_qt(CAMERAS_PAGE, CAMERAS_TITLE),
+                            _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE),
+                            _device_page(SURFACES_PAGE, SURFACES_TITLE)]
             members.append(_system_page())
+        if g["id"] == "ai":
+            members.append(_runtime_page())
+        if g["id"] == "system":
+            members.append(_versions_page())
         if g["id"] == "media" and playback is not None:
             after = next((i + 1 for i, c in enumerate(members) if c.get("id") == "media"), len(members))
             members.insert(after, _decoding_page(playback))
@@ -273,15 +304,18 @@ class HardwarePages:
                                "settings.accelerators.details")
             # GPU Unlock datasheet line on NVIDIA GPUs (CFA4-SETTINGS-HW-007 L2)
             line = accelerator_line(parent, d, self.system_link)
-            if line is None:
+            amd = self._amd_line(parent, d, hw)
+            if line is None and amd is None:
                 return rows
             box = QWidget(parent)
             col = QVBoxLayout(box)
             col.setContentsMargins(0, 0, 0, 0)
             rows.setParent(box)
             col.addWidget(rows)
-            line.setParent(box)
-            col.addWidget(line)
+            for extra in (line, amd):
+                if extra is not None:
+                    extra.setParent(box)
+                    col.addWidget(extra)
             col.addStretch(1)
             return box
         if key == "capabilities":
@@ -315,6 +349,20 @@ class HardwarePages:
             return box
         notes = "\n".join(hw.notes) or tr("Nothing to report.")
         return _label(parent, notes, "settings.accelerators.notes")
+
+    @staticmethod
+    def _amd_line(parent: QWidget, d: Any, hw: Hardware) -> QLabel | None:
+        """The ROCm line of an AMD GPU (CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2): read-only, experimental, nothing installed."""
+        a = hw.amd
+        if a is None or d.vendor != "amd" or d.kind != "gpu" or a.availability == "unavailable":
+            return None
+        text = (tr("AMD acceleration: available with this GPU (experimental)") if a.availability == "gpu_experimental"
+                else tr("AMD acceleration: CPU only (ROCm runtime not usable)"))
+        if a.version:
+            text += "\n" + fmt("ROCm runtime: {version}", version=a.version)
+        label = _label(parent, text, "settings.accelerators.amd", dim=True)
+        label.setToolTip(a.reason)
+        return label
 
     @staticmethod
     def _devices(box: QWidget, hw: Hardware) -> QTableWidget:

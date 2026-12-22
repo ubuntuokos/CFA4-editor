@@ -169,14 +169,15 @@ pub fn make_bag(package: &Path, bag_dir: &Path, date: NaiveDate, provenance: &Pr
 }
 
 fn parse_manifest(text: &str, path: &Path) -> Result<BTreeMap<String, String>> {
-    text.lines()
-        .map(|l| {
-            l.split_once("  ")
-                .filter(|(h, _)| h.len() == 64)
-                .map(|(h, p)| (p.to_string(), h.to_string()))
-                .ok_or_else(|| err(format!("bad manifest line {l:?}"), path))
-        })
-        .collect()
+    let mut entries = BTreeMap::new();
+    for l in text.lines() {
+        let (h, p) = l.split_once("  ").filter(|(h, _)| h.len() == 64).ok_or_else(|| err(format!("bad manifest line {l:?}"), path))?;
+        // A path listed twice would let the last line hide the first.
+        if entries.insert(p.to_string(), h.to_string()).is_some() {
+            return Err(err(format!("{p} is listed twice"), path));
+        }
+    }
+    Ok(entries)
 }
 
 /// Check a bag: declaration, every payload and tag file against its manifest, no payload file

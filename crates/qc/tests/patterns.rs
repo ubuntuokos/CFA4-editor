@@ -169,6 +169,7 @@ fn generate_fixtures() {
     let mut audio: Vec<(&str, Vec<Vec<f32>>)> = vec![
         ("qc.tone-1k", patterns::tone_1k_channels(RATE, 2, 2.0, -20.0)),
         ("qc.pink", patterns::pink_noise(RATE, 2, 20.0, 1, -23.0)),
+        ("qc.pink_st2095", cfa4_qc::pink2095::pink_st2095(RATE, 2, 10.0).unwrap_or_default()),
         ("qc.silence-gap", patterns::silence_gap(RATE, 2, 10.0, 4.0, 6.0)),
         ("qc.clip", patterns::clipped_tone(RATE, 2, 3.0)),
         ("qc.sync-beep", patterns::sync_beep(RATE, 2, RATE as usize * 2, RATE as usize, 41)),

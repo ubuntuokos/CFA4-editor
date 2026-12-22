@@ -113,6 +113,7 @@ fn send_source_events(events: &mut Events, list: Vec<SourceEvent>) {
         events.send(&match e {
             SourceEvent::Status { id, state, message } => HostEvent::SourceStatus { id, state, message },
             SourceEvent::Level { id, peak_db, rms_db } => HostEvent::SourceLevel { id, peak_db, rms_db },
+            SourceEvent::Token { id, token } => HostEvent::SourceToken { id, token },
         });
     }
 }
@@ -204,7 +205,7 @@ fn run(args: Args, events: &mut Events) -> Result<(), String> {
                     events.send(&HostEvent::SceneShown { revision: scene.revision, layers: scene.layers.len() });
                     // the sound sources follow the scene (those it keeps run on without a gap)
                     send_source_events(events, backend.set_audio(&scene.audio));
-                    send_source_events(events, backend.set_cameras(&scene));
+                    send_source_events(events, backend.set_captures(&scene));
                 }
                 Err(message) => {
                     eprintln!("cfa4-studio-host: {message}");

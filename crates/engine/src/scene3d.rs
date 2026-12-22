@@ -40,6 +40,7 @@ fn format_name(f: Format) -> &'static str {
         Format::Glb => "glb",
         Format::Obj => "obj",
         Format::Stl => "stl",
+        Format::Usd => "usd",
     }
 }
 
@@ -54,8 +55,18 @@ fn summary(m: &Model) -> AssetSummary {
     }
 }
 
+/// Reads any supported asset: the in-process readers, or the separate USD worker for `.usd*` (U2).
+fn read_asset(path: &Path) -> std::result::Result<(Model, String), String> {
+    let limits = Limits::default();
+    if path.extension().and_then(|e| e.to_str()).and_then(Format::from_extension) == Some(Format::Usd) {
+        let worker = cfa4_usd_import::discover().map_err(|e| e.to_string())?;
+        return cfa4_usd_import::import_file(&worker, path, &limits).map_err(|e| e.to_string());
+    }
+    cfa4_model3d::read_file(path, &limits).map_err(|e| e.to_string())
+}
+
 fn read(cmd: &str, path: &str) -> Result<(Model, String)> {
-    cfa4_model3d::read_file(Path::new(path), &Limits::default()).map_err(|e| bad(cmd, e.to_string()))
+    read_asset(Path::new(path)).map_err(|e| bad(cmd, e))
 }
 
 fn deps_of(m: &Model) -> Vec<AssetDependency> {
@@ -132,7 +143,7 @@ fn check_one(doc: Option<&Path>, a: &Scene3dAsset) -> Value {
     if !Path::new(&path).is_file() {
         return json!({"id": a.id, "status": "missing", "changed": [], "missing": [a.path]});
     }
-    let Ok((model, hash)) = cfa4_model3d::read_file(Path::new(&path), &Limits::default()) else {
+    let Ok((model, hash)) = read_asset(Path::new(&path)) else {
         return json!({"id": a.id, "status": "unreadable", "changed": [], "missing": []});
     };
     let mut changed = Vec::new();

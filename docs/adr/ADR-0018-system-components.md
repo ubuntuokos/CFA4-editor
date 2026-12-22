@@ -31,6 +31,22 @@ terv 3. pontjával azonos.
    GPU Unlock) csak opcionális lehet, és semmilyen CFA4-funkció nem függhet tőle. A gyártói GPU-meghajtót a
    CFA4 nem telepíti.
 7. Licenc: GPL-2.0-only komponenst (például a GPU Unlock) a CFA4 nem tartalmaz és nem terjeszt.
+8. A `deck-udev-rule` komponens (CFA4-HW-CONTROL-SURFACES-001, AC-12, 2026-12-18, a tulajdonos jóváhagyásával)
+   egyetlen fájlt ír: `/etc/udev/rules.d/71-cfa4-deck-adapters.rules`. A tartalma a segédprogramba fordításkor
+   rögzített, a katalógusból generált fájl; a hívó útvonalat vagy tartalmat nem ad. Zárt belső lépések
+   (`udev-rule install|remove`) és két `udevadm` parancs tartozik hozzá. Idegen fájlhoz és szimbolikus
+   hivatkozáshoz nem nyúl. A Beállítások gyökéroldalán nem szerepel, a Vezérlők oldal használja
+   ([`docs/control-surfaces-access.md`](../control-surfaces-access.md)).
+
+9. A `secret-vault` komponens (D-SB2, 2026-12-22, a tulajdonos jóváhagyásával) opcionális LUKS2 +
+   `systemd-creds` keményítés a Secret Brokerhez; a `cfa4-secret-broker` e nélkül is működik tiszta Rust
+   `Argon2id` + `AES-256-GCM` vaulttal. Zárt, fordításkor rögzített útvonalakat és tartalmakat kezel
+   (`/var/lib/cfa4/vault`, `/var/lib/cfa4/vault/mnt`, `/etc/cfa4/vault-cred` `0700`;
+   `/etc/cfa4/vault-cred/vault.conf` `0600`; `/etc/systemd/system/cfa4-secret-vault.service` és
+   `cfa4-secret-vault.target` `0644`), zárt lépésekkel (`secret-vault install|remove`,
+   `systemctl daemon-reload`) és `uninstall` visszavonással. Idegen fájlhoz és szimbolikus hivatkozáshoz
+   nem nyúl; eltávolításkor a meglévő titkosított képfájlt (`container.img`) és kulcsot (`vault.key.cred`)
+   megőrzi.
 
 ## Következmények
 

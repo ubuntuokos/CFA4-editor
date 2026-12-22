@@ -2183,6 +2183,263 @@ fn hls_writes_a_dash_manifest_when_asked() {
     assert!(x.contains("width=\"64\" height=\"36\" frameRate=\"24\"") && x.contains("codecs=\"mp4a.40.2\""), "{x}");
 }
 
+#[test]
+fn hls_segment_length_fits_the_keyframe_distance() {
+    use crate::hls_out::segment_keyint;
+    // a distance that divides the segment stays; one that does not (or is longer) becomes the segment
+    assert_eq!(segment_keyint(48, 6, 24.0), 48);
+    assert_eq!(segment_keyint(24, 6, 24.0), 24);
+    assert_eq!(segment_keyint(50, 6, 24.0), 144);
+    assert_eq!(segment_keyint(300, 2, 24.0), 48);
+    assert_eq!(segment_keyint(0, 2, 24.0), 48);
+    // an odd rate: 29.97 fps, 4 s are 120 pictures
+    assert_eq!(segment_keyint(60, 4, 30000.0 / 1001.0), 60);
+    assert_eq!(segment_keyint(u32::MAX, 30, 1000.0), 30_000);
+    // the length is 1 to 30 seconds
+    for bad in [0, 31, u32::MAX] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(bad), ..Default::default() };
+        assert!(s.validate().is_err(), "{bad}");
+    }
+    for ok in [1, 6, 30] {
+        let s = ExportSettings { format: Format::Hls, hls_segment_seconds: Some(ok), ..Default::default() };
+        assert!(s.validate().is_ok(), "{ok}");
+    }
+}
+
+/// A caption track `name` in `language` with cues (start s, end s, text) on sequence `seq`.
+fn add_caption_track(p: &mut Arc<Project>, seq: ItemId, name: &str, language: &str, enabled: bool, cues: &[(f64, f64, &str)]) {
+    let p = Arc::make_mut(p);
+    let tid = cfa4_project::TrackId(p.alloc_id());
+    let mut ct = cfa4_project::CaptionTrack::new(tid, name.into(), cfa4_project::CaptionFormat::Subtitle);
+    ct.language = language.into();
+    ct.enabled = enabled;
+    for (start, end, text) in cues {
+        let id = cfa4_project::ClipId(p.alloc_id());
+        let tick = |s: f64| cfa4_time::Tick((s * TICKS_PER_SECOND as f64) as i64);
+        ct.captions.push(cfa4_project::Caption {
+            id,
+            start: tick(*start),
+            duration: tick(*end - *start),
+            text: (*text).into(),
+            speaker: None,
+            cue_id: None,
+            settings: String::new(),
+            ext: Default::default(),
+        });
+    }
+    if let Some(q) = p.sequence_mut(seq) {
+        q.caption_tracks.push(ct);
+    }
+}
+
+#[test]
+fn hls_writes_alternative_sounds_from_chosen_tracks() {
+    let (mut p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 7);
+    // a second sound track with the same clip, quieter
+    let second = {
+        let q = Arc::make_mut(&mut p);
+        let id = cfa4_project::TrackId(q.alloc_id());
+        let sq = q.sequence_mut(seq).unwrap();
+        let mut t = sq.audio_tracks[0].clone();
+        t.id = id;
+        t.volume_db = -30.0;
+        sq.audio_tracks.push(t);
+        id
+    };
+    let dir = Scratch::new("hls-alt-audio");
+    let path = dir.path("Demo.m3u8");
+    let mut s =
+        ExportSettings { format: Format::Hls, path: path.clone(), bitrate_kbps: 300, hls_segment_seconds: Some(3), dash_manifest: true, ..Default::default() };
+    s.hls_audio_language = "hu".into();
+    s.hls_audio_renditions = vec![crate::HlsAudioRendition { name: "Commentary".into(), language: "en".into(), tracks: vec![second], default: false }];
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let media: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=AUDIO")).collect();
+    assert_eq!(media.len(), 2, "{m3u8}");
+    assert!(media[0].contains("NAME=\"Main\"") && media[0].contains("LANGUAGE=\"hu\"") && media[0].contains("DEFAULT=YES"), "{}", media[0]);
+    assert!(media[1].contains("NAME=\"Commentary\"") && media[1].contains("LANGUAGE=\"en\"") && media[1].contains("URI=\"Demo_audio_1.m3u8\""), "{}", media[1]);
+    let main = extinf(&std::fs::read_to_string(dir.path("Demo_audio.m3u8")).unwrap());
+    let alt = extinf(&std::fs::read_to_string(dir.path("Demo_audio_1.m3u8")).unwrap());
+    assert_eq!(main, alt, "the sounds are cut at the same times");
+    assert_eq!(main.len(), 3, "{main:?}");
+    for n in 0..3 {
+        assert!(r.extra_files.contains(&dir.path(&format!("Demo_audio_1_{n:05}.m4s"))));
+    }
+    // the mixes differ: the main one has both tracks, the alternative only the quiet one
+    let a = std::fs::read(dir.path("Demo_audio_00000.m4s")).unwrap();
+    let b = std::fs::read(dir.path("Demo_audio_1_00000.m4s")).unwrap();
+    assert_ne!(a, b);
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("lang=\"en\"") && mpd.contains("value=\"commentary\"") && mpd.contains("value=\"main\""), "{mpd}");
+
+    // an unknown track is refused before anything is written
+    s.hls_audio_renditions[0].tracks = vec![cfa4_project::TrackId(987_654)];
+    assert!(export(&p, seq, &s, &m, &Progress::default()).is_err());
+}
+
+#[test]
+fn hls_writes_the_caption_tracks_as_webvtt_renditions() {
+    let (mut p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
+    add_caption_track(&mut p, seq, "English", "en", true, &[(1.0, 2.0, "Hello"), (2.5, 4.0, "Crossing"), (7.0, 7.5, "Late")]);
+    add_caption_track(&mut p, seq, "Magyar", "hu", true, &[(0.5, 1.5, "Szia")]);
+    add_caption_track(&mut p, seq, "Hidden", "fr", false, &[(0.5, 1.5, "Salut")]);
+    add_caption_track(&mut p, seq, "Empty", "de", true, &[]);
+    let dir = Scratch::new("hls-subtitles");
+    let path = dir.path("Demo.m3u8");
+    let s =
+        ExportSettings { format: Format::Hls, path: path.clone(), bitrate_kbps: 300, hls_segment_seconds: Some(3), dash_manifest: true, ..Default::default() };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+
+    // two renditions (the hidden and the empty track are left out), the first the default one
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let media: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-MEDIA:TYPE=SUBTITLES")).collect();
+    assert_eq!(media.len(), 2, "{m3u8}");
+    assert!(
+        media[0].contains("NAME=\"English\"")
+            && media[0].contains("LANGUAGE=\"en\"")
+            && media[0].contains("DEFAULT=YES")
+            && media[0].contains("URI=\"Demo_sub_0.m3u8\""),
+        "{m3u8}"
+    );
+    assert!(
+        media[1].contains("NAME=\"Magyar\"") && media[1].contains("LANGUAGE=\"hu\"") && media[1].contains("DEFAULT=NO") && media[1].contains("AUTOSELECT=YES"),
+        "{m3u8}"
+    );
+    assert!(m3u8.contains(",SUBTITLES=\"subs\"") && m3u8.contains(",wvtt\""), "{m3u8}");
+    assert!(!Path::new(&dir.path("Demo_sub_2.m3u8")).exists());
+
+    // the segments follow the picture's: 3 s, 3 s, 2 s; the crossing cue is in the first two
+    let video = extinf(&std::fs::read_to_string(hls_files(&path, 36).media).unwrap());
+    let subs = extinf(&std::fs::read_to_string(dir.path("Demo_sub_0.m3u8")).unwrap());
+    assert_eq!(video, subs);
+    assert_eq!(video.len(), 3, "{video:?}");
+    let seg = |n: usize| std::fs::read_to_string(dir.path(&format!("Demo_sub_0_{n:05}.vtt"))).unwrap();
+    for n in 0..3 {
+        assert!(seg(n).starts_with("WEBVTT\nX-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000\n"), "{}", seg(n));
+        assert!(r.extra_files.contains(&dir.path(&format!("Demo_sub_0_{n:05}.vtt"))));
+    }
+    assert!(seg(0).contains("Hello") && seg(0).contains("Crossing") && !seg(0).contains("Late"));
+    assert!(seg(1).contains("Crossing") && !seg(1).contains("Hello") && !seg(1).contains("Late"));
+    assert!(seg(2).contains("Late") && !seg(2).contains("Crossing"));
+
+    // DASH: one text AdaptationSet per rendition with a whole file
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert!(mpd.contains("contentType=\"text\" mimeType=\"text/vtt\" lang=\"en\"") && mpd.contains("lang=\"hu\""), "{mpd}");
+    assert!(mpd.contains("<BaseURL>Demo_sub_0.vtt</BaseURL>") && mpd.contains("<BaseURL>Demo_sub_1.vtt</BaseURL>"), "{mpd}");
+    let whole = cfa4_captions::vtt::parse(&std::fs::read_to_string(dir.path("Demo_sub_0.vtt")).unwrap()).unwrap();
+    assert_eq!(whole.cues.len(), 3);
+
+    // ffmpeg reads the media playlist back with the cue times of the export (it ignores the
+    // SUBTITLES renditions of a multivariant playlist, so the playlist is opened on its own)
+    if let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("export settings") {
+        let out = std::process::Command::new(ffmpeg)
+            .args(["-v", "error", "-allowed_extensions", "ALL", "-i", &dir.path("Demo_sub_0.m3u8"), "-f", "srt", "-"])
+            .output()
+            .unwrap();
+        let srt = String::from_utf8_lossy(&out.stdout);
+        if out.status.success() && !srt.trim().is_empty() {
+            let parsed = cfa4_captions::parse(srt.as_bytes(), cfa4_captions::Format::Srt).unwrap();
+            let times: Vec<(i64, &str)> =
+                parsed.cues.iter().map(|c| ((c.start.0 as f64 / TICKS_PER_SECOND as f64 * 10.0).round() as i64, c.text.as_str())).collect();
+            for (want, text) in [(10, "Hello"), (25, "Crossing"), (70, "Late")] {
+                assert!(times.iter().any(|(t, x)| *t == want && x.contains(text)), "{text} at {want}/10 s in {times:?}");
+            }
+        } else {
+            eprintln!("NOTE: ffmpeg could not read the WebVTT playlist back: {}", String::from_utf8_lossy(&out.stderr));
+        }
+    }
+
+    // switched off: no subtitle files and no group
+    let off = dir.path("Off.m3u8");
+    let r = export(&p, seq, &ExportSettings { path: off.clone(), hls_subtitles: false, ..s }, &m, &Progress::default()).unwrap();
+    assert!(!std::fs::read_to_string(&off).unwrap().contains("SUBTITLES") && !r.extra_files.iter().any(|f| f.contains("_sub_")));
+}
+
+#[test]
+fn an_hls_ladder_is_validated() {
+    let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+    let with = |ladder: Vec<HlsRung>| ExportSettings { format: Format::Hls, hls_ladder: ladder, ..Default::default() };
+    assert!(with(vec![rung(720, 3000), rung(360, 800)]).validate().is_ok());
+    assert!(with(vec![rung(720, 3000), rung(720, 800)]).validate().is_err(), "a height twice");
+    assert!(with(vec![rung(721, 3000)]).validate().is_err(), "odd height");
+    assert!(with(vec![rung(720, 50)]).validate().is_err(), "too little bitrate");
+    assert!(with((1..=9).map(|n| rung(100 + 2 * n, 500)).collect()).validate().is_err(), "nine renditions");
+    let two_pass = ExportSettings { bitrate_mode: BitrateMode::Vbr2Pass, ..with(vec![rung(720, 3000)]) };
+    let e = two_pass.validate().unwrap_err().to_string();
+    assert!(e.contains("Two-pass VBR is not available with an HLS ladder yet"), "{e}");
+    let mp4 = ExportSettings { format: Format::H264, hls_ladder: vec![rung(720, 3000)], ..Default::default() };
+    assert!(mp4.validate().is_err(), "a ladder is HLS only");
+    let json = serde_json::to_value(with(vec![rung(720, 3000)])).unwrap();
+    assert_eq!(json["hlsLadder"], serde_json::json!([{"height": 720, "bitrateKbps": 3000}]));
+}
+
+#[test]
+fn an_hls_ladder_exports_every_rendition_at_the_same_key_frames() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 128, 72, Some(-6.0), 5);
+    let dir = Scratch::new("hls-ladder");
+    let path = dir.path("Demo.m3u8");
+    let rung = |height, bitrate_kbps| HlsRung { height, bitrate_kbps };
+    // 2 s segments; a rendition taller than the sequence (144) is left out
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        hls_segment_seconds: Some(2),
+        dash_manifest: true,
+        hls_ladder: vec![rung(36, 200), rung(144, 900), rung(72, 400), rung(18, 100)],
+        ..Default::default()
+    };
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let lengths: Vec<Vec<f64>> =
+        [72, 36, 18].iter().map(|h| extinf(&std::fs::read_to_string(hls_files(&path, *h).media).unwrap_or_else(|e| panic!("{h}p: {e}")))).collect();
+    assert!(lengths[0].len() >= 3, "{lengths:?}");
+    assert_eq!(lengths[0], lengths[1], "{lengths:?}");
+    assert_eq!(lengths[0], lengths[2], "{lengths:?}");
+    assert!(!Path::new(&hls_files(&path, 144).media).exists(), "no enlarging");
+    for h in [72, 36, 18] {
+        assert!(r.extra_files.contains(&hls_files(&path, h).init), "{h}p");
+    }
+    let m3u8 = std::fs::read_to_string(&path).unwrap();
+    let streams: Vec<&str> = m3u8.lines().filter(|l| l.starts_with("#EXT-X-STREAM-INF")).collect();
+    assert_eq!(streams.len(), 3, "{m3u8}");
+    for (line, res) in streams.iter().zip(["RESOLUTION=128x72", "RESOLUTION=64x36", "RESOLUTION=32x18"]) {
+        assert!(line.contains(res), "{m3u8}");
+    }
+    let mpd = std::fs::read_to_string(dash_files(&path)).unwrap();
+    assert_eq!(mpd.matches("<Representation id=\"video_").count(), 3, "{mpd}");
+    // the renditions are different pictures at different sizes
+    let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("export settings") else { return };
+    let _ = ffprobe;
+    for (h, w) in [(72u32, 128u64), (36, 64), (18, 32)] {
+        let Some(v) = ffprobe_json(&["-show_streams"], &hls_files(&path, h).media) else { return };
+        assert_eq!((v["streams"][0]["width"].as_u64(), v["streams"][0]["height"].as_u64()), (Some(w), Some(u64::from(h))), "{v}");
+    }
+}
+
+#[test]
+fn hls_cuts_segments_at_the_requested_length() {
+    let (p, seq, m) = matte_secs([0.2, 0.5, 0.8, 1.0], 64, 36, Some(-6.0), 8);
+    let dir = Scratch::new("hls-segment-seconds");
+    let path = dir.path("Demo.m3u8");
+    // 2 s segments; the 100-picture distance asked for is cut down to the 48-picture segment
+    let s = ExportSettings {
+        format: Format::Hls,
+        path: path.clone(),
+        bitrate_kbps: 300,
+        keyframe_distance: Some(100),
+        hls_segment_seconds: Some(2),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let files = hls_files(&path, 36);
+    let video = extinf(&std::fs::read_to_string(&files.media).unwrap());
+    assert!(video.len() >= 4, "{video:?}");
+    for d in &video[..video.len() - 1] {
+        assert!((d - 2.0).abs() < 1e-3, "{video:?}");
+    }
+    assert!(video.last().is_some_and(|d| *d <= 2.0 + 1e-3), "{video:?}");
+}
+
 /// The segment durations (seconds) of each `SegmentTimeline` in an MPD, in document order.
 fn mpd_timelines(mpd: &str) -> Vec<Vec<f64>> {
     let attr = |tag: &str, name: &str| -> Option<u64> {

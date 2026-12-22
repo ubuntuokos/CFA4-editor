@@ -405,9 +405,90 @@ class InstallTests(unittest.TestCase):
                          "lib/cfa4/python/cfa4_qt/i18n/de.tsv",
                          "lib/cfa4/python/cfa4_qt/i18n/fr.tsv.attribution"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
+            # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
+            shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
+            self.assertEqual(len(shaders), 5, shaders)
+            for shader in [*shaders, "README.md"]:
+                path = "share/cfa4/mpv-shaders/" + shader
+                self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             self.assertFalse([n for n in names if "__pycache__" in n])
             self.assertTrue(any(n.endswith("/share/doc/cfa4/THIRD-PARTY-LICENSES.txt") for n in names), names)
             self.assertTrue(any(n.endswith("/share/doc/cfa4/cfa4.cdx.json") for n in names), names)
+
+    def test_system_helper_secret_vault_policy_and_fake_root(self):
+        policy = HERE / "org.cfa4.system-helper.policy"
+        policy_text = policy.read_text(encoding="utf-8")
+        self.assertIn("/usr/libexec/cfa4/cfa4-system-helper", policy_text)
+        self.assertIn("secret vault", policy_text)
+        self.assertIn("titoktár", policy_text)
+
+        # Locate a built cfa4-system-helper binary if available (CARGO_TARGET_DIR or workspace target)
+        candidates = []
+        if os.environ.get("CFA4_SYSTEM_HELPER"):
+            candidates.append(Path(os.environ["CFA4_SYSTEM_HELPER"]))
+        if os.environ.get("CARGO_TARGET_DIR"):
+            td = Path(os.environ["CARGO_TARGET_DIR"])
+            candidates.extend([td / "debug/cfa4-system-helper", td / "release/cfa4-system-helper"])
+        candidates.extend([
+            HERE.parents[1] / "target/debug/cfa4-system-helper",
+            HERE.parents[1] / "target/release/cfa4-system-helper",
+        ])
+        helper_bin = next((p for p in candidates if p.is_file() and os.access(p, os.X_OK)), None)
+        if helper_bin is None:
+            return
+
+        fake_root = self.root / "fake-vault-root"
+        (fake_root / "etc").mkdir(parents=True)
+        uid = os.getuid()
+        (fake_root / "etc/passwd").write_text(
+            f"root:x:0:0::/root:/bin/bash\nuser:x:{uid}:{uid}::/home/user:/bin/bash\n",
+            encoding="utf-8",
+        )
+
+        def call_helper(*args: str) -> dict:
+            r = subprocess.run(
+                [str(helper_bin), *args, "--root", str(fake_root)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            return json.loads(r.stdout)
+
+        chk = call_helper("check", "--component", "secret-vault")
+        self.assertEqual(chk["components"][0]["check"]["state"], "missing")
+
+        planned = call_helper("plan", "--component", "secret-vault")
+        plan_file = self.root / "secret-vault-plan.json"
+        plan_file.write_text(planned["text"], encoding="utf-8")
+
+        applied = call_helper(
+            "apply", "--component", "secret-vault",
+            "--plan", str(plan_file), "--digest", planned["digest"],
+        )
+        self.assertEqual(applied["check"]["state"], "ok")
+        self.assertEqual((fake_root / "var/lib/cfa4/vault").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "var/lib/cfa4/vault/mnt").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "etc/cfa4/vault-cred").stat().st_mode & 0o777, 0o700)
+        self.assertEqual((fake_root / "etc/cfa4/vault-cred/vault.conf").stat().st_mode & 0o777, 0o600)
+        self.assertEqual((fake_root / "etc/systemd/system/cfa4-secret-vault.service").stat().st_mode & 0o777, 0o644)
+        self.assertEqual((fake_root / "etc/systemd/system/cfa4-secret-vault.target").stat().st_mode & 0o777, 0o644)
+
+        # Idempotent plan after install
+        planned2 = call_helper("plan", "--component", "secret-vault")
+        self.assertEqual(planned2["plan"]["actions"], [])
+
+        # Undo via uninstall
+        undo_planned = call_helper("plan", "--component", "secret-vault", "--undo")
+        undo_file = self.root / "secret-vault-undo.json"
+        undo_file.write_text(undo_planned["text"], encoding="utf-8")
+        removed = call_helper(
+            "uninstall", "--component", "secret-vault",
+            "--plan", str(undo_file), "--digest", undo_planned["digest"],
+        )
+        self.assertEqual(removed["check"]["state"], "missing")
+        self.assertFalse((fake_root / "etc/cfa4/vault-cred/vault.conf").exists())
+        self.assertFalse((fake_root / "etc/systemd/system/cfa4-secret-vault.service").exists())
 
 
 if __name__ == "__main__":

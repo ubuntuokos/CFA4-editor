@@ -33,22 +33,23 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
 from .effect_controls import GESTURE_GAP_MS, SEND_DELAY_MS, eyedropper_icon
 
 LABEL_W = 112  # egui's label column
 VALUE_W = 58
-CURVE_BG = QColor(0x16, 0x16, 0x16)
-CURVE_GRID = QColor(0x2A, 0x2A, 0x2A)
-TRACK = QColor(0x6E, 0x6E, 0x6E)
-KNOB = QColor(0xB0, 0xB0, 0xB0)
-SWITCH_OFF = QColor(0x55, 0x55, 0x55)
+CURVE_BG = QColor(content.CURVE_BG)
+CURVE_GRID = QColor(content.CURVE_GRID)
+TRACK = QColor(content.SLIDER_TRACK)
+KNOB = QColor(content.SLIDER_KNOB)
+SWITCH_OFF = QColor(content.SWITCH_OFF)
 CHANNELS = (
-    ("curve_luma", QColor(255, 255, 255)),
-    ("curve_red", QColor(230, 70, 70)),
-    ("curve_green", QColor(80, 200, 90)),
-    ("curve_blue", QColor(80, 130, 250)),
+    ("curve_luma", QColor(content.CURVE_LUMA)),
+    ("curve_red", QColor(content.CURVE_RED)),
+    ("curve_green", QColor(content.CURVE_GREEN)),
+    ("curve_blue", QColor(content.CURVE_BLUE)),
 )
 HUE_CURVES = (
     ("hue_vs_sat", N_("Hue vs Sat")),
@@ -103,9 +104,9 @@ def lerp(a: QColor, b: QColor, f: float) -> QColor:
 
 def gradient_color(kind: str, f: float) -> QColor:
     if kind == "temp":
-        return lerp(QColor(70, 120, 230), QColor(240, 150, 50), f)
+        return lerp(QColor(content.TEMP_COLD), QColor(content.TEMP_WARM), f)
     if kind == "tint":
-        return lerp(QColor(60, 190, 80), QColor(220, 70, 200), f)
+        return lerp(QColor(content.TINT_GREEN), QColor(content.TINT_MAGENTA), f)
     return QColor.fromHslF(f % 1.0, 0.8, 0.5)
 
 
@@ -448,11 +449,11 @@ class ColorWheel(QWidget):
         p.drawLine(c - QPointF(6, 0), c + QPointF(6, 0))
         p.drawLine(c - QPointF(0, 6), c + QPointF(0, 6))
         puck = c + QPointF(self.offset[0], -self.offset[1]) * (r_in - 4)
-        p.setPen(QPen(QColor("white"), 1.5))
+        p.setPen(QPen(QColor(content.ON_CONTENT), 1.5))
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.drawEllipse(puck, 5, 5)
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(0x4B, 0x4B, 0x4B))
+        p.setBrush(QColor(content.CURVE_HANDLE_FILL))
         p.drawRoundedRect(track, 2, 2)
         ky = track.center().y() - self.lightness / 100.0 * track.height() / 2
         p.setPen(QPen(KNOB, 1.5))
@@ -538,7 +539,7 @@ class SectionHeader(QWidget):
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(t.c("accent") if self.on else SWITCH_OFF)
         p.drawRoundedRect(sw, 7, 7)
-        p.setBrush(QColor("white"))
+        p.setBrush(QColor(content.ON_CONTENT))
         p.drawEllipse(QPointF(sw.right() - 7 if self.on else sw.left() + 7, sw.center().y()), 5, 5)
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
@@ -754,7 +755,7 @@ class LumetriColorPanel(QWidget):
             text = QLabel(tr(label))
             text.setEnabled(False)
             v.addWidget(text)
-            c = CurveEditor(pid, True, QColor("white"))
+            c = CurveEditor(pid, True, QColor(content.ON_CONTENT))
             c.changed.connect(lambda p, pts, now: self.set_param(p, pts, now))
             v.addWidget(c)
             self.curves.append(c)
@@ -977,7 +978,7 @@ class LumetriColorPanel(QWidget):
         if self.clip_id is None:
             return
         if ref == "__browse__":
-            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl)")
+            path, _f = QFileDialog.getOpenFileName(self, tr("LUT"), "", "LUT (*.cube *.3dl *.clf)")
             if path:
                 self.send(cmd, {"clip": self.clip_id, "path": path})
             else:

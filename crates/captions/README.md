@@ -19,6 +19,7 @@ and writes caption files, converts them to and from caption tracks, and draws ca
 | TTML `.ttml` (IMSC1) | yes | yes | Writes the IMSC1 Text profile (TTML2 namespaces): `<p>` per cue, `<br/>`, styled `<span>`s for `<i>` / `<b>` / `<u>`, `ttm:agent` speakers, exact frame times (`123f`) at the sequence rate. Reads any TTML (TTML1, TTML2, the 2006 `ttaf1` drafts): clock / frame / offset / tick times, `dur`, nested time containers (`body` / `div` begins offset and ends clip their contents; `seq` containers are read as `par` with a warning), timed spans, referenced styles. |
 | DFXP `.dfxp` | yes | yes | TTML1 with the DFXP presentation profile; clock times in milliseconds (frame-exact after `snap_to_frames`). |
 | D-Cinema subtitles `.xml` (SMPTE ST 428-7 DCST) | yes | no | `SubtitleReel` of the 2007, 2010 and 2014 namespaces, standalone or from a DCP timed text track file (ST 429-5 MXF, read by `cfa4-mxf`). Subtitle time codes `HH:MM:SS:E+` at `TimeCodeRate`, measured from `StartTime` (default `01:00:00:00`) at the rational `EditRate`. Each `Text` element is a line, ordered on screen by `Valign`/`Vposition`; `Font` `Italic` / `Weight="bold"` / `Underline` (inherited from enclosing `Font`s) become `<i>` / `<b>` / `<u>`; ruby keeps its base text, `Space` is one space, control codes are dropped. Image (PNG) subtitles are listed with their times, fades (`FadeUpTime`/`FadeDownTime`, default two units) and position (`Halign`/`Hposition`/`Valign`/`Vposition`); the engine's import places them as still clips on video tracks above the others (PNGs from the MXF are written beside it as `<stem>_<uuid>.png`; a standalone XML finds `<uuid>.png` beside it), with the fades as Opacity keyframes, 2K images doubled in a 4K sequence (`IntrinsicPictureResolution`) and vice versa. |
+| ASS / SSA `.ass`, `.ssa` | yes (`ass::parse`) | yes (`ass::write`) | File layer only so far (not yet a `Format` variant, an engine import/export format or a Qt choice): sections, `Format:` column order, styles, events (`Dialogue`/`Comment`, layer, margins, effect, override tags kept in the text), comments, unknown lines and unknown sections (`[Fonts]`, `[Graphics]`…) are kept and written back; times round to centiseconds and each rounding is listed in `WriteReport::losses`. Bounded (events, styles, kept lines, 999 h); mutation-fuzzed. `ass::to_document` / `ass::from_document` convert to and from a caption `Document`. |
 
 All cue times are exact `Tick`s. Milliseconds convert exactly (1 ms = 254 016 000 ticks); SCC
 frames map through `FrameRate::FPS_29_97`. `Document::snap_to_frames` snaps cues to a sequence's
@@ -88,7 +89,7 @@ CFA4 does not offer continuous padding for consumers that require a packet on ev
 
 Regression tests cover sparse output, both caption streams individually and together, drop-frame
 and non-drop timecodes, exact cue round trips, and timestamps near the tick storage limit.
-An external FFmpeg 9.0.2 decode of the two-cue regression fixture preserved text and all four
+An external FFmpeg 9.1 decode of the two-cue regression fixture preserved text and all four
 timestamps (2.002–4.004 s and 120.120–122.122 s); the combined-stream export has 29 data lines,
 down from 3,614. No media fixtures are committed.
 

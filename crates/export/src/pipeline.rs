@@ -549,6 +549,32 @@ pub(crate) fn resample(src: &Image, nw: usize, nh: usize) -> Image {
     resample_axis(&tmp, nh, false)
 }
 
+/// Scale straight RGBA8 pixels (`w` by `h`) to `nw` by `nh` with [`resample`] (premultiplied, so
+/// transparent pixels do not bleed into their neighbours).
+pub(crate) fn downscale_rgba8(src: &[u8], w: usize, h: usize, nw: usize, nh: usize) -> Vec<u8> {
+    let mut img = Image::new(w.max(1), h.max(1));
+    for (px, s) in img.px.chunks_exact_mut(4).zip(src.chunks_exact(4)) {
+        let a = f32::from(s[3]) / 255.0;
+        px[0] = f32::from(s[0]) / 255.0 * a;
+        px[1] = f32::from(s[1]) / 255.0 * a;
+        px[2] = f32::from(s[2]) / 255.0 * a;
+        px[3] = a;
+    }
+    let out = resample(&img, nw.max(1), nh.max(1));
+    let mut rgba = Vec::with_capacity(out.px.len());
+    for p in out.px.chunks_exact(4) {
+        let a = p[3];
+        let un = |c: f32| if a > 0.0 { (c / a).clamp(0.0, 1.0) } else { 0.0 };
+        rgba.extend([
+            (un(p[0]) * 255.0).round() as u8,
+            (un(p[1]) * 255.0).round() as u8,
+            (un(p[2]) * 255.0).round() as u8,
+            (a.clamp(0.0, 1.0) * 255.0).round() as u8,
+        ]);
+    }
+    rgba
+}
+
 fn weights(n_src: usize, n_dst: usize) -> Vec<(usize, Vec<f32>)> {
     let scale = n_src as f32 / n_dst as f32;
     let support = scale.max(1.0);

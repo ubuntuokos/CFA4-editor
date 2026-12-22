@@ -40,7 +40,10 @@ mod deflate;
 mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
+mod dvd_subtitle;
+pub mod encrypted;
 mod hls_out;
+mod hls_vtt;
 mod imf_out;
 mod job;
 pub mod mkv_source;
@@ -72,6 +75,7 @@ pub use dcp_out::{
     dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
+pub use hls_vtt::SubtitleTrack;
 pub use imf_out::{
     IMF_CONTENT_KINDS, IMF_MAX_SIZE, IMF_RATES, IMF_TIMED_TEXT_KINDS, imf_content_kind, imf_profile, imf_rate, imf_timed_text_sequence, rgba_to_rgb10,
 };
@@ -81,6 +85,7 @@ pub use mxf_out::opatom_audio_paths;
 pub use pcm::{image_sequence_path, write_aiff, write_wav};
 pub use pipeline::{Pipeline, limit_rgba8};
 pub use presets::{ExportPreset, builtin_presets};
+pub use presets::{default_hls_ladder, hls_rung_kbps};
 pub use raster::StillTiming;
 pub use settings::*;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -439,6 +444,54 @@ pub enum H264Pass {
 }
 
 /// Every Export-mode setting. Serialized in camelCase; every field is optional on input.
+/// One picture rendition of an HLS ladder: its height in lines and its target bitrate.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HlsRung {
+    pub height: u32,
+    pub bitrate_kbps: u32,
+}
+
+/// An alternative sound of an HLS export (`ExportSettings::hls_audio_renditions`): the mix of the
+/// chosen audio tracks only, the other tracks silent, as a rendition of its own in the `audio` group.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HlsAudioRendition {
+    /// `NAME` of the rendition (for example "Commentary").
+    pub name: String,
+    /// BCP-47 language (`LANGUAGE`); empty leaves the attribute out.
+    #[serde(default)]
+    pub language: String,
+    /// The audio tracks of the sequence this rendition mixes (their own effects, submix routes and
+    /// automation apply).
+    pub tracks: Vec<cfa4_project::TrackId>,
+    /// This rendition is the one players start with (`DEFAULT=YES`); the main sound otherwise.
+    #[serde(default)]
+    pub default: bool,
+}
+
+/// The password of an encrypted export ([`ExportSettings::encryption`]). Wiped on drop; `Debug`
+/// never shows it.
+#[derive(Clone)]
+pub struct Encryption(zeroize::Zeroizing<Vec<u8>>);
+
+impl Encryption {
+    /// `None` for an empty password.
+    pub fn new(password: &[u8]) -> Option<Self> {
+        (!password.is_empty()).then(|| Self(zeroize::Zeroizing::new(password.to_vec())))
+    }
+
+    pub(crate) fn bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for Encryption {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Encryption(<hidden>)")
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ExportSettings {
@@ -491,6 +544,10 @@ pub struct ExportSettings {
     /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
     #[serde(default)]
     pub dv_profile: String,
+    /// DV exported to a `.avi` path: 1 = type 1 (one `iavs` stream, the sound in the DIF frames);
+    /// anything else (0 or 2) = type 2 (a video stream and a PCM stream).
+    #[serde(default)]
+    pub dv_avi_type: u8,
     /// Video codec of the MXF formats (DNxHR unless set; the ProRes / DNxHR profile fields apply).
     #[serde(default)]
     pub mxf_video_codec: MxfVideoCodec,
@@ -572,6 +629,18 @@ pub struct ExportSettings {
     /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
     /// for several chapters). `None`: no menu, the title plays at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video export: the sequence's first caption track as a switchable subtitle stream
+    /// (sub-pictures, not burned in). Off by default; the output is then unchanged.
+    #[serde(default)]
+    pub dvd_subtitles: bool,
+    /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
+    #[serde(default)]
+    pub dvd_subtitle_language: String,
+    /// Password-encrypt the finished file as `<path>.cfa4enc` (CFA4ENC1, `docs/formats/cfa4enc.md`)
+    /// and remove the unencrypted file. Never serialised: the password is not part of any project,
+    /// preset, log or control-channel state. `None` (the default): the output is unchanged.
+    #[serde(skip)]
+    pub encryption: Option<Encryption>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -731,6 +800,22 @@ pub struct ExportSettings {
     /// HLS only: also write a DASH manifest (`<stem>.mpd`, see [`dash_files`]) over the same CMAF
     /// segments, so the export plays in DASH players too. Off by default.
     pub dash_manifest: bool,
+    /// HLS only: the target segment length in seconds, 1 to 30. `None` is [`HLS_SEGMENT_SECONDS`].
+    /// The keyframe distance is cut down to fit it, so every segment starts on a keyframe and has
+    /// the target length (the last one may be shorter).
+    pub hls_segment_seconds: Option<u32>,
+    /// HLS only: the picture renditions of an adaptive bitrate ladder, largest first once resolved.
+    /// Empty is one rendition at the sequence size. Renditions taller than the sequence are left
+    /// out (no enlarging); the sequence is rendered once and scaled down for the smaller ones.
+    pub hls_ladder: Vec<HlsRung>,
+    /// HLS only: every enabled caption track of the sequence with cues becomes a WebVTT subtitle
+    /// rendition (`EXT-X-MEDIA TYPE=SUBTITLES`; a text AdaptationSet in the DASH manifest). On by default.
+    pub hls_subtitles: bool,
+    /// HLS only: further sound renditions besides the main mix (other languages, commentary). Each
+    /// has its own AAC encoder and segments cut where the picture's are.
+    pub hls_audio_renditions: Vec<HlsAudioRendition>,
+    /// HLS only: the language of the main sound (`LANGUAGE`, DASH `lang`); empty leaves it out.
+    pub hls_audio_language: String,
     /// Two-pass state (set by the exporter).
     #[serde(skip)]
     pub h264_pass: H264Pass,
@@ -968,6 +1053,7 @@ impl Default for ExportSettings {
             cineform_profile: String::new(),
             cineform_quality: String::new(),
             dv_profile: String::new(),
+            dv_avi_type: 0,
             mxf_video_codec: MxfVideoCodec::default(),
             mxf_anc_captions: false,
             mxf_as11_core: String::new(),
@@ -986,6 +1072,9 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_menu: None,
+            dvd_subtitles: false,
+            dvd_subtitle_language: String::new(),
+            encryption: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1034,6 +1123,11 @@ impl Default for ExportSettings {
             metadata: ExportMetadata::default(),
             chapters: true,
             dash_manifest: false,
+            hls_segment_seconds: None,
+            hls_ladder: Vec::new(),
+            hls_subtitles: true,
+            hls_audio_renditions: Vec::new(),
+            hls_audio_language: String::new(),
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
             sink: None,
@@ -1056,7 +1150,73 @@ impl ExportSettings {
     }
 
     /// Reject settings the encoders cannot honour.
+    /// The rules of [`ExportSettings::hls_audio_renditions`].
+    fn validate_hls_audio(&self) -> Result<()> {
+        if self.hls_audio_renditions.is_empty() {
+            return Ok(());
+        }
+        let bad = |m: String| Err(ExportError::Unsupported(m));
+        if self.format != Format::Hls {
+            return bad("alternative sound renditions need the HLS format".into());
+        }
+        if !self.include_audio {
+            return bad("alternative sound renditions need the sound to be included".into());
+        }
+        if self.hls_audio_renditions.len() > 8 {
+            return bad(format!("an HLS export has at most 8 alternative sound renditions, not {}", self.hls_audio_renditions.len()));
+        }
+        for (i, r) in self.hls_audio_renditions.iter().enumerate() {
+            if r.name.trim().is_empty() {
+                return bad("an alternative sound rendition needs a name".into());
+            }
+            if r.tracks.is_empty() {
+                return bad(format!("the sound rendition {:?} mixes no audio track", r.name));
+            }
+            if self.hls_audio_renditions[..i].iter().any(|o| o.name == r.name) || r.name == "Main" {
+                return bad(format!("the sound rendition name {:?} is used twice", r.name));
+            }
+        }
+        if self.hls_audio_renditions.iter().filter(|r| r.default).count() > 1 {
+            return bad("only one sound rendition can be the default".into());
+        }
+        Ok(())
+    }
+
+    /// The rules of [`ExportSettings::hls_ladder`].
+    fn validate_hls_ladder(&self) -> Result<()> {
+        if self.hls_ladder.is_empty() {
+            return Ok(());
+        }
+        let bad = |m: String| Err(ExportError::Unsupported(m));
+        if self.format != Format::Hls {
+            return bad("an HLS ladder needs the HLS format".into());
+        }
+        if self.hls_ladder.len() > 8 {
+            return bad(format!("an HLS ladder has at most 8 renditions, not {}", self.hls_ladder.len()));
+        }
+        for (i, r) in self.hls_ladder.iter().enumerate() {
+            if !(16..=8640).contains(&r.height) || r.height % 2 != 0 {
+                return bad(format!("an HLS rendition is an even 16 to 8640 lines high, not {}", r.height));
+            }
+            if !(100..=1_000_000).contains(&r.bitrate_kbps) {
+                return bad(format!("an HLS rendition has 100 to 1000000 kbit/s, not {}", r.bitrate_kbps));
+            }
+            if self.hls_ladder[..i].iter().any(|o| o.height == r.height) {
+                return bad(format!("the HLS ladder has two {}-line renditions", r.height));
+            }
+        }
+        if self.bitrate_mode == BitrateMode::Vbr2Pass {
+            return bad("Two-pass VBR is not available with an HLS ladder yet".into());
+        }
+        Ok(())
+    }
+
     pub fn validate(&self) -> Result<()> {
+        if self.encryption.is_some() && matches!(self.format, Format::Hls | Format::Dcp | Format::Imf) {
+            return Err(ExportError::Unsupported(
+                "password encryption (encryptionPasswordFile) covers single-file exports; HLS, DCP and IMF write a set of files".into(),
+            ));
+        }
         if let Some(range) = self.range {
             validate_range(range)?;
         }
@@ -1066,6 +1226,13 @@ impl ExportSettings {
         if let Some((width, height)) = self.frame_size {
             cfa4_project::validate_frame_size(width, height).map_err(ExportError::Unsupported)?;
         }
+        if let Some(seconds) = self.hls_segment_seconds
+            && !(1..=30).contains(&seconds)
+        {
+            return Err(ExportError::Unsupported(format!("the HLS segment length is 1 to 30 seconds, not {seconds}")));
+        }
+        self.validate_hls_ladder()?;
+        self.validate_hls_audio()?;
         if self.format == Format::DpxSequence && !matches!(self.dpx_bit_depth, 10 | 12 | 16) {
             return Err(ExportError::Unsupported(format!("DPX has 10, 12 or 16 bits per component, not {}", self.dpx_bit_depth)));
         }
@@ -1234,6 +1401,13 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
+                return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+            }
+            let lang = self.dvd_subtitle_language.trim();
+            if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("dvdSubtitleLanguage {lang:?}: two lowercase letters (ISO 639-1), for example en")));
             }
             if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
                 return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
@@ -3113,6 +3287,8 @@ fn h264_factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSetti
     cfg.aud = s.format.is_mxf();
     cfg.keyint = s.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| (rate.num as f64 / rate.den as f64 * 2.0).round().max(1.0) as u32);
     cfg.slices = h264_slices(h);
+    // an HLS ladder cuts every rendition at the same pictures: no scene cut key frames
+    cfg.scenecut = s.hls_ladder.is_empty();
     let kbps = s.bitrate_kbps.max(100);
     let max = s.max_bitrate_kbps.filter(|m| *m >= kbps).unwrap_or_else(|| (u64::from(kbps) * 3 / 2).min(u64::from(u32::MAX)) as u32);
     cfg.rate = match s.bitrate_mode {
@@ -3934,6 +4110,8 @@ mod smart_cut_mkv_tests;
 mod smart_cut_mpeg_tests;
 #[cfg(test)]
 mod smart_cut_tests;
+#[cfg(test)]
+mod surround714_tests;
 #[cfg(test)]
 mod timeline_render_tests;
 

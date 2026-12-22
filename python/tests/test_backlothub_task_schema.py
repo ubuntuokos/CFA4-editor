@@ -46,7 +46,7 @@ def test_the_tables_match_the_sqlalchemy_definitions(engine: Engine) -> None:
     with engine.connect() as conn:
         for table in (t.metadata.tables[f"backlot.{n}"] for n in names):
             cols = {r[0] for r in conn.execute(text("SELECT column_name FROM information_schema.columns WHERE table_schema = 'backlot' AND table_name = :t"), {"t": table.name})}
-            assert cols == {c.name for c in table.columns}, table.name
+            assert cols - {"search_vector"} == {c.name for c in table.columns}, table.name  # the generated search column (0008) is the search module's, not a mapped column
 
 
 def test_migration_up_down_up(info: str) -> None:

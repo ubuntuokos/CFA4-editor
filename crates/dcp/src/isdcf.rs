@@ -48,6 +48,30 @@ pub const CONTENT_TYPES: &[(&str, &str)] = &[
     ("EVT", "event"),
 ];
 
+/// The caption markers that may end the language field after a hyphen (ISDCF registry "Open and
+/// Closed Captions"): `CCAP` closed captions, `OCAP` and `OPNCAP` open captions.
+pub const CAPTION_MARKERS: &[&str] = &["CCAP", "OCAP", "OPNCAP"];
+
+/// The audio field codes of the ISDCF "Audio Config and Narrative Description Tracks" registry,
+/// with what each stands for. The first part of the field is a channel code (`51`, `71`, `10`,
+/// `20`, `21`) or `MOS` or an immersive format; the others are modifiers after a hyphen.
+pub const AUDIO_CODES: &[(&str, &str)] = &[
+    ("51", "5.1"),
+    ("71", "7.1"),
+    ("10", "1.0 (centre channel mono)"),
+    ("20", "2.0 (stereo)"),
+    ("21", "2.1 (stereo with sub)"),
+    ("MOS", "no audio (silent)"),
+    ("IAB", "Immersive Audio Bitstream, ST 2098-2 profile 1"),
+    ("HI", "assisted listening track"),
+    ("VI", "audio description track"),
+    ("SL", "sign language track"),
+    ("ATMOS", "Dolby Atmos (deprecated, use IAB)"),
+    ("AURO", "Barco Auro immersive audio"),
+    ("DTSX", "DTS:X immersive audio"),
+    ("DBOX", "D-BOX motion control"),
+];
+
 /// Frame rates a content type modifier may give (ISDCF: given only when not 24).
 const FRAME_RATES: &[u32] = &[24, 25, 30, 48, 50, 60, 96, 100, 120];
 
@@ -99,6 +123,8 @@ pub struct IsdcfName {
     pub subtitles: Option<Subtitles>,
     /// `CCAP` in the language field.
     pub closed_captions: bool,
+    /// `OCAP` or `OPNCAP` in the language field: open captions, burned into the picture.
+    pub open_captions: bool,
     pub territory: Option<String>,
     /// The audio field: its first part (`51`, `MOS`, `IAB`) and the modifiers.
     pub audio: Option<String>,
@@ -137,6 +163,16 @@ impl IsdcfName {
             [main, lfe] => Some(main + lfe),
             _ => None,
         }
+    }
+
+    /// The audio field claims immersive audio (`IAB`, `ATMOS`, `Atmos`, `DTS-X`, `AURO` …).
+    /// The audio field parts (first part and modifiers) that are not in the ISDCF registry.
+    pub fn unknown_audio_codes(&self) -> Vec<&str> {
+        let known = |a: &str| AUDIO_CODES.iter().any(|(c, _)| c.eq_ignore_ascii_case(a));
+        std::iter::once(self.audio.as_deref().unwrap_or(""))
+            .chain(self.audio_modifiers.iter().map(String::as_str))
+            .filter(|a| !a.is_empty() && !known(a))
+            .collect()
     }
 
     /// The audio field claims immersive audio (`IAB`, `ATMOS`, `Atmos`, `DTS-X`, `AURO` …).
@@ -197,7 +233,7 @@ impl Slot {
             }
             Slot::Language => {
                 let (langs, ccap) = match parts.split_last() {
-                    Some((&"CCAP", rest)) => (rest, true),
+                    Some((m, rest)) if CAPTION_MARKERS.contains(m) => (rest, true),
                     _ => (&parts[..], false),
                 };
                 (1..=2).contains(&langs.len()) && langs.iter().all(|l| alpha(l, 2..=3)) && (langs.len() == 2 || ccap || langs[0] == "XX")
@@ -205,7 +241,7 @@ impl Slot {
             Slot::Territory => alpha(parts[0], 2..=2) && parts[0].bytes().all(|b| b.is_ascii_uppercase()),
             Slot::Audio => {
                 let a = parts[0];
-                (a.len() == 2 && a.bytes().all(|b| b.is_ascii_digit())) || matches!(a.to_ascii_uppercase().as_str(), "MOS" | "IAB" | "ATMOS")
+                (a.len() == 2 && a.bytes().all(|b| b.is_ascii_digit())) || matches!(a.to_ascii_uppercase().as_str(), "MOS" | "IAB" | "ATMOS" | "AURO" | "DTSX")
             }
             Slot::Resolution => matches!(f, "2K" | "4K"),
             Slot::Date => f.len() == 8 && f.bytes().all(|b| b.is_ascii_digit()),
@@ -277,8 +313,9 @@ fn fill(slot: Slot, f: &str, n: &mut IsdcfName) {
             n.aspect = Some(Aspect { container, image: parts.get(1).and_then(|i| i.parse().ok()) });
         }
         Slot::Language => {
-            let langs: Vec<&str> = parts.iter().copied().filter(|p| *p != "CCAP").collect();
+            let langs: Vec<&str> = parts.iter().copied().filter(|p| !CAPTION_MARKERS.contains(p)).collect();
             n.closed_captions = parts.contains(&"CCAP");
+            n.open_captions = parts.contains(&"OCAP") || parts.contains(&"OPNCAP");
             n.audio_language = langs.first().filter(|l| !l.eq_ignore_ascii_case("XX")).map(|l| l.to_ascii_uppercase());
             n.subtitles = Some(match langs.get(1) {
                 None => Subtitles::None,

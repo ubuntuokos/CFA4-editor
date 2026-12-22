@@ -122,6 +122,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "aead"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
+dependencies = [
+ "crypto-common",
+ "inout",
+]
+
+[[package]]
 name = "aes"
 version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -130,6 +140,20 @@ dependencies = [
  "cipher",
  "cpubits",
  "cpufeatures",
+]
+
+[[package]]
+name = "aes-gcm"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
+dependencies = [
+ "aead",
+ "aes",
+ "cipher",
+ "ctr",
+ "ctutils",
+ "ghash",
 ]
 
 [[package]]
@@ -308,6 +332,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "argon2"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
+dependencies = [
+ "base64ct",
+ "blake2",
+ "cpufeatures",
+ "password-hash",
 ]
 
 [[package]]
@@ -718,6 +754,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7eff00be299a18769011411c9def0d827e8f2d7bf0c3dbf53633147a8867fd1f"
 dependencies = [
  "no_std_io2",
+]
+
+[[package]]
+name = "blake2"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f"
+dependencies = [
+ "digest",
+]
+
+[[package]]
+name = "blake3"
+version = "1.8.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68fe79e887dd9b3d00ffb29973ff39df3d99b81e6fefbde49636989bd56264d6"
+dependencies = [
+ "arrayvec",
+ "cc",
+ "cfg-if",
+ "constant_time_eq",
+ "cpufeatures",
 ]
 
 [[package]]
@@ -1194,10 +1252,12 @@ dependencies = [
 name = "cfa4-account-client"
 version = "0.10.0"
 dependencies = [
+ "base64 0.23.1",
  "cfa4-external",
  "cfa4-fetch-client",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -1222,6 +1282,20 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-afd"
+version = "0.10.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-alsa-announce"
+version = "0.10.0"
+dependencies = [
+ "alsa",
 ]
 
 [[package]]
@@ -1405,6 +1479,7 @@ dependencies = [
 name = "cfa4-captions"
 version = "0.10.0"
 dependencies = [
+ "base64 0.23.1",
  "cfa4-color",
  "cfa4-project",
  "cfa4-text",
@@ -1497,6 +1572,7 @@ dependencies = [
  "cfa4-automation",
  "cfa4-capture",
  "cfa4-codecs",
+ "cfa4-crypt",
  "cfa4-engine",
  "cfa4-export",
  "cfa4-ffmpeg",
@@ -1506,6 +1582,8 @@ dependencies = [
  "cfa4-gstreamer",
  "cfa4-hrtf",
  "cfa4-media",
+ "cfa4-media-ops",
+ "cfa4-metrics",
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-obs",
@@ -1519,17 +1597,22 @@ dependencies = [
  "cfa4-store",
  "cfa4-surface",
  "cfa4-surface-adapters",
+ "cfa4-surface-catalog",
  "cfa4-surface-model",
  "cfa4-tcsync",
  "cfa4-tcsync-io",
  "cfa4-testkit",
  "cfa4-time",
  "cfa4-tts",
+ "chrono",
  "log",
+ "serde",
  "serde_json",
  "sha2",
+ "tempfile",
  "tokio",
  "wgpu",
+ "zeroize",
 ]
 
 [[package]]
@@ -1607,6 +1690,7 @@ dependencies = [
  "cfa4-realmedia",
  "cfa4-realvideo",
  "cfa4-roq",
+ "cfa4-route",
  "cfa4-shorten",
  "cfa4-smacker",
  "cfa4-speex",
@@ -1641,6 +1725,7 @@ name = "cfa4-color"
 version = "0.10.0"
 dependencies = [
  "proptest",
+ "roxmltree",
  "serde",
 ]
 
@@ -1656,6 +1741,17 @@ dependencies = [
  "serde",
  "serde_json",
  "toml",
+]
+
+[[package]]
+name = "cfa4-crypt"
+version = "0.10.0"
+dependencies = [
+ "aes-gcm",
+ "argon2",
+ "getrandom 0.4.3",
+ "thiserror 2.0.21",
+ "zeroize",
 ]
 
 [[package]]
@@ -1830,6 +1926,7 @@ dependencies = [
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-credits",
+ "cfa4-crypt",
  "cfa4-dcp",
  "cfa4-dcp-validate",
  "cfa4-dcpomatic",
@@ -1839,16 +1936,20 @@ dependencies = [
  "cfa4-edit",
  "cfa4-export",
  "cfa4-external",
+ "cfa4-face",
  "cfa4-fetch-client",
  "cfa4-format",
  "cfa4-frame",
+ "cfa4-gate",
  "cfa4-geom",
  "cfa4-h264enc",
  "cfa4-hevc",
+ "cfa4-hte",
  "cfa4-iab",
  "cfa4-interchange",
  "cfa4-isobmff",
  "cfa4-live",
+ "cfa4-matroska",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-model3d",
@@ -1856,6 +1957,7 @@ dependencies = [
  "cfa4-mpeg2v",
  "cfa4-mpegts",
  "cfa4-mxf",
+ "cfa4-pack",
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
@@ -1876,14 +1978,19 @@ dependencies = [
  "cfa4-text",
  "cfa4-time",
  "cfa4-tts",
+ "cfa4-usd-import",
  "cfa4-vdb",
  "chrono",
  "image",
  "log",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
+ "uuid",
  "web-time",
+ "zeroize",
+ "zip",
 ]
 
 [[package]]
@@ -1903,12 +2010,14 @@ dependencies = [
  "cfa4-apv",
  "cfa4-audio-dsp",
  "cfa4-av1",
+ "cfa4-avi",
  "cfa4-bitstream",
  "cfa4-bluray",
  "cfa4-captions",
  "cfa4-cineform",
  "cfa4-codecs",
  "cfa4-color",
+ "cfa4-crypt",
  "cfa4-dnx",
  "cfa4-dsd",
  "cfa4-dv",
@@ -1947,6 +2056,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "web-time",
+ "zeroize",
 ]
 
 [[package]]
@@ -1965,6 +2075,16 @@ dependencies = [
  "serde",
  "thiserror 2.0.21",
  "toml",
+]
+
+[[package]]
+name = "cfa4-face"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "sha2",
+ "thiserror 2.0.21",
+ "tract-onnx",
 ]
 
 [[package]]
@@ -1995,6 +2115,7 @@ name = "cfa4-ffmpeg"
 version = "0.10.0"
 dependencies = [
  "cfa4-audio-dsp",
+ "cfa4-codecs",
  "cfa4-color",
  "cfa4-dng",
  "cfa4-frame",
@@ -2004,6 +2125,7 @@ dependencies = [
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",
+ "cfa4-vvc",
  "log",
  "rsmedia",
  "rsmpeg",
@@ -2051,6 +2173,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "thiserror 2.0.21",
+ "uuid",
 ]
 
 [[package]]
@@ -2070,6 +2193,15 @@ name = "cfa4-g729"
 version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-gate"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
  "thiserror 2.0.21",
 ]
 
@@ -2097,6 +2229,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-render",
  "cfa4-testkit",
+ "cfa4-text",
  "cfa4-time",
  "pollster 0.4.0",
  "serde",
@@ -2206,6 +2339,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-hte"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "cfa4-huffyuv"
 version = "0.10.0"
 dependencies = [
@@ -2257,8 +2400,13 @@ dependencies = [
 name = "cfa4-ingest"
 version = "0.10.0"
 dependencies = [
+ "blake3",
+ "cfa4-frame",
+ "cfa4-matroska",
+ "cfa4-media",
  "cfa4-time",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -2296,11 +2444,15 @@ dependencies = [
 name = "cfa4-isobmff"
 version = "0.10.0"
 dependencies = [
+ "aes",
  "cfa4-bitstream",
  "cfa4-testkit",
+ "ctr",
+ "getrandom 0.4.3",
  "proptest",
  "serde_json",
  "thiserror 2.0.21",
+ "zeroize",
 ]
 
 [[package]]
@@ -2333,6 +2485,13 @@ dependencies = [
 [[package]]
 name = "cfa4-lcevc"
 version = "0.10.0"
+
+[[package]]
+name = "cfa4-lineart"
+version = "0.10.0"
+dependencies = [
+ "serde_json",
+]
 
 [[package]]
 name = "cfa4-live"
@@ -2375,6 +2534,7 @@ dependencies = [
  "cfa4-adpcm",
  "cfa4-auro",
  "cfa4-color",
+ "cfa4-crypt",
  "cfa4-dng",
  "cfa4-frame",
  "cfa4-heif",
@@ -2394,6 +2554,20 @@ dependencies = [
  "rayon",
  "roxmltree",
  "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-media-ops"
+version = "0.10.0"
+dependencies = [
+ "cfa4-sandbox",
+ "chrono",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
@@ -2559,9 +2733,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-pack"
+version = "0.10.0"
+dependencies = [
+ "sha2",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
 name = "cfa4-pgs"
 version = "0.10.0"
 dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-pkg-validate"
+version = "0.10.0"
+dependencies = [
+ "blake3",
+ "cfa4-dcp-validate",
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
@@ -2651,6 +2846,7 @@ dependencies = [
  "cfa4-h264enc",
  "cfa4-isobmff",
  "cfa4-media",
+ "cfa4-mxf",
  "cfa4-testkit",
  "cfa4-time",
  "png",
@@ -2749,6 +2945,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-captions",
  "cfa4-color",
+ "cfa4-face",
  "cfa4-frame",
  "cfa4-geom",
  "cfa4-h264",
@@ -2823,6 +3020,7 @@ dependencies = [
 name = "cfa4-sfx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-time",
  "serde",
  "serde_json",
  "sha2",
@@ -2911,6 +3109,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audit",
  "cfa4-captions",
+ "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",
  "cfa4-route",
@@ -2946,10 +3145,14 @@ name = "cfa4-surface"
 version = "0.10.0"
 dependencies = [
  "alsa",
+ "base64 0.22.1",
+ "cfa4-alsa-announce",
+ "cfa4-surface-adapters",
  "cfa4-surface-model",
  "rustix 1.1.6",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -2961,6 +3164,7 @@ dependencies = [
  "futures-lite",
  "image",
  "mirajazz",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2",
@@ -3078,6 +3282,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-texture-backend"
+version = "0.10.0"
+dependencies = [
+ "cfa4-texture-model",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-texture-model"
+version = "0.10.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-theora"
 version = "0.10.0"
 dependencies = [
@@ -3099,6 +3323,15 @@ version = "0.10.0"
 dependencies = [
  "proptest",
  "serde",
+]
+
+[[package]]
+name = "cfa4-tlx"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3205,6 +3438,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-usd-import"
+version = "0.10.0"
+dependencies = [
+ "cfa4-model3d",
+ "cfa4-usd-probe",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-usd-probe"
 version = "0.10.0"
 dependencies = [
@@ -3239,7 +3482,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-matroska",
  "cfa4-testkit",
- "miniz_oxide 0.8.9",
+ "miniz_oxide 0.9.1",
  "thiserror 2.0.21",
 ]
 
@@ -3329,13 +3572,12 @@ dependencies = [
 
 [[package]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "iana-time-zone",
  "num-traits",
- "serde",
  "windows-link 0.2.1",
 ]
 
@@ -3345,6 +3587,7 @@ version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
 dependencies = [
+ "block-buffer",
  "crypto-common",
  "inout",
 ]
@@ -3460,9 +3703,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
 name = "constant_time_eq"
-version = "0.6.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9eb6feb175df65d0a3ccd3e73484e940d0ac664e8034f0519fd49a93db3071d9"
+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
 dependencies = [
  "rustversion",
 ]
@@ -3657,6 +3900,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
 dependencies = [
+ "getrandom 0.4.3",
  "hybrid-array",
  "rand_core 0.10.1",
 ]
@@ -3669,6 +3913,15 @@ checksum = "3633a51a39c69ebbaa4feaa694bd83d241e4093901c84a0963b19d9bb3f0cf8f"
 dependencies = [
  "crypto-bigint",
  "rand_core 0.10.1",
+]
+
+[[package]]
+name = "ctr"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
+dependencies = [
+ "cipher",
 ]
 
 [[package]]
@@ -4807,6 +5060,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ghash"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
+dependencies = [
+ "polyval",
+]
+
+[[package]]
 name = "gif"
 version = "0.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5599,9 +5861,9 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "jiff"
-version = "1.0.1"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed5d126d72eb017f10b302e73bdeca446bea405ee449af4d9e7866d6b082d83e"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
 dependencies = [
  "jiff-core",
  "jiff-static",
@@ -5614,18 +5876,18 @@ dependencies = [
 
 [[package]]
 name = "jiff-core"
-version = "1.0.1"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6b46a105a9874634dd96231021526bf24ca04955a5998c59a9c7666e634b7b8"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
 dependencies = [
  "log",
 ]
 
 [[package]]
 name = "jiff-static"
-version = "1.0.1"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0127e9bde3c6130d6169e7d8d68676e4be69c4bf7573c308b6f960a5089c428"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
 dependencies = [
  "jiff-core",
  "proc-macro2",
@@ -6915,6 +7177,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "password-hash"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aab41826031698d6ffcd9cff78ef56ef998e39dc7e5067cdfebe373842d4723b"
+dependencies = [
+ "getrandom 0.4.3",
+ "phc",
+]
+
+[[package]]
 name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6959,6 +7231,17 @@ name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+
+[[package]]
+name = "phc"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "44dc769b75f93afdddd8c7fa12d685292ddeff1e66f7f0f3a234cf1818afe892"
+dependencies = [
+ "base64ct",
+ "ctutils",
+ "getrandom 0.4.3",
+]
 
 [[package]]
 name = "phf"
@@ -7160,6 +7443,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "50596ddc09eb5ad5f75cacd40209568e66df71baf86e1499a0e99c4cff12a5a6"
 dependencies = [
  "arrayvec",
+]
+
+[[package]]
+name = "polyval"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0fa31d631f2b2cb2a544d0aa321ce847a94764d701ca2becc411138b93d49cd"
+dependencies = [
+ "cpubits",
+ "cpufeatures",
+ "universal-hash",
 ]
 
 [[package]]
@@ -7810,15 +8104,16 @@ dependencies = [
 
 [[package]]
 name = "rmcp"
-version = "3.9.0"
+version = "3.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d24a7e92f4bcaa36b97fa93c4fa7ca8f3e669eced949345b3462dba333c7f909"
+checksum = "3649431065fbd379791432dfdf5568c27223f07b1ee12f3f911242c8766f2fe7"
 dependencies = [
- "chrono",
  "futures",
  "indexmap",
+ "jiff",
  "libc",
  "pastey 0.2.3",
+ "percent-encoding",
  "pin-project-lite",
  "rmcp-macros",
  "schemars",
@@ -7829,14 +8124,16 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "unicode-general-category",
+ "unicode-normalization",
  "uuid",
 ]
 
 [[package]]
 name = "rmcp-macros"
-version = "3.9.0"
+version = "3.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3140f24a766f80f9ec1607bde85680959a69b83d46fa9ce87dadab7e67ab029"
+checksum = "2db4246be2b9c4c8bfd529716053cdd6de80d682c3b0a9bd5624d74022d05d7b"
 dependencies = [
  "darling 0.24.1",
  "proc-macro2",
@@ -7847,9 +8144,9 @@ dependencies = [
 
 [[package]]
 name = "roxmltree"
-version = "0.21.2"
+version = "0.21.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
+checksum = "4a9cd7b33b8883867a277a43930e18c9ba8a6e0c4950fddc95e4bab50609787a"
 dependencies = [
  "memchr",
 ]
@@ -7970,9 +8267,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.48"
+version = "0.23.49"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
  "log",
  "once_cell",
@@ -8119,7 +8416,6 @@ version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab508826f74a77ca9d5aba6ff19b522583ee3eaf28a19384ff3d0e5835fadf6e"
 dependencies = [
- "chrono",
  "dyn-clone",
  "ref-cast",
  "schemars_derive",
@@ -9049,9 +9345,9 @@ dependencies = [
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
 dependencies = [
  "bytes",
  "libc",
@@ -9480,6 +9776,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39ec24b3121d976906ece63c9daad25b85969647682eee313cb5779fdd69e14e"
 
 [[package]]
+name = "universal-hash"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96"
+dependencies = [
+ "crypto-common",
+ "ctutils",
+]
+
+[[package]]
 name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9487,9 +9793,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "ureq"
-version = "3.5.2"
+version = "3.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
+checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
 dependencies = [
  "base64 0.23.1",
  "log",
@@ -10862,6 +11168,7 @@ checksum = "07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
+ "flate2",
  "getrandom 0.4.3",
  "indexmap",
  "libc",
@@ -10870,6 +11177,7 @@ dependencies = [
  "typed-path",
  "windows-sys 0.61.2",
  "zeroize",
+ "zopfli",
 ]
 
 [[package]]
@@ -10883,6 +11191,18 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[package]]
+name = "zopfli"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11"
+dependencies = [
+ "bumpalo",
+ "crc32fast",
+ "log",
+ "simd-adler32",
+]
 
 [[package]]
 name = "zune-core"

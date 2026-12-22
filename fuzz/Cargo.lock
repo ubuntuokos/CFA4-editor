@@ -154,6 +154,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-anc"
+version = "0.10.0"
+dependencies = [
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-ape"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-approval"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-apv"
 version = "0.10.0"
 dependencies = [
@@ -213,6 +237,13 @@ name = "cfa4-bitstream"
 version = "0.10.0"
 
 [[package]]
+name = "cfa4-bluray"
+version = "0.10.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-canopus"
 version = "0.10.0"
 dependencies = [
@@ -256,6 +287,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-cinema-pkg"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "roxmltree",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-cinepak"
 version = "0.10.0"
 dependencies = [
@@ -266,6 +310,7 @@ dependencies = [
 name = "cfa4-color"
 version = "0.10.0"
 dependencies = [
+ "roxmltree",
  "serde",
 ]
 
@@ -400,6 +445,8 @@ dependencies = [
  "cfa4-adx",
  "cfa4-amr",
  "cfa4-amv",
+ "cfa4-anc",
+ "cfa4-ape",
  "cfa4-apv",
  "cfa4-auro",
  "cfa4-av1",
@@ -408,12 +455,14 @@ dependencies = [
  "cfa4-avs2",
  "cfa4-avs3",
  "cfa4-bink",
+ "cfa4-bluray",
  "cfa4-canopus",
  "cfa4-captions",
  "cfa4-cavs",
  "cfa4-cfb",
  "cfa4-cfx",
  "cfa4-cineform",
+ "cfa4-cinema-pkg",
  "cfa4-cinepak",
  "cfa4-credits",
  "cfa4-dcp",
@@ -492,6 +541,7 @@ dependencies = [
  "cfa4-vp8",
  "cfa4-vp9",
  "cfa4-vvc",
+ "cfa4-wavpack",
  "cfa4-yamaha-oki",
  "libfuzzer-sys",
 ]
@@ -857,6 +907,7 @@ dependencies = [
 name = "cfa4-recipe"
 version = "0.10.0"
 dependencies = [
+ "cfa4-approval",
  "cfa4-time",
  "serde",
  "serde_json",
@@ -1025,6 +1076,13 @@ name = "cfa4-vvc"
 version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-wavpack"
+version = "0.10.0"
+dependencies = [
  "thiserror",
 ]
 

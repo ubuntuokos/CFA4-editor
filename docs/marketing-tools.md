@@ -20,7 +20,7 @@ Zones overlay, the spreadsheet picker and the result messages are Qt6 features
 | Social deliverables | File ▸ Export ▸ Social Deliverables… | `export.socialDeliverables` | `crates/engine/src/social.rs` |
 | Check before export | File ▸ Export ▸ Check Before Export…, Markers ▸ Clear Check Markers | `sequence.checkDelivery`, `markers.clearChecks` | `crates/engine/src/delivery_check.rs` |
 | Batch variants | File ▸ Export ▸ Batch Variants from Spreadsheet… | `export.batchVariants` | `crates/engine/src/variants.rs` |
-| Text animators | Graphics and Titles ▸ Text Animator ▸ None / Counter / Typewriter / Word by Word / Scramble | `graphics.textAnimator.*` | `crates/project/src/text_animator.rs` |
+| Text animators | Graphics and Titles ▸ Text Animator ▸ None / Counter / Typewriter / Word by Word / Scramble / Glitch Pop | `graphics.textAnimator.*` | `crates/project/src/text_animator.rs` |
 
 ## Beat markers
 
@@ -114,6 +114,10 @@ stays what was typed and is shown after the animator ends.
   right (a "decode" look). Spaces and line breaks stay in place, so the layout does not move;
   the symbols are a fixed hash of the position and the step, so every scrub shows the same frame.
   Idea from the glitch-effect review (robertdevore/scramble-decode, MIT); the code is our own.
+- **Glitch Pop** keeps the text and makes the whole layer jolt sideways (up to 0.6 font sizes)
+  and skew for single frames, often at first and smaller and rarer towards the end, then still.
+  The jolts are a fixed hash of the layer and the frame step, so scrubbing repeats them
+  (CFA4-SHADERS-001 H6).
 
 Per-character styles stay on their characters. The parameters (`anim`, `anim_duration`,
 `anim_delay`) are in Effect Controls under Text Animator and settable with `graphics.set`.

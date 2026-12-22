@@ -8,6 +8,10 @@
 //! | `quickClip.openInEditor` | leaves quick mode: the same sequence stays open in the full editor's Timeline |
 //! | `quickClip.state` | the quick clip as the quick-mode window shows it (serde, read through the control channel) |
 //! | `quickClip.fitToClip` | fits a narration to a clip's length (F4, [`crate::quick_clip_fit`]) |
+//! | `quickClip.captions`, `quickClip.captionStyle` | the captions step: transcribe and caption in a phone-readable style (F2, [`crate::quick_clip_captions`]) |
+//! | `quickClip.reframeSubject`, `quickClip.splitScreen`, `face.model`, `face.downloadModel` | face-framed Auto Reframe (YuNet) and the split-screen layout (F2, [`crate::quick_clip_reframe`]) |
+//! | `quickClip.suggestClips`, `quickClip.applySuggestion` | candidate stretches for a short video from the transcript, and keeping one of them (F3, [`crate::quick_clip_suggest`]) |
+//! | `quickClip.templateFromReference`, `quickClip.replaceShot` | a reference video's shots and beats as an editable skeleton, and the user's own picture in a shot (F3, [`crate::quick_clip_template`]) |
 //!
 //! There is no own file format: the quick clip is an ordinary sequence of the `.fcproj`, and the
 //! only thing stored is a marker in that sequence's item metadata ([`QUICK_CLIP_KEY`]). At most one
@@ -27,10 +31,10 @@ const MARKED: &str = "1";
 /// The frame of a new, empty quick clip (VISION 7, plan 0.4 §2/1).
 pub const NEW_WIDTH: u32 = 1080;
 pub const NEW_HEIGHT: u32 = 1920;
-/// The step list on the right of the quick-mode window, in order, and whether F1 enables it
-/// (the captions step comes with F2).
-/// The audio step is live since F4's Fit-to-Clip (`quickClip.fitToClip`).
-pub const STEPS: [(&str, bool); 4] = [("trim", true), ("captions", false), ("audio", true), ("export", true)];
+/// The step list on the right of the quick-mode window, in order, and whether it is live.
+/// The audio step is live since F4's Fit-to-Clip (`quickClip.fitToClip`), the captions step since
+/// F2 (`quickClip.captions`).
+pub const STEPS: [(&str, bool); 4] = [("trim", true), ("captions", true), ("audio", true), ("export", true)];
 /// The aspects the quick mode offers, the default first.
 pub const QUICK_ASPECTS: [&str; 4] = ["9:16", "1:1", "4:5", "16:9"];
 /// At most this many files are imported by one `quickClip.newFromMedia` (hostile callers).
@@ -230,6 +234,12 @@ pub fn state_json(s: &Session) -> Value {
         "duration": q.duration().0,
         "clips": clips,
         "narrations": crate::quick_clip_fit::narrations_json(s, q),
+        "captions": crate::quick_clip_captions::captions_json(s, seq, q),
+        "captionStyles": crate::quick_clip_captions::STYLES,
+        "reframeSubject": crate::quick_clip_reframe::subject_of(q),
+        "untranscribed": crate::quick_clip_captions::untranscribed(s, seq, false),
+        "suggestLengths": crate::quick_clip_suggest::LENGTHS,
+        "template": crate::quick_clip_template::template_json(s, seq),
         "active": s.state.active_sequence == Some(seq),
         "steps": steps,
         "aspects": QUICK_ASPECTS,
@@ -281,5 +291,9 @@ pub fn commands() -> Vec<CommandSpec> {
     ]
     .into_iter()
     .chain(crate::quick_clip_fit::commands())
+    .chain(crate::quick_clip_captions::commands())
+    .chain(crate::quick_clip_reframe::commands())
+    .chain(crate::quick_clip_suggest::commands())
+    .chain(crate::quick_clip_template::commands())
     .collect()
 }

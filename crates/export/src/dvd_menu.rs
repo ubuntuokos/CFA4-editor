@@ -26,6 +26,10 @@ pub struct DvdMenu {
     pub back_label: String,
     /// Background colour as `#rrggbb`.
     pub background: String,
+    /// A still image (PNG, JPEG, GIF, BMP, TIFF or WebP) as the background instead of the flat
+    /// colour. It is stretched to the whole 720-wide picture, so give it the disc's display
+    /// aspect (4:3, or 16:9 for a widescreen title). Empty: the flat colour.
+    pub background_image: String,
     /// ISO 639-1 language of the menu (two letters).
     pub language: String,
     /// Also write a chapter menu when the title has more than one chapter.
@@ -41,6 +45,7 @@ impl Default for DvdMenu {
             chapter_label: "Chapter {n}".into(),
             back_label: "Back".into(),
             background: "#102040".into(),
+            background_image: String::new(),
             language: "en".into(),
             chapter_menu: true,
         }
@@ -66,8 +71,70 @@ fn background_ycbcr(s: &str) -> Result<[u8; 3]> {
     Ok([y.round().clamp(16.0, 235.0) as u8, q(cb), q(cr)])
 }
 
+/// Largest background image file and decoded size accepted (a hostile file cannot make us allocate more).
+const MAX_IMAGE_BYTES: u64 = 64 << 20;
+const MAX_IMAGE_SIDE: u32 = 16_384;
+
+/// The image at `path` as 720 x `h` planes (Y, Cb, Cr; BT.601 limited range, 4:2:0).
+fn image_planes(path: &str, h: u32) -> Result<[Vec<u8>; 3]> {
+    let meta = std::fs::metadata(path).map_err(|e| bad(format!("backgroundImage {path:?}: {e}")))?;
+    if !meta.is_file() || meta.len() > MAX_IMAGE_BYTES {
+        return Err(bad(format!("backgroundImage {path:?}: not a file, or larger than {} MiB", MAX_IMAGE_BYTES >> 20)));
+    }
+    let mut reader = image::ImageReader::open(path)
+        .map_err(|e| bad(format!("backgroundImage {path:?}: {e}")))?
+        .with_guessed_format()
+        .map_err(|e| bad(format!("backgroundImage {path:?}: {e}")))?;
+    let mut limits = image::Limits::default();
+    limits.max_image_width = Some(MAX_IMAGE_SIDE);
+    limits.max_image_height = Some(MAX_IMAGE_SIDE);
+    limits.max_alloc = Some(1 << 29);
+    reader.limits(limits);
+    let img = reader.decode().map_err(|e| bad(format!("backgroundImage {path:?}: {e}")))?;
+    let rgb = image::imageops::resize(&img.to_rgb8(), 720, h, image::imageops::FilterType::Lanczos3);
+    let (w, h) = (720usize, h as usize);
+    let mut y = vec![0u8; w * h];
+    let (mut cb, mut cr) = (vec![0u8; (w / 2) * (h / 2)], vec![0u8; (w / 2) * (h / 2)]);
+    let conv = |p: &image::Rgb<u8>| -> (f32, f32, f32) {
+        let (r, g, b) = (f32::from(p.0[0]), f32::from(p.0[1]), f32::from(p.0[2]));
+        (
+            16.0 + (65.481 * r + 128.553 * g + 24.966 * b) / 255.0,
+            128.0 + (-37.797 * r - 74.203 * g + 112.0 * b) / 255.0,
+            128.0 + (112.0 * r - 93.786 * g - 18.214 * b) / 255.0,
+        )
+    };
+    for (i, p) in rgb.pixels().enumerate() {
+        if let Some(o) = y.get_mut(i) {
+            *o = conv(p).0.round().clamp(16.0, 235.0) as u8;
+        }
+    }
+    for cy in 0..h / 2 {
+        for cx in 0..w / 2 {
+            let (mut sb, mut sr) = (0.0f32, 0.0f32);
+            for (dx, dy) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+                let p = rgb.get_pixel((2 * cx + dx) as u32, (2 * cy + dy) as u32);
+                let (_, b, r) = conv(p);
+                sb += b;
+                sr += r;
+            }
+            if let (Some(ob), Some(or)) = (cb.get_mut(cy * (w / 2) + cx), cr.get_mut(cy * (w / 2) + cx)) {
+                *ob = (sb / 4.0).round().clamp(16.0, 240.0) as u8;
+                *or = (sr / 4.0).round().clamp(16.0, 240.0) as u8;
+            }
+        }
+    }
+    Ok([y, cb, cr])
+}
+
 /// A flat 720 x `h` MPEG-2 I picture (sequence header, GOP header, picture).
 fn flat_picture(h: u32, spec: &TitleSetSpec, ycbcr: [u8; 3]) -> Result<Vec<u8>> {
+    let (w, h) = (720usize, h as usize);
+    let planes = [vec![ycbcr[0]; w * h], vec![ycbcr[1]; (w / 2) * (h / 2)], vec![ycbcr[2]; (w / 2) * (h / 2)]];
+    coded_picture(h as u32, spec, &planes)
+}
+
+/// Codes 720 x `h` planes (Y, Cb, Cr) as one MPEG-2 I picture.
+fn coded_picture(h: u32, spec: &TitleSetSpec, planes: &[Vec<u8>; 3]) -> Result<Vec<u8>> {
     let (num, den) = if spec.timing == Timing::Pal { (25, 1) } else { (30_000, 1_001) };
     let mut cfg = Config::new(720, h, num, den);
     cfg.gop = 1;
@@ -77,11 +144,8 @@ fn flat_picture(h: u32, spec: &TitleSetSpec, ycbcr: [u8; 3]) -> Result<Vec<u8>> 
     cfg.aspect = if spec.widescreen { AspectRatio::Dar16x9 } else { AspectRatio::Dar4x3 };
     let enc_err = |e: &dyn std::fmt::Display| ExportError::Encode(format!("DVD menu picture: {e}"));
     let mut enc = Encoder::new(cfg).map_err(|e| enc_err(&e))?;
-    let (w, h) = (720usize, h as usize);
-    let y = vec![ycbcr[0]; w * h];
-    let cb = vec![ycbcr[1]; (w / 2) * (h / 2)];
-    let cr = vec![ycbcr[2]; (w / 2) * (h / 2)];
-    let input = Input { y: &y, cb: &cb, cr: &cr, y_stride: w, c_stride: w / 2 };
+    let w = 720usize;
+    let input = Input { y: &planes[0], cb: &planes[1], cr: &planes[2], y_stride: w, c_stride: w / 2 };
     let mut packets = enc.encode(&input).map_err(|e| enc_err(&e))?;
     packets.extend(enc.flush().map_err(|e| enc_err(&e))?);
     let data: Vec<u8> = packets.into_iter().flat_map(|p| p.data).collect();
@@ -176,7 +240,11 @@ pub fn build(menu: &DvdMenu, spec: &TitleSetSpec) -> Result<DiscMenus> {
         _ => return Err(bad(format!("language {:?}: two letters, for example en", menu.language))),
     };
     let h: u32 = if spec.timing == Timing::Pal { 576 } else { 480 };
-    let picture = flat_picture(h, spec, background_ycbcr(&menu.background)?)?;
+    let picture = if menu.background_image.trim().is_empty() {
+        flat_picture(h, spec, background_ycbcr(&menu.background)?)?
+    } else {
+        coded_picture(h, spec, &image_planes(menu.background_image.trim(), h)?)?
+    };
     let chapters = spec.chapters.len();
     let with_chapters = menu.chapter_menu && chapters > 1;
     if with_chapters && chapters > MAX_MENU_CHAPTERS {
@@ -213,7 +281,14 @@ mod tests {
     use super::*;
 
     fn spec(chapters: usize) -> TitleSetSpec {
-        TitleSetSpec { timing: Timing::Pal, widescreen: false, width: 720, audio: Vec::new(), chapters: (0..chapters as u64).map(|c| c * 90_000).collect() }
+        TitleSetSpec {
+            timing: Timing::Pal,
+            widescreen: false,
+            width: 720,
+            audio: Vec::new(),
+            subtitles: Vec::new(),
+            chapters: (0..chapters as u64).map(|c| c * 90_000).collect(),
+        }
     }
 
     #[test]
@@ -271,5 +346,58 @@ mod tests {
         assert!(!m.chapter_menu);
         assert_eq!(m.play_label, "Play");
         assert_eq!(serde_json::from_str::<DvdMenu>(&serde_json::to_string(&m).unwrap()).unwrap(), m);
+    }
+
+    fn two_colour_png(name: &str) -> String {
+        let dir = std::env::temp_dir().join(format!("cfa4-dvdmenu-bg-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join(name);
+        let img = image::RgbImage::from_fn(64, 48, |x, _| if x < 32 { image::Rgb([220, 20, 20]) } else { image::Rgb([20, 20, 220]) });
+        img.save(&path).unwrap();
+        path.to_string_lossy().into_owned()
+    }
+
+    #[test]
+    fn an_image_becomes_the_background_picture() {
+        let png = two_colour_png("rb.png");
+        let [y, cb, cr] = image_planes(&png, 576).unwrap();
+        assert_eq!((y.len(), cb.len(), cr.len()), (720 * 576, 360 * 288, 360 * 288));
+        let (l, r) = (100 + 100 * 720, 600 + 100 * 720);
+        assert!(y[l] > 16 && y[l] < 235 && y[l] != y[r], "red and blue differ in luma");
+        let (lc, rc) = (50 + 50 * 360, 300 + 50 * 360);
+        assert!(cr[lc] > 128 && cr[rc] < 128, "red leans to Cr, blue away from it");
+        assert!(cb[rc] > 128 && cb[lc] < 128, "blue leans to Cb");
+        let flat = build(&DvdMenu::default(), &spec(1)).unwrap();
+        let with = build(&DvdMenu { background_image: png.clone(), ..Default::default() }, &spec(1)).unwrap();
+        assert_eq!(&with.main.picture[..4], &[0, 0, 1, 0xB3]);
+        assert_ne!(with.main.picture, flat.main.picture);
+        // ffmpeg as the oracle: the coded picture decodes to a red left and a blue right
+        let Ok(ff) = std::process::Command::new("ffmpeg").arg("-version").output() else { return };
+        let _ = ff;
+        let m2v = std::path::Path::new(&png).with_extension("m2v");
+        std::fs::write(&m2v, &with.main.picture).unwrap();
+        let out = std::process::Command::new("ffmpeg")
+            .args(["-v", "error", "-y", "-nostdin", "-i"])
+            .arg(&m2v)
+            .args(["-frames:v", "1", "-vf", "scale=720:576", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let px = |x: usize, y: usize| &out.stdout[(y * 720 + x) * 3..(y * 720 + x) * 3 + 3];
+        let (a, b) = (px(100, 100), px(600, 100));
+        assert!(a[0] > 150 && a[2] < 90, "left is red: {a:?}");
+        assert!(b[2] > 150 && b[0] < 90, "right is blue: {b:?}");
+    }
+
+    #[test]
+    fn a_missing_oversized_or_non_image_background_is_refused_by_name() {
+        let err = |p: &str| build(&DvdMenu { background_image: p.into(), ..Default::default() }, &spec(1)).unwrap_err().to_string();
+        assert!(err("/does/not/exist.png").contains("backgroundImage"));
+        let dir = std::env::temp_dir().join(format!("cfa4-dvdmenu-bg-bad-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let junk = dir.join("junk.png");
+        std::fs::write(&junk, b"not an image").unwrap();
+        assert!(err(&junk.to_string_lossy()).contains("backgroundImage"));
+        assert!(err(&dir.to_string_lossy()).contains("backgroundImage"), "a folder");
     }
 }

@@ -1,0 +1,231 @@
+# CFA4-DEV-AI-ORCHESTRATION-001, F2 / WP3 (TC-03): requirement and SPEC graph.
+#
+# Like `../rules.toml`, this file holds REFERENCES only: a requirement is an id, the source file and the anchor
+# text it comes from, and links to modules, plans, rules and issues. The requirement text stays in its source.
+# `SPEC.md` is the readable view, generated from this file (`python -m cfa4_devtools.spec_graph --write`).
+# `python/tests/test_spec_graph_parity.py` checks the graph against the repository.
+#
+# First round (F2 plan WP3): requirements of VISION.md, AGENTS.md and the AI-orchestration plans only.
+# More plans join step by step, each with its own owner approval. This is not the ThinkRail format
+# (ThinkRail is paused, FINAL 1.2 D-C2); the ids and the graph carry over if it returns.
+#
+# Fields of a [[requirement]]:
+#   id            CFA4-REQ-NNN, unique and stable: never reuse or renumber.
+#   title         short name, for people.
+#   source        repository file the requirement is written in.
+#   anchor        text that must occur in `source` (whitespace-insensitive).
+#   kind          "principle" (VISION), "rule" (AGENTS) or "plan" (an approved plan).
+#   modules       repository paths (crates, packages, files) that carry it; each must exist. May be empty.
+#   plans         `docs/plans/` files or ADRs that detail it; each must exist.
+#   rules         ids from `../rules.toml` that enforce or state it; each must exist.
+#   issues        GitHub issue/PR numbers of the work (format checked only; the test is offline).
+#   status        "active", "planned" (approved, not built yet) or "conflict" (the test fails while one is open).
+#   conflicts_with / resolution   ids of a clashing requirement, and how the clash was settled (both required).
+#   note          optional, for people.
+
+schema_version = 1
+
+# Plans in the introduced scope: each must be named by at least one requirement's `plans`.
+scope_plans = [
+  "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md",
+  "docs/plans/CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md",
+]
+
+# ---------------------------------------------------------------- VISION.md
+
+[[requirement]]
+id = "CFA4-REQ-001"
+title = "Qt6 GUI first; Rust engine underneath; egui frozen"
+source = "VISION.md"
+anchor = "**Qt6-felület az első prioritás.**"
+kind = "principle"
+modules = ["python/cfa4_qt", "crates/engine"]
+plans = ["docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md"]
+rules = ["CFA4-RULE-016"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-002"
+title = "Own Rust engine is the base; FFmpeg and GStreamer only through the router"
+source = "VISION.md"
+anchor = "A **saját Rust-motor az alap**"
+kind = "principle"
+modules = ["crates/route", "crates/gstreamer", "crates/ffmpeg"]
+plans = ["docs/adr/ADR-0005-media-backends.md", "docs/adr/ADR-0002-gstreamer-backend.md"]
+rules = ["CFA4-RULE-008"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-003"
+title = "Runs on every graphical Ubuntu variant (now 26.04 LTS, AMD64)"
+source = "VISION.md"
+anchor = "**Minden grafikus Ubuntu-változaton fusson**"
+kind = "principle"
+rules = ["CFA4-RULE-002"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-004"
+title = "AI is local by default; user data does not leave the machine"
+source = "VISION.md"
+anchor = "**Az MI alapvetően helyi**"
+kind = "principle"
+status = "active"
+note = "The models and their ADRs live in the CFA4-AI_modules repository; no module path here on purpose."
+
+[[requirement]]
+id = "CFA4-REQ-005"
+title = "GPU vendor neutrality, always a CPU fallback for media"
+source = "VISION.md"
+anchor = "**Gyártófüggetlen gyorsítás.**"
+kind = "principle"
+modules = ["crates/gpu"]
+rules = ["CFA4-RULE-015"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-006"
+title = "Evidence, not claims: a feature is done only when a test or a real measurement shows it"
+source = "VISION.md"
+anchor = "**Bizonyíték, nem állítás.**"
+kind = "principle"
+rules = ["CFA4-RULE-013", "CFA4-RULE-034"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-007"
+title = "Every plan lives on main"
+source = "VISION.md"
+anchor = "**Minden terv a `main` ágon él.**"
+kind = "principle"
+plans = ["docs/plans/README.md"]
+rules = ["CFA4-RULE-026", "CFA4-RULE-027", "CFA4-RULE-036"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-008"
+title = "Separately launchable parts, one CFA4 (one engine, data model, commands)"
+source = "VISION.md"
+anchor = "**Külön is indítható részek, egy CFA4**"
+kind = "principle"
+status = "active"
+
+# ---------------------------------------------------------------- AGENTS.md
+
+[[requirement]]
+id = "CFA4-REQ-009"
+title = "Never crash: errors are values, the UI keeps running"
+source = "AGENTS.md"
+anchor = "## 2. Soha ne omoljon össze"
+kind = "rule"
+plans = ["docs/rules/never-crash.md"]
+rules = ["CFA4-RULE-001"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-010"
+title = "Licence: GPL-3.0-or-later, no closed or incompatible code, no upstream brand"
+source = "AGENTS.md"
+anchor = "## 3. Licenc"
+kind = "rule"
+plans = ["docs/licensing.md"]
+rules = ["CFA4-RULE-004", "CFA4-RULE-005"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-011"
+title = "Assets: no Adobe assets, open licence and attribution for every asset"
+source = "AGENTS.md"
+anchor = "## 4. Assetek"
+kind = "rule"
+plans = ["docs/rules/assets.md"]
+rules = ["CFA4-RULE-006", "CFA4-RULE-007"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-012"
+title = "Layering, exact time (Tick) and chrono for calendar time"
+source = "AGENTS.md"
+anchor = "**R5.9**"
+kind = "rule"
+modules = ["crates/time"]
+rules = ["CFA4-RULE-009", "CFA4-RULE-010", "CFA4-RULE-011"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-013"
+title = "Session, branch and PR discipline; only the merge host merges to main"
+source = "AGENTS.md"
+anchor = "## 1. Munkamenet, ág, PR"
+kind = "rule"
+plans = ["docs/coordination.md"]
+rules = ["CFA4-RULE-017", "CFA4-RULE-018", "CFA4-RULE-019", "CFA4-RULE-020", "CFA4-RULE-024", "CFA4-RULE-032"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-014"
+title = "Quality gates and CI before every commit"
+source = "AGENTS.md"
+anchor = "## 6. Minőségi kapuk és CI"
+kind = "rule"
+rules = ["CFA4-RULE-003", "CFA4-RULE-013"]
+status = "active"
+
+# ---------------------------------------------------------------- AI-ORCHESTRATION plans
+
+[[requirement]]
+id = "CFA4-REQ-015"
+title = "TC-01: one agent rule register, checked in CI"
+source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+anchor = "WP2 – Szabályjegyzék + paritásteszt (TC-01)"
+kind = "plan"
+modules = ["docs/development/ai-orchestration/rules.toml", "python/tests/test_agent_rules_parity.py"]
+plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md", "docs/plans/CFA4-AI-ORCHESTRATION-F2-WP0-leltar.md"]
+issues = [1925, 1926]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-016"
+title = "TC-03: requirement and SPEC graph without dangling references"
+source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+anchor = "WP3 – Követelmény- és SPEC-gráf (TC-03)"
+kind = "plan"
+modules = [
+  "docs/development/ai-orchestration/spec/requirements.toml",
+  "docs/development/ai-orchestration/spec/SPEC.md",
+  "python/cfa4_devtools/spec_graph.py",
+  "python/tests/test_spec_graph_parity.py",
+]
+plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-017"
+title = "TC-02: one session, one container, one branch, at most one open PR"
+source = "docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md"
+anchor = "### D-C3 – TC-02 Workspace Coordinator"
+kind = "plan"
+plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+rules = ["CFA4-RULE-032", "CFA4-RULE-031"]
+issues = [336]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-018"
+title = "AIQT 1.0.6 application profile (taken / skipped, with reasons)"
+source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+anchor = "WP1 – CFA4-AIQT-PROFILE-001"
+kind = "plan"
+modules = ["docs/development/ai-orchestration/CFA4-AIQT-PROFILE-001.md"]
+plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+status = "active"
+
+[[requirement]]
+id = "CFA4-REQ-019"
+title = "Execution-level enforcement of the prohibitions (hooks, permissions)"
+source = "docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"
+anchor = "WP4 – Végrehajtási szintű érvényesítés"
+kind = "plan"
+plans = ["docs/plans/CFA4-AI-ORCHESTRATION-F2-001.md"]
+status = "planned"
+note = "Needs a separate owner approval (D-F2-3) to change .claude/settings.json; until then the prohibitions stay at text/ci level."

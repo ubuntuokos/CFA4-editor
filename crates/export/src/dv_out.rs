@@ -6,6 +6,12 @@
 //! 16-bit PCM at 48 kHz, what [`normalize`] asks the mixer for) goes into the audio blocks of
 //! the frames themselves, as a camcorder records it.
 //!
+//! A path ending in `.avi` writes an AVI (AVI-W2, `cfa4_avi::Writer`): type 2 by default (a video
+//! stream of DIF frames, `dvsd` or `dv25`, and the sound as a PCM stream, one chunk of exactly the
+//! frame's DV audio samples after each frame), or type 1 with [`ExportSettings::dv_avi_type`] = 1
+//! (one `iavs` stream of whole DIF frames with the sound in their audio blocks, a `DVINFO`
+//! `strf`).
+//!
 //! DV fixes the picture: 720 × 480 at 29.97 frames/s (4:1:1) or 720 × 576 at 25 frames/s
 //! (4:2:0, or 4:1:1 for DVCPRO 25), 4:3 or 16:9 (from [`ExportSettings::pixel_aspect`]).
 
@@ -36,10 +42,36 @@ pub(crate) fn dv_system(w: u32, h: u32, rate: FrameRate) -> Result<System> {
     }
 }
 
-/// Whether an export writes a raw DIF stream (a DV export to a `.dv` or `.dif` path).
+/// How a DV export holds its DIF frames, when it is not a QuickTime movie.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Container {
+    /// A raw DIF stream (`.dv`, `.dif`), the sound in the frames.
+    Raw,
+    /// AVI type 2: a video stream of DIF frames and a PCM stream.
+    AviType2,
+    /// AVI type 1: one `iavs` stream of DIF frames, the sound in the frames.
+    AviType1,
+}
+
+/// The frame-stream container of a DV export, by its path (`.dv`, `.dif` or `.avi`) and
+/// [`ExportSettings::dv_avi_type`]; `None` for the QuickTime movie.
+pub(crate) fn container(s: &ExportSettings) -> Option<Container> {
+    if s.format != Format::Dv {
+        return None;
+    }
+    let ext = std::path::Path::new(&s.path).extension().and_then(|e| e.to_str())?.to_ascii_lowercase();
+    match ext.as_str() {
+        "dv" | "dif" => Some(Container::Raw),
+        "avi" if s.dv_avi_type == 1 => Some(Container::AviType1),
+        "avi" => Some(Container::AviType2),
+        _ => None,
+    }
+}
+
+/// Whether an export writes DIF frames itself (a DV export to a `.dv`, `.dif` or `.avi` path)
+/// rather than handing them to the QuickTime muxer.
 pub(crate) fn raw_dv(s: &ExportSettings) -> bool {
-    s.format == Format::Dv
-        && std::path::Path::new(&s.path).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("dv") || e.eq_ignore_ascii_case("dif"))
+    container(s).is_some()
 }
 
 /// The settings of a raw DV export: its frames carry two channels of 16-bit PCM at 48 kHz.
@@ -55,7 +87,12 @@ pub(crate) fn normalize(s: &ExportSettings) -> ExportSettings {
 /// The writer of a raw DIF stream: holds each encoded frame until the mixer delivered the sound it
 /// carries, then fills in its audio blocks.
 pub(crate) struct DvRawMux {
-    out: Out,
+    /// The sink until the first frame; an AVI writer takes it then (its `DVINFO` needs a frame).
+    out: Option<Out>,
+    avi: Option<cfa4_avi::Writer<Out>>,
+    container: Container,
+    frame_w: u32,
+    frame_h: u32,
     system: System,
     config: EncoderConfig,
     frames: VecDeque<Vec<u8>>,
@@ -70,10 +107,14 @@ pub(crate) struct DvRawMux {
 impl DvRawMux {
     pub(crate) fn new(s: &ExportSettings, w: u32, h: u32, rate: FrameRate, sound: bool, timecode: (i64, bool)) -> Result<Self> {
         let system = dv_system(w, h, rate)?;
+        let container = container(s).ok_or_else(|| ExportError::Unsupported("a DV frame stream goes to a .dv, .dif or .avi path".into()))?;
+        if s.dv_avi_type > 2 {
+            return Err(ExportError::Unsupported(format!("DV in AVI is type 1 or 2, not {}", s.dv_avi_type)));
+        }
         let config = EncoderConfig { system, format: dv_profile(&s.dv_profile), aspect: Aspect::Ratio4x3 };
         let (frames, audio) = (VecDeque::new(), [VecDeque::new(), VecDeque::new()]);
         let timecode = (timecode.0, timecode.1 && rate.supports_drop_frame());
-        Ok(Self { out: Out::create(s)?, system, config, frames, audio, sound, index: 0, timecode, rate })
+        Ok(Self { out: Some(Out::create(s)?), avi: None, container, frame_w: w, frame_h: h, system, config, frames, audio, sound, index: 0, timecode, rate })
     }
 
     /// The time code of the next frame to write (wrapping at 24 hours).
@@ -110,23 +151,142 @@ impl DvRawMux {
             }
             let tc = self.timecode();
             let Some(mut frame) = self.frames.pop_front() else { break };
+            let mut pcm = None;
             if self.sound {
                 let take = |q: &mut VecDeque<i16>| q.drain(..n.min(q.len())).collect::<Vec<_>>();
                 let (l, r) = (take(&mut self.audio[0]), take(&mut self.audio[1]));
-                cfa4_dv::put_audio(&mut frame, self.system, n, [&l, &r]);
+                if self.container == Container::AviType2 {
+                    // the sound is a stream of its own: the frame keeps its silent audio blocks
+                    let mut bytes = Vec::with_capacity(n * 4);
+                    for k in 0..n {
+                        bytes.extend_from_slice(&l.get(k).copied().unwrap_or(0).to_le_bytes());
+                        bytes.extend_from_slice(&r.get(k).copied().unwrap_or(0).to_le_bytes());
+                    }
+                    pcm = Some(bytes);
+                } else {
+                    cfa4_dv::put_audio(&mut frame, self.system, n, [&l, &r]);
+                }
             }
             cfa4_dv::put_timecode(&mut frame, self.system, tc);
-            self.out.write_all(&frame).map_err(|e| ExportError::Io(e.to_string()))?;
+            self.write_frame(&frame, pcm.as_deref())?;
             self.index += 1;
         }
         Ok(())
     }
 
+    fn write_frame(&mut self, frame: &[u8], pcm: Option<&[u8]>) -> Result<()> {
+        if self.container == Container::Raw {
+            let out = self.out.as_mut().ok_or_else(|| ExportError::Io("internal: the DV output was already closed".into()))?;
+            return out.write_all(frame).map_err(|e| ExportError::Io(e.to_string()));
+        }
+        let w = self.avi_writer(Some(frame))?;
+        w.write_chunk(0, frame, true).map_err(avi_err)?;
+        if let Some(p) = pcm {
+            w.write_chunk(1, p, true).map_err(avi_err)?;
+        }
+        Ok(())
+    }
+
+    /// The AVI writer, created at the first frame (or, for a file without frames, at the end).
+    fn avi_writer(&mut self, first: Option<&[u8]>) -> Result<&mut cfa4_avi::Writer<Out>> {
+        if self.avi.is_none() {
+            let out = self.out.take().ok_or_else(|| ExportError::Io("internal: the DV output was already closed".into()))?;
+            let (main, streams) = avi_streams(self.container, self.system, self.config.format, self.rate, self.sound, (self.frame_w, self.frame_h), first);
+            self.avi = Some(cfa4_avi::Writer::new(out, main, streams).map_err(avi_err)?);
+        }
+        self.avi.as_mut().ok_or_else(|| ExportError::Io("internal: no AVI writer".into()))
+    }
+
     /// Write the frames still held; returns the file size.
     pub(crate) fn finish(mut self, s: &ExportSettings) -> Result<u64> {
         self.drain(true)?;
-        self.out.finish(s)
+        if self.container != Container::Raw {
+            self.avi_writer(None)?;
+        }
+        let out = match self.avi.take() {
+            Some(w) => w.finish().map_err(avi_err)?,
+            None => self.out.take().ok_or_else(|| ExportError::Io("internal: the DV output was already closed".into()))?,
+        };
+        out.finish(s)
     }
+}
+
+fn avi_err(e: cfa4_avi::Error) -> ExportError {
+    ExportError::Io(e.to_string())
+}
+
+/// The streams of a DV AVI. A type-1 file's `strf` is a `DVINFO`, taken from the packs of the
+/// first frame.
+fn avi_streams(
+    container: Container,
+    system: System,
+    format: DvFormat,
+    rate: FrameRate,
+    sound: bool,
+    (w, h): (u32, u32),
+    first: Option<&[u8]>,
+) -> (cfa4_avi::MainConfig, Vec<cfa4_avi::StreamConfig>) {
+    let (num, den) = (u32::try_from(rate.num).unwrap_or(1).max(1), u32::try_from(rate.den).unwrap_or(1).max(1));
+    let main = cfa4_avi::MainConfig {
+        micro_sec_per_frame: u32::try_from((1_000_000u64 * u64::from(den) + u64::from(num) / 2) / u64::from(num)).unwrap_or(0),
+        width: w,
+        height: h,
+    };
+    let handler = if format == DvFormat::Dvcpro25 { *b"dv25" } else { *b"dvsd" };
+    let mut streams = Vec::new();
+    if container == Container::AviType1 {
+        // type 1 is `dvsd` for every DV flavour (ffmpeg's demuxer refuses `dv25` in an `iavs` stream)
+        streams.push(cfa4_avi::StreamConfig::other(*b"iavs", *b"dvsd", num, den, dvinfo(first), *b"__"));
+    } else {
+        let size_image = match system {
+            System::Lines525 => 120_000,
+            System::Lines625 => 144_000,
+        };
+        let info = cfa4_avi::BitmapInfo { width: w as i32, height: h as i32, bit_count: 24, compression: handler, size_image, extra: Vec::new() };
+        streams.push(cfa4_avi::StreamConfig::video(handler, num, den, &info));
+        if sound {
+            streams.push(cfa4_avi::StreamConfig::audio(&cfa4_avi::WaveFormat {
+                format_tag: 1,
+                channels: 2,
+                sample_rate: 48_000,
+                avg_bytes_per_sec: 192_000,
+                block_align: 4,
+                bits_per_sample: 16,
+                extra: Vec::new(),
+            }));
+        }
+    }
+    (main, streams)
+}
+
+/// A `DVINFO` (32 bytes): the audio source and control packs (`0x50`, `0x51`) and the video
+/// source and control packs (`0x60`, `0x61`) of the first frame, four data bytes each, at
+/// offsets 0, 4, 16 and 20. The second audio channel pair and the reserved words stay zero.
+fn dvinfo(first: Option<&[u8]>) -> Vec<u8> {
+    let mut v = vec![0u8; 32];
+    let Some(frame) = first else { return v };
+    let mut found = [false; 4];
+    for block in frame.chunks_exact(80) {
+        // section type: 2 = VAUX, 3 = audio; the packs start after the 3-byte block id
+        if !matches!(block[0] >> 5, 2 | 3) {
+            continue;
+        }
+        for pack in block[3..78].chunks_exact(5) {
+            let slot = match pack[0] {
+                0x50 => 0,
+                0x51 => 1,
+                0x60 => 2,
+                0x61 => 3,
+                _ => continue,
+            };
+            if !found[slot] {
+                found[slot] = true;
+                let at = [0usize, 4, 16, 20][slot];
+                v[at..at + 4].copy_from_slice(&pack[1..5]);
+            }
+        }
+    }
+    v
 }
 
 struct DvEncoder {
@@ -321,6 +481,78 @@ mod tests {
                     .unwrap();
                 let txt = String::from_utf8_lossy(&out.stdout).into_owned();
                 assert!(txt.contains("dvvideo") && txt.contains("pcm_s16le,48000,2"), "{path}: ffprobe says {txt}");
+            }
+        }
+    }
+
+    /// A sequence exported as DV in AVI, type 2 (video and PCM streams) and type 1 (`iavs`): read
+    /// back by CFA4 (picture, sound, time code) and by ffprobe.
+    #[test]
+    fn exports_avi_dv() {
+        use crate::{AudioSettings, Progress, export};
+        use cfa4_media::FrameRequest;
+        use cfa4_time::{TICKS_PER_SECOND, Tick};
+        for avi_type in [2u8, 1] {
+            for (size, rate) in [((720, 576), FrameRate::new(25, 1)), ((720, 480), FrameRate::new(30000, 1001))] {
+                for profile in ["dv", "dvcpro"] {
+                    let (p, seq, m) = crate::tests::project();
+                    let dir = std::env::temp_dir().join(format!("fc-export-dvavi-{}", std::process::id()));
+                    std::fs::create_dir_all(&dir).unwrap();
+                    let path = dir.join(format!("t{avi_type}-{}-{profile}.avi", size.1)).to_string_lossy().to_string();
+                    let s = ExportSettings {
+                        format: Format::Dv,
+                        path: path.clone(),
+                        frame_size: Some(size),
+                        frame_rate: Some(rate),
+                        dv_profile: profile.into(),
+                        dv_avi_type: avi_type,
+                        audio: AudioSettings { sample_rate: Some(44_100), channels: 1, ..Default::default() },
+                        ..Default::default()
+                    };
+                    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+                    let bytes: std::sync::Arc<[u8]> = std::fs::read(&path).unwrap().into();
+                    let avi = cfa4_avi::open(&bytes[..]).unwrap();
+                    assert_eq!(avi.streams.len(), if avi_type == 1 { 1 } else { 2 }, "{path}");
+                    if avi_type == 1 {
+                        assert_eq!(avi.streams[0].kind, cfa4_avi::StreamKind::Other(*b"iavs"), "{path}");
+                        let first = avi.read_chunk(&bytes[..], 0, 0).unwrap();
+                        let di = dvinfo(Some(&first));
+                        assert!(di[16..20].iter().any(|&b| b != 0) && di[0..4].iter().any(|&b| b != 0), "{path}: DVINFO {di:?}");
+                        let info = &avi.streams[0].chunks;
+                        assert!(info.iter().all(|c| c.size == if size.1 == 576 { 144_000 } else { 120_000 }), "{path}: whole DIF frames");
+                    } else {
+                        let want = if profile == "dvcpro" { *b"dv25" } else { *b"dvsd" };
+                        assert_eq!(avi.streams[0].video.as_ref().unwrap().compression, want, "{path}");
+                        // one sound chunk per frame, the frame's own sample count
+                        assert_eq!(avi.streams[0].chunks.len(), avi.streams[1].chunks.len(), "{path}");
+                        let system = if size.1 == 576 { System::Lines625 } else { System::Lines525 };
+                        let config = EncoderConfig { system, format: dv_profile(profile), aspect: Aspect::Ratio4x3 };
+                        for (i, c) in avi.streams[1].chunks.iter().enumerate() {
+                            assert_eq!(c.size as usize, config.audio_samples(i as u64) * 4, "{path}: sound of frame {i}");
+                        }
+                    }
+                    let src = cfa4_codecs::open_bytes("out.avi", bytes).unwrap();
+                    let info = src.info();
+                    let v = info.video.clone().unwrap();
+                    assert_eq!((v.width, v.height, v.frame_rate), (size.0, size.1, rate), "{path}");
+                    let a = info.audio().cloned().unwrap();
+                    assert_eq!((a.sample_rate, a.channels), (48_000, 2), "{path}");
+                    assert_eq!(info.start_timecode, Some(0), "{path}: time code of the first frame");
+                    let f = src.video_frame(FrameRequest::full(Tick(TICKS_PER_SECOND / 2))).unwrap().to_rgba8();
+                    let mid = ((size.1 as usize / 2) * size.0 as usize + size.0 as usize / 2) * 4;
+                    assert!(f[mid] > 220 && f[mid + 1] < 40 && f[mid + 2] < 40, "{path}: red matte reads {:?}", &f[mid..mid + 4]);
+                    let a = src.audio(0, 24_000, 48_000).unwrap();
+                    assert!((a.peaks()[0] - 0.5).abs() < 0.05 && (a.peaks()[1] - 0.5).abs() < 0.05, "{path}: tone at -6 dB on both channels");
+                    if let Some(ffprobe) = cfa4_testkit::ffprobe_or_skip("export avi dv") {
+                        let out = std::process::Command::new(ffprobe)
+                            .args(["-v", "error", "-show_entries", "stream=codec_name,sample_rate,channels", "-of", "csv=p=0", &path])
+                            .output()
+                            .unwrap();
+                        let txt = String::from_utf8_lossy(&out.stdout).into_owned();
+                        assert!(txt.contains("dvvideo"), "{path}: ffprobe says {txt}");
+                        assert!(txt.contains("pcm_s16le,48000,2") || avi_type == 1, "{path}: ffprobe says {txt}");
+                    }
+                }
             }
         }
     }

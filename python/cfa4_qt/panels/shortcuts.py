@@ -168,7 +168,7 @@ def key_legend(name: str) -> str:
 
 def chord_of(key: Any, mods: Qt.KeyboardModifier) -> str | None:
     """The engine's chord text for a key press (Ctrl is the primary modifier, egui's ``Cmd``);
-    None for a key that can't be a shortcut, or a press with the Meta (Super / Windows) key, which
+    None for a key that can't be a shortcut, or a press with the Meta (Super) key, which
     the engine's chords don't have: saving it without would bind the bare key."""
     name = QT_KEYS.get(key)
     m = Qt.KeyboardModifier
@@ -278,8 +278,8 @@ class KeyboardView(QWidget):
     def _wire(self, cap: KeyCap) -> None:
         if cap.is_mod:
             if cap.name == "#Ctrl":
-                # the Windows key: the engine's Ctrl is the Control key here too (its chords run
-                # with Ctrl), so the Windows key takes no shortcuts
+                # the Super key: the engine's Ctrl is the Control key here too (its chords run
+                # with Ctrl), so the Super key takes no shortcuts
                 cap.setEnabled(False)
             elif cap.name != "#Caps":
                 cap.clicked.connect(lambda _c=False, n=cap.name[1:]: self.mod_clicked.emit(n))
@@ -897,8 +897,8 @@ def _key_name(key: Any) -> str:
 
 
 def _display(keys: str) -> str:
-    """``Cmd+Alt+K`` as shown off macOS: ``Ctrl+Alt+K``. A macOS chord's Control key is Ctrl here
-    too: the engine runs ``Ctrl`` and ``Cmd`` with the Control key off macOS."""
+    """``Cmd+Alt+K`` as shown on Linux: ``Ctrl+Alt+K``. The engine runs ``Ctrl`` and ``Cmd`` with the
+    same Control key, so a stored ``Cmd`` shows as ``Ctrl``."""
     names = {"Cmd": "Ctrl"}
     if keys.endswith("++"):
         return "+".join(names.get(p, p) for p in keys[:-2].split("+")) + "++"

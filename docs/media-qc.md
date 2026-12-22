@@ -5,9 +5,11 @@ L3). Plan and owner decisions: [plans/MEDIA-QC-2026-10-27.md](plans/MEDIA-QC-202
 
 QC reads media and writes its own report. It never changes a project, a timeline or render
 settings, needs no cloud service, and runs on the CPU (a GPU path is optional). Measurements
-use CFA4's own demuxers and decoders; an FFmpeg cross-check stays `NOT_RUN` until the
-`cfa4-ffmpeg` backend is wired in. The backend exists now, but the wiring (layers, router) needs its
-own owner-approved plan ([ADR 0005](adr/ADR-0005-media-backends.md)).
+use CFA4's own demuxers and decoders. An optional **second opinion** from FFmpeg (the `crosscheck.*`
+checks, below) compares a second, independent reading of the file with the own one; it needs a build
+with the `ffmpeg` feature and is `NOT_RUN` otherwise
+([ADR 0005](adr/ADR-0005-media-backends.md), section 8 of the
+[plan](plans/MEDIA-QC-2026-10-27.md)).
 
 Status: stages A–G of the plan are on `main` (report schema, profiles, input, integrity, audio and picture checks,
 `cfa4-cli qc`, the engine's `qc.*` commands, the export queue's QC state and the Qt 6 Quality
@@ -64,9 +66,13 @@ The file is opened with CFA4's own demuxers (`cfa4-media`, `cfa4-codecs`) and re
 For **MP4 / MOV** (the containers CFA4 exports H.264, HEVC and AV1 to) QC also reads the sample
 index and decodes every video and audio sample with CFA4's software decoders, sample by sample,
 so a damaged picture is reported at its frame and time code instead of being concealed as
-playback would. A decoder that crashes on a sample is reported as a decode error. Other
-containers get the stream checks; the sample-level checks report NOT_RUN ("sample-level analysis
-covers MP4 / MOV only"). A stream with no decoder in this build (for example an AV1 profile the
+playback would. A decoder that crashes on a sample is reported as a decode error. Every
+other container (MXF, Matroska, …) is decoded through the same playback reader the editor uses:
+each picture and each audio block is decoded and measured (picture and audio checks, `integrity.decode`,
+`integrity.frameCount`), so a damaged picture is reported at its frame. The checks that read the
+MP4 sample index itself (timestamps, container duration and A/V sync, `tmcd` timecode, subtitle
+counts) still report NOT_RUN there ("sample-level analysis covers MP4 / MOV only"); the
+format-specific MXF index and metadata checks (AS-11, MCA labels) are separate TV-F1 items. A stream with no decoder in this build (for example an AV1 profile the
 decoder does not support) makes `integrity.decode` NOT_RUN, never PASS.
 
 | Check | Looks at |
@@ -102,6 +108,9 @@ every track.
 | `video.black` | black pictures: 98 % of the luma at most 10 % above black (as `ffmpeg blackdetect`). Runs inside the programme WARN with start and end; black at the very start or end (fades, slates) is counted in the detail only; an all-black file FAILs |
 | `video.scan` | declared field order against measured combing (a line differs from both neighbours in the same direction by more than 24 of 255 levels at 0.5 % of the sampled pixels). A stream declared progressive with combing in at least 10 % of the pictures, or declared interlaced without any combing, WARNs; 16-bit pictures are not measured (NOT_RUN when none can be) (TV-F1, TV-02) |
 | `video.frozen` | a frozen picture: consecutive pictures whose mean luma difference (64×36 grid) is at most 0.5 of 255 levels, held for 2 s or more (50 pictures when there are no presentation times). Black pictures are left to `video.black`. Each run WARNs with start and end; a pre-screen to look at, not a verdict (stills and slates are legitimate). Not in a built-in profile yet: name it in a profile (TV-F1) |
+| `video.flash` | flash pre-screen by the public ITU-R BT.1702 / Ofcom rule, on the whole picture's mean relative luminance (64×36 grid, gamma 2.4 undone): a swing of 0.10 or more is a transition, two opposing transitions whose darker level is below 0.80 are a flash, more than 3 flashes in any 1 s WARN (start and end of the stretch). **Information, not certification**: no area weighting, no red-flash or spatial-pattern test yet (follow-up); certified checking needs an external tool. Optional in both built-in profiles |
+| `mxf.as11` | MXF only (a file that is not MXF FAILs): AS-11 Core / UK DPP metadata. A file with no AS-11 framework FAILs; with a known `ShimName` (`UK DPP HD` / `UK DPP SD`) the metadata, the OP1a pattern and the programme parts are checked by the same rules the writer enforces (`cfa4-mxf` `as11_shim`); an unknown shim name is the file's own and only the parts are checked. One event per problem. Not in a built-in profile: name it in the profile of an MXF delivery (TV-F1) |
+| `mxf.mca` | MXF only: the multichannel-audio labels of the sound (ST 377-4). No channel labels at all WARNs; labels that do not cover each channel once, a label with no dictionary entry, or a channel pointing at a missing soundfield group FAIL. Not in a built-in profile (TV-F1) |
 | `video.clipBlack`, `video.clipWhite` | share of luma samples beyond the EBU R 103 limits, −1 % and 103 % (8-bit limited range: below 13.8, above 241.6; full range: the first and last code), %. The worst picture is an event |
 | `video.contactSheet` | 12 evenly spaced pictures in a 4-column PNG for the human review; the detail lists their frames and time codes and the PNG's SHA-256 (`--contact-sheet` writes it, and the path goes in the detail) |
 | `video.referenceSsim` | NOT_RUN: needs the preview reference frames the engine supplies (stage E) |
@@ -123,6 +132,31 @@ or time code). Ids are part of the report format and are never renamed.
 | integrity | `integrity.decode`, `integrity.frameCount` (frames), `integrity.duration` (ms), `integrity.frames`, `integrity.avOffset` (ms), `integrity.streams` |
 | audio | `audio.silence`, `audio.clipping` (samples), `audio.truePeak` (dBTP), `audio.loudness` (LUFS), `audio.loudnessRange` (LU), `audio.layout` |
 | picture | `video.contactSheet`, `video.black`, `video.scan`, `video.clipBlack` (%), `video.clipWhite` (%), `video.referenceSsim` (SSIM) |
+| second opinion | `crosscheck.streams`, `crosscheck.duration` (ms), `crosscheck.frameCount` (frames), `crosscheck.loudness` (LU) |
+
+### Second opinion (`crosscheck.*`)
+
+A second media engine reads the file too, and the checks compare its reading with CFA4's own. The
+engine is FFmpeg, in process through `cfa4-ffmpeg` and the router (task `qc.crosscheck`, never the
+`ffmpeg` command; ADR 0005). `cfa4-qc` (L3) only knows the `CrossCheck` trait; `cfa4-ffmpeg`
+implements and registers it with `cfa4_ffmpeg::register()`. FFmpeg supplies samples only: the
+loudness is still measured by CFA4's own meter, so a difference is a difference between decoders.
+
+| Check | Compares | Verdict |
+|---|---|---|
+| `crosscheck.streams` | stream count, kind, codec (names are mapped: `H.264` is `h264`), size, audio channels, sample rate | any difference FAILs |
+| `crosscheck.duration` | the engines' durations, ms | within one frame PASS, two WARN, more FAIL |
+| `crosscheck.frameCount` | decoded pictures | any difference FAILs |
+| `crosscheck.loudness` | integrated loudness of the second decode against the QC's own, LU | 0.1 PASS, 0.5 WARN, more FAIL |
+
+The checks are `optional` in the built-in profiles (v2), so a failing cross-check is a WARN and a
+build without FFmpeg stays complete. They are **never PASS without a second reading**: no `ffmpeg`
+feature in the build, FFmpeg switched off (Settings ▸ Media Backends; `cfa4-cli qc` reads the
+switch from the data directory's `preferences.json`), a refused FFmpeg version, a file FFmpeg
+cannot decode, a crash inside FFmpeg or a cancelled run give `NOT_RUN` with the reason (a file
+FFmpeg alone cannot open is a finding). The report's `tools.ffmpeg` names the FFmpeg version when
+the second reading ran, otherwise it is `null`. Two correct decoders can differ (for example on
+lossy audio), which is why the loudness bound is wider than the 0.1 LU of the measurement oracle.
 
 ### Caption QC (module `cfa4_qc::captions`, TV-F1d)
 
@@ -149,17 +183,35 @@ global threshold: loudness and picture bounds always come from the profile chose
 export's purpose. Unknown keys and unknown check ids are errors. Raise `version` whenever a
 bound changes; a report records the profile's id, version and the SHA-256 of its file.
 
-Built-in: [`delivery-web`](../crates/qc/profiles/delivery-web.toml) (v1): online platforms,
+Built-in: [`delivery-web`](../crates/qc/profiles/delivery-web.toml) (v2, v1 plus the optional `crosscheck.*` checks): online platforms,
 loudness −15…−13 LUFS (warn to −16…−12), true peak ≤ −1 dBTP (warn to 0), frame count exact,
 duration and A/V end within one frame at 23.976 fps.
 
-[`broadcast-ebu-r128`](../crates/qc/profiles/broadcast-ebu-r128.toml) (v1): broadcast delivery by
+[`broadcast-ebu-r128`](../crates/qc/profiles/broadcast-ebu-r128.toml) (v2, with the optional `crosscheck.*` checks): broadcast delivery by
 EBU R 128. Programme loudness −23 LUFS ±0.5 (warn to ±1), true peak ≤ −1 dBTP (no warning band),
 no clipped samples, loudness range reported (optional), frame count exact, duration and A/V end
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
 
-## Report (`cfa4-qc-report/1`)
+## Resumable run (TV-F1)
+
+The full decode is the slow part, and it runs stream by stream (the video stream, then each audio
+stream). After every finished stream `cfa4_qc::check_resumable` hands out a `Checkpoint`
+(`cfa4-qc-checkpoint/1`, JSON: the file's SHA-256 and size, and the decoded facts of the finished
+streams). A later run given the last checkpoint of the same file skips those streams and decodes
+only the rest; the report is the same as an uninterrupted run's. A checkpoint is trusted only when
+its SHA-256 and size match the file being checked (the file is hashed again each run) and the run
+decodes; otherwise it is ignored and the run starts afresh. The unit is a stream: the stream that
+was cut off is decoded again from its start. `cfa4-cli qc --checkpoint progress.json` keeps the
+checkpoint in a file (written atomically after every stream, removed when the run ends).
+
+## Report (`cfa4-qc-report/2`)
+
+**`/2` (TV-F1)** adds three optional fields to every event, so a delivery tool can sort and route findings
+without parsing the message: `severity` (`info` | `warn` | `fail`: the status of the check the event belongs to,
+`info` in a check that passed), `track` (the audio track, as the file numbers its tracks) and `channel` (its
+channel, counted from 0), set by the audio checks that know them. The check ids are unchanged. A reader accepts
+`/1` and `/2`: a `/1` report is a `/2` report without these fields. A writer always writes `/2`.
 
 JSON with: the profile reference; the checked file (`output`: path, SHA-256, size) and
 optionally the source (`input`); links to project, sequence, export job and preset; the render's
@@ -225,5 +277,11 @@ disk, checks them and saves reviews, and follows each export's QC state in
 - FAIL the same file against a render plan with one more frame (`integrity.frameCount`);
 - FAIL a truncated copy (`integrity.decode`).
 
-Each report must also match its exit code, carry `cfa4-qc-report/1` and the profile's SHA-256,
+The packaged FFmpeg must make the second opinion run: `tools.ffmpeg` names the pinned FFmpeg
+major version and `crosscheck.duration`, `crosscheck.frameCount` and `crosscheck.loudness` are PASS or
+WARN (`crosscheck.streams` must have run). With FFmpeg switched off in the preferences
+(`--data-dir` with `{"mediaBackends": {"ffmpeg": false}}`) every `crosscheck.*` is `NOT_RUN`, no
+FFmpeg version is named, and the file still does not PASS.
+
+Each report must also match its exit code, carry `cfa4-qc-report/1` or `/2` and the profile's SHA-256,
 and leave no half-written temp file behind. The `qc` part of the audit JSON gives the verdicts.

@@ -24,7 +24,8 @@
 //! start again at the end unless `loop` is false), `liveGraphics` `{}` (the C10 live graphics
 //! program: what TAKE put on air), `audioInput` `{device?}` (a microphone or line input) and
 //! `camera` `{device?, width?, height?, fps?}` (a V4L2 camera; 0 is the automatic mode; the host captures it,
-//! the engine never sees its pictures), `audioOutput` `{device?}` ("what the computer plays"; `device` is an id from
+//! the engine never sees its pictures), `screen` `{target?: monitor|window|either, cursor?}` (a screen or window the
+//! person shares through the desktop portal's own dialog; the host captures it), `audioOutput` `{device?}` ("what the computer plays"; `device` is an id from
 //! `live.studio.device.list`, empty: the default device; they show no picture, the host captures
 //! their sound and reports a level: `live.studio.source.status`). Media and live graphics are moving pictures: the front end
 //! feeds their frames to the host ([`LayerPicture::Feed`]). A transform is `{x, y, scaleX, scaleY, rotation,
@@ -41,7 +42,7 @@ use crate::{Result, Session};
 /// The default canvas of a new colour source (the studio's default video).
 const DEFAULT_COLOR_SIZE: (u32, u32) = (1920, 1080);
 /// The source types, for messages.
-const TYPES: &str = "color, image, text, media, liveGraphics, camera, audioInput or audioOutput";
+const TYPES: &str = "color, image, text, media, liveGraphics, camera, screen, audioInput or audioOutput";
 /// Largest picture file read for an image source.
 const MAX_PICTURE_BYTES: u64 = 512 << 20;
 
@@ -173,6 +174,14 @@ fn apply_kind(cmd: &str, kind: &mut SourceKind, p: &Value) -> Result<()> {
             }
         }
         SourceKind::LiveGraphics {} => {}
+        SourceKind::Screen { target, cursor } => {
+            if let Some(v) = p.get("target").filter(|v| !v.is_null()) {
+                *target = v.as_str().and_then(model::ScreenTarget::parse).ok_or_else(|| bad(cmd, "`target` must be monitor, window or either"))?;
+            }
+            if let Some(v) = p.get("cursor").filter(|v| !v.is_null()) {
+                *cursor = v.as_bool().ok_or_else(|| bad(cmd, "`cursor` must be true or false"))?;
+            }
+        }
         SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => device_p(cmd, p, device)?,
         SourceKind::Camera { device, width, height, fps } => {
             device_p(cmd, p, device)?;
@@ -383,6 +392,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
         }
         Some("liveGraphics") => SourceKind::LiveGraphics {},
         Some("camera") => SourceKind::Camera { device: String::new(), width: 0, height: 0, fps: 0 },
+        Some("screen") => SourceKind::Screen { target: model::ScreenTarget::Either, cursor: false },
         Some("audioInput") => SourceKind::AudioInput { device: String::new() },
         Some("audioOutput") => SourceKind::AudioOutput { device: String::new() },
         Some(other) => return Err(bad(CMD, format!("unknown source type `{other}` ({TYPES})"))),
@@ -398,6 +408,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
         SourceKind::Media { path, .. } => std::path::Path::new(path).file_name().map_or_else(|| "Media".into(), |f| f.to_string_lossy().into_owned()),
         SourceKind::LiveGraphics {} => "Live Graphics".into(),
         SourceKind::Camera { .. } => "Camera".into(),
+        SourceKind::Screen { .. } => "Screen".into(),
         SourceKind::AudioInput { .. } => "Audio Input".into(),
         SourceKind::AudioOutput { .. } => "Audio Output".into(),
         SourceKind::Text { text, .. } => {
@@ -555,6 +566,8 @@ pub enum LayerPicture {
     Feed { width: u32, height: u32, ring: std::path::PathBuf },
     /// A camera the host captures itself (S2c): the device and the mode (0: automatic).
     Camera { device: String, width: u32, height: u32, fps: u32 },
+    /// A screen or window the host captures through the desktop portal (S2d).
+    Screen { target: model::ScreenTarget, cursor: bool },
 }
 
 /// A visible source of the current scene, rendered.
@@ -601,6 +614,7 @@ pub fn render_source(kind: &SourceKind) -> std::result::Result<LayerPicture, Str
         SourceKind::Text { text, font, size, color } => render_text(text, font, *size, *color),
         SourceKind::Media { .. } | SourceKind::LiveGraphics {} => Err("a moving source is fed by the front end, not rendered once".into()),
         SourceKind::Camera { device, width, height, fps } => Ok(LayerPicture::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }),
+        SourceKind::Screen { target, cursor } => Ok(LayerPicture::Screen { target: *target, cursor: *cursor }),
         SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. } => Err("a sound source has no picture".into()),
     }
 }

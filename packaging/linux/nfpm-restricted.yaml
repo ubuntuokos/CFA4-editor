@@ -22,10 +22,11 @@ vendor: CFA4 contributors
 homepage: https://github.com/CFA4-video-editor/CinemaFundArchitecture4
 license: GPL-3.0-or-later
 description: |-
-  Patent-restricted codecs for CFA4 (x264, x265)
+  Patent-restricted codecs for CFA4 (x264, x265, VVC)
   The FFmpeg ${CFA4_FFMPEG_VERSION} build of CFA4 with the x264 (H.264) and x265 (HEVC) software encoders, in
   /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted. CFA4 uses it instead of its base FFmpeg build while this
   package is installed.
+  It also brings the H.266/VVC decoder (VVdeC) in /opt/cfa4/vvc.
   These formats may be restricted by software patents in some countries; checking whether their
   use is permitted where you are is up to you.
 overrides:
@@ -33,7 +34,18 @@ overrides:
     depends:
       - cfa4 (= @CFA4_DEB_VERSION@)
       # @FFMPEG_DEPENDS@
+      - libstdc++6
 contents:
   - src: ${RESTRICTED}/opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted/
     dst: /opt/cfa4/ffmpeg-${CFA4_FFMPEG_VERSION}-restricted/
     type: tree
+  # the H.266/VVC decoder (VVdeC in its own process; ADR 0013): the helper, its library and the licence
+  - src: ${RESTRICTED}/opt/cfa4/vvc/
+    dst: /opt/cfa4/vvc/
+    type: tree
+  - src: ${RESTRICTED}/usr/share/doc/cfa4-restricted-extras/vvdec/
+    dst: /usr/share/doc/cfa4-restricted-extras/vvdec/
+    type: tree
+  # the SBOM of this package (CycloneDX; python/cfa4_devtools/sbom_restricted.py, SECURITY-001 C6)
+  - src: ${RESTRICTED}/usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json
+    dst: /usr/share/doc/cfa4-restricted-extras/cfa4-restricted-extras.cdx.json

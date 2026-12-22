@@ -130,6 +130,10 @@ pub struct HardwareTuning {
     pub lookahead: HardwareLookahead,
     /// Unidirectional B-frames (both references from the past).
     pub uni_directional_b: bool,
+    /// Hierarchical B-frames used as references (four B-frames between references).
+    pub hierarchical_b: bool,
+    /// The temporal filter (four B-frames between references).
+    pub temporal_filter: bool,
 }
 
 impl HardwareTuning {
@@ -150,6 +154,10 @@ pub struct HardwareCaps {
     /// The highest lookahead level (0 = no lookahead option).
     pub max_lookahead_level: u32,
     pub uni_directional_b: bool,
+    /// Hierarchical B-frames as references (also needs four B-frames).
+    pub b_frame_refs: bool,
+    /// The temporal filter (also needs four B-frames).
+    pub temporal_filter: bool,
 }
 
 /// Whether the picture of an export may be composited on the GPU (`cfa4-gpu`'s off-screen
@@ -766,6 +774,15 @@ impl ExportSettings {
                 (fps * 2.0).round().max(1.0) as u32
             }
         });
+        // HLS with a segment length: the keyframe distance divides it, so each segment starts on a keyframe
+        let keyint = match self
+            .hls_segment_seconds
+            .or((!self.hls_ladder.is_empty()).then_some(crate::hls_out::SEGMENT_SECONDS as u32))
+            .filter(|_| self.format == Format::Hls)
+        {
+            Some(seconds) => crate::hls_out::segment_keyint(keyint, seconds, fps),
+            None => keyint,
+        };
         // the Opus encoder codes 48 kHz mono or stereo only; the DSD modulator takes 88.2 kHz
         let opus = self.audio_codec() == AudioCodec::Opus;
         let dsd = self.audio_codec() == AudioCodec::Dsd;
@@ -1142,7 +1159,12 @@ impl ExportSettings {
             Format::H264 | Format::Hevc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
-            Format::Dv => "QuickTime",
+            Format::Dv => match crate::dv_out::container(self) {
+                Some(crate::dv_out::Container::Raw) => "DIF stream",
+                Some(crate::dv_out::Container::AviType1) => "AVI (DV type 1)",
+                Some(crate::dv_out::Container::AviType2) => "AVI (DV type 2)",
+                None => "QuickTime",
+            },
             Format::MxfOp1a | Format::MxfOpAtom => self.mxf_video_codec.label(),
             Format::Mpeg2 => match crate::Mpeg2Container::of(self) {
                 crate::Mpeg2Container::Ps => "Program Stream",

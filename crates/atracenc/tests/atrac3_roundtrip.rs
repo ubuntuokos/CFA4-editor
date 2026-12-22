@@ -4,7 +4,7 @@
 
 use std::process::Command;
 
-use cfa4_atracenc::atrac3::{MODES, Mode};
+use cfa4_atracenc::atrac3::{Encoder, MODES, Mode};
 use cfa4_atracenc::riff::{ATRAC3_DELAY, encode_at3};
 use cfa4_realaudio::atrac3::{Decoder, Params};
 
@@ -155,4 +155,22 @@ fn ffmpeg_decodes_our_files() {
             assert!(worst < 1e-5 || !exact, "{} kbit/s {ch} ch: ffmpeg and our decoder differ by {worst}", m.kbps());
         }
     }
+}
+
+/// Bad arguments come back as errors, not panics (R2.1, R2.4): unsupported channel counts, and a
+/// PCM slice that is not a whole number of sample frames or is shorter than one frame.
+#[test]
+fn bad_arguments_are_errors_or_padded() {
+    for ch in [0u16, 3, 8, u16::MAX] {
+        assert!(Encoder::new(ch, MODES[2]).is_err(), "{ch} channels");
+        assert!(encode_at3(&[0.0; 4096], ch, MODES[2], &mut |_| true).is_err(), "{ch} channels, file");
+    }
+    // a PCM length that is not a multiple of the channel count: the tail is padded, no panic
+    let odd = vec![0.25f32; 2 * 1500 + 1];
+    let file = encode_at3(&odd, 2, MODES[2], &mut |_| true).unwrap().unwrap();
+    assert!(!wav(&file).3.is_empty());
+    // a short slice handed to the frame encoder is padded with silence to a whole frame
+    let mut enc = Encoder::new(2, MODES[2]).unwrap();
+    assert_eq!(enc.encode(&[0.5; 3]).len(), enc.block_align());
+    assert_eq!(enc.encode(&[]).len(), enc.block_align());
 }

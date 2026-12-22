@@ -3,7 +3,7 @@
 > **Állapot:** a tulajdonos (`ubuntuokos`) `.md` fájlban jóváhagyta, 2026-11-29; véglegesítve. A DATA-PG átvezetéséről a tulajdonos és a gazda még dönt.
 > A `CFA4-DATA-PG-001` és a `CFA4-MEDIA-INTELLIGENCE-001` szövegét ez a fájl nem módosítja. A tulajdonos és a gazda
 > együtt dönt (`docs/coordination.md` §2.8). **Már elfogadott, a javaslattól független:** a terv D4 döntése (30 napos megőrzés, a `ctx` kimarad a napi mentésből; 2026-11-28).
-> **Terv:** [`CFA4-APP-CONTEXT-MODE-001-1.0.md`](CFA4-APP-CONTEXT-MODE-001-1.0.md) · **ADR:** [ADR 0017](../adr/ADR-0017-context-budget.md)
+> **Terv:** [`CFA4-APP-CONTEXT-MODE-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-APP-CONTEXT-MODE-001.md) · **ADR:** [ADR 0017](../adr/ADR-0017-context-budget.md)
 
 ## 1. Miért kell
 

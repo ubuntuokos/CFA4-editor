@@ -28,6 +28,15 @@ class RedactTests(unittest.TestCase):
         self.assertGreaterEqual(n, 4)
         self.assertIn("[REDACTED:", out)
 
+    def test_long_github_token_is_redacted_and_short_one_is_not(self) -> None:
+        long_tok = "ghs_" + "D" * 520
+        short_tok = "ghs_" + "E" * 19
+        out, n = redact(f"before {long_tok} after {short_tok} end")
+        self.assertNotIn("D" * 20, out)
+        self.assertIn("before [REDACTED:github-token] after", out)
+        self.assertIn(f"{short_tok} end", out)
+        self.assertEqual(n, 1)
+
     def test_private_key_block_even_unterminated(self) -> None:
         block = "-----BEGIN " + "RSA PRIVATE KEY-----\nMIIBOgIBAAJBAK\n"
         out, n = redact("a\n" + block)
@@ -103,6 +112,14 @@ class ArchiveTests(unittest.TestCase):
         hits = self.arc.search(["needle"], limit=3)
         self.assertLessEqual(len(hits), 3)
         self.assertTrue(all(len(h.snippet.encode()) <= store.SNIPPET_BYTES for h in hits))
+
+    def test_snippet_is_centred_on_a_late_match_and_accent_insensitive(self) -> None:
+        text = ("filler line\n" * 300) + "A beolvasztási gazda dönt a main-ről.\n" + ("tail\n" * 50)
+        self.arc.index(text, **META)
+        hits = self.arc.search(["beolvasztasi gazda"], limit=1)
+        self.assertEqual(len(hits), 1)
+        self.assertIn("beolvasztási gazda", hits[0].snippet)
+        self.assertLessEqual(len(hits[0].snippet.encode()), store.SNIPPET_BYTES)
 
     def test_hostile_inputs_give_errors_not_crashes(self) -> None:
         with self.assertRaises(ArchiveError):

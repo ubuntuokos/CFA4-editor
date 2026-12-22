@@ -508,7 +508,7 @@ def list_tasks(engine: Engine, params: Mapping[str, Any] | None = None, actor: A
 
     Filters: ``production_id``, ``entity_id``, ``under_entity_id`` (that element and everything below it), ``status`` (code),
     ``status_category``, ``assignee_person_id``, ``mine`` (assigned to me), ``task_type``, ``parent_task_id``, ``top_level``,
-    ``due_before``, ``overdue``, ``include_retired``, ``limit``, ``offset``. Returns ``{"tasks": [...], "total": n}``."""
+    ``due_before``, ``due_from``, ``open`` (not finished or cancelled), ``overdue``, ``include_retired``, ``limit``, ``offset``. Returns ``{"tasks": [...], "total": n}``."""
     actor = actor or os_actor()
     p = dict(params or {})
     limit = _int("limit", p.get("limit", 100), low=1)
@@ -534,6 +534,10 @@ def list_tasks(engine: Engine, params: Mapping[str, Any] | None = None, actor: A
         where.append(t.task_type.c.code == str(p["task_type"]))
     if p.get("due_before"):
         where.append(tk.c.due_date < _date("due_before", p["due_before"]))
+    if p.get("due_from"):
+        where.append(tk.c.due_date >= _date("due_from", p["due_from"]))
+    if p.get("open"):
+        where.append(st.c.category.notin_(("closed", "cancelled")))
     if p.get("overdue"):
         where.append(and_(tk.c.due_date < func.current_date(), st.c.category.notin_(("closed", "cancelled"))))
     if p.get("under_entity_id") is not None:

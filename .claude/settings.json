@@ -10,6 +10,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/dev/branch_owner_guard.py",
             "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/dev/merge_guard.py",
+            "timeout": 10
           }
         ]
       }

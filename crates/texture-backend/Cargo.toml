@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-texture-backend"
+description = "Texture Compression Fabric backend contract (plan CFA4-TECH-INTEL-TSNC-001, P2): backend descriptor, licence and capability status, the CompressionBackend trait and its stable error codes. No IO, no GPU calls, safe Rust."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-texture-model = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

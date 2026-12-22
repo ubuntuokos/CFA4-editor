@@ -4226,6 +4226,16 @@ export.summary	Low	žema
 	Clear Legibility Markers	Išvalyti įskaitomumo žymes
 	Text legibility: no problems found	Teksto įskaitomumas: problemų nerasta
 	Text legibility: {count} problems marked on the timeline (orange markers)	Teksto įskaitomumas: laiko juostoje pažymėta problemų: {count} (oranžinės žymės)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalus sinchronizacijos slinkimas
+	Rolls per Second	Slinkimai per sekundę
+	Bar Height	Sinchronizacijos juostos aukštis
+	Tear	Plyšys
+	TV Reception	TV priėmimas
+	Ghost Offset	Šmėklos poslinkis
+	Ghost Strength	Šmėklos stiprumas
+	Interference	Trukdžiai
+	Old TV	Senas televizorius
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitų mažinimas
 	Bits per Channel	Bitų kanalui
@@ -4256,6 +4266,17 @@ export.summary	Low	žema
 	Tiles	Plytelės
 	Band Direction	Juostų kryptis
 	Jitter Direction	Drebėjimo kryptis
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Vaizdo šuolis
+	Jumps per Second	Šuoliai per sekundę
+	Wave Jitter	Banguotas drebėjimas
+	Line Block	Eilučių blokai
+	Band Height	Juostos aukštis
+	Analog Noise	Analoginis triukšmas
+	Digital Stripe	Skaitmeninė juosta
+	Density	Tankis
+	Stripe Height	Skaitmeninės juostos aukštis
+	Color Intensity	Spalvos intensyvumas
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Pustonis
 	Dither	Taškavimas
@@ -4650,6 +4671,13 @@ export.summary	Low	žema
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page} puslapis: grafikos šablone „{template}“ nėra lauko visam bloko tekstui; likusi dalis praleidžiama
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page} puslapis: šablono laukas „{control}“ → „{part}“ nenaudojamas (tokio teksto valdiklio nėra arba tai ne antraštė, tekstas ar pabaiga)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page} puslapis: titulo, pradinių titrų, skyriaus ir apatinės juostos puslapiuose paveikslėliai praleidžiami
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitų trupintuvas
+	Stutter	Mikčiojimas
+	Downsample	Diskretizacijos mažinimas
+	Period	Periodas
+	Slice Length	Atkarpos ilgis
+	Probability	Tikimybė
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatinė spalva
 	Auto Contrast	Automatinis kontrastas
@@ -4659,6 +4687,9 @@ export.summary	Low	žema
 	Black Clip	Juodos apkirpimas
 	White Clip	Baltos apkirpimas
 	Snap Neutral Midtones	Neutralūs vidutiniai tonai
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Nuleisti žemyn
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Perkelia 2,39:1 vaizdą su juodomis juostomis į kadro apačią: abi juodos juostos viršuje, lieka vietos subtitrams
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35 % viršuje kairėje
 	Picture-in-picture: 35 % scale in the upper left	Vaizdas vaizde: 35 % mastelis viršuje kairėje
@@ -4670,6 +4701,11 @@ export.summary	Low	žema
 	Split screen: the middle half of the picture fills the left half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo kairiąją kadro pusę
 	Split Screen Right	Padalytas ekranas dešinėje
 	Split screen: the middle half of the picture fills the right half of the frame	Padalytas ekranas: vidurinė vaizdo pusė užpildo dešiniąją kadro pusę
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvitonis
+	Gradient Map	Gradiento žemėlapis
+	Night Vision	Naktinis matymas
+	Midtone Color	Vidutinių tonų spalva
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Skleidimo linijų stiprumas
@@ -4696,6 +4732,13 @@ export.summary	Low	žema
 	Lower Threshold	Apatinė riba
 	Upper Threshold	Viršutinė riba
 	Ascending	Didėjančiai
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Žvaigždės spinduliai
+	Diffraction	Difrakcija
+	Light Trails	Šviesos pėdsakai
+	Trail Length	Pėdsako ilgis
+	Neon	Neonas
+	Hue Drift	Atspalvio dreifas
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Laikinis triukšmo šalinimas
 	Frames Each Side	Kadrų kiekvienoje pusėje
@@ -4847,6 +4890,11 @@ export.summary	Low	žema
 	24-bit	24 bitų
 	32-bit float	32 bitų slankusis kablelis
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Gedimo trūktelėjimas
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prisitaikantis ryškinimas
+	Limit	Riba
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Liekana
@@ -4855,6 +4903,19 @@ export.summary	Low	žema
 	Encode Resolution	Kodavimo raiška
 	Half	Pusė
 	Quarter	Ketvirtis
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Greitas gedimas
+	Kaleidoscope Mirror	Kaleidoskopo veidrodis
+	Glitch Amount	Gedimo stiprumas
+	Channel Shift	Kanalų poslinkis
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonų atvaizdavimas
+	Source Peak	Šaltinio smailė
+	Hue Preservation	Atspalvio išsaugojimas
+	Highlight Desaturation	Šviesiųjų tonų blukinimas
+	BT.2390	BT.2390
+	ACES Filmic	ACES kino
+	Soft Filmic	Švelnus kino
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh žydėjimas
 	Start Time (seconds)	Pradžios laikas (sekundės)
@@ -5219,6 +5280,8 @@ export.summary	Low	žema
 	DVD menu	DVD meniu
 	Menu title	Meniu pavadinimas
 	Chapter menu	Skyrių meniu
+	DVD subtitles	DVD subtitrai
+	Subtitle language (en)	Subtitrų kalba (en)
 	System	Sistema
 	Locations	Vietos
 	External Programs	Išorinės programos
@@ -5781,6 +5844,8 @@ export.summary	Low	žema
 	Quality tuning	Kokybės derinimas
 	Lookahead	Lookahead
 	Unidirectional B-frames	Vienkrypčiai B kadrai
+	Hierarchical B-frames	Hierarchiniai B kadrai
+	Temporal filter	Laiko filtras
 	High quality	Aukšta kokybė
 	Ultra high quality	Itin aukšta kokybė
 	Headphone monitor	Ausinių monitorius
@@ -5890,3 +5955,398 @@ export.summary	Low	žema
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP skamba kino garsiakalbiuose: DCP-o-matic gauna garsiakalbių miksą.
 # F10-C19b: media layer
 	New Media Layer	Naujas medijos sluoksnis
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D pelė
+	Adapter: {adapter}	Adapteris: {adapter}
+	All statuses	Visos būsenos
+	All types	Visi tipai
+	All vendors	Visi gamintojai
+	Best effort	Pagal galimybes
+	Blocked: see the reason above.	Užblokuota: žr. aukščiau nurodytą priežastį.
+	Blocked: {reason}	Užblokuota: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Suderinamumas
+	Connection	Ryšys
+	Control surface	Valdymo pultas
+	Controller Devices	Valdiklių įrenginiai
+	Controller Devices…	Valdiklių įrenginiai…
+	Dial / key pad	Ratukas / klavišų pultas
+	In use by another program	Naudoja kita programa
+	Indirect (system driver)	Netiesioginis (sistemos tvarkyklė)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD klavišų pultas
+	Last test	Paskutinis testas
+	Loading the device catalogue…	Įkeliamas įrenginių katalogas…
+	Model dependent	Priklauso nuo modelio
+	Network controller	Tinklo valdiklis
+	No feature is listed for this model yet.	Šiam modeliui funkcijų dar nėra.
+	No hardware test report yet.	Aparatinės įrangos testo ataskaitos dar nėra.
+	Only part of it is verified by a hardware test report.	Tik dalį patvirtina aparatinės įrangos testo ataskaita.
+	Partial	Dalinis
+	Partially verified	Iš dalies patvirtinta
+	Pedal	Pedalas
+	Phase	Fazė
+	Planned	Planuojama
+	Re-verification needed: the report is for another adapter version.	Reikia patikrinti iš naujo: ataskaita skirta kitai adapterio versijai.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Tik skaitymui: visi įrenginiai, kuriuos CFA4 planuoja arba palaiko, prijungti ar ne. Būsena apskaičiuojama pagal aparatinės įrangos testo ataskaitas.
+	Reason	Priežastis
+	Search by name…	Ieškoti pagal pavadinimą…
+	Status: {status} · Goal: {goal}	Būsena: {status} · Tikslas: {goal}
+	The adapter does not offer this feature.	Adapteris šios funkcijos nesiūlo.
+	The device catalogue could not be read: {error}	Įrenginių katalogo nepavyko perskaityti: {error}
+	This engine does not offer the device catalogue.	Šis variklis įrenginių katalogo nesiūlo.
+	USB	USB
+	Unavailable	Nepasiekiama
+	Unsupported	Nepalaikoma
+	Verified	Patvirtinta
+	Verified with firmware {firmware}.	Patvirtinta su programine įranga {firmware}.
+	Virtual device	Virtualus įrenginys
+	none yet	dar nėra
+	{shown} of {total} device(s)	{shown} iš {total} įrenginių
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Sertifikatų grandinės
+	Signer	Pasirašantysis
+	Intermediate	Tarpinis
+	Root	Šakninis
+	Valid until	Galioja iki
+	Thumbprint	Kontrolinis kodas
+	Edit rate	Montavimo dažnis
+	Aspect ratio	Vaizdo formatas
+	Encrypted	Užšifruota
+	Signature verifies	Parašas galioja
+	Signature does not verify: {error}	Parašas negalioja: {error}
+	Chain problem: {error}	Grandinės problema: {error}
+	Issuer	Išdavėjas
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Išvadų vykdymo aplinka
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentinė, tik ekspertams. Tai šiame kompiuteryje paleidžia vietinį trečiosios šalies išvadų variklį. Naudokite tik jei suprantate, ką tai reiškia atminčiai, disko vietai ir saugumui.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Būsena: neįdiegta. Vykdymo aplinka išjungta ir iš čia jos dar negalima įjungti.
+	Enable the local inference runtime	Įjungti vietinę išvadų vykdymo aplinką
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentinė, nepatikrinta: teksto generavimas, pokalbis, vaizdų supratimas, struktūrizuotas išgavimas.
+	Not available: embeddings, audio and video.	Nepasiekiama: įterpiniai, garsas ir vaizdo įrašai.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Variklis veikia kaip atskiras procesas, kurį šiame kompiuteryje pasiekti gali tik ši programa. Veikdamas jis neturi prieigos prie tinklo, nesiunčia telemetrijos ir neatsisiunčia modelių. Naudojami tik jūsų pačių pateikti modelių failai.
+	Models are managed in the Model Manager, not here.	Modeliai tvarkomi Modelių tvarkytuvėje, o ne čia.
+# F10-C19c: layer groups
+	Stagger	Laipsniškas vėlinimas
+	Choose…	Pasirinkti…
+	File:	Failas:
+	Item:	Elementas:
+	Importing…	Importuojama…
+	Import External File	Importuoti išorinį failą
+	Import External File…	Importuoti išorinį failą…
+	Show origins	Rodyti kilmę
+	HLS ABR ladder	HLS ABR kopėčios
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming kopėčios: H.264 1080p, 720p, 480p ir 360p (6, 3, 1,5 ir 0,8 Mbps), AAC 160 kbps, 6 sekundžių segmentai; už seką aukštesnės versijos praleidžiamos
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Atkūrimo visame ekrane ekranas
+	Warn when free space is below	Įspėti, kai laisvos vietos mažiau nei
+	When a camera card is inserted	Įdėjus kameros kortelę
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Balta, su kontūru
+	White on a dark box	Balta ant tamsaus fono
+	Yellow, outlined	Geltona, su kontūru
+	Make Captions	Kurti subtitrus
+	Transcribing…	Transkribuojama…
+	{count} captions	Subtitrų: {count}
+	No captions yet	Subtitrų dar nėra
+	Make Quick Clip Captions	Kurti greitojo klipo subtitrus
+	Quick Clip Caption Style	Greitojo klipo subtitrų stilius
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD spartinimas: galimas su šiuo GPU (eksperimentinis)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD spartinimas: tik CPU (ROCm vykdymo aplinka netinkama naudoti)
+	ROCm runtime: {version}	ROCm vykdymo aplinka: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Būsena: neįdiegta. Vykdymo aplinka išjungta.
+	Status: installed and off.	Būsena: įdiegta ir išjungta.
+	Status: running.	Būsena: veikia.
+	I understand the warning above and want to use the runtime.	Supratau aukščiau pateiktą įspėjimą ir noriu naudoti vykdymo aplinką.
+	No sound folder	Nėra garsų aplanko
+	Search sounds	Ieškoti garsų
+	Place at playhead	Padėti ties grojimo galvute
+	{n} sounds loaded.	Įkelta garsų: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Atmesta garsų: {n} (pirmas: {id}: {reason}).
+	{n} sounds	Garsų: {n}
+	Licence: {spdx}	Licencija: {spdx}
+	Source: {source}	Šaltinis: {source}
+	Credit: {credit}	Autorystės nuoroda: {credit}
+	Sound Effects	Garso efektai
+	No style folder	Nėra stilių aplanko
+	No style	Be stiliaus
+	Open styles…	Atidaryti stilius…
+	{n} styles loaded.	Įkelta stilių: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Atmesta stilių: {n} (pirmas: {folder}: {message}).
+	Roles: {roles}	Vaidmenys: {roles}
+	Stream Copy	Srauto kopijavimas
+	Stream Copy failed.	Srauto kopijavimas nepavyko.
+	Bit-exact	Bitas į bitą
+	Compatible	Suderinama
+	MPEG-TS profile	MPEG-TS profilis
+	Preserve	Išsaugoti
+	Verify	Patikrinti
+	Copying…	Kopijuojama…
+	Cancelling…	Atšaukiama…
+	Guarantee	Garantija
+	Multiplex	Multipleksas
+	Service name	Paslaugos pavadinimas
+	Service provider	Paslaugos teikėjas
+	Timestamps	Laiko žymos
+	HSL Qualifier	HSL kvalifikatorius
+	Lightness Min	Mažiausias šviesumas
+	Lightness Max	Didžiausias šviesumas
+	Keep Selection	Išsaugoti pasirinkimą
+	Remove Selection	Pašalinti pasirinkimą
+	Matte View	Matinis rodinys
+	Allow this external request?	Leisti šią išorinę užklausą?
+	Provider	Tiekėjas
+	Purpose	Paskirtis
+	Address called	Kviečiamas adresas
+	Host	Serveris
+	Leaves this computer	Palieka šį kompiuterį
+	Size limit	Dydžio riba
+	Size reported	Nurodytas dydis
+	Terms	Sąlygos
+	Target	Paskirties vieta
+	Only project metadata	Tik projekto metaduomenys
+	File: {path}	Failas: {path}
+	Metadata (oEmbed)	Metaduomenys (oEmbed)
+	Size check	Dydžio patikra
+	I allow this one request	Leidžiu šią vieną užklausą
+	Approval is not connected yet; nothing is sent.	Patvirtinimas dar neprijungtas; nieko nesiunčiama.
+	The called address, with the video address inside it	Kviečiamas adresas su jame esančiu vaizdo įrašo adresu
+	This computer's IP address	Šio kompiuterio IP adresas
+	The program name (User-Agent: CFA4)	Programos pavadinimas (User-Agent: CFA4)
+	Object View	Objektų rodinys
+	{objects} objects, {beds} bed channels	{objects} objektų, {beds} bed kanalų
+	Mask Reveal	Atidengimas kauke
+	Start Size	Pradinis dydis
+	Expansion	Išplėtimas
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objektas
+	Saliency	Ryškumas
+	Face	Veidas
+	Largest	Didžiausias
+	Leftmost	Kairiausias
+	Rightmost	Dešiniausias
+	Custom Aspect	Pasirinktinis kraštinių santykis
+	Quick Clip Split Screen	Greitojo klipo padalytas ekranas
+	Follow faces	Sekti veidus
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatinis perkadravimas laiko kadre veidą, o ne judriausią sritį
+	Top and bottom	Viršuje ir apačioje
+	Split Screen	Padalytas ekranas
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Du kalbėtojai dviejose pusėse: pasirinktas klipas (dviejų žmonių planas) arba klipas po atkūrimo žymekliu
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Šioje versijoje nėra veidų atpažinimo: automatinis perkadravimas seka judriausią sritį
+	Face model	Veidų modelis
+	Download the face model	Atsisiųsti veidų modelį
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Veidų modelis ({kb} KB, {licence}) neatsisiųstas: perskaitykite licenciją, sutikite su ja ir atsisiųskite.
+	Downloading the face model…	Atsisiunčiamas veidų modelis…
+	The face model was downloaded.	Veidų modelis atsisiųstas.
+	Channel Matte	Kanalo kaukė
+	Matte Channel	Kaukės kanalas
+	Displacement Map	Poslinkio žemėlapis
+	Map	Žemėlapis
+	Horizontal Channel	Horizontalusis kanalas
+	Vertical Channel	Vertikalusis kanalas
+	Edges	Kraštai
+	Clamp	Apriboti
+	Wrap	Apgaubti
+	Transparent	Skaidru
+	Template tracker	Šablono sekiklis
+	Production Board	Gamybos lenta
+	Ready for approval	Paruošta tvirtinti
+	Not ready for approval: {reason}	Dar nepasirengta tvirtinti: {reason}
+	Blur Type	Suliejimo tipas
+	Blur Center	Suliejimo centras
+	Best	Geriausia
+	Text Reveal	Atidengimas tekstu
+	Bold	Pusjuodis
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	artima trukmei
+	whole sentences	ištisi sakiniai
+	few pauses	mažai pauzių
+	lively	gyva
+	keywords	raktažodžiai
+	Keywords (optional)	Raktažodžiai (nebūtina)
+	Find Clips	Rasti klipus
+	Find stretches of this length in what is said (transcribes the clip first)	Ieško tokios trukmės atkarpų tame, kas pasakyta (pirmiausia transkribuoja klipą)
+	Clip Suggestions	Klipų pasiūlymai
+	Play	Leisti
+	Use This Clip	Naudoti šį klipą
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Palikti tik šią greitojo klipo atkarpą (Atšaukti grąžina likusią dalį)
+	{count} suggestions	Pasiūlymų: {count}
+	No stretch of this length was found: try another length	Tokios trukmės atkarpos nerasta: bandykite kitą trukmę
+	Looking for clips…	Ieškoma klipų…
+	Clip kept. Undo brings the whole video back.	Klipas paliktas. Atšaukti grąžina visą vaizdo įrašą.
+	The clip changed: find clips again	Klipas pasikeitė: ieškokite klipų iš naujo
+	Suggest Quick Clips	Siūlyti greituosius klipus
+	Use Clip Suggestion	Naudoti klipo pasiūlymą
+	Debugging	Derinimas
+	Information	Informacija
+	Log level	Žurnalo lygis
+	Logs and Diagnostics	Žurnalai ir diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Variklis žurnalą rašo į duomenų katalogo aplanką Logs, po vieną failą per dieną, saugoma 14 dienų. Jei nustatytas aplinkos kintamasis RUST_LOG, jis pakeičia šį lygį.
+	Expressions…	Išraiškos…
+	Functions:	Funkcijos:
+	Run on a volume…	Vykdyti su tūriu…
+	This machine trusts this source.	Šis kompiuteris pasitiki šiuo šaltiniu.
+	This machine does not trust this source yet: it cannot be run here.	Šis kompiuteris dar nepasitiki šiuo šaltiniu: čia jo vykdyti negalima.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketas įrašytas: {path} ({files} failai). CFA4 jo niekur nesiunčia.
+	CFA4 editor	CFA4 redaktorius
+	Collecting…	Renkama…
+	Component	Komponentas
+	Copied.	Nukopijuota.
+	Create Diagnostics Bundle…	Sukurti diagnostikos paketą…
+	Log folder: {path}	Žurnalų aplankas: {path}
+	Open Log Folder	Atidaryti žurnalų aplanką
+	The bundle could not be written: {message}	Nepavyko įrašyti paketo: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Programų ir bibliotekų, kuriomis veikia šis CFA4, versijos. Nukopijuokite jas į pranešimą apie klaidą.
+	Versions	Versijos
+	not found on this computer	šiame kompiuteryje nerasta
+	not known	nežinoma
+	not part of this build	nėra šio darinio dalis
+	Box Blur	Dėžutinis suliejimas
+	Blur Radius	Suliejimo spindulys
+	Iterations	Iteracijos
+	Fractal Noise	Fraktalinis triukšmas
+	Fractal	Fraktalinis
+	Gate	Vartai
+	Measure Production	Matuoti gamybą
+	Layer	Sluoksnis
+	Lock	Užraktas
+	Needs review	Reikia peržiūros
+	Needs fix	Reikia taisyti
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Šablonas iš pavyzdžio…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Vaizdo įrašo kadrai ir taktai tampa karkasu; tada kiekvienam kadrui duokite savo vaizdą
+	Replace Shot…	Pakeisti kadrą…
+	The chosen shot takes your picture and keeps its place and length	Pasirinktas kadras gauna jūsų vaizdą ir išlaiko vietą bei trukmę
+	Finding the reference's shots…	Ieškoma pavyzdžio kadrų…
+	{count} shots found: choose a shot, then Replace Shot…	Rasta kadrų: {count}; pasirinkite kadrą, tada Pakeisti kadrą…
+	Quick Clip Template from Reference…	Greitojo klipo šablonas iš pavyzdžio…
+	Replace Quick Clip Shot…	Pakeisti greitojo klipo kadrą…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page} puslapis: perėjimas “{name}” neturi parametro “{param}”; jis praleidžiamas
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page} puslapis: perėjimas “{name}”: “{param}” negali būti “{value}”; lieka numatytoji reikšmė
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page} puslapis: perėjimas “{name}”: skaitomi tik pirmieji {count} parametrai
+	Conversion	Konvertavimas
+	Mirror Edges	Atspindėti kraštus
+	Motion Tile	Judanti plytelė
+	Output Height	Išvesties aukštis
+	Output Width	Išvesties plotis
+	Polar Coordinates	Polinės koordinatės
+	Polar to Rectangular	Iš polinių į stačiakampes
+	Rectangular to Polar	Iš stačiakampių į polines
+	Tile Center	Plytelės centras
+	Tile Height	Plytelės aukštis
+	Tile Width	Plytelės plotis
+	Set Caption Style/Layer/Review/Lock	Nustatyti subtitro stilių/sluoksnį/peržiūrą/užraktą
+	Time Displacement	Laiko poslinkis
+	Max Displacement (seconds)	Didžiausias poslinkis (sekundėmis)
+	Mask feather	Kaukės išblukinimas
+	Mask opacity	Kaukės nepermatomumas
+	Mask expansion	Kaukės išplėtimas
+	Background Blur	Fono suliejimas
+	Matte Layer	Kaukės sluoksnis
+	Matte From	Kaukė iš
+	Matte Feather	Kaukės švelninimas
+	Stretch Matte to Fit	Ištempti kaukę, kad tilptų
+	Invert Matte	Apversti kaukę
+	Ripple	Bangavimas
+	Ripple Center	Bangavimo centras
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Trumpų vaizdo įrašų kūrimas
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Sukurkite trumpą vertikalų vaizdo įrašą viename lange CFA4 Qt redaktoriaus greituoju režimu
+	DIF stream	DIF srautas
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Apsaugoti slaptažodžiu
+	Repeat the password	Pakartokite slaptažodį
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Pamiršto slaptažodžio atkurti neįmanoma. Apsaugotą failą atveria tik CFA4.
+	Short password: use at least 12 characters.	Trumpas slaptažodis: naudokite bent 12 simbolių.
+	Enter a password.	Įveskite slaptažodį.
+	The passwords do not match.	Slaptažodžiai nesutampa.
+	Import pack…	Importuoti paketą…
+	Open a recipe folder first; the pack is unpacked into it.	Pirmiausia atidarykite receptų aplanką; paketas bus išpakuotas į jį.
+	{n} files unpacked into {dest}.	{n} failų išpakuota į {dest}.
+	Background Replace	Fono pakeitimas
+	Replacement Layer	Pakeitimo sluoksnis
+	ADM file:	ADM failas:
+	Choose an output file other than the source.	Pasirinkite šaltiniui nepanašų išvesties failą.
+	Choose two different tracks.	Pasirinkite du skirtingus takelius.
+	First track:	Pirmasis takelis:
+	Objects (track: UID, format, pack):	Objektai (takelis: UID, formatas, paketas):
+	Output file:	Išvesties failas:
+	Second track:	Antrasis takelis:
+	Swap ADM Tracks	Sukeisti ADM takelius
+	Swap ADM Tracks…	Sukeisti ADM takelius…
+	Swapped ({n} objects moved): {file}	Sukeista (perkelta objektų: {n}): {file}
+	{n} tracks, {m} objects	Takelių: {n}, objektų: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Subtitrai keliami į aktyvią seką. Transkripcijos arba oEmbed failui reikalingas elementas.
+	Imported ({provider}).	Importuota ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elementas {item}): {provider}, versija {revision}, {file}
+	Add to selection	Pridėti prie žymėjimo
+	Area selection	Srities žymėjimas
+	Combination	Kombinacija
+	Deselect	Panaikinti žymėjimą
+	Multi-button gesture	Kelių mygtukų gestas
+	On release	Atleidus
+	Rocker	Sūpuoklinis gestas
+	Wheel	Ratukas
+	Wheel down	Ratukas žemyn
+	Wheel left	Ratukas kairėn
+	Wheel right	Ratukas dešinėn
+	Wheel up	Ratukas aukštyn
+	after {gesture}	po {gesture}
+	area	sritis
+	gesture	gestas
+	rocker	sūpuoklė
+	selection	žymėjimas
+	Goal	Tikslas
+	(start of the plan)	(plano pradžia)
+	3D (ST 429-10)	Stereoskopinis 3D (ST 429-10)
+	Acceptance criteria	Priėmimo kriterijai
+	Add to favourites	Pridėti prie mėgstamiausių
+	Agent	Programinis agentas
+	All motion	Visi judesiai
+	All origins	Visi šaltiniai
+	All recipes	Visi receptai
+	Anchor X	Inkaras X
+	Anchor Y	Inkaras Y
+	Apply Effect	Taikyti efektą
+	Caution	Atsargiai
+	Certificates	Sertifikatai
+	Changes requested	Paprašyta pakeitimų
+	Completed	Užbaigta
+	Content hash: {hash}	Turinio maiša: {hash}
+	Dependencies	Priklausomybės
+	Exclusions	Išimtys
+	Executing	Vykdoma
+	Execution authorized	Vykdymas patvirtintas
+	Expected output	Numatomas rezultatas
+	Favourites	Mėgstamiausi
+	HTML (shown as text, not run):	HTML (rodomas kaip tekstas, nevykdomas):
+	Import Report	Importavimo ataskaita
+	Important	Svarbu
+	Imported	Importuota
+	Mine	Mano
+	Motion blur	Judesio suliejimas
+	Motion blur angle	Judesio suliejimo kampas
+	No plans yet.	Planų dar nėra.
+	Not carried into the exported file:	Neperkelta į eksportuotą failą:
+	Nothing was changed: the clip keeps its keyframes.	Nieko nepakeista: klipas išlaiko savo pagrindinius kadrus.
+	Own	Savi
+	Plan Review	Plano peržiūra
+	Plan scope	Plano apimtis
+	Plans are not available: {why}	Planai nepasiekiami: {why}
+	Recently used	Neseniai naudoti
+	Remove from favourites	Pašalinti iš mėgstamiausių
+	Replace keyframes	Pakeisti pagrindinius kadrus
+	Risks	Rizikos
+	Session	Seansas
+	Show report	Rodyti ataskaitą
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klipas jau turi pagrindinius kadrus ten, kur šis receptas animuoja. Pakeisti juos recepto kadrais? Vienas „Atšaukti“ juos sugrąžins.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Rezultatas nėra tapatus šaltinio programos išvesčiai: {unsupported} elementai nebuvo importuoti, o {converted} buvo konvertuoti apytiksliai.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Šiame projekte nėra 3D išteklių. Importuokite glTF, GLB, OBJ arba STL failą.
+	Tip	Patarimas
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
+	{n} plans	{n} planai

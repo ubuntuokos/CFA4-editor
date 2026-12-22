@@ -5,8 +5,10 @@
 //!   48 or 96 kHz with 1 to 16 channels and a block align of 3 bytes a channel; the sound of a
 //!   composition keeps its sample rate and channel count from reel to reel, and a reel without
 //!   sound in a composition that has sound is a warning. Channel counts other than 6, 8 and 16
-//!   (the ST 429-2 configurations) are warnings. The MCA labels (ST 429-2 Annex A) are not read
-//!   yet: `cfa4-mxf` does not expose them.
+//!   (the ST 429-2 configurations) are warnings. The MCA labels are `DCP.RDD52.011`'s (RDD 52
+//!   10.3, `rdd52-bv21` only): Channel Configuration 4, a soundfield group, no group of
+//!   soundfield groups, no label on channels 9, 10 and 16, no duplicate channel, and the same
+//!   layout in every reel. The silence of the unused channels is not measured yet.
 //! - `DCP.AUD.002` (ITU-R BS.1770-4, EBU R128): the integrated loudness, loudness range and true
 //!   peak of each composition, over the played range of every reel in reel order. Channels 1-6
 //!   are the programme (L, R, C, LFE, Ls, Rs; the LFE is left out, the surrounds weigh 1.41);
@@ -38,6 +40,8 @@ pub(crate) struct Audio {
     pub iab: Option<(Vec<Finding>, String)>,
     /// `DCP.RDD52.003`; `None` when the profile does not have it.
     pub rdd52: Option<(Vec<Finding>, String)>,
+    /// `DCP.RDD52.011`; `None` when the profile does not have it.
+    pub rdd52_mca: Option<(Vec<Finding>, String)>,
 }
 
 fn rational(r: cfa4_mxf::Rational) -> Rational {
@@ -61,8 +65,17 @@ fn location(cpl: &str, reel: usize, a: &ReelAsset) -> Location {
 }
 
 /// Checks the sound of `cpls`; `None` when cancelled.
-pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: bool, iab: bool, rdd52: bool, control: &ValidationControl) -> Option<Audio> {
+pub(crate) fn check(
+    cpls: &[(String, Composition)],
+    files: &Files,
+    loudness: bool,
+    iab: bool,
+    rdd52: bool,
+    mca: bool,
+    control: &ValidationControl,
+) -> Option<Audio> {
     let mut rdd52_sound = Vec::new();
+    let mut rdd52_mca = Vec::new();
     let mut opened: BTreeMap<Uuid, Option<Opened>> = BTreeMap::new();
     let mut pcm = Vec::new();
     let mut checked = 0usize;
@@ -70,6 +83,7 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
         // (sample rate, channels) of the first sound, and the reels without sound
         let mut first: Option<(Rational, u32)> = None;
         let mut silent = Vec::new();
+        let mut layouts: Vec<(String, cfa4_mxf::mca::SoundMca)> = Vec::new();
         for (r, reel) in c.reels.iter().enumerate() {
             let Some(a) = reel.assets.iter().find(|a| a.kind == AssetKind::MainSound) else {
                 silent.push(r + 1);
@@ -101,6 +115,17 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
             if ![48_000, 96_000].into_iter().any(|r| rate.same_value(Rational { num: r, den: 1 })) {
                 fail(format!("'{path}' is sampled at {rate}; D-Cinema sound is 48 or 96 kHz"));
             }
+            if mca {
+                match cfa4_mxf::mca::sound_mca(&o.src) {
+                    Ok(m) => {
+                        mca_labels(path, &m, &loc, &mut rdd52_mca);
+                        layouts.push((path.clone(), m));
+                    }
+                    Err(e) => {
+                        rdd52_mca.push(Finding::new(RDD52_MCA, Status::Unchecked, format!("'{path}': the MCA labels cannot be read: {e}")).at(loc.clone()))
+                    }
+                }
+            }
             if rdd52 && !rate.same_value(Rational { num: 48_000, den: 1 }) {
                 let m = format!("'{path}' is sampled at {rate}; RDD 52 sound is 48 kHz");
                 rdd52_sound.push(Finding::new(RDD52_SOUND, Status::Fail, m).at(loc.clone()));
@@ -127,6 +152,20 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
             if (1..=16).contains(&s.channels) && ![6, 8, 16].contains(&s.channels) {
                 let m = format!("'{path}' has {} channels, not one of the ST 429-2 configurations (6, 8, 16)", s.channels);
                 pcm.push(Finding::new(AUD_PCM, Status::Warning, m).at(loc));
+            }
+        }
+        if let Some((p0, m0)) = layouts.first() {
+            for (p, m) in layouts.iter().skip(1) {
+                if m.channel_assignment != m0.channel_assignment || m.channel_count != m0.channel_count || layout(m) != layout(m0) {
+                    rdd52_mca.push(
+                        Finding::new(
+                            RDD52_MCA,
+                            Status::Fail,
+                            format!("'{p}' has another channel layout than '{p0}'; RDD 52 10.3.1 keeps it constant in the composition"),
+                        )
+                        .at(Location::file(cpl.as_str())),
+                    );
+                }
             }
         }
         if first.is_some() && !silent.is_empty() {
@@ -158,7 +197,62 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, loudness: boo
         loudness,
         iab,
         rdd52: rdd52.then(|| (rdd52_sound, format!("{checked} sound track files are sampled at 48 kHz"))),
+        rdd52_mca: mca.then(|| (rdd52_mca, format!("{checked} sound track files follow the RDD 52 channel assignment and MCA rules"))),
     })
+}
+
+/// The channel labels of a sound track file as (channel, tag symbol), sorted: what must stay the same
+/// from reel to reel.
+fn layout(m: &cfa4_mxf::mca::SoundMca) -> Vec<(Option<u32>, Option<String>)> {
+    let mut v: Vec<_> = m.labels.iter().map(|l| (l.channel_id, l.tag_symbol.clone())).collect();
+    v.sort();
+    v
+}
+
+/// `DCP.RDD52.011` for one sound track file (RDD 52 10.3.1 and 10.3.2). The silence of the unused
+/// channels is not measured here.
+fn mca_labels(path: &str, m: &cfa4_mxf::mca::SoundMca, loc: &Location, out: &mut Vec<Finding>) {
+    use cfa4_mxf::mca::McaKind;
+    let mut fail = |msg: String| out.push(Finding::new(RDD52_MCA, Status::Fail, msg).at(loc.clone()));
+    // ST 429-2 Table A.4: ...10.03.01.cc.00 with byte 15 (Configuration) 04h
+    match m.channel_assignment {
+        None => fail(format!("'{path}' has no ChannelAssignment; RDD 52 10.3.1 requires ST 429-2 Channel Configuration 4")),
+        Some(ca) if ca[8..13] != [0x04, 0x02, 0x02, 0x10, 0x03] || ca[13] != 0x01 || ca[14] != 0x04 => {
+            fail(format!("'{path}' has a ChannelAssignment that is not ST 429-2 Channel Configuration 4 (RDD 52 10.3.1)"))
+        }
+        Some(_) => {}
+    }
+    if m.labels.is_empty() {
+        fail(format!("'{path}' has no MCA label sub-descriptors (RDD 52 10.3.2)"));
+        return;
+    }
+    if !m.labels.iter().any(|l| l.kind == McaKind::SoundfieldGroup) {
+        fail(format!("'{path}' has no soundfield group label (RDD 52 10.3.2)"));
+    }
+    if m.labels.iter().any(|l| l.kind == McaKind::GroupOfSoundfieldGroups) {
+        fail(format!("'{path}' has a GroupOfSoundfieldGroupsLabelSubDescriptor, which RDD 52 10.3.2 forbids"));
+    }
+    let groups: Vec<[u8; 16]> = m.labels.iter().filter(|l| l.kind == McaKind::SoundfieldGroup).filter_map(|l| l.link_id).collect();
+    let mut seen = Vec::new();
+    for l in m.labels.iter().filter(|l| l.kind == McaKind::Channel) {
+        let Some(ch) = l.channel_id else {
+            fail(format!("'{path}' has an audio channel label without a channel id"));
+            continue;
+        };
+        if m.channel_count.is_some_and(|n| ch == 0 || ch > n) {
+            fail(format!("'{path}' labels channel {ch} but has {} channels", m.channel_count.unwrap_or(0)));
+        }
+        if [9, 10, 16].contains(&ch) {
+            fail(format!("'{path}' labels channel {ch}; RDD 52 10.3.1 leaves channels 9, 10 and 16 unused"));
+        }
+        if seen.contains(&ch) {
+            fail(format!("'{path}' labels channel {ch} twice"));
+        }
+        seen.push(ch);
+        if l.group_link_id.is_some_and(|g| !groups.contains(&g)) {
+            fail(format!("'{path}': the label of channel {ch} names a soundfield group that is not in the file"));
+        }
+    }
 }
 
 /// `DCP.AUD.002` for one composition: one finding. `None` when cancelled.

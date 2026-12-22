@@ -15,6 +15,7 @@
 
 pub mod gesture;
 pub mod midi;
+pub mod midi_out;
 
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -32,6 +33,16 @@ impl DeviceId {
     /// The id of a HID device from its USB ids and its physical path (`HID_PHYS`).
     pub fn hid(vid: u16, pid: u16, phys: &str) -> Self {
         DeviceId(format!("hid:{vid:04x}:{pid:04x}:{phys}"))
+    }
+
+    /// The id of a HID device with a unique serial number: `hid:<vid>:<pid>:sn:<hash prefix>`.
+    /// `serial_hash` is `sha256:<hex>` (the adapters never pass the serial itself, plan §4.2) or
+    /// bare hex; the first 16 hex digits are kept. A profile bound to this id survives a move to
+    /// another USB port (plan §7.3, annex E7). Returns `None` when the hash has no hex digit.
+    pub fn hid_serial(vid: u16, pid: u16, serial_hash: &str) -> Option<Self> {
+        let hex = serial_hash.strip_prefix("sha256:").unwrap_or(serial_hash);
+        let prefix: String = hex.chars().filter(char::is_ascii_hexdigit).take(16).map(|c| c.to_ascii_lowercase()).collect();
+        if prefix.is_empty() { None } else { Some(DeviceId(format!("hid:{vid:04x}:{pid:04x}:sn:{prefix}"))) }
     }
 
     /// The id of a network source from its protocol and its address as the user gave it
@@ -175,6 +186,8 @@ pub enum MidiKind {
     Note,
     Rpn,
     Nrpn,
+    /// Pitch bend on `channel`: the 14-bit fader position of Mackie-style motor faders (`number` is not used).
+    PitchBend,
 }
 
 /// The physical control an input belongs to.
@@ -366,6 +379,12 @@ pub enum FeedbackTarget {
     Tally {
         index: u16,
     },
+    /// The image on one display key (integration annex E4); the value is [`FeedbackValue::Image`].
+    KeyImage {
+        control: ControlId,
+    },
+    /// The brightness of the whole device; the value is [`FeedbackValue::Percent`].
+    Brightness,
 }
 
 /// A feedback value; the I/O crate turns it into the device's own protocol.
@@ -381,6 +400,11 @@ pub enum FeedbackValue {
     Tick(i64),
     /// A tally light state (READY-V4.1).
     Tally(TallyState),
+    /// A reference to an image the Qt side rendered, `"<ring>:<slot>:<w>x<h>"` into the key image
+    /// ring of `surface.imageRing`; the pixels never travel in JSON (annex E4).
+    Image(String),
+    /// 0–100 per cent.
+    Percent(u8),
 }
 
 /// Which tally lights a source has on. A source on air is `program`; one lined up is `preview`;
@@ -462,6 +486,30 @@ pub struct DeviceCounters {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn serial_device_id_is_stable_and_never_the_serial() {
+        let a = DeviceId::hid_serial(0x0300, 0x1010, "sha256:ABCDEF0123456789aabbccdd").expect("id");
+        assert_eq!(a.0, "hid:0300:1010:sn:abcdef0123456789");
+        assert_eq!(a, DeviceId::hid_serial(0x0300, 0x1010, "abcdef0123456789ffff").expect("id"));
+        assert!(DeviceId::hid_serial(1, 2, "sha256:zz").is_none());
+        assert!(DeviceId::hid_serial(1, 2, "").is_none());
+    }
+
+    #[test]
+    fn key_image_feedback_roundtrips() {
+        let f = SurfaceFeedback {
+            device: DeviceId("hid:0300:1010:sn:ab".into()),
+            target: FeedbackTarget::KeyImage { control: ControlId::hid_named("key3") },
+            value: FeedbackValue::Image("ring:7".into()),
+            priority: FeedbackPriority::Immediate,
+            at: MonoNs(1),
+        };
+        let back: SurfaceFeedback = serde_json::from_str(&serde_json::to_string(&f).expect("ser")).expect("de");
+        assert_eq!(back, f);
+        let b = SurfaceFeedback { target: FeedbackTarget::Brightness, value: FeedbackValue::Percent(60), ..f };
+        assert_eq!(serde_json::from_str::<SurfaceFeedback>(&serde_json::to_string(&b).expect("ser")).expect("de"), b);
+    }
 
     #[test]
     fn relative_encodings() {

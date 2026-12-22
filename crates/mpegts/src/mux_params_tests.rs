@@ -313,3 +313,109 @@ fn ffprobe_accepts_ts_m2ts_and_cbr_output() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// CodeRabbit on the PMT: 16 streams with language descriptors need more than one packet; the
+/// section is carried whole, on its own continuity counter, and its CRC holds.
+#[test]
+fn a_pmt_longer_than_a_packet_is_split_not_cut() {
+    let streams = [MuxCodec::AacAdts; 16];
+    let params = TsParams { languages: vec![*b"hun"; 16], ..TsParams::default() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &params).unwrap();
+    m.write(0, &adts_frame(0), 0, None, true).unwrap();
+    let data = m.finish().unwrap();
+    let packets = scan(&data);
+    let pmt: Vec<usize> = packets.iter().enumerate().filter(|(_, p)| p.0 == 0x1000).map(|(k, _)| k).collect();
+    assert_eq!(pmt.len(), 2, "one PMT of two packets");
+    assert_eq!(data[pmt[0] * 188 + 1] & 0x40, 0x40);
+    assert_eq!(data[pmt[1] * 188 + 1] & 0x40, 0);
+    assert_eq!((data[pmt[0] * 188 + 3] & 15, data[pmt[1] * 188 + 3] & 15), (0, 1));
+    let mut payload = data[pmt[0] * 188 + 5..(pmt[0] + 1) * 188].to_vec();
+    payload.extend_from_slice(&data[pmt[1] * 188 + 4..(pmt[1] + 1) * 188]);
+    let len = usize::from(payload[1] & 0x0F) << 8 | usize::from(payload[2]);
+    assert!(len + 3 > 183, "{len}");
+    assert_eq!(crate::ts::crc32_mpeg(&payload[..3 + len]), 0, "the CRC covers the whole section");
+    // every elementary stream and its language is in it
+    assert_eq!(payload[..3 + len].windows(6).filter(|w| *w == [0x0A, 4, b'h', b'u', b'n', 0]).count(), 16);
+}
+
+/// CodeRabbit: a wait in a variable-rate stream still repeats the tables at the set periods.
+#[test]
+fn a_long_wait_repeats_the_tables_at_the_set_periods() {
+    let params = TsParams { psi_period_ms: 50, sdt_period_ms: 100, ..dvb() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video], 20_000_000, &params).unwrap();
+    m.write(0, &mpeg2_frame(1, 0, false, 500), 0, None, true).unwrap();
+    m.write(0, &mpeg2_frame(2, 1, false, 500), 90_000, None, true).unwrap();
+    let packets = scan(&m.finish().unwrap());
+    let count = |pid: u16| packets.iter().filter(|p| p.0 == pid).count();
+    // about a second between the two pictures: 20 PAT, 10 SDT
+    assert!(count(0) >= 15, "{} PATs", count(0));
+    assert!(count(0x11) >= 8, "{} SDTs", count(0x11));
+}
+
+/// CodeRabbit: at a constant rate a long unit does not hold the tables back until its end.
+#[test]
+fn a_long_unit_at_a_constant_rate_repeats_the_tables_inside() {
+    let params = TsParams { cbr: true, ..TsParams::default() };
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &[MuxCodec::Mpeg2Video], 1_500_000, &params).unwrap();
+    m.write(0, &mpeg2_frame(1, 0, false, 60_000), 0, None, true).unwrap();
+    let packets = scan(&m.finish().unwrap());
+    // 60 KB at 1.5 Mbit/s is about 320 ms: a PAT at least every 100 ms
+    assert!(packets.iter().filter(|p| p.0 == 0).count() >= 3);
+}
+
+/// CodeRabbit: a PCR on another stream's PID is not held back by the packets of the others.
+#[test]
+fn the_pcr_does_not_wait_for_a_packet_of_its_own_pid() {
+    let rate = 1_500_000u64;
+    let params = TsParams { cbr: true, pcr_pid: Some(0x101), ..TsParams::default() };
+    let data = mux(MuxFormat::Ts, rate, &params, &video(40), 0).unwrap();
+    let packets = scan(&data);
+    assert!(packets.iter().all(|p| p.2.is_none() || p.0 == 0x101));
+    let gap = longest_gap(&packets, |p| p.2.is_some()) as f64 * 188.0 * 8.0 / rate as f64 * 1000.0;
+    assert!(gap <= 41.0, "PCR every {gap} ms");
+}
+
+/// The video of a long-GOP copy (`pics` pictures of 1 MiB) comes first, the audio of the same
+/// time only after it. Returns the muxed bytes, or the error of the first write that failed.
+fn stalled_audio(pics: i64) -> MuxResult<Vec<u8>> {
+    let streams = [MuxCodec::Mpeg2Video, MuxCodec::AacAdts];
+    let mut m = Muxer::with_params(Vec::new(), MuxFormat::Ts, &streams, 20_000_000, &TsParams::default())?;
+    for k in 0..pics {
+        let frame = mpeg2_frame(if k % 25 == 0 { 1 } else { 2 }, k as u16 % 5, false, 1 << 20);
+        m.write(0, &frame, 63_000 + k * FRAME, None, k % 25 == 0)?;
+    }
+    let mut t = 63_000 - 1920;
+    let mut a = 0u8;
+    while t < 63_000 + pics * FRAME {
+        m.write(1, &adts_frame(a), t, None, true)?;
+        t += 1920;
+        a = a.wrapping_add(1);
+    }
+    m.finish()
+}
+
+/// Long-GOP copy (SCE-001 audit 4.2/10, P2a.2 point 7). Measured: a stalled stream does not break
+/// the decode-time order, because the packet scheduler holds the video back until the stalled stream
+/// has a unit; the first audio frame (due first) goes out before the first picture.
+#[test]
+fn a_stalled_stream_does_not_break_the_decode_time_order() {
+    let out = stalled_audio(40).unwrap();
+    let video_pid = TsParams::default().first_es_pid;
+    let (mut video_units, mut first_audio) = (0usize, None);
+    for (pid, start, _) in scan(&out) {
+        if start && pid == video_pid {
+            video_units += 1;
+        } else if start && pid == video_pid + 1 && first_audio.is_none() {
+            first_audio = Some(video_units);
+        }
+    }
+    assert!(first_audio.is_some_and(|n| n <= 1), "video units ahead of the first audio: {first_audio:?}");
+}
+
+/// What waits for the stalled stream is bounded: past 64 MiB the write fails with an error that
+/// names the stream, instead of the memory growing without a limit.
+#[test]
+fn a_stream_stalled_past_the_queue_limit_is_an_error() {
+    let e = stalled_audio(70).unwrap_err().to_string();
+    assert!(e.contains("64 MiB") && e.contains("stream 1"), "{e}");
+}

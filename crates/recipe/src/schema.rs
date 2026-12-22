@@ -9,9 +9,9 @@ use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
 
 /// The newest schema version this crate reads and writes.
-pub const SCHEMA_VERSION: u32 = 2;
-/// The oldest one it still reads. Version 2 only adds optional fields and variants (J-4, J-6); a
-/// recipe that uses one of them must say `schema_version: 2`.
+pub const SCHEMA_VERSION: u32 = 3;
+/// The oldest one it still reads. Versions 2 and 3 only add optional fields and variants (J-4, J-6; the
+/// free cubic Bezier ease); a recipe that uses one of them must say the version that introduced it.
 pub const MIN_SCHEMA_VERSION: u32 = 1;
 
 /// What this engine can apply, by name: the strings a recipe may list in `compat.requires`.
@@ -23,9 +23,12 @@ pub const FEATURES: &[&str] = &[
     "easing.elastic",
     "easing.bounce",
     "easing.influence",
+    "easing.cubic_bezier",
+    "path.handles",
     "property.anchor",
     "property.shutter_angle",
     "property.position_path",
+    "property.basic_3d",
 ];
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -130,6 +133,28 @@ pub struct Step {
     /// The curve a `position_path` step walks along (schema 2, J-4); absent for every other property.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub path: Option<PathSpec>,
+    /// The mask a `mask_shape` step makes (schema 3); absent for every other property.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mask: Option<MaskSpec>,
+}
+
+/// A mask shape (schema 3): drawn once on the clip's Opacity effect when the clip has no mask yet;
+/// the `mask_feather`, `mask_opacity` and `mask_expansion` steps then animate it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MaskSpec {
+    pub shape: MaskShape,
+    /// Centre in clip pixels.
+    pub center: [f64; 2],
+    /// Width and height in pixels (an ellipse's full axes).
+    pub size: [f64; 2],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MaskShape {
+    Ellipse,
+    Rect,
 }
 
 /// A curved motion path: waypoints joined by a smooth curve, walked from the step's start to its
@@ -142,6 +167,11 @@ pub struct PathSpec {
     /// How the speed along the path changes over the step.
     #[serde(default)]
     pub ease: PathEase,
+    /// Spline handles (schema 3): one entry per point, `[in_x, in_y, out_x, out_y]` as offsets from
+    /// the point in pixels (`handle_in` points back, `handle_out` forward), or `null` for the
+    /// automatic smooth handles of that point. Absent: every point is automatic.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub handles: Option<Vec<Option<[f64; 4]>>>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -171,6 +201,16 @@ pub enum Property {
     ShutterAngle,
     /// A curved path for the position (schema 2, J-4); the step carries `path`, not keys.
     PositionPath,
+    /// The Basic 3D effect (schema 2, J-8): swivel and tilt in degrees, distance to the image.
+    Swivel,
+    Tilt,
+    Distance,
+    /// A mask drawn on the clip (schema 3); the step carries `mask`, not keys.
+    MaskShape,
+    /// The first mask's feather in pixels, opacity (0..1) and expansion in pixels (schema 3).
+    MaskFeather,
+    MaskOpacity,
+    MaskExpansion,
 }
 
 impl Property {
@@ -187,12 +227,27 @@ impl Property {
             Property::AnchorY => "anchor_y",
             Property::ShutterAngle => "shutter_angle",
             Property::PositionPath => "position_path",
+            Property::Swivel => "swivel",
+            Property::Tilt => "tilt",
+            Property::Distance => "distance",
+            Property::MaskShape => "mask_shape",
+            Property::MaskFeather => "mask_feather",
+            Property::MaskOpacity => "mask_opacity",
+            Property::MaskExpansion => "mask_expansion",
         }
     }
 
     /// Whether the property needs schema version 2.
     pub fn needs_v2(self) -> bool {
-        matches!(self, Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath)
+        matches!(
+            self,
+            Property::AnchorX | Property::AnchorY | Property::ShutterAngle | Property::PositionPath | Property::Swivel | Property::Tilt | Property::Distance
+        )
+    }
+
+    /// Whether the property needs schema version 3.
+    pub fn needs_v3(self) -> bool {
+        matches!(self, Property::MaskShape | Property::MaskFeather | Property::MaskOpacity | Property::MaskExpansion)
     }
 
     /// Inclusive range of values the property may take.
@@ -204,6 +259,12 @@ impl Property {
             Property::Rotation => (-36_000.0, 36_000.0),
             Property::PositionX | Property::PositionY | Property::AnchorX | Property::AnchorY | Property::PositionPath => (-100_000.0, 100_000.0),
             Property::ShutterAngle => (0.0, 360.0),
+            Property::Swivel | Property::Tilt => (-90.0, 90.0),
+            Property::Distance => (-10_000.0, 10_000.0),
+            Property::MaskShape => (0.0, 0.0),
+            Property::MaskFeather => (0.0, 2_000.0),
+            Property::MaskOpacity => (0.0, 1.0),
+            Property::MaskExpansion => (-2_000.0, 2_000.0),
         }
     }
 }
@@ -221,6 +282,10 @@ pub struct Key {
     /// the default handles reach one third.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub influence: Option<[f64; 2]>,
+    /// Free cubic Bezier (schema 3), `[x1, y1, x2, y2]` as in CSS `cubic-bezier`: `x1` and `x2` in 0..=1,
+    /// `y1` and `y2` in -2..=3 (below 0 or above 1 overshoots). Only with the easing `cubic_bezier`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub curve: Option<[f64; 4]>,
 }
 
 /// A literal number or a reference to a [`Parameter`] resolved when the recipe is applied.
@@ -250,12 +315,19 @@ pub enum Easing {
     Back,
     Elastic,
     Bounce,
+    /// A free cubic Bezier (schema 3); the key carries `curve`.
+    CubicBezier,
 }
 
 impl Easing {
     /// Whether the easing needs schema version 2.
     pub fn needs_v2(self) -> bool {
         matches!(self, Easing::Sine | Easing::Expo | Easing::Circ | Easing::Back | Easing::Elastic | Easing::Bounce)
+    }
+
+    /// Whether the easing needs schema version 3.
+    pub fn needs_v3(self) -> bool {
+        self == Easing::CubicBezier
     }
 }
 

@@ -1238,6 +1238,7 @@
 	Position, Scale & Rotation	Pozíció, méretezés és forgatás
 	Point tracker	Pontkövető
 	Correlation tracker	Korrelációs követő
+	Template tracker	Sablonkövető
 	Show graphs	Grafikonok megjelenítése
 	Stop tracking	Követés leállítása
 	Track selected mask backward	Kijelölt maszk követése visszafelé
@@ -4263,6 +4264,16 @@ export.summary	Low	alacsony
 	Clear Legibility Markers	Olvashatósági jelölők törlése
 	Text legibility: no problems found	Szöveg olvashatósága: nincs probléma
 	Text legibility: {count} problems marked on the timeline (orange markers)	Szöveg olvashatósága: {count} probléma megjelölve az idővonalon (narancssárga jelölők)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Függőleges képfutás
+	Rolls per Second	Képfutás másodpercenként
+	Bar Height	Szinkroncsík magassága
+	Tear	Szakadás
+	TV Reception	TV-vétel
+	Ghost Offset	Szellemkép eltolása
+	Ghost Strength	Szellemkép erőssége
+	Interference	Interferencia
+	Old TV	Régi tévé
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitmélység-csökkentés
 	Bits per Channel	Bit csatornánként
@@ -4293,6 +4304,17 @@ export.summary	Low	alacsony
 	Tiles	Csempék
 	Band Direction	Sávok iránya
 	Jitter Direction	Remegés iránya
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Képugrás
+	Jumps per Second	Ugrás másodpercenként
+	Wave Jitter	Hullámzó remegés
+	Line Block	Sorblokkok
+	Band Height	Sávmagasság
+	Analog Noise	Analóg zaj
+	Digital Stripe	Digitális csík
+	Density	Sűrűség
+	Stripe Height	Csíkmagasság
+	Color Intensity	Színerősség
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Féltónus
 	Dither	Dither
@@ -4755,8 +4777,8 @@ export.summary	Low	alacsony
 	{name}: {error}	{name}: {error}
 	Looking for devices…	Eszközök keresése…
 	No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.	Nem található MIDI-vezérlő vagy jog/shuttle eszköz. Csatlakoztasson egyet, majd nyomja meg a Frissítés gombot.
-	Control Surfaces	Vezérlőfelületek
-	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlőfelületek használata (MIDI-vezérlők, jog/shuttle eszközök)
+	Control Surfaces	Vezérlők
+	Use control surfaces (MIDI controllers, jog/shuttle devices)	Vezérlők használata (MIDI-vezérlők, jog/shuttle eszközök)
 	Mapping controls to commands, MIDI Learn and the MIDI Monitor come in a later version; the choices here are remembered until then.	A vezérlők parancsokhoz rendelése, a MIDI Learn és a MIDI-monitor egy későbbi változatban érkezik; az itt megadott beállításokat addig is megjegyzi a program.
 	CFA4 ShuttlePRO	CFA4 ShuttlePRO
 	Kdenlive-style ShuttlePRO	Kdenlive-szerű ShuttlePRO
@@ -4771,6 +4793,13 @@ export.summary	Low	alacsony
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	{page}. oldal: a(z) „{template}” grafikasablonban nincs mező a blokk minden szövegének; a többi kimarad
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	{page}. oldal: a(z) „{control}” → „{part}” sablonmező nincs használva (nincs ilyen szövegvezérlő, vagy nem fej, törzs vagy láb)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	{page}. oldal: a cím-, nyitó-, fejezetcím- és alsósáv-oldalakon a képek kimaradnak
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitzúzó
+	Stutter	Dadogás
+	Downsample	Mintavétel-ritkítás
+	Period	Periódus
+	Slice Length	Szelet hossza
+	Probability	Valószínűség
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatikus szín
 	Auto Contrast	Automatikus kontraszt
@@ -4780,6 +4809,9 @@ export.summary	Low	alacsony
 	Black Clip	Fekete vágása
 	White Clip	Fehér vágása
 	Snap Neutral Midtones	Semleges középtónusok
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alulra igazítás
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Fekete sávos 2,39:1-es képet a képkocka aljára tol: mindkét fekete sáv felülre kerül, hely marad a feliratnak
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Kép a képben, 35%, bal felső
 	Picture-in-picture: 35 % scale in the upper left	Kép a képben: 35%-os méret bal felül
@@ -4791,6 +4823,11 @@ export.summary	Low	alacsony
 	Split screen: the middle half of the picture fills the left half of the frame	Osztott kép: a kép középső fele kitölti a képkocka bal felét
 	Split Screen Right	Osztott kép, jobb
 	Split screen: the middle half of the picture fills the right half of the frame	Osztott kép: a kép középső fele kitölti a képkocka jobb felét
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kéttónusú
+	Gradient Map	Színátmenet-leképezés
+	Night Vision	Éjjellátó
+	Midtone Color	Középtónus színe
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Pásztázósorok erőssége
@@ -4817,6 +4854,13 @@ export.summary	Low	alacsony
 	Lower Threshold	Alsó küszöb
 	Upper Threshold	Felső küszöb
 	Ascending	Növekvő
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Csillagsugár
+	Diffraction	Diffrakció
+	Light Trails	Fénycsíkok
+	Trail Length	Csíkhossz
+	Neon	Neon
+	Hue Drift	Színárnyalat-vándorlás
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Időbeli zajcsökkentés
 	Frames Each Side	Képkocka oldalanként
@@ -4870,7 +4914,7 @@ export.summary	Low	alacsony
 	Confirmed	Megerősítve
 	Conflict	Ütközés
 	Connect a MIDI controller or a ShuttlePRO to edit its profile.	A profil szerkesztéséhez csatlakoztasson MIDI-vezérlőt vagy ShuttlePRO-t.
-	Control Surfaces…	Vezérlőfelületek…
+	Control Surfaces…	Vezérlők…
 	Filter messages	Üzenetek szűrése
 	Idle	Tétlen
 	Kernel dropped: {count}	Kernel eldobott: {count}
@@ -4902,6 +4946,11 @@ export.summary	Low	alacsony
 # Credits: voices (the Voice column) in the block's properties (F10-C16)
 	Voices	Hangok
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-rándulás
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptív élesítés
+	Limit	Korlátozás
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Maradék
@@ -4910,6 +4959,19 @@ export.summary	Low	alacsony
 	Encode Resolution	Kódolási felbontás
 	Half	Fél
 	Quarter	Negyed
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Gyors glitch
+	Kaleidoscope Mirror	Kaleidoszkóp-tükör
+	Glitch Amount	Glitch erőssége
+	Channel Shift	Csatornaeltolás
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tónusleképezés
+	Source Peak	Forrás csúcsfénye
+	Hue Preservation	Színezet megőrzése
+	Highlight Desaturation	Csúcsfények deszaturálása
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmes
+	Soft Filmic	Lágy filmes
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-virágzás
 	Start Time (seconds)	Kezdőidő (másodperc)
@@ -5224,6 +5286,8 @@ export.summary	Low	alacsony
 	DVD menu	DVD-menü
 	Menu title	Menü címe
 	Chapter menu	Fejezetmenü
+	DVD subtitles	DVD-feliratok
+	Subtitle language (en)	Feliratok nyelve (en)
 	System	Rendszer
 	Locations	Helyek
 	External Programs	Külső programok
@@ -5316,6 +5380,16 @@ export.summary	Low	alacsony
 	Approved	Jóváhagyva
 	Nothing to preview	Nincs mit előnézni
 	No recipe folder	Nincs recept-mappa
+	No sound folder	Nincs hangmappa
+	Search sounds	Hangok keresése
+	Place at playhead	Lerakás a lejátszófejhez
+	{n} sounds loaded.	{n} hang betöltve.
+	{n} sounds were refused (first: {id}: {reason}).	{n} hangot elutasított a program (az első: {id}: {reason}).
+	{n} sounds	{n} hang
+	Licence: {spdx}	Licenc: {spdx}
+	Source: {source}	Forrás: {source}
+	Credit: {credit}	Jóváírás: {credit}
+	Sound Effects	Hanghatások
 	Open folder…	Mappa megnyitása…
 	Search recipes	Receptek keresése
 	Apply to selected clips	Alkalmazás a kijelölt klipekre
@@ -5516,7 +5590,7 @@ export.summary	Low	alacsony
 	Pen	Toll
 	Pressure	Nyomás
 	Puck (tablet mouse)	Puck (táblaegér)
-	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlőfelületek és az Időkód-szinkron oldalon lehet beállítani.
+	Read-only: the MIDI controllers, jog/shuttle devices and MIDI Timecode ports CFA4 found. They are set up on the Control Surfaces and Timecode Sync pages.	Csak olvasható: a CFA4 által talált MIDI-vezérlők, jog/shuttle eszközök és MIDI-időkód portok. Ezeket a Vezérlők és az Időkód-szinkron oldalon lehet beállítani.
 	Read-only: the pens, airbrushes and tablet pucks the system reports. On Wayland a tablet sometimes appears only after the pen first touches it.	Csak olvasható: a rendszer által jelentett tollak, airbrushok és táblaegerek. Waylanden a tábla néha csak azután jelenik meg, hogy a toll először hozzáért.
 	Reading the input devices failed: {error}	A beviteli eszközök beolvasása nem sikerült: {error}
 	Receives	Fogad
@@ -5833,6 +5907,8 @@ export.summary	Low	alacsony
 	Quality tuning	Minőségi hangolás
 	Lookahead	Előreolvasás
 	Unidirectional B-frames	Egyirányú B-képkockák
+	Hierarchical B-frames	Hierarchikus B-képkockák
+	Temporal filter	Időbeli szűrő
 	High quality	Magas minőség
 	Ultra high quality	Ultramagas minőség
 	Headphone monitor	Fejhallgató-monitor
@@ -6114,5 +6190,394 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Replace keyframes	Kulcskockák cseréje
 	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	A klipnek már vannak kulcskockái ott, ahol a recept animál. Lecseréled őket a recepttel? Egy Visszavonás visszahozza őket.
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	A DCP mozi hangszórókon szól: a DCP-o-matic a hangszórós keveréket kapja.
+	(late)	(késik)
+	Clear filter	Szűrő törlése
+	Dashboard	Műszerfal
+	Due soon	Hamarosan esedékes
+	Filter from the dashboard:	Szűrő a műszerfalról:
+	Milestones	Mérföldkövek
+	My tasks	Saját feladataim
+	On hold	Felfüggesztve
+	Overdue tasks	Lejárt feladatok
+	Planned	Tervezett
+	Production	Produkció
+	Productions	Produkciók
+	Recent changes	Legutóbbi változások
+	Tasks	Feladatok
+	Tasks by type and state	Feladatok típus és állapot szerint
+	This tile failed: {code}	Ez a csempe hibás: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, következő: {next}, {late} késő mérföldkő, {over} lejárt feladat
+	{n} active productions	{n} aktív produkció
+	{n} tasks	{n} feladat
 # F10-C19b: media layer
 	New Media Layer	Új médiaréteg
+	Import External File…	Külső fájl importálása…
+	Import External File	Külső fájl importálása
+	File:	Fájl:
+	Choose…	Kiválasztás…
+	Item:	Elem:
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	A feliratok az aktív szekvenciába kerülnek. Az átirat vagy oEmbed fájlhoz elem kell.
+	Show origins	Eredet megjelenítése
+	Importing…	Importálás…
+	Imported ({provider}).	Importálva ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elem: {item}): {provider}, {revision}. változat, {file}
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-s egér
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Minden állapot
+	All types	Minden típus
+	All vendors	Minden gyártó
+	Best effort	Lehetőség szerint
+	Blocked: see the reason above.	Letiltva: l. a fenti okot.
+	Blocked: {reason}	Letiltva: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitás
+	Connection	Kapcsolat
+	Control surface	Vezérlőfelület
+	Controller Devices	Vezérlőeszközök
+	Controller Devices…	Vezérlőeszközök…
+	Dial / key pad	Tárcsás / gombos pult
+	In use by another program	Másik program használja
+	Indirect (system driver)	Közvetett (rendszerillesztő)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-gombos pult
+	Last test	Utolsó teszt
+	Loading the device catalogue…	Az eszközkatalógus betöltése…
+	Model dependent	Modellfüggő
+	Network controller	Hálózati vezérlő
+	No feature is listed for this model yet.	Ehhez a modellhez még nincs funkció felsorolva.
+	No hardware test report yet.	Még nincs hardverteszt-riport.
+	Only part of it is verified by a hardware test report.	Csak egy részét igazolja hardverteszt-riport.
+	Partial	Részleges
+	Partially verified	Részben igazolt
+	Pedal	Pedál
+	Phase	Fázis
+	Re-verification needed: the report is for another adapter version.	Újraigazolás szükséges: a riport az adapter másik változatára szól.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Csak olvasható: minden eszköz, amelyet a CFA4 támogat vagy tervez, csatlakoztatva vagy sem. Az állapot a hardverteszt-riportokból számolódik.
+	Reason	Ok
+	Search by name…	Keresés név szerint…
+	Status: {status} · Goal: {goal}	Állapot: {status} · Cél: {goal}
+	The adapter does not offer this feature.	Az adapter nem kínálja ezt a funkciót.
+	The device catalogue could not be read: {error}	Az eszközkatalógus nem olvasható: {error}
+	This engine does not offer the device catalogue.	Ez a motor nem kínálja az eszközkatalógust.
+	USB	USB
+	Unavailable	Nem elérhető
+	Unsupported	Nem támogatott
+	Verified	Igazolt
+	Verified with firmware {firmware}.	Igazolva a(z) {firmware} firmware-rel.
+	Virtual device	Virtuális eszköz
+	none yet	még nincs
+	{shown} of {total} device(s)	{shown} / {total} eszköz
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Tanúsítványláncok
+	Signer	Aláíró
+	Intermediate	Közbenső
+	Root	Gyökér
+	Valid until	Érvényes eddig
+	Thumbprint	Ujjlenyomat
+	Edit rate	Szerkesztési ráta
+	Aspect ratio	Képarány
+	Encrypted	Titkosított
+	Signature verifies	Az aláírás érvényes
+	Signature does not verify: {error}	Az aláírás nem érvényes: {error}
+	Chain problem: {error}	Láncprobléma: {error}
+	Issuer	Kibocsátó
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Következtetési futtatókörnyezet
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Kísérleti, csak szakértőknek. Ez egy helyi, harmadik féltől származó következtetési motort indít el ezen a számítógépen. Csak akkor használja, ha érti, mit jelent ez a memóriára, a lemezterületre és a biztonságra nézve.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva, és innen még nem kapcsolható be.
+	Enable the local inference runtime	A helyi következtetési futtatókörnyezet engedélyezése
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Kísérleti, nem ellenőrzött: szöveggenerálás, csevegés, képértés, strukturált kinyerés.
+	Not available: embeddings, audio and video.	Nem érhető el: beágyazások, hang és videó.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	A motor külön folyamatként fut, amelyet ezen a számítógépen csak ez az alkalmazás ér el. Futás közben nincs hálózati hozzáférése, nem küld telemetriát, és nem tölt le modelleket. Csak az Ön által megadott modellfájlok használhatók.
+	Models are managed in the Model Manager, not here.	A modelleket a Modellkezelő kezeli, nem itt.
+# F10-C19c: layer groups
+	Stagger	Lépcsőzés
+	HLS ABR ladder	HLS ABR-létra
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming létra: H.264 1080p, 720p, 480p és 360p felbontásban (6, 3, 1,5 és 0,8 Mbps), AAC 160 kbps, 6 másodperces szegmensek; a szekvenciánál magasabb változatok kimaradnak
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Teljes képernyős lejátszás kijelzője
+	Warn when free space is below	Figyelmeztetés, ha a szabad hely kevesebb, mint
+	When a camera card is inserted	Kamerakártya behelyezésekor
+# SC-5.5: Import Report window
+	Import Report	Importjelentés
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Az eredmény nem azonos a forrásprogram kimenetével: {unsupported} elem nem került át, {converted} elem közelítéssel alakult át.
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Fehér, körvonalas
+	White on a dark box	Fehér, sötét dobozon
+	Yellow, outlined	Sárga, körvonalas
+	Make Captions	Feliratok készítése
+	Transcribing…	Átírás…
+	{count} captions	{count} felirat
+	No captions yet	Még nincs felirat
+	Make Quick Clip Captions	Gyors klip feliratainak készítése
+	Quick Clip Caption Style	Gyors klip feliratstílusa
+	AMD acceleration: available with this GPU (experimental)	AMD-gyorsítás: ezzel a GPU-val elérhető (kísérleti)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-gyorsítás: csak CPU-val (a ROCm-futásidő nem használható)
+	ROCm runtime: {version}	ROCm-futásidő: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Állapot: nincs telepítve. A futtatókörnyezet ki van kapcsolva.
+	Status: installed and off.	Állapot: telepítve, kikapcsolva.
+	Status: running.	Állapot: fut.
+	I understand the warning above and want to use the runtime.	Megértettem a fenti figyelmeztetést, és használni szeretném a futtatókörnyezetet.
+	No style folder	Nincs stílusmappa
+	No style	Nincs stílus
+	Open styles…	Stílusok megnyitása…
+	{n} styles loaded.	{n} stílus betöltve.
+	{n} styles were refused (first: {folder}: {message}).	{n} stílust elutasított a program (az első: {folder}: {message}).
+	Roles: {roles}	Szerepek: {roles}
+	Stream Copy	Stream másolása
+	Stream Copy failed.	A stream másolása nem sikerült.
+	Bit-exact	Bitazonos
+	Compatible	Kompatibilis
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Megtartás
+	Verify	Ellenőrzés
+	Copying…	Másolás…
+	Cancelling…	Megszakítás…
+	Guarantee	Garancia
+	Multiplex	Multiplex
+	Service name	Szolgáltatás neve
+	Service provider	Szolgáltató
+	Timestamps	Időbélyegek
+	HSL Qualifier	HSL-minősítő
+	Lightness Min	Fényesség alsó határa
+	Lightness Max	Fényesség felső határa
+	Keep Selection	Kijelölés megtartása
+	Remove Selection	Kijelölés eltávolítása
+	Matte View	Matte-nézet
+	Allow this external request?	Engedélyezi ezt a külső kérést?
+	Provider	Szolgáltató
+	Purpose	Cél
+	Address called	Hívott cím
+	Host	Kiszolgáló
+	Leaves this computer	Elhagyja a számítógépet
+	Size limit	Méretkorlát
+	Size reported	Jelzett méret
+	Terms	Felhasználási feltételek
+	Target	Úti cél
+	Only project metadata	Csak projektmetaadat
+	File: {path}	Fájl: {path}
+	Metadata (oEmbed)	Metaadat (oEmbed)
+	Size check	Méretlekérdezés
+	I allow this one request	Ezt az egy kérést engedélyezem
+	Approval is not connected yet; nothing is sent.	A jóváhagyás útvonala még nincs bekötve; semmi nem megy ki.
+	The search could not be understood.	A keresést nem lehetett értelmezni.
+	This saved search uses a field that no longer exists. Edit it to continue.	Ez a mentett keresés olyan mezőt használ, amely már nem létezik. A folytatáshoz szerkeszd.
+	This comparison cannot be used on that field.	Ez az összehasonlítás nem használható azon a mezőn.
+	The filter is too complex.	A szűrő túl összetett.
+	The search took too long. Make it more specific.	A keresés túl sokáig tartott. Pontosítsd.
+	This kind of object cannot be searched.	Ilyen típusú objektumban nem lehet keresni.
+	The saved search no longer exists.	A mentett keresés már nem létezik.
+	Organization	Szervezet
+	Element	Elem
+	Parent	Szülő
+	Children	Gyerekek
+	Linked	Kapcsolt
+	Subtasks	Részfeladatok
+	Waits for	Erre vár
+	Top level	Felső szint
+	Belongs to	Ehhez tartozik
+	Search tasks, elements, comments…	Feladatok, elemek, megjegyzések keresése…
+	This production only	Csak ez a produkció
+	Save search	Keresés mentése
+	Delete saved	Mentett törlése
+	Code	Kód
+	More results	További találatok
+	Related	Kapcsolódók
+	Nothing found.	Nincs találat.
+	Saved searches	Mentett keresések
+	shared	megosztott
+	Name of the search	A keresés neve
+	There is nothing to open for this kind of object.	Az ilyen típusú objektumnak nincs megnyitható nézete.
+	The called address, with the video address inside it	A hívott cím, benne a videó címével
+	This computer's IP address	A számítógép IP-címe
+	The program name (User-Agent: CFA4)	A program neve (User-Agent: CFA4)
+	Object View	Objektumnézet
+	{objects} objects, {beds} bed channels	{objects} objektum, {beds} ágycsatorna
+	Channel Matte	Csatorna-matte
+	Matte Channel	Matte-csatorna
+	Mask Reveal	Maszkos feltárás
+	Start Size	Kezdőméret
+	Expansion	Kiterjesztés
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Alany
+	Saliency	Kiemeltség
+	Face	Arc
+	Largest	Legnagyobb
+	Leftmost	Bal szélső
+	Rightmost	Jobb szélső
+	Custom Aspect	Egyéni képarány
+	Quick Clip Split Screen	Gyors klip osztott képernyő
+	Follow faces	Arcok követése
+	Auto Reframe keeps a face in the picture instead of the busiest area	Az automatikus újrakeretezés egy arcot tart a képen a legmozgalmasabb terület helyett
+	Top and bottom	Fent és lent
+	Split Screen	Osztott képernyő
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Két beszélő a két képfélben: a kiválasztott klip (kettes plán) vagy a lejátszófej alatti klip
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ebben a változatban nincs arcfelismerés: az automatikus újrakeretezés a legmozgalmasabb területet követi
+	Face model	Arcmodell
+	Download the face model	Az arcmodell letöltése
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Az arcmodell ({kb} KB, {licence}) nincs letöltve: olvasd el a licencét, fogadd el, majd töltsd le.
+	Downloading the face model…	Az arcmodell letöltése…
+	The face model was downloaded.	Az arcmodell letöltve.
+	Displacement Map	Eltolástérkép
+	Map	Térkép
+	Horizontal Channel	Vízszintes csatorna
+	Vertical Channel	Függőleges csatorna
+	Edges	Szélek
+	Clamp	Rögzítés
+	Wrap	Körbefordulás
+	Transparent	Átlátszó
+	Production Board	Gyártási tábla
+	Ready for approval	Jóváhagyásra kész
+	Not ready for approval: {reason}	Még nem kész a jóváhagyásra: {reason}
+	Blur Type	Elmosás típusa
+	Blur Center	Elmosás középpontja
+	Best	Legjobb
+	Text Reveal	Szöveges feltárás
+	Bold	Félkövér
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	közel a hosszhoz
+	whole sentences	egész mondatok
+	few pauses	kevés szünet
+	lively	élénk
+	keywords	kulcsszavak
+	Keywords (optional)	Kulcsszavak (nem kötelező)
+	Find Clips	Klipek keresése
+	Find stretches of this length in what is said (transcribes the clip first)	Ilyen hosszú szakaszokat keres abban, ami elhangzik (előbb átírja a klipet)
+	Clip Suggestions	Klipjavaslatok
+	Play	Lejátszás
+	Use This Clip	Ez a klip legyen
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Csak ez a szakasz marad meg a gyors klipből (a Visszavonás visszahozza a többit)
+	{count} suggestions	{count} javaslat
+	No stretch of this length was found: try another length	Nincs ilyen hosszú szakasz: próbálj más hosszt
+	Looking for clips…	Klipek keresése…
+	Clip kept. Undo brings the whole video back.	A klip megmaradt. A Visszavonás visszahozza a teljes videót.
+	The clip changed: find clips again	A klip megváltozott: keress újra klipeket
+	Suggest Quick Clips	Gyors klipek javaslata
+	Use Clip Suggestion	Klipjavaslat használata
+# CFA4-SETTINGS-PAGES-001 §8 O
+	Logs and Diagnostics	Napló és diagnosztika
+	Log level	Naplószint
+	Information	Információ
+	Debugging	Hibakeresés
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	A motor a naplóját az adatmappa Logs mappájába írja, naponta egy fájlba, 14 napig megőrizve. A RUST_LOG környezeti változó, ha meg van adva, felülírja ezt a szintet.
+	Expressions…	Kifejezések…
+	Functions:	Függvények:
+	Run on a volume…	Futtatás egy térfogaton…
+	This machine trusts this source.	Ez a gép megbízik ebben a forrásban.
+	This machine does not trust this source yet: it cannot be run here.	Ez a gép még nem bízik ebben a forrásban: itt nem futtatható.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	A csomag elkészült: {path} ({files} fájl). A CFA4 sehová nem küldi el.
+	CFA4 editor	CFA4 szerkesztő
+	Collecting…	Gyűjtés…
+	Component	Összetevő
+	Copied.	Másolva.
+	Create Diagnostics Bundle…	Diagnosztikai csomag készítése…
+	Log folder: {path}	Naplómappa: {path}
+	Open Log Folder	Naplómappa megnyitása
+	The bundle could not be written: {message}	A csomagot nem sikerült megírni: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Azoknak a programoknak és könyvtáraknak a verziója, amelyeken ez a CFA4 fut. Másold be őket a hibajelentésbe.
+	Versions	Verziók
+	not found on this computer	nem található ezen a számítógépen
+	not known	nem ismert
+	not part of this build	nem része ennek a kiadásnak
+	Box Blur	Négyzetes elmosás
+	Blur Radius	Elmosás sugara
+	Iterations	Ismétlések
+	Fractal Noise	Fraktálzaj
+	Fractal	Fraktál
+	Gate	Kapu
+	Measure Production	Gyártás mérése
+	Layer	Réteg
+	Lock	Zár
+	Needs review	Ellenőrzésre vár
+	Needs fix	Javítandó
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Sablon referenciából…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Egy videó snittjeiből és ütemeiből váz készül; utána minden snittbe a saját képed kerül
+	Replace Shot…	Snitt cseréje…
+	The chosen shot takes your picture and keeps its place and length	A kiválasztott snitt a te képedet kapja, a helye és a hossza marad
+	Finding the reference's shots…	A referencia snittjeinek keresése…
+	{count} shots found: choose a shot, then Replace Shot…	{count} snitt: válassz egyet, majd Snitt cseréje…
+	Quick Clip Template from Reference…	Gyors klip sablon referenciából…
+	Replace Quick Clip Shot…	Gyors klip snittjének cseréje…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	{page}. oldal: a(z) “{name}” átmenetnek nincs “{param}” paramétere; kimarad
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	{page}. oldal: “{name}” átmenet: a(z) “{param}” nem lehet “{value}”; az alapértéke marad
+	page {page}: transition “{name}”: only the first {count} parameters are read	{page}. oldal: “{name}” átmenet: csak az első {count} paraméter számít
+	Polar Coordinates	Poláris koordináták
+	Conversion	Átalakítás
+	Rectangular to Polar	Derékszögűből polárisba
+	Polar to Rectangular	Polárisból derékszögűbe
+	Motion Tile	Mozgó csempe
+	Tile Center	Csempe középpontja
+	Tile Width	Csempe szélessége
+	Tile Height	Csempe magassága
+	Output Width	Kimenet szélessége
+	Output Height	Kimenet magassága
+	Mirror Edges	Élek tükrözése
+	Set Caption Style/Layer/Review/Lock	Felirat stílusának/rétegének/ellenőrzésének/zárjának beállítása
+
+# Control surface adapter errors (CFA4-HW-CONTROL-SURFACES-001, AC-12 13.8.2 and AC-13): ErrorCode::hint of cfa4-surface-adapters.
+	CFA4 may not open the device.	A CFA4 nem nyithatja meg az eszközt.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Csatlakoztassa újra az eszközt. Ha a CFA4-et nem a .deb csomagból telepítette, a Vezérlők oldalon látja a telepítendő udev-szabályt.
+	Another program is using the device.	Egy másik program használja az eszközt.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Zárja be a másik programot (például a Bitfocus Companiont), és csatlakoztassa újra az eszközt; a CFA4 nem veszi át.
+	The device's firmware does not answer as expected.	Az eszköz firmware-e nem a várt módon válaszol.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Frissítse vagy állítsa vissza az eszközt a gyártó eszközével, majd csatlakoztassa újra; ha a hiba marad, küldje el a Diagnosztika adatait.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Az eszköz vagy az adapter olyan protokollt használ, amelyet ez a CFA4 nem ismer.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Frissítse a CFA4-et és az adaptereit ugyanarra a verzióra, majd indítsa újra az adaptert.
+	The device stopped answering.	Az eszköz nem válaszol többé.
+	Check the cable and the USB port, then plug the device in again.	Ellenőrizze a kábelt és az USB-portot, majd csatlakoztassa újra az eszközt.
+	Reading or writing the device failed.	Az eszköz olvasása vagy írása nem sikerült.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Csatlakoztassa újra az eszközt; ha ismétlődik, mentse el a Diagnosztika adatait.
+	The adapter received a command it could not read.	Az adapter olyan parancsot kapott, amelyet nem tudott értelmezni.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Indítsa újra az adaptert; ha ismétlődik, jelentse a Diagnosztika adataival.
+	The device is no longer connected.	Az eszköz már nincs csatlakoztatva.
+	Connect the device again.	Csatlakoztassa újra az eszközt.
+	The device has no such key or output.	Az eszköznek nincs ilyen gombja vagy kimenete.
+	Choose a control the device has (see the Compatibility tab).	Válasszon olyan vezérlőt, amellyel az eszköz rendelkezik (lásd a Kompatibilitás lapot).
+	The adapter failed unexpectedly.	Az adapter váratlanul leállt.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Indítsa újra az adaptert; a többi eszköz tovább működik. Jelentse a Diagnosztika adataival.
+	Time Displacement	Időeltolás-térkép
+	Max Displacement (seconds)	Legnagyobb eltolás (mp)
+	Ripple	Hullámgyűrű
+	Ripple Center	Hullámgyűrű középpontja
+	Mask feather	Maszk lágyítása
+	Mask opacity	Maszk átlátszatlansága
+	Mask expansion	Maszk kiterjesztése
+	Background Blur	Háttér elmosása
+	Matte Layer	Maszkréteg
+	Matte From	Maszk forrása
+	Matte Feather	Maszk lágyítása
+	Stretch Matte to Fit	Maszk nyújtása a kitöltéshez
+	Invert Matte	Maszk invertálása
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Rövidvideó-készítő
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Rövid, álló videó készítése egy ablakban, a CFA4 Qt szerkesztő gyors módjával
+	DIF stream	DIF-folyam
+	AVI (DV type 1)	AVI (DV 1. típus)
+	AVI (DV type 2)	AVI (DV 2. típus)
+	Protect with a password	Védelem jelszóval
+	Repeat the password	Jelszó még egyszer
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Az elfelejtett jelszó nem állítható vissza. A védett fájlt csak a CFA4 nyitja meg.
+	Short password: use at least 12 characters.	Rövid jelszó: legalább 12 karaktert használjon.
+	Enter a password.	Adjon meg egy jelszót.
+	The passwords do not match.	A két jelszó nem egyezik.
+	Import pack…	Csomag importálása…
+	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
+	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.
+	Background Replace	Háttér cseréje
+	Replacement Layer	Cserélő réteg
+	Swap ADM Tracks	ADM-sávok cseréje
+	Swap ADM Tracks…	ADM-sávok cseréje…
+	ADM file:	ADM-fájl:
+	First track:	Első sáv:
+	Second track:	Második sáv:
+	Objects (track: UID, format, pack):	Objektumok (sáv: UID, formátum, csomag):
+	{n} tracks, {m} objects	{n} sáv, {m} objektum
+	Choose two different tracks.	Válasszon két különböző sávot.
+	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
+	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
+	Output file:	Kimeneti fájl:

@@ -1,0 +1,405 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Executing a [`Plan`]: plan "Fázisok" F2.
+//!
+//! - **AC-03** every input is hashed (SHA-256, size, mtime) before and after; a difference means no commit.
+//! - **AC-10** the child gets its own process group; on cancel or timeout the whole group is stopped
+//!   (SIGINT, then SIGKILL after a grace time), so no FFmpeg child survives.
+//! - **AC-15** the skill writes only to hidden staging names; a failed or cancelled run leaves no final file,
+//!   a completed one is committed by hard link (an existing file is never replaced) and the staging is removed.
+//! - Confinement: the child is started through a confining launcher (Landlock + seccomp, `cfa4-sandbox`),
+//!   or, only with [`RunOptions::allow_unconfined`] (tests, development), directly.
+
+use std::fs;
+use std::io::Read as _;
+use std::os::unix::fs::DirBuilderExt as _;
+use std::os::unix::process::CommandExt as _;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, Stdio};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
+
+use rustix::process::{Pid, Signal, kill_process_group};
+use serde::Serialize;
+use sha2::{Digest as _, Sha256};
+
+use crate::Reject;
+use crate::outcome::{self, Exit, Kind, Outcome};
+use crate::plan::Plan;
+use crate::runtime::{PINNED_COMMIT, PINNED_VERSION, Runtime};
+
+const POLL: Duration = Duration::from_millis(50);
+const GRACE: Duration = Duration::from_secs(5);
+const MEMORY_CHECK: Duration = Duration::from_secs(1);
+/// The largest stderr tail kept for messages.
+const STDERR_TAIL: u64 = 8 * 1024;
+/// The CFA4 share of the memory is left out: the child may use this fraction of the usable RAM.
+const MEMORY_FRACTION_PERCENT: u64 = 75;
+/// The default CPU count (the minimum hardware, plan "Erőforrás-korlát"), cut down to the machine.
+const DEFAULT_CPUS: usize = 8;
+
+#[derive(Debug, Clone, Default)]
+pub struct RunOptions {
+    /// The confining launcher (`launcher -- program args…`); it applies the `MediaOps` profile and execs.
+    pub launcher: Option<PathBuf>,
+    /// Run without a launcher (tests, development). Without it and without a launcher the run is refused.
+    pub allow_unconfined: bool,
+    /// Set to `true` to cancel the run.
+    pub cancel: Option<Arc<AtomicBool>>,
+    /// Override of the memory limit in bytes (default: derived from the machine).
+    pub memory_limit_bytes: Option<u64>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FileRecord {
+    pub path: String,
+    pub size: u64,
+    pub sha256: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Provenance {
+    pub operation: &'static str,
+    pub skill_version: &'static str,
+    pub skill_commit: &'static str,
+    pub ffmpeg: String,
+    pub ffprobe: String,
+    pub params_sha256: String,
+    pub inputs: Vec<FileRecord>,
+    pub outputs: Vec<FileRecord>,
+    pub duration_ms: u64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Report {
+    pub outcome: Outcome,
+    /// The files committed (empty unless the run completed).
+    pub committed: Vec<String>,
+    pub provenance: Provenance,
+    pub stderr_tail: String,
+}
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    hex(&Sha256::digest(bytes))
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Fingerprint {
+    size: u64,
+    mtime: Option<std::time::SystemTime>,
+    sha256: String,
+}
+
+fn fingerprint(path: &Path) -> std::io::Result<Fingerprint> {
+    let mut file = fs::File::open(path)?;
+    let meta = file.metadata()?;
+    let mut hasher = Sha256::new();
+    let mut buf = vec![0u8; 1 << 20];
+    loop {
+        let n = file.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(buf.get(..n).unwrap_or_default());
+    }
+    Ok(Fingerprint { size: meta.len(), mtime: meta.modified().ok(), sha256: hex(&hasher.finalize()) })
+}
+
+fn record(path: &Path) -> FileRecord {
+    let f = fingerprint(path).ok();
+    FileRecord { path: path.display().to_string(), size: f.as_ref().map_or(0, |f| f.size), sha256: f.map(|f| f.sha256).unwrap_or_default() }
+}
+
+/// The first line of `<bin> -version`, run with a clean environment.
+fn tool_version(bin: &Path) -> String {
+    Command::new(bin)
+        .arg("-version")
+        .env_clear()
+        .env("LC_ALL", "C")
+        .stdin(Stdio::null())
+        .output()
+        .ok()
+        .and_then(|o| String::from_utf8_lossy(&o.stdout).lines().next().map(|l| l.chars().take(200).collect()))
+        .unwrap_or_default()
+}
+
+fn signal_group(child: &Child, sig: Signal) {
+    if let Some(pid) = Pid::from_raw(child.id().cast_signed()) {
+        let _ = kill_process_group(pid, sig);
+    }
+}
+
+/// Resident memory (bytes) of all processes of group `pgid`, from `/proc`.
+fn group_rss(pgid: u32) -> u64 {
+    let Ok(dir) = fs::read_dir("/proc") else { return 0 };
+    let page = 4096u64;
+    let mut total = 0u64;
+    for entry in dir.filter_map(Result::ok) {
+        let name = entry.file_name();
+        let Some(pid) = name.to_str().filter(|n| n.bytes().all(|b| b.is_ascii_digit())) else { continue };
+        let Ok(stat) = fs::read_to_string(entry.path().join("stat")) else { continue };
+        // `pid (comm) state ppid pgrp …`: comm may hold spaces and parentheses, so cut after the last `)`
+        let Some(rest) = stat.rsplit_once(')').map(|(_, r)| r) else { continue };
+        let mut fields = rest.split_whitespace();
+        let group = fields.nth(2).and_then(|g| g.parse::<u32>().ok());
+        if group != Some(pgid) {
+            continue;
+        }
+        if let Ok(statm) = fs::read_to_string(format!("/proc/{pid}/statm"))
+            && let Some(resident) = statm.split_whitespace().nth(1).and_then(|r| r.parse::<u64>().ok())
+        {
+            total = total.saturating_add(resident.saturating_mul(page));
+        }
+    }
+    total
+}
+
+/// The memory the child may use: a fraction of the smaller of the physical memory and the cgroup limit.
+pub fn default_memory_limit() -> Option<u64> {
+    let total = fs::read_to_string("/proc/meminfo")
+        .ok()?
+        .lines()
+        .find_map(|l| l.strip_prefix("MemTotal:"))
+        .and_then(|v| v.split_whitespace().next()?.parse::<u64>().ok())?
+        .saturating_mul(1024);
+    let cgroup = fs::read_to_string("/sys/fs/cgroup/memory.max").ok().and_then(|v| v.trim().parse::<u64>().ok());
+    Some(cgroup.map_or(total, |c| c.min(total)).saturating_mul(MEMORY_FRACTION_PERCENT) / 100)
+}
+
+/// Pin the child to at most [`DEFAULT_CPUS`] of the CPUs it may use (inherited by FFmpeg).
+fn limit_cpus(child: &Child) {
+    use rustix::thread::{CpuSet, sched_getaffinity, sched_setaffinity};
+    let Some(pid) = Pid::from_raw(child.id().cast_signed()) else { return };
+    let Ok(current) = sched_getaffinity(Some(pid)) else { return };
+    let mut limited = CpuSet::new();
+    let mut kept = 0;
+    for cpu in 0..CpuSet::MAX_CPU {
+        if current.is_set(cpu) && kept < DEFAULT_CPUS {
+            limited.set(cpu);
+            kept += 1;
+        }
+    }
+    if kept > 0 {
+        let _ = sched_setaffinity(Some(pid), &limited);
+    }
+}
+
+fn read_tail(path: &Path) -> String {
+    let Ok(mut f) = fs::File::open(path) else { return String::new() };
+    let len = f.metadata().map(|m| m.len()).unwrap_or(0);
+    if len > STDERR_TAIL {
+        let _ = std::io::Seek::seek(&mut f, std::io::SeekFrom::Start(len - STDERR_TAIL));
+    }
+    let mut buf = Vec::new();
+    let _ = f.take(STDERR_TAIL).read_to_end(&mut buf);
+    String::from_utf8_lossy(&buf).into_owned()
+}
+
+/// Wait for the child; stop its whole group on cancel, timeout or memory overrun.
+fn wait(child: &mut Child, timeout: Duration, opts: &RunOptions, memory_limit: Option<u64>) -> std::io::Result<Exit> {
+    let started = Instant::now();
+    let pgid = child.id();
+    let mut next_memory = started + MEMORY_CHECK;
+    let stop = |child: &mut Child, exit: Exit| -> std::io::Result<Exit> {
+        signal_group(child, Signal::INT);
+        let grace = Instant::now() + GRACE;
+        while Instant::now() < grace && child.try_wait()?.is_none() {
+            std::thread::sleep(POLL);
+        }
+        signal_group(child, Signal::KILL);
+        let _ = child.wait();
+        Ok(exit)
+    };
+    loop {
+        if let Some(status) = child.try_wait()? {
+            // the child is gone; its FFmpeg children must be too
+            signal_group(child, Signal::KILL);
+            return Ok(status.code().map_or(Exit::Signal, Exit::Code));
+        }
+        if opts.cancel.as_ref().is_some_and(|c| c.load(Ordering::Relaxed)) {
+            return stop(child, Exit::Cancelled);
+        }
+        if started.elapsed() >= timeout {
+            return stop(child, Exit::TimedOut);
+        }
+        if let Some(limit) = memory_limit
+            && Instant::now() >= next_memory
+        {
+            next_memory = Instant::now() + MEMORY_CHECK;
+            if group_rss(pgid) > limit {
+                return stop(child, Exit::OverMemory);
+            }
+        }
+        std::thread::sleep(POLL);
+    }
+}
+
+fn remove_quietly(path: &Path) {
+    let _ = fs::remove_file(path);
+}
+
+/// Hard-link every staging file to its final name; on any failure remove what was linked.
+fn commit(plan: &Plan) -> Result<Vec<PathBuf>, String> {
+    for c in &plan.commits {
+        let meta = fs::symlink_metadata(&c.staging).map_err(|e| format!("{}: {e}", c.staging.display()))?;
+        if !meta.is_file() || meta.len() == 0 {
+            return Err(format!("{} was not written (missing or empty)", c.staging.display()));
+        }
+    }
+    let mut linked: Vec<PathBuf> = Vec::new();
+    for c in &plan.commits {
+        if let Err(e) = fs::hard_link(&c.staging, &c.final_path) {
+            for done in &linked {
+                remove_quietly(done);
+            }
+            return Err(format!("{}: {e} (nothing is overwritten)", c.final_path.display()));
+        }
+        linked.push(c.final_path.clone());
+    }
+    Ok(linked)
+}
+
+/// The arguments of the confining launcher (`cfa4-media-ops-launch`): what the `MediaOps` profile may read
+/// (the inputs, the skill, the directory of CFA4's FFmpeg and what sits beside it), the one directory it
+/// may write (the work directory) and the three programs it may start; then `-- program args…`.
+pub fn launcher_args(plan: &Plan, rt: &Runtime) -> Vec<String> {
+    let text = |p: &Path| p.display().to_string();
+    let mut args: Vec<String> = Vec::new();
+    let mut read: Vec<&Path> = plan.inputs.iter().map(PathBuf::as_path).collect();
+    read.push(&rt.skill_dir);
+    read.push(&rt.ffmpeg_bin);
+    if let Some(parent) = rt.ffmpeg_bin.parent() {
+        read.push(parent);
+    }
+    for p in read {
+        args.extend(["--read".to_string(), text(p)]);
+    }
+    args.extend(["--write".to_string(), text(&plan.work_dir)]);
+    for p in [plan.program.clone(), rt.ffmpeg_bin.join("ffmpeg"), rt.ffmpeg_bin.join("ffprobe")] {
+        args.extend(["--exec".to_string(), text(&p)]);
+    }
+    args.push("--".to_string());
+    args.push(text(&plan.program));
+    args.extend(plan.args.iter().cloned());
+    args
+}
+
+/// Run `plan`. `Err` only when the run is refused before anything starts (no confinement).
+pub fn run(plan: &Plan, rt: &Runtime, opts: &RunOptions) -> Result<Report, Reject> {
+    if opts.launcher.is_none() && !opts.allow_unconfined {
+        return Err(Reject::Limit("no confining launcher (Landlock + seccomp): the adapter does not start unconfined (plan D4)".into()));
+    }
+    let started = Instant::now();
+    let before: Vec<Result<Fingerprint, String>> = plan.inputs.iter().map(|p| fingerprint(p).map_err(|e| format!("{}: {e}", p.display()))).collect();
+    let mut provenance = Provenance {
+        operation: plan.operation,
+        skill_version: PINNED_VERSION,
+        skill_commit: PINNED_COMMIT,
+        ffmpeg: tool_version(&rt.ffmpeg_bin.join("ffmpeg")),
+        ffprobe: tool_version(&rt.ffmpeg_bin.join("ffprobe")),
+        params_sha256: sha256_hex(plan.args.join("\0").as_bytes()),
+        inputs: plan.inputs.iter().map(|p| record(p)).collect(),
+        outputs: Vec::new(),
+        duration_ms: 0,
+    };
+    let finish = |outcome: Outcome, committed: Vec<String>, mut provenance: Provenance, tail: String| {
+        provenance.duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        Report { outcome, committed, provenance, stderr_tail: tail }
+    };
+    let bad = |kind: Kind, message: String| Outcome { completed: false, kind: Some(kind), message, skill_kind: None, skill_reason: None, result: None };
+
+    if let Some(Err(e)) = before.iter().find(|b| b.is_err()) {
+        return Ok(finish(bad(Kind::Failed, format!("an input cannot be read: {e}")), Vec::new(), provenance, String::new()));
+    }
+
+    // the private HOME/TMPDIR, also the place of stdout and stderr (no pipe can fill up)
+    let home = plan.env.iter().find(|(k, _)| k == "HOME").map(|(_, v)| PathBuf::from(v));
+    let Some(home) = home else { return Ok(finish(bad(Kind::Failed, "the plan has no HOME".into()), Vec::new(), provenance, String::new())) };
+    if let Err(e) = fs::DirBuilder::new().mode(0o700).create(&home) {
+        return Ok(finish(bad(Kind::Failed, format!("{}: {e}", home.display())), Vec::new(), provenance, String::new()));
+    }
+    let out_path = home.join("stdout.json");
+    let err_path = home.join("stderr.txt");
+    let cleanup = |plan: &Plan| {
+        for c in &plan.commits {
+            remove_quietly(&c.staging);
+        }
+        let _ = fs::remove_dir_all(&home);
+    };
+
+    let (program, args): (PathBuf, Vec<String>) = match &opts.launcher {
+        Some(l) => (l.clone(), launcher_args(plan, rt)),
+        None => (plan.program.clone(), plan.args.clone()),
+    };
+    let mut command = Command::new(&program);
+    command.args(&args).env_clear().envs(plan.env.iter().map(|(k, v)| (k, v))).current_dir(&home).stdin(Stdio::null()).process_group(0);
+    match (fs::File::create(&out_path), fs::File::create(&err_path)) {
+        (Ok(o), Ok(e)) => {
+            command.stdout(o).stderr(e);
+        }
+        _ => {
+            cleanup(plan);
+            return Ok(finish(bad(Kind::Failed, "cannot create the output files in the private directory".into()), Vec::new(), provenance, String::new()));
+        }
+    }
+    let mut child = match command.spawn() {
+        Ok(c) => c,
+        Err(e) => {
+            cleanup(plan);
+            return Ok(finish(bad(Kind::MissingTool, format!("{} cannot be started: {e}", program.display())), Vec::new(), provenance, String::new()));
+        }
+    };
+    limit_cpus(&child);
+    let memory_limit = opts.memory_limit_bytes.or_else(default_memory_limit);
+    let exit = wait(&mut child, Duration::from_secs(plan.timeout_seconds), opts, memory_limit);
+    let tail = read_tail(&err_path);
+    let stdout = fs::File::open(&out_path).map(|f| {
+        let mut buf = Vec::new();
+        let _ = f.take(outcome::MAX_STDOUT_BYTES as u64 + 1).read_to_end(&mut buf);
+        buf
+    });
+    let mut result = match exit {
+        Ok(exit) => outcome::classify(exit, stdout.as_deref().unwrap_or_default(), plan.operation == "probe"),
+        Err(e) => bad(Kind::Failed, format!("waiting for the process failed: {e}")),
+    };
+
+    // AC-03: the sources must be what they were
+    let after: Vec<Result<Fingerprint, String>> = plan.inputs.iter().map(|p| fingerprint(p).map_err(|e| format!("{}: {e}", p.display()))).collect();
+    if before != after {
+        result = bad(Kind::SourceChanged, "an input file changed during the run; nothing is committed".into());
+    }
+
+    let mut committed = Vec::new();
+    if result.completed {
+        match commit(plan) {
+            Ok(done) => {
+                provenance.outputs = done.iter().map(|p| record(p)).collect();
+                committed = done.iter().map(|p| p.display().to_string()).collect();
+            }
+            Err(e) => result = bad(Kind::MalformedOutput, e),
+        }
+    }
+    cleanup(plan);
+    let report = finish(result, committed, provenance, tail);
+    // the provenance record next to the first output (a new file; never replaces one)
+    if report.outcome.completed
+        && let Some(first) = report.committed.first()
+    {
+        let sidecar = PathBuf::from(format!("{first}.provenance.json"));
+        if let Ok(json) = serde_json::to_vec_pretty(&report.provenance) {
+            let tmp = sidecar.with_extension("tmp-provenance");
+            if fs::write(&tmp, json).is_ok() {
+                let _ = fs::hard_link(&tmp, &sidecar);
+            }
+            remove_quietly(&tmp);
+        }
+    }
+    Ok(report)
+}

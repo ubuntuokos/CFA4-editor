@@ -60,11 +60,15 @@ pub const CHECKS: &[CheckInfo] = &[
     value("audio.loudness", "audio", "Integrated loudness (ITU-R BS.1770 / EBU R128)", "LUFS"),
     value("audio.loudnessRange", "audio", "Loudness range (EBU Tech 3342)", "LU"),
     findings("audio.layout", "audio", "Channel layout and track choice against the export settings"),
+    // MXF container metadata (TV-F1)
+    findings("mxf.as11", "input", "AS-11 / UK DPP metadata against its shim (MXF)"),
+    findings("mxf.mca", "input", "Multichannel audio channel labelling (MXF, ST 377-4)"),
     // 4.4 picture
     findings("video.contactSheet", "picture", "Contact sheet of selected frames"),
     findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
     findings("video.frozen", "picture", "Frozen picture (the same picture held for two seconds or more)"),
+    findings("video.flash", "picture", "Flash pre-screen (more than 3 general flashes in a second; information, not certification)"),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),

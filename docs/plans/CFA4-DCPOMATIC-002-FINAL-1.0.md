@@ -1,6 +1,6 @@
-# CFA4-DCPOMATIC-002 – a DCP-o-matic integráció követése a 2026-12-08 utáni CFA4-változásokhoz (FINAL 1.0)
+# CFA4-DCPOMATIC-002 – a DCP-o-matic integráció követése a 2026-12-08 utáni CFA4-változásokhoz (FINAL 1.1)
 
-Állapot: **végleges, a tulajdonos által jóváhagyva (2026-12-11).** A projektszálban a 0.1 javaslatra adott válasz: „jóváhagyom véglegesítsd”. A 4. fejezet döntései így a javaslat szerint dőltek el. A tartalom a 0.1 javaslattal azonos (R1.14a).
+Állapot: **FINAL 1.1, a tulajdonos által jóváhagyva (2026-12-13, „jóváhagyom véglegesítsd mehet”): új 8. fejezet (K2b forrásellenőrzés, zárójelentés) és 9. fejezet (Változásnapló); az 1–7. fejezet változatlan.** Az 1.0: végleges, a tulajdonos által jóváhagyva (2026-12-11). A projektszálban a 0.1 javaslatra adott válasz: „jóváhagyom véglegesítsd”. A 4. fejezet döntései így a javaslat szerint dőltek el. A tartalom a 0.1 javaslattal azonos (R1.14a).
 Készült: 2026-12-11. A 2026-12-11-i `main` @ `8a8d5a27` sem érinti a megállapításokat. Alap: `ubuntuokos/CFA4-editor` `main` @ `a2385623` (2026-12-08 13:31 UTC, az utolsó beolvasztás), összevetve a DCPOM-5 javítás (#374) utáni `3ff31b30` állapottal.
 Előzmény: CFA4-DCPOMATIC-001-FINAL-1.0 (kész), CFA4-DCPVAL-LIBDCP-001 FINAL 1.0 + 1.1 (kész).
 
@@ -71,3 +71,38 @@ A DCP-o-matic-út (Fájl ▸ Exportálás DCP-o-matic motorral, Eszközök ▸ V
 ## 7. Ami nem kell
 
 A csomagolás, a CI-workflow, a menühely, a validációs profilok, az SDK és a private repó nem igényel módosítást (2. fejezet).
+
+## 8. K2b forrásellenőrzés és zárójelentés (2026-12-12)
+
+### 8.1 Elvégzett fázisok
+
+| Fázis | PR | Állapot |
+|---|---|---|
+| Terv | #530 | beolvasztva (23. köteg, 2026-12-12) |
+| K1 – binaurális kizárása | #538 | beolvasztva (23. köteg) |
+| K2a – nagy képfrekvencia jelzése | #542 | beolvasztva (23. köteg) |
+| Jelzés a gazdának (D1) | issue #535 | a BINAURAL-MONITOR-001 projekté, nem a miénk |
+
+### 8.2 K2b: igazolja-e a rögzített forrás a 96/100/120 fps-t? (D2 feltétele)
+
+Csak olvasás, a `scripts/dev/build-dcpomatic.sh` rögzített commitjain: DCP-o-matic `920fb9b0` (v2.18.51), libdcp `891facc8` (v1.10.64).
+
+- **DCP-o-matic CLI:** a `dcpomatic2_create --dcp-frame-rate <n>` bármilyen egész számot elfogad és ellenőrzés nélkül beállít (`src/lib/create_cli.cc` 367, 623; `Film::set_video_frame_rate`). Az automatikus választás listája 24, 25, 30, 48, 50, 60 (`src/lib/config.cc` 221–227); a `Hints::check_frame_rate` 96/100/120-at nem ismer.
+- **libdcp ellenőrzés (ugyanaz a könyvtár, amellyel a DCP-o-matic ír és ellenőriz):**
+  - `verify.cc` 1446–1456: a tekercs képfrekvenciája csak 24, 25, 30, 48, 50, 60, 96 lehet; **100 és 120 fps `INVALID_PICTURE_FRAME_RATE`, típusa `ERROR`** (2304., 2330. sor).
+  - `verify.cc` 585–593: 2K-ban csak 24, 25, 48 megengedett; **96 fps `INVALID_PICTURE_FRAME_RATE_FOR_2K`, típusa `BV21_ERROR`** (2250., 2290. sor; ugyanígy jelöli az 50 és 60 fps-t is, amelyet a DCP-o-matic-út ma is készít).
+
+**Eredmény:** a forrás **nem igazolja** a bővítést. 100 és 120 fps-sel a DCP-o-matic saját libdcp-je hibásnak (ERROR) minősítené a DCP-t; 96 fps csak Bv2.1-hibával menne át (mint ma az 50/60). A D2 feltétele („csak, ha a 2.18.51 forrása igazolja”) nem teljesül, R0.1 szerint a szűkebb olvasat érvényes: **K2b nem készül; a K2a figyelmeztetés marad** (a DCP-o-matic 96/100/120 fps-ből 48/50/60 fps-es DCP-t készít, a natív CFA4-motor az eredeti képfrekvenciával).
+
+### 8.3 Zárás
+
+A CFA4-DCPOMATIC-002 terv minden végrehajtható fázisa kész. Nincs nyitott fejlesztési feladat ebben a projektben. Ha a tulajdonos később mégis 96 fps-t kér a DCP-o-matic-úton (Bv2.1-hibával, mint az 50/60), az tervmódosítás, és új jóváhagyást igényel (R1.2).
+
+## 9. Változásnapló
+
+| Változat | Dátum | Változás |
+|---|---|---|
+| 0.1 | 2026-12-11 | javaslat |
+| FINAL 1.0 | 2026-12-11 | a tulajdonos jóváhagyta („jóváhagyom véglegesítsd”) |
+| FINAL 1.1 | 2026-12-13 | 8. fejezet: K2b forrásellenőrzés (nem igazolt, K2b nem készül), zárójelentés; 9. fejezet: változásnapló. A tulajdonos jóváhagyta (2026-12-13). |
+

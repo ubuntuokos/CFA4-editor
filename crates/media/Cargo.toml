@@ -19,6 +19,7 @@ cfa4-heif = { workspace = true }
 cfa4-hevc = { workspace = true }
 cfa4-jxl = { workspace = true, features = ["threads"] }
 cfa4-adpcm = { workspace = true }
+cfa4-crypt = { workspace = true }
 cfa4-yamaha-oki = { workspace = true }
 cfa4-realaudio = { workspace = true }
 cfa4-twinvq = { workspace = true }
@@ -32,6 +33,7 @@ thiserror = { workspace = true }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff", "bmp"] }
 
 [dev-dependencies]
+tempfile = "3.27"
 cfa4-auro = { workspace = true, features = ["test-util"] }
 cfa4-testkit = { workspace = true }
 cfa4-dng = { workspace = true, features = ["writer"] }

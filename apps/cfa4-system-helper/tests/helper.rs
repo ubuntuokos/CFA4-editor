@@ -290,3 +290,306 @@ fn status_lists_every_component_without_root() {
     assert_eq!(ids, ["gpu-access", "vaapi-drivers", "npu-check"]);
     assert_eq!(v["user"], "alice");
 }
+
+// --- AC-12: the udev rule of the adapter-driven decks ---
+
+use cfa4_system_helper::deck_rule::{self, ETC_PATH, PACKAGE_PATH, RULE_TEXT, Status};
+
+/// Does the helper's own file steps on the fake root; records the reloads.
+struct DeckRunner<'a> {
+    root: &'a Path,
+    ran: Vec<String>,
+}
+
+impl Runner for DeckRunner<'_> {
+    fn run(&mut self, argv: &[String]) -> Result<(), String> {
+        assert!(allowed(argv), "not allowed: {argv:?}");
+        self.ran.push(argv.join(" "));
+        match argv.get(1).map(String::as_str) {
+            Some("install") if argv[0] == "udev-rule" => deck_rule::install(self.root),
+            Some("remove") if argv[0] == "udev-rule" => deck_rule::remove(self.root),
+            _ => Ok(()),
+        }
+    }
+}
+
+fn etc(fake: &Fake) -> std::path::PathBuf {
+    fake.root().join(ETC_PATH.trim_start_matches('/'))
+}
+
+#[test]
+fn deck_rule_is_planned_written_and_undone() {
+    let fake = Fake::new();
+    assert_eq!(deck_rule::status(fake.root()), Status::Missing);
+    let mut none = cfa4_system_helper::NoRunner;
+    let v = ok(run(&fake.opts(&["check", "--component", "deck-udev-rule"]), Some("5000"), Some(0), &mut none));
+    assert_eq!(state_of(&v), State::Missing);
+
+    let (file, digest) = plan(&fake, "deck-udev-rule", false, 0);
+    let text = fs::read_to_string(&file).unwrap();
+    assert!(text.contains(r#"["udev-rule","install"]"#) && text.contains("--reload-rules") && text.contains("idVendor"), "{text}");
+
+    let mut runner = DeckRunner { root: fake.root(), ran: Vec::new() };
+    let v = ok(run(&fake.opts(&["apply", "--component", "deck-udev-rule", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran[0], "udev-rule install");
+    assert_eq!(runner.ran.len(), 3);
+    assert_eq!(v["check"]["state"], "ok");
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), RULE_TEXT);
+    assert_eq!(fs::metadata(etc(&fake)).unwrap().permissions().mode() & 0o777, 0o644);
+    assert_eq!(deck_rule::status(fake.root()), Status::Installed);
+    assert!(!etc(&fake).parent().unwrap().join(".71-cfa4-deck-adapters.rules.cfa4-tmp").exists());
+
+    // nothing left to do now
+    let (file2, _) = plan(&fake, "deck-udev-rule", false, 0);
+    assert!(fs::read_to_string(file2).unwrap().contains("Nothing to do."));
+
+    // undo removes the file first, then reloads udev; disable is its verb
+    let (file, digest) = plan(&fake, "deck-udev-rule", true, 0);
+    runner.ran.clear();
+    ok(run(&fake.opts(&["disable", "--component", "deck-udev-rule", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran[0], "udev-rule remove");
+    assert!(runner.ran[1].contains("--reload-rules"));
+    assert!(!etc(&fake).exists());
+    assert!(state::load(fake.root()).applied.is_empty());
+}
+
+#[test]
+fn deck_rule_is_not_written_when_the_package_has_it() {
+    let fake = Fake::new();
+    fake.write(PACKAGE_PATH.trim_start_matches('/'), RULE_TEXT);
+    assert_eq!(deck_rule::status(fake.root()), Status::Packaged);
+    let (file, _) = plan(&fake, "deck-udev-rule", false, 0);
+    let text = fs::read_to_string(file).unwrap();
+    assert!(text.contains(r#""actions":[]"#), "{text}");
+}
+
+#[test]
+fn deck_rule_never_touches_a_file_that_is_not_cfa4s() {
+    let fake = Fake::new();
+    fake.write(ETC_PATH.trim_start_matches('/'), "# my own rule\n");
+    assert_eq!(deck_rule::status(fake.root()), Status::Foreign);
+    assert!(deck_rule::install(fake.root()).is_err());
+    assert!(deck_rule::remove(fake.root()).is_err());
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), "# my own rule\n");
+    let mut none = cfa4_system_helper::NoRunner;
+    let (code, v) = run(&fake.opts(&["plan", "--component", "deck-udev-rule"]), Some("5000"), Some(0), &mut none);
+    assert_eq!(code, 1, "{v}");
+
+    // a link is never followed or replaced
+    let other = Fake::new();
+    let secret = other.root().join("secret");
+    fs::write(&secret, "keep").unwrap();
+    let link = etc(&other);
+    fs::create_dir_all(link.parent().unwrap()).unwrap();
+    symlink(&secret, &link).unwrap();
+    assert_eq!(deck_rule::status(other.root()), Status::Foreign);
+    assert!(deck_rule::install(other.root()).is_err());
+    assert!(deck_rule::remove(other.root()).is_err());
+    assert_eq!(fs::read_to_string(&secret).unwrap(), "keep");
+}
+
+#[test]
+fn deck_rule_replaces_cfa4s_older_copy_only() {
+    let fake = Fake::new();
+    fake.write(ETC_PATH.trim_start_matches('/'), &format!("{}\nold line\n", deck_rule::MARKER));
+    assert_eq!(deck_rule::status(fake.root()), Status::Outdated);
+    deck_rule::install(fake.root()).unwrap();
+    assert_eq!(fs::read_to_string(etc(&fake)).unwrap(), RULE_TEXT);
+}
+
+#[test]
+fn deck_rule_steps_are_a_closed_list() {
+    let a = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    assert!(allowed(&a(&["udev-rule", "install"])) && allowed(&a(&["udev-rule", "remove"])));
+    assert!(!allowed(&a(&["udev-rule", "install", "/etc/passwd"])));
+    assert!(!allowed(&a(&["udev-rule", "write", "x"])));
+    assert!(allowed(&a(&["udevadm", "control", "--reload-rules"])));
+    assert!(allowed(&a(&["udevadm", "trigger", "--subsystem-match=hidraw", "--action=add"])));
+    assert!(!allowed(&a(&["udevadm", "trigger", "--action=add"])));
+    assert!(!allowed(&a(&["udevadm", "control", "--reload-rules", "--debug"])));
+    // the rule's content is fixed: the generated file with only uaccess rules for listed ids
+    assert!(RULE_TEXT.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).all(|l| l.contains("idProduct") && l.ends_with(r#"TAG+="uaccess""#)));
+    let rules: String = RULE_TEXT.lines().filter(|l| !l.starts_with('#')).collect();
+    assert!(!rules.contains("MODE") && !rules.contains("GROUP") && !rules.contains("OWNER"));
+}
+
+// --- ADR-0018 §9 / D-SB2: optional LUKS2 + systemd-creds secret-vault hardening ---
+
+use cfa4_system_helper::secret_vault::{
+    self, CONFIG_MODE, CONFIG_PATH, CONFIG_TEXT, CRED_DIR, DIR_MODE, KEY_CRED_PATH, LUKS_IMAGE_PATH, MOUNT_DIR, SERVICE_UNIT_PATH, SERVICE_UNIT_TEXT,
+    Status as VaultStatus, TARGET_UNIT_PATH, TARGET_UNIT_TEXT, UNIT_MODE, VAULT_DIR,
+};
+
+struct VaultRunner<'a> {
+    root: &'a Path,
+    ran: Vec<String>,
+}
+
+impl Runner for VaultRunner<'_> {
+    fn run(&mut self, argv: &[String]) -> Result<(), String> {
+        assert!(allowed(argv), "not allowed: {argv:?}");
+        self.ran.push(argv.join(" "));
+        match (argv.first().map(String::as_str), argv.get(1).map(String::as_str)) {
+            (Some("secret-vault"), Some("install")) => secret_vault::install(self.root),
+            (Some("secret-vault"), Some("remove")) => secret_vault::remove(self.root),
+            _ => Ok(()),
+        }
+    }
+}
+
+fn under_fake(fake: &Fake, rel: &str) -> std::path::PathBuf {
+    fake.root().join(rel.trim_start_matches('/'))
+}
+
+#[test]
+fn secret_vault_is_planned_installed_idempotent_and_uninstalled() {
+    let fake = Fake::new();
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Missing);
+    let mut none = cfa4_system_helper::NoRunner;
+    let v = ok(run(&fake.opts(&["check", "--component", "secret-vault"]), Some("5000"), Some(0), &mut none));
+    assert_eq!(state_of(&v), State::Missing);
+    assert_eq!(v["components"][0]["check"]["can_apply"], true);
+
+    let (file, digest) = plan(&fake, "secret-vault", false, 0);
+    let text = fs::read_to_string(&file).unwrap();
+    assert!(text.contains(r#"["secret-vault","install"]"#), "{text}");
+    assert!(text.contains(r#"["systemctl","daemon-reload"]"#), "{text}");
+
+    let mut runner = VaultRunner { root: fake.root(), ran: Vec::new() };
+    let v = ok(run(&fake.opts(&["apply", "--component", "secret-vault", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran, ["secret-vault install", "systemctl daemon-reload"]);
+    assert_eq!(v["check"]["state"], "ok");
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Installed);
+
+    // Strict permissions: 0700 on vault/mount/cred dirs, 0600 on vault.conf, 0644 on systemd units
+    for d in [VAULT_DIR, MOUNT_DIR, CRED_DIR] {
+        let m = fs::metadata(under_fake(&fake, d)).unwrap();
+        assert!(m.is_dir(), "{d}");
+        assert_eq!(m.permissions().mode() & 0o777, DIR_MODE, "{d}");
+    }
+    assert_eq!(fs::read_to_string(under_fake(&fake, CONFIG_PATH)).unwrap(), CONFIG_TEXT);
+    assert_eq!(fs::metadata(under_fake(&fake, CONFIG_PATH)).unwrap().permissions().mode() & 0o777, CONFIG_MODE);
+    assert_eq!(fs::read_to_string(under_fake(&fake, SERVICE_UNIT_PATH)).unwrap(), SERVICE_UNIT_TEXT);
+    assert_eq!(fs::metadata(under_fake(&fake, SERVICE_UNIT_PATH)).unwrap().permissions().mode() & 0o777, UNIT_MODE);
+    assert_eq!(fs::read_to_string(under_fake(&fake, TARGET_UNIT_PATH)).unwrap(), TARGET_UNIT_TEXT);
+    assert_eq!(fs::metadata(under_fake(&fake, TARGET_UNIT_PATH)).unwrap().permissions().mode() & 0o777, UNIT_MODE);
+
+    // status --component secret-vault shows ok and applied entry
+    let st_v = ok(run(&fake.opts(&["status", "--component", "secret-vault"]), None, Some(ALICE), &mut none));
+    assert_eq!(state_of(&st_v), State::Ok);
+    assert_eq!(st_v["components"][0]["applied"].as_array().unwrap().len(), 2);
+
+    // Idempotent: second plan has nothing to do, direct install() is also idempotent
+    let (file2, _) = plan(&fake, "secret-vault", false, 0);
+    assert!(fs::read_to_string(file2).unwrap().contains("Nothing to do."));
+    secret_vault::install(fake.root()).unwrap();
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Installed);
+
+    // Undo uses uninstall (not disable)
+    let (file, digest) = plan(&fake, "secret-vault", true, 0);
+    let wrong = run(&fake.opts(&["disable", "--component", "secret-vault", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner);
+    assert_eq!(wrong.0, 1);
+
+    runner.ran.clear();
+    let v = ok(run(&fake.opts(&["uninstall", "--component", "secret-vault", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran, ["secret-vault remove", "systemctl daemon-reload"]);
+    assert_eq!(v["check"]["state"], "missing");
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Missing);
+    assert!(!under_fake(&fake, CONFIG_PATH).exists());
+    assert!(!under_fake(&fake, SERVICE_UNIT_PATH).exists());
+    assert!(!under_fake(&fake, TARGET_UNIT_PATH).exists());
+    assert!(!under_fake(&fake, VAULT_DIR).exists());
+    assert!(!under_fake(&fake, CRED_DIR).exists());
+    assert!(state::load(fake.root()).applied.is_empty());
+
+    // Idempotent remove when already missing
+    secret_vault::remove(fake.root()).unwrap();
+}
+
+#[test]
+fn secret_vault_preserves_existing_container_and_key_on_remove() {
+    let fake = Fake::new();
+    secret_vault::install(fake.root()).unwrap();
+    fs::write(under_fake(&fake, LUKS_IMAGE_PATH), b"fake-luks2-header").unwrap();
+    fs::write(under_fake(&fake, KEY_CRED_PATH), b"fake-systemd-cred").unwrap();
+
+    secret_vault::remove(fake.root()).unwrap();
+    assert!(!under_fake(&fake, CONFIG_PATH).exists());
+    assert!(!under_fake(&fake, SERVICE_UNIT_PATH).exists());
+    assert!(!under_fake(&fake, TARGET_UNIT_PATH).exists());
+    // User's encrypted vault image and credential remain untouched
+    assert_eq!(fs::read(under_fake(&fake, LUKS_IMAGE_PATH)).unwrap(), b"fake-luks2-header");
+    assert_eq!(fs::read(under_fake(&fake, KEY_CRED_PATH)).unwrap(), b"fake-systemd-cred");
+}
+
+#[test]
+fn secret_vault_never_touches_foreign_file_or_symlink() {
+    let fake = Fake::new();
+    fake.write(CONFIG_PATH.trim_start_matches('/'), "# custom admin vault config\n");
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Foreign);
+    assert!(secret_vault::install(fake.root()).is_err());
+    assert!(secret_vault::remove(fake.root()).is_err());
+    assert_eq!(fs::read_to_string(under_fake(&fake, CONFIG_PATH)).unwrap(), "# custom admin vault config\n");
+    let mut none = cfa4_system_helper::NoRunner;
+    let check_v = ok(run(&fake.opts(&["check", "--component", "secret-vault"]), Some("5000"), Some(0), &mut none));
+    assert_eq!(check_v["components"][0]["check"]["can_apply"], false);
+    let (code, v) = run(&fake.opts(&["plan", "--component", "secret-vault"]), Some("5000"), Some(0), &mut none);
+    assert_eq!(code, 1, "{v}");
+
+    // Symlink at a managed file path is refused and target is untouched
+    let linked = Fake::new();
+    let target = linked.root().join("outside-file");
+    fs::write(&target, "keep-me").unwrap();
+    let link = under_fake(&linked, SERVICE_UNIT_PATH);
+    fs::create_dir_all(link.parent().unwrap()).unwrap();
+    symlink(&target, &link).unwrap();
+    assert_eq!(secret_vault::status(linked.root()), VaultStatus::Foreign);
+    assert!(secret_vault::install(linked.root()).is_err());
+    assert!(secret_vault::remove(linked.root()).is_err());
+    assert_eq!(fs::read_to_string(&target).unwrap(), "keep-me");
+}
+
+#[test]
+fn secret_vault_replaces_outdated_copy_and_tightens_permissions() {
+    let fake = Fake::new();
+    secret_vault::install(fake.root()).unwrap();
+    // Simulate older CFA4 config and drifted permissions
+    fs::write(under_fake(&fake, CONFIG_PATH), format!("{}\nschema = 0\n", secret_vault::MARKER)).unwrap();
+    fs::set_permissions(under_fake(&fake, CONFIG_PATH), fs::Permissions::from_mode(0o644)).unwrap();
+    fs::set_permissions(under_fake(&fake, CRED_DIR), fs::Permissions::from_mode(0o755)).unwrap();
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Outdated);
+
+    secret_vault::install(fake.root()).unwrap();
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Installed);
+    assert_eq!(fs::read_to_string(under_fake(&fake, CONFIG_PATH)).unwrap(), CONFIG_TEXT);
+    assert_eq!(fs::metadata(under_fake(&fake, CONFIG_PATH)).unwrap().permissions().mode() & 0o777, CONFIG_MODE);
+    assert_eq!(fs::metadata(under_fake(&fake, CRED_DIR)).unwrap().permissions().mode() & 0o777, DIR_MODE);
+}
+
+#[test]
+fn secret_vault_host_tools_dry_run_and_closed_command_list() {
+    let fake = Fake::new();
+    assert!(!secret_vault::host_tools(fake.root()).cryptsetup);
+    assert!(!secret_vault::host_tools(fake.root()).systemd_creds);
+    fake.write("usr/sbin/cryptsetup", "");
+    fake.write("usr/bin/systemd-creds", "");
+    assert!(secret_vault::host_tools(fake.root()).cryptsetup);
+    assert!(secret_vault::host_tools(fake.root()).systemd_creds);
+
+    // Dry run writes nothing
+    let (file, digest) = plan(&fake, "secret-vault", false, 0);
+    let mut none = cfa4_system_helper::NoRunner;
+    let v = ok(run(&fake.opts(&["apply", "--component", "secret-vault", "--plan", &file, "--digest", &digest, "--dry-run"]), Some("5000"), Some(0), &mut none));
+    assert_eq!(v["dryRun"], true);
+    assert_eq!(secret_vault::status(fake.root()), VaultStatus::Missing);
+
+    // Closed command list
+    let a = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    assert!(allowed(&a(&["secret-vault", "install"])));
+    assert!(allowed(&a(&["secret-vault", "remove"])));
+    assert!(allowed(&a(&["systemctl", "daemon-reload"])));
+    assert!(!allowed(&a(&["secret-vault", "install", "/etc/passwd"])));
+    assert!(!allowed(&a(&["secret-vault", "format"])));
+    assert!(!allowed(&a(&["systemctl", "start", "cfa4-secret-vault.service"])));
+    assert!(!allowed(&a(&["systemctl", "daemon-reload", "--user"])));
+}

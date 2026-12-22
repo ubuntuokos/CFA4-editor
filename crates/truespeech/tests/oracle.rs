@@ -4,7 +4,8 @@ use cfa4_truespeech::{Decoder, FRAME_BYTES};
 use std::process::Command;
 
 fn ffmpeg_pcm(wav: &std::path::Path) -> Option<Vec<i16>> {
-    let out = Command::new("ffmpeg").args(["-v", "error", "-i"]).arg(wav).args(["-f", "s16le", "-"]).output().ok()?;
+    let ff = cfa4_testkit::oracle::ffmpeg_or_skip("truespeech")?;
+    let out = Command::new(ff).args(["-v", "error", "-i"]).arg(wav).args(["-f", "s16le", "-"]).output().ok()?;
     out.status.success().then(|| out.stdout.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])).collect())
 }
 

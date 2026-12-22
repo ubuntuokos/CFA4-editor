@@ -1,0 +1,59 @@
+diff --git a/src_main/xevem.c b/src_main/xevem.c
+index 77a219d..32aa10e 100644
+--- a/src_main/xevem.c
++++ b/src_main/xevem.c
+@@ -1108,6 +1108,46 @@ int xeve_param_default(XEVE_PARAM *param)
+     return xeve_param_init(param);
+ }
+ 
++
++/* CFA4 test oracle only: XEVE_TOOLS="btt=0,alf=1,..." overrides the Main profile tool flags. */
++#include <stdlib.h>
++#include <string.h>
++static void xeve_param_env_override(XEVE_PARAM *param)
++{
++    const char *env = getenv("XEVE_TOOLS");
++    char buf[512];
++    char *tok, *save = NULL;
++    if(env == NULL) return;
++    strncpy(buf, env, sizeof(buf) - 1);
++    buf[sizeof(buf) - 1] = 0;
++    for(tok = strtok_r(buf, ",", &save); tok != NULL; tok = strtok_r(NULL, ",", &save)) {
++        char *eq = strchr(tok, '=');
++        int v;
++        if(eq == NULL) continue;
++        *eq = 0;
++        v = atoi(eq + 1);
++#define T(n, f) if(strcmp(tok, n) == 0) param->f = v;
++        T("btt", btt) T("suco", suco) T("amvr", tool_amvr) T("mmvd", tool_mmvd) T("affine", tool_affine)
++        T("dmvr", tool_dmvr) T("addb", tool_addb) T("alf", tool_alf) T("htdf", tool_htdf)
++        T("admvp", tool_admvp) T("hmvp", tool_hmvp) T("eipd", tool_eipd) T("iqt", tool_iqt)
++        T("cm_init", tool_cm_init) T("adcc", tool_adcc) T("rpl", tool_rpl) T("pocs", tool_pocs)
++        T("ats", tool_ats) T("ibc", ibc_flag) T("dra", tool_dra)
++        T("cb_max", framework_cb_max) T("cb_min", framework_cb_min) T("cu14_max", framework_cu14_max)
++        T("tris_max", framework_tris_max) T("tris_min", framework_tris_min)
++        T("suco_max", framework_suco_max) T("suco_min", framework_suco_min)
++#undef T
++#define T(n, f) if(strcmp(tok, n) == 0) param->f = v;
++        T("tile_cols", tile_columns) T("tile_rows", tile_rows) T("tile_uniform", tile_uniform_spacing_flag)
++        T("slices", num_slice_in_pic) T("lf_across", loop_filter_across_tiles_enabled_flag) T("arbitrary", arbitrary_slice_flag) T("dra_n", dra_number_ranges)
++#undef T
++#define S(n, f) if(strcmp(tok, n) == 0) { char *q; strncpy(param->f, eq + 1, sizeof(param->f) - 1); param->f[sizeof(param->f) - 1] = 0; for(q = param->f; *q; q++) if(*q == ';') *q = ' '; }
++        S("col_w", tile_column_width_array) S("row_h", tile_row_height_array) S("slice_tiles", num_remaining_tiles_in_slice_minus1)
++        S("dra_range", dra_range) S("dra_scale", dra_scale) S("dra_cb", dra_chroma_cb_scale) S("dra_cr", dra_chroma_cr_scale)
++        S("dra_qps", dra_chroma_qp_scale) S("dra_qpo", dra_chroma_qp_offset) S("dra_hist", dra_hist_norm)
++#undef S
++    }
++}
++
+ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
+ {
+     if(preset == XEVE_PRESET_DEFAULT) {
+@@ -1281,6 +1321,7 @@ int xeve_param_ppt(XEVE_PARAM *param, int profile, int preset, int tune)
+         }
+     }
+ 
++    xeve_param_env_override(param);
+     return XEVE_OK;
+ }
+ 

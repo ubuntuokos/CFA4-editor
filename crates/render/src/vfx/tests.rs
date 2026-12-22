@@ -62,11 +62,20 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
     "lighting_effects",
+    "duotone",
+    "gradient_map",
+    "night_vision",
     "bokeh_blur",
+    // CFA4-SHADERS-001 SP2
+    "adaptive_sharpen",
     "channel_blur",
     "compound_blur",
+    "background_blur",
+    "background_replace",
     "focus_blur",
     "rack_focus",
+    "quick_glitch",
+    "kaleidoscope_mirror",
     "reduce_interlace_flicker",
     "skin_smoothing",
     "low_light",
@@ -130,9 +139,22 @@ const NEW_IDS: &[&str] = &[
     "block_glitch",
     "databend",
     "vhs",
+    "vertical_sync_roll",
+    "tv_reception",
+    "old_tv",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "pixel_sort",
+    "starburst",
+    "diffraction",
+    "light_trails",
+    "neon",
+    "hue_drift",
     "lightning",
     "cell_pattern",
     "checkerboard",
@@ -159,6 +181,8 @@ const NEW_IDS: &[&str] = &[
     "simple_text",
     "noise",
     "mosaic",
+    // CFA4-SHADERS-001 SP1
+    "tone_map",
 ];
 
 #[test]
@@ -236,6 +260,7 @@ fn neutral_parameters_are_identity() {
         ("vignette", vec![("amount", ParamValue::Float(0.0))]),
         ("corner_pin", vec![]),
         ("spherize", vec![]),
+        ("quick_glitch", vec![("amount", ParamValue::Float(0.0)), ("channel", ParamValue::Float(0.0))]),
         ("turbulent_displace", vec![("amount", ParamValue::Float(0.0))]),
         ("rotate_3d", vec![]),
         ("grow", vec![]),
@@ -243,6 +268,8 @@ fn neutral_parameters_are_identity() {
         ("alpha_adjust", vec![]),
         ("rounded_crop", vec![("radius", ParamValue::Float(0.0))]),
         ("block_dissolve", vec![]),
+        ("duotone", vec![("blend", ParamValue::Float(100.0))]),
+        ("gradient_map", vec![("blend", ParamValue::Float(100.0))]),
         ("gradient_wipe_legacy", vec![]),
         ("linear_wipe_legacy", vec![]),
         ("channel_blur", vec![]),
@@ -273,6 +300,10 @@ fn neutral_parameters_are_identity() {
         ("roughen_edges", vec![("border", ParamValue::Float(0.0))]),
         ("posterize_time", vec![]),
         ("echo", vec![]),
+        ("starburst", vec![("intensity", ParamValue::Float(0.0))]),
+        ("diffraction", vec![("length", ParamValue::Float(0.0))]),
+        ("light_trails", vec![]),
+        ("hue_drift", vec![("spread", ParamValue::Float(0.0))]),
         ("slit_scan", vec![]),
         ("temporal_denoise", vec![]),
         ("film_gate", vec![("weave", ParamValue::Float(0.0)), ("weave_rotation", ParamValue::Float(0.0)), ("flicker", ParamValue::Float(0.0))]),
@@ -280,8 +311,24 @@ fn neutral_parameters_are_identity() {
         ("block_glitch", vec![("count", ParamValue::Float(0.0))]),
         ("databend", vec![("shift", ParamValue::Float(0.0)), ("color", ParamValue::Float(0.0))]),
         ("vhs", ["bleed", "wobble", "snow", "tracking", "head", "scanlines"].iter().map(|k| (*k, ParamValue::Float(0.0))).collect()),
+        ("vertical_sync_roll", vec![("speed", ParamValue::Float(0.0)), ("bar", ParamValue::Float(0.0)), ("tear", ParamValue::Float(0.0))]),
+        ("tv_reception", ["ghost", "snow", "interference"].iter().map(|k| (*k, ParamValue::Float(0.0))).collect()),
+        (
+            "old_tv",
+            vec![
+                ("vignette", ParamValue::Float(0.0)),
+                ("noise", ParamValue::Float(0.0)),
+                ("flicker", ParamValue::Float(0.0)),
+                ("saturation", ParamValue::Float(100.0)),
+            ],
+        ),
         ("scan_line_jitter", vec![("amount", ParamValue::Float(0.0))]),
         ("tile_jitter", vec![("amount", ParamValue::Float(0.0))]),
+        ("screen_jump", vec![("amount", ParamValue::Float(0.0))]),
+        ("wave_jitter", vec![("amplitude", ParamValue::Float(0.0)), ("split", ParamValue::Float(0.0))]),
+        ("line_block", vec![("amount", ParamValue::Float(0.0))]),
+        ("analog_noise", vec![("amount", ParamValue::Float(0.0)), ("flicker", ParamValue::Float(0.0))]),
+        ("digital_stripe", vec![("density", ParamValue::Float(0.0))]),
         ("warp_stabilizer", vec![]),
         ("track_matte", vec![]),
         ("noise", vec![]),
@@ -519,6 +566,163 @@ fn track_matte_uses_the_other_tracks_alpha_and_luma() {
     set(&mut e, "composite", ParamValue::Choice(1));
     let o = run("track_matte", &e, &img, &c);
     assert!(close(o.get(1, 1)[3], 1.0, 1e-3) && close(o.get(6, 1)[3], 0.0, 1e-4));
+}
+
+#[test]
+fn background_blur_keeps_the_matte_sharp_and_blurs_the_rest() {
+    struct Env(Image);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            (i == 0).then(|| self.0.clone())
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // foreground matte: the left half is opaque, the right half transparent
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let env = Env(matte);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = picture(64, 64);
+    let mut e = inst("background_blur");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    setf(&mut e, "max", 24.0);
+    setf(&mut e, "feather", 0.0);
+    let o = run("background_blur", &e, &pic, &c);
+    // deep inside the foreground: untouched; deep inside the background: blurred
+    let (fg, bg) = (o.get(8, 32), o.get(56, 32));
+    assert!((0..4).all(|k| close(fg[k], pic.get(8, 32)[k], 1e-4)), "foreground changed {fg:?}");
+    assert!((0..4).any(|k| !close(bg[k], pic.get(56, 32)[k], 1e-3)), "background not blurred {bg:?}");
+    // Invert Matte swaps the roles
+    set(&mut e, "invert", ParamValue::Bool(true));
+    let o = run("background_blur", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], pic.get(56, 32)[k], 1e-4)));
+    assert!((0..4).any(|k| !close(o.get(8, 32)[k], pic.get(8, 32)[k], 1e-3)));
+    // no matte layer chosen: the picture is all foreground
+    set(&mut e, "layer", ParamValue::Choice(0));
+    assert!(max_diff(&run("background_blur", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: a zero-sized matte plane must not panic
+    let tiny = Env(Image::new(1, 1));
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "layer", ParamValue::Choice(1));
+    let _ = run("background_blur", &e, &pic, &c2);
+}
+
+#[test]
+fn background_replace_puts_the_other_track_behind_the_matte() {
+    struct Env(Vec<Image>);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            self.0.get(i).cloned()
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // track 1: foreground matte (left half opaque); track 2: a flat green replacement
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let green = solid(64, 64, [0.0, 1.0, 0.0]);
+    let env = Env(vec![matte, green.clone()]);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = picture(64, 64);
+    let mut e = inst("background_replace");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    setf(&mut e, "feather", 0.0);
+    let o = run("background_replace", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(8, 32)[k], pic.get(8, 32)[k], 1e-4)), "foreground changed");
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], green.get(56, 32)[k], 1e-4)), "background not replaced {:?}", o.get(56, 32));
+    // Invert Matte swaps the roles
+    set(&mut e, "invert", ParamValue::Bool(true));
+    let o = run("background_replace", &e, &pic, &c);
+    assert!((0..4).all(|k| close(o.get(56, 32)[k], pic.get(56, 32)[k], 1e-4)));
+    assert!((0..4).all(|k| close(o.get(8, 32)[k], green.get(8, 32)[k], 1e-4)));
+    // a missing matte or replacement track leaves the picture alone
+    set(&mut e, "replacement", ParamValue::Choice(0));
+    assert!(max_diff(&run("background_replace", &e, &pic, &c), &pic) == 0.0);
+    set(&mut e, "replacement", ParamValue::Choice(5));
+    assert!(max_diff(&run("background_replace", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: a 1x1 matte and a 1x1 replacement plane must not panic
+    let tiny = Env(vec![Image::new(1, 1), Image::new(1, 1)]);
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    let _ = run("background_replace", &e, &pic, &c2);
 }
 
 #[test]
@@ -1602,6 +1806,72 @@ fn auto_reframe_follows_the_subject() {
     assert_eq!(img.px, raw.px);
 }
 
+#[test]
+fn auto_reframe_follows_a_face_and_falls_back_to_the_saliency_centroid() {
+    // a flat "face" (pure red, no texture) on the left, a textured blob on the right: the saliency
+    // centroid goes right, the face finder left
+    fn two_subjects(x: f64, y: f64, _t: f64) -> [f32; 3] {
+        if ((x - 20.0).powi(2) + (y - 45.0).powi(2)).sqrt() < 12.0 {
+            return [1.0, 0.0, 0.0];
+        }
+        if ((x - 150.0).powi(2) + (y - 45.0).powi(2)).sqrt() < 20.0 { texture(x, y) } else { [0.2, 0.2, 0.2] }
+    }
+    fn no_face(x: f64, y: f64, t: f64) -> [f32; 3] {
+        let p = two_subjects(x, y, t);
+        if p == [1.0, 0.0, 0.0] { [0.2, 0.2, 0.2] } else { p }
+    }
+    /// Finds the red pixels' box as one face.
+    struct Red;
+    impl temporal::FaceFinder for Red {
+        fn faces(&self, img: &Image) -> Vec<cfa4_face::Face> {
+            let (mut x0, mut y0, mut x1, mut y1) = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+            for y in 0..img.h {
+                for x in 0..img.w {
+                    let p = img.get(x, y);
+                    if p[0] > 0.8 && p[1] < 0.2 {
+                        (x0, y0, x1, y1) = (x0.min(x as f32), y0.min(y as f32), x1.max(x as f32), y1.max(y as f32));
+                    }
+                }
+            }
+            if x0 > x1 {
+                return Vec::new();
+            }
+            vec![cfa4_face::Face { x: x0, y: y0, w: x1 - x0 + 1.0, h: y1 - y0 + 1.0, score: 0.9, landmarks: [[0.0; 2]; 5] }]
+        }
+    }
+    let red = |p: [f32; 4]| p[0] > 0.8 && p[1] < 0.2;
+    let mut face = inst("auto_reframe");
+    set(&mut face, "subject", ParamValue::Choice(1));
+    let reframe = |env: &ClipEnv, e: &EffectInstance| {
+        let mut img = env.render(0.5, 1.0);
+        crate::effects::apply(&mut img, e, &FxCtx { seconds: 0.5, env: Some(env), ..cx() });
+        img
+    };
+    // 16:9 source in a 9:16 sequence
+    let env = ClipEnv { w: 160, h: 90, fps: 24.0, secs: 1.0, now: 0.5, key: 0xFACE, seq: (90, 160), pic: two_subjects };
+    // without a finder the Face subject is the saliency centroid: the textured blob, not the red face
+    temporal::set_face_finder(None);
+    assert!(!red(reframe(&env, &face).get(80, 45)), "no finder: saliency");
+    temporal::set_face_finder(Some(Arc::new(Red)));
+    assert!(temporal::face_finder_installed());
+    // the Saliency subject ignores the finder
+    assert!(!red(reframe(&ClipEnv { key: 0xFACF, ..env }, &inst("auto_reframe")).get(80, 45)));
+    // the Face subject centres the face
+    assert!(red(reframe(&ClipEnv { key: 0xFAD0, ..env }, &face).get(80, 45)), "the face is in the middle");
+    // no face in any frame of the window: back to the saliency centroid (the textured blob)
+    let env = ClipEnv { key: 0xFAD1, pic: no_face, ..env };
+    let out = reframe(&env, &face);
+    let c = out.get(80, 45);
+    assert!((c[0] - 0.2).abs() > 1e-3 || (out.get(85, 40)[0] - 0.2).abs() > 1e-3, "fallback: {c:?}");
+    // a Custom aspect: the 1:2 window pans to the face as well
+    let mut square = face.clone();
+    set(&mut square, "aspect", ParamValue::Choice(5));
+    setf(&mut square, "custom_aspect", 0.5);
+    let env = ClipEnv { key: 0xFAD2, pic: two_subjects, ..env };
+    assert!(red(reframe(&env, &square).get(80, 45)));
+    temporal::set_face_finder(None);
+}
+
 // ------------------------------------------------------------------ through the compositor
 
 mod pipeline {
@@ -2115,4 +2385,52 @@ fn subspace_warp_ignores_damaged_or_foreign_trajectory_files() {
     // a file stored for another key is refused even under this name
     assert!(subspace_warp::decode(1, &bytes).is_none());
     assert!(subspace_warp::decode(u64::from_le_bytes(bytes[8..16].try_into().unwrap()), &bytes).is_some());
+}
+
+/// One stabilised frame (Smooth Motion, Stabilize Only) of the shaky clip, at the given size.
+fn smooth_frame(method: u32, w: usize, h: usize, key: u64, edit: impl Fn(&mut EffectInstance)) -> Image {
+    let now = 12.0 / 24.0;
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now, key, seq: (w as u32, h as u32), pic: shaky };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "result", ParamValue::Choice(0));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    set(&mut e, "method", ParamValue::Choice(method));
+    edit(&mut e);
+    clear_stabilizer_cache();
+    let mut img = env.render(now, 1.0);
+    crate::effects::apply(&mut img, &e, &FxCtx { seconds: now, env: Some(&env), ..cx() });
+    img
+}
+
+fn mean_abs_diff(a: &Image, b: &Image) -> f64 {
+    a.px.iter().zip(&b.px).map(|(x, y)| f64::from((x - y).abs())).sum::<f64>() / a.px.len().max(1) as f64
+}
+
+/// CFA4-STABILIZER-001 S5: `Crop Less <-> Smooth More` changes the result of every method.
+#[test]
+fn crop_less_changes_the_result_of_every_stabilizer_method() {
+    for method in 0..4u32 {
+        let key = 0x5A50 + u64::from(method);
+        let loose = smooth_frame(method, 192, 128, key, |e| setf(e, "crop_less", 0.0));
+        let tight = smooth_frame(method, 192, 128, key, |e| setf(e, "crop_less", 100.0));
+        let d = mean_abs_diff(&loose, &tight);
+        eprintln!("S5 crop_less, method {method}: mean difference {d:.5}");
+        assert!(loose.px.iter().chain(&tight.px).all(|v| v.is_finite()), "method {method}");
+        assert!(d > 1e-4, "method {method}: Crop Less has no effect ({d})");
+    }
+}
+
+/// CFA4-STABILIZER-001 S5: `Detailed Analysis` analyses at 960 px instead of 480 px, so it only
+/// matters for clips wider than 480 px; there it changes the result of every method.
+#[test]
+fn detailed_analysis_changes_the_result_of_every_method_on_a_wide_clip() {
+    for method in 0..4u32 {
+        let key = 0x5A60 + u64::from(method);
+        let plain = smooth_frame(method, 960, 540, key, |_| {});
+        let detailed = smooth_frame(method, 960, 540, key, |e| set(e, "detailed", ParamValue::Bool(true)));
+        let d = mean_abs_diff(&plain, &detailed);
+        eprintln!("S5 detailed, method {method}: mean difference {d:.6}");
+        assert!(plain.px.iter().chain(&detailed.px).all(|v| v.is_finite()), "method {method}");
+        assert!(d > 1e-6, "method {method}: Detailed Analysis has no effect ({d})");
+    }
 }

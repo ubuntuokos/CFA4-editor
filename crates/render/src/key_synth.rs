@@ -25,7 +25,17 @@ pub enum Scene {
     Smoke,
     /// Disc and hair strands move from frame to frame, with noise.
     Motion,
+    /// Like `Motion`, but each frame integrates the movement over a 180° shutter (true motion blur, no noise).
+    MotionBlur,
+    /// A glass-like pane: uniform true alpha 0.35, tinted, with a bright 3 px rim (alpha 0.8).
+    Glass,
+    /// Disc under a vignette plus a diagonal gradient: screen brightness 0.55…1.25 of nominal.
+    Vignette,
 }
+
+/// Every scene, in the order the measurement prints them.
+pub const ALL: [Scene; 9] =
+    [Scene::Disc, Scene::Uneven, Scene::Noisy, Scene::Hair, Scene::Smoke, Scene::Motion, Scene::MotionBlur, Scene::Glass, Scene::Vignette];
 
 struct Rng(u64);
 impl Rng {
@@ -43,10 +53,29 @@ impl Rng {
 
 /// True alpha of the scene at pixel `(x, y)` in frame `f`.
 fn truth_alpha(scene: Scene, x: usize, y: usize, f: usize) -> f32 {
+    if scene == Scene::MotionBlur {
+        const N: usize = 8;
+        let sum: f32 = (0..N).map(|i| truth_alpha_at(Scene::Motion, x, y, (f as f32 + 0.5 * (i as f32 + 0.5) / N as f32) / FPS)).sum();
+        return sum / N as f32;
+    }
+    truth_alpha_at(scene, x, y, f as f32 / FPS)
+}
+
+fn truth_alpha_at(scene: Scene, x: usize, y: usize, t: f32) -> f32 {
     let (px, py) = (x as f32, y as f32);
-    let t = f as f32 / FPS;
     match scene {
-        Scene::Disc | Scene::Uneven | Scene::Noisy => {
+        Scene::Glass => {
+            let (dx, dy) = ((px - 96.0).abs(), (py - 64.0).abs());
+            let inside = (62.0 - dx).min(40.0 - dy);
+            if inside <= 0.0 {
+                0.0
+            } else if inside <= 3.0 {
+                0.8
+            } else {
+                0.35
+            }
+        }
+        Scene::Disc | Scene::Uneven | Scene::Noisy | Scene::Vignette => {
             let d = ((px - 96.0).powi(2) + (py - 64.0).powi(2)).sqrt();
             ((46.0 - d) / 6.0).clamp(0.0, 1.0)
         }
@@ -54,7 +83,7 @@ fn truth_alpha(scene: Scene, x: usize, y: usize, f: usize) -> f32 {
             let d2 = (px - 96.0).powi(2) + (py - 64.0).powi(2);
             0.6 * (-d2 / (2.0 * 28.0 * 28.0)).exp()
         }
-        Scene::Hair | Scene::Motion => {
+        Scene::Hair | Scene::Motion | Scene::MotionBlur => {
             let shift = if scene == Scene::Motion { 12.0 * (std::f32::consts::TAU * t * 0.5).sin() } else { 0.0 };
             let mut a = 0.0f32;
             if (16.0..112.0).contains(&py) {
@@ -79,20 +108,29 @@ fn truth_alpha(scene: Scene, x: usize, y: usize, f: usize) -> f32 {
 pub fn frame(scene: Scene, f: usize) -> (Image, Vec<f32>) {
     let mut rng = Rng::new(0x5EED + f as u64 * 7919);
     let noisy = matches!(scene, Scene::Noisy | Scene::Motion);
-    let fg = [0.45f32, 0.40, 0.38]; // muted subject, so that spill makes green its dominant channel
+    let fg_tint = if scene == Scene::Glass { [0.30f32, 0.45, 0.55] } else { [0.45f32, 0.40, 0.38] };
+    let fg = fg_tint; // muted subject, so that spill makes green its dominant channel
     let mut truth = vec![0.0f32; W * H];
     let mut img = Image::new(W, H);
     for y in 0..H {
         for x in 0..W {
             let a = truth_alpha(scene, x, y, f);
-            let k = if scene == Scene::Uneven { 0.75 + 0.5 * (x as f32 / W as f32) } else { 1.0 };
+            let k = match scene {
+                Scene::Uneven => 0.75 + 0.5 * (x as f32 / W as f32),
+                Scene::Vignette => {
+                    let d = ((x as f32 - 96.0).powi(2) + (y as f32 - 64.0).powi(2)).sqrt() / 115.0;
+                    (1.25 - 0.7 * d * d) * (0.9 + 0.2 * (x + y) as f32 / (W + H) as f32)
+                }
+                _ => 1.0,
+            };
             let screen = [0.05 * k, 0.72 * k, 0.18 * k];
             // spill: the subject picks up green, most at its rim and on thin strands
             let rim = match scene {
-                Scene::Hair | Scene::Motion => 1.0,
+                Scene::Hair | Scene::Motion | Scene::MotionBlur => 1.0,
+                Scene::Glass => 0.0,
                 _ => 1.0 - ((46.0 - ((x as f32 - 96.0).powi(2) + (y as f32 - 64.0).powi(2)).sqrt()) / 30.0).clamp(0.0, 1.0),
             };
-            let spill = if a > 0.0 && scene != Scene::Smoke { 0.30 * rim } else { 0.0 };
+            let spill = if a > 0.0 && !matches!(scene, Scene::Smoke | Scene::Glass) { 0.30 * rim } else { 0.0 };
             let mut c = [0.0f32; 3];
             for i in 0..3 {
                 let fv = if i == 1 { fg[i] + spill } else { fg[i] - spill * 0.2 };
@@ -118,7 +156,7 @@ mod tests {
 
     #[test]
     fn frames_are_deterministic_and_the_truth_is_a_probability() {
-        for sc in [Scene::Disc, Scene::Uneven, Scene::Noisy, Scene::Hair, Scene::Smoke, Scene::Motion] {
+        for sc in ALL {
             let (a, ta) = frame(sc, 3);
             let (b, tb) = frame(sc, 3);
             assert_eq!(a.px, b.px, "{sc:?} must be reproducible");
@@ -137,6 +175,12 @@ mod tests {
         let (_, m0) = frame(Scene::Motion, 0);
         let (_, m6) = frame(Scene::Motion, 6);
         assert!(m0.iter().zip(&m6).any(|(a, b)| (a - b).abs() > 0.5), "the motion scene must move");
+        let (_, g) = frame(Scene::Glass, 0);
+        assert!(g.iter().all(|&v| v == 0.0 || v == 0.35 || v == 0.8), "glass has exactly three alpha levels");
+        let (_, sharp) = frame(Scene::Motion, 6);
+        let (_, blur) = frame(Scene::MotionBlur, 6);
+        let partial = |t: &[f32]| t.iter().filter(|&&v| v > 0.05 && v < 0.95).count();
+        assert!(partial(&blur) > partial(&sharp), "a shutter-integrated frame has a wider soft zone than a sharp one");
         let (n0, _) = frame(Scene::Noisy, 0);
         let (n1, _) = frame(Scene::Noisy, 1);
         assert_ne!(n0.px, n1.px, "noise must differ from frame to frame");

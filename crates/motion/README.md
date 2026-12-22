@@ -10,7 +10,7 @@ is missing is built. Pure Rust (layer L2), no UI, no file or clock access; all t
 | anchor, position, scale (uniform or width/height), rotation | effect `motion` and effect `transform` (`crates/project/src/effect.rs`) | keyframed; position is a point, `NaN` means "centre" |
 | opacity | effect `opacity` (0–100 %) and `transform` | |
 | motion blur | `transform` effect, `shutter_angle` / `shutter_override` | shutter-angle blur |
-| easing | `Interpolation` (`crates/project/src/keyframe.rs`): Linear, Hold, Bezier (influence handles), AutoBezier, ContinuousBezier, EaseIn, EaseOut, Sine, Expo, Circ, Overshoot, Elastic, Bounce | the curve of a segment is set by the key it *leaves* (and, for ease-in, by the key it arrives at) |
+| easing | `Interpolation` (`crates/project/src/keyframe.rs`): Linear, Hold, Bezier (influence handles), AutoBezier, ContinuousBezier, EaseIn, EaseOut, Sine, Expo, Circ, Overshoot, Elastic, Bounce, Curve (free cubic Bézier, y handles in thousandths) | the curve of a segment is set by the key it *leaves* (and, for ease-in, by the key it arrives at) |
 | mask | `crates/project/src/mask.rs`, keyframed path values | |
 | layer order, blend mode | tracks and `opacity` effect | |
 | 2.5D tilt | effect `basic_3d` (swivel, tilt, distance) | one plane only, no camera |
@@ -45,6 +45,7 @@ an easing "from the previous key to this one". The native target is a clip effec
 | `blur` | `gaussian_blur`, `blurriness` | unchanged |
 | `anchor_x`, `anchor_y` (schema 2) | `motion`, `anchor` (one point) | pixels, unchanged; an axis with no track stays "auto" |
 | `shutter_angle` (schema 2) | `transform`, `shutter_angle` (with `shutter_override` on) | degrees, unchanged |
+| `swivel`, `tilt`, `distance` (schema 2) | `basic_3d`, same names | degrees, degrees, pixels; unchanged |
 | `position_path` (schema 2) | `motion`, `position`, baked keys | `MotionPath::bake_within`, 0.5 px |
 | key time | keyframe time | `step.start + key.at`, ticks, exact; clip time = recipe time + placement offset |
 | curved path (new) | `position`, baked keys | `MotionPath::bake_within` |

@@ -26,9 +26,12 @@ cfa4-prores = { workspace = true }
 cfa4-dnx = { workspace = true }
 cfa4-apv = { workspace = true }
 cfa4-cineform = { workspace = true }
+cfa4-avi = { workspace = true }
 cfa4-dv = { workspace = true }
 cfa4-mxf = { workspace = true }
 cfa4-captions = { workspace = true }
+cfa4-crypt = { workspace = true }
+zeroize = { workspace = true }
 cfa4-iab = { workspace = true }
 cfa4-truehd = { workspace = true }
 cfa4-mpegts = { workspace = true }

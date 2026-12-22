@@ -3,7 +3,7 @@
 **Specifikáció:** `CFA4-SMART-CUT-RENDER-R2`
 **Dátum:** 2026-11-27
 **Állapot:** Jóváhagyva 2026-11-27 (István, a projektszálban): a terv ebben a formában, sorrend: előbb a hang MP4-ben (5. fejezet, 2. döntés).
-**Előzmény:** `docs/plans/CFA4-SMART-CUT-RENDER-R1.md` (WP-00…WP-10 kész, 2026-11-11), `docs/plans/CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md` P6 (kodek- és konténerbővítés).
+**Előzmény:** `docs/plans/CFA4-SMART-CUT-RENDER-R1.md` (WP-00…WP-10 kész, 2026-11-11), `docs/plans/CFA4-SCE-001.md` P6 (kodek- és konténerbővítés).
 
 ---
 
@@ -120,3 +120,31 @@ Becslés: 8 PR (R2-00…R2-07), mindegyik a saját „Gazda: …” issue-jával
 - A TrueHD és a DTS:X belső szerkezete nincs nyilvánosan specifikálva. A **DTS-UHD** bitfolyamát az ETSI TS 103 491 leírja; felismerése és átengedése B szinten tervezett (DTS-UHD-1…3), dekódolása döntésre vár. Csak keret- és szinkronszintű elemzést végzünk, a payloadot nem módosítjuk. A licencelt portok (`cfa4-truehd` Apache-2.0, `cfa4-dts` LGPL-2.1+) csak olvasásra kellenek.
 - 4K HEVC határ-újrakódolás hosszú GOP-nál lassú lehet. Ezt mérjük, és az előnézet előre jelzi.
 - Az MKV H.264/HEVC demux ma Experimental. Az R2-03 orákulumtesztje nélkül nem kapcsoljuk Supported-re.
+
+## Állapot és hiánylista (2026-12-12)
+A `main`-ben van: R2-00…R2-05b (Dolby mintabejegyzések MKV→MP4). Hiányzik: R2-05c (DTS `ddts` mintabejegyzés; a StreamConstruction tábla normatív forrása, az ETSI TS 102 114 E melléklete, nincs a birtokunkban, ezért nem találgatjuk), R2-06 (motor és Qt MKV-val), R2-07 (validáció). A WP-00…WP-10 (R1) és az R2 szövege a `docs/plans/` alatt megvan.
+
+## R2-07 validációs jelentés (2026-12-13)
+
+**Állapot a méréskor:** a `main`-ben R2-00…R2-06 (az R2-06 motor és Qt kimeneti konténer, #636). Nincs meg: R2-05c (DTS `ddts`, István döntése: átugorjuk), R2-06b (idővonalas Smart Render MKV-klippel).
+
+**Fizikai próba** (`CFA4_SMART_CUT_SAMPLES`, az öt Altitude16 minta; a vágás a 1–3. GOP, a végrehajtó ellenőrzője minden esetben átment):
+
+| Minta | Irány | Videó | Hang |
+|---|---|---|---|
+| Auro-3D 2.35 (MKV, HEVC) | MKV→MP4 | 60 kocka | DTS nem másolódik MP4-be (nincs `ddts`), a jelentés ezt kiírja |
+| DTS-X 2.35 (MKV, HEVC) | MKV→MP4 | 377 kocka | ugyanígy, DTS elhagyva és jelezve |
+| Dolby Atmos 16:9 (MKV) | MKV→MP4 | 60 kocka | TrueHD, 3108 blokk |
+| Dolby Atmos 2.35 (MKV) | MKV→MP4 | 60 kocka | TrueHD, 3108 blokk |
+| Dolby Atmos DD 16:9 (MP4) | MP4→MKV | 280 kocka | E-AC-3, 367 blokk |
+| Auro-3D, DTS-X (MKV) | MKV→MKV | 60 / 377 kocka | DTS, a másolat 13 / 11 ms-mal a kép előtt indul |
+| Dolby Atmos ×2 (MKV) | MKV→MKV | 60 kocka | TrueHD, indulás a főszinkronnál (87 ms a kép előtt) |
+
+**Nincs mérve (hiány):** a másolt hang dekódolt PCM-jének bitazonossága a három dekóderrel (`cfa4-truehd`, `cfa4-dts`, `cfa4-ac3`); a szintetikus CI-tesztek FFmpeg-gel bitazonosságot mérnek TrueHD-n, a mintákon ez külön lépés. A 4K HEVC határ-újrakódolás ideje: MKV-forrásnál a határ-újrakódolás nincs megvalósítva, ezért nincs mit mérni (R2-06b/R2-08 javaslat). A csomagpróba (WP-10 workflow) MKV-esete és az eARC-s kézi hallgatás nyitott.
+
+**Következtetés:** az MKV→MKV, MKV→MP4 és MP4→MKV GOP-másolás hanggal együtt a mintákon hibátlan; a DTS MP4-be másolása szándékosan hiányzik.
+
+### Változásnapló (R2-07)
+| Dátum | Változás |
+|---|---|
+| 2026-12-13 | R2-07 fizikai próba és jelentés (Claude, István kérésére) |

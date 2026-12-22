@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "title-fade-in",
+  "name": "Title fade in",
+  "category": "typography",
+  "summary": "The title fades in.",
+  "tags": [
+    "fade",
+    "in"
+  ],
+  "duration": 254016000000,
+  "parameters": [],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 254016000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

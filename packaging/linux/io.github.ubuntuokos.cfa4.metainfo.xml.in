@@ -20,6 +20,8 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.ubuntuokos.cfa4.desktop</launchable>
+  <!-- the quick mode's own menu entry (CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-2) -->
+  <launchable type="desktop-id">io.github.ubuntuokos.cfa4.quickclip.desktop</launchable>
   <icon type="stock">io.github.ubuntuokos.cfa4</icon>
   <!-- Use portable AppStream URL types; CFA4 validation targets Ubuntu 26.04. -->
   <url type="homepage">https://github.com/CFA4-video-editor/CinemaFundArchitecture4</url>

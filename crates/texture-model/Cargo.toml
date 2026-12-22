@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-texture-model"
+description = "Texture Compression Fabric data model (plan CFA4-TECH-INTEL-TSNC-001, P2): material sets, channel semantics and the versioned asset manifest, with migration and strict validation. Safe Rust, no unsafe, never panics on hostile input."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

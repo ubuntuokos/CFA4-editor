@@ -57,7 +57,7 @@ fn shortcut_tables_have_no_key_used_twice_in_one_scope() {
     // same-context conflicts for the new commands either
     let s = Session::default();
     let new_ids: Vec<&str> = keyboard::commands().iter().map(|c| c.id).collect();
-    for (ctx, key, ids) in s.shortcuts.conflicts(crate::shortcuts::Platform::Mac) {
+    for (ctx, key, ids) in s.shortcuts.conflicts() {
         assert!(!ids.iter().any(|i| new_ids.contains(&i.as_str())), "conflict on {key} ({ctx}): {ids:?}");
     }
 }

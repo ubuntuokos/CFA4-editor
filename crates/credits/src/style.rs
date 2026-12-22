@@ -159,6 +159,12 @@ pub struct PageStyle {
     pub transition: String,
     /// Transition length in frames.
     pub transition_frames: u32,
+    /// Values for the transition's own parameters, by parameter id or name (`transitionParams`:
+    /// a number, `true`/`false`, a text, `#rrggbb`, `[x, y]` pixels, or an option's name or
+    /// index), e.g. `{"text": "THE END"}` for `text reveal`. Others keep their defaults; a Text
+    /// Reveal without a `text` types the next page's first line (F10-C20c).
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub transition_params: std::collections::BTreeMap<String, serde_json::Value>,
     /// Card: how the content comes in, over `entranceFrames`, from `entranceDistance` pixels away.
     pub entrance: Entrance,
     pub entrance_frames: u32,
@@ -192,6 +198,7 @@ impl Default for PageStyle {
             background: Background::default(),
             transition: String::new(),
             transition_frames: 12,
+            transition_params: Default::default(),
             entrance: Entrance::None,
             entrance_frames: 18,
             entrance_distance: 120.0,
@@ -631,9 +638,87 @@ pub fn transition_id(name: &str) -> Option<String> {
         "slide" => "slide",
         "wipe" => "wipe",
         "dip" | "dip to black" => "dip_to_black",
+        // F10-C20c: the light, blur, camera, mask and typographic transitions by a short or
+        // Hungarian name (English names and ids work as they are)
+        "villanás" | "vaku" => "flash",
+        "fényszivárgás" | "fényfolt" => "light_leak",
+        "ragyogás" => "glow",
+        "elmosás" | "elmosásos áttűnés" | "blur" => "blur_dissolve",
+        "zoom" | "kamera" | "ráközelítés" => "cross_zoom",
+        "kameramozgás" | "camera" | "camera move" => "motion_camera",
+        "mask" | "maszk" | "maszkos feltárás" => "mask_reveal",
+        "text" | "typography" | "szöveg" | "szöveges feltárás" | "tipográfia" | "tipográfiai" => "text_reveal",
         _ => n.as_str(),
     };
     Some(id.to_string())
+}
+
+/// Most `transitionParams` entries read, and longest text value kept.
+const MAX_TRANSITION_PARAMS: usize = 32;
+const MAX_TRANSITION_TEXT: usize = 256;
+
+/// The transition parameter values `raw` gives for the video transition `id` on page `page`
+/// (1-based; its spreadsheet row is `row`), checked against its parameters, with a warning for
+/// each one left out (no such parameter, or a value of the wrong kind). Numbers are kept within
+/// the parameter's range.
+pub fn transition_params(
+    id: &str,
+    raw: &std::collections::BTreeMap<String, serde_json::Value>,
+    (page, row): (usize, usize),
+    warn: &mut dyn FnMut(usize, String),
+) -> Vec<(String, cfa4_project::ParamValue)> {
+    use cfa4_project::{ParamKind, ParamValue};
+    use serde_json::Value;
+    let mut out = Vec::new();
+    let Some(def) = cfa4_project::vtransition::find_transition(id, cfa4_project::EffectKind::VideoTransition) else { return out };
+    for (key, v) in raw.iter().take(MAX_TRANSITION_PARAMS) {
+        let k = norm(key);
+        let Some(p) = def.params.iter().find(|p| p.id == k || p.label.to_lowercase() == k) else {
+            warn(row, format!("page {page}: transition `{}` has no parameter `{}`; it is left out", def.name, shown(key)));
+            continue;
+        };
+        let value = match (&p.kind, v) {
+            (ParamKind::Float { min, max, .. }, Value::Number(n)) => n.as_f64().filter(|x| x.is_finite()).map(|x| ParamValue::Float(x.clamp(*min, *max))),
+            (ParamKind::Angle, Value::Number(n)) => n.as_f64().filter(|x| x.is_finite() && x.abs() <= 1e6).map(ParamValue::Float),
+            (ParamKind::Bool, Value::Bool(b)) => Some(ParamValue::Bool(*b)),
+            (ParamKind::Choice(opts), Value::Number(n)) => {
+                n.as_u64().filter(|i| *i < opts.len() as u64).and_then(|i| u32::try_from(i).ok()).map(ParamValue::Choice)
+            }
+            (ParamKind::Choice(opts), Value::String(s)) => {
+                opts.iter().position(|o| o.to_lowercase() == norm(s)).and_then(|i| u32::try_from(i).ok()).map(ParamValue::Choice)
+            }
+            (ParamKind::Text, Value::String(s)) => Some(ParamValue::Text(s.chars().take(MAX_TRANSITION_TEXT).collect())),
+            (ParamKind::Color, Value::String(s)) => parse_color(s).map(ParamValue::Color),
+            (ParamKind::Point, Value::Array(a)) => match (a.first().and_then(Value::as_f64), a.get(1).and_then(Value::as_f64), a.len()) {
+                (Some(x), Some(y), 2) if x.is_finite() && y.is_finite() && x.abs() <= 1e6 && y.abs() <= 1e6 => {
+                    Some(ParamValue::Vec2(cfa4_geom::Vec2::new(x, y)))
+                }
+                _ => None,
+            },
+            _ => None,
+        };
+        match value {
+            Some(v) => out.push((p.id.to_string(), v)),
+            None => warn(
+                row,
+                format!(
+                    "page {page}: transition `{}`: `{}` cannot be `{}`; it keeps its default",
+                    def.name,
+                    shown(key),
+                    shown(&v.as_str().map_or_else(|| v.to_string(), str::to_string))
+                ),
+            ),
+        }
+    }
+    if raw.len() > MAX_TRANSITION_PARAMS {
+        warn(row, format!("page {page}: transition `{}`: only the first {MAX_TRANSITION_PARAMS} parameters are read", def.name));
+    }
+    out
+}
+
+/// A value from a styling file as a note shows it: trimmed, at most 40 characters, no backticks.
+fn shown(s: &str) -> String {
+    s.trim().chars().take(40).map(|c| if c == '`' { '\'' } else { c }).collect()
 }
 
 /// The built-in content styles (original CFA4 designs).

@@ -750,6 +750,43 @@ pub struct ExternalProgramsPrefs {
     pub blender: String,
 }
 
+/// Settings ▸ System ▸ Logs and Diagnostics (CFA4-SETTINGS-PAGES-001 §8, P7): how much the engine
+/// writes to its log file (`<data dir>/Logs/engine-<day>.log`, `cfa4-cli serve`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DiagnosticsPrefs {
+    /// `warn` | `info` | `debug` ([`LOG_LEVELS`]).
+    pub log_level: String,
+}
+
+impl Default for DiagnosticsPrefs {
+    fn default() -> Self {
+        Self { log_level: "warn".into() }
+    }
+}
+
+impl DiagnosticsPrefs {
+    /// The level CFA4's own crates log at; an unknown value is the default, warnings.
+    pub fn level_filter(&self) -> log::LevelFilter {
+        match self.log_level.as_str() {
+            "info" => log::LevelFilter::Info,
+            "debug" => log::LevelFilter::Debug,
+            _ => log::LevelFilter::Warn,
+        }
+    }
+}
+
+/// Whether [`crate::autosave::Preferences::apply_hardware_decoding`] also sets the process's log
+/// level from Logs and Diagnostics. Off unless the host asks for it: `cfa4-cli serve` turns it on
+/// (unless `RUST_LOG` is set, which then wins); the egui app keeps its own filter.
+static LOG_LEVEL_FROM_PREFS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Let the Logs and Diagnostics setting decide the process's log level (`log::set_max_level`)
+/// from the next time preferences are applied on.
+pub fn set_log_level_from_prefs(on: bool) {
+    LOG_LEVEL_FROM_PREFS.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
 impl ExternalProgramsPrefs {
     /// The program Edit Original opens `path` with, or `None` for the system's default: a still
     /// image goes to the image editor, audio to the audio editor, GIF / APNG to the animation
@@ -932,8 +969,8 @@ impl Default for MemoryPrefs {
     }
 }
 
-/// Hardware & Devices ▸ Displays (Qt editor only, CFA4-SETTINGS-HW-004 R4): the display the
-/// editor's full-screen view goes to.
+/// Hardware & Devices ▸ Displays (CFA4-SETTINGS-HW-004 R4; its own category since HW-009): the
+/// display the Qt editor's full-screen view goes to.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct DisplayPrefs {
@@ -959,7 +996,7 @@ impl DisplayPrefs {
     }
 }
 
-/// Hardware & Devices ▸ Storage Devices (Qt editor only, CFA4-SETTINGS-HW-004 R4).
+/// Hardware & Devices ▸ Storage Devices (CFA4-SETTINGS-HW-004 R4; its own category since HW-009).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct StoragePrefs {
@@ -977,7 +1014,8 @@ impl StoragePrefs {
     }
 }
 
-/// Hardware & Devices ▸ Cameras & Card Readers (Qt editor only, CFA4-SETTINGS-HW-005 R5).
+/// Hardware & Devices ▸ Cameras & Card Readers (CFA4-SETTINGS-HW-005 R5; its own category since
+/// HW-009).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct CameraPrefs {
@@ -992,12 +1030,13 @@ impl Default for CameraPrefs {
     }
 }
 
-/// The values of [`CameraPrefs::on_card_inserted`].
-pub const CARD_INSERTED: &[&str] = &["nothing", "notify", "openMediaBrowser"];
+/// The values of [`CameraPrefs::on_card_inserted`] and their labels (the `cameras` category's
+/// choice, CFA4-SETTINGS-HW-009).
+pub const CARD_INSERTED: &[(&str, &str)] = &[("nothing", "Nothing"), ("notify", "Notify"), ("openMediaBrowser", "Open the Media Browser")];
 
 impl CameraPrefs {
     pub(crate) fn clamp(&mut self) {
-        if !CARD_INSERTED.contains(&self.on_card_inserted.as_str()) {
+        if !CARD_INSERTED.iter().any(|(v, _)| *v == self.on_card_inserted) {
             self.on_card_inserted = "notify".into();
         }
     }
@@ -1285,6 +1324,8 @@ const CACHE_MGMT: &[(&str, &str)] = &[
 const AUTO_SCROLL: &[(&str, &str)] = &[("noScroll", "No Scroll"), ("pageScroll", "Page Scroll"), ("smoothScroll", "Smooth Scroll")];
 const MOUSE_SCROLL: &[(&str, &str)] = &[("vertical", "Vertical"), ("horizontal", "Horizontal")];
 const HW_DECODE: &[(&str, &str)] = &[("auto", "Auto"), ("off", "Off")];
+/// Settings ▸ Logs and Diagnostics ▸ Log level ([`DiagnosticsPrefs::log_level`]).
+pub const LOG_LEVELS: &[(&str, &str)] = &[("warn", "Warnings"), ("info", "Information"), ("debug", "Debugging")];
 const TRACKS: &[(&str, &str)] = &[("useFile", "Use File"), ("mono", "Mono"), ("stereo", "Stereo"), ("5.1", "5.1"), ("adaptive", "Adaptive")];
 const INTERFACE_MODES: &[(&str, &str)] = &[("full", "Full"), ("simple", "Simple")];
 const START_RECENT: &[(&str, &str)] = &[("recent", "Last used folder"), ("pinned", "Pinned folder")];
@@ -1506,6 +1547,30 @@ static CATEGORIES: &[Category] = &[
             ),
             Row::Group("Render Edit in Audition files to:", &[f("audio.editInAuditionLocation", "Location", Kind::Choice(AUDITION), false)]),
         ],
+    },
+    // CFA4-SETTINGS-HW-009: the device pages of the Qt Settings window; the custom row is the
+    // device list, the field sits on its Settings tab
+    Category {
+        id: "displays",
+        group: "hardware",
+        title: "Displays",
+        rows: &[
+            Row::Custom("displayDevices"),
+            // `auto` or a display's system name; Qt offers the connected displays
+            f("displays.fullscreenPlayback", "Full-screen playback display", Kind::Text, true),
+        ],
+    },
+    Category {
+        id: "storage",
+        group: "hardware",
+        title: "Storage Devices",
+        rows: &[Row::Custom("storageDevices"), f("storage.lowSpaceGb", "Warn when free space is below", int(0.0, LOW_SPACE_GB_MAX as f64, "GB"), true)],
+    },
+    Category {
+        id: "cameras",
+        group: "hardware",
+        title: "Cameras & Card Readers",
+        rows: &[Row::Custom("cameraDevices"), f("cameras.onCardInserted", "When a camera card is inserted", Kind::Choice(CARD_INSERTED), true)],
     },
     Category {
         id: "audioHardware",
@@ -1933,6 +1998,18 @@ static CATEGORIES: &[Category] = &[
             Row::Note("Edit Original opens a file with the program for its type. An empty path means the system's default program."),
         ],
     },
+    Category {
+        id: "diagnostics",
+        group: "system",
+        title: "Logs and Diagnostics",
+        rows: &[
+            f("diagnostics.logLevel", "Log level", Kind::Choice(LOG_LEVELS), true),
+            Row::Custom("diagnosticsTools"),
+            Row::Note(
+                "The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.",
+            ),
+        ],
+    },
 ];
 
 /// Every field of every category (groups flattened), in dialog order.
@@ -2106,6 +2183,9 @@ impl crate::autosave::Preferences {
     /// Settings ▸ Playback ▸ Hardware decoding as the process-wide switch the hardware decoder
     /// factories consult (new decoders only).
     pub fn apply_hardware_decoding(&self) {
+        if LOG_LEVEL_FROM_PREFS.load(std::sync::atomic::Ordering::Relaxed) {
+            log::set_max_level(self.diagnostics.level_filter());
+        }
         // The switch is process-wide and the unit tests run in parallel: in them only the thread
         // that asked for it moves the switch, so a Session another test creates or changes cannot
         // flip it under the one test that checks it.

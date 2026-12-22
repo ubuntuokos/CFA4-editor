@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "title-blur-in",
+  "name": "Title blur in",
+  "category": "typography",
+  "summary": "The title comes into focus while it fades in.",
+  "tags": [
+    "blur",
+    "focus",
+    "in"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "blur",
+      "label": "Start blur (px)",
+      "kind": {
+        "type": "number",
+        "min": 0,
+        "max": 1000,
+        "default": 40.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "blur",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "blur"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": 0.0,
+          "easing": "ease_out"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 127008000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

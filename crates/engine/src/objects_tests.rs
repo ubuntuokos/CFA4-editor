@@ -252,3 +252,74 @@ fn an_object_mask_survives_save_and_load() {
     let n = |p: &cfa4_project::Project| p.objects.values().flatten().map(|t| t.samples().len()).sum::<usize>();
     assert_eq!(n(&back), n(&s.project));
 }
+
+/// Share of the pixels of `plain` that the masked render `img` keeps (same colour), and of those
+/// it cuts away (transparent or black), over the whole canvas.
+fn kept_and_cut(img: &cfa4_render::Image, plain: &cfa4_render::Image) -> (f64, f64) {
+    assert_eq!((img.w, img.h), (plain.w, plain.h));
+    let (mut kept, mut cut, mut covered) = (0usize, 0usize, 0usize);
+    for y in 0..img.h {
+        for x in 0..img.w {
+            let (a, b) = (img.get(x, y), plain.get(x, y));
+            if b[3] < 0.5 {
+                continue;
+            }
+            covered += 1;
+            if far(a, b) < 0.02 && a[3] > 0.9 {
+                kept += 1;
+            } else if a[3] < 0.02 || far(a, [0.0; 4]) < 0.02 {
+                cut += 1;
+            }
+        }
+    }
+    (kept as f64 / covered.max(1) as f64, cut as f64 / covered.max(1) as f64)
+}
+
+/// OSR-6 (CFA4-OPENSHOT-ELEMZES-002): the object's box is in the clip's source pixels, so under a clip
+/// transform (here Motion scale 50 %) the mask moves and shrinks with the picture, it does not stay in
+/// canvas coordinates.
+#[test]
+fn an_object_mask_follows_the_source_under_a_clip_transform() {
+    let (mut s, id) = tracked_disc();
+    let clip = s.state.selection[0].0;
+    s.execute("effects.setParam", json!({"clip": clip, "effect": "motion", "param": "scale", "value": 50.0})).unwrap();
+    let plain = render(&mut s, 10);
+    add_corner_mask(&mut s);
+    s.execute("masks.setSource", json!({"source": {"object": id}})).unwrap();
+    let img = render(&mut s, 10);
+    // the scaled picture is centred: a source point p is drawn at centre + (p - centre) / 2
+    let c = truth(10.0).apply(Vec2::ZERO);
+    let (cx, cy) = (160.0 + (c.x - 160.0) * 0.5, 120.0 + (c.y - 120.0) * 0.5);
+    assert!(
+        far(pixel(&img, cx, cy), pixel(&plain, cx, cy)) < 0.02 && img.get(cx as usize, cy as usize)[3] > 0.9,
+        "the disc is shown where the scaled picture draws it"
+    );
+    // source point (20, 20) is far from the box and is drawn at (90, 70), inside the scaled picture
+    let corner = img.get(90, 70);
+    assert!(plain.get(90, 70)[3] > 0.9, "the scaled picture covers (90, 70)");
+    assert!(corner[3] < 0.02 || far(corner, [0.0; 4]) < 0.02, "outside the box the clip is cut away: {corner:?}");
+    // the box of 80×80 source pixels covers about 1/12 of the picture, whatever the scale
+    let (kept, cut) = kept_and_cut(&img, &plain);
+    assert!((0.04..0.16).contains(&kept), "kept share {kept}");
+    assert!(cut > 0.8, "cut share {cut}");
+}
+
+/// The same, on a canvas larger than the media: the box keeps its share of the picture.
+#[test]
+fn an_object_mask_keeps_its_share_of_the_picture_on_a_larger_canvas() {
+    let (mut s, id) = tracked_disc();
+    let seq = s.state.active_sequence.unwrap();
+    let mut p = (*s.project).clone();
+    if let Some(q) = p.sequence_mut(seq) {
+        q.settings.width = 640;
+        q.settings.height = 480;
+    }
+    s.project = std::sync::Arc::new(p);
+    let plain = render(&mut s, 10);
+    add_corner_mask(&mut s);
+    s.execute("masks.setSource", json!({"source": {"object": id}})).unwrap();
+    let img = render(&mut s, 10);
+    let (kept, cut) = kept_and_cut(&img, &plain);
+    assert!((0.04..0.16).contains(&kept), "kept share {kept}");
+    assert!(cut > 0.8, "cut share {cut}");
+}

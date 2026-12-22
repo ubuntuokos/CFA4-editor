@@ -34,6 +34,7 @@ pub mod ring;
 pub mod scene;
 pub mod software;
 pub mod sources;
+pub mod sync;
 
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
@@ -230,18 +231,18 @@ pub trait StudioBackend: Send {
             })
             .collect()
     }
-    /// Starts, keeps and stops the cameras of `scene` (S2c), after [`StudioBackend::set_scene`]
-    /// showed it: a camera that is unchanged keeps running. Returns the state of each camera that
-    /// is new or changed. The default says that the backend cannot capture.
-    fn set_cameras(&mut self, scene: &scene::LoadedScene) -> Vec<sources::SourceEvent> {
+    /// Starts, keeps and stops the cameras and screens of `scene` (S2c, S2d), after
+    /// [`StudioBackend::set_scene`] showed it: one that is unchanged keeps running. Returns the
+    /// state of each that is new or changed. The default says that the backend cannot capture.
+    fn set_captures(&mut self, scene: &scene::LoadedScene) -> Vec<sources::SourceEvent> {
         scene
             .layers
             .iter()
-            .filter_map(|l| l.camera.as_ref())
-            .map(|c| sources::SourceEvent::Status {
-                id: c.id,
+            .filter_map(|l| l.camera.as_ref().map(|c| (c.id, "a camera")).or(l.screen.as_ref().map(|c| (c.id, "a screen"))))
+            .map(|(id, what)| sources::SourceEvent::Status {
+                id,
                 state: sources::SourceState::Error,
-                message: format!("the {} backend cannot capture a camera; start the host with the libobs backend", self.name()),
+                message: format!("the {} backend cannot capture {what}; start the host with the libobs backend", self.name()),
             })
             .collect()
     }

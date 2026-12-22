@@ -4222,6 +4222,16 @@ export.summary	Low	低
 	Clear Legibility Markers	清除易讀性標記
 	Text legibility: no problems found	文字易讀性：未發現問題
 	Text legibility: {count} problems marked on the timeline (orange markers)	文字易讀性：已在時間軸上標記 {count} 個問題 (橘色標記)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同步捲動
+	Rolls per Second	每秒捲動次數
+	Bar Height	同步條高度
+	Tear	撕裂
+	TV Reception	電視接收
+	Ghost Offset	鬼影偏移
+	Ghost Strength	鬼影強度
+	Interference	干擾
+	Old TV	老式電視
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	位元壓縮
 	Bits per Channel	每色版位元數
@@ -4252,6 +4262,17 @@ export.summary	Low	低
 	Tiles	拼貼
 	Band Direction	條帶方向
 	Jitter Direction	抖動方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	畫面跳動
+	Jumps per Second	每秒跳動次數
+	Wave Jitter	波形抖動
+	Line Block	行區塊
+	Band Height	條帶高度
+	Analog Noise	類比雜訊
+	Digital Stripe	數位條紋
+	Density	密度
+	Stripe Height	條紋高度
+	Color Intensity	色彩強度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色調
 	Dither	遞色
@@ -4646,6 +4667,13 @@ export.summary	Low	低
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	第 {page} 頁：圖形範本「{template}」沒有容納該區塊全部文字的欄位；其餘部分已略過
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	第 {page} 頁：範本欄位「{control}」→「{part}」未使用（沒有該文字控制項，或不是標題、內文或尾註）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	第 {page} 頁：標題、片頭、章節和下方字幕條頁面上的圖片會被略過
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	位元粉碎
+	Stutter	斷續重複
+	Downsample	降取樣
+	Period	週期
+	Slice Length	切片長度
+	Probability	機率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自動色彩
 	Auto Contrast	自動對比
@@ -4655,6 +4683,9 @@ export.summary	Low	低
 	Black Clip	黑色修剪
 	White Clip	白色修剪
 	Snap Neutral Midtones	中間調中性化
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下移畫面
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	將帶黑邊的 2.39:1 畫面移到畫框底部：兩條黑邊都在上方，留出字幕空間
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	畫中畫 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	畫中畫：左上角 35% 縮放
@@ -4666,6 +4697,11 @@ export.summary	Low	低
 	Split screen: the middle half of the picture fills the left half of the frame	分割畫面：畫面中間的一半填滿畫框的左半邊
 	Split Screen Right	分割畫面 右
 	Split screen: the middle half of the picture fills the right half of the frame	分割畫面：畫面中間的一半填滿畫框的右半邊
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	雙色調
+	Gradient Map	漸層對應
+	Night Vision	夜視
+	Midtone Color	中間調顏色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	掃描線強度
@@ -4692,6 +4728,13 @@ export.summary	Low	低
 	Lower Threshold	下限臨界值
 	Upper Threshold	上限臨界值
 	Ascending	遞增
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	星芒
+	Diffraction	繞射
+	Light Trails	光軌
+	Trail Length	光軌長度
+	Neon	霓虹
+	Hue Drift	色相漂移
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	時間降噪
 	Frames Each Side	每側影格數
@@ -4843,6 +4886,11 @@ export.summary	Low	低
 	24-bit	24 位元
 	32-bit float	32 位元浮點
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	故障跳動
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自適應銳利化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	資料損毀
 	Residual	殘差
@@ -4851,6 +4899,19 @@ export.summary	Low	低
 	Encode Resolution	編碼解析度
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	快速故障
+	Kaleidoscope Mirror	萬花筒鏡像
+	Glitch Amount	故障強度
+	Channel Shift	通道偏移
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	色調對應
+	Source Peak	來源峰值
+	Hue Preservation	色相保留
+	Highlight Desaturation	亮部去飽和
+	BT.2390	BT.2390
+	ACES Filmic	ACES 電影
+	Soft Filmic	柔和電影
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	資料損毀綻放
 	Start Time (seconds)	開始時間（秒）
@@ -5215,6 +5276,8 @@ export.summary	Low	低
 	DVD menu	DVD 選單
 	Menu title	選單標題
 	Chapter menu	章節選單
+	DVD subtitles	DVD 字幕
+	Subtitle language (en)	字幕語言 (en)
 	System	系統
 	Locations	位置
 	External Programs	外部程式
@@ -5777,6 +5840,8 @@ export.summary	Low	低
 	Quality tuning	畫質調校
 	Lookahead	預讀
 	Unidirectional B-frames	單向 B 影格
+	Hierarchical B-frames	階層式 B 影格
+	Temporal filter	時間濾波
 	High quality	高品質
 	Ultra high quality	超高品質
 	Headphone monitor	耳機監聽
@@ -5886,3 +5951,398 @@ export.summary	Low	低
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院揚聲器上播放：DCP-o-matic 取得揚聲器混音。
 # F10-C19b: media layer
 	New Media Layer	新增媒體圖層
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 滑鼠
+	Adapter: {adapter}	轉接器：{adapter}
+	All statuses	所有狀態
+	All types	所有類型
+	All vendors	所有廠商
+	Best effort	盡力支援
+	Blocked: see the reason above.	已封鎖：請參閱上方原因。
+	Blocked: {reason}	已封鎖：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	相容性
+	Connection	連線
+	Control surface	控制面板
+	Controller Devices	控制器裝置
+	Controller Devices…	控制器裝置…
+	Dial / key pad	旋鈕 / 按鍵面板
+	In use by another program	被其他程式使用中
+	Indirect (system driver)	間接（系統驅動程式）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按鍵面板
+	Last test	上次測試
+	Loading the device catalogue…	正在載入裝置目錄…
+	Model dependent	視型號而定
+	Network controller	網路控制器
+	No feature is listed for this model yet.	此型號尚未列出任何功能。
+	No hardware test report yet.	尚無硬體測試報告。
+	Only part of it is verified by a hardware test report.	僅有部分內容經硬體測試報告驗證。
+	Partial	部分
+	Partially verified	部分已驗證
+	Pedal	踏板
+	Phase	階段
+	Planned	規劃中
+	Re-verification needed: the report is for another adapter version.	需要重新驗證：該報告對應的是另一個轉接器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	唯讀：CFA4 規劃或支援的所有裝置，無論是否已連線。狀態依據硬體測試報告計算。
+	Reason	原因
+	Search by name…	依名稱搜尋…
+	Status: {status} · Goal: {goal}	狀態：{status} · 目標：{goal}
+	The adapter does not offer this feature.	轉接器不提供此功能。
+	The device catalogue could not be read: {error}	無法讀取裝置目錄：{error}
+	This engine does not offer the device catalogue.	此引擎不提供裝置目錄。
+	USB	USB
+	Unavailable	無法使用
+	Unsupported	不支援
+	Verified	已驗證
+	Verified with firmware {firmware}.	已透過韌體 {firmware} 驗證。
+	Virtual device	虛擬裝置
+	none yet	尚無
+	{shown} of {total} device(s)	共 {total} 台裝置，顯示 {shown} 台
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	憑證鏈
+	Signer	簽署者
+	Intermediate	中繼
+	Root	根
+	Valid until	有效期限
+	Thumbprint	指紋
+	Edit rate	剪輯速率
+	Aspect ratio	長寬比
+	Encrypted	已加密
+	Signature verifies	簽章有效
+	Signature does not verify: {error}	簽章無效：{error}
+	Chain problem: {error}	憑證鏈問題：{error}
+	Issuer	簽發者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推論執行環境
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	實驗性功能，僅供專業人士使用。這會在本電腦上啟動第三方本機推論引擎。僅在您了解這對記憶體、磁碟空間與安全性的意義時才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	狀態：未安裝。執行環境已關閉，目前無法從此處開啟。
+	Enable the local inference runtime	啟用本機推論執行環境
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	實驗性，未經驗證：文字生成、聊天、影像理解、結構化擷取。
+	Not available: embeddings, audio and video.	無法使用：嵌入、音訊與影片。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎以獨立處理程序執行，在本電腦上只有此應用程式可以存取。執行期間它沒有網路存取權限，不傳送遙測資料，也不下載模型。只使用您自己提供的模型檔案。
+	Models are managed in the Model Manager, not here.	模型在模型管理員中管理，而不是在這裡。
+# F10-C19c: layer groups
+	Stagger	錯開
+	Choose…	選擇…
+	File:	檔案：
+	Item:	項目：
+	Importing…	正在匯入…
+	Import External File	匯入外部檔案
+	Import External File…	匯入外部檔案…
+	Show origins	顯示來源
+	HLS ABR ladder	HLS ABR 階梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 階梯：H.264，1080p、720p、480p 與 360p（6、3、1.5 與 0.8 Mbps），AAC 160 kbps，6 秒分段；高於序列解析度的檔位將被省略
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	全螢幕播放顯示器
+	Warn when free space is below	可用空間低於此值時警告
+	When a camera card is inserted	插入相機記憶卡時
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白色，描邊
+	White on a dark box	深色底框上的白色
+	Yellow, outlined	黃色，描邊
+	Make Captions	建立字幕
+	Transcribing…	正在轉錄…
+	{count} captions	{count} 則字幕
+	No captions yet	尚無字幕
+	Make Quick Clip Captions	建立快速剪輯字幕
+	Quick Clip Caption Style	快速剪輯字幕樣式
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（實驗性）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：僅 CPU（ROCm 執行階段無法使用）
+	ROCm runtime: {version}	ROCm 執行階段：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	狀態：未安裝。執行階段已關閉。
+	Status: installed and off.	狀態：已安裝，已關閉。
+	Status: running.	狀態：執行中。
+	I understand the warning above and want to use the runtime.	我已了解上述警告，並希望使用執行階段。
+	No sound folder	沒有聲音資料夾
+	Search sounds	搜尋聲音
+	Place at playhead	放置到播放頭
+	{n} sounds loaded.	已載入 {n} 個聲音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒絕 {n} 個聲音（第一個：{id}：{reason}）。
+	{n} sounds	{n} 個聲音
+	Licence: {spdx}	授權：{spdx}
+	Source: {source}	來源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效
+	No style folder	沒有樣式資料夾
+	No style	無樣式
+	Open styles…	開啟樣式…
+	{n} styles loaded.	已載入 {n} 個樣式。
+	{n} styles were refused (first: {folder}: {message}).	已拒絕 {n} 個樣式（第一個：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}
+	Stream Copy	串流複製
+	Stream Copy failed.	串流複製失敗。
+	Bit-exact	位元完全一致
+	Compatible	相容
+	MPEG-TS profile	MPEG-TS 設定檔
+	Preserve	保留
+	Verify	驗證
+	Copying…	正在複製…
+	Cancelling…	正在取消…
+	Guarantee	保證
+	Multiplex	多工
+	Service name	服務名稱
+	Service provider	服務提供者
+	Timestamps	時間戳記
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留選取範圍
+	Remove Selection	移除選取範圍
+	Matte View	遮罩檢視
+	Allow this external request?	允許此外部要求嗎？
+	Provider	提供者
+	Purpose	目的
+	Address called	呼叫的位址
+	Host	主機
+	Leaves this computer	離開此電腦的內容
+	Size limit	大小上限
+	Size reported	回報的大小
+	Terms	條款
+	Target	目標
+	Only project metadata	僅限專案中繼資料
+	File: {path}	檔案：{path}
+	Metadata (oEmbed)	中繼資料 (oEmbed)
+	Size check	大小檢查
+	I allow this one request	我允許這一個要求
+	Approval is not connected yet; nothing is sent.	核准尚未接上；不會傳送任何內容。
+	The called address, with the video address inside it	呼叫的位址（內含影片位址）
+	This computer's IP address	此電腦的 IP 位址
+	The program name (User-Agent: CFA4)	程式名稱 (User-Agent: CFA4)
+	Object View	物件檢視
+	{objects} objects, {beds} bed channels	{objects} 個物件，{beds} 個聲床聲道
+	Mask Reveal	遮罩顯現
+	Start Size	起始大小
+	Expansion	擴展
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	主體
+	Saliency	顯著性
+	Face	人臉
+	Largest	最大
+	Leftmost	最左側
+	Rightmost	最右側
+	Custom Aspect	自訂長寬比
+	Quick Clip Split Screen	快速剪輯分割畫面
+	Follow faces	跟隨人臉
+	Auto Reframe keeps a face in the picture instead of the busiest area	自動重構圖讓人臉保持在畫面中，而不是最繁忙的區域
+	Top and bottom	上下
+	Split Screen	分割畫面
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	兩位講者分在兩半：所選剪輯（雙人鏡頭）或播放頭下的剪輯
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	此版本沒有人臉偵測：自動重構圖跟隨最繁忙的區域
+	Face model	人臉模型
+	Download the face model	下載人臉模型
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人臉模型（{kb} KB，{licence}）尚未下載：請閱讀授權條款，接受後下載。
+	Downloading the face model…	正在下載人臉模型…
+	The face model was downloaded.	人臉模型已下載。
+	Channel Matte	色版遮罩
+	Matte Channel	遮罩色版
+	Displacement Map	位移貼圖
+	Map	貼圖
+	Horizontal Channel	水平色版
+	Vertical Channel	垂直色版
+	Edges	邊緣
+	Clamp	限制
+	Wrap	環繞
+	Transparent	透明
+	Template tracker	範本追蹤器
+	Production Board	製作看板
+	Ready for approval	可以核准
+	Not ready for approval: {reason}	尚不能核准：{reason}
+	Blur Type	模糊類型
+	Blur Center	模糊中心
+	Best	最佳
+	Text Reveal	文字顯現
+	Bold	粗體
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	接近目標長度
+	whole sentences	完整句子
+	few pauses	停頓少
+	lively	生動
+	keywords	關鍵字
+	Keywords (optional)	關鍵字（選填）
+	Find Clips	尋找片段
+	Find stretches of this length in what is said (transcribes the clip first)	在所說內容中尋找此長度的段落（先轉錄片段）
+	Clip Suggestions	片段建議
+	Play	播放
+	Use This Clip	使用此片段
+	Keep only this stretch of the quick clip (Undo brings the rest back)	只保留快速剪輯中的這一段（復原可取回其餘部分）
+	{count} suggestions	{count} 個建議
+	No stretch of this length was found: try another length	找不到此長度的段落：請嘗試其他長度
+	Looking for clips…	正在尋找片段…
+	Clip kept. Undo brings the whole video back.	已保留片段。復原可取回整段影片。
+	The clip changed: find clips again	片段已變更：請重新尋找片段
+	Suggest Quick Clips	建議快速片段
+	Use Clip Suggestion	使用片段建議
+	Debugging	除錯
+	Information	資訊
+	Log level	記錄層級
+	Logs and Diagnostics	記錄與診斷
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎將記錄寫入資料目錄的 Logs 資料夾，每天一個檔案，保留 14 天。若設定了環境變數 RUST_LOG，則會覆寫此層級。
+	Expressions…	運算式…
+	Functions:	函式：
+	Run on a volume…	在體積上執行…
+	This machine trusts this source.	此電腦信任此來源。
+	This machine does not trust this source yet: it cannot be run here.	此電腦尚未信任此來源，無法在此執行。
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已寫入套件：{path}（{files} 個檔案）。CFA4 不會將其傳送到任何地方。
+	CFA4 editor	CFA4 編輯器
+	Collecting…	正在收集…
+	Component	元件
+	Copied.	已複製。
+	Create Diagnostics Bundle…	建立診斷套件…
+	Log folder: {path}	記錄資料夾：{path}
+	Open Log Folder	開啟記錄資料夾
+	The bundle could not be written: {message}	無法寫入套件：{message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	此 CFA4 所執行的程式與函式庫的版本。請將它們複製到錯誤回報中。
+	Versions	版本
+	not found on this computer	在此電腦上找不到
+	not known	未知
+	not part of this build	不屬於此組建
+	Box Blur	方框模糊
+	Blur Radius	模糊半徑
+	Iterations	迭代次數
+	Fractal Noise	碎形雜訊
+	Fractal	碎形
+	Gate	閘門
+	Measure Production	測量製作
+	Layer	圖層
+	Lock	鎖定
+	Needs review	需要審閱
+	Needs fix	需要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	從參考影片建立範本…
+	A video's shots and beats become a skeleton; then give each shot your own picture	影片的鏡頭與節拍成為骨架，再為每個鏡頭放入你自己的畫面
+	Replace Shot…	替換鏡頭…
+	The chosen shot takes your picture and keeps its place and length	所選鏡頭換成你的畫面，位置和長度保持不變
+	Finding the reference's shots…	正在尋找參考影片的鏡頭…
+	{count} shots found: choose a shot, then Replace Shot…	找到 {count} 個鏡頭：選擇一個鏡頭，然後替換鏡頭…
+	Quick Clip Template from Reference…	從參考影片建立快速剪輯範本…
+	Replace Quick Clip Shot…	替換快速剪輯的鏡頭…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 頁:轉場“{name}”沒有參數“{param}”;已略過
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 頁:轉場“{name}”:“{param}”不能是“{value}”;保留預設值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 頁:轉場“{name}”:只讀取前 {count} 個參數
+	Conversion	轉換
+	Mirror Edges	鏡射邊緣
+	Motion Tile	動態拼貼
+	Output Height	輸出高度
+	Output Width	輸出寬度
+	Polar Coordinates	極座標
+	Polar to Rectangular	極座標轉直角座標
+	Rectangular to Polar	直角座標轉極座標
+	Tile Center	拼貼中心
+	Tile Height	拼貼高度
+	Tile Width	拼貼寬度
+	Set Caption Style/Layer/Review/Lock	設定字幕樣式/圖層/審閱/鎖定
+	Time Displacement	時間位移
+	Max Displacement (seconds)	最大位移（秒）
+	Mask feather	遮色片羽化
+	Mask opacity	遮色片不透明度
+	Mask expansion	遮色片擴展
+	Background Blur	背景模糊
+	Matte Layer	遮罩圖層
+	Matte From	遮罩來源
+	Matte Feather	遮罩羽化
+	Stretch Matte to Fit	拉伸遮罩以符合
+	Invert Matte	反轉遮罩
+	Ripple	波紋
+	Ripple Center	波紋中心
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短影片製作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 編輯器的快速模式，在單一視窗中製作直式短影片
+	DIF stream	DIF 串流
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	以密碼保護
+	Repeat the password	再次輸入密碼
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘記的密碼無法復原。受保護的檔案只有 CFA4 能開啟。
+	Short password: use at least 12 characters.	密碼過短：請使用至少 12 個字元。
+	Enter a password.	請輸入密碼。
+	The passwords do not match.	兩次輸入的密碼不一致。
+	Import pack…	匯入套件…
+	Open a recipe folder first; the pack is unpacked into it.	請先開啟配方資料夾；套件會解壓縮到其中。
+	{n} files unpacked into {dest}.	已將 {n} 個檔案解壓縮到 {dest}。
+	Background Replace	背景替換
+	Replacement Layer	替換圖層
+	ADM file:	ADM 檔案：
+	Choose an output file other than the source.	請選擇與來源不同的輸出檔案。
+	Choose two different tracks.	請選擇兩條不同的音軌。
+	First track:	第一條音軌：
+	Objects (track: UID, format, pack):	物件（音軌：UID、格式、包）：
+	Output file:	輸出檔案：
+	Second track:	第二條音軌：
+	Swap ADM Tracks	交換 ADM 音軌
+	Swap ADM Tracks…	交換 ADM 音軌…
+	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
+	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕將加入目前使用中的序列。逐字稿或 oEmbed 檔案需要關聯一個項目。
+	Imported ({provider}).	已匯入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（項目 {item}）：{provider}，修訂版 {revision}，{file}
+	Add to selection	加入選取範圍
+	Area selection	區域選取
+	Combination	組合
+	Deselect	取消選取
+	Multi-button gesture	多鍵手勢
+	On release	放開時
+	Rocker	搖桿手勢
+	Wheel	滾輪
+	Wheel down	滾輪向下
+	Wheel left	滾輪向左
+	Wheel right	滾輪向右
+	Wheel up	滾輪向上
+	after {gesture}	在 {gesture} 之後
+	area	區域
+	gesture	手勢
+	rocker	搖桿
+	selection	選取
+	Goal	目標
+	(start of the plan)	（計畫開頭）
+	3D (ST 429-10)	立體 3D (ST 429-10)
+	Acceptance criteria	驗收標準
+	Add to favourites	加入收藏
+	Agent	代理程式
+	All motion	所有動態
+	All origins	所有來源
+	All recipes	所有配方
+	Anchor X	錨點 X
+	Anchor Y	錨點 Y
+	Apply Effect	套用效果
+	Caution	注意
+	Certificates	憑證
+	Changes requested	已要求變更
+	Completed	已完成
+	Content hash: {hash}	內容雜湊：{hash}
+	Dependencies	相依項目
+	Exclusions	排除項目
+	Executing	執行中
+	Execution authorized	已授權執行
+	Expected output	預期輸出
+	Favourites	收藏
+	HTML (shown as text, not run):	HTML（以文字顯示，不執行）：
+	Import Report	匯入報告
+	Important	重要
+	Imported	已匯入
+	Mine	我的
+	Motion blur	動態模糊
+	Motion blur angle	動態模糊角度
+	No plans yet.	尚無計畫。
+	Not carried into the exported file:	未帶入匯出檔案：
+	Nothing was changed: the clip keeps its keyframes.	未作變更：片段保留原有關鍵影格。
+	Own	自有
+	Plan Review	計畫審查
+	Plan scope	計畫範圍
+	Plans are not available: {why}	計畫無法使用：{why}
+	Recently used	最近使用
+	Remove from favourites	從收藏移除
+	Replace keyframes	取代關鍵影格
+	Risks	風險
+	Session	工作階段
+	Show report	顯示報告
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	此片段在該配方動畫的位置已有關鍵影格。要改用配方的關鍵影格嗎？一次復原即可還原。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	結果與來源程式的輸出不完全相同：{unsupported} 個項目未匯入，{converted} 個項目為近似轉換。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	此專案沒有 3D 資產。請匯入 glTF、GLB、OBJ 或 STL 檔案。
+	Tip	提示
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
+	{n} plans	{n} 個計畫

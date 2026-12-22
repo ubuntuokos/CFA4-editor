@@ -113,7 +113,7 @@ fn rejections_have_stable_class_and_code() {
     v["duration"] = json!("long");
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA");
     let mut v = recipe_json("x");
-    v["schema_version"] = json!(3);
+    v["schema_version"] = json!(4);
     expect_err(&v, ErrorClass::Schema, "RECIPE_SCHEMA_VERSION");
     // semantic
     let mut v = recipe_json("Bad Id");
@@ -447,7 +447,7 @@ fn schema_two_features_need_schema_two() {
     infl["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
     infl["steps"][0]["keys"][1]["influence"] = json!([0.5, 0.5]);
     expect_err(&infl, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_2");
-    expect_err(&v2(json!({"schema_version": 3})), ErrorClass::Schema, "RECIPE_SCHEMA");
+    expect_err(&v2(json!({"schema_version": 4})), ErrorClass::Schema, "RECIPE_SCHEMA");
 }
 
 #[test]
@@ -538,4 +538,99 @@ fn the_compatibility_record_is_checked() {
     let mut extra = v;
     extra["compat"]["os"] = json!("linux");
     expect_err(&extra, ErrorClass::Schema, "RECIPE_SCHEMA");
+}
+
+// ---------- schema 3: free cubic Bézier easing ----------
+
+fn v3(mut v: Value) -> Value {
+    v["schema_version"] = json!(3);
+    v
+}
+
+fn bezier_recipe(curve: Value) -> Value {
+    let mut v = v3(recipe_json("x"));
+    v["steps"][0]["keys"][1]["easing"] = json!("cubic_bezier");
+    if !curve.is_null() {
+        v["steps"][0]["keys"][1]["curve"] = curve;
+    }
+    v
+}
+
+#[test]
+fn a_cubic_bezier_key_needs_schema_3_and_a_valid_curve() {
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([0.2, 1.4, 0.4, 1.0])))).is_ok());
+    let mut v2r = bezier_recipe(json!([0.2, 1.4, 0.4, 1.0]));
+    v2r["schema_version"] = json!(2);
+    expect_err(&v2r, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    expect_err(&bezier_recipe(Value::Null), ErrorClass::Semantic, "RECIPE_CURVE_MISSING");
+    let mut stray = v3(recipe_json("x"));
+    stray["steps"][0]["keys"][1]["easing"] = json!("ease_in_out");
+    stray["steps"][0]["keys"][1]["curve"] = json!([0.2, 0.0, 0.4, 1.0]);
+    expect_err(&stray, ErrorClass::Semantic, "RECIPE_CURVE_EASING");
+    // x outside 0..=1 and y outside -2..=3 are refused
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([1.5, 0.0, 0.4, 1.0])))).is_err());
+    assert!(parse_recipe(&bytes(&bezier_recipe(json!([0.2, 5.0, 0.4, 1.0])))).is_err());
+}
+
+#[test]
+fn spline_handles_need_schema_3_one_entry_per_point_and_sane_values() {
+    let mut v = v3(with_step(recipe_json("x"), path_step(json!([[0.0, 0.0], [300.0, 100.0], [600.0, 0.0]]))));
+    v["steps"][0]["path"]["handles"] = json!([null, [-80.0, 0.0, 80.0, 0.0], null]);
+    assert!(parse_recipe(&bytes(&v)).is_ok());
+    let mut v2r = v.clone();
+    v2r["schema_version"] = json!(2);
+    expect_err(&v2r, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    let mut short = v.clone();
+    short["steps"][0]["path"]["handles"] = json!([null, null]);
+    expect_err(&short, ErrorClass::Semantic, "RECIPE_PATH_HANDLES");
+    let mut wild = v.clone();
+    wild["steps"][0]["path"]["handles"] = json!([null, [1.0e9, 0.0, 0.0, 0.0], null]);
+    assert!(parse_recipe(&bytes(&wild)).is_err());
+    // a schema 2 path without handles reads and serialises as before
+    let plain = v2(with_step(recipe_json("y"), path_step(json!([[0.0, 0.0], [300.0, 100.0]]))));
+    assert!(!serde_json::to_string(&parse_recipe(&bytes(&plain)).unwrap()).unwrap().contains("handles"));
+}
+
+// ---------- schema 3: masks ----------
+
+fn mask_steps() -> Value {
+    json!([
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_shape", "mask": { "shape": "ellipse", "center": [960.0, 540.0], "size": [800.0, 500.0] } },
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_feather", "keys": [ { "at": 0, "value": 200.0 }, { "at": SEC, "value": 10.0 } ] },
+        { "target": "t", "start": 0, "duration": SEC, "property": "mask_opacity", "keys": [ { "at": 0, "value": 0.0 }, { "at": SEC, "value": 1.0 } ] }
+    ])
+}
+
+fn mask_recipe(steps: Value) -> Value {
+    let mut v = v3(recipe_json("x"));
+    v["steps"] = steps;
+    v
+}
+
+#[test]
+fn mask_steps_need_schema_3_a_shape_and_sane_values() {
+    assert!(parse_recipe(&bytes(&mask_recipe(mask_steps()))).is_ok());
+    let mut old = mask_recipe(mask_steps());
+    old["schema_version"] = json!(2);
+    expect_err(&old, ErrorClass::Schema, "RECIPE_NEEDS_SCHEMA_3");
+    // the shape step needs `mask` and no keys; `mask` elsewhere is refused
+    let mut s = mask_steps();
+    s[0].as_object_mut().unwrap().remove("mask");
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_MISSING");
+    let mut s = mask_steps();
+    s[0]["keys"] = json!([{ "at": 0, "value": 1.0 }]);
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_KEYS");
+    let mut s = mask_steps();
+    s[1]["mask"] = s[0]["mask"].clone();
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_UNEXPECTED");
+    let mut s = mask_steps();
+    s[0]["mask"]["size"] = json!([0.0, 100.0]);
+    expect_err(&mask_recipe(s), ErrorClass::Semantic, "RECIPE_MASK_SIZE");
+    // the animated values keep their ranges (opacity 0..1, feather 0..2000)
+    let mut s = mask_steps();
+    s[2]["keys"][1]["value"] = json!(1.5);
+    assert!(parse_recipe(&bytes(&mask_recipe(s))).is_err());
+    let mut s = mask_steps();
+    s[1]["keys"][0]["value"] = json!(-1.0);
+    assert!(parse_recipe(&bytes(&mask_recipe(s))).is_err());
 }

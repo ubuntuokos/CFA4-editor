@@ -46,6 +46,24 @@ fn h264(size: Option<(u32, u32)>, kbps: u32, max_kbps: u32) -> ExportSettings {
     }
 }
 
+/// The target bitrate (kbit/s) of an HLS rendition `height` lines high, for 30 fps: the values of
+/// the "HLS ABR ladder" preset for 1080p, 720p, 480p and 360p, else scaled by the picture area from
+/// 6 Mbit/s at 1080p (never below 100).
+pub fn hls_rung_kbps(height: u32) -> u32 {
+    match height {
+        1080 => 6_000,
+        720 => 3_000,
+        480 => 1_500,
+        360 => 800,
+        h => ((6_000.0 * (f64::from(h) / 1080.0).powi(2)).round() as u32).clamp(100, 1_000_000),
+    }
+}
+
+/// The ladder of the "HLS ABR ladder" preset: 1080p, 720p, 480p and 360p.
+pub fn default_hls_ladder() -> Vec<crate::HlsRung> {
+    [1080, 720, 480, 360].into_iter().map(|height| crate::HlsRung { height, bitrate_kbps: hls_rung_kbps(height) }).collect()
+}
+
 fn adaptive(bpp: f32) -> ExportSettings {
     ExportSettings { adaptive_bitrate: Some(bpp), max_bitrate_kbps: None, ..h264(None, 10_000, 0) }
 }
@@ -236,6 +254,18 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
                 format: Format::Hls,
                 audio: AudioSettings { codec: AudioCodec::Aac, sample_rate: Some(48_000), channels: 2, bitrate_kbps: 160, bits: 16, ..Default::default() },
                 ..h264(Some((1920, 1080)), 8_000, 10_000)
+            },
+        ),
+        p(
+            "HLS ABR ladder",
+            web,
+            "HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out",
+            ExportSettings {
+                format: Format::Hls,
+                hls_ladder: default_hls_ladder(),
+                hls_segment_seconds: Some(6),
+                audio: AudioSettings { codec: AudioCodec::Aac, sample_rate: Some(48_000), channels: 2, bitrate_kbps: 160, bits: 16, ..Default::default() },
+                ..h264(None, 6_000, 9_000)
             },
         ),
         p("Apple ProRes 422 HQ", bc, "QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM", mov(Format::ProRes, "hq")),

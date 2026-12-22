@@ -1,6 +1,6 @@
 # ADR 0017 – Kimenet-költségvetés és munkanapló az MCP/asszisztens felé (CFA4-APP-CONTEXT-MODE-001)
 
-**Dátum:** 2026-11-28 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-11-28; a [terv](../plans/CFA4-APP-CONTEXT-MODE-001-1.0.md) D1–D9) ·
+**Dátum:** 2026-11-28 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-11-28; a [terv](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-APP-CONTEXT-MODE-001.md) D1–D9) ·
 **Érintett rész:** `crates/automation` (MCP), új `crates/ctx` (C1), később `crates/store` és a Qt6 Események panel (C2–C3).
 Ez az ADR kódot nem változtat; a fázisok a tervben vannak, a C0 után a C1 csak a mérés igazolásával indul.
 
@@ -53,6 +53,6 @@ alatt áll (`LICENSE`, `package.json`: `Elastic-2.0`), amely nem GPL-3.0-or-late
 
 ## Kapcsolódó dokumentumok
 
-- [`docs/plans/CFA4-APP-CONTEXT-MODE-001-1.0.md`](../plans/CFA4-APP-CONTEXT-MODE-001-1.0.md) – a terv
-- [`docs/plans/CFA4-DATA-PG-001-1.0.md`](../plans/CFA4-DATA-PG-001-1.0.md), [`docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md`](../plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md)
+- [`docs/plans/CFA4-APP-CONTEXT-MODE-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-APP-CONTEXT-MODE-001.md) – a terv
+- [`docs/plans/CFA4-DATA-PG-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-DATA-PG-001-1.0.md), [`docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md`](../plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md)
 - [ADR 0006](ADR-0006-backlothub-postgresql.md), [ADR 0008 (audit)](ADR-0008-cfa4-audit.md), [`docs/agents.md`](../agents.md)

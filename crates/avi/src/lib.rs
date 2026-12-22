@@ -18,6 +18,11 @@
 mod source;
 #[cfg(test)]
 mod tests;
+mod write;
+#[cfg(test)]
+mod write_tests;
+
+pub use write::{MAX_STREAMS as MAX_WRITE_STREAMS, MainConfig, StreamConfig, Writer, bitmap_info_bytes, wave_format_bytes};
 
 pub use source::ByteSource;
 

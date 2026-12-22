@@ -59,6 +59,8 @@ overrides:
       - python3-pyside6.qtnetwork (>= 6.10)
       - python3-pyside6.qttest (>= 6.10)
     recommends:
+      # the live studio (CFA4-LIVE-STUDIO-001 S0p): libobs 33 and the studio host, in a separate package
+      - cfa4-live-studio
       # cfa4-qt plays and records sound through QtMultimedia; without it playback is silent.
       - python3-pyside6.qtmultimedia (>= 6.10)
       - libwayland-client0
@@ -121,6 +123,10 @@ contents:
     type: tree
   - src: ${STAGE}/usr/lib/udev/rules.d/70-cfa4-surfaces.rules
     dst: /usr/lib/udev/rules.d/70-cfa4-surfaces.rules
+    file_info: { mode: 0644 }
+  # the adapter-driven decks (AJAZZ / MiraBox); generated from the catalogue (AC-12)
+  - src: ${STAGE}/usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules
+    dst: /usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules
     file_info: { mode: 0644 }
   # the root helper of the Settings root page (ADR-0018); its polkit action is in usr/share
   - src: ${STAGE}/usr/libexec/cfa4/cfa4-system-helper

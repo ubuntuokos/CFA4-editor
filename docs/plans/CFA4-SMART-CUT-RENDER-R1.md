@@ -20,7 +20,7 @@
 
 ## 0. Igazítás a CFA4-SCE-001 v1.5 döntéseihez (2026-10-27)
 
-A végleges, egyesített terv: `docs/plans/CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md` (main). Ahol
+A végleges, egyesített terv: `docs/plans/CFA4-SCE-001.md` (main). Ahol
 ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
 
 1. **GOP Smart Cut** = a Smart Render egyklipes esete; ugyanaz a tervtípus és végrehajtó. A Qt6-ban a
@@ -33,7 +33,7 @@ ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
 4. **Bitstream-adapterek** natív Rustban. A Smart Cut / Smart Render végrehajtásában az FFmpeg 9.0.2
    kizárólag CI-teszt-orákulum, futásidejű függőség nincs (lásd még `docs/audit/smart-edit-baseline.md`
    §3). Az ADR 0005 szerinti, opcionális `cfa4-ffmpeg` termékbackend (terve:
-   `docs/plans/CFA4-FFMPEG-BACKEND-R1-2026-10-27.md`) ettől független: a Smart Edit nem függhet tőle,
+   `docs/plans/CFA4-FFMPEG-BACKEND-R1.md`) ettől független: a Smart Edit nem függhet tőle,
    FFmpeg nélkül is teljes értékűen működik. Az FFmpeg-háttér kodekként való használata a
    határ-újrakódolásban külön tulajdonosi döntést igényel (CFA4-SCE-001 v1.5, 7. döntés).
 5. **Rétegzett validáció:** a szerkezeti egyezés (`BITSTREAM_EQUIVALENT`) elég a PASS-hoz; dekódolásos

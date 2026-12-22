@@ -12,20 +12,21 @@ from PySide6.QtCore import QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QFormLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
+from ..design import content
 from ..i18n import N_, tr
 
 # colours of the strip by page type (scroll, card, crawl); neutral, readable on light and dark
 KIND_COLOURS = {
-    "scroll": QColor("#4f7cac"),
-    "card": QColor("#8a6fb0"),
-    "crawl": QColor("#5f9c74"),
+    "scroll": QColor(content.CREDITS_SCROLL),
+    "card": QColor(content.CREDITS_CARD),
+    "crawl": QColor(content.CREDITS_CRAWL),
     # F10-C16: titles and lower thirds filled from graphics templates
-    "title": QColor("#b0864f"),
-    "opening": QColor("#a8794a"),
-    "chapter": QColor("#9c6f5f"),
-    "lowerThird": QColor("#4f9ca0"),
+    "title": QColor(content.CREDITS_TITLE),
+    "opening": QColor(content.CREDITS_OPENING),
+    "chapter": QColor(content.CREDITS_CHAPTER),
+    "lowerThird": QColor(content.CREDITS_LOWER_THIRD),
 }
-OTHER_COLOUR = QColor("#808080")
+OTHER_COLOUR = QColor(content.CREDITS_OTHER)
 STRIP_HEIGHT = 34
 
 
@@ -110,7 +111,7 @@ class TimelineStrip(QWidget):
             p.setPen(QPen(pal.highlight().color(), 2) if i == self.current else QPen(colour.darker(140), 1))
             p.drawRoundedRect(r, 3, 3)
             if r.width() > 40:
-                p.setPen(QColor("white"))
+                p.setPen(QColor(content.ON_CONTENT))
                 p.drawText(r.adjusted(4, 0, -4, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, str(page.get("name") or i + 1))
         cur = self._rect(self.current)
         if not cur.isNull():

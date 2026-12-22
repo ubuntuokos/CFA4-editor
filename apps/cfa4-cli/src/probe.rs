@@ -148,7 +148,7 @@ fn add_streams(v: &mut Value, path: &str, bytes: &Arc<[u8]>, info: &cfa4_media::
 }
 
 /// Probe `path`; with `image_sequence`, `path` is the first frame of a numbered still sequence.
-pub fn probe(path: &str, image_sequence: bool) -> Result<Value, String> {
+pub fn probe(path: &str, image_sequence: bool, password: Option<&[u8]>) -> Result<Value, String> {
     if image_sequence {
         use cfa4_media::sequence::{ImageSequenceSource, Numbered, sequence_frames};
         let n = Numbered::parse(path).ok_or_else(|| format!("{path}: not a numbered still image"))?;
@@ -170,8 +170,16 @@ pub fn probe(path: &str, image_sequence: bool) -> Result<Value, String> {
         });
         return Ok(v);
     }
-    let bytes: Arc<[u8]> = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?.into();
-    let name = std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| path.to_string());
+    let (bytes, name): (Arc<[u8]>, String) = if cfa4_media::encrypted::has_extension(std::path::Path::new(path)) {
+        let pw = password.ok_or_else(|| format!("{path}: password-protected file; give --password-file <file>"))?;
+        let p = std::path::Path::new(path);
+        (cfa4_media::encrypted::read_decrypted(p, pw).map_err(|e| e.to_string())?, cfa4_media::encrypted::inner_name(p))
+    } else {
+        let name = std::path::Path::new(path).file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| path.to_string());
+        (std::fs::read(path).map_err(|e| format!("{path}: {e}"))?.into(), name)
+    };
+    // the container is recognised by the inner name of a protected file (take.mp4.cfa4enc is take.mp4)
+    let path = if cfa4_media::encrypted::has_extension(std::path::Path::new(path)) { name.as_str() } else { path };
     let head = &bytes[..bytes.len().min(70_000)];
     if cfa4_mxf::sniff(head) {
         let src = cfa4_codecs::MxfSource::open(&name, bytes.clone()).map_err(|e| format!("{path}: {e}"))?;

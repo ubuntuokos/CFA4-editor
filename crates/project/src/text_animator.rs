@@ -9,13 +9,26 @@
 //!   left to right (a "decode" look); spaces and line breaks stay where they are, so the layout
 //!   does not jump. The symbols come from a fixed hash of the character position and the
 //!   animation step, not from a random generator, so scrubbing shows the same frame every time.
+//! - **Glitch Pop** (CFA4-SHADERS-001 H6): the text stays as typed, but the layer jolts sideways
+//!   and skews for single frames, often at first and settling towards the end; the jolts come
+//!   from a hash of the layer and the frame step ([`glitch_pop`]), so they are seeded and
+//!   repeatable like Scramble's symbols.
 //!
 //! An animator runs from `anim_delay` for `anim_duration` seconds of clip time; before it the
 //! layer shows the start state, after it the Source Text unchanged. Everything is a pure function
 //! of the text and the time, so frames render identically on every machine.
 
 /// Animator names, in the order of the layer's `anim` choice.
-pub const ANIMATOR_OPTS: &[&str] = &["None", "Counter", "Typewriter", "Word by Word", "Scramble"];
+pub const ANIMATOR_OPTS: &[&str] = &["None", "Counter", "Typewriter", "Word by Word", "Scramble", "Glitch Pop"];
+
+/// The Glitch Pop animator's index in [`ANIMATOR_OPTS`].
+pub const GLITCH_POP: u32 = 5;
+
+/// How many times a second the Glitch Pop animator rolls a new jolt.
+const GLITCH_POP_RATE: f64 = 24.0;
+
+/// The largest Glitch Pop jolt, in font sizes.
+const GLITCH_POP_MAX: f64 = 0.6;
 
 /// Symbols the Scramble animator shows for characters that have not settled yet (ASCII only,
 /// so every font has them).
@@ -165,6 +178,26 @@ pub fn animate(kind: u32, text: &str, progress: f64) -> String {
     }
 }
 
+/// The Glitch Pop animator at `progress` and clip time `seconds` for the layer `key`: the
+/// horizontal jolt (a fraction of the font size, ±[`GLITCH_POP_MAX`] at most, shrinking to 0 as
+/// the animation ends) and whether the frame is skewed. Done (or hostile input): no jolt.
+pub fn glitch_pop(progress: f64, seconds: f64, key: u64) -> (f64, bool) {
+    let p = if progress.is_finite() { progress.clamp(0.0, 1.0) } else { 1.0 };
+    if p >= 1.0 || !seconds.is_finite() {
+        return (0.0, false);
+    }
+    let left = 1.0 - p;
+    // `as` saturates; the clamp keeps the step in i64 range on both sides
+    let step = (seconds * GLITCH_POP_RATE).floor().clamp(-9.0e15, 9.0e15) as i64 as u64;
+    let h = mix(key ^ step.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+    // jolts on about 85% of the frames at first, 35% at the end
+    if (h & 0xFFFF) as f64 / 65_536.0 >= 0.35 + 0.5 * left {
+        return (0.0, false);
+    }
+    let amount = ((h >> 16) & 0xFFFF) as f64 / 65_535.0 * 2.0 - 1.0;
+    (amount * GLITCH_POP_MAX * left, left > 0.15 && (h >> 32) & 3 == 0)
+}
+
 /// Progress of an animator at clip time `seconds`.
 pub fn progress(seconds: f64, delay: f64, duration: f64) -> f64 {
     if duration.is_nan() || duration <= 1e-6 {
@@ -246,9 +279,32 @@ mod tests {
     }
 
     #[test]
+    fn glitch_pop_jolts_settle_and_repeat() {
+        // the text is never changed
+        assert_eq!(animate(GLITCH_POP, "Glitch Pop!", 0.3), "Glitch Pop!");
+        assert_eq!(ANIMATOR_OPTS.get(GLITCH_POP as usize), Some(&"Glitch Pop"));
+        let frames = |p: f64| (0..240).map(|i| glitch_pop(p, f64::from(i) / 24.0, 7)).collect::<Vec<_>>();
+        let start = frames(0.0);
+        assert!(start.iter().filter(|j| j.0 != 0.0).count() > 150, "jolts often at first");
+        assert!(start.iter().any(|j| j.1) && start.iter().any(|j| !j.1), "some frames skew");
+        assert!(start.iter().all(|j| j.0.abs() <= GLITCH_POP_MAX));
+        // smaller and rarer near the end, nothing once done
+        let late = frames(0.9);
+        assert!(late.iter().all(|j| j.0.abs() <= GLITCH_POP_MAX * 0.1 + 1e-12 && !j.1));
+        assert!(frames(1.0).iter().all(|j| *j == (0.0, false)));
+        // the same layer and frame give the same jolt; another layer another one
+        assert_eq!(glitch_pop(0.2, 1.5, 7), glitch_pop(0.2, 1.5, 7));
+        assert_ne!(frames(0.0), (0..240).map(|i| glitch_pop(0.0, f64::from(i) / 24.0, 8)).collect::<Vec<_>>());
+        for (p, s) in [(f64::NAN, 1.0), (0.5, f64::NAN), (0.5, f64::INFINITY), (-3.0, -1e300), (0.5, 1e300)] {
+            let (d, _) = glitch_pop(p, s, u64::MAX);
+            assert!(d.is_finite() && d.abs() <= GLITCH_POP_MAX);
+        }
+    }
+
+    #[test]
     fn hostile_input_never_panics() {
         let long = "9".repeat(10_000);
-        for k in 0..5 {
+        for k in 0..6 {
             for p in [f64::NAN, f64::INFINITY, -1.0, 0.0, 0.5, 2.0] {
                 for t in ["", " ", "1,", ",1", "1,,2", "..5", "99999999999999999999999999", long.as_str(), "日本 1,000 円"] {
                     let _ = animate(k, t, p);

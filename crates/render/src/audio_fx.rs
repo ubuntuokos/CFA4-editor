@@ -191,6 +191,10 @@ pub(crate) fn mapping(id: &str) -> Option<Mapping> {
         "surround_reverb" => {
             Mapping { dsp: "surround_reverb", preroll: |e, t| (e.f64_at("decay", t) + e.f64_at("predelay", t) / 1000.0).clamp(0.12, 8.0), apply: direct }
         }
+        // CFA4-SHADERS-001 H7: both follow the media position (sample-and-hold grid, stutter
+        // cycles), so a cycle starts on the same samples however playback started
+        "bitcrusher" => Mapping { dsp: "bitcrusher", preroll: |_, _| 0.12, apply: direct_synced },
+        "stutter" => Mapping { dsp: "stutter", preroll: |e, t| e.f64_at("period", t).clamp(50.0, 2000.0) / 1000.0 + 0.12, apply: direct_synced },
         _ => {
             let &(_, dsp, _) = DIRECT.iter().find(|(p, _, _)| *p == id)?;
             Mapping { dsp, preroll: |e, _| direct_preroll(&e.effect), apply: direct }
@@ -260,6 +264,16 @@ fn direct(d: &mut dyn AudioEffect, e: &EffectInstance, t: Tick) {
         let v = d.params().iter().find(|s| s.id == p.id).map_or(v as f32, |s| s.sanitize(v as f32));
         set_if_changed(d, p.id, v);
     }
+}
+
+/// [`direct`], plus the media time `t` as the DSP's `sync_hi` (whole seconds) and `sync_lo`
+/// (fraction of a second) parameters.
+fn direct_synced(d: &mut dyn AudioEffect, e: &EffectInstance, t: Tick) {
+    direct(d, e, t);
+    let tps = cfa4_time::TICKS_PER_SECOND;
+    let (hi, rem) = (t.0.max(0).div_euclid(tps), t.0.max(0).rem_euclid(tps));
+    set_if_changed(d, "sync_hi", hi as f32);
+    set_if_changed(d, "sync_lo", (rem as f64 / tps as f64) as f32);
 }
 
 /// A DSP instance configured like the project effect `e` at media time `t` (for the graphical
@@ -481,5 +495,39 @@ mod tests {
         }
         assert!(resp("hp_on", Bool(true), Some(("hp_freq", Float(10000.0)))) < -20.0);
         assert!(resp("lp_on", Bool(true), Some(("lp_freq", Float(100.0)))) < -20.0);
+    }
+
+    /// CFA4-SHADERS-001 H7: Stutter and Bitcrusher follow the media position, so playback that
+    /// starts mid-clip (a fresh chain with pre-roll) sounds like the same span of a full render.
+    #[test]
+    fn glitch_effects_sound_the_same_from_any_start() {
+        for (id, uid) in [("stutter", 9001u64), ("bitcrusher", 9002)] {
+            let d = Tick::from_seconds_f64(3.0).0;
+            let mut inst = cfa4_project::find_effect(id).unwrap().instance();
+            if id == "stutter" {
+                inst.param_mut("probability").unwrap().value = cfa4_project::ParamValue::Float(100.0);
+            }
+            let item: TrackItem = serde_json::from_value(serde_json::json!({
+                "id": uid, "item": 2, "name": "m", "label": "Violet", "start": 0, "duration": d, "source_in": 0,
+                "speed": 1.0, "enabled": true, "effects": [inst]
+            }))
+            .unwrap();
+            // a deterministic, non-periodic signal over the whole clip
+            let read = |x0: i64, len: usize| {
+                let ch: Vec<f32> =
+                    (0..len as i64).map(|k| if (0..144_000).contains(&(x0 + k)) { (((x0 + k) * 7919 % 1013) as f32 / 1013.0) - 0.5 } else { 0.0 }).collect();
+                vec![ch.clone(), ch]
+            };
+            let full = process(&item, 0, 96_000, 48_000, &read);
+            // start at 1.37 s (mid-cycle, off the 256-sample grid) with a fresh chain
+            let a0 = 65_777i64;
+            let part = process(&item, a0, 24_000, 48_000, &read);
+            let a = a0 as usize;
+            let diff = part[0].iter().zip(&full[0][a..a + 24_000]).map(|(x, y)| (x - y).abs()).fold(0.0f32, f32::max);
+            assert!(diff < 1e-4, "{id}: {diff}");
+            if id == "stutter" {
+                assert!(full[0].iter().zip(read(0, 96_000)[0].iter()).any(|(x, y)| (x - y).abs() > 0.1), "stutter changes the sound");
+            }
+        }
     }
 }

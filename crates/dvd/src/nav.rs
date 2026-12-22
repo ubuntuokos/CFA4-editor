@@ -39,6 +39,8 @@ pub(crate) struct Vobu {
 pub(crate) struct Scan {
     pub vobus: Vec<Vobu>,
     pub total_sectors: u32,
+    /// The first packet of every subpicture unit: (stream 0..32, sector, PTS), in stream order.
+    pub subpictures: Vec<(usize, u32, u32)>,
 }
 
 /// The 33-bit PTS / DTS of the 5 bytes at `at`, or `None` when the marker bits are wrong.
@@ -135,7 +137,7 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
     }
     let total = u32::try_from(len / SECTOR as u64).map_err(|_| Error::Vob("a VOB of more than 2^32 sectors".into()))?;
     let frame = timing.frame_ticks();
-    let mut out = Scan { vobus: Vec::new(), total_sectors: total };
+    let mut out = Scan { vobus: Vec::new(), total_sectors: total, subpictures: Vec::new() };
     let mut finder = PictureFinder::default();
     // (kind, index within kind) → stream number
     let slot = |kind: AudioKind, idx: u8| -> Option<usize> {
@@ -224,6 +226,14 @@ pub(crate) fn scan<R: Read + Seek>(src: &mut R, audio: &[AudioKind], timing: Tim
                         0xA0..=0xA7 => slot(AudioKind::Lpcm, sub & 7),
                         _ => None,
                     };
+                    if let 0x20..=0x3F = sub {
+                        // a subpicture unit starts in the packet that carries a PTS
+                        if body.get(1).is_some_and(|f| f & 0x80 != 0)
+                            && let Some(pts) = timestamp(body, 3)
+                        {
+                            out.subpictures.push((usize::from(sub & 0x1F), n, (pts & 0xFFFF_FFFF) as u32));
+                        }
+                    }
                     if let Some(s) = found.filter(|s| *s < 8) {
                         let pts = (body.get(1).is_some_and(|f| f & 0x80 != 0)).then(|| timestamp(body, 3)).flatten().map(|t| (t & 0xFFFF_FFFF) as u32);
                         v.audio_packets.push((s, n - v.first, pts));
@@ -317,12 +327,25 @@ pub(crate) fn fill<W: Read + Write + Seek>(
     cells: &[std::ops::Range<usize>],
     vob_id: u16,
     audio_streams: usize,
+    subpicture_streams: usize,
     timing: Timing,
 ) -> Result<()> {
     let (Some(first), Some(last)) = (scan.vobus.first(), scan.vobus.last()) else {
         return Err(Error::Vob("no VOBU".into()));
     };
     let (vob_s, vob_e) = (first.s_ptm, last.e_ptm);
+    // subpicture synchronisation: the unit that starts to show in a VOBU, per stream, as a sector
+    // offset from the navigation pack (backwards when its packets are in an earlier VOBU)
+    let starts: Vec<u32> = scan.vobus.iter().map(|v| v.s_ptm).collect();
+    let mut subp: Vec<[Option<i64>; 32]> = vec![[None; 32]; scan.vobus.len()];
+    for &(s, at, pts) in &scan.subpictures {
+        if s < subpicture_streams.min(32)
+            && let Some(slot) = subp.get_mut(containing(&starts, u64::from(pts))).and_then(|v| v.get_mut(s))
+            && slot.is_none()
+        {
+            *slot = Some(i64::from(at));
+        }
+    }
     let mut sector = vec![0u8; SECTOR];
     for (c, cell) in cells.iter().enumerate() {
         let Some(cell_first) = scan.vobus.get(cell.start) else { continue };
@@ -393,6 +416,17 @@ pub(crate) fn fill<W: Read + Write + Seek>(
             for s in 0..8usize {
                 let w = if s >= audio_streams { 0 } else { v.audio.get(s).copied().flatten().map_or(0x3FFF, |o| o.min(0x3FFE) as u16) };
                 put16(&mut sector, 0x599 + 2 * s, w);
+            }
+            // subpicture synchronisation: 32 words behind the audio ones; bit 31 = backwards,
+            // 0x3FFF_FFFF = none
+            for s in 0..32usize {
+                let at = subp.get(i).and_then(|v| v.get(s)).copied().flatten().filter(|_| s < subpicture_streams);
+                let w = match at {
+                    None => 0x3FFF_FFFF,
+                    Some(a) if a >= i64::from(v.first) => (a - i64::from(v.first)).min(0x3FFF_FFFE) as u32,
+                    Some(a) => 0x8000_0000 | (i64::from(v.first) - a).min(0x3FFF_FFFE) as u32,
+                };
+                put32(&mut sector, 0x5A9 + 4 * s, if subpicture_streams == 0 { 0 } else { w });
             }
             dst.seek(SeekFrom::Start(u64::from(v.first) * SECTOR as u64))?;
             dst.write_all(&sector)?;

@@ -4225,6 +4225,16 @@ export.summary	Low	nizak
 	Clear Legibility Markers	Ukloni oznake čitljivosti
 	Text legibility: no problems found	Čitljivost teksta: nisu pronađeni problemi
 	Text legibility: {count} problems marked on the timeline (orange markers)	Čitljivost teksta: problema označeno na vremenskoj liniji: {count} (narandžaste oznake)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Vertikalno klizanje sinhronizacije
+	Rolls per Second	Klizanja u sekundi
+	Bar Height	Visina sinhro trake
+	Tear	Cepanje
+	TV Reception	TV prijem
+	Ghost Offset	Pomak duha
+	Ghost Strength	Jačina duha
+	Interference	Smetnje
+	Old TV	Stari televizor
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Smanjenje bitova
 	Bits per Channel	Bitova po kanalu
@@ -4255,6 +4265,17 @@ export.summary	Low	nizak
 	Tiles	Pločice
 	Band Direction	Smer traka
 	Jitter Direction	Smer podrhtavanja
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok slike
+	Jumps per Second	Skokova u sekundi
+	Wave Jitter	Talasasto podrhtavanje
+	Line Block	Blokovi redova
+	Band Height	Visina pojasa
+	Analog Noise	Analogni šum
+	Digital Stripe	Digitalna pruga
+	Density	Gustina
+	Stripe Height	Visina pruge
+	Color Intensity	Intenzitet boje
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Poluton
 	Dither	Raspršivanje
@@ -4649,6 +4670,13 @@ export.summary	Low	nizak
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	stranica {page}: grafički šablon „{template}” nema polje za sav tekst bloka; ostatak se izostavlja
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	stranica {page}: polje šablona „{control}” → „{part}” se ne koristi (nema takve tekstualne kontrole ili nije zaglavlje, telo ili rep)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	stranica {page}: slike se izostavljaju na stranicama naslova, uvodne špice, poglavlja i donjeg natpisa
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitkrašer
+	Stutter	Mucanje
+	Downsample	Smanjenje uzorkovanja
+	Period	Period
+	Slice Length	Dužina isečka
+	Probability	Verovatnoća
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatska boja
 	Auto Contrast	Automatski kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	nizak
 	Black Clip	Odsecanje crne
 	White Clip	Odsecanje bele
 	Snap Neutral Midtones	Neutralni srednji tonovi
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Pomeranje nadole
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Pomera sliku 2,39:1 sa crnim trakama na dno kadra: obe crne trake gore, mesto za titlove
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Slika u slici 35% gore levo
 	Picture-in-picture: 35 % scale in the upper left	Slika u slici: razmera 35 % gore levo
@@ -4669,6 +4700,11 @@ export.summary	Low	nizak
 	Split screen: the middle half of the picture fills the left half of the frame	Podeljeni ekran: srednja polovina slike ispunjava levu polovinu kadra
 	Split Screen Right	Podeljeni ekran desno
 	Split screen: the middle half of the picture fills the right half of the frame	Podeljeni ekran: srednja polovina slike ispunjava desnu polovinu kadra
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Dvotonski
+	Gradient Map	Mapa prelaza
+	Night Vision	Noćni vid
+	Midtone Color	Boja srednjih tonova
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Jačina linija
@@ -4695,6 +4731,13 @@ export.summary	Low	nizak
 	Lower Threshold	Donji prag
 	Upper Threshold	Gornji prag
 	Ascending	Rastuće
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Zvezdani zraci
+	Diffraction	Difrakcija
+	Light Trails	Svetlosni tragovi
+	Trail Length	Dužina traga
+	Neon	Neon
+	Hue Drift	Pomeranje nijanse
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Vremensko uklanjanje šuma
 	Frames Each Side	Sličica sa svake strane
@@ -4846,6 +4889,11 @@ export.summary	Low	nizak
 	24-bit	24-bitni
 	32-bit float	32-bitni pokretni zarez
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glič trzaj
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Prilagodljivo izoštravanje
+	Limit	Ograničenje
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Ostatak
@@ -4854,6 +4902,19 @@ export.summary	Low	nizak
 	Encode Resolution	Rezolucija kodiranja
 	Half	Pola
 	Quarter	Četvrtina
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Brza smetnja
+	Kaleidoscope Mirror	Kaleidoskopsko ogledalo
+	Glitch Amount	Jačina smetnje
+	Channel Shift	Pomeranje kanala
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapiranje tonova
+	Source Peak	Vršna osvetljenost izvora
+	Hue Preservation	Očuvanje nijanse
+	Highlight Desaturation	Desaturacija svetlih tonova
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmski
+	Soft Filmic	Meki filmski
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh cvetanje
 	Start Time (seconds)	Vreme početka (sekunde)
@@ -5218,6 +5279,8 @@ export.summary	Low	nizak
 	DVD menu	DVD meni
 	Menu title	Naslov menija
 	Chapter menu	Meni poglavlja
+	DVD subtitles	DVD titlovi
+	Subtitle language (en)	Jezik titlova (en)
 	System	Sistem
 	Locations	Lokacije
 	External Programs	Spoljni programi
@@ -5780,6 +5843,8 @@ export.summary	Low	nizak
 	Quality tuning	Podešavanje kvaliteta
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosmerni B-kadrovi
+	Hierarchical B-frames	Hijerarhijski B-kadrovi
+	Temporal filter	Vremenski filter
 	High quality	Visok kvalitet
 	Ultra high quality	Ultra visok kvalitet
 	Headphone monitor	Praćenje na slušalicama
@@ -5889,3 +5954,398 @@ export.summary	Low	nizak
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP se reprodukuje na bioskopskim zvučnicima: DCP-o-matic dobija miks za zvučnike.
 # F10-C19b: media layer
 	New Media Layer	Novi sloj medija
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D miš
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Sva stanja
+	All types	Svi tipovi
+	All vendors	Svi proizvođači
+	Best effort	Koliko je moguće
+	Blocked: see the reason above.	Blokirano: pogledajte razlog iznad.
+	Blocked: {reason}	Blokirano: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilnost
+	Connection	Veza
+	Control surface	Kontrolna površina
+	Controller Devices	Kontrolni uređaji
+	Controller Devices…	Kontrolni uređaji…
+	Dial / key pad	Točkić / tastatura
+	In use by another program	Koristi drugi program
+	Indirect (system driver)	Posredno (sistemski drajver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD tastatura
+	Last test	Poslednji test
+	Loading the device catalogue…	Učitavanje kataloga uređaja…
+	Model dependent	Zavisi od modela
+	Network controller	Mrežni kontroler
+	No feature is listed for this model yet.	Za ovaj model još nema navedenih funkcija.
+	No hardware test report yet.	Još nema izveštaja o hardverskom testu.
+	Only part of it is verified by a hardware test report.	Samo deo je potvrđen izveštajem o hardverskom testu.
+	Partial	Delimično
+	Partially verified	Delimično potvrđeno
+	Pedal	Pedala
+	Phase	Faza
+	Planned	Planirano
+	Re-verification needed: the report is for another adapter version.	Potrebna je ponovna provera: izveštaj je za drugu verziju adaptera.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Samo za čitanje: svaki uređaj koji CFA4 planira ili podržava, priključen ili ne. Stanje se računa iz izveštaja o hardverskim testovima.
+	Reason	Razlog
+	Search by name…	Pretraga po imenu…
+	Status: {status} · Goal: {goal}	Stanje: {status} · Cilj: {goal}
+	The adapter does not offer this feature.	Adapter ne nudi ovu funkciju.
+	The device catalogue could not be read: {error}	Katalog uređaja nije moguće pročitati: {error}
+	This engine does not offer the device catalogue.	Ovaj motor ne nudi katalog uređaja.
+	USB	USB
+	Unavailable	Nedostupno
+	Unsupported	Nije podržano
+	Verified	Potvrđeno
+	Verified with firmware {firmware}.	Potvrđeno sa firmverom {firmware}.
+	Virtual device	Virtuelni uređaj
+	none yet	još ne
+	{shown} of {total} device(s)	{shown} od {total} uređaja
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Lanci sertifikata
+	Signer	Potpisnik
+	Intermediate	Posredni
+	Root	Koren
+	Valid until	Važi do
+	Thumbprint	Otisak
+	Edit rate	Brzina montaže
+	Aspect ratio	Odnos slike
+	Encrypted	Šifrovano
+	Signature verifies	Potpis je ispravan
+	Signature does not verify: {error}	Potpis nije ispravan: {error}
+	Chain problem: {error}	Problem sa lancem: {error}
+	Issuer	Izdavalac
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Okruženje za zaključivanje
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentalno, samo za stručnjake. Ovo na ovom računaru pokreće lokalni mehanizam za zaključivanje treće strane. Koristite ga samo ako razumete šta to znači za memoriju, prostor na disku i bezbednost.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stanje: nije instalirano. Okruženje je isključeno i odavde ga još nije moguće uključiti.
+	Enable the local inference runtime	Omogući lokalno okruženje za zaključivanje
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentalno, neprovereno: generisanje teksta, ćaskanje, razumevanje slika, strukturirano izdvajanje.
+	Not available: embeddings, audio and video.	Nedostupno: ugradnje, zvuk i video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mehanizam radi kao poseban proces kojem na ovom računaru može da pristupi samo ova aplikacija. Tokom rada nema pristup mreži, ne šalje telemetriju i ne preuzima modele. Koriste se samo datoteke modela koje sami navedete.
+	Models are managed in the Model Manager, not here.	Modelima se upravlja u Upravniku modela, ne ovde.
+# F10-C19c: layer groups
+	Stagger	Postepeno kašnjenje
+	Choose…	Izaberi…
+	File:	Datoteka:
+	Item:	Stavka:
+	Importing…	Uvoz…
+	Import External File	Uvezi spoljnu datoteku
+	Import External File…	Uvezi spoljnu datoteku…
+	Show origins	Prikaži poreklo
+	HLS ABR ladder	HLS ABR lestvica
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming lestvica: H.264 u 1080p, 720p, 480p i 360p (6, 3, 1,5 i 0,8 Mbps), AAC 160 kbps, segmenti od 6 sekundi; verzije više od sekvence se izostavljaju
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Ekran za reprodukciju preko celog ekrana
+	Warn when free space is below	Upozori kada je slobodnog prostora manje od
+	When a camera card is inserted	Kada se ubaci kartica kamere
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Belo, sa obrubom
+	White on a dark box	Belo na tamnom polju
+	Yellow, outlined	Žuto, sa obrubom
+	Make Captions	Napravi titlove
+	Transcribing…	Transkribovanje…
+	{count} captions	Titlova: {count}
+	No captions yet	Još nema titlova
+	Make Quick Clip Captions	Napravi titlove brzog klipa
+	Quick Clip Caption Style	Stil titlova brzog klipa
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD ubrzanje: dostupno sa ovim GPU-om (eksperimentalno)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD ubrzanje: samo CPU (ROCm izvršno okruženje nije upotrebljivo)
+	ROCm runtime: {version}	ROCm izvršno okruženje: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stanje: nije instalirano. Izvršno okruženje je isključeno.
+	Status: installed and off.	Stanje: instalirano i isključeno.
+	Status: running.	Stanje: radi.
+	I understand the warning above and want to use the runtime.	Razumem gornje upozorenje i želim da koristim izvršno okruženje.
+	No sound folder	Nema fascikle sa zvucima
+	Search sounds	Traži zvukove
+	Place at playhead	Postavi na glavu reprodukcije
+	{n} sounds loaded.	Učitano zvukova: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odbijeno zvukova: {n} (prvi: {id}: {reason}).
+	{n} sounds	Zvukova: {n}
+	Licence: {spdx}	Licenca: {spdx}
+	Source: {source}	Izvor: {source}
+	Credit: {credit}	Navođenje autora: {credit}
+	Sound Effects	Zvučni efekti
+	No style folder	Nema fascikle sa stilovima
+	No style	Bez stila
+	Open styles…	Otvori stilove…
+	{n} styles loaded.	Učitano stilova: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odbijeno stilova: {n} (prvi: {folder}: {message}).
+	Roles: {roles}	Uloge: {roles}
+	Stream Copy	Kopiranje toka
+	Stream Copy failed.	Kopiranje toka nije uspelo.
+	Bit-exact	Bitno identično
+	Compatible	Kompatibilno
+	MPEG-TS profile	MPEG-TS profil
+	Preserve	Zadrži
+	Verify	Proveri
+	Copying…	Kopiranje…
+	Cancelling…	Otkazivanje…
+	Guarantee	Garancija
+	Multiplex	Multipleks
+	Service name	Naziv usluge
+	Service provider	Pružalac usluge
+	Timestamps	Vremenske oznake
+	HSL Qualifier	HSL kvalifikator
+	Lightness Min	Najmanja osvetljenost
+	Lightness Max	Najveća osvetljenost
+	Keep Selection	Zadrži izbor
+	Remove Selection	Ukloni izbor
+	Matte View	Prikaz podloge
+	Allow this external request?	Dozvoliti ovaj spoljni zahtev?
+	Provider	Pružalac
+	Purpose	Svrha
+	Address called	Pozvana adresa
+	Host	Host
+	Leaves this computer	Napušta ovaj računar
+	Size limit	Ograničenje veličine
+	Size reported	Prijavljena veličina
+	Terms	Uslovi
+	Target	Odredište
+	Only project metadata	Samo metapodaci projekta
+	File: {path}	Datoteka: {path}
+	Metadata (oEmbed)	Metapodaci (oEmbed)
+	Size check	Provera veličine
+	I allow this one request	Dozvoljavam ovaj jedan zahtev
+	Approval is not connected yet; nothing is sent.	Odobrenje još nije povezano; ništa se ne šalje.
+	The called address, with the video address inside it	Pozvana adresa sa adresom videa u njoj
+	This computer's IP address	IP adresa ovog računara
+	The program name (User-Agent: CFA4)	Naziv programa (User-Agent: CFA4)
+	Object View	Prikaz objekata
+	{objects} objects, {beds} bed channels	{objects} objekata, {beds} bed kanala
+	Mask Reveal	Otkrivanje maskom
+	Start Size	Početna veličina
+	Expansion	Proširenje
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objekat
+	Saliency	Istaknutost
+	Face	Lice
+	Largest	Najveće
+	Leftmost	Krajnje levo
+	Rightmost	Krajnje desno
+	Custom Aspect	Prilagođeni odnos stranica
+	Quick Clip Split Screen	Podeljeni ekran brzog klipa
+	Follow faces	Prati lica
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatsko prekadriranje drži lice u kadru umesto najživljeg dela slike
+	Top and bottom	Gore i dole
+	Split Screen	Podeljeni ekran
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva govornika u dve polovine: izabrani klip (kadar dvoje) ili klip ispod glave za reprodukciju
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Ova verzija nema prepoznavanje lica: automatsko prekadriranje prati najživlji deo slike
+	Face model	Model lica
+	Download the face model	Preuzmi model lica
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model lica ({kb} KB, {licence}) nije preuzet: pročitaj licencu, prihvati je i preuzmi ga.
+	Downloading the face model…	Preuzimanje modela lica…
+	The face model was downloaded.	Model lica je preuzet.
+	Channel Matte	Kanalna maska
+	Matte Channel	Kanal maske
+	Displacement Map	Mapa pomeraja
+	Map	Mapa
+	Horizontal Channel	Horizontalni kanal
+	Vertical Channel	Vertikalni kanal
+	Edges	Ivice
+	Clamp	Ograniči
+	Wrap	Omotaj
+	Transparent	Providno
+	Template tracker	Praćenje šablona
+	Production Board	Proizvodna tabla
+	Ready for approval	Spremno za odobrenje
+	Not ready for approval: {reason}	Nije spremno za odobrenje: {reason}
+	Blur Type	Vrsta zamućenja
+	Blur Center	Središte zamućenja
+	Best	Najbolja
+	Text Reveal	Otkrivanje tekstom
+	Bold	Podebljano
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blizu dužine
+	whole sentences	cele rečenice
+	few pauses	malo pauza
+	lively	živahno
+	keywords	ključne reči
+	Keywords (optional)	Ključne reči (opciono)
+	Find Clips	Pronađi klipove
+	Find stretches of this length in what is said (transcribes the clip first)	Traži delove ove dužine u izgovorenom (prvo transkribuje klip)
+	Clip Suggestions	Predlozi klipova
+	Play	Pusti
+	Use This Clip	Koristi ovaj klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Zadrži samo ovaj deo brzog klipa (Opozovi vraća ostatak)
+	{count} suggestions	Predlozi: {count}
+	No stretch of this length was found: try another length	Nije pronađen deo ove dužine: probajte drugu dužinu
+	Looking for clips…	Traženje klipova…
+	Clip kept. Undo brings the whole video back.	Klip je zadržan. Opozovi vraća ceo video.
+	The clip changed: find clips again	Klip se promenio: ponovo potražite klipove
+	Suggest Quick Clips	Predloži brze klipove
+	Use Clip Suggestion	Koristi predlog klipa
+	Debugging	Otklanjanje grešaka
+	Information	Informacije
+	Log level	Nivo dnevnika
+	Logs and Diagnostics	Dnevnici i dijagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jezgro upisuje svoj dnevnik u fasciklu Logs u direktorijumu podataka, jedna datoteka dnevno, čuva se 14 dana. Promenljiva okruženja RUST_LOG, ako je postavljena, nadjačava ovaj nivo.
+	Expressions…	Izrazi…
+	Functions:	Funkcije:
+	Run on a volume…	Pokreni na zapremini…
+	This machine trusts this source.	Ovaj računar veruje ovom izvoru.
+	This machine does not trust this source yet: it cannot be run here.	Ovaj računar još ne veruje ovom izvoru: ovde se ne može pokrenuti.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket je upisan: {path} ({files} datoteka). CFA4 ga nigde ne šalje.
+	CFA4 editor	CFA4 uređivač
+	Collecting…	Prikupljanje…
+	Component	Komponenta
+	Copied.	Kopirano.
+	Create Diagnostics Bundle…	Napravi dijagnostički paket…
+	Log folder: {path}	Fascikla dnevnika: {path}
+	Open Log Folder	Otvori fasciklu dnevnika
+	The bundle could not be written: {message}	Paket nije mogao da se upiše: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Verzije programa i biblioteka na kojima ovaj CFA4 radi. Kopirajte ih u izveštaj o grešci.
+	Versions	Verzije
+	not found on this computer	nije pronađeno na ovom računaru
+	not known	nepoznato
+	not part of this build	nije deo ove verzije
+	Box Blur	Kutijasto zamućenje
+	Blur Radius	Poluprečnik zamućenja
+	Iterations	Iteracije
+	Fractal Noise	Fraktalni šum
+	Fractal	Fraktalni
+	Gate	Kapija
+	Measure Production	Merenje produkcije
+	Layer	Sloj
+	Lock	Zaključavanje
+	Needs review	Potreban pregled
+	Needs fix	Potrebna ispravka
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Šablon iz reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Kadrovi i taktovi videa postaju kostur; zatim svakom kadru dajte svoju sliku
+	Replace Shot…	Zameni kadar…
+	The chosen shot takes your picture and keeps its place and length	Izabrani kadar dobija vašu sliku i zadržava mesto i dužinu
+	Finding the reference's shots…	Traženje kadrova reference…
+	{count} shots found: choose a shot, then Replace Shot…	Pronađeni kadrovi: {count}; izaberite kadar, zatim Zameni kadar…
+	Quick Clip Template from Reference…	Šablon brzog klipa iz reference…
+	Replace Quick Clip Shot…	Zameni kadar brzog klipa…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: prelaz “{name}” nema parametar “{param}”; izostavlja se
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: prelaz “{name}”: “{param}” ne može biti “{value}”; zadržava podrazumevanu vrednost
+	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: prelaz “{name}”: čita se samo prvih {count} parametara
+	Conversion	Konverzija
+	Mirror Edges	Ogledaj ivice
+	Motion Tile	Pokretna pločica
+	Output Height	Izlazna visina
+	Output Width	Izlazna širina
+	Polar Coordinates	Polarne koordinate
+	Polar to Rectangular	Iz polarnih u pravougaone
+	Rectangular to Polar	Iz pravougaonih u polarne
+	Tile Center	Centar pločice
+	Tile Height	Visina pločice
+	Tile Width	Širina pločice
+	Set Caption Style/Layer/Review/Lock	Podesi stil/sloj/pregled/zaključavanje titla
+	Time Displacement	Vremenski pomak
+	Max Displacement (seconds)	Maksimalni pomak (sekunde)
+	Mask feather	Mekoća maske
+	Mask opacity	Neprovidnost maske
+	Mask expansion	Proširenje maske
+	Background Blur	Zamućenje pozadine
+	Matte Layer	Sloj maske
+	Matte From	Maska iz
+	Matte Feather	Omekšavanje maske
+	Stretch Matte to Fit	Razvuci masku do veličine
+	Invert Matte	Obrni masku
+	Ripple	Talasi
+	Ripple Center	Centar talasa
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Izrada kratkih video-snimaka
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Napravite kratak uspravni video-snimak u jednom prozoru brzim režimom uređivača CFA4 Qt
+	DIF stream	DIF tok
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Zaštiti lozinkom
+	Repeat the password	Ponovite lozinku
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zaboravljena lozinka ne može da se povrati. Zaštićenu datoteku otvara samo CFA4.
+	Short password: use at least 12 characters.	Kratka lozinka: upotrebite najmanje 12 znakova.
+	Enter a password.	Unesite lozinku.
+	The passwords do not match.	Lozinke se ne podudaraju.
+	Import pack…	Uvezi paket…
+	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite fasciklu sa receptima; paket se raspakuje u nju.
+	{n} files unpacked into {dest}.	{n} datoteka raspakovano u {dest}.
+	Background Replace	Zamena pozadine
+	Replacement Layer	Zamenski sloj
+	ADM file:	ADM datoteka:
+	Choose an output file other than the source.	Izaberite izlaznu datoteku različitu od izvora.
+	Choose two different tracks.	Izaberite dve različite numere.
+	First track:	Prva numera:
+	Objects (track: UID, format, pack):	Objekti (numera: UID, format, paket):
+	Output file:	Izlazna datoteka:
+	Second track:	Druga numera:
+	Swap ADM Tracks	Zameni ADM numere
+	Swap ADM Tracks…	Zameni ADM numere…
+	Swapped ({n} objects moved): {file}	Zamenjeno (premešteno objekata: {n}): {file}
+	{n} tracks, {m} objects	Numera: {n}, objekata: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Titlovi idu u aktivnu sekvencu. Datoteka transkripta ili oEmbed zahteva stavku.
+	Imported ({provider}).	Uvezeno ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (stavka {item}): {provider}, revizija {revision}, {file}
+	Add to selection	Dodaj u izbor
+	Area selection	Izbor oblasti
+	Combination	Kombinacija
+	Deselect	Poništi izbor
+	Multi-button gesture	Gest sa više dugmadi
+	On release	Pri otpuštanju
+	Rocker	Klackalica
+	Wheel	Točkić
+	Wheel down	Točkić nadole
+	Wheel left	Točkić nalevo
+	Wheel right	Točkić nadesno
+	Wheel up	Točkić nagore
+	after {gesture}	posle {gesture}
+	area	oblast
+	gesture	gest
+	rocker	klackalica
+	selection	izbor
+	Goal	Cilj
+	(start of the plan)	(početak plana)
+	3D (ST 429-10)	Stereoskopski 3D (ST 429-10)
+	Acceptance criteria	Kriterijumi prihvatanja
+	Add to favourites	Dodaj u omiljene
+	Agent	Programski agent
+	All motion	Svi pokreti
+	All origins	Sva porekla
+	All recipes	Svi recepti
+	Anchor X	Sidro X
+	Anchor Y	Sidro Y
+	Apply Effect	Primeni efekat
+	Caution	Oprez
+	Certificates	Sertifikati
+	Changes requested	Zatražene izmene
+	Completed	Završeno
+	Content hash: {hash}	Heš sadržaja: {hash}
+	Dependencies	Zavisnosti
+	Exclusions	Izuzeci
+	Executing	Izvršava se
+	Execution authorized	Izvršavanje odobreno
+	Expected output	Očekivani izlaz
+	Favourites	Omiljeni
+	HTML (shown as text, not run):	HTML (prikazano kao tekst, ne izvršava se):
+	Import Report	Izveštaj o uvozu
+	Important	Važno
+	Imported	Uvezeno
+	Mine	Moje
+	Motion blur	Zamućenje pokreta
+	Motion blur angle	Ugao zamućenja pokreta
+	No plans yet.	Još nema planova.
+	Not carried into the exported file:	Nije preneto u izvezenu datoteku:
+	Nothing was changed: the clip keeps its keyframes.	Ništa nije promenjeno: klip zadržava svoje ključne kadrove.
+	Own	Sopstveno
+	Plan Review	Pregled plana
+	Plan scope	Opseg plana
+	Plans are not available: {why}	Planovi nisu dostupni: {why}
+	Recently used	Nedavno korišćeno
+	Remove from favourites	Ukloni iz omiljenih
+	Replace keyframes	Zameni ključne kadrove
+	Risks	Rizici
+	Session	Sesija
+	Show report	Prikaži izveštaj
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip već ima ključne kadrove tamo gde ovaj recept animira. Zameniti ih receptovim? Jedno Opozovi ih vraća.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Rezultat nije identičan izlazu izvornog programa: {unsupported} elemenata nije uvezeno, a {converted} je približno konvertovano.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Ovaj projekat nema 3D resurse. Uvezite glTF, GLB, OBJ ili STL datoteku.
+	Tip	Savet
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
+	{n} plans	{n} planova

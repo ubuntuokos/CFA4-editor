@@ -208,6 +208,8 @@ fn tuning(t: cfa4_export::HardwareTuning) -> super::Tuning {
         ultra_high_quality: t.quality == cfa4_export::HardwareQualityTuning::UltraHighQuality,
         lookahead_level: t.lookahead.level(),
         unidirectional_b: t.uni_directional_b,
+        hierarchical_b: t.hierarchical_b,
+        temporal_filter: t.temporal_filter,
     }
 }
 

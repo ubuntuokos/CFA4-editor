@@ -4225,6 +4225,16 @@ export.summary	Low	matala
 	Clear Legibility Markers	Poista luettavuusmerkit
 	Text legibility: no problems found	Tekstin luettavuus: ongelmia ei löytynyt
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstin luettavuus: {count} ongelmaa merkitty aikajanalle (oranssit merkit)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Pystytahdistuksen vieritys
+	Rolls per Second	Vierityksiä sekunnissa
+	Bar Height	Tahdistuspalkin korkeus
+	Tear	Repeämä
+	TV Reception	TV-vastaanotto
+	Ghost Offset	Haamukuvan siirtymä
+	Ghost Strength	Haamukuvan voimakkuus
+	Interference	Häiriö
+	Old TV	Vanha televisio
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bittimäärän vähennys
 	Bits per Channel	Bittiä kanavaa kohden
@@ -4255,6 +4265,17 @@ export.summary	Low	matala
 	Tiles	Ruudut
 	Band Direction	Kaistojen suunta
 	Jitter Direction	Värinän suunta
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Kuvan hyppy
+	Jumps per Second	Hyppyjä sekunnissa
+	Wave Jitter	Aaltovärinä
+	Line Block	Rivilohkot
+	Band Height	Kaistan korkeus
+	Analog Noise	Analoginen kohina
+	Digital Stripe	Digitaalinen raita
+	Density	Tiheys
+	Stripe Height	Raidan korkeus
+	Color Intensity	Värin voimakkuus
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Rasteri
 	Dither	Rasterointi
@@ -4649,6 +4670,13 @@ export.summary	Low	matala
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	sivu {page}: grafiikkamallissa “{template}” ei ole kenttää lohkon kaikelle tekstille; loput jätetään pois
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	sivu {page}: mallin kenttää “{control}” → “{part}” ei käytetä (tekstiohjainta ei ole, tai se ei ole otsake, runko tai loppu)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	sivu {page}: kuvat jätetään pois otsikko-, alkuteksti-, luku- ja nimiplanssisivuilta
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bittimurskain
+	Stutter	Änkytys
+	Downsample	Alinäytteistys
+	Period	Jakso
+	Slice Length	Pätkän pituus
+	Probability	Todennäköisyys
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automaattinen väri
 	Auto Contrast	Automaattinen kontrasti
@@ -4658,6 +4686,9 @@ export.summary	Low	matala
 	Black Clip	Mustan leikkaus
 	White Clip	Valkoisen leikkaus
 	Snap Neutral Midtones	Neutraalit keskisävyt
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Alas siirto
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Siirtää mustin palkein rajatun 2,39:1-kuvan ruudun alareunaan: molemmat mustat palkit ylhäällä, tilaa tekstityksille
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% ylhäällä vasemmalla
 	Picture-in-picture: 35 % scale in the upper left	Kuva kuvassa: 35 %:n skaalaus ylhäällä vasemmalla
@@ -4669,6 +4700,11 @@ export.summary	Low	matala
 	Split screen: the middle half of the picture fills the left half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun vasemman puolen
 	Split Screen Right	Jaettu näyttö oikea
 	Split screen: the middle half of the picture fills the right half of the frame	Jaettu näyttö: kuvan keskimmäinen puolikas täyttää ruudun oikean puolen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Kaksisävy
+	Gradient Map	Liukuvärikartta
+	Night Vision	Pimeänäkö
+	Midtone Color	Keskisävyjen väri
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Juovien voimakkuus
@@ -4695,6 +4731,13 @@ export.summary	Low	matala
 	Lower Threshold	Alaraja
 	Upper Threshold	Yläraja
 	Ascending	Nouseva
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Tähtisäteet
+	Diffraction	Diffraktio
+	Light Trails	Valojäljet
+	Trail Length	Jäljen pituus
+	Neon	Neon
+	Hue Drift	Sävyn ajautuminen
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Ajallinen kohinanpoisto
 	Frames Each Side	Kuvia kummallakin puolella
@@ -4846,6 +4889,11 @@ export.summary	Low	matala
 	24-bit	24-bittinen
 	32-bit float	32-bittinen liukuluku
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Häiriöpomppu
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Mukautuva terävöinti
+	Limit	Rajoitus
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Jäännös
@@ -4854,6 +4902,19 @@ export.summary	Low	matala
 	Encode Resolution	Koodaustarkkuus
 	Half	Puolikas
 	Quarter	Neljännes
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Pikahäiriö
+	Kaleidoscope Mirror	Kaleidoskooppipeili
+	Glitch Amount	Häiriön määrä
+	Channel Shift	Kanavasiirto
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Sävykartoitus
+	Source Peak	Lähteen huippu
+	Hue Preservation	Värisävyn säilytys
+	Highlight Desaturation	Valoalueiden värikylläisyyden vähennys
+	BT.2390	BT.2390
+	ACES Filmic	ACES-filmimäinen
+	Soft Filmic	Pehmeä filmimäinen
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-kukinta
 	Start Time (seconds)	Aloitusaika (sekuntia)
@@ -5218,6 +5279,8 @@ export.summary	Low	matala
 	DVD menu	DVD-valikko
 	Menu title	Valikon otsikko
 	Chapter menu	Lukuvalikko
+	DVD subtitles	DVD-tekstitys
+	Subtitle language (en)	Tekstityksen kieli (en)
 	System	Järjestelmä
 	Locations	Sijainnit
 	External Programs	Ulkoiset ohjelmat
@@ -5780,6 +5843,8 @@ export.summary	Low	matala
 	Quality tuning	Laadun viritys
 	Lookahead	Lookahead
 	Unidirectional B-frames	Yksisuuntaiset B-kuvat
+	Hierarchical B-frames	Hierarkkiset B-kuvat
+	Temporal filter	Ajallinen suodatin
 	High quality	Korkea laatu
 	Ultra high quality	Erittäin korkea laatu
 	Headphone monitor	Kuulokevalvonta
@@ -5889,3 +5954,398 @@ export.summary	Low	matala
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP soi elokuvateatterin kaiuttimista: DCP-o-matic saa kaiutinmiksauksen.
 # F10-C19b: media layer
 	New Media Layer	Uusi mediataso
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-hiiri
+	Adapter: {adapter}	Sovitin: {adapter}
+	All statuses	Kaikki tilat
+	All types	Kaikki tyypit
+	All vendors	Kaikki valmistajat
+	Best effort	Parhaan kyvyn mukaan
+	Blocked: see the reason above.	Estetty: katso syy yltä.
+	Blocked: {reason}	Estetty: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Yhteensopivuus
+	Connection	Yhteys
+	Control surface	Ohjauspinta
+	Controller Devices	Ohjainlaitteet
+	Controller Devices…	Ohjainlaitteet…
+	Dial / key pad	Pyörivä säädin / näppäimistö
+	In use by another program	Toisen ohjelman käytössä
+	Indirect (system driver)	Epäsuora (järjestelmäajuri)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-näppäimistö
+	Last test	Viimeisin testi
+	Loading the device catalogue…	Ladataan laiteluetteloa…
+	Model dependent	Mallista riippuva
+	Network controller	Verkko-ohjain
+	No feature is listed for this model yet.	Tälle mallille ei ole vielä lueteltu ominaisuuksia.
+	No hardware test report yet.	Laitteistotestiraporttia ei ole vielä.
+	Only part of it is verified by a hardware test report.	Vain osa on vahvistettu laitteistotestiraportilla.
+	Partial	Osittainen
+	Partially verified	Osittain vahvistettu
+	Pedal	Poljin
+	Phase	Vaihe
+	Planned	Suunniteltu
+	Re-verification needed: the report is for another adapter version.	Uusi vahvistus tarvitaan: raportti koskee sovittimen toista versiota.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Vain luku: kaikki laitteet, joita CFA4 suunnittelee tai tukee, kytkettynä tai ei. Tila lasketaan laitteistotestiraporteista.
+	Reason	Syy
+	Search by name…	Hae nimellä…
+	Status: {status} · Goal: {goal}	Tila: {status} · Tavoite: {goal}
+	The adapter does not offer this feature.	Sovitin ei tarjoa tätä ominaisuutta.
+	The device catalogue could not be read: {error}	Laiteluetteloa ei voitu lukea: {error}
+	This engine does not offer the device catalogue.	Tämä moottori ei tarjoa laiteluetteloa.
+	USB	USB
+	Unavailable	Ei saatavilla
+	Unsupported	Ei tuettu
+	Verified	Vahvistettu
+	Verified with firmware {firmware}.	Vahvistettu laiteohjelmistolla {firmware}.
+	Virtual device	Virtuaalilaite
+	none yet	ei vielä
+	{shown} of {total} device(s)	{shown} / {total} laitetta
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Varmenneketjut
+	Signer	Allekirjoittaja
+	Intermediate	Välivarmenne
+	Root	Juuri
+	Valid until	Voimassa asti
+	Thumbprint	Sormenjälki
+	Edit rate	Leikkausnopeus
+	Aspect ratio	Kuvasuhde
+	Encrypted	Salattu
+	Signature verifies	Allekirjoitus on kelvollinen
+	Signature does not verify: {error}	Allekirjoitus ei ole kelvollinen: {error}
+	Chain problem: {error}	Ketjun ongelma: {error}
+	Issuer	Myöntäjä
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Päättelyajoympäristö
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Kokeellinen, vain asiantuntijoille. Tämä käynnistää paikallisen kolmannen osapuolen päättelymoottorin tällä tietokoneella. Käytä sitä vain, jos ymmärrät, mitä se tarkoittaa muistille, levytilalle ja tietoturvalle.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Tila: ei asennettu. Ajoympäristö on pois päältä, eikä sitä voi vielä kytkeä päälle täältä.
+	Enable the local inference runtime	Ota paikallinen päättelyajoympäristö käyttöön
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Kokeellinen, vahvistamaton: tekstin tuottaminen, keskustelu, kuvan ymmärtäminen, jäsennelty poiminta.
+	Not available: embeddings, audio and video.	Ei saatavilla: upotukset, ääni ja video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Moottori toimii erillisenä prosessina, jonka vain tämä sovellus tavoittaa tällä tietokoneella. Sillä ei ole verkkoyhteyttä ajon aikana, se ei lähetä telemetriaa eikä lataa malleja. Käytetään vain itse toimittamiasi mallitiedostoja.
+	Models are managed in the Model Manager, not here.	Malleja hallitaan Mallienhallinnassa, ei täällä.
+# F10-C19c: layer groups
+	Stagger	Porrastus
+	Choose…	Valitse…
+	File:	Tiedosto:
+	Item:	Kohde:
+	Importing…	Tuodaan…
+	Import External File	Tuo ulkoinen tiedosto
+	Import External File…	Tuo ulkoinen tiedosto…
+	Show origins	Näytä alkuperä
+	HLS ABR ladder	HLS ABR -tikapuut
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming -tikapuut: H.264 1080p, 720p, 480p ja 360p (6, 3, 1,5 ja 0,8 Mbps), AAC 160 kbps, 6 sekunnin segmentit; sekvenssiä korkeammat versiot jätetään pois
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Koko näytön toiston näyttö
+	Warn when free space is below	Varoita, kun vapaata tilaa on alle
+	When a camera card is inserted	Kun kamerakortti asetetaan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Valkoinen, ääriviivoin
+	White on a dark box	Valkoinen tummalla laatikolla
+	Yellow, outlined	Keltainen, ääriviivoin
+	Make Captions	Luo tekstitykset
+	Transcribing…	Litteroidaan…
+	{count} captions	Tekstityksiä: {count}
+	No captions yet	Ei vielä tekstityksiä
+	Make Quick Clip Captions	Luo pikaleikkeen tekstitykset
+	Quick Clip Caption Style	Pikaleikkeen tekstitystyyli
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-kiihdytys: käytettävissä tällä GPU:lla (kokeellinen)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-kiihdytys: vain CPU (ROCm-ajonaikaista ympäristöä ei voi käyttää)
+	ROCm runtime: {version}	ROCm-ajonaikainen ympäristö: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Tila: ei asennettu. Suoritusympäristö on pois päältä.
+	Status: installed and off.	Tila: asennettu ja pois päältä.
+	Status: running.	Tila: käynnissä.
+	I understand the warning above and want to use the runtime.	Ymmärrän yllä olevan varoituksen ja haluan käyttää suoritusympäristöä.
+	No sound folder	Ei äänikansiota
+	Search sounds	Hae ääniä
+	Place at playhead	Aseta toistopäähän
+	{n} sounds loaded.	{n} ääntä ladattu.
+	{n} sounds were refused (first: {id}: {reason}).	{n} ääntä hylättiin (ensimmäinen: {id}: {reason}).
+	{n} sounds	{n} ääntä
+	Licence: {spdx}	Lisenssi: {spdx}
+	Source: {source}	Lähde: {source}
+	Credit: {credit}	Tekijän maininta: {credit}
+	Sound Effects	Äänitehosteet
+	No style folder	Ei tyylikansiota
+	No style	Ei tyyliä
+	Open styles…	Avaa tyylit…
+	{n} styles loaded.	{n} tyyliä ladattu.
+	{n} styles were refused (first: {folder}: {message}).	{n} tyyliä hylättiin (ensimmäinen: {folder}: {message}).
+	Roles: {roles}	Roolit: {roles}
+	Stream Copy	Virran kopiointi
+	Stream Copy failed.	Virran kopiointi epäonnistui.
+	Bit-exact	Bittitarkka
+	Compatible	Yhteensopiva
+	MPEG-TS profile	MPEG-TS-profiili
+	Preserve	Säilytä
+	Verify	Tarkista
+	Copying…	Kopioidaan…
+	Cancelling…	Perutaan…
+	Guarantee	Takuu
+	Multiplex	Multipleksi
+	Service name	Palvelun nimi
+	Service provider	Palvelun tarjoaja
+	Timestamps	Aikaleimat
+	HSL Qualifier	HSL-kvalifioija
+	Lightness Min	Vähimmäisvaaleus
+	Lightness Max	Enimmäisvaaleus
+	Keep Selection	Säilytä valinta
+	Remove Selection	Poista valinta
+	Matte View	Matta-näkymä
+	Allow this external request?	Sallitaanko tämä ulkoinen pyyntö?
+	Provider	Palveluntarjoaja
+	Purpose	Tarkoitus
+	Address called	Kutsuttu osoite
+	Host	Isäntä
+	Leaves this computer	Poistuu tältä tietokoneelta
+	Size limit	Kokoraja
+	Size reported	Ilmoitettu koko
+	Terms	Ehdot
+	Target	Kohde
+	Only project metadata	Vain projektin metatiedot
+	File: {path}	Tiedosto: {path}
+	Metadata (oEmbed)	Metatiedot (oEmbed)
+	Size check	Koon tarkistus
+	I allow this one request	Sallin tämän yhden pyynnön
+	Approval is not connected yet; nothing is sent.	Hyväksyntää ei ole vielä yhdistetty; mitään ei lähetetä.
+	The called address, with the video address inside it	Kutsuttu osoite, jonka sisällä on videon osoite
+	This computer's IP address	Tämän tietokoneen IP-osoite
+	The program name (User-Agent: CFA4)	Ohjelman nimi (User-Agent: CFA4)
+	Object View	Objektinäkymä
+	{objects} objects, {beds} bed channels	{objects} objektia, {beds} bed-kanavaa
+	Mask Reveal	Maskipaljastus
+	Start Size	Aloituskoko
+	Expansion	Laajennus
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Kohde
+	Saliency	Huomiotaso
+	Face	Kasvot
+	Largest	Suurimmat
+	Leftmost	Vasemmanpuoleisimmat
+	Rightmost	Oikeanpuoleisimmat
+	Custom Aspect	Mukautettu kuvasuhde
+	Quick Clip Split Screen	Pikaleikkeen jaettu näyttö
+	Follow faces	Seuraa kasvoja
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automaattinen rajaus pitää kasvot kuvassa vilkkaimman alueen sijaan
+	Top and bottom	Ylhäällä ja alhaalla
+	Split Screen	Jaettu näyttö
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Kaksi puhujaa kahdessa puoliskossa: valittu leike (kahden kuva) tai toistokohdan alla oleva leike
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Tässä versiossa ei ole kasvojentunnistusta: automaattinen rajaus seuraa vilkkainta aluetta
+	Face model	Kasvomalli
+	Download the face model	Lataa kasvomalli
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Kasvomallia ({kb} kt, {licence}) ei ole ladattu: lue lisenssi, hyväksy se ja lataa malli.
+	Downloading the face model…	Ladataan kasvomallia…
+	The face model was downloaded.	Kasvomalli ladattiin.
+	Channel Matte	Kanavamaski
+	Matte Channel	Maskikanava
+	Displacement Map	Siirtymäkartta
+	Map	Kartta
+	Horizontal Channel	Vaakakanava
+	Vertical Channel	Pystykanava
+	Edges	Reunat
+	Clamp	Rajoita
+	Wrap	Kierrä ympäri
+	Transparent	Läpinäkyvä
+	Template tracker	Mallinseuranta
+	Production Board	Tuotantotaulu
+	Ready for approval	Valmis hyväksyttäväksi
+	Not ready for approval: {reason}	Ei valmis hyväksyttäväksi: {reason}
+	Blur Type	Sumennuksen tyyppi
+	Blur Center	Sumennuksen keskipiste
+	Best	Paras
+	Text Reveal	Tekstipaljastus
+	Bold	Lihavoitu
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	lähellä pituutta
+	whole sentences	kokonaiset lauseet
+	few pauses	vähän taukoja
+	lively	eloisa
+	keywords	avainsanat
+	Keywords (optional)	Avainsanat (valinnainen)
+	Find Clips	Etsi leikkeet
+	Find stretches of this length in what is said (transcribes the clip first)	Etsii tämän pituisia jaksoja puheesta (litteroi leikkeen ensin)
+	Clip Suggestions	Leike-ehdotukset
+	Play	Toista
+	Use This Clip	Käytä tätä leikettä
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Säilytä pikaleikkeestä vain tämä jakso (Kumoa palauttaa loput)
+	{count} suggestions	{count} ehdotusta
+	No stretch of this length was found: try another length	Tämän pituista jaksoa ei löytynyt: kokeile toista pituutta
+	Looking for clips…	Etsitään leikkeitä…
+	Clip kept. Undo brings the whole video back.	Leike säilytettiin. Kumoa palauttaa koko videon.
+	The clip changed: find clips again	Leike muuttui: etsi leikkeet uudelleen
+	Suggest Quick Clips	Ehdota pikaleikkeitä
+	Use Clip Suggestion	Käytä leike-ehdotusta
+	Debugging	Vianetsintä
+	Information	Tiedot
+	Log level	Lokitaso
+	Logs and Diagnostics	Lokit ja diagnostiikka
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Moottori kirjoittaa lokinsa datahakemiston Logs-kansioon, yksi tiedosto päivässä, säilytetään 14 päivää. Ympäristömuuttuja RUST_LOG ohittaa tämän tason, jos se on asetettu.
+	Expressions…	Lausekkeet…
+	Functions:	Funktiot:
+	Run on a volume…	Suorita tilavuudelle…
+	This machine trusts this source.	Tämä kone luottaa tähän lähteeseen.
+	This machine does not trust this source yet: it cannot be run here.	Tämä kone ei vielä luota tähän lähteeseen: sitä ei voi ajaa täällä.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paketti kirjoitettu: {path} ({files} tiedostoa). CFA4 ei lähetä sitä minnekään.
+	CFA4 editor	CFA4-editori
+	Collecting…	Kerätään…
+	Component	Osa
+	Copied.	Kopioitu.
+	Create Diagnostics Bundle…	Luo diagnostiikkapaketti…
+	Log folder: {path}	Lokikansio: {path}
+	Open Log Folder	Avaa lokikansio
+	The bundle could not be written: {message}	Pakettia ei voitu kirjoittaa: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Ohjelmien ja kirjastojen versiot, joilla tämä CFA4 toimii. Kopioi ne virheraporttiin.
+	Versions	Versiot
+	not found on this computer	ei löytynyt tältä tietokoneelta
+	not known	tuntematon
+	not part of this build	ei kuulu tähän koontiversioon
+	Box Blur	Laatikkosumennus
+	Blur Radius	Sumennussäde
+	Iterations	Toistot
+	Fractal Noise	Fraktaalikohina
+	Fractal	Fraktaali
+	Gate	Portti
+	Measure Production	Mittaa tuotanto
+	Layer	Taso
+	Lock	Lukitus
+	Needs review	Tarkistettava
+	Needs fix	Korjattava
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Malli viitteestä…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Videon otoksista ja iskuista tulee runko; anna sitten jokaiselle otokselle oma kuvasi
+	Replace Shot…	Korvaa otos…
+	The chosen shot takes your picture and keeps its place and length	Valittu otos saa kuvasi ja säilyttää paikkansa ja pituutensa
+	Finding the reference's shots…	Etsitään viitteen otoksia…
+	{count} shots found: choose a shot, then Replace Shot…	Löytyi {count} otosta: valitse otos ja sitten Korvaa otos…
+	Quick Clip Template from Reference…	Pikaleikkeen malli viitteestä…
+	Replace Quick Clip Shot…	Korvaa pikaleikkeen otos…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	sivu {page}: siirtymällä “{name}” ei ole parametria “{param}”; se jätetään pois
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	sivu {page}: siirtymä “{name}”: “{param}” ei voi olla “{value}”; se pitää oletusarvonsa
+	page {page}: transition “{name}”: only the first {count} parameters are read	sivu {page}: siirtymä “{name}”: vain {count} ensimmäistä parametria luetaan
+	Conversion	Muunnos
+	Mirror Edges	Peilaa reunat
+	Motion Tile	Liikkuva laatta
+	Output Height	Tulosteen korkeus
+	Output Width	Tulosteen leveys
+	Polar Coordinates	Napakoordinaatit
+	Polar to Rectangular	Navoista suorakulmaisiin
+	Rectangular to Polar	Suorakulmaisista napakoordinaatteihin
+	Tile Center	Laatan keskipiste
+	Tile Height	Laatan korkeus
+	Tile Width	Laatan leveys
+	Set Caption Style/Layer/Review/Lock	Aseta tekstityksen tyyli/taso/tarkistus/lukitus
+	Time Displacement	Aikasiirtymä
+	Max Displacement (seconds)	Enimmäissiirtymä (sekuntia)
+	Mask feather	Maskin sulkeus
+	Mask opacity	Maskin peittävyys
+	Mask expansion	Maskin laajennus
+	Background Blur	Taustan sumennus
+	Matte Layer	Maskitaso
+	Matte From	Maski lähteestä
+	Matte Feather	Maskin pehmennys
+	Stretch Matte to Fit	Venytä maski sopivaksi
+	Invert Matte	Käännä maski
+	Ripple	Väreily
+	Ripple Center	Väreilyn keskipiste
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Lyhytvideoiden tekijä
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Tee lyhyt pystyvideo yhdessä ikkunassa CFA4 Qt -editorin pikatilassa
+	DIF stream	DIF-virta
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Suojaa salasanalla
+	Repeat the password	Toista salasana
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Unohtunutta salasanaa ei voi palauttaa. Suojatun tiedoston avaa vain CFA4.
+	Short password: use at least 12 characters.	Lyhyt salasana: käytä vähintään 12 merkkiä.
+	Enter a password.	Anna salasana.
+	The passwords do not match.	Salasanat eivät täsmää.
+	Import pack…	Tuo paketti…
+	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
+	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
+	Background Replace	Taustan korvaus
+	Replacement Layer	Korvaava taso
+	ADM file:	ADM-tiedosto:
+	Choose an output file other than the source.	Valitse lähteestä poikkeava tulostiedosto.
+	Choose two different tracks.	Valitse kaksi eri raitaa.
+	First track:	Ensimmäinen raita:
+	Objects (track: UID, format, pack):	Objektit (raita: UID, muoto, paketti):
+	Output file:	Tulostiedosto:
+	Second track:	Toinen raita:
+	Swap ADM Tracks	Vaihda ADM-raidat
+	Swap ADM Tracks…	Vaihda ADM-raidat…
+	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
+	{n} tracks, {m} objects	{n} raitaa, {m} objektia
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Tekstitykset menevät aktiiviseen sekvenssiin. Litterointi- tai oEmbed-tiedosto tarvitsee kohteen.
+	Imported ({provider}).	Tuotu ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (kohde {item}): {provider}, versio {revision}, {file}
+	Add to selection	Lisää valintaan
+	Area selection	Aluevalinta
+	Combination	Yhdistelmä
+	Deselect	Poista valinta
+	Multi-button gesture	Monipainike-ele
+	On release	Vapautettaessa
+	Rocker	Keinuele
+	Wheel	Rulla
+	Wheel down	Rulla alas
+	Wheel left	Rulla vasemmalle
+	Wheel right	Rulla oikealle
+	Wheel up	Rulla ylös
+	after {gesture}	{gesture} jälkeen
+	area	alue
+	gesture	ele
+	rocker	keinu
+	selection	valinta
+	Goal	Tavoite
+	(start of the plan)	(suunnitelman alku)
+	3D (ST 429-10)	Stereoskooppinen 3D (ST 429-10)
+	Acceptance criteria	Hyväksymiskriteerit
+	Add to favourites	Lisää suosikkeihin
+	Agent	Ohjelmistoagentti
+	All motion	Kaikki liikkeet
+	All origins	Kaikki alkuperät
+	All recipes	Kaikki reseptit
+	Anchor X	Ankkuri X
+	Anchor Y	Ankkuri Y
+	Apply Effect	Käytä tehostetta
+	Caution	Varoitus
+	Certificates	Varmenteet
+	Changes requested	Muutoksia pyydetty
+	Completed	Valmis
+	Content hash: {hash}	Sisällön tiiviste: {hash}
+	Dependencies	Riippuvuudet
+	Exclusions	Rajaukset
+	Executing	Suoritetaan
+	Execution authorized	Suoritus hyväksytty
+	Expected output	Odotettu tulos
+	Favourites	Suosikit
+	HTML (shown as text, not run):	HTML (näytetään tekstinä, ei suoriteta):
+	Import Report	Tuontiraportti
+	Important	Tärkeää
+	Imported	Tuodut
+	Mine	Omani
+	Motion blur	Liike-epäterävyys
+	Motion blur angle	Liike-epäterävyyden kulma
+	No plans yet.	Ei suunnitelmia vielä.
+	Not carried into the exported file:	Ei siirtynyt vietyyn tiedostoon:
+	Nothing was changed: the clip keeps its keyframes.	Mitään ei muutettu: leike säilyttää avainkuvansa.
+	Own	Omat
+	Plan Review	Suunnitelman tarkistus
+	Plan scope	Suunnitelman laajuus
+	Plans are not available: {why}	Suunnitelmat eivät ole saatavilla: {why}
+	Recently used	Viimeksi käytetyt
+	Remove from favourites	Poista suosikeista
+	Replace keyframes	Korvaa avainkuvat
+	Risks	Riskit
+	Session	Istunto
+	Show report	Näytä raportti
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Leikkeessä on jo avainkuvia siellä, missä tämä resepti animoi. Korvataanko ne reseptin avainkuvilla? Yksi Kumoa palauttaa ne.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Tulos ei ole identtinen lähdeohjelman tulosteen kanssa: {unsupported} kohdetta jäi tuomatta ja {converted} muunnettiin likimääräisesti.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Tässä projektissa ei ole 3D-kohteita. Tuo glTF-, GLB-, OBJ- tai STL-tiedosto.
+	Tip	Vinkki
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
+	{n} plans	{n} suunnitelmaa

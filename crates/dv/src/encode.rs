@@ -1,4 +1,4 @@
-//! DV encoder: 25 Mbit/s DV (IEC 61834-2) and DVCPRO 25 (SMPTE 314M) frames.
+//! DV encoder: 25 Mbit/s DV (IEC 61834-2), DVCPRO 25 and DVCPRO 50 (SMPTE 314M) frames.
 //!
 //! The inverse of the decoder, built on the same tables: every DCT block is transformed (8-8,
 //! or 2-4-8 when its two fields differ much more than its neighbouring lines), weighted and
@@ -23,7 +23,8 @@ use crate::{Error, Result, idct, quant, vlc};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EncoderConfig {
     pub system: System,
-    /// [`Format::Dv25`] (4:1:1 at 525 lines, 4:2:0 at 625) or [`Format::Dvcpro25`] (4:1:1).
+    /// [`Format::Dv25`] (4:1:1 at 525 lines, 4:2:0 at 625), [`Format::Dvcpro25`] (4:1:1) or
+    /// [`Format::Dvcpro50`] (4:2:2, two channels of DIF sequences).
     pub format: Format,
     pub aspect: Aspect,
 }
@@ -31,7 +32,16 @@ pub struct EncoderConfig {
 impl EncoderConfig {
     /// Chroma format of the pictures the encoder takes.
     pub fn chroma(&self) -> ChromaFormat {
-        if self.system == System::Lines625 && self.format == Format::Dv25 { ChromaFormat::Yuv420 } else { ChromaFormat::Yuv411 }
+        match (self.format, self.system) {
+            (Format::Dvcpro50, _) => ChromaFormat::Yuv422,
+            (Format::Dv25, System::Lines625) => ChromaFormat::Yuv420,
+            _ => ChromaFormat::Yuv411,
+        }
+    }
+
+    /// DIF channels: 2 for DVCPRO 50, else 1.
+    fn channels(&self) -> usize {
+        if self.format == Format::Dvcpro50 { 2 } else { 1 }
     }
 
     /// Picture size (720 × 480 or 720 × 576).
@@ -39,17 +49,23 @@ impl EncoderConfig {
         (720, if self.system == System::Lines525 { 480 } else { 576 })
     }
 
+    /// DIF sequences per channel.
     fn sequences(&self) -> usize {
         if self.system == System::Lines525 { 10 } else { 12 }
     }
 
     /// Bytes per encoded frame.
     pub fn frame_size(&self) -> usize {
-        self.sequences() * SEQUENCE_SIZE
+        self.channels() * self.sequences() * SEQUENCE_SIZE
     }
 
     fn apt(&self) -> u8 {
-        u8::from(self.format == Format::Dvcpro25)
+        u8::from(matches!(self.format, Format::Dvcpro25 | Format::Dvcpro50))
+    }
+
+    /// The stream type of the VAUX source pack.
+    fn stype(&self) -> u8 {
+        if self.format == Format::Dvcpro50 { 4 } else { 0 }
     }
 
     /// Audio samples per channel the frame `index` (from 0) of a stream carries at 48 kHz: 1920 at
@@ -65,8 +81,8 @@ impl EncoderConfig {
 }
 
 /// One picture in the encoder's chroma format ([`EncoderConfig::chroma`]): tight 8-bit planes,
-/// luma `width × height`, chroma `width / 4 × height` (4:1:1) or `width / 2 × height / 2`
-/// (4:2:0).
+/// luma `width × height`, chroma `width / 4 × height` (4:1:1), `width / 2 × height / 2` (4:2:0)
+/// or `width / 2 × height` (4:2:2).
 #[derive(Clone, Copy, Debug)]
 pub struct EncoderInput<'a> {
     pub y: &'a [u8],
@@ -87,6 +103,11 @@ pub struct Encoder {
     frames: u64,
 }
 
+/// Second byte of a DIF block ID: the sequence number, the channel (FSC) and reserved bits.
+fn dif_id1(seq: usize, chan: usize) -> u8 {
+    ((seq as u8) << 4) | ((chan as u8 & 1) << 3) | 0x07
+}
+
 /// Bits of the AC data area of each block of a macroblock (Y0-Y3: 14 bytes, Cr, Cb: 10, less
 /// the 12 bits of DC, DCT mode and class).
 const AREA_BITS: [usize; 6] = [100, 100, 100, 100, 68, 68];
@@ -96,7 +117,7 @@ const SEGMENT_BITS: usize = 5 * (4 * 100 + 2 * 68);
 
 impl Encoder {
     pub fn new(cfg: EncoderConfig) -> Result<Self> {
-        if !matches!(cfg.format, Format::Dv25 | Format::Dvcpro25) {
+        if !matches!(cfg.format, Format::Dv25 | Format::Dvcpro25 | Format::Dvcpro50) {
             return Err(Error::Unsupported(cfg.format));
         }
         Ok(Self { cfg, threads: cfg!(feature = "threads"), frames: 0 })
@@ -124,8 +145,8 @@ impl Encoder {
         let pic = Planes { y: input.y, cb: input.cb, cr: input.cr, w, cw, chroma: cfg.chroma() };
         let mut frame = vec![0xffu8; cfg.frame_size()];
         let seqs = cfg.sequences();
-        let jobs: Vec<(usize, usize)> = (0..seqs).flat_map(|s| (0..27).map(move |k| (s, k))).collect();
-        let run = |&(s, k): &(usize, usize)| encode_segment(&pic, seqs, s, k);
+        let jobs: Vec<(usize, usize, usize)> = (0..cfg.channels()).flat_map(|c| (0..seqs).flat_map(move |s| (0..27).map(move |k| (c, s, k)))).collect();
+        let run = |&(c, s, k): &(usize, usize, usize)| encode_segment(&pic, seqs, c, s, k);
         #[cfg(feature = "threads")]
         let segments: Vec<[[u8; BLOCK_SIZE]; 5]> = if self.threads {
             use rayon::prelude::*;
@@ -135,14 +156,14 @@ impl Encoder {
         };
         #[cfg(not(feature = "threads"))]
         let segments: Vec<[[u8; BLOCK_SIZE]; 5]> = jobs.iter().map(run).collect();
-        for (&(s, k), blocks) in jobs.iter().zip(&segments) {
+        for (&(c, s, k), blocks) in jobs.iter().zip(&segments) {
             for (m, b) in blocks.iter().enumerate() {
                 let n = k * 5 + m;
-                let at = s * SEQUENCE_SIZE + (6 + (k / 3) * 16 + 1 + (k % 3) * 5 + m) * BLOCK_SIZE;
+                let at = (c * seqs + s) * SEQUENCE_SIZE + (6 + (k / 3) * 16 + 1 + (k % 3) * 5 + m) * BLOCK_SIZE;
                 if let Some(dst) = frame.get_mut(at..at + BLOCK_SIZE) {
                     dst.copy_from_slice(b);
                     dst[0] = (sct::VIDEO << 5) | 0x1f;
-                    dst[1] = ((s as u8) << 4) | 0x07;
+                    dst[1] = dif_id1(s, c);
                     dst[2] = n as u8;
                 }
             }
@@ -160,9 +181,9 @@ impl Encoder {
         let half = seqs / 2;
         let fifty = cfg.system == System::Lines625;
         let apt = cfg.apt();
-        let id = |frame: &mut [u8], at: usize, s: usize, kind: u8, n: u8| {
+        let id = |frame: &mut [u8], at: usize, id1: u8, kind: u8, n: u8| {
             if let Some(b) = frame.get_mut(at..at + 3) {
-                b.copy_from_slice(&[(kind << 5) | 0x1f, ((s as u8) << 4) | 0x07, n]);
+                b.copy_from_slice(&[(kind << 5) | 0x1f, id1, n]);
             }
         };
         let put = |frame: &mut [u8], at: usize, bytes: &[u8]| {
@@ -170,42 +191,53 @@ impl Encoder {
                 d.copy_from_slice(bytes);
             }
         };
-        let source = [0x60, 0xff, 0xff, 0xc0 | (u8::from(fifty) << 5), 0xff];
+        let source = [0x60, 0xff, 0xff, 0xc0 | (u8::from(fifty) << 5) | cfg.stype(), 0xff];
         let disp = if cfg.aspect == Aspect::Ratio16x9 { 2 } else { 0 };
         let control = [0x61, 0x3f, 0xc8 | disp, 0xfc, 0xff];
-        for s in 0..seqs {
-            let base = s * SEQUENCE_SIZE;
-            // header
-            id(frame, base, s, sct::HEADER, 0);
-            put(frame, base + 3, &[(u8::from(fifty) << 7) | 0x3f, 0xf8 | apt, 0x78 | apt, 0x78 | apt, 0x78 | apt]);
-            // subcode: six sync blocks each, time code in sync blocks 0 and 3
-            for b in 0..2 {
-                let at = base + (1 + b) * BLOCK_SIZE;
-                id(frame, at, s, sct::SUBCODE, b as u8);
-                for k in 0..6 {
-                    let syb = (b * 6 + k) as u8;
-                    let fr = u8::from(s >= half);
-                    put(frame, at + 3 + 8 * k, &[(fr << 7) | (apt << 4) | 0x0f, 0xf0 | syb, 0xff]);
+        for c in 0..cfg.channels() {
+            for s in 0..seqs {
+                let base = (c * seqs + s) * SEQUENCE_SIZE;
+                let id1 = dif_id1(s, c);
+                // header
+                id(frame, base, id1, sct::HEADER, 0);
+                put(frame, base + 3, &[(u8::from(fifty) << 7) | 0x3f, 0xf8 | apt, 0x78 | apt, 0x78 | apt, 0x78 | apt]);
+                // subcode: six sync blocks each, time code in sync blocks 0 and 3
+                for b in 0..2 {
+                    let at = base + (1 + b) * BLOCK_SIZE;
+                    id(frame, at, id1, sct::SUBCODE, b as u8);
+                    for k in 0..6 {
+                        let syb = (b * 6 + k) as u8;
+                        let fr = u8::from(s >= half);
+                        put(frame, at + 3 + 8 * k, &[(fr << 7) | (apt << 4) | 0x0f, 0xf0 | syb, 0xff]);
+                    }
                 }
-            }
-            // VAUX: source and source control packs in the first and third block
-            for b in 0..3 {
-                let at = base + (3 + b) * BLOCK_SIZE;
-                id(frame, at, s, sct::VAUX, b as u8);
-                if b == 0 {
-                    put(frame, at + 3, &source);
-                    put(frame, at + 8, &control);
+                // VAUX: source and source control packs in the first and third block
+                for b in 0..3 {
+                    let at = base + (3 + b) * BLOCK_SIZE;
+                    id(frame, at, id1, sct::VAUX, b as u8);
+                    if b == 0 {
+                        put(frame, at + 3, &source);
+                        put(frame, at + 8, &control);
+                    }
+                    if b == 2 {
+                        put(frame, at + 3 + 5 * 9, &source);
+                        put(frame, at + 3 + 5 * 10, &control);
+                    }
                 }
-                if b == 2 {
-                    put(frame, at + 3 + 5 * 9, &source);
-                    put(frame, at + 3 + 5 * 10, &control);
+                if cfg.channels() > 1 {
+                    // no sound yet: audio blocks with their IDs and unused data
+                    for b in 0..9 {
+                        id(frame, base + (6 + b * 16) * BLOCK_SIZE, id1, sct::AUDIO, b as u8);
+                    }
                 }
             }
         }
         if let Some(tc) = input.timecode {
             put_timecode(frame, cfg.system, tc);
         }
-        put_audio(frame, cfg.system, samples, input.audio.unwrap_or([&[], &[]]));
+        if cfg.channels() == 1 {
+            put_audio(frame, cfg.system, samples, input.audio.unwrap_or([&[], &[]]));
+        }
     }
 }
 
@@ -213,7 +245,8 @@ impl Encoder {
 /// both subcode blocks in every sequence): a container that knows the start time code (a raw
 /// `.dv` file) fills it in after encoding.
 pub fn put_timecode(frame: &mut [u8], system: System, tc: Timecode) {
-    let seqs = if system == System::Lines625 { 12 } else { 10 };
+    let _ = system;
+    let seqs = frame.len() / SEQUENCE_SIZE;
     let pack = timecode_pack(tc);
     for s in 0..seqs {
         for b in 0..2 {
@@ -464,14 +497,40 @@ fn total(mbs: &[[Bits; 6]]) -> usize {
     mbs.iter().flat_map(|m| m.iter()).map(|b| b.0.len()).sum()
 }
 
-fn encode_segment(pic: &Planes<'_>, seqs: usize, seq: usize, k: usize) -> [[u8; BLOCK_SIZE]; 5] {
-    let mut mbs: Vec<[Coded; 6]> = (0..5)
+fn encode_segment(pic: &Planes<'_>, seqs: usize, chan: usize, seq: usize, k: usize) -> [[u8; BLOCK_SIZE]; 5] {
+    let mbs: Vec<[Coded; 6]> = (0..5)
         .map(|m| {
-            let (x, y, shape) = layout::place(pic.chroma, seqs, seq, k, m);
-            let px = fetch(pic, x, y, shape);
-            std::array::from_fn(|i| transform(&px[i]))
+            let px = if pic.chroma == ChromaFormat::Yuv422 {
+                let (x, y) = crate::pro::sd422_position(seqs, chan, seq, k, m);
+                fetch422(pic, x * 8, y * 8)
+            } else {
+                let (x, y, shape) = layout::place(pic.chroma, seqs, seq, k, m);
+                fetch(pic, x, y, shape)
+            };
+            std::array::from_fn(|i| if pic.chroma == ChromaFormat::Yuv422 && matches!(i, 1 | 3) { dummy() } else { transform(&px[i]) })
         })
         .collect();
+    fit_segment(mbs)
+}
+
+/// The unused luma slots of a DVCPRO 50 macroblock: DC at its lowest, no coefficients.
+fn dummy() -> Coded {
+    Coded { dc: -256, mode248: false, class: 0, zz: [0.0; 64] }
+}
+
+/// The six block slots of a DVCPRO 50 macroblock (16x8 pixels at luma (`x`, `y`)): Y0, unused,
+/// Y1, unused, Cr, Cb.
+fn fetch422(p: &Planes<'_>, x: usize, y: usize) -> [[u8; 64]; 6] {
+    let mut b = [[128u8; 64]; 6];
+    get(p.y, p.w, x, y, 8, 8, &mut b[0], 0);
+    get(p.y, p.w, x + 8, y, 8, 8, &mut b[2], 0);
+    get(p.cr, p.cw, x / 2, y, 8, 8, &mut b[4], 0);
+    get(p.cb, p.cw, x / 2, y, 8, 8, &mut b[5], 0);
+    b
+}
+
+/// Quantise the five macroblocks of a segment to fit and lay them out in five DIF blocks.
+fn fit_segment(mut mbs: Vec<[Coded; 6]>) -> [[u8; BLOCK_SIZE]; 5] {
     // the finest common QNO that fits, then finer QNOs for single macroblocks while it still fits
     let mut qno = [0u8; 5];
     let mut coded: Vec<[Bits; 6]> = Vec::new();
@@ -699,6 +758,24 @@ mod tests {
     }
 
     #[test]
+    fn dvcpro50_round_trip_through_the_decoder() {
+        for system in [System::Lines525, System::Lines625] {
+            let cfg = EncoderConfig { system, format: Format::Dvcpro50, aspect: Aspect::Ratio16x9 };
+            let (y, cb, cr) = picture(&cfg, 11);
+            let tc = Timecode { hours: 1, minutes: 2, seconds: 3, frames: 4, drop_frame: system == System::Lines525 };
+            let frame = Encoder::new(cfg).unwrap().encode(&EncoderInput { y: &y, cb: &cb, cr: &cr, audio: None, timecode: Some(tc) }).unwrap();
+            assert_eq!(frame.len(), cfg.frame_size());
+            assert_eq!(frame.len(), if system == System::Lines525 { 240_000 } else { 288_000 });
+            let pic = Decoder::new().decode(&frame).unwrap();
+            assert_eq!((pic.profile.format, pic.profile.chroma, pic.profile.aspect), (Format::Dvcpro50, ChromaFormat::Yuv422, Aspect::Ratio16x9));
+            assert_eq!((pic.errors, pic.concealed), (0, 0), "{system:?}");
+            let (py, pcb, pcr) = (psnr(&y, &pic.y), psnr(&cb, &pic.cb), psnr(&cr, &pic.cr));
+            assert!(py > 42.0 && pcb > 42.0 && pcr > 42.0, "{system:?}: PSNR {py:.1} / {pcb:.1} / {pcr:.1}");
+            assert_eq!(timecode(&frame), Some(tc));
+        }
+    }
+
+    #[test]
     fn ntsc_audio_follows_the_five_frame_cycle() {
         let cfg = EncoderConfig { system: System::Lines525, format: Format::Dv25, aspect: Aspect::Ratio4x3 };
         let (y, cb, cr) = picture(&cfg, 1);
@@ -733,6 +810,6 @@ mod tests {
         let cfg = EncoderConfig { system: System::Lines525, format: Format::Dvcpro25, aspect: Aspect::Ratio4x3 };
         let mut enc = Encoder::new(cfg).unwrap();
         assert!(enc.encode(&EncoderInput { y: &[], cb: &[], cr: &[], audio: None, timecode: None }).is_err());
-        assert!(Encoder::new(EncoderConfig { format: Format::Dvcpro50, ..cfg }).is_err());
+        assert!(Encoder::new(EncoderConfig { format: Format::DvcproHd, ..cfg }).is_err());
     }
 }

@@ -673,6 +673,100 @@ fn mutated_documents_never_panic() {
     }
 }
 
+/// Imports `bytes`, and when that works exports the result again: neither may panic (OTIO-3.2).
+fn import_and_export_survive(bytes: &[u8], what: &str) {
+    let Ok((imp, _)) = import(bytes, Format::Otio, None) else { return };
+    for seq in &imp.sequences {
+        let _ = cfa4_interchange::export(&imp.project, *seq, Format::Otio, &ExportOptions::default());
+    }
+    let _ = what;
+}
+
+/// OTIO-3.2 (H8): zero, negative, huge, tiny and fractional `rate` / `value` numbers in every place a
+/// RationalTime is read end in `Ok` or `Err` and survive an export, never a panic or an overflow.
+#[test]
+fn extreme_rates_and_values_never_panic() {
+    let nums = [
+        "0",
+        "-0.0",
+        "-24",
+        "1",
+        "24",
+        "29.97",
+        "1e-300",
+        "5e-324",
+        "1e-9",
+        "1e15",
+        "9e15",
+        "9.1e15",
+        "1e18",
+        "1e19",
+        "1e308",
+        "-1e308",
+        "1.7976931348623157e308",
+    ];
+    for rate in nums {
+        for value in nums {
+            let t = |r: &str, v: &str| format!(r#"{{"OTIO_SCHEMA": "RationalTime.1", "rate": {r}, "value": {v}}}"#);
+            let range = |r: &str, a: &str, b: &str| format!(r#"{{"OTIO_SCHEMA": "TimeRange.1", "start_time": {}, "duration": {}}}"#, t(r, a), t(r, b));
+            let hostile = range(rate, value, value);
+            let normal = range("24", "0", "48");
+            let doc = format!(
+                r#"{{"OTIO_SCHEMA": "Timeline.1", "name": "x", "global_start_time": {gst}, "tracks": {{"OTIO_SCHEMA": "Stack.1", "children": [
+                  {{"OTIO_SCHEMA": "Track.1", "kind": "Video", "children": [
+                    {{"OTIO_SCHEMA": "Clip.2", "name": "a", "source_range": {hostile},
+                      "media_references": {{"DEFAULT_MEDIA": {{"OTIO_SCHEMA": "ExternalReference.1", "target_url": "a.mov", "available_range": {hostile}}}}},
+                      "active_media_reference_key": "DEFAULT_MEDIA",
+                      "markers": [{{"OTIO_SCHEMA": "Marker.2", "name": "m", "color": "RED", "marked_range": {hostile}}}]}},
+                    {{"OTIO_SCHEMA": "Transition.1", "transition_type": "SMPTE_Dissolve", "in_offset": {tv}, "out_offset": {tv}}},
+                    {{"OTIO_SCHEMA": "Gap.1", "source_range": {hostile}}},
+                    {{"OTIO_SCHEMA": "Clip.2", "name": "b", "source_range": {normal},
+                      "media_references": {{"DEFAULT_MEDIA": {{"OTIO_SCHEMA": "ExternalReference.1", "target_url": "b.mov", "available_range": {normal}}}}},
+                      "active_media_reference_key": "DEFAULT_MEDIA"}}
+                  ]}}
+                ]}}}}"#,
+                gst = t(rate, value),
+                tv = t(rate, value),
+            );
+            import_and_export_survive(doc.as_bytes(), &format!("rate {rate}, value {value}"));
+        }
+    }
+}
+
+/// OTIO-3.2 (H8): `NaN` and `Infinity` are not JSON; the import refuses them with an error.
+#[test]
+fn nan_and_infinity_are_refused_not_panicked() {
+    for bad in ["NaN", "Infinity", "-Infinity"] {
+        let doc = format!(
+            r#"{{"OTIO_SCHEMA": "Timeline.1", "global_start_time": {{"OTIO_SCHEMA": "RationalTime.1", "rate": {bad}, "value": {bad}}}, "tracks": {{"OTIO_SCHEMA": "Stack.1", "children": []}}}}"#
+        );
+        import_and_export_survive(doc.as_bytes(), bad);
+    }
+}
+
+/// OTIO-3.2 (H8): deeply nested stacks and tracks give an error or a report, never a stack overflow.
+#[test]
+fn deep_nesting_never_overflows_the_stack() {
+    for depth in [1, 10, 60, 120, 127, 128, 129, 500, 5000, 100_000] {
+        let mut text = String::from(r#"{"OTIO_SCHEMA": "Timeline.1", "name": "deep", "tracks": "#);
+        let open = r#"{"OTIO_SCHEMA": "Stack.1", "children": [{"OTIO_SCHEMA": "Track.1", "kind": "Video", "children": ["#;
+        let close = "]}]}";
+        let leaf = r#"{"OTIO_SCHEMA": "Clip.2", "name": "c", "source_range": {"OTIO_SCHEMA": "TimeRange.1", "start_time": {"OTIO_SCHEMA": "RationalTime.1", "rate": 24, "value": 0}, "duration": {"OTIO_SCHEMA": "RationalTime.1", "rate": 24, "value": 24}}, "media_references": {"DEFAULT_MEDIA": {"OTIO_SCHEMA": "MissingReference.1"}}, "active_media_reference_key": "DEFAULT_MEDIA"}"#;
+        for _ in 0..depth {
+            text.push_str(open);
+        }
+        text.push_str(leaf);
+        for _ in 0..depth {
+            text.push_str(close);
+        }
+        text.push('}');
+        // Run on a small stack: a recursion that is not bounded would overflow here first.
+        let bytes = text.into_bytes();
+        let h = std::thread::Builder::new().stack_size(512 * 1024).spawn(move || import_and_export_survive(&bytes, "deep")).unwrap();
+        h.join().unwrap_or_else(|_| panic!("depth {depth} panicked"));
+    }
+}
+
 /// OTIO-2.6 (H7): a transition another program wrote that CFA4 has no match for keeps its name,
 /// type and foreign metadata, also after a second trip through CFA4.
 #[test]

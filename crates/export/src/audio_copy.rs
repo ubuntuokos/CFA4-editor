@@ -21,10 +21,15 @@
 //!   up to [`TRUEHD_MAX_RESTART_DISTANCE`] access units back. The edit list hides what is copied
 //!   before the cut. Every copied packet is indexed before anything is written: a torn frame, a
 //!   configuration change or a TrueHD copy that does not start at a major sync stops the export.
-//! - **Other audio codecs** (MP3, Opus, ALAC…), tracks with several sample entries in the cut,
-//!   and PCM whose timescale is not its sample rate are not copied: they are named in
-//!   [`AudioPlan::dropped`] with the reason, and the caller shows that before writing (nothing is
-//!   dropped silently).
+//! - **MP3 / MP2, Opus, FLAC and ALAC** (K15 of `CFA4-LOSSLESS-MEDIA-TOOLS-001`): copied whole too.
+//!   FLAC and ALAC frames decode on their own (no pre-roll). Opus needs 80 ms of earlier packets
+//!   (RFC 7845 §4.5), which the edit list hides. MPEG audio layer II needs one frame before the
+//!   cut; layer III also needs the bit reservoir: the copy starts at the frame from which the
+//!   `main_data_begin` back-pointers of the first two frames of the cut (and of the one before
+//!   it, for the overlap) are satisfied.
+//! - **Other audio codecs**, tracks with several sample entries in the cut, and PCM whose
+//!   timescale is not its sample rate are not copied: they are named in [`AudioPlan::dropped`]
+//!   with the reason, and the caller shows that before writing (nothing is dropped silently).
 
 use cfa4_isobmff::{Brand, ByteSource, CodecConfig, Edit, Mp4File, Mp4Writer, SampleEntry, Track, TrackConfig, TrackKind, WriteSample, WriterOptions};
 use cfa4_smart_edit::audio_index::{AudioCodec, index_audio};
@@ -57,7 +62,7 @@ pub struct AudioTrackCopy {
     /// Index into the source's [`Mp4File::tracks`].
     pub track: usize,
     pub track_id: u32,
-    /// `aac`, `pcm`, `ac3`, `eac3`, `dts` or `truehd`.
+    /// `aac`, `pcm`, `ac3`, `eac3`, `dts`, `truehd`, `mp3`, `opus`, `flac` or `alac`.
     pub codec: String,
     /// The source samples read, in decode order (AAC: with the pre-roll packet).
     pub first: usize,
@@ -173,6 +178,10 @@ fn plan_track<S: ByteSource + ?Sized>(file: &Mp4File, bytes: &S, index: usize, t
             "pcm"
         }
         Some(c) if bitstream_codec(c).is_some() => bitstream_codec(c).map_or("", AudioCodec::name),
+        Some(CodecConfig::Mp3) => "mp3",
+        Some(CodecConfig::Opus(_)) => "opus",
+        Some(CodecConfig::Flac(_)) => "flac",
+        Some(CodecConfig::Alac { .. }) => "alac",
         Some(other) => return Err(not_copied(track, format!("{} audio is not copied yet", codec_name(other)))),
         None => return Err(not_copied(track, "the track has no sample entry")),
     };
@@ -197,6 +206,10 @@ fn plan_track<S: ByteSource + ?Sized>(file: &Mp4File, bytes: &S, index: usize, t
     let first = match codec {
         "pcm" => s,
         "truehd" => truehd_restart(file, bytes, index, track, s)?,
+        // every FLAC and ALAC frame decodes on its own
+        "flac" | "alac" => s,
+        "opus" => opus_preroll(track, s),
+        "mp3" => mpeg_audio_start(file, bytes, index, track, s)?,
         _ => s.saturating_sub(1),
     };
     let entry = samples.get(first).map(|x| x.description_index);
@@ -240,6 +253,88 @@ fn truehd_restart<S: ByteSource + ?Sized>(file: &Mp4File, bytes: &S, index: usiz
     let last = ix.units.len().checked_sub(1).ok_or_else(|| no_restart(track))?;
     let entry = ix.entry_at_or_before(last).ok_or_else(|| no_restart(track))?;
     Ok(from + start + entry)
+}
+
+/// Opus decoder convergence time before the first sample to present: 80 ms (RFC 7845 §4.5).
+const OPUS_PREROLL_MS: u64 = 80;
+
+/// The first Opus packet to copy for a cut starting in packet `s`: enough packets before it to
+/// cover [`OPUS_PREROLL_MS`], so that the decoder has converged when the cut starts.
+fn opus_preroll(track: &Track, s: usize) -> usize {
+    let need = u64::from(track.timescale) * OPUS_PREROLL_MS / 1000;
+    let mut first = s;
+    let mut have = 0u64;
+    while have < need && first > 0 {
+        first -= 1;
+        have += track.samples.get(first).map_or(0, |x| u64::from(x.duration));
+    }
+    first
+}
+
+/// What the header of one MPEG audio frame says about its bit reservoir.
+struct MpegFrame {
+    layer3: bool,
+    /// Bytes of main data the frame carries itself (its size less header, CRC and side information).
+    capacity: usize,
+    /// Bytes of main data that are in earlier frames (`main_data_begin`).
+    back: usize,
+}
+
+fn mpeg_frame(data: &[u8]) -> Option<MpegFrame> {
+    let (h0, h1, h3) = (*data.first()?, *data.get(1)?, *data.get(3)?);
+    if h0 != 0xFF || h1 & 0xE0 != 0xE0 {
+        return None;
+    }
+    let version = (h1 >> 3) & 3; // 3 = MPEG-1, 2 = MPEG-2, 0 = MPEG-2.5
+    let layer = (h1 >> 1) & 3; // 1 = III, 2 = II, 3 = I
+    if version == 1 || layer == 0 {
+        return None;
+    }
+    if layer != 1 {
+        return Some(MpegFrame { layer3: false, capacity: 0, back: 0 });
+    }
+    let mono = (h3 >> 6) == 3;
+    let mpeg1 = version == 3;
+    let side = match (mpeg1, mono) {
+        (true, true) => 17,
+        (true, false) => 32,
+        (false, true) => 9,
+        (false, false) => 17,
+    };
+    let crc = if h1 & 1 == 0 { 2 } else { 0 };
+    let capacity = data.len().checked_sub(4 + crc + side)?;
+    let at = 4 + crc;
+    let back = if mpeg1 { (usize::from(*data.get(at)?) << 1) | usize::from(*data.get(at + 1)? >> 7) } else { usize::from(*data.get(at)?) };
+    Some(MpegFrame { layer3: true, capacity, back })
+}
+
+/// The first MPEG audio frame to copy for a cut starting in frame `s`. Layer I and II need the
+/// frame before (the polyphase filter overlaps). Layer III also keeps part of a frame's main data
+/// in the frames before it (the bit reservoir): the copy starts early enough that the frame
+/// before the cut, which supplies the overlap, and the first frame of the cut both find their
+/// data.
+fn mpeg_audio_start<S: ByteSource + ?Sized>(file: &Mp4File, bytes: &S, index: usize, track: &Track, s: usize) -> Result<usize, AudioDrop> {
+    let read = |d: usize| {
+        let data = file.read_sample(bytes, index, d).map_err(|e| not_copied(track, format!("the MP3 audio cannot be read ({e})")))?;
+        mpeg_frame(&data).ok_or_else(|| not_copied(track, format!("MP3 frame {d} has no valid header")))
+    };
+    let before = s.saturating_sub(1);
+    let mut first = before;
+    let targets: &[usize] = if s == 0 { &[0] } else { &[before, s] };
+    for &t in targets {
+        let f = read(t)?;
+        if !f.layer3 {
+            return Ok(before);
+        }
+        let mut have = 0usize;
+        let mut j = t;
+        while have < f.back && j > 0 {
+            j -= 1;
+            have += read(j)?.capacity;
+        }
+        first = first.min(j);
+    }
+    Ok(first)
 }
 
 fn no_restart(track: &Track) -> AudioDrop {
@@ -452,12 +547,18 @@ fn audio_samples<S: ByteSource + ?Sized>(source: &Mp4File, bytes: &S, t: &AudioT
                 return Err(stale(t.last));
             }
         }
-        (None, Some(c)) if matches!(c, CodecConfig::Aac(_)) || bitstream_codec(c).is_some() => {
+        (None, Some(c))
+            if matches!(c, CodecConfig::Aac(_) | CodecConfig::Mp3 | CodecConfig::Opus(_) | CodecConfig::Flac(_) | CodecConfig::Alac { .. })
+                || bitstream_codec(c).is_some() =>
+        {
             for d in t.first..=t.last {
                 let s = track.samples.get(d).ok_or_else(|| stale(d))?;
                 let data = source.read_sample(bytes, t.track, d).map_err(io)?;
-                if data.len() as u64 != u64::from(s.size) {
+                if data.len() as u64 != u64::from(s.size) || data.is_empty() {
                     return Err(stale(d));
+                }
+                if matches!(c, CodecConfig::Mp3) && mpeg_frame(&data).is_none() {
+                    return Err(SmartCutError::Incompatible { detail: format!("audio track {} (mp3): frame {d} has no valid header", t.track_id) });
                 }
                 out.push((data, i128::from(s.dts), s.duration));
             }

@@ -88,7 +88,19 @@ fn vts_attributes(spec: &TitleSetSpec) -> Vec<u8> {
     for (i, a) in spec.audio.iter().take(8).enumerate() {
         b[0x104 + 8 * i..0x10C + 8 * i].copy_from_slice(&audio_attr(a));
     }
+    // IFO 0x254: number of subpicture streams; 0x256: their attributes (6 bytes each)
+    put16(&mut b, 0x154, spec.subtitles.len().min(32) as u16);
+    for (i, lang) in spec.subtitles.iter().take(32).enumerate() {
+        b[0x156 + 6 * i..0x15C + 6 * i].copy_from_slice(&subpicture_attr(*lang));
+    }
     b
+}
+
+/// One subpicture attribute (6 bytes): 2-bit run-length coding, the language when there is one,
+/// "normal captions" as the extension.
+fn subpicture_attr(lang: [u8; 2]) -> [u8; 6] {
+    let has_lang = lang != [0, 0];
+    [u8::from(has_lang), 0, lang[0], lang[1], 0, 1]
 }
 
 /// BCD playback time hh:mm:ss:ff with the frame rate in the top two bits of the frame byte.
@@ -107,6 +119,12 @@ fn pgc(spec: &TitleSetSpec, scan_vobus: &[Vobu], cells: &[Range<usize>], vob_id:
     for (i, _) in spec.audio.iter().take(8).enumerate() {
         // stream available, sub-stream (or stream) number
         p[0x0C + 2 * i] = 0x80 | i as u8;
+    }
+    // subpicture streams: available, stream number for 4:3, wide, letterbox and pan-scan
+    for i in 0..spec.subtitles.len().min(32) {
+        let n = i as u32;
+        let w = 0x8000_0000 | n << 24 | n << 16 | n << 8 | n;
+        p[0x1C + 4 * i..0x20 + 4 * i].copy_from_slice(&w.to_be_bytes());
     }
     // palette: 16 greys (0, Y, Cr, Cb)
     for i in 0..16usize {
@@ -498,7 +516,7 @@ mod tests {
         };
         // three cells; the second one continues the clock, the third one jumps
         let vobus = [vobu(0, 100, 90_000, 135_000), vobu(100, 200, 135_000, 180_000), vobu(200, 300, 900_000, 945_000)];
-        let spec = TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), chapters: vec![0] };
+        let spec = TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0] };
         let p = pgc(&spec, &vobus, &[0..1, 1..2, 2..3], 1, None);
         let cp = usize::from(u16::from_be_bytes([p[0xE8], p[0xE9]]));
         let category: Vec<u8> = (0..3).map(|c| p[cp + 24 * c]).collect();

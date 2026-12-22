@@ -177,6 +177,8 @@ pub struct Preferences {
     pub labels: settings::LabelPrefs,
     pub locations: settings::LocationsPrefs,
     pub external_programs: settings::ExternalProgramsPrefs,
+    /// Settings ▸ System ▸ Logs and Diagnostics (CFA4-SETTINGS-PAGES-001 §8, P7).
+    pub diagnostics: settings::DiagnosticsPrefs,
     /// Kill switches of the external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001 §5.4).
     pub external: crate::external_prefs::ExternalPrefs,
     pub media: MediaPrefs,
@@ -227,6 +229,7 @@ impl Default for Preferences {
             labels: Default::default(),
             locations: Default::default(),
             external_programs: Default::default(),
+            diagnostics: Default::default(),
             external: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),

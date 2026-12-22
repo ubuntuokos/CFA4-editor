@@ -36,6 +36,45 @@ impl SetId {
 pub struct Binaural {
     pub set: SetId,
     pub config: MonitorConfig,
+    /// Which objects are heard (B-08): only the monitor, never the program.
+    pub objects: ObjectMix,
+}
+
+/// Solo and mute of the objects of the object view (`monitor.objects: {solo?, mute?}`).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ObjectMix {
+    /// Only this object is heard.
+    pub solo: Option<usize>,
+    /// These objects are silent.
+    pub mute: Vec<usize>,
+}
+
+impl ObjectMix {
+    /// Whether object `i` is heard.
+    pub fn audible(&self, i: usize) -> bool {
+        self.solo.map_or(!self.mute.contains(&i), |s| s == i)
+    }
+}
+
+/// The most objects a mix names (the scene's limit).
+const MAX_MIX: usize = 128;
+
+fn object_mix(m: &Value) -> Result<ObjectMix, String> {
+    let Some(o) = m.get("objects").filter(|v| !v.is_null()) else { return Ok(ObjectMix::default()) };
+    let index = |v: &Value| v.as_u64().and_then(|n| usize::try_from(n).ok()).filter(|&n| n < MAX_MIX);
+    let solo = match o.get("solo") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(index(v).ok_or("`monitor.objects.solo` must be an object number")?),
+    };
+    let mute = match o.get("mute") {
+        None | Some(Value::Null) => Vec::new(),
+        Some(v) => v
+            .as_array()
+            .filter(|a| a.len() <= MAX_MIX)
+            .and_then(|a| a.iter().map(index).collect::<Option<Vec<_>>>())
+            .ok_or("`monitor.objects.mute` must be a list of object numbers")?,
+    };
+    Ok(ObjectMix { solo, mute })
 }
 
 /// Reads `monitor: {mode: "speakers" | "binaural", hrtf?, room?, lfe_db?}`; `None` for the
@@ -68,7 +107,7 @@ pub fn parse(p: &Value) -> Result<Option<Binaural>, String> {
     };
     let defaults = MonitorConfig::default();
     let config = MonitorConfig { room: number("room", defaults.room, 0.0, 1.0)?, lfe_db: number("lfe_db", defaults.lfe_db, -30.0, 0.0)? };
-    Ok(Some(Binaural { set, config }))
+    Ok(Some(Binaural { set, config, objects: object_mix(m)? }))
 }
 
 /// A set being made, made, or refused.
@@ -220,13 +259,24 @@ pub fn render_objects(media: u64, rate: u32, start: i64, frames: usize, source: 
             *slot = Some((media, b.set.clone(), b.config, ObjectMonitor::new(set.clone(), b.config).ok()?));
         }
         let (.., monitor) = slot.as_mut()?;
-        let inputs: Vec<&[f32]> = block.objects.iter().map(Vec::as_slice).collect();
+        // a muted object (or every one but the solo) plays silence: this monitor only
+        let silence = vec![0.0_f32; block.objects.first().map_or(0, Vec::len)];
+        let inputs: Vec<&[f32]> = block.objects.iter().enumerate().map(|(i, o)| if b.objects.audible(i) { o.as_slice() } else { silence.as_slice() }).collect();
         let mut ears = [vec![0.0_f32; frames], vec![0.0_f32; frames]];
         let [l, r] = &mut ears;
         monitor.process(start, &inputs, &block.current, &block.events, l, r);
+        let positions: Vec<Value> = cfa4_hrtf::atmos::object_directions(&block.current)
+            .iter()
+            .map(|d| {
+                json!({
+                    "object": d.object, "bed": d.bed, "azimuth": d.azimuth, "elevation": d.elevation, "distance": d.distance,
+                    "gain": d.gain, "audible": b.objects.audible(d.object),
+                })
+            })
+            .collect();
         let meta = json!({
             "mode": "binaural", "hrtf": b.set.name(), "set": set.name(), "room": b.config.room, "lfe_db": b.config.lfe_db,
-            "objects": block.objects.len(), "format": block.format,
+            "objects": block.objects.len(), "format": block.format, "positions": positions,
         });
         Some((ears, meta))
     })
@@ -258,8 +308,26 @@ mod tests {
     }
 
     #[test]
+    fn solo_and_mute_of_objects_are_checked_and_applied() {
+        let b = parse(&json!({"monitor": {"mode": "binaural", "objects": {"solo": 3}}})).expect("ok").expect("some");
+        assert!(b.objects.audible(3) && !b.objects.audible(2));
+        let b = parse(&json!({"monitor": {"mode": "binaural", "objects": {"mute": [1, 4]}}})).expect("ok").expect("some");
+        assert!(!b.objects.audible(1) && b.objects.audible(2) && !b.objects.audible(4));
+        let b = parse(&json!({"monitor": {"mode": "binaural"}})).expect("ok").expect("some");
+        assert!((0..8).all(|i| b.objects.audible(i)));
+        for bad in [
+            json!({"monitor": {"mode": "binaural", "objects": {"solo": -1}}}),
+            json!({"monitor": {"mode": "binaural", "objects": {"solo": 100000}}}),
+            json!({"monitor": {"mode": "binaural", "objects": {"mute": "all"}}}),
+            json!({"monitor": {"mode": "binaural", "objects": {"mute": [1, "x"]}}}),
+        ] {
+            assert!(parse(&bad).is_err(), "{bad} is refused");
+        }
+    }
+
+    #[test]
     fn a_missing_set_file_is_reported_not_fatal() {
-        let b = Binaural { set: SetId::File("/nonexistent/none.maudhrtf".into()), config: MonitorConfig::default() };
+        let b = Binaural { set: SetId::File("/nonexistent/none.maudhrtf".into()), config: MonitorConfig::default(), objects: ObjectMix::default() };
         assert!(wait_for(&b.set, 48_000, 10));
         let (ears, meta) = render("program", 48_000, 0, &[vec![0.0; 16], vec![0.0; 16]], 16, &b);
         assert!(ears.is_none());

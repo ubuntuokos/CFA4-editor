@@ -19,6 +19,7 @@ mod clpi;
 mod index;
 mod mpls;
 pub mod profile;
+mod protection;
 mod scan;
 #[cfg(test)]
 mod tests;
@@ -46,7 +47,12 @@ pub enum Error {
     Clip(String),
     #[error("{0}")]
     Spec(String),
+    /// The folder is an AACS-protected disc (`AACS` folder or `Unit_Key_RO.inf`); it is not read.
+    #[error("AACS-protected disc: it cannot be imported")]
+    AacsProtected,
 }
+
+pub use protection::{check_unprotected, is_aacs_protected};
 
 pub type Result<T> = std::result::Result<T, Error>;
 

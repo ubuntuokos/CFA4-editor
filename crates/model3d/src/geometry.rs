@@ -30,6 +30,8 @@ pub fn parse_geometry(bytes: &[u8], format: Format, base_dir: Option<&Path>, lim
         Format::Gltf | Format::Glb => gltf::parse(bytes, format, limits, Some(base_dir))?,
         Format::Obj => obj::parse(bytes, limits, true)?,
         Format::Stl => stl::parse(bytes, limits, true)?,
+        // The USD worker returns counts and bounds only, never geometry (U2): there is nothing to export from it.
+        Format::Usd => return Err(crate::invalid(format, "USD geometry is not read in this process; export from a USD asset is not available")),
     };
     Ok(SceneGeometry { scene, meshes })
 }

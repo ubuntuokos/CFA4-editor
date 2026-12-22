@@ -107,3 +107,105 @@ async fn hostile_input_is_refused_before_sql() {
     assert_eq!(count(&store, "SELECT count(*) FROM plan.plan").await, 0);
     assert_eq!(count(&store, "SELECT count(*) FROM plan.audit_event").await, 0);
 }
+
+/// A harmless assignment on one column of the table, so the statement parses and only the right can stop it.
+fn col(table: &str) -> &'static str {
+    match table {
+        "annotation" => "author_ref = author_ref",
+        "annotation_revision" => "body = body",
+        "annotation_event" => "actor_ref = actor_ref",
+        _ => "section_key = section_key",
+    }
+}
+
+const ANNOTATION_TABLES: [&str; 4] = ["annotation", "annotation_revision", "annotation_event", "annotation_link"];
+
+/// PLR-F2 WP4: annotations are append-only twice over. The trigger refuses `UPDATE`, `DELETE` and
+/// `TRUNCATE` even for the table owner, and the app role has no such right at all (Q-F2-5: the check
+/// runs as a role that is not a superuser, and it must be refused by the privilege, not by the trigger).
+#[tokio::test]
+async fn annotations_are_append_only_by_trigger_and_by_privilege() {
+    let Some((_db, store)) = setup().await else { return };
+    let done = store.plan().submit(&ctx(1), &plan(TEXT)).await.expect("submit");
+    let client = store.client().await.expect("client");
+    let ann = uuid(501);
+    let ids = (done.plan_id.as_str(), done.version_id.as_str());
+    // 1. the app role can add rows to all four tables
+    client.batch_execute("SET ROLE cfa4_app_plan").await.expect("app role");
+    let insert = format!(
+        "INSERT INTO plan.annotation (id, plan_id, version_id, section_key, type, anchor_exact, text_hash, start_offset, end_offset, author_ref) \
+         VALUES ('{ann}', '{}', '{}', 'goal', 'comment', 'ship', repeat('a', 64), 0, 4, 'user'); \
+         INSERT INTO plan.annotation_revision (annotation_id, rev_no, body, editor_ref) VALUES ('{ann}', 1, 'why?', 'user'); \
+         INSERT INTO plan.annotation_event (annotation_id, seq, event, actor_kind, actor_ref, audit_seq) VALUES ('{ann}', 1, 'opened', 'user', 'user', 1); \
+         INSERT INTO plan.annotation_link (annotation_id, to_version_id, seq, outcome, section_key, start_offset, end_offset, audit_seq) \
+         VALUES ('{ann}', '{}', 1, 'carried', 'goal', 0, 4, 1);",
+        ids.0, ids.1, ids.1
+    );
+    client.batch_execute(&insert).await.expect("the app role may insert");
+    // 2. but never change or remove them: refused by the privilege
+    for table in ANNOTATION_TABLES {
+        for sql in [
+            format!("UPDATE plan.{table} SET at_placeholder = 1").replace("at_placeholder = 1", col(table)),
+            format!("DELETE FROM plan.{table}"),
+            format!("TRUNCATE plan.{table}"),
+        ] {
+            let err = client.batch_execute(&sql).await.expect_err(&sql);
+            assert!(err.to_string().contains("db error"), "{sql}: {err}");
+            let detail = format!("{:?}", err.as_db_error().map(|e| e.message().to_owned()));
+            assert!(detail.contains("permission denied"), "{sql} must fail on the privilege: {detail}");
+        }
+    }
+    // 3. the owner is stopped by the trigger
+    client.batch_execute("RESET ROLE; SET ROLE cfa4_owner_plan").await.expect("owner role");
+    for table in ANNOTATION_TABLES {
+        for sql in [
+            format!("UPDATE plan.{table} SET at_placeholder = 1").replace("at_placeholder = 1", col(table)),
+            format!("DELETE FROM plan.{table}"),
+            format!("TRUNCATE plan.{table} CASCADE"),
+        ] {
+            let err = client.batch_execute(&sql).await.expect_err(&sql);
+            let detail = format!("{:?}", err.as_db_error().map(|e| e.message().to_owned()));
+            assert!(detail.contains("append-only"), "{sql} must fail on the trigger: {detail}");
+        }
+    }
+    // 4. the checks of the schema
+    client.batch_execute("RESET ROLE").await.expect("reset");
+    for (n, bad) in [
+        // a carried link needs its new place
+        format!("INSERT INTO plan.annotation_link (annotation_id, to_version_id, seq, outcome, audit_seq) VALUES ('{ann}', '{}', 2, 'carried', 1)", ids.1),
+        // an orphaned link has none
+        format!(
+            "INSERT INTO plan.annotation_link (annotation_id, to_version_id, seq, outcome, section_key, start_offset, end_offset, audit_seq) VALUES ('{ann}', '{}', 3, 'orphaned', 'goal', 0, 4, 1)",
+            ids.1
+        ),
+        // unknown event and unknown type
+        format!(
+            "INSERT INTO plan.annotation_event (annotation_id, seq, event, actor_kind, actor_ref, audit_seq) VALUES ('{ann}', 2, 'edited', 'user', 'user', 1)"
+        ),
+        format!(
+            "INSERT INTO plan.annotation (id, plan_id, version_id, section_key, type, anchor_exact, text_hash, start_offset, end_offset, author_ref) VALUES ('{}', '{}', '{}', 'goal', 'shout', 'x', repeat('a', 64), 0, 1, 'user')",
+            uuid(502),
+            ids.0,
+            ids.1
+        ),
+        // an empty selection
+        format!(
+            "INSERT INTO plan.annotation (id, plan_id, version_id, section_key, type, anchor_exact, text_hash, start_offset, end_offset, author_ref) VALUES ('{}', '{}', '{}', 'goal', 'comment', 'x', repeat('a', 64), 3, 3, 'user')",
+            uuid(503),
+            ids.0,
+            ids.1
+        ),
+        // a second revision with the same number
+        format!("INSERT INTO plan.annotation_revision (annotation_id, rev_no, body, editor_ref) VALUES ('{ann}', 1, 'again', 'user')"),
+    ]
+    .iter()
+    .enumerate()
+    {
+        // the message names the case by number: the statements carry ids
+        assert!(client.batch_execute(bad).await.is_err(), "schema check number {n} did not refuse the row");
+    }
+    assert_eq!(count(&store, "SELECT count(*) FROM plan.annotation").await, 1);
+    // 5. the schema now holds the six F1 tables and the four annotation tables
+    drop(client);
+    assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'plan'").await, 10);
+}

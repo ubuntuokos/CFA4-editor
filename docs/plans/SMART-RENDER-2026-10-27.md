@@ -2,11 +2,11 @@
 
 **Dátum:** 2026-10-27  
 **Státusz:** a terv tulajdonos által jóváhagyva (2026-10-27); a natív CFA4-integráció irányát a korábbi tulajdonosi döntés rögzíti  
-**Kapcsolódó tervek:** [GOP-alapú Smart Cut](GOP-SMART-CUT-2026-10-27.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md) (a végleges, egyesített terv), `CFA4-SMART-CUT-RENDER-R1.md` munkacsomag-terv (ág: `feature/native-smart-cut-render`)
+**Kapcsolódó tervek:** [GOP-alapú Smart Cut](GOP-SMART-CUT-2026-10-27.md), [CFA4-SCE-001 v1.5](CFA4-SCE-001.md) (a végleges, egyesített terv), `CFA4-SMART-CUT-RENDER-R1.md` munkacsomag-terv (ág: `feature/native-smart-cut-render`)
 
 ## Igazítás a CFA4-SCE-001 v1.5 döntéseihez (2026-10-27)
 
-A tulajdonos 2026-10-27-én véglegesítette a [CFA4-SCE-001 v1.5](CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md) tervet. Ahol ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
+A tulajdonos 2026-10-27-én véglegesítette a [CFA4-SCE-001 v1.5](CFA4-SCE-001.md) tervet. Ahol ez a dokumentum eltér tőle, a v1.5 döntései érvényesek:
 
 - **Terminológia.** A „Smart Render” mindig az idővonal-hibridet jelenti, ahogy ez a dokumentum írja. A Boundary-required szakasz neve „határ-újrakódolás”; az R1 terv `BoundaryReencode` módja ugyanezt jelenti.
 - **Egy tervtípus, egy végrehajtó.** A `SmartRenderPlan` logikai név: a megvalósításban a közös `ExportExecutionPlan`, amelynek szegmensmódjai `StrictCopy`, `CompatibleCopy`, `BoundaryReencode` és `Render`. A GOP Smart Cut ennek egyklipes esete, ugyanazzal a végrehajtóval. A tervezés a `cfa4-smart-edit` crate-ben, a végrehajtás a `cfa4-export`-ban (`smart_render/`) készül.

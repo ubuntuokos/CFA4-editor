@@ -312,6 +312,38 @@ fn text_animators_change_what_a_title_shows_over_time() {
     assert!(s.execute("graphics.textAnimator.counter", json!({"clip": clip.0, "layer": 1})).is_err());
 }
 
+/// CFA4-SHADERS-001 H6: Glitch Pop keeps the text and jolts the layer sideways while it runs.
+#[test]
+fn glitch_pop_jolts_a_title_and_settles() {
+    let (mut s, _) = session(0.0, &[5.0]);
+    let r = s.execute("graphics.newText", json!({"text": "Glitch Pop"})).unwrap();
+    let clip = ClipId(r["clip"].as_u64().unwrap());
+    let spec = crate::commands::find("graphics.textAnimator.glitchPop").unwrap();
+    assert_eq!(spec.menu, &["Graphics and Titles", "Text Animator"]);
+    assert_eq!(spec.label, "Glitch Pop");
+    assert!((spec.enabled)(&s).is_ok());
+    let at = |s: &Session, secs: f64| -> (String, f64, bool) {
+        let q = s.active_sequence().unwrap();
+        let (_, it) = q.find_item(clip).unwrap();
+        let mt = it.source_in + cfa4_time::Tick::from_seconds_f64(secs);
+        let specs = cfa4_render::graphic_clip::item_layer_specs(it, mt, (1920, 1080));
+        let l = &specs[0].1;
+        match &l.content {
+            cfa4_project::graphic::LayerContent::Text(t) => (t.text.clone(), l.transform.position.x, t.faux_italic),
+            _ => panic!("not text"),
+        }
+    };
+    let still = at(&s, 0.5);
+    s.execute("graphics.textAnimator.glitchPop", json!({"duration": 2.0})).unwrap();
+    let frames: Vec<_> = (0..24).map(|i| at(&s, f64::from(i) / 24.0)).collect();
+    assert!(frames.iter().all(|f| f.0 == "Glitch Pop"), "the text is never changed");
+    assert!(frames.iter().filter(|f| f.1 != still.1).count() > 10, "the layer jolts sideways");
+    assert!(frames.iter().any(|f| f.2), "some frames are skewed");
+    // repeatable, and still once the animation is over
+    assert_eq!(at(&s, 0.25), at(&s, 0.25));
+    assert_eq!(at(&s, 3.0), still);
+}
+
 #[test]
 fn reframe_moves_motion_positions_with_the_frame_centre() {
     let (mut s, clips) = session(0.0, &[2.0]);

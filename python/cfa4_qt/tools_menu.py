@@ -23,11 +23,14 @@ from typing import TYPE_CHECKING
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu
 
+from .adm_swap import open_adm_swap
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
+from .panels.expr_panel import open_expr
 from .panels.scene3d_panel import open_scene3d
 from .silence_dialog import open_remove_silence
+from .stream_copy_dialog import open_stream_copy
 
 if TYPE_CHECKING:
     from .main_window import MainWindow
@@ -84,6 +87,9 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
     smart_export = video.addAction(tr("Smart Export…"))
     smart_export.setObjectName("tools.video.smartExport")
     smart_export.triggered.connect(lambda _c=False: open_smart_export(win))
+    stream_copy = video.addAction(f"{tr('Stream Copy')}…")
+    stream_copy.setObjectName("tools.video.streamCopy")
+    stream_copy.triggered.connect(lambda _c=False: open_stream_copy(win, (win.source_monitor.source or {}).get("item")))
     video.addSeparator()
     gop = video.addAction(tr("Show GOP Boundaries"))
     gop.setObjectName("tools.video.showGopMarks")
@@ -112,6 +118,10 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         atrac = audio.addAction(tr("AT9/AT3 Converter…"))
         atrac.setObjectName("tools.audio.atracConverter")
         atrac.triggered.connect(lambda _c=False: open_atrac_converter(win))
+    if "audio.admSwap" in getattr(win.registry, "commands", {"audio.admSwap": None}):
+        adm = audio.addAction(tr("Swap ADM Tracks…"))
+        adm.setObjectName("tools.audio.admSwap")
+        adm.triggered.connect(lambda _c=False: open_adm_swap(win))
     if "clip.removeSilence" in getattr(win.registry, "commands", {"clip.removeSilence": None}):
         silence = audio.addAction(tr("Remove Silence…"))
         silence.setObjectName("tools.audio.removeSilence")
@@ -131,6 +141,11 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         assets3d = tools3d.addAction(tr("3D Assets…"))
         assets3d.setObjectName("tools.3d.assets")
         assets3d.triggered.connect(lambda _c=False: open_scene3d(win))
+
+    if "expr.list" in getattr(win.registry, "commands", {"expr.list": None}):
+        expressions = menu.addAction(tr("Expressions…"))
+        expressions.setObjectName("tools.expressions")
+        expressions.triggered.connect(lambda _c=False: open_expr(win))
 
     publication = menu.addMenu(tr("Publication Tools"))
     publication.setObjectName("menu.Tools.Publication")

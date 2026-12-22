@@ -21,6 +21,14 @@ fn track_mut(seq: &mut Sequence, id: TrackId) -> Result<&mut CaptionTrack> {
     Ok(t)
 }
 
+/// Refuse to touch a cue whose `edit_lock` is on (only `set_caption_meta` may turn it off).
+fn check_cue_unlocked(tr: &CaptionTrack, id: ClipId) -> Result<()> {
+    if tr.caption(id).is_some_and(|c| c.ext.edit_lock) {
+        return Err(EditError::Other("caption is edit-locked".into()));
+    }
+    Ok(())
+}
+
 fn owner(seq: &Sequence, id: ClipId) -> Result<TrackId> {
     seq.find_caption(id).map(|(t, _)| t).ok_or(EditError::NoItem(id))
 }
@@ -47,7 +55,16 @@ pub fn add_caption(seq: &mut Sequence, track: TrackId, start: Tick, duration: Ti
         return Err(EditError::TooShort);
     }
     let id = ClipId(ctx.alloc());
-    t.captions.push(Caption { id, start, duration: dur, text: text.to_string(), speaker: None, cue_id: None, settings: String::new() });
+    t.captions.push(Caption {
+        id,
+        start,
+        duration: dur,
+        text: text.to_string(),
+        speaker: None,
+        cue_id: None,
+        settings: String::new(),
+        ext: Default::default(),
+    });
     t.sort();
     Ok(id)
 }
@@ -59,6 +76,7 @@ pub fn split_caption(seq: &mut Sequence, id: ClipId, t: Tick, ctx: &mut EditCtx<
     let min = ctx.min_duration;
     let new_id = ClipId(ctx.alloc());
     let tr = track_mut(seq, tid)?;
+    check_cue_unlocked(tr, id)?;
     let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
     if t - c.start < min || c.end() - t < min {
         return Err(EditError::TooShort);
@@ -99,6 +117,9 @@ pub fn merge_captions(seq: &mut Sequence, ids: &[ClipId]) -> Result<ClipId> {
         }
     }
     let tr = track_mut(seq, tid)?;
+    for id in ids {
+        check_cue_unlocked(tr, *id)?;
+    }
     let mut idx: Vec<usize> = ids.iter().filter_map(|id| tr.captions.iter().position(|c| c.id == *id)).collect();
     idx.sort_unstable();
     idx.dedup();
@@ -121,7 +142,9 @@ pub fn merge_captions(seq: &mut Sequence, ids: &[ClipId]) -> Result<ClipId> {
 /// Change a caption's text and/or speaker.
 pub fn set_caption(seq: &mut Sequence, id: ClipId, text: Option<&str>, speaker: Option<Option<&str>>) -> Result<()> {
     let tid = owner(seq, id)?;
-    let c = track_mut(seq, tid)?.caption_mut(id).ok_or(EditError::NoItem(id))?;
+    let tr = track_mut(seq, tid)?;
+    check_cue_unlocked(tr, id)?;
+    let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
     if let Some(t) = text {
         c.text = t.replace("\r\n", "\n");
     }
@@ -131,10 +154,60 @@ pub fn set_caption(seq: &mut Sequence, id: ClipId, text: Option<&str>, speaker: 
     Ok(())
 }
 
+/// Most extreme `layer` value accepted (ASS layers are small integers; the bound keeps hostile
+/// input from producing absurd sort keys).
+pub const MAX_LAYER: i32 = 100_000;
+
+/// What [`set_caption_meta`] changes. `None` leaves a field alone; `style: Some(None)` clears the
+/// style name.
+#[derive(Default, Clone, Debug)]
+pub struct CueMeta {
+    pub style: Option<Option<String>>,
+    pub layer: Option<i32>,
+    pub review: Option<cfa4_project::ReviewState>,
+    pub edit_lock: Option<bool>,
+}
+
+/// Change a cue's style name, layer, review state and edit lock. The style must be one of the
+/// track's named styles. A locked cue accepts only an `edit_lock` change.
+pub fn set_caption_meta(seq: &mut Sequence, id: ClipId, meta: &CueMeta) -> Result<()> {
+    let tid = owner(seq, id)?;
+    let tr = track_mut(seq, tid)?;
+    let locked = tr.caption(id).ok_or(EditError::NoItem(id))?.ext.edit_lock;
+    if locked && (meta.style.is_some() || meta.layer.is_some() || meta.review.is_some()) {
+        return Err(EditError::Other("caption is edit-locked".into()));
+    }
+    if let Some(Some(name)) = &meta.style
+        && !tr.styles.iter().any(|s| &s.name == name)
+    {
+        return Err(EditError::Other(format!("no style named `{name}` on this track")));
+    }
+    if let Some(l) = meta.layer
+        && !(-MAX_LAYER..=MAX_LAYER).contains(&l)
+    {
+        return Err(EditError::Other("layer out of range".into()));
+    }
+    let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
+    if let Some(s) = &meta.style {
+        c.ext.style_name.clone_from(s);
+    }
+    if let Some(l) = meta.layer {
+        c.ext.layer = l;
+    }
+    if let Some(r) = meta.review {
+        c.ext.review = r;
+    }
+    if let Some(e) = meta.edit_lock {
+        c.ext.edit_lock = e;
+    }
+    Ok(())
+}
+
 /// Set a caption's in and out points directly (Captions panel timecode fields).
 pub fn set_caption_times(seq: &mut Sequence, id: ClipId, start: Tick, end: Tick, ctx: &EditCtx<'_>) -> Result<()> {
     let tid = owner(seq, id)?;
     let tr = track_mut(seq, tid)?;
+    check_cue_unlocked(tr, id)?;
     if end - start < ctx.min_duration || start < Tick::ZERO {
         return Err(EditError::TooShort);
     }
@@ -153,6 +226,7 @@ pub fn set_caption_times(seq: &mut Sequence, id: ClipId, start: Tick, end: Tick,
 pub fn trim_caption(seq: &mut Sequence, id: ClipId, edge: Edge, delta: Tick, ctx: &EditCtx<'_>) -> Result<Tick> {
     let tid = owner(seq, id)?;
     let tr = track_mut(seq, tid)?;
+    check_cue_unlocked(tr, id)?;
     let (prev, next) = neighbours(tr, id);
     let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
     let d = match edge {
@@ -185,6 +259,7 @@ pub fn move_captions(seq: &mut Sequence, ids: &[ClipId], delta: Tick) -> Result<
         if tr.locked {
             return Err(EditError::Locked);
         }
+        check_cue_unlocked(tr, *id)?;
         let c = tr.caption(*id).ok_or(EditError::NoItem(*id))?;
         lo = lo.max(-c.start);
         // nearest non-moving neighbours on each side
@@ -285,6 +360,9 @@ pub fn delete_captions(seq: &mut Sequence, ids: &[ClipId], ripple: bool) -> Resu
         if seq.caption_track(tid).is_some_and(|t| t.locked) {
             return Err(EditError::Locked);
         }
+        if let Some(tr) = seq.caption_track(tid) {
+            check_cue_unlocked(tr, *id)?;
+        }
     }
     for tr in seq.caption_tracks.iter_mut().filter(|t| !t.locked) {
         let mut removed: Vec<TimeRange> = tr.captions.iter().filter(|c| ids.contains(&c.id)).map(Caption::range).collect();
@@ -374,6 +452,7 @@ mod tests {
                 speaker: None,
                 cue_id: None,
                 settings: String::new(),
+                ext: Default::default(),
             });
         }
         seq.caption_tracks.push(tr);
@@ -459,6 +538,7 @@ mod tests {
             speaker: None,
             cue_id: Some("x".into()),
             settings: String::new(),
+            ext: Default::default(),
         };
         // across a's tail and all of b; then inside c (c is split around it)
         let ids = overwrite_captions(&mut seq, tid, &[copy(60, 95, "x"), copy(230, 40, "y")], &mut ctx(&mut n)).unwrap();
@@ -487,5 +567,43 @@ mod tests {
         seq.caption_track_mut(tid).unwrap().locked = true;
         assert_eq!(set_caption(&mut seq, ClipId(1000), Some("x"), None), Err(EditError::Locked));
         assert_eq!(delete_captions(&mut seq, &[ClipId(1000)], false), Err(EditError::Locked));
+    }
+
+    #[test]
+    fn cue_meta_sets_fields_and_checks_style() {
+        let (mut seq, tid) = seq_with(&[(0, 100, "a")]);
+        let id = ClipId(1000);
+        seq.caption_track_mut(tid).unwrap().styles.push(cfa4_project::NamedStyle { name: "Top".into(), style: Default::default() });
+        let meta = CueMeta { style: Some(Some("Top".into())), layer: Some(3), review: Some(cfa4_project::ReviewState::Approved), edit_lock: None };
+        set_caption_meta(&mut seq, id, &meta).unwrap();
+        let c = seq.caption_track(tid).unwrap().caption(id).unwrap();
+        assert_eq!((c.ext.style_name.as_deref(), c.ext.layer, c.ext.review), (Some("Top"), 3, cfa4_project::ReviewState::Approved));
+        let bad = CueMeta { style: Some(Some("Nope".into())), ..Default::default() };
+        assert!(set_caption_meta(&mut seq, id, &bad).is_err());
+        let far = CueMeta { layer: Some(MAX_LAYER + 1), ..Default::default() };
+        assert!(set_caption_meta(&mut seq, id, &far).is_err());
+        let clear = CueMeta { style: Some(None), ..Default::default() };
+        set_caption_meta(&mut seq, id, &clear).unwrap();
+        assert!(seq.caption_track(tid).unwrap().caption(id).unwrap().ext.style_name.is_none());
+    }
+
+    #[test]
+    fn edit_lock_blocks_every_edit_but_unlock() {
+        let (mut seq, tid) = seq_with(&[(0, 100, "a"), (100, 100, "b")]);
+        let id = ClipId(1000);
+        let lock = CueMeta { edit_lock: Some(true), ..Default::default() };
+        set_caption_meta(&mut seq, id, &lock).unwrap();
+        let mut n = 1;
+        assert!(set_caption(&mut seq, id, Some("x"), None).is_err());
+        assert!(set_caption_times(&mut seq, id, Tick(0), Tick(50), &ctx(&mut n)).is_err());
+        assert!(trim_caption(&mut seq, id, Edge::Out, Tick(-20), &ctx(&mut n)).is_err());
+        assert!(move_captions(&mut seq, &[id], Tick(5)).is_err());
+        assert!(split_caption(&mut seq, id, Tick(50), &mut ctx(&mut n)).is_err());
+        assert!(merge_captions(&mut seq, &[id, ClipId(1001)]).is_err());
+        assert!(delete_captions(&mut seq, &[id], false).is_err());
+        assert!(set_caption_meta(&mut seq, id, &CueMeta { layer: Some(1), ..Default::default() }).is_err());
+        assert_eq!(spans(&seq, tid), vec![(0, 100, "a".into()), (100, 200, "b".into())]);
+        set_caption_meta(&mut seq, id, &CueMeta { edit_lock: Some(false), ..Default::default() }).unwrap();
+        set_caption(&mut seq, id, Some("x"), None).unwrap();
     }
 }

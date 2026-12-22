@@ -713,3 +713,210 @@ A végleges cél egy natív, CFA4-be integrált DCP Validation Service, amely:
 **A terv megvalósítása kizárólag a CinemaFundArchitecture4 projektet érinti. Az upstream változatlan marad.**
 
 **Végállapot:** egyetlen CFA4-be integrált Cinema DCP Validation & Delivery alrendszer, egységes adatmodellel, GUI-val, ellenőrzőmotorral, riportálással és automatizált validációs tesztekkel.
+
+
+# 17. DCP-22/23 javaslat (jóváhagyva 2026-11-25; a tervfájlba vezetve 2026-12-12)
+
+> A DCP-22/23 javaslat eredeti, tulajdonosi jóváhagyással elfogadott szövege, változatlanul (a státusz-fejlécek kivételével). Megvalósítási állapot: DCP-22 (#1855), DCP-23 (#1863), DCP-22b DCP.AM.007 (#1888) beolvasztva.
+
+# DCP-22 javaslat: a DCP Validation ablak csomagnézetei (F19 lezárása)
+
+Állapot: **jóváhagyásra vár**. Implementáció nem indult. Ez a terv nem kerül PR-ba.
+Dátum: 2026-11-25. Alap: `main` f7b2a361.
+
+## 1. Hol tartunk
+
+A `docs/plans/DCP-VALIDATION-2026-10-27.md` §11 mind a 19 munkacsomagja (DCP-01…DCP-19) beolvasztva,
+plusz DCP-20 (#1746) és DCP-21 (#1756). A `docs/development/dcp-acceptance.md` 16 átvételi pontjából
+10 Met, 6 Partly, egyik sem Not met. A nyitott DCP-PR csak az egymástól független DCPOMATIC (#1173) projekté,
+ahhoz nem nyúlunk.
+
+Ami a terv szerint **még hiányzik**:
+
+| Hiány | Forrás | Méret | Tőlünk függ? |
+|---|---|---|---|
+| F19: DCP Browser, Package Tree, Composition Overview, Audio/Video/Subtitle részletek, Security/Certificates oldal. Ma csak Findings + Rules + Report fül van (`python/cfa4_qt/panels/dcp_validation.py`, 421 sor) | terv F19, DCP-12 "Not done" | közepes | igen |
+| Qt "Save HTML" gomb (az engine tudja: `dcp.validate.save` html) | DCP-15 "Not done" | kicsi | igen (fordítási katalógus kell) |
+| F21: javítások *alkalmazása* (ma csak javaslat: `dcp.repair.plan`) | DCP-14 "Not done" | nagy, kockázatos | tervjóváhagyás kell |
+| F15 2. fázis: KDM/XML-ellenőrzés | terv F15 | nagy | külön engedély kell |
+| Valódi dcp_inspect-paritás | DCP-17 | kicsi | nem: Ubuntu 26.04 gép kell |
+| Elveszett PKL/CPL az asset map-ban nélkül: ma nem lesz finding | DCP-20 megjegyzés | kicsi | István döntése |
+| Titkosított / több CPL / nagy DCP / jogosultság tesztek | acceptance "Not covered" | változó | részben (titkosítottat István kihagyta) |
+
+## 2. Javaslat: DCP-22 és DCP-23
+
+**Miért ez a logikus lépés:** az átvételi pont 1–2 ("önálló menüpont, a Qt6 felületről betölthető") formailag Met,
+de az F19 maga a felhasználói felület fő értéke: a hibát a csomagban kell látni, nem csak listában. Minden
+motorfunkció kész, ami a nézetekhez kell (`cfa4-dcp` olvasó, markerek, aláírás-ellenőrzés), tehát nincs
+új szabvány- vagy tartalomkockázat, és az egész visszafordítható, csak olvasó funkció. Az F21 alkalmazása
+ezzel szemben a "az eredeti DCP nem módosítható" elvet érinti, ezért külön jóváhagyott terv kell, nem ez.
+
+### DCP-22: motor, csak olvasó csomagmodell (egy PR)
+
+- Új parancs: `dcp.package.info {root}` (és `dcp.package.info` a parancslistába, automation-id, serde állapot).
+  Csak olvas, nem ír fájlt, nem módosítja a csomagot, nem futtat külső programot.
+- Válasz (JSON, séma `cfa4-dcp-package/1`): ASSETMAP/PKL/CPL fa (azonosítók, fájlméret, útvonal, melyik PKL
+  melyik asseteket sorolja fel); kompozíciók: reelek, időtartamok, képkockasebesség, markerek (a már meglévő
+  `DCP.MARK.001` adataiból); asset-tulajdonságok (kép: méret/képkockasebesség; hang: csatorna/mintavétel;
+  felirat: nyelv); biztonság: aláírás jelenléte, tanúsítványlánc szerkezete, titkosított trackek KeyId-vel
+  (kulcsanyag soha, F15 1. fázis szerint).
+- Nagy csomagon streamelt, megszakítható, a validációs jobbal azonos job-modellel.
+- Tesztek: a DCP-16 fixture-mátrix csomagján (SMPTE) és az Interop teszten; üres/sérült root hibaüzenettel.
+
+### DCP-23: Qt6 oldalak (egy PR, a DCP-22 beolvasztása után)
+
+- Új fülek a meglévő ablakban: **Package** (fa), **Composition**, **Security**, **Details** (audio/video/subtitle).
+- Findings sorra kattintva a fa a hiba pontos helyére ugrik (a finding `location` mezője alapján).
+- Qt "Save HTML…" gomb.
+- Új feliratok a fordítási katalógusban (`i18n/*.tsv`, csak saját sorok).
+- Qt tesztek a meglévő mintára; képernyőkép `cfa4-qt --smoke --screenshot` móddal.
+
+Mindkét PR: friss `main`-ből, külön ág, "Ready for review" + a leírásban "kész", nem olvasztom be. Gazda issue
+(#626 mintájára) mindkettőhöz.
+
+## 3. Mit nem tartalmaz
+
+F21 javítások alkalmazása, KDM/XML-ellenőrzés, a valódi motor-paritás futtatása, titkosított DCP-fixture.
+Ezek külön jóváhagyás után következhetnek (lásd 4.).
+
+## 4. Döntések (István)
+
+1. **Jóváhagyod a DCP-22 + DCP-23 sorrendet?** (ajánlott: igen)
+2. **Elveszett PKL/CPL** (a csomagban van, de az ASSETMAP nem sorolja fel): legyen WARNING finding?
+   Ajánlás: igen, `DCP.AM.00x` új szabályként a DCP-22 mellé külön, kis PR-ban. Ha nem, marad a dokumentált állapot.
+3. **Mi legyen a következő nagy téma a DCP-23 után?** Ajánlás: F21 (javítás alkalmazása, kizárólag jóváhagyott
+   munkapéldányon) saját tervvel, ezt a tervet is .md-ben, jóváhagyásra írnám meg.
+
+## 5. Kockázatok
+
+| Kockázat | Kezelés |
+|---|---|
+| Qt GUI tesztek nem blokkolnak a CI-ben (`docs/coordination.md` §3.4) | képernyőkép és tesztek mellékelve, nem csak "zöld" |
+| `i18n/*.tsv` közös fájl | csak saját sorok |
+| Nagy DCP, lassú fa | streamelt, megszakítható, lusta betöltés |
+| Titkosított tartalom | csak KeyId megjelenítés, kulcs sosem logba |
+
+
+# 18. DCP-F21 terv: javítások alkalmazása (jóváhagyva 2026-11-25, módosítva és jóváhagyva 2026-11-27; a tervfájlba vezetve 2026-12-12)
+
+> Az F21 terv eredeti és módosított szövege, változatlanul (a státusz-fejlécek kivételével). Az érvényes a 2026-11-27-i módosítás (másolat + napló + újraexport); az eredeti §2–3 (`dcp.repair.apply`) szándékosan nem valósult meg. Megvalósítás: DCP-24 (#1899), DCP-25 (#1903), DCP-26 (#2012).
+
+# DCP-F21 terv: javítások alkalmazása (DCP-24…)
+
+Állapot: **sorrend jóváhagyva (2026-11-25, István), a pontos-másolat szabállyal bővítve**. A DCP-24 a #1855 és a DCP-23 után indul; a munkapéldányos javítás továbbra sincs benne. Ez a terv nem kerül PR-ba.
+Dátum: 2026-11-25. Előzmény: DCP-14 (`dcp.repair.plan`, csak javaslatok), a terv §9 és F21.
+
+## 1. Alapelv (a tervből, nem változik)
+
+- Automatikus módosítás **kizárólag** a CFA4 saját projektadatain vagy egy **felhasználó által jóváhagyott
+  munkapéldányon** történhet.
+- Az eredeti DCP közvetlen módosítása **soha nem alapértelmezett**, és ebben a tervben nincs is rá út.
+- Minden javítás után új validáció fut; a javítás eredménye a jelentésben visszakereshető.
+
+## 1/b. Visszakövethető pontos példány (István 2026-11-25: mindig legyen pontos, visszakövethető példány)
+
+Minden javítás előtt, kivétel nélkül:
+- a javítás előtti állapotról **pontos másolat** készül: a projekt mentett példánya, a csomagról pedig **manifest**
+  (minden fájl útvonala, mérete és SHA-1/SHA-256 értéke), amely bizonyítja, hogy a csomag a javítás után byte-azonos;
+- a másolat és a manifest a jelentés mellé kerül (a csomagon kívül), nem íródik felül és nem törlődik automatikusan;
+- **javítási napló** (`cfa4-dcp-repair-log/1`): mikor, melyik szabály, melyik javaslat, mit változtatott, a másolat azonosítója,
+  a javítás előtti és utáni validációs jelentés azonosítója; a napló a jelentésből visszakereshető;
+- visszaállítás: a pontos másolatból a javítás előtti állapot visszaállítható (projekt: undo + a mentett példány).
+
+Ez a DCP-24 átvételi feltétele: a tesztek bizonyítják, hogy a másolat azonos az eredetivel, a napló teljes, és a
+csomag manifestje javítás előtt és után egyezik.
+
+## 2. Mit lehet ténylegesen javítani és hol
+
+A DCP-14 öt osztálya közül csak kettőnél van értelme automatikus lépésnek:
+
+| Osztály | Alkalmazható? | Hogyan |
+|---|---|---|
+| `projectMetadata` (ISDCF név, markerek) | **Igen, a CFA4 projektjén** | A javítás a *projektet* módosítja (cím, nyelv, konténer, szekvencia-marker), a DCP-t nem. Utána újraexport és validáció. |
+| `reexport` (hibás tartalom) | Nem módosítás, hanem **újraexport-javaslat** | Gomb: újrasorba állít egy exportot (`export.queue.retry`) új csomagnévvel, a régi csomag és jelentése megmarad. |
+| `userDecision` | Nem | Marad javaslat, a döntés az emberé. |
+| `externalTool` | Nem | Marad javaslat. |
+| `unsupported` | Nem | Nincs mit javítani. |
+
+Munkapéldányos javítás (a tervben "jóváhagyott munkapéldány") **nem része** ennek a tervnek: ahhoz külön döntés kell,
+hogy melyik szabály javítható egy másolaton (pl. XML-metaadat), és hogy az eredmény mennyire "DCP-t módosító".
+Javaslat: csak akkor, ha István külön kéri.
+
+## 3. Csomagok
+
+**DCP-24, motor: `dcp.repair.apply`** (egy PR)
+- Paraméter: `root`, `proposal` (index vagy szabályazonosító), `confirm: true` kötelező (nélküle csak szimuláció, `dryRun`).
+- Csak `projectMetadata` javaslatra: kiszámolja a projektváltozást, `dryRun`-ban megmutatja, megerősítéssel a szokásos
+  parancsokon át alkalmazza (undo-zható, "everything is a command"), semmit nem ír a csomagba.
+- Nem támogatott osztályra érthető hibát ad, nem csendben nem csinál semmit.
+- Tesztek: dry run nem változtat; megerősített javítás után a projekt változott és a csomag byte-azonos;
+  nem támogatott osztály elutasítva; undo visszaállít.
+
+**DCP-25, újraexport-javaslat** (egy PR)
+- `dcp.repair.reexport {root}`: új csomagnévvel sorba állít egy exportot a *jelenlegi* projektből, `dcpValidate`-tel.
+  A régi csomag és jelentése érintetlen. Teszt: a régi csomag byte-azonos, az új validált.
+
+**DCP-26, Qt** (egy PR, a DCP-23 után)
+- A Findings sor mellett "Repair…" párbeszéd: mit változtatna (dry run), megerősítés, eredmény (új validáció).
+- Új feliratok a katalógusban, csak saját sorok.
+
+## 4. Nem tartalmaz
+
+Az eredeti DCP bármilyen módosítását, titkosított/aláírt csomag javítását (az aláírás érvénytelenedne),
+tanúsítvány-/KDM-műveleteket, munkapéldányos XML-javítást.
+
+## 5. Kockázatok
+
+| Kockázat | Kezelés |
+|---|---|
+| Hibás javítás elrontja a projektet | `dryRun` alapértelmezett, megerősítés kötelező, undo |
+| A javítás "elfedi" a hibát | minden javítás után új validáció, a jelentés rögzíti a javítást |
+| Összeütközés az export projekttel | csak a meglévő parancsokat hívja, `crates/export`-hoz nem nyúl |
+
+## 6. Döntések (István)
+
+1. Jóváhagyod a DCP-24 → 25 → 26 sorrendet, **az eredeti DCP érintése nélkül**? (ajánlott: igen)
+2. Kell-e egyáltalán munkapéldányos javítás? (ajánlott: most nem)
+
+
+---
+
+# MÓDOSÍTÁS (2026-11-27): a terv §2–3 helyett, István döntése szerint ("másolat + napló + újraexport")
+
+Ok: a CFA4 exportja az FFOC/LFOC markereket és az ISDCF csomagnevet maga írja (`crates/export/src/dcp_out.rs`,
+`dcp_isdcf_name`), a projektben nincs szerkeszthető érték, amelyet a DCP.MARK.001 vagy DCP.NAME.001 figyelmeztetés miatt
+át lehetne írni. Ezért **nincs** `dcp.repair.apply` projektszerkesztéssel. Az eredeti DCP-hez továbbra sem nyúlunk.
+
+## DCP-24: pontos másolat, manifest, javítási napló (motor, egy PR)
+
+- `dcp.snapshot {root, dest}`: a csomag **byte-azonos másolata** a csomagon kívüli `dest` mappába (soha nem a csomagba),
+  mellé `manifest.json` (`cfa4-dcp-manifest/1`): minden fájl relatív útja, mérete, SHA-256 és SHA-1 értéke, mtime-ja,
+  a másolat időpontja, a CFA4 verziója. Meglévő `dest` nem íródik felül (hiba, nem csendes felülírás).
+- `dcp.manifest.verify {root, manifest}`: a csomag egyezik-e a manifesttel (fájlonként `same` / `changed` / `missing` / `extra`),
+  így bizonyítható, hogy a csomag javítás előtt és után byte-azonos.
+- Javítási napló `cfa4-dcp-repair-log/1` (csak hozzáfűzős JSON-sorok, a csomagon kívül, a jelentés mellett): időpont, szabály,
+  javaslat osztálya, művelet (`snapshot`, `reexport`), a másolat azonosítója (manifest SHA-256), a javítás előtti és utáni
+  jelentés azonosítója (jelentés SHA-256), eredmény.
+- Tesztek: a másolat a manifest szerint azonos; módosított/hiányzó/extra fájl felismerve; `dest` a csomagon belül elutasítva;
+  meglévő `dest` elutasítva; a napló hozzáfűzős és teljes; a csomag a művelet után byte-azonos.
+
+## DCP-25: újraexport új csomagnévvel (motor, egy PR, a DCP-24 után)
+
+- `dcp.repair.reexport {root, path?}`: **előbb snapshot** (DCP-24), aztán a jelenlegi projektből új export a sorba, új csomagnévvel
+  (`<név>_r2`, `_r3`, … a meglévők mellé, soha nem ugyanoda), `dcpValidate`-tel; a régi csomag és jelentése érintetlen.
+  A napló rögzíti a régi és az új csomagot és jelentést. Ha nincs megnyitott projekt, érthető hibát ad.
+- Tesztek: a régi csomag byte-azonos (manifest), az új validált és új nevű, a napló két bejegyzése.
+
+## DCP-26 (Qt) 
+"Repair…" párbeszéd a Findings fülön: snapshot + újraexport gomb a mentés helyének és az új névnek a megmutatásával,
+megerősítéssel. Csak a DCP-24/25 és a DCP-23 beolvadása után.
+
+## Döntés (István)
+Jóváhagyod a fenti pontos tartalmat (DCP-24: snapshot/manifest/napló, DCP-25: újraexport), mielőtt elkezdem a DCP-24-et?
+
+
+# Változásnapló
+
+| Dátum | Változás | Jóváhagyás |
+|---|---|---|
+| 2026-12-12 | A 17. (DCP-22/23) és 18. (DCP-F21) fejezet felvéve a tervfájlba (a korábbi tárolóból hiányzott); tartalmuk változatlan. A 8–9. állapotjelentés-pont (DCP-22 tanúsítványlánc-nézet, DCP-23 Details fül és Findings-sorról fára ugrás) fejlesztése jóváhagyva. | István, 2026-12-12: „jóváhagyom véglegesítsd és mehet a fejlesztésük” |

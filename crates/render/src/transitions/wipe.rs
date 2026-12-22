@@ -6,6 +6,7 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use super::{Tx, mix, paint, smoothstep};
 use crate::image::Image;
+use cfa4_time::Tick;
 
 /// Edge styling read from the common wipe params (missing params = 0 / off).
 #[derive(Clone, Copy, Debug)]
@@ -282,6 +283,7 @@ pub(super) fn apply(id: &str, t: &Tx<'_>) -> Option<Image> {
         // Legacy wipes rebuilt on the field engine (border / anti-aliasing / centre).
         "iris_round" => field_wipe(t, st, move |x, y| ((x - cx).powi(2) + (y - cy).powi(2)).sqrt()),
         "keyhole" => field_wipe(t, st, move |x, y| keyhole_dist(x - cx, -(y - cy))),
+        "mask_reveal" => mask_reveal(t, st),
         "stamp_cut" => {
             // CFA4's own: B arrives in a postage-stamp shape (the frame's rectangle with
             // perforated edges) that grows from the centre while its tilt settles to zero.
@@ -325,5 +327,111 @@ pub(super) fn apply(id: &str, t: &Tx<'_>) -> Option<Image> {
             })
         }
         _ => return None,
+    })
+}
+
+/// Rays cast from the mask's centre to find its outline (one per half degree).
+const MASK_RAYS: usize = 720;
+
+/// The transition's own mask as an outline around a centre: the first active mask (mode ≠ None)
+/// of the transition instance, flattened in working pixels, or a centred ellipse when it has none.
+/// Returns (centre, outline radius per ray, extra feather, inverted).
+fn mask_outline(t: &Tx<'_>) -> ((f32, f32), Vec<f32>, f32, bool) {
+    let s = f64::from(t.scale);
+    let mask = t.e.masks.iter().find(|m| m.mode != cfa4_project::MaskMode::None);
+    let fin = |v: f64| if v.is_finite() { v } else { 0.0 };
+    let (feather, grow, inverted) =
+        mask.map_or((0.0, 0.0, false), |m| (fin(m.feather.f64_at(Tick::ZERO)).max(0.0) * s, fin(m.expansion.f64_at(Tick::ZERO)) * s, m.inverted));
+    let pts: Vec<(f32, f32)> = mask
+        .map(|m| m.path_at(Tick::ZERO).flatten(0.5 / s.max(1e-6)))
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|p| p.x.is_finite() && p.y.is_finite() && p.x.abs() < 1e7 && p.y.abs() < 1e7)
+        .map(|p| ((p.x * s) as f32, (p.y * s) as f32))
+        .collect();
+    let (w, h) = (t.wf, t.hf);
+    if pts.len() < 3 {
+        // no drawn mask yet: a centred circle (a fifth of the shorter side)
+        return ((w / 2.0, h / 2.0), vec![(w.min(h) * 0.2 + grow as f32).max(0.5); MASK_RAYS], feather as f32, inverted);
+    }
+    // area centroid (vertex mean for a degenerate outline)
+    let (mut a2, mut ax, mut ay) = (0.0f64, 0.0f64, 0.0f64);
+    for (i, &(x0, y0)) in pts.iter().enumerate() {
+        let (x1, y1) = pts.get(i + 1).copied().unwrap_or(pts[0]);
+        let c = f64::from(x0) * f64::from(y1) - f64::from(x1) * f64::from(y0);
+        a2 += c;
+        ax += (f64::from(x0) + f64::from(x1)) * c;
+        ay += (f64::from(y0) + f64::from(y1)) * c;
+    }
+    let n = pts.len() as f64;
+    let (cx, cy) = if a2.abs() > 1e-6 {
+        ((ax / (3.0 * a2)) as f32, (ay / (3.0 * a2)) as f32)
+    } else {
+        let (sx, sy) = pts.iter().fold((0.0f64, 0.0f64), |(sx, sy), &(x, y)| (sx + f64::from(x), sy + f64::from(y)));
+        ((sx / n) as f32, (sy / n) as f32)
+    };
+    // the farthest crossing of each ray with the outline (a ray that misses it, when the centre is
+    // outside a concave shape, gets a tiny radius: that direction is revealed last)
+    let radii = (0..MASK_RAYS)
+        .map(|k| {
+            let th = k as f32 / MASK_RAYS as f32 * TAU;
+            let (dx, dy) = (th.cos(), th.sin());
+            let mut far = 0.0f32;
+            for (i, &(x0, y0)) in pts.iter().enumerate() {
+                let (x1, y1) = pts.get(i + 1).copied().unwrap_or(pts[0]);
+                let (ex, ey) = (x1 - x0, y1 - y0);
+                let den = dx * ey - dy * ex;
+                if den.abs() < 1e-9 {
+                    continue;
+                }
+                let (qx, qy) = (x0 - cx, y0 - cy);
+                let r = (qx * ey - qy * ex) / den;
+                let u = (qx * dy - qy * dx) / den;
+                if r.is_finite() && r > far && (0.0..=1.0).contains(&u) {
+                    far = r;
+                }
+            }
+            (far + grow as f32).max(0.5)
+        })
+        .collect();
+    ((cx, cy), radii, feather as f32, inverted)
+}
+
+/// Mask Reveal (CFA4's own, F10-C20a): B appears inside the transition's own mask, which grows
+/// about its centre until it covers the frame. `Start Size` > 0 starts from that share of the
+/// drawn shape (B fading in inside it first); an inverted mask closes in from the frame's edges
+/// instead. The mask is drawn once (it is not animated): the transition animates it.
+fn mask_reveal(t: &Tx<'_>, st: WipeStyle) -> Image {
+    let ((cx, cy), radii, extra, inverted) = mask_outline(t);
+    let st = WipeStyle { feather: st.feather + extra, ..st };
+    let mean = (radii.iter().sum::<f32>() / radii.len().max(1) as f32).max(0.5);
+    let n = radii.len();
+    // distance from the centre in units of the outline (× the mean radius, so it is about pixels
+    // near the outline and feather / border keep their size)
+    let field = |x: f32, y: f32| {
+        let (dx, dy) = (x - cx, y - cy);
+        let th = dy.atan2(dx).rem_euclid(TAU) / TAU * n as f32;
+        let i = (th.floor() as usize).min(n.saturating_sub(1));
+        let f = th - th.floor();
+        let r0 = radii.get(i).copied().unwrap_or(mean);
+        let r1 = radii.get((i + 1) % n.max(1)).copied().unwrap_or(mean);
+        (dx * dx + dy * dy).sqrt() / (r0 + (r1 - r0) * f).max(0.5) * mean
+    };
+    let (_, hi) = field_range(t.wf, t.hf, &field);
+    let m = st.margin() + hi * 0.01;
+    let e = super::ease_in_out(t.p);
+    if inverted {
+        let thr = hi + m - e * (hi + 2.0 * m);
+        return paint(t.w, t.h, |x, y| wipe_px(&st, t.pa(x, y), t.pb(x, y), thr - field(x, y)));
+    }
+    let start = t.frac("start").clamp(0.0, 1.0);
+    let lo = if start > 0.0 { start * mean } else { -m };
+    let thr = lo + e * (hi + m - lo);
+    // from a drawn size, B first fades in inside it (no jump at the first frame)
+    let fade = if start > 0.0 { (t.p / 0.25).min(1.0) } else { 1.0 };
+    paint(t.w, t.h, |x, y| {
+        let (a, b) = (t.pa(x, y), t.pb(x, y));
+        let o = wipe_px(&st, a, b, field(x, y) - thr);
+        if fade < 1.0 { mix(a, o, fade) } else { o }
     })
 }

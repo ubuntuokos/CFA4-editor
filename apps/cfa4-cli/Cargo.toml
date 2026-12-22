@@ -23,6 +23,9 @@ gstreamer = ["cfa4-gstreamer/gstreamer"]
 ffmpeg = ["cfa4-ffmpeg/ffmpeg"]
 # Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
 whisper = ["cfa4-engine/whisper", "cfa4-engine/speech-download"]
+# Face detection (YuNet on the CPU via tract) for Auto Reframe's Face subject and the Quick Clip
+# split screen, and the model's download (CFA4-CFA3-CREATIVE-001 0.4 §3).
+face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
 
 [dependencies]
 sha2 = { workspace = true }
@@ -37,6 +40,8 @@ cfa4-audio-dsp = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-gpu = { workspace = true }
 cfa4-media = { workspace = true }
+cfa4-crypt = { workspace = true }
+zeroize = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-hrtf = { workspace = true }
 cfa4-codecs = { workspace = true }
@@ -46,7 +51,9 @@ cfa4-platform = { workspace = true }
 cfa4-gstreamer = { workspace = true }
 cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
+cfa4-media-ops = { workspace = true }
 log = { workspace = true }
+chrono = { workspace = true }
 cfa4-mxf = { workspace = true }
 cfa4-mpegts = { workspace = true }
 cfa4-ogg = { workspace = true }
@@ -54,9 +61,11 @@ cfa4-automation = { workspace = true }
 cfa4-tcsync = { workspace = true }
 cfa4-tcsync-io = { workspace = true }
 cfa4-surface = { workspace = true }
+cfa4-surface-catalog = { workspace = true }
 cfa4-surface-model = { workspace = true }
-cfa4-surface-adapters = { workspace = true }
+cfa4-surface-adapters = { workspace = true, features = ["mirabox"] }
 cfa4-capture = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 # the GPU compositor's backends, so `frame.render` composites on the GPU when this binary is built
@@ -64,5 +73,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan", "gles"] }
 
 [dev-dependencies]
+tempfile = "3.27"
 cfa4-testkit = { workspace = true }
+cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }

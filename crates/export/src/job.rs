@@ -207,6 +207,36 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     Some(doc)
 }
 
+/// The enabled caption tracks of `seq` that have cues inside `range`, timed from the first exported
+/// frame, as the subtitle renditions of an HLS export (`ExportSettings::hls_subtitles`). The text of
+/// CEA-608/708 and Teletext tracks goes over without its styling.
+fn hls_subtitle_tracks(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Vec<crate::SubtitleTrack> {
+    if settings.format != Format::Hls || !settings.hls_subtitles {
+        return Vec::new();
+    }
+    let Some(q) = project.sequence(seq) else { return Vec::new() };
+    q.caption_tracks
+        .iter()
+        .filter(|t| t.enabled)
+        .filter_map(|t| {
+            let mut doc = cfa4_captions::document_from_track(t, range.start);
+            doc.cues.retain_mut(|cue| {
+                cue.end = cue.end.min(range.duration);
+                cue.start < cue.end
+            });
+            if t.format != cfa4_project::CaptionFormat::Subtitle {
+                doc.blocks.clear();
+                doc.cues.iter_mut().for_each(|c| c.settings.clear());
+            }
+            (!doc.cues.is_empty()).then(|| crate::SubtitleTrack {
+                name: if t.name.trim().is_empty() { "Subtitles".into() } else { t.name.clone() },
+                language: t.language.clone(),
+                doc,
+            })
+        })
+        .collect()
+}
+
 pub struct Exporter {
     pipe: Arc<Pipeline>,
     settings: ExportSettings,
@@ -225,8 +255,15 @@ pub struct Exporter {
     overlapped_steps: u64,
     brand: Brand,
     venc: Box<dyn VideoEncoder>,
+    /// The WebVTT subtitle renditions of an HLS export, handed to the muxer when it opens.
+    subtitles: Vec<crate::SubtitleTrack>,
+    /// The renditions after the first of an HLS ladder: each scales the rendered picture down and
+    /// has an encoder of its own.
+    ladder: Vec<Rung>,
     aenc: Option<Box<dyn AudioEncoder>>,
     audio: Option<AudioOut>,
+    /// The alternative sounds of an HLS export, each mixed from its own tracks and encoded apart.
+    alts: Vec<AltSound>,
     /// The loudness pass ran (or is not needed).
     measured: bool,
     /// The first pass of a two-pass encode is running.
@@ -254,12 +291,32 @@ pub struct Exporter {
     chapters: Vec<cfa4_isobmff::Chapter>,
     /// MXF OP1a closed captions (ANC data) or DCP subtitles, timed from the first exported frame.
     captions: Option<cfa4_captions::Document>,
+    /// DVD-Video subtitles ([`ExportSettings::dvd_subtitles`]), coded.
+    dvd_subtitles: Vec<crate::dvd_subtitle::SubtitleUnit>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
     /// ([`crate::export_as11_parts`]).
     as11_parts: Vec<(i64, i64)>,
     vt: usize,
     at: Option<usize>,
     t0: web_time::Instant,
+}
+
+/// An alternative sound of an HLS export: its own mix, AAC encoder and playlist entry.
+struct AltSound {
+    audio: AudioOut,
+    enc: Box<dyn AudioEncoder>,
+    name: String,
+    language: String,
+    default: bool,
+}
+
+/// A smaller picture rendition of an HLS ladder.
+struct Rung {
+    w: u32,
+    h: u32,
+    venc: Box<dyn VideoEncoder>,
+    /// Its encoded packets not handed to the muxer yet.
+    queued: Vec<EncodedPacket>,
 }
 
 /// Whether [`Exporter`] handles a format.
@@ -289,6 +346,14 @@ pub fn stepped(format: Format) -> bool {
 /// writes HDR.
 pub(crate) fn hdr_output(working_hdr: bool, sdr: bool, format: Format) -> bool {
     working_hdr && !sdr && matches!(format, Format::H264 | Format::Hevc | Format::Av1 | Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform)
+}
+
+/// The peak bitrate of a rendition with the target `kbps`: the target for CBR, else 1.5 times.
+fn rung_max_kbps(settings: &ExportSettings, kbps: u32) -> u32 {
+    match settings.bitrate_mode {
+        BitrateMode::Cbr => kbps,
+        _ => (u64::from(kbps) * 3 / 2).min(u64::from(u32::MAX)) as u32,
+    }
 }
 
 fn make_venc(settings: &ExportSettings, w: u32, h: u32, rate: FrameRate) -> Result<Box<dyn VideoEncoder>> {
@@ -350,6 +415,21 @@ impl Exporter {
         let two_pass = settings.video_format() == Format::H264 && settings.bitrate_mode == BitrateMode::Vbr2Pass;
         settings.h264_pass = if two_pass { H264Pass::First } else { H264Pass::Single };
         let range = export_range(&project, seq, &settings)?;
+        // an HLS ladder renders the sequence once, at the size of its largest rendition
+        let mut rungs = Vec::new();
+        if !settings.hls_ladder.is_empty() {
+            if hdr_out {
+                return Err(ExportError::Unsupported("an HLS ladder is SDR only for now".into()));
+            }
+            rungs = crate::hls_out::ladder_sizes(&settings.hls_ladder, r.width, r.height);
+            if let Some(&(w, h, kbps)) = rungs.first() {
+                settings.bitrate_kbps = kbps;
+                settings.max_bitrate_kbps = Some(rung_max_kbps(&settings, kbps));
+                if (w, h) != (r.width, r.height) {
+                    settings.frame_size = Some((w, h));
+                }
+            }
+        }
         let pipe = Arc::new(Pipeline::new(project.clone(), seq, &settings, hdr_out)?.with_deep_sdr(deep_sdr_output(settings.video_format())));
         let (f0, f1) = frame_span(pipe.rate, range);
         let nframes = (f1 - f0) as u64;
@@ -358,6 +438,17 @@ impl Exporter {
             progress.set_status(format!("Exporting {} frames ({})", nframes, settings.format.label()));
         }
         let venc = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        let mut ladder = Vec::new();
+        for &(w, h, kbps) in rungs.iter().skip(1) {
+            let mut rung_settings = settings.clone();
+            rung_settings.bitrate_kbps = kbps;
+            rung_settings.max_bitrate_kbps = Some(rung_max_kbps(&settings, kbps));
+            let rung = Rung { w, h, venc: make_venc(&rung_settings, w, h, pipe.rate)?, queued: Vec::new() };
+            if rung.venc.timescale() != venc.timescale() {
+                return Err(ExportError::Encode("internal: the HLS renditions have different timescales".into()));
+            }
+            ladder.push(rung);
+        }
         let brand = if settings.format.is_mp4_with(settings.multiplexer) { Brand::Mp4 } else { Brand::Mov };
         let audio = if settings.has_audio() { Some(AudioOut::new(project.clone(), seq, &settings, range)?) } else { None };
         let aenc: Option<Box<dyn AudioEncoder>> = match (&audio, settings.audio_codec()) {
@@ -370,8 +461,25 @@ impl Exporter {
             _ => None,
         };
         let measured = !settings.effects.loudness.enabled || audio.is_none();
+        let mut alts = Vec::new();
+        if settings.format == Format::Hls && audio.is_some() {
+            for r in &settings.hls_audio_renditions {
+                let out = AudioOut::with_tracks(project.clone(), seq, &settings, range, Some(&r.tracks))?;
+                let found =
+                    audio_factories().read().unwrap_or_else(|e| e.into_inner()).iter().find_map(|f| f(settings.format, out.sr, out.channels as u32, &settings));
+                let enc = found.ok_or_else(|| ExportError::Unsupported("AAC encoder not available".into()))??;
+                alts.push(AltSound { audio: out, enc, name: r.name.clone(), language: r.language.clone(), default: r.default });
+            }
+        }
         let captions = export_captions(&project, seq, &settings, range);
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
+        // the DVD-Video subtitle units (the cue times are known up front)
+        let dvd_subtitles = if settings.dvd_subtitles && settings.format == Format::Mpeg2 {
+            let timing = crate::mpeg_out::dvd_picture(pipe.w, pipe.h, pipe.rate, settings.dvd_soft_pulldown())?;
+            crate::dvd_subtitle::units(&project, seq, range, timing)?
+        } else {
+            Vec::new()
+        };
         let closed = crate::DcpClosedText::of(&settings) != crate::DcpClosedText::Off;
         if matches!(settings.format, Format::Dcp | Format::Imf) && (settings.dcp_subtitles || closed) && captions.is_none() {
             let what = if settings.format == Format::Dcp { "DCP" } else { "IMF" };
@@ -389,8 +497,11 @@ impl Exporter {
             overlapped_steps: 0,
             brand,
             venc,
+            ladder,
+            subtitles: hls_subtitle_tracks(&project, seq, &settings, range),
             aenc,
             audio,
+            alts,
             measured,
             first_pass: two_pass,
             queued: Vec::new(),
@@ -406,6 +517,7 @@ impl Exporter {
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
             captions,
+            dvd_subtitles,
             as11_parts,
             vt: 0,
             at: None,
@@ -480,6 +592,16 @@ impl Exporter {
             || self.dvraw.is_some()
     }
 
+    /// The mix of alternative sound `i` (HLS): encoded and handed to the muxer as sound `i + 1`.
+    fn write_alt_audio(&mut self, i: usize, planar: Option<Vec<Vec<f32>>>) -> Result<()> {
+        let (Some(m), Some(alt), Some(buf)) = (self.hls.as_mut(), self.alts.get_mut(i), planar) else { return Ok(()) };
+        if buf.first().is_none_or(Vec::is_empty) {
+            return Ok(());
+        }
+        let n = alt.enc.frame_size();
+        m.write_audio(i + 1, alt.enc.encode(&buf)?.into_iter().map(|au| (au, n)).collect())
+    }
+
     fn write_audio(&mut self, planar: Option<Vec<Vec<f32>>>) -> Result<()> {
         if let Some(m) = self.dvraw.as_mut() {
             return match planar {
@@ -524,7 +646,7 @@ impl Exporter {
                 return Ok(());
             }
             let n = a.frame_size();
-            return m.write_audio(a.encode(&buf)?.into_iter().map(|au| (au, n)).collect());
+            return m.write_audio(0, a.encode(&buf)?.into_iter().map(|au| (au, n)).collect());
         }
         let (Some(at), Some(buf)) = (self.at, planar) else { return Ok(()) };
         let n = buf.first().map_or(0, Vec::len);
@@ -567,7 +689,11 @@ impl Exporter {
             return m.write_video(packets);
         }
         if let Some(m) = self.hls.as_mut() {
-            return m.write_video(packets);
+            m.write_video(0, packets)?;
+            for (i, r) in self.ladder.iter_mut().enumerate() {
+                m.write_video(i + 1, std::mem::take(&mut r.queued))?;
+            }
+            return Ok(());
         }
         if let Some(m) = self.mpeg.as_mut() {
             return m.write_video(packets);
@@ -650,6 +776,29 @@ impl Exporter {
                     (Some(a), Some(enc)) => Some((enc.sample_entry(), a.sr, enc.priming())),
                     _ => None,
                 },
+                alt_audio: self
+                    .alts
+                    .iter()
+                    .map(|a| crate::hls_out::HlsAudioSetup {
+                        entry: a.enc.sample_entry(),
+                        sample_rate: a.audio.sr,
+                        priming: a.enc.priming(),
+                        name: a.name.clone(),
+                        language: a.language.clone(),
+                        default: a.default,
+                    })
+                    .collect(),
+                subtitles: std::mem::take(&mut self.subtitles),
+                ladder: self
+                    .ladder
+                    .iter()
+                    .map(|r| crate::hls_out::HlsVariantSetup {
+                        width: r.w,
+                        height: r.h,
+                        video: r.venc.sample_entry(),
+                        video_delay: r.venc.media_start().unwrap_or(0),
+                    })
+                    .collect(),
             })?);
             return Ok(());
         }
@@ -697,7 +846,9 @@ impl Exporter {
             };
             // the multiplex: the video peak and a tenth more (a Blu-ray clip stays within 48 Mbit/s)
             let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
-            self.mpeg = Some(MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?);
+            let mut mpeg = MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?;
+            mpeg.write_subtitles(&self.dvd_subtitles)?;
+            self.mpeg = Some(mpeg);
             return Ok(());
         }
         if self.settings.format.is_mxf() {
@@ -771,9 +922,13 @@ impl Exporter {
             let a = self.audio.as_mut().ok_or_else(|| ExportError::Encode("internal: the audio pipeline was not created".into()))?;
             let settings = &self.settings;
             timed(Stage::Loudness, || a.measure(settings, sources, &|| progress.cancel.load(Ordering::Relaxed)))?;
+            for alt in &mut self.alts {
+                timed(Stage::Loudness, || alt.audio.measure(settings, sources, &|| progress.cancel.load(Ordering::Relaxed)))?;
+            }
             if cfa4_media::pending::take() {
                 return Ok(Step::Pending);
             }
+            let a = self.audio.as_ref().ok_or_else(|| ExportError::Encode("internal: the audio pipeline was not created".into()))?;
             *progress.loudness.lock().unwrap_or_else(|e| e.into_inner()) = a.loudness;
             self.measured = true;
             if !self.settings.part_of_batch {
@@ -797,6 +952,7 @@ impl Exporter {
         }
         let finishing = web_time::Instant::now();
         let mixed = self.audio.as_mut().and_then(|a| a.rest(sources));
+        let alt_rest: Vec<Option<Vec<Vec<f32>>>> = self.alts.iter_mut().map(|a| a.audio.rest(sources)).collect();
         if cfa4_media::pending::take() {
             return Ok(Step::Pending);
         }
@@ -805,10 +961,20 @@ impl Exporter {
         }
         let mut tail = std::mem::take(&mut self.queued);
         tail.extend(self.venc.flush()?);
+        for r in &mut self.ladder {
+            let last = r.venc.flush()?;
+            r.queued.extend(last);
+        }
         self.write_video(tail)?;
         self.write_audio(mixed)?;
         if let (Some(m), Some(a)) = (self.hls.as_mut(), self.aenc.as_mut()) {
-            m.write_audio(a.flush_timed()?)?;
+            m.write_audio(0, a.flush_timed()?)?;
+        }
+        for (i, rest) in alt_rest.into_iter().enumerate() {
+            self.write_alt_audio(i, rest)?;
+            if let (Some(m), Some(alt)) = (self.hls.as_mut(), self.alts.get_mut(i)) {
+                m.write_audio(i + 1, alt.enc.flush_timed()?)?;
+            }
         }
         if let (Some(m), Some(a)) = (self.mpeg.as_mut(), self.aenc.as_mut()) {
             m.write_aac(a.flush()?, a.frame_size())?;
@@ -846,20 +1012,25 @@ impl Exporter {
             }
         };
         note_stage(Stage::Finish, finishing.elapsed());
+        // Password-encrypted export: the finished files become `<name>.cfa4enc`, the plain ones are removed.
+        let (final_path, bytes, extra_files) = match self.settings.encryption.as_ref() {
+            None => (self.settings.path.clone(), bytes, extra_files),
+            Some(enc) => {
+                let (p, size) = crate::encrypted::encrypt_file(std::path::Path::new(&self.settings.path), enc)?;
+                let mut extras = Vec::with_capacity(extra_files.len());
+                for f in &extra_files {
+                    extras.push(crate::encrypted::encrypt_file(std::path::Path::new(f), enc)?.0.to_string_lossy().into_owned());
+                }
+                (p.to_string_lossy().into_owned(), size, extras)
+            }
+        };
         let secs = self.t0.elapsed().as_secs_f64();
         let nframes = self.frames();
         if !self.settings.part_of_batch {
             progress.finished.store(true, Ordering::Relaxed);
             progress.set_status(format!("Done in {secs:.1}s"));
         }
-        Ok(Step::Done(Report {
-            path: self.settings.path.clone(),
-            frames: nframes,
-            seconds: secs,
-            bytes,
-            render_fps: nframes as f64 / secs.max(1e-6),
-            extra_files,
-        }))
+        Ok(Step::Done(Report { path: final_path, frames: nframes, seconds: secs, bytes, render_fps: nframes as f64 / secs.max(1e-6), extra_files }))
     }
 
     /// Encode (and mux) the batch starting at `self.next`, rendering the one after it meanwhile.
@@ -941,11 +1112,15 @@ impl Exporter {
         // already moved though: known web issue, see the module docs)
         let cuts: Vec<i64> = (f + 1..=end).filter(|&g| (g - self.f0) % INTERLEAVE == 0).collect();
         let mut mixed = Vec::with_capacity(cuts.len());
+        let mut alt_mixed: Vec<Vec<Option<Vec<Vec<f32>>>>> = self.alts.iter().map(|_| Vec::with_capacity(cuts.len())).collect();
         if let Some(sr) = self.audio.as_ref().map(|a| a.sr) {
             let t = web_time::Instant::now();
             for &g in &cuts {
                 let until = self.sample_at_frame(g, sr);
                 mixed.push(self.audio.as_mut().and_then(|a| a.pull(until, sources)));
+                for (alt, out) in self.alts.iter_mut().zip(alt_mixed.iter_mut()) {
+                    out.push(alt.audio.pull(until, sources));
+                }
             }
             note_stage(Stage::Audio, t.elapsed());
         }
@@ -954,6 +1129,7 @@ impl Exporter {
             return Ok(Encoded::Pending);
         }
         let mut mixed = mixed.into_iter();
+        let mut alt_mixed: Vec<_> = alt_mixed.into_iter().map(Vec::into_iter).collect();
         for (k, frame) in frames.into_iter().enumerate() {
             let fi = f + k as i64;
             let packets = timed(Stage::Encode, || self.encode(std::slice::from_ref(&frame), fi))?;
@@ -968,6 +1144,10 @@ impl Exporter {
                 })?;
                 let pcm = mixed.next().flatten();
                 timed(Stage::Audio, || self.write_audio(pcm))?;
+                for (i, it) in alt_mixed.iter_mut().enumerate() {
+                    let pcm = it.next().flatten();
+                    timed(Stage::Audio, || self.write_alt_audio(i, pcm))?;
+                }
             }
         }
         Ok(Encoded::Done)
@@ -987,6 +1167,17 @@ impl Exporter {
                     index: ((f - self.f0) as u64 + k as u64) * n + e as u64,
                 };
                 packets.extend(self.venc.encode(&fr)?);
+                // the smaller renditions of an HLS ladder, scaled down from the same picture
+                if !self.ladder.is_empty() {
+                    let (w, h, index) = (self.pipe.w as usize, self.pipe.h as usize, fr.index);
+                    self.ladder.par_iter_mut().try_for_each(|r| -> Result<()> {
+                        let small = crate::pipeline::downscale_rgba8(rgba, w, h, r.w as usize, r.h as usize);
+                        let sf = EncoderFrame { width: r.w, height: r.h, rgba: &small, hdr: None, index };
+                        let p = r.venc.encode(&sf)?;
+                        r.queued.extend(p);
+                        Ok(())
+                    })?;
+                }
             }
         }
         Ok(packets)

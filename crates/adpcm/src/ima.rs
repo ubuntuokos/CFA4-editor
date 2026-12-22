@@ -29,7 +29,7 @@ impl Channel {
 
     /// Decode one 4-bit code. The difference is built from the step by shifts and adds (the
     /// reference practice's "step/8 + step/4·b0 + step/2·b1 + step·b2", each term rounded down),
-    /// as ffmpeg 9.0.2, the project's oracle, does in both packings. (ffmpeg 6.x computed the WAV
+    /// as the pinned ffmpeg, the project's oracle, does in both packings. (ffmpeg 6.x computed the WAV
     /// packing's difference in one product, `((2·m + 1)·step) >> 3`, a few LSB apart.)
     fn decode(&mut self, code: u8) -> i16 {
         let step = STEPS.get(self.index as usize).copied().unwrap_or(7);

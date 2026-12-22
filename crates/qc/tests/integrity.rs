@@ -140,8 +140,8 @@ fn unopenable_video_track_fails() {
 }
 
 #[test]
-fn non_mp4_container_is_not_run() {
-    // a WAV file: CFA4 opens it, but sample-level analysis covers MP4 / MOV only
+fn non_mp4_container_is_decoded_through_the_playback_reader() {
+    // a WAV file: CFA4 opens it; with no MP4 sample index the decode runs through the playback reader (TV-F1)
     let mut wav = Vec::new();
     let pcm: Vec<u8> = (0..4800i16).flat_map(|s| (s % 100).to_le_bytes()).collect();
     for part in [&b"RIFF"[..], &(36 + pcm.len() as u32).to_le_bytes(), b"WAVEfmt ", &16u32.to_le_bytes(), &1u16.to_le_bytes(), &1u16.to_le_bytes()] {
@@ -154,8 +154,7 @@ fn non_mp4_container_is_not_run() {
     wav.extend_from_slice(&pcm);
     let r = run(wav, &Expectation { video: Some(false), ..Expectation::default() });
     assert_eq!(status(&r, "probe.open"), Status::Pass);
-    assert_eq!(status(&r, "integrity.decode"), Status::NotRun);
-    assert!(check(&r, "integrity.decode").reason.as_deref().unwrap().contains("MP4 / MOV only"));
+    assert_eq!(status(&r, "integrity.decode"), Status::Pass, "{:?}", check(&r, "integrity.decode"));
 }
 
 #[test]

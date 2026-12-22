@@ -46,7 +46,7 @@ Prose: a description of a taste. It is never copied into a project as a template
 |---|---|---|
 | The ShotCraft style catalogue (209 styles) | not built | the donor numbers are "nem igazolt" (F0 report 3) and the donor repository is not available; the three styles in `styles/` are own work. More styles are added by writing packages, no code change |
 | G-10: a style description extracted from a reference | open, waits for the reference analysis (G-1, a later phase) | it needs the analysis of a reference video, which does not exist yet |
-| A Styles panel in the Qt6 GUI | open | the commands (`style.*`) and the `style` parameter of `recipe.apply` are done; a panel to browse and choose a style is a separate UI step |
+| A Styles panel in the Qt6 GUI | partly done | done: the Recipes panel has a style row (open a styles folder, choose a style, its summary and roles; Apply sends `style: id@hash`). Open: a browser for a style's tokens and prose (`style.get`), and a TASTE.md view (`style.resolveTaste`) |
 | `style` parameter of `recipe.applyTransition` | done | works as in `recipe.apply`; `replace` was added with it |
 | The style's effect on the audit table (W-3: a style may only tighten) | open | the audit table belongs to F8/F13 |
 | `restyle` and layers born in a style (W-5) | open | needs the layer model of a later phase |

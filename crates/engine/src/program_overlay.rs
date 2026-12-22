@@ -237,6 +237,12 @@ fn graphics(s: &Session) -> Value {
                         "cornerRadius": num(f64::from(md.corner_radius)),
                     });
                 }
+                LayerContent::Group(_) => {
+                    v["group"] = json!(true);
+                }
+                LayerContent::Camera(_) => {
+                    v["camera"] = json!(true);
+                }
             }
             layers.push(v);
         }
@@ -407,14 +413,30 @@ fn roundable_corners(path: &MaskPath) -> Vec<RoundableCorner> {
         .collect()
 }
 
-/// The selected mask, while its clip is selected and under the playhead.
+/// The selected mask, while its clip is selected and under the playhead; or the selected mask of a
+/// transition (F10-C20a), while the transition is selected and under the playhead (its geometry is
+/// in sequence pixels, so it maps to the frame unchanged).
 fn mask(s: &Session, frame: (u32, u32), round: Option<f64>) -> Option<Value> {
+    let seq = s.active_sequence()?;
+    let ph = s.playhead();
+    if let Some(ts) = s.state.selected_transition_mask {
+        if !s.state.transition_selection.contains(&ts.transition) {
+            return None;
+        }
+        let x = seq.all_tracks().find_map(|t| t.transitions.iter().find(|x| x.id == ts.transition))?;
+        if ph < x.start || ph >= x.end() {
+            return None;
+        }
+        let m = x.effect.masks.get(ts.mask)?;
+        let mut v = mask_json(m, Tick::ZERO, Affine::IDENTITY, round)?;
+        v["transition"] = json!(ts.transition.0);
+        v["mask"] = json!(ts.mask);
+        return Some(v);
+    }
     let sel: MaskSel = s.state.selected_mask?;
     if !s.state.selection.contains(&sel.clip) {
         return None;
     }
-    let seq = s.active_sequence()?;
-    let ph = s.playhead();
     let (_, it) = seq.find_item(ClipId(sel.clip.0))?;
     if ph < it.start || ph >= it.end() {
         return None;
@@ -423,6 +445,15 @@ fn mask(s: &Session, frame: (u32, u32), round: Option<f64>) -> Option<Value> {
     let m = e.masks.get(sel.mask)?;
     let mt = it.effect_time_at(ph);
     let (to_frame, _) = clip_to_frame(s, it, mt, frame)?;
+    let mut v = mask_json(m, mt, to_frame, round)?;
+    v["clip"] = json!(sel.clip.0);
+    v["effect"] = json!(sel.effect);
+    v["mask"] = json!(sel.mask);
+    Some(v)
+}
+
+/// A mask's on-monitor geometry at mask time `mt` (`to_frame` maps its pixels to the frame).
+fn mask_json(m: &cfa4_project::Mask, mt: Tick, to_frame: Affine, round: Option<f64>) -> Option<Value> {
     let path = m.path_at(mt);
     let feather = m.feather.f64_at(mt).max(0.0);
     let expansion = m.expansion.f64_at(mt);
@@ -459,9 +490,6 @@ fn mask(s: &Session, frame: (u32, u32), round: Option<f64>) -> Option<Value> {
         .unwrap_or(Value::Null);
     let rounded = round.filter(|r| r.is_finite() && *r > 0.0).map(|r| points(&path.with_rounded_corners(r, &path.roundable_corners()).flatten(0.5)));
     Some(json!({
-        "clip": sel.clip.0,
-        "effect": sel.effect,
-        "mask": sel.mask,
         "name": m.name,
         "toFrame": matrix(&to_frame)?,
         "contour": points(&flat),

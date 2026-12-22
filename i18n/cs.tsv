@@ -4223,6 +4223,16 @@ export.summary	Low	nízká
 	Clear Legibility Markers	Vymazat značky čitelnosti
 	Text legibility: no problems found	Čitelnost textu: nenalezeny žádné problémy
 	Text legibility: {count} problems marked on the timeline (orange markers)	Čitelnost textu: {count} problémů označeno na časové ose (oranžové značky)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Svislé rolování synchronizace
+	Rolls per Second	Převinutí za sekundu
+	Bar Height	Výška synchronizačního pruhu
+	Tear	Roztržení
+	TV Reception	Televizní příjem
+	Ghost Offset	Posun duchu
+	Ghost Strength	Síla duchu
+	Interference	Rušení
+	Old TV	Stará televize
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Snížení bitové hloubky
 	Bits per Channel	Bitů na kanál
@@ -4253,6 +4263,17 @@ export.summary	Low	nízká
 	Tiles	Dlaždice
 	Band Direction	Směr pruhů
 	Jitter Direction	Směr chvění
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Skok obrazu
+	Jumps per Second	Skoky za sekundu
+	Wave Jitter	Vlnové chvění
+	Line Block	Blokové řádky
+	Band Height	Výška pásu
+	Analog Noise	Analogový šum
+	Digital Stripe	Digitální proužek
+	Density	Hustota
+	Stripe Height	Výška proužku
+	Color Intensity	Intenzita barvy
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Polotón
 	Dither	Rozptyl
@@ -4647,6 +4668,13 @@ export.summary	Low	nízká
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	strana {page}: grafická šablona „{template}“ nemá pole pro celý text bloku; zbytek se vynechá
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	strana {page}: pole šablony „{control}“ → „{part}“ se nepoužije (takový textový ovládací prvek neexistuje, nebo to není hlavička, tělo ani pata)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	strana {page}: na stránkách titulu, úvodních titulků, kapitoly a jmenovky se obrázky vynechávají
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Zadrhávání
+	Downsample	Podvzorkování
+	Period	Perioda
+	Slice Length	Délka výřezu
+	Probability	Pravděpodobnost
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatická barva
 	Auto Contrast	Automatický kontrast
@@ -4656,6 +4684,9 @@ export.summary	Low	nízká
 	Black Clip	Oříznutí černé
 	White Clip	Oříznutí bílé
 	Snap Neutral Midtones	Neutralizovat střední tóny
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Posun dolů
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Přesune obraz 2,39:1 s černými pruhy ke spodnímu okraji snímku: oba černé pruhy nahoře, místo pro titulky
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	Obraz v obraze 35% vlevo nahoře
 	Picture-in-picture: 35 % scale in the upper left	Obraz v obraze: měřítko 35 % vlevo nahoře
@@ -4667,6 +4698,11 @@ export.summary	Low	nízká
 	Split screen: the middle half of the picture fills the left half of the frame	Rozdělená obrazovka: prostřední polovina obrazu vyplní levou polovinu snímku
 	Split Screen Right	Rozdělená obrazovka vpravo
 	Split screen: the middle half of the picture fills the right half of the frame	Rozdělená obrazovka: prostřední polovina obrazu vyplní pravou polovinu snímku
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotón
+	Gradient Map	Mapa přechodu
+	Night Vision	Noční vidění
+	Midtone Color	Barva středních tónů
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Síla řádků
@@ -4693,6 +4729,13 @@ export.summary	Low	nízká
 	Lower Threshold	Dolní práh
 	Upper Threshold	Horní práh
 	Ascending	Vzestupně
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Hvězdicové paprsky
+	Diffraction	Difrakce
+	Light Trails	Světelné stopy
+	Trail Length	Délka stopy
+	Neon	Neon
+	Hue Drift	Posun odstínu
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Časové odšumění
 	Frames Each Side	Snímků na každou stranu
@@ -4844,6 +4887,11 @@ export.summary	Low	nízká
 	24-bit	24bitový
 	32-bit float	32bitový s plovoucí desetinnou čárkou
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptivní doostření
+	Limit	Omezení
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Reziduum
@@ -4852,6 +4900,19 @@ export.summary	Low	nízká
 	Encode Resolution	Rozlišení kódování
 	Half	Poloviční
 	Quarter	Čtvrtinové
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Rychlý glitch
+	Kaleidoscope Mirror	Kaleidoskopické zrcadlo
+	Glitch Amount	Míra glitche
+	Channel Shift	Posun kanálů
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Mapování tónů
+	Source Peak	Špička zdroje
+	Hue Preservation	Zachování odstínu
+	Highlight Desaturation	Odbarvení světel
+	BT.2390	BT.2390
+	ACES Filmic	ACES filmový
+	Soft Filmic	Měkký filmový
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh rozkvět
 	Start Time (seconds)	Čas začátku (sekundy)
@@ -5216,6 +5277,8 @@ export.summary	Low	nízká
 	DVD menu	DVD menu
 	Menu title	Název menu
 	Chapter menu	Menu kapitol
+	DVD subtitles	Titulky DVD
+	Subtitle language (en)	Jazyk titulků (en)
 	System	Systém
 	Locations	Umístění
 	External Programs	Externí programy
@@ -5778,6 +5841,8 @@ export.summary	Low	nízká
 	Quality tuning	Ladění kvality
 	Lookahead	Lookahead
 	Unidirectional B-frames	Jednosměrné B-snímky
+	Hierarchical B-frames	Hierarchické B-snímky
+	Temporal filter	Časový filtr
 	High quality	Vysoká kvalita
 	Ultra high quality	Ultra vysoká kvalita
 	Headphone monitor	Monitorování na sluchátkách
@@ -5887,3 +5952,398 @@ export.summary	Low	nízká
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP hraje na kinových reproduktorech: DCP-o-matic dostane mix pro reproduktory.
 # F10-C19b: media layer
 	New Media Layer	Nová vrstva médií
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D myš
+	Adapter: {adapter}	Adaptér: {adapter}
+	All statuses	Všechny stavy
+	All types	Všechny typy
+	All vendors	Všichni výrobci
+	Best effort	Podle možností
+	Blocked: see the reason above.	Blokováno: viz důvod výše.
+	Blocked: {reason}	Blokováno: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilita
+	Connection	Připojení
+	Control surface	Ovládací plocha
+	Controller Devices	Ovladače
+	Controller Devices…	Ovladače…
+	Dial / key pad	Číselník / klávesnice
+	In use by another program	Používá jiný program
+	Indirect (system driver)	Nepřímé (systémový ovladač)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Klávesnice s LCD
+	Last test	Poslední test
+	Loading the device catalogue…	Načítání katalogu zařízení…
+	Model dependent	Závisí na modelu
+	Network controller	Síťový ovladač
+	No feature is listed for this model yet.	Pro tento model zatím není uvedena žádná funkce.
+	No hardware test report yet.	Zatím žádná zpráva o hardwarovém testu.
+	Only part of it is verified by a hardware test report.	Pouze část je ověřena zprávou o hardwarovém testu.
+	Partial	Částečné
+	Partially verified	Částečně ověřeno
+	Pedal	Pedál
+	Phase	Fáze
+	Planned	Plánováno
+	Re-verification needed: the report is for another adapter version.	Nutné nové ověření: zpráva se týká jiné verze adaptéru.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Pouze pro čtení: každé zařízení, které CFA4 plánuje nebo podporuje, připojené či nikoli. Stav se počítá ze zpráv o hardwarových testech.
+	Reason	Důvod
+	Search by name…	Hledat podle názvu…
+	Status: {status} · Goal: {goal}	Stav: {status} · Cíl: {goal}
+	The adapter does not offer this feature.	Adaptér tuto funkci nenabízí.
+	The device catalogue could not be read: {error}	Katalog zařízení nelze přečíst: {error}
+	This engine does not offer the device catalogue.	Tento modul katalog zařízení nenabízí.
+	USB	USB
+	Unavailable	Nedostupné
+	Unsupported	Nepodporováno
+	Verified	Ověřeno
+	Verified with firmware {firmware}.	Ověřeno s firmwarem {firmware}.
+	Virtual device	Virtuální zařízení
+	none yet	zatím žádné
+	{shown} of {total} device(s)	{shown} z {total} zařízení
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Řetězce certifikátů
+	Signer	Podepisující
+	Intermediate	Zprostředkující
+	Root	Kořenový
+	Valid until	Platné do
+	Thumbprint	Otisk
+	Edit rate	Střihová frekvence
+	Aspect ratio	Poměr stran
+	Encrypted	Šifrováno
+	Signature verifies	Podpis je platný
+	Signature does not verify: {error}	Podpis není platný: {error}
+	Chain problem: {error}	Problém s řetězcem: {error}
+	Issuer	Vydavatel
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenční běhové prostředí
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Experimentální, jen pro odborníky. Spustí na tomto počítači místní inferenční modul třetí strany. Používejte jej jen tehdy, když rozumíte, co to znamená pro paměť, místo na disku a zabezpečení.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Stav: nenainstalováno. Běhové prostředí je vypnuté a odsud ho zatím nelze zapnout.
+	Enable the local inference runtime	Povolit místní inferenční běhové prostředí
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Experimentální, neověřeno: generování textu, chat, porozumění obrazu, strukturovaná extrakce.
+	Not available: embeddings, audio and video.	Nedostupné: vektorové reprezentace, zvuk a video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Modul běží jako samostatný proces, ke kterému se na tomto počítači dostane jen tato aplikace. Za běhu nemá přístup k síti, neodesílá telemetrii a nestahuje modely. Používají se jen soubory modelů, které sami dodáte.
+	Models are managed in the Model Manager, not here.	Modely se spravují ve Správci modelů, ne zde.
+# F10-C19c: layer groups
+	Stagger	Rozestup v čase
+	Choose…	Vybrat…
+	File:	Soubor:
+	Item:	Položka:
+	Importing…	Importuje se…
+	Import External File	Importovat externí soubor
+	Import External File…	Importovat externí soubor…
+	Show origins	Zobrazit původ
+	HLS ABR ladder	HLS ABR žebříček
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Žebříček HTTP Live Streaming: H.264 ve 1080p, 720p, 480p a 360p (6, 3, 1,5 a 0,8 Mbps), AAC 160 kbps, 6sekundové segmenty; varianty vyšší než sekvence se vynechají
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Displej pro přehrávání na celou obrazovku
+	Warn when free space is below	Upozornit, když je volného místa méně než
+	When a camera card is inserted	Po vložení karty kamery
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Bílé s obrysem
+	White on a dark box	Bílé na tmavém poli
+	Yellow, outlined	Žluté s obrysem
+	Make Captions	Vytvořit titulky
+	Transcribing…	Přepisuji…
+	{count} captions	Titulky: {count}
+	No captions yet	Zatím žádné titulky
+	Make Quick Clip Captions	Vytvořit titulky rychlého klipu
+	Quick Clip Caption Style	Styl titulků rychlého klipu
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD akcelerace: dostupná s tímto GPU (experimentální)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD akcelerace: pouze CPU (běhové prostředí ROCm nelze použít)
+	ROCm runtime: {version}	Běhové prostředí ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Stav: není nainstalováno. Běhové prostředí je vypnuté.
+	Status: installed and off.	Stav: nainstalováno a vypnuto.
+	Status: running.	Stav: běží.
+	I understand the warning above and want to use the runtime.	Rozumím výše uvedenému upozornění a chci běhové prostředí používat.
+	No sound folder	Žádná složka se zvuky
+	Search sounds	Hledat zvuky
+	Place at playhead	Umístit na přehrávací hlavu
+	{n} sounds loaded.	Načteno zvuků: {n}.
+	{n} sounds were refused (first: {id}: {reason}).	Odmítnuto zvuků: {n} (první: {id}: {reason}).
+	{n} sounds	Zvuků: {n}
+	Licence: {spdx}	Licence: {spdx}
+	Source: {source}	Zdroj: {source}
+	Credit: {credit}	Uvedení autorství: {credit}
+	Sound Effects	Zvukové efekty
+	No style folder	Žádná složka stylů
+	No style	Bez stylu
+	Open styles…	Otevřít styly…
+	{n} styles loaded.	Načteno stylů: {n}.
+	{n} styles were refused (first: {folder}: {message}).	Odmítnuto stylů: {n} (první: {folder}: {message}).
+	Roles: {roles}	Role: {roles}
+	Stream Copy	Kopie streamu
+	Stream Copy failed.	Kopie streamu se nezdařila.
+	Bit-exact	Bitově shodné
+	Compatible	Kompatibilní
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Zachovat
+	Verify	Ověřit
+	Copying…	Kopírování…
+	Cancelling…	Rušení…
+	Guarantee	Záruka
+	Multiplex	Multiplex
+	Service name	Název služby
+	Service provider	Poskytovatel služby
+	Timestamps	Časové značky
+	HSL Qualifier	Kvalifikátor HSL
+	Lightness Min	Minimální jas
+	Lightness Max	Maximální jas
+	Keep Selection	Ponechat výběr
+	Remove Selection	Odebrat výběr
+	Matte View	Zobrazení podkladu
+	Allow this external request?	Povolit tento externí požadavek?
+	Provider	Poskytovatel
+	Purpose	Účel
+	Address called	Volaná adresa
+	Host	Hostitel
+	Leaves this computer	Opouští tento počítač
+	Size limit	Limit velikosti
+	Size reported	Hlášená velikost
+	Terms	Podmínky
+	Target	Cíl
+	Only project metadata	Pouze metadata projektu
+	File: {path}	Soubor: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Kontrola velikosti
+	I allow this one request	Povoluji tento jeden požadavek
+	Approval is not connected yet; nothing is sent.	Schválení zatím není připojeno; nic se neodesílá.
+	The called address, with the video address inside it	Volaná adresa s adresou videa uvnitř
+	This computer's IP address	IP adresa tohoto počítače
+	The program name (User-Agent: CFA4)	Název programu (User-Agent: CFA4)
+	Object View	Zobrazení objektů
+	{objects} objects, {beds} bed channels	{objects} objektů, {beds} kanálů bedu
+	Mask Reveal	Odhalení maskou
+	Start Size	Počáteční velikost
+	Expansion	Rozšíření
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Objekt
+	Saliency	Výraznost
+	Face	Obličej
+	Largest	Největší
+	Leftmost	Nejvíce vlevo
+	Rightmost	Nejvíce vpravo
+	Custom Aspect	Vlastní poměr stran
+	Quick Clip Split Screen	Rozdělená obrazovka rychlého klipu
+	Follow faces	Sledovat obličeje
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatické přerámování drží v záběru obličej místo nejrušnější oblasti
+	Top and bottom	Nahoře a dole
+	Split Screen	Rozdělená obrazovka
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dva mluvčí ve dvou polovinách: vybraný klip (dvojzáběr) nebo klip pod přehrávací hlavou
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Tato verze nemá rozpoznávání obličejů: automatické přerámování sleduje nejrušnější oblast
+	Face model	Model obličejů
+	Download the face model	Stáhnout model obličejů
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model obličejů ({kb} kB, {licence}) není stažen: přečti si licenci, přijmi ji a stáhni ho.
+	Downloading the face model…	Stahuje se model obličejů…
+	The face model was downloaded.	Model obličejů byl stažen.
+	Channel Matte	Kanálová matrice
+	Matte Channel	Kanál matrice
+	Displacement Map	Posunová mapa
+	Map	Mapa
+	Horizontal Channel	Vodorovný kanál
+	Vertical Channel	Svislý kanál
+	Edges	Okraje
+	Clamp	Oříznutí
+	Wrap	Zalomení
+	Transparent	Průhledné
+	Template tracker	Sledování šablony
+	Production Board	Tabule produkce
+	Ready for approval	Připraveno ke schválení
+	Not ready for approval: {reason}	Není připraveno ke schválení: {reason}
+	Blur Type	Typ rozostření
+	Blur Center	Střed rozostření
+	Best	Nejlepší
+	Text Reveal	Odhalení textem
+	Bold	Tučné
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	blízko délce
+	whole sentences	celé věty
+	few pauses	málo pauz
+	lively	živé
+	keywords	klíčová slova
+	Keywords (optional)	Klíčová slova (volitelné)
+	Find Clips	Najít klipy
+	Find stretches of this length in what is said (transcribes the clip first)	Hledá úseky této délky v tom, co zazní (nejprve klip přepíše)
+	Clip Suggestions	Návrhy klipů
+	Play	Přehrát
+	Use This Clip	Použít tento klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Ponechat z rychlého klipu jen tento úsek (Zpět vrátí zbytek)
+	{count} suggestions	Návrhy: {count}
+	No stretch of this length was found: try another length	Úsek této délky nebyl nalezen: zkuste jinou délku
+	Looking for clips…	Hledání klipů…
+	Clip kept. Undo brings the whole video back.	Klip ponechán. Zpět vrátí celé video.
+	The clip changed: find clips again	Klip se změnil: vyhledejte klipy znovu
+	Suggest Quick Clips	Navrhnout rychlé klipy
+	Use Clip Suggestion	Použít návrh klipu
+	Debugging	Ladění
+	Information	Informace
+	Log level	Úroveň protokolu
+	Logs and Diagnostics	Protokoly a diagnostika
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Jádro zapisuje protokol do složky Logs v datovém adresáři, jeden soubor denně, po dobu 14 dnů. Pokud je nastavena proměnná prostředí RUST_LOG, tuto úroveň přepíše.
+	Expressions…	Výrazy…
+	Functions:	Funkce:
+	Run on a volume…	Spustit na objemu…
+	This machine trusts this source.	Tento počítač tomuto zdroji důvěřuje.
+	This machine does not trust this source yet: it cannot be run here.	Tento počítač tomuto zdroji zatím nedůvěřuje: nelze zde spustit.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Balíček zapsán: {path} ({files} souborů). CFA4 ho nikam neodesílá.
+	CFA4 editor	Editor CFA4
+	Collecting…	Shromažďuji…
+	Component	Součást
+	Copied.	Zkopírováno.
+	Create Diagnostics Bundle…	Vytvořit diagnostický balíček…
+	Log folder: {path}	Složka protokolů: {path}
+	Open Log Folder	Otevřít složku protokolů
+	The bundle could not be written: {message}	Balíček se nepodařilo zapsat: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Verze programů a knihoven, na kterých tento CFA4 běží. Zkopírujte je do hlášení o chybě.
+	Versions	Verze
+	not found on this computer	na tomto počítači nenalezeno
+	not known	neznámá
+	not part of this build	není součástí tohoto sestavení
+	Box Blur	Box Blur (rozostření boxem)
+	Blur Radius	Poloměr rozostření
+	Iterations	Iterace
+	Fractal Noise	Fraktální šum
+	Fractal	Fraktální
+	Gate	Brána
+	Measure Production	Měření produkce
+	Layer	Vrstva
+	Lock	Zámek
+	Needs review	Vyžaduje kontrolu
+	Needs fix	Vyžaduje opravu
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Šablona z reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Záběry a doby videa se stanou kostrou; pak dejte každému záběru vlastní obraz
+	Replace Shot…	Nahradit záběr…
+	The chosen shot takes your picture and keeps its place and length	Vybraný záběr dostane váš obraz a zachová si místo a délku
+	Finding the reference's shots…	Hledání záběrů reference…
+	{count} shots found: choose a shot, then Replace Shot…	Nalezené záběry: {count}; vyberte záběr, pak Nahradit záběr…
+	Quick Clip Template from Reference…	Šablona rychlého klipu z reference…
+	Replace Quick Clip Shot…	Nahradit záběr rychlého klipu…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	strana {page}: přechod “{name}” nemá parametr “{param}”; vynechává se
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	strana {page}: přechod “{name}”: “{param}” nemůže být “{value}”; ponechává výchozí hodnotu
+	page {page}: transition “{name}”: only the first {count} parameters are read	strana {page}: přechod “{name}”: čte se jen prvních {count} parametrů
+	Conversion	Převod
+	Mirror Edges	Zrcadlit okraje
+	Motion Tile	Pohyblivá dlaždice
+	Output Height	Výstupní výška
+	Output Width	Výstupní šířka
+	Polar Coordinates	Polární souřadnice
+	Polar to Rectangular	Z polárních na pravoúhlé
+	Rectangular to Polar	Z pravoúhlých na polární
+	Tile Center	Střed dlaždice
+	Tile Height	Výška dlaždice
+	Tile Width	Šířka dlaždice
+	Set Caption Style/Layer/Review/Lock	Nastavit styl/vrstvu/kontrolu/zámek titulku
+	Time Displacement	Časový posun
+	Max Displacement (seconds)	Maximální posun (sekundy)
+	Mask feather	Prolnutí masky
+	Mask opacity	Průhlednost masky
+	Mask expansion	Rozšíření masky
+	Background Blur	Rozostření pozadí
+	Matte Layer	Vrstva masky
+	Matte From	Maska z
+	Matte Feather	Změkčení masky
+	Stretch Matte to Fit	Roztáhnout masku na velikost
+	Invert Matte	Invertovat masku
+	Ripple	Vlnky
+	Ripple Center	Střed vlnek
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Tvůrce krátkých videí
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Krátké svislé video v jednom okně v rychlém režimu editoru CFA4 Qt
+	DIF stream	Proud DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Chránit heslem
+	Repeat the password	Zopakujte heslo
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Zapomenuté heslo nelze obnovit. Chráněný soubor otevře jen CFA4.
+	Short password: use at least 12 characters.	Krátké heslo: použijte alespoň 12 znaků.
+	Enter a password.	Zadejte heslo.
+	The passwords do not match.	Hesla se neshodují.
+	Import pack…	Importovat balíček…
+	Open a recipe folder first; the pack is unpacked into it.	Nejdřív otevřete složku s recepty; balíček se rozbalí do ní.
+	{n} files unpacked into {dest}.	Rozbaleno souborů: {n} do {dest}.
+	Background Replace	Výměna pozadí
+	Replacement Layer	Náhradní vrstva
+	ADM file:	Soubor ADM:
+	Choose an output file other than the source.	Vyberte výstupní soubor odlišný od zdroje.
+	Choose two different tracks.	Vyberte dvě různé stopy.
+	First track:	První stopa:
+	Objects (track: UID, format, pack):	Objekty (stopa: UID, formát, balík):
+	Output file:	Výstupní soubor:
+	Second track:	Druhá stopa:
+	Swap ADM Tracks	Vyměnit stopy ADM
+	Swap ADM Tracks…	Vyměnit stopy ADM…
+	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
+	{n} tracks, {m} objects	Stop: {n}, objektů: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Titulky se vloží do aktivní sekvence. Soubor s přepisem nebo oEmbed vyžaduje položku.
+	Imported ({provider}).	Importováno ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (položka {item}): {provider}, revize {revision}, {file}
+	Add to selection	Přidat do výběru
+	Area selection	Výběr oblasti
+	Combination	Kombinace
+	Deselect	Zrušit výběr
+	Multi-button gesture	Víceklávesové gesto
+	On release	Při uvolnění
+	Rocker	Kolébka
+	Wheel	Kolečko
+	Wheel down	Kolečko dolů
+	Wheel left	Kolečko doleva
+	Wheel right	Kolečko doprava
+	Wheel up	Kolečko nahoru
+	after {gesture}	po {gesture}
+	area	oblast
+	gesture	gesto
+	rocker	kolébka
+	selection	výběr
+	Goal	Cíl
+	(start of the plan)	(začátek plánu)
+	3D (ST 429-10)	Stereoskopické 3D (ST 429-10)
+	Acceptance criteria	Akceptační kritéria
+	Add to favourites	Přidat do oblíbených
+	Agent	Softwarový agent
+	All motion	Všechny pohyby
+	All origins	Všechny původy
+	All recipes	Všechny recepty
+	Anchor X	Kotva X
+	Anchor Y	Kotva Y
+	Apply Effect	Použít efekt
+	Caution	Pozor
+	Certificates	Certifikáty
+	Changes requested	Požadovány změny
+	Completed	Dokončeno
+	Content hash: {hash}	Hash obsahu: {hash}
+	Dependencies	Závislosti
+	Exclusions	Výjimky
+	Executing	Probíhá provádění
+	Execution authorized	Provedení schváleno
+	Expected output	Očekávaný výstup
+	Favourites	Oblíbené
+	HTML (shown as text, not run):	HTML (zobrazeno jako text, nespouští se):
+	Import Report	Zpráva o importu
+	Important	Důležité
+	Imported	Importované
+	Mine	Moje
+	Motion blur	Rozmazání pohybem
+	Motion blur angle	Úhel rozmazání pohybem
+	No plans yet.	Zatím žádné plány.
+	Not carried into the exported file:	Nepřenášeno do exportovaného souboru:
+	Nothing was changed: the clip keeps its keyframes.	Nic se nezměnilo: klip si ponechává své klíčové snímky.
+	Own	Vlastní
+	Plan Review	Kontrola plánu
+	Plan scope	Rozsah plánu
+	Plans are not available: {why}	Plány nejsou k dispozici: {why}
+	Recently used	Naposledy použité
+	Remove from favourites	Odebrat z oblíbených
+	Replace keyframes	Nahradit klíčové snímky
+	Risks	Rizika
+	Session	Relace
+	Show report	Zobrazit zprávu
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip už má klíčové snímky v místech, kde tento recept animuje. Nahradit je klíčovými snímky z receptu? Jedno Zpět je vrátí.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Výsledek není totožný s výstupem zdrojového programu: {unsupported} prvků nebylo importováno a {converted} bylo převedeno přibližně.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Tento projekt nemá žádné 3D prostředky. Importujte soubor glTF, GLB, OBJ nebo STL.
+	Tip	Rada
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
+	{n} plans	{n} plánů

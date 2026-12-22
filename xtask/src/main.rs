@@ -45,6 +45,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("mpegts", 0),
     ("dvd", 0),
     ("bluray", 0),
+    ("crypt", 0),
     ("st2110", 0),
     ("mpeg2v", 0),
     ("dv", 0),
@@ -152,8 +153,11 @@ const LAYERS: &[(&str, u8)] = &[
     ("route", 1),
     ("audit", 1),
     ("tcsync", 1),
+    ("tlx", 1),
+    ("afd", 1),
     ("surface-catalog", 1),
     ("tcsync-io", 5),
+    ("alsa-announce", 5),
     ("surface", 5),
     ("surface-adapters", 5),
     ("metrics", 1),
@@ -163,7 +167,10 @@ const LAYERS: &[(&str, u8)] = &[
     ("expr", 1),
     ("vdb", 1),
     ("usd-probe", 1),
+    ("usd-import", 1),
     ("model3d", 1),
+    ("texture-model", 1),
+    ("texture-backend", 1),
     ("tasks", 2),
     ("preview", 2),
     ("plan-review", 2),
@@ -176,6 +183,8 @@ const LAYERS: &[(&str, u8)] = &[
     ("recipe", 2),
     ("style", 2),
     ("sfx", 2),
+    ("gate", 2),
+    ("pack", 2),
     ("ctx", 2),
     ("codecs", 2),
     ("keyframe", 2),
@@ -184,9 +193,12 @@ const LAYERS: &[(&str, u8)] = &[
     ("captions", 2),
     ("external", 2),
     ("credits", 2),
+    ("lineart", 2), // CFA4-LINEART-001: depends on nothing (pure maths); hosted by the renderer (L3) only
     ("speech", 2),
+    ("face", 2),
     ("tts", 2),
     ("tts-text", 2),
+    ("hte", 2),
     ("interchange", 2),
     ("rawadapter", 2),
     ("redline", 2),
@@ -201,6 +213,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("playback", 3),
     ("export", 3),
     ("dcp-validate", 3),
+    ("pkg-validate", 3),
     ("dcp-inspect", 3),
     ("dcpomatic", 3),
     ("smart-edit", 3),
@@ -212,6 +225,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("gstreamer", 5),
     ("ffmpeg", 5),
     ("obs", 5),
+    ("media-ops", 5),
     ("ui-egui", 5),
     ("automation", 5),
     ("cfa4", 6),
@@ -232,6 +246,9 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("vdb", "sandbox"),
     ("account-client", "fetch-client"),
     ("usd-probe", "sandbox"),
+    ("usd-import", "usd-probe"),
+    ("usd-import", "model3d"),
+    ("texture-backend", "texture-model"),
     ("media", "frame"),
     ("io-core", "frame"),
     ("capture", "frame"),
@@ -245,16 +262,19 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("export", "smart-edit"),
     ("scopes", "gpu"),
     ("gpu", "render"),
+    ("surface", "surface-adapters"),
     ("cli", "cfa4"),
     ("tts", "tts-text"),
     // the MCP server submits plans through the shared `plan.*` JSON methods of the store (Plan Review, PLR-F1)
     ("automation", "store"),
+    // the control surface MIDI reader takes its hot-plug from the shared System Announce crate (CONTROL-SURFACE-001 F1b-A, plan D-2)
+    ("surface", "alsa-announce"),
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).
 const UI_ONLY: &[&str] = &["cfa4-ui", "egui", "eframe", "egui-wgpu", "winit", "rfd", "cpal", "muda"];
 
-/// Device I/O crates: only L5 (`surface`, `tcsync-io`) may depend on them (ADR 0012,
+/// Device I/O crates: only L5 (`surface`, `alsa-announce`, `tcsync-io`) may depend on them (ADR 0012,
 /// Consequences; CFA4-CONTROL-SURFACE-GESTURE-001 MG7, decision D5).
 const L5_ONLY: &[&str] = &["alsa", "alsa-sys", "evdev", "udev", "inotify", "libudev-sys"];
 

@@ -8,14 +8,14 @@ A 16. lépcső jóváhagyva (István, 2026-11-07). **A G1-jelentésekben rögzí
 
 | Lépcső | G1 | Függ |
 |---|---|---|
-| [1. Audit Trail](CFA4-BACKLOTHUB-G1-01-AUDIT-TRAIL-2026-11-06.md) | Feltételes PASS | #40, #41 ([CFA4-AUDIT-001 vázlat](CFA4-AUDIT-001-TERVVAZLAT-2026-11-06.md)) |
+| [1. Audit Trail](CFA4-BACKLOTHUB-G1-01-AUDIT-TRAIL-2026-11-06.md) | Feltételes PASS | #40, #41 ([CFA4-AUDIT-001 vázlat](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-AUDIT-001-1.0.md)) |
 | [2. Production Management](CFA4-BACKLOTHUB-G1-02-PRODUCTION-MANAGEMENT-2026-11-06.md) | Feltételes PASS | #42 |
 | [3. Production Structure](CFA4-BACKLOTHUB-G1-03-PRODUCTION-STRUCTURE-2026-11-06.md) | PASS | – |
 | [4. Workflow Engine (mag)](CFA4-BACKLOTHUB-G1-04-WORKFLOW-ENGINE-MAG-2026-11-06.md) | PASS | – |
 | [5. Task Management](CFA4-BACKLOTHUB-G1-05-TASK-MANAGEMENT-2026-11-06.md) | Feltételes PASS | #43 |
 | [6. Production Dashboard](CFA4-BACKLOTHUB-G1-06-PRODUCTION-DASHBOARD-2026-11-06.md) | PASS | – |
 | [7. Search](CFA4-BACKLOTHUB-G1-07-SEARCH-2026-11-06.md) | Feltételes PASS | #44 |
-| [8. Asset Management](CFA4-BACKLOTHUB-G1-08-ASSET-MANAGEMENT-2026-11-06.md) | Feltételes PASS | #43, #45 ([File Services vázlat](CFA4-FILE-SERVICES-001-TERVVAZLAT-2026-11-06.md)), V1 mérés a G2 előtt |
+| [8. Asset Management](CFA4-BACKLOTHUB-G1-08-ASSET-MANAGEMENT-2026-11-06.md) | Feltételes PASS | #43, #45 ([File Services vázlat](../CFA4-FILE-SERVICES-001-1.0.md)), V1 mérés a G2 előtt |
 | [9. Workfiles](CFA4-BACKLOTHUB-G1-09-WORKFILES-2026-11-06.md) | Feltételes PASS | #46 |
 | [10. Publisher](CFA4-BACKLOTHUB-G1-10-PUBLISHER-2026-11-06.md) | PASS | – |
 | [11. Loader](CFA4-BACKLOTHUB-G1-11-LOADER-2026-11-06.md) | PASS | – |
@@ -45,7 +45,7 @@ A 16. lépcső jóváhagyva (István, 2026-11-07). **A G1-jelentésekben rögzí
 | Identity/Permissions | Nincs terve; M1-ben OS-felhasználó (#41, #42) | M2 |
 | File Services (CFA4-FILE-SERVICES-001) | Tervvázlat kész, jóváhagyásra vár (#43, #45) | 5. (csatolmány), 8., 14., 20., 26. |
 | Universal Search | Nincs terve; a BacklotHub saját PostgreSQL-keresése (#44) | – |
-| Application Launcher | [Terv](CFA4-APP-LAUNCHER-001-TERVVAZLAT-2026-11-13.md) jóváhagyva (2026-11-14, #55, #56); AL-0 a `main`-ben (#1275, ADR 0014, 2026-11-15) | 9. (megnyitás), 11a. |
+| Application Launcher | [Terv](../CFA4-APP-LAUNCHER-001-1.0.md) jóváhagyva (2026-11-14, #55, #56); AL-0 a `main`-ben (#1275, ADR 0014, 2026-11-15) | 9. (megnyitás), 11a. |
 | Media Services | ADR 0007 beolvasztva; megvalósítás MS-1…MS-3 | 8., 10., 13. |
 | Event Fabric | Terv jóváhagyva, melléklet beolvasztva (#669); EF-R1 megvalósítás | 12. |
 | Media QC (`cfa4-qc`) | Terv jóváhagyva (2026-10-27), megvalósítás egy másik projektben | 25. |

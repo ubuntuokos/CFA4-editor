@@ -234,7 +234,8 @@ pub fn smooth(tr: &Trajectories, params: &Params) -> Option<Smoothed> {
     if tr.frames < 8 || tr.tracks.is_empty() {
         return None;
     }
-    let params = Params { window: params.window.max(8), ..*params };
+    // a window longer than the clip is the whole clip (else no window starts and nothing is smoothed)
+    let params = Params { window: params.window.max(8).min(tr.frames), ..*params };
     let kernel = gaussian_kernel(params.sigma.max(0.5));
     let step = (params.window / 2).max(1);
     let mut starts: Vec<usize> = (0..tr.frames.saturating_sub(params.window / 2)).step_by(step).collect();
@@ -311,6 +312,18 @@ mod tests {
     fn rms(v: impl Iterator<Item = f64>) -> f64 {
         let (s, n) = v.fold((0.0, 0usize), |(s, n), x| (s + x * x, n + 1));
         (s / n.max(1) as f64).sqrt()
+    }
+
+    /// CFA4-STABILIZER-001 S5: a smoothing window longer than the clip (the default smoothness gives
+    /// 72 frames, a one-second clip has 24) used to start no window at all, so nothing was smoothed.
+    #[test]
+    fn a_window_longer_than_the_clip_still_smooths_the_whole_clip() {
+        let tr = scene(24, 0.0);
+        let sm = smooth(&tr, &Params { window: 72, rank: 6, sigma: 12.0 }).unwrap();
+        assert_eq!(sm.frames.len(), 24);
+        for (k, f) in sm.frames.iter().enumerate() {
+            assert!(f.len() >= 60, "frame {k} has only {} smoothed points", f.len());
+        }
     }
 
     #[test]

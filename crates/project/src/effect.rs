@@ -273,31 +273,60 @@ const TRANSFORM: &[&str] = &["Video Effects", "Transform"];
 pub const STEREO_3D: &[&str] = &["Video Effects", "Stereoscopic 3D"];
 /// CFA4's own folder (not in Premiere's bin): stylized looks (film grain, print and screen looks).
 pub const CREATIVE_LOOKS: &[&str] = &["Video Effects", "Creative Looks"];
+/// Starburst: how many rays each highlight sends out.
+pub const STARBURST_RAYS: &[&str] = &["4", "6", "8"];
 /// CFA4's own folder (not in Premiere's bin): retouch and picture-enhancement effects.
 pub const ENHANCE: &[&str] = &["Video Effects", "Enhance"];
 /// CFA4's own folder (not in Premiere's bin): digital and analogue damage looks.
 pub const GLITCH: &[&str] = &["Video Effects", "Glitch"];
+/// Tone Map: the tone curves (BT.2390, Narkowicz's ACES fit, extended Reinhard to the source peak).
+pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 /// CFA4's own Video Effects folders, which Premiere's catalogue does not have.
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
     "slit_scan",
+    "time_displacement",
+    "background_blur",
+    "background_replace",
+    "adaptive_sharpen",
     "spill_suppress",
+    "hsl_qualifier",
+    "channel_matte",
     "difference_matte",
     "inner_outer_matte",
+    "displacement_map",
+    "radial_zoom_blur",
+    "box_blur",
+    "fractal_noise",
+    "glow_bloom",
+    "polar_coordinates",
     "translucent_key",
     "matte_refine",
     "six_point_pin",
+    "ripple",
+    "motion_tile",
+    "tone_map",
     "film_gate",
     "particles",
     "bit_crush",
     "block_glitch",
     "databend",
     "vhs",
+    "vertical_sync_roll",
+    "tv_reception",
+    "old_tv",
     "scan_line_jitter",
     "tile_jitter",
+    "screen_jump",
+    "wave_jitter",
+    "line_block",
+    "analog_noise",
+    "digital_stripe",
     "datamosh_bloom",
     "rack_focus",
+    "quick_glitch",
+    "kaleidoscope_mirror",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];
@@ -534,12 +563,41 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video(
+            "box_blur",
+            "Box Blur",
+            BLUR,
+            vec![
+                fs("radius", "Blur Radius", 0.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("iterations", "Iterations", 1.0, (1.0, 5.0), (1.0, 5.0), "", 0),
+                ch("dimensions", "Blur Dimensions", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
+                b("repeat_edge", "Repeat Edge Pixels", false),
+            ],
+        ),
+        video(
             "directional_blur",
             "Directional Blur",
             BLUR,
             vec![ang("direction", "Direction", 0.0), fs("length", "Blur Length", 0.0, (0.0, 1000.0), (0.0, 20.0), "", 1)],
         ),
+        video(
+            "radial_zoom_blur",
+            "Radial Blur",
+            BLUR,
+            vec![
+                ch("kind", "Blur Type", &["Spin", "Zoom"], 0),
+                fs("amount", "Amount", 0.0, (0.0, 100.0), (0.0, 100.0), "", 1),
+                pt("center", "Blur Center", f64::NAN, f64::NAN),
+                ch("quality", "Quality", &["Draft", "Good", "Best"], 1),
+            ],
+        ),
         video("sharpen", "Sharpen", BLUR, vec![fs("amount", "Sharpen Amount", 0.0, (0.0, 4000.0), (0.0, 100.0), "", 0)]),
+        // CFA4-SHADERS-001 SP2: contrast-adaptive sharpening (also an mpv playback shader)
+        video(
+            "adaptive_sharpen",
+            "Adaptive Sharpen",
+            BLUR,
+            vec![fs("amount", "Amount", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0), fs("limit", "Limit", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0)],
+        ),
         video(
             "unsharp_mask",
             "Unsharp Mask",
@@ -635,6 +693,31 @@ fn build_effects() -> Vec<EffectDef> {
             ],
         ),
         video(
+            "fractal_noise",
+            "Fractal Noise",
+            GENERATE,
+            vec![
+                ch("kind", "Noise Type", &["Fractal", "Turbulent"], 0),
+                fs("scale", "Scale", 100.0, (2.0, 4000.0), (10.0, 1000.0), "px", 0),
+                fs("complexity", "Complexity", 4.0, (1.0, 8.0), (1.0, 8.0), "", 0),
+                fs("contrast", "Contrast", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
+                fs("brightness", "Brightness", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 0),
+                f("evolution", "Evolution", 0.0, -10000.0, 10000.0, ""),
+                f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%"),
+            ],
+        ),
+        video(
+            "glow_bloom",
+            "Glow",
+            STYLIZE,
+            vec![
+                fs("threshold", "Threshold", 60.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("radius", "Glow Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 500.0), (0.0, 300.0), "%", 0),
+                b("glow_only", "Glow Only", false),
+            ],
+        ),
+        video(
             "noise",
             "Noise",
             NOISE,
@@ -656,6 +739,19 @@ fn build_effects() -> Vec<EffectDef> {
         ),
         video("horizontal_flip", "Horizontal Flip", TRANSFORM, vec![]),
         video("vertical_flip", "Vertical Flip", TRANSFORM, vec![]),
+        // CFA4-SHADERS-001 SP1: HDR → SDR tone mapping with a choice of curve
+        video(
+            "tone_map",
+            "Tone Map",
+            COLOR_CORR,
+            vec![
+                ch("curve", "Curve", TONE_CURVES, 0),
+                fs("exposure", "Exposure", 0.0, (-8.0, 8.0), (-4.0, 4.0), "", 2),
+                fs("source_peak", "Source Peak", 1000.0, (203.0, 10_000.0), (203.0, 4000.0), "nits", 0),
+                fs("hue_preservation", "Hue Preservation", 100.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("highlight_desaturation", "Highlight Desaturation", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+            ],
+        ),
         video("stereo_swap_eyes", "Swap Eyes", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0)]),
         video("stereo_to_2d", "Stereo to 2D", STEREO_3D, vec![ch("frame_layout", "Frame Layout", STEREO_LAYOUTS, 0), ch("eye", "Eye", STEREO_EYES, 0)]),
         video(
@@ -685,6 +781,42 @@ fn build_effects() -> Vec<EffectDef> {
                 col("ink", "Ink Color", [0.05, 0.05, 0.05, 1.0]),
                 col("paper", "Paper Color", [0.98, 0.96, 0.9, 1.0]),
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        // CFA4-SHADERS-001 H5: colour looks (Duotone, Gradient Map, Night Vision)
+        video(
+            "duotone",
+            "Duotone",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.12, 0.05, 0.4, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.82, 0.35, 1.0]),
+                fs("contrast", "Contrast", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("balance", "Balance", 0.0, (-100.0, 100.0), (-100.0, 100.0), "", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "gradient_map",
+            "Gradient Map",
+            CREATIVE_LOOKS,
+            vec![
+                col("shadow_color", "Shadow Color", [0.05, 0.02, 0.15, 1.0]),
+                col("midtone_color", "Midtone Color", [0.85, 0.2, 0.35, 1.0]),
+                col("highlight_color", "Highlight Color", [1.0, 0.95, 0.6, 1.0]),
+                fs("midpoint", "Midpoint", 50.0, (1.0, 99.0), (1.0, 99.0), "%", 1),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "night_vision",
+            "Night Vision",
+            CREATIVE_LOOKS,
+            vec![
+                col("color", "Color", [0.3, 1.0, 0.35, 1.0]),
+                fs("gain", "Gain", 200.0, (0.0, 800.0), (0.0, 400.0), "%", 0),
+                fs("noise", "Noise", 25.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                fs("vignette", "Vignette", 50.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
             ],
         ),
         video(
@@ -740,6 +872,62 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
             ],
         ),
+        // Light looks (CFA4-SHADERS-001 H3)
+        video(
+            "starburst",
+            "Starburst",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 40.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ch("rays", "Rays", STARBURST_RAYS, 0),
+                ang("angle", "Angle", 45.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "diffraction",
+            "Diffraction",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 75.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("length", "Length", 60.0, (0.0, 200.0), (0.0, 200.0), "px", 0),
+                ang("angle", "Angle", 0.0),
+                fs("intensity", "Intensity", 60.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "light_trails",
+            "Light Trails",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 70.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("frames", "Trail Length", 8.0, (0.0, 30.0), (0.0, 30.0), "", 0),
+                fs("decay", "Decay", 80.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+            ],
+        ),
+        video(
+            "neon",
+            "Neon",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 10.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+                fs("intensity", "Intensity", 150.0, (0.0, 400.0), (0.0, 200.0), "%", 1),
+                fs("background", "Background", 20.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
+        video(
+            "hue_drift",
+            "Hue Drift",
+            CREATIVE_LOOKS,
+            vec![
+                ang("hue", "Hue Shift", 0.0),
+                fs("speed", "Speed", 0.1, (-10.0, 10.0), (-2.0, 2.0), "", 2),
+                fs("spread", "Spread", 60.0, (-3600.0, 3600.0), (-360.0, 360.0), "°", 0),
+                fs("blend", "Blend With Original", 0.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
+            ],
+        ),
         video(
             "film_grain",
             "Film Grain",
@@ -774,7 +962,43 @@ fn build_effects() -> Vec<EffectDef> {
                 f("shutter_angle", "Shutter Angle", 180.0, 0.0, 360.0, ""),
             ],
         ),
+        video(
+            "displacement_map",
+            "Displacement Map",
+            DISTORT,
+            vec![
+                ch("map", "Map", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("h_channel", "Horizontal Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 1),
+                ch("v_channel", "Vertical Channel", &["Off", "Red", "Green", "Blue", "Alpha", "Luma"], 2),
+                f("h_amount", "Horizontal Displacement", 0.0, -500.0, 500.0, "px"),
+                f("v_amount", "Vertical Displacement", 0.0, -500.0, 500.0, "px"),
+                ch("edges", "Edges", &["Clamp", "Wrap", "Transparent"], 0),
+            ],
+        ),
+        video(
+            "polar_coordinates",
+            "Polar Coordinates",
+            DISTORT,
+            vec![
+                ch("kind", "Conversion", &["Rectangular to Polar", "Polar to Rectangular"], 0),
+                fs("interpolation", "Interpolation", 100.0, (0.0, 100.0), (0.0, 100.0), "%", 0),
+                pt("center", "Center", f64::NAN, f64::NAN),
+            ],
+        ),
         video("mirror", "Mirror", DISTORT, vec![pt("center", "Reflection Center", f64::NAN, f64::NAN), ang("angle", "Reflection Angle", 0.0)]),
+        video(
+            "motion_tile",
+            "Motion Tile",
+            STYLIZE,
+            vec![
+                pt("center", "Tile Center", f64::NAN, f64::NAN),
+                fs("tile_w", "Tile Width", 100.0, (1.0, 1000.0), (1.0, 400.0), "%", 0),
+                fs("tile_h", "Tile Height", 100.0, (1.0, 1000.0), (1.0, 400.0), "%", 0),
+                fs("out_w", "Output Width", 100.0, (0.0, 1000.0), (0.0, 400.0), "%", 0),
+                fs("out_h", "Output Height", 100.0, (0.0, 1000.0), (0.0, 400.0), "%", 0),
+                b("mirror", "Mirror Edges", false),
+            ],
+        ),
         video("offset", "Offset", TRANSFORM, vec![pt("shift", "Shift Center To", f64::NAN, f64::NAN), f("blend", "Blend With Original", 0.0, 0.0, 100.0, "%")]),
         video(
             "lens_distortion",
@@ -805,6 +1029,18 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("width", "Wave Width", 40.0, (1.0, 4000.0), (1.0, 400.0), "", 0),
                 ang("direction", "Direction", 90.0),
                 fs("speed", "Wave Speed", 1.0, (-100.0, 100.0), (-10.0, 10.0), "", 1),
+            ],
+        ),
+        video(
+            "ripple",
+            "Ripple",
+            DISTORT,
+            vec![
+                pt("center", "Ripple Center", f64::NAN, f64::NAN),
+                fs("amplitude", "Amplitude", 10.0, (-1000.0, 1000.0), (-100.0, 100.0), "px", 1),
+                fs("wavelength", "Wavelength", 60.0, (2.0, 4000.0), (4.0, 400.0), "px", 0),
+                ang("phase", "Phase", 0.0),
+                fs("radius", "Radius", 0.0, (0.0, 8000.0), (0.0, 2000.0), "px", 0),
             ],
         ),
         video(
@@ -911,7 +1147,32 @@ fn build_effects() -> Vec<EffectDef> {
                 ch("output", "Output", &["Composite", "Alpha Channel"], 0),
             ],
         ),
+        video(
+            "hsl_qualifier",
+            "HSL Qualifier",
+            KEYING,
+            vec![
+                f("hue", "Hue", 120.0, 0.0, 360.0, "°"),
+                f("hue_range", "Hue Range", 60.0, 1.0, 360.0, "°"),
+                f("sat_min", "Saturation Min", 20.0, 0.0, 100.0, "%"),
+                f("luma_min", "Lightness Min", 0.0, 0.0, 100.0, "%"),
+                f("luma_max", "Lightness Max", 100.0, 0.0, 100.0, "%"),
+                f("soft", "Softness", 30.0, 0.0, 100.0, "%"),
+                ch("mode", "Output", &["Keep Selection", "Remove Selection", "Matte View"], 0),
+            ],
+        ),
         video("luma_key", "Luma Key", KEYING, vec![f("threshold", "Threshold", 0.0, 0.0, 100.0, "%"), f("cutoff", "Cutoff", 0.0, 0.0, 100.0, "%")]),
+        video(
+            "channel_matte",
+            "Channel Matte",
+            KEYING,
+            vec![
+                ch("matte", "Matte", &["None", "Video 1", "Video 2", "Video 3", "Video 4"], 0),
+                ch("channel", "Matte Channel", &["Alpha", "Red", "Green", "Blue", "Luma"], 0),
+                b("reverse", "Reverse", false),
+                ch("output", "Output", &["Composite", "Alpha Channel"], 0),
+            ],
+        ),
         video(
             "inner_outer_matte",
             "Inner/Outer Matte",

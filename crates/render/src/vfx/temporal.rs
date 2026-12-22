@@ -116,6 +116,53 @@ pub fn slit_scan(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     }
 }
 
+/// Time Displacement (B6 H-14, own code): the brightness of a map layer (Video 1-4, display luma) picks the
+/// moment each pixel shows, from `-Max Displacement` (black) through now (mid grey) to `+Max Displacement`
+/// (white) seconds. The clip is sampled at `Slices` moments (2-32), fetched and accumulated one at a time,
+/// so memory stays at three images whatever the slice count; neighbouring moments cross-fade linearly.
+/// A moment outside the media falls back to the current picture. No map or no time span: unchanged.
+pub fn time_displacement(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let Some(env) = cx.env else { return };
+    let idx = chv(e, "map") as usize;
+    let span = fv(e, "max_time", cx) as f64;
+    if idx == 0 || !span.is_finite() || span.abs() < 1e-6 {
+        return;
+    }
+    let (w, h) = (img.w, img.h);
+    if w == 0 || h == 0 || img.px.len() != w * h * 4 {
+        return;
+    }
+    let Some(map) = env.track(idx - 1) else { return };
+    let n = (fv(e, "slices", cx).clamp(2.0, 32.0) as usize).max(2);
+    let last = (n - 1) as f32;
+    // per pixel position of the map's brightness along the slices (0 = black ... n - 1 = white)
+    let m = env.layer_to_output();
+    let pos: Vec<f32> = (0..w * h)
+        .into_par_iter()
+        .map(|i| {
+            let o = m.apply(Vec2::new((i % w) as f64 + 0.5, (i / w) as f64 + 0.5));
+            let s = map.sample_bilinear(o.x as f32, o.y as f32);
+            let a = s[3];
+            let l = if a > 1e-6 { crate::effects::enc([cfa4_color::luma709(s[0] / a, s[1] / a, s[2] / a); 3])[0] } else { 0.0 };
+            (if l.is_finite() { l.clamp(0.0, 1.0) } else { 0.5 }) * last
+        })
+        .collect();
+    let current = std::mem::replace(img, Image::new(w, h));
+    for k in 0..n {
+        let dt = span * (2.0 * k as f64 / (n - 1) as f64 - 1.0);
+        let fetched = env.frame(dt, e).filter(|f| f.w == w && f.h == h && f.px.len() == current.px.len());
+        let src = fetched.as_ref().unwrap_or(&current);
+        img.px.par_chunks_mut(4).zip(src.px.par_chunks(4)).enumerate().for_each(|(i, (o, p))| {
+            let wk = (1.0 - (pos[i] - k as f32).abs()).max(0.0);
+            if wk > 0.0 {
+                for (o, p) in o.iter_mut().zip(p) {
+                    *o += p * wk;
+                }
+            }
+        });
+    }
+}
+
 /// Combine echo layers (index 0 = the current frame) with an Echo Operator.
 pub(crate) fn combine_echoes(layers: &[(Image, f32)], op: u32) -> Image {
     let (w, h) = (layers[0].0.w, layers[0].0.h);
@@ -210,8 +257,87 @@ fn centroid_cache() -> &'static CentroidCache {
     C.get_or_init(Default::default)
 }
 
-/// Auto Reframe: keeps the subject (a saliency centroid averaged over a time window set by the
-/// Motion Preset) in frame while zooming the clip to fill the sequence (or a chosen aspect).
+// ------------------------------------------------------------------ faces (Auto Reframe ▸ Subject: Face)
+
+/// Finds faces in a picture for Auto Reframe's Face subject (CFA4-CFA3-CREATIVE-001 0.4 §3, F2).
+/// The engine installs one ([`set_face_finder`]) once the YuNet model is downloaded; without one,
+/// the Face subject keeps the saliency centroid.
+pub trait FaceFinder: Send + Sync {
+    /// The faces in `img` (linear RGBA at analysis size), in its pixels.
+    fn faces(&self, img: &Image) -> Vec<cfa4_face::Face>;
+}
+
+/// Width faces are looked for at (YuNet finds faces from about 10 pixels): a two-shot's faces stay
+/// big enough while the analysis stays cheap.
+pub(crate) const FACE_ANALYSIS_WIDTH: f32 = 640.0;
+
+type FinderSlot = Mutex<Option<Arc<dyn FaceFinder>>>;
+fn finder_slot() -> &'static FinderSlot {
+    static F: OnceLock<FinderSlot> = OnceLock::new();
+    F.get_or_init(Default::default)
+}
+
+/// Face centres (0..1 of the frame; `None`: no face) per (clip, frame, pick).
+type FaceCache = Mutex<HashMap<(u64, i64, u8), Option<(f32, f32)>>>;
+fn face_cache() -> &'static FaceCache {
+    static C: OnceLock<FaceCache> = OnceLock::new();
+    C.get_or_init(Default::default)
+}
+
+/// Install (or remove, `None`) the face finder; cached face positions are forgotten.
+pub fn set_face_finder(f: Option<Arc<dyn FaceFinder>>) {
+    if let Ok(mut slot) = finder_slot().lock() {
+        *slot = f;
+    }
+    if let Ok(mut c) = face_cache().lock() {
+        c.clear();
+    }
+}
+
+/// Whether a face finder is installed (the Face subject really follows faces).
+pub fn face_finder_installed() -> bool {
+    face_finder().is_some()
+}
+
+fn face_finder() -> Option<Arc<dyn FaceFinder>> {
+    finder_slot().lock().ok().and_then(|f| f.clone())
+}
+
+/// The centre (0..1 of the frame) of the face `pick` chooses in `img`, if there is one.
+fn face_center(finder: &dyn FaceFinder, img: &Image, pick: cfa4_face::Pick) -> Option<(f32, f32)> {
+    if img.w == 0 || img.h == 0 {
+        return None;
+    }
+    let f = cfa4_face::pick(&finder.faces(img), pick)?;
+    let (x, y) = f.center();
+    let c = ((x / img.w as f32).clamp(0.0, 1.0), (y / img.h as f32).clamp(0.0, 1.0));
+    (c.0.is_finite() && c.1.is_finite()).then_some(c)
+}
+
+/// The weighted mean of `at(frame)` over the Motion Preset's window around now; `None` when no
+/// frame in the window gave a position.
+fn window_mean(env: &dyn FxEnv, now: f64, (half, step): (f64, f64), mut at: impl FnMut(i64, f64) -> Option<(f32, f32)>) -> Option<(f64, f64)> {
+    let fps = env.frame_rate().max(1.0);
+    let mut acc = (0.0f64, 0.0f64, 0.0f64);
+    let mut k = -half;
+    while k <= half + 1e-9 {
+        let t = now + k;
+        if t >= -1e-9 && t <= env.clip_seconds() + 1e-9 {
+            let id = (t * fps).round() as i64;
+            if let Some((u, v)) = at(id, fps) {
+                let wgt = 1.0 - (k / (half + step)).abs();
+                acc = (acc.0 + u as f64 * wgt, acc.1 + v as f64 * wgt, acc.2 + wgt);
+            }
+        }
+        k += step;
+    }
+    (acc.2 > 0.0).then(|| (acc.0 / acc.2, acc.1 / acc.2))
+}
+
+/// Auto Reframe: keeps the subject in frame while zooming the clip to fill the sequence (or a
+/// chosen aspect). The subject is a saliency centroid, or with Subject: Face the face the Face
+/// choice picks (YuNet); both are averaged over a time window set by the Motion Preset. A window
+/// without a face (or no face finder installed) falls back to the saliency centroid.
 pub fn auto_reframe(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let (lw, lh) = (img.w as f64, img.h as f64);
     // the frame the layer must fill, in layer pixels (Motion at its defaults places the layer
@@ -225,7 +351,13 @@ pub fn auto_reframe(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
         (0, None) => return,
         (a, _) => {
-            let r = [16.0 / 9.0, 9.0 / 16.0, 1.0, 4.0 / 5.0, 16.0 / 9.0][a.min(4) as usize];
+            let r = match a {
+                5 => {
+                    let c = fv(e, "custom_aspect", cx) as f64;
+                    if c.is_finite() { c.clamp(0.1, 10.0) } else { 1.0 }
+                }
+                a => [16.0 / 9.0, 9.0 / 16.0, 1.0, 4.0 / 5.0, 16.0 / 9.0][a.min(4) as usize],
+            };
             if lw / lh > r { (lh * r, lh) } else { (lw, lw / r) }
         }
     };
@@ -233,40 +365,56 @@ pub fn auto_reframe(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let z = (target.0 / lw).max(target.1 / lh).max(1.0) * zoom_user;
     // window of the source that stays visible
     let (vw, vh) = (target.0.min(lw * z) / z, target.1.min(lh * z) / z);
-    let (half, step) = [(1.0, 0.25), (0.5, 0.125), (0.15, 0.05)][chv(e, "preset").min(2) as usize];
+    let window = [(1.0, 0.25), (0.5, 0.125), (0.15, 0.05)][chv(e, "preset").min(2) as usize];
+    let finder = if chv(e, "subject") == 1 { face_finder() } else { None };
+    let pick = chv(e, "face").min(2);
     let subject = match cx.env {
         Some(env) => {
             let key = env.clip_key();
-            let fps = env.frame_rate().max(1.0);
-            let mut acc = (0.0f64, 0.0f64, 0.0f64);
-            let mut k = -half;
-            while k <= half + 1e-9 {
-                let t = cx.seconds + k;
-                if t >= -1e-9 && t <= env.clip_seconds() + 1e-9 {
-                    let id = (t * fps).round() as i64;
-                    let cached = centroid_cache().lock().ok().and_then(|c| c.get(&(key, id)).copied());
-                    let c = cached.or_else(|| {
-                        let f = env.source_frame(id as f64 / fps - cx.seconds, (160.0 / env.source_size().0.max(1) as f32).min(1.0))?;
-                        let c = saliency_centroid(&f);
-                        if let Ok(mut m) = centroid_cache().lock() {
-                            if m.len() > 100_000 {
-                                m.clear();
+            let faces = finder.as_ref().and_then(|finder| {
+                window_mean(env, cx.seconds, window, |id, fps| {
+                    let cached = face_cache().lock().ok().and_then(|c| c.get(&(key, id, pick as u8)).copied());
+                    match cached {
+                        Some(c) => c,
+                        None => {
+                            let scale = (FACE_ANALYSIS_WIDTH / env.source_size().0.max(1) as f32).min(1.0);
+                            // a frame that cannot be read is not remembered as one without a face
+                            let f = env.source_frame(id as f64 / fps - cx.seconds, scale)?;
+                            let c = face_center(finder.as_ref(), &f, cfa4_face::Pick::from_index(pick));
+                            if let Ok(mut m) = face_cache().lock() {
+                                if m.len() > 100_000 {
+                                    m.clear();
+                                }
+                                m.insert((key, id, pick as u8), c);
                             }
-                            m.insert((key, id), c);
+                            c
                         }
-                        Some(c)
-                    });
-                    if let Some((u, v)) = c {
-                        let wgt = 1.0 - (k / (half + step)).abs();
-                        acc = (acc.0 + u as f64 * wgt, acc.1 + v as f64 * wgt, acc.2 + wgt);
                     }
-                }
-                k += step;
-            }
-            if acc.2 > 0.0 { (acc.0 / acc.2, acc.1 / acc.2) } else { (0.5, 0.5) }
+                })
+            });
+            faces
+                .or_else(|| {
+                    window_mean(env, cx.seconds, window, |id, fps| {
+                        let cached = centroid_cache().lock().ok().and_then(|c| c.get(&(key, id)).copied());
+                        cached.or_else(|| {
+                            let f = env.source_frame(id as f64 / fps - cx.seconds, (160.0 / env.source_size().0.max(1) as f32).min(1.0))?;
+                            let c = saliency_centroid(&f);
+                            if let Ok(mut m) = centroid_cache().lock() {
+                                if m.len() > 100_000 {
+                                    m.clear();
+                                }
+                                m.insert((key, id), c);
+                            }
+                            Some(c)
+                        })
+                    })
+                })
+                .unwrap_or((0.5, 0.5))
         }
         None => {
-            let (u, v) = saliency_centroid(&img.downsample2());
+            let small = img.downsample2();
+            let face = finder.as_ref().and_then(|f| face_center(f.as_ref(), &small, cfa4_face::Pick::from_index(pick)));
+            let (u, v) = face.unwrap_or_else(|| saliency_centroid(&small));
             (u as f64, v as f64)
         }
     };

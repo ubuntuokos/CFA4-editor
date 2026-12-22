@@ -560,6 +560,10 @@ fn the_api_level_follows_the_driver() {
 fn api_13_1_tuning_constants_match_the_header() {
     assert_eq!(NV_ENC_CAPS_SUPPORT_LOOKAHEAD_LEVEL, 56);
     assert_eq!(NV_ENC_CAPS_SUPPORT_UNIDIRECTIONAL_B, 57);
+    // step (b): counted from `NV_ENC_CAPS_NUM_MAX_BFRAMES` = 0 (`WIDTH_MIN` = 45 is two after `BFRAME_REF_MODE`)
+    assert_eq!(NV_ENC_CAPS_SUPPORT_BFRAME_REF_MODE, 43);
+    assert_eq!(NV_ENC_CAPS_SUPPORT_TEMPORAL_FILTER, 55);
+    assert_eq!((NV_ENC_BFRAME_REF_MODE_HIERARCHICAL, NV_ENC_TEMPORAL_FILTER_LEVEL_4), (4, 4));
     assert_eq!(NV_ENC_TUNING_INFO_ULTRA_HIGH_QUALITY, 5);
     assert_eq!((NV_ENC_LOOKAHEAD_LEVEL_0, NV_ENC_LOOKAHEAD_LEVEL_3, NV_ENC_LOOKAHEAD_LEVEL_AUTOSELECT), (0, 3, 15));
     assert_eq!(INIT_ENABLE_UNIDIRECTIONAL_B, 0x1000);

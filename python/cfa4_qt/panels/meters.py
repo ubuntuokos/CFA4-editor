@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QFont, QFontMetricsF, QPainter, QPaintEvent, Q
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from .. import theme
+from ..design import content
 from ..i18n import tr
 
 FLOOR = -90.0
@@ -28,10 +29,10 @@ SCALE_PX = 11
 READOUT_PX = 12
 
 # egui's colours (theme.rs / widgets.rs meter_bar)
-TP_OVER = QColor(0xE0, 0x50, 0x40)
-RED = QColor(0xE3, 0x48, 0x50)
-YELLOW = QColor(0xF0, 0xF0, 0x4F)
-DANGER = QColor(0xE3, 0x48, 0x50)
+TP_OVER = QColor(content.METER_TP_OVER)
+RED = QColor(content.METER_RED)
+YELLOW = QColor(content.METER_YELLOW)
+DANGER = QColor(content.METER_DANGER)
 
 CHANNEL_NAMES = {
     1: ("M",),

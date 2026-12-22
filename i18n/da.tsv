@@ -4225,6 +4225,16 @@ export.summary	Low	lav
 	Clear Legibility Markers	Ryd læsbarhedsmarkører
 	Text legibility: no problems found	Tekstens læsbarhed: ingen problemer fundet
 	Text legibility: {count} problems marked on the timeline (orange markers)	Tekstens læsbarhed: {count} problemer markeret på tidslinjen (orange markører)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Lodret billedrul
+	Rolls per Second	Rul pr. sekund
+	Bar Height	Højde på synkbjælke
+	Tear	Flænge
+	TV Reception	Tv-modtagelse
+	Ghost Offset	Spøgelsesforskydning
+	Ghost Strength	Spøgelsesstyrke
+	Interference	Interferens
+	Old TV	Gammelt tv
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Bitreduktion
 	Bits per Channel	Bit pr. kanal
@@ -4255,6 +4265,17 @@ export.summary	Low	lav
 	Tiles	Fliser
 	Band Direction	Båndretning
 	Jitter Direction	Rystelsesretning
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Billedspring
+	Jumps per Second	Spring pr. sekund
+	Wave Jitter	Bølgerystelse
+	Line Block	Linjeblokke
+	Band Height	Båndhøjde
+	Analog Noise	Analog støj
+	Digital Stripe	Digital stribe
+	Density	Tæthed
+	Stripe Height	Stribehøjde
+	Color Intensity	Farveintensitet
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halvtone
 	Dither	Dithering
@@ -4649,6 +4670,13 @@ export.summary	Low	lav
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	side {page}: grafikskabelonen “{template}” har ikke felt til al blokkens tekst; resten udelades
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	side {page}: skabelonfeltet “{control}” → “{part}” bruges ikke (ingen sådan tekstkontrol, eller ikke hoved, brødtekst eller hale)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	side {page}: billeder udelades på titel-, fortekst-, kapitel- og navneskiltsider
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Stammen
+	Downsample	Nedsampling
+	Period	Periode
+	Slice Length	Udsnitslængde
+	Probability	Sandsynlighed
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Automatisk farve
 	Auto Contrast	Automatisk kontrast
@@ -4658,6 +4686,9 @@ export.summary	Low	lav
 	Black Clip	Sort klipning
 	White Clip	Hvid klipning
 	Snap Neutral Midtones	Neutraliser mellemtoner
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Flyt ned
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Flytter et 2,39:1-billede med sorte bjælker til bunden af billedet: begge sorte bjælker øverst, plads til undertekster
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% øverst til venstre
 	Picture-in-picture: 35 % scale in the upper left	Billede i billede: 35 % skalering øverst til venstre
@@ -4669,6 +4700,11 @@ export.summary	Low	lav
 	Split screen: the middle half of the picture fills the left half of the frame	Delt skærm: billedets midterste halvdel fylder venstre halvdel af rammen
 	Split Screen Right	Delt skærm højre
 	Split screen: the middle half of the picture fills the right half of the frame	Delt skærm: billedets midterste halvdel fylder højre halvdel af rammen
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Gradientkort
+	Night Vision	Nattesyn
+	Midtone Color	Mellemtonefarve
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Scanlinjestyrke
@@ -4695,6 +4731,13 @@ export.summary	Low	lav
 	Lower Threshold	Nedre tærskel
 	Upper Threshold	Øvre tærskel
 	Ascending	Stigende
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Stjernestråler
+	Diffraction	Diffraktion
+	Light Trails	Lysspor
+	Trail Length	Sporlængde
+	Neon	Neon
+	Hue Drift	Nuancedrift
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Tidsbaseret støjreduktion
 	Frames Each Side	Billeder på hver side
@@ -4846,6 +4889,11 @@ export.summary	Low	lav
 	24-bit	24 bit
 	32-bit float	32-bit flydende komma
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch-pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Adaptiv skarphed
+	Limit	Begrænsning
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residual
@@ -4854,6 +4902,19 @@ export.summary	Low	lav
 	Encode Resolution	Kodningsopløsning
 	Half	Halv
 	Quarter	Kvart
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Hurtig glitch
+	Kaleidoscope Mirror	Kalejdoskopspejl
+	Glitch Amount	Glitch-mængde
+	Channel Shift	Kanalforskydning
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Tonemapping
+	Source Peak	Kildens top
+	Hue Preservation	Bevar farvetone
+	Highlight Desaturation	Afmætning af højlys
+	BT.2390	BT.2390
+	ACES Filmic	ACES-film
+	Soft Filmic	Blød film
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-blomstring
 	Start Time (seconds)	Starttid (sekunder)
@@ -5218,6 +5279,8 @@ export.summary	Low	lav
 	DVD menu	DVD-menu
 	Menu title	Menutitel
 	Chapter menu	Kapitelmenu
+	DVD subtitles	DVD-undertekster
+	Subtitle language (en)	Undertekstsprog (en)
 	System	System
 	Locations	Placeringer
 	External Programs	Eksterne programmer
@@ -5780,6 +5843,8 @@ export.summary	Low	lav
 	Quality tuning	Kvalitetsjustering
 	Lookahead	Lookahead
 	Unidirectional B-frames	Envejs B-frames
+	Hierarchical B-frames	Hierarkiske B-frames
+	Temporal filter	Tidsfilter
 	High quality	Høj kvalitet
 	Ultra high quality	Ultrahøj kvalitet
 	Headphone monitor	Hovedtelefonmonitor
@@ -5889,3 +5954,398 @@ export.summary	Low	lav
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	En DCP afspilles på biografhøjttalere: DCP-o-matic får højttalermikset.
 # F10-C19b: media layer
 	New Media Layer	Nyt medielag
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D-mus
+	Adapter: {adapter}	Adapter: {adapter}
+	All statuses	Alle statusser
+	All types	Alle typer
+	All vendors	Alle producenter
+	Best effort	Efter bedste evne
+	Blocked: see the reason above.	Blokeret: se årsagen ovenfor.
+	Blocked: {reason}	Blokeret: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitet
+	Connection	Forbindelse
+	Control surface	Kontrolflade
+	Controller Devices	Controllerenheder
+	Controller Devices…	Controllerenheder…
+	Dial / key pad	Drejeknap / tastatur
+	In use by another program	Bruges af et andet program
+	Indirect (system driver)	Indirekte (systemdriver)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD-tastatur
+	Last test	Sidste test
+	Loading the device catalogue…	Indlæser enhedskataloget…
+	Model dependent	Afhænger af modellen
+	Network controller	Netværkscontroller
+	No feature is listed for this model yet.	Ingen funktion er angivet for denne model endnu.
+	No hardware test report yet.	Ingen hardwaretestrapport endnu.
+	Only part of it is verified by a hardware test report.	Kun en del er bekræftet af en hardwaretestrapport.
+	Partial	Delvis
+	Partially verified	Delvist bekræftet
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Planlagt
+	Re-verification needed: the report is for another adapter version.	Ny bekræftelse nødvendig: rapporten gælder en anden adapterversion.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Skrivebeskyttet: alle enheder, som CFA4 planlægger eller understøtter, tilsluttet eller ej. Status beregnes ud fra hardwaretestrapporter.
+	Reason	Årsag
+	Search by name…	Søg efter navn…
+	Status: {status} · Goal: {goal}	Status: {status} · Mål: {goal}
+	The adapter does not offer this feature.	Adapteren tilbyder ikke denne funktion.
+	The device catalogue could not be read: {error}	Enhedskataloget kunne ikke læses: {error}
+	This engine does not offer the device catalogue.	Denne motor tilbyder ikke enhedskataloget.
+	USB	USB
+	Unavailable	Utilgængelig
+	Unsupported	Ikke understøttet
+	Verified	Bekræftet
+	Verified with firmware {firmware}.	Bekræftet med firmware {firmware}.
+	Virtual device	Virtuel enhed
+	none yet	ingen endnu
+	{shown} of {total} device(s)	{shown} af {total} enhed(er)
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Certifikatkæder
+	Signer	Underskriver
+	Intermediate	Mellemliggende
+	Root	Rod
+	Valid until	Gyldig til
+	Thumbprint	Fingeraftryk
+	Edit rate	Redigeringshastighed
+	Aspect ratio	Billedformat
+	Encrypted	Krypteret
+	Signature verifies	Signaturen er gyldig
+	Signature does not verify: {error}	Signaturen er ugyldig: {error}
+	Chain problem: {error}	Kædeproblem: {error}
+	Issuer	Udsteder
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Inferenskørsel
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimentel, kun for eksperter. Dette starter en lokal inferensmotor fra tredjepart på denne computer. Brug den kun, hvis du forstår, hvad det betyder for hukommelse, diskplads og sikkerhed.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: ikke installeret. Kørslen er slukket og kan endnu ikke tændes herfra.
+	Enable the local inference runtime	Aktivér den lokale inferenskørsel
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimentel, ikke verificeret: tekstgenerering, chat, billedforståelse, struktureret udtræk.
+	Not available: embeddings, audio and video.	Ikke tilgængelig: indlejringer, lyd og video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Motoren kører som en separat proces, som kun dette program kan nå på denne computer. Den har ingen netværksadgang under kørsel, sender ingen telemetri og henter ingen modeller. Kun modelfiler, du selv leverer, bruges.
+	Models are managed in the Model Manager, not here.	Modeller håndteres i Modelstyringen, ikke her.
+# F10-C19c: layer groups
+	Stagger	Forskydning
+	Choose…	Vælg…
+	File:	Fil:
+	Item:	Element:
+	Importing…	Importerer…
+	Import External File	Importér ekstern fil
+	Import External File…	Importér ekstern fil…
+	Show origins	Vis oprindelse
+	HLS ABR ladder	HLS ABR-stige
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming-stige: H.264 i 1080p, 720p, 480p og 360p (6, 3, 1,5 og 0,8 Mbps), AAC 160 kbps, segmenter på 6 sekunder; højere opløsninger end sekvensen udelades
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Skærm til afspilning i fuld skærm
+	Warn when free space is below	Advar, når ledig plads er under
+	When a camera card is inserted	Når et kamerakort indsættes
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Hvid med kontur
+	White on a dark box	Hvid på mørk boks
+	Yellow, outlined	Gul med kontur
+	Make Captions	Lav undertekster
+	Transcribing…	Transskriberer…
+	{count} captions	Undertekster: {count}
+	No captions yet	Ingen undertekster endnu
+	Make Quick Clip Captions	Lav undertekster til hurtigklip
+	Quick Clip Caption Style	Undertekststil for hurtigklip
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD-acceleration: tilgængelig med denne GPU (eksperimentel)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD-acceleration: kun CPU (ROCm-runtime kan ikke bruges)
+	ROCm runtime: {version}	ROCm-runtime: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: ikke installeret. Kørselsmiljøet er slukket.
+	Status: installed and off.	Status: installeret og slukket.
+	Status: running.	Status: kører.
+	I understand the warning above and want to use the runtime.	Jeg har forstået advarslen ovenfor og vil bruge kørselsmiljøet.
+	No sound folder	Ingen lydmappe
+	Search sounds	Søg efter lyde
+	Place at playhead	Placer ved afspilningshovedet
+	{n} sounds loaded.	{n} lyde indlæst.
+	{n} sounds were refused (first: {id}: {reason}).	{n} lyde blev afvist (første: {id}: {reason}).
+	{n} sounds	{n} lyde
+	Licence: {spdx}	Licens: {spdx}
+	Source: {source}	Kilde: {source}
+	Credit: {credit}	Kreditering: {credit}
+	Sound Effects	Lydeffekter
+	No style folder	Ingen stilmappe
+	No style	Ingen stil
+	Open styles…	Åbn stilarter…
+	{n} styles loaded.	{n} stilarter indlæst.
+	{n} styles were refused (first: {folder}: {message}).	{n} stilarter blev afvist (første: {folder}: {message}).
+	Roles: {roles}	Roller: {roles}
+	Stream Copy	Streamkopi
+	Stream Copy failed.	Streamkopiering mislykkedes.
+	Bit-exact	Bitidentisk
+	Compatible	Kompatibel
+	MPEG-TS profile	MPEG-TS-profil
+	Preserve	Bevar
+	Verify	Kontrollér
+	Copying…	Kopierer…
+	Cancelling…	Annullerer…
+	Guarantee	Garanti
+	Multiplex	Multiplex
+	Service name	Tjenestenavn
+	Service provider	Tjenesteudbyder
+	Timestamps	Tidsstempler
+	HSL Qualifier	HSL-kvalificering
+	Lightness Min	Mindste lysstyrke
+	Lightness Max	Største lysstyrke
+	Keep Selection	Behold valg
+	Remove Selection	Fjern valg
+	Matte View	Mattevisning
+	Allow this external request?	Tillad denne eksterne anmodning?
+	Provider	Udbyder
+	Purpose	Formål
+	Address called	Kaldt adresse
+	Host	Vært
+	Leaves this computer	Forlader denne computer
+	Size limit	Størrelsesgrænse
+	Size reported	Oplyst størrelse
+	Terms	Vilkår
+	Target	Mål
+	Only project metadata	Kun projektmetadata
+	File: {path}	Fil: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Størrelseskontrol
+	I allow this one request	Jeg tillader denne ene anmodning
+	Approval is not connected yet; nothing is sent.	Godkendelsen er ikke tilsluttet endnu; intet sendes.
+	The called address, with the video address inside it	Den kaldte adresse med videoens adresse indlejret
+	This computer's IP address	Denne computers IP-adresse
+	The program name (User-Agent: CFA4)	Programnavnet (User-Agent: CFA4)
+	Object View	Objektvisning
+	{objects} objects, {beds} bed channels	{objects} objekter, {beds} bed-kanaler
+	Mask Reveal	Maskeafsløring
+	Start Size	Startstørrelse
+	Expansion	Udvidelse
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Motiv
+	Saliency	Fremtrædenhed
+	Face	Ansigt
+	Largest	Største
+	Leftmost	Længst til venstre
+	Rightmost	Længst til højre
+	Custom Aspect	Brugerdefineret format
+	Quick Clip Split Screen	Delt skærm i hurtigklip
+	Follow faces	Følg ansigter
+	Auto Reframe keeps a face in the picture instead of the busiest area	Automatisk omkadrering holder et ansigt i billedet i stedet for det travleste område
+	Top and bottom	Top og bund
+	Split Screen	Delt skærm
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	To personer i de to halvdele: det valgte klip (et tobillede) eller klippet under afspilningshovedet
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Denne version har ikke ansigtsgenkendelse: automatisk omkadrering følger det travleste område
+	Face model	Ansigtsmodel
+	Download the face model	Hent ansigtsmodellen
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Ansigtsmodellen ({kb} KB, {licence}) er ikke hentet: læs licensen, accepter den, og hent den.
+	Downloading the face model…	Henter ansigtsmodellen…
+	The face model was downloaded.	Ansigtsmodellen blev hentet.
+	Channel Matte	Kanalmaske
+	Matte Channel	Maskekanal
+	Displacement Map	Forskydningskort
+	Map	Kort
+	Horizontal Channel	Vandret kanal
+	Vertical Channel	Lodret kanal
+	Edges	Kanter
+	Clamp	Fastlås
+	Wrap	Ombryd
+	Transparent	Gennemsigtig
+	Template tracker	Skabelonsporing
+	Production Board	Produktionstavle
+	Ready for approval	Klar til godkendelse
+	Not ready for approval: {reason}	Ikke klar til godkendelse: {reason}
+	Blur Type	Sløringstype
+	Blur Center	Sløringscenter
+	Best	Bedst
+	Text Reveal	Tekstafsløring
+	Bold	Fed
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	tæt på længden
+	whole sentences	hele sætninger
+	few pauses	få pauser
+	lively	livlig
+	keywords	nøgleord
+	Keywords (optional)	Nøgleord (valgfrit)
+	Find Clips	Find klip
+	Find stretches of this length in what is said (transcribes the clip first)	Finder afsnit af denne længde i det, der bliver sagt (transskriberer klippet først)
+	Clip Suggestions	Klipforslag
+	Play	Afspil
+	Use This Clip	Brug dette klip
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Behold kun dette afsnit af hurtigklippet (Fortryd henter resten tilbage)
+	{count} suggestions	{count} forslag
+	No stretch of this length was found: try another length	Der blev ikke fundet et afsnit af denne længde: prøv en anden længde
+	Looking for clips…	Søger efter klip…
+	Clip kept. Undo brings the whole video back.	Klippet er beholdt. Fortryd henter hele videoen tilbage.
+	The clip changed: find clips again	Klippet er ændret: søg efter klip igen
+	Suggest Quick Clips	Foreslå hurtigklip
+	Use Clip Suggestion	Brug klipforslag
+	Debugging	Fejlfinding
+	Information	Information
+	Log level	Logniveau
+	Logs and Diagnostics	Logge og diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Motoren skriver sin log til mappen Logs i datamappen, én fil om dagen, som gemmes i 14 dage. Miljøvariablen RUST_LOG tilsidesætter dette niveau, hvis den er sat.
+	Expressions…	Udtryk…
+	Functions:	Funktioner:
+	Run on a volume…	Kør på et volumen…
+	This machine trusts this source.	Denne maskine har tillid til denne kilde.
+	This machine does not trust this source yet: it cannot be run here.	Denne maskine har endnu ikke tillid til denne kilde: den kan ikke køres her.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Pakken er skrevet: {path} ({files} filer). CFA4 sender den ingen steder hen.
+	CFA4 editor	CFA4-editor
+	Collecting…	Indsamler…
+	Component	Komponent
+	Copied.	Kopieret.
+	Create Diagnostics Bundle…	Opret diagnosticeringspakke…
+	Log folder: {path}	Logmappe: {path}
+	Open Log Folder	Åbn logmappen
+	The bundle could not be written: {message}	Pakken kunne ikke skrives: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versionerne af de programmer og biblioteker, som denne CFA4 kører på. Kopiér dem ind i en fejlrapport.
+	Versions	Versioner
+	not found on this computer	ikke fundet på denne computer
+	not known	ukendt
+	not part of this build	ikke en del af dette build
+	Box Blur	Boksesløring
+	Blur Radius	Sløringsradius
+	Iterations	Iterationer
+	Fractal Noise	Fraktal støj
+	Fractal	Fraktal
+	Gate	Gate
+	Measure Production	Mål produktion
+	Layer	Lag
+	Lock	Lås
+	Needs review	Skal gennemses
+	Needs fix	Skal rettes
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Skabelon fra reference…
+	A video's shots and beats become a skeleton; then give each shot your own picture	En videos indstillinger og beats bliver et skelet; giv derefter hver indstilling dit eget billede
+	Replace Shot…	Erstat indstilling…
+	The chosen shot takes your picture and keeps its place and length	Den valgte indstilling får dit billede og beholder plads og længde
+	Finding the reference's shots…	Finder referencens indstillinger…
+	{count} shots found: choose a shot, then Replace Shot…	{count} indstillinger fundet: vælg en, derefter Erstat indstilling…
+	Quick Clip Template from Reference…	Hurtigklipskabelon fra reference…
+	Replace Quick Clip Shot…	Erstat hurtigklippets indstilling…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	side {page}: overgangen “{name}” har ingen parameter “{param}”; den udelades
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	side {page}: overgang “{name}”: “{param}” kan ikke være “{value}”; den beholder sin standardværdi
+	page {page}: transition “{name}”: only the first {count} parameters are read	side {page}: overgang “{name}”: kun de første {count} parametre læses
+	Conversion	Konvertering
+	Mirror Edges	Spejl kanter
+	Motion Tile	Bevægelsesfliser
+	Output Height	Outputhøjde
+	Output Width	Outputbredde
+	Polar Coordinates	Polære koordinater
+	Polar to Rectangular	Polær til retvinklet
+	Rectangular to Polar	Retvinklet til polær
+	Tile Center	Flisecenter
+	Tile Height	Flisehøjde
+	Tile Width	Flisebredde
+	Set Caption Style/Layer/Review/Lock	Angiv undertekstens stil/lag/gennemgang/lås
+	Time Displacement	Tidsforskydning
+	Max Displacement (seconds)	Maks. forskydning (sekunder)
+	Mask feather	Maskefjer
+	Mask opacity	Maskeopacitet
+	Mask expansion	Maskeudvidelse
+	Background Blur	Sløring af baggrund
+	Matte Layer	Maskelag
+	Matte From	Maske fra
+	Matte Feather	Maskens blødgøring
+	Stretch Matte to Fit	Stræk maske til at passe
+	Invert Matte	Inverter maske
+	Ripple	Krusninger
+	Ripple Center	Midte af krusninger
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Kortvideo-værktøj
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Lav en kort lodret video i ét vindue med CFA4 Qt-editorens hurtige tilstand
+	DIF stream	DIF-strøm
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Beskyt med adgangskode
+	Repeat the password	Gentag adgangskoden
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	En glemt adgangskode kan ikke gendannes. Kun CFA4 kan åbne den beskyttede fil.
+	Short password: use at least 12 characters.	Kort adgangskode: brug mindst 12 tegn.
+	Enter a password.	Indtast en adgangskode.
+	The passwords do not match.	Adgangskoderne er ikke ens.
+	Import pack…	Importér pakke…
+	Open a recipe folder first; the pack is unpacked into it.	Åbn først en opskriftsmappe; pakken pakkes ud i den.
+	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.
+	Background Replace	Udskift baggrund
+	Replacement Layer	Erstatningslag
+	ADM file:	ADM-fil:
+	Choose an output file other than the source.	Vælg en outputfil, der er forskellig fra kilden.
+	Choose two different tracks.	Vælg to forskellige spor.
+	First track:	Første spor:
+	Objects (track: UID, format, pack):	Objekter (spor: UID, format, pakke):
+	Output file:	Outputfil:
+	Second track:	Andet spor:
+	Swap ADM Tracks	Byt ADM-spor
+	Swap ADM Tracks…	Byt ADM-spor…
+	Swapped ({n} objects moved): {file}	Byttet ({n} objekter flyttet): {file}
+	{n} tracks, {m} objects	{n} spor, {m} objekter
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertekster går til den aktive sekvens. En transskriptions- eller oEmbed-fil kræver et element.
+	Imported ({provider}).	Importeret ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (element {item}): {provider}, revision {revision}, {file}
+	Add to selection	Tilføj til markering
+	Area selection	Områdemarkering
+	Combination	Kombination
+	Deselect	Fravælg
+	Multi-button gesture	Flerknapsbevægelse
+	On release	Ved slip
+	Rocker	Vippebevægelse
+	Wheel	Hjul
+	Wheel down	Hjul ned
+	Wheel left	Hjul til venstre
+	Wheel right	Hjul til højre
+	Wheel up	Hjul op
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	bevægelse
+	rocker	vippe
+	selection	markering
+	Goal	Mål
+	(start of the plan)	(starten af planen)
+	3D (ST 429-10)	Stereoskopisk 3D (ST 429-10)
+	Acceptance criteria	Acceptkriterier
+	Add to favourites	Føj til favoritter
+	Agent	Softwareagent
+	All motion	Alle bevægelser
+	All origins	Alle oprindelser
+	All recipes	Alle opskrifter
+	Anchor X	Anker X
+	Anchor Y	Anker Y
+	Apply Effect	Anvend effekt
+	Caution	Forsigtig
+	Certificates	Certifikater
+	Changes requested	Ændringer ønsket
+	Completed	Fuldført
+	Content hash: {hash}	Indholdshash: {hash}
+	Dependencies	Afhængigheder
+	Exclusions	Undtagelser
+	Executing	Udfører
+	Execution authorized	Udførelse godkendt
+	Expected output	Forventet output
+	Favourites	Favoritter
+	HTML (shown as text, not run):	HTML (vist som tekst, ikke kørt):
+	Import Report	Importrapport
+	Important	Vigtigt
+	Imported	Importeret
+	Mine	Mine egne
+	Motion blur	Bevægelsessløring
+	Motion blur angle	Vinkel for bevægelsessløring
+	No plans yet.	Ingen planer endnu.
+	Not carried into the exported file:	Ikke overført til den eksporterede fil:
+	Nothing was changed: the clip keeps its keyframes.	Intet blev ændret: klippet beholder sine nøglebilleder.
+	Own	Egne
+	Plan Review	Plangennemgang
+	Plan scope	Planens omfang
+	Plans are not available: {why}	Planer er ikke tilgængelige: {why}
+	Recently used	Senest brugt
+	Remove from favourites	Fjern fra favoritter
+	Replace keyframes	Erstat nøglebilleder
+	Risks	Risici
+	Session	Arbejdssession
+	Show report	Vis rapport
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klippet har allerede nøglebilleder, hvor denne opskrift animerer. Erstat dem med opskriftens? Ét Fortryd bringer dem tilbage.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Resultatet er ikke identisk med kildeprogrammets output: {unsupported} elementer blev ikke importeret, og {converted} blev konverteret omtrentligt.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dette projekt har ingen 3D-aktiver. Importér en glTF-, GLB-, OBJ- eller STL-fil.
+	Tip	Råd
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
+	{n} plans	{n} planer

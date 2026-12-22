@@ -1,6 +1,6 @@
-# CFA4 FFmpeg Skill – Linux megvalósítási terv 1.1
+# CFA4 FFmpeg Skill – Linux megvalósítási terv 1.2
 
-**Verzió:** FINAL 1.1 (jóváhagyva 2026-10-31, véglegesítve és újra jóváhagyva 2026-11-29)
+**Verzió:** FINAL 1.2 (jóváhagyva 2026-10-31; újra jóváhagyva 2026-11-29; az F0 CFA4-oldali mátrix és az F2–F7 hiányosság-felmérés jóváhagyva és véglegesítve 2026-12-12)
 **Dátum:** 2026-10-30; utolsó módosítás 2026-11-29
 **Projekt:** CinemaFundArchitecture4 (CFA4)
 **Állapot:** a tulajdonos (`ubuntuokos`) a tervet jóváhagyta és a fejlesztést 2026-11-29-én elindította. A `proxy` kikerült az első körből (döntés: 2026-11-29, döntéskártya). Az F0 első jelentése külön PR-ban van (`CFA4-FFMPEG-SKILL-F0-2026-11-29.md`). A terv szövege a tulajdonos jóváhagyott dokumentumának másolata; az alábbi bevezető „fejlesztés nem indul el” mondata a jóváhagyás előtti állapotot rögzíti.
@@ -196,3 +196,52 @@ A végleges 1.1-es tervet összevetettem az értékeléssel és a CFA4 repó `ma
 
 A fejlesztés a 2026-11-29-i jóváhagyással elindult; ez felülírja a korábbi „csak a működő AI-réteg után” feltételt. A terv a repó `docs/plans/` mappájában van.
 
+
+## F0 – CFA4-oldali mátrix (2026-12-12, jóváhagyva)
+
+Kódolvasás a `main` ágon (`fc879c54`); kód nem készült ehhez a fejezethez. A skill-oldali tényeket a [`CFA4-FFMPEG-SKILL-F0-2026-11-29.md`](CFA4-FFMPEG-SKILL-F0-2026-11-29.md) adja. Besorolás: EXISTS = a CFA4-ben van azonos képességű parancs vagy parancssori funkció; PARTIAL = van rész-képesség, de nem azonos; MISSING = nincs.
+
+| Művelet (9) | CFA4-oldali megfelelő | Besorolás | Döntés | Megjegyzés |
+|---|---|---|---|---|
+| probe | `cfa4-cli probe` (`apps/cfa4-cli/src/probe.rs`) | EXISTS | adapter, csak kiegészítő (VFR/HDR-jelentés összevetése) | a natív a mérvadó |
+| check | `cfa4-cli qc` / `qc.run`, `cfa4-qc` profilok | EXISTS | adapter: a skill platformspecifikációs ellenőrzése, kiegészítés | két külön szerződés, nem váltják ki egymást |
+| scenes | `clip.sceneEditDetection`, `segments.detectScenes` | EXISTS | adapter, EDL/kontaktlap kimenet miatt | |
+| cropdetect | nincs (csak `crates/edit/src/frame_size.rs` méretezés) | MISSING | adapter | a QC-ben nincs fekete-sáv-felismerés |
+| look | `qc` kontaktlap (`--contact-sheet`), `contact_sheet.rs` | PARTIAL | adapter, csak `--no-timecode` | a `drawtext` nincs a buildben |
+| loudness | `cfa4-audio-dsp` `loudness.rs`, `qc` `audio.loudness`, export `loudnessLufs` | EXISTS | adapter (kétmenetes normalizálás fájlra); a natív a projekt-motorban marad | |
+| cut | `edit.cut`, `cfa4-export` smart-cut / stream copy | EXISTS | adapter csak fájl-szintű stream copy vágásra | idővonal-vágást nem váltja ki |
+| silence | `silence.regions`, `segments.detect*` | EXISTS | adapter (`--list`, EDL, timemap) | |
+| export | `export.start`, `export.presets.*`, ProRes natív | EXISTS | adapter csak `--preset prores` | AV1/H.264 az alapbuildben nincs |
+
+**Összegzés:** 9 műveletből 7 EXISTS (probe, check, scenes, loudness, cut, silence, export), 1 PARTIAL (look), 1 MISSING (cropdetect). Az adapter tehát elsősorban fájl-szintű, projekten kívüli segédműveletet ad; a natív motor nem cserélődik. A fizikai mérések (Landlock, cgroup, SHA-256 a referenciagépen) a [`deferred-physical-tests.md`](../development/deferred-physical-tests.md) 2026-11-29-i sorában vannak; az F1-ben nem kellenek.
+
+**Kapu (F0 → F1):** a gazda/tulajdonos jóváhagyja ezt a mátrixot és a 9 műveletes P0 listát. István 2026-12-12-én kifejezetten kérte a továbbhaladást; az F1 kódja addig csak a saját ágán, „Ready for review” állapotban várja, és a mátrix jóváhagyásáig nem olvasztható be.
+
+## F2–F7 előkészítő felmérés: hiányosságok és pótlásuk (2026-12-12, jóváhagyva)
+
+A terv F2-től előre olvasva, a repó állapotával összevetve. Kód nem készült. Ami itt „megoldva”, azt a terv eddigi szövege nem írta le, de a repóban van rá minta; ami „döntés”, azt a tulajdonosnak kell kimondania.
+
+| # | Hiányosság | Megoldás | Állapot |
+|---|---|---|---|
+| 1 | **Folyamatcsoport leállítása**: a terv `process-wrap` crate-et vagy `unsafe`-et említett | A repóban kész, biztonságos minta van: `crates/dcp-inspect/src/process.rs` és `crates/dcpomatic/src/process.rs` (`rustix::process::kill_process_group`, `CommandExt::process_group(0)`, SIGINT majd 5 s türelem után kill, időkorlát, lemezre író kimenet). Az F2 ezt követi; új függőség és `unsafe` nem kell, `process-wrap` kiesik | megoldva |
+| 2 | **Az AC-xx átvételi feltételek szövege nincs a repóban** (a terv csak azonosítókra hivatkozik: AC-01…AC-15, a 1.0-s tervből) | F2-höz kellő négy, a terv szövegéből levezetve: **AC-02** ismeretlen művelet, kulcs, út vagy érték elutasítva, semmi nem fut (az F1 tesztjei); **AC-03** a bemenet SHA-256-ja, mérete és mtime-ja a futás előtt és után azonos, különben nincs commit; **AC-10** megszakításra (és időtúllépésre) az egész folyamatcsoport leáll, a staging fájlok törlődnek; **AC-15** hibás vagy megszakított futás után nincs végleges kimenet, sikeresnél a kimenet hard linkkel jön létre és meglévő fájlt nem ír felül. Az AC-01, 04–09, 11–14 szövege az F3/F6 előtt kell | **döntés (1): jóváhagyod ezt a szöveget az AC-02/03/10/15-re, és az eredeti AC-lista többi szövegét megadod az F3/F6 előtt** |
+| 3 | **Az adapter sandbox-profilja**: a `cfa4-sandbox` `ProcessKind`-jai (QtGui, Engine, MediaHost, StudioHost, IoHost, BrowserSource, Fetch, PluginHost, ModelConverter, Account) között nincs „MediaOps”; a `MediaHost` nem indíthat programot | Új `ProcessKind::MediaOps`: olvas a jóváhagyott bemeneteket és a skill-könyvtárat, a CFA4 FFmpeg-et, ír csak a `workDir`-be, hálózat nincs, programot csak `python3`, `ffmpeg`, `ffprobe` indíthat. Ez a CFA4-SECURITY-001 projekt crate-je: **átfedés (R1.4)**, külön, kockázatos (CodeRabbit-köteles) PR, az F2 a profil beolvasztásáig a `Mode::Strict`-et kötelezően kéri, és Landlock nélkül nem indul | **döntés (2): a profilt az F2 PR-jával együtt, külön PR-ban készítem el a `cfa4-sandbox`-ban, a gazda egyeztetésével (javasolt), vagy a SECURITY projekt munkamenete adja** |
+| 4 | **CPU- és memóriakorlát**: a `systemd-run --user --scope` és a cpuset delegálás nem mérhető felhőben | CPU: affinitás a folyamatcsoportra (`rustix` `sched_setaffinity`, a 8 mag és az észlelt gép kisebbike). Memória: az F2-ben a folyamatcsoport RSS-ének figyelése és leállítás a küszöbön (ez mindenhol működik); a `systemd-run` MemoryMax a referenciagépes mérés (deferred-physical-tests, már felvéve) után kerül be, addig nem blokkol | megoldva (a mérés halasztott) |
+| 5 | **Erőforrás-foglaló (GUI-verseny)**: „az F0 olvassa ki a megvalósításból” – még nem történt meg | Az F2 önállóan, a foglaló nélkül fut; a foglalóba kötés az F4 (Qt6 panel, Job Monitor) része, a kiolvasás az F4 első lépése. Az F2 kilépési feltétele ezt nem érinti | megoldva (F4-re tolva) |
+| 6 | **Hibakép**: a skill hibáit a CFA4 hibamodelljére kell képezni | A leképezés alapja a szerződés-snapshot (`_contract.py --json --static`, SHA-256 `5e45e845…`): a skill `--json` kimenetének `status` és `error.kind` mezői és kilépési kódjai → `error.kind` ∈ {rejected, failed, timeout, cancelled, missing_tool, verification_failed}. Az F2 első lépése a leképezés táblája és tesztje | megoldva (F2 1. lépés) |
+| 7 | **Szerződés-snapshot helye és tesztje** | Gépi adat: `docs/plans/CFA4-FFMPEG-SKILL-PLAN-001/contract-2.22.1.json` (R1.14b: gépi adat a projektmappába, szöveges terv nélkül); a teszt a katalógus minden kapcsolóját a snapshot `input_schema`-jával veti össze; a negyedéves frissítés ezt a fájlt cseréli | megoldva |
+| 8 | **Integrációs teszt környezete**: kell a skill és a CFA4 FFmpeg | A tesztek `CFA4_FFMPEG_SKILL_DIR` és `CFA4_FFMPEG_BIN` híján kihagyják magukat (mint a betűtípus-tesztek), a fixture-ök ffmpeg-gel készülnek a `target/fixtures/` alá. Új CI-lépés (workflow-módosítás, kockázatos PR) nem része az F2-nek; a gazda helyi vagy kézi futtatással igazolja | megoldva |
+| 9 | **Provenance formátuma és helye** | `<kimenet>.provenance.json` a kimenet mellett, ugyanazzal a commit-lépéssel (az F2 adatmodellje: művelet, skill-verzió és commit, FFmpeg/ffprobe verzió, paraméterhash, bemenetek és kimenet teljes SHA-256-ja, méret, időtartam, a `doctor` figyelmeztetései) | **döntés (3): sidecar-fájl a kimenet mellett (javasolt), vagy a projekt nyilvántartásába kerül (az F4 után)** |
+| 10 | **Python elérési út** | `/usr/bin/python3` (Ubuntu 26.04), felülírható a `CFA4_MEDIA_OPS_PYTHON`-nal; a `doctor` ellenőrzi a ≥ 3.12 verziót (az F1-ben kész) | megoldva |
+| 11 | **Az F3 (csomagolás) halasztva** | Változatlan: nem része a folyamatnak a kiadás-közeli állapotig | változatlan |
+
+**Következmény a fázisokra.** Az F2 három jóváhagyott lépésben mehet: (a) hibakép és szerződés-teszt, (b) futtató (folyamatcsoport, staging, hash, commit/rollback, provenance) a `MediaOps` sandbox-profillal, (c) valós futás a rögzített skillel és az AC-02/03/10/15 integrációs tesztje. Az F2 az F1 PR (#732) beolvasztása után indul friss `main`-ből (R1.5).
+
+**Döntések (István, 2026-12-12, „jóváhagyom és véglegesítsd, mehet a fejlesztés”):** az ajánlások érvényesek. (1) Az AC-02/03/10/15 fenti szövege jóváhagyva; az AC-01, 04–09, 11–14 szövegét István az F3/F6 előtt adja meg. (2) A `MediaOps` sandbox-profil külön, kockázatos PR-ban készül a `cfa4-sandbox`-ban, a gazdával egyeztetve. (3) A provenance a kimenet melletti sidecar-fájl. A fejlesztés (F2) elindulhat; az F0 kapuja teljesült, a #732 beolvasztása után.
+
+## Változásnapló
+
+| Dátum | Változás |
+|---|---|
+| 2026-12-12 | 1.2: F0 CFA4-oldali mátrix hozzáadva; F1 indul a saját ágán |
+| 2026-12-12 | F2–F7 előkészítő felmérés: 11 hiányosság és pótlásuk, 3 döntés (jóváhagyva) |

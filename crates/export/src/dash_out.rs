@@ -42,12 +42,35 @@ pub struct DashRepresentation {
     pub start: u64,
     /// Segment durations in `timescale`, in order.
     pub segments: Vec<u64>,
+    /// Sound only: BCP-47 language (`AdaptationSet@lang`); empty leaves it out.
+    pub language: String,
+    /// Sound only: the `urn:mpeg:dash:role:2011` role (`main`, `alternate`, `commentary`); empty
+    /// leaves it out. Sound with a different language or role goes into an AdaptationSet of its own.
+    pub role: String,
+}
+
+/// A WebVTT subtitle file as a text AdaptationSet: one whole `.vtt` file (`BaseURL`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct DashText {
+    /// `Representation@id` (unique in the manifest).
+    pub id: String,
+    /// BCP-47 language (`lang`); empty leaves the attribute out.
+    pub language: String,
+    /// File name of the `.vtt` file.
+    pub file: String,
+    /// Bits per second.
+    pub bandwidth: u64,
 }
 
 /// The MPD for `reps`, lasting `duration_seconds`. Video and audio Representations go into separate
 /// AdaptationSets (video first). File names are XML-escaped, and `$` (the template marker) is
 /// doubled as the template syntax requires.
 pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
+    dash_mpd_with_text(duration_seconds, reps, &[])
+}
+
+/// [`dash_mpd`] with a text AdaptationSet (`text/vtt`) for each of `texts`, after the sound.
+pub fn dash_mpd_with_text(duration_seconds: f64, reps: &[DashRepresentation], texts: &[DashText]) -> String {
     let secs = if duration_seconds.is_finite() { duration_seconds.max(0.0) } else { 0.0 };
     let min_buffer = reps.iter().flat_map(|r| r.segments.iter().map(move |&d| d as f64 / f64::from(r.timescale.max(1)))).fold(0.0, f64::max).ceil().max(1.0);
     let mut m = String::new();
@@ -61,15 +84,50 @@ pub fn dash_mpd(duration_seconds: f64, reps: &[DashRepresentation]) -> String {
     m += "  <Period id=\"0\" start=\"PT0S\">\n";
     let video: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Video { .. })).collect();
     let audio: Vec<&DashRepresentation> = reps.iter().filter(|r| matches!(r.media, DashMedia::Audio { .. })).collect();
-    for (id, (kind, set)) in [("video", video), ("audio", audio)].into_iter().filter(|(_, s)| !s.is_empty()).enumerate() {
-        let _ = writeln!(m, "    <AdaptationSet id=\"{id}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\" segmentAlignment=\"true\" startWithSAP=\"1\">");
+    // one AdaptationSet for the picture, and one for each language and role of the sound
+    let mut sets: Vec<(&str, String, String, Vec<&DashRepresentation>)> = Vec::new();
+    if !video.is_empty() {
+        sets.push(("video", String::new(), String::new(), video));
+    }
+    for r in audio {
+        match sets.iter_mut().find(|(kind, lang, role, _)| *kind == "audio" && *lang == r.language && *role == r.role) {
+            Some((.., group)) => group.push(r),
+            None => sets.push(("audio", r.language.clone(), r.role.clone(), vec![r])),
+        }
+    }
+    for (id, (kind, lang, role, set)) in sets.into_iter().enumerate() {
+        let lang = if lang.is_empty() { String::new() } else { format!(" lang=\"{}\"", xml(&lang)) };
+        let _ =
+            writeln!(m, "    <AdaptationSet id=\"{id}\" contentType=\"{kind}\" mimeType=\"{kind}/mp4\"{lang} segmentAlignment=\"true\" startWithSAP=\"1\">");
+        if !role.is_empty() {
+            let _ = writeln!(m, "      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"{}\"/>", xml(&role));
+        }
         for r in set {
             representation(&mut m, r);
         }
         m += "    </AdaptationSet>\n";
     }
+    let first_text = video_sets(reps);
+    for (n, t) in texts.iter().enumerate() {
+        let lang = if t.language.is_empty() { String::new() } else { format!(" lang=\"{}\"", xml(&t.language)) };
+        let _ = writeln!(m, "    <AdaptationSet id=\"{}\" contentType=\"text\" mimeType=\"text/vtt\"{lang}>", first_text + n);
+        let _ = writeln!(m, "      <Role schemeIdUri=\"urn:mpeg:dash:role:2011\" value=\"subtitle\"/>");
+        let _ = writeln!(m, "      <Representation id=\"{}\" bandwidth=\"{}\">", xml(&t.id), t.bandwidth.max(1));
+        let _ = writeln!(m, "        <BaseURL>{}</BaseURL>", xml(&t.file));
+        m += "      </Representation>\n    </AdaptationSet>\n";
+    }
     m += "  </Period>\n</MPD>\n";
     m
+}
+
+/// How many AdaptationSets the picture and the sound make.
+fn video_sets(reps: &[DashRepresentation]) -> usize {
+    let video = reps.iter().any(|r| matches!(r.media, DashMedia::Video { .. }));
+    let mut audio: Vec<(&str, &str)> =
+        reps.iter().filter(|r| matches!(r.media, DashMedia::Audio { .. })).map(|r| (r.language.as_str(), r.role.as_str())).collect();
+    audio.sort_unstable();
+    audio.dedup();
+    usize::from(video) + audio.len()
 }
 
 fn representation(m: &mut String, r: &DashRepresentation) {
@@ -159,6 +217,8 @@ mod tests {
             segment_prefix: "Demo_720p_".into(),
             start: 0,
             segments,
+            language: String::new(),
+            role: String::new(),
         }
     }
 
@@ -174,6 +234,8 @@ mod tests {
             segment_prefix: "Demo_audio_".into(),
             start: 1024,
             segments: vec![288_000, 288_000, 48_000],
+            language: String::new(),
+            role: String::new(),
         };
         let mpd = dash_mpd(13.0, &[a, video(vec![144_144, 144_144, 144_144, 24_024])]);
         let want = r#"<?xml version="1.0" encoding="UTF-8"?>

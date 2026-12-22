@@ -4226,6 +4226,16 @@ export.summary	Low	დაბალი
 	Clear Legibility Markers	წაკითხვადობის მარკერების წაშლა
 	Text legibility: no problems found	ტექსტის წაკითხვადობა: პრობლემები ვერ მოიძებნა
 	Text legibility: {count} problems marked on the timeline (orange markers)	ტექსტის წაკითხვადობა: {count} პრობლემა მონიშნულია დროის ხაზზე (ნარინჯისფერი მარკერები)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	ვერტიკალური სინქრონის გორვა
+	Rolls per Second	გორვები წამში
+	Bar Height	სინქრონის ზოლის სიმაღლე
+	Tear	გახევა
+	TV Reception	ტელემიღება
+	Ghost Offset	აჩრდილის წანაცვლება
+	Ghost Strength	აჩრდილის სიძლიერე
+	Interference	ინტერფერენცია
+	Old TV	ძველი ტელევიზორი
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	ბიტების შემცირება
 	Bits per Channel	ბიტი არხზე
@@ -4256,6 +4266,17 @@ export.summary	Low	დაბალი
 	Tiles	ფილები
 	Band Direction	ზოლების მიმართულება
 	Jitter Direction	კანკალის მიმართულება
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	ეკრანის ნახტომი
+	Jumps per Second	ნახტომები წამში
+	Wave Jitter	ტალღოვანი კანკალი
+	Line Block	ხაზების ბლოკები
+	Band Height	ზოლის სიმაღლე
+	Analog Noise	ანალოგური ხმაური
+	Digital Stripe	ციფრული ზოლი
+	Density	სიმკვრივე
+	Stripe Height	ციფრული ზოლის სიმაღლე
+	Color Intensity	ფერის ინტენსივობა
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	ნახევარტონი
 	Dither	დიზერინგი
@@ -4650,6 +4671,13 @@ export.summary	Low	დაბალი
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	გვერდი {page}: გრაფიკულ შაბლონს „{template}“ არ აქვს ველი ბლოკის მთელი ტექსტისთვის; დანარჩენი გამოტოვებულია
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	გვერდი {page}: შაბლონის ველი „{control}“ → „{part}“ არ გამოიყენება (ასეთი ტექსტური ელემენტი არ არსებობს, ან ეს არ არის თავი, ძირითადი ტექსტი ან ბოლო)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	გვერდი {page}: სათაურის, საწყისი ტიტრების, თავისა და ქვედა ზოლის გვერდებზე სურათები გამოტოვებულია
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	ბიტების დამქუცმაცებელი
+	Stutter	ბორძიკი
+	Downsample	დისკრეტიზაციის შემცირება
+	Period	პერიოდი
+	Slice Length	ნაჭრის სიგრძე
+	Probability	ალბათობა
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	ავტომატური ფერი
 	Auto Contrast	ავტომატური კონტრასტი
@@ -4659,6 +4687,9 @@ export.summary	Low	დაბალი
 	Black Clip	შავის მოჭრა
 	White Clip	თეთრის მოჭრა
 	Snap Neutral Midtones	ნეიტრალური შუა ტონები
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	ქვემოთ გადატანა
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	შავზოლიან 2,39:1 გამოსახულებას კადრის ქვედა კიდეზე გადაიტანს: ორივე შავი ზოლი ზემოთაა, ადგილია სუბტიტრებისთვის
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% ზედა მარცხენა
 	Picture-in-picture: 35 % scale in the upper left	სურათი სურათში: 35 % მასშტაბი ზედა მარცხენა კუთხეში
@@ -4670,6 +4701,11 @@ export.summary	Low	დაბალი
 	Split screen: the middle half of the picture fills the left half of the frame	გაყოფილი ეკრანი: სურათის შუა ნახევარი ავსებს კადრის მარცხენა ნახევარს
 	Split Screen Right	გაყოფილი ეკრანი მარჯვნივ
 	Split screen: the middle half of the picture fills the right half of the frame	გაყოფილი ეკრანი: სურათის შუა ნახევარი ავსებს კადრის მარჯვენა ნახევარს
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	ორტონიანი
+	Gradient Map	გრადიენტის რუკა
+	Night Vision	ღამის ხედვა
+	Midtone Color	შუა ტონების ფერი
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	სკანირების ხაზების სიძლიერე
@@ -4696,6 +4732,13 @@ export.summary	Low	დაბალი
 	Lower Threshold	ქვედა ზღვარი
 	Upper Threshold	ზედა ზღვარი
 	Ascending	ზრდადობით
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	ვარსკვლავური სხივები
+	Diffraction	დიფრაქცია
+	Light Trails	სინათლის კვალი
+	Trail Length	კვალის სიგრძე
+	Neon	ნეონი
+	Hue Drift	ტონის დრეიფი
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	დროითი ხმაურის შემცირება
 	Frames Each Side	კადრები თითოეულ მხარეს
@@ -4847,6 +4890,11 @@ export.summary	Low	დაბალი
 	24-bit	24 ბიტი
 	32-bit float	32 ბიტი მცოცავი წერტილით
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	გლიჩ-ბიძგი
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	ადაპტური სიმკვეთრე
+	Limit	შეზღუდვა
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	ნარჩენი
@@ -4855,6 +4903,19 @@ export.summary	Low	დაბალი
 	Encode Resolution	კოდირების გარჩევადობა
 	Half	ნახევარი
 	Quarter	მეოთხედი
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	სწრაფი გლიჩი
+	Kaleidoscope Mirror	კალეიდოსკოპური სარკე
+	Glitch Amount	გლიჩის სიძლიერე
+	Channel Shift	არხების წანაცვლება
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	ტონების ასახვა
+	Source Peak	წყაროს პიკი
+	Hue Preservation	ელფერის შენარჩუნება
+	Highlight Desaturation	ნათელი ტონების გაუფერულება
+	BT.2390	BT.2390
+	ACES Filmic	ACES კინემატოგრაფიული
+	Soft Filmic	რბილი კინემატოგრაფიული
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh-ის აყვავება
 	Start Time (seconds)	დაწყების დრო (წამი)
@@ -5219,6 +5280,8 @@ export.summary	Low	დაბალი
 	DVD menu	DVD მენიუ
 	Menu title	მენიუს სათაური
 	Chapter menu	თავების მენიუ
+	DVD subtitles	DVD სუბტიტრები
+	Subtitle language (en)	სუბტიტრების ენა (en)
 	System	სისტემა
 	Locations	მდებარეობები
 	External Programs	გარე პროგრამები
@@ -5781,6 +5844,8 @@ export.summary	Low	დაბალი
 	Quality tuning	ხარისხის რეგულირება
 	Lookahead	წინასწარი ნახვა
 	Unidirectional B-frames	ცალმხრივი B-კადრები
+	Hierarchical B-frames	იერარქიული B-კადრები
+	Temporal filter	დროითი ფილტრი
 	High quality	მაღალი ხარისხი
 	Ultra high quality	ულტრა მაღალი ხარისხი
 	Headphone monitor	ყურსასმენის მონიტორი
@@ -5890,3 +5955,398 @@ export.summary	Low	დაბალი
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP კინოთეატრის დინამიკებზე ჟღერს: DCP-o-matic იღებს დინამიკების მიქსს.
 # F10-C19b: media layer
 	New Media Layer	ახალი მედიაშრე
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D მაუსი
+	Adapter: {adapter}	ადაპტერი: {adapter}
+	All statuses	ყველა სტატუსი
+	All types	ყველა ტიპი
+	All vendors	ყველა მწარმოებელი
+	Best effort	შეძლებისდაგვარად
+	Blocked: see the reason above.	დაბლოკილია: იხილეთ მიზეზი ზემოთ.
+	Blocked: {reason}	დაბლოკილია: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	თავსებადობა
+	Connection	კავშირი
+	Control surface	მართვის ზედაპირი
+	Controller Devices	კონტროლერის მოწყობილობები
+	Controller Devices…	კონტროლერის მოწყობილობები…
+	Dial / key pad	ციფერბლატი / ღილაკების პანელი
+	In use by another program	გამოიყენება სხვა პროგრამის მიერ
+	Indirect (system driver)	არაპირდაპირი (სისტემური დრაივერი)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD ღილაკების პანელი
+	Last test	ბოლო ტესტი
+	Loading the device catalogue…	მოწყობილობების კატალოგი იტვირთება…
+	Model dependent	დამოკიდებულია მოდელზე
+	Network controller	ქსელური კონტროლერი
+	No feature is listed for this model yet.	ამ მოდელისთვის ფუნქცია ჯერ არ არის მითითებული.
+	No hardware test report yet.	აპარატურის ტესტის ანგარიში ჯერ არ არის.
+	Only part of it is verified by a hardware test report.	მხოლოდ ნაწილია დადასტურებული აპარატურის ტესტის ანგარიშით.
+	Partial	ნაწილობრივი
+	Partially verified	ნაწილობრივ დადასტურებული
+	Pedal	პედალი
+	Phase	ფაზა
+	Planned	დაგეგმილი
+	Re-verification needed: the report is for another adapter version.	საჭიროა ხელახალი დადასტურება: ანგარიში ადაპტერის სხვა ვერსიას ეხება.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	მხოლოდ წასაკითხი: ყველა მოწყობილობა, რომელსაც CFA4 გეგმავს ან მხარს უჭერს, დაკავშირებული თუ არა. სტატუსი გამოითვლება აპარატურის ტესტის ანგარიშებიდან.
+	Reason	მიზეზი
+	Search by name…	ძიება სახელით…
+	Status: {status} · Goal: {goal}	სტატუსი: {status} · მიზანი: {goal}
+	The adapter does not offer this feature.	ადაპტერს ეს ფუნქცია არ აქვს.
+	The device catalogue could not be read: {error}	მოწყობილობების კატალოგის წაკითხვა ვერ მოხერხდა: {error}
+	This engine does not offer the device catalogue.	ამ ძრავას მოწყობილობების კატალოგი არ აქვს.
+	USB	USB
+	Unavailable	მიუწვდომელია
+	Unsupported	მხარდაუჭერელია
+	Verified	დადასტურებულია
+	Verified with firmware {firmware}.	დადასტურებულია ფირმვერით {firmware}.
+	Virtual device	ვირტუალური მოწყობილობა
+	none yet	ჯერ არ არის
+	{shown} of {total} device(s)	{shown} / {total} მოწყობილობა
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	სერტიფიკატების ჯაჭვები
+	Signer	ხელმომწერი
+	Intermediate	შუალედური
+	Root	ძირითადი
+	Valid until	მოქმედებს მდე
+	Thumbprint	ანაბეჭდი
+	Edit rate	მონტაჟის სიხშირე
+	Aspect ratio	ფორმატის თანაფარდობა
+	Encrypted	დაშიფრული
+	Signature verifies	ხელმოწერა ვალიდურია
+	Signature does not verify: {error}	ხელმოწერა არავალიდურია: {error}
+	Chain problem: {error}	ჯაჭვის პრობლემა: {error}
+	Issuer	გამცემი
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	დასკვნის გაშვების გარემო
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	ექსპერიმენტული, მხოლოდ ექსპერტებისთვის. ეს ამ კომპიუტერზე უშვებს მესამე მხარის ლოკალურ დასკვნის ძრავას. გამოიყენეთ მხოლოდ თუ გესმით, რას ნიშნავს ეს მეხსიერებისთვის, დისკის სივრცისა და უსაფრთხოებისთვის.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	სტატუსი: დაყენებული არ არის. გაშვების გარემო გამორთულია და აქედან ჯერ ვერ ჩაირთვება.
+	Enable the local inference runtime	ლოკალური დასკვნის გაშვების გარემოს ჩართვა
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	ექსპერიმენტული, გადაუმოწმებელი: ტექსტის გენერაცია, ჩატი, გამოსახულების გაგება, სტრუქტურირებული ამოღება.
+	Not available: embeddings, audio and video.	მიუწვდომელია: ჩაშენებები, აუდიო და ვიდეო.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	ძრავა მუშაობს ცალკე პროცესად, რომელსაც ამ კომპიუტერზე მხოლოდ ეს აპლიკაცია წვდება. მუშაობისას მას ქსელზე წვდომა არ აქვს, ტელემეტრიას არ აგზავნის და მოდელებს არ ჩამოტვირთავს. გამოიყენება მხოლოდ თქვენ მიერ მოწოდებული მოდელის ფაილები.
+	Models are managed in the Model Manager, not here.	მოდელები იმართება მოდელების მმართველში და არა აქ.
+# F10-C19c: layer groups
+	Stagger	საფეხურებრივი დაყოვნება
+	Choose…	არჩევა…
+	File:	ფაილი:
+	Item:	ელემენტი:
+	Importing…	იმპორტი…
+	Import External File	გარე ფაილის იმპორტი
+	Import External File…	გარე ფაილის იმპორტი…
+	Show origins	წარმოშობის ჩვენება
+	HLS ABR ladder	HLS ABR კიბე
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming კიბე: H.264 1080p, 720p, 480p და 360p (6, 3, 1,5 და 0,8 Mbps), AAC 160 kbps, 6-წამიანი სეგმენტები; მიმდევრობაზე მაღალი ვერსიები გამოტოვებულია
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	სრულეკრანიანი დაკვრის ეკრანი
+	Warn when free space is below	გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია
+	When a camera card is inserted	კამერის ბარათის ჩადებისას
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	თეთრი, კონტურით
+	White on a dark box	თეთრი მუქ ფონზე
+	Yellow, outlined	ყვითელი, კონტურით
+	Make Captions	სუბტიტრების შექმნა
+	Transcribing…	ტრანსკრიბირება…
+	{count} captions	სუბტიტრები: {count}
+	No captions yet	სუბტიტრები ჯერ არ არის
+	Make Quick Clip Captions	სწრაფი კლიპის სუბტიტრების შექმნა
+	Quick Clip Caption Style	სწრაფი კლიპის სუბტიტრების სტილი
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD აჩქარება: ხელმისაწვდომია ამ GPU-ზე (ექსპერიმენტული)
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD აჩქარება: მხოლოდ CPU (ROCm-ის გარემო გამოუსადეგარია)
+	ROCm runtime: {version}	ROCm-ის გარემო: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	სტატუსი: არ არის დაყენებული. გაშვების გარემო გამორთულია.
+	Status: installed and off.	სტატუსი: დაყენებულია და გამორთულია.
+	Status: running.	სტატუსი: მუშაობს.
+	I understand the warning above and want to use the runtime.	გავიგე ზემოთ მოცემული გაფრთხილება და მინდა გაშვების გარემოს გამოყენება.
+	No sound folder	ხმების საქაღალდე არ არის
+	Search sounds	ხმების ძებნა
+	Place at playhead	განთავსება დაკვრის თავაკზე
+	{n} sounds loaded.	ჩაიტვირთა {n} ხმა.
+	{n} sounds were refused (first: {id}: {reason}).	უარყოფილია {n} ხმა (პირველი: {id}: {reason}).
+	{n} sounds	{n} ხმა
+	Licence: {spdx}	ლიცენზია: {spdx}
+	Source: {source}	წყარო: {source}
+	Credit: {credit}	ავტორობა: {credit}
+	Sound Effects	ხმოვანი ეფექტები
+	No style folder	სტილების საქაღალდე არ არის
+	No style	სტილის გარეშე
+	Open styles…	სტილების გახსნა…
+	{n} styles loaded.	ჩაიტვირთა {n} სტილი.
+	{n} styles were refused (first: {folder}: {message}).	უარყოფილია {n} სტილი (პირველი: {folder}: {message}).
+	Roles: {roles}	როლები: {roles}
+	Stream Copy	ნაკადის კოპირება
+	Stream Copy failed.	ნაკადის კოპირება ვერ მოხერხდა.
+	Bit-exact	ბიტ-იდენტური
+	Compatible	თავსებადი
+	MPEG-TS profile	MPEG-TS პროფილი
+	Preserve	შენარჩუნება
+	Verify	შემოწმება
+	Copying…	კოპირება…
+	Cancelling…	გაუქმება…
+	Guarantee	გარანტია
+	Multiplex	მულტიპლექსი
+	Service name	სერვისის სახელი
+	Service provider	სერვისის პროვაიდერი
+	Timestamps	დროის ნიშნულები
+	HSL Qualifier	HSL კვალიფიკატორი
+	Lightness Min	მინიმალური სიკაშკაშე
+	Lightness Max	მაქსიმალური სიკაშკაშე
+	Keep Selection	მონიშვნის შენარჩუნება
+	Remove Selection	მონიშვნის მოცილება
+	Matte View	მატის ხედი
+	Allow this external request?	დაუშვებთ ამ გარე მოთხოვნას?
+	Provider	პროვაიდერი
+	Purpose	მიზანი
+	Address called	გამოძახებული მისამართი
+	Host	ჰოსტი
+	Leaves this computer	ტოვებს ამ კომპიუტერს
+	Size limit	ზომის ლიმიტი
+	Size reported	მითითებული ზომა
+	Terms	პირობები
+	Target	დანიშნულება
+	Only project metadata	მხოლოდ პროექტის მეტამონაცემები
+	File: {path}	ფაილი: {path}
+	Metadata (oEmbed)	მეტამონაცემები (oEmbed)
+	Size check	ზომის შემოწმება
+	I allow this one request	ვუშვებ ამ ერთ მოთხოვნას
+	Approval is not connected yet; nothing is sent.	დამტკიცება ჯერ არ არის დაკავშირებული; არაფერი იგზავნება.
+	The called address, with the video address inside it	გამოძახებული მისამართი, რომელშიც ვიდეოს მისამართია
+	This computer's IP address	ამ კომპიუტერის IP მისამართი
+	The program name (User-Agent: CFA4)	პროგრამის სახელი (User-Agent: CFA4)
+	Object View	ობიექტების ხედი
+	{objects} objects, {beds} bed channels	{objects} ობიექტი, {beds} ბედ არხი
+	Mask Reveal	ნიღბით გამოჩენა
+	Start Size	საწყისი ზომა
+	Expansion	გაფართოება
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	ობიექტი
+	Saliency	თვალსაჩინოობა
+	Face	სახე
+	Largest	უდიდესი
+	Leftmost	ყველაზე მარცხენა
+	Rightmost	ყველაზე მარჯვენა
+	Custom Aspect	საკუთარი პროპორცია
+	Quick Clip Split Screen	სწრაფი კლიპის გაყოფილი ეკრანი
+	Follow faces	სახეების თვალყურის დევნება
+	Auto Reframe keeps a face in the picture instead of the busiest area	ავტომატური ჩარჩოს მორგება კადრში სახეს ინარჩუნებს და არა ყველაზე დატვირთულ არეს
+	Top and bottom	ზემოთ და ქვემოთ
+	Split Screen	გაყოფილი ეკრანი
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	ორი მოსაუბრე ორ ნახევარში: არჩეული კლიპი (ორის კადრი) ან კლიპი დაკვრის კურსორის ქვეშ
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	ამ ვერსიაში სახის ამოცნობა არ არის: ავტომატური ჩარჩოს მორგება ყველაზე დატვირთულ არეს მიჰყვება
+	Face model	სახის მოდელი
+	Download the face model	სახის მოდელის ჩამოტვირთვა
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	სახის მოდელი ({kb} KB, {licence}) ჩამოტვირთული არ არის: წაიკითხეთ ლიცენზია, მიიღეთ და ჩამოტვირთეთ.
+	Downloading the face model…	მიმდინარეობს სახის მოდელის ჩამოტვირთვა…
+	The face model was downloaded.	სახის მოდელი ჩამოიტვირთა.
+	Channel Matte	არხის მატი
+	Matte Channel	მატის არხი
+	Displacement Map	გადაადგილების რუკა
+	Map	რუკა
+	Horizontal Channel	ჰორიზონტალური არხი
+	Vertical Channel	ვერტიკალური არხი
+	Edges	კიდეები
+	Clamp	შეზღუდვა
+	Wrap	გადატარება
+	Transparent	გამჭვირვალე
+	Template tracker	შაბლონის ტრეკერი
+	Production Board	წარმოების დაფა
+	Ready for approval	მზადაა დასამტკიცებლად
+	Not ready for approval: {reason}	არ არის მზად დასამტკიცებლად: {reason}
+	Blur Type	დაბურვის ტიპი
+	Blur Center	დაბურვის ცენტრი
+	Best	საუკეთესო
+	Text Reveal	ტექსტით გამოჩენა
+	Bold	მუქი
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	სიგრძესთან ახლოს
+	whole sentences	მთლიანი წინადადებები
+	few pauses	ცოტა პაუზა
+	lively	ცოცხალი
+	keywords	საკვანძო სიტყვები
+	Keywords (optional)	საკვანძო სიტყვები (არასავალდებულო)
+	Find Clips	კლიპების პოვნა
+	Find stretches of this length in what is said (transcribes the clip first)	ეძებს ამ სიგრძის მონაკვეთებს ნათქვამში (ჯერ კლიპს ტრანსკრიბირებს)
+	Clip Suggestions	კლიპების შეთავაზებები
+	Play	დაკვრა
+	Use This Clip	ამ კლიპის გამოყენება
+	Keep only this stretch of the quick clip (Undo brings the rest back)	სწრაფი კლიპიდან მხოლოდ ამ მონაკვეთის დატოვება (გაუქმება დანარჩენს დააბრუნებს)
+	{count} suggestions	შეთავაზებები: {count}
+	No stretch of this length was found: try another length	ამ სიგრძის მონაკვეთი ვერ მოიძებნა: სცადეთ სხვა სიგრძე
+	Looking for clips…	კლიპების ძებნა…
+	Clip kept. Undo brings the whole video back.	კლიპი დარჩა. გაუქმება მთელ ვიდეოს დააბრუნებს.
+	The clip changed: find clips again	კლიპი შეიცვალა: კლიპები ხელახლა მოძებნეთ
+	Suggest Quick Clips	სწრაფი კლიპების შეთავაზება
+	Use Clip Suggestion	კლიპის შეთავაზების გამოყენება
+	Debugging	გამართვა
+	Information	ინფორმაცია
+	Log level	ჟურნალის დონე
+	Logs and Diagnostics	ჟურნალები და დიაგნოსტიკა
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	ძრავა ჟურნალს წერს მონაცემთა დირექტორიის Logs საქაღალდეში, დღეში ერთ ფაილად, 14 დღით ინახება. თუ დაყენებულია გარემოს ცვლადი RUST_LOG, ის ამ დონეს ცვლის.
+	Expressions…	გამოსახულებები…
+	Functions:	ფუნქციები:
+	Run on a volume…	მოცულობაზე გაშვება…
+	This machine trusts this source.	ეს მანქანა ენდობა ამ წყაროს.
+	This machine does not trust this source yet: it cannot be run here.	ეს მანქანა ჯერ არ ენდობა ამ წყაროს: აქ ვერ გაეშვება.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	პაკეტი ჩაიწერა: {path} ({files} ფაილი). CFA4 მას არსად აგზავნის.
+	CFA4 editor	CFA4 რედაქტორი
+	Collecting…	შეგროვება…
+	Component	კომპონენტი
+	Copied.	დაკოპირდა.
+	Create Diagnostics Bundle…	დიაგნოსტიკური პაკეტის შექმნა…
+	Log folder: {path}	ჟურნალების საქაღალდე: {path}
+	Open Log Folder	ჟურნალების საქაღალდის გახსნა
+	The bundle could not be written: {message}	პაკეტის ჩაწერა ვერ მოხერხდა: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	პროგრამებისა და ბიბლიოთეკების ვერსიები, რომლებზეც ეს CFA4 მუშაობს. დააკოპირეთ ისინი შეცდომის ანგარიშში.
+	Versions	ვერსიები
+	not found on this computer	ამ კომპიუტერზე ვერ მოიძებნა
+	not known	უცნობი
+	not part of this build	არ შედის ამ აგებაში
+	Box Blur	ყუთისებრი დაბურვა
+	Blur Radius	დაბურვის რადიუსი
+	Iterations	იტერაციები
+	Fractal Noise	ფრაქტალური ხმაური
+	Fractal	ფრაქტალური
+	Gate	კარიბჭე
+	Measure Production	წარმოების გაზომვა
+	Layer	ფენა
+	Lock	ჩაკეტვა
+	Needs review	საჭიროებს გადახედვას
+	Needs fix	საჭიროებს გასწორებას
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	შაბლონი ნიმუშიდან…
+	A video's shots and beats become a skeleton; then give each shot your own picture	ვიდეოს კადრები და დარტყმები ხდება ჩონჩხი; შემდეგ თითოეულ კადრს მიეცით საკუთარი გამოსახულება
+	Replace Shot…	კადრის ჩანაცვლება…
+	The chosen shot takes your picture and keeps its place and length	არჩეული კადრი იღებს თქვენს გამოსახულებას და ინარჩუნებს ადგილსა და სიგრძეს
+	Finding the reference's shots…	ნიმუშის კადრების ძებნა…
+	{count} shots found: choose a shot, then Replace Shot…	ნაპოვნია კადრები: {count}; აირჩიეთ კადრი, შემდეგ კადრის ჩანაცვლება…
+	Quick Clip Template from Reference…	სწრაფი კლიპის შაბლონი ნიმუშიდან…
+	Replace Quick Clip Shot…	სწრაფი კლიპის კადრის ჩანაცვლება…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	გვერდი {page}: გადასვლას “{name}” არ აქვს პარამეტრი “{param}”; გამოტოვებულია
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	გვერდი {page}: გადასვლა “{name}”: “{param}” ვერ იქნება “{value}”; რჩება ნაგულისხმევი
+	page {page}: transition “{name}”: only the first {count} parameters are read	გვერდი {page}: გადასვლა “{name}”: იკითხება მხოლოდ პირველი {count} პარამეტრი
+	Conversion	კონვერტაცია
+	Mirror Edges	კიდეების ასახვა
+	Motion Tile	მოძრავი ფილა
+	Output Height	გამოსავლის სიმაღლე
+	Output Width	გამოსავლის სიგანე
+	Polar Coordinates	პოლარული კოორდინატები
+	Polar to Rectangular	პოლარულიდან მართკუთხაში
+	Rectangular to Polar	მართკუთხადან პოლარულში
+	Tile Center	ფილის ცენტრი
+	Tile Height	ფილის სიმაღლე
+	Tile Width	ფილის სიგანე
+	Set Caption Style/Layer/Review/Lock	სუბტიტრის სტილის/ფენის/შემოწმების/დაბლოკვის დაყენება
+	Time Displacement	დროის წანაცვლება
+	Max Displacement (seconds)	მაქსიმალური წანაცვლება (წამი)
+	Mask feather	ნიღბის დარბილება
+	Mask opacity	ნიღბის გაუმჭვირვალობა
+	Mask expansion	ნიღბის გაფართოება
+	Background Blur	ფონის დაბინდვა
+	Matte Layer	ნიღბის ფენა
+	Matte From	ნიღაბი წყაროდან
+	Matte Feather	ნიღბის დარბილება
+	Stretch Matte to Fit	ნიღბის გაწელვა ზომაზე მისადაგებით
+	Invert Matte	ნიღბის ინვერსია
+	Ripple	ტალღები
+	Ripple Center	ტალღების ცენტრი
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	მოკლე ვიდეოების შემქმნელი
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	შექმენით მოკლე ვერტიკალური ვიდეო ერთ ფანჯარაში CFA4 Qt რედაქტორის სწრაფი რეჟიმით
+	DIF stream	DIF ნაკადი
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	დაცვა პაროლით
+	Repeat the password	გაიმეორეთ პაროლი
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	დავიწყებული პაროლის აღდგენა შეუძლებელია. დაცულ ფაილს მხოლოდ CFA4 ხსნის.
+	Short password: use at least 12 characters.	მოკლე პაროლი: გამოიყენეთ მინიმუმ 12 სიმბოლო.
+	Enter a password.	შეიყვანეთ პაროლი.
+	The passwords do not match.	პაროლები არ ემთხვევა.
+	Import pack…	პაკეტის იმპორტი…
+	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
+	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.
+	Background Replace	ფონის ჩანაცვლება
+	Replacement Layer	შემცვლელი ფენა
+	ADM file:	ADM ფაილი:
+	Choose an output file other than the source.	აირჩიეთ გამოსატანი ფაილი, რომელიც წყაროსგან განსხვავდება.
+	Choose two different tracks.	აირჩიეთ ორი განსხვავებული ტრეკი.
+	First track:	პირველი ტრეკი:
+	Objects (track: UID, format, pack):	ობიექტები (ტრეკი: UID, ფორმატი, პაკეტი):
+	Output file:	გამოსატანი ფაილი:
+	Second track:	მეორე ტრეკი:
+	Swap ADM Tracks	ADM ტრეკების გაცვლა
+	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
+	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
+	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	სუბტიტრები აქტიურ მიმდევრობაში გადადის. ტრანსკრიპტის ან oEmbed ფაილს ელემენტი სჭირდება.
+	Imported ({provider}).	იმპორტირებულია ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (ელემენტი {item}): {provider}, რევიზია {revision}, {file}
+	Add to selection	მონიშვნაში დამატება
+	Area selection	არის მონიშვნა
+	Combination	კომბინაცია
+	Deselect	მონიშვნის მოხსნა
+	Multi-button gesture	მრავალღილაკიანი ჟესტი
+	On release	გაშვებისას
+	Rocker	გადართვის ჟესტი
+	Wheel	გორგოლაჭი
+	Wheel down	გორგოლაჭი ქვემოთ
+	Wheel left	გორგოლაჭი მარცხნივ
+	Wheel right	გორგოლაჭი მარჯვნივ
+	Wheel up	გორგოლაჭი ზემოთ
+	after {gesture}	{gesture}-ის შემდეგ
+	area	არე
+	gesture	ჟესტი
+	rocker	გადართვა
+	selection	მონიშვნა
+	Goal	მიზანი
+	(start of the plan)	(გეგმის დასაწყისი)
+	3D (ST 429-10)	სტერეოსკოპული 3D (ST 429-10)
+	Acceptance criteria	მიღების კრიტერიუმები
+	Add to favourites	რჩეულებში დამატება
+	Agent	აგენტი
+	All motion	ყველა მოძრაობა
+	All origins	ყველა წყარო
+	All recipes	ყველა რეცეპტი
+	Anchor X	ღუზა X
+	Anchor Y	ღუზა Y
+	Apply Effect	ეფექტის გამოყენება
+	Caution	სიფრთხილე
+	Certificates	სერტიფიკატები
+	Changes requested	მოთხოვნილია ცვლილებები
+	Completed	დასრულებულია
+	Content hash: {hash}	შიგთავსის ჰეში: {hash}
+	Dependencies	დამოკიდებულებები
+	Exclusions	გამონაკლისები
+	Executing	სრულდება
+	Execution authorized	შესრულება დამტკიცებულია
+	Expected output	მოსალოდნელი შედეგი
+	Favourites	რჩეულები
+	HTML (shown as text, not run):	HTML (ნაჩვენებია ტექსტად, არ ეშვება):
+	Import Report	იმპორტის ანგარიში
+	Important	მნიშვნელოვანი
+	Imported	იმპორტირებული
+	Mine	ჩემი
+	Motion blur	მოძრაობის დაბინდვა
+	Motion blur angle	მოძრაობის დაბინდვის კუთხე
+	No plans yet.	გეგმები ჯერ არ არის.
+	Not carried into the exported file:	ექსპორტირებულ ფაილში არ გადატანილა:
+	Nothing was changed: the clip keeps its keyframes.	არაფერი შეცვლილა: კლიპი ინარჩუნებს თავის საკვანძო კადრებს.
+	Own	საკუთარი
+	Plan Review	გეგმის განხილვა
+	Plan scope	გეგმის ფარგლები
+	Plans are not available: {why}	გეგმები მიუწვდომელია: {why}
+	Recently used	ბოლოს გამოყენებული
+	Remove from favourites	რჩეულებიდან წაშლა
+	Replace keyframes	საკვანძო კადრების შეცვლა
+	Risks	რისკები
+	Session	სესია
+	Show report	ანგარიშის ჩვენება
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	კლიპს უკვე აქვს საკვანძო კადრები იქ, სადაც ეს რეცეპტი ანიმაციას ქმნის. ჩავანაცვლოთ რეცეპტის კადრებით? ერთი გაუქმება მათ დააბრუნებს.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	შედეგი არ არის წყარო პროგრამის გამოტანის იდენტური: {unsupported} ელემენტი არ იმპორტირდა, ხოლო {converted} მიახლოებით გარდაიქმნა.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	ამ პროექტს 3D რესურსები არ აქვს. იმპორტი გაუკეთეთ glTF, GLB, OBJ ან STL ფაილს.
+	Tip	რჩევა
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
+	{n} plans	{n} გეგმა

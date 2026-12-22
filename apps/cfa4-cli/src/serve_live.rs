@@ -105,6 +105,8 @@ struct SceneSync {
     problems: Vec<(u64, String)>,
     /// The host's video (the live graphics are drawn at its width, once per its frame).
     video: VideoSettings,
+    /// source id → the portal's restore token of a screen source, read from the keyring once.
+    tokens: HashMap<u64, String>,
 }
 
 impl SceneSync {
@@ -165,6 +167,7 @@ pub fn upkeep(s: &mut Session) -> bool {
         });
         SYNC.with(|y| y.borrow_mut().sent = Some(want));
     }
+    keep_tokens(s);
     draw_live_feeds(s)
 }
 
@@ -257,7 +260,7 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             None => {
                 let pic = studio::render_source(kind)?;
                 let file = match &pic {
-                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } => None,
+                    LayerPicture::Color { .. } | LayerPicture::Feed { .. } | LayerPicture::Camera { .. } | LayerPicture::Screen { .. } => None,
                     LayerPicture::Pixels { width, height, rgba } => {
                         let dir = dir.clone()?;
                         let f = picture_file(&dir, &key);
@@ -291,6 +294,11 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             (LayerPicture::Color { rgba, width, height }, _) => PictureRef::Color { rgba: *rgba, width: *width, height: *height },
             (LayerPicture::Camera { device, width, height, fps }, _) => {
                 PictureRef::Camera { device: device.clone(), width: *width, height: *height, fps: *fps }
+            }
+            (LayerPicture::Screen { target, cursor }, _) => {
+                let project = s.path.clone().unwrap_or_default();
+                let token = sync.tokens.entry(l.source).or_insert_with(|| crate::serve_keyring::load(&project, l.source)).clone();
+                PictureRef::Screen { target: screen_target(*target), cursor: *cursor, token }
             }
             (LayerPicture::Feed { width, height, ring }, _) => PictureRef::Feed { path: ring.to_string_lossy().into_owned(), width: *width, height: *height },
             (LayerPicture::Pixels { width, height, .. }, Some(f)) => PictureRef::Raw { path: f.to_string_lossy().into_owned(), width: *width, height: *height },
@@ -326,6 +334,29 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
         })
         .collect();
     HostScene { revision: sync.revision, layers: host_layers, audio }
+}
+
+fn screen_target(t: cfa4_project::studio::ScreenTarget) -> cfa4_obs::sources::ScreenTarget {
+    use cfa4_obs::sources::ScreenTarget as Out;
+    use cfa4_project::studio::ScreenTarget as In;
+    match t {
+        In::Monitor => Out::Monitor,
+        In::Window => Out::Window,
+        In::Either => Out::Either,
+    }
+}
+
+/// Keeps the restore tokens the portal gave the host (S2d) in the user's keyring.
+fn keep_tokens(s: &Session) {
+    let tokens = HOST.with(|h| h.borrow().as_ref().map(Supervisor::take_tokens)).unwrap_or_default();
+    let project = s.path.clone().unwrap_or_default();
+    for (id, token) in tokens {
+        if s.project.studio.find_source(id).is_none() || SYNC.with(|y| y.borrow().tokens.get(&id).is_some_and(|t| *t == token)) {
+            continue;
+        }
+        crate::serve_keyring::store(&project, id, &token);
+        SYNC.with(|y| y.borrow_mut().tokens.insert(id, token));
+    }
 }
 
 fn u32_param(p: &Value, key: &str, default: u32) -> Result<u32, String> {
@@ -453,6 +484,19 @@ pub fn frame() -> Result<(Value, Vec<u8>), String> {
 mod tests {
     use super::*;
 
+    fn wait_status(what: &str, mut pred: impl FnMut(&Value) -> bool) -> Value {
+        let until = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        loop {
+            let st = status();
+            if pred(&st) {
+                return st;
+            }
+            assert_ne!(st["state"], "failed", "host failed while waiting for {what}: {st}");
+            assert!(std::time::Instant::now() < until, "timed out waiting for {what}: {st}");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    }
+
     #[test]
     fn hostile_parameters_are_errors() {
         for p in [
@@ -493,7 +537,7 @@ mod tests {
         assert_eq!((meta["w"].as_u64(), meta["h"].as_u64(), meta["format"].as_str()), (Some(64), Some(36), Some("rgba8")));
         assert_eq!(bytes.len(), 64 * 36 * 4);
         assert!(bytes.chunks_exact(4).all(|p| p == [0, 0, 0, 255]));
-        assert_eq!(status()["state"], "running");
+        wait_status("host state running", |st| st["state"] == "running");
         assert_eq!(stop()["state"], "stopped");
         assert!(frame().is_err());
     }
@@ -529,8 +573,7 @@ mod tests {
         };
         upkeep(&mut s);
         wait_rgba([255, 0, 0, 255], 60, 30);
-        let st = status();
-        assert_eq!(st["sceneLayers"], 2, "{st}");
+        let st = wait_status("sceneLayers == 2", |st| st["sceneLayers"] == 2);
         assert_eq!(st["sceneProblems"][0]["error"].as_str().map(|e| e.contains("cfa4.png")), Some(true), "{st}");
         let dir = SYNC.with(|y| y.borrow().dir.clone()).expect("layer directory");
         assert_eq!(std::fs::read_dir(&dir).expect("dir").count(), 1, "one picture file: the text");

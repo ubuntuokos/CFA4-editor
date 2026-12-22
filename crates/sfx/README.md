@@ -1,7 +1,9 @@
 # cfa4-sfx
 
-Sound-effect catalogue (layer L2), phase F7 of `CFA4-FINAL-PLAN` (decision C-11). Pure logic: no UI, no
-donor code. Rust only, `unsafe` forbidden, no `unwrap`/`expect`/`panic!` outside tests.
+Sound-effect catalogue (layer L2), phase F7 of `CFA4-FINAL-PLAN` (decision C-11), plus M5 Sound Design
+from `CFA4-AUDIO-LAYER-MASTER-PLAN-001`: deterministic procedural Foley / nature / machine synthesis,
+a `pgvector`-ready search descriptor and an optional AI Foley hook. Pure logic: no UI, no donor code.
+Rust only, `unsafe` forbidden, no `unwrap`/`expect`/`panic!` outside tests.
 
 **No sound is committed or shipped** (R6.4, R4.2). The donor's shared sound library was removed and nothing
 of it is used. A person fills a folder from a source whose licence allows it and lists each sound in
@@ -22,9 +24,25 @@ of it is used. A person fills a folder from a source whose licence allows it and
 | licence on the application's open list; a licence that asks for a credit needs `attribution` | engine `sfx.rs` |
 | one bad entry is rejected with a reason; the rest loads | `parse_manifest`, `Library::read` |
 
+## Sound Design (M5)
+
+AI-free, seed-deterministic synthesis into planar `f32` (default 48 kHz; also 44.1 / 88.2 / 96 / 176.4 kHz).
+Layer start, duration and fades are `cfa4_time::Tick`.
+
+| Item | Where |
+|---|---|
+| `SoundDesignScene` / `FoleyLayer` (gain, pan, fade-in/out, mix) | `scene.rs` |
+| Foley: `Impact`, `Footstep`, `ClothRustle` | `generators.rs` |
+| Nature: `Wind`, `Rain`, `Water` | `generators.rs` |
+| Machine / vehicle: `EngineRpm`, `MechanicalHum` | `generators.rs` |
+| `SfxCatalogEntry` + `AudioSearchDescriptor` (category, tags, Tick duration, loudness/spectrum, optional embedding dim/version) | `catalog.rs` |
+| `AiFoleyProvider`; default `None` / offline, zero download (R4.7) | `ai.rs` |
+
+The existing `sfx.json` schema and `Library` search stay unchanged.
+
 ## Open items (registered, not forgotten)
 
-- **SFX panel** in the Qt GUI (search, preview, place): not built; the commands exist (`docs/control-protocol.md`).
+- **SFX panel** in the Qt GUI: done (Window ▸ Sound Effects: open a folder, search, licence and credit, Place at playhead). Open: a preview (listen before placing) and a tag filter.
 - **Credits into the credits composer**: `sfx.attribution` returns the lines; wiring them into TITLE-CREDITS' credits
   roll belongs to that project (R1.4) and is reported to the merge host.
 - **Downloading**: nothing downloads a sound. A fetcher (Freesound or similar, with an API key the person holds) would

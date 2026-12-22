@@ -258,6 +258,12 @@ distributions are not targets.
   path and the render hookup of object masks (OM-A6; `GpuMask` still covers path masks only),
   and the Qt6 object panel (phase C, needs its own plan). Segmentation and detection models are
   phase B/C and stay behind the ADR 0008 F0 gate.
+- **Classic (non-AI) trackers (plan CFA4-CLASSIC-TRACKERS-001):** done: a tracker benchmark (T1), a
+  correlation follower with patience and coasting (T2), a template tracker (`tracker: template`,
+  T3), a plane tracker (`tracking.plane`, T4), `tracking.applyToEffect` that turns an object or
+  plane track into Motion or Corner Pin keyframes (T5, T5b) and the template entry in the Qt6
+  tracker menu (T6, first part). Open: Qt6 buttons for plane tracking and for applying a track to
+  an effect (T6, second part).
 - **Candidates from the glitch-effect review (2026-10-30):** a subject-masked glitch (Pixel Sort,
   Block Glitch or Databend only on a person or object) needs the same segmentation model as Object
   Mask; the reviewed example, h43lb1t0/PixelSorter, uses YOLOv8 (AGPL-3.0), which CFA4 can offer
@@ -292,8 +298,10 @@ distributions are not targets.
     *screen recording as the background* (EffectsSDK review, 2026-11-13).
   - *Portrait Lighting*: brighten the subject and darken the background (EffectsSDK review); needs
     the subject matte above, the grading itself is not AI.
-  - *Face-framed Auto Reframe*: keep a detected face (YuNet, BSD-3) at a set share of the frame
-    ("smart zoom"); today's Auto Reframe follows a classical saliency centroid.
+  - *Face-framed Auto Reframe*: done for centring (CREATIVE-001 0.4 F2): Auto Reframe ▸ Subject:
+    Face follows the largest, leftmost or rightmost face found by YuNet (BSD-3, downloaded by the user,
+    `cfa4-face`), with the saliency centroid as the fallback; the Quick Clip split screen uses it. Open:
+    keeping the face at a set share of the frame ("smart zoom").
   - *3D head avatars* driven by face tracking (EffectsSDK review): needs an openly licensed face
     landmark / blendshape model and avatar assets; no candidate checked yet.
   - *AI foley*: MMAudio (code MIT, weights CC BY-NC 4.0): blocked until a commercially usable
@@ -317,7 +325,7 @@ distributions are not targets.
   sequences (half float, linear; uncompressed, RLE, ZIPS or ZIP; #806, #874); AAC Audio
   (audio-only `.m4a`, or ADTS `.aac`; #814); Opus Audio (`.opus`, own CELT encoder, #99); WebM (VP9 + Opus, own encoders, #149); ProRes 4444 / 4444 XQ in the export UI (#342);
   H.265 software encoder (Main / Main 10 HDR, CRF / CBR / VBR, parallel slices; hardware
-  encoders go first where present; #94); HLS (H.264 + AAC CMAF segments, one rendition; #100, ABR ladder #230), optionally with a DASH manifest over the same segments (`ExportSettings::dash_manifest`, CLI `export --dash`). Chapter markers export as chapters: `chpl` plus a QuickTime chapter track in MP4/MOV/M4A, `chpl` in the HLS init segments, Matroska `Chapters` in WebM (`ExportSettings::chapters`, on by default).
+  encoders go first where present; #94); HLS (H.264 + AAC CMAF segments, one rendition; #100, ABR ladder: `hlsLadder`, preset "HLS ABR ladder", CLI `export --hls-ladder`, #230; WebVTT subtitle renditions `hlsSubtitles`, alternative sounds `hlsAudioRenditions`, CLI `--hls-audio`, Qt export panel, #233), optionally with a DASH manifest over the same segments (`ExportSettings::dash_manifest`, CLI `export --dash`). Chapter markers export as chapters: `chpl` plus a QuickTime chapter track in MP4/MOV/M4A, `chpl` in the HLS init segments, Matroska `Chapters` in WebM (`ExportSettings::chapters`, on by default).
 - **CFA4 candidates after GPL-3.0-or-later** (ADR 0003 §6): x264 for a higher-quality software H.264 encoder,
   LAME (LGPL) for MP3 audio. H.264 / HEVC / AAC patents are a separate question from the licence. Candidates are not commitments: each needs its own ADR (FFI rule, own engine as fallback).
 - **Estimate:** 60–110 h. Doc: [file-format-parity.md](file-format-parity.md).
@@ -435,3 +443,4 @@ distributions are not targets.
 | 2026-11-23 | minor | G18: encoder `inter_only` switch, Clean Blocks on the datamosh |
 | 2026-12-07 | minor | G13: DCP through CFA4's bundled DCP-o-matic in the `.deb` (Interop, 3D, subtitles, encryption and KDMs; CFA4-DCPOMATIC-001 DCPOM-5) |
 | 2026-12-11 | minor | G19: speech-to-text in the release packages, licence-gated model download (`cfa4-fetch` shipped) |
+| 2026-12-19 | minor | G12: classic trackers (template, plane, apply to effect; CFA4-CLASSIC-TRACKERS-001 T1–T5b, T6 first part) |

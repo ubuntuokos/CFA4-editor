@@ -17,6 +17,10 @@ use crate::CodecError;
 use crate::Result;
 use crate::video::VideoDecoder;
 
+/// Where the `cfa4-restricted-extras` package installs the helper (`packaging/linux/stage-vvc.sh`);
+/// used when [`DECODER_ENV`] is not set.
+pub const DEFAULT_HELPER: &str = "/opt/cfa4/vvc/bin/cfa4-vvc-decode";
+
 /// The environment variable naming the helper executable.
 pub const DECODER_ENV: &str = "CFA4_VVC_DECODER";
 
@@ -126,6 +130,45 @@ pub fn vvc_factory(e: &SampleEntry) -> Option<Result<Box<dyn VideoDecoder>>> {
     }
 }
 
+/// The VVC decoder as a backend of the compute router (`cfa4-route`, ADR 0004 / ADR 0013): it
+/// takes `video.decode.vvc…` tasks on the CPU when the helper is installed and the backend is
+/// switched on, and says why it does not otherwise. Any other task is declined, so a VVC stream is
+/// never given to another codec's decoder and no other stream to this one.
+struct VvdecRoute {
+    id: cfa4_route::BackendId,
+}
+
+impl cfa4_route::Backend for VvdecRoute {
+    fn id(&self) -> &cfa4_route::BackendId {
+        &self.id
+    }
+
+    fn devices<'a>(&self, inventory: &'a cfa4_route::Inventory) -> Vec<&'a cfa4_route::Device> {
+        inventory.devices().iter().filter(|d| d.kind == cfa4_route::DeviceKind::Cpu).collect()
+    }
+
+    fn accepts(&self, task: &cfa4_route::Task, _device: &cfa4_route::Device) -> std::result::Result<(), String> {
+        if task.family != cfa4_route::Family::CodecDecode || !task.id.as_str().starts_with("video.decode.vvc") {
+            return Err("VVdeC only decodes H.266/VVC".into());
+        }
+        let r = report();
+        if !r.enabled {
+            return Err("the VVdeC decoder is switched off in Settings ▸ Media Backends".into());
+        }
+        match r.problem {
+            Some(problem) => Err(problem),
+            None => Ok(()),
+        }
+    }
+}
+
+/// The backend to register with the router (`Router::register`). `None` only if the shipped id
+/// were invalid, which a test rules out.
+pub fn route_backend() -> Option<std::sync::Arc<dyn cfa4_route::Backend>> {
+    let id = cfa4_route::BackendId::new(BACKEND_ID).ok()?;
+    Some(std::sync::Arc::new(VvdecRoute { id }))
+}
+
 fn answer(name: &str, head: &[u8]) -> Option<std::result::Result<SharedSource, MediaError>> {
     if !cfa4_vvc::detect_annexb(head) {
         return None;
@@ -177,6 +220,27 @@ mod tests {
         assert!(vvc_factory(&hevc).is_none());
         for f in crate::BUILTIN_FACTORIES.iter().filter(|f| !std::ptr::fn_addr_eq(**f, vvc_factory as crate::VideoDecoderFactory)) {
             assert!(f(&entry).is_none(), "another factory takes vvc1");
+        }
+    }
+
+    #[test]
+    fn the_router_sends_vvc_to_vvdec_then_ffmpeg_and_nothing_else_to_vvdec() {
+        use cfa4_route::{Device, Family, Table, Task};
+        let backend = route_backend().unwrap_or_else(|| panic!("the route id must be valid"));
+        assert_eq!(backend.id().as_str(), BACKEND_ID);
+        let table = Table::builtin().unwrap_or_else(|e| panic!("{e}"));
+        let task = Task::new("video.decode.vvc", Family::CodecDecode).unwrap_or_else(|e| panic!("{e}"));
+        let order: Vec<&str> = table.order(&task.id, Family::CodecDecode).iter().map(|b| b.as_str()).collect();
+        assert_eq!(order, ["vvdec", "ffmpeg"]);
+        let cpu = Device::cpu();
+        let hevc = Task::new("video.decode.hevc", Family::CodecDecode).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&hevc, &cpu).is_err());
+        let encode = Task::new("video.decode.vvc", Family::CodecEncode).unwrap_or_else(|e| panic!("{e}"));
+        assert!(backend.accepts(&encode, &cpu).is_err());
+        // a VVC task is declined with a reason when the package is not there, accepted when it is
+        match backend.accepts(&task, &cpu) {
+            Ok(()) => assert!(report().available),
+            Err(why) => assert!(!why.is_empty()),
         }
     }
 

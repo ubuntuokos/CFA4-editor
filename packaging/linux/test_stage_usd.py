@@ -102,6 +102,29 @@ class StageUsdTests(unittest.TestCase):
         for rel in BUNDLED:
             self.assertIn(rel, notices)
 
+    def test_worker_executables_go_to_bin(self) -> None:
+        tmp = Path(self.tmp.name)
+        exe = tmp / "cfa4-usd-import"
+        write(exe, "#!/bin/sh\n")
+        exe.chmod(0o755)
+        out = tmp / "out-w"
+        result = subprocess.run(
+            ["bash", str(STAGE), "--prefix", str(self.prefix), "--src", str(self.src), "--out", str(out), "--worker", str(exe)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with tarfile.open(out / f"cfa4-usd-worker-{self.version}-x86_64.tar.gz") as tar:
+            self.assertIn(f"opt/cfa4/usd-{self.version}/bin/cfa4-usd-import", tar.getnames())
+        bad = subprocess.run(
+            ["bash", str(STAGE), "--prefix", str(self.prefix), "--src", str(self.src), "--out", str(tmp / "o2"), "--worker", str(tmp / "nope")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(bad.returncode, 0)
+
     def test_two_runs_give_identical_archives(self) -> None:
         a, b = Path(self.tmp.name) / "a", Path(self.tmp.name) / "b"
         self.assertEqual(self.run_stage(a).returncode, 0)

@@ -20,10 +20,10 @@ class NoEguiInPackagesTests(unittest.TestCase):
         builds = re.findall(r"cargo build [^\n]*", script)
         self.assertTrue(builds)
         # the engine, plus the root helper of the Settings root page (ADR-0018) and the sandboxed
-        # model downloader (gaps.md G19), neither of which has a GUI
+        # model downloader (gaps.md G19) and the live-studio host (CFA4-LIVE-STUDIO-001 S0p), none of which has a GUI
         self.assertTrue(any("-p cfa4-cli" in build for build in builds), builds)
         for build in builds:
-            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch)(\s|\)|$)", build)
+            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch|cfa4-studio-host)(\s|\)|$)", build)
             self.assertNotRegex(build, r"-p cfa4(\s|$)", build)
             self.assertNotIn("cfa4/", build.replace("cfa4-cli/", ""), build)
         self.assertNotIn('"$BIN/cfa4"', script)
@@ -58,7 +58,7 @@ class NoEguiInPackagesTests(unittest.TestCase):
             self.assertNotRegex(manifest, r"build [^\n]*-p cfa4(\s|$)", name)
         source = (HERE / "flatpak" / f"{APP_ID}.yml").read_text()
         self.assertIn("install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4\n", source)
-        self.assertIn("cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper\n", source)
+        self.assertIn("cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face\n", source)
 
 
 if __name__ == "__main__":

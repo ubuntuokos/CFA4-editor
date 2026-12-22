@@ -90,7 +90,7 @@ impl Gray {
         });
         Gray { w: nw, h: nh, px }
     }
-    fn pyramid(&self) -> Vec<Gray> {
+    pub(crate) fn pyramid(&self) -> Vec<Gray> {
         let mut v = vec![self.clone()];
         while v.len() < LEVELS && v.last().is_some_and(|g| g.w >= 32 && g.h >= 32) {
             let Some(n) = v.last().map(Gray::down) else { break };

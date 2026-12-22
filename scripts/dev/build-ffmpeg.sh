@@ -143,6 +143,14 @@ if (( restricted )); then
   has x265 || { echo "the restricted build needs libx265-dev" >&2; exit 1; }
   flags+=(--enable-libx264 --enable-libx265)
   found+=("x264, x265 (patent-restricted: cfa4-restricted-extras only)")
+  # H.266/VVC encoding (ADR 0013 §5): VVenC as a shared library (packaging/vvc-decode/vvenc.json; it must
+  # be shared, a static link fails, VVC-00). Used when its pkg-config file is found (PKG_CONFIG_PATH).
+  if has libvvenc; then
+    flags+=(--enable-libvvenc)
+    # the build checks below run the new ffmpeg before it is installed anywhere VVenC is found
+    export LD_LIBRARY_PATH="$(pkg-config --variable=libdir libvvenc)${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    found+=("VVenC $(pkg-config --modversion libvvenc) (H.266/VVC; patent-restricted: cfa4-restricted-extras only)")
+  fi
 fi
 # flags with spaces were added as one word on purpose; split them now
 read -r -a flags <<<"${flags[*]}"
@@ -176,7 +184,7 @@ git -C "$amf" show HEAD:LICENSE.txt >"${doc}/AMF-LICENSE.txt"
   esac
   echo "AMF headers: ${amf_url} tag ${CFA4_AMF_HEADERS_TAG}, commit ${CFA4_AMF_HEADERS_COMMIT} (MIT, AMF-LICENSE.txt)."
   echo "SPIR-V compiler: $( (( vulkan )) && glslc --version 2>/dev/null | head -1 || echo 'not used (no Vulkan)')"
-  echo "Build: $( (( restricted )) && echo 'restricted (x264, x265; cfa4-restricted-extras)' || echo 'base (no patent-restricted codecs)')"
+  echo "Build: $( (( restricted )) && echo 'restricted (x264, x265, VVenC when present; cfa4-restricted-extras)' || echo 'base (no patent-restricted codecs)')"
   echo "configure flags:"
   printf '  %s\n' "${flags[@]}"
 } >"${doc}/BUILDINFO"
@@ -193,7 +201,7 @@ if (( vulkan )) && ! "$ffmpeg" -hide_banner -encoders | awk '{print $2}' | grep 
   echo "refusing: Vulkan is enabled but the apv_vulkan encoder is missing (glslc shader build failed?)" >&2
   exit 1
 fi
-restricted_found="$("$ffmpeg" -hide_banner -encoders | awk '$2 == "libx264" || $2 == "libx265" {print $2}' | tr '\n' ' ')"
+restricted_found="$("$ffmpeg" -hide_banner -encoders | awk '$2 == "libx264" || $2 == "libx265" || $2 == "libvvenc" {print $2}' | tr '\n' ' ')"
 if (( ! restricted )) && [[ -n "$restricted_found" ]]; then
   echo "refusing: the base build contains patent-restricted encoders: ${restricted_found}" >&2
   exit 1

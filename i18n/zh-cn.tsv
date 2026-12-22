@@ -4221,6 +4221,16 @@
 	Clear Legibility Markers	清除可读性标记
 	Text legibility: no problems found	文本可读性：未发现问题
 	Text legibility: {count} problems marked on the timeline (orange markers)	文本可读性：已在时间轴上标记 {count} 个问题（橙色标记）
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	垂直同步滚动
+	Rolls per Second	每秒滚动次数
+	Bar Height	同步条高度
+	Tear	撕裂
+	TV Reception	电视接收
+	Ghost Offset	重影偏移
+	Ghost Strength	重影强度
+	Interference	干扰
+	Old TV	老式电视
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	比特压缩
 	Bits per Channel	每通道位数
@@ -4251,6 +4261,17 @@
 	Tiles	分块数
 	Band Direction	条带方向
 	Jitter Direction	抖动方向
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	画面跳动
+	Jumps per Second	每秒跳动次数
+	Wave Jitter	波形抖动
+	Line Block	行块
+	Band Height	条带高度
+	Analog Noise	模拟噪声
+	Digital Stripe	数字条纹
+	Density	密度
+	Stripe Height	条纹高度
+	Color Intensity	颜色强度
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	半色调
 	Dither	抖动
@@ -4645,6 +4666,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	第 {page} 页：图形模板“{template}”没有容纳该块全部文本的字段；其余部分已忽略
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	第 {page} 页：模板字段“{control}”→“{part}”未使用（没有该文本控件，或不是标题、正文或尾注）
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	第 {page} 页：标题、片头、章节和下方字幕条页面上的图片会被忽略
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	比特粉碎
+	Stutter	断续重复
+	Downsample	降采样
+	Period	周期
+	Slice Length	切片长度
+	Probability	概率
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	自动颜色
 	Auto Contrast	自动对比度
@@ -4654,6 +4682,9 @@
 	Black Clip	黑色修剪
 	White Clip	白色修剪
 	Snap Neutral Midtones	中间调中性化
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	下移画面
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	将带黑边的 2.39:1 画面移到画框底部：两条黑边都在上方，留出字幕空间
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	画中画 35% 左上
 	Picture-in-picture: 35 % scale in the upper left	画中画：左上角 35% 缩放
@@ -4665,6 +4696,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	分屏：画面中间的一半填满画框的左半边
 	Split Screen Right	分屏 右
 	Split screen: the middle half of the picture fills the right half of the frame	分屏：画面中间的一半填满画框的右半边
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	双色调
+	Gradient Map	渐变映射
+	Night Vision	夜视
+	Midtone Color	中间调颜色
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	扫描线强度
@@ -4691,6 +4727,13 @@
 	Lower Threshold	下限阈值
 	Upper Threshold	上限阈值
 	Ascending	升序
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	星芒
+	Diffraction	衍射
+	Light Trails	光轨
+	Trail Length	光轨长度
+	Neon	霓虹
+	Hue Drift	色相漂移
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	时间降噪
 	Frames Each Side	每侧帧数
@@ -4842,6 +4885,11 @@
 	24-bit	24 位
 	32-bit float	32 位浮点
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	故障跳动
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	自适应锐化
+	Limit	限制
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	数据损坏
 	Residual	残差
@@ -4850,6 +4898,19 @@
 	Encode Resolution	编码分辨率
 	Half	1/2
 	Quarter	1/4
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	快速故障
+	Kaleidoscope Mirror	万花筒镜像
+	Glitch Amount	故障强度
+	Channel Shift	通道偏移
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	色调映射
+	Source Peak	源峰值
+	Hue Preservation	色相保持
+	Highlight Desaturation	高光去饱和
+	BT.2390	BT.2390
+	ACES Filmic	ACES 电影
+	Soft Filmic	柔和电影
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	数据损坏绽放
 	Start Time (seconds)	开始时间（秒）
@@ -5214,6 +5275,8 @@
 	DVD menu	DVD 菜单
 	Menu title	菜单标题
 	Chapter menu	章节菜单
+	DVD subtitles	DVD 字幕
+	Subtitle language (en)	字幕语言 (en)
 	System	系统
 	Locations	位置
 	External Programs	外部程序
@@ -5776,6 +5839,8 @@
 	Quality tuning	画质调优
 	Lookahead	预读
 	Unidirectional B-frames	单向 B 帧
+	Hierarchical B-frames	分层 B 帧
+	Temporal filter	时间滤波
 	High quality	高质量
 	Ultra high quality	超高质量
 	Headphone monitor	耳机监听
@@ -5885,3 +5950,399 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP 在影院扬声器上播放：DCP-o-matic 获得扬声器混音。
 # F10-C19b: media layer
 	New Media Layer	新建媒体图层
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	3D 鼠标
+	Adapter: {adapter}	适配器：{adapter}
+	All statuses	所有状态
+	All types	所有类型
+	All vendors	所有厂商
+	Best effort	尽力支持
+	Blocked: see the reason above.	已阻止：请参见上方原因。
+	Blocked: {reason}	已阻止：{reason}
+	Bluetooth	Bluetooth
+	Compatibility	兼容性
+	Connection	连接
+	Control surface	控制面板
+	Controller Devices	控制器设备
+	Controller Devices…	控制器设备…
+	Dial / key pad	旋钮 / 按键面板
+	In use by another program	被其他程序占用
+	Indirect (system driver)	间接（系统驱动程序）
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	LCD 按键面板
+	Last test	上次测试
+	Loading the device catalogue…	正在加载设备目录…
+	Model dependent	取决于型号
+	Network controller	网络控制器
+	No feature is listed for this model yet.	此型号尚未列出任何功能。
+	No hardware test report yet.	暂无硬件测试报告。
+	Only part of it is verified by a hardware test report.	仅有部分内容经硬件测试报告验证。
+	Partial	部分
+	Partially verified	部分已验证
+	Pedal	踏板
+	Phase	阶段
+	Planned	计划中
+	Re-verification needed: the report is for another adapter version.	需要重新验证：该报告对应的是另一个适配器版本。
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	只读：CFA4 计划或支持的所有设备，无论是否已连接。状态根据硬件测试报告计算。
+	Reason	原因
+	Search by name…	按名称搜索…
+	Status: {status} · Goal: {goal}	状态：{status} · 目标：{goal}
+	The adapter does not offer this feature.	适配器不提供此功能。
+	The device catalogue could not be read: {error}	无法读取设备目录：{error}
+	This engine does not offer the device catalogue.	此引擎不提供设备目录。
+	USB	USB
+	Unavailable	不可用
+	Unsupported	不支持
+	Verified	已验证
+	Verified with firmware {firmware}.	已通过固件 {firmware} 验证。
+	Virtual device	虚拟设备
+	none yet	暂无
+	{shown} of {total} device(s)	第 {shown} 项，共 {total} 台设备
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	证书链
+	Signer	签名者
+	Intermediate	中间
+	Root	根
+	Valid until	有效期至
+	Thumbprint	指纹
+	Edit rate	编辑速率
+	Aspect ratio	宽高比
+	Encrypted	已加密
+	Signature verifies	签名有效
+	Signature does not verify: {error}	签名无效：{error}
+	Chain problem: {error}	证书链问题：{error}
+	Issuer	颁发者
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	推理运行时
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	实验性功能，仅供专业人士使用。这会在本计算机上启动第三方本地推理引擎。仅当您了解这对内存、磁盘空间和安全意味着什么时才使用。
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	状态：未安装。运行时已关闭，暂时无法从此处开启。
+	Enable the local inference runtime	启用本地推理运行时
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	实验性，未经验证：文本生成、聊天、图像理解、结构化提取。
+	Not available: embeddings, audio and video.	不可用：嵌入、音频和视频。
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	引擎作为独立进程运行，在本计算机上只有此应用程序可以访问。运行期间它没有网络访问权限，不发送遥测数据，也不下载模型。只使用您自己提供的模型文件。
+	Models are managed in the Model Manager, not here.	模型在模型管理器中管理，而不是在这里。
+# F10-C19c: layer groups
+	Stagger	错开
+	Choose…	选择…
+	File:	文件：
+	Item:	项目：
+	Importing…	正在导入…
+	Import External File	导入外部文件
+	Import External File…	导入外部文件…
+	Show origins	显示来源
+	HLS ABR ladder	HLS ABR 阶梯
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	HTTP Live Streaming 阶梯：H.264，1080p、720p、480p 和 360p（6、3、1.5 和 0.8 Mbps），AAC 160 kbps，6 秒分段；高于序列分辨率的档位将被省略
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	全屏播放显示器
+	Warn when free space is below	可用空间低于此值时警告
+	When a camera card is inserted	插入相机存储卡时
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	白色，描边
+	White on a dark box	深色底框上的白色
+	Yellow, outlined	黄色，描边
+	Make Captions	创建字幕
+	Transcribing…	正在转录…
+	{count} captions	{count} 条字幕
+	No captions yet	尚无字幕
+	Make Quick Clip Captions	创建快速剪辑字幕
+	Quick Clip Caption Style	快速剪辑字幕样式
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	AMD 加速：此 GPU 可用（实验性）
+	AMD acceleration: CPU only (ROCm runtime not usable)	AMD 加速：仅 CPU（ROCm 运行时不可用）
+	ROCm runtime: {version}	ROCm 运行时：{version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	状态：未安装。运行时已关闭。
+	Status: installed and off.	状态：已安装，已关闭。
+	Status: running.	状态：正在运行。
+	I understand the warning above and want to use the runtime.	我已理解上述警告，并希望使用运行时。
+	No sound folder	没有声音文件夹
+	Search sounds	搜索声音
+	Place at playhead	放置到播放头
+	{n} sounds loaded.	已加载 {n} 个声音。
+	{n} sounds were refused (first: {id}: {reason}).	已拒绝 {n} 个声音（第一个：{id}：{reason}）。
+	{n} sounds	{n} 个声音
+	Licence: {spdx}	许可证：{spdx}
+	Source: {source}	来源：{source}
+	Credit: {credit}	署名：{credit}
+	Sound Effects	音效
+	No style folder	没有样式文件夹
+	No style	无样式
+	Open styles…	打开样式…
+	{n} styles loaded.	已加载 {n} 个样式。
+	{n} styles were refused (first: {folder}: {message}).	已拒绝 {n} 个样式（第一个：{folder}：{message}）。
+	Roles: {roles}	角色：{roles}
+	Stream Copy	流复制
+	Stream Copy failed.	流复制失败。
+	Bit-exact	按位一致
+	Compatible	兼容
+	MPEG-TS profile	MPEG-TS 配置文件
+	Preserve	保留
+	Verify	验证
+	Copying…	正在复制…
+	Cancelling…	正在取消…
+	Guarantee	保证
+	Multiplex	复用
+	Service name	服务名称
+	Service provider	服务提供商
+	Timestamps	时间戳
+	HSL Qualifier	HSL 限定器
+	Lightness Min	最小亮度
+	Lightness Max	最大亮度
+	Keep Selection	保留选区
+	Remove Selection	移除选区
+	Matte View	遮罩视图
+	Allow this external request?	允许此外部请求吗？
+	Provider	提供方
+	Purpose	目的
+	Address called	调用的地址
+	Host	主机
+	Leaves this computer	离开此计算机的内容
+	Size limit	大小上限
+	Size reported	报告的大小
+	Terms	条款
+	Target	目标
+	Only project metadata	仅项目元数据
+	File: {path}	文件：{path}
+	Metadata (oEmbed)	元数据 (oEmbed)
+	Size check	大小检查
+	I allow this one request	我允许这一个请求
+	Approval is not connected yet; nothing is sent.	审批尚未接入；不会发送任何内容。
+	The called address, with the video address inside it	调用的地址（其中包含视频地址）
+	This computer's IP address	此计算机的 IP 地址
+	The program name (User-Agent: CFA4)	程序名称 (User-Agent: CFA4)
+	Object View	对象视图
+	{objects} objects, {beds} bed channels	{objects} 个对象，{beds} 个声床声道
+	Mask Reveal	遮罩显现
+	Start Size	起始大小
+	Expansion	扩展
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	主体
+	Saliency	显著性
+	Face	人脸
+	Largest	最大
+	Leftmost	最左侧
+	Rightmost	最右侧
+	Custom Aspect	自定义宽高比
+	Quick Clip Split Screen	快速剪辑分屏
+	Follow faces	跟随人脸
+	Auto Reframe keeps a face in the picture instead of the busiest area	自动重构图让人脸保持在画面中，而不是最繁忙的区域
+	Top and bottom	上下
+	Split Screen	分屏
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	两位讲话者分在两半：所选剪辑（双人镜头）或播放头下的剪辑
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	此版本没有人脸检测：自动重构图跟随最繁忙的区域
+	Face model	人脸模型
+	Download the face model	下载人脸模型
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	人脸模型（{kb} KB，{licence}）尚未下载：请阅读许可证，接受后下载。
+	Downloading the face model…	正在下载人脸模型…
+	The face model was downloaded.	人脸模型已下载。
+	Channel Matte	通道遮罩
+	Displacement Map	置换贴图
+	Matte Channel	遮罩通道
+	Map	贴图
+	Horizontal Channel	水平通道
+	Vertical Channel	垂直通道
+	Edges	边缘
+	Clamp	限制
+	Wrap	环绕
+	Transparent	透明
+	Template tracker	模板跟踪器
+	Production Board	制作看板
+	Ready for approval	可以审批
+	Not ready for approval: {reason}	尚不能审批：{reason}
+	Blur Type	模糊类型
+	Blur Center	模糊中心
+	Best	最佳
+	Text Reveal	文字显现
+	Bold	粗体
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	接近目标时长
+	whole sentences	完整句子
+	few pauses	停顿少
+	lively	生动
+	keywords	关键词
+	Keywords (optional)	关键词（可选）
+	Find Clips	查找片段
+	Find stretches of this length in what is said (transcribes the clip first)	在所说内容中查找此时长的段落（先转录片段）
+	Clip Suggestions	片段建议
+	Play	播放
+	Use This Clip	使用此片段
+	Keep only this stretch of the quick clip (Undo brings the rest back)	只保留快速剪辑中的这一段（撤销可恢复其余部分）
+	{count} suggestions	{count} 条建议
+	No stretch of this length was found: try another length	未找到此时长的段落：请尝试其他时长
+	Looking for clips…	正在查找片段…
+	Clip kept. Undo brings the whole video back.	已保留片段。撤销可恢复整个视频。
+	The clip changed: find clips again	片段已更改：请重新查找片段
+	Suggest Quick Clips	建议快速片段
+	Use Clip Suggestion	使用片段建议
+	Debugging	调试
+	Information	信息
+	Log level	日志级别
+	Logs and Diagnostics	日志与诊断
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	已写入软件包：{path}（{files} 个文件）。CFA4 不会将其发送到任何地方。
+	CFA4 editor	CFA4 编辑器
+	Collecting…	正在收集…
+	Component	组件
+	Copied.	已复制。
+	Create Diagnostics Bundle…	创建诊断包…
+	Log folder: {path}	日志文件夹：{path}
+	Open Log Folder	打开日志文件夹
+	The bundle could not be written: {message}	无法写入软件包：{message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	此 CFA4 所运行的程序和库的版本。请将它们复制到错误报告中。
+	Versions	版本
+	not found on this computer	在此计算机上未找到
+	not known	未知
+	not part of this build	不属于此版本
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	引擎将日志写入数据目录的 Logs 文件夹，每天一个文件，保留 14 天。若设置了环境变量 RUST_LOG，则它会覆盖此级别。
+	Expressions…	表达式…
+	Functions:	函数：
+	Run on a volume…	在体积上运行…
+	This machine trusts this source.	此计算机信任此来源。
+	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
+# CFA4-SETTINGS-PAGES-001 §8
+	Box Blur	方框模糊
+	Blur Radius	模糊半径
+	Iterations	迭代次数
+	Fractal Noise	分形噪点
+	Fractal	分形
+	Gate	闸门
+	Measure Production	测量制作
+	Layer	图层
+	Lock	锁定
+	Needs review	需要审阅
+	Needs fix	需要修正
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	从参考视频创建模板…
+	A video's shots and beats become a skeleton; then give each shot your own picture	视频的镜头和节拍成为骨架，然后为每个镜头放入你自己的画面
+	Replace Shot…	替换镜头…
+	The chosen shot takes your picture and keeps its place and length	所选镜头换成你的画面，位置和时长保持不变
+	Finding the reference's shots…	正在查找参考视频的镜头…
+	{count} shots found: choose a shot, then Replace Shot…	找到 {count} 个镜头：选择一个镜头，然后替换镜头…
+	Quick Clip Template from Reference…	从参考视频创建快速剪辑模板…
+	Replace Quick Clip Shot…	替换快速剪辑的镜头…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	第 {page} 页:过渡“{name}”没有参数“{param}”;已忽略
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	第 {page} 页:过渡“{name}”:“{param}”不能为“{value}”;保留默认值
+	page {page}: transition “{name}”: only the first {count} parameters are read	第 {page} 页:过渡“{name}”:只读取前 {count} 个参数
+	Conversion	转换
+	Mirror Edges	镜像边缘
+	Motion Tile	运动平铺
+	Output Height	输出高度
+	Output Width	输出宽度
+	Polar Coordinates	极坐标
+	Polar to Rectangular	极坐标到直角坐标
+	Rectangular to Polar	直角坐标到极坐标
+	Tile Center	平铺中心
+	Tile Height	平铺高度
+	Tile Width	平铺宽度
+	Set Caption Style/Layer/Review/Lock	设置字幕样式/图层/审阅/锁定
+	Time Displacement	时间置换
+	Max Displacement (seconds)	最大位移（秒）
+	Mask feather	蒙版羽化
+	Mask opacity	蒙版不透明度
+	Mask expansion	蒙版扩展
+	Background Blur	背景模糊
+	Matte Layer	遮罩图层
+	Matte From	遮罩来源
+	Matte Feather	遮罩羽化
+	Stretch Matte to Fit	拉伸遮罩以适应
+	Invert Matte	反转遮罩
+	Ripple	波纹
+	Ripple Center	波纹中心
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	短视频制作
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	使用 CFA4 Qt 编辑器的快速模式，在一个窗口中制作竖屏短视频
+	DIF stream	DIF 流
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	使用密码保护
+	Repeat the password	再次输入密码
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	忘记的密码无法找回。受保护的文件只有 CFA4 能打开。
+	Short password: use at least 12 characters.	密码过短：请使用至少 12 个字符。
+	Enter a password.	请输入密码。
+	The passwords do not match.	两次输入的密码不一致。
+	Import pack…	导入包…
+	Open a recipe folder first; the pack is unpacked into it.	请先打开配方文件夹；包会解压到其中。
+	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。
+	Background Replace	背景替换
+	Replacement Layer	替换图层
+	ADM file:	ADM 文件：
+	Choose an output file other than the source.	请选择与源不同的输出文件。
+	Choose two different tracks.	请选择两条不同的音轨。
+	First track:	第一条音轨：
+	Objects (track: UID, format, pack):	对象（音轨：UID、格式、包）：
+	Output file:	输出文件：
+	Second track:	第二条音轨：
+	Swap ADM Tracks	交换 ADM 音轨
+	Swap ADM Tracks…	交换 ADM 音轨…
+	Swapped ({n} objects moved): {file}	已交换（移动了 {n} 个对象）：{file}
+	{n} tracks, {m} objects	{n} 条音轨，{m} 个对象
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕将添加到当前活动序列。文字稿或 oEmbed 文件需要关联一个项目。
+	Imported ({provider}).	已导入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（项目 {item}）：{provider}，修订版 {revision}，{file}
+	Add to selection	添加到选区
+	Area selection	区域选择
+	Combination	组合
+	Deselect	取消选择
+	Multi-button gesture	多键手势
+	On release	释放时
+	Rocker	摇杆手势
+	Wheel	滚轮
+	Wheel down	滚轮向下
+	Wheel left	滚轮向左
+	Wheel right	滚轮向右
+	Wheel up	滚轮向上
+	after {gesture}	在 {gesture} 之后
+	area	区域
+	gesture	手势
+	rocker	摇杆
+	selection	选区
+	Goal	目标
+	(start of the plan)	（计划开头）
+	3D (ST 429-10)	立体 3D (ST 429-10)
+	Acceptance criteria	验收标准
+	Add to favourites	添加到收藏
+	Agent	智能体
+	All motion	所有运动
+	All origins	所有来源
+	All recipes	所有配方
+	Anchor X	锚点 X
+	Anchor Y	锚点 Y
+	Apply Effect	应用效果
+	Caution	注意
+	Certificates	证书
+	Changes requested	已请求修改
+	Completed	已完成
+	Content hash: {hash}	内容哈希：{hash}
+	Dependencies	依赖项
+	Exclusions	排除项
+	Executing	执行中
+	Execution authorized	已授权执行
+	Expected output	预期输出
+	Favourites	收藏
+	HTML (shown as text, not run):	HTML（仅作文本显示，不执行）：
+	Import Report	导入报告
+	Important	重要
+	Imported	已导入
+	Mine	我的
+	Motion blur	运动模糊
+	Motion blur angle	运动模糊角度
+	No plans yet.	暂无计划。
+	Not carried into the exported file:	未带入导出文件：
+	Nothing was changed: the clip keeps its keyframes.	未作更改：片段保留原有关键帧。
+	Own	自有
+	Plan Review	计划评审
+	Plan scope	计划范围
+	Plans are not available: {why}	计划不可用：{why}
+	Recently used	最近使用
+	Remove from favourites	从收藏移除
+	Replace keyframes	替换关键帧
+	Risks	风险
+	Session	会话
+	Show report	显示报告
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	该片段在此配方动画的位置已有关键帧。是否替换为配方的关键帧？一次撤销即可恢复。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	结果与源程序输出并不完全一致：{unsupported} 个元素未导入，{converted} 个元素为近似转换。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	此项目没有 3D 资产。请导入 glTF、GLB、OBJ 或 STL 文件。
+	Tip	提示
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
+	{n} plans	{n} 个计划

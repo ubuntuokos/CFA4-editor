@@ -87,6 +87,7 @@ pub fn control_label(c: &ControlId) -> String {
                 MidiKind::Note => format!("Ch {ch} Note {number}"),
                 MidiKind::Rpn => format!("Ch {ch} RPN {number}"),
                 MidiKind::Nrpn => format!("Ch {ch} NRPN {number}"),
+                MidiKind::PitchBend => format!("Ch {ch} Pitch Bend"),
             }
         }
         ControlId::Hid { name, .. } => name.clone(),

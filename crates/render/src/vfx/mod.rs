@@ -11,22 +11,27 @@
 //! Stabilizer (frames for analysis, sequence geometry) — read it through [`FxEnv`]; without an
 //! environment (isolated tests, adjustment layers) they leave the image unchanged.
 
+pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
 mod color;
+pub(crate) mod color_looks;
 mod denoise;
 pub(crate) use color::cdl;
 pub(crate) mod distort;
 pub(crate) mod glitch;
 mod immersive;
+pub(crate) mod light_looks;
 mod lights;
 pub mod mosh;
 mod perspective;
 mod pixelate;
+pub(crate) mod quick_fx;
 mod stylize;
 mod subspace_warp;
 mod temporal;
 mod text;
+pub(crate) mod tone_map;
 
 #[cfg(test)]
 mod tests;
@@ -40,7 +45,7 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{StabilizerPath, clear_stabilizer_cache, set_analysis_cache_dir, stabilizer_path};
+pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {
@@ -99,7 +104,18 @@ fn resize(img: Image, w: usize, h: usize) -> Image {
 
 /// Effects that read other frames (skipped when rendering another frame for one of them).
 pub fn is_temporal(id: &str) -> bool {
-    matches!(id, "posterize_time" | "echo" | "slit_scan" | "warp_stabilizer" | "auto_reframe" | "temporal_denoise" | "datamosh_bloom")
+    matches!(
+        id,
+        "posterize_time"
+            | "echo"
+            | "slit_scan"
+            | "time_displacement"
+            | "warp_stabilizer"
+            | "auto_reframe"
+            | "temporal_denoise"
+            | "datamosh_bloom"
+            | "light_trails"
+    )
 }
 
 impl FxEnv for ItemEnv<'_> {
@@ -512,6 +528,8 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         // Blur & Sharpen
         "bokeh_blur" => blur::bokeh(img, e, cx),
         "channel_blur" => blur::channel_blur(img, e, cx),
+        "background_blur" => blur::background(img, e, cx),
+        "background_replace" => blur::background_replace(img, e, cx),
         "compound_blur" => blur::compound(img, e, cx),
         "focus_blur" => blur::focus(img, e, cx),
         "rack_focus" => blur::rack_focus(img, e, cx),
@@ -574,7 +592,9 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "auto_levels" => auto::auto_correct(img, e, cx, auto::Mode::Levels),
         "posterize_time" => temporal::posterize_time(img, e, cx),
         "echo" => temporal::echo(img, e, cx),
+        "light_trails" => light_looks::light_trails(img, e, cx),
         "slit_scan" => temporal::slit_scan(img, e, cx),
+        "time_displacement" => temporal::time_displacement(img, e, cx),
         "temporal_denoise" => denoise::temporal_denoise(img, e, cx),
         "warp_stabilizer" => temporal::warp_stabilizer(img, e, cx),
         "auto_reframe" => temporal::auto_reframe(img, e, cx),

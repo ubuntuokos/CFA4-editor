@@ -75,6 +75,14 @@ class FakeEngine:
         reply: Any = {}
         if command == "recipe.loadDir":
             reply = {"accepted": 2, "rejected": [{"file": "bad.json", "code": "RECIPE_SYNTAX", "message": "x"}], "recipes": 2}
+        elif command == "style.loadDir":
+            reply = {
+                "accepted": [{"id": "quiet", "name": "Quiet documentary", "summary": "Slow cutting.", "hash": "ab" * 32, "license": "LicenseRef-CFA4-Own", "roles": ["documentary"]}],
+                "rejected": [{"folder": "bad", "message": "no STYLE.md"}],
+                "styles": 1,
+            }
+        elif command == "pack.extract":
+            reply = {"dest": params.get("dest"), "files": ["a.json", "b.json"], "bytes": 10, "sha256": "0" * 64}
         elif command == "recipe.search":
             reply = dict(LIST)
         elif command == "recipe.get":
@@ -111,6 +119,31 @@ def test_loading_a_folder_fills_the_list_and_the_filters(app: Any) -> None:
     assert [p.category.itemText(i) for i in range(p.category.count())] == ["All categories", "Effects (1)", "Typography (1)"]
     assert p.folder_label.text() == "/lib"
     assert {part[0] for part in p.automation_parts()} == {"recipes.item.blur-in", "recipes.item.soft-title-rise"}
+
+
+def test_a_pack_is_unpacked_into_the_library_and_the_library_reloads(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.pick_archive = lambda _t, _s: "/downloads/cinema-pack.zip"
+    p.import_pack()
+    assert not any(c == "pack.extract" for c, _ in e.calls)
+    assert "Open a recipe folder first" in p.note.text()
+    p.load_folder("/lib")
+    p.import_pack()
+    assert e.last("pack.extract") == {"archive": "/downloads/cinema-pack.zip", "dest": "/lib/cinema-pack"}
+    names = [c for c, _ in e.calls]
+    assert names[names.index("pack.extract") + 1] == "recipe.loadDir", names
+    assert "2 files unpacked into /lib/cinema-pack." in p.note.text()
+    # an engine refusal is shown, nothing reloads
+    e.fail["pack.extract"] = "PACK_PATH: bad name"
+    n = len(e.calls)
+    p.import_pack()
+    assert "PACK_PATH" in p.note.text() and [c for c, _ in e.calls[n:]] == ["pack.extract"]
+    # cancelling the dialog does nothing
+    p.pick_archive = lambda _t, _s: ""
+    n = len(e.calls)
+    p.import_pack()
+    assert len(e.calls) == n
 
 
 def test_search_and_filters_go_to_the_engine(app: Any) -> None:
@@ -356,3 +389,27 @@ def test_favourites_survive_in_the_settings(app: Any) -> None:
     # a damaged value is not a list of ids: it reads as none, never raises
     s.setValue(rp.FAVOURITES_KEY, 7)
     assert q._ids(rp.FAVOURITES_KEY) == []
+
+
+def test_a_chosen_style_goes_with_apply_and_none_sends_nothing(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    got: list[tuple[str, dict[str, Any]]] = []
+    p.command.connect(lambda c, d: got.append((c, d)))
+    p.load_folder("/lib")
+    p.select("soft-title-rise")
+    p.apply()
+    assert "style" not in got[-1][1]
+    p.load_styles("/styles")
+    assert e.last("style.loadDir") == {"path": "/styles"}
+    assert "1 styles loaded." in p.note.text() and "no STYLE.md" in p.note.text()
+    assert [p.style_box.itemText(i) for i in range(p.style_box.count())] == ["No style", "Quiet documentary"]
+    assert p.style_reference() == "", "loading a folder does not choose a style"
+    p.style_box.setCurrentIndex(1)
+    assert p.style_reference() == "quiet@" + "ab" * 32
+    assert "Slow cutting." in p.style_note.text() and "documentary" in p.style_note.text()
+    p.apply()
+    assert got[-1][1]["style"] == "quiet@" + "ab" * 32
+    p.style_box.setCurrentIndex(0)
+    p.apply()
+    assert "style" not in got[-1][1]

@@ -38,7 +38,7 @@ precision, so the output equals ffmpeg's up to float rounding (about 3e-7 of the
 
 ## Tests
 
-`tests/oracle.rs`, against ffmpeg 9.0.2 (the CI oracle; the chunk and key tests skip on ffmpeg before 8.0):
+`tests/oracle.rs`, against ffmpeg 9.1 (the CI oracle; the chunk and key tests skip on ffmpeg before 8.0):
 
 - 84 streams of random blocks behind a written header: mono to 16 channels in 1 or 2 tracks, every
   channel configuration, seven band layouts (stereo and HFR groups included), seven sample rates (96 kHz

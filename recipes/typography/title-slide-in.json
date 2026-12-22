@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "id": "title-slide-in",
+  "name": "Title slide in",
+  "category": "typography",
+  "summary": "The title slides in from the left with a fast start and a soft stop.",
+  "tags": [
+    "slide",
+    "in",
+    "expo"
+  ],
+  "duration": 254016000000,
+  "parameters": [
+    {
+      "name": "start_x",
+      "label": "Start x (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000,
+        "max": 100000,
+        "default": -400.0
+      }
+    },
+    {
+      "name": "end_x",
+      "label": "Resting x (px)",
+      "kind": {
+        "type": "number",
+        "min": -100000,
+        "max": 100000,
+        "default": 960.0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "position_x",
+      "keys": [
+        {
+          "at": 0,
+          "value": {
+            "param": "start_x"
+          }
+        },
+        {
+          "at": 254016000000,
+          "value": {
+            "param": "end_x"
+          },
+          "easing": "expo"
+        }
+      ]
+    },
+    {
+      "target": "title",
+      "start": 0,
+      "duration": 254016000000,
+      "property": "opacity",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0.0
+        },
+        {
+          "at": 63504000000,
+          "value": 1.0,
+          "easing": "ease_out"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "spdx": "LicenseRef-CFA4-Own",
+    "source": "Written for CFA4"
+  },
+  "provenance": {
+    "origin": "own",
+    "author": "CFA4 contributors"
+  }
+}

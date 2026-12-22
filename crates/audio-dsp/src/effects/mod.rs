@@ -6,6 +6,7 @@ pub mod dynamics;
 pub mod eq;
 pub mod essential;
 pub mod filters;
+pub mod glitch;
 pub mod modulation;
 pub mod multiband;
 pub mod pitch;
@@ -22,6 +23,7 @@ pub use dynamics::{Compressor, Gate, Limiter};
 pub use eq::{ParametricEq, SimpleEq};
 pub use essential::{DeEsser, DeReverb, SpeechEnhance, StereoWidth};
 pub use filters::{FftFilter, FullParametricEq, GraphicEq, NotchFilter, ScientificFilter};
+pub use glitch::{Bitcrusher, Stutter};
 pub use modulation::{AnalogDelay, ChorusFlanger, Flanger, MultitapDelay, Phaser};
 pub use multiband::{DynamicsRack, MultibandCompressor, TubeCompressor};
 pub use pitch::PitchShifter;
@@ -143,6 +145,8 @@ static REGISTRY: &[EffectInfo] = &[
     entry!("ambisonics_panner", "Panner - Ambisonics", Special, AmbisonicsPanner),
     entry!("loudness_meter", "Loudness Meter", Special, LoudnessMeterFx),
     entry!("mute", "Mute", Channel, Mute),
+    entry!("bitcrusher", "Bitcrusher", Special, Bitcrusher),
+    entry!("stutter", "Stutter", Special, Stutter),
 ];
 
 /// All registered effects.

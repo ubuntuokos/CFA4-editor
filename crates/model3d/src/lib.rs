@@ -53,6 +53,8 @@ pub enum Format {
     Glb,
     Obj,
     Stl,
+    /// OpenUSD (`.usd`, `.usda`, `.usdc`, `.usdz`): read only by the separate USD worker (U2), never in this process.
+    Usd,
 }
 
 impl Format {
@@ -63,6 +65,7 @@ impl Format {
             "glb" => Some(Format::Glb),
             "obj" => Some(Format::Obj),
             "stl" => Some(Format::Stl),
+            "usd" | "usda" | "usdc" | "usdz" => Some(Format::Usd),
             _ => None,
         }
     }
@@ -194,7 +197,20 @@ pub fn parse(bytes: &[u8], format: Format, limits: &Limits) -> Result<Scene3d, E
         Format::Gltf | Format::Glb => gltf::parse(bytes, format, limits, None).map(|r| r.0),
         Format::Obj => obj::parse(bytes, limits, false).map(|r| r.0),
         Format::Stl => stl::parse(bytes, limits, false).map(|r| r.0),
+        Format::Usd => Err(invalid(format, "USD files are read by the USD worker, not in this process")),
     }
+}
+
+/// Finish a scene a worker read: hash the main file and every dependency (the worker never hashes), the same
+/// result as [`read_file`] gives for the in-process formats. Returns the main file's SHA-256.
+///
+/// # Errors
+/// [`Error::Io`] when the file cannot be read, [`Error::TooLarge`] past `limits.max_bytes`.
+pub fn finish_external(scene: &mut Scene3d, path: &Path, limits: &Limits) -> Result<String, Error> {
+    let hash = hash_file(path, limits.max_bytes).ok_or_else(|| Error::Io { path: path.display().to_string(), msg: "cannot read or too large".into() })?;
+    let dir = path.parent().unwrap_or_else(|| Path::new("."));
+    resolve_dependencies(scene, dir, limits);
+    Ok(hash)
 }
 
 /// Read, parse and hash an asset on disk: the main file's SHA-256 and every dependency's.
@@ -202,6 +218,9 @@ pub fn read_file(path: &Path, limits: &Limits) -> Result<(Scene3d, String), Erro
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
     let format = Format::from_extension(ext).ok_or_else(|| Error::UnsupportedType(ext.to_string()))?;
     let io = |e: std::io::Error| Error::Io { path: path.display().to_string(), msg: e.to_string() };
+    if format == Format::Usd {
+        return Err(invalid(format, "USD files are read by the USD worker, not in this process"));
+    }
     let len = std::fs::metadata(path).map_err(io)?.len();
     if len > limits.max_bytes {
         return Err(Error::TooLarge { what: "file", limit: limits.max_bytes });

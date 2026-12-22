@@ -1,5 +1,7 @@
 # Tervek állapotfelmérése, hiánylista és függőségi sorrend (jóváhagyásra)
 
+> **Elsőbbség:** az állapotadatok tekintetében a 2026-12-06-i hiánylisták ([CFA4-EDITOR-HIANYLISTA-2026-12-06.md](CFA4-EDITOR-HIANYLISTA-2026-12-06.md)) a mérvadók; ez a 2026-11-29-i sorrend a régi tároló állapotára épült, a legutolsó kód-állapotot nem tükrözi. A sorrend és a függőségi elemzés tartalmilag érvényben marad. (CFA4-PLANS-DUPLIKACIO-001, 3. fejezet, István jóváhagyta 2026-12-19)
+
 > **Állapot: VÉGLEGES, jóváhagyta István 2026-12-06** (kifejezett jóváhagyás: „jóváhagyom, véglegesítsd”). A tartalom változatlan; a „jóváhagyásra / nem kerül PR-ba” megjegyzések a jóváhagyás előtti állapotot írják le (R1.14a).
 
 Ez nem kerül PR-ba. Állapot: **TERVEZET, István jóváhagyására vár** (2026-11-29). A jóváhagyás után a koordinátor az 7. rész alapján osztja ki a szálakat; a fejlesztés (kód, PR) addig nem indul (docs/coordination.md §2.10).

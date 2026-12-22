@@ -3,14 +3,16 @@
 # Packaging trial for CFA4's minimal OpenUSD core (docs/plans/CFA4-OPENUSD-SOURCEBUILD-001-0.1.md §8, S4, SB-G5).
 # Stages the runtime part of an install made by scripts/dev/build-usd.sh (shared libraries and plugin resources, no
 # headers, no CMake files) with the licence files, a generated THIRD-PARTY-NOTICES.txt, BUILDINFO.json and SHA256SUMS,
-# then writes a deterministic tar.gz and a .deb ("cfa4-usd-worker": USD runtime only, the worker itself comes in U2).
+# then writes a deterministic tar.gz and a .deb ("cfa4-usd-worker": the USD runtime, and with --worker the U2 worker
+# executables, which find the libraries through RUNPATH $ORIGIN/../lib).
 # Nothing in CFA4's cargo, test or release steps calls it. AppImage and Flatpak are NOT done here (see the plan).
 #
-#   packaging/linux/stage-usd.sh [--prefix DIR] [--src DIR] [--out DIR] [--env FILE]
+#   packaging/linux/stage-usd.sh [--prefix DIR] [--src DIR] [--out DIR] [--env FILE] [--worker FILE]...
 #
 #   --prefix DIR  the build-usd.sh install (default: target/usd-install)
 #   --src DIR     the fetched sources (default: target/third-party); their licence files are copied from there
 #   --out DIR     where stage/, the tar.gz and the .deb go (default: target/usd-package); must not exist
+#   --worker FILE add this executable (cfa4-usd-import, cfa4-usd-probe-launch) to bin/; repeat for each
 #   --env FILE    read the pins from FILE instead of packaging/usd-version.env (tests)
 set -euo pipefail
 
@@ -18,13 +20,15 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 envfile="$root/packaging/usd-version.env"
 prefix="$root/target/usd-install" src="$root/target/third-party" out="$root/target/usd-package"
 fail() { echo "error: $*" >&2; exit 1; }
-usage() { sed -n '3,13p' "$0"; }
+usage() { sed -n '3,15p' "$0"; }
+workers=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --prefix) prefix="${2:?--prefix needs a directory}"; shift 2 ;;
     --src) src="${2:?--src needs a directory}"; shift 2 ;;
     --out) out="${2:?--out needs a directory}"; shift 2 ;;
     --env) envfile="${2:?--env needs a file}"; shift 2 ;;
+    --worker) workers+=("${2:?--worker needs a file}"); shift 2 ;;
     -h | --help) usage; exit 0 ;;
     *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -51,6 +55,10 @@ export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH="$epoch"
 (cd "$prefix/lib" && find . \( -name '*.so*' -o -path './usd/*' \) ! -path './cmake/*' ! -path './pkgconfig/*' -print0 | LC_ALL=C sort -z \
   | tar --null --no-recursion -T - -cf - | tar -C "$stage/$inst/lib" -xf -) || fail "copying the libraries failed"
 [[ -d "$prefix/plugin" ]] && cp -a "$prefix/plugin" "$stage/$inst/plugin"
+if [ "${#workers[@]}" -gt 0 ]; then
+  mkdir -p "$stage/$inst/bin"
+  for w in "${workers[@]}"; do [[ -f "$w" && -x "$w" ]] || fail "$w is not an executable file"; cp "$w" "$stage/$inst/bin/"; done
+fi
 
 # Licences and provenance.
 cp "$usd_src/LICENSE.txt" "$stage/$inst/LICENSES/OpenUSD-LICENSE.txt"
@@ -131,7 +139,7 @@ Installed-Size: $size_kb
 Depends: libc6, libstdc++6
 Description: CFA4 OpenUSD runtime (packaging trial)
  OpenUSD $usd_ver and oneTBB $tbb_ver built from pinned sources, minimal core (no Python, imaging, MaterialX,
- OpenVDB or OpenGL). The USD worker itself is not in this package yet.
+ OpenVDB or OpenGL). With the worker executables when staged with --worker.
 CTRL
   find "$stage/DEBIAN" -print0 | xargs -0 touch -h -d "@$epoch"
   deb="$out/${name}_${usd_ver}-1_amd64.deb"

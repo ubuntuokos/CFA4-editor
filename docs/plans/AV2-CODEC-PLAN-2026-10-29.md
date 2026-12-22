@@ -1,9 +1,9 @@
 # CFA4-AV2-PLAN-001 – AV2 kodekbevezetési és fejlesztési terv
 
-**Verzió:** 1.2 (a források 2026-11-07-i újraellenőrzése és az AV2-00 mérések alapján; a v1.1 a 2026-10-29-i review javított változata volt)
+**Verzió:** 1.3 (FFmpeg 9.1 átnézése, 2026-11-30; részletek: XIV.0); korábban 1.2 (a források 2026-11-07-i újraellenőrzése és az AV2-00 mérések alapján; a v1.1 a 2026-10-29-i review javított változata volt)
 **Dátum:** 2026-11-07 (v1.2); 2026-10-29 (v1.1)
 **Projekt:** CinemaFundArchitecture4 (CFA4)
-**Állapot:** a tulajdonos (`ubuntuokos`) jóváhagyta: v1.1 2026-10-29, v1.2 2026-11-07; a fejlesztés indítása külön döntéshez kötött
+**Állapot:** a tulajdonos (`ubuntuokos`) jóváhagyta: v1.1 2026-10-29, v1.2 2026-11-07, v1.3 2026-11-30; a fejlesztés indítása külön döntéshez kötött
 **Végrehajtás:** jóváhagyás után, külön fejlesztésindítási döntéssel (lásd XII.)
 **Kapcsolódik:** [ADR 0001](../adr/0001-platform-ffi.md) (FFI), [ADR 0004](../adr/ADR-0004-compute-routing.md) (`cfa4-route`),
 [ADR 0005](../adr/ADR-0005-media-backends.md) (kiegészítő médiahátterek), [`docs/licensing.md`](../licensing.md),
@@ -50,7 +50,7 @@ A „v1.2” jelölés azt mutatja, ahol a 2026-10-29-i állapothoz képest vál
 | Nem hivatalos dav2d fork (`afen261/vlc-av2`) | v1.0.0 CCSO-eltérések javítása; egy 10 bites MP4-en bitpontos az AVM-mel | Jel arra, hogy a upstream dav2d nem teljesen v1.0.0-konform |
 | rav2d (`stukenov/rav2d`) | Rust port a dav2d-ből, BSD-2-Clause, nagyrészt MI-eszközökkel készült. **v1.2:** 0.4.2 (2026-11-02; a CFA4 0.3.0-t mért: 3/8). Saját közlése szerint: 34/39 AVM-mel kódolt vektora egyezik az `avmdec` md5-tel (az `av2-normative` ágon); a több csempés folyamokat már dekódolja; 4:0:0, 4:2:2, 4:4:4 és resize még függőben; a `disable_loopfilters_across_tiles`-t figyelmen kívül hagyja; a 12 bit nincs ellenőrizve; a többszálúság csak a kimeneti másolásra és a film grainre terjed ki. A workspace egy `rav2d-sys` crate-et is tartalmaz (FFI-orákulum a dav2d-hez), aarch64-en vendorolt NEON-assemblyt hív FFI-n; x86-on tiszta Rust | Továbbra is FFI nélküli A-vonalas jelölt (x86-on) és B-vonalas referencia, de csak a II.3 szerinti v1.0.0-konformancia után; a 0.4.2-t újra kell mérni. Függőségként csak a `rav2d` crate jöhet szóba, a `rav2d-sys` nem |
 | SVT-AV2 | Intel bemutatta (IBC 2026); nyilvános kiadást, licencet nem találtunk. **v1.2:** változatlan | Feltételes, később értékelendő |
-| FFmpeg | A CFA4 rögzített minimuma 9.0.2 (ADR 0005). **v1.2:** a legújabb kiadás továbbra is a 9.0.2 (fejlesztői ág: `n9.1-dev`); a `master` 2026-10-27-ig (`0706d0a`) nem tartalmaz AV2-dekódert, -enkódert vagy `libdav2d` wrappert | Az FFmpeg AV2-útja csak futásidejű képességvizsgálattal regisztrálható; az 1. bekötési lehetőség (III.) továbbra sem áll rendelkezésre |
+| FFmpeg | A CFA4 rögzített FFmpegje a `packaging/ffmpeg-version.env` szerinti kiadás (ADR 0005, 2026-11-24 óta 9.1). **v1.3:** az `n9.1` tag `Changelog` és `configure` fájlja nem tartalmaz AV2-t vagy `libdav2d` wrappert (2026-11-30); a `master` 2026-10-27-i állapotát nem vizsgáltam újra. | Az FFmpeg AV2-útja csak futásidejű képességvizsgálattal regisztrálható; az 1. bekötési lehetőség (III.) továbbra sem áll rendelkezésre |
 | GStreamer | AV2-elem (dav2d/AVM) nem ismert (GStreamer main, 2026-10-29). **v1.2:** a gitlab.freedesktop.org ebből a környezetből nem érhető el, nem ellenőrizhető újra | Csak képességvizsgálat |
 | AV2-ISOBMFF (MP4) | Munkacsoport-vázlat (WGD), kiadás és tag nélkül: `av02` sample entry, `av2C`. **v1.2:** 2026 novemberében intenzíven változik: az `av2C` minden réteget leír (#95), egyszerűsödött a codec-paraméter string (#103), egy TU-ból több kép is kimenet lehet (#111), külön fejezet a réteg- és operating point választásról (#109); legutóbbi commit `6a52b93` (2026-11-06) | Olvasás kísérleti jelöléssel, rögzített commit alapján; írás a G6 mögött. A vázlat változásai miatt az MP4-olvasás csak AV2-02-ben, a beolvasáskori legfrissebb commitra rögzítve készülhet |
 | Matroska | draft-ietf-cellar-codec-20 (2026-08): nincs `V_AV2`. **v1.2:** az újabb (2026-10-i) revízió ebből a környezetből nem volt letölthető; `V_AV2` regisztrációjáról nem találtunk forrást | MKV-export nem szabványosítható |
@@ -91,7 +91,7 @@ Az AV2-00 audit ([`docs/audit/AV2-00-AUDIT-2026-10-30.md`](../audit/AV2-00-AUDIT
 | dav2d HEAD `326a357` (2026-10-30) | 7/8 | 4:4:4: SIGSEGV, `--threads 1 --cpumask 0` mellett is | Upstream javítás a 4:2:2/4:4:4 szintaxisra (`2f7c315`); újramérés kell (HEAD `1ff0679`) |
 | dav2d 0.0.1 `0430370` | 2/8 | 4:4:4 és 4:0:0 nem értelmezhető (AVM v15-alapú) | Elavult, nem jelölt |
 | rav2d 0.3.0 | 3/8 | intra-only, 2×2 csempe, 4:4:4, 4:0:0: „invalid or corrupt bitstream data”; páratlan méret: minden képkocka eltér | Azóta 0.4.2 (csempék, intra-javítások a saját közlése szerint); újramérés kell |
-| FFmpeg 9.0.2 és `master` | – | AV2 nincs a forrásban | Változatlan |
+| FFmpeg 9.1 (`n9.1`) és `master` | – | AV2 nincs a forrásban | Változatlan, a 9.1 átnézve |
 | GStreamer `main` | – | AV2-elem nincs | Nem ellenőrizhető újra |
 
 **Következtetés:** ma egyik jelölt sem engedélyezhető A-vonalas backendként. A dav2d a legerősebb jelölt, de egy reprodukálható crash miatt a folyamaton belüli bekötés (III., 2. és 4. lehetőség) csak a javítás igazolása és fuzzing után jöhet szóba. Addig, ha a fejlesztés elindul, a dav2d csak külön folyamatként (III., 3. lehetőség) használható fejlesztői célra. A G0 nyitott marad: hiányzik az Ubuntu 26.04-es futtatás, a LIC-03 értékelés és a dav2d HEAD / rav2d 0.4.2 újramérése.
@@ -110,12 +110,12 @@ Az AV2-00 audit ([`docs/audit/AV2-00-AUDIT-2026-10-30.md`](../audit/AV2-00-AUDIT
 | dav2d | Optimalizált CPU-dekóder | Elsődleges jelölt a korai lejátszáshoz, sikeres konformancia után (II.4: ma 7/8, 4:4:4 crash) |
 | rav2d | Rust CPU-dekóder (dav2d-port) | FFI nélküli jelölt, sikeres konformancia után (II.4: a 0.3.0 3/8, a 0.4.2 újramérendő) |
 | SVT-AV2 | Optimalizált szoftveres enkóder | Feltételes exportbackend, ha nyilvános és licencelhető |
-| FFmpeg 9.0.2+ (CFA4 build, ADR 0005) | Kiegészítő médiamotor | Csak futásidejű vizsgálattal igazolt AV2-képességgel |
+| FFmpeg (a rögzített CFA4-build, ADR 0005) | Kiegészítő médiamotor | Csak futásidejű vizsgálattal igazolt AV2-képességgel |
 | GStreamer | Kiegészítő multimédia-backend | Csak elérhető és ellenőrzött AV2-útvonallal |
 
 **A dav2d bekötési módja – architekturális döntés szükséges (ADR).** A dav2d C-könyvtár; a CFA4 szabályai szerint `unsafe` csak a `crates/platform`-ban megengedett (ADR 0001), kiegészítő háttér pedig csak az ADR 0005 szerint. A lehetőségek:
 
-1. **FFmpeg-en keresztül:** ha a CFA4 saját FFmpeg-buildje (`/opt/cfa4`) `libdav2d` wrappert kap, a dav2d az ADR 0005 keretében, új FFI nélkül érhető el. Ehhez az FFmpeg-be kerülő AV2-támogatás kell, ami ma nincs (az FFmpeg `master` 2026-10-27-én sem tartalmazza).
+1. **FFmpeg-en keresztül:** ha a CFA4 saját FFmpeg-buildje (`/opt/cfa4`) `libdav2d` wrappert kap, a dav2d az ADR 0005 keretében, új FFI nélkül érhető el. Ehhez az FFmpeg-be kerülő AV2-támogatás kell, ami ma nincs (sem a 9.1-ben, sem az FFmpeg `master` 2026-10-27-i állapotában). Újraértékelés: amikor egy FFmpeg-kiadás vagy a `master` AV2-t vagy `libdav2d` wrappert kap, a rögzített FFmpeg következő verzióváltásakor.
 2. **Saját FFI a dav2d-hez:** az ADR 0001 kivétele csak az operációs rendszer hardveres médiaAPI-jaira szól, a szoftveres kodek FFI-je ezért **nem fér bele**. Ez az út csak az ADR 0001 tulajdonos által jóváhagyott módosításával vagy egy új ADR-rel engedélyezhető, vendorolt, commitra rögzített dav2d-vel és ASan/UBSan builddel; a többi lehetőség ezt a policyváltozást nem igényli.
 3. **Külön folyamat:** a dekóder önálló segédprogramként fut, a motor pipe-on kap képkockákat. A hibák elszigetelése a legjobb, a teljesítmény a leggyengébb. Fejlesztői AVM-útnak ez az alapértelmezés, és a II.4 szerinti dav2d-crash miatt a dav2d-nek is ez az egyetlen út, amíg a javítás nincs igazolva.
 4. **Rust crate-függőség (rav2d):** BSD-2-Clause, GPL-3-mal kompatibilis, x86-on C-FFI nem kell (aarch64-en vendorolt NEON-assemblyt hív FFI-n, ami a CFA4 amd64-célját nem érinti; a `rav2d-sys` crate csak a rav2d saját tesztorákuluma, függőségként nem vehető fel). Az `unsafe` kódja miatt a crate csak külső függőségként, `cargo deny` alatt jöhet szóba, a CFA4 saját crate-jeibe nem másolható `unsafe` résszel. Feltétel: a II.3 szerinti konformancia az AVM v1.0.0 tagen, rögzített commit, és fuzzing a CFA4 korpuszán. Ha ez teljesül, ez a legkisebb architekturális kockázatú A-vonalas út.
@@ -189,7 +189,7 @@ Az FFmpeg és a GStreamer kiegészítő backend marad. Az AV2 nem indokolhat kü
 - Kereszt-ellenőrzés az AVM `av2-normative` ágával (II.3) és a korpusz bővítése (II.4).
 - Az av2.aomedia.org tesztstreamjeinek és az `av2-tools` eszközeinek felderítése.
 - SVT-AV2 elérhetőségi és licencvizsgálat.
-- FFmpeg 9.0.x és GStreamer tényleges AV2-képessége (`ffmpeg -decoders`, `gst-inspect-1.0`), rögzített eredménnyel.
+- A rögzített FFmpeg és a GStreamer tényleges AV2-képessége (`ffmpeg -decoders`, `gst-inspect-1.0`), rögzített eredménnyel.
 - Profil/IP/szint tábla és coding tool lista a specifikációból.
 - Rögzített tesztvektor-katalógus (manifest, hash-ek).
 - Kodek- és konténerprofil-mátrix.
@@ -568,6 +568,59 @@ Az AV2-STABLE kiadás ennél szűkebb, meghirdetett funkcióprofillal is megjele
 
 ## XIV. Változásnapló
 
+### XIV.0 Változások a v1.2-höz képest (v1.3, 2026-11-30)
+
+A tulajdonos a v1.3-at 2026-11-30-án jóváhagyta; a XII. fejezet stratégiai döntéseit a v1.3 nem változtatja. A v1.3 a v1.2 szövegét nem másolja: a 2. pont cseréi a fenti fejezetekben már végre vannak hajtva, a 3. pont pontosításai e fejezet részei. (Az eredeti vázlat számozása: 1. tényállás, 2. szövegcserék, 3. pontosítások.)
+
+#### 1. Mi változott a v1.2 óta (tényállás)
+
+**FFmpeg 9.1.** A CFA4 rögzített FFmpegje 2026-11-24 óta a 9.1 (`packaging/ffmpeg-version.env`, terv: `CFA4-FFMPEG-9.1-001`). A hivatalos `n9.1` tag `Changelog` és `configure` fájlját 2026-11-30-án átnéztem:
+
+- A „version 9.1” szakaszban **nincs AV2-t, dav2d-t, libdav2d-t, AVM-et vagy AOM-AV2-t említő tétel**; a `configure`-ban sem fordul elő `libdav2d`, `dav2d` vagy `av2` (csak `libdav1d` és az AV1-hwaccelek).
+- Az AV2-t érintő hatás tehát nulla: a III. fejezet 1. bekötési lehetősége (dav2d FFmpeg-en keresztül) **továbbra sem áll rendelkezésre**, az FFmpeg AV2-útja csak futásidejű képességvizsgálattal regisztrálható.
+- A 9.1 újdonságai (gráfalapú bitstream-szűrő API, `trim`/`side_data`/`jpegapp` szűrők, APV Vulkan-kódoló, LCEVC, stb.) az AV2-tervet nem érintik.
+
+**Az AV2-kód már a 9.1-et használja.** Az orákulum-harness (`scripts/dev/av2-oracle.py`, `cfa4-av2-oracle.yml`) a verziót a `packaging/ffmpeg-version.env`-ből olvassa, és csak a rögzített FFmpeg-gel fut; nincs kódszintű javítanivaló. Egyetlen beégetett „9.0.2” maradt az AV2-anyagban: a v1.2 terv szövege és az ADR 0010 egy táblázatsora (lásd 2.).
+
+**Végrehajtási állapot** (a v1.2 X. fejezetének sorrendje szerint):
+
+| Lépés | Állapot |
+|---|---|
+| X/1 AV2-00 audit; AV2-00 újramérés | kész (beolvasztva) |
+| X/2 ADR 0010 (külső dekóder) | kész, jóváhagyva |
+| X/3 orákulum-harness; bővített korpusz (4:2:2, resize, kulcskép-intervallum, RAS) | kész (13 vektor) |
+| X/4 kodekazonosítás | kész |
+| X/5 `cfa4-av2` váz (OBU, sequence header) | kész |
+| X/6 korai dekóder (dav2d külön folyamatban) | kész; ASan/UBSan és fuzzing a helperre kész (G1 felé) |
+| G0 lezárása (Ubuntu 26.04, LIC-03 előkészítő értékelés) | kész; a LIC-03 szabadalmi eredmény továbbra is a tulajdonosra/jogászra vár |
+| X/7 router-regisztráció | **G1 PASS-hez kötött**, még nem indítható |
+| B vonal (saját Rust-dekóder, AV2-04) | fejléc-elemzők (intra, inter, TIP, switch, RAS), szimbólumdekóder, alapértelmezett CDF-ek, CDF-készlet, blokktáblák, partíció-szintaxis, intra módleképezés és -olvasás, blokkszintű jelzők beolvasztva; a tx-méret lépés **nincs a repóban, újra kell készíteni** (külön, jóváhagyott kódlépésként) |
+
+**G1 nyitott blokkolói** (a v1.2 II.4 szerint, a mérések alapján): a dav2d HEAD a RAS-vektoron fejlécelemzési hibát ad, a 4:2:2 8 bites inter vektoron eltér, 4:4:4 inter eltérés. A hibajelentéseket a tulajdonos küldi; a PASS-hoz még a kibővített fuzzing eredménye és a RAS/4:2:2/4:4:4 újramérés kell.
+
+#### 2. A javítandó szöveg (végrehajtva)
+
+Cél: a rögzített FFmpeg verziója ne legyen beírva a tervbe (az egyetlen igazság a `packaging/ffmpeg-version.env`), és a 9.1 vizsgálata kerüljön a tényállásba.
+
+| Hely a v1.2-ben | Jelenlegi szöveg | Új szöveg |
+|---|---|---|
+| I. fejezet táblázata, „FFmpeg” sor (II.1, 53. sor) | „A CFA4 rögzített minimuma 9.0.2 (ADR 0005). v1.2: a legújabb kiadás továbbra is a 9.0.2 (fejlesztői ág: `n9.1-dev`); a `master` 2026-10-27-ig … nem tartalmaz AV2-t” | „A CFA4 rögzített FFmpegje a `packaging/ffmpeg-version.env` szerinti kiadás (ADR 0005, 2026-11-24 óta 9.1). **v1.3:** az `n9.1` tag `Changelog` és `configure` fájlja nem tartalmaz AV2-t vagy `libdav2d` wrappert (2026-11-30); a `master` 2026-10-27-i állapotát nem vizsgáltam újra.” |
+| II.4 dekóder-tábla, „FFmpeg 9.0.2 és `master`” sor (94. sor) | „AV2 nincs a forrásban – Változatlan” | „FFmpeg 9.1 (`n9.1`) és `master` – AV2 nincs a forrásban – Változatlan, a 9.1 átnézve” |
+| III. A vonal tábla (113. sor) | „FFmpeg 9.0.2+ (CFA4 build, ADR 0005)” | „FFmpeg (a rögzített CFA4-build, ADR 0005)” |
+| III. 1. bekötési lehetőség (118. sor) | „… ami ma nincs (az FFmpeg `master` 2026-10-27-én sem tartalmazza).” | „… ami ma nincs (sem a 9.1-ben, sem az FFmpeg `master` 2026-10-27-i állapotában). Újraértékelés: amikor egy FFmpeg-kiadás vagy a `master` AV2-t vagy `libdav2d` wrappert kap, a rögzített FFmpeg következő verzióváltásakor.” |
+| Tesztelési tényállás (192. sor) | „FFmpeg 9.0.x és GStreamer tényleges AV2-képessége” | „A rögzített FFmpeg és a GStreamer tényleges AV2-képessége” |
+| XIV. változásnapló, „javított tényállások” (584. és 599. sor) | 9.0.2-es megfogalmazás | a fenti sorok tartalmával egyező megfogalmazás; a v1.3 sor: „FFmpeg 9.1: AV2 nincs; verzió nincs beírva” |
+| XV. források | `n9.0.2`, `n9.1-dev` | + `n9.1` tag `Changelog` és `configure`: <https://github.com/FFmpeg/FFmpeg/tree/n9.1> |
+| ADR 0010 táblázata (21. sor) | „FFmpeg 9.0.2 / `master` … Nincs AV2, nincs `libdav2d` wrapper” | „FFmpeg 9.1 (`n9.1`) / `master` … Nincs AV2, nincs `libdav2d` wrapper” (az ADR nem változtatja a döntését, csak a tényállássor frissül) |
+| AV2-00 audit (`AV2-00-AUDIT-2026-10-30.md`) | 9.0.2 | **változatlan**: a 2026-10-30-i mérés dokumentuma, történeti |
+| `crates/testkit/src/oracle.rs:218` | `version_at_least("9.0.2", …)` | **változatlan**: verzió-összehasonlító egységteszt, nem a rögzített verzióra utal |
+
+#### 3. A terv újraelemzése: további pontosítások
+
+1. **X/7 és a G1 sorrendje.** A v1.2 X. táblája a lépéseket „#”-sorrenddel adja; a valóságos sorrend G1-vezérelt. Javaslat: a XII. táblában a „G1 PASS” feltételt kifejezetten a három nyitott dav2d-eltérés (RAS, 4:2:2, 4:4:4) upstream státuszához és az újramérésükhöz kötni, és rögzíteni, hogy a router-regisztráció (X/7) addig nem indul.
+2. **B vonal felülvizsgálati pontjai.** A jóváhagyott sorrend szerint az intra-only konformancia után (teljes intra képkocka elemzése az AVM ellen) megállás és értékelés következik. Rögzítendő: a tx-partíció (`TX_MODE_SELECT`), IBC (`find_mv_stack`), palette és több eszköz a korpusz kulcsképein `Unsupported`-et ad, ha egy blokk használja. Ezek a felülvizsgálati pontig nem blokkolnak, de az intra-only konformanciához a korpusz tényleges eszközhasználata dönt.
+3. **FFmpeg-ismétlődő ellenőrzés.** Új, olcsó pont a megállítási feltételek közé: minden FFmpeg-verzióváltásnál (az R-terv szerint) az AV2-képesség ellenőrzése (`ffmpeg -decoders | grep -i av2`, `Changelog`), eredménnyel a II.4 táblában. Ez a 3. bekötési lehetőség (külön folyamat) helyett csak akkor hoz változást, ha az FFmpegben AV2-dekóder jelenik meg.
+
 ### XIV.1 Változások a v1.1-hez képest (v1.2, 2026-11-07)
 
 A források újraellenőrzése a VIII. fejezet szerinti spec-követés első köre. A stratégiai döntések (XII.) nem változtak.
@@ -581,7 +634,7 @@ A források újraellenőrzése a VIII. fejezet szerinti spec-követés első kö
 | Ubuntu dav2d-csomag | „Ubuntu 26.04-ben nincs csomag” | 0.0.1 a 26.10-ben és a 27.04 fejlesztői ágban van, a 26.04-ben nincs; elavult (AVM v15) | packages.ubuntu.com |
 | rav2d | 0.3.0; hiányzik 4:2:2/4:4:4, resize, tiles | 0.4.2: a csempéket már kezeli, 34/39 saját vektor egyezik az `avmdec`-kel; 4:0:0/4:2:2/4:4:4/resize függőben; a `rav2d-sys` és az aarch64 NEON-FFI tisztázva | rav2d README és kiadások (0.4.0–0.4.2, 2026-11-01/02) |
 | AV2-00 mérések | Nem szerepeltek | Új II.4 fejezet: eredménytábla, következtetés, korpuszbővítés | Az AV2-00 audit (PR #341) és a dav2d-mérés (PR #635) |
-| FFmpeg | 9.0-ban nincs AV2 | 9.0.2 a legújabb kiadás, a `master` 2026-10-27-én sem tartalmaz AV2-t vagy `libdav2d`-t | FFmpeg git |
+| FFmpeg | 9.0-ban nincs AV2 | A rögzített FFmpegben és a `master` 2026-10-27-i állapotában nincs AV2 vagy `libdav2d` (a verzió nincs beírva; a 9.1 vizsgálatát lásd XIV.0) | FFmpeg git |
 | GStreamer | Nincs AV2-elem | Változatlan; ebből a környezetből nem volt újraellenőrizhető | gitlab.freedesktop.org nem érhető el |
 | AV2-ISOBMFF | Vázlat, `av2I` javaslat | Továbbra is WGD; novemberi változások: `av2C` minden réteget leír, egyszerűbb codec-paraméter string, több kimeneti kép egy TU-ból, operating point fejezet | av2-isobmff #95, #103, #109, #111 |
 | `av2-tools` | Elemző, mux/demux | Több CVS-es mux/demux, `OBU_FILM_GRAIN_MODEL`; licenc változatlan | av2-tools #9, `4f9fe46` |
@@ -596,7 +649,7 @@ A források újraellenőrzése a VIII. fejezet szerinti spec-követés első kö
 | Terület | v1.0 | v1.1 |
 |---|---|---|
 | Tényállás, szabvány | Nem szerepelt | II. fejezet: ökoszisztéma, a v1.0.0 kötelező elemei, konformancia-definíció |
-| FFmpeg | „FFmpeg ≥ 9.0.2” mint AV2-jelölt | A 9.0.2 a CFA4 rögzített minimuma; AV2-képesség csak futásidejű vizsgálattal |
+| FFmpeg | „FFmpeg ≥ 9.0.2” mint AV2-jelölt | A CFA4 rögzített FFmpegje (`packaging/ffmpeg-version.env`) az alap; AV2-képesség csak futásidejű vizsgálattal |
 | Profilok | „8/10 bit, igazolt profilokhoz kötve” | Megnevezett profilok, IP-k, szintek; első cél `Main_420_10_IP0` egystreamű |
 | Multistream | P3 | Az IP0-konformanciához P1; addig operating point kiválasztás vagy `unsupported` |
 | Film grain | „ahol a profil megköveteli” | Bitpontos összevetés a szintézissel, két hash |
@@ -638,6 +691,7 @@ A források újraellenőrzése a VIII. fejezet szerinti spec-követés első kö
 - AV2-ISOBMFF (`6a52b93`): <https://github.com/AOMediaCodec/av2-isobmff>
 - `av2-tools` (`d36be5a`): <https://github.com/AOMediaCodec/av2-tools>
 - FFmpeg forrás (`master` `0706d0a`, tagek `n9.0.2`, `n9.1-dev`): <https://github.com/FFmpeg/FFmpeg>
+- FFmpeg `n9.1` tag, `Changelog` és `configure` (2026-11-30): <https://github.com/FFmpeg/FFmpeg/tree/n9.1>
 - Access Advance AV1/AV2 pool: <https://accessadvance.com/2026/08/25/access-advance-launches-exploration-phase-for-an-av1-av2-device-and-software-patent-pool-invites-participation-of-potential-licensors/>
 - Allegro DVT AV2 megfelelőségi bitfolyamok: <https://www.allegrodvt.com/?p=7947>
 - CFA4 mérések: [`docs/audit/AV2-00-AUDIT-2026-10-30.md`](../audit/AV2-00-AUDIT-2026-10-30.md), PR #635

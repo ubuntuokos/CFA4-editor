@@ -1550,6 +1550,65 @@ fn dash_manifest_is_a_parameter() {
     assert_eq!(r["settings"]["dashManifest"], true);
 }
 
+#[test]
+fn hls_segment_seconds_is_a_parameter() {
+    let mut s = demo();
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert!(r["settings"]["hlsSegmentSeconds"].is_null(), "the default is 6 s");
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":4})).unwrap();
+    assert_eq!(r["settings"]["hlsSegmentSeconds"], 4);
+    let r = s.execute("export.resolve", json!({"format":"hls", "settings":{"hlsSegmentSeconds":2}})).unwrap();
+    assert_eq!(r["settings"]["hlsSegmentSeconds"], 2);
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":-1})).is_err());
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsSegmentSeconds":"6"})).is_err());
+}
+
+#[test]
+fn hls_ladder_is_a_parameter() {
+    let mut s = demo();
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([]), "one rendition by default");
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":"auto"})).unwrap();
+    let heights: Vec<u64> = r["settings"]["hlsLadder"].as_array().unwrap().iter().map(|r| r["height"].as_u64().unwrap()).collect();
+    assert_eq!(heights, [1080, 720, 480, 360]);
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[720, 360]})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([{"height":720,"bitrateKbps":3000},{"height":360,"bitrateKbps":800}]));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[{"height":540,"bitrateKbps":2000}]})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([{"height":540,"bitrateKbps":2000}]));
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsLadder":null})).unwrap();
+    assert_eq!(r["settings"]["hlsLadder"], json!([]));
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsLadder":"many"})).is_err());
+    assert!(s.execute("export.resolve", json!({"format":"hls", "hlsLadder":[-1]})).is_err());
+    // the preset
+    let r = s.execute("export.resolve", json!({"preset":"HLS ABR ladder"})).unwrap();
+    assert_eq!(r["settings"]["format"], "hls");
+    assert_eq!(r["settings"]["hlsLadder"].as_array().map(Vec::len), Some(4));
+}
+
+#[test]
+fn hls_alternative_sounds_and_subtitles_are_parameters() {
+    let mut s = demo();
+    let id = s.active_sequence().unwrap().audio_tracks[0].id;
+    let r = s.execute("export.resolve", json!({"format":"hls"})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([]));
+    assert_eq!(r["settings"]["hlsSubtitles"], true);
+    let r = s
+        .execute("export.resolve", json!({"format":"hls", "hlsAudioLanguage":"hu", "hlsSubtitles":false, "hlsAudioRenditions":[{"name":"Commentary","language":"en","tracks":["A1"]}]}))
+        .unwrap();
+    assert_eq!(r["settings"]["hlsAudioLanguage"], "hu");
+    assert_eq!(r["settings"]["hlsSubtitles"], false);
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([{"name":"Commentary","language":"en","tracks":[id.0],"default":false}]));
+    // a track by id, and cleared again
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":[{"name":"Dub","tracks":[id.0],"default":true}]})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"][0]["default"], true);
+    let r = s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":null})).unwrap();
+    assert_eq!(r["settings"]["hlsAudioRenditions"], json!([]));
+    // an unknown track, a missing name or tracks, and the wrong type are refused
+    for bad in [json!([{"name":"X","tracks":["A99"]}]), json!([{"tracks":["A1"]}]), json!([{"name":"X"}]), json!("A1")] {
+        assert!(s.execute("export.resolve", json!({"format":"hls", "hlsAudioRenditions":bad})).is_err());
+    }
+}
+
 /// #1004: MXF OP1a with `mxfAncCaptions` carries the caption track as ST 436-1 ANC data (one CDP
 /// per frame on VANC line 9): our reader gives the cues back, ffprobe sees the data stream next
 /// to the picture, the other ST 334-2 rates (#1065) work too, and other rates, OP-Atom and D-10 are
@@ -1755,6 +1814,14 @@ fn hardware_tuning_params_are_checked_and_default_to_nothing() {
     assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hardwareEncoding": "auto", "hwLookahead": "1"})).is_ok());
     // other formats have none
     assert!(tuning(json!({"path": "x.mov", "format": "prores", "hwUniDirectionalB": true})).is_err());
+    // step (b): hierarchical B-frames and the temporal filter; they exclude the unidirectional B-frames
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "hwBFrameRefs": true, "hwTemporalFilter": true})).unwrap();
+    assert!(t.hierarchical_b && t.temporal_filter && !t.uni_directional_b);
+    let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwBFrameRefs": true, "hwUniDirectionalB": true})).unwrap_err().to_string();
+    assert!(e.contains("excludes"), "{e}");
+    assert!(tuning(json!({"path": "x.mp4", "format": "h264", "hwTemporalFilter": true})).is_err());
+    let t = tuning(json!({"path": "x.mp4", "format": "hevc", "settings": {"hardwareTuning": {"hierarchicalB": true}}})).unwrap();
+    assert!(t.hierarchical_b);
     // bad values name the choices
     let e = tuning(json!({"path": "x.mp4", "format": "hevc", "hwLookahead": "9"})).unwrap_err().to_string();
     assert!(e.contains("off | 1 | 2 | 3 | auto"), "{e}");
@@ -1769,8 +1836,48 @@ fn hardware_tuning_params_are_checked_and_default_to_nothing() {
     let caps = s_caps();
     assert_eq!(caps["ultraHighQuality"], false);
     assert_eq!(caps["maxLookaheadLevel"], 0);
+    assert_eq!((caps["bFrameRefs"].clone(), caps["temporalFilter"].clone()), (json!(false), json!(false)));
 }
 
 fn s_caps() -> Value {
     demo().execute("export.hardwareCaps", json!({})).unwrap()
+}
+
+/// CFA4-DVD-MENU-001 chapter 7 (D2): `dvdSubtitles` and `dvdSubtitleLanguage` reach the settings; a
+/// language that is not two lowercase letters is refused by name.
+#[test]
+fn the_dvd_subtitle_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdSubtitles": true, "dvdSubtitleLanguage": v}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!("hu")).unwrap();
+    assert!(set.dvd_subtitles && set.dvd_subtitle_language == "hu");
+    assert!(run(json!("English")).unwrap_err().to_string().contains("dvdSubtitleLanguage"));
+}
+
+/// CFA4-NYILT-TITKOSITAS-001 E1b: the password comes from a file, never inline, and is not shown anywhere.
+#[test]
+fn the_encryption_password_is_read_from_a_file_and_not_shown() {
+    let s = demo();
+    let dir = std::env::temp_dir().join(format!("cfa4-enc-pw-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let pw = dir.join("pw");
+    std::fs::write(&pw, "s3cret-pass\nignored\n").unwrap();
+    let run = |p: &std::path::Path| {
+        crate::export_tools::settings_from_params(&s, &json!({"format": "h264", "encryptionPasswordFile": p.to_str().unwrap()}), "file.exportMedia")
+    };
+    let (_, set) = run(&pw).unwrap();
+    assert!(set.encryption.is_some());
+    assert!(!format!("{set:?}").contains("s3cret"));
+    assert!(!serde_json::to_string(&set).unwrap().contains("s3cret"));
+    let empty = dir.join("empty");
+    std::fs::write(&empty, "\n").unwrap();
+    assert!(run(&empty).unwrap_err().to_string().contains("encryptionPasswordFile"));
+    assert!(run(&dir.join("missing")).unwrap_err().to_string().contains("encryptionPasswordFile"));
+    let _ = std::fs::remove_dir_all(&dir);
 }

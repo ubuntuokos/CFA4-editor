@@ -353,10 +353,20 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
         "color_key" => key(img, e, cx),
         "spill_suppress" => spill_suppress(img, e, cx),
+        "hsl_qualifier" => hsl_qualifier(img, e, cx),
+        "channel_matte" => channel_matte(img, e, cx),
         "difference_matte" => difference_matte(img, e, cx),
         "inner_outer_matte" => inner_outer_matte(img, e, cx),
         "translucent_key" => translucent_key(img, e, cx),
         "matte_refine" => matte_refine(img, e, cx),
+        "ripple" => ripple(img, e, cx),
+        "motion_tile" => motion_tile(img, e, cx),
+        "displacement_map" => displacement_map(img, e, cx),
+        "polar_coordinates" => polar_coordinates(img, e, cx),
+        "radial_zoom_blur" => radial_blur(img, e, cx),
+        "box_blur" => box_blur_effect(img, e, cx),
+        "fractal_noise" => fractal_noise(img, e, cx),
+        "glow_bloom" => glow(img, e, cx),
         "luma_key" => {
             let th = f(e, "threshold", cx) / 100.0;
             let cut = f(e, "cutoff", cx) / 100.0;
@@ -1045,6 +1055,467 @@ pub(crate) fn matte_refine(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) 
         px[2] *= r;
         px[3] = m;
     }
+}
+
+/// HSL Qualifier: a standalone keyer that selects pixels by hue, saturation and lightness (the same
+/// qualification as Lumetri's HSL Secondary, `hsl_key`) and writes the selection into the alpha. `Keep
+/// Selection` leaves only the selected pixels, `Remove Selection` removes them, `Matte View` shows the
+/// selection as a grey picture. Own implementation (CFA4-TELJES-HATRALEVO-TERV, B6 H-1).
+pub(crate) fn hsl_qualifier(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, def: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v } else { def }
+    };
+    let (hc, hr) = ((fin("hue", 120.0) / 360.0).rem_euclid(1.0), (fin("hue_range", 60.0) / 360.0).clamp(1e-3, 1.0));
+    let smin = (fin("sat_min", 20.0) / 100.0).clamp(0.0, 1.0);
+    let (lmin, lmax) = ((fin("luma_min", 0.0) / 100.0).clamp(0.0, 1.0), (fin("luma_max", 100.0) / 100.0).clamp(0.0, 1.0));
+    let soft = (fin("soft", 30.0) / 100.0 * 0.3).clamp(0.01, 0.3);
+    let mode = choice(e, "mode");
+    img.px.par_chunks_mut(4).for_each(|p| {
+        if !p.iter().all(|q| q.is_finite()) {
+            p.fill(0.0);
+            return;
+        }
+        let a = p[3];
+        if a <= 1e-6 {
+            return;
+        }
+        let v = enc([p[0] / a, p[1] / a, p[2] / a]).map(|q| if q.is_finite() { q.clamp(0.0, 1.0) } else { 0.0 });
+        let m = hsl_key(v, hc, hr, smin, lmin, lmax, soft).clamp(0.0, 1.0);
+        match mode {
+            2 => {
+                let g = dec([m, m, m]);
+                p[0] = g[0];
+                p[1] = g[1];
+                p[2] = g[2];
+                p[3] = 1.0;
+            }
+            _ => {
+                let k = if mode == 1 { 1.0 - m } else { m };
+                let na = a * k;
+                for c in 0..3 {
+                    p[c] *= k;
+                }
+                p[3] = na;
+            }
+        }
+    });
+}
+
+/// Channel Matte: the layer's alpha becomes one channel (Alpha, Red, Green, Blue or Luma) of another
+/// layer (Video 1-4), mapped through the layer-to-output transform. Channels are taken straight (unpremultiplied)
+/// in the display signal, so a grey matte of 0.5 means half alpha. `Alpha Channel` shows the matte as a grey
+/// picture. Missing environment or matte, or `None`, leaves the layer unchanged. Own implementation (B6 H-2).
+pub(crate) fn channel_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "matte") as usize;
+    if idx == 0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(matte) = env.track(idx - 1) else { return };
+    let (chan, reverse, show) = (choice(e, "channel"), b(e, "reverse"), choice(e, "output") == 1);
+    let m = env.layer_to_output();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = matte.sample_bilinear(o.x as f32, o.y as f32);
+            let a = s[3];
+            let un = if a > 1e-6 { [s[0] / a, s[1] / a, s[2] / a] } else { [0.0; 3] };
+            let mut v = match chan {
+                0 => a,
+                1 => enc(un)[0],
+                2 => enc(un)[1],
+                3 => enc(un)[2],
+                _ => enc([luma709(un[0], un[1], un[2]); 3])[0],
+            };
+            if !v.is_finite() {
+                v = 0.0;
+            }
+            v = v.clamp(0.0, 1.0);
+            if reverse {
+                v = 1.0 - v;
+            }
+            let px = &mut row[x * 4..x * 4 + 4];
+            if px.iter().any(|q| !q.is_finite()) {
+                px.fill(0.0);
+            } else if show {
+                let g = dec([v, v, v]);
+                px.copy_from_slice(&[g[0], g[1], g[2], 1.0]);
+            } else {
+                for c in px.iter_mut() {
+                    *c *= v;
+                }
+            }
+        }
+    });
+}
+
+/// Motion Tile (B6 H-13, own code): the source rectangle of `Tile Width` × `Tile Height` (percent of the
+/// layer, centred on `Tile Center`) is repeated over the output area of `Output Width` × `Output Height`
+/// (percent of the layer, centred on the layer); outside the output area the layer is transparent. `Mirror
+/// Edges` flips every other tile so the seams are continuous. Modulo sampling per pixel, bilinear taps,
+/// clamped to the layer; non-finite or non-positive sizes fall back to the defaults.
+pub(crate) fn motion_tile(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    if img.w == 0 || img.h == 0 {
+        return;
+    }
+    let pct = |id: &str, lo: f32, d: f32| {
+        let v = f(e, id, cx);
+        (if v.is_finite() { v.clamp(lo, 1000.0) } else { d }) / 100.0
+    };
+    let (wf, hf) = (img.w as f32, img.h as f32);
+    let (tw, th) = ((pct("tile_w", 1.0, 100.0) * wf).max(1.0), (pct("tile_h", 1.0, 100.0) * hf).max(1.0));
+    let (ow, oh) = (pct("out_w", 0.0, 100.0) * wf, pct("out_h", 0.0, 100.0) * hf);
+    let c = point(e, "center", cx, img);
+    let (tx, ty) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (wf / 2.0, hf / 2.0) };
+    let mirror = b(e, "mirror");
+    let (mx, my) = (wf / 2.0, hf / 2.0);
+    let fold = |u: f32| {
+        if mirror {
+            let t = u.rem_euclid(2.0);
+            if t > 1.0 { 2.0 - t } else { t }
+        } else {
+            u.rem_euclid(1.0)
+        }
+    };
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let out = if (px - mx).abs() > ow / 2.0 || (py - my).abs() > oh / 2.0 {
+                [0.0; 4]
+            } else {
+                let (u, v) = ((px - tx) / tw + 0.5, (py - ty) / th + 0.5);
+                let (sx, sy) = (tx + (fold(u) - 0.5) * tw, ty + (fold(v) - 0.5) * th);
+                if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { [0.0; 4] }
+            };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
+}
+
+/// Ripple (B6 H-16, own code): concentric sine displacement about `Ripple Center`. Every pixel is taken
+/// from the layer displaced along the radial direction by `Amplitude * sin(2π r / Wavelength - Phase)`
+/// (pixels, scaled to the working resolution); with a `Radius` above 0 the ripple fades smoothly to nothing
+/// at that distance, with 0 it reaches the whole layer. The centre itself does not move. Bilinear taps,
+/// clamped edges, non-finite values fall back to the identity (R2.4).
+pub(crate) fn ripple(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let amp = fin("amplitude", -1000.0, 1000.0, 0.0) * cx.px_scale;
+    let wave = (fin("wavelength", 2.0, 4000.0, 60.0) * cx.px_scale).max(1.0);
+    let phase = fin("phase", -100000.0, 100000.0, 0.0).to_radians();
+    let radius = fin("radius", 0.0, 8000.0, 0.0) * cx.px_scale;
+    if amp == 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (ox, oy) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let (dx, dy) = (px - ox, py - oy);
+            let r = dx.hypot(dy);
+            let fall = if radius > 0.0 {
+                let t = (1.0 - r / radius).clamp(0.0, 1.0);
+                t * t * (3.0 - 2.0 * t)
+            } else {
+                1.0
+            };
+            let d = amp * fall * (std::f32::consts::TAU * r / wave - phase).sin();
+            let (sx, sy) = if r > 1e-4 { (px + dx / r * d, py + dy / r * d) } else { (px, py) };
+            let out = if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { src.sample_bilinear_clamped(px, py) };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
+}
+
+/// Displacement Map: every pixel is taken from the layer at an offset read from another layer (Video 1-4).
+/// A map channel (Red, Green, Blue, Alpha or Luma, straight, display signal) of 0.5 moves nothing; 0 and 1
+/// move by `-amount` and `+amount` pixels (scaled with the playback resolution). `Edges` decides what a
+/// lookup outside the layer returns: the edge pixel, the wrapped pixel, or transparent. With no map, no
+/// environment, or both channels Off, the layer is unchanged. Own implementation (B6 H-6).
+pub(crate) fn displacement_map(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let idx = choice(e, "map") as usize;
+    let (hc, vc) = (choice(e, "h_channel"), choice(e, "v_channel"));
+    if idx == 0 || (hc == 0 && vc == 0) || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let Some(env) = cx.env else { return };
+    let Some(map) = env.track(idx - 1) else { return };
+    let fin = |id: &str| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(-4000.0, 4000.0) } else { 0.0 }
+    };
+    let (ha, va) = (fin("h_amount") * cx.px_scale, fin("v_amount") * cx.px_scale);
+    let edges = choice(e, "edges");
+    let m = env.layer_to_output();
+    let src = img.clone();
+    let (w, h) = (img.w, img.h);
+    let read = |s: [f32; 4], chan: u32| -> f32 {
+        let a = s[3];
+        let un = if a > 1e-6 { [s[0] / a, s[1] / a, s[2] / a] } else { [0.0; 3] };
+        let v = match chan {
+            1 => enc(un)[0],
+            2 => enc(un)[1],
+            3 => enc(un)[2],
+            4 => a,
+            5 => enc([luma709(un[0], un[1], un[2]); 3])[0],
+            _ => 0.5,
+        };
+        if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.5 }
+    };
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+            let s = map.sample_bilinear(o.x as f32, o.y as f32);
+            let dx = (read(s, hc) - 0.5) * 2.0 * ha;
+            let dy = (read(s, vc) - 0.5) * 2.0 * va;
+            let (mut sx, mut sy) = (x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+            let out = if edges == 1 {
+                sx = sx.rem_euclid(w as f32);
+                sy = sy.rem_euclid(h as f32);
+                src.sample_bilinear_clamped(sx, sy)
+            } else if edges == 2 && (sx < 0.0 || sy < 0.0 || sx > w as f32 || sy > h as f32) {
+                [0.0; 4]
+            } else {
+                src.sample_bilinear_clamped(sx, sy)
+            };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
+}
+
+/// Radial Blur (B6 H-7, own code). `Spin` averages the picture rotated about the centre over a span of
+/// `amount` degrees (centred on the pixel); `Zoom` averages it scaled from 1 down to `1 - amount/100`
+/// about the centre. Premultiplied linear colour, bilinear taps with clamped edges; the tap count comes
+/// from `Quality` (8, 16, 32), so the cost is bounded whatever the amount.
+pub(crate) fn radial_blur(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let amount = f(e, "amount", cx);
+    let amount = if amount.is_finite() { amount.clamp(0.0, 100.0) } else { 0.0 };
+    if amount <= 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (cxp, cyp) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let taps = match choice(e, "quality") {
+        0 => 8usize,
+        2 => 32,
+        _ => 16,
+    };
+    let zoom = choice(e, "kind") == 1;
+    let span = amount;
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (dx, dy) = (x as f32 + 0.5 - cxp, y as f32 + 0.5 - cyp);
+            let mut acc = [0.0f32; 4];
+            for k in 0..taps {
+                let t = k as f32 / (taps - 1) as f32;
+                let (sx, sy) = if zoom {
+                    let s = 1.0 - span / 100.0 * t;
+                    (cxp + dx * s, cyp + dy * s)
+                } else {
+                    let a = (t - 0.5) * span.to_radians();
+                    let (sn, cs) = a.sin_cos();
+                    (cxp + dx * cs - dy * sn, cyp + dx * sn + dy * cs)
+                };
+                let p = src.sample_bilinear_clamped(sx, sy);
+                for i in 0..4 {
+                    acc[i] += p[i];
+                }
+            }
+            let n = taps as f32;
+            row[x * 4..x * 4 + 4].copy_from_slice(&[acc[0] / n, acc[1] / n, acc[2] / n, acc[3] / n]);
+        }
+    });
+}
+
+/// Box Blur (B6 H-8, own code): `Iterations` (1–5) equal box passes of `Blur Radius` (pixels, scaled to the
+/// working resolution) along the chosen axes; the radius is bounded by the image size so the cost stays
+/// O(1) per pixel whatever the value.
+pub(crate) fn box_blur_effect(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let r = f(e, "radius", cx);
+    let r = if r.is_finite() { (r.clamp(0.0, 500.0) * cx.px_scale).round() } else { 0.0 };
+    let it = f(e, "iterations", cx);
+    let it = if it.is_finite() { it.round().clamp(1.0, 5.0) as usize } else { 1 };
+    if r < 1.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let dims = choice(e, "dimensions");
+    let repeat = b(e, "repeat_edge");
+    let rx = (r as usize).min(img.w);
+    let ry = (r as usize).min(img.h);
+    let axis = |on: bool, r: usize| if on { vec![r as u32; it] } else { Vec::new() };
+    box_blur(img, &axis(dims != 2, rx), &axis(dims != 1, ry), repeat);
+}
+
+/// One octave of smooth value noise in 0…1 at lattice position (`x`, `y`), blended between the lattice
+/// seeds `seed` and `seed + 1` by `t` so that `Evolution` changes the picture continuously.
+fn value_noise(x: f32, y: f32, seed: u64, t: f32) -> f32 {
+    let (xi, yi) = (x.floor(), y.floor());
+    let (fx, fy) = (x - xi, y - yi);
+    let (ux, uy) = (fx * fx * (3.0 - 2.0 * fx), fy * fy * (3.0 - 2.0 * fy));
+    let (xi, yi) = (xi as i64, yi as i64);
+    let corner = |dx: i64, dy: i64| {
+        let (cx, cy) = ((xi + dx) as usize, (yi + dy) as usize);
+        let a = hash3(cx, cy, seed);
+        let b = hash3(cx, cy, seed.wrapping_add(1));
+        a + (b - a) * t
+    };
+    let top = corner(0, 0) + (corner(1, 0) - corner(0, 0)) * ux;
+    let bot = corner(0, 1) + (corner(1, 1) - corner(0, 1)) * ux;
+    top + (bot - top) * uy
+}
+
+/// Fractal Noise (B6 H-9, own code): fractal sum of `Complexity` octaves of smooth value noise
+/// (`Fractal`) or of its folded absolute value (`Turbulent`), grey, drawn over the layer's alpha
+/// and mixed with the original by `Blend With Original`. `Scale` is the feature size in pixels at the
+/// working resolution; `Evolution` moves the pattern smoothly. Deterministic, no state between frames.
+pub(crate) fn fractal_noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let scale = fin("scale", 2.0, 4000.0, 100.0) * cx.px_scale;
+    let octaves = fin("complexity", 1.0, 8.0, 4.0).round() as usize;
+    let contrast = fin("contrast", 0.0, 400.0, 100.0) / 100.0;
+    let bright = fin("brightness", -100.0, 100.0, 0.0) / 100.0;
+    let evo = fin("evolution", -10000.0, 10000.0, 0.0);
+    let blend = fin("blend", 0.0, 100.0, 0.0) / 100.0;
+    let turbulent = choice(e, "kind") == 1;
+    let (seed, t) = {
+        let fl = evo.floor();
+        ((fl as i64 + 20000) as u64, evo - fl)
+    };
+    if img.w == 0 || img.h == 0 {
+        return;
+    }
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let p = &mut row[x * 4..x * 4 + 4];
+            let a = p[3];
+            if a <= 0.0 {
+                continue;
+            }
+            let (mut sum, mut amp, mut norm, mut freq) = (0.0f32, 1.0f32, 0.0f32, 1.0f32);
+            for o in 0..octaves {
+                let n = value_noise(
+                    (x as f32 + 0.5) / scale * freq + o as f32 * 17.3,
+                    (y as f32 + 0.5) / scale * freq + o as f32 * 31.7,
+                    seed.wrapping_add(o as u64 * 977),
+                    t,
+                );
+                let n = if turbulent { (n - 0.5).abs() * 2.0 } else { n };
+                sum += n * amp;
+                norm += amp;
+                amp *= 0.5;
+                freq *= 2.0;
+            }
+            let mut v = sum / norm.max(1e-6);
+            if turbulent {
+                v = (v * 1.6).min(1.0);
+            }
+            let v = ((v - 0.5) * contrast + 0.5 + bright).clamp(0.0, 1.0);
+            let g = dec([v; 3])[0];
+            for c in 0..3 {
+                p[c] = p[c] + (g * a - p[c]) * (1.0 - blend);
+            }
+        }
+    });
+}
+
+/// Glow (B6 H-10, own code): the part of the picture brighter than `Threshold` (display luma, soft knee of
+/// 10 % of the range) is blurred by `Glow Radius` (Gaussian) and added back, scaled by `Intensity`; `Glow
+/// Only` shows just the glow. The glow adds light and coverage (premultiplied add, alpha capped at 1), so
+/// it spreads past the layer's edge. Linear light, no state between frames.
+pub(crate) fn glow(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let fin = |id: &str, lo: f32, hi: f32, d: f32| {
+        let v = f(e, id, cx);
+        if v.is_finite() { v.clamp(lo, hi) } else { d }
+    };
+    let th = fin("threshold", 0.0, 100.0, 60.0) / 100.0;
+    let radius = fin("radius", 0.0, 500.0, 20.0) * cx.px_scale;
+    let k = fin("intensity", 0.0, 500.0, 100.0) / 100.0;
+    let only = b(e, "glow_only");
+    if img.w == 0 || img.h == 0 || k <= 0.0 {
+        if only {
+            img.px.iter_mut().for_each(|v| *v = 0.0);
+        }
+        return;
+    }
+    let knee = 0.1f32;
+    let mut hi = img.clone();
+    hi.px.par_chunks_mut(4).for_each(|p| {
+        let a = p[3];
+        if a <= 0.0 {
+            p.fill(0.0);
+            return;
+        }
+        let l = enc([luma709(p[0] / a, p[1] / a, p[2] / a); 3])[0];
+        let t = ((l - (th - knee)) / (2.0 * knee)).clamp(0.0, 1.0);
+        let w = t * t * (3.0 - 2.0 * t);
+        for v in p.iter_mut() {
+            *v *= w;
+        }
+    });
+    if radius > 0.3 {
+        gaussian(&mut hi, radius, radius, false);
+    }
+    img.px.par_chunks_mut(4).zip(hi.px.par_chunks(4)).for_each(|(p, g)| {
+        for i in 0..4 {
+            let base = if only { 0.0 } else { p[i] };
+            let v = base + g[i] * k;
+            p[i] = if v.is_finite() { v.max(0.0) } else { 0.0 };
+        }
+        p[3] = p[3].min(1.0);
+    });
+}
+
+/// Polar Coordinates (B6 H-11, own code), an inverse-mapped warp about `Center`. `Rectangular to Polar`
+/// wraps the picture into a disc: the output angle (0 = up, clockwise) reads the source columns, the
+/// output radius (0 at the centre to the half diagonal) reads the source rows. `Polar to Rectangular`
+/// is the reverse unrolling. `Interpolation` blends the source position between the identity (0 %) and
+/// the full conversion (100 %). Bilinear taps, clamped edges, non-finite values fall back to the identity.
+pub(crate) fn polar_coordinates(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let amt = f(e, "interpolation", cx);
+    let amt = if amt.is_finite() { amt.clamp(0.0, 100.0) / 100.0 } else { 0.0 };
+    if amt <= 0.0 || img.w == 0 || img.h == 0 {
+        return;
+    }
+    let c = point(e, "center", cx, img);
+    let (ox, oy) = if c.x.is_finite() && c.y.is_finite() { (c.x as f32, c.y as f32) } else { (img.w as f32 / 2.0, img.h as f32 / 2.0) };
+    let (wf, hf) = (img.w as f32, img.h as f32);
+    let max_r = (wf * wf + hf * hf).sqrt() / 2.0;
+    let tau = std::f32::consts::TAU;
+    let to_polar = choice(e, "kind") == 0;
+    let src = img.clone();
+    let w = img.w;
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
+            let (mx, my) = if to_polar {
+                let (dx, dy) = (px - ox, py - oy);
+                let ang = dx.atan2(-dy);
+                (((ang / tau) + 0.5).rem_euclid(1.0) * wf, (dx.hypot(dy) / max_r).min(1.0) * hf)
+            } else {
+                let ang = (px / wf - 0.5) * tau;
+                let r = (py / hf) * max_r;
+                (ox + r * ang.sin(), oy - r * ang.cos())
+            };
+            let (sx, sy) = (px + (mx - px) * amt, py + (my - py) * amt);
+            let out = if sx.is_finite() && sy.is_finite() { src.sample_bilinear_clamped(sx, sy) } else { src.sample_bilinear_clamped(px, py) };
+            row[x * 4..x * 4 + 4].copy_from_slice(&out);
+        }
+    });
 }
 
 /// The grading signal of the effect's section: HDR White (`white_id`) applies in HDR working

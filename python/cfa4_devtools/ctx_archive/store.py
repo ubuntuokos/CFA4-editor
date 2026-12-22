@@ -7,6 +7,7 @@ import os
 import re
 import sqlite3
 import time
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -87,6 +88,21 @@ def _chunks(text: str) -> list[str]:
     if cur:
         out.append("".join(cur))
     return out or [""]
+
+
+def _fold(text: str) -> str:
+    """Length-preserving case and accent folding, so a match position in the folded text is valid in the original."""
+    return "".join(unicodedata.normalize("NFD", c)[0].lower() for c in text)
+
+
+def _snippet(chunk: str, queries: list[str]) -> str:
+    """At most SNIPPET_BYTES of the chunk, starting shortly before the earliest query term found (else its start)."""
+    folded = _fold(chunk)
+    found = [folded.find(_fold(t)) for q in queries for t in re.findall(r"\w+", q[:MAX_QUERY_CHARS], re.UNICODE)
+             if len(t) >= 3]
+    hit = min((i for i in found if i >= 0), default=0)
+    start = max(0, hit - SNIPPET_BYTES // 4)
+    return chunk[start:].encode("utf-8")[:SNIPPET_BYTES].decode("utf-8", errors="ignore")
 
 
 def _fts_query(raw: str, trigram: bool) -> str | None:
@@ -190,7 +206,7 @@ class Archive:
                     "SELECT s.id,c.seq,s.label,s.tool,s.kind,c.text FROM chunk c JOIN source s ON s.id=c.source_id "
                     "WHERE c.id=?", (cid,)).fetchone()
                 if row:
-                    snippet = row[5].encode("utf-8")[:SNIPPET_BYTES].decode("utf-8", errors="ignore")
+                    snippet = _snippet(row[5], queries)
                     hits.append(Hit(int(row[0]), int(row[1]), row[2], row[3], row[4], snippet))
         except sqlite3.Error as exc:
             raise ArchiveError(f"search failed: {exc}") from exc

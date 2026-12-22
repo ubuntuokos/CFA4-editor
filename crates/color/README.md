@@ -11,6 +11,7 @@ gamut mapping, and LUT files.
 | `spaces` | gamuts and 3×3 matrices (SMPTE RP 177), `ColorSpace` (Interpret Footage choices), `WorkingSpace`, `ColorPipeline` |
 | `transform` | `InputTransform` (source → working), `OutputTransform` (working → monitor / export), BT.2390 tone mapping, gamut compression |
 | `lut` | `.cube` (1D, 3D, shaper + 3D) and `.3dl` parse/write, tetrahedral interpolation |
+| `clf` | Common LUT Format (SMPTE ST 2136-1) `.clf`: read and write, `LUT1D`/`LUT3D`/`Matrix`/`Range`/`Exponent`/`Log`/`ASC_CDL` chains |
 
 ## Working units
 
@@ -41,6 +42,7 @@ for limited- and full-range files.
 | RED Log3G10 | REDWideGamutRGB | RED, *White Paper on REDWideGamutRGB and Log3G10* (Form 915-0187 Rev B, 2017) | CV (full scale 0..1) | a = 0.224282, b = 155.975327, c = 0.01, g = 15.1927; y < 0: x = y/g − c; else x = (10^(y/a) − 1)/b − c (18 % → 1/3, 184.32 → 1.0) |
 | Fujifilm F-Log | F-Gamut (= BT.2020 primaries) | Fujifilm, *GFX ETERNA Technical Guide – White Paper* v1.01 (2026), F-Log conversion formula (same as the F-Log data sheet) | CV | y ≥ cut2: x = 10^((y − d)/c)/a − b/a; else x = (y − f)/e; a 0.555556, b 0.009468, c 0.344676, d 0.790453, e 8.735631, f 0.092864, cut1 0.00089, cut2 0.100537775223865 |
 | Fujifilm F-Log2 / F-Log2 C | F-Gamut / F-Gamut C (R 0.7347, 0.2653; G 0.0263, 0.9737; B 0.1173, −0.0224) | same document, F-Log2 C / F-Log2 conversion formula | CV | same form; a 5.555556, b 0.064829, c 0.245281, d 0.384316, e 8.799461, f 0.092864, cut1 0.000889, cut2 0.100686685370811 |
+| ACEScc / ACEScct | AP1 (R 0.713, 0.293; G 0.165, 0.830; B 0.128, 0.044; white 0.32168, 0.33767, Bradford-adapted to D65 like AP0) | Academy, *ACEScc* (S-2014-003) and *ACEScct* (S-2016-001), public documents; AP0 (ACES2065-1, SMPTE ST 2065-1): R 0.7347, 0.2653; G 0, 1; B 0.0001, −0.0770 | CV (full scale) | ACEScc: x ≤ 0: (log2 2⁻¹⁶ + 9.72)/17.52; x < 2⁻¹⁵: (log2(2⁻¹⁶ + x/2) + 9.72)/17.52; else (log2 x + 9.72)/17.52. ACEScct: x ≤ 0.0078125: 10.5402377416545 x + 0.0729055341958355; else as ACEScc. ACEScc has no negative codes (clamps to black) |
 
 The encoders are the exact inverses given in the same documents. DJI **D-Log M** is not
 implemented: DJI has not published its formula (only conversion LUTs), and we do not derive curves
@@ -154,3 +156,34 @@ the full signal range in both file ranges), published reference points (S-Log3 9
 Log 18 % → 0.488, D-Log 0 → 0.0929), PQ/HLG reference white, EETF continuity/monotonicity and peak,
 hue preservation, gamut compression, BT.709/BT.2087 matrices, LUT interpolation and file round
 trips.
+
+## Common LUT Format (`clf`)
+
+`Clf::parse` reads a `ProcessList` (with or without the ST 2136-1 namespace) into a chain of nodes;
+`Clf::apply` runs it on normalised RGB (each node's values divided by its bit depth's full scale; the
+float depths are used as they are). Supported nodes: `LUT1D` (also `halfDomain` and `rawHalfs`), `LUT3D`
+(blue index fastest in the file; trilinear or tetrahedral), `Matrix` (3×3 or 3×4), `Range`, `Exponent`
+(basic, pass-through, mirror and monitor-curve styles), `Log` (log10/log2, `linToLog`, camera curves with a
+linear segment) and `ASC_CDL`. `IndexMap`, `Reference`, `ACES`, `Gamma`, `FixedFunction` and `Function` are
+rejected with an error. `Lut::parse_clf` turns a chain of one `LUT3D`, a `LUT1D` or a `LUT1D` + `LUT3D` into
+an exact [`Lut`]; any other chain is sampled into a 33³ cube (lossy). `Lut::to_clf` writes a 32-bit float
+file (a `Range` node for a non-unit domain, `LUT1D` for the shaper, `LUT3D` with tetrahedral interpolation).
+Limits: 129³ cubes, 65 536-entry tables, 64 nodes, 128 MiB of XML, no DTDs. Written from the public
+Academy CLF specification; no SMPTE text, schema or sample file is in the repository.
+
+## CLF broadcast profiles (`clf_broadcast`)
+
+`clf_broadcast::check` validates a CLF against the three ST 2136-10 broadcast profiles
+(`Live_Broadcast_LUT33`, `Live_Broadcast_LUT65`, `Live_Broadcast_Advanced`) and names every rule it
+breaks (CFA4-SMPTE-GAP-002 SG-02): the ProcessList header, the required `Info` elements, the node
+chain of the declared profile (order, 32f depths, LUT3D size and `tetrahedral`, the two `Range`
+nodes with their scaling values, no half-domain tables), decimal precision and language
+attributes. `process_10bit` runs a profile chain the way the real-time hardware does on 10-bit
+R'G'B' codes (Range nodes skipped at a narrow-range end, `OutputVideoSignalClipping` applied).
+It is a check only: there is no profile export until the standard is published.
+
+Not checked: that a symbol is in the ST 2123 labels register (only its family prefix), blue-fastest
+order and "Type III" contents of a LUT3D, UUID uniqueness. The rules were written from the
+2026-03-31 committee draft (copyrighted, not in this repository); the draft's example files are an
+oracle run locally: `CFA4_CLF_BROADCAST_DIR=/path/to/elements cargo test -p cfa4-color --test clf_broadcast`
+(all three examples conform).

@@ -458,6 +458,9 @@ Ezek nem blokkolják a jóváhagyást, de az M0 kimenetéhez kellenek.
 | 2026-10-31 | Menüpont: Beállítások → Hardver → Vezérlők | István |
 | 2026-10-31 | Megvalósítás a Qt6 GUI után azonnal | István |
 | 2026-11-13 | Az ajazz-control-center értékelése beépítve (§2, §5.2, §8.2, §11.2): mirajazz MPL-2.0, a repó referencia- és átvehető forrás; a jóváhagyott architektúrán és ütemezésen nem változtat | István |
+| 2026-12-08 | AC-12: a meglévő `70-cfa4-surfaces.rules` változatlan, az adapterek szabálya új fájl (`71-cfa4-deck-adapters.rules`), a katalógusból generálva; a Flatpak-manifest nem kér `--device=all` jogot; a rendszerszintű telepítés külön PR és külön jóváhagyás (13. fejezet) | István |
+| 2026-12-18 | AC-12 4. lépés: a `pkexec`-es segédprogram külön PR-ban (`deck-udev-rule` komponens) | István |
+| 2026-12-19 | AC-12 1.1: csomagonkénti ellenőrzés, HU/EN teljességi teszt, a Flatpak-határ tesztje; a fejezet más tervvel nem ütközhet (13.9) | István |
 
 ### 12.3. Jóváhagyás
 
@@ -466,3 +469,108 @@ A jóváhagyás felhatalmazást ad az M0 audit és az M1 indítására; minden t
 | Szerep | Név | Döntés | Dátum |
 |---|---|---|---|
 | Tulajdonos | István (ubuntuokos) | **Jóváhagyva** | 2026. október 31. |
+
+## 13. AC-12: csomagolás és eszközhozzáférés (udev) – 1.1
+
+**Állapot:** VÉGLEGES, JÓVÁHAGYVA (István, 2026-12-19: „jóváhagyom és véglegesítsd, de a terv tartalma a CFA4 egyetlen tervével sem ütközhet, csak kiegészítheti azt”). Az 1.0 (2026-12-08) 1–4. lépése a `main`-en van (#696, #831, #861, #955); az 1.1 a 8. fejezet munkáját adja hozzá. A repóba a projekt tervfájljának (`CFA4-HW-CONTROL-SURFACES-001`) 13. fejezeteként kerül, változatlan tartalommal (R1.14a, R1.14b); a beolvasztást a gazda végzi (R1.7).
+**Terv:** FINAL 1.1, §5.5 (Jogosultság, Wayland, csomagolás), AC-12, AC-09. Az 1.0 nem módosította a jóváhagyott terv lépéseit, sorrendjét vagy átvételi feltételeit, csak kibontotta az AC-12-t. Az 1.1 8. fejezete új átvételi feltételeket ad az AC-12-höz és az AC-13-hoz, ezért tervmódosítás: jóváhagyás kell hozzá (R1.2).
+
+### 13.1 Kiindulás: mi van ma a repóban (ellenőrizve a `claude/hw-surface-m1-code` ágon)
+
+- `packaging/linux/70-cfa4-surfaces.rules` már létezik, de csak a Contour (`idVendor 0b33`) hidraw és input csomópontjaira ad `TAG+="uaccess"`-t. Az AKP153E-re (VID `0300`, PID `1010` és `3010`) nincs szabály.
+- A .deb (`nfpm.yaml`, `package.sh`) a `/usr/lib/udev/rules.d/70-cfa4-surfaces.rules` fájlt telepíti; a `postinst.sh` már újratölti az udev-szabályokat (`udevadm control --reload-rules`, `udevadm trigger --subsystem-match=hidraw`).
+- A fájl nevét három ellenőrző figyeli: `scripts/release/verify_cfa4_packages.py`, `scripts/release/test_four_formats.py`, `scripts/release/deb-contents-check.sh`.
+- AppImage és tarball ugyanazt a fát adja root-telepítés nélkül, ezért udev-szabály nem települ. A Flatpak manifest csak `--device=dri`-t kér.
+- Van jóváhagyáshoz kötött `pkexec`-es segédprogram (`org.cfa4.system-helper`, ADR-0018), minden módosításnál jelszót kér.
+- Az AC-13 `PERMISSION_DENIED` teendő-szövege forrásfa-útvonalat nevez meg (`packaging/linux/70-cfa4-surfaces.rules`), ami csak forrásfában igaz.
+
+### 13.2 Döntések, amelyekre a terv épül
+
+1. **A meglévő Contour-szabály nem változik.** A FINAL 1.1 `70-cfa4-control-surfaces.rules` néven nevezi a fájlt, de a repóban már van `70-cfa4-surfaces.rules`, amelyre a három ellenőrző és a licenc-dokumentáció épül. Az adapterek szabálya ezért új fájl: `packaging/linux/71-cfa4-deck-adapters.rules`.
+2. **A szabályfájl a katalógusból generálódik**, és a CI összeveti a repóban lévő példánnyal; kézi másolás nincs.
+3. **Flatpak: dokumentált korlátozás**, a `--device=all` nem kerül alapból a manifestbe (a terv M7-es korlátozása szerint). Felhasználói felülbírálás dokumentált.
+4. **A jóváhagyott, rendszerszintű telepítés (AC-09) külön PR és külön jóváhagyás**, mert a segédprogram az egyetlen root-ban futó program.
+
+### 13.3 A szabályfájl
+
+- Fájl: `packaging/linux/71-cfa4-deck-adapters.rules`.
+- Tartalom: csak VID/PID párok, soronként egy hidraw-szabály, `TAG+="uaccess"`. Nincs `MODE="0666"`, nincs `GROUP`, nincs általános gyártói szűrő, mert a `0300` nem egyetlen gyártó kizárólagos azonosítója. Példa:
+  `SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0300", ATTRS{idProduct}=="1010", TAG+="uaccess"`
+- Forrás: a katalógus (`crates/surface-catalog`) azon modelljei, amelyekhez van adapter és legalább UNTESTED állapotú gombbemenet. A PLANNED és UNAVAILABLE modellek nem kerülnek bele.
+- Generálás: `cfa4-cli surfaces --udev-rules` kiírja a fájlt a katalógusból. A `package.sh` a repóban lévő példányt telepíti (nem hívja újra a generátort; az 1–4. lépés megvalósításakor így döntöttünk, mert a csomagolás nem épít Rust-binárist csak ehhez), a CI pedig összeveti a repóban lévő példányt a generált szöveggel (eltérés = hiba), így a katalógus és a szabály nem csúszhat szét. Új modell felvétele a katalógusba a szabályt is látható módon változtatja.
+- A három ellenőrző a második fájlt is várja; a sorok számát nem (az a katalógusból jön).
+
+### 13.4 Csomagformátumok
+
+**.deb (elsődleges).** A szabály a `/usr/lib/udev/rules.d/` alá kerül (`nfpm.yaml` és `package.sh` bővül), a `postinst.sh` változatlan. Elvárt eredmény: telepítés és az eszköz újracsatlakoztatása után a bejelentkezett felhasználó root nélkül megnyithatja a hidraw csomópontot. A `postinst` nem ír `/etc` alá; a szabály a csomag része, a csomag telepítése a felhasználó jóváhagyása.
+
+**AppImage, tarball.** A szabály nem települ. Hiányzó hozzáférésnél az adapter `PERMISSION_DENIED`-ot ad, a felület a szabály szövegét megmutatja, és csak külön gombnyomásra, `pkexec`-kel telepíti. A telepítés a `/etc/udev/rules.d/71-cfa4-deck-adapters.rules` fájlba megy, elutasítás után nem jön létre új fájl a `/etc/udev/rules.d` alatt (AC-09). A segédprogram két új, szűk művelete (`install-udev-rule`, `remove-udev-rule`) a maga által, a katalógusból generált tartalmat írja; a hívó nem adhat át tartalmat vagy útvonalat.
+
+**Flatpak.** A hidraw eléréséhez `--device=all` kellene, mert a Flatpaknek nincs szűkebb hidraw-engedélye. A manifest ezt nem kéri. Dokumentáljuk: az udev-szabályt a hoszton kell telepíteni, és a felhasználó dönthet a felülbírálásról: `flatpak override --user --device=all io.github.ubuntuokos.cfa4`.
+
+**A hibaüzenet.** A `PERMISSION_DENIED` teendő-szövege (AC-13) nem forrásfa-útvonalat nevez meg, hanem: csatlakoztassa újra az eszközt; ha nem .deb-ből fut, a Vezérlők oldal mutatja a telepítendő szabályt. A szöveg az i18n-táblában (HU/EN) marad.
+
+### 13.5 Ellenőrzés (átvételi feltételek)
+
+- **T1.** A generált szabály egyezik a bejelentett példánnyal; csak a katalógus VID/PID-jei szerepelnek; nincs `MODE`, nincs `GROUP`, nincs általános gyártói sor. (`cargo test` és kapu, CI.)
+- **T2.** A szabályfájl szintaxisa érvényes (`udevadm verify`, ha elérhető). (Csomagellenőrző szkript, CI.)
+- **T3.** A .deb mindkét szabályfájlt a helyes útvonalon, 0644 joggal tartalmazza. (A három ellenőrző szkript, CI.)
+- **T4.** Hiányzó hozzáférésnél `PERMISSION_DENIED` és a leírt teendő jelenik meg AppImage és Flatpak esetén. (Adapter-teszt az AC-13-ból, plusz dokumentáció, CI.)
+- **T5.** .deb telepítés után az eszköz root nélkül megnyitható. (Valódi AKP153E a referenciagépen, jelentés a `docs/audit/hw/` alatt; hardver kell hozzá.)
+- **T6.** A jóváhagyó párbeszéd elutasítása után nincs új fájl a `/etc/udev/rules.d` alatt (AC-09). (A segédprogram PR-jában.)
+
+T1–T4 hardver nélkül elkészíthető; T5 és T6 nem.
+
+### 13.6 Megvalósítási sorrend (R1.6: egy PR = egy téma)
+
+A munka az elejétől, a lánc első lépésétől indul, friss `main`-ből, a #351 beolvasztása után (nyitott PR ágára nem építünk, R1.5).
+
+1. **Generátor és szabályfájl:** `cfa4-cli surfaces --udev-rules`, a generált `71-cfa4-deck-adapters.rules`, T1. Ez az alap, a többi erre épül.
+2. **Csomagba illesztés:** `package.sh`, `nfpm.yaml`, a három ellenőrző bővítése, T2 és T3.
+3. **Szöveg és dokumentáció:** a `PERMISSION_DENIED` teendő-szöveg, a csomagolási táblázat és a Flatpak-korlát leírása, T4.
+4. **Segédprogram (külön PR, külön jóváhagyás):** `install-udev-rule` és `remove-udev-rule` (megvalósítva a meglévő rendszersegédprogram `deck-udev-rule` komponenseként, `disable` visszavonással; a tartalom fordításkor rögzített, a Beállítások gyökéroldalán nem szerepel; ADR-0018 8. pont), polkit-szöveg, T6.
+5. **Qt oldal:** a Vezérlők oldal mutatja a szabályt és a telepítő gombot. A Qt szál jelenleg nincs kiosztva; István dönt.
+6. **Hardveres ellenőrzés (T5):** az AKP153E megérkezésekor.
+
+### 13.7 Kockázat
+
+- A `0300` VID több gyártó eszközén is előfordulhat; a szabály csak a katalógus PID-jeire szól, így nem nyit meg más eszközt.
+- A `uaccess` csak aktív ülésben ad hozzáférést (SSH-ról nem); ez szándékos, és a dokumentációba kerül.
+- A Flatpak `--device=all` felülbírálás bő jogot ad, ezért nem alapértelmezett.
+- Az Ubuntu 26.04 `systemd` `70-uaccess` szabálya csak joystickot ad; a CFA4 szabálya kiegészíti, nem helyettesíti.
+
+### 13.8 Kiegészítés: csomagonkénti ellenőrzés, fordítási teljesség, a Flatpak határa (1.1, 2026-12-19)
+
+Három dolgot kötünk ki az AC-12 és az AC-13 mellé. Mindhárom a Qt Vezérlők oldal (5. lépés) körüli hiányt zárja, ezért a teljes teljesítésük az oldal elkészültével lesz lezárható; ami az oldalra nem vár, az előbb elkészülhet.
+
+**8.1 Csomagonkénti ellenőrzés.** Minden csomagformátumra (`.deb`, AppImage, tarball, Flatpak) külön ellenőrzés kell, hogy a Vezérlők oldal működéséhez szükséges két dolog benne van: az `i18n/*.tsv` fordítófájlok (a csomagban a `cfa4_qt/i18n` alatt, `package.sh`, illetve a Flatpak-manifest saját másolólépése) és a `cfa4-cli`, amelyből a `cfa4-cli surfaces --adapter mirabox-family` gyermekfolyamat indul. A három meglévő csomagellenőrző (`verify_cfa4_packages.py`, `test_four_formats.py`, `deb-contents-check.sh`) ezt a két elemet formátumonként ellenőrzi: a `hu.tsv` és az `en` forrásszövegek megléte, és a `cfa4-cli` futtatható megléte a formátum helyén. A CI hiányzó kulcsra vagy fájlra hibával áll meg; kihagyás nincs. A Flatpakra az ellenőrzés a manifestet és a `package.sh`-hoz hasonló másolólépést olvassa, mert a bundle itt nem épül.
+
+**8.2 HU/EN teljességi teszt.** A Vezérlők oldal minden szövegére (menü, állapotnevek, eszköznevek, hibaüzenetek és teendők, a telepítő szövegei) és a polkit-szövegre (`org.cfa4.system-helper.policy`, angol és magyar `description` és `message`) teszt ellenőrzi, hogy a magyar és az angol megvan, és hogy nincs olyan forrásszöveg, amelynek hiányzik a fordítása a `hu.tsv`-ből. A telepítő szövegeit (a `PERMISSION_DENIED` teendő, a szabály megmutatása, a jóváhagyó párbeszéd mondatai) le kell fordítani; a fordítás az `i18n/<nyelv>.tsv`-be kerül (R5.8). A teszt hiányzó kulcsra elbukik, így egy új szöveg fordítás nélkül nem kerül be. A Qt-oldali szövegek listáját az oldal elkészülte adja; addig a teszt az engine-oldali szövegekre (`ErrorCode::hint`, segédprogram-komponens leírások) és a polkit-fájlra készülhet el.
+
+**8.3 A Flatpak határa tesztelve.** A „nincs `--device=all`” szabály nem csak a dokumentációban áll: a statikus manifest-ellenőrzés (a két manifest `finish-args` egyezését már vizsgáló teszt) hibával elutasítja a Flatpak-manifestekben a `--device=all`, a `--filesystem=host`, a `--filesystem=host-os` és a `--filesystem=/dev` kérést, mert a szabályozott hidraw-elérés nem Flatpakkal megy. A teszt nem tiltja a már jóváhagyott szűk jogokat: a `--device=dri` (GPU) és a `--device=input` (a MG7 evdev-terv 9.1 pontja) marad. Ha egy másik, a tulajdonos által jóváhagyott terv (például a DeckLink Flatpak-jogai, `docs/decklink.md`) egyszer mégis `--device=all` jogot kérne, azt az a terv jóváhagyott módosítása nevezi meg, és ugyanabban a PR-ban a teszt kivétellistája is bővül a terv hivatkozásával; magától a teszt nem engedi át. A teszt a `docs/control-surfaces-access.md` Flatpak-állításait is összeveti a manifesttel (a doksi azt állítja, hogy a manifest nem kér széles eszközjogot; ha kérne, a teszt bukik). A dokumentált felülbírálás (`flatpak override --user --device=all …`) marad a felhasználó döntése, a manifest nem tartalmazza, ahogy a többi terv is (Launcher, BacklotHub) a szükséges `flatpak override` parancsot csak megmutatja.
+
+**8.4 Megvalósítási sorrend (jóváhagyás után).** 8.1 és 8.3 hardver és Qt nélkül elkészíthető (egy-egy PR, R1.6); 8.2 engine-oldali és polkit-része ugyanígy, a Qt-oldali része az 5. lépéssel együtt. A munka friss `main`-ből indul, nyitott PR ágára nem épít, a `full-validation-gate` címkéjét nem teszem fel.
+
+### 13.9 Viszony a többi tervvel (ellenőrizve 2026-12-19)
+
+István kikötése: a terv tartalma a CFA4 egyetlen tervével sem ütközhet, csak kiegészítheti azt. Az ellenőrzés a `main` 2026-12-19-i állapotán futott (a 295 terv fájl, az ADR-ek, a két Flatpak-manifest és a `docs/` hivatkozásai); a találatok:
+
+- **FINAL 1.1 §5.5.** A tervfájl a szabályfájlt `70-cfa4-control-surfaces.rules` néven nevezi, és Flatpakra `--device=all` jogot említ. Az első eltérést az 1.0 2. fejezetének 1. döntése már rendezte (István jóváhagyta 2026-12-08): a meglévő `70-cfa4-surfaces.rules` marad, az adapterek szabálya a `71-cfa4-deck-adapters.rules`. A második nem ellentmondás: a FINAL 1.1 azt írja, hogy a Flatpak hidraw-hozzáféréshez `--device=all` kellene, és hogy a szabályt a hosztra kell telepíteni; ez a terv ugyanezt rögzíti, és hozzáteszi, hogy a manifest nem kéri. A FINAL 1.1 §5.5 ezért ennek a fejezetnek az értelmezésében olvasandó; a szövege nem változik.
+- **CFA4-CONTROL-SURFACE-001 (ADR-0012) és a MG7 evdev-terv.** A `70-cfa4-surfaces.rules` (Contour, evdev-egerek) változatlan. A manifestekben már lévő `--device=input` (MG7 terv 9.1) érvényes marad, a 8.3 teszt kifejezetten nem tiltja.
+- **DeckLink (`docs/decklink.md`).** A DeckLink Flatpak-jogai külön, a sor végére tett terület; a `--device=all` kérdését az ő terve dönti el, a 8.3 szerinti kivétellistával (lásd ott). Ez a terv nem dönt helyette.
+- **Launcher és BacklotHub tervek.** Ugyanazt az elvet követik, mint ez: a Flatpak szűk jogot kap, a szélesebb jogot a felhasználó adja meg `flatpak override`-dal, a felület csak megmutatja a parancsot.
+- **CFA4-SETTINGS-HW-003 és ADR-0018.** A `deck-udev-rule` komponens a meglévő segédprogram-útvonalat használja, nem része a Beállítások gyökéroldalának (`COMPONENTS` változatlan), így az ottani tervet nem módosítja; az ADR-0018 8. pontja ezt rögzíti.
+- **CFA4-EGY-PROJEKT-EGY-TERV-001 (R1.14b).** Ez a terv nem külön fájl: a projekt tervfájljának 13. fejezete, a változásnapló-bejegyzéssel együtt.
+- **Fordítás (R5.8).** Minden új szöveg az `i18n/<nyelv>.tsv`-be kerül, más fordítási könyvtár nincs.
+- **AGENTS.md 8. szakasz (alkalmazás- és technológiaintegráció).** Új alkalmazást vagy technológiát ez a fejezet nem hoz be: a mirajazz és társai integrációja a FINAL 1.1 és az ILLESZTES-melléklet saját fejezeteiben van; a 8.1–8.3 ellenőrzések meglévő csomagolási elemekre vonatkoznak.
+
+Ütközést nem találtam. Ha a megvalósítás közben egy másik terv ellentmondana ennek, a munka megáll, és a tulajdonos dönt (R1.4).
+
+### 13.10 A fejezet változásnaplója
+
+- 1.0, 2026-12-08: a terv jóváhagyva; 1–4. lépés később megvalósítva (#696, #831, #861, #955).
+- 1.1, 2026-12-19: 3. fejezet és 6. fejezet 4. pontja a megvalósításhoz igazítva (a `package.sh` a repóbeli példányt telepíti; a segédprogram `deck-udev-rule` komponens); új 8. fejezet (csomagonkénti ellenőrzés, HU/EN teljességi teszt, a Flatpak határának tesztje). István jóváhagyta 2026-12-19-én, az ütközésvizsgálattal (9. fejezet) együtt.
+
+## 14. Változásnapló
+
+- 2026-12-19: új 13. fejezet (AC-12 csomagolás és eszközhozzáférés, 1.1), a döntési napló három új sora (12.2). A 13. fejezeten belüli hivatkozások („8. fejezet”, „§3”) a fejezet saját számozására vonatkoznak. A FINAL 1.1 többi szövege nem változott; a §5.5 a 13.9 szerint értelmezendő. Jóváhagyta: István, 2026-12-19.

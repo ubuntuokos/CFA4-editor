@@ -477,3 +477,76 @@ pub const PARTITION_SUBSIZE: [[u8; 29]; 10] = [
         BLOCK_INVALID,
     ],
 ];
+
+/// `Tx_Width[ txSz ]`, in the numbering of spec Table 6.21 (`TX_4X4` = 0 .. `TX_64X4` = 24).
+pub const TX_WIDTH: [u8; 25] = [4, 8, 16, 32, 64, 4, 8, 8, 16, 16, 32, 32, 64, 4, 16, 8, 32, 16, 64, 4, 32, 8, 64, 4, 64];
+/// `Tx_Height[ txSz ]`.
+pub const TX_HEIGHT: [u8; 25] = [4, 8, 16, 32, 64, 8, 4, 16, 8, 32, 16, 64, 32, 16, 4, 32, 8, 64, 16, 32, 4, 64, 8, 64, 4];
+/// `Max_Tx_Size_Rect[ bSize ]`.
+pub const MAX_TX_SIZE_RECT: [u8; 29] = [0, 5, 6, 1, 7, 8, 2, 9, 10, 3, 11, 12, 4, 4, 4, 4, 4, 4, 4, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+/// `Size_To_Tx_Part_Group_Lookup[ bSize ]`.
+pub const SIZE_TO_TX_PART_GROUP: [u8; 29] = [0, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8];
+/// `Size_To_Tx_Type_Group_Vert_And_Horz[ bSize ]` (`BLOCK_INVALID` where not defined).
+pub const SIZE_TO_TX_TYPE_GROUP_VERT_AND_HORZ: [u8; 29] = [
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    10,
+    11,
+    12,
+    13,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    10,
+    11,
+];
+/// `Size_To_Tx_Type_Group_Vert_Or_Horz[ bSize ]` (`BLOCK_INVALID` where not defined).
+pub const SIZE_TO_TX_TYPE_GROUP_VERT_OR_HORZ: [u8; 29] = [
+    0,
+    0,
+    0,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    1,
+    2,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+    1,
+    2,
+    BLOCK_INVALID,
+    BLOCK_INVALID,
+];

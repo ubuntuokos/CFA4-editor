@@ -392,7 +392,7 @@ megemlíthető.
 `VISION.md` (2.1, 2.7) · `AGENTS.md` (CFA4 szakasz, §0, §2) · `CLAUDE.md` ·
 `docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md` · `ADR-0005-media-backends.md` ·
 `ADR-0006-backlothub-postgresql.md` · `ADR-0007-media-services.md` · `ADR-0009-cfa4-file-services.md` ·
-`docs/plans/CFA4-SCE-001-STREAM-COPY-EXPORT-2026-10-27.md` · `GOP-SMART-CUT-2026-10-27.md` ·
+`docs/plans/CFA4-SCE-001.md` · `GOP-SMART-CUT-2026-10-27.md` ·
 `CFA4-SMART-CUT-RENDER-R1.md` · `CFA4-FFMPEG-BACKEND-R1.md` · `CHAPTERS-DASH-2026-10-30.md` ·
 `CFA4-TASKSTORE-PG-001.md` · `SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md` ·
 `docs/audit/SMART-CUT-RENDER-WP09-VALIDATION-2026-11-10.md` · `docs/media-qc.md` · `docs/project-files.md` ·

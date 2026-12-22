@@ -267,12 +267,22 @@ pub fn stream_copy_compatible(req: &StrictCopyRequest, progress: &Progress) -> R
     }
     let ts = stamps(&plans, &f, &tracks)?;
     let rate = mux_rate(&f, &tracks, &adapters, &ts, format)?;
+    // the MPEG-TS profile (P2a): its parameters and, for CBR, its rate
+    let (params, rate) = match &req.ts_profile {
+        Some(profile) => {
+            let has_video = codecs.iter().any(|c| !matches!(c, MuxCodec::AacAdts));
+            let params =
+                profile.to_params(codecs.len(), has_video).map_err(|e| CopyError::new(Code::TransformationNotAllowed, format!("the MPEG-TS profile: {e}")))?;
+            (params, profile.mux_rate(rate))
+        }
+        None => (cfa4_mpegts::TsParams::default(), rate),
+    };
     let order = interleave(&f, &tracks);
     progress.total.store((order.len() as u64).saturating_mul(2), Ordering::Relaxed);
     progress.done.store(0, Ordering::Relaxed);
 
     let out = AtomicOutput::create(&req.output, req.overwrite).map_err(|e| io(format!("{}: {e}", req.output.display())))?;
-    let mut m = Muxer::new(BufWriter::new(out), format, &codecs, rate)
+    let mut m = Muxer::with_params(BufWriter::new(out), format, &codecs, rate, &params)
         .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("the transport stream muxer refused the streams: {e}")))?;
     for (n, &(t, i)) in order.iter().enumerate() {
         if n % CANCEL_EVERY == 0 && progress.cancel.load(Ordering::Relaxed) {
@@ -339,6 +349,43 @@ pub fn stream_copy_compatible(req: &StrictCopyRequest, progress: &Progress) -> R
         validation,
         transformations,
     })
+}
+
+/// Read a finished copy of `req.source` back and check it again, without writing anything (the
+/// `export.validate` command): a Strict check (`PAYLOAD_BIT_EXACT`) for an MP4 / QuickTime output,
+/// the allowlisted-adapter check (`BITSTREAM_EQUIVALENT`) for a transport stream. `req.output` is
+/// the existing file to check.
+pub fn validate_copy(req: &StrictCopyRequest, progress: &Progress) -> Result<StrictValidation, CopyError> {
+    if let (Ok(a), Ok(b)) = (req.source.canonicalize(), req.output.canonicalize())
+        && a == b
+    {
+        return Err(CopyError::new(Code::ContainerUnsupported, format!("{}: the copy to check is the source itself", req.output.display())));
+    }
+    let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
+    let f = cfa4_isobmff::open(&src)
+        .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
+    let out = File::open(&req.output).map_err(|e| io(format!("{}: {e}", req.output.display())))?;
+    let mut skipped = Vec::new();
+    let format = match req.container {
+        CopyContainer::Mp4 | CopyContainer::Mov => {
+            let tracks = select_tracks(&f, req.tracks.as_deref(), &mut skipped, true)?;
+            progress.total.store((interleave(&f, &tracks).len() as u64).saturating_mul(2), Ordering::Relaxed);
+            progress.done.store(0, Ordering::Relaxed);
+            return super::validate::validate_strict(&f, &src, &tracks, &out, progress);
+        }
+        CopyContainer::MpegTs => MuxFormat::Ts,
+        CopyContainer::M2ts => MuxFormat::M2ts,
+        CopyContainer::Matroska => return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet")),
+    };
+    let tracks = select_tracks(&f, req.tracks.as_deref(), &mut skipped, false)?;
+    let mut adapters = Vec::with_capacity(tracks.len());
+    for &t in &tracks {
+        let codec = f.tracks.get(t).and_then(|tr| tr.codec()).ok_or_else(|| CopyError::new(Code::CodecUnsupported, format!("track {t} has no codec")))?;
+        adapters.push(Adapter::for_codec(codec).map_err(|e| CopyError::new(e.code, format!("track {t}: {}", e.message)))?);
+    }
+    progress.total.store((interleave(&f, &tracks).len() as u64).saturating_mul(2), Ordering::Relaxed);
+    progress.done.store(0, Ordering::Relaxed);
+    validate_compatible(&f, &src, &tracks, &adapters, &out, format, progress)
 }
 
 /// A muxer refusal: I/O, or a stream it cannot carry (timestamps and framing are checked before,

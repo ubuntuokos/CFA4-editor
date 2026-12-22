@@ -1,7 +1,7 @@
 //! Keyboard shortcuts: chords, presets, conflicts, panel scope, undo, files.
 
 use super::*;
-use crate::shortcuts::{Binding, Chord, CommandInfo, Platform, Shortcuts};
+use crate::shortcuts::{Binding, Chord, CommandInfo, Shortcuts};
 use serde_json::json;
 
 fn temp_dir(tag: &str) -> std::path::PathBuf {
@@ -24,20 +24,18 @@ fn with_ui_commands(s: &mut Session) {
 }
 
 #[test]
-fn chords_parse_normalise_and_display_per_os() {
+fn chords_parse_normalise_and_display() {
     let c = Chord::parse("⌥⇧⌘K").unwrap();
     assert_eq!(c.canonical(), "Cmd+Alt+Shift+K");
     assert_eq!(Chord::parse("shift+opt+command+k").unwrap(), c);
-    assert_eq!(c.display(Platform::Mac), "⌥⇧⌘K");
-    assert_eq!(c.display(Platform::Windows), "Ctrl+Alt+Shift+K");
+    assert_eq!(c.display(), "Ctrl+Alt+Shift+K");
     assert_eq!(Chord::parse("Return").unwrap().canonical(), "Enter");
     assert_eq!(Chord::parse("Forward Delete").unwrap().canonical(), "Delete");
-    assert_eq!(Chord::parse("Shift+Left").unwrap().display(Platform::Mac), "⇧←");
-    // Windows text: Ctrl is the primary modifier
-    assert_eq!(Chord::parse_for("Ctrl+Shift+Z", Platform::Windows).unwrap().canonical(), "Cmd+Shift+Z");
-    assert_eq!(Chord::parse_for("Win+T", Platform::Windows).unwrap().canonical(), "Ctrl+T");
-    // macOS Control folds into Ctrl elsewhere
-    assert_eq!(Chord::parse("Ctrl+T").unwrap().effective(Platform::Windows), Chord::parse("Cmd+T").unwrap());
+    assert_eq!(Chord::parse("Shift+Left").unwrap().display(), "Shift+Left");
+    assert_eq!(Chord::parse("Ctrl+Shift+Z").unwrap().canonical(), "Ctrl+Shift+Z");
+    // `Ctrl` and `Cmd` are the same key
+    assert_eq!(Chord::parse("Ctrl+T").unwrap().effective(), Chord::parse("Cmd+T").unwrap());
+    assert_eq!(Chord::parse("Ctrl+T").unwrap().display(), "Ctrl+T");
     assert!(Chord::parse("Cmd+").is_err());
     assert!(Chord::parse("Hyper+K").is_err());
 }
@@ -58,12 +56,12 @@ fn defaults_follow_the_registry_and_the_premiere_audit() {
     assert!(has("playback.playAround", "Shift+K", None));
     assert!(has("source.open", "Shift+O", Some("Project")));
     assert_eq!(sc.primary("trim.applyDefaultTransition").as_deref(), Some("Shift+D"));
-    // no conflicts in any built-in preset (macOS)
+    // no conflicts in any built-in preset
     for name in crate::shortcuts::BUILTIN_PRESETS {
         let mut t = Session::default();
         with_ui_commands(&mut t);
         t.shortcuts.load_preset(name).unwrap();
-        assert!(t.shortcuts.conflicts(Platform::Mac).is_empty(), "{name}: {:?}", t.shortcuts.conflicts(Platform::Mac));
+        assert!(t.shortcuts.conflicts().is_empty(), "{name}: {:?}", t.shortcuts.conflicts());
     }
     // command.list reports the live bindings
     let list = s.execute("command.list", json!({})).unwrap();
@@ -74,8 +72,8 @@ fn defaults_follow_the_registry_and_the_premiere_audit() {
 #[test]
 fn assign_reassigns_conflicts_and_undoes() {
     let mut s = Session::default();
-    // macOS Control folds into the primary modifier on Linux/Windows, so compare changes
-    // against the platform's original conflicts rather than assuming the set starts empty.
+    // `Ctrl` folds into `Cmd`, so compare changes against the original conflicts rather than
+    // assuming the set starts empty.
     let baseline = s.execute("shortcuts.conflicts", json!({})).unwrap()["conflicts"].clone();
     let r = s.execute("shortcuts.set", json!({"command": "edit.undo", "keys": "Cmd+Shift+K"})).unwrap();
     assert_eq!(r["reassigned"][0]["command"], json!("sequence.addEditAllTracks"), "{r}");
@@ -89,7 +87,7 @@ fn assign_reassigns_conflicts_and_undoes() {
     assert_eq!(s.shortcuts.for_command("edit.undo").iter().filter(|b| b.panel.is_none()).count(), 2);
     let r = s.execute("shortcuts.set", json!({"command": "edit.redo", "keys": "M", "keepConflicts": true})).unwrap();
     assert_eq!(r["conflicts"].as_array().unwrap().len(), baseline.as_array().unwrap().len() + 1, "{r}");
-    let c = s.execute("shortcuts.conflicts", json!({"platform": "mac"})).unwrap();
+    let c = s.execute("shortcuts.conflicts", json!({})).unwrap();
     assert_eq!(c["conflicts"][0]["keys"], json!("M"));
     // undo / redo within the editor
     s.execute("shortcuts.undo", json!({})).unwrap();
@@ -127,10 +125,10 @@ fn clear_close_sequence_also_clears_file_close() {
     assert!(s.shortcuts.for_command("sequence.close").is_empty(), "{:?}", s.shortcuts.for_command("sequence.close"));
     assert!(s.shortcuts.primary("file.close").is_none());
     let w = Chord::parse("Cmd+W").unwrap();
-    assert!(s.shortcuts.resolve(&w, None, Platform::current()).is_none());
-    assert!(s.shortcuts.resolve(&w, Some("Timeline"), Platform::current()).is_none());
+    assert!(s.shortcuts.resolve(&w, None).is_none());
+    assert!(s.shortcuts.resolve(&w, Some("Timeline")).is_none());
     s.execute("shortcuts.set", json!({"command": "sequence.addEdit", "keys": "Cmd+W", "add": true})).unwrap();
-    assert_eq!(s.shortcuts.resolve(&w, None, Platform::current()).unwrap().command, "sequence.addEdit");
+    assert_eq!(s.shortcuts.resolve(&w, None).unwrap().command, "sequence.addEdit");
 }
 
 #[test]
@@ -141,16 +139,15 @@ fn clear_new_bin_frees_cmd_b_in_the_project_panel_too() {
     let mut s = Session::default();
     s.shortcuts.set_dir(&dir);
     let b = Chord::parse("Cmd+B").unwrap();
-    let p = Platform::current();
-    assert_eq!(s.shortcuts.resolve(&b, Some("Project"), p).unwrap().command, "file.newBin");
+    assert_eq!(s.shortcuts.resolve(&b, Some("Project")).unwrap().command, "file.newBin");
     s.execute("shortcuts.clear", json!({"command": "file.newBin", "panel": "Application"})).unwrap();
     assert!(s.shortcuts.for_command("file.newBin").is_empty(), "{:?}", s.shortcuts.for_command("file.newBin"));
     s.execute("shortcuts.set", json!({"command": "sequence.addEdit", "keys": "Cmd+B"})).unwrap();
     let mut t = Shortcuts::new();
     t.set_dir(&dir);
     for sc in [&s.shortcuts, &t] {
-        assert_eq!(sc.resolve(&b, None, p).unwrap().command, "sequence.addEdit");
-        assert_eq!(sc.resolve(&b, Some("Project"), p).unwrap().command, "sequence.addEdit");
+        assert_eq!(sc.resolve(&b, None).unwrap().command, "sequence.addEdit");
+        assert_eq!(sc.resolve(&b, Some("Project")).unwrap().command, "sequence.addEdit");
         assert!(sc.for_command("file.newBin").is_empty());
     }
     let _ = std::fs::remove_dir_all(&dir);
@@ -163,7 +160,7 @@ fn reassigning_new_bin_moves_its_project_panel_key_too() {
     s.execute("shortcuts.set", json!({"command": "file.newBin", "keys": "Cmd+Alt+B"})).unwrap();
     let keys: Vec<(&str, Option<&str>)> = s.shortcuts.for_command("file.newBin").iter().map(|b| (b.keys.as_str(), b.panel.as_deref())).collect();
     assert_eq!(keys, [("Cmd+Alt+B", None)]);
-    assert!(s.shortcuts.resolve(&Chord::parse("Cmd+B").unwrap(), Some("Project"), Platform::Mac).is_none());
+    assert!(s.shortcuts.resolve(&Chord::parse("Cmd+B").unwrap(), Some("Project")).is_none());
     // a panel key of its own (History ▸ Left for Undo) is not a copy of the application one: it stays
     s.execute("shortcuts.set", json!({"command": "edit.undo", "keys": "Cmd+Alt+Z"})).unwrap();
     assert!(s.shortcuts.for_command("edit.undo").iter().any(|b| b.panel.as_deref() == Some("History") && b.keys == "Left"));
@@ -173,35 +170,32 @@ fn reassigning_new_bin_moves_its_project_panel_key_too() {
 fn panel_shortcuts_override_application_ones_with_focus() {
     let s = Session::default();
     let left = Chord::parse("Left").unwrap();
-    let p = Platform::Mac;
-    assert_eq!(s.shortcuts.resolve(&left, None, p).unwrap().command, "playhead.stepBack");
-    assert_eq!(s.shortcuts.resolve(&left, Some("Timeline"), p).unwrap().command, "playhead.stepBack");
-    assert_eq!(s.shortcuts.resolve(&left, Some("History"), p).unwrap().command, "edit.undo");
+    assert_eq!(s.shortcuts.resolve(&left, None).unwrap().command, "playhead.stepBack");
+    assert_eq!(s.shortcuts.resolve(&left, Some("Timeline")).unwrap().command, "playhead.stepBack");
+    assert_eq!(s.shortcuts.resolve(&left, Some("History")).unwrap().command, "edit.undo");
     let bs = Chord::parse("Backspace").unwrap();
-    assert_eq!(s.shortcuts.resolve(&bs, Some("Project"), p).unwrap().command, "project.delete");
-    assert_eq!(s.shortcuts.resolve(&bs, None, p).unwrap().command, "edit.clear");
-    let ov = s.shortcuts.overrides(p);
+    assert_eq!(s.shortcuts.resolve(&bs, Some("Project")).unwrap().command, "project.delete");
+    assert_eq!(s.shortcuts.resolve(&bs, None).unwrap().command, "edit.clear");
+    let ov = s.shortcuts.overrides();
     assert!(ov.iter().any(|(panel, k, cmd, app)| panel == "History" && k == "Left" && cmd == "edit.undo" && app == "playhead.stepBack"), "{ov:?}");
-    // Windows: macOS-Control shortcuts fold into Ctrl and can clash
+    // `Ctrl` shortcuts fold into `Cmd`: the same command twice on one key is no conflict
     let mut t = Session::default();
     t.execute("shortcuts.set", json!({"command": "edit.copy", "keys": "Ctrl+C", "add": true, "keepConflicts": true})).unwrap();
-    assert!(t.shortcuts.conflicts(Platform::Mac).is_empty());
-    assert!(!t.shortcuts.conflicts(Platform::Windows).is_empty() || t.shortcuts.for_command("edit.copy").len() == 2);
+    assert!(t.shortcuts.conflicts().is_empty(), "{:?}", t.shortcuts.conflicts());
+    assert_eq!(t.shortcuts.for_command("edit.copy").len(), 2);
     let k = t.execute("shortcuts.forKey", json!({"key": "C"})).unwrap();
     assert!(k.as_array().unwrap().iter().any(|b| b["command"] == "edit.copy" && b["keys"] == "Ctrl+C"), "{k}");
 }
 
 #[test]
 fn delete_clears_timeline_clips_and_project_items() {
-    // #243: with the Timeline focused, Delete (the forward-delete key, labelled Delete on Windows
-    // and Linux keyboards) resolved to Project ▸ Clear and left the selected clips in place.
+    // #243: with the Timeline focused, Delete (the forward-delete key, labelled Delete on Linux
+    // keyboards) resolved to Project ▸ Clear and left the selected clips in place.
     let s = Session::default();
     let del = Chord::parse("Delete").unwrap();
-    for p in [Platform::Mac, Platform::Windows] {
-        assert_eq!(s.shortcuts.resolve(&del, Some("Timeline"), p).unwrap().command, "edit.clear", "{p:?}");
-        assert_eq!(s.shortcuts.resolve(&del, Some("Project"), p).unwrap().command, "project.delete", "{p:?}");
-        assert_eq!(s.shortcuts.resolve(&del, None, p).unwrap().command, "project.delete", "{p:?}");
-    }
+    assert_eq!(s.shortcuts.resolve(&del, Some("Timeline")).unwrap().command, "edit.clear");
+    assert_eq!(s.shortcuts.resolve(&del, Some("Project")).unwrap().command, "project.delete");
+    assert_eq!(s.shortcuts.resolve(&del, None).unwrap().command, "project.delete");
 }
 
 #[test]
@@ -247,27 +241,31 @@ fn custom_presets_persist_export_and_import() {
     assert_eq!(s.shortcuts.primary("sequence.addEdit").as_deref(), Some("Cmd+K"));
     s.execute("shortcuts.loadPreset", json!({"name": "My Keys"})).unwrap();
     assert_eq!(s.shortcuts.primary("sequence.addEdit").as_deref(), Some("Cmd+Shift+B"));
-    // export, then import a Windows-notation file
+    // export (no `platform` field), then import an older file with one: accepted and ignored
+    // (CFA4-LINUX-ONLY-001 [DÖNTÉS 5]), its keys read in the canonical notation
     let out = dir.join("export.json");
     s.execute("shortcuts.export", json!({"path": out.to_string_lossy()})).unwrap();
-    let f: crate::shortcuts::PresetFile = serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
+    let exported = std::fs::read_to_string(&out).unwrap();
+    assert!(!exported.contains("platform"), "{exported}");
+    let f: crate::shortcuts::PresetFile = serde_json::from_slice(exported.as_bytes()).unwrap();
     assert!(f.bindings.contains(&Binding { command: "sequence.addEdit".into(), keys: "Cmd+Shift+B".into(), panel: None }));
-    let win = dir.join("win.json");
+    let old = dir.join("old.json");
     std::fs::write(
-        &win,
-        serde_json::to_vec(&json!({"format": "cfa4-keyboard-shortcuts", "version": 1, "name": "From Windows", "platform": "windows",
-            "bindings": [{"command": "edit.undo", "keys": "Ctrl+Z"}, {"command": "sequence.addEdit", "keys": "Ctrl+Alt+K"}, {"command": "no.such", "keys": "K"}]}))
+        &old,
+        serde_json::to_vec(&json!({"format": "cfa4-keyboard-shortcuts", "version": 1, "name": "Older File", "platform": "linux",
+            "bindings": [{"command": "edit.undo", "keys": "Ctrl+Z"}, {"command": "sequence.addEdit", "keys": "Cmd+Alt+K"}, {"command": "no.such", "keys": "K"}]}))
         .unwrap(),
     )
     .unwrap();
-    let r = s.execute("shortcuts.import", json!({"path": win.to_string_lossy()})).unwrap();
-    assert_eq!(r["name"], json!("From Windows"));
-    assert_eq!(s.shortcuts.primary("edit.undo").as_deref(), Some("Cmd+Z"));
+    let r = s.execute("shortcuts.import", json!({"path": old.to_string_lossy()})).unwrap();
+    assert_eq!(r["name"], json!("Older File"));
+    assert_eq!(s.shortcuts.primary("edit.undo").as_deref(), Some("Ctrl+Z"));
+    assert_eq!(s.shortcuts.resolve(&Chord::parse("Cmd+Z").unwrap(), None).map(|b| b.command.as_str()), Some("edit.undo"), "the same Ctrl key");
     assert_eq!(s.shortcuts.primary("sequence.addEdit").as_deref(), Some("Cmd+Alt+K"));
     assert_eq!(s.shortcuts.bindings.len(), 2, "unknown commands dropped");
     s.execute("shortcuts.deletePreset", json!({"name": "My Keys"})).unwrap();
     assert!(s.execute("shortcuts.deletePreset", json!({"name": "CFA4 Default"})).is_err());
-    assert_eq!(s.execute("shortcuts.presets", json!({})).unwrap()["custom"], json!(["From Windows"]));
+    assert_eq!(s.execute("shortcuts.presets", json!({})).unwrap()["custom"], json!(["Older File"]));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -285,27 +283,24 @@ fn list_searches_labels_and_keys() {
     let mut s = s;
     let v = s.execute("shortcuts.list", json!({"query": "ripple delete"})).unwrap();
     assert!(v.as_array().unwrap().iter().any(|c| c["id"] == "edit.rippleDelete"), "{v}");
-    let v = s.execute("shortcuts.list", json!({"query": "cmd+k", "platform": "windows"})).unwrap();
+    let v = s.execute("shortcuts.list", json!({"query": "cmd+k", "platform": "linux"})).unwrap();
     assert!(v.as_array().unwrap().iter().any(|c| c["id"] == "sequence.addEdit"), "{v}");
     let v = s.execute("shortcuts.list", json!({"panel": "History", "assigned": true})).unwrap();
     assert_eq!(v.as_array().unwrap().len(), 3, "{v}");
 }
 
 #[test]
-fn default_keymaps_have_no_conflicts_on_any_platform() {
-    // The Premiere audit used to check keys on macOS only, so off macOS `⌃9`/`⌘9`, `⌃⇧M`/`⌘⇧M` and
-    // `⌃T`/`⌘T` ended up on the same Ctrl key; CI only ran on macOS, so nobody saw it.
-    use crate::shortcuts::Platform;
+fn default_keymap_has_no_conflicts() {
+    // The Premiere audit used to check `Ctrl` and `Cmd` as two keys, so `Ctrl+9`/`Cmd+9`,
+    // `Ctrl+Shift+M`/`Cmd+Shift+M` and `Ctrl+T`/`Cmd+T` ended up on the same Ctrl key.
     let s = Session::default();
-    for p in [Platform::Mac, Platform::Windows, Platform::Linux] {
-        let mut sc = s.shortcuts.clone();
-        sc.bindings = sc.builtin_for(crate::shortcuts::DEFAULT_PRESET, p).unwrap();
-        assert!(sc.conflicts(p).is_empty(), "{p:?}: {:?}", sc.conflicts(p));
-    }
-    // macOS keeps every Premiere key it had
-    let mac = s.shortcuts.builtin_for(crate::shortcuts::DEFAULT_PRESET, Platform::Mac).unwrap();
-    for (cmd, keys) in [("multicam.cutToCamera9", "Ctrl+9"), ("markers.addRange", "Ctrl+Shift+M"), ("graphics.newText", "Cmd+T")] {
-        assert!(mac.iter().any(|b| b.command == cmd && b.keys == keys), "{cmd} {keys} on macOS");
+    let mut sc = s.shortcuts.clone();
+    sc.bindings = sc.builtin(crate::shortcuts::DEFAULT_PRESET).unwrap();
+    assert!(sc.conflicts().is_empty(), "{:?}", sc.conflicts());
+    // the `Cmd` binding keeps the key, the `Ctrl` one is left out
+    assert!(sc.bindings.iter().any(|b| b.command == "graphics.newText" && b.keys == "Cmd+T"));
+    for (cmd, keys) in [("multicam.cutToCamera9", "Ctrl+9"), ("markers.addRange", "Ctrl+Shift+M")] {
+        assert!(!sc.bindings.iter().any(|b| b.command == cmd && b.keys == keys), "{cmd} {keys}");
     }
 }
 
@@ -371,8 +366,8 @@ fn a_frontend_in_another_process_edits_over_commands() {
 
 /// AC-17 (István Horváth, 2026-12-05): the keys the V-19 gesture commands got beside their menu
 /// items. The Qt GUI registers its own commands (`main_window.py local_commands`), so they are
-/// registered here the same way; the keys must resolve in the right scope with no conflict on any
-/// platform, the Media Browser's only while it has focus.
+/// registered here the same way; the keys must resolve in the right scope with no conflict, the
+/// Media Browser's only while it has focus.
 #[test]
 fn ac17_gesture_command_keys_are_free_and_scoped() {
     let mut s = Session::default();
@@ -391,10 +386,10 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
     let keys = |sc: &Shortcuts, id: &str, panel: Option<&str>| -> Vec<String> {
         sc.bindings.iter().filter(|b| b.command == id && b.panel.as_deref() == panel).map(|b| b.keys.clone()).collect()
     };
-    for p in [Platform::Mac, Platform::Windows, Platform::Linux] {
+    {
         let mut sc = s.shortcuts.clone();
-        sc.bindings = sc.builtin_for(crate::shortcuts::DEFAULT_PRESET, p).unwrap();
-        assert!(sc.conflicts(p).is_empty(), "{p:?}: {:?}", sc.conflicts(p));
+        sc.bindings = sc.builtin(crate::shortcuts::DEFAULT_PRESET).unwrap();
+        assert!(sc.conflicts().is_empty(), "{:?}", sc.conflicts());
         for (id, key) in [
             ("view.zoomIn", "="),
             ("view.zoomOut", "-"),
@@ -406,7 +401,7 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
             ("timeline.toggleMuteTargetedAudio", "Alt+Shift+U"),
             ("timeline.toggleSoloTargetedAudio", "Alt+Shift+S"),
         ] {
-            assert_eq!(keys(&sc, id, None), [key], "{p:?}: {id} is bound application-wide");
+            assert_eq!(keys(&sc, id, None), [key], "{id} is bound application-wide");
         }
         // the Media Browser's keys act only with it focused: no application-wide binding on the key
         for (id, key) in [
@@ -415,15 +410,15 @@ fn ac17_gesture_command_keys_are_free_and_scoped() {
             ("mediaBrowser.goUp", "Alt+Up"),
             ("mediaBrowser.toggleFavorite", "Alt+Shift+F"),
         ] {
-            assert_eq!(keys(&sc, id, Some("Media Browser")), [key], "{p:?}: {id}");
-            assert!(keys(&sc, id, None).is_empty(), "{p:?}: {id} must not be window-wide");
+            assert_eq!(keys(&sc, id, Some("Media Browser")), [key], "{id}");
+            assert!(keys(&sc, id, None).is_empty(), "{id} must not be window-wide");
             let chord = Chord::parse(key).unwrap();
-            assert_eq!(sc.resolve(&chord, Some("Media Browser"), p).map(|b| b.command.as_str()), Some(id), "{p:?}: {key} in the Media Browser");
-            assert_ne!(sc.resolve(&chord, Some("Timeline"), p).map(|b| b.command.as_str()), Some(id), "{p:?}: {key} in the Timeline");
-            assert_ne!(sc.resolve(&chord, None, p).map(|b| b.command.as_str()), Some(id), "{p:?}: {key} outside panels");
+            assert_eq!(sc.resolve(&chord, Some("Media Browser")).map(|b| b.command.as_str()), Some(id), "{key} in the Media Browser");
+            assert_ne!(sc.resolve(&chord, Some("Timeline")).map(|b| b.command.as_str()), Some(id), "{key} in the Timeline");
+            assert_ne!(sc.resolve(&chord, None).map(|b| b.command.as_str()), Some(id), "{key} outside panels");
         }
-        // the earlier Ctrl+Alt+M / Ctrl+Alt+S pair must not remain: off macOS it collided with
-        // markers.clearCurrent / file.saveCopy, which keep their keys
+        // the earlier Ctrl+Alt+M / Ctrl+Alt+S pair must not remain: on the same Ctrl key it collided
+        // with markers.clearCurrent / file.saveCopy, which keep their keys
         assert!(keys(&sc, "timeline.toggleMuteTargetedAudio", None) != ["Ctrl+Alt+M"]);
         assert!(keys(&sc, "timeline.toggleSoloTargetedAudio", None) != ["Ctrl+Alt+S"]);
         assert_eq!(keys(&sc, "markers.clearCurrent", None), ["Cmd+Alt+M"]);
@@ -442,21 +437,20 @@ fn mg11_toggle_effect_key_is_free_in_every_preset() {
         CommandInfo::new("effects.removeSelected", "Remove Effect", &["Clip"], None),
         CommandInfo::new("effects.toggleSelected", "Toggle Effect", &["Clip"], None),
     ]);
-    let p = Platform::Linux;
     let want = Chord::parse("Alt+Shift+B").unwrap();
     for preset in crate::shortcuts::BUILTIN_PRESETS {
         let mut sc = s.shortcuts.clone();
-        sc.bindings = sc.builtin_for(preset, p).unwrap();
+        sc.bindings = sc.builtin(preset).unwrap();
         let on_key: Vec<(String, Option<String>)> = sc
             .bindings
             .iter()
-            .filter(|b| Chord::parse(&b.keys).ok().is_some_and(|c| c.effective(p) == want.effective(p)))
+            .filter(|b| Chord::parse(&b.keys).ok().is_some_and(|c| c.effective() == want.effective()))
             .map(|b| (b.command.clone(), b.panel.clone()))
             .collect();
         assert_eq!(on_key, [("effects.toggleSelected".to_string(), None)], "{preset}");
         for panel in [None, Some("Timeline"), Some("Effect Controls"), Some("Project"), Some("Text"), Some("Media Browser")] {
-            assert_eq!(sc.resolve(&want, panel, p).map(|b| b.command.as_str()), Some("effects.toggleSelected"), "{preset} {panel:?}");
+            assert_eq!(sc.resolve(&want, panel).map(|b| b.command.as_str()), Some("effects.toggleSelected"), "{preset} {panel:?}");
         }
-        assert!(!sc.conflicts(p).iter().any(|(_, _, ids)| ids.iter().any(|i| i == "effects.toggleSelected")), "{preset}: {:?}", sc.conflicts(p));
+        assert!(!sc.conflicts().iter().any(|(_, _, ids)| ids.iter().any(|i| i == "effects.toggleSelected")), "{preset}: {:?}", sc.conflicts());
     }
 }

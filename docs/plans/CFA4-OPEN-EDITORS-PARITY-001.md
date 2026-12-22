@@ -1,9 +1,9 @@
 # Hét nyílt vágóprogram: mit vehet át belőlük a CFA4
 
-> **Állapot:** a tulajdonos 2026-10-27-én jóváhagyta (döntések: 6. pont; a források a [`VISION.md` 4. pontjában](../VISION.md#4-egyesítendő-programok-és-képességeik)) · **Készült:** 2026-10-27 ·
-> **CFA4:** `main` @ `16debf9` · **Kapcsolódik:** [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)
-> (KDN-1–KDN-35, PR #325), [`venturi-parity.md`](venturi-parity.md) (V1–V10, PR #326),
-> [`gaps.md`](gaps.md) (G-számok), [`licensing.md`](licensing.md), [ADR 0004](adr/ADR-0004-compute-routing.md)
+> **Állapot:** a tulajdonos 2026-10-27-én jóváhagyta (döntések: 6. pont; a források a [`VISION.md` 4. pontjában](../../VISION.md#4-egyesítendő-programok-és-képességeik)) · **Készült:** 2026-10-27 ·
+> **CFA4:** `main` @ `16debf9` · **Kapcsolódik:** [`CFA4-KDENLIVE-PLAN-001`](CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)
+> (KDN-1–KDN-35, PR #325), [`venturi-parity.md`](../venturi-parity.md) (V1–V10, PR #326),
+> [`gaps.md`](../gaps.md) (G-számok), [`licensing.md`](../licensing.md), [ADR 0004](../adr/ADR-0004-compute-routing.md)
 
 Ez a dokumentum a Kdenlive- és a Venturi-terv mintájára hét nyílt forrású vágóprogramot vet össze
 a CFA4-gyel. A két korábbi tervben vagy a CFA4-ben már meglévő tételeket **nem ismétli**, csak
@@ -47,7 +47,7 @@ elemeztem, a forráskódot nem láttam, és commitot sem tudok megadni.
 
 ## 2. Licenc: mit lehet átvenni
 
-A [`licensing.md` §3](licensing.md) szabályai szerint:
+A [`licensing.md` §3](../licensing.md) szabályai szerint:
 
 | Forrás | Kód átvehető? | Megjegyzés |
 |---|:-:|---|
@@ -75,7 +75,7 @@ van (Kinewright ~18 600, Cutlass + Gausian ~4 100), és képkockában vagy f64 m
 | R128, true peak, busz-EQ, kompresszor (Kinewright AU1–AU3) | saját DSP, `mixer.*` |
 | Színkezelés, szkópok, CDL, LUT, másodlagos korrekció (Kinewright CC1–CC6) | `crates/color`, `crates/scopes`, Lumetri |
 | FCPXML, FCP7 XML, EDL export (Gausian) | `crates/interchange` (1.11-ig) |
-| Helyreállítási napló összeomlás után (Kinewright) | `autoSave.recoveryJournal` ([`project-files.md`](project-files.md#crash-recovery)) |
+| Helyreállítási napló összeomlás után (Kinewright) | `autoSave.recoveryJournal` ([`project-files.md`](../project-files.md#crash-recovery)) |
 | Újralinkelés tartalom szerint (Kinewright SHA-256) | `crates/engine/src/relink.rs` (`MediaIdentity`) |
 | Hang alapú szinkron, osztott képernyő (Ruey) | `engine/src/sync.rs`, multicam rács |
 | SQLite-nyilvántartás (Gausian) | KDN-17; a Gausian sémája (Apache-2.0) mintaként jó |
@@ -259,7 +259,7 @@ importkor javaslat (nem automatikus létrehozás, csak beállítással), a KDN-1
 **Mit tud az OpenCut:** `cli schema --json` kiírja az idővonalformátum sémáját, `cli validate`
 ellenőriz egy fájlt; az írás `.tmp` + fsync + átnevezés.
 
-**CFA4-ben** az atomikus írás megvan ([`project-files.md`](project-files.md)). **Teendő:**
+**CFA4-ben** az atomikus írás megvan ([`project-files.md`](../project-files.md)). **Teendő:**
 `cfa4-cli project schema` (a `.fcproj` sémája, `schemars`) és `cfa4-cli project validate`, hogy
 ügynökök és külső szkriptek a megnyitás előtt ellenőrizhessenek. Kiegészíti a KDN-1 `.kdenlive`
 olvasó jelentését.
@@ -334,7 +334,7 @@ A megvalósítás a meglévő szabály szerint csak a tulajdonos kérésére ind
 
 Új verziónál nézd át a README-k funkciólistáját, a Kinewright `docs/` programdokumentumait (M30,
 M31, M36, IN1, AW, BL) és a Cutlass `ROADMAP.md`, `docs/ai-agent-roadmap.md` fájlját; frissítsd a
-commitokat az 1. pontban. Minden átvett kódrészhez sor a [`licensing.md` §5](licensing.md)
+commitokat az 1. pontban. Minden átvett kódrészhez sor a [`licensing.md` §5](../licensing.md)
 nyilvántartásban. A Concat kódját továbbra se nézd (AGPL).
 
 ## Források
@@ -348,7 +348,7 @@ nyilvántartásban. A Concat kódját továbbra se nézd (AGPL).
 - OpenCut: `README.md`, `design/spec.md`, `rust/apps/cli/README.md` @ `3254727`.
 - RueyMediaEditor: a `git.mitgai.net` weboldal README-je (git-klón nem volt elérhető).
 - CFA4: `crates/automation/src/server.rs` (`command_batch`), `crates/engine/src/relink.rs`,
-  [`project-files.md`](project-files.md), [`gaps.md`](gaps.md) G11, G12, [`control-protocol.md`](control-protocol.md).
+  [`project-files.md`](../project-files.md), [`gaps.md`](../gaps.md) G11, G12, [`control-protocol.md`](../control-protocol.md).
 
 ## Változásnapló
 

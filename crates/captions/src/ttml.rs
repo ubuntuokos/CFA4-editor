@@ -100,7 +100,7 @@ pub(crate) fn check_xml_depth(text: &str) -> Result<()> {
     Ok(())
 }
 
-fn esc(s: &str) -> String {
+pub(crate) fn esc(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
     for c in s.chars() {
         match c {
@@ -120,7 +120,7 @@ fn clock(t: Tick) -> String {
 }
 
 /// Time expression for `t`: frames at `rate` when it is on a frame boundary, else clock time.
-fn time_expr(t: Tick, rate: Option<FrameRate>) -> String {
+pub(crate) fn time_expr(t: Tick, rate: Option<FrameRate>) -> String {
     match rate {
         Some(r) if r.tick_of(r.frame_at(t)) == t => format!("{}f", r.frame_at(t)),
         _ => clock(t),
@@ -188,7 +188,7 @@ fn inline(text: &str) -> String {
     out
 }
 
-fn is_ncname(s: &str) -> bool {
+pub(crate) fn is_ncname(s: &str) -> bool {
     let mut c = s.chars();
     c.next().is_some_and(|f| f.is_alphabetic() || f == '_') && c.all(|x| x.is_alphanumeric() || matches!(x, '_' | '-' | '.'))
 }
@@ -269,7 +269,7 @@ fn gcd(a: i64, b: i64) -> i64 {
 
 /// Timing parameters from the root element.
 #[derive(Clone, Copy)]
-struct Timing {
+pub(crate) struct Timing {
     /// Effective frame rate (frameRate × multiplier).
     rate: FrameRate,
     /// Nominal frames per second for `HH:MM:SS:FF`.
@@ -294,7 +294,7 @@ fn parse_ratio(s: &str) -> Option<(i64, i64)> {
     it.next().is_none().then_some((a, b))
 }
 
-fn attr<'a>(n: roxmltree::Node<'a, '_>, local: &str) -> Option<&'a str> {
+pub(crate) fn attr<'a>(n: roxmltree::Node<'a, '_>, local: &str) -> Option<&'a str> {
     n.attributes().find(|a| a.name() == local).map(|a| a.value())
 }
 
@@ -382,7 +382,7 @@ fn speaker(n: roxmltree::Node<'_, '_>, names: &HashMap<String, String>) -> Optio
     })
 }
 
-fn timing(root: roxmltree::Node<'_, '_>) -> Result<Timing> {
+pub(crate) fn timing(root: roxmltree::Node<'_, '_>) -> Result<Timing> {
     let invalid =
         |name: &str| Error::Syntax { line: root.document().text_pos_at(root.range().start).row as usize, msg: format!("invalid TTML timing parameter {name}") };
     let integer = |name: &str, default| match attr(root, name) {
@@ -420,7 +420,7 @@ fn decimal_ticks(int: &str, frac: &str, unit_ticks: i128) -> Option<i128> {
 }
 
 /// Parse a TTML time expression into ticks.
-fn parse_time(s: &str, tm: Timing) -> Option<Tick> {
+pub(crate) fn parse_time(s: &str, tm: Timing) -> Option<Tick> {
     let s = s.trim();
     if s.is_empty() {
         return None;

@@ -296,8 +296,9 @@ fn parse_time(s: &str) -> Option<i64> {
     let mut it = s.split(':');
     let (h, m, sec, ms): (i64, i64, i64, i64) =
         (it.next()?.trim().parse().ok()?, it.next()?.trim().parse().ok()?, it.next()?.trim().parse().ok()?, it.next()?.trim().parse().ok()?);
-    let v = ((h * 60 + m) * 60 + sec) * 1000 + ms;
-    Some(if neg { -v } else { v })
+    // hostile text: every step checked (a huge hour field overflowed)
+    let v = h.checked_mul(60)?.checked_add(m)?.checked_mul(60)?.checked_add(sec)?.checked_mul(1000)?.checked_add(ms)?;
+    Some(if neg { v.checked_neg()? } else { v })
 }
 
 /// One unit cut from a `.sub` program stream.

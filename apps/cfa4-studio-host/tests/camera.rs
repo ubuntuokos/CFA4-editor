@@ -102,6 +102,11 @@ fn libobs_runs_cameras_across_scenes_and_reports_their_state() {
     moved.layers[1].transform.x = 10.0;
     sup.set_scene(moved);
     wait_for("scene 2", Duration::from_secs(20), || sup.status().scene_revision == Some(2));
+    // a scene that keeps a camera keeps its state (the host does not report it again)
+    std::thread::sleep(Duration::from_millis(300));
+    assert_eq!(state_of(&sup.status(), 2).map(|s| s.0), Some(SourceState::Lost));
+    assert_eq!(state_of(&sup.status(), 3).map(|s| s.0), Some(SourceState::Ok));
+    assert!(state_of(&sup.status(), 1).is_none(), "the dropped camera is forgotten");
     // a camera that changes its mode, one that is dropped
     sup.set_scene(scene(3, vec![camera(3, "/dev/null", 1920, 1080, 30)]));
     wait_for("scene 3", Duration::from_secs(20), || sup.status().scene_revision == Some(3));

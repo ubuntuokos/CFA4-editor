@@ -4231,6 +4231,16 @@
 	Clear Legibility Markers	Hapus Penanda Keterbacaan
 	Text legibility: no problems found	Keterbacaan teks: tidak ada masalah
 	Text legibility: {count} problems marked on the timeline (orange markers)	Keterbacaan teks: {count} masalah ditandai di linimasa (penanda oranye)
+# Analog TV faults: Vertical Sync Roll, TV Reception, Old TV (CFA4-SHADERS-001 H2)
+	Vertical Sync Roll	Gulir Sinkron Vertikal
+	Rolls per Second	Guliran per Detik
+	Bar Height	Tinggi Bilah Sinkron
+	Tear	Sobekan
+	TV Reception	Penerimaan TV
+	Ghost Offset	Offset Bayangan
+	Ghost Strength	Kekuatan Bayangan
+	Interference	Interferensi
+	Old TV	TV Lama
 # Glitch folder: Bit Crush, Block Glitch, Databend, VHS, Scan Line Jitter, Tile Jitter (#353)
 	Bit Crush	Pengurangan Bit
 	Bits per Channel	Bit per Kanal
@@ -4261,6 +4271,17 @@
 	Tiles	Petak
 	Band Direction	Arah Pita
 	Jitter Direction	Arah Getaran
+# Glitch II: Screen Jump, Wave Jitter, Line Block, Analog Noise, Digital Stripe (CFA4-SHADERS-001 H1)
+	Screen Jump	Lompatan Layar
+	Jumps per Second	Lompatan per Detik
+	Wave Jitter	Getaran Gelombang
+	Line Block	Blok Garis
+	Band Height	Tinggi Pita
+	Analog Noise	Derau Analog
+	Digital Stripe	Garis Digital
+	Density	Kepadatan
+	Stripe Height	Tinggi Garis
+	Color Intensity	Intensitas Warna
 # Creative Looks: Halftone and Dither (#354)
 	Halftone	Halftone
 	Dither	Dither
@@ -4655,6 +4676,13 @@
 	page {page}: graphics template “{template}” has no field for all of the block's text; the rest is left out	halaman {page}: templat grafis “{template}” tidak punya bidang untuk seluruh teks blok; sisanya dihilangkan
 	page {page}: template field “{control}” → “{part}” is not used (no such text control, or not head, body or tail)	halaman {page}: bidang templat “{control}” → “{part}” tidak dipakai (tidak ada kontrol teks itu, atau bukan kepala, badan, atau ekor)
 	page {page}: pictures are left out on title, opening, chapter and lower-third pages	halaman {page}: gambar dihilangkan pada halaman judul, kredit pembuka, bab, dan lower third
+# Audio Effects ▸ Glitch: Bitcrusher, Stutter (CFA4-SHADERS-001 H7)
+	Bitcrusher	Bitcrusher
+	Stutter	Gagap
+	Downsample	Downsampling
+	Period	Periode
+	Slice Length	Panjang Irisan
+	Probability	Probabilitas
 # Auto Color, Auto Contrast, Auto Levels (EffectsSDK review)
 	Auto Color	Warna Otomatis
 	Auto Contrast	Kontras Otomatis
@@ -4664,6 +4692,9 @@
 	Black Clip	Potong Hitam
 	White Clip	Potong Putih
 	Snap Neutral Midtones	Netralkan Nada Tengah
+# Presets: Bottomizer (CFA4-SHADERS-001 H8)
+	Bottomizer	Geser ke Bawah
+	Moves a letterboxed 2.39:1 picture to the bottom of the frame: both black bars at the top, room for subtitles	Memindahkan gambar 2,39:1 berbingkai hitam ke bagian bawah bingkai: kedua bilah hitam di atas, ruang untuk subtitle
 # Layout presets: PiP corners, split screen (EffectsSDK review)
 	PiP 35% Upper Left	PiP 35% Kiri Atas
 	Picture-in-picture: 35 % scale in the upper left	Gambar-dalam-gambar: skala 35 % di kiri atas
@@ -4675,6 +4706,11 @@
 	Split screen: the middle half of the picture fills the left half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kiri bingkai
 	Split Screen Right	Layar Terbagi Kanan
 	Split screen: the middle half of the picture fills the right half of the frame	Layar terbagi: separuh tengah gambar mengisi separuh kanan bingkai
+# Creative Looks: colour looks (CFA4-SHADERS-001 H5)
+	Duotone	Duotone
+	Gradient Map	Peta Gradien
+	Night Vision	Penglihatan Malam
+	Midtone Color	Warna Nada Tengah
 # Creative Looks: CRT (P3)
 	CRT	CRT
 	Scanline Strength	Kekuatan Garis Pindai
@@ -4701,6 +4737,13 @@
 	Lower Threshold	Ambang Bawah
 	Upper Threshold	Ambang Atas
 	Ascending	Naik
+# Creative Looks: light effects (CFA4-SHADERS-001 H3)
+	Starburst	Pancaran Bintang
+	Diffraction	Difraksi
+	Light Trails	Jejak Cahaya
+	Trail Length	Panjang Jejak
+	Neon	Neon
+	Hue Drift	Pergeseran Rona
 # Temporal Denoise (EffectsSDK review)
 	Temporal Denoise	Pengurangan Derau Temporal
 	Frames Each Side	Bingkai di Tiap Sisi
@@ -4852,6 +4895,11 @@
 	24-bit	24-bit
 	32-bit float	32-bit float
 
+# Text Animator: Glitch Pop (CFA4-SHADERS-001 H6)
+	Glitch Pop	Glitch Pop
+# Adaptive Sharpen (Blur & Sharpen, CFA4-SHADERS-001 SP2)
+	Adaptive Sharpen	Penajaman Adaptif
+	Limit	Batas
 # Datamosh transition (Grunge & Distort, DM1, #1409)
 	Datamosh	Datamosh
 	Residual	Residu
@@ -4860,6 +4908,19 @@
 	Encode Resolution	Resolusi Enkode
 	Half	Setengah
 	Quarter	Seperempat
+# Quick Glitch and Kaleidoscope Mirror effects (CFA4-SHADERS-001 H4)
+	Quick Glitch	Glitch Cepat
+	Kaleidoscope Mirror	Cermin Kaleidoskop
+	Glitch Amount	Jumlah Glitch
+	Channel Shift	Pergeseran Kanal
+# Tone Map (Color Correction, CFA4-SHADERS-001 SP1)
+	Tone Map	Pemetaan Nada
+	Source Peak	Puncak Sumber
+	Hue Preservation	Pertahankan Rona
+	Highlight Desaturation	Desaturasi Sorotan
+	BT.2390	BT.2390
+	ACES Filmic	ACES Filmis
+	Soft Filmic	Filmis Lembut
 # Datamosh Bloom (Glitch, DM2)
 	Datamosh Bloom	Datamosh Mekar
 	Start Time (seconds)	Waktu Mulai (detik)
@@ -5224,6 +5285,8 @@
 	DVD menu	Menu DVD
 	Menu title	Judul menu
 	Chapter menu	Menu bab
+	DVD subtitles	Subtitel DVD
+	Subtitle language (en)	Bahasa subtitel (en)
 	System	Sistem
 	Locations	Lokasi
 	External Programs	Program Eksternal
@@ -5786,6 +5849,8 @@
 	Quality tuning	Penyetelan kualitas
 	Lookahead	Lookahead
 	Unidirectional B-frames	B-frame searah
+	Hierarchical B-frames	B-frame hierarkis
+	Temporal filter	Filter temporal
 	High quality	Kualitas tinggi
 	Ultra high quality	Kualitas ultra tinggi
 	Headphone monitor	Monitor headphone
@@ -5895,3 +5960,398 @@
 	A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.	DCP diputar pada speaker bioskop: DCP-o-matic menerima mix speaker.
 # F10-C19b: media layer
 	New Media Layer	Lapisan Media Baru
+# CFA4-HW-CONTROL-SURFACES-001 §6.1: Controller Devices (All devices, Compatibility)
+	3D mouse	Mouse 3D
+	Adapter: {adapter}	Adaptor: {adapter}
+	All statuses	Semua status
+	All types	Semua jenis
+	All vendors	Semua vendor
+	Best effort	Upaya terbaik
+	Blocked: see the reason above.	Diblokir: lihat alasan di atas.
+	Blocked: {reason}	Diblokir: {reason}
+	Bluetooth	Bluetooth
+	Compatibility	Kompatibilitas
+	Connection	Koneksi
+	Control surface	Permukaan kontrol
+	Controller Devices	Perangkat Kontroler
+	Controller Devices…	Perangkat Kontroler…
+	Dial / key pad	Dial / panel tombol
+	In use by another program	Digunakan oleh program lain
+	Indirect (system driver)	Tidak langsung (driver sistem)
+	Jog / shuttle	Jog / shuttle
+	LCD key pad	Panel tombol LCD
+	Last test	Pengujian terakhir
+	Loading the device catalogue…	Memuat katalog perangkat…
+	Model dependent	Tergantung model
+	Network controller	Kontroler jaringan
+	No feature is listed for this model yet.	Belum ada fitur yang tercantum untuk model ini.
+	No hardware test report yet.	Belum ada laporan uji perangkat keras.
+	Only part of it is verified by a hardware test report.	Hanya sebagian yang diverifikasi oleh laporan uji perangkat keras.
+	Partial	Sebagian
+	Partially verified	Diverifikasi sebagian
+	Pedal	Pedal
+	Phase	Fase
+	Planned	Direncanakan
+	Re-verification needed: the report is for another adapter version.	Perlu verifikasi ulang: laporan ini untuk versi adaptor lain.
+	Read-only: every device CFA4 plans or supports, connected or not. The status is computed from hardware test reports.	Hanya baca: setiap perangkat yang direncanakan atau didukung CFA4, terhubung atau tidak. Status dihitung dari laporan uji perangkat keras.
+	Reason	Alasan
+	Search by name…	Cari berdasarkan nama…
+	Status: {status} · Goal: {goal}	Status: {status} · Tujuan: {goal}
+	The adapter does not offer this feature.	Adaptor tidak menyediakan fitur ini.
+	The device catalogue could not be read: {error}	Katalog perangkat tidak dapat dibaca: {error}
+	This engine does not offer the device catalogue.	Mesin ini tidak menyediakan katalog perangkat.
+	USB	USB
+	Unavailable	Tidak tersedia
+	Unsupported	Tidak didukung
+	Verified	Terverifikasi
+	Verified with firmware {firmware}.	Terverifikasi dengan firmware {firmware}.
+	Virtual device	Perangkat virtual
+	none yet	belum ada
+	{shown} of {total} device(s)	{shown} dari {total} perangkat
+
+# DCP certificate chains and details (DCP-27)
+	Certificate chains	Rantai sertifikat
+	Signer	Penandatangan
+	Intermediate	Perantara
+	Root	Akar
+	Valid until	Berlaku hingga
+	Thumbprint	Sidik jari
+	Edit rate	Kecepatan penyuntingan
+	Aspect ratio	Rasio aspek
+	Encrypted	Terenkripsi
+	Signature verifies	Tanda tangan valid
+	Signature does not verify: {error}	Tanda tangan tidak valid: {error}
+	Chain problem: {error}	Masalah rantai: {error}
+	Issuer	Penerbit
+# MAGNITUDE-F6: Local AI inference runtime page
+	Inference Runtime	Runtime inferensi
+	Experimental, for expert use only. This starts a local third-party inference engine on this computer. Use it only if you understand what that means for your memory, disk space and security.	Eksperimental, hanya untuk ahli. Ini menjalankan mesin inferensi lokal pihak ketiga di komputer ini. Gunakan hanya jika Anda memahami artinya bagi memori, ruang disk, dan keamanan.
+	Status: not installed. The runtime is off and cannot be switched on from here yet.	Status: belum terpasang. Runtime nonaktif dan belum dapat diaktifkan dari sini.
+	Enable the local inference runtime	Aktifkan runtime inferensi lokal
+	Experimental, not verified: text generation, chat, image understanding, structured extraction.	Eksperimental, belum diverifikasi: pembuatan teks, obrolan, pemahaman gambar, ekstraksi terstruktur.
+	Not available: embeddings, audio and video.	Tidak tersedia: embedding, audio, dan video.
+	The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used.	Mesin berjalan sebagai proses terpisah yang di komputer ini hanya dapat dijangkau oleh aplikasi ini. Saat berjalan, mesin tidak memiliki akses jaringan, tidak mengirim telemetri, dan tidak mengunduh model. Hanya berkas model yang Anda sediakan sendiri yang digunakan.
+	Models are managed in the Model Manager, not here.	Model dikelola di Pengelola Model, bukan di sini.
+# F10-C19c: layer groups
+	Stagger	Bertahap
+	Choose…	Pilih…
+	File:	File:
+	Item:	Item:
+	Importing…	Mengimpor…
+	Import External File	Impor File Eksternal
+	Import External File…	Impor File Eksternal…
+	Show origins	Tampilkan asal
+	HLS ABR ladder	Tangga HLS ABR
+	HTTP Live Streaming ladder: H.264 at 1080p, 720p, 480p and 360p (6, 3, 1.5 and 0.8 Mbps), AAC 160 kbps, 6-second segments; taller renditions than the sequence are left out	Tangga HTTP Live Streaming: H.264 pada 1080p, 720p, 480p, dan 360p (6, 3, 1,5, dan 0,8 Mbps), AAC 160 kbps, segmen 6 detik; versi yang lebih tinggi dari sekuens dihilangkan
+# CFA4-SETTINGS-HW-009: the device pages' schema field labels
+	Full-screen playback display	Layar untuk pemutaran layar penuh
+	Warn when free space is below	Peringatkan jika ruang kosong di bawah
+	When a camera card is inserted	Saat kartu kamera dimasukkan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip captions step
+	White, outlined	Putih, bergaris tepi
+	White on a dark box	Putih di atas kotak gelap
+	Yellow, outlined	Kuning, bergaris tepi
+	Make Captions	Buat takarir
+	Transcribing…	Mentranskripsikan…
+	{count} captions	{count} takarir
+	No captions yet	Belum ada takarir
+	Make Quick Clip Captions	Buat takarir klip cepat
+	Quick Clip Caption Style	Gaya takarir klip cepat
+# CFA4-ROCM-TECHNOLOGY-ADAPTATION-001 F2: AMD / ROCm line of the Accelerators page
+	AMD acceleration: available with this GPU (experimental)	Akselerasi AMD: tersedia dengan GPU ini (eksperimental)
+	AMD acceleration: CPU only (ROCm runtime not usable)	Akselerasi AMD: hanya CPU (runtime ROCm tidak dapat digunakan)
+	ROCm runtime: {version}	Runtime ROCm: {version}
+# MAGNITUDE-F6b: runtime page wired to the engine
+	Status: not installed. The runtime is off.	Status: belum terpasang. Lingkungan runtime mati.
+	Status: installed and off.	Status: terpasang dan mati.
+	Status: running.	Status: berjalan.
+	I understand the warning above and want to use the runtime.	Saya memahami peringatan di atas dan ingin menggunakan runtime.
+	No sound folder	Tidak ada folder suara
+	Search sounds	Cari suara
+	Place at playhead	Tempatkan di kepala putar
+	{n} sounds loaded.	{n} suara dimuat.
+	{n} sounds were refused (first: {id}: {reason}).	{n} suara ditolak (pertama: {id}: {reason}).
+	{n} sounds	{n} suara
+	Licence: {spdx}	Lisensi: {spdx}
+	Source: {source}	Sumber: {source}
+	Credit: {credit}	Kredit: {credit}
+	Sound Effects	Efek Suara
+	No style folder	Tidak ada folder gaya
+	No style	Tanpa gaya
+	Open styles…	Buka gaya…
+	{n} styles loaded.	{n} gaya dimuat.
+	{n} styles were refused (first: {folder}: {message}).	{n} gaya ditolak (pertama: {folder}: {message}).
+	Roles: {roles}	Peran: {roles}
+	Stream Copy	Salin aliran
+	Stream Copy failed.	Penyalinan aliran gagal.
+	Bit-exact	Identik bit demi bit
+	Compatible	Kompatibel
+	MPEG-TS profile	Profil MPEG-TS
+	Preserve	Pertahankan
+	Verify	Verifikasi
+	Copying…	Menyalin…
+	Cancelling…	Membatalkan…
+	Guarantee	Jaminan
+	Multiplex	Multipleks
+	Service name	Nama layanan
+	Service provider	Penyedia layanan
+	Timestamps	Stempel waktu
+	HSL Qualifier	Kualifikasi HSL
+	Lightness Min	Kecerahan Min
+	Lightness Max	Kecerahan Maks
+	Keep Selection	Pertahankan Pilihan
+	Remove Selection	Hapus Pilihan
+	Matte View	Tampilan Matte
+	Allow this external request?	Izinkan permintaan eksternal ini?
+	Provider	Penyedia
+	Purpose	Tujuan
+	Address called	Alamat yang dipanggil
+	Host	Host
+	Leaves this computer	Keluar dari komputer ini
+	Size limit	Batas ukuran
+	Size reported	Ukuran yang dilaporkan
+	Terms	Ketentuan
+	Target	Target
+	Only project metadata	Hanya metadata proyek
+	File: {path}	Berkas: {path}
+	Metadata (oEmbed)	Metadata (oEmbed)
+	Size check	Pemeriksaan ukuran
+	I allow this one request	Saya izinkan satu permintaan ini
+	Approval is not connected yet; nothing is sent.	Persetujuan belum terhubung; tidak ada yang dikirim.
+	The called address, with the video address inside it	Alamat yang dipanggil, dengan alamat video di dalamnya
+	This computer's IP address	Alamat IP komputer ini
+	The program name (User-Agent: CFA4)	Nama program (User-Agent: CFA4)
+	Object View	Tampilan Objek
+	{objects} objects, {beds} bed channels	{objects} objek, {beds} saluran bed
+	Mask Reveal	Penyingkapan Masker
+	Start Size	Ukuran Awal
+	Expansion	Perluasan
+# CFA4-CFA3-CREATIVE-001 0.4 F2: Quick Clip framing (face-framed Auto Reframe, split screen)
+	Subject	Subjek
+	Saliency	Kemencolokan
+	Face	Wajah
+	Largest	Terbesar
+	Leftmost	Paling kiri
+	Rightmost	Paling kanan
+	Custom Aspect	Rasio Kustom
+	Quick Clip Split Screen	Layar Terbagi Klip Cepat
+	Follow faces	Ikuti wajah
+	Auto Reframe keeps a face in the picture instead of the busiest area	Bingkai ulang otomatis mempertahankan wajah di gambar, bukan area tersibuk
+	Top and bottom	Atas dan bawah
+	Split Screen	Layar Terbagi
+	Two speakers in the two halves: the chosen clip (a two-shot) or the clip under the playhead	Dua pembicara di dua bagian: klip yang dipilih (bidikan dua orang) atau klip di bawah playhead
+	Face detection is not available in this build: Auto Reframe keeps the busiest area	Versi ini tidak memiliki deteksi wajah: bingkai ulang otomatis mengikuti area tersibuk
+	Face model	Model wajah
+	Download the face model	Unduh model wajah
+	The face model ({kb} KB, {licence}) is not downloaded: read the licence, accept it, download it.	Model wajah ({kb} KB, {licence}) belum diunduh: baca lisensinya, terima, lalu unduh.
+	Downloading the face model…	Mengunduh model wajah…
+	The face model was downloaded.	Model wajah sudah diunduh.
+	Channel Matte	Matte kanal
+	Displacement Map	Peta pergeseran
+	Matte Channel	Kanal matte
+	Map	Peta
+	Horizontal Channel	Kanal horizontal
+	Vertical Channel	Kanal vertikal
+	Edges	Tepi
+	Clamp	Batasi
+	Wrap	Bungkus
+	Transparent	Transparan
+	Template tracker	Pelacak templat
+	Production Board	Papan Produksi
+	Ready for approval	Siap disetujui
+	Not ready for approval: {reason}	Belum siap disetujui: {reason}
+	Blur Type	Jenis blur
+	Blur Center	Pusat blur
+	Best	Terbaik
+	Text Reveal	Penyingkapan Teks
+	Bold	Tebal
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip clip suggestions
+	close to the length	mendekati durasi
+	whole sentences	kalimat utuh
+	few pauses	sedikit jeda
+	lively	hidup
+	keywords	kata kunci
+	Keywords (optional)	Kata kunci (opsional)
+	Find Clips	Cari klip
+	Find stretches of this length in what is said (transcribes the clip first)	Mencari bagian dengan durasi ini dalam ucapan (mentranskripsi klip terlebih dahulu)
+	Clip Suggestions	Saran klip
+	Play	Putar
+	Use This Clip	Gunakan klip ini
+	Keep only this stretch of the quick clip (Undo brings the rest back)	Simpan hanya bagian ini dari klip cepat (Urungkan mengembalikan sisanya)
+	{count} suggestions	{count} saran
+	No stretch of this length was found: try another length	Tidak ada bagian dengan durasi ini: coba durasi lain
+	Looking for clips…	Mencari klip…
+	Clip kept. Undo brings the whole video back.	Klip disimpan. Urungkan mengembalikan seluruh video.
+	The clip changed: find clips again	Klip berubah: cari klip lagi
+	Suggest Quick Clips	Sarankan klip cepat
+	Use Clip Suggestion	Gunakan saran klip
+	Debugging	Debugging
+	Information	Informasi
+	Log level	Tingkat log
+	Logs and Diagnostics	Log dan diagnostik
+	The engine writes its log to the Logs folder of the data directory, one file a day, kept for 14 days. The RUST_LOG environment variable, when set, overrides this level.	Mesin menulis lognya ke folder Logs di direktori data, satu berkas per hari, disimpan selama 14 hari. Variabel lingkungan RUST_LOG, jika diatur, menimpa tingkat ini.
+	Expressions…	Ekspresi…
+	Functions:	Fungsi:
+	Run on a volume…	Jalankan pada volume…
+	This machine trusts this source.	Mesin ini mempercayai sumber ini.
+	This machine does not trust this source yet: it cannot be run here.	Mesin ini belum mempercayai sumber ini: tidak dapat dijalankan di sini.
+# CFA4-SETTINGS-PAGES-001 §8
+	Bundle written: {path} ({files} files). CFA4 does not send it anywhere.	Paket ditulis: {path} ({files} berkas). CFA4 tidak mengirimkannya ke mana pun.
+	CFA4 editor	Editor CFA4
+	Collecting…	Mengumpulkan…
+	Component	Komponen
+	Copied.	Disalin.
+	Create Diagnostics Bundle…	Buat paket diagnostik…
+	Log folder: {path}	Folder log: {path}
+	Open Log Folder	Buka folder log
+	The bundle could not be written: {message}	Paket tidak dapat ditulis: {message}
+	The versions of the programs and libraries this CFA4 runs on. Copy them into a bug report.	Versi program dan pustaka tempat CFA4 ini berjalan. Salin ke laporan bug.
+	Versions	Versi
+	not found on this computer	tidak ditemukan di komputer ini
+	not known	tidak diketahui
+	not part of this build	bukan bagian dari build ini
+	Box Blur	Box Blur
+	Blur Radius	Radius blur
+	Iterations	Iterasi
+	Fractal Noise	Derau fraktal
+	Fractal	Fraktal
+	Gate	Gerbang
+	Measure Production	Ukur produksi
+	Layer	Lapisan
+	Lock	Kunci
+	Needs review	Perlu ditinjau
+	Needs fix	Perlu diperbaiki
+# CFA4-CFA3-CREATIVE-001 0.4 F3: Quick Clip template from a reference video
+	Template from Reference…	Templat dari referensi…
+	A video's shots and beats become a skeleton; then give each shot your own picture	Shot dan ketukan sebuah video menjadi kerangka; lalu beri setiap shot gambar Anda sendiri
+	Replace Shot…	Ganti shot…
+	The chosen shot takes your picture and keeps its place and length	Shot yang dipilih memakai gambar Anda dan tetap di posisi dan durasinya
+	Finding the reference's shots…	Mencari shot referensi…
+	{count} shots found: choose a shot, then Replace Shot…	{count} shot ditemukan: pilih shot, lalu Ganti shot…
+	Quick Clip Template from Reference…	Templat klip cepat dari referensi…
+	Replace Quick Clip Shot…	Ganti shot klip cepat…
+	page {page}: transition “{name}” has no parameter “{param}”; it is left out	halaman {page}: transisi “{name}” tidak punya parameter “{param}”; diabaikan
+	page {page}: transition “{name}”: “{param}” cannot be “{value}”; it keeps its default	halaman {page}: transisi “{name}”: “{param}” tidak bisa “{value}”; tetap memakai nilai bawaan
+	page {page}: transition “{name}”: only the first {count} parameters are read	halaman {page}: transisi “{name}”: hanya {count} parameter pertama yang dibaca
+	Conversion	Konversi
+	Mirror Edges	Cerminkan tepi
+	Motion Tile	Ubin bergerak
+	Output Height	Tinggi keluaran
+	Output Width	Lebar keluaran
+	Polar Coordinates	Koordinat polar
+	Polar to Rectangular	Polar ke persegi panjang
+	Rectangular to Polar	Persegi panjang ke polar
+	Tile Center	Pusat ubin
+	Tile Height	Tinggi ubin
+	Tile Width	Lebar ubin
+	Set Caption Style/Layer/Review/Lock	Atur gaya/lapisan/tinjauan/kunci teks
+	Time Displacement	Pergeseran waktu
+	Max Displacement (seconds)	Pergeseran maksimum (detik)
+	Mask feather	Pelembutan masker
+	Mask opacity	Opasitas masker
+	Mask expansion	Perluasan masker
+	Background Blur	Buram latar belakang
+	Matte Layer	Lapisan masker
+	Matte From	Masker dari
+	Matte Feather	Pelembutan masker
+	Stretch Matte to Fit	Regangkan masker agar pas
+	Invert Matte	Balikkan masker
+	Ripple	Riak
+	Ripple Center	Pusat riak
+# CFA4-CFA3-CREATIVE-001 1.0 §8.2 L-1 (QC-L10N): the Quick Clip menu entry (packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop)
+	Short Video Maker	Pembuat Video Pendek
+	Make a short vertical video in one window with the CFA4 Qt editor's quick mode	Buat video vertikal pendek dalam satu jendela dengan mode cepat editor CFA4 Qt
+	DIF stream	Aliran DIF
+	AVI (DV type 1)	AVI (DV type 1)
+	AVI (DV type 2)	AVI (DV type 2)
+	Protect with a password	Lindungi dengan kata sandi
+	Repeat the password	Ulangi kata sandi
+	A forgotten password cannot be recovered. Only CFA4 opens the protected file.	Kata sandi yang terlupa tidak dapat dipulihkan. Hanya CFA4 yang dapat membuka berkas terlindungi.
+	Short password: use at least 12 characters.	Kata sandi pendek: gunakan minimal 12 karakter.
+	Enter a password.	Masukkan kata sandi.
+	The passwords do not match.	Kata sandi tidak cocok.
+	Import pack…	Impor paket…
+	Open a recipe folder first; the pack is unpacked into it.	Buka folder resep terlebih dahulu; paket diekstrak ke dalamnya.
+	{n} files unpacked into {dest}.	{n} berkas diekstrak ke {dest}.
+	Background Replace	Ganti latar belakang
+	Replacement Layer	Lapisan pengganti
+	ADM file:	Berkas ADM:
+	Choose an output file other than the source.	Pilih berkas keluaran yang berbeda dari sumber.
+	Choose two different tracks.	Pilih dua trek yang berbeda.
+	First track:	Trek pertama:
+	Objects (track: UID, format, pack):	Objek (trek: UID, format, paket):
+	Output file:	Berkas keluaran:
+	Second track:	Trek kedua:
+	Swap ADM Tracks	Tukar trek ADM
+	Swap ADM Tracks…	Tukar trek ADM…
+	Swapped ({n} objects moved): {file}	Ditukar ({n} objek dipindahkan): {file}
+	{n} tracks, {m} objects	{n} trek, {m} objek
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Teks terjemahan masuk ke sekuens aktif. Berkas transkrip atau oEmbed memerlukan item.
+	Imported ({provider}).	Diimpor ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisi {revision}, {file}
+	Add to selection	Tambahkan ke pilihan
+	Area selection	Pilihan wilayah
+	Combination	Kombinasi
+	Deselect	Batalkan pilihan
+	Multi-button gesture	Gestur multitombol
+	On release	Saat dilepas
+	Rocker	Ayunan tombol
+	Wheel	Roda gulir
+	Wheel down	Roda ke bawah
+	Wheel left	Roda ke kiri
+	Wheel right	Roda ke kanan
+	Wheel up	Roda ke atas
+	after {gesture}	setelah {gesture}
+	area	wilayah
+	gesture	gestur
+	rocker	ayunan
+	selection	pilihan
+	Goal	Tujuan
+	(start of the plan)	(awal rencana)
+	3D (ST 429-10)	3D stereoskopik (ST 429-10)
+	Acceptance criteria	Kriteria penerimaan
+	Add to favourites	Tambahkan ke favorit
+	Agent	Agen
+	All motion	Semua gerakan
+	All origins	Semua asal
+	All recipes	Semua resep
+	Anchor X	Jangkar X
+	Anchor Y	Jangkar Y
+	Apply Effect	Terapkan Efek
+	Caution	Peringatan
+	Certificates	Sertifikat
+	Changes requested	Perubahan diminta
+	Completed	Selesai
+	Content hash: {hash}	Hash konten: {hash}
+	Dependencies	Ketergantungan
+	Exclusions	Pengecualian
+	Executing	Sedang dijalankan
+	Execution authorized	Eksekusi disetujui
+	Expected output	Keluaran yang diharapkan
+	Favourites	Favorit
+	HTML (shown as text, not run):	HTML (ditampilkan sebagai teks, tidak dijalankan):
+	Import Report	Laporan Impor
+	Important	Penting
+	Imported	Diimpor
+	Mine	Milik saya
+	Motion blur	Blur gerakan
+	Motion blur angle	Sudut blur gerakan
+	No plans yet.	Belum ada rencana.
+	Not carried into the exported file:	Tidak terbawa ke file hasil ekspor:
+	Nothing was changed: the clip keeps its keyframes.	Tidak ada yang diubah: klip tetap menyimpan keyframe-nya.
+	Own	Milik sendiri
+	Plan Review	Tinjauan Rencana
+	Plan scope	Cakupan rencana
+	Plans are not available: {why}	Rencana tidak tersedia: {why}
+	Recently used	Baru digunakan
+	Remove from favourites	Hapus dari favorit
+	Replace keyframes	Ganti keyframe
+	Risks	Risiko
+	Session	Sesi
+	Show report	Tampilkan laporan
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip sudah memiliki keyframe di bagian yang dianimasikan resep ini. Ganti dengan keyframe resep? Satu Urungkan mengembalikannya.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Hasilnya tidak identik dengan keluaran program sumber: {unsupported} elemen tidak diimpor dan {converted} dikonversi secara perkiraan.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Proyek ini tidak memiliki aset 3D. Impor file glTF, GLB, OBJ, atau STL.
+	Tip	Kiat
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
+	{n} plans	{n} rencana

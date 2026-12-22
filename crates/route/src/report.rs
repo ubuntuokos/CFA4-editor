@@ -19,6 +19,7 @@ pub const MAX_TASKS: usize = 256;
 struct State {
     chains: BTreeMap<TaskId, Chain>,
     inventory: Option<Inventory>,
+    rocm: Option<crate::rocm::Runtime>,
 }
 
 fn state() -> &'static RwLock<State> {
@@ -40,6 +41,11 @@ pub fn publish_inventory(inventory: Inventory) {
     state().write().unwrap_or_else(PoisonError::into_inner).inventory = Some(inventory);
 }
 
+/// Records the ROCm runtime found (read-only probe, `crate::rocm`).
+pub fn publish_rocm(runtime: crate::rocm::Runtime) {
+    state().write().unwrap_or_else(PoisonError::into_inner).rocm = Some(runtime);
+}
+
 /// What `perf.stats` shows under `route`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Snapshot {
@@ -49,12 +55,19 @@ pub struct Snapshot {
     pub inventory: Option<Inventory>,
     /// The vendor-neutrality report of the workspace.
     pub coverage: Vec<crate::Coverage>,
+    /// The ROCm runtime found, `None` before it was probed; with the AMD assessment.
+    pub rocm: Option<crate::rocm::Runtime>,
+    pub amd: Option<crate::rocm::Assessment>,
 }
 
 /// The published chains and inventory, with the coverage report.
 pub fn snapshot() -> Snapshot {
     let s = state().read().unwrap_or_else(PoisonError::into_inner);
-    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage() }
+    let amd = match (&s.inventory, &s.rocm) {
+        (Some(inv), Some(rt)) => Some(crate::rocm::assess(inv, rt)),
+        _ => None,
+    };
+    Snapshot { chains: s.chains.values().cloned().collect(), inventory: s.inventory.clone(), coverage: crate::coverage(), rocm: s.rocm.clone(), amd }
 }
 
 #[cfg(test)]

@@ -56,6 +56,8 @@ requirement = "optional"
 requirement = "optional"
 [checks."video.frozen"]
 requirement = "optional"
+[checks."video.flash"]
+requirement = "optional"
 [checks."video.clipBlack"]
 requirement = "optional"
 pass = { max = 1.0 }

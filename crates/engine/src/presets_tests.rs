@@ -290,3 +290,30 @@ fn layout_presets_place_the_picture_in_every_corner_and_half() {
     s.execute("presets.apply", json!({"preset": "Split Screen Right", "clips": [clips[0].0]})).unwrap();
     assert!(item(&s, clips[0]).effect("crop").is_some());
 }
+
+/// CFA4-SHADERS-001 H8: Bottomizer moves a letterboxed 2.39:1 picture down by one bar.
+#[test]
+fn bottomizer_moves_a_scope_picture_to_the_bottom() {
+    let (s, clips) = demo();
+    let it = item(&s, clips[0]);
+    let all = crate::presets::builtin_presets();
+    let p = all.iter().find(|p| p.name == "Bottomizer").expect("Bottomizer preset");
+    assert!(p.builtin);
+    // on a 960 × 540 sequence: half the HD bar, (1080 − 1920 / 2.39) / 4 below the centre
+    let fx = crate::presets::instantiate(p, &it, (960, 540));
+    let m = fx.iter().find(|e| e.effect == "motion").expect("motion");
+    let pos = m.param("position").and_then(|p| p.value.as_vec2()).unwrap();
+    let bar = (540.0 - 960.0 / 2.39) / 2.0;
+    assert!((pos.x - 480.0).abs() < 1e-6 && (pos.y - (270.0 + bar)).abs() < 1e-6, "{pos:?}");
+    // the picture's bottom edge (centre + half the picture height) lands on the frame's bottom
+    assert!((pos.y + 960.0 / 2.39 / 2.0 - 540.0).abs() < 1e-6);
+    // listed in the Presets bin and applied through the command
+    let (mut s, clips) = demo();
+    let list = s.execute("presets.list", json!({})).unwrap();
+    assert!(list.to_string().contains("Bottomizer"));
+    let at = |s: &Session| item(s, clips[0]).effect("motion").and_then(|m| m.param("position")).and_then(|p| p.value.as_vec2()).unwrap();
+    let before = at(&s);
+    s.execute("presets.apply", json!({"preset": "Bottomizer", "clips": [clips[0].0]})).unwrap();
+    let after = at(&s);
+    assert!((after.x - before.x).abs() < 1e-6 && after.y > before.y + 1.0, "moved down: {before:?} → {after:?}");
+}

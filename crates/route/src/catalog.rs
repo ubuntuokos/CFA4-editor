@@ -65,6 +65,7 @@ const fn entry(
 
 const NVIDIA: Option<Vendor> = Some(Vendor::Nvidia);
 const INTEL: Option<Vendor> = Some(Vendor::Intel);
+const AMD: Option<Vendor> = Some(Vendor::Amd);
 
 /// Every backend of the shipped table (`routing.toml`), per family.
 pub const CATALOG: &[Entry] = &[
@@ -73,6 +74,24 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecDecode, "nvdec", Done, &[G], NVIDIA, "crates/platform/src/nvdec", "H.264, HEVC Main / Main 10; proprietary driver only"),
     entry(F::CodecDecode, "vaapi", Done, &[G], None, "crates/platform/src/vaapi", "H.264, HEVC Main / Main 10 on AMD, Intel and nouveau; VP9 / AV1 not yet"),
     entry(F::CodecDecode, "software", Done, &[C], None, "crates/codecs", "pure-Rust decoders, bit-exact fallback (HybridDecoder)"),
+    entry(
+        F::CodecDecode,
+        "ffmpeg-amf",
+        Done,
+        &[G],
+        AMD,
+        "crates/ffmpeg/src/amf.rs",
+        "H.264, HEVC, AV1, VP9 through FFmpeg's AMF decoders; AMD's proprietary AMF runtime only",
+    ),
+    entry(
+        F::CodecDecode,
+        "vvdec",
+        Done,
+        &[C],
+        None,
+        "crates/codecs (vvc_external), packaging/vvc-decode",
+        "H.266/VVC through VVdeC in its own process (cfa4-restricted-extras, ADR 0013)",
+    ),
     entry(F::CodecDecode, "ffmpeg", Done, &[C], None, "crates/ffmpeg", "FFmpeg 9 supplementary backend: files the engine cannot open or decode (ADR 0005)"),
     entry(F::CodecDecode, "gstreamer", Done, &[C], None, "crates/gstreamer", "the system's GStreamer: files neither the engine nor FFmpeg opens (ADR 0002)"),
     entry(F::CodecDecode, "gstreamer-vulkan-video", Planned, &[G], None, "crates/gstreamer", "Vulkan Video decode queues through GStreamer (ADR 0002)"),
@@ -80,9 +99,21 @@ pub const CATALOG: &[Entry] = &[
     entry(F::CodecEncode, "vaapi", Planned, &[G], None, "crates/platform/src/vaapi", "H.264 / HEVC on AMD and Intel (docs/gaps.md G5)"),
     entry(F::CodecEncode, "software", Done, &[C], None, "crates/h264enc, crates/prores, crates/dnx, crates/apv", "built-in encoders"),
     entry(F::CodecEncode, "ffmpeg", Planned, &[G, C], None, "ADR 0005", "FFmpeg 9 supplementary backend"),
+    entry(F::CodecEncode, "ffmpeg-libvvenc", Planned, &[C], None, "ADR 0013", "H.266/VVC encoding through FFmpeg's libvvenc (cfa4-restricted-extras, VVC-03)"),
     entry(F::CodecEncode, "gstreamer-va", Planned, &[G], None, "crates/gstreamer", "VA encoders through GStreamer (ADR 0002)"),
     entry(F::Ai, "openvino-npu", Planned, &[N], INTEL, "crates/platform", "Intel NPU through OpenVINO (ADR 0004 phase 4)"),
     entry(F::Ai, "burn-cuda", Planned, &[G], NVIDIA, "crates/speech, crates/tts", "Burn on CUDA (ADR 0004 phase 2)"),
+    entry(
+        F::Ai,
+        "burn-rocm",
+        Planned,
+        &[G],
+        AMD,
+        "crates/speech, crates/tts",
+        "Burn on ROCm (HIP), AMD only, experimental (ADR 0004 D4, CFA4-ROCM-TECHNOLOGY-ADAPTATION-001)",
+    ),
+    entry(F::Ai, "migraphx", Planned, &[G], AMD, "CFA4-AI_modules", "ONNX Runtime MIGraphX provider on AMD, experimental (ROCM plan F4)"),
+    entry(F::Ai, "pytorch-rocm", Planned, &[G], AMD, "CFA4-AI_modules", "shared PyTorch worker, ROCm profile, experimental (ROCM plan F5)"),
     entry(F::Ai, "burn-vulkan", Planned, &[G], None, "crates/speech, crates/tts", "Burn on Vulkan, any GPU vendor (ADR 0004 phase 2)"),
     entry(F::Ai, "candle-cpu", Done, &[C], None, "crates/speech, crates/tts", "Whisper and Kokoro on candle"),
     entry(F::Compute, "wgpu-compute", Planned, &[G], None, "crates/gpu", "denoise, stabilisation, optical flow in compute shaders"),
@@ -186,7 +217,7 @@ mod tests {
         assert_eq!((display.open.clone(), display.locked.clone()), (vec!["wgpu"], vec![]));
 
         let decode = get(Family::CodecDecode);
-        assert_eq!((decode.open.clone(), decode.locked.clone()), (vec!["vaapi"], vec!["nvdec"]));
+        assert_eq!((decode.open.clone(), decode.locked.clone()), (vec!["vaapi"], vec!["nvdec", "ffmpeg-amf"]));
         // FFmpeg and GStreamer decode on the CPU: not accelerators, so not in `open`
         assert_eq!(decode.planned_open, vec!["gstreamer-vulkan-video"]);
 
@@ -198,7 +229,10 @@ mod tests {
         // local AI runs on the CPU (candle) everywhere
         let ai = get(Family::Ai);
         assert_eq!((ai.open.clone(), ai.locked.clone()), (vec![], vec![]));
-        assert_eq!((ai.planned_open.clone(), ai.planned_locked.clone()), (vec!["burn-vulkan"], vec!["openvino-npu", "burn-cuda"]));
+        assert_eq!(
+            (ai.planned_open.clone(), ai.planned_locked.clone()),
+            (vec!["burn-vulkan"], vec!["openvino-npu", "burn-cuda", "burn-rocm", "migraphx", "pytorch-rocm"])
+        );
 
         let compute = get(Family::Compute);
         assert_eq!((compute.open.clone(), compute.planned_open.clone()), (vec![], vec!["wgpu-compute"]));
@@ -208,7 +242,7 @@ mod tests {
     fn coverage_serialises_for_perf_stats() {
         let v = serde_json::to_value(coverage()).unwrap();
         assert_eq!(v[1]["family"], "codec_decode");
-        assert_eq!(v[1]["locked"], serde_json::json!(["nvdec"]));
+        assert_eq!(v[1]["locked"], serde_json::json!(["nvdec", "ffmpeg-amf"]));
         assert_eq!(v[2]["vendor_neutral"], false);
     }
 }

@@ -174,7 +174,7 @@ fn ffmpeg_decode(ff: &Path, data: &[u8], tag: &str) -> Option<Vec<i16>> {
     std::fs::write(&input, data).ok()?;
     let out = Command::new(ff).args(["-v", "error", "-f", "acm", "-i"]).arg(&input).args(["-f", "s16le", "-c:a", "pcm_s16le", "-"]).output().ok()?;
     let _ = std::fs::remove_dir_all(&dir);
-    // ffmpeg 9.0.2 turns the end of an ACM stream into an exit failure: once the header's sample
+    // the pinned ffmpeg (9.0.2 and later) turns the end of an ACM stream into an exit failure: once the header's sample
     // count is reached (or the last block ends inside a byte) it keeps draining the leftover
     // bytes into zero-sample frames, which `ff_get_buffer` refuses, and gives up with "Too many
     // errors when draining" (exit 69) after all samples are already out. ffmpeg 6.1 prints the
