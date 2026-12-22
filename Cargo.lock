@@ -1955,6 +1955,7 @@ dependencies = [
  "cfa4-hevc",
  "cfa4-hte",
  "cfa4-iab",
+ "cfa4-ingest",
  "cfa4-interchange",
  "cfa4-isobmff",
  "cfa4-live",
