@@ -201,6 +201,7 @@ fájlok listája bővül.
 | `CFA4-VFX-CATALOG-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-VIDEO-EXTERNAL-SOURCES-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-VIDEO-SCRAPING-APIS-ADOPTION-001` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
+| `CFA4-VOICE-STUDIO-001` | [CFA4-VOICE-STUDIO-001.md](CFA4-VOICE-STUDIO-001.md) | vár | – |
 | `CFA4-VVC-00-data` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-VVC-00-REPORT` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
 | `CFA4-VVC-02-G2` | még nincs (fájljai: Összevonandó fájlok) | összevonandó | – |
