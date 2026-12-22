@@ -6581,3 +6581,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	A DCP-o-maticnak kell a csomag nyelve: nélküle a hangot angolnak (en-US) jelölné.
+	Required (RFC 5646 tag, e.g. hu-HU)	Kötelező (RFC 5646 címke, pl. hu-HU)
+	As the sound (RFC 5646 tag, e.g. en-US)	Mint a hangé (RFC 5646 címke, pl. hu-HU)
+	Sound language	Hang nyelve
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Válassza ki a hang nyelvét: nélküle a DCP-o-matic angolnak (en-US) jelölné a hangot.

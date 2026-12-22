@@ -34,7 +34,7 @@ printf 'HOME=%s\nTMPDIR=%s\nPWD=%s\n' "$HOME" "$TMPDIR" "$PWD" > '{dd}/env'
 env | cut -d= -f1 | sort > '{dd}/envnames'
 out=""; prev=""
 for a in "$@"; do if [ "$prev" = "--output" ]; then out="$a"; fi; prev="$a"; done
-mkdir -p "$out" && echo '<Metadata/>' > "$out/metadata.xml"
+mkdir -p "$out" && echo '<?xml version="1.0" encoding="UTF-8"?><Metadata><Version>39</Version><NameLanguage>en-US</NameLanguage><AudioLanguage>en-US</AudioLanguage><Playlist><Content><Text><Use>1</Use><Language>en-US</Language></Text></Content></Playlist></Metadata>' > "$out/metadata.xml"
 {create_tail}"#
         ),
     );
@@ -57,6 +57,7 @@ mkdir -p "$film/Test_TST-1_F_51_2K_20261113_SMPTE_OV" && touch "$film/Test_TST-1
 fn request(d: &Path) -> DcpRequest {
     let mut r = DcpRequest::new(vec![Content::new(d.join("master.mov"))], d.join("film"), "Test");
     r.config_dir = Some(d.join("config"));
+    r.audio_language = Some("hu-HU".into());
     r
 }
 
@@ -507,4 +508,88 @@ fn guessed_frame_rate_follows_dcpomatic() {
     for broken in [0.0, -1.0, f64::NAN, f64::INFINITY] {
         assert_eq!(crate::guessed_frame_rate(broken), 24, "{broken}");
     }
+}
+
+/// CFA4-DCPOMATIC-002 K3: the sound and subtitle languages go into the film's metadata.xml between
+/// the two tools, replacing whatever dcpomatic2_create wrote.
+#[test]
+fn languages_are_written_into_the_film() {
+    let d = dir("lang");
+    std::fs::write(d.join("hu.srt"), "1\n00:00:01,000 --> 00:00:02,000\nSzia\n").unwrap();
+    // what the film said when dcpomatic2_cli started
+    let t = tools(&d, "2.18.51", "", &format!("cp \"$film/metadata.xml\" '{}/seen.xml'", d.display()));
+    let mut r = request(&d);
+    r.subtitles = vec![d.join("hu.srt")];
+    t.make_dcp(&r, &Control::new()).unwrap();
+    let seen = std::fs::read_to_string(d.join("seen.xml")).unwrap();
+    assert_eq!(seen.matches("<AudioLanguage>hu-HU</AudioLanguage><NameLanguage>hu-HU</NameLanguage>").count(), 1, "{seen}");
+    assert!(seen.contains("<Text><Use>1</Use><Language>hu-HU</Language></Text>"), "the subtitles default to the sound language: {seen}");
+    assert!(!seen.contains("en-US"), "{seen}");
+    assert!(!d.join("film/.metadata.xml.cfa4").exists(), "no temporary file is left");
+
+    // a subtitle language of its own; without subtitles no <Text> is touched
+    let mut r = request(&d);
+    r.film_dir = d.join("film2");
+    r.subtitles = vec![d.join("hu.srt")];
+    r.audio_language = Some("en-GB".into());
+    r.subtitle_language = Some("hu".into());
+    t.make_dcp(&r, &Control::new()).unwrap();
+    let seen = std::fs::read_to_string(d.join("seen.xml")).unwrap();
+    assert!(seen.contains("<AudioLanguage>en-GB</AudioLanguage>") && seen.contains("<Language>hu</Language></Text>"), "{seen}");
+    let mut r = request(&d);
+    r.film_dir = d.join("film3");
+    t.make_dcp(&r, &Control::new()).unwrap();
+    let seen = std::fs::read_to_string(d.join("seen.xml")).unwrap();
+    assert!(seen.contains("<Language>en-US</Language></Text>"), "no subtitles: the text content is left as it was: {seen}");
+}
+
+#[test]
+fn a_missing_or_malformed_language_is_refused_before_anything_runs() {
+    let d = dir("lang-bad");
+    let t = tools(&d, "2.18.51", "", "");
+    for (audio, subtitle, want) in [
+        (None, None, "sound language"),
+        (Some("  "), None, "sound language"),
+        (Some("hungarian"), None, "audioLanguage"),
+        (Some("hu-HU"), Some("hu_HU"), "subtitleLanguage"),
+        (Some("hu-HU<x>"), None, "audioLanguage"),
+    ] {
+        let mut r = request(&d);
+        r.audio_language = audio.map(str::to_string);
+        r.subtitle_language = subtitle.map(str::to_string);
+        let e = t.make_dcp(&r, &Control::new()).unwrap_err();
+        assert!(matches!(e, DcpomaticError::Invalid(ref m) if m.contains(want)), "{audio:?} {subtitle:?}: {e}");
+    }
+    assert!(!d.join("create.args").exists(), "nothing ran");
+}
+
+#[test]
+fn the_language_patch_keeps_closed_caption_tracks_and_permissions() {
+    use crate::metadata::with_languages;
+    assert_eq!(
+        with_languages("<Metadata/>", "hu-HU", None).unwrap(),
+        "<Metadata><AudioLanguage>hu-HU</AudioLanguage><NameLanguage>hu-HU</NameLanguage></Metadata>"
+    );
+    let x = with_languages("<Metadata v=\"1\"><AudioLanguageX/><Text><DCPTrack><Name>CC</Name><Language>de-DE</Language></DCPTrack><Language additional=\"0\">fr</Language></Text></Metadata>", "hu-HU", Some("hu-HU")).unwrap();
+    assert_eq!(
+        x,
+        "<Metadata v=\"1\"><AudioLanguage>hu-HU</AudioLanguage><NameLanguage>hu-HU</NameLanguage><AudioLanguageX/><Text><DCPTrack><Name>CC</Name><Language>de-DE</Language></DCPTrack><Language>hu-HU</Language></Text></Metadata>"
+    );
+    assert!(with_languages("<Metadata><Playlist/></Metadata>", "hu-HU", Some("hu-HU")).unwrap_err().contains("no <Text>"));
+    assert!(with_languages("<Film/>", "hu-HU", None).unwrap_err().contains("<Metadata>"));
+    assert!(with_languages("<Metadata/>", "x", None).is_err());
+
+    // an encrypted film's metadata.xml (the content keys) stays readable by its owner only
+    use std::os::unix::fs::PermissionsExt as _;
+    let d = dir("lang-mode");
+    std::fs::create_dir_all(d.join("film")).unwrap();
+    std::fs::write(d.join("film/metadata.xml"), "<Metadata><Encrypted>1</Encrypted></Metadata>").unwrap();
+    std::fs::set_permissions(d.join("film/metadata.xml"), std::fs::Permissions::from_mode(0o600)).unwrap();
+    crate::metadata::set_languages(&d.join("film"), "hu-HU", None).unwrap();
+    let m = std::fs::metadata(d.join("film/metadata.xml")).unwrap();
+    assert_eq!(m.permissions().mode() & 0o777, 0o600);
+    assert_eq!(
+        std::fs::read_to_string(d.join("film/metadata.xml")).unwrap(),
+        "<Metadata><AudioLanguage>hu-HU</AudioLanguage><NameLanguage>hu-HU</NameLanguage><Encrypted>1</Encrypted></Metadata>"
+    );
 }

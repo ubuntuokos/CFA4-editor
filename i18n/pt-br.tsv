@@ -6357,3 +6357,9 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	O DCP-o-matic precisa do idioma do pacote: sem ele, o som seria marcado como inglês (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obrigatório (tag RFC 5646, p. ex. pt-BR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Como o som (tag RFC 5646, p. ex. pt-BR)
+	Sound language	Idioma do som
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Escolha o idioma do som: sem ele, o DCP-o-matic marcaria o som como inglês (en-US).

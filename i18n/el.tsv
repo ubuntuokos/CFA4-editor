@@ -6349,3 +6349,9 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	Το DCP-o-matic χρειάζεται τη γλώσσα του πακέτου: χωρίς αυτήν ο ήχος θα σημειωνόταν ως αγγλικός (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Υποχρεωτικό (ετικέτα RFC 5646, π.χ. el-GR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Όπως ο ήχος (ετικέτα RFC 5646, π.χ. el-GR)
+	Sound language	Γλώσσα ήχου
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).

@@ -6330,3 +6330,9 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic нужен язык пакета: без него звук был бы отмечен как английский (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Обязательно (тег RFC 5646, напр. ru-RU)
+	As the sound (RFC 5646 tag, e.g. en-US)	Как у звука (тег RFC 5646, напр. ru-RU)
+	Sound language	Язык звука
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Выберите язык звука: без него DCP-o-matic отметит звук как английский (en-US).
