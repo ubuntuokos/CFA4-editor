@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import copy
 import json
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -13,8 +15,9 @@ from cfa4_qt import drawing_tablet_catalog as cat
 SCHEMA = cat.DATA_DIR / "catalog.schema.json"
 
 
-def _data() -> dict:
-    return json.loads(cat.CATALOG_PATH.read_text(encoding="utf-8"))
+def _data() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(cat.CATALOG_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 def test_shipped_catalog_is_valid_and_not_a_support_list() -> None:
@@ -59,7 +62,7 @@ def test_json_schema_agrees_when_jsonschema_is_installed() -> None:
     lambda d: d.update(entries=[None]),
     lambda d: d.update(entries=[{}] * 501),
 ])
-def test_hostile_catalog_is_rejected_with_an_error_not_a_crash(mutate) -> None:
+def test_hostile_catalog_is_rejected_with_an_error_not_a_crash(mutate: Callable[[dict[str, Any]], object]) -> None:
     d = _data()
     mutate(d)
     with pytest.raises(cat.CatalogError):
@@ -67,7 +70,7 @@ def test_hostile_catalog_is_rejected_with_an_error_not_a_crash(mutate) -> None:
 
 
 @pytest.mark.parametrize("value", [None, 1, "x", [], float("nan")])
-def test_non_object_top_level_is_rejected(value) -> None:
+def test_non_object_top_level_is_rejected(value: object) -> None:
     with pytest.raises(cat.CatalogError):
         cat.validate(value)
 
