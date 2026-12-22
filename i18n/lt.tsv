@@ -6350,3 +6350,29 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Object Tracking and Control	Objektų sekimas ir valdymas
+	Camera Tracking	Kameros sekimas
+	Camera Marks	Kameros žymės
+	Camera Tools	Kameros įrankiai
+	Object Tracking and Control…	Objektų sekimas ir valdymas…
+	Camera Tracking…	Kameros sekimas…
+	Camera Marks…	Kameros žymės…
+	Tracking boxes	Sekimo langeliai
+	Track list	Sekimo sąrašas
+	Script	Skriptas
+	Output log	Išvesties žurnalas
+	Clip or image sequence	Klipas arba vaizdų seka
+	Motion type	Judėjimo tipas
+	Calibration pattern	Kalibravimo šablonas
+	Metrics	Rodikliai
+	Plan View	Plano vaizdas
+	Inventory	Inventorius
+	Viewfinder	Vaizdo ieškiklis
+	Shot list	Kadrų sąrašas
+	Checks	Patikros
+	Units	Vienetai
+	Metres	Metrai
+	Feet	Pėdos
+	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
+	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.

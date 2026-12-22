@@ -24,6 +24,8 @@ repository = "https://github.com/ubuntuokos/CFA4-editor"
 [workspace.dependencies]
 # internal
 cfa4-time = { path = "crates/time" }
+cfa4-camera-core = { path = "crates/camera-core" }
+cfa4-camera-apps = { path = "crates/camera-apps" }
 cfa4-tlx = { path = "crates/tlx" }
 cfa4-route = { path = "crates/route" }
 cfa4-tasks = { path = "crates/tasks" }

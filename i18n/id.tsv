@@ -6355,3 +6355,29 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Object Tracking and Control	Pelacakan dan kontrol objek
+	Camera Tracking	Pelacakan kamera
+	Camera Marks	Tanda kamera
+	Camera Tools	Alat kamera
+	Object Tracking and Control…	Pelacakan dan kontrol objek…
+	Camera Tracking…	Pelacakan kamera…
+	Camera Marks…	Tanda kamera…
+	Tracking boxes	Kotak pelacakan
+	Track list	Daftar jejak
+	Script	Skrip
+	Output log	Log keluaran
+	Clip or image sequence	Klip atau urutan gambar
+	Motion type	Jenis gerakan
+	Calibration pattern	Pola kalibrasi
+	Metrics	Metrik
+	Plan View	Tampak denah
+	Inventory	Inventaris
+	Viewfinder	Jendela bidik
+	Shot list	Daftar shot
+	Checks	Pemeriksaan
+	Units	Satuan
+	Metres	Meter
+	Feet	Kaki
+	This panel is a skeleton. Tracking starts in a later phase.	Panel ini masih kerangka. Pelacakan dimulai pada fase berikutnya.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Panel ini masih kerangka. Penyelesaian menunggu pelacakan dan rekonstruksi.
+	This panel is a skeleton. Plan tools start in a later phase.	Panel ini masih kerangka. Alat denah dimulai pada fase berikutnya.

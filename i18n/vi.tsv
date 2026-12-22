@@ -6347,3 +6347,29 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Object Tracking and Control	Theo dõi và điều khiển đối tượng
+	Camera Tracking	Theo dõi máy quay
+	Camera Marks	Đánh dấu máy quay
+	Camera Tools	Công cụ máy quay
+	Object Tracking and Control…	Theo dõi và điều khiển đối tượng…
+	Camera Tracking…	Theo dõi máy quay…
+	Camera Marks…	Đánh dấu máy quay…
+	Tracking boxes	Hộp theo dõi
+	Track list	Danh sách theo dõi
+	Script	Tập lệnh
+	Output log	Nhật ký đầu ra
+	Clip or image sequence	Clip hoặc chuỗi ảnh
+	Motion type	Loại chuyển động
+	Calibration pattern	Mẫu hiệu chuẩn
+	Metrics	Số đo
+	Plan View	Mặt bằng
+	Inventory	Danh mục
+	Viewfinder	Ống ngắm
+	Shot list	Danh sách cảnh
+	Checks	Kiểm tra
+	Units	Đơn vị
+	Metres	Mét
+	Feet	Feet
+	This panel is a skeleton. Tracking starts in a later phase.	Bảng này mới là khung. Việc theo dõi bắt đầu ở giai đoạn sau.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Bảng này mới là khung. Việc giải chờ theo dõi và tái tạo.
+	This panel is a skeleton. Plan tools start in a later phase.	Bảng này mới là khung. Công cụ mặt bằng bắt đầu ở giai đoạn sau.

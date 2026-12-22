@@ -6349,3 +6349,29 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	Object Tracking and Control	Praćenje i upravljanje objektima
+	Camera Tracking	Praćenje kamere
+	Camera Marks	Oznake kamere
+	Camera Tools	Alati kamere
+	Object Tracking and Control…	Praćenje i upravljanje objektima…
+	Camera Tracking…	Praćenje kamere…
+	Camera Marks…	Oznake kamere…
+	Tracking boxes	Okviri praćenja
+	Track list	Lista praćenja
+	Script	Skripta
+	Output log	Izlazni dnevnik
+	Clip or image sequence	Klip ili niz slika
+	Motion type	Vrsta kretanja
+	Calibration pattern	Kalibracioni uzorak
+	Metrics	Metrike
+	Plan View	Pogled osnove
+	Inventory	Inventar
+	Viewfinder	Tražilo
+	Shot list	Lista kadrova
+	Checks	Provere
+	Units	Jedinice
+	Metres	Metri
+	Feet	Stope
+	This panel is a skeleton. Tracking starts in a later phase.	Ovaj panel je kostur. Praćenje počinje u kasnijoj fazi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ovaj panel je kostur. Rešavanje čeka praćenje i rekonstrukciju.
+	This panel is a skeleton. Plan tools start in a later phase.	Ovaj panel je kostur. Alati plana počinju u kasnijoj fazi.
