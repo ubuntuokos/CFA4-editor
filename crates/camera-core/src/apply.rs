@@ -1,4 +1,4 @@
-//! Fill Camera Entity Tracking / Calibration from F2 results, with rerun versioning.
+//! Fill Camera Entity Tracking / Calibration / Reconstruction from F2/F3 results.
 
 use crate::CameraError;
 use crate::calib::CalibResult;
@@ -47,6 +47,17 @@ pub fn apply_tracking(entity: &mut CameraEntity, runs: &[TrackRun], at: Tick) ->
 /// Rerun: previous derived results stay in provenance; revision increases again.
 pub fn rerun_tracking(entity: &mut CameraEntity, runs: &[TrackRun], at: Tick) -> Result<(), CameraError> {
     apply_tracking(entity, runs, at)
+}
+
+/// Apply a sparse reconstruction. Original `provenance.source` is kept.
+pub fn apply_sfm(
+    entity: &mut CameraEntity,
+    result: &crate::sfm::SfmResult,
+    at: Tick,
+    start: Tick,
+    frame_ticks: i64,
+) -> Result<Vec<crate::sfm::Scene3dCameraSample>, CameraError> {
+    crate::sfm::apply_reconstruction(entity, result, at, start, frame_ticks)
 }
 
 pub fn method_name(m: CalibrationMethod) -> &'static str {

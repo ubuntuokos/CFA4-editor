@@ -1,4 +1,4 @@
-//! F1 trait implementations for F2 calibration and tracking.
+//! F1 trait implementations for F2 calibration and tracking and F3 reconstruction.
 
 use crate::apriltag::detect_tags;
 use crate::board::BoardSpec;
@@ -6,8 +6,12 @@ use crate::calib::{calibrate_apriltag, calibrate_charuco, calibrate_checkerboard
 use crate::image::GrayImage;
 use crate::pinhole::IntrinsicsK;
 use crate::pnp::solve_pnp_planar;
+use crate::sfm::reconstruct_from_tracks;
+use crate::tracking::TrackRun;
 use crate::tracking::{PatchTracker, PointTrackBackend, run_point_tracks};
-use crate::traits::{CalibError, CalibInput, CalibOutput, Calibrator, TrackError, TrackInput, TrackOutput, Tracker};
+use crate::traits::{
+    CalibError, CalibInput, CalibOutput, Calibrator, ReconError, ReconInput, ReconOutput, Reconstructor, TrackError, TrackInput, TrackOutput, Tracker,
+};
 
 /// In-memory calibration that does not read paths (paths stay with the engine).
 pub struct MemoryCalibrator {
@@ -95,6 +99,30 @@ impl Tracker for BackendTracker<'_> {
 
 pub fn default_backend() -> PatchTracker {
     PatchTracker::default()
+}
+
+/// In-process sparse SfM reconstructor. Path loading stays with the engine.
+pub struct SparseReconstructor {
+    pub k: IntrinsicsK,
+    pub tracks: Vec<TrackRun>,
+    pub n_views: usize,
+}
+
+impl Reconstructor for SparseReconstructor {
+    fn name(&self) -> &str {
+        "cfa4-sparse-sfm"
+    }
+
+    fn reconstruct(&self, input: &ReconInput) -> Result<ReconOutput, ReconError> {
+        if self.tracks.is_empty() && input.images.is_empty() {
+            return Err(ReconError::Failed("empty reconstruction input".into()));
+        }
+        if self.tracks.is_empty() {
+            return Err(ReconError::Failed("path loading is an engine responsibility; supply F2 tracks".into()));
+        }
+        let result = reconstruct_from_tracks(&self.k, &self.tracks, self.n_views).map_err(|e| ReconError::Failed(e.to_string()))?;
+        Ok(ReconOutput { point_count: result.points.len() as u64 })
+    }
 }
 
 /// Pose of the first detected tag, if K is known.
