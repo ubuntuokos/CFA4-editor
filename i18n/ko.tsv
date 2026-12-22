@@ -6341,3 +6341,6 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	External source: {summary}	외부 소스: {summary}
+	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
+	{provider}, revision {revision}	{provider}, 리비전 {revision}

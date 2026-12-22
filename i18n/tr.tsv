@@ -6348,3 +6348,6 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	External source: {summary}	Harici kaynak: {summary}
+	{provider}, revision {revision}, {file}	{provider}, sürüm {revision}, {file}
+	{provider}, revision {revision}	{provider}, sürüm {revision}

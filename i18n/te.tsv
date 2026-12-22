@@ -6310,3 +6310,6 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	External source: {summary}	బాహ్య మూలం: {summary}
+	{provider}, revision {revision}, {file}	{provider}, సవరణ {revision}, {file}
+	{provider}, revision {revision}	{provider}, సవరణ {revision}

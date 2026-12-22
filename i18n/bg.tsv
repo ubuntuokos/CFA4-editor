@@ -6350,3 +6350,6 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	External source: {summary}	Външен източник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}

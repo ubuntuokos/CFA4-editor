@@ -6346,3 +6346,6 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	External source: {summary}	外部來源：{summary}
+	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
+	{provider}, revision {revision}	{provider}，修訂版 {revision}

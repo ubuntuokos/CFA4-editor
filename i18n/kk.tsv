@@ -6349,3 +6349,6 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	External source: {summary}	Сыртқы дереккөз: {summary}
+	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
+	{provider}, revision {revision}	{provider}, нұсқа {revision}

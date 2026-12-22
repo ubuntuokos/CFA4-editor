@@ -6356,3 +6356,6 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	External source: {summary}	外部ソース: {summary}
+	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
+	{provider}, revision {revision}	{provider}、リビジョン {revision}

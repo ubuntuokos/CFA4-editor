@@ -6349,3 +6349,6 @@ export.summary	Low	niska
 	Tip	Savjet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trokuta, putanja {route}
 	{n} plans	{n} planova
+	External source: {summary}	Vanjski izvor: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}
