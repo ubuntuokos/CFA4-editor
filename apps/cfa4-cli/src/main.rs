@@ -41,6 +41,7 @@ mod media_ops;
 mod probe;
 mod qc;
 mod serve;
+mod serve_account;
 mod serve_graphics;
 mod serve_keyimg;
 mod serve_keyring;

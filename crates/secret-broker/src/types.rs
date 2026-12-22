@@ -169,7 +169,7 @@ pub fn validate_meta_fields(provider: Option<&str>, label: Option<&str>) -> Resu
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ClientRole {
-    /// GUI / engine metadata-only client: may call only status, list_meta, audit_log.
+    /// GUI / engine metadata-only client: may call only status, list_meta, audit_log, and lock.
     Metadata,
     /// Allowlisted helper binary verified by SO_PEERCRED UID + /proc/<pid>/exe SHA-256.
     Helper,

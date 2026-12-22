@@ -315,3 +315,20 @@ project, built from the project model and changing nothing. Findings carry `sect
 `unknownEffect`, `pastMediaEnd`, `unusedMedia`) and `performance` (`noProxy` for 4K media without a proxy,
 `heavyClip`). The result also has `counts` per kind, per-sequence `sequences` statistics and `ok`, which is false
 when media is missing or the integrity section finds damage (unused media is advice only).
+
+### Accounts and Secret Broker (metadata-only)
+
+Linux-only control-protocol namespace backed by `cfa4-secret-broker` (CFA4-ACCOUNT-001 §6, D-SB1, D-SB4, D-5).
+The engine (`cfa4-cli`) connects strictly as `ClientRole::Metadata` over the broker's `0600` Unix-domain socket
+(`$CFA4_SECRET_BROKER_SOCKET` or `$XDG_RUNTIME_DIR/cfa4/secret-broker.sock`) and **never** receives, requests,
+or forwards any raw secret value (token or passphrase). When the broker is unavailable, every command returns
+deterministic `"code": "no_secret_store"` metadata with no fallback secret store (D-5).
+
+- `account.status` `{}` — broker and vault state:
+  `{"available": bool, "code": "ok"|"no_secret_store"|..., "unlocked": bool, "locked": bool, "vaultExists": bool, "entryCount": n|null, "idleLockSecs": n|null, "backend": "cfa4-secret-broker", "role": "metadata"|"helper"|null, "hardeningAvailable": bool, "error"?: string}`.
+- `account.list` `{}` — stored account/secret metadata list (0 secret values):
+  `{"available": bool, "code": "ok"|"vault_locked"|"no_secret_store"|..., "items": [{"id", "provider", "label", "version", "scopes", "createdAt", "updatedAt", "expiresAt"}], "error"?: string}`.
+- `account.audit` `{"limit"?: n=100}` (clamped `1..=1024`) — recent value-less audit log records:
+  `{"available": bool, "code": "ok"|"no_secret_store"|..., "entries": [{"timestamp", "op", "key", "callerPid", "callerUid", "callerExeSha256", "outcome", "detail"}], "error"?: string}`.
+- `account.lock` `{}` — immediately lock the broker vault and zeroize decrypted memory:
+  `{"available": bool, "code": "ok"|"no_secret_store"|..., "locked": true, "error"?: string}`.

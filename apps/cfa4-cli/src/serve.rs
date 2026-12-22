@@ -1122,6 +1122,11 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // the backends' come from `media.backends`, the editor adds its own
         "app.versions" => Reply::ok(id, json!({"engine": env!("CARGO_PKG_VERSION"), "program": "cfa4-cli"})),
         // Settings ▸ Hardware & Devices ▸ System Settings (root) (CFA4-SETTINGS-HW-003 R2, ADR-0018)
+        // Secret Broker metadata-only IPCs (CFA4-ACCOUNT-001 §6, D-SB1, D-SB4, D-5)
+        "account.status" => Reply::ok(id, crate::serve_account::status(&params)),
+        "account.list" => Reply::ok(id, crate::serve_account::list(&params)),
+        "account.audit" => Reply::ok(id, crate::serve_account::audit(&params)),
+        "account.lock" => Reply::ok(id, crate::serve_account::lock(&params)),
         "system.components" => Reply::ok(id, crate::serve_system::components(&params)),
         "system.plan" => match crate::serve_system::plan(&params) {
             Ok(v) => Reply::ok(id, v),

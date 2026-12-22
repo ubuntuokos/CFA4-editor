@@ -41,6 +41,7 @@ cfa4-time = { workspace = true }
 cfa4-gpu = { workspace = true }
 cfa4-media = { workspace = true }
 cfa4-crypt = { workspace = true }
+cfa4-secret-broker = { workspace = true }
 zeroize = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-hrtf = { workspace = true }

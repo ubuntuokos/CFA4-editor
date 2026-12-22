@@ -13,6 +13,7 @@ fn request(dir: &Path) -> Request {
         allowed_hosts: None,
         kind: Kind::Download,
         url: None,
+        auth: None,
     }
 }
 
@@ -51,7 +52,7 @@ fn events_are_one_json_line_each() {
     assert_eq!(serde_json::from_str::<Event>(&e.to_line()).unwrap(), e);
     assert_eq!(Event::Done.to_line(), r#"{"event":"done"}"#);
     assert_eq!(Event::Checking { file: "a.bin".into() }.to_line(), r#"{"event":"checking","file":"a.bin"}"#);
-    assert_eq!(serde_json::from_str::<Event>(r#"{"event":"error","message":"x"}"#).unwrap(), Event::Error { message: "x".into() });
+    assert_eq!(serde_json::from_str::<Event>(r#"{"event":"error","message":"x"}"#).unwrap(), Event::Error { message: "x".into(), code: None });
 }
 
 /// The stand-in downloaders run as `/bin/sh <script>`: executing a script just written can fail with
@@ -329,6 +330,7 @@ fn ask(kind: Kind, dir: &Path) -> Request {
         dir: dir.to_path_buf(),
         files: vec![],
         allowed_hosts: Some(vec!["example.org".into()]),
+        auth: None,
     }
 }
 
@@ -391,4 +393,28 @@ fn query_reports_errors_and_missing_answers_and_stops_a_silent_process() {
     assert!(started.elapsed() < Duration::from_secs(10));
     // a download request is no query
     assert!(matches!(query(Path::new(SH_PATH), &[], &request(t.path())), Err(FetchError::Invalid(_))));
+}
+
+#[test]
+fn auth_lease_validation_and_structured_error_codes() {
+    let mut r = request(Path::new("/data/models/test"));
+    r.auth = Some(AuthLease { secret_key: "provider/hf/token".into(), header: "Authorization".into(), prefix: Some("Bearer ".into()) });
+    assert_eq!(r.validate(), Ok(()));
+
+    let mut bad_key = r.clone();
+    bad_key.auth = Some(AuthLease { secret_key: "../bad".into(), header: "Authorization".into(), prefix: None });
+    assert!(bad_key.validate().unwrap_err().contains("auth.secret_key"));
+
+    let mut bad_header = r.clone();
+    bad_header.auth = Some(AuthLease { secret_key: "provider/hf/token".into(), header: "Bad Header\r\n".into(), prefix: None });
+    assert!(bad_header.validate().unwrap_err().contains("auth.header"));
+
+    let mut bad_prefix = r.clone();
+    bad_prefix.auth = Some(AuthLease { secret_key: "provider/hf/token".into(), header: "Authorization".into(), prefix: Some("Bearer\n".into()) });
+    assert!(bad_prefix.validate().unwrap_err().contains("auth.prefix"));
+
+    let ev: Event = serde_json::from_str(r#"{"event":"error","code":"no_secret_store","message":"broker missing"}"#).unwrap();
+    assert_eq!(ev, Event::Error { message: "broker missing".into(), code: Some("no_secret_store".into()) });
+    assert!(matches!(fetch_error_from_event(Some("no_secret_store".into()), "x".into()), FetchError::NoSecretStore(_)));
+    assert!(matches!(fetch_error_from_event(Some("vault_locked".into()), "x".into()), FetchError::VaultLocked(_)));
 }

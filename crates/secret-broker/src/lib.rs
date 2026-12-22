@@ -28,7 +28,7 @@ pub use auth::{
     AllowedHelper, AlwaysDenyAuthorizer, AuthRequest, Authorizer, DEFAULT_POLKIT_ACTION_ID, PassphraseAuthorizer, PeerPolicy, PolkitAuthorizer,
     PolkitOrPassphraseAuthorizer, WriteOp, current_exe_sha256, identify_peer, sha256_file,
 };
-pub use client::BrokerClient;
+pub use client::{BrokerClient, SOCKET_ENV, default_socket_path};
 pub use error::{BrokerError, ErrorCode, Result};
 pub use hardening::{HardeningReport, harden_process};
 pub use protocol::{BrokerStatus, Request, Response, ResponseData};
