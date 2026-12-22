@@ -6310,3 +6310,24 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	CPU only	CPU మాత్రమే
+	Could not read the routes: {error}	రూట్‌లను చదవడం సాధ్యం కాలేదు: {error}
+	H.264 encoding	H.264 ఎన్‌కోడింగ్
+	H.265 (HEVC) encoding	H.265 (HEVC) ఎన్‌కోడింగ్
+	Left out	విడిచిపెట్టబడింది
+	Media import fallback	మీడియా దిగుమతికి ప్రత్యామ్నాయం
+	No routing decision has been made yet. Open or export a project, then detect again.	రూట్‌పై ఇంకా ఎలాంటి నిర్ణయం తీసుకోలేదు. ప్రాజెక్ట్‌ను తెరవండి లేదా ఎగుమతి చేయండి, ఆపై మళ్లీ గుర్తించండి.
+	Preview and compositing	ప్రివ్యూ మరియు కంపోజిటింగ్
+	Reading the routes…	రూట్‌లను చదువుతోంది…
+	Routes	రూట్‌లు
+	Routes…	రూట్‌లు…
+	Runs on	ఇక్కడ నడుస్తుంది
+	Speech recognition	ప్రసంగ గుర్తింపు
+	Speech synthesis	ప్రసంగ సంశ్లేషణ
+	Then (fallback)	ఆ తర్వాత (ప్రత్యామ్నాయం)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	ప్రతి పనిని ఏ బ్యాకెండ్ మరియు ఏ పరికరం నడుపుతుందో, CFA4 వాటిని ప్రయత్నించే క్రమంలో, మిగతావి ఎందుకు విడిచిపెట్టబడ్డాయో చూపుతుంది. చదవడానికి మాత్రమే. ఏ యాక్సిలరేటర్ తీసుకోలేనప్పుడు ప్రతి పని CPUలో కూడా నడుస్తుంది.
+	declined by the backend	బ్యాకెండ్ తిరస్కరించింది
+	experimental	ప్రయోగాత్మకం
+	not enough free video memory ({free} MB free, {needed} MB needed)	తగినంత ఖాళీ వీడియో మెమరీ లేదు ({free} MB ఖాళీ, {needed} MB అవసరం)
+	nothing available	ఏదీ అందుబాటులో లేదు
+	unknown reason	తెలియని కారణం

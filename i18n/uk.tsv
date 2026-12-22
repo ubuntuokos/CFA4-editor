@@ -6330,3 +6330,24 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	CPU only	лише CPU
+	Could not read the routes: {error}	Не вдалося прочитати маршрути: {error}
+	H.264 encoding	Кодування H.264
+	H.265 (HEVC) encoding	Кодування H.265 (HEVC)
+	Left out	Пропущено
+	Media import fallback	Запасний варіант під час імпорту медіа
+	No routing decision has been made yet. Open or export a project, then detect again.	Рішення щодо маршруту ще не ухвалено. Відкрийте або експортуйте проєкт, а потім виявіть знову.
+	Preview and compositing	Перегляд і композитинг
+	Reading the routes…	Читання маршрутів…
+	Routes	Маршрути
+	Routes…	Маршрути…
+	Runs on	Виконується на
+	Speech recognition	Розпізнавання мовлення
+	Speech synthesis	Синтез мовлення
+	Then (fallback)	Потім (запасний варіант)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Який бекенд і який пристрій виконує кожне завдання, у порядку, в якому CFA4 їх пробує, і чому решту пропущено. Лише читання. Кожне завдання виконується й на CPU, коли жоден прискорювач не може його взяти.
+	declined by the backend	відхилено бекендом
+	experimental	експериментально
+	not enough free video memory ({free} MB free, {needed} MB needed)	недостатньо вільної відеопам’яті (вільно {free} МБ, потрібно {needed} МБ)
+	nothing available	нічого не доступно
+	unknown reason	причина невідома

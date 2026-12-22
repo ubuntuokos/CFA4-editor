@@ -108,7 +108,20 @@ def is_name_only(text: str) -> bool:
     return all(not w or w in NAMES or w.isdigit() or not any(c.isalpha() for c in w) for w in words)
 
 
-def key_problems(keys: Iterable[str], catalogs: Mapping[str, Mapping[str, str]]) -> list[str]:
+def same_as_source_ok() -> set[tuple[str, str]]:
+    """``(code, source)`` pairs whose translation is genuinely the English word (cognates)."""
+    path = REQUIRED / "same-as-source.tsv"
+    pairs: set[tuple[str, str]] = set()
+    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
+        parts = line.split("\t")
+        if len(parts) == 2 and not line.startswith("#"):
+            pairs.add((parts[0], unescape(parts[1])))
+    return pairs
+
+
+def key_problems(
+    keys: Iterable[str], catalogs: Mapping[str, Mapping[str, str]], same_ok: frozenset[tuple[str, str]] = frozenset()
+) -> list[str]:
     """Human-readable problems of ``keys`` against ``catalogs`` (language code -> source -> translation)."""
     problems: list[str] = []
     for key in keys:
@@ -121,7 +134,7 @@ def key_problems(keys: Iterable[str], catalogs: Mapping[str, Mapping[str, str]])
                 continue
             if sorted(PLACEHOLDER.findall(tr)) != sorted(PLACEHOLDER.findall(key)):
                 problems.append(f"{code}: placeholders differ: {key!r}")
-            if tr == key and not is_name_only(key):
+            if tr == key and not is_name_only(key) and (code, key) not in same_ok:
                 problems.append(f"{code}: translation is the English source: {key!r}")
         lowered = key.lower()
         if any(us in lowered for us in BRITISH) and key not in catalogs.get("en-gb", {}):
@@ -141,7 +154,11 @@ def all_qt_literals() -> set[str]:
             if isinstance(node, ast.Call) and node.args:
                 fn = node.func
                 name = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else None)
-                if name in ("tr", "fmt", "N_") and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                if (
+                    name in ("tr", "fmt", "N_")
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[0].value, str)
+                ):
                     found.add(node.args[0].value)
     return found
 
@@ -207,7 +224,7 @@ def test_the_full_catalog_list_is_the_thirty_two_languages() -> None:
 def test_every_required_key_is_in_every_full_catalog() -> None:
     keys = read_keys(REQUIRED.glob("*.keys"))
     catalogs = {code: plain_catalog(code) for code in [*FULL, "en-gb"]}
-    problems = key_problems(keys, catalogs)
+    problems = key_problems(keys, catalogs, frozenset(same_as_source_ok()))
     assert not problems, "\n".join(problems[:60])
 
 

@@ -6349,3 +6349,24 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	CPU only	vain suoritin
+	Could not read the routes: {error}	Reittejä ei voitu lukea: {error}
+	H.264 encoding	H.264-koodaus
+	H.265 (HEVC) encoding	H.265-koodaus (HEVC)
+	Left out	Ohitettu
+	Media import fallback	Median tuonnin varavaihtoehto
+	No routing decision has been made yet. Open or export a project, then detect again.	Reitistä ei ole vielä tehty päätöstä. Avaa tai vie projekti ja tunnista sitten uudelleen.
+	Preview and compositing	Esikatselu ja yhdistäminen
+	Reading the routes…	Luetaan reittejä…
+	Routes	Reitit
+	Routes…	Reitit…
+	Runs on	Suoritetaan laitteella
+	Speech recognition	Puheentunnistus
+	Speech synthesis	Puhesynteesi
+	Then (fallback)	Sen jälkeen (varavaihtoehto)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Mikä taustajärjestelmä ja laite suorittaa kunkin työn siinä järjestyksessä, jossa CFA4 niitä kokeilee, ja miksi muut ohitettiin. Vain luku. Jokainen työ suoritetaan myös suorittimella, kun mikään kiihdytin ei voi ottaa sitä.
+	declined by the backend	taustajärjestelmä hylkäsi
+	experimental	kokeellinen
+	not enough free video memory ({free} MB free, {needed} MB needed)	videomuistia ei ole tarpeeksi vapaana ({free} Mt vapaana, {needed} Mt tarvitaan)
+	nothing available	ei mitään käytettävissä
+	unknown reason	tuntematon syy

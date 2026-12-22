@@ -6350,3 +6350,24 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	CPU only	само процесор
+	Could not read the routes: {error}	Маршрутите не можаха да се прочетат: {error}
+	H.264 encoding	H.264 кодиране
+	H.265 (HEVC) encoding	H.265 (HEVC) кодиране
+	Left out	Пропуснато
+	Media import fallback	Резервен вариант при внос на медия
+	No routing decision has been made yet. Open or export a project, then detect again.	Все още не е взето решение за маршрут. Отворете или експортирайте проект и след това откройте отново.
+	Preview and compositing	Визуализация и композиране
+	Reading the routes…	Маршрутите се четат…
+	Routes	Маршрути
+	Routes…	Маршрути…
+	Runs on	Изпълнява се на
+	Speech recognition	Разпознаване на реч
+	Speech synthesis	Синтез на реч
+	Then (fallback)	След това (резервен вариант)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Кой бекенд и устройство изпълнява всяка задача, в реда, в който CFA4 ги опитва, и защо останалите са пропуснати. Само за четене. Всяка задача се изпълнява и на процесора, когато никой ускорител не може да я поеме.
+	declined by the backend	отхвърлено от бекенда
+	experimental	експериментално
+	not enough free video memory ({free} MB free, {needed} MB needed)	няма достатъчно свободна видеопамет ({free} MB свободни, {needed} MB необходими)
+	nothing available	няма нищо налично
+	unknown reason	неизвестна причина

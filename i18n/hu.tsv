@@ -6581,3 +6581,24 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	CPU only	csak processzor
+	Could not read the routes: {error}	Az útvonalakat nem sikerült beolvasni: {error}
+	H.264 encoding	H.264-kódolás
+	H.265 (HEVC) encoding	H.265- (HEVC-) kódolás
+	Left out	Kihagyva
+	Media import fallback	Tartalék megoldás a média importálásakor
+	No routing decision has been made yet. Open or export a project, then detect again.	Még nem született útválasztási döntés. Nyiss meg vagy exportálj egy projektet, majd ismételd meg a felismerést.
+	Preview and compositing	Előnézet és kompozíció
+	Reading the routes…	Az útvonalak beolvasása…
+	Routes	Útvonalak
+	Routes…	Útvonalak…
+	Runs on	Itt fut
+	Speech recognition	Beszédfelismerés
+	Speech synthesis	Beszédszintézis
+	Then (fallback)	Ezután (tartalék)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Melyik háttérmotor és eszköz futtatja az egyes feladatokat, abban a sorrendben, ahogy a CFA4 kipróbálja őket, és miért maradtak ki a többiek. Csak olvasható. Minden feladat a processzoron is fut, ha egyetlen gyorsító sem tudja átvenni.
+	declined by the backend	a háttérmotor elutasította
+	experimental	kísérleti
+	not enough free video memory ({free} MB free, {needed} MB needed)	nincs elég szabad videomemória ({free} MB szabad, {needed} MB szükséges)
+	nothing available	nincs semmi elérhető
+	unknown reason	ismeretlen ok

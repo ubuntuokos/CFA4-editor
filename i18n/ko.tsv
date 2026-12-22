@@ -6341,3 +6341,24 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	CPU only	CPU만
+	Could not read the routes: {error}	경로를 읽을 수 없습니다: {error}
+	H.264 encoding	H.264 인코딩
+	H.265 (HEVC) encoding	H.265(HEVC) 인코딩
+	Left out	제외됨
+	Media import fallback	미디어 가져오기 대체 경로
+	No routing decision has been made yet. Open or export a project, then detect again.	아직 경로가 결정되지 않았습니다. 프로젝트를 열거나 내보낸 다음 다시 감지하세요.
+	Preview and compositing	미리보기 및 합성
+	Reading the routes…	경로를 읽는 중…
+	Routes	경로
+	Routes…	경로…
+	Runs on	실행 위치
+	Speech recognition	음성 인식
+	Speech synthesis	음성 합성
+	Then (fallback)	그다음(대체)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	각 작업을 어떤 백엔드와 장치에서 실행하는지(CFA4가 시도하는 순서대로)와 나머지가 제외된 이유를 보여 줍니다. 읽기 전용입니다. 어떤 가속기도 맡을 수 없으면 모든 작업은 CPU에서도 실행됩니다.
+	declined by the backend	백엔드가 거부함
+	experimental	실험적
+	not enough free video memory ({free} MB free, {needed} MB needed)	여유 비디오 메모리가 부족합니다(여유 {free} MB, 필요 {needed} MB)
+	nothing available	사용 가능한 항목 없음
+	unknown reason	알 수 없는 이유

@@ -6347,3 +6347,24 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	CPU only	jen procesor
+	Could not read the routes: {error}	Trasy se nepodařilo načíst: {error}
+	H.264 encoding	Kódování H.264
+	H.265 (HEVC) encoding	Kódování H.265 (HEVC)
+	Left out	Vynecháno
+	Media import fallback	Záložní řešení při importu médií
+	No routing decision has been made yet. Open or export a project, then detect again.	Zatím nebylo učiněno žádné rozhodnutí o trase. Otevřete nebo exportujte projekt a pak znovu zjistěte.
+	Preview and compositing	Náhled a kompozice
+	Reading the routes…	Načítají se trasy…
+	Routes	Trasy
+	Routes…	Trasy…
+	Runs on	Běží na
+	Speech recognition	Rozpoznávání řeči
+	Speech synthesis	Syntéza řeči
+	Then (fallback)	Poté (záloha)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Který backend a zařízení spouští každou úlohu, v pořadí, v jakém je CFA4 zkouší, a proč byly ostatní vynechány. Jen pro čtení. Každá úloha běží také na procesoru, když ji žádný akcelerátor nepřevezme.
+	declined by the backend	backend odmítl
+	experimental	experimentální
+	not enough free video memory ({free} MB free, {needed} MB needed)	není dost volné paměti videa (volných {free} MB, potřeba {needed} MB)
+	nothing available	nic není k dispozici
+	unknown reason	neznámý důvod

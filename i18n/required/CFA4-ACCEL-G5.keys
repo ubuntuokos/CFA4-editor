@@ -3,3 +3,25 @@
 # here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
 # (owner decision 2026-12-19). Each phase's PR adds its own lines, in the PR that introduces the text;
 # do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+# R1/a: Routes page (Settings > Hardware & Devices > Routes)
+CPU only
+Could not read the routes: {error}
+H.264 encoding
+H.265 (HEVC) encoding
+Left out
+Media import fallback
+No routing decision has been made yet. Open or export a project, then detect again.
+Preview and compositing
+Reading the routes…
+Routes
+Routes…
+Runs on
+Speech recognition
+Speech synthesis
+Then (fallback)
+Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.
+declined by the backend
+experimental
+not enough free video memory ({free} MB free, {needed} MB needed)
+nothing available
+unknown reason

@@ -6354,3 +6354,24 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	CPU only	solo CPU
+	Could not read the routes: {error}	No se pudieron leer las rutas: {error}
+	H.264 encoding	Codificación H.264
+	H.265 (HEVC) encoding	Codificación H.265 (HEVC)
+	Left out	Omitido
+	Media import fallback	Alternativa al importar medios
+	No routing decision has been made yet. Open or export a project, then detect again.	Aún no se ha tomado ninguna decisión de ruta. Abra o exporte un proyecto y vuelva a detectar.
+	Preview and compositing	Vista previa y composición
+	Reading the routes…	Leyendo las rutas…
+	Routes	Rutas
+	Routes…	Rutas…
+	Runs on	Se ejecuta en
+	Speech recognition	Reconocimiento de voz
+	Speech synthesis	Síntesis de voz
+	Then (fallback)	Después (alternativa)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Qué backend y qué dispositivo ejecuta cada tarea, en el orden en que CFA4 los prueba, y por qué se omitieron los demás. Solo lectura. Cada tarea también se ejecuta en la CPU cuando ningún acelerador puede asumirla.
+	declined by the backend	rechazado por el backend
+	experimental	experimental
+	not enough free video memory ({free} MB free, {needed} MB needed)	no hay suficiente memoria de vídeo libre ({free} MB libres, {needed} MB necesarios)
+	nothing available	nada disponible
+	unknown reason	motivo desconocido

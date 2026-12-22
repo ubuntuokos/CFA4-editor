@@ -6347,3 +6347,24 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	CPU only	alleen cpu
+	Could not read the routes: {error}	De routes konden niet worden gelezen: {error}
+	H.264 encoding	H.264-codering
+	H.265 (HEVC) encoding	H.265-codering (HEVC)
+	Left out	Overgeslagen
+	Media import fallback	Terugvaloptie bij media-import
+	No routing decision has been made yet. Open or export a project, then detect again.	Er is nog geen routebeslissing genomen. Open of exporteer een project en detecteer dan opnieuw.
+	Preview and compositing	Voorbeeld en compositie
+	Reading the routes…	Routes worden gelezen…
+	Routes	Routes
+	Routes…	Routes…
+	Runs on	Draait op
+	Speech recognition	Spraakherkenning
+	Speech synthesis	Spraaksynthese
+	Then (fallback)	Daarna (terugval)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Welke backend en welk apparaat elke taak uitvoert, in de volgorde waarin CFA4 ze probeert, en waarom de andere zijn overgeslagen. Alleen-lezen. Elke taak draait ook op de cpu als geen enkele versneller hem kan overnemen.
+	declined by the backend	geweigerd door de backend
+	experimental	experimenteel
+	not enough free video memory ({free} MB free, {needed} MB needed)	niet genoeg vrij videogeheugen ({free} MB vrij, {needed} MB nodig)
+	nothing available	niets beschikbaar
+	unknown reason	onbekende reden

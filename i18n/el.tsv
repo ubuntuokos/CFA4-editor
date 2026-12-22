@@ -6349,3 +6349,24 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	CPU only	μόνο CPU
+	Could not read the routes: {error}	Δεν ήταν δυνατή η ανάγνωση των διαδρομών: {error}
+	H.264 encoding	Κωδικοποίηση H.264
+	H.265 (HEVC) encoding	Κωδικοποίηση H.265 (HEVC)
+	Left out	Παραλείφθηκε
+	Media import fallback	Εναλλακτική λύση εισαγωγής πολυμέσων
+	No routing decision has been made yet. Open or export a project, then detect again.	Δεν έχει ληφθεί ακόμη απόφαση δρομολόγησης. Ανοίξτε ή εξαγάγετε ένα έργο και μετά εντοπίστε ξανά.
+	Preview and compositing	Προεπισκόπηση και σύνθεση
+	Reading the routes…	Ανάγνωση των διαδρομών…
+	Routes	Διαδρομές
+	Routes…	Διαδρομές…
+	Runs on	Εκτελείται σε
+	Speech recognition	Αναγνώριση ομιλίας
+	Speech synthesis	Σύνθεση ομιλίας
+	Then (fallback)	Έπειτα (εναλλακτική)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Ποιο backend και ποια συσκευή εκτελεί κάθε εργασία, με τη σειρά που τις δοκιμάζει το CFA4, και γιατί παραλείφθηκαν οι υπόλοιπες. Μόνο για ανάγνωση. Κάθε εργασία εκτελείται και στην CPU όταν κανένας επιταχυντής δεν μπορεί να την αναλάβει.
+	declined by the backend	απορρίφθηκε από το backend
+	experimental	πειραματικό
+	not enough free video memory ({free} MB free, {needed} MB needed)	δεν υπάρχει αρκετή ελεύθερη μνήμη βίντεο ({free} MB ελεύθερα, {needed} MB απαραίτητα)
+	nothing available	τίποτα διαθέσιμο
+	unknown reason	άγνωστος λόγος

@@ -43,13 +43,14 @@ from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORA
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
 from .settings_runtime import RUNTIME_PAGE, RUNTIME_TITLE
 from .settings_diagnostics import VERSIONS_PAGE, VERSIONS_TITLE
+from .settings_routes import ROUTES_PAGE, ROUTES_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
 
 ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 # the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
 # since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, ROUTES_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
 # the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
 DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
@@ -88,6 +89,11 @@ def _decoding_page(playback: dict[str, Any] | None) -> dict[str, Any]:
 def _accelerators_page() -> dict[str, Any]:
     return {"id": ACCELERATORS_PAGE, "title": ACCELERATORS_TITLE, "group": "hardware", "qtOnly": True,
             "rows": [{"type": "custom", "id": "accelerators"}]}
+
+
+def _routes_page() -> dict[str, Any]:
+    return {"id": ROUTES_PAGE, "title": ROUTES_TITLE, "group": "hardware", "qtOnly": True,
+            "rows": [{"type": "custom", "id": ROUTES_PAGE}]}
 
 
 def _overview_page() -> dict[str, Any]:
@@ -145,7 +151,7 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
                 members.remove(own)
                 return own
 
-            members[0:0] = [_overview_page(), _accelerators_page(), schema_or_qt(DISPLAYS_PAGE, DISPLAYS_TITLE),
+            members[0:0] = [_overview_page(), _accelerators_page(), _routes_page(), schema_or_qt(DISPLAYS_PAGE, DISPLAYS_TITLE),
                             schema_or_qt(STORAGE_PAGE, STORAGE_TITLE), schema_or_qt(CAMERAS_PAGE, CAMERAS_TITLE),
                             _device_page(TABLETS_PAGE, TABLETS_TITLE), _device_page(MIDI_PAGE, MIDI_TITLE),
                             _device_page(SURFACES_PAGE, SURFACES_TITLE)]

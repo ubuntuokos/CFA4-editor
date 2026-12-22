@@ -6330,3 +6330,24 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	CPU only	только CPU
+	Could not read the routes: {error}	Не удалось прочитать маршруты: {error}
+	H.264 encoding	Кодирование H.264
+	H.265 (HEVC) encoding	Кодирование H.265 (HEVC)
+	Left out	Пропущено
+	Media import fallback	Запасной вариант при импорте медиа
+	No routing decision has been made yet. Open or export a project, then detect again.	Решение о маршруте ещё не принято. Откройте или экспортируйте проект, затем определите снова.
+	Preview and compositing	Просмотр и композитинг
+	Reading the routes…	Чтение маршрутов…
+	Routes	Маршруты
+	Routes…	Маршруты…
+	Runs on	Выполняется на
+	Speech recognition	Распознавание речи
+	Speech synthesis	Синтез речи
+	Then (fallback)	Затем (запасной вариант)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Какой бэкенд и какое устройство выполняет каждое задание, в порядке, в котором CFA4 их пробует, и почему остальные пропущены. Только чтение. Каждое задание выполняется и на CPU, если ни один ускоритель не может его взять.
+	declined by the backend	отклонено бэкендом
+	experimental	экспериментально
+	not enough free video memory ({free} MB free, {needed} MB needed)	недостаточно свободной видеопамяти (свободно {free} МБ, нужно {needed} МБ)
+	nothing available	ничего не доступно
+	unknown reason	причина неизвестна

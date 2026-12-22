@@ -6350,3 +6350,24 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	CPU only	samo procesor
+	Could not read the routes: {error}	Poti ni bilo mogoče prebrati: {error}
+	H.264 encoding	Kodiranje H.264
+	H.265 (HEVC) encoding	Kodiranje H.265 (HEVC)
+	Left out	Izpuščeno
+	Media import fallback	Nadomestna rešitev pri uvozu medijev
+	No routing decision has been made yet. Open or export a project, then detect again.	O poti še ni bila sprejeta nobena odločitev. Odprite ali izvozite projekt in nato znova zaznajte.
+	Preview and compositing	Predogled in kompozicija
+	Reading the routes…	Branje poti…
+	Routes	Poti
+	Routes…	Poti…
+	Runs on	Izvaja se na
+	Speech recognition	Prepoznavanje govora
+	Speech synthesis	Sinteza govora
+	Then (fallback)	Nato (nadomestno)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Katero zaledje in katera naprava izvaja posamezno opravilo, v vrstnem redu, v katerem jih CFA4 preizkuša, in zakaj so bila druga izpuščena. Samo za branje. Vsako opravilo se izvaja tudi na procesorju, kadar ga noben pospeševalnik ne more prevzeti.
+	declined by the backend	zaledje je zavrnilo
+	experimental	poskusno
+	not enough free video memory ({free} MB free, {needed} MB needed)	ni dovolj prostega video pomnilnika ({free} MB prostih, {needed} MB potrebnih)
+	nothing available	nič ni na voljo
+	unknown reason	neznan razlog

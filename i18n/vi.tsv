@@ -6347,3 +6347,24 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	CPU only	chỉ CPU
+	Could not read the routes: {error}	Không đọc được các tuyến: {error}
+	H.264 encoding	Mã hóa H.264
+	H.265 (HEVC) encoding	Mã hóa H.265 (HEVC)
+	Left out	Đã bỏ qua
+	Media import fallback	Phương án dự phòng khi nhập phương tiện
+	No routing decision has been made yet. Open or export a project, then detect again.	Chưa có quyết định nào về tuyến. Hãy mở hoặc xuất một dự án rồi phát hiện lại.
+	Preview and compositing	Xem trước và dựng hình
+	Reading the routes…	Đang đọc các tuyến…
+	Routes	Tuyến
+	Routes…	Tuyến…
+	Runs on	Chạy trên
+	Speech recognition	Nhận dạng giọng nói
+	Speech synthesis	Tổng hợp giọng nói
+	Then (fallback)	Sau đó (dự phòng)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Phần phụ trợ và thiết bị nào chạy từng tác vụ, theo thứ tự CFA4 thử chúng, và vì sao các phần còn lại bị bỏ qua. Chỉ đọc. Mọi tác vụ cũng chạy trên CPU khi không có bộ tăng tốc nào đảm nhận được.
+	declined by the backend	bị phần phụ trợ từ chối
+	experimental	thử nghiệm
+	not enough free video memory ({free} MB free, {needed} MB needed)	không đủ bộ nhớ video trống (trống {free} MB, cần {needed} MB)
+	nothing available	không có gì khả dụng
+	unknown reason	lý do không xác định

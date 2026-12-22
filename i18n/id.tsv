@@ -6355,3 +6355,24 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	CPU only	hanya CPU
+	Could not read the routes: {error}	Rute tidak dapat dibaca: {error}
+	H.264 encoding	Enkode H.264
+	H.265 (HEVC) encoding	Enkode H.265 (HEVC)
+	Left out	Dilewati
+	Media import fallback	Cadangan impor media
+	No routing decision has been made yet. Open or export a project, then detect again.	Belum ada keputusan rute. Buka atau ekspor proyek, lalu deteksi lagi.
+	Preview and compositing	Pratinjau dan kompositing
+	Reading the routes…	Membaca rute…
+	Routes	Rute
+	Routes…	Rute…
+	Runs on	Berjalan di
+	Speech recognition	Pengenalan ucapan
+	Speech synthesis	Sintesis ucapan
+	Then (fallback)	Lalu (cadangan)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Backend dan perangkat mana yang menjalankan setiap tugas, dalam urutan yang dicoba CFA4, dan mengapa yang lain dilewati. Hanya-baca. Setiap tugas juga berjalan di CPU bila tidak ada akselerator yang dapat mengambilnya.
+	declined by the backend	ditolak oleh backend
+	experimental	eksperimental
+	not enough free video memory ({free} MB free, {needed} MB needed)	memori video kosong tidak cukup ({free} MB kosong, {needed} MB diperlukan)
+	nothing available	tidak ada yang tersedia
+	unknown reason	alasan tidak diketahui

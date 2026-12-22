@@ -6349,3 +6349,24 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	CPU only	endast processor
+	Could not read the routes: {error}	Det gick inte att läsa rutterna: {error}
+	H.264 encoding	H.264-kodning
+	H.265 (HEVC) encoding	H.265-kodning (HEVC)
+	Left out	Utelämnad
+	Media import fallback	Reservlösning vid import av media
+	No routing decision has been made yet. Open or export a project, then detect again.	Inget ruttbeslut har fattats ännu. Öppna eller exportera ett projekt och identifiera sedan igen.
+	Preview and compositing	Förhandsvisning och sammansättning
+	Reading the routes…	Läser rutterna…
+	Routes	Rutter
+	Routes…	Rutter…
+	Runs on	Körs på
+	Speech recognition	Taligenkänning
+	Speech synthesis	Talsyntes
+	Then (fallback)	Sedan (reserv)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Vilken backend och vilken enhet som kör varje jobb, i den ordning CFA4 provar dem, och varför de andra utelämnades. Skrivskyddad. Varje jobb körs också på processorn när ingen accelerator kan ta det.
+	declined by the backend	avvisad av backenden
+	experimental	experimentell
+	not enough free video memory ({free} MB free, {needed} MB needed)	för lite ledigt videominne ({free} MB ledigt, {needed} MB behövs)
+	nothing available	inget tillgängligt
+	unknown reason	okänd orsak

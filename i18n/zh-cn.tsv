@@ -6346,3 +6346,24 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	CPU only	仅 CPU
+	Could not read the routes: {error}	无法读取路由：{error}
+	H.264 encoding	H.264 编码
+	H.265 (HEVC) encoding	H.265（HEVC）编码
+	Left out	已跳过
+	Media import fallback	媒体导入的备用方案
+	No routing decision has been made yet. Open or export a project, then detect again.	尚未做出任何路由决定。请打开或导出项目，然后重新检测。
+	Preview and compositing	预览与合成
+	Reading the routes…	正在读取路由…
+	Routes	路由
+	Routes…	路由…
+	Runs on	运行于
+	Speech recognition	语音识别
+	Speech synthesis	语音合成
+	Then (fallback)	然后（备用）
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	每个作业由哪个后端和设备运行（按 CFA4 尝试的顺序），以及其他项为何被跳过。只读。当没有加速器能承担时，每个作业也会在 CPU 上运行。
+	declined by the backend	被后端拒绝
+	experimental	实验性
+	not enough free video memory ({free} MB free, {needed} MB needed)	可用视频内存不足（可用 {free} MB，需要 {needed} MB）
+	nothing available	无可用项
+	unknown reason	原因未知

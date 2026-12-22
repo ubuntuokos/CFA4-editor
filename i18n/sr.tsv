@@ -6347,3 +6347,24 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	CPU only	само процесор
+	Could not read the routes: {error}	Руте није било могуће прочитати: {error}
+	H.264 encoding	H.264 кодирање
+	H.265 (HEVC) encoding	H.265 (HEVC) кодирање
+	Left out	Изостављено
+	Media import fallback	Резервно решење при увозу медија
+	No routing decision has been made yet. Open or export a project, then detect again.	О рути још није донета одлука. Отворите или извезите пројекат па поново откријте.
+	Preview and compositing	Преглед и композиција
+	Reading the routes…	Читање рута…
+	Routes	Руте
+	Routes…	Руте…
+	Runs on	Извршава се на
+	Speech recognition	Препознавање говора
+	Speech synthesis	Синтеза говора
+	Then (fallback)	Затим (резерва)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Који бекенд и уређај извршава сваки посао, редоследом којим их CFA4 покушава, и зашто су остали изостављени. Само за читање. Сваки посао се извршава и на процесору када га ниједан акцелератор не може преузети.
+	declined by the backend	бекенд је одбио
+	experimental	експериментално
+	not enough free video memory ({free} MB free, {needed} MB needed)	нема довољно слободне видео меморије ({free} MB слободно, {needed} MB потребно)
+	nothing available	ништа није доступно
+	unknown reason	непознат разлог

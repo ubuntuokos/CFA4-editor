@@ -6347,3 +6347,24 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	CPU only	tylko procesor
+	Could not read the routes: {error}	Nie udało się odczytać tras: {error}
+	H.264 encoding	Kodowanie H.264
+	H.265 (HEVC) encoding	Kodowanie H.265 (HEVC)
+	Left out	Pominięto
+	Media import fallback	Rozwiązanie zastępcze przy imporcie multimediów
+	No routing decision has been made yet. Open or export a project, then detect again.	Nie podjęto jeszcze decyzji o trasie. Otwórz lub wyeksportuj projekt, a następnie wykryj ponownie.
+	Preview and compositing	Podgląd i kompozycja
+	Reading the routes…	Odczytywanie tras…
+	Routes	Trasy
+	Routes…	Trasy…
+	Runs on	Działa na
+	Speech recognition	Rozpoznawanie mowy
+	Speech synthesis	Synteza mowy
+	Then (fallback)	Następnie (zapasowo)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Który backend i które urządzenie wykonuje każde zadanie, w kolejności, w jakiej CFA4 je próbuje, oraz dlaczego pozostałe pominięto. Tylko do odczytu. Każde zadanie działa też na procesorze, gdy żaden akcelerator nie może go przejąć.
+	declined by the backend	odrzucone przez backend
+	experimental	eksperymentalne
+	not enough free video memory ({free} MB free, {needed} MB needed)	za mało wolnej pamięci wideo (wolne {free} MB, potrzeba {needed} MB)
+	nothing available	nic nie jest dostępne
+	unknown reason	nieznany powód

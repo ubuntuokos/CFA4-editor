@@ -75,7 +75,7 @@ def find(d: Any, kind: Any, name: str) -> Any:
 def test_schema_categories_keep_their_place() -> None:
     sections = {g["id"]: pages for g, pages in arrange(DEVICE_SCHEMA) if g is not None}
     hardware = sections["hardware"]
-    assert [c["id"] for c in hardware][:7] == ["hardwareOverview", "accelerators", "displays", "storage", "cameras", "tablets", "midi"]
+    assert [c["id"] for c in hardware][:8] == ["hardwareOverview", "accelerators", "routes", "displays", "storage", "cameras", "tablets", "midi"]
     assert [c["id"] for c in hardware].count("storage") == 1  # no second Qt-only page beside the schema's
     storage = next(c for c in hardware if c["id"] == "storage")
     assert storage["defaults"] == {"lowSpaceGb": 0} and not storage.get("qtOnly")

@@ -6356,3 +6356,24 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	CPU only	CPUのみ
+	Could not read the routes: {error}	ルートを読み取れませんでした: {error}
+	H.264 encoding	H.264エンコード
+	H.265 (HEVC) encoding	H.265（HEVC）エンコード
+	Left out	除外
+	Media import fallback	メディア読み込みの代替手段
+	No routing decision has been made yet. Open or export a project, then detect again.	ルート決定はまだ行われていません。プロジェクトを開くか書き出してから、もう一度検出してください。
+	Preview and compositing	プレビューと合成
+	Reading the routes…	ルートを読み取っています…
+	Routes	ルート
+	Routes…	ルート…
+	Runs on	実行先
+	Speech recognition	音声認識
+	Speech synthesis	音声合成
+	Then (fallback)	次（代替）
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	各ジョブをどのバックエンドとデバイスで実行するか（CFA4が試す順）と、ほかが除外された理由を示します。読み取り専用です。どのアクセラレーターも引き受けられないときは、どのジョブもCPUで実行されます。
+	declined by the backend	バックエンドが拒否
+	experimental	試験的
+	not enough free video memory ({free} MB free, {needed} MB needed)	空きビデオメモリが不足しています（空き {free} MB、必要 {needed} MB）
+	nothing available	利用可能なものなし
+	unknown reason	不明な理由

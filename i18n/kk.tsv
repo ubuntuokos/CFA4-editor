@@ -6349,3 +6349,24 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	CPU only	тек процессор
+	Could not read the routes: {error}	Маршруттарды оқу мүмкін болмады: {error}
+	H.264 encoding	H.264 кодтау
+	H.265 (HEVC) encoding	H.265 (HEVC) кодтау
+	Left out	Өткізіп жіберілді
+	Media import fallback	Медиа импорттаудың қосалқы жолы
+	No routing decision has been made yet. Open or export a project, then detect again.	Маршрут туралы шешім әлі қабылданған жоқ. Жобаны ашыңыз немесе экспорттаңыз да, қайта анықтаңыз.
+	Preview and compositing	Алдын ала қарау және композиция
+	Reading the routes…	Маршруттар оқылуда…
+	Routes	Маршруттар
+	Routes…	Маршруттар…
+	Runs on	Орындалатын жер
+	Speech recognition	Сөйлеуді тану
+	Speech synthesis	Сөйлеуді синтездеу
+	Then (fallback)	Содан кейін (қосалқы)
+	Which backend and device runs each job, in the order CFA4 tries them, and why the others were left out. Read-only. Every job also runs on the CPU when no accelerator can take it.	Әр тапсырманы қай бэкенд пен құрылғы орындайды, CFA4 оларды қандай ретпен сынайды және басқалары не себепті өткізіп жіберілді. Тек оқу үшін. Ешбір үдеткіш алмаса, әр тапсырма процессорда да орындалады.
+	declined by the backend	бэкенд қабылдамады
+	experimental	эксперименттік
+	not enough free video memory ({free} MB free, {needed} MB needed)	бос бейнежады жеткіліксіз (бос {free} MB, қажет {needed} MB)
+	nothing available	қолжетімді ештеңе жоқ
+	unknown reason	белгісіз себеп

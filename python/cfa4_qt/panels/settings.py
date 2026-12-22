@@ -64,6 +64,7 @@ from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT
 from .settings_overview import OVERVIEW_PAGE, overview
 from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
+from .settings_routes import ROUTES_PAGE, routes_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 
@@ -99,6 +100,7 @@ MENU = (
     # the Qt-only pages (CFA4-SETTINGS-HW-002, HW-003)
     (OVERVIEW_PAGE, N_("Hardware Overview…")),
     (ACCELERATORS_PAGE, N_("Accelerators (GPU / NPU)…")),
+    (ROUTES_PAGE, N_("Routes…")),
     (DISPLAYS_PAGE, N_("Displays…")),
     (STORAGE_PAGE, N_("Storage Devices…")),
     (CAMERAS_PAGE, N_("Cameras & Card Readers…")),
@@ -1051,6 +1053,8 @@ class PreferencesDialog(QDialog):
             return tools_row(parent, _label, self.engine)
         if name == VERSIONS_PAGE:
             return versions_page(parent, _label, self.engine)
+        if name == ROUTES_PAGE:
+            return routes_page(parent, _label, self.engine)
         if name == "accelerators":
             return self.hardware.accelerators(parent)
         if name == "codecs":

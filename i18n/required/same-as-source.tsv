@@ -1,0 +1,8 @@
+# Translations that are genuinely the same word as the English source in that language (cognates), so the
+# "not a copy of the English source" check of test_i18n_complete.py lets them pass: code <TAB> source.
+fr	Routes
+fr	Routes…
+nl	Routes
+nl	Routes…
+es	experimental
+pt-br	experimental
