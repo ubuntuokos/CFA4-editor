@@ -6349,3 +6349,37 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Account ID	Konto-ID
+	Accounts and tokens	Konton och token
+	Accounts and tokens…	Konton och token…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Att lägga till, rotera eller ta bort token sker direkt via cfa4-secret-broker CLI med broker-godkännande (polkit eller valv-lösenfras), så råa hemligheter passerar aldrig Qt6 GUI eller motor-IPC.
+	Audit log	Granskningslogg
+	Backend	Bakgrundstjänst
+	Caller PID	Anropande PID
+	Direct secret management	Direkt hemlighetshantering
+	Expires	Går ut
+	Idle auto-lock	Automatisk inaktivitetslåsning
+	Installed	Installerad
+	Loading…	Läser in…
+	Lock vault	Lås valv
+	Locking vault…	Låser valv…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Endast metadatavy för den lokala Secret Broker. Råa token och lösenfraser når aldrig Qt6 GUI eller motor-IPC.
+	No audit events recorded.	Inga granskningshändelser registrerade.
+	No stored account metadata.	Inga lagrade kontometadata.
+	Not installed	Inte installerad
+	Operation	Åtgärd
+	Outcome	Utfall
+	Root hardening (secret-vault)	Root-härdning (secret-vault)
+	Scopes	Omfattningar
+	Secret Broker and vault	Secret Broker och valv
+	Secret Broker error: {detail}	Secret Broker-fel: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker körs och valvet är upplåst.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker körs, men valvet är låst. Lås upp det med cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker är inte tillgänglig (no_secret_store). Inget reservlager används.
+	Stored account metadata	Lagrade kontometadata
+	Stored entries	Lagrade poster
+	Timestamp	Tidsstämpel
+	Unlock the vault to list stored account metadata.	Lås upp valvet för att visa lagrade kontometadata.
+	Unlocked	Upplåst
+	Updated	Uppdaterad
+	Vault locked.	Valvet låst.

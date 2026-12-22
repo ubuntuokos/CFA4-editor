@@ -6356,3 +6356,37 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Account ID	アカウントID
+	Accounts and tokens	アカウントとトークン
+	Accounts and tokens…	アカウントとトークン…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	トークンの追加・ローテーション・削除はブローカー側の承認（polkitまたは保管庫パスフレーズ）付きでcfa4-secret-broker CLIから直接行われ、生の秘密情報はQt6 GUIやエンジンIPCを一切通過しません。
+	Audit log	監査ログ
+	Backend	バックエンド
+	Caller PID	呼び出し元PID
+	Direct secret management	直接の秘密情報管理
+	Expires	有効期限
+	Idle auto-lock	アイドル自動ロック
+	Installed	インストール済み
+	Loading…	読み込み中…
+	Lock vault	保管庫をロック
+	Locking vault…	保管庫をロック中…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	ローカルのSecret Brokerのメタデータ専用ビュー。生のトークンやパスフレーズはQt6 GUIやエンジンIPCに一切入りません。
+	No audit events recorded.	記録された監査イベントはありません。
+	No stored account metadata.	保存されたアカウントメタデータはありません。
+	Not installed	未インストール
+	Operation	操作
+	Outcome	結果
+	Root hardening (secret-vault)	root強化 (secret-vault)
+	Scopes	スコープ
+	Secret Broker and vault	Secret Brokerと保管庫
+	Secret Broker error: {detail}	Secret Brokerエラー: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Brokerは稼働中で、保管庫のロックは解除されています。
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Brokerは稼働中ですが、保管庫がロックされています。cfa4-secret-brokerでロックを解除してください。
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Brokerは利用できません (no_secret_store)。代替の秘密情報ストアは使用されません。
+	Stored account metadata	保存されたアカウントメタデータ
+	Stored entries	保存済み項目
+	Timestamp	タイムスタンプ
+	Unlock the vault to list stored account metadata.	保存されたアカウントメタデータを表示するには保管庫のロックを解除してください。
+	Unlocked	ロック解除済み
+	Updated	更新日時
+	Vault locked.	保管庫をロックしました。

@@ -6347,3 +6347,37 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+	Account ID	ID account
+	Accounts and tokens	Account e token
+	Accounts and tokens…	Account e token…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	L'aggiunta, la rotazione o l'eliminazione dei token avviene direttamente tramite la CLI cfa4-secret-broker con approvazione lato broker (polkit o passphrase del vault), così i segreti in chiaro non passano mai dalla GUI Qt6 o dall'IPC del motore.
+	Audit log	Registro di audit
+	Backend	Motore di backend
+	Caller PID	PID chiamante
+	Direct secret management	Gestione diretta dei segreti
+	Expires	Scadenza
+	Idle auto-lock	Blocco automatico per inattività
+	Installed	Installato
+	Loading…	Caricamento…
+	Lock vault	Blocca vault
+	Locking vault…	Blocco del vault…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Vista di soli metadati del Secret Broker locale. Token e passphrase in chiaro non entrano mai nella GUI Qt6 o nell'IPC del motore.
+	No audit events recorded.	Nessun evento di audit registrato.
+	No stored account metadata.	Nessun metadato account archiviato.
+	Not installed	Non installato
+	Operation	Operazione
+	Outcome	Esito
+	Root hardening (secret-vault)	Rafforzamento root (secret-vault)
+	Scopes	Ambiti
+	Secret Broker and vault	Secret Broker e vault
+	Secret Broker error: {detail}	Errore Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	Il Secret Broker è in esecuzione e il vault è sbloccato.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Il Secret Broker è in esecuzione, ma il vault è bloccato. Sbloccalo con cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker non disponibile (no_secret_store). Nessun archivio di riserva in uso.
+	Stored account metadata	Metadati account archiviati
+	Stored entries	Voci archiviate
+	Timestamp	Data e ora
+	Unlock the vault to list stored account metadata.	Sblocca il vault per elencare i metadati degli account archiviati.
+	Unlocked	Sbloccato
+	Updated	Aggiornato
+	Vault locked.	Vault bloccato.

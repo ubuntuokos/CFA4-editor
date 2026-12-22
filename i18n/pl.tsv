@@ -6347,3 +6347,37 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Account ID	ID konta
+	Accounts and tokens	Konta i tokeny
+	Accounts and tokens…	Konta i tokeny…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Dodawanie, rotacja lub usuwanie tokenów odbywa się bezpośrednio przez CLI cfa4-secret-broker z potwierdzeniem po stronie brokera (polkit lub hasło sejfu), dzięki czemu surowe sekrety nigdy nie przechodzą przez GUI Qt6 ani IPC silnika.
+	Audit log	Dziennik audytu
+	Backend	Usługa zaplecza
+	Caller PID	PID wywołującego
+	Direct secret management	Bezpośrednie zarządzanie sekretami
+	Expires	Wygasa
+	Idle auto-lock	Autoblokada bezczynności
+	Installed	Zainstalowano
+	Loading…	Ładowanie…
+	Lock vault	Zablokuj sejf
+	Locking vault…	Blokowanie sejfu…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Widok wyłącznie metadanych lokalnego Secret Brokera. Surowe tokeny i hasła nigdy nie trafiają do GUI Qt6 ani IPC silnika.
+	No audit events recorded.	Brak zarejestrowanych zdarzeń audytu.
+	No stored account metadata.	Brak zapisanych metadanych kont.
+	Not installed	Nie zainstalowano
+	Operation	Operacja
+	Outcome	Wynik
+	Root hardening (secret-vault)	Wzmocnienie root (secret-vault)
+	Scopes	Zakresy
+	Secret Broker and vault	Secret Broker i sejf
+	Secret Broker error: {detail}	Błąd Secret Brokera: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker działa, a sejf jest odblokowany.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker działa, ale sejf jest zablokowany. Odblokuj go za pomocą cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker niedostępny (no_secret_store). Nie jest używany żaden zapasowy magazyn.
+	Stored account metadata	Zapisane metadane kont
+	Stored entries	Zapisane wpisy
+	Timestamp	Znacznik czasu
+	Unlock the vault to list stored account metadata.	Odblokuj sejf, aby wyświetlić zapisane metadane kont.
+	Unlocked	Odblokowany
+	Updated	Zaktualizowano
+	Vault locked.	Sejf zablokowany.

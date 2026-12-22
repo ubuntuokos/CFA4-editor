@@ -6349,3 +6349,37 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	Account ID	Konto ID
+	Accounts and tokens	Kontod ja tõendid
+	Accounts and tokens…	Kontod ja tõendid…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Tõendite lisamine, vahetamine või kustutamine toimub otse cfa4-secret-broker CLI kaudu maakleri kinnitusega (polkit või hoidla parool), nii et toored saladused ei läbi kunagi Qt6 GUI-d ega mootori IPC-d.
+	Audit log	Auditilogi
+	Backend	Taustateenus
+	Caller PID	Kutsub PID
+	Direct secret management	Otsene saladuste haldus
+	Expires	Aegub
+	Idle auto-lock	Tegevusetuse automaatlukk
+	Installed	Paigaldatud
+	Loading…	Laadimine…
+	Lock vault	Lukusta hoidla
+	Locking vault…	Hoidla lukustamine…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Ainult metaandmete vaade kohalikule Secret Brokerile. Toored tõendid ja paroolid ei jõua kunagi Qt6 GUI-sse ega mootori IPC-sse.
+	No audit events recorded.	Auditisündmusi pole salvestatud.
+	No stored account metadata.	Salvestatud konto metaandmeid pole.
+	Not installed	Pole paigaldatud
+	Operation	Toiming
+	Outcome	Tulemus
+	Root hardening (secret-vault)	Root-tugevdus (secret-vault)
+	Scopes	Ulatused
+	Secret Broker and vault	Secret Broker ja hoidla
+	Secret Broker error: {detail}	Secret Brokeri viga: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker töötab ja hoidla on lukust lahti.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker töötab, kuid hoidla on lukus. Avage see cfa4-secret-brokeriga.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker pole saadaval (no_secret_store). Varuhoidlat ei kasutata.
+	Stored account metadata	Salvestatud konto metaandmed
+	Stored entries	Salvestatud kirjed
+	Timestamp	Ajatempel
+	Unlock the vault to list stored account metadata.	Salvestatud konto metaandmete loetlemiseks avage hoidla.
+	Unlocked	Lukust lahti
+	Updated	Uuendatud
+	Vault locked.	Hoidla lukustatud.

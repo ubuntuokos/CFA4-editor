@@ -6347,3 +6347,37 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Account ID	ID tài khoản
+	Accounts and tokens	Tài khoản và mã thông báo
+	Accounts and tokens…	Tài khoản và mã thông báo…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Việc thêm, xoay vòng hoặc xóa mã thông báo diễn ra trực tiếp qua CLI cfa4-secret-broker với sự phê duyệt phía broker (polkit hoặc mật khẩu kho), nên bí mật thô không bao giờ đi qua Qt6 GUI hoặc IPC của engine.
+	Audit log	Nhật ký kiểm toán
+	Backend	Dịch vụ nền
+	Caller PID	PID gọi
+	Direct secret management	Quản lý bí mật trực tiếp
+	Expires	Hết hạn
+	Idle auto-lock	Tự khóa khi nhàn rỗi
+	Installed	Đã cài đặt
+	Loading…	Đang tải…
+	Lock vault	Khóa kho
+	Locking vault…	Đang khóa kho…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Chế độ chỉ xem siêu dữ liệu của Secret Broker cục bộ. Mã thông báo và mật khẩu thô không bao giờ đi vào Qt6 GUI hoặc IPC của engine.
+	No audit events recorded.	Chưa có sự kiện kiểm toán nào.
+	No stored account metadata.	Không có siêu dữ liệu tài khoản đã lưu.
+	Not installed	Chưa cài đặt
+	Operation	Thao tác
+	Outcome	Kết quả
+	Root hardening (secret-vault)	Tăng cường root (secret-vault)
+	Scopes	Phạm vi
+	Secret Broker and vault	Secret Broker và kho
+	Secret Broker error: {detail}	Lỗi Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker đang chạy và kho đã được mở khóa.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker đang chạy nhưng kho đang bị khóa. Hãy mở khóa bằng cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker không khả dụng (no_secret_store). Không sử dụng kho dự phòng.
+	Stored account metadata	Siêu dữ liệu tài khoản đã lưu
+	Stored entries	Mục đã lưu
+	Timestamp	Dấu thời gian
+	Unlock the vault to list stored account metadata.	Mở khóa kho để liệt kê siêu dữ liệu tài khoản đã lưu.
+	Unlocked	Đã mở khóa
+	Updated	Đã cập nhật
+	Vault locked.	Đã khóa kho.

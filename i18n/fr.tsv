@@ -6353,3 +6353,37 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	Account ID	ID de compte
+	Accounts and tokens	Comptes et jetons
+	Accounts and tokens…	Comptes et jetons…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	L'ajout, la rotation ou la suppression de jetons s'effectue directement via la CLI cfa4-secret-broker avec approbation côté broker (polkit ou phrase secrète du coffre), afin qu'aucun secret brut ne transite par l'interface Qt6 ou l'IPC du moteur.
+	Audit log	Journal d'audit
+	Backend	Moteur dorsal
+	Caller PID	PID appelant
+	Direct secret management	Gestion directe des secrets
+	Expires	Expiration
+	Idle auto-lock	Verrouillage auto d'inactivité
+	Installed	Installé
+	Loading…	Chargement…
+	Lock vault	Verrouiller le coffre
+	Locking vault…	Verrouillage du coffre…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Vue métadonnées uniquement du Secret Broker local. Les jetons et phrases secrètes bruts n'entrent jamais dans l'interface Qt6 ni l'IPC du moteur.
+	No audit events recorded.	Aucun événement d'audit enregistré.
+	No stored account metadata.	Aucune métadonnée de compte stockée.
+	Not installed	Non installé
+	Operation	Opération
+	Outcome	Résultat
+	Root hardening (secret-vault)	Durcissement root (secret-vault)
+	Scopes	Portées
+	Secret Broker and vault	Secret Broker et coffre
+	Secret Broker error: {detail}	Erreur du Secret Broker : {detail}
+	Secret Broker is running and the vault is unlocked.	Le Secret Broker fonctionne et le coffre est déverrouillé.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Le Secret Broker fonctionne, mais le coffre est verrouillé. Déverrouillez-le avec cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker indisponible (no_secret_store). Aucun magasin de secours n'est utilisé.
+	Stored account metadata	Métadonnées de comptes stockées
+	Stored entries	Entrées stockées
+	Timestamp	Horodatage
+	Unlock the vault to list stored account metadata.	Déverrouillez le coffre pour lister les métadonnées de comptes stockées.
+	Unlocked	Déverrouillé
+	Updated	Mis à jour
+	Vault locked.	Coffre verrouillé.

@@ -6355,3 +6355,37 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Account ID	ID Akun
+	Accounts and tokens	Akun dan token
+	Accounts and tokens…	Akun dan token…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Penambahan, rotasi, atau penghapusan token dilakukan langsung melalui CLI cfa4-secret-broker dengan persetujuan broker (polkit atau frasa sandi brankas), sehingga rahasia mentah tidak pernah melewati GUI Qt6 atau IPC mesin.
+	Audit log	Log audit
+	Backend	Layanan latar
+	Caller PID	PID pemanggil
+	Direct secret management	Pengelolaan rahasia langsung
+	Expires	Kedaluwarsa
+	Idle auto-lock	Kunci otomatis diam
+	Installed	Terpasang
+	Loading…	Memuat…
+	Lock vault	Kunci brankas
+	Locking vault…	Mengunci brankas…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Tampilan khusus metadata dari Secret Broker lokal. Token dan frasa sandi mentah tidak pernah masuk ke GUI Qt6 atau IPC mesin.
+	No audit events recorded.	Belum ada peristiwa audit yang tercatat.
+	No stored account metadata.	Tidak ada metadata akun tersimpan.
+	Not installed	Tidak terpasang
+	Operation	Operasi
+	Outcome	Hasil
+	Root hardening (secret-vault)	Penguatan root (secret-vault)
+	Scopes	Cakupan
+	Secret Broker and vault	Secret Broker dan brankas
+	Secret Broker error: {detail}	Kesalahan Secret Broker: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker berjalan dan brankas terbuka.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker berjalan, tetapi brankas terkunci. Buka dengan cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker tidak tersedia (no_secret_store). Tidak ada penyimpanan cadangan yang digunakan.
+	Stored account metadata	Metadata akun tersimpan
+	Stored entries	Entri tersimpan
+	Timestamp	Stempel waktu
+	Unlock the vault to list stored account metadata.	Buka kunci brankas untuk menampilkan metadata akun tersimpan.
+	Unlocked	Terbuka
+	Updated	Diperbarui
+	Vault locked.	Brankas terkunci.

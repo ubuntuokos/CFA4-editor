@@ -6348,3 +6348,37 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Account ID	Hesap Kimliği
+	Accounts and tokens	Hesaplar ve belirteçler
+	Accounts and tokens…	Hesaplar ve belirteçler…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Belirteç ekleme, yenileme veya silme işlemleri doğrudan cfa4-secret-broker CLI üzerinden aracı onayıyla (polkit veya kasa parolası) yapılır; ham sırlar hiçbir zaman Qt6 arayüzünden veya motor IPC'sinden geçmez.
+	Audit log	Denetim günlüğü
+	Backend	Arka plan hizmeti
+	Caller PID	Çağıran PID
+	Direct secret management	Doğrudan sır yönetimi
+	Expires	Süre sonu
+	Idle auto-lock	Boşta otomatik kilit
+	Installed	Kurulu
+	Loading…	Yükleniyor…
+	Lock vault	Kasayı kilitle
+	Locking vault…	Kasa kilitleniyor…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Yerel Secret Broker için yalnızca üstveri görünümü. Ham belirteçler ve parolalar hiçbir zaman Qt6 arayüzüne veya motor IPC'sine girmez.
+	No audit events recorded.	Kaydedilmiş denetim olayı yok.
+	No stored account metadata.	Kayıtlı hesap üstverisi yok.
+	Not installed	Kurulu değil
+	Operation	İşlem
+	Outcome	Sonuç
+	Root hardening (secret-vault)	Root güçlendirme (secret-vault)
+	Scopes	Kapsamlar
+	Secret Broker and vault	Secret Broker ve kasa
+	Secret Broker error: {detail}	Secret Broker hatası: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker çalışıyor ve kasa kilidi açık.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker çalışıyor ancak kasa kilitli. cfa4-secret-broker ile kilidi açın.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker kullanılamıyor (no_secret_store). Yedek sır deposu kullanılmıyor.
+	Stored account metadata	Kayıtlı hesap üstverileri
+	Stored entries	Kayıtlı girdiler
+	Timestamp	Zaman damgası
+	Unlock the vault to list stored account metadata.	Kayıtlı hesap üstverilerini listelemek için kasanın kilidini açın.
+	Unlocked	Kilidi açık
+	Updated	Güncellendi
+	Vault locked.	Kasa kilitlendi.

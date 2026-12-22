@@ -6349,3 +6349,37 @@ export.summary	Low	niska
 	Tip	Savjet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trokuta, putanja {route}
 	{n} plans	{n} planova
+	Account ID	ID računa
+	Accounts and tokens	Računi i tokeni
+	Accounts and tokens…	Računi i tokeni…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	Dodavanje, rotacija ili brisanje tokena odvija se izravno putem cfa4-secret-broker CLI-ja uz odobrenje brokera (polkit ili lozinka trezora), tako da sirove tajne nikada ne prolaze kroz Qt6 GUI ili IPC motora.
+	Audit log	Zapisnik revizije
+	Backend	Pozadinski servis
+	Caller PID	PID pozivatelja
+	Direct secret management	Izravno upravljanje tajnama
+	Expires	Istječe
+	Idle auto-lock	Automatsko zaključavanje
+	Installed	Instalirano
+	Loading…	Učitavanje…
+	Lock vault	Zaključaj trezor
+	Locking vault…	Zaključavanje trezora…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	Prikaz samo metapodataka lokalnog Secret Brokera. Sirovi tokeni i lozinke nikada ne ulaze u Qt6 GUI ili IPC motora.
+	No audit events recorded.	Nema zabilježenih revizijskih događaja.
+	No stored account metadata.	Nema pohranjenih metapodataka računa.
+	Not installed	Nije instalirano
+	Operation	Radnja
+	Outcome	Ishod
+	Root hardening (secret-vault)	Root ojačanje (secret-vault)
+	Scopes	Opsezi
+	Secret Broker and vault	Secret Broker i trezor
+	Secret Broker error: {detail}	Greška Secret Brokera: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker radi i trezor je otključan.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker radi, ali trezor je zaključan. Otključajte ga pomoću cfa4-secret-broker.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker nije dostupan (no_secret_store). Ne koristi se zamjenska pohrana.
+	Stored account metadata	Pohranjeni metapodaci računa
+	Stored entries	Pohranjeni unosi
+	Timestamp	Vremenska oznaka
+	Unlock the vault to list stored account metadata.	Otključajte trezor za prikaz pohranjenih metapodataka računa.
+	Unlocked	Otključano
+	Updated	Ažurirano
+	Vault locked.	Trezor zaključan.

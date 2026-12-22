@@ -6341,3 +6341,37 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Account ID	계정 ID
+	Accounts and tokens	계정 및 토큰
+	Accounts and tokens…	계정 및 토큰…
+	Adding, rotating or deleting tokens happens directly through the cfa4-secret-broker CLI with broker-side approval (polkit or vault passphrase), so raw secrets never pass through the Qt6 GUI or engine IPC.	토큰 추가, 교체 또는 삭제는 브로커 측 승인(polkit 또는 금고 암호)을 거쳐 cfa4-secret-broker CLI에서 직접 수행되므로 원본 비밀 값은 Qt6 GUI나 엔진 IPC를 절대 통과하지 않습니다.
+	Audit log	감사 로그
+	Backend	백엔드
+	Caller PID	호출자 PID
+	Direct secret management	직접 비밀 관리
+	Expires	만료
+	Idle auto-lock	유휴 자동 잠금
+	Installed	설치됨
+	Loading…	불러오는 중…
+	Lock vault	금고 잠그기
+	Locking vault…	금고 잠그는 중…
+	Metadata-only view of the local Secret Broker. Raw tokens and passphrases never enter the Qt6 GUI or engine IPC.	로컬 Secret Broker의 메타데이터 전용 보기입니다. 원본 토큰과 암호는 Qt6 GUI나 엔진 IPC로 절대 들어오지 않습니다.
+	No audit events recorded.	기록된 감사 이벤트가 없습니다.
+	No stored account metadata.	저장된 계정 메타데이터가 없습니다.
+	Not installed	설치되지 않음
+	Operation	작업
+	Outcome	결과
+	Root hardening (secret-vault)	루트 강화 (secret-vault)
+	Scopes	범위
+	Secret Broker and vault	Secret Broker 및 금고
+	Secret Broker error: {detail}	Secret Broker 오류: {detail}
+	Secret Broker is running and the vault is unlocked.	Secret Broker가 실행 중이며 금고가 잠금 해제되어 있습니다.
+	Secret Broker is running, but the vault is locked. Unlock it with cfa4-secret-broker.	Secret Broker가 실행 중이지만 금고가 잠겨 있습니다. cfa4-secret-broker로 잠금을 해제하세요.
+	Secret Broker unavailable (no_secret_store). No fallback secret store is used.	Secret Broker를 사용할 수 없습니다 (no_secret_store). 대체 비밀 저장소는 사용되지 않습니다.
+	Stored account metadata	저장된 계정 메타데이터
+	Stored entries	저장된 항목
+	Timestamp	타임스탬프
+	Unlock the vault to list stored account metadata.	저장된 계정 메타데이터를 보려면 금고 잠금을 해제하세요.
+	Unlocked	잠금 해제됨
+	Updated	업데이트됨
+	Vault locked.	금고가 잠겼습니다.
