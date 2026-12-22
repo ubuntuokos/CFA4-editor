@@ -31,8 +31,9 @@ FFMPEG="${CFA4_FFMPEG_BIN:-$(command -v ffmpeg || true)}"
 [[ -x "$FFMPEG" ]] || die "ffmpeg not found (set CFA4_FFMPEG_BIN)"
 version="$("$FFMPEG" -version | awk 'NR == 1 { print $3 }')"
 [[ "$version" == "$CFA4_FFMPEG_VERSION" ]] || die "FFmpeg $CFA4_FFMPEG_VERSION required, found $version"
-"$FFMPEG" -hide_banner -filters 2>/dev/null | grep -Eq '[[:space:]]libplacebo[[:space:]]' ||
-    die "this FFmpeg build has no libplacebo filter"
+# Capture first: `ffmpeg … | grep -q` under pipefail fails when grep exits early and ffmpeg gets SIGPIPE.
+filters="$("$FFMPEG" -hide_banner -filters 2>/dev/null || true)"
+grep -Eq '[[:space:]]libplacebo[[:space:]]' <<<"$filters" || die "this FFmpeg build has no libplacebo filter"
 inherit_help="$("$FFMPEG" -hide_banner -h filter=libplacebo 2>&1)"
 grep -q 'inherit_device' <<<"$inherit_help" || die "this FFmpeg build's libplacebo has no inherit_device option"
 
