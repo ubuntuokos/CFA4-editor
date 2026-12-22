@@ -38,6 +38,16 @@ terv 3. pontjával azonos.
    hivatkozáshoz nem nyúl. A Beállítások gyökéroldalán nem szerepel, a Vezérlők oldal használja
    ([`docs/control-surfaces-access.md`](../control-surfaces-access.md)).
 
+9. A `secret-vault` komponens (D-SB2, 2026-12-22, a tulajdonos jóváhagyásával) opcionális LUKS2 +
+   `systemd-creds` keményítés a Secret Brokerhez; a `cfa4-secret-broker` e nélkül is működik tiszta Rust
+   `Argon2id` + `AES-256-GCM` vaulttal. Zárt, fordításkor rögzített útvonalakat és tartalmakat kezel
+   (`/var/lib/cfa4/vault`, `/var/lib/cfa4/vault/mnt`, `/etc/cfa4/vault-cred` `0700`;
+   `/etc/cfa4/vault-cred/vault.conf` `0600`; `/etc/systemd/system/cfa4-secret-vault.service` és
+   `cfa4-secret-vault.target` `0644`), zárt lépésekkel (`secret-vault install|remove`,
+   `systemctl daemon-reload`) és `uninstall` visszavonással. Idegen fájlhoz és szimbolikus hivatkozáshoz
+   nem nyúl; eltávolításkor a meglévő titkosított képfájlt (`container.img`) és kulcsot (`vault.key.cred`)
+   megőrzi.
+
 ## Következmények
 
 - Új bináris: `/usr/libexec/cfa4/cfa4-system-helper` (L6, `cfa4-route`-ot csak a sysfs-leltárhoz használja).
