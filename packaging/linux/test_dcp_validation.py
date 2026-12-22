@@ -45,7 +45,8 @@ class DcpValidationPackagingTests(unittest.TestCase):
         # exports and imported packages live in the home directory or on external drives
         self.assertTrue({"home", "/media", "/run/media", "/mnt"} <= grants, grants)
         args = re.findall(r"(?m)^\s*- (--\S+)", manifest.split("finish-args:", 1)[1].split("build-options:", 1)[0])
-        self.assertNotIn("--share=network", args)
+        # Network is granted for the opt-in sandboxed cfa4-fetch downloader (owner decision 2026-12-21).
+        self.assertIn("--share=network", args)
         self.assertFalse([a for a in args if re.fullmatch(r"--filesystem=(host|host-os|host-etc)(:\w+)?", a)], args)
 
 

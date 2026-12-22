@@ -6240,6 +6240,76 @@ export.summary	Low	తక్కువ
 	Swap ADM Tracks…	Swap ADM Tracks…
 	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
 	{n} tracks, {m} objects	{n} tracks, {m} objects
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	ఉపశీర్షికలు సక్రియ సీక్వెన్స్‌కు వెళ్తాయి. ట్రాన్స్‌క్రిప్ట్ లేదా oEmbed ఫైల్‌కు ఒక అంశం అవసరం.
+	Imported ({provider}).	దిగుమతి చేయబడింది ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (అంశం {item}): {provider}, సవరణ {revision}, {file}
+	Add to selection	ఎంపికకు జోడించు
+	Area selection	ప్రాంత ఎంపిక
+	Combination	కలయిక
+	Deselect	ఎంపికను తొలగించు
+	Multi-button gesture	బహుళ-బటన్ సంజ్ఞ
+	On release	విడుదల చేసినప్పుడు
+	Rocker	రాకర్ సంజ్ఞ
+	Wheel	చక్రం
+	Wheel down	చక్రం క్రిందికి
+	Wheel left	చక్రం ఎడమకు
+	Wheel right	చక్రం కుడికి
+	Wheel up	చక్రం పైకి
+	after {gesture}	{gesture} తర్వాత
+	area	ప్రాంతం
+	gesture	సంజ్ఞ
+	rocker	రాకర్
+	selection	ఎంపిక
+	Goal	లక్ష్యం
+	(start of the plan)	(ప్రణాళిక ప్రారంభం)
+	3D (ST 429-10)	స్టీరియోస్కోపిక్ 3D (ST 429-10)
+	Acceptance criteria	అంగీకార ప్రమాణాలు
+	Add to favourites	ఇష్టమైన వాటికి జోడించు
+	Agent	ఏజెంట్
+	All motion	అన్ని కదలికలు
+	All origins	అన్ని మూలాలు
+	All recipes	అన్ని రెసిపీలు
+	Anchor X	యాంకర్ X
+	Anchor Y	యాంకర్ Y
+	Apply Effect	ఎఫెక్ట్ వర్తింపజేయి
+	Caution	జాగ్రత్త
+	Certificates	ధృవపత్రాలు
+	Changes requested	మార్పులు కోరబడ్డాయి
+	Completed	పూర్తయింది
+	Content hash: {hash}	కంటెంట్ హ్యాష్: {hash}
+	Dependencies	ఆధారితాలు
+	Exclusions	మినహాయింపులు
+	Executing	అమలవుతోంది
+	Execution authorized	అమలుకు అనుమతి ఉంది
+	Expected output	ఆశించిన అవుట్‌పుట్
+	Favourites	ఇష్టమైనవి
+	HTML (shown as text, not run):	HTML (టెక్స్ట్‌గా చూపబడుతుంది, అమలు కాదు):
+	Import Report	దిగుమతి నివేదిక
+	Important	ముఖ్యమైనది
+	Imported	దిగుమతి చేసినవి
+	Mine	నావి
+	Motion blur	మోషన్ బ్లర్
+	Motion blur angle	మోషన్ బ్లర్ కోణం
+	No plans yet.	ఇంకా ప్రణాళికలు లేవు.
+	Not carried into the exported file:	ఎగుమతి చేసిన ఫైల్‌లోకి చేర్చబడనివి:
+	Nothing was changed: the clip keeps its keyframes.	ఏమీ మార్చబడలేదు: క్లిప్ తన కీఫ్రేమ్‌లను అలాగే ఉంచుతుంది.
+	Own	స్వంతం
+	Plan Review	ప్రణాళిక సమీక్ష
+	Plan scope	ప్రణాళిక పరిధి
+	Plans are not available: {why}	ప్రణాళికలు అందుబాటులో లేవు: {why}
+	Recently used	ఇటీవల ఉపయోగించినవి
+	Remove from favourites	ఇష్టమైన వాటి నుండి తీసివేయి
+	Replace keyframes	కీఫ్రేమ్‌లను భర్తీ చేయి
+	Risks	ప్రమాదాలు
+	Session	సెషన్
+	Show report	నివేదిక చూపు
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	ఈ రెసిపీ యానిమేట్ చేసే చోట క్లిప్‌కు ఇప్పటికే కీఫ్రేమ్‌లు ఉన్నాయి. వాటిని రెసిపీ కీఫ్రేమ్‌లతో భర్తీ చేయాలా? ఒకసారి రద్దు చేస్తే అవి తిరిగి వస్తాయి.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	ఫలితం మూల ప్రోగ్రామ్ అవుట్‌పుట్‌తో పూర్తిగా సమానంగా లేదు: {unsupported} అంశాలు దిగుమతి కాలేదు మరియు {converted} అంశాలు సుమారుగా మార్చబడ్డాయి.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	ఈ ప్రాజెక్ట్‌లో 3D ఆస్తులు లేవు. glTF, GLB, OBJ లేదా STL ఫైల్‌ను దిగుమతి చేయండి.
+	Tip	చిట్కా
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
+	{n} plans	{n} ప్రణాళికలు
+	Silence	నిశ్శబ్దం
 	Object Tracking and Control	వస్తు ట్రాకింగ్ మరియు నియంత్రణ
 	Camera Tracking	కెమెరా ట్రాకింగ్
 	Camera Marks	కెమెరా గుర్తులు

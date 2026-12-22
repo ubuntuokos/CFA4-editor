@@ -6281,6 +6281,75 @@ export.summary	Low	žema
 	Swap ADM Tracks…	Sukeisti ADM takelius…
 	Swapped ({n} objects moved): {file}	Sukeista (perkelta objektų: {n}): {file}
 	{n} tracks, {m} objects	Takelių: {n}, objektų: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Subtitrai keliami į aktyvią seką. Transkripcijos arba oEmbed failui reikalingas elementas.
+	Imported ({provider}).	Importuota ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (elementas {item}): {provider}, versija {revision}, {file}
+	Add to selection	Pridėti prie žymėjimo
+	Area selection	Srities žymėjimas
+	Combination	Kombinacija
+	Deselect	Panaikinti žymėjimą
+	Multi-button gesture	Kelių mygtukų gestas
+	On release	Atleidus
+	Rocker	Sūpuoklinis gestas
+	Wheel	Ratukas
+	Wheel down	Ratukas žemyn
+	Wheel left	Ratukas kairėn
+	Wheel right	Ratukas dešinėn
+	Wheel up	Ratukas aukštyn
+	after {gesture}	po {gesture}
+	area	sritis
+	gesture	gestas
+	rocker	sūpuoklė
+	selection	žymėjimas
+	Goal	Tikslas
+	(start of the plan)	(plano pradžia)
+	3D (ST 429-10)	Stereoskopinis 3D (ST 429-10)
+	Acceptance criteria	Priėmimo kriterijai
+	Add to favourites	Pridėti prie mėgstamiausių
+	Agent	Programinis agentas
+	All motion	Visi judesiai
+	All origins	Visi šaltiniai
+	All recipes	Visi receptai
+	Anchor X	Inkaras X
+	Anchor Y	Inkaras Y
+	Apply Effect	Taikyti efektą
+	Caution	Atsargiai
+	Certificates	Sertifikatai
+	Changes requested	Paprašyta pakeitimų
+	Completed	Užbaigta
+	Content hash: {hash}	Turinio maiša: {hash}
+	Dependencies	Priklausomybės
+	Exclusions	Išimtys
+	Executing	Vykdoma
+	Execution authorized	Vykdymas patvirtintas
+	Expected output	Numatomas rezultatas
+	Favourites	Mėgstamiausi
+	HTML (shown as text, not run):	HTML (rodomas kaip tekstas, nevykdomas):
+	Import Report	Importavimo ataskaita
+	Important	Svarbu
+	Imported	Importuota
+	Mine	Mano
+	Motion blur	Judesio suliejimas
+	Motion blur angle	Judesio suliejimo kampas
+	No plans yet.	Planų dar nėra.
+	Not carried into the exported file:	Neperkelta į eksportuotą failą:
+	Nothing was changed: the clip keeps its keyframes.	Nieko nepakeista: klipas išlaiko savo pagrindinius kadrus.
+	Own	Savi
+	Plan Review	Plano peržiūra
+	Plan scope	Plano apimtis
+	Plans are not available: {why}	Planai nepasiekiami: {why}
+	Recently used	Neseniai naudoti
+	Remove from favourites	Pašalinti iš mėgstamiausių
+	Replace keyframes	Pakeisti pagrindinius kadrus
+	Risks	Rizikos
+	Session	Seansas
+	Show report	Rodyti ataskaitą
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klipas jau turi pagrindinius kadrus ten, kur šis receptas animuoja. Pakeisti juos recepto kadrais? Vienas „Atšaukti“ juos sugrąžins.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Rezultatas nėra tapatus šaltinio programos išvesčiai: {unsupported} elementai nebuvo importuoti, o {converted} buvo konvertuoti apytiksliai.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Šiame projekte nėra 3D išteklių. Importuokite glTF, GLB, OBJ arba STL failą.
+	Tip	Patarimas
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
+	{n} plans	{n} planai
 	Object Tracking and Control	Objektų sekimas ir valdymas
 	Camera Tracking	Kameros sekimas
 	Camera Marks	Kameros žymės

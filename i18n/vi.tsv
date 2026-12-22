@@ -6278,6 +6278,75 @@ export.summary	Low	thấp
 	Swap ADM Tracks…	Hoán đổi rãnh ADM…
 	Swapped ({n} objects moved): {file}	Đã hoán đổi (đã chuyển {n} đối tượng): {file}
 	{n} tracks, {m} objects	{n} rãnh, {m} đối tượng
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Phụ đề đi vào chuỗi đang hoạt động. Tệp bản ghi hoặc oEmbed cần một mục.
+	Imported ({provider}).	Đã nhập ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (mục {item}): {provider}, phiên bản {revision}, {file}
+	Add to selection	Thêm vào vùng chọn
+	Area selection	Chọn vùng
+	Combination	Tổ hợp
+	Deselect	Bỏ chọn
+	Multi-button gesture	Cử chỉ nhiều nút
+	On release	Khi thả nút
+	Rocker	Cử chỉ bập bênh
+	Wheel	Con lăn
+	Wheel down	Con lăn xuống
+	Wheel left	Con lăn trái
+	Wheel right	Con lăn phải
+	Wheel up	Con lăn lên
+	after {gesture}	sau {gesture}
+	area	vùng
+	gesture	cử chỉ
+	rocker	bập bênh
+	selection	vùng chọn
+	Goal	Mục tiêu
+	(start of the plan)	(đầu kế hoạch)
+	3D (ST 429-10)	3D lập thể (ST 429-10)
+	Acceptance criteria	Tiêu chí nghiệm thu
+	Add to favourites	Thêm vào mục yêu thích
+	Agent	Tác nhân
+	All motion	Mọi chuyển động
+	All origins	Mọi nguồn gốc
+	All recipes	Mọi công thức
+	Anchor X	Điểm neo X
+	Anchor Y	Điểm neo Y
+	Apply Effect	Áp dụng hiệu ứng
+	Caution	Thận trọng
+	Certificates	Chứng chỉ
+	Changes requested	Yêu cầu chỉnh sửa
+	Completed	Hoàn thành
+	Content hash: {hash}	Mã băm nội dung: {hash}
+	Dependencies	Phụ thuộc
+	Exclusions	Loại trừ
+	Executing	Đang thực thi
+	Execution authorized	Đã cấp phép thực thi
+	Expected output	Đầu ra dự kiến
+	Favourites	Yêu thích
+	HTML (shown as text, not run):	HTML (hiển thị dạng văn bản, không chạy):
+	Import Report	Báo cáo nhập
+	Important	Quan trọng
+	Imported	Đã nhập
+	Mine	Của tôi
+	Motion blur	Làm mờ chuyển động
+	Motion blur angle	Góc làm mờ chuyển động
+	No plans yet.	Chưa có kế hoạch nào.
+	Not carried into the exported file:	Không được chuyển sang tệp đã xuất:
+	Nothing was changed: the clip keeps its keyframes.	Không có gì thay đổi: clip vẫn giữ nguyên các khung hình chính.
+	Own	Tự tạo
+	Plan Review	Xem xét kế hoạch
+	Plan scope	Phạm vi kế hoạch
+	Plans are not available: {why}	Không có kế hoạch: {why}
+	Recently used	Dùng gần đây
+	Remove from favourites	Xóa khỏi mục yêu thích
+	Replace keyframes	Thay thế khung hình chính
+	Risks	Rủi ro
+	Session	Phiên làm việc
+	Show report	Hiện báo cáo
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Clip đã có khung hình chính tại vị trí công thức này tạo hoạt ảnh. Thay bằng khung hình chính của công thức? Một lần Hoàn tác sẽ khôi phục lại.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Kết quả không giống hệt đầu ra của chương trình nguồn: {unsupported} thành phần không được nhập và {converted} thành phần được chuyển đổi gần đúng.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dự án này không có tài nguyên 3D. Hãy nhập tệp glTF, GLB, OBJ hoặc STL.
+	Tip	Mẹo
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
+	{n} plans	{n} kế hoạch
 	Object Tracking and Control	Theo dõi và điều khiển đối tượng
 	Camera Tracking	Theo dõi máy quay
 	Camera Marks	Đánh dấu máy quay

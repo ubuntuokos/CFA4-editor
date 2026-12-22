@@ -54,7 +54,9 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
-pub const HUMAN_ONLY: &[&str] = &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide"];
+/// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
+pub const HUMAN_ONLY: &[&str] =
+    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log"];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {

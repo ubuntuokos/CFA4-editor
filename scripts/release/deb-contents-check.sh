@@ -76,7 +76,7 @@ install -d "$STAGE/usr/lib/cfa4/python"
 cp -R "$ROOT/python/cfa4_qt" "$STAGE/usr/lib/cfa4/python/"
 # the translation catalogs, as package.sh copies them (AC-12: verify_deb now requires them)
 mkdir -p "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n"
-cp "$ROOT"/i18n/*.tsv "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
+cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
 find "$STAGE/usr/lib/cfa4/python" -name __pycache__ -type d -prune -exec rm -rf {} +
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"

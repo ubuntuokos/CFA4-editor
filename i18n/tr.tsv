@@ -6279,6 +6279,75 @@ export.summary	Low	düşük
 	Swap ADM Tracks…	ADM izlerini değiştir…
 	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
 	{n} tracks, {m} objects	{n} iz, {m} nesne
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Altyazılar etkin sekansta yer alır. Transkript veya oEmbed dosyası bir öğe gerektirir.
+	Imported ({provider}).	İçe aktarıldı ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (öğe {item}): {provider}, revizyon {revision}, {file}
+	Add to selection	Seçime ekle
+	Area selection	Alan seçimi
+	Combination	Kombinasyon
+	Deselect	Seçimi kaldır
+	Multi-button gesture	Çok düğmeli hareket
+	On release	Bırakıldığında
+	Rocker	Tahterevalli hareketi
+	Wheel	Tekerlek
+	Wheel down	Tekerlek aşağı
+	Wheel left	Tekerlek sola
+	Wheel right	Tekerlek sağa
+	Wheel up	Tekerlek yukarı
+	after {gesture}	{gesture} sonrası
+	area	alan
+	gesture	hareket
+	rocker	tahterevalli
+	selection	seçim
+	Goal	Hedef
+	(start of the plan)	(planın başlangıcı)
+	3D (ST 429-10)	Stereoskopik 3D (ST 429-10)
+	Acceptance criteria	Kabul kriterleri
+	Add to favourites	Favorilere ekle
+	Agent	Yazılım ajanı
+	All motion	Tüm hareketler
+	All origins	Tüm kaynaklar
+	All recipes	Tüm tarifler
+	Anchor X	Bağlantı noktası X
+	Anchor Y	Bağlantı noktası Y
+	Apply Effect	Efekt Uygula
+	Caution	Dikkat
+	Certificates	Sertifikalar
+	Changes requested	Değişiklik istendi
+	Completed	Tamamlandı
+	Content hash: {hash}	İçerik özeti: {hash}
+	Dependencies	Bağımlılıklar
+	Exclusions	İstisnalar
+	Executing	Yürütülüyor
+	Execution authorized	Yürütme onaylandı
+	Expected output	Beklenen çıktı
+	Favourites	Favoriler
+	HTML (shown as text, not run):	HTML (metin olarak gösterilir, çalıştırılmaz):
+	Import Report	İçe Aktarma Raporu
+	Important	Önemli
+	Imported	İçe aktarılan
+	Mine	Benim
+	Motion blur	Hareket bulanıklığı
+	Motion blur angle	Hareket bulanıklığı açısı
+	No plans yet.	Henüz plan yok.
+	Not carried into the exported file:	Dışa aktarılan dosyaya aktarılmadı:
+	Nothing was changed: the clip keeps its keyframes.	Hiçbir şey değiştirilmedi: klip kendi anahtar karelerini koruyor.
+	Own	Kendi
+	Plan Review	Plan İncelemesi
+	Plan scope	Plan kapsamı
+	Plans are not available: {why}	Planlar kullanılamıyor: {why}
+	Recently used	Son kullanılanlar
+	Remove from favourites	Favorilerden kaldır
+	Replace keyframes	Anahtar kareleri değiştir
+	Risks	Riskler
+	Session	Oturum
+	Show report	Raporu göster
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klipte bu tarifin canlandırdığı yerde zaten anahtar kareler var. Tarifinkilerle değiştirilsin mi? Tek bir Geri Al onları geri getirir.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Sonuç kaynak programın çıktısıyla birebir aynı değil: {unsupported} öğe içe aktarılamadı ve {converted} öğe yaklaşık olarak dönüştürüldü.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Bu projede 3D varlık yok. Bir glTF, GLB, OBJ veya STL dosyası içe aktarın.
+	Tip	İpucu
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
+	{n} plans	{n} plan
 	Object Tracking and Control	Nesne izleme ve denetim
 	Camera Tracking	Kamera izleme
 	Camera Marks	Kamera işaretleri

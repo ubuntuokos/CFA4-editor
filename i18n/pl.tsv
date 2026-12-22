@@ -6278,6 +6278,75 @@ export.summary	Low	niska
 	Swap ADM Tracks…	Zamień ścieżki ADM…
 	Swapped ({n} objects moved): {file}	Zamieniono (przeniesiono obiektów: {n}): {file}
 	{n} tracks, {m} objects	Ścieżek: {n}, obiektów: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Napisy trafiają do aktywnej sekwencji. Plik transkrypcji lub oEmbed wymaga elementu.
+	Imported ({provider}).	Zaimportowano ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (element {item}): {provider}, wersja {revision}, {file}
+	Add to selection	Dodaj do zaznaczenia
+	Area selection	Zaznaczenie obszaru
+	Combination	Kombinacja
+	Deselect	Odznacz
+	Multi-button gesture	Gest wieloprzyciskowy
+	On release	Przy zwolnieniu
+	Rocker	Kołyska
+	Wheel	Kółko
+	Wheel down	Kółko w dół
+	Wheel left	Kółko w lewo
+	Wheel right	Kółko w prawo
+	Wheel up	Kółko w górę
+	after {gesture}	po {gesture}
+	area	obszar
+	gesture	gest
+	rocker	kołyska
+	selection	zaznaczenie
+	Goal	Cel
+	(start of the plan)	(początek planu)
+	3D (ST 429-10)	Stereoskopowe 3D (ST 429-10)
+	Acceptance criteria	Kryteria akceptacji
+	Add to favourites	Dodaj do ulubionych
+	Agent	Agent programowy
+	All motion	Wszystkie ruchy
+	All origins	Wszystkie pochodzenia
+	All recipes	Wszystkie receptury
+	Anchor X	Punkt zakotwiczenia X
+	Anchor Y	Punkt zakotwiczenia Y
+	Apply Effect	Zastosuj efekt
+	Caution	Ostrzeżenie
+	Certificates	Certyfikaty
+	Changes requested	Wymagane zmiany
+	Completed	Ukończono
+	Content hash: {hash}	Skrót treści: {hash}
+	Dependencies	Zależności
+	Exclusions	Wykluczenia
+	Executing	Wykonywanie
+	Execution authorized	Wykonanie zatwierdzone
+	Expected output	Oczekiwany wynik
+	Favourites	Ulubione
+	HTML (shown as text, not run):	HTML (wyświetlany jako tekst, nie uruchamiany):
+	Import Report	Raport importu
+	Important	Ważne
+	Imported	Zaimportowane
+	Mine	Moje
+	Motion blur	Rozmycie ruchu
+	Motion blur angle	Kąt rozmycia ruchu
+	No plans yet.	Brak planów.
+	Not carried into the exported file:	Nie przeniesiono do wyeksportowanego pliku:
+	Nothing was changed: the clip keeps its keyframes.	Nic nie zmieniono: klip zachowuje swoje klatki kluczowe.
+	Own	Własne
+	Plan Review	Przegląd planu
+	Plan scope	Zakres planu
+	Plans are not available: {why}	Plany są niedostępne: {why}
+	Recently used	Ostatnio używane
+	Remove from favourites	Usuń z ulubionych
+	Replace keyframes	Zastąp klatki kluczowe
+	Risks	Ryzyka
+	Session	Sesja
+	Show report	Pokaż raport
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip ma już klatki kluczowe w miejscu animowanym przez tę recepturę. Zastąpić je klatkami z receptury? Jedno Cofnij je przywróci.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Wynik nie jest identyczny z wyjściem programu źródłowego: {unsupported} elementów nie zaimportowano, a {converted} przekonwertowano w przybliżeniu.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Ten projekt nie zawiera zasobów 3D. Zaimportuj plik glTF, GLB, OBJ lub STL.
+	Tip	Wskazówka
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
+	{n} plans	{n} planów
 	Object Tracking and Control	Śledzenie i sterowanie obiektami
 	Camera Tracking	Śledzenie kamery
 	Camera Marks	Znaczniki kamery

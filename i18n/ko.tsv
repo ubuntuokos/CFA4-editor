@@ -6272,6 +6272,75 @@
 	Swap ADM Tracks…	ADM 트랙 바꾸기…
 	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
 	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	자막은 활성 시퀀스로 들어갑니다. 대본 또는 oEmbed 파일에는 항목이 필요합니다.
+	Imported ({provider}).	가져왔습니다 ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (항목 {item}): {provider}, 리비전 {revision}, {file}
+	Add to selection	선택에 추가
+	Area selection	영역 선택
+	Combination	조합
+	Deselect	선택 해제
+	Multi-button gesture	다중 버튼 제스처
+	On release	놓을 때
+	Rocker	로커
+	Wheel	휠
+	Wheel down	휠 아래로
+	Wheel left	휠 왼쪽으로
+	Wheel right	휠 오른쪽으로
+	Wheel up	휠 위로
+	after {gesture}	{gesture} 후
+	area	영역
+	gesture	제스처
+	rocker	로커
+	selection	선택
+	Goal	목표
+	(start of the plan)	(계획 시작)
+	3D (ST 429-10)	입체 3D (ST 429-10)
+	Acceptance criteria	수락 기준
+	Add to favourites	즐겨찾기에 추가
+	Agent	에이전트
+	All motion	모든 모션
+	All origins	모든 출처
+	All recipes	모든 레시피
+	Anchor X	앵커 X
+	Anchor Y	앵커 Y
+	Apply Effect	효과 적용
+	Caution	주의
+	Certificates	인증서
+	Changes requested	변경 요청됨
+	Completed	완료됨
+	Content hash: {hash}	콘텐츠 해시: {hash}
+	Dependencies	종속성
+	Exclusions	제외 항목
+	Executing	실행 중
+	Execution authorized	실행 승인됨
+	Expected output	예상 출력
+	Favourites	즐겨찾기
+	HTML (shown as text, not run):	HTML (텍스트로 표시되며 실행되지 않음):
+	Import Report	가져오기 보고서
+	Important	중요
+	Imported	가져옴
+	Mine	내 항목
+	Motion blur	모션 블러
+	Motion blur angle	모션 블러 각도
+	No plans yet.	아직 계획이 없습니다.
+	Not carried into the exported file:	내보낸 파일로 전달되지 않음:
+	Nothing was changed: the clip keeps its keyframes.	변경된 내용이 없습니다: 클립이 기존 키프레임을 유지합니다.
+	Own	자체 제작
+	Plan Review	계획 검토
+	Plan scope	계획 범위
+	Plans are not available: {why}	계획을 사용할 수 없습니다: {why}
+	Recently used	최근 사용
+	Remove from favourites	즐겨찾기에서 제거
+	Replace keyframes	키프레임 바꾸기
+	Risks	위험 요소
+	Session	세션
+	Show report	보고서 표시
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	이 레시피가 애니메이션하는 위치에 클립의 키프레임이 이미 있습니다. 레시피의 키프레임으로 바꾸시겠습니까? 실행 취소 한 번으로 되돌릴 수 있습니다.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	결과가 원본 프로그램의 출력과 동일하지 않습니다: {unsupported}개 요소는 가져오지 못했고 {converted}개는 근사 변환되었습니다.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	이 프로젝트에는 3D 에셋이 없습니다. glTF, GLB, OBJ 또는 STL 파일을 가져오세요.
+	Tip	팁
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
+	{n} plans	계획 {n}개
 	Object Tracking and Control	객체 추적 및 제어
 	Camera Tracking	카메라 추적
 	Camera Marks	카메라 마크

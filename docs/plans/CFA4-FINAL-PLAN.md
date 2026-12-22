@@ -287,18 +287,18 @@ Kereső, szűrők, előnézeti panel, paraméter-inspektor, Apply; i18n (`i18n/*
 F6a átmenet; F6b tipográfia (TITLE-CREDITS C-fázisai után, `CFA4_FONTS_DIR`, nincs új betűfájl); F6c stílus (209 stílus az inventory alapján; a stílus-csomag formátuma a WeftCut ADR 0126 mintájára, 13. szakasz W-5).
 **Kiegészítés (16. szakasz, H-21):** G-9 adatvezérelt diagram-/térkép-receptek és előadó-módos diasor (a VFX-001 gazdájával egyeztetve, R1.4); G-10 stílus-leírás kinyerése referenciából (F6c).
 
-**Kiegészítés (18. szakasz, L-2, L-3):** az új panelszövegek a `hu.tsv`-ben és az `es.tsv`-ben vannak; a megjelenített recept- és stílusnév, valamint összefoglaló fordítható `i18n/*.tsv`-kulccsal (`recipe.<id>.name`, angol a forrás); a címkék, paraméterkulcsok és a séma angol marad.
+**Kiegészítés (18. szakasz, L-2, L-3):** az új panelszövegek mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak (`test_i18n_complete.py` zöld); a megjelenített recept- és stílusnév, valamint összefoglaló fordítható `i18n/*.tsv`-kulccsal (`recipe.<id>.name`, angol a forrás); a címkék, paraméterkulcsok és a séma angol marad.
 
 ### F7 – SFX integráció
 Licenc-audit után, a meglévő Audio Tools használatával; csak licencelt hang érhető el; nincs commitolt hang (R6.4).
 
-**Kiegészítés (18. szakasz, L-2, L-3):** az új SFX-panel szövegei a `hu.tsv`-ben és az `es.tsv`-ben vannak; a megjelenített SFX-név fordítható `i18n/*.tsv`-kulccsal.
+**Kiegészítés (18. szakasz, L-2, L-3):** az új SFX-panel szövegei mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak (`test_i18n_complete.py` zöld); a megjelenített SFX-név fordítható `i18n/*.tsv`-kulccsal.
 
 ### F8 – Production Gate Engine (B) + Production Workspace
 Motion Video Skill állapotgép és hét szakasz (REF → STORY → CHARACTER → KEYFRAMES → CLIPS → AUDIO → EDIT/FINAL), BLOCK→FIX→RECHECK, artefaktum-érvénytelenítés revízió+hash alapján, beat grid mint metaadat (opcionális bemenet: a hang ismétlődési periódusa az F2 hang-autokorrelációs felismeréséből), FINAL emberi review nélkül nem lehet teljes PASS, új szabályok OBSERVE módban indulnak. A gate-eredmény az S1 `ApprovalRecord` bemenete; a QA az S5 keretrendszer első plugin-készlete. **WeftCut-elemek (13. szakasz):** a szakaszok zárt szókincse és megfigyelt jelzései, három kör után Tack (W-4), valamint a „csak helyes válasszal rendelkező szabályok” audittáblája (W-3). Provider nélkül is fut (`WAITING_FOR_MEDIA`, nem hamis PASS). **Átvétel:** Motion Video Skill AC-01…AC-22, különösen AC-14, AC-19, AC-22.
 **Kiegészítés (16. szakasz, H-21, H-22):** a Production Workspace nézet neve **Production Board**; G-2 kontaktlap-kapu; G-7 minőségi ellenőrzések (tempó-eloszlás, „diavetítés-kockázat”, ismétlődő variáns, forrásmédia-felülvizsgálat) OBSERVE módban (H-17).
 
-**Kiegészítés (18. szakasz, L-2):** a Production Board szövegei a `hu.tsv`-ben és az `es.tsv`-ben vannak; `test_qt_translations.py` zöld.
+**Kiegészítés (18. szakasz, L-2):** a Production Board szövegei mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak; `test_i18n_complete.py` (és `test_qt_translations.py`) zöld.
 
 ### F9 – Ágens-platform (S2) – az AI-rétegek közös alapja
 - Capability-regiszter (Skill Registry kiterjesztése, nem új tár) a Story-modell mezőivel; donor-intake csak a kész SkillEvaluator-szinteken át.
@@ -310,7 +310,7 @@ Motion Video Skill állapotgép és hét szakasz (REF → STORY → CHARACTER �
 - **Átvétel:** egy ügynök sem lát más projektet, nem módosít jóváhagyott állapotot, korlát elérésekor leáll és értesít; minden futás visszakövethető.
 **Kiegészítés (16. szakasz, H-21):** G-6 `PipelineTemplate` adat (gyártási típusok mint `TaskGraph`-sablonok).
 
-**Kiegészítés (18. szakasz, L-2, L-6):** az Agent-panel szövegei a `hu.tsv`-ben és az `es.tsv`-ben vannak; nincs modell a csomagban (H-24).
+**Kiegészítés (18. szakasz, L-2, L-6):** az Agent-panel szövegei mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak (`test_i18n_complete.py` zöld); nincs modell a csomagban (H-24).
 
 ### F10 – Story-állapotréteg (D, adat és követők)
 Story State Engine (állapotátmenet, esemény, érvényességi intervallum, ütközés-detektálás, visszatérés korábbi állapotra, öröklés), Character Identity + Appearance State, Prop State, Scene/Location State, **Reference Version Manager** (S3-ra: hash, szülő, jóváhagyás, diff, jóváhagyott referencia nem írható felül, korábbi jelenet újragenerálása a történeti időben érvényes referenciával), Timeline State Binding (Tick-alapú idők), PG `story` séma, `cfa4_audit`. A kötelező invariánsok (Story §3.5) tesztelve.
@@ -328,13 +328,13 @@ AVS-01 (tervező, Director-feladatokkal), AVS-04 + ShotCraft AI Shot Planner + S
 AVS-03 (vágási javaslatok, igazítás beszédhez, redundancia; a redundancia-felismerés opcionálisan használhatja az F2 ismétlődés-keresését), AVS-09 (variánsok ágként, az eredeti idővonal megőrzése), AVS-11 (editorial QA az S5-ön, javítás csak engedéllyel; az audit a W-3 szerinti szabálytáblával, a lejátszófej-környezet a W-7 szerint), AVS-12 (kompatibilitás, függőségek, redundáns skillek párhuzamos futásának tiltása). **Átvétel:** AVS AC-11…AC-13, AC-20; az ügynök a projektet jóváhagyás nélkül soha nem módosítja.
 **Kiegészítés (16. szakasz, H-21):** G-5 szerkesztési munkafolyamat mentése újrafelhasználható sablonként (média cseréje, tömeges gyártás); G-6 gyártási típus sablonok; G-7 ellenőrzések.
 
-**Kiegészítés (18. szakasz, L-2):** az új Qt6-panelek szövegei a `hu.tsv`-ben és az `es.tsv`-ben vannak.
+**Kiegészítés (18. szakasz, L-2):** az új Qt6-panelek szövegei mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak (`test_i18n_complete.py` zöld).
 
 ### F14 – Többügynökös koordinátor és Story Continuity Studio (D + Qt6)
 Koordinátor az `TaskGraph` fölött (Director → Story/Shot Planner → Asset Agent → Generation Agent → Review Agent → Repair Agent), Qt6-panelek: Story Overview, Story State Editor, Character/Prop/Scene Continuity, Reference Manager, Agents, Clip Review, Repair Queue, Approval Center, Scheduler nézet (a `tasks` sorra), Timeline Inspector (külön inspector panel, a Timeline nem túlterhelt). **Átvétel:** Story AC-08, AC-09, AC-13, AC-14, AC-17; E2E-01, E2E-07; UI-tesztek.
 **Kiegészítés (16. szakasz, H-21):** G-3 futás-visszajátszás az audit- és átmenetnaplóból (Production Board).
 
-**Kiegészítés (18. szakasz, L-2):** a Story Studio panelek szövegei a `hu.tsv`-ben és az `es.tsv`-ben vannak; `test_qt_translations.py` zöld.
+**Kiegészítés (18. szakasz, L-2):** a Story Studio panelek szövegei mind a 32 teljes katalógusban (`i18n/*.tsv`, plusz brit eltérésnél `en-gb.tsv`) 100%-on megvannak; `test_i18n_complete.py` (és `test_qt_translations.py`) zöld.
 
 ### F15 – Minőség-, teljesítmény-, biztonság- és licenckapu
 Unit/integrációs/UI/E2E tesztek (Story §19), PG-integritás, biztonsági tesztek (ügynök-izoláció, prompt injection, hitelesítő adat, karantén), teljesítmény (draft/standard/HQ, VRAM-szűk, CPU-only A/B), stabilitás (hibás recept, hiányzó asset, provider-hiba, cache-sérülés, DB-kiesés), License Gate (source és binary), Ubuntu 26.04 amd64 validáció, Final Acceptance Report. **A halasztott-tétel nyilvántartás (14. szakasz) minden sora lezárt vagy indokolt, jóváhagyott kivétel; nyitott sorral a Final Acceptance Report nem adható ki.** Az ügynöki képességeket a szkriptelt ügynök-tesztsor mérje (E5; WeftCut bench-minta, W-10). Bizonyíték: szűretlen naplók (R6.3), `cargo xtask ci`, `cargo test --workspace --exclude cfa4-ui --release`, `ruff`, `mypy`, `pytest`, `cfa4-doctor --strict`. Kihagyott fizikai teszt: sor a `deferred-physical-tests.md`-be (R1.15).
@@ -635,7 +635,7 @@ Forrás: a 2026-12-19-i nyelvi és csomag-ellenőrzés (N-1…N-7: ~300 hiányz�
 | Kód | Tétel | Fázis | Állapot |
 |---|---|---|---|
 | L-1 | A ~300 hiányzó fordítás nyilvántartása és pótlása (H-23) | F15 | **ELDÖNTVE** |
-| L-2 | Minden új Qt6-panelt hozó fázis átvételi feltétele: az új szövegek a `hu.tsv`-ben és az `es.tsv`-ben; `test_qt_translations.py` zöld | F6c, F7, F8, F9, F13, F14 | **ELDÖNTVE** |
+| L-2 | Minden új Qt6-panelt hozó fázis átvételi feltétele: az új szövegek mind a 32 teljes katalógusban (`i18n/<nyelv>.tsv`, plusz brit eltérésnél `en-gb.tsv`) **100%-on** megvannak; `python/tests/test_i18n_complete.py` (és `test_qt_translations.py`) zöld | F6c, F7, F8, F9, F13, F14 | **ELDÖNTVE** (egységesítve: István, 2026-12-21) |
 | L-3 | Recept-/stílus-/SFX-név és összefoglaló fordítható `i18n/*.tsv`-kulccsal; címkék, kulcsok, séma angol | F5, F6a–c, F7 | **ELDÖNTVE** (b) |
 | L-4 | Csomagolási átvétel az F15-ben; recept-/stílus-/SFX-adat a `usr/share/cfa4/` alatt | F5, F15 | **ELDÖNTVE** |
 | L-5 | Binary License Gate a csomagon | F15 | **ELDÖNTVE** |
@@ -654,7 +654,7 @@ Az L-1…L-8 sorok változatlanok és érvényesek. A `CFA4-TV-LOKALIZACIO-ES-CS
 | L-9 | **Egyetlen fordítási rendszer.** Minden fordítás az `i18n/<nyelv>.tsv`-ben van (R5.8, 2026-11-09). Qt Linguist (`.ts`/`.qm`, `lupdate`/`lrelease`) nem készül; bevezetése csak új tulajdonosi döntéssel és külön tervvel lehetséges | minden | **ELDÖNTVE** |
 | L-10 | **Névtér fázisonként.** Minden fázis saját kulcs-névteret kap (`recipe.*`, `style.*`, `sfx.*`, `agent.*`, `story.*`, `board.*`; a TV: `tv.qc.*`, `tv.ingest.*`, `tv.rundown.*`); egy PR csak a saját sorait adja a katalógushoz, nem rendez át (R1.10). Az L-3 szerinti `recipe.<id>.name` ennek a szabálynak a példánya | F5–F14, TV | **ELDÖNTVE** |
 | L-11 | **Stabil azonosító és fordítható szöveg szétválasztása.** A szabály-, hiba- és súlyossági azonosító, a séma-kulcs és a hibakód angol, stabil, nem fordítható. A cím, a magyarázat és a javasolt teendő fordítható katalógus-kulcs. A jelentésfájl (`ReviewReport`, a W-3 audit, a TV QC- és csomag-jelentése) az azonosítót és az angol szöveget tárolja (reprodukálható, nyelvfüggetlen), a megjelenítő fordít | F8, F11, F13, TV | **ELDÖNTVE** |
-| L-12 | **Honosítási átvételi teszt.** Minden új kulcsnak van `hu` és `es` fordítása; a helyőrzők (`{name}`) egyeznek; nincs forrás nélküli fordítás; a teszt a Python-oldali (`tr`) hívásokra és a BacklotHub-szövegekre is kiterjed (ha a meglévő teszt nem fedi, bővül). A BacklotHub szerkesztőfolyamaton kívül fut (R5.4a): angol kulcsot ad, a Qt6 panel fordít. Hiányzó katalógusnál az angol forrásszöveg látszik, összeomlás nincs (R2.1). Motorüzenet, CLI, vezérlőcsatorna, MCP angol marad | minden | **ELDÖNTVE** |
+| L-12 | **Honosítási átvételi teszt.** Minden új kulcsnak minden teljes katalógusban (mind a 32 teljes `i18n/<nyelv>.tsv`, **100%**, plusz brit eltérésnél `en-gb.tsv`) van fordítása a `python/tests/test_i18n_complete.py` kapuval (angol forrásmásolat elutasítva, az `i18n/required/baseline-missing.json` küszöb csak csökkenhet); a helyőrzők (`{name}`) egyeznek; nincs forrás nélküli fordítás; a teszt a Python-oldali (`tr`/`fmt`/`N_`) hívásokra és a BacklotHub-szövegekre is kiterjed (ha a meglévő teszt nem fedi, bővül). A BacklotHub szerkesztőfolyamaton kívül fut (R5.4a): angol kulcsot ad, a Qt6 panel fordít. Hiányzó katalógusnál az angol forrásszöveg látszik, összeomlás nincs (R2.1). Motorüzenet, CLI, vezérlőcsatorna, MCP angol marad | minden | **ELDÖNTVE** (egységesítve: István, 2026-12-21) |
 | L-13 | **Közös magyar szószedet.** Egy szószedet a `docs/` alatt, a `hu.tsv` meglévő szóhasználatához igazodva: recept, kulcskocka, Production Board, ügynök, valamint a TV-szakszavak (rundown, story, ingest, karantén, growing media, fallback, severity). Új szó a szószedetbe kerül, mielőtt a katalógusba | F5, F8, F13, TV | **ELDÖNTVE** |
 | L-14 | **Gépi fordítás szabálya.** A `hu` és `es` sorok emberi átnézéssel kerülnek be. Az L-1 (H-23) pótlásánál a többi nyelven gépi előfordítás megengedett, de a PR leírása jelzi, és a kihagyott anyanyelvi átnézésről sor kerül a `docs/development/deferred-physical-tests.md`-be (R1.15). A HTE (`CFA4-HUNGARIAN-TRANSLATION-ENGINE-001`) a médiatartalom (felirat) fordítására való, nem a felületi katalógus gépi töltésére | F15, TV | **ELDÖNTVE** |
 | L-15 | **Csomagolás hatóköre.** Csak Linux x86_64 (R5.1): `.deb`, AppImage, `tar.gz` és Flatpak ugyanazt a tartalmat adja. Az aarch64 és riscv64 ágak (`docs/releasing.md`; a `package.sh` már csak x86_64-et enged) ellentmondanak az R5.1-nek, a tervek nem építenek rájuk; auditált eltávolításuk külön projekt | F15, TV | **ELDÖNTVE** |
@@ -665,7 +665,7 @@ Az L-1…L-8 sorok változatlanok és érvényesek. A `CFA4-TV-LOKALIZACIO-ES-CS
 
 **Pontosítások a meglévő sorokhoz (a döntési sorok szövege nem változik).**
 - **L-1 / H-23:** a számok (`hu.tsv` 6 298, a többi 5 995–5 998) a 2026-12-19-i mérés értékei. A `main` ma `hu.tsv` 6 518 sort, `es.tsv` 6 244 sort tartalmaz, ezért az átvételkor újra kell mérni; a pótlás célja a H-23 szerinti „minden teljes katalógus lefedi a magyar kulcsait”. A meglévő `test_qt_translations.py` ennél lazább (a `hu` teljes, a többi legalább a `COVERAGE = 0,98` arányban): az L-1 átvételéhez a küszöb 1,0-ra emelése vagy külön teszt kell, ennek a teszt-változtatásnak a gazdája a fordítási projekté.
-- **L-2:** a kötelező nyelvek `hu` és `es`, a forrásszöveg angol; a TV-LOK Q-L2 ugyanezt mondja.
+- **L-2:** az egységes kötelező hatókör mind a 32 teljes katalógus (`i18n/<nyelv>.tsv`, plusz brit eltérésnél `en-gb.tsv`) **100%-on** a `python/tests/test_i18n_complete.py` kapuval (István döntése, 2026-12-21: „Minden teljes katalógus 100%-on (test_i18n_complete.py)”); a forrásszöveg angol.
 - **L-4:** a csomagolás a `packaging/linux/package.sh` és az `nfpm.yaml` bővítése, a katalógusok már a csomagba kerülnek (`cfa4_qt/i18n`); az új adat a `usr/share/cfa4/` alá megy.
 
 **Azonosított egyezések (nincs ütközés):** a kötelező nyelvek; az `i18n/*.tsv` mint egyetlen rendszer; a `usr/share/cfa4/` mint adat-hely; a négy csomagformátum; a csomagolt telepítés ellenőrzése; a modell-szabály (TV-LOK-ban nincs ellentmondó sor); az SBOM és az attribúció.

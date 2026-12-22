@@ -6261,6 +6261,75 @@
 	Swap ADM Tracks…	Поміняти доріжки ADM…
 	Swapped ({n} objects moved): {file}	Замінено (переміщено об’єктів: {n}): {file}
 	{n} tracks, {m} objects	Доріжок: {n}, об’єктів: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитри додаються до активної секвенції. Файл транскрипції або oEmbed потребує елемент.
+	Imported ({provider}).	Імпортовано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (елемент {item}): {provider}, ревізія {revision}, {file}
+	Add to selection	Додати до виділення
+	Area selection	Виділення області
+	Combination	Комбінація
+	Deselect	Зняти виділення
+	Multi-button gesture	Багатокнопковий жест
+	On release	При відпусканні
+	Rocker	Гойдалка
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо вліво
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вгору
+	after {gesture}	після {gesture}
+	area	область
+	gesture	жест
+	rocker	гойдалка
+	selection	виділення
+	Goal	Мета
+	(start of the plan)	(початок плану)
+	3D (ST 429-10)	Стереоскопічне 3D (ST 429-10)
+	Acceptance criteria	Критерії приймання
+	Add to favourites	Додати до обраного
+	Agent	Агент
+	All motion	Усі рухи
+	All origins	Усі джерела
+	All recipes	Усі рецепти
+	Anchor X	Опорна точка X
+	Anchor Y	Опорна точка Y
+	Apply Effect	Застосувати ефект
+	Caution	Обережно
+	Certificates	Сертифікати
+	Changes requested	Потрібні зміни
+	Completed	Завершено
+	Content hash: {hash}	Хеш вмісту: {hash}
+	Dependencies	Залежності
+	Exclusions	Винятки
+	Executing	Виконується
+	Execution authorized	Виконання дозволено
+	Expected output	Очікуваний результат
+	Favourites	Обране
+	HTML (shown as text, not run):	HTML (показано як текст, не виконується):
+	Import Report	Звіт про імпорт
+	Important	Важливо
+	Imported	Імпортовані
+	Mine	Мої
+	Motion blur	Розмиття в русі
+	Motion blur angle	Кут розмиття в русі
+	No plans yet.	Планів ще немає.
+	Not carried into the exported file:	Не перенесено до експортованого файлу:
+	Nothing was changed: the clip keeps its keyframes.	Нічого не змінено: кліп зберігає свої ключові кадри.
+	Own	Власні
+	Plan Review	Огляд плану
+	Plan scope	Обсяг плану
+	Plans are not available: {why}	Плани недоступні: {why}
+	Recently used	Нещодавно використані
+	Remove from favourites	Вилучити з обраного
+	Replace keyframes	Замінити ключові кадри
+	Risks	Ризики
+	Session	Сеанс
+	Show report	Показати звіт
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Кліп уже має ключові кадри там, де анімує цей рецепт. Замінити їх кадрами рецепта? Одне «Скасувати» поверне їх.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Результат не ідентичний виводу вихідної програми: {unsupported} елементів не імпортовано, а {converted} перетворено наближено.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	У цьому проєкті немає 3D-ресурсів. Імпортуйте файл glTF, GLB, OBJ або STL.
+	Tip	Порада
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
+	{n} plans	{n} планів
 	Object Tracking and Control	Відстеження та керування об'єктами
 	Camera Tracking	Трекінг камери
 	Camera Marks	Позначки камери

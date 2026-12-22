@@ -6281,6 +6281,75 @@ export.summary	Low	დაბალი
 	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
 	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
 	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	სუბტიტრები აქტიურ მიმდევრობაში გადადის. ტრანსკრიპტის ან oEmbed ფაილს ელემენტი სჭირდება.
+	Imported ({provider}).	იმპორტირებულია ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (ელემენტი {item}): {provider}, რევიზია {revision}, {file}
+	Add to selection	მონიშვნაში დამატება
+	Area selection	არის მონიშვნა
+	Combination	კომბინაცია
+	Deselect	მონიშვნის მოხსნა
+	Multi-button gesture	მრავალღილაკიანი ჟესტი
+	On release	გაშვებისას
+	Rocker	გადართვის ჟესტი
+	Wheel	გორგოლაჭი
+	Wheel down	გორგოლაჭი ქვემოთ
+	Wheel left	გორგოლაჭი მარცხნივ
+	Wheel right	გორგოლაჭი მარჯვნივ
+	Wheel up	გორგოლაჭი ზემოთ
+	after {gesture}	{gesture}-ის შემდეგ
+	area	არე
+	gesture	ჟესტი
+	rocker	გადართვა
+	selection	მონიშვნა
+	Goal	მიზანი
+	(start of the plan)	(გეგმის დასაწყისი)
+	3D (ST 429-10)	სტერეოსკოპული 3D (ST 429-10)
+	Acceptance criteria	მიღების კრიტერიუმები
+	Add to favourites	რჩეულებში დამატება
+	Agent	აგენტი
+	All motion	ყველა მოძრაობა
+	All origins	ყველა წყარო
+	All recipes	ყველა რეცეპტი
+	Anchor X	ღუზა X
+	Anchor Y	ღუზა Y
+	Apply Effect	ეფექტის გამოყენება
+	Caution	სიფრთხილე
+	Certificates	სერტიფიკატები
+	Changes requested	მოთხოვნილია ცვლილებები
+	Completed	დასრულებულია
+	Content hash: {hash}	შიგთავსის ჰეში: {hash}
+	Dependencies	დამოკიდებულებები
+	Exclusions	გამონაკლისები
+	Executing	სრულდება
+	Execution authorized	შესრულება დამტკიცებულია
+	Expected output	მოსალოდნელი შედეგი
+	Favourites	რჩეულები
+	HTML (shown as text, not run):	HTML (ნაჩვენებია ტექსტად, არ ეშვება):
+	Import Report	იმპორტის ანგარიში
+	Important	მნიშვნელოვანი
+	Imported	იმპორტირებული
+	Mine	ჩემი
+	Motion blur	მოძრაობის დაბინდვა
+	Motion blur angle	მოძრაობის დაბინდვის კუთხე
+	No plans yet.	გეგმები ჯერ არ არის.
+	Not carried into the exported file:	ექსპორტირებულ ფაილში არ გადატანილა:
+	Nothing was changed: the clip keeps its keyframes.	არაფერი შეცვლილა: კლიპი ინარჩუნებს თავის საკვანძო კადრებს.
+	Own	საკუთარი
+	Plan Review	გეგმის განხილვა
+	Plan scope	გეგმის ფარგლები
+	Plans are not available: {why}	გეგმები მიუწვდომელია: {why}
+	Recently used	ბოლოს გამოყენებული
+	Remove from favourites	რჩეულებიდან წაშლა
+	Replace keyframes	საკვანძო კადრების შეცვლა
+	Risks	რისკები
+	Session	სესია
+	Show report	ანგარიშის ჩვენება
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	კლიპს უკვე აქვს საკვანძო კადრები იქ, სადაც ეს რეცეპტი ანიმაციას ქმნის. ჩავანაცვლოთ რეცეპტის კადრებით? ერთი გაუქმება მათ დააბრუნებს.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	შედეგი არ არის წყარო პროგრამის გამოტანის იდენტური: {unsupported} ელემენტი არ იმპორტირდა, ხოლო {converted} მიახლოებით გარდაიქმნა.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	ამ პროექტს 3D რესურსები არ აქვს. იმპორტი გაუკეთეთ glTF, GLB, OBJ ან STL ფაილს.
+	Tip	რჩევა
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
+	{n} plans	{n} გეგმა
 	Object Tracking and Control	ობიექტის თვალყურის დევნება და მართვა
 	Camera Tracking	კამერის თვალყურის დევნება
 	Camera Marks	კამერის ნიშნულები

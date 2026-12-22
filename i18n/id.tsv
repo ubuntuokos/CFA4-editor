@@ -6286,6 +6286,75 @@
 	Swap ADM Tracks…	Tukar trek ADM…
 	Swapped ({n} objects moved): {file}	Ditukar ({n} objek dipindahkan): {file}
 	{n} tracks, {m} objects	{n} trek, {m} objek
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Teks terjemahan masuk ke sekuens aktif. Berkas transkrip atau oEmbed memerlukan item.
+	Imported ({provider}).	Diimpor ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisi {revision}, {file}
+	Add to selection	Tambahkan ke pilihan
+	Area selection	Pilihan wilayah
+	Combination	Kombinasi
+	Deselect	Batalkan pilihan
+	Multi-button gesture	Gestur multitombol
+	On release	Saat dilepas
+	Rocker	Ayunan tombol
+	Wheel	Roda gulir
+	Wheel down	Roda ke bawah
+	Wheel left	Roda ke kiri
+	Wheel right	Roda ke kanan
+	Wheel up	Roda ke atas
+	after {gesture}	setelah {gesture}
+	area	wilayah
+	gesture	gestur
+	rocker	ayunan
+	selection	pilihan
+	Goal	Tujuan
+	(start of the plan)	(awal rencana)
+	3D (ST 429-10)	3D stereoskopik (ST 429-10)
+	Acceptance criteria	Kriteria penerimaan
+	Add to favourites	Tambahkan ke favorit
+	Agent	Agen
+	All motion	Semua gerakan
+	All origins	Semua asal
+	All recipes	Semua resep
+	Anchor X	Jangkar X
+	Anchor Y	Jangkar Y
+	Apply Effect	Terapkan Efek
+	Caution	Peringatan
+	Certificates	Sertifikat
+	Changes requested	Perubahan diminta
+	Completed	Selesai
+	Content hash: {hash}	Hash konten: {hash}
+	Dependencies	Ketergantungan
+	Exclusions	Pengecualian
+	Executing	Sedang dijalankan
+	Execution authorized	Eksekusi disetujui
+	Expected output	Keluaran yang diharapkan
+	Favourites	Favorit
+	HTML (shown as text, not run):	HTML (ditampilkan sebagai teks, tidak dijalankan):
+	Import Report	Laporan Impor
+	Important	Penting
+	Imported	Diimpor
+	Mine	Milik saya
+	Motion blur	Blur gerakan
+	Motion blur angle	Sudut blur gerakan
+	No plans yet.	Belum ada rencana.
+	Not carried into the exported file:	Tidak terbawa ke file hasil ekspor:
+	Nothing was changed: the clip keeps its keyframes.	Tidak ada yang diubah: klip tetap menyimpan keyframe-nya.
+	Own	Milik sendiri
+	Plan Review	Tinjauan Rencana
+	Plan scope	Cakupan rencana
+	Plans are not available: {why}	Rencana tidak tersedia: {why}
+	Recently used	Baru digunakan
+	Remove from favourites	Hapus dari favorit
+	Replace keyframes	Ganti keyframe
+	Risks	Risiko
+	Session	Sesi
+	Show report	Tampilkan laporan
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip sudah memiliki keyframe di bagian yang dianimasikan resep ini. Ganti dengan keyframe resep? Satu Urungkan mengembalikannya.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Hasilnya tidak identik dengan keluaran program sumber: {unsupported} elemen tidak diimpor dan {converted} dikonversi secara perkiraan.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Proyek ini tidak memiliki aset 3D. Impor file glTF, GLB, OBJ, atau STL.
+	Tip	Kiat
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
+	{n} plans	{n} rencana
 	Object Tracking and Control	Pelacakan dan kontrol objek
 	Camera Tracking	Pelacakan kamera
 	Camera Marks	Tanda kamera

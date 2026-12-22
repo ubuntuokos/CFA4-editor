@@ -44,9 +44,11 @@ finish-args:
   - --filesystem=/media
   - --filesystem=/run/media
   - --filesystem=/mnt
-  # Deliberately not granted: network (the optional --control server listens on 127.0.0.1 in
-  # the sandbox; `flatpak override --user --share=network io.github.ubuntuokos.cfa4` exposes it
-  # to host agents) and host-wide filesystem access.
+  # Network access for the opt-in, sandboxed cfa4-fetch external-source / model downloader
+  # (owner decision 2026-12-21; external network requests stay off by default and require
+  # explicit user opt-in and per-request approval).
+  - --share=network
+  # Deliberately not granted: host-wide filesystem access.
 modules:
   # MIT Kerberos (libgssapi_krb5.so.2): the Qt 6 wheels' QtNetwork and QtMultimedia need it and the
   # freedesktop runtime has none, so without it the Qt GUI cannot start in the sandbox. Only the

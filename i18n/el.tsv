@@ -6280,6 +6280,75 @@ export.summary	Low	χαμηλή
 	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
 	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
 	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Οι υπότιτλοι μεταφέρονται στην ενεργή ακολουθία. Ένα αρχείο απομαγνητοφώνησης ή oEmbed απαιτεί στοιχείο.
+	Imported ({provider}).	Εισήχθη ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (στοιχείο {item}): {provider}, αναθεώρηση {revision}, {file}
+	Add to selection	Προσθήκη στην επιλογή
+	Area selection	Επιλογή περιοχής
+	Combination	Συνδυασμός
+	Deselect	Αποεπιλογή
+	Multi-button gesture	Κίνηση πολλών κουμπιών
+	On release	Κατά την απελευθέρωση
+	Rocker	Ταλάντωση
+	Wheel	Τροχός
+	Wheel down	Τροχός κάτω
+	Wheel left	Τροχός αριστερά
+	Wheel right	Τροχός δεξιά
+	Wheel up	Τροχός πάνω
+	after {gesture}	μετά από {gesture}
+	area	περιοχή
+	gesture	κίνηση
+	rocker	ταλάντωση
+	selection	επιλογή
+	Goal	Στόχος
+	(start of the plan)	(αρχή του σχεδίου)
+	3D (ST 429-10)	Στερεοσκοπικό 3D (ST 429-10)
+	Acceptance criteria	Κριτήρια αποδοχής
+	Add to favourites	Προσθήκη στα αγαπημένα
+	Agent	Πράκτορας
+	All motion	Όλες οι κινήσεις
+	All origins	Όλες οι προελεύσεις
+	All recipes	Όλες οι συνταγές
+	Anchor X	Άγκυρα X
+	Anchor Y	Άγκυρα Y
+	Apply Effect	Εφαρμογή εφέ
+	Caution	Προσοχή
+	Certificates	Πιστοποιητικά
+	Changes requested	Ζητήθηκαν αλλαγές
+	Completed	Ολοκληρώθηκε
+	Content hash: {hash}	Κατακερματισμός περιεχομένου: {hash}
+	Dependencies	Εξαρτήσεις
+	Exclusions	Εξαιρέσεις
+	Executing	Εκτελείται
+	Execution authorized	Εκτέλεση εγκεκριμένη
+	Expected output	Αναμενόμενο αποτέλεσμα
+	Favourites	Αγαπημένα
+	HTML (shown as text, not run):	HTML (εμφανίζεται ως κείμενο, δεν εκτελείται):
+	Import Report	Αναφορά εισαγωγής
+	Important	Σημαντικό
+	Imported	Εισηγμένα
+	Mine	Δικά μου
+	Motion blur	Θάμπωμα κίνησης
+	Motion blur angle	Γωνία θαμπώματος κίνησης
+	No plans yet.	Δεν υπάρχουν σχέδια ακόμη.
+	Not carried into the exported file:	Δεν μεταφέρθηκε στο εξαγόμενο αρχείο:
+	Nothing was changed: the clip keeps its keyframes.	Δεν άλλαξε τίποτα: το κλιπ διατηρεί τα καρέ-κλειδιά του.
+	Own	Ίδια
+	Plan Review	Ανασκόπηση σχεδίου
+	Plan scope	Εύρος σχεδίου
+	Plans are not available: {why}	Τα σχέδια δεν είναι διαθέσιμα: {why}
+	Recently used	Πρόσφατα χρησιμοποιημένα
+	Remove from favourites	Αφαίρεση από τα αγαπημένα
+	Replace keyframes	Αντικατάσταση καρέ-κλειδιών
+	Risks	Κίνδυνοι
+	Session	Συνεδρία
+	Show report	Εμφάνιση αναφοράς
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Το κλιπ έχει ήδη καρέ-κλειδιά εκεί όπου αυτή η συνταγή δημιουργεί κίνηση. Να αντικατασταθούν με της συνταγής; Μία Αναίρεση τα επαναφέρει.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Το αποτέλεσμα δεν είναι πανομοιότυπο με την έξοδο του προγράμματος προέλευσης: {unsupported} στοιχεία δεν εισήχθησαν και {converted} μετατράπηκαν κατά προσέγγιση.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Αυτό το έργο δεν διαθέτει 3D στοιχεία. Εισαγάγετε ένα αρχείο glTF, GLB, OBJ ή STL.
+	Tip	Συμβουλή
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
+	{n} plans	{n} σχέδια
 	Object Tracking and Control	Παρακολούθηση και έλεγχος αντικειμένων
 	Camera Tracking	Παρακολούθηση κάμερας
 	Camera Marks	Σημάνσεις κάμερας

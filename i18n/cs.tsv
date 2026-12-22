@@ -6278,6 +6278,75 @@ export.summary	Low	nízká
 	Swap ADM Tracks…	Vyměnit stopy ADM…
 	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
 	{n} tracks, {m} objects	Stop: {n}, objektů: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Titulky se vloží do aktivní sekvence. Soubor s přepisem nebo oEmbed vyžaduje položku.
+	Imported ({provider}).	Importováno ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (položka {item}): {provider}, revize {revision}, {file}
+	Add to selection	Přidat do výběru
+	Area selection	Výběr oblasti
+	Combination	Kombinace
+	Deselect	Zrušit výběr
+	Multi-button gesture	Víceklávesové gesto
+	On release	Při uvolnění
+	Rocker	Kolébka
+	Wheel	Kolečko
+	Wheel down	Kolečko dolů
+	Wheel left	Kolečko doleva
+	Wheel right	Kolečko doprava
+	Wheel up	Kolečko nahoru
+	after {gesture}	po {gesture}
+	area	oblast
+	gesture	gesto
+	rocker	kolébka
+	selection	výběr
+	Goal	Cíl
+	(start of the plan)	(začátek plánu)
+	3D (ST 429-10)	Stereoskopické 3D (ST 429-10)
+	Acceptance criteria	Akceptační kritéria
+	Add to favourites	Přidat do oblíbených
+	Agent	Softwarový agent
+	All motion	Všechny pohyby
+	All origins	Všechny původy
+	All recipes	Všechny recepty
+	Anchor X	Kotva X
+	Anchor Y	Kotva Y
+	Apply Effect	Použít efekt
+	Caution	Pozor
+	Certificates	Certifikáty
+	Changes requested	Požadovány změny
+	Completed	Dokončeno
+	Content hash: {hash}	Hash obsahu: {hash}
+	Dependencies	Závislosti
+	Exclusions	Výjimky
+	Executing	Probíhá provádění
+	Execution authorized	Provedení schváleno
+	Expected output	Očekávaný výstup
+	Favourites	Oblíbené
+	HTML (shown as text, not run):	HTML (zobrazeno jako text, nespouští se):
+	Import Report	Zpráva o importu
+	Important	Důležité
+	Imported	Importované
+	Mine	Moje
+	Motion blur	Rozmazání pohybem
+	Motion blur angle	Úhel rozmazání pohybem
+	No plans yet.	Zatím žádné plány.
+	Not carried into the exported file:	Nepřenášeno do exportovaného souboru:
+	Nothing was changed: the clip keeps its keyframes.	Nic se nezměnilo: klip si ponechává své klíčové snímky.
+	Own	Vlastní
+	Plan Review	Kontrola plánu
+	Plan scope	Rozsah plánu
+	Plans are not available: {why}	Plány nejsou k dispozici: {why}
+	Recently used	Naposledy použité
+	Remove from favourites	Odebrat z oblíbených
+	Replace keyframes	Nahradit klíčové snímky
+	Risks	Rizika
+	Session	Relace
+	Show report	Zobrazit zprávu
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klip už má klíčové snímky v místech, kde tento recept animuje. Nahradit je klíčovými snímky z receptu? Jedno Zpět je vrátí.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Výsledek není totožný s výstupem zdrojového programu: {unsupported} prvků nebylo importováno a {converted} bylo převedeno přibližně.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Tento projekt nemá žádné 3D prostředky. Importujte soubor glTF, GLB, OBJ nebo STL.
+	Tip	Rada
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
+	{n} plans	{n} plánů
 	Object Tracking and Control	Sledování a ovládání objektů
 	Camera Tracking	Sledování kamery
 	Camera Marks	Značky kamery

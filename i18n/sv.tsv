@@ -6280,6 +6280,75 @@ export.summary	Low	låg
 	Swap ADM Tracks…	Byt ADM-spår…
 	Swapped ({n} objects moved): {file}	Bytt ({n} objekt flyttade): {file}
 	{n} tracks, {m} objects	{n} spår, {m} objekt
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertexter går till den aktiva sekvensen. En transkriptions- eller oEmbed-fil kräver ett objekt.
+	Imported ({provider}).	Importerat ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (objekt {item}): {provider}, revision {revision}, {file}
+	Add to selection	Lägg till i markering
+	Area selection	Områdesmarkering
+	Combination	Kombination
+	Deselect	Avmarkera
+	Multi-button gesture	Flerknappsgest
+	On release	Vid släpp
+	Rocker	Vippgest
+	Wheel	Hjul
+	Wheel down	Hjul nedåt
+	Wheel left	Hjul åt vänster
+	Wheel right	Hjul åt höger
+	Wheel up	Hjul uppåt
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	gest
+	rocker	vipp
+	selection	markering
+	Goal	Mål
+	(start of the plan)	(början av planen)
+	3D (ST 429-10)	Stereoskopisk 3D (ST 429-10)
+	Acceptance criteria	Acceptanskriterier
+	Add to favourites	Lägg till i favoriter
+	Agent	Programagent
+	All motion	Alla rörelser
+	All origins	Alla ursprung
+	All recipes	Alla recept
+	Anchor X	Ankare X
+	Anchor Y	Ankare Y
+	Apply Effect	Tillämpa effekt
+	Caution	Försiktighet
+	Certificates	Certifikat
+	Changes requested	Ändringar begärda
+	Completed	Slutförd
+	Content hash: {hash}	Innehållshash: {hash}
+	Dependencies	Beroenden
+	Exclusions	Undantag
+	Executing	Körs
+	Execution authorized	Körning godkänd
+	Expected output	Förväntat resultat
+	Favourites	Favoriter
+	HTML (shown as text, not run):	HTML (visas som text, körs inte):
+	Import Report	Importrapport
+	Important	Viktigt
+	Imported	Importerade
+	Mine	Mina
+	Motion blur	Rörelseoskärpa
+	Motion blur angle	Vinkel för rörelseoskärpa
+	No plans yet.	Inga planer ännu.
+	Not carried into the exported file:	Fördes inte med till den exporterade filen:
+	Nothing was changed: the clip keeps its keyframes.	Inget ändrades: klippet behåller sina nyckelbilder.
+	Own	Egna
+	Plan Review	Plangranskning
+	Plan scope	Planens omfattning
+	Plans are not available: {why}	Planer är inte tillgängliga: {why}
+	Recently used	Senast använda
+	Remove from favourites	Ta bort från favoriter
+	Replace keyframes	Ersätt nyckelbilder
+	Risks	Risker
+	Session	Arbetssession
+	Show report	Visa rapport
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klippet har redan nyckelbilder där det här receptet animerar. Ersätta dem med receptets? Ett Ångra tar tillbaka dem.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Resultatet är inte identiskt med källprogrammets utdata: {unsupported} element importerades inte och {converted} konverterades ungefärligt.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Det här projektet har inga 3D-tillgångar. Importera en glTF-, GLB-, OBJ- eller STL-fil.
+	Tip	Tips
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
+	{n} plans	{n} planer
 	Object Tracking and Control	Objektspårning och styrning
 	Camera Tracking	Kameraspårning
 	Camera Marks	Kameramarkeringar

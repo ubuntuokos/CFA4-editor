@@ -6278,6 +6278,75 @@ export.summary	Low	laag
 	Swap ADM Tracks…	ADM-sporen verwisselen…
 	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
 	{n} tracks, {m} objects	{n} sporen, {m} objecten
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Ondertitels gaan naar de actieve sequentie. Een transcriptie- of oEmbed-bestand vereist een item.
+	Imported ({provider}).	Geïmporteerd ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (item {item}): {provider}, revisie {revision}, {file}
+	Add to selection	Toevoegen aan selectie
+	Area selection	Gebiedsselectie
+	Combination	Combinatie
+	Deselect	Deselecteren
+	Multi-button gesture	Meervoudige knopgebaar
+	On release	Bij loslaten
+	Rocker	Wipgebaar
+	Wheel	Muiswiel
+	Wheel down	Wiel omlaag
+	Wheel left	Wiel naar links
+	Wheel right	Wiel naar rechts
+	Wheel up	Wiel omhoog
+	after {gesture}	na {gesture}
+	area	gebied
+	gesture	gebaar
+	rocker	wip
+	selection	selectie
+	Goal	Doel
+	(start of the plan)	(begin van het plan)
+	3D (ST 429-10)	Stereoscopisch 3D (ST 429-10)
+	Acceptance criteria	Acceptatiecriteria
+	Add to favourites	Toevoegen aan favorieten
+	Agent	Software-agent
+	All motion	Alle bewegingen
+	All origins	Alle bronnen
+	All recipes	Alle recepten
+	Anchor X	Ankerpunt X
+	Anchor Y	Ankerpunt Y
+	Apply Effect	Effect toepassen
+	Caution	Let op
+	Certificates	Certificaten
+	Changes requested	Wijzigingen gevraagd
+	Completed	Voltooid
+	Content hash: {hash}	Inhoudshash: {hash}
+	Dependencies	Afhankelijkheden
+	Exclusions	Uitsluitingen
+	Executing	Bezig met uitvoeren
+	Execution authorized	Uitvoering goedgekeurd
+	Expected output	Verwachte uitvoer
+	Favourites	Favorieten
+	HTML (shown as text, not run):	HTML (als tekst weergegeven, niet uitgevoerd):
+	Import Report	Importrapport
+	Important	Belangrijk
+	Imported	Geïmporteerd
+	Mine	Van mij
+	Motion blur	Bewegingsonscherpte
+	Motion blur angle	Hoek bewegingsonscherpte
+	No plans yet.	Nog geen plannen.
+	Not carried into the exported file:	Niet meegenomen in het geëxporteerde bestand:
+	Nothing was changed: the clip keeps its keyframes.	Er is niets gewijzigd: de clip behoudt zijn keyframes.
+	Own	Eigen
+	Plan Review	Planbeoordeling
+	Plan scope	Planbereik
+	Plans are not available: {why}	Plannen zijn niet beschikbaar: {why}
+	Recently used	Recent gebruikt
+	Remove from favourites	Verwijderen uit favorieten
+	Replace keyframes	Keyframes vervangen
+	Risks	Risico's
+	Session	Sessie
+	Show report	Rapport tonen
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	De clip heeft al keyframes op de plek waar dit recept animeert. Vervangen door die van het recept? Eén keer Ongedaan maken zet ze terug.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Het resultaat is niet identiek aan de uitvoer van het bronprogramma: {unsupported} elementen zijn niet geïmporteerd en {converted} zijn bij benadering geconverteerd.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dit project heeft geen 3D-assets. Importeer een glTF-, GLB-, OBJ- of STL-bestand.
+	Tip	Aanwijzing
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
+	{n} plans	{n} plannen
 	Object Tracking and Control	Object volgen en besturen
 	Camera Tracking	Cameratracking
 	Camera Marks	Cameramarkeringen

@@ -6280,6 +6280,75 @@ export.summary	Low	matala
 	Swap ADM Tracks…	Vaihda ADM-raidat…
 	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
 	{n} tracks, {m} objects	{n} raitaa, {m} objektia
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Tekstitykset menevät aktiiviseen sekvenssiin. Litterointi- tai oEmbed-tiedosto tarvitsee kohteen.
+	Imported ({provider}).	Tuotu ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (kohde {item}): {provider}, versio {revision}, {file}
+	Add to selection	Lisää valintaan
+	Area selection	Aluevalinta
+	Combination	Yhdistelmä
+	Deselect	Poista valinta
+	Multi-button gesture	Monipainike-ele
+	On release	Vapautettaessa
+	Rocker	Keinuele
+	Wheel	Rulla
+	Wheel down	Rulla alas
+	Wheel left	Rulla vasemmalle
+	Wheel right	Rulla oikealle
+	Wheel up	Rulla ylös
+	after {gesture}	{gesture} jälkeen
+	area	alue
+	gesture	ele
+	rocker	keinu
+	selection	valinta
+	Goal	Tavoite
+	(start of the plan)	(suunnitelman alku)
+	3D (ST 429-10)	Stereoskooppinen 3D (ST 429-10)
+	Acceptance criteria	Hyväksymiskriteerit
+	Add to favourites	Lisää suosikkeihin
+	Agent	Ohjelmistoagentti
+	All motion	Kaikki liikkeet
+	All origins	Kaikki alkuperät
+	All recipes	Kaikki reseptit
+	Anchor X	Ankkuri X
+	Anchor Y	Ankkuri Y
+	Apply Effect	Käytä tehostetta
+	Caution	Varoitus
+	Certificates	Varmenteet
+	Changes requested	Muutoksia pyydetty
+	Completed	Valmis
+	Content hash: {hash}	Sisällön tiiviste: {hash}
+	Dependencies	Riippuvuudet
+	Exclusions	Rajaukset
+	Executing	Suoritetaan
+	Execution authorized	Suoritus hyväksytty
+	Expected output	Odotettu tulos
+	Favourites	Suosikit
+	HTML (shown as text, not run):	HTML (näytetään tekstinä, ei suoriteta):
+	Import Report	Tuontiraportti
+	Important	Tärkeää
+	Imported	Tuodut
+	Mine	Omani
+	Motion blur	Liike-epäterävyys
+	Motion blur angle	Liike-epäterävyyden kulma
+	No plans yet.	Ei suunnitelmia vielä.
+	Not carried into the exported file:	Ei siirtynyt vietyyn tiedostoon:
+	Nothing was changed: the clip keeps its keyframes.	Mitään ei muutettu: leike säilyttää avainkuvansa.
+	Own	Omat
+	Plan Review	Suunnitelman tarkistus
+	Plan scope	Suunnitelman laajuus
+	Plans are not available: {why}	Suunnitelmat eivät ole saatavilla: {why}
+	Recently used	Viimeksi käytetyt
+	Remove from favourites	Poista suosikeista
+	Replace keyframes	Korvaa avainkuvat
+	Risks	Riskit
+	Session	Istunto
+	Show report	Näytä raportti
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Leikkeessä on jo avainkuvia siellä, missä tämä resepti animoi. Korvataanko ne reseptin avainkuvilla? Yksi Kumoa palauttaa ne.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Tulos ei ole identtinen lähdeohjelman tulosteen kanssa: {unsupported} kohdetta jäi tuomatta ja {converted} muunnettiin likimääräisesti.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Tässä projektissa ei ole 3D-kohteita. Tuo glTF-, GLB-, OBJ- tai STL-tiedosto.
+	Tip	Vinkki
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
+	{n} plans	{n} suunnitelmaa
 	Object Tracking and Control	Kohteen seuranta ja ohjaus
 	Camera Tracking	Kameran seuranta
 	Camera Marks	Kameramerkinnät

@@ -6278,6 +6278,75 @@ export.summary	Low	низак
 	Swap ADM Tracks…	Замени ADM нумере…
 	Swapped ({n} objects moved): {file}	Замењено (премештено објеката: {n}): {file}
 	{n} tracks, {m} objects	Нумера: {n}, објеката: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Титлови иду у активну секвенцу. Датотека транскрипта или oEmbed захтева ставку.
+	Imported ({provider}).	Увезено ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (ставка {item}): {provider}, ревизија {revision}, {file}
+	Add to selection	Додај у избор
+	Area selection	Избор области
+	Combination	Комбинација
+	Deselect	Поништи избор
+	Multi-button gesture	Гест са више дугмади
+	On release	При отпуштању
+	Rocker	Клацкалица
+	Wheel	Точкић
+	Wheel down	Точкић надоле
+	Wheel left	Точкић налево
+	Wheel right	Точкић надесно
+	Wheel up	Точкић нагоре
+	after {gesture}	после {gesture}
+	area	област
+	gesture	гест
+	rocker	клацкалица
+	selection	избор
+	Goal	Циљ
+	(start of the plan)	(почетак плана)
+	3D (ST 429-10)	Стереоскопски 3D (ST 429-10)
+	Acceptance criteria	Критеријуми прихватања
+	Add to favourites	Додај у омиљене
+	Agent	Агент
+	All motion	Сви покрети
+	All origins	Сва порекла
+	All recipes	Сви рецепти
+	Anchor X	Сидро X
+	Anchor Y	Сидро Y
+	Apply Effect	Примени ефекат
+	Caution	Опрез
+	Certificates	Сертификати
+	Changes requested	Затражене измене
+	Completed	Завршено
+	Content hash: {hash}	Хеш садржаја: {hash}
+	Dependencies	Зависности
+	Exclusions	Изузеци
+	Executing	Извршава се
+	Execution authorized	Извршавање одобрено
+	Expected output	Очекивани излаз
+	Favourites	Омиљени
+	HTML (shown as text, not run):	HTML (приказано као текст, не извршава се):
+	Import Report	Извештај о увозу
+	Important	Важно
+	Imported	Увезено
+	Mine	Моје
+	Motion blur	Замућење покрета
+	Motion blur angle	Угао замућења покрета
+	No plans yet.	Још нема планова.
+	Not carried into the exported file:	Није пренето у извезену датотеку:
+	Nothing was changed: the clip keeps its keyframes.	Ништа није промењено: клип задржава своје кључне кадрове.
+	Own	Сопствено
+	Plan Review	Преглед плана
+	Plan scope	Опсег плана
+	Plans are not available: {why}	Планови нису доступни: {why}
+	Recently used	Недавно коришћено
+	Remove from favourites	Уклони из омиљених
+	Replace keyframes	Замени кључне кадрове
+	Risks	Ризици
+	Session	Сесија
+	Show report	Прикажи извештај
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Клип већ има кључне кадрове тамо где овај рецепт анимира. Заменити их рецептовим? Једно Опозови их враћа.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Резултат није идентичан излазу изворног програма: {unsupported} елемената није увезено, а {converted} је приближно конвертовано.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Овај пројекат нема 3D ресурсе. Увезите glTF, GLB, OBJ или STL датотеку.
+	Tip	Савет
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
+	{n} plans	{n} планова
 	Object Tracking and Control	Праћење и управљање објектима
 	Camera Tracking	Праћење камере
 	Camera Marks	Ознаке камере

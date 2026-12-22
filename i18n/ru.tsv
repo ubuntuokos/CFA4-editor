@@ -6261,6 +6261,75 @@
 	Swap ADM Tracks…	Поменять дорожки ADM…
 	Swapped ({n} objects moved): {file}	Заменено (перемещено объектов: {n}): {file}
 	{n} tracks, {m} objects	Дорожек: {n}, объектов: {m}
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитры добавляются в активную секвенцию. Для файла транскрипции или oEmbed требуется элемент.
+	Imported ({provider}).	Импортировано ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (элемент {item}): {provider}, ревизия {revision}, {file}
+	Add to selection	Добавить к выделению
+	Area selection	Выделение области
+	Combination	Комбинация
+	Deselect	Снять выделение
+	Multi-button gesture	Многокнопочный жест
+	On release	При отпускании
+	Rocker	Качание
+	Wheel	Колесо
+	Wheel down	Колесо вниз
+	Wheel left	Колесо влево
+	Wheel right	Колесо вправо
+	Wheel up	Колесо вверх
+	after {gesture}	после {gesture}
+	area	область
+	gesture	жест
+	rocker	качание
+	selection	выделение
+	Goal	Цель
+	(start of the plan)	(начало плана)
+	3D (ST 429-10)	Стереоскопическое 3D (ST 429-10)
+	Acceptance criteria	Критерии приёмки
+	Add to favourites	Добавить в избранное
+	Agent	Агент
+	All motion	Все движения
+	All origins	Все источники
+	All recipes	Все рецепты
+	Anchor X	Якорь X
+	Anchor Y	Якорь Y
+	Apply Effect	Применить эффект
+	Caution	Осторожно
+	Certificates	Сертификаты
+	Changes requested	Запрошены изменения
+	Completed	Завершено
+	Content hash: {hash}	Хеш содержимого: {hash}
+	Dependencies	Зависимости
+	Exclusions	Исключения
+	Executing	Выполняется
+	Execution authorized	Выполнение разрешено
+	Expected output	Ожидаемый результат
+	Favourites	Избранное
+	HTML (shown as text, not run):	HTML (показан как текст, не выполняется):
+	Import Report	Отчёт об импорте
+	Important	Важно
+	Imported	Импортированные
+	Mine	Мои
+	Motion blur	Размытие в движении
+	Motion blur angle	Угол размытия в движении
+	No plans yet.	Планов пока нет.
+	Not carried into the exported file:	Не перенесено в экспортированный файл:
+	Nothing was changed: the clip keeps its keyframes.	Ничего не изменено: клип сохраняет свои ключевые кадры.
+	Own	Собственные
+	Plan Review	Проверка плана
+	Plan scope	Область плана
+	Plans are not available: {why}	Планы недоступны: {why}
+	Recently used	Недавно использованные
+	Remove from favourites	Удалить из избранного
+	Replace keyframes	Заменить ключевые кадры
+	Risks	Риски
+	Session	Сеанс
+	Show report	Показать отчёт
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	У клипа уже есть ключевые кадры там, где анимирует этот рецепт. Заменить их кадрами рецепта? Одна отмена вернёт их обратно.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Результат не идентичен выводу исходной программы: {unsupported} элементов не импортировано, а {converted} преобразовано приближённо.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	В этом проекте нет 3D-ресурсов. Импортируйте файл glTF, GLB, OBJ или STL.
+	Tip	Совет
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
+	{n} plans	{n} планов
 	Object Tracking and Control	Отслеживание и управление объектами
 	Camera Tracking	Трекинг камеры
 	Camera Marks	Метки камеры

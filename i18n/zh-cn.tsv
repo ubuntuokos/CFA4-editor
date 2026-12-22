@@ -6277,6 +6277,75 @@
 	Swap ADM Tracks…	交换 ADM 音轨…
 	Swapped ({n} objects moved): {file}	已交换（移动了 {n} 个对象）：{file}
 	{n} tracks, {m} objects	{n} 条音轨，{m} 个对象
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕将添加到当前活动序列。文字稿或 oEmbed 文件需要关联一个项目。
+	Imported ({provider}).	已导入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（项目 {item}）：{provider}，修订版 {revision}，{file}
+	Add to selection	添加到选区
+	Area selection	区域选择
+	Combination	组合
+	Deselect	取消选择
+	Multi-button gesture	多键手势
+	On release	释放时
+	Rocker	摇杆手势
+	Wheel	滚轮
+	Wheel down	滚轮向下
+	Wheel left	滚轮向左
+	Wheel right	滚轮向右
+	Wheel up	滚轮向上
+	after {gesture}	在 {gesture} 之后
+	area	区域
+	gesture	手势
+	rocker	摇杆
+	selection	选区
+	Goal	目标
+	(start of the plan)	（计划开头）
+	3D (ST 429-10)	立体 3D (ST 429-10)
+	Acceptance criteria	验收标准
+	Add to favourites	添加到收藏
+	Agent	智能体
+	All motion	所有运动
+	All origins	所有来源
+	All recipes	所有配方
+	Anchor X	锚点 X
+	Anchor Y	锚点 Y
+	Apply Effect	应用效果
+	Caution	注意
+	Certificates	证书
+	Changes requested	已请求修改
+	Completed	已完成
+	Content hash: {hash}	内容哈希：{hash}
+	Dependencies	依赖项
+	Exclusions	排除项
+	Executing	执行中
+	Execution authorized	已授权执行
+	Expected output	预期输出
+	Favourites	收藏
+	HTML (shown as text, not run):	HTML（仅作文本显示，不执行）：
+	Import Report	导入报告
+	Important	重要
+	Imported	已导入
+	Mine	我的
+	Motion blur	运动模糊
+	Motion blur angle	运动模糊角度
+	No plans yet.	暂无计划。
+	Not carried into the exported file:	未带入导出文件：
+	Nothing was changed: the clip keeps its keyframes.	未作更改：片段保留原有关键帧。
+	Own	自有
+	Plan Review	计划评审
+	Plan scope	计划范围
+	Plans are not available: {why}	计划不可用：{why}
+	Recently used	最近使用
+	Remove from favourites	从收藏移除
+	Replace keyframes	替换关键帧
+	Risks	风险
+	Session	会话
+	Show report	显示报告
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	该片段在此配方动画的位置已有关键帧。是否替换为配方的关键帧？一次撤销即可恢复。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	结果与源程序输出并不完全一致：{unsupported} 个元素未导入，{converted} 个元素为近似转换。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	此项目没有 3D 资产。请导入 glTF、GLB、OBJ 或 STL 文件。
+	Tip	提示
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
+	{n} plans	{n} 个计划
 	Object Tracking and Control	对象跟踪与控制
 	Camera Tracking	摄像机跟踪
 	Camera Marks	摄像机标记

@@ -6277,6 +6277,75 @@ export.summary	Low	低
 	Swap ADM Tracks…	交換 ADM 音軌…
 	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
 	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	字幕將加入目前使用中的序列。逐字稿或 oEmbed 檔案需要關聯一個項目。
+	Imported ({provider}).	已匯入（{provider}）。
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name}（項目 {item}）：{provider}，修訂版 {revision}，{file}
+	Add to selection	加入選取範圍
+	Area selection	區域選取
+	Combination	組合
+	Deselect	取消選取
+	Multi-button gesture	多鍵手勢
+	On release	放開時
+	Rocker	搖桿手勢
+	Wheel	滾輪
+	Wheel down	滾輪向下
+	Wheel left	滾輪向左
+	Wheel right	滾輪向右
+	Wheel up	滾輪向上
+	after {gesture}	在 {gesture} 之後
+	area	區域
+	gesture	手勢
+	rocker	搖桿
+	selection	選取
+	Goal	目標
+	(start of the plan)	（計畫開頭）
+	3D (ST 429-10)	立體 3D (ST 429-10)
+	Acceptance criteria	驗收標準
+	Add to favourites	加入收藏
+	Agent	代理程式
+	All motion	所有動態
+	All origins	所有來源
+	All recipes	所有配方
+	Anchor X	錨點 X
+	Anchor Y	錨點 Y
+	Apply Effect	套用效果
+	Caution	注意
+	Certificates	憑證
+	Changes requested	已要求變更
+	Completed	已完成
+	Content hash: {hash}	內容雜湊：{hash}
+	Dependencies	相依項目
+	Exclusions	排除項目
+	Executing	執行中
+	Execution authorized	已授權執行
+	Expected output	預期輸出
+	Favourites	收藏
+	HTML (shown as text, not run):	HTML（以文字顯示，不執行）：
+	Import Report	匯入報告
+	Important	重要
+	Imported	已匯入
+	Mine	我的
+	Motion blur	動態模糊
+	Motion blur angle	動態模糊角度
+	No plans yet.	尚無計畫。
+	Not carried into the exported file:	未帶入匯出檔案：
+	Nothing was changed: the clip keeps its keyframes.	未作變更：片段保留原有關鍵影格。
+	Own	自有
+	Plan Review	計畫審查
+	Plan scope	計畫範圍
+	Plans are not available: {why}	計畫無法使用：{why}
+	Recently used	最近使用
+	Remove from favourites	從收藏移除
+	Replace keyframes	取代關鍵影格
+	Risks	風險
+	Session	工作階段
+	Show report	顯示報告
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	此片段在該配方動畫的位置已有關鍵影格。要改用配方的關鍵影格嗎？一次復原即可還原。
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	結果與來源程式的輸出不完全相同：{unsupported} 個項目未匯入，{converted} 個項目為近似轉換。
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	此專案沒有 3D 資產。請匯入 glTF、GLB、OBJ 或 STL 檔案。
+	Tip	提示
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
+	{n} plans	{n} 個計畫
 	Object Tracking and Control	物件追蹤與控制
 	Camera Tracking	攝影機追蹤
 	Camera Marks	攝影機標記

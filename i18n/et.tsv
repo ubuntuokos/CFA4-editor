@@ -6280,6 +6280,75 @@ export.summary	Low	madal
 	Swap ADM Tracks…	Vaheta ADM-i radu…
 	Swapped ({n} objects moved): {file}	Vahetatud ({n} objekti teisaldatud): {file}
 	{n} tracks, {m} objects	{n} rada, {m} objekti
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Subtiitrid lisatakse aktiivsesse jadasse. Transkriptsiooni- või oEmbed-fail vajab üksust.
+	Imported ({provider}).	Imporditud ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (üksus {item}): {provider}, versioon {revision}, {file}
+	Add to selection	Lisa valikusse
+	Area selection	Ala valik
+	Combination	Kombinatsioon
+	Deselect	Tühista valik
+	Multi-button gesture	Mitme nupu žest
+	On release	Vabastamisel
+	Rocker	Kiikžest
+	Wheel	Rullik
+	Wheel down	Rullik alla
+	Wheel left	Rullik vasakule
+	Wheel right	Rullik paremale
+	Wheel up	Rullik üles
+	after {gesture}	pärast {gesture}
+	area	ala
+	gesture	žest
+	rocker	kiik
+	selection	valik
+	Goal	Eesmärk
+	(start of the plan)	(plaani algus)
+	3D (ST 429-10)	Stereoskoopiline 3D (ST 429-10)
+	Acceptance criteria	Vastuvõtukriteeriumid
+	Add to favourites	Lisa lemmikutesse
+	Agent	Tarkvaraagent
+	All motion	Kõik liikumised
+	All origins	Kõik allikad
+	All recipes	Kõik retseptid
+	Anchor X	Ankur X
+	Anchor Y	Ankur Y
+	Apply Effect	Rakenda efekt
+	Caution	Ettevaatust
+	Certificates	Sertifikaadid
+	Changes requested	Muudatused nõutud
+	Completed	Lõpetatud
+	Content hash: {hash}	Sisu räsi: {hash}
+	Dependencies	Sõltuvused
+	Exclusions	Välistused
+	Executing	Täitmisel
+	Execution authorized	Täitmine lubatud
+	Expected output	Oodatav väljund
+	Favourites	Lemmikud
+	HTML (shown as text, not run):	HTML (kuvatakse tekstina, ei käivitata):
+	Import Report	Impordiaruanne
+	Important	Oluline
+	Imported	Imporditud
+	Mine	Minu
+	Motion blur	Liikumishägu
+	Motion blur angle	Liikumishägu nurk
+	No plans yet.	Plaane veel pole.
+	Not carried into the exported file:	Ei kantud eksporditud faili:
+	Nothing was changed: the clip keeps its keyframes.	Midagi ei muudetud: klipp säilitab oma võtmekaadrid.
+	Own	Oma
+	Plan Review	Plaani ülevaatus
+	Plan scope	Plaani ulatus
+	Plans are not available: {why}	Plaanid pole saadaval: {why}
+	Recently used	Hiljuti kasutatud
+	Remove from favourites	Eemalda lemmikutest
+	Replace keyframes	Asenda võtmekaadrid
+	Risks	Riskid
+	Session	Seanss
+	Show report	Kuva aruanne
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klipil on juba võtmekaadrid kohtades, mida see retsept animeerib. Kas asendada need retsepti omadega? Üks Tagasivõtmine taastab need.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Tulemus ei ole lähterakenduse väljundiga identne: {unsupported} elementi jäi importimata ja {converted} teisendati ligikaudselt.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Selles projektis pole 3D-varasid. Impordi glTF-, GLB-, OBJ- või STL-fail.
+	Tip	Nõuanne
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
+	{n} plans	{n} plaani
 	Object Tracking and Control	Objekti jälgimine ja juhtimine
 	Camera Tracking	Kaamera jälgimine
 	Camera Marks	Kaamera märgid

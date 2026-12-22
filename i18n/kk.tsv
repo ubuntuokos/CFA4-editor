@@ -6280,6 +6280,75 @@ export.summary	Low	төмен
 	Swap ADM Tracks…	ADM тректерін алмастыру…
 	Swapped ({n} objects moved): {file}	Алмастырылды ({n} нысан жылжытылды): {file}
 	{n} tracks, {m} objects	{n} трек, {m} нысан
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Субтитрлер белсенді тізбекке қосылады. Транскрипт немесе oEmbed файлына элемент қажет.
+	Imported ({provider}).	Импортталды ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} ({item}-элемент): {provider}, {revision}-нұсқа, {file}
+	Add to selection	Таңдауға қосу
+	Area selection	Аймақты таңдау
+	Combination	Комбинация
+	Deselect	Таңдауды алып тастау
+	Multi-button gesture	Көп батырмалы қимыл
+	On release	Босатқанда
+	Rocker	Ауыспалы қимыл
+	Wheel	Дөңгелек
+	Wheel down	Дөңгелек төмен
+	Wheel left	Дөңгелек солға
+	Wheel right	Дөңгелек оңға
+	Wheel up	Дөңгелек жоғары
+	after {gesture}	{gesture} кейін
+	area	аймақ
+	gesture	қимыл
+	rocker	ауысу
+	selection	таңдау
+	Goal	Мақсат
+	(start of the plan)	(жоспардың басы)
+	3D (ST 429-10)	Стереоскопиялық 3D (ST 429-10)
+	Acceptance criteria	Қабылдау критерийлері
+	Add to favourites	Таңдаулыларға қосу
+	Agent	Агент
+	All motion	Барлық қозғалыстар
+	All origins	Барлық шығу көздері
+	All recipes	Барлық рецептілер
+	Anchor X	Тірек нүкте X
+	Anchor Y	Тірек нүкте Y
+	Apply Effect	Эффектіні қолдану
+	Caution	Абайлаңыз
+	Certificates	Сертификаттар
+	Changes requested	Өзгерістер сұралды
+	Completed	Аяқталды
+	Content hash: {hash}	Мазмұн хэші: {hash}
+	Dependencies	Тәуелділіктер
+	Exclusions	Ерекшеліктер
+	Executing	Орындалуда
+	Execution authorized	Орындауға рұқсат етілді
+	Expected output	Күтілетін нәтиже
+	Favourites	Таңдаулылар
+	HTML (shown as text, not run):	HTML (мәтін ретінде көрсетіледі, іске қосылмайды):
+	Import Report	Импорт есебі
+	Important	Маңызды
+	Imported	Импортталған
+	Mine	Менікі
+	Motion blur	Қозғалыс бұлдыры
+	Motion blur angle	Қозғалыс бұлдырының бұрышы
+	No plans yet.	Әзірге жоспарлар жоқ.
+	Not carried into the exported file:	Экспортталған файлға тасымалданбады:
+	Nothing was changed: the clip keeps its keyframes.	Ештеңе өзгермеді: клип өзінің негізгі кадрларын сақтайды.
+	Own	Өзімдікі
+	Plan Review	Жоспарды қарау
+	Plan scope	Жоспар ауқымы
+	Plans are not available: {why}	Жоспарлар қолжетімсіз: {why}
+	Recently used	Жақында пайдаланылған
+	Remove from favourites	Таңдаулылардан алып тастау
+	Replace keyframes	Негізгі кадрларды ауыстыру
+	Risks	Тәуекелдер
+	Session	Сессия
+	Show report	Есепті көрсету
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Клипте осы рецепт анимациялайтын жерде негізгі кадрлар бар. Оларды рецепттікімен ауыстыру керек пе? Бір «Болдырмау» оларды қайтарады.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Нәтиже бастапқы бағдарламаның шығысымен бірдей емес: {unsupported} элемент импортталмады, ал {converted} шамамен түрлендірілді.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Бұл жобада 3D ресурстар жоқ. glTF, GLB, OBJ немесе STL файлын импорттаңыз.
+	Tip	Кеңес
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
+	{n} plans	{n} жоспар
 	Object Tracking and Control	Нысанды бақылау және басқару
 	Camera Tracking	Камераны бақылау
 	Camera Marks	Камера белгілері

@@ -6280,6 +6280,75 @@ export.summary	Low	lav
 	Swap ADM Tracks…	Byt ADM-spor…
 	Swapped ({n} objects moved): {file}	Byttet ({n} objekter flyttet): {file}
 	{n} tracks, {m} objects	{n} spor, {m} objekter
+	Captions go to the active sequence. A transcript or oEmbed file needs an item.	Undertekster går til den aktive sekvens. En transskriptions- eller oEmbed-fil kræver et element.
+	Imported ({provider}).	Importeret ({provider}).
+	{name} (item {item}): {provider}, revision {revision}, {file}	{name} (element {item}): {provider}, revision {revision}, {file}
+	Add to selection	Tilføj til markering
+	Area selection	Områdemarkering
+	Combination	Kombination
+	Deselect	Fravælg
+	Multi-button gesture	Flerknapsbevægelse
+	On release	Ved slip
+	Rocker	Vippebevægelse
+	Wheel	Hjul
+	Wheel down	Hjul ned
+	Wheel left	Hjul til venstre
+	Wheel right	Hjul til højre
+	Wheel up	Hjul op
+	after {gesture}	efter {gesture}
+	area	område
+	gesture	bevægelse
+	rocker	vippe
+	selection	markering
+	Goal	Mål
+	(start of the plan)	(starten af planen)
+	3D (ST 429-10)	Stereoskopisk 3D (ST 429-10)
+	Acceptance criteria	Acceptkriterier
+	Add to favourites	Føj til favoritter
+	Agent	Softwareagent
+	All motion	Alle bevægelser
+	All origins	Alle oprindelser
+	All recipes	Alle opskrifter
+	Anchor X	Anker X
+	Anchor Y	Anker Y
+	Apply Effect	Anvend effekt
+	Caution	Forsigtig
+	Certificates	Certifikater
+	Changes requested	Ændringer ønsket
+	Completed	Fuldført
+	Content hash: {hash}	Indholdshash: {hash}
+	Dependencies	Afhængigheder
+	Exclusions	Undtagelser
+	Executing	Udfører
+	Execution authorized	Udførelse godkendt
+	Expected output	Forventet output
+	Favourites	Favoritter
+	HTML (shown as text, not run):	HTML (vist som tekst, ikke kørt):
+	Import Report	Importrapport
+	Important	Vigtigt
+	Imported	Importeret
+	Mine	Mine egne
+	Motion blur	Bevægelsessløring
+	Motion blur angle	Vinkel for bevægelsessløring
+	No plans yet.	Ingen planer endnu.
+	Not carried into the exported file:	Ikke overført til den eksporterede fil:
+	Nothing was changed: the clip keeps its keyframes.	Intet blev ændret: klippet beholder sine nøglebilleder.
+	Own	Egne
+	Plan Review	Plangennemgang
+	Plan scope	Planens omfang
+	Plans are not available: {why}	Planer er ikke tilgængelige: {why}
+	Recently used	Senest brugt
+	Remove from favourites	Fjern fra favoritter
+	Replace keyframes	Erstat nøglebilleder
+	Risks	Risici
+	Session	Arbejdssession
+	Show report	Vis rapport
+	The clip already has keyframes where this recipe animates. Replace them with the recipe's? One Undo brings them back.	Klippet har allerede nøglebilleder, hvor denne opskrift animerer. Erstat dem med opskriftens? Ét Fortryd bringer dem tilbage.
+	The result is not identical to the source program's output: {unsupported} elements were not imported and {converted} were converted approximately.	Resultatet er ikke identisk med kildeprogrammets output: {unsupported} elementer blev ikke importeret, og {converted} blev konverteret omtrentligt.
+	This project has no 3D assets. Import a glTF, GLB, OBJ or STL file.	Dette projekt har ingen 3D-aktiver. Importér en glTF-, GLB-, OBJ- eller STL-fil.
+	Tip	Råd
+	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
+	{n} plans	{n} planer
 	Object Tracking and Control	Objektsporing og styring
 	Camera Tracking	Kamerasporing
 	Camera Marks	Kameramærker
