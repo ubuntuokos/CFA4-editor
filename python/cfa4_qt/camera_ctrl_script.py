@@ -8,6 +8,7 @@ file-write attempts and infinite loops fail with an error message and never cras
 from __future__ import annotations
 
 import ast
+import operator
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -141,6 +142,227 @@ def validate_source(source: str) -> ast.Module:
 
 ExecuteFn = Callable[[str, dict[str, Any]], Any]
 
+_BINOPS: dict[type[ast.operator], Callable[[Any, Any], Any]] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+}
+_CMPOPS: dict[type[ast.cmpop], Callable[[Any, Any], Any]] = {
+    ast.Eq: operator.eq,
+    ast.NotEq: operator.ne,
+    ast.Lt: operator.lt,
+    ast.LtE: operator.le,
+    ast.Gt: operator.gt,
+    ast.GtE: operator.ge,
+    ast.In: lambda a, b: a in b,
+    ast.NotIn: lambda a, b: a not in b,
+    ast.Is: operator.is_,
+    ast.IsNot: operator.is_not,
+}
+_UNARY: dict[type[ast.unaryop], Callable[[Any], Any]] = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+    ast.Not: operator.not_,
+}
+
+
+class _Break(Exception):
+    pass
+
+
+class _Continue(Exception):
+    pass
+
+
+class _Interpreter:
+    """Walk a validated AST. Does not compile or execute Python bytecode."""
+
+    def __init__(self, env: dict[str, Any], budget: int) -> None:
+        self.env = env
+        self.budget = budget
+        self.steps = 0
+
+    def step(self) -> None:
+        self.steps += 1
+        if self.steps > self.budget:
+            raise ScriptError("script exceeded the step budget")
+
+    def run(self, tree: ast.Module) -> None:
+        self.exec_body(tree.body)
+
+    def exec_body(self, body: list[ast.stmt]) -> None:
+        for stmt in body:
+            self.step()
+            self.exec_stmt(stmt)
+
+    def exec_stmt(self, node: ast.stmt) -> None:
+        if isinstance(node, ast.Pass):
+            return
+        if isinstance(node, ast.Expr):
+            self.eval_expr(node.value)
+            return
+        if isinstance(node, ast.Assign):
+            value = self.eval_expr(node.value)
+            for target in node.targets:
+                self.assign(target, value)
+            return
+        if isinstance(node, ast.AugAssign):
+            current = self.eval_expr(node.target)
+            value = self.eval_expr(node.value)
+            op = _BINOPS.get(type(node.op))
+            if op is None:
+                raise ScriptError("unsupported operator")
+            self.assign(node.target, op(current, value))
+            return
+        if isinstance(node, ast.If):
+            branch = node.body if self.eval_expr(node.test) else node.orelse
+            self.exec_body(branch)
+            return
+        if isinstance(node, ast.While):
+            while self.eval_expr(node.test):
+                self.step()
+                try:
+                    self.exec_body(node.body)
+                except _Continue:
+                    continue
+                except _Break:
+                    break
+            else:
+                self.exec_body(node.orelse)
+            return
+        if isinstance(node, ast.For):
+            iterable = self.eval_expr(node.iter)
+            try:
+                iterator = iter(iterable)
+            except TypeError as exc:
+                raise ScriptError(str(exc)) from exc
+            for item in iterator:
+                self.step()
+                self.assign(node.target, item)
+                try:
+                    self.exec_body(node.body)
+                except _Continue:
+                    continue
+                except _Break:
+                    break
+            else:
+                self.exec_body(node.orelse)
+            return
+        if isinstance(node, ast.Break):
+            raise _Break()
+        if isinstance(node, ast.Continue):
+            raise _Continue()
+        raise ScriptError(f"unsupported statement `{type(node).__name__}`")
+
+    def assign(self, target: ast.expr, value: Any) -> None:
+        if isinstance(target, ast.Name):
+            if target.id in _FORBIDDEN_NAMES or target.id.startswith("__"):
+                raise ScriptError(f"scripts cannot use `{target.id}`")
+            self.env[target.id] = value
+            return
+        if isinstance(target, ast.Tuple):
+            try:
+                items = list(value)
+            except TypeError as exc:
+                raise ScriptError(str(exc)) from exc
+            if len(items) != len(target.elts):
+                raise ScriptError("assignment size mismatch")
+            for elt, item in zip(target.elts, items, strict=True):
+                self.assign(elt, item)
+            return
+        raise ScriptError("unsupported assignment target")
+
+    def eval_expr(self, node: ast.expr) -> Any:
+        if isinstance(node, ast.Constant):
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id in self.env:
+                return self.env[node.id]
+            raise ScriptError(f"unknown name `{node.id}`")
+        if isinstance(node, ast.List):
+            return [self.eval_expr(elt) for elt in node.elts]
+        if isinstance(node, ast.Tuple):
+            return tuple(self.eval_expr(elt) for elt in node.elts)
+        if isinstance(node, ast.Dict):
+            out: dict[Any, Any] = {}
+            for key, value in zip(node.keys, node.values, strict=True):
+                if key is None:
+                    raise ScriptError("dict unpacking is not allowed")
+                out[self.eval_expr(key)] = self.eval_expr(value)
+            return out
+        if isinstance(node, ast.UnaryOp):
+            unary = _UNARY.get(type(node.op))
+            if unary is None:
+                raise ScriptError("unsupported unary operator")
+            return unary(self.eval_expr(node.operand))
+        if isinstance(node, ast.BinOp):
+            binary = _BINOPS.get(type(node.op))
+            if binary is None:
+                raise ScriptError("unsupported operator")
+            try:
+                return binary(self.eval_expr(node.left), self.eval_expr(node.right))
+            except Exception as exc:
+                raise ScriptError(str(exc)) from exc
+        if isinstance(node, ast.BoolOp):
+            result: Any = isinstance(node.op, ast.And)
+            for part in node.values:
+                result = self.eval_expr(part)
+                if isinstance(node.op, ast.And) and not result:
+                    return result
+                if isinstance(node.op, ast.Or) and result:
+                    return result
+            return result
+        if isinstance(node, ast.Compare):
+            current: Any = self.eval_expr(node.left)
+            for op, comparator in zip(node.ops, node.comparators, strict=True):
+                compare = _CMPOPS.get(type(op))
+                if compare is None:
+                    raise ScriptError("unsupported comparison")
+                right = self.eval_expr(comparator)
+                if not compare(current, right):
+                    return False
+                current = right
+            return True
+        if isinstance(node, ast.IfExp):
+            return self.eval_expr(node.body) if self.eval_expr(node.test) else self.eval_expr(node.orelse)
+        if isinstance(node, ast.Subscript):
+            try:
+                return self.eval_expr(node.value)[self.eval_expr(node.slice)]
+            except Exception as exc:
+                raise ScriptError(str(exc)) from exc
+        if isinstance(node, ast.Attribute):
+            if node.attr.startswith("_"):
+                raise ScriptError("scripts cannot use private attributes")
+            obj = self.eval_expr(node.value)
+            try:
+                return getattr(obj, node.attr)
+            except Exception as exc:
+                raise ScriptError(str(exc)) from exc
+        if isinstance(node, ast.Call):
+            return self.eval_call(node)
+        raise ScriptError(f"unsupported expression `{type(node).__name__}`")
+
+    def eval_call(self, node: ast.Call) -> Any:
+        func = self.eval_expr(node.func)
+        if not callable(func):
+            raise ScriptError("not callable")
+        args = [self.eval_expr(arg) for arg in node.args]
+        kwargs: dict[str, Any] = {}
+        for kw in node.keywords:
+            if kw.arg is None:
+                raise ScriptError("keyword unpacking is not allowed")
+            kwargs[kw.arg] = self.eval_expr(kw.value)
+        try:
+            return func(*args, **kwargs)
+        except ScriptError:
+            raise
+        except Exception as exc:
+            raise ScriptError(str(exc)) from exc
+
 
 def run_script(
     source: str,
@@ -152,15 +374,7 @@ def run_script(
     """Run ``source`` in the sandbox. Returns log lines. Raises ``ScriptError`` on failure."""
     tree = validate_source(source)
     log: list[str] = []
-    steps = {"n": 0}
     budget = max(1, int(step_budget))
-
-    def tracer(frame: Any, event: str, arg: Any) -> Any:
-        if event == "line":
-            steps["n"] += 1
-            if steps["n"] > budget:
-                raise ScriptError("script exceeded the step budget")
-        return tracer
 
     def command(cmd: str, params: dict[str, Any] | None = None) -> Any:
         if not isinstance(cmd, str) or cmd not in SCRIPT_ALLOWLIST:
@@ -176,25 +390,14 @@ def run_script(
     def _print(*args: Any, **_kwargs: Any) -> None:
         log.append(" ".join(str(a) for a in args))
 
-    env: dict[str, Any] = {
-        "__builtins__": {**_SAFE_BUILTINS, "print": _print},
-        "command": command,
-        "log": log,
-    }
+    env: dict[str, Any] = {**_SAFE_BUILTINS, "print": _print, "command": command, "log": log}
     if extra:
         env.update(dict(extra))
 
-    import sys
-
-    old = sys.gettrace()
-    sys.settrace(tracer)
     try:
-        compiled = compile(tree, "<camera-ctrl-script>", "exec")
-        exec(compiled, env, env)  # noqa: S102 — sandbox: AST-validated, allowlisted builtins
+        _Interpreter(env, budget).run(tree)
     except ScriptError:
         raise
     except Exception as exc:
         raise ScriptError(str(exc)) from exc
-    finally:
-        sys.settrace(old)
     return log
