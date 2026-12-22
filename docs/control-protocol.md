@@ -315,3 +315,20 @@ project, built from the project model and changing nothing. Findings carry `sect
 `unknownEffect`, `pastMediaEnd`, `unusedMedia`) and `performance` (`noProxy` for 4K media without a proxy,
 `heavyClip`). The result also has `counts` per kind, per-sequence `sequences` statistics and `ok`, which is false
 when media is missing or the integrity section finds damage (unused media is advice only).
+
+## Capture devices (`io.*`)
+
+`PROTOCOL` stays 1. These methods on `cfa4-cli serve` (`apps/cfa4-cli/src/serve_io.rs`, CFA4-DECKLINK-001
+F1a.9) drive the capture HAL of `cfa4-capture`. Until the vendor providers arrive (F1b) the only
+provider is the mock device `mock0`. `device` is the persistent device name; every parameter is
+checked, and a wrong one is an error reply.
+
+| Method | Params | Result |
+|---|---|---|
+| `io.providers` | `{}` | `[{kind, available}]` |
+| `io.devices.list` | `{}` | `{devices: [DeviceInfo], events: [DeviceEvent]}` |
+| `io.device.status` | `{device}` | `{device, open, started, stats?}` |
+| `io.input.open` | `{device, format?}` | `{open: true}`; `format` defaults to `yuv10V210` |
+| `io.input.close` | `{device}` | `{open: false}` |
+| `io.capture.start` | `{device, pull?}` | `{started, pulled, firstSeq, lastSeq, stats}`; `pull` (0 to 10 000) takes that many frames at once |
+| `io.capture.stop` | `{device}` | `{started: false, stats}` |

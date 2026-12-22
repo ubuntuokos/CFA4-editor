@@ -1570,6 +1570,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audio-dsp",
  "cfa4-automation",
+ "cfa4-capture",
  "cfa4-codecs",
  "cfa4-crypt",
  "cfa4-engine",
