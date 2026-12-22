@@ -3020,6 +3020,7 @@ dependencies = [
 name = "cfa4-sfx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-time",
  "serde",
  "serde_json",
  "sha2",
