@@ -327,6 +327,7 @@ const NOT_CODECS: &[&str] = &[
     "io-core",
     "afd",
     "anc",
+    "camera-core",
     "capture",
     "isobmff",
     "live",

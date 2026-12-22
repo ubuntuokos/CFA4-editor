@@ -1468,6 +1468,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-camera-core"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-canopus"
 version = "0.10.0"
 dependencies = [
@@ -1920,7 +1930,9 @@ dependencies = [
  "cfa4-atracenc",
  "cfa4-audio-dsp",
  "cfa4-auro",
+ "cfa4-camera-core",
  "cfa4-captions",
+ "cfa4-capture",
  "cfa4-cfx",
  "cfa4-codecs",
  "cfa4-color",
@@ -1956,6 +1968,7 @@ dependencies = [
  "cfa4-mpeg2v",
  "cfa4-mpegts",
  "cfa4-mxf",
+ "cfa4-objtrack",
  "cfa4-pack",
  "cfa4-project",
  "cfa4-qc",
@@ -1969,6 +1982,7 @@ dependencies = [
  "cfa4-sfx",
  "cfa4-smart-edit",
  "cfa4-speech",
+ "cfa4-st2110",
  "cfa4-style",
  "cfa4-surface-model",
  "cfa4-tasks",
@@ -2811,6 +2825,7 @@ dependencies = [
 name = "cfa4-project"
 version = "0.10.0"
 dependencies = [
+ "cfa4-camera-core",
  "cfa4-color",
  "cfa4-geom",
  "cfa4-media",
