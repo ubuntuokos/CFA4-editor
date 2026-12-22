@@ -287,6 +287,7 @@ const NOT_CODECS: &[&str] = &[
     "expr",
     "cfx",
     "audio-dsp",
+    "midi",
     "hrtf",
     "account-client",
     "audit",
