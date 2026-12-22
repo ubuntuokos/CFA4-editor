@@ -381,7 +381,7 @@ Minden fázis végén bizonyítékokkal alátámasztott PASS/FAIL/BLOCKED jelent
 
 ## 14. Fejlesztői átadási utasítás
 1. Alap: `ubuntuokos/CFA4-editor` `main` @ `2dce5860ab` (vagy frissebb) és a társrepók modulhatárai.
-2. A FilmCraft upstream nem módosítható; a függetlenségi teszt (`test_independence.py`) és az `ATTRIBUTION.md` megmarad.
+2. Az eredeti upstream nem módosítható; a függetlenségi teszt (`test_independence.py`) és az `ATTRIBUTION.md` megmarad.
 3. Elfogadott tervek, ADR-ek és a `VISION.md` érvényesek.
 4. Első lépés az F0/AR-0 leltár, nem implementáció.
 5. Előbb specifikáció, utána külön jóváhagyással prototípus.
