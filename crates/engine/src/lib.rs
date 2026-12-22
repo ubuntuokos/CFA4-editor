@@ -215,6 +215,9 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
+    #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
+    HumanOnlyPrefRefused(String),
     /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
     #[error(
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
@@ -983,6 +986,14 @@ impl Session {
         // the shared entry point of the UI, the CLI, the control channel and MCP refuses a human-only command
         if commands::is_human_only(id) {
             let e = EngineError::HumanOnlyRefused(id.to_string());
+            self.log.push(panels::Level::Warning, id, e.to_string());
+            return Err(e);
+        }
+        // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        if id == "prefs.set"
+            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+        {
+            let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());
             return Err(e);
         }
