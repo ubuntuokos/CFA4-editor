@@ -190,7 +190,7 @@ mod tests {
     fn providers_list_the_mock() {
         let v = call("io.providers", json!({})).unwrap();
         assert_eq!(v[0]["kind"], "mock");
-        assert_eq!(v[0]["available"]["ready"]["apiVersion"], "mock-1");
+        assert_eq!(v[0]["available"]["ready"]["api_version"], "mock-1");
     }
 
     #[test]
