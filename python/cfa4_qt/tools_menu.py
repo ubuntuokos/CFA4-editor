@@ -27,6 +27,9 @@ from .adm_swap import open_adm_swap
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
+from .panels.camera_ctrl_panel import open_camera_ctrl
+from .panels.camera_mark_panel import open_camera_mark
+from .panels.camera_track_panel import open_camera_track
 from .panels.expr_panel import open_expr
 from .panels.scene3d_panel import open_scene3d
 from .silence_dialog import open_remove_silence
@@ -146,6 +149,19 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         expressions = menu.addAction(tr("Expressions…"))
         expressions.setObjectName("tools.expressions")
         expressions.triggered.connect(lambda _c=False: open_expr(win))
+
+    if "camera.ctrl.track.list" in getattr(win.registry, "commands", {"camera.ctrl.track.list": None}):
+        camera_tools = menu.addMenu(tr("Camera Tools"))
+        camera_tools.setObjectName("menu.Tools.Camera")
+        ctrl = camera_tools.addAction(tr("Object Tracking and Control…"))
+        ctrl.setObjectName("tools.camera.ctrl")
+        ctrl.triggered.connect(lambda _c=False: open_camera_ctrl(win))
+        track = camera_tools.addAction(tr("Camera Tracking…"))
+        track.setObjectName("tools.camera.track")
+        track.triggered.connect(lambda _c=False: open_camera_track(win))
+        mark = camera_tools.addAction(tr("Camera Marks…"))
+        mark.setObjectName("tools.camera.mark")
+        mark.triggered.connect(lambda _c=False: open_camera_mark(win))
 
     publication = menu.addMenu(tr("Publication Tools"))
     publication.setObjectName("menu.Tools.Publication")

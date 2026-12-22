@@ -6330,3 +6330,70 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	Object Tracking and Control	Відстеження та керування об'єктами
+	Camera Tracking	Трекінг камери
+	Camera Marks	Позначки камери
+	Camera Tools	Інструменти камери
+	Object Tracking and Control…	Відстеження та керування об'єктами…
+	Camera Tracking…	Трекінг камери…
+	Camera Marks…	Позначки камери…
+	Tracking boxes	Рамки стеження
+	Track list	Список треків
+	Script	Скрипт
+	Output log	Журнал виводу
+	Clip or image sequence	Кліп або послідовність зображень
+	Motion type	Тип руху
+	Calibration pattern	Калібрувальний шаблон
+	Metrics	Показники
+	Plan View	Вигляд зверху
+	Inventory	Інвентар
+	Viewfinder	Видошукач
+	Shot list	Список кадрів
+	Checks	Перевірки
+	Units	Одиниці
+	Metres	Метри
+	Feet	Фути
+	This panel is a skeleton. Tracking starts in a later phase.	Ця панель — каркас. Стеження почнеться на наступному етапі.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ця панель — каркас. Розв'язання чекає на стеження та реконструкцію.
+	This panel is a skeleton. Plan tools start in a later phase.	Ця панель — каркас. Інструменти плану почнуться на наступному етапі.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	План, інвентар і позначки камери. Видошукач і список кадрів з’являться на наступному етапі.
+	Zoom out	Зменшити
+	Zoom in	Збільшити
+	Add plan	Додати план
+	Wall	Стіна
+	Rail	Рейка
+	Road	Дорога
+	Sidewalk	Тротуар
+	Floor	Підлога
+	Measure	Вимір
+	Place element	Розмістити елемент
+	Library	Бібліотека
+	Place from Library	Розмістити з бібліотеки
+	Focal length	Фокусна відстань
+	Sensor width	Ширина сенсора
+	Sensor height	Висота сенсора
+	Camera heading	Напрям камери
+	Place camera	Розмістити камеру
+	Place actor	Розмістити актора
+	Place equipment	Розмістити обладнання
+	Set path key	Задати ключ шляху
+	Import JSON	Імпорт JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	План, видошукач, список кадрів, перевірки, таймлайн, розкадровка та експорт.
+	City	Місто
+	Park	Парк
+	Downtown	Центр міста
+	Countryside	Сільська місцевість
+	Day	День
+	Golden hour	Золота година
+	Time of day	Час доби
+	Refresh preview	Оновити попередній перегляд
+	Shot name	Назва кадру
+	Add shot	Додати кадр
+	Remove shot	Прибрати кадр
+	Advisory only. Checks never block saving or editing.	Лише попередження. Перевірки ніколи не блокують збереження чи редагування.
+	Run checks	Запустити перевірки
+	Storyboard	Розкадровка
+	Add storyboard frame	Додати кадр розкадровки
+	Export PDF	Експорт PDF
+	Export CSV	Експорт CSV
+	Export animatics	Експорт аніматика

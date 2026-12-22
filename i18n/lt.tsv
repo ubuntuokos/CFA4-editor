@@ -6350,3 +6350,70 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Object Tracking and Control	Objektų sekimas ir valdymas
+	Camera Tracking	Kameros sekimas
+	Camera Marks	Kameros žymės
+	Camera Tools	Kameros įrankiai
+	Object Tracking and Control…	Objektų sekimas ir valdymas…
+	Camera Tracking…	Kameros sekimas…
+	Camera Marks…	Kameros žymės…
+	Tracking boxes	Sekimo langeliai
+	Track list	Sekimo sąrašas
+	Script	Skriptas
+	Output log	Išvesties žurnalas
+	Clip or image sequence	Klipas arba vaizdų seka
+	Motion type	Judėjimo tipas
+	Calibration pattern	Kalibravimo šablonas
+	Metrics	Rodikliai
+	Plan View	Plano vaizdas
+	Inventory	Inventorius
+	Viewfinder	Vaizdo ieškiklis
+	Shot list	Kadrų sąrašas
+	Checks	Patikros
+	Units	Vienetai
+	Metres	Metrai
+	Feet	Pėdos
+	This panel is a skeleton. Tracking starts in a later phase.	Šis skydelis yra karkasas. Sekimas prasideda vėlesniame etape.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Šis skydelis yra karkasas. Sprendimas laukia sekimo ir rekonstrukcijos.
+	This panel is a skeleton. Plan tools start in a later phase.	Šis skydelis yra karkasas. Plano įrankiai prasideda vėlesniame etape.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plano vaizdas, inventorius ir kameros žymės. Vaizdo ieškiklis ir kadrų sąrašas prasideda vėlesniame etape.
+	Zoom out	Tolinti
+	Zoom in	Artinti
+	Add plan	Pridėti planą
+	Wall	Siena
+	Rail	Bėgis
+	Road	Kelias
+	Sidewalk	Šaligatvis
+	Floor	Grindys
+	Measure	Matas
+	Place element	Padėti elementą
+	Library	Biblioteka
+	Place from Library	Padėti iš bibliotekos
+	Focal length	Židinio nuotolis
+	Sensor width	Jutiklio plotis
+	Sensor height	Jutiklio aukštis
+	Camera heading	Kameros kryptis
+	Place camera	Padėti kamerą
+	Place actor	Padėti aktorių
+	Place equipment	Padėti įrangą
+	Set path key	Nustatyti kelio raktą
+	Import JSON	Importuoti JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Planas, vaizdo ieškiklis, kadrų sąrašas, patikros, laiko juosta, storyboard ir eksportas.
+	City	Miestas
+	Park	Parkas
+	Downtown	Centras
+	Countryside	Kaimas
+	Day	Diena
+	Golden hour	Auksinė valanda
+	Time of day	Paros metas
+	Refresh preview	Atnaujinti peržiūrą
+	Shot name	Kadro pavadinimas
+	Add shot	Pridėti kadrą
+	Remove shot	Pašalinti kadrą
+	Advisory only. Checks never block saving or editing.	Tik įspėjimas. Patikros niekada neblokuoja išsaugojimo ar redagavimo.
+	Run checks	Vykdyti patikras
+	Storyboard	Storyboard rinkinys
+	Add storyboard frame	Pridėti storyboard kadrą
+	Export PDF	Eksportuoti PDF
+	Export CSV	Eksportuoti CSV
+	Export animatics	Eksportuoti animatiką

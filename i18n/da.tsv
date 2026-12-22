@@ -6349,3 +6349,70 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Object Tracking and Control	Objektsporing og styring
+	Camera Tracking	Kamerasporing
+	Camera Marks	Kameramærker
+	Camera Tools	Kameraværktøjer
+	Object Tracking and Control…	Objektsporing og styring…
+	Camera Tracking…	Kamerasporing…
+	Camera Marks…	Kameramærker…
+	Tracking boxes	Sporingsbokse
+	Track list	Sporingsliste
+	Script	Script
+	Output log	Outputlog
+	Clip or image sequence	Klip eller billedsekvens
+	Motion type	Bevægelsestype
+	Calibration pattern	Kalibreringsmønster
+	Metrics	Måletal
+	Plan View	Plantegning
+	Inventory	Inventar
+	Viewfinder	Søger
+	Shot list	Optagelsesliste
+	Checks	Kontroller
+	Units	Enheder
+	Metres	Meter
+	Feet	Fod
+	This panel is a skeleton. Tracking starts in a later phase.	Dette panel er et skelet. Sporing starter i en senere fase.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Dette panel er et skelet. Løsning venter på sporing og rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Dette panel er et skelet. Planværktøjer starter i en senere fase.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Plantegning, inventar og kameramærker. Søger og shotliste starter i en senere fase.
+	Zoom out	Zoom ud
+	Zoom in	Zoom ind
+	Add plan	Tilføj plantegning
+	Wall	Væg
+	Rail	Skinne
+	Road	Vej
+	Sidewalk	Fortov
+	Floor	Gulv
+	Measure	Mål
+	Place element	Placer element
+	Library	Bibliotek
+	Place from Library	Placer fra biblioteket
+	Focal length	Brændvidde
+	Sensor width	Sensorbredde
+	Sensor height	Sensorhøjde
+	Camera heading	Kameraretning
+	Place camera	Placer kamera
+	Place actor	Placer skuespiller
+	Place equipment	Placer udstyr
+	Set path key	Sæt stinøgle
+	Import JSON	Importer JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, søger, shotliste, tjek, tidslinje, storyboard og eksport.
+	City	By
+	Park	Parkområde
+	Downtown	Centrum
+	Countryside	Land
+	Day	Dag
+	Golden hour	Gylden time
+	Time of day	Tidspunkt
+	Refresh preview	Opdater forhåndsvisning
+	Shot name	Shotnavn
+	Add shot	Tilføj shot
+	Remove shot	Fjern shot
+	Advisory only. Checks never block saving or editing.	Kun vejledning. Tjek blokerer aldrig gem eller redigering.
+	Run checks	Kør tjek
+	Storyboard	Storyboard-sæt
+	Add storyboard frame	Tilføj storyboardbillede
+	Export PDF	Eksporter PDF
+	Export CSV	Eksporter CSV
+	Export animatics	Eksporter animatics

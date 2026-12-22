@@ -6349,3 +6349,70 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	Object Tracking and Control	Praćenje i upravljanje objektima
+	Camera Tracking	Praćenje kamere
+	Camera Marks	Oznake kamere
+	Camera Tools	Alati kamere
+	Object Tracking and Control…	Praćenje i upravljanje objektima…
+	Camera Tracking…	Praćenje kamere…
+	Camera Marks…	Oznake kamere…
+	Tracking boxes	Okviri praćenja
+	Track list	Lista praćenja
+	Script	Skripta
+	Output log	Izlazni dnevnik
+	Clip or image sequence	Klip ili niz slika
+	Motion type	Vrsta kretanja
+	Calibration pattern	Kalibracioni uzorak
+	Metrics	Metrike
+	Plan View	Pogled osnove
+	Inventory	Inventar
+	Viewfinder	Tražilo
+	Shot list	Lista kadrova
+	Checks	Provere
+	Units	Jedinice
+	Metres	Metri
+	Feet	Stope
+	This panel is a skeleton. Tracking starts in a later phase.	Ovaj panel je kostur. Praćenje počinje u kasnijoj fazi.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ovaj panel je kostur. Rešavanje čeka praćenje i rekonstrukciju.
+	This panel is a skeleton. Plan tools start in a later phase.	Ovaj panel je kostur. Alati plana počinju u kasnijoj fazi.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Prikaz plana, inventar i oznake kamere. Tražilo i lista kadrova počinju u kasnijoj fazi.
+	Zoom out	Umanji
+	Zoom in	Uvećaj
+	Add plan	Dodaj plan
+	Wall	Zid
+	Rail	Šina
+	Road	Put
+	Sidewalk	Trotoar
+	Floor	Pod
+	Measure	Mera
+	Place element	Postavi element
+	Library	Biblioteka
+	Place from Library	Postavi iz biblioteke
+	Focal length	Žižna daljina
+	Sensor width	Širina senzora
+	Sensor height	Visina senzora
+	Camera heading	Smer kamere
+	Place camera	Postavi kameru
+	Place actor	Postavi glumca
+	Place equipment	Postavi opremu
+	Set path key	Postavi ključ putanje
+	Import JSON	Uvezi JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, trazilo, lista kadrova, provere, vremenska linija, storyboard i izvoz.
+	City	Grad
+	Park	Gradski park
+	Downtown	Centar
+	Countryside	Selo
+	Day	Dan
+	Golden hour	Zlatni sat
+	Time of day	Doba dana
+	Refresh preview	Osvezi pregled
+	Shot name	Naziv kadra
+	Add shot	Dodaj kadar
+	Remove shot	Ukloni kadar
+	Advisory only. Checks never block saving or editing.	Samo upozorenje. Provere nikad ne blokiraju cuvanje ili izmenu.
+	Run checks	Pokreni provere
+	Storyboard	Storyboard set
+	Add storyboard frame	Dodaj kadar storyboarda
+	Export PDF	Izvezi PDF
+	Export CSV	Izvezi CSV
+	Export animatics	Izvezi animatik

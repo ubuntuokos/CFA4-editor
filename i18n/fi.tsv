@@ -6349,3 +6349,70 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	Object Tracking and Control	Kohteen seuranta ja ohjaus
+	Camera Tracking	Kameran seuranta
+	Camera Marks	Kameramerkinnät
+	Camera Tools	Kameratyökalut
+	Object Tracking and Control…	Kohteen seuranta ja ohjaus…
+	Camera Tracking…	Kameran seuranta…
+	Camera Marks…	Kameramerkinnät…
+	Tracking boxes	Seurantalaatikot
+	Track list	Seurantalista
+	Script	Skripti
+	Output log	Tulosteloki
+	Clip or image sequence	Leike tai kuvasarja
+	Motion type	Liikkeen tyyppi
+	Calibration pattern	Kalibrointikuvio
+	Metrics	Mittarit
+	Plan View	Pohjanäkymä
+	Inventory	Inventaario
+	Viewfinder	Etsin
+	Shot list	Otosluettelo
+	Checks	Tarkistukset
+	Units	Yksiköt
+	Metres	Metrit
+	Feet	Jalat
+	This panel is a skeleton. Tracking starts in a later phase.	Tämä paneeli on runko. Seuranta alkaa myöhemmässä vaiheessa.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Tämä paneeli on runko. Ratkaisu odottaa seurantaa ja rekonstruktiota.
+	This panel is a skeleton. Plan tools start in a later phase.	Tämä paneeli on runko. Pohjatyökalut alkavat myöhemmässä vaiheessa.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Pohjakuva, kalusto ja kameramerkinnät. Etsin ja otoslista alkavat myöhemmässä vaiheessa.
+	Zoom out	Loitonna
+	Zoom in	Lähennä
+	Add plan	Lisää pohjakuva
+	Wall	Seinä
+	Rail	Kisko
+	Road	Tie
+	Sidewalk	Jalkakäytävä
+	Floor	Lattia
+	Measure	Mitta
+	Place element	Sijoita elementti
+	Library	Kirjasto
+	Place from Library	Sijoita kirjastosta
+	Focal length	Polttoväli
+	Sensor width	Kennon leveys
+	Sensor height	Kennon korkeus
+	Camera heading	Kameran suunta
+	Place camera	Sijoita kamera
+	Place actor	Sijoita näyttelijä
+	Place equipment	Sijoita kalusto
+	Set path key	Aseta polun avain
+	Import JSON	Tuo JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Pohja, etsin, otosluettelo, tarkistukset, aikajana, kuvakäsikirjoitus ja vienti.
+	City	Kaupunki
+	Park	Puisto
+	Downtown	Keskusta
+	Countryside	Maaseutu
+	Day	Päivä
+	Golden hour	Kultainen hetki
+	Time of day	Vuorokaudenaika
+	Refresh preview	Päivitä esikatselu
+	Shot name	Otoksen nimi
+	Add shot	Lisää otos
+	Remove shot	Poista otos
+	Advisory only. Checks never block saving or editing.	Vain huomautus. Tarkistukset eivät koskaan estä tallennusta tai muokkausta.
+	Run checks	Suorita tarkistukset
+	Storyboard	Kuvakäsikirjoitus
+	Add storyboard frame	Lisää kuvakäsikirjoitusruutu
+	Export PDF	Vie PDF
+	Export CSV	Vie CSV
+	Export animatics	Vie animatics

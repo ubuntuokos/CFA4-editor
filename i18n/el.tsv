@@ -6349,3 +6349,70 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	Object Tracking and Control	Παρακολούθηση και έλεγχος αντικειμένων
+	Camera Tracking	Παρακολούθηση κάμερας
+	Camera Marks	Σημάνσεις κάμερας
+	Camera Tools	Εργαλεία κάμερας
+	Object Tracking and Control…	Παρακολούθηση και έλεγχος αντικειμένων…
+	Camera Tracking…	Παρακολούθηση κάμερας…
+	Camera Marks…	Σημάνσεις κάμερας…
+	Tracking boxes	Πλαίσια παρακολούθησης
+	Track list	Λίστα ιχνών
+	Script	Σενάριο
+	Output log	Αρχείο εξόδου
+	Clip or image sequence	Κλιπ ή ακολουθία εικόνων
+	Motion type	Τύπος κίνησης
+	Calibration pattern	Μοτίβο βαθμονόμησης
+	Metrics	Μετρήσεις
+	Plan View	Κάτοψη
+	Inventory	Απόθεμα
+	Viewfinder	Σκόπευτρο
+	Shot list	Λίστα λήψεων
+	Checks	Έλεγχοι
+	Units	Μονάδες
+	Metres	Μέτρα
+	Feet	Πόδια
+	This panel is a skeleton. Tracking starts in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Η παρακολούθηση ξεκινά σε επόμενη φάση.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Αυτό το πλαίσιο είναι σκελετός. Η επίλυση περιμένει παρακολούθηση και ανακατασκευή.
+	This panel is a skeleton. Plan tools start in a later phase.	Αυτό το πλαίσιο είναι σκελετός. Τα εργαλεία κάτοψης ξεκινούν σε επόμενη φάση.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Κάτοψη, απόθεμα και σημάνσεις κάμερας. Το σκόπευτρο και η λίστα λήψεων ξεκινούν σε επόμενη φάση.
+	Zoom out	Σμίκρυνση
+	Zoom in	Μεγέθυνση
+	Add plan	Προσθήκη κάτοψης
+	Wall	Τοίχος
+	Rail	Ράγα
+	Road	Δρόμος
+	Sidewalk	Πεζοδρόμιο
+	Floor	Δάπεδο
+	Measure	Μέτρηση
+	Place element	Τοποθέτηση στοιχείου
+	Library	Βιβλιοθήκη
+	Place from Library	Τοποθέτηση από τη βιβλιοθήκη
+	Focal length	Εστιακή απόσταση
+	Sensor width	Πλάτος αισθητήρα
+	Sensor height	Ύψος αισθητήρα
+	Camera heading	Κατεύθυνση κάμερας
+	Place camera	Τοποθέτηση κάμερας
+	Place actor	Τοποθέτηση ηθοποιού
+	Place equipment	Τοποθέτηση εξοπλισμού
+	Set path key	Ορισμός κλειδιού διαδρομής
+	Import JSON	Εισαγωγή JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Κάτοψη, σκόπευτρο, λίστα λήψεων, έλεγχοι, χρονογραμμή, storyboard και εξαγωγή.
+	City	Πόλη
+	Park	Πάρκο
+	Downtown	Κέντρο
+	Countryside	Ύπαιθρος
+	Day	Ημέρα
+	Golden hour	Χρυσή ώρα
+	Time of day	Ώρα της ημέρας
+	Refresh preview	Ανανέωση προεπισκόπησης
+	Shot name	Όνομα λήψης
+	Add shot	Προσθήκη λήψης
+	Remove shot	Αφαίρεση λήψης
+	Advisory only. Checks never block saving or editing.	Μόνο προειδοποίηση. Οι έλεγχοι δεν εμποδίζουν ποτέ αποθήκευση ή επεξεργασία.
+	Run checks	Εκτέλεση ελέγχων
+	Storyboard	Εικονογραφημένο σενάριο
+	Add storyboard frame	Προσθήκη καρέ storyboard
+	Export PDF	Εξαγωγή PDF
+	Export CSV	Εξαγωγή CSV
+	Export animatics	Εξαγωγή animatic

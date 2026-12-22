@@ -6581,3 +6581,70 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Object Tracking and Control	Objektumkövetés és vezérlés
+	Camera Tracking	Kamerakövetés
+	Camera Marks	Kamerajelölések
+	Camera Tools	Kameraeszközök
+	Object Tracking and Control…	Objektumkövetés és vezérlés…
+	Camera Tracking…	Kamerakövetés…
+	Camera Marks…	Kamerajelölések…
+	Tracking boxes	Követődobozok
+	Track list	Követési lista
+	Script	Szkript
+	Output log	Kimeneti napló
+	Clip or image sequence	Klip vagy képsorozat
+	Motion type	Mozgás típusa
+	Calibration pattern	Kalibrációs minta
+	Metrics	Mérőszámok
+	Plan View	Alaprajz nézet
+	Inventory	Készlet
+	Viewfinder	Kereső
+	Shot list	Beállításlista
+	Checks	Ellenőrzések
+	Units	Mértékegység
+	Metres	Méter
+	Feet	Láb
+	This panel is a skeleton. Tracking starts in a later phase.	Ez a panel váz. A követés egy későbbi fázisban indul.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ez a panel váz. A megoldás a követésre és a rekonstrukcióra vár.
+	This panel is a skeleton. Plan tools start in a later phase.	Ez a panel váz. A terv eszközei egy későbbi fázisban indulnak.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Alaprajz nézet, készlet és kamerajelölések. A kereső és a beállításlista egy későbbi fázisban indul.
+	Zoom out	Kicsinyítés
+	Zoom in	Nagyítás közelebb
+	Add plan	Alaprajz hozzáadása
+	Wall	Fal
+	Rail	Sín
+	Road	Út
+	Sidewalk	Járda
+	Floor	Padló
+	Measure	Mérő
+	Place element	Elem elhelyezése
+	Library	Könyvtár
+	Place from Library	Elhelyezés a könyvtárból
+	Focal length	Gyújtótávolság
+	Sensor width	Szenzor szélessége
+	Sensor height	Szenzor magassága
+	Camera heading	Kamera iránya
+	Place camera	Kamera elhelyezése
+	Place actor	Szereplő elhelyezése
+	Place equipment	Felszerelés elhelyezése
+	Set path key	Pályakulcs beállítása
+	Import JSON	JSON importálása
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Alaprajz, kereső, beállításlista, ellenőrzések, idővonal, képes forgatókönyv és export.
+	City	Város
+	Park	Városi park
+	Downtown	Belváros
+	Countryside	Vidék
+	Day	Nappal
+	Golden hour	Aranyóra
+	Time of day	Napszak
+	Refresh preview	Előnézet frissítése
+	Shot name	Beállítás neve
+	Add shot	Beállítás hozzáadása
+	Remove shot	Beállítás eltávolítása
+	Advisory only. Checks never block saving or editing.	Csak jelzés. Az ellenőrzések soha nem tiltják a mentést vagy a szerkesztést.
+	Run checks	Ellenőrzések futtatása
+	Storyboard	Képes forgatókönyv
+	Add storyboard frame	Képeskocka hozzáadása
+	Export PDF	PDF exportálása
+	Export CSV	CSV exportálása
+	Export animatics	Animatik exportálása

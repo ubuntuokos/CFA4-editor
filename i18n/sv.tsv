@@ -6349,3 +6349,70 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Object Tracking and Control	Objektspårning och styrning
+	Camera Tracking	Kameraspårning
+	Camera Marks	Kameramarkeringar
+	Camera Tools	Kameraverktyg
+	Object Tracking and Control…	Objektspårning och styrning…
+	Camera Tracking…	Kameraspårning…
+	Camera Marks…	Kameramarkeringar…
+	Tracking boxes	Spårningsrutor
+	Track list	Spårlista
+	Script	Skript
+	Output log	Utdatalogg
+	Clip or image sequence	Klipp eller bildsekvens
+	Motion type	Rörelsetyp
+	Calibration pattern	Kalibreringsmönster
+	Metrics	Mätvärden
+	Plan View	Planvy
+	Inventory	Inventarie
+	Viewfinder	Sökare
+	Shot list	Tagningslista
+	Checks	Kontroller
+	Units	Enheter
+	Metres	Meter
+	Feet	Fot
+	This panel is a skeleton. Tracking starts in a later phase.	Den här panelen är ett skelett. Spårningen börjar i en senare fas.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Den här panelen är ett skelett. Lösningen väntar på spårning och rekonstruktion.
+	This panel is a skeleton. Plan tools start in a later phase.	Den här panelen är ett skelett. Planverktygen börjar i en senare fas.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Planvy, inventarie och kameramarkeringar. Sökare och taglista börjar i en senare fas.
+	Zoom out	Zooma ut
+	Zoom in	Zooma in
+	Add plan	Lägg till plan
+	Wall	Vägg
+	Rail	Skena
+	Road	Väg
+	Sidewalk	Trottoar
+	Floor	Golv
+	Measure	Mått
+	Place element	Placera element
+	Library	Bibliotek
+	Place from Library	Placera från biblioteket
+	Focal length	Brännvidd
+	Sensor width	Sensorbredd
+	Sensor height	Sensorhöjd
+	Camera heading	Kamerariktning
+	Place camera	Placera kamera
+	Place actor	Placera skådespelare
+	Place equipment	Placera utrustning
+	Set path key	Ange bansnyckel
+	Import JSON	Importera JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, sökare, tagningslista, kontroller, tidslinje, storyboard och export.
+	City	Stad
+	Park	Parkområde
+	Downtown	Centrum
+	Countryside	Landsbygd
+	Day	Dag
+	Golden hour	Gyllene timmen
+	Time of day	Tid på dagen
+	Refresh preview	Uppdatera förhandsvisning
+	Shot name	Tagningsnamn
+	Add shot	Lägg till tagning
+	Remove shot	Ta bort tagning
+	Advisory only. Checks never block saving or editing.	Endast råd. Kontroller blockerar aldrig sparande eller redigering.
+	Run checks	Kör kontroller
+	Storyboard	Storyboardset
+	Add storyboard frame	Lägg till storyboardruta
+	Export PDF	Exportera PDF
+	Export CSV	Exportera CSV
+	Export animatics	Exportera animatics

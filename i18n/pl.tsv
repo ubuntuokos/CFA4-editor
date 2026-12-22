@@ -6347,3 +6347,70 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Object Tracking and Control	Śledzenie i sterowanie obiektami
+	Camera Tracking	Śledzenie kamery
+	Camera Marks	Znaczniki kamery
+	Camera Tools	Narzędzia kamery
+	Object Tracking and Control…	Śledzenie i sterowanie obiektami…
+	Camera Tracking…	Śledzenie kamery…
+	Camera Marks…	Znaczniki kamery…
+	Tracking boxes	Ramki śledzenia
+	Track list	Lista śledzeń
+	Script	Skrypt
+	Output log	Dziennik wyjścia
+	Clip or image sequence	Klip lub sekwencja obrazów
+	Motion type	Rodzaj ruchu
+	Calibration pattern	Wzór kalibracji
+	Metrics	Wskaźniki
+	Plan View	Widok planu
+	Inventory	Inwentarz
+	Viewfinder	Wizjer
+	Shot list	Lista ujęć
+	Checks	Kontrole
+	Units	Jednostki
+	Metres	Metry
+	Feet	Stopy
+	This panel is a skeleton. Tracking starts in a later phase.	Ten panel jest szkieletem. Śledzenie zacznie się w późniejszej fazie.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ten panel jest szkieletem. Rozwiązanie czeka na śledzenie i rekonstrukcję.
+	This panel is a skeleton. Plan tools start in a later phase.	Ten panel jest szkieletem. Narzędzia planu zaczną się w późniejszej fazie.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Widok planu, inwentarz i znaczniki kamery. Wizjer i lista ujęć pojawią się w późniejszej fazie.
+	Zoom out	Pomniejsz
+	Zoom in	Powiększ
+	Add plan	Dodaj plan
+	Wall	Ściana
+	Rail	Szyna
+	Road	Droga
+	Sidewalk	Chodnik
+	Floor	Podłoga
+	Measure	Miara
+	Place element	Umieść element
+	Library	Biblioteka
+	Place from Library	Umieść z biblioteki
+	Focal length	Ogniskowa
+	Sensor width	Szerokość matrycy
+	Sensor height	Wysokość matrycy
+	Camera heading	Kierunek kamery
+	Place camera	Umieść kamerę
+	Place actor	Umieść aktora
+	Place equipment	Umieść sprzęt
+	Set path key	Ustaw klucz ścieżki
+	Import JSON	Importuj JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, wizjer, lista ujęć, kontrole, oś czasu, storyboard i eksport.
+	City	Miasto
+	Park	Park miejski
+	Downtown	Śródmieście
+	Countryside	Wieś
+	Day	Dzień
+	Golden hour	Złota godzina
+	Time of day	Pora dnia
+	Refresh preview	Odśwież podgląd
+	Shot name	Nazwa ujęcia
+	Add shot	Dodaj ujęcie
+	Remove shot	Usuń ujęcie
+	Advisory only. Checks never block saving or editing.	Tylko ostrzeżenie. Kontrole nigdy nie blokują zapisu ani edycji.
+	Run checks	Uruchom kontrole
+	Storyboard	Zestaw storyboard
+	Add storyboard frame	Dodaj klatkę storyboardu
+	Export PDF	Eksportuj PDF
+	Export CSV	Eksportuj CSV
+	Export animatics	Eksportuj animatik

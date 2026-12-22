@@ -6353,3 +6353,70 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	Object Tracking and Control	Suivi et contrôle d'objets
+	Camera Tracking	Suivi de caméra
+	Camera Marks	Marques de caméra
+	Camera Tools	Outils caméra
+	Object Tracking and Control…	Suivi et contrôle d'objets…
+	Camera Tracking…	Suivi de caméra…
+	Camera Marks…	Marques de caméra…
+	Tracking boxes	Cadres de suivi
+	Track list	Liste des suivis
+	Script	Script
+	Output log	Journal de sortie
+	Clip or image sequence	Clip ou séquence d'images
+	Motion type	Type de mouvement
+	Calibration pattern	Mire d'étalonnage
+	Metrics	Mesures
+	Plan View	Vue en plan
+	Inventory	Inventaire
+	Viewfinder	Viseur
+	Shot list	Liste des plans
+	Checks	Contrôles
+	Units	Unités
+	Metres	Mètres
+	Feet	Pieds
+	This panel is a skeleton. Tracking starts in a later phase.	Ce panneau est une ossature. Le suivi commence dans une phase ultérieure.
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	Ce panneau est une ossature. La résolution attend le suivi et la reconstruction.
+	This panel is a skeleton. Plan tools start in a later phase.	Ce panneau est une ossature. Les outils de plan commencent dans une phase ultérieure.
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	Vue en plan, inventaire et marques de caméra. Le viseur et la liste des plans arrivent dans une phase ultérieure.
+	Zoom out	Zoom arrière
+	Zoom in	Zoom avant
+	Add plan	Ajouter un plan
+	Wall	Mur
+	Rail	Glissière
+	Road	Route
+	Sidewalk	Trottoir
+	Floor	Sol
+	Measure	Mesure
+	Place element	Placer l’élément
+	Library	Bibliothèque
+	Place from Library	Placer depuis la bibliothèque
+	Focal length	Focale
+	Sensor width	Largeur du capteur
+	Sensor height	Hauteur du capteur
+	Camera heading	Cap de la caméra
+	Place camera	Placer la caméra
+	Place actor	Placer l’acteur
+	Place equipment	Placer l’équipement
+	Set path key	Définir une clé de trajectoire
+	Import JSON	Importer JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	Plan, viseur, liste des plans, contrôles, timeline, storyboard et export.
+	City	Ville
+	Park	Parc
+	Downtown	Centre-ville
+	Countryside	Campagne
+	Day	Jour
+	Golden hour	Heure dorée
+	Time of day	Moment de la journée
+	Refresh preview	Actualiser l'aperçu
+	Shot name	Nom du plan
+	Add shot	Ajouter un plan
+	Remove shot	Retirer le plan
+	Advisory only. Checks never block saving or editing.	Avertissement seulement. Les contrôles ne bloquent jamais l'enregistrement ni l'édition.
+	Run checks	Lancer les contrôles
+	Storyboard	Storyboard illustré
+	Add storyboard frame	Ajouter une image au storyboard
+	Export PDF	Exporter en PDF
+	Export CSV	Exporter en CSV
+	Export animatics	Exporter l'animatique

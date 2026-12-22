@@ -6346,3 +6346,70 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Object Tracking and Control	对象跟踪与控制
+	Camera Tracking	摄像机跟踪
+	Camera Marks	摄像机标记
+	Camera Tools	摄像机工具
+	Object Tracking and Control…	对象跟踪与控制…
+	Camera Tracking…	摄像机跟踪…
+	Camera Marks…	摄像机标记…
+	Tracking boxes	跟踪框
+	Track list	跟踪列表
+	Script	脚本
+	Output log	输出日志
+	Clip or image sequence	剪辑或图像序列
+	Motion type	运动类型
+	Calibration pattern	校准图案
+	Metrics	指标
+	Plan View	平面视图
+	Inventory	清单
+	Viewfinder	取景器
+	Shot list	镜头列表
+	Checks	检查
+	Units	单位
+	Metres	米
+	Feet	英尺
+	This panel is a skeleton. Tracking starts in a later phase.	此面板为骨架。跟踪将在后续阶段开始。
+	This panel is a skeleton. Solving waits for tracking and reconstruction.	此面板为骨架。求解等待跟踪与重建。
+	This panel is a skeleton. Plan tools start in a later phase.	此面板为骨架。平面工具将在后续阶段开始。
+	Plan View, Inventory and camera marks. Viewfinder and shot list start in a later phase.	平面图、物料清单和摄像机标记。取景器和镜头列表将在后续阶段开始。
+	Zoom out	缩小
+	Zoom in	放大
+	Add plan	添加平面图
+	Wall	墙
+	Rail	轨道
+	Road	道路
+	Sidewalk	人行道
+	Floor	地面
+	Measure	测量
+	Place element	放置元素
+	Library	库
+	Place from Library	从库中放置
+	Focal length	焦距
+	Sensor width	传感器宽度
+	Sensor height	传感器高度
+	Camera heading	摄像机朝向
+	Place camera	放置摄像机
+	Place actor	放置演员
+	Place equipment	放置设备
+	Set path key	设置路径关键帧
+	Import JSON	导入 JSON
+	Plan, viewfinder, shot list, checks, timeline, storyboard and export.	平面图、取景器、镜头列表、检查、时间线、故事板和导出。
+	City	城市
+	Park	公园
+	Downtown	市中心
+	Countryside	乡村
+	Day	白天
+	Golden hour	黄金时段
+	Time of day	时段
+	Refresh preview	刷新预览
+	Shot name	镜头名称
+	Add shot	添加镜头
+	Remove shot	移除镜头
+	Advisory only. Checks never block saving or editing.	仅提示。检查从不阻止保存或编辑。
+	Run checks	运行检查
+	Storyboard	故事板
+	Add storyboard frame	添加故事板帧
+	Export PDF	导出 PDF
+	Export CSV	导出 CSV
+	Export animatics	导出动态分镜
