@@ -172,6 +172,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("texture-model", 1),
     ("texture-backend", 1),
     ("tasks", 2),
+    ("ai-jobs", 2),
     ("preview", 2),
     ("plan-review", 2),
     ("store", 5),
@@ -242,6 +243,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 const SAME_LAYER: &[(&str, &str)] = &[
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
+    ("ai-jobs", "tasks"),
     ("dcp-inspect", "dcp-validate"),
     ("vdb", "sandbox"),
     ("account-client", "fetch-client"),
