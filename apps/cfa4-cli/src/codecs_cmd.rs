@@ -300,6 +300,7 @@ const NOT_CODECS: &[&str] = &[
     "codecs",
     "color",
     "credits",
+    "creative-workflow",
     "dcp",
     "dcp-inspect",
     "dcpomatic",
