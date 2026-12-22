@@ -45,6 +45,14 @@ Javasolt végrehajtás: #172 beolvasztása → F4 és F3 terv-jóváhagyás → 
 ## 6. F5 – S1 és engedélyes letöltés
 - Az F2 leírói élesben a három kapcsolóval és jóváhagyó ablakkal; a letöltés a KDN-18-on át, hash-ellenőrzéssel, helyi importtal. AC-1–AC-16 PASS, plusz kézi futás valódi szolgáltatással (jelölt, nem CI).
 - **Nem indul**, amíg nincs F2-leíró. Ha az F2 nulla leírót ad, az F5 üres kimenettel zárul, és ezt jelentem.
+- **Első F2-leíró:** `data/external-providers/download-wikimedia-commons.toml` (`download:wikimedia-commons`, István, 2026-12-22; F2 szolgáltatólista 6. fejezet).
+- **DP-6 letöltési mód (István, 2026-12-13):** a méret a HEAD-válasz kötelező `Content-Length`-jéből jön (ha nincs, nincs letöltés; ennél nagyobb nem lehet), a SHA-256 a futás eredménye, a szolgáltatói `sha1` letöltés után összevetendő.
+- **Wikimedia Commons feltételek (F5-ben kódban, István, 2026-12-22):**
+  1. A `User-Agent` kötelező kapcsolattartási adata: `https://github.com/ubuntuokos/CFA4-editor` (üres vagy általános UA-val nincs kérés).
+  2. Soros kérések (egyszerre egy).
+  3. Licenc-engedélylista (`extmetadata`): **CC0, Public Domain, CC BY, CC BY-SA**; a szerző kötelezően kiolvasható. **NC, ND és fair use tiltva**, az elutasítás naplózva.
+  4. `ShareAlike` licencnél az `ExternalRecord` ShareAlike-jelzést és a licenc nevét kapja, ami a felületen látszik.
+- **Kötelező tesztek:** hiányzó `Content-Length`, nem engedett licenc, hiányzó szerző, ShareAlike-jelzés, eltérő `sha1`.
 
 ## 7. F6 – `mi.external_ref`
 - Belépési kapu: PG-4 (Qt6-átállás, egui-eltávolítás, PG-3 kész). **Ma nem teljesül, ezért az F6 nem indul.** Ha a kapu más sorrendet engedne, az a DATA-PG terv módosítása, nem ez a projekt dönti el (R1.3).
@@ -90,3 +98,4 @@ Forrás: `/mnt/project-files/external-sources/CFA4-VIDEO-EXTERNAL-SOURCES-001-NY
 |---|---|
 | 2026-12-19 | 10. fejezet (Fordítás és csomagolás) és a 9. fejezet kiegészítése: István jóváhagyta az N-3 (a) és C-3 (nincs felhasználói leíró) döntést és a javaslatokat. |
 | 2026-12-21 | §10.1 egységesítve a 100%-os `test_i18n_complete.py` kapura; §10.3–10.4 frissítve (`--share=network` Flatpakban, `scripts/release/verify_cfa4_packages.py`, TLS/CA AppImage és Flatpak alatt; István, 2026-12-21). |
+| 2026-12-22 | 6. fejezet kiegészítése: első F2-leíró (Wikimedia Commons), DP-6 letöltési mód és a Wikimedia Commons F5-feltételei (István, 2026-12-22). |
