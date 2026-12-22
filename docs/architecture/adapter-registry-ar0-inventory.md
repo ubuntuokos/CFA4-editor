@@ -82,8 +82,8 @@ Feladatsorok a szállított táblában: `ai.speech.whisper`, `qc.crosscheck` (cs
 |---|---|---|---|
 | wgpu + WGSL | `crates/gpu` (`composite.wgsl`, `fx.wgsl`, `lut.wgsl`, `mask.wgsl`, `objmask.wgsl`, `transition.wgsl`, `unpack8.wgsl`, `unpack16.wgsl`) | `wgpu` 30.0.2 (`Cargo.lock`); `crates/gpu/Cargo.toml`: `wgpu = "30"` | GPU kompozit és export (`export_renderer.rs`); Vulkan |
 | CPU oracle | `crates/render` | workspace 0.10.0 | referencia-render, effektek, átmenetek |
-| FFmpeg háttér | `crates/ffmpeg`, feature `ffmpeg` alapból ki | FFmpeg **9.1**, min. `CFA4_FFMPEG_MIN_VERSION=9.1` (`packaging/ffmpeg-version.env`); prebuilt tag `ffmpeg-9.1-cfa4-1` | probe, discover, natív bitmélységű dekód; kódolás a route-ban még nincs |
-| FFmpeg kötés | `vendor/ffmpeg-bindings/{rsmedia,rsmpeg,rusty_ffmpeg}` | rsmedia 0.7.1, rsmpeg/rusty_ffmpeg 0.18.1+ffmpeg.9.0 | dinamikus link a GPL-3 FFmpeg-hez |
+| FFmpeg háttér | `crates/ffmpeg`, feature `ffmpeg` alapból ki | a rögzített CFA4 FFmpeg (`packaging/ffmpeg-version.env`: `CFA4_FFMPEG_VERSION`, `CFA4_FFMPEG_MIN_VERSION`, prebuilt tag) | probe, discover, natív bitmélységű dekód; kódolás a route-ban még nincs |
+| FFmpeg kötés | `vendor/ffmpeg-bindings/{rsmedia,rsmpeg,rusty_ffmpeg}` | rsmedia 0.7.1, rsmpeg/rusty_ffmpeg 0.18.1 (a kötés a rögzített FFmpeg ABI-jához készült) | dinamikus link a GPL-3 FFmpeg-hez |
 | GStreamer háttér | `crates/gstreamer`, feature `gstreamer` alapból ki | gstreamer-rs 0.25.4 / 0.25.2 | probe és discover; a megnyitás a feature-rel; VA/Vulkan elemek a katalógusban tervezettek |
 | AMF fejlécek | `packaging/ffmpeg-version.env` | AMF v1.5.3, commit `57ee0cfb…` | csak fejléc, MIT; a runtime a felhasználó AMD driveréből jön |
 
@@ -289,8 +289,8 @@ A workspace 190 crate-je közül a többség `license.workspace = true`. Összet
 | `wgpu` | 30.0.2 | MIT OR Apache-2.0 | compatible | lock verzió; a 2026-10-25-i leltár a 30.0.1-et így rögzítette; a 30.0.2 SPDX-ét ez a kör nem olvasta újra crates.io-ról |
 | `gstreamer` kötés | 0.25.4 | MIT OR Apache-2.0 | compatible | `crates/gstreamer/Cargo.toml` megjegyzés; inventory JSON |
 | Rendszer-GStreamer | Ubuntu csomag | LGPL-2.1-or-later | compatible | ADR 0002, ADR 0005; dinamikus, nem csomagolt |
-| FFmpeg 9.1 CFA4 build | `ffmpeg-9.1-cfa4-1` | GPL-3.0-or-later | compatible | `docs/ffmpeg.md`; nincs nonfree, nincs x264/x265 az alapbuildben |
-| `rsmedia` / `rsmpeg` / `rusty_ffmpeg` | 0.7.1 / 0.18.1+ffmpeg.9.0 | MIT OR Apache-2.0; MIT; MIT | compatible | `vendor/ffmpeg-bindings/*/Cargo.toml` |
+| CFA4 FFmpeg build | `packaging/ffmpeg-version.env` (`CFA4_FFMPEG_PREBUILT_TAG`) | GPL-3.0-or-later | compatible | `docs/ffmpeg.md`; nincs nonfree, nincs x264/x265 az alapbuildben |
+| `rsmedia` / `rsmpeg` / `rusty_ffmpeg` | 0.7.1 / 0.18.1 | MIT OR Apache-2.0; MIT; MIT | compatible | `vendor/ffmpeg-bindings/*/Cargo.toml` |
 | `candle-core`, `candle-nn` | 0.11.1 | MIT OR Apache-2.0 | compatible | lock; a régi inventory 0.9.2-t ugyanígy jelölte |
 | `tract-onnx` | 0.23.11 | MIT OR Apache-2.0 | compatible | `crates/speech/Cargo.toml`, `crates/face/Cargo.toml` |
 | `ureq` / `rustls` | 3.6.0 / 0.23.49 | MIT OR Apache-2.0; Apache-2.0 OR ISC OR MIT | compatible | lock; `apps/cfa4-fetch` |
