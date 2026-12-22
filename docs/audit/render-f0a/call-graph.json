@@ -146,6 +146,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-frame"
   },
   {
@@ -431,6 +435,14 @@
   {
    "from": "cfa4-ffmpeg",
    "to": "cfa4-metrics"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-ffmpeg",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-ffmpeg",
@@ -4695,6 +4707,13 @@
    "kind": "trait",
    "module": "lib.rs",
    "name": "VideoEncoder"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "enum",
+   "module": "lib.rs",
+   "name": "VvcSpeed"
   },
   {
    "class": "other",
@@ -9416,6 +9435,11 @@
    "from": "cfa4-engine/beat_markers.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/calibration_noise.rs",
+   "item": "pink2095",
+   "to": "cfa4-qc"
   },
   {
    "from": "cfa4-engine/caption_revision.rs",
@@ -14499,6 +14523,41 @@
   },
   {
    "from": "cfa4-ffmpeg/source.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "BitrateMode",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "ColorSignal",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "register_encoder",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "register_format_probe",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "rgba_to_yuv420_8",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
+   "item": "rgbf_to_yuv420_10",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-ffmpeg/vvc_export.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
