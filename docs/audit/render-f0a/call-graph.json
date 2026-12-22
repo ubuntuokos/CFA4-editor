@@ -541,6 +541,11 @@
    "module": "serve_tts.rs"
   },
   {
+   "crate": "cfa4-cli",
+   "fn": "render",
+   "module": "serve_viewport3d.rs"
+  },
+  {
    "crate": "cfa4-color",
    "fn": "apple_log_encode",
    "module": "log.rs"
@@ -4287,6 +4292,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "viewport3d.rs",
+   "name": "AdapterState"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "viewport3d.rs",
+   "name": "Envelope"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "voiceover.rs",
    "name": "HostInput"
   },
@@ -5255,6 +5274,13 @@
    "kind": "struct",
    "module": "shared.rs",
    "name": "Unpacker"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
+   "name": "Viewport3d"
   },
   {
    "class": "other",
@@ -6535,6 +6561,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "scene3d.rs",
+   "name": "AnimationTrack"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
    "name": "AssetDependency"
   },
   {
@@ -6543,6 +6576,55 @@
    "kind": "struct",
    "module": "scene3d.rs",
    "name": "AssetSummary"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Camera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "scene3d.rs",
+   "name": "CameraKind"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "EvaluatedScene"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "scene3d.rs",
+   "name": "Interp"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Keyframe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Light"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "scene3d.rs",
+   "name": "LightKind"
   },
   {
    "class": "other",
@@ -6577,7 +6659,28 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "scene3d.rs",
+   "name": "SceneNode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Transform"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
    "name": "UnsupportedItem"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "ViewportState"
   },
   {
    "class": "other",
@@ -9211,6 +9314,26 @@
    "from": "cfa4-cli/serve_tts.rs",
    "item": "Session",
    "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "viewport3d",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "Viewport3d",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-cli/settings_cmd.rs",
@@ -12714,8 +12837,23 @@
   },
   {
    "from": "cfa4-engine/scene3d.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
    "item": "scene3d",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d_core.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d_core.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/scene_detect.rs",
@@ -13516,6 +13654,16 @@
    "from": "cfa4-engine/vdb.rs",
    "item": "ItemId",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/viewport3d.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/voiceover.rs",
@@ -14763,6 +14911,16 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-gpu/viewport3d.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-gpu/viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-gstreamer/lib.rs",
    "item": "BackendEntry",
    "to": "cfa4-media"
@@ -15330,6 +15488,16 @@
   {
    "from": "cfa4-project/object.rs",
    "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/scene3d.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/scene3d.rs",
+   "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },
   {
