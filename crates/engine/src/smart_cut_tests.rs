@@ -422,3 +422,43 @@ fn the_cut_carries_the_chapters_that_start_inside_it_shifted() {
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
+
+/// K8: a Smart Cut that runs as a job is the same cut as the synchronous one, and says what it did.
+#[test]
+fn a_background_smart_cut_is_a_job_with_the_same_result_and_an_operation_log() {
+    let (mut s, files) = session();
+    let sync = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "sync.mp4"})).unwrap();
+    assert!(sync["operations"].as_array().unwrap().iter().any(|o| o["stage"] == "write"));
+    let r = s.execute("export.start", json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "job.mp4", "background": true})).unwrap();
+    let job = r["job"].as_u64().unwrap();
+    for _ in 0..4000 {
+        let list = s.execute("jobs.list", json!({})).unwrap();
+        let j = list.as_array().unwrap().iter().find(|j| j["id"] == job).cloned().unwrap();
+        if j["finished"] == true {
+            assert!(j["result"].get("error").is_none(), "{j}");
+            let f = files.0.lock().unwrap();
+            assert_eq!(f["job.mp4"], f["sync.mp4"], "the job writes the very file the synchronous run wrote");
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    panic!("the Smart Cut job did not settle");
+}
+
+struct Cancelled;
+
+impl crate::smart_cut::CancelCheck for Cancelled {
+    fn cancelled(&self) -> bool {
+        true
+    }
+}
+
+/// K8: cancelling stops the cut before anything is written; a source and an output stay as they were.
+#[test]
+fn a_cancelled_smart_cut_writes_nothing() {
+    let (mut s, files) = session();
+    let run = crate::smart_cut::prepare_single(&mut s, &json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "cut.mp4"})).unwrap();
+    let e = run.execute(&Cancelled).unwrap_err().to_string();
+    assert!(e.contains("cancelled"), "{e}");
+    assert!(!files.0.lock().unwrap().contains_key("cut.mp4"));
+}

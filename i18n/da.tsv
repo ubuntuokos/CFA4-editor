@@ -6349,3 +6349,5 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Smart Cut cancelled; nothing was written.	Smart Cut blev annulleret; intet blev skrevet.
+	The engine did not start the Smart Cut.	Motoren startede ikke Smart Cut.

@@ -6356,3 +6356,5 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Smart Cut cancelled; nothing was written.	スマートカットをキャンセルしました。何も書き込まれていません。
+	The engine did not start the Smart Cut.	エンジンがスマートカットを開始しませんでした。

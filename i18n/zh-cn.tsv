@@ -6346,3 +6346,5 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Smart Cut cancelled; nothing was written.	智能剪切已取消；未写入任何内容。
+	The engine did not start the Smart Cut.	引擎未启动智能剪切。

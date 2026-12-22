@@ -6349,3 +6349,5 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	Smart Cut cancelled; nothing was written.	Pametni rez je otkazan; ništa nije zapisano.
+	The engine did not start the Smart Cut.	Mašina nije pokrenula pametni rez.

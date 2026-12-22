@@ -6357,3 +6357,5 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Smart Cut cancelled; nothing was written.	Smart Cut cancelado; nada foi gravado.
+	The engine did not start the Smart Cut.	O motor não iniciou o Smart Cut.

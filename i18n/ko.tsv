@@ -6341,3 +6341,5 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Smart Cut cancelled; nothing was written.	스마트 컷이 취소되었습니다. 아무것도 기록되지 않았습니다.
+	The engine did not start the Smart Cut.	엔진이 스마트 컷을 시작하지 않았습니다.

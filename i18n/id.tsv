@@ -6355,3 +6355,5 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Smart Cut cancelled; nothing was written.	Smart Cut dibatalkan; tidak ada yang ditulis.
+	The engine did not start the Smart Cut.	Mesin tidak memulai Smart Cut.

@@ -6350,3 +6350,5 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Smart Cut cancelled; nothing was written.	Išmanusis karpymas atšauktas; nieko neįrašyta.
+	The engine did not start the Smart Cut.	Variklis nepradėjo išmaniojo karpymo.

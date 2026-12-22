@@ -6350,3 +6350,5 @@ export.summary	Low	ниско
 	Tip	Съвет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} триъгълника, маршрут {route}
 	{n} plans	{n} плана
+	Smart Cut cancelled; nothing was written.	Интелигентният срез е отказан; нищо не е записано.
+	The engine did not start the Smart Cut.	Машината не стартира интелигентния срез.

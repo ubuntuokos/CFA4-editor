@@ -6348,3 +6348,5 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Smart Cut cancelled; nothing was written.	Akıllı Kes iptal edildi; hiçbir şey yazılmadı.
+	The engine did not start the Smart Cut.	Motor Akıllı Kes’i başlatmadı.

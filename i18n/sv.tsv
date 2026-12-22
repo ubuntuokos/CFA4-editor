@@ -6349,3 +6349,5 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Smart Cut cancelled; nothing was written.	Smart klippning avbröts; inget skrevs.
+	The engine did not start the Smart Cut.	Motorn startade inte smart klippning.

@@ -6350,3 +6350,5 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Smart Cut cancelled; nothing was written.	ჭკვიანი ჭრა გაუქმდა; არაფერი ჩაწერილა.
+	The engine did not start the Smart Cut.	ძრავამ ჭკვიანი ჭრა არ დაიწყო.

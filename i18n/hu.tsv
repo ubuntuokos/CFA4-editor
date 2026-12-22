@@ -6581,3 +6581,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Smart Cut cancelled; nothing was written.	A Smart Cut megszakítva; semmi nem íródott ki.
+	The engine did not start the Smart Cut.	A motor nem indította el a Smart Cutot.

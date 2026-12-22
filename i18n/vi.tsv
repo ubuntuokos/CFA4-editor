@@ -6347,3 +6347,5 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Smart Cut cancelled; nothing was written.	Đã hủy Cắt thông minh; không có gì được ghi.
+	The engine did not start the Smart Cut.	Công cụ không khởi chạy Cắt thông minh.
