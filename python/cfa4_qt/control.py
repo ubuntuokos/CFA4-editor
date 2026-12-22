@@ -382,6 +382,10 @@ class ControlServer(QObject):
         win = self.window
         if method == "engine.execute":
             cid, params = self._command(p)
+            spec = win.registry.commands.get(cid) if hasattr(win, "registry") else None
+            if spec is not None and getattr(spec, "human_only", False):
+                reply(False, f"HUMAN_ONLY_REFUSED: command `{cid}` can only be run from the GUI's own user-gesture path")
+                return
             if win.ui_command(cid, params):
                 reply(True, {"ui": cid})
                 return

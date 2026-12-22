@@ -209,6 +209,28 @@ impl SkillRegistry {
         Self::default()
     }
 
+    pub fn skills(&self) -> &[CreativeSkill] {
+        &self.skills
+    }
+
+    /// Rebuilds a registry from stored skills. Duplicate ids or versions are refused.
+    pub fn restore(skills: Vec<CreativeSkill>) -> Result<Self> {
+        let mut registry = Self::new();
+        for skill in skills {
+            check_id(&skill.id)?;
+            if registry.skills.iter().any(|s| s.id == skill.id) {
+                return Err(CreativeError::new("CREATIVE_SKILL_DUP", format!("duplicate skill '{}'", skill.id)));
+            }
+            for version in &skill.versions {
+                if version.skill_id != skill.id {
+                    return Err(CreativeError::new("CREATIVE_SKILL_STATE", "skill version id does not match"));
+                }
+            }
+            registry.skills.push(skill);
+        }
+        Ok(registry)
+    }
+
     pub fn import(&mut self, version: SkillVersion) -> Result<()> {
         if version.state != SkillState::Imported {
             return Err(CreativeError::new("CREATIVE_SKILL_STATE", "an imported skill starts in IMPORTED"));

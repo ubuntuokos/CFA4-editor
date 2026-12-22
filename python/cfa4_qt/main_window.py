@@ -91,6 +91,9 @@ from .panels.properties import PropertiesPanel
 from .panels.quick_export import QuickExport
 from .quick_clip.window import QuickClipWindow
 from .panels.readouts import ProgressPanel, TimecodePanel
+from .panels.creative_canvas import CreativeCanvasPanel
+from .panels.creative_projects import CreativeProjectsPanel
+from .panels.creative_skills import CreativeSkillsPanel
 from .panels.plan_review import PlanReviewPanel
 from .panels.tasks import TaskManagerPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
@@ -175,7 +178,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 26  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board
+LAYOUT_VERSION = 27  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Creative Projects, Intelligent Canvas, Creative Skill Library
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -208,6 +211,9 @@ DOCK_PLAN = (
     ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Creative Skill Library", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Properties", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Essential Graphics", Qt.DockWidgetArea.RightDockWidgetArea),
     ("Text", Qt.DockWidgetArea.RightDockWidgetArea),
@@ -414,6 +420,9 @@ class MainWindow(QMainWindow):
         self.sfx.attach_settings(self.settings)
         self.production_board = ProductionBoardPanel(engine, self)
         self.plan_review = PlanReviewPanel(engine, self)
+        self.creative_projects = CreativeProjectsPanel(engine, self)
+        self.creative_canvas = CreativeCanvasPanel(engine, self)
+        self.creative_skills = CreativeSkillsPanel(engine, self)
         self.mixer = TrackMixerPanel(self)
         self.mixer.transport.connect(self._mixer_transport)
         self.clip_mixer = ClipMixerPanel(self)
@@ -492,6 +501,9 @@ class MainWindow(QMainWindow):
             "Production Board": self.production_board,
             "Object View": self.object_view,
             "Plan Review": self.plan_review,
+            "Creative Projects": self.creative_projects,
+            "Intelligent Canvas": self.creative_canvas,
+            "Creative Skill Library": self.creative_skills,
             "Audio Track Mixer": self.mixer,
             "Audio Clip Mixer": self.clip_mixer,
             "Reference Monitor": self.reference,
@@ -555,6 +567,9 @@ class MainWindow(QMainWindow):
             self.sfx,
             self.production_board,
             self.plan_review,
+            self.creative_projects,
+            self.creative_canvas,
+            self.creative_skills,
             self.mixer,
             self.clip_mixer,
             self.lumetri,
@@ -633,6 +648,11 @@ class MainWindow(QMainWindow):
         self.docks["Sound Effects"].visibilityChanged.connect(self.sfx.watch)
         self.docks["Production Board"].visibilityChanged.connect(self.production_board.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
+        self.docks["Creative Projects"].visibilityChanged.connect(self.creative_projects.watch)
+        self.docks["Intelligent Canvas"].visibilityChanged.connect(self.creative_canvas.watch)
+        self.docks["Creative Skill Library"].visibilityChanged.connect(self.creative_skills.watch)
+        self.creative_projects.human_command.connect(self.human_execute)
+        self.creative_skills.human_command.connect(self.human_execute)
         self.docks["Audio Track Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_mixer())
         self.docks["Audio Clip Mixer"].visibilityChanged.connect(lambda shown: shown and self.update_clip_mixer())
         self.docks["Lumetri Color"].visibilityChanged.connect(lambda shown: shown and self.update_lumetri())
@@ -2462,6 +2482,19 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{name}{dirty} — CFA4")
 
     # ----- commands -----
+    def human_execute(self, command: str, params: dict[str, Any] | None = None) -> None:
+        """GUI user-gesture path for ``human_only`` commands (ADR 0017)."""
+        execute_human = getattr(self.engine, "execute_human", None)
+        if not callable(execute_human):
+            self._command_failed(command, "HUMAN_ONLY_REFUSED: the engine has no GUI gesture path", params or {})
+            return
+        execute_human(
+            command,
+            params or {},
+            on_reply=lambda r, _b, c=command: self._command_done(c, r),
+            on_error=lambda m, c=command, p=params or {}: self._command_failed(c, m, p),
+        )
+
     def execute(self, command: str, params: dict[str, Any] | None = None) -> None:
         """Run an engine command; errors go to the status bar and the Events panel."""
         if command == "playhead.set" and self.monitor.playing:

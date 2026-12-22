@@ -74,6 +74,7 @@ cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
 cfa4-tts = { workspace = true }
 cfa4-hte = { workspace = true }
+cfa4-creative-workflow = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-tcsync = { workspace = true }
 cfa4-qc = { workspace = true }

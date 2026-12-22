@@ -17,9 +17,9 @@ with `cfa4-audit` (RFC 8785, no floats) so they can join the shared chain later.
 are submitted to `cfa4-tasks` `Queue`. Production artefacts can be recorded on `cfa4-gate`
 `Production`. There is no second ledger, audit store, task queue or model manager.
 
-PostgreSQL / BacklotHub persistence, Qt6 views, `aiRuntime.*` and engine commands are later P0
-steps. `LedgerApprovalPort` is not on `main` (open PR #912); this crate talks to the ledger API
-that is already merged.
+P0 step 2 wires this crate into `crates/engine` (`creative.*` commands), the complementary
+`story` schema in `crates/store`, and the Qt6 Creative Workspace panels. `LedgerApprovalPort` is
+not on `main` (open PR #912); this crate talks to the ledger API that is already merged.
 
 ## Limits
 
