@@ -69,6 +69,14 @@ fn delete(s: &mut Session, p: &Value) -> Result<Value> {
         if proj.camera.active_camera == Some(cid) {
             proj.camera.active_camera = None;
         }
+        for rig in &mut proj.camera.rigs {
+            rig.cameras.retain(|id| *id != cid);
+            if rig.reference_camera == Some(cid) {
+                rig.reference_camera = rig.cameras.first().copied();
+            }
+        }
+        proj.camera.rigs.retain(|rig| !rig.cameras.is_empty());
+        validate_project(&proj.camera).map_err(|e| bad(C, e.to_string()))?;
         Ok(())
     })?;
     Ok(json!({}))

@@ -18,6 +18,12 @@ pub const MARKER_DETECT_RATE: f64 = 0.98;
 pub const MARKER_POS_MM: f64 = 1.0;
 /// Marker pose orientation error, degrees.
 pub const MARKER_ORI_DEG: f64 = 0.5;
+/// Multi-camera timestamp residual after clock lock, frames (plan 10.6).
+pub const SYNC_ERROR_FRAMES: f64 = 0.5;
+/// Multi-view fusion position error as a fraction of camera-to-target distance.
+pub const FUSION_POS_FRAC: f64 = 0.01;
+/// Multi-view fusion orientation error, degrees.
+pub const FUSION_ORI_DEG: f64 = 0.5;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MetricsReport {
