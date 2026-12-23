@@ -385,8 +385,8 @@ assert ff and ff[0].get("available") and sys.argv[2] in str(ff[0]["version"]), f
 ' "$backends" "$FFMPEG_VERSION" || { echo "error: the staged cfa4-cli does not report FFmpeg $FFMPEG_VERSION as available" >&2; exit 1; }
 fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
-PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS and (i.CATALOG_DIR / "hu.tsv").is_file()' \
-  || { echo "error: the staged Qt GUI does not find its catalogs" >&2; exit 1; }
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
+  || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.credits as c; assert c.CREDITS_DIR.name == "credits" and c.load().contributors' \
   || { echo "error: the staged Qt GUI does not find its credits" >&2; exit 1; }
 echo "==> done"
