@@ -127,6 +127,13 @@ pub enum Format {
     /// ([`hdr_available`]); elsewhere they are tone-mapped to SDR.
     #[serde(rename = "hevc", alias = "Hevc")]
     Hevc,
+    /// MPEG-4 (`vvc1`), H.266 / VVC Main 10 video by VVenC + AAC audio. Patent-restricted: the
+    /// encoder is FFmpeg's `libvvenc` in the `cfa4-restricted-extras` package, registered by
+    /// `cfa4-ffmpeg` ([`register_encoder`], [`register_format_probe`]); [`available`] is false
+    /// without it. MP4 only until CFA4's own muxers write VVC timestamps for other containers
+    /// (ADR 0013 §3, plan VVC-FR-5).
+    #[serde(rename = "vvc", alias = "Vvc")]
+    Vvc,
     /// MPEG-4, AV1 Main video + AAC audio: 8-bit, or 10-bit PQ / HLG for HDR sequences (our software
     /// encoder; a registered hardware encoder goes first).
     #[serde(rename = "av1", alias = "Av1")]
@@ -227,6 +234,7 @@ impl Format {
         Some(match s.to_ascii_lowercase().replace([' ', '-', '_', '.'], "").as_str() {
             "h264" | "mp4" | "avc" | "m4v" => Format::H264,
             "hevc" | "h265" | "hvc1" | "hev1" | "x265" => Format::Hevc,
+            "vvc" | "h266" | "vvc1" | "vvenc" => Format::Vvc,
             "av1" | "av01" => Format::Av1,
             "webm" | "vp9" | "vp09" => Format::WebM,
             "hls" | "m3u8" | "httplivestreaming" => Format::Hls,
@@ -264,6 +272,7 @@ impl Format {
         match self {
             Format::H264 => "h264",
             Format::Hevc => "hevc",
+            Format::Vvc => "vvc",
             Format::Av1 => "av1",
             Format::WebM => "webm",
             Format::Hls => "hls",
@@ -296,7 +305,7 @@ impl Format {
     }
     pub fn extension(self) -> &'static str {
         match self {
-            Format::H264 | Format::Hevc | Format::Av1 => "mp4",
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 => "mp4",
             Format::WebM => "webm",
             Format::Hls => "m3u8",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "mov",
@@ -325,6 +334,7 @@ impl Format {
         match self {
             Format::H264 => "H.264",
             Format::Hevc => "H.265 (HEVC)",
+            Format::Vvc => "H.266 (VVC)",
             Format::Av1 => "AV1",
             Format::WebM => "WebM",
             Format::Hls => "HLS (HTTP Live Streaming)",
@@ -381,8 +391,7 @@ impl Format {
     /// Whether the crate carries an encoder for the format; the others need one registered at runtime
     /// ([`register_format_probe`]).
     pub fn has_builtin_encoder(self) -> bool {
-        let _ = self;
-        true
+        self != Format::Vvc
     }
     /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC, Opus Audio and DSD (DSF).
     pub fn is_audio_only(self) -> bool {
@@ -394,15 +403,16 @@ impl Format {
     }
     /// A bitrate-controlled MPEG-4 video format with AAC audio: H.264, H.265 or AV1 (MPEG-4 only).
     pub fn is_mp4_video(self) -> bool {
-        matches!(self, Format::H264 | Format::Hevc | Format::Av1)
+        matches!(self, Format::H264 | Format::Hevc | Format::Vvc | Format::Av1)
     }
     /// Whether the file is MPEG-4 rather than QuickTime for `mux`.
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
-        self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
+        self == Format::Av1 || self == Format::Vvc || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 30] = [
+    pub const ALL: [Format; 31] = [
         Format::H264,
         Format::Hevc,
+        Format::Vvc,
         Format::Av1,
         Format::WebM,
         Format::Hls,
@@ -490,6 +500,18 @@ impl std::fmt::Debug for Encryption {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("Encryption(<hidden>)")
     }
+}
+
+/// The VVenC speed presets of an H.266 export, fastest first.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum VvcSpeed {
+    Faster,
+    #[default]
+    Fast,
+    Medium,
+    Slow,
+    Slower,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -641,6 +663,10 @@ pub struct ExportSettings {
     /// preset, log or control-channel state. `None` (the default): the output is unchanged.
     #[serde(skip)]
     pub encryption: Option<Encryption>,
+    /// MPEG-CENC (`cenc`, AES-128-CTR) encryption of the MP4 tracks with the user's own key
+    /// (`cencKeyFile`). No licence server, no `pssh`. Never serialised. H.264 and H.265 with AAC only.
+    #[serde(skip)]
+    pub cenc: Option<cfa4_crypt::CencKey>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -782,6 +808,9 @@ pub struct ExportSettings {
     pub adaptive_bitrate: Option<f32>,
     /// Frames between keyframes (None = 2 seconds).
     pub keyframe_distance: Option<u32>,
+    /// H.266 (VVenC) speed: slower presets compress better (plan VVC-FR-5: Fast = `faster`,
+    /// General = `fast`, High = `slow`, Archive = `slower`).
+    pub vvc_speed: VvcSpeed,
     /// Render at Maximum Depth. CFA4 always composites in 32-bit float, so this changes
     /// nothing; it is kept so presets round-trip.
     pub render_at_max_depth: bool,
@@ -1075,6 +1104,7 @@ impl Default for ExportSettings {
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
             encryption: None,
+            cenc: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1114,6 +1144,7 @@ impl Default for ExportSettings {
             max_bitrate_kbps: None,
             adaptive_bitrate: None,
             keyframe_distance: None,
+            vvc_speed: VvcSpeed::default(),
             render_at_max_depth: false,
             max_render_quality: false,
             audio: AudioSettings::default(),
@@ -1217,6 +1248,14 @@ impl ExportSettings {
                 "password encryption (encryptionPasswordFile) covers single-file exports; HLS, DCP and IMF write a set of files".into(),
             ));
         }
+        if self.cenc.is_some() {
+            if !self.format.is_h26x() {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) covers H.264 and H.265 MP4 exports only".into()));
+            }
+            if self.has_audio() && self.audio_codec() != AudioCodec::Aac {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) needs AAC audio, or audio switched off".into()));
+            }
+        }
         if let Some(range) = self.range {
             validate_range(range)?;
         }
@@ -1295,6 +1334,9 @@ impl ExportSettings {
         }
         if self.format == Format::Hevc && self.bitrate_mode == BitrateMode::Vbr2Pass {
             return Err(ExportError::Unsupported("H.265 export has no two-pass mode: choose CBR or VBR, 1 pass".into()));
+        }
+        if self.format == Format::Vvc && self.bitrate_mode == BitrateMode::Vbr2Pass {
+            return Err(ExportError::Unsupported("H.266 export has no two-pass mode: choose CBR, VBR (1 pass) or constant quality".into()));
         }
         if self.format.is_mxf() && self.mxf_video_codec == MxfVideoCodec::D10 {
             if self.format == Format::MxfOpAtom {

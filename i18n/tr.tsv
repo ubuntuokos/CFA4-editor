@@ -6348,3 +6348,69 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Routes in use	Kullanılan yollar
+	Runs on	Şurada çalışır
+	Then	Sonra
+	No job has chosen a route yet.	Henüz hiçbir iş bir yol seçmedi.
+	Compositing (preview and export)	Birleştirme (önizleme ve dışa aktarma)
+	H.264 export encoding	H.264 dışa aktarma kodlaması
+	H.265 export encoding	H.265 dışa aktarma kodlaması
+	not enough free memory	yeterli boş bellek yok
+	the backend does not take this job here	arka uç bu işi burada üstlenmiyor
+	A note stays inside one section.	Not, tek bir bölümün içinde kalır.
+	Acceptance change	Kabul ölçütlerinin değişmesi
+	Accepted	Kabul edildi
+	Add note on selection	Seçime not ekle
+	Annotations	Notlar
+	Blocking issue	Engelleyici sorun
+	Comment {n}: {body}	Yorum {n}: {body}
+	Compare versions	Sürümleri karşılaştır
+	Compare with this version	Bu sürümle karşılaştır
+	Decision	Karar
+	Deferred	Ertelendi
+	Dependency	Bağımlılık
+	Missing requirement	Eksik gereksinim
+	New version: {place}	Yeni sürüm: {place}
+	Place on selection	Seçime yerleştir
+	Question	Soru
+	Resolve	Çöz
+	Risk	Risk unsuru
+	Save comment	Yorumu kaydet
+	Scope violation	Kapsam ihlali
+	Select some text first.	Önce metin seçin.
+	The scope changed: {fields}	Kapsam değişti: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Seçim, not taşıyabilecek bir metinde değil (tablolar ve alıntılar olamaz).
+	The selection is too long for a note.	Seçim bir not için çok uzun.
+	The two versions have the same content.	İki sürümün içeriği aynı.
+	Version {n}: {title}	Sürüm {n}: {title}
+	Withdraw	Geri çek
+	Write a comment first.	Önce bir yorum yazın.
+	You	Siz
+	Your comment on the selected text	Seçilen metne yorumunuz
+	added	eklendi
+	answered by the agent	ajan yanıtladı
+	carried here	buraya taşındı
+	changed	değiştirildi
+	here	burada
+	moved	taşındı
+	needs a new place	yeni bir yer gerekiyor
+	no longer provided	artık verilmiyor
+	now provided	şimdi veriliyor
+	open	açık
+	placed by you	sizin yerleştirdiğiniz
+	removed	kaldırıldı
+	resolved	çözüldü
+	text not found	metin bulunamadı
+	too large for a word comparison	sözcük karşılaştırması için çok büyük
+	withdrawn	geri çekildi
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrasyon gürültüsü
+	Calibration noise written to {path}.	Kalibrasyon gürültüsü {path} dosyasına yazıldı.
+	Common LUT Format	Ortak LUT biçimi
+	Create Calibration Noise	Kalibrasyon gürültüsü oluştur
+	Create Calibration Noise…	Kalibrasyon gürültüsü oluştur…
+	Cube LUT	Cube LUT
+	Export LUT	LUT dışa aktar
+	Export this LUT as a CLF, cube or 3DL file	Bu LUT’u CLF, cube veya 3DL dosyası olarak dışa aktar
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1’e göre bant sınırlı pembe gürültü, yaklaşık −21,5 dBFS RMS, 24 bit WAV dosyası olarak yazılır.
+	H.266 (VVC)	H.266 (VVC)

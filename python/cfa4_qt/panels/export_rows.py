@@ -51,7 +51,7 @@ def dsd_multiple(value: Any) -> Any:
     return 128 if value >= 96 else 64
 # Sample Size: (label, (bits, float))
 SAMPLE_SIZES: tuple[tuple[str, Any], ...] = ((N_("16 bit"), "16"), (N_("24 bit"), "24"), (N_("32 bit"), "32"), (N_("32 bit float"), "32f"))
-MP4_VIDEO = {"h264", "hevc", "av1"}
+MP4_VIDEO = {"h264", "hevc", "vvc", "av1"}
 # H.265 and AV1 have one profile each, the level chosen by the encoder: (SDR text, HDR text)
 ONE_PROFILE = {
     "hevc": (N_("Main (8-bit; Main 10 for HDR sequences)"), N_("Main 10 (10-bit, HDR)")),

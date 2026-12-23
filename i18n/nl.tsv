@@ -6347,3 +6347,69 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	Routes in use	Gebruikte routes
+	Runs on	Draait op
+	Then	Daarna
+	No job has chosen a route yet.	Nog geen taak heeft een route gekozen.
+	Compositing (preview and export)	Compositing (voorbeeld en export)
+	H.264 export encoding	H.264-exportcodering
+	H.265 export encoding	H.265-exportcodering
+	not enough free memory	niet genoeg vrij geheugen
+	the backend does not take this job here	de backend neemt deze taak hier niet aan
+	A note stays inside one section.	Een notitie blijft binnen één sectie.
+	Acceptance change	Wijziging van de acceptatiecriteria
+	Accepted	Geaccepteerd
+	Add note on selection	Notitie bij selectie toevoegen
+	Annotations	Annotaties
+	Blocking issue	Blokkerend probleem
+	Comment {n}: {body}	Opmerking {n}: {body}
+	Compare versions	Versies vergelijken
+	Compare with this version	Vergelijken met deze versie
+	Decision	Beslissing
+	Deferred	Uitgesteld
+	Dependency	Afhankelijkheid
+	Missing requirement	Ontbrekende eis
+	New version: {place}	Nieuwe versie: {place}
+	Place on selection	Op selectie plaatsen
+	Question	Vraag
+	Resolve	Afhandelen
+	Risk	Risico
+	Save comment	Opmerking opslaan
+	Scope violation	Overschrijding van de reikwijdte
+	Select some text first.	Selecteer eerst wat tekst.
+	The scope changed: {fields}	De reikwijdte is gewijzigd: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	De selectie staat niet in tekst die een notitie kan dragen (tabellen en citaten niet).
+	The selection is too long for a note.	De selectie is te lang voor een notitie.
+	The two versions have the same content.	De twee versies hebben dezelfde inhoud.
+	Version {n}: {title}	Versie {n}: {title}
+	Withdraw	Intrekken
+	Write a comment first.	Schrijf eerst een opmerking.
+	You	Jij
+	Your comment on the selected text	Je opmerking bij de geselecteerde tekst
+	added	toegevoegd
+	answered by the agent	beantwoord door de agent
+	carried here	hierheen overgenomen
+	changed	gewijzigd
+	here	hier
+	moved	verplaatst
+	needs a new place	heeft een nieuwe plek nodig
+	no longer provided	niet meer opgegeven
+	now provided	nu opgegeven
+	open	openstaand
+	placed by you	door jou geplaatst
+	removed	verwijderd
+	resolved	afgehandeld
+	text not found	tekst niet gevonden
+	too large for a word comparison	te groot voor een woordvergelijking
+	withdrawn	ingetrokken
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibratieruis
+	Calibration noise written to {path}.	Kalibratieruis geschreven naar {path}.
+	Common LUT Format	Gemeenschappelijk LUT-formaat
+	Create Calibration Noise	Kalibratieruis maken
+	Create Calibration Noise…	Kalibratieruis maken…
+	Cube LUT	Cube LUT
+	Export LUT	LUT exporteren
+	Export this LUT as a CLF, cube or 3DL file	Deze LUT exporteren als CLF-, cube- of 3DL-bestand
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegrensde roze ruis volgens SMPTE ST 2095-1, ongeveer −21,5 dBFS RMS, geschreven als 24-bits WAV-bestand.
+	H.266 (VVC)	H.266 (VVC)

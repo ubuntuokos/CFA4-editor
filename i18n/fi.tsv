@@ -6349,3 +6349,69 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	Routes in use	Käytössä olevat reitit
+	Runs on	Suoritetaan laitteella
+	Then	Sitten
+	No job has chosen a route yet.	Mikään tehtävä ei ole vielä valinnut reittiä.
+	Compositing (preview and export)	Yhdistäminen (esikatselu ja vienti)
+	H.264 export encoding	H.264-viennin koodaus
+	H.265 export encoding	H.265-viennin koodaus
+	not enough free memory	vapaata muistia ei ole tarpeeksi
+	the backend does not take this job here	taustaosa ei ota tätä tehtävää tässä
+	A note stays inside one section.	Merkintä pysyy yhden osion sisällä.
+	Acceptance change	Hyväksymisehtojen muutos
+	Accepted	Hyväksytty
+	Add note on selection	Lisää merkintä valintaan
+	Annotations	Merkinnät
+	Blocking issue	Estävä ongelma
+	Comment {n}: {body}	Kommentti {n}: {body}
+	Compare versions	Vertaa versioita
+	Compare with this version	Vertaa tähän versioon
+	Decision	Päätös
+	Deferred	Lykätty
+	Dependency	Riippuvuus
+	Missing requirement	Puuttuva vaatimus
+	New version: {place}	Uusi versio: {place}
+	Place on selection	Sijoita valintaan
+	Question	Kysymys
+	Resolve	Ratkaise
+	Risk	Riski
+	Save comment	Tallenna kommentti
+	Scope violation	Laajuuden ylitys
+	Select some text first.	Valitse ensin tekstiä.
+	The scope changed: {fields}	Laajuus muuttui: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Valinta ei ole tekstissä, joka voi sisältää merkinnän (taulukot ja lainaukset eivät voi).
+	The selection is too long for a note.	Valinta on liian pitkä merkinnäksi.
+	The two versions have the same content.	Kahdella versiolla on sama sisältö.
+	Version {n}: {title}	Versio {n}: {title}
+	Withdraw	Peru
+	Write a comment first.	Kirjoita ensin kommentti.
+	You	Sinä
+	Your comment on the selected text	Kommenttisi valittuun tekstiin
+	added	lisätty
+	answered by the agent	agentti vastasi
+	carried here	siirretty tähän
+	changed	muutettu
+	here	tässä
+	moved	siirretty
+	needs a new place	tarvitsee uuden paikan
+	no longer provided	ei enää annettu
+	now provided	nyt annettu
+	open	avoin
+	placed by you	sinun sijoittamasi
+	removed	poistettu
+	resolved	ratkaistu
+	text not found	tekstiä ei löytynyt
+	too large for a word comparison	liian suuri sanatason vertailuun
+	withdrawn	peruttu
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrointikohina
+	Calibration noise written to {path}.	Kalibrointikohina kirjoitettu tiedostoon {path}.
+	Common LUT Format	Yhteinen LUT-muoto
+	Create Calibration Noise	Luo kalibrointikohina
+	Create Calibration Noise…	Luo kalibrointikohina…
+	Cube LUT	Cube LUT
+	Export LUT	Vie LUT
+	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
+	H.266 (VVC)	H.266 (VVC)

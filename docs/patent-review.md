@@ -129,6 +129,7 @@ szabadalommal védett formátumot.
 | iLBC | dekódolás; `.lbc` fájlok olvasása | `crates/ilbc` (a WebRTC libilbc portja) | alap | függőben | | |
 | QCELP (QCELP-13K) | dekódolás; `.qcp` fájlok olvasása | `crates/qcelp` (az FFmpeg portja) | alap | függőben | | |
 | TTA (True Audio) | dekódolás; `.tta` és Matroska olvasása | `crates/tta` (a libtta portja) | alap | függőben | | |
+| Dolby AC-4 (ETSI TS 103 190; első szakasz: SIMPLE mono/sztereó ASF) | dekódolás (csak könyvtár, a médiaforrás még nem nyitja meg) | `crates/ac4` (a nyilvános ETSI-specifikációból írt saját dekóder) | alap | függőben | | |
 | WavPack | dekódolás; `.wv` és Matroska (`A_WAVPACK4`) olvasása | `crates/wavpack` (az FFmpeg portja) | alap | függőben | | |
 | Monkey's Audio (APE) | dekódolás; `.ape` fájlok olvasása | `crates/ape` (az FFmpeg portja) | alap | függőben | | |
 | NTT TwinVQ (VQF) | dekódolás; `.vqf`, `.vql`, `.vqe` fájlok olvasása | `crates/twinvq` (az FFmpeg vqf-demuxerének és TwinVQ-dekóderének portja) | alap | függőben | | |

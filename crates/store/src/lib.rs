@@ -34,6 +34,7 @@ pub mod migrate;
 pub mod mirror;
 pub mod outbox;
 pub mod plan;
+pub mod plan_annotations;
 pub mod plan_api;
 pub(crate) mod role;
 pub mod setup;
