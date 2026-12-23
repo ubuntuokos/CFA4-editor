@@ -75,7 +75,9 @@ other binary, including upstream's own release download. Bump all four values in
 ELF, without running it) and requires in each the programs, the Qt GUI, the FFmpeg libraries
 with their licences and every licence/attribution file of `scripts/ci/check-package-docs.sh`
 (including `THIRD-PARTY-LICENSES.txt` and the `cfa4.cdx.json` SBOM); the AppImage also needs its
-PySide6 / Qt licences. The self-hosted four-formats job applies it to the real packages. On every
+PySide6 / Qt licences. It also rejects a package that carries `melt`, an MLT library or the Shotcut test
+fixtures, and a MIME, `.desktop` or `nfpm.yaml` source that claims `.mlt`/`.kdenlive` or depends on `melt`
+(plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 §13.5). The self-hosted four-formats job applies it to the real packages. On every
 packaging pull request the hosted `package-contents` job of `cfa4-release-candidate.yml` builds the
 pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real licence, desktop
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
