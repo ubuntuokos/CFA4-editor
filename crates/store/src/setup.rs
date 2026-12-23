@@ -293,23 +293,27 @@ fn ensure_roles(port: u16) -> Result<bool, SetupError> {
             changed = true;
         }
     }
-    if ensure_vector_extension(port)? {
-        changed = true;
+    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`)
+    for extension in ["vector", "unaccent"] {
+        if ensure_extension(port, extension)? {
+            changed = true;
+        }
     }
     Ok(changed)
 }
 
-/// `CREATE EXTENSION vector` when the system package is there and the extension is not yet.
-fn ensure_vector_extension(port: u16) -> Result<bool, SetupError> {
-    let available = psql(port, "SELECT count(*) FROM pg_available_extensions WHERE name = 'vector'")?;
+/// `CREATE EXTENSION <name>` when the system package is there and the extension is not yet.
+fn ensure_extension(port: u16, name: &str) -> Result<bool, SetupError> {
+    let name = checked_ident(name)?;
+    let available = psql(port, &format!("SELECT count(*) FROM pg_available_extensions WHERE name = '{name}'"))?;
     if available != "1" {
         return Ok(false);
     }
-    let have = psql_in(port, DATABASE, "SELECT count(*) FROM pg_extension WHERE extname = 'vector'")?;
+    let have = psql_in(port, DATABASE, &format!("SELECT count(*) FROM pg_extension WHERE extname = '{name}'"))?;
     if have == "1" {
         return Ok(false);
     }
-    psql_in(port, DATABASE, "CREATE EXTENSION IF NOT EXISTS vector SCHEMA public")?;
+    psql_in(port, DATABASE, &format!("CREATE EXTENSION IF NOT EXISTS {name} SCHEMA public"))?;
     Ok(true)
 }
 
