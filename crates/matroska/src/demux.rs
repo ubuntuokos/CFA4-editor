@@ -2,7 +2,7 @@
 
 use std::collections::{HashSet, VecDeque};
 
-use crate::ebml::{self, Children, Lacing, Size, parse_lacing, read_id, read_size};
+use crate::ebml::{self, Children, Lacing, Size, read_id, read_size};
 use crate::error::{Error, Result};
 use crate::ids::*;
 use crate::meta::*;
@@ -327,6 +327,9 @@ struct FrameRef {
     has_additions: bool,
 }
 
+/// The most of a laced block read to find its lace header (a header past it is damage).
+const MAX_LACE_HEADER: u64 = 1 << 20;
+
 fn track_lookup(tracks: &[Track]) -> impl Fn(u64) -> Option<usize> + '_ {
     move |n| tracks.iter().position(|t| t.number == n)
 }
@@ -352,8 +355,10 @@ fn parse_block<S: ByteSource + ?Sized>(
     let frames = if lacing == Lacing::None {
         vec![(data_start + hdr, (len - hdr) as u32)]
     } else {
-        let body = io.read_vec(data_start + hdr, len - hdr)?;
-        match parse_lacing(lacing, &body) {
+        // only the lace header is read: a skipped track's huge laced block must not be allocated
+        let total = len - hdr;
+        let head = io.read_vec(data_start + hdr, total.min(MAX_LACE_HEADER))?;
+        match ebml::parse_lacing_prefix(lacing, &head, total as usize) {
             Ok(f) => f.into_iter().map(|(o, l)| (data_start + hdr + o as u64, l as u32)).collect(),
             Err(_) => return Ok(None),
         }
