@@ -16,10 +16,17 @@ impl PlanBackend for StoreBackend {
         human_call(command, params, &human).map_err(|e| BackendError { code: e.code.to_owned(), message: e.message })
     }
 
-    fn refused(&self, command: &str, channel: &str) {
-        // a failure to record leaves the refusal itself untouched
-        let _ = refused_call(command, channel);
+    fn refused(&self, command: &str, channel: &str) -> Result<(), BackendError> {
+        // the engine keeps the refusal and logs a failure to record it
+        refused_call(command, channel).map(|_| ()).map_err(|e| BackendError { code: e.code.to_owned(), message: e.message })
     }
+}
+
+/// Install the backend only so that a refused `human_only` call is recorded (audit and inbox event, ADR 0017
+/// A-4) at the entry points that never run one: `cfa4-cli exec` and the headless MCP server. The GUI session id
+/// and the gate key are not installed here, so no decision can run in such a session.
+pub fn install_recorder(s: &mut Session) {
+    s.set_plan_backend(std::sync::Arc::new(StoreBackend));
 }
 
 /// Install the backend, the GUI session id and the gate key the GUI process put in the environment of this

@@ -45,7 +45,7 @@ pub trait PlanBackend: Send + Sync {
     /// Run one of the seven commands for the person described by `human`.
     fn call(&self, command: &str, params: &Value, human: &HumanContext) -> std::result::Result<Value, BackendError>;
     /// A `human_only` Plan Review command was refused at a shared entry point: audit and inbox event (ADR 0017 A-4).
-    fn refused(&self, command: &str, channel: &str);
+    fn refused(&self, command: &str, channel: &str) -> std::result::Result<(), BackendError>;
 }
 
 /// The Plan Review state of a session.
@@ -74,13 +74,24 @@ impl Session {
 
     /// A `human_only` command was refused at an entry point (`channel`): tell the backend when it is one of
     /// the Plan Review's seven, so that an audit event and an inbox event are written (ADR 0017 A-4).
-    pub(crate) fn report_human_only_refused(&self, id: &str, channel: &str) {
-        if COMMANDS.contains(&id)
-            && let Some(b) = &self.plan_review.backend
-        {
-            // the refusal is returned to the caller whatever happens here; a panic of the backend must not escape
-            let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| b.refused(id, channel)));
+    ///
+    /// The refusal itself is returned to the caller whatever happens here. A failure to record it (no
+    /// database, a panic of the backend) is not discarded: it is a warning in the log next to the refusal.
+    pub(crate) fn report_human_only_refused(&mut self, id: &str, channel: &str) {
+        if !COMMANDS.contains(&id) {
+            return;
         }
+        let Some(b) = self.plan_review.backend.clone() else { return };
+        let why = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| b.refused(id, channel))) {
+            Ok(Ok(())) => return,
+            Ok(Err(e)) => format!("{}: {}", e.code, e.message),
+            Err(_) => "internal error in the Plan Review backend".to_owned(),
+        };
+        self.log.push(
+            crate::panels::Level::Warning,
+            id,
+            format!("the refusal of `{id}` at `{channel}` could not be recorded in the audit chain and the inbox ({why})"),
+        );
     }
 }
 

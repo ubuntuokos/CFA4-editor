@@ -302,8 +302,6 @@ async fn the_agent_cannot_be_the_decider_and_the_comment_check_runs_before_the_d
         .await
         .expect_err("agent decision");
     assert_eq!(err.code(), Some(&SqlState::CHECK_VIOLATION));
-    // an agent report cannot be a revocation
-    assert!(client.batch_execute("INSERT INTO plan.execution_event (auth_id, seq, kind, actor_kind, report, audit_seq) VALUES ('0190b000-0000-7000-8000-000000000001', 1, 'revoked', 'agent', 'x', 1)").await.is_err());
     // hostile input never reaches SQL
     let bad = DecideRequest {
         decision_id: "nope".into(),
@@ -344,6 +342,25 @@ async fn the_gate_tables_are_append_only_by_trigger_and_by_privilege() {
     store.plan().revoke_execution(&rev).await.expect("revoke");
     store.plan().record_human_only_refused("plan.approve", "engine.execute", None).await.expect("refused");
     let client = store.client().await.expect("client");
+    // an agent's report cannot be a revocation: tested against real references, so only the check can refuse it
+    let auth: String = client.query_one("SELECT id::text FROM plan.execution_auth LIMIT 1", &[]).await.expect("auth").get(0);
+    let ch: String = client.query_one("SELECT id::text FROM plan.challenge LIMIT 1", &[]).await.expect("challenge").get(0);
+    let insert = |seq: i32, actor: &'static str, report: &'static str| {
+        let (client, auth, ch) = (&client, auth.clone(), ch.clone());
+        async move {
+            client
+                .execute(
+                    "INSERT INTO plan.execution_event (auth_id, seq, kind, actor_kind, gui_session_id, challenge_id, report, audit_seq) \
+                     VALUES ($1::text::uuid, $2, 'revoked', $3, 'g', $4::text::uuid, $5, 1)",
+                    &[&auth, &seq, &actor, &ch, &report],
+                )
+                .await
+        }
+    };
+    assert_eq!(insert(5, "agent", "x").await.expect_err("agent").code(), Some(&SqlState::CHECK_VIOLATION));
+    assert_eq!(insert(6, "user", "  ").await.expect_err("blank").code(), Some(&SqlState::CHECK_VIOLATION));
+    // a well-formed revocation by the person is refused only because this authorization is revoked already
+    assert_eq!(insert(7, "user", "x").await.expect_err("second revocation").code(), Some(&SqlState::UNIQUE_VIOLATION));
     let tables = [
         ("challenge", "kind = kind"),
         ("challenge_use", "result_id = result_id"),

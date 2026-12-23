@@ -921,13 +921,16 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         // the GUI's own path for a `human_only` command (ADR 0017): needs the gate key the GUI process
         // generated; the control channel and the MCP bridge do not forward this method
         "engine.executeHuman" => {
-            let (Some(cmd), Some(key)) = (params.get("command").and_then(Value::as_str), params.get("gateKey").and_then(Value::as_str)) else {
-                return Some(Reply::err(id, "engine.executeHuman needs a string `command` and a string `gateKey`"));
+            let Some(cmd) = params.get("command").and_then(Value::as_str) else {
+                return Some(Reply::err(id, "engine.executeHuman needs a string `command`"));
             };
+            // a missing or non-string key is a wrong key: it goes through the gate, which refuses and records it
+            let key = params.get("gateKey").and_then(Value::as_str).unwrap_or_default();
             let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
             match s.execute_human_with_key(cmd, p, key) {
                 Ok(v) => Reply::ok(id, v),
                 Err(e @ EngineError::HumanOnlyRefused(_)) => Reply::err_code(id, e, "HUMAN_ONLY_REFUSED"),
+                Err(e @ EngineError::NotHumanOnly(_)) => Reply::err_code(id, e, "NOT_HUMAN_ONLY"),
                 Err(e) => Reply::err(id, e),
             }
         }
@@ -1380,7 +1383,10 @@ mod tests {
         assert_eq!(r.json["code"], json!("HUMAN_ONLY_REFUSED"), "{}", r.json);
         let r = handle(&mut s, json!(5), "engine.executeHuman", json!({"command": "sequence.inspect", "gateKey": KEY})).expect("reply");
         assert_eq!(r.json["ok"], json!(false));
-        assert!(r.json["error"].as_str().is_some_and(|e| e.contains("human_only commands only")), "{}", r.json);
+        assert_eq!(r.json["code"], json!("NOT_HUMAN_ONLY"), "{}", r.json);
+        // a missing key is a wrong key: refused with the same code
+        let r = handle(&mut s, json!(51), "engine.executeHuman", json!({"command": "plan.approve"})).expect("reply");
+        assert_eq!(r.json["code"], json!("HUMAN_ONLY_REFUSED"), "{}", r.json);
         // the right key reaches the command, which then reports that this session has no Plan Review backend
         let r = handle(&mut s, json!(6), "engine.executeHuman", json!({"command": "plan.approve", "gateKey": KEY, "params": {}})).expect("reply");
         assert_eq!(r.json["ok"], json!(false));

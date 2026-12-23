@@ -38,7 +38,7 @@ impl Session {
             return Err(e);
         }
         if !crate::commands::is_human_only(id) {
-            return Err(EngineError::Other(format!("engine.executeHuman runs human_only commands only; `{id}` is not one (use engine.execute)")));
+            return Err(EngineError::NotHumanOnly(id.to_string()));
         }
         self.execute_human(id, params)
     }
@@ -82,7 +82,7 @@ mod tests {
         assert!(matches!(e, EngineError::UnknownCommand(_)), "{e}");
         // an ordinary command does not go through this entry
         let e = s.execute_human_with_key("sequence.inspect", json!({}), KEY).expect_err("not human only");
-        assert!(e.to_string().contains("human_only commands only"), "{e}");
+        assert!(matches!(e, EngineError::NotHumanOnly(_)), "{e}");
     }
 
     #[test]

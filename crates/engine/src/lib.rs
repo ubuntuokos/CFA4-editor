@@ -216,6 +216,9 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// `engine.executeHuman` was asked to run a command that is not `human_only` (use `engine.execute`).
+    #[error("NOT_HUMAN_ONLY: `{0}` is not a human_only command; engine.executeHuman runs human_only commands only (use engine.execute)")]
+    NotHumanOnly(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
     HumanOnlyPrefRefused(String),

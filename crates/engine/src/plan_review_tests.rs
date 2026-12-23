@@ -19,8 +19,9 @@ impl PlanBackend for Spy {
         self.calls.lock().expect("lock").push((command.into(), params.clone(), human.clone()));
         if self.fail { Err(BackendError { code: "PLAN_CHALLENGE_USED".into(), message: "used".into() }) } else { Ok(json!({"ok": true})) }
     }
-    fn refused(&self, command: &str, channel: &str) {
+    fn refused(&self, command: &str, channel: &str) -> std::result::Result<(), BackendError> {
         self.refused.lock().expect("lock").push((command.into(), channel.into()));
+        if self.fail { Err(BackendError { code: "PLAN_STORE_UNAVAILABLE".into(), message: "no database".into() }) } else { Ok(()) }
     }
 }
 
@@ -67,6 +68,16 @@ fn the_shared_entry_point_refuses_every_one_and_reports_the_attempt() {
     // the other projects' human-only commands are not ours to record
     let _ = s.execute("expr.approve", json!({"id": "x"}));
     assert_eq!(spy.refused.lock().expect("lock").len(), COMMANDS.len());
+}
+
+#[test]
+fn a_refusal_that_cannot_be_recorded_is_still_a_refusal_and_is_logged() {
+    let spy = Arc::new(Spy { fail: true, ..Spy::default() });
+    let mut s = session(&spy);
+    let err = s.execute("plan.approve", json!({})).expect_err("refused");
+    assert!(matches!(err, EngineError::HumanOnlyRefused(_)), "{err}");
+    let logged = s.log.entries.iter().any(|e| e.message.contains("could not be recorded") && e.message.contains("PLAN_STORE_UNAVAILABLE"));
+    assert!(logged, "the failed recording must be visible in the log");
 }
 
 #[test]

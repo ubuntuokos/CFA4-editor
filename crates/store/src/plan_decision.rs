@@ -223,7 +223,7 @@ async fn check_challenge(tx: &Transaction<'_>, proof: &Proof, kind: ChallengeKin
     if get("gui_session_id")? != human.gui_session_id {
         return Err(refuse("PLAN_CHALLENGE_SESSION", "the challenge was issued to another GUI session"));
     }
-    if get("version_id")? != version_id {
+    if !get("version_id")?.eq_ignore_ascii_case(version_id) {
         return Err(refuse("PLAN_CHALLENGE_VERSION", "the challenge was issued for another plan version"));
     }
     require_latest(v)?;
@@ -287,7 +287,18 @@ async fn revoke_auth(tx: &Transaction<'_>, auth_id: &str, human: &Human, challen
 /// The codes a refusal is worth an audit event for (a failed attempt is evidence).
 fn audited(code: &str) -> bool {
     code.starts_with("PLAN_CHALLENGE_")
-        || matches!(code, "PLAN_VERSION_STALE" | "PLAN_STATE_REFUSED" | "PLAN_NOT_VALID_APPROVAL" | "PLAN_AUTH_OPEN" | "PLAN_NO_OPEN_AUTH")
+        || matches!(
+            code,
+            "PLAN_VERSION_STALE"
+                | "PLAN_STATE_REFUSED"
+                | "PLAN_NOT_VALID_APPROVAL"
+                | "PLAN_AUTH_OPEN"
+                | "PLAN_NO_OPEN_AUTH"
+                | "PLAN_COMMENT_REQUIRED"
+                | "PLAN_COMMENT_INVALID"
+                | "PLAN_SCOPE_INVALID"
+                | "PLAN_EXPIRY_INVALID"
+        )
 }
 
 impl PlanStore {
@@ -317,8 +328,10 @@ impl PlanStore {
         let hash = token_hash(&req.token);
         let row = tx
             .query_one(
-                "INSERT INTO plan.challenge (id, version_id, kind, content_sha256, scope_sha256, findings_digest, token_sha256, gui_session_id, expires_at) \
-                 VALUES ($1::text::uuid, $2::text::uuid, $3, $4, $5, $6, $7, $8, now() + make_interval(secs => $9::int)) \
+                // `issued_at` is read from the clock now, after the plan lock was taken: `now()` is the start of the
+                // transaction, and a long wait for the lock would hand out a challenge that has already run out
+                "INSERT INTO plan.challenge (id, version_id, kind, content_sha256, scope_sha256, findings_digest, token_sha256, gui_session_id, issued_at, expires_at) \
+                 SELECT $1::text::uuid, $2::text::uuid, $3, $4, $5, $6, $7, $8, c.t, c.t + make_interval(secs => $9::int) FROM (SELECT clock_timestamp() AS t) c \
                  RETURNING (extract(epoch from expires_at) * 1000)::bigint",
                 &[
                     &req.challenge_id,
@@ -603,7 +616,10 @@ impl PlanStore {
     /// authorization, the decision history and the number of refused attempts.
     pub async fn decision_status(&self, version_id: &str) -> Result<Value, PlanError> {
         check_uuid("version id", version_id).map_err(store_error)?;
-        let client = self.store().client().await.map_err(store_error)?;
+        // one snapshot: the head, the authorization and the history are read in one repeatable-read transaction, so a
+        // revocation in another GUI session cannot fall between them
+        let mut client = self.store().client().await.map_err(store_error)?;
+        let client = client.build_transaction().isolation_level(tokio_postgres::IsolationLevel::RepeatableRead).read_only(true).start().await.map_err(db)?;
         let head = client
             .query_opt(
                 "SELECT COALESCE((SELECT e.to_state FROM plan.version_state_event e WHERE e.version_id = v.id ORDER BY e.seq DESC LIMIT 1), 'draft') AS state, \
