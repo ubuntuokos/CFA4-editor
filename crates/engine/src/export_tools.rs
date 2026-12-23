@@ -805,6 +805,9 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     let provider = s.media.full_res_provider(project.clone(), s.services.clone()).recording();
     let (prog, res) = (job.progress.clone(), job.result.clone());
     let offline = s.export_offline.entry(id).or_default().clone();
+    if cfa4_export::stepped(format) {
+        s.export_pausable.insert(id);
+    }
     if cfg!(target_arch = "wasm32") && !wait && cfa4_export::stepped(format) {
         // No threads: the host advances the export between UI frames (`Session::pump_jobs`).
         let mut exporter = cfa4_export::Exporter::new(project, seq, &settings, &prog).map_err(|e| EngineError::Other(e.to_string()))?;
@@ -1011,6 +1014,11 @@ pub(crate) fn job_json(s: &Session, j: &crate::Job) -> Value {
     let mut v = j.to_json();
     if s.export_offline.contains_key(&j.id) {
         v["offlineMedia"] = offline_media_json(s, j.id);
+    }
+    // the Qt6 job rows: `pausable` shows the pause button, `paused` its state (`render.pause`)
+    if s.export_pausable.contains(&j.id) {
+        v["pausable"] = json!(true);
+        v["paused"] = json!(crate::render_job::state_of(j) == cfa4_tasks::RenderState::Paused);
     }
     v
 }

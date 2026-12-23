@@ -6552,3 +6552,4 @@ export.summary	Low	төмен
 	The device list could not be read: {error}	Құрылғылар тізімін оқу мүмкін болмады: {error}
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	AJAZZ / MiraBox деккерін root құқығынсыз ашуға мүмкіндік беретін udev ережесі. .deb бумасы оны бұрыннан орнатады; AppImage немесе tarball үшін оны осы жерден орнатыңыз. Plan… нақты файлды көрсетеді.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Ережені осы құрастырымнан орнату мүмкін емес. 71-cfa4-deck-adapters.rules файлын CFA4 мұрағатынан (packaging/linux) хосттағы /etc/udev/rules.d/ қалтасына көшіріңіз, udev қайта жүктеңіз және құрылғыны қайта қосыңыз.
+	{pct} %  Paused	{pct} %  Кідіртілді
