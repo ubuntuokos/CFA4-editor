@@ -2431,6 +2431,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "proptest",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
