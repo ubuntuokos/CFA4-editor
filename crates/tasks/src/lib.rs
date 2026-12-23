@@ -21,11 +21,15 @@
 //!   reference path, switch on its own only to a result-preserving (`automatic`) path, wait, or
 //!   offer a result-changing path for the user's approval; "currently not executable" when none
 //!   fits. Every path gets a time [`Estimate`] as a range with its confidence.
-//! - **ACS-4 (here now): task queue and scheduler.** [`Queue`] holds the rules every store
+//! - **ACS-4 (done): task queue and scheduler.** [`Queue`] holds the rules every store
 //!   follows: states (SDK host report v2), order (class, user priority, age) with starvation
 //!   protection, four [`StartMode`]s, leases that never restart a task from the beginning, version
 //!   checks and missed starts. The PostgreSQL store (`tasks` schema, PG-2) applies the same
 //!   operations in transactions and must pass the same tests.
+//! - **Unified job lifecycle (§5.4):** [`JobState`] is the CFA4-wide machine
+//!   (`Draft → Validating → AwaitingApproval → Queued → Preparing → Running → Checkpointing →
+//!   Paused/Resuming → Succeeded/Failed/Cancelled`) with the five blocking states. It maps onto
+//!   the persisted [`State`] names; it does not replace them.
 //!
 //! GPU discovery is `cfa4-route`'s probe; the VRAM and display reading from sysfs is [`gpumem`]; this crate adds the system
 //! side (`/proc`, cgroup v2, PSI) and the policy. Unknown numbers stay `None` everywhere: unknown
@@ -39,6 +43,7 @@ pub mod class;
 pub mod gpumem;
 pub mod index;
 pub mod journal;
+pub mod lifecycle;
 pub mod manager;
 pub mod monitor;
 pub mod plan;
@@ -53,9 +58,10 @@ pub use budget::{Budget, BudgetSettings, GpuBudget, GpuExcluded};
 pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, ram_profile};
 pub use index::{IndexJob, IndexStage};
 pub use journal::TaskJournal;
+pub use lifecycle::{BlockReason, JobMachine, JobState, JobTransition, LifecycleError, transition as lifecycle_transition};
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
-pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan};
+pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan, request as plan_request};
 pub use queue::{Actor, MissedStart, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, StartMode, State, Task, Transition, UtcMs};
 pub use render::{RenderEvent, RenderEventKind, RenderFallback, RenderProgress, RenderState};
 pub use resources::{Current, GpuCurrent, GpuNominal, Nominal, Snapshot, sample, sample_root};
