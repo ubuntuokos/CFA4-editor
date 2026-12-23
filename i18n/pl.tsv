@@ -6347,6 +6347,15 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Routes in use	Używane trasy
+	Runs on	Działa na
+	Then	Następnie
+	No job has chosen a route yet.	Żadne zadanie nie wybrało jeszcze trasy.
+	Compositing (preview and export)	Kompozycja (podgląd i eksport)
+	H.264 export encoding	Kodowanie H.264 przy eksporcie
+	H.265 export encoding	Kodowanie H.265 przy eksporcie
+	not enough free memory	za mało wolnej pamięci
+	the backend does not take this job here	backend nie przyjmuje tu tego zadania
 	A note stays inside one section.	Notatka zostaje w obrębie jednej sekcji.
 	Acceptance change	Zmiana kryteriów akceptacji
 	Accepted	Zaakceptowano

@@ -6310,6 +6310,15 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	Routes in use	వినియోగంలో ఉన్న మార్గాలు
+	Runs on	ఇక్కడ నడుస్తుంది
+	Then	తర్వాత
+	No job has chosen a route yet.	ఇంకా ఏ పనీ మార్గాన్ని ఎంచుకోలేదు.
+	Compositing (preview and export)	కంపోజిటింగ్ (ప్రివ్యూ మరియు ఎగుమతి)
+	H.264 export encoding	H.264 ఎగుమతి ఎన్‌కోడింగ్
+	H.265 export encoding	H.265 ఎగుమతి ఎన్‌కోడింగ్
+	not enough free memory	తగినంత ఖాళీ మెమరీ లేదు
+	the backend does not take this job here	ఈ బ్యాకెండ్ ఇక్కడ ఈ పనిని స్వీకరించదు
 	A note stays inside one section.	గమనిక ఒకే విభాగంలో ఉంటుంది.
 	Acceptance change	అంగీకార ప్రమాణాల మార్పు
 	Accepted	అంగీకరించబడింది

@@ -6200,7 +6200,6 @@
 	Run on a volume…	在体积上运行…
 	This machine trusts this source.	此计算机信任此来源。
 	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
-# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	方框模糊
 	Blur Radius	模糊半径
 	Iterations	迭代次数
@@ -6346,6 +6345,15 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Routes in use	使用中的路径
+	Runs on	运行于
+	Then	然后
+	No job has chosen a route yet.	还没有任务选择路径。
+	Compositing (preview and export)	合成（预览和导出）
+	H.264 export encoding	H.264 导出编码
+	H.265 export encoding	H.265 导出编码
+	not enough free memory	可用内存不足
+	the backend does not take this job here	此后端在这里不接受该任务
 	Export this LUT as a CLF, cube or 3DL file	将此 LUT 导出为 CLF、cube 或 3DL 文件
 	Common LUT Format	通用 LUT 格式（CLF）
 	Cube LUT	Cube LUT

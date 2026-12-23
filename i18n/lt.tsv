@@ -6350,6 +6350,15 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Routes in use	Naudojami maršrutai
+	Runs on	Vykdoma
+	Then	Tada
+	No job has chosen a route yet.	Dar jokia užduotis nepasirinko maršruto.
+	Compositing (preview and export)	Kompozicija (peržiūra ir eksportas)
+	H.264 export encoding	H.264 eksporto kodavimas
+	H.265 export encoding	H.265 eksporto kodavimas
+	not enough free memory	nepakanka laisvos atminties
+	the backend does not take this job here	užnugaris čia šios užduoties nevykdo
 	A note stays inside one section.	Pastaba lieka vieno skyriaus viduje.
 	Acceptance change	Priėmimo kriterijų pakeitimas
 	Accepted	Priimta

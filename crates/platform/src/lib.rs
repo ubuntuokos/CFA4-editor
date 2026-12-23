@@ -229,7 +229,9 @@ pub fn nvdec_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
 /// rasterisers are never chosen.
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub fn routed_gpu_adapter(adapters: &[wgpu::Adapter]) -> Option<usize> {
+    // a GPU the user chose for the compositor comes before following NVDEC (Automatic follows it)
     if routes::current().is_some_and(|r| r.decoder() == "nvdec")
+        && !routes::display_device_chosen()
         && let Some(i) = nvdec_gpu_adapter(adapters)
     {
         return Some(i);

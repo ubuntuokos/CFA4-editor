@@ -6350,6 +6350,15 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	Routes in use	გამოყენებული მარშრუტები
+	Runs on	სრულდება
+	Then	შემდეგ
+	No job has chosen a route yet.	ჯერ არცერთ ამოცანას არ აურჩევია მარშრუტი.
+	Compositing (preview and export)	კომპოზიცია (გადახედვა და ექსპორტი)
+	H.264 export encoding	H.264 ექსპორტის კოდირება
+	H.265 export encoding	H.265 ექსპორტის კოდირება
+	not enough free memory	თავისუფალი მეხსიერება საკმარისი არ არის
+	the backend does not take this job here	ბექენდი ამ ამოცანას აქ არ იღებს
 	A note stays inside one section.	შენიშვნა რჩება ერთი განყოფილების ფარგლებში.
 	Acceptance change	მიღების კრიტერიუმების ცვლილება
 	Accepted	მიღებულია

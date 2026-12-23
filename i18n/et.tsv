@@ -6349,6 +6349,15 @@ export.summary	Low	madal
 	Tip	Nõuanne
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmnurka, marsruut {route}
 	{n} plans	{n} plaani
+	Routes in use	Kasutusel olevad teed
+	Runs on	Töötab seadmel
+	Then	Seejärel
+	No job has chosen a route yet.	Ükski ülesanne pole veel teed valinud.
+	Compositing (preview and export)	Komponeerimine (eelvaade ja eksport)
+	H.264 export encoding	H.264 ekspordi kodeerimine
+	H.265 export encoding	H.265 ekspordi kodeerimine
+	not enough free memory	vaba mälu ei jätku
+	the backend does not take this job here	taustaprogramm ei võta seda ülesannet siin vastu
 	A note stays inside one section.	Märkus jääb ühe jaotise piiresse.
 	Acceptance change	Vastuvõtukriteeriumi muutus
 	Accepted	Vastu võetud
