@@ -1638,6 +1638,7 @@ dependencies = [
 name = "cfa4-cli"
 version = "0.10.0"
 dependencies = [
+ "blake3",
  "cfa4-audio-dsp",
  "cfa4-automation",
  "cfa4-capture",
@@ -2344,6 +2345,7 @@ dependencies = [
 name = "cfa4-gpu"
 version = "0.10.0"
 dependencies = [
+ "blake3",
  "cfa4-color",
  "cfa4-export",
  "cfa4-frame",

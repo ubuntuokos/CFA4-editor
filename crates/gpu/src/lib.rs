@@ -44,6 +44,7 @@ pub mod lut;
 pub mod mask;
 mod objmask;
 pub mod shared;
+pub mod transfer;
 mod transition;
 pub mod viewport3d;
 pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter, shared_device};
