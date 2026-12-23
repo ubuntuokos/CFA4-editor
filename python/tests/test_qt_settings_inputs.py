@@ -135,7 +135,8 @@ def test_tablets_drivers_tab_survives_a_broken_catalog(app: Any) -> None:
         raise CatalogError("catalog: broken")
 
     pages = TabletPages(None, lambda _p: None, lambda: list(PENS), broken)
-    box = pages._drivers(QtWidgets.QWidget(), lambda parent, text, name="", **_k: QtWidgets.QLabel(text, parent))
+    parent = QtWidgets.QWidget()  # keep the parent alive: the box is its child
+    box = pages._drivers(parent, lambda parent, text, name="", **_k: QtWidgets.QLabel(text, parent))
     assert [w.text() for w in box.findChildren(QtWidgets.QLabel)][-1] == "The driver catalog could not be read."
 
 
