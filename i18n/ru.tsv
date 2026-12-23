@@ -4813,6 +4813,7 @@
 	Filter messages	Фильтр сообщений
 	Idle	Ожидание
 	Kernel dropped: {count}	Отброшено ядром: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Обратная связь на устройство: {sent} отправлено, {dropped} отброшено, {offline} без устройства, {errors} ошибок, {unsupported} не поддерживается
 	Learn Assignments…	Обучение назначениям…
 	Load profile	Загрузить профиль
 	MIDI Monitor…	Монитор MIDI…

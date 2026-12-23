@@ -4830,6 +4830,7 @@ export.summary	Low	χαμηλή
 	Filter messages	Φιλτράρισμα μηνυμάτων
 	Idle	Αδρανές
 	Kernel dropped: {count}	Απορρίφθηκαν από τον πυρήνα: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Αποστολή ανατροφοδότησης: {sent} στάλθηκαν, {dropped} απορρίφθηκαν, {offline} χωρίς συσκευή, {errors} σφάλματα, {unsupported} μη υποστηριζόμενα
 	Learn Assignments…	Εκμάθηση αναθέσεων…
 	Load profile	Φόρτωση προφίλ
 	MIDI Monitor…	Οθόνη MIDI…

@@ -4830,6 +4830,7 @@
 	Filter messages	Filtra messaggi
 	Idle	Inattivo
 	Kernel dropped: {count}	Scartati dal kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Feedback in uscita: {sent} inviati, {dropped} scartati, {offline} senza dispositivo, {errors} errori, {unsupported} non supportati
 	Learn Assignments…	Apprendi assegnazioni…
 	Load profile	Carica profilo
 	MIDI Monitor…	Monitor MIDI…

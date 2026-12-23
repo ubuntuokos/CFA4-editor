@@ -4833,6 +4833,7 @@ export.summary	Low	төмен
 	Filter messages	Хабарларды сүзу
 	Idle	Бос
 	Kernel dropped: {count}	Ядро тастады: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Шығыс кері байланыс: {sent} жіберілді, {dropped} тасталды, {offline} құрылғысыз, {errors} қате, {unsupported} қолдау көрсетілмейді
 	Learn Assignments…	Тағайындауды үйрену…
 	Load profile	Профильді жүктеу
 	MIDI Monitor…	MIDI мониторы…

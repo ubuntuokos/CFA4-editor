@@ -1327,6 +1327,19 @@ class PreferencesDialog(QDialog):
         return fmt("{received} received, {dispatched} dispatched, {coalesced} coalesced, {stalls} stalls, {errors} errors",
                    received=n("received"), dispatched=n("dispatched"), coalesced=n("coalesced"), stalls=n("stalls"), errors=n("errors"))
 
+    def _feedback_text(self) -> str:
+        out = self.surface_state.get("midiOut")
+        out = out if isinstance(out, dict) else {}
+        fb = self.surface_state.get("feedback")
+        unsupported = fb.get("unsupported") if isinstance(fb, dict) else None
+
+        def n(key: str) -> int:
+            got = out.get(key)
+            return int(got) if isinstance(got, int) and not isinstance(got, bool) else 0
+        return fmt("Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported",
+                   sent=n("sent"), dropped=n("dropped"), offline=n("offline"), errors=n("errors"),
+                   unsupported=len(unsupported) if isinstance(unsupported, list) else 0)
+
     def _paint_text(self, name: str, text: str) -> None:
         w = self.findChild(QLabel, name)
         if w is None:
@@ -1348,6 +1361,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
+        self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1449,6 +1463,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         v.addWidget(self._note(box, fmt("Kernel dropped: {count}", count=count), "settings.controlSurfaces.kernelDropped"))
+        v.addWidget(self._note(box, self._feedback_text(), "settings.controlSurfaces.feedbackOut"))
         if not devices:
             v.addWidget(self._note(box, "No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.",
                                    "settings.controlSurfaces.empty"))

@@ -4830,6 +4830,7 @@ export.summary	Low	laag
 	Filter messages	Berichten filteren
 	Idle	Inactief
 	Kernel dropped: {count}	Door de kernel verloren: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Uitgaande feedback: {sent} verzonden, {dropped} verworpen, {offline} zonder apparaat, {errors} fouten, {unsupported} niet ondersteund
 	Learn Assignments…	Toewijzingen leren…
 	Load profile	Profiel laden
 	MIDI Monitor…	MIDI-monitor…

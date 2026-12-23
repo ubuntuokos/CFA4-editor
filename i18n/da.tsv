@@ -4831,6 +4831,7 @@ export.summary	Low	lav
 	Filter messages	Filtrér beskeder
 	Idle	I ro
 	Kernel dropped: {count}	Kernen kasserede: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Udgående feedback: {sent} sendt, {dropped} kasseret, {offline} uden enhed, {errors} fejl, {unsupported} ikke understøttet
 	Learn Assignments…	Lær tildelinger…
 	Load profile	Indlæs profil
 	MIDI Monitor…	MIDI-overvågning…

@@ -4834,6 +4834,7 @@ export.summary	Low	ниско
 	Filter messages	Филтриране на съобщения
 	Idle	В покой
 	Kernel dropped: {count}	Ядрото отхвърли: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Изходящи сигнали: {sent} изпратени, {dropped} отхвърлени, {offline} без устройство, {errors} грешки, {unsupported} неподдържани
 	Learn Assignments…	Научаване на назначения…
 	Load profile	Зареждане на профил
 	MIDI Monitor…	MIDI монитор…

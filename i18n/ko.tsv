@@ -4825,6 +4825,7 @@
 	Filter messages	메시지 필터
 	Idle	대기
 	Kernel dropped: {count}	커널이 버림: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	출력 피드백: 전송 {sent}, 폐기 {dropped}, 장치 없음 {offline}, 오류 {errors}, 미지원 {unsupported}
 	Learn Assignments…	학습 할당…
 	Load profile	프로필 불러오기
 	MIDI Monitor…	MIDI 모니터…

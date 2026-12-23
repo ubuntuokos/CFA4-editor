@@ -4928,6 +4928,7 @@ export.summary	Low	alacsony
 	Filter messages	Üzenetek szűrése
 	Idle	Tétlen
 	Kernel dropped: {count}	Kernel eldobott: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Kimenő visszajelzés: {sent} elküldve, {dropped} eldobva, {offline} eszköz nélkül, {errors} hiba, {unsupported} nem támogatott
 	Learn Assignments…	Tanulás és hozzárendelések…
 	Load profile	Profil betöltése
 	MIDI Monitor…	MIDI-figyelő…

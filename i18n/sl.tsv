@@ -4833,6 +4833,7 @@ export.summary	Low	nizka
 	Filter messages	Filtriraj sporočila
 	Idle	Nedejaven
 	Kernel dropped: {count}	Jedro je zavrglo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odhodna povratna informacija: {sent} poslano, {dropped} zavrženo, {offline} brez naprave, {errors} napak, {unsupported} ni podprto
 	Learn Assignments…	Učenje dodelitev…
 	Load profile	Naloži profil
 	MIDI Monitor…	Nadzor MIDI…

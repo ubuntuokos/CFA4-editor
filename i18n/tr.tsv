@@ -4831,6 +4831,7 @@ export.summary	Low	düşük
 	Filter messages	İletileri süz
 	Idle	Boşta
 	Kernel dropped: {count}	Çekirdek attı: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Giden geri bildirim: {sent} gönderildi, {dropped} atıldı, {offline} aygıtsız, {errors} hata, {unsupported} desteklenmiyor
 	Learn Assignments…	Atamaları öğren…
 	Load profile	Profili yükle
 	MIDI Monitor…	MIDI izleyici…

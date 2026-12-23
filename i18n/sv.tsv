@@ -4832,6 +4832,7 @@ export.summary	Low	låg
 	Filter messages	Filtrera meddelanden
 	Idle	Vilande
 	Kernel dropped: {count}	Kärnan släppte: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Utgående återkoppling: {sent} skickade, {dropped} kasserade, {offline} utan enhet, {errors} fel, {unsupported} stöds inte
 	Learn Assignments…	Lär tilldelningar…
 	Load profile	Läs in profil
 	MIDI Monitor…	MIDI-övervakning…

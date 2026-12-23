@@ -4838,6 +4838,7 @@
 	Filter messages	Nachrichten filtern
 	Idle	Bereit
 	Kernel dropped: {count}	Vom Kernel verworfen: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Rückmeldung an das Gerät: {sent} gesendet, {dropped} verworfen, {offline} ohne Gerät, {errors} Fehler, {unsupported} nicht unterstützt
 	Learn Assignments…	Lernen und Zuweisungen…
 	Load profile	Profil laden
 	MIDI Monitor…	MIDI-Monitor…

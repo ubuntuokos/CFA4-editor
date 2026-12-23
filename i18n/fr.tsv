@@ -4833,6 +4833,7 @@
 	Filter messages	Filtrer les messages
 	Idle	Inactif
 	Kernel dropped: {count}	Abandons du noyau : {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retour vers l’appareil : {sent} envoyés, {dropped} abandonnés, {offline} sans appareil, {errors} erreurs, {unsupported} non pris en charge
 	Learn Assignments…	Apprentissage des affectations…
 	Load profile	Charger le profil
 	MIDI Monitor…	Moniteur MIDI…

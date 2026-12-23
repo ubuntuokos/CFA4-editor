@@ -4837,6 +4837,7 @@
 	Filter messages	Saring pesan
 	Idle	Diam
 	Kernel dropped: {count}	Dibuang kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Umpan balik keluar: {sent} terkirim, {dropped} dibuang, {offline} tanpa perangkat, {errors} kesalahan, {unsupported} tidak didukung
 	Learn Assignments…	Pelajari penetapan…
 	Load profile	Muat profil
 	MIDI Monitor…	Monitor MIDI…

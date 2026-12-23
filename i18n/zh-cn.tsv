@@ -4809,6 +4809,7 @@
 	Filter messages	筛选消息
 	Idle	空闲
 	Kernel dropped: {count}	内核丢弃：{count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	输出反馈：已发送 {sent}，已丢弃 {dropped}，无设备 {offline}，错误 {errors}，不支持 {unsupported}
 	Learn Assignments…	学习分配…
 	Load profile	加载配置
 	MIDI Monitor…	MIDI 监视器…

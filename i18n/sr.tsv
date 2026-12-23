@@ -4831,6 +4831,7 @@ export.summary	Low	низак
 	Filter messages	Филтрирај поруке
 	Idle	Неактиван
 	Kernel dropped: {count}	Језгро је одбацило: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Одлазна повратна информација: {sent} послато, {dropped} одбачено, {offline} без уређаја, {errors} грешака, {unsupported} неподржано
 	Learn Assignments…	Учење додела…
 	Load profile	Учитај профил
 	MIDI Monitor…	MIDI монитор…

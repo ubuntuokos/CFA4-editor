@@ -4830,6 +4830,7 @@ export.summary	Low	thấp
 	Filter messages	Lọc thông điệp
 	Idle	Chờ
 	Kernel dropped: {count}	Nhân bỏ: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Phản hồi gửi đi: {sent} đã gửi, {dropped} bị bỏ, {offline} không có thiết bị, {errors} lỗi, {unsupported} không hỗ trợ
 	Learn Assignments…	Học gán phím…
 	Load profile	Tải hồ sơ
 	MIDI Monitor…	Màn hình MIDI…
