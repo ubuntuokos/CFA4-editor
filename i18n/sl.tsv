@@ -6649,3 +6649,7 @@ export.summary	Low	nizka
 	A change applies after CFA4 restarts.	Sprememba velja po ponovnem zagonu CFA4.
 	The saved choices cannot be used: {warning}	Shranjenih izbir ni mogoče uporabiti: {warning}
 	The choice was not saved: {error}	Izbira ni bila shranjena: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	PREPIS
+	GENERATING	USTVARJANJE
+	ERROR	NAPAKA

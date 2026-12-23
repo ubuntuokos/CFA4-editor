@@ -6645,3 +6645,7 @@ export.summary	Low	低
 	A change applies after CFA4 restarts.	變更將在重新啟動 CFA4 後生效。
 	The saved choices cannot be used: {warning}	已儲存的選擇無法使用：{warning}
 	The choice was not saved: {error}	未能儲存該選擇：{error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	轉錄
+	GENERATING	產生中
+	ERROR	錯誤

@@ -6649,3 +6649,7 @@ export.summary	Low	დაბალი
 	A change applies after CFA4 restarts.	ცვლილება ძალაში შედის CFA4-ის გადატვირთვის შემდეგ.
 	The saved choices cannot be used: {warning}	შენახული არჩევანი გამოუსადეგარია: {warning}
 	The choice was not saved: {error}	არჩევანი არ შეინახა: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ტრანსკრიფცია
+	GENERATING	გენერირება
+	ERROR	შეცდომა

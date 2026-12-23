@@ -6648,3 +6648,7 @@ export.summary	Low	төмен
 	A change applies after CFA4 restarts.	Өзгеріс CFA4 қайта іске қосылғаннан кейін қолданылады.
 	The saved choices cannot be used: {warning}	Сақталған таңдауды пайдалану мүмкін емес: {warning}
 	The choice was not saved: {error}	Таңдау сақталмады: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ТРАНСКРИПЦИЯ
+	GENERATING	ГЕНЕРАЦИЯ
+	ERROR	ҚАТЕ

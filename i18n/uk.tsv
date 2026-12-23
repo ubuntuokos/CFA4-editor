@@ -6629,3 +6629,7 @@
 	A change applies after CFA4 restarts.	Зміна набуде чинності після перезапуску CFA4.
 	The saved choices cannot be used: {warning}	Збережені налаштування непридатні: {warning}
 	The choice was not saved: {error}	Вибір не збережено: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ТРАНСКРИПЦІЯ
+	GENERATING	ГЕНЕРУВАННЯ
+	ERROR	ПОМИЛКА

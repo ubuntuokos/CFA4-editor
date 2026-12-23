@@ -6648,3 +6648,7 @@ export.summary	Low	χαμηλή
 	A change applies after CFA4 restarts.	Η αλλαγή ισχύει μετά την επανεκκίνηση του CFA4.
 	The saved choices cannot be used: {warning}	Οι αποθηκευμένες επιλογές δεν μπορούν να χρησιμοποιηθούν: {warning}
 	The choice was not saved: {error}	Η επιλογή δεν αποθηκεύτηκε: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ΑΠΟΜΑΓΝΗΤΟΦΩΝΗΣΗ
+	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
+	ERROR	ΣΦΑΛΜΑ

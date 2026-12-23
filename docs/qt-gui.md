@@ -63,7 +63,9 @@ changing anything, and Use This Clip keeps only that stretch in one undo step (`
 skeleton: its shots are cut at the scene changes, its beats marked, and Replace Shot… puts your own picture into the
 chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). Quick Dub (on the Audio step) speaks the transcribed speech again with an installed narration voice, sentence by
 sentence in its own place, lowers, mutes or keeps the original voice, and replaces the captions with the dubbed text;
-another language is offered only when a translation model is installed (`quickClip.dub`). F2's framing is on the Trim step:
+another language is offered only when a translation model is installed (`quickClip.dub`). The status line's
+activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
+GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a

@@ -6648,3 +6648,7 @@ export.summary	Low	lav
 	A change applies after CFA4 restarts.	En ændring træder i kraft, når CFA4 genstartes.
 	The saved choices cannot be used: {warning}	De gemte valg kan ikke bruges: {warning}
 	The choice was not saved: {error}	Valget blev ikke gemt: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSSKRIPTION
+	GENERATING	GENERERER
+	ERROR	FEJL

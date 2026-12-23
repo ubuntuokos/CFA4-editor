@@ -6880,3 +6880,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A change applies after CFA4 restarts.	A módosítás a CFA4 újraindítása után lép életbe.
 	The saved choices cannot be used: {warning}	A mentett választások nem használhatók: {warning}
 	The choice was not saved: {error}	A választás nem lett mentve: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ÁTIRAT
+	GENERATING	GENERÁL
+	ERROR	HIBA

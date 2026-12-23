@@ -6648,3 +6648,7 @@ export.summary	Low	madal
 	A change applies after CFA4 restarts.	Muudatus rakendub CFA4 taaskäivitamisel.
 	The saved choices cannot be used: {warning}	Salvestatud valikuid ei saa kasutada: {warning}
 	The choice was not saved: {error}	Valikut ei salvestatud: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTSIOON
+	GENERATING	GENEREERIMINE
+	ERROR	VIGA

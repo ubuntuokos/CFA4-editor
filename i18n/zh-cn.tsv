@@ -6626,3 +6626,7 @@
 	A change applies after CFA4 restarts.	更改将在重启 CFA4 后生效。
 	The saved choices cannot be used: {warning}	已保存的选择无法使用：{warning}
 	The choice was not saved: {error}	未能保存该选择：{error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	转录
+	GENERATING	生成中
+	ERROR	错误

@@ -6646,3 +6646,7 @@
 	A change applies after CFA4 restarts.	La modifica si applica al riavvio di CFA4.
 	The saved choices cannot be used: {warning}	Le scelte salvate non sono utilizzabili: {warning}
 	The choice was not saved: {error}	La scelta non è stata salvata: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRASCRIZIONE
+	GENERATING	GENERAZIONE
+	ERROR	ERRORE

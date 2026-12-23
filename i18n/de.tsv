@@ -6653,3 +6653,7 @@
 	A change applies after CFA4 restarts.	Eine Änderung gilt nach einem Neustart von CFA4.
 	The saved choices cannot be used: {warning}	Die gespeicherten Einstellungen sind nicht verwendbar: {warning}
 	The choice was not saved: {error}	Die Auswahl wurde nicht gespeichert: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPT
+	GENERATING	GENERIERUNG
+	ERROR	FEHLER

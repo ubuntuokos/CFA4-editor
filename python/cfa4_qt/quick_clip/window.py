@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from .model import (
+    ACTIVITY_LABELS,
     ASPECTS,
     CAPTION_STYLES,
     DUB_ORIGINAL,
@@ -50,6 +51,7 @@ from .model import (
     STEP_LABELS,
     SUGGEST_LENGTHS,
     SUGGEST_REASONS,
+    Activity,
     CaptionLine,
     Narration,
     QuickState,
@@ -129,6 +131,7 @@ class QuickClipWindow(QWidget):
         self._quitting = False
         self._refresh_due = False
         self._transcribing = False
+        self.activity = Activity()
         self.suggestions: tuple[Suggestion, ...] = ()
         # the quick clip (sequence, length) the suggestions were found in: an edit makes them stale
         self._suggested_for: tuple[int | None, int] | None = None
@@ -201,6 +204,10 @@ class QuickClipWindow(QWidget):
         self.status = QLabel(self)
         self.status.setObjectName("quickClip.status")
         self.status.setWordWrap(True)
+        # the status bar's activity indicator (F4): TRANSCRIPT, GENERATING or ERROR
+        self.activity_label = QLabel(self)
+        self.activity_label.setObjectName("quickClip.activity")
+        self.activity_label.setStyleSheet("font-weight: bold")
 
         split = QSplitter(Qt.Orientation.Horizontal, self)
         split.setObjectName("quickClip.split")
@@ -215,7 +222,11 @@ class QuickClipWindow(QWidget):
         bottom.addWidget(self.clips, 1)
         bottom.addWidget(self.length)
         layout.addLayout(bottom)
-        layout.addWidget(self.status)
+        status_row = QHBoxLayout()
+        status_row.addWidget(self.status, 1)
+        status_row.addWidget(self.activity_label)
+        layout.addLayout(status_row)
+        self._show_activity()
         self.steps.setCurrentRow(0)
         self._refresh_timer = QTimer(self, singleShot=True, interval=40)
         self._refresh_timer.timeout.connect(self.refresh)
@@ -467,15 +478,49 @@ class QuickClipWindow(QWidget):
         self.host.quit_from_quick_clip()
 
     # ----- engine -----
-    def run(self, command: str, params: dict[str, Any]) -> None:
-        """An engine command, then the quick clip's state again; errors go to the window's status."""
-        self.engine.execute(command, params, on_reply=lambda r, _b: self._done(command, r), on_error=self._failed)
+    def run(self, command: str, params: dict[str, Any], activity: str | None = None) -> None:
+        """An engine command, then the quick clip's state again; errors go to the window's status.
+        ``activity`` (``transcribing``, ``generating``) shows in the status bar while it runs."""
+        if activity is None:
+            self.engine.execute(command, params, on_reply=lambda r, _b: self._done(command, r), on_error=self._failed)
+            return
+        self._begin(activity)
+
+        def done(result: Any, _b: bytes | None) -> None:
+            self._end(activity)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self._end(activity, message)
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=done, on_error=failed)
+
+    # ----- the status bar's activity indicator (F4) -----
+    def _begin(self, kind: str) -> None:
+        self.activity.start(kind)
+        self._show_activity()
+
+    def _end(self, kind: str, error: str | None = None) -> None:
+        self.activity.finish(kind, error)
+        self._show_activity()
+
+    def _show_activity(self) -> None:
+        """TRANSCRIPT, GENERATING or ERROR (the message as its tooltip); nothing when idle. The
+        state is the label's ``activity`` property, for agents and tests."""
+        state = self.activity.state
+        self.activity_label.setProperty("activity", state)
+        self.activity_label.setText(tr(ACTIVITY_LABELS[state]) if state in ACTIVITY_LABELS else "")
+        self.activity_label.setToolTip((self.activity.error or "") if state == "error" else "")
+        self.activity_label.setVisible(bool(state))
 
     def _done(self, command: str, result: Any) -> None:
         if command == "quickClip.newFromMedia" and isinstance(result, dict):
             errors = [e for e in result.get("importErrors") or [] if isinstance(e, str)]
             if errors:
                 self._say(fmt("Some files were not imported: {errors}", errors="; ".join(errors)))
+        self.activity.succeed()
+        self._show_activity()
         if command == "quickClip.templateFromReference" and isinstance(result, dict):
             template = result.get("template")
             shots = template.get("shots") if isinstance(template, dict) else None
@@ -487,6 +532,8 @@ class QuickClipWindow(QWidget):
         self.schedule_refresh()
 
     def _failed(self, message: str) -> None:
+        self.activity.fail(str(message))
+        self._show_activity()
         self._say(str(message))
         self.host.schedule_refresh()
         self.schedule_refresh()
@@ -708,7 +755,7 @@ class QuickClipWindow(QWidget):
             return
         index = self.clips.currentRow()
         at = self.state.clips[index].start if 0 <= index < len(self.state.clips) else 0
-        self.run("tts.create", {"text": text, "time": at})
+        self.run("tts.create", {"text": text, "time": at}, "generating")
 
     def fit_to_clip(self) -> None:
         n = self.chosen_narration()
@@ -717,8 +764,10 @@ class QuickClipWindow(QWidget):
         if n is None or request is None:
             return
         command, params = request
+        self._begin("generating")
 
         def fitted(result: Any, _b: bytes | None) -> None:
+            self._end("generating")
             if not isinstance(result, dict):
                 return
             if result.get("applied") is False:
@@ -741,6 +790,8 @@ class QuickClipWindow(QWidget):
         self.engine.execute(command, params, on_reply=fitted, on_error=self._fit_failed)
 
     def _fit_failed(self, message: str) -> None:
+        """A narration job (fit, listen, apply) failed."""
+        self._end("generating", str(message))
         self.fit_result.setText(str(message))
         self._failed(message)
 
@@ -759,12 +810,13 @@ class QuickClipWindow(QWidget):
         text = self.suggestion.toPlainText().strip()
         if clip is None or not text:
             return
-        self.engine.execute(
-            "tts.preview",
-            {"clip": clip, "text": text},
-            on_reply=lambda _r, _b: self.host.play_tts_preview(),
-            on_error=self._fit_failed,
-        )
+        self._begin("generating")
+
+        def heard(_r: Any, _b: bytes | None) -> None:
+            self._end("generating")
+            self.host.play_tts_preview()
+
+        self.engine.execute("tts.preview", {"clip": clip, "text": text}, on_reply=heard, on_error=self._fit_failed)
 
     def apply_suggestion(self) -> None:
         """The text as it stands in the box, spoken and fitted to the clip (one undo step)."""
@@ -775,8 +827,10 @@ class QuickClipWindow(QWidget):
         if request is None:
             return
         command, params = request
+        self._begin("generating")
 
         def applied(result: Any, _b: bytes | None) -> None:
+            self._end("generating")
             self._show_suggestion(None)
             self.fit_result.setText(tr("Narration fitted to the clip."))
             self._done(command, result)
@@ -836,11 +890,13 @@ class QuickClipWindow(QWidget):
             return
         command, params = request
         self._dubbing = True
+        self._begin("generating")
         self.dub_status.setText(tr("Dubbing…"))
         self._update_buttons()
 
         def dubbed(result: Any, _b: bytes | None) -> None:
             self._dubbing = False
+            self._end("generating")
             d = result.get("dubbed") if isinstance(result, dict) else None
             segments = d.get("segments") if isinstance(d, dict) else None
             overflow = d.get("overflow") if isinstance(d, dict) else None
@@ -854,6 +910,7 @@ class QuickClipWindow(QWidget):
 
         def failed(message: str) -> None:
             self._dubbing = False
+            self._end("generating", message)
             self._update_buttons()
             self.dub_status.setText(str(message))
             self._failed(message)
@@ -917,11 +974,13 @@ class QuickClipWindow(QWidget):
         def start(model_id: str | None) -> None:
             command, params = captions_request(style, model_id)
             self._transcribing = True
+            self._begin("transcribing")
             self.captions_status.setText(tr("Transcribing…"))
             self._update_buttons()
 
             def made(result: Any, _b: bytes | None) -> None:
                 self._transcribing = False
+                self._end("transcribing")
                 self._update_buttons()
                 count = result.get("captions") if isinstance(result, dict) else None
                 self.captions_status.setText(fmt("{count} captions", count=count if isinstance(count, int) else 0))
@@ -929,6 +988,7 @@ class QuickClipWindow(QWidget):
 
             def failed(message: str) -> None:
                 self._transcribing = False
+                self._end("transcribing", message)
                 self._update_buttons()
                 self.captions_status.setText(str(message))
                 self._failed(message)
@@ -986,6 +1046,8 @@ class QuickClipWindow(QWidget):
             self._show_suggestions(parse_suggestions(result))
 
         def failed(message: str) -> None:
+            if self._transcribing:
+                self._end("transcribing", message)
             self._transcribing = False
             self.suggest_status.setText(str(message))
             self._update_buttons()
@@ -1002,6 +1064,7 @@ class QuickClipWindow(QWidget):
 
         def transcribe(model_id: str | None) -> None:
             self._transcribing = True
+            self._begin("transcribing")
             self.suggest_status.setText(tr("Transcribing…"))
             self._update_buttons()
             generate: dict[str, Any] = {"items": items}
@@ -1010,6 +1073,7 @@ class QuickClipWindow(QWidget):
 
             def done(_r: Any, _b: bytes | None) -> None:
                 self._transcribing = False
+                self._end("transcribing")
                 self._update_buttons()
                 self.host.schedule_refresh()
                 self.schedule_refresh()

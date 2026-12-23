@@ -6655,3 +6655,7 @@
 	A change applies after CFA4 restarts.	変更はCFA4の再起動後に反映されます。
 	The saved choices cannot be used: {warning}	保存された選択は使用できません: {warning}
 	The choice was not saved: {error}	選択を保存できませんでした: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	文字起こし
+	GENERATING	生成中
+	ERROR	エラー

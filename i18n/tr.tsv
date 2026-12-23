@@ -6647,3 +6647,7 @@ export.summary	Low	düşük
 	A change applies after CFA4 restarts.	Değişiklik CFA4 yeniden başlatıldıktan sonra uygulanır.
 	The saved choices cannot be used: {warning}	Kaydedilen seçimler kullanılamıyor: {warning}
 	The choice was not saved: {error}	Seçim kaydedilemedi: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRİPT
+	GENERATING	OLUŞTURULUYOR
+	ERROR	HATA

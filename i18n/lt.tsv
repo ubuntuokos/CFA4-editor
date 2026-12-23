@@ -6649,3 +6649,7 @@ export.summary	Low	žema
 	A change applies after CFA4 restarts.	Pakeitimas įsigalioja iš naujo paleidus CFA4.
 	The saved choices cannot be used: {warning}	Išsaugotų pasirinkimų naudoti negalima: {warning}
 	The choice was not saved: {error}	Pasirinkimas neišsaugotas: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPCIJA
+	GENERATING	GENERAVIMAS
+	ERROR	KLAIDA

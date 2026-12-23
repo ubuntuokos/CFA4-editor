@@ -6646,3 +6646,7 @@ export.summary	Low	laag
 	A change applies after CFA4 restarts.	Een wijziging geldt na het herstarten van CFA4.
 	The saved choices cannot be used: {warning}	De opgeslagen keuzes zijn onbruikbaar: {warning}
 	The choice was not saved: {error}	De keuze is niet opgeslagen: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSCRIPTIE
+	GENERATING	GENEREREN
+	ERROR	FOUT

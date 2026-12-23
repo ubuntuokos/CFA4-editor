@@ -6648,3 +6648,7 @@ export.summary	Low	låg
 	A change applies after CFA4 restarts.	En ändring gäller efter att CFA4 startats om.
 	The saved choices cannot be used: {warning}	De sparade valen kan inte användas: {warning}
 	The choice was not saved: {error}	Valet sparades inte: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTION
+	GENERATING	GENERERAR
+	ERROR	FEL

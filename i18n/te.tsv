@@ -6591,3 +6591,7 @@ export.summary	Low	తక్కువ
 	A change applies after CFA4 restarts.	CFA4 పునఃప్రారంభమైన తర్వాత మార్పు అమలవుతుంది.
 	The saved choices cannot be used: {warning}	సేవ్ చేసిన ఎంపికలను ఉపయోగించలేము: {warning}
 	The choice was not saved: {error}	ఎంపిక సేవ్ కాలేదు: {error}
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	లిప్యంతరీకరణ
+	GENERATING	సృష్టిస్తోంది
+	ERROR	లోపం
