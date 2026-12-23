@@ -351,16 +351,17 @@ pub(super) fn stream_copy_matroska(req: &StrictCopyRequest, progress: &Progress)
     let mut w =
         MkvWriter::new(out, specs, opts).map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("the Matroska writer refused the tracks: {e}")))?;
     let mut counts = vec![(0u64, 0u64); tracks.len()];
-    let mut n = 0usize;
+    let mut read = 0usize;
     while let Some(p) = demux.next_packet().map_err(read_error)? {
+        // every packet read counts, so a file with few selected packets still answers a cancel
+        if read.is_multiple_of(CANCEL_EVERY) && progress.cancel.load(Ordering::Relaxed) {
+            return Err(CopyError::new(Code::Cancelled, "cancelled"));
+        }
+        read += 1;
         let k = map.get(p.track).copied().unwrap_or(usize::MAX);
         if k == usize::MAX {
             continue;
         }
-        if n.is_multiple_of(CANCEL_EVERY) && progress.cancel.load(Ordering::Relaxed) {
-            return Err(CopyError::new(Code::Cancelled, "cancelled"));
-        }
-        n += 1;
         write_packet(&mut w, k, &p)?;
         if let Some(c) = counts.get_mut(k) {
             c.0 += 1;
@@ -457,6 +458,8 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
             && x.enabled == y.enabled
             && x.default == y.default
             && x.forced == y.forced
+            && x.hearing_impaired == y.hearing_impaired
+            && x.language_bcp47 == y.language_bcp47
             && y.encodings.is_empty()
             && y.samples.iter().all(|x| !x.has_additions)
             && x.video.as_ref().map(video_key) == y.video.as_ref().map(video_key)
@@ -475,7 +478,7 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
     }
     let map: Vec<Option<usize>> = (0..a.file().tracks.len()).map(|t| tracks.iter().position(|&x| x == t)).collect();
     let (mut packets, mut payload_bytes) = (0u64, 0u64);
-    while let Some(pa) = next_selected(&mut a, &map)? {
+    while let Some(pa) = next_selected(&mut a, &map, progress)? {
         let Some(pb) = b.next_packet().map_err(|e| fail(format!("reading the output: {e}")))? else {
             return Err(fail("the output has fewer frames than the source".into()));
         };
@@ -512,8 +515,13 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
 }
 
 /// The next source frame of a selected track.
-fn next_selected(d: &mut Demuxer<ReadSeekSource<&File>>, map: &[Option<usize>]) -> Result<Option<Packet>, CopyError> {
+fn next_selected(d: &mut Demuxer<ReadSeekSource<&File>>, map: &[Option<usize>], progress: &Progress) -> Result<Option<Packet>, CopyError> {
+    let mut read = 0usize;
     while let Some(p) = d.next_packet().map_err(read_error)? {
+        if read.is_multiple_of(CANCEL_EVERY) && progress.cancel.load(Ordering::Relaxed) {
+            return Err(CopyError::new(Code::Cancelled, "cancelled"));
+        }
+        read += 1;
         if map.get(p.track).copied().flatten().is_some() {
             return Ok(Some(p));
         }

@@ -336,12 +336,48 @@ pub(crate) fn parse_tags(d: &[u8], out: &mut Vec<Tag>) {
     }
 }
 
+/// One bit per known `Colour` child, to see a field that is given twice.
+fn colour_field_bit(id: u32) -> Option<u16> {
+    let i = match id {
+        MATRIX_COEFFICIENTS => 0,
+        BITS_PER_CHANNEL => 1,
+        CHROMA_SUBSAMPLING_HORZ => 2,
+        CHROMA_SUBSAMPLING_VERT => 3,
+        CB_SUBSAMPLING_HORZ => 4,
+        CB_SUBSAMPLING_VERT => 5,
+        CHROMA_SITING_HORZ => 6,
+        CHROMA_SITING_VERT => 7,
+        RANGE => 8,
+        TRANSFER_CHARACTERISTICS => 9,
+        PRIMARIES => 10,
+        MAX_CLL => 11,
+        MAX_FALL => 12,
+        MASTERING_METADATA => 13,
+        _ => return None,
+    };
+    Some(1 << i)
+}
+
+/// The `Colour` children that are plain unsigned integers.
+fn colour_uint_field(id: u32) -> bool {
+    colour_field_bit(id).is_some() && id != MASTERING_METADATA
+}
+
 pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     let mut c = Colour::default();
+    let mut seen_outer = 0u16;
     let mut children = Children::new(d);
     for e in children.by_ref() {
         // a child that claims more bytes than the parent holds was cut short
         c.lossy |= e.truncated;
+        // a known field that appears twice, or a uint longer than eight bytes, is not exact
+        if let Some(bit) = colour_field_bit(e.id) {
+            c.lossy |= seen_outer & bit != 0;
+            seen_outer |= bit;
+        }
+        if colour_uint_field(e.id) && e.data.len() > 8 {
+            c.lossy = true;
+        }
         let v = || Some(uint(e.data));
         match e.id {
             MATRIX_COEFFICIENTS => c.matrix_coefficients = v(),

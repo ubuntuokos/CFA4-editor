@@ -427,6 +427,24 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     let mut odd = Vec::new();
     el(&mut odd, MASTERING_METADATA, &bad);
     assert!(crate::meta::parse_colour(&odd).lossy);
+    // a field given twice: the second would silently replace the first
+    let mut two = Vec::new();
+    el_uint(&mut two, RANGE, 1);
+    el_uint(&mut two, RANGE, 2);
+    assert!(crate::meta::parse_colour(&two).lossy);
+    // two whole mastering blocks
+    let mut ten = Vec::new();
+    for id in [PRIMARY_R_X, PRIMARY_R_Y, PRIMARY_G_X, PRIMARY_G_Y, PRIMARY_B_X, PRIMARY_B_Y, WHITE_POINT_X, WHITE_POINT_Y, LUMINANCE_MAX, LUMINANCE_MIN] {
+        el_float(&mut ten, id, 1.0);
+    }
+    let mut one = Vec::new();
+    el(&mut one, MASTERING_METADATA, &ten);
+    assert!(!crate::meta::parse_colour(&one).lossy, "one whole block is exact");
+    let mut twice = one.clone();
+    twice.extend_from_slice(&one);
+    assert!(crate::meta::parse_colour(&twice).lossy);
+    // a uint of nine bytes is cut to eight by the reader
+    assert!(crate::meta::parse_colour(&[0x55, 0xB9, 0x89, 0, 0, 0, 0, 0, 0, 0, 1, 2]).lossy);
 }
 
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream
