@@ -42,11 +42,13 @@ COMPONENT_TITLES = {
     "gpu-access": N_("GPU access"),
     "vaapi-drivers": N_("VA-API drivers"),
     "npu-check": N_("NPU driver"),
+    "deck-udev-rule": N_("Deck access (udev rule)"),
 }
 COMPONENT_TEXTS = {
     "gpu-access": N_("Whether you can open every GPU and NPU device node. The fix adds you to the missing group (render, video); log out and in afterwards."),
     "vaapi-drivers": N_("The hardware video decoding driver of Intel and AMD GPUs (Ubuntu packages). Not needed on NVIDIA, which decodes with NVDEC."),
     "npu-check": N_("Whether the NPU's kernel module and firmware are present. Check only: CFA4 shows what to install."),
+    "deck-udev-rule": N_("The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file."),
 }
 STATE_TITLES = {
     "not_needed": N_("Not needed"),
@@ -56,7 +58,7 @@ STATE_TITLES = {
     "not_checked": N_("Not checked"),
 }
 # the undo verb of each component (ADR-0018 §5)
-UNDO_VERBS = {"gpu-access": "disable", "vaapi-drivers": "uninstall"}
+UNDO_VERBS = {"gpu-access": "disable", "vaapi-drivers": "uninstall", "deck-udev-rule": "disable"}
 
 
 def _strs(v: Any) -> tuple[str, ...]:

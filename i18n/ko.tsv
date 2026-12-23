@@ -6341,3 +6341,12 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	연결된 장치
+	What to do	해결 방법
+	Device access	장치 접근
+	Deck access (udev rule)	덱 접근(udev 규칙)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4가 지금 읽고 있는 장치입니다. 작동하지 않는 장치는 무슨 일이 있었는지와 해결 방법을 보여 줍니다.
+	The device list could not be read: {error}	장치 목록을 읽을 수 없습니다: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root 없이 AJAZZ / MiraBox 덱을 열 수 있게 해 주는 udev 규칙입니다. .deb 패키지에는 이미 설치되어 있으며, AppImage나 tarball은 여기에서 설치하세요. Plan…에서 정확한 파일을 볼 수 있습니다.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	이 빌드에서는 규칙을 설치할 수 없습니다. CFA4 아카이브(packaging/linux)의 71-cfa4-deck-adapters.rules를 호스트의 /etc/udev/rules.d/에 복사하고, udev를 다시 불러온 다음 장치를 다시 연결하세요.

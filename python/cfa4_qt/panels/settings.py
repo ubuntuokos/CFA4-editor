@@ -2035,7 +2035,8 @@ class PreferencesDialog(QDialog):
             return
         kind = message.get("event")
         if kind == "systemHelperDone":
-            self.system.event(message)
+            if not self.surface_pages.connected.rule.event(message):
+                self.system.event(message)
             return
         if kind == "surfaceLearn":
             self._learned(message)

@@ -6348,3 +6348,12 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Bağlı cihazlar
+	What to do	Ne yapmalı
+	Device access	Cihaz erişimi
+	Deck access (udev rule)	Deck erişimi (udev kuralı)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4'ün şu anda okuduğu cihazlar. Çalışmayan bir cihaz, ne olduğunu ve ne yapılacağını gösterir.
+	The device list could not be read: {error}	Cihaz listesi okunamadı: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	AJAZZ / MiraBox deck'lerinin root olmadan açılmasını sağlayan udev kuralı. .deb paketi bunu zaten kurar; AppImage veya tarball için buradan kurun. Plan… tam dosyayı gösterir.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Kural bu derlemeden kurulamaz. 71-cfa4-deck-adapters.rules dosyasını CFA4 arşivinden (packaging/linux) ana makinedeki /etc/udev/rules.d/ dizinine kopyalayın, udev'i yeniden yükleyin ve cihazı yeniden takın.
