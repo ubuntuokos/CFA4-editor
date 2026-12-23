@@ -26,6 +26,12 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   reconstructs a test signal (test-only forward transform). Assumptions: interleave layout of a group (coefficient
   major, transient group first); IMDCT normalisation `2 / M`, short blocks at sample 448 + 128 b of the 2048-sample
   frame, hop 1024. The window shapes and the overlap rule are from the standard.
+- Stage 3b: inverse TNS (7.10): `DecodeTnsSideBits()`, Huffman tables B.25 to B.32, codebook B.33 and the lattice
+  filter of the pseudocode. Assumptions: band edges map to bins by `round(f / (fs / 2) * 1024)`; long frames only
+  (short frames are `Unsupported`). Erratum: table B.32 prints codeword 10490 for index 1, which collides with the
+  6-bit code 40 of index 12; 10496 (the run 10496, 10497, 10498, 10499 of that table's 14-bit codes) is used, the
+  generator script records this. The filter is tested for finiteness and band confinement only, not against a
+  reference output.
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 

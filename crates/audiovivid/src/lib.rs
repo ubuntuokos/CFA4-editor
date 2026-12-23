@@ -14,6 +14,7 @@ mod quant;
 mod range;
 mod spectrum;
 mod tables;
+mod tns;
 
 pub use error::{Error, Result};
 pub use grouping::{GroupInfo, inverse_grouping, parse_group_bits};
@@ -24,3 +25,4 @@ pub use quant::{QcSideInfo, base_table_index, feature_scale, feature_scale_lc, n
 pub use range::RangeDecoder;
 pub use spectrum::{FRAME_LEN, decode_channel};
 pub use tables::{ChannelConfig, sampling_frequency};
+pub use tns::{TnsFilter, TnsInfo, inverse_tns, parse_tns_side_bits};

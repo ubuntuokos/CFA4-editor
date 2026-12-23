@@ -20,6 +20,12 @@ def parse_hex(tok: str) -> float:
     return float.fromhex(tok.replace("–", "-"))
 
 
+# Printed values that cannot be right. Table B.32 index 1 prints codeword 10490 (14 bits), which has the
+# 6-bit codeword 40 of index 12 as its prefix; the other 14-bit codes of that table are 10497, 10498 and
+# 10499, so 10496 completes the run and gives a prefix-free code. Recorded in the crate README.
+ERRATA = {(32, 1): (10490, 10496)}
+
+
 def huffman_and_codebooks(lines):
     """Tables B.25 to B.32 (TNS Huffman: index, codeword, bits) and B.33 (reflection coefficients)."""
     cur = None
@@ -40,6 +46,8 @@ def huffman_and_codebooks(lines):
         m3 = re.match(r"^\s*(\d+)\s+(\d+)\s+(\d+)\s*$", ln)
         if m3:
             idx, code, bits = map(int, m3.groups())
+            if ERRATA.get((cur, idx), (None,))[0] == code:
+                code = ERRATA[(cur, idx)][1]
             rows = huff.setdefault(cur, [])
             assert idx == len(rows) + 1 and 0 <= code < 1 << bits, (cur, idx, code, bits)
             rows.append((code, bits))
@@ -95,6 +103,9 @@ def main(src: str, dst: str) -> None:
     for k in sorted(huff):
         rows = huff[k]
         assert len(rows) == 16 and sum(2.0 ** -b for _, b in rows) <= 1.0 + 1e-9, (k, len(rows))
+        for i, (c, b) in enumerate(rows):
+            for j, (c2, b2) in enumerate(rows):
+                assert i == j or b > b2 or (c2 >> (b2 - b)) != c, f"B.{k}: code {i + 1} is a prefix of {j + 1}"
     out.append("/// Tables B.25 to B.32: TNS reflection coefficient Huffman codes, `(codeword, bits)` per quantization index 0..16.")
     out.append("pub static TNS_HUFFMAN: [[(u16, u8); 16]; 8] = [")
     for k in range(25, 33):
