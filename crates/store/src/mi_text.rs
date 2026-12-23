@@ -162,7 +162,7 @@ impl MiText {
                  JOIN mi.segment s ON s.id = t.segment_id \
                  JOIN mi.index_generation g ON g.asset_id = s.asset_id AND g.generation = s.generation AND g.state = 'active' \
                  JOIN mi.asset a ON a.id = s.asset_id \
-                 WHERE t.tsv @@ plainto_tsquery(COALESCE(to_regconfig('mi.hu'), 'simple'::regconfig), $1) AND ($2::text IS NULL OR a.last_path = $2) \
+                 WHERE t.tsv @@ plainto_tsquery(COALESCE((SELECT c.oid::regconfig FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu'), 'simple'::regconfig), $1) AND ($2::text IS NULL OR a.last_path = $2) \
                  ORDER BY a.last_path NULLS LAST, s.start_tick, s.id LIMIT $3",
                 &[&text, &path, &limit],
             )

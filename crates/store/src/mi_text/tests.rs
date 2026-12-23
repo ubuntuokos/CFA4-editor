@@ -127,7 +127,14 @@ async fn hungarian_text_is_found_without_its_accents_when_unaccent_is_there() {
     let exact = text.search("árvíztűrő", 10, None).await.expect("exact");
     assert_eq!(exact.len(), 1, "the exact form is always found");
     let client = store.client().await.expect("client");
-    let lexical: bool = client.query_one("SELECT to_regconfig('mi.hu') IS NOT NULL", &[]).await.expect("config").get(0);
+    let lexical: bool = client
+        .query_one(
+            "SELECT EXISTS (SELECT 1 FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu')",
+            &[],
+        )
+        .await
+        .expect("config")
+        .get(0);
     let folded = text.search("ARVIZTURO MUHELYBEN", 10, None).await.expect("folded");
     assert_eq!(folded.len(), usize::from(lexical), "without accents it is found exactly when `mi.hu` exists");
     // a second migration run changes nothing and does not lose the text

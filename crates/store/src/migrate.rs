@@ -747,7 +747,7 @@ BEGIN
         END;
     END IF;
     IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent') THEN
-        IF to_regconfig('mi.hu') IS NULL THEN
+        IF NOT EXISTS (SELECT 1 FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu') THEN
             CREATE TEXT SEARCH CONFIGURATION mi.hu (COPY = pg_catalog.simple);
             ALTER TEXT SEARCH CONFIGURATION mi.hu
                 ALTER MAPPING FOR asciiword, asciihword, hword_asciipart, word, hword, hword_part
