@@ -79,6 +79,9 @@ mkdir -p "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
 find "$STAGE/usr/lib/cfa4/python" -name __pycache__ -type d -prune -exec rm -rf {} +
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+# the credits entry, as package.sh stages it (C25c, C25d: verify_deb requires it)
+python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # the credits types' comments are translated from the catalogs too (C25c)
 python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
