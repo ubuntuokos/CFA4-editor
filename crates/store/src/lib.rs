@@ -38,6 +38,8 @@ pub mod plan_annotations;
 pub mod plan_api;
 pub(crate) mod role;
 pub mod setup;
+pub mod story;
+pub mod story_api;
 pub mod tasks;
 
 use std::time::Duration;
@@ -407,6 +409,11 @@ impl Store {
     /// Plan Review in the `plan` schema.
     pub fn plan(&self) -> plan::PlanStore {
         plan::PlanStore::new(self.clone())
+    }
+
+    /// Creative Workflow persistence in the complementary `story` schema.
+    pub fn story(&self) -> story::StoryStore {
+        story::StoryStore::new(self.clone())
     }
 
     /// The Media Intelligence index in the `mi` schema.

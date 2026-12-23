@@ -37,6 +37,16 @@ impl AuditChain {
         &self.events
     }
 
+    /// Rebuilds a chain from stored events and verifies the hashes.
+    pub fn restore(events: Vec<AuditEvent>) -> Result<Self> {
+        if events.len() > MAX_AUDIT {
+            return Err(CreativeError::new("CREATIVE_AUDIT_FULL", "the in-memory audit chain is full"));
+        }
+        let chain = Self { events };
+        chain.verify()?;
+        Ok(chain)
+    }
+
     pub fn last_hash_hex(&self) -> String {
         self.events.last().map(|e| e.hash.clone()).unwrap_or_else(|| to_hex(&GENESIS_PREV_HASH))
     }

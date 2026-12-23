@@ -1949,6 +1949,7 @@ dependencies = [
  "cfa4-cfx",
  "cfa4-codecs",
  "cfa4-color",
+ "cfa4-creative-workflow",
  "cfa4-credits",
  "cfa4-crypt",
  "cfa4-dcp",
@@ -3139,6 +3140,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audit",
  "cfa4-captions",
+ "cfa4-creative-workflow",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",

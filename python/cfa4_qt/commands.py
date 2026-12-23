@@ -145,6 +145,7 @@ class Command:
     shortcuts: list[str] = field(default_factory=list)
     # (keys, panel): bindings that only apply with that panel focused (History ▸ Left = Undo)
     panel_shortcuts: list[tuple[str, str]] = field(default_factory=list)
+    human_only: bool = False
 
     @classmethod
     def from_json(cls, raw: dict[str, Any]) -> Command | None:
@@ -173,6 +174,7 @@ class Command:
             human_only=bool(raw.get("humanOnly", False)),
             shortcuts=shortcuts,
             panel_shortcuts=panel_shortcuts,
+            human_only=bool(raw.get("humanOnly", False)),
         )
 
     @property

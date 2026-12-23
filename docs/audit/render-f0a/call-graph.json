@@ -3137,6 +3137,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "creative_workflow.rs",
+   "name": "CreativeSession"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "dcp_export.rs",
    "name": "ItemDcp"
   },

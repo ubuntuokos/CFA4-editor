@@ -30,6 +30,7 @@ pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
 mod copy_commands;
+pub mod creative_workflow;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -668,6 +669,8 @@ pub struct Session {
     pub tasks: task_host::TaskHost,
     /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
     pub hte: hte::HteState,
+    /// Creative Workflow workspace (`creative.*`). Session-local; PostgreSQL is optional.
+    pub creative: creative_workflow::CreativeSession,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -796,6 +799,7 @@ impl Session {
             export_queue: Default::default(),
             tasks: Default::default(),
             hte: Default::default(),
+            creative: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
@@ -1717,6 +1721,8 @@ mod color_tests;
 mod contact_sheet_tests;
 #[cfg(test)]
 mod copy_commands_tests;
+#[cfg(test)]
+mod creative_workflow_tests;
 #[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]

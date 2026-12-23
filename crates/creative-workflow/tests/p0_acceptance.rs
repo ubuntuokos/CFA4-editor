@@ -262,3 +262,15 @@ fn approve_project_only_with_human_gesture() {
     assert_eq!(engine.project.state, ProjectState::Approved);
     engine.audit.verify().unwrap();
 }
+
+#[test]
+fn snapshot_roundtrip_keeps_canvas_and_skills() {
+    let mut engine = CreativeEngine::create_project("proj-s", "Snap", "g").unwrap();
+    engine.canvas.insert("frame-1", CanvasObjectKind::StoryboardFrame, "wide").unwrap();
+    engine.canvas.apply_targeted("frame-1", "close").unwrap();
+    let snap = engine.snapshot();
+    let restored = CreativeEngine::restore(snap).unwrap();
+    assert_eq!(restored.project.id, "proj-s");
+    assert_eq!(restored.canvas.get("frame-1").unwrap().current, 2);
+    restored.audit.verify().unwrap();
+}

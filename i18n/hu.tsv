@@ -6640,3 +6640,81 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Spectrogram	Spektrogram
 	No audio to show	Nincs megjeleníthető hang
 	Sequence mix	Szekvencia keverék
+	Create project	Projekt létrehozása
+	Creative Projects	Kreatív projektek
+	Creative Skill Library	Kreatív skillkönyvtár
+	Intelligent Canvas	Intelligens vászon
+	Approve project	Projekt jóváhagyása
+	Cancel execution	Futtatás megszakítása
+	Kill Switch	Vészleállító
+	No creative project yet.	Még nincs kreatív projekt.
+	Project id	Projektazonosító
+	Project id and title are required.	A projektazonosító és a cím kötelező.
+	Waiting for approval	Jóváhagyásra vár
+	Waiting for approval: {ids}	Jóváhagyásra vár: {ids}
+	Active step: {id}	Aktív lépés: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · futtatókörnyezet {runtime}
+	Manual	Kézi
+	Hybrid	Hibrid
+	Proposal	Javaslat
+	No canvas yet.	Még nincs vászon.
+	New payload	Új tartalom
+	Preview impact	Hatás előnézete
+	Apply to selected object	Alkalmazás a kijelölt objektumra
+	Restore version	Verzió visszaállítása
+	Impact preview	Hatás-előnézet
+	Impact: {n} objects	Hatás: {n} objektum
+	{n} canvas objects	{n} vászonobjektum
+	No skills yet.	Még nincsenek skillek.
+	Skill id	Skillazonosító
+	Skill name	Skillnév
+	Import skill	Skill importálása
+	Review selected	Kijelölt ellenőrzése
+	Make available	Elérhetővé tétel
+	Skill id and name are required.	A skillazonosító és a név kötelező.
+	{n} skill versions, {blocked} blocked	{n} skillverzió, {blocked} tiltott
+	Model recommendation	Modellellenőrzés
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	A CFA4 nem terjeszt modelleket. A letöltést Ön indítja. A modelllicenc elfogadásáról kizárólag Ön dönt. A kézi szerkesztés modell nélkül is folytatható.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkció: {function}. Hardver: {hardware}. Forrás: {source}. Licenc: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	MI
+	Kind	Fajta
+	Object	Objektum
+	Pause	Szünet
+	Resume	Folytatás
+	Skill	Készség
+	Step	Lépés

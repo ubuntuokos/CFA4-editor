@@ -48,6 +48,7 @@ pub struct CreativeEngine {
     pub queue: Queue,
     pub production: Production,
     pub runtime: AiRuntimeState,
+    pub proposals: Vec<MutationProposal>,
     next_proposal: u32,
 }
 
@@ -68,6 +69,7 @@ impl CreativeEngine {
             queue: Queue::new(QueueConfig::default()),
             production: Production::new(),
             runtime: AiRuntimeState::Stopped,
+            proposals: Vec::new(),
             next_proposal: 1,
         };
         engine.audit.append("creative.project.created", "user", id, json!({ "title": title }))?;
@@ -144,6 +146,35 @@ impl CreativeEngine {
     /// Agent entry: returns the proposal unchanged after role checks. Does not write the project.
     pub fn accept_proposal(&self, agent: &CreativeAgent, proposal: MutationProposal) -> Result<MutationProposal> {
         agent.propose(proposal)
+    }
+
+    /// Records a validated proposal for the approval gate. The project is not written.
+    pub fn submit_proposal(&mut self, agent: &CreativeAgent, proposal: MutationProposal) -> Result<MutationProposal> {
+        let accepted = self.accept_proposal(agent, proposal)?;
+        if self.proposals.iter().any(|p| p.id == accepted.id) {
+            return Err(CreativeError::new("CREATIVE_PROPOSAL_DUP", format!("proposal '{}' already exists", accepted.id)));
+        }
+        if self.proposals.len() >= 256 {
+            return Err(CreativeError::new("CREATIVE_PROPOSAL_LIMIT", "too many pending proposals"));
+        }
+        self.audit.append("creative.proposal.submitted", accepted.role.name(), &accepted.target_id, json!({ "proposal": accepted.id }))?;
+        self.proposals.push(accepted.clone());
+        Ok(accepted)
+    }
+
+    pub fn list_proposals(&self) -> &[MutationProposal] {
+        &self.proposals
+    }
+
+    /// Approves and applies a pending proposal. Critical changes need a human gesture.
+    pub fn approve_proposal(&mut self, proposal_id: &str, gesture: Option<&HumanGesture>, confirmed: bool) -> Result<()> {
+        let Some(index) = self.proposals.iter().position(|p| p.id == proposal_id) else {
+            return Err(CreativeError::new("CREATIVE_PROPOSAL_MISSING", format!("no proposal '{proposal_id}'")));
+        };
+        let proposal = self.proposals.get(index).cloned().ok_or_else(|| CreativeError::new("CREATIVE_PROPOSAL_MISSING", "proposal vanished"))?;
+        self.apply_proposal(&proposal, gesture, confirmed)?;
+        self.proposals.retain(|p| p.id != proposal_id);
+        Ok(())
     }
 
     /// Applies a previously accepted proposal. Critical changes need a human gesture and the approval ledger.
@@ -309,5 +340,41 @@ impl CreativeEngine {
         let id = format!("prop-{}", self.next_proposal);
         self.next_proposal = self.next_proposal.saturating_add(1);
         id
+    }
+
+    /// Durable snapshot for persistence. The approval ledger and task queue stay in their own stores.
+    pub fn snapshot(&self) -> crate::snapshot::CreativeSnapshot {
+        crate::snapshot::CreativeSnapshot {
+            project: self.project.clone(),
+            workflow: self.workflow.clone(),
+            execution: self.execution.clone(),
+            canvas: self.canvas.snapshot(),
+            skills: self.skills.skills().to_vec(),
+            proposals: self.proposals.clone(),
+            audit: self.audit.events().to_vec(),
+            runtime: self.runtime,
+            next_proposal: self.next_proposal,
+        }
+    }
+
+    /// Rebuilds an engine from a snapshot. Ledger and queue start empty; they are not a second store.
+    pub fn restore(snapshot: crate::snapshot::CreativeSnapshot) -> Result<Self> {
+        let canvas = Canvas::restore(snapshot.canvas)?;
+        let skills = SkillRegistry::restore(snapshot.skills)?;
+        let audit = AuditChain::restore(snapshot.audit)?;
+        Ok(Self {
+            project: snapshot.project,
+            workflow: snapshot.workflow,
+            execution: snapshot.execution,
+            canvas,
+            skills,
+            ledger: ApprovalLedger::new(),
+            audit,
+            queue: Queue::new(QueueConfig::default()),
+            production: Production::new(),
+            runtime: snapshot.runtime,
+            proposals: snapshot.proposals,
+            next_proposal: snapshot.next_proposal.max(1),
+        })
     }
 }

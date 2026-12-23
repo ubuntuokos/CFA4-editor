@@ -77,6 +77,21 @@ pub struct CanvasEdge {
     pub to: String,
 }
 
+/// Durable canvas snapshot: objects, edges and the undo stack. Versions stay intact.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CanvasSnapshot {
+    pub objects: Vec<CanvasObject>,
+    pub edges: Vec<CanvasEdge>,
+    pub undo: Vec<CanvasUndo>,
+}
+
+/// One undo record: restore `object_id` to `previous_version`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CanvasUndo {
+    pub object_id: String,
+    pub previous_version: u32,
+}
+
 /// Preview of a targeted change. The rest of the project is not rewritten (AC-07).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ImpactPreview {
@@ -106,6 +121,53 @@ impl Canvas {
 
     pub fn objects(&self) -> impl Iterator<Item = &CanvasObject> {
         self.objects.values()
+    }
+
+    pub fn edges(&self) -> &[CanvasEdge] {
+        &self.edges
+    }
+
+    /// Serialises the graph for persistence and the Qt canvas panel.
+    pub fn snapshot(&self) -> CanvasSnapshot {
+        CanvasSnapshot {
+            objects: self.objects.values().cloned().collect(),
+            edges: self.edges.clone(),
+            undo: self.undo.iter().map(|e| CanvasUndo { object_id: e.object_id.clone(), previous_version: e.previous_version }).collect(),
+        }
+    }
+
+    /// Rebuilds a canvas from a snapshot. Hostile input is rejected (R2.4).
+    pub fn restore(snapshot: CanvasSnapshot) -> Result<Self> {
+        if snapshot.objects.len() > MAX_OBJECTS {
+            return Err(CreativeError::new("CREATIVE_CANVAS_LIMIT", "too many objects"));
+        }
+        if snapshot.edges.len() > MAX_EDGES {
+            return Err(CreativeError::new("CREATIVE_CANVAS_LIMIT", "too many edges"));
+        }
+        let mut canvas = Self::new();
+        for obj in snapshot.objects {
+            check_id(&obj.id)?;
+            if obj.versions.is_empty() || obj.versions.len() > MAX_VERSIONS {
+                return Err(CreativeError::new("CREATIVE_CANVAS_VERSION", "object version list is empty or too long"));
+            }
+            if !obj.versions.iter().any(|v| v.version == obj.current) {
+                return Err(CreativeError::new("CREATIVE_CANVAS_VERSION", "current version is missing"));
+            }
+            if canvas.objects.contains_key(&obj.id) {
+                return Err(CreativeError::new("CREATIVE_CANVAS_DUP", format!("object '{}' already exists", obj.id)));
+            }
+            canvas.objects.insert(obj.id.clone(), obj);
+        }
+        for edge in snapshot.edges {
+            canvas.link(&edge.from, &edge.to)?;
+        }
+        for entry in snapshot.undo {
+            if !canvas.objects.contains_key(&entry.object_id) {
+                return Err(CreativeError::new("CREATIVE_CANVAS_MISSING", "undo target vanished"));
+            }
+            canvas.undo.push(UndoEntry { object_id: entry.object_id, previous_version: entry.previous_version });
+        }
+        Ok(canvas)
     }
 
     pub fn get(&self, id: &str) -> Result<&CanvasObject> {
@@ -183,6 +245,18 @@ impl Canvas {
         obj.current = next;
         self.undo.push(UndoEntry { object_id: id.to_string(), previous_version: previous });
         Ok(next)
+    }
+
+    /// Selects a stored version without deleting later ones (non-destructive version picker).
+    pub fn restore_version(&mut self, id: &str, version: u32) -> Result<()> {
+        let obj = self.objects.get_mut(id).ok_or_else(|| CreativeError::new("CREATIVE_CANVAS_MISSING", format!("no object '{id}'")))?;
+        if !obj.versions.iter().any(|v| v.version == version) {
+            return Err(CreativeError::new("CREATIVE_CANVAS_VERSION", format!("no version {version} of '{id}'")));
+        }
+        let previous = obj.current;
+        obj.current = version;
+        self.undo.push(UndoEntry { object_id: id.to_string(), previous_version: previous });
+        Ok(())
     }
 
     /// Restores the previous version of the last targeted edit (AC-07).
