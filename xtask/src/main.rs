@@ -199,6 +199,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("lineart", 2), // CFA4-LINEART-001: depends on nothing (pure maths); hosted by the renderer (L3) only
     ("speech", 2),
     ("face", 2),
+    ("ai-workers", 3),
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),
@@ -314,7 +315,9 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
         .filter(|p| {
             !matches!(
                 p["name"].as_str(),
-                Some("xtask" | "cfa4-docpath" | "cfa4-ui" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api")
+                Some(
+                    "xtask" | "cfa4-docpath" | "cfa4-ui" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api" | "cfa4-ai-protocol"
+                )
             )
         })
         .map(|p| {

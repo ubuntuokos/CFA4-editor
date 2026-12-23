@@ -39,6 +39,11 @@ pub fn speech_available() -> bool {
     cfa4_speech::available()
 }
 
+/// The speech worker program (`CFA4_SPEECH_WORKER`, built from the CFA4-AI_modules repository) exists.
+pub fn worker_configured() -> bool {
+    std::env::var_os("CFA4_SPEECH_WORKER").is_some_and(|p| std::path::Path::new(&p).is_file())
+}
+
 /// The words of the active sequence's transcript.
 pub fn sequence_words(s: &Session) -> Vec<SeqWord> {
     match s.active_sequence() {
@@ -63,7 +68,7 @@ pub(crate) const NO_SPEECH: &str =
 /// `transcript.generate` can run: a host installed a transcriber or the build has speech-to-text
 /// (#97: it reported enabled and then always failed).
 pub(crate) fn can_transcribe(s: &Session) -> std::result::Result<(), String> {
-    if s.transcriber.is_some() || speech_available() { Ok(()) } else { Err(NO_SPEECH.into()) }
+    if s.transcriber.is_some() || speech_available() || worker_configured() { Ok(()) } else { Err(NO_SPEECH.into()) }
 }
 
 /// `transcript.downloadModel` can run: built with `speech-download` (#98).
@@ -137,10 +142,15 @@ fn transcriber(s: &Session, p: &Value) -> Result<Arc<dyn Transcriber>> {
     if cfa4_speech::models::find(model).is_none() {
         return Err(speech_err(SpeechError::UnknownModel(model.into())));
     }
+    let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
+    // The AI worker process (AI-MOVE phase 3): the model runs outside the editor. The built-in
+    // inference below stays until phase 4 removes it.
+    if let Some(w) = cfa4_ai_workers::WorkerTranscriber::from_env(dir.clone(), model) {
+        return Ok(Arc::new(w));
+    }
     if !cfa4_speech::available() {
         return Err(EngineError::Other(NO_SPEECH.into()));
     }
-    let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
     cfa4_speech::load(&dir, model).map_err(speech_err)
 }
 
