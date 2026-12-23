@@ -6426,3 +6426,5 @@ export.summary	Low	niska
 	As the sound (RFC 5646 tag, e.g. en-US)	Jak dźwięk (znacznik RFC 5646, np. pl-PL)
 	Sound language	Język dźwięku
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Wybierz język dźwięku: bez niego DCP-o-matic oznaczyłby dźwięk jako angielski (en-US).
+	Smart Cut cancelled; nothing was written.	Inteligentne cięcie anulowane; nic nie zapisano.
+	The engine did not start the Smart Cut.	Silnik nie uruchomił inteligentnego cięcia.

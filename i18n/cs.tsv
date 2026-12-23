@@ -6426,3 +6426,5 @@ export.summary	Low	nízká
 	As the sound (RFC 5646 tag, e.g. en-US)	Jako zvuk (značka RFC 5646, např. cs-CZ)
 	Sound language	Jazyk zvuku
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Vyberte jazyk zvuku: bez něj by DCP-o-matic označil zvuk jako anglický (en-US).
+	Smart Cut cancelled; nothing was written.	Chytrý střih byl zrušen; nic nebylo zapsáno.
+	The engine did not start the Smart Cut.	Modul nespustil chytrý střih.

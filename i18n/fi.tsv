@@ -6428,3 +6428,5 @@ export.summary	Low	matala
 	As the sound (RFC 5646 tag, e.g. en-US)	Sama kuin äänellä (RFC 5646 -tunniste, esim. fi-FI)
 	Sound language	Äänen kieli
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valitse äänen kieli: ilman sitä DCP-o-matic merkitsisi äänen englanniksi (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut peruttiin; mitään ei kirjoitettu.
+	The engine did not start the Smart Cut.	Moottori ei käynnistänyt Smart Cutia.

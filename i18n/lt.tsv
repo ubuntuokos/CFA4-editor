@@ -6429,3 +6429,5 @@ export.summary	Low	žema
 	As the sound (RFC 5646 tag, e.g. en-US)	Kaip garso (RFC 5646 žymė, pvz., lt-LT)
 	Sound language	Garso kalba
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Pasirinkite garso kalbą: be jos DCP-o-matic pažymėtų garsą kaip anglišką (en-US).
+	Smart Cut cancelled; nothing was written.	Išmanusis karpymas atšauktas; nieko neįrašyta.
+	The engine did not start the Smart Cut.	Variklis nepradėjo išmaniojo karpymo.

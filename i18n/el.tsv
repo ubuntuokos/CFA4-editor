@@ -6427,3 +6427,5 @@ export.summary	Low	χαμηλή
 	As the sound (RFC 5646 tag, e.g. en-US)	Όπως ο ήχος (ετικέτα RFC 5646, π.χ. el-GR)
 	Sound language	Γλώσσα ήχου
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).
+	Smart Cut cancelled; nothing was written.	Η έξυπνη αποκοπή ακυρώθηκε· δεν γράφτηκε τίποτα.
+	The engine did not start the Smart Cut.	Η μηχανή δεν ξεκίνησε την έξυπνη αποκοπή.

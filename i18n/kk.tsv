@@ -6427,3 +6427,5 @@ export.summary	Low	төмен
 	As the sound (RFC 5646 tag, e.g. en-US)	Дыбыс сияқты (RFC 5646 тегі, мысалы kk-KZ)
 	Sound language	Дыбыс тілі
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Дыбыс тілін таңдаңыз: онсыз DCP-o-matic дыбысты ағылшынша (en-US) деп белгілейді.
+	Smart Cut cancelled; nothing was written.	Ақылды кесу тоқтатылды; ештеңе жазылмады.
+	The engine did not start the Smart Cut.	Қозғалтқыш ақылды кесуді бастамады.

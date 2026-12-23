@@ -6420,3 +6420,5 @@
 	As the sound (RFC 5646 tag, e.g. en-US)	소리와 같음 (RFC 5646 태그, 예: ko-KR)
 	Sound language	소리 언어
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	소리 언어를 선택하십시오. 없으면 DCP-o-matic이 소리를 영어(en-US)로 표시합니다.
+	Smart Cut cancelled; nothing was written.	스마트 컷이 취소되었습니다. 아무것도 기록되지 않았습니다.
+	The engine did not start the Smart Cut.	엔진이 스마트 컷을 시작하지 않았습니다.

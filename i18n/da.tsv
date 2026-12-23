@@ -6429,3 +6429,5 @@ export.summary	Low	lav
 	As the sound (RFC 5646 tag, e.g. en-US)	Som lyden (RFC 5646-kode, f.eks. da-DK)
 	Sound language	Lydsprog
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Vælg lydens sprog: uden det ville DCP-o-matic markere lyden som engelsk (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut blev annulleret; intet blev skrevet.
+	The engine did not start the Smart Cut.	Motoren startede ikke Smart Cut.

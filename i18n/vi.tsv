@@ -6426,3 +6426,5 @@ export.summary	Low	thấp
 	As the sound (RFC 5646 tag, e.g. en-US)	Giống âm thanh (thẻ RFC 5646, ví dụ vi-VN)
 	Sound language	Ngôn ngữ âm thanh
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Hãy chọn ngôn ngữ âm thanh: nếu thiếu, DCP-o-matic sẽ đánh dấu âm thanh là tiếng Anh (en-US).
+	Smart Cut cancelled; nothing was written.	Đã hủy Cắt thông minh; không có gì được ghi.
+	The engine did not start the Smart Cut.	Công cụ không khởi chạy Cắt thông minh.

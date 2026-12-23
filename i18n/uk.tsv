@@ -6408,3 +6408,5 @@
 	As the sound (RFC 5646 tag, e.g. en-US)	Як у звуку (тег RFC 5646, напр. uk-UA)
 	Sound language	Мова звуку
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Виберіть мову звуку: без неї DCP-o-matic позначить звук як англійський (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut скасовано; нічого не записано.
+	The engine did not start the Smart Cut.	Рушій не запустив Smart Cut.

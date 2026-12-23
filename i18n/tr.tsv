@@ -6428,3 +6428,5 @@ export.summary	Low	düşük
 	As the sound (RFC 5646 tag, e.g. en-US)	Sesle aynı (RFC 5646 etiketi, örn. tr-TR)
 	Sound language	Ses dili
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Ses dilini seçin: o olmadan DCP-o-matic sesi İngilizce (en-US) olarak işaretler.
+	Smart Cut cancelled; nothing was written.	Akıllı Kes iptal edildi; hiçbir şey yazılmadı.
+	The engine did not start the Smart Cut.	Motor Akıllı Kes’i başlatmadı.

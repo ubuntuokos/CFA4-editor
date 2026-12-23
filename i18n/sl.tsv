@@ -6429,3 +6429,5 @@ export.summary	Low	nizka
 	As the sound (RFC 5646 tag, e.g. en-US)	Kot zvok (oznaka RFC 5646, npr. sl-SI)
 	Sound language	Jezik zvoka
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Izberite jezik zvoka: brez njega bi DCP-o-matic zvok označil kot angleški (en-US).
+	Smart Cut cancelled; nothing was written.	Pametni rez je preklican; nič ni bilo zapisano.
+	The engine did not start the Smart Cut.	Pogon ni zagnal pametnega reza.

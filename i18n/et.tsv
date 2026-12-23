@@ -6428,3 +6428,5 @@ export.summary	Low	madal
 	As the sound (RFC 5646 tag, e.g. en-US)	Nagu heli (RFC 5646 silt, nt et-EE)
 	Sound language	Heli keel
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valige heli keel: ilma selleta märgiks DCP-o-matic heli inglisekeelseks (en-US).
+	Smart Cut cancelled; nothing was written.	Nutikas lõikamine tühistati; midagi ei kirjutatud.
+	The engine did not start the Smart Cut.	Mootor ei käivitanud nutikat lõikamist.
