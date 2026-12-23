@@ -338,6 +338,29 @@ fn encrypt_asks_for_an_encrypted_dcp() {
     assert!(left.is_empty(), "the staging folder is removed: {left:?}");
 }
 
+/// ISDCF-08 (plan CFA4-DCPOMATIC-002 K8): the DCI forms are for SMPTE DCPs, the transitional ones for both.
+#[test]
+fn the_dci_forms_are_only_for_smpte_dcps() {
+    let d = dir("kdm-forms");
+    let t = kdm_tool(&d, "");
+    use Formulation::{DciAny, DciSpecific, ModifiedTransitional1, MultipleModifiedTransitional1};
+    for (interop, formulation, made) in [
+        (0, ModifiedTransitional1, true),
+        (0, MultipleModifiedTransitional1, true),
+        (0, DciAny, true),
+        (0, DciSpecific, true),
+        (1, ModifiedTransitional1, true),
+        (1, MultipleModifiedTransitional1, true),
+        (1, DciAny, false),
+        (1, DciSpecific, false),
+    ] {
+        let mut r = encrypted_film(&d);
+        std::fs::write(d.join("film/metadata.xml"), format!("<Metadata><Interop>{interop}</Interop><Encrypted>1</Encrypted></Metadata>")).unwrap();
+        r.formulation = formulation;
+        assert_eq!(t.make_kdm(&r).is_ok(), made, "Interop {interop}, {formulation:?}");
+    }
+}
+
 #[test]
 fn makes_a_kdm_from_the_film() {
     let d = dir("kdm");
@@ -417,6 +440,12 @@ fn bad_kdm_requests_are_refused() {
     let r = encrypted_film(&d);
     std::fs::write(d.join("film/metadata.xml"), "<Metadata><Encrypted>0</Encrypted></Metadata>").unwrap();
     check(r, "not encrypted");
+    for formulation in [Formulation::DciAny, Formulation::DciSpecific] {
+        let mut r = encrypted_film(&d);
+        std::fs::write(d.join("film/metadata.xml"), "<Metadata><Interop>1</Interop><Encrypted>1</Encrypted></Metadata>").unwrap();
+        r.formulation = formulation;
+        check(r, "is Interop");
+    }
     let r = encrypted_film(&d);
     std::fs::remove_file(d.join("film/metadata.xml")).unwrap();
     assert!(std::process::Command::new("mkfifo").arg(d.join("film/metadata.xml")).status().unwrap().success());
