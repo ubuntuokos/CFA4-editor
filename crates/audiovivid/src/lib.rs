@@ -5,6 +5,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 mod error;
+mod fdns;
 mod grouping;
 mod header;
 mod imdct;
@@ -17,6 +18,7 @@ mod tables;
 mod tns;
 
 pub use error::{Error, Result};
+pub use fdns::{LPC_ORDER, dequantize_lsf, inverse_fdns, lpc_envelope, lsf_to_lpc, parse_fd_shaping_side_bits};
 pub use grouping::{GroupInfo, inverse_grouping, parse_group_bits};
 pub use header::{AATF_SYNCWORD, AasfHeader, AatfHeader, CodecId, CodingProfile, Layout, NnType, StreamHeader, parse_aasf_header, parse_aatf_header};
 pub use imdct::{Synthesis, WindowType, frame_window};

@@ -32,6 +32,12 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   6-bit code 40 of index 12; 10496 (the run 10496, 10497, 10498, 10499 of that table's 14-bit codes) is used, the
   generator script records this. The filter is tested for finiteness and band confinement only, not against a
   reference output.
+- Stage 3c: frequency-domain noise shaping (7.11): `DecodeFdShapingSideBits()`, LSF dequantization from tables
+  B.34 to B.46, LPC spectral envelope (weighting, pre-rotation, 512-point transform, 4-fold interpolation) and the
+  sub-band inverse shaping with table B.47. **The LSF-to-LPC conversion is `Unsupported`**: the standard defers to
+  3GPP TS 26.445 clause 5.1.9 (not part of its text) and does not give the LSF frequency scale. Assumed: the LPC
+  polynomial sign convention, magnitude (not squared) for `rawLpcGain`, linear interpolation phase, band scaling
+  by the band mean; see `fdns.rs`.
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 

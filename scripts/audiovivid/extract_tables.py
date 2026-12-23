@@ -54,6 +54,26 @@ def huffman_and_codebooks(lines):
     return huff, coef
 
 
+def lsf_tables(lines):
+    """Tables B.34 to B.46 (decimal vectors) and B.47 (sub-band edges)."""
+    cur = None
+    dec: dict[int, list[float]] = {}
+    edges: list[int] = []
+    num = re.compile(r"[–\-]?\d+\.\d+")
+    for ln in lines:
+        m = CONT.match(ln) or TITLE.match(ln)
+        if m:
+            cur = int(m.group(1))
+            continue
+        if cur is None:
+            continue
+        if 34 <= cur <= 46:
+            dec.setdefault(cur, []).extend(float(t.replace("–", "-")) for t in num.findall(ln))
+        elif cur == 47 and re.match(r"^\s*\d+(,\s*\d+)+,?\s*$", ln):
+            edges.extend(int(x) for x in re.findall(r"\d+", ln))
+    return dec, edges
+
+
 def main(src: str, dst: str) -> None:
     lines = open(src, encoding="utf-8").read().split("\n")
     cur = None
@@ -106,6 +126,19 @@ def main(src: str, dst: str) -> None:
         for i, (c, b) in enumerate(rows):
             for j, (c2, b2) in enumerate(rows):
                 assert i == j or b > b2 or (c2 >> (b2 - b)) != c, f"B.{k}: code {i + 1} is a prefix of {j + 1}"
+    dec, edges = lsf_tables(lines)
+    rows = {34: (256, 9), 35: (256, 7), 36: (128, 3), 37: (128, 3), 38: (64, 3), 39: (32, 3), 40: (32, 4),
+            41: (256, 9), 42: (256, 7), 43: (128, 5), 44: (128, 4), 45: (64, 7), 46: (1, 16)}
+    for k, (n, d) in rows.items():
+        assert len(dec[k]) == n * d, (k, len(dec[k]), n * d)
+        out.append(f"/// Table B.{k}: {n} vectors of {d} values, row-major.")
+        out.append(f"pub static B{k}: [f32; {n * d}] = [")
+        for i in range(0, n * d, d):
+            out.append("    " + ", ".join(f"{x!r}" for x in dec[k][i:i + d]) + ",")
+        out.append("];\n")
+    assert len(edges) == 50 and edges == sorted(edges) and edges[0] == 0 and edges[-1] == 1024, edges
+    out.append("/// Table B.47: the 49 sub-bands of frequency-domain noise shaping as 50 edges.")
+    out.append("pub static FDNS_EDGES: [u16; 50] = [" + ", ".join(map(str, edges)) + "];\n")
     out.append("/// Tables B.25 to B.32: TNS reflection coefficient Huffman codes, `(codeword, bits)` per quantization index 0..16.")
     out.append("pub static TNS_HUFFMAN: [[(u16, u8); 16]; 8] = [")
     for k in range(25, 33):
