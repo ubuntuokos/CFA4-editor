@@ -1390,6 +1390,7 @@ dependencies = [
 name = "cfa4-audit"
 version = "0.10.0"
 dependencies = [
+ "chrono",
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
@@ -3170,6 +3171,7 @@ dependencies = [
  "cfa4-route",
  "cfa4-tasks",
  "cfa4-time",
+ "chrono",
  "deadpool-postgres",
  "log",
  "serde",
