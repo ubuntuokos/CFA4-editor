@@ -6453,3 +6453,4 @@
 	{path}: conforms to {profile}	{path}：符合 {profile}
 	{path}: does not conform to {profile}	{path}：不符合 {profile}
 	{path}: names no broadcast profile and does not conform	{path}：未指明广播配置文件，且不符合
+	Batch Shots from Markers…	按标记批量导出镜头…
