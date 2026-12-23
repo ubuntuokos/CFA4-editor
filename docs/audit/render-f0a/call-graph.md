@@ -761,8 +761,8 @@ graph LR
 | `cfa4-render/color_match.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/colorman.rs` | `cfa4-color` | `ColorInfo`, `ColorPipeline`, `HdrMetadata`, `pq_inverse_eotf` |
 | `cfa4-render/colorman.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
-| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators` |
-| `cfa4-render/colorman.rs` | `cfa4-project` | `ItemId`, `ItemKind` |
+| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators`, `still` |
+| `cfa4-render/colorman.rs` | `cfa4-project` | `Interpretation`, `ItemId`, `ItemKind` |
 | `cfa4-render/colorman.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/effects.rs` | `cfa4-color` | `GradeSpace`, `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
 | `cfa4-render/effects.rs` | `cfa4-geom` | `Affine` |
