@@ -6421,3 +6421,9 @@ export.summary	Low	төмен
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 титрлер файлын немесе үлгісін CFA4 Qt өңдегішінің «Титрлер» жұмыс аймағында ашу
 	CFA4 credits file	CFA4 титрлер файлы
 	CFA4 credits template	CFA4 титрлер үлгісі
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic үшін пакет тілі қажет: онсыз дыбыс ағылшынша (en-US) деп белгіленер еді.
+	Required (RFC 5646 tag, e.g. hu-HU)	Міндетті (RFC 5646 тегі, мысалы kk-KZ)
+	As the sound (RFC 5646 tag, e.g. en-US)	Дыбыс сияқты (RFC 5646 тегі, мысалы kk-KZ)
+	Sound language	Дыбыс тілі
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Дыбыс тілін таңдаңыз: онсыз DCP-o-matic дыбысты ағылшынша (en-US) деп белгілейді.

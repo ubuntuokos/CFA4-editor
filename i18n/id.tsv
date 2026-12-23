@@ -6427,3 +6427,9 @@
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Buka berkas atau templat kredit CFA4 di ruang kerja Kredit pada editor Qt CFA4
 	CFA4 credits file	Berkas kredit CFA4
 	CFA4 credits template	Templat kredit CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic memerlukan bahasa paket: tanpanya suara akan ditandai sebagai bahasa Inggris (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Wajib (tag RFC 5646, mis. id-ID)
+	As the sound (RFC 5646 tag, e.g. en-US)	Sama dengan suara (tag RFC 5646, mis. id-ID)
+	Sound language	Bahasa suara
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Pilih bahasa suara: tanpanya DCP-o-matic akan menandai suara sebagai bahasa Inggris (en-US).

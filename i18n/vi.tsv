@@ -6420,3 +6420,9 @@ export.summary	Low	thấp
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Mở tệp hoặc mẫu danh đề CFA4 trong không gian làm việc Danh đề của trình biên tập CFA4 Qt
 	CFA4 credits file	Tệp danh đề CFA4
 	CFA4 credits template	Mẫu danh đề CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic cần ngôn ngữ của gói: nếu thiếu, âm thanh sẽ bị đánh dấu là tiếng Anh (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Bắt buộc (thẻ RFC 5646, ví dụ vi-VN)
+	As the sound (RFC 5646 tag, e.g. en-US)	Giống âm thanh (thẻ RFC 5646, ví dụ vi-VN)
+	Sound language	Ngôn ngữ âm thanh
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Hãy chọn ngôn ngữ âm thanh: nếu thiếu, DCP-o-matic sẽ đánh dấu âm thanh là tiếng Anh (en-US).

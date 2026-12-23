@@ -7,14 +7,17 @@ ships is there; otherwise its item is greyed and the row's tooltip says why. Wit
 
 - the DCP-o-matic rows (:class:`~.dcpomatic_rows.DcpomaticRows`) show under the DCP rows, and only
   the DCP rows DCP-o-matic uses stay on: resolution, the Flat and Scope containers (DCP-o-matic
-  2.18.51 has no 1.90 container), content kind and subtitles from the first caption track;
-  Stereoscopic 3D (DCP-o-matic takes the eyes as two files: Tools ▸ Video Tools ▸ Publish),
-  immersive audio and the languages are CFA4's own export and are greyed; the Binaural stereo
+  2.18.51 has no 1.90 container), content kind, subtitles from the first caption track, and the
+  package and subtitle languages (plan CFA4-DCPOMATIC-002 K3: the package language is required,
+  without it DCP-o-matic would mark the sound en-US); Stereoscopic 3D (DCP-o-matic takes the eyes
+  as two files: Tools ▸ Video Tools ▸ Publish), immersive audio and the subtitle font are CFA4's
+  own export and are greyed; the Binaural stereo
   (headphone) audio row is greyed too, and the request always asks for the speaker mix
   (plan CFA4-DCPOMATIC-002 K1);
 - the Summary says that DCP-o-matic makes the DCP and how much disk space the intermediate master
-  and the DCP need (``export.resolve``'s ``dcpomatic.space``); too little space, or a missing
-  DCP-o-matic, is the window's red problem line, so Export and Send to Queue stay off; a 96, 100
+  and the DCP need (``export.resolve``'s ``dcpomatic.space``); too little space, a missing
+  package language (``dcpomatic.languageMissing``) or a missing DCP-o-matic is the window's red
+  problem line, so Export and Send to Queue stay off; a 96, 100
   or 120 fps export says that DCP-o-matic makes the DCP at half that rate (``dcpomatic.frameRate``,
   plan CFA4-DCPOMATIC-002 K2);
 - the export goes to the queue like any other, with its progress and cancel (the engine renders
@@ -144,7 +147,7 @@ class ExportDcpomatic(QObject):
             export_rows.binaural.setEnabled(not on)
             export_rows.binaural.setToolTip(tr("A DCP plays on cinema speakers: DCP-o-matic gets the speaker mix.") if on else "")
         if dcp:
-            for w in (d.dcp_stereo, d.dcp_immersive, d.dcp_language, d.dcp_subtitle_language, d.dcp_subtitle_font, d.dcp_subtitle_font_browse):
+            for w in (d.dcp_stereo, d.dcp_immersive, d.dcp_subtitle_font, d.dcp_subtitle_font_browse):
                 if on:
                     w.setEnabled(False)
             if on:
@@ -196,6 +199,8 @@ class ExportDcpomatic(QObject):
         problem = ""
         if info.get("available") is False:
             problem = unavailable_reason(info)
+        elif info.get("languageMissing") is True:
+            problem = tr("DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).")
         elif isinstance(info.get("space"), dict) and info["space"].get("enough") is False:
             problem = tr("Not enough disk space for the intermediate master and the DCP.")
         return line, problem

@@ -6419,3 +6419,9 @@
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Apri un file o un modello di titoli di coda CFA4 nell’area di lavoro Titoli di coda dell’editor Qt di CFA4
 	CFA4 credits file	File di titoli di coda CFA4
 	CFA4 credits template	Modello di titoli di coda CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic ha bisogno della lingua del pacchetto: senza di essa l'audio verrebbe indicato come inglese (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obbligatoria (tag RFC 5646, ad es. it-IT)
+	As the sound (RFC 5646 tag, e.g. en-US)	Come l'audio (tag RFC 5646, ad es. it-IT)
+	Sound language	Lingua dell'audio
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Scegli la lingua dell'audio: senza di essa DCP-o-matic indicherebbe l'audio come inglese (en-US).

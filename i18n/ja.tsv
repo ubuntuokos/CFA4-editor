@@ -6429,3 +6429,9 @@
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 のクレジットファイルまたはクレジットテンプレートを CFA4 Qt エディターのクレジットワークスペースで開きます
 	CFA4 credits file	CFA4 クレジットファイル
 	CFA4 credits template	CFA4 クレジットテンプレート
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic にはパッケージの言語が必要です。指定しないと音声が英語 (en-US) として記録されます。
+	Required (RFC 5646 tag, e.g. hu-HU)	必須 (RFC 5646 タグ、例: ja-JP)
+	As the sound (RFC 5646 tag, e.g. en-US)	音声と同じ (RFC 5646 タグ、例: ja-JP)
+	Sound language	音声の言語
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	音声の言語を選択してください。指定しないと DCP-o-matic は音声を英語 (en-US) として記録します。
