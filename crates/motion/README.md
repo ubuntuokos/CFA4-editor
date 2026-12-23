@@ -27,7 +27,15 @@ is missing is built. Pure Rust (layer L2), no UI, no file or clock access; all t
 2. **Stagger timing** (`stagger`): `unit_rank` (forward, reverse, from the centre, to the centre) and
    `unit_progress` in exact ticks. Drawing per-character motion is the typography phase (F6b); this is only the
    timing it will need.
-3. **Golden tests** of the existing easing curves (`tests/golden/easing_curves.txt`) and of a baked path
+3. **Repeater (Cloner)** (`repeater`): `count` copies by a layout (line, grid, circle/arc) with compounding scale and
+   opacity steps, additive rotation, and a per-copy start delay in exact ticks (`Repeater::progress`, reusing the
+   stagger ranks). Output is a list of `Instance` values; drawing them is the caller's job.
+4. **Effector** (`effector`): a field (linear, radial, copy index, repeatable random from a seed) shaped by a falloff
+   (linear, smooth, sharp, step) gives a weight `0..=1`; `weight * strength * delta` changes position, rotation, scale
+   and opacity of each copy. `phase_at` sweeps the field in exact ticks.
+5. **Trim path** (`trim`): start, end and offset (fractions of the length) over a `MotionPath`; on a closed path the
+   window wraps into two spans. `TrimPath::blend` animates between two settings; `sample` gives the visible polylines.
+6. **Golden tests** of the existing easing curves (`tests/golden/easing_curves.txt`) and of a baked path
    (`tests/golden/motion_path_s_curve.txt`). Re-bless with `CFA4_BLESS=1 cargo test -p cfa4-motion` and review
    the diff.
 

@@ -10,3 +10,7 @@ pub const MAX_COORD: f64 = 1_000_000.0;
 pub const SEGMENT_STEPS: usize = 32;
 /// Most units (characters, words) one stagger run may time.
 pub const MAX_UNITS: usize = 100_000;
+/// Most copies one repeater may make.
+pub const MAX_COPIES: usize = 10_000;
+/// Most points one trimmed path may be sampled into.
+pub const MAX_TRIM_POINTS: usize = 4097;
