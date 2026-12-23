@@ -288,6 +288,16 @@ on desktop, a download on web). It exports sequence markers only, not clip/sourc
 reports are limited to 100000 markers and a conservative 16 MiB output budget. Invalid timing or a
 failed write reports an error. The menu opens the normal save dialog; cancelling writes nothing.
 
+`markers.exportYoutubeChapters {path?}` returns the Chapter markers of the active sequence as a
+YouTube description chapter list, `HH:MM:SS Name` per line (`text`), sorted by start; only markers
+of kind `chapter` count, and the times are whole seconds from the start of the sequence (the
+sequence start timecode is not added). Names are put on one line; an empty name becomes
+`Chapter N`; a chapter in the same second as the one before is left out with a warning. YouTube
+shows chapters only when the first starts at 00:00:00, there are at least three, and each lasts at
+least ten seconds: the list is returned either way, `valid` is `false` and `warnings` names the
+broken rule, nothing is moved or invented. With `path` the text is also written through the host's
+atomic file service. It changes nothing in the project.
+
 ## 3. Verifying UI work
 
 For any UI change, look at the result.
