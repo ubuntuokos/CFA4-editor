@@ -710,7 +710,7 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("surface.learnCancel", "Cancel Learn", "{}", run_learn_cancel),
         spec("surface.learnConfirm", "Confirm Learn", r#"{"accept":bool}"#, run_learn_confirm),
         spec("surface.inject", "Inject Control Input", r#"{"device":str,"input":object,"raw?":[int]}"#, run_inject),
-        spec("surface.clock", "Control Surface Clock", r#"{"time":int,"playing":bool,"speed":number,"monitor":str}"#, run_clock),
+        spec("surface.clock", "Control Surface Clock", r#"{"time":int,"playing":bool,"speed":number,"monitor":str,"strips?":object}"#, run_clock),
         spec("surface.enable", "Enable Control Surface", r#"{"device":str,"enabled":bool}"#, run_enable),
         spec(
             "surface.feedback.test",

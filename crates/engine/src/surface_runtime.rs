@@ -100,6 +100,8 @@ struct Clock {
     playing: bool,
     speed: f64,
     monitor: String,
+    /// Mixer strip positions 0..=1 the GUI reported (feedback source).
+    strips: std::collections::BTreeMap<String, f64>,
     at: Instant,
 }
 
@@ -122,6 +124,10 @@ pub struct Runtime {
     /// Runtime fault state, separate from the preference `enabled` flag.
     faults: HashMap<String, Fault>,
     kernel_dropped: u64,
+    /// F1b-C: what was last planned per device, and the counters `surface.state` shows.
+    planned: HashMap<String, crate::surface_out::Snapshot>,
+    fb_produced: u64,
+    fb_unsupported: std::collections::BTreeSet<String>,
     /// MG5 context-aware drag: the object under the pointer for the gesture being delivered.
     /// Set and cleared by `gesture_ui` around one delivery. MIDI and HID never read it.
     gesture_target: Value,
@@ -139,6 +145,9 @@ impl Default for Runtime {
             counters: HashMap::new(),
             faults: HashMap::new(),
             kernel_dropped: 0,
+            planned: HashMap::new(),
+            fb_produced: 0,
+            fb_unsupported: std::collections::BTreeSet::new(),
             gesture_target: Value::Null,
             events: Vec::new(),
         }
@@ -666,8 +675,46 @@ pub fn clock(rt: &mut Runtime, p: &Value, now: Instant) -> Result<Value> {
     if !matches!(monitor.as_str(), "program" | "source" | "trim") {
         return Err(EngineError::Other("invalid_params: `monitor` is program, source or trim".into()));
     }
-    rt.clock = Some(Clock { time, playing, speed, monitor, at: now });
+    let mut strips = std::collections::BTreeMap::new();
+    if let Some(m) = p.get("strips").and_then(Value::as_object) {
+        for (name, v) in m.iter().take(256) {
+            if let Some(x) = v.as_f64().filter(|x| x.is_finite()) {
+                strips.insert(name.clone(), x.clamp(0.0, 1.0));
+            }
+        }
+    }
+    rt.clock = Some(Clock { time, playing, speed, monitor, strips, at: now });
     Ok(json!({}))
+}
+
+/// F1b-C: the feedback `device` should be sent now (changes since the last call, everything when
+/// `full`). Counts what it produced; targets without a state source are kept for the audit.
+pub fn feedback_poll(
+    rt: &mut Runtime,
+    prefs: &ControlSurfacePrefs,
+    device: &str,
+    full: bool,
+    now: Instant,
+    at: cfa4_surface_model::MonoNs,
+) -> Vec<cfa4_surface_model::SurfaceFeedback> {
+    if !prefs.enabled {
+        return Vec::new();
+    }
+    let dev = prefs.device(device);
+    if !dev.enabled || rt.disabled(device) {
+        return Vec::new();
+    }
+    let fresh = clock_valid(rt, now);
+    let snap = match rt.clock.as_ref() {
+        Some(c) => crate::surface_out::Snapshot { playing: c.playing && fresh, time: fresh.then_some(c.time), strips: c.strips.clone() },
+        None => crate::surface_out::Snapshot::default(),
+    };
+    let cfg = crate::surface_out::Config { enabled: true, timecode: false };
+    let plan = crate::surface_out::plan(&dev, cfg, &snap, rt.planned.get(device), full, at);
+    rt.planned.insert(device.to_string(), snap);
+    rt.fb_produced = rt.fb_produced.saturating_add(plan.feedback.len() as u64);
+    rt.fb_unsupported.extend(plan.unsupported);
+    plan.feedback
 }
 
 pub fn clock_valid(rt: &Runtime, now: Instant) -> bool {
@@ -714,7 +761,8 @@ pub fn state(rt: &Runtime, prefs: &ControlSurfacePrefs) -> Value {
     });
     let clock =
         rt.clock.as_ref().filter(|_| clock_valid(rt, now)).map(|c| json!({"time": c.time, "playing": c.playing, "speed": c.speed, "monitor": c.monitor}));
-    json!({"learn": learn, "devices": devices, "kernelDropped": rt.kernel_dropped, "clockValid": clock.is_some(), "clock": clock})
+    json!({"learn": learn, "devices": devices, "kernelDropped": rt.kernel_dropped, "clockValid": clock.is_some(), "clock": clock,
+        "feedback": {"produced": rt.fb_produced, "unsupported": rt.fb_unsupported}})
 }
 
 fn device_state(rt: &Runtime, prefs: &ControlSurfacePrefs, id: &str) -> Value {
@@ -758,6 +806,9 @@ pub fn audit(s: &Session) -> Value {
                 json!({"device": d.device, "control": u.raw.get("control").cloned().unwrap_or(Value::Null), "problem": "unknown_command", "detail": u.reason}),
             );
         }
+    }
+    for u in with(|rt| rt.fb_unsupported.clone()) {
+        rows.push(json!({"problem": "feedback_unsupported", "detail": u}));
     }
     json!(rows)
 }
@@ -872,6 +923,32 @@ mod tests {
             prefs.devices.push(crate::control_surfaces::DeviceSetting { device: "midi:k:p".into(), bindings: vec![b], ..Default::default() });
         }
         prefs
+    }
+
+    #[test]
+    fn feedback_follows_the_clock_and_stops_when_it_is_stale() {
+        let mut prefs = ControlSurfacePrefs { enabled: true, ..Default::default() };
+        let b = Binding {
+            control: ControlId::Midi { channel: 0, kind: MidiKind::Note, number: 94 },
+            command: "playback.toggle".into(),
+            params: Value::Null,
+            context: String::new(),
+        };
+        prefs.devices.push(crate::control_surfaces::DeviceSetting { device: "midi:k:p".into(), bindings: vec![b], ..Default::default() });
+        let mut rt = Runtime::default();
+        let t0 = Instant::now();
+        let at = cfa4_surface_model::MonoNs(1);
+        clock(&mut rt, &json!({"time": 0, "playing": true, "speed": 1.0, "strips": {"A1": 0.5, "bad": "x"}}), t0).unwrap();
+        let first = feedback_poll(&mut rt, &prefs, "midi:k:p", false, t0, at);
+        assert_eq!(first.len(), 1);
+        assert!(feedback_poll(&mut rt, &prefs, "midi:k:p", false, t0, at).is_empty(), "no change, nothing to send");
+        assert_eq!(feedback_poll(&mut rt, &prefs, "midi:k:p", true, t0, at).len(), 1, "a re-plugged device gets everything");
+        // the clock goes stale: playing is not trusted any more, the LED goes off
+        let later = t0 + Duration::from_millis(600);
+        let off = feedback_poll(&mut rt, &prefs, "midi:k:p", false, later, at);
+        assert_eq!(off.len(), 1);
+        assert_eq!(off[0].value, cfa4_surface_model::FeedbackValue::Bool(false));
+        assert_eq!(state(&rt, &prefs)["feedback"]["produced"], 3);
     }
 
     #[test]

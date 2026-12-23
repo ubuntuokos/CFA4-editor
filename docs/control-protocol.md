@@ -286,7 +286,7 @@ An error reply may add `"code"` next to `"error"` (`invalid_params`, `alsa_unava
 | `surface.learnCancel` | `{}` | `{state: "cancelled"}`, also when Learn is idle |
 | `surface.learnConfirm` | `{accept: bool}` | `{state: "confirmed", device, control, mode, encoding?, command, params}` or `{state: "rejected"}` |
 | `surface.inject` | `{device, input, raw?}` | `{seq}`. Same mapping as a device. Events follow on the session loop |
-| `surface.clock` | `{time: ticks, playing, speed, monitor: "program"\|"source"\|"trim"}` | `{}`. A clock older than 500 ms is not valid (`surface.state` `clockValid`) |
+| `surface.clock` | `{time: ticks, playing, speed, monitor: "program"\|"source"\|"trim", strips?: {name: 0..1}}` | `{}`. A clock older than 500 ms is not valid (`surface.state` `clockValid`). `strips` are the mixer strip positions (`A1`, `Mix`…) the feedback shows on faders and rings; `surface.state` `feedback` counts `produced` feedback and lists `unsupported` targets (also in `surface.audit` as `feedback_unsupported`) |
 | `surface.enable` | `{device, enabled}` | `{device, enabled}`. `enabled: true` clears a reader that stopped after five faults |
 | `surface.state` | `{device?}` | `{learn, devices: [{device, state, received, dispatched, coalesced, stalls, gaps, errors}], kernelDropped, clockValid}` |
 | `surface.audit` | `{device?}` | `[{device, control, problem, detail}]` |
