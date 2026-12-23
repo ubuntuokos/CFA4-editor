@@ -6638,3 +6638,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
 	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
 	H.266 (VVC)	H.266 (VVC)
+	CLF profile…	CLF-profil…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF-fájl ellenőrzése az SMPTE ST 2136-10 közvetítési profiljai szerint
+	Check CLF profile	CLF-profil ellenőrzése
+	The profile the file declares	A fájl által megadott profil
+	Broadcast profile	Közvetítési profil
+	{path}: conforms to {profile}	{path}: megfelel a(z) {profile} profilnak
+	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
+	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg

@@ -289,6 +289,26 @@ def recovery_text(cand: dict[str, Any]) -> str:
 # what the monitors run at the sequence playhead: placement edits from their buttons, and the
 # Program monitor's eyedropper (it samples the frame there and keys an animated colour there)
 # commands that open their dialog when run without parameters (egui's multicam::route)
+def profile_check_lines(result: Any) -> list[str]:
+    """``lut.checkProfile``'s answer as event lines: the verdict first, then one line per finding."""
+    if not isinstance(result, dict):
+        return []
+    name = result.get("profile") if isinstance(result.get("profile"), str) else None
+    path = str(result.get("path") or "")
+    if result.get("conforms") is True:
+        head = fmt("{path}: conforms to {profile}", path=path, profile=name or "")
+    elif name:
+        head = fmt("{path}: does not conform to {profile}", path=path, profile=name)
+    else:
+        head = fmt("{path}: names no broadcast profile and does not conform", path=path)
+    lines = [head]
+    for f in result.get("findings") or []:
+        if isinstance(f, dict) and isinstance(f.get("message"), str):
+            tag = tr("Warning") if f.get("severity") == "warning" else tr("Error")
+            lines.append(f"{tag}: {f['message']}")
+    return lines
+
+
 def result_status(command: str, result: Any) -> str | None:
     """A status-bar line for commands whose result is not otherwise visible (beat markers,
     Check Before Export, social deliverables, batch variants), as egui says it."""
@@ -2492,6 +2512,12 @@ class MainWindow(QMainWindow):
                     else fmt("Text legibility: {count} problems marked on the timeline (orange markers)", count=count))
             self.events.log(text, source=command)
             self.statusBar().showMessage(text, 6000)
+        if command == "lut.checkProfile":
+            lines = profile_check_lines(result)
+            for line in lines:
+                self.events.log(line, source=command)
+            if lines:
+                self.statusBar().showMessage(lines[0], 8000)
         if command in SOURCE_COMMANDS:
             # the item keeps its id but shows other media (or comes back online): cached
             # thumbnails and waveforms keyed by that id are stale

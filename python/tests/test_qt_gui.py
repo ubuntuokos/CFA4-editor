@@ -4908,6 +4908,45 @@ def test_lumetri_lut_export_button_sends_lut_export(app, monkeypatch):
     ]
 
 
+def test_lumetri_clf_profile_button_sends_lut_check_profile(app, monkeypatch):
+    """Each Lumetri LUT row has a CLF profile… button (``lumetri.<key>.profile``): it asks for a .clf
+    file and a profile and sends ``lut.checkProfile`` (SG-U2, GAP-002 2.4); cancelling sends nothing."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    btn = panel.profile_buttons["look_lut"]
+    assert btn.objectName() == "lumetri.look_lut.profile"
+    files = iter(["", "/tmp/a.clf", "/tmp/b.clf", "/tmp/c.clf"])
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: (next(files), ""))
+    answers = iter([("ignored", False), ("The profile the file declares", True), ("Live_Broadcast_LUT65", True)])
+    monkeypatch.setattr(lm.QInputDialog, "getItem", lambda *a, **k: next(answers))
+    btn.click()  # no file chosen
+    btn.click()  # profile question cancelled
+    btn.click()  # declared profile: no `profile` parameter
+    btn.click()  # an explicit profile
+    assert sent == [
+        ("lut.checkProfile", {"path": "/tmp/b.clf"}),
+        ("lut.checkProfile", {"path": "/tmp/c.clf", "profile": "Live_Broadcast_LUT65"}),
+    ]
+
+
+def test_profile_check_lines_say_the_verdict_and_every_finding():
+    from cfa4_qt.main_window import profile_check_lines
+
+    ok = {"path": "a.clf", "profile": "Live_Broadcast_LUT33", "conforms": True, "findings": []}
+    assert profile_check_lines(ok) == ["a.clf: conforms to Live_Broadcast_LUT33"]
+    bad = {"path": "b.clf", "profile": None, "conforms": False, "findings": [
+        {"severity": "error", "message": "Info has no Profile element"}, {"severity": "warning", "message": "id is not a UUID"}]}
+    lines = profile_check_lines(bad)
+    assert lines[0] == "b.clf: names no broadcast profile and does not conform"
+    assert lines[1:] == ["Error: Info has no Profile element", "Warning: id is not a UUID"]
+    forced = {"path": "c.clf", "profile": "Live_Broadcast_Advanced", "conforms": False, "findings": []}
+    assert profile_check_lines(forced) == ["c.clf: does not conform to Live_Broadcast_Advanced"]
+    assert profile_check_lines(None) == [] and profile_check_lines({"findings": [3, {"message": 4}]})[1:] == []
+
+
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_lumetri_white_balance_selector_sets_temperature_and_tint(app, tmp_path: Path):
     """The armed selector's next click on the Program picture sets Temperature and Tint in one

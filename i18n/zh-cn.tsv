@@ -6403,3 +6403,11 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
 	Calibration noise written to {path}.	校准噪声已写入 {path}。
 	H.266 (VVC)	H.266 (VVC)
+	CLF profile…	CLF 配置文件…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	按 SMPTE ST 2136-10 广播配置文件检查 CLF 文件
+	Check CLF profile	检查 CLF 配置文件
+	The profile the file declares	文件声明的配置文件
+	Broadcast profile	广播配置文件
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指明广播配置文件，且不符合

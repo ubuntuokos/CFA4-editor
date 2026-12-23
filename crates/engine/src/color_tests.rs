@@ -311,3 +311,73 @@ fn cube_to_clf_to_cube_is_stable() {
         let _ = std::fs::remove_file(p);
     }
 }
+
+/// A LUT33-profile CLF built the way `cfa4-color`'s own test builds it (narrow-range Range nodes, a 33^3 LUT3D).
+fn broadcast_lut33_clf() -> String {
+    const NS: &str = "http://www.smpte-ra.org/ns/2136-1/2024";
+    const PNS: &str = "http://www.smpte-ra.org/ns/2136-10/2026";
+    const ID: &str = "urn:uuid:11111111-2222-4333-8444-555555555555";
+    let range = |a: &str, b: &str, c: &str, d: &str| {
+        format!(
+            r#"<Range inBitDepth="32f" outBitDepth="32f" style="noClamp"><minInValue>{a}</minInValue><maxInValue>{b}</maxInValue><minOutValue>{c}</minOutValue><maxOutValue>{d}</maxOutValue></Range>"#
+        )
+    };
+    let mut cube = String::from(r#"<LUT3D interpolation="tetrahedral" inBitDepth="32f" outBitDepth="32f"><Array dim="33 33 33 3">"#);
+    for r in 0..33 {
+        for g in 0..33 {
+            for b in 0..33 {
+                cube.push_str(&format!("{:.6} {:.6} {:.6}\n", r as f64 / 32.0, g as f64 / 32.0, b as f64 / 32.0));
+            }
+        }
+    }
+    cube.push_str("</Array></LUT3D>");
+    let info = format!(
+        r#"<Info><Profile>{PNS}#Live_Broadcast_LUT33</Profile><clfbp:InputCharacteristics><clfbp:ColorPrimaries>ColorPrimaries_ITU709</clfbp:ColorPrimaries><clfbp:TransferCharacteristic>TransferCharacteristic_ITU709</clfbp:TransferCharacteristic><clfbp:CodingEquations>CodingEquations_ITU709</clfbp:CodingEquations></clfbp:InputCharacteristics><clfbp:OutputCharacteristics><clfbp:ColorPrimaries>ColorPrimaries_ITU2020</clfbp:ColorPrimaries><clfbp:TransferCharacteristic>TransferCharacteristic_ITU709</clfbp:TransferCharacteristic><clfbp:CodingEquations>CodingEquations_ITU2020</clfbp:CodingEquations></clfbp:OutputCharacteristics><clfbp:OutputVideoSignalClipping>sdiClip</clfbp:OutputVideoSignalClipping></Info>"#
+    );
+    format!(
+        r#"<ProcessList xmlns="{NS}" xmlns:clfbp="{PNS}" id="{ID}"><Id>{ID}</Id><Description>test</Description>{info}{}{cube}{}</ProcessList>"#,
+        range("0.0", "1.0", "0.06256109481915934", "0.91886608015640270"),
+        range("0.06256109481915934", "0.91886608015640270", "0.0", "1.0"),
+    )
+}
+
+#[test]
+fn check_profile_reports_conformance_and_findings_without_touching_the_project() {
+    let mut s = demo();
+    let before = s.project.clone();
+    let good = tmp("good33.clf");
+    std::fs::write(&good, broadcast_lut33_clf()).unwrap();
+    let r = s.execute("lut.checkProfile", json!({"path": good})).unwrap();
+    assert_eq!(r["profile"], json!("Live_Broadcast_LUT33"), "{r}");
+    assert_eq!(r["conforms"], json!(true), "{r}");
+    assert_eq!(r["findings"].as_array().unwrap().len(), 0, "{r}");
+    // the same file forced to the 65-point profile: the cube size does not fit
+    let r = s.execute("lut.checkProfile", json!({"path": good, "profile": "Live_Broadcast_LUT65"})).unwrap();
+    assert_eq!(r["conforms"], json!(false), "{r}");
+    assert!(r["findings"].as_array().unwrap().iter().any(|f| f["severity"] == json!("error")), "{r}");
+    // an ordinary exported CLF names no profile
+    let plain = tmp("plain.clf");
+    s.execute("lut.export", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709", "path": plain})).unwrap();
+    let r = s.execute("lut.checkProfile", json!({"path": plain})).unwrap();
+    assert_eq!(r["conforms"], json!(false), "{r}");
+    assert!(r["findings"].as_array().unwrap().iter().any(|f| f["message"].as_str().unwrap_or("").contains("Info")), "{r}");
+    assert!(std::sync::Arc::ptr_eq(&before, &s.project), "the project is untouched");
+    for p in [good, plain] {
+        let _ = std::fs::remove_file(p);
+    }
+}
+
+#[test]
+fn check_profile_refuses_bad_input() {
+    let mut s = demo();
+    let bad = |s: &mut Session, v: serde_json::Value| s.execute("lut.checkProfile", v).is_err();
+    assert!(bad(&mut s, json!({})), "no path");
+    assert!(bad(&mut s, json!({"path": "/nonexistent.clf"})));
+    assert!(bad(&mut s, json!({"path": tmp("x.cube")})), "not a .clf");
+    let garbage = tmp("garbage.clf");
+    std::fs::write(&garbage, "not xml at all").unwrap();
+    assert!(bad(&mut s, json!({"path": garbage})), "unreadable XML is an error, not a panic");
+    assert!(bad(&mut s, json!({"path": garbage, "profile": "Nope"})));
+    assert!(bad(&mut s, json!({"path": garbage, "profile": 3})));
+    let _ = std::fs::remove_file(garbage);
+}

@@ -6411,3 +6411,11 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+	CLF profile…	Perfil CLF…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Comprobar un archivo CLF con los perfiles de emisión SMPTE ST 2136-10
+	Check CLF profile	Comprobar perfil CLF
+	The profile the file declares	El perfil que declara el archivo
+	Broadcast profile	Perfil de emisión
+	{path}: conforms to {profile}	{path}: cumple el perfil {profile}
+	{path}: does not conform to {profile}	{path}: no cumple el perfil {profile}
+	{path}: names no broadcast profile and does not conform	{path}: no indica ningún perfil de emisión y no cumple
