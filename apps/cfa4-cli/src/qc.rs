@@ -38,7 +38,11 @@ fn profile(arg: Option<&str>) -> Result<QcProfile, String> {
         return Ok(p);
     }
     let ids: Vec<&str> = cfa4_qc::profile::BUILTIN.iter().map(|(id, _)| *id).collect();
-    Err(format!("unknown QC profile `{}` (built-in: {}; your own: `qc profiles list`; or a .toml file)", arg.chars().take(64).collect::<String>(), ids.join(", ")))
+    Err(format!(
+        "unknown QC profile `{}` (built-in: {}; your own: `qc profiles list`; or a .toml file)",
+        arg.chars().take(64).collect::<String>(),
+        ids.join(", ")
+    ))
 }
 
 fn profile_row(p: &QcProfile, source: &str) -> serde_json::Value {
@@ -49,11 +53,8 @@ fn profile_row(p: &QcProfile, source: &str) -> serde_json::Value {
 pub fn profiles(sub: Option<&str>, arg: Option<&str>) -> Result<serde_json::Value, String> {
     match sub {
         Some("list") => {
-            let mut rows: Vec<serde_json::Value> = cfa4_qc::profile::BUILTIN
-                .iter()
-                .filter_map(|(id, _)| QcProfile::builtin(id).ok())
-                .map(|p| profile_row(&p, "builtin"))
-                .collect();
+            let mut rows: Vec<serde_json::Value> =
+                cfa4_qc::profile::BUILTIN.iter().filter_map(|(id, _)| QcProfile::builtin(id).ok()).map(|p| profile_row(&p, "builtin")).collect();
             let mut unusable = Vec::new();
             if let Some(dir) = cfa4_qc::userdir::user_dir() {
                 for (id, r) in cfa4_qc::userdir::list(&dir) {
@@ -77,7 +78,9 @@ pub fn profiles(sub: Option<&str>, arg: Option<&str>) -> Result<serde_json::Valu
             let text = std::fs::read_to_string(a).map_err(|e| format!("{a}: {e}"))?;
             let p = QcProfile::from_toml(&text).map_err(|e| format!("{a}: {e}"))?;
             let saveable = cfa4_qc::userdir::check_user_id(&p.id).err().map(|e| e.to_string());
-            Ok(serde_json::json!({"valid": true, "id": p.id, "version": p.version, "sha256": p.sha256, "saveable": saveable.is_none(), "saveProblem": saveable}))
+            Ok(
+                serde_json::json!({"valid": true, "id": p.id, "version": p.version, "sha256": p.sha256, "saveable": saveable.is_none(), "saveProblem": saveable}),
+            )
         }
         _ => Err("profiles list | show <id|file.toml> | check <file.toml>".into()),
     }
