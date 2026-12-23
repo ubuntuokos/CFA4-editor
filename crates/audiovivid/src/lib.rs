@@ -5,7 +5,9 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 mod error;
+mod grouping;
 mod header;
+mod imdct;
 mod nn;
 mod nn_tables;
 mod quant;
@@ -14,7 +16,9 @@ mod spectrum;
 mod tables;
 
 pub use error::{Error, Result};
+pub use grouping::{GroupInfo, inverse_grouping, parse_group_bits};
 pub use header::{AATF_SYNCWORD, AasfHeader, AatfHeader, CodecId, CodingProfile, Layout, NnType, StreamHeader, parse_aasf_header, parse_aatf_header};
+pub use imdct::{Synthesis, WindowType, frame_window};
 pub use nn::{base_network, context_network};
 pub use quant::{QcSideInfo, base_table_index, feature_scale, feature_scale_lc, nf_param, parse_qc_bits};
 pub use range::RangeDecoder;

@@ -21,6 +21,11 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   B.23: transposed convolutions and IGDN) and `decode_channel()` which turns a channel's coded bytes into 1024
   MDCT coefficients (basic configuration, `numGroups == 1`). The code tables B.1 to B.23 are extracted from the
   standard by `scripts/audiovivid/extract_tables.py` (`src/nn_tables.rs` is generated, not edited).
+- Stage 3a: `DecodeGroupBits()` and spectrum inverse grouping (7.4), and the inverse MDCT with the long, short,
+  cut-in and cut-out windows and overlap-add (7.12); the window sequence long, cut-in, short, cut-out, long
+  reconstructs a test signal (test-only forward transform). Assumptions: interleave layout of a group (coefficient
+  major, transient group first); IMDCT normalisation `2 / M`, short blocks at sample 448 + 128 b of the 2048-sample
+  frame, hop 1024. The window shapes and the overlap rule are from the standard.
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
