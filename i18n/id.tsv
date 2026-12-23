@@ -6355,3 +6355,6 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Pause	Jeda
+	Resume	Lanjutkan
+	{pct} %  Paused	{pct} %  Dijeda

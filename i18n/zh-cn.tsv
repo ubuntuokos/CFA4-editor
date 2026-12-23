@@ -6346,3 +6346,6 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Pause	暂停
+	Resume	继续
+	{pct} %  Paused	{pct} %  已暂停

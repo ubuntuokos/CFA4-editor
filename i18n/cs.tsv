@@ -6347,3 +6347,6 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	Pause	Pozastavit
+	Resume	Pokračovat
+	{pct} %  Paused	{pct} %  Pozastaveno

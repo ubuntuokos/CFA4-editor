@@ -6356,3 +6356,6 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Pause	一時停止
+	Resume	再開
+	{pct} %  Paused	{pct} %  一時停止中

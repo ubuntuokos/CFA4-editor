@@ -6346,3 +6346,6 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Pause	暫停
+	Resume	繼續
+	{pct} %  Paused	{pct} %  已暫停

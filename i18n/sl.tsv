@@ -6350,3 +6350,6 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Pause	Začasno ustavi
+	Resume	Nadaljuj
+	{pct} %  Paused	{pct} %  Začasno ustavljeno

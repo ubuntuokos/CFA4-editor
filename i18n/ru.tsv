@@ -6330,3 +6330,6 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Pause	Приостановить
+	Resume	Продолжить
+	{pct} %  Paused	{pct} %  Приостановлено

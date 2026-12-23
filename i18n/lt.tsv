@@ -6350,3 +6350,6 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Pause	Pristabdyti
+	Resume	Tęsti
+	{pct} %  Paused	{pct} %  Pristabdyta

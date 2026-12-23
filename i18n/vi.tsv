@@ -6347,3 +6347,6 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Pause	Tạm dừng
+	Resume	Tiếp tục
+	{pct} %  Paused	{pct} %  Đã tạm dừng

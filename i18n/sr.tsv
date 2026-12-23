@@ -6347,3 +6347,6 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	Pause	Паузирај
+	Resume	Настави
+	{pct} %  Paused	{pct} %  Паузирано

@@ -6349,3 +6349,6 @@ export.summary	Low	niska
 	Tip	Savjet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trokuta, putanja {route}
 	{n} plans	{n} planova
+	Pause	Pauziraj
+	Resume	Nastavi
+	{pct} %  Paused	{pct} %  Pauzirano

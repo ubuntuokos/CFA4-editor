@@ -6354,3 +6354,6 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	Pause	Pausar
+	Resume	Reanudar
+	{pct} %  Paused	{pct} %  En pausa

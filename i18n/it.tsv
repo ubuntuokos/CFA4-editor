@@ -6347,3 +6347,6 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+	Pause	Metti in pausa
+	Resume	Riprendi
+	{pct} %  Paused	{pct} %  In pausa
