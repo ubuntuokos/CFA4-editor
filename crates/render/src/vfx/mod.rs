@@ -14,6 +14,7 @@
 pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
+pub mod brown_conrady;
 mod color;
 pub(crate) mod color_looks;
 mod denoise;

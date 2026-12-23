@@ -6581,3 +6581,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Brown-Conrady	Brown–Conrady
+	Undistort	Torzítás megszüntetése
+	Radial K1	Radiális K1
+	Radial K2	Radiális K2
+	Radial K3	Radiális K3
+	Tangential P1	Tangenciális P1
+	Tangential P2	Tangenciális P2
+	Focal Length (px, 0 = frame width)	Fókusztávolság (px, 0 = képszélesség)
+	Principal Point	Főpont
