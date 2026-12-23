@@ -71,6 +71,7 @@ pub mod live;
 pub mod ltc_read;
 mod marker_export;
 pub mod marker_exports;
+pub mod youtube_chapters;
 pub mod masks;
 pub mod media_browser;
 pub mod media_index;
@@ -1803,6 +1804,8 @@ mod linked_trim_tests;
 mod locked_clip_edits_tests;
 #[cfg(test)]
 mod marker_exports_tests;
+#[cfg(test)]
+mod youtube_chapters_tests;
 #[cfg(test)]
 pub(crate) mod masks_tests;
 #[cfg(test)]
