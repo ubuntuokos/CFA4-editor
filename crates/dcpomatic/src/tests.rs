@@ -593,3 +593,16 @@ fn the_language_patch_keeps_closed_caption_tracks_and_permissions() {
         "<Metadata><AudioLanguage>hu-HU</AudioLanguage><NameLanguage>hu-HU</NameLanguage><Encrypted>1</Encrypted></Metadata>"
     );
 }
+
+#[test]
+fn a_package_without_the_private_folder_is_not_called_damaged() {
+    // CFA4-DCPOMATIC-002 K5 (D6): tar, AppImage and Flatpak have no /usr/lib/cfa4/dcpomatic at all
+    let folder = std::env::temp_dir().join(format!("cfa4-dcpom-pkg-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    assert!(Dcpomatic::not_in_this_package_for(None, &folder));
+    assert!(Dcpomatic::not_in_this_package_for(Some("".into()), &folder), "an empty override is no override");
+    assert!(!Dcpomatic::not_in_this_package_for(Some("/opt/build/bin".into()), &folder), "development build: say what is missing");
+    std::fs::create_dir_all(&folder).unwrap();
+    assert!(!Dcpomatic::not_in_this_package_for(None, &folder), "the .deb folder is there: missing or damaged tools");
+    std::fs::remove_dir_all(&folder).unwrap();
+}

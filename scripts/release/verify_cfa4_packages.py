@@ -63,6 +63,80 @@ DCPOMATIC_REQUIRED = (
 )
 
 
+# The GPL source of that DCP-o-matic (stage-dcpomatic.sh --source-out), released and checksummed next
+# to the packages (CFA4-DCPOMATIC-002 K5, N6). Its release and its pinned commits come from
+# scripts/dev/build-dcpomatic.sh, the one place they are pinned.
+DCPOMATIC_BUILD_SCRIPT = "scripts/dev/build-dcpomatic.sh"
+DCPOMATIC_PIN = re.compile(r"^ *fetch ([a-z0-9_-]+) (\S+) ([0-9a-f]{40})\b", re.MULTILINE)
+DCPOMATIC_SOURCE_SCRIPTS = ("build-dcpomatic.sh", "stage-dcpomatic.sh")
+DCPOMATIC_BUILDINFO_MAX = 1 << 20
+
+
+def dcpomatic_version(root: Path = ROOT) -> str:
+    text = (root / DCPOMATIC_BUILD_SCRIPT).read_text(encoding="utf-8")
+    match = re.search(r"^DCPOMATIC_VERSION=([0-9]+\.[0-9]+\.[0-9]+)$", text, re.MULTILINE)
+    if match is None:
+        raise AuditError(f"no DCPOMATIC_VERSION in {DCPOMATIC_BUILD_SCRIPT}")
+    return match.group(1)
+
+
+def dcpomatic_pins(root: Path = ROOT) -> dict[str, tuple[str, str]]:
+    """component -> (commit, url), as build-dcpomatic.sh fetches them."""
+    pins = {name: (commit, url) for name, url, commit in
+            DCPOMATIC_PIN.findall((root / DCPOMATIC_BUILD_SCRIPT).read_text(encoding="utf-8"))}
+    if "dcpomatic" not in pins or "libdcp" not in pins:
+        raise AuditError(f"could not read the pinned DCP-o-matic sources from {DCPOMATIC_BUILD_SCRIPT}")
+    return pins
+
+
+def dcpomatic_source_name(version: str, root: Path = ROOT) -> str:
+    return f"cfa4-{version}-dcpomatic-{dcpomatic_version(root)}-source.tar.gz"
+
+
+def verify_dcpomatic_source(path: Path, root: Path = ROOT) -> None:
+    """The source tarball holds every pinned component in its own folder, the two scripts that built
+    and staged it (the ones of this checkout), and a BUILDINFO naming exactly the pinned commits."""
+    release = dcpomatic_version(root)
+    pins = dcpomatic_pins(root)
+    top = f"dcpomatic-{release}-cfa4-source"
+    with tarfile.open(path, "r:gz") as archive:
+        files: dict[str, tarfile.TarInfo] = {}
+        folders: set[str] = set()
+        for member in archive.getmembers():
+            parts = Path(member.name).parts
+            if not parts or parts[0] != top or ".." in parts or member.name.startswith("/"):
+                raise AuditError(f"unsafe or unrelated member in the DCP-o-matic source: {member.name}")
+            if len(parts) > 1:
+                folders.add(parts[1])
+            if member.isfile():
+                files["/".join(parts[1:])] = member
+
+        def read(name: str) -> bytes:
+            member = files.get(name)
+            if member is None or member.size > DCPOMATIC_BUILDINFO_MAX:
+                raise AuditError(f"the DCP-o-matic source lacks {name} (or it is too large)")
+            stream = archive.extractfile(member)
+            if stream is None:
+                raise AuditError(f"cannot read {name} in the DCP-o-matic source")
+            return stream.read(DCPOMATIC_BUILDINFO_MAX)
+
+        missing = sorted(name for name in pins if name not in folders)
+        if missing:
+            raise AuditError(f"the DCP-o-matic source lacks the pinned components {missing}")
+        here_scripts = (root / DCPOMATIC_BUILD_SCRIPT, root / "packaging/linux/stage-dcpomatic.sh")
+        for script, here in zip(DCPOMATIC_SOURCE_SCRIPTS, here_scripts, strict=True):
+            if read(script) != here.read_bytes():
+                raise AuditError(f"the DCP-o-matic source's {script} is not this checkout's")
+        listed: dict[str, str] = {}
+        for line in read("BUILDINFO").decode("utf-8", "replace").splitlines():
+            fields = line.split()
+            if len(fields) == 3 and re.fullmatch(r"[0-9a-f]{40}", fields[1]):
+                listed[fields[0]] = fields[1]
+        wanted = {name: commit for name, (commit, _) in pins.items()}
+        if listed != wanted:
+            raise AuditError(f"the DCP-o-matic source's BUILDINFO commits differ from the pins: {listed}")
+
+
 def package_docs(root: Path = ROOT) -> tuple[str, ...]:
     """The licence/attribution files every package carries in share/doc/cfa4
     (scripts/ci/check-package-docs.sh, the same list)."""
@@ -520,7 +594,9 @@ def verify_appimage(path: Path) -> None:
 
 def verify_package_set(dist: Path, version: str) -> dict:
     names = expected_names(version)
-    hashes = verify_checksums(dist, names)
+    source = dcpomatic_source_name(version)
+    hashes = verify_checksums(dist, (*names, source))
+    verify_dcpomatic_source(dist / source)
     prefix = f"cfa4-{version}-linux-x86_64"
     verify_deb(dist / f"{prefix}.deb", version)
     verify_appimage(dist / f"{prefix}.AppImage")
@@ -539,6 +615,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
         "status": "PASS_PACKAGE_STRUCTURE_NOT_RUNTIME",
         "files": [{"name": name, "bytes": (dist / name).stat().st_size, "sha256": hashes[name]}
                   for name in names],
+        "sources": [{"name": source, "bytes": (dist / source).stat().st_size, "sha256": hashes[source]}],
         "limitations": ["Flatpak ref/runtime not inspected",
                         "AppImage contents listed, its runtime not executed",
                         "no clean-install, distribution or license approval"],

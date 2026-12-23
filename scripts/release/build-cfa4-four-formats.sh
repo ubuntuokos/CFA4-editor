@@ -21,7 +21,12 @@ artifacts=(
 for artifact in "${artifacts[@]}"; do
   [[ -s "$artifact" ]] || { echo "error: missing or empty CFA4 package $artifact" >&2; exit 1; }
 done
-(cd "$DIST" && sha256sum "${artifacts[@]##*/}" > SHA256SUMS)
+# The .deb carries DCP-o-matic (GPL-2.0-or-later, plan CFA4-DCPOMATIC-001 D9): its exact source
+# (stage-dcpomatic.sh --source-out) is released next to it and checksummed with the packages
+# (CFA4-DCPOMATIC-002 K5, N6). No source, no release.
+DCPOMATIC_SOURCE="$DIST/cfa4-$VERSION-dcpomatic-$(bash "$ROOT/packaging/linux/dcpomatic-version.sh")-source.tar.gz"
+[[ -s "$DCPOMATIC_SOURCE" ]] || { echo "error: the .deb carries DCP-o-matic but its source $DCPOMATIC_SOURCE is missing" >&2; exit 1; }
+(cd "$DIST" && sha256sum "${artifacts[@]##*/}" "${DCPOMATIC_SOURCE##*/}" > SHA256SUMS)
 python3 "$ROOT/scripts/release/verify_cfa4_packages.py" --dist "$DIST" --version "$VERSION"
-echo "Four CFA4 locally verified packages and SHA256SUMS created in $DIST"
+echo "Four CFA4 locally verified packages, the DCP-o-matic source and SHA256SUMS created in $DIST"
 echo "RELEASE HOLD: no redistribution or public GitHub release is authorized."
