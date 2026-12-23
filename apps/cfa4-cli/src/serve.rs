@@ -1162,6 +1162,30 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
         },
+        "viewport3d.message" => match crate::serve_viewport3d::message(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "viewport3d.restart" => match crate::serve_viewport3d::restart() {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "viewport3d.render" => match crate::serve_viewport3d::render(s, &params) {
+            Ok((mut meta, bytes)) => match params.get("shm").and_then(Value::as_str) {
+                Some(ring) => match crate::serve_shm::put(ring, &bytes) {
+                    Ok(shm) => {
+                        meta["shm"] = shm;
+                        Reply::ok(id, meta)
+                    }
+                    Err(e) => {
+                        meta["shmError"] = json!(e);
+                        Reply::with_binary(id, meta, bytes)
+                    }
+                },
+                None => Reply::with_binary(id, meta, bytes),
+            },
+            Err(e) => Reply::err(id, e),
+        },
         "app.quit" => return None,
         other => Reply::err(id, format!("unknown method `{other}`")),
     };

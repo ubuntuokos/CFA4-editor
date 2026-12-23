@@ -59,6 +59,7 @@ mod serve_system;
 mod serve_tcsync;
 mod serve_text;
 mod serve_tts;
+mod serve_viewport3d;
 mod settings_cmd;
 mod studio_feeds;
 

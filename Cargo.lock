@@ -2304,6 +2304,7 @@ dependencies = [
  "cfa4-frame",
  "cfa4-geom",
  "cfa4-media",
+ "cfa4-model3d",
  "cfa4-project",
  "cfa4-render",
  "cfa4-time",
