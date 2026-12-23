@@ -26,10 +26,16 @@ pub fn register() {
     cfa4_export::register_format_probe(Format::Vvc, available);
 }
 
-/// Whether the linked FFmpeg has `libvvenc` and the backend is not switched off.
-pub fn available() -> bool {
+/// Whether the linked FFmpeg has the `libvvenc` encoder.
+pub fn has_libvvenc() -> bool {
     static HAS: OnceLock<bool> = OnceLock::new();
-    crate::enabled() && *HAS.get_or_init(|| crate::backend::has_encoder(crate::vvenc::ENCODER))
+    *HAS.get_or_init(|| crate::backend::has_encoder(crate::vvenc::ENCODER))
+}
+
+/// Whether the router allows H.266 export, the backend is not switched off and the linked FFmpeg
+/// has `libvvenc`.
+pub fn available() -> bool {
+    crate::enabled() && crate::amf::routing_table().is_some_and(crate::route::vvc_routed_in) && has_libvvenc()
 }
 
 fn preset(s: VvcSpeed) -> Preset {
