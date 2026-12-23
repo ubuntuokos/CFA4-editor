@@ -1033,6 +1033,7 @@
 	Size	大小
 	Corner Radius	圆角半径
 	Polygon Sides	多边形边数
+	Trim Path	修剪路径
 	Fill	填充
 	Stroke	描边
 	Stroke 2	描边 2

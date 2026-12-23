@@ -1056,6 +1056,7 @@
 	Size	サイズ
 	Corner Radius	角丸の半径
 	Polygon Sides	多角形の辺の数
+	Trim Path	パスのトリミング
 	Fill	塗り
 	Stroke	線
 	Stroke 2	線 2

@@ -823,6 +823,14 @@ class GraphicEditor(QWidget):
             self.point(tr("Size"), "size")
             self.number(tr("Corner Radius"), "corner_radius", 0.5, 0, 10_000, 0, "")
             self.number(tr("Polygon Sides"), "sides", 0.05, 3, 64, 0, "")
+            # D-3b: trim path on the closed outline (drawn as a line of the given width)
+            row = self._row("")
+            self.check(row, "trim", tr("Trim Path"))
+            row.addStretch(1)
+            self.number(tr("Start"), "trim_start", 0.5, 0, 100, 1, " %")
+            self.number(tr("End"), "trim_end", 0.5, 0, 100, 1, " %")
+            self.number(tr("Offset"), "trim_offset", 0.5, -1000, 1000, 1, " %")
+            self.number(tr("Width"), "trim_width", 0.5, 0, 10_000, 1, " px")
         if d.get("kind") == "media" and self._section("Media")[0]:
             self._media()
         if d.get("kind") == "group":

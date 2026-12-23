@@ -1062,6 +1062,7 @@
 	Size	Taille
 	Corner Radius	Rayon des angles
 	Polygon Sides	Côtés du polygone
+	Trim Path	Réduire les tracés
 	Fill	Remplissage
 	Stroke	Contour
 	Stroke 2	Contour 2
