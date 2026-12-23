@@ -31,6 +31,7 @@ pub mod shared;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
+pub mod vfx_graph;
 pub mod vtransition;
 
 use std::collections::BTreeMap;
@@ -1459,6 +1460,10 @@ pub struct Project {
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// VFX node graphs (editing data only, no evaluator); absent when the project has none.
+    /// Schema v23 (CFA4-VFX-001, VFX-2).
+    #[serde(default, skip_serializing_if = "vfx_graph::VfxGraphs::is_empty")]
+    pub vfx_graphs: vfx_graph::VfxGraphs,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1569,6 +1574,7 @@ impl Project {
             external: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            vfx_graphs: vfx_graph::VfxGraphs::default(),
         }
     }
 
@@ -1608,6 +1614,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.vfx_graphs.items.iter().for_each(|g| see(g.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {

@@ -57,6 +57,8 @@
 //! - **v22** (CFA4-THREEJS-PLAN-001 G2): scene core on `Project::scene3d` (cameras, lights, nodes,
 //!   Tick keyframes, viewport, stable UUIDs next to `u64` asset ids). The step fills missing asset
 //!   UUIDs; older builds would drop the new fields when saving.
+//! - **v23** (CFA4-VFX-001 VFX-2): VFX node graphs (`Project::vfx_graphs`, editing data only, no
+//!   evaluator). No-op step; older builds would drop them when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -79,7 +81,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -237,6 +239,10 @@ fn validate_loaded(mut loaded: Loaded) -> Result<Loaded, FormatError> {
     let dropped = loaded.project.scene3d.sanitize();
     if dropped > 0 {
         log::warn!("scene3d: dropped {dropped} entries above the limits");
+    }
+    let dropped = loaded.project.vfx_graphs.sanitize();
+    if dropped > 0 {
+        log::warn!("vfx_graphs: dropped {dropped} entries above the limits or not holding together");
     }
     let dropped = loaded.project.expressions.sanitize();
     if dropped > 0 {
@@ -469,6 +475,12 @@ fn v20_to_v21(mut doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v22 → v23: VFX node graphs (`Project::vfx_graphs`, CFA4-VFX-001 VFX-2). Nothing to convert:
+/// older files have none.
+fn v22_to_v23(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 /// v21 → v22: G2 scene core. Gives every 3D asset without a UUID a stable one derived from its
 /// `u64` id so a v19/v21 project keeps the same identifiers after save and reopen.
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
@@ -530,7 +542,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 22);
+        assert_eq!(SCHEMA_VERSION, 23);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -543,7 +555,7 @@ mod tests {
             "project": {"caption_tracks": [{"id": 1, "captions": [cue(1, 0, "Hello"), cue(2, 200, "<i>Bye</i>")]}]},
         });
         let migrated = migrate_with(MIGRATIONS, old.clone(), 20).unwrap();
-        assert_eq!(migrated["schema_version"], 22);
+        assert_eq!(migrated["schema_version"], 23);
         let cues = migrated["project"]["caption_tracks"][0]["captions"].as_array().unwrap();
         let mut seen = std::collections::HashSet::new();
         for (c, orig) in cues.iter().zip(old["project"]["caption_tracks"][0]["captions"].as_array().unwrap()) {

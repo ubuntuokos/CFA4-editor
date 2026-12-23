@@ -6765,3 +6765,12 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+	List VFX Graphs	VFXグラフの一覧
+	Add VFX Graph	VFXグラフを追加
+	Set VFX Graph	VFXグラフを設定
+	Remove VFX Graph	VFXグラフを削除
+	Add VFX Node	VFXノードを追加
+	Set VFX Node	VFXノードを設定
+	Remove VFX Node	VFXノードを削除
+	Add VFX Edge	VFXエッジを追加
+	Remove VFX Edge	VFXエッジを削除
