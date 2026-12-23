@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-23.1",
+  "checked": "2026-12-22",
+  "note": "Research catalog, not a support list. A missing proof is never PASS. No driver is installed or distributed by CFA4.",
+  "entries": [
+    {
+      "id": "libwacom",
+      "kind": "component",
+      "name": "libwacom",
+      "vendor": null,
+      "role": "device_database",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "check": "partial",
+        "evidence": "COPYING read: X11/MIT-style permission text, Red Hat copyright; exact SPDX id to be confirmed from the release tarball."
+      },
+      "ubuntuPackage": {
+        "name": "libwacom-bin",
+        "version": "2.18.0-1",
+        "release": "resolute",
+        "evidence": "packages.ubuntu.com, 2026-12-22"
+      },
+      "officialUrl": "https://github.com/linuxwacom/libwacom",
+      "redistribution": "never",
+      "state": "DOCUMENTED_COMPATIBLE",
+      "limitations": [
+        "Device and capability database, not a driver: it does not make a tablet work.",
+        "Presence in the database is not proof of pressure sensitivity in CFA4."
+      ],
+      "sources": [
+        {
+          "id": "S2",
+          "url": "https://github.com/linuxwacom/libwacom",
+          "checked": "2026-12-22",
+          "note": "Purpose read from the project page."
+        },
+        {
+          "id": "S5",
+          "url": "https://packages.ubuntu.com/search?keywords=libwacom&searchon=names&suite=all&section=all",
+          "checked": "2026-12-22",
+          "note": "resolute 2.18.0-1."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Role read from the project page: identification database."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "PARTIAL",
+          "evidence": "Licence text read (MIT-style); dependency not linked by CFA4, so no code is taken."
+        },
+        "R8.4": {
+          "status": "PARTIAL",
+          "evidence": "Package exists for Ubuntu 26.04 (resolute) amd64; not installed or run here."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "input-wacom",
+      "kind": "component",
+      "name": "input-wacom (linuxwacom)",
+      "vendor": null,
+      "role": "kernel_driver",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": "GPL-2.0",
+        "check": "partial",
+        "evidence": "Project page links GPL-2.0; -only vs -or-later not verified. Never copied into CFA4 (R3.2)."
+      },
+      "ubuntuPackage": null,
+      "officialUrl": "https://github.com/linuxwacom/input-wacom",
+      "redistribution": "never",
+      "state": "UNKNOWN",
+      "limitations": [
+        "Out-of-tree backport of the kernel Wacom driver; only for a proven missing support on a matching kernel.",
+        "Needs a separate owner decision before any use (kernel module)."
+      ],
+      "sources": [
+        {
+          "id": "S4",
+          "url": "https://github.com/linuxwacom/input-wacom",
+          "checked": "2026-12-22",
+          "note": "Project page: for newer devices, older systems or bug fixes."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Role read from the project page."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "PARTIAL",
+          "evidence": "GPL-2.0 per project page; CFA4 takes no code (R3.2)."
+        },
+        "R8.4": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "xf86-input-wacom",
+      "kind": "component",
+      "name": "xf86-input-wacom",
+      "vendor": null,
+      "role": "xorg_driver",
+      "sessions": [
+        "x11"
+      ],
+      "license": {
+        "spdx": null,
+        "check": "unverified",
+        "evidence": "Licence not stated on the project page; to be confirmed from the release tarball."
+      },
+      "ubuntuPackage": {
+        "name": "xserver-xorg-input-wacom",
+        "version": "1:1.2.3-1ubuntu2",
+        "release": "resolute",
+        "evidence": "packages.ubuntu.com (universe), 2026-12-22"
+      },
+      "officialUrl": "https://github.com/linuxwacom/xf86-input-wacom",
+      "redistribution": "never",
+      "state": "DOCUMENTED_COMPATIBLE",
+      "limitations": [
+        "X.Org input driver: relevant only in X11 sessions, not a Wayland solution."
+      ],
+      "sources": [
+        {
+          "id": "S3",
+          "url": "https://github.com/linuxwacom/xf86-input-wacom",
+          "checked": "2026-12-22",
+          "note": "X.Org driver for Wacom devices."
+        },
+        {
+          "id": "S5b",
+          "url": "https://packages.ubuntu.com/resolute/xserver-xorg-input-wacom",
+          "checked": "2026-12-22",
+          "note": "1:1.2.3-1ubuntu2 in universe."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Role read from the project page."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.4": {
+          "status": "PARTIAL",
+          "evidence": "Package exists for 26.04 (universe); X11 session behaviour not tested."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "digimend",
+      "kind": "component",
+      "name": "DIGImend kernel drivers",
+      "vendor": null,
+      "role": "kernel_driver",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": "GPL-2.0",
+        "check": "partial",
+        "evidence": "Repository COPYING page: GPL-2.0; -only vs -or-later not verified. Never copied into CFA4."
+      },
+      "ubuntuPackage": null,
+      "officialUrl": "https://github.com/DIGImend/digimend-kernel-drivers",
+      "redistribution": "never",
+      "state": "UNKNOWN",
+      "limitations": [
+        "Out-of-tree modules (hid-kye, hid-uclogic, hid-polostar, hid-viewsonic) via DKMS or package; needs a signed module under Secure Boot.",
+        "Targets non-Wacom tablets (Huion, KYE, UC-Logic, Waltop and rebrands); exact model support must be read from the project list per model.",
+        "Use the distribution driver first; an out-of-tree module is a separate maintenance decision."
+      ],
+      "sources": [
+        {
+          "id": "S6",
+          "url": "https://github.com/DIGImend/digimend-kernel-drivers",
+          "checked": "2026-12-22",
+          "note": "Page: needs kernel 3.5+, out-of-tree, Secure Boot note."
+        },
+        {
+          "id": "S6b",
+          "url": "https://digimend.github.io/",
+          "checked": "2026-12-22",
+          "note": "Targets Huion, KYE, UC-Logic, Waltop."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Scope read from the project pages."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "PARTIAL",
+          "evidence": "GPL-2.0 per repository page; no code taken."
+        },
+        "R8.4": {
+          "status": "NOT_RUN",
+          "evidence": "Kernel 6.x / Ubuntu 26.04 compatibility not verified."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "opentabletdriver",
+      "kind": "component",
+      "name": "OpenTabletDriver",
+      "vendor": null,
+      "role": "userspace_daemon",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": "LGPL-3.0",
+        "check": "partial",
+        "evidence": "Repository page: LGPL-3.0; exact SPDX variant not verified."
+      },
+      "ubuntuPackage": null,
+      "officialUrl": "https://opentabletdriver.net/Wiki/Install/Linux",
+      "redistribution": "never",
+      "state": "UNKNOWN",
+      "limitations": [
+        "Alternative user-space driver; may conflict with the vendor and kernel paths (Arch guide: unload hid_uclogic, hid_digimend_uclogic, wacom).",
+        "Needs a .NET runtime; mixing Microsoft dotnet repository packages can break libhostfxr.",
+        "Ubuntu/Debian install per its guide: a .deb from the release page (the project, not the Ubuntu archive)."
+      ],
+      "sources": [
+        {
+          "id": "S12",
+          "url": "https://github.com/OpenTabletDriver/OpenTabletDriver",
+          "checked": "2026-12-22",
+          "note": "Project page."
+        },
+        {
+          "id": "S14",
+          "url": "https://opentabletdriver.net/Wiki/Install/Linux",
+          "checked": "2026-12-22",
+          "note": "Install guide; latest release v0.6.8.1 (year not shown on the page)."
+        },
+        {
+          "id": "S13",
+          "url": "https://opentabletdriver.net/Tablets",
+          "checked": "2026-12-22",
+          "note": "Supported tablets list (per model, not read here)."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Role read from the project page."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "PARTIAL",
+          "evidence": "LGPL-3.0 per project page; no code taken."
+        },
+        "R8.4": {
+          "status": "NOT_RUN",
+          "evidence": "Ubuntu 26.04 and Wayland not tested."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "xppen-linux-driver",
+      "kind": "component",
+      "name": "XPPen Linux driver",
+      "vendor": "XPPen",
+      "role": "vendor_package",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": null,
+        "check": "unverified",
+        "evidence": "Vendor package; terms not read. Treated as closed, never redistributed (R3.4)."
+      },
+      "ubuntuPackage": null,
+      "officialUrl": "https://www.xp-pen.com/faq/how-to-install-xppen-linux-driver-on-ubuntu-64-bits.html",
+      "redistribution": "never",
+      "state": "UNKNOWN",
+      "limitations": [
+        "Vendor .deb installed with dpkg per the vendor guide (example file XP-PEN-Pentablet_3.0.5.201126-1.x86_64.deb); the guide names no Ubuntu release and does not mention Wayland.",
+        "Support for an exact model, revision, Wayland and Ubuntu 26.04 must be verified separately."
+      ],
+      "sources": [
+        {
+          "id": "S11",
+          "url": "https://www.xp-pen.com/faq/how-to-install-xppen-linux-driver-on-ubuntu-64-bits.html",
+          "checked": "2026-12-22",
+          "note": "Guide read 2026-12-22."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "PASS",
+          "evidence": "Role read from the vendor guide."
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "BLOCKER",
+          "evidence": "Terms unread: no recommendation can be made."
+        },
+        "R8.4": {
+          "status": "NOT_RUN",
+          "evidence": "No Ubuntu 26.04 or Wayland statement found."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "huion-linux-driver",
+      "kind": "component",
+      "name": "Huion Linux driver",
+      "vendor": "Huion",
+      "role": "vendor_package",
+      "sessions": [
+        "wayland",
+        "x11"
+      ],
+      "license": {
+        "spdx": null,
+        "check": "unverified",
+        "evidence": "Vendor package; the download page did not show the Linux file, version or terms. Treated as closed."
+      },
+      "ubuntuPackage": null,
+      "officialUrl": "https://www.huion.com/download/",
+      "redistribution": "never",
+      "state": "UNKNOWN",
+      "limitations": [
+        "The vendor download page did not render the Linux driver entry, so version, formats and Wayland status are unknown."
+      ],
+      "sources": [
+        {
+          "id": "S7",
+          "url": "https://www.huion.com/download/",
+          "checked": "2026-12-22",
+          "note": "Page read 2026-12-22; Linux entry not rendered."
+        }
+      ],
+      "r8": {
+        "R8.1": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.2": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.3": {
+          "status": "BLOCKER",
+          "evidence": "Terms and file unread: no recommendation can be made."
+        },
+        "R8.4": {
+          "status": "NOT_RUN",
+          "evidence": "No evidence found."
+        },
+        "R8.5": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.6": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        },
+        "R8.7": {
+          "status": "NOT_RUN",
+          "evidence": ""
+        }
+      },
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "No physical test has been run (D3 phase)."
+      }
+    },
+    {
+      "id": "wacom-intuos-cintiq",
+      "kind": "family",
+      "name": "Wacom Intuos and Cintiq families",
+      "vendor": "Wacom",
+      "models": [
+        "Intuos",
+        "Cintiq"
+      ],
+      "usb": {
+        "vid": null,
+        "pid": null,
+        "ambiguous": true
+      },
+      "connection": [],
+      "features": {
+        "pen": "unknown",
+        "pressure": "unknown",
+        "tilt": "unknown",
+        "rotation": "unknown",
+        "eraser": "unknown",
+        "buttons": "unknown",
+        "pad": "unknown",
+        "touch": "unknown",
+        "multiMonitor": "unknown"
+      },
+      "state": "UNKNOWN",
+      "researchNote": "Research priority. Model, revision and VID/PID unknown; no source read for a concrete model yet.",
+      "sources": [],
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "Research priority only, not a support list."
+      }
+    },
+    {
+      "id": "huion-inspiroy-kamvas",
+      "kind": "family",
+      "name": "Huion Inspiroy and Kamvas families",
+      "vendor": "Huion",
+      "models": [
+        "Inspiroy",
+        "Kamvas"
+      ],
+      "usb": {
+        "vid": null,
+        "pid": null,
+        "ambiguous": true
+      },
+      "connection": [],
+      "features": {
+        "pen": "unknown",
+        "pressure": "unknown",
+        "tilt": "unknown",
+        "rotation": "unknown",
+        "eraser": "unknown",
+        "buttons": "unknown",
+        "pad": "unknown",
+        "touch": "unknown",
+        "multiMonitor": "unknown"
+      },
+      "state": "UNKNOWN",
+      "researchNote": "Research priority. VID/PID and per-model support unknown.",
+      "sources": [],
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "Research priority only, not a support list."
+      }
+    },
+    {
+      "id": "xppen-deco-artist",
+      "kind": "family",
+      "name": "XPPen Deco and Artist families",
+      "vendor": "XPPen",
+      "models": [
+        "Deco",
+        "Artist"
+      ],
+      "usb": {
+        "vid": null,
+        "pid": null,
+        "ambiguous": true
+      },
+      "connection": [],
+      "features": {
+        "pen": "unknown",
+        "pressure": "unknown",
+        "tilt": "unknown",
+        "rotation": "unknown",
+        "eraser": "unknown",
+        "buttons": "unknown",
+        "pad": "unknown",
+        "touch": "unknown",
+        "multiMonitor": "unknown"
+      },
+      "state": "UNKNOWN",
+      "researchNote": "Research priority. VID/PID and per-model support unknown.",
+      "sources": [],
+      "physicalTest": {
+        "status": "NOT_RUN",
+        "note": "Research priority only, not a support list."
+      }
+    }
+  ]
+}
