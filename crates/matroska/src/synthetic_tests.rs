@@ -391,7 +391,10 @@ fn a_written_colour_element_reads_back_equal() {
 /// instead of writing the readable part as if it were all of it.
 #[test]
 fn a_colour_element_that_is_read_in_part_is_flagged() {
-    use crate::element_ids::{LUMINANCE_MAX, MASTERING_METADATA, RANGE};
+    use crate::element_ids::{
+        LUMINANCE_MAX, LUMINANCE_MIN, MASTERING_METADATA, PRIMARY_B_X, PRIMARY_B_Y, PRIMARY_G_X, PRIMARY_G_Y, PRIMARY_R_X, PRIMARY_R_Y, RANGE, WHITE_POINT_X,
+        WHITE_POINT_Y,
+    };
     // a damaged child header after a good Range
     let c = crate::meta::parse_colour(&[0x55, 0xB9, 0x81, 0x01, 0x00]);
     assert_eq!(c.range, Some(1));
@@ -414,6 +417,16 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     let mut repeated = Vec::new();
     el(&mut repeated, MASTERING_METADATA, &rep);
     assert!(crate::meta::parse_colour(&repeated).lossy);
+    // a Range that promises two bytes and holds one was cut short
+    assert!(crate::meta::parse_colour(&[0x55, 0xB9, 0x82, 0x01]).lossy);
+    // all ten mastering fields present, but each a one byte "float": every value would read 0.0
+    let mut bad = Vec::new();
+    for id in [PRIMARY_R_X, PRIMARY_R_Y, PRIMARY_G_X, PRIMARY_G_Y, PRIMARY_B_X, PRIMARY_B_Y, WHITE_POINT_X, WHITE_POINT_Y, LUMINANCE_MAX, LUMINANCE_MIN] {
+        el(&mut bad, id, &[1]);
+    }
+    let mut odd = Vec::new();
+    el(&mut odd, MASTERING_METADATA, &bad);
+    assert!(crate::meta::parse_colour(&odd).lossy);
 }
 
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream

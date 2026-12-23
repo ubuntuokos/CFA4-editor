@@ -16,7 +16,7 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::atomic::Ordering;
 
-use cfa4_matroska::{Codec as MkvCodec, Demuxer, LacingMode, MkvFile, MkvWriter, MuxOptions, Packet, ReadSeekSource, Track, TrackKind, TrackSpec};
+use cfa4_matroska::{Codec as MkvCodec, Demuxer, LacingMode, MkvFile, MkvWriter, MuxOptions, Packet, ReadSeekSource, Track, TrackKind, TrackSpec, VideoInfo};
 
 use super::strict::{CANCEL_EVERY, MAX_SAMPLE_BYTES, io, stamp};
 use super::{CopiedTrack, CopyContainer, CopyError, CopyErrorCode as Code, CopyReport, SkippedTrack, StrictCopyRequest, StrictValidation};
@@ -98,6 +98,36 @@ pub(super) fn video_key(
     )
 }
 
+/// Video properties the writer cannot carry, named for the refusal message.
+pub(super) fn video_extras(v: &VideoInfo) -> Vec<&'static str> {
+    let mut extras = Vec::new();
+    if v.display_width.is_some() || v.display_height.is_some() {
+        extras.push("display size");
+    }
+    if v.display_unit != 0 {
+        extras.push("display unit");
+    }
+    if v.crop != (0, 0, 0, 0) {
+        extras.push("crop");
+    }
+    if v.stereo_mode.is_some() {
+        extras.push("stereo mode");
+    }
+    if v.alpha_mode != 0 {
+        extras.push("alpha");
+    }
+    if v.colour_space.is_some() {
+        extras.push("colour space");
+    }
+    if v.colour.as_ref().is_some_and(|c| c.lossy) {
+        extras.push("colour data the parser could not read completely");
+    }
+    if v.projection.is_some() {
+        extras.push("projection");
+    }
+    extras
+}
+
 /// Copy preconditions of one source track: a codec of the first round, and nothing the writer
 /// would silently drop.
 fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
@@ -119,28 +149,7 @@ fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
         return Err(CopyError::new(Code::ContainerUnsupported, format!("track {t} has no samples")));
     }
     if let Some(v) = &tr.video {
-        let mut extras = Vec::new();
-        if v.display_width.is_some() || v.display_height.is_some() {
-            extras.push("display size");
-        }
-        if v.crop != (0, 0, 0, 0) {
-            extras.push("crop");
-        }
-        if v.stereo_mode.is_some() {
-            extras.push("stereo mode");
-        }
-        if v.alpha_mode != 0 {
-            extras.push("alpha");
-        }
-        if v.colour_space.is_some() {
-            extras.push("colour space");
-        }
-        if v.colour.as_ref().is_some_and(|c| c.lossy) {
-            extras.push("colour data the parser could not read completely");
-        }
-        if v.projection.is_some() {
-            extras.push("projection");
-        }
+        let extras = video_extras(v);
         if !extras.is_empty() {
             return Err(unsupported(t, &format!("video properties ({})", extras.join(", "))));
         }

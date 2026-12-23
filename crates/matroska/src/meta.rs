@@ -340,6 +340,8 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     let mut c = Colour::default();
     let mut children = Children::new(d);
     for e in children.by_ref() {
+        // a child that claims more bytes than the parent holds was cut short
+        c.lossy |= e.truncated;
         let v = || Some(uint(e.data));
         match e.id {
             MATRIX_COEFFICIENTS => c.matrix_coefficients = v(),
@@ -363,6 +365,8 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 let mut inner = Children::new(e.data);
                 for x in inner.by_ref() {
                     let f = float(x.data);
+                    // only the 0, 4 and 8 byte forms are floats; any other size reads as 0.0
+                    repeated |= x.truncated || !matches!(x.data.len(), 0 | 4 | 8);
                     let bit: u16 = match x.id {
                         PRIMARY_R_X => {
                             m.primaries[0].0 = f;

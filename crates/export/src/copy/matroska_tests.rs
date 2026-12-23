@@ -341,3 +341,15 @@ fn the_validator_key_of_a_video_track_sees_every_display_property() {
         assert_ne!(video_key(&base), video_key(c), "{c:?}");
     }
 }
+
+/// A non-zero `DisplayUnit` is refused in the preflight (the writer does not write it, so the copy
+/// would otherwise fail late, in the validator, with the wrong code).
+#[test]
+fn a_display_unit_the_writer_cannot_carry_is_refused_up_front() {
+    use super::matroska::video_extras;
+    use cfa4_matroska::VideoInfo;
+    let base = VideoInfo { pixel_width: 64, pixel_height: 48, ..Default::default() };
+    assert!(video_extras(&base).is_empty());
+    let unit = VideoInfo { display_unit: 3, ..base };
+    assert_eq!(video_extras(&unit), vec!["display unit"]);
+}
