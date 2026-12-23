@@ -6542,3 +6542,12 @@ export.summary	Low	niska
 	Make KDM with DCP-o-matic…	Utwórz KDM z DCP-o-matic…
 # CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
 	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic jest dostępny tylko w pakiecie .deb CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Podłączone urządzenia
+	What to do	Co zrobić
+	Device access	Dostęp do urządzeń
+	Deck access (udev rule)	Dostęp do decków (reguła udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Urządzenia, które CFA4 teraz odczytuje. Urządzenie, które nie działa, pokazuje, co się stało i co zrobić.
+	The device list could not be read: {error}	Nie udało się odczytać listy urządzeń: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Reguła udev, która pozwala otwierać decki AJAZZ / MiraBox bez roota. Pakiet .deb już ją instaluje; w przypadku AppImage lub tarballa zainstaluj ją tutaj. Plan… pokazuje dokładny plik.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Reguły nie można zainstalować z tej kompilacji. Skopiuj 71-cfa4-deck-adapters.rules z archiwum CFA4 (packaging/linux) do /etc/udev/rules.d/ na hoście, przeładuj udev i podłącz urządzenie ponownie.
