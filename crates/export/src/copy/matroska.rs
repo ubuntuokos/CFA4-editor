@@ -390,6 +390,12 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
     if let Some(w) = b.file().warnings.first() {
         return Err(fail(format!("the output is damaged or not clean: {w}")));
     }
+    // the output is an arbitrary existing file: bound its sample sizes before any payload is read
+    for (k, tr) in b.file().tracks.iter().enumerate() {
+        if tr.samples.iter().any(|x| x.size > MAX_SAMPLE_BYTES) {
+            return Err(fail(format!("the output's track {k} holds a frame over {MAX_SAMPLE_BYTES} bytes")));
+        }
+    }
     if b.file().tracks.len() != tracks.len() {
         return Err(fail(format!("the output has {} tracks, {} were copied", b.file().tracks.len(), tracks.len())));
     }
@@ -409,6 +415,7 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
             && x.default == y.default
             && x.forced == y.forced
             && y.encodings.is_empty()
+            && y.samples.iter().all(|x| !x.has_additions)
             && x.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
                 == y.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
             && x.audio == y.audio

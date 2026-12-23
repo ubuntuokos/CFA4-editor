@@ -254,3 +254,44 @@ def test_real_engine_copy_and_verify(app: Any, tmp_path: Path) -> None:
         assert (tmp_path / "o.ts").is_file()
     finally:
         engine.stop()
+
+
+class DeferredEngine(FakeEngine):
+    """Holds back the answers to `export.analyze` calls that carry `tracks` (a slow engine)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.held: list[tuple[dict[str, Any], Any]] = []
+
+    def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+        if command == "export.analyze" and params and "tracks" in params:
+            self.calls.append((command, params))
+            self.held.append((params, on_reply))
+            return 0
+        return super().execute(command, params, on_reply, on_error)
+
+
+def test_a_late_target_answer_for_an_old_selection_is_ignored(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = DeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/clip.mp4")
+    d.run_analyze()
+    assert d.selected_tracks() == [0, 1]
+    first = d.tracks.item(1)
+    assert first is not None
+    first.setCheckState(QtCore.Qt.CheckState.Unchecked)  # asks for tracks [0]
+    first.setCheckState(QtCore.Qt.CheckState.Checked)  # asks for tracks [0, 1]
+    held = w.engine.held
+    assert [p["tracks"] for p, _ in held] == [[0], [0, 1]]
+    open_everything = {"targets": [{"guarantee": "bit-exact", "container": c, "allowed": True} for c in ("mp4", "mov", "mkv", "webm", "ts", "m2ts")]}
+    held[0][1](open_everything, None)  # the answer for the old selection arrives late
+    model = d.container.model()
+    enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
+    assert enabled["webm"] is False, "the stale matrix must not be applied"
+    held[1][1](open_everything, None)  # the answer for the current selection
+    enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
+    assert enabled["webm"] is True
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)

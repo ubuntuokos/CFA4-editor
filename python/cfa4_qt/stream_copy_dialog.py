@@ -356,14 +356,20 @@ class StreamCopyDialog(QDialog):
             self._targets_stale = True  # asked again when the copy finishes
             return
 
+        asked = (self.source_params(), self.selected_tracks())
+
         def got(result: Any, _blob: bytes | None) -> None:
-            if isinstance(result, dict) and self._analysis is not None:
-                self._analysis = {**self._analysis, "targets": result.get("targets")}
-                self._targets_changed()
+            # a late answer must describe the source and selection as they are now
+            if not isinstance(result, dict) or self._analysis is None:
+                return
+            if (self.source_params(), self.selected_tracks()) != asked:
+                return
+            self._analysis = {**self._analysis, "targets": result.get("targets")}
+            self._targets_changed()
 
         self.engine.execute(
             "export.analyze",
-            {"scope": "copy", **self.source_params(), "tracks": self.selected_tracks()},
+            {"scope": "copy", **asked[0], "tracks": asked[1]},
             on_reply=got,
             on_error=self._failed,
         )

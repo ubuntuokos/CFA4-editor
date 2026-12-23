@@ -136,6 +136,9 @@ struct Io<'a, S: ByteSource + ?Sized> {
     src: &'a S,
     len: u64,
     cache: &'a mut Cache,
+    /// Blocks of a known track that were dropped (damaged or too-large lace header); the cluster
+    /// scan turns them into parser warnings, so a strict copy can refuse the file.
+    lost: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -165,7 +168,7 @@ impl Hdr {
 impl<'a, S: ByteSource + ?Sized> Io<'a, S> {
     fn new(src: &'a S, cache: &'a mut Cache) -> Self {
         let len = src.len();
-        Self { src, len, cache }
+        Self { src, len, cache, lost: Vec::new() }
     }
 
     /// Up to `n` (≤ WIN) bytes at `pos` (fewer at EOF).
@@ -360,7 +363,11 @@ fn parse_block<S: ByteSource + ?Sized>(
         let head = io.read_vec(data_start + hdr, total.min(MAX_LACE_HEADER))?;
         match ebml::parse_lacing_prefix(lacing, &head, total as usize) {
             Ok(f) => f.into_iter().map(|(o, l)| (data_start + hdr + o as u64, l as u32)).collect(),
-            Err(_) => return Ok(None),
+            Err(e) => {
+                let why = if total > MAX_LACE_HEADER { " (or its lace header is over the 1 MiB read limit)" } else { "" };
+                io.lost.push(format!("block at {data_start} of track {} dropped: damaged lacing{why}: {e}", track + 1));
+                return Ok(None);
+            }
         }
     };
     Ok(Some((track, rel, flags, frames)))
@@ -551,6 +558,7 @@ fn scan_cluster<S: ByteSource + ?Sized>(
                 if let Some(b) = parse_block_elem(io, &c, ce, ts, &lookup)? {
                     blocks.push(b);
                 }
+                warnings.append(&mut io.lost);
             }
             _ => {}
         }

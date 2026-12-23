@@ -265,3 +265,37 @@ fn opening_a_file_does_not_read_a_laced_block_whole() {
     assert_eq!(t.samples[0].size as usize, LACED / 2);
     assert_eq!(t.samples[1].size as usize, LACED / 2);
 }
+
+/// A block of a known track whose lacing cannot be read is reported as a parser warning, not
+/// dropped without a trace (a strict copy refuses a file with warnings).
+#[test]
+fn a_block_with_damaged_lacing_is_reported_not_silently_dropped() {
+    let mut f = Vec::new();
+    let mut h = Vec::new();
+    el_str(&mut h, DOC_TYPE, "matroska");
+    el_uint(&mut h, DOC_TYPE_VERSION, 4);
+    el(&mut f, EBML, &h);
+    write_id(&mut f, SEGMENT);
+    write_unknown_size(&mut f, 8);
+    let mut a = Vec::new();
+    el_uint(&mut a, TRACK_NUMBER, 1);
+    el_uint(&mut a, TRACK_UID, 1);
+    el_uint(&mut a, TRACK_TYPE, 2);
+    el_str(&mut a, CODEC_ID, "A_PCM/INT/LIT");
+    let mut au = Vec::new();
+    el_float(&mut au, SAMPLING_FREQUENCY, 48000.0);
+    el_uint(&mut au, CHANNELS, 1);
+    el(&mut a, AUDIO, &au);
+    let mut tr = Vec::new();
+    el(&mut tr, TRACK_ENTRY, &a);
+    el(&mut f, TRACKS, &tr);
+    write_id(&mut f, CLUSTER);
+    write_unknown_size(&mut f, 8);
+    el_uint(&mut f, TIMESTAMP, 0);
+    el(&mut f, SIMPLE_BLOCK, &block(1, 0, 0x80, &[1, 2, 3])); // a good block
+    // Xiph lacing (flag bits 0x02), 3 frames; the first two sizes claim 200 + 200 bytes of a 5-byte block
+    el(&mut f, SIMPLE_BLOCK, &block(1, 10, 0x82, &[2, 200, 200, 7, 7]));
+    let file = crate::open(f).unwrap();
+    assert_eq!(file.tracks[0].samples.len(), 1, "only the good block is indexed");
+    assert!(file.warnings.iter().any(|w| w.contains("damaged lacing")), "{:?}", file.warnings);
+}
