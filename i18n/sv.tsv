@@ -6644,3 +6644,19 @@ export.summary	Low	låg
 	TRANSCRIPT	TRANSKRIPTION
 	GENERATING	GENERERAR
 	ERROR	FEL
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianter
+	Hook	Krok
+	Call to action	Uppmaning till handling
+	Narrator	Berättare
+	Add Variant	Lägg till variant
+	Remove Variant	Ta bort variant
+	Queue for export	Lägg i exportkön
+	Make Variants	Skapa varianter
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Varje rad blir en egen sekvens från det här klippet: mediet delas, bara skillnaderna är nya
+	The quick clip's sound	Snabbklippets ljud
+	Same aspect	Samma bildformat
+	Making variants…	Skapar varianter…
+	{count} variants made	{count} varianter skapade
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Fyll i minst en rad: en krok, en uppmaning till handling, en berättare, ett språk eller ett bildformat
+	Quick Clip Variants	Snabbklippsvarianter

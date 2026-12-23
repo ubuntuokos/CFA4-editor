@@ -65,7 +65,9 @@ chosen shot, keeping its place and length (`quickClip.templateFromReference`, `q
 sentence in its own place, lowers, mutes or keeps the original voice, and replaces the captions with the dubbed text;
 another language is offered only when a translation model is installed (`quickClip.dub`). The status line's
 activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
-GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. F2's framing is on the Trim step:
+GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. The Export step's Variants table makes one
+sequence per row from the clip (hook, call to action, narrator, language, aspect), each queued for export in one undo
+step (`quickClip.variants`); a language is offered only when a translation model is installed. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a

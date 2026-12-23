@@ -6645,3 +6645,19 @@ export.summary	Low	დაბალი
 	TRANSCRIPT	ტრანსკრიფცია
 	GENERATING	გენერირება
 	ERROR	შეცდომა
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	ვარიანტები
+	Hook	მისაზიდი
+	Call to action	მოწოდება მოქმედებისკენ
+	Narrator	მთხრობელი
+	Add Variant	ვარიანტის დამატება
+	Remove Variant	ვარიანტის წაშლა
+	Queue for export	ექსპორტის რიგში ჩაყენება
+	Make Variants	ვარიანტების შექმნა
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	თითოეული მწკრივი ამ კლიპიდან ცალკე მიმდევრობა ხდება: მედია საერთოა, ახალია მხოლოდ განსხვავებები
+	The quick clip's sound	სწრაფი კლიპის ხმა
+	Same aspect	იგივე თანაფარდობა
+	Making variants…	ვარიანტების შექმნა…
+	{count} variants made	შეიქმნა {count} ვარიანტი
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	შეავსეთ ერთი მწკრივი მაინც: მისაზიდი, მოწოდება მოქმედებისკენ, მთხრობელი, ენა ან თანაფარდობა
+	Quick Clip Variants	სწრაფი კლიპის ვარიანტები

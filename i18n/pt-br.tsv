@@ -6652,3 +6652,19 @@
 	TRANSCRIPT	TRANSCRIÇÃO
 	GENERATING	GERANDO
 	ERROR	ERRO
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Gancho
+	Call to action	Chamada para ação
+	Narrator	Narrador
+	Add Variant	Adicionar variante
+	Remove Variant	Remover variante
+	Queue for export	Colocar na fila de exportação
+	Make Variants	Criar variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Cada linha vira uma sequência própria deste clipe: a mídia é compartilhada, só as diferenças são novas
+	The quick clip's sound	O som do clipe rápido
+	Same aspect	Mesma proporção
+	Making variants…	Criando variantes…
+	{count} variants made	{count} variantes criadas
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
+	Quick Clip Variants	Variantes do clipe rápido

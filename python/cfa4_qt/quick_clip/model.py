@@ -143,6 +143,14 @@ class Dub:
 
 
 @dataclass(frozen=True)
+class MadeVariant:
+    """One entry of the ``variants`` list of a ``quickClip.state`` reply (F5)."""
+
+    sequence: int
+    name: str
+
+
+@dataclass(frozen=True)
 class Voice:
     """A narration voice of a ``tts.voices`` reply."""
 
@@ -178,6 +186,8 @@ class QuickState:
     dub: Dub | None = None
     # the languages a translation engine can dub into (empty: only the transcript's own language)
     dub_languages: tuple[str, ...] = ()
+    # the variants made from the quick clip (F5), oldest first
+    variants: tuple[MadeVariant, ...] = ()
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -230,6 +240,7 @@ def parse_state(result: Any) -> QuickState:
         untranscribed=tuple(
             i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
         ),
+        variants=parse_variants(result.get("variants")),
         steps=tuple(steps) if steps else QuickState().steps,
     )
 
@@ -542,3 +553,71 @@ class Activity:
             if self.running.get(kind, 0) > 0:
                 return kind
         return "error" if self.error is not None else ""
+
+
+# ----- variants (F5) -----
+# the columns of the variant table, in order
+VARIANT_COLUMNS: tuple[str, ...] = (
+    N_("Name"),
+    N_("Hook"),
+    N_("Call to action"),
+    N_("Narrator"),
+    N_("Language"),
+    N_("Aspect"),
+)
+# the engine's quick_clip_variants limits
+MAX_VARIANTS = 20
+MAX_VARIANT_TEXT = 300
+
+
+def parse_variants(value: Any) -> tuple[MadeVariant, ...]:
+    """The ``variants`` of a ``quickClip.state`` reply (malformed entries left out)."""
+    out: list[MadeVariant] = []
+    for v in _list(value):
+        if not isinstance(v, dict):
+            continue
+        seq, name = _int(v.get("sequence")), v.get("name")
+        if seq is not None and isinstance(name, str):
+            out.append(MadeVariant(seq, name))
+    return tuple(out)
+
+
+@dataclass(frozen=True)
+class VariantRow:
+    """One row of the variant table as the user filled it in (empty text: not asked for)."""
+
+    name: str = ""
+    hook: str = ""
+    cta: str = ""
+    voice: str | None = None
+    language: str | None = None
+    aspect: str | None = None
+
+
+def variants_request(rows: list[VariantRow], export: bool) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.variants`` request for the table's rows (blank rows left out); None when
+    no row is left, there are too many, or a text is too long (the engine would refuse it)."""
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        row: dict[str, Any] = {}
+        for key, text in (("name", r.name), ("hook", r.hook), ("cta", r.cta)):
+            text = text.strip()
+            if len(text) > MAX_VARIANT_TEXT:
+                return None
+            if text:
+                row[key] = text
+        if r.voice:
+            row["voice"] = r.voice
+        if r.language:
+            if not _LANGUAGE.fullmatch(r.language):
+                return None
+            row["language"] = r.language
+        if r.aspect:
+            if r.aspect not in ASPECTS:
+                return None
+            row["aspect"] = r.aspect
+        if row:
+            out.append(row)
+    if not out or len(out) > MAX_VARIANTS:
+        return None
+    return "quickClip.variants", {"variants": out, "export": export}

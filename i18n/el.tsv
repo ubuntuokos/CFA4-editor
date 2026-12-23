@@ -6644,3 +6644,19 @@ export.summary	Low	χαμηλή
 	TRANSCRIPT	ΑΠΟΜΑΓΝΗΤΟΦΩΝΗΣΗ
 	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
 	ERROR	ΣΦΑΛΜΑ
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Παραλλαγές
+	Hook	Άγκιστρο
+	Call to action	Παρότρυνση για δράση
+	Narrator	Αφηγητής
+	Add Variant	Προσθήκη παραλλαγής
+	Remove Variant	Αφαίρεση παραλλαγής
+	Queue for export	Στην ουρά εξαγωγής
+	Make Variants	Δημιουργία παραλλαγών
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Κάθε γραμμή γίνεται δική της ακολουθία από αυτό το κλιπ: τα πολυμέσα είναι κοινά, νέες είναι μόνο οι διαφορές
+	The quick clip's sound	Ο ήχος του γρήγορου κλιπ
+	Same aspect	Ίδια αναλογία
+	Making variants…	Δημιουργία παραλλαγών…
+	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
+	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ

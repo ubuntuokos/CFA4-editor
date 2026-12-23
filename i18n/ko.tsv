@@ -6636,3 +6636,19 @@
 	TRANSCRIPT	전사
 	GENERATING	생성 중
 	ERROR	오류
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	변형
+	Hook	훅
+	Call to action	행동 유도
+	Narrator	내레이터
+	Add Variant	변형 추가
+	Remove Variant	변형 제거
+	Queue for export	내보내기 대기열에 추가
+	Make Variants	변형 만들기
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	각 행이 이 클립에서 별도의 시퀀스가 됩니다. 미디어는 공유되고 차이만 새로 만들어집니다
+	The quick clip's sound	퀵 클립의 소리
+	Same aspect	같은 화면 비율
+	Making variants…	변형 만드는 중…
+	{count} variants made	변형 {count}개를 만들었습니다
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	한 행 이상을 채우세요: 훅, 행동 유도, 내레이터, 언어 또는 화면 비율
+	Quick Clip Variants	퀵 클립 변형

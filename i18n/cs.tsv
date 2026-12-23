@@ -6642,3 +6642,19 @@ export.summary	Low	nízká
 	TRANSCRIPT	PŘEPIS
 	GENERATING	GENEROVÁNÍ
 	ERROR	CHYBA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianty
+	Hook	Háček
+	Call to action	Výzva k akci
+	Narrator	Vypravěč
+	Add Variant	Přidat variantu
+	Remove Variant	Odebrat variantu
+	Queue for export	Zařadit do exportu
+	Make Variants	Vytvořit varianty
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Každý řádek se stane vlastní sekvencí z tohoto klipu: média jsou sdílená, nové jsou jen rozdíly
+	The quick clip's sound	Zvuk rychlého klipu
+	Same aspect	Stejný poměr stran
+	Making variants…	Vytváření variant…
+	{count} variants made	Vytvořeno variant: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
+	Quick Clip Variants	Varianty rychlého klipu

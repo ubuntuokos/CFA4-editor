@@ -6641,3 +6641,19 @@ export.summary	Low	低
 	TRANSCRIPT	轉錄
 	GENERATING	產生中
 	ERROR	錯誤
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	變體
+	Hook	開場鉤子
+	Call to action	行動呼籲
+	Narrator	旁白
+	Add Variant	新增變體
+	Remove Variant	移除變體
+	Queue for export	加入輸出佇列
+	Make Variants	製作變體
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	每一列都會從此剪輯產生獨立的序列：媒體共用，只有差異是新的
+	The quick clip's sound	快速剪輯的聲音
+	Same aspect	相同長寬比
+	Making variants…	正在製作變體…
+	{count} variants made	已製作 {count} 個變體
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	請至少填寫一列：開場鉤子、行動呼籲、旁白、語言或長寬比
+	Quick Clip Variants	快速剪輯變體

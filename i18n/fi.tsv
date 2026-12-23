@@ -6644,3 +6644,19 @@ export.summary	Low	matala
 	TRANSCRIPT	LITTEROINTI
 	GENERATING	LUODAAN
 	ERROR	VIRHE
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Versiot
+	Hook	Koukku
+	Call to action	Toimintakehotus
+	Narrator	Kertoja
+	Add Variant	Lisää versio
+	Remove Variant	Poista versio
+	Queue for export	Lisää vientijonoon
+	Make Variants	Luo versiot
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Jokaisesta rivistä tulee oma sekvenssi tästä leikkeestä: media on yhteinen, vain erot ovat uusia
+	The quick clip's sound	Pikaleikkeen ääni
+	Same aspect	Sama kuvasuhde
+	Making variants…	Luodaan versioita…
+	{count} variants made	{count} versiota luotu
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
+	Quick Clip Variants	Pikaleikkeen versiot

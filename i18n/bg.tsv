@@ -6645,3 +6645,19 @@ export.summary	Low	ниско
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ
 	ERROR	ГРЕШКА
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варианти
+	Hook	Кукичка
+	Call to action	Призив за действие
+	Narrator	Диктор
+	Add Variant	Добавяне на вариант
+	Remove Variant	Премахване на вариант
+	Queue for export	Към опашката за експорт
+	Make Variants	Създаване на варианти
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Всеки ред става отделна последователност от този клип: медията е обща, ново е само различното
+	The quick clip's sound	Звукът на бързия клип
+	Same aspect	Същото съотношение
+	Making variants…	Създаване на варианти…
+	{count} variants made	Създадени варианти: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попълнете поне един ред: кукичка, призив за действие, диктор, език или съотношение
+	Quick Clip Variants	Варианти на бързия клип

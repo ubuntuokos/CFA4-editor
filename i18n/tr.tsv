@@ -6643,3 +6643,19 @@ export.summary	Low	düşük
 	TRANSCRIPT	TRANSKRİPT
 	GENERATING	OLUŞTURULUYOR
 	ERROR	HATA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varyantlar
+	Hook	Kanca
+	Call to action	Eylem çağrısı
+	Narrator	Anlatıcı
+	Add Variant	Varyant Ekle
+	Remove Variant	Varyantı Kaldır
+	Queue for export	Dışa aktarma kuyruğuna ekle
+	Make Variants	Varyantları Oluştur
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Her satır bu klipten kendi sekansı olur: medya paylaşılır, yalnızca farklar yenidir
+	The quick clip's sound	Hızlı klibin sesi
+	Same aspect	Aynı en boy oranı
+	Making variants…	Varyantlar oluşturuluyor…
+	{count} variants made	{count} varyant oluşturuldu
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	En az bir satırı doldurun: kanca, eylem çağrısı, anlatıcı, dil veya en boy oranı
+	Quick Clip Variants	Hızlı Klip Varyantları

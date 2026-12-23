@@ -6622,3 +6622,19 @@
 	TRANSCRIPT	转录
 	GENERATING	生成中
 	ERROR	错误
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	变体
+	Hook	开场钩子
+	Call to action	行动号召
+	Narrator	旁白
+	Add Variant	添加变体
+	Remove Variant	移除变体
+	Queue for export	加入导出队列
+	Make Variants	制作变体
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	每一行都会从此剪辑生成独立的序列：媒体共享，只有差异是新的
+	The quick clip's sound	快速剪辑的声音
+	Same aspect	相同宽高比
+	Making variants…	正在制作变体…
+	{count} variants made	已制作 {count} 个变体
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	请至少填写一行：开场钩子、行动号召、旁白、语言或宽高比
+	Quick Clip Variants	快速剪辑变体

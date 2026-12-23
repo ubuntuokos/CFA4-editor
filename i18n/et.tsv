@@ -6644,3 +6644,19 @@ export.summary	Low	madal
 	TRANSCRIPT	TRANSKRIPTSIOON
 	GENERATING	GENEREERIMINE
 	ERROR	VIGA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variandid
+	Hook	Konks
+	Call to action	Tegevusele kutse
+	Narrator	Jutustaja
+	Add Variant	Lisa variant
+	Remove Variant	Eemalda variant
+	Queue for export	Lisa ekspordijärjekorda
+	Make Variants	Loo variandid
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Igast reast saab sellest klipist oma jada: meedia on ühine, uued on ainult erinevused
+	The quick clip's sound	Kiirklipi heli
+	Same aspect	Sama kuvasuhe
+	Making variants…	Variantide loomine…
+	{count} variants made	Loodud {count} varianti
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
+	Quick Clip Variants	Kiirklipi variandid

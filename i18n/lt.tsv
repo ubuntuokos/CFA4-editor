@@ -6645,3 +6645,19 @@ export.summary	Low	žema
 	TRANSCRIPT	TRANSKRIPCIJA
 	GENERATING	GENERAVIMAS
 	ERROR	KLAIDA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantai
+	Hook	Kabliukas
+	Call to action	Raginimas veikti
+	Narrator	Pasakotojas
+	Add Variant	Pridėti variantą
+	Remove Variant	Pašalinti variantą
+	Queue for export	Įtraukti į eksporto eilę
+	Make Variants	Kurti variantus
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Kiekviena eilutė tampa atskira šio klipo seka: medija bendra, naujos tik skirtys
+	The quick clip's sound	Greitojo klipo garsas
+	Same aspect	Tas pats kraštinių santykis
+	Making variants…	Kuriami variantai…
+	{count} variants made	Sukurta variantų: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Užpildykite bent vieną eilutę: kabliuką, raginimą veikti, pasakotoją, kalbą arba kraštinių santykį
+	Quick Clip Variants	Greitojo klipo variantai

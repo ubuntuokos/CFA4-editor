@@ -6642,3 +6642,19 @@ export.summary	Low	thấp
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
 	ERROR	LỖI
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Biến thể
+	Hook	Móc câu
+	Call to action	Kêu gọi hành động
+	Narrator	Người dẫn
+	Add Variant	Thêm biến thể
+	Remove Variant	Xóa biến thể
+	Queue for export	Đưa vào hàng đợi xuất
+	Make Variants	Tạo biến thể
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Mỗi hàng thành một chuỗi riêng từ clip này: phương tiện dùng chung, chỉ phần khác là mới
+	The quick clip's sound	Âm thanh của clip nhanh
+	Same aspect	Cùng tỉ lệ khung hình
+	Making variants…	Đang tạo biến thể…
+	{count} variants made	Đã tạo {count} biến thể
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Hãy điền ít nhất một hàng: móc câu, kêu gọi hành động, người dẫn, ngôn ngữ hoặc tỉ lệ khung hình
+	Quick Clip Variants	Biến thể clip nhanh

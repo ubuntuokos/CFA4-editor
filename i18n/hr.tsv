@@ -6644,3 +6644,19 @@ export.summary	Low	niska
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIRANJE
 	ERROR	POGREŠKA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Inačice
+	Hook	Udica
+	Call to action	Poziv na akciju
+	Narrator	Pripovjedač
+	Add Variant	Dodaj inačicu
+	Remove Variant	Ukloni inačicu
+	Queue for export	Stavi u red za izvoz
+	Make Variants	Izradi inačice
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Svaki redak postaje zasebna sekvenca iz ovog isječka: mediji su zajednički, nove su samo razlike
+	The quick clip's sound	Zvuk brzog isječka
+	Same aspect	Isti omjer slike
+	Making variants…	Izrada inačica…
+	{count} variants made	Izrađeno inačica: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Ispunite barem jedan redak: udicu, poziv na akciju, pripovjedača, jezik ili omjer slike
+	Quick Clip Variants	Inačice brzog isječka

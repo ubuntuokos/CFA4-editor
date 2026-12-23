@@ -6645,3 +6645,19 @@ export.summary	Low	nizka
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE
 	ERROR	NAPAKA
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Različice
+	Hook	Kavelj
+	Call to action	Poziv k dejanju
+	Narrator	Pripovedovalec
+	Add Variant	Dodaj različico
+	Remove Variant	Odstrani različico
+	Queue for export	Dodaj v čakalno vrsto izvoza
+	Make Variants	Ustvari različice
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Vsaka vrstica postane samostojno zaporedje iz tega posnetka: mediji so skupni, nove so le razlike
+	The quick clip's sound	Zvok hitrega posnetka
+	Same aspect	Enako razmerje stranic
+	Making variants…	Ustvarjanje različic…
+	{count} variants made	Ustvarjenih različic: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Izpolnite vsaj eno vrstico: kavelj, poziv k dejanju, pripovedovalca, jezik ali razmerje stranic
+	Quick Clip Variants	Različice hitrega posnetka

@@ -6651,3 +6651,19 @@
 	TRANSCRIPT	文字起こし
 	GENERATING	生成中
 	ERROR	エラー
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	バリエーション
+	Hook	フック
+	Call to action	行動喚起
+	Narrator	ナレーター
+	Add Variant	バリエーションを追加
+	Remove Variant	バリエーションを削除
+	Queue for export	書き出しキューに追加
+	Make Variants	バリエーションを作成
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	各行がこのクリップから独立したシーケンスになります。メディアは共有され、違いだけが新しく作られます
+	The quick clip's sound	クイッククリップの音声
+	Same aspect	同じアスペクト比
+	Making variants…	バリエーションを作成中…
+	{count} variants made	{count} 件のバリエーションを作成しました
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
+	Quick Clip Variants	クイッククリップのバリエーション

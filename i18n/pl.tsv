@@ -6642,3 +6642,19 @@ export.summary	Low	niska
 	TRANSCRIPT	TRANSKRYPCJA
 	GENERATING	GENEROWANIE
 	ERROR	BŁĄD
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Warianty
+	Hook	Haczyk
+	Call to action	Wezwanie do działania
+	Narrator	Lektor
+	Add Variant	Dodaj wariant
+	Remove Variant	Usuń wariant
+	Queue for export	Dodaj do kolejki eksportu
+	Make Variants	Utwórz warianty
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Każdy wiersz staje się osobną sekwencją z tego klipu: multimedia są wspólne, nowe są tylko różnice
+	The quick clip's sound	Dźwięk szybkiego klipu
+	Same aspect	Te same proporcje
+	Making variants…	Tworzenie wariantów…
+	{count} variants made	Utworzono wariantów: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Wypełnij co najmniej jeden wiersz: haczyk, wezwanie do działania, lektora, język lub proporcje
+	Quick Clip Variants	Warianty szybkiego klipu
