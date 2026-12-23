@@ -518,6 +518,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 grp(fs("additional_scale", "Additional Scale", 100.0, (50.0, 400.0), (50.0, 200.0), "%", 0), "Borders"),
                 grp(b("detailed", "Detailed Analysis", false), "Advanced"),
                 grp(pct("crop_less", "Crop Less <-> Smooth More", 50.0), "Advanced"),
+                grp(b("rolling_shutter", "Rolling Shutter Repair", false), "Advanced"),
             ],
         ),
         // ---- Generate ----

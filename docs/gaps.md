@@ -387,7 +387,7 @@ distributions are not targets.
 
 ## G18. Effects depth: approximations and missing behaviour
 
-- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, and its trajectory analysis is stored in the media cache like the other methods' (S4, CFA4-STABILIZER-001), but it has no rolling-shutter model (Perspective is a real homography), Morph Cut has no face tracking
+- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, and its trajectory analysis is stored in the media cache like the other methods' (S4, CFA4-STABILIZER-001), and a Rolling Shutter Repair switch (off by default) for Perspective and Subspace Warp undoes each horizontal band's own motion (S6, CFA4-STABILIZER-001), but it is checked on a synthetic clip only (no real rolling-shutter footage yet) and on Subspace Warp it helps less than on Perspective. Morph Cut has no face tracking
   (and occlusion edges are soft), Lumetri HDR-aware maths, multicam paging beyond 16 angles,
   redesigned 26.0 mask tools (a stored, re-editable
   corner radius: rounding bakes fillets into the path, so a rounded corner cannot be re-rounded later).
