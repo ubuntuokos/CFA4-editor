@@ -8,8 +8,8 @@
 #   plain    libplacebo makes its own Vulkan device (as scripts/dev/recheck-libplacebo.sh);
 #   inherit  FFmpeg's Vulkan device is chosen by index, frames are uploaded to it and libplacebo
 #            uses it with inherit_device=1 (an option of the pinned FFmpeg, see packaging/ffmpeg-version.env).
-# A case passes only if the log proves the chosen physical GPU ("Device Name: <GPU_NAME>") and 8 real
-# output frames exist. A failure is never reported as a CPU-fallback pass (R6.3).
+# A case passes only if every "Device Name:" line libplacebo logs for the device in use is GPU_NAME (a name
+# merely listed in the log proves nothing) and 8 real output frames exist. A failure is never reported as a CPU-fallback pass (R6.3).
 #
 # Usage: GPU_NAME="NVIDIA RTX A4000" bash scripts/dev/libplacebo-poc.sh [output-dir]
 set -euo pipefail
@@ -31,8 +31,9 @@ FFMPEG="${CFA4_FFMPEG_BIN:-$(command -v ffmpeg || true)}"
 [[ -x "$FFMPEG" ]] || die "ffmpeg not found (set CFA4_FFMPEG_BIN)"
 version="$("$FFMPEG" -version | awk 'NR == 1 { print $3 }')"
 [[ "$version" == "$CFA4_FFMPEG_VERSION" ]] || die "FFmpeg $CFA4_FFMPEG_VERSION required, found $version"
-"$FFMPEG" -hide_banner -filters 2>/dev/null | grep -Eq '[[:space:]]libplacebo[[:space:]]' ||
-    die "this FFmpeg build has no libplacebo filter"
+# Capture first: `ffmpeg … | grep -q` under pipefail fails when grep exits early and ffmpeg gets SIGPIPE.
+filters="$("$FFMPEG" -hide_banner -filters 2>/dev/null || true)"
+grep -Eq '[[:space:]]libplacebo[[:space:]]' <<<"$filters" || die "this FFmpeg build has no libplacebo filter"
 inherit_help="$("$FFMPEG" -hide_banner -h filter=libplacebo 2>&1)"
 grep -q 'inherit_device' <<<"$inherit_help" || die "this FFmpeg build's libplacebo has no inherit_device option"
 
@@ -81,11 +82,25 @@ run_case() { # name, vulkan device index or "-", filter chain
         printf '%s\tFAIL\t%s output frames, expected 8\n' "$name" "$n" >> "$RESULTS"
         return 1
     fi
-    if ! grep -Fq "$GPU_NAME" "$log"; then
-        printf '%s\tFAIL\tthe log does not name %s: not proven to run on it\n' "$name" "$GPU_NAME" >> "$RESULTS"
+    # The log lists every Vulkan device, so a name in the log proves nothing. libplacebo prints one
+    # "Device Name:" line for the device it actually uses; every such line must be GPU_NAME exactly.
+    local used
+    used="$(sed -n 's/.*Device Name: //p' "$log" | sort -u | paste -sd ';' -)"
+    if [[ -z "$used" ]]; then
+        printf '%s\tFAIL\tno "Device Name:" line in the log: the device in use is not proven\n' "$name" >> "$RESULTS"
         return 1
     fi
-    printf '%s\tPASS\t8 frames, %s named in the log\n' "$name" "$GPU_NAME" >> "$RESULTS"
+    if [[ "$used" != "$GPU_NAME" ]]; then
+        printf '%s\tFAIL\tused device: %s (expected %s); 8 frames were produced there, not on the expected GPU\n' \
+            "$name" "$used" "$GPU_NAME" >> "$RESULTS"
+        return 1
+    fi
+    # inherit_device must really reuse FFmpeg's device; FFmpeg logs this when it creates a new context.
+    if [[ "$name" == inherit-* ]] && grep -Fq 'Cannot reuse context' "$log"; then
+        printf '%s\tFAIL\tlibplacebo did not inherit the device ("Cannot reuse context")\n' "$name" >> "$RESULTS"
+        return 1
+    fi
+    printf '%s\tPASS\t8 frames, device in use: %s\n' "$name" "$used" >> "$RESULTS"
 }
 
 run_case plain - "libplacebo=w=320:h=180:format=yuv420p" || overall=1
