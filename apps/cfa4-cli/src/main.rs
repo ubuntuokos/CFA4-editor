@@ -144,6 +144,7 @@ SUBCOMMANDS
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence;
                                 a .cfa4enc file is read with --password-file, without an unencrypted copy
+  qc profiles list|show <id|file.toml>|check <file.toml>
   qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json]
      [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]
                                 media QC (docs/media-qc.md): input, integrity, audio and picture
@@ -595,6 +596,10 @@ async fn cli() {
                 Err(e) => fail(e),
             }
         }
+        "qc" if a.pos(1) == Some("profiles") => match qc::profiles(a.pos(2), a.pos(3)) {
+            Ok(v) => print(&a, &v),
+            Err(e) => usage(format!("qc {e}")),
+        },
         "qc" => {
             let path = a.pos(1).unwrap_or_else(|| {
                 usage("qc <media> [--profile ID|file.toml] [--expect plan.json] [--out report.json] [--contact-sheet sheet.png] [--checkpoint progress.json] [--no-decode]")

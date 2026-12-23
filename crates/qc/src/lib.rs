@@ -44,6 +44,7 @@ pub mod profile;
 pub mod report;
 pub mod run;
 pub mod target;
+pub mod userdir;
 
 pub use checkpoint::Checkpoint;
 pub use expect::Expectation;
