@@ -196,6 +196,7 @@ def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: 
     assert d.ui_state()["clips"][0]["camera"] == 1
     assert d.clip_place_button.isEnabled()
     d.run_clip_place()
-    assert win.engine.calls[-2] == ("scene3d.clipPlace", {"id": 9}), "the clip goes on the timeline"
+    placed = [c for c in win.engine.calls if c[0] == "scene3d.clipPlace"]
+    assert placed == [("scene3d.clipPlace", {"id": 9})], "the clip goes on the timeline"
     d.run_clip_remove()
     assert d.clips.count() == 0 and not d.clip_remove_button.isEnabled()
