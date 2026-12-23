@@ -200,6 +200,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("tts", 2),
     ("tts-text", 2),
     ("hte", 2),
+    ("creative-workflow", 2),
     ("interchange", 2),
     ("rawadapter", 2),
     ("redline", 2),
@@ -243,6 +244,9 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 const SAME_LAYER: &[(&str, &str)] = &[
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
+    ("creative-workflow", "approval"),
+    ("creative-workflow", "gate"),
+    ("creative-workflow", "tasks"),
     ("dcp-inspect", "dcp-validate"),
     ("vdb", "sandbox"),
     ("account-client", "fetch-client"),
