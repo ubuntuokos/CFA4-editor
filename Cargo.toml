@@ -205,6 +205,7 @@ cfa4-usd-import = { path = "crates/usd-import" }
 cfa4-model3d = { path = "crates/model3d" }
 cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
+cfa4-texture-host = { path = "crates/texture-host" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
