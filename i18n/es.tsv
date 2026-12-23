@@ -6363,3 +6363,60 @@
 	H.265 export encoding	Codificación H.265 de exportación
 	not enough free memory	no hay suficiente memoria libre
 	the backend does not take this job here	el backend no acepta esta tarea aquí
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como archivo CLF, cube o 3DL
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	LUT cube
+	3DL LUT	LUT 3DL
+	Export LUT	Exportar LUT
+	A note stays inside one section.	Una nota se queda dentro de una sección.
+	Acceptance change	Cambio de criterios de aceptación
+	Accepted	Aceptado
+	Add note on selection	Añadir nota a la selección
+	Annotations	Anotaciones
+	Blocking issue	Problema bloqueante
+	Comment {n}: {body}	Comentario {n}: {body}
+	Compare versions	Comparar versiones
+	Compare with this version	Comparar con esta versión
+	Decision	Decisión
+	Deferred	Aplazado
+	Dependency	Dependencia
+	Missing requirement	Requisito que falta
+	New version: {place}	Nueva versión: {place}
+	Place on selection	Colocar en la selección
+	Question	Pregunta
+	Resolve	Resolver
+	Risk	Riesgo
+	Save comment	Guardar comentario
+	Scope violation	Violación del alcance
+	Select some text first.	Selecciona primero algo de texto.
+	The scope changed: {fields}	El alcance ha cambiado: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	La selección no está en un texto que pueda llevar una nota (las tablas y las citas no).
+	The selection is too long for a note.	La selección es demasiado larga para una nota.
+	The two versions have the same content.	Las dos versiones tienen el mismo contenido.
+	Version {n}: {title}	Versión {n}: {title}
+	Withdraw	Retirar
+	Write a comment first.	Escribe primero un comentario.
+	You	Tú
+	Your comment on the selected text	Tu comentario sobre el texto seleccionado
+	added	añadido
+	answered by the agent	respondido por el agente
+	carried here	trasladado aquí
+	changed	cambiado
+	here	aquí
+	moved	movido
+	needs a new place	necesita un lugar nuevo
+	no longer provided	ya no se indica
+	now provided	ahora se indica
+	open	abierto
+	placed by you	colocado por ti
+	removed	eliminado
+	resolved	resuelto
+	text not found	texto no encontrado
+	too large for a word comparison	demasiado grande para una comparación por palabras
+	withdrawn	retirado
+	Create Calibration Noise…	Crear ruido de calibración…
+	Create Calibration Noise	Crear ruido de calibración
+	Calibration Noise	Ruido de calibración
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
+	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
+	H.266 (VVC)	H.266 (VVC)

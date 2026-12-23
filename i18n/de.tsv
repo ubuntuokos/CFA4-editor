@@ -6363,3 +6363,60 @@
 	H.265 export encoding	H.265-Exportkodierung
 	not enough free memory	nicht genug freier Speicher
 	the backend does not take this job here	das Backend übernimmt diese Aufgabe hier nicht
+	A note stays inside one section.	Eine Notiz bleibt innerhalb eines Abschnitts.
+	Acceptance change	Änderung der Abnahmekriterien
+	Accepted	Angenommen
+	Add note on selection	Notiz zur Auswahl hinzufügen
+	Annotations	Anmerkungen
+	Blocking issue	Blockierendes Problem
+	Comment {n}: {body}	Kommentar {n}: {body}
+	Compare versions	Fassungen vergleichen
+	Compare with this version	Mit dieser Fassung vergleichen
+	Decision	Entscheidung
+	Deferred	Zurückgestellt
+	Dependency	Abhängigkeit
+	Missing requirement	Fehlende Anforderung
+	New version: {place}	Neue Fassung: {place}
+	Place on selection	Auf Auswahl setzen
+	Question	Frage
+	Resolve	Erledigen
+	Risk	Risiko
+	Save comment	Kommentar speichern
+	Scope violation	Verletzung des Umfangs
+	Select some text first.	Wähle zuerst Text aus.
+	The scope changed: {fields}	Der Umfang hat sich geändert: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Die Auswahl liegt nicht in Text, der eine Notiz tragen kann (Tabellen und Zitate nicht).
+	The selection is too long for a note.	Die Auswahl ist für eine Notiz zu lang.
+	The two versions have the same content.	Die beiden Fassungen haben denselben Inhalt.
+	Version {n}: {title}	Fassung {n}: {title}
+	Withdraw	Zurückziehen
+	Write a comment first.	Schreibe zuerst einen Kommentar.
+	You	Du
+	Your comment on the selected text	Dein Kommentar zum ausgewählten Text
+	added	hinzugefügt
+	answered by the agent	vom Agenten beantwortet
+	carried here	hierher übernommen
+	changed	geändert
+	here	hier
+	moved	verschoben
+	needs a new place	braucht eine neue Stelle
+	no longer provided	nicht mehr angegeben
+	now provided	jetzt angegeben
+	open	offen
+	placed by you	von dir gesetzt
+	removed	entfernt
+	resolved	erledigt
+	text not found	Text nicht gefunden
+	too large for a word comparison	zu groß für einen Wortvergleich
+	withdrawn	zurückgezogen
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibrierrauschen
+	Calibration noise written to {path}.	Kalibrierrauschen nach {path} geschrieben.
+	Common LUT Format	Common LUT Format
+	Create Calibration Noise	Kalibrierrauschen erzeugen
+	Create Calibration Noise…	Kalibrierrauschen erzeugen…
+	Cube LUT	Cube LUT
+	Export LUT	LUT exportieren
+	Export this LUT as a CLF, cube or 3DL file	Diese LUT als CLF-, Cube- oder 3DL-Datei exportieren
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegrenztes rosa Rauschen nach SMPTE ST 2095-1, etwa −21,5 dBFS RMS, als 24-Bit-WAV-Datei geschrieben.
+	H.266 (VVC)	H.266 (VVC)

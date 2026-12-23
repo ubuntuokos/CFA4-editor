@@ -46,6 +46,7 @@ graph LR
   cfa4_export --> cfa4_time
   cfa4_ffmpeg --> cfa4_audio_dsp
   cfa4_ffmpeg --> cfa4_color
+  cfa4_ffmpeg --> cfa4_export
   cfa4_ffmpeg --> cfa4_frame
   cfa4_ffmpeg --> cfa4_media
   cfa4_ffmpeg --> cfa4_qc
@@ -199,6 +200,7 @@ graph LR
 | `cfa4-engine/beat_markers.rs` | `cfa4-project` | `ClipId`, `TrackItem` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-render` | `remix` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/calibration_noise.rs` | `cfa4-qc` | `pink2095` |
 | `cfa4-engine/caption_revision.rs` | `cfa4-project` | `Caption`, `ClipId` |
 | `cfa4-engine/captions.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/captions.rs` | `cfa4-media` | `SharedReader` |
@@ -617,6 +619,8 @@ graph LR
 | `cfa4-ffmpeg/source.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-media` | `AudioStreamInfo`, `Result` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-ffmpeg/vvc_export.rs` | `cfa4-export` | `BitrateMode`, `ColorSignal`, `register_encoder`, `register_format_probe`, `rgba_to_yuv420_8`, `rgbf_to_yuv420_10` |
+| `cfa4-ffmpeg/vvc_export.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-frame/biplanar.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-frame/biplanar.rs` | `cfa4-time` | `Tick` |
 | `cfa4-frame/convert.rs` | `cfa4-color` | `ColorInfo` |
@@ -994,7 +998,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 840 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 841 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

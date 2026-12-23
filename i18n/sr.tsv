@@ -6356,3 +6356,60 @@ export.summary	Low	низак
 	H.265 export encoding	H.265 кодирање извоза
 	not enough free memory	нема довољно слободне меморије
 	the backend does not take this job here	позадински модул не преузима овај задатак овде
+	A note stays inside one section.	Белешка остаје унутар једног одељка.
+	Acceptance change	Промена критеријума прихватања
+	Accepted	Прихваћено
+	Add note on selection	Додај белешку на избор
+	Annotations	Белешке
+	Blocking issue	Блокирајући проблем
+	Comment {n}: {body}	Коментар {n}: {body}
+	Compare versions	Упореди верзије
+	Compare with this version	Упореди са овом верзијом
+	Decision	Одлука
+	Deferred	Одложено
+	Dependency	Зависност
+	Missing requirement	Захтев који недостаје
+	New version: {place}	Нова верзија: {place}
+	Place on selection	Постави на избор
+	Question	Питање
+	Resolve	Реши
+	Risk	Ризик
+	Save comment	Сачувај коментар
+	Scope violation	Кршење обима
+	Select some text first.	Прво изаберите текст.
+	The scope changed: {fields}	Обим се променио: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Избор није у тексту који може да носи белешку (табеле и цитати не могу).
+	The selection is too long for a note.	Избор је предуг за белешку.
+	The two versions have the same content.	Обе верзије имају исти садржај.
+	Version {n}: {title}	Верзија {n}: {title}
+	Withdraw	Повуци
+	Write a comment first.	Прво напишите коментар.
+	You	Ви
+	Your comment on the selected text	Ваш коментар на изабрани текст
+	added	додато
+	answered by the agent	одговорио је агент
+	carried here	пренето овамо
+	changed	промењено
+	here	овде
+	moved	премештено
+	needs a new place	треба ново место
+	no longer provided	више није наведено
+	now provided	сада је наведено
+	open	отворена
+	placed by you	поставили сте
+	removed	уклоњено
+	resolved	решена
+	text not found	текст није пронађен
+	too large for a word comparison	превелико за поређење по речима
+	withdrawn	повучена
+	3DL LUT	3DL LUT
+	Calibration Noise	Калибрациони шум
+	Calibration noise written to {path}.	Калибрациони шум је уписан у {path}.
+	Common LUT Format	Заједнички LUT формат
+	Create Calibration Noise	Направи калибрациони шум
+	Create Calibration Noise…	Направи калибрациони шум…
+	Cube LUT	Cube LUT
+	Export LUT	Извези LUT
+	Export this LUT as a CLF, cube or 3DL file	Извези овај LUT као CLF, cube или 3DL датотеку
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ружичасти шум ограниченог опсега према SMPTE ST 2095-1, око −21,5 dBFS RMS, уписан као 24-битна WAV датотека.
+	H.266 (VVC)	H.266 (VVC)

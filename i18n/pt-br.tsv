@@ -6366,3 +6366,60 @@
 	H.265 export encoding	Codificação H.265 da exportação
 	not enough free memory	memória livre insuficiente
 	the backend does not take this job here	o backend não aceita esta tarefa aqui
+	A note stays inside one section.	Uma nota fica dentro de uma seção.
+	Acceptance change	Mudança nos critérios de aceitação
+	Accepted	Aceito
+	Add note on selection	Adicionar nota à seleção
+	Annotations	Anotações
+	Blocking issue	Problema bloqueante
+	Comment {n}: {body}	Comentário {n}: {body}
+	Compare versions	Comparar versões
+	Compare with this version	Comparar com esta versão
+	Decision	Decisão
+	Deferred	Adiado
+	Dependency	Dependência
+	Missing requirement	Requisito ausente
+	New version: {place}	Nova versão: {place}
+	Place on selection	Colocar na seleção
+	Question	Pergunta
+	Resolve	Resolver
+	Risk	Risco
+	Save comment	Salvar comentário
+	Scope violation	Violação do escopo
+	Select some text first.	Selecione um texto primeiro.
+	The scope changed: {fields}	O escopo mudou: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	A seleção não está em um texto que possa ter nota (tabelas e citações não podem).
+	The selection is too long for a note.	A seleção é longa demais para uma nota.
+	The two versions have the same content.	As duas versões têm o mesmo conteúdo.
+	Version {n}: {title}	Versão {n}: {title}
+	Withdraw	Retirar
+	Write a comment first.	Escreva um comentário primeiro.
+	You	Você
+	Your comment on the selected text	Seu comentário sobre o texto selecionado
+	added	adicionado
+	answered by the agent	respondido pelo agente
+	carried here	trazido para cá
+	changed	alterado
+	here	aqui
+	moved	movido
+	needs a new place	precisa de um novo lugar
+	no longer provided	não informado mais
+	now provided	agora informado
+	open	aberto
+	placed by you	colocado por você
+	removed	removido
+	resolved	resolvido
+	text not found	texto não encontrado
+	too large for a word comparison	grande demais para uma comparação por palavras
+	withdrawn	retirado
+	3DL LUT	3DL LUT
+	Calibration Noise	Ruído de calibração
+	Calibration noise written to {path}.	Ruído de calibração gravado em {path}.
+	Common LUT Format	Formato LUT comum
+	Create Calibration Noise	Criar ruído de calibração
+	Create Calibration Noise…	Criar ruído de calibração…
+	Cube LUT	Cube LUT
+	Export LUT	Exportar LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como arquivo CLF, cube ou 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruído rosa de banda limitada conforme SMPTE ST 2095-1, cerca de −21,5 dBFS RMS, gravado como arquivo WAV de 24 bits.
+	H.266 (VVC)	H.266 (VVC)
