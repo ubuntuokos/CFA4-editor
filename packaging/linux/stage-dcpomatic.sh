@@ -30,7 +30,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 RUNTIME=/usr/lib/cfa4/dcpomatic
-VERSION=2.18.51
+# the pinned release, from the build script (one source of truth, CFA4-DCPOMATIC-002 K5)
+VERSION="$(bash "$ROOT/packaging/linux/dcpomatic-version.sh")"
 TOOLS=(dcpomatic2_create dcpomatic2_cli dcpomatic2_kdm_cli dcpomatic2_openssl)
 build="" dest="" depends_out="" source_out=""
 while [ $# -gt 0 ]; do

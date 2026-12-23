@@ -6348,3 +6348,5 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic yalnızca CFA4'ün .deb paketinde bulunur.

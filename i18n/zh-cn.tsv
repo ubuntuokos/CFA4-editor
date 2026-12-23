@@ -6346,3 +6346,5 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic 仅包含在 CFA4 的 .deb 软件包中。

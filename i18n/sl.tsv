@@ -6350,3 +6350,5 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic je na voljo samo v paketu .deb programa CFA4.

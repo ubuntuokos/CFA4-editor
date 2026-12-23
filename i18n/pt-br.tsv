@@ -6357,3 +6357,5 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	O DCP-o-matic só está disponível no pacote .deb do CFA4.

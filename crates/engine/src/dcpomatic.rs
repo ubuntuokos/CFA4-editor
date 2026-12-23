@@ -35,6 +35,8 @@ fn status(_: &mut Session, _: &Value) -> Result<Value> {
         Err(e) => {
             return Ok(json!({
                 "available": false,
+                // CFA4-DCPOMATIC-002 K5 (D6): only the .deb carries DCP-o-matic
+                "notInThisPackage": Dcpomatic::not_in_this_package(),
                 "minimumVersion": cfa4_dcpomatic::MIN_VERSION.to_string(),
                 "dir": Dcpomatic::search_dir().display().to_string(),
                 "error": e.to_string(),

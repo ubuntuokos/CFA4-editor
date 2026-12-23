@@ -195,6 +195,19 @@ impl Dcpomatic {
         var.filter(|v| !v.is_empty()).map_or_else(|| PathBuf::from(PRIVATE_DIR), PathBuf::from)
     }
 
+    /// True when this CFA4 was installed without its DCP-o-matic: no [`ENV_BIN_DIR`] override and
+    /// no [`PRIVATE_DIR`] at all. Only the `.deb` carries DCP-o-matic (plan CFA4-DCPOMATIC-001 D9,
+    /// CFA4-DCPOMATIC-002 D6/D8); the tar, AppImage and Flatpak never have the folder, so this is
+    /// not "missing or damaged".
+    pub fn not_in_this_package() -> bool {
+        Dcpomatic::not_in_this_package_for(std::env::var_os(ENV_BIN_DIR), Path::new(PRIVATE_DIR))
+    }
+
+    /// [`Dcpomatic::not_in_this_package`] for a given [`ENV_BIN_DIR`] value and private folder.
+    pub(crate) fn not_in_this_package_for(var: Option<std::ffi::OsString>, private_dir: &Path) -> bool {
+        var.filter(|v| !v.is_empty()).is_none() && std::fs::symlink_metadata(private_dir).is_err()
+    }
+
     /// The tools CFA4 ships, in [`Dcpomatic::search_dir`]. `Unavailable` names what is missing
     /// when [`CREATE`], [`CLI`] or [`OPENSSL`] is not there. [`KDM_CLI`] is taken when present;
     /// without it only KDMs are unavailable.

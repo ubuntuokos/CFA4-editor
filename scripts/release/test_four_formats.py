@@ -75,7 +75,26 @@ class FourFormatArtifactTests(unittest.TestCase):
                 path.write_bytes(b"Flatpak fixture not a real bundle")
             else:
                 self.make_tar(path)
+        # CFA4-DCPOMATIC-002 K5 (N6): the .deb's DCP-o-matic source is released and checksummed with it
+        self.source = audit.dcpomatic_source_name(VERSION)
+        self.make_source(self.dist / self.source)
         self.write_sums()
+
+    def make_source(self, path, *, drop=(), commit=None, script=None):
+        """A stage-dcpomatic.sh --source-out tarball for the pins of this checkout."""
+        top = f"dcpomatic-{audit.dcpomatic_version()}-cfa4-source"
+        pins = audit.dcpomatic_pins()
+        info = "component  commit  source\n" + "".join(
+            f"{name}  {commit if commit and name == 'libdcp' else sha}  {url}\n" for name, (sha, url) in sorted(pins.items()))
+        entries = {f"{name}/README": b"source" for name in pins if name not in drop}
+        entries["BUILDINFO"] = info.encode()
+        entries["build-dcpomatic.sh"] = script or (audit.ROOT / audit.DCPOMATIC_BUILD_SCRIPT).read_bytes()
+        entries["stage-dcpomatic.sh"] = (audit.ROOT / "packaging/linux/stage-dcpomatic.sh").read_bytes()
+        with tarfile.open(path, "w:gz") as archive:
+            for name, content in entries.items():
+                member = tarfile.TarInfo(f"{top}/{name}")
+                member.size = len(content)
+                archive.addfile(member, BytesIO(content))
 
     def make_tar(self, path, *, remove=(), wrong_version=False, unsafe=False, extra=(), egui=False):
         entries = {
@@ -120,7 +139,7 @@ class FourFormatArtifactTests(unittest.TestCase):
 
     def write_sums(self):
         lines = []
-        for name in self.names:
+        for name in (*self.names, self.source):
             sha = hashlib.sha256((self.dist / name).read_bytes()).hexdigest()
             lines.append(f"{sha}  {name}")
         (self.dist / "SHA256SUMS").write_text("\n".join(lines) + "\n")
@@ -165,6 +184,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             report = audit.verify_package_set(self.dist, VERSION)
         self.assertEqual(report["status"], "PASS_PACKAGE_STRUCTURE_NOT_RUNTIME")
         self.assertEqual(len(report["files"]), 4)
+        self.assertEqual([f["name"] for f in report["sources"]], [self.source])
         fake_deb.assert_called_once()
         fake_appimage.assert_called_once()
 
@@ -248,6 +268,33 @@ class FourFormatArtifactTests(unittest.TestCase):
         # the Qt GUI's own dcpomatic_* modules are CFA4 code, not DCP-o-matic
         audit.verify_dcpomatic(names | {"usr/lib/cfa4/python/cfa4_qt/dcpomatic_menu.py"}, ".deb")
 
+    def test_the_dcpomatic_source_is_released_with_its_pins(self):
+        """CFA4-DCPOMATIC-002 K5 (N6): no source tarball, a missing component, another commit or another
+        build script is refused; the release comes from build-dcpomatic.sh."""
+        self.assertEqual(self.source, f"cfa4-{VERSION}-dcpomatic-{audit.dcpomatic_version()}-source.tar.gz")
+        self.assertRegex(audit.dcpomatic_version(), r"^2\.18\.\d+$")
+        self.assertIn("openssl", audit.dcpomatic_pins())
+        path = self.dist / self.source
+        audit.verify_dcpomatic_source(path)
+        self.make_source(path, drop={"libdcp"})
+        with self.assertRaisesRegex(audit.AuditError, "lacks the pinned components .*libdcp"):
+            audit.verify_dcpomatic_source(path)
+        self.make_source(path, commit="0" * 40)
+        with self.assertRaisesRegex(audit.AuditError, "BUILDINFO commits differ"):
+            audit.verify_dcpomatic_source(path)
+        self.make_source(path, script=b"#!/bin/sh\n")
+        with self.assertRaisesRegex(audit.AuditError, "build-dcpomatic.sh is not this checkout's"):
+            audit.verify_dcpomatic_source(path)
+        path.unlink()
+        self.write_sums_without_source()
+        with patch.object(audit, "verify_deb"), patch.object(audit, "verify_appimage"), \
+                self.assertRaisesRegex(audit.AuditError, "wrong artifact names in SHA256SUMS"):
+            audit.verify_package_set(self.dist, VERSION)
+
+    def write_sums_without_source(self):
+        lines = [f"{hashlib.sha256((self.dist / n).read_bytes()).hexdigest()}  {n}" for n in self.names]
+        (self.dist / "SHA256SUMS").write_text("\n".join(lines) + "\n")
+
     def test_listing_rejects_entries_outside_the_package(self):
         with self.assertRaisesRegex(audit.AuditError, "unexpected package entry"):
             audit.parse_listing("-rw-r--r-- root/root 1 2026-11-10 12:00 /etc/passwd", "./")
@@ -324,7 +371,7 @@ class FourFormatArtifactTests(unittest.TestCase):
     def test_reject_modified_bytes(self):
         (self.dist / self.names[2]).write_bytes(b"changed")
         with self.assertRaisesRegex(audit.AuditError, "SHA256 mismatch"):
-            audit.verify_checksums(self.dist, self.names)
+            audit.verify_checksums(self.dist, (*self.names, self.source))
 
     def test_reject_wrong_artifact_name(self):
         old = self.names[0]
@@ -332,7 +379,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             (self.dist / "SHA256SUMS").read_text().replace(old, "../fake.deb")
         )
         with self.assertRaisesRegex(audit.AuditError, "invalid SHA256SUMS entry"):
-            audit.verify_checksums(self.dist, self.names)
+            audit.verify_checksums(self.dist, (*self.names, self.source))
 
     def test_reject_missing_tarball_component(self):
         path = self.dist / self.names[3]

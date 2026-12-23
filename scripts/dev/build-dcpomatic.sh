@@ -20,6 +20,10 @@
 # build-ffmpeg.sh), which the .deb carries anyway: Ubuntu's libavcodec pulls in x264 and x265, which
 # belong only in cfa4-restricted-extras (docs/licensing.md section 7).
 set -euo pipefail
+# The pinned DCP-o-matic release (the tag of the commit fetched below). stage-dcpomatic.sh,
+# packaging/linux/package.sh, scripts/release/build-cfa4-four-formats.sh and
+# scripts/release/verify_cfa4_packages.py read it from this line (CFA4-DCPOMATIC-002 K5).
+DCPOMATIC_VERSION=2.18.51
 D=${DCPOM_DIR:-$HOME/dcpom}
 P=$D/prefix
 mkdir -p "$D" "$P/include" "$P/bin"
@@ -108,7 +112,7 @@ fetch leqm-nrt https://git.carlh.net/git/leqm-nrt.git 3913040723f746c0b4a59cb55c
 fetch libttf https://git.carlh.net/git/libttf.git 6d830c63ba53993f2818b4fb61dbc17284f8f557      # v0.0.7
 fetch openssl https://git.carlh.net/git/openssl.git 54298369cacfe0ae01c5aa42ace8a463fd2e7a2e    # 3.2.0 + notBefore patch
 fetch dcpomatic https://github.com/cth103/dcpomatic.git 920fb9b04461eb28558407dd76611a751942e4ba  # v2.18.51
-[[ $(git -C "$D/dcpomatic" describe --tags) == v2.18.51 ]] || { echo "dcpomatic: tag v2.18.51 missing" >&2; exit 1; }
+[[ $(git -C "$D/dcpomatic" describe --tags) == "v$DCPOMATIC_VERSION" ]] || { echo "dcpomatic: tag v$DCPOMATIC_VERSION missing" >&2; exit 1; }
 if [[ ! -d $P/include/fast_float ]]; then
   t fast_float
   fetch fast_float https://github.com/fastfloat/fast_float.git 50a80a73ab2ab256ba1c3bf86923ddd8b4202bc7  # v8.0.2
@@ -149,5 +153,5 @@ if [[ $runtime != "$P" ]]; then
 fi
 v=$(env "${check_env[@]}" "$P/bin/dcpomatic2_cli" --version | head -n1)
 echo "$v"
-[[ $v == "dcpomatic version 2.18.51"* && $v != *fatal* ]] || { echo "unexpected version: $v" >&2; exit 1; }
+[[ $v == "dcpomatic version $DCPOMATIC_VERSION"* && $v != *fatal* ]] || { echo "unexpected version: $v" >&2; exit 1; }
 du -sh "$P"

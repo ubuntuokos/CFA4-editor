@@ -138,8 +138,10 @@ the real engine and the export queue against fake tools.
 
 ## In the package (phase 5)
 
-Only the `.deb` carries DCP-o-matic (plan D9); the tarball, the AppImage and the Flatpak do not, and there
-`dcpomatic.status` says it is not available. The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
+Only the `.deb` carries DCP-o-matic (plan D9; CFA4-DCPOMATIC-002 D8 keeps it so beside FINAL-PLAN L-15); the
+tarball, the AppImage and the Flatpak do not. There `dcpomatic.status` answers `"notInThisPackage": true` (no
+`/usr/lib/cfa4/dcpomatic` at all and no `CFA4_DCPOMATIC_BIN_DIR`), and the greyed menu items say "DCP-o-matic is
+only available in CFA4's .deb package." instead of "missing or damaged" (CFA4-DCPOMATIC-002 K5, D6). The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
 
 | Path | What |
 |---|---|
@@ -167,8 +169,12 @@ CFA4_ALLOW_LOCAL_PACKAGING=1 packaging/linux/package.sh --formats deb   # CFA4_D
 ```
 
 `packaging/linux/stage-dcpomatic.sh` stages it, works out the `Depends`, and writes the exact source of every
-component (with the build and staging scripts) as `dist/cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz`, which is
-published next to each release that ships the `.deb` (GPL). A development build (without `DCPOM_RUNTIME_DIR`)
+component (with the build and staging scripts) as `dist/cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz`
+(`DCPVERSION` is the `DCPOMATIC_VERSION` line of `scripts/dev/build-dcpomatic.sh`, printed by
+`packaging/linux/dcpomatic-version.sh`), which is published next to each release that ships the `.deb` (GPL).
+`scripts/release/build-cfa4-four-formats.sh` stops without it and puts it into `SHA256SUMS` with the four
+packages; `scripts/release/verify_cfa4_packages.py` (`verify_dcpomatic_source`) checks that it holds every pinned
+component, this checkout's build and staging scripts, and a `BUILDINFO` naming exactly the pinned commits. A development build (without `DCPOM_RUNTIME_DIR`)
 is refused, because it would look for libdcp's data in its build folder.
 
 **Package test:** `DCPOM_DIR=… packaging/linux/test-dcpomatic-install.sh` (CI: the last steps of
@@ -185,3 +191,17 @@ package build of the whole chain takes about 6 minutes; the installed folder is 
 `dcpomatic.status` answered `"available": true, "version": "2.18.51"` with no setting, the SMPTE and Interop DCPs
 passed `full-integrity` (16 findings, none failing), and the encrypted DCP with its KDM played in CFA4 after
 `dcp.loadKdm`.
+
+### Package contents inventory (FINAL-PLAN L-16, CFA4-DCPOMATIC-002 K5)
+
+The DCP-o-matic rows of the package contents inventory, in the L-16 form. Flatpak permissions do not apply:
+no Flatpak carries it (D8).
+
+| Content | `.deb` | tar.gz | AppImage | Flatpak | Installed at | Test step |
+|---|---|---|---|---|---|---|
+| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | no (D8) | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` |
+| The libraries of the pinned chain | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) |
+| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) |
+| Licences and `BUILDINFO` | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` |
+| GPL source of all of it | released beside the `.deb` | | | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` |
+| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) |
