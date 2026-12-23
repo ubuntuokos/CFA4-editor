@@ -41,6 +41,7 @@ mod media_ops;
 mod probe;
 mod qc;
 mod serve;
+mod serve_feedback;
 mod serve_graphics;
 mod serve_io;
 mod serve_keyimg;
