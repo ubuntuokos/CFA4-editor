@@ -2440,6 +2440,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ingest-capture"
+version = "0.10.0"
+dependencies = [
+ "cfa4-anc",
+ "cfa4-capture",
+ "cfa4-frame",
+ "cfa4-ingest",
+ "cfa4-mxf",
+ "cfa4-time",
+]
+
+[[package]]
 name = "cfa4-interchange"
 version = "0.10.0"
 dependencies = [
