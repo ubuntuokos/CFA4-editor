@@ -215,15 +215,12 @@ graph LR
 | `cfa4-engine/clip_ops.rs` | `cfa4-project` | `Bin`, `EffectInstance`, `Marker`, `Param`, `graphic`, `resolve_auto_points` |
 | `cfa4-engine/clip_ops.rs` | `cfa4-render` | `source_size` |
 | `cfa4-engine/clip_ops.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-engine/cloner.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/cloner.rs` | `cfa4-project` | `ClipId`, `Track`, `TrackId`, `TrackItem` |
-| `cfa4-engine/cloner.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/color.rs` | `cfa4-color` | `ColorSpace`, `clf_broadcast` |
 | `cfa4-engine/color.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/color.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo` |
 | `cfa4-engine/color.rs` | `cfa4-project` | `ClipId`, `DnxConventions`, `MAX_LUT_TEXT_BYTES`, `MAX_PIXEL_ASPECT`, `MediaRef`, `Param`, `TrackItem`, `checked_par` |
-| `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `colorman`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
+| `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
 | `cfa4-engine/color.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/commands.rs` | `cfa4-color` | `WorkingSpace`, `parse_hex`, `to_hex` |
 | `cfa4-engine/commands.rs` | `cfa4-export` | `frame_span` |
@@ -376,7 +373,6 @@ graph LR
 | `cfa4-engine/opatom.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/panels.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/panels.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind`, `find` |
-| `cfa4-engine/panels.rs` | `cfa4-render` | `colorman` |
 | `cfa4-engine/panels.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/paste_media.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/paste_media.rs` | `cfa4-time` | `Tick` |
@@ -413,7 +409,6 @@ graph LR
 | `cfa4-engine/project_manager.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/project_panel.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/project_panel.rs` | `cfa4-project` | `Bin`, `MediaClip` |
-| `cfa4-engine/project_panel.rs` | `cfa4-render` | `colorman` |
 | `cfa4-engine/project_panel.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/project_tools.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-engine/project_tools.rs` | `cfa4-media` | `MediaInfo`, `MediaKind`, `is_importable` |
@@ -427,10 +422,7 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign`, `CaptionTrack` |
-| `cfa4-engine/quick_clip_captions.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/quick_clip_dub.rs` | `cfa4-project` | `ItemId`, `essential` |
-| `cfa4-engine/quick_clip_dub.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -548,8 +540,6 @@ graph LR
 | `cfa4-engine/viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/voiceover.rs` | `cfa4-project` | `ItemId`, `Sequence`, `gtemplate` |
 | `cfa4-engine/voiceover.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/youtube_chapters.rs` | `cfa4-project` | `MarkerKind` |
-| `cfa4-engine/youtube_chapters.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-export/aac_out.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-export/aac_out.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-export/aac_out.rs` | `cfa4-time` | `TimeRange` |
@@ -760,8 +750,8 @@ graph LR
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
-| `cfa4-qc/checks.rs` | `cfa4-color` | `ColorInfo`, `Transfer` |
-| `cfa4-qc/checks.rs` | `cfa4-media` | `AudioStreamInfo`, `MediaInfo`, `MediaKind` |
+| `cfa4-qc/checks.rs` | `cfa4-color` | `Transfer` |
+| `cfa4-qc/checks.rs` | `cfa4-media` | `MediaInfo`, `MediaKind` |
 | `cfa4-qc/checks.rs` | `cfa4-time` | `FrameRate`, `Tick`, `format_timecode_frames` |
 | `cfa4-qc/crosscheck.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-qc/hash.rs` | `cfa4-media` | `ByteReader`, `reader` |
@@ -773,7 +763,6 @@ graph LR
 | `cfa4-qc/picture.rs` | `cfa4-frame` | `Chroma`, `FieldOrder`, `PixelData` |
 | `cfa4-qc/picture.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/run.rs` | `cfa4-media` | `SharedReader`, `reader` |
-| `cfa4-qc/target.rs` | `cfa4-media` | `AudioStreamInfo` |
 | `cfa4-render/audio.rs` | `cfa4-audio-dsp` | `channels` |
 | `cfa4-render/audio.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-render/audio.rs` | `cfa4-project` | `AudioChannels` |
@@ -790,8 +779,8 @@ graph LR
 | `cfa4-render/color_match.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/colorman.rs` | `cfa4-color` | `ColorInfo`, `ColorPipeline`, `HdrMetadata`, `pq_inverse_eotf` |
 | `cfa4-render/colorman.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
-| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators`, `still` |
-| `cfa4-render/colorman.rs` | `cfa4-project` | `Interpretation`, `ItemId`, `ItemKind`, `MediaClip` |
+| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators` |
+| `cfa4-render/colorman.rs` | `cfa4-project` | `ItemId`, `ItemKind` |
 | `cfa4-render/colorman.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/effects.rs` | `cfa4-color` | `GradeSpace`, `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
 | `cfa4-render/effects.rs` | `cfa4-geom` | `Affine` |
@@ -1030,9 +1019,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 862 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (38)
+### Képkocka, kép, pixel (37)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1067,7 +1056,6 @@ A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-media` | `still.rs` | struct | `Raster` |
 | `cfa4-metrics` | `psnr.rs` | struct | `PlaneDiff` |
 | `cfa4-qc` | `patterns.rs` | type | `Planes` |
-| `cfa4-qc` | `target.rs` | struct | `PixelFormat` |
 | `cfa4-render` | `graphic_clip.rs` | struct | `LayerRaster` |
 | `cfa4-render` | `image.rs` | struct | `Image` |
 | `cfa4-render` | `mask.rs` | struct | `ObjectRaster` |
@@ -1132,7 +1120,7 @@ A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `media_index.rs` | enum | `DependencyStatus` |
 | `cfa4-testkit` | `fixtures.rs` | enum | `Status` |
 
-### Hang (61)
+### Hang (59)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1188,8 +1176,6 @@ A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-project` | `multicam.rs` | enum | `MulticamAudio` |
 | `cfa4-project` | `object.rs` | struct | `ObjectSample` |
 | `cfa4-qc` | `audio.rs` | struct | `AudioFacts` |
-| `cfa4-qc` | `target.rs` | struct | `AudioTarget` |
-| `cfa4-qc` | `target.rs` | struct | `LoudnessTarget` |
 | `cfa4-render` | `preview.rs` | struct | `AudioSegment` |
 | `cfa4-smart-edit` | `audio_index.rs` | enum | `AudioCodec` |
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioConfig` |
@@ -1198,7 +1184,7 @@ A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (20)
+### Szín (19)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1220,7 +1206,6 @@ A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
-| `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
 ### Render, kompozíció, előnézet, proxy (71)

@@ -3128,6 +3128,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "command_meta.rs",
+   "name": "CommandMeta"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "commands.rs",
    "name": "CommandSpec"
   },

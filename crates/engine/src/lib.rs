@@ -28,6 +28,7 @@ pub mod captions_titles;
 pub mod clip_ops;
 pub mod cloner;
 pub mod color;
+pub mod command_meta;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
