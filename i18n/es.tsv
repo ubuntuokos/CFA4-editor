@@ -6645,9 +6645,24 @@
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Una lista de investigación, no una lista de compatibilidad. CFA4 no instala ningún controlador: conserve el que su sistema ya usa.
 	The driver catalog could not be read.	No se pudo leer el catálogo de controladores.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 y da una MainSoundConfiguration válida (RDD 52, sección 8.6, ST 429-16)
-	Cloner…	Clonador…
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSCRIPCIÓN
 	GENERATING	GENERANDO
 	ERROR	ERROR
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el área de imagen almacenada y activa del archivo de imagen y exactamente un elemento MCASubDescriptors (RDD 52, sección 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Gancho
+	Call to action	Llamada a la acción
+	Narrator	Narrador
+	Add Variant	Añadir variante
+	Remove Variant	Quitar variante
+	Queue for export	Poner en cola de exportación
+	Make Variants	Crear variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Cada fila se convierte en su propia secuencia de este clip: los medios se comparten, solo las diferencias son nuevas
+	The quick clip's sound	El sonido del clip rápido
+	Same aspect	Misma relación de aspecto
+	Making variants…	Creando variantes…
+	{count} variants made	{count} variantes creadas
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Rellena al menos una fila: un gancho, una llamada a la acción, un narrador, un idioma o una relación de aspecto
+	Quick Clip Variants	Variantes del clip rápido

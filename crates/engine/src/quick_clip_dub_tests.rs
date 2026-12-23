@@ -19,7 +19,7 @@ fn sec(x: f64) -> Tick {
     Tick::from_seconds_f64(x)
 }
 
-fn tmp(name: &str) -> String {
+pub(crate) fn tmp(name: &str) -> String {
     let d = std::env::temp_dir().join(format!("cfa4-qcdub-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&d);
     d.to_string_lossy().into_owned()
@@ -27,7 +27,7 @@ fn tmp(name: &str) -> String {
 
 /// The demo project as a quick clip whose first sound clip is transcribed in `language`: sentences
 /// of four words ("one two three four."), 0.4 s a word, 0.5 s apart, 1.2 s after a sentence.
-fn setup(language: &str, sentences: usize) -> Session {
+pub(crate) fn setup(language: &str, sentences: usize) -> Session {
     let mut s = Session::default();
     s.execute("file.openDemoProject", json!({})).unwrap();
     let q = s.active_sequence().unwrap();
@@ -72,13 +72,13 @@ impl TranslationEngine for Fake {
     }
 }
 
-fn with_fake(s: &mut Session) {
+pub(crate) fn with_fake(s: &mut Session) {
     let mut o = Orchestrator::new();
     o.register(Box::new(Fake)).unwrap();
     s.hte.orchestrator = Arc::new(o);
 }
 
-fn project_json(s: &Session) -> Value {
+pub(crate) fn project_json(s: &Session) -> Value {
     serde_json::to_value(&s.project).unwrap()
 }
 

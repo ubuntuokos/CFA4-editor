@@ -6648,3 +6648,19 @@
 	GENERATING	GÉNÉRATION
 	ERROR	ERREUR
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Le CompositionMetadataAsset indique la zone d'image stockée et la zone active du fichier de piste image, et exactement un élément MCASubDescriptors (RDD 52, section 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Accroche
+	Call to action	Appel à l’action
+	Narrator	Narrateur
+	Add Variant	Ajouter une variante
+	Remove Variant	Supprimer la variante
+	Queue for export	Mettre en file d’exportation
+	Make Variants	Créer les variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Chaque ligne devient sa propre séquence à partir de ce clip : les médias sont partagés, seules les différences sont nouvelles
+	The quick clip's sound	Le son du clip rapide
+	Same aspect	Même format
+	Making variants…	Création des variantes…
+	{count} variants made	{count} variantes créées
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Remplissez au moins une ligne : une accroche, un appel à l’action, un narrateur, une langue ou un format
+	Quick Clip Variants	Variantes du clip rapide

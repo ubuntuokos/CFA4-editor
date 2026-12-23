@@ -6626,3 +6626,19 @@
 	GENERATING	ГЕНЕРАЦИЯ
 	ERROR	ОШИБКА
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задаёт сохранённую и активную область изображения файла видеодорожки и ровно один элемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варианты
+	Hook	Зацепка
+	Call to action	Призыв к действию
+	Narrator	Диктор
+	Add Variant	Добавить вариант
+	Remove Variant	Удалить вариант
+	Queue for export	Поставить в очередь экспорта
+	Make Variants	Создать варианты
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Каждая строка становится отдельной последовательностью из этого клипа: медиа общие, новы только различия
+	The quick clip's sound	Звук быстрого клипа
+	Same aspect	То же соотношение сторон
+	Making variants…	Создание вариантов…
+	{count} variants made	Создано вариантов: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заполните хотя бы одну строку: зацепку, призыв к действию, диктора, язык или соотношение сторон
+	Quick Clip Variants	Варианты быстрого клипа

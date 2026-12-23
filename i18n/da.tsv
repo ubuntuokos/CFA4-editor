@@ -6645,3 +6645,19 @@ export.summary	Low	lav
 	GENERATING	GENERERER
 	ERROR	FEJL
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset angiver det lagrede og det aktive billedområde for billedsporfilen og netop ét MCASubDescriptors-element (RDD 52, afsnit 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianter
+	Hook	Krog
+	Call to action	Opfordring til handling
+	Narrator	Fortæller
+	Add Variant	Tilføj variant
+	Remove Variant	Fjern variant
+	Queue for export	Sæt i eksportkø
+	Make Variants	Lav varianter
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Hver række bliver sin egen sekvens fra dette klip: mediet deles, kun forskellene er nye
+	The quick clip's sound	Lyden fra hurtigklippet
+	Same aspect	Samme billedformat
+	Making variants…	Laver varianter…
+	{count} variants made	{count} varianter lavet
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Udfyld mindst én række: en krog, en opfordring til handling, en fortæller, et sprog eller et billedformat
+	Quick Clip Variants	Varianter af hurtigklip

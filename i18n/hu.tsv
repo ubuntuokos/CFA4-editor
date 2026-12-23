@@ -6877,3 +6877,19 @@ gesture.error	{key} is required	{key} megadása kötelező
 	GENERATING	GENERÁL
 	ERROR	HIBA
 	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megadja a képsávfájl tárolt és aktív képterületét, valamint pontosan egy MCASubDescriptors elemet (RDD 52, 8.6. szakasz, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Változatok
+	Hook	Horog
+	Call to action	Cselekvésre ösztönzés
+	Narrator	Narrátor
+	Add Variant	Változat hozzáadása
+	Remove Variant	Változat eltávolítása
+	Queue for export	Exportsorba állítás
+	Make Variants	Változatok készítése
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Minden sorból saját szekvencia lesz ebből a klipből: a média közös, csak a különbségek újak
+	The quick clip's sound	A gyors klip hangja
+	Same aspect	Azonos képarány
+	Making variants…	Változatok készítése…
+	{count} variants made	{count} változat elkészült
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Tölts ki legalább egy sort: horog, cselekvésre ösztönzés, narrátor, nyelv vagy képarány
+	Quick Clip Variants	Gyors klip változatai
