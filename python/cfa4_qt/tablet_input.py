@@ -124,3 +124,121 @@ class Stroke:
     def measured_pressure(self) -> bool:
         """True only if at least one point came from a pen that reported pressure."""
         return any(p.source == "tablet" and p.pressure is not None for p in self.points)
+
+
+MAX_STROKES_PER_LAYER = 5_000  # plan 14.2 proposal, approved 2026-12-23
+
+_CAP_NAMES = (("Pressure", "pressure"), ("XTilt", "tilt"), ("Rotation", "rotation"))
+
+
+def device_caps(device: Any) -> tuple[str, ...]:
+    """The capabilities (``pressure``, ``tilt``, ``rotation``) a ``QPointingDevice`` reports.
+
+    Unknown or failing devices report nothing, so no value is invented (plan 5.1).
+    """
+    try:
+        caps = device.capabilities()
+    except Exception:  # a foreign object must never crash the GUI (R2.1)
+        return ()
+    found: list[str] = []
+    for member_name, key in _CAP_NAMES:
+        member = getattr(type(caps), member_name, None)
+        try:
+            if member is not None and member in caps:
+                found.append(key)
+        except TypeError:
+            continue
+    return tuple(found)
+
+
+def sample_from_qt_tablet_event(event: Any, scale: tuple[float, float] = (1.0, 1.0)) -> TabletSample | None:
+    """A validated sample from a ``QTabletEvent`` (duck-typed: position, pressure, tilt, rotation).
+
+    ``scale`` is the widget-to-image factor; the position is converted by the caller's mapping when it is
+    richer than a scale (plan 5.1: coordinates are in the media image space).
+    """
+    try:
+        pos = event.position()
+        sx, sy = scale
+        eraser = getattr(getattr(event, "pointerType", lambda: None)(), "name", "") == "Eraser"
+        return sample_from_tablet(
+            pos.x() * sx,
+            pos.y() * sy,
+            event.pressure(),
+            event.xTilt(),
+            event.yTilt(),
+            event.rotation(),
+            caps=device_caps(event.pointingDevice()),
+            eraser=eraser,
+            t_ms=event.timestamp(),
+        )
+    except Exception:  # hostile or incomplete event object: drop the sample, keep running (R2.1, R2.4)
+        return None
+
+
+@dataclass
+class LayerStrokes:
+    """The strokes of one layer, at most :data:`MAX_STROKES_PER_LAYER` (the finished ones are kept)."""
+
+    limit: int = MAX_STROKES_PER_LAYER
+    strokes: list[Stroke] = field(default_factory=list)
+    rejected: int = 0
+
+    def finish(self, stroke: Stroke) -> bool:
+        """Keep a finished, non-empty stroke; ``False`` if it was empty or the layer is full."""
+        if not stroke.points:
+            return False
+        if len(self.strokes) >= max(self.limit, 0):
+            self.rejected += 1
+            return False
+        self.strokes.append(stroke)
+        return True
+
+
+class PenTracker:
+    """Press/move/release logic for one drawing surface: tablet first, mouse as fallback.
+
+    * A tablet stroke ignores every mouse event until it ends, and a synthesized mouse event (made by Qt or
+      the system from a pen or touch event) is always ignored: no double stroke (plan 5.1).
+    * A real mouse draws without measured pressure.
+    * ``release`` returns the finished stroke; the caller sends it to the engine as one command.
+    """
+
+    def __init__(self, limit: int = MAX_POINTS_PER_STROKE) -> None:
+        self._limit = limit
+        self._stroke: Stroke | None = None
+        self._source: Source | None = None
+
+    @property
+    def active(self) -> bool:
+        return self._stroke is not None
+
+    def _accepts(self, source: Source, synthetic: bool) -> bool:
+        if source == "mouse" and synthetic:
+            return False
+        return self._source in (None, source)
+
+    def press(self, sample: TabletSample | None, synthetic: bool = False) -> bool:
+        if sample is None or self._stroke is not None or not self._accepts(sample.source, synthetic):
+            return False
+        self._stroke = Stroke(limit=self._limit)
+        self._source = sample.source
+        self._stroke.add(sample)
+        return True
+
+    def move(self, sample: TabletSample | None, synthetic: bool = False) -> bool:
+        if sample is None or self._stroke is None or not self._accepts(sample.source, synthetic):
+            return False
+        return self._stroke.add(sample)
+
+    def release(self, sample: TabletSample | None = None, synthetic: bool = False) -> Stroke | None:
+        if self._stroke is None or (sample is not None and not self._accepts(sample.source, synthetic)):
+            return None
+        if sample is not None:
+            self._stroke.add(sample)
+        done, self._stroke, self._source = self._stroke, None, None
+        return done if done.points else None
+
+    def cancel(self) -> None:
+        self._stroke = None
+        self._source = None
