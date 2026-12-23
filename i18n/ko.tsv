@@ -6422,3 +6422,7 @@
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	소리 언어를 선택하십시오. 없으면 DCP-o-matic이 소리를 영어(en-US)로 표시합니다.
 	Smart Cut cancelled; nothing was written.	스마트 컷이 취소되었습니다. 아무것도 기록되지 않았습니다.
 	The engine did not start the Smart Cut.	엔진이 스마트 컷을 시작하지 않았습니다.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 상태
+	Make DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	Make KDM with DCP-o-matic…	DCP-o-matic으로 KDM 만들기…

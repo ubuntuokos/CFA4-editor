@@ -6390,3 +6390,7 @@ export.summary	Low	తక్కువ
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	ధ్వని భాషను ఎంచుకోండి: అది లేకపోతే DCP-o-matic ధ్వనిని ఆంగ్లం (en-US)గా గుర్తిస్తుంది.
 	Smart Cut cancelled; nothing was written.	స్మార్ట్ కట్ రద్దు చేయబడింది; ఏదీ వ్రాయబడలేదు.
 	The engine did not start the Smart Cut.	ఇంజిన్ స్మార్ట్ కట్‌ను ప్రారంభించలేదు.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic స్థితి
+	Make DCP with DCP-o-matic…	DCP-o-maticతో DCP సృష్టించండి…
+	Make KDM with DCP-o-matic…	DCP-o-maticతో KDM సృష్టించండి…

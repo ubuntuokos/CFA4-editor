@@ -6428,3 +6428,7 @@ export.summary	Low	thấp
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Hãy chọn ngôn ngữ âm thanh: nếu thiếu, DCP-o-matic sẽ đánh dấu âm thanh là tiếng Anh (en-US).
 	Smart Cut cancelled; nothing was written.	Đã hủy Cắt thông minh; không có gì được ghi.
 	The engine did not start the Smart Cut.	Công cụ không khởi chạy Cắt thông minh.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Trạng thái DCP-o-matic
+	Make DCP with DCP-o-matic…	Tạo DCP bằng DCP-o-matic…
+	Make KDM with DCP-o-matic…	Tạo KDM bằng DCP-o-matic…

@@ -6430,3 +6430,7 @@ export.summary	Low	madal
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valige heli keel: ilma selleta märgiks DCP-o-matic heli inglisekeelseks (en-US).
 	Smart Cut cancelled; nothing was written.	Nutikas lõikamine tühistati; midagi ei kirjutatud.
 	The engine did not start the Smart Cut.	Mootor ei käivitanud nutikat lõikamist.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-maticu olek
+	Make DCP with DCP-o-matic…	Loo DCP DCP-o-maticuga…
+	Make KDM with DCP-o-matic…	Loo KDM DCP-o-maticuga…

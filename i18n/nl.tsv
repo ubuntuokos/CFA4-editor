@@ -6428,3 +6428,7 @@ export.summary	Low	laag
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Kies de taal van het geluid: zonder die zou DCP-o-matic het geluid als Engels (en-US) markeren.
 	Smart Cut cancelled; nothing was written.	Slim knippen geannuleerd; er is niets geschreven.
 	The engine did not start the Smart Cut.	De engine heeft het slim knippen niet gestart.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	DCP maken met DCP-o-matic…
+	Make KDM with DCP-o-matic…	KDM maken met DCP-o-matic…

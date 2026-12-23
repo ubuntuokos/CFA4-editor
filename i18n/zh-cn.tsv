@@ -6427,3 +6427,7 @@
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	请选择声音语言：否则 DCP-o-matic 会把声音标记为英语 (en-US)。
 	Smart Cut cancelled; nothing was written.	智能剪切已取消；未写入任何内容。
 	The engine did not start the Smart Cut.	引擎未启动智能剪切。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 状态
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 制作 KDM…

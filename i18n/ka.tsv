@@ -6430,3 +6430,7 @@ export.summary	Low	დაბალი
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	აირჩიეთ ხმის ენა: მის გარეშე DCP-o-matic ხმას ინგლისურად (en-US) მონიშნავდა.
 	Smart Cut cancelled; nothing was written.	ჭკვიანი ჭრა გაუქმდა; არაფერი ჩაწერილა.
 	The engine did not start the Smart Cut.	ძრავამ ჭკვიანი ჭრა არ დაიწყო.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-ის სტატუსი
+	Make DCP with DCP-o-matic…	DCP-ის შექმნა DCP-o-matic-ით…
+	Make KDM with DCP-o-matic…	KDM-ის შექმნა DCP-o-matic-ით…
