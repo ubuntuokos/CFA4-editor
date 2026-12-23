@@ -218,24 +218,3 @@ fn download_model_needs_the_accepted_licence() {
         assert!(e.contains("licenseAccepted"), "{p}: {e}");
     }
 }
-
-#[test]
-fn expected_languages_are_checked_and_the_setting_is_read_leniently() {
-    let (mut s, item, _) = session();
-    for bad in [json!(["xx"]), json!("hu"), json!(["hu", "not a language"])] {
-        let r = s.execute("transcript.generate", json!({"items": [item.0], "expectedLanguages": bad}));
-        assert!(r.is_err(), "{bad}");
-    }
-    let ok = s.execute("transcript.generate", json!({"items": [item.0], "expectedLanguages": ["hu", "EN"]}));
-    assert!(ok.is_ok(), "{ok:?}");
-    // a stale setting never stops a transcription
-    s.prefs.media_analysis.expected_languages = "hu, zz".into();
-    assert!(s.execute("transcript.generate", json!({"items": [item.0]})).is_ok());
-}
-
-#[test]
-fn the_default_language_choice_is_the_whisper_table_with_hungarian() {
-    let choices = crate::settings::LANGUAGES_FOR_TEST;
-    assert_eq!(choices.len(), 99);
-    assert!(choices.contains(&("hu", "Hungarian")));
-}

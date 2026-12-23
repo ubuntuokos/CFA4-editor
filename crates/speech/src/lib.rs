@@ -18,7 +18,6 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod diarize;
-pub mod languages;
 pub mod mel;
 pub mod models;
 pub mod prefilter;
@@ -74,9 +73,6 @@ impl From<std::io::Error> for SpeechError {
 pub struct Options {
     /// ISO 639-1 language code; `None` = detect from the first 30 s.
     pub language: Option<String>,
-    /// The languages a film is expected to contain (ISO 639-1, see [`languages`]): detection picks
-    /// only among them. Empty = every language the model knows. Ignored when `language` is set.
-    pub expected_languages: Vec<String>,
     /// Label speakers ([`diarize`]); otherwise every word gets speaker 0.
     pub diarize: bool,
     /// Upper bound for the number of speakers found.
@@ -85,7 +81,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { language: None, expected_languages: Vec::new(), diarize: true, max_speakers: 6 }
+        Self { language: None, diarize: true, max_speakers: 6 }
     }
 }
 

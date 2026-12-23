@@ -906,9 +906,6 @@ pub struct MediaAnalysisPrefs {
     pub language_auto_detect: bool,
     /// "Default language" (ISO 639-1).
     pub default_language: String,
-    /// "Expected languages" (MI-N1): ISO 639-1 codes separated by commas, e.g. `hu, en`; language
-    /// detection picks only among them. Empty = every supported language.
-    pub expected_languages: String,
     /// Speech model (`transcript.models`).
     pub whisper_model: String,
 }
@@ -923,7 +920,6 @@ impl Default for MediaAnalysisPrefs {
             speaker_labeling: "on".into(),
             language_auto_detect: false,
             default_language: "en".into(),
-            expected_languages: String::new(),
             whisper_model: cfa4_speech::models::DEFAULT_MODEL.into(),
         }
     }
@@ -1304,10 +1300,20 @@ const ANALYSIS_CACHE: &[(&str, &str)] = &[("mediaCache", "In the Media Cache"), 
 const TRANSCRIBE_SCOPE: &[(&str, &str)] =
     &[("sequenceClips", "Auto-transcribe only clips in sequences"), ("allImported", "Auto-transcribe all imported clips")];
 const SPEAKERS: &[(&str, &str)] = &[("on", "Label speakers"), ("off", "Don't label speakers")];
-/// The speech recogniser's languages: the table of the Whisper tokenizer (MI-N1), `hu` included.
-const LANGUAGES: &[(&str, &str)] = cfa4_speech::languages::WHISPER_LANGUAGES;
-#[cfg(test)]
-pub(crate) const LANGUAGES_FOR_TEST: &[(&str, &str)] = LANGUAGES;
+const LANGUAGES: &[(&str, &str)] = &[
+    ("en", "English"),
+    ("es", "Spanish"),
+    ("fr", "French"),
+    ("de", "German"),
+    ("it", "Italian"),
+    ("pt", "Portuguese"),
+    ("nl", "Dutch"),
+    ("ja", "Japanese"),
+    ("ko", "Korean"),
+    ("zh", "Chinese"),
+    ("ru", "Russian"),
+    ("hi", "Hindi"),
+];
 const MODELS: &[(&str, &str)] =
     &[("whisper-tiny", "Whisper tiny (fastest)"), ("whisper-base", "Whisper base (balanced)"), ("whisper-small", "Whisper small (most accurate)")];
 const CACHE_MGMT: &[(&str, &str)] = &[
@@ -1772,7 +1778,6 @@ static CATEGORIES: &[Category] = &[
                     f("mediaAnalysis.speakerLabeling", "Speaker Labeling", Kind::Choice(SPEAKERS), true),
                     b("mediaAnalysis.languageAutoDetect", "Enable language auto-detection", true),
                     f("mediaAnalysis.defaultLanguage", "Default language", Kind::Choice(LANGUAGES), true),
-                    f("mediaAnalysis.expectedLanguages", "Expected languages (e.g. hu, en)", Kind::Text, true),
                     f("mediaAnalysis.whisperModel", "Speech model", Kind::Choice(MODELS), true),
                 ],
             ),
