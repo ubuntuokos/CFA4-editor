@@ -257,3 +257,25 @@ fn report_json_has_schema_and_verdict() {
     assert_eq!(v["schema"], "cfa4-pkg-report/1");
     assert_eq!(v["verdict"], "PASS");
 }
+
+#[test]
+fn overall_maps_to_the_exit_codes_of_the_plan() {
+    use cfa4_pkg_validate::{Counts, Overall};
+    let w = Counts { warning: 1, ..Counts::default() };
+    assert_eq!(Overall::of(Verdict::Pass, &Counts::default()).exit_code(), 0);
+    assert_eq!(Overall::of(Verdict::Pass, &w).exit_code(), 1);
+    // a failed, incomplete or interrupted validation is never success
+    for v in [Verdict::Fail, Verdict::Incomplete, Verdict::Interrupted] {
+        assert_eq!(Overall::of(v, &Counts::default()).exit_code(), 2, "{v:?}");
+        assert_eq!(Overall::of(v, &w).exit_code(), 2, "{v:?}");
+    }
+    assert_eq!(Overall::default().exit_code(), 2, "the default is the strict one");
+}
+
+#[test]
+fn every_rule_id_is_documented() {
+    let doc = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/pkg-validate.md")).unwrap();
+    for (id, _) in cfa4_pkg_validate::rules::RULES {
+        assert!(doc.contains(id), "{id} is not in docs/pkg-validate.md");
+    }
+}

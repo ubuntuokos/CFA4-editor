@@ -89,6 +89,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod pkg;
 pub mod plan;
 pub mod plane_track;
 pub mod presets;
@@ -1853,6 +1854,8 @@ mod panels_tests;
 mod par_tests;
 #[cfg(test)]
 mod paste_media_tests;
+#[cfg(test)]
+mod pkg_tests;
 #[cfg(test)]
 mod place_items_tests;
 #[cfg(test)]

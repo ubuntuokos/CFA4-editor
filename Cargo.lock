@@ -2055,6 +2055,7 @@ dependencies = [
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-pack",
+ "cfa4-pkg-validate",
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",

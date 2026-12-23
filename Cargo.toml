@@ -189,6 +189,7 @@ cfa4-gate = { path = "crates/gate" }
 cfa4-pack = { path = "crates/pack" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
+cfa4-pkg-validate = { path = "crates/pkg-validate" }
 cfa4-ingest = { path = "crates/ingest" }
 cfa4-ingest-capture = { path = "crates/ingest-capture" }
 cfa4-export = { path = "crates/export" }

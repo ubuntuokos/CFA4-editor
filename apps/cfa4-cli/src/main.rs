@@ -153,6 +153,12 @@ SUBCOMMANDS
                                 --checkpoint keeps the decode progress per stream, so an
                                 interrupted run of the same file continues (removed when done).
                                 Exit code: 0 PASS, 3 WARN, 4 FAIL, 5 INCOMPLETE
+  pkg validate <folder> [--profile ID|file.json] [--report out.json]
+                                check a broadcast delivery package folder with a package profile (default
+                                broadcast-delivery-basic; docs/pkg-validate.md); runs the engine command
+                                pkg.validate; prints the cfa4-pkg-report/1 JSON, or saves it with --report
+                                (outside the package) and prints a summary. Read-only.
+                                Exit code: 0 PASS, 1 WARN, 2 FAIL (also an incomplete check)
   binaural <in> <out.wav> [--hrtf builtin|file.maudhrtf] [--room 0..1] [--lfe-db -30..0]
                        the sound through the headphone monitor's renderer, as a binaural stereo WAV
   media-ops list | doctor | plan '<request>' | run [--unconfined] '<request>'
@@ -612,6 +618,27 @@ async fn cli() {
             }
             let _ = std::io::Write::flush(&mut std::io::stdout());
             std::process::exit(qc::exit_code(report.summary.verdict));
+        }
+        "pkg" => {
+            let (Some("validate"), Some(root)) = (a.pos(1), a.pos(2)) else { usage("pkg validate <folder> [--profile ID|file.json] [--report out.json]") };
+            let mut params = json!({"root": root});
+            if let Some(p) = a.opt("--profile") {
+                params["profile"] = json!(p);
+            }
+            if let Some(out) = a.opt("--report") {
+                params["out"] = json!(out);
+            }
+            let mut b = Backend::open(&a);
+            let v = b.exec("pkg.validate", params).await.unwrap_or_else(|e| fail(format!("pkg validate: {e}")));
+            let v = v.get("result").unwrap_or(&v);
+            if a.opt("--report").is_some() {
+                outln!("{}", v.get("summary").and_then(Value::as_str).unwrap_or_default().trim_end());
+            } else {
+                print(&a, v.get("report").unwrap_or(v));
+            }
+            let _ = std::io::Write::flush(&mut std::io::stdout());
+            // a missing code is the strict one: a package that could not be judged is not a pass
+            std::process::exit(v.get("exitCode").and_then(Value::as_i64).and_then(|c| i32::try_from(c).ok()).unwrap_or(2));
         }
         "binaural" => {
             let (Some(input), Some(out)) = (a.pos(1), a.pos(2)) else {
