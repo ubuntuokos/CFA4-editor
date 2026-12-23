@@ -1301,6 +1301,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ai-jobs"
+version = "0.10.0"
+dependencies = [
+ "async-trait",
+ "cfa4-ai-runtime-api",
+ "cfa4-audit",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "toml",
+]
+
+[[package]]
+name = "cfa4-ai-runtime-api"
+version = "0.10.0"
+dependencies = [
+ "async-trait",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
 name = "cfa4-alsa-announce"
 version = "0.10.0"
 dependencies = [
@@ -1926,10 +1954,13 @@ dependencies = [
 name = "cfa4-engine"
 version = "0.10.0"
 dependencies = [
+ "async-trait",
  "base64 0.23.1",
+ "cfa4-ai-jobs",
  "cfa4-approval",
  "cfa4-atracenc",
  "cfa4-audio-dsp",
+ "cfa4-audit",
  "cfa4-auro",
  "cfa4-captions",
  "cfa4-cfx",
@@ -1998,6 +2029,8 @@ dependencies = [
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
  "uuid",
  "web-time",
  "zeroize",

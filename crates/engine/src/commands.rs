@@ -3,6 +3,7 @@
 
 use std::sync::OnceLock;
 
+use cfa4_approval::{Actor, ApprovalStatus as LedgerStatus};
 use cfa4_edit as edit;
 use cfa4_edit::{Edge, TrimMode};
 use cfa4_media::Generator;
@@ -1955,7 +1956,8 @@ fn build() -> Vec<CommandSpec> {
         // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
         // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
         // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
-        // acceptance is a different record and never goes through here.
+        // acceptance is a different record and never goes through here. The decision goes into
+        // the `ai.job.approve` audit chain (`Session.ai_job_audit`, `cfa4-audit` rules).
         cmd!(
             "ai.job.approve",
             "Decide on an AI Job Step",
@@ -1973,22 +1975,32 @@ fn build() -> Vec<CommandSpec> {
                 let action = str_p(p, "action").ok_or_else(|| bad(C, "need `action` (approve, reject, expire)"))?;
                 let note = str_p(p, "note").unwrap_or("");
                 let to = match action {
-                    "approve" => cfa4_approval::ApprovalStatus::Approved,
-                    "reject" | "expire" => cfa4_approval::ApprovalStatus::Rejected,
+                    "approve" => LedgerStatus::Approved,
+                    "reject" | "expire" => LedgerStatus::Rejected,
                     _ => return Err(bad(C, format!("unknown action `{action}`; use approve, reject or expire"))),
                 };
-                let current = match s.approvals.status(id, version) {
-                    Some(status) => status,
-                    None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
-                };
-                if current != cfa4_approval::ApprovalStatus::PendingReview {
-                    return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
-                }
                 let note = if action == "expire" { if note.is_empty() { "expired".to_string() } else { format!("expired: {note}") } } else { note.to_string() };
-                let record = s
-                    .approvals
-                    .transition(id, version, to, cfa4_approval::Actor::User("person".into()), false, false, &note)
-                    .map_err(|e| bad(C, e.to_string()))?;
+                // The status check and the transition are one step: the ledger lock is held across both.
+                let record = {
+                    let mut ledger = s.approvals.lock().unwrap_or_else(|e| e.into_inner());
+                    let current = match ledger.status(id, version) {
+                        Some(status) => status,
+                        None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
+                    };
+                    if current != LedgerStatus::PendingReview {
+                        return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
+                    }
+                    ledger.transition(id, version, to, Actor::User("person".into()), false, false, &note).map_err(|e| bad(C, e.to_string()))?
+                };
+                let mut fields = serde_json::Map::new();
+                fields.insert("task_id".into(), json!(id));
+                fields.insert("step".into(), json!(version));
+                fields.insert("choice".into(), json!(action));
+                fields.insert("decision".into(), json!(record.to.name()));
+                fields.insert("actor".into(), json!("person"));
+                fields.insert("ledger_seq".into(), json!(record.seq));
+                fields.insert("note".into(), json!(record.note));
+                let event = s.ai_job_audit.next("ai.job.approve", fields).map_err(|e| bad(C, e.to_string()))?;
                 Ok(json!({
                     "id": id,
                     "version": version,
@@ -1996,6 +2008,7 @@ fn build() -> Vec<CommandSpec> {
                     "status": record.to.name(),
                     "seq": record.seq,
                     "note": record.note,
+                    "audit": { "seq": event["seq"], "hash": event["hash"] },
                 }))
             }
         ),

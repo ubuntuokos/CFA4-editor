@@ -70,6 +70,8 @@ cfa4-live = { workspace = true }
 cfa4-speech = { workspace = true }
 cfa4-tasks = { workspace = true }
 cfa4-approval = { workspace = true }
+cfa4-audit = { workspace = true }
+cfa4-ai-jobs = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
@@ -89,6 +91,9 @@ chrono = { workspace = true }
 log = { workspace = true }
 cfa4-docpath = { workspace = true }
 sha2 = { workspace = true }
+async-trait = "0.1.92"
+tokio = { version = "1.54.1", features = ["rt", "sync", "time", "macros"] }
+tokio-util = { version = "0.7.19", default-features = false }
 web-time = "1"
 
 [dev-dependencies]

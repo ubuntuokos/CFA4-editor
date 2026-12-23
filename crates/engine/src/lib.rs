@@ -13,6 +13,7 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod ai_jobs_approval;
 pub mod ai_runtime;
 pub mod as02_import;
 mod atrac_convert;
@@ -616,8 +617,11 @@ pub struct Session {
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
-    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written.
-    pub approvals: cfa4_approval::ApprovalLedger,
+    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written. Shared with the
+    /// `ApprovalPort` adapter (`ai_jobs_approval::LedgerApprovalPort`) that the job loop reads.
+    pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
+    /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
+    pub ai_job_audit: ai_jobs_approval::AiJobAudit,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -775,7 +779,8 @@ impl Session {
             external_log_path: None,
             external_approvals: Default::default(),
             expr_trust: Default::default(),
-            approvals: Default::default(),
+            approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
+            ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -1693,6 +1698,8 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 
 #[cfg(test)]
 mod aaf_omf_tests;
+#[cfg(test)]
+mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
 #[cfg(test)]

@@ -1891,6 +1891,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_jobs_approval.rs",
+   "name": "AiJobAudit"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "autosave.rs",
    "name": "Status"
   },
@@ -2915,6 +2922,13 @@
    "kind": "struct",
    "module": "transform.rs",
    "name": "OutputTransform"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_jobs_approval.rs",
+   "name": "LedgerApprovalPort"
   },
   {
    "class": "other",
