@@ -152,6 +152,7 @@ cfa4-flac = { path = "crates/flac" }
 cfa4-opus = { path = "crates/opus" }
 cfa4-h264enc = { path = "crates/h264enc" }
 cfa4-audio-dsp = { path = "crates/audio-dsp" }
+cfa4-midi = { path = "crates/midi" }
 cfa4-frame = { path = "crates/frame" }
 cfa4-media = { path = "crates/media" }
 cfa4-approval = { path = "crates/approval" }

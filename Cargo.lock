@@ -2621,6 +2621,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-midi"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "roxmltree",
+ "serde",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-mobiclip"
 version = "0.10.0"
 dependencies = [
