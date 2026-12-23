@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# wgpu compositor (crates/gpu). wgpu itself is MIT OR Apache-2.0; the CFA4 crate is GPL-3.0-or-later.
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "gpu.wgpu"
+display_name = "wgpu compositor"
+kind = "GpuBackend"
+version = "0.10.0"
+sandbox_profile = "engine"
+fallback_priority = 20
+route_backend_id = "wgpu"
+network = "none"
+notes = "wgpu 30 is MIT OR Apache-2.0 (AR-0 licence matrix); vendor-neutral Vulkan path."
+
+[[capabilities]]
+id = "video.display.composite"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+rust_crate = "cfa4-gpu"
+rust_symbol = "cfa4_gpu"
+
+[resource_profile]
+cpu_threads_max = 8
+ram_mib_max = 2048
+gpu = "required"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "crates/gpu"
+source_revision = "workspace"
+build = "in-tree"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

@@ -1278,6 +1278,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-adapters"
+version = "0.10.0"
+dependencies = [
+ "cfa4-audit",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "toml",
+]
+
+[[package]]
 name = "cfa4-adpcm"
 version = "0.10.0"
 dependencies = [
