@@ -406,6 +406,14 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     let mut partial = Vec::new();
     el(&mut partial, MASTERING_METADATA, &m);
     assert!(crate::meta::parse_colour(&partial).lossy);
+    // ten children, but one field ten times: still nine missing, so not exact
+    let mut rep = Vec::new();
+    for _ in 0..10 {
+        el_float(&mut rep, LUMINANCE_MAX, 1000.0);
+    }
+    let mut repeated = Vec::new();
+    el(&mut repeated, MASTERING_METADATA, &rep);
+    assert!(crate::meta::parse_colour(&repeated).lossy);
 }
 
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream

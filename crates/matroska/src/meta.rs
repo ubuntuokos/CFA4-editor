@@ -357,27 +357,60 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
             MAX_FALL => c.max_fall = v(),
             MASTERING_METADATA => {
                 let mut m = MasteringMetadata::default();
-                let mut known = 0;
+                // one bit per known field; a repeated field is not exact either
+                let mut seen = 0u16;
+                let mut repeated = false;
                 let mut inner = Children::new(e.data);
                 for x in inner.by_ref() {
                     let f = float(x.data);
-                    known += 1;
-                    match x.id {
-                        PRIMARY_R_X => m.primaries[0].0 = f,
-                        PRIMARY_R_Y => m.primaries[0].1 = f,
-                        PRIMARY_G_X => m.primaries[1].0 = f,
-                        PRIMARY_G_Y => m.primaries[1].1 = f,
-                        PRIMARY_B_X => m.primaries[2].0 = f,
-                        PRIMARY_B_Y => m.primaries[2].1 = f,
-                        WHITE_POINT_X => m.white_point.0 = f,
-                        WHITE_POINT_Y => m.white_point.1 = f,
-                        LUMINANCE_MAX => m.luminance_max = f,
-                        LUMINANCE_MIN => m.luminance_min = f,
-                        _ => known -= 1,
-                    }
+                    let bit: u16 = match x.id {
+                        PRIMARY_R_X => {
+                            m.primaries[0].0 = f;
+                            1 << 0
+                        }
+                        PRIMARY_R_Y => {
+                            m.primaries[0].1 = f;
+                            1 << 1
+                        }
+                        PRIMARY_G_X => {
+                            m.primaries[1].0 = f;
+                            1 << 2
+                        }
+                        PRIMARY_G_Y => {
+                            m.primaries[1].1 = f;
+                            1 << 3
+                        }
+                        PRIMARY_B_X => {
+                            m.primaries[2].0 = f;
+                            1 << 4
+                        }
+                        PRIMARY_B_Y => {
+                            m.primaries[2].1 = f;
+                            1 << 5
+                        }
+                        WHITE_POINT_X => {
+                            m.white_point.0 = f;
+                            1 << 6
+                        }
+                        WHITE_POINT_Y => {
+                            m.white_point.1 = f;
+                            1 << 7
+                        }
+                        LUMINANCE_MAX => {
+                            m.luminance_max = f;
+                            1 << 8
+                        }
+                        LUMINANCE_MIN => {
+                            m.luminance_min = f;
+                            1 << 9
+                        }
+                        _ => 0,
+                    };
+                    repeated |= seen & bit != 0;
+                    seen |= bit;
                 }
                 // all ten fields present and the children readable, or the metadata is not exact
-                c.lossy |= known != 10 || inner.damaged();
+                c.lossy |= seen != 0x3ff || repeated || inner.damaged();
                 c.mastering = Some(m);
             }
             _ => {}
