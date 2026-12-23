@@ -6619,3 +6619,4 @@
 	Driver research catalog	Исследовательский каталог драйверов
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Это список для изучения, а не список поддерживаемых устройств. CFA4 не устанавливает драйверы: оставьте драйвер, который ваша система уже использует.
 	The driver catalog could not be read.	Не удалось прочитать каталог драйверов.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset указывает DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и содержит допустимую MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)

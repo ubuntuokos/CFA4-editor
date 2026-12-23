@@ -6639,3 +6639,4 @@ export.summary	Low	žema
 	Driver research catalog	Tvarkyklių tyrimo katalogas
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Tai tyrimo sąrašas, o ne palaikomų įrenginių sąrašas. CFA4 neįdiegia jokios tvarkyklės: palikite tą, kurią jūsų sistema jau naudoja.
 	The driver catalog could not be read.	Nepavyko perskaityti tvarkyklių katalogo.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nurodo DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 ir pateikia tinkamą MainSoundConfiguration (RDD 52, 8.6 skyrius, ST 429-16)

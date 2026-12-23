@@ -1115,6 +1115,46 @@ fn rdd52_tracks_rule_arrived_with_profile_version_3() {
     assert_eq!(rules::find(RDD52_TRACKS).map(|r| r.task), Some("ISDCF-02"));
 }
 
+/// A `CompositionMetadataAsset` with the `Application` property `props` and `config`.
+fn meta_asset(n: u32, props: &[(&str, &str)], config: Option<&str>) -> String {
+    let list: String = props.iter().map(|(k, v)| format!("<m:Property><m:Name>{k}</m:Name><m:Value>{v}</m:Value></m:Property>")).collect();
+    let config = config.map(|c| format!("<m:MainSoundConfiguration>{c}</m:MainSoundConfiguration>")).unwrap_or_default();
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{config}\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://isdcf.com/ns/cplmd/app\"><m:Name>Application</m:Name><m:PropertyList>{list}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+#[test]
+fn rdd52_composition_metadata_names_the_profile_and_a_valid_sound_configuration() {
+    let end = "</AssetList></Reel></ReelList>";
+    let run = |name: &str, asset: String| {
+        let r = rdd52_docs(name, vec![(end, format!("{asset}{end}"))], vec![]);
+        (messages(&r, RDD52_METADATA_FIELDS, Status::Fail), messages(&r, RDD52_METADATA_FIELDS, Status::Warning))
+    };
+    let good = [("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv2.1")];
+    let (f, w) = run("rdd52-meta-good", meta_asset(50, &good, Some("51/L,R,C,LFE,Ls,Rs")));
+    assert!(f.is_empty() && w.is_empty(), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-wrong-profile", meta_asset(51, &[("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv1")], None));
+    assert!(f.iter().any(|m| m.contains("is 'SMPTE-RDD-52:2020-Bv1'")), "{f:?}");
+    let (f, _) = run("rdd52-meta-no-profile", meta_asset(52, &[], None));
+    assert!(f.iter().any(|m| m.contains("has no DCP Constraints Profile")), "{f:?}");
+    let (f, w) = run("rdd52-meta-iab", meta_asset(53, &[("IAB Profile", "SMPTE-ST-2098-2:2019-P1")], None));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("IAB Profile")), "{f:?} {w:?}");
+    let (f, w) = run("rdd52-meta-bad-config", meta_asset(54, &good, Some("61/L,R,C,LFE")));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("soundfield '61'")), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-twice", meta_asset(55, &good, Some("51/L,R,C,L")));
+    assert!(f.iter().any(|m| m.contains("'L' twice")), "{f:?}");
+}
+
+#[test]
+fn rdd52_metadata_fields_rule_arrived_with_profile_version_6() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_METADATA_FIELDS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 5).unwrap().contains(RDD52_METADATA_FIELDS));
+    assert_eq!(rules::find(RDD52_METADATA_FIELDS).map(|r| r.task), Some("ISDCF-04"));
+}
+
 /// A 16-channel sound track file with `assignment` and the MCA `labels` (symbol, channel).
 fn mca_sound(assignment: Option<[u8; 16]>, labels: &[(&str, Option<u32>)]) -> Vec<u8> {
     const GROUP: [u8; 16] = [0x51; 16];

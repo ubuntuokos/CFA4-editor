@@ -120,7 +120,7 @@ fn profile_files_are_read_with_a_size_limit() {
 #[test]
 fn auxiliary_data_rule_is_optional_from_the_next_versions() {
     use cfa4_dcp_validate::rules::AUX_DATA;
-    for (id, old, new, added) in [("smpte-cinema", 3, 4, 1), ("delivery-preflight", 3, 4, 1), ("rdd52-bv21", 1, 5, 4)] {
+    for (id, old, new, added) in [("smpte-cinema", 3, 4, 1), ("delivery-preflight", 3, 4, 1), ("rdd52-bv21", 1, 6, 5)] {
         let before = Profile::builtin_version(id, old).unwrap();
         // the version that brought the rule (a later one, DCP-29, added DCP.LANG.001 on top)
         let after = Profile::builtin_version(id, new).unwrap();

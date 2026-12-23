@@ -6644,3 +6644,4 @@
 	Driver research catalog	Katalog riset driver
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Daftar riset, bukan daftar dukungan. CFA4 tidak memasang driver apa pun: pertahankan driver yang sudah digunakan sistem Anda.
 	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset menyebut DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 dan memberi MainSoundConfiguration yang valid (RDD 52 bagian 8.6, ST 429-16)

@@ -6645,3 +6645,4 @@
 	Driver research catalog	ドライバー調査カタログ
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	これは調査用の一覧であり、対応製品の一覧ではありません。CFA4 はドライバーをインストールしません。システムがすでに使用しているドライバーをそのままお使いください。
 	The driver catalog could not be read.	ドライバーカタログを読み込めませんでした。
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset は DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 を示し、有効な MainSoundConfiguration を持つ（RDD 52 セクション 8.6、ST 429-16）

@@ -6581,3 +6581,4 @@ export.summary	Low	తక్కువ
 	Driver research catalog	డ్రైవర్ పరిశోధన కేటలాగ్
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	ఇది పరిశోధన జాబితా, మద్దతు జాబితా కాదు. CFA4 ఏ డ్రైవర్‌నూ ఇన్‌స్టాల్ చేయదు: మీ సిస్టమ్ ఇప్పటికే ఉపయోగిస్తున్న డ్రైవర్‌ను అలాగే ఉంచండి.
 	The driver catalog could not be read.	డ్రైవర్ కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1ను పేర్కొంటుంది మరియు చెల్లుబాటు అయ్యే MainSoundConfigurationను ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
