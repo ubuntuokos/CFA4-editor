@@ -41,7 +41,7 @@ pub enum ProcessKind {
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 11] = [
+    pub const ALL: [ProcessKind; 12] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
