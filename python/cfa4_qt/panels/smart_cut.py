@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 MODES = (("gop-boundary", N_("At GOP boundaries (no re-encoding)")), ("frame-accurate", N_("Frame accurate (re-encode the boundaries)")))
 SOURCES = (("marked", N_("Marked range")), ("segments", N_("Segments (range markers)")))
@@ -212,7 +213,7 @@ class SmartCutDialog(QDialog):
         lay.addWidget(self.summary)
         self.error = QLabel("", self)
         self.error.setObjectName("source.smartCut.error")
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)

@@ -10,6 +10,8 @@ are the engine's existing timeline commands (``sequence.addEdit``, ``edit.ripple
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -131,6 +133,26 @@ class Suggestion:
 
 
 @dataclass(frozen=True)
+class Dub:
+    """The ``dub`` entry of a ``quickClip.state`` reply (F4 Quick Dub)."""
+
+    track: int
+    voice: str
+    language: str
+    clips: int
+
+
+@dataclass(frozen=True)
+class Voice:
+    """A narration voice of a ``tts.voices`` reply."""
+
+    id: str
+    name: str
+    language: str
+    installed: bool
+
+
+@dataclass(frozen=True)
 class QuickState:
     """A ``quickClip.state`` reply."""
 
@@ -152,6 +174,10 @@ class QuickState:
     untranscribed: tuple[int, ...] = ()
     # the shots of a quick clip made from a reference video (F3), None when it was not
     template_shots: tuple[int, ...] | None = None
+    # the quick clip's dub (F4 Quick Dub), None when it has none
+    dub: Dub | None = None
+    # the languages a translation engine can dub into (empty: only the transcript's own language)
+    dub_languages: tuple[str, ...] = ()
     steps: tuple[tuple[str, bool], ...] = field(default_factory=lambda: tuple((s, True) for s in STEP_LABELS))
 
     def step_enabled(self, step: str) -> bool:
@@ -197,6 +223,10 @@ def parse_state(result: Any) -> QuickState:
         captions=captions,
         reframe_subject=subject if (subject := result.get("reframeSubject")) in ("face", "saliency") else None,
         template_shots=parse_template(result.get("template")),
+        dub=parse_dub(result.get("dub")),
+        dub_languages=tuple(
+            code for code in _list(result.get("dubLanguages")) if isinstance(code, str) and _LANGUAGE.fullmatch(code)
+        ),
         untranscribed=tuple(
             i for i in (_int(v) for v in _list(result.get("untranscribed"))) if i is not None and i >= 0
         ),
@@ -416,3 +446,55 @@ def replace_shot_request(clip: int | None, path: str) -> tuple[str, dict[str, An
     if clip is None or not path:
         return None
     return "quickClip.replaceShot", {"clip": clip, "path": path}
+
+
+# What Quick Dub does with the original speech, the default first, and how the window names it.
+DUB_ORIGINAL: dict[str, str] = {
+    "lower": N_("Lower the original voice"),
+    "mute": N_("Mute the original voice"),
+    "keep": N_("Keep the original voice"),
+}
+_LANGUAGE = re.compile(r"[a-z]{2,3}")
+
+
+def parse_dub(value: Any) -> Dub | None:
+    """The ``dub`` entry of a ``quickClip.state`` reply, or None when there is none or it is
+    malformed."""
+    if not isinstance(value, dict):
+        return None
+    track, clips = _int(value.get("track")), _int(value.get("clips"))
+    voice, language = value.get("voice"), value.get("language")
+    if track is None or clips is None or clips < 0 or not isinstance(voice, str) or not isinstance(language, str):
+        return None
+    return Dub(track, voice, language, clips)
+
+
+def parse_voices(result: Any) -> tuple[Voice, ...]:
+    """The voices of a ``tts.voices`` reply (malformed entries left out)."""
+    if not isinstance(result, dict):
+        return ()
+    out: list[Voice] = []
+    for v in _list(result.get("voices")):
+        if not isinstance(v, dict):
+            continue
+        vid, name, language = v.get("id"), v.get("name"), v.get("language")
+        if not isinstance(vid, str) or not vid or not isinstance(name, str) or not isinstance(language, str):
+            continue
+        out.append(Voice(vid, name, language, v.get("installed") is True))
+    return tuple(out)
+
+
+def dub_request(voice: str | None, language: str | None, original: str) -> tuple[str, dict[str, Any]] | None:
+    """The ``quickClip.dub`` request: the voice (None: the engine's default), the language to dub
+    into (None: the transcript's own) and what happens to the original voice (None for an unknown
+    choice)."""
+    if original not in DUB_ORIGINAL:
+        return None
+    params: dict[str, Any] = {"original": original}
+    if voice:
+        params["voice"] = voice
+    if language:
+        if not _LANGUAGE.fullmatch(language):
+            return None
+        params["language"] = language
+    return "quickClip.dub", params

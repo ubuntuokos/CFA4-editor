@@ -48,6 +48,22 @@ fn profiles_lists_the_builtin_profiles_with_their_rules() {
     assert!(quick["required"].as_u64().unwrap() > 0 && quick["rules"][0]["rule"].as_str().unwrap().starts_with("DCP."));
 }
 
+/// The Qt window shows a translated title next to every rule id (DCP-28): every rule of every
+/// built-in profile must arrive with its catalogue title, the same text the catalogues translate.
+#[test]
+fn every_profile_rule_carries_its_catalogue_title() {
+    let (mut s, _) = session();
+    let r = result(s.execute("dcp.validate.profiles", json!({})).unwrap());
+    for p in r["profiles"].as_array().unwrap() {
+        for rule in p["rules"].as_array().unwrap() {
+            let id = rule["rule"].as_str().unwrap();
+            let want = cfa4_dcp_validate::rules::RULES.iter().find(|x| x.id == id).map(|x| x.title);
+            assert!(want.is_some(), "{id} is not in the catalogue");
+            assert_eq!(rule["title"].as_str(), want, "{id}");
+        }
+    }
+}
+
 #[test]
 fn broken_package_fails_and_its_report_is_saved_outside_the_package() {
     let (mut s, files) = session();

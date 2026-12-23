@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QGuiApplication, QImage, QPixmap
+from PySide6.QtGui import QColor, QGuiApplication, QImage, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, tr
 from .credits import SHEET_FILTER, format_seconds
+from ..design import content_panels as CP
 
 AUDIO_MODES = (("embedded", N_("In the page (OBS takes it from the Browser Source)")), ("separate", N_("Separate (a media source in OBS)")), ("ignore", N_("No sound")))
 # the program moves this often at most (ms); a frame that takes longer only slows it down
@@ -76,7 +77,7 @@ class Monitor(QLabel):
         self.setObjectName(name)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setMinimumSize(MONITOR_WIDTH // 2, MONITOR_WIDTH * 9 // 32)
-        self.setStyleSheet("background: #111; color: #888;")
+        self.setStyleSheet(f"background: {CP.LIVE_BG}; color: {CP.LIVE_TEXT};")
         self.pixmap_: QPixmap | None = None
 
     def show_pixmap(self, pm: QPixmap | None, empty_text: str) -> None:
@@ -135,7 +136,7 @@ class LiveDialog(QDialog):
         self.program_label.setObjectName("live.programLabel")
         monitors = QGridLayout()
         monitors.addWidget(QLabel(f"<b>{tr('PREVIEW')}</b>", self), 0, 0)
-        monitors.addWidget(QLabel(f"<b style='color:#d33'>{tr('PROGRAM')}</b>", self), 0, 1)
+        monitors.addWidget(QLabel(f"<b style='color:{CP.LIVE_ON_AIR}'>{tr('PROGRAM')}</b>", self), 0, 1)
         monitors.addWidget(self.preview_monitor, 1, 0)
         monitors.addWidget(self.program_monitor, 1, 1)
         monitors.addWidget(self.preview_label, 2, 0)
@@ -162,7 +163,7 @@ class LiveDialog(QDialog):
             controls.addWidget(b)
             self.buttons[cid] = b
         self.buttons["live.take"].setStyleSheet("font-weight: bold;")
-        self.buttons["live.out"].setStyleSheet("font-weight: bold; color: #d33;")
+        self.buttons["live.out"].setStyleSheet(f"font-weight: bold; color: {CP.LIVE_ON_AIR};")
 
         # ----- output: page, sound, OBS -----
         self.page_button = QPushButton(tr("Start Live Page"), self)
@@ -275,7 +276,7 @@ class LiveDialog(QDialog):
                 item.setData(Qt.ItemDataRole.UserRole, c.get("id"))
                 if program and c.get("id") == program.get("cue"):
                     item.setText("● " + item.text())
-                    item.setForeground(Qt.GlobalColor.red)
+                    item.setForeground(QColor(CP.PURE_RED))
                 elif c.get("id") == preview:
                     item.setText("▶ " + item.text())
                 self.cues.addItem(item)

@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
+from ..design import content_panels as CP
 
 JOB_POLL_MS = 400
 FRAME_WIDTH = 640  # the engine's thumbnail limit
@@ -56,7 +57,7 @@ QUESTION_TEXTS = (
     N_("Is there audible distortion?"),
     N_("Is there unwanted noise?"),
 )
-COLORS = {"PASS": "#3a9a50", "WARN": "#c8961e", "FAIL": "#c83c3c", "INCOMPLETE": "#7a7a7a", "NOT_RUN": "#7a7a7a"}
+COLORS = {"PASS": CP.QC_PASS, "WARN": CP.QC_WARN, "FAIL": CP.QC_FAIL, "INCOMPLETE": CP.QC_NONE, "NOT_RUN": CP.QC_NONE}
 
 
 def value_text(check: dict[str, Any]) -> str:
@@ -505,7 +506,7 @@ class QcDialog(QDialog):
         self.save_button.setEnabled(True)
         verdict = str(result.get("verdict") or "")
         self.verdict.setText(tr(VERDICTS.get(verdict, verdict)))
-        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, '#7a7a7a')};")
+        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, CP.QC_NONE)};")
         profile = self.report.get("profile") or {}
         self.profile_label.setText(fmt("Profile: {id} v{version}", id=profile.get("id", ""), version=profile.get("version", "")))
         self.reasons.clear()
@@ -529,8 +530,8 @@ class QcDialog(QDialog):
             for col, text in enumerate((str(c.get("id") or ""), tr(STATUSES.get(status, status)), value_text(c), bounds_text(c), note)):
                 cell = QTableWidgetItem(text)
                 if col == 1:
-                    cell.setForeground(Qt.GlobalColor.white)
-                    cell.setBackground(QColor(COLORS.get(status, "#7a7a7a")))
+                    cell.setForeground(QColor(CP.WHITE))
+                    cell.setBackground(QColor(COLORS.get(status, CP.QC_NONE)))
                 if col == 4:
                     cell.setToolTip(note)
                 self.checks.setItem(row, col, cell)

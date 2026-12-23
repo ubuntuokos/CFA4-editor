@@ -19,7 +19,8 @@
 //! for the model's licence and download first, as Transcribe does; G19).
 
 use cfa4_edit::transcript as tx;
-use cfa4_project::{CaptionAlign, CaptionAnchor, CaptionStyle, ItemId, Sequence, TrackId};
+use cfa4_project::{CaptionAlign, CaptionAnchor, CaptionStyle, ClipId, ItemId, Sequence, TrackId};
+use cfa4_time::Tick;
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, bad, bool_p, str_p};
@@ -117,7 +118,7 @@ pub fn own_track(s: &Session, seq: ItemId) -> Option<TrackId> {
     s.project.sequence(seq)?.caption_tracks.iter().any(|t| t.id == id).then_some(id)
 }
 
-fn own_style(s: &Session, seq: ItemId) -> &'static str {
+pub(crate) fn own_style(s: &Session, seq: ItemId) -> &'static str {
     let name = s.project.item(seq).and_then(|i| i.metadata.get(STYLE_KEY));
     STYLES.iter().copied().find(|st| name.is_some_and(|n| n == st)).unwrap_or(STYLES[0])
 }
@@ -197,6 +198,68 @@ fn captions(s: &mut Session, p: &Value) -> Result<Value> {
         Ok((tid, r["captions"].as_u64().unwrap_or(0), items.len()))
     })?;
     Ok(json!({"track": track.0, "captions": count, "style": style, "transcribed": transcribed}))
+}
+
+/// Words spread over `[start, end)` in proportion to their length, so caption blocks can be laid
+/// out for a text that has no word times of its own (Quick Dub's spoken text, F4).
+fn spread_words(text: &str, start: Tick, end: Tick, out: &mut Vec<tx::SeqWord>) {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let weight = |w: &str| w.chars().count().saturating_add(1) as i64;
+    let total: i64 = words.iter().map(|w| weight(w)).sum();
+    let span = (end - start).max(Tick::ZERO);
+    if total <= 0 || span <= Tick::ZERO {
+        return;
+    }
+    let mut done: i64 = 0;
+    for w in words {
+        let at = |n: i64| start + Tick((i128::from(span.0) * i128::from(n) / i128::from(total)) as i64);
+        let a = at(done);
+        done = done.saturating_add(weight(w));
+        let index = out.len();
+        out.push(tx::SeqWord {
+            text: w.to_string(),
+            start: a,
+            end: at(done),
+            clip: ClipId(0),
+            item: ItemId(0),
+            index,
+            track: 0,
+            speaker: None,
+            confidence: 1.0,
+        });
+    }
+}
+
+/// Replace the quick mode's caption track with captions of `texts` (`(start, end, text)` in time
+/// order), laid out by the rules of its current style and styled the same way; a track the user
+/// made is never touched. Used by Quick Dub (F4) for the dubbed text. Returns the track and the
+/// number of captions.
+pub(crate) fn replace_with_texts(s: &mut Session, seq: ItemId, texts: &[(Tick, Tick, String)], label: &str, cmd: &str) -> Result<(TrackId, usize)> {
+    let style = own_style(s, seq);
+    let rules = preset(style).ok_or_else(|| bad(cmd, "unknown style"))?;
+    let caption_rules = tx::CaptionRules { max_chars: rules.max_chars, lines: rules.lines, ..Default::default() };
+    let rate = s.sequence_rate();
+    // each text is laid out on its own, so a caption never runs across two of them
+    let mut blocks = Vec::new();
+    for (a, b, t) in texts {
+        let mut words = Vec::new();
+        spread_words(t, *a, *b, &mut words);
+        blocks.extend(tx::caption_blocks(&words, &caption_rules, rate));
+    }
+    if let Some(old) = own_track(s, seq) {
+        s.execute("captions.deleteTrack", json!({"track": old.0}))?;
+    }
+    let n = blocks.len();
+    let tid = s.edit_sequence(label, |q, ctx, st| {
+        let tid = TrackId(ctx.alloc());
+        let mut t = cfa4_project::CaptionTrack::new(tid, TRACK_NAME.to_string(), Default::default());
+        t.captions = tx::blocks_to_captions(&blocks, ctx);
+        q.caption_tracks.insert(0, t);
+        st.caption_selection.clear();
+        Ok(tid)
+    })?;
+    apply_style(s, seq, tid, style, label, cmd)?;
+    Ok((tid, n))
 }
 
 fn caption_style(s: &mut Session, p: &Value) -> Result<Value> {

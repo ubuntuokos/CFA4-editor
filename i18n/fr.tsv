@@ -6565,4 +6565,68 @@
 	{path}: conforms to {profile}	{path} : conforme à {profile}
 	{path}: does not conform to {profile}	{path} : non conforme à {profile}
 	{path}: names no broadcast profile and does not conform	{path} : n'indique aucun profil de diffusion et n'est pas conforme
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Doublage rapide
+	Lower the original voice	Baisser la voix originale
+	Mute the original voice	Couper la voix originale
+	Keep the original voice	Garder la voix originale
+	The transcript's language	La langue de la transcription
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	La traduction nécessite un modèle de traduction ; aucun n’est installé, le doublage reste donc dans la langue de la transcription
+	Dubbing…	Doublage…
+	Dubbed: {count} sentences ({language})	Doublé : {count} phrases ({language})
+	{count} sentences dubbed	{count} phrases doublées
+	{count} too long: shorten them with Fit to Clip	{count} trop longues : raccourcissez-les avec « Ajuster au clip »
+	Transcribe the clip first: Captions ▸ Make Captions	Transcrivez d’abord le clip : Sous-titres ▸ Créer les sous-titres
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Le paquet contient une seule carte des assets lisible (ASSETMAP.xml ou ASSETMAP)
+	The asset map is well-formed and complete	La carte des assets est bien formée et complète
+	Asset map ids are unique	Les identifiants de la carte des assets sont uniques
+	Every chunk path is relative and stays inside the package	Chaque chemin de chunk est relatif et reste dans le paquet
+	Every chunk file exists and is a regular file	Chaque fichier de chunk existe et est un fichier ordinaire
+	The asset map declares at least one packing list	La carte des assets déclare au moins une liste de colisage
+	Every packing list and composition playlist in the package folder is in the asset map	Chaque liste de colisage et chaque playlist de composition du dossier du paquet figure dans la carte des assets
+	Every packing list is well-formed and complete	Chaque liste de colisage est bien formée et complète
+	Every packing list asset is in the asset map	Chaque asset d'une liste de colisage figure dans la carte des assets
+	Every file has the size its packing list declares	Chaque fichier a la taille déclarée par sa liste de colisage
+	Every file has the SHA-1 its packing list declares	Chaque fichier a le SHA-1 déclaré par sa liste de colisage
+	Every composition playlist is well-formed and complete	Chaque playlist de composition est bien formée et complète
+	Every composition playlist is in a packing list	Chaque playlist de composition figure dans une liste de colisage
+	Every reel asset is in a packing list (or the package is a VF)	Chaque asset de bobine figure dans une liste de colisage (ou le paquet est un VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration tiennent dans IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Les assets d'une bobine ont la même durée et la même cadence d'édition
+	Every document is of the profile's standard (SMPTE or Interop)	Chaque document relève de la norme du profil (SMPTE ou Interop)
+	Track files are valid MXF of the declared kind	Les fichiers de piste sont des MXF valides du type déclaré
+	Picture codestreams follow the DCI JPEG 2000 profiles	Les flux de code image suivent les profils JPEG 2000 du DCI
+	Picture size, aspect ratio and frame rate are of a cinema format	La taille d'image, le format d'image et la cadence sont ceux d'un format cinéma
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Les fichiers de piste son sont en PCM 24 bits 48/96 kHz avec une disposition de canaux valide
+	Loudness and peaks are measured and within the profile	Le niveau sonore et les crêtes sont mesurés et dans les limites du profil
+	Immersive audio track files are valid IAB	Les fichiers de piste audio immersif sont des IAB valides
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Les fichiers de piste de données auxiliaires (ST 429-14) sont des MXF à la cadence et à la durée de l'asset de bobine ; les types de données inconnus sont signalés, sans échec
+	Subtitle and caption documents and their fonts are valid	Les documents de sous-titres et de légendes et leurs polices sont valides
+	The content title follows the ISDCF naming convention	Le titre du contenu suit la convention de nommage ISDCF
+	Signatures of CPL and PKL verify	Les signatures de la CPL et de la PKL sont valides
+	The signer certificate chain is valid	La chaîne de certificats du signataire est valide
+	Composition markers are present and in range	Les marqueurs de composition sont présents et dans la plage
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	La taille d'image, la cadence et la 2D/3D correspondent à l'un des formats du tableau 1 de la RDD 52 (pas de conteneur Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Chaque image a un marqueur TLM (RDD 52, section 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Les fichiers de piste son sont échantillonnés à 48 kHz (RDD 52, section 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	La composition suit les sections 8.1 à 8.5 et 8.7 de la RDD 52 (annotation, point d'entrée du texte synchronisé, empreintes, marqueurs, signature)
+	The packing list follows RDD 52 section 9 (annotation, signature)	La liste de colisage suit la section 9 de la RDD 52 (annotation, signature)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Si un fichier de piste d'une composition est chiffré, tous le sont (RDD 52, section 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	La composition a un CompositionMetadataAsset (RDD 52, section 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Les fichiers de piste chiffrés portent le code d'intégrité HMAC-SHA1 (RDD 52, section 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	La composition n'a ni MainCaption ni ClosedSubtitle ; les pistes de sous-titres et de sous-titres codés sont identiques sur chaque bobine (RDD 52, section 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Le texte synchronisé suit les sections 7.2 et 10.4 de la RDD 52 et, pour les sous-titres codés, l'ISDCF Doc 9 (langue, heure de début, durées d'affichage, ni images, ni fondus, ni chevauchements)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Les fichiers de piste son ont la Channel Configuration 4, des étiquettes MCA sans groupe de groupes de champ sonore, aucune étiquette sur les canaux 9, 10 et 16 et la même disposition sur chaque bobine (RDD 52, section 10.3)
+	Reference engine messages outside the catalogue rules	Messages du moteur de référence hors des règles du catalogue
+	Quick Scan	Analyse rapide
+	Full Integrity	Intégrité complète
+	SMPTE Cinema	Cinéma SMPTE
+	Interop Cinema	Cinéma Interop
+	Subtitle & Accessibility	Sous-titres et accessibilité
+	Audio Quality	Qualité audio
+	Delivery Preflight	Contrôle avant livraison
+	The details of a finding are shown in English.	Les détails d'un constat sont affichés en anglais.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Chaque valeur Language est une balise de langue bien formée (RFC 5646)
 	Rolling Shutter Repair	Correction du rolling shutter

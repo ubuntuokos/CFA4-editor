@@ -51,6 +51,11 @@ pub(crate) fn load_profile(cmd: &str, arg: Option<&str>) -> Result<Profile> {
     Profile::builtin(arg).ok_or_else(|| bad(cmd, format!("no profile `{arg}` (built-in: {}; or a .json profile file)", profile::BUILTIN.join(", "))))
 }
 
+/// The English title of a catalogue rule, `None` for an id the catalogue does not know.
+fn rule_title(id: &str) -> Option<&'static str> {
+    cfa4_dcp_validate::rules::RULES.iter().find(|r| r.id == id).map(|r| r.title)
+}
+
 fn profile_json(p: &Profile) -> Value {
     let required = p.rules.iter().filter(|r| r.required).count();
     json!({
@@ -58,7 +63,8 @@ fn profile_json(p: &Profile) -> Value {
         "version": p.version,
         "title": p.title,
         "standard": p.standard,
-        "rules": p.rules.iter().map(|r| json!({"rule": r.rule, "required": r.required})).collect::<Vec<_>>(),
+        // the title is the catalogue's English text: the Qt window translates it (i18n/*.tsv)
+        "rules": p.rules.iter().map(|r| json!({"rule": r.rule, "required": r.required, "title": rule_title(&r.rule)})).collect::<Vec<_>>(),
         "required": required,
         "optional": p.rules.len() - required,
     })

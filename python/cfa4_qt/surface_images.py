@@ -16,6 +16,7 @@ from enum import Enum
 
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen
+from .design import content_panels as CP
 
 MIN_SIDE = 1
 MAX_SIDE = 1024
@@ -37,9 +38,9 @@ class KeyStyle:
     default. The state is never shown by colour alone: an active key gets an ``accent`` frame, a
     disabled one a dimmed label and icon."""
 
-    background: str = "#202226"
-    foreground: str = "#ebedf0"
-    accent: str = "#4f9dff"
+    background: str = CP.SURFACE_BACKGROUND
+    foreground: str = CP.SURFACE_FOREGROUND
+    accent: str = CP.SURFACE_ACCENT
 
 
 @dataclass(frozen=True)

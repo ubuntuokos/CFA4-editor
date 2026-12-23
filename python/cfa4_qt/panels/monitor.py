@@ -91,6 +91,7 @@ from .smart_cut import SmartCutDialog
 from .time_bar import ScrubBar
 from .timeline_media import TimelineMedia
 from .transport import ACCENT, PROGRAM_BUTTONS, SOURCE_BUTTONS, TransportBar, TransportDef, icon_color, transport_icon
+from ..design import content_panels as CP
 
 try:  # QtMultimedia is optional: without it playback is silent
     from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink, QMediaDevices
@@ -153,8 +154,8 @@ def shuttle_sounds(speed: float) -> bool:
     return SHUTTLE_SOUND[0] <= speed <= SHUTTLE_SOUND[1]
 
 
-GREEN = QColor(0x4C, 0xC0, 0x5A)
-YELLOW = QColor(0xF0, 0xC8, 0x40)
+GREEN = QColor(CP.MONITOR_GREEN)
+YELLOW = QColor(CP.MONITOR_YELLOW)
 
 
 def ticks_per_frame_from_fps(fps: Any) -> int:
@@ -169,7 +170,7 @@ def ticks_per_frame_from_fps(fps: Any) -> int:
 
 
 GRID_CELL = 8.0  # the Transparency Grid's squares (px) and its two grays (upstream #3233)
-GRID_LIGHT, GRID_DARK = QColor(0xFF, 0xFF, 0xFF), QColor(0xCC, 0xCC, 0xCC)
+GRID_LIGHT, GRID_DARK = QColor(CP.GRID_LIGHT), QColor(CP.GRID_DARK)
 MAX_GRID_SQUARES = 4096
 
 
@@ -569,7 +570,7 @@ class _FrameViewBase:
             if self.mv.transparency_grid and self.mv.display == "composite" and img.hasAlphaChannel():
                 paint_transparency_grid(p, pic, QRectF(self.rect()))
             else:
-                p.fillRect(pic, QColor("#000000"))
+                p.fillRect(pic, QColor(CP.BLACK))
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.drawImage(pic, img)
             self.present.add(clock.nsecsElapsed() / 1e6)
@@ -577,16 +578,16 @@ class _FrameViewBase:
                 for f, alpha in ((0.9, 120), (0.8, 90)):
                     r = QRectF(0, 0, pic.width() * f, pic.height() * f)
                     r.moveCenter(pic.center())
-                    p.setPen(QPen(QColor(255, 255, 255, alpha), 1.0))
+                    p.setPen(QPen(QColor(*CP.WHITE_RGB, alpha), 1.0))
                     p.drawRect(r)
                 c = pic.center()
-                p.setPen(QPen(QColor(255, 255, 255, 120), 1.0))
+                p.setPen(QPen(QColor(*CP.SAFE_MARGIN_CENTRE), 1.0))
                 p.drawLine(QPointF(c.x() - 8, c.y()), QPointF(c.x() + 8, c.y()))
                 p.drawLine(QPointF(c.x(), c.y() - 8), QPointF(c.x(), c.y() + 8))
             self._paint_social_zone(p, pic)
             if self.mv.display != "composite":
                 label = tr(dict(DISPLAYS).get(self.mv.display, ""))
-                p.setPen(QColor(0x8C, 0x8C, 0x8C))
+                p.setPen(QColor(CP.DIM_GREY))
                 f = p.font()
                 f.setPixelSize(11)
                 p.setFont(f)
@@ -621,7 +622,7 @@ class _FrameViewBase:
         safe = self.social_zone_rect()
         if safe is None:
             return
-        shade = QColor(0, 0, 0, 110)
+        shade = QColor(*CP.PICTURE_SHADE)
         for r in (
             QRectF(QPointF(pic.left(), pic.top()), QPointF(pic.right(), safe.top())),
             QRectF(QPointF(pic.left(), safe.bottom()), QPointF(pic.right(), pic.bottom())),
@@ -629,13 +630,13 @@ class _FrameViewBase:
             QRectF(QPointF(safe.right(), safe.top()), QPointF(pic.right(), safe.bottom())),
         ):
             p.fillRect(r, shade)
-        p.setPen(QPen(QColor(255, 255, 255, 150), 1.0))
+        p.setPen(QPen(QColor(*CP.SOCIAL_OUTLINE), 1.0))
         p.drawRect(safe)
         label = next((lab for k, lab, _i in SOCIAL_ZONES if k == self.mv.social_zone), "")
         f = p.font()
         f.setPixelSize(10)
         p.setFont(f)
-        p.setPen(QColor(255, 255, 255, 170))
+        p.setPen(QColor(*CP.SOCIAL_LABEL))
         p.drawText(safe.adjusted(4, 4, -4, -4), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop, label)
 
 
@@ -2104,7 +2105,7 @@ class SourceMonitor(Monitor):
         self.kdm_button = QPushButton(tr("KDM required"), self)
         self.kdm_button.setObjectName("source.kdmRequired")
         self.kdm_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.kdm_button.setStyleSheet("QPushButton { background: #5C1016; color: white; padding: 3px 10px; }")
+        self.kdm_button.setStyleSheet(f"QPushButton {{ background: {CP.KDM_BUTTON_BG}; color: {CP.WHITE}; padding: 3px 10px; }}")
         self.kdm_button.clicked.connect(lambda: self.run.emit("dcp.loadKdm", {}))
         if isinstance(layout, QVBoxLayout):
             layout.insertWidget(0, self.kdm_button)
@@ -2332,7 +2333,7 @@ class WaveformView(QWidget):
     """The Source clip's audio waveform (egui's ``monitor_view::waveform``): In / Out shading,
     the playhead; a click or a sideways drag scrubs, a downward drag lifts the marked audio."""
 
-    COLOR = QColor(0x4F, 0xC3, 0x7A)
+    COLOR = QColor(CP.WAVEFORM_GREEN)
 
     def __init__(self, monitor: SourceMonitor) -> None:
         super().__init__(monitor)
@@ -2372,9 +2373,9 @@ class WaveformView(QWidget):
         start, end = self.span()
         if mark_in is not None or mark_out is not None:
             a, b = self.x_of(mark_in if mark_in is not None else start), self.x_of(mark_out if mark_out is not None else end)
-            p.fillRect(QRectF(a, 0, max(0.0, b - a), h), QColor(255, 255, 255, 14))
+            p.fillRect(QRectF(a, 0, max(0.0, b - a), h), QColor(*CP.WAVEFORM_RANGE_SHADE))
         mid = h / 2
-        p.setPen(QPen(QColor(255, 255, 255, 30), 1))
+        p.setPen(QPen(QColor(*CP.WAVEFORM_MID_LINE), 1))
         p.drawLine(QPointF(0, mid), QPointF(w, mid))
         self.monitor.media.begin_paint()
         peaks = self.peaks()

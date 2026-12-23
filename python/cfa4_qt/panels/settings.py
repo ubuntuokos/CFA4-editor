@@ -66,6 +66,7 @@ from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
+from ..design import content_panels as CP
 
 LIST_W = 216
 LABEL_W = 250
@@ -241,9 +242,9 @@ class ThemePreview(QWidget):
         fill(program, "monitor_bg")
         fh = max(1.0, program.height() - 9)
         frame = QRectF(program.center().x() - fh * 8 / 9, program.center().y() - 3 - fh / 2, fh * 16 / 9, fh)
-        fill(frame, QColor(0x2C, 0x4A, 0x2E))
-        fill(QRectF(QPointF(frame.left(), frame.bottom() - frame.height() * 0.3), frame.bottomRight()), QColor(0x4A, 0x3C, 0x30))
-        p.setBrush(QColor(0xC8, 0x2A, 0x26))
+        fill(frame, QColor(CP.PREVIEW_PICTURE_GREEN))
+        fill(QRectF(QPointF(frame.left(), frame.bottom() - frame.height() * 0.3), frame.bottomRight()), QColor(CP.PREVIEW_PICTURE_BROWN))
+        p.setBrush(QColor(CP.PREVIEW_PICTURE_RED))
         rad = frame.height() * 0.26
         p.drawEllipse(QPointF(frame.left() + frame.width() * 0.62, frame.center().y() + 2), rad, rad)
         bar(program.left() + 2, program.bottom() - 3, 14, "timecode")
@@ -262,7 +263,7 @@ class ThemePreview(QWidget):
         fill(meters, "panel_bg", 2)
         for i, h in enumerate((0.55, 0.62)):
             x = meters.left() + 3 + i * 4
-            fill(QRectF(QPointF(x, meters.bottom() - 3 - (meters.height() - 6) * h), QPointF(x + 2, meters.bottom() - 3)), QColor(0x4C, 0xAF, 0x50))
+            fill(QRectF(QPointF(x, meters.bottom() - 3 - (meters.height() - 6) * h), QPointF(x + 2, meters.bottom() - 3)), QColor(CP.PREVIEW_METER_GREEN))
         tl = QRectF(QPointF(tools.right() + 2, low), QPointF(meters.left() - 2, body.bottom()))
         fill(tl, "tl_bg", 2)
         bar(tl.left() + 4, tl.top() + 3.5, 14, "tab_text_active")
@@ -275,7 +276,7 @@ class ThemePreview(QWidget):
         while x < ruler.right():
             p.drawLine(QPointF(x, ruler.bottom() - 2), QPointF(x, ruler.bottom()))
             x += 6
-        video, audio, music = QColor(0x8A, 0x8A, 0xE6), QColor(0x2E, 0xBB, 0xB0), QColor(0x5E, 0xA2, 0x45)
+        video, audio, music = QColor(CP.PREVIEW_CLIP_VIDEO), QColor(CP.PREVIEW_CLIP_AUDIO), QColor(CP.PREVIEW_CLIP_MUSIC)
         track_h = max(4.0, (tl.bottom() - ruler.bottom() - 3) / 4)
         for i in range(4):
             y = ruler.bottom() + 1 + i * track_h
@@ -309,11 +310,11 @@ class Swatch(QToolButton):
 
     def set_colour(self, colour: str) -> None:
         self.colour = colour
-        c = parse_hex(colour) or QColor(128, 128, 128)
+        c = parse_hex(colour) or QColor(CP.GREY_LABEL_FALLBACK)
         self.setStyleSheet(f"QToolButton {{ background: {c.name()}; border: 1px solid {theme.current().field_border}; border-radius: 3px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(128, 128, 128), self, tr("Color"))
+        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
         if c.isValid():
             self.set_colour(c.name())
             self.picked.emit(c.name())
@@ -854,7 +855,7 @@ class PreferencesDialog(QDialog):
 
             def paint_swatch(swatch: QLabel = swatch, key: str = key) -> None:
                 name = choice_text(get(self.values, key))
-                c = parse_hex(get(self.values, f"labels.colors.{name.lower()}.color")) or QColor(128, 128, 128)
+                c = parse_hex(get(self.values, f"labels.colors.{name.lower()}.color")) or QColor(CP.GREY_LABEL_FALLBACK)
                 swatch.setStyleSheet(f"background: {c.name()}; border-radius: 2px;")
 
             paint_swatch()
@@ -2161,7 +2162,7 @@ class PreferencesDialog(QDialog):
                 return
             for n, x in zip(LABELS, [x for x in p.get("labels") or [] if isinstance(x, dict)], strict=False):
                 put(self.values, f"labels.colors.{n.lower()}.name", str(x.get("name") or n))
-                put(self.values, f"labels.colors.{n.lower()}.color", str(x.get("color") or "#808080"))
+                put(self.values, f"labels.colors.{n.lower()}.color", str(x.get("color") or CP.GREY_LABEL_FALLBACK))
             put(self.values, "labels.preset", str(p.get("name") or ""))
             self._build_page()
 
