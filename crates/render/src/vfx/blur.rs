@@ -239,6 +239,54 @@ pub fn background_replace(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// Light Wrap: the replacement track's colour, blurred by Wrap Width, bleeds into the foreground
+/// near its edge (weighted by the blurred outside-of-matte, so only the rim is touched).
+pub fn light_wrap(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let (layer, repl) = (chv(e, "layer") as usize, chv(e, "replacement") as usize);
+    let Some(env) = cx.env else { return };
+    if layer == 0 || repl == 0 {
+        return;
+    }
+    let (Some(matte), Some(back)) = (env.track(layer - 1), env.track(repl - 1)) else { return };
+    let m = env.layer_to_output();
+    let stretch = bv(e, "stretch");
+    let plane = matte_plane(img, &matte, &m, stretch, chv(e, "source") == 1, fv(e, "feather", cx) * cx.px_scale);
+    let (iw, ih) = (img.w, img.h);
+    let width = fv(e, "width", cx) * cx.px_scale;
+    let strength = (fv(e, "intensity", cx) / 100.0).clamp(0.0, 1.0);
+    if width < 0.3 || strength <= 0.0 {
+        return;
+    }
+    // the replacement picture at image size, and the outside of the matte, both blurred by the width
+    let mut wrap = Image::new(iw, ih);
+    let mut outside = Image::new(iw, ih);
+    for y in 0..ih {
+        for x in 0..iw {
+            let p = if stretch {
+                m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5))
+            } else {
+                Vec2::new((x as f64 + 0.5) / iw as f64 * back.w as f64, (y as f64 + 0.5) / ih as f64 * back.h as f64)
+            };
+            let b = back.sample_bilinear_clamped(p.x as f32, p.y as f32);
+            wrap.px[(y * iw + x) * 4..(y * iw + x) * 4 + 4].copy_from_slice(&b);
+            outside.px[(y * iw + x) * 4 + 3] = 1.0 - plane.get(x, y)[3].clamp(0.0, 1.0);
+        }
+    }
+    gaussian(&mut wrap, width, width, true);
+    gaussian(&mut outside, width, width, true);
+    img.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..iw {
+            let fg = plane.get(x, y)[3].clamp(0.0, 1.0);
+            // strongest where the matte is opaque but the surroundings are mostly outside it
+            let k = strength * fg * outside.get(x, y)[3].clamp(0.0, 1.0) * row[x * 4 + 3];
+            let w = wrap.get(x, y);
+            for c in 0..3 {
+                row[x * 4 + c] += w[c] * k;
+            }
+        }
+    });
+}
+
 /// Focus Blur: sharp inside a radial or linear focus area, blurring smoothly outside it.
 pub fn focus(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let amount = fv(e, "amount", cx) * cx.px_scale * 0.5;

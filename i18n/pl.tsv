@@ -6561,3 +6561,6 @@ export.summary	Low	niska
 	{path}: does not conform to {profile}	{path}: nie spełnia wymagań profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: nie wskazuje profilu nadawczego i nie spełnia wymagań
 	Rolling Shutter Repair	Korekcja rolling shutter
+	Light Wrap	Owinięcie światłem
+	Wrap Width	Szerokość owinięcia
+	Wrap Intensity	Intensywność owinięcia

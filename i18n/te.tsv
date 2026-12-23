@@ -6506,3 +6506,6 @@ export.summary	Low	తక్కువ
 	{path}: conforms to {profile}	{path}: {profile}కు అనుగుణంగా ఉంది
 	{path}: does not conform to {profile}	{path}: {profile}కు అనుగుణంగా లేదు
 	{path}: names no broadcast profile and does not conform	{path}: ప్రసార ప్రొఫైల్‌ను పేర్కొనలేదు మరియు అనుగుణంగా లేదు
+	Light Wrap	లైట్ ర్యాప్
+	Wrap Width	ర్యాప్ వెడల్పు
+	Wrap Intensity	ర్యాప్ తీవ్రత

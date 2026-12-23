@@ -6563,3 +6563,6 @@ export.summary	Low	matala
 	{path}: does not conform to {profile}	{path}: ei täytä profiilia {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ei nimeä lähetysprofiilia eikä täytä vaatimuksia
 	Rolling Shutter Repair	Rolling shutter -korjaus
+	Light Wrap	Valon kiertymä
+	Wrap Width	Kiertymän leveys
+	Wrap Intensity	Kiertymän voimakkuus

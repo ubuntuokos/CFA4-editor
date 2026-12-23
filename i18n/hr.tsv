@@ -6563,3 +6563,6 @@ export.summary	Low	niska
 	{path}: does not conform to {profile}	{path}: ne odgovara profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ne navodi profil emitiranja i ne odgovara
 	Rolling Shutter Repair	Popravak rolling shuttera
+	Light Wrap	Svjetlosni omotač
+	Wrap Width	Širina omotača
+	Wrap Intensity	Intenzitet omotača

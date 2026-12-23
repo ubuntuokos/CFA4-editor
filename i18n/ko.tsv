@@ -6555,3 +6555,6 @@
 	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
 	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다
 	Rolling Shutter Repair	롤링 셔터 보정
+	Light Wrap	라이트 랩
+	Wrap Width	랩 너비
+	Wrap Intensity	랩 강도

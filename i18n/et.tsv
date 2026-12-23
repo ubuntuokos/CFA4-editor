@@ -6563,3 +6563,6 @@ export.summary	Low	madal
 	{path}: does not conform to {profile}	{path}: ei vasta profiilile {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ei nimeta ringhäälinguprofiili ega vasta nõuetele
 	Rolling Shutter Repair	Rolling shutteri parandus
+	Light Wrap	Valguse ümbritsus
+	Wrap Width	Ümbritsuse laius
+	Wrap Intensity	Ümbritsuse tugevus

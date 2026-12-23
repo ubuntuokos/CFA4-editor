@@ -6563,3 +6563,6 @@ export.summary	Low	χαμηλή
 	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
 	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
 	Rolling Shutter Repair	Διόρθωση rolling shutter
+	Light Wrap	Περιτύλιγμα φωτός
+	Wrap Width	Πλάτος περιτυλίγματος
+	Wrap Intensity	Ένταση περιτυλίγματος

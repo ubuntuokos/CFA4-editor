@@ -6561,3 +6561,6 @@ export.summary	Low	низак
 	{path}: does not conform to {profile}	{path}: не одговара профилу {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не наводи емисиони профил и не одговара
 	Rolling Shutter Repair	Исправка rolling shutter ефекта
+	Light Wrap	Светлосни омотач
+	Wrap Width	Ширина омотача
+	Wrap Intensity	Интензитет омотача

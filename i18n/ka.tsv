@@ -6564,3 +6564,6 @@ export.summary	Low	დაბალი
 	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
 	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება
 	Rolling Shutter Repair	Rolling shutter-ის გასწორება
+	Light Wrap	სინათლის შემოვლება
+	Wrap Width	შემოვლების სიგანე
+	Wrap Intensity	შემოვლების ინტენსივობა

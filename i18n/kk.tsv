@@ -6563,3 +6563,6 @@ export.summary	Low	төмен
 	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
 	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес
 	Rolling Shutter Repair	Rolling shutter түзету
+	Light Wrap	Жарық орамы
+	Wrap Width	Орам ені
+	Wrap Intensity	Орам қарқындылығы

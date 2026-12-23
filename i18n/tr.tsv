@@ -6562,3 +6562,6 @@ export.summary	Low	düşük
 	{path}: does not conform to {profile}	{path}: {profile} profiline uygun değil
 	{path}: names no broadcast profile and does not conform	{path}: yayın profili belirtmiyor ve uygun değil
 	Rolling Shutter Repair	Rolling shutter düzeltme
+	Light Wrap	Işık sarması
+	Wrap Width	Sarma genişliği
+	Wrap Intensity	Sarma yoğunluğu

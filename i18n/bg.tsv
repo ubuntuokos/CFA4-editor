@@ -6564,3 +6564,6 @@ export.summary	Low	ниско
 	{path}: does not conform to {profile}	{path}: не съответства на {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
 	Rolling Shutter Repair	Корекция на rolling shutter
+	Light Wrap	Светлинна обвивка
+	Wrap Width	Ширина на обвивката
+	Wrap Intensity	Интензитет на обвивката

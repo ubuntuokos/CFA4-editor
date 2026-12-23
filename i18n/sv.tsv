@@ -6563,3 +6563,6 @@ export.summary	Low	låg
 	{path}: does not conform to {profile}	{path}: uppfyller inte {profile}
 	{path}: names no broadcast profile and does not conform	{path}: anger ingen sändningsprofil och uppfyller inte kraven
 	Rolling Shutter Repair	Rolling shutter-korrigering
+	Light Wrap	Ljusomslutning
+	Wrap Width	Omslutningsbredd
+	Wrap Intensity	Omslutningsstyrka

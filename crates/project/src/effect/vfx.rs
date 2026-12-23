@@ -307,6 +307,22 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 b("invert", "Invert Matte", false),
             ],
         ),
+        // CFA4's own (matting plan 1.1, BG-1): the new background's colour bleeds a little over the
+        // foreground's edge, so a cut-out sits in its background instead of floating on it.
+        video(
+            "light_wrap",
+            "Light Wrap",
+            BLUR,
+            vec![
+                ch("layer", "Matte Layer", TRACK_CHOICES, 0),
+                ch("source", "Matte From", &["Alpha", "Luminance"], 0),
+                ch("replacement", "Replacement Layer", TRACK_CHOICES, 0),
+                px("width", "Wrap Width", 12.0, 200.0, 100.0),
+                px("feather", "Matte Feather", 4.0, 100.0, 50.0),
+                pct("intensity", "Wrap Intensity", 60.0),
+                b("stretch", "Stretch Matte to Fit", true),
+            ],
+        ),
         video(
             "focus_blur",
             "Focus Blur",
@@ -1560,6 +1576,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             "bokeh_blur"
                 | "background_blur"
                 | "background_replace"
+                | "light_wrap"
                 | "channel_blur"
                 | "compound_blur"
                 | "directional_blur"

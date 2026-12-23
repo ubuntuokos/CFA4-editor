@@ -6544,3 +6544,6 @@
 	{path}: does not conform to {profile}	{path}: не відповідає {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не вказує мовленнєвий профіль і не відповідає
 	Rolling Shutter Repair	Виправлення rolling shutter
+	Light Wrap	Обгортання світлом
+	Wrap Width	Ширина обгортання
+	Wrap Intensity	Сила обгортання

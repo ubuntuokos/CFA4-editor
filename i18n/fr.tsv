@@ -6566,3 +6566,6 @@
 	{path}: does not conform to {profile}	{path} : non conforme à {profile}
 	{path}: names no broadcast profile and does not conform	{path} : n'indique aucun profil de diffusion et n'est pas conforme
 	Rolling Shutter Repair	Correction du rolling shutter
+	Light Wrap	Enveloppe lumineuse
+	Wrap Width	Largeur de l'enveloppe
+	Wrap Intensity	Intensité de l'enveloppe

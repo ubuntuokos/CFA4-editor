@@ -6561,3 +6561,6 @@ export.summary	Low	nízká
 	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
 	Rolling Shutter Repair	Oprava rolling shutteru
+	Light Wrap	Světelný přesah
+	Wrap Width	Šířka přesahu
+	Wrap Intensity	Intenzita přesahu

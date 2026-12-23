@@ -6561,3 +6561,6 @@ export.summary	Low	thấp
 	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
 	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp
 	Rolling Shutter Repair	Sửa rolling shutter
+	Light Wrap	Ánh sáng bao quanh
+	Wrap Width	Độ rộng viền sáng
+	Wrap Intensity	Cường độ viền sáng

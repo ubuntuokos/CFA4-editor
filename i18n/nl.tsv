@@ -6561,3 +6561,6 @@ export.summary	Low	laag
 	{path}: does not conform to {profile}	{path}: voldoet niet aan {profile}
 	{path}: names no broadcast profile and does not conform	{path}: noemt geen uitzendprofiel en voldoet niet
 	Rolling Shutter Repair	Rolling-shutter-herstel
+	Light Wrap	Lichtomhulling
+	Wrap Width	Omhullingsbreedte
+	Wrap Intensity	Omhullingssterkte
