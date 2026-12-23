@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..i18n import N_, fmt, tr
 from .plan_review_compare import render_diff
 from .plan_review_notes import SelectionError, range_to_doc, selection_to_range
@@ -386,7 +387,7 @@ class PlanReviewPanel(QWidget):
             cursor.setPosition(span[0])
             cursor.setPosition(span[1], QTextCursor.MoveMode.KeepAnchor)
             mark.cursor = cursor
-            mark.format.setBackground(QColor(255, 220, 0, 90))
+            mark.format.setBackground(QColor(*CP.PLAN_MARK_YELLOW))
             marks.append(mark)
         self.document.setExtraSelections(marks)
 
