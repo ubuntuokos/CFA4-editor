@@ -175,6 +175,10 @@ SUBCOMMANDS
                                 it bit for bit. JSON report; size 1-256 MiB (default 64), repeat
                                 1-100 (default 3). Fewer than two GPUs: status `unavailable`.
                                 Writes no file. Exit code 1 when a transfer fails
+  gpu-transfer-check --dmabuf-probe
+                                WP-03b: can one GPU read another's buffer as a DMA_BUF? 4 MiB
+                                both ways, every step in the JSON report. A refusal is a result
+                                (status `unsupported`); exit code 1 only when the data differs
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -676,6 +680,13 @@ async fn cli() {
                     }
                 }
                 Err(e) => fail(e),
+            }
+        }
+        "gpu-transfer-check" if a.flag("--dmabuf-probe") => {
+            let (report, ok) = gpu_transfer::dmabuf_probe();
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
             }
         }
         "gpu-transfer-check" => {
