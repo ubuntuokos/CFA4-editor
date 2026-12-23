@@ -6568,3 +6568,7 @@
 	{path}: names no broadcast profile and does not conform	{path}: no indica ningún perfil de emisión y no cumple
 	Batch Shots from Markers…	Exportar tomas por lotes desde marcadores…
 	Rolling Shutter Repair	Reparación del obturador rodante
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Catálogo de investigación de controladores
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Una lista de investigación, no una lista de compatibilidad. CFA4 no instala ningún controlador: conserve el que su sistema ya usa.
+	The driver catalog could not be read.	No se pudo leer el catálogo de controladores.

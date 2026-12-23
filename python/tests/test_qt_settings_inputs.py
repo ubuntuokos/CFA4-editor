@@ -105,7 +105,7 @@ def test_tablets_page(app: Any) -> None:
     lst = find(d, QtWidgets.QListWidget, "settings.tablets.page.list")
     assert [lst.item(i).text() for i in range(lst.count())] == ["Wacom Intuos Pro Pen\nPen", "Wacom Puck\nPuck (tablet mouse)"]
     tabs = find(d, QtWidgets.QTabWidget, "settings.tablets.page.tabs")
-    assert [tabs.tabText(i) for i in range(tabs.count())] == ["Details", "Capabilities", "Settings", "Diagnostics"]
+    assert [tabs.tabText(i) for i in range(tabs.count())] == ["Details", "Capabilities", "Settings", "Drivers", "Diagnostics"]
     assert "2" in labels(find(d, QtWidgets.QWidget, "settings.tablets.details"))
     caps = labels(find(d, QtWidgets.QWidget, "settings.tablets.capabilities"))
     assert caps == ["Pressure", "Yes", "Tilt (X/Y)", "Yes", "Rotation", "No", "Tangential pressure", "No", "Hover", "Yes"]
@@ -114,6 +114,29 @@ def test_tablets_page(app: Any) -> None:
     empty = dialog("tablets", pens=list)
     assert find(empty, QtWidgets.QLabel, "settings.tablets.page.empty").text() == "No drawing tablet found."
     empty.close()
+
+
+def test_tablets_drivers_tab_shows_the_research_catalog(app: Any) -> None:
+    d = dialog("tablets")
+    rows = labels(find(d, QtWidgets.QWidget, "settings.tablets.drivers"))
+    assert "libwacom" in rows and "OpenTabletDriver" in rows
+    value = dict(zip(rows[0::2], rows[1::2], strict=True))
+    assert value["libwacom"].startswith("libwacom-bin 2.18.0-1 · MIT · https://")
+    assert value["XPPen Linux driver"].startswith("Not available · Not available · https://")  # nothing guessed
+    assert not d.findChildren(QtWidgets.QLabel, "settings.tablets.drivers.error")
+    d.close()
+
+
+def test_tablets_drivers_tab_survives_a_broken_catalog(app: Any) -> None:
+    from cfa4_qt.drawing_tablet_catalog import CatalogError
+    from cfa4_qt.panels.settings_inputs import TabletPages
+
+    def broken() -> dict[str, Any]:
+        raise CatalogError("catalog: broken")
+
+    pages = TabletPages(None, lambda _p: None, lambda: list(PENS), broken)
+    box = pages._drivers(QtWidgets.QWidget(), lambda parent, text, name="", **_k: QtWidgets.QLabel(text, parent))
+    assert [w.text() for w in box.findChildren(QtWidgets.QLabel)][-1] == "The driver catalog could not be read."
 
 
 def test_midi_page(app: Any) -> None:

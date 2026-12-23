@@ -6555,3 +6555,7 @@
 	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
 	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다
 	Rolling Shutter Repair	롤링 셔터 보정
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	드라이버 조사 카탈로그
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	조사용 목록이며 지원 목록이 아닙니다. CFA4는 드라이버를 설치하지 않습니다. 시스템이 이미 사용하는 드라이버를 그대로 사용하세요.
+	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.

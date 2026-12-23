@@ -6570,3 +6570,7 @@
 	{path}: does not conform to {profile}	{path}: {profile} に適合していません
 	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません
 	Rolling Shutter Repair	ローリングシャッター補正
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	ドライバー調査カタログ
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	これは調査用の一覧であり、対応製品の一覧ではありません。CFA4 はドライバーをインストールしません。システムがすでに使用しているドライバーをそのままお使いください。
+	The driver catalog could not be read.	ドライバーカタログを読み込めませんでした。

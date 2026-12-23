@@ -6569,3 +6569,7 @@
 	{path}: does not conform to {profile}	{path}: tidak sesuai dengan {profile}
 	{path}: names no broadcast profile and does not conform	{path}: tidak menyebut profil siaran dan tidak sesuai
 	Rolling Shutter Repair	Perbaikan rolling shutter
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Katalog riset driver
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Daftar riset, bukan daftar dukungan. CFA4 tidak memasang driver apa pun: pertahankan driver yang sudah digunakan sistem Anda.
+	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
