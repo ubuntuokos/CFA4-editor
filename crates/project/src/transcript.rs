@@ -27,6 +27,10 @@ pub struct Word {
     /// Recogniser confidence 0..1 (1 for hand-made or corrected words).
     #[serde(default = "one", skip_serializing_if = "is_one")]
     pub confidence: f32,
+    /// ISO 639-1 code of the language this word was recognised in (MI-N2: one film can mix
+    /// languages; the recogniser decides per 30 s window). `None` = the transcript's language.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
 }
 
 fn one() -> f32 {
@@ -38,7 +42,11 @@ fn is_one(v: &f32) -> bool {
 
 impl Word {
     pub fn new(text: impl Into<String>, start: Tick, end: Tick) -> Self {
-        Self { text: text.into(), start, end, speaker: None, confidence: 1.0 }
+        Self { text: text.into(), start, end, speaker: None, confidence: 1.0, language: None }
+    }
+    /// The language of the word: its own, or the transcript's `fallback`.
+    pub fn language_or<'a>(&'a self, fallback: &'a str) -> &'a str {
+        self.language.as_deref().unwrap_or(fallback)
     }
     pub fn range(&self) -> TimeRange {
         TimeRange::from_bounds(self.start, self.end.max(self.start))
@@ -144,6 +152,20 @@ impl Transcript {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_word_keeps_its_own_language_and_old_files_still_load() {
+        let mut w = Word::new("szia", Tick(0), Tick(10));
+        assert_eq!(w.language_or("en"), "en");
+        assert!(!serde_json::to_string(&w).expect("json").contains("language"), "no language: the file does not change");
+        w.language = Some("hu".into());
+        let json = serde_json::to_string(&w).expect("json");
+        assert!(json.contains("\"language\":\"hu\""));
+        let back: Word = serde_json::from_str(&json).expect("back");
+        assert_eq!(back.language_or("en"), "hu");
+        let old: Word = serde_json::from_str(r#"{"text":"x","start":0,"end":1}"#).expect("old file");
+        assert_eq!(old.language, None);
+    }
+
     use super::*;
 
     fn w(t: &str, a: i64, b: i64) -> Word {

@@ -6643,3 +6643,7 @@
 	The driver catalog could not be read.	Le catalogue des pilotes n'a pas pu être lu.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Le CompositionMetadataAsset indique le DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 et donne une MainSoundConfiguration valide (RDD 52, section 8.6, ST 429-16)
 	Cloner…	Cloneur…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSCRIPTION
+	GENERATING	GÉNÉRATION
+	ERROR	ERREUR

@@ -6640,3 +6640,7 @@ export.summary	Low	madal
 	The driver catalog could not be read.	Draiverikataloogi ei õnnestunud lugeda.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimetab DCP Constraints Profile'i SMPTE-RDD-52:2020-Bv2.1 ja annab kehtiva MainSoundConfiguration'i (RDD 52, jaotis 8.6, ST 429-16)
 	Cloner…	Kloonija…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTSIOON
+	GENERATING	GENEREERIMINE
+	ERROR	VIGA

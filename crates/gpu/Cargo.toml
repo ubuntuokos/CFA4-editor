@@ -19,6 +19,7 @@ cfa4-render = { workspace = true }
 cfa4-time = { workspace = true }
 wgpu = { version = "30", default-features = false, features = ["wgsl"] }
 log = { workspace = true }
+blake3 = { workspace = true }
 pollster = "1.0"
 rayon = { workspace = true }
 

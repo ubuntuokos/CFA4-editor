@@ -17,6 +17,7 @@ import pytest
 
 from cfa4_qt.__main__ import main
 from cfa4_qt.quick_clip.model import (
+    ACTIVITY_LABELS,
     ASPECTS,
     CAPTION_STYLES,
     DUB_ORIGINAL,
@@ -25,6 +26,7 @@ from cfa4_qt.quick_clip.model import (
     STEP_LABELS,
     SUGGEST_LENGTHS,
     TICKS_PER_SECOND,
+    Activity,
     CaptionLine,
     Clip,
     QuickState,
@@ -955,4 +957,73 @@ def test_quick_dub_button(qt: Any) -> None:
     assert ("quickClip.dub", {"original": "mute", "voice": "basic-female", "language": "en"}) in host.engine.sent
     assert "2" in w.dub_status.text() and "1" in w.dub_status.text(), w.dub_status.text()
     assert w.dub_button.isEnabled(), "ready for another run"
+    w.close_for_quit()
+
+
+def test_activity_shows_running_work_before_an_error() -> None:
+    a = Activity()
+    assert a.state == "" and set(ACTIVITY_LABELS) == {"transcribing", "generating", "error"}
+    a.start("generating")
+    a.start("transcribing")
+    assert a.state == "transcribing", "transcription first"
+    a.finish("transcribing", "no speech model")
+    assert a.state == "generating", "a running job hides the error"
+    a.finish("generating")
+    assert a.state == "", "the later success clears it"
+    a.start("generating")
+    a.finish("generating", "the voice is not installed")
+    assert a.state == "error" and a.error == "the voice is not installed"
+    a.start("transcribing")
+    assert a.state == "transcribing" and a.error is None, "a new job clears the error"
+    # hostile use: unknown kinds and extra finishes never go negative or raise
+    a.start("nonsense")
+    a.finish("nonsense")
+    a.finish("transcribing")
+    a.finish("transcribing")
+    assert a.running == {"transcribing": 0, "generating": 0} and a.state == ""
+    a.fail("")
+    assert a.state == "error", "an empty message is still an error"
+    a.succeed()
+    assert a.state == ""
+
+
+def test_the_status_bar_shows_transcript_generating_and_error(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    label = w.activity_label
+    assert label.objectName() == "quickClip.activity"
+    assert label.property("activity") == "" and label.isHidden()
+    held: dict[str, tuple[Any, Any]] = {}
+    plain = host.engine.execute
+
+    def holding(command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command in ("quickClip.captions", "quickClip.dub"):
+            host.engine.sent.append((command, dict(params)))
+            held[command] = (on_reply, on_error)
+        else:
+            plain(command, params, on_reply, on_error)
+
+    host.engine.execute = holding  # type: ignore[method-assign]
+    host.engine.replies["transcript.models"] = MODELS
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [{"id": "basic-female", "name": "Basic Female", "language": "en-US", "installed": True}],
+    }
+    w.show_state(parse_state(reply()))
+    w.make_captions()
+    assert label.property("activity") == "transcribing" and label.text() and not label.isHidden()
+    w.engine.execute("tts.voices", {}, on_reply=lambda r, _b: w._show_voices(r), on_error=lambda _m: None)
+    w.quick_dub()
+    assert label.property("activity") == "transcribing", "transcription shown first"
+    on_reply, _on_error = held.pop("quickClip.captions")
+    on_reply({"track": 90, "captions": 2, "style": "bold", "transcribed": 1}, None)
+    assert label.property("activity") == "generating"
+    _on_reply, on_error = held.pop("quickClip.dub")
+    on_error("the voice speaks English; the transcript is Hungarian")
+    assert label.property("activity") == "error"
+    assert label.text() == ACTIVITY_LABELS["error"] and "Hungarian" in label.toolTip()
+    # the next command that succeeds clears it
+    host.engine.replies["quickClip.state"] = reply()
+    w.run("quickClip.state", {})
+    assert label.property("activity") == "" and label.isHidden()
     w.close_for_quit()

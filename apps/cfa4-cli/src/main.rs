@@ -37,6 +37,7 @@ mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
+mod gpu_transfer;
 mod media_ops;
 mod probe;
 mod qc;
@@ -168,6 +169,12 @@ SUBCOMMANDS
                                 bit (B1), and can imported Vulkan memory be a decoder CUDA array
                                 (B2)? Prints a Markdown report; N pictures (1-16, default 8).
                                 Exit code 0 when B1 works, 1 otherwise
+  gpu-transfer-check [--size MiB] [--repeat N]
+                                CFA4-VRAMSHARE-001 WP-03a: copy a known pattern between every
+                                pair of hardware GPUs through host memory, both ways, and verify
+                                it bit for bit. JSON report; size 1-256 MiB (default 64), repeat
+                                1-100 (default 3). Fewer than two GPUs: status `unavailable`.
+                                Writes no file. Exit code 1 when a transfer fails
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -669,6 +676,19 @@ async fn cli() {
                     }
                 }
                 Err(e) => fail(e),
+            }
+        }
+        "gpu-transfer-check" => {
+            let number = |name: &str, default: u64, max: u64| match a.opt(name) {
+                None => default,
+                Some(v) => v.parse().ok().filter(|n| (1..=max).contains(n)).unwrap_or_else(|| usage(format!("{name} takes a number from 1 to {max}"))),
+            };
+            let mib = number("--size", gpu_transfer::DEFAULT_MIB, gpu_transfer::MAX_MIB);
+            let repeat = number("--repeat", u64::from(gpu_transfer::DEFAULT_REPEAT), u64::from(gpu_transfer::MAX_REPEAT));
+            let (report, ok) = gpu_transfer::run(mib, u32::try_from(repeat).unwrap_or(gpu_transfer::DEFAULT_REPEAT));
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
             }
         }
         "commands" | "describe" => {
