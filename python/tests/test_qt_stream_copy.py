@@ -344,11 +344,13 @@ class SourceDeferredEngine(FakeEngine):
     def __init__(self) -> None:
         super().__init__()
         self.held: list[tuple[dict[str, Any], Any]] = []
+        self.held_errors: list[Any] = []
 
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         if command == "export.analyze" and params and "tracks" not in params:
             self.calls.append((command, params))
             self.held.append((params, on_reply))
+            self.held_errors.append(on_error)
             return 0
         return super().execute(command, params, on_reply, on_error)
 
@@ -366,6 +368,8 @@ def test_a_late_analysis_is_ignored_when_the_source_went_away_and_came_back(app:
     w.engine.held[0][1]({"tracks": [{"track": 0, "kind": "video", "codec": "avc", "samples": 3}]}, None)
     assert d.tracks.count() == 0 and d.ui_state()["analyzed"] is False
     assert d.status.text() == "Analyzing…", "the newer analysis keeps its status"
+    w.engine.held_errors[0]("old analysis failed")  # a late error of the retired request
+    assert d.status.text() == "Analyzing…", "a retired analysis's error must not overwrite it"
     w.engine.held[1][1]({"tracks": [{"track": 0, "kind": "video", "codec": "avc", "samples": 3}]}, None)
     assert d.tracks.count() == 1 and d.ui_state()["analyzed"] is True
     w.close()

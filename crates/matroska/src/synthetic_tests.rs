@@ -460,6 +460,8 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     // an unknown child is not carried by the writer; Void and CRC-32 are not colour data
     assert!(crate::meta::parse_colour(&[0x55, 0xFF, 0x81, 0x07]).lossy);
     assert!(!crate::meta::parse_colour(&[0xEC, 0x81, 0x00]).lossy);
+    // an unknown size swallows the next element: MatrixCoefficients would read five bytes
+    assert!(crate::meta::parse_colour(&[0x55, 0xB1, 0xFF, 0x02, 0x55, 0xB9, 0x81, 0x01]).lossy);
     // an empty MatrixCoefficients means its schema default 2; an explicit zero stays zero
     assert_eq!(crate::meta::parse_colour(&[0x55, 0xB1, 0x80]).matrix_coefficients, Some(2));
     let mut zero = Vec::new();

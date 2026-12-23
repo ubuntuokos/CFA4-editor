@@ -369,7 +369,8 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     let mut children = Children::new(d);
     for e in children.by_ref() {
         // a child that claims more bytes than the parent holds was cut short
-        c.lossy |= e.truncated;
+        // an unknown size swallows what follows it: the reader cannot tell where the field ends
+        c.lossy |= e.truncated || e.unknown_size;
         // a known field that appears twice, or a uint longer than eight bytes, is not exact
         if let Some(bit) = colour_field_bit(e.id) {
             c.lossy |= seen_outer & bit != 0;

@@ -448,11 +448,16 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
         // the guarantee and the container must go together, as for a copy
         let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
         let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
-        if let Err((code, why)) = gate(&f, &copyable(&f), guarantee, req.container) {
+        // the gate answers for the selection, as the plan and the start do
+        let gated = match &req.tracks {
+            Some(list) => {
+                check_tracks(&f, list, cmd)?;
+                list.clone()
+            }
+            None => copyable(&f),
+        };
+        if let Err((code, why)) = gate(&f, &gated, guarantee, req.container) {
             return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
-        }
-        if let Some(list) = &req.tracks {
-            check_tracks(&f, list, cmd)?;
         }
     }
     let progress = Progress::default();
