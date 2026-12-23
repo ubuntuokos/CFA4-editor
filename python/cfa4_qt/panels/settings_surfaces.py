@@ -44,6 +44,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from .settings_surfaces_access import ConnectedDevices
 
 SURFACES_PAGE = "surfaces"
 SURFACES_TITLE = N_("Controller Devices")
@@ -228,10 +229,11 @@ class Catalog(QObject):
 class SurfacePages(QWidget):
     """The tab widget of the page, drawn from a :class:`Catalog`."""
 
-    def __init__(self, parent: QWidget | None, catalog: Catalog) -> None:
+    def __init__(self, parent: QWidget | None, catalog: Catalog, connected: ConnectedDevices | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("settings.surfaces.root")
         self.catalog = catalog
+        self.connected = connected
         col = QVBoxLayout(self)
         col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(8)
@@ -243,15 +245,22 @@ class SurfacePages(QWidget):
         self.refresh_button = QPushButton(tr("Refresh"), self)
         self.refresh_button.setObjectName("settings.surfaces.refresh")
         self.refresh_button.setAutoDefault(False)
-        self.refresh_button.clicked.connect(lambda _c=False: self.catalog.load(refresh=True))
+        self.refresh_button.clicked.connect(lambda _c=False: self._refresh())
         top.addWidget(self.refresh_button, 0, Qt.AlignmentFlag.AlignTop)
         col.addLayout(top)
         self.tabs = QTabWidget(self)
         self.tabs.setObjectName("settings.surfaces.page")
         col.addWidget(self.tabs, 1)
         self._all_tab()
+        if connected is not None:
+            self._connected_tab(connected)
         self._compat_tab()
         self.paint()
+
+    def _refresh(self) -> None:
+        self.catalog.load(refresh=True)
+        if self.connected is not None:
+            self.connected.load(refresh=True)
 
     # ----- All devices -----
     def _all_tab(self) -> None:
@@ -308,10 +317,48 @@ class SurfacePages(QWidget):
                 self.table.setItem(r, c, _item(text, m.id if c == 1 else ""))
         self.count.setText(fmt("{shown} of {total} device(s)", shown=len(rows), total=len(self.catalog.models)))
 
+    # ----- Connected devices (plan §6.1 tab 2) -----
+    def _connected_tab(self, connected: ConnectedDevices) -> None:
+        box = QWidget(self.tabs)
+        box.setObjectName("settings.surfaces.connected")
+        col = QVBoxLayout(box)
+        col.setContentsMargins(4, 6, 4, 4)
+        self.conn_status = QLabel(box)
+        self.conn_status.setObjectName("settings.surfaces.connected.status")
+        self.conn_status.setWordWrap(True)
+        col.addWidget(self.conn_status)
+        self.conn_table = _table(box, "settings.surfaces.connected.table", [tr("Device"), tr("Status"), tr("What to do")])
+        col.addWidget(self.conn_table, 1)
+        self.conn_problems = QLabel(box)
+        self.conn_problems.setObjectName("settings.surfaces.connected.problems")
+        self.conn_problems.setWordWrap(True)
+        self.conn_problems.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        col.addWidget(self.conn_problems)
+        self.conn_access = QWidget(box)
+        self.conn_access_col = QVBoxLayout(self.conn_access)
+        self.conn_access_col.setContentsMargins(0, 0, 0, 0)
+        col.addWidget(QLabel(tr("Device access"), box))
+        col.addWidget(self.conn_access)
+        self.tabs.addTab(box, tr("Connected devices"))
+        self._fill_connected()
+
+    def _fill_connected(self) -> None:
+        if self.connected is None:
+            return
+        self.connected.fill(self.conn_table, self.conn_problems, self.conn_status, _item)
+        while self.conn_access_col.count():
+            w = self.conn_access_col.takeAt(0)
+            old = w.widget() if w is not None else None
+            if old is not None:
+                old.setParent(None)  # gone for findChild at once, not at the next event loop
+                old.deleteLater()
+        self.conn_access_col.addWidget(self.connected.access_box(self.conn_access))
+
     # ----- Compatibility -----
     def _compat_tab(self) -> None:
         box = QWidget(self.tabs)
         box.setObjectName("settings.surfaces.compat")
+        self.compat_box = box
         col = QVBoxLayout(box)
         col.setContentsMargins(4, 6, 4, 4)
         bar = QHBoxLayout()
@@ -343,7 +390,7 @@ class SurfacePages(QWidget):
         if i < 0:
             return False
         self.chooser.setCurrentIndex(i)
-        self.tabs.setCurrentIndex(1)
+        self.tabs.setCurrentWidget(self.compat_box)
         return True
 
     def _fill_compat(self) -> None:
@@ -411,6 +458,7 @@ class SurfacePages(QWidget):
         self.chooser.setCurrentIndex(i if i >= 0 else (0 if self.catalog.models else -1))
         self.chooser.blockSignals(False)
         self._fill_compat()
+        self._fill_connected()
 
 
 class SurfacePagesHost(QObject):
@@ -420,6 +468,7 @@ class SurfacePagesHost(QObject):
         super().__init__(parent)
         self.view: SurfacePages | None = None
         self.catalog = Catalog(self, engine, self._changed)
+        self.connected = ConnectedDevices(self, engine, self._changed)
         self._changed_page = changed
 
     def _changed(self) -> None:
@@ -432,7 +481,8 @@ class SurfacePagesHost(QObject):
     def load(self, page: str, refresh: bool = False) -> None:
         if page == SURFACES_PAGE:
             self.catalog.load(refresh)
+            self.connected.load(refresh)
 
     def page(self, parent: QWidget) -> QWidget:
-        self.view = SurfacePages(parent, self.catalog)
+        self.view = SurfacePages(parent, self.catalog, self.connected)
         return self.view
