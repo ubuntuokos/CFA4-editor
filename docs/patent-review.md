@@ -130,6 +130,7 @@ szabadalommal védett formátumot.
 | QCELP (QCELP-13K) | dekódolás; `.qcp` fájlok olvasása | `crates/qcelp` (az FFmpeg portja) | alap | függőben | | |
 | TTA (True Audio) | dekódolás; `.tta` és Matroska olvasása | `crates/tta` (a libtta portja) | alap | függőben | | |
 | Dolby AC-4 (ETSI TS 103 190; első szakasz: SIMPLE mono/sztereó ASF) | dekódolás (csak könyvtár, a médiaforrás még nem nyitja meg) | `crates/ac4` (a nyilvános ETSI-specifikációból írt saját dekóder) | alap | függőben | | |
+| Audio Vivid (GY/T 363-2023 / T/UWA 009.1; első szakasz: AASF/AATF fejlécek) | dekódolás (csak könyvtár, a médiaforrás még nem nyitja meg) | `crates/audiovivid` (a szabvány szövegéből írt saját dekóder). A szabvány bevezetője kb. 58 szabadalmat sorol fel a 7.3–7.7., 7.9., 7.10., 7.13., D.1–D.2. és E.2–E.4. szakaszokra; tulajdonosaik: Huawei Technologies Co., Ltd. (a legtöbb), Tsinghua University (többek közt a 6. fejezet és az A. melléklet, 7.5.), Beijing Bytedance, valamint további bejelentők (a teljes lista a szabvány bevezetőjében). István a kockázatot a „mindet el kell készíteni” döntéssel vállalta (2026-12-20) | alap | függőben | | |
 | WavPack | dekódolás; `.wv` és Matroska (`A_WAVPACK4`) olvasása | `crates/wavpack` (az FFmpeg portja) | alap | függőben | | |
 | Monkey's Audio (APE) | dekódolás; `.ape` fájlok olvasása | `crates/ape` (az FFmpeg portja) | alap | függőben | | |
 | NTT TwinVQ (VQF) | dekódolás; `.vqf`, `.vql`, `.vqe` fájlok olvasása | `crates/twinvq` (az FFmpeg vqf-demuxerének és TwinVQ-dekóderének portja) | alap | függőben | | |

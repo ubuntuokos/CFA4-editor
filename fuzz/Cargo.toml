@@ -84,6 +84,7 @@ cfa4-realvideo = { path = "../crates/realvideo" }
 cfa4-sstp = { path = "../crates/sstp" }
 cfa4-evc = { path = "../crates/evc" }
 cfa4-ac4 = { path = "../crates/ac4" }
+cfa4-audiovivid = { path = "../crates/audiovivid" }
 cfa4-cavs = { path = "../crates/cavs" }
 cfa4-lagarith = { path = "../crates/lagarith" }
 cfa4-bink = { path = "../crates/bink" }
@@ -915,6 +916,13 @@ bench = false
 [[bin]]
 name = "ac4"
 path = "fuzz_targets/ac4.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "audiovivid"
+path = "fuzz_targets/audiovivid.rs"
 test = false
 doc = false
 bench = false

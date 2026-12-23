@@ -113,6 +113,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `ilbc` | L0 | iLBC (RFC 3951) speech decoder, ported from WebRTC's fixed-point libilbc (BSD-3-Clause) ([README](../crates/ilbc/README.md)) |
 | `qcelp` | L0 | QCELP-13K (IS-733) speech decoder and QCP file reader, ported from FFmpeg (LGPL-2.1-or-later) ([README](../crates/qcelp/README.md)) |
 | `ac4` | L0 | Dolby AC-4 (ETSI TS 103 190) decoder, first stage: sync frame, table of contents, mono / stereo ASF with stereo processing and IMDCT, written from the public specification ([README](../crates/ac4/README.md)) |
+| `audiovivid` | L0 | Audio Vivid (GY/T 363-2023, T/UWA 009.1) decoder, first stage: AASF / AATF container headers and the configuration tables, written from the standard text ([README](../crates/audiovivid/README.md)) |
 | `tta` | L0 | TTA (True Audio) lossless audio decoder, ported from libtta (LGPL-3.0) ([README](../crates/tta/README.md)) |
 | `twinvq` | L0 | NTT TwinVQ (VQF) and Voxware MetaSound audio decoder, all nine VQF modes and the MetaSound modes, ported from FFmpeg (LGPL-2.1-or-later, owner-approved exception) ([README](../crates/twinvq/README.md)) |
 | `twinvq` | L0 | NTT TwinVQ (VQF) audio decoder, all nine VQF modes, ported from FFmpeg (LGPL-2.1-or-later, owner-approved exception) ([README](../crates/twinvq/README.md)) |
