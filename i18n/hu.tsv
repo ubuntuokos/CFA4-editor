@@ -6700,3 +6700,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Video Editor	Videószerkesztő
 	Linux video editor under development	Fejlesztés alatt álló Linux videószerkesztő
 	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-re, AMD64 rendszerekhez. Idővonalas szerkesztőfelületet, helyi médiaimportot és -exportot, valamint kép- és hangkezelő eszközöket kínál. Az alkalmazás a felső projektjétől függetlenül fejlődik, és ez a fejlesztői változat még nem jóváhagyott általános kiadásra.
+	CLF profile…	CLF-profil…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF-fájl ellenőrzése az SMPTE ST 2136-10 közvetítési profiljai szerint
+	Check CLF profile	CLF-profil ellenőrzése
+	The profile the file declares	A fájl által megadott profil
+	Broadcast profile	Közvetítési profil
+	{path}: conforms to {profile}	{path}: megfelel a(z) {profile} profilnak
+	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
+	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
