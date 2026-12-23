@@ -25,6 +25,9 @@ pub mod atomic;
 pub mod audio_copy;
 mod audio_out;
 pub mod boundary_reencode;
+mod boundary_reencode_av1;
+#[cfg(test)]
+mod boundary_reencode_av1_tests;
 mod boundary_reencode_hevc;
 #[cfg(test)]
 mod boundary_reencode_hevc_tests;

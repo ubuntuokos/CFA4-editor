@@ -1920,6 +1920,7 @@ dependencies = [
  "cfa4-atracenc",
  "cfa4-audio-dsp",
  "cfa4-auro",
+ "cfa4-av1",
  "cfa4-captions",
  "cfa4-cfx",
  "cfa4-codecs",
