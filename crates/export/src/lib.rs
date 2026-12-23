@@ -35,6 +35,7 @@ pub mod boundary_reencode_mpeg;
 #[cfg(test)]
 mod boundary_reencode_mpeg_tests;
 pub mod copy;
+pub mod cover;
 mod dash_out;
 mod dcp_atmos;
 mod dcp_iab;
