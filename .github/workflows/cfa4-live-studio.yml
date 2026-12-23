@@ -68,7 +68,8 @@ jobs:
       # package.sh), nothing is uploaded.
       - name: Packaging tools (pinned nfpm, patchelf)
         run: |
-          sudo apt-get install -y --no-install-recommends golang-go patchelf libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+          sudo apt-get install -y --no-install-recommends golang-go patchelf clang libasound2-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
           bash scripts/release/install-nfpm.sh --dest "$RUNNER_TEMP/nfpm"
       - name: Tarball with the live studio (and the cfa4-live-studio .deb)
         env:
