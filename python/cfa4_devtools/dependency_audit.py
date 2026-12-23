@@ -26,6 +26,8 @@ VENDORED = {
     # CFA4-AI-JOBS-001 WP5 ApprovalPort adapter (D-I): snapshots from CFA4-AI_modules
     "cfa4-ai-jobs": "vendor/cfa4-ai/cfa4-ai-jobs",
     "cfa4-ai-runtime-api": "vendor/cfa4-ai/cfa4-ai-runtime-api",
+    # the CFA4-sdk worker protocol (MIT OR Apache-2.0), used by crates/ai-workers (AI-MOVE phase 3)
+    "cfa4-ai-protocol": "vendor/cfa4-sdk/cfa4-ai-protocol",
 }
 # The upstream repository each vendored snapshot must name; UPSTREAM unless listed here.
 VENDORED_UPSTREAM = {
@@ -34,6 +36,7 @@ VENDORED_UPSTREAM = {
     "rsmedia": "https://github.com/dromara/rsmedia",
     "cfa4-ai-jobs": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-ai-runtime-api": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-ai-protocol": "https://github.com/ubuntuokos/CFA4-sdk",
 }
 
 
@@ -157,7 +160,7 @@ def audit_repository(root: Path) -> list[str]:
     errors = validate_snapshot(manifest, lock)
     errors.extend(verify_vendored_files(root))
     for pattern in ("apps/*/Cargo.toml", "crates/*/Cargo.toml", "xtask/Cargo.toml", "vendor/cfa4-libs/*/Cargo.toml",
-                    "vendor/ffmpeg-bindings/*/Cargo.toml", "vendor/cfa4-ai/*/Cargo.toml"):
+                    "vendor/ffmpeg-bindings/*/Cargo.toml", "vendor/cfa4-ai/*/Cargo.toml", "vendor/cfa4-sdk/*/Cargo.toml"):
         for path in sorted(root.glob(pattern)):
             data = tomllib.loads(path.read_text(encoding="utf-8"))
             for location, _ in git_locations(data):

@@ -9,6 +9,7 @@ exclude = [
     "fuzz",
     "vendor/cfa4-libs/docpath",
     "vendor/cfa4-libs/ui",
+    "vendor/cfa4-sdk/cfa4-ai-protocol",
     "vendor/ffmpeg-bindings/rsmedia",
     "vendor/ffmpeg-bindings/rsmpeg",
     "vendor/ffmpeg-bindings/rusty_ffmpeg",
@@ -168,6 +169,9 @@ cfa4-credits = { path = "crates/credits" }
 cfa4-live = { path = "crates/live" }
 cfa4-speech = { path = "crates/speech" }
 cfa4-face = { path = "crates/face" }
+cfa4-ai-workers = { path = "crates/ai-workers" }
+# CFA4-sdk worker protocol, vendored snapshot (vendor/cfa4-sdk/cfa4-ai-protocol/SOURCE_MANIFEST.json)
+cfa4-ai-protocol = { version = "0.2.0", path = "vendor/cfa4-sdk/cfa4-ai-protocol" }
 cfa4-tts = { path = "crates/tts" }
 cfa4-tts-text = { path = "crates/tts-text" }
 cfa4-hte = { path = "crates/hte" }
