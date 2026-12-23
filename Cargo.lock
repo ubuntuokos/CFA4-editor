@@ -2912,8 +2912,14 @@ name = "cfa4-pkg-validate"
 version = "0.10.0"
 dependencies = [
  "blake3",
+ "cfa4-aac",
+ "cfa4-captions",
  "cfa4-dcp-validate",
+ "cfa4-h264enc",
+ "cfa4-isobmff",
+ "cfa4-media",
  "cfa4-qc",
+ "cfa4-time",
  "serde",
  "serde_json",
  "sha2",
