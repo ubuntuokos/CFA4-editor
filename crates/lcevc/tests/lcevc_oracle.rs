@@ -255,6 +255,131 @@ fn temporal_symbols(rng: &mut Rng, total: u32) -> Vec<(usize, u8)> {
     out
 }
 
+/// The tiled encoded data block (type 4): run-length-only flags per layer, entropy-enabled flags
+/// per chunk, optionally the chunk sizes as a prefix-coded list per layer, then the chunks.
+#[allow(clippy::too_many_arguments)]
+fn tiled_data(
+    rng: &mut Rng,
+    planes: usize,
+    layers: usize,
+    tu_shift: u32,
+    temporal_signalling: bool,
+    flags_rle: bool,
+    size_coding: u8,
+    tiles_of: &dyn Fn(usize, usize) -> Vec<(u32, u32)>,
+) -> Vec<u8> {
+    let mut rle_bits = BitWriter::default();
+    let mut enabled_flags: Vec<bool> = Vec::new();
+    let mut groups: Vec<Vec<Option<Vec<u8>>>> = Vec::new();
+    for plane in 0..planes {
+        for loq in [1usize, 0] {
+            let tl = tiles_of(loq, plane);
+            for _ in 0..layers {
+                let rle = rng.chance(1, 3);
+                rle_bits.put(u32::from(rle), 1);
+                let mut group = Vec::new();
+                for &(tw, th) in &tl {
+                    let enabled = rng.chance(3, 4);
+                    enabled_flags.push(enabled);
+                    if enabled {
+                        let total = (tw >> tu_shift) * (th >> tu_shift);
+                        let syms = residual_symbols(&layer_events(rng, total));
+                        group.push(Some(encode_chunk(rng, &syms, 3, rle, false)));
+                    } else {
+                        group.push(None);
+                    }
+                }
+                groups.push(group);
+            }
+        }
+        if temporal_signalling {
+            let rle = rng.chance(1, 3);
+            rle_bits.put(u32::from(rle), 1);
+            let mut group = Vec::new();
+            for &(tw, th) in &tiles_of(0, plane) {
+                let enabled = rng.chance(4, 5);
+                enabled_flags.push(enabled);
+                if enabled {
+                    let total = (tw >> tu_shift) * (th >> tu_shift);
+                    let syms = temporal_symbols(rng, total);
+                    group.push(Some(encode_chunk(rng, &syms, 2, rle, true)));
+                } else {
+                    group.push(None);
+                }
+            }
+            groups.push(group);
+        }
+    }
+    let mut out = rle_bits.bytes;
+    if flags_rle {
+        let first = enabled_flags.first().copied().unwrap_or(false);
+        // Sometimes start with an empty run of the other value.
+        let lead_empty = first && rng.chance(1, 3);
+        out.push(u8::from(first && !lead_empty));
+        let mut cur = first && !lead_empty;
+        let mut runs: Vec<u64> = Vec::new();
+        let mut run = 0u64;
+        for &f in &enabled_flags {
+            if f == cur {
+                run += 1;
+            } else {
+                runs.push(run);
+                run = 1;
+                cur = f;
+            }
+        }
+        runs.push(run);
+        for r in runs {
+            multibyte(&mut out, r);
+        }
+    } else {
+        let mut w = BitWriter::default();
+        for &f in &enabled_flags {
+            w.put(u32::from(f), 1);
+        }
+        out.extend(w.bytes);
+    }
+    for group in &groups {
+        let present: Vec<&Vec<u8>> = group.iter().flatten().collect();
+        if size_coding != 0 && !present.is_empty() {
+            let mut pairs: Vec<(u8, Option<u8>)> = Vec::new();
+            let mut prev = 0i64;
+            for c in &present {
+                let len = c.len() as i64;
+                let v = if size_coding == 2 { len - prev } else { len };
+                prev = len;
+                pairs.push(if size_coding == 1 {
+                    if v < 128 { ((v as u8) << 1, None) } else { ((((v & 0x7F) as u8) << 1) | 1, Some((v >> 7) as u8)) }
+                } else if (-64..=63).contains(&v) {
+                    ((((v as i8 as u8) & 0x7F) << 1), None)
+                } else {
+                    let val = (v as i16 as u16) & 0x7FFF;
+                    (((val & 0x7F) as u8) << 1 | 1, Some((val >> 7) as u8))
+                });
+            }
+            let lsbs: Vec<u8> = pairs.iter().map(|p| p.0).collect();
+            let msbs: Vec<u8> = pairs.iter().filter_map(|p| p.1).collect();
+            let mut w = BitWriter::default();
+            let lsb_code = Code::build(rng, &lsbs, &mut w);
+            let msb_code = Code::build(rng, &msbs, &mut w);
+            for &(l, m) in &pairs {
+                lsb_code.put(&mut w, l);
+                if let Some(m) = m {
+                    msb_code.put(&mut w, m);
+                }
+            }
+            out.extend(w.bytes);
+        }
+        for c in present {
+            if size_coding == 0 {
+                multibyte(&mut out, c.len() as u64);
+            }
+            out.extend_from_slice(c);
+        }
+    }
+    out
+}
+
 struct Stream {
     nals: Vec<Vec<u8>>,
     /// The field each picture is, when it is one field of an interlaced frame.
@@ -314,13 +439,23 @@ fn synth(seed: u64) -> Stream {
     let fy = |s: u8| if s == 2 { 2 } else { 1 };
     let (w, h) = (bw * fx(scaling0) * fx(scaling1), bh * fy(scaling0) * fy(scaling1));
     let layers = if dds { 16 } else { 4 };
+    // Tiles: none, one of the two fixed sizes (a single tile at these picture sizes) or custom.
+    let tile_type = if rng.chance(1, 2) { [1u8, 2, 3, 3, 3][rng.below(5) as usize] } else { 0 };
+    let (tile_w, tile_h) = match tile_type {
+        1 => (512, 256),
+        2 => (1024, 512),
+        3 => (8 * rng.range(2, 12) as u32, 8 * rng.range(2, 10) as u32),
+        _ => (w, h),
+    };
+    let flags_rle = rng.chance(1, 2);
+    let size_coding = rng.below(3) as u8;
 
     // Global configuration.
     let mut gc = vec![
         (u8::from(plane_mode) << 7) | (63 << 1) | u8::from(dds),
         (chroma_code << 6) | (base_code << 4) | (enh_code << 2) | (u8::from(sw_mod) << 1) | u8::from(pa),
         (u8::from(reduced) << 7) | (u8::from(temporal) << 6) | (upsample << 3) | (u8::from(deblock_sig) << 2) | scaling1,
-        (scaling0 << 6) | (user_data << 2) | u8::from(chroma_sw),
+        (scaling0 << 6) | (tile_type << 4) | (user_data << 2) | u8::from(chroma_sw),
     ];
     if plane_mode {
         gc.push(1 << 4);
@@ -336,6 +471,13 @@ fn synth(seed: u64) -> Stream {
     }
     if deblock_sig {
         gc.push(rng.below(256) as u8);
+    }
+    if tile_type == 3 {
+        gc.extend_from_slice(&(tile_w as u16).to_be_bytes());
+        gc.extend_from_slice(&(tile_h as u16).to_be_bytes());
+    }
+    if tile_type != 0 {
+        gc.push((u8::from(flags_rle) << 2) | size_coding);
     }
     gc.extend_from_slice(&(w as u16).to_be_bytes());
     gc.extend_from_slice(&(h as u16).to_be_bytes());
@@ -356,6 +498,25 @@ fn synth(seed: u64) -> Stream {
             ph >>= sy;
         }
         (pw, ph)
+    };
+
+    // The tiles of a plane at a level of quality, in raster order.
+    let tiles_of = |loq: usize, plane: usize| -> Vec<(u32, u32)> {
+        let (pw, ph) = plane_dims(loq, plane);
+        let (tw, th) = if plane == 0 {
+            (tile_w, tile_h)
+        } else {
+            let (sx, sy) = chroma.shifts();
+            ((tile_w + sx) >> sx, (tile_h + sy) >> sy)
+        };
+        let (across, down) = (pw.div_ceil(tw), ph.div_ceil(th));
+        let mut v = Vec::new();
+        for iy in 0..down {
+            for ix in 0..across {
+                v.push((tw.min(pw - ix * tw), th.min(ph - iy * th)));
+            }
+        }
+        v
     };
 
     let frames = rng.range(2, 5);
@@ -408,6 +569,10 @@ fn synth(seed: u64) -> Stream {
         // Encoded data.
         let tsp = temporal && !refresh;
         let tu_shift = if dds { 2 } else { 1 };
+        if tile_type != 0 {
+            let ed = tiled_data(&mut rng, num_planes, layers, tu_shift, tsp, flags_rle, size_coding, &tiles_of);
+            block(&mut au, 4, &ed);
+        }
         let mut flags = BitWriter::default();
         let mut chunks: Vec<Vec<u8>> = Vec::new();
         for plane in 0..num_planes {
@@ -444,7 +609,9 @@ fn synth(seed: u64) -> Stream {
             multibyte(&mut ed, c.len() as u64);
             ed.extend_from_slice(c);
         }
-        block(&mut au, 3, &ed);
+        if tile_type == 0 {
+            block(&mut au, 3, &ed);
+        }
         if rng.chance(1, 3) {
             // additional info block: S-filter (type 23), sharpen_type 0..2 and strength 0..31
             block(&mut au, 5, &[23, ((rng.below(3) as u8) << 5) | rng.below(32) as u8]);
