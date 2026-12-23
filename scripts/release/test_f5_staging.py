@@ -143,6 +143,46 @@ class F5StagingTests(unittest.TestCase):
             with self.assertRaisesRegex(AuditError, "differs"):
                 f5.smart_cut_smoke(cli, tmp / "src.ts", tmp / "work", os.environ)
 
+    def mkv_results(self, size: int) -> list[dict]:
+        frames = f5.SMART_CUT_FRAMES
+        good = self.good_results(size)[:3]
+        good[2]["result"]["report"] = {"frames": frames}
+        return good + [{"ok": True, "result": {"codec": "mpeg2-video", "frames": frames}}]
+
+    def test_smart_cut_mkv_smoke_checks_the_matroska_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "work" / "smart-cut.mkv"
+            cases = {
+                None: lambda r: None,
+                "not verified": lambda r: r[2]["result"].update(verified=False),
+                "unexpected plan": lambda r: r[1]["result"]["summary"].update(lossless=False),
+                "reads back wrong": lambda r: r[3]["result"].update(frames=3),
+            }
+            for message, spoil in cases.items():
+                results = self.mkv_results(188)
+                spoil(results)
+                lines = "\n".join(json.dumps({"line": n + 1, "id": "x", **r}) for n, r in enumerate(results))
+                cli = tmp / "cfa4-cli"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                cli.write_text(f"#!/bin/sh\nhead -c 188 /dev/zero > '{out}'\ncat <<'EOF'\n{lines}\nEOF\n")
+                cli.chmod(0o755)
+                if message is None:
+                    result = f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+                    self.assertEqual((result["verified"], result["audio_tracks"]), (True, 1))
+                    script = (tmp / "work" / "smart-cut-mkv.jsonl").read_text().splitlines()
+                    self.assertEqual(json.loads(script[2])["params"]["output"], str(out))
+                else:
+                    with self.assertRaisesRegex(AuditError, message):
+                        f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+
+    def test_mkv_companion_is_found_next_to_the_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.assertIsNone(f5.mkv_companion(tmp / "smart-cut-source.ts"))
+            (tmp / f5.MKV_FIXTURE_NAME).write_bytes(b"x")
+            self.assertEqual(f5.mkv_companion(tmp / "smart-cut-source.ts"), tmp / f5.MKV_FIXTURE_NAME)
+
     def test_a_package_with_gopchop_files_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
