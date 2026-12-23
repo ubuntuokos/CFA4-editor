@@ -6554,3 +6554,11 @@ export.summary	Low	төмен
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Ережені осы құрастырымнан орнату мүмкін емес. 71-cfa4-deck-adapters.rules файлын CFA4 мұрағатынан (packaging/linux) хосттағы /etc/udev/rules.d/ қалтасына көшіріңіз, udev қайта жүктеңіз және құрылғыны қайта қосыңыз.
 	{pct} %  Paused	{pct} %  Кідіртілді
 	Batch Shots from Markers…	Маркерлерден кадрларды топтап экспорттау…
+	CLF profile…	CLF профилі…
+	Check CLF profile	CLF профилін тексеру
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF файлын SMPTE ST 2136-10 хабар тарату профильдері бойынша тексеру
+	Broadcast profile	Хабар тарату профилі
+	The profile the file declares	Файлда жарияланған профиль
+	{path}: conforms to {profile}	{path}: {profile} профиліне сәйкес
+	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
+	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес

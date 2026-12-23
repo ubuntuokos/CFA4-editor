@@ -6523,7 +6523,6 @@ export.summary	Low	madal
 	Add 3D Scene Node	Lisa 3D-stseeni sõlm
 	Add Virtual Camera	Lisa virtuaalkaamera
 	Scene3d	3D-stseen
-	Agent	AI-agent
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Tiitrid
 	Credits Editor	Tiitrite redaktor
@@ -6555,3 +6554,11 @@ export.summary	Low	madal
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Reeglit ei saa sellest versioonist paigaldada. Kopeerige 71-cfa4-deck-adapters.rules CFA4 arhiivist (packaging/linux) hostis kausta /etc/udev/rules.d/, laadige udev uuesti ja ühendage seade uuesti.
 	{pct} %  Paused	{pct} %  Peatatud
 	Batch Shots from Markers…	Võtete paketteksport markeritest…
+	CLF profile…	CLF-profiil…
+	Check CLF profile	Kontrolli CLF-profiili
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kontrolli CLF-faili SMPTE ST 2136-10 ringhäälinguprofiilide suhtes
+	Broadcast profile	Ringhäälinguprofiil
+	The profile the file declares	Fail deklareeritud profiil
+	{path}: conforms to {profile}	{path}: vastab profiilile {profile}
+	{path}: does not conform to {profile}	{path}: ei vasta profiilile {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ei nimeta ringhäälinguprofiili ega vasta nõuetele

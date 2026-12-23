@@ -6560,3 +6560,11 @@
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Aturan tidak dapat dipasang dari build ini. Salin 71-cfa4-deck-adapters.rules dari arsip CFA4 (packaging/linux) ke /etc/udev/rules.d/ di host, muat ulang udev, lalu colokkan kembali perangkat.
 	{pct} %  Paused	{pct} %  Dijeda
 	Batch Shots from Markers…	Ekspor adegan massal dari penanda…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Periksa profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Periksa berkas CLF terhadap profil siaran SMPTE ST 2136-10
+	Broadcast profile	Profil siaran
+	The profile the file declares	Profil yang dinyatakan berkas
+	{path}: conforms to {profile}	{path}: sesuai dengan {profile}
+	{path}: does not conform to {profile}	{path}: tidak sesuai dengan {profile}
+	{path}: names no broadcast profile and does not conform	{path}: tidak menyebut profil siaran dan tidak sesuai

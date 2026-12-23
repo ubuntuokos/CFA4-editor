@@ -6524,7 +6524,6 @@ export.summary	Low	nizka
 	Add 3D Scene Node	Dodaj vozlišče 3D prizora
 	Add Virtual Camera	Dodaj virtualno kamero
 	Scene3d	3D prizor
-	Agent	Agent AI
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Odjavna špica
 	Credits Editor	Urejevalnik odjavne špice
@@ -6556,3 +6555,11 @@ export.summary	Low	nizka
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Pravila ni mogoče namestiti iz te različice. Kopirajte 71-cfa4-deck-adapters.rules iz arhiva CFA4 (packaging/linux) v /etc/udev/rules.d/ na gostitelju, znova naložite udev in napravo ponovno priključite.
 	{pct} %  Paused	{pct} %  Začasno ustavljeno
 	Batch Shots from Markers…	Paketni izvoz kadrov iz označb…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Preveri profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Preveri datoteko CLF glede na oddajne profile SMPTE ST 2136-10
+	Broadcast profile	Oddajni profil
+	The profile the file declares	Profil, ki ga datoteka deklarira
+	{path}: conforms to {profile}	{path}: ustreza profilu {profile}
+	{path}: does not conform to {profile}	{path}: ne ustreza profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ne navaja oddajnega profila in ne ustreza

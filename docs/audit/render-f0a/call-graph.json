@@ -9807,6 +9807,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "clf_broadcast",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "encode_png",
    "to": "cfa4-export"
   },
@@ -13302,6 +13307,11 @@
   },
   {
    "from": "cfa4-engine/smart_cut.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/smart_cut.rs",
    "item": "audio_copy",
    "to": "cfa4-export"
   },
@@ -13942,6 +13952,21 @@
   },
   {
    "from": "cfa4-export/boundary_reencode.rs",
+   "item": "plan",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/boundary_reencode_av1.rs",
+   "item": "av1_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/boundary_reencode_av1.rs",
+   "item": "media_index",
+   "to": "cfa4-smart-edit"
+  },
+  {
+   "from": "cfa4-export/boundary_reencode_av1.rs",
    "item": "plan",
    "to": "cfa4-smart-edit"
   },

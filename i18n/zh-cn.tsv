@@ -6502,8 +6502,6 @@
 	Add 3D Scene Node	添加 3D 场景节点
 	Add Virtual Camera	添加虚拟摄像机
 	Scene3d	3D 场景
-	Agent	代理
-	(start of the plan)	(计划开头)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 演职员表
 	Credits Editor	演职员表编辑器

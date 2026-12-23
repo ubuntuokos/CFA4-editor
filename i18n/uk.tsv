@@ -6533,6 +6533,13 @@
 	The device list could not be read: {error}	Не вдалося прочитати список пристроїв: {error}
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правило udev, що дозволяє відкривати деки AJAZZ / MiraBox без root. Пакет .deb уже встановлює його; для AppImage або tar-архіву встановіть його тут. Plan… показує точний файл.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правило не можна встановити з цієї збірки. Скопіюйте 71-cfa4-deck-adapters.rules з архіву CFA4 (packaging/linux) до /etc/udev/rules.d/ на хості, перезавантажте udev і підключіть пристрій знову.
-	Pause	Призупинити
 	{pct} %  Paused	{pct} %  Призупинено
 	Batch Shots from Markers…	Пакетний експорт кадрів за маркерами…
+	CLF profile…	Профіль CLF…
+	Check CLF profile	Перевірити профіль CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Перевірити файл CLF за мовленнєвими профілями SMPTE ST 2136-10
+	Broadcast profile	Мовленнєвий профіль
+	The profile the file declares	Профіль, заявлений у файлі
+	{path}: conforms to {profile}	{path}: відповідає {profile}
+	{path}: does not conform to {profile}	{path}: не відповідає {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не вказує мовленнєвий профіль і не відповідає

@@ -6524,7 +6524,6 @@ export.summary	Low	ниско
 	Add 3D Scene Node	Добавяне на възел на 3D сцена
 	Add Virtual Camera	Добавяне на виртуална камера
 	Scene3d	3D сцена
-	(start of the plan)	(началото на плана)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Надписи
 	Credits Editor	Редактор на надписи
@@ -6556,3 +6555,11 @@ export.summary	Low	ниско
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правилото не може да се инсталира от тази версия. Копирайте 71-cfa4-deck-adapters.rules от архива на CFA4 (packaging/linux) в /etc/udev/rules.d/ на хоста, презаредете udev и включете устройството отново.
 	{pct} %  Paused	{pct} %  На пауза
 	Batch Shots from Markers…	Пакетен експорт на кадри от маркери…
+	CLF profile…	CLF профил…
+	Check CLF profile	Проверка на CLF профил
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Проверка на CLF файл спрямо излъчвателните профили SMPTE ST 2136-10
+	Broadcast profile	Излъчвателен профил
+	The profile the file declares	Профилът, деклариран във файла
+	{path}: conforms to {profile}	{path}: съответства на {profile}
+	{path}: does not conform to {profile}	{path}: не съответства на {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства

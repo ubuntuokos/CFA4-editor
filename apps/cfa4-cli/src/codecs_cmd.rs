@@ -272,6 +272,7 @@ const NOT_CODECS: &[&str] = &[
     "pkg-validate",
     "texture-backend",
     "texture-model",
+    "texture-host",
     "pack",
     "lineart",
     "crypt",

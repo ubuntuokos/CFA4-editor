@@ -6521,7 +6521,6 @@ export.summary	Low	thấp
 	Add 3D Scene Node	Thêm nút cảnh 3D
 	Add Virtual Camera	Thêm camera ảo
 	Scene3d	Cảnh 3D
-	(start of the plan)	(phần đầu kế hoạch)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Danh đề
 	Credits Editor	Trình soạn danh đề
@@ -6553,3 +6552,11 @@ export.summary	Low	thấp
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Không thể cài quy tắc từ bản dựng này. Hãy sao chép 71-cfa4-deck-adapters.rules từ kho lưu trữ CFA4 (packaging/linux) vào /etc/udev/rules.d/ trên máy chủ, tải lại udev và cắm lại thiết bị.
 	{pct} %  Paused	{pct} %  Đã tạm dừng
 	Batch Shots from Markers…	Xuất hàng loạt cảnh quay từ điểm đánh dấu…
+	CLF profile…	Hồ sơ CLF…
+	Check CLF profile	Kiểm tra hồ sơ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kiểm tra tệp CLF theo các hồ sơ phát sóng SMPTE ST 2136-10
+	Broadcast profile	Hồ sơ phát sóng
+	The profile the file declares	Hồ sơ mà tệp khai báo
+	{path}: conforms to {profile}	{path}: phù hợp với {profile}
+	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
+	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp

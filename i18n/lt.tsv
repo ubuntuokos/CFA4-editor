@@ -6524,7 +6524,6 @@ export.summary	Low	žema
 	Add 3D Scene Node	Pridėti 3D scenos mazgą
 	Add Virtual Camera	Pridėti virtualią kamerą
 	Scene3d	3D scena
-	Agent	Agentas
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Titrai
 	Credits Editor	Titrų rengyklė
@@ -6556,3 +6555,11 @@ export.summary	Low	žema
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Taisyklės negalima įdiegti iš šio leidimo. Nukopijuokite 71-cfa4-deck-adapters.rules iš CFA4 archyvo (packaging/linux) į /etc/udev/rules.d/ pagrindiniame kompiuteryje, iš naujo įkelkite udev ir vėl prijunkite įrenginį.
 	{pct} %  Paused	{pct} %  Pristabdyta
 	Batch Shots from Markers…	Kadrų paketinis eksportas iš žymeklių…
+	CLF profile…	CLF profilis…
+	Check CLF profile	Tikrinti CLF profilį
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Patikrinti CLF failą pagal SMPTE ST 2136-10 transliavimo profilius
+	Broadcast profile	Transliavimo profilis
+	The profile the file declares	Faile deklaruotas profilis
+	{path}: conforms to {profile}	{path}: atitinka {profile}
+	{path}: does not conform to {profile}	{path}: neatitinka {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nenurodo transliavimo profilio ir neatitinka

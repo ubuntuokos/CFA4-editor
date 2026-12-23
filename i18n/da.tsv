@@ -6523,8 +6523,6 @@ export.summary	Low	lav
 	Add 3D Scene Node	Tilføj 3D-scenenode
 	Add Virtual Camera	Tilføj virtuelt kamera
 	Scene3d	3D-scene
-	Agent	AI-agent
-	(start of the plan)	(planens begyndelse)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Rulletekster
 	Credits Editor	Rulletekst-editor
@@ -6554,7 +6552,13 @@ export.summary	Low	lav
 	The device list could not be read: {error}	Enhedslisten kunne ikke læses: {error}
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Den udev-regel, der gør det muligt at åbne AJAZZ / MiraBox-decks uden root. .deb-pakken installerer den allerede; for en AppImage eller et tarball installerer du den her. Plan… viser den præcise fil.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Reglen kan ikke installeres fra denne udgave. Kopiér 71-cfa4-deck-adapters.rules fra CFA4-arkivet (packaging/linux) til /etc/udev/rules.d/ på værten, genindlæs udev, og sæt enheden i igen.
-	Pause	Sæt på pause
-	Resume	Genoptag
 	{pct} %  Paused	{pct} %  Sat på pause
 	Batch Shots from Markers…	Batch-eksport af optagelser fra markører…
+	CLF profile…	CLF-profil…
+	Check CLF profile	Kontrollér CLF-profil
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kontrollér en CLF-fil mod SMPTE ST 2136-10-udsendelsesprofilerne
+	Broadcast profile	Udsendelsesprofil
+	The profile the file declares	Den profil, filen angiver
+	{path}: conforms to {profile}	{path}: overholder {profile}
+	{path}: does not conform to {profile}	{path}: overholder ikke {profile}
+	{path}: names no broadcast profile and does not conform	{path}: angiver ingen udsendelsesprofil og overholder ikke

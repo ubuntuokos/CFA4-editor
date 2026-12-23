@@ -6496,6 +6496,13 @@ export.summary	Low	తక్కువ
 	The device list could not be read: {error}	పరికరాల జాబితాను చదవడం సాధ్యం కాలేదు: {error}
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root లేకుండా AJAZZ / MiraBox డెక్‌లను తెరవడానికి అనుమతించే udev నియమం. .deb ప్యాకేజీ దీన్ని ఇప్పటికే ఇన్‌స్టాల్ చేస్తుంది; AppImage లేదా tarball అయితే ఇక్కడ ఇన్‌స్టాల్ చేయండి. Plan… ఖచ్చితమైన ఫైల్‌ను చూపిస్తుంది.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	ఈ బిల్డ్ నుండి నియమాన్ని ఇన్‌స్టాల్ చేయలేము. CFA4 ఆర్కైవ్ (packaging/linux) లోని 71-cfa4-deck-adapters.rules ను హోస్ట్‌లో /etc/udev/rules.d/ కు కాపీ చేసి, udev ను మళ్లీ లోడ్ చేసి, పరికరాన్ని మళ్లీ కనెక్ట్ చేయండి.
-	Pause	పాజ్ చేయి
 	{pct} %  Paused	{pct} %  పాజ్ చేయబడింది
 	Batch Shots from Markers…	మార్కర్ల నుండి షాట్ల బ్యాచ్ ఎగుమతి…
+	CLF profile…	CLF ప్రొఫైల్…
+	Check CLF profile	CLF ప్రొఫైల్‌ను తనిఖీ చేయండి
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	SMPTE ST 2136-10 ప్రసార ప్రొఫైల్‌లకు వ్యతిరేకంగా CLF ఫైల్‌ను తనిఖీ చేయండి
+	Broadcast profile	ప్రసార ప్రొఫైల్
+	The profile the file declares	ఫైల్ ప్రకటించిన ప్రొఫైల్
+	{path}: conforms to {profile}	{path}: {profile}కు అనుగుణంగా ఉంది
+	{path}: does not conform to {profile}	{path}: {profile}కు అనుగుణంగా లేదు
+	{path}: names no broadcast profile and does not conform	{path}: ప్రసార ప్రొఫైల్‌ను పేర్కొనలేదు మరియు అనుగుణంగా లేదు

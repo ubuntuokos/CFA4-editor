@@ -6523,8 +6523,6 @@ export.summary	Low	låg
 	Add 3D Scene Node	Lägg till 3D-scennod
 	Add Virtual Camera	Lägg till virtuell kamera
 	Scene3d	3D-scen
-	Agent	AI-agent
-	(start of the plan)	(planens början)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Eftertexter
 	Credits Editor	Eftertextredigerare
@@ -6556,3 +6554,11 @@ export.summary	Low	låg
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Regeln kan inte installeras från den här versionen. Kopiera 71-cfa4-deck-adapters.rules från CFA4-arkivet (packaging/linux) till /etc/udev/rules.d/ på värden, läs in udev på nytt och anslut enheten igen.
 	{pct} %  Paused	{pct} %  Pausad
 	Batch Shots from Markers…	Batchexportera tagningar från markörer…
+	CLF profile…	CLF-profil…
+	Check CLF profile	Kontrollera CLF-profil
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kontrollera en CLF-fil mot sändningsprofilerna i SMPTE ST 2136-10
+	Broadcast profile	Sändningsprofil
+	The profile the file declares	Profilen som filen deklarerar
+	{path}: conforms to {profile}	{path}: uppfyller {profile}
+	{path}: does not conform to {profile}	{path}: uppfyller inte {profile}
+	{path}: names no broadcast profile and does not conform	{path}: anger ingen sändningsprofil och uppfyller inte kraven

@@ -6520,8 +6520,6 @@ export.summary	Low	低
 	Add 3D Scene Node	新增 3D 場景節點
 	Add Virtual Camera	新增虛擬攝影機
 	Scene3d	3D 場景
-	Agent	代理
-	(start of the plan)	(計畫開頭)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 演職員表
 	Credits Editor	演職員表編輯器
@@ -6553,3 +6551,11 @@ export.summary	Low	低
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	無法從此版本安裝該規則。請將 CFA4 壓縮檔（packaging/linux）中的 71-cfa4-deck-adapters.rules 複製到主機的 /etc/udev/rules.d/，重新載入 udev，並重新插入裝置。
 	{pct} %  Paused	{pct} %  已暫停
 	Batch Shots from Markers…	依標記批次匯出鏡頭…
+	CLF profile…	CLF 設定檔…
+	Check CLF profile	檢查 CLF 設定檔
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	依 SMPTE ST 2136-10 廣播設定檔檢查 CLF 檔案
+	Broadcast profile	廣播設定檔
+	The profile the file declares	檔案宣告的設定檔
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合

@@ -6515,7 +6515,6 @@
 	Add 3D Scene Node	3D 장면 노드 추가
 	Add Virtual Camera	가상 카메라 추가
 	Scene3d	3D 장면
-	(start of the plan)	(계획의 시작)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 크레딧
 	Credits Editor	크레딧 편집기
@@ -6545,6 +6544,13 @@
 	The device list could not be read: {error}	장치 목록을 읽을 수 없습니다: {error}
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root 없이 AJAZZ / MiraBox 덱을 열 수 있게 해 주는 udev 규칙입니다. .deb 패키지에는 이미 설치되어 있으며, AppImage나 tarball은 여기에서 설치하세요. Plan…에서 정확한 파일을 볼 수 있습니다.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	이 빌드에서는 규칙을 설치할 수 없습니다. CFA4 아카이브(packaging/linux)의 71-cfa4-deck-adapters.rules를 호스트의 /etc/udev/rules.d/에 복사하고, udev를 다시 불러온 다음 장치를 다시 연결하세요.
-	Pause	일시 중지
 	{pct} %  Paused	{pct} %  일시 중지됨
 	Batch Shots from Markers…	마커에서 샷 일괄 내보내기…
+	CLF profile…	CLF 프로파일…
+	Check CLF profile	CLF 프로파일 확인
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF 파일을 SMPTE ST 2136-10 방송 프로파일에 대해 확인
+	Broadcast profile	방송 프로파일
+	The profile the file declares	파일이 선언한 프로파일
+	{path}: conforms to {profile}	{path}: {profile}에 적합합니다
+	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
+	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다

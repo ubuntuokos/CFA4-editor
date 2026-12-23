@@ -6530,7 +6530,6 @@
 	Add 3D Scene Node	3Dシーンノードを追加
 	Add Virtual Camera	仮想カメラを追加
 	Scene3d	3Dシーン
-	(start of the plan)	(計画の冒頭)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 クレジット
 	Credits Editor	クレジットエディター
@@ -6562,3 +6561,11 @@
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	このビルドからはルールをインストールできません。CFA4 のアーカイブ（packaging/linux）にある 71-cfa4-deck-adapters.rules をホストの /etc/udev/rules.d/ にコピーし、udev を再読み込みして、デバイスを接続し直してください。
 	{pct} %  Paused	{pct} %  一時停止中
 	Batch Shots from Markers…	マーカーからショットを一括書き出し…
+	CLF profile…	CLFプロファイル…
+	Check CLF profile	CLFプロファイルを確認
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLFファイルをSMPTE ST 2136-10の放送プロファイルに照らして確認
+	Broadcast profile	放送プロファイル
+	The profile the file declares	ファイルが宣言しているプロファイル
+	{path}: conforms to {profile}	{path}: {profile} に適合しています
+	{path}: does not conform to {profile}	{path}: {profile} に適合していません
+	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません

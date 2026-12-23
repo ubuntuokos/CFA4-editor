@@ -6562,3 +6562,11 @@
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	A regra não pode ser instalada a partir desta versão. Copie 71-cfa4-deck-adapters.rules do arquivo do CFA4 (packaging/linux) para /etc/udev/rules.d/ no host, recarregue o udev e reconecte o dispositivo.
 	{pct} %  Paused	{pct} %  Em pausa
 	Batch Shots from Markers…	Exportar cenas em lote a partir de marcadores…
+	CLF profile…	Perfil CLF…
+	Check CLF profile	Verificar perfil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Verificar um arquivo CLF com os perfis de transmissão SMPTE ST 2136-10
+	Broadcast profile	Perfil de transmissão
+	The profile the file declares	O perfil que o arquivo declara
+	{path}: conforms to {profile}	{path}: está em conformidade com {profile}
+	{path}: does not conform to {profile}	{path}: não está em conformidade com {profile}
+	{path}: names no broadcast profile and does not conform	{path}: não indica nenhum perfil de transmissão e não está em conformidade
