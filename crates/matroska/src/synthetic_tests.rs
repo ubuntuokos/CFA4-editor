@@ -208,3 +208,60 @@ fn synthetic_file() {
     assert_eq!(d.next_packet().unwrap().unwrap().pts, 1120);
     assert!(d.file().indexed);
 }
+
+/// A byte source that remembers the largest single read it was asked for.
+struct Spy<'a> {
+    data: &'a [u8],
+    largest: std::rc::Rc<std::cell::Cell<usize>>,
+}
+
+impl crate::ByteSource for Spy<'_> {
+    fn len(&self) -> u64 {
+        self.data.len() as u64
+    }
+    fn read_at(&self, offset: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        self.largest.set(self.largest.get().max(buf.len()));
+        crate::ByteSource::read_at(self.data, offset, buf)
+    }
+}
+
+/// Indexing reads only the lace header of a laced block, so a big laced block (a skipped track's,
+/// for example) is not held in memory while the file is opened (it was read whole before).
+#[test]
+fn opening_a_file_does_not_read_a_laced_block_whole() {
+    const LACED: usize = 8 << 20;
+    let mut f = Vec::new();
+    let mut h = Vec::new();
+    el_str(&mut h, DOC_TYPE, "matroska");
+    el_uint(&mut h, DOC_TYPE_VERSION, 4);
+    el(&mut f, EBML, &h);
+    write_id(&mut f, SEGMENT);
+    write_unknown_size(&mut f, 8);
+    let mut a = Vec::new();
+    el_uint(&mut a, TRACK_NUMBER, 1);
+    el_uint(&mut a, TRACK_UID, 1);
+    el_uint(&mut a, TRACK_TYPE, 2);
+    el_str(&mut a, CODEC_ID, "A_PCM/INT/LIT");
+    let mut au = Vec::new();
+    el_float(&mut au, SAMPLING_FREQUENCY, 48000.0);
+    el_uint(&mut au, CHANNELS, 1);
+    el(&mut a, AUDIO, &au);
+    let mut tr = Vec::new();
+    el(&mut tr, TRACK_ENTRY, &a);
+    el(&mut f, TRACKS, &tr);
+    write_id(&mut f, CLUSTER);
+    write_unknown_size(&mut f, 8);
+    el_uint(&mut f, TIMESTAMP, 0);
+    // fixed-size lacing (flag bits 0x04), 2 frames: the count byte is 1, then 2 * 4 MiB
+    let mut body = vec![1u8];
+    body.resize(1 + LACED, 0);
+    el(&mut f, SIMPLE_BLOCK, &block(1, 0, 0x84, &body));
+    let largest = std::rc::Rc::new(std::cell::Cell::new(0));
+    let file = crate::open(Spy { data: &f, largest: largest.clone() }).unwrap();
+    // the 1 MiB lace-header cap plus the read windows; the whole 8 MiB block would be far past it
+    assert!(largest.get() <= 2 << 20, "one read of {} bytes", largest.get());
+    let t = &file.tracks[0];
+    assert_eq!(t.samples.len(), 2, "both laced frames are indexed");
+    assert_eq!(t.samples[0].size as usize, LACED / 2);
+    assert_eq!(t.samples[1].size as usize, LACED / 2);
+}
