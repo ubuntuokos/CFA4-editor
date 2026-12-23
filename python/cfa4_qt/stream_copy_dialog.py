@@ -438,8 +438,11 @@ class StreamCopyDialog(QDialog):
     # ----- the commands -----
     def run_analyze(self) -> None:
         self.status.setText(tr("Analyzing…"))
+        asked = self.source_params()
 
         def got(result: Any, _blob: bytes | None) -> None:
+            if self.source_params() != asked:
+                return  # the answer is for a source that is no longer chosen
             if not isinstance(result, dict):
                 self.status.setText(tr("Analysis failed."))
                 return
@@ -448,7 +451,11 @@ class StreamCopyDialog(QDialog):
             self._targets_changed()
             self.status.setText(tr("Done"))
 
-        self.engine.execute("export.analyze", {"scope": "copy", **self.source_params()}, on_reply=got, on_error=self._failed)
+        def failed(message: str) -> None:
+            if self.source_params() == asked:
+                self._failed(message)
+
+        self.engine.execute("export.analyze", {"scope": "copy", **asked}, on_reply=got, on_error=failed)
 
     def _fill_tracks(self, tracks: Any) -> None:
         self.tracks.blockSignals(True)

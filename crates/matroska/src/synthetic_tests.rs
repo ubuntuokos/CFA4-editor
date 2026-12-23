@@ -455,6 +455,32 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     assert_eq!(crate::meta::parse_colour(&zero).matrix_coefficients, Some(0));
 }
 
+/// A `Colour` that is cut short, or given twice in one `Video`, is flagged: the second would replace
+/// the first, and the writer keeps only one.
+#[test]
+fn a_colour_element_cut_short_or_repeated_in_a_video_is_flagged() {
+    use crate::element_ids::{COLOUR, RANGE};
+    let mut one = Vec::new();
+    el_uint(&mut one, RANGE, 1);
+    let mut whole = Vec::new();
+    el(&mut whole, COLOUR, &one);
+    let v = crate::meta::parse_video(&whole);
+    assert!(!v.colour.as_ref().is_some_and(|c| c.lossy), "one whole Colour is exact");
+    // the same element, with its size claiming one byte more than the Video holds
+    let mut cut = whole.clone();
+    cut[2] += 1; // [id, id, size, ..]
+    assert!(crate::meta::parse_video(&cut).colour.is_some_and(|c| c.lossy));
+    // a bad Colour first and a good one after must not hide the first
+    let mut bad = Vec::new();
+    el(&mut bad, COLOUR, &[0x55, 0xB9, 0x82, 0x01]);
+    let mut twice = bad.clone();
+    twice.extend_from_slice(&whole);
+    assert!(crate::meta::parse_video(&twice).colour.is_some_and(|c| c.lossy));
+    let mut two_good = whole.clone();
+    two_good.extend_from_slice(&whole);
+    assert!(crate::meta::parse_video(&two_good).colour.is_some_and(|c| c.lossy));
+}
+
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream
 /// as a plain end of file otherwise).
 #[test]

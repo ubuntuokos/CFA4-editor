@@ -464,7 +464,7 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     c
 }
 
-fn parse_video(d: &[u8]) -> VideoInfo {
+pub(crate) fn parse_video(d: &[u8]) -> VideoInfo {
     let mut v = VideoInfo::default();
     for e in Children::new(d) {
         let u = uint(e.data);
@@ -483,7 +483,12 @@ fn parse_video(d: &[u8]) -> VideoInfo {
             STEREO_MODE => v.stereo_mode = Some(u),
             ALPHA_MODE => v.alpha_mode = u,
             COLOUR_SPACE => v.colour_space = e.data.try_into().ok(),
-            COLOUR => v.colour = Some(parse_colour(e.data)),
+            COLOUR => {
+                let mut c = parse_colour(e.data);
+                // a Colour cut short, or a second one that would replace the first, is not exact
+                c.lossy |= e.truncated || v.colour.is_some();
+                v.colour = Some(c);
+            }
             PROJECTION => {
                 let mut p = Projection::default();
                 for x in Children::new(e.data) {
