@@ -6501,3 +6501,7 @@
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Виберіть мову звуку: без неї DCP-o-matic позначить звук як англійський (en-US).
 	Smart Cut cancelled; nothing was written.	Smart Cut скасовано; нічого не записано.
 	The engine did not start the Smart Cut.	Рушій не запустив Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Стан DCP-o-matic
+	Make DCP with DCP-o-matic…	Створити DCP через DCP-o-matic…
+	Make KDM with DCP-o-matic…	Створити KDM через DCP-o-matic…

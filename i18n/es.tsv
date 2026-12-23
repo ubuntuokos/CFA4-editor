@@ -6525,3 +6525,7 @@
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Elija el idioma del sonido: sin él, DCP-o-matic marcaría el sonido como inglés (en-US).
 	Smart Cut cancelled; nothing was written.	Smart Cut cancelado; no se escribió nada.
 	The engine did not start the Smart Cut.	El motor no inició el Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Estado de DCP-o-matic
+	Make DCP with DCP-o-matic…	Crear DCP con DCP-o-matic…
+	Make KDM with DCP-o-matic…	Crear KDM con DCP-o-matic…

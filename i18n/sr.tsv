@@ -6519,3 +6519,7 @@ export.summary	Low	низак
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Изаберите језик звука: без њега би DCP-o-matic означио звук као енглески (en-US).
 	Smart Cut cancelled; nothing was written.	Паметни рез је отказан; ништа није записано.
 	The engine did not start the Smart Cut.	Машина није покренула паметни рез.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Статус DCP-o-matic-а
+	Make DCP with DCP-o-matic…	Направи DCP помоћу DCP-o-matic-а…
+	Make KDM with DCP-o-matic…	Направи KDM помоћу DCP-o-matic-а…

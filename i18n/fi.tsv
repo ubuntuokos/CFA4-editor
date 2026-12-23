@@ -6521,3 +6521,7 @@ export.summary	Low	matala
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valitse äänen kieli: ilman sitä DCP-o-matic merkitsisi äänen englanniksi (en-US).
 	Smart Cut cancelled; nothing was written.	Smart Cut peruttiin; mitään ei kirjoitettu.
 	The engine did not start the Smart Cut.	Moottori ei käynnistänyt Smart Cutia.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-maticin tila
+	Make DCP with DCP-o-matic…	Luo DCP DCP-o-maticilla…
+	Make KDM with DCP-o-matic…	Luo KDM DCP-o-maticilla…

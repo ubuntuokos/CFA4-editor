@@ -6520,3 +6520,7 @@ export.summary	Low	χαμηλή
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).
 	Smart Cut cancelled; nothing was written.	Η έξυπνη αποκοπή ακυρώθηκε· δεν γράφτηκε τίποτα.
 	The engine did not start the Smart Cut.	Η μηχανή δεν ξεκίνησε την έξυπνη αποκοπή.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Κατάσταση DCP-o-matic
+	Make DCP with DCP-o-matic…	Δημιουργία DCP με το DCP-o-matic…
+	Make KDM with DCP-o-matic…	Δημιουργία KDM με το DCP-o-matic…

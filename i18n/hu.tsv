@@ -6753,3 +6753,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Válassza ki a hang nyelvét: nélküle a DCP-o-matic angolnak (en-US) jelölné a hangot.
 	Smart Cut cancelled; nothing was written.	A Smart Cut megszakítva; semmi nem íródott ki.
 	The engine did not start the Smart Cut.	A motor nem indította el a Smart Cutot.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic állapota
+	Make DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
+	Make KDM with DCP-o-matic…	KDM készítése DCP-o-matic-kal…

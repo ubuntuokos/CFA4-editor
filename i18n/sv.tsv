@@ -6522,3 +6522,7 @@ export.summary	Low	låg
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Välj ljudets språk: utan det skulle DCP-o-matic märka ljudet som engelska (en-US).
 	Smart Cut cancelled; nothing was written.	Smart klippning avbröts; inget skrevs.
 	The engine did not start the Smart Cut.	Motorn startade inte smart klippning.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	Skapa DCP med DCP-o-matic…
+	Make KDM with DCP-o-matic…	Skapa KDM med DCP-o-matic…

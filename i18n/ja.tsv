@@ -6528,3 +6528,7 @@
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	音声の言語を選択してください。指定しないと DCP-o-matic は音声を英語 (en-US) として記録します。
 	Smart Cut cancelled; nothing was written.	スマートカットをキャンセルしました。何も書き込まれていません。
 	The engine did not start the Smart Cut.	エンジンがスマートカットを開始しませんでした。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic の状態
+	Make DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	Make KDM with DCP-o-matic…	DCP-o-matic で KDM を作成…
