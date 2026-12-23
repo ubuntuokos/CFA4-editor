@@ -6411,3 +6411,5 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
 	Calibration noise written to {path}.	校准噪声已写入 {path}。
 	H.266 (VVC)	H.266 (VVC)
+	Agent	代理
+	(start of the plan)	(计划开头)
