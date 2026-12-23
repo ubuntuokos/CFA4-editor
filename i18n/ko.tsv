@@ -6618,3 +6618,4 @@
 	The details of a finding are shown in English.	검사 결과의 세부 내용은 영어로 표시됩니다.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	모든 Language 값이 올바른 형식의 언어 태그입니다 (RFC 5646)
+	Rolling Shutter Repair	롤링 셔터 보정
