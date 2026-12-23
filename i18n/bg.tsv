@@ -6567,3 +6567,7 @@ export.summary	Low	ниско
 	Light Wrap	Светлинна обвивка
 	Wrap Width	Ширина на обвивката
 	Wrap Intensity	Интензитет на обвивката
+	Encrypt for players (CENC)	Шифроване за плейъри (CENC)
+	Key file (created if missing)	Файл с ключ (създава се, ако липсва)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Всеки с файла с ключа може да пусне видеото; пазете го. Няма лицензен сървър, няма DRM.
+	Choose a key file.	Изберете файл с ключ.

@@ -6566,3 +6566,7 @@ export.summary	Low	nizak
 	Light Wrap	Svetlosni omotač
 	Wrap Width	Širina omotača
 	Wrap Intensity	Intenzitet omotača
+	Encrypt for players (CENC)	Šifruj za plejere (CENC)
+	Key file (created if missing)	Datoteka sa ključem (pravi se ako nedostaje)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Svako ko ima datoteku sa ključem može da pusti video; čuvajte je na sigurnom. Bez servera licenci, bez DRM-a.
+	Choose a key file.	Izaberite datoteku sa ključem.

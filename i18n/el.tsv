@@ -6566,3 +6566,7 @@ export.summary	Low	χαμηλή
 	Light Wrap	Περιτύλιγμα φωτός
 	Wrap Width	Πλάτος περιτυλίγματος
 	Wrap Intensity	Ένταση περιτυλίγματος
+	Encrypt for players (CENC)	Κρυπτογράφηση για αναπαραγωγείς (CENC)
+	Key file (created if missing)	Αρχείο κλειδιού (δημιουργείται αν λείπει)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Όποιος έχει το αρχείο κλειδιού μπορεί να αναπαραγάγει το βίντεο· φυλάξτε το. Χωρίς διακομιστή αδειών, χωρίς DRM.
+	Choose a key file.	Επιλέξτε αρχείο κλειδιού.

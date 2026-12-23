@@ -6567,3 +6567,7 @@ export.summary	Low	žema
 	Light Wrap	Šviesos apgaubas
 	Wrap Width	Apgaubo plotis
 	Wrap Intensity	Apgaubo intensyvumas
+	Encrypt for players (CENC)	Šifruoti grotuvams (CENC)
+	Key file (created if missing)	Rakto failas (sukuriamas, jei jo nėra)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kiekvienas, turintis rakto failą, gali paleisti vaizdo įrašą; saugokite jį. Nėra licencijų serverio, nėra DRM.
+	Choose a key file.	Pasirinkite rakto failą.

@@ -6573,3 +6573,7 @@
 	Light Wrap	ライトラップ
 	Wrap Width	ラップの幅
 	Wrap Intensity	ラップの強さ
+	Encrypt for players (CENC)	プレーヤー向けに暗号化（CENC）
+	Key file (created if missing)	鍵ファイル（なければ作成）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	鍵ファイルがあれば誰でも動画を再生できます。大切に保管してください。ライセンスサーバーも DRM もありません。
+	Choose a key file.	鍵ファイルを選んでください。

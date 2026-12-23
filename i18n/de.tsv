@@ -6571,3 +6571,7 @@
 	Light Wrap	Lichtumhüllung
 	Wrap Width	Umhüllungsbreite
 	Wrap Intensity	Umhüllungsstärke
+	Encrypt for players (CENC)	Für Player verschlüsseln (CENC)
+	Key file (created if missing)	Schlüsseldatei (wird angelegt, falls sie fehlt)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Wer die Schlüsseldatei hat, kann das Video abspielen; bewahren Sie sie sicher auf. Kein Lizenzserver, kein DRM.
+	Choose a key file.	Wählen Sie eine Schlüsseldatei.

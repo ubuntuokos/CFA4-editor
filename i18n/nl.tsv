@@ -6564,3 +6564,7 @@ export.summary	Low	laag
 	Light Wrap	Lichtomhulling
 	Wrap Width	Omhullingsbreedte
 	Wrap Intensity	Omhullingssterkte
+	Encrypt for players (CENC)	Versleutelen voor spelers (CENC)
+	Key file (created if missing)	Sleutelbestand (wordt aangemaakt als het ontbreekt)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Iedereen met het sleutelbestand kan de video afspelen; bewaar het veilig. Geen licentieserver, geen DRM.
+	Choose a key file.	Kies een sleutelbestand.

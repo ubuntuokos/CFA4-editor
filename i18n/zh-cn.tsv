@@ -6544,3 +6544,7 @@
 	Light Wrap	光包裹
 	Wrap Width	包裹宽度
 	Wrap Intensity	包裹强度
+	Encrypt for players (CENC)	为播放器加密（CENC）
+	Key file (created if missing)	密钥文件（不存在则创建）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	任何拥有密钥文件的人都能播放该视频，请妥善保管。没有许可证服务器，没有 DRM。
+	Choose a key file.	请选择密钥文件。

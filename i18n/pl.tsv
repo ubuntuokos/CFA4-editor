@@ -6564,3 +6564,7 @@ export.summary	Low	niska
 	Light Wrap	Owinięcie światłem
 	Wrap Width	Szerokość owinięcia
 	Wrap Intensity	Intensywność owinięcia
+	Encrypt for players (CENC)	Szyfruj dla odtwarzaczy (CENC)
+	Key file (created if missing)	Plik klucza (tworzony, jeśli brak)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Każdy, kto ma plik klucza, może odtworzyć wideo; przechowuj go bezpiecznie. Bez serwera licencji, bez DRM.
+	Choose a key file.	Wybierz plik klucza.

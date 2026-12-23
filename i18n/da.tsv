@@ -6566,3 +6566,7 @@ export.summary	Low	lav
 	Light Wrap	Lysomslutning
 	Wrap Width	Omslutningsbredde
 	Wrap Intensity	Omslutningsintensitet
+	Encrypt for players (CENC)	Kryptér til afspillere (CENC)
+	Key file (created if missing)	Nøglefil (oprettes, hvis den mangler)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Alle med nøglefilen kan afspille videoen; opbevar den sikkert. Ingen licensserver, ingen DRM.
+	Choose a key file.	Vælg en nøglefil.

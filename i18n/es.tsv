@@ -6571,3 +6571,7 @@
 	Light Wrap	Envoltura de luz
 	Wrap Width	Ancho de la envoltura
 	Wrap Intensity	Intensidad de la envoltura
+	Encrypt for players (CENC)	Cifrar para reproductores (CENC)
+	Key file (created if missing)	Archivo de clave (se crea si falta)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Quien tenga el archivo de clave puede reproducir el vídeo; guárdelo bien. Sin servidor de licencias, sin DRM.
+	Choose a key file.	Elija un archivo de clave.

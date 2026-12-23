@@ -6565,3 +6565,7 @@ export.summary	Low	düşük
 	Light Wrap	Işık sarması
 	Wrap Width	Sarma genişliği
 	Wrap Intensity	Sarma yoğunluğu
+	Encrypt for players (CENC)	Oynatıcılar için şifrele (CENC)
+	Key file (created if missing)	Anahtar dosyası (yoksa oluşturulur)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Anahtar dosyasına sahip herkes videoyu oynatabilir; güvenle saklayın. Lisans sunucusu yok, DRM yok.
+	Choose a key file.	Bir anahtar dosyası seçin.

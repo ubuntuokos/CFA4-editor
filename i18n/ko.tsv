@@ -6558,3 +6558,7 @@
 	Light Wrap	라이트 랩
 	Wrap Width	랩 너비
 	Wrap Intensity	랩 강도
+	Encrypt for players (CENC)	플레이어용으로 암호화(CENC)
+	Key file (created if missing)	키 파일(없으면 생성)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	키 파일이 있는 사람은 누구나 동영상을 재생할 수 있으니 안전하게 보관하세요. 라이선스 서버도 DRM도 없습니다.
+	Choose a key file.	키 파일을 선택하세요.

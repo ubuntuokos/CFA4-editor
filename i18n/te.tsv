@@ -6509,3 +6509,7 @@ export.summary	Low	తక్కువ
 	Light Wrap	లైట్ ర్యాప్
 	Wrap Width	ర్యాప్ వెడల్పు
 	Wrap Intensity	ర్యాప్ తీవ్రత
+	Encrypt for players (CENC)	ప్లేయర్ల కోసం ఎన్‌క్రిప్ట్ చేయండి (CENC)
+	Key file (created if missing)	కీ ఫైల్ (లేకపోతే సృష్టించబడుతుంది)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	కీ ఫైల్ ఉన్నవారెవరైనా వీడియోను ప్లే చేయగలరు; దాన్ని భద్రంగా ఉంచండి. లైసెన్స్ సర్వర్ లేదు, DRM లేదు.
+	Choose a key file.	కీ ఫైల్‌ను ఎంచుకోండి.

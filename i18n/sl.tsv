@@ -6567,3 +6567,7 @@ export.summary	Low	nizka
 	Light Wrap	Svetlobni ovoj
 	Wrap Width	Širina ovoja
 	Wrap Intensity	Jakost ovoja
+	Encrypt for players (CENC)	Šifriraj za predvajalnike (CENC)
+	Key file (created if missing)	Datoteka s ključem (ustvari se, če manjka)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Vsak, ki ima datoteko s ključem, lahko predvaja videoposnetek; hranite jo varno. Brez strežnika licenc, brez DRM.
+	Choose a key file.	Izberite datoteko s ključem.

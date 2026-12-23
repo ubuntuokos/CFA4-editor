@@ -6566,3 +6566,7 @@ export.summary	Low	madal
 	Light Wrap	Valguse ümbritsus
 	Wrap Width	Ümbritsuse laius
 	Wrap Intensity	Ümbritsuse tugevus
+	Encrypt for players (CENC)	Krüpteeri mängijatele (CENC)
+	Key file (created if missing)	Võtmefail (luuakse, kui puudub)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Igaüks, kellel on võtmefail, saab video esitada; hoidke see turvaliselt. Litsentsiserverit ega DRM-i pole.
+	Choose a key file.	Valige võtmefail.

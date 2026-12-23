@@ -6564,3 +6564,7 @@ export.summary	Low	nízká
 	Light Wrap	Světelný přesah
 	Wrap Width	Šířka přesahu
 	Wrap Intensity	Intenzita přesahu
+	Encrypt for players (CENC)	Šifrovat pro přehrávače (CENC)
+	Key file (created if missing)	Soubor s klíčem (vytvoří se, pokud chybí)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kdokoli se souborem s klíčem může video přehrát; uschovejte jej. Žádný licenční server, žádné DRM.
+	Choose a key file.	Vyberte soubor s klíčem.

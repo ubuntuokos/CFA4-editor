@@ -6566,3 +6566,7 @@ export.summary	Low	matala
 	Light Wrap	Valon kiertymä
 	Wrap Width	Kiertymän leveys
 	Wrap Intensity	Kiertymän voimakkuus
+	Encrypt for players (CENC)	Salaa soittimille (CENC)
+	Key file (created if missing)	Avaintiedosto (luodaan, jos puuttuu)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Jokainen, jolla on avaintiedosto, voi toistaa videon; säilytä se turvallisesti. Ei lisenssipalvelinta, ei DRM:ää.
+	Choose a key file.	Valitse avaintiedosto.

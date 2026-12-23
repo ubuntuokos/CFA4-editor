@@ -6566,3 +6566,7 @@ export.summary	Low	låg
 	Light Wrap	Ljusomslutning
 	Wrap Width	Omslutningsbredd
 	Wrap Intensity	Omslutningsstyrka
+	Encrypt for players (CENC)	Kryptera för spelare (CENC)
+	Key file (created if missing)	Nyckelfil (skapas om den saknas)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Alla som har nyckelfilen kan spela upp videon; förvara den säkert. Ingen licensserver, ingen DRM.
+	Choose a key file.	Välj en nyckelfil.

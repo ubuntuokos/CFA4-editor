@@ -6564,3 +6564,7 @@ export.summary	Low	thấp
 	Light Wrap	Ánh sáng bao quanh
 	Wrap Width	Độ rộng viền sáng
 	Wrap Intensity	Cường độ viền sáng
+	Encrypt for players (CENC)	Mã hóa cho trình phát (CENC)
+	Key file (created if missing)	Tệp khóa (tạo nếu chưa có)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Ai có tệp khóa đều có thể phát video; hãy giữ an toàn. Không có máy chủ cấp phép, không DRM.
+	Choose a key file.	Chọn một tệp khóa.

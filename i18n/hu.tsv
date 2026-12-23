@@ -6798,3 +6798,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Light Wrap	Fényburkolás
 	Wrap Width	Burkolás szélessége
 	Wrap Intensity	Burkolás erőssége
+	Encrypt for players (CENC)	Titkosítás lejátszókhoz (CENC)
+	Key file (created if missing)	Kulcsfájl (hiányában létrejön)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	A kulcsfájl birtokában bárki lejátszhatja a videót; őrizze biztonságban. Nincs licencszerver, nincs DRM.
+	Choose a key file.	Válasszon kulcsfájlt.

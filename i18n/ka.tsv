@@ -6567,3 +6567,7 @@ export.summary	Low	დაბალი
 	Light Wrap	სინათლის შემოვლება
 	Wrap Width	შემოვლების სიგანე
 	Wrap Intensity	შემოვლების ინტენსივობა
+	Encrypt for players (CENC)	დაშიფვრა პლეერებისთვის (CENC)
+	Key file (created if missing)	გასაღების ფაილი (იქმნება, თუ არ არსებობს)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	გასაღების ფაილის მქონე ნებისმიერს შეუძლია ვიდეოს დაკვრა; შეინახეთ უსაფრთხოდ. ლიცენზიის სერვერი და DRM არ არის.
+	Choose a key file.	აირჩიეთ გასაღების ფაილი.

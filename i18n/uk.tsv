@@ -6547,3 +6547,7 @@
 	Light Wrap	Обгортання світлом
 	Wrap Width	Ширина обгортання
 	Wrap Intensity	Сила обгортання
+	Encrypt for players (CENC)	Шифрувати для програвачів (CENC)
+	Key file (created if missing)	Файл ключа (створюється, якщо відсутній)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Кожен, хто має файл ключа, може відтворити відео; зберігайте його надійно. Без сервера ліцензій, без DRM.
+	Choose a key file.	Виберіть файл ключа.

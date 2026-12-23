@@ -6566,3 +6566,7 @@ export.summary	Low	төмен
 	Light Wrap	Жарық орамы
 	Wrap Width	Орам ені
 	Wrap Intensity	Орам қарқындылығы
+	Encrypt for players (CENC)	Ойнатқыштар үшін шифрлау (CENC)
+	Key file (created if missing)	Кілт файлы (жоқ болса, жасалады)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Кілт файлы бар кез келген адам бейнені ойната алады; оны қауіпсіз сақтаңыз. Лицензия сервері жоқ, DRM жоқ.
+	Choose a key file.	Кілт файлын таңдаңыз.
