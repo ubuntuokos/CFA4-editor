@@ -6,11 +6,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>CFA4 (development)</name>
-  <name xml:lang="es">CFA4 (desarrollo)</name>
-  <name xml:lang="hu">CFA4 (fejlesztői változat)</name>
   <summary>Linux video editor under development</summary>
-  <summary xml:lang="es">Editor de vídeo para Linux en desarrollo</summary>
-  <summary xml:lang="hu">Fejlesztés alatt álló Linux videószerkesztő</summary>
   <developer id="io.github.ubuntuokos">
     <name>CFA4 contributors</name>
   </developer>
@@ -21,12 +17,6 @@
       import and export, and tools for working with picture and sound.
       The application is developed separately from its upstream parent,
       and this development build is not yet approved for general release.
-    </p>
-    <p xml:lang="es">
-      CFA4 es un editor de vídeo nativo en desarrollo para Ubuntu 26.04 en sistemas AMD64. Ofrece una interfaz de edición con línea de tiempo, importación y exportación local de medios y herramientas para trabajar con imagen y sonido. La aplicación se desarrolla de forma independiente de su proyecto de origen, y esta versión de desarrollo aún no está aprobada para su publicación general.
-    </p>
-    <p xml:lang="hu">
-      A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-re, AMD64 rendszerekhez. Idővonalas szerkesztőfelületet, helyi médiaimportot és -exportot, valamint kép- és hangkezelő eszközöket kínál. Az alkalmazás a felső projektjétől függetlenül fejlődik, és ez a fejlesztői változat még nem jóváhagyott általános kiadásra.
     </p>
   </description>
   <launchable type="desktop-id">io.github.ubuntuokos.cfa4.desktop</launchable>
