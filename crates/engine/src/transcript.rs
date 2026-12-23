@@ -158,6 +158,18 @@ fn generate(s: &mut Session, p: &Value) -> Result<Value> {
             Some(l) => Some(l).filter(|l| !l.is_empty() && *l != "auto").map(str::to_string),
             None => default_language,
         },
+        expected_languages: match p.get("expectedLanguages") {
+            Some(v) => {
+                let codes: Vec<String> = v
+                    .as_array()
+                    .ok_or_else(|| bad("transcript.generate", "`expectedLanguages` must be a list of language codes"))?
+                    .iter()
+                    .filter_map(|c| c.as_str().map(str::to_owned))
+                    .collect();
+                cfa4_speech::languages::expected(&codes).map_err(|e| bad("transcript.generate", &e))?
+            }
+            None => cfa4_speech::languages::expected_from_setting(&ma.expected_languages),
+        },
         diarize: bool_p(p, "diarize").unwrap_or(ma.speaker_labeling != "off"),
         max_speakers: u64_p(p, "maxSpeakers").map(|n| n.clamp(1, 32) as usize).unwrap_or(Options::default().max_speakers),
     };
@@ -461,7 +473,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "transcript.generate",
             "Transcribe…",
             &["Sequence", "Transcript"],
-            r#"{"items":[id]?,"model":"whisper-base"?,"language":"en|auto"?,"diarize":bool?,"maxSpeakers":n?,"vadFilter":"off"|"energy"|"silero"="off"}"#,
+            r#"{"items":[id]?,"model":"whisper-base"?,"language":"en|auto"?,"expectedLanguages":["hu","en"]?,"diarize":bool?,"maxSpeakers":n?,"vadFilter":"off"|"energy"|"silero"="off"}"#,
             can_transcribe,
             generate,
             true,
