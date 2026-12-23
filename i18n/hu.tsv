@@ -6647,3 +6647,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
 	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Minden Language érték szabályosan felépített nyelvi címke (RFC 5646)

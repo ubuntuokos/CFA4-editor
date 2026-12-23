@@ -175,6 +175,21 @@ proposes: `modifiesPackage` is always `false`, and the original package is never
 in `crates/dcp-validate/src/repair.rs`; applying a repair to a project or an approved working copy is not
 part of this step.
 
+## Language values (DCP-29)
+
+`DCP.LANG.001` checks the **syntax** of every `Language` value the native pass has already read: the reel assets
+of each composition playlist and the subtitle documents (`DCP.SUB.001` reads them; no document is read twice). A
+value must be a well-formed language tag of RFC 5646 (BCP 47), case ignored: a two or three letter language
+(plus up to three extended language subtags), an optional script, region, variants, extensions and a private use
+part, separated by `-`. A wrong value (`english`, `en_US`, `e`, empty, `en--US`, `123`, white space) is a **warning**
+with the value and the reason; one finding for each different wrong value, with the number of places. At most 64
+bytes of a value are examined and shown, and at most 200 different values get a finding of their own. The
+registry (IANA) is not checked, and the grandfathered tags are not accepted. A missing `Language` is the other
+rules' business (a subtitle document without one is `DCP.RDD52.010`'s). The subtitle `Language` element is an
+`xs:language` (SMPTE ST 428-7:2014 section 5.7), which is looser than a language tag; the rule is the stricter
+language-tag reading (R0.1). It is an optional rule of `smpte-cinema` 5, `interop-cinema` 4,
+`subtitle-accessibility` 2 and `delivery-preflight` 5; older versions are unchanged.
+
 ## Linux packages (DCP-18)
 
 The `.deb`, the Flatpak and the AppImage all ship `cfa4-cli`, the engine that serves `dcp.validate*`,

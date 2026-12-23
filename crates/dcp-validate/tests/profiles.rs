@@ -122,8 +122,9 @@ fn auxiliary_data_rule_is_optional_from_the_next_versions() {
     use cfa4_dcp_validate::rules::AUX_DATA;
     for (id, old, new, added) in [("smpte-cinema", 3, 4, 1), ("delivery-preflight", 3, 4, 1), ("rdd52-bv21", 1, 5, 4)] {
         let before = Profile::builtin_version(id, old).unwrap();
-        let after = Profile::builtin(id).unwrap();
-        assert_eq!(after.version, new, "{id}");
+        // the version that brought the rule (a later one, DCP-29, added DCP.LANG.001 on top)
+        let after = Profile::builtin_version(id, new).unwrap();
+        assert!(Profile::builtin(id).unwrap().version >= new, "{id}");
         assert!(!before.contains(AUX_DATA) && after.contains(AUX_DATA), "{id}");
         assert!(after.rules.iter().any(|r| r.rule == AUX_DATA && !r.required), "{id}");
         // rdd52-bv21 also got DCP.RDD52.009 and .010 with versions 3 and 4 (ISDCF-02, ISDCF-03)
@@ -131,5 +132,21 @@ fn auxiliary_data_rule_is_optional_from_the_next_versions() {
     }
     for id in ["quick-scan", "full-integrity", "interop-cinema", "audio-quality", "security", "subtitle-accessibility"] {
         assert!(!Profile::builtin(id).unwrap().contains(AUX_DATA), "{id}");
+    }
+}
+
+#[test]
+fn language_syntax_rule_is_optional_from_the_next_versions() {
+    use cfa4_dcp_validate::rules::LANG_SYNTAX;
+    for (id, old, new) in [("smpte-cinema", 4, 5), ("interop-cinema", 3, 4), ("subtitle-accessibility", 1, 2), ("delivery-preflight", 4, 5)] {
+        let before = Profile::builtin_version(id, old).unwrap();
+        let after = Profile::builtin(id).unwrap();
+        assert_eq!(after.version, new, "{id}");
+        assert!(!before.contains(LANG_SYNTAX) && after.contains(LANG_SYNTAX), "{id}");
+        assert!(after.rules.iter().any(|r| r.rule == LANG_SYNTAX && !r.required), "{id}");
+        assert_eq!(before.rules.len() + 1, after.rules.len(), "{id}");
+    }
+    for id in ["quick-scan", "full-integrity", "audio-quality", "security", "rdd52-bv21"] {
+        assert!(!Profile::builtin(id).unwrap().contains(LANG_SYNTAX), "{id}");
     }
 }

@@ -6415,3 +6415,5 @@ export.summary	Low	madal
 	Export this LUT as a CLF, cube or 3DL file	Ekspordi see LUT CLF-, cube- või 3DL-failina
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ribapiiratud roosa müra standardi SMPTE ST 2095-1 järgi, umbes −21,5 dBFS RMS, kirjutatud 24-bitise WAV-failina.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Iga Language-väärtus on korrektselt vormistatud keelesilt (RFC 5646)

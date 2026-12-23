@@ -6420,3 +6420,5 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Cada valor de Language es una etiqueta de idioma bien formada (RFC 5646)

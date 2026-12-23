@@ -42,6 +42,7 @@ pub const IAB_TRACK: &str = "DCP.IAB.001";
 pub const AUX_DATA: &str = "DCP.AUX.001";
 pub const SUB_DOCUMENTS: &str = "DCP.SUB.001";
 pub const NAME_ISDCF: &str = "DCP.NAME.001";
+pub const LANG_SYNTAX: &str = "DCP.LANG.001";
 pub const SIG_SIGNATURE: &str = "DCP.SIG.001";
 pub const SIG_CERTIFICATES: &str = "DCP.SIG.002";
 pub const MARK_MARKERS: &str = "DCP.MARK.001";
@@ -92,6 +93,7 @@ pub const RULES: &[Rule] = &[
     ),
     r(SUB_DOCUMENTS, "Subtitle and caption documents and their fonts are valid", "DCP-08"),
     r(NAME_ISDCF, "The content title follows the ISDCF naming convention", "DCP-09"),
+    r(LANG_SYNTAX, "Every Language value is a well-formed language tag (RFC 5646)", "DCP-29"),
     r(SIG_SIGNATURE, "Signatures of CPL and PKL verify", "DCP-10"),
     r(SIG_CERTIFICATES, "The signer certificate chain is valid", "DCP-10"),
     r(MARK_MARKERS, "Composition markers are present and in range", "DCP-05"),
