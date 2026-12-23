@@ -55,7 +55,7 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   10/15/20 bytes by `cpeRate`, 8 safe bytes per channel, formula (11) `availableBytes * chBitRatios / 64`, a second
   pass for the leftover and the rest to the largest channel) and the upmixing (M/S as in 7.5, then the inverse
   ILD with table B.24; the text calls it B.26; it has 30 entries, `mcIld` 30 and 31 are rejected). Assumptions:
-  `channelPairIndex` -> `(ch1, ch2)` is not given (lexicographic pair enumeration assumed); the reading of steps
+  `channelPairIndex` -> `(ch1, ch2)` is not given in 7.6 (the row-major upper-triangle enumeration that formulas (14) and (15) of 7.7.3.3 give for HOA is assumed here too); the reading of steps
   c) and d); `channelBytes` includes the safe bytes. Step e) (the upper limit per channel and the
   redistribution) is not specified: the limit is a caller parameter and exceeding it is `Unsupported`. Formula
   (11) is in the 009.1 text only (the GY/T 363 copy prints it as an image).
@@ -70,6 +70,20 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   cells read as four groups, unlisted HOA rates are `Unsupported`. **High whitening is `Unsupported`** (random
   noise "of a certain amplitude", neither the amplitude nor the generator is given). The frequency area of the
   band above the last SFB and the interaction with `FRAME_LEN` short blocks are not specified.
+
+- Stage 5: HOA (7.7, 7.13): `DecodeHoaSideBits()` (table 22) for the group layouts of tables 23 to 25,
+  `HoaSplitBytesGroup()` (formulas (12), (13): integer division, the remainder is reported, the text has no rule),
+  `Avs3HoaInverseDMX()` for full-band M/S (`chIdx` = row-major index in the strict upper triangle, (14), (15);
+  (16), (17) = the M/S upmix of 7.5) with the inverse ILD (B.24) on every channel of the group (assumed:
+  `groupILD` has one entry per channel), the real spherical harmonics of table 47 (tested to be orthonormal over
+  the sphere, polar angle `theta`, azimuth `phi`) and the synthesis of formula (32) plus the residual (assumed:
+  one residual channel per coefficient row, rows in table order). **`Unsupported` / not done**: sub-band M/S
+  with a mixed `sfbMask` (the 22 sub-band edges are not given; an all-ones mask is accepted as full band);
+  turning `basisIdx` into virtual speaker coefficients: table B.48 lists two indices per speaker, the text calls
+  them (horizontal, pitch) but table 47 uses `theta` (angle of `cos theta`, i.e. polar) and `phi` (azimuth) and the
+  second B.48 values (768 to 128 of 1024) read as an elevation, so the angle mapping cannot be settled; tables
+  B.48 and B.49 and formulas (26) to (31) are therefore not embedded and the caller supplies the matrix `A`;
+  the sample layout and order of the HOA output channels, `HoaPostSynthesisFilter()` details beyond (32).
 
 ## Comparison with T/UWA 009.1-2022 Part 1 (the same standard)
 
@@ -86,7 +100,7 @@ Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither te
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
-- HOA bit allocation and upmixing (7.7), HOA spatial decoding (7.13), objects and rendering: not started.
+- Objects and rendering, metadata decoding (chapter 9): not started.
 - Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse
   grouping, two-group noise filling, the low-complexity configuration (`nn_type == 1`: only its side information
   parses), the weights of annex E.6 (encoder side, not needed), stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,
