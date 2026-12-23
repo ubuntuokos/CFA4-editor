@@ -18,6 +18,16 @@ pub const QC_PRESENT: &str = "PKG.QC.001";
 pub const QC_VALID: &str = "PKG.QC.002";
 pub const QC_BOUND: &str = "PKG.QC.003";
 pub const QC_VERDICT: &str = "PKG.QC.004";
+pub const META_PRESENT: &str = "PKG.META.001";
+pub const META_MASTER: &str = "PKG.META.002";
+pub const META_DURATION: &str = "PKG.META.003";
+pub const META_RESOLUTION: &str = "PKG.META.004";
+pub const META_FRAME_RATE: &str = "PKG.META.005";
+pub const META_AUDIO: &str = "PKG.META.006";
+pub const SUB_PRESENT: &str = "PKG.SUB.001";
+pub const SUB_FORMAT: &str = "PKG.SUB.002";
+pub const SUB_DURATION: &str = "PKG.SUB.003";
+pub const SUB_LANGUAGE: &str = "PKG.SUB.004";
 pub const VER_SCHEMA: &str = "PKG.VER.001";
 pub const VER_PROFILE: &str = "PKG.VER.002";
 
@@ -40,6 +50,16 @@ pub const RULES: &[(&str, &str)] = &[
     (QC_VALID, "The QC report is well formed and consistent (verdict matches its results)"),
     (QC_BOUND, "The QC report covers the master file (hash and size match)"),
     (QC_VERDICT, "The QC verdict allows delivery (no FAIL, no INCOMPLETE)"),
+    (META_PRESENT, "Exactly one package metadata file, well formed"),
+    (META_MASTER, "The declared master file is in the package"),
+    (META_DURATION, "Declared duration matches the measured master"),
+    (META_RESOLUTION, "Declared resolution matches the measured master"),
+    (META_FRAME_RATE, "Declared frame rate matches the measured master"),
+    (META_AUDIO, "Declared audio streams and channels match the measured master"),
+    (SUB_PRESENT, "Every declared subtitle file is in the package and not empty"),
+    (SUB_FORMAT, "Every subtitle file is a readable subtitle format"),
+    (SUB_DURATION, "No subtitle runs past the end of the master"),
+    (SUB_LANGUAGE, "Subtitle language codes are valid and not duplicated"),
     (VER_SCHEMA, "The QC report schema version is supported"),
     (VER_PROFILE, "The QC report was made with the required QC profile and version"),
 ];
