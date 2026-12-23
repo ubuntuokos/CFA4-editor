@@ -299,3 +299,57 @@ fn a_block_with_damaged_lacing_is_reported_not_silently_dropped() {
     assert_eq!(file.tracks[0].samples.len(), 1, "only the good block is indexed");
     assert!(file.warnings.iter().any(|w| w.contains("damaged lacing")), "{:?}", file.warnings);
 }
+
+/// A file of this size is mostly zeros: only the first bytes are real.
+struct Sparse {
+    head: Vec<u8>,
+    total: u64,
+}
+
+impl crate::ByteSource for Sparse {
+    fn len(&self) -> u64 {
+        self.total
+    }
+    fn read_at(&self, offset: u64, buf: &mut [u8]) -> std::io::Result<()> {
+        for (i, b) in buf.iter_mut().enumerate() {
+            *b = self.head.get((offset as usize).saturating_add(i)).copied().unwrap_or(0);
+        }
+        Ok(())
+    }
+}
+
+/// A frame over 4 GiB cannot be indexed (sizes are `u32`): it is reported, not stored truncated
+/// (it used to wrap to 3 bytes and pass the size cap).
+#[test]
+fn a_frame_over_4_gib_is_reported_not_truncated() {
+    let mut f = Vec::new();
+    let mut h = Vec::new();
+    el_str(&mut h, DOC_TYPE, "matroska");
+    el_uint(&mut h, DOC_TYPE_VERSION, 4);
+    el(&mut f, EBML, &h);
+    write_id(&mut f, SEGMENT);
+    write_unknown_size(&mut f, 8);
+    let mut a = Vec::new();
+    el_uint(&mut a, TRACK_NUMBER, 1);
+    el_uint(&mut a, TRACK_UID, 1);
+    el_uint(&mut a, TRACK_TYPE, 2);
+    el_str(&mut a, CODEC_ID, "A_PCM/INT/LIT");
+    let mut au = Vec::new();
+    el_float(&mut au, SAMPLING_FREQUENCY, 48000.0);
+    el_uint(&mut au, CHANNELS, 1);
+    el(&mut a, AUDIO, &au);
+    let mut tr = Vec::new();
+    el(&mut tr, TRACK_ENTRY, &a);
+    el(&mut f, TRACKS, &tr);
+    write_id(&mut f, CLUSTER);
+    write_unknown_size(&mut f, 8);
+    el_uint(&mut f, TIMESTAMP, 0);
+    let frame = (1u64 << 32) + 3;
+    write_id(&mut f, SIMPLE_BLOCK);
+    crate::ebml::write_size(&mut f, 4 + frame, 8);
+    f.extend_from_slice(&block(1, 0, 0x80, &[]));
+    let total = f.len() as u64 + frame;
+    let file = crate::open(Sparse { head: f, total }).unwrap();
+    assert!(file.tracks[0].samples.is_empty(), "no truncated frame is indexed");
+    assert!(file.warnings.iter().any(|w| w.contains("4 GiB")), "{:?}", file.warnings);
+}

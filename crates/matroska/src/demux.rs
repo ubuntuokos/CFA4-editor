@@ -356,13 +356,29 @@ fn parse_block<S: ByteSource + ?Sized>(
     let hdr = (tl + 3) as u64;
     let lacing = Lacing::from_flags(flags);
     let frames = if lacing == Lacing::None {
-        vec![(data_start + hdr, (len - hdr) as u32)]
+        match u32::try_from(len - hdr) {
+            Ok(n) => vec![(data_start + hdr, n)],
+            Err(_) => {
+                io.lost.push(format!("block at {data_start} of track {} dropped: frame over 4 GiB cannot be indexed", track + 1));
+                return Ok(None);
+            }
+        }
     } else {
         // only the lace header is read: a skipped track's huge laced block must not be allocated
         let total = len - hdr;
         let head = io.read_vec(data_start + hdr, total.min(MAX_LACE_HEADER))?;
         match ebml::parse_lacing_prefix(lacing, &head, total as usize) {
-            Ok(f) => f.into_iter().map(|(o, l)| (data_start + hdr + o as u64, l as u32)).collect(),
+            Ok(f) => {
+                let mut out = Vec::with_capacity(f.len());
+                for (o, l) in f {
+                    let Ok(n) = u32::try_from(l) else {
+                        io.lost.push(format!("block at {data_start} of track {} dropped: frame over 4 GiB cannot be indexed", track + 1));
+                        return Ok(None);
+                    };
+                    out.push((data_start + hdr + o as u64, n));
+                }
+                out
+            }
             Err(e) => {
                 let why = if total > MAX_LACE_HEADER { " (or its lace header is over the 1 MiB read limit)" } else { "" };
                 io.lost.push(format!("block at {data_start} of track {} dropped: damaged lacing{why}: {e}", track + 1));
