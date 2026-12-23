@@ -12,6 +12,8 @@ exclude = [
     "vendor/ffmpeg-bindings/rsmedia",
     "vendor/ffmpeg-bindings/rsmpeg",
     "vendor/ffmpeg-bindings/rusty_ffmpeg",
+    "vendor/cfa4-ai/cfa4-ai-jobs",
+    "vendor/cfa4-ai/cfa4-ai-runtime-api",
 ]
 
 [workspace.package]
@@ -239,6 +241,10 @@ blake3 = { version = "1.8", default-features = false, features = ["std", "prefer
 rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
 base64 = "0.23"
 cfa4-docpath = { version = "0.1.0", path = "vendor/cfa4-libs/docpath" }
+# AI job execution layer (CFA4-AI-JOBS-001, D-I), vendored snapshots from CFA4-AI_modules
+# (vendor/cfa4-ai/*/SOURCE_MANIFEST.json, scripts/dev/vendor_ai_jobs.py)
+cfa4-ai-jobs = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-jobs" }
+cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runtime-api" }
 
 # ui
 # Shared frontend components; keep this dependency above the engine boundary.

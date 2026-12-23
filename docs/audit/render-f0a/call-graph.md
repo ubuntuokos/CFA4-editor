@@ -998,7 +998,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 841 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 842 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -1057,11 +1057,12 @@ A többi 841 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (36)
+### Job, sor, folyamat, megszakítás (37)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-cli` | `ff_args.rs` | struct | `FfJob` |
+| `cfa4-engine` | `ai_jobs_approval.rs` | struct | `AiJobAudit` |
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |
