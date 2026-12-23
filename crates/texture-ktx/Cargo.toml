@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-texture-ktx"
+description = "The KTX2 backend of the Texture Compression Fabric (layer L1, plan CFA4-TECH-INTEL-TSNC-001, P3b): encodes every source texture of a material set into a KTX2 file through the confined `ktx` worker, validates it, assembles the version 2 manifest and publishes the files only after validation, never over an existing file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-texture-model = { workspace = true }
+cfa4-texture-backend = { workspace = true }
+cfa4-texture-host = { workspace = true }
+sha2 = { workspace = true }
