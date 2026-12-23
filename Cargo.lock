@@ -2538,6 +2538,7 @@ dependencies = [
  "cfa4-media",
  "cfa4-project",
  "cfa4-time",
+ "flate2",
  "proptest",
  "roxmltree",
  "serde",

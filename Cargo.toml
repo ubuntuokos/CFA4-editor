@@ -237,6 +237,7 @@ chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 rayon = "1"
 proptest = "1"
 roxmltree = "0.21"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 # D-Cinema decryption (ST 429-6 encrypted triplets, ST 430-1 KDM; #933): RustCrypto, MIT OR Apache-2.0
 aes = "0.9"
 # Password-protected export files (CFA4-NYILT-TITKOSITAS-001, E1): RustCrypto, MIT OR Apache-2.0
