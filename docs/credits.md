@@ -506,6 +506,26 @@ its own, and it claims no Cinecred file (spreadsheets, `Styling.toml`): Cinecred
 side by side, each with its own settings, and removing one leaves the other working
 (`scripts/ci/test_cfa4_xdg.py` checks the types, the entry and the module).
 
+### Package contents and release checks (CFA4-FINAL-PLAN §18.1 L-16, L-18)
+
+The credits project's rows of the shared package-content inventory (L-16) and of the release
+gate run on installed packages (L-18); CFA4-TITLE-CREDITS-001 1.1 §18, C25d. All rows are *base*
+(in the package, L-24); the Flatpak needs no extra permission (files arrive through the portal).
+
+| What | .deb / AppImage | tarball | Flatpak | Checked by |
+|---|---|---|---|---|
+| hidden credits entry `io.github.ubuntuokos.cfa4.credits.desktop` | `usr/share/applications/` | `share/applications/` (`install.sh` writes the absolute `cfa4-qt`) | `/app/share/applications/` (both manifests) | `scripts/release/verify_cfa4_packages.py` (every format; the tarball's opens the credits types in `cfa4-qt` and has its `hu` and `es` names), `desktop-file-validate` in `package.sh` |
+| MIME types `application/x-cfa4-credits`, `application/x-cfa4-credits-template` (`io.github.ubuntuokos.cfa4.xml`) | `usr/share/mime/packages/` | `share/mime/packages/` | `/app/share/mime/packages/` | the same; `scripts/ci/test_cfa4_xdg.py` |
+| the credits' UI texts and engine notes in the 32 finished catalogs (`i18n/*.tsv`) | `usr/lib/cfa4/python/cfa4_qt/i18n/` | `lib/cfa4/python/cfa4_qt/i18n/` | `/app/lib/cfa4/python/cfa4_qt/i18n/` | `verify_cfa4_packages.py` (all catalogs), `python/tests/test_credits_translations.py` (100 %, C25a) |
+
+Release gate rows (L-18), on each installed format: a `.cfa4credits` and a `.cfa4credtpl` opened
+from the file manager, and `cfa4-qt --credits FILE`, open in the Qt GUI's Credits workspace; the
+entry's name and the types' descriptions read right in `hu`, `en` and `es`; the built-in genre
+templates draw Japanese, Korean, Chinese, Georgian and Telugu names with the installed fonts, a
+missing script being reported as `missing-glyphs` (the engine test
+`genre_templates_render_names_in_many_scripts` runs every template with eight scripts; the
+installed-package part is in `docs/development/deferred-physical-tests.md`).
+
 ## The Credits workspace
 
 The Credits window opens **compact** from the editor: the spreadsheet and its worksheet, the
