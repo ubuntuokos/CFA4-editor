@@ -177,6 +177,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("texture-backend", 1),
     ("texture-host", 1),
     ("texture-ktx", 1),
+    ("texture-orch", 3),
     ("tasks", 2),
     ("preview", 2),
     ("plan-review", 2),
