@@ -600,6 +600,8 @@ pub struct Session {
     /// Export job → the offline items it drew the slate for, filled when the export finishes
     /// (#1054; `offlineMedia` in `file.exportMedia` and queue results).
     pub export_offline: std::collections::HashMap<u64, Arc<std::sync::Mutex<Vec<media_pool::OfflineMedia>>>>,
+    /// The export jobs written batch by batch, which can hold between batches (`render.pause`).
+    pub export_pausable: std::collections::HashSet<u64>,
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
@@ -761,6 +763,7 @@ impl Session {
             journal: Vec::new(),
             jobs: Vec::new(),
             export_offline: Default::default(),
+            export_pausable: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
             external_log_path: None,
