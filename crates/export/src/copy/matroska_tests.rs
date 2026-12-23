@@ -192,17 +192,24 @@ fn refusals_name_a_code_and_publish_nothing() {
 }
 
 #[test]
-fn colour_tags_the_writer_cannot_carry_are_refused_not_dropped() {
+fn colour_tags_an_encoder_wrote_are_carried_not_dropped() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
-    let d = dir("colour");
-    let src = d.join("src.mkv");
+    let d = dir("colour-tags");
+    let (src, out) = (d.join("src.mkv"), d.join("out.mkv"));
     let tagged = &["-c:v", "libx264", "-preset", "ultrafast", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"];
     if !make(&ffmpeg, &src, tagged, AAC) {
         return;
     }
-    let e = copy(&src, &d.join("out.mkv"), CopyContainer::Matroska).unwrap_err();
-    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported, "{e}");
-    assert!(e.message.contains("colour"), "{e}");
+    let colour = |p: &Path| {
+        let f = std::fs::File::open(p).unwrap();
+        cfa4_matroska::open(ReadSeekSource::new(&f).unwrap()).unwrap().tracks[0].video.as_ref().and_then(|v| v.colour.clone())
+    };
+    let before = colour(&src);
+    assert!(before.is_some(), "the fixture must carry a Colour element");
+    let r = copy(&src, &out, CopyContainer::Matroska).unwrap();
+    assert_eq!(r.validation.result, "PAYLOAD_BIT_EXACT: PASS");
+    assert_eq!(colour(&out), before, "the Colour element is kept");
+    decodes(&ffmpeg, &out);
 }
 
 #[test]
@@ -276,4 +283,37 @@ fn a_damaged_source_is_refused_not_copied_with_frames_missing() {
     assert!(matroska_copy_tracks(&cut, CopyContainer::Matroska, None).is_err());
     // an intact copy still passes
     copy(&src, &out, CopyContainer::Matroska).unwrap();
+}
+
+/// A source whose video track carries `Colour` (an encoder writes it for most real AV1 and HEVC
+/// files) is copied with it, and the validator compares it. No encoder is needed: the source is
+/// written by the Matroska writer itself.
+#[test]
+fn a_source_with_colour_is_copied_with_its_colour() {
+    use cfa4_matroska::{Colour, MkvWriter, MuxOptions, TrackKind, TrackSpec};
+    let d = dir("colour-writer");
+    let (src, out) = (d.join("src.mkv"), d.join("out.mkv"));
+    let colour = Colour {
+        range: Some(1),
+        primaries: Some(9),
+        transfer_characteristics: Some(16),
+        matrix_coefficients: Some(9),
+        max_cll: Some(1000),
+        ..Default::default()
+    };
+    let mut spec = TrackSpec::new(TrackKind::Video, "V_AV1");
+    spec.video_size = Some((64, 48));
+    spec.default_duration_ns = Some(40_000_000);
+    spec.colour = Some(colour.clone());
+    let mut w = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![spec], MuxOptions::default()).unwrap();
+    for i in 0..5u64 {
+        w.write_frame(0, (i * 40_000_000) as i64, i == 0, &[0x12, 0x00, i as u8, 7], None).unwrap();
+    }
+    std::fs::write(&src, w.finish().unwrap().into_inner()).unwrap();
+    let r = copy(&src, &out, CopyContainer::Matroska).unwrap();
+    assert_eq!(r.validation.result, "PAYLOAD_BIT_EXACT: PASS");
+    assert_eq!(packets(&src), packets(&out));
+    let f = std::fs::File::open(&out).unwrap();
+    let got = cfa4_matroska::open(ReadSeekSource::new(&f).unwrap()).unwrap();
+    assert_eq!(got.tracks[0].video.as_ref().and_then(|v| v.colour.clone()), Some(colour));
 }

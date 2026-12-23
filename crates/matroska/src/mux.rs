@@ -8,7 +8,7 @@ use crate::ebml::{write_id, write_size, write_unknown_size};
 use crate::error::{Error, Result};
 use crate::ids::*;
 use crate::meta::Chapter;
-use crate::track::TrackKind;
+use crate::track::{Colour, TrackKind};
 
 /// Lacing used for audio tracks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -45,6 +45,8 @@ pub struct TrackSpec {
     pub flag_interlaced: u64,
     /// Video `FieldOrder`, when known.
     pub field_order: Option<u64>,
+    /// Video `Colour` (range, primaries, transfer, HDR light levels, mastering display), when known.
+    pub colour: Option<Colour>,
 }
 
 impl TrackSpec {
@@ -65,6 +67,7 @@ impl TrackSpec {
             forced: false,
             flag_interlaced: 0,
             field_order: None,
+            colour: None,
         }
     }
 }
@@ -114,6 +117,50 @@ pub(crate) fn el(out: &mut Vec<u8>, id: u32, data: &[u8]) {
 pub(crate) fn el_uint(out: &mut Vec<u8>, id: u32, v: u64) {
     let n = (8 - v.leading_zeros() as usize / 8).max(1);
     el(out, id, &v.to_be_bytes()[8 - n..]);
+}
+
+/// The children of a `Colour` element, in the order the demuxer reads them.
+fn colour_body(c: &Colour) -> Vec<u8> {
+    let mut b = Vec::new();
+    for (id, v) in [
+        (MATRIX_COEFFICIENTS, c.matrix_coefficients),
+        (BITS_PER_CHANNEL, c.bits_per_channel),
+        (CHROMA_SUBSAMPLING_HORZ, c.chroma_subsampling_horz),
+        (CHROMA_SUBSAMPLING_VERT, c.chroma_subsampling_vert),
+        (CB_SUBSAMPLING_HORZ, c.cb_subsampling_horz),
+        (CB_SUBSAMPLING_VERT, c.cb_subsampling_vert),
+        (CHROMA_SITING_HORZ, c.chroma_siting_horz),
+        (CHROMA_SITING_VERT, c.chroma_siting_vert),
+        (RANGE, c.range),
+        (TRANSFER_CHARACTERISTICS, c.transfer_characteristics),
+        (PRIMARIES, c.primaries),
+        (MAX_CLL, c.max_cll),
+        (MAX_FALL, c.max_fall),
+    ] {
+        if let Some(v) = v {
+            el_uint(&mut b, id, v);
+        }
+    }
+    if let Some(m) = &c.mastering {
+        let mut d = Vec::new();
+        let [r, g, bl] = m.primaries;
+        for (id, v) in [
+            (PRIMARY_R_X, r.0),
+            (PRIMARY_R_Y, r.1),
+            (PRIMARY_G_X, g.0),
+            (PRIMARY_G_Y, g.1),
+            (PRIMARY_B_X, bl.0),
+            (PRIMARY_B_Y, bl.1),
+            (WHITE_POINT_X, m.white_point.0),
+            (WHITE_POINT_Y, m.white_point.1),
+            (LUMINANCE_MAX, m.luminance_max),
+            (LUMINANCE_MIN, m.luminance_min),
+        ] {
+            el_float(&mut d, id, v);
+        }
+        el(&mut b, MASTERING_METADATA, &d);
+    }
+    b
 }
 
 pub(crate) fn el_float(out: &mut Vec<u8>, id: u32, v: f64) {
@@ -257,6 +304,9 @@ impl<W: Write + Seek> MkvWriter<W> {
                 }
                 el_uint(&mut v, PIXEL_WIDTH, pw as u64);
                 el_uint(&mut v, PIXEL_HEIGHT, ph as u64);
+                if let Some(c) = &t.colour {
+                    el(&mut v, COLOUR, &colour_body(c));
+                }
                 el(&mut e, VIDEO, &v);
             }
             if let Some((rate, ch, bits)) = t.audio {

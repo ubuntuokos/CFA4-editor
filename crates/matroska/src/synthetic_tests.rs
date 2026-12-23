@@ -353,3 +353,36 @@ fn a_frame_over_4_gib_is_reported_not_truncated() {
     assert!(file.tracks[0].samples.is_empty(), "no truncated frame is indexed");
     assert!(file.warnings.iter().any(|w| w.contains("4 GiB")), "{:?}", file.warnings);
 }
+
+/// The writer carries a video track's `Colour` (range, primaries, HDR light levels and mastering
+/// display) so a copy of a real encoder's file keeps it; it reads back equal.
+#[test]
+fn a_written_colour_element_reads_back_equal() {
+    use crate::{Colour, MasteringMetadata, MkvWriter, MuxOptions, TrackKind, TrackSpec};
+    let colour = Colour {
+        matrix_coefficients: Some(9),
+        bits_per_channel: Some(10),
+        chroma_subsampling_horz: Some(1),
+        chroma_subsampling_vert: Some(1),
+        range: Some(1),
+        transfer_characteristics: Some(16),
+        primaries: Some(9),
+        max_cll: Some(1000),
+        max_fall: Some(400),
+        mastering: Some(MasteringMetadata {
+            primaries: [(0.708, 0.292), (0.17, 0.797), (0.131, 0.046)],
+            white_point: (0.3127, 0.329),
+            luminance_max: 1000.0,
+            luminance_min: 0.005,
+        }),
+        ..Default::default()
+    };
+    let mut spec = TrackSpec::new(TrackKind::Video, "V_AV1");
+    spec.video_size = Some((64, 48));
+    spec.colour = Some(colour.clone());
+    let mut w = MkvWriter::new(std::io::Cursor::new(Vec::new()), vec![spec], MuxOptions::default()).unwrap();
+    w.write_frame(0, 0, true, &[1, 2, 3], None).unwrap();
+    let out = w.finish().unwrap().into_inner();
+    let file = crate::open(&out[..]).unwrap();
+    assert_eq!(file.tracks[0].video.as_ref().and_then(|v| v.colour.clone()), Some(colour));
+}

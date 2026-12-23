@@ -3,7 +3,7 @@
 //! Every frame is copied with unchanged bytes: the `MkvWriter` stores the same frame data at the
 //! same time (the source's `TimestampScale` is kept, so no timestamp is rounded) with the same
 //! keyframe flag, duration and `DiscardPadding`. What the writer cannot carry (content encodings,
-//! colour and projection metadata, laced frame flags, block additions, …) is refused with
+//! projection metadata, laced frame flags, block additions, …) is refused with
 //! `COPY_CONTAINER_UNSUPPORTED`, never dropped. The Strict Validator reads the written file back
 //! and compares tracks and packets before it is published.
 //!
@@ -102,9 +102,6 @@ fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
         if v.colour_space.is_some() {
             extras.push("colour space");
         }
-        if v.colour.is_some() {
-            extras.push("colour");
-        }
         if v.projection.is_some() {
             extras.push("projection");
         }
@@ -143,6 +140,7 @@ fn spec(tr: &Track) -> TrackSpec {
     if let Some(v) = &tr.video {
         s.flag_interlaced = v.flag_interlaced;
         s.field_order = v.field_order;
+        s.colour = v.colour.clone();
     }
     s.enabled = tr.enabled;
     s.default = tr.default;
@@ -416,8 +414,8 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
             && x.forced == y.forced
             && y.encodings.is_empty()
             && y.samples.iter().all(|x| !x.has_additions)
-            && x.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
-                == y.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
+            && x.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order, v.colour.as_ref()))
+                == y.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order, v.colour.as_ref()))
             && x.audio == y.audio
             && x.samples.len() == y.samples.len();
         if !same {
