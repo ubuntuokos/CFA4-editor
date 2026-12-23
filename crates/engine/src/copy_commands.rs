@@ -296,7 +296,14 @@ fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
     }
     let file = std::fs::File::open(&source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", source.display())))?;
-    let all = copyable(&f);
+    // with `tracks`, the matrix answers for that selection, as it does for a Matroska source
+    let all = match tracks_p(p, cmd)? {
+        Some(list) if !list.is_empty() => {
+            check_tracks(&f, &list, cmd)?;
+            list
+        }
+        _ => copyable(&f),
+    };
     let tracks: Vec<Value> = f
         .tracks
         .iter()

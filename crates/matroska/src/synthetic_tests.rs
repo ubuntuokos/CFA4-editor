@@ -443,6 +443,18 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     let mut twice = one.clone();
     twice.extend_from_slice(&one);
     assert!(crate::meta::parse_colour(&twice).lossy);
+    // inside a whole mastering block: a one byte Void is not a float, so it is not flagged ...
+    let mut with_void = ten.clone();
+    with_void.extend_from_slice(&[0xEC, 0x81, 0x00]);
+    let mut vb = Vec::new();
+    el(&mut vb, MASTERING_METADATA, &with_void);
+    assert!(!crate::meta::parse_colour(&vb).lossy, "Void inside mastering metadata is not data");
+    // ... but an unknown child would be dropped by the writer
+    let mut with_unknown = ten.clone();
+    with_unknown.extend_from_slice(&[0x55, 0xFF, 0x84, 1, 2, 3, 4]);
+    let mut ub = Vec::new();
+    el(&mut ub, MASTERING_METADATA, &with_unknown);
+    assert!(crate::meta::parse_colour(&ub).lossy);
     // a uint of nine bytes is cut to eight by the reader
     assert!(crate::meta::parse_colour(&[0x55, 0xB9, 0x89, 0, 0, 0, 0, 0, 0, 0, 1, 2]).lossy);
     // an unknown child is not carried by the writer; Void and CRC-32 are not colour data

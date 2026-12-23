@@ -341,6 +341,8 @@ class StreamCopyDialog(QDialog):
 
     def _source_changed(self, _text: str = "") -> None:
         self._analysis = None
+        if not self.running():
+            self.status.setText("")  # an analysis still on its way is for the old source
         self._invalidate_plan()
         self.tracks.clear()
         self._targets_changed()
@@ -452,8 +454,12 @@ class StreamCopyDialog(QDialog):
             self.status.setText(tr("Done"))
 
         def failed(message: str) -> None:
-            if self.source_params() == asked:
-                self._failed(message)
+            if self.source_params() != asked:
+                return
+            if self.running():  # a copy is running: its own polling reports the end
+                self.status.setText(message)
+                return
+            self._failed(message)
 
         self.engine.execute("export.analyze", {"scope": "copy", **asked}, on_reply=got, on_error=failed)
 

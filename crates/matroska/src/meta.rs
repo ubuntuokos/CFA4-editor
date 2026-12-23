@@ -403,8 +403,7 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 let mut inner = Children::new(e.data);
                 for x in inner.by_ref() {
                     let f = float(x.data);
-                    // only the 0, 4 and 8 byte forms are floats; any other size reads as 0.0
-                    repeated |= x.truncated || !matches!(x.data.len(), 0 | 4 | 8);
+                    repeated |= x.truncated;
                     let bit: u16 = match x.id {
                         PRIMARY_R_X => {
                             m.primaries[0].0 = f;
@@ -446,8 +445,17 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                             m.luminance_min = f;
                             1 << 9
                         }
-                        _ => 0,
+                        // Void and CRC-32 carry no metadata; any other child would be dropped
+                        0xEC | 0xBF => 0,
+                        _ => {
+                            repeated = true;
+                            0
+                        }
                     };
+                    // only the 0, 4 and 8 byte forms are floats; any other size reads as 0.0
+                    if bit != 0 && !matches!(x.data.len(), 0 | 4 | 8) {
+                        repeated = true;
+                    }
                     repeated |= seen & bit != 0;
                     seen |= bit;
                 }
