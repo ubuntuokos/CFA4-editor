@@ -48,6 +48,7 @@ from .. import theme
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 TEMPLATE_MIME = "application/x-cfa4-template"
 LABEL_W = 130  # egui's label column
@@ -175,7 +176,7 @@ class GlyphButton(QToolButton):
         on = self.isChecked()
         hover = self.underMouse()
         if on:
-            p.fillRect(self.rect(), QColor(0x4B, 0x4B, 0x4B))
+            p.fillRect(self.rect(), QColor(CP.GRAPHICS_FILL))
         elif hover:
             p.fillRect(self.rect(), t.c("hover"))
         r = QRectF(self.width() / 2 - 8, self.height() / 2 - 7, 16, 14)
@@ -231,11 +232,11 @@ class ColorButton(QPushButton):
         super().__init__(parent)
         self.setObjectName(name)
         self.setFixedSize(34, 20)
-        self.color = "#ffffff"
+        self.color = CP.WHITE
         self.clicked.connect(self._pick)
 
     def set_color(self, color: Any) -> None:
-        c = QColor(str(color or "#ffffff"))
+        c = QColor(str(color or CP.WHITE))
         if c.isValid() and c.name() != self.color:
             self.color = c.name()
             self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
@@ -430,7 +431,7 @@ class TemplateBrowser(QWidget):
             img = QImage.fromData(base64.b64decode(data), "PNG")
             # a dark backdrop so white titles read (egui's)
             pm = QPixmap(150, 84)
-            pm.fill(QColor(0x2A, 0x30, 0x3A))
+            pm.fill(QColor(CP.GRAPHICS_THUMB))
             painter = QPainter(pm)
             scaled = img.scaled(150, 84, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
             painter.drawImage((150 - scaled.width()) // 2, (84 - scaled.height()) // 2, scaled)
@@ -776,7 +777,7 @@ class GraphicEditor(QWidget):
         head.setContentsMargins(0, 6, 0, 6)
         swatch = QLabel(body)
         swatch.setFixedSize(12, 12)
-        swatch.setStyleSheet(f"background: {d.get('labelColor') or '#888'}; border-radius: 2px;")
+        swatch.setStyleSheet(f"background: {d.get('labelColor') or CP.GREY_SWATCH_FALLBACK}; border-radius: 2px;")
         name = QLabel(str(d.get("name") or ""), body)
         name.setObjectName("graphics.name")
         name.setStyleSheet("font-weight: 600;")
@@ -919,7 +920,7 @@ class GraphicEditor(QWidget):
             on = li == layer
             row.setAutoFillBackground(False)
             if on:
-                row.setStyleSheet("QWidget#{} {{ background: #2e3d55; border-radius: 2px; }}".format(row.objectName().replace(".", "\\.")))
+                row.setStyleSheet("QWidget#{} {{ background: {}; border-radius: 2px; }}".format(row.objectName().replace(".", "\\."), CP.GRAPHICS_ROW_SELECTED))
             h = QHBoxLayout(row)
             # a group's layers are indented under it
             h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)

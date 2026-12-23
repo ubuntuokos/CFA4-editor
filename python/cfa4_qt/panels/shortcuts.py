@@ -40,13 +40,14 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 # key colours (egui's palette): application-wide, panel-specific, unassigned, held modifier
-APP_KEY = QColor(0x74, 0x57, 0xC8)
-PANEL_KEY = QColor(0x4A, 0xA6, 0x84)
-FREE_KEY = QColor(0x5A, 0x5A, 0x5E)
-MOD_KEY = QColor(0x2F, 0x62, 0xC0)
-WARN = "#e8a03c"
+APP_KEY = QColor(CP.KEY_APP)
+PANEL_KEY = QColor(CP.KEY_PANEL)
+FREE_KEY = QColor(CP.KEY_FREE)
+MOD_KEY = QColor(CP.KEY_MODIFIER)
+WARN = CP.KEY_WARN
 APPLICATION = "Application"
 MOD_ORDER = ("Cmd", "Ctrl", "Alt", "Shift")
 
@@ -225,7 +226,7 @@ class KeyCap(QAbstractButton):
             p.setBrush(PANEL_KEY)
             p.drawPolygon(QPolygonF([r.topRight(), r.bottomRight(), r.bottomLeft()]))
         if self.underMouse():
-            p.setPen(QPen(QColor("white"), 1.5))
+            p.setPen(QPen(QColor(CP.WHITE), 1.5))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRoundedRect(r, 3, 3)
         if self.current:
@@ -235,7 +236,7 @@ class KeyCap(QAbstractButton):
         f = QFont(self.font())
         f.setPixelSize(max(8, min(12, int(self.height() * 0.2))))
         p.setFont(f)
-        p.setPen(QColor("white"))
+        p.setPen(QColor(CP.WHITE))
         inner = r.adjusted(4, 3, -4, -3)
         if self.caption:
             fm = p.fontMetrics()
@@ -243,7 +244,7 @@ class KeyCap(QAbstractButton):
             rows = max(1, min(2, int((inner.height() - fm.height()) // fm.height())))
             for i, line in enumerate(wrap_lines(self.caption, fm, int(inner.width()), rows)):
                 p.drawText(QPointF(inner.left(), inner.top() + fm.ascent() + i * fm.height()), line)
-        p.setPen(QColor(255, 255, 255, 220))
+        p.setPen(QColor(*CP.KEY_LABEL))
         p.drawText(inner, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom, key_legend(self.name))
 
 

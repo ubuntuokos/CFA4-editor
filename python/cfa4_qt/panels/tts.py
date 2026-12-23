@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..i18n import N_, fmt, tr
 from .essential_graphics import SectionHeader
+from ..design import content_panels as CP
 
 try:  # QtMultimedia is optional: without it a preview is silent
     from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink
@@ -250,7 +251,7 @@ class TextToSpeechPanel(QWidget):
         self.save.setObjectName("tts.save")
         self.save.setProperty("primary", True)
         self.save.setStyleSheet(
-            f"QPushButton {{ background: {t.accent}; color: white; border: none; border-radius: 4px; padding: 5px; font-weight: 600; }}"
+            f"QPushButton {{ background: {t.accent}; color: {CP.WHITE}; border: none; border-radius: 4px; padding: 5px; font-weight: 600; }}"
             f" QPushButton:hover {{ background: {t.accent_hover}; }}"
             f" QPushButton:disabled {{ background: {t.field_bg}; color: {t.text_faint}; }}"
         )

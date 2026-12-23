@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import N_, fmt, tr
+from .design import content_panels as CP
 
 Execute = Callable[..., Any]
 
@@ -79,7 +80,7 @@ class MediaBackendsDialog(QDialog):
         self.error = QLabel("", self)
         self.error.setObjectName("mediaBackends.error")
         self.error.setWordWrap(True)
-        self.error.setStyleSheet("color: #e57373;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SOFT_RED};")
         self.error.hide()
         outer.addWidget(self.error)
 

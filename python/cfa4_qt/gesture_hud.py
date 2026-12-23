@@ -52,6 +52,7 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import N_, TR, tr
+from .design import content_panels as CP
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -210,7 +211,7 @@ class GestureHud(QWidget):
             return
         painter = QPainter(self)
         contrast = bool(frame.get("contrast"))
-        ink = QColor(255, 255, 255) if contrast else QColor(80, 160, 255)
+        ink = QColor(CP.WHITE) if contrast else QColor(CP.GESTURE_INK)
         painter.setPen(QPen(ink, 2))
         raw_trail = frame.get("trail")
         trail = raw_trail if isinstance(raw_trail, list) else []
@@ -229,7 +230,7 @@ class GestureHud(QWidget):
         if not lines:
             painter.end()
             return
-        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(0, 0, 0, 180 if contrast else 120))
+        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(*CP.BLACK_RGB, 180 if contrast else 120))
         painter.setPen(ink)
         for index, line in enumerate(lines):
             painter.drawText(20, 30 + index * 18, line)

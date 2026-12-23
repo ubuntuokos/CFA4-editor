@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 from . import locations
 from .commands import Command, parse_value
 from .i18n import fmt, tr
+from .design import content_panels as CP
 
 PROJECT_FILTER = "CFA4 project (*.fcproj);;All files (*)"
 FRAME_FILTER = "PNG (*.png);;JPEG (*.jpg *.jpeg);;JPEG + gain map, Ultra HDR (*.jpg *.jpeg);;TIFF (*.tif *.tiff);;BMP (*.bmp);;WebP (*.webp)"
@@ -50,7 +51,7 @@ class ParamDialog(QDialog):
         if error:
             msg = QLabel(error, self)
             msg.setWordWrap(True)
-            msg.setStyleSheet("color: #e57373;")
+            msg.setStyleSheet(f"color: {CP.ERROR_SOFT_RED};")
             layout.addWidget(msg)
         form = QFormLayout()
         for spec in command.param_specs:

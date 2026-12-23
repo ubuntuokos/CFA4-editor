@@ -53,6 +53,7 @@ from .effect_controls import (
     snap_frame,
 )
 from .timeline import duration_frames
+from ..design import content
 
 RULER_H = 24
 BAR_H = 18
@@ -184,7 +185,7 @@ class TransitionLane(QWidget):
             p.drawText(r.adjusted(4, 0, -2, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
                        str((d.get(key) or {}).get("name") or ""))
         span = self.span_rect()
-        p.fillRect(span, QColor(0, 0, 0, 90))
+        p.fillRect(span, QColor(*content.TRANSITION_SCRIM))
         p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(t.c("accent"), 2))
         p.drawRect(span.adjusted(1, 1, -1, -1))
