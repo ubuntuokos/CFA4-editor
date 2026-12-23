@@ -849,6 +849,7 @@ graph LR
 | `cfa4-render/remix.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-render/remix.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/remix.rs` | `cfa4-time` | `Tick` |
+| `cfa4-render/shape_trim.rs` | `cfa4-project` | `graphic` |
 | `cfa4-render/subspace.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/template.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-render/track.rs` | `cfa4-geom` | `Affine` |
@@ -1031,7 +1032,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 879 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 880 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
