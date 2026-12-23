@@ -175,3 +175,56 @@ pub fn look_at_board(distance: f64, yaw_deg: f64, pitch_deg: f64) -> Pose {
 pub fn look_at_tag(distance: f64, yaw_deg: f64, pitch_deg: f64) -> Pose {
     look_at_target(distance, yaw_deg, pitch_deg, [0.0, 0.0, 0.0])
 }
+
+/// Deterministic non-planar 3D cloud for F3 SfM tests.
+pub fn sfm_cloud(n: usize) -> Vec<[f64; 3]> {
+    let mut pts = Vec::with_capacity(n);
+    for i in 0..n {
+        let u = (i as f64) * 0.37;
+        let x = 0.35 * (u.sin());
+        let y = 0.28 * ((u * 1.7).cos());
+        let z = 0.22 * ((u * 0.9).sin()) + 0.08 * ((i % 5) as f64);
+        pts.push([x, y, z]);
+    }
+    pts
+}
+
+/// Camera poses on an arc looking at the origin (vision convention).
+pub fn sfm_arc_poses(n: usize, radius: f64) -> Vec<Pose> {
+    let mut poses = Vec::with_capacity(n);
+    if n == 0 {
+        return poses;
+    }
+    for i in 0..n {
+        let t = if n == 1 { 0.0 } else { i as f64 / (n - 1) as f64 };
+        let yaw = -18.0 + 36.0 * t;
+        let pitch = -6.0 + 8.0 * t;
+        poses.push(look_at_target(radius, yaw, pitch, [0.0, 0.0, 0.0]));
+    }
+    poses
+}
+
+/// Project a 3D cloud into F2-style track runs (one run per point).
+pub fn tracks_from_views(k: &IntrinsicsK, poses: &[Pose], cloud: &[[f64; 3]]) -> Result<Vec<crate::tracking::TrackRun>, CameraError> {
+    if poses.len() < 2 || cloud.is_empty() {
+        return Err(CameraError::Invalid("need views and points".into()));
+    }
+    let mut runs = Vec::with_capacity(cloud.len());
+    for (ti, p) in cloud.iter().enumerate() {
+        let mut samples = Vec::with_capacity(poses.len());
+        for (fi, pose) in poses.iter().enumerate() {
+            let uv = project(k, pose, *p).ok_or_else(|| CameraError::Invalid("point behind camera".into()))?;
+            samples.push(crate::tracking::TrackSample { frame: fi, xy: Some(uv), confidence: 1.0 });
+        }
+        runs.push(crate::tracking::TrackRun {
+            track_id: ti as u64 + 1,
+            method: "synthetic".into(),
+            samples,
+            status: crate::entity::TrackStatus::Finished,
+            confidence: 1.0,
+            drift_px_per_frame: 0.0,
+            survival: 1.0,
+        });
+    }
+    Ok(runs)
+}

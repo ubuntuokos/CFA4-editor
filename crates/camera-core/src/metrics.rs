@@ -1,4 +1,4 @@
-//! F2 acceptance thresholds and metrics report (plan 10.6 / F2 §7, recorded by F2).
+//! F2 / F3 acceptance thresholds and metrics report (plan 10.6, recorded by F2/F3).
 
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +18,14 @@ pub const MARKER_DETECT_RATE: f64 = 0.98;
 pub const MARKER_POS_MM: f64 = 1.0;
 /// Marker pose orientation error, degrees.
 pub const MARKER_ORI_DEG: f64 = 0.5;
+/// F3 reconstruction reprojection RMS, pixels (same gate as calibration).
+pub const RECON_RMS_PX: f64 = 0.5;
+/// F3 camera-path position error as a fraction of mean camera distance, after similarity alignment.
+pub const RECON_POS_FRAC: f64 = 0.01;
+/// F3 camera-path orientation error, degrees, after similarity alignment.
+pub const RECON_ORI_DEG: f64 = 0.5;
+/// F3 path drift: growth of aligned position error over the sequence, as a fraction of mean distance.
+pub const RECON_DRIFT_FRAC: f64 = 0.01;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MetricsReport {

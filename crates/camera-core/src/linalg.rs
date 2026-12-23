@@ -241,3 +241,134 @@ pub fn quat_angle_deg(a: [f64; 4], b: [f64; 4]) -> Option<f64> {
     d = d.clamp(0.0, 1.0);
     Some(crate::units::rad_to_deg(2.0 * d.acos()))
 }
+
+/// Accumulate `AᵀA` (n×n) from row-major design rows of length `n`.
+pub fn ata_from_rows(rows: &[Vec<f64>], n: usize) -> Option<Vec<f64>> {
+    if n == 0 || n > 16 {
+        return None;
+    }
+    let mut ata = vec![0.0; n.checked_mul(n)?];
+    for row in rows {
+        if row.len() != n || row.iter().any(|v| !v.is_finite()) {
+            return None;
+        }
+        for i in 0..n {
+            let ri = *row.get(i)?;
+            for j in 0..n {
+                let cell = ata.get_mut(i * n + j)?;
+                *cell += ri * *row.get(j)?;
+            }
+        }
+    }
+    Some(ata)
+}
+
+/// SVD of a 3×3 matrix: `A = U diag(s) Vᵀ` with `s0 ≥ s1 ≥ s2 ≥ 0`.
+pub fn svd3(a: &[[f64; 3]; 3]) -> Option<([[f64; 3]; 3], [f64; 3], [[f64; 3]; 3])> {
+    if a.iter().flatten().any(|v| !v.is_finite()) {
+        return None;
+    }
+    let mut ata = [0.0; 9];
+    for i in 0..3 {
+        for j in 0..3 {
+            ata[i * 3 + j] = a[0][i] * a[0][j] + a[1][i] * a[1][j] + a[2][i] * a[2][j];
+        }
+    }
+    let (evals, vecs) = jacobi_eigen(&ata, 3)?;
+    let mut order = [0usize, 1, 2];
+    order.sort_by(|&i, &j| evals.get(j).copied().unwrap_or(0.0).partial_cmp(&evals.get(i).copied().unwrap_or(0.0)).unwrap_or(std::cmp::Ordering::Equal));
+    let mut v = [[0.0; 3]; 3];
+    let mut s = [0.0; 3];
+    for (c, &src) in order.iter().enumerate() {
+        let ev = *evals.get(src)?;
+        s[c] = ev.max(0.0).sqrt();
+        for r in 0..3 {
+            v[r][c] = *vecs.get(r * 3 + src)?;
+        }
+    }
+    // Ensure V is a rotation (det > 0).
+    if mat3_det(&v) < 0.0 {
+        for r in 0..3 {
+            v[r][2] = -v[r][2];
+        }
+    }
+    let mut u = [[0.0; 3]; 3];
+    for c in 0..3 {
+        let col = [v[0][c], v[1][c], v[2][c]];
+        let av = mat3_vec(a, col);
+        if s[c] > 1e-14 {
+            u[0][c] = av[0] / s[c];
+            u[1][c] = av[1] / s[c];
+            u[2][c] = av[2] / s[c];
+        }
+    }
+    // Fill missing U columns from cross products when a singular value is ~0.
+    if s[0] <= 1e-14 {
+        u = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    } else {
+        if s[1] <= 1e-14 {
+            let u0 = [u[0][0], u[1][0], u[2][0]];
+            let helper = if u0[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] };
+            let u1 = normalize3(cross(u0, helper))?;
+            u[0][1] = u1[0];
+            u[1][1] = u1[1];
+            u[2][1] = u1[2];
+        }
+        let u0 = [u[0][0], u[1][0], u[2][0]];
+        let u1 = [u[0][1], u[1][1], u[2][1]];
+        let u2 = normalize3(cross(u0, u1))?;
+        u[0][2] = u2[0];
+        u[1][2] = u2[1];
+        u[2][2] = u2[2];
+        // Re-orthogonalise u1.
+        let u1n = normalize3(cross(u2, u0))?;
+        u[0][1] = u1n[0];
+        u[1][1] = u1n[1];
+        u[2][1] = u1n[2];
+    }
+    if mat3_det(&u) < 0.0 {
+        for r in 0..3 {
+            u[r][2] = -u[r][2];
+        }
+        s[2] = -s[2];
+    }
+    Some((u, s, v))
+}
+
+/// Skew-symmetric matrix of a 3-vector.
+pub fn skew3(t: [f64; 3]) -> [[f64; 3]; 3] {
+    [[0.0, -t[2], t[1]], [t[2], 0.0, -t[0]], [-t[1], t[0], 0.0]]
+}
+
+/// Rodrigues rotation: axis-angle vector → rotation matrix.
+pub fn rodrigues(w: [f64; 3]) -> Option<[[f64; 3]; 3]> {
+    if w.iter().any(|v| !v.is_finite()) {
+        return None;
+    }
+    let theta = norm3(w);
+    if theta < 1e-16 {
+        return Some([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]);
+    }
+    let k = [w[0] / theta, w[1] / theta, w[2] / theta];
+    let kx = skew3(k);
+    let kx2 = mat3_mul(&kx, &kx);
+    let s = theta.sin();
+    let c = 1.0 - theta.cos();
+    let mut r = [[0.0; 3]; 3];
+    for i in 0..3 {
+        for j in 0..3 {
+            let id = if i == j { 1.0 } else { 0.0 };
+            r[i][j] = id + s * kx[i][j] + c * kx2[i][j];
+        }
+    }
+    Some(r)
+}
+
+/// Inverse Rodrigues: rotation matrix → axis-angle.
+pub fn inv_rodrigues(r: &[[f64; 3]; 3]) -> Option<[f64; 3]> {
+    let q = rot_to_quat(r)?;
+    let w = q[0].clamp(-1.0, 1.0);
+    let angle = 2.0 * w.acos();
+    let s = (1.0 - w * w).sqrt();
+    if s < 1e-12 { Some([0.0, 0.0, 0.0]) } else { Some([q[1] / s * angle, q[2] / s * angle, q[3] / s * angle]) }
+}
