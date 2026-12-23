@@ -11,6 +11,7 @@ from typing import Any
 
 from PySide6.QtGui import QColor, QFont, QTextBlockFormat, QTextCharFormat, QTextCursor, QTextDocument
 
+from ..design import content_panels as CP
 from ..i18n import N_, tr
 
 MAX_SECTIONS = 5000
@@ -34,7 +35,7 @@ def _mono() -> QTextCharFormat:
     f = QTextCharFormat()
     f.setFontFamilies([MONO])
     f.setFontFixedPitch(True)
-    f.setBackground(QColor(128, 128, 128, 40))
+    f.setBackground(QColor(*CP.PLAN_MONO_BG))
     return f
 
 
