@@ -146,7 +146,7 @@ def path_params(
         path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", filt)
         return {"path": path} if path else {"__cancel__": True}
     if cid == "export.batchShots":  # the marker kind, the folder and whether the queue starts now
-        return batch_shots_params(parent, project_path, given or {})
+        return batch_shots_params(parent, command, project_path, given or {})
     if cid.startswith("file.import") and "paths" in names:
         paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
         if paths:
@@ -173,10 +173,10 @@ class BatchShotsDialog(QDialog):
     queued exports start at once. Automation ids: ``batchShots.kind``, ``batchShots.start``,
     ``batchShots.ok``, ``batchShots.cancel``."""
 
-    def __init__(self, parent: QWidget | None, kind: str = "all", start: bool = False) -> None:
+    def __init__(self, parent: QWidget | None, title: str, kind: str = "all", start: bool = False) -> None:
         super().__init__(parent)
         self.setObjectName("batchShots")
-        self.setWindowTitle(tr("Batch Shots from Markers…"))
+        self.setWindowTitle(title)
         form = QFormLayout(self)
         self.kind = QComboBox(self)
         self.kind.setObjectName("batchShots.kind")
@@ -199,7 +199,7 @@ class BatchShotsDialog(QDialog):
         return {"kind": str(self.kind.currentData()), "start": self.start.isChecked()}
 
 
-def batch_shots_params(parent: QWidget, project_path: str | None, given: dict[str, Any]) -> dict[str, Any]:
+def batch_shots_params(parent: QWidget, command: Command, project_path: str | None, given: dict[str, Any]) -> dict[str, Any]:
     """The marker kind and the start switch, then the folder of the files. Parameters the caller
     already gave (a script, a control channel) are kept and not asked again; cancelling either
     step queues nothing."""
@@ -207,7 +207,7 @@ def batch_shots_params(parent: QWidget, project_path: str | None, given: dict[st
     if "kind" not in out or "start" not in out:
         known = {v for v, _ in SHOT_KINDS}
         kind = str(out.get("kind", "all"))
-        dlg = BatchShotsDialog(parent, kind if kind in known else "all", bool(out.get("start", False)))
+        dlg = BatchShotsDialog(parent, tr(command.label), kind if kind in known else "all", bool(out.get("start", False)))
         if dlg.exec() != QDialog.DialogCode.Accepted:
             return {"__cancel__": True}
         out.setdefault("kind", dlg.chosen()["kind"])
