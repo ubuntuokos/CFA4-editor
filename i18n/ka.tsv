@@ -6407,3 +6407,4 @@ export.summary	Low	დაბალი
 	Export this LUT as a CLF, cube or 3DL file	ამ LUT-ის ექსპორტი CLF, cube ან 3DL ფაილად
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1-ის მიხედვით ზოლშეზღუდული ვარდისფერი ხმაური, დაახლოებით −21,5 dBFS RMS, ჩაწერილი 24-ბიტიან WAV ფაილად.
 	H.266 (VVC)	H.266 (VVC)
+	Batch Shots from Markers…	კადრების ჯგუფური ექსპორტი მარკერებიდან…

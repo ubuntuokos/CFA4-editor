@@ -6411,3 +6411,4 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+	Batch Shots from Markers…	Exportar tomas por lotes desde marcadores…
