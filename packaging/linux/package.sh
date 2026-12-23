@@ -244,6 +244,11 @@ for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
   [[ -d "$tree" ]] && stage_trees+=(--tree "$tree")
 done
 python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" "${stage_trees[@]}"
+# CFA4's own FFmpeg lists no JPEG XS codec (XII.5 point 2; the build enables no such library)
+if [[ "$WITH_FFMPEG" == 1 && -x "$FFMPEG_BUILD/bin/ffmpeg" ]]; then
+  LD_LIBRARY_PATH="$FFMPEG_BUILD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" "$FFMPEG_BUILD/bin/ffmpeg" -hide_banner -codecs 2>&1 \
+    | python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --codecs -
+fi
 
 # ---- .deb ----------------------------------------------------------------------------------------
 if has deb; then
@@ -254,6 +259,8 @@ if has deb; then
   sort -u "$WORK/ffmpeg-depends.txt" "$WORK/dcpomatic-depends.txt" >"$WORK/deb-depends.txt"
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$WORK/deb-depends.txt" "$DIST/$BASENAME.deb" \
     STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
+  # the finished package's file list, as users receive it (XII.5)
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/$BASENAME.deb"
 fi
 
 # ---- cfa4-restricted-extras .deb (only on request: --formats "... restricted") ---------------------
@@ -278,6 +285,7 @@ if has restricted; then
   export VERSION
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm-restricted.yaml" "$WORK/restricted-depends.txt" \
     "$DIST/cfa4-restricted-extras-$VERSION-linux-$ARCH.deb" RESTRICTED="$RESTRICTED" CFA4_DEB_VERSION="$deb_version"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/cfa4-restricted-extras-$VERSION-linux-$ARCH.deb"
 fi
 
 # ---- cfa4-live-studio .deb (only on request: --formats "... live-studio"; CFA4-LIVE-STUDIO-001 S0p) ----
@@ -289,11 +297,15 @@ if has live-studio; then
   bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE" --depends-out "$WORK/live-depends.txt"
   install -Dm755 "$BIN/cfa4-studio-host" "$LIVE/usr/bin/cfa4-studio-host"
   strip "$LIVE/usr/bin/cfa4-studio-host" 2>/dev/null || true
+  # D10 / EX-060 (XII.5): the staged live-studio tree has no JPEG XS file before it is packed ...
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$LIVE"
   # Exactly this cfa4 (the host speaks its engine's protocol); nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1.
   deb_version="${VERSION/-/\~}-1"
   export VERSION
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm-live-studio.yaml" "$WORK/live-depends.txt" \
     "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb" LIVE="$LIVE" LIBOBS_NAME="$(basename "$LIBOBS_BUILD")" CFA4_DEB_VERSION="$deb_version"
+  # ... and neither has the finished .deb
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb"
 fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
