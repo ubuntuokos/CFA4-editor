@@ -6514,3 +6514,9 @@ export.summary	Low	låg
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Öppna en CFA4-eftertextfil eller -eftertextmall i arbetsytan Eftertexter i CFA4:s Qt-redigerare
 	CFA4 credits file	CFA4-eftertextfil
 	CFA4 credits template	CFA4-eftertextmall
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic behöver paketspråket: utan det skulle ljudet märkas som engelska (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obligatoriskt (RFC 5646-tagg, t.ex. sv-SE)
+	As the sound (RFC 5646 tag, e.g. en-US)	Som ljudet (RFC 5646-tagg, t.ex. sv-SE)
+	Sound language	Ljudspråk
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Välj ljudets språk: utan det skulle DCP-o-matic märka ljudet som engelska (en-US).

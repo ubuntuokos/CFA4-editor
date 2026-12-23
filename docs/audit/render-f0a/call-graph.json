@@ -10493,6 +10493,16 @@
   },
   {
    "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "dcp_language",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
+   "item": "dcp_subtitle_language",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/dcpomatic_export.rs",
    "item": "export",
    "to": "cfa4-export"
   },

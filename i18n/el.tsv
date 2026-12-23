@@ -6512,3 +6512,9 @@ export.summary	Low	χαμηλή
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Άνοιγμα αρχείου ή προτύπου τίτλων συντελεστών CFA4 στον χώρο εργασίας Τίτλοι συντελεστών του επεξεργαστή CFA4 Qt
 	CFA4 credits file	Αρχείο τίτλων συντελεστών CFA4
 	CFA4 credits template	Πρότυπο τίτλων συντελεστών CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	Το DCP-o-matic χρειάζεται τη γλώσσα του πακέτου: χωρίς αυτήν ο ήχος θα σημειωνόταν ως αγγλικός (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Υποχρεωτικό (ετικέτα RFC 5646, π.χ. el-GR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Όπως ο ήχος (ετικέτα RFC 5646, π.χ. el-GR)
+	Sound language	Γλώσσα ήχου
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).

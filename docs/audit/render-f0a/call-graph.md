@@ -251,7 +251,7 @@ graph LR
 | `cfa4-engine/dcp_repair.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/dcp_validation.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/dcpomatic.rs` | `cfa4-export` | `Report` |
-| `cfa4-engine/dcpomatic_export.rs` | `cfa4-export` | `DcpAspect`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `ExportSettings`, `Progress`, `Report`, `dcp_content_kind`, `export`, `export_range`, `format_bytes` |
+| `cfa4-engine/dcpomatic_export.rs` | `cfa4-export` | `DcpAspect`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `ExportSettings`, `Progress`, `Report`, `dcp_content_kind`, `dcp_language`, `dcp_subtitle_language`, `export`, `export_range`, `format_bytes` |
 | `cfa4-engine/dcpomatic_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-project` | `ItemKind`, `graphic` |

@@ -36,6 +36,7 @@ fn make_and_validate(d: &Dcpomatic, master: &Path, subtitles: &Path, work: &Path
     r.frame_rate = Some(24);
     r.config_dir = Some(work.join("config"));
     r.subtitles = vec![subtitles.to_path_buf()];
+    r.audio_language = Some("hu-HU".into());
     let out = d.make_dcp(&r, &Control::new()).unwrap_or_else(|e| panic!("{tag}: {e}"));
     assert_eq!(out.version, MIN_VERSION, "the pinned build");
     let files: Vec<String> =
@@ -44,6 +45,9 @@ fn make_and_validate(d: &Dcpomatic, master: &Path, subtitles: &Path, work: &Path
     let cpl = files.iter().find(|f| f.starts_with("cpl_")).unwrap_or_else(|| panic!("{tag}: a CPL in {files:?}"));
     let cpl = std::fs::read_to_string(out.dcp.join(cpl)).expect("CPL");
     assert!(cpl.contains("MainSubtitle"), "{tag}: the subtitle track is in the CPL");
+    // plan CFA4-DCPOMATIC-002 K3: the sound and the subtitles carry the requested language, not
+    // DCP-o-matic's en-US default
+    assert!(cpl.matches("<Language>hu-HU</Language>").count() >= 2, "{tag}: the sound and subtitle languages are hu-HU in the CPL");
     let profile = Profile::builtin("full-integrity").expect("full-integrity profile");
     let report = NativeValidator.validate(&ValidationRequest::new(&out.dcp, profile), &ValidationControl::new()).expect("validation runs");
     // Only the rule ids and messages of what failed: the full report carries the package's

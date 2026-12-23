@@ -6473,3 +6473,9 @@ export.summary	Low	తక్కువ
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 క్రెడిట్స్ ఫైల్ లేదా టెంప్లేట్‌ను CFA4 Qt ఎడిటర్ యొక్క క్రెడిట్స్ వర్క్‌స్పేస్‌లో తెరవండి
 	CFA4 credits file	CFA4 క్రెడిట్స్ ఫైల్
 	CFA4 credits template	CFA4 క్రెడిట్స్ టెంప్లేట్
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-maticకు ప్యాకేజీ భాష అవసరం: అది లేకపోతే ధ్వని ఆంగ్లం (en-US)గా గుర్తించబడుతుంది.
+	Required (RFC 5646 tag, e.g. hu-HU)	తప్పనిసరి (RFC 5646 ట్యాగ్, ఉదా. te-IN)
+	As the sound (RFC 5646 tag, e.g. en-US)	ధ్వని లాగానే (RFC 5646 ట్యాగ్, ఉదా. te-IN)
+	Sound language	ధ్వని భాష
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	ధ్వని భాషను ఎంచుకోండి: అది లేకపోతే DCP-o-matic ధ్వనిని ఆంగ్లం (en-US)గా గుర్తిస్తుంది.

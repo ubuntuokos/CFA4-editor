@@ -6513,3 +6513,9 @@ export.summary	Low	nizak
 	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otvori CFA4 datoteku ili šablon špice u radnom prostoru Špica CFA4 Qt uređivača
 	CFA4 credits file	CFA4 datoteka špice
 	CFA4 credits template	CFA4 šablon špice
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-maticu je potreban jezik paketa: bez njega bi zvuk bio označen kao engleski (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obavezno (oznaka RFC 5646, npr. sr-Latn-RS)
+	As the sound (RFC 5646 tag, e.g. en-US)	Kao zvuk (oznaka RFC 5646, npr. sr-Latn-RS)
+	Sound language	Jezik zvuka
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Izaberite jezik zvuka: bez njega bi DCP-o-matic označio zvuk kao engleski (en-US).

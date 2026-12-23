@@ -42,6 +42,7 @@ echo '{"id":1,"method":"engine.execute","params":{"command":"dcpomatic.status","
   "output": "/work/MyFilm-dcpomatic",
   "name": "My Film",
   "contentKind": "feature",
+  "audioLanguage": "hu-HU",
   "container": "flat",
   "resolution": "2k",
   "standard": "smpte"
@@ -51,6 +52,13 @@ echo '{"id":1,"method":"engine.execute","params":{"command":"dcpomatic.status","
 It returns `{"job": N}`; follow it with `jobs.list` and stop it with `jobs.cancel`. With `"wait": true` it
 returns `{"dcp": …, "filmDir": …, "bytes": …}` when done. The DCP is the folder inside `output` that holds the
 asset map; the rest of `output` is DCP-o-matic's film directory (settings and log).
+
+`audioLanguage` is required (an RFC 5646 tag): DCP-o-matic 2.18.51 has no language option on its command line
+and, left alone, marks the sound `en-US` and writes no subtitle language (plan CFA4-DCPOMATIC-002 K3, D5). CFA4
+writes it into the film's `metadata.xml` between `dcpomatic2_create` and `dcpomatic2_cli`: `AudioLanguage` and
+`NameLanguage` (the language of the CPL title, otherwise `en-US` too), and the `Language` of each subtitle.
+`subtitleLanguage` is optional and defaults to `audioLanguage`. A missing or malformed tag is refused before
+anything runs.
 
 Other parameters: `standard: "interop"`; `container`: `flat` (1.85), `scope` (2.39), `1.19`, `1.33`, `1.37`,
 `1.38`, `1.66`, `1.78` (DCP-o-matic 2.18.51 has no 1.90 container); `fps`; `audioChannels`;
@@ -117,7 +125,9 @@ DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): i
 - **File ▸ Export ▸ DCP with DCP-o-matic…** opens the Export window for the current sequence with the DCP format
   and the **DCP engine** row on DCP-o-matic (`export.dcpEngine`). The DCP-o-matic rows (DCP standard, Audio
   channels, Video bit rate, Encrypt) are ordinary rows of the window; the DCP rows DCP-o-matic does not use
-  (Stereoscopic 3D, immersive audio, the languages) are greyed, and the 1.90 container cannot be chosen. The
+  (Stereoscopic 3D, immersive audio, the subtitle font) are greyed, and the 1.90 container cannot be chosen. The
+  Package language and Subtitle language rows stay on and go to DCP-o-matic; without a package language the
+  Summary shows the problem (`export.resolve` answers `dcpomatic.languageMissing`) and nothing is queued. The
   Summary says that DCP-o-matic makes the DCP and how much disk space it needs. The export goes to the queue like
   any other: the engine renders an intermediate ProRes 4444 master (with its sound, and the first caption track
   as an SRT when subtitles are on) into a hidden working folder beside the output, DCP-o-matic makes the DCP from
@@ -128,7 +138,9 @@ DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): i
   (`masterBytes`, `dcpBytes`, `neededBytes`, `freeBytes`, `enough`). Too little space refuses the export before
   anything is queued, and again before it starts.
 - **Tools ▸ Video Tools ▸ Publish ▸ DCP with DCP-o-matic…** makes a DCP from any video file on the computer
-  (`dcpomatic.makeDcp`): a file chooser first, then the same rows. For 3D the left and the right eye are two files.
+  (`dcpomatic.makeDcp`): a file chooser first, then the same rows, with a required Sound language
+  (`publish.audioLanguage`) and an optional Subtitle language (`publish.subtitleLanguage`). For 3D the left and
+  the right eye are two files.
 - **Create KDM…** (in both menus) is a window in the shape of File ▸ Load KDM… over `dcpomatic.makeKdm`.
 - Every item is greyed while the DCP-o-matic CFA4 ships is missing or damaged, and its tooltip says why.
 

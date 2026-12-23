@@ -116,7 +116,7 @@ const METADATA_MAX: u64 = 16 << 20;
 /// The film directory's `metadata.xml`: a regular file of at most [`METADATA_MAX`] bytes. It is
 /// opened with `O_NONBLOCK`, so a FIFO put there (even between the check and the open) cannot
 /// block, and the opened file must be a regular file.
-fn read_metadata(film: &Path) -> Result<String, DcpomaticError> {
+pub(crate) fn read_metadata(film: &Path) -> Result<String, DcpomaticError> {
     use std::io::Read as _;
     use std::os::unix::fs::OpenOptionsExt as _;
     let path = film.join("metadata.xml");

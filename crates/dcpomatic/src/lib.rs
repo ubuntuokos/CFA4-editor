@@ -24,6 +24,7 @@
 //! and DCP-o-matic's own resizing, colour conversion and audio mapping (ADR 0011).
 
 mod kdm;
+mod metadata;
 mod process;
 mod request;
 
@@ -288,6 +289,9 @@ impl Dcpomatic {
         if !made.join("metadata.xml").is_file() {
             return Err(DcpomaticError::Engine(format!("{CREATE} finished but wrote no film directory at {}", film.display())));
         }
+        // the languages dcpomatic2_create has no option for (plan CFA4-DCPOMATIC-002 K3), still
+        // inside the private staging folder of an encrypted film
+        metadata::set_languages(&made, &plan.audio_language, plan.subtitle_language.as_deref())?;
         if stage.is_some() {
             use std::os::unix::fs::PermissionsExt as _;
             std::fs::set_permissions(&made, std::fs::Permissions::from_mode(0o700))?;
