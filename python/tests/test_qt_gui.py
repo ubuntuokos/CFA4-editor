@@ -12410,6 +12410,41 @@ def test_marketing_commands_ask_for_their_spreadsheet_and_report_results(app, tm
     assert result_status("file.save", {}) is None
 
 
+def test_batch_shots_asks_for_the_marker_kind_and_the_folder(app, tmp_path: Path, monkeypatch):
+    """File ▸ Export ▸ Batch Shots from Markers… (plan CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-2b)
+    asks which markers cut the shots, whether the queue starts, and the folder; the queued shots
+    are reported in the status bar."""
+    from cfa4_qt.dialogs import BatchShotsDialog, path_params
+    from cfa4_qt.main_window import result_status
+
+    cmd = Command("export.batchShots", "Batch Shots from Markers…", ["File", "Export"], "", '{"kind":str="all","exportPath":folder?}', True)
+    parent = QtWidgets.QWidget()
+    picked = []
+
+    def accept(self):
+        self.kind.setCurrentIndex(self.kind.findData("chapter"))
+        self.start.setChecked(True)
+        picked.append(self.objectName())
+        return QtWidgets.QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(BatchShotsDialog, "exec", accept)
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getExistingDirectory", lambda *_a, **_k: str(tmp_path))
+    assert path_params(cmd, parent, None) == {"kind": "chapter", "start": True, "exportPath": str(tmp_path)}
+    assert picked == ["batchShots"]
+    # what the caller already gave is kept and not asked again
+    given = {"kind": "comment", "start": False, "exportPath": "/x"}
+    assert path_params(cmd, parent, None, given) == given
+    # cancelling either step queues nothing
+    monkeypatch.setattr(BatchShotsDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
+    assert path_params(cmd, parent, None) == {"__cancel__": True}
+    monkeypatch.setattr(BatchShotsDialog, "exec", accept)
+    monkeypatch.setattr(QtWidgets.QFileDialog, "getExistingDirectory", lambda *_a, **_k: "")
+    assert path_params(cmd, parent, None) == {"__cancel__": True}
+
+    assert result_status("export.batchShots", {"shots": [{}, {}], "queued": [1, 2]}).startswith("2 exports queued")
+    assert result_status("export.batchShots", None) is None
+
+
 def test_status_bar_job_text_as_egui():
     from cfa4_qt.status_bar import job_text, running_job, tool_hint
 
