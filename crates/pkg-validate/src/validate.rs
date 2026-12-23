@@ -77,6 +77,7 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
     let mut out = Out { findings: Vec::new(), cap: req.limits.max_findings_per_rule.max(1), counts: BTreeMap::new() };
     let mut manifest_cache: Option<Result<Manifest, String>> = None;
     let mut qc_cache: Option<crate::qc::QcState> = None;
+    let mut meta_state: Option<crate::meta::MetaState> = None;
 
     for pr in &profile.rules {
         if control.cancel.load(Ordering::Relaxed) {
@@ -105,6 +106,11 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
             QC_PRESENT | QC_VALID | QC_BOUND | QC_VERDICT | VER_SCHEMA | VER_PROFILE => {
                 let st = qc_cache.get_or_insert_with(|| crate::qc::load(req, &w));
                 crate::qc::check(&pr.rule, req, &w, st, control, &mut |f| out.push(f));
+            }
+            META_PRESENT | META_MASTER | META_DURATION | META_RESOLUTION | META_FRAME_RATE | META_AUDIO | SUB_PRESENT | SUB_FORMAT | SUB_DURATION
+            | SUB_LANGUAGE => {
+                let st = meta_state.get_or_insert_with(|| crate::meta::load(req, &w));
+                crate::meta::check(&pr.rule, req, &w, st, control, &mut |f| out.push(f));
             }
             other => out.push(Finding::new(other, Status::Unchecked, "rule is not implemented by this validator")),
         }
