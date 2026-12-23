@@ -6415,3 +6415,7 @@ export.summary	Low	matala
 	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Salaa soittimille (CENC)
+	Key file (created if missing)	Avaintiedosto (luodaan, jos puuttuu)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Jokainen, jolla on avaintiedosto, voi toistaa videon; säilytä se turvallisesti. Ei lisenssipalvelinta, ei DRM:ää.
+	Choose a key file.	Valitse avaintiedosto.

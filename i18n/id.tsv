@@ -6421,3 +6421,7 @@
 	Export this LUT as a CLF, cube or 3DL file	Ekspor LUT ini sebagai berkas CLF, cube, atau 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Derau merah muda terbatas pita menurut SMPTE ST 2095-1, sekitar −21,5 dBFS RMS, ditulis sebagai berkas WAV 24-bit.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Enkripsi untuk pemutar (CENC)
+	Key file (created if missing)	Berkas kunci (dibuat jika belum ada)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Siapa pun yang memiliki berkas kunci dapat memutar video; simpan dengan aman. Tanpa server lisensi, tanpa DRM.
+	Choose a key file.	Pilih berkas kunci.

@@ -6647,3 +6647,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
 	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Titkosítás lejátszókhoz (CENC)
+	Key file (created if missing)	Kulcsfájl (hiányában létrejön)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	A kulcsfájl birtokában bárki lejátszhatja a videót; őrizze biztonságban. Nincs licencszerver, nincs DRM.
+	Choose a key file.	Válasszon kulcsfájlt.

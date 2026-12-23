@@ -6420,3 +6420,7 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Cifrar para reproductores (CENC)
+	Key file (created if missing)	Archivo de clave (se crea si falta)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Quien tenga el archivo de clave puede reproducir el vídeo; guárdelo bien. Sin servidor de licencias, sin DRM.
+	Choose a key file.	Elija un archivo de clave.

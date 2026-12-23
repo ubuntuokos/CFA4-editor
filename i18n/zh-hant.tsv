@@ -6412,3 +6412,7 @@ export.summary	Low	低
 	Export this LUT as a CLF, cube or 3DL file	將此 LUT 匯出為 CLF、cube 或 3DL 檔案
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	依 SMPTE ST 2095-1 產生的帶限粉紅雜訊，約 −21.5 dBFS RMS，寫入為 24 位元 WAV 檔案。
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	為播放器加密（CENC）
+	Key file (created if missing)	金鑰檔案（不存在則建立）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	任何擁有金鑰檔案的人都能播放這部影片，請妥善保管。沒有授權伺服器，沒有 DRM。
+	Choose a key file.	請選擇金鑰檔案。

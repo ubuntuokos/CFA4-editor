@@ -6411,3 +6411,7 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
 	Calibration noise written to {path}.	校准噪声已写入 {path}。
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	为播放器加密（CENC）
+	Key file (created if missing)	密钥文件（不存在则创建）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	任何拥有密钥文件的人都能播放该视频，请妥善保管。没有许可证服务器，没有 DRM。
+	Choose a key file.	请选择密钥文件。

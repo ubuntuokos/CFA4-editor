@@ -6413,3 +6413,7 @@ export.summary	Low	низак
 	Export this LUT as a CLF, cube or 3DL file	Извези овај LUT као CLF, cube или 3DL датотеку
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ружичасти шум ограниченог опсега према SMPTE ST 2095-1, око −21,5 dBFS RMS, уписан као 24-битна WAV датотека.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Шифруј за плејере (CENC)
+	Key file (created if missing)	Датотека са кључем (прави се ако недостаје)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Свако ко има датотеку са кључем може да пусти видео; чувајте је на сигурном. Без сервера лиценци, без DRM-а.
+	Choose a key file.	Изаберите датотеку са кључем.

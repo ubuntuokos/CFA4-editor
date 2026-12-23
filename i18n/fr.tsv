@@ -6418,3 +6418,7 @@
 	Export this LUT as a CLF, cube or 3DL file	Exporter cette LUT en fichier CLF, cube ou 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bruit rose à bande limitée selon SMPTE ST 2095-1, environ −21,5 dBFS RMS, écrit en fichier WAV 24 bits.
 	H.266 (VVC)	H.266 (VVC)
+	Encrypt for players (CENC)	Chiffrer pour les lecteurs (CENC)
+	Key file (created if missing)	Fichier de clé (créé s'il manque)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Quiconque possède le fichier de clé peut lire la vidéo ; conservez-le en lieu sûr. Pas de serveur de licences, pas de DRM.
+	Choose a key file.	Choisissez un fichier de clé.
