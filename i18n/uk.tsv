@@ -6330,6 +6330,15 @@
 	Tip	Порада
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} трикутників, маршрут {route}
 	{n} plans	{n} планів
+	Routes in use	Використовувані маршрути
+	Runs on	Виконується на
+	Then	Потім
+	No job has chosen a route yet.	Жодне завдання ще не обрало маршрут.
+	Compositing (preview and export)	Композитинг (перегляд і експорт)
+	H.264 export encoding	Кодування H.264 під час експорту
+	H.265 export encoding	Кодування H.265 під час експорту
+	not enough free memory	недостатньо вільної пам'яті
+	the backend does not take this job here	бекенд не бере це завдання тут
 	A note stays inside one section.	Нотатка лишається в межах одного розділу.
 	Acceptance change	Зміна критеріїв приймання
 	Accepted	Прийнято

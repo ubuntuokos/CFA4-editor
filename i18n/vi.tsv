@@ -6347,6 +6347,15 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+	Routes in use	Tuyến đang dùng
+	Runs on	Chạy trên
+	Then	Sau đó
+	No job has chosen a route yet.	Chưa có tác vụ nào chọn tuyến.
+	Compositing (preview and export)	Ghép lớp (xem trước và xuất)
+	H.264 export encoding	Mã hóa xuất H.264
+	H.265 export encoding	Mã hóa xuất H.265
+	not enough free memory	không đủ bộ nhớ trống
+	the backend does not take this job here	phần phụ trợ không nhận tác vụ này ở đây
 	A note stays inside one section.	Ghi chú nằm gọn trong một mục.
 	Acceptance change	Thay đổi tiêu chí chấp nhận
 	Accepted	Đã chấp nhận

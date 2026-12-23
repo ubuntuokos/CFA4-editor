@@ -6347,6 +6347,15 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+	Routes in use	Percorsi in uso
+	Runs on	Viene eseguito su
+	Then	Poi
+	No job has chosen a route yet.	Nessuna attività ha ancora scelto un percorso.
+	Compositing (preview and export)	Composizione (anteprima ed esportazione)
+	H.264 export encoding	Codifica H.264 dell'esportazione
+	H.265 export encoding	Codifica H.265 dell'esportazione
+	not enough free memory	memoria libera insufficiente
+	the backend does not take this job here	il backend non accetta questa attività qui
 	A note stays inside one section.	Una nota resta all'interno di una sezione.
 	Acceptance change	Modifica dei criteri di accettazione
 	Accepted	Accettato

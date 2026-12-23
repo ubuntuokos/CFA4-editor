@@ -6356,6 +6356,15 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	Routes in use	使用中のルート
+	Runs on	実行先
+	Then	次に
+	No job has chosen a route yet.	まだルートを選んだタスクはありません。
+	Compositing (preview and export)	合成（プレビューと書き出し）
+	H.264 export encoding	H.264 書き出しエンコード
+	H.265 export encoding	H.265 書き出しエンコード
+	not enough free memory	空きメモリが足りません
+	the backend does not take this job here	このバックエンドはここではこの処理を引き受けません
 	A note stays inside one section.	メモは1つのセクション内に収まります。
 	Acceptance change	受け入れ条件の変更
 	Accepted	承認済み

@@ -6209,7 +6209,6 @@
 	Run on a volume…	Auf Volumen anwenden…
 	This machine trusts this source.	Dieser Rechner vertraut dieser Quelle.
 	This machine does not trust this source yet: it cannot be run here.	Dieser Rechner vertraut dieser Quelle noch nicht: Sie kann hier nicht ausgeführt werden.
-# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	Box-Unschärfe
 	Blur Radius	Unschärferadius
 	Iterations	Iterationen
@@ -6355,6 +6354,15 @@
 	Tip	Tipp
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} Dreiecke, Route {route}
 	{n} plans	{n} Pläne
+	Routes in use	Verwendete Routen
+	Runs on	Läuft auf
+	Then	Danach
+	No job has chosen a route yet.	Noch keine Aufgabe hat eine Route gewählt.
+	Compositing (preview and export)	Compositing (Vorschau und Export)
+	H.264 export encoding	H.264-Exportkodierung
+	H.265 export encoding	H.265-Exportkodierung
+	not enough free memory	nicht genug freier Speicher
+	the backend does not take this job here	das Backend übernimmt diese Aufgabe hier nicht
 	A note stays inside one section.	Eine Notiz bleibt innerhalb eines Abschnitts.
 	Acceptance change	Änderung der Abnahmekriterien
 	Accepted	Angenommen

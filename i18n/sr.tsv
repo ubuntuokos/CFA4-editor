@@ -6347,6 +6347,15 @@ export.summary	Low	низак
 	Tip	Савет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} троуглова, путања {route}
 	{n} plans	{n} планова
+	Routes in use	Путање у употреби
+	Runs on	Извршава се на
+	Then	Затим
+	No job has chosen a route yet.	Ниједан задатак још није изабрао путању.
+	Compositing (preview and export)	Композиција (преглед и извоз)
+	H.264 export encoding	H.264 кодирање извоза
+	H.265 export encoding	H.265 кодирање извоза
+	not enough free memory	нема довољно слободне меморије
+	the backend does not take this job here	позадински модул не преузима овај задатак овде
 	A note stays inside one section.	Белешка остаје унутар једног одељка.
 	Acceptance change	Промена критеријума прихватања
 	Accepted	Прихваћено

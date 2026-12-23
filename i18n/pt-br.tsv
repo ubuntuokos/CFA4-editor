@@ -6357,6 +6357,15 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Routes in use	Rotas em uso
+	Runs on	Executa em
+	Then	Depois
+	No job has chosen a route yet.	Nenhuma tarefa escolheu uma rota ainda.
+	Compositing (preview and export)	Composição (pré-visualização e exportação)
+	H.264 export encoding	Codificação H.264 da exportação
+	H.265 export encoding	Codificação H.265 da exportação
+	not enough free memory	memória livre insuficiente
+	the backend does not take this job here	o backend não aceita esta tarefa aqui
 	A note stays inside one section.	Uma nota fica dentro de uma seção.
 	Acceptance change	Mudança nos critérios de aceitação
 	Accepted	Aceito

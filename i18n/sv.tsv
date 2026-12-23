@@ -6349,6 +6349,15 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Routes in use	Använda vägar
+	Runs on	Körs på
+	Then	Sedan
+	No job has chosen a route yet.	Ingen uppgift har valt en väg ännu.
+	Compositing (preview and export)	Sammansättning (förhandsvisning och export)
+	H.264 export encoding	H.264-exportkodning
+	H.265 export encoding	H.265-exportkodning
+	not enough free memory	inte tillräckligt med ledigt minne
+	the backend does not take this job here	backend tar inte den här uppgiften här
 	A note stays inside one section.	En anteckning stannar inom ett avsnitt.
 	Acceptance change	Ändrat acceptanskriterium
 	Accepted	Godkänd

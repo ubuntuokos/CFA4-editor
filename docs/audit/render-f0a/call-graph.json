@@ -12923,6 +12923,21 @@
    "to": "cfa4-export"
   },
   {
+   "from": "cfa4-engine/route_cmd.rs",
+   "item": "Device",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/route_cmd.rs",
+   "item": "DeviceId",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/route_cmd.rs",
+   "item": "report",
+   "to": "cfa4-route"
+  },
+  {
    "from": "cfa4-engine/scene3d.rs",
    "item": "Project",
    "to": "cfa4-project"

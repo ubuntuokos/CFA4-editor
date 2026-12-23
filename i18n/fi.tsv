@@ -6349,6 +6349,15 @@ export.summary	Low	matala
 	Tip	Vinkki
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} kolmiota, reitti {route}
 	{n} plans	{n} suunnitelmaa
+	Routes in use	Käytössä olevat reitit
+	Runs on	Suoritetaan laitteella
+	Then	Sitten
+	No job has chosen a route yet.	Mikään tehtävä ei ole vielä valinnut reittiä.
+	Compositing (preview and export)	Yhdistäminen (esikatselu ja vienti)
+	H.264 export encoding	H.264-viennin koodaus
+	H.265 export encoding	H.265-viennin koodaus
+	not enough free memory	vapaata muistia ei ole tarpeeksi
+	the backend does not take this job here	taustaosa ei ota tätä tehtävää tässä
 	A note stays inside one section.	Merkintä pysyy yhden osion sisällä.
 	Acceptance change	Hyväksymisehtojen muutos
 	Accepted	Hyväksytty
