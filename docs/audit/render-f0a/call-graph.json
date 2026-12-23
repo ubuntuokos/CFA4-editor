@@ -1628,6 +1628,41 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "transfer/device.rs",
+   "name": "TransferDevice"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-gpu",
+   "kind": "trait",
+   "module": "transfer/mod.rs",
+   "name": "GpuTransfer"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-gpu",
+   "kind": "enum",
+   "module": "transfer/mod.rs",
+   "name": "TransferError"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "transfer/mod.rs",
+   "name": "TransferReport"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "transfer/mod.rs",
+   "name": "TransferRequest"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "lib.rs",
@@ -5396,6 +5431,27 @@
    "class": "other",
    "crate": "cfa4-gpu",
    "kind": "struct",
+   "module": "transfer/device.rs",
+   "name": "DeviceIdent"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "transfer/mod.rs",
+   "name": "Control"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "transfer/staging.rs",
+   "name": "HostStaging"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
    "module": "viewport3d.rs",
    "name": "Viewport3d"
   },
@@ -8939,6 +8995,16 @@
    "from": "cfa4-cli/ff_cmd.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/gpu_transfer.rs",
+   "item": "export_renderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_transfer.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
   },
   {
    "from": "cfa4-cli/main.rs",

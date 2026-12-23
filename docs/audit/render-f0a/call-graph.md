@@ -124,6 +124,7 @@ graph LR
 | `cfa4-cli/engine_log.rs` | `cfa4-engine` | `settings` |
 | `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
 | `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render`, `security` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
@@ -1030,7 +1031,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 876 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 879 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1198,7 +1199,7 @@ A többi 876 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (20)
+### Szín (25)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1219,6 +1220,11 @@ A többi 876 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `surface_feedback.rs` | enum | `TallyColor` |
 | `cfa4-export` | `lib.rs` | struct | `ColorSignal` |
 | `cfa4-gpu` | `lut.rs` | struct | `GpuLut` |
+| `cfa4-gpu` | `transfer/device.rs` | struct | `TransferDevice` |
+| `cfa4-gpu` | `transfer/mod.rs` | trait | `GpuTransfer` |
+| `cfa4-gpu` | `transfer/mod.rs` | enum | `TransferError` |
+| `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferReport` |
+| `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferRequest` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
