@@ -579,16 +579,16 @@ impl SingleRun {
         let source = copy_source(&src);
         let other = |e: SmartCutError| EngineError::Other(e.to_string());
         let mut log: Vec<Value> = Vec::new();
-        let mut stage = |name: &str, started: std::time::Instant| log.push(json!({"stage": name, "ms": started.elapsed().as_millis() as u64}));
+        let mut stage = |name: &str, started: web_time::Instant| log.push(json!({"stage": name, "ms": started.elapsed().as_millis() as u64}));
         let check = || if cancel.cancelled() { Err(EngineError::Other(CANCELLED.into())) } else { Ok(()) };
         check()?;
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         let (bytes, report) = if reencodes {
             let (out, report) = execute_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, Cursor::new(Vec::new())).map_err(other)?;
             let bytes = out.into_inner();
             stage("video", t);
             check()?;
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             let verified = verify_mp4_boundary_reencode(&plan.plan, stream, &source, &encoding, bytes.as_slice()).map_err(other)?;
             if (verified.samples, verified.copied, verified.reencoded) != (report.samples, report.copied, report.reencoded) {
                 return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
@@ -601,7 +601,7 @@ impl SingleRun {
             let bytes = out.into_inner();
             stage("video", t);
             check()?;
-            let t = std::time::Instant::now();
+            let t = web_time::Instant::now();
             let verified = verify_mp4_copy(&plan.plan, stream, &source, bytes.as_slice()).map_err(other)?;
             if verified != report {
                 return Err(EngineError::Other("Smart Cut verification read back another file than was written".into()));
@@ -614,7 +614,7 @@ impl SingleRun {
         let mut audio_reports = Vec::new();
         let bytes = match &audio {
             Some((interval, a)) if !a.tracks.is_empty() => {
-                let t = std::time::Instant::now();
+                let t = web_time::Instant::now();
                 let brand = if plan.plan.output_container == Container::Mov { Brand::Mov } else { Brand::Mp4 };
                 let with_audio = mux_with_audio(&bytes, &src.file, &*src.bytes, a, *interval, brand).map_err(other)?;
                 audio_reports = verify_audio_copy(&with_audio, &bytes, &src.file, &*src.bytes, a, *interval).map_err(other)?;
@@ -632,7 +632,7 @@ impl SingleRun {
         };
         // the last check: after the write the file is there, so a cancel later than this is too late
         check()?;
-        let t = std::time::Instant::now();
+        let t = web_time::Instant::now();
         services.write_file(&output, &bytes).map_err(|e| EngineError::Other(format!("{output}: {e}")))?;
         stage("write", t);
         let summary = summary(&plan);
