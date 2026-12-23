@@ -321,6 +321,8 @@ mod tests {
             driver: "nvidia".into(),
             vram_total_bytes: Some(vram * GIB),
             drives_display: Some(display),
+            pci: None,
+            pci_id: None,
         };
         Snapshot {
             nominal: Nominal {

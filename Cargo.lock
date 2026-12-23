@@ -2953,6 +2953,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-render",
  "cfa4-route",
+ "cfa4-tasks",
  "cfa4-testkit",
  "cfa4-time",
  "libloading 0.9.1",

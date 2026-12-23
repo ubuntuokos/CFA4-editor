@@ -31,6 +31,20 @@ pub struct GpuNominal {
     pub vram_total_bytes: Option<u64>,
     /// A GPU that drives a display is left out of AI and other heavy work by default (ADR-0008).
     pub drives_display: Option<bool>,
+    /// PCI address (`0000:07:00.0`); `None` when unreadable.
+    #[serde(default)]
+    pub pci: Option<String>,
+    /// PCI vendor and device id (`10de:24b0`); `None` when unreadable.
+    #[serde(default)]
+    pub pci_id: Option<String>,
+}
+
+impl GpuNominal {
+    /// The key the user's per-card AI setting is saved under: PCI address and device id together,
+    /// never the render node, so another card in the slot starts as "not set".
+    pub fn ai_key(&self) -> Option<String> {
+        Some(format!("{}/{}", self.pci.as_deref()?, self.pci_id.as_deref()?))
+    }
 }
 
 /// One GPU, current part.
@@ -194,6 +208,12 @@ fn gpu_nodes(root: &Path, inventory: &Inventory) -> Vec<String> {
         .collect()
 }
 
+/// The PCI vendor id of the card behind a render node (`device/vendor`, `0x10de`).
+fn pci_vendor_id(root: &Path, node: &str) -> Option<u16> {
+    let text = system::read_text(&root.join("sys/class/drm").join(node).join("device/vendor"))?;
+    u16::from_str_radix(text.trim().strip_prefix("0x")?, 16).ok()
+}
+
 fn sample_from(root: &Path, inventory: &Inventory, nodes: &[String], gpu_memory: &[GpuMemory], gpu_notes: Vec<String>) -> Snapshot {
     let mut notes = inventory.notes().to_vec();
     notes.extend(gpu_notes);
@@ -221,6 +241,8 @@ fn sample_from(root: &Path, inventory: &Inventory, nodes: &[String], gpu_memory:
             driver: device.driver.clone().unwrap_or_default(),
             vram_total_bytes: mem.and_then(|m| m.vram_total_bytes),
             drives_display: mem.and_then(|m| m.drives_display),
+            pci: crate::gpumem::node_pci_address_root(root, node).map(|a| a.to_string()),
+            pci_id: device.pci_device.and_then(|d| pci_vendor_id(root, node).map(|v| format!("{v:04x}:{d:04x}"))),
         });
         gpus_current.push(GpuCurrent {
             node: node.clone(),
@@ -403,6 +425,8 @@ mod tests {
                     driver: "nvidia".into(),
                     vram_total_bytes: None,
                     drives_display: None,
+                    pci: None,
+                    pci_id: None,
                 }],
                 ..Nominal::default()
             },

@@ -1943,7 +1943,8 @@ fn build() -> Vec<CommandSpec> {
                     n.reset_category(c).map_err(|e| bad("prefs.reset", e))?;
                     n
                 }
-                None => Default::default(),
+                // the per-card AI switches are the person's decision: a reset keeps them
+                None => crate::autosave::Preferences { hardware: s.prefs.hardware.clone(), ..Default::default() },
             };
             s.set_prefs(next).map_err(|e| EngineError::Other(format!("saving preferences: {e}")))?;
             Ok(s.prefs.to_value())

@@ -61,6 +61,7 @@ pub mod gesture_runtime;
 pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hardware_prefs;
 pub mod hte;
 pub mod ingest;
 mod inspect_filter;
@@ -882,6 +883,7 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -969,6 +971,7 @@ impl Session {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
         self.prefs = p;
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
@@ -1027,8 +1030,9 @@ impl Session {
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        // the per-card AI switch is one too (CFA4-ADAPTIVE-CAPABILITY-001 §8)
         if id == "prefs.set"
-            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+            && let Some(key) = crate::external_prefs::switch_key_in(&params).or_else(|| crate::hardware_prefs::switch_key_in(&params))
         {
             let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());

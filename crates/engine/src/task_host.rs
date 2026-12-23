@@ -474,6 +474,25 @@ impl TaskHost {
         self.settings = settings;
         self.sampled = None;
     }
+
+    /// Read the machine with `sampler` from now on (the application installs one that also reads
+    /// NVIDIA's VRAM, which lives above this layer).
+    pub fn set_sampler(&mut self, sampler: Sampler) {
+        self.sampler = sampler;
+        self.sampled = None;
+    }
+
+    /// The user's per-card AI switches (`hardware.aiGpus`). Running tasks keep their reservation;
+    /// new ones are planned with the new switches.
+    pub fn set_ai_gpus(&mut self, ai_gpus: &std::collections::BTreeMap<String, bool>) {
+        if self.settings.ai_gpus != *ai_gpus {
+            self.set_settings(BudgetSettings { ai_gpus: ai_gpus.clone(), ..self.settings.clone() });
+        }
+    }
+
+    pub fn settings(&self) -> &BudgetSettings {
+        &self.settings
+    }
 }
 
 #[cfg(test)]
