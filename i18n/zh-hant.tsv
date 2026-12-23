@@ -6412,3 +6412,11 @@ export.summary	Low	低
 	Export this LUT as a CLF, cube or 3DL file	將此 LUT 匯出為 CLF、cube 或 3DL 檔案
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	依 SMPTE ST 2095-1 產生的帶限粉紅雜訊，約 −21.5 dBFS RMS，寫入為 24 位元 WAV 檔案。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	裝置選擇
+	Preview and compositing	預覽與合成
+	CPU only	僅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允許特定廠商的後端（如 NVIDIA 解碼器）
+	Reset to Automatic	還原為自動
+	A change applies after CFA4 restarts.	變更將在重新啟動 CFA4 後生效。
+	The saved choices cannot be used: {warning}	已儲存的選擇無法使用：{warning}
+	The choice was not saved: {error}	未能儲存該選擇：{error}

@@ -6416,3 +6416,11 @@ export.summary	Low	žema
 	Export this LUT as a CLF, cube or 3DL file	Eksportuoti šį LUT kaip CLF, cube arba 3DL failą
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Juostos ribojamas rožinis triukšmas pagal SMPTE ST 2095-1, apie −21,5 dBFS RMS, įrašytas kaip 24 bitų WAV failas.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Įrenginio pasirinkimas
+	Preview and compositing	Peržiūra ir kompozicija
+	CPU only	Tik CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Leisti gamintojui būdingus užnugarius (pvz., NVIDIA dekoderį)
+	Reset to Automatic	Atkurti į Automatinis
+	A change applies after CFA4 restarts.	Pakeitimas įsigalioja iš naujo paleidus CFA4.
+	The saved choices cannot be used: {warning}	Išsaugotų pasirinkimų naudoti negalima: {warning}
+	The choice was not saved: {error}	Pasirinkimas neišsaugotas: {error}

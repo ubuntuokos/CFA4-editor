@@ -6420,3 +6420,11 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Elección de dispositivo
+	Preview and compositing	Vista previa y composición
+	CPU only	Solo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Permitir backends específicos del fabricante (como el decodificador de NVIDIA)
+	Reset to Automatic	Restablecer a Automático
+	A change applies after CFA4 restarts.	Un cambio se aplica al reiniciar CFA4.
+	The saved choices cannot be used: {warning}	No se pueden usar las opciones guardadas: {warning}
+	The choice was not saved: {error}	No se guardó la elección: {error}

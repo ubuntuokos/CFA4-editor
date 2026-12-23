@@ -6411,3 +6411,11 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
 	Calibration noise written to {path}.	校准噪声已写入 {path}。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	设备选择
+	Preview and compositing	预览与合成
+	CPU only	仅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允许特定厂商的后端（如 NVIDIA 解码器）
+	Reset to Automatic	恢复为自动
+	A change applies after CFA4 restarts.	更改将在重启 CFA4 后生效。
+	The saved choices cannot be used: {warning}	已保存的选择无法使用：{warning}
+	The choice was not saved: {error}	未能保存该选择：{error}
