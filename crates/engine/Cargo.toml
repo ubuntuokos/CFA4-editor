@@ -103,6 +103,7 @@ base64 = { workspace = true }
 cfa4-testkit = { workspace = true }
 cfa4-h264enc = { workspace = true }
 cfa4-hevc = { workspace = true }
+cfa4-av1 = { workspace = true }
 cfa4-mpeg2v = { workspace = true }
 cfa4-dnx = { workspace = true }
 cfa4-dng = { workspace = true, features = ["writer"] }
