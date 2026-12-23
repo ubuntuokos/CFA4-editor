@@ -6632,3 +6632,5 @@
 	Audio Quality	Qualidade de áudio
 	Delivery Preflight	Verificação antes da entrega
 	The details of a finding are shown in English.	Os detalhes de um achado são exibidos em inglês.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Cada valor de Language é uma etiqueta de idioma bem formada (RFC 5646)

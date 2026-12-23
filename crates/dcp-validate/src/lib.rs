@@ -19,6 +19,7 @@ mod audio;
 mod aux;
 mod codestream;
 mod integrity;
+mod language;
 mod media;
 mod naming;
 mod native;

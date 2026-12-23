@@ -6625,3 +6625,5 @@ export.summary	Low	დაბალი
 	Audio Quality	აუდიოს ხარისხი
 	Delivery Preflight	შემოწმება მიწოდებამდე
 	The details of a finding are shown in English.	დასკვნის დეტალები ინგლისურად ჩანს.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	ყოველი Language მნიშვნელობა სწორად აგებული ენის ტეგია (RFC 5646)

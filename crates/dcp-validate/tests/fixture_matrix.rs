@@ -329,3 +329,33 @@ fn an_unlisted_packing_list_or_composition_is_a_warning_not_a_failure() {
     );
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn a_wrong_language_tag_is_one_warning_from_the_syntax_rule_and_nothing_else() {
+    // DCP.LANG.001 (DCP-29): the exported package has no wrong language field; one broken
+    // field is a warning of this rule only, and a run with the profile version before the rule
+    // does not report it
+    let d = copy("language");
+    let ok = validate(&d);
+    let lang = |r: &ValidationReport| r.findings.iter().filter(|f| f.rule == "DCP.LANG.001").map(|f| f.status).collect::<Vec<_>>();
+    assert_eq!(lang(&ok), vec![Status::Pass], "{:?}", ok.findings.iter().filter(|f| f.rule == "DCP.LANG.001").collect::<Vec<_>>());
+    let cpl = file(&d, "cpl_");
+    // the exported composition names no language: give its sound asset a wrong one
+    edit(&cpl, |s| {
+        let at = s.find("</MainSound>").expect("the exported composition has a main sound asset");
+        format!("{}<Language>en_US</Language>{}", &s[..at], &s[at..])
+    });
+    let r = validate(&d);
+    let warned: Vec<_> = r.findings.iter().filter(|f| f.rule == "DCP.LANG.001" && f.status == Status::Warning).collect();
+    assert_eq!(warned.len(), 1, "{warned:?}");
+    assert!(warned[0].evidence.as_deref().is_some_and(|e| e.contains("en_US") && e.contains("IANA")));
+    // the other rules that fail or warn are the same as before: the PKL hash of the edited CPL
+    // is the only knock-on, and it is DCP.PKL.004's
+    let others: Vec<&str> = r.findings.iter().filter(|f| f.status == Status::Warning && f.rule != "DCP.LANG.001").map(|f| f.rule.as_str()).collect();
+    let before_others: Vec<&str> = ok.findings.iter().filter(|f| f.status == Status::Warning && f.rule != "DCP.LANG.001").map(|f| f.rule.as_str()).collect();
+    assert_eq!(others, before_others);
+    let old = ValidationRequest::new(&d, Profile::builtin_version(PROFILE, 4).unwrap());
+    let old = NativeValidator.validate(&old, &ValidationControl::new()).unwrap();
+    assert!(old.findings.iter().all(|f| f.rule != "DCP.LANG.001"));
+    let _ = std::fs::remove_dir_all(&d);
+}

@@ -6624,3 +6624,5 @@ export.summary	Low	låg
 	Audio Quality	Ljudkvalitet
 	Delivery Preflight	Kontroll före leverans
 	The details of a finding are shown in English.	Detaljerna i ett fynd visas på engelska.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Varje Language-värde är en välformad språktagg (RFC 5646)

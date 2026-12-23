@@ -6623,3 +6623,5 @@ export.summary	Low	düşük
 	Audio Quality	Ses kalitesi
 	Delivery Preflight	Teslim öncesi denetim
 	The details of a finding are shown in English.	Bir bulgunun ayrıntıları İngilizce gösterilir.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Her Language değeri, doğru biçimlendirilmiş bir dil etiketidir (RFC 5646)

@@ -6631,3 +6631,5 @@
 	Audio Quality	音声品質
 	Delivery Preflight	納品前チェック
 	The details of a finding are shown in English.	検出事項の詳細は英語で表示されます。
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	すべての Language の値は正しい形式の言語タグである (RFC 5646)

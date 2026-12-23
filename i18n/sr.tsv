@@ -6622,3 +6622,5 @@ export.summary	Low	низак
 	Audio Quality	Квалитет звука
 	Delivery Preflight	Провера пре испоруке
 	The details of a finding are shown in English.	Детаљи налаза приказују се на енглеском.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Свака вредност Language је исправно састављена ознака језика (RFC 5646)

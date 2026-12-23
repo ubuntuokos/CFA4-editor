@@ -6624,3 +6624,5 @@ export.summary	Low	χαμηλή
 	Audio Quality	Ποιότητα ήχου
 	Delivery Preflight	Έλεγχος πριν την παράδοση
 	The details of a finding are shown in English.	Οι λεπτομέρειες ενός ευρήματος εμφανίζονται στα αγγλικά.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Κάθε τιμή Language είναι σωστά διαμορφωμένη ετικέτα γλώσσας (RFC 5646)

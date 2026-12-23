@@ -6622,3 +6622,5 @@ export.summary	Low	thấp
 	Audio Quality	Chất lượng âm thanh
 	Delivery Preflight	Kiểm tra trước khi bàn giao
 	The details of a finding are shown in English.	Chi tiết của một phát hiện được hiển thị bằng tiếng Anh.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Mọi giá trị Language đều là thẻ ngôn ngữ đúng dạng (RFC 5646)
