@@ -1355,6 +1355,7 @@ dependencies = [
  "cfa4-project",
  "cfa4-speech",
  "cfa4-time",
+ "serde",
  "serde_json",
  "tempfile",
 ]
