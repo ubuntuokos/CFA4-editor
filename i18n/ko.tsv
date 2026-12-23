@@ -6632,3 +6632,11 @@
 	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1을 명시하고 유효한 MainSoundConfiguration을 제공합니다(RDD 52 8.6절, ST 429-16)
 	Cloner…	복제기…
+	Device choice	장치 선택
+	Preview and compositing	미리보기 및 합성
+	CPU only	CPU만
+	Allow vendor-specific backends (such as NVIDIA's decoder)	벤더 전용 백엔드 허용(예: NVIDIA 디코더)
+	Reset to Automatic	자동으로 되돌리기
+	A change applies after CFA4 restarts.	변경 사항은 CFA4를 다시 시작한 후 적용됩니다.
+	The saved choices cannot be used: {warning}	저장된 선택을 사용할 수 없습니다: {warning}
+	The choice was not saved: {error}	선택을 저장하지 못했습니다: {error}

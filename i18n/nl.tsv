@@ -6638,3 +6638,11 @@ export.summary	Low	laag
 	The driver catalog could not be read.	De stuurprogrammacatalogus kon niet worden gelezen.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset noemt het DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 en geeft een geldige MainSoundConfiguration (RDD 52, sectie 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Device choice	Apparaatkeuze
+	Preview and compositing	Voorbeeld en compositing
+	CPU only	Alleen CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Fabrikantspecifieke backends toestaan (zoals de NVIDIA-decoder)
+	Reset to Automatic	Terugzetten naar Automatisch
+	A change applies after CFA4 restarts.	Een wijziging geldt na het herstarten van CFA4.
+	The saved choices cannot be used: {warning}	De opgeslagen keuzes zijn onbruikbaar: {warning}
+	The choice was not saved: {error}	De keuze is niet opgeslagen: {error}

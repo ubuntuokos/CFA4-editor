@@ -6638,3 +6638,11 @@ export.summary	Low	thấp
 	The driver catalog could not be read.	Không thể đọc danh mục trình điều khiển.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nêu DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 và cung cấp MainSoundConfiguration hợp lệ (RDD 52, mục 8.6, ST 429-16)
 	Cloner…	Bộ nhân bản…
+	Device choice	Lựa chọn thiết bị
+	Preview and compositing	Xem trước và ghép lớp
+	CPU only	Chỉ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Cho phép phần phụ trợ riêng của nhà sản xuất (như bộ giải mã NVIDIA)
+	Reset to Automatic	Đặt lại về Tự động
+	A change applies after CFA4 restarts.	Thay đổi có hiệu lực sau khi khởi động lại CFA4.
+	The saved choices cannot be used: {warning}	Không thể dùng các lựa chọn đã lưu: {warning}
+	The choice was not saved: {error}	Chưa lưu được lựa chọn: {error}

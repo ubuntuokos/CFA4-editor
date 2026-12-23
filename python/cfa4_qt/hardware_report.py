@@ -202,6 +202,50 @@ class LiveRoute:
             routes.append(LiveRoute(c["task"], first[0], first[1], tuple(f"{b}@{d}" for b, d in hops[1:]), declined))
         return tuple(sorted(routes, key=lambda r: r.task))
 
+
+# cfa4_route::Family the user chooses a device for (``route.preferences``)
+CHOICE_TITLES = {
+    "display": N_("Preview and compositing"),
+    "codec_decode": N_("Video decoding"),
+}
+MAX_CHOICE_DEVICES = 64
+
+
+@dataclass(frozen=True)
+class FamilyChoice:
+    """One family's saved choice (``auto``, ``cpu`` or a device id) and the one in force since start."""
+
+    family: str
+    preference: str
+    applied: str | None
+
+
+@dataclass(frozen=True)
+class RouteChoices:
+    """``route.preferences``: the device choices saved in the user's file against the ones in force."""
+
+    families: tuple[FamilyChoice, ...]
+    allow_vendor_locked: bool
+    devices: tuple[tuple[str, str], ...]  # (id, name) of the GPUs a family may be pointed at
+    restart_required: bool
+    warning: str
+
+    @staticmethod
+    def parse(raw: Any) -> RouteChoices | None:
+        """The answer of ``route.preferences``; ``None`` when it is not one (an older engine)."""
+        if not isinstance(raw, dict) or not isinstance(raw.get("families"), list):
+            return None
+        families = tuple(
+            FamilyChoice(_str(f.get("family")), _str(f.get("preference"), "auto"), f["applied"] if isinstance(f.get("applied"), str) else None)
+            for f in raw["families"] if isinstance(f, dict) and _str(f.get("family")) in CHOICE_TITLES
+        )
+        devices = tuple(
+            (_str(d.get("id")), _str(d.get("name")) or _str(d.get("id")))
+            for d in (raw.get("devices") or [])[:MAX_CHOICE_DEVICES]
+            if isinstance(d, dict) and d.get("kind") == "gpu" and _str(d.get("id"))
+        ) if isinstance(raw.get("devices"), list) else ()
+        return RouteChoices(families, raw.get("allowVendorLocked") is not False, devices, raw.get("restartRequired") is True, _str(raw.get("warning")))
+
 AMD_AVAILABILITY = frozenset({"gpu_experimental", "cpu_only", "unavailable"})
 
 

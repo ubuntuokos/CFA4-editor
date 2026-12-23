@@ -6646,3 +6646,11 @@
 	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset menyebut DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 dan memberi MainSoundConfiguration yang valid (RDD 52 bagian 8.6, ST 429-16)
 	Cloner…	Pengkloning…
+	Device choice	Pilihan perangkat
+	Preview and compositing	Pratinjau dan kompositing
+	CPU only	Hanya CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Izinkan backend khusus vendor (seperti dekoder NVIDIA)
+	Reset to Automatic	Setel ulang ke Otomatis
+	A change applies after CFA4 restarts.	Perubahan berlaku setelah CFA4 dimulai ulang.
+	The saved choices cannot be used: {warning}	Pilihan tersimpan tidak dapat digunakan: {warning}
+	The choice was not saved: {error}	Pilihan tidak disimpan: {error}

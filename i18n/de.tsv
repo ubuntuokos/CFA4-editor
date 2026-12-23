@@ -6645,3 +6645,11 @@
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Eine Recherche-Liste, keine Unterstützungsliste. CFA4 installiert keinen Treiber: Behalten Sie den Treiber, den Ihr System bereits verwendet.
 	The driver catalog could not be read.	Der Treiberkatalog konnte nicht gelesen werden.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Das CompositionMetadataAsset nennt das DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 und enthält eine gültige MainSoundConfiguration (RDD 52, Abschnitt 8.6, ST 429-16)
+	Device choice	Gerätewahl
+	Preview and compositing	Vorschau und Compositing
+	CPU only	Nur CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Herstellerspezifische Backends zulassen (z. B. den NVIDIA-Decoder)
+	Reset to Automatic	Auf Automatisch zurücksetzen
+	A change applies after CFA4 restarts.	Eine Änderung gilt nach einem Neustart von CFA4.
+	The saved choices cannot be used: {warning}	Die gespeicherten Einstellungen sind nicht verwendbar: {warning}
+	The choice was not saved: {error}	Die Auswahl wurde nicht gespeichert: {error}

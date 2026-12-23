@@ -6638,3 +6638,11 @@ export.summary	Low	niska
 	The driver catalog could not be read.	Nie udało się odczytać katalogu sterowników.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset wskazuje DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 i podaje prawidłową MainSoundConfiguration (RDD 52, sekcja 8.6, ST 429-16)
 	Cloner…	Klonator…
+	Device choice	Wybór urządzenia
+	Preview and compositing	Podgląd i kompozycja
+	CPU only	Tylko CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Zezwalaj na backendy konkretnego producenta (np. dekoder NVIDIA)
+	Reset to Automatic	Przywróć Automatycznie
+	A change applies after CFA4 restarts.	Zmiana zacznie obowiązywać po ponownym uruchomieniu CFA4.
+	The saved choices cannot be used: {warning}	Zapisanych ustawień nie można użyć: {warning}
+	The choice was not saved: {error}	Nie zapisano wyboru: {error}

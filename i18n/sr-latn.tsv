@@ -6640,3 +6640,11 @@ export.summary	Low	nizak
 	The driver catalog could not be read.	Katalog drajvera nije moguće pročitati.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navodi DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 i daje važeću MainSoundConfiguration (RDD 52, odeljak 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Device choice	Izbor uređaja
+	Preview and compositing	Pregled i kompozicija
+	CPU only	Samo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Dozvoli pozadinske module određenog proizvođača (kao NVIDIA dekoder)
+	Reset to Automatic	Vrati na Automatski
+	A change applies after CFA4 restarts.	Promena važi nakon ponovnog pokretanja CFA4.
+	The saved choices cannot be used: {warning}	Sačuvani izbori se ne mogu koristiti: {warning}
+	The choice was not saved: {error}	Izbor nije sačuvan: {error}

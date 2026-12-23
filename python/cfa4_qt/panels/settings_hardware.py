@@ -22,6 +22,9 @@ from typing import Any
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QCheckBox,
+    QComboBox,
+    QHBoxLayout,
     QHeaderView,
     QLabel,
     QPushButton,
@@ -32,7 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
-from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
+from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, pci_name
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
@@ -211,6 +214,9 @@ class HardwarePages:
         self.codecs_error = ""
         # the routes the running engine chose (perf.stats), None until they arrive
         self.live: tuple[LiveRoute, ...] | None = None
+        # the device choices saved for the next start (route.preferences), None for an engine without them
+        self.choices: RouteChoices | None = None
+        self.choice_error = ""
         self._asked: set[str] = set()
         # the device chosen on each device page, kept across rebuilds
         self.selected: dict[str, str] = {}
@@ -227,6 +233,7 @@ class HardwarePages:
         self._asked.add(page)
         if page == ACCELERATORS_PAGE:
             self._load_live()
+            self._load_choices()
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
         if refresh:
             if page == ACCELERATORS_PAGE:
@@ -256,6 +263,45 @@ class HardwarePages:
             self.changed(ACCELERATORS_PAGE)
 
         call("perf.stats", {}, got, failed)
+
+    def _load_choices(self) -> None:
+        """Ask for the saved device choices (``route.preferences``); an engine without them hides the box."""
+        self._send_choices([("route.preferences", {})])
+
+    def set_choice(self, family: str, preference: str) -> None:
+        """Save one family's device choice (``auto``, ``cpu`` or a device id); it applies at the next start."""
+        self._send_choices([("route.setPreference", {"family": family, "preference": preference})])
+
+    def set_vendor_locked(self, allowed: bool) -> None:
+        self._send_choices([("route.setPreference", {"allowVendorLocked": allowed})])
+
+    def reset_choices(self) -> None:
+        """Back to Automatic everywhere, vendor-specific backends allowed."""
+        steps = [("route.setPreference", {"family": f, "preference": "auto"}) for f in CHOICE_TITLES]
+        self._send_choices([*steps, ("route.setPreference", {"allowVendorLocked": True})])
+
+    def _send_choices(self, steps: list[tuple[str, dict[str, Any]]]) -> None:
+        """Run the engine calls one after the other; the last answer is the page's choices."""
+        call = getattr(self.engine, "call", None)
+        if call is None or not steps:
+            return
+        (method, params), rest = steps[0], steps[1:]
+
+        def got(result: Any, _b: Any = None) -> None:
+            if rest:
+                self._send_choices(rest)
+                return
+            self.choices, self.choice_error = RouteChoices.parse(result), ""
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(message: Any) -> None:
+            if method == "route.preferences":  # an engine without the command: no box
+                self.choices = None
+            else:
+                self.choice_error = str(message) or tr("no answer")
+            self.changed(ACCELERATORS_PAGE)
+
+        call(method, params, got, failed)
 
     def _loaded(self, page: str, result: Any) -> None:
         try:
@@ -364,6 +410,8 @@ class HardwarePages:
             _fit(plans)
             col.addWidget(plans)
             col.addWidget(self._live_routes(box))
+            if self.choices is not None:
+                col.addWidget(self._choices_box(box, hw))
             return box
         if key == "drivers":
             box = QWidget(parent)
@@ -401,6 +449,52 @@ class HardwarePages:
         _read_only(table)
         _fit(table)
         col.addWidget(table)
+        return wrap
+
+    def _choices_box(self, box: QWidget, hw: Hardware) -> QWidget:
+        """The device choice per family: Automatic, CPU only, or (for the compositor) one GPU. Saved for the next start."""
+        choices = self.choices
+        wrap = QWidget(box)
+        col = QVBoxLayout(wrap)
+        col.setContentsMargins(0, 8, 0, 0)
+        col.addWidget(_label(wrap, tr("Device choice"), bold=True))
+        if choices is None:
+            return wrap
+        for f in choices.families:
+            row = QWidget(wrap)
+            line = QHBoxLayout(row)
+            line.setContentsMargins(0, 0, 0, 0)
+            line.addWidget(_label(row, tr(CHOICE_TITLES[f.family])))
+            combo = QComboBox(row)
+            combo.setObjectName(f"settings.accelerators.choice.{f.family}")
+            options = [("auto", tr("Automatic")), ("cpu", tr("CPU only"))]
+            # the decoder opens the first device of its vendor: only the compositor can be pointed at one GPU
+            if f.family == "display":
+                options += [(dev_id, f"{name} ({dev_id})") for dev_id, name in choices.devices]
+            for value, text in options:
+                combo.addItem(text, value)
+            index = combo.findData(f.preference)
+            combo.setCurrentIndex(max(index, 0))
+            combo.activated.connect(lambda i, c=combo, fam=f.family: self.set_choice(fam, str(c.itemData(i))))
+            line.addWidget(combo)
+            line.addStretch(1)
+            col.addWidget(row)
+        vendor = QCheckBox(tr("Allow vendor-specific backends (such as NVIDIA's decoder)"), wrap)
+        vendor.setObjectName("settings.accelerators.choice.vendorLocked")
+        vendor.setChecked(choices.allow_vendor_locked)
+        vendor.clicked.connect(lambda on: self.set_vendor_locked(bool(on)))
+        col.addWidget(vendor)
+        reset = QPushButton(tr("Reset to Automatic"), wrap)
+        reset.setObjectName("settings.accelerators.choice.reset")
+        reset.setAutoDefault(False)
+        reset.clicked.connect(lambda _c=False: self.reset_choices())
+        col.addWidget(reset, 0, Qt.AlignmentFlag.AlignLeft)
+        if choices.restart_required:
+            col.addWidget(_label(wrap, tr("A change applies after CFA4 restarts."), "settings.accelerators.choice.restart", dim=True))
+        if choices.warning:
+            col.addWidget(_label(wrap, fmt("The saved choices cannot be used: {warning}", warning=choices.warning), "settings.accelerators.choice.warning"))
+        if self.choice_error:
+            col.addWidget(_label(wrap, fmt("The choice was not saved: {error}", error=self.choice_error), "settings.accelerators.choice.error"))
         return wrap
 
     @staticmethod
