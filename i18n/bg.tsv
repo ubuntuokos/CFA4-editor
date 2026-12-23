@@ -6563,3 +6563,4 @@ export.summary	Low	ниско
 	{path}: conforms to {profile}	{path}: съответства на {profile}
 	{path}: does not conform to {profile}	{path}: не съответства на {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
+	Rolling Shutter Repair	Корекция на rolling shutter

@@ -6562,3 +6562,4 @@ export.summary	Low	төмен
 	{path}: conforms to {profile}	{path}: {profile} профиліне сәйкес
 	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
 	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес
+	Rolling Shutter Repair	Rolling shutter түзету

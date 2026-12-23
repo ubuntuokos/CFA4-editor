@@ -6559,3 +6559,4 @@ export.summary	Low	低
 	{path}: conforms to {profile}	{path}：符合 {profile}
 	{path}: does not conform to {profile}	{path}：不符合 {profile}
 	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合
+	Rolling Shutter Repair	捲簾快門修復

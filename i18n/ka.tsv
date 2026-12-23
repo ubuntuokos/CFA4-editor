@@ -6563,3 +6563,4 @@ export.summary	Low	დაბალი
 	{path}: conforms to {profile}	{path}: შეესაბამება {profile}-ს
 	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
 	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება
+	Rolling Shutter Repair	Rolling shutter-ის გასწორება

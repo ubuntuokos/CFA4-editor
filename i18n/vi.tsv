@@ -6560,3 +6560,4 @@ export.summary	Low	thấp
 	{path}: conforms to {profile}	{path}: phù hợp với {profile}
 	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
 	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp
+	Rolling Shutter Repair	Sửa rolling shutter

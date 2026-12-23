@@ -6543,3 +6543,4 @@
 	{path}: conforms to {profile}	{path}: соответствует {profile}
 	{path}: does not conform to {profile}	{path}: не соответствует {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не указывает вещательный профиль и не соответствует
+	Rolling Shutter Repair	Исправление rolling shutter

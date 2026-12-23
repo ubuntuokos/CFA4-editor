@@ -6560,3 +6560,4 @@ export.summary	Low	низак
 	{path}: conforms to {profile}	{path}: одговара профилу {profile}
 	{path}: does not conform to {profile}	{path}: не одговара профилу {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не наводи емисиони профил и не одговара
+	Rolling Shutter Repair	Исправка rolling shutter ефекта

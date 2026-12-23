@@ -6569,3 +6569,4 @@
 	{path}: conforms to {profile}	{path}: {profile} に適合しています
 	{path}: does not conform to {profile}	{path}: {profile} に適合していません
 	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません
+	Rolling Shutter Repair	ローリングシャッター補正

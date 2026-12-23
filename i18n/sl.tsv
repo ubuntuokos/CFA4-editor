@@ -6563,3 +6563,4 @@ export.summary	Low	nizka
 	{path}: conforms to {profile}	{path}: ustreza profilu {profile}
 	{path}: does not conform to {profile}	{path}: ne ustreza profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ne navaja oddajnega profila in ne ustreza
+	Rolling Shutter Repair	Popravilo rolling shutterja

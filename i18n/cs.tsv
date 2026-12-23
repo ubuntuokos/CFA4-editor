@@ -6560,3 +6560,4 @@ export.summary	Low	nízká
 	{path}: conforms to {profile}	{path}: vyhovuje profilu {profile}
 	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
+	Rolling Shutter Repair	Oprava rolling shutteru

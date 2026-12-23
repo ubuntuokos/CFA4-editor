@@ -6562,3 +6562,4 @@ export.summary	Low	lav
 	{path}: conforms to {profile}	{path}: overholder {profile}
 	{path}: does not conform to {profile}	{path}: overholder ikke {profile}
 	{path}: names no broadcast profile and does not conform	{path}: angiver ingen udsendelsesprofil og overholder ikke
+	Rolling Shutter Repair	Rolling shutter-reparation

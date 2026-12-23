@@ -6563,3 +6563,4 @@ export.summary	Low	žema
 	{path}: conforms to {profile}	{path}: atitinka {profile}
 	{path}: does not conform to {profile}	{path}: neatitinka {profile}
 	{path}: names no broadcast profile and does not conform	{path}: nenurodo transliavimo profilio ir neatitinka
+	Rolling Shutter Repair	Rolling shutter taisymas

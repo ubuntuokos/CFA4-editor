@@ -6562,3 +6562,4 @@ export.summary	Low	χαμηλή
 	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
 	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
 	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
+	Rolling Shutter Repair	Διόρθωση rolling shutter

@@ -6565,3 +6565,4 @@
 	{path}: conforms to {profile}	{path} : conforme à {profile}
 	{path}: does not conform to {profile}	{path} : non conforme à {profile}
 	{path}: names no broadcast profile and does not conform	{path} : n'indique aucun profil de diffusion et n'est pas conforme
+	Rolling Shutter Repair	Correction du rolling shutter

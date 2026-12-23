@@ -6562,3 +6562,4 @@ export.summary	Low	madal
 	{path}: conforms to {profile}	{path}: vastab profiilile {profile}
 	{path}: does not conform to {profile}	{path}: ei vasta profiilile {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ei nimeta ringhäälinguprofiili ega vasta nõuetele
+	Rolling Shutter Repair	Rolling shutteri parandus
