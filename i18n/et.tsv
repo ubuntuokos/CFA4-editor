@@ -6627,3 +6627,7 @@ export.summary	Low	madal
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Iga Language-väärtus on korrektselt vormistatud keelesilt (RFC 5646)
 	Rolling Shutter Repair	Rolling shutteri parandus
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTSIOON
+	GENERATING	GENEREERIMINE
+	ERROR	VIGA

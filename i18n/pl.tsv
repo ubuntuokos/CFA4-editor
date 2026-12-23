@@ -6625,3 +6625,7 @@ export.summary	Low	niska
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Każda wartość Language jest poprawnie zbudowanym znacznikiem języka (RFC 5646)
 	Rolling Shutter Repair	Korekcja rolling shutter
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRYPCJA
+	GENERATING	GENEROWANIE
+	ERROR	BŁĄD

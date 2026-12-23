@@ -6570,3 +6570,7 @@ export.summary	Low	తక్కువ
 	The details of a finding are shown in English.	కనుగొన్న అంశం వివరాలు ఆంగ్లంలో చూపబడతాయి.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	ప్రతి Language విలువ సరిగ్గా రూపొందించిన భాషా ట్యాగ్ (RFC 5646)
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	లిప్యంతరీకరణ
+	GENERATING	సృష్టిస్తోంది
+	ERROR	లోపం

@@ -6627,3 +6627,7 @@ export.summary	Low	matala
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Jokainen Language-arvo on hyvin muodostettu kielitunniste (RFC 5646)
 	Rolling Shutter Repair	Rolling shutter -korjaus
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	LITTEROINTI
+	GENERATING	LUODAAN
+	ERROR	VIRHE

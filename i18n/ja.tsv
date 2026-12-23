@@ -6634,3 +6634,7 @@
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	すべての Language の値は正しい形式の言語タグである (RFC 5646)
 	Rolling Shutter Repair	ローリングシャッター補正
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	文字起こし
+	GENERATING	生成中
+	ERROR	エラー

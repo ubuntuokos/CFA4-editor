@@ -6605,3 +6605,7 @@
 	The details of a finding are shown in English.	检查结果的详细信息以英文显示。
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	每个 Language 值都是格式正确的语言标记 (RFC 5646)
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	转录
+	GENERATING	生成中
+	ERROR	错误

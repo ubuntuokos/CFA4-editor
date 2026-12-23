@@ -6633,3 +6633,7 @@
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Setiap nilai Language adalah tag bahasa yang berbentuk benar (RFC 5646)
 	Rolling Shutter Repair	Perbaikan rolling shutter
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIP
+	GENERATING	MEMBUAT
+	ERROR	GALAT

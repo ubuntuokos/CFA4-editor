@@ -6624,3 +6624,7 @@ export.summary	Low	低
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	每個 Language 值都是格式正確的語言標記 (RFC 5646)
 	Rolling Shutter Repair	捲簾快門修復
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	轉錄
+	GENERATING	產生中
+	ERROR	錯誤
