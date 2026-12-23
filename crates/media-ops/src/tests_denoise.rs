@@ -65,6 +65,7 @@ fn request(d: &Dir, program: &str) -> Request {
         work_dir: d.0.display().to_string(),
         read_roots: vec![],
         weights: None,
+        weights_sha256: None,
         hdr: true,
         device: Device::Cpu,
         quality: Quality::Balanced,
@@ -165,6 +166,32 @@ fn bad_requests_are_refused_before_anything_runs() {
         assert!(denoise::plan(&r).is_err(), "{name} must be refused");
     }
     assert!(matches!(denoise::plan(&Request { timeout_seconds: 0, ..base }), Err(Reject::Limit(_))));
+}
+
+#[test]
+fn weights_must_match_the_hash_the_model_manager_verified() {
+    use sha2::{Digest as _, Sha256};
+    let d = Dir::new("weights-hash");
+    let prog = write_program(&d, "oidn", "exit 0");
+    fs::write(d.0.join("w.tza"), b"weights").unwrap();
+    let good: String = Sha256::digest(b"weights").iter().map(|b| format!("{b:02x}")).collect();
+    let mut r = request(&d, &prog);
+    r.weights = Some(d.path("w.tza"));
+    r.weights_sha256 = Some(good.clone());
+    assert!(denoise::plan(&r).is_ok(), "the verified hash passes");
+    r.weights_sha256 = Some(good.to_uppercase());
+    assert!(denoise::plan(&r).is_ok(), "hex case does not matter");
+    for (name, bad) in [("another hash", "0".repeat(64)), ("too short", "abc".into()), ("not hex", "g".repeat(64))] {
+        r.weights_sha256 = Some(bad);
+        assert!(denoise::plan(&r).is_err(), "{name}");
+    }
+    fs::write(d.0.join("w.tza"), b"tampered").unwrap();
+    r.weights_sha256 = Some(good.clone());
+    assert!(denoise::plan(&r).is_err(), "a file changed after verification is refused");
+    r.weights = None;
+    assert!(denoise::plan(&r).is_err(), "a hash without a file is refused");
+    r.weights_sha256 = None;
+    assert!(denoise::plan(&r).is_ok(), "no hash: a path the user typed still works");
 }
 
 #[test]
