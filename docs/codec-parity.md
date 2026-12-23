@@ -79,7 +79,6 @@ fidelity and the remaining work.
 | Animated GIF | video | — | dependency | yes | yes: Animated GIF |
 | CinemaDNG / DNG | video | `crates/dng` | own | yes: uncompressed and lossless JPEG raw | no |
 | LCEVC | video | `crates/lcevc` | ported | yes: T.35 SEI in H.264 / HEVC; `lvc1` tracks and TS 0x36 detected only | no |
-| HDR Vivid metadata (T/UWA 005) | metadata | `crates/hdrvivid` | own | yes: static and dynamic metadata parsed and written (T.35 SEI payload and AVS extension framing); SEI / MP4 / HLS bindings and tone mapping follow | no |
 | MPEG-4 Part 2 | video | `crates/sstp` | ported | yes: Simple Studio Profile (Sony SR) only: raw .m4v streams and MXF | no |
 | WMV / VC-1 | video | — | none | no | no |
 | Camera RAW (R3D, ARRIRAW, BRAW…) | video | — | none | no | no |
