@@ -22,3 +22,10 @@ Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
 
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.
+
+## `denoise` (GPUOPEN-TECHNOLOGY-ADAPTATION-001 §15, F4/1a)
+
+Starts the user's own `oidnDenoise` (CFA4 ships neither the program nor weights, R4.7) on PFM images:
+closed parameters, clean environment, process group, time and memory budget, input hashes before and
+after, validated output committed by hard link. Tested against fake programs; the real program and the
+GPU are on the physical-test list.
