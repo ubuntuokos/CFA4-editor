@@ -47,7 +47,9 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
+pub use temporal::{
+    FaceFinder, StabilizerPath, analysis_progress, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path,
+};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {
