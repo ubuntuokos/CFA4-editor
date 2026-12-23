@@ -2,7 +2,11 @@
 Type=Application
 Name=CFA4
 GenericName=Video Editor
+GenericName[es]=Editor de vídeo
+GenericName[hu]=Videószerkesztő
 Comment=Linux video editor under development
+Comment[es]=Editor de vídeo para Linux en desarrollo
+Comment[hu]=Fejlesztés alatt álló Linux videószerkesztő
 Exec=cfa4-qt %F
 TryExec=cfa4-qt
 Icon=io.github.ubuntuokos.cfa4

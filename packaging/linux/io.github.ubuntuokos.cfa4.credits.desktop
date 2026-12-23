@@ -1,8 +1,14 @@
 [Desktop Entry]
 Type=Application
 Name=CFA4 Credits
+Name[es]=CFA4 Créditos
+Name[hu]=CFA4 stáblista
 GenericName=Credits Editor
+GenericName[es]=Editor de créditos
+GenericName[hu]=Stáblista-szerkesztő
 Comment=Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace
+Comment[es]=Abre un archivo o una plantilla de créditos de CFA4 en el espacio de trabajo de créditos del editor CFA4 Qt
+Comment[hu]=CFA4 stáblista-fájl vagy -sablon megnyitása a CFA4 Qt szerkesztő stáblista-munkaterületén
 Exec=cfa4-qt %f
 TryExec=cfa4-qt
 Icon=io.github.ubuntuokos.cfa4
