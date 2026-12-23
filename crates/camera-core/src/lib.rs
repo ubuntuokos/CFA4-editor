@@ -1,4 +1,4 @@
-//! Camera Core for CFA4 (CFA4-CAMERA-INTELLIGENCE-001 F1 / F2 / F3).
+//! Camera Core for CFA4 (CFA4-CAMERA-INTELLIGENCE-001 F1 / F2 / F3 / F5).
 //!
 //! Low-level (L1): types, units, validation, adapter traits, tracking quality,
 //! calibration, marker detection and sparse SfM reconstruction. No UI
@@ -25,6 +25,7 @@ pub mod commands;
 pub mod entity;
 pub mod essential;
 pub mod homography;
+pub mod exchange;
 pub mod ids;
 pub mod image;
 pub mod linalg;
@@ -52,6 +53,7 @@ pub use commands::*;
 pub use entity::*;
 pub use essential::*;
 pub use homography::Homography;
+pub use exchange::{ExchangeError, ExchangeFormat, ExchangeReport, ExportResult, ImportResult, export_document, format_catalog, import_document, roundtrip};
 pub use ids::*;
 pub use image::*;
 pub use metrics::*;

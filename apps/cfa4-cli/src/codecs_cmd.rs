@@ -330,6 +330,7 @@ const NOT_CODECS: &[&str] = &[
     "anc",
     "camera-core",
     "capture",
+    "camera-core",
     "isobmff",
     "live",
     "matroska",
