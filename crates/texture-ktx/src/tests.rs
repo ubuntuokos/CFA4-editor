@@ -13,7 +13,7 @@ fn tmp(name: &str) -> PathBuf {
 fn fake(dir: &Path, create_extra: &str, validate_body: &str) -> Worker {
     let p = dir.join("ktx.sh");
     let body = format!(
-        "#!/bin/sh\ncase \"$1\" in\ncreate) for last; do :; done\n{create_extra}\nprintf 'KTX2:%s' \"$last\" > \"$last\";;\nvalidate) {validate_body};;\n*) echo 'ktx version: v4.4.2';;\nesac\n"
+        "#!/bin/sh\ncase \"$1\" in\ncreate) for last; do :; done\n{create_extra}\nprintf 'KTX2:%s' \"$last\" > \"$last\";;\nvalidate) {validate_body};;\nextract) for last; do :; done; cp \"$(dirname \"$0\")/decoded-$(basename \"$2\" .ktx2).png\" \"$last\";;\n*) echo 'ktx version: v4.4.2';;\nesac\n"
     );
     fs::write(&p, body).unwrap();
     fs::set_permissions(&p, fs::Permissions::from_mode(0o755)).unwrap();
@@ -26,6 +26,34 @@ fn hex(b: &[u8]) -> String {
     Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
 }
 
+/// A small 8-bit PNG (grey or RGB); the CRCs are zero because only the fake worker and the crate's own reader see it.
+fn tiny_png(w: u32, h: u32, channels: u32, seed: u8) -> Vec<u8> {
+    let mut raw = Vec::new();
+    for y in 0..h {
+        raw.push(0);
+        for x in 0..w {
+            for c in 0..channels {
+                raw.push(u8::try_from((x * 3 + y * 5 + c * 11 + u32::from(seed) * 17) % 256).unwrap());
+            }
+        }
+    }
+    let chunk = |kind: &[u8; 4], body: &[u8]| {
+        let mut v = u32::try_from(body.len()).unwrap().to_be_bytes().to_vec();
+        v.extend_from_slice(kind);
+        v.extend_from_slice(body);
+        v.extend_from_slice(&[0; 4]);
+        v
+    };
+    let mut ihdr = w.to_be_bytes().to_vec();
+    ihdr.extend_from_slice(&h.to_be_bytes());
+    ihdr.extend_from_slice(&[8, if channels == 1 { 0 } else { 2 }, 0, 0, 0]);
+    let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+    out.extend(chunk(b"IHDR", &ihdr));
+    out.extend(chunk(b"IDAT", &miniz_oxide::deflate::compress_to_vec_zlib(&raw, 1)));
+    out.extend(chunk(b"IEND", &[]));
+    out
+}
+
 /// Three source files (colour, DirectX normal, roughness) and the template manifest that describes them.
 fn set(dir: &Path, params: &str) -> (Vec<PathBuf>, Manifest) {
     let names = ["color", "normal", "rough"];
@@ -33,7 +61,7 @@ fn set(dir: &Path, params: &str) -> (Vec<PathBuf>, Manifest) {
     let mut assets = Vec::new();
     for (i, n) in names.iter().enumerate() {
         let p = dir.join(format!("{n}.png"));
-        let bytes = format!("not really a png {n}").into_bytes();
+        let bytes = tiny_png(64, 64, if i == 2 { 1 } else { 3 }, u8::try_from(i).unwrap());
         fs::write(&p, &bytes).unwrap();
         assets.push(format!(r#"{{"asset_id":"{n}","sha256":"{}","width":64,"height":64}}"#, hex(&bytes)));
         files.push(p);
@@ -277,4 +305,93 @@ fn a_manifest_that_does_not_validate_is_never_published() {
     fs::create_dir_all(&fin).unwrap();
     assert_eq!(publish(&m, &d.join("staging"), &fin).unwrap_err().code, BackendErrorCode::InvalidInput);
     assert_eq!(staged(&d.join("staging")).len(), 3);
+}
+
+/// Encodes the fake set and returns what the quality step needs; `decoded` are the images the fake `extract` serves for
+/// `texture-0`, `texture-1`, `texture-2` (`None`: it serves nothing).
+fn encoded_set(name: &str, decoded: Option<[Vec<u8>; 3]>) -> (PathBuf, KtxBackend, Vec<PathBuf>, Manifest) {
+    let d = tmp(name);
+    let b = KtxBackend::new(fake(&d, "", OK), "ktx version: v4.4.2");
+    let (files, template) = set(&d, "{}");
+    let out = b.encode(&request(files.clone(), template, &staging(&d))).unwrap();
+    if let Some(images) = decoded {
+        for (i, bytes) in images.iter().enumerate() {
+            fs::write(d.join(format!("decoded-texture-{i}.png")), bytes).unwrap();
+        }
+    }
+    (d, b, files, out.manifest)
+}
+
+fn sources_as_decoded(files: &[PathBuf]) -> [Vec<u8>; 3] {
+    [0, 1, 2].map(|i| fs::read(&files[i]).unwrap())
+}
+
+/// `encoded_set` whose fake `extract` serves the sources themselves (a perfect decode).
+fn perfect(name: &str) -> (PathBuf, KtxBackend, Vec<PathBuf>, Manifest) {
+    let d = tmp(&format!("{name}-probe"));
+    let (files, _) = set(&d, "{}");
+    let images = sources_as_decoded(&files);
+    let _ = fs::remove_dir_all(&d);
+    encoded_set(name, Some(images))
+}
+
+#[test]
+fn quality_fills_one_entry_per_channel_binding_and_leaves_nothing_behind() {
+    let (d, b, files, manifest) = perfect("q-ok");
+    let before = staged(&d.join("staging"));
+    let measured = b.measure_quality(&manifest, &files, &d.join("staging")).unwrap();
+    let channels = &measured.quality_metrics.channels;
+    assert_eq!(channels.len(), 3);
+    let colour = channels.get(&ChannelSemantic::BaseColor).unwrap();
+    assert_eq!((colour.psnr_db, colour.delta_e), (Some(100.0), Some(0.0)));
+    assert!(colour.ssim.is_some_and(|s| (s - 1.0).abs() < 1e-6));
+    assert!(channels.get(&ChannelSemantic::Normal).is_some_and(|m| m.psnr_db == Some(100.0) && m.delta_e.is_none()));
+    assert!(channels.get(&ChannelSemantic::Roughness).is_some_and(|m| m.psnr_db == Some(100.0) && m.delta_e.is_none()));
+    assert_eq!(staged(&d.join("staging")), before, "the decoded PNG must be removed");
+    let mut cleared = measured.clone();
+    cleared.quality_metrics.channels.clear();
+    assert_eq!(cleared, manifest, "nothing but the channel metrics changes");
+}
+
+#[test]
+fn quality_failures_are_error_values_and_never_leave_a_temporary_file() {
+    // the worker produces no file
+    let (d, b, files, manifest) = encoded_set("q-nofile", None);
+    let before = staged(&d.join("staging"));
+    assert!(b.measure_quality(&manifest, &files, &d.join("staging")).is_err());
+    assert_eq!(staged(&d.join("staging")), before);
+    // the worker answers something that is not a PNG
+    let (d, b, files, manifest) = encoded_set("q-junk", Some([0, 1, 2].map(|_| b"definitely not a png".to_vec())));
+    let before = staged(&d.join("staging"));
+    let e = b.measure_quality(&manifest, &files, &d.join("staging")).unwrap_err();
+    assert_eq!(e.code, BackendErrorCode::InvalidInput, "{e}");
+    assert_eq!(staged(&d.join("staging")), before);
+    // a decoded image of another size
+    let (d, b, files, manifest) = encoded_set("q-size", Some([0, 1, 2].map(|_| tiny_png(32, 32, 3, 0))));
+    let before = staged(&d.join("staging"));
+    let e = b.measure_quality(&manifest, &files, &d.join("staging")).unwrap_err();
+    assert_eq!(e.code, BackendErrorCode::InvalidInput, "{e}");
+    assert_eq!(staged(&d.join("staging")), before);
+}
+
+#[test]
+fn quality_refuses_a_changed_source_a_changed_payload_and_a_wrong_number_of_sources() {
+    let (d, b, files, manifest) = perfect("q-guard");
+    let staging = d.join("staging");
+    assert!(b.measure_quality(&manifest, &files[..2], &staging).is_err());
+    let mut edited = fs::read(&files[0]).unwrap();
+    edited.push(0);
+    fs::write(&files[0], &edited).unwrap();
+    assert_eq!(b.measure_quality(&manifest, &files, &staging).unwrap_err().code, BackendErrorCode::InvalidInput);
+    let (d, b, files, manifest) = perfect("q-payload");
+    fs::write(d.join("staging").join("texture-0.ktx2"), b"changed after the encode").unwrap();
+    assert_eq!(b.measure_quality(&manifest, &files, &d.join("staging")).unwrap_err().code, BackendErrorCode::InvalidInput);
+    // a whole-set payload has no per-texture source to compare with
+    let (d, b, files, mut manifest) = perfect("q-whole");
+    for t in &mut manifest.textures {
+        t.source_index = None;
+        t.covers_all_sources = true;
+    }
+    manifest.textures.truncate(1);
+    assert!(b.measure_quality(&manifest, &files, &d.join("staging")).is_err());
 }

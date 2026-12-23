@@ -132,6 +132,7 @@ jobs:
       - name: Verify offline packaging prerequisites
         run: bash scripts/release/check-cfa4-package-prereqs.sh
       - name: Build four private test packages and SHA256SUMS
+        id: build
         env:
           CFA4_ALLOW_LOCAL_PACKAGING: '1'
         run: bash scripts/release/build-cfa4-four-formats.sh
@@ -142,6 +143,8 @@ jobs:
             --report target/audit/f5-package-runtime.json
       - name: Record evidence in the job summary (packages stay on the runner)
         if: always()
+        env:
+          AUDIT_OK: ${{ steps.build.outcome == 'success' }}
         run: |
           {
             echo "## CFA4 four-format build"
@@ -169,6 +172,11 @@ jobs:
               echo
               echo '```'
             fi
+            echo
+            echo "### L-18 evidence per format (plan CFA4-FEJLESZTESI-ELLENOR-001, point 23)"
+            echo
+            python3 -I scripts/release/l18_summary.py --dist dist/release \
+              --audit-ok "$AUDIT_OK" --f5-report target/audit/f5-package-runtime.json || true
             echo
             echo "RELEASE HOLD: no package was uploaded or published."
           } >> "$GITHUB_STEP_SUMMARY"

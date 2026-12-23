@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import N_, TR, tr
 from ..timecode import TICKS_PER_SECOND
@@ -328,7 +329,7 @@ class CreditsDialog(QDialog):
         self.picture.setObjectName("credits.picture")
         self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.picture.setMinimumSize(PREVIEW_WIDTH // 2, PREVIEW_WIDTH * 9 // 32)
-        self.picture.setStyleSheet("background: #000; color: #888;")
+        self.picture.setStyleSheet(f"background: {CP.CREDITS_PICTURE_BG}; color: {CP.CREDITS_PICTURE_TEXT};")
         self.position = QSlider(Qt.Orientation.Horizontal, self)
         self.position.setObjectName("credits.position")
         self.position.setRange(0, 100)

@@ -1381,6 +1381,32 @@ fn metadata_and_quicktime_multiplexer() {
 }
 
 #[test]
+fn cover_art_is_written_into_an_mp4_and_a_bad_cover_fails_the_export() {
+    let (p, seq, m) = matte([0.0, 0.0, 1.0, 1.0], 160, 90, Some(-12.0));
+    let dir = Scratch::new("cover");
+    let picture: Vec<u8> = [&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A][..], b"CFA4-COVER-MARK"].concat();
+    let cover = dir.path("cover.png");
+    std::fs::write(&cover, &picture).unwrap();
+    let path = dir.path("c.mp4");
+    let mut s = ExportSettings { format: Format::H264, path: path.clone(), ..Default::default() };
+    s.metadata = ExportMetadata { title: "With cover".into(), cover: cover.clone(), ..Default::default() };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let bytes = std::fs::read(&path).unwrap();
+    let at = |needle: &[u8]| bytes.windows(needle.len()).position(|w| w == needle);
+    assert!(at(b"covr").is_some(), "the covr item is in the file");
+    assert!(at(&picture).is_some(), "the picture bytes are in the file");
+    // the file still opens and keeps its other metadata
+    let f = cfa4_isobmff::open(bytes.clone()).expect("opens");
+    assert_eq!(f.metadata.title(), Some("With cover"));
+    // a cover that is not a JPEG or PNG stops the export instead of dropping the artwork
+    let gif = dir.path("cover.gif");
+    std::fs::write(&gif, b"GIF89a").unwrap();
+    s.metadata.cover = gif;
+    s.path = dir.path("d.mp4");
+    assert!(export(&p, seq, &s, &m, &Progress::default()).is_err());
+}
+
+#[test]
 fn interlaced_output_is_rejected_honestly() {
     let (p, seq, m) = matte([0.0, 0.0, 1.0, 1.0], 160, 90, None);
     let s = ExportSettings { format: Format::DnxHr, path: "unused.mov".into(), field_order: FieldOrder::UpperFirst, ..Default::default() };

@@ -29,9 +29,24 @@ use std::time::{Duration, Instant};
 /// The libobs soname the build installs.
 pub const LIBOBS_SONAME: &str = "libobs.so.30";
 
-/// The directory of the CFA4 libobs build: `CFA4_LIBOBS_DIR` or the default prefix.
+/// The directory of the CFA4 libobs build: `CFA4_LIBOBS_DIR`, else the relocatable bundle of the tarball and
+/// the AppImage (`../lib/cfa4/libobs-VERSION` next to the running program's directory), else the default prefix
+/// (the `cfa4-live-studio` .deb).
 pub fn default_dir() -> PathBuf {
-    std::env::var_os("CFA4_LIBOBS_DIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(crate::LIBOBS_DEFAULT_DIR))
+    if let Some(dir) = std::env::var_os("CFA4_LIBOBS_DIR") {
+        return PathBuf::from(dir);
+    }
+    let exe = std::env::current_exe().ok();
+    bundled_dir(exe.as_deref()).unwrap_or_else(|| PathBuf::from(crate::LIBOBS_DEFAULT_DIR))
+}
+
+/// The libobs build bundled next to the program `exe` (`<prefix>/bin/<exe>` and `<prefix>/lib/cfa4/libobs-VERSION`),
+/// when it has the libobs library.
+fn bundled_dir(exe: Option<&Path>) -> Option<PathBuf> {
+    let prefix = exe?.parent()?.parent()?;
+    let name = Path::new(crate::LIBOBS_DEFAULT_DIR).file_name()?;
+    let dir = prefix.join("lib/cfa4").join(name);
+    library_path(&dir).exists().then_some(dir)
 }
 
 /// Path of the libobs library in `dir`.
@@ -549,6 +564,22 @@ mod tests {
         let dir = Path::new("/nonexistent/cfa4-libobs");
         assert!(matches!(probe(dir), Err(StudioError::Unavailable(_))));
         assert!(matches!(LibObsBackend::open(dir, VideoSettings::default()), Err(StudioError::Unavailable(_))));
+    }
+
+    #[test]
+    fn the_bundle_next_to_the_program_is_found_only_when_it_has_libobs() {
+        let tmp = std::env::temp_dir().join(format!("cfa4-obs-bundle-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        let exe = tmp.join("bin/cfa4-cli");
+        assert_eq!(bundled_dir(Some(&exe)), None);
+        let name = Path::new(crate::LIBOBS_DEFAULT_DIR).file_name().unwrap();
+        let dir = tmp.join("lib/cfa4").join(name);
+        std::fs::create_dir_all(dir.join("lib")).unwrap();
+        assert_eq!(bundled_dir(Some(&exe)), None, "an empty directory is not a build");
+        std::fs::write(library_path(&dir), b"").unwrap();
+        assert_eq!(bundled_dir(Some(&exe)), Some(dir));
+        assert_eq!(bundled_dir(None), None);
+        let _ = std::fs::remove_dir_all(&tmp);
     }
 
     #[test]

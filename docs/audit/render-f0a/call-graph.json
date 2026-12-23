@@ -2736,6 +2736,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "serve_feedback.rs",
+   "name": "Host"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "serve_monitor.rs",
    "name": "Binaural"
   },
@@ -4334,6 +4341,20 @@
    "kind": "enum",
    "module": "surface_profile.rs",
    "name": "ProfileFault"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_project.rs",
+   "name": "Layered"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_project.rs",
+   "name": "Warning"
   },
   {
    "class": "other",
@@ -9330,6 +9351,16 @@
    "from": "cfa4-cli/serve.rs",
    "item": "parse_timecode",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "control_surfaces",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "surface_runtime",
+   "to": "cfa4-engine"
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",
@@ -15064,6 +15095,16 @@
   {
    "from": "cfa4-ffmpeg/route.rs",
    "item": "Preferences",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
+   "item": "Table",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
+   "item": "TaskId",
    "to": "cfa4-route"
   },
   {

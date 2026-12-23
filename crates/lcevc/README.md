@@ -37,8 +37,17 @@ S-filter (sharpening, additional info type 23): the luma plane of the output is 
 LCEVCdec's integer Laplacian filter. As in LCEVCdec the setting only takes effect when the same
 access unit carries a sequence, global, SEI or HDR block.
 
-Not supported (the picture comes out as the upscaled base): tiled enhancement, dithering,
-and the `lvc1` track / TS `stream_type` 0x36 carriages (detected, the base plays).
+Dithering (dithering control, type and strength in the picture configuration): the same
+integer arithmetic as LCEVCdec's scalar paths (xoshiro128+ table of 16384 values, one random
+start per source row, the dither of every upscale, or of the sharpen pass when the luma plane is
+sharpened or nothing is scaled). `Decoder::set_dither_seed` sets the table's seed (LCEVCdec's
+`dither_seed`; 0 means a fixed default here, not the wall clock), and the dither of a picture
+follows its timestamp: the picture number from 1, or `decode_at`'s argument. LCEVCdec reads past
+the end of its table on about one row in a thousand; `Decoded::dither_exact` is `false` for a
+picture where that happened, because LCEVCdec's own result is undefined there.
+
+Not supported (the picture comes out as the upscaled base): tiled enhancement and the `lvc1`
+track / TS `stream_type` 0x36 carriages (detected, the base plays).
 
 ## Licence and patents
 

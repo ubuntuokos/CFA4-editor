@@ -22,7 +22,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.label.name == 'cfa4-full-validation')
     name: libobs 33.0.1 build and studio host tests (Xvfb)
     runs-on: ubuntu-26.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       CFA4_LIBOBS_DIR: /opt/cfa4/libobs-33.0.1
     steps:
@@ -63,3 +63,19 @@ jobs:
           export DISPLAY=:99
           sleep 2
           cargo test --locked -p cfa4-obs -p cfa4-studio-host -- --nocapture
+      # S0p (CFA4-LIVE-STUDIO-001 XII.6): the package with the live studio, installed on a clean Ubuntu 26.04
+      # (a fresh container): the host must start with libobs. Packaging is a local test (R6.2, the gate in
+      # package.sh), nothing is uploaded.
+      - name: Packaging tools (pinned nfpm, patchelf)
+        run: |
+          sudo apt-get install -y --no-install-recommends golang-go patchelf clang libasound2-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+          bash scripts/release/install-nfpm.sh --dest "$RUNNER_TEMP/nfpm"
+      - name: Tarball with the live studio (and the cfa4-live-studio .deb)
+        env:
+          CFA4_ALLOW_LOCAL_PACKAGING: '1'
+          NFPM: ${{ runner.temp }}/nfpm/nfpm
+          CFA4_LIBOBS_PREFIX: /opt/cfa4/libobs-33.0.1
+        run: bash packaging/linux/package.sh --formats "tar live-studio"
+      - name: Install on a clean Ubuntu 26.04 and start the host
+        run: bash scripts/ci/live-studio-install-test.sh dist/release/cfa4-*-linux-x86_64.tar.gz

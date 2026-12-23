@@ -2914,8 +2914,14 @@ name = "cfa4-pkg-validate"
 version = "0.10.0"
 dependencies = [
  "blake3",
+ "cfa4-aac",
+ "cfa4-captions",
  "cfa4-dcp-validate",
+ "cfa4-h264enc",
+ "cfa4-isobmff",
+ "cfa4-media",
  "cfa4-qc",
+ "cfa4-time",
  "serde",
  "serde_json",
  "sha2",
@@ -3009,6 +3015,7 @@ dependencies = [
  "cfa4-isobmff",
  "cfa4-media",
  "cfa4-mxf",
+ "cfa4-prores",
  "cfa4-testkit",
  "cfa4-time",
  "png",
@@ -3470,9 +3477,11 @@ dependencies = [
 name = "cfa4-texture-ktx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-metrics",
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
+ "miniz_oxide 0.9.1",
  "sha2",
 ]
 
@@ -3483,6 +3492,21 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-texture-orch"
+version = "0.10.0"
+dependencies = [
+ "cfa4-texture-backend",
+ "cfa4-texture-host",
+ "cfa4-texture-ktx",
+ "cfa4-texture-model",
+ "miniz_oxide 0.9.1",
+ "serde",
+ "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
