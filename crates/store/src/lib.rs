@@ -35,6 +35,7 @@ pub mod mirror;
 pub mod outbox;
 pub mod plan;
 pub mod plan_api;
+pub mod plan_decision;
 pub(crate) mod role;
 pub mod setup;
 pub mod tasks;

@@ -53,10 +53,25 @@ pub fn command_specs() -> &'static [CommandSpec] {
 
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
-/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+/// change or the owner's explicit approval. The Plan Review's seven ids (F3) are in `plan_review::COMMANDS`; a parity test holds the two lists equal.
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
-pub const HUMAN_ONLY: &[&str] =
-    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log"];
+pub const HUMAN_ONLY: &[&str] = &[
+    "expr.approve",
+    "expr.revoke",
+    "gate.review",
+    "gate.promote",
+    "gate.notApplicable",
+    "external.approval.decide",
+    "external.log",
+    // the Plan Review Approval Gate (CFA4-DEV-PLANNOTATOR-001 F3; the owner approved them with ADR 0017, 2026-12-04)
+    "plan.approval.begin",
+    "plan.approve",
+    "plan.request_changes",
+    "plan.reject",
+    "plan.approval.revoke",
+    "plan.execution.authorize",
+    "plan.execution.revoke",
+];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -4100,6 +4115,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
+    v.extend(crate::plan_review::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());

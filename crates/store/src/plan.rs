@@ -103,6 +103,10 @@ impl PlanStore {
         PlanStore { store }
     }
 
+    pub(crate) fn store(&self) -> &Store {
+        &self.store
+    }
+
     /// Record a new plan with its first version, its sections, the `draft` and `in_review` state events and
     /// the audit event `plan.submitted`, in one transaction.
     pub async fn submit(&self, ctx: &SubmitContext, plan: &ValidatedPlan) -> Result<Submitted, StoreError> {
@@ -280,7 +284,7 @@ fn event_json(seq: i64, prev: &str, kind: &str, subject: Option<&str>, actor_kin
     json!({"seq": seq, "prev_hash": prev, "kind": kind, "subject_id": subject, "actor_kind": actor_kind, "actor_ref": actor_ref, "payload": payload, "at_ms": at_ms})
 }
 
-async fn append_audit(
+pub(crate) async fn append_audit(
     tx: &tokio_postgres::Transaction<'_>,
     kind: &str,
     subject: Option<&str>,

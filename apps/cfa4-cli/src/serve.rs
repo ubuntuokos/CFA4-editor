@@ -18,7 +18,7 @@
 //! process that started us). Stdin EOF or `app.quit` ends the session cleanly (auto-save worker
 //! stopped). Documented in `docs/qt-gui.md`.
 
-use cfa4_engine::{Event, Session};
+use cfa4_engine::{EngineError, Event, Session};
 use serde_json::{Value, json};
 use std::io::{BufRead, Read, Write};
 use std::sync::mpsc;
@@ -918,6 +918,19 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 Err(e) => Reply::err(id, e),
             }
         }
+        // the GUI's own path for a `human_only` command (ADR 0017): needs the gate key the GUI process
+        // generated; the control channel and the MCP bridge do not forward this method
+        "engine.executeHuman" => {
+            let (Some(cmd), Some(key)) = (params.get("command").and_then(Value::as_str), params.get("gateKey").and_then(Value::as_str)) else {
+                return Some(Reply::err(id, "engine.executeHuman needs a string `command` and a string `gateKey`"));
+            };
+            let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
+            match s.execute_human_with_key(cmd, p, key) {
+                Ok(v) => Reply::ok(id, v),
+                Err(e @ EngineError::HumanOnlyRefused(_)) => Reply::err_code(id, e, "HUMAN_ONLY_REFUSED"),
+                Err(e) => Reply::err(id, e),
+            }
+        }
         "engine.commands" => match s.execute("command.list", json!({})) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
@@ -1158,6 +1171,7 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
+    crate::plan_backend::install(&mut s);
     let rx = spawn_reader();
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
@@ -1340,6 +1354,43 @@ mod tests {
         // a degenerate sequence size still yields a finite, positive scale
         let z = frame_scale(0, 0, &json!({})).expect("scale");
         assert!(z.is_finite() && z > 0.0);
+    }
+
+    /// PLR-T21 (serve part): the wire has no way to a `human_only` command without the GUI's gate key, and the
+    /// shared method refuses all seven Plan Review commands.
+    #[test]
+    fn a_human_only_command_needs_the_gate_key_and_the_shared_method_refuses_it() {
+        const KEY: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let mut s = Session::default();
+        for id in cfa4_engine::plan_review::COMMANDS {
+            let r = handle(&mut s, json!(1), "engine.execute", json!({"command": id, "params": {}})).expect("reply");
+            assert_eq!(r.json["ok"], json!(false));
+            assert!(r.json["error"].as_str().is_some_and(|e| e.starts_with("HUMAN_ONLY_REFUSED")), "{id}: {}", r.json);
+            // no key installed: the gate is closed for any key, and for none
+            for params in [json!({"command": id}), json!({"command": id, "gateKey": ""}), json!({"command": id, "gateKey": KEY, "params": {}})] {
+                let r = handle(&mut s, json!(2), "engine.executeHuman", params).expect("reply");
+                assert_eq!(r.json["ok"], json!(false), "{id}");
+            }
+        }
+        let r = handle(&mut s, json!(3), "engine.executeHuman", json!({"command": "plan.approve", "gateKey": KEY})).expect("reply");
+        assert_eq!(r.json["code"], json!("HUMAN_ONLY_REFUSED"), "{}", r.json);
+        // with the key installed, a wrong key is still refused and an ordinary command does not pass
+        s.set_human_gate_key(KEY);
+        let r = handle(&mut s, json!(4), "engine.executeHuman", json!({"command": "plan.approve", "gateKey": "nope"})).expect("reply");
+        assert_eq!(r.json["code"], json!("HUMAN_ONLY_REFUSED"), "{}", r.json);
+        let r = handle(&mut s, json!(5), "engine.executeHuman", json!({"command": "sequence.inspect", "gateKey": KEY})).expect("reply");
+        assert_eq!(r.json["ok"], json!(false));
+        assert!(r.json["error"].as_str().is_some_and(|e| e.contains("human_only commands only")), "{}", r.json);
+        // the right key reaches the command, which then reports that this session has no Plan Review backend
+        let r = handle(&mut s, json!(6), "engine.executeHuman", json!({"command": "plan.approve", "gateKey": KEY, "params": {}})).expect("reply");
+        assert_eq!(r.json["ok"], json!(false));
+        assert!(r.json["error"].as_str().is_some_and(|e| e.contains("PLAN_STORE_UNAVAILABLE")), "{}", r.json);
+        // and no `plan.*` method of the shared wire approves anything
+        for m in cfa4_engine::plan_review::COMMANDS {
+            assert!(!cfa4_store::plan_api::owns(m), "{m}");
+            let r = handle(&mut s, json!(7), m, json!({})).expect("reply");
+            assert_eq!(r.json["ok"], json!(false), "{m} must not be a wire method");
+        }
     }
 
     #[test]

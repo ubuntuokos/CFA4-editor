@@ -38,6 +38,7 @@ mod engine_log;
 mod ff_args;
 mod ff_cmd;
 mod media_ops;
+mod plan_backend;
 mod probe;
 mod qc;
 mod serve;

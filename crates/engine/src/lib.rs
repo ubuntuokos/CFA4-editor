@@ -57,6 +57,7 @@ pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
+pub mod human_gate;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -83,6 +84,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod plan_review;
 pub mod plane_track;
 pub mod presets;
 pub mod previews;
@@ -607,6 +609,10 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// The Plan Review Approval Gate: the backend and the GUI session id (F3, `human_only` commands).
+    pub plan_review: plan_review::PlanReview,
+    /// The key the GUI process hands to the engine for `engine.executeHuman` (memory only; `human_gate`).
+    human_gate_key: Option<String>,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -765,6 +771,8 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            plan_review: Default::default(),
+            human_gate_key: None,
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -986,6 +994,7 @@ impl Session {
         if commands::is_human_only(id) {
             let e = EngineError::HumanOnlyRefused(id.to_string());
             self.log.push(panels::Level::Warning, id, e.to_string());
+            self.report_human_only_refused(id, "engine.execute");
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value

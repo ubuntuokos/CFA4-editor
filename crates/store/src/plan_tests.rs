@@ -205,7 +205,7 @@ async fn annotations_are_append_only_by_trigger_and_by_privilege() {
         assert!(client.batch_execute(bad).await.is_err(), "schema check number {n} did not refuse the row");
     }
     assert_eq!(count(&store, "SELECT count(*) FROM plan.annotation").await, 1);
-    // 5. the schema now holds the six F1 tables and the four annotation tables
+    // 5. the schema now holds the six F1 tables, the four annotation tables and the six F3 tables
     drop(client);
-    assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'plan'").await, 10);
+    assert_eq!(count(&store, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'plan'").await, 16);
 }

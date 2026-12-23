@@ -407,6 +407,132 @@ CREATE TRIGGER annotation_link_no_truncate BEFORE TRUNCATE ON plan.annotation_li
 "#,
         down: "DROP TABLE plan.annotation_link; DROP TABLE plan.annotation_event; DROP TABLE plan.annotation_revision; DROP TABLE plan.annotation;",
     },
+    // PLR-F3 (WP1): the Approval Gate. Challenges, their one-time use, the decisions, the execution
+    // authorizations and their events, and the minimal inbox event (plan ch. 15.4). All append-only.
+    // A challenge is used once by a UNIQUE key in the database, not by a check in the code; a decision is
+    // the person's (`actor_kind = 'user'`); the token itself is never stored, only its hash. The valid
+    // approval is a derived query, not a stored flag. No foreign key leaves the schema.
+    Step {
+        version: 3,
+        up: r#"
+CREATE TABLE plan.challenge (
+    id uuid PRIMARY KEY,
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    kind text NOT NULL CHECK (kind IN ('approve', 'request_changes', 'reject', 'revoke', 'authorize', 'revoke_execution')),
+    content_sha256 text NOT NULL CHECK (content_sha256 ~ '^[0-9a-f]{64}$'),
+    scope_sha256 text NOT NULL CHECK (scope_sha256 ~ '^[0-9a-f]{64}$'),
+    findings_digest text NOT NULL CHECK (findings_digest ~ '^[0-9a-f]{64}$'),
+    token_sha256 text NOT NULL CHECK (token_sha256 ~ '^[0-9a-f]{64}$'),
+    gui_session_id text NOT NULL CHECK (length(gui_session_id) BETWEEN 1 AND 64),
+    issued_at timestamptz NOT NULL DEFAULT now(),
+    expires_at timestamptz NOT NULL,
+    CHECK (expires_at = issued_at + interval '60 seconds')
+);
+-- the one-time use is a database constraint: the second insert for a challenge fails, nothing is updated
+CREATE TABLE plan.challenge_use (
+    challenge_id uuid NOT NULL UNIQUE REFERENCES plan.challenge (id),
+    used_at timestamptz NOT NULL DEFAULT now(),
+    result_kind text NOT NULL CHECK (result_kind IN ('decision', 'execution_auth', 'execution_event')),
+    result_id text NOT NULL CHECK (length(result_id) BETWEEN 1 AND 128)
+);
+CREATE TABLE plan.decision (
+    id uuid PRIMARY KEY,
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    kind text NOT NULL CHECK (kind IN ('approve', 'request_changes', 'reject', 'revoke_approval')),
+    comment text NOT NULL DEFAULT '' CHECK (length(comment) <= 16384 AND position(E'\\x00' IN comment) = 0),
+    actor_kind text NOT NULL CHECK (actor_kind = 'user'),
+    decided_by text NOT NULL CHECK (length(decided_by) BETWEEN 1 AND 256),
+    decided_by_uid bigint NOT NULL CHECK (decided_by_uid >= 0),
+    gui_session_id text NOT NULL CHECK (length(gui_session_id) BETWEEN 1 AND 64),
+    challenge_id uuid NOT NULL UNIQUE REFERENCES plan.challenge (id),
+    content_sha256 text NOT NULL CHECK (content_sha256 ~ '^[0-9a-f]{64}$'),
+    scope_sha256 text NOT NULL CHECK (scope_sha256 ~ '^[0-9a-f]{64}$'),
+    audit_seq bigint NOT NULL UNIQUE REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    CHECK (kind = 'approve' OR length(btrim(comment)) >= 1)
+);
+CREATE TABLE plan.execution_auth (
+    id uuid PRIMARY KEY,
+    approval_decision_id uuid NOT NULL REFERENCES plan.decision (id),
+    version_id uuid NOT NULL REFERENCES plan.plan_version (id),
+    allowed_scope jsonb NOT NULL CHECK (jsonb_typeof(allowed_scope) = 'array' AND jsonb_array_length(allowed_scope) BETWEEN 1 AND 100),
+    task_id text NOT NULL DEFAULT '' CHECK (length(task_id) <= 256),
+    authorized_by text NOT NULL CHECK (length(authorized_by) BETWEEN 1 AND 256),
+    authorized_by_uid bigint NOT NULL CHECK (authorized_by_uid >= 0),
+    gui_session_id text NOT NULL CHECK (length(gui_session_id) BETWEEN 1 AND 64),
+    challenge_id uuid NOT NULL UNIQUE REFERENCES plan.challenge (id),
+    expires_at timestamptz,
+    audit_seq bigint NOT NULL UNIQUE REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now()
+);
+-- a revocation is a new event, never a change of the authorization; the agent's reports are data
+CREATE TABLE plan.execution_event (
+    auth_id uuid NOT NULL REFERENCES plan.execution_auth (id),
+    seq integer NOT NULL CHECK (seq >= 1),
+    kind text NOT NULL CHECK (kind IN ('revoked', 'started_reported', 'report', 'completed_reported')),
+    actor_kind text NOT NULL CHECK (actor_kind IN ('user', 'agent')),
+    actor_ref text NOT NULL DEFAULT '' CHECK (length(actor_ref) <= 256),
+    gui_session_id text CHECK (length(gui_session_id) BETWEEN 1 AND 64),
+    challenge_id uuid REFERENCES plan.challenge (id),
+    report text NOT NULL DEFAULT '' CHECK (length(report) <= 16384 AND position(E'\\x00' IN report) = 0),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (auth_id, seq),
+    -- only the person revokes, and says why; an agent's report is never a revocation
+    CHECK (kind <> 'revoked' OR (actor_kind = 'user' AND challenge_id IS NOT NULL AND gui_session_id IS NOT NULL AND length(btrim(report)) >= 1))
+);
+CREATE UNIQUE INDEX execution_event_one_revocation ON plan.execution_event (auth_id) WHERE kind = 'revoked';
+CREATE TABLE plan.inbox_event (
+    id uuid PRIMARY KEY,
+    kind text NOT NULL CHECK (kind IN ('human_only_refused')),
+    plan_id uuid,
+    command text NOT NULL CHECK (length(command) BETWEEN 1 AND 128),
+    channel text NOT NULL CHECK (length(channel) BETWEEN 1 AND 128),
+    audit_seq bigint NOT NULL REFERENCES plan.audit_event (seq),
+    at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX challenge_version ON plan.challenge (version_id);
+CREATE INDEX decision_version ON plan.decision (version_id, audit_seq DESC);
+CREATE INDEX execution_auth_version ON plan.execution_auth (version_id, audit_seq DESC);
+CREATE FUNCTION plan.challenge_use_guard() RETURNS trigger LANGUAGE plpgsql AS $f$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM plan.challenge c WHERE c.id = NEW.challenge_id AND c.expires_at > clock_timestamp()) THEN
+        RAISE EXCEPTION 'plan.challenge is expired' USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END
+$f$;
+CREATE TRIGGER challenge_use_guard BEFORE INSERT ON plan.challenge_use FOR EACH ROW EXECUTE FUNCTION plan.challenge_use_guard();
+CREATE TRIGGER challenge_append_only BEFORE UPDATE OR DELETE ON plan.challenge FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER challenge_use_append_only BEFORE UPDATE OR DELETE ON plan.challenge_use FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER decision_append_only BEFORE UPDATE OR DELETE ON plan.decision FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER execution_auth_append_only BEFORE UPDATE OR DELETE ON plan.execution_auth FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER execution_event_append_only BEFORE UPDATE OR DELETE ON plan.execution_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER inbox_event_append_only BEFORE UPDATE OR DELETE ON plan.inbox_event FOR EACH ROW EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER challenge_no_truncate BEFORE TRUNCATE ON plan.challenge FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER challenge_use_no_truncate BEFORE TRUNCATE ON plan.challenge_use FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER decision_no_truncate BEFORE TRUNCATE ON plan.decision FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER execution_auth_no_truncate BEFORE TRUNCATE ON plan.execution_auth FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER execution_event_no_truncate BEFORE TRUNCATE ON plan.execution_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+CREATE TRIGGER inbox_event_no_truncate BEFORE TRUNCATE ON plan.inbox_event FOR EACH STATEMENT EXECUTE FUNCTION plan.forbid_change();
+-- the valid approval (plan 5.3) is derived, not stored: the latest decision of the version is an approval,
+-- its recorded hashes are the version's, and the version is the latest of its plan (a revocation is a later decision)
+CREATE FUNCTION plan.valid_approval(p_version uuid) RETURNS boolean LANGUAGE sql STABLE AS $f$
+    SELECT COALESCE((
+        SELECT d.kind = 'approve' AND d.content_sha256 = v.content_sha256 AND d.scope_sha256 = v.scope_sha256
+               AND v.version_no = (SELECT max(w.version_no) FROM plan.plan_version w WHERE w.plan_id = v.plan_id)
+        FROM plan.plan_version v JOIN plan.decision d ON d.version_id = v.id
+        WHERE v.id = p_version ORDER BY d.audit_seq DESC LIMIT 1), false)
+$f$;
+-- the newest authorization of the version that has no `revoked` event (its own expiry is reported, not enforced here)
+CREATE FUNCTION plan.open_execution_auth(p_version uuid) RETURNS uuid LANGUAGE sql STABLE AS $f$
+    SELECT a.id FROM plan.execution_auth a
+    WHERE a.version_id = p_version AND NOT EXISTS (SELECT 1 FROM plan.execution_event e WHERE e.auth_id = a.id AND e.kind = 'revoked')
+    ORDER BY a.audit_seq DESC LIMIT 1
+$f$;
+"#,
+        down: "DROP FUNCTION plan.open_execution_auth(uuid); DROP FUNCTION plan.valid_approval(uuid); DROP TABLE plan.inbox_event; DROP TABLE plan.execution_event; DROP TABLE plan.execution_auth; DROP TABLE plan.decision; DROP TABLE plan.challenge_use; DROP TABLE plan.challenge; DROP FUNCTION plan.challenge_use_guard();",
+    },
 ];
 
 const CACHE: &[Step] = &[Step {
@@ -713,7 +839,8 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         // session reference is the one update it keeps (plan ch. 5.2). Fixed text, no input.
         tx.batch_execute(
             "REVOKE UPDATE, DELETE ON plan.plan, plan.plan_version, plan.plan_section, plan.audit_event, plan.version_state_event, \
-             plan.annotation, plan.annotation_revision, plan.annotation_event, plan.annotation_link FROM cfa4_app_plan; \
+             plan.annotation, plan.annotation_revision, plan.annotation_event, plan.annotation_link, \
+             plan.challenge, plan.challenge_use, plan.decision, plan.execution_auth, plan.execution_event, plan.inbox_event FROM cfa4_app_plan; \
              REVOKE UPDATE, DELETE ON plan.agent_session_ref FROM cfa4_app_plan; \
              GRANT UPDATE (last_seen_at) ON plan.agent_session_ref TO cfa4_app_plan;",
         )
