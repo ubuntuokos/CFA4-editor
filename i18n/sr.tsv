@@ -6642,3 +6642,4 @@ export.summary	Low	низак
 	TRANSCRIPT	ТРАНСКРИПТ
 	GENERATING	ГЕНЕРИСАЊЕ
 	ERROR	ГРЕШКА
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset даје сачувану и активну област слике датотеке видео записа и тачно један елемент MCASubDescriptors (RDD 52, одељак 8.6, ST 429-16)
