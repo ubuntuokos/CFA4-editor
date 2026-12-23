@@ -4831,6 +4831,7 @@ export.summary	Low	žema
 	Filter messages	Filtruoti pranešimus
 	Idle	Laukia
 	Kernel dropped: {count}	Branduolys atmetė: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Siunčiamas grįžtamasis ryšys: {sent} išsiųsta, {dropped} atmesta, {offline} be įrenginio, {errors} klaidų, {unsupported} nepalaikoma
 	Learn Assignments…	Mokytis priskyrimų…
 	Load profile	Įkelti profilį
 	MIDI Monitor…	MIDI monitorius…

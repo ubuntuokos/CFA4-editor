@@ -4842,6 +4842,7 @@
 	Filter messages	メッセージを絞り込む
 	Idle	待機
 	Kernel dropped: {count}	カーネルが破棄: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	出力フィードバック: 送信 {sent}、破棄 {dropped}、デバイスなし {offline}、エラー {errors}、非対応 {unsupported}
 	Learn Assignments…	ラーニングと割り当て…
 	Load profile	プロファイルを読み込む
 	MIDI Monitor…	MIDI モニタ…

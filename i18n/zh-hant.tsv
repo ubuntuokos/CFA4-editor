@@ -4830,6 +4830,7 @@ export.summary	Low	低
 	Filter messages	篩選訊息
 	Idle	閒置
 	Kernel dropped: {count}	核心捨棄：{count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	輸出回饋：已傳送 {sent}，已捨棄 {dropped}，無裝置 {offline}，錯誤 {errors}，不支援 {unsupported}
 	Learn Assignments…	學習指派…
 	Load profile	載入設定檔
 	MIDI Monitor…	MIDI 監視器…

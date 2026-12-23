@@ -4832,6 +4832,7 @@ export.summary	Low	matala
 	Filter messages	Suodata viestit
 	Idle	Jouten
 	Kernel dropped: {count}	Ydin hylkäsi: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Lähtevä palaute: {sent} lähetetty, {dropped} hylätty, {offline} ilman laitetta, {errors} virhettä, {unsupported} ei tuettu
 	Learn Assignments…	Opi kytkennät…
 	Load profile	Lataa profiili
 	MIDI Monitor…	MIDI-valvonta…

@@ -4812,6 +4812,7 @@
 	Filter messages	Фільтр повідомлень
 	Idle	Очікування
 	Kernel dropped: {count}	Відкинуто ядром: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Зворотний зв’язок на пристрій: {sent} надіслано, {dropped} відкинуто, {offline} без пристрою, {errors} помилок, {unsupported} не підтримується
 	Learn Assignments…	Навчання призначень…
 	Load profile	Завантажити профіль
 	MIDI Monitor…	Монітор MIDI…

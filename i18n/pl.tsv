@@ -4828,6 +4828,7 @@ export.summary	Low	niska
 	Filter messages	Filtruj komunikaty
 	Idle	Bezczynny
 	Kernel dropped: {count}	Porzucone przez jądro: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Sprzężenie zwrotne do urządzenia: {sent} wysłano, {dropped} odrzucono, {offline} bez urządzenia, {errors} błędów, {unsupported} nieobsługiwane
 	Learn Assignments…	Uczenie przypisań…
 	Load profile	Wczytaj profil
 	MIDI Monitor…	Monitor MIDI…

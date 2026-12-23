@@ -4841,6 +4841,7 @@
 	Filter messages	Filtrar mensagens
 	Idle	Ocioso
 	Kernel dropped: {count}	Descartados pelo kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retorno enviado: {sent} enviados, {dropped} descartados, {offline} sem dispositivo, {errors} erros, {unsupported} sem suporte
 	Learn Assignments…	Aprender atribuições…
 	Load profile	Carregar perfil
 	MIDI Monitor…	Monitor MIDI…

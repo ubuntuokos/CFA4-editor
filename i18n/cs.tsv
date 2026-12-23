@@ -4832,6 +4832,7 @@ export.summary	Low	nízká
 	Filter messages	Filtrovat zprávy
 	Idle	Nečinný
 	Kernel dropped: {count}	Jádro zahodilo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odchozí zpětná vazba: {sent} odesláno, {dropped} zahozeno, {offline} bez zařízení, {errors} chyb, {unsupported} nepodporováno
 	Learn Assignments…	Učit přiřazení…
 	Load profile	Načíst profil
 	MIDI Monitor…	Monitor MIDI…

@@ -4839,6 +4839,7 @@
 	Filter messages	Filtrar mensajes
 	Idle	Inactivo
 	Kernel dropped: {count}	Descartados por el núcleo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retroalimentación enviada: {sent} enviados, {dropped} descartados, {offline} sin dispositivo, {errors} errores, {unsupported} no admitidos
 	Learn Assignments…	Aprender asignaciones…
 	Load profile	Cargar perfil
 	MIDI Monitor…	Monitor MIDI…

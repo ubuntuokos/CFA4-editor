@@ -4835,6 +4835,7 @@ export.summary	Low	დაბალი
 	Filter messages	შეტყობინებების გაფილტვრა
 	Idle	უქმე
 	Kernel dropped: {count}	ბირთვმა გადააგდო: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	გამავალი უკუკავშირი: გაგზავნილია {sent}, გაუქმებულია {dropped}, მოწყობილობის გარეშე {offline}, შეცდომა {errors}, მხარდაუჭერელი {unsupported}
 	Learn Assignments…	შესწავლა და მინიჭებები…
 	Load profile	პროფილის ჩატვირთვა
 	MIDI Monitor…	MIDI მონიტორი…

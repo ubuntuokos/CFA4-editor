@@ -4833,6 +4833,7 @@ export.summary	Low	madal
 	Filter messages	Filtreeri sõnumid
 	Idle	Jõude
 	Kernel dropped: {count}	Kernel jättis kõrvale: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Väljuv tagasiside: {sent} saadetud, {dropped} hüljatud, {offline} seadmeta, {errors} viga, {unsupported} toetamata
 	Learn Assignments…	Õpi määranguid…
 	Load profile	Laadi profiil
 	MIDI Monitor…	MIDI-monitor…

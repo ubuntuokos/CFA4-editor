@@ -4819,6 +4819,7 @@ export.summary	Low	తక్కువ
 	Filter messages	సందేశాలను వడపోయి
 	Idle	నిష్క్రియం
 	Kernel dropped: {count}	కెర్నల్ వదిలింది: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	అవుట్‌గోయింగ్ ఫీడ్‌బ్యాక్: {sent} పంపబడ్డాయి, {dropped} తొలగించబడ్డాయి, {offline} పరికరం లేకుండా, {errors} లోపాలు, {unsupported} మద్దతు లేదు
 	Learn Assignments…	కేటాయింపులు నేర్చుకోండి…
 	Load profile	ప్రొఫైల్ లోడ్
 	MIDI Monitor…	MIDI మానిటర్…
