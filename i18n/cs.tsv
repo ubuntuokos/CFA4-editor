@@ -6347,3 +6347,12 @@ export.summary	Low	nízká
 	Tip	Rada
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trojúhelníků, trasa {route}
 	{n} plans	{n} plánů
+	Routes in use	Používané trasy
+	Runs on	Běží na
+	Then	Poté
+	No job has chosen a route yet.	Žádná úloha si zatím nevybrala trasu.
+	Compositing (preview and export)	Kompozice (náhled a export)
+	H.264 export encoding	Kódování exportu H.264
+	H.265 export encoding	Kódování exportu H.265
+	not enough free memory	není dost volné paměti
+	the backend does not take this job here	backend tuto úlohu zde nepřebírá

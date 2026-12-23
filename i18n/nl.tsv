@@ -6347,3 +6347,12 @@ export.summary	Low	laag
 	Tip	Aanwijzing
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} driehoeken, route {route}
 	{n} plans	{n} plannen
+	Routes in use	Gebruikte routes
+	Runs on	Draait op
+	Then	Daarna
+	No job has chosen a route yet.	Nog geen taak heeft een route gekozen.
+	Compositing (preview and export)	Compositing (voorbeeld en export)
+	H.264 export encoding	H.264-exportcodering
+	H.265 export encoding	H.265-exportcodering
+	not enough free memory	niet genoeg vrij geheugen
+	the backend does not take this job here	de backend neemt deze taak hier niet aan

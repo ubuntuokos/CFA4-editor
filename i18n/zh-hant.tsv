@@ -6346,3 +6346,12 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	Routes in use	使用中的路徑
+	Runs on	執行於
+	Then	然後
+	No job has chosen a route yet.	尚無任務選擇路徑。
+	Compositing (preview and export)	合成（預覽與匯出）
+	H.264 export encoding	H.264 匯出編碼
+	H.265 export encoding	H.265 匯出編碼
+	not enough free memory	可用記憶體不足
+	the backend does not take this job here	此後端在這裡不接受該工作

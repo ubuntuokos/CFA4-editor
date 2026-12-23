@@ -6348,3 +6348,12 @@ export.summary	Low	düşük
 	Tip	İpucu
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} üçgen, yol {route}
 	{n} plans	{n} plan
+	Routes in use	Kullanılan yollar
+	Runs on	Şurada çalışır
+	Then	Sonra
+	No job has chosen a route yet.	Henüz hiçbir iş bir yol seçmedi.
+	Compositing (preview and export)	Birleştirme (önizleme ve dışa aktarma)
+	H.264 export encoding	H.264 dışa aktarma kodlaması
+	H.265 export encoding	H.265 dışa aktarma kodlaması
+	not enough free memory	yeterli boş bellek yok
+	the backend does not take this job here	arka uç bu işi burada üstlenmiyor

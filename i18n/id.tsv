@@ -6355,3 +6355,12 @@
 	Tip	Kiat
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} segitiga, rute {route}
 	{n} plans	{n} rencana
+	Routes in use	Rute yang digunakan
+	Runs on	Berjalan di
+	Then	Lalu
+	No job has chosen a route yet.	Belum ada tugas yang memilih rute.
+	Compositing (preview and export)	Kompositing (pratinjau dan ekspor)
+	H.264 export encoding	Pengodean ekspor H.264
+	H.265 export encoding	Pengodean ekspor H.265
+	not enough free memory	memori bebas tidak cukup
+	the backend does not take this job here	backend tidak menerima tugas ini di sini

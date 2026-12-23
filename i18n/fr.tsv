@@ -6207,7 +6207,6 @@
 	Run on a volume…	Exécuter sur un volume…
 	This machine trusts this source.	Cette machine fait confiance à cette source.
 	This machine does not trust this source yet: it cannot be run here.	Cette machine ne fait pas encore confiance à cette source : elle ne peut pas être exécutée ici.
-# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	Flou par boîte
 	Blur Radius	Rayon du flou
 	Iterations	Itérations
@@ -6353,3 +6352,12 @@
 	Tip	Astuce
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}) : {triangles} triangles, voie {route}
 	{n} plans	{n} plans d'action
+	Routes in use	Routes utilisées
+	Runs on	S'exécute sur
+	Then	Ensuite
+	No job has chosen a route yet.	Aucune tâche n'a encore choisi de route.
+	Compositing (preview and export)	Composition (aperçu et export)
+	H.264 export encoding	Encodage H.264 de l'export
+	H.265 export encoding	Encodage H.265 de l'export
+	not enough free memory	pas assez de mémoire libre
+	the backend does not take this job here	le backend ne prend pas cette tâche ici

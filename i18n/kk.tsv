@@ -6349,3 +6349,12 @@ export.summary	Low	төмен
 	Tip	Кеңес
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} үшбұрыш, бағыт {route}
 	{n} plans	{n} жоспар
+	Routes in use	Қолданыстағы бағыттар
+	Runs on	Орындалады
+	Then	Содан кейін
+	No job has chosen a route yet.	Әзірге ешбір тапсырма бағыт таңдаған жоқ.
+	Compositing (preview and export)	Композиция (алдын ала қарау және экспорт)
+	H.264 export encoding	H.264 экспорт кодтауы
+	H.265 export encoding	H.265 экспорт кодтауы
+	not enough free memory	бос жады жеткіліксіз
+	the backend does not take this job here	бэкенд бұл тапсырманы мұнда алмайды

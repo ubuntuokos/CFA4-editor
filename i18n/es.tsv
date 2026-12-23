@@ -6354,3 +6354,12 @@
 	Tip	Consejo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triángulos, ruta {route}
 	{n} plans	{n} planes
+	Routes in use	Rutas en uso
+	Runs on	Se ejecuta en
+	Then	Después
+	No job has chosen a route yet.	Ninguna tarea ha elegido todavía una ruta.
+	Compositing (preview and export)	Composición (vista previa y exportación)
+	H.264 export encoding	Codificación H.264 de exportación
+	H.265 export encoding	Codificación H.265 de exportación
+	not enough free memory	no hay suficiente memoria libre
+	the backend does not take this job here	el backend no acepta esta tarea aquí

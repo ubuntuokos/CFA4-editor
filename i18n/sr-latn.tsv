@@ -6349,3 +6349,12 @@ export.summary	Low	nizak
 	Tip	Savet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trouglova, putanja {route}
 	{n} plans	{n} planova
+	Routes in use	Putanje u upotrebi
+	Runs on	Izvršava se na
+	Then	Zatim
+	No job has chosen a route yet.	Nijedan zadatak još nije izabrao putanju.
+	Compositing (preview and export)	Kompozicija (pregled i izvoz)
+	H.264 export encoding	H.264 kodiranje izvoza
+	H.265 export encoding	H.265 kodiranje izvoza
+	not enough free memory	nema dovoljno slobodne memorije
+	the backend does not take this job here	pozadinski modul ne preuzima ovaj zadatak ovde

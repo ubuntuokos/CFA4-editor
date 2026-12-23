@@ -6341,3 +6341,12 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Routes in use	사용 중인 경로
+	Runs on	실행 위치
+	Then	다음
+	No job has chosen a route yet.	아직 경로를 선택한 작업이 없습니다.
+	Compositing (preview and export)	합성(미리보기 및 내보내기)
+	H.264 export encoding	H.264 내보내기 인코딩
+	H.265 export encoding	H.265 내보내기 인코딩
+	not enough free memory	여유 메모리가 부족합니다
+	the backend does not take this job here	이 백엔드는 여기서 이 작업을 맡지 않습니다

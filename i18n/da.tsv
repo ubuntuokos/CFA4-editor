@@ -6349,3 +6349,12 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Routes in use	Anvendte ruter
+	Runs on	Kører på
+	Then	Derefter
+	No job has chosen a route yet.	Ingen opgave har valgt en rute endnu.
+	Compositing (preview and export)	Sammensætning (forhåndsvisning og eksport)
+	H.264 export encoding	H.264-eksportkodning
+	H.265 export encoding	H.265-eksportkodning
+	not enough free memory	ikke nok ledig hukommelse
+	the backend does not take this job here	backenden tager ikke denne opgave her

@@ -6330,3 +6330,12 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	Routes in use	Используемые маршруты
+	Runs on	Выполняется на
+	Then	Затем
+	No job has chosen a route yet.	Ни одна задача ещё не выбрала маршрут.
+	Compositing (preview and export)	Композитинг (просмотр и экспорт)
+	H.264 export encoding	Кодирование H.264 при экспорте
+	H.265 export encoding	Кодирование H.265 при экспорте
+	not enough free memory	недостаточно свободной памяти
+	the backend does not take this job here	бэкенд не берёт эту задачу здесь

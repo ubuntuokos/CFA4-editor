@@ -6350,3 +6350,12 @@ export.summary	Low	nizka
 	Tip	Nasvet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikotnikov, pot {route}
 	{n} plans	{n} načrtov
+	Routes in use	Uporabljene poti
+	Runs on	Izvaja se na
+	Then	Nato
+	No job has chosen a route yet.	Nobena naloga še ni izbrala poti.
+	Compositing (preview and export)	Kompozicija (predogled in izvoz)
+	H.264 export encoding	Kodiranje izvoza H.264
+	H.265 export encoding	Kodiranje izvoza H.265
+	not enough free memory	ni dovolj prostega pomnilnika
+	the backend does not take this job here	zaledje te naloge tukaj ne prevzame
