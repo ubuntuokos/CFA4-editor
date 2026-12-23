@@ -6505,3 +6505,9 @@ export.summary	Low	nízká
 	Add Virtual Camera	Přidat virtuální kameru
 	Scene3d	3D scéna
 	Agent	Agent (AI)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titulky tvůrců
+	Credits Editor	Editor titulků tvůrců
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otevřít soubor nebo šablonu titulků tvůrců CFA4 v pracovní ploše Titulky tvůrců editoru CFA4 Qt
+	CFA4 credits file	Soubor titulků tvůrců CFA4
+	CFA4 credits template	Šablona titulků tvůrců CFA4

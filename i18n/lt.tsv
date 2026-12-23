@@ -6508,3 +6508,9 @@ export.summary	Low	žema
 	Add Virtual Camera	Pridėti virtualią kamerą
 	Scene3d	3D scena
 	Agent	Agentas
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titrai
+	Credits Editor	Titrų rengyklė
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Atverti CFA4 titrų failą arba šabloną CFA4 Qt rengyklės darbo srityje „Titrai“
+	CFA4 credits file	CFA4 titrų failas
+	CFA4 credits template	CFA4 titrų šablonas

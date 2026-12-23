@@ -6504,3 +6504,9 @@
 	Add 3D Scene Node	Aggiungi nodo di scena 3D
 	Add Virtual Camera	Aggiungi videocamera virtuale
 	Scene3d	Scena 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titoli di coda
+	Credits Editor	Editor dei titoli di coda
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Apri un file o un modello di titoli di coda CFA4 nell’area di lavoro Titoli di coda dell’editor Qt di CFA4
+	CFA4 credits file	File di titoli di coda CFA4
+	CFA4 credits template	Modello di titoli di coda CFA4

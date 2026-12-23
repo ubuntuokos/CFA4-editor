@@ -6510,3 +6510,9 @@
 	Add Virtual Camera	Ajouter une caméra virtuelle
 	Scene3d	Scène 3D
 	Agent	Agent IA
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Générique
+	Credits Editor	Éditeur de générique
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Ouvrir un fichier ou un modèle de générique CFA4 dans l’espace de travail Générique de l’éditeur Qt de CFA4
+	CFA4 credits file	Fichier de générique CFA4
+	CFA4 credits template	Modèle de générique CFA4

@@ -12,14 +12,12 @@
        (Styling.toml with a spreadsheet) are imported, never claimed. -->
   <mime-type type="application/x-cfa4-credits">
     <comment>CFA4 credits file</comment>
-    <comment xml:lang="hu">CFA4 stáblista-fájl</comment>
     <sub-class-of type="application/json"/>
     <icon name="io.github.ubuntuokos.cfa4"/>
     <glob pattern="*.cfa4credits"/>
   </mime-type>
   <mime-type type="application/x-cfa4-credits-template">
     <comment>CFA4 credits template</comment>
-    <comment xml:lang="hu">CFA4 stáblista-sablon</comment>
     <sub-class-of type="application/json"/>
     <icon name="io.github.ubuntuokos.cfa4"/>
     <glob pattern="*.cfa4credtpl"/>

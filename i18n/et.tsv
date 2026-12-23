@@ -6507,3 +6507,9 @@ export.summary	Low	madal
 	Add Virtual Camera	Lisa virtuaalkaamera
 	Scene3d	3D-stseen
 	Agent	AI-agent
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Tiitrid
+	Credits Editor	Tiitrite redaktor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Ava CFA4 tiitrifail või -mall CFA4 Qt redaktori tööalas Tiitrid
+	CFA4 credits file	CFA4 tiitrifail
+	CFA4 credits template	CFA4 tiitrimall

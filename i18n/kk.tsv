@@ -6506,3 +6506,9 @@ export.summary	Low	төмен
 	Add 3D Scene Node	3D сахна түйінін қосу
 	Add Virtual Camera	Виртуалды камераны қосу
 	Scene3d	3D сахна
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титрлер
+	Credits Editor	Титрлер өңдегіші
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 титрлер файлын немесе үлгісін CFA4 Qt өңдегішінің «Титрлер» жұмыс аймағында ашу
+	CFA4 credits file	CFA4 титрлер файлы
+	CFA4 credits template	CFA4 титрлер үлгісі

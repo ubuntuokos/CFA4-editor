@@ -6487,3 +6487,9 @@
 	Add 3D Scene Node	Додати вузол 3D-сцени
 	Add Virtual Camera	Додати віртуальну камеру
 	Scene3d	3D-сцена
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титри
+	Credits Editor	Редактор титрів
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Відкрити файл або шаблон титрів CFA4 у робочій області «Титри» редактора CFA4 Qt
+	CFA4 credits file	Файл титрів CFA4
+	CFA4 credits template	Шаблон титрів CFA4

@@ -6505,3 +6505,9 @@ export.summary	Low	低
 	Scene3d	3D 場景
 	Agent	代理
 	(start of the plan)	(計畫開頭)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 演職員表
+	Credits Editor	演職員表編輯器
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	在 CFA4 Qt 編輯器的演職員表工作區中開啟 CFA4 演職員表檔案或範本
+	CFA4 credits file	CFA4 演職員表檔案
+	CFA4 credits template	CFA4 演職員表範本

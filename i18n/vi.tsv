@@ -6505,3 +6505,9 @@ export.summary	Low	thấp
 	Add Virtual Camera	Thêm camera ảo
 	Scene3d	Cảnh 3D
 	(start of the plan)	(phần đầu kế hoạch)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Danh đề
+	Credits Editor	Trình soạn danh đề
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Mở tệp hoặc mẫu danh đề CFA4 trong không gian làm việc Danh đề của trình biên tập CFA4 Qt
+	CFA4 credits file	Tệp danh đề CFA4
+	CFA4 credits template	Mẫu danh đề CFA4

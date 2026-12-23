@@ -6506,3 +6506,9 @@ export.summary	Low	χαμηλή
 	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
 	Add Virtual Camera	Προσθήκη εικονικής κάμερας
 	Scene3d	Σκηνή 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Τίτλοι συντελεστών
+	Credits Editor	Επεξεργαστής τίτλων συντελεστών
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Άνοιγμα αρχείου ή προτύπου τίτλων συντελεστών CFA4 στον χώρο εργασίας Τίτλοι συντελεστών του επεξεργαστή CFA4 Qt
+	CFA4 credits file	Αρχείο τίτλων συντελεστών CFA4
+	CFA4 credits template	Πρότυπο τίτλων συντελεστών CFA4
