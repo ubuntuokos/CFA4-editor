@@ -326,6 +326,8 @@ def result_status(command: str, result: Any) -> str | None:
         if missing:
             text += "; " + fmt("no column for {names}", names=", ".join(missing))
         return text
+    if command == "export.batchShots":
+        return fmt("{n} exports queued (the Export window shows the queue)", n=count("queued"))
     return None
 
 
