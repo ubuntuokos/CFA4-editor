@@ -34,6 +34,9 @@ pub fn preset_key(name: &str) -> String {
 /// The default preset (Quick Export, a fresh Export mode).
 pub const DEFAULT_PRESET: &str = "Match Source – Adaptive High Bitrate";
 
+/// The 4K UHD frame size of the T/UWA 008 exchange presets.
+const UHD_4K: (u32, u32) = (3840, 2160);
+
 fn h264(size: Option<(u32, u32)>, kbps: u32, max_kbps: u32) -> ExportSettings {
     ExportSettings {
         format: Format::H264,
@@ -325,6 +328,30 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
             bc,
             "MXF OP1a, uncompressed 10-bit Y'CbCr 4:2:2 in the v210 layout (SMPTE ST 384), 24-bit 48 kHz PCM, start timecode",
             mxf(Format::MxfOp1a, MxfVideoCodec::V210, ""),
+        ),
+        p(
+            "4K Exchange (T/UWA 008) – ProRes 422 HQ",
+            bc,
+            "QuickTime, ProRes 422 HQ (10-bit 4:2:2) at 3840×2160, 24-bit 48 kHz PCM; the frame rate follows the sequence (the standard lists 50, 60, 100 and 120 fps). The parameters of T/UWA 008 §4.3.1, not a certification",
+            ExportSettings { frame_size: Some(UHD_4K), ..mov(Format::ProRes, "hq") },
+        ),
+        p(
+            "4K Exchange (T/UWA 008) – DNxHR HQX",
+            bc,
+            "QuickTime, DNxHR HQX (10-bit 4:2:2) at 3840×2160, 24-bit 48 kHz PCM; the frame rate follows the sequence. The parameters of T/UWA 008 §4.3.1, not a certification",
+            ExportSettings { frame_size: Some(UHD_4K), ..mov(Format::DnxHr, "hqx") },
+        ),
+        p(
+            "4K Exchange (T/UWA 008) – MXF OP1a ProRes 422 HQ",
+            bc,
+            "MXF OP1a, ProRes 422 HQ (10-bit 4:2:2) at 3840×2160, 24-bit 48 kHz PCM, start timecode; the frame rate follows the sequence. The parameters of T/UWA 008 §4.3.1, not a certification",
+            ExportSettings { frame_size: Some(UHD_4K), ..mxf(Format::MxfOp1a, MxfVideoCodec::ProRes, "hq") },
+        ),
+        p(
+            "4K Exchange (T/UWA 008) – HEVC 60 Mbps",
+            bc,
+            "MP4, HEVC at 3840×2160, VBR 1 pass, 60 Mbps target (the standard asks above 50 Mbps), AAC 320 kbps 48 kHz. The picture is 10-bit Main 10 only for an HDR (PQ or HLG) sequence; an SDR sequence is coded 8-bit. The parameters of T/UWA 008 §4.3.2, not a certification",
+            ExportSettings { format: Format::Hevc, ..h264(Some(UHD_4K), 60_000, 72_000) },
         ),
         p(
             "MXF OP-Atom DNxHR (Avid)",
