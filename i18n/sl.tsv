@@ -698,6 +698,16 @@
 	Parade ({kind})	Parada ({kind})
 	Parade Type	Vrsta parade
 	Presets	Prednastavitve
+	Artistic	Umetniški
+	Undistort	Odstrani popačenje
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialni K1
+	Radial K2	Radialni K2
+	Radial K3	Radialni K3
+	Tangential P1	Tangencialni P1
+	Tangential P2	Tangencialni P2
+	Focal Length (px, 0 = frame width)	Goriščna razdalja (px, 0 = širina sličice)
+	Principal Point	Glavna točka
 	RGB	RGB
 	RGB-White	RGB-belo
 	Rec. 2100	Rec. 2100

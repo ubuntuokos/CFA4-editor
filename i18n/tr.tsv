@@ -698,6 +698,16 @@
 	Align center	Ortaya hizala
 	Box	Kutu
 	CEA-608	CEA-608
+	Artistic	Sanatsal
+	Undistort	Bozulmayı gider
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radyal K1
+	Radial K2	Radyal K2
+	Radial K3	Radyal K3
+	Tangential P1	Teğetsel P1
+	Tangential P2	Teğetsel P2
+	Focal Length (px, 0 = frame width)	Odak uzaklığı (px, 0 = kare genişliği)
+	Principal Point	Ana nokta
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Bir altyazı parçası oluşturun veya altyazı dosyası içe aktarın.
 	Create captions	Altyazı oluştur

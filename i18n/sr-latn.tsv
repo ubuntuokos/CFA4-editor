@@ -698,6 +698,16 @@
 	Thumbnail View	Prikaz sličica
 	Up One Level	Nivo više
 	Video Files	Video datoteke
+	Artistic	Umetnički
+	Undistort	Ukloni distorziju
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radijalni K1
+	Radial K2	Radijalni K2
+	Radial K3	Radijalni K3
+	Tangential P1	Tangencijalni P1
+	Tangential P2	Tangencijalni P2
+	Focal Length (px, 0 = frame width)	Žižna daljina (px, 0 = širina kadra)
+	Principal Point	Glavna tačka
 	{sel} of {total} items selected	Izabrano {sel} od {total} stavki
 	{total} items	{total} stavki
 	#	#

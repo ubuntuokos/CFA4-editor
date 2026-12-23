@@ -698,6 +698,16 @@
 	Ignore Hours	Ignora ore
 	first marker	primo marcatore
 	Offset Audio by:	Sfalsa audio di:
+	Artistic	Artistico
+	Undistort	Rimuovi distorsione
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiale K1
+	Radial K2	Radiale K2
+	Radial K3	Radiale K3
+	Tangential P1	Tangenziale P1
+	Tangential P2	Tangenziale P2
+	Focal Length (px, 0 = frame width)	Lunghezza focale (px, 0 = larghezza fotogramma)
+	Principal Point	Punto principale
 	Offset:	Sfalsamento:
 	 frames	 fotogrammi
 	Reference track:	Traccia di riferimento:

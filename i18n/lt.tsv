@@ -698,6 +698,16 @@
 	Rec. 601	Rec. 601
 	Rec. 709	Rec. 709
 	Scope settings	Skalių nustatymai
+	Artistic	Meninis
+	Undistort	Pašalinti iškraipymą
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialusis K1
+	Radial K2	Radialusis K2
+	Radial K3	Radialusis K3
+	Tangential P1	Tangentinis P1
+	Tangential P2	Tangentinis P2
+	Focal Length (px, 0 = frame width)	Židinio nuotolis (px, 0 = kadro plotis)
+	Principal Point	Pagrindinis taškas
 	Signal Scale	Signalo skalė
 	Vectorscope (YUV)	Vektorskopas (YUV)
 	Vectorscope + Waveform YC	Vektorskopas + bangos forma YC

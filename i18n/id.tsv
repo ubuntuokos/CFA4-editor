@@ -698,6 +698,16 @@
 	Audio	Audio
 	Merge Clips	Gabungkan Klip
 	Create Multi-Camera Source Sequence	Buat Sekuens Sumber Multi-Kamera
+	Artistic	Artistik
+	Undistort	Hilangkan distorsi
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangensial P1
+	Tangential P2	Tangensial P2
+	Focal Length (px, 0 = frame width)	Panjang fokus (px, 0 = lebar bingkai)
+	Principal Point	Titik utama
 	Synchronize Clips	Sinkronkan Klip
 	Clip Name:	Nama Klip:
 	Sequence Name:	Nama Sekuens:

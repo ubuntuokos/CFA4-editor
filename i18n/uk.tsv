@@ -698,6 +698,16 @@
 	Step Back 1 Frame (Left)	Крок назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Відтворення/стоп (Space)
 	Step Forward 1 Frame (Right)	Крок уперед на 1 кадр (Right)
+	Artistic	Художній
+	Undistort	Прибрати спотворення
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радіальний K1
+	Radial K2	Радіальний K2
+	Radial K3	Радіальний K3
+	Tangential P1	Тангенціальний P1
+	Tangential P2	Тангенціальний P2
+	Focal Length (px, 0 = frame width)	Фокусна відстань (px, 0 = ширина кадру)
+	Principal Point	Головна точка
 	Go to Out (Shift+O)	До точки виходу (Shift+O)
 	Insert (,)	Вставлення (,)
 	Overwrite (.)	Перезапис (.)

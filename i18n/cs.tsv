@@ -698,6 +698,16 @@
 	In	Vstup
 	Lift selected text	Vyzvednout vybraný text
 	Merge selected captions	Sloučit vybrané titulky
+	Artistic	Umělecký
+	Undistort	Odstranit zkreslení
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiální K1
+	Radial K2	Radiální K2
+	Radial K3	Radiální K3
+	Tangential P1	Tangenciální P1
+	Tangential P2	Tangenciální P2
+	Focal Length (px, 0 = frame width)	Ohnisková vzdálenost (px, 0 = šířka snímku)
+	Principal Point	Hlavní bod
 	New {format} track	Nová stopa {format}
 	No captions on this track. Press + to add one at the playhead.	V této stopě nejsou žádné titulky. Stisknutím + přidáte titulek na přehrávací hlavě.
 	No matching captions.	Žádné odpovídající titulky.

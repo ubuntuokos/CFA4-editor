@@ -698,6 +698,16 @@
 	Video Files	Видео датотеке
 	{sel} of {total} items selected	Изабрано {sel} од {total} ставки
 	{total} items	{total} ставки
+	Artistic	Уметнички
+	Undistort	Уклони дисторзију
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радијални K1
+	Radial K2	Радијални K2
+	Radial K3	Радијални K3
+	Tangential P1	Тангенцијални P1
+	Tangential P2	Тангенцијални P2
+	Focal Length (px, 0 = frame width)	Жижна даљина (px, 0 = ширина кадра)
+	Principal Point	Главна тачка
 	#	#
 	Add caption at playhead	Додај титл на глави за репродукцију
 	Add captions	Додај титлове

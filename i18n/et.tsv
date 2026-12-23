@@ -698,6 +698,16 @@
 	Vectorscope + Waveform YC	Vektorskoop + lainekuju YC
 	Vectorscope HLS	Vektorskoop HLS
 	Vectorscope Targets	Vektorskoobi sihtmärgid
+	Artistic	Kunstiline
+	Undistort	Eemalda moonutus
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaalne K1
+	Radial K2	Radiaalne K2
+	Radial K3	Radiaalne K3
+	Tangential P1	Tangentsiaalne P1
+	Tangential P2	Tangentsiaalne P2
+	Focal Length (px, 0 = frame width)	Fookuskaugus (px, 0 = kaadri laius)
+	Principal Point	Peapunkt
 	Vectorscope YUV	Vektorskoop YUV
 	Waveform	Lainekuju
 	Waveform (Luma)	Lainekuju (luma)

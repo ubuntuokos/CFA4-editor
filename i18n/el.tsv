@@ -698,6 +698,16 @@
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Δημιουργήστε κομμάτι υποτίτλων ή εισαγάγετε αρχείο υποτίτλων.
 	Create captions	Δημιουργία υποτίτλων
+	Artistic	Καλλιτεχνικό
+	Undistort	Αφαίρεση παραμόρφωσης
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Ακτινικό K1
+	Radial K2	Ακτινικό K2
+	Radial K3	Ακτινικό K3
+	Tangential P1	Εφαπτομενικό P1
+	Tangential P2	Εφαπτομενικό P2
+	Focal Length (px, 0 = frame width)	Εστιακή απόσταση (px, 0 = πλάτος καρέ)
+	Principal Point	Κύριο σημείο
 	Create new caption track	Δημιουργία νέου κομματιού υποτίτλων
 	Delete selected captions	Διαγραφή επιλεγμένων υποτίτλων
 	Export captions…	Εξαγωγή υποτίτλων…

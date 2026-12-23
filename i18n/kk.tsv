@@ -698,6 +698,16 @@
 	Presets	Алдын ала орнатулар
 	RGB	RGB
 	RGB-White	RGB-ақ
+	Artistic	Көркемдік
+	Undistort	Бұрмалауды алып тастау
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиалды K1
+	Radial K2	Радиалды K2
+	Radial K3	Радиалды K3
+	Tangential P1	Тангенциалды P1
+	Tangential P2	Тангенциалды P2
+	Focal Length (px, 0 = frame width)	Фокус қашықтығы (px, 0 = кадр ені)
+	Principal Point	Басты нүкте
 	Rec. 2100	Rec. 2100
 	Rec. 601	Rec. 601
 	Rec. 709	Rec. 709

@@ -698,6 +698,16 @@
 	first marker	最初のマーカー
 	Offset Audio by:	オーディオのオフセット:
 	Offset:	オフセット:
+	Artistic	アーティスティック
+	Undistort	歪み補正
+	Brown-Conrady	ブラウン・コンラディ
+	Radial K1	放射状 K1
+	Radial K2	放射状 K2
+	Radial K3	放射状 K3
+	Tangential P1	接線 P1
+	Tangential P2	接線 P2
+	Focal Length (px, 0 = frame width)	焦点距離（px、0＝フレーム幅）
+	Principal Point	主点
 	 frames	 フレーム
 	Reference track:	基準トラック:
 	lowest (V1…)	最下段 (V1…)

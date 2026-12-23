@@ -698,6 +698,16 @@
 	{n} clip(s): {names}	{n} clip(s): {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clip(s) seleccionado(s); el clip de la pista de referencia no se mueve.
 	Synchronize Point	Punto de sincronización
+	Artistic	Artístico
+	Undistort	Quitar distorsión
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangencial P1
+	Tangential P2	Tangencial P2
+	Focal Length (px, 0 = frame width)	Distancia focal (px, 0 = ancho del fotograma)
+	Principal Point	Punto principal
 	Ignore Hours	Ignorar horas
 	first marker	primer marcador
 	Offset Audio by:	Desplazar el audio:
