@@ -2,10 +2,10 @@
 
 | Dokumentumadat | Érték |
 |---|---|
-| Verzió | 1.3 (a 2026-12-12-i terv–valóság ellenőrzés után; a fájlnév változatlan) |
+| Verzió | 1.4 (a 2026-12-18-i W2-előkészítés után; a fájlnév változatlan) |
 | Állapot | **Jóváhagyva** (István, 2026-11-22 22:44, „a tervet jóváhagyom, véglegesítsd és kezd el a fejlesztést”). A fejlesztés a 6. pont sorrendjében indul; a D-2 (KDN-11) és a D-4 (KDN-13) pontig az érintett KDN-pont áll |
 | Átvezetés | **2026-11-27 (István jóváhagyta, 22:04–22:06):** a 2026-11-23-i duplikáció-ellenőrzés eredménye és a `main` @ `9f38bfea` szerinti frissítés (W0). A W1-hez a kiegészítő tárolók és a forkok 2026-11-22-i befagyasztott állapota érvényes; W2–W5 előtt újra kell elemezni őket |
-| Dátum | 2026-11-22 (1.3: 2026-12-12) |
+| Dátum | 2026-11-22 (1.3: 2026-12-12; 1.4: 2026-12-23) |
 | Alap | CFA4 `main` @ `963b0313` (2026-11-22); `CFA4-AI_modules` @ `e2746cb` (2026-11-16) |
 | Módszer | Csak olvasás: a `main` fája és tervei, a nyitott PR-ok címei (a #1559 diffje), a `CFA4-AI_modules` ADR 0008-ja, a 11 kiegészítő tároló és a 7 Kdenlive-automatizálási fork. Kódot nem futtattam, tesztet nem indítottam |
 | Alapterv | [`CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`](CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (jóváhagyva 2026-11-03). Ez a dokumentum a **KDN-36** (újraelemzési kapu) és a IV. pont kapujának elvégzése; az alapterv pontszámai változatlanok, jelölésük 2026-11-23-tól KDN-<n> (régen K<n>; lásd az Azonosítók sort) |
@@ -159,7 +159,7 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 |---|---|---|---|---|
 | **W0** | Terv elfogadása; D-1…D-7 (D-8…D-10 a 2026-11-27-i átvezetéssel jött); az alapterv átvezetése (az 5A pontjainak törlése, hivatkozásra cserélve) | tulajdonosi jóváhagyás | – | **Elvégezve 2026-11-27** (István jóváhagyta; a végrehajtási terv 1.2; az alapterv átvezetése ugyanebben a PR-ban) |
 | **W1 — `.kdenlive` és MI nélküli mag** | KDN-1 (hátralévő rész: effekt- és átmenet-leképezés), KDN-20 (bekötés), KDN-25 az SC-5 közös magjára; KDN-11 (szűkítve) | D-2 a KDN-11-hez; a mag és a KDN-20-tábla kész | KDN-1+KDN-20+KDN-25 25–45 felső korlát (a mag és a tábla kész, újrabecslendő a kapunál), KDN-11 3–6 | a KDN-1 „Kész, ha”: mintaprojektek megnyílnak, vágópontok képkocka-pontosak, kompatibilitási jelentés, ellenséges bemenet nem pánik; `melt`-összevetés CI-ben |
-| **W2 — kicsi, motoros** | KDN-15 (szűkítve), KDN-38 (szűkítve, V3 után) (a KDN-21, KDN-23, KDN-45, KDN-46 kész, 5A) | V3 a KDN-38-hoz; a W2 előtt a forkok és kiegészítő tárolók újraelemzése | KDN-15 6–10, KDN-38 10–20 | pontonként a „Kész, ha” sor |
+| **W2 — kicsi, motoros** | **KDN-15** (szűkítve) lépésekben, PR-onként egy: (a) YouTube-fejezetszöveg-parancs (`HH:MM:SS Név` a sorozat Chapter jelölőiből; az MP4/MOV/WebM/HLS fejezetírás megvan), (b) borítókép beágyazása (MP4/MOV/M4A `covr`), (c) felhasználói render utáni parancs (D-11 szerint). **KDN-38** (szűkítve) **blokkolt**: a V3 és a közös `destructive` mező (GESTURE-001 V-19/MG0) a `main`-en nincs, és másik projekt feladata (a KDN-21, KDN-23, KDN-45, KDN-46 kész, 5A) | a forkok és kiegészítő tárolók újraelemzése (D-8) vagy a fagyasztott állapot kifejezett engedélye (D-12); V3 a KDN-38-hoz | KDN-15 6–10, KDN-38 10–20 | pontonként a „Kész, ha” sor |
 | **W3 — közös infrastruktúrára épülők** | KDN-14, KDN-16, KDN-13 | render F3/C0; ACS-8/`cfa4-tasks`; D-4; a KDN-16 előtt egyeztetés a `LOSSLESS-MEDIA-TOOLS-001`-gyel (#1124) | KDN-14 70–120, KDN-16 25–40, KDN-13 35–55 | két gépen azonos kimenet (KDN-14) |
 | **W4 — Qt6-felület és motor** | KDN-8, KDN-49, KDN-50, KDN-51, KDN-53, KDN-57–KDN-60 | a QT6-FINISH-001 kapui | 50–100 | Qt-teszt Wayland/X11 (KDN-60), automatizálási azonosítók |
 | **W5 — licenc- vagy MI-kapuhoz kötött** | KDN-24, KDN-34 | licenc-ellenőrzés; AI-F5; KDN-16 | 23–37 | az ADR 0008 kapuk kilépési feltételei |
@@ -180,6 +180,9 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 | **D-8** | **A kiegészítő tárolók és a forkok újraelemzése** (2026-11-27, **eldöntve a W1-re:** a 2026-11-22-i befagyasztott állapot érvényes) | W2–W5 előtt új elemzés; a `CFA4-AI_modules` ADR 0008 és `docs/ai/` szövege is ellenőrizendő |
 | **D-9** | **KDN-38 és GESTURE V-19/MG0:** a `CommandSpec`-nek nincs destruktív jelölője | Egy közös mező, egyeztetve a GESTURE-001 gazdájával |
 | **D-10** | **KDN-16 és #1124:** a LOSSLESS-MEDIA-TOOLS-001 nyitott, a kötegelt átkódolás átfedhet vele | Egyeztetés az #1124 gazdájával a KDN-16 indítása előtt |
+| **D-11** | **KDN-15 render utáni parancs:** külső program futtatása a felhasználó megadott parancsával biztonsági kérdés | Nincs shell, csak program + argumentumlista, a kimeneti út helyettesítőként; a parancsot csak a GUI saját gesztusa állíthatja be (`human_only`, R5.12), a vezérlőcsatorna, az MCP és a CLI nem; időkorlát, kimenetnaplózás. Ez a (c) lépés, az (a) és (b) után |
+| **D-12** | **A W2 előtti fork-újraelemzés (D-8) nem végezhető el:** a Kdenlive-forkok és a kiegészítő tárolók nincsenek a munkamenet GitHub-hozzáférésében | A tulajdonos vagy hozzáadja őket, vagy a KDN-15-höz kifejezetten engedélyezi a 2026-11-22-i fagyasztott állapotot (a KDN-15 forrásai: `post-render-script` GPL-3.0-or-later, `kdenlive-clipper` MIT; csak a működési elv kell, kód nem). Döntésig a W2 kódolása nem indul |
+| **D-13** | **Nyitott PR-ok:** 2026-12-23-án 85 nyitott PR (§2.6: 30 fölött új munka csak a tulajdonos kifejezett kérésére) | A W2 minden lépését a tulajdonos kérje (a 2026-12-23-i „mehet” a tervváltozat jóváhagyása, nem a D-12 döntése) |
 
 ## 8. Mit nem ellenőriztem
 
@@ -195,6 +198,7 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 
 | Dátum | Változás |
 |---|---|
+| 2026-12-23 | 1.4 (jóváhagyva, István 2026-12-23 12:50 „jóváhagyom véglegesítsd és mehet”): a W2-előkészítés átvezetése (jelentés: `proposals/kdenlive-w2-elokeszites-2026-12-18.md`, `main` @ `92194d6f`). A W2 sora lépésekre bontva (KDN-15 a, b, c; KDN-38 blokkolt), új D-11 (render utáni parancs biztonsága), D-12 (fork-újraelemzés nem elvégezhető), D-13 (85 nyitott PR). A pontszámok és a fájlnév változatlanok |
 | 2026-12-12 | 1.3 (jóváhagyva, István 2026-12-12 23:12 „javaslataidat elfogadom, véglegesítsd”): terv–valóság ellenőrzés a `main` @ `202bbf6f` állapotával (jelentés: `proposals/kdenlive-terv-valosag-ellenorzes-2026-12-12.md`). 5A: +KDN-21, KDN-23, KDN-45, KDN-46 (kész); 5B: a KDN-1/20/25 sor állapota frissítve (átmenet, effekt-paraméter, jelentés-osztályok kész; beágyazott szekvenciák PR #771; melt-oracle PR #475); a W2 sora és a számok (41 kikerül / 21 marad, 20 a táblában) újraszámolva. A pontszámok és a fájlnév változatlanok |
 | 2026-11-27 | 1.2 (jóváhagyva, István 22:04–22:06): a 2026-11-23-i duplikáció-ellenőrzés átvezetése (W0) a `main` @ `9f38bfea` állapotával. 5A: +9 pont (KDN-10, 12, 18, 37, 47, 48, 52, 55, 61); 5B: tizenegy pont szűkítve/áthelyezve, a KDN-1 és KDN-20 állapota frissítve; hullámok és becslés újraszámolva; D-7 frissítve, D-8…D-10 új. A pontszámok és a fájlnév változatlanok |
 | 2026-11-23 | Jelölés: a Kdenlive-pontok `K<n>` jele `KDN-<n>` lett (ütközés a `LOSSLESS-MEDIA-TOOLS-001` K1–K16 jelölésével, D-6 eldöntve). Tartalmi változás nincs |
