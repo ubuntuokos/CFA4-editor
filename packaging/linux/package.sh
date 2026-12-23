@@ -15,6 +15,7 @@
 # in lib/cfa4/ffmpeg-VERSION.
 # `live-studio` (not a default format) builds cfa4-live-studio, the separate .deb with CFA4's own libobs build
 # (CFA4_LIBOBS_PREFIX, default /opt/cfa4/libobs-33.0.1) and cfa4-studio-host (CFA4-LIVE-STUDIO-001 S0p).
+# Together with `tar` or `appimage` the same content also goes into that archive, relocatable (XII.4).
 # `restricted` (not a default format) builds cfa4-restricted-extras, the separate .deb with the same
 # FFmpeg plus x264/x265 (`--restricted` build) in /opt/cfa4/ffmpeg-VERSION-restricted (Ubuntu
 # model, docs/licensing.md §7). --without-ffmpeg is for local tests of the tarball only.
@@ -227,10 +228,27 @@ if command -v appstreamcli >/dev/null; then
   appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 fi
 
+# CFA4-LIVE-STUDIO-001 XII.4 (S0p): the tarball and the AppImage carry the same live-studio content as the
+# cfa4-live-studio .deb, relocatable (libobs and the host under usr/lib/cfa4 and usr/bin, $ORIGIN RUNPATH,
+# the Ubuntu libraries it loads are the host's: usr/share/doc/cfa4-live-studio/DEPENDS.txt). Only on request:
+# --formats "tar live-studio" or "appimage live-studio". The .deb keeps its own /opt/cfa4 tree (below).
+LIVE_BUNDLE="$WORK/live-bundle"
+if has live-studio && { has tar || has appimage; }; then
+  [[ "$WITH_FFMPEG" == 1 ]] || { echo "error: the live-studio bundle runs on CFA4's FFmpeg; drop --without-ffmpeg" >&2; exit 2; }
+  LIBOBS_BUILD="${CFA4_LIBOBS_PREFIX:-/opt/cfa4/libobs-33.0.1}"
+  bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE_BUNDLE" --bundle --ffmpeg-name "ffmpeg-$FFMPEG_VERSION" \
+    --depends-out "$WORK/live-bundle-depends.txt"
+  install -Dm755 "$BIN/cfa4-studio-host" "$LIVE_BUNDLE/usr/bin/cfa4-studio-host"
+  strip "$LIVE_BUNDLE/usr/bin/cfa4-studio-host" 2>/dev/null || true
+  install -Dm644 "$WORK/live-bundle-depends.txt" "$LIVE_BUNDLE/usr/share/doc/cfa4-live-studio/DEPENDS.txt"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$LIVE_BUNDLE"
+fi
+
 # ---- .tar.gz ------------------------------------------------------------------------------------
 if has tar; then
   mkdir -p "$WORK/tar"
   cp -R "$STAGE/usr" "$WORK/tar/$BASENAME"
+  [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/usr/." "$WORK/tar/$BASENAME/"
   install -m755 "$HERE/install.sh" "$WORK/tar/$BASENAME/install.sh"
   tar -C "$WORK/tar" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
   echo "wrote $DIST/$BASENAME.tar.gz"
@@ -312,6 +330,7 @@ fi
 if has appimage; then
   APPDIR="$WORK/CFA4.AppDir"
   cp -R "$STAGE" "$APPDIR"
+  [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/." "$APPDIR/"
   # The Qt GUI with its own PySide6 / Qt 6 (an AppImage cannot depend on the host's
   # python3-pyside6), from the hash-pinned wheels, with their licences and source offer.
   python3 "$HERE/stage-pyside6.py" --wheels "${CFA4_PYSIDE6_WHEELS:?set CFA4_PYSIDE6_WHEELS to the local PySide6 wheelhouse}" \
