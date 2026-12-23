@@ -193,6 +193,15 @@ no clipped samples, loudness range reported (optional), frame count exact, durat
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
 
+**UWA parameter profiles** (`cfa4-qc-profile/2`, owner-approved 2026-12-23, plan `CODEC-BACKLOG-PLAN`, chapter "UWA-szabványok hasznosítása", item U2):
+`uwa-012-1-programme-4k` / `uwa-012-1-programme-8k` (T/UWA 012.1-2023: MXF OP1a, 4:2:2 or 4:4:4, 10 or 12 bit, BT.2020 HLG or PQ, audio 48 kHz
+or higher, true peak ≤ −2 dBTP, loudness −24 LKFS ±2 LU, A/V offset 20 ms, warn to 60 ms), `uwa-012-3-avs2-4k` / `uwa-012-3-avs3-8k`
+(T/UWA 012.3-2022: picture size, 4:2:0, 10 or 12 bit, BT.2020 HLG or PQ), `uwa-008-4k-edited-exchange` / `uwa-008-4k-compressed-exchange`
+(T/UWA 008-2022 §4.3.1 / §4.3.2: 3840×2160 or larger, 10 bit or more, BT.2020 HLG or PQ, 48 kHz). They check parameters only: a pass is not an
+UWA certification and the profiles never say "compliant". The standards' text is not copied; only the numeric requirements are. Not checked
+because no QC check measures it yet: bitrate and bitrate window, frame rate, GOP length, CBR fluctuation, signal range, programme length.
+The codec is not constrained either (the probe labels of AVS2/AVS3/XAVC-I/JPEG XS are not settled); the picture size, depth, chroma and colour are.
+
 ## Resumable run (TV-F1)
 
 The full decode is the slow part, and it runs stream by stream (the video stream, then each audio

@@ -43,6 +43,12 @@ pub const BUILTIN: &[(&str, &str)] = &[
     ("archive-prores-mov", include_str!("../profiles/archive-prores-mov.toml")),
     ("mezzanine", include_str!("../profiles/mezzanine.toml")),
     ("custom-blank", include_str!("../profiles/custom-blank.toml")),
+    ("uwa-012-1-programme-4k", include_str!("../profiles/uwa-012-1-programme-4k.toml")),
+    ("uwa-012-1-programme-8k", include_str!("../profiles/uwa-012-1-programme-8k.toml")),
+    ("uwa-012-3-avs2-4k", include_str!("../profiles/uwa-012-3-avs2-4k.toml")),
+    ("uwa-012-3-avs3-8k", include_str!("../profiles/uwa-012-3-avs3-8k.toml")),
+    ("uwa-008-4k-edited-exchange", include_str!("../profiles/uwa-008-4k-edited-exchange.toml")),
+    ("uwa-008-4k-compressed-exchange", include_str!("../profiles/uwa-008-4k-compressed-exchange.toml")),
 ];
 
 /// Whether a check (or the human review) must have a result for the QC to pass.
@@ -393,6 +399,33 @@ unexpected_streams = "warn"
             assert_eq!(p.schema, PROFILE_SCHEMA);
             assert!(p.target.is_none() && p.tolerance.is_none());
         }
+    }
+
+    #[test]
+    fn uwa_profiles_carry_their_parameters() {
+        let get = |id: &str| QcProfile::builtin(id).unwrap();
+        for (id, _) in BUILTIN.iter().filter(|(id, _)| id.starts_with("uwa-")) {
+            let p = get(id);
+            assert_eq!(p.schema, PROFILE_SCHEMA_V2, "{id}");
+            // the title says what is checked, never that anything is certified or compliant
+            let text = format!("{} {}", p.title, p.description).to_ascii_lowercase();
+            assert!(!text.contains("certified") && !text.contains("compliant"), "{id}");
+            assert!(p.checks["probe.videoFormat"].requirement == Requirement::Mandatory, "{id}");
+        }
+        let v = get("uwa-012-1-programme-4k");
+        assert_eq!(v.checks["audio.truePeak"].pass, Some(Bounds { min: None, max: Some(-2.0) }));
+        assert_eq!(v.checks["audio.loudness"].pass, Some(Bounds { min: Some(-26.0), max: Some(-22.0) }));
+        assert_eq!(v.checks["integrity.avOffset"].pass, Some(Bounds { min: Some(-20.0), max: Some(20.0) }));
+        assert_eq!(v.checks["integrity.avOffset"].accept, Some(Bounds { min: Some(-60.0), max: Some(60.0) }));
+        let t = get("uwa-012-1-programme-8k").target.unwrap().video.unwrap();
+        assert_eq!(t.width.unwrap().pass, Bounds { min: Some(7680.0), max: Some(7680.0) });
+        let a = get("uwa-012-3-avs2-4k").target.unwrap().video.unwrap();
+        assert_eq!(a.chroma.unwrap().pass, ["4:2:0"]);
+        assert_eq!(a.height.unwrap().pass, Bounds { min: Some(2160.0), max: Some(2160.0) });
+        let x = get("uwa-012-3-avs3-8k").target.unwrap().video.unwrap();
+        assert_eq!(x.height.unwrap().pass, Bounds { min: Some(4320.0), max: Some(4320.0) });
+        let c = get("uwa-008-4k-edited-exchange").target.unwrap().container.unwrap();
+        assert!(c.allow.iter().any(|l| l == "MXF"));
     }
 
     #[test]
