@@ -13,6 +13,7 @@ pub mod block_flags;
 pub mod block_tables;
 pub mod cdf_set;
 pub mod frame;
+pub mod intra_frame_info;
 pub mod intra_mode;
 pub mod obu;
 pub mod palette_dip;
