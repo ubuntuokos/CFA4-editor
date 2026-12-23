@@ -698,6 +698,23 @@
 	Soften	დარბილება
 	Teal & Orange	ზღვისფერი და ნარინჯისფერი
 	Vibrance	სიცოცხლისუნარიანობა
+	Artistic	მხატვრული
+	Undistort	დამახინჯების მოხსნა
+	Brown-Conrady	Brown-Conrady
+	Radial K1	რადიალური K1
+	Radial K2	რადიალური K2
+	Radial K3	რადიალური K3
+	Tangential P1	ტანგენციალური P1
+	Tangential P2	ტანგენციალური P2
+	Focal Length (px, 0 = frame width)	ფოკუსური მანძილი (px, 0 = კადრის სიგანე)
+	Principal Point	მთავარი წერტილი
+	Shadow/Reflection Catcher	ჩრდილისა და არეკვლის დამჭერი
+	Unshadowed Brightness (0 = brightest surface)	სიკაშკაშე ჩრდილის გარეშე (0 = ყველაზე კაშკაშა ზედაპირი)
+	Shadow Threshold	ჩრდილის ზღვარი
+	Shadow Density	ჩრდილის სიმკვრივე
+	Reflectivity	არეკვლადობა
+	Add Reflection To Plate	არეკვლის დამატება კადრზე
+	Reflection	არეკვლა
 	Vignette	ვინიეტი
 	Warm Film	თბილი ფირი
 	White/Black	თეთრი/შავი
@@ -6507,3 +6524,43 @@ export.summary	Low	დაბალი
 	Add 3D Scene Node	3D სცენის კვანძის დამატება
 	Add Virtual Camera	ვირტუალური კამერის დამატება
 	Scene3d	3D სცენა
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 ტიტრები
+	Credits Editor	ტიტრების რედაქტორი
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4-ის ტიტრების ფაილის ან შაბლონის გახსნა CFA4 Qt რედაქტორის „ტიტრების“ სამუშაო სივრცეში
+	CFA4 credits file	CFA4-ის ტიტრების ფაილი
+	CFA4 credits template	CFA4-ის ტიტრების შაბლონი
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic-ს სჭირდება პაკეტის ენა: მის გარეშე ხმა ინგლისურად (en-US) მოინიშნებოდა.
+	Required (RFC 5646 tag, e.g. hu-HU)	სავალდებულო (RFC 5646 ტეგი, მაგ. ka-GE)
+	As the sound (RFC 5646 tag, e.g. en-US)	როგორც ხმა (RFC 5646 ტეგი, მაგ. ka-GE)
+	Sound language	ხმის ენა
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	აირჩიეთ ხმის ენა: მის გარეშე DCP-o-matic ხმას ინგლისურად (en-US) მონიშნავდა.
+	Smart Cut cancelled; nothing was written.	ჭკვიანი ჭრა გაუქმდა; არაფერი ჩაწერილა.
+	The engine did not start the Smart Cut.	ძრავამ ჭკვიანი ჭრა არ დაიწყო.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-ის სტატუსი
+	Make DCP with DCP-o-matic…	DCP-ის შექმნა DCP-o-matic-ით…
+	Make KDM with DCP-o-matic…	KDM-ის შექმნა DCP-o-matic-ით…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic ხელმისაწვდომია მხოლოდ CFA4-ის .deb პაკეტში.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	დაკავშირებული მოწყობილობები
+	What to do	რა უნდა გააკეთოთ
+	Device access	მოწყობილობებზე წვდომა
+	Deck access (udev rule)	დეკებზე წვდომა (udev-ის წესი)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	მოწყობილობები, რომლებსაც CFA4 ახლა კითხულობს. მოწყობილობა, რომელიც არ მუშაობს, აჩვენებს რა მოხდა და რა უნდა გააკეთოთ.
+	The device list could not be read: {error}	მოწყობილობების სიის წაკითხვა ვერ მოხერხდა: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	udev-ის წესი, რომელიც AJAZZ / MiraBox დეკების root-ის გარეშე გახსნის საშუალებას იძლევა. .deb პაკეტი მას უკვე აინსტალირებს; AppImage-ის ან tarball-ის შემთხვევაში აქ დააინსტალირეთ. Plan… ზუსტ ფაილს აჩვენებს.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	წესის ამ აწყობიდან დაინსტალირება შეუძლებელია. დააკოპირეთ 71-cfa4-deck-adapters.rules CFA4-ის არქივიდან (packaging/linux) ჰოსტზე /etc/udev/rules.d/-ში, თავიდან ჩატვირთეთ udev და მოწყობილობა ხელახლა შეაერთეთ.
+	{pct} %  Paused	{pct} %  პაუზაზეა
+	Batch Shots from Markers…	კადრების ჯგუფური ექსპორტი მარკერებიდან…
+	CLF profile…	CLF პროფილი…
+	Check CLF profile	CLF პროფილის შემოწმება
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF ფაილის შემოწმება SMPTE ST 2136-10 სამაუწყებლო პროფილების მიხედვით
+	Broadcast profile	სამაუწყებლო პროფილი
+	The profile the file declares	ფაილში გამოცხადებული პროფილი
+	{path}: conforms to {profile}	{path}: შეესაბამება {profile}-ს
+	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
+	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება
+	Rolling Shutter Repair	Rolling shutter-ის გასწორება

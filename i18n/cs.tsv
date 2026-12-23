@@ -698,6 +698,23 @@
 	In	Vstup
 	Lift selected text	Vyzvednout vybraný text
 	Merge selected captions	Sloučit vybrané titulky
+	Artistic	Umělecký
+	Undistort	Odstranit zkreslení
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiální K1
+	Radial K2	Radiální K2
+	Radial K3	Radiální K3
+	Tangential P1	Tangenciální P1
+	Tangential P2	Tangenciální P2
+	Focal Length (px, 0 = frame width)	Ohnisková vzdálenost (px, 0 = šířka snímku)
+	Principal Point	Hlavní bod
+	Shadow/Reflection Catcher	Zachycení stínů a odrazů
+	Unshadowed Brightness (0 = brightest surface)	Jas bez stínu (0 = nejjasnější povrch)
+	Shadow Threshold	Práh stínu
+	Shadow Density	Hustota stínu
+	Reflectivity	Odrazivost
+	Add Reflection To Plate	Přidat odraz do záběru
+	Reflection	Odraz
 	New {format} track	Nová stopa {format}
 	No captions on this track. Press + to add one at the playhead.	V této stopě nejsou žádné titulky. Stisknutím + přidáte titulek na přehrávací hlavě.
 	No matching captions.	Žádné odpovídající titulky.
@@ -6504,3 +6521,43 @@ export.summary	Low	nízká
 	Add 3D Scene Node	Přidat uzel 3D scény
 	Add Virtual Camera	Přidat virtuální kameru
 	Scene3d	3D scéna
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titulky tvůrců
+	Credits Editor	Editor titulků tvůrců
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otevřít soubor nebo šablonu titulků tvůrců CFA4 v pracovní ploše Titulky tvůrců editoru CFA4 Qt
+	CFA4 credits file	Soubor titulků tvůrců CFA4
+	CFA4 credits template	Šablona titulků tvůrců CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic potřebuje jazyk balíčku: bez něj by byl zvuk označen jako anglický (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Povinné (značka RFC 5646, např. cs-CZ)
+	As the sound (RFC 5646 tag, e.g. en-US)	Jako zvuk (značka RFC 5646, např. cs-CZ)
+	Sound language	Jazyk zvuku
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Vyberte jazyk zvuku: bez něj by DCP-o-matic označil zvuk jako anglický (en-US).
+	Smart Cut cancelled; nothing was written.	Chytrý střih byl zrušen; nic nebylo zapsáno.
+	The engine did not start the Smart Cut.	Modul nespustil chytrý střih.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stav DCP-o-matic
+	Make DCP with DCP-o-matic…	Vytvořit DCP pomocí DCP-o-matic…
+	Make KDM with DCP-o-matic…	Vytvořit KDM pomocí DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic je k dispozici pouze v balíčku .deb aplikace CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Připojená zařízení
+	What to do	Co dělat
+	Device access	Přístup k zařízením
+	Deck access (udev rule)	Přístup k deckům (pravidlo udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Zařízení, která CFA4 právě čte. Zařízení, které nefunguje, ukáže, co se stalo a co dělat.
+	The device list could not be read: {error}	Seznam zařízení se nepodařilo načíst: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Pravidlo udev, které umožní otevřít decky AJAZZ / MiraBox bez roota. Balíček .deb ho už nainstaluje; u AppImage nebo tarballu ho nainstalujte zde. Plan… ukáže přesný soubor.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Pravidlo nelze z tohoto sestavení nainstalovat. Zkopírujte 71-cfa4-deck-adapters.rules z archivu CFA4 (packaging/linux) do /etc/udev/rules.d/ na hostiteli, znovu načtěte udev a zařízení znovu připojte.
+	{pct} %  Paused	{pct} %  Pozastaveno
+	Batch Shots from Markers…	Dávkový export záběrů z markerů…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Zkontrolovat profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Zkontrolovat soubor CLF podle vysílacích profilů SMPTE ST 2136-10
+	Broadcast profile	Vysílací profil
+	The profile the file declares	Profil, který soubor deklaruje
+	{path}: conforms to {profile}	{path}: vyhovuje profilu {profile}
+	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
+	Rolling Shutter Repair	Oprava rolling shutteru

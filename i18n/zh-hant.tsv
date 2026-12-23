@@ -698,6 +698,23 @@
 	New {format} track	新增 {format} 軌道
 	No captions on this track. Press + to add one at the playhead.	此軌道暫無字幕。按 + 鍵在播放指示器處新增。
 	No matching captions.	無匹配字幕。
+	Artistic	藝術風格
+	Undistort	移除變形
+	Brown-Conrady	Brown-Conrady
+	Radial K1	徑向 K1
+	Radial K2	徑向 K2
+	Radial K3	徑向 K3
+	Tangential P1	切向 P1
+	Tangential P2	切向 P2
+	Focal Length (px, 0 = frame width)	焦距（px，0 = 影格寬度）
+	Principal Point	主點
+	Shadow/Reflection Catcher	陰影／反射擷取器
+	Unshadowed Brightness (0 = brightest surface)	無陰影亮度（0 = 最亮的表面）
+	Shadow Threshold	陰影臨界值
+	Shadow Density	陰影密度
+	Reflectivity	反射率
+	Add Reflection To Plate	將反射加到素材
+	Reflection	反射
 	No matching text.	沒有匹配的文字。
 	No text graphics in this sequence. Add text with the Type tool.	此序列中沒有文字圖形。請使用文字工具新增文字。
 	Open a sequence to search its graphics	開啟序列以搜尋其圖形
@@ -6503,3 +6520,43 @@ export.summary	Low	低
 	Add 3D Scene Node	新增 3D 場景節點
 	Add Virtual Camera	新增虛擬攝影機
 	Scene3d	3D 場景
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 演職員表
+	Credits Editor	演職員表編輯器
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	在 CFA4 Qt 編輯器的演職員表工作區中開啟 CFA4 演職員表檔案或範本
+	CFA4 credits file	CFA4 演職員表檔案
+	CFA4 credits template	CFA4 演職員表範本
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic 需要套件語言：否則聲音會被標示為英語 (en-US)。
+	Required (RFC 5646 tag, e.g. hu-HU)	必填（RFC 5646 標籤，例如 zh-Hant-TW）
+	As the sound (RFC 5646 tag, e.g. en-US)	與聲音相同（RFC 5646 標籤，例如 zh-Hant-TW）
+	Sound language	聲音語言
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	請選擇聲音語言：否則 DCP-o-matic 會把聲音標示為英語 (en-US)。
+	Smart Cut cancelled; nothing was written.	智慧剪下已取消；未寫入任何內容。
+	The engine did not start the Smart Cut.	引擎未啟動智慧剪下。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 狀態
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 製作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 製作 KDM…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic 僅包含在 CFA4 的 .deb 套件中。
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	已連接的裝置
+	What to do	處理方式
+	Device access	裝置存取
+	Deck access (udev rule)	Deck 存取（udev 規則）
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 目前讀取的裝置。無法運作的裝置會顯示發生了什麼事以及該怎麼做。
+	The device list could not be read: {error}	無法讀取裝置清單：{error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	無需 root 即可開啟 AJAZZ / MiraBox Deck 的 udev 規則。.deb 套件已安裝此規則；AppImage 或 tarball 請在此安裝。Plan… 會顯示確切的檔案。
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	無法從此版本安裝該規則。請將 CFA4 壓縮檔（packaging/linux）中的 71-cfa4-deck-adapters.rules 複製到主機的 /etc/udev/rules.d/，重新載入 udev，並重新插入裝置。
+	{pct} %  Paused	{pct} %  已暫停
+	Batch Shots from Markers…	依標記批次匯出鏡頭…
+	CLF profile…	CLF 設定檔…
+	Check CLF profile	檢查 CLF 設定檔
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	依 SMPTE ST 2136-10 廣播設定檔檢查 CLF 檔案
+	Broadcast profile	廣播設定檔
+	The profile the file declares	檔案宣告的設定檔
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合
+	Rolling Shutter Repair	捲簾快門修復

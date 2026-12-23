@@ -518,6 +518,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 grp(fs("additional_scale", "Additional Scale", 100.0, (50.0, 400.0), (50.0, 200.0), "%", 0), "Borders"),
                 grp(b("detailed", "Detailed Analysis", false), "Advanced"),
                 grp(pct("crop_less", "Crop Less <-> Smooth More", 50.0), "Advanced"),
+                grp(b("rolling_shutter", "Rolling Shutter Repair", false), "Advanced"),
             ],
         ),
         // ---- Generate ----
@@ -1158,6 +1159,21 @@ pub(super) fn defs() -> Vec<EffectDef> {
             ],
         ),
         // ---- Utility ----
+        // CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-5: shadow / reflection catcher for CG ground planes
+        video(
+            "catcher",
+            "Shadow/Reflection Catcher",
+            UTILITY,
+            vec![
+                ch("mode", "Mode", &["Shadow", "Reflection"], 0),
+                fs("reference", "Unshadowed Brightness (0 = brightest surface)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
+                pct("threshold", "Shadow Threshold", 2.0),
+                pct("density", "Shadow Density", 100.0),
+                col("shadow_color", "Shadow Color", [0.0, 0.0, 0.0, 1.0]),
+                pct("reflectivity", "Reflectivity", 100.0),
+                b("additive", "Add Reflection To Plate", true),
+            ],
+        ),
         video(
             "auto_align",
             "Auto Align",

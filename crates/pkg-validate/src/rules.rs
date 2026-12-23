@@ -14,6 +14,12 @@ pub const INTEG_LISTED: &str = "PKG.INTEG.002";
 pub const INTEG_HASH: &str = "PKG.INTEG.003";
 pub const INTEG_STALE: &str = "PKG.INTEG.004";
 pub const INTEG_INCOMPLETE: &str = "PKG.INTEG.005";
+pub const QC_PRESENT: &str = "PKG.QC.001";
+pub const QC_VALID: &str = "PKG.QC.002";
+pub const QC_BOUND: &str = "PKG.QC.003";
+pub const QC_VERDICT: &str = "PKG.QC.004";
+pub const VER_SCHEMA: &str = "PKG.VER.001";
+pub const VER_PROFILE: &str = "PKG.VER.002";
 
 pub const RULES: &[(&str, &str)] = &[
     (STRUCT_REQUIRED, "Required file present"),
@@ -30,6 +36,12 @@ pub const RULES: &[(&str, &str)] = &[
     (INTEG_HASH, "File hash matches the manifest"),
     (INTEG_STALE, "Every manifest entry has a file"),
     (INTEG_INCOMPLETE, "No unfinished (.INCOMPLETE) delivery left behind"),
+    (QC_PRESENT, "Exactly one QC report is in the package"),
+    (QC_VALID, "The QC report is well formed and consistent (verdict matches its results)"),
+    (QC_BOUND, "The QC report covers the master file (hash and size match)"),
+    (QC_VERDICT, "The QC verdict allows delivery (no FAIL, no INCOMPLETE)"),
+    (VER_SCHEMA, "The QC report schema version is supported"),
+    (VER_PROFILE, "The QC report was made with the required QC profile and version"),
 ];
 
 pub fn title(id: &str) -> Option<&'static str> {

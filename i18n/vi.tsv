@@ -698,6 +698,23 @@
 	Merge selected captions	Hợp nhất phụ đề đã chọn
 	New {format} track	Rãnh {format} mới
 	No captions on this track. Press + to add one at the playhead.	Rãnh này không có phụ đề. Nhấn + để thêm một phụ đề tại đầu phát.
+	Artistic	Nghệ thuật
+	Undistort	Loại bỏ méo hình
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Hướng tâm K1
+	Radial K2	Hướng tâm K2
+	Radial K3	Hướng tâm K3
+	Tangential P1	Tiếp tuyến P1
+	Tangential P2	Tiếp tuyến P2
+	Focal Length (px, 0 = frame width)	Tiêu cự (px, 0 = chiều rộng khung hình)
+	Principal Point	Điểm chính
+	Shadow/Reflection Catcher	Bộ bắt bóng đổ/phản chiếu
+	Unshadowed Brightness (0 = brightest surface)	Độ sáng không bóng (0 = bề mặt sáng nhất)
+	Shadow Threshold	Ngưỡng bóng đổ
+	Shadow Density	Mật độ bóng đổ
+	Reflectivity	Độ phản xạ
+	Add Reflection To Plate	Cộng phản chiếu vào cảnh quay
+	Reflection	Phản chiếu
 	No matching captions.	Không có phụ đề khớp.
 	No matching text.	Không có văn bản khớp.
 	No text graphics in this sequence. Add text with the Type tool.	Chuỗi này không có đồ họa văn bản. Hãy thêm văn bản bằng công cụ Văn bản.
@@ -6504,3 +6521,43 @@ export.summary	Low	thấp
 	Add 3D Scene Node	Thêm nút cảnh 3D
 	Add Virtual Camera	Thêm camera ảo
 	Scene3d	Cảnh 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Danh đề
+	Credits Editor	Trình soạn danh đề
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Mở tệp hoặc mẫu danh đề CFA4 trong không gian làm việc Danh đề của trình biên tập CFA4 Qt
+	CFA4 credits file	Tệp danh đề CFA4
+	CFA4 credits template	Mẫu danh đề CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic cần ngôn ngữ của gói: nếu thiếu, âm thanh sẽ bị đánh dấu là tiếng Anh (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Bắt buộc (thẻ RFC 5646, ví dụ vi-VN)
+	As the sound (RFC 5646 tag, e.g. en-US)	Giống âm thanh (thẻ RFC 5646, ví dụ vi-VN)
+	Sound language	Ngôn ngữ âm thanh
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Hãy chọn ngôn ngữ âm thanh: nếu thiếu, DCP-o-matic sẽ đánh dấu âm thanh là tiếng Anh (en-US).
+	Smart Cut cancelled; nothing was written.	Đã hủy Cắt thông minh; không có gì được ghi.
+	The engine did not start the Smart Cut.	Công cụ không khởi chạy Cắt thông minh.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Trạng thái DCP-o-matic
+	Make DCP with DCP-o-matic…	Tạo DCP bằng DCP-o-matic…
+	Make KDM with DCP-o-matic…	Tạo KDM bằng DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic chỉ có trong gói .deb của CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Thiết bị đã kết nối
+	What to do	Cần làm gì
+	Device access	Quyền truy cập thiết bị
+	Deck access (udev rule)	Quyền truy cập deck (quy tắc udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Các thiết bị mà CFA4 đang đọc. Thiết bị không hoạt động sẽ cho biết đã xảy ra gì và cần làm gì.
+	The device list could not be read: {error}	Không đọc được danh sách thiết bị: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Quy tắc udev cho phép mở các deck AJAZZ / MiraBox mà không cần root. Gói .deb đã cài sẵn; với AppImage hoặc tarball, hãy cài tại đây. Plan… hiển thị đúng tệp.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Không thể cài quy tắc từ bản dựng này. Hãy sao chép 71-cfa4-deck-adapters.rules từ kho lưu trữ CFA4 (packaging/linux) vào /etc/udev/rules.d/ trên máy chủ, tải lại udev và cắm lại thiết bị.
+	{pct} %  Paused	{pct} %  Đã tạm dừng
+	Batch Shots from Markers…	Xuất hàng loạt cảnh quay từ điểm đánh dấu…
+	CLF profile…	Hồ sơ CLF…
+	Check CLF profile	Kiểm tra hồ sơ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kiểm tra tệp CLF theo các hồ sơ phát sóng SMPTE ST 2136-10
+	Broadcast profile	Hồ sơ phát sóng
+	The profile the file declares	Hồ sơ mà tệp khai báo
+	{path}: conforms to {profile}	{path}: phù hợp với {profile}
+	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
+	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp
+	Rolling Shutter Repair	Sửa rolling shutter

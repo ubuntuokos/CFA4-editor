@@ -698,6 +698,23 @@
 	first marker	最初のマーカー
 	Offset Audio by:	オーディオのオフセット:
 	Offset:	オフセット:
+	Artistic	アーティスティック
+	Undistort	歪み補正
+	Brown-Conrady	ブラウン・コンラディ
+	Radial K1	放射状 K1
+	Radial K2	放射状 K2
+	Radial K3	放射状 K3
+	Tangential P1	接線 P1
+	Tangential P2	接線 P2
+	Focal Length (px, 0 = frame width)	焦点距離（px、0＝フレーム幅）
+	Principal Point	主点
+	Shadow/Reflection Catcher	シャドウ／反射キャッチャー
+	Unshadowed Brightness (0 = brightest surface)	影なしの明るさ（0＝最も明るい面）
+	Shadow Threshold	シャドウのしきい値
+	Shadow Density	シャドウの濃度
+	Reflectivity	反射率
+	Add Reflection To Plate	反射をプレートに加算
+	Reflection	反射
 	 frames	 フレーム
 	Reference track:	基準トラック:
 	lowest (V1…)	最下段 (V1…)
@@ -6513,3 +6530,43 @@
 	Add 3D Scene Node	3Dシーンノードを追加
 	Add Virtual Camera	仮想カメラを追加
 	Scene3d	3Dシーン
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 クレジット
+	Credits Editor	クレジットエディター
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 のクレジットファイルまたはクレジットテンプレートを CFA4 Qt エディターのクレジットワークスペースで開きます
+	CFA4 credits file	CFA4 クレジットファイル
+	CFA4 credits template	CFA4 クレジットテンプレート
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic にはパッケージの言語が必要です。指定しないと音声が英語 (en-US) として記録されます。
+	Required (RFC 5646 tag, e.g. hu-HU)	必須 (RFC 5646 タグ、例: ja-JP)
+	As the sound (RFC 5646 tag, e.g. en-US)	音声と同じ (RFC 5646 タグ、例: ja-JP)
+	Sound language	音声の言語
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	音声の言語を選択してください。指定しないと DCP-o-matic は音声を英語 (en-US) として記録します。
+	Smart Cut cancelled; nothing was written.	スマートカットをキャンセルしました。何も書き込まれていません。
+	The engine did not start the Smart Cut.	エンジンがスマートカットを開始しませんでした。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic の状態
+	Make DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	Make KDM with DCP-o-matic…	DCP-o-matic で KDM を作成…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic は CFA4 の .deb パッケージでのみ利用できます。
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	接続中のデバイス
+	What to do	対処方法
+	Device access	デバイスへのアクセス
+	Deck access (udev rule)	デッキへのアクセス（udev ルール）
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 が現在読み取っているデバイスです。動作しないデバイスには、何が起きたかと対処方法が表示されます。
+	The device list could not be read: {error}	デバイスの一覧を読み取れませんでした: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root なしで AJAZZ / MiraBox のデッキを開けるようにする udev ルールです。.deb パッケージには含まれています。AppImage や tarball の場合はここでインストールしてください。Plan… で正確なファイルを確認できます。
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	このビルドからはルールをインストールできません。CFA4 のアーカイブ（packaging/linux）にある 71-cfa4-deck-adapters.rules をホストの /etc/udev/rules.d/ にコピーし、udev を再読み込みして、デバイスを接続し直してください。
+	{pct} %  Paused	{pct} %  一時停止中
+	Batch Shots from Markers…	マーカーからショットを一括書き出し…
+	CLF profile…	CLFプロファイル…
+	Check CLF profile	CLFプロファイルを確認
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLFファイルをSMPTE ST 2136-10の放送プロファイルに照らして確認
+	Broadcast profile	放送プロファイル
+	The profile the file declares	ファイルが宣言しているプロファイル
+	{path}: conforms to {profile}	{path}: {profile} に適合しています
+	{path}: does not conform to {profile}	{path}: {profile} に適合していません
+	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません
+	Rolling Shutter Repair	ローリングシャッター補正

@@ -698,6 +698,23 @@
 	Add captions	Ondertitels toevoegen
 	Box	Kader
 	CEA-608	CEA-608
+	Artistic	Artistiek
+	Undistort	Vervorming verwijderen
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaal K1
+	Radial K2	Radiaal K2
+	Radial K3	Radiaal K3
+	Tangential P1	Tangentieel P1
+	Tangential P2	Tangentieel P2
+	Focal Length (px, 0 = frame width)	Brandpuntsafstand (px, 0 = beeldbreedte)
+	Principal Point	Hoofdpunt
+	Shadow/Reflection Catcher	Schaduw-/reflectievanger
+	Unshadowed Brightness (0 = brightest surface)	Helderheid zonder schaduw (0 = helderste oppervlak)
+	Shadow Threshold	Schaduwdrempel
+	Shadow Density	Schaduwdichtheid
+	Reflectivity	Reflectiviteit
+	Add Reflection To Plate	Reflectie aan opname toevoegen
+	Reflection	Reflectie
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Maak een ondertiteltrack of importeer een ondertitelbestand.
 	Create captions	Ondertitels maken
@@ -6504,3 +6521,43 @@ export.summary	Low	laag
 	Add 3D Scene Node	3D-scenenode toevoegen
 	Add Virtual Camera	Virtuele camera toevoegen
 	Scene3d	3D-scène
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Aftiteling
+	Credits Editor	Aftitelingseditor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Een CFA4-aftitelingsbestand of -sjabloon openen in de werkruimte Aftiteling van de CFA4 Qt-editor
+	CFA4 credits file	CFA4-aftitelingsbestand
+	CFA4 credits template	CFA4-aftitelingssjabloon
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic heeft de pakkettaal nodig: zonder die zou het geluid als Engels (en-US) worden gemarkeerd.
+	Required (RFC 5646 tag, e.g. hu-HU)	Verplicht (RFC 5646-tag, bv. nl-NL)
+	As the sound (RFC 5646 tag, e.g. en-US)	Zoals het geluid (RFC 5646-tag, bv. nl-NL)
+	Sound language	Geluidstaal
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Kies de taal van het geluid: zonder die zou DCP-o-matic het geluid als Engels (en-US) markeren.
+	Smart Cut cancelled; nothing was written.	Slim knippen geannuleerd; er is niets geschreven.
+	The engine did not start the Smart Cut.	De engine heeft het slim knippen niet gestart.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	DCP maken met DCP-o-matic…
+	Make KDM with DCP-o-matic…	KDM maken met DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic is alleen beschikbaar in het .deb-pakket van CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Aangesloten apparaten
+	What to do	Wat te doen
+	Device access	Toegang tot apparaten
+	Deck access (udev rule)	Toegang tot decks (udev-regel)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	De apparaten die CFA4 nu uitleest. Een apparaat dat niet werkt, toont wat er gebeurde en wat u kunt doen.
+	The device list could not be read: {error}	De apparatenlijst kon niet worden gelezen: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	De udev-regel waarmee u de AJAZZ / MiraBox-decks zonder root kunt openen. Het .deb-pakket installeert hem al; bij een AppImage of tarball installeert u hem hier. Plan… toont het exacte bestand.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	De regel kan niet vanuit deze build worden geïnstalleerd. Kopieer 71-cfa4-deck-adapters.rules uit het CFA4-archief (packaging/linux) naar /etc/udev/rules.d/ op de host, laad udev opnieuw en sluit het apparaat opnieuw aan.
+	{pct} %  Paused	{pct} %  Gepauzeerd
+	Batch Shots from Markers…	Shots in batch exporteren vanuit markers…
+	CLF profile…	CLF-profiel…
+	Check CLF profile	CLF-profiel controleren
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Een CLF-bestand controleren aan de hand van de SMPTE ST 2136-10-uitzendprofielen
+	Broadcast profile	Uitzendprofiel
+	The profile the file declares	Het profiel dat het bestand opgeeft
+	{path}: conforms to {profile}	{path}: voldoet aan {profile}
+	{path}: does not conform to {profile}	{path}: voldoet niet aan {profile}
+	{path}: names no broadcast profile and does not conform	{path}: noemt geen uitzendprofiel en voldoet niet
+	Rolling Shutter Repair	Rolling-shutter-herstel

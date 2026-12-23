@@ -698,6 +698,23 @@
 	Step Back 1 Frame (Left)	Шаг назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Воспроизведение/стоп (Space)
 	Step Forward 1 Frame (Right)	Шаг вперёд на 1 кадр (Right)
+	Artistic	Художественный
+	Undistort	Убрать искажение
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиальный K1
+	Radial K2	Радиальный K2
+	Radial K3	Радиальный K3
+	Tangential P1	Тангенциальный P1
+	Tangential P2	Тангенциальный P2
+	Focal Length (px, 0 = frame width)	Фокусное расстояние (px, 0 = ширина кадра)
+	Principal Point	Главная точка
+	Shadow/Reflection Catcher	Приёмник теней и отражений
+	Unshadowed Brightness (0 = brightest surface)	Яркость без тени (0 = самая яркая поверхность)
+	Shadow Threshold	Порог тени
+	Shadow Density	Плотность тени
+	Reflectivity	Отражающая способность
+	Add Reflection To Plate	Добавить отражение к кадру
+	Reflection	Отражение
 	Go to Out (Shift+O)	К точке выхода (Shift+O)
 	Insert (,)	Вставка (,)
 	Overwrite (.)	Перезапись (.)
@@ -6487,3 +6504,43 @@
 	Add 3D Scene Node	Добавить узел 3D-сцены
 	Add Virtual Camera	Добавить виртуальную камеру
 	Scene3d	3D-сцена
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титры
+	Credits Editor	Редактор титров
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Открыть файл или шаблон титров CFA4 в рабочей области «Титры» редактора CFA4 Qt
+	CFA4 credits file	Файл титров CFA4
+	CFA4 credits template	Шаблон титров CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic нужен язык пакета: без него звук был бы отмечен как английский (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Обязательно (тег RFC 5646, напр. ru-RU)
+	As the sound (RFC 5646 tag, e.g. en-US)	Как у звука (тег RFC 5646, напр. ru-RU)
+	Sound language	Язык звука
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Выберите язык звука: без него DCP-o-matic отметит звук как английский (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut отменён; ничего не записано.
+	The engine did not start the Smart Cut.	Движок не запустил Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Состояние DCP-o-matic
+	Make DCP with DCP-o-matic…	Создать DCP через DCP-o-matic…
+	Make KDM with DCP-o-matic…	Создать KDM через DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic доступен только в пакете .deb программы CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Подключённые устройства
+	What to do	Что делать
+	Device access	Доступ к устройствам
+	Deck access (udev rule)	Доступ к декам (правило udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Устройства, которые CFA4 читает сейчас. Устройство, которое не работает, показывает, что произошло и что делать.
+	The device list could not be read: {error}	Не удалось прочитать список устройств: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правило udev, позволяющее открывать деки AJAZZ / MiraBox без root. Пакет .deb уже устанавливает его; для AppImage или tar-архива установите его здесь. Plan… показывает точный файл.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правило нельзя установить из этой сборки. Скопируйте 71-cfa4-deck-adapters.rules из архива CFA4 (packaging/linux) в /etc/udev/rules.d/ на хосте, перезагрузите udev и подключите устройство заново.
+	{pct} %  Paused	{pct} %  Приостановлено
+	Batch Shots from Markers…	Пакетный экспорт кадров по маркерам…
+	CLF profile…	Профиль CLF…
+	Check CLF profile	Проверить профиль CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Проверить файл CLF по вещательным профилям SMPTE ST 2136-10
+	Broadcast profile	Вещательный профиль
+	The profile the file declares	Профиль, заявленный в файле
+	{path}: conforms to {profile}	{path}: соответствует {profile}
+	{path}: does not conform to {profile}	{path}: не соответствует {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не указывает вещательный профиль и не соответствует
+	Rolling Shutter Repair	Исправление rolling shutter

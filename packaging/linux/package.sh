@@ -182,15 +182,20 @@ fi
 # CFA4's DCP-o-matic, only in the .deb (D9): a tree of its own, like the .deb's FFmpeg.
 DCPOM_DEB="$WORK/deb-dcpomatic"
 if has deb; then
+  DCPOMATIC_VERSION="$(bash "$HERE/dcpomatic-version.sh")"
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
-    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-2.18.51-source.tar.gz"
+    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)
-install -Dm644 "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
+# its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
+python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
 install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
-install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
+# the credits types' comments are translated from the catalogs too (C25c)
+python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"

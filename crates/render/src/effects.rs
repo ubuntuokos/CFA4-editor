@@ -260,6 +260,33 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                 (x - uy * off, y + ux * off)
             });
         }
+        "lens_distortion" if choice(e, "model") == 1 => {
+            // calibration-based Brown-Conrady model (D-4); the default "Artistic" model below is untouched
+            let m = crate::vfx::brown_conrady::BrownConrady::new(
+                f(e, "k1", cx) as f64,
+                f(e, "k2", cx) as f64,
+                f(e, "k3", cx) as f64,
+                f(e, "p1", cx) as f64,
+                f(e, "p2", cx) as f64,
+            );
+            if !m.is_identity() {
+                let mut c = point(e, "principal_point", cx, img);
+                if !(c.x.is_finite() && c.y.is_finite()) {
+                    c = Vec2::new(img.w as f64 / 2.0, img.h as f64 / 2.0);
+                }
+                let focal = f(e, "focal", cx) as f64 * cx.px_scale as f64;
+                // 0 (or hostile) = the frame width, a normal-lens default
+                let focal = if focal.is_finite() && focal >= 1.0 { focal } else { img.w as f64 };
+                let distort = choice(e, "direction") == 1;
+                warp_opt(img, |x, y| {
+                    let (nx, ny) = ((x - c.x) / focal, (y - c.y) / focal);
+                    // Undistort: the output is straight, so read the plate where the lens put the point.
+                    // Distort: the output is the lens image, so find the straight point behind it.
+                    let (sx, sy) = if distort { m.undistort(nx, ny)? } else { m.distort(nx, ny) };
+                    Some((c.x + sx * focal, c.y + sy * focal))
+                });
+            }
+        }
         "lens_distortion" => {
             let k = f(e, "curvature", cx) as f64 / 100.0;
             let (cxp, cyp) = (

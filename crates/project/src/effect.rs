@@ -327,6 +327,7 @@ pub const CFA4_OWN: &[&str] = &[
     "rack_focus",
     "quick_glitch",
     "kaleidoscope_mirror",
+    "catcher",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];
@@ -1008,6 +1009,17 @@ fn build_effects() -> Vec<EffectDef> {
                 f("curvature", "Curvature", 0.0, -100.0, 100.0, ""),
                 f("v_decentering", "Vertical Decentering", 0.0, -100.0, 100.0, ""),
                 f("h_decentering", "Horizontal Decentering", 0.0, -100.0, 100.0, ""),
+                // CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-4: calibration-based model (the
+                // "Artistic" default keeps the three parameters above exactly as before)
+                ch("model", "Model", &["Artistic", "Brown-Conrady"], 0),
+                ch("direction", "Direction", &["Undistort", "Distort"], 0),
+                fs("k1", "Radial K1", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("k2", "Radial K2", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("k3", "Radial K3", 0.0, (-10.0, 10.0), (-1.0, 1.0), "", 4),
+                fs("p1", "Tangential P1", 0.0, (-1.0, 1.0), (-0.1, 0.1), "", 5),
+                fs("p2", "Tangential P2", 0.0, (-1.0, 1.0), (-0.1, 0.1), "", 5),
+                fs("focal", "Focal Length (px, 0 = frame width)", 0.0, (0.0, 100000.0), (0.0, 10000.0), "px", 1),
+                pt("principal_point", "Principal Point", f64::NAN, f64::NAN),
             ],
         ),
         video(

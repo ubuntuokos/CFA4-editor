@@ -698,6 +698,23 @@
 	All Supported Files	Всички поддържани файлове
 	Allow Duplicate Media During Project Import	Разрешаване на дублирана медия при импортиране на проект
 	Audio Files	Аудио файлове
+	Artistic	Артистичен
+	Undistort	Премахване на изкривяването
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиален K1
+	Radial K2	Радиален K2
+	Radial K3	Радиален K3
+	Tangential P1	Тангенциален P1
+	Tangential P2	Тангенциален P2
+	Focal Length (px, 0 = frame width)	Фокусно разстояние (px, 0 = ширина на кадъра)
+	Principal Point	Главна точка
+	Shadow/Reflection Catcher	Улавяне на сенки и отражения
+	Unshadowed Brightness (0 = brightest surface)	Яркост без сянка (0 = най-ярка повърхност)
+	Shadow Threshold	Праг на сянката
+	Shadow Density	Плътност на сянката
+	Reflectivity	Отразителност
+	Add Reflection To Plate	Добавяне на отражението към кадъра
+	Reflection	Отражение
 	Cannot open {dir}: {e}	{dir} не може да бъде отворена: {e}
 	Clear Recent Directories	Изчистване на последните директории
 	Create Folder For Imported Projects	Създаване на папка за импортираните проекти
@@ -6507,3 +6524,43 @@ export.summary	Low	ниско
 	Add 3D Scene Node	Добавяне на възел на 3D сцена
 	Add Virtual Camera	Добавяне на виртуална камера
 	Scene3d	3D сцена
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Надписи
+	Credits Editor	Редактор на надписи
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Отваряне на файл или шаблон с надписи на CFA4 в работното пространство „Надписи“ на редактора CFA4 Qt
+	CFA4 credits file	Файл с надписи на CFA4
+	CFA4 credits template	Шаблон с надписи на CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic се нуждае от езика на пакета: без него звукът би бил отбелязан като английски (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Задължително (етикет RFC 5646, напр. bg-BG)
+	As the sound (RFC 5646 tag, e.g. en-US)	Като звука (етикет RFC 5646, напр. bg-BG)
+	Sound language	Език на звука
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Изберете езика на звука: без него DCP-o-matic би отбелязал звука като английски (en-US).
+	Smart Cut cancelled; nothing was written.	Интелигентният срез е отказан; нищо не е записано.
+	The engine did not start the Smart Cut.	Машината не стартира интелигентния срез.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Състояние на DCP-o-matic
+	Make DCP with DCP-o-matic…	Създаване на DCP с DCP-o-matic…
+	Make KDM with DCP-o-matic…	Създаване на KDM с DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic е наличен само в .deb пакета на CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Свързани устройства
+	What to do	Какво да направите
+	Device access	Достъп до устройствата
+	Deck access (udev rule)	Достъп до декове (правило udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Устройствата, които CFA4 чете в момента. Устройство, което не работи, показва какво се е случило и какво да направите.
+	The device list could not be read: {error}	Списъкът с устройства не можа да бъде прочетен: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правилото udev, което позволява отварянето на дековете AJAZZ / MiraBox без root. Пакетът .deb вече го инсталира; за AppImage или tar архив го инсталирайте тук. Plan… показва точния файл.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правилото не може да се инсталира от тази версия. Копирайте 71-cfa4-deck-adapters.rules от архива на CFA4 (packaging/linux) в /etc/udev/rules.d/ на хоста, презаредете udev и включете устройството отново.
+	{pct} %  Paused	{pct} %  На пауза
+	Batch Shots from Markers…	Пакетен експорт на кадри от маркери…
+	CLF profile…	CLF профил…
+	Check CLF profile	Проверка на CLF профил
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Проверка на CLF файл спрямо излъчвателните профили SMPTE ST 2136-10
+	Broadcast profile	Излъчвателен профил
+	The profile the file declares	Профилът, деклариран във файла
+	{path}: conforms to {profile}	{path}: съответства на {profile}
+	{path}: does not conform to {profile}	{path}: не съответства на {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
+	Rolling Shutter Repair	Корекция на rolling shutter

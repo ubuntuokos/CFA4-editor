@@ -698,6 +698,23 @@
 	Transmit Multi-Camera View	Mehrkameraansicht übertragen
 	Multi-Camera Layout	Mehrkamera-Layout
 	Automatic	Automatisch
+	Artistic	Künstlerisch
+	Undistort	Verzerrung entfernen
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangential P1
+	Tangential P2	Tangential P2
+	Focal Length (px, 0 = frame width)	Brennweite (px, 0 = Bildbreite)
+	Principal Point	Hauptpunkt
+	Shadow/Reflection Catcher	Schatten-/Reflexionsfänger
+	Unshadowed Brightness (0 = brightest surface)	Helligkeit ohne Schatten (0 = hellste Fläche)
+	Shadow Threshold	Schattenschwelle
+	Shadow Density	Schattendichte
+	Reflectivity	Reflexionsgrad
+	Add Reflection To Plate	Reflexion zur Aufnahme addieren
+	Reflection	Reflexion
 	Edit Cameras…	Kameras bearbeiten…
 	Add Marker (M)	Marker hinzufügen (M)
 	Mark In (I)	In-Punkt setzen (I)
@@ -6511,3 +6528,43 @@
 	Add 3D Scene Node	3D-Szenenknoten hinzufügen
 	Add Virtual Camera	Virtuelle Kamera hinzufügen
 	Scene3d	3D-Szene
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Abspann
+	Credits Editor	Abspann-Editor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Eine CFA4-Abspanndatei oder -Abspannvorlage im Abspann-Arbeitsbereich des CFA4-Qt-Editors öffnen
+	CFA4 credits file	CFA4-Abspanndatei
+	CFA4 credits template	CFA4-Abspannvorlage
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic braucht die Paketsprache: ohne sie würde der Ton als Englisch (en-US) gekennzeichnet.
+	Required (RFC 5646 tag, e.g. hu-HU)	Erforderlich (RFC-5646-Tag, z. B. de-DE)
+	As the sound (RFC 5646 tag, e.g. en-US)	Wie der Ton (RFC-5646-Tag, z. B. de-DE)
+	Sound language	Tonsprache
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Wählen Sie die Tonsprache: ohne sie würde DCP-o-matic den Ton als Englisch (en-US) kennzeichnen.
+	Smart Cut cancelled; nothing was written.	Smart Cut abgebrochen; es wurde nichts geschrieben.
+	The engine did not start the Smart Cut.	Die Engine hat den Smart Cut nicht gestartet.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-Status
+	Make DCP with DCP-o-matic…	DCP mit DCP-o-matic erstellen…
+	Make KDM with DCP-o-matic…	KDM mit DCP-o-matic erstellen…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic ist nur im .deb-Paket von CFA4 enthalten.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Verbundene Geräte
+	What to do	Was zu tun ist
+	Device access	Gerätezugriff
+	Deck access (udev rule)	Deck-Zugriff (udev-Regel)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Die Geräte, die CFA4 gerade ausliest. Ein Gerät, das nicht funktioniert, zeigt, was passiert ist und was zu tun ist.
+	The device list could not be read: {error}	Die Geräteliste konnte nicht gelesen werden: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Die udev-Regel, mit der sich die AJAZZ- / MiraBox-Decks ohne Root öffnen lassen. Das .deb-Paket installiert sie bereits; bei einem AppImage oder Tarball installieren Sie sie hier. Plan… zeigt die genaue Datei.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Die Regel lässt sich aus diesem Build nicht installieren. Kopieren Sie 71-cfa4-deck-adapters.rules aus dem CFA4-Archiv (packaging/linux) auf dem Host nach /etc/udev/rules.d/, laden Sie udev neu und stecken Sie das Gerät erneut an.
+	{pct} %  Paused	{pct} %  Pausiert
+	Batch Shots from Markers…	Aufnahmen aus Markern stapelweise exportieren…
+	CLF profile…	CLF-Profil…
+	Check CLF profile	CLF-Profil prüfen
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Eine CLF-Datei gegen die Sendeprofile nach SMPTE ST 2136-10 prüfen
+	Broadcast profile	Sendeprofil
+	The profile the file declares	Das in der Datei deklarierte Profil
+	{path}: conforms to {profile}	{path}: entspricht {profile}
+	{path}: does not conform to {profile}	{path}: entspricht nicht {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nennt kein Sendeprofil und entspricht nicht
+	Rolling Shutter Repair	Rolling-Shutter-Korrektur

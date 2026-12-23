@@ -698,6 +698,23 @@
 	Parade ({kind})	Parada ({kind})
 	Parade Type	Vrsta parade
 	Presets	Prednastavitve
+	Artistic	Umetniški
+	Undistort	Odstrani popačenje
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialni K1
+	Radial K2	Radialni K2
+	Radial K3	Radialni K3
+	Tangential P1	Tangencialni P1
+	Tangential P2	Tangencialni P2
+	Focal Length (px, 0 = frame width)	Goriščna razdalja (px, 0 = širina sličice)
+	Principal Point	Glavna točka
+	Shadow/Reflection Catcher	Lovilec senc in odsevov
+	Unshadowed Brightness (0 = brightest surface)	Svetlost brez sence (0 = najsvetlejša površina)
+	Shadow Threshold	Prag sence
+	Shadow Density	Gostota sence
+	Reflectivity	Odbojnost
+	Add Reflection To Plate	Dodaj odsev posnetku
+	Reflection	Odsev
 	RGB	RGB
 	RGB-White	RGB-belo
 	Rec. 2100	Rec. 2100
@@ -6507,3 +6524,43 @@ export.summary	Low	nizka
 	Add 3D Scene Node	Dodaj vozlišče 3D prizora
 	Add Virtual Camera	Dodaj virtualno kamero
 	Scene3d	3D prizor
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Odjavna špica
+	Credits Editor	Urejevalnik odjavne špice
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Odpri datoteko ali predlogo odjavne špice CFA4 v delovnem prostoru Odjavna špica urejevalnika CFA4 Qt
+	CFA4 credits file	Datoteka odjavne špice CFA4
+	CFA4 credits template	Predloga odjavne špice CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic potrebuje jezik paketa: brez njega bi bil zvok označen kot angleški (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obvezno (oznaka RFC 5646, npr. sl-SI)
+	As the sound (RFC 5646 tag, e.g. en-US)	Kot zvok (oznaka RFC 5646, npr. sl-SI)
+	Sound language	Jezik zvoka
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Izberite jezik zvoka: brez njega bi DCP-o-matic zvok označil kot angleški (en-US).
+	Smart Cut cancelled; nothing was written.	Pametni rez je preklican; nič ni bilo zapisano.
+	The engine did not start the Smart Cut.	Pogon ni zagnal pametnega reza.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stanje DCP-o-matic
+	Make DCP with DCP-o-matic…	Ustvari DCP z DCP-o-matic…
+	Make KDM with DCP-o-matic…	Ustvari KDM z DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic je na voljo samo v paketu .deb programa CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Povezane naprave
+	What to do	Kaj storiti
+	Device access	Dostop do naprav
+	Deck access (udev rule)	Dostop do deckov (pravilo udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Naprave, ki jih CFA4 trenutno bere. Naprava, ki ne deluje, pokaže, kaj se je zgodilo in kaj storiti.
+	The device list could not be read: {error}	Seznama naprav ni bilo mogoče prebrati: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Pravilo udev, ki omogoča odpiranje deckov AJAZZ / MiraBox brez roota. Paket .deb ga že namesti; za AppImage ali tarball ga namestite tukaj. Plan… pokaže natančno datoteko.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Pravila ni mogoče namestiti iz te različice. Kopirajte 71-cfa4-deck-adapters.rules iz arhiva CFA4 (packaging/linux) v /etc/udev/rules.d/ na gostitelju, znova naložite udev in napravo ponovno priključite.
+	{pct} %  Paused	{pct} %  Začasno ustavljeno
+	Batch Shots from Markers…	Paketni izvoz kadrov iz označb…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Preveri profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Preveri datoteko CLF glede na oddajne profile SMPTE ST 2136-10
+	Broadcast profile	Oddajni profil
+	The profile the file declares	Profil, ki ga datoteka deklarira
+	{path}: conforms to {profile}	{path}: ustreza profilu {profile}
+	{path}: does not conform to {profile}	{path}: ne ustreza profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ne navaja oddajnega profila in ne ustreza
+	Rolling Shutter Repair	Popravilo rolling shutterja

@@ -17,12 +17,13 @@ mod glob;
 mod hashing;
 mod manifest;
 pub mod profile;
+mod qc;
 pub mod report;
 pub mod rules;
 mod validate;
 mod walk;
 
-pub use profile::{Algorithm, ManifestSpec, PackageProfile, ProfileError, ProfileRule};
+pub use profile::{Algorithm, ManifestSpec, PackageProfile, ProfileError, ProfileRule, QcSpec};
 pub use report::{Counts, ValidationReport, Verdict};
 pub use validate::{ValidationControl, ValidationRequest, validate};
 
@@ -131,11 +132,13 @@ pub struct Limits {
     pub max_findings_per_rule: usize,
     /// Manifest size.
     pub max_manifest_bytes: u64,
+    /// QC report size.
+    pub max_report_bytes: u64,
 }
 
 impl Default for Limits {
     fn default() -> Self {
-        Limits { max_files: 100_000, max_depth: 16, max_findings_per_rule: 100, max_manifest_bytes: 64 << 20 }
+        Limits { max_files: 100_000, max_depth: 16, max_findings_per_rule: 100, max_manifest_bytes: 64 << 20, max_report_bytes: 64 << 20 }
     }
 }
 

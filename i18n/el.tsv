@@ -698,6 +698,23 @@
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Δημιουργήστε κομμάτι υποτίτλων ή εισαγάγετε αρχείο υποτίτλων.
 	Create captions	Δημιουργία υποτίτλων
+	Artistic	Καλλιτεχνικό
+	Undistort	Αφαίρεση παραμόρφωσης
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Ακτινικό K1
+	Radial K2	Ακτινικό K2
+	Radial K3	Ακτινικό K3
+	Tangential P1	Εφαπτομενικό P1
+	Tangential P2	Εφαπτομενικό P2
+	Focal Length (px, 0 = frame width)	Εστιακή απόσταση (px, 0 = πλάτος καρέ)
+	Principal Point	Κύριο σημείο
+	Shadow/Reflection Catcher	Σύλληψη σκιάς/ανάκλασης
+	Unshadowed Brightness (0 = brightest surface)	Φωτεινότητα χωρίς σκιά (0 = φωτεινότερη επιφάνεια)
+	Shadow Threshold	Κατώφλι σκιάς
+	Shadow Density	Πυκνότητα σκιάς
+	Reflectivity	Ανακλαστικότητα
+	Add Reflection To Plate	Προσθήκη ανάκλασης στο πλάνο
+	Reflection	Ανάκλαση
 	Create new caption track	Δημιουργία νέου κομματιού υποτίτλων
 	Delete selected captions	Διαγραφή επιλεγμένων υποτίτλων
 	Export captions…	Εξαγωγή υποτίτλων…
@@ -6506,3 +6523,43 @@ export.summary	Low	χαμηλή
 	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
 	Add Virtual Camera	Προσθήκη εικονικής κάμερας
 	Scene3d	Σκηνή 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Τίτλοι συντελεστών
+	Credits Editor	Επεξεργαστής τίτλων συντελεστών
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Άνοιγμα αρχείου ή προτύπου τίτλων συντελεστών CFA4 στον χώρο εργασίας Τίτλοι συντελεστών του επεξεργαστή CFA4 Qt
+	CFA4 credits file	Αρχείο τίτλων συντελεστών CFA4
+	CFA4 credits template	Πρότυπο τίτλων συντελεστών CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	Το DCP-o-matic χρειάζεται τη γλώσσα του πακέτου: χωρίς αυτήν ο ήχος θα σημειωνόταν ως αγγλικός (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Υποχρεωτικό (ετικέτα RFC 5646, π.χ. el-GR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Όπως ο ήχος (ετικέτα RFC 5646, π.χ. el-GR)
+	Sound language	Γλώσσα ήχου
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).
+	Smart Cut cancelled; nothing was written.	Η έξυπνη αποκοπή ακυρώθηκε· δεν γράφτηκε τίποτα.
+	The engine did not start the Smart Cut.	Η μηχανή δεν ξεκίνησε την έξυπνη αποκοπή.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Κατάσταση DCP-o-matic
+	Make DCP with DCP-o-matic…	Δημιουργία DCP με το DCP-o-matic…
+	Make KDM with DCP-o-matic…	Δημιουργία KDM με το DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	Το DCP-o-matic διατίθεται μόνο στο πακέτο .deb του CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Συνδεδεμένες συσκευές
+	What to do	Τι να κάνετε
+	Device access	Πρόσβαση στις συσκευές
+	Deck access (udev rule)	Πρόσβαση στα deck (κανόνας udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Οι συσκευές που διαβάζει τώρα το CFA4. Μια συσκευή που δεν λειτουργεί δείχνει τι συνέβη και τι να κάνετε.
+	The device list could not be read: {error}	Η λίστα συσκευών δεν μπόρεσε να διαβαστεί: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Ο κανόνας udev που επιτρέπει το άνοιγμα των deck AJAZZ / MiraBox χωρίς root. Το πακέτο .deb τον εγκαθιστά ήδη· για AppImage ή tarball εγκαταστήστε τον εδώ. Το Plan… δείχνει το ακριβές αρχείο.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Ο κανόνας δεν μπορεί να εγκατασταθεί από αυτή την έκδοση. Αντιγράψτε το 71-cfa4-deck-adapters.rules από το αρχείο του CFA4 (packaging/linux) στο /etc/udev/rules.d/ του υπολογιστή, φορτώστε ξανά το udev και συνδέστε ξανά τη συσκευή.
+	{pct} %  Paused	{pct} %  Σε παύση
+	Batch Shots from Markers…	Μαζική εξαγωγή πλάνων από δείκτες…
+	CLF profile…	Προφίλ CLF…
+	Check CLF profile	Έλεγχος προφίλ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Έλεγχος αρχείου CLF με τα προφίλ μετάδοσης SMPTE ST 2136-10
+	Broadcast profile	Προφίλ μετάδοσης
+	The profile the file declares	Το προφίλ που δηλώνει το αρχείο
+	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
+	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
+	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
+	Rolling Shutter Repair	Διόρθωση rolling shutter

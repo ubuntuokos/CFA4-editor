@@ -698,6 +698,23 @@
 	Open a sequence to search its graphics	Otwórz sekwencję, aby przeszukać jej grafiki
 	Open a sequence to see its transcript	Otwórz sekwencję, aby zobaczyć jej transkrypcję
 	Open a sequence to work with captions	Otwórz sekwencję, aby pracować z napisami
+	Artistic	Artystyczny
+	Undistort	Usuń zniekształcenie
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialny K1
+	Radial K2	Radialny K2
+	Radial K3	Radialny K3
+	Tangential P1	Styczny P1
+	Tangential P2	Styczny P2
+	Focal Length (px, 0 = frame width)	Ogniskowa (px, 0 = szerokość klatki)
+	Principal Point	Punkt główny
+	Shadow/Reflection Catcher	Łapacz cieni i odbić
+	Unshadowed Brightness (0 = brightest surface)	Jasność bez cienia (0 = najjaśniejsza powierzchnia)
+	Shadow Threshold	Próg cienia
+	Shadow Density	Gęstość cienia
+	Reflectivity	Odbijalność
+	Add Reflection To Plate	Dodaj odbicie do ujęcia
+	Reflection	Odbicie
 	Out	Wyjście
 	Position: bottom	Położenie: dół
 	Position: middle	Położenie: środek
@@ -6504,3 +6521,43 @@ export.summary	Low	niska
 	Add 3D Scene Node	Dodaj węzeł sceny 3D
 	Add Virtual Camera	Dodaj kamerę wirtualną
 	Scene3d	Scena 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Napisy końcowe
+	Credits Editor	Edytor napisów końcowych
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otwórz plik lub szablon napisów końcowych CFA4 w obszarze roboczym Napisy końcowe edytora CFA4 Qt
+	CFA4 credits file	Plik napisów końcowych CFA4
+	CFA4 credits template	Szablon napisów końcowych CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic potrzebuje języka pakietu: bez niego dźwięk zostałby oznaczony jako angielski (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Wymagane (znacznik RFC 5646, np. pl-PL)
+	As the sound (RFC 5646 tag, e.g. en-US)	Jak dźwięk (znacznik RFC 5646, np. pl-PL)
+	Sound language	Język dźwięku
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Wybierz język dźwięku: bez niego DCP-o-matic oznaczyłby dźwięk jako angielski (en-US).
+	Smart Cut cancelled; nothing was written.	Inteligentne cięcie anulowane; nic nie zapisano.
+	The engine did not start the Smart Cut.	Silnik nie uruchomił inteligentnego cięcia.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Status DCP-o-matic
+	Make DCP with DCP-o-matic…	Utwórz DCP z DCP-o-matic…
+	Make KDM with DCP-o-matic…	Utwórz KDM z DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic jest dostępny tylko w pakiecie .deb CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Podłączone urządzenia
+	What to do	Co zrobić
+	Device access	Dostęp do urządzeń
+	Deck access (udev rule)	Dostęp do decków (reguła udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Urządzenia, które CFA4 teraz odczytuje. Urządzenie, które nie działa, pokazuje, co się stało i co zrobić.
+	The device list could not be read: {error}	Nie udało się odczytać listy urządzeń: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Reguła udev, która pozwala otwierać decki AJAZZ / MiraBox bez roota. Pakiet .deb już ją instaluje; w przypadku AppImage lub tarballa zainstaluj ją tutaj. Plan… pokazuje dokładny plik.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Reguły nie można zainstalować z tej kompilacji. Skopiuj 71-cfa4-deck-adapters.rules z archiwum CFA4 (packaging/linux) do /etc/udev/rules.d/ na hoście, przeładuj udev i podłącz urządzenie ponownie.
+	{pct} %  Paused	{pct} %  Wstrzymano
+	Batch Shots from Markers…	Eksport wsadowy ujęć z markerów…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Sprawdź profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Sprawdź plik CLF względem profili nadawczych SMPTE ST 2136-10
+	Broadcast profile	Profil nadawczy
+	The profile the file declares	Profil zadeklarowany w pliku
+	{path}: conforms to {profile}	{path}: spełnia wymagania profilu {profile}
+	{path}: does not conform to {profile}	{path}: nie spełnia wymagań profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nie wskazuje profilu nadawczego i nie spełnia wymagań
+	Rolling Shutter Repair	Korekcja rolling shutter

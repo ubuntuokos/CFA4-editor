@@ -3,8 +3,9 @@
 //! `export.resolve` and `export.queue.add` take `dcpEngine: "cfa4" | "dcpomatic"` (default `cfa4`)
 //! for the DCP format, and with `dcpomatic` a `dcpomatic` object: `standard` (`smpte` | `interop`),
 //! `encrypt`, `audioChannels` and `videoBitRateMbps`. The DCP rows the Export window already has
-//! (resolution, container, content kind, subtitles from the first caption track) are used as they
-//! are.
+//! (resolution, container, content kind, subtitles from the first caption track, the package and
+//! subtitle languages) are used as they are. The package language is required with DCP-o-matic
+//! (plan CFA4-DCPOMATIC-002 K3, D5): without it DCP-o-matic would mark the sound `en-US`.
 //!
 //! A queued DCP-o-matic export runs as one job of the export queue, with the queue's progress and
 //! cancel: CFA4 renders the sequence into an intermediate ProRes 4444 master (with its sound) in a
@@ -166,8 +167,18 @@ pub(crate) fn resolve_json(s: &Session, project: &Project, seq: ItemId, settings
         m.insert("error".into(), json!(error));
         m.insert("space".into(), serde_json::to_value(space(s, project, seq, settings, o)?).map_err(|e| EngineError::Other(e.to_string()))?);
         m.insert("frameRate".into(), frame_rate_json(project, seq, settings)?);
+        m.insert("languageMissing".into(), json!(language_missing(settings)));
     }
     Ok(v)
+}
+
+/// Why a DCP-o-matic export without a package language is refused (K3, D5).
+const LANGUAGE_MISSING: &str =
+    "dcpLanguage: DCP-o-matic needs the package language (an RFC 5646 tag such as hu-HU); without it the sound would be marked en-US";
+
+/// No package language: a DCP-o-matic export does not start (K3, D5).
+fn language_missing(settings: &ExportSettings) -> bool {
+    cfa4_export::dcp_language(settings).is_none_or(str::is_empty)
 }
 
 /// The export's frame rate and the DCP frame rate DCP-o-matic will pick for its master (the
@@ -185,6 +196,9 @@ fn frame_rate_json(project: &Project, seq: ItemId, settings: &ExportSettings) ->
 pub(crate) fn check(cmd: &str, s: &Session, project: &Project, seq: ItemId, settings: &ExportSettings, o: &QueueDcpomatic) -> Result<()> {
     if !s.services.export_in_memory() && Path::new(&settings.path).exists() {
         return Err(bad(cmd, format!("{} exists already; DCP-o-matic needs a new folder for the DCP", settings.path)));
+    }
+    if language_missing(settings) {
+        return Err(bad(cmd, LANGUAGE_MISSING));
     }
     let sp = space(s, project, seq, settings, o)?;
     if !sp.enough {
@@ -240,6 +254,9 @@ pub(crate) fn request(settings: &ExportSettings, o: &QueueDcpomatic, master: &Pa
     r.video_bit_rate_mbps = o.video_bit_rate_mbps;
     r.encrypt = o.encrypt;
     r.subtitles = subtitles.into_iter().collect();
+    // the package and subtitle languages, as CFA4's own DCP export takes them (K3)
+    r.audio_language = cfa4_export::dcp_language(settings).filter(|t| !t.is_empty()).map(str::to_string);
+    r.subtitle_language = cfa4_export::dcp_subtitle_language(settings).filter(|t| !t.is_empty()).map(str::to_string);
     // the folder the user named is the film folder; the DCP inside it gets the ISDCF name
     r.isdcf_name = true;
     r

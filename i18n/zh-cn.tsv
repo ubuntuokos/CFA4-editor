@@ -6502,3 +6502,42 @@
 	Add 3D Scene Node	添加 3D 场景节点
 	Add Virtual Camera	添加虚拟摄像机
 	Scene3d	3D 场景
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 演职员表
+	Credits Editor	演职员表编辑器
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	在 CFA4 Qt 编辑器的演职员表工作区中打开 CFA4 演职员表文件或模板
+	CFA4 credits file	CFA4 演职员表文件
+	CFA4 credits template	CFA4 演职员表模板
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic 需要包语言：否则声音会被标记为英语 (en-US)。
+	Required (RFC 5646 tag, e.g. hu-HU)	必填（RFC 5646 标签，例如 zh-CN）
+	As the sound (RFC 5646 tag, e.g. en-US)	与声音相同（RFC 5646 标签，例如 zh-CN）
+	Sound language	声音语言
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	请选择声音语言：否则 DCP-o-matic 会把声音标记为英语 (en-US)。
+	Smart Cut cancelled; nothing was written.	智能剪切已取消；未写入任何内容。
+	The engine did not start the Smart Cut.	引擎未启动智能剪切。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 状态
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 制作 KDM…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic 仅包含在 CFA4 的 .deb 软件包中。
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	已连接的设备
+	What to do	处理方法
+	Device access	设备访问
+	Deck access (udev rule)	Deck 访问（udev 规则）
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 当前读取的设备。无法工作的设备会显示发生了什么以及该怎么做。
+	The device list could not be read: {error}	无法读取设备列表：{error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	无需 root 即可打开 AJAZZ / MiraBox Deck 的 udev 规则。.deb 软件包已安装该规则；AppImage 或 tarball 请在此处安装。Plan… 会显示确切的文件。
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	无法从此版本安装该规则。请将 CFA4 压缩包（packaging/linux）中的 71-cfa4-deck-adapters.rules 复制到主机的 /etc/udev/rules.d/，重新加载 udev，并重新插入设备。
+	{pct} %  Paused	{pct} %  已暂停
+	CLF profile…	CLF 配置文件…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	按 SMPTE ST 2136-10 广播配置文件检查 CLF 文件
+	Check CLF profile	检查 CLF 配置文件
+	The profile the file declares	文件声明的配置文件
+	Broadcast profile	广播配置文件
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指明广播配置文件，且不符合
+	Batch Shots from Markers…	按标记批量导出镜头…

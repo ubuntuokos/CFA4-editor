@@ -698,6 +698,23 @@
 	Consolidate Duplicates	중복 항목 통합
 	Constant Gain	일정 게인
 	Constant Power	일정 파워
+	Artistic	예술적
+	Undistort	왜곡 제거
+	Brown-Conrady	Brown-Conrady
+	Radial K1	방사 K1
+	Radial K2	방사 K2
+	Radial K3	방사 K3
+	Tangential P1	접선 P1
+	Tangential P2	접선 P2
+	Focal Length (px, 0 = frame width)	초점 거리 (px, 0 = 프레임 너비)
+	Principal Point	주점
+	Shadow/Reflection Catcher	그림자/반사 캐처
+	Unshadowed Brightness (0 = brightest surface)	그림자 없는 밝기 (0 = 가장 밝은 면)
+	Shadow Threshold	그림자 임계값
+	Shadow Density	그림자 밀도
+	Reflectivity	반사율
+	Add Reflection To Plate	반사를 원본 영상에 더하기
+	Reflection	반사
 	Containers	컨테이너
 	Contains	포함
 	Contains:	포함:
@@ -6498,3 +6515,43 @@
 	Add 3D Scene Node	3D 장면 노드 추가
 	Add Virtual Camera	가상 카메라 추가
 	Scene3d	3D 장면
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 크레딧
+	Credits Editor	크레딧 편집기
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 크레딧 파일 또는 크레딧 템플릿을 CFA4 Qt 편집기의 크레딧 작업 공간에서 엽니다
+	CFA4 credits file	CFA4 크레딧 파일
+	CFA4 credits template	CFA4 크레딧 템플릿
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic에는 패키지 언어가 필요합니다. 없으면 소리가 영어(en-US)로 표시됩니다.
+	Required (RFC 5646 tag, e.g. hu-HU)	필수 (RFC 5646 태그, 예: ko-KR)
+	As the sound (RFC 5646 tag, e.g. en-US)	소리와 같음 (RFC 5646 태그, 예: ko-KR)
+	Sound language	소리 언어
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	소리 언어를 선택하십시오. 없으면 DCP-o-matic이 소리를 영어(en-US)로 표시합니다.
+	Smart Cut cancelled; nothing was written.	스마트 컷이 취소되었습니다. 아무것도 기록되지 않았습니다.
+	The engine did not start the Smart Cut.	엔진이 스마트 컷을 시작하지 않았습니다.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 상태
+	Make DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	Make KDM with DCP-o-matic…	DCP-o-matic으로 KDM 만들기…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic은 CFA4의 .deb 패키지에서만 사용할 수 있습니다.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	연결된 장치
+	What to do	해결 방법
+	Device access	장치 접근
+	Deck access (udev rule)	덱 접근(udev 규칙)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4가 지금 읽고 있는 장치입니다. 작동하지 않는 장치는 무슨 일이 있었는지와 해결 방법을 보여 줍니다.
+	The device list could not be read: {error}	장치 목록을 읽을 수 없습니다: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root 없이 AJAZZ / MiraBox 덱을 열 수 있게 해 주는 udev 규칙입니다. .deb 패키지에는 이미 설치되어 있으며, AppImage나 tarball은 여기에서 설치하세요. Plan…에서 정확한 파일을 볼 수 있습니다.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	이 빌드에서는 규칙을 설치할 수 없습니다. CFA4 아카이브(packaging/linux)의 71-cfa4-deck-adapters.rules를 호스트의 /etc/udev/rules.d/에 복사하고, udev를 다시 불러온 다음 장치를 다시 연결하세요.
+	{pct} %  Paused	{pct} %  일시 중지됨
+	Batch Shots from Markers…	마커에서 샷 일괄 내보내기…
+	CLF profile…	CLF 프로파일…
+	Check CLF profile	CLF 프로파일 확인
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF 파일을 SMPTE ST 2136-10 방송 프로파일에 대해 확인
+	Broadcast profile	방송 프로파일
+	The profile the file declares	파일이 선언한 프로파일
+	{path}: conforms to {profile}	{path}: {profile}에 적합합니다
+	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
+	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다
+	Rolling Shutter Repair	롤링 셔터 보정

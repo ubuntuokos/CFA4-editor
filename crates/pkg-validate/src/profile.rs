@@ -30,6 +30,23 @@ pub struct ManifestSpec {
     pub algorithm: Algorithm,
 }
 
+/// What the package must carry as QC evidence (PV-2).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QcSpec {
+    /// Pattern of the QC report file (`*.cfa4qc.json`); exactly one file must match.
+    pub report: String,
+    /// Patterns of the master file(s) the report must cover. Every matching file must be the one
+    /// the report was made for, so a package has one master per report.
+    pub media: Vec<String>,
+    /// The QC profile the report must have been made with. `None`: any.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
+    /// The lowest QC profile version accepted. `None`: any.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_profile_version: Option<u32>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ProfileRule {
     pub rule: String,
@@ -60,6 +77,10 @@ pub struct PackageProfile {
     pub max_name_len: usize,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub manifest: Option<ManifestSpec>,
+    /// The QC evidence the package must carry. `None`: the `PKG.QC` and `PKG.VER` rules are
+    /// not applicable.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub qc: Option<QcSpec>,
     pub rules: Vec<ProfileRule>,
 }
 
@@ -110,6 +131,7 @@ impl PackageProfile {
             name_extra_chars: default_extra_chars(),
             max_name_len: default_max_name_len(),
             manifest: Some(manifest),
+            qc: None,
             rules: rules(
                 &[
                     STRUCT_REQUIRED,
@@ -135,12 +157,24 @@ impl PackageProfile {
                 ManifestSpec { file: "MANIFEST.blake3".into(), algorithm: Algorithm::Blake3 },
                 vec![vec!["MANIFEST.blake3".into()]],
             )),
-            "broadcast-master-archive" => Some(base(
-                "broadcast-master-archive",
-                "Broadcast master archive",
-                ManifestSpec { file: "MANIFEST.sha256".into(), algorithm: Algorithm::Sha256 },
-                vec![vec!["*.mxf".into(), "*.mov".into(), "*.mkv".into()], vec!["MANIFEST.sha256".into()]],
-            )),
+            "broadcast-master-archive" => {
+                let mut p = base(
+                    "broadcast-master-archive",
+                    "Broadcast master archive",
+                    ManifestSpec { file: "MANIFEST.sha256".into(), algorithm: Algorithm::Sha256 },
+                    vec![vec!["*.mxf".into(), "*.mov".into(), "*.mkv".into()], vec!["MANIFEST.sha256".into()], vec!["*.cfa4qc.json".into()]],
+                );
+                // version 2 (PV-2): the master must come with a QC report that vouches for it
+                p.version = 2;
+                p.qc = Some(QcSpec {
+                    report: "*.cfa4qc.json".into(),
+                    media: vec!["*.mxf".into(), "*.mov".into(), "*.mkv".into()],
+                    profile: Some("broadcast-ebu-r128".into()),
+                    min_profile_version: Some(1),
+                });
+                p.rules.extend(rules(&[QC_PRESENT, QC_VALID, QC_BOUND, QC_VERDICT, VER_SCHEMA, VER_PROFILE], &[]));
+                Some(p)
+            }
             _ => None,
         }
     }

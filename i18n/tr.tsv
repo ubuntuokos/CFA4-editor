@@ -698,6 +698,23 @@
 	Align center	Ortaya hizala
 	Box	Kutu
 	CEA-608	CEA-608
+	Artistic	Sanatsal
+	Undistort	Bozulmayı gider
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radyal K1
+	Radial K2	Radyal K2
+	Radial K3	Radyal K3
+	Tangential P1	Teğetsel P1
+	Tangential P2	Teğetsel P2
+	Focal Length (px, 0 = frame width)	Odak uzaklığı (px, 0 = kare genişliği)
+	Principal Point	Ana nokta
+	Shadow/Reflection Catcher	Gölge/Yansıma Yakalayıcı
+	Unshadowed Brightness (0 = brightest surface)	Gölgesiz parlaklık (0 = en parlak yüzey)
+	Shadow Threshold	Gölge eşiği
+	Shadow Density	Gölge yoğunluğu
+	Reflectivity	Yansıtıcılık
+	Add Reflection To Plate	Yansımayı çekime ekle
+	Reflection	Yansıma
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Bir altyazı parçası oluşturun veya altyazı dosyası içe aktarın.
 	Create captions	Altyazı oluştur
@@ -6505,3 +6522,43 @@ export.summary	Low	düşük
 	Add 3D Scene Node	3B sahne düğümü ekle
 	Add Virtual Camera	Sanal kamera ekle
 	Scene3d	3B sahne
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Jenerik
+	Credits Editor	Jenerik düzenleyici
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Bir CFA4 jenerik dosyasını veya jenerik şablonunu CFA4 Qt düzenleyicisinin Jenerik çalışma alanında açın
+	CFA4 credits file	CFA4 jenerik dosyası
+	CFA4 credits template	CFA4 jenerik şablonu
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic paket dilini gerektirir: o olmadan ses İngilizce (en-US) olarak işaretlenir.
+	Required (RFC 5646 tag, e.g. hu-HU)	Zorunlu (RFC 5646 etiketi, örn. tr-TR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Sesle aynı (RFC 5646 etiketi, örn. tr-TR)
+	Sound language	Ses dili
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Ses dilini seçin: o olmadan DCP-o-matic sesi İngilizce (en-US) olarak işaretler.
+	Smart Cut cancelled; nothing was written.	Akıllı Kes iptal edildi; hiçbir şey yazılmadı.
+	The engine did not start the Smart Cut.	Motor Akıllı Kes’i başlatmadı.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic durumu
+	Make DCP with DCP-o-matic…	DCP-o-matic ile DCP oluştur…
+	Make KDM with DCP-o-matic…	DCP-o-matic ile KDM oluştur…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic yalnızca CFA4'ün .deb paketinde bulunur.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Bağlı cihazlar
+	What to do	Ne yapmalı
+	Device access	Cihaz erişimi
+	Deck access (udev rule)	Deck erişimi (udev kuralı)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4'ün şu anda okuduğu cihazlar. Çalışmayan bir cihaz, ne olduğunu ve ne yapılacağını gösterir.
+	The device list could not be read: {error}	Cihaz listesi okunamadı: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	AJAZZ / MiraBox deck'lerinin root olmadan açılmasını sağlayan udev kuralı. .deb paketi bunu zaten kurar; AppImage veya tarball için buradan kurun. Plan… tam dosyayı gösterir.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Kural bu derlemeden kurulamaz. 71-cfa4-deck-adapters.rules dosyasını CFA4 arşivinden (packaging/linux) ana makinedeki /etc/udev/rules.d/ dizinine kopyalayın, udev'i yeniden yükleyin ve cihazı yeniden takın.
+	{pct} %  Paused	{pct} %  Duraklatıldı
+	Batch Shots from Markers…	İşaretçilerden çekimleri toplu dışa aktar…
+	CLF profile…	CLF profili…
+	Check CLF profile	CLF profilini denetle
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Bir CLF dosyasını SMPTE ST 2136-10 yayın profillerine göre denetle
+	Broadcast profile	Yayın profili
+	The profile the file declares	Dosyanın bildirdiği profil
+	{path}: conforms to {profile}	{path}: {profile} profiline uygun
+	{path}: does not conform to {profile}	{path}: {profile} profiline uygun değil
+	{path}: names no broadcast profile and does not conform	{path}: yayın profili belirtmiyor ve uygun değil
+	Rolling Shutter Repair	Rolling shutter düzeltme

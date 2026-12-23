@@ -24,6 +24,7 @@
 //! and DCP-o-matic's own resizing, colour conversion and audio mapping (ADR 0011).
 
 mod kdm;
+mod metadata;
 mod process;
 mod request;
 
@@ -195,6 +196,19 @@ impl Dcpomatic {
         var.filter(|v| !v.is_empty()).map_or_else(|| PathBuf::from(PRIVATE_DIR), PathBuf::from)
     }
 
+    /// True when this CFA4 was installed without its DCP-o-matic: no [`ENV_BIN_DIR`] override and
+    /// no [`PRIVATE_DIR`] at all. Only the `.deb` carries DCP-o-matic (plan CFA4-DCPOMATIC-001 D9,
+    /// CFA4-DCPOMATIC-002 D6/D8); the tar, AppImage and Flatpak never have the folder, so this is
+    /// not "missing or damaged".
+    pub fn not_in_this_package() -> bool {
+        Dcpomatic::not_in_this_package_for(std::env::var_os(ENV_BIN_DIR), Path::new(PRIVATE_DIR))
+    }
+
+    /// [`Dcpomatic::not_in_this_package`] for a given [`ENV_BIN_DIR`] value and private folder.
+    pub(crate) fn not_in_this_package_for(var: Option<std::ffi::OsString>, private_dir: &Path) -> bool {
+        var.filter(|v| !v.is_empty()).is_none() && std::fs::symlink_metadata(private_dir).is_err()
+    }
+
     /// The tools CFA4 ships, in [`Dcpomatic::search_dir`]. `Unavailable` names what is missing
     /// when [`CREATE`], [`CLI`] or [`OPENSSL`] is not there. [`KDM_CLI`] is taken when present;
     /// without it only KDMs are unavailable.
@@ -288,6 +302,9 @@ impl Dcpomatic {
         if !made.join("metadata.xml").is_file() {
             return Err(DcpomaticError::Engine(format!("{CREATE} finished but wrote no film directory at {}", film.display())));
         }
+        // the languages dcpomatic2_create has no option for (plan CFA4-DCPOMATIC-002 K3), still
+        // inside the private staging folder of an encrypted film
+        metadata::set_languages(&made, &plan.audio_language, plan.subtitle_language.as_deref())?;
         if stage.is_some() {
             use std::os::unix::fs::PermissionsExt as _;
             std::fs::set_permissions(&made, std::fs::Permissions::from_mode(0o700))?;

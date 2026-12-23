@@ -2013,6 +2013,7 @@ dependencies = [
  "cfa4-audio-dsp",
  "cfa4-audit",
  "cfa4-auro",
+ "cfa4-av1",
  "cfa4-captions",
  "cfa4-cfx",
  "cfa4-codecs",
@@ -2513,6 +2514,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ingest-capture"
+version = "0.10.0"
+dependencies = [
+ "cfa4-anc",
+ "cfa4-capture",
+ "cfa4-frame",
+ "cfa4-ingest",
+ "cfa4-mxf",
+ "cfa4-time",
+]
+
+[[package]]
 name = "cfa4-interchange"
 version = "0.10.0"
 dependencies = [
@@ -2899,6 +2912,7 @@ version = "0.10.0"
 dependencies = [
  "blake3",
  "cfa4-dcp-validate",
+ "cfa4-qc",
  "serde",
  "serde_json",
  "sha2",
@@ -3435,6 +3449,17 @@ dependencies = [
  "cfa4-texture-model",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-texture-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-sandbox",
+ "cfa4-texture-backend",
+ "serde_json",
+ "sha2",
  "thiserror 2.0.21",
 ]
 
