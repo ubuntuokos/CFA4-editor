@@ -319,6 +319,7 @@ const NOT_CODECS: &[&str] = &[
     "bluray",
     "recipe",
     "ingest",
+    "ingest-capture",
     "model3d",
     "ctx",
     "redline",
