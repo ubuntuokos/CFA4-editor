@@ -3898,6 +3898,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "security.rs",
+   "name": "ConfineReport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "segment_detect.rs",
    "name": "Found"
   },
@@ -8203,6 +8210,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "plan.rs",
+   "name": "PlanStore"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "presets.rs",
    "name": "EffectPreset"
   },
@@ -8780,6 +8794,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "security",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "FrameRenderer",
    "to": "cfa4-export"
   },
@@ -8787,6 +8806,16 @@
    "from": "cfa4-cli/main.rs",
    "item": "register_frame_renderer",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "EXTRA_AUDIO_EXTENSIONS",
+   "to": "cfa4-ffmpeg"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "EXTRA_VIDEO_EXTENSIONS",
+   "to": "cfa4-ffmpeg"
   },
   {
    "from": "cfa4-cli/main.rs",
@@ -8817,6 +8846,16 @@
    "from": "cfa4-cli/main.rs",
    "item": "register_adapter_selector",
    "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "EXTRA_AUDIO_EXTENSIONS",
+   "to": "cfa4-gstreamer"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "EXTRA_VIDEO_EXTENSIONS",
+   "to": "cfa4-gstreamer"
   },
   {
    "from": "cfa4-cli/main.rs",
@@ -12169,6 +12208,11 @@
    "to": "cfa4-route"
   },
   {
+   "from": "cfa4-engine/plan.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/plane_track.rs",
    "item": "Progress",
    "to": "cfa4-export"
@@ -12947,6 +12991,11 @@
    "from": "cfa4-engine/scopes.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/security.rs",
+   "item": "MediaRef",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/segment_detect.rs",
