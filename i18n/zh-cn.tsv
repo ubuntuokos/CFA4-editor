@@ -6534,3 +6534,11 @@
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	无需 root 即可打开 AJAZZ / MiraBox Deck 的 udev 规则。.deb 软件包已安装该规则；AppImage 或 tarball 请在此处安装。Plan… 会显示确切的文件。
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	无法从此版本安装该规则。请将 CFA4 压缩包（packaging/linux）中的 71-cfa4-deck-adapters.rules 复制到主机的 /etc/udev/rules.d/，重新加载 udev，并重新插入设备。
 	{pct} %  Paused	{pct} %  已暂停
+	CLF profile…	CLF 配置文件…
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	按 SMPTE ST 2136-10 广播配置文件检查 CLF 文件
+	Check CLF profile	检查 CLF 配置文件
+	The profile the file declares	文件声明的配置文件
+	Broadcast profile	广播配置文件
+	{path}: conforms to {profile}	{path}：符合 {profile}
+	{path}: does not conform to {profile}	{path}：不符合 {profile}
+	{path}: names no broadcast profile and does not conform	{path}：未指明广播配置文件，且不符合
