@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-camera-core"
-description = "CFA4 Camera Core: Camera Entity, tracking quality, calibration, markers and sparse SfM (CFA4-CAMERA-INTELLIGENCE-001 F1/F2/F3/F5, with the versioned tracking exchange JSON/CSV adapters)"
+description = "CFA4 Camera Core: Camera Entity, tracking quality, calibration, markers and sparse SfM (CFA4-CAMERA-INTELLIGENCE-001 F1/F2/F3/F5/F6, with the tracking exchange JSON/CSV adapters and multi-camera sync and fusion)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

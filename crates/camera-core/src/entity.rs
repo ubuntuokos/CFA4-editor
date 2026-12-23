@@ -1,6 +1,7 @@
 //! Camera Entity data model (CFA4-CAMERA-INTELLIGENCE-001 F1, §4).
 
 use crate::ids::CameraId;
+use crate::multicam::MultiCameraRig;
 use crate::units::{Quat, Rational};
 use cfa4_time::Tick;
 use serde::{Deserialize, Serialize};
@@ -13,6 +14,9 @@ pub struct CameraProject {
     pub cameras: std::collections::BTreeMap<CameraId, CameraEntity>,
     #[serde(default)]
     pub active_camera: Option<CameraId>,
+    /// F6 multi-camera rigs. Absent in F1/F2 projects; default empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rigs: Vec<MultiCameraRig>,
 }
 
 fn default_schema_version() -> u32 {
@@ -21,13 +25,13 @@ fn default_schema_version() -> u32 {
 
 impl CameraProject {
     pub fn is_empty(&self) -> bool {
-        self.cameras.is_empty() && self.active_camera.is_none()
+        self.cameras.is_empty() && self.active_camera.is_none() && self.rigs.is_empty()
     }
 }
 
 impl Default for CameraProject {
     fn default() -> Self {
-        Self { schema_version: 1, cameras: std::collections::BTreeMap::new(), active_camera: None }
+        Self { schema_version: 1, cameras: std::collections::BTreeMap::new(), active_camera: None, rigs: Vec::new() }
     }
 }
 

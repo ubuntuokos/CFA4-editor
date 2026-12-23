@@ -26,6 +26,12 @@ pub const RECON_POS_FRAC: f64 = 0.01;
 pub const RECON_ORI_DEG: f64 = 0.5;
 /// F3 path drift: growth of aligned position error over the sequence, as a fraction of mean distance.
 pub const RECON_DRIFT_FRAC: f64 = 0.01;
+/// Multi-camera timestamp residual after clock lock, frames (plan 10.6).
+pub const SYNC_ERROR_FRAMES: f64 = 0.5;
+/// Multi-view fusion position error as a fraction of camera-to-target distance.
+pub const FUSION_POS_FRAC: f64 = 0.01;
+/// Multi-view fusion orientation error, degrees.
+pub const FUSION_ORI_DEG: f64 = 0.5;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MetricsReport {

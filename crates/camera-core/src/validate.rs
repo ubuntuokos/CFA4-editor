@@ -171,6 +171,15 @@ impl Checked for CameraProject {
                 return false;
             }
         }
+        let mut rig_ids = BTreeSet::new();
+        for rig in &self.rigs {
+            if rig.id.0 == 0 || !rig.checked() || !rig_ids.insert(rig.id) {
+                return false;
+            }
+            if rig.cameras.iter().any(|id| !self.cameras.contains_key(id)) {
+                return false;
+            }
+        }
         true
     }
 }
