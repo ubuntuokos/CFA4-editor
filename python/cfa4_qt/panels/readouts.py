@@ -217,6 +217,7 @@ class TimecodePanel(QWidget):
 
 class JobRow(QWidget):
     cancel = Signal(object)
+    pause_toggled = Signal(object, bool)  # job id, True = pause / False = resume
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -228,12 +229,23 @@ class JobRow(QWidget):
         self.stop.setToolTip(tr("Cancel"))
         self.stop.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.stop.clicked.connect(lambda: self.cancel.emit(self.job.get("id")))
+        # ``render.pause`` / ``render.resume``: shown only for a job the engine can hold
+        self.hold = QToolButton(self)
+        self.hold.setAutoRaise(True)
+        self.hold.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.hold.clicked.connect(lambda: self.pause_toggled.emit(self.job.get("id"), self.job.get("paused") is not True))
 
     def set_job(self, job: dict[str, Any]) -> None:
         self.job = job
         self.setObjectName(f"progress.job.{job.get('id')}")
         self.stop.setObjectName(f"progress.cancel.{job.get('id')}")
         self.stop.setVisible(job.get("finished") is not True)
+        paused = job.get("paused") is True
+        self.hold.setObjectName(f"progress.{'resume' if paused else 'pause'}.{job.get('id')}")
+        self.hold.setText("▶" if paused else "⏸")
+        self.hold.setToolTip(tr("Resume") if paused else tr("Pause"))
+        self.hold.setAccessibleName(tr("Resume") if paused else tr("Pause"))
+        self.hold.setVisible(job.get("finished") is not True and job.get("pausable") is True)
         self.setAccessibleName(f"{tr(str(job.get('label') or 'Job'))}: {self.status()}")
         self.update()
 
@@ -246,6 +258,8 @@ class JobRow(QWidget):
         if done:
             return tr("Done")
         frac = min(1.0, max(0.0, float(j.get("progress") or 0.0)))
+        if j.get("paused") is True:
+            return fmt("{pct} %  Paused", pct=f"{frac * 100:.0f}")
         eta = j.get("etaSeconds")
         left = ""
         if isinstance(eta, (int, float)) and eta >= 0:
@@ -257,6 +271,7 @@ class JobRow(QWidget):
     def resizeEvent(self, e) -> None:
         super().resizeEvent(e)
         self.stop.setGeometry(self.width() - 28, 14, 20, 20)
+        self.hold.setGeometry(self.width() - 52, 14, 20, 20)
 
     def paintEvent(self, _e: QPaintEvent) -> None:
         p = QPainter(self)
@@ -272,10 +287,10 @@ class JobRow(QWidget):
         f.setBold(True)
         p.setFont(f)
         p.setPen(T.c("text"))
-        p.drawText(QRectF(8, 4, self.width() - 44, 16), Qt.AlignmentFlag.AlignVCenter, tr(str(j.get("label") or "Job")))
+        p.drawText(QRectF(8, 4, self.width() - 60, 16), Qt.AlignmentFlag.AlignVCenter, tr(str(j.get("label") or "Job")))
         done = j.get("finished") is True
         err = isinstance((j.get("result") or {}).get("error") if isinstance(j.get("result"), dict) else None, str)
-        bar = QRectF(8, 24, self.width() - 44, 6)
+        bar = QRectF(8, 24, self.width() - 60, 6)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(T.c("field_bg"))
         p.drawRoundedRect(bar, 3, 3)
@@ -337,6 +352,7 @@ class ProgressPanel(QWidget):
         while len(self.rows) < len(shown):
             row = JobRow(self.list)
             row.cancel.connect(lambda jid: self.command.emit("jobs.cancel", {"job": jid}))
+            row.pause_toggled.connect(lambda jid, hold: self.command.emit("render.pause" if hold else "render.resume", {"job": jid}))
             self.lay.insertWidget(len(self.rows), row)
             self.rows.append(row)
         for i, row in enumerate(self.rows):
