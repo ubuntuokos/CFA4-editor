@@ -28,7 +28,9 @@ use cfa4_smart_edit::capabilities::{Codec, StreamFormat};
 use cfa4_smart_edit::media_index::{RandomAccessKind, StreamIndex};
 use cfa4_smart_edit::plan::ExportExecutionPlan;
 
-use crate::boundary_reencode::{BoundaryEncoding, BoundaryReport, HdrMetadata, Prepared, Seg, check_output_samples, check_sei, incompatible, nals, prepare};
+use crate::boundary_reencode::{
+    BoundaryEncoding, BoundaryReport, HdrMetadata, Prepared, Seg, check_output_samples, check_sei, incompatible, nals, prepare, vivid_sei_nals,
+};
 use crate::smart_cut::{Mp4CopySource, SmartCutError, brand, check_hevc_access_point, io};
 
 const NAL_VPS: u8 = 32;
@@ -351,6 +353,22 @@ fn setup<'a, S: ByteSource + ?Sized>(
     Ok(Setup { p, hvcc, cfg: Some(cfg), needs_eos })
 }
 
+/// Byte offset of the first VCL NAL (types 0..=31) of a length-prefixed HEVC packet, where prefix SEI must go in
+/// front of; `None` if the packet is malformed or has none.
+fn first_vcl_offset(data: &[u8], length_size: usize) -> Option<usize> {
+    let mut pos = 0usize;
+    while pos < data.len() {
+        let len_bytes = data.get(pos..pos.checked_add(length_size)?)?;
+        let len = len_bytes.iter().fold(0usize, |a, &b| (a << 8) | usize::from(b));
+        let body = pos.checked_add(length_size)?;
+        if (data.get(body)? >> 1) & 0x3f < 32 {
+            return Some(pos);
+        }
+        pos = body.checked_add(len)?;
+    }
+    None
+}
+
 /// The refusals [`execute`] makes before it writes.
 pub(crate) fn check<S: ByteSource + ?Sized>(
     plan: &ExportExecutionPlan,
@@ -429,6 +447,13 @@ pub(crate) fn execute<W: Write + Seek, S: ByteSource + ?Sized>(
                 let (width, height) = (cfg.width, cfg.height);
                 let mut encoder = Encoder::new(cfg).map_err(|e| SmartCutError::Encode { detail: e.to_string() })?;
                 let mut written = 0usize;
+                // HDR Vivid dynamic metadata is per picture: each re-encoded picture gets the SEI of its source picture
+                let mut vivid: Vec<Vec<Vec<u8>>> = Vec::with_capacity(pictures.len());
+                for &d in pictures {
+                    let data = source.file.read_sample(source.bytes, source.track, d).map_err(io)?;
+                    vivid.push(vivid_sei_nals(&data, source_hvcc.length_size)?);
+                }
+                let length_size = usize::from(source_hvcc.length_size);
                 let mut write = |w: &mut Mp4Writer<W>, report: &mut BoundaryReport, packet: EncodedPacket| -> Result<(), SmartCutError> {
                     let k = written;
                     let d = pictures
@@ -439,7 +464,17 @@ pub(crate) fn execute<W: Write + Seek, S: ByteSource + ?Sized>(
                     if packet.pts != k as i64 || packet.dts != k as i64 || (k == 0) != packet.keyframe {
                         return Err(SmartCutError::Encode { detail: format!("unexpected packet order at picture {k}") });
                     }
-                    let mut data = packet.data;
+                    let mut data = Vec::with_capacity(packet.data.len());
+                    // prefix SEI goes before the picture's first VCL NAL: the encoder's own prefix NALs (parameter
+                    // sets, its SEIs) come first in the packet, so insert ahead of the first slice NAL
+                    let at = first_vcl_offset(&packet.data, length_size).unwrap_or(0);
+                    data.extend_from_slice(&packet.data[..at]);
+                    for nal in vivid.get(k).into_iter().flatten() {
+                        let len = u32::try_from(nal.len()).map_err(|_| incompatible("HDR Vivid SEI too large"))?.to_be_bytes();
+                        data.extend_from_slice(len.get(4 - length_size..).ok_or_else(|| incompatible("bad NAL length size"))?);
+                        data.extend_from_slice(nal);
+                    }
+                    data.extend_from_slice(&packet.data[at..]);
                     if eos && k + 1 == pictures.len() {
                         data.extend_from_slice(&END_OF_SEQUENCE);
                     }

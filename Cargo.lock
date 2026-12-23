@@ -2135,6 +2135,7 @@ dependencies = [
  "cfa4-geom",
  "cfa4-h264",
  "cfa4-h264enc",
+ "cfa4-hdrvivid",
  "cfa4-hevc",
  "cfa4-hrtf",
  "cfa4-iab",
