@@ -73,6 +73,17 @@ fi
 ffmpeg_dirs=("$WORK"/stage/lib/cfa4/ffmpeg-*)
 [ "${#ffmpeg_dirs[@]}" -eq 1 ] \
   || { echo "error: $TARBALL carries ${#ffmpeg_dirs[@]} FFmpeg builds in lib/cfa4, expected only ffmpeg-$CFA4_FFMPEG_VERSION" >&2; exit 1; }
+# The live studio (CFA4-LIVE-STUDIO-001 XII.4), when the tarball carries it: one libobs build and the host with it,
+# for the manifest's `cp -R lib/cfa4/libobs-*`; the camera is the portal's, no direct V4L2 (D17).
+obs_dirs=("$WORK"/stage/lib/cfa4/libobs-*)
+if [ -e "${obs_dirs[0]}" ]; then
+  [ "${#obs_dirs[@]}" -eq 1 ] || { echo "error: $TARBALL carries ${#obs_dirs[@]} libobs builds in lib/cfa4, expected one" >&2; exit 1; }
+  [ -x "$WORK/stage/bin/cfa4-studio-host" ] && [ -s "$WORK/stage/share/doc/cfa4-live-studio/libobs/COPYING" ] \
+    || { echo "error: $TARBALL has libobs but no bin/cfa4-studio-host or its licence (share/doc/cfa4-live-studio)" >&2; exit 1; }
+  has_live=1
+else
+  has_live=0
+fi
 [ -x "$WORK/stage/bin/cfa4-qt" ] && [ -d "$WORK/stage/lib/cfa4/python/cfa4_qt" ] \
   || { echo "error: $TARBALL has no Qt GUI (bin/cfa4-qt, lib/cfa4/python)" >&2; exit 1; }
 # The Qt GUI's own PySide6 / Qt 6: the runtime has Python 3 but no PySide6 (docs/qt-parity.md 1.10).
@@ -105,6 +116,10 @@ if [ "$TEST" = 1 ]; then
   # and the GUI itself starts with its engine (the bundle's command), without a display
   flatpak run --env=QT_QPA_PLATFORM=offscreen "$APP_ID" --demo --no-autosave --smoke
 
+  if [ "$has_live" = 1 ]; then
+    # the sandbox's runtime provides every library libobs and its three modules load
+    flatpak run --command=sh "$APP_ID" -c 'for f in /app/lib/cfa4/libobs-*/lib/libobs.so.30 /app/lib/cfa4/libobs-*/lib/obs-modules/core/*.so; do ldd "$f" | grep "not found" && exit 1; done; test -x /app/bin/cfa4-studio-host'
+  fi
   flatpak run --command=sh "$APP_ID" -c 'ls /app/share/applications /app/share/metainfo /app/share/mime/packages /app/share/icons/hicolor/scalable/apps'
 fi
 echo "==> done"

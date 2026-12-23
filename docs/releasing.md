@@ -139,7 +139,10 @@ runs `cfa4-cli --version` in the sandbox. Users install it with
 submission (its header says how to build it). Both manifests must keep the same runtime and
 `finish-args`, and install the app and `cfa4-cli`, which runs the
 headless commands and the MCP server in the sandbox
-(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). packaging-lint checks this.
+(`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). Both also grant the live studio's portal access (`--talk-name=org.freedesktop.portal.Desktop`,
+`--filesystem=xdg-run/pipewire-0`; the camera and the screen come through the portals, no `--device=all`;
+CFA4-LIVE-STUDIO-001 D17); the bundle installs libobs and `cfa4-studio-host` from a tarball made with
+`package.sh --formats "tar live-studio"`. packaging-lint checks this.
 Both also carry the Qt 6 GUI and start it (`command: cfa4-qt`, owner decision 2026-11-12; `cfa4` is the
 Qt GUI's launcher too, no egui editor, owner decision 2026-11-14, Q4.3): the bundle from the tarball, the from-source manifest staging it as
 `package.sh` does, with PySide6 / Qt 6 from the wheels pinned in `requirements/linux-amd64.txt`
