@@ -317,3 +317,27 @@ fn a_source_with_colour_is_copied_with_its_colour() {
     let got = cfa4_matroska::open(ReadSeekSource::new(&f).unwrap()).unwrap();
     assert_eq!(got.tracks[0].video.as_ref().and_then(|v| v.colour.clone()), Some(colour));
 }
+
+/// The validator compares every display property of a video track, not only its size: an output
+/// that carries a crop, a display size, a stereo mode or a projection is not the source.
+#[test]
+fn the_validator_key_of_a_video_track_sees_every_display_property() {
+    use super::matroska::video_key;
+    use cfa4_matroska::VideoInfo;
+    let base = VideoInfo { pixel_width: 64, pixel_height: 48, ..Default::default() };
+    let same = base.clone();
+    assert_eq!(video_key(&base), video_key(&same));
+    let changed: Vec<VideoInfo> = vec![
+        VideoInfo { crop: (1, 0, 0, 0), ..base.clone() },
+        VideoInfo { display_width: Some(32), ..base.clone() },
+        VideoInfo { display_height: Some(24), ..base.clone() },
+        VideoInfo { stereo_mode: Some(1), ..base.clone() },
+        VideoInfo { alpha_mode: 1, ..base.clone() },
+        VideoInfo { colour_space: Some(*b"I420"), ..base.clone() },
+        VideoInfo { projection: Some(Default::default()), ..base.clone() },
+        VideoInfo { colour: Some(Default::default()), ..base.clone() },
+    ];
+    for c in &changed {
+        assert_ne!(video_key(&base), video_key(c), "{c:?}");
+    }
+}

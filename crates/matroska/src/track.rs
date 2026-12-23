@@ -66,6 +66,9 @@ pub struct Colour {
     /// Maximum frame-average light level (cd/m²).
     pub max_fall: Option<u64>,
     pub mastering: Option<MasteringMetadata>,
+    /// The parser could not read this element completely: a damaged child header, or partial
+    /// mastering metadata (absent fields read as 0.0). A lossless copy refuses such a source.
+    pub lossy: bool,
 }
 
 impl Colour {

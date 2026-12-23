@@ -65,6 +65,39 @@ fn codec_allowed(t: usize, tr: &Track, webm: bool) -> Result<(), CopyError> {
     Ok(())
 }
 
+/// What the Strict Validator compares of a video track: the picture size and scan, the colour, and
+/// every display property the copy refuses in a source (an output must not carry them either).
+#[allow(clippy::type_complexity)]
+pub(super) fn video_key(
+    v: &cfa4_matroska::VideoInfo,
+) -> (
+    u32,
+    u32,
+    u64,
+    Option<u64>,
+    Option<&cfa4_matroska::Colour>,
+    (u32, u32, u32, u32),
+    (Option<u32>, Option<u32>, u64),
+    Option<u64>,
+    u64,
+    Option<[u8; 4]>,
+    Option<&cfa4_matroska::Projection>,
+) {
+    (
+        v.pixel_width,
+        v.pixel_height,
+        v.flag_interlaced,
+        v.field_order,
+        v.colour.as_ref(),
+        v.crop,
+        (v.display_width, v.display_height, v.display_unit),
+        v.stereo_mode,
+        v.alpha_mode,
+        v.colour_space,
+        v.projection.as_ref(),
+    )
+}
+
 /// Copy preconditions of one source track: a codec of the first round, and nothing the writer
 /// would silently drop.
 fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
@@ -101,6 +134,9 @@ fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
         }
         if v.colour_space.is_some() {
             extras.push("colour space");
+        }
+        if v.colour.as_ref().is_some_and(|c| c.lossy) {
+            extras.push("colour data the parser could not read completely");
         }
         if v.projection.is_some() {
             extras.push("projection");
@@ -414,8 +450,7 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
             && x.forced == y.forced
             && y.encodings.is_empty()
             && y.samples.iter().all(|x| !x.has_additions)
-            && x.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order, v.colour.as_ref()))
-                == y.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order, v.colour.as_ref()))
+            && x.video.as_ref().map(video_key) == y.video.as_ref().map(video_key)
             && x.audio == y.audio
             && x.samples.len() == y.samples.len();
         if !same {

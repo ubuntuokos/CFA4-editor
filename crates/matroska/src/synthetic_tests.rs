@@ -386,3 +386,61 @@ fn a_written_colour_element_reads_back_equal() {
     let file = crate::open(&out[..]).unwrap();
     assert_eq!(file.tracks[0].video.as_ref().and_then(|v| v.colour.clone()), Some(colour));
 }
+
+/// A `Colour` the parser could only read in part is flagged, so a lossless copy can refuse it
+/// instead of writing the readable part as if it were all of it.
+#[test]
+fn a_colour_element_that_is_read_in_part_is_flagged() {
+    use crate::element_ids::{LUMINANCE_MAX, MASTERING_METADATA, RANGE};
+    // a damaged child header after a good Range
+    let c = crate::meta::parse_colour(&[0x55, 0xB9, 0x81, 0x01, 0x00]);
+    assert_eq!(c.range, Some(1));
+    assert!(c.lossy, "the damaged tail is reported");
+    // a whole, readable Colour is not flagged
+    let mut ok = Vec::new();
+    el_uint(&mut ok, RANGE, 1);
+    assert!(!crate::meta::parse_colour(&ok).lossy);
+    // mastering metadata with one field only: the other nine would read as 0.0
+    let mut m = Vec::new();
+    el_float(&mut m, LUMINANCE_MAX, 1000.0);
+    let mut partial = Vec::new();
+    el(&mut partial, MASTERING_METADATA, &m);
+    assert!(crate::meta::parse_colour(&partial).lossy);
+}
+
+/// Read without an index, a block that cannot be indexed is still reported (it ends the stream
+/// as a plain end of file otherwise).
+#[test]
+fn an_oversized_block_is_reported_when_reading_without_an_index() {
+    let mut f = Vec::new();
+    let mut h = Vec::new();
+    el_str(&mut h, DOC_TYPE, "matroska");
+    el_uint(&mut h, DOC_TYPE_VERSION, 4);
+    el(&mut f, EBML, &h);
+    write_id(&mut f, SEGMENT);
+    write_unknown_size(&mut f, 8);
+    let mut a = Vec::new();
+    el_uint(&mut a, TRACK_NUMBER, 1);
+    el_uint(&mut a, TRACK_UID, 1);
+    el_uint(&mut a, TRACK_TYPE, 2);
+    el_str(&mut a, CODEC_ID, "A_PCM/INT/LIT");
+    let mut au = Vec::new();
+    el_float(&mut au, SAMPLING_FREQUENCY, 48000.0);
+    el_uint(&mut au, CHANNELS, 1);
+    el(&mut a, AUDIO, &au);
+    let mut tr = Vec::new();
+    el(&mut tr, TRACK_ENTRY, &a);
+    el(&mut f, TRACKS, &tr);
+    write_id(&mut f, CLUSTER);
+    write_unknown_size(&mut f, 8);
+    el_uint(&mut f, TIMESTAMP, 0);
+    let frame = (1u64 << 32) + 3;
+    write_id(&mut f, SIMPLE_BLOCK);
+    crate::ebml::write_size(&mut f, 4 + frame, 8);
+    f.extend_from_slice(&block(1, 0, 0x80, &[]));
+    let total = f.len() as u64 + frame;
+    let opts = crate::OpenOptions { index: false, ..Default::default() };
+    let mut d = crate::Demuxer::with_options(Sparse { head: f, total }, opts).unwrap();
+    assert!(d.next_packet().unwrap().is_none());
+    assert!(d.file().warnings.iter().any(|w| w.contains("4 GiB")), "{:?}", d.file().warnings);
+}

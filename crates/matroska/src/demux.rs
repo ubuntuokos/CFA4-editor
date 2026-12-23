@@ -1199,7 +1199,12 @@ impl<S: ByteSource> Demuxer<S> {
                         self.cluster = Some(InCluster { ts: v, end: c.end });
                     }
                     SIMPLE_BLOCK | BLOCK_GROUP => {
-                        if let Some(b) = parse_block_elem(&mut io, &h, he, c.ts, &lookup)? {
+                        let parsed = parse_block_elem(&mut io, &h, he, c.ts, &lookup)?;
+                        if !self.opts.index {
+                            // not indexed at open: a dropped block is reported here (an indexed file did it already)
+                            self.file.warnings.append(&mut io.lost);
+                        }
+                        if let Some(b) = parsed {
                             let skip = match self.skip_laces.take() {
                                 Some((off, n)) if off == h.pos => n,
                                 _ => 0,

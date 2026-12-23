@@ -576,6 +576,9 @@ class StreamCopyDialog(QDialog):
         self.progress.setVisible(False)
         self.status.setText(message)
         self._refresh_buttons()
+        if self._targets_stale:  # a selection changed while the copy ran: ask for the targets now
+            self._targets_stale = False
+            self._tracks_changed()
 
 
 def open_stream_copy(win: Any, item: int | None = None) -> StreamCopyDialog:

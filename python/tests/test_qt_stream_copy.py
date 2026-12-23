@@ -315,3 +315,24 @@ def test_a_failed_target_analysis_does_not_forget_a_running_copy(app: Any) -> No
     w.close()
     w.deleteLater()
     app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
+def test_a_failed_copy_still_asks_for_the_targets_of_a_selection_changed_meanwhile(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = DeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/clip.mp4")
+    d.run_analyze()
+    d._job = 7  # a copy is running
+    item = d.tracks.item(1)
+    assert item is not None
+    item.setCheckState(QtCore.Qt.CheckState.Unchecked)  # the selection changes meanwhile
+    assert d._targets_stale is True
+    asked = len(w.engine.held)
+    d._failed("jobs.list failed")  # the job poll fails: the copy is no longer followed
+    assert d._targets_stale is False
+    assert len(w.engine.held) == asked + 1, "the targets of the new selection are asked for"
+    assert w.engine.held[-1][0]["tracks"] == [0]
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)

@@ -336,9 +336,10 @@ pub(crate) fn parse_tags(d: &[u8], out: &mut Vec<Tag>) {
     }
 }
 
-fn parse_colour(d: &[u8]) -> Colour {
+pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     let mut c = Colour::default();
-    for e in Children::new(d) {
+    let mut children = Children::new(d);
+    for e in children.by_ref() {
         let v = || Some(uint(e.data));
         match e.id {
             MATRIX_COEFFICIENTS => c.matrix_coefficients = v(),
@@ -356,8 +357,11 @@ fn parse_colour(d: &[u8]) -> Colour {
             MAX_FALL => c.max_fall = v(),
             MASTERING_METADATA => {
                 let mut m = MasteringMetadata::default();
-                for x in Children::new(e.data) {
+                let mut known = 0;
+                let mut inner = Children::new(e.data);
+                for x in inner.by_ref() {
                     let f = float(x.data);
+                    known += 1;
                     match x.id {
                         PRIMARY_R_X => m.primaries[0].0 = f,
                         PRIMARY_R_Y => m.primaries[0].1 = f,
@@ -369,14 +373,17 @@ fn parse_colour(d: &[u8]) -> Colour {
                         WHITE_POINT_Y => m.white_point.1 = f,
                         LUMINANCE_MAX => m.luminance_max = f,
                         LUMINANCE_MIN => m.luminance_min = f,
-                        _ => {}
+                        _ => known -= 1,
                     }
                 }
+                // all ten fields present and the children readable, or the metadata is not exact
+                c.lossy |= known != 10 || inner.damaged();
                 c.mastering = Some(m);
             }
             _ => {}
         }
     }
+    c.lossy |= children.damaged();
     c
 }
 
