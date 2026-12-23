@@ -6,7 +6,7 @@
 //! ADPCM IMA Citrix (WAV tag 0x0400) is refused by FFmpeg's own decoder in a WAV file ("requires
 //! channel layout to be set", ffmpeg CLI included), so for it the backend must fail cleanly. No
 //! public description of Infinity IMM6 / MVR exists to make a sample from (and FFmpeg's source is
-//! not read, AGENTS.md §2), so for MVR only the refusal is checked.
+//! not read, AGENTS.md R4.6), so for MVR only the refusal is checked.
 
 use std::path::PathBuf;
 
