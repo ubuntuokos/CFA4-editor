@@ -6397,3 +6397,4 @@
 	Export LUT	LUT 내보내기
 	Export this LUT as a CLF, cube or 3DL file	이 LUT를 CLF, cube 또는 3DL 파일로 내보냅니다
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1에 따른 대역 제한 핑크 노이즈(약 −21.5 dBFS RMS)를 24비트 WAV 파일로 기록합니다.
+	H.266 (VVC)	H.266 (VVC)

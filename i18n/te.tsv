@@ -6366,3 +6366,4 @@ export.summary	Low	తక్కువ
 	Export LUT	Export LUT
 	Export this LUT as a CLF, cube or 3DL file	Export this LUT as a CLF, cube or 3DL file
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.
+	H.266 (VVC)	H.266 (VVC)
