@@ -155,6 +155,7 @@ pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
 pub mod voiceover;
+pub mod youtube_chapters;
 
 use std::sync::Arc;
 
@@ -1968,6 +1969,8 @@ mod vfx_tests;
 mod voiceover_tests;
 #[cfg(test)]
 mod work_area_tests;
+#[cfg(test)]
+mod youtube_chapters_tests;
 
 #[cfg(test)]
 mod source_placement_tests;
