@@ -292,6 +292,8 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, mpeg1: bool, dvd_audio: bool
                         units: Vec::new(),
                         lpcm,
                         aob,
+                        avs: None,
+                        utc_range_ms: None,
                         pes_packets: 0,
                         skipped_bytes: 0,
                     };
