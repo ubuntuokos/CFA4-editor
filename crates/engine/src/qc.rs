@@ -87,6 +87,8 @@ pub struct PendingQc {
 #[derive(Default)]
 pub struct QcSession {
     pub pending: Vec<PendingQc>,
+    /// The user's profile folder when it is not the default (`$XDG_CONFIG_HOME/cfa4/qc-profiles`): tests.
+    pub profiles_dir: Option<std::path::PathBuf>,
 }
 
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -119,17 +121,64 @@ fn index_path(s: &Session) -> Option<String> {
 }
 
 /// A built-in profile id, or a profile file (`.toml`) read through the host.
-fn load_profile(s: &Session, cmd: &str, arg: Option<&str>) -> Result<QcProfile> {
+pub(crate) fn load_profile(s: &Session, cmd: &str, arg: Option<&str>) -> Result<QcProfile> {
     let arg = arg.unwrap_or("delivery-web");
     if arg.ends_with(".toml") {
         let bytes = s.services.read_file(arg).map_err(|e| bad(cmd, format!("{arg}: {e}")))?;
         let text = String::from_utf8(bytes).map_err(|_| bad(cmd, format!("{arg}: not UTF-8 text")))?;
         return QcProfile::from_toml(&text).map_err(|e| bad(cmd, format!("{arg}: {e}")));
     }
-    QcProfile::builtin(arg).map_err(|e| {
-        let ids: Vec<&str> = cfa4_qc::profile::BUILTIN.iter().map(|(id, _)| *id).collect();
-        bad(cmd, format!("{e} (built-in: {}; or a .toml file)", ids.join(", ")))
-    })
+    if let Ok(p) = QcProfile::builtin(arg) {
+        return Ok(p);
+    }
+    if let Some(dir) = profiles_dir(s)
+        && cfa4_qc::userdir::check_user_id(arg).is_ok()
+        && let Ok(p) = cfa4_qc::userdir::load(&dir, arg)
+    {
+        return Ok(p);
+    }
+    let ids: Vec<&str> = cfa4_qc::profile::BUILTIN.iter().map(|(id, _)| *id).collect();
+    Err(bad(
+        cmd,
+        format!(
+            "unknown QC profile `{}` (built-in: {}; your own profiles: qc.profiles.list; or a .toml file)",
+            arg.chars().take(64).collect::<String>(),
+            ids.join(", ")
+        ),
+    ))
+}
+
+/// The folder of the user's own profiles.
+fn profiles_dir(s: &Session) -> Option<std::path::PathBuf> {
+    s.qc.profiles_dir.clone().or_else(cfa4_qc::userdir::user_dir)
+}
+
+fn need_dir(s: &Session, cmd: &str) -> Result<std::path::PathBuf> {
+    profiles_dir(s).ok_or_else(|| bad(cmd, "no profile folder: neither XDG_CONFIG_HOME nor HOME is set"))
+}
+
+fn profile_json(pr: &QcProfile, source: &str) -> Value {
+    let checks: Vec<Value> = pr
+        .checks
+        .iter()
+        .map(|(cid, spec)| {
+            let info = cfa4_qc::catalog::check(cid);
+            json!({"id": cid, "requirement": spec.requirement, "pass": spec.pass, "accept": spec.accept,
+                "unit": info.map(|i| i.unit), "title": info.map(|i| i.title)})
+        })
+        .collect();
+    json!({"id": pr.id, "version": pr.version, "sha256": pr.sha256, "title": pr.title, "description": pr.description,
+        "humanReview": pr.human_review, "source": source, "checks": checks})
+}
+
+/// A profile's TOML text and its source (`builtin` or `user`).
+fn profile_text(s: &Session, cmd: &str, id: &str) -> Result<(String, &'static str)> {
+    if let Some((_, text)) = cfa4_qc::profile::BUILTIN.iter().find(|(b, _)| *b == id) {
+        return Ok(((*text).to_owned(), "builtin"));
+    }
+    let dir = need_dir(s, cmd)?;
+    let text = cfa4_qc::userdir::read_text(&dir, id).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok((text, "user"))
 }
 
 fn open(s: &Session, path: &str) -> std::io::Result<cfa4_media::SharedReader> {
@@ -507,25 +556,76 @@ fn review_save(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(summary_json(&rpath, &r))
 }
 
-/// `qc.profiles.list`: the built-in profiles and their checks.
-fn profiles_list(_: &mut Session, _: &Value) -> Result<Value> {
+/// `qc.profiles.list`: the built-in profiles and the user's own, with their checks.
+fn profiles_list(s: &mut Session, _: &Value) -> Result<Value> {
     let mut out = Vec::new();
     for (id, _) in cfa4_qc::profile::BUILTIN {
         let Ok(pr) = QcProfile::builtin(id) else { continue };
-        let checks: Vec<Value> = pr
-            .checks
-            .iter()
-            .map(|(cid, spec)| {
-                let info = cfa4_qc::catalog::check(cid);
-                json!({"id": cid, "requirement": spec.requirement, "pass": spec.pass, "accept": spec.accept,
-                    "unit": info.map(|i| i.unit), "title": info.map(|i| i.title)})
-            })
-            .collect();
-        out.push(
-            json!({"id": pr.id, "version": pr.version, "title": pr.title, "description": pr.description, "humanReview": pr.human_review, "checks": checks}),
-        );
+        out.push(profile_json(&pr, "builtin"));
     }
-    Ok(json!({"profiles": out}))
+    let mut unusable = Vec::new();
+    if let Some(dir) = profiles_dir(s) {
+        for (id, r) in cfa4_qc::userdir::list(&dir) {
+            match r {
+                Ok(pr) => out.push(profile_json(&pr, "user")),
+                Err(e) => unusable.push(json!({"id": id, "error": e})),
+            }
+        }
+    }
+    Ok(json!({"profiles": out, "unusable": unusable}))
+}
+
+/// `qc.profiles.get`: one profile, with the TOML it is read from.
+fn profiles_get(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "qc.profiles.get";
+    let id = str_p(p, "id").ok_or_else(|| bad(cmd, "need `id`"))?;
+    let (text, source) = profile_text(s, cmd, id)?;
+    let pr = QcProfile::from_toml(&text).map_err(|e| bad(cmd, e.to_string()))?;
+    let mut v = profile_json(&pr, source);
+    v["toml"] = json!(text);
+    Ok(v)
+}
+
+/// `qc.profiles.validate`: whether a profile text is usable, without saving it.
+fn profiles_validate(_: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "qc.profiles.validate";
+    let text = str_p(p, "toml").ok_or_else(|| bad(cmd, "need `toml`"))?;
+    Ok(match QcProfile::from_toml(text) {
+        Ok(pr) => {
+            let id_problem = cfa4_qc::userdir::check_user_id(&pr.id).err().map(|e| e.to_string());
+            json!({"valid": true, "id": pr.id, "version": pr.version, "sha256": pr.sha256, "saveable": id_problem.is_none(), "saveProblem": id_problem})
+        }
+        Err(e) => json!({"valid": false, "error": e.to_string()}),
+    })
+}
+
+/// `qc.profiles.save`: validates and saves a user profile (the version rises when the profile changed).
+fn profiles_save(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "qc.profiles.save";
+    let text = str_p(p, "toml").ok_or_else(|| bad(cmd, "need `toml`"))?;
+    let dir = need_dir(s, cmd)?;
+    let pr = cfa4_qc::userdir::save(&dir, text).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok(profile_json(&pr, "user"))
+}
+
+/// `qc.profiles.duplicate`: copies a profile (built-in or the user's) under a new id.
+fn profiles_duplicate(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "qc.profiles.duplicate";
+    let from = str_p(p, "from").ok_or_else(|| bad(cmd, "need `from` (a profile id)"))?;
+    let id = str_p(p, "id").ok_or_else(|| bad(cmd, "need `id` (the new profile id)"))?;
+    let (text, _) = profile_text(s, cmd, from)?;
+    let dir = need_dir(s, cmd)?;
+    let pr = cfa4_qc::userdir::duplicate(&dir, &text, id, str_p(p, "title")).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok(profile_json(&pr, "user"))
+}
+
+/// `qc.profiles.delete`: removes one of the user's profiles (a built-in one cannot be removed).
+fn profiles_delete(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "qc.profiles.delete";
+    let id = str_p(p, "id").ok_or_else(|| bad(cmd, "need `id`"))?;
+    let dir = need_dir(s, cmd)?;
+    cfa4_qc::userdir::delete(&dir, id).map_err(|e| bad(cmd, e.to_string()))?;
+    Ok(json!({"deleted": id}))
 }
 
 /// `qc.index`: the reports recorded for the saved project.
@@ -570,6 +670,11 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("qc.report.get", "Get QC Report", r#"{"path":str}"#, report_get, false),
         spec("qc.review.save", "Save QC Review", r#"{"path":str,"review":HumanReview}"#, review_save, false),
         spec("qc.profiles.list", "List QC Profiles", "{}", profiles_list, false),
+        spec("qc.profiles.get", "Get QC Profile", r#"{"id":str}"#, profiles_get, false),
+        spec("qc.profiles.validate", "Validate QC Profile", r#"{"toml":str}"#, profiles_validate, false),
+        spec("qc.profiles.save", "Save QC Profile", r#"{"toml":str}"#, profiles_save, false),
+        spec("qc.profiles.duplicate", "Duplicate QC Profile", r#"{"from":str,"id":str,"title":str?}"#, profiles_duplicate, false),
+        spec("qc.profiles.delete", "Delete QC Profile", r#"{"id":str}"#, profiles_delete, false),
         spec("qc.index", "List Project QC Reports", "{}", index, false),
     ]
 }
