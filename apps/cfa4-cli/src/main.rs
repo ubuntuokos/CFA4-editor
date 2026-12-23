@@ -411,6 +411,12 @@ fn register_gpu_frame_renderer() {
 fn register_ffmpeg() {
     cfa4_codecs::vvc::register_status();
     cfa4_ffmpeg::register_status();
+    // B4: when the media host is present, FFmpeg runs there so a C parser crash cannot take the engine
+    if cfa4_media_host_client::locate().is_some() {
+        cfa4_media_host_client::register_isolated_fallback("ffmpeg", "FFmpeg", cfa4_ffmpeg::EXTRA_VIDEO_EXTENSIONS, cfa4_ffmpeg::EXTRA_AUDIO_EXTENSIONS);
+        log::info!("FFmpeg fallback runs in cfa4-media-host");
+        return;
+    }
     match cfa4_ffmpeg::register() {
         Ok(status) => log::info!("FFmpeg {} ({}) is a fallback media backend", status.version, status.license),
         Err(e) => log::info!("FFmpeg fallback not used: {e}"),
@@ -419,6 +425,16 @@ fn register_ffmpeg() {
 
 fn register_gstreamer() {
     cfa4_gstreamer::register_status();
+    if cfa4_media_host_client::locate().is_some() {
+        cfa4_media_host_client::register_isolated_fallback(
+            "gstreamer",
+            "GStreamer",
+            cfa4_gstreamer::EXTRA_VIDEO_EXTENSIONS,
+            cfa4_gstreamer::EXTRA_AUDIO_EXTENSIONS,
+        );
+        log::info!("GStreamer fallback runs in cfa4-media-host");
+        return;
+    }
     match cfa4_gstreamer::register() {
         Ok(status) => log::info!("GStreamer {} is the fallback media backend", status.version),
         Err(e) => log::info!("GStreamer fallback not used: {e}"),
@@ -926,6 +942,14 @@ async fn cli() {
                     Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the media index is off ({e}); editing is not affected")),
                 }
+            }
+            // B3: confine after the project, helpers and store sockets are open, before the serve loop
+            let data = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir);
+            let report = cfa4_engine::security::confine_engine(&s, data.as_deref());
+            if let Some(why) = &report.fallback {
+                diag(format_args!("cfa4-cli serve: sandbox fallback ({why}); security.status reports the missing protection"));
+            } else if report.applied {
+                diag(format_args!("cfa4-cli serve: engine confined with the Landlock/seccomp profile"));
             }
             serve::run(*s);
         }

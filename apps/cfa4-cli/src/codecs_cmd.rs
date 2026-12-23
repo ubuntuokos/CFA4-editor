@@ -279,6 +279,7 @@ const NOT_CODECS: &[&str] = &[
     "hte",
     "usd-import",
     "media-ops",
+    "media-host",
     "plan-review",
     "vvc",
     "style",
