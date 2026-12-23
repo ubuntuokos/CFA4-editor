@@ -6,8 +6,17 @@
 
 mod error;
 mod header;
+mod nn;
+mod nn_tables;
+mod quant;
+mod range;
+mod spectrum;
 mod tables;
 
 pub use error::{Error, Result};
 pub use header::{AATF_SYNCWORD, AasfHeader, AatfHeader, CodecId, CodingProfile, Layout, NnType, StreamHeader, parse_aasf_header, parse_aatf_header};
+pub use nn::{base_network, context_network};
+pub use quant::{QcSideInfo, base_table_index, feature_scale, feature_scale_lc, nf_param, parse_qc_bits};
+pub use range::RangeDecoder;
+pub use spectrum::{FRAME_LEN, decode_channel};
 pub use tables::{ChannelConfig, sampling_frequency};

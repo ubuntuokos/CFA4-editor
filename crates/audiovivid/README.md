@@ -14,11 +14,19 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   layout (table A.8), object and sound-bed configuration, FOA / HOA order, bit-rate index and its tables
   (A.10 to A.20).
 
+- Stage 2, the mono channel's spectrum decode of 7.3, **all of it unverified against a real stream** (see the
+  assumptions below): `DecodeQcBits()` side information (table 14) with the scale and noise-filling rules
+  (formulas (3), (4), 7.3.3.9), a range decoder over the cumulative tables B.1 and B.9, base table selection from
+  table B.8, the context decoding network (tables 15, B.2 to B.7), the base decoding network (table 16, B.10 to
+  B.23: transposed convolutions and IGDN) and `decode_channel()` which turns a channel's coded bytes into 1024
+  MDCT coefficients (basic configuration, `numGroups == 1`). The code tables B.1 to B.23 are extracted from the
+  standard by `scripts/audiovivid/extract_tables.py` (`src/nn_tables.rs` is generated, not edited).
+
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
-- Everything from the raw data block onward: metadata decoding (chapter 9), side information, range decoding,
-  inverse quantization, the inverse neural-network transform with the weights of annex E.6, spectrum inverse
-  grouping, stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,
+- Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse
+  grouping, two-group noise filling, the low-complexity configuration (`nn_type == 1`: only its side information
+  parses), the weights of annex E.6 (encoder side, not needed), stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,
   HOA spatial decoding, rendering.
 - Lossless audio coding (`audio_codec_id == 1`): the standard defers it to GB/T 33475.3-2018, chapter 8.
 
@@ -32,3 +40,13 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   which matches the HOA bit-rate tables A.14, A.19 and A.20.
 - There are no test vectors and no sample streams; the tests are round trips through a test-only writer and
   damaged input without a panic.
+- The range coder itself (initialisation, renormalisation, termination) is not in the text. `range.rs` is an
+  LZMA-style 32-bit carry-propagating decoder over the 16-bit tables, tested only against its own test encoder.
+- Symbol-to-value mapping of the range coded indices is not stated. The tables peak at symbol `n / 2 - 1` (for the
+  tables up to a few hundred symbols), which is used as the zero symbol with step 1; the tables of 600 symbols
+  and more peak at the edge and are likely escape-coded: unresolved.
+- The order of the coded symbols (channel-major, 16 context channels coded with tables 1 to 16 of B.1), the byte
+  alignment between `contextNumBytes` and the streams, the kernel / gamma weight order, the transposed
+  convolution padding and the IGDN form (see `nn.rs`) and the noise generator are assumed or left to the caller.
+  A wrong assumption gives wrong audio, not an error, until a reference stream or the reference software can be
+  compared.
