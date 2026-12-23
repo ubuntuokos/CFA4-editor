@@ -6403,3 +6403,6 @@ export.summary	Low	thấp
 	Export LUT	Xuất LUT
 	Export this LUT as a CLF, cube or 3DL file	Xuất LUT này thành tệp CLF, cube hoặc 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Nhiễu hồng giới hạn băng tần theo SMPTE ST 2095-1, khoảng −21,5 dBFS RMS, ghi thành tệp WAV 24 bit.
+	Spectrogram	Phổ tần
+	No audio to show	Không có âm thanh để hiện
+	Sequence mix	Bản phối sequence

@@ -97,7 +97,7 @@ modules:
       - test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64
       # whisper: speech-to-text, face: face detection, as in the release packages (gaps.md G19, Quick Clip F2);
       # the models are downloaded by the user
-      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face
+      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
       - cargo --offline build --release --locked -p cfa4-fetch
       # `cfa4` starts the Qt GUI, as in the release packages (Q4.3)
       - install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4

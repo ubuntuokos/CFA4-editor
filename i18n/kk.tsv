@@ -6405,3 +6405,6 @@ export.summary	Low	төмен
 	Export LUT	LUT экспорттау
 	Export this LUT as a CLF, cube or 3DL file	Бұл LUT-ты CLF, cube немесе 3DL файлы ретінде экспорттау
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 бойынша жолағы шектелген қызғылт шу, шамамен −21,5 dBFS RMS, 24 биттік WAV файлы ретінде жазылады.
+	Spectrogram	Спектрограмма
+	No audio to show	Көрсетілетін дыбыс жоқ
+	Sequence mix	Секвенция миксі

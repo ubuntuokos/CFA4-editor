@@ -21,7 +21,8 @@
 //! to the start of the new speech. Other clips (including other clips of the old narration) are not
 //! changed. Each edit writes a new file; the old item and its narration stay, so undo is exact.
 //!
-//! Files are named `Narration <n>.wav` (mono 32-bit float at the voice's rate, 24 kHz) and saved
+//! Files are named `Narration <n>.wav` (mono 32-bit float at the sequence sample rate, default
+//! 48 kHz; the TTS engine's 24 kHz output is resampled with `cfa4-audio-dsp` before the mixer) and saved
 //! where voice-over recordings go (Scratch Disks ▸ Captured, else next to the project, else
 //! `Narrations` in the data or temporary directory); an edit writes next to the previous file.
 
@@ -117,6 +118,22 @@ fn synthesize(s: &Session, cmd: &str, n: &Narration) -> Result<Arc<tts::Audio>> 
     let a = Arc::new(render(n, crate::transcript::models_dir().as_deref()).map_err(|e| tts_err(cmd, e))?);
     cache_put(&s.tts_cache, key, a.clone());
     Ok(a)
+}
+
+/// Sequence sample rate (D8: default 48 kHz). Missing sequence falls back to 48 kHz.
+fn sequence_rate(s: &Session) -> u32 {
+    s.active_sequence().map(|q| q.settings.sample_rate).unwrap_or(48_000).max(1)
+}
+
+/// TTS mono `f32` at the engine rate, resampled to the sequence rate before the mixer (ADR 0022).
+fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
+    let to = sequence_rate(s);
+    let from = audio.sample_rate.max(1);
+    if from == to {
+        return (audio.samples.clone(), to);
+    }
+    let planar = cfa4_audio_dsp::resample::resample_planar(std::slice::from_ref(&audio.samples), from, to);
+    (planar.into_iter().next().unwrap_or_default(), to)
 }
 
 fn cache_put(c: &SynthCache, key: String, a: Arc<tts::Audio>) {
@@ -231,8 +248,8 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(cmd, "the start time cannot be negative"));
     }
     let audio = synthesize(s, cmd, &n)?;
-    let rate = audio.sample_rate.max(1);
-    let dur = Tick::from_units(audio.samples.len() as i64, i64::from(rate));
+    let (samples, rate) = to_sequence_audio(s, &audio);
+    let dur = Tick::from_units(samples.len() as i64, i64::from(rate));
     n.speech_duration = dur;
     let range = TimeRange::new(at, dur);
     let track = placement(s, p, range)?;
@@ -248,7 +265,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
                     .ok_or_else(|| EngineError::Other("could not add an audio track".into()))?
             }
         };
-        let (item, path) = write_and_import(s, p, &audio.samples, rate, None)?;
+        let (item, path) = write_and_import(s, p, &samples, rate, None)?;
         let seq_rate = s.project.sequence(seq_id).map(|q| q.settings.frame_rate).unwrap_or_default();
         let narration = n.clone();
         let clip = s.edit("New Narration", |pr, st| {
@@ -313,7 +330,8 @@ fn edit(s: &mut Session, p: &Value) -> Result<Value> {
 pub(crate) fn speech_length(s: &Session, cmd: &str, n: &Narration) -> Result<Tick> {
     n.check().map_err(|e| bad(cmd, e))?;
     let audio = synthesize(s, cmd, n)?;
-    Ok(Tick::from_units(audio.samples.len() as i64, i64::from(audio.sample_rate.max(1))))
+    let (samples, rate) = to_sequence_audio(s, &audio);
+    Ok(Tick::from_units(samples.len() as i64, i64::from(rate)))
 }
 
 /// `tts.edit`, and with `duration` also a new clip length (Quick Clip's Fit-to-Clip): the clip
@@ -336,12 +354,11 @@ pub(crate) fn regenerate(s: &mut Session, cmd: &str, p: &Value, duration: Option
     let base = s.project.narrations.get(&old_item).cloned().ok_or_else(|| bad(cmd, "the clip is not a narration"))?;
     let mut n = settings(cmd, p, Some(&base))?;
     let audio = synthesize(s, cmd, &n)?;
-    let rate = audio.sample_rate.max(1);
-    let speech = audio.samples.len();
+    let (mut samples, rate) = to_sequence_audio(s, &audio);
+    let speech = samples.len();
     n.speech_duration = Tick::from_units(speech as i64, i64::from(rate));
     // the clip keeps its length: pad the file with silence to what the clip plays
     let needed = needed_samples(clip_dur, speed, rate);
-    let mut samples = audio.samples.clone();
     if needed > samples.len() {
         samples.try_reserve(needed - samples.len()).map_err(|e| bad(cmd, format!("unable to allocate the narration: {e}")))?;
         samples.resize(needed, 0.0);
@@ -470,6 +487,12 @@ fn render_job(s: &mut Session, p: &Value) -> Result<Value> {
 /// Download the natural voices (Kokoro-82M, its voices and CMUdict) in the background.
 fn download_voices(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "tts.downloadVoices";
+    if crate::commands::bool_p(p, "licenseAccepted") != Some(true) {
+        return Err(bad(
+            cmd,
+            "the model's licence must be shown and accepted first: pass `licenseAccepted: true` after the user accepted it (see `tts.voices`)",
+        ));
+    }
     let dir = crate::transcript::models_dir().ok_or_else(|| bad(cmd, "no data directory for voice models"))?;
     if tts::catalog::installed(&dir) {
         return Ok(json!({"job": null, "installed": true}));
@@ -547,6 +570,6 @@ pub fn commands() -> Vec<CommandSpec> {
             render_job,
             false,
         ),
-        spec("tts.downloadVoices", "Download Natural Voices", r#"{"wait":bool?}"#, always, download_voices, false),
+        spec("tts.downloadVoices", "Download Natural Voices", r#"{"wait":bool?,"licenseAccepted":bool}"#, always, download_voices, false),
     ]
 }

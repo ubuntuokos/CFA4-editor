@@ -2605,6 +2605,13 @@
    "class": "other",
    "crate": "cfa4-audio-dsp",
    "kind": "struct",
+   "module": "spectrogram.rs",
+   "name": "Spectrogram"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
    "module": "sync.rs",
    "name": "SyncOptions"
   },
@@ -11863,6 +11870,11 @@
   },
   {
    "from": "cfa4-engine/narration.rs",
+   "item": "resample",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-engine/narration.rs",
    "item": "Progress",
    "to": "cfa4-export"
   },
@@ -13365,6 +13377,16 @@
    "from": "cfa4-engine/source_monitor.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/spectrogram.rs",
+   "item": "spectrogram",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-engine/spectrogram.rs",
+   "item": "audio",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/studio.rs",

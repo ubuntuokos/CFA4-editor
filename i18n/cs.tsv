@@ -6403,3 +6403,6 @@ export.summary	Low	nízká
 	Export LUT	Exportovat LUT
 	Export this LUT as a CLF, cube or 3DL file	Exportovat tuto LUT jako soubor CLF, cube nebo 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Růžový šum s omezeným pásmem podle SMPTE ST 2095-1, asi −21,5 dBFS RMS, zapsaný jako 24bitový soubor WAV.
+	Spectrogram	Spektrogram
+	No audio to show	Žádný zvuk k zobrazení
+	Sequence mix	Mix sekvence

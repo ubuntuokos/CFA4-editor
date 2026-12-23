@@ -275,6 +275,16 @@ class EngineClient(QObject):
         """Run an engine command by id (everything is a command)."""
         return self.call("engine.execute", {"command": command, "params": params or {}}, on_reply, on_error)
 
+    def execute_human(
+        self,
+        command: str,
+        params: dict[str, Any] | None = None,
+        on_reply: Reply | None = None,
+        on_error: Failure | None = None,
+    ) -> int:
+        """GUI user-gesture path for a ``human_only`` command (ADR 0017)."""
+        return self.call("engine.executeHuman", {"command": command, "params": params or {}}, on_reply, on_error)
+
     def _write(self, request: dict[str, Any]) -> None:
         process = self._process
         if process is None or process.stdin is None or process.poll() is not None:

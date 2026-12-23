@@ -19,6 +19,7 @@ from typing import Any
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFrame,
     QHBoxLayout,
@@ -142,6 +143,9 @@ class TextToSpeechPanel(QWidget):
         self.download_note = QLabel(self.download_box)
         self.download_note.setWordWrap(True)
         self.download_note.setStyleSheet(f"color: {t.text_dim}; font-size: 11px;")
+        self.accept_licence = QCheckBox(tr("I have read the model's licence and accept it"), self.download_box)
+        self.accept_licence.setObjectName("tts.download.acceptLicence")
+        self.accept_licence.toggled.connect(self._sync)
         self.download_bar = QProgressBar(self.download_box)
         self.download_bar.setRange(0, 1000)
         buttons = QHBoxLayout()
@@ -160,6 +164,7 @@ class TextToSpeechPanel(QWidget):
         buttons.addStretch(1)
         box.addWidget(self.download_title)
         box.addWidget(self.download_note)
+        box.addWidget(self.accept_licence)
         box.addWidget(self.download_bar)
         box.addLayout(buttons)
         self.lay.addSpacing(6)
@@ -577,6 +582,11 @@ class TextToSpeechPanel(QWidget):
         self._sync()
 
     def _download(self) -> None:
+        if not self.accept_licence.isChecked():
+            self.download_error = tr("Accept the licence first.")
+            self.status.emit(self.download_error)
+            self._sync()
+            return
         self.confirm_download = False
 
         def started(r: Any, _b: bytes | None) -> None:
@@ -594,7 +604,11 @@ class TextToSpeechPanel(QWidget):
             self.status.emit(m)
             self._sync()
 
-        self.engine.execute("tts.downloadVoices", {}, on_reply=started, on_error=failed)
+        run = getattr(self.engine, "execute_human", None)
+        if not callable(run):
+            failed("HUMAN_ONLY_REFUSED: natural-voice download needs the GUI user-gesture path")
+            return
+        run("tts.downloadVoices", {"licenseAccepted": True}, on_reply=started, on_error=failed)
         self._sync()
 
     def _cancel_download(self) -> None:
@@ -672,6 +686,8 @@ class TextToSpeechPanel(QWidget):
         self.download_bar.setVisible(downloading)
         self.download_button.setVisible(not downloading and not self.confirm_download)
         self.download_ok.setVisible(not downloading and self.confirm_download)
+        self.download_ok.setEnabled(self.accept_licence.isChecked())
+        self.accept_licence.setVisible(not downloading and self.confirm_download)
         self.download_cancel.setVisible(downloading or self.confirm_download)
         self.download_button.setText(fmt("Download natural voices ({mb} MB)…", mb=f"{mb:.0f}"))
         if downloading:
