@@ -51,6 +51,15 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   indices; its upmixing is `Unsupported` (it defers to `couple_channel_element()` and tables B.154, B.155 of
   GB/T 33475.3-2018). The caller supplies `useMcr` (bit rate rule of 7.5.2) and `bitsPerFrame` / `bitsUsed`.
 
+- Stage 4b: multi-channel (7.6): `DecodeMcSideBits()` (table 21), `McBitsAllocation()` (silent channels 8 bytes, LFE
+  10/15/20 bytes by `cpeRate`, 8 safe bytes per channel, formula (11) `availableBytes * chBitRatios / 64`, a second
+  pass for the leftover and the rest to the largest channel) and the upmixing (M/S as in 7.5, then the inverse
+  ILD with table B.24; the text calls it B.26; it has 30 entries, `mcIld` 30 and 31 are rejected). Assumptions:
+  `channelPairIndex` -> `(ch1, ch2)` is not given (lexicographic pair enumeration assumed); the reading of steps
+  c) and d); `channelBytes` includes the safe bytes. Step e) (the upper limit per channel and the
+  redistribution) is not specified: the limit is a caller parameter and exceeding it is `Unsupported`. Formula
+  (11) is in the 009.1 text only (the GY/T 363 copy prints it as an image).
+
 ## Comparison with T/UWA 009.1-2022 Part 1 (the same standard)
 
 Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither text is committed):
@@ -66,10 +75,6 @@ Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither te
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
-- Multi-channel bit allocation and upmixing (7.6): the steps b) to e) of the allocation (formula (11), the
-  redistribution of the remainder, the per-channel upper limit) are not specific enough, the mapping of
-  `channelPairIndex` to a channel pair is not given and the ILD codebook is cited as B.26 although the annex
-  has it as B.24; nothing of 7.6 is implemented.
 - HOA bit allocation and upmixing (7.7), bandwidth extension (7.9), HOA spatial decoding (7.13), objects and
   rendering: not started.
 - Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse

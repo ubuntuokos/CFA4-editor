@@ -9,6 +9,7 @@ mod fdns;
 mod grouping;
 mod header;
 mod imdct;
+mod multichannel;
 mod nn;
 mod nn_tables;
 mod quant;
@@ -23,6 +24,9 @@ pub use fdns::{LPC_ORDER, dequantize_lsf, inverse_fdns, lpc_envelope, lsf_to_lpc
 pub use grouping::{GroupInfo, inverse_grouping, parse_group_bits};
 pub use header::{AATF_SYNCWORD, AasfHeader, AatfHeader, CodecId, CodingProfile, Layout, NnType, StreamHeader, parse_aasf_header, parse_aatf_header};
 pub use imdct::{Synthesis, WindowType, frame_window};
+pub use multichannel::{
+    MC_ILD_CODEBOOK, McAllocation, McPair, McSide, SAFE_BYTES, lfe_bytes, mc_bit_allocation, mc_upmix, pair_channels, pair_index_bits, parse_mc_side_bits,
+};
 pub use nn::{base_network, context_network};
 pub use quant::{QcSideInfo, base_table_index, feature_scale, feature_scale_lc, nf_param, parse_qc_bits};
 pub use range::RangeDecoder;
