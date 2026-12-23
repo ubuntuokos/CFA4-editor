@@ -38,6 +38,8 @@ pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(600);
 pub const DEFAULT_MEMORY_MB: u32 = 8192;
 /// The lowest limit [`Worker::with_memory_limit_mb`] accepts (below this the worker cannot start at all).
 pub const MIN_MEMORY_MB: u32 = 16;
+/// util-linux `prlimit`, which sets the address-space limit before it executes the launcher.
+const PRLIMIT: &str = "/usr/bin/prlimit";
 /// The longest staging file name.
 pub const MAX_NAME: usize = 128;
 /// The most validation messages kept.
@@ -315,8 +317,8 @@ impl Worker {
     }
 
     /// Caps the worker's address space (`RLIMIT_AS`, MiB, at least [`MIN_MEMORY_MB`]) instead of [`DEFAULT_MEMORY_MB`]. It is set by
-    /// `ulimit -v` in a small shell that then `exec`s the launcher, so no `unsafe` is needed and the limit is
-    /// inherited by the confined worker. A file that needs more makes the worker fail, which is an [`Error`].
+    /// `prlimit --as` (util-linux) that then `exec`s the launcher, so no `unsafe` and no shell are needed and the
+    /// limit is inherited by the confined worker. A file that needs more makes the worker fail, which is an [`Error`].
     #[must_use]
     pub fn with_memory_limit_mb(mut self, mb: u32) -> Self {
         self.mem_mb = mb.max(MIN_MEMORY_MB);
@@ -395,11 +397,11 @@ impl Worker {
         if !self.exe.is_file() {
             return Err(Error::Unavailable);
         }
-        // `/bin/sh -c 'ulimit -v KiB || exit 125; exec "$@"' sh PROGRAM ARGS...`: the limit is set before the program starts
-        let limit_kib = u64::from(self.mem_mb).saturating_mul(1024).to_string();
+        // `prlimit --as=BYTES -- PROGRAM ARGS...` (util-linux): the limit is set before the program starts, no shell involved
+        let limit_bytes = u64::from(self.mem_mb).saturating_mul(1024 * 1024);
         let wrap = |program: &Path| {
-            let mut c = Command::new("/bin/sh");
-            c.arg("-c").arg(r#"ulimit -v "$1" || exit 125; shift; exec "$@""#).arg("sh").arg(&limit_kib).arg(program);
+            let mut c = Command::new(PRLIMIT);
+            c.arg(format!("--as={limit_bytes}")).arg("--").arg(program);
             c
         };
         let mut cmd = match &self.launcher {
