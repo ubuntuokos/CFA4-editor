@@ -120,6 +120,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("theora", 0),
     ("sstp", 0),
     ("evc", 0),
+    ("hdrvivid", 0),
     ("ac4", 0),
     ("cavs", 0),
     ("avs2", 0),
