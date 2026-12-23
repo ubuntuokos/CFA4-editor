@@ -418,6 +418,9 @@ fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
   || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
+# the design system imports without Qt (CFA4-DESIGN-SYSTEM-001 DS4)
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.design.tokens, cfa4_qt.design.qss, cfa4_qt.design.content, cfa4_qt.design.contrast as c; assert c.ratio("#000000", "#ffffff") > 20' \
+  || { echo "error: the staged Qt GUI lacks a working cfa4_qt/design/" >&2; exit 1; }
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.credits as c; assert c.CREDITS_DIR.name == "credits" and c.load().contributors' \
   || { echo "error: the staged Qt GUI does not find its credits" >&2; exit 1; }
 echo "==> done"
