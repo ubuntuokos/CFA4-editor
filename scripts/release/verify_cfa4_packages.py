@@ -193,10 +193,35 @@ def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, p
 # catalogs) and cfa4-cli; the from-source manifest copies the catalogs itself.
 FLATPAK_MANIFEST_LINES = {
     "io.github.ubuntuokos.cfa4.bundle.yml": ("install -Dm755 bin/cfa4-cli /app/bin/cfa4-cli",
-                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/"),
+                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/",
+                                             # the credits entry and MIME types, as in every format (C25d)
+                                             "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
+                                             "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
     "io.github.ubuntuokos.cfa4.yml": ("install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli",
-                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/"),
+                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/",
+                                      "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
+                                      "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
 }
+
+# CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the hidden credits entry
+# that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts cfa4-qt,
+# claims the two credits types and has its name in Hungarian and Spanish (L-18 (1): hu/en/es).
+CREDITS_ENTRY = f"share/applications/{APP_ID}.credits.desktop"
+CREDITS_TYPES = "MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;"
+CREDITS_LANGUAGES = ("hu", "es")
+
+
+def verify_credits_entry(text: str, package: str) -> None:
+    keys = {}
+    for line in text.splitlines():
+        key, sep, value = line.partition("=")
+        if sep:
+            keys[key.strip()] = value.strip()
+    if "cfa4-qt" not in keys.get("Exec", "") or CREDITS_TYPES not in text:
+        raise AuditError(f"{package} credits entry does not open the credits types in cfa4-qt")
+    missing = [lang for lang in ("", *CREDITS_LANGUAGES) if not keys.get(f"Name[{lang}]" if lang else "Name")]
+    if missing:
+        raise AuditError(f"{package} credits entry lacks its name in: {[lang or 'en' for lang in missing]}")
 
 
 def verify_flatpak_manifests(root: Path = ROOT) -> None:
@@ -244,6 +269,7 @@ def verify_tarball(path: Path, version: str) -> None:
         "bin/cfa4-cli",
         "bin/cfa4-qt",
         f"share/applications/{APP_ID}.desktop",
+        CREDITS_ENTRY,
         f"share/mime/packages/{APP_ID}.xml",
         f"share/metainfo/{APP_ID}.metainfo.xml",
         f"share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -285,6 +311,7 @@ def verify_tarball(path: Path, version: str) -> None:
         desktop = read(f"share/applications/{APP_ID}.desktop").decode("utf-8")
         if "Name=CFA4" not in desktop or f"Icon={APP_ID}" not in desktop:
             raise AuditError("tar desktop entry lacks CFA4 identity")
+        verify_credits_entry(read(CREDITS_ENTRY).decode("utf-8"), "tarball")
         xml = ET.fromstring(read(f"share/metainfo/{APP_ID}.metainfo.xml"))
         if xml.findtext("id") != APP_ID:
             raise AuditError("tar AppStream ID mismatch")
@@ -321,6 +348,7 @@ def verify_deb(path: Path, version: str) -> None:
         "usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules",
         "usr/lib/cfa4/python/cfa4_qt/__main__.py",
         f"usr/share/applications/{APP_ID}.desktop",
+        f"usr/{CREDITS_ENTRY}",
         f"usr/share/mime/packages/{APP_ID}.xml",
         f"usr/share/metainfo/{APP_ID}.metainfo.xml",
         f"usr/share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -476,6 +504,8 @@ def verify_appimage(path: Path) -> None:
         "usr/lib/cfa4/python/cfa4_qt/__main__.py",
         f"{PYSIDE6_DIR}/PySide6/__init__.py",
         f"usr/share/metainfo/{APP_ID}.metainfo.xml",
+        f"usr/{CREDITS_ENTRY}",
+        f"usr/share/mime/packages/{APP_ID}.xml",
     ):
         if sizes.get(entry, 0) <= 0:
             raise AuditError(f"AppImage missing {entry}")

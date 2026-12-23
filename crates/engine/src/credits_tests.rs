@@ -1365,3 +1365,40 @@ fn a_page_styles_transition_takes_its_parameters_onto_the_timeline() {
     assert_eq!(tr["effect"], json!("text_reveal"), "{p}");
     assert_eq!(tr["params"]["text"], json!("CAST"), "{tr}");
 }
+
+// ----- every built-in genre template with names in many scripts (CFA4-TITLE-CREDITS-001 1.1 §18, C25d) -----
+
+/// Latin with ő/ű, Cyrillic, Greek, Japanese, Korean, Chinese, Georgian and Telugu names in every
+/// built-in genre template: each page lays out and renders; a script the installed fonts lack is
+/// reported as `missing-glyphs` (logged here: it depends on the machine's fonts), never a crash.
+#[test]
+fn genre_templates_render_names_in_many_scripts() {
+    const NAMES: &[&str] = &["Hegedűs Őrsi Ünige", "Алексей Смирнов", "Γιώργος Παπαδόπουλος", "山田 太郎", "김민준", "王小明", "ნინო ბერიძე", "వెంకట రావు"];
+    let mut csv = String::from("Head,Body\n");
+    for (i, name) in NAMES.iter().enumerate() {
+        csv.push_str(if i == 0 { "Cast" } else { "" });
+        csv.push(',');
+        csv.push_str(name);
+        csv.push('\n');
+    }
+    let mut s = demo("credits-genre-scripts");
+    let templates = cfa4_credits::genre::builtin_genre_templates();
+    assert!(templates.len() >= 20, "{}", templates.len());
+    for t in &templates {
+        let v = s.execute("graphics.credits.preview", json!({"csv": csv, "template": t.id})).unwrap_or_else(|e| panic!("{}: {e}", t.id));
+        let pages = v["pages"].as_array().map_or(0, Vec::len);
+        assert!(pages >= 1, "{}: {v}", t.id);
+        for issue in v["issues"].as_array().into_iter().flatten() {
+            if issue["code"] == "missing-glyphs" {
+                eprintln!("{}: {}", t.id, issue["message"]);
+            }
+        }
+        for page in 0..pages {
+            let thumb = s
+                .execute("graphics.credits.thumbnail", json!({"csv": csv, "template": t.id, "page": page, "width": 160}))
+                .unwrap_or_else(|e| panic!("{} page {page}: {e}", t.id));
+            let png = cfa4_project::gtemplate::base64_decode(thumb["pngBase64"].as_str().unwrap()).unwrap();
+            assert!(image::load_from_memory(&png).is_ok(), "{} page {page}", t.id);
+        }
+    }
+}
