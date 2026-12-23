@@ -2,9 +2,8 @@
 
 Read-only validation of a broadcast delivery package, in the pattern of `cfa4-dcp-validate`:
 rules with stable ids, versioned profiles, a verdict kept apart from the findings. Plan:
-CFA4-TV-F2-CSOMAG-VALIDATOR-RESZLETES-TERV (steps PV-0 … PV-5). This is **PV-1**: structure, name and
-integrity rules. QC-report, metadata, subtitle and version rules come in PV-2 and PV-3; the
-`pkg.validate` command and CLI in PV-4.
+CFA4-TV-F2-CSOMAG-VALIDATOR-RESZLETES-TERV (steps PV-0 … PV-5). PV-1 added the structure, name and integrity rules, PV-2 adds the QC evidence and version
+rules. Metadata and subtitle rules come in PV-3; the `pkg.validate` command and CLI in PV-4.
 
 The result states (`PASS`, `NOT_APPLICABLE`, `WARNING`, `SKIPPED`, `UNCHECKED`, `INTERRUPTED`, `FAIL`), their
 JSON form and the mapping to the Media QC states are the same as the DCP validator's. No code is shared
@@ -32,11 +31,21 @@ manifest size and findings per rule are bounded.
 | `PKG.INTEG.003` | every listed file's hash matches (BLAKE3 or SHA-256 per profile) |
 | `PKG.INTEG.004` | every manifest entry has a file |
 | `PKG.INTEG.005` | no `.INCOMPLETE` delivery left behind (see `cinema-pkg::delivery`) |
+| `PKG.QC.001` | exactly one QC report matches the profile's report pattern |
+| `PKG.QC.002` | the report is read with `cfa4_qc::QcReport::from_json`: well formed and consistent (a hand-edited verdict is refused) |
+| `PKG.QC.003` | the report covers the master: its SHA-256 and size equal the master file's (a different name is only a warning; every file matching the master patterns must be covered, so one master per report) |
+| `PKG.QC.004` | the QC verdict allows delivery: PASS passes, WARN is a warning, FAIL and INCOMPLETE fail |
+| `PKG.VER.001` | the report's schema is one `cfa4-qc` reads (`cfa4-qc-report/1` or `/2`) |
+| `PKG.VER.002` | the report was made with the QC profile (and at least the version) the package profile asks for |
+
+The QC and version rules are not applicable for a profile without a `qc` section. A missing, ambiguous,
+unreadable or invalid report makes the dependent rules `UNCHECKED`, never `PASS`.
 
 ## Profiles
 
 Built in: `broadcast-delivery-basic` (BLAKE3 manifest `MANIFEST.blake3`) and `broadcast-master-archive`
-(one `*.mxf`/`*.mov`/`*.mkv` master and a SHA-256 manifest `MANIFEST.sha256`). Profile files use
+version 2 (one `*.mxf`/`*.mov`/`*.mkv` master, a SHA-256 manifest `MANIFEST.sha256`, and a `*.cfa4qc.json` report made
+with `broadcast-ebu-r128`; version 1 had no QC evidence). Profile files use
 `cfa4-pkg-profile/1` (JSON; unknown rules or fields are refused). Reports use `cfa4-pkg-report/1`.
 
 
