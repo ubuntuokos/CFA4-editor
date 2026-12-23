@@ -243,3 +243,24 @@ fn real_ktx_refuses_hostile_input_without_leaving_output() {
         assert!(!Path::new(&st.dir().join(format!("{name}.ktx2"))).exists(), "{name}");
     }
 }
+
+#[test]
+fn real_ktx_fails_cleanly_under_a_tiny_memory_limit() {
+    let Some(w) = real_worker() else { return };
+    let d = dir("mem");
+    let st = Staging::new({
+        let s = d.join("staging");
+        fs::create_dir_all(&s).unwrap();
+        s
+    })
+    .unwrap();
+    let src = d.join("in.png");
+    fs::write(&src, png(1024, 1024)).unwrap();
+    // the limit is inherited through the launcher: a 1 K texture does not fit in 24 MiB of address space (measured:
+    // it needs between 32 and 64), which is an error value, not a crash of the host
+    let e = w.clone().with_memory_limit_mb(24).encode(&src, &st, "a.ktx2", &srgb_uastc()).unwrap_err();
+    assert!(matches!(e, Error::Failed { .. } | Error::WorkerDied(_)), "{e:?}");
+    assert!(!st.dir().join("a.ktx2").exists());
+    // and the default is enough for a normal file
+    assert!(w.encode(&src, &st, "b.ktx2", &srgb_uastc()).is_ok());
+}

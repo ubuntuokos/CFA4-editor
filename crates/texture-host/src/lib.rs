@@ -33,6 +33,11 @@ pub const MAX_STREAM: usize = 1024 * 1024;
 pub const MAX_ARTIFACT: u64 = 1 << 30;
 /// Default time limit of one worker command.
 pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(600);
+/// Default address-space limit of the worker (`RLIMIT_AS`, MiB). Address space, not resident memory: the encoder's
+/// threads reserve stacks, so the limit is generous; P3c measures what a 4 K texture needs.
+pub const DEFAULT_MEMORY_MB: u32 = 8192;
+/// The lowest limit [`Worker::with_memory_limit_mb`] accepts (below this the worker cannot start at all).
+pub const MIN_MEMORY_MB: u32 = 16;
 /// The longest staging file name.
 pub const MAX_NAME: usize = 128;
 /// The most validation messages kept.
@@ -251,6 +256,7 @@ pub struct Worker {
     exe: PathBuf,
     timeout: Duration,
     launcher: Option<PathBuf>,
+    mem_mb: u32,
 }
 
 struct Run {
@@ -263,7 +269,7 @@ impl Worker {
     /// A worker at an explicit path, **not confined** (tests and trusted input only).
     #[must_use]
     pub fn at(exe: impl Into<PathBuf>) -> Self {
-        Self { exe: exe.into(), timeout: DEFAULT_TIMEOUT, launcher: None }
+        Self { exe: exe.into(), timeout: DEFAULT_TIMEOUT, launcher: None, mem_mb: DEFAULT_MEMORY_MB }
     }
 
     /// Finds the worker (`CFA4_KTX`, else the installed path) and the confining launcher
@@ -305,6 +311,15 @@ impl Worker {
     #[must_use]
     pub fn with_timeout(mut self, timeout: Duration) -> Self {
         self.timeout = timeout;
+        self
+    }
+
+    /// Caps the worker's address space (`RLIMIT_AS`, MiB, at least [`MIN_MEMORY_MB`]) instead of [`DEFAULT_MEMORY_MB`]. It is set by
+    /// `ulimit -v` in a small shell that then `exec`s the launcher, so no `unsafe` is needed and the limit is
+    /// inherited by the confined worker. A file that needs more makes the worker fail, which is an [`Error`].
+    #[must_use]
+    pub fn with_memory_limit_mb(mut self, mb: u32) -> Self {
+        self.mem_mb = mb.max(MIN_MEMORY_MB);
         self
     }
 
@@ -380,9 +395,16 @@ impl Worker {
         if !self.exe.is_file() {
             return Err(Error::Unavailable);
         }
+        // `/bin/sh -c 'ulimit -v KiB || exit 125; exec "$@"' sh PROGRAM ARGS...`: the limit is set before the program starts
+        let limit_kib = u64::from(self.mem_mb).saturating_mul(1024).to_string();
+        let wrap = |program: &Path| {
+            let mut c = Command::new("/bin/sh");
+            c.arg("-c").arg(r#"ulimit -v "$1" || exit 125; shift; exec "$@""#).arg("sh").arg(&limit_kib).arg(program);
+            c
+        };
         let mut cmd = match &self.launcher {
             Some(l) => {
-                let mut c = Command::new(l);
+                let mut c = wrap(l);
                 for r in reads.iter().copied() {
                     c.arg("--read").arg(r);
                 }
@@ -397,7 +419,7 @@ impl Worker {
                 c.arg("--write").arg(staging.dir()).arg("--").arg(&self.exe);
                 c
             }
-            None => Command::new(&self.exe),
+            None => wrap(&self.exe),
         };
         // an emptied environment: no inherited `LD_PRELOAD`, `LD_LIBRARY_PATH` or locale surprises
         cmd.env_clear().args(args).current_dir(staging.dir()).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
