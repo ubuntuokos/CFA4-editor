@@ -6408,3 +6408,9 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1에 따른 대역 제한 핑크 노이즈(약 −21.5 dBFS RMS)를 24비트 WAV 파일로 기록합니다.
 	H.266 (VVC)	H.266 (VVC)
 	(start of the plan)	(계획의 시작)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 크레딧
+	Credits Editor	크레딧 편집기
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 크레딧 파일 또는 크레딧 템플릿을 CFA4 Qt 편집기의 크레딧 작업 공간에서 엽니다
+	CFA4 credits file	CFA4 크레딧 파일
+	CFA4 credits template	CFA4 크레딧 템플릿

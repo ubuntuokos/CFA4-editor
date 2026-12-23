@@ -6416,3 +6416,9 @@ export.summary	Low	madal
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ribapiiratud roosa müra standardi SMPTE ST 2095-1 järgi, umbes −21,5 dBFS RMS, kirjutatud 24-bitise WAV-failina.
 	H.266 (VVC)	H.266 (VVC)
 	Agent	AI-agent
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Tiitrid
+	Credits Editor	Tiitrite redaktor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Ava CFA4 tiitrifail või -mall CFA4 Qt redaktori tööalas Tiitrid
+	CFA4 credits file	CFA4 tiitrifail
+	CFA4 credits template	CFA4 tiitrimall

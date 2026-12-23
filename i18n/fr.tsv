@@ -6419,3 +6419,9 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bruit rose à bande limitée selon SMPTE ST 2095-1, environ −21,5 dBFS RMS, écrit en fichier WAV 24 bits.
 	H.266 (VVC)	H.266 (VVC)
 	Agent	Agent IA
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Générique
+	Credits Editor	Éditeur de générique
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Ouvrir un fichier ou un modèle de générique CFA4 dans l’espace de travail Générique de l’éditeur Qt de CFA4
+	CFA4 credits file	Fichier de générique CFA4
+	CFA4 credits template	Modèle de générique CFA4

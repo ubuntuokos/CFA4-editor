@@ -6416,3 +6416,9 @@ export.summary	Low	matala
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
 	H.266 (VVC)	H.266 (VVC)
 	Agent	Agentti
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Tekijätiedot
+	Credits Editor	Tekijätietojen muokkain
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Avaa CFA4-tekijätietotiedosto tai -malli CFA4:n Qt-muokkaimen Tekijätiedot-työtilassa
+	CFA4 credits file	CFA4-tekijätietotiedosto
+	CFA4 credits template	CFA4-tekijätietomalli

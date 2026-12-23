@@ -6422,3 +6422,9 @@
 	H.266 (VVC)	H.266 (VVC)
 	Agent	KI-Agent
 	(start of the plan)	(Anfang des Plans)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Abspann
+	Credits Editor	Abspann-Editor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Eine CFA4-Abspanndatei oder -Abspannvorlage im Abspann-Arbeitsbereich des CFA4-Qt-Editors öffnen
+	CFA4 credits file	CFA4-Abspanndatei
+	CFA4 credits template	CFA4-Abspannvorlage

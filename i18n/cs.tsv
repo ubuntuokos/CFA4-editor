@@ -6414,3 +6414,9 @@ export.summary	Low	nízká
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Růžový šum s omezeným pásmem podle SMPTE ST 2095-1, asi −21,5 dBFS RMS, zapsaný jako 24bitový soubor WAV.
 	H.266 (VVC)	H.266 (VVC)
 	Agent	Agent (AI)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titulky tvůrců
+	Credits Editor	Editor titulků tvůrců
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otevřít soubor nebo šablonu titulků tvůrců CFA4 v pracovní ploše Titulky tvůrců editoru CFA4 Qt
+	CFA4 credits file	Soubor titulků tvůrců CFA4
+	CFA4 credits template	Šablona titulků tvůrců CFA4

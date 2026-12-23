@@ -6420,3 +6420,9 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruido rosa de banda limitada SMPTE ST 2095-1, unos -21,5 dBFS RMS, escrito como archivo WAV de 24 bits.
 	Calibration noise written to {path}.	Ruido de calibración escrito en {path}.
 	H.266 (VVC)	H.266 (VVC)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Créditos
+	Credits Editor	Editor de créditos
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Abrir un archivo o una plantilla de créditos de CFA4 en el espacio de trabajo Créditos del editor Qt de CFA4
+	CFA4 credits file	Archivo de créditos de CFA4
+	CFA4 credits template	Plantilla de créditos de CFA4

@@ -6421,3 +6421,9 @@
 	Export this LUT as a CLF, cube or 3DL file	Ekspor LUT ini sebagai berkas CLF, cube, atau 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Derau merah muda terbatas pita menurut SMPTE ST 2095-1, sekitar −21,5 dBFS RMS, ditulis sebagai berkas WAV 24-bit.
 	H.266 (VVC)	H.266 (VVC)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Kredit
+	Credits Editor	Penyunting kredit
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Buka berkas atau templat kredit CFA4 di ruang kerja Kredit pada editor Qt CFA4
+	CFA4 credits file	Berkas kredit CFA4
+	CFA4 credits template	Templat kredit CFA4

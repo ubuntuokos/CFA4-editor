@@ -6396,3 +6396,9 @@
 	Export this LUT as a CLF, cube or 3DL file	Экспортировать этот LUT как файл CLF, cube или 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Розовый шум с ограниченной полосой по SMPTE ST 2095-1, около −21,5 dBFS RMS, записанный как 24-битный файл WAV.
 	H.266 (VVC)	H.266 (VVC)
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титры
+	Credits Editor	Редактор титров
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Открыть файл или шаблон титров CFA4 в рабочей области «Титры» редактора CFA4 Qt
+	CFA4 credits file	Файл титров CFA4
+	CFA4 credits template	Шаблон титров CFA4
