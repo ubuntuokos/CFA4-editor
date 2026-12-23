@@ -6280,3 +6280,6 @@ export.summary	Low	låg
 	Swap ADM Tracks…	Byt ADM-spår…
 	Swapped ({n} objects moved): {file}	Bytt ({n} objekt flyttade): {file}
 	{n} tracks, {m} objects	{n} spår, {m} objekt
+	Light Wrap	Ljusomslutning
+	Wrap Width	Omslutningsbredd
+	Wrap Intensity	Omslutningsstyrka

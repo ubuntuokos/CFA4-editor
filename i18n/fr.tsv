@@ -6284,3 +6284,6 @@
 	Swap ADM Tracks…	Échanger les pistes ADM…
 	Swapped ({n} objects moved): {file}	Échangé ({n} objets déplacés) : {file}
 	{n} tracks, {m} objects	{n} pistes, {m} objets
+	Light Wrap	Enveloppe lumineuse
+	Wrap Width	Largeur de l'enveloppe
+	Wrap Intensity	Intensité de l'enveloppe

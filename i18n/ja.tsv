@@ -6287,3 +6287,6 @@
 	Swap ADM Tracks…	ADMトラックを入れ替え…
 	Swapped ({n} objects moved): {file}	入れ替えました ({n} 個のオブジェクトを移動): {file}
 	{n} tracks, {m} objects	トラック {n} 本、オブジェクト {m} 個
+	Light Wrap	ライトラップ
+	Wrap Width	ラップの幅
+	Wrap Intensity	ラップの強さ

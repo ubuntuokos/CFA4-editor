@@ -6286,3 +6286,6 @@
 	Swap ADM Tracks…	ADM-Spuren tauschen…
 	Swapped ({n} objects moved): {file}	Getauscht ({n} Objekte verschoben): {file}
 	{n} tracks, {m} objects	{n} Spuren, {m} Objekte
+	Light Wrap	Lichtumhüllung
+	Wrap Width	Umhüllungsbreite
+	Wrap Intensity	Umhüllungsstärke

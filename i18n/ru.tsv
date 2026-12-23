@@ -6261,3 +6261,6 @@
 	Swap ADM Tracks…	Поменять дорожки ADM…
 	Swapped ({n} objects moved): {file}	Заменено (перемещено объектов: {n}): {file}
 	{n} tracks, {m} objects	Дорожек: {n}, объектов: {m}
+	Light Wrap	Обволакивание светом
+	Wrap Width	Ширина обволакивания
+	Wrap Intensity	Сила обволакивания

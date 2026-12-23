@@ -6279,3 +6279,6 @@ export.summary	Low	düşük
 	Swap ADM Tracks…	ADM izlerini değiştir…
 	Swapped ({n} objects moved): {file}	Değiştirildi ({n} nesne taşındı): {file}
 	{n} tracks, {m} objects	{n} iz, {m} nesne
+	Light Wrap	Işık sarması
+	Wrap Width	Sarma genişliği
+	Wrap Intensity	Sarma yoğunluğu

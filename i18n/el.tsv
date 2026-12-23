@@ -6280,3 +6280,6 @@ export.summary	Low	χαμηλή
 	Swap ADM Tracks…	Εναλλαγή κομματιών ADM…
 	Swapped ({n} objects moved): {file}	Έγινε εναλλαγή (μετακινήθηκαν {n} αντικείμενα): {file}
 	{n} tracks, {m} objects	{n} κομμάτια, {m} αντικείμενα
+	Light Wrap	Περιτύλιγμα φωτός
+	Wrap Width	Πλάτος περιτυλίγματος
+	Wrap Intensity	Ένταση περιτυλίγματος

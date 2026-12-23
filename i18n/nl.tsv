@@ -6278,3 +6278,6 @@ export.summary	Low	laag
 	Swap ADM Tracks…	ADM-sporen verwisselen…
 	Swapped ({n} objects moved): {file}	Verwisseld ({n} objecten verplaatst): {file}
 	{n} tracks, {m} objects	{n} sporen, {m} objecten
+	Light Wrap	Lichtomhulling
+	Wrap Width	Omhullingsbreedte
+	Wrap Intensity	Omhullingssterkte

@@ -6272,3 +6272,6 @@
 	Swap ADM Tracks…	ADM 트랙 바꾸기…
 	Swapped ({n} objects moved): {file}	바꿈 완료(오브젝트 {n}개 이동): {file}
 	{n} tracks, {m} objects	트랙 {n}개, 오브젝트 {m}개
+	Light Wrap	라이트 랩
+	Wrap Width	랩 너비
+	Wrap Intensity	랩 강도

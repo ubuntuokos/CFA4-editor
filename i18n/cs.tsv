@@ -6278,3 +6278,6 @@ export.summary	Low	nízká
 	Swap ADM Tracks…	Vyměnit stopy ADM…
 	Swapped ({n} objects moved): {file}	Vyměněno (přesunuto objektů: {n}): {file}
 	{n} tracks, {m} objects	Stop: {n}, objektů: {m}
+	Light Wrap	Světelný přesah
+	Wrap Width	Šířka přesahu
+	Wrap Intensity	Intenzita přesahu

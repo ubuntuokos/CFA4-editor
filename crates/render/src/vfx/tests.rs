@@ -72,6 +72,7 @@ const NEW_IDS: &[&str] = &[
     "compound_blur",
     "background_blur",
     "background_replace",
+    "light_wrap",
     "focus_blur",
     "rack_focus",
     "quick_glitch",
@@ -723,6 +724,83 @@ fn background_replace_puts_the_other_track_behind_the_matte() {
     let c2 = FxCtx { env: Some(&tiny), ..cx() };
     set(&mut e, "replacement", ParamValue::Choice(2));
     let _ = run("background_replace", &e, &pic, &c2);
+}
+
+#[test]
+fn light_wrap_tints_only_the_foreground_rim_with_the_background() {
+    struct Env(Vec<Image>);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            self.0.get(i).cloned()
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // foreground matte: the left half; replacement: flat green
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let env = Env(vec![matte, solid(64, 64, [0.0, 1.0, 0.0])]);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = solid(64, 64, [0.5, 0.5, 0.5]);
+    let mut e = inst("light_wrap");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    setf(&mut e, "width", 6.0);
+    setf(&mut e, "feather", 0.0);
+    let o = run("light_wrap", &e, &pic, &c);
+    // at the rim (x = 30) green is added, deep inside (x = 4) nothing changes, red/blue never change
+    assert!(o.get(30, 32)[1] > pic.get(30, 32)[1] + 1e-3, "rim not wrapped {:?}", o.get(30, 32));
+    assert!((0..4).all(|k| close(o.get(4, 32)[k], pic.get(4, 32)[k], 1e-3)), "interior changed {:?}", o.get(4, 32));
+    assert!(close(o.get(30, 32)[0], pic.get(30, 32)[0], 1e-6) && close(o.get(30, 32)[3], 1.0, 1e-6));
+    // intensity 0 and a missing replacement track leave the picture alone
+    setf(&mut e, "intensity", 0.0);
+    assert!(max_diff(&run("light_wrap", &e, &pic, &c), &pic) == 0.0);
+    setf(&mut e, "intensity", 60.0);
+    set(&mut e, "replacement", ParamValue::Choice(0));
+    assert!(max_diff(&run("light_wrap", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: 1x1 planes must not panic
+    let tiny = Env(vec![Image::new(1, 1), Image::new(1, 1)]);
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    let _ = run("light_wrap", &e, &pic, &c2);
 }
 
 #[test]

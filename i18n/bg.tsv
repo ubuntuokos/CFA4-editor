@@ -6281,3 +6281,6 @@ export.summary	Low	ниско
 	Swap ADM Tracks…	Размяна на ADM писти…
 	Swapped ({n} objects moved): {file}	Разменено ({n} обекта преместени): {file}
 	{n} tracks, {m} objects	{n} писти, {m} обекта
+	Light Wrap	Светлинна обвивка
+	Wrap Width	Ширина на обвивката
+	Wrap Intensity	Интензитет на обвивката

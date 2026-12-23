@@ -6280,3 +6280,6 @@ export.summary	Low	matala
 	Swap ADM Tracks…	Vaihda ADM-raidat…
 	Swapped ({n} objects moved): {file}	Vaihdettu ({n} objektia siirretty): {file}
 	{n} tracks, {m} objects	{n} raitaa, {m} objektia
+	Light Wrap	Valon kiertymä
+	Wrap Width	Kiertymän leveys
+	Wrap Intensity	Kiertymän voimakkuus

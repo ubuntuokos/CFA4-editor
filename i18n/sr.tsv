@@ -6278,3 +6278,6 @@ export.summary	Low	низак
 	Swap ADM Tracks…	Замени ADM нумере…
 	Swapped ({n} objects moved): {file}	Замењено (премештено објеката: {n}): {file}
 	{n} tracks, {m} objects	Нумера: {n}, објеката: {m}
+	Light Wrap	Светлосни омотач
+	Wrap Width	Ширина омотача
+	Wrap Intensity	Интензитет омотача

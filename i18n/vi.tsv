@@ -6278,3 +6278,6 @@ export.summary	Low	thấp
 	Swap ADM Tracks…	Hoán đổi rãnh ADM…
 	Swapped ({n} objects moved): {file}	Đã hoán đổi (đã chuyển {n} đối tượng): {file}
 	{n} tracks, {m} objects	{n} rãnh, {m} đối tượng
+	Light Wrap	Ánh sáng bao quanh
+	Wrap Width	Độ rộng viền sáng
+	Wrap Intensity	Cường độ viền sáng

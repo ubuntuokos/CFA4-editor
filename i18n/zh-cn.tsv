@@ -6277,3 +6277,6 @@
 	Swap ADM Tracks…	交换 ADM 音轨…
 	Swapped ({n} objects moved): {file}	已交换（移动了 {n} 个对象）：{file}
 	{n} tracks, {m} objects	{n} 条音轨，{m} 个对象
+	Light Wrap	光包裹
+	Wrap Width	包裹宽度
+	Wrap Intensity	包裹强度

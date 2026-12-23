@@ -6581,3 +6581,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Light Wrap	Fényburkolás
+	Wrap Width	Burkolás szélessége
+	Wrap Intensity	Burkolás erőssége

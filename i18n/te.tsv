@@ -6240,3 +6240,6 @@ export.summary	Low	తక్కువ
 	Swap ADM Tracks…	Swap ADM Tracks…
 	Swapped ({n} objects moved): {file}	Swapped ({n} objects moved): {file}
 	{n} tracks, {m} objects	{n} tracks, {m} objects
+	Light Wrap	లైట్ ర్యాప్
+	Wrap Width	ర్యాప్ వెడల్పు
+	Wrap Intensity	ర్యాప్ తీవ్రత

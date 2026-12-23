@@ -6280,3 +6280,6 @@ export.summary	Low	niska
 	Swap ADM Tracks…	Zamijeni ADM zapise…
 	Swapped ({n} objects moved): {file}	Zamijenjeno (premješteno objekata: {n}): {file}
 	{n} tracks, {m} objects	Zapisa: {n}, objekata: {m}
+	Light Wrap	Svjetlosni omotač
+	Wrap Width	Širina omotača
+	Wrap Intensity	Intenzitet omotača

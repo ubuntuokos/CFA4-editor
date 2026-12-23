@@ -6281,3 +6281,6 @@ export.summary	Low	nizka
 	Swap ADM Tracks…	Zamenjaj sledi ADM…
 	Swapped ({n} objects moved): {file}	Zamenjano (premaknjenih objektov: {n}): {file}
 	{n} tracks, {m} objects	Sledi: {n}, objektov: {m}
+	Light Wrap	Svetlobni ovoj
+	Wrap Width	Širina ovoja
+	Wrap Intensity	Jakost ovoja

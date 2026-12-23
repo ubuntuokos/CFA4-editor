@@ -6280,3 +6280,6 @@ export.summary	Low	madal
 	Swap ADM Tracks…	Vaheta ADM-i radu…
 	Swapped ({n} objects moved): {file}	Vahetatud ({n} objekti teisaldatud): {file}
 	{n} tracks, {m} objects	{n} rada, {m} objekti
+	Light Wrap	Valguse ümbritsus
+	Wrap Width	Ümbritsuse laius
+	Wrap Intensity	Ümbritsuse tugevus

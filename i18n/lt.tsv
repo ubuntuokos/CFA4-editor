@@ -6281,3 +6281,6 @@ export.summary	Low	žema
 	Swap ADM Tracks…	Sukeisti ADM takelius…
 	Swapped ({n} objects moved): {file}	Sukeista (perkelta objektų: {n}): {file}
 	{n} tracks, {m} objects	Takelių: {n}, objektų: {m}
+	Light Wrap	Šviesos apgaubas
+	Wrap Width	Apgaubo plotis
+	Wrap Intensity	Apgaubo intensyvumas

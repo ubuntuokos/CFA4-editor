@@ -6278,3 +6278,6 @@ export.summary	Low	niska
 	Swap ADM Tracks…	Zamień ścieżki ADM…
 	Swapped ({n} objects moved): {file}	Zamieniono (przeniesiono obiektów: {n}): {file}
 	{n} tracks, {m} objects	Ścieżek: {n}, obiektów: {m}
+	Light Wrap	Owinięcie światłem
+	Wrap Width	Szerokość owinięcia
+	Wrap Intensity	Intensywność owinięcia

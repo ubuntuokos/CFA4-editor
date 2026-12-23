@@ -530,6 +530,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "channel_blur" => blur::channel_blur(img, e, cx),
         "background_blur" => blur::background(img, e, cx),
         "background_replace" => blur::background_replace(img, e, cx),
+        "light_wrap" => blur::light_wrap(img, e, cx),
         "compound_blur" => blur::compound(img, e, cx),
         "focus_blur" => blur::focus(img, e, cx),
         "rack_focus" => blur::rack_focus(img, e, cx),

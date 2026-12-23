@@ -6277,3 +6277,6 @@ export.summary	Low	低
 	Swap ADM Tracks…	交換 ADM 音軌…
 	Swapped ({n} objects moved): {file}	已交換（移動了 {n} 個物件）：{file}
 	{n} tracks, {m} objects	{n} 條音軌，{m} 個物件
+	Light Wrap	光包裹
+	Wrap Width	包裹寬度
+	Wrap Intensity	包裹強度

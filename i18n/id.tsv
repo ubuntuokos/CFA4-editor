@@ -6286,3 +6286,6 @@
 	Swap ADM Tracks…	Tukar trek ADM…
 	Swapped ({n} objects moved): {file}	Ditukar ({n} objek dipindahkan): {file}
 	{n} tracks, {m} objects	{n} trek, {m} objek
+	Light Wrap	Pembungkus cahaya
+	Wrap Width	Lebar pembungkus
+	Wrap Intensity	Intensitas pembungkus

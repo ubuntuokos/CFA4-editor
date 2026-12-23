@@ -6281,3 +6281,6 @@ export.summary	Low	დაბალი
 	Swap ADM Tracks…	ADM ტრეკების გაცვლა…
 	Swapped ({n} objects moved): {file}	გაცვლილია ({n} ობიექტი გადატანილია): {file}
 	{n} tracks, {m} objects	{n} ტრეკი, {m} ობიექტი
+	Light Wrap	სინათლის შემოვლება
+	Wrap Width	შემოვლების სიგანე
+	Wrap Intensity	შემოვლების ინტენსივობა
