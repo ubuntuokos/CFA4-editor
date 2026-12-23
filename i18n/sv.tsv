@@ -6502,3 +6502,7 @@ export.summary	Low	låg
 	No changes	Inga ändringar
 	The project changed; this plan was not applied.	Projektet ändrades; den här planen tillämpades inte.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Lägg till 3D-ljus
+	Add 3D Scene Node	Lägg till 3D-scennod
+	Add Virtual Camera	Lägg till virtuell kamera
+	Scene3d	3D-scen

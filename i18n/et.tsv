@@ -6502,3 +6502,7 @@ export.summary	Low	madal
 	No changes	Muudatusi pole
 	The project changed; this plan was not applied.	Projekt muutus; seda plaani ei rakendatud.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Lisa 3D-valgus
+	Add 3D Scene Node	Lisa 3D-stseeni sõlm
+	Add Virtual Camera	Lisa virtuaalkaamera
+	Scene3d	3D-stseen

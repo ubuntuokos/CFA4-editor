@@ -6502,3 +6502,7 @@ export.summary	Low	төмен
 	No changes	Өзгеріс жоқ
 	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D жарықты қосу
+	Add 3D Scene Node	3D сахна түйінін қосу
+	Add Virtual Camera	Виртуалды камераны қосу
+	Scene3d	3D сахна

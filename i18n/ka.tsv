@@ -6503,3 +6503,7 @@ export.summary	Low	დაბალი
 	No changes	ცვლილება არ არის
 	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D განათების დამატება
+	Add 3D Scene Node	3D სცენის კვანძის დამატება
+	Add Virtual Camera	ვირტუალური კამერის დამატება
+	Scene3d	3D სცენა

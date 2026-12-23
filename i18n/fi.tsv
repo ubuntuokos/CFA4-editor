@@ -6502,3 +6502,7 @@ export.summary	Low	matala
 	No changes	Ei muutoksia
 	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Lisää 3D-valo
+	Add 3D Scene Node	Lisää 3D-kohtauksen solmu
+	Add Virtual Camera	Lisää virtuaalikamera
+	Scene3d	3D-kohtaus

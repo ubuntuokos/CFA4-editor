@@ -6499,3 +6499,7 @@ export.summary	Low	低
 	No changes	無變更
 	The project changed; this plan was not applied.	專案已變更；此計畫未套用。
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	新增 3D 燈光
+	Add 3D Scene Node	新增 3D 場景節點
+	Add Virtual Camera	新增虛擬攝影機
+	Scene3d	3D 場景

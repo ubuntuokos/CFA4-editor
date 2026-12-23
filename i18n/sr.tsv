@@ -6500,3 +6500,7 @@ export.summary	Low	низак
 	No changes	Нема измена
 	The project changed; this plan was not applied.	Пројекат се променио; овај план није примењен.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Додај 3D светло
+	Add 3D Scene Node	Додај чвор 3D сцене
+	Add Virtual Camera	Додај виртуелну камеру
+	Scene3d	3D сцена
