@@ -16393,6 +16393,68 @@ def test_dcp_validation_window_runs_shows_and_saves(app):
         dlg.close()
 
 
+def test_dcp_validation_window_translates_rule_titles_profiles_and_the_note(app):
+    """DCP-28: the Rules tab has a Title column with the engine's English rule title translated into
+    the interface language, the profile list shows the translated name, and the window says that
+    the details of a finding stay English. Without a catalog entry the English text shows."""
+    from cfa4_qt import i18n
+    from cfa4_qt.panels.dcp_validation import DcpValidationDialog
+
+    class Engine:
+        running = True
+
+        def __init__(self):
+            self.sent = []
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            self.sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    title = "Every packing list is well-formed and complete"
+    profiles = {
+        "profiles": [
+            {
+                "id": "quick-scan",
+                "version": 1,
+                "title": "Quick Scan",
+                "rules": [
+                    {"rule": "DCP.PKL.001", "required": True, "title": title},
+                    {"rule": "DCP.X.999", "required": False, "title": "A rule no catalog knows"},
+                ],
+            }
+        ]
+    }
+    findings = [{"rule": "DCP.PKL.001", "status": "PASS", "message": "ok"}, {"rule": "DCP.X.999", "status": "WARNING", "message": "w"}]
+    i18n.TR.set_language("hu")
+    try:
+        engine = Engine()
+        dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+        try:
+            dlg.open_for("/dcp/a")
+            engine.sent.pop(0)[2](profiles, None)
+            assert dlg.profile.itemText(0) == "Gyors átvizsgálás (v1)" and dlg.profile.currentData() == "quick-scan"
+            assert dlg.detail_note.text() == "A megállapítások részletei angolul jelennek meg."
+            dlg._show_rules({"id": "quick-scan"}, findings)
+            assert dlg.rules.columnCount() == 4 and dlg.rules.horizontalHeaderItem(1).text() == "Cím"
+            rows = {dlg.rules.item(r, 0).text(): dlg.rules.item(r, 1).text() for r in range(dlg.rules.rowCount())}
+            assert rows["DCP.PKL.001"] == "Minden csomaglista szabályos és teljes"
+            assert rows["DCP.X.999"] == "A rule no catalog knows"  # no catalog entry: the English text
+        finally:
+            dlg.deleteLater()
+    finally:
+        i18n.TR.set_language("en")
+    engine = Engine()
+    dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+    try:
+        dlg.open_for("/dcp/a")
+        engine.sent.pop(0)[2](profiles, None)
+        dlg._show_rules({"id": "quick-scan"}, findings)
+        assert dlg.profile.itemText(0) == "Quick Scan (v1)"
+        assert dlg.rules.item(0, 1).text() in (title, "A rule no catalog knows")
+    finally:
+        dlg.deleteLater()
+
+
 def test_dcp_validation_window_shows_package_structure(app):
     """DCP-23: after a report the window asks the engine for the package structure and fills the
     Package, Composition and Security views; a finding that names a file jumps to it; a reply for

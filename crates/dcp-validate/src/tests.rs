@@ -1258,3 +1258,22 @@ fn rdd52_profile_has_the_metadata_and_mic_rules() {
     let r = rdd52("rdd52-nomic", good_track_file(), vec![]);
     assert_eq!(statuses(&r, RDD52_MIC), [Status::Pass], "{:?}", outcome(&r));
 }
+
+/// The interface catalogues translate the English rule titles and profile names (DCP-28): every one
+/// must be a key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, which the Python completeness gate
+/// then demands in all 32 full catalogues. A new or reworded rule title fails here until it is listed.
+#[test]
+fn every_rule_title_and_profile_name_is_a_required_translation_key() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../i18n/required/CFA4-DCP-VALIDATION-001.keys");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    let keys: std::collections::HashSet<&str> = text.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    for rule in rules::RULES {
+        assert!(keys.contains(rule.title), "{}: the title {:?} is not in the required keys", rule.id, rule.title);
+    }
+    // `Security` is an existing interface word; the RDD 52 name is a standard's name that no language changes
+    let kept = ["Security", "SMPTE RDD 52 (Bv2.1)"];
+    for id in profile::BUILTIN {
+        let p = Profile::builtin(id).expect("a built-in profile");
+        assert!(kept.contains(&p.title.as_str()) || keys.contains(p.title.as_str()), "{id}: the name {:?} is not in the required keys", p.title);
+    }
+}

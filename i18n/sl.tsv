@@ -6416,3 +6416,53 @@ export.summary	Low	nizka
 	Export this LUT as a CLF, cube or 3DL file	Izvozi ta LUT kot datoteko CLF, cube ali 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Roza šum z omejenim pasom po SMPTE ST 2095-1, približno −21,5 dBFS RMS, zapisan kot 24-bitna datoteka WAV.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paket ima en berljiv zemljevid virov (ASSETMAP.xml ali ASSETMAP)
+	The asset map is well-formed and complete	Zemljevid virov je pravilno oblikovan in popoln
+	Asset map ids are unique	Identifikatorji v zemljevidu virov so enolični
+	Every chunk path is relative and stays inside the package	Vsaka pot do chunka je relativna in ostane znotraj paketa
+	Every chunk file exists and is a regular file	Vsaka datoteka chunka obstaja in je navadna datoteka
+	The asset map declares at least one packing list	Zemljevid virov navaja vsaj en pakirni seznam
+	Every packing list and composition playlist in the package folder is in the asset map	Vsak pakirni seznam in vsak predvajalni seznam kompozicije v mapi paketa je v zemljevidu virov
+	Every packing list is well-formed and complete	Vsak pakirni seznam je pravilno oblikovan in popoln
+	Every packing list asset is in the asset map	Vsak vir iz pakirnega seznama je v zemljevidu virov
+	Every file has the size its packing list declares	Vsaka datoteka ima velikost, ki jo navaja njen pakirni seznam
+	Every file has the SHA-1 its packing list declares	Vsaka datoteka ima SHA-1, ki ga navaja njen pakirni seznam
+	Every composition playlist is well-formed and complete	Vsak predvajalni seznam kompozicije je pravilno oblikovan in popoln
+	Every composition playlist is in a packing list	Vsak predvajalni seznam kompozicije je v pakirnem seznamu
+	Every reel asset is in a packing list (or the package is a VF)	Vsak vir koluta je v pakirnem seznamu (ali pa je paket VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration sta znotraj IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Viri koluta imajo enako trajanje in hitrost montaže
+	Every document is of the profile's standard (SMPTE or Interop)	Vsak dokument ustreza standardu profila (SMPTE ali Interop)
+	Track files are valid MXF of the declared kind	Datoteke sledi so veljavne datoteke MXF navedene vrste
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kodni tokovi slike sledijo profilom DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Velikost slike, razmerje stranic in hitrost sličic ustrezajo kinematografskemu formatu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Datoteke zvočnih sledi so 24-bitni PCM 48/96 kHz z veljavno razporeditvijo kanalov
+	Loudness and peaks are measured and within the profile	Glasnost in vrhovi so izmerjeni in znotraj profila
+	Immersive audio track files are valid IAB	Datoteke sledi prostorskega zvoka so veljavne IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Datoteke sledi pomožnih podatkov (ST 429-14) so datoteke MXF s hitrostjo in dolžino vira koluta; neznane vrste podatkov se prijavijo, a se ne zavrnejo
+	Subtitle and caption documents and their fonts are valid	Dokumenti podnapisov in opisov ter njihove pisave so veljavni
+	The content title follows the ISDCF naming convention	Naslov vsebine sledi dogovoru o poimenovanju ISDCF
+	Signatures of CPL and PKL verify	Podpisi CPL in PKL so veljavni
+	The signer certificate chain is valid	Veriga potrdil podpisnika je veljavna
+	Composition markers are present and in range	Oznake kompozicije so prisotne in v obsegu
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Velikost slike, hitrost sličic in 2D/3D ustrezajo enemu od formatov iz preglednice 1 RDD 52 (brez vsebnika Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Vsaka sličica ima oznako TLM (RDD 52, razdelek 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Datoteke zvočnih sledi so vzorčene pri 48 kHz (RDD 52, razdelek 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozicija sledi razdelkom 8.1 do 8.5 in 8.7 RDD 52 (opomba, vstopna točka časovnega besedila, zgoščene vrednosti, oznake, podpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakirni seznam sledi razdelku 9 RDD 52 (opomba, podpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Če je katera koli datoteka sledi kompozicije šifrirana, so vse (RDD 52, razdelek 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozicija ima CompositionMetadataAsset (RDD 52, razdelek 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Šifrirane datoteke sledi nosijo kodo celovitosti HMAC-SHA1 (RDD 52, razdelek 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozicija nima MainCaption ali ClosedSubtitle; sledi podnapisov in skritih napisov so na vsakem koluto enake (RDD 52, razdelek 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Časovno besedilo sledi razdelkoma 7.2 in 10.4 RDD 52, za skrite napise pa ISDCF Doc 9 (jezik, začetni čas, dolžine prikaza, brez slik, pojemanj ali prekrivanj)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Datoteke zvočnih sledi imajo Channel Configuration 4, oznake MCA brez skupine skupin zvočnega polja, brez oznake na kanalih 9, 10 in 16 ter enako razporeditev na vsakem koluto (RDD 52, razdelek 10.3)
+	Reference engine messages outside the catalogue rules	Sporočila referenčnega pogona zunaj pravil kataloga
+	Quick Scan	Hitri pregled
+	Full Integrity	Polna celovitost
+	SMPTE Cinema	Kino SMPTE
+	Interop Cinema	Kino Interop
+	Subtitle & Accessibility	Podnapisi in dostopnost
+	Audio Quality	Kakovost zvoka
+	Delivery Preflight	Preverjanje pred dobavo
+	The details of a finding are shown in English.	Podrobnosti ugotovitve so prikazane v angleščini.

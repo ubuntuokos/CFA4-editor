@@ -6396,3 +6396,53 @@
 	Export this LUT as a CLF, cube or 3DL file	Експортувати цей LUT як файл CLF, cube або 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Рожевий шум з обмеженою смугою за SMPTE ST 2095-1, приблизно −21,5 dBFS RMS, записаний як 24-бітний файл WAV.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	У пакеті є одна придатна для читання карта ресурсів (ASSETMAP.xml або ASSETMAP)
+	The asset map is well-formed and complete	Карта ресурсів правильно сформована і повна
+	Asset map ids are unique	Ідентифікатори в карті ресурсів унікальні
+	Every chunk path is relative and stays inside the package	Кожен шлях фрагмента відносний і залишається всередині пакета
+	Every chunk file exists and is a regular file	Кожен файл фрагмента існує і є звичайним файлом
+	The asset map declares at least one packing list	Карта ресурсів оголошує щонайменше один пакувальний список
+	Every packing list and composition playlist in the package folder is in the asset map	Кожен пакувальний список і кожен плейлист композиції в теці пакета є в карті ресурсів
+	Every packing list is well-formed and complete	Кожен пакувальний список правильно сформований і повний
+	Every packing list asset is in the asset map	Кожен ресурс пакувального списку є в карті ресурсів
+	Every file has the size its packing list declares	Кожен файл має розмір, указаний у його пакувальному списку
+	Every file has the SHA-1 its packing list declares	Кожен файл має SHA-1, указаний у його пакувальному списку
+	Every composition playlist is well-formed and complete	Кожен плейлист композиції правильно сформований і повний
+	Every composition playlist is in a packing list	Кожен плейлист композиції входить до пакувального списку
+	Every reel asset is in a packing list (or the package is a VF)	Кожен ресурс ролика входить до пакувального списку (або пакет є VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration вміщуються в IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ресурси ролика мають однакову тривалість і частоту монтажу
+	Every document is of the profile's standard (SMPTE or Interop)	Кожен документ відповідає стандарту профілю (SMPTE або Interop)
+	Track files are valid MXF of the declared kind	Файли доріжок є чинними MXF заявленого виду
+	Picture codestreams follow the DCI JPEG 2000 profiles	Потоки коду зображення відповідають профілям DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Розмір, співвідношення сторін і частота кадрів зображення відповідають кінематографічному формату
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Файли звукових доріжок — 24-бітний PCM 48/96 кГц із чинним розкладом каналів
+	Loudness and peaks are measured and within the profile	Гучність і піки виміряно, і вони вкладаються в профіль
+	Immersive audio track files are valid IAB	Файли доріжок імерсивного звуку є чинними IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Файли доріжок допоміжних даних (ST 429-14) — MXF із частотою й довжиною ресурсу ролика; невідомі типи даних повідомляються, але не вважаються помилкою
+	Subtitle and caption documents and their fonts are valid	Документи субтитрів і титрів та їхні шрифти чинні
+	The content title follows the ISDCF naming convention	Назва вмісту відповідає угоді про імена ISDCF
+	Signatures of CPL and PKL verify	Підписи CPL і PKL правильні
+	The signer certificate chain is valid	Ланцюжок сертифікатів підписувача чинний
+	Composition markers are present and in range	Маркери композиції присутні й у припустимих межах
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Розмір зображення, частота кадрів і 2D/3D відповідають одному з форматів таблиці 1 RDD 52 (без контейнера Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Кожен кадр зображення має маркер TLM (RDD 52, розділ 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Файли звукових доріжок дискретизовано на 48 кГц (RDD 52, розділ 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композиція відповідає розділам 8.1–8.5 і 8.7 RDD 52 (анотація, точка входу синхронізованого тексту, хеші, маркери, підпис)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Пакувальний список відповідає розділу 9 RDD 52 (анотація, підпис)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Якщо будь-який файл доріжки композиції зашифровано, зашифровано всі (RDD 52, розділ 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композиція має CompositionMetadataAsset (RDD 52, розділ 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Зашифровані файли доріжок містять код цілісності HMAC-SHA1 (RDD 52, розділ 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	У композиції немає MainCaption і ClosedSubtitle; доріжки субтитрів і прихованих титрів однакові на кожному ролику (RDD 52, розділ 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Синхронізований текст відповідає розділам 7.2 і 10.4 RDD 52, а для прихованих титрів — ISDCF Doc 9 (мова, час початку, тривалість показу, без зображень, згасань і перекриттів)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Файли звукових доріжок мають Channel Configuration 4, мітки MCA без групи груп звукового поля, без мітки на каналах 9, 10 і 16 та однаковий розклад на кожному ролику (RDD 52, розділ 10.3)
+	Reference engine messages outside the catalogue rules	Повідомлення еталонного рушія поза правилами каталогу
+	Quick Scan	Швидка перевірка
+	Full Integrity	Повна цілісність
+	SMPTE Cinema	Кіно SMPTE
+	Interop Cinema	Кіно Interop
+	Subtitle & Accessibility	Субтитри та доступність
+	Audio Quality	Якість звуку
+	Delivery Preflight	Перевірка перед видачею
+	The details of a finding are shown in English.	Подробиці зауваження показано англійською.

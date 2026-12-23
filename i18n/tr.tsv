@@ -6414,3 +6414,53 @@ export.summary	Low	düşük
 	Export this LUT as a CLF, cube or 3DL file	Bu LUT’u CLF, cube veya 3DL dosyası olarak dışa aktar
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1’e göre bant sınırlı pembe gürültü, yaklaşık −21,5 dBFS RMS, 24 bit WAV dosyası olarak yazılır.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketin okunabilir tek bir varlık haritası vardır (ASSETMAP.xml veya ASSETMAP)
+	The asset map is well-formed and complete	Varlık haritası düzgün biçimlendirilmiş ve eksiksizdir
+	Asset map ids are unique	Varlık haritasındaki kimlikler benzersizdir
+	Every chunk path is relative and stays inside the package	Her chunk yolu görelidir ve paketin içinde kalır
+	Every chunk file exists and is a regular file	Her chunk dosyası vardır ve normal bir dosyadır
+	The asset map declares at least one packing list	Varlık haritası en az bir paketleme listesi bildirir
+	Every packing list and composition playlist in the package folder is in the asset map	Paket klasöründeki her paketleme listesi ve kompozisyon oynatma listesi varlık haritasındadır
+	Every packing list is well-formed and complete	Her paketleme listesi düzgün biçimlendirilmiş ve eksiksizdir
+	Every packing list asset is in the asset map	Bir paketleme listesindeki her varlık varlık haritasındadır
+	Every file has the size its packing list declares	Her dosya, paketleme listesinin bildirdiği boyuta sahiptir
+	Every file has the SHA-1 its packing list declares	Her dosya, paketleme listesinin bildirdiği SHA-1 değerine sahiptir
+	Every composition playlist is well-formed and complete	Her kompozisyon oynatma listesi düzgün biçimlendirilmiş ve eksiksizdir
+	Every composition playlist is in a packing list	Her kompozisyon oynatma listesi bir paketleme listesindedir
+	Every reel asset is in a packing list (or the package is a VF)	Her makara varlığı bir paketleme listesindedir (veya paket bir VF'dir)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration, IntrinsicDuration içine sığar
+	The assets of a reel have the same duration and edit rate	Bir makaradaki varlıkların süresi ve kurgu hızı aynıdır
+	Every document is of the profile's standard (SMPTE or Interop)	Her belge profilin standardına uyar (SMPTE veya Interop)
+	Track files are valid MXF of the declared kind	İz dosyaları bildirilen türde geçerli MXF dosyalarıdır
+	Picture codestreams follow the DCI JPEG 2000 profiles	Görüntü kod akışları DCI JPEG 2000 profillerine uyar
+	Picture size, aspect ratio and frame rate are of a cinema format	Görüntü boyutu, en-boy oranı ve kare hızı bir sinema biçimidir
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Ses izi dosyaları geçerli kanal düzenine sahip 24 bit 48/96 kHz PCM'dir
+	Loudness and peaks are measured and within the profile	Ses yüksekliği ve tepe değerleri ölçülmüş ve profilin içindedir
+	Immersive audio track files are valid IAB	Sürükleyici ses izi dosyaları geçerli IAB'dir
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Yardımcı veri izi dosyaları (ST 429-14), makara varlığının hızında ve uzunluğunda MXF dosyalarıdır; bilinmeyen veri türleri bildirilir, başarısız sayılmaz
+	Subtitle and caption documents and their fonts are valid	Altyazı ve açıklama belgeleri ile yazı tipleri geçerlidir
+	The content title follows the ISDCF naming convention	İçerik başlığı ISDCF adlandırma kuralına uyar
+	Signatures of CPL and PKL verify	CPL ve PKL imzaları doğrulanır
+	The signer certificate chain is valid	İmzalayanın sertifika zinciri geçerlidir
+	Composition markers are present and in range	Kompozisyon işaretleri vardır ve aralık içindedir
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Görüntü boyutu, kare hızı ve 2D/3D, RDD 52 Tablo 1'deki biçimlerden biridir (Full kapsayıcı yok)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Her görüntü karesinin bir TLM işareti vardır (RDD 52, bölüm 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Ses izi dosyaları 48 kHz ile örneklenmiştir (RDD 52, bölüm 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozisyon RDD 52 bölüm 8.1–8.5 ve 8.7'ye uyar (açıklama, zamanlı metin giriş noktası, özetler, işaretler, imza)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Paketleme listesi RDD 52 bölüm 9'a uyar (açıklama, imza)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Bir kompozisyonun herhangi bir iz dosyası şifrelenmişse hepsi şifrelidir (RDD 52, bölüm 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozisyonda bir CompositionMetadataAsset vardır (RDD 52, bölüm 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Şifrelenmiş iz dosyaları HMAC-SHA1 bütünlük kodunu taşır (RDD 52, bölüm 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozisyonda MainCaption veya ClosedSubtitle yoktur; altyazı ve işitme engelli altyazı izleri her makarada aynıdır (RDD 52, bölüm 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Zamanlı metin RDD 52 bölüm 7.2 ve 10.4'e, işitme engelli altyazılarda ayrıca ISDCF Doc 9'a uyar (dil, başlangıç zamanı, gösterim süreleri, görüntü, geçiş efekti veya çakışma yok)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Ses izi dosyalarında Channel Configuration 4 vardır, MCA etiketlerinde ses alanı grupları grubu yoktur, 9, 10 ve 16. kanallarda etiket yoktur ve düzen her makarada aynıdır (RDD 52, bölüm 10.3)
+	Reference engine messages outside the catalogue rules	Katalog kuralları dışındaki başvuru motoru iletileri
+	Quick Scan	Hızlı tarama
+	Full Integrity	Tam bütünlük
+	SMPTE Cinema	SMPTE sinema
+	Interop Cinema	Interop sinema
+	Subtitle & Accessibility	Altyazılar ve erişilebilirlik
+	Audio Quality	Ses kalitesi
+	Delivery Preflight	Teslim öncesi denetim
+	The details of a finding are shown in English.	Bir bulgunun ayrıntıları İngilizce gösterilir.

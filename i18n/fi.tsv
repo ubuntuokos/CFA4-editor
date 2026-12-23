@@ -6415,3 +6415,53 @@ export.summary	Low	matala
 	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketissa on yksi luettava resurssikartta (ASSETMAP.xml tai ASSETMAP)
+	The asset map is well-formed and complete	Resurssikartta on hyvin muodostettu ja täydellinen
+	Asset map ids are unique	Resurssikartan tunnisteet ovat yksilöllisiä
+	Every chunk path is relative and stays inside the package	Jokainen chunk-polku on suhteellinen ja pysyy paketin sisällä
+	Every chunk file exists and is a regular file	Jokainen chunk-tiedosto on olemassa ja tavallinen tiedosto
+	The asset map declares at least one packing list	Resurssikartta ilmoittaa vähintään yhden pakkausluettelon
+	Every packing list and composition playlist in the package folder is in the asset map	Jokainen paketin kansion pakkausluettelo ja koostetoistoluettelo on resurssikartassa
+	Every packing list is well-formed and complete	Jokainen pakkausluettelo on hyvin muodostettu ja täydellinen
+	Every packing list asset is in the asset map	Jokainen pakkausluettelon resurssi on resurssikartassa
+	Every file has the size its packing list declares	Jokaisella tiedostolla on koko, jonka sen pakkausluettelo ilmoittaa
+	Every file has the SHA-1 its packing list declares	Jokaisella tiedostolla on SHA-1, jonka sen pakkausluettelo ilmoittaa
+	Every composition playlist is well-formed and complete	Jokainen koostetoistoluettelo on hyvin muodostettu ja täydellinen
+	Every composition playlist is in a packing list	Jokainen koostetoistoluettelo on pakkausluettelossa
+	Every reel asset is in a packing list (or the package is a VF)	Jokainen kelan resurssi on pakkausluettelossa (tai paketti on VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration mahtuvat IntrinsicDuration-arvoon
+	The assets of a reel have the same duration and edit rate	Kelan resursseilla on sama kesto ja muokkaustaajuus
+	Every document is of the profile's standard (SMPTE or Interop)	Jokainen dokumentti noudattaa profiilin standardia (SMPTE tai Interop)
+	Track files are valid MXF of the declared kind	Raitatiedostot ovat ilmoitetun lajin kelvollisia MXF-tiedostoja
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kuvan koodivirrat noudattavat DCI:n JPEG 2000 -profiileja
+	Picture size, aspect ratio and frame rate are of a cinema format	Kuvan koko, kuvasuhde ja kuvataajuus ovat elokuvateatterimuotoa
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Äänen raitatiedostot ovat 24-bittistä PCM:ää 48/96 kHz:llä ja kelvolla kanavajärjestyksellä
+	Loudness and peaks are measured and within the profile	Äänekkyys ja huiput on mitattu ja ne ovat profiilin rajoissa
+	Immersive audio track files are valid IAB	Immersiivisen äänen raitatiedostot ovat kelvollisia IAB-tiedostoja
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Lisädatan raitatiedostot (ST 429-14) ovat MXF-tiedostoja, joilla on kelan resurssin taajuus ja pituus; tuntemattomista datatyypeistä ilmoitetaan, mutta niitä ei hylätä
+	Subtitle and caption documents and their fonts are valid	Tekstitys- ja selitetekstidokumentit ja niiden fontit ovat kelvollisia
+	The content title follows the ISDCF naming convention	Sisällön nimi noudattaa ISDCF-nimeämiskäytäntöä
+	Signatures of CPL and PKL verify	CPL:n ja PKL:n allekirjoitukset täsmäävät
+	The signer certificate chain is valid	Allekirjoittajan varmenneketju on kelvollinen
+	Composition markers are present and in range	Koosteen merkit ovat olemassa ja alueella
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Kuvan koko, kuvataajuus ja 2D/3D ovat jokin RDD 52:n taulukon 1 muodoista (ei Full-säiliötä)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Jokaisella kuvaruudulla on TLM-merkki (RDD 52, kohta 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Äänen raitatiedostot on näytteistetty 48 kHz:llä (RDD 52, kohta 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Koosteen on noudatettava RDD 52:n kohtia 8.1–8.5 ja 8.7 (huomautus, ajastetun tekstin aloituskohta, tiivisteet, merkit, allekirjoitus)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakkausluettelo noudattaa RDD 52:n kohtaa 9 (huomautus, allekirjoitus)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jos jokin koosteen raitatiedosto on salattu, kaikki ovat (RDD 52, kohta 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Koosteella on CompositionMetadataAsset (RDD 52, kohta 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Salatuissa raitatiedostoissa on HMAC-SHA1-eheyskoodi (RDD 52, kohta 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Koosteessa ei ole MainCaptionia eikä ClosedSubtitlea; tekstitys- ja selitetekstiraidat ovat joka kelalla samanlaiset (RDD 52, kohta 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Ajastettu teksti noudattaa RDD 52:n kohtia 7.2 ja 10.4 ja selitetekstien osalta ISDCF Doc 9:ää (kieli, alkuaika, näyttöpituudet, ei kuvia, häivytyksiä tai päällekkäisyyksiä)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Äänen raitatiedostoilla on Channel Configuration 4, MCA-tunnisteet ilman äänikenttäryhmien ryhmää, ei tunnistetta kanavilla 9, 10 ja 16 ja sama asettelu joka kelalla (RDD 52, kohta 10.3)
+	Reference engine messages outside the catalogue rules	Vertailumoottorin viestit luettelosääntöjen ulkopuolelta
+	Quick Scan	Pikatarkistus
+	Full Integrity	Täysi eheys
+	SMPTE Cinema	SMPTE-elokuvateatteri
+	Interop Cinema	Interop-elokuvateatteri
+	Subtitle & Accessibility	Tekstitys ja saavutettavuus
+	Audio Quality	Äänenlaatu
+	Delivery Preflight	Toimitusta edeltävä tarkistus
+	The details of a finding are shown in English.	Havainnon tiedot näytetään englanniksi.

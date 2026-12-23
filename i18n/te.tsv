@@ -6376,3 +6376,53 @@ export.summary	Low	తక్కువ
 	Export this LUT as a CLF, cube or 3DL file	Export this LUT as a CLF, cube or 3DL file
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	ప్యాకేజీలో చదవగల ఒక ఆస్తి మ్యాప్ ఉంది (ASSETMAP.xml లేదా ASSETMAP)
+	The asset map is well-formed and complete	ఆస్తి మ్యాప్ సరైన నిర్మాణంతో పూర్తిగా ఉంది
+	Asset map ids are unique	ఆస్తి మ్యాప్‌లోని ఐడీలు ప్రత్యేకంగా ఉన్నాయి
+	Every chunk path is relative and stays inside the package	ప్రతి chunk మార్గం సాపేక్షమైనది, ప్యాకేజీ లోపలే ఉంటుంది
+	Every chunk file exists and is a regular file	ప్రతి chunk ఫైల్ ఉంది, సాధారణ ఫైల్ అయి ఉంది
+	The asset map declares at least one packing list	ఆస్తి మ్యాప్ కనీసం ఒక ప్యాకింగ్ జాబితాను ప్రకటిస్తుంది
+	Every packing list and composition playlist in the package folder is in the asset map	ప్యాకేజీ ఫోల్డర్‌లోని ప్రతి ప్యాకింగ్ జాబితా, కంపోజిషన్ ప్లేజాబితా ఆస్తి మ్యాప్‌లో ఉన్నాయి
+	Every packing list is well-formed and complete	ప్రతి ప్యాకింగ్ జాబితా సరైన నిర్మాణంతో పూర్తిగా ఉంది
+	Every packing list asset is in the asset map	ప్యాకింగ్ జాబితాలోని ప్రతి ఆస్తి ఆస్తి మ్యాప్‌లో ఉంది
+	Every file has the size its packing list declares	ప్రతి ఫైల్ పరిమాణం దాని ప్యాకింగ్ జాబితా ప్రకటించిన పరిమాణానికి సరిపోతుంది
+	Every file has the SHA-1 its packing list declares	ప్రతి ఫైల్ SHA-1 దాని ప్యాకింగ్ జాబితా ప్రకటించిన విలువకు సరిపోతుంది
+	Every composition playlist is well-formed and complete	ప్రతి కంపోజిషన్ ప్లేజాబితా సరైన నిర్మాణంతో పూర్తిగా ఉంది
+	Every composition playlist is in a packing list	ప్రతి కంపోజిషన్ ప్లేజాబితా ఒక ప్యాకింగ్ జాబితాలో ఉంది
+	Every reel asset is in a packing list (or the package is a VF)	ప్రతి రీల్ ఆస్తి ఒక ప్యాకింగ్ జాబితాలో ఉంది (లేదా ప్యాకేజీ VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration, IntrinsicDuration లోపల ఇమిడిపోతాయి
+	The assets of a reel have the same duration and edit rate	ఒక రీల్‌లోని ఆస్తులకు ఒకే వ్యవధి, ఒకే ఎడిట్ రేట్ ఉన్నాయి
+	Every document is of the profile's standard (SMPTE or Interop)	ప్రతి పత్రం ప్రొఫైల్ ప్రమాణాన్ని (SMPTE లేదా Interop) అనుసరిస్తుంది
+	Track files are valid MXF of the declared kind	ట్రాక్ ఫైళ్లు ప్రకటించిన రకానికి చెందిన చెల్లుబాటు అయ్యే MXF ఫైళ్లు
+	Picture codestreams follow the DCI JPEG 2000 profiles	చిత్ర కోడ్ స్ట్రీమ్‌లు DCI JPEG 2000 ప్రొఫైళ్లను అనుసరిస్తాయి
+	Picture size, aspect ratio and frame rate are of a cinema format	చిత్ర పరిమాణం, ఆస్పెక్ట్ రేషియో, ఫ్రేమ్ రేట్ సినిమా ఫార్మాట్‌కు చెందినవి
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	ధ్వని ట్రాక్ ఫైళ్లు చెల్లుబాటు అయ్యే ఛానల్ లేఅవుట్‌తో 24-బిట్ 48/96 kHz PCM
+	Loudness and peaks are measured and within the profile	లౌడ్‌నెస్, శిఖరాలు కొలవబడ్డాయి, ప్రొఫైల్ పరిధిలో ఉన్నాయి
+	Immersive audio track files are valid IAB	ఇమ్మర్సివ్ ఆడియో ట్రాక్ ఫైళ్లు చెల్లుబాటు అయ్యే IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	సహాయక డేటా ట్రాక్ ఫైళ్లు (ST 429-14) రీల్ ఆస్తి రేటు, పొడవు గల MXF ఫైళ్లు; తెలియని డేటా రకాలు నివేదించబడతాయి, వైఫల్యంగా పరిగణించబడవు
+	Subtitle and caption documents and their fonts are valid	ఉపశీర్షిక, క్యాప్షన్ పత్రాలు, వాటి ఫాంట్లు చెల్లుబాటు అవుతాయి
+	The content title follows the ISDCF naming convention	కంటెంట్ శీర్షిక ISDCF నామకరణ సంప్రదాయాన్ని అనుసరిస్తుంది
+	Signatures of CPL and PKL verify	CPL, PKL సంతకాలు ధృవీకరించబడతాయి
+	The signer certificate chain is valid	సంతకం చేసినవారి సర్టిఫికేట్ గొలుసు చెల్లుబాటు అవుతుంది
+	Composition markers are present and in range	కంపోజిషన్ మార్కర్లు ఉన్నాయి, పరిధిలో ఉన్నాయి
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	చిత్ర పరిమాణం, ఫ్రేమ్ రేట్, 2D/3D RDD 52 పట్టిక 1 లోని ఫార్మాట్లలో ఒకటి (Full కంటైనర్ లేకుండా)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	ప్రతి చిత్ర ఫ్రేమ్‌కు TLM మార్కర్ ఉంది (RDD 52, విభాగం 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	ధ్వని ట్రాక్ ఫైళ్లు 48 kHz వద్ద నమూనా చేయబడ్డాయి (RDD 52, విభాగం 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	కంపోజిషన్ RDD 52 విభాగాలు 8.1 నుండి 8.5, 8.7 లను అనుసరిస్తుంది (వ్యాఖ్య, టైమ్డ్ టెక్స్ట్ ప్రవేశ బిందువు, హ్యాష్‌లు, మార్కర్లు, సంతకం)
+	The packing list follows RDD 52 section 9 (annotation, signature)	ప్యాకింగ్ జాబితా RDD 52 విభాగం 9 ను అనుసరిస్తుంది (వ్యాఖ్య, సంతకం)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	కంపోజిషన్‌లోని ఏదైనా ట్రాక్ ఫైల్ ఎన్‌క్రిప్ట్ అయితే అన్నీ ఎన్‌క్రిప్ట్ అయి ఉంటాయి (RDD 52, విభాగం 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	కంపోజిషన్‌కు CompositionMetadataAsset ఉంది (RDD 52, విభాగం 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	ఎన్‌క్రిప్ట్ చేసిన ట్రాక్ ఫైళ్లు HMAC-SHA1 సమగ్రత కోడ్‌ను కలిగి ఉంటాయి (RDD 52, విభాగం 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	కంపోజిషన్‌లో MainCaption లేదా ClosedSubtitle లేదు; ఉపశీర్షిక, క్లోజ్డ్ క్యాప్షన్ ట్రాక్‌లు ప్రతి రీల్‌లో ఒకేలా ఉంటాయి (RDD 52, విభాగం 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	టైమ్డ్ టెక్స్ట్ RDD 52 విభాగాలు 7.2, 10.4 లను, క్లోజ్డ్ క్యాప్షన్లకు ISDCF Doc 9 ను అనుసరిస్తుంది (భాష, ప్రారంభ సమయం, ప్రదర్శన నిడివులు, చిత్రాలు, ఫేడ్‌లు, అతివ్యాప్తులు లేవు)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	ధ్వని ట్రాక్ ఫైళ్లకు Channel Configuration 4 ఉంది, MCA లేబుళ్లలో సౌండ్‌ఫీల్డ్ గ్రూపుల గ్రూప్ లేదు, 9, 10, 16 ఛానళ్లపై లేబుల్ లేదు, ప్రతి రీల్‌లో లేఅవుట్ ఒకటే (RDD 52, విభాగం 10.3)
+	Reference engine messages outside the catalogue rules	కేటలాగ్ నియమాల వెలుపలి రిఫరెన్స్ ఇంజిన్ సందేశాలు
+	Quick Scan	త్వరిత స్కాన్
+	Full Integrity	పూర్తి సమగ్రత
+	SMPTE Cinema	SMPTE సినిమా
+	Interop Cinema	Interop సినిమా
+	Subtitle & Accessibility	ఉపశీర్షికలు, ప్రాప్యత
+	Audio Quality	ఆడియో నాణ్యత
+	Delivery Preflight	డెలివరీకి ముందు తనిఖీ
+	The details of a finding are shown in English.	కనుగొన్న అంశం వివరాలు ఆంగ్లంలో చూపబడతాయి.

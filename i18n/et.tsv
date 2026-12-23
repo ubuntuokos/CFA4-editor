@@ -6415,3 +6415,53 @@ export.summary	Low	madal
 	Export this LUT as a CLF, cube or 3DL file	Ekspordi see LUT CLF-, cube- või 3DL-failina
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ribapiiratud roosa müra standardi SMPTE ST 2095-1 järgi, umbes −21,5 dBFS RMS, kirjutatud 24-bitise WAV-failina.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketis on üks loetav varakaart (ASSETMAP.xml või ASSETMAP)
+	The asset map is well-formed and complete	Varakaart on korrektselt vormistatud ja täielik
+	Asset map ids are unique	Varakaardi identifikaatorid on unikaalsed
+	Every chunk path is relative and stays inside the package	Iga chunki tee on suhteline ja jääb paketi sisse
+	Every chunk file exists and is a regular file	Iga chunki fail on olemas ja tavaline fail
+	The asset map declares at least one packing list	Varakaart deklareerib vähemalt ühe pakkeloendi
+	Every packing list and composition playlist in the package folder is in the asset map	Iga paketi kaustas olev pakkeloend ja kompositsiooni esitusloend on varakaardil
+	Every packing list is well-formed and complete	Iga pakkeloend on korrektselt vormistatud ja täielik
+	Every packing list asset is in the asset map	Iga pakkeloendi vara on varakaardil
+	Every file has the size its packing list declares	Igal failil on suurus, mille tema pakkeloend deklareerib
+	Every file has the SHA-1 its packing list declares	Igal failil on SHA-1, mille tema pakkeloend deklareerib
+	Every composition playlist is well-formed and complete	Iga kompositsiooni esitusloend on korrektselt vormistatud ja täielik
+	Every composition playlist is in a packing list	Iga kompositsiooni esitusloend on pakkeloendis
+	Every reel asset is in a packing list (or the package is a VF)	Iga rulli vara on pakkeloendis (või pakett on VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration mahuvad IntrinsicDuration sisse
+	The assets of a reel have the same duration and edit rate	Rulli varadel on sama kestus ja monteerimissagedus
+	Every document is of the profile's standard (SMPTE or Interop)	Iga dokument vastab profiili standardile (SMPTE või Interop)
+	Track files are valid MXF of the declared kind	Raajafailid on deklareeritud liigiga kehtivad MXF-failid
+	Picture codestreams follow the DCI JPEG 2000 profiles	Pildi koodivood järgivad DCI JPEG 2000 profiile
+	Picture size, aspect ratio and frame rate are of a cinema format	Pildi suurus, kuvasuhe ja kaadrisagedus on kinoformaadis
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Heliraajafailid on 24-bitine PCM 48/96 kHz kehtiva kanalipaigutusega
+	Loudness and peaks are measured and within the profile	Valjusus ja tipud on mõõdetud ja profiili piirides
+	Immersive audio track files are valid IAB	Immersiivse heli raajafailid on kehtivad IAB-failid
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Lisaandmete raajafailid (ST 429-14) on MXF-failid rulli vara sageduse ja pikkusega; tundmatutest andmetüüpidest antakse teada, kuid neid ei tagasi lükata
+	Subtitle and caption documents and their fonts are valid	Subtiitri- ja pealdisedokumendid ning nende fondid on kehtivad
+	The content title follows the ISDCF naming convention	Sisu pealkiri järgib ISDCF-i nimetamiskokkulepet
+	Signatures of CPL and PKL verify	CPL-i ja PKL-i allkirjad on õiged
+	The signer certificate chain is valid	Allkirjastaja sertifikaadiahel on kehtiv
+	Composition markers are present and in range	Kompositsiooni markerid on olemas ja vahemikus
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Pildi suurus, kaadrisagedus ja 2D/3D on üks RDD 52 tabeli 1 vormingutest (ilma Full-konteinerita)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Igal pildikaadril on TLM-marker (RDD 52, jaotis 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Heliraajafailid on diskreetimisega 48 kHz (RDD 52, jaotis 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompositsioon järgib RDD 52 jaotisi 8.1–8.5 ja 8.7 (annotatsioon, ajastatud teksti sisenemispunkt, räsid, markerid, allkiri)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakkeloend järgib RDD 52 jaotist 9 (annotatsioon, allkiri)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Kui mõni kompositsiooni raajafail on krüptitud, on kõik (RDD 52, jaotis 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompositsioonil on CompositionMetadataAsset (RDD 52, jaotis 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Krüptitud raajafailidel on HMAC-SHA1 terviklusekood (RDD 52, jaotis 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompositsioonil pole MainCaption'it ega ClosedSubtitle'it; subtiitri- ja pealdiserajad on igal rullil ühesugused (RDD 52, jaotis 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Ajastatud tekst järgib RDD 52 jaotisi 7.2 ja 10.4 ning pealdiste puhul ISDCF Doc 9 (keel, algusaeg, kuvamispikkused, pilte, hajutusi ega kattumisi pole)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Heliraajafailidel on Channel Configuration 4, MCA-sildid ilma helivälja rühmade rühmata, siltideta kanalitel 9, 10 ja 16 ning sama paigutus igal rullil (RDD 52, jaotis 10.3)
+	Reference engine messages outside the catalogue rules	Võrdlusmootori teated väljaspool kataloogi reegleid
+	Quick Scan	Kiirkontroll
+	Full Integrity	Täielik terviklus
+	SMPTE Cinema	SMPTE kino
+	Interop Cinema	Interop kino
+	Subtitle & Accessibility	Subtiitrid ja juurdepääsetavus
+	Audio Quality	Heli kvaliteet
+	Delivery Preflight	Enne üleandmist tehtav kontroll
+	The details of a finding are shown in English.	Tähelepaneku üksikasjad kuvatakse inglise keeles.

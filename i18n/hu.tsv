@@ -6647,3 +6647,53 @@ gesture.error	{key} is required	{key} megadása kötelező
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
 	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	A csomagnak egy olvasható eszköztérképe van (ASSETMAP.xml vagy ASSETMAP)
+	The asset map is well-formed and complete	Az eszköztérkép szabályos és teljes
+	Asset map ids are unique	Az eszköztérkép azonosítói egyediek
+	Every chunk path is relative and stays inside the package	Minden darabút (chunk) relatív, és a csomagon belül marad
+	Every chunk file exists and is a regular file	Minden darabfájl létezik, és rendes fájl
+	The asset map declares at least one packing list	Az eszköztérkép legalább egy csomaglistát jelöl
+	Every packing list and composition playlist in the package folder is in the asset map	A csomagmappában lévő minden csomaglista és kompozíciólista szerepel az eszköztérképen
+	Every packing list is well-formed and complete	Minden csomaglista szabályos és teljes
+	Every packing list asset is in the asset map	Minden csomaglistabeli eszköz szerepel az eszköztérképen
+	Every file has the size its packing list declares	Minden fájl akkora, amekkorát a csomaglistája megad
+	Every file has the SHA-1 its packing list declares	Minden fájl SHA-1 értéke egyezik a csomaglistáéval
+	Every composition playlist is well-formed and complete	Minden kompozíciólista szabályos és teljes
+	Every composition playlist is in a packing list	Minden kompozíciólista szerepel egy csomaglistában
+	Every reel asset is in a packing list (or the package is a VF)	Minden tekercs-eszköz szerepel egy csomaglistában (vagy a csomag VF)
+	EntryPoint + Duration fit in IntrinsicDuration	Az EntryPoint + Duration belefér az IntrinsicDuration értékébe
+	The assets of a reel have the same duration and edit rate	Egy tekercs eszközeinek időtartama és szerkesztési rátája azonos
+	Every document is of the profile's standard (SMPTE or Interop)	Minden dokumentum a profil szabványát követi (SMPTE vagy Interop)
+	Track files are valid MXF of the declared kind	A sávfájlok a jelzett fajtájú érvényes MXF-fájlok
+	Picture codestreams follow the DCI JPEG 2000 profiles	A képi kódfolyamok megfelelnek a DCI JPEG 2000 profiljainak
+	Picture size, aspect ratio and frame rate are of a cinema format	A kép mérete, képaránya és képkockasebessége moziformátum
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	A hangsáv-fájlok 24 bites, 48/96 kHz-es PCM-ek, érvényes csatornakiosztással
+	Loudness and peaks are measured and within the profile	A hangosság és a csúcsok mérve vannak, és a profil határain belül vannak
+	Immersive audio track files are valid IAB	A térhatású hangsáv-fájlok érvényes IAB-k
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	A kiegészítő adatsáv-fájlok (ST 429-14) a tekercs-eszköz ütemének és hosszának megfelelő MXF-fájlok; az ismeretlen adattípusokat jelzi, de nem bukik rajtuk
+	Subtitle and caption documents and their fonts are valid	A felirat- és szöveges dokumentumok, valamint betűtípusaik érvényesek
+	The content title follows the ISDCF naming convention	A tartalom címe követi az ISDCF-elnevezési szabályt
+	Signatures of CPL and PKL verify	A CPL és a PKL aláírásai érvényesek
+	The signer certificate chain is valid	Az aláíró tanúsítványlánca érvényes
+	Composition markers are present and in range	A kompozíció jelölői megvannak, és a tartományon belül vannak
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	A kép mérete, képkockasebessége és 2D/3D jellege az RDD 52 1. táblázatának egyik formátuma (Full konténer nélkül)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Minden képkockának van TLM-jelölője (RDD 52, 10.2. szakasz)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	A hangsáv-fájlok mintavételezése 48 kHz (RDD 52, 10.3. szakasz)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	A kompozíció megfelel az RDD 52 8.1–8.5. és 8.7. szakaszának (megjegyzés, szöveges sáv belépési pontja, hash-ek, jelölők, aláírás)
+	The packing list follows RDD 52 section 9 (annotation, signature)	A csomaglista megfelel az RDD 52 9. szakaszának (megjegyzés, aláírás)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Ha egy kompozíció bármelyik sávfájlja titkosított, mind az (RDD 52, 10.1. szakasz)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	A kompozíciónak van CompositionMetadataAsset eleme (RDD 52, 8.6.1. szakasz)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	A titkosított sávfájlok HMAC-SHA1 üzenetintegritási kódot tartalmaznak (RDD 52, 10.1. szakasz)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	A kompozícióban nincs MainCaption vagy ClosedSubtitle; a felirat- és a hallássérülteknek szóló feliratsávok minden tekercsen egyformán vannak (RDD 52, 8.3. szakasz)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	A szöveges sáv megfelel az RDD 52 7.2. és 10.4. szakaszának, a zárt feliratoknál pedig az ISDCF Doc 9-nek (nyelv, kezdési idő, felirathosszak, nincs kép, áttűnés vagy átfedés)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	A hangsáv-fájlok Channel Configuration 4 beállításúak, MCA-címkéik nem tartalmaznak hangtér-csoportok csoportját, a 9., 10. és 16. csatornán nincs címke, és az elrendezés minden tekercsen azonos (RDD 52, 10.3. szakasz)
+	Reference engine messages outside the catalogue rules	A katalógusszabályokon kívüli referenciamotor-üzenetek
+	Quick Scan	Gyors átvizsgálás
+	Full Integrity	Teljes integritás
+	SMPTE Cinema	SMPTE mozi
+	Interop Cinema	Interop mozi
+	Subtitle & Accessibility	Feliratok és akadálymentesség
+	Audio Quality	Hangminőség
+	Delivery Preflight	Átadás előtti ellenőrzés
+	The details of a finding are shown in English.	A megállapítások részletei angolul jelennek meg.

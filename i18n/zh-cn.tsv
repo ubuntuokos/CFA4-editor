@@ -6411,3 +6411,53 @@
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
 	Calibration noise written to {path}.	校准噪声已写入 {path}。
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	软件包有一个可读的资产映射（ASSETMAP.xml 或 ASSETMAP）
+	The asset map is well-formed and complete	资产映射格式正确且完整
+	Asset map ids are unique	资产映射中的 ID 唯一
+	Every chunk path is relative and stays inside the package	每个 chunk 路径都是相对路径，且位于软件包内
+	Every chunk file exists and is a regular file	每个 chunk 文件都存在且为常规文件
+	The asset map declares at least one packing list	资产映射至少声明一个装箱单
+	Every packing list and composition playlist in the package folder is in the asset map	软件包文件夹中的每个装箱单和合成播放列表都在资产映射中
+	Every packing list is well-formed and complete	每个装箱单格式正确且完整
+	Every packing list asset is in the asset map	装箱单中的每个资产都在资产映射中
+	Every file has the size its packing list declares	每个文件的大小与其装箱单声明的一致
+	Every file has the SHA-1 its packing list declares	每个文件的 SHA-1 与其装箱单声明的一致
+	Every composition playlist is well-formed and complete	每个合成播放列表格式正确且完整
+	Every composition playlist is in a packing list	每个合成播放列表都在某个装箱单中
+	Every reel asset is in a packing list (or the package is a VF)	每个卷资产都在某个装箱单中（或软件包是 VF）
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration 位于 IntrinsicDuration 之内
+	The assets of a reel have the same duration and edit rate	同一卷的资产时长和编辑速率相同
+	Every document is of the profile's standard (SMPTE or Interop)	每个文档都符合配置文件的标准（SMPTE 或 Interop）
+	Track files are valid MXF of the declared kind	轨道文件是所声明类型的有效 MXF
+	Picture codestreams follow the DCI JPEG 2000 profiles	图像码流符合 DCI JPEG 2000 配置文件
+	Picture size, aspect ratio and frame rate are of a cinema format	图像尺寸、宽高比和帧率属于影院格式
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	声音轨道文件为 24 位 48/96 kHz PCM，声道布局有效
+	Loudness and peaks are measured and within the profile	响度和峰值已测量，且在配置文件范围内
+	Immersive audio track files are valid IAB	沉浸式音频轨道文件是有效的 IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	辅助数据轨道文件（ST 429-14）是速率和长度与卷资产一致的 MXF；未知数据类型会被报告，但不判为失败
+	Subtitle and caption documents and their fonts are valid	字幕和说明文字文档及其字体有效
+	The content title follows the ISDCF naming convention	内容标题符合 ISDCF 命名规范
+	Signatures of CPL and PKL verify	CPL 和 PKL 的签名验证通过
+	The signer certificate chain is valid	签名者的证书链有效
+	Composition markers are present and in range	合成标记存在且在范围内
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	图像尺寸、帧率和 2D/3D 属于 RDD 52 表 1 中的格式之一（无 Full 容器）
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	每个图像帧都有 TLM 标记（RDD 52，第 10.2 节）
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	声音轨道文件以 48 kHz 采样（RDD 52，第 10.3 节）
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	合成符合 RDD 52 第 8.1 至 8.5 节和第 8.7 节（注释、定时文本入口点、哈希、标记、签名）
+	The packing list follows RDD 52 section 9 (annotation, signature)	装箱单符合 RDD 52 第 9 节（注释、签名）
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	合成中只要有一个轨道文件已加密，则全部加密（RDD 52，第 10.1 节）
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	合成有一个 CompositionMetadataAsset（RDD 52，第 8.6.1 节）
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	加密的轨道文件带有 HMAC-SHA1 消息完整性码（RDD 52，第 10.1 节）
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	合成没有 MainCaption 或 ClosedSubtitle；字幕和隐藏式字幕轨道在每一卷上相同（RDD 52，第 8.3 节）
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	定时文本符合 RDD 52 第 7.2 节和第 10.4 节，隐藏式字幕还须符合 ISDCF Doc 9（语言、开始时间、显示时长，无图像、淡变或重叠）
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	声音轨道文件的 Channel Configuration 为 4，MCA 标签没有声场组的组，声道 9、10 和 16 无标签，且每一卷布局相同（RDD 52，第 10.3 节）
+	Reference engine messages outside the catalogue rules	目录规则之外的参考引擎消息
+	Quick Scan	快速扫描
+	Full Integrity	完整性
+	SMPTE Cinema	SMPTE 影院
+	Interop Cinema	Interop 影院
+	Subtitle & Accessibility	字幕与无障碍
+	Audio Quality	音频质量
+	Delivery Preflight	交付前检查
+	The details of a finding are shown in English.	检查结果的详细信息以英文显示。

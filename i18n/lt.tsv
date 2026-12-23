@@ -6416,3 +6416,53 @@ export.summary	Low	žema
 	Export this LUT as a CLF, cube or 3DL file	Eksportuoti šį LUT kaip CLF, cube arba 3DL failą
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Juostos ribojamas rožinis triukšmas pagal SMPTE ST 2095-1, apie −21,5 dBFS RMS, įrašytas kaip 24 bitų WAV failas.
 	H.266 (VVC)	H.266 (VVC)
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Pakete yra vienas skaitomas išteklių žemėlapis (ASSETMAP.xml arba ASSETMAP)
+	The asset map is well-formed and complete	Išteklių žemėlapis yra tinkamai sudarytas ir išsamus
+	Asset map ids are unique	Išteklių žemėlapio identifikatoriai yra unikalūs
+	Every chunk path is relative and stays inside the package	Kiekvienas chunk kelias yra santykinis ir lieka pakete
+	Every chunk file exists and is a regular file	Kiekvienas chunk failas egzistuoja ir yra paprastas failas
+	The asset map declares at least one packing list	Išteklių žemėlapyje nurodytas bent vienas pakavimo sąrašas
+	Every packing list and composition playlist in the package folder is in the asset map	Kiekvienas paketo aplanko pakavimo sąrašas ir kompozicijos grojaraštis yra išteklių žemėlapyje
+	Every packing list is well-formed and complete	Kiekvienas pakavimo sąrašas yra tinkamai sudarytas ir išsamus
+	Every packing list asset is in the asset map	Kiekvienas pakavimo sąrašo išteklius yra išteklių žemėlapyje
+	Every file has the size its packing list declares	Kiekvieno failo dydis toks, kokį nurodo jo pakavimo sąrašas
+	Every file has the SHA-1 its packing list declares	Kiekvieno failo SHA-1 toks, kokį nurodo jo pakavimo sąrašas
+	Every composition playlist is well-formed and complete	Kiekvienas kompozicijos grojaraštis yra tinkamai sudarytas ir išsamus
+	Every composition playlist is in a packing list	Kiekvienas kompozicijos grojaraštis yra pakavimo sąraše
+	Every reel asset is in a packing list (or the package is a VF)	Kiekvienas ritės išteklius yra pakavimo sąraše (arba paketas yra VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration telpa į IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ritės ištekliai turi tą pačią trukmę ir montažo dažnį
+	Every document is of the profile's standard (SMPTE or Interop)	Kiekvienas dokumentas atitinka profilio standartą (SMPTE arba Interop)
+	Track files are valid MXF of the declared kind	Takelių failai yra tinkami deklaruoto tipo MXF failai
+	Picture codestreams follow the DCI JPEG 2000 profiles	Vaizdo kodo srautai atitinka DCI JPEG 2000 profilius
+	Picture size, aspect ratio and frame rate are of a cinema format	Vaizdo dydis, kraštinių santykis ir kadrų dažnis atitinka kino formatą
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Garso takelių failai yra 24 bitų PCM 48/96 kHz su tinkamu kanalų išdėstymu
+	Loudness and peaks are measured and within the profile	Garsumas ir smailės išmatuoti ir telpa į profilio ribas
+	Immersive audio track files are valid IAB	Imersinio garso takelių failai yra tinkami IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Pagalbinių duomenų takelių failai (ST 429-14) yra MXF failai su ritės ištekliaus dažniu ir ilgiu; nežinomi duomenų tipai pranešami, bet neatmetami
+	Subtitle and caption documents and their fonts are valid	Subtitrų ir antraščių dokumentai bei jų šriftai yra tinkami
+	The content title follows the ISDCF naming convention	Turinio pavadinimas atitinka ISDCF pavadinimų susitarimą
+	Signatures of CPL and PKL verify	CPL ir PKL parašai tinkami
+	The signer certificate chain is valid	Pasirašiusiojo sertifikatų grandinė tinkama
+	Composition markers are present and in range	Kompozicijos žymekliai yra ir patenka į intervalą
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Vaizdo dydis, kadrų dažnis ir 2D/3D atitinka vieną iš RDD 52 1 lentelės formatų (be Full konteinerio)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Kiekvienas vaizdo kadras turi TLM žymeklį (RDD 52, 10.2 skyrius)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Garso takelių failai diskretizuoti 48 kHz dažniu (RDD 52, 10.3 skyrius)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozicija atitinka RDD 52 8.1–8.5 ir 8.7 skyrius (anotacija, laiko tekstų įėjimo taškas, maišos, žymekliai, parašas)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakavimo sąrašas atitinka RDD 52 9 skyrių (anotacija, parašas)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jei bet kuris kompozicijos takelio failas užšifruotas, užšifruoti visi (RDD 52, 10.1 skyrius)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozicija turi CompositionMetadataAsset (RDD 52, 8.6.1 skyrius)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Užšifruoti takelių failai turi HMAC-SHA1 vientisumo kodą (RDD 52, 10.1 skyrius)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozicijoje nėra MainCaption ar ClosedSubtitle; subtitrų ir uždarųjų antraščių takeliai kiekvienoje ritėje vienodi (RDD 52, 8.3 skyrius)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Laiko tekstas atitinka RDD 52 7.2 ir 10.4 skyrius, o uždarųjų antraščių atveju ISDCF Doc 9 (kalba, pradžios laikas, rodymo trukmės, be vaizdų, užtemimų ar sutapimų)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Garso takelių failai turi Channel Configuration 4, MCA žymes be garso lauko grupių grupės, be žymės 9, 10 ir 16 kanaluose ir tą patį išdėstymą kiekvienoje ritėje (RDD 52, 10.3 skyrius)
+	Reference engine messages outside the catalogue rules	Etaloninio variklio pranešimai už katalogo taisyklių ribų
+	Quick Scan	Greitas patikrinimas
+	Full Integrity	Visas vientisumas
+	SMPTE Cinema	SMPTE kinas
+	Interop Cinema	Interop kinas
+	Subtitle & Accessibility	Subtitrai ir prieinamumas
+	Audio Quality	Garso kokybė
+	Delivery Preflight	Patikra prieš pateikimą
+	The details of a finding are shown in English.	Radinio išsami informacija rodoma angliškai.

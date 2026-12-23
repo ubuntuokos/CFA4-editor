@@ -175,6 +175,22 @@ proposes: `modifiesPackage` is always `false`, and the original package is never
 in `crates/dcp-validate/src/repair.rs`; applying a repair to a project or an approved working copy is not
 part of this step.
 
+## Interface language (DCP-28)
+
+The Qt window translates what it can name by a stable English text: its own labels, the **rule titles** (the
+`title` of every rule in `crates/dcp-validate/src/rules.rs`, sent by `dcp.validate.profiles` next to each rule of
+a profile and shown in the Rules tab's **Title** column) and the **profile names**. A text without a catalogue
+entry shows in English; nothing fails. The finding's `message` and `evidence` are built from the checked values,
+and the saved reports (JSON, Markdown, HTML) keep the English text so that they compare across machines and
+languages; the window says so ("The details of a finding are shown in English.").
+
+Every rule title and profile name is a required key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, so all 32
+full catalogues must translate it (`python/tests/test_i18n_complete.py`, owner decisions 2026-12-19 and 2026-12-21).
+`cargo test -p cfa4-dcp-validate` fails when a rule title or profile name is not in that list (a new or reworded rule
+needs its key and its 32 translations in the same PR), and `python/tests/test_dcp_translations.py` checks every literal
+of `panels/dcp_validation.py` in every catalogue. A finding's own `remedy` is passed through `tr()` too, so a remedy
+text added to the engine is translated once it is in the catalogues.
+
 ## Linux packages (DCP-18)
 
 The `.deb`, the Flatpak and the AppImage all ship `cfa4-cli`, the engine that serves `dcp.validate*`,
