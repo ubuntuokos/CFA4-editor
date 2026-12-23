@@ -92,6 +92,7 @@ class StreamCopyDialog(QDialog):
         self.setModal(False)
         self.resize(560, 700)
         self._analysis: dict[str, Any] | None = None
+        self._targets_stale = False  # the track selection changed while a copy was running
         self._plan: dict[str, Any] | None = None
         self._job: int | None = None
         self._timer = QTimer(self)
@@ -349,7 +350,10 @@ class StreamCopyDialog(QDialog):
     def _tracks_changed(self) -> None:
         """The selection changes what each container allows: ask the engine again (targets only)."""
         self._invalidate_plan()
-        if self._analysis is None or self.running():
+        if self._analysis is None:
+            return
+        if self.running():
+            self._targets_stale = True  # asked again when the copy finishes
             return
 
         def got(result: Any, _blob: bytes | None) -> None:
@@ -538,6 +542,9 @@ class StreamCopyDialog(QDialog):
         else:
             self.status.setText(tr("Done"))
         self._refresh_buttons()
+        if self._targets_stale:
+            self._targets_stale = False
+            self._tracks_changed()
 
     def run_verify(self) -> None:
         def got(result: Any, _blob: bytes | None) -> None:

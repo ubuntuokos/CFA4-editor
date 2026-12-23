@@ -159,7 +159,20 @@ fn read_error(e: impl std::fmt::Display) -> CopyError {
 }
 
 /// The tracks to copy (indices into the source), or why the request cannot be copied strictly.
+/// The parser recovers from damage by skipping bytes, which can drop blocks; a bit-exact copy of
+/// such a source (and its validation, which reads the same way) would pass with frames missing.
+fn intact(f: &MkvFile) -> Result<(), CopyError> {
+    match f.warnings.first() {
+        None => Ok(()),
+        Some(w) => Err(CopyError::new(
+            Code::ContainerUnsupported,
+            format!("the source is damaged or not clean ({w}); a bit-exact copy needs an intact file ({} parser warnings)", f.warnings.len()),
+        )),
+    }
+}
+
 fn select(f: &MkvFile, wanted: Option<&[usize]>, webm: bool, skipped: &mut Vec<SkippedTrack>) -> Result<Vec<usize>, CopyError> {
+    intact(f)?;
     let list: Vec<usize> = match wanted {
         Some(w) => {
             let mut seen = std::collections::BTreeSet::new();
@@ -374,6 +387,9 @@ fn write_packet(w: &mut MkvWriter<AtomicOutput>, k: usize, p: &Packet) -> Result
 fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Progress) -> Result<StrictValidation, CopyError> {
     let mut a = Demuxer::new(ReadSeekSource::new(src).map_err(io)?).map_err(read_error)?;
     let mut b = Demuxer::new(ReadSeekSource::new(out).map_err(io)?).map_err(|e| fail(format!("the written output cannot be read back: {e}")))?;
+    if let Some(w) = b.file().warnings.first() {
+        return Err(fail(format!("the output is damaged or not clean: {w}")));
+    }
     if b.file().tracks.len() != tracks.len() {
         return Err(fail(format!("the output has {} tracks, {} were copied", b.file().tracks.len(), tracks.len())));
     }
@@ -392,6 +408,7 @@ fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Pro
             && x.enabled == y.enabled
             && x.default == y.default
             && x.forced == y.forced
+            && y.encodings.is_empty()
             && x.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
                 == y.video.as_ref().map(|v| (v.pixel_width, v.pixel_height, v.flag_interlaced, v.field_order))
             && x.audio == y.audio

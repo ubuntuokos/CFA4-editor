@@ -254,3 +254,26 @@ fn preflight_and_copy_agree_on_what_is_allowed() {
     assert_eq!(matroska_copy_tracks(&src, CopyContainer::WebM, None).unwrap_err().code, CopyErrorCode::ContainerUnsupported);
     assert_eq!(matroska_copy_tracks(&src, CopyContainer::Mp4, None).unwrap_err().code, CopyErrorCode::ContainerUnsupported);
 }
+
+#[test]
+fn a_damaged_source_is_refused_not_copied_with_frames_missing() {
+    let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
+    let d = dir("damaged");
+    let src = d.join("src.mkv");
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
+    // cut the tail off: the parser recovers with a warning and fewer frames
+    let bytes = std::fs::read(&src).unwrap();
+    let cut = d.join("cut.mkv");
+    std::fs::write(&cut, &bytes[..bytes.len() * 2 / 3]).unwrap();
+    let out = d.join("out.mkv");
+    let e = copy(&cut, &out, CopyContainer::Matroska).unwrap_err();
+    assert_eq!(e.code, CopyErrorCode::ContainerUnsupported, "{e}");
+    assert!(e.message.contains("damaged"), "{e}");
+    assert!(!out.exists(), "nothing is published");
+    // the preflight says the same
+    assert!(matroska_copy_tracks(&cut, CopyContainer::Matroska, None).is_err());
+    // an intact copy still passes
+    copy(&src, &out, CopyContainer::Matroska).unwrap();
+}
