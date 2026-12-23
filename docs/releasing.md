@@ -81,6 +81,16 @@ pinned nfpm, builds a real `.deb` from `nfpm.yaml` with the repository's real li
 and Qt GUI files (`scripts/release/deb-contents-check.sh`; only the binaries, FFmpeg and the crate
 notices are stand-ins) and audits it, and runs the AppImage audit on a real squashfs image.
 
+**Shotcut work in the packages (CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 13.4/13.5, CS-2, CS-3, CS-4, CS-6).**
+The SC-1..SC-5.6 code is part of the existing binary and `cfa4_qt`; it adds no data file, catalog
+file, binary or dependency, so the Shotcut row of the content inventory (L-16) is empty. The `.mlt`
+import is a menu action: the packages claim no `.mlt` or `.kdenlive` file type. `verify_cfa4_packages.py`
+fails when a package (`.deb`, AppImage, tarball) carries `melt`, an MLT library, `tests/data/shotcut`
+or `sc5-make-fixtures.sh`, when the `.deb` `Depends`, an `nfpm*.yaml` or any `.desktop`/MIME source
+names `melt`/MLT or a foreign project type, or when a MIME package has a `*.mlt`/`*.kdenlive` glob.
+New interface texts of the Shotcut work (SC-5.5 Import Report window: All, Search, Open in Timeline,
+Close, Import Report) are in `hu.tsv` and `es.tsv` and every other catalog.
+
 **SBOM of both `.deb` packages (CFA4-SECURITY-001 C6).** `cfa4.cdx.json` lists the Rust crates of
 the base package. The separate `cfa4-restricted-extras` package (built on request with
 `package.sh --formats "deb restricted"`) ships its own `cfa4-restricted-extras.cdx.json`

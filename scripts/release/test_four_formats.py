@@ -376,6 +376,47 @@ class FourFormatArtifactTests(unittest.TestCase):
             with self.assertRaisesRegex(audit.AuditError, "AppImage missing usr/share/applications"):
                 audit.verify_appimage(app)
 
+    def test_reject_melt_and_shotcut_material_in_every_format(self):
+        """CS-4, CS-6 (plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 13.5): no melt, no MLT library,
+        no Shotcut fixtures in the package."""
+        for extra in ("bin/melt", "lib/libmlt-7.so.7", "share/mlt/profiles/atsc_1080p_25",
+                      "tests/data/shotcut/single-clip.mlt", "scripts/dev/sc5-make-fixtures.sh"):
+            path = self.dist / self.names[3]
+            self.make_tar(path, extra=(extra,))
+            with self.assertRaisesRegex(audit.AuditError, "MLT/Shotcut test material"):
+                audit.verify_tarball(path, VERSION)
+        self.make_tar(self.dist / self.names[3])
+        audit.verify_tarball(self.dist / self.names[3], VERSION)
+
+    @unittest.skipUnless(HAVE_SQUASHFS, "needs mksquashfs and unsquashfs")
+    def test_reject_melt_in_appimage(self):
+        app = self.dist / self.names[1]
+        self.make_appimage(app, extra=("usr/bin/melt",))
+        with self.assertRaisesRegex(audit.AuditError, "MLT/Shotcut test material"):
+            audit.verify_appimage(app)
+
+    def test_no_foreign_project_file_type_is_claimed(self):
+        """CS-3: the Shotcut/Kdenlive/MLT file types stay theirs; CFA4 imports, never claims."""
+        mime = ('<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">'
+                '<mime-type type="application/x-cfa4"><glob pattern="*.fcproj"/></mime-type>%s</mime-info>')
+        audit.verify_mime_claims(mime % "", ("MimeType=application/x-cfa4;\n",), "test")
+        for glob in ("*.mlt", "*.KDENLIVE"):
+            extra = f'<mime-type type="application/x-x"><glob pattern="{glob}"/></mime-type>'
+            with self.assertRaisesRegex(audit.AuditError, "foreign project file type"):
+                audit.verify_mime_claims(mime % extra, (), "test")
+        with self.assertRaisesRegex(audit.AuditError, "foreign project type"):
+            audit.verify_mime_claims(mime % "", ("MimeType=application/x-cfa4;application/x-kdenlive;\n",), "test")
+        path = self.dist / self.names[3]
+        self.make_tar(path)
+        audit.verify_packaging_sources()
+
+    def test_no_melt_dependency(self):
+        """CS-4: neither depends nor recommends names melt or an MLT library."""
+        audit.verify_no_mlt_dependency("libgstreamer1.0-0, libzstd1 (>= 1.5), python3-pyside6.qtcore", "t")
+        for bad in ("libgstreamer1.0-0, melt", "libmlt-7-0 (>= 7.20)", "foo | mlt-tools", "python3-mlt7"):
+            with self.assertRaisesRegex(audit.AuditError, "melt/MLT"):
+                audit.verify_no_mlt_dependency(bad, "t")
+
     def test_flatpak_manifests_still_bring_the_cli_and_the_catalogs(self):
         audit.verify_flatpak_manifests()
         root = Path(self.tmp.name) / "repo"

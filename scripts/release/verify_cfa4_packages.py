@@ -311,6 +311,61 @@ def verify_flatpak_manifests(root: Path = ROOT) -> None:
         if missing:
             raise AuditError(f"Flatpak manifest {name} no longer has: {missing}")
 
+# CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 13.5 (CS-3, CS-4, CS-6; L-18): the Shotcut `.mlt` import is
+# CFA4's own code. The package carries no `melt` / MLT library, no Shotcut test fixtures and claims no
+# `.mlt` / `.kdenlive` file type: the foreign formats are imported from the menu, never claimed.
+FOREIGN_PROJECT_GLOBS = (".mlt", ".kdenlive")
+FOREIGN_PROJECT_MIME = ("mlt", "kdenlive", "shotcut")
+MLT_DEPENDENCY = re.compile(r"(^|[\s,|(])(melt|libmlt[\w.+-]*|libmelt[\w.+-]*|mlt-[\w.+-]*|python3-mlt[\w.+-]*)([\s,|)(]|$)")
+
+
+def verify_no_mlt_payload(names: set[str], package: str) -> None:
+    """CS-4, CS-6: no `melt` program, MLT library or Shotcut fixture/generator in the package."""
+    found = sorted(name for name in names
+                   if Path(name).name == "melt" or Path(name).name.startswith(("libmlt", "libmelt"))
+                   or "mlt" in Path(name).parts or "tests/data/shotcut" in name
+                   or "sc5-make-fixtures" in name)
+    if found:
+        raise AuditError(f"{package} carries MLT/Shotcut test material that must not ship: {found[:5]}")
+
+
+def verify_mime_claims(mime_xml: str, desktop_texts: tuple[str, ...], package: str) -> None:
+    """CS-3: no `.mlt` / `.kdenlive` glob in the MIME definitions and no foreign project type in a
+    `.desktop` `MimeType` line."""
+    root = ET.fromstring(mime_xml)
+    for glob in root.iter("{http://www.freedesktop.org/standards/shared-mime-info}glob"):
+        pattern = (glob.get("pattern") or "").lower()
+        if pattern.endswith(FOREIGN_PROJECT_GLOBS):
+            raise AuditError(f"{package} MIME package claims a foreign project file type: {pattern}")
+    for text in desktop_texts:
+        for line in text.splitlines():
+            if line.startswith("MimeType="):
+                bad = [t for t in line[len("MimeType="):].split(";") if t and any(k in t.lower() for k in FOREIGN_PROJECT_MIME)]
+                if bad:
+                    raise AuditError(f"{package} .desktop MimeType claims a foreign project type: {bad}")
+
+
+def verify_no_mlt_dependency(depends: str, package: str) -> None:
+    """CS-4: neither `depends` nor `recommends` names `melt` or an MLT library."""
+    if MLT_DEPENDENCY.search(depends):
+        raise AuditError(f"{package} depends on melt/MLT: {depends}")
+
+
+def verify_packaging_sources(root: Path = ROOT) -> None:
+    """CS-3, CS-4 on the packaging sources every format is built from: the MIME file, the
+    `.desktop` entries and the nfpm manifests."""
+    base = root / "packaging/linux"
+    try:
+        mime = (base / f"{APP_ID}.mime.xml").read_text(encoding="utf-8")
+        desktops = tuple(path.read_text(encoding="utf-8") for path in sorted(base.glob("*.desktop")))
+        manifests = [(path.name, path.read_text(encoding="utf-8")) for path in sorted(base.glob("nfpm*.yaml"))]
+    except OSError as exc:
+        raise AuditError(f"packaging source unreadable: {exc}") from exc
+    verify_mime_claims(mime, desktops, "packaging sources")
+    for name, text in manifests:
+        code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+        verify_no_mlt_dependency(code, f"packaging/linux/{name}")
+
 
 def parse_listing(listing: str, strip: str) -> dict[str, int]:
     """Regular files and links of a `dpkg-deb --contents` / `unsquashfs -lls` listing
@@ -366,6 +421,7 @@ def verify_tarball(path: Path, version: str) -> None:
         if missing:
             raise AuditError(f"tarball missing required entries: {sorted(missing)}")
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
+        verify_no_mlt_payload(set(files), "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
@@ -386,6 +442,8 @@ def verify_tarball(path: Path, version: str) -> None:
         if "Name=CFA4" not in desktop or f"Icon={APP_ID}" not in desktop:
             raise AuditError("tar desktop entry lacks CFA4 identity")
         verify_credits_entry(read(CREDITS_ENTRY).decode("utf-8"), "tarball")
+        verify_mime_claims(read(f"share/mime/packages/{APP_ID}.xml").decode("utf-8"),
+                           (desktop, read(CREDITS_ENTRY).decode("utf-8")), "tarball")
         xml = ET.fromstring(read(f"share/metainfo/{APP_ID}.metainfo.xml"))
         if xml.findtext("id") != APP_ID:
             raise AuditError("tar AppStream ID mismatch")
@@ -432,6 +490,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_launcher_is_qt(sizes, "usr/bin", ".deb")
     names = set(sizes)
     verify_ffmpeg(names, FFMPEG_DEB_DIR, ".deb")
+    verify_no_mlt_payload(names, ".deb")
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
@@ -443,6 +502,7 @@ def verify_deb(path: Path, version: str) -> None:
     depends = dpkg("--field", str(path), "Depends")
     if "libgstreamer1.0-0" not in depends:
         raise AuditError(f".deb Depends lacks the system libraries: {depends}")
+    verify_no_mlt_dependency(depends, ".deb")
 
 
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -585,6 +645,7 @@ def verify_appimage(path: Path) -> None:
             raise AuditError(f"AppImage missing {entry}")
     verify_launcher_is_qt(sizes, "usr/bin", "AppImage")
     verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
+    verify_no_mlt_payload(set(sizes), "AppImage")
     verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
     missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
@@ -602,6 +663,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
     verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
     verify_flatpak_manifests()
+    verify_packaging_sources()
     # The restricted extras are built only on request (package.sh --formats "deb restricted"): checked
     # when present, never required.
     restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"
