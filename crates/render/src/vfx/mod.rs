@@ -15,6 +15,7 @@ pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
 pub mod brown_conrady;
+mod catcher;
 mod color;
 pub(crate) mod color_looks;
 mod denoise;
@@ -556,6 +557,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "rounded_crop" => distort::rounded_crop(img, e, cx),
         "mosaic" | "mosaic_legacy" => distort::mosaic(img, e, cx),
         "pixelate" => pixelate::pixelate(img, e, cx),
+        "catcher" => catcher::catcher(img, e, cx),
         "twirl_legacy" => alias(img, "twirl"),
         // Lights & Glows
         "echo_glow" => lights::echo_glow(img, e, cx),

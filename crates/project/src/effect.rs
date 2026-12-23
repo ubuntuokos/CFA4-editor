@@ -327,6 +327,7 @@ pub const CFA4_OWN: &[&str] = &[
     "rack_focus",
     "quick_glitch",
     "kaleidoscope_mirror",
+    "catcher",
 ];
 const VIDEO: &[&str] = &["Video Effects", "Video"];
 const A_AMP: &[&str] = &["Audio Effects", "Amplitude and Compression"];
