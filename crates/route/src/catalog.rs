@@ -125,6 +125,15 @@ pub const CATALOG: &[Entry] = &[
     entry(F::Ai, "burn-vulkan", Planned, &[G], None, "crates/speech, crates/tts", "Burn on Vulkan, any GPU vendor (ADR 0004 phase 2)"),
     entry(F::Ai, "candle-cpu", Done, &[C], None, "crates/speech, crates/tts", "Whisper and Kokoro on candle"),
     entry(F::Compute, "wgpu-compute", Planned, &[G], None, "crates/gpu", "denoise, stabilisation, optical flow in compute shaders"),
+    entry(
+        F::Compute,
+        "ktx2",
+        Done,
+        &[C],
+        None,
+        "crates/texture-ktx (route.rs)",
+        "KTX2 / Basis texture encode, transcode and quality decode in the confined ktx worker; only the texture.* tasks (CFA4-TECH-INTEL-TSNC-001)",
+    ),
     entry(F::Compute, "cpu", Done, &[C], None, "crates/engine, crates/audio-dsp", "CPU implementations"),
 ];
 

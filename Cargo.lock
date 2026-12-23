@@ -3499,7 +3499,9 @@ dependencies = [
 name = "cfa4-texture-ktx"
 version = "0.10.0"
 dependencies = [
+ "cfa4-hap",
  "cfa4-metrics",
+ "cfa4-route",
  "cfa4-texture-backend",
  "cfa4-texture-host",
  "cfa4-texture-model",
