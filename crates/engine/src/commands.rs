@@ -3,6 +3,7 @@
 
 use std::sync::OnceLock;
 
+use cfa4_approval::{Actor, ApprovalStatus as LedgerStatus};
 use cfa4_edit as edit;
 use cfa4_edit::{Edge, TrimMode};
 use cfa4_media::Generator;
@@ -53,7 +54,8 @@ pub fn command_specs() -> &'static [CommandSpec] {
 
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
-/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
+/// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -69,6 +71,8 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "creative.model.acceptLicense",
+    "aiRuntime.acceptLicense",
+    "ai.job.approve",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -1964,6 +1968,65 @@ fn build() -> Vec<CommandSpec> {
             crate::export_tools::pump_queue(s, false);
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
+        // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
+        // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
+        // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
+        // acceptance is a different record and never goes through here. The decision goes into
+        // the `ai.job.approve` audit chain (`Session.ai_job_audit`, `cfa4-audit` rules).
+        cmd!(
+            "ai.job.approve",
+            "Decide on an AI Job Step",
+            [],
+            None,
+            r#"{"id":str,"version":n,"action":"approve|reject|expire","note":str?}"#,
+            always,
+            |s, p| {
+                const C: &str = "ai.job.approve";
+                let id = str_p(p, "id").filter(|v| !v.is_empty()).ok_or_else(|| bad(C, "need `id` (the AI job task id)"))?;
+                let version = u64_p(p, "version")
+                    .and_then(|v| u32::try_from(v).ok())
+                    .filter(|v| *v >= 1)
+                    .ok_or_else(|| bad(C, "need `version` (the step number, 1 or more)"))?;
+                let action = str_p(p, "action").ok_or_else(|| bad(C, "need `action` (approve, reject, expire)"))?;
+                let note = str_p(p, "note").unwrap_or("");
+                let to = match action {
+                    "approve" => LedgerStatus::Approved,
+                    "reject" | "expire" => LedgerStatus::Rejected,
+                    _ => return Err(bad(C, format!("unknown action `{action}`; use approve, reject or expire"))),
+                };
+                let note = if action == "expire" { if note.is_empty() { "expired".to_string() } else { format!("expired: {note}") } } else { note.to_string() };
+                // The status check and the transition are one step: the ledger lock is held across both.
+                let record = {
+                    let mut ledger = s.approvals.lock().unwrap_or_else(|e| e.into_inner());
+                    let current = match ledger.status(id, version) {
+                        Some(status) => status,
+                        None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
+                    };
+                    if current != LedgerStatus::PendingReview {
+                        return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
+                    }
+                    ledger.transition(id, version, to, Actor::User("person".into()), false, false, &note).map_err(|e| bad(C, e.to_string()))?
+                };
+                let mut fields = serde_json::Map::new();
+                fields.insert("task_id".into(), json!(id));
+                fields.insert("step".into(), json!(version));
+                fields.insert("choice".into(), json!(action));
+                fields.insert("decision".into(), json!(record.to.name()));
+                fields.insert("actor".into(), json!("person"));
+                fields.insert("ledger_seq".into(), json!(record.seq));
+                fields.insert("note".into(), json!(record.note));
+                let event = s.ai_job_audit.next("ai.job.approve", fields).map_err(|e| bad(C, e.to_string()))?;
+                Ok(json!({
+                    "id": id,
+                    "version": version,
+                    "action": action,
+                    "status": record.to.name(),
+                    "seq": record.seq,
+                    "note": record.note,
+                    "audit": { "seq": event["seq"], "hash": event["hash"] },
+                }))
+            }
+        ),
         // ACS-5: would a task asked for now start, wait (and why) or not run here? Nothing is reserved.
         query!(
             "tasks.check",
