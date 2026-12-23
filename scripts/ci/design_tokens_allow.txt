@@ -1,0 +1,2 @@
+# CFA4-DESIGN-SYSTEM-001 DS4: files that may still name a colour outside cfa4_qt/design/ (one repo-relative path per line).
+# Shrink-only: a file with no finding must be removed from this list. After DS3 it is empty.
