@@ -5,7 +5,14 @@ use super::*;
 use cfa4_project::{ClipId, ItemId};
 use serde_json::json;
 
-const RATE: i64 = cfa4_tts::SAMPLE_RATE as i64;
+fn wav_rate(path: &str) -> u32 {
+    let b = std::fs::read(path).unwrap();
+    u32::from_le_bytes(b[24..28].try_into().unwrap())
+}
+
+fn seq_rate(s: &Session) -> i64 {
+    i64::from(s.active_sequence().unwrap().settings.sample_rate.max(1))
+}
 
 fn tmp(name: &str) -> String {
     let d = std::env::temp_dir().join(format!("cfa4-tts-{}-{name}", std::process::id()));
@@ -58,7 +65,10 @@ fn create_places_the_narration_at_the_playhead_as_one_undo_step() {
     assert_eq!(c.start, t0);
     // the clip is exactly as long as the speech (sample-exact) and plays it from the start
     let samples = wav_samples(r["path"].as_str().unwrap());
-    assert_eq!(c.duration, Tick::from_units(samples.len() as i64, RATE));
+    let rate = seq_rate(&s);
+    assert_eq!(wav_rate(r["path"].as_str().unwrap()), rate as u32);
+    assert_eq!(r["sampleRate"], rate as u32);
+    assert_eq!(c.duration, Tick::from_units(samples.len() as i64, rate));
     assert_eq!(c.source_in, Tick::ZERO);
     assert_eq!(r["speechDuration"], c.duration.0);
     let n = s.project.narrations.get(&ItemId(r["item"].as_u64().unwrap())).unwrap();
@@ -147,7 +157,7 @@ fn editing_to_longer_speech_keeps_the_clip_length_and_the_whole_speech() {
     assert!(n.speech_duration > c1.duration, "the speech is longer than the clip");
     // the file holds the whole speech, nothing padded
     let samples = wav_samples(e["path"].as_str().unwrap());
-    assert_eq!(Tick::from_units(samples.len() as i64, RATE), n.speech_duration);
+    assert_eq!(Tick::from_units(samples.len() as i64, seq_rate(&s)), n.speech_duration);
     assert_eq!(e["fileDuration"], n.speech_duration.0);
     // the old item and its narration are untouched (other clips of it, undo)
     assert_eq!(s.project.narrations.get(&c0.item).unwrap().text, "Hi.");
@@ -181,9 +191,10 @@ fn editing_to_shorter_speech_pads_the_file_with_exact_silence() {
     let n = s.project.narrations.get(&c1.item).unwrap().clone();
     assert!(n.speech_duration < c1.duration);
     let samples = wav_samples(e["path"].as_str().unwrap());
-    let speech = n.speech_duration.to_units_floor(RATE) as usize;
+    let rate = seq_rate(&s);
+    let speech = n.speech_duration.to_units_floor(rate) as usize;
     // the file covers the clip, and everything after the speech is exactly zero
-    assert!(Tick::from_units(samples.len() as i64, RATE) >= c1.duration);
+    assert!(Tick::from_units(samples.len() as i64, rate) >= c1.duration);
     assert!(samples.len() > speech);
     assert!(samples[speech..].iter().all(|&x| x == 0.0));
     assert!(samples[..speech].iter().any(|&x| x != 0.0));
@@ -377,7 +388,10 @@ fn render_fills_the_cache_that_create_and_preview_use() {
     q["dir"] = json!(dir);
     q["time"] = json!(0);
     let c = s.execute("tts.create", q).unwrap();
-    assert_eq!(c["speechDuration"], Tick::from_units(cached.samples.len() as i64, RATE).0);
+    let placed = wav_samples(c["path"].as_str().unwrap());
+    assert_eq!(c["speechDuration"], Tick::from_units(placed.len() as i64, seq_rate(&s)).0);
+    assert_eq!(wav_rate(c["path"].as_str().unwrap()) as i64, seq_rate(&s));
+    let _ = cached;
     // a failing render reports the error in the job
     let r = s.execute("tts.render", json!({"text": "x", "voice": "kokoro-heart", "wait": true}));
     if let Ok(r) = r {
@@ -401,10 +415,37 @@ fn natural_voices_are_listed_and_explain_what_is_missing() {
         let e = s.execute("tts.create", json!({"text": "Hi.", "voice": "kokoro-heart"})).unwrap_err().to_string();
         assert!(e.contains("download") || e.contains("not available"), "{e}");
     }
+    let refused = s.execute("tts.downloadVoices", json!({"licenseAccepted": true})).unwrap_err().to_string();
+    assert!(refused.starts_with("HUMAN_ONLY_REFUSED"), "{refused}");
+    for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
+        let e = s.execute_human("tts.downloadVoices", p.clone()).unwrap_err().to_string();
+        assert!(e.contains("licenseAccepted"), "{p}: {e}");
+    }
     if !cfg!(feature = "neural-voices") && !v["package"]["installed"].as_bool().unwrap() {
-        let e = s.execute("tts.downloadVoices", json!({})).unwrap_err().to_string();
+        let e = s.execute_human("tts.downloadVoices", json!({"licenseAccepted": true})).unwrap_err().to_string();
         assert!(e.contains("not available in this build"), "{e}");
     }
+}
+
+#[test]
+fn tts_output_is_resampled_to_the_sequence_rate_before_the_mixer() {
+    let mut s = demo();
+    let dir = tmp("rate");
+    let preview = s.execute("tts.preview", json!({"text": "Rate check.", "voice": "basic-male"})).unwrap();
+    assert_eq!(preview["sampleRate"], cfa4_tts::SAMPLE_RATE);
+    let r = s.execute("tts.create", json!({"text": "Rate check.", "voice": "basic-male", "time": 0, "dir": dir})).unwrap();
+    let seq = s.active_sequence().unwrap().settings.sample_rate;
+    assert_eq!(seq, 48_000);
+    assert_eq!(r["sampleRate"], seq);
+    assert_eq!(wav_rate(r["path"].as_str().unwrap()), seq);
+    let samples = wav_samples(r["path"].as_str().unwrap());
+    let preview_n = preview["samples"].as_u64().unwrap() as usize;
+    // 24 kHz → 48 kHz doubles the sample count (linear resampler, ± a few frames)
+    let expect = preview_n.saturating_mul(seq as usize) / cfa4_tts::SAMPLE_RATE as usize;
+    let delta = samples.len().abs_diff(expect);
+    assert!(delta <= 4, "resampled length {} vs {expect} (preview {preview_n})", samples.len());
+    assert!(samples.iter().all(|x| x.is_finite()));
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

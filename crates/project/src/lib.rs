@@ -1426,8 +1426,9 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
-    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides); absent
-    /// when the project has none. Schema v19 (CFA4-OPENUSD-3D-001, U1).
+    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
+    /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
+    /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
     #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
     pub scene3d: scene3d::Scene3d,
     /// CFX expressions (source, hash, parameters); never the approval. Absent when the project has

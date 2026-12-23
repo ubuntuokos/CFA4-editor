@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>cfa4-g1-viewport</title>
+  <style>
+    html, body { margin: 0; background: #14171c; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <script type="module">
+    const report = {
+      three: false,
+      revision: "none",
+      webgl2: false,
+      webgpu: false,
+      renderer: "none",
+      vendor: "none",
+      frames: 0,
+      lastError: "",
+      snapshotOk: false,
+      deltaOk: false,
+      staleRejected: false,
+      yaw: 0.4
+    };
+    window.cfa4G1 = report;
+
+    function probeContexts() {
+      const c = document.createElement("canvas");
+      const gl2 = c.getContext("webgl2");
+      report.webgl2 = !!gl2;
+      if (gl2) {
+        const dbg = gl2.getExtension("WEBGL_debug_renderer_info");
+        report.renderer = dbg ? String(gl2.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl2.getParameter(gl2.RENDERER));
+        report.vendor = dbg ? String(gl2.getParameter(dbg.UNMASKED_VENDOR_WEBGL)) : String(gl2.getParameter(gl2.VENDOR));
+      }
+      report.webgpu = typeof navigator.gpu !== "undefined";
+      report.webgpuAdapter = false;
+    }
+
+    async function probeWebGpu() {
+      if (!navigator.gpu) return;
+      try {
+        const adapter = await navigator.gpu.requestAdapter();
+        report.webgpuAdapter = !!adapter;
+        if (adapter) report.webgpuAdapterInfo = adapter.info ? String(adapter.info.vendor || adapter.info.description || "adapter") : "adapter";
+      } catch (e) {
+        report.webgpuAdapter = false;
+        report.webgpuError = String(e);
+      }
+    }
+
+    async function boot() {
+      probeContexts();
+      await probeWebGpu();
+      try {
+        const THREE = await import("three");
+        report.three = true;
+        report.revision = String(THREE.REVISION);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14171c);
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / Math.max(window.innerHeight, 1), 0.1, 20);
+        camera.position.set(1.6, 1.1, 1.8);
+        camera.lookAt(0, 0, 0);
+        const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        document.body.appendChild(renderer.domElement);
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(1, 1, 1),
+          new THREE.MeshLambertMaterial({ color: 0xd98c40 })
+        );
+        scene.add(mesh);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+        dir.position.set(2, 3, 4);
+        scene.add(dir);
+        let rev = 0;
+        window.cfa4Apply = (msg) => {
+          if (!msg || msg.v !== 1) return { ok: false, error: "unknown protocol version" };
+          if (msg.kind === "capability") return { ok: true, revision: rev, renderer: "three-webgl" };
+          if (msg.kind === "snapshot") {
+            if (typeof msg.yaw === "number") report.yaw = msg.yaw;
+            rev += 1;
+            report.snapshotOk = true;
+            return { ok: true, revision: rev, yaw: report.yaw };
+          }
+          if (msg.kind === "delta") {
+            if (msg.base !== rev) {
+              report.staleRejected = true;
+              return { ok: false, error: "stale revision", revision: rev };
+            }
+            if (typeof msg.yaw === "number") report.yaw = msg.yaw;
+            rev += 1;
+            report.deltaOk = true;
+            return { ok: true, revision: rev, yaw: report.yaw };
+          }
+          return { ok: false, error: "unknown kind" };
+        };
+        function frame() {
+          mesh.rotation.y = report.yaw;
+          renderer.render(scene, camera);
+          report.frames += 1;
+          requestAnimationFrame(frame);
+        }
+        frame();
+      } catch (e) {
+        report.lastError = String(e);
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

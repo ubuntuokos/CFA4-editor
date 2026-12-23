@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# CFA4 own Rust media engine (crates/codecs and the in-process decode path).
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "native.rust-media"
+display_name = "CFA4 native Rust media engine"
+kind = "NativeMedia"
+version = "0.10.0"
+sandbox_profile = "engine"
+fallback_priority = 10
+route_backend_id = "software"
+network = "none"
+
+[[capabilities]]
+id = "video.decode"
+version = 1
+
+[[capabilities]]
+id = "media.open"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+rust_crate = "cfa4-codecs"
+rust_symbol = "cfa4_codecs"
+
+[resource_profile]
+cpu_threads_max = 88
+ram_mib_max = 4096
+gpu = "none"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "crates/codecs"
+source_revision = "workspace"
+build = "in-tree"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

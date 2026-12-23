@@ -24,10 +24,10 @@ pub const MAP_NAME: &str = "cfa4map";
 const SOCKET_DIR: &str = "/var/run/postgresql";
 
 /// Schemas from the plan's map (§4.2). PG-1 creates the roles only; other phases own the DDL.
-const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan"];
+const SCHEMAS: &[&str] = &["backlot", "cfa4_audit", "cfa4_files", "tasks", "ai", "cache", "mi", "registry", "train", "cfa4_store", "plan", "story"];
 
 /// Owners that create objects from this crate's migrations, so they need CREATE on the database.
-const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan"];
+const MIGRATE_SCHEMAS: &[&str] = &["tasks", "ai", "cache", "mi", "cfa4_store", "plan", "story"];
 
 pub struct SetupOptions {
     /// Config home. The file is `<config_dir>/cfa4/db.toml`.

@@ -45,3 +45,31 @@ fn event_canonical(event: &Value) -> Result<Vec<u8>, AuditError> {
     e.as_object_mut().ok_or(AuditError::NotObject)?.remove("hash");
     canonical_bytes(&e)
 }
+
+#[test]
+fn a_full_schema_event_hashes_like_its_json_object() {
+    use cfa4_audit::{ActorKind, AuditEvent, EventId, GENESIS_PREV_HASH, Outcome};
+    use chrono::{TimeZone, Utc};
+
+    let at = Utc.with_ymd_and_hms(2026, 11, 8, 12, 0, 0).single().expect("time");
+    let event = AuditEvent::new(
+        "cfa4-audit",
+        "audit.chain.genesis",
+        ActorKind::System,
+        "cfa4-audit",
+        "audit_chain",
+        "00000000-0000-7000-8000-000000000001",
+        Outcome::Success,
+        at,
+        Some(EventId::parse("00000000-0000-7000-8000-0000000000aa").expect("id")),
+    )
+    .expect("event");
+    let body = event.hashable(1, at, &GENESIS_PREV_HASH).expect("hashable");
+    let from_value = event_hash(&body).expect("hash");
+    let again = event.hashable(1, at, &GENESIS_PREV_HASH).expect("hashable");
+    assert_eq!(from_value, event_hash(&again).expect("hash"));
+    assert_eq!(body["action"], "audit.chain.genesis");
+    assert_eq!(body["schema_ver"], 1);
+    // Same object hashed by python/cfa4_audit/canonical.py (AU-1 contract).
+    assert_eq!(to_hex(&from_value), "05298ab1d2d0da9640dc32b6e1df244a27827a149da55909654154c9089c1175");
+}

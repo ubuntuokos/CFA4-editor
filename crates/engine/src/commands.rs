@@ -65,6 +65,12 @@ pub const HUMAN_ONLY: &[&str] = &[
     "gate.notApplicable",
     "external.approval.decide",
     "external.log",
+    "tts.downloadVoices",
+    "creative.project.approve",
+    "creative.proposal.approve",
+    "creative.skill.makeAvailable",
+    "creative.canvas.applyCritical",
+    "creative.model.acceptLicense",
     "aiRuntime.acceptLicense",
     "ai.job.approve",
 ];
@@ -4170,6 +4176,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
+    v.extend(crate::plan::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
@@ -4239,7 +4246,9 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::variants::commands());
     v.extend(crate::voiceover::commands());
     v.extend(crate::narration::commands());
+    v.extend(crate::spectrogram::commands());
     v.extend(crate::hte::commands());
+    v.extend(crate::creative_workflow::commands());
     v.extend(crate::keyboard::commands());
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());

@@ -1,0 +1,9 @@
+# Required interface strings of CFA4-TECH-ADAPTATION-MASTER-001 §5.1 E1 (Approval Gate).
+# One American-English source string per line. Every key listed here must have an entry in ALL 32
+# full catalogs (i18n/<code>.tsv). Do not reorder or reformat lines (R1.10).
+Apply this edit plan?
+Plan token
+Base revision
+Changes
+No changes
+The project changed; this plan was not applied.

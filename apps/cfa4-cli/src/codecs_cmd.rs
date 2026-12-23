@@ -268,6 +268,7 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "adapters",
     "pkg-validate",
     "texture-backend",
     "texture-model",
@@ -279,6 +280,7 @@ const NOT_CODECS: &[&str] = &[
     "hte",
     "usd-import",
     "media-ops",
+    "media-host",
     "plan-review",
     "vvc",
     "style",
@@ -294,6 +296,7 @@ const NOT_CODECS: &[&str] = &[
     "expr",
     "cfx",
     "audio-dsp",
+    "midi",
     "hrtf",
     "account-client",
     "audit",
@@ -307,6 +310,7 @@ const NOT_CODECS: &[&str] = &[
     "codecs",
     "color",
     "credits",
+    "creative-workflow",
     "dcp",
     "dcp-inspect",
     "dcpomatic",
