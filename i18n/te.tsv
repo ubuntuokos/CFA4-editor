@@ -6409,3 +6409,11 @@ export.summary	Low	తక్కువ
 	Resume	కొనసాగించు
 	{pct} %  Paused	{pct} %  పాజ్ చేయబడింది
 	Batch Shots from Markers…	మార్కర్ల నుండి షాట్ల బ్యాచ్ ఎగుమతి…
+	CLF profile…	CLF ప్రొఫైల్…
+	Check CLF profile	CLF ప్రొఫైల్‌ను తనిఖీ చేయండి
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	SMPTE ST 2136-10 ప్రసార ప్రొఫైల్‌లకు వ్యతిరేకంగా CLF ఫైల్‌ను తనిఖీ చేయండి
+	Broadcast profile	ప్రసార ప్రొఫైల్
+	The profile the file declares	ఫైల్ ప్రకటించిన ప్రొఫైల్
+	{path}: conforms to {profile}	{path}: {profile}కు అనుగుణంగా ఉంది
+	{path}: does not conform to {profile}	{path}: {profile}కు అనుగుణంగా లేదు
+	{path}: names no broadcast profile and does not conform	{path}: ప్రసార ప్రొఫైల్‌ను పేర్కొనలేదు మరియు అనుగుణంగా లేదు

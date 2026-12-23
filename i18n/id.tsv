@@ -6454,3 +6454,11 @@
 	Resume	Lanjutkan
 	{pct} %  Paused	{pct} %  Dijeda
 	Batch Shots from Markers…	Ekspor adegan massal dari penanda…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Periksa profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Periksa berkas CLF terhadap profil siaran SMPTE ST 2136-10
+	Broadcast profile	Profil siaran
+	The profile the file declares	Profil yang dinyatakan berkas
+	{path}: conforms to {profile}	{path}: sesuai dengan {profile}
+	{path}: does not conform to {profile}	{path}: tidak sesuai dengan {profile}
+	{path}: names no broadcast profile and does not conform	{path}: tidak menyebut profil siaran dan tidak sesuai

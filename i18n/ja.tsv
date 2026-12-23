@@ -6422,7 +6422,6 @@
 	Export this LUT as a CLF, cube or 3DL file	この LUT を CLF、cube、または 3DL ファイルとして書き出します
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 に基づく帯域制限ピンクノイズ（約 −21.5 dBFS RMS）を 24 ビット WAV ファイルとして書き出します。
 	H.266 (VVC)	H.266 (VVC)
-	(start of the plan)	(計画の冒頭)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 クレジット
 	Credits Editor	クレジットエディター
@@ -6456,3 +6455,11 @@
 	Resume	再開
 	{pct} %  Paused	{pct} %  一時停止中
 	Batch Shots from Markers…	マーカーからショットを一括書き出し…
+	CLF profile…	CLFプロファイル…
+	Check CLF profile	CLFプロファイルを確認
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLFファイルをSMPTE ST 2136-10の放送プロファイルに照らして確認
+	Broadcast profile	放送プロファイル
+	The profile the file declares	ファイルが宣言しているプロファイル
+	{path}: conforms to {profile}	{path}: {profile} に適合しています
+	{path}: does not conform to {profile}	{path}: {profile} に適合していません
+	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません

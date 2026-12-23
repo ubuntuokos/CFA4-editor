@@ -6448,3 +6448,11 @@ export.summary	Low	χαμηλή
 	Resume	Συνέχεια
 	{pct} %  Paused	{pct} %  Σε παύση
 	Batch Shots from Markers…	Μαζική εξαγωγή πλάνων από δείκτες…
+	CLF profile…	Προφίλ CLF…
+	Check CLF profile	Έλεγχος προφίλ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Έλεγχος αρχείου CLF με τα προφίλ μετάδοσης SMPTE ST 2136-10
+	Broadcast profile	Προφίλ μετάδοσης
+	The profile the file declares	Το προφίλ που δηλώνει το αρχείο
+	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
+	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
+	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται

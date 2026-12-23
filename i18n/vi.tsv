@@ -6413,7 +6413,6 @@ export.summary	Low	thấp
 	Export this LUT as a CLF, cube or 3DL file	Xuất LUT này thành tệp CLF, cube hoặc 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Nhiễu hồng giới hạn băng tần theo SMPTE ST 2095-1, khoảng −21,5 dBFS RMS, ghi thành tệp WAV 24 bit.
 	H.266 (VVC)	H.266 (VVC)
-	(start of the plan)	(phần đầu kế hoạch)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Danh đề
 	Credits Editor	Trình soạn danh đề
@@ -6447,3 +6446,11 @@ export.summary	Low	thấp
 	Resume	Tiếp tục
 	{pct} %  Paused	{pct} %  Đã tạm dừng
 	Batch Shots from Markers…	Xuất hàng loạt cảnh quay từ điểm đánh dấu…
+	CLF profile…	Hồ sơ CLF…
+	Check CLF profile	Kiểm tra hồ sơ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kiểm tra tệp CLF theo các hồ sơ phát sóng SMPTE ST 2136-10
+	Broadcast profile	Hồ sơ phát sóng
+	The profile the file declares	Hồ sơ mà tệp khai báo
+	{path}: conforms to {profile}	{path}: phù hợp với {profile}
+	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
+	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp

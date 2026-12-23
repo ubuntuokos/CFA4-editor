@@ -6413,7 +6413,6 @@ export.summary	Low	niska
 	Export this LUT as a CLF, cube or 3DL file	Eksportuj ten LUT jako plik CLF, cube lub 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Różowy szum o ograniczonym paśmie wg SMPTE ST 2095-1, około −21,5 dBFS RMS, zapisany jako 24-bitowy plik WAV.
 	H.266 (VVC)	H.266 (VVC)
-	Agent	Agent AI
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Napisy końcowe
 	Credits Editor	Edytor napisów końcowych
@@ -6447,3 +6446,11 @@ export.summary	Low	niska
 	Resume	Wznów
 	{pct} %  Paused	{pct} %  Wstrzymano
 	Batch Shots from Markers…	Eksport wsadowy ujęć z markerów…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Sprawdź profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Sprawdź plik CLF względem profili nadawczych SMPTE ST 2136-10
+	Broadcast profile	Profil nadawczy
+	The profile the file declares	Profil zadeklarowany w pliku
+	{path}: conforms to {profile}	{path}: spełnia wymagania profilu {profile}
+	{path}: does not conform to {profile}	{path}: nie spełnia wymagań profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nie wskazuje profilu nadawczego i nie spełnia wymagań

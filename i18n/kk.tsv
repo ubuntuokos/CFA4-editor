@@ -6448,3 +6448,11 @@ export.summary	Low	төмен
 	Resume	Жалғастыру
 	{pct} %  Paused	{pct} %  Кідіртілді
 	Batch Shots from Markers…	Маркерлерден кадрларды топтап экспорттау…
+	CLF profile…	CLF профилі…
+	Check CLF profile	CLF профилін тексеру
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF файлын SMPTE ST 2136-10 хабар тарату профильдері бойынша тексеру
+	Broadcast profile	Хабар тарату профилі
+	The profile the file declares	Файлда жарияланған профиль
+	{path}: conforms to {profile}	{path}: {profile} профиліне сәйкес
+	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
+	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес

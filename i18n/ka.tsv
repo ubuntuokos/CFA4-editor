@@ -6449,3 +6449,11 @@ export.summary	Low	დაბალი
 	Resume	გაგრძელება
 	{pct} %  Paused	{pct} %  პაუზაზეა
 	Batch Shots from Markers…	კადრების ჯგუფური ექსპორტი მარკერებიდან…
+	CLF profile…	CLF პროფილი…
+	Check CLF profile	CLF პროფილის შემოწმება
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF ფაილის შემოწმება SMPTE ST 2136-10 სამაუწყებლო პროფილების მიხედვით
+	Broadcast profile	სამაუწყებლო პროფილი
+	The profile the file declares	ფაილში გამოცხადებული პროფილი
+	{path}: conforms to {profile}	{path}: შეესაბამება {profile}-ს
+	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
+	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება

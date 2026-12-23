@@ -6414,8 +6414,6 @@ export.summary	Low	düşük
 	Export this LUT as a CLF, cube or 3DL file	Bu LUT’u CLF, cube veya 3DL dosyası olarak dışa aktar
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1’e göre bant sınırlı pembe gürültü, yaklaşık −21,5 dBFS RMS, 24 bit WAV dosyası olarak yazılır.
 	H.266 (VVC)	H.266 (VVC)
-	Agent	Ajan
-	(start of the plan)	(planın başı)
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Jenerik
 	Credits Editor	Jenerik düzenleyici
@@ -6449,3 +6447,11 @@ export.summary	Low	düşük
 	Resume	Sürdür
 	{pct} %  Paused	{pct} %  Duraklatıldı
 	Batch Shots from Markers…	İşaretçilerden çekimleri toplu dışa aktar…
+	CLF profile…	CLF profili…
+	Check CLF profile	CLF profilini denetle
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Bir CLF dosyasını SMPTE ST 2136-10 yayın profillerine göre denetle
+	Broadcast profile	Yayın profili
+	The profile the file declares	Dosyanın bildirdiği profil
+	{path}: conforms to {profile}	{path}: {profile} profiline uygun
+	{path}: does not conform to {profile}	{path}: {profile} profiline uygun değil
+	{path}: names no broadcast profile and does not conform	{path}: yayın profili belirtmiyor ve uygun değil

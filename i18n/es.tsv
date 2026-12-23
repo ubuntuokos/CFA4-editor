@@ -6456,7 +6456,6 @@
 	Video Editor	Editor de vídeo
 	Linux video editor under development	Editor de vídeo para Linux en desarrollo
 	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 es un editor de vídeo nativo en desarrollo para Ubuntu 26.04 en sistemas AMD64. Ofrece una interfaz de edición con línea de tiempo, importación y exportación local de medios y herramientas para trabajar con imagen y sonido. La aplicación se desarrolla de forma independiente de su proyecto de origen, y esta versión de desarrollo aún no está aprobada para su publicación general.
-	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Abre un archivo o una plantilla de créditos de CFA4 en el espacio de trabajo de créditos del editor CFA4 Qt
 	CLF profile…	Perfil CLF…
 	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Comprobar un archivo CLF con los perfiles de emisión SMPTE ST 2136-10
 	Check CLF profile	Comprobar perfil CLF

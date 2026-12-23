@@ -6429,3 +6429,11 @@
 	Resume	Продовжити
 	{pct} %  Paused	{pct} %  Призупинено
 	Batch Shots from Markers…	Пакетний експорт кадрів за маркерами…
+	CLF profile…	Профіль CLF…
+	Check CLF profile	Перевірити профіль CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Перевірити файл CLF за мовленнєвими профілями SMPTE ST 2136-10
+	Broadcast profile	Мовленнєвий профіль
+	The profile the file declares	Профіль, заявлений у файлі
+	{path}: conforms to {profile}	{path}: відповідає {profile}
+	{path}: does not conform to {profile}	{path}: не відповідає {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не вказує мовленнєвий профіль і не відповідає

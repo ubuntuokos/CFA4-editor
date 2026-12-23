@@ -6415,7 +6415,6 @@ export.summary	Low	matala
 	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
 	H.266 (VVC)	H.266 (VVC)
-	Agent	Agentti
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Tekijätiedot
 	Credits Editor	Tekijätietojen muokkain
@@ -6449,3 +6448,11 @@ export.summary	Low	matala
 	Resume	Jatka
 	{pct} %  Paused	{pct} %  Keskeytetty
 	Batch Shots from Markers…	Kuvien erävienti merkeistä…
+	CLF profile…	CLF-profiili…
+	Check CLF profile	Tarkista CLF-profiili
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Tarkista CLF-tiedosto SMPTE ST 2136-10 -lähetysprofiileja vasten
+	Broadcast profile	Lähetysprofiili
+	The profile the file declares	Tiedoston ilmoittama profiili
+	{path}: conforms to {profile}	{path}: täyttää profiilin {profile}
+	{path}: does not conform to {profile}	{path}: ei täytä profiilia {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ei nimeä lähetysprofiilia eikä täytä vaatimuksia

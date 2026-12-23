@@ -6416,7 +6416,6 @@ export.summary	Low	žema
 	Export this LUT as a CLF, cube or 3DL file	Eksportuoti šį LUT kaip CLF, cube arba 3DL failą
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Juostos ribojamas rožinis triukšmas pagal SMPTE ST 2095-1, apie −21,5 dBFS RMS, įrašytas kaip 24 bitų WAV failas.
 	H.266 (VVC)	H.266 (VVC)
-	Agent	Agentas
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 Titrai
 	Credits Editor	Titrų rengyklė
@@ -6450,3 +6449,11 @@ export.summary	Low	žema
 	Resume	Tęsti
 	{pct} %  Paused	{pct} %  Pristabdyta
 	Batch Shots from Markers…	Kadrų paketinis eksportas iš žymeklių…
+	CLF profile…	CLF profilis…
+	Check CLF profile	Tikrinti CLF profilį
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Patikrinti CLF failą pagal SMPTE ST 2136-10 transliavimo profilius
+	Broadcast profile	Transliavimo profilis
+	The profile the file declares	Faile deklaruotas profilis
+	{path}: conforms to {profile}	{path}: atitinka {profile}
+	{path}: does not conform to {profile}	{path}: neatitinka {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nenurodo transliavimo profilio ir neatitinka
