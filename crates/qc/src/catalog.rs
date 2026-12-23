@@ -46,6 +46,11 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("probe.audio", "input", "Audio sample rate, channel count and layout"),
     findings("probe.timecode", "input", "Timecode track present, start timecode and a continuous counter"),
     findings("probe.consistency", "input", "Missing or contradicting critical metadata"),
+    // 4.1 format requirements of a `cfa4-qc-profile/2` target
+    findings("probe.container", "input", "Container against the profile's allowed containers"),
+    findings("probe.videoFormat", "input", "Video codec, size, bit depth, chroma subsampling and alpha against the profile"),
+    findings("probe.colorTarget", "input", "Colour primaries, transfer, matrix and range against the profile"),
+    findings("probe.audioFormat", "input", "Audio codec, sample rate, bit depth and channels against the profile"),
     // 4.2 integrity after render
     findings("integrity.decode", "integrity", "Full decode of every stream"),
     value("integrity.frameCount", "integrity", "Frame count minus the render plan's", "frames"),
