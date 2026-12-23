@@ -66,6 +66,9 @@ pub struct Colour {
     /// Maximum frame-average light level (cd/m²).
     pub max_fall: Option<u64>,
     pub mastering: Option<MasteringMetadata>,
+    /// The parser could not read this element completely: a damaged child header, or partial
+    /// mastering metadata (absent fields read as 0.0). A lossless copy refuses such a source.
+    pub lossy: bool,
 }
 
 impl Colour {
@@ -196,6 +199,9 @@ pub struct Sample {
     /// is not laced. In WebM this is the alpha layer of a VP8/VP9 track with `AlphaMode` 1: a
     /// second, independently coded stream whose luma plane is the frame's alpha.
     pub addition: Option<(u64, u32)>,
+    /// The block has a `BlockAdditions` element of any ID (also when laced), which `addition`
+    /// does not keep: a copy that drops it loses data.
+    pub has_additions: bool,
 }
 
 /// A Matroska track (`TrackEntry`) plus, once indexed, its sample table.
