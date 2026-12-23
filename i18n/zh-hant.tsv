@@ -6560,3 +6560,4 @@ export.summary	Low	低
 	{path}: does not conform to {profile}	{path}：不符合 {profile}
 	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合
 	Rolling Shutter Repair	捲簾快門修復
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，並提供有效的 MainSoundConfiguration（RDD 52 第 8.6 節，ST 429-16）

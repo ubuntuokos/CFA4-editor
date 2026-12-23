@@ -6795,3 +6795,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
 	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
 	Batch Shots from Markers…	Shotok kötegelt exportja markerekből…
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megnevezi a DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 értéket, és érvényes MainSoundConfiguration-t ad meg (RDD 52, 8.6. szakasz, ST 429-16)

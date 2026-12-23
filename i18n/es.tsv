@@ -6568,3 +6568,4 @@
 	{path}: names no broadcast profile and does not conform	{path}: no indica ningún perfil de emisión y no cumple
 	Batch Shots from Markers…	Exportar tomas por lotes desde marcadores…
 	Rolling Shutter Repair	Reparación del obturador rodante
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	El CompositionMetadataAsset indica el DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 y da una MainSoundConfiguration válida (RDD 52, sección 8.6, ST 429-16)

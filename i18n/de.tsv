@@ -6568,3 +6568,4 @@
 	{path}: does not conform to {profile}	{path}: entspricht nicht {profile}
 	{path}: names no broadcast profile and does not conform	{path}: nennt kein Sendeprofil und entspricht nicht
 	Rolling Shutter Repair	Rolling-Shutter-Korrektur
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Das CompositionMetadataAsset nennt das DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 und enthält eine gültige MainSoundConfiguration (RDD 52, Abschnitt 8.6, ST 429-16)

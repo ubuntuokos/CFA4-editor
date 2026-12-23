@@ -6563,3 +6563,4 @@ export.summary	Low	χαμηλή
 	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
 	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
 	Rolling Shutter Repair	Διόρθωση rolling shutter
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset αναφέρει το DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 και δίνει έγκυρη MainSoundConfiguration (RDD 52, ενότητα 8.6, ST 429-16)
