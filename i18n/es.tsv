@@ -698,6 +698,13 @@
 	{n} clip(s): {names}	{n} clip(s): {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clip(s) seleccionado(s); el clip de la pista de referencia no se mueve.
 	Synchronize Point	Punto de sincronización
+	Shadow/Reflection Catcher	Receptor de sombras y reflejos
+	Unshadowed Brightness (0 = brightest surface)	Brillo sin sombra (0 = superficie más brillante)
+	Shadow Threshold	Umbral de sombra
+	Shadow Density	Densidad de la sombra
+	Reflectivity	Reflectividad
+	Add Reflection To Plate	Añadir el reflejo a la toma
+	Reflection	Reflejo
 	Ignore Hours	Ignorar horas
 	first marker	primer marcador
 	Offset Audio by:	Desplazar el audio:
