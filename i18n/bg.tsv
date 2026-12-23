@@ -6563,6 +6563,70 @@ export.summary	Low	ниско
 	{path}: conforms to {profile}	{path}: съответства на {profile}
 	{path}: does not conform to {profile}	{path}: не съответства на {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Бърз дублаж
+	Lower the original voice	Заглушаване на оригиналния глас
+	Mute the original voice	Изключване на оригиналния глас
+	Keep the original voice	Запазване на оригиналния глас
+	The transcript's language	Езикът на транскрипцията
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	За превод е нужен модел за превод; няма инсталиран, затова дублажът остава на езика на транскрипцията
+	Dubbing…	Дублиране…
+	Dubbed: {count} sentences ({language})	Дублирано: {count} изречения ({language})
+	{count} sentences dubbed	{count} изречения са дублирани
+	{count} too long: shorten them with Fit to Clip	{count} са твърде дълги: съкратете ги с „Напасване към клипа“
+	Transcribe the clip first: Captions ▸ Make Captions	Първо транскрибирайте клипа: Субтитри ▸ Създаване на субтитри
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Пакетът има една четима карта на ресурсите (ASSETMAP.xml или ASSETMAP)
+	The asset map is well-formed and complete	Картата на ресурсите е правилно оформена и пълна
+	Asset map ids are unique	Идентификаторите в картата на ресурсите са уникални
+	Every chunk path is relative and stays inside the package	Всеки път на chunk е относителен и остава в пакета
+	Every chunk file exists and is a regular file	Всеки chunk файл съществува и е обикновен файл
+	The asset map declares at least one packing list	Картата на ресурсите декларира поне един опаковъчен списък
+	Every packing list and composition playlist in the package folder is in the asset map	Всеки опаковъчен списък и всеки плейлист на композиция в папката на пакета е в картата на ресурсите
+	Every packing list is well-formed and complete	Всеки опаковъчен списък е правилно оформен и пълен
+	Every packing list asset is in the asset map	Всеки ресурс от опаковъчен списък е в картата на ресурсите
+	Every file has the size its packing list declares	Всеки файл има размера, деклариран от опаковъчния му списък
+	Every file has the SHA-1 its packing list declares	Всеки файл има SHA-1, деклариран от опаковъчния му списък
+	Every composition playlist is well-formed and complete	Всеки плейлист на композиция е правилно оформен и пълен
+	Every composition playlist is in a packing list	Всеки плейлист на композиция е в опаковъчен списък
+	Every reel asset is in a packing list (or the package is a VF)	Всеки ресурс на ролка е в опаковъчен списък (или пакетът е VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration се побират в IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ресурсите на ролката имат еднаква продължителност и честота на монтаж
+	Every document is of the profile's standard (SMPTE or Interop)	Всеки документ е по стандарта на профила (SMPTE или Interop)
+	Track files are valid MXF of the declared kind	Файловете на пътеките са валидни MXF от декларирания вид
+	Picture codestreams follow the DCI JPEG 2000 profiles	Кодовите потоци на изображението следват профилите DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Размерът на изображението, съотношението на страните и кадровата честота са на кинематографичен формат
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Файловете на звуковите пътеки са 24-битов PCM 48/96 kHz с валидно разположение на каналите
+	Loudness and peaks are measured and within the profile	Гръмкостта и пиковете са измерени и в границите на профила
+	Immersive audio track files are valid IAB	Файловете на пътеките с обемен звук са валидни IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Файловете на пътеките с помощни данни (ST 429-14) са MXF с честотата и дължината на ресурса на ролката; непознатите типове данни се съобщават, но не се отхвърлят
+	Subtitle and caption documents and their fonts are valid	Документите за субтитри и надписи и техните шрифтове са валидни
+	The content title follows the ISDCF naming convention	Заглавието на съдържанието следва конвенцията за имена ISDCF
+	Signatures of CPL and PKL verify	Подписите на CPL и PKL са верни
+	The signer certificate chain is valid	Веригата от сертификати на подписващия е валидна
+	Composition markers are present and in range	Маркерите на композицията са налични и в диапазона
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Размерът на изображението, кадровата честота и 2D/3D са един от форматите в таблица 1 на RDD 52 (без Full контейнер)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Всеки кадър на изображението има TLM маркер (RDD 52, раздел 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Файловете на звуковите пътеки са дискретизирани на 48 kHz (RDD 52, раздел 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композицията следва раздели 8.1 до 8.5 и 8.7 на RDD 52 (анотация, входна точка на времевия текст, хешове, маркери, подпис)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Опаковъчният списък следва раздел 9 на RDD 52 (анотация, подпис)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Ако някой файл на пътека в композиция е шифрован, всички са (RDD 52, раздел 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композицията има CompositionMetadataAsset (RDD 52, раздел 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Шифрованите файлове на пътеки носят код за цялост HMAC-SHA1 (RDD 52, раздел 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Композицията няма MainCaption или ClosedSubtitle; пътеките за субтитри и скрити надписи са еднакви на всяка ролка (RDD 52, раздел 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Времевият текст следва раздели 7.2 и 10.4 на RDD 52, а за скритите надписи ISDCF Doc 9 (език, начално време, продължителности на показване, без изображения, затъмнявания или припокриване)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Файловете на звуковите пътеки имат Channel Configuration 4, MCA етикети без група от групи на звуковото поле, без етикет на канали 9, 10 и 16 и еднакво разположение на всяка ролка (RDD 52, раздел 10.3)
+	Reference engine messages outside the catalogue rules	Съобщения на еталонния модул извън правилата на каталога
+	Quick Scan	Бърза проверка
+	Full Integrity	Пълна цялост
+	SMPTE Cinema	Кино SMPTE
+	Interop Cinema	Кино Interop
+	Subtitle & Accessibility	Субтитри и достъпност
+	Audio Quality	Качество на звука
+	Delivery Preflight	Проверка преди доставка
+	The details of a finding are shown in English.	Подробностите за констатация се показват на английски.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Всяка стойност на Language е правилно изградена езикова маркировка (RFC 5646)
 	Rolling Shutter Repair	Корекция на rolling shutter
 	Light Wrap	Светлинна обвивка
 	Wrap Width	Ширина на обвивката

@@ -223,7 +223,7 @@ graph LR
 | `cfa4-engine/color.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo` |
 | `cfa4-engine/color.rs` | `cfa4-project` | `ClipId`, `DnxConventions`, `MAX_LUT_TEXT_BYTES`, `MAX_PIXEL_ASPECT`, `MediaRef`, `Param`, `TrackItem`, `checked_par` |
-| `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
+| `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `colorman`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
 | `cfa4-engine/color.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/commands.rs` | `cfa4-color` | `WorkingSpace`, `parse_hex`, `to_hex` |
 | `cfa4-engine/commands.rs` | `cfa4-export` | `frame_span` |
@@ -376,6 +376,7 @@ graph LR
 | `cfa4-engine/opatom.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/panels.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/panels.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind`, `find` |
+| `cfa4-engine/panels.rs` | `cfa4-render` | `colorman` |
 | `cfa4-engine/panels.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/paste_media.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/paste_media.rs` | `cfa4-time` | `Tick` |
@@ -412,6 +413,7 @@ graph LR
 | `cfa4-engine/project_manager.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/project_panel.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/project_panel.rs` | `cfa4-project` | `Bin`, `MediaClip` |
+| `cfa4-engine/project_panel.rs` | `cfa4-render` | `colorman` |
 | `cfa4-engine/project_panel.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/project_tools.rs` | `cfa4-export` | `Format`, `available` |
 | `cfa4-engine/project_tools.rs` | `cfa4-media` | `MediaInfo`, `MediaKind`, `is_importable` |
@@ -425,7 +427,10 @@ graph LR
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
 | `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign`, `CaptionTrack` |
+| `cfa4-engine/quick_clip_captions.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/quick_clip_dub.rs` | `cfa4-project` | `ItemId`, `essential` |
+| `cfa4-engine/quick_clip_dub.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-project` | `ClipId`, `Sequence` |
 | `cfa4-engine/quick_clip_fit.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -785,8 +790,8 @@ graph LR
 | `cfa4-render/color_match.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/colorman.rs` | `cfa4-color` | `ColorInfo`, `ColorPipeline`, `HdrMetadata`, `pq_inverse_eotf` |
 | `cfa4-render/colorman.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
-| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators` |
-| `cfa4-render/colorman.rs` | `cfa4-project` | `ItemId`, `ItemKind` |
+| `cfa4-render/colorman.rs` | `cfa4-media` | `Generator`, `MediaSource`, `generators`, `still` |
+| `cfa4-render/colorman.rs` | `cfa4-project` | `Interpretation`, `ItemId`, `ItemKind`, `MediaClip` |
 | `cfa4-render/colorman.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/effects.rs` | `cfa4-color` | `GradeSpace`, `Matrix`, `WorkingSpace`, `hsl_to_rgb`, `rgb_to_ycbcr`, `srgb_to_linear` |
 | `cfa4-render/effects.rs` | `cfa4-geom` | `Affine` |
@@ -1025,7 +1030,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 872 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 873 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 

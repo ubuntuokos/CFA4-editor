@@ -6562,6 +6562,70 @@ export.summary	Low	nizak
 	{path}: conforms to {profile}	{path}: odgovara profilu {profile}
 	{path}: does not conform to {profile}	{path}: ne odgovara profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ne navodi emisioni profil i ne odgovara
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Brza sinhronizacija
+	Lower the original voice	Utišaj izvorni glas
+	Mute the original voice	Isključi izvorni glas
+	Keep the original voice	Zadrži izvorni glas
+	The transcript's language	Jezik transkripta
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Za prevod je potreban model za prevođenje; nijedan nije instaliran, pa sinhronizacija ostaje na jeziku transkripta
+	Dubbing…	Sinhronizacija…
+	Dubbed: {count} sentences ({language})	Sinhronizovano: {count} rečenica ({language})
+	{count} sentences dubbed	Sinhronizovano rečenica: {count}
+	{count} too long: shorten them with Fit to Clip	{count} predugo: skratite ih pomoću „Prilagodi klipu”
+	Transcribe the clip first: Captions ▸ Make Captions	Prvo transkribujte klip: Titlovi ▸ Napravi titlove
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paket ima jednu čitljivu mapu resursa (ASSETMAP.xml ili ASSETMAP)
+	The asset map is well-formed and complete	Mapa resursa je ispravno oblikovana i potpuna
+	Asset map ids are unique	Identifikatori u mapi resursa su jedinstveni
+	Every chunk path is relative and stays inside the package	Svaka putanja chunk-a je relativna i ostaje unutar paketa
+	Every chunk file exists and is a regular file	Svaka chunk datoteka postoji i obična je datoteka
+	The asset map declares at least one packing list	Mapa resursa navodi bar jednu listu pakovanja
+	Every packing list and composition playlist in the package folder is in the asset map	Svaka lista pakovanja i svaka plejlista kompozicije u fascikli paketa nalazi se u mapi resursa
+	Every packing list is well-formed and complete	Svaka lista pakovanja je ispravno oblikovana i potpuna
+	Every packing list asset is in the asset map	Svaki resurs iz liste pakovanja nalazi se u mapi resursa
+	Every file has the size its packing list declares	Svaka datoteka ima veličinu koju navodi njena lista pakovanja
+	Every file has the SHA-1 its packing list declares	Svaka datoteka ima SHA-1 koji navodi njena lista pakovanja
+	Every composition playlist is well-formed and complete	Svaka plejlista kompozicije je ispravno oblikovana i potpuna
+	Every composition playlist is in a packing list	Svaka plejlista kompozicije nalazi se u listi pakovanja
+	Every reel asset is in a packing list (or the package is a VF)	Svaki resurs koluta nalazi se u listi pakovanja (ili je paket VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration staju u IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Resursi koluta imaju isto trajanje i frekvenciju montaže
+	Every document is of the profile's standard (SMPTE or Interop)	Svaki dokument odgovara standardu profila (SMPTE ili Interop)
+	Track files are valid MXF of the declared kind	Datoteke staza su ispravne MXF datoteke deklarisane vrste
+	Picture codestreams follow the DCI JPEG 2000 profiles	Tokovi koda slike prate DCI JPEG 2000 profile
+	Picture size, aspect ratio and frame rate are of a cinema format	Veličina slike, odnos stranica i brzina kadrova odgovaraju bioskopskom formatu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Datoteke zvučnih staza su 24-bitni PCM 48/96 kHz sa ispravnim rasporedom kanala
+	Loudness and peaks are measured and within the profile	Jačina zvuka i vrhovi su izmereni i u okviru profila
+	Immersive audio track files are valid IAB	Datoteke staza imerzivnog zvuka su ispravni IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Datoteke staza pomoćnih podataka (ST 429-14) su MXF datoteke sa brzinom i dužinom resursa koluta; nepoznate vrste podataka se prijavljuju, ali ne odbacuju
+	Subtitle and caption documents and their fonts are valid	Dokumenti titlova i opisa i njihovi fontovi su ispravni
+	The content title follows the ISDCF naming convention	Naslov sadržaja prati ISDCF konvenciju imenovanja
+	Signatures of CPL and PKL verify	Potpisi CPL-a i PKL-a su ispravni
+	The signer certificate chain is valid	Lanac sertifikata potpisnika je ispravan
+	Composition markers are present and in range	Oznake kompozicije postoje i u okviru su opsega
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Veličina slike, brzina kadrova i 2D/3D odgovaraju jednom od formata iz tabele 1 RDD 52 (bez Full kontejnera)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Svaki kadar slike ima TLM oznaku (RDD 52, odeljak 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Datoteke zvučnih staza su uzorkovane na 48 kHz (RDD 52, odeljak 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozicija prati odeljke 8.1 do 8.5 i 8.7 RDD 52 (beleška, ulazna tačka vremenskog teksta, heševi, oznake, potpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Lista pakovanja prati odeljak 9 RDD 52 (beleška, potpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Ako je bilo koja datoteka staze kompozicije šifrovana, sve su (RDD 52, odeljak 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozicija ima CompositionMetadataAsset (RDD 52, odeljak 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Šifrovane datoteke staza nose HMAC-SHA1 kod celovitosti (RDD 52, odeljak 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozicija nema MainCaption ni ClosedSubtitle; staze titlova i skrivenih titlova iste su na svakom koluti (RDD 52, odeljak 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Vremenski tekst prati odeljke 7.2 i 10.4 RDD 52, a za skrivene titlove ISDCF Doc 9 (jezik, početno vreme, trajanja prikaza, bez slika, utamnjenja ili preklapanja)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Datoteke zvučnih staza imaju Channel Configuration 4, MCA oznake bez grupe grupa zvučnog polja, bez oznake na kanalima 9, 10 i 16 i isti raspored na svakom koluti (RDD 52, odeljak 10.3)
+	Reference engine messages outside the catalogue rules	Poruke referentnog mehanizma van pravila kataloga
+	Quick Scan	Brza provera
+	Full Integrity	Potpuna celovitost
+	SMPTE Cinema	SMPTE bioskop
+	Interop Cinema	Interop bioskop
+	Subtitle & Accessibility	Titlovi i pristupačnost
+	Audio Quality	Kvalitet zvuka
+	Delivery Preflight	Provera pre isporuke
+	The details of a finding are shown in English.	Detalji nalaza prikazuju se na engleskom.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Svaka vrednost Language je ispravno sastavljena oznaka jezika (RFC 5646)
 	Rolling Shutter Repair	Ispravka rolling shutter efekta
 	Light Wrap	Svetlosni omotač
 	Wrap Width	Širina omotača

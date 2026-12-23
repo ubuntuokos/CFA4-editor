@@ -6562,6 +6562,70 @@ export.summary	Low	lav
 	{path}: conforms to {profile}	{path}: overholder {profile}
 	{path}: does not conform to {profile}	{path}: overholder ikke {profile}
 	{path}: names no broadcast profile and does not conform	{path}: angiver ingen udsendelsesprofil og overholder ikke
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Hurtig eftersynkronisering
+	Lower the original voice	Skru ned for den originale stemme
+	Mute the original voice	Slå den originale stemme fra
+	Keep the original voice	Behold den originale stemme
+	The transcript's language	Transskriptionens sprog
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Oversættelse kræver en oversættelsesmodel; der er ingen installeret, så eftersynkroniseringen forbliver på transskriptionens sprog
+	Dubbing…	Eftersynkroniserer…
+	Dubbed: {count} sentences ({language})	Eftersynkroniseret: {count} sætninger ({language})
+	{count} sentences dubbed	{count} sætninger eftersynkroniseret
+	{count} too long: shorten them with Fit to Clip	{count} for lange: forkort dem med Tilpas til klip
+	Transcribe the clip first: Captions ▸ Make Captions	Transskriber først klippet: Undertekster ▸ Lav undertekster
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Pakken har ét læsbart aktivkort (ASSETMAP.xml eller ASSETMAP)
+	The asset map is well-formed and complete	Aktivkortet er velformet og komplet
+	Asset map ids are unique	Id'erne i aktivkortet er entydige
+	Every chunk path is relative and stays inside the package	Hver chunk-sti er relativ og bliver inden for pakken
+	Every chunk file exists and is a regular file	Hver chunk-fil findes og er en almindelig fil
+	The asset map declares at least one packing list	Aktivkortet angiver mindst én pakkeliste
+	Every packing list and composition playlist in the package folder is in the asset map	Hver pakkeliste og kompositionsafspilningsliste i pakkemappen står i aktivkortet
+	Every packing list is well-formed and complete	Hver pakkeliste er velformet og komplet
+	Every packing list asset is in the asset map	Hvert aktiv i en pakkeliste står i aktivkortet
+	Every file has the size its packing list declares	Hver fil har den størrelse, som dens pakkeliste angiver
+	Every file has the SHA-1 its packing list declares	Hver fil har den SHA-1, som dens pakkeliste angiver
+	Every composition playlist is well-formed and complete	Hver kompositionsafspilningsliste er velformet og komplet
+	Every composition playlist is in a packing list	Hver kompositionsafspilningsliste står i en pakkeliste
+	Every reel asset is in a packing list (or the package is a VF)	Hvert rulleaktiv står i en pakkeliste (eller pakken er en VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration er inden for IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Aktiverne i en rulle har samme varighed og redigeringshastighed
+	Every document is of the profile's standard (SMPTE or Interop)	Hvert dokument følger profilens standard (SMPTE eller Interop)
+	Track files are valid MXF of the declared kind	Sporfiler er gyldige MXF-filer af den angivne slags
+	Picture codestreams follow the DCI JPEG 2000 profiles	Billedkodestrømme følger DCI's JPEG 2000-profiler
+	Picture size, aspect ratio and frame rate are of a cinema format	Billedstørrelse, billedformat og billedfrekvens svarer til et biografformat
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Lydsporfiler er 24-bit PCM med 48/96 kHz og et gyldigt kanallayout
+	Loudness and peaks are measured and within the profile	Lydstyrke og toppe er målt og inden for profilen
+	Immersive audio track files are valid IAB	Sporfiler til immersiv lyd er gyldig IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Sporfiler til hjælpedata (ST 429-14) er MXF-filer med rulleaktivets hastighed og længde; ukendte datatyper rapporteres, men underkendes ikke
+	Subtitle and caption documents and their fonts are valid	Undertekst- og tekstningsdokumenter og deres skrifttyper er gyldige
+	The content title follows the ISDCF naming convention	Indholdstitlen følger ISDCF's navnekonvention
+	Signatures of CPL and PKL verify	Signaturerne på CPL og PKL er gyldige
+	The signer certificate chain is valid	Underskriverens certifikatkæde er gyldig
+	Composition markers are present and in range	Kompositionsmarkører findes og er inden for området
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Billedstørrelse, billedfrekvens og 2D/3D svarer til et af formaterne i RDD 52 tabel 1 (ingen Full-container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Hvert billedeframe har en TLM-markør (RDD 52, afsnit 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Lydsporfiler er samplet ved 48 kHz (RDD 52, afsnit 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompositionen følger RDD 52 afsnit 8.1 til 8.5 og 8.7 (annotering, indgangspunkt for tidsstyret tekst, hashes, markører, signatur)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakkelisten følger RDD 52 afsnit 9 (annotering, signatur)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Hvis en sporfil i en komposition er krypteret, er alle det (RDD 52, afsnit 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompositionen har et CompositionMetadataAsset (RDD 52, afsnit 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Krypterede sporfiler har integritetskoden HMAC-SHA1 (RDD 52, afsnit 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompositionen har hverken MainCaption eller ClosedSubtitle; undertekst- og tekstningsspor er ens på hver rulle (RDD 52, afsnit 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Tidsstyret tekst følger RDD 52 afsnit 7.2 og 10.4 og for tekstning ISDCF Doc 9 (sprog, starttid, visningslængder, ingen billeder, overtoninger eller overlap)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Lydsporfiler har Channel Configuration 4, MCA-etiketter uden gruppe af lydfeltgrupper, ingen etiket på kanal 9, 10 og 16 og samme layout på hver rulle (RDD 52, afsnit 10.3)
+	Reference engine messages outside the catalogue rules	Meddelelser fra referencemotoren uden for katalogreglerne
+	Quick Scan	Hurtigtjek
+	Full Integrity	Fuld integritet
+	SMPTE Cinema	SMPTE-biograf
+	Interop Cinema	Interop-biograf
+	Subtitle & Accessibility	Undertekster og tilgængelighed
+	Audio Quality	Lydkvalitet
+	Delivery Preflight	Kontrol før levering
+	The details of a finding are shown in English.	Detaljerne i et fund vises på engelsk.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Hver Language-værdi er et velformet sprogmærke (RFC 5646)
 	Rolling Shutter Repair	Rolling shutter-reparation
 	Light Wrap	Lysomslutning
 	Wrap Width	Omslutningsbredde

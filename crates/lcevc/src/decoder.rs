@@ -145,6 +145,26 @@ fn upscale(src: &Plane, mode: Scaling, kernel: [u16; 4], pa: bool) -> Plane {
     }
 }
 
+/// S-filter (LCEVCdec `sharpen_scalar.c`): `c + ((strength * (4c - left - right - top - bottom)
+/// + 2^15) >> 16)` on the luma plane, clamped; the outermost rows and columns stay as they are.
+fn sharpen(plane: &mut [u16], width: usize, height: usize, strength: i64, max: i64) {
+    if width < 3 || height < 3 || plane.len() < width * height {
+        return;
+    }
+    let src = plane.to_vec();
+    let at = |x: usize, y: usize| i64::from(src.get(y * width + x).copied().unwrap_or(0));
+    for y in 1..height - 1 {
+        for x in 1..width - 1 {
+            let c = at(x, y);
+            let weight = (c << 2) - (at(x - 1, y) + at(x + 1, y) + at(x, y - 1) + at(x, y + 1));
+            let coeff = (strength * weight + (1 << 15)) >> 16;
+            if let Some(p) = plane.get_mut(y * width + x) {
+                *p = (c + coeff).clamp(0, max) as u16;
+            }
+        }
+    }
+}
+
 impl Decoder {
     pub fn new() -> Self {
         Self::default()
@@ -252,6 +272,11 @@ impl Decoder {
                 cur.data.iter().map(|&a| from_internal(i32::from(a), g.enhanced_depth)).collect()
             };
             out_planes.push(out);
+        }
+        if frame.sharpen > 0
+            && let Some(luma) = out_planes.first_mut()
+        {
+            sharpen(luma, g.width as usize, g.height as usize, i64::from(frame.sharpen), (1i64 << g.enhanced_depth) - 1);
         }
         Ok(Self::output(g, out_planes, frame.field))
     }

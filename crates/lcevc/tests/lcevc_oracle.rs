@@ -440,6 +440,10 @@ fn synth(seed: u64) -> Stream {
             ed.extend_from_slice(c);
         }
         block(&mut au, 3, &ed);
+        if rng.chance(1, 3) {
+            // additional info block: S-filter (type 23), sharpen_type 0..2 and strength 0..31
+            block(&mut au, 5, &[23, ((rng.below(3) as u8) << 5) | rng.below(32) as u8]);
+        }
         nals.push(nal(&au, idr));
     }
     Stream { nals, fields, base: (bw, bh), out: (w, h), chroma, base_depth: 8 + 2 * u32::from(base_code), enh_depth: 8 + 2 * u32::from(enh_code) }

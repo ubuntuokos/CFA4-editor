@@ -36,6 +36,7 @@ from .. import theme
 from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 # (command id, label) of the four audio types, egui's order
 TYPES = (("dialogue", N_("Dialogue")), ("music", N_("Music")), ("sfx", N_("SFX")), ("ambience", N_("Ambience")))
@@ -83,9 +84,9 @@ BUILTIN_NAMES = (
     N_("Stone Church"),
     N_("Open Air"),
 )
-SWITCH_OFF = QColor(0x55, 0x55, 0x55)
-TRACK = QColor(0x6E, 0x6E, 0x6E)
-KNOB = QColor(0xB0, 0xB0, 0xB0)
+SWITCH_OFF = QColor(CP.SOUND_SWITCH_OFF)
+TRACK = QColor(CP.SOUND_TRACK)
+KNOB = QColor(CP.SOUND_KNOB)
 
 
 def snake(part: str) -> str:
@@ -173,7 +174,7 @@ class Switch(QWidget):
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(t.c("accent") if self.isEnabled() else SWITCH_OFF)
             p.drawRoundedRect(r, rad, rad)
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawEllipse(QPointF(r.right() - rad, r.center().y()), rad - 3, rad - 3)
         else:
             p.setPen(QPen(SWITCH_OFF if self.isEnabled() else t.c("separator"), 1.5))

@@ -33,9 +33,12 @@ Field (interlaced) pictures: `picture_type_bit_flag` and `field_type_bit_flag` a
 decoded as a picture of its own size and `Decoded::field` says which field it is; interleaving the
 two fields is the caller's job (LCEVCdec does the same).
 
+S-filter (sharpening, additional info type 23): the luma plane of the output is sharpened with
+LCEVCdec's integer Laplacian filter. As in LCEVCdec the setting only takes effect when the same
+access unit carries a sequence, global, SEI or HDR block.
+
 Not supported (the picture comes out as the upscaled base): tiled enhancement, dithering,
-S-filter (sharpening), and the `lvc1` track / TS `stream_type` 0x36 carriages (detected, the base
-plays).
+and the `lvc1` track / TS `stream_type` 0x36 carriages (detected, the base plays).
 
 ## Licence and patents
 
@@ -69,7 +72,7 @@ stream reports the enhanced size and its label gains ` + LCEVC`. The other carri
   messages in one SEI, emulation prevention, extraction, damaged-input fuzzing of the decoder.
 - `tests/lcevc_oracle.rs`: a generator writes random LCEVC streams over random base pictures
   (every chroma format, plane mode, transform, scaling mode and kernel, both entropy codings,
-  temporal signalling, deblocking, all quantisation-matrix modes, user data, field pictures, 8 / 10 bits) and
+  temporal signalling, deblocking, all quantisation-matrix modes, user data, field pictures, S-filter, 8 / 10 bits) and
   the output must equal LCEVCdec 4.3.1's bit for bit. The oracle (`lcevc_oracle`, built by
   `scripts/ci/install-lcevc-oracle.sh` from LCEVCdec with the driver in `tests/oracle/`) runs
   with SIMD and dithering off; the test skips without `CFA4_LCEVC_ORACLE`.

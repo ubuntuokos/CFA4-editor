@@ -6562,6 +6562,70 @@ export.summary	Low	χαμηλή
 	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
 	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
 	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Γρήγορη μεταγλώττιση
+	Lower the original voice	Χαμήλωμα της αρχικής φωνής
+	Mute the original voice	Σίγαση της αρχικής φωνής
+	Keep the original voice	Διατήρηση της αρχικής φωνής
+	The transcript's language	Η γλώσσα της απομαγνητοφώνησης
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Η μετάφραση χρειάζεται μοντέλο μετάφρασης· δεν είναι εγκατεστημένο κανένα, οπότε η μεταγλώττιση μένει στη γλώσσα της απομαγνητοφώνησης
+	Dubbing…	Μεταγλώττιση…
+	Dubbed: {count} sentences ({language})	Μεταγλωττίστηκαν: {count} προτάσεις ({language})
+	{count} sentences dubbed	{count} προτάσεις μεταγλωττίστηκαν
+	{count} too long: shorten them with Fit to Clip	{count} πολύ μεγάλες: συντομέψτε τες με «Προσαρμογή στο κλιπ»
+	Transcribe the clip first: Captions ▸ Make Captions	Απομαγνητοφωνήστε πρώτα το κλιπ: Υπότιτλοι ▸ Δημιουργία υποτίτλων
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Το πακέτο έχει έναν αναγνώσιμο χάρτη πόρων (ASSETMAP.xml ή ASSETMAP)
+	The asset map is well-formed and complete	Ο χάρτης πόρων είναι σωστά δομημένος και πλήρης
+	Asset map ids are unique	Τα αναγνωριστικά του χάρτη πόρων είναι μοναδικά
+	Every chunk path is relative and stays inside the package	Κάθε διαδρομή chunk είναι σχετική και παραμένει μέσα στο πακέτο
+	Every chunk file exists and is a regular file	Κάθε αρχείο chunk υπάρχει και είναι κανονικό αρχείο
+	The asset map declares at least one packing list	Ο χάρτης πόρων δηλώνει τουλάχιστον μία λίστα συσκευασίας
+	Every packing list and composition playlist in the package folder is in the asset map	Κάθε λίστα συσκευασίας και κάθε λίστα αναπαραγωγής σύνθεσης στον φάκελο του πακέτου υπάρχει στον χάρτη πόρων
+	Every packing list is well-formed and complete	Κάθε λίστα συσκευασίας είναι σωστά δομημένη και πλήρης
+	Every packing list asset is in the asset map	Κάθε πόρος μιας λίστας συσκευασίας υπάρχει στον χάρτη πόρων
+	Every file has the size its packing list declares	Κάθε αρχείο έχει το μέγεθος που δηλώνει η λίστα συσκευασίας του
+	Every file has the SHA-1 its packing list declares	Κάθε αρχείο έχει το SHA-1 που δηλώνει η λίστα συσκευασίας του
+	Every composition playlist is well-formed and complete	Κάθε λίστα αναπαραγωγής σύνθεσης είναι σωστά δομημένη και πλήρης
+	Every composition playlist is in a packing list	Κάθε λίστα αναπαραγωγής σύνθεσης υπάρχει σε λίστα συσκευασίας
+	Every reel asset is in a packing list (or the package is a VF)	Κάθε πόρος κυλίνδρου υπάρχει σε λίστα συσκευασίας (ή το πακέτο είναι VF)
+	EntryPoint + Duration fit in IntrinsicDuration	Τα EntryPoint + Duration χωρούν στο IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Οι πόροι ενός κυλίνδρου έχουν την ίδια διάρκεια και ρυθμό μοντάζ
+	Every document is of the profile's standard (SMPTE or Interop)	Κάθε έγγραφο ακολουθεί το πρότυπο του προφίλ (SMPTE ή Interop)
+	Track files are valid MXF of the declared kind	Τα αρχεία τροχιάς είναι έγκυρα MXF του δηλωμένου είδους
+	Picture codestreams follow the DCI JPEG 2000 profiles	Οι ροές κώδικα εικόνας ακολουθούν τα προφίλ DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Το μέγεθος εικόνας, ο λόγος διαστάσεων και ο ρυθμός καρέ είναι κινηματογραφικού φορμά
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Τα αρχεία τροχιάς ήχου είναι PCM 24 bit 48/96 kHz με έγκυρη διάταξη καναλιών
+	Loudness and peaks are measured and within the profile	Η ένταση και οι κορυφές έχουν μετρηθεί και είναι εντός του προφίλ
+	Immersive audio track files are valid IAB	Τα αρχεία τροχιάς εμβυθιστικού ήχου είναι έγκυρα IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Τα αρχεία τροχιάς βοηθητικών δεδομένων (ST 429-14) είναι MXF με τον ρυθμό και το μήκος του πόρου κυλίνδρου· οι άγνωστοι τύποι δεδομένων αναφέρονται, δεν απορρίπτονται
+	Subtitle and caption documents and their fonts are valid	Τα έγγραφα υποτίτλων και λεζαντών και οι γραμματοσειρές τους είναι έγκυρα
+	The content title follows the ISDCF naming convention	Ο τίτλος του περιεχομένου ακολουθεί τη σύμβαση ονοματοδοσίας ISDCF
+	Signatures of CPL and PKL verify	Οι υπογραφές των CPL και PKL είναι έγκυρες
+	The signer certificate chain is valid	Η αλυσίδα πιστοποιητικών του υπογράφοντος είναι έγκυρη
+	Composition markers are present and in range	Οι δείκτες της σύνθεσης υπάρχουν και είναι εντός εύρους
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Το μέγεθος εικόνας, ο ρυθμός καρέ και το 2D/3D ανήκουν σε μία από τις μορφές του πίνακα 1 του RDD 52 (χωρίς Full container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Κάθε καρέ εικόνας έχει δείκτη TLM (RDD 52, ενότητα 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Τα αρχεία τροχιάς ήχου δειγματοληπτούνται στα 48 kHz (RDD 52, ενότητα 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Η σύνθεση ακολουθεί τις ενότητες 8.1 έως 8.5 και 8.7 του RDD 52 (σχολιασμός, σημείο εισόδου χρονισμένου κειμένου, κατακερματισμοί, δείκτες, υπογραφή)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Η λίστα συσκευασίας ακολουθεί την ενότητα 9 του RDD 52 (σχολιασμός, υπογραφή)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Αν κάποιο αρχείο τροχιάς μιας σύνθεσης είναι κρυπτογραφημένο, είναι όλα (RDD 52, ενότητα 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Η σύνθεση έχει CompositionMetadataAsset (RDD 52, ενότητα 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Τα κρυπτογραφημένα αρχεία τροχιάς φέρουν τον κώδικα ακεραιότητας HMAC-SHA1 (RDD 52, ενότητα 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Η σύνθεση δεν έχει MainCaption ή ClosedSubtitle· οι τροχιές υποτίτλων και λεζαντών είναι ίδιες σε κάθε κύλινδρο (RDD 52, ενότητα 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Το χρονισμένο κείμενο ακολουθεί τις ενότητες 7.2 και 10.4 του RDD 52 και, για λεζάντες, το ISDCF Doc 9 (γλώσσα, ώρα έναρξης, διάρκειες εμφάνισης, χωρίς εικόνες, σβησίματα ή επικαλύψεις)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Τα αρχεία τροχιάς ήχου έχουν Channel Configuration 4, ετικέτες MCA χωρίς ομάδα ομάδων ηχητικού πεδίου, καμία ετικέτα στα κανάλια 9, 10 και 16 και την ίδια διάταξη σε κάθε κύλινδρο (RDD 52, ενότητα 10.3)
+	Reference engine messages outside the catalogue rules	Μηνύματα της μηχανής αναφοράς εκτός των κανόνων του καταλόγου
+	Quick Scan	Γρήγορη σάρωση
+	Full Integrity	Πλήρης ακεραιότητα
+	SMPTE Cinema	Κινηματογράφος SMPTE
+	Interop Cinema	Κινηματογράφος Interop
+	Subtitle & Accessibility	Υπότιτλοι και προσβασιμότητα
+	Audio Quality	Ποιότητα ήχου
+	Delivery Preflight	Έλεγχος πριν την παράδοση
+	The details of a finding are shown in English.	Οι λεπτομέρειες ενός ευρήματος εμφανίζονται στα αγγλικά.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Κάθε τιμή Language είναι σωστά διαμορφωμένη ετικέτα γλώσσας (RFC 5646)
 	Rolling Shutter Repair	Διόρθωση rolling shutter
 	Light Wrap	Περιτύλιγμα φωτός
 	Wrap Width	Πλάτος περιτυλίγματος

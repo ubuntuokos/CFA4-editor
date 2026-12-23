@@ -21,7 +21,7 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtGui import QColor, QImage, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -44,6 +44,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 MATCH = [
     ("fileName", N_("File Name")),
@@ -53,7 +54,7 @@ MATCH = [
     ("mediaStart", N_("Media Start")),
     ("metadata", N_("Frame Size / Rate")),
 ]
-WARN = "color: #e08a6a;"
+WARN = f"color: {CP.ERROR_SALMON};"
 DEFAULT_PROXY_PRESET = "prores_proxy_quarter"
 
 
@@ -236,7 +237,7 @@ class LinkMediaDialog(_Dialog):
         self.preview.setObjectName("linkMedia.preview")
         self.preview.setFixedSize(192, 108)
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.preview.setStyleSheet("background: rgb(12, 12, 12); color: gray;")
+        self.preview.setStyleSheet(f"background: {CP.PREVIEW_PLACEHOLDER_BG}; color: {CP.GREY_LABEL_FALLBACK};")
         found.addWidget(self.preview)
         self.lay.addLayout(found)
         self.lay.addWidget(self.message)
@@ -276,7 +277,7 @@ class LinkMediaDialog(_Dialog):
             for col, text in enumerate((_str(r.get("name")), _str(r.get("fileName")), _str(r.get("path")), status)):
                 cell = QTableWidgetItem(text)
                 if col == 3:
-                    cell.setForeground(Qt.GlobalColor.red)
+                    cell.setForeground(QColor(CP.PURE_RED))
                 self.table.setItem(k, col, cell)
         self.row = min(self.row, n - 1)
         self.table.selectRow(self.row)
@@ -306,7 +307,7 @@ class LinkMediaDialog(_Dialog):
         for k, (path, ok, same, probs) in enumerate(found):
             it = QListWidgetItem(f"{candidate_mark(ok, same)}  {path}")
             it.setData(Qt.ItemDataRole.UserRole, f"linkMedia.candidate.{k}")
-            it.setForeground(Qt.GlobalColor.green if ok else Qt.GlobalColor.darkYellow)
+            it.setForeground(QColor(CP.PURE_GREEN if ok else CP.DARK_YELLOW))
             if probs:
                 it.setToolTip(probs)
             self.list.addItem(it)

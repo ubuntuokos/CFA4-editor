@@ -128,6 +128,8 @@ pub(crate) struct Frame {
     pub(crate) deblock_enabled: bool,
     /// `Some` when the picture is one field of an interlaced frame (`picture_type_bit_flag`).
     pub(crate) field: Option<FieldType>,
+    /// S-filter strength for this picture's luma plane (`f32ToU16` of the strength, 0 = off).
+    pub(crate) sharpen: u16,
     pub(crate) dequant_offset: i32,
     pub(crate) dequant_offset_const: bool,
     pub(crate) loq_enabled: [bool; 2],
@@ -142,6 +144,10 @@ pub(crate) struct Persistent {
     pub(crate) qm: [[u8; 16]; 2],
     pub(crate) qm_set: bool,
     pub(crate) dither_enabled: bool,
+    /// S-filter strength of the latest global configuration (`f32ToU16` of the signalled
+    /// strength, 0 = off). As in LCEVCdec an S-filter block only counts when the same access unit
+    /// also carries a sequence, global, SEI or HDR block; otherwise it is ignored.
+    pub(crate) sharpen: u16,
 }
 
 const RESOLUTIONS: [(u32, u32); 51] = [
@@ -520,7 +526,8 @@ fn parse_encoded_data(r: &mut Bytes<'_>, g: &Global, f: &mut Frame) -> Result<()
 /// Parses all blocks of one unencapsulated access unit. A new global configuration replaces
 /// `global`.
 pub(crate) fn parse(data: &[u8], idr: bool, seq: &mut Sequence, global: &mut Option<Global>, persistent: &mut Persistent) -> Result<Frame, Error> {
-    let mut frame = Frame { idr, ..Frame::default() };
+    let mut frame = Frame { idr, sharpen: persistent.sharpen, ..Frame::default() };
+    let mut modified = false;
     let mut r = Bytes::new(data);
     while r.remaining() > 0 {
         let head = r.u8()?;
@@ -535,8 +542,12 @@ pub(crate) fn parse(data: &[u8], idr: bool, seq: &mut Sequence, global: &mut Opt
         }
         let start = r.pos();
         match kind {
-            0 => parse_sequence(&mut r, seq)?,
+            0 => {
+                modified = true;
+                parse_sequence(&mut r, seq)?
+            }
             1 => {
+                modified = true;
                 *global = None;
                 *global = Some(parse_global(&mut r, seq)?);
             }
@@ -549,6 +560,7 @@ pub(crate) fn parse(data: &[u8], idr: bool, seq: &mut Sequence, global: &mut Opt
                 parse_encoded_data(&mut r, g, &mut frame)?;
             }
             4 => return Err(Error::Unsupported("LCEVC tiles")),
+            5 => parse_additional_info(&mut r, size, &mut frame, &mut modified)?,
             _ => {
                 r.skip(size)?;
             }
@@ -557,5 +569,33 @@ pub(crate) fn parse(data: &[u8], idr: bool, seq: &mut Sequence, global: &mut Opt
             return Err(Error::Invalid("block size mismatch"));
         }
     }
+    // LCEVCdec decodes a picture with the latest stored global configuration, which a block
+    // outside a sequence / global / SEI / HDR access unit does not update.
+    if modified {
+        persistent.sharpen = frame.sharpen;
+    }
+    frame.sharpen = persistent.sharpen;
     Ok(frame)
+}
+
+/// `parseBlockAdditionalInfo`: only the S-filter payload matters here. SEI and HDR payloads
+/// count as global configuration changes (LCEVCdec stores the configuration after them).
+fn parse_additional_info(r: &mut Bytes<'_>, size: usize, f: &mut Frame, modified: &mut bool) -> Result<(), Error> {
+    if size == 0 {
+        return Err(Error::Invalid("additional info block size"));
+    }
+    match r.u8()? {
+        23 => {
+            let b = r.u8()?;
+            // sharpen_type (3 bits) 0 = off; sharpen_strength (5 bits): (s + 1) / 100
+            f.sharpen = if b >> 5 == 0 { 0 } else { ((f32::from(b & 0x1F) + 1.0) * 0.01f32 * 65535.0f32) as u16 };
+        }
+        t => {
+            if t == 0 || t == 25 {
+                *modified = true;
+            }
+            r.skip(size - 1)?;
+        }
+    }
+    Ok(())
 }

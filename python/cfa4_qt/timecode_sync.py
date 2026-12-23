@@ -12,6 +12,7 @@ from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QLabel, QWidget
 
 from .i18n import N_, tr
+from .design import content_panels as CP
 
 STATE_TEXT = {
     "noSignal": N_("No signal"),
@@ -149,4 +150,4 @@ class TimecodeSyncLink(QObject):
         self.label.setVisible(bool(text))
         self.label.setText(text)
         self.label.setToolTip(tip)
-        self.label.setStyleSheet("color: #e5534b;" if error else "")
+        self.label.setStyleSheet(f"color: {CP.ERROR_RED_TIMECODE};" if error else "")

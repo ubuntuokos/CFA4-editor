@@ -6560,6 +6560,70 @@ export.summary	Low	nízká
 	{path}: conforms to {profile}	{path}: vyhovuje profilu {profile}
 	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Rychlý dabing
+	Lower the original voice	Ztlumit původní hlas
+	Mute the original voice	Vypnout původní hlas
+	Keep the original voice	Ponechat původní hlas
+	The transcript's language	Jazyk přepisu
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Překlad vyžaduje překladový model; žádný není nainstalován, proto dabing zůstane v jazyce přepisu
+	Dubbing…	Dabování…
+	Dubbed: {count} sentences ({language})	Nadabováno: {count} vět ({language})
+	{count} sentences dubbed	Nadabováno vět: {count}
+	{count} too long: shorten them with Fit to Clip	{count} příliš dlouhé: zkraťte je pomocí „Přizpůsobit klipu“
+	Transcribe the clip first: Captions ▸ Make Captions	Nejprve klip přepište: Titulky ▸ Vytvořit titulky
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Balíček má jednu čitelnou mapu zdrojů (ASSETMAP.xml nebo ASSETMAP)
+	The asset map is well-formed and complete	Mapa zdrojů je správně utvořená a úplná
+	Asset map ids are unique	Identifikátory v mapě zdrojů jsou jedinečné
+	Every chunk path is relative and stays inside the package	Každá cesta chunku je relativní a zůstává uvnitř balíčku
+	Every chunk file exists and is a regular file	Každý soubor chunku existuje a je běžným souborem
+	The asset map declares at least one packing list	Mapa zdrojů uvádí alespoň jeden balicí seznam
+	Every packing list and composition playlist in the package folder is in the asset map	Každý balicí seznam a každý playlist kompozice ve složce balíčku je v mapě zdrojů
+	Every packing list is well-formed and complete	Každý balicí seznam je správně utvořený a úplný
+	Every packing list asset is in the asset map	Každý zdroj z balicího seznamu je v mapě zdrojů
+	Every file has the size its packing list declares	Každý soubor má velikost uvedenou v jeho balicím seznamu
+	Every file has the SHA-1 its packing list declares	Každý soubor má SHA-1 uvedený v jeho balicím seznamu
+	Every composition playlist is well-formed and complete	Každý playlist kompozice je správně utvořený a úplný
+	Every composition playlist is in a packing list	Každý playlist kompozice je v balicím seznamu
+	Every reel asset is in a packing list (or the package is a VF)	Každý zdroj kotouče je v balicím seznamu (nebo je balíček VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration se vejdou do IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Zdroje kotouče mají stejnou délku a střihovou frekvenci
+	Every document is of the profile's standard (SMPTE or Interop)	Každý dokument odpovídá standardu profilu (SMPTE nebo Interop)
+	Track files are valid MXF of the declared kind	Soubory stop jsou platné soubory MXF deklarovaného druhu
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kódové toky obrazu odpovídají profilům DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Velikost obrazu, poměr stran a snímková frekvence odpovídají kinematografickému formátu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Soubory zvukových stop jsou 24bitové PCM 48/96 kHz s platným rozložením kanálů
+	Loudness and peaks are measured and within the profile	Hlasitost a špičky jsou změřeny a leží v mezích profilu
+	Immersive audio track files are valid IAB	Soubory stop pohlcujícího zvuku jsou platné IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Soubory stop pomocných dat (ST 429-14) jsou soubory MXF s frekvencí a délkou zdroje kotouče; neznámé typy dat se hlásí, ale nejsou chybou
+	Subtitle and caption documents and their fonts are valid	Dokumenty titulků a popisků a jejich písma jsou platné
+	The content title follows the ISDCF naming convention	Název obsahu odpovídá konvenci pojmenování ISDCF
+	Signatures of CPL and PKL verify	Podpisy CPL a PKL jsou platné
+	The signer certificate chain is valid	Řetězec certifikátů podepisujícího je platný
+	Composition markers are present and in range	Značky kompozice jsou přítomné a v rozsahu
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Velikost obrazu, snímková frekvence a 2D/3D odpovídají jednomu z formátů v tabulce 1 RDD 52 (bez kontejneru Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Každý snímek obrazu má značku TLM (RDD 52, oddíl 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Soubory zvukových stop jsou vzorkovány na 48 kHz (RDD 52, oddíl 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozice splňuje oddíly 8.1 až 8.5 a 8.7 RDD 52 (anotace, vstupní bod časovaného textu, hashe, značky, podpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Balicí seznam splňuje oddíl 9 RDD 52 (anotace, podpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Je-li zašifrován některý soubor stopy kompozice, jsou zašifrovány všechny (RDD 52, oddíl 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozice má CompositionMetadataAsset (RDD 52, oddíl 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Zašifrované soubory stop nesou kontrolní kód integrity HMAC-SHA1 (RDD 52, oddíl 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozice nemá MainCaption ani ClosedSubtitle; stopy titulků a skrytých titulků jsou na každém kotouči stejné (RDD 52, oddíl 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Časovaný text splňuje oddíly 7.2 a 10.4 RDD 52 a u skrytých titulků ISDCF Doc 9 (jazyk, čas začátku, délky zobrazení, žádné obrazy, prolínačky ani překryvy)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Soubory zvukových stop mají Channel Configuration 4, štítky MCA bez skupiny skupin zvukového pole, žádný štítek na kanálech 9, 10 a 16 a stejné rozložení na každém kotouči (RDD 52, oddíl 10.3)
+	Reference engine messages outside the catalogue rules	Zprávy referenčního jádra mimo pravidla katalogu
+	Quick Scan	Rychlá kontrola
+	Full Integrity	Plná integrita
+	SMPTE Cinema	Kino SMPTE
+	Interop Cinema	Kino Interop
+	Subtitle & Accessibility	Titulky a přístupnost
+	Audio Quality	Kvalita zvuku
+	Delivery Preflight	Kontrola před předáním
+	The details of a finding are shown in English.	Podrobnosti zjištění se zobrazují anglicky.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Každá hodnota Language je správně utvořená jazyková značka (RFC 5646)
 	Rolling Shutter Repair	Oprava rolling shutteru
 	Light Wrap	Světelný přesah
 	Wrap Width	Šířka přesahu

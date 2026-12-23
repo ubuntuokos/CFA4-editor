@@ -6560,6 +6560,70 @@ export.summary	Low	laag
 	{path}: conforms to {profile}	{path}: voldoet aan {profile}
 	{path}: does not conform to {profile}	{path}: voldoet niet aan {profile}
 	{path}: names no broadcast profile and does not conform	{path}: noemt geen uitzendprofiel en voldoet niet
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Snelle nasynchronisatie
+	Lower the original voice	Originele stem zachter
+	Mute the original voice	Originele stem dempen
+	Keep the original voice	Originele stem behouden
+	The transcript's language	De taal van het transcript
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Vertalen vereist een vertaalmodel; er is er geen geïnstalleerd, dus de nasynchronisatie blijft in de taal van het transcript
+	Dubbing…	Nasynchroniseren…
+	Dubbed: {count} sentences ({language})	Nagesynchroniseerd: {count} zinnen ({language})
+	{count} sentences dubbed	{count} zinnen nagesynchroniseerd
+	{count} too long: shorten them with Fit to Clip	{count} te lang: maak ze korter met ‘Passend maken voor clip’
+	Transcribe the clip first: Captions ▸ Make Captions	Transcribeer eerst de clip: Ondertitels ▸ Ondertitels maken
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Het pakket heeft één leesbare assetmap (ASSETMAP.xml of ASSETMAP)
+	The asset map is well-formed and complete	De assetmap is goedgevormd en volledig
+	Asset map ids are unique	De id's in de assetmap zijn uniek
+	Every chunk path is relative and stays inside the package	Elk chunkpad is relatief en blijft binnen het pakket
+	Every chunk file exists and is a regular file	Elk chunkbestand bestaat en is een gewoon bestand
+	The asset map declares at least one packing list	De assetmap noemt minstens één packing list
+	Every packing list and composition playlist in the package folder is in the asset map	Elke packing list en composition playlist in de pakketmap staat in de assetmap
+	Every packing list is well-formed and complete	Elke packing list is goedgevormd en volledig
+	Every packing list asset is in the asset map	Elke asset van een packing list staat in de assetmap
+	Every file has the size its packing list declares	Elk bestand heeft de grootte die zijn packing list opgeeft
+	Every file has the SHA-1 its packing list declares	Elk bestand heeft de SHA-1 die zijn packing list opgeeft
+	Every composition playlist is well-formed and complete	Elke composition playlist is goedgevormd en volledig
+	Every composition playlist is in a packing list	Elke composition playlist staat in een packing list
+	Every reel asset is in a packing list (or the package is a VF)	Elke reel-asset staat in een packing list (of het pakket is een VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration passen binnen IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	De assets van een reel hebben dezelfde duur en bewerkingssnelheid
+	Every document is of the profile's standard (SMPTE or Interop)	Elk document volgt de standaard van het profiel (SMPTE of Interop)
+	Track files are valid MXF of the declared kind	Trackbestanden zijn geldige MXF-bestanden van het opgegeven type
+	Picture codestreams follow the DCI JPEG 2000 profiles	Beeldcodestreams volgen de DCI JPEG 2000-profielen
+	Picture size, aspect ratio and frame rate are of a cinema format	Beeldgrootte, beeldverhouding en framesnelheid zijn die van een bioscoopformaat
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Geluidstrackbestanden zijn 24-bits PCM van 48/96 kHz met een geldige kanaalindeling
+	Loudness and peaks are measured and within the profile	Luidheid en pieken zijn gemeten en vallen binnen het profiel
+	Immersive audio track files are valid IAB	Trackbestanden voor immersief geluid zijn geldige IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Trackbestanden voor aanvullende gegevens (ST 429-14) zijn MXF-bestanden met de snelheid en lengte van de reel-asset; onbekende gegevenstypen worden gemeld, niet afgekeurd
+	Subtitle and caption documents and their fonts are valid	Ondertitel- en captiondocumenten en hun lettertypen zijn geldig
+	The content title follows the ISDCF naming convention	De inhoudstitel volgt de ISDCF-naamgevingsconventie
+	Signatures of CPL and PKL verify	De handtekeningen van CPL en PKL kloppen
+	The signer certificate chain is valid	De certificaatketen van de ondertekenaar is geldig
+	Composition markers are present and in range	Compositiemarkeringen zijn aanwezig en liggen binnen het bereik
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Beeldgrootte, framesnelheid en 2D/3D zijn een van de formaten uit RDD 52 tabel 1 (geen Full-container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Elk beeldframe heeft een TLM-markering (RDD 52, paragraaf 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Geluidstrackbestanden zijn bemonsterd op 48 kHz (RDD 52, paragraaf 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	De compositie volgt RDD 52 paragrafen 8.1 tot en met 8.5 en 8.7 (annotatie, ingangspunt van timed text, hashes, markeringen, handtekening)
+	The packing list follows RDD 52 section 9 (annotation, signature)	De packing list volgt RDD 52 paragraaf 9 (annotatie, handtekening)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Als een trackbestand van een compositie versleuteld is, zijn ze dat allemaal (RDD 52, paragraaf 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	De compositie heeft een CompositionMetadataAsset (RDD 52, paragraaf 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Versleutelde trackbestanden dragen de HMAC-SHA1-integriteitscode (RDD 52, paragraaf 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	De compositie heeft geen MainCaption of ClosedSubtitle; ondertitel- en closed-captiontracks zijn op elke reel gelijk (RDD 52, paragraaf 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Timed text volgt RDD 52 paragrafen 7.2 en 10.4 en voor closed captions ISDCF Doc 9 (taal, starttijd, tooneduur, geen beelden, fades of overlappingen)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Geluidstrackbestanden hebben Channel Configuration 4, MCA-labels zonder groep van geluidsveldgroepen, geen label op kanaal 9, 10 en 16 en dezelfde indeling op elke reel (RDD 52, paragraaf 10.3)
+	Reference engine messages outside the catalogue rules	Berichten van de referentie-engine buiten de catalogusregels
+	Quick Scan	Snelle scan
+	Full Integrity	Volledige integriteit
+	SMPTE Cinema	SMPTE-bioscoop
+	Interop Cinema	Interop-bioscoop
+	Subtitle & Accessibility	Ondertitels en toegankelijkheid
+	Audio Quality	Geluidskwaliteit
+	Delivery Preflight	Controle vóór levering
+	The details of a finding are shown in English.	De details van een bevinding worden in het Engels getoond.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Elke Language-waarde is een goedgevormde taaltag (RFC 5646)
 	Rolling Shutter Repair	Rolling-shutter-herstel
 	Light Wrap	Lichtomhulling
 	Wrap Width	Omhullingsbreedte

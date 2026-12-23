@@ -3870,6 +3870,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "quick_clip_dub.rs",
+   "name": "Segment"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "quick_clip_suggest.rs",
    "name": "Candidate"
   },
@@ -10012,6 +10019,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "lumetri_presets",
    "to": "cfa4-render"
   },
@@ -12347,6 +12359,11 @@
   },
   {
    "from": "cfa4-engine/panels.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/panels.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
@@ -12677,6 +12694,11 @@
   },
   {
    "from": "cfa4-engine/project_panel.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/project_panel.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -12854,6 +12876,31 @@
    "from": "cfa4-engine/quick_clip_captions.rs",
    "item": "CaptionAlign",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "CaptionTrack",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "essential",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/quick_clip_fit.rs",
@@ -16192,12 +16239,27 @@
   },
   {
    "from": "cfa4-render/colorman.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-render/colorman.rs",
+   "item": "Interpretation",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/colorman.rs",
    "item": "ItemId",
    "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/colorman.rs",
    "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/colorman.rs",
+   "item": "MediaClip",
    "to": "cfa4-project"
   },
   {

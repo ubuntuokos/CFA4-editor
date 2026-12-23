@@ -38,10 +38,11 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 DEFAULT_FAMILY = "Inter"  # cfa4_text::fonts::DEFAULT_FAMILY, the Replace Fonts "with" default
-ERROR_COLOR = "#ff8080"  # egui's error label
-MISSING_COLOR = "#ffa060"  # egui's missing font
+ERROR_COLOR = CP.ERROR_TEMPLATE  # egui's error label
+MISSING_COLOR = CP.MISSING_FONT  # egui's missing font
 
 
 def export_controls(layers: list[dict[str, Any]]) -> list[dict[str, Any]]:
