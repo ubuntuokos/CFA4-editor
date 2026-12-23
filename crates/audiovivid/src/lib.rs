@@ -14,6 +14,7 @@ mod nn_tables;
 mod quant;
 mod range;
 mod spectrum;
+mod stereo;
 mod tables;
 mod tns;
 
@@ -26,5 +27,6 @@ pub use nn::{base_network, context_network};
 pub use quant::{QcSideInfo, base_table_index, feature_scale, feature_scale_lc, nf_param, parse_qc_bits};
 pub use range::RangeDecoder;
 pub use spectrum::{FRAME_LEN, decode_channel};
+pub use stereo::{StereoSide, available_bits, inverse_ild, ms_upmix, parse_stereo_side_bits, stereo_channel_bytes};
 pub use tables::{ChannelConfig, sampling_frequency};
 pub use tns::{TnsFilter, TnsInfo, inverse_tns, parse_tns_side_bits};

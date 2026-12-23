@@ -38,6 +38,11 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   3GPP TS 26.445 clause 5.1.9 (not part of its text) and does not give the LSF frequency scale. Assumed: the LPC
   polynomial sign convention, magnitude (not squared) for `rawLpcGain`, linear interpolation phase, band scaling
   by the band mean; see `fdns.rs`.
+- Stage 4a: dual-channel stereo (7.5): `DecodeStereoSideBits()`, `availableBits`, channel byte split
+  (formulas (5) to (7)), M/S upmixing (8), (9) and inverse ILD (10), read as `16 / IldQIdx - 1` (the printed
+  precedence is ambiguous; `IldQIdx == 0` is rejected). MCR (`useMcr == 1`, up to 32 kbit/s) only parses its
+  indices; its upmixing is `Unsupported` (it defers to `couple_channel_element()` and tables B.154, B.155 of
+  GB/T 33475.3-2018). The caller supplies `useMcr` (bit rate rule of 7.5.2) and `bitsPerFrame` / `bitsUsed`.
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
