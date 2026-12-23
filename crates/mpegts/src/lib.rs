@@ -143,6 +143,10 @@ pub enum Codec {
     Mpeg2Video,
     H264,
     Hevc,
+    /// AVS2 video (GB/T 33475.2, `stream_type` 0xD2). Recognised only; access units are not split.
+    Avs2,
+    /// AVS3 video (`stream_type` 0xD4). Recognised only; access units are not split.
+    Avs3,
     /// MPEG-1/2 audio (layers I-III; the layer is in each frame header).
     MpegAudio,
     /// AAC in ADTS frames.
@@ -174,6 +178,8 @@ impl Codec {
             Codec::Mpeg2Video => "MPEG-2 Video".into(),
             Codec::H264 => "H.264".into(),
             Codec::Hevc => "HEVC".into(),
+            Codec::Avs2 => "AVS2".into(),
+            Codec::Avs3 => "AVS3".into(),
             Codec::MpegAudio => "MPEG Audio".into(),
             Codec::AacAdts => "AAC (ADTS)".into(),
             Codec::AacLatm => "AAC (LATM)".into(),
@@ -191,7 +197,7 @@ impl Codec {
     }
     pub fn kind(&self) -> Kind {
         match self {
-            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc => Kind::Video,
+            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc | Codec::Avs2 | Codec::Avs3 => Kind::Video,
             Codec::MpegAudio
             | Codec::AacAdts
             | Codec::AacLatm
