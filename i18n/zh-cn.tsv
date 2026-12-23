@@ -5663,6 +5663,8 @@
 	The 3D clip was changed.	3D剪辑已更改。
 	Render request: animation time {secs} s (route {route}).	渲染请求：动画时间 {secs} 秒（路径 {route}）。
 	That time is outside the clip.	该时间在剪辑之外。
+	Place on timeline	放置到时间线
+	The 3D clip was placed on the timeline.	3D 剪辑已放置到时间线。
 	The 3D asset was imported.	已导入 3D 资源。
 	Clip Black	黑色裁剪
 	Clip White	白色裁剪

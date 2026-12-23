@@ -138,10 +138,13 @@ class Scene3dPanel(QDialog):
         self.clip_preview_button = QPushButton(tr("Preview"))
         self.clip_preview_button.setObjectName("scene3d.clipPreview")
         self.clip_preview_button.clicked.connect(lambda _c=False: self.run_clip_preview(0))
+        self.clip_place_button = QPushButton(tr("Place on timeline"))
+        self.clip_place_button.setObjectName("scene3d.clipPlace")
+        self.clip_place_button.clicked.connect(lambda _c=False: self.run_clip_place())
         self.clip_remove_button = QPushButton(tr("Remove"))
         self.clip_remove_button.setObjectName("scene3d.clipRemove")
         self.clip_remove_button.clicked.connect(lambda _c=False: self.run_clip_remove())
-        for b in (self.clip_add_button, self.clip_apply_button, self.clip_preview_button, self.clip_remove_button):
+        for b in (self.clip_add_button, self.clip_apply_button, self.clip_preview_button, self.clip_place_button, self.clip_remove_button):
             clip_buttons.addWidget(b)
         root.addLayout(clip_buttons)
 
@@ -268,7 +271,7 @@ class Scene3dPanel(QDialog):
         for w in (self.clip_add_button, self.clip_camera, self.clip_animation, self.clip_duration, self.clip_loop):
             w.setEnabled(has)
         has_clip = self.current_clip() is not None
-        for b in (self.clip_apply_button, self.clip_preview_button, self.clip_remove_button):
+        for b in (self.clip_apply_button, self.clip_preview_button, self.clip_place_button, self.clip_remove_button):
             b.setEnabled(has_clip)
 
     # ----- 3D clips -----
@@ -342,6 +345,13 @@ class Scene3dPanel(QDialog):
         clip = self.current_clip()
         if clip is not None:
             self._command("scene3d.clipRemove", {"id": clip["id"]}, tr("The 3D clip was changed."))
+
+    def run_clip_place(self) -> None:
+        """Puts the clip on the timeline at the playhead as a real clip; its picture stays empty
+        until a 3D backend renders it."""
+        clip = self.current_clip()
+        if clip is not None:
+            self._command("scene3d.clipPlace", {"id": clip["id"]}, tr("The 3D clip was placed on the timeline."))
 
     def run_clip_preview(self, at: int) -> None:
         """Asks which animation time a backend must render at `at` ticks into the clip. The editor

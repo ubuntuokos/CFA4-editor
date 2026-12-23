@@ -5665,6 +5665,8 @@ export.summary	Low	niska
 	The 3D clip was changed.	Klip 3D został zmieniony.
 	Render request: animation time {secs} s (route {route}).	Żądanie renderowania: czas animacji {secs} s (ścieżka {route}).
 	That time is outside the clip.	Ta chwila leży poza klipem.
+	Place on timeline	Umieść na osi czasu
+	The 3D clip was placed on the timeline.	Klip 3D umieszczono na osi czasu.
 	The 3D asset was imported.	Zasób 3D został zaimportowany.
 	Clip Black	Obcięcie czerni
 	Clip White	Obcięcie bieli

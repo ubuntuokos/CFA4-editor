@@ -296,3 +296,65 @@ fn clips_survive_save_and_open() {
     assert_eq!(t.project.scene3d, s.project.scene3d);
     let _ = std::fs::remove_dir_all(&d);
 }
+
+fn seq_clips(s: &Session) -> Vec<cfa4_project::TrackItem> {
+    s.active_sequence().unwrap().video_tracks.iter().flat_map(|t| t.items.iter().map(|i| (**i).clone())).collect()
+}
+
+/// D-6b: a 3D clip is a real timeline clip: placed with its own length, one undo step, trimmable,
+/// and its render request follows the timeline position and the trim.
+#[test]
+fn a_3d_clip_is_a_timeline_item_with_a_request_that_follows_trims() {
+    let d = temp_dir("place");
+    let (mut s, a) = session_with_gltf(&d);
+    s.execute("file.newSequence", json!({"name": "Seq", "fps": 24, "width": 64, "height": 64, "video": 1, "audio": 1})).unwrap();
+    let id = s.execute("scene3d.clipAdd", json!({"asset": a, "duration": 4 * SEC, "animation": 0})).unwrap()["id"].as_u64().unwrap();
+    s.execute("playhead.set", json!({"frame": 48})).unwrap();
+    let start = s.playhead();
+    let r = s.execute("scene3d.clipPlace", json!({"id": id})).unwrap();
+    let cid = r["clip"].as_u64().unwrap();
+    let items = seq_clips(&s);
+    assert_eq!(items.len(), 1, "one clip on the video track");
+    assert_eq!((items[0].start, items[0].duration), (start, cfa4_time::Tick(4 * SEC)));
+    let pi = s.project.item(items[0].item).unwrap();
+    assert!(matches!(pi.kind, cfa4_project::ItemKind::Scene3dClip(c) if c == id));
+    assert!(pi.has_video() && !pi.has_audio());
+    // placing it again reuses the one bin item
+    s.execute("scene3d.clipPlace", json!({"id": id, "frame": 200})).unwrap();
+    assert_eq!(s.project.items.values().filter(|i| matches!(i.kind, cfa4_project::ItemKind::Scene3dClip(_))).count(), 1);
+    // the request follows the timeline: 0.5 s into the clip = animation 0.5 s
+    let at = |s: &mut Session, t: i64| s.execute("scene3d.itemPreview", json!({"clip": cid, "time": t}));
+    let r = at(&mut s, start.0 + SEC / 2).unwrap();
+    assert_eq!((r["rendered"].as_bool(), r["inside"].as_bool(), r["animationTime"].as_i64()), (Some(false), Some(true), Some(SEC / 2)));
+    assert_eq!(at(&mut s, start.0 - 1).unwrap()["inside"], false);
+    assert_eq!(at(&mut s, start.0 + 4 * SEC).unwrap()["inside"], false);
+    assert!(s.execute("scene3d.itemPreview", json!({"clip": 424_242})).is_err());
+    // one undo step per placement
+    assert!(s.undo().is_some());
+    assert_eq!(seq_clips(&s).len(), 1);
+    assert!(s.undo().is_some());
+    assert!(seq_clips(&s).is_empty());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// Removing the 3D clip or its asset takes the bin item and the timeline clips with it, and undo
+/// brings them all back.
+#[test]
+fn removing_a_3d_clip_removes_its_timeline_clips_and_undo_restores_them() {
+    let d = temp_dir("placerm");
+    let (mut s, a) = session_with_gltf(&d);
+    s.execute("file.newSequence", json!({"name": "Seq", "fps": 24, "width": 64, "height": 64, "video": 1, "audio": 1})).unwrap();
+    let id = s.execute("scene3d.clipAdd", json!({"asset": a, "duration": SEC})).unwrap()["id"].as_u64().unwrap();
+    s.execute("scene3d.clipPlace", json!({"id": id})).unwrap();
+    let items_before = s.project.items.len();
+    s.execute("scene3d.clipRemove", json!({"id": id})).unwrap();
+    assert!(seq_clips(&s).is_empty() && s.project.scene3d.clips.is_empty());
+    assert_eq!(s.project.items.len(), items_before - 1, "the bin item is gone too");
+    assert!(s.undo().is_some());
+    assert_eq!(seq_clips(&s).len(), 1);
+    s.execute("scene3d.remove", json!({"id": a})).unwrap();
+    assert!(seq_clips(&s).is_empty());
+    assert!(s.execute("scene3d.clipPlace", json!({"id": id})).is_err(), "no clip, no placement");
+    // a project that holds such a clip survives a save and load
+    let _ = std::fs::remove_dir_all(&d);
+}

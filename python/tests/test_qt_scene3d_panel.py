@@ -75,6 +75,8 @@ class FakeEngine:
             self.clips[0].update({k: p[k] for k in ("camera", "animation", "duration", "loop")})
         elif command == "scene3d.clipRemove":
             self.clips.clear()
+        elif command == "scene3d.clipPlace":
+            reply = {"id": p["id"], "clip": 31}
         elif command == "scene3d.clipPreview":
             reply = {"inside": True, "animationSeconds": 1.5, "route": "A", "rendered": False}
         elif command == "scene3d.remove":
@@ -172,7 +174,7 @@ def test_export_needs_the_report_for_the_same_settings(app: Any, win: FakeWindow
 def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: FakeWindow) -> None:
     d = open_scene3d(win)
     for name in ("scene3d.clips", "scene3d.clipCamera", "scene3d.clipAnimation", "scene3d.clipDuration", "scene3d.clipLoop",
-                 "scene3d.clipAdd", "scene3d.clipApply", "scene3d.clipPreview", "scene3d.clipRemove"):
+                 "scene3d.clipAdd", "scene3d.clipApply", "scene3d.clipPreview", "scene3d.clipPlace", "scene3d.clipRemove"):
         assert d.findChild(QtWidgets.QWidget, name) is not None, name
     assert not d.clip_add_button.isEnabled(), "no asset, no clip"
     d.run_import("/x/ship.gltf")
@@ -192,5 +194,8 @@ def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: 
     d.run_clip_preview(0)
     assert "1.500" in d.status.text()
     assert d.ui_state()["clips"][0]["camera"] == 1
+    assert d.clip_place_button.isEnabled()
+    d.run_clip_place()
+    assert win.engine.calls[-2] == ("scene3d.clipPlace", {"id": 9}), "the clip goes on the timeline"
     d.run_clip_remove()
     assert d.clips.count() == 0 and not d.clip_remove_button.isEnabled()

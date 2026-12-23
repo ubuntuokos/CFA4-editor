@@ -5665,6 +5665,8 @@
 	The 3D clip was changed.	La clip 3D è stata modificata.
 	Render request: animation time {secs} s (route {route}).	Richiesta di rendering: tempo di animazione {secs} s (percorso {route}).
 	That time is outside the clip.	Quell'istante è fuori dalla clip.
+	Place on timeline	Posiziona sulla timeline
+	The 3D clip was placed on the timeline.	La clip 3D è stata posizionata sulla timeline.
 	The 3D asset was imported.	La risorsa 3D è stata importata.
 	Clip Black	Taglio del nero
 	Clip White	Taglio del bianco

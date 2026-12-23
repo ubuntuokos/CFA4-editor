@@ -772,8 +772,8 @@ pub(crate) fn base_layer(
                 None => render_seq(project, nested, ft, RenderOptions { captions: true, ..sub }, sources),
             }
         }
-        // a volume has no pixels until it renders as plain media (N2)
-        ItemKind::AdjustmentLayer { .. } | ItemKind::Volume(_) => return None,
+        // a volume or a 3D clip has no pixels until a backend renders it as plain media (N2, VFX-8)
+        ItemKind::AdjustmentLayer { .. } | ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => return None,
         ItemKind::Graphic { .. } => {
             // standard effects work on the graphic at source resolution, then Motion places it
             let (gw, gh) = (((src_size.0 as f32 * want).ceil() as usize).max(1), ((src_size.1 as f32 * want).ceil() as usize).max(1));

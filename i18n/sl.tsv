@@ -5668,6 +5668,8 @@ export.summary	Low	nizka
 	The 3D clip was changed.	3D-posnetek je spremenjen.
 	Render request: animation time {secs} s (route {route}).	Zahteva za upodobitev: čas animacije {secs} s (pot {route}).
 	That time is outside the clip.	Ta čas je zunaj posnetka.
+	Place on timeline	Postavi na časovnico
+	The 3D clip was placed on the timeline.	3D-posnetek je postavljen na časovnico.
 	The 3D asset was imported.	3D sredstvo je uvoženo.
 	Clip Black	Obrezovanje črne
 	Clip White	Obrezovanje bele

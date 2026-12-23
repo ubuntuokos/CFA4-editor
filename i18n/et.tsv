@@ -5667,6 +5667,8 @@ export.summary	Low	madal
 	The 3D clip was changed.	3D-klippi muudeti.
 	Render request: animation time {secs} s (route {route}).	Renderdamise päring: animatsiooni aeg {secs} s (tee {route}).
 	That time is outside the clip.	See ajahetk jääb klipist välja.
+	Place on timeline	Aseta ajajoonele
+	The 3D clip was placed on the timeline.	3D-klipp asetati ajajoonele.
 	The 3D asset was imported.	3D-vara imporditi.
 	Clip Black	Musta piiramine
 	Clip White	Valge piiramine

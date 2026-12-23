@@ -374,6 +374,10 @@ pub enum ItemKind {
     /// CFA4-DNEG-TECHNOLOGY-ADAPTATION-001, N1). It carries no pixels: it is listed and inspected, never placed
     /// on a timeline until a volume renders as plain media (N2).
     Volume(VolumeAsset),
+    /// A 3D clip ([`scene3d::Scene3dClip::id`]) as a timeline source (CFA4-UNREAL-CAPABILITY-ADAPTATION-001,
+    /// D-6b). It is a real, draggable, trimmable timeline item with the clip's length; it carries no
+    /// pixels until a 3D backend renders it as plain media (VFX-8), so the picture is empty meanwhile.
+    Scene3dClip(u64),
     /// The source of graphic clips: a transparent canvas of the sequence frame size. The clip's
     /// text and shape layers are effect instances on the track item (see [`graphic`]). Not shown
     /// in the Project panel; unlimited duration.
@@ -434,6 +438,7 @@ impl ProjectItem {
             ItemKind::Subclip { .. } => true,
             // no pixels until a volume renders as plain media (N2)
             ItemKind::Volume(_) => false,
+            ItemKind::Scene3dClip(_) => true,
         }
     }
     pub fn has_audio(&self) -> bool {
@@ -451,6 +456,8 @@ impl ProjectItem {
             ItemKind::AdjustmentLayer { duration, .. } => *duration,
             ItemKind::Graphic { .. } => Tick(3600 * TICKS_PER_SECOND),
             ItemKind::Volume(_) => Tick(0),
+            // the clip's own length is in the project (`Project::source_duration`)
+            ItemKind::Scene3dClip(_) => Tick(0),
         }
     }
     pub fn frame_rate(&self) -> FrameRate {
@@ -458,7 +465,7 @@ impl ProjectItem {
             ItemKind::Media(m) => m.frame_rate(),
             ItemKind::Sequence(s) => s.settings.frame_rate,
             ItemKind::AdjustmentLayer { rate, .. } | ItemKind::Graphic { rate, .. } => *rate,
-            ItemKind::Subclip { .. } | ItemKind::Volume(_) => FrameRate::default(),
+            ItemKind::Subclip { .. } | ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => FrameRate::default(),
         }
     }
     /// Human-readable media type for the Project panel "Media Type" column.
@@ -479,6 +486,7 @@ impl ProjectItem {
             ItemKind::Graphic { .. } => "Graphic",
             ItemKind::Volume(v) if v.is_sequence() => "Volume Sequence (OpenVDB)",
             ItemKind::Volume(_) => "Volume (OpenVDB)",
+            ItemKind::Scene3dClip(_) => "3D Clip",
         }
     }
 }
@@ -1948,6 +1956,40 @@ fn resolve_auto_points_sized(e: &mut EffectInstance, frame: (u32, u32), source: 
 impl Project {
     /// Available picture and sound, resolving a subclip to its parent media. Missing parents,
     /// cycles and overly deep subclip chains carry neither stream.
+    /// The length of a 3D-clip item (its [`scene3d::Scene3dClip::duration`]); `None` for any other
+    /// item or when the clip is gone.
+    pub fn scene3d_clip_of(&self, item: ItemId) -> Option<&scene3d::Scene3dClip> {
+        match &self.item(item)?.kind {
+            ItemKind::Scene3dClip(id) => self.scene3d.clip(*id),
+            _ => None,
+        }
+    }
+
+    /// Remove the 3D clips picked by `gone`, with their bin items and every timeline clip made
+    /// from them, so none outlives its definition (D-6b).
+    pub fn drop_scene3d_clips(&mut self, gone: impl Fn(&scene3d::Scene3dClip) -> bool) {
+        let ids: Vec<u64> = self.scene3d.clips.iter().filter(|c| gone(c)).map(|c| c.id).collect();
+        if ids.is_empty() {
+            return;
+        }
+        self.scene3d.clips.retain(|c| !ids.contains(&c.id));
+        let items: Vec<ItemId> = self.items.values().filter(|i| matches!(&i.kind, ItemKind::Scene3dClip(c) if ids.contains(c))).map(|i| i.id).collect();
+        for item in &items {
+            self.items.remove(item);
+            self.root.remove_item(*item);
+        }
+        let seqs: Vec<ItemId> = self.sequences().map(|i| i.id).collect();
+        for sid in seqs {
+            if let Some(seq) = self.sequence_mut(sid) {
+                for t in seq.all_tracks_mut() {
+                    if t.items.iter().any(|i| items.contains(&i.item)) {
+                        t.items.retain(|i| !items.contains(&i.item));
+                    }
+                }
+            }
+        }
+    }
+
     pub fn source_streams(&self, item: ItemId) -> (bool, bool) {
         let Some(pi) = self.item(item) else { return (false, false) };
         match &pi.kind {
@@ -1989,7 +2031,7 @@ impl Project {
                     id = *parent;
                     continue;
                 }
-                ItemKind::Volume(_) => None,
+                ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => None,
             };
         }
         None
@@ -2006,7 +2048,7 @@ impl Project {
             return match &self.item(id)?.kind {
                 ItemKind::Media(m) => Some(m.pixel_aspect()),
                 ItemKind::Sequence(q) => Some(sane_par(q.settings.par)),
-                ItemKind::AdjustmentLayer { .. } | ItemKind::Graphic { .. } | ItemKind::Volume(_) => None,
+                ItemKind::AdjustmentLayer { .. } | ItemKind::Graphic { .. } | ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => None,
                 ItemKind::Subclip { parent, .. } => {
                     id = *parent;
                     continue;
