@@ -10,16 +10,26 @@
 //! - [`stagger`]: per-unit (character, word, line) start offsets for text motion, as exact tick
 //!   arithmetic. Drawing the units is the typography phase (F6b); this is only the timing.
 //!
+//! - [`repeater`]: the Cloner, `count` copies placed by a layout (line, grid, circle) with compounding steps.
+//! - [`effector`]: field/falloff weights (linear, radial, index, repeatable random) that change those copies.
+//! - [`trim`]: trim path, a start/end/offset window on a [`MotionPath`], wrapping on closed paths.
+//!
 //! Nothing here reads files, uses the clock or a random generator, so every machine computes the same
 //! values (determinism rule G-8). Errors are values, never panics.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod effector;
 pub mod error;
 pub mod limits;
 pub mod path;
+pub mod repeater;
 pub mod stagger;
+pub mod trim;
 
+pub use effector::{Delta, Effector, Falloff, Field, phase_at};
 pub use error::MotionError;
 pub use path::{BakedKey, MotionPath, PathEase, Waypoint};
+pub use repeater::{Instance, Layout, Repeater};
 pub use stagger::{StaggerOrder, unit_progress, unit_rank};
+pub use trim::{Span, TrimPath};
