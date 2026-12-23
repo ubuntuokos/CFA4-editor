@@ -2,7 +2,7 @@
 
 use std::collections::{HashSet, VecDeque};
 
-use crate::ebml::{self, Children, Lacing, Size, parse_lacing, read_id, read_size};
+use crate::ebml::{self, Children, Lacing, Size, read_id, read_size};
 use crate::error::{Error, Result};
 use crate::ids::*;
 use crate::meta::*;
@@ -136,6 +136,9 @@ struct Io<'a, S: ByteSource + ?Sized> {
     src: &'a S,
     len: u64,
     cache: &'a mut Cache,
+    /// Blocks of a known track that were dropped (damaged or too-large lace header); the cluster
+    /// scan turns them into parser warnings, so a strict copy can refuse the file.
+    lost: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -165,7 +168,7 @@ impl Hdr {
 impl<'a, S: ByteSource + ?Sized> Io<'a, S> {
     fn new(src: &'a S, cache: &'a mut Cache) -> Self {
         let len = src.len();
-        Self { src, len, cache }
+        Self { src, len, cache, lost: Vec::new() }
     }
 
     /// Up to `n` (≤ WIN) bytes at `pos` (fewer at EOF).
@@ -304,6 +307,8 @@ struct BlockRef {
     /// (offset, size) of the `BlockAdditional` with `BlockAddID` 1 (WebM: the VP8/VP9 alpha
     /// layer), kept for unlaced blocks only.
     addition: Option<(u64, u32)>,
+    /// The block has a `BlockAdditions` element of any ID, laced or not.
+    has_additions: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -322,7 +327,11 @@ struct FrameRef {
     block_offset: u64,
     lace: u16,
     addition: Option<(u64, u32)>,
+    has_additions: bool,
 }
+
+/// The most of a laced block read to find its lace header (a header past it is damage).
+const MAX_LACE_HEADER: u64 = 1 << 20;
 
 fn track_lookup(tracks: &[Track]) -> impl Fn(u64) -> Option<usize> + '_ {
     move |n| tracks.iter().position(|t| t.number == n)
@@ -347,12 +356,34 @@ fn parse_block<S: ByteSource + ?Sized>(
     let hdr = (tl + 3) as u64;
     let lacing = Lacing::from_flags(flags);
     let frames = if lacing == Lacing::None {
-        vec![(data_start + hdr, (len - hdr) as u32)]
+        match u32::try_from(len - hdr) {
+            Ok(n) => vec![(data_start + hdr, n)],
+            Err(_) => {
+                io.lost.push(format!("block at {data_start} of track {} dropped: frame over 4 GiB cannot be indexed", track + 1));
+                return Ok(None);
+            }
+        }
     } else {
-        let body = io.read_vec(data_start + hdr, len - hdr)?;
-        match parse_lacing(lacing, &body) {
-            Ok(f) => f.into_iter().map(|(o, l)| (data_start + hdr + o as u64, l as u32)).collect(),
-            Err(_) => return Ok(None),
+        // only the lace header is read: a skipped track's huge laced block must not be allocated
+        let total = len - hdr;
+        let head = io.read_vec(data_start + hdr, total.min(MAX_LACE_HEADER))?;
+        match ebml::parse_lacing_prefix(lacing, &head, total as usize) {
+            Ok(f) => {
+                let mut out = Vec::with_capacity(f.len());
+                for (o, l) in f {
+                    let Ok(n) = u32::try_from(l) else {
+                        io.lost.push(format!("block at {data_start} of track {} dropped: frame over 4 GiB cannot be indexed", track + 1));
+                        return Ok(None);
+                    };
+                    out.push((data_start + hdr + o as u64, n));
+                }
+                out
+            }
+            Err(e) => {
+                let why = if total > MAX_LACE_HEADER { " (or its lace header is over the 1 MiB read limit)" } else { "" };
+                io.lost.push(format!("block at {data_start} of track {} dropped: damaged lacing{why}: {e}", track + 1));
+                return Ok(None);
+            }
         }
     };
     Ok(Some((track, rel, flags, frames)))
@@ -411,18 +442,22 @@ fn parse_block_elem<S: ByteSource + ?Sized>(
                 invisible: flags & 0x08 != 0,
                 discard_padding: None,
                 addition: None,
+                has_additions: false,
             }))
         }
         BLOCK_GROUP => {
             let mut pos = ds;
             let mut block = None;
-            let (mut dur, mut has_ref, mut pad, mut addition) = (None, false, None, None);
+            let (mut dur, mut has_ref, mut pad, mut addition, mut has_additions) = (None, false, None, None, false);
             while pos < end {
                 let Some(c) = io.header(pos, end)? else { break };
                 let ce = c.end(end);
                 match c.id {
                     BLOCK => block = parse_block(io, c.data_start(), ce - c.data_start(), lookup)?,
-                    BLOCK_ADDITIONS => addition = block_addition(io, c.data_start(), ce)?,
+                    BLOCK_ADDITIONS => {
+                        has_additions = true;
+                        addition = block_addition(io, c.data_start(), ce)?;
+                    }
                     BLOCK_DURATION => dur = Some(ebml::uint(io.peek(c.data_start(), (ce - c.data_start()) as usize)?)),
                     REFERENCE_BLOCK => has_ref = true,
                     DISCARD_PADDING => pad = Some(ebml::int(io.peek(c.data_start(), (ce - c.data_start()) as usize)?)),
@@ -444,6 +479,7 @@ fn parse_block_elem<S: ByteSource + ?Sized>(
                 invisible: flags & 0x08 != 0,
                 discard_padding: pad,
                 addition,
+                has_additions,
             }))
         }
         _ => Ok(None),
@@ -490,6 +526,7 @@ fn expand(b: &BlockRef, t: &Track, scale: u64, skip: u16, out: &mut impl Extend<
             block_offset: b.block_offset,
             lace: i as u16,
             addition: b.addition,
+            has_additions: b.has_additions,
         }
     }));
 }
@@ -537,6 +574,7 @@ fn scan_cluster<S: ByteSource + ?Sized>(
                 if let Some(b) = parse_block_elem(io, &c, ce, ts, &lookup)? {
                     blocks.push(b);
                 }
+                warnings.append(&mut io.lost);
             }
             _ => {}
         }
@@ -821,6 +859,7 @@ fn add_blocks(file: &mut MkvFile, cluster: u32, blocks: &[BlockRef]) {
                 block_offset: f.block_offset,
                 lace: f.lace,
                 addition: f.addition,
+                has_additions: f.has_additions,
             });
         }
     }

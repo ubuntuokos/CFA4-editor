@@ -35,6 +35,8 @@ ANALYSIS = {
     "targets": [
         {"guarantee": "bit-exact", "container": "mp4", "allowed": True},
         {"guarantee": "bit-exact", "container": "mov", "allowed": True},
+        {"guarantee": "bit-exact", "container": "mkv", "allowed": False, "code": "COPY_CONTAINER_UNSUPPORTED", "reason": "x"},
+        {"guarantee": "bit-exact", "container": "webm", "allowed": False, "code": "COPY_CONTAINER_UNSUPPORTED", "reason": "x"},
         {"guarantee": "bit-exact", "container": "ts", "allowed": False, "code": "COPY_PAYLOAD_MODIFICATION_REQUIRED", "reason": "x"},
         {"guarantee": "bit-exact", "container": "m2ts", "allowed": False, "code": "COPY_PAYLOAD_MODIFICATION_REQUIRED", "reason": "x"},
         {"guarantee": "compatible", "container": "mp4", "allowed": True},
@@ -100,6 +102,8 @@ def test_helpers() -> None:
     assert default_output("/a/clip.mp4", "ts") == "/a/clip-copy.ts"
     assert default_output("", "mp4") == ""
     assert default_output("/a.b/clip", "mov") == "/a.b/clip-copy.mov"
+    assert default_output("/a/clip.mkv", "webm") == "/a/clip-copy.webm"
+    assert default_output("/a/clip.mp4", "mkv") == "/a/clip-copy.mkv"
     t = allowed_targets(ANALYSIS)
     assert t[("bit-exact", "ts")]["code"] == "COPY_PAYLOAD_MODIFICATION_REQUIRED"
     assert allowed_targets(None) == {}
@@ -115,7 +119,7 @@ def test_analyze_fills_the_tracks_and_greys_out_refused_containers(app: Any, win
     assert d.tracks.count() == 3
     model = d.container.model()
     enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
-    assert enabled == {"mp4": True, "mov": True, "ts": False, "m2ts": False}
+    assert enabled == {"mp4": True, "mov": True, "mkv": False, "webm": False, "ts": False, "m2ts": False}
     assert "COPY_PAYLOAD_MODIFICATION_REQUIRED" in d.why.text()
     # Compatible allows the transport streams
     d.set_ui_state({"guarantee": "compatible", "container": "ts"})
@@ -250,3 +254,64 @@ def test_real_engine_copy_and_verify(app: Any, tmp_path: Path) -> None:
         assert (tmp_path / "o.ts").is_file()
     finally:
         engine.stop()
+
+
+class DeferredEngine(FakeEngine):
+    """Holds back the answers to `export.analyze` calls that carry `tracks` (a slow engine)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.held: list[tuple[dict[str, Any], Any]] = []
+        self.errors: list[Any] = []
+
+    def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+        if command == "export.analyze" and params and "tracks" in params:
+            self.calls.append((command, params))
+            self.held.append((params, on_reply))
+            self.errors.append(on_error)
+            return 0
+        return super().execute(command, params, on_reply, on_error)
+
+
+def test_a_late_target_answer_for_an_old_selection_is_ignored(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = DeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/clip.mp4")
+    d.run_analyze()
+    assert d.selected_tracks() == [0, 1]
+    first = d.tracks.item(1)
+    assert first is not None
+    first.setCheckState(QtCore.Qt.CheckState.Unchecked)  # asks for tracks [0]
+    first.setCheckState(QtCore.Qt.CheckState.Checked)  # asks for tracks [0, 1]
+    held = w.engine.held
+    assert [p["tracks"] for p, _ in held] == [[0], [0, 1]]
+    open_everything = {"targets": [{"guarantee": "bit-exact", "container": c, "allowed": True} for c in ("mp4", "mov", "mkv", "webm", "ts", "m2ts")]}
+    held[0][1](open_everything, None)  # the answer for the old selection arrives late
+    model = d.container.model()
+    enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
+    assert enabled["webm"] is False, "the stale matrix must not be applied"
+    held[1][1](open_everything, None)  # the answer for the current selection
+    enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
+    assert enabled["webm"] is True
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
+def test_a_failed_target_analysis_does_not_forget_a_running_copy(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = DeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/clip.mp4")
+    d.run_analyze()
+    item = d.tracks.item(1)
+    assert item is not None
+    item.setCheckState(QtCore.Qt.CheckState.Unchecked)  # asks for tracks [0]
+    d._job = 7  # the copy started meanwhile
+    w.engine.errors[-1]("engine said no")  # the targets-only analysis fails
+    assert d._job == 7, "the running copy must stay tracked"
+    assert d.status.text() == "engine said no"
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)

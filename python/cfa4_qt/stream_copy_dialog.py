@@ -47,7 +47,7 @@ GUARANTEES = (
     ("bit-exact", N_("Bit-exact")),
     ("compatible", N_("Compatible")),
 )
-CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
+CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("mkv", "Matroska (MKV)"), ("webm", "WebM"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
 TS_CONTAINERS = ("ts", "m2ts")
 # acronyms and format names are not translated
 MUX_MODES = (("vbr", "VBR"), ("cbr", "CBR"))
@@ -60,7 +60,7 @@ CBR_MBIT = (1, 200)
 
 
 def extension(container: str) -> str:
-    return {"mp4": ".mp4", "mov": ".mov", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
+    return {"mp4": ".mp4", "mov": ".mov", "mkv": ".mkv", "webm": ".webm", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
 
 
 def default_output(source: str, container: str) -> str:
@@ -92,6 +92,7 @@ class StreamCopyDialog(QDialog):
         self.setModal(False)
         self.resize(560, 700)
         self._analysis: dict[str, Any] | None = None
+        self._targets_stale = False  # the track selection changed while a copy was running
         self._plan: dict[str, Any] | None = None
         self._job: int | None = None
         self._timer = QTimer(self)
@@ -120,7 +121,7 @@ class StreamCopyDialog(QDialog):
         root.addWidget(QLabel(f"{tr('Tracks')}:"))
         self.tracks = QListWidget()
         self.tracks.setObjectName("streamCopy.tracks")
-        self.tracks.itemChanged.connect(lambda _i: self._invalidate_plan())
+        self.tracks.itemChanged.connect(lambda _i: self._tracks_changed())
         root.addWidget(self.tracks, 1)
 
         opts = QFormLayout()
@@ -329,7 +330,7 @@ class StreamCopyDialog(QDialog):
 
     # ----- the form -----
     def browse_source(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov *.mkv *.webm *.mka)")
         if path:
             self.source.setText(path)
 
@@ -345,6 +346,39 @@ class StreamCopyDialog(QDialog):
         self._targets_changed()
         if not self.output.text().strip():
             self.output.setText(default_output(self.source.text().strip(), self.container_id()))
+
+    def _tracks_changed(self) -> None:
+        """The selection changes what each container allows: ask the engine again (targets only)."""
+        self._invalidate_plan()
+        if self._analysis is None:
+            return
+        if self.running():
+            self._targets_stale = True  # asked again when the copy finishes
+            return
+
+        asked = (self.source_params(), self.selected_tracks())
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            # a late answer must describe the source and selection as they are now
+            if not isinstance(result, dict) or self._analysis is None:
+                return
+            if (self.source_params(), self.selected_tracks()) != asked:
+                return
+            self._analysis = {**self._analysis, "targets": result.get("targets")}
+            self._targets_changed()
+
+        self.engine.execute(
+            "export.analyze",
+            {"scope": "copy", **asked[0], "tracks": asked[1]},
+            on_reply=got,
+            on_error=lambda message: self._analyze_failed(asked, message),
+        )
+
+    def _analyze_failed(self, asked: tuple[Any, Any], message: str) -> None:
+        """A failed targets-only analysis only reports itself: it never touches a running copy."""
+        if (self.source_params(), self.selected_tracks()) != asked:
+            return  # an answer for an old selection
+        self.status.setText(message)
 
     def _invalidate_plan(self) -> None:
         self._plan = None
@@ -520,6 +554,9 @@ class StreamCopyDialog(QDialog):
         else:
             self.status.setText(tr("Done"))
         self._refresh_buttons()
+        if self._targets_stale:
+            self._targets_stale = False
+            self._tracks_changed()
 
     def run_verify(self) -> None:
         def got(result: Any, _blob: bytes | None) -> None:
