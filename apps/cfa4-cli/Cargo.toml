@@ -35,6 +35,7 @@ silero = ["cfa4-engine/silero"]
 
 [dependencies]
 sha2 = { workspace = true }
+blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
