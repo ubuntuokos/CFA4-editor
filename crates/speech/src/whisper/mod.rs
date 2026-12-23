@@ -99,11 +99,17 @@ impl Whisper {
         w
     }
 
-    fn detect_language(&self, m: &mut Model, xa: &Tensor) -> Result<String, SpeechError> {
+    fn detect_language(&self, m: &mut Model, xa: &Tensor, expected: &[String]) -> Result<String, SpeechError> {
         m.decoder.reset();
         let (logits, _) = m.decoder.forward(&[self.tok.sot], xa, false, None).map_err(merr)?;
         let l = Model::last_logits(&logits).map_err(merr)?;
-        let best = self.tok.languages.iter().max_by(|a, b| l[a.1 as usize].total_cmp(&l[b.1 as usize])).map(|x| x.0.clone());
+        let best = self
+            .tok
+            .languages
+            .iter()
+            .filter(|a| expected.is_empty() || expected.contains(&a.0))
+            .max_by(|a, b| l[a.1 as usize].total_cmp(&l[b.1 as usize]))
+            .map(|x| x.0.clone());
         Ok(best.unwrap_or_else(|| "en".into()))
     }
 
@@ -283,6 +289,7 @@ impl Transcriber for Whisper {
         if language.as_deref().is_some_and(|l| self.tok.multilingual() && self.tok.language_token(l).is_none()) {
             return Err(SpeechError::Model(format!("the model does not know the language `{}`", language.unwrap_or_default())));
         }
+        let expected = crate::languages::expected(&opts.expected_languages).map_err(SpeechError::Model)?;
         let mut words: Vec<Word> = Vec::new();
         let mut seek = 0usize;
         while seek < content_frames {
@@ -300,7 +307,7 @@ impl Transcriber for Whisper {
             let mut prompt = vec![self.tok.sot];
             if self.tok.multilingual() {
                 if language.is_none() {
-                    language = Some(self.detect_language(&mut m, &xa)?);
+                    language = Some(self.detect_language(&mut m, &xa, &expected)?);
                 }
                 let lang = language.as_deref().unwrap_or("en");
                 prompt.push(self.tok.language_token(lang).unwrap_or(self.tok.sot + 1));
