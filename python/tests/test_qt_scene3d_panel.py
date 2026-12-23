@@ -29,6 +29,7 @@ class FakeEngine:
         self.assets: list[dict[str, Any]] = []
         self.differs = False
         self.check_status = "ok"
+        self.clips: list[dict[str, Any]] = []
 
     def execute(
         self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None
@@ -45,7 +46,7 @@ class FakeEngine:
                     "name": "ship",
                     "format": "gltf",
                     "route": "A",
-                    "summary": {"triangles": 12},
+                    "summary": {"triangles": 12, "cameras": 2, "animations": 1},
                     "unsupported": [{"code": "skin", "detail": "skinned meshes are not interpreted"}],
                     "dependencies": [{"uri": "ship.bin", "missing": False}, {"uri": "tex.png", "missing": True}],
                 }
@@ -65,6 +66,17 @@ class FakeEngine:
                 "loss": [{"code": "units", "detail": "no unit is stored"}],
                 "files": ["/o/ship.stl"],
             }
+        elif command == "scene3d.clipList":
+            reply = {"clips": self.clips}
+        elif command == "scene3d.clipAdd":
+            self.clips.append({"id": 9, "name": "ship clip", "asset": p["asset"], "camera": p["camera"],
+                               "animation": p["animation"], "duration": p["duration"], "loop": p["loop"]})
+        elif command == "scene3d.clipSet":
+            self.clips[0].update({k: p[k] for k in ("camera", "animation", "duration", "loop")})
+        elif command == "scene3d.clipRemove":
+            self.clips.clear()
+        elif command == "scene3d.clipPreview":
+            reply = {"inside": True, "animationSeconds": 1.5, "route": "A", "rendered": False}
         elif command == "scene3d.remove":
             self.assets.clear()
         if on_reply:
@@ -155,3 +167,30 @@ def test_export_needs_the_report_for_the_same_settings(app: Any, win: FakeWindow
     dlg.run_export()
     assert win.engine.calls[-1][1]["accept"] is True
     assert "/o/ship.stl" in dlg.status.text()
+
+
+def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: FakeWindow) -> None:
+    d = open_scene3d(win)
+    for name in ("scene3d.clips", "scene3d.clipCamera", "scene3d.clipAnimation", "scene3d.clipDuration", "scene3d.clipLoop",
+                 "scene3d.clipAdd", "scene3d.clipApply", "scene3d.clipPreview", "scene3d.clipRemove"):
+        assert d.findChild(QtWidgets.QWidget, name) is not None, name
+    assert not d.clip_add_button.isEnabled(), "no asset, no clip"
+    d.run_import("/x/ship.gltf")
+    assert d.clip_add_button.isEnabled() and not d.clip_apply_button.isEnabled()
+    assert d.clip_camera.count() == 3 and d.clip_animation.count() == 2, "None plus the file's picks"
+    d.clip_camera.setCurrentIndex(d.clip_camera.findData(1))
+    d.clip_animation.setCurrentIndex(d.clip_animation.findData(0))
+    d.clip_duration.setValue(2.0)
+    d.run_clip_add()
+    assert win.engine.calls[-3] == ("scene3d.clipAdd", {"asset": 5, "camera": 1, "animation": 0,
+                                                        "duration": 2 * 254_016_000_000, "loop": False})
+    assert d.clips.count() == 1 and d.clip_apply_button.isEnabled()
+    d.clip_loop.setChecked(True)
+    d.run_clip_apply()
+    sent = [c for c in win.engine.calls if c[0] == "scene3d.clipSet"]
+    assert sent and sent[-1][1]["loop"] is True
+    d.run_clip_preview(0)
+    assert "1.500" in d.status.text()
+    assert d.ui_state()["clips"][0]["camera"] == 1
+    d.run_clip_remove()
+    assert d.clips.count() == 0 and not d.clip_remove_button.isEnabled()

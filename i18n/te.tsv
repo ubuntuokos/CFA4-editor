@@ -5665,6 +5665,10 @@ export.summary	Low	తక్కువ
 	Cannot be read	చదవడం సాధ్యం కాదు
 	missing	లేదు
 	The 3D asset was removed.	3D ఆస్తి తొలగించబడింది.
+	3D clips of this asset:	ఈ అసెట్ యొక్క 3D క్లిప్‌లు:
+	The 3D clip was changed.	3D క్లిప్ మార్చబడింది.
+	Render request: animation time {secs} s (route {route}).	రెండర్ అభ్యర్థన: యానిమేషన్ సమయం {secs} సె. (మార్గం {route}).
+	That time is outside the clip.	ఆ సమయం క్లిప్ వెలుపల ఉంది.
 	The 3D asset was imported.	3D ఆస్తి దిగుమతి చేయబడింది.
 	Clip Black	నలుపు క్లిప్
 	Clip White	తెలుపు క్లిప్

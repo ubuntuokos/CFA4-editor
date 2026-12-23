@@ -6596,6 +6596,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "scene3d.rs",
+   "name": "Scene3dClip"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
    "name": "UnsupportedItem"
   },
   {
@@ -12757,6 +12764,11 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/scene3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/scene_detect.rs",
    "item": "Report",
    "to": "cfa4-export"
@@ -15403,6 +15415,11 @@
   },
   {
    "from": "cfa4-project/object.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-project/scene3d.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },

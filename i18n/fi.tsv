@@ -5663,6 +5663,10 @@ export.summary	Low	matala
 	Cannot be read	Ei voi lukea
 	missing	puuttuu
 	The 3D asset was removed.	3D-aineisto poistettiin.
+	3D clips of this asset:	Tämän aineiston 3D-klipit:
+	The 3D clip was changed.	3D-klippiä muutettiin.
+	Render request: animation time {secs} s (route {route}).	Renderöintipyyntö: animaation aika {secs} s (reitti {route}).
+	That time is outside the clip.	Tämä ajankohta on klipin ulkopuolella.
 	The 3D asset was imported.	3D-aineisto tuotiin.
 	Clip Black	Mustan leikkaus
 	Clip White	Valkoisen leikkaus

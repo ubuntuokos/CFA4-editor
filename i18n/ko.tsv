@@ -5655,6 +5655,10 @@
 	Cannot be read	읽을 수 없음
 	missing	없음
 	The 3D asset was removed.	3D 에셋을 제거했습니다.
+	3D clips of this asset:	이 에셋의 3D 클립:
+	The 3D clip was changed.	3D 클립이 변경되었습니다.
+	Render request: animation time {secs} s (route {route}).	렌더 요청: 애니메이션 시간 {secs}초 (경로 {route}).
+	That time is outside the clip.	해당 시간은 클립 범위를 벗어났습니다.
 	The 3D asset was imported.	3D 에셋을 가져왔습니다.
 	Clip Black	블랙 클립
 	Clip White	화이트 클립

@@ -1582,6 +1582,7 @@ impl Project {
             .for_each(|i| see(i.0));
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
+        self.scene3d.clips.iter().for_each(|c| see(c.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);

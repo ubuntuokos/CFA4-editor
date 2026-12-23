@@ -5664,6 +5664,10 @@ export.summary	Low	დაბალი
 	Cannot be read	წაკითხვა შეუძლებელია
 	missing	აკლია
 	The 3D asset was removed.	3D რესურსი წაიშალა.
+	3D clips of this asset:	ამ აქტივის 3D კლიპები:
+	The 3D clip was changed.	3D კლიპი შეიცვალა.
+	Render request: animation time {secs} s (route {route}).	რენდერის მოთხოვნა: ანიმაციის დრო {secs} წმ (გზა {route}).
+	That time is outside the clip.	ეს დრო კლიპის გარეთაა.
 	The 3D asset was imported.	3D რესურსი შემოვიდა.
 	Clip Black	შავის შეკვეცა
 	Clip White	თეთრის შეკვეცა

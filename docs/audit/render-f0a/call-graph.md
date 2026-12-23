@@ -446,6 +446,7 @@ graph LR
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-project` | `ClipId`, `Project` |
@@ -729,6 +730,7 @@ graph LR
 | `cfa4-project/narration.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/object.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-project/object.rs` | `cfa4-time` | `Tick` |
+| `cfa4-project/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -998,7 +1000,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 841 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 842 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 

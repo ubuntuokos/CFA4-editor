@@ -5671,6 +5671,10 @@
 	Cannot be read	Não é possível ler
 	missing	ausente
 	The 3D asset was removed.	O ativo 3D foi removido.
+	3D clips of this asset:	Clipes 3D deste ativo:
+	The 3D clip was changed.	O clipe 3D foi alterado.
+	Render request: animation time {secs} s (route {route}).	Pedido de renderização: tempo de animação {secs} s (rota {route}).
+	That time is outside the clip.	Esse instante está fora do clipe.
 	The 3D asset was imported.	O ativo 3D foi importado.
 	Clip Black	Cortar preto
 	Clip White	Cortar branco

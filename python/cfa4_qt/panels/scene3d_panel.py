@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QCheckBox,
     QDialog,
+    QDoubleSpinBox,
     QFileDialog,
     QHBoxLayout,
     QLabel,
@@ -35,6 +36,8 @@ from PySide6.QtWidgets import (
 from ..i18n import N_, fmt, tr
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
+TICKS_PER_SECOND = 254_016_000_000
+MAX_CLIP_SECONDS = 86_400.0
 ROUTES = (("A", N_("A: external EXR exchange")), ("B", N_("B: native import")))
 FILTER = "3D assets (*.gltf *.glb *.obj *.stl *.usd *.usda *.usdc *.usdz);;All files (*)"
 EXPORT_FORMATS = (
@@ -69,6 +72,7 @@ class Scene3dPanel(QDialog):
         self.resize(560, 520)
         self._assets: list[dict[str, Any]] = []
         self._status: dict[int, str] = {}
+        self._clips: list[dict[str, Any]] = []
         self.export_dialog: Scene3dExportDialog | None = None
 
         root = QVBoxLayout(self)
@@ -100,6 +104,46 @@ class Scene3dPanel(QDialog):
         self.dependencies = QListWidget()
         self.dependencies.setObjectName("scene3d.dependencies")
         root.addWidget(self.dependencies, 1)
+
+        # 3D clips (CFA4-UNREAL-CAPABILITY-ADAPTATION-001, D-6): camera and animation pick per clip
+        root.addWidget(QLabel(tr("3D clips of this asset:")))
+        self.clips = QListWidget()
+        self.clips.setObjectName("scene3d.clips")
+        self.clips.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.clips.currentRowChanged.connect(self._clip_row_changed)
+        root.addWidget(self.clips, 1)
+        pick_row = QHBoxLayout()
+        self.clip_camera = QComboBox()
+        self.clip_camera.setObjectName("scene3d.clipCamera")
+        self.clip_animation = QComboBox()
+        self.clip_animation.setObjectName("scene3d.clipAnimation")
+        self.clip_duration = QDoubleSpinBox()
+        self.clip_duration.setObjectName("scene3d.clipDuration")
+        self.clip_duration.setDecimals(3)
+        self.clip_duration.setRange(0.001, MAX_CLIP_SECONDS)
+        self.clip_duration.setValue(5.0)
+        self.clip_duration.setSuffix(" s")
+        self.clip_loop = QCheckBox(tr("Loop"))
+        self.clip_loop.setObjectName("scene3d.clipLoop")
+        for w in (self.clip_camera, self.clip_animation, self.clip_duration, self.clip_loop):
+            pick_row.addWidget(w)
+        root.addLayout(pick_row)
+        clip_buttons = QHBoxLayout()
+        self.clip_add_button = QPushButton(tr("Add"))
+        self.clip_add_button.setObjectName("scene3d.clipAdd")
+        self.clip_add_button.clicked.connect(lambda _c=False: self.run_clip_add())
+        self.clip_apply_button = QPushButton(tr("Apply"))
+        self.clip_apply_button.setObjectName("scene3d.clipApply")
+        self.clip_apply_button.clicked.connect(lambda _c=False: self.run_clip_apply())
+        self.clip_preview_button = QPushButton(tr("Preview"))
+        self.clip_preview_button.setObjectName("scene3d.clipPreview")
+        self.clip_preview_button.clicked.connect(lambda _c=False: self.run_clip_preview(0))
+        self.clip_remove_button = QPushButton(tr("Remove"))
+        self.clip_remove_button.setObjectName("scene3d.clipRemove")
+        self.clip_remove_button.clicked.connect(lambda _c=False: self.run_clip_remove())
+        for b in (self.clip_add_button, self.clip_apply_button, self.clip_preview_button, self.clip_remove_button):
+            clip_buttons.addWidget(b)
+        root.addLayout(clip_buttons)
 
         self.status = QLabel("")
         self.status.setObjectName("scene3d.status")
@@ -139,7 +183,13 @@ class Scene3dPanel(QDialog):
             raw = result.get("assets") if isinstance(result, dict) else None
             self._fill([a for a in raw if isinstance(a, dict)] if isinstance(raw, list) else [])
 
+        def got_clips(result: Any, _blob: bytes | None) -> None:
+            raw = result.get("clips") if isinstance(result, dict) else None
+            self._clips = [c for c in raw if isinstance(c, dict)] if isinstance(raw, list) else []
+            self._fill_clips()
+
         self.engine.execute("scene3d.list", {}, on_reply=got, on_error=self._failed)
+        self.engine.execute("scene3d.clipList", {}, on_reply=got_clips, on_error=self._failed)
 
     def _failed(self, message: str) -> None:
         self.status.setText(message)
@@ -207,12 +257,109 @@ class Scene3dPanel(QDialog):
                 if isinstance(d, dict):
                     flag = " – " + tr("File not found") if d.get("missing") else ""
                     self.dependencies.addItem(str(d.get("uri", "")) + flag)
+        self._fill_picks(a)
+        self._fill_clips()
         self._sync_buttons()
 
     def _sync_buttons(self) -> None:
         has = self.current_asset() is not None
         for b in (self.check_button, self.relink_button, self.export_button, self.remove_button, self.route):
             b.setEnabled(has)
+        for w in (self.clip_add_button, self.clip_camera, self.clip_animation, self.clip_duration, self.clip_loop):
+            w.setEnabled(has)
+        has_clip = self.current_clip() is not None
+        for b in (self.clip_apply_button, self.clip_preview_button, self.clip_remove_button):
+            b.setEnabled(has_clip)
+
+    # ----- 3D clips -----
+    def current_clip(self) -> dict[str, Any] | None:
+        item = self.clips.currentItem()
+        cid = as_int(item.data(ID_ROLE)) if item is not None else None
+        return next((c for c in self._clips if c.get("id") == cid), None)
+
+    def _fill_picks(self, asset: dict[str, Any] | None) -> None:
+        raw_summary = asset.get("summary") if asset else None
+        summary: dict[str, Any] = raw_summary if isinstance(raw_summary, dict) else {}
+        for box, key, label in (
+            (self.clip_camera, "cameras", "Camera"),
+            (self.clip_animation, "animations", "Animation"),
+        ):
+            box.clear()
+            box.addItem(tr("None"), None)
+            count = as_int(summary.get(key)) or 0
+            for n in range(min(count, 1000)):
+                box.addItem(f"{tr(label)} {n + 1}", n)
+
+    def _fill_clips(self) -> None:
+        asset = self.current_id()
+        keep = as_int(self.clips.currentItem().data(ID_ROLE)) if self.clips.currentItem() is not None else None
+        self.clips.blockSignals(True)
+        self.clips.clear()
+        for c in self._clips:
+            cid = as_int(c.get("id"))
+            if cid is None or c.get("asset") != asset:
+                continue
+            secs = (as_int(c.get("duration")) or 0) / TICKS_PER_SECOND
+            item = QListWidgetItem(f"{c.get('name', '')}: {secs:.3f} s")
+            item.setData(ID_ROLE, cid)
+            self.clips.addItem(item)
+            if cid == keep:
+                self.clips.setCurrentItem(item)
+        if self.clips.currentItem() is None and self.clips.count():
+            self.clips.setCurrentRow(0)
+        self.clips.blockSignals(False)
+        self._clip_row_changed()
+
+    def _clip_row_changed(self, _row: int = 0) -> None:
+        c = self.current_clip()
+        if c is not None:
+            for box, key in ((self.clip_camera, "camera"), (self.clip_animation, "animation")):
+                box.setCurrentIndex(max(box.findData(c.get(key)), 0))
+            self.clip_duration.setValue(max((as_int(c.get("duration")) or 0) / TICKS_PER_SECOND, 0.001))
+            self.clip_loop.setChecked(bool(c.get("loop")))
+        self._sync_buttons()
+
+    def _clip_params(self) -> dict[str, Any]:
+        ticks = round(min(self.clip_duration.value(), MAX_CLIP_SECONDS) * TICKS_PER_SECOND)
+        return {
+            "camera": self.clip_camera.currentData(),
+            "animation": self.clip_animation.currentData(),
+            "duration": max(ticks, 1),
+            "loop": self.clip_loop.isChecked(),
+        }
+
+    def run_clip_add(self) -> None:
+        cid = self.current_id()
+        if cid is not None:
+            self._command("scene3d.clipAdd", {"asset": cid, **self._clip_params()}, tr("The 3D clip was changed."))
+
+    def run_clip_apply(self) -> None:
+        clip = self.current_clip()
+        if clip is not None:
+            self._command("scene3d.clipSet", {"id": clip["id"], **self._clip_params()}, tr("The 3D clip was changed."))
+
+    def run_clip_remove(self) -> None:
+        clip = self.current_clip()
+        if clip is not None:
+            self._command("scene3d.clipRemove", {"id": clip["id"]}, tr("The 3D clip was changed."))
+
+    def run_clip_preview(self, at: int) -> None:
+        """Asks which animation time a backend must render at `at` ticks into the clip. The editor
+        draws no 3D picture itself (OPENUSD-3D-001 §11b/2); the answer is a request."""
+        clip = self.current_clip()
+        if clip is None:
+            return
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            r: dict[str, Any] = result if isinstance(result, dict) else {}
+            if r.get("inside"):
+                self.status.setText(
+                    fmt("Render request: animation time {secs} s (route {route}).", secs=f"{r.get('animationSeconds', 0.0):.3f}", route=r.get("route", "A"))
+                )
+            else:
+                self.status.setText(tr("That time is outside the clip."))
+
+        self.engine.execute("scene3d.clipPreview", {"id": clip["id"], "at": at}, on_reply=got, on_error=self._failed)
 
     # ----- actions -----
     def choose_import(self) -> None:
@@ -296,6 +443,10 @@ class Scene3dPanel(QDialog):
                 for a in self._assets
             ],
             "current": self.current_id(),
+            "clips": [
+                {"id": c.get("id"), "name": c.get("name"), "camera": c.get("camera"), "animation": c.get("animation"), "loop": c.get("loop")}
+                for c in self._clips
+            ],
             "unsupported": [self.unsupported.item(i).text() for i in range(self.unsupported.count())],
             "dependencies": [self.dependencies.item(i).text() for i in range(self.dependencies.count())],
             "status": self.status.text(),

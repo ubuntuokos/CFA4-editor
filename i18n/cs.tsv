@@ -5661,6 +5661,10 @@ export.summary	Low	nízká
 	Cannot be read	Nelze přečíst
 	missing	chybí
 	The 3D asset was removed.	3D aktivum bylo odstraněno.
+	3D clips of this asset:	3D klipy tohoto zdroje:
+	The 3D clip was changed.	3D klip byl změněn.
+	Render request: animation time {secs} s (route {route}).	Požadavek na vykreslení: čas animace {secs} s (cesta {route}).
+	That time is outside the clip.	Tento čas je mimo klip.
 	The 3D asset was imported.	3D aktivum bylo importováno.
 	Clip Black	Ořez černé
 	Clip White	Ořez bílé

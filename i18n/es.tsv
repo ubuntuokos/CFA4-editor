@@ -5668,6 +5668,10 @@
 	Cannot be read	No se puede leer
 	missing	falta
 	The 3D asset was removed.	Se eliminó el activo 3D.
+	3D clips of this asset:	Clips 3D de este recurso:
+	The 3D clip was changed.	Se cambió el clip 3D.
+	Render request: animation time {secs} s (route {route}).	Solicitud de renderizado: tiempo de animación {secs} s (ruta {route}).
+	That time is outside the clip.	Ese instante queda fuera del clip.
 	The 3D asset was imported.	Se importó el activo 3D.
 	Clip Black	Recorte de negro
 	Clip White	Recorte de blanco

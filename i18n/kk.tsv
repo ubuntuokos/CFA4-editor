@@ -5663,6 +5663,10 @@ export.summary	Low	төмен
 	Cannot be read	Оқу мүмкін емес
 	missing	жоқ
 	The 3D asset was removed.	3D активі жойылды.
+	3D clips of this asset:	Осы активтің 3D клиптері:
+	The 3D clip was changed.	3D клип өзгертілді.
+	Render request: animation time {secs} s (route {route}).	Рендерлеу сұрауы: анимация уақыты {secs} с ({route} жолы).
+	That time is outside the clip.	Бұл уақыт клиптен тыс.
 	The 3D asset was imported.	3D активі импортталды.
 	Clip Black	Қараны қию
 	Clip White	Ақты қию

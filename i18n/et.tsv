@@ -5663,6 +5663,10 @@ export.summary	Low	madal
 	Cannot be read	Ei saa lugeda
 	missing	puudub
 	The 3D asset was removed.	3D-vara eemaldati.
+	3D clips of this asset:	Selle varamu 3D-klipid:
+	The 3D clip was changed.	3D-klippi muudeti.
+	Render request: animation time {secs} s (route {route}).	Renderdamise päring: animatsiooni aeg {secs} s (tee {route}).
+	That time is outside the clip.	See ajahetk jääb klipist välja.
 	The 3D asset was imported.	3D-vara imporditi.
 	Clip Black	Musta piiramine
 	Clip White	Valge piiramine
