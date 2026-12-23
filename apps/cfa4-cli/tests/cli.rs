@@ -27,6 +27,23 @@ fn help_and_usage_errors() {
     assert_eq!(cli(&["mcp", "--bridge", "0.0.0.0:9876"]).status.code(), Some(2));
 }
 
+/// CFA4-FF-CLI-001 §8 (NY-5, NY-3, NY-7): `ff` is in the help, a refused option is named with exit 2,
+/// and the dry-run JSON carries its schema version. No ffmpeg needed.
+#[test]
+fn ff_is_in_the_help_and_its_contract_holds() {
+    let h = cli(&["help"]);
+    let text = String::from_utf8_lossy(&h.stdout);
+    assert!(text.contains("ff [-y|-n] -i <input>"), "`cfa4-cli help` has no ff section");
+    assert_eq!(cli(&["ff", "--help"]).stdout, h.stdout);
+    let bad = cli(&["ff", "-i", "a.mov", "-filter_complex", "x", "o.mp4"]);
+    assert_eq!(bad.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&bad.stderr).starts_with("cfa4-cli: ff: -filter_complex:"), "{}", String::from_utf8_lossy(&bad.stderr));
+    let dry = cli(&["ff", "-i", "a.mov", "-an", "-y", "o.mp4", "--dry-run"]);
+    let v = json_out(&dry);
+    assert_eq!(v["schema_version"], json!(1));
+    assert_eq!(v["calls"][2]["command"], json!("file.exportMedia"));
+}
+
 #[test]
 fn version_after_global_options() {
     let want = format!("CFA4 CLI {}\n", env!("CARGO_PKG_VERSION"));

@@ -130,6 +130,20 @@ SUBCOMMANDS
                                 instead. Offline media (missing, made offline, unreadable) renders
                                 as placeholder frames: the export then lists it in `offlineMedia`,
                                 warns on stderr and exits 1, unless --allow-offline accepts it
+  ff [-y|-n] -i <input> [options] <output>
+                                ffmpeg-style transcoding on the engine (docs/cli-ff.md): one input,
+                                one output, options before the output file. Supported: -c:v /
+                                -codec:v / -vcodec (a codec from `codecs`), -c:a / -codec:a / -acodec
+                                (aac, flac, opus, ac3, mp2, pcm_*), -c / -codec (both), -b:v (800k, 5M),
+                                -crf 0-51, -preset (a CFA4 export preset, not an ffmpeg speed
+                                preset), -s WxH, -vf scale=W:H, -r N or N/D, -ss / -to / -t (exact
+                                times: 90, 1:30.5, 00:01:30.500), -an, -vn, -f, -y, -n; accepted and
+                                ignored: -hide_banner, -nostdin, -loglevel, -v. Not supported yet
+                                (usage error): -c copy, -b:a, -map, -metadata. Any other option is an
+                                error that names it (exit 2), never silently ignored. --dry-run prints
+                                the engine calls as JSON (\"schema_version\": 1) and runs nothing.
+                                Exit 0 done, 1 run error (missing input, existing output without -y,
+                                export failed), 2 usage error
   export --list-presets [query] list export presets (name, category, format) as JSON
   render --seconds S --out f.png [--scale 0.5] [--allow-offline]
                                 render one Program frame to PNG (offline media: as for export)
