@@ -498,3 +498,47 @@ def dub_request(voice: str | None, language: str | None, original: str) -> tuple
             return None
         params["language"] = language
     return "quickClip.dub", params
+
+
+# the status bar's activity indicator (F4): what runs now, else whether the last command failed
+ACTIVITY_LABELS: dict[str, str] = {
+    "transcribing": N_("TRANSCRIPT"),
+    "generating": N_("GENERATING"),
+    "error": N_("ERROR"),
+}
+
+
+@dataclass
+class Activity:
+    """The quick-mode window's activity: transcription (speech to text) and generation (narration
+    and dub voices) can run at once; a running one is shown before an earlier error, transcription
+    before generation. An error stays until the next command starts or succeeds."""
+
+    running: dict[str, int] = field(default_factory=lambda: {"transcribing": 0, "generating": 0})
+    error: str | None = None
+
+    def start(self, kind: str) -> None:
+        if kind in self.running:
+            self.running[kind] += 1
+            self.error = None
+
+    def finish(self, kind: str, error: str | None = None) -> None:
+        """One ``kind`` job ended; ``error`` is its message when it failed."""
+        if kind in self.running and self.running[kind] > 0:
+            self.running[kind] -= 1
+        self.error = error if error else None
+
+    def fail(self, message: str) -> None:
+        """A command outside the running jobs failed."""
+        self.error = message or "?"
+
+    def succeed(self) -> None:
+        self.error = None
+
+    @property
+    def state(self) -> str:
+        """``transcribing``, ``generating``, ``error`` or ``""`` (nothing to show)."""
+        for kind in ("transcribing", "generating"):
+            if self.running.get(kind, 0) > 0:
+                return kind
+        return "error" if self.error is not None else ""
