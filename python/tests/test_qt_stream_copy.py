@@ -262,11 +262,13 @@ class DeferredEngine(FakeEngine):
     def __init__(self) -> None:
         super().__init__()
         self.held: list[tuple[dict[str, Any], Any]] = []
+        self.errors: list[Any] = []
 
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         if command == "export.analyze" and params and "tracks" in params:
             self.calls.append((command, params))
             self.held.append((params, on_reply))
+            self.errors.append(on_error)
             return 0
         return super().execute(command, params, on_reply, on_error)
 
@@ -292,6 +294,24 @@ def test_a_late_target_answer_for_an_old_selection_is_ignored(app: Any) -> None:
     held[1][1](open_everything, None)  # the answer for the current selection
     enabled = {str(d.container.itemData(i)): model.item(i).isEnabled() for i in range(d.container.count())}  # type: ignore[attr-defined]
     assert enabled["webm"] is True
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
+def test_a_failed_target_analysis_does_not_forget_a_running_copy(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = DeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/clip.mp4")
+    d.run_analyze()
+    item = d.tracks.item(1)
+    assert item is not None
+    item.setCheckState(QtCore.Qt.CheckState.Unchecked)  # asks for tracks [0]
+    d._job = 7  # the copy started meanwhile
+    w.engine.errors[-1]("engine said no")  # the targets-only analysis fails
+    assert d._job == 7, "the running copy must stay tracked"
+    assert d.status.text() == "engine said no"
     w.close()
     w.deleteLater()
     app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)

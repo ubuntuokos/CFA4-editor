@@ -371,8 +371,14 @@ class StreamCopyDialog(QDialog):
             "export.analyze",
             {"scope": "copy", **asked[0], "tracks": asked[1]},
             on_reply=got,
-            on_error=self._failed,
+            on_error=lambda message: self._analyze_failed(asked, message),
         )
+
+    def _analyze_failed(self, asked: tuple[Any, Any], message: str) -> None:
+        """A failed targets-only analysis only reports itself: it never touches a running copy."""
+        if (self.source_params(), self.selected_tracks()) != asked:
+            return  # an answer for an old selection
+        self.status.setText(message)
 
     def _invalidate_plan(self) -> None:
         self._plan = None
