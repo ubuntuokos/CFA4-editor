@@ -26,6 +26,7 @@ pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
+pub mod cloner;
 pub mod color;
 pub mod commands;
 pub mod contact_sheet;
@@ -1741,6 +1742,8 @@ mod camera_proxies_tests;
 mod captions_titles_tests;
 #[cfg(test)]
 mod clip_ops_tests;
+#[cfg(test)]
+mod cloner_tests;
 #[cfg(test)]
 mod color_tests;
 #[cfg(test)]
