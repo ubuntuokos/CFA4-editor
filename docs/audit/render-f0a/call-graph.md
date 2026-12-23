@@ -215,6 +215,9 @@ graph LR
 | `cfa4-engine/clip_ops.rs` | `cfa4-project` | `Bin`, `EffectInstance`, `Marker`, `Param`, `graphic`, `resolve_auto_points` |
 | `cfa4-engine/clip_ops.rs` | `cfa4-render` | `source_size` |
 | `cfa4-engine/clip_ops.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-engine/cloner.rs` | `cfa4-geom` | `Vec2` |
+| `cfa4-engine/cloner.rs` | `cfa4-project` | `ClipId`, `Track`, `TrackId`, `TrackItem` |
+| `cfa4-engine/cloner.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-engine/color.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/color.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/color.rs` | `cfa4-geom` | `Vec2` |

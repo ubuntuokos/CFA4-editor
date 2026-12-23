@@ -9787,6 +9787,36 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "Track",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/color.rs",
    "item": "ColorSpace",
    "to": "cfa4-color"
