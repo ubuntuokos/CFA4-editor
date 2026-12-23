@@ -353,6 +353,26 @@ class SourceDeferredEngine(FakeEngine):
         return super().execute(command, params, on_reply, on_error)
 
 
+def test_a_late_analysis_is_ignored_when_the_source_went_away_and_came_back(app: Any) -> None:
+    w = FakeWindow()
+    w.engine = SourceDeferredEngine()
+    d = StreamCopyDialog(w, None, w)
+    d.source.setText("/m/a.mp4")
+    d.run_analyze()
+    d.source.setText("/m/b.mp4")
+    d.source.setText("/m/a.mp4")  # A -> B -> A: the first answer is for a request that was retired
+    d.run_analyze()
+    assert len(w.engine.held) == 2
+    w.engine.held[0][1]({"tracks": [{"track": 0, "kind": "video", "codec": "avc", "samples": 3}]}, None)
+    assert d.tracks.count() == 0 and d.ui_state()["analyzed"] is False
+    assert d.status.text() == "Analyzing…", "the newer analysis keeps its status"
+    w.engine.held[1][1]({"tracks": [{"track": 0, "kind": "video", "codec": "avc", "samples": 3}]}, None)
+    assert d.tracks.count() == 1 and d.ui_state()["analyzed"] is True
+    w.close()
+    w.deleteLater()
+    app.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+
+
 def test_a_late_analysis_for_an_old_source_is_ignored(app: Any) -> None:
     w = FakeWindow()
     w.engine = SourceDeferredEngine()
