@@ -99,10 +99,18 @@ Vietnamese); against Premiere's 10 languages we cover all 10. **~35%, 150–230 
 work (RTL and complex shaping in the egui interface) is the largest and least parallel part.
 Every language needs native-speaker review (human).
 
+**Not supported languages (owner decision 2026-12-20, `CFA4-FINAL-PLAN` L-22).** Hindi (`hi`) and Arabic (`ar`) are **not supported
+languages**: they are not in `LANGUAGES` (`python/cfa4_qt/i18n.py`) and have no catalog. The rows above stay for the record. Adding one
+needs a new owner decision and its own plan (RTL interface layout, Devanagari shaping, fonts; #395 for Arabic titles).
+
+**Updates (L-26).** There is no apt repository or Flathub entry; an update is the replacement of the released package, checked
+against `SHA256SUMS.txt`, and the interface makes no network update check.
+
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-20 | minor | Hindi and Arabic recorded as not supported languages (FINAL-PLAN L-22); no update repository, update by package replacement (L-26) |
 | 2026-11-10 | minor | Polish (pl) added, complete: 4,072 entries (570 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Turkish (tr) added, complete: 4,072 entries (500 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |
 | 2026-11-10 | minor | Dutch (nl) added, complete: 4,072 entries (503 imported from craft-i18n), in egui's Edit ▸ Language, Settings, System Language and the Qt GUI |

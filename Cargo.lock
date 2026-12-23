@@ -1249,6 +1249,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ac4"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-account-client"
 version = "0.10.0"
 dependencies = [
@@ -1580,6 +1589,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audio-dsp",
  "cfa4-automation",
+ "cfa4-capture",
  "cfa4-codecs",
  "cfa4-crypt",
  "cfa4-engine",
@@ -1957,6 +1967,7 @@ dependencies = [
  "cfa4-hevc",
  "cfa4-hte",
  "cfa4-iab",
+ "cfa4-ingest",
  "cfa4-interchange",
  "cfa4-isobmff",
  "cfa4-live",
@@ -2128,13 +2139,18 @@ name = "cfa4-ffmpeg"
 version = "0.10.0"
 dependencies = [
  "cfa4-audio-dsp",
+ "cfa4-bitstream",
  "cfa4-codecs",
  "cfa4-color",
  "cfa4-dng",
+ "cfa4-export",
  "cfa4-frame",
+ "cfa4-isobmff",
  "cfa4-media",
  "cfa4-metrics",
+ "cfa4-project",
  "cfa4-qc",
+ "cfa4-render",
  "cfa4-route",
  "cfa4-testkit",
  "cfa4-time",

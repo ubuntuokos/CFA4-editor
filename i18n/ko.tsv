@@ -6341,3 +6341,69 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+	Routes in use	사용 중인 경로
+	Runs on	실행 위치
+	Then	다음
+	No job has chosen a route yet.	아직 경로를 선택한 작업이 없습니다.
+	Compositing (preview and export)	합성(미리보기 및 내보내기)
+	H.264 export encoding	H.264 내보내기 인코딩
+	H.265 export encoding	H.265 내보내기 인코딩
+	not enough free memory	여유 메모리가 부족합니다
+	the backend does not take this job here	이 백엔드는 여기서 이 작업을 맡지 않습니다
+	A note stays inside one section.	메모는 한 섹션 안에 머뭅니다.
+	Acceptance change	수락 기준 변경
+	Accepted	수락됨
+	Add note on selection	선택 영역에 메모 추가
+	Annotations	주석
+	Blocking issue	차단 문제
+	Comment {n}: {body}	댓글 {n}: {body}
+	Compare versions	버전 비교
+	Compare with this version	이 버전과 비교
+	Decision	결정
+	Deferred	보류됨
+	Dependency	의존성
+	Missing requirement	누락된 요구 사항
+	New version: {place}	새 버전: {place}
+	Place on selection	선택 영역에 배치
+	Question	질문
+	Resolve	해결
+	Risk	위험
+	Save comment	댓글 저장
+	Scope violation	범위 위반
+	Select some text first.	먼저 텍스트를 선택하세요.
+	The scope changed: {fields}	범위가 바뀌었습니다: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	선택 영역이 메모를 달 수 없는 텍스트에 있습니다(표와 인용문은 불가).
+	The selection is too long for a note.	선택 영역이 메모로는 너무 깁니다.
+	The two versions have the same content.	두 버전의 내용이 같습니다.
+	Version {n}: {title}	버전 {n}: {title}
+	Withdraw	철회
+	Write a comment first.	먼저 댓글을 작성하세요.
+	You	나
+	Your comment on the selected text	선택한 텍스트에 대한 내 댓글
+	added	추가됨
+	answered by the agent	에이전트가 답함
+	carried here	여기로 옮겨짐
+	changed	변경됨
+	here	여기
+	moved	이동됨
+	needs a new place	새 위치 필요
+	no longer provided	더 이상 제공되지 않음
+	now provided	이제 제공됨
+	open	열림
+	placed by you	내가 배치함
+	removed	제거됨
+	resolved	해결됨
+	text not found	텍스트를 찾을 수 없음
+	too large for a word comparison	단어 단위 비교에는 너무 큼
+	withdrawn	철회됨
+	3DL LUT	3DL LUT
+	Calibration Noise	캘리브레이션 노이즈
+	Calibration noise written to {path}.	캘리브레이션 노이즈를 {path}에 기록했습니다.
+	Common LUT Format	공통 LUT 형식
+	Create Calibration Noise	캘리브레이션 노이즈 만들기
+	Create Calibration Noise…	캘리브레이션 노이즈 만들기…
+	Cube LUT	Cube LUT
+	Export LUT	LUT 내보내기
+	Export this LUT as a CLF, cube or 3DL file	이 LUT를 CLF, cube 또는 3DL 파일로 내보냅니다
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1에 따른 대역 제한 핑크 노이즈(약 −21.5 dBFS RMS)를 24비트 WAV 파일로 기록합니다.
+	H.266 (VVC)	H.266 (VVC)

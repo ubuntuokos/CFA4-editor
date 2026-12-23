@@ -6349,3 +6349,69 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+	Routes in use	Anvendte ruter
+	Runs on	Kører på
+	Then	Derefter
+	No job has chosen a route yet.	Ingen opgave har valgt en rute endnu.
+	Compositing (preview and export)	Sammensætning (forhåndsvisning og eksport)
+	H.264 export encoding	H.264-eksportkodning
+	H.265 export encoding	H.265-eksportkodning
+	not enough free memory	ikke nok ledig hukommelse
+	the backend does not take this job here	backenden tager ikke denne opgave her
+	A note stays inside one section.	En note bliver inden for ét afsnit.
+	Acceptance change	Ændring af acceptkriterier
+	Accepted	Accepteret
+	Add note on selection	Tilføj note til markeringen
+	Annotations	Noter
+	Blocking issue	Blokerende problem
+	Comment {n}: {body}	Kommentar {n}: {body}
+	Compare versions	Sammenlign versioner
+	Compare with this version	Sammenlign med denne version
+	Decision	Beslutning
+	Deferred	Udskudt
+	Dependency	Afhængighed
+	Missing requirement	Manglende krav
+	New version: {place}	Ny version: {place}
+	Place on selection	Placér på markeringen
+	Question	Spørgsmål
+	Resolve	Løs
+	Risk	Risiko
+	Save comment	Gem kommentar
+	Scope violation	Overskridelse af omfanget
+	Select some text first.	Markér først noget tekst.
+	The scope changed: {fields}	Omfanget er ændret: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Markeringen ligger ikke i tekst, der kan bære en note (tabeller og citater kan ikke).
+	The selection is too long for a note.	Markeringen er for lang til en note.
+	The two versions have the same content.	De to versioner har samme indhold.
+	Version {n}: {title}	Version nr. {n}: {title}
+	Withdraw	Træk tilbage
+	Write a comment first.	Skriv først en kommentar.
+	You	Du
+	Your comment on the selected text	Din kommentar til den markerede tekst
+	added	tilføjet
+	answered by the agent	besvaret af agenten
+	carried here	ført hertil
+	changed	ændret
+	here	her
+	moved	flyttet
+	needs a new place	skal have et nyt sted
+	no longer provided	er ikke længere angivet
+	now provided	er nu angivet
+	open	åben
+	placed by you	placeret af dig
+	removed	fjernet
+	resolved	løst
+	text not found	teksten blev ikke fundet
+	too large for a word comparison	for stor til en ordsammenligning
+	withdrawn	trukket tilbage
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibreringsstøj
+	Calibration noise written to {path}.	Kalibreringsstøj skrevet til {path}.
+	Common LUT Format	Fælles LUT-format
+	Create Calibration Noise	Opret kalibreringsstøj
+	Create Calibration Noise…	Opret kalibreringsstøj…
+	Cube LUT	Cube LUT
+	Export LUT	Eksportér LUT
+	Export this LUT as a CLF, cube or 3DL file	Eksportér denne LUT som en CLF-, cube- eller 3DL-fil
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Båndbegrænset lyserød støj efter SMPTE ST 2095-1, ca. −21,5 dBFS RMS, skrevet som en 24-bit WAV-fil.
+	H.266 (VVC)	H.266 (VVC)

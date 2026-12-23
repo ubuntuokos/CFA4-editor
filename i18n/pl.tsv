@@ -6347,3 +6347,69 @@ export.summary	Low	niska
 	Tip	Wskazówka
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trójkątów, ścieżka {route}
 	{n} plans	{n} planów
+	Routes in use	Używane trasy
+	Runs on	Działa na
+	Then	Następnie
+	No job has chosen a route yet.	Żadne zadanie nie wybrało jeszcze trasy.
+	Compositing (preview and export)	Kompozycja (podgląd i eksport)
+	H.264 export encoding	Kodowanie H.264 przy eksporcie
+	H.265 export encoding	Kodowanie H.265 przy eksporcie
+	not enough free memory	za mało wolnej pamięci
+	the backend does not take this job here	backend nie przyjmuje tu tego zadania
+	A note stays inside one section.	Notatka zostaje w obrębie jednej sekcji.
+	Acceptance change	Zmiana kryteriów akceptacji
+	Accepted	Zaakceptowano
+	Add note on selection	Dodaj notatkę do zaznaczenia
+	Annotations	Adnotacje
+	Blocking issue	Problem blokujący
+	Comment {n}: {body}	Komentarz {n}: {body}
+	Compare versions	Porównaj wersje
+	Compare with this version	Porównaj z tą wersją
+	Decision	Decyzja
+	Deferred	Odroczono
+	Dependency	Zależność
+	Missing requirement	Brakujące wymaganie
+	New version: {place}	Nowa wersja: {place}
+	Place on selection	Umieść na zaznaczeniu
+	Question	Pytanie
+	Resolve	Rozwiąż
+	Risk	Ryzyko
+	Save comment	Zapisz komentarz
+	Scope violation	Naruszenie zakresu
+	Select some text first.	Najpierw zaznacz tekst.
+	The scope changed: {fields}	Zakres się zmienił: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Zaznaczenie nie jest w tekście, który może nieść notatkę (tabele i cytaty nie mogą).
+	The selection is too long for a note.	Zaznaczenie jest za długie na notatkę.
+	The two versions have the same content.	Obie wersje mają tę samą treść.
+	Version {n}: {title}	Wersja {n}: {title}
+	Withdraw	Wycofaj
+	Write a comment first.	Najpierw napisz komentarz.
+	You	Ty
+	Your comment on the selected text	Twój komentarz do zaznaczonego tekstu
+	added	dodano
+	answered by the agent	odpowiedział agent
+	carried here	przeniesiono tutaj
+	changed	zmieniono
+	here	tutaj
+	moved	przesunięto
+	needs a new place	wymaga nowego miejsca
+	no longer provided	już niepodane
+	now provided	teraz podane
+	open	otwarta
+	placed by you	umieszczona przez ciebie
+	removed	usunięto
+	resolved	rozwiązana
+	text not found	nie znaleziono tekstu
+	too large for a word comparison	zbyt duże na porównanie słowo po słowie
+	withdrawn	wycofana
+	3DL LUT	3DL LUT
+	Calibration Noise	Szum kalibracyjny
+	Calibration noise written to {path}.	Szum kalibracyjny zapisano w {path}.
+	Common LUT Format	Wspólny format LUT
+	Create Calibration Noise	Utwórz szum kalibracyjny
+	Create Calibration Noise…	Utwórz szum kalibracyjny…
+	Cube LUT	Cube LUT
+	Export LUT	Eksportuj LUT
+	Export this LUT as a CLF, cube or 3DL file	Eksportuj ten LUT jako plik CLF, cube lub 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Różowy szum o ograniczonym paśmie wg SMPTE ST 2095-1, około −21,5 dBFS RMS, zapisany jako 24-bitowy plik WAV.
+	H.266 (VVC)	H.266 (VVC)

@@ -6350,3 +6350,69 @@ export.summary	Low	žema
 	Tip	Patarimas
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trikampiai, maršrutas {route}
 	{n} plans	{n} planai
+	Routes in use	Naudojami maršrutai
+	Runs on	Vykdoma
+	Then	Tada
+	No job has chosen a route yet.	Dar jokia užduotis nepasirinko maršruto.
+	Compositing (preview and export)	Kompozicija (peržiūra ir eksportas)
+	H.264 export encoding	H.264 eksporto kodavimas
+	H.265 export encoding	H.265 eksporto kodavimas
+	not enough free memory	nepakanka laisvos atminties
+	the backend does not take this job here	užnugaris čia šios užduoties nevykdo
+	A note stays inside one section.	Pastaba lieka vieno skyriaus viduje.
+	Acceptance change	Priėmimo kriterijų pakeitimas
+	Accepted	Priimta
+	Add note on selection	Pridėti pastabą prie žymėjimo
+	Annotations	Pastabos
+	Blocking issue	Blokuojanti problema
+	Comment {n}: {body}	Komentaras {n}: {body}
+	Compare versions	Palyginti versijas
+	Compare with this version	Palyginti su šia versija
+	Decision	Sprendimas
+	Deferred	Atidėta
+	Dependency	Priklausomybė
+	Missing requirement	Trūkstamas reikalavimas
+	New version: {place}	Nauja versija: {place}
+	Place on selection	Padėti ant žymėjimo
+	Question	Klausimas
+	Resolve	Išspręsti
+	Risk	Rizika
+	Save comment	Išsaugoti komentarą
+	Scope violation	Apimties pažeidimas
+	Select some text first.	Pirmiausia pažymėkite tekstą.
+	The scope changed: {fields}	Apimtis pasikeitė: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Žymėjimas nėra tekste, kuris gali turėti pastabą (lentelės ir citatos negali).
+	The selection is too long for a note.	Žymėjimas per ilgas pastabai.
+	The two versions have the same content.	Abi versijos turi tą patį turinį.
+	Version {n}: {title}	Versija {n}: {title}
+	Withdraw	Atšaukti
+	Write a comment first.	Pirmiausia parašykite komentarą.
+	You	Jūs
+	Your comment on the selected text	Jūsų komentaras pažymėtam tekstui
+	added	pridėta
+	answered by the agent	atsakė agentas
+	carried here	perkelta čia
+	changed	pakeista
+	here	čia
+	moved	perkelta kitur
+	needs a new place	reikia naujos vietos
+	no longer provided	nebenurodoma
+	now provided	dabar nurodoma
+	open	atvira
+	placed by you	jūsų padėta
+	removed	pašalinta
+	resolved	išspręsta
+	text not found	tekstas nerastas
+	too large for a word comparison	per didelė žodžių palyginimui
+	withdrawn	atšaukta
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibravimo triukšmas
+	Calibration noise written to {path}.	Kalibravimo triukšmas įrašytas į {path}.
+	Common LUT Format	Bendrasis LUT formatas
+	Create Calibration Noise	Sukurti kalibravimo triukšmą
+	Create Calibration Noise…	Sukurti kalibravimo triukšmą…
+	Cube LUT	Cube LUT
+	Export LUT	Eksportuoti LUT
+	Export this LUT as a CLF, cube or 3DL file	Eksportuoti šį LUT kaip CLF, cube arba 3DL failą
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Juostos ribojamas rožinis triukšmas pagal SMPTE ST 2095-1, apie −21,5 dBFS RMS, įrašytas kaip 24 bitų WAV failas.
+	H.266 (VVC)	H.266 (VVC)

@@ -40,6 +40,7 @@ from .effect_controls import GESTURE_GAP_MS, SEND_DELAY_MS, eyedropper_icon
 
 LABEL_W = 112  # egui's label column
 VALUE_W = 58
+LUT_KEYS = ("input_lut", "look_lut")
 CURVE_BG = QColor(content.CURVE_BG)
 CURVE_GRID = QColor(content.CURVE_GRID)
 TRACK = QColor(content.SLIDER_TRACK)
@@ -616,6 +617,7 @@ class LumetriColorPanel(QWidget):
         self.headers: dict[str, SectionHeader] = {}
         self.bodies: dict[str, QWidget] = {}
         self.combos: dict[str, QComboBox] = {}
+        self.export_buttons: dict[str, QToolButton] = {}
         self.curves: list[CurveEditor] = []
         self.wheels: list[ColorWheel] = []
         self.channel_buttons: list[ChannelButton] = []
@@ -680,7 +682,18 @@ class LumetriColorPanel(QWidget):
         combo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         h.addWidget(text)
         h.addWidget(combo, 1)
-        h.addSpacing(VALUE_W - 18)
+        if key in LUT_KEYS:
+            export = QToolButton(row)
+            export.setObjectName(f"lumetri.{key}.export")
+            export.setText(tr("Export…"))
+            export.setToolTip(tr("Export this LUT as a CLF, cube or 3DL file"))
+            export.setEnabled(False)
+            export.clicked.connect(lambda _c=False, k=key: self._export_lut(k))
+            h.addWidget(export)
+            self.export_buttons[key] = export
+            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width()))
+        else:
+            h.addSpacing(VALUE_W - 18)
         v.addWidget(row)
         self.combos[key] = combo
         return combo
@@ -913,6 +926,7 @@ class LumetriColorPanel(QWidget):
         combo.addItem(tr("Browse…"), "__browse__")
         combo.setCurrentIndex(max(0, combo.findData(current)))
         combo.blockSignals(False)
+        self._sync_export_button(key)
 
     def _layout_sections(self) -> None:
         for title, head in self.headers.items():
@@ -986,6 +1000,39 @@ class LumetriColorPanel(QWidget):
             return
         if isinstance(ref, str) and ref != str((self.params.get(key) or {}).get("value") or ""):
             self.send(cmd, {"clip": self.clip_id, "lut": ref})
+
+    def _lut_ref(self, key: str) -> str | None:
+        """The ``lib:`` / ``builtin:`` reference the LUT combo shows, or None for None/Browse…."""
+        ref = self.combos[key].currentData()
+        if isinstance(ref, str) and ref.startswith(("lib:", "builtin:")):
+            return ref
+        return None
+
+    def _sync_export_button(self, key: str) -> None:
+        button = self.export_buttons.get(key)
+        if button is not None:
+            button.setEnabled(self.clip_id is not None and self._lut_ref(key) is not None)
+
+    def _export_lut(self, key: str) -> None:
+        """``lut.export`` of the LUT shown in the combo; the chosen filter or the extension picks the format."""
+        ref = self._lut_ref(key)
+        if ref is None:
+            return
+        filters = {
+            f"{tr('Common LUT Format')} (*.clf)": "clf",
+            f"{tr('Cube LUT')} (*.cube)": "cube",
+            f"{tr('3DL LUT')} (*.3dl)": "3dl",
+        }
+        path, chosen = QFileDialog.getSaveFileName(self, tr("Export LUT"), "", ";;".join(filters))
+        if not path:
+            return
+        fmt = filters.get(chosen, "clf")
+        ext = path.rsplit(".", 1)[-1].lower() if "." in path.rsplit("/", 1)[-1] else ""
+        if ext in ("clf", "cube", "3dl"):
+            fmt = ext
+        else:
+            path = f"{path}.{fmt}"
+        self.send("lut.export", {"lut": ref, "path": path, "format": fmt})
 
     def _toggle_compare(self, on: bool) -> None:
         if self.program is not None:

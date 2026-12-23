@@ -19,6 +19,7 @@ mod atrac_convert;
 pub mod autosave;
 pub mod background;
 pub mod beat_markers;
+pub mod calibration_noise;
 pub mod camera;
 pub mod camera_f2;
 pub mod camera_f3;
@@ -61,6 +62,7 @@ pub mod gesture_ui;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
+pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
@@ -111,6 +113,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+mod route_cmd;
 pub mod scene3d;
 pub mod scene_detect;
 pub mod scopes;
@@ -1704,9 +1707,12 @@ mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
 #[cfg(test)]
+mod calibration_noise_tests;
+#[cfg(test)]
 mod camera_f2_tests;
 #[cfg(test)]
 mod camera_f3_tests;
+#[cfg(test)]
 mod camera_f6_tests;
 #[cfg(test)]
 mod camera_proxies_tests;
@@ -1758,6 +1764,8 @@ mod human_only_tests;
 mod image_sequence_tests;
 #[cfg(test)]
 mod individual_selection_tests;
+#[cfg(test)]
+mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]

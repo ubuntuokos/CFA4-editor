@@ -1110,6 +1110,11 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Err(e) => Reply::err(id, e),
         },
         "timecodeSync.devices" => Reply::ok(id, crate::serve_tcsync::devices(s)),
+        // the capture HAL (serve_io.rs, CFA4-DECKLINK-001 F1a.9)
+        m if crate::serve_io::owns(m) => match crate::serve_io::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
         "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),

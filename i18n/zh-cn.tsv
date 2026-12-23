@@ -6200,7 +6200,6 @@
 	Run on a volume…	在体积上运行…
 	This machine trusts this source.	此计算机信任此来源。
 	This machine does not trust this source yet: it cannot be run here.	此计算机尚未信任此来源，无法在此运行。
-# CFA4-SETTINGS-PAGES-001 §8
 	Box Blur	方框模糊
 	Blur Radius	模糊半径
 	Iterations	迭代次数
@@ -6346,3 +6345,69 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+	Routes in use	使用中的路径
+	Runs on	运行于
+	Then	然后
+	No job has chosen a route yet.	还没有任务选择路径。
+	Compositing (preview and export)	合成（预览和导出）
+	H.264 export encoding	H.264 导出编码
+	H.265 export encoding	H.265 导出编码
+	not enough free memory	可用内存不足
+	the backend does not take this job here	此后端在这里不接受该任务
+	Export this LUT as a CLF, cube or 3DL file	将此 LUT 导出为 CLF、cube 或 3DL 文件
+	Common LUT Format	通用 LUT 格式（CLF）
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	导出 LUT
+	A note stays inside one section.	批注只能留在同一个章节内。
+	Acceptance change	验收标准变更
+	Accepted	已接受
+	Add note on selection	为所选内容添加批注
+	Annotations	批注
+	Blocking issue	阻塞问题
+	Comment {n}: {body}	评论 {n}:{body}
+	Compare versions	比较版本
+	Compare with this version	与此版本比较
+	Decision	决定
+	Deferred	已推迟
+	Dependency	依赖
+	Missing requirement	缺失的需求
+	New version: {place}	新版本:{place}
+	Place on selection	放到所选内容上
+	Question	问题
+	Resolve	解决
+	Risk	风险
+	Save comment	保存评论
+	Scope violation	范围越界
+	Select some text first.	请先选择文本。
+	The scope changed: {fields}	范围已更改:{fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	所选内容不在可添加批注的文本中(表格和引用不行)。
+	The selection is too long for a note.	所选内容太长,无法作为批注。
+	The two versions have the same content.	两个版本的内容相同。
+	Version {n}: {title}	版本 {n}:{title}
+	Withdraw	撤回
+	Write a comment first.	请先写评论。
+	You	你
+	Your comment on the selected text	你对所选文本的评论
+	added	已添加
+	answered by the agent	代理已回复
+	carried here	已带到此处
+	changed	已更改
+	here	此处
+	moved	已移动
+	needs a new place	需要新位置
+	no longer provided	不再提供
+	now provided	现已提供
+	open	未解决
+	placed by you	由你放置
+	removed	已移除
+	resolved	已解决
+	text not found	未找到文本
+	too large for a word comparison	太大,无法逐词比较
+	withdrawn	已撤回
+	Create Calibration Noise…	创建校准噪声…
+	Create Calibration Noise	创建校准噪声
+	Calibration Noise	校准噪声
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 带限粉红噪声，约 -21.5 dBFS RMS，写入 24 位 WAV 文件。
+	Calibration noise written to {path}.	校准噪声已写入 {path}。
+	H.266 (VVC)	H.266 (VVC)
