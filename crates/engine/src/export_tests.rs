@@ -700,6 +700,11 @@ fn every_builtin_preset_exports_and_ffprobe_confirms() {
                 assert_eq!(v["codec_name"], codec, "{name}");
                 assert_eq!(a["codec_name"], "pcm_s24le", "{name}");
             }
+            "hevc" => {
+                assert!(fmt_name.contains("mp4"), "{name}: {fmt_name}");
+                assert_eq!(v["codec_name"], "hevc", "{name}");
+                assert_eq!(a["codec_name"], "aac", "{name}");
+            }
             other => panic!("{name}: unexpected format {other}"),
         }
     }
@@ -802,7 +807,7 @@ fn user_presets_persist_with_favourites_import_and_export() {
     let favs = s.execute("export.presets.list", json!({"favorites": true})).unwrap()["presets"].as_array().unwrap().len();
     assert_eq!(favs, 2);
     let hits = s.execute("export.presets.list", json!({"query": "prores"})).unwrap()["presets"].as_array().unwrap().len();
-    assert_eq!(hits, 8, "seven QuickTime ProRes presets and MXF OP1a ProRes 422 HQ");
+    assert_eq!(hits, 10, "eight QuickTime ProRes presets and two MXF OP1a ProRes 422 HQ (one a 4K Exchange preset)");
     // #1371: the query also matches the format id and the normalised label
     let h264_only = s.execute("export.presets.list", json!({"format": "h264"})).unwrap()["presets"].as_array().unwrap().len();
     let mut count = |q: &str| s.execute("export.presets.list", json!({"query": q})).unwrap()["presets"].as_array().unwrap().len();
