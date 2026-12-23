@@ -28,7 +28,8 @@ REQUIRED_LANGS = ("hu", "es")
 FOREIGN_SUFFIXES = (".ts", ".qm", ".po", ".mo", ".xlf")
 TOOL_CALL = re.compile(r"\b(lupdate|lrelease)\b")
 TOOL_SUFFIXES = {".py", ".rs", ".sh", ".yml", ".yaml", ".toml", ".txt", ".cmake"}
-SKIP_TOOL_SCAN = ("vendor/", "docs/", "scripts/ci/i18n_check.py", "scripts/ci/rules_guard.py")
+SKIP_TOOL_SCAN = ("vendor/", "docs/", "scripts/ci/i18n_check.py",
+    "scripts/ci/test_i18n_check.py", "scripts/ci/rules_guard.py")
 PARTIAL = {"en", "en-gb", "en-au"}
 # The entries-vs-hu share is informational (hu also holds engine labels); only a large gap is flagged.
 COVERAGE = 0.90
