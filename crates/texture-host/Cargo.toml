@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-texture-host"
+description = "Host side of the KTX texture worker (layer L1): runs the pinned `ktx` tool as a separate process under Landlock and seccomp, writes only into one staging directory, bounds time and output, hashes the result, never lets a worker failure reach the engine (plan CFA4-TECH-INTEL-TSNC-001, P3a)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+cfa4-sandbox = { workspace = true }
+cfa4-texture-backend = { workspace = true }
