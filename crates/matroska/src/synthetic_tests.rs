@@ -445,6 +445,14 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     assert!(crate::meta::parse_colour(&twice).lossy);
     // a uint of nine bytes is cut to eight by the reader
     assert!(crate::meta::parse_colour(&[0x55, 0xB9, 0x89, 0, 0, 0, 0, 0, 0, 0, 1, 2]).lossy);
+    // an unknown child is not carried by the writer; Void and CRC-32 are not colour data
+    assert!(crate::meta::parse_colour(&[0x55, 0xFF, 0x81, 0x07]).lossy);
+    assert!(!crate::meta::parse_colour(&[0xEC, 0x81, 0x00]).lossy);
+    // an empty MatrixCoefficients means its schema default 2; an explicit zero stays zero
+    assert_eq!(crate::meta::parse_colour(&[0x55, 0xB1, 0x80]).matrix_coefficients, Some(2));
+    let mut zero = Vec::new();
+    el_uint(&mut zero, crate::element_ids::MATRIX_COEFFICIENTS, 0);
+    assert_eq!(crate::meta::parse_colour(&zero).matrix_coefficients, Some(0));
 }
 
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream

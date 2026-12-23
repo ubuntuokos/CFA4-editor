@@ -378,7 +378,9 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
         if colour_uint_field(e.id) && e.data.len() > 8 {
             c.lossy = true;
         }
-        let v = || Some(uint(e.data));
+        // an empty uint takes the schema default of its field (2, "unspecified", for these three)
+        let empty_default = if matches!(e.id, MATRIX_COEFFICIENTS | TRANSFER_CHARACTERISTICS | PRIMARIES) { 2 } else { 0 };
+        let v = || Some(if e.data.is_empty() { empty_default } else { uint(e.data) });
         match e.id {
             MATRIX_COEFFICIENTS => c.matrix_coefficients = v(),
             BITS_PER_CHANNEL => c.bits_per_channel = v(),
@@ -453,7 +455,9 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 c.lossy |= seen != 0x3ff || repeated || inner.damaged();
                 c.mastering = Some(m);
             }
-            _ => {}
+            // global Void and CRC-32 elements carry no colour data; anything else is dropped by the writer
+            0xEC | 0xBF => {}
+            _ => c.lossy = true,
         }
     }
     c.lossy |= children.damaged();
