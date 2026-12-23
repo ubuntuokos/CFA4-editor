@@ -6632,3 +6632,4 @@
 	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1을 명시하고 유효한 MainSoundConfiguration을 제공합니다(RDD 52 8.6절, ST 429-16)
 	Cloner…	복제기…
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 영상 트랙 파일의 저장 영역과 활성 영역, 그리고 정확히 하나의 MCASubDescriptors 요소를 제공합니다(RDD 52 8.6절, ST 429-16)

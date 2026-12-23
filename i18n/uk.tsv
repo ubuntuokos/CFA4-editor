@@ -6621,3 +6621,4 @@
 	The driver catalog could not be read.	Не вдалося прочитати каталог драйверів.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset вказує DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 і містить припустиму MainSoundConfiguration (RDD 52, розділ 8.6, ST 429-16)
 	Cloner…	Клонер…
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задає збережену й активну область зображення файлу відеодоріжки та рівно один елемент MCASubDescriptors (RDD 52, розділ 8.6, ST 429-16)
