@@ -14,3 +14,6 @@ cfa4-texture-model = { workspace = true }
 cfa4-texture-backend = { workspace = true }
 cfa4-texture-host = { workspace = true }
 sha2 = { workspace = true }
+cfa4-metrics = { workspace = true }
+# zlib inflate for the PNG reader of the quality step (the same crate and features as `vobsub`)
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
