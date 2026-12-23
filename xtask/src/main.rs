@@ -270,6 +270,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("texture-ktx", "texture-model"),
     ("texture-ktx", "texture-backend"),
     ("texture-ktx", "texture-host"),
+    ("texture-ktx", "metrics"),
     ("media", "frame"),
     ("io-core", "frame"),
     ("capture", "frame"),
