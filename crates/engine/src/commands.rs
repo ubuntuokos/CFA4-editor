@@ -53,10 +53,11 @@ pub fn command_specs() -> &'static [CommandSpec] {
 
 /// Commands that enforce a human decision (ADR 0017, R5.12): approval, execution authorization and their
 /// revocation. The list lives here, in the registry, not with the callers; a new member needs an ADR
-/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3.
+/// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
+/// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 pub const HUMAN_ONLY: &[&str] =
-    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log", "aiRuntime.acceptLicense"];
+    &["expr.approve", "expr.revoke", "gate.review", "gate.promote", "gate.notApplicable", "external.approval.decide", "external.log", "aiRuntime.acceptLicense", "ai.job.approve"];
 
 /// Whether `id` is a `human_only` command.
 pub fn is_human_only(id: &str) -> bool {
@@ -1951,6 +1952,53 @@ fn build() -> Vec<CommandSpec> {
             crate::export_tools::pump_queue(s, false);
             Ok(serde_json::json!({"id": id, "state": state}))
         }),
+        // CFA4-AI-JOBS-001 WP5: a person's decision on an AI job step's writing tool call. The
+        // shared entry point refuses it (human_only, ADR 0017); only the GUI's gesture path runs
+        // it. This is the only writer of APPROVED on the session's approval ledger (D-G); license
+        // acceptance is a different record and never goes through here.
+        cmd!(
+            "ai.job.approve",
+            "Decide on an AI Job Step",
+            [],
+            None,
+            r#"{"id":str,"version":n,"action":"approve|reject|expire","note":str?}"#,
+            always,
+            |s, p| {
+                const C: &str = "ai.job.approve";
+                let id = str_p(p, "id").filter(|v| !v.is_empty()).ok_or_else(|| bad(C, "need `id` (the AI job task id)"))?;
+                let version = u64_p(p, "version")
+                    .and_then(|v| u32::try_from(v).ok())
+                    .filter(|v| *v >= 1)
+                    .ok_or_else(|| bad(C, "need `version` (the step number, 1 or more)"))?;
+                let action = str_p(p, "action").ok_or_else(|| bad(C, "need `action` (approve, reject, expire)"))?;
+                let note = str_p(p, "note").unwrap_or("");
+                let to = match action {
+                    "approve" => cfa4_approval::ApprovalStatus::Approved,
+                    "reject" | "expire" => cfa4_approval::ApprovalStatus::Rejected,
+                    _ => return Err(bad(C, format!("unknown action `{action}`; use approve, reject or expire"))),
+                };
+                let current = match s.approvals.status(id, version) {
+                    Some(status) => status,
+                    None => return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: "ABSENT".into() }),
+                };
+                if current != cfa4_approval::ApprovalStatus::PendingReview {
+                    return Err(EngineError::StaleVersion { id: id.to_owned(), version, current: current.name().into() });
+                }
+                let note = if action == "expire" { if note.is_empty() { "expired".to_string() } else { format!("expired: {note}") } } else { note.to_string() };
+                let record = s
+                    .approvals
+                    .transition(id, version, to, cfa4_approval::Actor::User("person".into()), false, false, &note)
+                    .map_err(|e| bad(C, e.to_string()))?;
+                Ok(json!({
+                    "id": id,
+                    "version": version,
+                    "action": action,
+                    "status": record.to.name(),
+                    "seq": record.seq,
+                    "note": record.note,
+                }))
+            }
+        ),
         // ACS-5: would a task asked for now start, wait (and why) or not run here? Nothing is reserved.
         query!(
             "tasks.check",

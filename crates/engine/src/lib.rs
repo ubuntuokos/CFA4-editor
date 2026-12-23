@@ -220,6 +220,9 @@ pub enum EngineError {
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
     HumanOnlyPrefRefused(String),
+    /// An `ai.job.approve` decision named a job step that is not in `PENDING_REVIEW` (WP5).
+    #[error("CONFLICT_STALE_VERSION: job `{id}` step {version} is {current}, not PENDING_REVIEW; nothing was changed")]
+    StaleVersion { id: String, version: u32, current: String },
     /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
     #[error(
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
@@ -612,6 +615,9 @@ pub struct Session {
     pub external_approvals: external_approval::Approvals,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
+    /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
+    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written.
+    pub approvals: cfa4_approval::ApprovalLedger,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -769,6 +775,7 @@ impl Session {
             external_log_path: None,
             external_approvals: Default::default(),
             expr_trust: Default::default(),
+            approvals: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -1686,6 +1693,8 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 
 #[cfg(test)]
 mod aaf_omf_tests;
+#[cfg(test)]
+mod ai_jobs_approve_tests;
 #[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
