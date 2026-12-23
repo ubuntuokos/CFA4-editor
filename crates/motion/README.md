@@ -76,6 +76,15 @@ The mapping rule is documented here and checked on the native side by the easing
 adapter that applies a recipe to a clip is an F4/F5 step (it needs the Timeline Adapter and the approval core
 from F4, and `cfa4-recipe` itself, which F1 delivers in its own pull request).
 
+## Cloner and Effector in the editor (`motion.cloner`)
+
+`crates/engine/src/cloner.rs` calls the repeater and the effector: `motion.cloner` (Clip ▸ Motion ▸ Cloner…)
+turns one video clip into `count` ordinary clips, each on a new video track above the others, with the Motion
+position, rotation, scale and the Opacity the repeater (and the optional effector) gives it. Copy 0 is the
+original. A value the clip already animates stays animated (every keyframe gets the change). The copies are plain
+clips, so the render, the export and the undo stack need no change. The trim path is not wired: the editor has no
+path or shape layer to draw it on (it waits for the VFX-001 shape layer).
+
 ## Not built here, and why (registered, not forgotten)
 
 | Primitive | Status | Reason |

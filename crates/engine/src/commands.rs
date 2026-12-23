@@ -4203,6 +4203,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::calibration_noise::commands());
     v.extend(crate::pack::commands());
     v.extend(crate::recipes::commands());
+    v.extend(crate::cloner::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
     v.extend(crate::gate::commands());
