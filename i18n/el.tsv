@@ -6349,3 +6349,7 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Κατάσταση DCP-o-matic
+	Make DCP with DCP-o-matic…	Δημιουργία DCP με το DCP-o-matic…
+	Make KDM with DCP-o-matic…	Δημιουργία KDM με το DCP-o-matic…

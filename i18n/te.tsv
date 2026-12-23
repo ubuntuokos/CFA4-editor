@@ -6310,3 +6310,7 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic స్థితి
+	Make DCP with DCP-o-matic…	DCP-o-maticతో DCP సృష్టించండి…
+	Make KDM with DCP-o-matic…	DCP-o-maticతో KDM సృష్టించండి…

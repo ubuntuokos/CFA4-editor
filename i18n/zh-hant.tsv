@@ -6346,3 +6346,7 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 狀態
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 製作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 製作 KDM…

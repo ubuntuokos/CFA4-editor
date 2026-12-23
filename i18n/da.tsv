@@ -6349,3 +6349,7 @@ export.summary	Low	lav
 	Tip	Råd
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trekanter, rute {route}
 	{n} plans	{n} planer
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	Opret DCP med DCP-o-matic…
+	Make KDM with DCP-o-matic…	Opret KDM med DCP-o-matic…

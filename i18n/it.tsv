@@ -6347,3 +6347,7 @@
 	Tip	Suggerimento
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triangoli, percorso {route}
 	{n} plans	{n} piani
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stato di DCP-o-matic
+	Make DCP with DCP-o-matic…	Crea DCP con DCP-o-matic…
+	Make KDM with DCP-o-matic…	Crea KDM con DCP-o-matic…

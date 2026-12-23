@@ -6347,3 +6347,7 @@ export.summary	Low	thấp
 	Tip	Mẹo
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} tam giác, tuyến {route}
 	{n} plans	{n} kế hoạch
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Trạng thái DCP-o-matic
+	Make DCP with DCP-o-matic…	Tạo DCP bằng DCP-o-matic…
+	Make KDM with DCP-o-matic…	Tạo KDM bằng DCP-o-matic…

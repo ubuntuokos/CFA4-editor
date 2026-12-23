@@ -6341,3 +6341,7 @@
 	Tip	팁
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): 삼각형 {triangles}개, 경로 {route}
 	{n} plans	계획 {n}개
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 상태
+	Make DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	Make KDM with DCP-o-matic…	DCP-o-matic으로 KDM 만들기…

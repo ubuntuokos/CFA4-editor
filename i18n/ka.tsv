@@ -6350,3 +6350,7 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-ის სტატუსი
+	Make DCP with DCP-o-matic…	DCP-ის შექმნა DCP-o-matic-ით…
+	Make KDM with DCP-o-matic…	KDM-ის შექმნა DCP-o-matic-ით…

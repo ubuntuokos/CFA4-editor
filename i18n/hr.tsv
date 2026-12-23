@@ -6349,3 +6349,7 @@ export.summary	Low	niska
 	Tip	Savjet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trokuta, putanja {route}
 	{n} plans	{n} planova
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stanje DCP-o-matica
+	Make DCP with DCP-o-matic…	Izradi DCP s DCP-o-maticom…
+	Make KDM with DCP-o-matic…	Izradi KDM s DCP-o-maticom…

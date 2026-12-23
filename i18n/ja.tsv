@@ -6356,3 +6356,7 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic の状態
+	Make DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	Make KDM with DCP-o-matic…	DCP-o-matic で KDM を作成…

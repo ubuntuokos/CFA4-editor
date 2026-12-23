@@ -6346,3 +6346,7 @@
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 个三角形，路径 {route}
 	{n} plans	{n} 个计划
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 状态
+	Make DCP with DCP-o-matic…	使用 DCP-o-matic 制作 DCP…
+	Make KDM with DCP-o-matic…	使用 DCP-o-matic 制作 KDM…

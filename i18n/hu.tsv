@@ -6581,3 +6581,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic állapota
+	Make DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
+	Make KDM with DCP-o-matic…	KDM készítése DCP-o-matic-kal…
