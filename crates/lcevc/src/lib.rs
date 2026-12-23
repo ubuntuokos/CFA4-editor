@@ -22,7 +22,7 @@ mod decoder;
 mod entropy;
 mod residual;
 
-pub use config::Chroma;
+pub use config::{Chroma, FieldType};
 pub use decoder::{Decoded, Decoder, Picture};
 
 /// Why an LCEVC access unit could not be decoded.
@@ -30,7 +30,7 @@ pub use decoder::{Decoded, Decoder, Picture};
 pub enum Error {
     /// Damaged or non-conforming data.
     Invalid(&'static str),
-    /// A valid feature the decoder does not implement (tiles, field pictures, dithering).
+    /// A valid feature the decoder does not implement (tiles, dithering).
     Unsupported(&'static str),
 }
 
