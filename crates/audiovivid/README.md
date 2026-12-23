@@ -44,8 +44,27 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   indices; its upmixing is `Unsupported` (it defers to `couple_channel_element()` and tables B.154, B.155 of
   GB/T 33475.3-2018). The caller supplies `useMcr` (bit rate rule of 7.5.2) and `bitsPerFrame` / `bitsUsed`.
 
+## Comparison with T/UWA 009.1-2022 Part 1 (the same standard)
+
+Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither text is committed):
+- Formulas (3) and (4) (`nfParamQ = nfParamQIdx / 23.34`, `featureScale = 10^((scaleQIdxLc - 255) / 31.875)`),
+  the `raw_stream_length` 32 / 16 bit mismatch (table A.2 vs semantics), the references to GB/T 33475.3-2018
+  (MCR, lossless coding) and the `mcIldCodebook` reference to "Table B.26" (the annex lists the mcILD table as
+  B.24) agree in both texts: they are in the standard, not a transcription error of one copy.
+- Table A.15 is printed correctly in 009.1 (index 0x0 = 152 kbit/s): this settles the misprint in GY/T 363.
+- Annex B float tables B.2 to B.23: identical except 3 low-digit differences (B.2, B.6) and 8 places where the 009.1
+  text lacks values or carries a stray one (B.4, B.8, B.22). GY/T 363's table B.8 is an exact geometric progression
+  (ratio 1.131) and complete (64 values); the 009.1 text breaks that progression, so GY/T 363 is used. The
+  differences are from the text layer or typos and cannot be resolved without the printed originals.
+
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
+- Multi-channel bit allocation and upmixing (7.6): the steps b) to e) of the allocation (formula (11), the
+  redistribution of the remainder, the per-channel upper limit) are not specific enough, the mapping of
+  `channelPairIndex` to a channel pair is not given and the ILD codebook is cited as B.26 although the annex
+  has it as B.24; nothing of 7.6 is implemented.
+- HOA bit allocation and upmixing (7.7), bandwidth extension (7.9), HOA spatial decoding (7.13), objects and
+  rendering: not started.
 - Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse
   grouping, two-group noise filling, the low-complexity configuration (`nn_type == 1`: only its side information
   parses), the weights of annex E.6 (encoder side, not needed), stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,
