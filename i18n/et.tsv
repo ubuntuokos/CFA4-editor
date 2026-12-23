@@ -6634,3 +6634,7 @@ export.summary	Low	madal
 	Key file (created if missing)	Võtmefail (luuakse, kui puudub)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Igaüks, kellel on võtmefail, saab video esitada; hoidke see turvaliselt. Litsentsiserverit ega DRM-i pole.
 	Choose a key file.	Valige võtmefail.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Draiverite uurimiskataloog
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Uurimisloend, mitte toetusloend. CFA4 ei paigalda ühtegi draiverit: jätke alles draiver, mida teie süsteem juba kasutab.
+	The driver catalog could not be read.	Draiverikataloogi ei õnnestunud lugeda.

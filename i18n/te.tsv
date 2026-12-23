@@ -6577,3 +6577,7 @@ export.summary	Low	తక్కువ
 	The details of a finding are shown in English.	కనుగొన్న అంశం వివరాలు ఆంగ్లంలో చూపబడతాయి.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	ప్రతి Language విలువ సరిగ్గా రూపొందించిన భాషా ట్యాగ్ (RFC 5646)
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	డ్రైవర్ పరిశోధన కేటలాగ్
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	ఇది పరిశోధన జాబితా, మద్దతు జాబితా కాదు. CFA4 ఏ డ్రైవర్‌నూ ఇన్‌స్టాల్ చేయదు: మీ సిస్టమ్ ఇప్పటికే ఉపయోగిస్తున్న డ్రైవర్‌ను అలాగే ఉంచండి.
+	The driver catalog could not be read.	డ్రైవర్ కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు.

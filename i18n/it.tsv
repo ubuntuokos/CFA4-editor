@@ -6632,3 +6632,7 @@
 	Key file (created if missing)	File chiave (creato se manca)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Chiunque abbia il file chiave può riprodurre il video; conservalo al sicuro. Nessun server di licenze, nessun DRM.
 	Choose a key file.	Scegli un file chiave.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Catalogo di ricerca dei driver
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Un elenco di ricerca, non un elenco di compatibilità. CFA4 non installa alcun driver: mantenga quello che il sistema usa già.
+	The driver catalog could not be read.	Impossibile leggere il catalogo dei driver.

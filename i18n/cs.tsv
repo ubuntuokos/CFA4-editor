@@ -6632,3 +6632,7 @@ export.summary	Low	nízká
 	Key file (created if missing)	Soubor s klíčem (vytvoří se, pokud chybí)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kdokoli se souborem s klíčem může video přehrát; uschovejte jej. Žádný licenční server, žádné DRM.
 	Choose a key file.	Vyberte soubor s klíčem.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Přehled zkoumaných ovladačů
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Seznam pro průzkum, nikoli seznam podporovaných zařízení. CFA4 neinstaluje žádný ovladač: ponechte ovladač, který váš systém již používá.
+	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.

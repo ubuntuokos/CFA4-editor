@@ -6635,3 +6635,7 @@ export.summary	Low	žema
 	Key file (created if missing)	Rakto failas (sukuriamas, jei jo nėra)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kiekvienas, turintis rakto failą, gali paleisti vaizdo įrašą; saugokite jį. Nėra licencijų serverio, nėra DRM.
 	Choose a key file.	Pasirinkite rakto failą.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Tvarkyklių tyrimo katalogas
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Tai tyrimo sąrašas, o ne palaikomų įrenginių sąrašas. CFA4 neįdiegia jokios tvarkyklės: palikite tą, kurią jūsų sistema jau naudoja.
+	The driver catalog could not be read.	Nepavyko perskaityti tvarkyklių katalogo.

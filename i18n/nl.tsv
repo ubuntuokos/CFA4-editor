@@ -6632,3 +6632,7 @@ export.summary	Low	laag
 	Key file (created if missing)	Sleutelbestand (wordt aangemaakt als het ontbreekt)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Iedereen met het sleutelbestand kan de video afspelen; bewaar het veilig. Geen licentieserver, geen DRM.
 	Choose a key file.	Kies een sleutelbestand.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Onderzoekscatalogus van stuurprogramma's
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Een onderzoekslijst, geen ondersteuningslijst. CFA4 installeert geen stuurprogramma: behoud het stuurprogramma dat uw systeem al gebruikt.
+	The driver catalog could not be read.	De stuurprogrammacatalogus kon niet worden gelezen.

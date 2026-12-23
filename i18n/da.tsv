@@ -6634,3 +6634,7 @@ export.summary	Low	lav
 	Key file (created if missing)	Nøglefil (oprettes, hvis den mangler)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Alle med nøglefilen kan afspille videoen; opbevar den sikkert. Ingen licensserver, ingen DRM.
 	Choose a key file.	Vælg en nøglefil.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Researchkatalog over drivere
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	En researchliste, ikke en supportliste. CFA4 installerer ingen driver: behold den driver, dit system allerede bruger.
+	The driver catalog could not be read.	Driverkataloget kunne ikke læses.

@@ -6626,3 +6626,7 @@
 	Key file (created if missing)	키 파일(없으면 생성)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	키 파일이 있는 사람은 누구나 동영상을 재생할 수 있으니 안전하게 보관하세요. 라이선스 서버도 DRM도 없습니다.
 	Choose a key file.	키 파일을 선택하세요.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	드라이버 조사 카탈로그
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	조사용 목록이며 지원 목록이 아닙니다. CFA4는 드라이버를 설치하지 않습니다. 시스템이 이미 사용하는 드라이버를 그대로 사용하세요.
+	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.

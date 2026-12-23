@@ -6635,3 +6635,7 @@ export.summary	Low	nizka
 	Key file (created if missing)	Datoteka s ključem (ustvari se, če manjka)
 	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Vsak, ki ima datoteko s ključem, lahko predvaja videoposnetek; hranite jo varno. Brez strežnika licenc, brez DRM.
 	Choose a key file.	Izberite datoteko s ključem.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Raziskovalni katalog gonilnikov
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Raziskovalni seznam, ne seznam podprtih naprav. CFA4 ne namešča nobenega gonilnika: obdržite gonilnik, ki ga vaš sistem že uporablja.
+	The driver catalog could not be read.	Kataloga gonilnikov ni bilo mogoče prebrati.

@@ -6867,3 +6867,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The details of a finding are shown in English.	A megállapítások részletei angolul jelennek meg.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Minden Language érték szabályosan felépített nyelvi címke (RFC 5646)
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Meghajtó-kutatási katalógus
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Kutatási lista, nem támogatási lista. A CFA4 nem telepít meghajtót: tartsa meg azt, amelyet a rendszere már használ.
+	The driver catalog could not be read.	A meghajtókatalógust nem sikerült beolvasni.
