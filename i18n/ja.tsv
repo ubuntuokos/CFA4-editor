@@ -6669,3 +6669,12 @@
 	{count} variants made	{count} 件のバリエーションを作成しました
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
 	Quick Clip Variants	クイッククリップのバリエーション
+	List VFX Graphs	VFXグラフの一覧
+	Add VFX Graph	VFXグラフを追加
+	Set VFX Graph	VFXグラフを設定
+	Remove VFX Graph	VFXグラフを削除
+	Add VFX Node	VFXノードを追加
+	Set VFX Node	VFXノードを設定
+	Remove VFX Node	VFXノードを削除
+	Add VFX Edge	VFXエッジを追加
+	Remove VFX Edge	VFXエッジを削除
