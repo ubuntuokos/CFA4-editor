@@ -698,6 +698,16 @@
 	Soften	დარბილება
 	Teal & Orange	ზღვისფერი და ნარინჯისფერი
 	Vibrance	სიცოცხლისუნარიანობა
+	Artistic	მხატვრული
+	Undistort	დამახინჯების მოხსნა
+	Brown-Conrady	Brown-Conrady
+	Radial K1	რადიალური K1
+	Radial K2	რადიალური K2
+	Radial K3	რადიალური K3
+	Tangential P1	ტანგენციალური P1
+	Tangential P2	ტანგენციალური P2
+	Focal Length (px, 0 = frame width)	ფოკუსური მანძილი (px, 0 = კადრის სიგანე)
+	Principal Point	მთავარი წერტილი
 	Vignette	ვინიეტი
 	Warm Film	თბილი ფირი
 	White/Black	თეთრი/შავი

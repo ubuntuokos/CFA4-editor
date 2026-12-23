@@ -7475,6 +7475,13 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "vfx/brown_conrady.rs",
+   "name": "BrownConrady"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "vfx/glitch.rs",
    "name": "Rng"
   },

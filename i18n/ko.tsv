@@ -698,6 +698,16 @@
 	Consolidate Duplicates	중복 항목 통합
 	Constant Gain	일정 게인
 	Constant Power	일정 파워
+	Artistic	예술적
+	Undistort	왜곡 제거
+	Brown-Conrady	Brown-Conrady
+	Radial K1	방사 K1
+	Radial K2	방사 K2
+	Radial K3	방사 K3
+	Tangential P1	접선 P1
+	Tangential P2	접선 P2
+	Focal Length (px, 0 = frame width)	초점 거리 (px, 0 = 프레임 너비)
+	Principal Point	주점
 	Containers	컨테이너
 	Contains	포함
 	Contains:	포함:

@@ -698,6 +698,16 @@
 	Sequence Name:	Nom de la séquence :
 	{n} clip(s): {names}	{n} clip(s) : {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clip(s) sélectionné(s) ; le clip de la piste de référence reste en place.
+	Artistic	Artistique
+	Undistort	Supprimer la distorsion
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangentiel P1
+	Tangential P2	Tangentiel P2
+	Focal Length (px, 0 = frame width)	Focale (px, 0 = largeur de l'image)
+	Principal Point	Point principal
 	Synchronize Point	Point de synchronisation
 	Ignore Hours	Ignorer les heures
 	first marker	premier marqueur

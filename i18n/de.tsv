@@ -698,6 +698,16 @@
 	Transmit Multi-Camera View	Mehrkameraansicht übertragen
 	Multi-Camera Layout	Mehrkamera-Layout
 	Automatic	Automatisch
+	Artistic	Künstlerisch
+	Undistort	Verzerrung entfernen
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangential P1
+	Tangential P2	Tangential P2
+	Focal Length (px, 0 = frame width)	Brennweite (px, 0 = Bildbreite)
+	Principal Point	Hauptpunkt
 	Edit Cameras…	Kameras bearbeiten…
 	Add Marker (M)	Marker hinzufügen (M)
 	Mark In (I)	In-Punkt setzen (I)

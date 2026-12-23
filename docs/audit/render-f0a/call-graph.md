@@ -46,7 +46,6 @@ graph LR
   cfa4_export --> cfa4_time
   cfa4_ffmpeg --> cfa4_audio_dsp
   cfa4_ffmpeg --> cfa4_color
-  cfa4_ffmpeg --> cfa4_export
   cfa4_ffmpeg --> cfa4_frame
   cfa4_ffmpeg --> cfa4_media
   cfa4_ffmpeg --> cfa4_qc
@@ -124,12 +123,12 @@ graph LR
 | `cfa4-cli/engine_log.rs` | `cfa4-engine` | `settings` |
 | `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render`, `security` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `autosave`, `media_pool`, `render` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
-| `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
+| `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
 | `cfa4-cli/main.rs` | `cfa4-gpu` | `ExportRenderer`, `register_adapter_selector` |
-| `cfa4-cli/main.rs` | `cfa4-gstreamer` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
+| `cfa4-cli/main.rs` | `cfa4-gstreamer` | `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-media` | `FrameRequest` |
 | `cfa4-cli/main.rs` | `cfa4-project` | `ItemId`, `Project` |
 | `cfa4-cli/main.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
@@ -181,9 +180,6 @@ graph LR
 | `cfa4-cli/serve_text.rs` | `cfa4-project` | `CaptionFormat`, `graphic` |
 | `cfa4-cli/serve_text.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_tts.rs` | `cfa4-engine` | `Session` |
-| `cfa4-cli/serve_viewport3d.rs` | `cfa4-engine` | `Session`, `viewport3d` |
-| `cfa4-cli/serve_viewport3d.rs` | `cfa4-gpu` | `Viewport3d` |
-| `cfa4-cli/serve_viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-engine` | `Session`, `autosave` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-media` | `set_backend_enabled` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-route` | `Backend`, `DeviceId`, `Error`, `Preferences`, `catalog`, `coverage`, `gpu_unlock`, `memory`, `probe`, `rocm`, `usb` |
@@ -203,7 +199,6 @@ graph LR
 | `cfa4-engine/beat_markers.rs` | `cfa4-project` | `ClipId`, `TrackItem` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-render` | `remix` |
 | `cfa4-engine/beat_markers.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/calibration_noise.rs` | `cfa4-qc` | `pink2095` |
 | `cfa4-engine/caption_revision.rs` | `cfa4-project` | `Caption`, `ClipId` |
 | `cfa4-engine/captions.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/captions.rs` | `cfa4-media` | `SharedReader` |
@@ -251,7 +246,7 @@ graph LR
 | `cfa4-engine/dcp_repair.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/dcp_validation.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/dcpomatic.rs` | `cfa4-export` | `Report` |
-| `cfa4-engine/dcpomatic_export.rs` | `cfa4-export` | `DcpAspect`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `ExportSettings`, `Progress`, `Report`, `dcp_content_kind`, `dcp_language`, `dcp_subtitle_language`, `export`, `export_range`, `format_bytes` |
+| `cfa4-engine/dcpomatic_export.rs` | `cfa4-export` | `DcpAspect`, `DcpImmersive`, `DcpResolution`, `DcpStereo`, `ExportSettings`, `Progress`, `Report`, `dcp_content_kind`, `export`, `export_range`, `format_bytes` |
 | `cfa4-engine/dcpomatic_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-engine/delivery_check.rs` | `cfa4-project` | `ItemKind`, `graphic` |
@@ -357,7 +352,6 @@ graph LR
 | `cfa4-engine/multicam.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/multicam.rs` | `cfa4-render` | `multicam` |
 | `cfa4-engine/multicam.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-engine/narration.rs` | `cfa4-audio-dsp` | `resample` |
 | `cfa4-engine/narration.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/narration.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/narration.rs` | `cfa4-time` | `Tick` |
@@ -379,7 +373,6 @@ graph LR
 | `cfa4-engine/perf.rs` | `cfa4-export` | `hw_encode_stats`, `stage_times` |
 | `cfa4-engine/perf.rs` | `cfa4-frame` | `pool` |
 | `cfa4-engine/perf.rs` | `cfa4-route` | `report` |
-| `cfa4-engine/plan.rs` | `cfa4-project` | `Project` |
 | `cfa4-engine/plane_track.rs` | `cfa4-export` | `Progress`, `Report` |
 | `cfa4-engine/plane_track.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/plane_track.rs` | `cfa4-media` | `FrameRequest` |
@@ -449,10 +442,7 @@ graph LR
 | `cfa4-engine/remix.rs` | `cfa4-time` | `Tick`, `parse_timecode` |
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
-| `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
-| `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
-| `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
-| `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/scene3d.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-project` | `ClipId`, `Project` |
@@ -460,7 +450,6 @@ graph LR
 | `cfa4-engine/scene_detect.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scopes.rs` | `cfa4-render` | `RenderOptions`, `render_sequence` |
 | `cfa4-engine/scopes.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/security.rs` | `cfa4-project` | `MediaRef` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-project` | `ItemId` |
@@ -511,8 +500,6 @@ graph LR
 | `cfa4-engine/social.rs` | `cfa4-render` | `source_par`, `source_size` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
-| `cfa4-engine/spectrogram.rs` | `cfa4-render` | `audio` |
 | `cfa4-engine/studio.rs` | `cfa4-geom` | `Affine`, `Vec2` |
 | `cfa4-engine/studio.rs` | `cfa4-media` | `still` |
 | `cfa4-engine/studio.rs` | `cfa4-project` | `Param`, `Project`, `graphic`, `studio` |
@@ -534,8 +521,6 @@ graph LR
 | `cfa4-engine/variants.rs` | `cfa4-project` | `ItemId`, `Sequence`, `graphic`, `graphic_design` |
 | `cfa4-engine/vdb.rs` | `cfa4-media` | `sequence` |
 | `cfa4-engine/vdb.rs` | `cfa4-project` | `BinId`, `ItemId` |
-| `cfa4-engine/viewport3d.rs` | `cfa4-project` | `scene3d` |
-| `cfa4-engine/viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/voiceover.rs` | `cfa4-project` | `ItemId`, `Sequence`, `gtemplate` |
 | `cfa4-engine/voiceover.rs` | `cfa4-time` | `Tick` |
 | `cfa4-export/aac_out.rs` | `cfa4-project` | `ItemId` |
@@ -631,8 +616,6 @@ graph LR
 | `cfa4-ffmpeg/source.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-media` | `AudioStreamInfo`, `Result` |
 | `cfa4-ffmpeg/source.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-ffmpeg/vvc_export.rs` | `cfa4-export` | `BitrateMode`, `ColorSignal`, `register_encoder`, `register_format_probe`, `rgba_to_yuv420_8`, `rgbf_to_yuv420_10` |
-| `cfa4-ffmpeg/vvc_export.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-frame/biplanar.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-frame/biplanar.rs` | `cfa4-time` | `Tick` |
 | `cfa4-frame/convert.rs` | `cfa4-color` | `ColorInfo` |
@@ -663,8 +646,6 @@ graph LR
 | `cfa4-gpu/shared.rs` | `cfa4-frame` | `Chroma`, `biplanar`, `gpu` |
 | `cfa4-gpu/shared.rs` | `cfa4-time` | `Tick` |
 | `cfa4-gpu/transition.rs` | `cfa4-project` | `EffectInstance` |
-| `cfa4-gpu/viewport3d.rs` | `cfa4-project` | `scene3d` |
-| `cfa4-gpu/viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-gstreamer/lib.rs` | `cfa4-media` | `BackendEntry`, `BackendReport`, `Fallback`, `MediaError`, `Result`, `SharedSource`, `backend_enabled`, `register_backend`, `register_fallback` |
 | `cfa4-gstreamer/lib.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
 | `cfa4-gstreamer/source.rs` | `cfa4-color` | `ColorInfo` |
@@ -743,7 +724,6 @@ graph LR
 | `cfa4-project/narration.rs` | `cfa4-time` | `Tick` |
 | `cfa4-project/object.rs` | `cfa4-geom` | `Rect` |
 | `cfa4-project/object.rs` | `cfa4-time` | `Tick` |
-| `cfa4-project/scene3d.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |
 | `cfa4-project/transcript.rs` | `cfa4-time` | `Tick` |
 | `cfa4-qc/audio.rs` | `cfa4-audio-dsp` | `loudness` |
 | `cfa4-qc/captions.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -911,7 +891,6 @@ graph LR
 | `cfa4-cli` | `serve_monitor.rs` | `render_objects` |
 | `cfa4-cli` | `serve_shuttle.rs` | `mix_rate` |
 | `cfa4-cli` | `serve_tts.rs` | `preview_audio` |
-| `cfa4-cli` | `serve_viewport3d.rs` | `render` |
 | `cfa4-color` | `log.rs` | `apple_log_encode` |
 | `cfa4-color` | `log.rs` | `clog2_encode` |
 | `cfa4-color` | `log.rs` | `clog3_encode` |
@@ -1014,7 +993,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 859 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 841 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (37)
 
@@ -1073,12 +1052,11 @@ A többi 859 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (37)
+### Job, sor, folyamat, megszakítás (36)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-cli` | `ff_args.rs` | struct | `FfJob` |
-| `cfa4-engine` | `ai_jobs_approval.rs` | struct | `AiJobAudit` |
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |
@@ -1203,7 +1181,7 @@ A többi 859 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (71)
+### Render, kompozíció, előnézet, proxy (70)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1216,7 +1194,6 @@ A többi 859 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-engine` | `masks.rs` | struct | `TransitionMaskSel` |
 | `cfa4-engine` | `media_pool.rs` | struct | `ProxySource` |
 | `cfa4-engine` | `media_pool.rs` | struct | `SlateSource` |
-| `cfa4-engine` | `plan.rs` | struct | `PlanStore` |
 | `cfa4-engine` | `presets.rs` | struct | `EffectPreset` |
 | `cfa4-engine` | `previews.rs` | struct | `PreviewStore` |
 | `cfa4-engine` | `previews.rs` | enum | `RenderMode` |

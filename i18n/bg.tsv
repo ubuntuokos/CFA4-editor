@@ -698,6 +698,16 @@
 	All Supported Files	Всички поддържани файлове
 	Allow Duplicate Media During Project Import	Разрешаване на дублирана медия при импортиране на проект
 	Audio Files	Аудио файлове
+	Artistic	Артистичен
+	Undistort	Премахване на изкривяването
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиален K1
+	Radial K2	Радиален K2
+	Radial K3	Радиален K3
+	Tangential P1	Тангенциален P1
+	Tangential P2	Тангенциален P2
+	Focal Length (px, 0 = frame width)	Фокусно разстояние (px, 0 = ширина на кадъра)
+	Principal Point	Главна точка
 	Cannot open {dir}: {e}	{dir} не може да бъде отворена: {e}
 	Clear Recent Directories	Изчистване на последните директории
 	Create Folder For Imported Projects	Създаване на папка за импортираните проекти

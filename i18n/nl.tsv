@@ -698,6 +698,16 @@
 	Add captions	Ondertitels toevoegen
 	Box	Kader
 	CEA-608	CEA-608
+	Artistic	Artistiek
+	Undistort	Vervorming verwijderen
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaal K1
+	Radial K2	Radiaal K2
+	Radial K3	Radiaal K3
+	Tangential P1	Tangentieel P1
+	Tangential P2	Tangentieel P2
+	Focal Length (px, 0 = frame width)	Brandpuntsafstand (px, 0 = beeldbreedte)
+	Principal Point	Hoofdpunt
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Maak een ondertiteltrack of importeer een ondertitelbestand.
 	Create captions	Ondertitels maken

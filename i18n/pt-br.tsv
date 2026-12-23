@@ -698,6 +698,16 @@
 	Synchronize Clips	Sincronizar clipes
 	Clip Name:	Nome do clipe:
 	Sequence Name:	Nome da sequência:
+	Artistic	Artístico
+	Undistort	Remover distorção
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangencial P1
+	Tangential P2	Tangencial P2
+	Focal Length (px, 0 = frame width)	Distância focal (px, 0 = largura do quadro)
+	Principal Point	Ponto principal
 	{n} clip(s): {names}	{n} clipe(s): {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clipe(s) selecionado(s); o clipe da faixa de referência não se move.
 	Synchronize Point	Ponto de sincronização

@@ -698,6 +698,16 @@
 	Step Back 1 Frame (Left)	Шаг назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Воспроизведение/стоп (Space)
 	Step Forward 1 Frame (Right)	Шаг вперёд на 1 кадр (Right)
+	Artistic	Художественный
+	Undistort	Убрать искажение
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиальный K1
+	Radial K2	Радиальный K2
+	Radial K3	Радиальный K3
+	Tangential P1	Тангенциальный P1
+	Tangential P2	Тангенциальный P2
+	Focal Length (px, 0 = frame width)	Фокусное расстояние (px, 0 = ширина кадра)
+	Principal Point	Главная точка
 	Go to Out (Shift+O)	К точке выхода (Shift+O)
 	Insert (,)	Вставка (,)
 	Overwrite (.)	Перезапись (.)

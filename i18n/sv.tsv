@@ -698,6 +698,16 @@
 	Create Folder For Imported Projects	Skapa mapp för importerade projekt
 	Date Modified	Ändringsdatum
 	Edit Columns	Redigera kolumner
+	Artistic	Konstnärlig
+	Undistort	Ta bort distorsion
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiell K1
+	Radial K2	Radiell K2
+	Radial K3	Radiell K3
+	Tangential P1	Tangentiell P1
+	Tangential P2	Tangentiell P2
+	Focal Length (px, 0 = frame width)	Brännvidd (px, 0 = bildbredd)
+	Principal Point	Huvudpunkt
 	Edit Columns…	Redigera kolumner…
 	File Extension	Filändelse
 	File Types Displayed	Filtyper som visas

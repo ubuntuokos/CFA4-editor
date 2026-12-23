@@ -698,6 +698,16 @@
 	Merge selected captions	Hợp nhất phụ đề đã chọn
 	New {format} track	Rãnh {format} mới
 	No captions on this track. Press + to add one at the playhead.	Rãnh này không có phụ đề. Nhấn + để thêm một phụ đề tại đầu phát.
+	Artistic	Nghệ thuật
+	Undistort	Loại bỏ méo hình
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Hướng tâm K1
+	Radial K2	Hướng tâm K2
+	Radial K3	Hướng tâm K3
+	Tangential P1	Tiếp tuyến P1
+	Tangential P2	Tiếp tuyến P2
+	Focal Length (px, 0 = frame width)	Tiêu cự (px, 0 = chiều rộng khung hình)
+	Principal Point	Điểm chính
 	No matching captions.	Không có phụ đề khớp.
 	No matching text.	Không có văn bản khớp.
 	No text graphics in this sequence. Add text with the Type tool.	Chuỗi này không có đồ họa văn bản. Hãy thêm văn bản bằng công cụ Văn bản.

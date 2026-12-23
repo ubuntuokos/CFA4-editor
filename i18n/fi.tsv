@@ -698,6 +698,16 @@
 	Show Mask	Näytä maski
 	Soften	Pehmennä
 	Teal & Orange	Sinivihreä ja oranssi
+	Artistic	Taiteellinen
+	Undistort	Poista vääristymä
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaalinen K1
+	Radial K2	Radiaalinen K2
+	Radial K3	Radiaalinen K3
+	Tangential P1	Tangentiaalinen P1
+	Tangential P2	Tangentiaalinen P2
+	Focal Length (px, 0 = frame width)	Polttoväli (px, 0 = kuvan leveys)
+	Principal Point	Pääpiste
 	Tint	Sävytys
 	Vibrance	Eloisuus
 	Vignette	Vinjetti
