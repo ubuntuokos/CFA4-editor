@@ -186,7 +186,7 @@ pub(crate) fn prepare<'a, S: ByteSource + ?Sized>(
         return Err(SmartCutError::TimelinePlan);
     }
     let unsupported = SmartCutError::Unsupported { codec: plan.codec, source: plan.source_container, output: plan.output_container };
-    if !matches!(plan.codec, Codec::H264 | Codec::Hevc)
+    if !matches!(plan.codec, Codec::H264 | Codec::Hevc | Codec::Av1)
         || brand(plan.source_container).is_none()
         || brand(plan.output_container).is_none()
         || index.codec != plan.codec
@@ -258,7 +258,7 @@ pub(crate) fn prepare<'a, S: ByteSource + ?Sized>(
         .and_then(|x| x.checked_sub(1))
         .and_then(|x| track.entries.get(usize::try_from(x).ok()?))
         .ok_or_else(|| SmartCutError::StaleIndex { detail: format!("track {} has no sample entry for the planned packets", track.id) })?;
-    if !matches!((&entry.codec, plan.codec), (CodecConfig::Avc(_), Codec::H264) | (CodecConfig::Hevc(_), Codec::Hevc)) {
+    if !matches!((&entry.codec, plan.codec), (CodecConfig::Avc(_), Codec::H264) | (CodecConfig::Hevc(_), Codec::Hevc) | (CodecConfig::Av1(_), Codec::Av1)) {
         return Err(unsupported);
     }
     // the copied runs set the composition delay; they must agree on it
@@ -785,6 +785,9 @@ pub fn check_mp4_boundary_reencode<S: ByteSource + ?Sized>(
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::check(plan, index, source, encoding);
     }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::check(plan, index, source, encoding);
+    }
     setup(plan, index, source, encoding).map(|_| ())
 }
 
@@ -803,6 +806,9 @@ pub fn execute_mp4_boundary_reencode<W: Write + Seek, S: ByteSource + ?Sized>(
 ) -> Result<(W, BoundaryReport), SmartCutError> {
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::execute(plan, index, source, encoding, out);
+    }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::execute(plan, index, source, encoding, out);
     }
     let Setup { p, avc: source_avc, params, cfg } = setup(plan, index, source, encoding)?;
     let track = p.track;
@@ -999,6 +1005,9 @@ pub fn verify_mp4_boundary_reencode<S: ByteSource + ?Sized, O: ByteSource>(
 ) -> Result<BoundaryReport, SmartCutError> {
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::verify(plan, index, source, encoding, output);
+    }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::verify(plan, index, source, encoding, output);
     }
     let fail = |detail: String| SmartCutError::Verification { detail };
     if !encoding.min_psnr.is_finite() {

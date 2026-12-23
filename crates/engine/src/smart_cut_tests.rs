@@ -237,7 +237,7 @@ fn av1_mp4() -> Vec<u8> {
 }
 
 #[test]
-fn av1_sources_are_analyzed_and_copied_but_not_re_encoded() {
+fn av1_sources_are_analyzed_and_copied_on_key_frames() {
     let (mut s, files) = session();
     files.0.lock().unwrap().insert("av1.mp4".into(), av1_mp4());
     let r = s.execute("export.analyze", json!({"path": "av1.mp4"})).unwrap();
@@ -256,14 +256,60 @@ fn av1_sources_are_analyzed_and_copied_but_not_re_encoded() {
         assert!(out.is_quicktime);
         assert!(matches!(out.tracks[0].codec(), Some(cfa4_isobmff::CodecConfig::Av1(_))));
     }
-    // CFA4 has no AV1 encoder: a frame-accurate cut off the key frames is not offered
+    // the synthetic units cannot be decoded: the frame-accurate plan is offered but not ready,
+    // and nothing is written
     let r = s.execute("export.plan", json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "mode": "frame-accurate"}));
     let text = match r {
-        Ok(v) => v.to_string(),
+        Ok(v) => {
+            assert_eq!(v["boundaryReencode"]["ready"], false, "{v}");
+            v.to_string()
+        }
         Err(e) => e.to_string(),
     };
-    assert!(text.contains("AV1"), "{text}");
+    assert!(!text.is_empty());
     assert!(!files.0.lock().unwrap().contains_key("cut.mp4"));
+}
+
+/// K12: 40 AV1 pictures (64×48, 25 fps, a key frame every 10) coded by the CFA4 AV1 encoder.
+fn real_av1_mp4() -> Vec<u8> {
+    use cfa4_av1::encode::{Encoder, EncoderConfig, RateControl, YuvFrame};
+    let (w, h) = (64usize, 48usize);
+    let mut cfg = EncoderConfig::new(w as u32, h as u32, 25, 1);
+    cfg.rate = RateControl::Crf(20.0);
+    cfg.keyint = 10;
+    cfg.tiles = 1;
+    cfg.threads = 1;
+    let mut enc = Encoder::new(cfg).unwrap();
+    let av1c = cfa4_isobmff::Av1Config::parse(&enc.av1c()).unwrap();
+    let mut mux = Mp4Writer::new(Cursor::new(Vec::new()), WriterOptions::new(Brand::Mp4)).unwrap();
+    let t = mux.add_track(TrackConfig::new(SampleEntry::av1(av1c, w as u16, h as u16), 25)).unwrap();
+    for i in 0..40usize {
+        let y: Vec<u16> = (0..w * h).map(|k| (((k % w) * 3 + (k / w) * 2 + i * 4) % 200) as u16 + 16).collect();
+        let c: Vec<u16> = (0..w * h / 4).map(|k| (((k % (w / 2)) * 2 + k / (w / 2) + i) % 100) as u16 + 80).collect();
+        for p in enc.encode(&YuvFrame::U16 { y: &y, u: &c, v: &c, y_stride: w, uv_stride: w / 2 }, i as i64).unwrap() {
+            let body = p.data.strip_prefix(&[0x12, 0x00]).unwrap();
+            mux.write_sample(t, WriteSample { data: body, duration: 1, composition_offset: 0, is_sync: p.keyframe }).unwrap();
+        }
+    }
+    mux.finish().unwrap().into_inner()
+}
+
+/// K12: the same commands cut AV1 sources frame-accurately: the head is re-encoded with the CFA4
+/// AV1 encoder, the rest is copied, and the result is read back and verified.
+#[test]
+fn av1_sources_are_re_encoded_at_the_boundaries() {
+    let (mut s, files) = session();
+    files.0.lock().unwrap().insert("av1.mp4".into(), real_av1_mp4());
+    let r = s.execute("export.plan", json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "mode": "frame-accurate"})).unwrap();
+    assert_eq!(r["boundaryReencode"], json!({"ready": true, "problem": null}), "{r}");
+    let p = json!({"path": "av1.mp4", "in": frame(5), "out": frame(30), "output": "cut.mp4", "mode": "frame-accurate", "confirm": true});
+    let r = s.execute("export.start", p).unwrap();
+    let counts = (r["report"]["samples"].as_u64(), r["report"]["copied"].as_u64(), r["report"]["reencoded"].as_u64());
+    assert_eq!(counts, (Some(25), Some(20), Some(5)), "{}", r["report"]);
+    assert_eq!(r["verified"], true, "{r}");
+    let files = files.0.lock().unwrap();
+    let out = cfa4_isobmff::open(files["cut.mp4"].as_slice()).unwrap();
+    assert!(matches!(out.tracks[0].codec(), Some(cfa4_isobmff::CodecConfig::Av1(_))));
 }
 
 /// The Source monitor's clip as the source: a project media item, its marked range by default and
