@@ -103,7 +103,7 @@ fidelity and the remaining work.
 | TTA (True Audio) | audio | `crates/tta` | ported | yes | no |
 | WavPack | audio | `crates/wavpack` | ported | yes | no |
 | Dolby AC-4 | audio | `crates/ac4` | ported | detect only: decoder crate only (library API): SIMPLE mono / stereo ASF; no A-SPX, A-CPL, SSF, immersive channel modes | no |
-| Audio Vivid (GY/T 363-2023) | audio | `crates/audiovivid` | ported | detect only: decoder crate only (library API): AASF / AATF container headers; no audio decoding yet | no |
+| Audio Vivid (GY/T 363-2023) | audio | `crates/audiovivid` | own | detect only: decoder crate only (library API): AASF / AATF container headers; no audio decoding yet | no |
 | Monkey's Audio (APE) | audio | `crates/ape` | ported | yes | no |
 | NTT TwinVQ, Voxware MetaSound | audio | `crates/twinvq` | ported | yes: in .vqf, .vql, .vqe and WAV (0x0075) files | no |
 | Nintendo DSP ADPCM / PCM streams | audio | `crates/nstream` | ported | yes: in .brstm, .bfstm and .bcstm files | no |

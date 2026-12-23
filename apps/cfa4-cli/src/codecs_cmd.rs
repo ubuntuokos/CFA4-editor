@@ -225,7 +225,7 @@ static ROWS: &[Row] = &[
     audio(
         "Audio Vivid (GY/T 363-2023)",
         &["audiovivid"],
-        Ported,
+        Own,
         Detect("decoder crate only (library API): AASF / AATF container headers; no audio decoding yet"),
         NoEnc,
     ),

@@ -91,7 +91,8 @@ impl StreamHeader {
 pub struct AasfHeader {
     /// `aasf_id`.
     pub id: u32,
-    /// `header_size`.
+    /// `header_size` as written (the standard does not define what it counts; `header_bytes` is the
+    /// length actually read, rounded up to a whole byte, and is what a caller should skip).
     pub header_size: u32,
     /// `raw_stream_length`, read as 32 bits as in table A.2 (the semantics text says 16 bits).
     pub raw_stream_length: u32,
@@ -191,12 +192,12 @@ fn finish(
     resolution_bits: u8,
     layout: Layout,
     bitrate_index: Option<u8>,
-) -> StreamHeader {
+) -> Result<StreamHeader> {
     let bitrate_kbps = match (bitrate_index, table_layout(&layout)) {
-        (Some(i), Some(c)) => c.bitrate_kbps(i),
+        (Some(i), Some(c)) => Some(c.bitrate_kbps(i).ok_or(Error::Malformed("reserved bitrate_index"))?),
         _ => None,
     };
-    StreamHeader { codec_id: CodecId::GeneralBitRate, anc_data, nn_type, profile, sampling_frequency, resolution_bits, layout, bitrate_index, bitrate_kbps }
+    Ok(StreamHeader { codec_id: CodecId::GeneralBitRate, anc_data, nn_type, profile, sampling_frequency, resolution_bits, layout, bitrate_index, bitrate_kbps })
 }
 
 /// Parses `aasf_header()` (table A.2). Only `audio_codec_id == 2` is decoded.
@@ -223,7 +224,7 @@ pub fn parse_aasf_header(data: &[u8]) -> Result<AasfHeader> {
     let bitrate_index = if profile != CodingProfile::Object { Some(r.read_bits(4)? as u8) } else { None };
     r.byte_align();
     let header_bytes = r.byte_pos();
-    let stream = finish(anc_data, nn_type, profile, fs, resolution, layout, bitrate_index);
+    let stream = finish(anc_data, nn_type, profile, fs, resolution, layout, bitrate_index)?;
     Ok(AasfHeader { id, header_size, raw_stream_length, stream, header_bytes })
 }
 
@@ -254,7 +255,7 @@ pub fn parse_aatf_header(data: &[u8]) -> Result<AatfHeader> {
     let frame_crc = r.read_bits(8)? as u8;
     r.byte_align();
     let payload_offset = r.byte_pos();
-    let stream = finish(anc_data, nn_type, profile, fs, resolution, layout, bitrate_index);
+    let stream = finish(anc_data, nn_type, profile, fs, resolution, layout, bitrate_index)?;
     Ok(AatfHeader { stream, header_crc, frame_crc, payload_offset })
 }
 

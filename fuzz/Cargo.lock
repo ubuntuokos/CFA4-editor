@@ -164,6 +164,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-ac4"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "thiserror",
+]
+
+[[package]]
 name = "cfa4-acm"
 version = "0.10.0"
 dependencies = [
@@ -219,6 +227,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-time",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 
@@ -228,6 +237,14 @@ version = "0.10.0"
 dependencies = [
  "cfa4-bitstream",
  "rayon",
+ "thiserror",
+]
+
+[[package]]
+name = "cfa4-audiovivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
  "thiserror",
 ]
 
@@ -497,6 +514,7 @@ version = "0.0.0"
 dependencies = [
  "cfa4-aac",
  "cfa4-ac3",
+ "cfa4-ac4",
  "cfa4-acm",
  "cfa4-adpcm",
  "cfa4-adx",
@@ -505,6 +523,7 @@ dependencies = [
  "cfa4-anc",
  "cfa4-ape",
  "cfa4-apv",
+ "cfa4-audiovivid",
  "cfa4-auro",
  "cfa4-av1",
  "cfa4-av2",
@@ -723,6 +742,7 @@ dependencies = [
  "aes",
  "cfa4-bitstream",
  "ctr",
+ "getrandom",
  "thiserror",
  "zeroize",
 ]
