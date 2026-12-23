@@ -31,6 +31,7 @@ pub mod si;
 pub use dts_uhd::{DtsUhdDescriptor, find_descriptor as find_dts_uhd_descriptor};
 pub use si::{ServiceType, SiError, TsParams};
 mod ts;
+pub mod uwa;
 
 use std::io;
 
@@ -160,6 +161,9 @@ pub enum Codec {
     /// only; its access units are not split.
     DtsUhd,
     TrueHd,
+    /// Audio Vivid (T/UWA 009.1, GY/T 363; `stream_type` 0xD5, PES `stream_id` 0xDD). Recognised
+    /// only; its access units are not split.
+    AudioVivid,
     /// Blu-ray / AVCHD LPCM (a 4-byte header per PES packet, big-endian samples).
     LpcmBluray,
     /// DVD LPCM (program stream private stream 1; format in [`Stream::lpcm`]).
@@ -188,6 +192,7 @@ impl Codec {
             Codec::Dts => "DTS".into(),
             Codec::DtsUhd => "DTS-UHD".into(),
             Codec::TrueHd => "Dolby TrueHD".into(),
+            Codec::AudioVivid => "Audio Vivid".into(),
             Codec::LpcmBluray => "LPCM (Blu-ray)".into(),
             Codec::LpcmDvd => "LPCM (DVD)".into(),
             Codec::LpcmDvdAudio => "LPCM (DVD-Audio)".into(),
@@ -206,6 +211,7 @@ impl Codec {
             | Codec::Dts
             | Codec::DtsUhd
             | Codec::TrueHd
+            | Codec::AudioVivid
             | Codec::LpcmBluray
             | Codec::LpcmDvd
             | Codec::LpcmDvdAudio => Kind::Audio,
@@ -293,6 +299,11 @@ pub struct Stream {
     pub lpcm: Option<LpcmFormat>,
     /// DVD-Audio LPCM format ([`Codec::LpcmDvdAudio`]).
     pub aob: Option<AobFormat>,
+    /// AVS2/AVS3 video descriptor from the PMT (T/UWA 012.2 §5.4-5.5).
+    pub avs: Option<uwa::AvsVideoDescriptor>,
+    /// First and last valid UTC time stamp (ms since 1970) from the PES private data
+    /// (T/UWA 012.2 §5.6).
+    pub utc_range_ms: Option<(u64, u64)>,
     /// PES packets seen.
     pub pes_packets: u64,
     /// Bytes of payload ignored because the stream could not be split (e.g. before the first

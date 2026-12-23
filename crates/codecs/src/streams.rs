@@ -484,6 +484,7 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::Dts => "dts",
             Codec::DtsUhd => "dts_uhd",
             Codec::TrueHd => "truehd",
+            Codec::AudioVivid => "av3a",
             Codec::LpcmBluray => "pcm_bluray",
             Codec::LpcmDvd => "pcm_dvd",
             Codec::LpcmDvdAudio => "pcm_dvda",
