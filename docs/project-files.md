@@ -484,3 +484,13 @@ description is taken are left out of the list. Commands: `sequenceProfiles.list`
 `sequenceProfiles.apply {description, scaleMotion?}`, which sets the active sequence's frame size,
 pixel aspect and frame rate in one undo step and lists in `notApplied` what CFA4 sequences can't
 take yet (`interlaced`, `spherical`).
+
+The built-in list (`builtin_profiles()`) holds the common delivery formats, all with square pixels
+unless noted: HD 1080p and UHD 2160p at 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps; HD 720p at
+25, 29.97, 50 and 59.94 fps; DCI 2K Flat (1998×1080), DCI 2K Scope (2048×858) and DCI 4K Full
+(4096×2160) at 24 fps; vertical 1080×1920 and square 1080×1080 at 30 fps; SD PAL and NTSC 16:9
+(non-square pixels, flagged `interlaced`); and 360° equirectangular 4K and 8K (flagged `spherical`).
+The NTSC-family rates are exact fractions
+(`24000/1001`, `30000/1001`, `60000/1001`), never rounded decimals. A user file with
+`version` above the one this build reads, or any unreadable, oversized (over 64 KiB) or malformed
+file, is skipped without an error dialog; it is never rewritten or deleted.
