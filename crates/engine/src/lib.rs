@@ -31,6 +31,7 @@ pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
 mod copy_commands;
+pub mod creative_workflow;
 pub mod credits;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -86,6 +87,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod plan;
 pub mod plane_track;
 pub mod presets;
 pub mod previews;
@@ -112,6 +114,7 @@ pub mod render_events;
 pub mod render_job;
 mod route_cmd;
 pub mod scene3d;
+pub mod scene3d_core;
 pub mod scene_detect;
 pub mod scopes;
 pub mod security;
@@ -134,6 +137,7 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spectrogram;
 pub mod studio;
 pub mod styles;
 pub mod surface_feedback;
@@ -147,6 +151,7 @@ pub mod transcript;
 pub mod trim;
 pub mod variants;
 pub mod vdb;
+pub mod viewport3d;
 pub mod voiceover;
 
 use std::sync::Arc;
@@ -229,6 +234,9 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// E1: a prepared plan's `baseRevision` is not the project's current revision.
+    #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
+    PlanRevisionConflict { expected: u64, current: u64 },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -614,6 +622,8 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
+    pub prepared_plans: plan::PlanStore,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
@@ -678,6 +688,8 @@ pub struct Session {
     pub tasks: task_host::TaskHost,
     /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
     pub hte: hte::HteState,
+    /// Creative Workflow workspace (`creative.*`). Session-local; PostgreSQL is optional.
+    pub creative: creative_workflow::CreativeSession,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -778,6 +790,7 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            prepared_plans: Default::default(),
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
@@ -808,6 +821,7 @@ impl Session {
             export_queue: Default::default(),
             tasks: Default::default(),
             hte: Default::default(),
+            creative: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
@@ -1015,7 +1029,8 @@ impl Session {
     }
 
     /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
-    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
+    /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
         self.execute_unchecked(id, params)
     }
@@ -1733,6 +1748,8 @@ mod contact_sheet_tests;
 #[cfg(test)]
 mod copy_commands_tests;
 #[cfg(test)]
+mod creative_workflow_tests;
+#[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]
 mod dnx_conventions_tests;
@@ -1827,6 +1844,8 @@ mod paste_media_tests;
 #[cfg(test)]
 mod place_items_tests;
 #[cfg(test)]
+mod plan_tests;
+#[cfg(test)]
 mod plane_track_tests;
 #[cfg(test)]
 mod presets_tests;
@@ -1914,6 +1933,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spectrogram_tests;
 #[cfg(test)]
 mod split_edit_ripple_trim_tests;
 #[cfg(test)]

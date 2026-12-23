@@ -1222,7 +1222,7 @@ dependencies = [
  "glob",
  "log",
  "open",
- "pollster 0.4.0",
+ "pollster",
  "rfd",
  "serde_json",
  "subtle",
@@ -1275,6 +1275,17 @@ version = "0.10.0"
 dependencies = [
  "cfa4-testkit",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-adapters"
+version = "0.10.0"
+dependencies = [
+ "cfa4-audit",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "toml",
 ]
 
 [[package]]
@@ -1394,6 +1405,7 @@ version = "0.10.0"
 dependencies = [
  "cfa4-time",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -1427,6 +1439,7 @@ dependencies = [
 name = "cfa4-audit"
 version = "0.10.0"
 dependencies = [
+ "chrono",
  "serde_json",
  "sha2",
  "thiserror 2.0.21",
@@ -1639,6 +1652,7 @@ dependencies = [
  "cfa4-gstreamer",
  "cfa4-hrtf",
  "cfa4-media",
+ "cfa4-media-host-client",
  "cfa4-media-ops",
  "cfa4-metrics",
  "cfa4-mpegts",
@@ -1650,6 +1664,7 @@ dependencies = [
  "cfa4-qc",
  "cfa4-render",
  "cfa4-route",
+ "cfa4-sandbox",
  "cfa4-scopes",
  "cfa4-store",
  "cfa4-surface",
@@ -1784,6 +1799,21 @@ dependencies = [
  "proptest",
  "roxmltree",
  "serde",
+]
+
+[[package]]
+name = "cfa4-creative-workflow"
+version = "0.10.0"
+dependencies = [
+ "cfa4-approval",
+ "cfa4-audit",
+ "cfa4-gate",
+ "cfa4-tasks",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1987,6 +2017,7 @@ dependencies = [
  "cfa4-cfx",
  "cfa4-codecs",
  "cfa4-color",
+ "cfa4-creative-workflow",
  "cfa4-credits",
  "cfa4-crypt",
  "cfa4-dcp",
@@ -2301,7 +2332,7 @@ dependencies = [
  "cfa4-testkit",
  "cfa4-text",
  "cfa4-time",
- "pollster 0.4.0",
+ "pollster",
  "serde",
  "serde_json",
  "sha2",
@@ -2317,12 +2348,13 @@ dependencies = [
  "cfa4-frame",
  "cfa4-geom",
  "cfa4-media",
+ "cfa4-model3d",
  "cfa4-project",
  "cfa4-render",
  "cfa4-time",
  "image",
  "log",
- "pollster 0.4.0",
+ "pollster",
  "rayon",
  "wgpu",
 ]
@@ -2629,6 +2661,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-media-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-ffmpeg",
+ "cfa4-frame",
+ "cfa4-gstreamer",
+ "cfa4-io-core",
+ "cfa4-media",
+ "cfa4-media-host-client",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "cfa4-media-host-client"
+version = "0.10.0"
+dependencies = [
+ "cfa4-frame",
+ "cfa4-io-core",
+ "cfa4-media",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-media-ops"
 version = "0.10.0"
 dependencies = [
@@ -2656,6 +2719,18 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-midi"
+version = "0.10.0"
+dependencies = [
+ "cfa4-time",
+ "roxmltree",
+ "serde",
+ "sha2",
+ "tempfile",
  "thiserror 2.0.21",
 ]
 
@@ -2865,7 +2940,7 @@ dependencies = [
  "cfa4-time",
  "libloading 0.9.1",
  "log",
- "pollster 0.4.0",
+ "pollster",
  "wgpu",
 ]
 
@@ -3179,12 +3254,14 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audit",
  "cfa4-captions",
+ "cfa4-creative-workflow",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",
  "cfa4-route",
  "cfa4-tasks",
  "cfa4-time",
+ "chrono",
  "deadpool-postgres",
  "log",
  "serde",
@@ -3496,7 +3573,7 @@ dependencies = [
  "egui_kittest",
  "image",
  "log",
- "pollster 0.4.0",
+ "pollster",
  "rayon",
  "rustix 1.1.6",
  "serde",
@@ -4125,9 +4202,9 @@ dependencies = [
 
 [[package]]
 name = "deadpool-postgres"
-version = "0.14.2"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65a536565624b97fc19f758cd01b15d12908d3344425066efc8162236fbd3749"
+checksum = "73ae0d1a6b3abf2e959a982672706e462c200844d26372a4120d4c7585d41342"
 dependencies = [
  "async-trait",
  "deadpool",
@@ -4364,7 +4441,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "pollster 1.0.1",
+ "pollster",
  "profiling",
  "raw-window-handle",
  "static_assertions",
@@ -4463,7 +4540,7 @@ dependencies = [
  "image",
  "kittest",
  "log",
- "pollster 1.0.1",
+ "pollster",
  "serde",
  "toml",
  "wgpu",
@@ -7496,12 +7573,6 @@ dependencies = [
 
 [[package]]
 name = "pollster"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
-
-[[package]]
-name = "pollster"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bc6355899e1c9462875b6757c79f3caa011a1fdae12bbb1a2e72dd1f234f8336"
@@ -8141,7 +8212,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "objc2-uniform-type-identifiers 0.3.2",
  "percent-encoding",
- "pollster 1.0.1",
+ "pollster",
  "raw-window-handle",
  "wasm-bindgen",
  "wasm-bindgen-futures",

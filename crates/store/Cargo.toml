@@ -13,15 +13,17 @@ workspace = true
 cfa4-tasks = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-plan-review = { workspace = true }
+cfa4-creative-workflow = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-captions = { workspace = true }
 cfa4-media = { workspace = true }
+chrono = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
 tokio-postgres = { version = "0.7.18", features = ["with-serde_json-1"] }
-deadpool-postgres = "0.14.2"
+deadpool-postgres = "0.15.0"
 tokio = { version = "1.54.1", features = ["rt", "macros", "time", "sync"] }
 
 [dev-dependencies]

@@ -33,6 +33,7 @@ cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
 cfa4-plan-review = { path = "crates/plan-review" }
 cfa4-audit = { path = "crates/audit" }
+cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
@@ -155,6 +156,7 @@ cfa4-flac = { path = "crates/flac" }
 cfa4-opus = { path = "crates/opus" }
 cfa4-h264enc = { path = "crates/h264enc" }
 cfa4-audio-dsp = { path = "crates/audio-dsp" }
+cfa4-midi = { path = "crates/midi" }
 cfa4-frame = { path = "crates/frame" }
 cfa4-media = { path = "crates/media" }
 cfa4-approval = { path = "crates/approval" }
@@ -205,6 +207,7 @@ rsmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rsmpeg", default-f
 rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg" }
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
+cfa4-media-host-client = { path = "crates/media-host" }
 cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
@@ -217,6 +220,7 @@ cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
 cfa4-system-helper = { path = "apps/cfa4-system-helper" }
 cfa4-external = { path = "crates/external" }
+cfa4-creative-workflow = { path = "crates/creative-workflow" }
 
 # foundation
 thiserror = "2"

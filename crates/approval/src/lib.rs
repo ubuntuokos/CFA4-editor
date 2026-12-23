@@ -4,7 +4,8 @@
 //! approved version is (and that it can never change), how a review against a baseline works, how an
 //! agent session opens and closes, and what the one gate to the timeline looks like. What it does **not**
 //! do: apply anything to a project. The atomic, revision-bound application of a plan is the editor's E1
-//! (`plan.prepare` / `plan.commit` / `plan.discard`, `docs/open-editors-parity.md`); the timeline adapter
+//! (`plan.prepare` / `plan.commit` / `plan.discard`). The revision check and the prepared-plan types
+//! live in [`plan`]; the engine applies a committed plan as one undo step. The timeline adapter
 //! here is the interface that application plugs into (see the README).
 //!
 //! No file, clock, database or random access; all time is [`cfa4_time::Tick`] (R5.10).
@@ -14,6 +15,7 @@
 pub mod contact;
 pub mod error;
 pub mod ledger;
+pub mod plan;
 pub mod review;
 pub mod session;
 pub mod status;
@@ -22,6 +24,7 @@ pub mod timeline;
 pub use contact::{ContactSheet, Take};
 pub use error::ApprovalError;
 pub use ledger::{Actor, ApprovalLedger, ApprovalRecord, Approved};
+pub use plan::{PLAN_REVISION_CONFLICT, PlanDiff, PlanStep, PreparedPlan};
 pub use review::{Change, ChangeKind, Review, Tack, TackKind, TackStore};
 pub use session::{AgentSession, AuditFinding, Severity};
 pub use status::ApprovalStatus;

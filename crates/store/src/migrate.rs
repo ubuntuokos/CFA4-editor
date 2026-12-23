@@ -17,7 +17,7 @@ pub struct Step {
 
 /// Every component and its steps, in the order they are applied.
 pub fn components() -> &'static [(&'static str, &'static [Step])] {
-    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN)]
+    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN), ("story", STORY)]
 }
 
 const TASKS: &[Step] = &[
@@ -574,6 +574,74 @@ CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
         down: "DROP TABLE mi.change_event;",
     },
 ];
+
+/// Complementary Creative Workflow schema (CFA4-CREATIVE-AI-WORKFLOW-001 P0). Does not replace
+/// `backlot.production`, `workflow_definition`, `workflow_instance`, `task` or `cfa4_audit.*`.
+/// `production_id` is stored by value (no foreign key leaves this schema).
+const STORY: &[Step] = &[Step {
+    version: 1,
+    up: r#"
+CREATE SCHEMA story;
+CREATE TABLE story.creative_project (
+    id text PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 256),
+    title text NOT NULL CHECK (length(title) BETWEEN 1 AND 512),
+    goal text NOT NULL CHECK (length(goal) <= 4096),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    revision integer NOT NULL CHECK (revision >= 1),
+    production_id text CHECK (production_id IS NULL OR length(production_id) BETWEEN 1 AND 64),
+    snapshot jsonb NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.creative_workflow (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    workflow_id text NOT NULL CHECK (length(workflow_id) BETWEEN 1 AND 256),
+    name text NOT NULL CHECK (length(name) BETWEEN 1 AND 512),
+    definition jsonb NOT NULL,
+    PRIMARY KEY (project_id, workflow_id)
+);
+CREATE TABLE story.workflow_execution (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    execution_id text NOT NULL CHECK (length(execution_id) BETWEEN 1 AND 256),
+    cancelled boolean NOT NULL,
+    paused boolean NOT NULL,
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, execution_id)
+);
+CREATE TABLE story.workflow_step (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    step_id text NOT NULL CHECK (length(step_id) BETWEEN 1 AND 256),
+    mode text NOT NULL CHECK (length(mode) BETWEEN 1 AND 32),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, step_id)
+);
+CREATE TABLE story.skill_version (
+    skill_id text NOT NULL CHECK (length(skill_id) BETWEEN 1 AND 256),
+    version integer NOT NULL CHECK (version >= 1),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (skill_id, version)
+);
+CREATE TABLE story.canvas_object (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    object_id text NOT NULL CHECK (length(object_id) BETWEEN 1 AND 256),
+    kind text NOT NULL CHECK (length(kind) BETWEEN 1 AND 32),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (project_id, object_id)
+);
+CREATE TABLE story.canvas_version (
+    project_id text NOT NULL,
+    object_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    payload text NOT NULL,
+    PRIMARY KEY (project_id, object_id, version),
+    FOREIGN KEY (project_id, object_id) REFERENCES story.canvas_object (project_id, object_id) ON DELETE CASCADE
+);
+"#,
+    down: "DROP SCHEMA story CASCADE;",
+}];
 
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (

@@ -918,6 +918,18 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 Err(e) => Reply::err(id, e),
             }
         }
+        // Qt GUI user-gesture path for `human_only` commands (ADR 0017, ADR 0021). The control
+        // channel, MCP and CLI keep using `engine.execute`, which refuses those ids.
+        "engine.executeHuman" => {
+            let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
+                return Some(Reply::err(id, "engine.executeHuman needs a string `command`"));
+            };
+            let p = params.get("params").cloned().unwrap_or_else(|| json!({}));
+            match s.execute_human(&cmd, p) {
+                Ok(v) => Reply::ok(id, v),
+                Err(e) => Reply::err(id, e),
+            }
+        }
         "engine.commands" => match s.execute("command.list", json!({})) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
@@ -998,6 +1010,10 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Err(e) => Reply::err(id, e),
         },
         m if cfa4_store::plan_api::owns(m) => match cfa4_store::plan_api::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        m if cfa4_store::story_api::owns(m) => match cfa4_store::story_api::handle(m, &params) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
@@ -1134,6 +1150,30 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         m @ ("system.apply" | "system.disable" | "system.uninstall") => match crate::serve_system::start(m.trim_start_matches("system."), &params) {
             Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "viewport3d.message" => match crate::serve_viewport3d::message(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "viewport3d.restart" => match crate::serve_viewport3d::restart() {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "viewport3d.render" => match crate::serve_viewport3d::render(s, &params) {
+            Ok((mut meta, bytes)) => match params.get("shm").and_then(Value::as_str) {
+                Some(ring) => match crate::serve_shm::put(ring, &bytes) {
+                    Ok(shm) => {
+                        meta["shm"] = shm;
+                        Reply::ok(id, meta)
+                    }
+                    Err(e) => {
+                        meta["shmError"] = json!(e);
+                        Reply::with_binary(id, meta, bytes)
+                    }
+                },
+                None => Reply::with_binary(id, meta, bytes),
+            },
             Err(e) => Reply::err(id, e),
         },
         "app.quit" => return None,
@@ -1359,6 +1399,13 @@ mod tests {
         assert_eq!(bad.json["ok"], json!(false));
         let missing = handle(&mut s, json!(4), "engine.execute", json!({})).expect("reply");
         assert_eq!(missing.json["ok"], json!(false));
+        let human_refused =
+            handle(&mut s, json!(40), "engine.execute", json!({"command": "tts.downloadVoices", "params": {"licenseAccepted": true}})).expect("reply");
+        assert_eq!(human_refused.json["ok"], json!(false));
+        assert!(human_refused.json["error"].as_str().unwrap_or("").starts_with("HUMAN_ONLY_REFUSED"), "{}", human_refused.json);
+        let no_licence = handle(&mut s, json!(41), "engine.executeHuman", json!({"command": "tts.downloadVoices", "params": {}})).expect("reply");
+        assert_eq!(no_licence.json["ok"], json!(false));
+        assert!(no_licence.json["error"].as_str().unwrap_or("").contains("licenseAccepted"), "{}", no_licence.json);
         let frame = handle(&mut s, json!(5), "frame.render", json!({"maxWidth": 64, "seconds": 1.0})).expect("reply");
         assert_eq!(frame.json["ok"], json!(true), "{}", frame.json);
         let (w, h) = (frame.json["result"]["w"].as_u64().unwrap_or(0), frame.json["result"]["h"].as_u64().unwrap_or(0));
