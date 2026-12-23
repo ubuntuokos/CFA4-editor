@@ -1,6 +1,6 @@
 # Szabadalmi vizsgálat – nyilvántartás
 
-> **Létrehozva:** 2026-10-27 · **Frissítve:** 2026-11-10 · **Szabály:** [ADR 0003](adr/ADR-0003-aswf-and-conversion-sources.md) 13. pont ·
+> **Létrehozva:** 2026-10-27 · **Frissítve:** 2026-12-23 · **Szabály:** [ADR 0003](adr/ADR-0003-aswf-and-conversion-sources.md) 13. pont ·
 > **Kapcsolódik:** Ubuntu-modell ([`licensing.md`](licensing.md) 7. pont, ADR 0003 12. pont)
 
 Ebben a fájlban rögzül minden szabadalmi vizsgálat eredménye. Sorai a CFA4 által kezelt
@@ -42,6 +42,7 @@ szabadalommal védett formátumot.
 | AVS1-P2 Jizhun (GB/T 20090.2) | dekódolás | `crates/cavs` (az FFmpeg portja) | alap | függőben | | |
 | AVS2-P2 Main / Main 10 (IEEE 1857.4, GB/T 33475.2) | dekódolás | `crates/avs2` (a davs2 1.7 portja; a GPL-2.0-or-later licenc kifejezett szabadalmi engedélyt nem ad) | alap | függőben | | |
 | AVS3-P2 baseline (IEEE 1857.10, GB/T 33475.2) | dekódolás | `crates/avs3` (az uavs3d 1.2 portja; a BSD-3-Clause licenc kifejezett szabadalmi engedélyt nem ad) | alap | függőben | | |
+| HDR Vivid (GY/T 358-2022, T/UWA 005.1-2022; dinamikus metaadat és tone mapping) | metaadat-elemzés és -írás, beágyazás (SEI, AVS, `cuvv`), tone mapping | `crates/hdrvivid` (HDR-VIVID-H1–H3, PR #1481, #1484; a szabvány szövegéből írt saját megvalósítás, UWA referenciakód nélkül). A szabványok bevezetője 10 szabadalmat nevez meg, mind Huawei Technologies Co., Ltd.: CN201810799589.4, CN201810797968.X, CN201810799603.0, CN201580085178.3, CN201680087579.7, CN201480076068.6, CN201580077269.2, CN201710266941.3, CN201810257073.7, CN201410101591.1 (a GY/T 358 szerint a 7., 8., 10. és 11. szakaszra). A tulajdonos a UWA IPR Policy szerint FRAND (nem jogdíjmentes) feltételű licencet vállalt, kétoldalú tárgyalással (27. cikk: az Egyesület nem licencel); más szabadalmak lehetségesek. István a kockázatot az Audio Vivid soraival azonos módon vállalta (UWA-szabványok terve, 2026-12-23) | alap | függőben | | |
 | Microsoft Video 1 (CRAM) és Microsoft RLE | dekódolás | `crates/msvideo` (az FFmpeg portja) | alap | függőben | | |
 | MPEG-1 / MPEG-2 videó (H.262) | dekódolás | `crates/mpeg2v`; FFmpeg-háttér | alap | függőben | | |
 | MPEG-4 Part 2 (Visual) | dekódolás, kódolás | FFmpeg-háttér | alap | függőben | | |
@@ -160,6 +161,7 @@ szabadalommal védett formátumot.
 | Matroska / WebM | olvasás, írás | `crates/matroska` | alap | függőben | | |
 | MXF | olvasás, írás | `crates/mxf` | alap | függőben | | |
 | MPEG-2 TS / PS (AVCHD, VOB) | olvasás | `crates/mpegts` | alap | függőben | | |
+| MPEG-2 TS: AVS2 / AVS3 videó és Audio Vivid leképezése (T/UWA 012.2-2023: stream_type 0xD2 / 0xD4 / 0xD5, leírók, PES-időbélyeg; HDR Vivid leírók: T/UWA 005.2-1-2026) | felismerés és elemzés (olvasás; a TS-író csak külön kérésre) | `crates/mpegts` (UWA-U4; saját megvalósítás a szabvány szövegéből). A T/UWA 012.2, 012.3, 012.7 és 005.2-1 szövege nem nevez meg szabadalmat; a hozzájuk tartozó videó- és hangkodekek, valamint a HDR Vivid szabadalmai a saját soraikban vannak (AVS2-P2, AVS3-P2, Audio Vivid, HDR Vivid) | alap | függőben | | |
 | SMPTE ST 2110-20 (tömörítetlen kép RTP-n, RFC 4175), RTP, SDP | csomagolás, bontás | `crates/st2110` | alap | függőben | | |
 | AVI / OpenDML | olvasás | `crates/avi`; FFmpeg-háttér | alap | függőben | | |
 | Ogg | olvasás | `crates/ogg` | alap | függőben | | |
