@@ -124,6 +124,7 @@ pub mod sfx;
 pub mod short_clips;
 pub mod shortcut_presets;
 pub mod shortcuts;
+pub mod shots;
 pub mod silence;
 pub mod smart_cut;
 mod smart_cut_mkv;
