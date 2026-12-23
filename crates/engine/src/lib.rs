@@ -106,6 +106,7 @@ pub mod quick_clip_captions;
 pub mod quick_clip_dub;
 pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
+pub mod quick_clip_reveal;
 pub mod quick_clip_suggest;
 pub mod quick_clip_template;
 pub mod quick_clip_variants;
@@ -1886,6 +1887,8 @@ mod quick_clip_dub_tests;
 mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_reframe_tests;
+#[cfg(test)]
+mod quick_clip_reveal_tests;
 #[cfg(test)]
 mod quick_clip_suggest_tests;
 #[cfg(test)]

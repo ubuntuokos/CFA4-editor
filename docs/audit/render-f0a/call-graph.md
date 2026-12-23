@@ -440,6 +440,8 @@ graph LR
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `Sequence`, `TrackItem`, `find_effect`, `par_ratio`, `sane_par` |
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-render` | `image`, `source_par`, `source_size`, `vfx` |
 | `cfa4-engine/quick_clip_reframe.rs` | `cfa4-time` | `TimeRange` |
+| `cfa4-engine/quick_clip_reveal.rs` | `cfa4-project` | `ClipId`, `essential`, `graphic` |
+| `cfa4-engine/quick_clip_reveal.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-project` | `ClipId`, `transcript` |
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-render` | `SourceProvider` |
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-time` | `FrameRate` |

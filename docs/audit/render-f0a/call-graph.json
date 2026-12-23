@@ -13130,6 +13130,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "essential",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/quick_clip_suggest.rs",
    "item": "ClipId",
    "to": "cfa4-project"
