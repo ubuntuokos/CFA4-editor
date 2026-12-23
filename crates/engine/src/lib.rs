@@ -156,6 +156,7 @@ pub mod transcript;
 pub mod trim;
 pub mod variants;
 pub mod vdb;
+pub mod vfx_graph;
 pub mod viewport3d;
 pub mod voiceover;
 pub mod youtube_chapters;
@@ -1968,6 +1969,8 @@ mod transcript_tests;
 mod trim_tests;
 #[cfg(test)]
 mod vdb_tests;
+#[cfg(test)]
+mod vfx_graph_tests;
 #[cfg(test)]
 mod vfx_tests;
 #[cfg(test)]

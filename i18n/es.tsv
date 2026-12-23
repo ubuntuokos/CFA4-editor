@@ -6649,3 +6649,12 @@
 	TRANSCRIPT	TRANSCRIPCIÓN
 	GENERATING	GENERANDO
 	ERROR	ERROR
+	List VFX Graphs	Listar grafos VFX
+	Add VFX Graph	Añadir grafo VFX
+	Set VFX Graph	Ajustar grafo VFX
+	Remove VFX Graph	Quitar grafo VFX
+	Add VFX Node	Añadir nodo VFX
+	Set VFX Node	Ajustar nodo VFX
+	Remove VFX Node	Quitar nodo VFX
+	Add VFX Edge	Añadir arista VFX
+	Remove VFX Edge	Quitar arista VFX

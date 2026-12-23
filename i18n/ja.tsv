@@ -6651,3 +6651,12 @@
 	TRANSCRIPT	文字起こし
 	GENERATING	生成中
 	ERROR	エラー
+	List VFX Graphs	VFXグラフの一覧
+	Add VFX Graph	VFXグラフを追加
+	Set VFX Graph	VFXグラフを設定
+	Remove VFX Graph	VFXグラフを削除
+	Add VFX Node	VFXノードを追加
+	Set VFX Node	VFXノードを設定
+	Remove VFX Node	VFXノードを削除
+	Add VFX Edge	VFXエッジを追加
+	Remove VFX Edge	VFXエッジを削除

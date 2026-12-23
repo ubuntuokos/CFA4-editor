@@ -6876,3 +6876,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	TRANSCRIPT	ÁTIRAT
 	GENERATING	GENERÁL
 	ERROR	HIBA
+	List VFX Graphs	VFX-gráfok listázása
+	Add VFX Graph	VFX-gráf hozzáadása
+	Set VFX Graph	VFX-gráf beállítása
+	Remove VFX Graph	VFX-gráf eltávolítása
+	Add VFX Node	VFX-csomópont hozzáadása
+	Set VFX Node	VFX-csomópont beállítása
+	Remove VFX Node	VFX-csomópont eltávolítása
+	Add VFX Edge	VFX-él hozzáadása
+	Remove VFX Edge	VFX-él eltávolítása
