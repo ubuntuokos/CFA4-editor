@@ -120,7 +120,7 @@ pub(super) fn video_extras(v: &VideoInfo) -> Vec<&'static str> {
         extras.push("colour space");
     }
     if v.colour.as_ref().is_some_and(|c| c.lossy) {
-        extras.push("colour data the parser could not read completely");
+        extras.push("colour data that cannot be copied exactly (cut short, repeated, unknown, over-long or only partly given)");
     }
     if v.projection.is_some() {
         extras.push("projection");

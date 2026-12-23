@@ -93,6 +93,7 @@ class StreamCopyDialog(QDialog):
         self.resize(560, 700)
         self._analysis: dict[str, Any] | None = None
         self._targets_stale = False  # the track selection changed while a copy was running
+        self._analyze_seq = 0  # numbers the first-pass analyses; a source change retires the one on its way
         self._plan: dict[str, Any] | None = None
         self._job: int | None = None
         self._timer = QTimer(self)
@@ -341,6 +342,9 @@ class StreamCopyDialog(QDialog):
 
     def _source_changed(self, _text: str = "") -> None:
         self._analysis = None
+        self._analyze_seq += 1
+        if not self.running():
+            self.status.setText("")  # an analysis still on its way is for the old source
         self._invalidate_plan()
         self.tracks.clear()
         self._targets_changed()
@@ -438,8 +442,13 @@ class StreamCopyDialog(QDialog):
     # ----- the commands -----
     def run_analyze(self) -> None:
         self.status.setText(tr("Analyzing…"))
+        asked = self.source_params()
+        self._analyze_seq += 1
+        seq = self._analyze_seq
 
         def got(result: Any, _blob: bytes | None) -> None:
+            if self.source_params() != asked or seq != self._analyze_seq:
+                return  # the answer is for a source (or an analysis) that is no longer current
             if not isinstance(result, dict):
                 self.status.setText(tr("Analysis failed."))
                 return
@@ -448,7 +457,15 @@ class StreamCopyDialog(QDialog):
             self._targets_changed()
             self.status.setText(tr("Done"))
 
-        self.engine.execute("export.analyze", {"scope": "copy", **self.source_params()}, on_reply=got, on_error=self._failed)
+        def failed(message: str) -> None:
+            if self.source_params() != asked or seq != self._analyze_seq:
+                return
+            if self.running():  # a copy is running: its own polling reports the end
+                self.status.setText(message)
+                return
+            self._failed(message)
+
+        self.engine.execute("export.analyze", {"scope": "copy", **asked}, on_reply=got, on_error=failed)
 
     def _fill_tracks(self, tracks: Any) -> None:
         self.tracks.blockSignals(True)

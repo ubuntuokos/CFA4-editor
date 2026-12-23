@@ -369,7 +369,8 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
     let mut children = Children::new(d);
     for e in children.by_ref() {
         // a child that claims more bytes than the parent holds was cut short
-        c.lossy |= e.truncated;
+        // an unknown size swallows what follows it: the reader cannot tell where the field ends
+        c.lossy |= e.truncated || e.unknown_size;
         // a known field that appears twice, or a uint longer than eight bytes, is not exact
         if let Some(bit) = colour_field_bit(e.id) {
             c.lossy |= seen_outer & bit != 0;
@@ -378,7 +379,9 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
         if colour_uint_field(e.id) && e.data.len() > 8 {
             c.lossy = true;
         }
-        let v = || Some(uint(e.data));
+        // an empty uint takes the schema default of its field (2, "unspecified", for these three)
+        let empty_default = if matches!(e.id, MATRIX_COEFFICIENTS | TRANSFER_CHARACTERISTICS | PRIMARIES) { 2 } else { 0 };
+        let v = || Some(if e.data.is_empty() { empty_default } else { uint(e.data) });
         match e.id {
             MATRIX_COEFFICIENTS => c.matrix_coefficients = v(),
             BITS_PER_CHANNEL => c.bits_per_channel = v(),
@@ -401,8 +404,7 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 let mut inner = Children::new(e.data);
                 for x in inner.by_ref() {
                     let f = float(x.data);
-                    // only the 0, 4 and 8 byte forms are floats; any other size reads as 0.0
-                    repeated |= x.truncated || !matches!(x.data.len(), 0 | 4 | 8);
+                    repeated |= x.truncated || x.unknown_size;
                     let bit: u16 = match x.id {
                         PRIMARY_R_X => {
                             m.primaries[0].0 = f;
@@ -444,8 +446,17 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                             m.luminance_min = f;
                             1 << 9
                         }
-                        _ => 0,
+                        // Void and CRC-32 carry no metadata; any other child would be dropped
+                        0xEC | 0xBF => 0,
+                        _ => {
+                            repeated = true;
+                            0
+                        }
                     };
+                    // only the 0, 4 and 8 byte forms are floats; any other size reads as 0.0
+                    if bit != 0 && !matches!(x.data.len(), 0 | 4 | 8) {
+                        repeated = true;
+                    }
                     repeated |= seen & bit != 0;
                     seen |= bit;
                 }
@@ -453,14 +464,16 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 c.lossy |= seen != 0x3ff || repeated || inner.damaged();
                 c.mastering = Some(m);
             }
-            _ => {}
+            // global Void and CRC-32 elements carry no colour data; anything else is dropped by the writer
+            0xEC | 0xBF => {}
+            _ => c.lossy = true,
         }
     }
     c.lossy |= children.damaged();
     c
 }
 
-fn parse_video(d: &[u8]) -> VideoInfo {
+pub(crate) fn parse_video(d: &[u8]) -> VideoInfo {
     let mut v = VideoInfo::default();
     for e in Children::new(d) {
         let u = uint(e.data);
@@ -479,7 +492,12 @@ fn parse_video(d: &[u8]) -> VideoInfo {
             STEREO_MODE => v.stereo_mode = Some(u),
             ALPHA_MODE => v.alpha_mode = u,
             COLOUR_SPACE => v.colour_space = e.data.try_into().ok(),
-            COLOUR => v.colour = Some(parse_colour(e.data)),
+            COLOUR => {
+                let mut c = parse_colour(e.data);
+                // a Colour cut short, or a second one that would replace the first, is not exact
+                c.lossy |= e.truncated || e.unknown_size || v.colour.is_some();
+                v.colour = Some(c);
+            }
             PROJECTION => {
                 let mut p = Projection::default();
                 for x in Children::new(e.data) {
