@@ -88,6 +88,10 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
         "j2k" => &[&[0xff, 0x4f, 0xff, 0x51, 0, 0x29, 0, 0], b"\0\0\0\x0cjP  \r\n\x87\n"],
         "jxl" => &[&[0xff, 0x0a, 0xfa, 0x7f, 0x01, 0x90, 0x08], b"\0\0\0\x0cJXL \r\n\x87\n"],
         "dng" => &[b"II*\0\x08\0\0\0\x01\0\x00\x01\x03\0\x01\0\0\0\x10\0\0\0\0\0\0\0", b"MM\0*\0\0\0\x08"],
+        "audiovivid" => &[
+            &[0xff, 0xf2, 0x00, 0x54, 0xa0, 0x66, 0x3c, 0x00, 0x00, 0x00, 0x00],
+            &[0x41, 0x41, 0x53, 0x46, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x03, 0xe8, 0x28, 0x00, 0x12, 0x60, 0x00, 0x00, 0x00, 0x00],
+        ],
         "ac3" => &[&[0x0b, 0x77, 0x00, 0x00, 0x14, 0x40, 0x43, 0xff]],
         "mpa" => &[&[0, 3, 0xff, 0xfb, 0x90, 0x64]],
         "dts" => &[&[0, 8, 0x7f, 0xfe, 0x80, 0x01, 0xfc, 0x3c, 0x7f, 0xff]],
@@ -268,5 +272,12 @@ mod seed_tests {
         assert_eq!(cfa4_adx::decode_file(&adx).unwrap().1.len(), 2);
         let (_, planes, bad) = cfa4_hca::decode_file(&super::hca_seed(), None).unwrap();
         assert_eq!((planes.len(), bad), (1, 0));
+    }
+
+    #[test]
+    fn the_audiovivid_seeds_are_valid_headers() {
+        let seeds = super::builtin_seeds("audiovivid");
+        assert!(seeds.iter().any(|s| cfa4_audiovivid::parse_aatf_header(s).is_ok()));
+        assert!(seeds.iter().any(|s| cfa4_audiovivid::parse_aasf_header(s).is_ok()));
     }
 }

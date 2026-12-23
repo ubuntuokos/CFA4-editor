@@ -1437,6 +1437,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-audiovivid"
+version = "0.10.0"
+dependencies = [
+ "cfa4-bitstream",
+ "cfa4-testkit",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-audit"
 version = "0.10.0"
 dependencies = [
