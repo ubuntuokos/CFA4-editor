@@ -175,6 +175,10 @@ fn an_explicit_track_list_is_checked_like_the_copy_checks_it() {
 /// A 1 s H.264 + AAC Matroska file made by ffmpeg, or `None` without it.
 fn mkv_source(name: &str) -> Option<(std::path::PathBuf, std::path::PathBuf)> {
     let ffmpeg = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy")?;
+    let args = ["-c:v", "libx264", "-c:a", "aac"];
+    if !cfa4_testkit::fixture_encoders_or_skip("Matroska Stream Copy", &ffmpeg, &args) {
+        return None;
+    }
     let dir = crate::media_test_util::tmp_dir(name);
     let src = dir.join("clip.mkv");
     let st = std::process::Command::new(ffmpeg)
@@ -216,6 +220,13 @@ fn a_matroska_source_is_analysed_planned_copied_and_validated() {
     assert_eq!(target("bit-exact", "mp4")["allowed"], false);
     assert!(target("bit-exact", "mp4")["reason"].as_str().unwrap().contains("Smart Cut"));
     assert_eq!(target("compatible", "mkv")["allowed"], false);
+
+    // the matrix answers for the selected tracks: a bad selection refuses every target
+    let bad = s.execute("export.analyze", json!({"scope": "copy", "path": src.to_str().unwrap(), "tracks": [7]})).unwrap();
+    let row = bad["targets"].as_array().unwrap().iter().find(|t| t["guarantee"] == "bit-exact" && t["container"] == "mkv").unwrap();
+    assert_eq!(row["allowed"], false);
+    let one = s.execute("export.analyze", json!({"scope": "copy", "path": src.to_str().unwrap(), "tracks": [1]})).unwrap();
+    assert!(one["targets"].as_array().unwrap().iter().any(|t| t["guarantee"] == "bit-exact" && t["container"] == "mkv" && t["allowed"] == true));
 
     let out = dir.join("copy.mkv");
     let plan = s.execute("export.plan", copy(&src, &out, json!({}))).unwrap();

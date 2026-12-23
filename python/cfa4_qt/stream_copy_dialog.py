@@ -120,7 +120,7 @@ class StreamCopyDialog(QDialog):
         root.addWidget(QLabel(f"{tr('Tracks')}:"))
         self.tracks = QListWidget()
         self.tracks.setObjectName("streamCopy.tracks")
-        self.tracks.itemChanged.connect(lambda _i: self._invalidate_plan())
+        self.tracks.itemChanged.connect(lambda _i: self._tracks_changed())
         root.addWidget(self.tracks, 1)
 
         opts = QFormLayout()
@@ -329,7 +329,7 @@ class StreamCopyDialog(QDialog):
 
     # ----- the form -----
     def browse_source(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov *.mkv *.webm *.mka)")
         if path:
             self.source.setText(path)
 
@@ -345,6 +345,24 @@ class StreamCopyDialog(QDialog):
         self._targets_changed()
         if not self.output.text().strip():
             self.output.setText(default_output(self.source.text().strip(), self.container_id()))
+
+    def _tracks_changed(self) -> None:
+        """The selection changes what each container allows: ask the engine again (targets only)."""
+        self._invalidate_plan()
+        if self._analysis is None or self.running():
+            return
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            if isinstance(result, dict) and self._analysis is not None:
+                self._analysis = {**self._analysis, "targets": result.get("targets")}
+                self._targets_changed()
+
+        self.engine.execute(
+            "export.analyze",
+            {"scope": "copy", **self.source_params(), "tracks": self.selected_tracks()},
+            on_reply=got,
+            on_error=self._failed,
+        )
 
     def _invalidate_plan(self) -> None:
         self._plan = None

@@ -245,7 +245,7 @@ fn matroska_kind(k: cfa4_matroska::TrackKind) -> &'static str {
 }
 
 /// `export.analyze` of a Matroska / WebM source.
-fn analysis_matroska(source: &std::path::Path) -> Result<Value> {
+fn analysis_matroska(source: &std::path::Path, selected: Option<&[usize]>) -> Result<Value> {
     let file = std::fs::File::open(source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let src = cfa4_matroska::ReadSeekSource::new(&file).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_matroska::open(src).map_err(|e| EngineError::Other(format!("{}: not a readable Matroska / WebM file ({e})", source.display())))?;
@@ -256,7 +256,7 @@ fn analysis_matroska(source: &std::path::Path) -> Result<Value> {
         .map(|(i, t)| json!({"track": i, "kind": matroska_kind(t.kind), "codec": if t.codec_name.is_empty() { t.codec_id.clone() } else { t.codec_name.clone() }, "samples": t.samples.len()}))
         .collect();
     Ok(
-        json!({"scope": "copy", "path": source.display().to_string(), "tracks": tracks, "targets": target_matrix(|g, c| gate_matroska(source, None, g, c).map(|t| vec![None; t.len()]))}),
+        json!({"scope": "copy", "path": source.display().to_string(), "tracks": tracks, "targets": target_matrix(|g, c| gate_matroska(source, selected, g, c).map(|t| vec![None; t.len()]))}),
     )
 }
 
@@ -290,7 +290,9 @@ fn target_matrix(verdict: impl Fn(Guarantee, CopyContainer) -> std::result::Resu
 fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
     let source = source_path(s, p, cmd)?;
     if is_matroska(&source) {
-        return analysis_matroska(&source);
+        // with `tracks`, the matrix answers for that selection (the dialog asks again when it changes)
+        let selected = tracks_p(p, cmd)?;
+        return analysis_matroska(&source, selected.as_deref());
     }
     let file = std::fs::File::open(&source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", source.display())))?;

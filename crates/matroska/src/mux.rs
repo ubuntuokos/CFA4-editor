@@ -308,6 +308,12 @@ impl<W: Write + Seek> MkvWriter<W> {
         self.write_block(track, pts_ns, true, data, None, discard_ns)
     }
 
+    /// [`write_frame_discarding`](Self::write_frame_discarding) with an explicit `BlockDuration`
+    /// kept in the same BlockGroup.
+    pub fn write_frame_discarding_for(&mut self, track: usize, pts_ns: i64, data: &[u8], duration_ns: Option<u64>, discard_ns: u64) -> Result<()> {
+        self.write_block(track, pts_ns, true, data, duration_ns, discard_ns)
+    }
+
     fn write_block(&mut self, track: usize, pts_ns: i64, keyframe: bool, data: &[u8], duration_ns: Option<u64>, discard_ns: u64) -> Result<()> {
         let spec = self.tracks.get(track).ok_or(Error::NoSuchTrack(track))?;
         // the Matroska ProRes mapping stores frames without the 8-byte `size`+`icpf` header

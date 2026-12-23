@@ -304,6 +304,8 @@ struct BlockRef {
     /// (offset, size) of the `BlockAdditional` with `BlockAddID` 1 (WebM: the VP8/VP9 alpha
     /// layer), kept for unlaced blocks only.
     addition: Option<(u64, u32)>,
+    /// The block has a `BlockAdditions` element of any ID, laced or not.
+    has_additions: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -322,6 +324,7 @@ struct FrameRef {
     block_offset: u64,
     lace: u16,
     addition: Option<(u64, u32)>,
+    has_additions: bool,
 }
 
 fn track_lookup(tracks: &[Track]) -> impl Fn(u64) -> Option<usize> + '_ {
@@ -411,18 +414,22 @@ fn parse_block_elem<S: ByteSource + ?Sized>(
                 invisible: flags & 0x08 != 0,
                 discard_padding: None,
                 addition: None,
+                has_additions: false,
             }))
         }
         BLOCK_GROUP => {
             let mut pos = ds;
             let mut block = None;
-            let (mut dur, mut has_ref, mut pad, mut addition) = (None, false, None, None);
+            let (mut dur, mut has_ref, mut pad, mut addition, mut has_additions) = (None, false, None, None, false);
             while pos < end {
                 let Some(c) = io.header(pos, end)? else { break };
                 let ce = c.end(end);
                 match c.id {
                     BLOCK => block = parse_block(io, c.data_start(), ce - c.data_start(), lookup)?,
-                    BLOCK_ADDITIONS => addition = block_addition(io, c.data_start(), ce)?,
+                    BLOCK_ADDITIONS => {
+                        has_additions = true;
+                        addition = block_addition(io, c.data_start(), ce)?;
+                    }
                     BLOCK_DURATION => dur = Some(ebml::uint(io.peek(c.data_start(), (ce - c.data_start()) as usize)?)),
                     REFERENCE_BLOCK => has_ref = true,
                     DISCARD_PADDING => pad = Some(ebml::int(io.peek(c.data_start(), (ce - c.data_start()) as usize)?)),
@@ -444,6 +451,7 @@ fn parse_block_elem<S: ByteSource + ?Sized>(
                 invisible: flags & 0x08 != 0,
                 discard_padding: pad,
                 addition,
+                has_additions,
             }))
         }
         _ => Ok(None),
@@ -490,6 +498,7 @@ fn expand(b: &BlockRef, t: &Track, scale: u64, skip: u16, out: &mut impl Extend<
             block_offset: b.block_offset,
             lace: i as u16,
             addition: b.addition,
+            has_additions: b.has_additions,
         }
     }));
 }
@@ -821,6 +830,7 @@ fn add_blocks(file: &mut MkvFile, cluster: u32, blocks: &[BlockRef]) {
                 block_offset: f.block_offset,
                 lace: f.lace,
                 addition: f.addition,
+                has_additions: f.has_additions,
             });
         }
     }

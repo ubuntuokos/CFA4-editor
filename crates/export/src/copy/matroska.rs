@@ -119,8 +119,12 @@ fn check_track(f: &MkvFile, t: usize, webm: bool) -> Result<(), CopyError> {
         if s.size > MAX_SAMPLE_BYTES {
             return Err(CopyError::new(Code::BitstreamUnsupported, format!("track {t} sample {i} is {} bytes", s.size)));
         }
-        if s.addition.is_some() {
+        if s.has_additions {
             return Err(unsupported(t, "block additions"));
+        }
+        if s.lace > 0 {
+            // the writer unlaces: a laced frame's time would be rounded to the timestamp scale
+            return Err(unsupported(t, "laced frames (their times cannot be kept without the lacing)"));
         }
     }
     Ok(())
@@ -181,6 +185,12 @@ fn select(f: &MkvFile, wanted: Option<&[usize]>, webm: bool, skipped: &mut Vec<S
             v
         }
     };
+    // the demuxer reads the frames of skipped tracks too: no track may hold a frame past the cap
+    for (t, tr) in f.tracks.iter().enumerate() {
+        if let Some(i) = tr.samples.iter().position(|s| s.size > MAX_SAMPLE_BYTES) {
+            return Err(CopyError::new(Code::BitstreamUnsupported, format!("track {t} sample {i} is {} bytes", tr.samples.get(i).map_or(0, |s| s.size))));
+        }
+    }
     for &t in &list {
         check_track(f, t, webm)?;
     }
@@ -191,15 +201,22 @@ fn select(f: &MkvFile, wanted: Option<&[usize]>, webm: bool, skipped: &mut Vec<S
 }
 
 /// Chapters the writer carries: one plain edition. Anything else would be dropped, so it is refused.
-fn chapters(f: &MkvFile) -> Result<Vec<cfa4_matroska::Chapter>, CopyError> {
-    match f.chapters.as_slice() {
-        [] => Ok(Vec::new()),
-        [e] if !e.ordered && !e.hidden => Ok(e.chapters.clone()),
-        _ => Err(CopyError::new(
-            Code::ContainerUnsupported,
-            "the source has several, hidden or ordered chapter editions that the Matroska writer cannot carry yet",
-        )),
+fn chapters(f: &MkvFile, webm: bool) -> Result<Vec<cfa4_matroska::Chapter>, CopyError> {
+    let list = match f.chapters.as_slice() {
+        [] => Vec::new(),
+        [e] if !e.ordered && !e.hidden => e.chapters.clone(),
+        _ => {
+            return Err(CopyError::new(
+                Code::ContainerUnsupported,
+                "the source has several, hidden or ordered chapter editions that the Matroska writer cannot carry yet",
+            ));
+        }
+    };
+    if webm && !list.is_empty() {
+        // WebM allows chapters only in a restricted form; refuse rather than carry a changed set
+        return Err(CopyError::new(Code::ContainerUnsupported, "the source has chapters that WebM output would change"));
     }
+    Ok(list)
 }
 
 /// Whether the target is WebM (`true`) or Matroska (`false`); any other container is refused.
@@ -225,7 +242,7 @@ pub fn matroska_copy_tracks(source: &Path, container: CopyContainer, tracks: Opt
     let src = File::open(source).map_err(|e| io(format!("{}: {e}", source.display())))?;
     let f = cfa4_matroska::open(ReadSeekSource::new(&src).map_err(io)?)
         .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("{}: not a readable Matroska / WebM file ({e})", source.display())))?;
-    chapters(&f)?;
+    chapters(&f, webm)?;
     select(&f, tracks, webm, &mut Vec::new())
 }
 
@@ -235,12 +252,13 @@ pub(super) fn validate_matroska_output(req: &StrictCopyRequest, progress: &Progr
     let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
     let f = cfa4_matroska::open(ReadSeekSource::new(&src).map_err(io)?)
         .map_err(|e| CopyError::new(Code::ContainerUnsupported, format!("{}: not a readable Matroska / WebM file ({e})", req.source.display())))?;
+    chapters(&f, webm)?;
     let tracks = select(&f, req.tracks.as_deref(), webm, &mut Vec::new())?;
     let total: u64 = tracks.iter().filter_map(|&t| f.tracks.get(t)).map(|t| t.samples.len() as u64).sum();
     progress.total.store(total, Ordering::Relaxed);
     progress.done.store(0, Ordering::Relaxed);
     let out = File::open(&req.output).map_err(|e| io(format!("{}: {e}", req.output.display())))?;
-    validate(&src, &out, &tracks, progress)
+    validate(&src, &out, &tracks, webm, progress)
 }
 
 /// Copy the selected tracks of a Matroska / WebM source into `req.container` (Matroska or WebM).
@@ -261,14 +279,10 @@ pub(super) fn stream_copy_matroska(req: &StrictCopyRequest, progress: &Progress)
         doc_type: if webm { "webm" } else { "matroska" }.into(),
         timestamp_scale: scale,
         title: demux.file().info.title.clone(),
-        chapters: chapters(demux.file())?,
+        chapters: chapters(demux.file(), webm)?,
         lacing: LacingMode::None,
         ..MuxOptions::default()
     };
-    if webm && !opts.chapters.is_empty() {
-        // WebM allows chapters only in a restricted form; carry none rather than a changed set
-        return Err(CopyError::new(Code::ContainerUnsupported, "the source has chapters that WebM output would change"));
-    }
     let specs: Vec<TrackSpec> = tracks.iter().filter_map(|&t| demux.file().tracks.get(t)).map(spec).collect();
     let mut map = vec![usize::MAX; demux.file().tracks.len()];
     for (k, &t) in tracks.iter().enumerate() {
@@ -300,7 +314,7 @@ pub(super) fn stream_copy_matroska(req: &StrictCopyRequest, progress: &Progress)
     }
     let out = w.finish().map_err(|e| io(format!("writing the Matroska output: {e}")))?;
 
-    let mut validation = validate(&src, out.file(), &tracks, progress)?;
+    let mut validation = validate(&src, out.file(), &tracks, webm, progress)?;
     if demux.file().tags.iter().any(|_| true) || !demux.file().attachments.is_empty() {
         validation.not_run.push("METADATA_NOT_CARRIED: tags and attachments of the source are not copied (the payload guarantee covers the frames)".into());
     }
@@ -349,7 +363,7 @@ fn write_packet(w: &mut MkvWriter<AtomicOutput>, k: usize, p: &Packet) -> Result
             if !p.keyframe {
                 return Err(CopyError::new(Code::ContainerUnsupported, format!("track {} has a DiscardPadding on a non-key frame", p.track)));
             }
-            w.write_frame_discarding(k, p.pts_ns, &p.data, d as u64).map_err(timestamp)
+            w.write_frame_discarding_for(k, p.pts_ns, &p.data, (p.duration_ns > 0).then_some(p.duration_ns), d as u64).map_err(timestamp)
         }
         _ => w.write_frame(k, p.pts_ns, p.keyframe, &p.data, (p.duration_ns > 0).then_some(p.duration_ns)).map_err(timestamp),
     }
@@ -357,7 +371,7 @@ fn write_packet(w: &mut MkvWriter<AtomicOutput>, k: usize, p: &Packet) -> Result
 
 /// The Strict Validator: the output has the source's tracks and, in the same order, every frame
 /// with identical bytes, time, duration, key flag and padding.
-fn validate(src: &File, out: &File, tracks: &[usize], progress: &Progress) -> Result<StrictValidation, CopyError> {
+fn validate(src: &File, out: &File, tracks: &[usize], webm: bool, progress: &Progress) -> Result<StrictValidation, CopyError> {
     let mut a = Demuxer::new(ReadSeekSource::new(src).map_err(io)?).map_err(read_error)?;
     let mut b = Demuxer::new(ReadSeekSource::new(out).map_err(io)?).map_err(|e| fail(format!("the written output cannot be read back: {e}")))?;
     if b.file().tracks.len() != tracks.len() {
@@ -386,6 +400,10 @@ fn validate(src: &File, out: &File, tracks: &[usize], progress: &Progress) -> Re
             return Err(fail(format!("track {t}: the track description or the frame count changed")));
         }
     }
+    let doc_type = if webm { "webm" } else { "matroska" };
+    if b.file().doc_type != doc_type {
+        return Err(fail(format!("the output is a `{}` file, `{doc_type}` was requested", b.file().doc_type)));
+    }
     if a.file().info.timestamp_scale != b.file().info.timestamp_scale {
         return Err(fail("the timestamp scale changed".into()));
     }
@@ -403,6 +421,8 @@ fn validate(src: &File, out: &File, tracks: &[usize], progress: &Progress) -> Re
             && pa.pts_ns == pb.pts_ns
             && pa.duration_ns == pb.duration_ns
             && pa.keyframe == pb.keyframe
+            && pa.invisible == pb.invisible
+            && pa.discardable == pb.discardable
             && pa.discard_padding_ns.unwrap_or(0) == pb.discard_padding_ns.unwrap_or(0);
         if !same {
             return Err(fail(format!("track {} frame {packets}: time, duration, key flag or padding changed", pa.track)));

@@ -16,7 +16,12 @@ fn dir(tag: &str) -> PathBuf {
 }
 
 /// A 2 s file: `video` (ffmpeg encoder arguments) and `audio` (encoder arguments), either may be empty.
-fn make(ffmpeg: &Path, out: &Path, video: &[&str], audio: &[&str]) {
+/// `false` when this ffmpeg lacks a named encoder (the test is skipped, as with the CI oracle build).
+fn make(ffmpeg: &Path, out: &Path, video: &[&str], audio: &[&str]) -> bool {
+    let all: Vec<&str> = video.iter().chain(audio).copied().collect();
+    if !cfa4_testkit::fixture_encoders_or_skip("Matroska Stream Copy", ffmpeg, &all) {
+        return false;
+    }
     let mut c = Command::new(ffmpeg);
     c.args(["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=128x96:rate=25", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "2"]);
     if video.is_empty() {
@@ -31,6 +36,7 @@ fn make(ffmpeg: &Path, out: &Path, video: &[&str], audio: &[&str]) {
     }
     let st = c.arg(out).stdin(Stdio::null()).status().unwrap();
     assert!(st.success(), "ffmpeg failed for {}", out.display());
+    true
 }
 
 /// ffmpeg decodes the whole file without an error.
@@ -72,7 +78,9 @@ fn h264_aac_matroska_copies_bit_exact() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("h264-aac");
     let (src, out) = (d.join("src.mkv"), d.join("out.mkv"));
-    make(&ffmpeg, &src, H264, AAC);
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
     let r = check(&ffmpeg, &src, &out, CopyContainer::Matroska, 2);
     assert_eq!(r.container, CopyContainer::Matroska);
     assert_eq!(r.tracks.iter().map(|t| t.kind.as_str()).collect::<Vec<_>>(), ["video", "audio"]);
@@ -84,7 +92,9 @@ fn hevc_flac_matroska_copies_bit_exact() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("hevc-flac");
     let (src, out) = (d.join("src.mkv"), d.join("out.mkv"));
-    make(&ffmpeg, &src, &["-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error"], FLAC);
+    if !make(&ffmpeg, &src, &["-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error"], FLAC) {
+        return;
+    }
     check(&ffmpeg, &src, &out, CopyContainer::Matroska, 2);
 }
 
@@ -97,7 +107,9 @@ fn av1_opus_webm_copies_bit_exact_and_keeps_the_opus_trim() {
     let (src, out, mkv) = (d.join("src.webm"), d.join("out.webm"), d.join("out.mkv"));
     let args: &[&str] =
         if enc == "libsvtav1" { &["-c:v", "libsvtav1", "-preset", "12", "-g", "25"] } else { &["-c:v", "libaom-av1", "-cpu-used", "8", "-g", "25"] };
-    make(&ffmpeg, &src, args, OPUS);
+    if !make(&ffmpeg, &src, args, OPUS) {
+        return;
+    }
     check(&ffmpeg, &src, &out, CopyContainer::WebM, 2);
     // the last Opus frame carries a DiscardPadding in the source, and it is still there
     let f = std::fs::File::open(&out).unwrap();
@@ -126,7 +138,9 @@ fn a_track_selection_copies_only_those_tracks() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("select");
     let (src, out) = (d.join("src.mkv"), d.join("audio.mkv"));
-    make(&ffmpeg, &src, H264, AAC);
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
     let mut req = StrictCopyRequest::new(&src, &out, CopyContainer::Matroska);
     req.tracks = Some(vec![1]);
     let r = stream_copy_strict(&req, &Progress::default()).unwrap();
@@ -143,7 +157,9 @@ fn refusals_name_a_code_and_publish_nothing() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("refuse");
     let src = d.join("src.mkv");
-    make(&ffmpeg, &src, H264, AAC);
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
     // H.264 and AAC are not WebM codecs
     let out = d.join("out.webm");
     let e = copy(&src, &out, CopyContainer::WebM).unwrap_err();
@@ -157,7 +173,9 @@ fn refusals_name_a_code_and_publish_nothing() {
     assert!(!out.exists());
     // a codec outside the first round
     let vp9 = d.join("vp9.webm");
-    make(&ffmpeg, &vp9, &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8"], OPUS);
+    if !make(&ffmpeg, &vp9, &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8"], OPUS) {
+        return;
+    }
     let e = copy(&vp9, &d.join("o.webm"), CopyContainer::WebM).unwrap_err();
     assert_eq!(e.code, CopyErrorCode::CodecUnsupported, "{e}");
     // a track that does not exist, and the same track twice
@@ -178,12 +196,10 @@ fn colour_tags_the_writer_cannot_carry_are_refused_not_dropped() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("colour");
     let src = d.join("src.mkv");
-    make(
-        &ffmpeg,
-        &src,
-        &["-c:v", "libx264", "-preset", "ultrafast", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"],
-        AAC,
-    );
+    let tagged = &["-c:v", "libx264", "-preset", "ultrafast", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"];
+    if !make(&ffmpeg, &src, tagged, AAC) {
+        return;
+    }
     let e = copy(&src, &d.join("out.mkv"), CopyContainer::Matroska).unwrap_err();
     assert_eq!(e.code, CopyErrorCode::ContainerUnsupported, "{e}");
     assert!(e.message.contains("colour"), "{e}");
@@ -194,10 +210,47 @@ fn a_cancelled_copy_publishes_nothing() {
     let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
     let d = dir("cancel");
     let (src, out) = (d.join("src.mkv"), d.join("out.mkv"));
-    make(&ffmpeg, &src, H264, AAC);
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
     let progress = Progress::default();
     progress.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
     let e = stream_copy_strict(&StrictCopyRequest::new(&src, &out, CopyContainer::Matroska), &progress).unwrap_err();
     assert_eq!(e.code, CopyErrorCode::Cancelled);
     assert!(!out.exists());
+}
+
+#[test]
+fn a_copy_is_validated_against_the_requested_container() {
+    let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("WebM Stream Copy") else { return };
+    let enc = ["libsvtav1", "libaom-av1"].into_iter().find(|e| cfa4_testkit::ffmpeg_has_encoder(&ffmpeg, e));
+    let Some(enc) = enc else { return };
+    let d = dir("doctype");
+    let (src, mkv) = (d.join("src.webm"), d.join("out.mkv"));
+    let args: &[&str] =
+        if enc == "libsvtav1" { &["-c:v", "libsvtav1", "-preset", "12", "-g", "25"] } else { &["-c:v", "libaom-av1", "-cpu-used", "8", "-g", "25"] };
+    if !make(&ffmpeg, &src, args, OPUS) {
+        return;
+    }
+    copy(&src, &mkv, CopyContainer::Matroska).unwrap();
+    // the Matroska copy is right for Matroska, and is not a WebM file
+    let ok = StrictCopyRequest::new(&src, &mkv, CopyContainer::Matroska);
+    assert_eq!(validate_copy(&ok, &Progress::default()).unwrap().result, "PAYLOAD_BIT_EXACT: PASS");
+    let wrong = StrictCopyRequest::new(&src, &mkv, CopyContainer::WebM);
+    let e = validate_copy(&wrong, &Progress::default()).unwrap_err();
+    assert_eq!(e.code, CopyErrorCode::StrictValidationFailed, "{e}");
+}
+
+#[test]
+fn preflight_and_copy_agree_on_what_is_allowed() {
+    let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("Matroska Stream Copy") else { return };
+    let d = dir("preflight");
+    let src = d.join("src.mkv");
+    if !make(&ffmpeg, &src, H264, AAC) {
+        return;
+    }
+    assert_eq!(matroska_copy_tracks(&src, CopyContainer::Matroska, None).unwrap(), vec![0, 1]);
+    assert_eq!(matroska_copy_tracks(&src, CopyContainer::Matroska, Some(&[1])).unwrap(), vec![1]);
+    assert_eq!(matroska_copy_tracks(&src, CopyContainer::WebM, None).unwrap_err().code, CopyErrorCode::ContainerUnsupported);
+    assert_eq!(matroska_copy_tracks(&src, CopyContainer::Mp4, None).unwrap_err().code, CopyErrorCode::ContainerUnsupported);
 }
