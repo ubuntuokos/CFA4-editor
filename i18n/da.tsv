@@ -6644,3 +6644,26 @@ export.summary	Low	lav
 	TRANSCRIPT	TRANSSKRIPTION
 	GENERATING	GENERERER
 	ERROR	FEJL
+	Not recommended on this machine.	Anbefales ikke på denne computer.
+	Preparation needed.	Forberedelse nødvendig.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-modulet er indlæst, men kopieringen mellem kortene er ikke bekræftet: kør vejledningens kopitest.
+	Cannot be determined: some data cannot be read.	Kan ikke afgøres: nogle data kan ikke læses.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	De to kort sidder på to forskellige processorer, så en direkte kopi kan være langsommere end via systemhukommelsen. Sluk computeren, og flyt begge kort til stik på samme processor.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Begge kort sidder bag chipsættet, hvor kopier kan gå tabt uden fejlmelding. Sæt mindst ét kort i et stik, der er forbundet til processoren.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Hukommelsesvinduet (BAR1) er lille, så kun små buffere kan deles. Slå Above 4G Decoding og Resizable BAR til i BIOS, eller se vejledningen.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot er slået til, så et lokalt bygget modul kan kun indlæses, hvis du signerer det med din egen nøgle.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU'en oversætter adresser: vejledningen kræver kerneindstillingen iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Denne NVIDIA-drivergren understøttes ikke (understøttede: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare-modulet er ikke indlæst.
+	Processor of each card	Hvert korts processor
+	Slot wiring	Stikkets forbindelse
+	Memory window (BAR1)	Hukommelsesvindue (BAR1)
+	NVIDIA driver version	NVIDIA-driverens version
+	VRAMShare module	VRAMShare-modul
+	Not readable: {items}	Kan ikke læses: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Du behøver ikke gøre noget: data går mellem kortene via systemhukommelsen.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ingen CFA4-funktion bruger VRAMShare endnu. Installation hjælper kun dine egne programmer (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Hvis dine kort understøtter CUDA P2P (tjek med nvidia-smi topo -p2p r), så brug det i stedet for VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Advarsel: VRAMShare er eksperimentel. Det erstatter et NVIDIA-kernemodul med et genbygget. Den grafiske session stopper under skiftet, en driver- eller kernefejl kan standse computeren og give datatab, og understøttelse af dit kortpar er ikke garanteret.
+	Setup guide of the VRAMShare project ({version})	VRAMShare-projektets installationsvejledning ({version})
+	Memory sharing between graphics cards (VRAMShare)	Hukommelsesdeling mellem grafikkort (VRAMShare)

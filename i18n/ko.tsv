@@ -6636,3 +6636,26 @@
 	TRANSCRIPT	전사
 	GENERATING	생성 중
 	ERROR	오류
+	Not recommended on this machine.	이 컴퓨터에서는 권장하지 않습니다.
+	Preparation needed.	준비가 필요합니다.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 모듈이 로드되었지만 카드 간 복사는 검증되지 않았습니다. 안내서의 복사 테스트를 실행하세요.
+	Cannot be determined: some data cannot be read.	판단할 수 없습니다. 일부 데이터를 읽을 수 없습니다.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	두 카드가 서로 다른 프로세서에 연결되어 있어 직접 복사가 시스템 메모리를 거치는 것보다 느릴 수 있습니다. 컴퓨터를 끈 상태에서 두 카드를 같은 프로세서의 슬롯으로 옮기세요.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	두 카드가 모두 칩셋 뒤에 있어 오류 없이 복사본이 사라질 수 있습니다. 적어도 한 장은 프로세서에 직접 연결된 슬롯에 꽂으세요.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	메모리 창(BAR1)이 작아 작은 버퍼만 공유할 수 있습니다. BIOS에서 Above 4G Decoding과 Resizable BAR를 켜거나 안내서를 참고하세요.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot가 켜져 있어 직접 빌드한 모듈은 본인 키로 서명해야 로드할 수 있습니다.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU가 주소를 변환하고 있습니다. 안내서에는 커널 옵션 iommu=pt가 필요합니다.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	이 NVIDIA 드라이버 계열은 지원되지 않습니다(지원: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare 모듈이 로드되지 않았습니다.
+	Processor of each card	각 카드의 프로세서
+	Slot wiring	슬롯 연결
+	Memory window (BAR1)	메모리 창(BAR1)
+	NVIDIA driver version	NVIDIA 드라이버 버전
+	VRAMShare module	VRAMShare 모듈
+	Not readable: {items}	읽을 수 없음: {items}
+	You do not have to do anything: data moves between the cards through system memory.	아무것도 할 필요가 없습니다. 카드 간 데이터는 시스템 메모리를 거쳐 이동합니다.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	아직 어떤 CFA4 기능도 VRAMShare를 사용하지 않습니다. 설치는 직접 실행하는 프로그램(llama.cpp, PyTorch, vLLM)에만 도움이 됩니다.
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	카드가 CUDA P2P를 지원하면(nvidia-smi topo -p2p r로 확인) VRAMShare 대신 사용하세요.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	경고: VRAMShare는 실험 단계입니다. NVIDIA 커널 모듈을 다시 빌드한 모듈로 교체합니다. 교체하는 동안 그래픽 세션이 중지되며, 드라이버나 커널 오류로 컴퓨터가 멈추고 데이터가 손실될 수 있고, 사용 중인 카드 조합의 지원은 보장되지 않습니다.
+	Setup guide of the VRAMShare project ({version})	VRAMShare 프로젝트 설치 안내서({version})
+	Memory sharing between graphics cards (VRAMShare)	그래픽 카드 간 메모리 공유(VRAMShare)

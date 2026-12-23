@@ -35,6 +35,7 @@ from .. import theme
 from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
+from .settings_peer_sharing import peer_sharing_section
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
@@ -318,6 +319,9 @@ class HardwarePages:
         col.addWidget(DevicePage(box, "settings.accelerators.page", entries, lambda key, dev, parent: self._accelerator_tab(key, dev, parent, hw),
                                  (DETAILS, CAPABILITIES, DRIVERS, DIAGNOSTICS), self.selected.get(ACCELERATORS_PAGE, ""),
                                  lambda i: self.selected.__setitem__(ACCELERATORS_PAGE, i)))
+        sharing = peer_sharing_section(box, hw.peer_sharing)  # CFA4-VRAMSHARE-001 WP-07a
+        if sharing is not None:
+            col.addWidget(sharing)
         return box
 
     def _accelerator_tab(self, key: str, dev: DeviceEntry, parent: QWidget, hw: Hardware) -> QWidget:

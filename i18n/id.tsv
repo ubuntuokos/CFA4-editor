@@ -6650,3 +6650,26 @@
 	TRANSCRIPT	TRANSKRIP
 	GENERATING	MEMBUAT
 	ERROR	GALAT
+	Not recommended on this machine.	Tidak disarankan pada komputer ini.
+	Preparation needed.	Perlu persiapan.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare sudah dimuat, tetapi penyalinan antar kartu belum diverifikasi: jalankan uji salin dari panduan.
+	Cannot be determined: some data cannot be read.	Tidak dapat ditentukan: sebagian data tidak bisa dibaca.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kedua kartu berada pada dua prosesor berbeda, sehingga salinan langsung bisa lebih lambat daripada lewat memori sistem. Matikan komputer, lalu pindahkan kedua kartu ke slot milik prosesor yang sama.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Kedua kartu berada di belakang chipset, tempat salinan bisa hilang tanpa pesan galat. Pasang setidaknya satu kartu di slot yang terhubung ke prosesor.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Jendela memori (BAR1) kecil, sehingga hanya buffer kecil yang bisa dibagikan. Aktifkan Above 4G Decoding dan Resizable BAR di BIOS, atau lihat panduan.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot aktif, sehingga modul yang dibangun sendiri hanya bisa dimuat jika Anda menandatanganinya dengan kunci sendiri.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU sedang menerjemahkan alamat: panduan memerlukan opsi kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Cabang driver NVIDIA ini tidak didukung (didukung: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare belum dimuat.
+	Processor of each card	Prosesor tiap kartu
+	Slot wiring	Sambungan slot
+	Memory window (BAR1)	Jendela memori (BAR1)
+	NVIDIA driver version	Versi driver NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Tidak terbaca: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Anda tidak perlu melakukan apa pun: data berpindah antar kartu lewat memori sistem.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Belum ada fitur CFA4 yang memakai VRAMShare. Memasangnya hanya membantu program Anda sendiri (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jika kartu Anda mendukung CUDA P2P (periksa dengan nvidia-smi topo -p2p r), gunakan itu sebagai ganti VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Peringatan: VRAMShare bersifat eksperimental. Ia mengganti modul kernel NVIDIA dengan hasil bangun ulang. Sesi grafis berhenti selama penggantian, kesalahan driver atau kernel dapat menghentikan komputer dan menghilangkan data, dan dukungan untuk pasangan kartu Anda tidak dijamin.
+	Setup guide of the VRAMShare project ({version})	Panduan pemasangan proyek VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Berbagi memori antar kartu grafis (VRAMShare)

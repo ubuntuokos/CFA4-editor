@@ -6645,3 +6645,26 @@ export.summary	Low	nizka
 	TRANSCRIPT	PREPIS
 	GENERATING	USTVARJANJE
 	ERROR	NAPAKA
+	Not recommended on this machine.	V tem računalniku ni priporočljivo.
+	Preparation needed.	Potrebna je priprava.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je naložen, vendar kopiranje med karticama ni preverjeno: zaženite preizkus kopiranja iz vodnika.
+	Cannot be determined: some data cannot be read.	Ni mogoče ugotoviti: nekaterih podatkov ni mogoče prebrati.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kartici sta na dveh različnih procesorjih, zato je neposredno kopiranje lahko počasnejše kot prek sistemskega pomnilnika. Pri ugasnjenem računalniku prestavite obe kartici v reži istega procesorja.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obe kartici sta za veznim naborom, kjer se lahko kopije izgubijo brez sporočila o napaki. Vsaj eno kartico vstavite v režo, povezano s procesorjem.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Pomnilniško okno (BAR1) je majhno, zato je mogoče deliti le majhne medpomnilnike. V BIOS-u vklopite Above 4G Decoding in Resizable BAR ali glejte vodnik.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je vklopljen, zato je lokalno prevedeni modul mogoče naložiti le, če ga podpišete z lastnim ključem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU prevaja naslove: vodnik zahteva možnost jedra iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ta veja gonilnika NVIDIA ni podprta (podprte: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare ni naložen.
+	Processor of each card	Procesor posamezne kartice
+	Slot wiring	Povezava reže
+	Memory window (BAR1)	Pomnilniško okno (BAR1)
+	NVIDIA driver version	Različica gonilnika NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Ni mogoče prebrati: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ni vam treba storiti ničesar: podatki med karticama potujejo prek sistemskega pomnilnika.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nobena funkcija CFA4 še ne uporablja VRAMShare. Namestitev pomaga le vašim programom (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Če vaši kartici podpirata CUDA P2P (preverite: nvidia-smi topo -p2p r), uporabite to namesto VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Opozorilo: VRAMShare je poskusen. Modul jedra NVIDIA zamenja s ponovno prevedenim. Grafična seja se med menjavo ustavi, napaka gonilnika ali jedra lahko ustavi računalnik in povzroči izgubo podatkov, podpora za vaš par kartic pa ni zagotovljena.
+	Setup guide of the VRAMShare project ({version})	Vodnik za namestitev projekta VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Deljenje pomnilnika med grafičnimi karticami (VRAMShare)
