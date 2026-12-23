@@ -2,7 +2,7 @@
 
 | Dokumentumadat | Érték |
 |---|---|
-| Verzió | 1.3 (a 2026-12-12-i terv–valóság ellenőrzés után; a fájlnév változatlan) |
+| Verzió | 1.4 (2026-12-23: nyelvi és csomagolási átvezetés; előtte 1.3, a 2026-12-12-i terv–valóság ellenőrzés után; a fájlnév változatlan) |
 | Állapot | **Jóváhagyva** (István, 2026-11-22 22:44, „a tervet jóváhagyom, véglegesítsd és kezd el a fejlesztést”). A fejlesztés a 6. pont sorrendjében indul; a D-2 (KDN-11) és a D-4 (KDN-13) pontig az érintett KDN-pont áll |
 | Átvezetés | **2026-11-27 (István jóváhagyta, 22:04–22:06):** a 2026-11-23-i duplikáció-ellenőrzés eredménye és a `main` @ `9f38bfea` szerinti frissítés (W0). A W1-hez a kiegészítő tárolók és a forkok 2026-11-22-i befagyasztott állapota érvényes; W2–W5 előtt újra kell elemezni őket |
 | Dátum | 2026-11-22 (1.3: 2026-12-12) |
@@ -37,6 +37,7 @@
 | Δ10 | **Feliratok:** a Subtitle Studio 1.2 F0–F7; az ASS/SSA (KDN-9) még nincs a `crates/captions`-ben (SRT, VTT, TTML, SCC, MCC, STL, CEA-608 van) | `docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md` | KDN-9, KDN-27, KDN-28, KDN-29, KDN-30 ott maradnak (alapterv 11.2) |
 | Δ11 | **Szabályok:** nincs fizetős rész (2026-11-08); GPL-2.0-only/AGPL tilos kód- és függőségi szinten, az AGPL szabályozása a #1561-ben nyitott; a „port vagy marad az eredeti nyelv” szabály (2026-11-03) | `AGENTS.md`; PR #1561 | A forkok licenc-besorolása (4. pont) ehhez igazodik |
 | Δ12 | **Névütközés (rendezve, 2026-11-23):** a `LOSSLESS-MEDIA-TOOLS-001` (PR #1124, nyitva) a K1–K16 jelölést használja | PR #1124 | A Kdenlive-pontok jele `KDN-<n>` lett; a #1124 terve változatlan (D-6) |
+| Δ13 | **Nyelvi modulok és csomagolás (2026-12-23, jóváhagyva):** a két terv a felületi i18n-ről nem szólt; a `cfa4-restricted-extras` még él a repóban; a KDN-62 a Flatpaknál és az AppImage-nél nem működik változatlanul | `i18n/*.tsv` (33 nyelv, R5.8), `packaging/linux/`, `docs/releasing.md`, `docs/licensing.md` §7 | Új: KDN-63…67 (alaptervi 11.8); a KDN-11, a KDN-62 és a platformsor kiegészítve; D-11…D-13 |
 
 ## 2. Hatókör és szabályok, amelyek ennek a tervnek a végrehajtását kötik
 
@@ -119,7 +120,7 @@ A vizsgálat a README-ken, a fa- és commitlistákon, a tesztszerkezeten és a t
 | **KDN-41** | MI-vágási munkafolyamatok (csendvágás, durva vágás) | V1-A/V1-B, E1, E3, E5 és az ADR 0008 kapuk |
 | **KDN-43** | Lottie | VFX X-7 / `CFA4-TITLE-CREDITS-001`; **figyelem:** a TITLE-CREDITS 1.1 szövege nem említi, ezt a terv gazdájának kell pótolnia (D-1) |
 | **KDN-44** | FFmpeg-szűrők a routeren át | `CFA4-FFMPEG-BACKEND-R1` (filter-interfész), ADR 0005 |
-| **KDN-62** | x264/x265/LAME felismerése, inaktív állapot | `CFA4-FFMPEG-BACKEND-R1` (`cfa4-restricted-extras` modell), ADR 0005 |
+| **KDN-62** | x264/x265/LAME felismerése, inaktív állapot; **formátum × támogatás tábla** (`.deb`/`tar.gz` ✅, AppImage 🟡, Flatpak ❌/🟡) és pontos csomagnevek (alaptervi 11.8); **KDN-66 előbb** | `CFA4-FFMPEG-BACKEND-R1` (a `cfa4-restricted-extras` modell a 2026-11-03-i döntés szerint kivezetendő: KDN-66), ADR 0005 |
 | **KDN-36** | Ez a dokumentum | – |
 | **KDN-10** | Export külön folyamatban: atomi kimenet, megszakítás, SIGKILL-teszt, job API; a render C0 hordozza (beolvadt: `render.status/list/cancel`, 20 SIGKILL-ciklus) | render C0/F0V |
 | **KDN-12** | Kész: `crates/engine/src/camera_proxies.rs`, `media.findCameraProxies` | `main` |
@@ -140,10 +141,15 @@ A vizsgálat a README-ken, a fa- és commitlistákon, a tesztszerkezeten és a t
 | K | Képesség | Állapot / megjegyzés | Hullám |
 |---|---|---|---|
 | **KDN-1** (Kdenlive-dialektus) + **KDN-20** + **KDN-25** | `.kdenlive` olvasása. **Állapot (2026-12-12, `main` @ `202bbf6f`):** a közös MLT-mag és a Kdenlive-import a `main`-ben (profil, sávok, klipek, rések, sebesség, színklipek, jelölők, A/V-csoportok, Volume; luma/mix átmenet → keresztáttűnés; a KDN-20-tábla bekötve, a gyakori effektek paraméterei; jelentés-osztályok: átalakított / nem támogatott / kihagyott). **Beágyazott szekvenciák (Kdenlive 25+, többszekvenciás projekt): PR #771 nyitva** (eddig az aktív idővonal kimaradt, a beágyazott klip helyőrző lett). **Hátra:** KDN-25: a `melt` 7.42.0 tesztorákulum (PR #475, Gazda #476, a gazdára vár; a CI-ben címkéhez kötött); `composite`/`qtblend`/`affine` átmenetek (csak figyelmeztetés, eldöntve 2026-12-08); a többi effekt paramétere alapértelmezéssel (eldöntve). **Ismert melt–importer hosszeltérések** (a #475 teszt dokumentálja): a `black` háttérproducer a melt-hosszban (test-mix, av), a legfelső tractor `out` (test-missing, 406 vs 405); a kihagyott záró üres rész nem tartalom | részben kész | W1 |
-| **KDN-11** (szűkítve) | A hiányzó platform-presetek szoftveresen: HEVC, AV1, iPhone, archív (adat, kb. 3–6 ó). A VA-API/GPU-presetek a G5-ben és a `cfa4-route`-ban. **D-2 előbb** (licenc) | részben | W1 |
+| **KDN-11** (szűkítve) | A hiányzó platform-presetek szoftveresen: HEVC, AV1, iPhone, archív (adat, kb. 3–6 ó). A VA-API/GPU-presetek a G5-ben és a `cfa4-route`-ban. **D-2 előbb** (licenc); **KDN-67 előbb** (a presetek csomagolása) | részben | W1 |
+| **KDN-63** | Felületi szövegek munkaszabálya (kapu minden KDN-pontra): `tl!`/`i18n/*.tsv`, átvett `.ui` szövegek átalakítása, en/hu/es/zh-cn kötelező, `.qm`/`tr()` tilos (alaptervi 11.8) | nincs | W1 (kapu) |
+| **KDN-66** | Korlátozott kodekek: a repó egységesítése a 2026-11-03-i döntéssel (`nfpm-restricted.yaml`, `releasing.md`, `licensing.md` §7, ADR 0003/0002 átírása; csomagellenőrzés); a T10 végrehajtása; a KDN-62 előtt | részben (T10 csak tervezve) | W1 (kapu) |
+| **KDN-67** | Csomagolási hatásvizsgálat a Kdenlive-ből jövő komponensekre (komponens × formátum táblázat); a KDN-11, KDN-13, KDN-20/21, KDN-43 belépési feltétele | nincs | W1 (a KDN-11 előtt) |
+| **KDN-64** | Kdenlive-fordítások átvételi vizsgálata és `po2tsv`; **D-11 előbb** | nincs | W3 |
+| **KDN-65** | Nyelvlista és részleges katalógus (lefedettség-jelzés); **D-12** | nincs | W3 |
 | **KDN-15** (szűkítve) | Borítókép a kimeneti fájlba, YouTube-fejezetszöveg, felhasználói render utáni parancs (a fejezet és a `markers.exportCsv` megvan; a fejezetszöveg-rész kapunál ellenőrizendő) | részben | W2 |
 | **KDN-38** (szűkítve) | A jogosultsági szintek (olvasó/szerkesztő/romboló) **kikényszerítése**; a vezérlőcsatorna már tokenes, az MCP `readOnlyHint`/`destructiveHint` megvan. **Közös `destructive` mező** a GESTURE-001 V-19/MG0 döntéssel: egyet kell kérni, nem kettőt; a **V3** előfeltétele a `main`-en még nincs | nincs | W2 (V3 után) |
-| **KDN-13** | Giroszkópos stabilizálás `gyroflow-core`-ral; **D-4 előbb** (licenc) | nincs (G18 a 2-D/3-D stabilizátort fedi, a giroszkópot nem) | W3 |
+| **KDN-13** | Giroszkópos stabilizálás `gyroflow-core`-ral; **D-4 előbb** (licenc); **KDN-67 előbb** | nincs (G18 a 2-D/3-D stabilizátort fedi, a giroszkópot nem) | W3 |
 | **KDN-14** | Párhuzamos és hálózati render, render-only kliens; a render C0 worker-szerződésére és a `cfa4-tasks`-ra épül | semmi sem fedi (a render-terv helyi) | W3 |
 | **KDN-16** | Kötegelt átkódolás a közös feladatsoron; egyeztetni a `LOSSLESS-MEDIA-TOOLS-001`-gyel (#1124) és a VISION konvertálás-területtel | részben a VISION-ban, terv nincs | W3 |
 | **KDN-8** (szűkítve) | Hangspektrum- és spektrogram-panel: **egy közös komponens** a Subtitle Studio 1.2 §4-gyel, kétszer nem készül (a `speech/mel.rs` ASR-hez van) | nincs | W4 |
@@ -158,9 +164,9 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 | Hullám | Tartalom | Előfeltétel | Becslés (ó) | Kilépési bizonyíték |
 |---|---|---|---|---|
 | **W0** | Terv elfogadása; D-1…D-7 (D-8…D-10 a 2026-11-27-i átvezetéssel jött); az alapterv átvezetése (az 5A pontjainak törlése, hivatkozásra cserélve) | tulajdonosi jóváhagyás | – | **Elvégezve 2026-11-27** (István jóváhagyta; a végrehajtási terv 1.2; az alapterv átvezetése ugyanebben a PR-ban) |
-| **W1 — `.kdenlive` és MI nélküli mag** | KDN-1 (hátralévő rész: effekt- és átmenet-leképezés), KDN-20 (bekötés), KDN-25 az SC-5 közös magjára; KDN-11 (szűkítve) | D-2 a KDN-11-hez; a mag és a KDN-20-tábla kész | KDN-1+KDN-20+KDN-25 25–45 felső korlát (a mag és a tábla kész, újrabecslendő a kapunál), KDN-11 3–6 | a KDN-1 „Kész, ha”: mintaprojektek megnyílnak, vágópontok képkocka-pontosak, kompatibilitási jelentés, ellenséges bemenet nem pánik; `melt`-összevetés CI-ben |
+| **W1 — `.kdenlive` és MI nélküli mag** | KDN-1 (hátralévő rész: effekt- és átmenet-leképezés), KDN-20 (bekötés), KDN-25 az SC-5 közös magjára; KDN-11 (szűkítve); kapuk: KDN-63, KDN-66; KDN-67 a KDN-11 előtt | D-2 a KDN-11-hez; a mag és a KDN-20-tábla kész | KDN-1+KDN-20+KDN-25 25–45 felső korlát (a mag és a tábla kész, újrabecslendő a kapunál), KDN-11 3–6 | a KDN-1 „Kész, ha”: mintaprojektek megnyílnak, vágópontok képkocka-pontosak, kompatibilitási jelentés, ellenséges bemenet nem pánik; `melt`-összevetés CI-ben |
 | **W2 — kicsi, motoros** | KDN-15 (szűkítve), KDN-38 (szűkítve, V3 után) (a KDN-21, KDN-23, KDN-45, KDN-46 kész, 5A) | V3 a KDN-38-hoz; a W2 előtt a forkok és kiegészítő tárolók újraelemzése | KDN-15 6–10, KDN-38 10–20 | pontonként a „Kész, ha” sor |
-| **W3 — közös infrastruktúrára épülők** | KDN-14, KDN-16, KDN-13 | render F3/C0; ACS-8/`cfa4-tasks`; D-4; a KDN-16 előtt egyeztetés a `LOSSLESS-MEDIA-TOOLS-001`-gyel (#1124) | KDN-14 70–120, KDN-16 25–40, KDN-13 35–55 | két gépen azonos kimenet (KDN-14) |
+| **W3 — közös infrastruktúrára épülők** | KDN-14, KDN-16, KDN-13; KDN-64, KDN-65 (nyelvi pontok, D-11 és D-12 után) | render F3/C0; ACS-8/`cfa4-tasks`; D-4; a KDN-16 előtt egyeztetés a `LOSSLESS-MEDIA-TOOLS-001`-gyel (#1124) | KDN-14 70–120, KDN-16 25–40, KDN-13 35–55 | két gépen azonos kimenet (KDN-14) |
 | **W4 — Qt6-felület és motor** | KDN-8, KDN-49, KDN-50, KDN-51, KDN-53, KDN-57–KDN-60 | a QT6-FINISH-001 kapui | 50–100 | Qt-teszt Wayland/X11 (KDN-60), automatizálási azonosítók |
 | **W5 — licenc- vagy MI-kapuhoz kötött** | KDN-24, KDN-34 | licenc-ellenőrzés; AI-F5; KDN-16 | 23–37 | az ADR 0008 kapuk kilépési feltételei |
 
@@ -180,6 +186,9 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 | **D-8** | **A kiegészítő tárolók és a forkok újraelemzése** (2026-11-27, **eldöntve a W1-re:** a 2026-11-22-i befagyasztott állapot érvényes) | W2–W5 előtt új elemzés; a `CFA4-AI_modules` ADR 0008 és `docs/ai/` szövege is ellenőrizendő |
 | **D-9** | **KDN-38 és GESTURE V-19/MG0:** a `CommandSpec`-nek nincs destruktív jelölője | Egy közös mező, egyeztetve a GESTURE-001 gazdájával |
 | **D-10** | **KDN-16 és #1124:** a LOSSLESS-MEDIA-TOOLS-001 nyitott, a kötegelt átkódolás átfedhet vele | Egyeztetés az #1124 gazdájával a KDN-16 indítása előtt |
+| **D-11** | **Kdenlive KDE-l10n (`.po`) fordítások átvétele** a CFA4 katalógusokba (KDN-64): ELDÖNTVE (István, 2026-12-23, „jóváhagyom”) | Igen, csak fájlonként ellenőrzött, GPL-3.0-kompatibilis licenccel és egyező forrásszöveggel; egyébként nem (R4.3) |
+| **D-12** | **Új nyelvek a Kdenlive-fordításokból** (KDN-65): ELDÖNTVE (István, 2026-12-23) | Először a meglévő 33 nyelv bővítése; új nyelv csak ≥ 60% átvett lefedettséggel; ar/he csak a jobbról balra támogatással együtt |
+| **D-13** | **Snap** mint csomagformátum: ELDÖNTVE (István, 2026-12-23) | Nem cél; a négy formátum (`.deb`, AppImage, Flatpak, `tar.gz`) marad |
 
 ## 8. Mit nem ellenőriztem
 
@@ -191,10 +200,13 @@ Minden hullám **külön tulajdonosi indítási engedélyt** igényel, és minde
 6. A `plan/` mappát (gép-lokális) nem láttam; a becslések nem mértek.
 7. (2026-11-27) A kiegészítő tárolók és a forkok mostani állapotát, valamint a `CFA4-AI_modules` tartalmát nem elemeztem újra (D-8). A „kész/nincs” besorolás a commitnaplón és kulcsszavas kódkeresésen alapul; a Qt6-oldali pontoknál (KDN-49, KDN-51, KDN-53, KDN-58, KDN-59) gyengébb a bizonyíték, kapunál ellenőrizendő. A nyitott PR-ok közül csak a címeket néztem.
 
+8. (2026-12-23) A Kdenlive `.po` fájljainak tényleges licenc-fejléceit és nyelvlistáját nem néztem meg (ez a KDN-64 első lépése); a Flatpak kodek-bővítmény pontos nevét és érvényességét a Flathub aktuális állapotán a KDN-62 előtt ellenőrizni kell; a `docs/releasing.md` aarch64-sorainak okát (P7) nem tisztáztam.
+
 ## 9. Változásnapló
 
 | Dátum | Változás |
 |---|---|
+| 2026-12-23 | 1.4 (jóváhagyva, István 2026-12-23 „jóváhagyom”): nyelvi modulok, fordítások és terjesztési csomagok (javaslat: `proposals/kdenlive-i18n-es-csomagok-ellenorzes-2026-12-19.md`). Δ13; 5B: +KDN-63, KDN-66, KDN-67 (W1), KDN-64, KDN-65 (W3); a KDN-11, KDN-13 és KDN-62 sora kiegészítve; D-11…D-13 eldöntve; az alaptervben 11.8. Becslés: +38–69 ó (a P1-es kapuk 13–24 ó). Fejlesztés nem indult |
 | 2026-12-12 | 1.3 (jóváhagyva, István 2026-12-12 23:12 „javaslataidat elfogadom, véglegesítsd”): terv–valóság ellenőrzés a `main` @ `202bbf6f` állapotával (jelentés: `proposals/kdenlive-terv-valosag-ellenorzes-2026-12-12.md`). 5A: +KDN-21, KDN-23, KDN-45, KDN-46 (kész); 5B: a KDN-1/20/25 sor állapota frissítve (átmenet, effekt-paraméter, jelentés-osztályok kész; beágyazott szekvenciák PR #771; melt-oracle PR #475); a W2 sora és a számok (41 kikerül / 21 marad, 20 a táblában) újraszámolva. A pontszámok és a fájlnév változatlanok |
 | 2026-11-27 | 1.2 (jóváhagyva, István 22:04–22:06): a 2026-11-23-i duplikáció-ellenőrzés átvezetése (W0) a `main` @ `9f38bfea` állapotával. 5A: +9 pont (KDN-10, 12, 18, 37, 47, 48, 52, 55, 61); 5B: tizenegy pont szűkítve/áthelyezve, a KDN-1 és KDN-20 állapota frissítve; hullámok és becslés újraszámolva; D-7 frissítve, D-8…D-10 új. A pontszámok és a fájlnév változatlanok |
 | 2026-11-23 | Jelölés: a Kdenlive-pontok `K<n>` jele `KDN-<n>` lett (ütközés a `LOSSLESS-MEDIA-TOOLS-001` K1–K16 jelölésével, D-6 eldöntve). Tartalmi változás nincs |
