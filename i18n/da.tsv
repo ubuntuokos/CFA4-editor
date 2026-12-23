@@ -6626,3 +6626,4 @@ export.summary	Low	lav
 	The details of a finding are shown in English.	Detaljerne i et fund vises på engelsk.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Hver Language-værdi er et velformet sprogmærke (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter-reparation

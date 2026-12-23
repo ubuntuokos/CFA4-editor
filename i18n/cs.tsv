@@ -6624,3 +6624,4 @@ export.summary	Low	nízká
 	The details of a finding are shown in English.	Podrobnosti zjištění se zobrazují anglicky.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Každá hodnota Language je správně utvořená jazyková značka (RFC 5646)
+	Rolling Shutter Repair	Oprava rolling shutteru

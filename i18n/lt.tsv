@@ -6627,3 +6627,4 @@ export.summary	Low	žema
 	The details of a finding are shown in English.	Radinio išsami informacija rodoma angliškai.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Kiekviena Language reikšmė yra tinkamai sudaryta kalbos žymė (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter taisymas

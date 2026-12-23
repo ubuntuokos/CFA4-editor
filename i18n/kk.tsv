@@ -6626,3 +6626,4 @@ export.summary	Low	төмен
 	The details of a finding are shown in English.	Тұжырымның егжей-тегжейі ағылшын тілінде көрсетіледі.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Әрбір Language мәні дұрыс құрылған тіл тегі болып табылады (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter түзету

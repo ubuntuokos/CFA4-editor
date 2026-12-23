@@ -6632,3 +6632,4 @@
 	The details of a finding are shown in English.	Rincian sebuah temuan ditampilkan dalam bahasa Inggris.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Setiap nilai Language adalah tag bahasa yang berbentuk benar (RFC 5646)
+	Rolling Shutter Repair	Perbaikan rolling shutter

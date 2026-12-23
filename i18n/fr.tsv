@@ -6629,3 +6629,4 @@
 	The details of a finding are shown in English.	Les détails d'un constat sont affichés en anglais.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Chaque valeur Language est une balise de langue bien formée (RFC 5646)
+	Rolling Shutter Repair	Correction du rolling shutter
