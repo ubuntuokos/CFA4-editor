@@ -6566,3 +6566,4 @@
 	{path}: conforms to {profile}	{path}: cumple el perfil {profile}
 	{path}: does not conform to {profile}	{path}: no cumple el perfil {profile}
 	{path}: names no broadcast profile and does not conform	{path}: no indica ningún perfil de emisión y no cumple
+	Batch Shots from Markers…	Exportar tomas por lotes desde marcadores…

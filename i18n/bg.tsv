@@ -6555,3 +6555,4 @@ export.summary	Low	ниско
 	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правилото udev, което позволява отварянето на дековете AJAZZ / MiraBox без root. Пакетът .deb вече го инсталира; за AppImage или tar архив го инсталирайте тук. Plan… показва точния файл.
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правилото не може да се инсталира от тази версия. Копирайте 71-cfa4-deck-adapters.rules от архива на CFA4 (packaging/linux) в /etc/udev/rules.d/ на хоста, презаредете udev и включете устройството отново.
 	{pct} %  Paused	{pct} %  На пауза
+	Batch Shots from Markers…	Пакетен експорт на кадри от маркери…

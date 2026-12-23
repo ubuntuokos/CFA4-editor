@@ -6535,3 +6535,4 @@
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правило нельзя установить из этой сборки. Скопируйте 71-cfa4-deck-adapters.rules из архива CFA4 (packaging/linux) в /etc/udev/rules.d/ на хосте, перезагрузите udev и подключите устройство заново.
 	Pause	Приостановить
 	{pct} %  Paused	{pct} %  Приостановлено
+	Batch Shots from Markers…	Пакетный экспорт кадров по маркерам…

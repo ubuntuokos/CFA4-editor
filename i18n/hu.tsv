@@ -6794,3 +6794,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{path}: conforms to {profile}	{path}: megfelel a(z) {profile} profilnak
 	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
 	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
+	Batch Shots from Markers…	Shotok kötegelt exportja markerekből…

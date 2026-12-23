@@ -6498,3 +6498,4 @@ export.summary	Low	తక్కువ
 	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	ఈ బిల్డ్ నుండి నియమాన్ని ఇన్‌స్టాల్ చేయలేము. CFA4 ఆర్కైవ్ (packaging/linux) లోని 71-cfa4-deck-adapters.rules ను హోస్ట్‌లో /etc/udev/rules.d/ కు కాపీ చేసి, udev ను మళ్లీ లోడ్ చేసి, పరికరాన్ని మళ్లీ కనెక్ట్ చేయండి.
 	Pause	పాజ్ చేయి
 	{pct} %  Paused	{pct} %  పాజ్ చేయబడింది
+	Batch Shots from Markers…	మార్కర్ల నుండి షాట్ల బ్యాచ్ ఎగుమతి…
