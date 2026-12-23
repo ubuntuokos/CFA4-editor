@@ -149,9 +149,9 @@ fn missing_or_broken_manifest_is_never_pass() {
 fn unknown_rule_is_unchecked_and_keeps_verdict_from_pass() {
     let p = good();
     let mut prof = basic();
-    prof.rules.push(cfa4_pkg_validate::ProfileRule { rule: "PKG.QC.001".into(), required: true });
+    prof.rules.push(cfa4_pkg_validate::ProfileRule { rule: "PKG.FUTURE.001".into(), required: true });
     let r = p.run(prof);
-    assert_eq!(status_of(&r, "PKG.QC.001"), Status::Unchecked);
+    assert_eq!(status_of(&r, "PKG.FUTURE.001"), Status::Unchecked);
     assert_eq!(r.verdict, Verdict::Incomplete);
 }
 

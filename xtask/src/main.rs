@@ -247,6 +247,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
     ("dcp-inspect", "dcp-validate"),
+    ("pkg-validate", "qc"),
     ("vdb", "sandbox"),
     ("account-client", "fetch-client"),
     ("usd-probe", "sandbox"),
