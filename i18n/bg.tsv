@@ -6416,3 +6416,11 @@ export.summary	Low	ниско
 	Export this LUT as a CLF, cube or 3DL file	Експортирайте този LUT като CLF, cube или 3DL файл
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Розов шум с ограничена лента по SMPTE ST 2095-1, около −21,5 dBFS RMS, записан като 24-битов WAV файл.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Избор на устройство
+	Preview and compositing	Преглед и композиране
+	CPU only	Само CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Разрешаване на бекенди на конкретен производител (напр. декодера на NVIDIA)
+	Reset to Automatic	Връщане към Автоматично
+	A change applies after CFA4 restarts.	Промяната важи след рестартиране на CFA4.
+	The saved choices cannot be used: {warning}	Запазеният избор не може да се използва: {warning}
+	The choice was not saved: {error}	Изборът не е запазен: {error}

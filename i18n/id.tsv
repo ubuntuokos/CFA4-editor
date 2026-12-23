@@ -6421,3 +6421,11 @@
 	Export this LUT as a CLF, cube or 3DL file	Ekspor LUT ini sebagai berkas CLF, cube, atau 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Derau merah muda terbatas pita menurut SMPTE ST 2095-1, sekitar −21,5 dBFS RMS, ditulis sebagai berkas WAV 24-bit.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Pilihan perangkat
+	Preview and compositing	Pratinjau dan kompositing
+	CPU only	Hanya CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Izinkan backend khusus vendor (seperti dekoder NVIDIA)
+	Reset to Automatic	Setel ulang ke Otomatis
+	A change applies after CFA4 restarts.	Perubahan berlaku setelah CFA4 dimulai ulang.
+	The saved choices cannot be used: {warning}	Pilihan tersimpan tidak dapat digunakan: {warning}
+	The choice was not saved: {error}	Pilihan tidak disimpan: {error}
