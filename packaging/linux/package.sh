@@ -393,7 +393,10 @@ fi
 "$STAGE/usr/bin/cfa4-cli" --version
 # AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): the adapter child process of the Controllers page
 # starts from this binary; --probe lists HID devices without opening them (an empty list is fine)
-"$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+# (a CI container without the kernel's HID subsystem fails to enumerate: CFA4_PACKAGE_SKIP_HID_PROBE=1 skips only this probe)
+if [[ "${CFA4_PACKAGE_SKIP_HID_PROBE:-0}" != 1 ]]; then
+  "$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+fi
 if [[ "$WITH_FFMPEG" == 1 ]]; then
   # The staged binaries must start on the bundled FFmpeg alone (no /opt/cfa4 needed) and report it.
   # the engine is the packages' only native program (Q4.3)
