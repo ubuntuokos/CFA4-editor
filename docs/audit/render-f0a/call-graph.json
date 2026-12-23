@@ -4151,6 +4151,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "shots.rs",
+   "name": "Shot"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "social.rs",
    "name": "SafeZone"
@@ -12990,6 +12997,16 @@
    "from": "cfa4-engine/shortcuts.rs",
    "item": "legacy",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/shots.rs",
+   "item": "MarkerKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/shots.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/silence.rs",
