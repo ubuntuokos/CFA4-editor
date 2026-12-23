@@ -698,6 +698,13 @@
 	Step Back 1 Frame (Left)	Шаг назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Воспроизведение/стоп (Space)
 	Step Forward 1 Frame (Right)	Шаг вперёд на 1 кадр (Right)
+	Shadow/Reflection Catcher	Приёмник теней и отражений
+	Unshadowed Brightness (0 = brightest surface)	Яркость без тени (0 = самая яркая поверхность)
+	Shadow Threshold	Порог тени
+	Shadow Density	Плотность тени
+	Reflectivity	Отражающая способность
+	Add Reflection To Plate	Добавить отражение к кадру
+	Reflection	Отражение
 	Go to Out (Shift+O)	К точке выхода (Shift+O)
 	Insert (,)	Вставка (,)
 	Overwrite (.)	Перезапись (.)

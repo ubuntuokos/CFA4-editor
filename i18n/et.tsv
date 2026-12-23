@@ -698,6 +698,13 @@
 	Vectorscope + Waveform YC	Vektorskoop + lainekuju YC
 	Vectorscope HLS	Vektorskoop HLS
 	Vectorscope Targets	Vektorskoobi sihtmärgid
+	Shadow/Reflection Catcher	Varju ja peegelduse püüdja
+	Unshadowed Brightness (0 = brightest surface)	Heledus ilma varjuta (0 = kõige heledam pind)
+	Shadow Threshold	Varju lävi
+	Shadow Density	Varju tihedus
+	Reflectivity	Peegeldusvõime
+	Add Reflection To Plate	Lisa peegeldus kaadrile
+	Reflection	Peegeldus
 	Vectorscope YUV	Vektorskoop YUV
 	Waveform	Lainekuju
 	Waveform (Luma)	Lainekuju (luma)

@@ -698,6 +698,13 @@
 	Input LUT	Input-LUT
 	Key	Nøgle
 	LUT	LUT
+	Shadow/Reflection Catcher	Skygge-/refleksionsfanger
+	Unshadowed Brightness (0 = brightest surface)	Lysstyrke uden skygge (0 = lyseste overflade)
+	Shadow Threshold	Skyggetærskel
+	Shadow Density	Skyggetæthed
+	Reflectivity	Reflektivitet
+	Add Reflection To Plate	Føj refleksion til optagelsen
+	Reflection	Refleksion
 	Look	Look
 	Look LUT	Look-LUT
 	Luma Max	Luma maks.

@@ -698,6 +698,13 @@
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Δημιουργήστε κομμάτι υποτίτλων ή εισαγάγετε αρχείο υποτίτλων.
 	Create captions	Δημιουργία υποτίτλων
+	Shadow/Reflection Catcher	Σύλληψη σκιάς/ανάκλασης
+	Unshadowed Brightness (0 = brightest surface)	Φωτεινότητα χωρίς σκιά (0 = φωτεινότερη επιφάνεια)
+	Shadow Threshold	Κατώφλι σκιάς
+	Shadow Density	Πυκνότητα σκιάς
+	Reflectivity	Ανακλαστικότητα
+	Add Reflection To Plate	Προσθήκη ανάκλασης στο πλάνο
+	Reflection	Ανάκλαση
 	Create new caption track	Δημιουργία νέου κομματιού υποτίτλων
 	Delete selected captions	Διαγραφή επιλεγμένων υποτίτλων
 	Export captions…	Εξαγωγή υποτίτλων…

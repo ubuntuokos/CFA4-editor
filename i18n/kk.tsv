@@ -698,6 +698,13 @@
 	Presets	Алдын ала орнатулар
 	RGB	RGB
 	RGB-White	RGB-ақ
+	Shadow/Reflection Catcher	Көлеңке мен шағылысуды ұстаушы
+	Unshadowed Brightness (0 = brightest surface)	Көлеңкесіз жарықтық (0 = ең жарық бет)
+	Shadow Threshold	Көлеңке шегі
+	Shadow Density	Көлеңке тығыздығы
+	Reflectivity	Шағылыстыру қабілеті
+	Add Reflection To Plate	Шағылысуды кадрға қосу
+	Reflection	Шағылысу
 	Rec. 2100	Rec. 2100
 	Rec. 601	Rec. 601
 	Rec. 709	Rec. 709

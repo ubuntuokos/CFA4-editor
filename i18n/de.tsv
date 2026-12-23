@@ -698,6 +698,13 @@
 	Transmit Multi-Camera View	Mehrkameraansicht übertragen
 	Multi-Camera Layout	Mehrkamera-Layout
 	Automatic	Automatisch
+	Shadow/Reflection Catcher	Schatten-/Reflexionsfänger
+	Unshadowed Brightness (0 = brightest surface)	Helligkeit ohne Schatten (0 = hellste Fläche)
+	Shadow Threshold	Schattenschwelle
+	Shadow Density	Schattendichte
+	Reflectivity	Reflexionsgrad
+	Add Reflection To Plate	Reflexion zur Aufnahme addieren
+	Reflection	Reflexion
 	Edit Cameras…	Kameras bearbeiten…
 	Add Marker (M)	Marker hinzufügen (M)
 	Mark In (I)	In-Punkt setzen (I)

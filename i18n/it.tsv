@@ -698,6 +698,13 @@
 	Ignore Hours	Ignora ore
 	first marker	primo marcatore
 	Offset Audio by:	Sfalsa audio di:
+	Shadow/Reflection Catcher	Cattura ombre e riflessi
+	Unshadowed Brightness (0 = brightest surface)	Luminosità senza ombra (0 = superficie più chiara)
+	Shadow Threshold	Soglia dell'ombra
+	Shadow Density	Densità dell'ombra
+	Reflectivity	Riflettività
+	Add Reflection To Plate	Aggiungi il riflesso alla ripresa
+	Reflection	Riflesso
 	Offset:	Sfalsamento:
 	 frames	 fotogrammi
 	Reference track:	Traccia di riferimento:

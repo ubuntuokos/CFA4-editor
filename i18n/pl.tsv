@@ -698,6 +698,13 @@
 	Open a sequence to search its graphics	Otwórz sekwencję, aby przeszukać jej grafiki
 	Open a sequence to see its transcript	Otwórz sekwencję, aby zobaczyć jej transkrypcję
 	Open a sequence to work with captions	Otwórz sekwencję, aby pracować z napisami
+	Shadow/Reflection Catcher	Łapacz cieni i odbić
+	Unshadowed Brightness (0 = brightest surface)	Jasność bez cienia (0 = najjaśniejsza powierzchnia)
+	Shadow Threshold	Próg cienia
+	Shadow Density	Gęstość cienia
+	Reflectivity	Odbijalność
+	Add Reflection To Plate	Dodaj odbicie do ujęcia
+	Reflection	Odbicie
 	Out	Wyjście
 	Position: bottom	Położenie: dół
 	Position: middle	Położenie: środek

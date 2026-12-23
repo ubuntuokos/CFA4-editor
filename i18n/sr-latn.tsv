@@ -698,6 +698,13 @@
 	Thumbnail View	Prikaz sličica
 	Up One Level	Nivo više
 	Video Files	Video datoteke
+	Shadow/Reflection Catcher	Hvatač senki i refleksija
+	Unshadowed Brightness (0 = brightest surface)	Svetlina bez senke (0 = najsvetlija površina)
+	Shadow Threshold	Prag senke
+	Shadow Density	Gustina senke
+	Reflectivity	Refleksivnost
+	Add Reflection To Plate	Dodaj refleksiju snimku
+	Reflection	Refleksija
 	{sel} of {total} items selected	Izabrano {sel} od {total} stavki
 	{total} items	{total} stavki
 	#	#

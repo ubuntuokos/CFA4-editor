@@ -698,6 +698,13 @@
 	In	Vstup
 	Lift selected text	Vyzvednout vybraný text
 	Merge selected captions	Sloučit vybrané titulky
+	Shadow/Reflection Catcher	Zachycení stínů a odrazů
+	Unshadowed Brightness (0 = brightest surface)	Jas bez stínu (0 = nejjasnější povrch)
+	Shadow Threshold	Práh stínu
+	Shadow Density	Hustota stínu
+	Reflectivity	Odrazivost
+	Add Reflection To Plate	Přidat odraz do záběru
+	Reflection	Odraz
 	New {format} track	Nová stopa {format}
 	No captions on this track. Press + to add one at the playhead.	V této stopě nejsou žádné titulky. Stisknutím + přidáte titulek na přehrávací hlavě.
 	No matching captions.	Žádné odpovídající titulky.

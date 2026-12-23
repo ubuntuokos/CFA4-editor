@@ -698,6 +698,13 @@
 	Consolidate Duplicates	중복 항목 통합
 	Constant Gain	일정 게인
 	Constant Power	일정 파워
+	Shadow/Reflection Catcher	그림자/반사 캐처
+	Unshadowed Brightness (0 = brightest surface)	그림자 없는 밝기 (0 = 가장 밝은 면)
+	Shadow Threshold	그림자 임계값
+	Shadow Density	그림자 밀도
+	Reflectivity	반사율
+	Add Reflection To Plate	반사를 원본 영상에 더하기
+	Reflection	반사
 	Containers	컨테이너
 	Contains	포함
 	Contains:	포함:

@@ -698,6 +698,13 @@
 	Merge selected captions	Hợp nhất phụ đề đã chọn
 	New {format} track	Rãnh {format} mới
 	No captions on this track. Press + to add one at the playhead.	Rãnh này không có phụ đề. Nhấn + để thêm một phụ đề tại đầu phát.
+	Shadow/Reflection Catcher	Bộ bắt bóng đổ/phản chiếu
+	Unshadowed Brightness (0 = brightest surface)	Độ sáng không bóng (0 = bề mặt sáng nhất)
+	Shadow Threshold	Ngưỡng bóng đổ
+	Shadow Density	Mật độ bóng đổ
+	Reflectivity	Độ phản xạ
+	Add Reflection To Plate	Cộng phản chiếu vào cảnh quay
+	Reflection	Phản chiếu
 	No matching captions.	Không có phụ đề khớp.
 	No matching text.	Không có văn bản khớp.
 	No text graphics in this sequence. Add text with the Type tool.	Chuỗi này không có đồ họa văn bản. Hãy thêm văn bản bằng công cụ Văn bản.

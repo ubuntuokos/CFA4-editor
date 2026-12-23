@@ -698,6 +698,13 @@
 	Show Mask	Näytä maski
 	Soften	Pehmennä
 	Teal & Orange	Sinivihreä ja oranssi
+	Shadow/Reflection Catcher	Varjon ja heijastuksen kaappaus
+	Unshadowed Brightness (0 = brightest surface)	Kirkkaus ilman varjoa (0 = kirkkain pinta)
+	Shadow Threshold	Varjon kynnys
+	Shadow Density	Varjon tiheys
+	Reflectivity	Heijastuskyky
+	Add Reflection To Plate	Lisää heijastus kuvaan
+	Reflection	Heijastus
 	Tint	Sävytys
 	Vibrance	Eloisuus
 	Vignette	Vinjetti

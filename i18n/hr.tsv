@@ -698,6 +698,13 @@
 	Rec. 709	Rec. 709
 	Scope settings	Postavke mjerača
 	Signal Scale	Skala signala
+	Shadow/Reflection Catcher	Hvatač sjena i refleksija
+	Unshadowed Brightness (0 = brightest surface)	Svjetlina bez sjene (0 = najsvjetlija površina)
+	Shadow Threshold	Prag sjene
+	Shadow Density	Gustoća sjene
+	Reflectivity	Refleksivnost
+	Add Reflection To Plate	Dodaj refleksiju snimci
+	Reflection	Refleksija
 	Vectorscope (YUV)	Vektorskop (YUV)
 	Vectorscope + Waveform YC	Vektorskop + valni oblik YC
 	Vectorscope HLS	Vektorskop HLS

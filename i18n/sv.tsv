@@ -698,6 +698,13 @@
 	Create Folder For Imported Projects	Skapa mapp för importerade projekt
 	Date Modified	Ändringsdatum
 	Edit Columns	Redigera kolumner
+	Shadow/Reflection Catcher	Skugg-/reflexfångare
+	Unshadowed Brightness (0 = brightest surface)	Ljusstyrka utan skugga (0 = ljusaste yta)
+	Shadow Threshold	Skuggtröskel
+	Shadow Density	Skuggtäthet
+	Reflectivity	Reflektivitet
+	Add Reflection To Plate	Lägg till reflektion i inspelningen
+	Reflection	Reflektion
 	Edit Columns…	Redigera kolumner…
 	File Extension	Filändelse
 	File Types Displayed	Filtyper som visas

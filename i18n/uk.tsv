@@ -698,6 +698,13 @@
 	Step Back 1 Frame (Left)	Крок назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Відтворення/стоп (Space)
 	Step Forward 1 Frame (Right)	Крок уперед на 1 кадр (Right)
+	Shadow/Reflection Catcher	Приймач тіней і відбиттів
+	Unshadowed Brightness (0 = brightest surface)	Яскравість без тіні (0 = найяскравіша поверхня)
+	Shadow Threshold	Поріг тіні
+	Shadow Density	Щільність тіні
+	Reflectivity	Відбивна здатність
+	Add Reflection To Plate	Додати відбиття до кадру
+	Reflection	Відбиття
 	Go to Out (Shift+O)	До точки виходу (Shift+O)
 	Insert (,)	Вставлення (,)
 	Overwrite (.)	Перезапис (.)

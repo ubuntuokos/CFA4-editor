@@ -698,6 +698,13 @@
 	Add captions	Ondertitels toevoegen
 	Box	Kader
 	CEA-608	CEA-608
+	Shadow/Reflection Catcher	Schaduw-/reflectievanger
+	Unshadowed Brightness (0 = brightest surface)	Helderheid zonder schaduw (0 = helderste oppervlak)
+	Shadow Threshold	Schaduwdrempel
+	Shadow Density	Schaduwdichtheid
+	Reflectivity	Reflectiviteit
+	Add Reflection To Plate	Reflectie aan opname toevoegen
+	Reflection	Reflectie
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Maak een ondertiteltrack of importeer een ondertitelbestand.
 	Create captions	Ondertitels maken

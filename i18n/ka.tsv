@@ -698,6 +698,13 @@
 	Soften	დარბილება
 	Teal & Orange	ზღვისფერი და ნარინჯისფერი
 	Vibrance	სიცოცხლისუნარიანობა
+	Shadow/Reflection Catcher	ჩრდილისა და არეკვლის დამჭერი
+	Unshadowed Brightness (0 = brightest surface)	სიკაშკაშე ჩრდილის გარეშე (0 = ყველაზე კაშკაშა ზედაპირი)
+	Shadow Threshold	ჩრდილის ზღვარი
+	Shadow Density	ჩრდილის სიმკვრივე
+	Reflectivity	არეკვლადობა
+	Add Reflection To Plate	არეკვლის დამატება კადრზე
+	Reflection	არეკვლა
 	Vignette	ვინიეტი
 	Warm Film	თბილი ფირი
 	White/Black	თეთრი/შავი
