@@ -6637,3 +6637,4 @@ export.summary	Low	nízká
 	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Seznam pro průzkum, nikoli seznam podporovaných zařízení. CFA4 neinstaluje žádný ovladač: ponechte ovladač, který váš systém již používá.
 	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 a obsahuje platnou MainSoundConfiguration (RDD 52, oddíl 8.6, ST 429-16)
+	Cloner…	Klonovač…
