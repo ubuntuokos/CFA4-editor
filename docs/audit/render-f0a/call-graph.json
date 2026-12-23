@@ -6236,6 +6236,13 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "graphic.rs",
+   "name": "TrimProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "graphic_design.rs",
    "name": "CharStyle"
   },
@@ -6931,6 +6938,34 @@
    "kind": "struct",
    "module": "transcript.rs",
    "name": "Word"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxEdge"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraph"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraphs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxNode"
   },
   {
    "class": "other",
@@ -9232,6 +9267,11 @@
   {
    "from": "cfa4-cli/qc.rs",
    "item": "report",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-cli/qc.rs",
+   "item": "userdir",
    "to": "cfa4-qc"
   },
   {
@@ -12995,6 +13035,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-engine/qc.rs",
+   "item": "userdir",
+   "to": "cfa4-qc"
+  },
+  {
    "from": "cfa4-engine/quick_clip.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -14152,6 +14197,11 @@
   {
    "from": "cfa4-engine/vdb.rs",
    "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/vfx_graph.rs",
+   "item": "vfx_graph",
    "to": "cfa4-project"
   },
   {
@@ -17018,6 +17068,11 @@
    "from": "cfa4-render/remix.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/shape_trim.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/subspace.rs",
