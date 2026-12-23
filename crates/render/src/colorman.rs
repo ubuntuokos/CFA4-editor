@@ -27,19 +27,22 @@ pub fn override_of(project: &Project, item: ItemId) -> Option<ColorSpace> {
 /// override says: the pixels are Rec.709 linear now, and the override would convert them twice.
 pub fn source_space(project: &Project, item: ItemId, frame: &VideoFrame) -> ColorSpace {
     let detected = ColorSpace::from_info(&frame.color);
-    match override_of(project, item) {
-        Some(_) if decoder_converted_primaries(project, item) => detected,
-        Some(cs) => cs,
+    match project.resolve_media(item) {
+        Some((_, media, _)) => effective_space(media, detected),
         None => detected,
     }
 }
 
-/// Whether the media of `item` is an EXR the decoder converted from its declared primaries.
-fn decoder_converted_primaries(project: &Project, item: ItemId) -> bool {
-    project
-        .resolve_media(item)
-        .and_then(|(_, media, _)| media.info.video.as_ref().map(|v| cfa4_media::still::exr::primaries_converted(&v.pixel_format)))
-        .unwrap_or(false)
+/// The colour space a media clip is read in: its Interpret Footage override, unless the decoder
+/// already converted an EXR's declared primaries (then `detected`). The renderer, `media.colorInfo`
+/// and the panels all use this one rule, so what they show is what is rendered.
+pub fn effective_space(media: &cfa4_project::MediaClip, detected: ColorSpace) -> ColorSpace {
+    let converted = media.info.video.as_ref().is_some_and(|v| cfa4_media::still::exr::primaries_converted(&v.pixel_format));
+    match media.interpret.color_space {
+        Some(_) if converted => detected,
+        Some(cs) => cs,
+        None => detected,
+    }
 }
 
 /// Whether the frame needs more than the default (transfer-only) decode.
@@ -221,6 +224,17 @@ mod tests {
         // a plain EXR (Rec.709 assumed): the override is the user's statement about the data
         let (p, id) = exr_item("RGBA 16-bit float", ColorSpace::AcesCg);
         assert_eq!(source_space(&p, id, &f), ColorSpace::AcesCg);
+    }
+
+    #[test]
+    fn effective_space_reports_what_is_rendered() {
+        // media.colorInfo and the panels use this rule too: converted EXR reads as detected
+        let (p, id) = exr_item("RGBA 16-bit float, ACES AP1", ColorSpace::AcesCg);
+        let Some((_, clip, _)) = p.resolve_media(id) else { panic!("media") };
+        assert_eq!(effective_space(clip, ColorSpace::Linear709), ColorSpace::Linear709);
+        let (p, id) = exr_item("RGBA 16-bit float", ColorSpace::AcesCg);
+        let Some((_, clip, _)) = p.resolve_media(id) else { panic!("media") };
+        assert_eq!(effective_space(clip, ColorSpace::Linear709), ColorSpace::AcesCg);
     }
 
     #[test]

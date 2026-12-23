@@ -9668,6 +9668,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "lumetri_presets",
    "to": "cfa4-render"
   },
@@ -11988,6 +11993,11 @@
   },
   {
    "from": "cfa4-engine/panels.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/panels.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
@@ -12310,6 +12320,11 @@
    "from": "cfa4-engine/project_panel.rs",
    "item": "MediaClip",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/project_panel.rs",
+   "item": "colorman",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/project_panel.rs",
@@ -15729,6 +15744,11 @@
   {
    "from": "cfa4-render/colorman.rs",
    "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/colorman.rs",
+   "item": "MediaClip",
    "to": "cfa4-project"
   },
   {
