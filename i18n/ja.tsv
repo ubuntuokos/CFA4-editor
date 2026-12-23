@@ -6526,3 +6526,5 @@
 	As the sound (RFC 5646 tag, e.g. en-US)	音声と同じ (RFC 5646 タグ、例: ja-JP)
 	Sound language	音声の言語
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	音声の言語を選択してください。指定しないと DCP-o-matic は音声を英語 (en-US) として記録します。
+	Smart Cut cancelled; nothing was written.	スマートカットをキャンセルしました。何も書き込まれていません。
+	The engine did not start the Smart Cut.	エンジンがスマートカットを開始しませんでした。

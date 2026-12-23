@@ -6522,3 +6522,5 @@
 	As the sound (RFC 5646 tag, e.g. en-US)	Comme le son (étiquette RFC 5646, p. ex. fr-FR)
 	Sound language	Langue du son
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Choisissez la langue du son : sans elle, DCP-o-matic marquerait le son comme anglais (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut annulé ; rien n’a été écrit.
+	The engine did not start the Smart Cut.	Le moteur n’a pas démarré le Smart Cut.

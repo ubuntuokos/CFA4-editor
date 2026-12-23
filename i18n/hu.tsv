@@ -6750,3 +6750,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	As the sound (RFC 5646 tag, e.g. en-US)	Mint a hangé (RFC 5646 címke, pl. hu-HU)
 	Sound language	Hang nyelve
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Válassza ki a hang nyelvét: nélküle a DCP-o-matic angolnak (en-US) jelölné a hangot.
+	Smart Cut cancelled; nothing was written.	A Smart Cut megszakítva; semmi nem íródott ki.
+	The engine did not start the Smart Cut.	A motor nem indította el a Smart Cutot.

@@ -6516,3 +6516,5 @@
 	As the sound (RFC 5646 tag, e.g. en-US)	与声音相同（RFC 5646 标签，例如 zh-CN）
 	Sound language	声音语言
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	请选择声音语言：否则 DCP-o-matic 会把声音标记为英语 (en-US)。
+	Smart Cut cancelled; nothing was written.	智能剪切已取消；未写入任何内容。
+	The engine did not start the Smart Cut.	引擎未启动智能剪切。

@@ -6519,3 +6519,5 @@ export.summary	Low	დაბალი
 	As the sound (RFC 5646 tag, e.g. en-US)	როგორც ხმა (RFC 5646 ტეგი, მაგ. ka-GE)
 	Sound language	ხმის ენა
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	აირჩიეთ ხმის ენა: მის გარეშე DCP-o-matic ხმას ინგლისურად (en-US) მონიშნავდა.
+	Smart Cut cancelled; nothing was written.	ჭკვიანი ჭრა გაუქმდა; არაფერი ჩაწერილა.
+	The engine did not start the Smart Cut.	ძრავამ ჭკვიანი ჭრა არ დაიწყო.

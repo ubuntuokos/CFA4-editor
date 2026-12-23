@@ -6517,3 +6517,5 @@ export.summary	Low	低
 	As the sound (RFC 5646 tag, e.g. en-US)	與聲音相同（RFC 5646 標籤，例如 zh-Hant-TW）
 	Sound language	聲音語言
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	請選擇聲音語言：否則 DCP-o-matic 會把聲音標示為英語 (en-US)。
+	Smart Cut cancelled; nothing was written.	智慧剪下已取消；未寫入任何內容。
+	The engine did not start the Smart Cut.	引擎未啟動智慧剪下。

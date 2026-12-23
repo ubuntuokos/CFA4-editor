@@ -6517,3 +6517,5 @@ export.summary	Low	laag
 	As the sound (RFC 5646 tag, e.g. en-US)	Zoals het geluid (RFC 5646-tag, bv. nl-NL)
 	Sound language	Geluidstaal
 	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Kies de taal van het geluid: zonder die zou DCP-o-matic het geluid als Engels (en-US) markeren.
+	Smart Cut cancelled; nothing was written.	Slim knippen geannuleerd; er is niets geschreven.
+	The engine did not start the Smart Cut.	De engine heeft het slim knippen niet gestart.
