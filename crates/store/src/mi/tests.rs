@@ -142,13 +142,13 @@ async fn the_tables_refuse_what_the_rules_forbid() {
     assert!(seg(4, -1, 4, "speech", "SOURCE_DERIVED").await.is_err(), "a negative start");
     assert!(seg(5, 0, 4, "face", "SOURCE_DERIVED").await.is_err(), "an unknown kind");
     assert!(seg(6, 0, 4, "shot", "VERIFIED").await.is_err(), "an unknown provenance class");
-    // the transcript search index is generated from the text
+    // the transcript search index is generated from the text (with `mi.hu` when the unaccent extension is there, else `simple`)
     client
         .execute(&format!("INSERT INTO mi.transcript (segment_id, text, lang) VALUES ('{}', 'Az ablak mögött esik az eső', 'hu')", uuid(101)), &[])
         .await
         .expect("transcript");
-    assert_eq!(count(&store, "SELECT count(*) FROM mi.transcript WHERE tsv @@ plainto_tsquery('simple', 'eső')").await, 1);
-    assert_eq!(count(&store, "SELECT count(*) FROM mi.transcript WHERE tsv @@ plainto_tsquery('simple', 'hó')").await, 0);
+    assert_eq!(count(&store, "SELECT count(*) FROM mi.transcript WHERE tsv @@ plainto_tsquery(COALESCE((SELECT c.oid::regconfig FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu'), 'simple'::regconfig), 'eső')").await, 1);
+    assert_eq!(count(&store, "SELECT count(*) FROM mi.transcript WHERE tsv @@ plainto_tsquery(COALESCE((SELECT c.oid::regconfig FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu'), 'simple'::regconfig), 'hó')").await, 0);
     assert!(client.execute(&format!("INSERT INTO mi.transcript (segment_id, text, confidence) VALUES ('{}', 'x', 1.5)", uuid(101)), &[]).await.is_err());
     // an embedding model: the pgvector HNSW limits are part of the schema (2000 / 4000 dimensions)
     let model = |n: u32, dims: i32, storage: &str| {

@@ -281,3 +281,17 @@ fn cut_keeps_character_boundaries() {
     assert!(c.chars().all(|ch| ch == 'ő'));
     assert_eq!(cut("a \n  b\t c"), "a b c");
 }
+
+#[test]
+fn the_worker_runs_with_the_address_space_limit() {
+    let d = tmp("mem");
+    let st = staging(&d);
+    let body = r#"for last; do :; done; ulimit -v > "$last""#;
+    let a = script(&d, body).encode(&input(&d), &st, "default.ktx2", &params()).unwrap();
+    assert_eq!(fs::read_to_string(&a.path).unwrap().trim(), (u64::from(DEFAULT_MEMORY_MB) * 1024).to_string());
+    let a = script(&d, body).with_memory_limit_mb(512).encode(&input(&d), &st, "small.ktx2", &params()).unwrap();
+    assert_eq!(fs::read_to_string(&a.path).unwrap().trim(), "524288");
+    // a silly value is raised to the floor, never to zero
+    let a = script(&d, body).with_memory_limit_mb(0).encode(&input(&d), &st, "floor.ktx2", &params()).unwrap();
+    assert_eq!(fs::read_to_string(&a.path).unwrap().trim(), (u64::from(MIN_MEMORY_MB) * 1024).to_string());
+}

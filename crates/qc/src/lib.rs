@@ -43,6 +43,7 @@ pub mod pink2095;
 pub mod profile;
 pub mod report;
 pub mod run;
+pub mod target;
 
 pub use checkpoint::Checkpoint;
 pub use expect::Expectation;

@@ -6,7 +6,7 @@
 //! pictures. Skips when the oracle is not installed. `CFA4_LCEVC_SYNTH_ROUNDS=n` sets the number of
 //! random streams (default 24).
 
-use cfa4_lcevc::{Chroma, Decoder, Picture};
+use cfa4_lcevc::{Chroma, Decoder, FieldType, Picture};
 use std::io::Write;
 use std::process::{Command, Stdio};
 
@@ -257,6 +257,8 @@ fn temporal_symbols(rng: &mut Rng, total: u32) -> Vec<(usize, u8)> {
 
 struct Stream {
     nals: Vec<Vec<u8>>,
+    /// The field each picture is, when it is one field of an interlaced frame.
+    fields: Vec<Option<FieldType>>,
     base: (u32, u32),
     out: (u32, u32),
     chroma: Chroma,
@@ -358,6 +360,7 @@ fn synth(seed: u64) -> Stream {
 
     let frames = rng.range(2, 5);
     let mut nals = Vec::new();
+    let mut fields = Vec::new();
     for f in 0..frames {
         let idr = f == 0 || rng.chance(1, 8);
         let mut au = Vec::new();
@@ -369,9 +372,15 @@ fn synth(seed: u64) -> Stream {
         let dq = rng.chance(1, 3);
         let refresh = rng.chance(1, 4);
         let sw1 = rng.chance(1, 2);
-        let mut pc = vec![(qm_mode << 4) | (u8::from(dq) << 3) | (u8::from(refresh) << 1) | u8::from(sw1)];
+        let field = rng.chance(1, 4).then(|| if rng.chance(1, 2) { FieldType::Bottom } else { FieldType::Top });
+        fields.push(field);
+        let mut pc = vec![(qm_mode << 4) | (u8::from(dq) << 3) | (u8::from(field.is_some()) << 2) | (u8::from(refresh) << 1) | u8::from(sw1)];
         let sw0 = rng.range(1, 6000) as u16;
         pc.extend_from_slice(&(sw0 << 1).to_be_bytes());
+        if let Some(ft) = field {
+            // field_type_bit_flag and seven reserved zero bits
+            pc.push(u8::from(ft == FieldType::Bottom) << 7);
+        }
         if sw1 {
             let s = rng.range(1, 6000) as u16;
             pc.extend_from_slice(&((s << 1) | u16::from(rng.chance(1, 2))).to_be_bytes());
@@ -437,7 +446,7 @@ fn synth(seed: u64) -> Stream {
         }
         nals.push(nal(&au, idr));
     }
-    Stream { nals, base: (bw, bh), out: (w, h), chroma, base_depth: 8 + 2 * u32::from(base_code), enh_depth: 8 + 2 * u32::from(enh_code) }
+    Stream { nals, fields, base: (bw, bh), out: (w, h), chroma, base_depth: 8 + 2 * u32::from(base_code), enh_depth: 8 + 2 * u32::from(enh_code) }
 }
 
 fn base_picture(rng: &mut Rng, s: &Stream) -> Picture {
@@ -535,6 +544,9 @@ fn check(bin: &str, seed: u64) -> Result<(), String> {
     let mut got = Vec::new();
     for (i, (n, b)) in s.nals.iter().zip(&bases).enumerate() {
         let d = dec.decode(n, b).map_err(|e| format!("frame {i}: {e}"))?;
+        if d.field != s.fields.get(i).copied().flatten() {
+            return Err(format!("frame {i}: field {:?}, expected {:?}", d.field, s.fields.get(i)));
+        }
         got.extend(bytes_of(&d.picture));
     }
     if got.len() != expected.len() {

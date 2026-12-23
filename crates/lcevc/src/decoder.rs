@@ -10,7 +10,7 @@
 
 use crate::Error;
 use crate::bits::unencapsulate;
-use crate::config::{self, Chroma, Global, Persistent, Scaling, Sequence};
+use crate::config::{self, Chroma, FieldType, Global, Persistent, Scaling, Sequence};
 use crate::residual::{self, Plane};
 
 /// A planar picture: 8-bit samples or 10/12/14-bit samples, one `u16` per sample.
@@ -40,6 +40,10 @@ impl Picture {
 pub struct Decoded {
     pub picture: Picture,
     pub crop: [u32; 4],
+    /// `Some` when the picture is one field of an interlaced frame: the decoder, like
+    /// LCEVCdec, decodes it as a picture of its own size; interleaving the two fields is the
+    /// caller's job.
+    pub field: Option<FieldType>,
 }
 
 /// LCEVC decoder: one call per picture, in decoding order.
@@ -205,9 +209,9 @@ impl Decoder {
             .collect()
     }
 
-    fn output(g: &Global, planes: Vec<Vec<u16>>) -> Decoded {
+    fn output(g: &Global, planes: Vec<Vec<u16>>, field: Option<FieldType>) -> Decoded {
         let chroma = g.chroma;
-        Decoded { picture: Picture { width: g.width, height: g.height, bit_depth: g.enhanced_depth, chroma, planes }, crop: g.crop }
+        Decoded { picture: Picture { width: g.width, height: g.height, bit_depth: g.enhanced_depth, chroma, planes }, crop: g.crop, field }
     }
 
     /// The base picture upscaled with the last configuration, without residuals: what a picture
@@ -221,7 +225,7 @@ impl Decoder {
                 cur.data.iter().map(|&a| from_internal(i32::from(a), g.enhanced_depth)).collect()
             })
             .collect();
-        Ok(Self::output(g, planes))
+        Ok(Self::output(g, planes, None))
     }
 
     /// Forgets the temporal buffer and the configuration (after a seek).
@@ -274,6 +278,6 @@ impl Decoder {
         {
             sharpen(luma, g.width as usize, g.height as usize, i64::from(frame.sharpen), (1i64 << g.enhanced_depth) - 1);
         }
-        Ok(Self::output(g, out_planes))
+        Ok(Self::output(g, out_planes, frame.field))
     }
 }

@@ -443,8 +443,67 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     let mut twice = one.clone();
     twice.extend_from_slice(&one);
     assert!(crate::meta::parse_colour(&twice).lossy);
+    // inside a whole mastering block: a one byte Void is not a float, so it is not flagged ...
+    let mut with_void = ten.clone();
+    with_void.extend_from_slice(&[0xEC, 0x81, 0x00]);
+    let mut vb = Vec::new();
+    el(&mut vb, MASTERING_METADATA, &with_void);
+    assert!(!crate::meta::parse_colour(&vb).lossy, "Void inside mastering metadata is not data");
+    // ... but an unknown child would be dropped by the writer
+    let mut with_unknown = ten.clone();
+    with_unknown.extend_from_slice(&[0x55, 0xFF, 0x84, 1, 2, 3, 4]);
+    let mut ub = Vec::new();
+    el(&mut ub, MASTERING_METADATA, &with_unknown);
+    assert!(crate::meta::parse_colour(&ub).lossy);
     // a uint of nine bytes is cut to eight by the reader
     assert!(crate::meta::parse_colour(&[0x55, 0xB9, 0x89, 0, 0, 0, 0, 0, 0, 0, 1, 2]).lossy);
+    // an unknown child is not carried by the writer; Void and CRC-32 are not colour data
+    assert!(crate::meta::parse_colour(&[0x55, 0xFF, 0x81, 0x07]).lossy);
+    assert!(!crate::meta::parse_colour(&[0xEC, 0x81, 0x00]).lossy);
+    // an unknown size swallows the next element: MatrixCoefficients would read five bytes
+    assert!(crate::meta::parse_colour(&[0x55, 0xB1, 0xFF, 0x02, 0x55, 0xB9, 0x81, 0x01]).lossy);
+    // an unknown-size mastering child after nine whole ones swallows the next element
+    let mut nine = Vec::new();
+    for id in [PRIMARY_R_X, PRIMARY_R_Y, PRIMARY_G_X, PRIMARY_G_Y, PRIMARY_B_X, PRIMARY_B_Y, WHITE_POINT_X, WHITE_POINT_Y, LUMINANCE_MAX] {
+        el_float(&mut nine, id, 1.0);
+    }
+    nine.extend_from_slice(&[0x55, 0xDA, 0xFF, 0x55, 0xD1, 0x81, 0x00]); // LuminanceMin, unknown size
+    let mut unk = Vec::new();
+    el(&mut unk, MASTERING_METADATA, &nine);
+    assert!(crate::meta::parse_colour(&unk).lossy);
+    // an empty MatrixCoefficients means its schema default 2; an explicit zero stays zero
+    assert_eq!(crate::meta::parse_colour(&[0x55, 0xB1, 0x80]).matrix_coefficients, Some(2));
+    let mut zero = Vec::new();
+    el_uint(&mut zero, crate::element_ids::MATRIX_COEFFICIENTS, 0);
+    assert_eq!(crate::meta::parse_colour(&zero).matrix_coefficients, Some(0));
+}
+
+/// A `Colour` that is cut short, or given twice in one `Video`, is flagged: the second would replace
+/// the first, and the writer keeps only one.
+#[test]
+fn a_colour_element_cut_short_or_repeated_in_a_video_is_flagged() {
+    use crate::element_ids::{COLOUR, RANGE};
+    let mut one = Vec::new();
+    el_uint(&mut one, RANGE, 1);
+    let mut whole = Vec::new();
+    el(&mut whole, COLOUR, &one);
+    let v = crate::meta::parse_video(&whole);
+    assert!(!v.colour.as_ref().is_some_and(|c| c.lossy), "one whole Colour is exact");
+    // the same element, with its size claiming one byte more than the Video holds
+    let mut cut = whole.clone();
+    cut[2] += 1; // [id, id, size, ..]
+    assert!(crate::meta::parse_video(&cut).colour.is_some_and(|c| c.lossy));
+    // a Colour of unknown size runs to the end of the Video: the reader cannot tell where it stops
+    assert!(crate::meta::parse_video(&[0x55, 0xB0, 0xFF, 0x55, 0xB9, 0x81, 0x01]).colour.is_some_and(|c| c.lossy));
+    // a bad Colour first and a good one after must not hide the first
+    let mut bad = Vec::new();
+    el(&mut bad, COLOUR, &[0x55, 0xB9, 0x82, 0x01]);
+    let mut twice = bad.clone();
+    twice.extend_from_slice(&whole);
+    assert!(crate::meta::parse_video(&twice).colour.is_some_and(|c| c.lossy));
+    let mut two_good = whole.clone();
+    two_good.extend_from_slice(&whole);
+    assert!(crate::meta::parse_video(&two_good).colour.is_some_and(|c| c.lossy));
 }
 
 /// Read without an index, a block that cannot be indexed is still reported (it ends the stream

@@ -26,7 +26,9 @@ pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
+pub mod cloner;
 pub mod color;
+pub mod command_meta;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
@@ -143,6 +145,7 @@ pub mod spectrogram;
 pub mod studio;
 pub mod styles;
 pub mod surface_feedback;
+pub mod surface_out;
 pub mod surface_profile;
 pub mod surface_runtime;
 pub mod sync;
@@ -155,6 +158,7 @@ pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
 pub mod voiceover;
+pub mod youtube_chapters;
 
 use std::sync::Arc;
 
@@ -1747,6 +1751,8 @@ mod captions_titles_tests;
 #[cfg(test)]
 mod clip_ops_tests;
 #[cfg(test)]
+mod cloner_tests;
+#[cfg(test)]
 mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
@@ -1968,6 +1974,8 @@ mod vfx_tests;
 mod voiceover_tests;
 #[cfg(test)]
 mod work_area_tests;
+#[cfg(test)]
+mod youtube_chapters_tests;
 
 #[cfg(test)]
 mod source_placement_tests;

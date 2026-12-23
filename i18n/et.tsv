@@ -6627,3 +6627,16 @@ export.summary	Low	madal
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Iga Language-väärtus on korrektselt vormistatud keelesilt (RFC 5646)
 	Rolling Shutter Repair	Rolling shutteri parandus
+	Light Wrap	Valguse ümbritsus
+	Wrap Width	Ümbritsuse laius
+	Wrap Intensity	Ümbritsuse tugevus
+	Encrypt for players (CENC)	Krüpteeri mängijatele (CENC)
+	Key file (created if missing)	Võtmefail (luuakse, kui puudub)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Igaüks, kellel on võtmefail, saab video esitada; hoidke see turvaliselt. Litsentsiserverit ega DRM-i pole.
+	Choose a key file.	Valige võtmefail.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Draiverite uurimiskataloog
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Uurimisloend, mitte toetusloend. CFA4 ei paigalda ühtegi draiverit: jätke alles draiver, mida teie süsteem juba kasutab.
+	The driver catalog could not be read.	Draiverikataloogi ei õnnestunud lugeda.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimetab DCP Constraints Profile'i SMPTE-RDD-52:2020-Bv2.1 ja annab kehtiva MainSoundConfiguration'i (RDD 52, jaotis 8.6, ST 429-16)
+	Cloner…	Kloonija…

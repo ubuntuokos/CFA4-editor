@@ -6628,3 +6628,16 @@ export.summary	Low	ниско
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Всяка стойност на Language е правилно изградена езикова маркировка (RFC 5646)
 	Rolling Shutter Repair	Корекция на rolling shutter
+	Light Wrap	Светлинна обвивка
+	Wrap Width	Ширина на обвивката
+	Wrap Intensity	Интензитет на обвивката
+	Encrypt for players (CENC)	Шифроване за плейъри (CENC)
+	Key file (created if missing)	Файл с ключ (създава се, ако липсва)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Всеки с файла с ключа може да пусне видеото; пазете го. Няма лицензен сървър, няма DRM.
+	Choose a key file.	Изберете файл с ключ.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Каталог с проучвания на драйвери
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Списък за проучване, а не списък с поддръжка. CFA4 не инсталира драйвери: запазете драйвера, който системата ви вече използва.
+	The driver catalog could not be read.	Каталогът с драйвери не може да бъде прочетен.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset посочва DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и дава валидна MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
+	Cloner…	Клонер…

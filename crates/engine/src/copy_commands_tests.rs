@@ -35,6 +35,24 @@ fn analyze_lists_the_tracks_and_what_each_guarantee_allows() {
     assert_eq!(target("compatible", "m2ts")["allowed"], true);
 }
 
+/// The target matrix of an MP4 source answers for the selected tracks, as a Matroska source's does.
+#[test]
+fn analyze_of_an_mp4_source_answers_for_the_selected_tracks() {
+    let (mut s, src, _) = setup("copy-analyze-selected");
+    let path = src.to_str().unwrap();
+    let r = s.execute("export.analyze", json!({"scope": "copy", "path": path, "tracks": [0]})).unwrap();
+    let ts = r["targets"].as_array().unwrap().iter().find(|t| t["guarantee"] == "compatible" && t["container"] == "ts").cloned().unwrap();
+    assert_eq!(ts["allowed"], true);
+    let e = s.execute("export.analyze", json!({"scope": "copy", "path": path, "tracks": [99]})).unwrap_err().to_string();
+    assert!(e.contains("no track 99"), "{e}");
+    // an empty list names nothing to copy: refused up front, not planned as executable
+    let e = s.execute("export.analyze", json!({"scope": "copy", "path": path, "tracks": []})).unwrap();
+    assert_eq!(e["tracks"][0]["kind"], "video", "an empty list in analyze means every track");
+    let out = src.with_file_name("empty-tracks.mp4");
+    let e = s.execute("export.plan", copy(&src, &out, json!({"tracks": []}))).unwrap_err().to_string();
+    assert!(e.contains("names no track"), "{e}");
+}
+
 #[test]
 fn strict_mp4_copy_is_written_and_validated() {
     let (mut s, src, dir) = setup("copy-strict");

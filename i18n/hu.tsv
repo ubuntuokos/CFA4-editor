@@ -114,6 +114,7 @@
 	Clear Out	Végpont törlése
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
+	Cloner…	Klónozó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása
 	Close All Projects	Minden projekt bezárása
@@ -6795,6 +6796,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
 	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
 	Batch Shots from Markers…	Shotok kötegelt exportja markerekből…
+	Light Wrap	Fényburkolás
+	Wrap Width	Burkolás szélessége
+	Wrap Intensity	Burkolás erőssége
+	Encrypt for players (CENC)	Titkosítás lejátszókhoz (CENC)
+	Key file (created if missing)	Kulcsfájl (hiányában létrejön)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	A kulcsfájl birtokában bárki lejátszhatja a videót; őrizze biztonságban. Nincs licencszerver, nincs DRM.
+	Choose a key file.	Válasszon kulcsfájlt.
 # CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
 	Quick Dub	Gyors szinkron
 	Lower the original voice	Eredeti hang halkítása
@@ -6859,3 +6867,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The details of a finding are shown in English.	A megállapítások részletei angolul jelennek meg.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Minden Language érték szabályosan felépített nyelvi címke (RFC 5646)
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Meghajtó-kutatási katalógus
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Kutatási lista, nem támogatási lista. A CFA4 nem telepít meghajtót: tartsa meg azt, amelyet a rendszere már használ.
+	The driver catalog could not be read.	A meghajtókatalógust nem sikerült beolvasni.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	A CompositionMetadataAsset megnevezi a DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 értéket, és érvényes MainSoundConfiguration-t ad meg (RDD 52, 8.6. szakasz, ST 429-16)

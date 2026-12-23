@@ -6635,3 +6635,16 @@
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Cada valor de Language é uma etiqueta de idioma bem formada (RFC 5646)
 	Rolling Shutter Repair	Correção de rolling shutter
+	Light Wrap	Envolvimento de luz
+	Wrap Width	Largura do envolvimento
+	Wrap Intensity	Intensidade do envolvimento
+	Encrypt for players (CENC)	Criptografar para players (CENC)
+	Key file (created if missing)	Arquivo de chave (criado se não existir)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Quem tiver o arquivo de chave pode reproduzir o vídeo; guarde-o com segurança. Sem servidor de licenças, sem DRM.
+	Choose a key file.	Escolha um arquivo de chave.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Catálogo de pesquisa de drivers
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Uma lista de pesquisa, não uma lista de compatibilidade. O CFA4 não instala nenhum driver: mantenha o driver que o seu sistema já usa.
+	The driver catalog could not be read.	Não foi possível ler o catálogo de drivers.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	O CompositionMetadataAsset indica o DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 e fornece uma MainSoundConfiguration válida (RDD 52, seção 8.6, ST 429-16)
+	Cloner…	Clonador…

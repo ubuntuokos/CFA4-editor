@@ -7,6 +7,7 @@ cargo test --release -p cfa4-hevc          # codec tests are much faster in rele
 cargo xtask ci                                  # gates fmt, clippy, layers, assets (not tests, not wasm)
 cargo xtask fixtures                            # pre-generate the ffmpeg fixture matrix
 cargo xtask parity --ci                         # measured parity vs the committed references and thresholds (needs a built cfa4-cli and .venv); `--check-ratchet --base REF`, `--check-checklist`; CI: the `parity` job of full validation
+cargo xtask sce-release-gate                   # CFA4-SCE-001 chapter 23: the 15 release conditions of Stream Copy, one PASS / FAIL / NOT_RUN line each (`--list`, `--only 3,5`, `--json FILE`, `--strict`); runs the existing tests, no new test framework; a skipped oracle test is NOT_RUN, a filter that matches no test is FAIL
 CFA4_REQUIRE_ORACLES=1 cargo test --workspace   # CI: missing ffmpeg fails instead of skipping
 ```
 

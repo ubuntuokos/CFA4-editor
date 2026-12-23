@@ -6633,3 +6633,16 @@
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	Setiap nilai Language adalah tag bahasa yang berbentuk benar (RFC 5646)
 	Rolling Shutter Repair	Perbaikan rolling shutter
+	Light Wrap	Pembungkus cahaya
+	Wrap Width	Lebar pembungkus
+	Wrap Intensity	Intensitas pembungkus
+	Encrypt for players (CENC)	Enkripsi untuk pemutar (CENC)
+	Key file (created if missing)	Berkas kunci (dibuat jika belum ada)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Siapa pun yang memiliki berkas kunci dapat memutar video; simpan dengan aman. Tanpa server lisensi, tanpa DRM.
+	Choose a key file.	Pilih berkas kunci.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Katalog riset driver
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Daftar riset, bukan daftar dukungan. CFA4 tidak memasang driver apa pun: pertahankan driver yang sudah digunakan sistem Anda.
+	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset menyebut DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 dan memberi MainSoundConfiguration yang valid (RDD 52 bagian 8.6, ST 429-16)
+	Cloner…	Pengkloning…

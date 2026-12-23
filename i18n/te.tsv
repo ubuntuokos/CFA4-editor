@@ -6506,6 +6506,13 @@ export.summary	Low	తక్కువ
 	{path}: conforms to {profile}	{path}: {profile}కు అనుగుణంగా ఉంది
 	{path}: does not conform to {profile}	{path}: {profile}కు అనుగుణంగా లేదు
 	{path}: names no broadcast profile and does not conform	{path}: ప్రసార ప్రొఫైల్‌ను పేర్కొనలేదు మరియు అనుగుణంగా లేదు
+	Light Wrap	లైట్ ర్యాప్
+	Wrap Width	ర్యాప్ వెడల్పు
+	Wrap Intensity	ర్యాప్ తీవ్రత
+	Encrypt for players (CENC)	ప్లేయర్ల కోసం ఎన్‌క్రిప్ట్ చేయండి (CENC)
+	Key file (created if missing)	కీ ఫైల్ (లేకపోతే సృష్టించబడుతుంది)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	కీ ఫైల్ ఉన్నవారెవరైనా వీడియోను ప్లే చేయగలరు; దాన్ని భద్రంగా ఉంచండి. లైసెన్స్ సర్వర్ లేదు, DRM లేదు.
+	Choose a key file.	కీ ఫైల్‌ను ఎంచుకోండి.
 # CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
 	Quick Dub	త్వరిత డబ్బింగ్
 	Lower the original voice	అసలు గొంతు తగ్గించు
@@ -6570,3 +6577,9 @@ export.summary	Low	తక్కువ
 	The details of a finding are shown in English.	కనుగొన్న అంశం వివరాలు ఆంగ్లంలో చూపబడతాయి.
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	ప్రతి Language విలువ సరిగ్గా రూపొందించిన భాషా ట్యాగ్ (RFC 5646)
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	డ్రైవర్ పరిశోధన కేటలాగ్
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	ఇది పరిశోధన జాబితా, మద్దతు జాబితా కాదు. CFA4 ఏ డ్రైవర్‌నూ ఇన్‌స్టాల్ చేయదు: మీ సిస్టమ్ ఇప్పటికే ఉపయోగిస్తున్న డ్రైవర్‌ను అలాగే ఉంచండి.
+	The driver catalog could not be read.	డ్రైవర్ కేటలాగ్‌ను చదవడం సాధ్యం కాలేదు.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1ను పేర్కొంటుంది మరియు చెల్లుబాటు అయ్యే MainSoundConfigurationను ఇస్తుంది (RDD 52, విభాగం 8.6, ST 429-16)
+	Cloner…	క్లోనర్…

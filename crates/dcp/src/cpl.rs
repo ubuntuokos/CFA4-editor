@@ -117,6 +117,15 @@ pub struct Marker {
     pub pos: Pos,
 }
 
+/// One property of an ST 429-16 `ExtensionMetadata` (`Application`: `DCP Constraints Profile`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ExtensionProperty {
+    /// The `Name` of the `ExtensionMetadata` the property is in.
+    pub metadata: String,
+    pub name: String,
+    pub value: String,
+}
+
 /// One asset of a reel. Fields that an asset kind does not have stay `None`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ReelAsset {
@@ -139,6 +148,11 @@ pub struct ReelAsset {
     /// `DataType` of an `AuxData` asset (a `urn:smpte:ul:` label).
     pub data_type: Option<String>,
     pub markers: Vec<Marker>,
+    /// `MainSoundConfiguration` of a `CompositionMetadataAsset` (ST 429-16), as written.
+    pub main_sound_configuration: Option<String>,
+    /// The `Name`/`Value` pairs of the `ExtensionMetadata` properties of a `CompositionMetadataAsset`
+    /// (ST 429-16), with the `Name` of their `ExtensionMetadata` (`Application`).
+    pub extension_properties: Vec<ExtensionProperty>,
     /// Child elements not read (for `AuxData`, `CompositionMetadataAsset` and other extension
     /// assets these are listed without an issue).
     pub extensions: Vec<String>,
@@ -348,6 +362,7 @@ fn read_asset<'a, 'i>(r: &mut Reader<'a, 'i>, a: Node<'a, 'i>, ap: &str, standar
             .map(qualified)
             .collect()
     };
+    let (main_sound_configuration, extension_properties) = if kind == AssetKind::CompositionMetadata { composition_metadata(a) } else { (None, Vec::new()) };
     let pos = r.pos(a);
     ReelAsset {
         kind,
@@ -366,9 +381,32 @@ fn read_asset<'a, 'i>(r: &mut Reader<'a, 'i>, a: Node<'a, 'i>, ap: &str, standar
         language,
         data_type,
         markers,
+        main_sound_configuration,
+        extension_properties,
         extensions,
         pos,
     }
+}
+
+/// The fields of an ST 429-16 `CompositionMetadataAsset` the validator reads.
+fn composition_metadata(a: Node<'_, '_>) -> (Option<String>, Vec<ExtensionProperty>) {
+    let text =
+        |n: Node<'_, '_>, name: &str| n.children().find(|c| c.is_element() && c.tag_name().name() == name).map(|c| c.text().unwrap_or("").trim().to_string());
+    let config = text(a, "MainSoundConfiguration");
+    let mut props = Vec::new();
+    for list in a.children().filter(|c| c.is_element() && c.tag_name().name() == "ExtensionMetadataList") {
+        for m in list.children().filter(|c| c.is_element() && c.tag_name().name() == "ExtensionMetadata") {
+            let metadata = text(m, "Name").unwrap_or_default();
+            for pl in m.children().filter(|c| c.is_element() && c.tag_name().name() == "PropertyList") {
+                for p in pl.children().filter(|c| c.is_element() && c.tag_name().name() == "Property") {
+                    if let (Some(name), Some(value)) = (text(p, "Name"), text(p, "Value")) {
+                        props.push(ExtensionProperty { metadata: metadata.clone(), name, value });
+                    }
+                }
+            }
+        }
+    }
+    (config, props)
 }
 
 /// `1.85`, `2.39`, `1`: digits with at most one decimal point.

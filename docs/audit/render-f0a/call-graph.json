@@ -1446,6 +1446,20 @@
   },
   {
    "class": "audio",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "AudioTarget"
+  },
+  {
+   "class": "audio",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "LoudnessTarget"
+  },
+  {
+   "class": "audio",
    "crate": "cfa4-render",
    "kind": "struct",
    "module": "preview.rs",
@@ -1618,6 +1632,13 @@
    "kind": "struct",
    "module": "lib.rs",
    "name": "ProjectLut"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "ColorTarget"
   },
   {
    "class": "colour",
@@ -1842,6 +1863,13 @@
    "kind": "type",
    "module": "patterns.rs",
    "name": "Planes"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "PixelFormat"
   },
   {
    "class": "frame",
@@ -3100,6 +3128,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "command_meta.rs",
+   "name": "CommandMeta"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "commands.rs",
    "name": "CommandSpec"
   },
@@ -4243,6 +4278,20 @@
    "kind": "enum",
    "module": "surface_feedback.rs",
    "name": "TallyLed"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_out.rs",
+   "name": "Config"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_out.rs",
+   "name": "Snapshot"
   },
   {
    "class": "other",
@@ -7207,6 +7256,83 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "target.rs",
+   "name": "Alpha"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "Choice"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "ContainerTarget"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "target.rs",
+   "name": "Grade"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "Levels"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "MsTolerance"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "target.rs",
+   "name": "StreamPolicy"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "Target"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "Tolerance"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "target.rs",
+   "name": "VideoTarget"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
    "module": "cftrack.rs",
@@ -8275,6 +8401,13 @@
    "kind": "struct",
    "module": "settings.rs",
    "name": "ProxyPrefs"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_out.rs",
+   "name": "Plan"
   },
   {
    "class": "render",
@@ -9805,6 +9938,36 @@
   {
    "from": "cfa4-engine/clip_ops.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "Track",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/cloner.rs",
+   "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },
   {
@@ -13908,6 +14071,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/youtube_chapters.rs",
+   "item": "MarkerKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/youtube_chapters.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-export/aac_out.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -15789,8 +15962,18 @@
   },
   {
    "from": "cfa4-qc/checks.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-qc/checks.rs",
    "item": "Transfer",
    "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-qc/checks.rs",
+   "item": "AudioStreamInfo",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-qc/checks.rs",
@@ -15910,6 +16093,11 @@
   {
    "from": "cfa4-qc/run.rs",
    "item": "reader",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-qc/target.rs",
+   "item": "AudioStreamInfo",
    "to": "cfa4-media"
   },
   {

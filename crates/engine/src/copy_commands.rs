@@ -173,6 +173,9 @@ fn copyable(f: &cfa4_isobmff::Mp4File) -> Vec<usize> {
 /// An explicit track list, checked the way the copy checks it: it exists, is video or audio, has
 /// samples, and is named once.
 fn check_tracks(f: &cfa4_isobmff::Mp4File, list: &[usize], cmd: &str) -> Result<()> {
+    if list.is_empty() {
+        return Err(bad(cmd, "`tracks` names no track; leave it out to copy every video and audio track"));
+    }
     for (n, &t) in list.iter().enumerate() {
         let Some(tr) = f.tracks.get(t) else { return Err(bad(cmd, format!("the source has no track {t}"))) };
         if !matches!(tr.kind, TrackKind::Video | TrackKind::Audio) {
@@ -296,7 +299,14 @@ fn analysis(s: &Session, p: &Value, cmd: &str) -> Result<Value> {
     }
     let file = std::fs::File::open(&source).map_err(|e| EngineError::Other(format!("{}: {e}", source.display())))?;
     let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", source.display())))?;
-    let all = copyable(&f);
+    // with `tracks`, the matrix answers for that selection, as it does for a Matroska source
+    let all = match tracks_p(p, cmd)? {
+        Some(list) if !list.is_empty() => {
+            check_tracks(&f, &list, cmd)?;
+            list
+        }
+        _ => copyable(&f),
+    };
     let tracks: Vec<Value> = f
         .tracks
         .iter()
@@ -441,11 +451,16 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
         // the guarantee and the container must go together, as for a copy
         let file = std::fs::File::open(&req.source).map_err(|e| EngineError::Other(format!("{}: {e}", req.source.display())))?;
         let f = cfa4_isobmff::open(&file).map_err(|e| EngineError::Other(format!("{}: not a readable MP4 / QuickTime file ({e})", req.source.display())))?;
-        if let Err((code, why)) = gate(&f, &copyable(&f), guarantee, req.container) {
+        // the gate answers for the selection, as the plan and the start do
+        let gated = match &req.tracks {
+            Some(list) => {
+                check_tracks(&f, list, cmd)?;
+                list.clone()
+            }
+            None => copyable(&f),
+        };
+        if let Err((code, why)) = gate(&f, &gated, guarantee, req.container) {
             return Err(EngineError::Other(CopyError { code, message: why }.to_string()));
-        }
-        if let Some(list) = &req.tracks {
-            check_tracks(&f, list, cmd)?;
         }
     }
     let progress = Progress::default();

@@ -412,6 +412,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "bokeh_blur"
         | "background_blur"
         | "background_replace"
+        | "light_wrap"
         | "compound_blur"
         | "focus_blur"
         | "rack_focus"

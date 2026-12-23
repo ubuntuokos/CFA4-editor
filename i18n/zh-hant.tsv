@@ -6624,3 +6624,16 @@ export.summary	Low	低
 # DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
 	Every Language value is a well-formed language tag (RFC 5646)	每個 Language 值都是格式正確的語言標記 (RFC 5646)
 	Rolling Shutter Repair	捲簾快門修復
+	Light Wrap	光包裹
+	Wrap Width	包裹寬度
+	Wrap Intensity	包裹強度
+	Encrypt for players (CENC)	為播放器加密（CENC）
+	Key file (created if missing)	金鑰檔案（不存在則建立）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	任何擁有金鑰檔案的人都能播放這部影片，請妥善保管。沒有授權伺服器，沒有 DRM。
+	Choose a key file.	請選擇金鑰檔案。
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	驅動程式調查目錄
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	這是調查清單，不是支援清單。CFA4 不會安裝任何驅動程式：請繼續使用系統已在使用的驅動程式。
+	The driver catalog could not be read.	無法讀取驅動程式目錄。
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset 指明 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1，並提供有效的 MainSoundConfiguration（RDD 52 第 8.6 節，ST 429-16）
+	Cloner…	複製器…

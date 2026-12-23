@@ -109,6 +109,13 @@ pub(crate) struct Chunk {
     pub(crate) size: usize,
 }
 
+/// Which field of an interlaced frame a picture is (`field_type_bit_flag`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FieldType {
+    Top,
+    Bottom,
+}
+
 /// `LdeFrameConfig`: one picture's configuration and chunks.
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Frame {
@@ -119,6 +126,8 @@ pub(crate) struct Frame {
     pub(crate) temporal_signalling_present: bool,
     pub(crate) step_widths: [i32; 2],
     pub(crate) deblock_enabled: bool,
+    /// `Some` when the picture is one field of an interlaced frame (`picture_type_bit_flag`).
+    pub(crate) field: Option<FieldType>,
     /// S-filter strength for this picture's luma plane (`f32ToU16` of the strength, 0 = off).
     pub(crate) sharpen: u16,
     pub(crate) dequant_offset: i32,
@@ -378,9 +387,7 @@ fn parse_picture(r: &mut Bytes<'_>, g: &Global, f: &mut Frame, p: &mut Persisten
     let mut sw_loq1_enabled = false;
     let mut dequant_offset_enabled = false;
     let mut dither_control_present = false;
-    if (d >> 2) & 1 != 0 {
-        return Err(Error::Unsupported("LCEVC field pictures"));
-    }
+    let field_picture = (d >> 2) & 1 != 0;
     f.temporal_refresh = (d >> 1) & 1 != 0;
     if f.entropy_enabled {
         qm_mode = (d >> 4) & 7;
@@ -395,6 +402,10 @@ fn parse_picture(r: &mut Bytes<'_>, g: &Global, f: &mut Frame, p: &mut Persisten
         f.temporal_signalling_present = d & 1 != 0;
     }
     // parseBlockPictureConfigMisc (bitstream version 2)
+    if field_picture {
+        // field_type_bit_flag (the top bit) and seven reserved bits
+        f.field = Some(if r.u8()? >> 7 != 0 { FieldType::Bottom } else { FieldType::Top });
+    }
     if sw_loq1_enabled {
         let v = r.u16()?;
         f.step_widths[1] = i32::from(v >> 1).clamp(1, 32767);

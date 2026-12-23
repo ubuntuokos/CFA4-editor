@@ -116,3 +116,28 @@ async fn deleting_an_asset_removes_its_text_and_hostile_input_is_refused() {
     assert!(text.search(&"a ".repeat(MAX_WORDS + 1), 10, None).await.is_err());
     assert!(text.search("a", 10, Some("")).await.is_err());
 }
+
+#[tokio::test]
+async fn hungarian_text_is_found_without_its_accents_when_unaccent_is_there() {
+    let Some((_db, store)) = setup().await else { return };
+    let text = MiText::new(store.clone());
+    let g = asset(&store, 7, "/m/hu.mov").await;
+    text.put_transcript(&uuid(7), g, &[line(1, 4, "Árvíztűrő tükörfúrógép a műhelyben", Provenance::SourceDerived)]).await.expect("put");
+    assert!(store.mi().activate_generation(&uuid(7), g).await.expect("activate"));
+    let exact = text.search("árvíztűrő", 10, None).await.expect("exact");
+    assert_eq!(exact.len(), 1, "the exact form is always found");
+    let client = store.client().await.expect("client");
+    let lexical: bool = client
+        .query_one(
+            "SELECT EXISTS (SELECT 1 FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu')",
+            &[],
+        )
+        .await
+        .expect("config")
+        .get(0);
+    let folded = text.search("ARVIZTURO MUHELYBEN", 10, None).await.expect("folded");
+    assert_eq!(folded.len(), usize::from(lexical), "without accents it is found exactly when `mi.hu` exists");
+    // a second migration run changes nothing and does not lose the text
+    store.migrate().await.expect("migrate again");
+    assert_eq!(text.search("árvíztűrő", 10, None).await.expect("after").len(), 1);
+}
