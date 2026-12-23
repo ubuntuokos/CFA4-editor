@@ -76,6 +76,9 @@ jobs:
           CFA4_ALLOW_LOCAL_PACKAGING: '1'
           NFPM: ${{ runner.temp }}/nfpm/nfpm
           CFA4_LIBOBS_PREFIX: /opt/cfa4/libobs-33.0.1
-        run: bash packaging/linux/package.sh --formats "tar live-studio"
+        run: |
+          # the licence notices come from an offline `cargo metadata` of the whole workspace: have every crate on disk
+          cargo fetch --locked
+          bash packaging/linux/package.sh --formats "tar live-studio"
       - name: Install on a clean Ubuntu 26.04 and start the host
         run: bash scripts/ci/live-studio-install-test.sh dist/release/cfa4-*-linux-x86_64.tar.gz
