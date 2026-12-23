@@ -14,6 +14,12 @@ import locale
 import os
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+from cfa4_qt.plural import plural_category
+
+if TYPE_CHECKING:
+    from PySide6.QtCore import QLocale
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -142,6 +148,29 @@ class Translator:
             out = out.replace("{" + key + "}", str(value))
         return out
 
+    def plural(self, n: int, one: str, other: str, **args: object) -> str:
+        """The text for the count ``n``, ``{n}`` filled in (L-20).
+
+        ``one`` and ``other`` are the English singular and plural templates. A catalog row with
+        the context ``plural:<category>`` (``one``, ``two``, ``few``, ``many``, ``other``) and the
+        English plural template as its source holds that category's form; without it the row for
+        ``plural:other``, then the plain translation of the plural template, then the English
+        template of the matching form is used. The catalog format is unchanged."""
+        category = plural_category(self.language, n)
+        if self.language == "en" or self.language in ("en-gb", "en-au"):
+            template = one if n == 1 else other
+        else:
+            template = (
+                self._contextual.get((f"plural:{category}", other))
+                or self._contextual.get(("plural:other", other))
+                or self._plain.get(other)
+                or (one if n == 1 else other)
+            )
+        out = template.replace("{n}", str(n))
+        for key, value in args.items():
+            out = out.replace("{" + key + "}", str(value))
+        return out
+
     def decimal(self, value: str) -> str:
         """``value`` (a plain decimal such as ``4.00``) with the language's decimal separator:
         ``4,00`` in Hungarian. Anything that is not a plain decimal comes back unchanged."""
@@ -158,6 +187,35 @@ REGIONAL_FALLBACK = {"en-nz": "en-au", "en-ie": "en-gb"}
 # languages that write 4,00 instead of 4.00
 DECIMAL_COMMA = frozenset({"hu", "sr", "et", "sl", "kk", "hr", "lt", "fi", "da", "ka", "bg", "sr-latn", "sv", "el", "vi", "cs", "nl", "tr", "pl", "de", "es", "fr", "it", "pt-br", "id", "ru", "uk"})
 _DECIMAL = re.compile(r"-?\d+\.\d+")
+
+
+# catalog code -> locale name (language_COUNTRY / language_Script) for QLocale and the C library
+_LOCALE_TAG = {
+    "en": "en_US",
+    "en-gb": "en_GB",
+    "en-au": "en_AU",
+    "pt-br": "pt_BR",
+    "zh-cn": "zh_CN",
+    "zh-hant": "zh_TW",
+    "sr": "sr_Cyrl",
+    "sr-latn": "sr_Latn",
+}
+
+
+def locale_tag(language: str) -> str:
+    """The locale name of a catalog code (``pt-br`` is ``pt_BR``); unknown codes read as English."""
+    if language not in LANGUAGES:
+        return _LOCALE_TAG["en"]
+    return _LOCALE_TAG.get(language, language)
+
+
+def qlocale(language: str) -> QLocale:
+    """The ``QLocale`` of a catalog code: numbers, dates and the sort order of that language (L-20).
+
+    Needs PySide6, so the import is here and not at the top (the rest of this module has no Qt)."""
+    from PySide6.QtCore import QLocale
+
+    return QLocale(locale_tag(language))
 
 
 def system_language() -> str:
