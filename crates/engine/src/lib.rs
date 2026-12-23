@@ -71,7 +71,6 @@ pub mod live;
 pub mod ltc_read;
 mod marker_export;
 pub mod marker_exports;
-pub mod youtube_chapters;
 pub mod masks;
 pub mod media_browser;
 pub mod media_index;
@@ -154,6 +153,7 @@ pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
 pub mod voiceover;
+pub mod youtube_chapters;
 
 use std::sync::Arc;
 
@@ -1805,8 +1805,6 @@ mod locked_clip_edits_tests;
 #[cfg(test)]
 mod marker_exports_tests;
 #[cfg(test)]
-mod youtube_chapters_tests;
-#[cfg(test)]
 pub(crate) mod masks_tests;
 #[cfg(test)]
 mod media_browser_tests;
@@ -1964,6 +1962,8 @@ mod vfx_tests;
 mod voiceover_tests;
 #[cfg(test)]
 mod work_area_tests;
+#[cfg(test)]
+mod youtube_chapters_tests;
 
 #[cfg(test)]
 mod source_placement_tests;
