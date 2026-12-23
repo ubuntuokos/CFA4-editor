@@ -6638,3 +6638,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
 	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
 	H.266 (VVC)	H.266 (VVC)
+	CFA4 (development)	CFA4 (fejlesztői változat)
+	Video Editor	Videószerkesztő
+	Linux video editor under development	Fejlesztés alatt álló Linux videószerkesztő
+	Credits Editor	Stáblista-szerkesztő
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-re, AMD64 rendszerekhez. Idővonalas szerkesztőfelületet, helyi médiaimportot és -exportot, valamint kép- és hangkezelő eszközöket kínál. Az alkalmazás a felső projektjétől függetlenül fejlődik, és ez a fejlesztői változat még nem jóváhagyott általános kiadásra.
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 stáblista-fájl vagy -sablon megnyitása a CFA4 Qt szerkesztő stáblista-munkaterületén
