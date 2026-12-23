@@ -102,6 +102,7 @@ fidelity and the remaining work.
 | Speex | audio | `crates/speex` | ported | yes: Ogg Speex | no |
 | TTA (True Audio) | audio | `crates/tta` | ported | yes | no |
 | WavPack | audio | `crates/wavpack` | ported | yes | no |
+| Dolby AC-4 | audio | `crates/ac4` | ported | detect only: decoder crate only (library API): SIMPLE mono / stereo ASF; no A-SPX, A-CPL, SSF, immersive channel modes | no |
 | Monkey's Audio (APE) | audio | `crates/ape` | ported | yes | no |
 | NTT TwinVQ, Voxware MetaSound | audio | `crates/twinvq` | ported | yes: in .vqf, .vql, .vqe and WAV (0x0075) files | no |
 | Nintendo DSP ADPCM / PCM streams | audio | `crates/nstream` | ported | yes: in .brstm, .bfstm and .bcstm files | no |
@@ -207,6 +208,7 @@ fidelity and the remaining work.
 | IMA ADPCM, Microsoft ADPCM | not checked | own decoders (`cfa4-adpcm`, CB-4.2): IMA in WAV / AVI / Matroska blocks and QuickTime `ima4`, Microsoft ADPCM with custom coefficient sets; WAV read in place block by block | none | bit-exact vs ffmpeg in every container, also after a seek, and on random blocks | 90% | — |
 | TTA (True Audio) | not checked | own decoder ([`cfa4-tta`](../crates/tta/README.md), backlog CB-9.1, ported from libtta): 8 / 16 / 24 bits, 1–8 channels, password-protected streams; `.tta` and Matroska (`A_TTA1`) | none | bit-exact vs ffmpeg on 10 encoder fixtures; `.tta` and Matroska files sample for sample, also read from the middle | parity | — |
 | WavPack | not checked | own decoder ([`cfa4-wavpack`](../crates/wavpack/README.md), backlog CB-5.1, ported from FFmpeg n7.1.1): 8 / 16 / 24 / 32-bit integer and 32-bit float, mono to multichannel, lossless and hybrid (lossy part), joint stereo, extra-bit streams; `.wv` and Matroska (`A_WAVPACK4`). **No** DSD, **no** `.wvc` correction files | none | bit-exact vs ffmpeg on 11 encoder fixtures (the hybrid path has none: ffmpeg writes no hybrid files); `.wv` and Matroska files sample for sample, also read from the middle; damaged files without a panic | parity | DSD, hybrid correction files |
+| Dolby AC-4 | not checked | own decoder ([`cfa4-ac4`](../crates/ac4/README.md), backlog CB-30.1, written from ETSI TS 103 190-1 V1.4.1): sync frame and CRC, table of contents, SIMPLE mono and stereo with the ASF tool (long / short blocks, grouping, Huffman spectra, scale factors, noise fill, M/S and SAP stereo processing, KBD IMDCT), 44.1 / 48 kHz. **No** A-SPX, A-CPL, SSF, companding, 3.0 / 5.x / 7.x, multi-substream presentations, metadata / DRC; library only | none | round trip through a test-only writer and TDAC reconstruction; **no** reference decoder or sample exists here, so bit-exactness against a real encoder and the absolute gain are unverified; damaged input without a panic | partial | A-SPX, A-CPL, immersive modes, verification against real streams |
 | Monkey's Audio (APE) | not checked | own decoder ([`cfa4-ape`](../crates/ape/README.md), backlog CB-5.2, ported from FFmpeg n7.1.1): file versions 3.93 to 3.99, compression levels 1000 to 5000, mono and stereo, 8 / 16 / 24 bits; `.ape` files (with a frame CRC check). **No** files before 3.93 (left to the FFmpeg fallback) | none | bit-exact vs ffmpeg on 4 real files from FFmpeg's sample archive (3.97 and 3.99, levels 2000 and 5000; fetched by `scripts/dev/fetch-ape-samples.sh`, SHA-256 pinned, a required oracle in the CI; ffmpeg has no encoder), every frame CRC matching; through the media source also from the middle; 24-bit has no sample; damaged files without a panic | parity | versions before 3.93 |
 | NTT TwinVQ (VQF) | — | own decoder ([`cfa4-twinvq`](../crates/twinvq/README.md), backlog CB-31.2, ported from FFmpeg n7.1.1): all nine VQF modes (8–44 kHz, 8–48 kbit/s per channel), mono and stereo, short, medium and long frames with periodic peak components; `.vqf`, `.vql`, `.vqe` | none | within 10⁻⁶ of ffmpeg on the FATE sample `achterba.vqf` (local) and on random frames in every mode and layout (CI; ffmpeg has no TwinVQ encoder), within 10⁻⁵ of each file's peak; through the media source from the middle; damaged files without a panic | parity | Sony `.mtv` variants |
 | Voxware MetaSound | — | own decoder (the same [`cfa4-twinvq`](../crates/twinvq/README.md) crate, backlog CB-37.1, ported from FFmpeg n7.1.1): every MetaSound mode tag (`VX03`, `VX04`, `VOXi` to `VOXz`; 6–96 kbit/s, 8–44.1 kHz, mono and stereo, one or two frames per packet); WAV format 0x0075 | none | within 10⁻³ of the peak of ffmpeg on random blocks in every mode and layout (CI; ffmpeg has no MetaSound encoder); damaged files without a panic | parity | none known |
@@ -249,6 +251,12 @@ fidelity and the remaining work.
 | VobSub (DVD sub-pictures, `S_VOBSUB`, `.idx` / `.sub`) | own decoder ([`cfa4-vobsub`](../crates/vobsub/README.md), backlog CB-M.6) | sub-picture units, `.idx` text, `.sub` program-stream reader, zlib blocks | bit-exact vs ffmpeg on a FATE sample (Matroska); `.sub` reader synthetic only |
 | PGS (`S_HDMV/PGS`) | separate backlog item | | |
 
+## Text subtitles in Matroska
+
+| Format | Decode | Notes | Tests |
+|---|---|---|---|
+| USF (`S_TEXT/USF`, `.usf`) | own decoder (`cfa4_captions::usf`, backlog CB-M.10): whole `.usf` files and Matroska blocks (`CodecPrivate` header + `<subtitle>` per block) into text cues | `<br/>`, `<b>` / `<i>` / `<u>` and the `<style>` font style become inline tags; karaoke markers keep their text; image subtitles skipped with a warning; positions, colours, fonts and effects are not carried; not yet wired into the Matroska media source or the engine import | hand-written samples, damaged and hostile inputs (depth, size, DTD) without a panic; fuzz target `usf` |
+
 ## Summary
 
 - **Ahead of Premiere:** VP9, Opus, APV decode / encode; bit-exact software decoders everywhere,
@@ -290,6 +298,7 @@ fidelity and the remaining work.
 | 2026-11-30 | minor | DVB subtitle and VobSub bitmap subtitle decode (`cfa4-dvbsub`, `cfa4-vobsub`, codec backlog CB-M.6) |
 | 2026-11-22 | minor | Sorenson Video 1 decode (`cfa4-svq1`, codec backlog CB-34.1) |
 | 2026-11-30 | minor | PGS bitmap subtitle decode (`cfa4-pgs`, codec backlog CB-M.5) |
+| 2026-12-21 | minor | USF text subtitle decode (`cfa4_captions::usf`, codec backlog CB-M.10) |
 | 2026-11-30 | minor | Microsoft MPEG-4 v3 decode (`cfa4-msmpeg4`, codec backlog CB-M.4) |
 | 2026-11-22 | minor | Indeo 4 and 5 decode (`cfa4-indeo45`, codec backlog CB-33.2) |
 | 2026-11-22 | minor | Indeo 3 decode (`cfa4-indeo3`, codec backlog CB-33.1) |
@@ -323,6 +332,7 @@ fidelity and the remaining work.
 | 2026-11-12 | minor | TTA decode (`cfa4-tta`, codec backlog CB-9.1) |
 | 2026-12-06 | minor | WavPack decode (`cfa4-wavpack`, codec backlog CB-5.1) |
 | 2026-12-06 | minor | Monkey's Audio decode (`cfa4-ape`, codec backlog CB-5.2) |
+| 2026-12-20 | minor | Dolby AC-4 first stage decoder crate (`cfa4-ac4`, codec backlog CB-30.1; not yet opened by the media source) |
 | 2026-11-11 | minor | AV2 identified (Annex B, IVF, MP4 `av02`) and reported as unsupported (AV2 plan X/4) |
 | 2026-11-11 | minor | Matrox MPEG-2 I-frame in AVI (`MMES`, `M701`–`M705`; codec backlog CB-7.1) |
 | 2026-11-11 | minor | Speex decode (`cfa4-speex`, codec backlog CB-6.1) |

@@ -21,12 +21,16 @@ ffmpeg = ["dep:rsmedia", "dep:rsmpeg"]
 cfa4-audio-dsp = { workspace = true }
 cfa4-codecs = { workspace = true }
 cfa4-color = { workspace = true }
+cfa4-bitstream = { workspace = true }
 cfa4-dng = { workspace = true }
+cfa4-export = { workspace = true }
 cfa4-frame = { workspace = true }
+cfa4-isobmff = { workspace = true }
 cfa4-media = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-time = { workspace = true }
+cfa4-vvc = { workspace = true }
 log = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
@@ -41,6 +45,7 @@ rsmpeg = { workspace = true, optional = true }
 [dev-dependencies]
 cfa4-dng = { workspace = true, features = ["writer"] }
 cfa4-metrics = { workspace = true }
+cfa4-project = { workspace = true }
+cfa4-render = { workspace = true }
 cfa4-testkit = { workspace = true }
-cfa4-vvc = { workspace = true }
 serde_json = { workspace = true }

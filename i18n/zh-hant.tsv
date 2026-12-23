@@ -6346,3 +6346,60 @@ export.summary	Low	低
 	Tip	提示
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format})：{triangles} 個三角形，路徑 {route}
 	{n} plans	{n} 個計畫
+	A note stays inside one section.	註解只能留在同一個章節內。
+	Acceptance change	驗收標準變更
+	Accepted	已接受
+	Add note on selection	為所選內容新增註解
+	Annotations	註解
+	Blocking issue	阻擋問題
+	Comment {n}: {body}	留言 {n}:{body}
+	Compare versions	比較版本
+	Compare with this version	與此版本比較
+	Decision	決定
+	Deferred	已延後
+	Dependency	相依性
+	Missing requirement	缺少的需求
+	New version: {place}	新版本:{place}
+	Place on selection	放到所選內容上
+	Question	問題
+	Resolve	解決
+	Risk	風險
+	Save comment	儲存留言
+	Scope violation	範圍越界
+	Select some text first.	請先選取文字。
+	The scope changed: {fields}	範圍已變更:{fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	所選內容不在可加註解的文字中(表格與引用不行)。
+	The selection is too long for a note.	所選內容太長,無法作為註解。
+	The two versions have the same content.	兩個版本的內容相同。
+	Version {n}: {title}	版本 {n}:{title}
+	Withdraw	撤回
+	Write a comment first.	請先寫留言。
+	You	你
+	Your comment on the selected text	你對所選文字的留言
+	added	已新增
+	answered by the agent	代理已回覆
+	carried here	已帶到此處
+	changed	已變更
+	here	此處
+	moved	已移動
+	needs a new place	需要新位置
+	no longer provided	不再提供
+	now provided	現已提供
+	open	未解決
+	placed by you	由你放置
+	removed	已移除
+	resolved	已解決
+	text not found	找不到文字
+	too large for a word comparison	太大,無法逐詞比較
+	withdrawn	已撤回
+	3DL LUT	3DL LUT
+	Calibration Noise	校準雜訊
+	Calibration noise written to {path}.	校準雜訊已寫入 {path}。
+	Common LUT Format	通用 LUT 格式
+	Create Calibration Noise	建立校準雜訊
+	Create Calibration Noise…	建立校準雜訊…
+	Cube LUT	Cube LUT
+	Export LUT	匯出 LUT
+	Export this LUT as a CLF, cube or 3DL file	將此 LUT 匯出為 CLF、cube 或 3DL 檔案
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	依 SMPTE ST 2095-1 產生的帶限粉紅雜訊，約 −21.5 dBFS RMS，寫入為 24 位元 WAV 檔案。
+	H.266 (VVC)	H.266 (VVC)

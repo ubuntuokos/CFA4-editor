@@ -6310,3 +6310,60 @@ export.summary	Low	తక్కువ
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} త్రిభుజాలు, మార్గం {route}
 	{n} plans	{n} ప్రణాళికలు
 	Silence	నిశ్శబ్దం
+	A note stays inside one section.	గమనిక ఒకే విభాగంలో ఉంటుంది.
+	Acceptance change	అంగీకార ప్రమాణాల మార్పు
+	Accepted	అంగీకరించబడింది
+	Add note on selection	ఎంపికకు గమనిక జోడించండి
+	Annotations	వ్యాఖ్యానాలు
+	Blocking issue	అడ్డుకునే సమస్య
+	Comment {n}: {body}	వ్యాఖ్య {n}: {body}
+	Compare versions	సంస్కరణలను పోల్చండి
+	Compare with this version	ఈ సంస్కరణతో పోల్చండి
+	Decision	నిర్ణయం
+	Deferred	వాయిదా వేయబడింది
+	Dependency	ఆధారపడటం
+	Missing requirement	లోపించిన అవసరం
+	New version: {place}	కొత్త సంస్కరణ: {place}
+	Place on selection	ఎంపికపై ఉంచండి
+	Question	ప్రశ్న
+	Resolve	పరిష్కరించండి
+	Risk	ప్రమాదం
+	Save comment	వ్యాఖ్యను సేవ్ చేయండి
+	Scope violation	పరిధి ఉల్లంఘన
+	Select some text first.	ముందుగా వచనాన్ని ఎంచుకోండి.
+	The scope changed: {fields}	పరిధి మారింది: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	ఎంపిక గమనికను మోయగల వచనంలో లేదు (పట్టికలు, ఉల్లేఖనాలు కాదు).
+	The selection is too long for a note.	ఎంపిక గమనికకు చాలా పొడవుగా ఉంది.
+	The two versions have the same content.	రెండు సంస్కరణల్లో ఒకే విషయం ఉంది.
+	Version {n}: {title}	సంస్కరణ {n}: {title}
+	Withdraw	ఉపసంహరించండి
+	Write a comment first.	ముందుగా వ్యాఖ్య రాయండి.
+	You	మీరు
+	Your comment on the selected text	ఎంచుకున్న వచనంపై మీ వ్యాఖ్య
+	added	జోడించబడింది
+	answered by the agent	ఏజెంట్ సమాధానం ఇచ్చారు
+	carried here	ఇక్కడికి తీసుకురాబడింది
+	changed	మార్చబడింది
+	here	ఇక్కడ
+	moved	తరలించబడింది
+	needs a new place	కొత్త స్థానం కావాలి
+	no longer provided	ఇకపై ఇవ్వబడలేదు
+	now provided	ఇప్పుడు ఇవ్వబడింది
+	open	తెరిచి ఉంది
+	placed by you	మీరు ఉంచారు
+	removed	తొలగించబడింది
+	resolved	పరిష్కరించబడింది
+	text not found	వచనం కనుగొనబడలేదు
+	too large for a word comparison	పదాల వారీ పోలికకు చాలా పెద్దది
+	withdrawn	ఉపసంహరించబడింది
+	3DL LUT	3DL LUT
+	Calibration Noise	Calibration Noise
+	Calibration noise written to {path}.	Calibration noise written to {path}.
+	Common LUT Format	Common LUT Format
+	Create Calibration Noise	Create Calibration Noise
+	Create Calibration Noise…	Create Calibration Noise…
+	Cube LUT	Cube LUT
+	Export LUT	Export LUT
+	Export this LUT as a CLF, cube or 3DL file	Export this LUT as a CLF, cube or 3DL file
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.
+	H.266 (VVC)	H.266 (VVC)

@@ -159,6 +159,8 @@ proxies (`media.createProxies`, `media.attachProxies`, `media.findCameraProxies`
 
 **Sound effects** (F7, `crates/engine/src/sfx.rs`; the format is `cfa4-sfx`, see `crates/sfx/README.md`): no sound ships with CFA4. A catalogue is a folder with an `sfx.json` (`schema_version` 1, `name`, `entries: [{id, name, tags, file, sha256, license: {spdx, source, attribution?}}]`) and the sound files it lists. `sfx.loadDir {path}` replaces the catalogue (no symbolic link; an entry whose file is missing, outside the folder, a symbolic link or does not match its `sha256`, whose licence is not on the open list, or whose licence asks for a credit (MIT, Apache-2.0, BSD-3-Clause, CC-BY-4.0) and has no `attribution`, is rejected with the reason and the rest loads; a failed load keeps the old catalogue) → `{name, sounds, rejected: [{id, reason}]}`. `sfx.search {query?, tag?, limit?}` → `{sounds: [{id, name, tags, license}], total}`. `sfx.get {sfx}` → the row plus `sha256` and `file`. `sfx.place {sfx, time|frame|seconds?, audioTrack?}` checks the hash again, imports the file, records `sfx.id`, `sfx.license`, `sfx.source` and `sfx.attribution` on the project item and places it on an audio track, one undo step → `{sfx, item, clips, license}`. `sfx.attribution` → `{sounds: [{sfx, license, source, attribution}], credits: [str]}` for the sounds in the project.
 
+**Calibration noise**: `qc.generateCalibrationNoise {path.wav, rate?=48000|96000, channels?=2 (1–64), seconds?=20 (>0, ≤600), overwrite?=false}` writes the SMPTE ST 2095-1 band-limited pink noise (about -21.5 dBFS RMS, the same on every channel) as a 24-bit PCM WAV file (WAVE_FORMAT_EXTENSIBLE above two channels); the length is rounded up to whole generator periods. The file may not exceed 256 MiB; an existing file needs `overwrite`. The project is not changed and nothing is imported.
+
 **Contact sheet**: `qc.contactSheet {sequence?|item?, frames?=12 (1–64), columns?=4 (1–16), thumb?=160 (16–640 px), path?}` writes a PNG contact sheet of `frames` evenly spaced frames (the middle of each equal part) of the sequence (default: the active one) or a clip item, drawn by the same code as the QC report sheet. `path` must end in `.png`; the default is `<name>.ContactSheet.png` next to the saved project. Changes nothing in the project. Returns `{path, width, height, columns, frames: [{frame, time}]}`.
 
 **Import the render**: `export.queue.add … "import": true` (default `false`) adds the finished output file to the Project panel (`file.import`) when its queue item is done. Only a single file is imported; a folder output (image sequence, DCP, IMF) or a missing file is left alone and a toast says so. A failed import never changes the item's render state. The queue list shows `import` and the project item ids in `imported`.
@@ -315,3 +317,20 @@ project, built from the project model and changing nothing. Findings carry `sect
 `unknownEffect`, `pastMediaEnd`, `unusedMedia`) and `performance` (`noProxy` for 4K media without a proxy,
 `heavyClip`). The result also has `counts` per kind, per-sequence `sequences` statistics and `ok`, which is false
 when media is missing or the integrity section finds damage (unused media is advice only).
+
+## Capture devices (`io.*`)
+
+`PROTOCOL` stays 1. These methods on `cfa4-cli serve` (`apps/cfa4-cli/src/serve_io.rs`, CFA4-DECKLINK-001
+F1a.9) drive the capture HAL of `cfa4-capture`. Until the vendor providers arrive (F1b) the only
+provider is the mock device `mock0`. `device` is the persistent device name; every parameter is
+checked, and a wrong one is an error reply.
+
+| Method | Params | Result |
+|---|---|---|
+| `io.providers` | `{}` | `[{kind, available}]` |
+| `io.devices.list` | `{}` | `{devices: [DeviceInfo], events: [DeviceEvent]}` |
+| `io.device.status` | `{device}` | `{device, open, started, stats?}` |
+| `io.input.open` | `{device, format?}` | `{open: true}`; `format` defaults to `yuv10V210` |
+| `io.input.close` | `{device}` | `{open: false}` |
+| `io.capture.start` | `{device, pull?}` | `{started, pulled, firstSeq, lastSeq, stats}`; `pull` (0 to 10 000) takes that many frames at once |
+| `io.capture.stop` | `{device}` | `{started: false, stats}` |

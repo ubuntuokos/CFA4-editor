@@ -6350,3 +6350,60 @@ export.summary	Low	დაბალი
 	Tip	რჩევა
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} სამკუთხედი, მარშრუტი {route}
 	{n} plans	{n} გეგმა
+	A note stays inside one section.	შენიშვნა რჩება ერთი განყოფილების ფარგლებში.
+	Acceptance change	მიღების კრიტერიუმების ცვლილება
+	Accepted	მიღებულია
+	Add note on selection	შენიშვნის დამატება მონიშნულზე
+	Annotations	შენიშვნები
+	Blocking issue	დამბლოკავი პრობლემა
+	Comment {n}: {body}	კომენტარი {n}: {body}
+	Compare versions	ვერსიების შედარება
+	Compare with this version	შედარება ამ ვერსიასთან
+	Decision	გადაწყვეტილება
+	Deferred	გადადებულია
+	Dependency	დამოკიდებულება
+	Missing requirement	აკლია მოთხოვნა
+	New version: {place}	ახალი ვერსია: {place}
+	Place on selection	მონიშნულზე განთავსება
+	Question	კითხვა
+	Resolve	გადაწყვეტა
+	Risk	რისკი
+	Save comment	კომენტარის შენახვა
+	Scope violation	მოცულობის დარღვევა
+	Select some text first.	ჯერ მონიშნეთ ტექსტი.
+	The scope changed: {fields}	მოცულობა შეიცვალა: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	მონიშნული არ არის ტექსტში, რომელსაც შენიშვნა შეიძლება ჰქონდეს (ცხრილები და ციტატები არ შეიძლება).
+	The selection is too long for a note.	მონიშნული შენიშვნისთვის ძალიან გრძელია.
+	The two versions have the same content.	ორივე ვერსიას ერთი და იგივე შინაარსი აქვს.
+	Version {n}: {title}	ვერსია {n}: {title}
+	Withdraw	გამოხმობა
+	Write a comment first.	ჯერ დაწერეთ კომენტარი.
+	You	თქვენ
+	Your comment on the selected text	თქვენი კომენტარი მონიშნულ ტექსტზე
+	added	დამატებულია
+	answered by the agent	აგენტმა უპასუხა
+	carried here	აქ გადმოტანილია
+	changed	შეცვლილია
+	here	აქ
+	moved	გადატანილია
+	needs a new place	ახალი ადგილი სჭირდება
+	no longer provided	აღარ არის მითითებული
+	now provided	ახლა მითითებულია
+	open	ღია
+	placed by you	თქვენ მიერ განთავსებული
+	removed	წაშლილია
+	resolved	გადაწყვეტილია
+	text not found	ტექსტი ვერ მოიძებნა
+	too large for a word comparison	სიტყვა-სიტყვით შესადარებლად ძალიან დიდია
+	withdrawn	გამოხმობილია
+	3DL LUT	3DL LUT
+	Calibration Noise	კალიბრაციის ხმაური
+	Calibration noise written to {path}.	კალიბრაციის ხმაური ჩაწერილია: {path}.
+	Common LUT Format	საერთო LUT ფორმატი
+	Create Calibration Noise	კალიბრაციის ხმაურის შექმნა
+	Create Calibration Noise…	კალიბრაციის ხმაურის შექმნა…
+	Cube LUT	Cube LUT
+	Export LUT	LUT-ის ექსპორტი
+	Export this LUT as a CLF, cube or 3DL file	ამ LUT-ის ექსპორტი CLF, cube ან 3DL ფაილად
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1-ის მიხედვით ზოლშეზღუდული ვარდისფერი ხმაური, დაახლოებით −21,5 dBFS RMS, ჩაწერილი 24-ბიტიან WAV ფაილად.
+	H.266 (VVC)	H.266 (VVC)

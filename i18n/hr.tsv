@@ -6349,3 +6349,60 @@ export.summary	Low	niska
 	Tip	Savjet
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trokuta, putanja {route}
 	{n} plans	{n} planova
+	A note stays inside one section.	Bilješka ostaje unutar jednog odjeljka.
+	Acceptance change	Promjena kriterija prihvaćanja
+	Accepted	Prihvaćeno
+	Add note on selection	Dodaj bilješku na odabir
+	Annotations	Bilješke
+	Blocking issue	Blokirajući problem
+	Comment {n}: {body}	Komentar {n}: {body}
+	Compare versions	Usporedi verzije
+	Compare with this version	Usporedi s ovom verzijom
+	Decision	Odluka
+	Deferred	Odgođeno
+	Dependency	Ovisnost
+	Missing requirement	Nedostajući zahtjev
+	New version: {place}	Nova verzija: {place}
+	Place on selection	Postavi na odabir
+	Question	Pitanje
+	Resolve	Riješi
+	Risk	Rizik
+	Save comment	Spremi komentar
+	Scope violation	Kršenje opsega
+	Select some text first.	Najprije odaberite tekst.
+	The scope changed: {fields}	Opseg se promijenio: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Odabir nije u tekstu koji može nositi bilješku (tablice i citati ne mogu).
+	The selection is too long for a note.	Odabir je predug za bilješku.
+	The two versions have the same content.	Obje verzije imaju isti sadržaj.
+	Version {n}: {title}	Verzija {n}: {title}
+	Withdraw	Povuci
+	Write a comment first.	Najprije napišite komentar.
+	You	Vi
+	Your comment on the selected text	Vaš komentar na odabrani tekst
+	added	dodano
+	answered by the agent	odgovorio je agent
+	carried here	preneseno ovamo
+	changed	promijenjeno
+	here	ovdje
+	moved	premješteno
+	needs a new place	treba novo mjesto
+	no longer provided	više nije navedeno
+	now provided	sada je navedeno
+	open	otvorena
+	placed by you	postavili ste
+	removed	uklonjeno
+	resolved	riješena
+	text not found	tekst nije pronađen
+	too large for a word comparison	preveliko za usporedbu po riječima
+	withdrawn	povučena
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibracijski šum
+	Calibration noise written to {path}.	Kalibracijski šum zapisan u {path}.
+	Common LUT Format	Zajednički LUT format
+	Create Calibration Noise	Stvori kalibracijski šum
+	Create Calibration Noise…	Stvori kalibracijski šum…
+	Cube LUT	Cube LUT
+	Export LUT	Izvezi LUT
+	Export this LUT as a CLF, cube or 3DL file	Izvezi ovaj LUT kao CLF, cube ili 3DL datoteku
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ružičasti šum ograničenog pojasa prema SMPTE ST 2095-1, oko −21,5 dBFS RMS, zapisan kao 24-bitna WAV datoteka.
+	H.266 (VVC)	H.266 (VVC)

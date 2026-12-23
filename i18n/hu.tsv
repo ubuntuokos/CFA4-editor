@@ -6581,3 +6581,60 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Choose an output file other than the source.	Válasszon a forrástól eltérő kimeneti fájlt.
 	Swapped ({n} objects moved): {file}	Felcserélve ({n} objektum mozgott): {file}
 	Output file:	Kimeneti fájl:
+	Export this LUT as a CLF, cube or 3DL file	A LUT exportálása CLF-, cube- vagy 3DL-fájlba
+	Common LUT Format	Common LUT Format (CLF)
+	Cube LUT	Cube LUT
+	3DL LUT	3DL LUT
+	Export LUT	LUT exportálása
+	A note stays inside one section.	A jegyzet egy szakaszon belül marad.
+	Acceptance change	Átvételi feltétel módosítása
+	Accepted	Elfogadva
+	Add note on selection	Jegyzet a kijelölésre
+	Annotations	Jegyzetek
+	Blocking issue	Blokkoló probléma
+	Comment {n}: {body}	{n}. megjegyzés: {body}
+	Compare versions	Verziók összehasonlítása
+	Compare with this version	Összehasonlítás ezzel a verzióval
+	Decision	Döntés
+	Deferred	Elhalasztva
+	Dependency	Függőség
+	Missing requirement	Hiányzó követelmény
+	New version: {place}	Új verzió: {place}
+	Place on selection	Elhelyezés a kijelölésen
+	Question	Kérdés
+	Resolve	Lezárás
+	Risk	Kockázat
+	Save comment	Megjegyzés mentése
+	Scope violation	Hatókör megsértése
+	Select some text first.	Előbb jelölj ki szöveget.
+	The scope changed: {fields}	A hatókör megváltozott: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	A kijelölés nem olyan szövegben van, amely jegyzetet hordozhat (táblázat és idézet nem lehet).
+	The selection is too long for a note.	A kijelölés túl hosszú egy jegyzethez.
+	The two versions have the same content.	A két verzió tartalma azonos.
+	Version {n}: {title}	{n}. verzió: {title}
+	Withdraw	Visszavonás
+	Write a comment first.	Előbb írj megjegyzést.
+	You	Te
+	Your comment on the selected text	Megjegyzésed a kijelölt szöveghez
+	added	hozzáadva
+	answered by the agent	az ügynök válaszolt
+	carried here	ide átvéve
+	changed	módosítva
+	here	itt
+	moved	áthelyezve
+	needs a new place	új helyet kér
+	no longer provided	már nincs megadva
+	now provided	most meg van adva
+	open	nyitott
+	placed by you	általad elhelyezve
+	removed	eltávolítva
+	resolved	lezárva
+	text not found	a szöveg nem található
+	too large for a word comparison	túl nagy a szó szintű összehasonlításhoz
+	withdrawn	visszavonva
+	Create Calibration Noise…	Kalibrációs zaj létrehozása…
+	Create Calibration Noise	Kalibrációs zaj létrehozása
+	Calibration Noise	Kalibrációs zaj
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 sávkorlátos rózsaszín zaj, kb. -21,5 dBFS RMS, 24 bites WAV-fájlba írva.
+	Calibration noise written to {path}.	A kalibrációs zaj kiírva: {path}.
+	H.266 (VVC)	H.266 (VVC)

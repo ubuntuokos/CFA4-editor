@@ -6330,3 +6330,60 @@
 	Tip	Совет
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} треугольников, маршрут {route}
 	{n} plans	{n} планов
+	A note stays inside one section.	Заметка остаётся внутри одного раздела.
+	Acceptance change	Изменение критериев приёмки
+	Accepted	Принято
+	Add note on selection	Добавить заметку к выделению
+	Annotations	Заметки
+	Blocking issue	Блокирующая проблема
+	Comment {n}: {body}	Комментарий {n}: {body}
+	Compare versions	Сравнить версии
+	Compare with this version	Сравнить с этой версией
+	Decision	Решение
+	Deferred	Отложено
+	Dependency	Зависимость
+	Missing requirement	Недостающее требование
+	New version: {place}	Новая версия: {place}
+	Place on selection	Поместить на выделение
+	Question	Вопрос
+	Resolve	Закрыть
+	Risk	Риск
+	Save comment	Сохранить комментарий
+	Scope violation	Нарушение объёма
+	Select some text first.	Сначала выделите текст.
+	The scope changed: {fields}	Объём изменился: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Выделение не в тексте, который может нести заметку (таблицы и цитаты не могут).
+	The selection is too long for a note.	Выделение слишком длинное для заметки.
+	The two versions have the same content.	Обе версии имеют одинаковое содержимое.
+	Version {n}: {title}	Версия {n}: {title}
+	Withdraw	Отозвать
+	Write a comment first.	Сначала напишите комментарий.
+	You	Вы
+	Your comment on the selected text	Ваш комментарий к выделенному тексту
+	added	добавлено
+	answered by the agent	ответил агент
+	carried here	перенесено сюда
+	changed	изменено
+	here	здесь
+	moved	перемещено
+	needs a new place	нужно новое место
+	no longer provided	больше не указано
+	now provided	теперь указано
+	open	открыта
+	placed by you	помещена вами
+	removed	удалено
+	resolved	закрыта
+	text not found	текст не найден
+	too large for a word comparison	слишком большой для пословного сравнения
+	withdrawn	отозвана
+	3DL LUT	3DL LUT
+	Calibration Noise	Калибровочный шум
+	Calibration noise written to {path}.	Калибровочный шум записан в {path}.
+	Common LUT Format	Общий формат LUT
+	Create Calibration Noise	Создать калибровочный шум
+	Create Calibration Noise…	Создать калибровочный шум…
+	Cube LUT	Cube LUT
+	Export LUT	Экспорт LUT
+	Export this LUT as a CLF, cube or 3DL file	Экспортировать этот LUT как файл CLF, cube или 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Розовый шум с ограниченной полосой по SMPTE ST 2095-1, около −21,5 dBFS RMS, записанный как 24-битный файл WAV.
+	H.266 (VVC)	H.266 (VVC)

@@ -6349,3 +6349,60 @@ export.summary	Low	χαμηλή
 	Tip	Συμβουλή
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} τρίγωνα, διαδρομή {route}
 	{n} plans	{n} σχέδια
+	A note stays inside one section.	Μια σημείωση μένει μέσα σε μία ενότητα.
+	Acceptance change	Αλλαγή κριτηρίων αποδοχής
+	Accepted	Αποδεκτό
+	Add note on selection	Προσθήκη σημείωσης στην επιλογή
+	Annotations	Σημειώσεις
+	Blocking issue	Πρόβλημα που μπλοκάρει
+	Comment {n}: {body}	Σχόλιο {n}: {body}
+	Compare versions	Σύγκριση εκδόσεων
+	Compare with this version	Σύγκριση με αυτήν την έκδοση
+	Decision	Απόφαση
+	Deferred	Αναβλήθηκε
+	Dependency	Εξάρτηση
+	Missing requirement	Απαίτηση που λείπει
+	New version: {place}	Νέα έκδοση: {place}
+	Place on selection	Τοποθέτηση στην επιλογή
+	Question	Ερώτηση
+	Resolve	Επίλυση
+	Risk	Κίνδυνος
+	Save comment	Αποθήκευση σχολίου
+	Scope violation	Παραβίαση του πεδίου
+	Select some text first.	Επιλέξτε πρώτα κείμενο.
+	The scope changed: {fields}	Το πεδίο άλλαξε: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Η επιλογή δεν είναι σε κείμενο που μπορεί να φέρει σημείωση (πίνακες και παραθέσεις όχι).
+	The selection is too long for a note.	Η επιλογή είναι πολύ μεγάλη για σημείωση.
+	The two versions have the same content.	Οι δύο εκδόσεις έχουν το ίδιο περιεχόμενο.
+	Version {n}: {title}	Έκδοση {n}: {title}
+	Withdraw	Ανάκληση
+	Write a comment first.	Γράψτε πρώτα ένα σχόλιο.
+	You	Εσείς
+	Your comment on the selected text	Το σχόλιό σας για το επιλεγμένο κείμενο
+	added	προστέθηκε
+	answered by the agent	απάντησε ο πράκτορας
+	carried here	μεταφέρθηκε εδώ
+	changed	άλλαξε
+	here	εδώ
+	moved	μετακινήθηκε
+	needs a new place	χρειάζεται νέα θέση
+	no longer provided	δεν δίνεται πια
+	now provided	δίνεται τώρα
+	open	ανοιχτή
+	placed by you	τοποθετήθηκε από εσάς
+	removed	αφαιρέθηκε
+	resolved	επιλύθηκε
+	text not found	το κείμενο δεν βρέθηκε
+	too large for a word comparison	πολύ μεγάλο για σύγκριση ανά λέξη
+	withdrawn	ανακλήθηκε
+	3DL LUT	3DL LUT
+	Calibration Noise	Θόρυβος βαθμονόμησης
+	Calibration noise written to {path}.	Ο θόρυβος βαθμονόμησης γράφτηκε στο {path}.
+	Common LUT Format	Κοινή μορφή LUT
+	Create Calibration Noise	Δημιουργία θορύβου βαθμονόμησης
+	Create Calibration Noise…	Δημιουργία θορύβου βαθμονόμησης…
+	Cube LUT	Cube LUT
+	Export LUT	Εξαγωγή LUT
+	Export this LUT as a CLF, cube or 3DL file	Εξαγωγή αυτού του LUT ως αρχείο CLF, cube ή 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ροζ θόρυβος περιορισμένου εύρους ζώνης κατά SMPTE ST 2095-1, περίπου −21,5 dBFS RMS, γραμμένος ως αρχείο WAV 24 bit.
+	H.266 (VVC)	H.266 (VVC)

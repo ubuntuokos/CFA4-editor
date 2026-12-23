@@ -10,6 +10,7 @@
 //!   STYLE/REGION/NOTE blocks are kept. [D-Cinema subtitles](dcst) (SMPTE ST 428-7, DCP) are read
 //!   only. [SMPTE-TT](smpte_tt) (SMPTE ST 2052-1: `smpte:image` PNG captions, `smpte:data`
 //!   tunnels, `smpte:information`) reads and writes on top of the TTML text cues.
+//!   [USF](usf) (Matroska `S_TEXT/USF`, `.usf`) is read only, as a whole file or block by block.
 //! - **Time:** cue times are exact [`Tick`]s. SRT/VTT milliseconds and SCC 29.97 fps timecodes
 //!   (drop-frame or not) convert exactly; [`Document::snap_to_frames`] snaps to a sequence's frames.
 //! - **Model:** [`track_from_document`] / [`document_from_track`] convert to and from the project's
@@ -30,6 +31,7 @@ pub mod smpte_tt;
 pub mod srt;
 pub mod stl;
 pub mod ttml;
+pub mod usf;
 pub mod vtt;
 
 use cfa4_project::{Caption, CaptionFormat, CaptionTrack, ClipId, TrackId};

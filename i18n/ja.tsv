@@ -6356,3 +6356,60 @@
 	Tip	ヒント
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} 三角形、ルート {route}
 	{n} plans	{n} 件の計画
+	A note stays inside one section.	メモは1つのセクション内に収まります。
+	Acceptance change	受け入れ条件の変更
+	Accepted	承認済み
+	Add note on selection	選択範囲にメモを追加
+	Annotations	注釈
+	Blocking issue	ブロッカー
+	Comment {n}: {body}	コメント {n}: {body}
+	Compare versions	バージョンを比較
+	Compare with this version	このバージョンと比較
+	Decision	決定
+	Deferred	保留
+	Dependency	依存関係
+	Missing requirement	不足している要件
+	New version: {place}	新しいバージョン: {place}
+	Place on selection	選択範囲に配置
+	Question	質問
+	Resolve	解決
+	Risk	リスク
+	Save comment	コメントを保存
+	Scope violation	範囲の逸脱
+	Select some text first.	先にテキストを選択してください。
+	The scope changed: {fields}	範囲が変わりました: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	選択範囲はメモを付けられないテキスト内にあります(表と引用は不可)。
+	The selection is too long for a note.	選択範囲がメモには長すぎます。
+	The two versions have the same content.	2つのバージョンの内容は同じです。
+	Version {n}: {title}	バージョン {n}: {title}
+	Withdraw	取り下げ
+	Write a comment first.	先にコメントを書いてください。
+	You	あなた
+	Your comment on the selected text	選択したテキストへのあなたのコメント
+	added	追加
+	answered by the agent	エージェントが回答済み
+	carried here	ここへ引き継ぎ
+	changed	変更
+	here	ここ
+	moved	移動
+	needs a new place	新しい位置が必要
+	no longer provided	提供されなくなった
+	now provided	提供されるようになった
+	open	未解決
+	placed by you	あなたが配置
+	removed	削除
+	resolved	解決済み
+	text not found	テキストが見つかりません
+	too large for a word comparison	単語単位の比較には大きすぎます
+	withdrawn	取り下げ済み
+	3DL LUT	3DL LUT
+	Calibration Noise	キャリブレーションノイズ
+	Calibration noise written to {path}.	キャリブレーションノイズを {path} に書き出しました。
+	Common LUT Format	共通 LUT フォーマット
+	Create Calibration Noise	キャリブレーションノイズを作成
+	Create Calibration Noise…	キャリブレーションノイズを作成…
+	Cube LUT	Cube LUT
+	Export LUT	LUT を書き出し
+	Export this LUT as a CLF, cube or 3DL file	この LUT を CLF、cube、または 3DL ファイルとして書き出します
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 に基づく帯域制限ピンクノイズ（約 −21.5 dBFS RMS）を 24 ビット WAV ファイルとして書き出します。
+	H.266 (VVC)	H.266 (VVC)
