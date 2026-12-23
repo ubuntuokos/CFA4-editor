@@ -17,7 +17,9 @@ name: CFA4 four-format build on a hosted Ubuntu 26.04 runner (no publication)
 #     scripts/release/fetch-flatpak-sources.sh), since flatpak-builder runs with --disable-download;
 #   - the PySide6 6.12.1 wheels pinned in requirements/linux-amd64.txt (pip download; their
 #     SHA-256 is checked against the pins when packaging/linux/stage-pyside6.py stages them);
-#   - CFA4's FFmpeg (packaging/ffmpeg-version.env) prebuilt by cfa4-ffmpeg-prebuilt.yml (scripts/dev/fetch-ffmpeg.sh).
+#   - CFA4's FFmpeg (packaging/ffmpeg-version.env) prebuilt by cfa4-ffmpeg-prebuilt.yml (scripts/dev/fetch-ffmpeg.sh);
+#   - the pinned DCP-o-matic 2.18.51 the .deb carries, built from its pinned commits by
+#     scripts/dev/build-dcpomatic.sh (cached; the cache is shared with dcpomatic.yml).
 #
 # RELEASE HOLD: no package leaves the runner. The job publishes only the SHA256SUMS and the F5
 # staged runtime report in the job summary; nothing is uploaded, released or signed.
@@ -119,6 +121,29 @@ jobs:
           cargo --version
       - name: Install CFA4 FFmpeg (prebuilt, SHA-256 pinned; GPL-3 base build)
         run: bash scripts/dev/fetch-ffmpeg.sh
+      - name: Folder of the DCP-o-matic package build
+        run: |
+          sudo mkdir -p /opt/cfa4/dcpomatic-build
+          sudo chown "$(id -u):$(id -g)" /opt/cfa4/dcpomatic-build
+      - name: Restore the DCP-o-matic package build
+        id: package_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/cfa4/dcpomatic-build
+          key: cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}
+          restore-keys: |
+            cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}-partial-
+      - name: Build (or verify cached) DCP-o-matic 2.18.51 for /usr/lib/cfa4/dcpomatic (the .deb)
+        id: package_build
+        run: DCPOM_DIR=/opt/cfa4/dcpomatic-build DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic bash scripts/dev/build-dcpomatic.sh
+      # Saved even when the build failed (a partial one under its own key): the sources already
+      # fetched are not downloaded again. An exact hit has nothing new to save.
+      - name: Save the DCP-o-matic package build
+        if: ${{ !cancelled() && steps.package_cache.outputs.cache-hit != 'true' && steps.package_build.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/cfa4/dcpomatic-build
+          key: cfa4-dcpomatic-package-2.18.51-ubuntu-26.04-${{ hashFiles('scripts/dev/build-dcpomatic.sh', 'packaging/ffmpeg-version.env') }}${{ steps.package_build.outcome != 'success' && format('-partial-{0}-{1}', github.run_id, github.run_attempt) || '' }}
       - name: Fill the PySide6 wheelhouse (pinned wheels; stage-pyside6.py checks their SHA-256)
         run: |
           python3 -m pip download --no-deps --only-binary=:all: --platform manylinux_2_34_x86_64 \

@@ -189,8 +189,14 @@ packages; `scripts/release/verify_cfa4_packages.py` (`verify_dcpomatic_source`) 
 component, this checkout's build and staging scripts, and a `BUILDINFO` naming exactly the pinned commits. A development build (without `DCPOM_RUNTIME_DIR`)
 is refused, because it would look for libdcp's data in its build folder.
 
+**In CI:** a clone is retried (`DCPOM_FETCH_TRIES`, default 5), since `git.carlh.net` is at times unreachable,
+and the cache is saved after a failed build too, so the next run fetches only what is missing. A pull request's
+cache is not visible to other pull requests: after `scripts/dev/build-dcpomatic.sh` changed on `main`, run
+`dcpomatic.yml` there once (workflow_dispatch) to fill the shared one. The job is not a required check, but its
+failure shows as a failure.
+
 **Package test:** `DCPOM_DIR=… packaging/linux/test-dcpomatic-install.sh` (CI: the last steps of
-`dcpomatic.yml`, with the build in its cache) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
+`dcpomatic.yml`, with the build in `/opt/cfa4/dcpomatic-build`, whose cache `cfa4-four-formats-hosted.yml` shares) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
 that every library resolves from there or from a `Depends` package, that no DCP-o-matic program is on `PATH` and
 there is no menu entry or man page, that `cfa4-cli`'s `dcpomatic.status` finds it with no setting, and that CFA4
 makes real DCPs with it (SMPTE and Interop, validated `full-integrity`; encrypted with a KDM, played after
