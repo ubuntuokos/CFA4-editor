@@ -404,7 +404,7 @@ pub(crate) fn parse_colour(d: &[u8]) -> Colour {
                 let mut inner = Children::new(e.data);
                 for x in inner.by_ref() {
                     let f = float(x.data);
-                    repeated |= x.truncated;
+                    repeated |= x.truncated || x.unknown_size;
                     let bit: u16 = match x.id {
                         PRIMARY_R_X => {
                             m.primaries[0].0 = f;
@@ -495,7 +495,7 @@ pub(crate) fn parse_video(d: &[u8]) -> VideoInfo {
             COLOUR => {
                 let mut c = parse_colour(e.data);
                 // a Colour cut short, or a second one that would replace the first, is not exact
-                c.lossy |= e.truncated || v.colour.is_some();
+                c.lossy |= e.truncated || e.unknown_size || v.colour.is_some();
                 v.colour = Some(c);
             }
             PROJECTION => {

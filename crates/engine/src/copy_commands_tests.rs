@@ -45,6 +45,12 @@ fn analyze_of_an_mp4_source_answers_for_the_selected_tracks() {
     assert_eq!(ts["allowed"], true);
     let e = s.execute("export.analyze", json!({"scope": "copy", "path": path, "tracks": [99]})).unwrap_err().to_string();
     assert!(e.contains("no track 99"), "{e}");
+    // an empty list names nothing to copy: refused up front, not planned as executable
+    let e = s.execute("export.analyze", json!({"scope": "copy", "path": path, "tracks": []})).unwrap();
+    assert_eq!(e["tracks"][0]["kind"], "video", "an empty list in analyze means every track");
+    let out = src.with_file_name("empty-tracks.mp4");
+    let e = s.execute("export.plan", copy(&src, &out, json!({"tracks": []}))).unwrap_err().to_string();
+    assert!(e.contains("names no track"), "{e}");
 }
 
 #[test]

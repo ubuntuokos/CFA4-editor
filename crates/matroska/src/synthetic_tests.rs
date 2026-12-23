@@ -462,6 +462,15 @@ fn a_colour_element_that_is_read_in_part_is_flagged() {
     assert!(!crate::meta::parse_colour(&[0xEC, 0x81, 0x00]).lossy);
     // an unknown size swallows the next element: MatrixCoefficients would read five bytes
     assert!(crate::meta::parse_colour(&[0x55, 0xB1, 0xFF, 0x02, 0x55, 0xB9, 0x81, 0x01]).lossy);
+    // an unknown-size mastering child after nine whole ones swallows the next element
+    let mut nine = Vec::new();
+    for id in [PRIMARY_R_X, PRIMARY_R_Y, PRIMARY_G_X, PRIMARY_G_Y, PRIMARY_B_X, PRIMARY_B_Y, WHITE_POINT_X, WHITE_POINT_Y, LUMINANCE_MAX] {
+        el_float(&mut nine, id, 1.0);
+    }
+    nine.extend_from_slice(&[0x55, 0xDA, 0xFF, 0x55, 0xD1, 0x81, 0x00]); // LuminanceMin, unknown size
+    let mut unk = Vec::new();
+    el(&mut unk, MASTERING_METADATA, &nine);
+    assert!(crate::meta::parse_colour(&unk).lossy);
     // an empty MatrixCoefficients means its schema default 2; an explicit zero stays zero
     assert_eq!(crate::meta::parse_colour(&[0x55, 0xB1, 0x80]).matrix_coefficients, Some(2));
     let mut zero = Vec::new();
@@ -484,6 +493,8 @@ fn a_colour_element_cut_short_or_repeated_in_a_video_is_flagged() {
     let mut cut = whole.clone();
     cut[2] += 1; // [id, id, size, ..]
     assert!(crate::meta::parse_video(&cut).colour.is_some_and(|c| c.lossy));
+    // a Colour of unknown size runs to the end of the Video: the reader cannot tell where it stops
+    assert!(crate::meta::parse_video(&[0x55, 0xB0, 0xFF, 0x55, 0xB9, 0x81, 0x01]).colour.is_some_and(|c| c.lossy));
     // a bad Colour first and a good one after must not hide the first
     let mut bad = Vec::new();
     el(&mut bad, COLOUR, &[0x55, 0xB9, 0x82, 0x01]);

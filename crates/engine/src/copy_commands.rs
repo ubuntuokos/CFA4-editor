@@ -173,6 +173,9 @@ fn copyable(f: &cfa4_isobmff::Mp4File) -> Vec<usize> {
 /// An explicit track list, checked the way the copy checks it: it exists, is video or audio, has
 /// samples, and is named once.
 fn check_tracks(f: &cfa4_isobmff::Mp4File, list: &[usize], cmd: &str) -> Result<()> {
+    if list.is_empty() {
+        return Err(bad(cmd, "`tracks` names no track; leave it out to copy every video and audio track"));
+    }
     for (n, &t) in list.iter().enumerate() {
         let Some(tr) = f.tracks.get(t) else { return Err(bad(cmd, format!("the source has no track {t}"))) };
         if !matches!(tr.kind, TrackKind::Video | TrackKind::Audio) {
