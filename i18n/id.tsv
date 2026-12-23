@@ -6580,3 +6580,53 @@
 	{count} sentences dubbed	{count} kalimat disulih
 	{count} too long: shorten them with Fit to Clip	{count} terlalu panjang: persingkat dengan Sesuaikan dengan klip
 	Transcribe the clip first: Captions ▸ Make Captions	Transkripsikan klip terlebih dahulu: Takarir ▸ Buat takarir
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paket memiliki satu peta aset yang terbaca (ASSETMAP.xml atau ASSETMAP)
+	The asset map is well-formed and complete	Peta aset berbentuk benar dan lengkap
+	Asset map ids are unique	ID pada peta aset unik
+	Every chunk path is relative and stays inside the package	Setiap jalur chunk bersifat relatif dan tetap di dalam paket
+	Every chunk file exists and is a regular file	Setiap berkas chunk ada dan merupakan berkas biasa
+	The asset map declares at least one packing list	Peta aset mendeklarasikan setidaknya satu daftar kemasan
+	Every packing list and composition playlist in the package folder is in the asset map	Setiap daftar kemasan dan daftar putar komposisi di folder paket ada di peta aset
+	Every packing list is well-formed and complete	Setiap daftar kemasan berbentuk benar dan lengkap
+	Every packing list asset is in the asset map	Setiap aset dalam daftar kemasan ada di peta aset
+	Every file has the size its packing list declares	Setiap berkas berukuran sesuai yang dinyatakan daftar kemasannya
+	Every file has the SHA-1 its packing list declares	Setiap berkas memiliki SHA-1 sesuai yang dinyatakan daftar kemasannya
+	Every composition playlist is well-formed and complete	Setiap daftar putar komposisi berbentuk benar dan lengkap
+	Every composition playlist is in a packing list	Setiap daftar putar komposisi ada di daftar kemasan
+	Every reel asset is in a packing list (or the package is a VF)	Setiap aset gulungan ada di daftar kemasan (atau paket adalah VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration muat dalam IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Aset sebuah gulungan memiliki durasi dan laju penyuntingan yang sama
+	Every document is of the profile's standard (SMPTE or Interop)	Setiap dokumen sesuai standar profil (SMPTE atau Interop)
+	Track files are valid MXF of the declared kind	Berkas trek adalah MXF valid dengan jenis yang dinyatakan
+	Picture codestreams follow the DCI JPEG 2000 profiles	Aliran kode gambar mengikuti profil DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Ukuran gambar, rasio aspek, dan laju bingkai sesuai format bioskop
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Berkas trek suara adalah PCM 24-bit 48/96 kHz dengan tata letak kanal yang valid
+	Loudness and peaks are measured and within the profile	Kenyaringan dan puncak telah diukur dan berada dalam profil
+	Immersive audio track files are valid IAB	Berkas trek audio imersif adalah IAB yang valid
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Berkas trek data tambahan (ST 429-14) adalah MXF dengan laju dan panjang aset gulungan; jenis data yang tidak dikenal dilaporkan, bukan digagalkan
+	Subtitle and caption documents and their fonts are valid	Dokumen subtitel dan teks keterangan beserta fontnya valid
+	The content title follows the ISDCF naming convention	Judul konten mengikuti konvensi penamaan ISDCF
+	Signatures of CPL and PKL verify	Tanda tangan CPL dan PKL terverifikasi
+	The signer certificate chain is valid	Rantai sertifikat penanda tangan valid
+	Composition markers are present and in range	Penanda komposisi ada dan dalam rentang
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Ukuran gambar, laju bingkai, dan 2D/3D termasuk salah satu format pada Tabel 1 RDD 52 (tanpa kontainer Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Setiap bingkai gambar memiliki penanda TLM (RDD 52, bagian 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Berkas trek suara disampel pada 48 kHz (RDD 52, bagian 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Komposisi mengikuti RDD 52 bagian 8.1 sampai 8.5 dan 8.7 (anotasi, titik masuk teks berwaktu, hash, penanda, tanda tangan)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Daftar kemasan mengikuti RDD 52 bagian 9 (anotasi, tanda tangan)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jika ada berkas trek komposisi yang dienkripsi, semuanya dienkripsi (RDD 52, bagian 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Komposisi memiliki CompositionMetadataAsset (RDD 52, bagian 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Berkas trek terenkripsi membawa kode integritas HMAC-SHA1 (RDD 52, bagian 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Komposisi tidak memiliki MainCaption atau ClosedSubtitle; trek subtitel dan teks keterangan sama di setiap gulungan (RDD 52, bagian 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Teks berwaktu mengikuti RDD 52 bagian 7.2 dan 10.4 dan, untuk teks keterangan, ISDCF Doc 9 (bahasa, waktu mulai, panjang tampil, tanpa gambar, pemudaran, atau tumpang tindih)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Berkas trek suara memiliki Channel Configuration 4, label MCA tanpa grup dari grup medan suara, tanpa label pada kanal 9, 10, dan 16, dan tata letak yang sama di setiap gulungan (RDD 52, bagian 10.3)
+	Reference engine messages outside the catalogue rules	Pesan mesin referensi di luar aturan katalog
+	Quick Scan	Pemindaian cepat
+	Full Integrity	Integritas penuh
+	SMPTE Cinema	Bioskop SMPTE
+	Interop Cinema	Bioskop Interop
+	Subtitle & Accessibility	Subtitel dan aksesibilitas
+	Audio Quality	Kualitas audio
+	Delivery Preflight	Pemeriksaan sebelum pengiriman
+	The details of a finding are shown in English.	Rincian sebuah temuan ditampilkan dalam bahasa Inggris.

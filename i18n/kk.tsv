@@ -6574,3 +6574,53 @@ export.summary	Low	төмен
 	{count} sentences dubbed	{count} сөйлем дубляждалды
 	{count} too long: shorten them with Fit to Clip	{count} тым ұзын: оларды «Клипке сәйкестендіру» арқылы қысқартыңыз
 	Transcribe the clip first: Captions ▸ Make Captions	Алдымен клипті транскрипциялаңыз: Субтитрлер ▸ Субтитрлер жасау
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Пакетте бір оқуға болатын ресурстар картасы бар (ASSETMAP.xml немесе ASSETMAP)
+	The asset map is well-formed and complete	Ресурстар картасы дұрыс құрылған және толық
+	Asset map ids are unique	Ресурстар картасындағы идентификаторлар бірегей
+	Every chunk path is relative and stays inside the package	Әрбір chunk жолы салыстырмалы және пакет ішінде қалады
+	Every chunk file exists and is a regular file	Әрбір chunk файлы бар және қарапайым файл
+	The asset map declares at least one packing list	Ресурстар картасы кемінде бір орау тізімін жариялайды
+	Every packing list and composition playlist in the package folder is in the asset map	Пакет қалтасындағы әрбір орау тізімі мен композиция ойнату тізімі ресурстар картасында бар
+	Every packing list is well-formed and complete	Әрбір орау тізімі дұрыс құрылған және толық
+	Every packing list asset is in the asset map	Орау тізіміндегі әрбір ресурс ресурстар картасында бар
+	Every file has the size its packing list declares	Әрбір файлдың өлшемі оның орау тізімінде жарияланған өлшемге сәйкес
+	Every file has the SHA-1 its packing list declares	Әрбір файлдың SHA-1 мәні оның орау тізімінде жарияланған мәнге сәйкес
+	Every composition playlist is well-formed and complete	Әрбір композиция ойнату тізімі дұрыс құрылған және толық
+	Every composition playlist is in a packing list	Әрбір композиция ойнату тізімі орау тізімінде бар
+	Every reel asset is in a packing list (or the package is a VF)	Әрбір орам ресурсы орау тізімінде бар (немесе пакет VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration IntrinsicDuration ішіне сыяды
+	The assets of a reel have the same duration and edit rate	Орам ресурстарының ұзақтығы мен монтаж жиілігі бірдей
+	Every document is of the profile's standard (SMPTE or Interop)	Әрбір құжат профиль стандартына сәйкес (SMPTE немесе Interop)
+	Track files are valid MXF of the declared kind	Тректер файлдары жарияланған түрдегі жарамды MXF
+	Picture codestreams follow the DCI JPEG 2000 profiles	Кескін код ағындары DCI JPEG 2000 профильдеріне сәйкес
+	Picture size, aspect ratio and frame rate are of a cinema format	Кескін өлшемі, қабырғалар қатынасы және кадр жиілігі кинотеатр пішімінде
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Дыбыс тректерінің файлдары — жарамды арна орналасуы бар 24 биттік 48/96 кГц PCM
+	Loudness and peaks are measured and within the profile	Қаттылық пен шыңдар өлшенген және профиль шегінде
+	Immersive audio track files are valid IAB	Иммерсивті дыбыс тректерінің файлдары жарамды IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Қосалқы деректер тректерінің файлдары (ST 429-14) — орам ресурсының жиілігі мен ұзындығы бар MXF; белгісіз деректер түрлері хабарланады, бірақ қате саналмайды
+	Subtitle and caption documents and their fonts are valid	Субтитр және жазу құжаттары мен олардың қаріптері жарамды
+	The content title follows the ISDCF naming convention	Мазмұн атауы ISDCF атау келісіміне сәйкес
+	Signatures of CPL and PKL verify	CPL және PKL қолтаңбалары расталады
+	The signer certificate chain is valid	Қол қоюшының сертификаттар тізбегі жарамды
+	Composition markers are present and in range	Композиция маркерлері бар және ауқымда
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Кескін өлшемі, кадр жиілігі және 2D/3D — RDD 52 1-кестесіндегі пішімдердің бірі (Full контейнерсіз)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Әрбір кескін кадрында TLM маркері бар (RDD 52, 10.2-бөлім)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Дыбыс тректерінің файлдары 48 кГц жиілігімен дискреттелген (RDD 52, 10.3-бөлім)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композиция RDD 52 стандартының 8.1–8.5 және 8.7 бөлімдеріне сәйкес (аннотация, уақытталған мәтіннің кіру нүктесі, хэштер, маркерлер, қолтаңба)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Орау тізімі RDD 52 стандартының 9-бөліміне сәйкес (аннотация, қолтаңба)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Композицияның кез келген трек файлы шифрланса, барлығы шифрланады (RDD 52, 10.1-бөлім)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композицияда CompositionMetadataAsset бар (RDD 52, 8.6.1-бөлім)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Шифрланған трек файлдарында HMAC-SHA1 тұтастық коды бар (RDD 52, 10.1-бөлім)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Композицияда MainCaption немесе ClosedSubtitle жоқ; субтитр және жабық жазу тректері әр орамда бірдей (RDD 52, 8.3-бөлім)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Уақытталған мәтін RDD 52 стандартының 7.2 және 10.4 бөлімдеріне, ал жабық жазулар үшін ISDCF Doc 9 құжатына сәйкес (тіл, басталу уақыты, көрсету ұзақтығы, кескіндерсіз, баяу өшусіз және қабаттасусыз)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Дыбыс тректерінің файлдарында Channel Configuration 4 бар, MCA белгілерінде дыбыс өрісі топтарының тобы жоқ, 9, 10 және 16 арналарда белгі жоқ және әр орамда орналасу бірдей (RDD 52, 10.3-бөлім)
+	Reference engine messages outside the catalogue rules	Каталог ережелерінен тыс анықтамалық қозғалтқыш хабарлары
+	Quick Scan	Жылдам сканерлеу
+	Full Integrity	Толық тұтастық
+	SMPTE Cinema	SMPTE кинотеатры
+	Interop Cinema	Interop кинотеатры
+	Subtitle & Accessibility	Субтитрлер және қолжетімділік
+	Audio Quality	Дыбыс сапасы
+	Delivery Preflight	Тапсырар алдындағы тексеру
+	The details of a finding are shown in English.	Тұжырымның егжей-тегжейі ағылшын тілінде көрсетіледі.

@@ -6572,3 +6572,53 @@ export.summary	Low	thấp
 	{count} sentences dubbed	Đã lồng tiếng {count} câu
 	{count} too long: shorten them with Fit to Clip	{count} quá dài: rút ngắn bằng “Khớp với clip”
 	Transcribe the clip first: Captions ▸ Make Captions	Hãy chép lời clip trước: Phụ đề ▸ Tạo phụ đề
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Gói có một bản đồ tài nguyên đọc được (ASSETMAP.xml hoặc ASSETMAP)
+	The asset map is well-formed and complete	Bản đồ tài nguyên đúng cấu trúc và đầy đủ
+	Asset map ids are unique	Các mã định danh trong bản đồ tài nguyên là duy nhất
+	Every chunk path is relative and stays inside the package	Mọi đường dẫn chunk là tương đối và nằm trong gói
+	Every chunk file exists and is a regular file	Mọi tệp chunk tồn tại và là tệp thông thường
+	The asset map declares at least one packing list	Bản đồ tài nguyên khai báo ít nhất một danh sách đóng gói
+	Every packing list and composition playlist in the package folder is in the asset map	Mọi danh sách đóng gói và danh sách phát bố cục trong thư mục gói đều có trong bản đồ tài nguyên
+	Every packing list is well-formed and complete	Mọi danh sách đóng gói đúng cấu trúc và đầy đủ
+	Every packing list asset is in the asset map	Mọi tài nguyên trong danh sách đóng gói đều có trong bản đồ tài nguyên
+	Every file has the size its packing list declares	Mọi tệp có kích thước khớp với khai báo của danh sách đóng gói
+	Every file has the SHA-1 its packing list declares	Mọi tệp có SHA-1 khớp với khai báo của danh sách đóng gói
+	Every composition playlist is well-formed and complete	Mọi danh sách phát bố cục đúng cấu trúc và đầy đủ
+	Every composition playlist is in a packing list	Mọi danh sách phát bố cục nằm trong một danh sách đóng gói
+	Every reel asset is in a packing list (or the package is a VF)	Mọi tài nguyên cuộn nằm trong một danh sách đóng gói (hoặc gói là VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration nằm gọn trong IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Các tài nguyên của một cuộn có cùng thời lượng và tốc độ dựng
+	Every document is of the profile's standard (SMPTE or Interop)	Mọi tài liệu theo chuẩn của hồ sơ (SMPTE hoặc Interop)
+	Track files are valid MXF of the declared kind	Các tệp track là MXF hợp lệ đúng loại đã khai báo
+	Picture codestreams follow the DCI JPEG 2000 profiles	Các luồng mã hình ảnh tuân theo hồ sơ JPEG 2000 của DCI
+	Picture size, aspect ratio and frame rate are of a cinema format	Kích thước hình, tỷ lệ khung hình và tốc độ khung hình là của một định dạng rạp chiếu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Các tệp track âm thanh là PCM 24 bit 48/96 kHz với bố trí kênh hợp lệ
+	Loudness and peaks are measured and within the profile	Độ ồn và đỉnh đã được đo và nằm trong hồ sơ
+	Immersive audio track files are valid IAB	Các tệp track âm thanh sống động là IAB hợp lệ
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Các tệp track dữ liệu phụ (ST 429-14) là MXF có tốc độ và độ dài của tài nguyên cuộn; loại dữ liệu lạ được báo cáo chứ không bị coi là lỗi
+	Subtitle and caption documents and their fonts are valid	Các tài liệu phụ đề và chú thích cùng phông chữ của chúng hợp lệ
+	The content title follows the ISDCF naming convention	Tiêu đề nội dung tuân theo quy ước đặt tên ISDCF
+	Signatures of CPL and PKL verify	Chữ ký của CPL và PKL được xác minh
+	The signer certificate chain is valid	Chuỗi chứng chỉ của người ký hợp lệ
+	Composition markers are present and in range	Các dấu mốc của bố cục có mặt và nằm trong phạm vi
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Kích thước hình, tốc độ khung hình và 2D/3D là một trong các định dạng của Bảng 1 RDD 52 (không có vùng chứa Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Mọi khung hình có dấu TLM (RDD 52, mục 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Các tệp track âm thanh được lấy mẫu ở 48 kHz (RDD 52, mục 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Bố cục tuân theo RDD 52 mục 8.1 đến 8.5 và 8.7 (chú thích, điểm vào văn bản có thời gian, băm, dấu mốc, chữ ký)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Danh sách đóng gói tuân theo RDD 52 mục 9 (chú thích, chữ ký)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Nếu bất kỳ tệp track nào của một bố cục được mã hóa thì tất cả đều được mã hóa (RDD 52, mục 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Bố cục có một CompositionMetadataAsset (RDD 52, mục 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Các tệp track được mã hóa mang mã toàn vẹn HMAC-SHA1 (RDD 52, mục 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Bố cục không có MainCaption hoặc ClosedSubtitle; các track phụ đề và chú thích cho người khiếm thính giống nhau trên mọi cuộn (RDD 52, mục 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Văn bản có thời gian tuân theo RDD 52 mục 7.2 và 10.4 và, với chú thích cho người khiếm thính, ISDCF Doc 9 (ngôn ngữ, thời điểm bắt đầu, độ dài hiển thị, không hình ảnh, hiệu ứng mờ hay chồng lấn)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Các tệp track âm thanh có Channel Configuration 4, nhãn MCA không có nhóm của các nhóm trường âm, không có nhãn ở kênh 9, 10 và 16 và cùng bố trí trên mọi cuộn (RDD 52, mục 10.3)
+	Reference engine messages outside the catalogue rules	Thông báo của công cụ tham chiếu ngoài các quy tắc danh mục
+	Quick Scan	Quét nhanh
+	Full Integrity	Toàn vẹn đầy đủ
+	SMPTE Cinema	Rạp SMPTE
+	Interop Cinema	Rạp Interop
+	Subtitle & Accessibility	Phụ đề và khả năng tiếp cận
+	Audio Quality	Chất lượng âm thanh
+	Delivery Preflight	Kiểm tra trước khi bàn giao
+	The details of a finding are shown in English.	Chi tiết của một phát hiện được hiển thị bằng tiếng Anh.

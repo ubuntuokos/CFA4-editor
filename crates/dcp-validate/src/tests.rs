@@ -1298,3 +1298,32 @@ fn rdd52_profile_has_the_metadata_and_mic_rules() {
     let r = rdd52("rdd52-nomic", good_track_file(), vec![]);
     assert_eq!(statuses(&r, RDD52_MIC), [Status::Pass], "{:?}", outcome(&r));
 }
+
+/// The interface catalogues translate the English rule titles and profile names (DCP-28): every one
+/// must be a key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, (with the other `CFA4-DCP-VALIDATION-001*.keys` files), which the Python completeness gate
+/// then demands in all 32 full catalogues. A new or reworded rule title fails here until it is listed.
+#[test]
+fn every_rule_title_and_profile_name_is_a_required_translation_key() {
+    // every `CFA4-DCP-VALIDATION-001*.keys` file: a later work package of the project (DCP-29) lists
+    // the title of its own rule in a file of its own, so that the packages do not touch one file
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../i18n/required");
+    let mut text = String::new();
+    for entry in std::fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.starts_with("CFA4-DCP-VALIDATION-001") && name.ends_with(".keys") {
+            text.push_str(&std::fs::read_to_string(entry.path()).unwrap_or_default());
+            text.push('\n');
+        }
+    }
+    assert!(!text.trim().is_empty(), "no CFA4-DCP-VALIDATION-001*.keys file in {}", dir.display());
+    let keys: std::collections::HashSet<&str> = text.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    for rule in rules::RULES {
+        assert!(keys.contains(rule.title), "{}: the title {:?} is not in the required keys", rule.id, rule.title);
+    }
+    // `Security` is an existing interface word; the RDD 52 name is a standard's name that no language changes
+    let kept = ["Security", "SMPTE RDD 52 (Bv2.1)"];
+    for id in profile::BUILTIN {
+        let p = Profile::builtin(id).expect("a built-in profile");
+        assert!(kept.contains(&p.title.as_str()) || keys.contains(p.title.as_str()), "{id}: the name {:?} is not in the required keys", p.title);
+    }
+}

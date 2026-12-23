@@ -6574,3 +6574,53 @@ export.summary	Low	låg
 	{count} sentences dubbed	{count} meningar dubbade
 	{count} too long: shorten them with Fit to Clip	{count} för långa: korta dem med ”Anpassa till klipp”
 	Transcribe the clip first: Captions ▸ Make Captions	Transkribera klippet först: Undertexter ▸ Skapa undertexter
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketet har en läsbar tillgångskarta (ASSETMAP.xml eller ASSETMAP)
+	The asset map is well-formed and complete	Tillgångskartan är välformad och fullständig
+	Asset map ids are unique	ID:n i tillgångskartan är unika
+	Every chunk path is relative and stays inside the package	Varje chunk-sökväg är relativ och stannar inom paketet
+	Every chunk file exists and is a regular file	Varje chunk-fil finns och är en vanlig fil
+	The asset map declares at least one packing list	Tillgångskartan anger minst en packlista
+	Every packing list and composition playlist in the package folder is in the asset map	Varje packlista och kompositionsspellista i paketmappen finns i tillgångskartan
+	Every packing list is well-formed and complete	Varje packlista är välformad och fullständig
+	Every packing list asset is in the asset map	Varje tillgång i en packlista finns i tillgångskartan
+	Every file has the size its packing list declares	Varje fil har den storlek som dess packlista anger
+	Every file has the SHA-1 its packing list declares	Varje fil har den SHA-1 som dess packlista anger
+	Every composition playlist is well-formed and complete	Varje kompositionsspellista är välformad och fullständig
+	Every composition playlist is in a packing list	Varje kompositionsspellista finns i en packlista
+	Every reel asset is in a packing list (or the package is a VF)	Varje rulltillgång finns i en packlista (eller så är paketet en VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration ryms inom IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Tillgångarna i en rulle har samma längd och redigeringshastighet
+	Every document is of the profile's standard (SMPTE or Interop)	Varje dokument följer profilens standard (SMPTE eller Interop)
+	Track files are valid MXF of the declared kind	Spårfiler är giltiga MXF av angiven sort
+	Picture codestreams follow the DCI JPEG 2000 profiles	Bildkodströmmar följer DCI:s JPEG 2000-profiler
+	Picture size, aspect ratio and frame rate are of a cinema format	Bildstorlek, bildformat och bildfrekvens motsvarar ett biografformat
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Ljudspårfiler är 24-bitars PCM med 48/96 kHz och giltig kanalordning
+	Loudness and peaks are measured and within the profile	Ljudstyrka och toppar är uppmätta och ryms inom profilen
+	Immersive audio track files are valid IAB	Spårfiler för immersivt ljud är giltiga IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Spårfiler för extra data (ST 429-14) är MXF med rullens tillgångs hastighet och längd; okända datatyper rapporteras, men underkänns inte
+	Subtitle and caption documents and their fonts are valid	Undertext- och textningsdokument och deras typsnitt är giltiga
+	The content title follows the ISDCF naming convention	Innehållstiteln följer ISDCF:s namnkonvention
+	Signatures of CPL and PKL verify	Signaturerna för CPL och PKL stämmer
+	The signer certificate chain is valid	Undertecknarens certifikatkedja är giltig
+	Composition markers are present and in range	Kompositionsmarkörer finns och ligger inom intervallet
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Bildstorlek, bildfrekvens och 2D/3D motsvarar ett av formaten i RDD 52 tabell 1 (ingen Full-container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Varje bildruta har en TLM-markör (RDD 52, avsnitt 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Ljudspårfiler är samplade med 48 kHz (RDD 52, avsnitt 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompositionen följer RDD 52 avsnitt 8.1 till 8.5 och 8.7 (anteckning, ingångspunkt för tidsstyrd text, hashar, markörer, signatur)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Packlistan följer RDD 52 avsnitt 9 (anteckning, signatur)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Om någon spårfil i en komposition är krypterad är alla det (RDD 52, avsnitt 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompositionen har en CompositionMetadataAsset (RDD 52, avsnitt 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Krypterade spårfiler har integritetskoden HMAC-SHA1 (RDD 52, avsnitt 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompositionen har varken MainCaption eller ClosedSubtitle; undertext- och textningsspår är lika på varje rulle (RDD 52, avsnitt 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Tidsstyrd text följer RDD 52 avsnitt 7.2 och 10.4 och, för textning, ISDCF Doc 9 (språk, starttid, visningslängder, inga bilder, toningar eller överlappningar)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Ljudspårfiler har Channel Configuration 4, MCA-etiketter utan grupp av ljudfältsgrupper, ingen etikett på kanal 9, 10 och 16 och samma layout på varje rulle (RDD 52, avsnitt 10.3)
+	Reference engine messages outside the catalogue rules	Meddelanden från referensmotorn utanför katalogreglerna
+	Quick Scan	Snabbgranskning
+	Full Integrity	Full integritet
+	SMPTE Cinema	SMPTE-bio
+	Interop Cinema	Interop-bio
+	Subtitle & Accessibility	Undertexter och tillgänglighet
+	Audio Quality	Ljudkvalitet
+	Delivery Preflight	Kontroll före leverans
+	The details of a finding are shown in English.	Detaljerna i ett fynd visas på engelska.

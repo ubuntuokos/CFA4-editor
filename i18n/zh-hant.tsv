@@ -6571,3 +6571,53 @@ export.summary	Low	低
 	{count} sentences dubbed	已配音 {count} 句
 	{count} too long: shorten them with Fit to Clip	{count} 句過長：請用「配合剪輯」縮短
 	Transcribe the clip first: Captions ▸ Make Captions	請先轉錄剪輯：字幕 ▸ 建立字幕
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	套件有一個可讀取的資產對應表（ASSETMAP.xml 或 ASSETMAP）
+	The asset map is well-formed and complete	資產對應表格式正確且完整
+	Asset map ids are unique	資產對應表中的 ID 唯一
+	Every chunk path is relative and stays inside the package	每個 chunk 路徑都是相對路徑，且位於套件內
+	Every chunk file exists and is a regular file	每個 chunk 檔案都存在且為一般檔案
+	The asset map declares at least one packing list	資產對應表至少宣告一個裝箱清單
+	Every packing list and composition playlist in the package folder is in the asset map	套件資料夾中的每個裝箱清單和合成播放清單都在資產對應表中
+	Every packing list is well-formed and complete	每個裝箱清單格式正確且完整
+	Every packing list asset is in the asset map	裝箱清單中的每個資產都在資產對應表中
+	Every file has the size its packing list declares	每個檔案的大小與其裝箱清單宣告的相符
+	Every file has the SHA-1 its packing list declares	每個檔案的 SHA-1 與其裝箱清單宣告的相符
+	Every composition playlist is well-formed and complete	每個合成播放清單格式正確且完整
+	Every composition playlist is in a packing list	每個合成播放清單都在某個裝箱清單中
+	Every reel asset is in a packing list (or the package is a VF)	每個捲資產都在某個裝箱清單中（或套件是 VF）
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration 位於 IntrinsicDuration 之內
+	The assets of a reel have the same duration and edit rate	同一捲的資產時間長度和編輯速率相同
+	Every document is of the profile's standard (SMPTE or Interop)	每份文件都符合設定檔的標準（SMPTE 或 Interop）
+	Track files are valid MXF of the declared kind	軌道檔案是所宣告類型的有效 MXF
+	Picture codestreams follow the DCI JPEG 2000 profiles	影像碼流符合 DCI JPEG 2000 設定檔
+	Picture size, aspect ratio and frame rate are of a cinema format	影像尺寸、長寬比和影格率屬於戲院格式
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	聲音軌道檔案為 24 位元 48/96 kHz PCM，聲道配置有效
+	Loudness and peaks are measured and within the profile	響度和峰值已量測，且在設定檔範圍內
+	Immersive audio track files are valid IAB	沉浸式音訊軌道檔案是有效的 IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	輔助資料軌道檔案（ST 429-14）是速率和長度與捲資產相符的 MXF；未知的資料類型會被回報，但不判定為失敗
+	Subtitle and caption documents and their fonts are valid	字幕和說明文字文件及其字型有效
+	The content title follows the ISDCF naming convention	內容標題符合 ISDCF 命名規範
+	Signatures of CPL and PKL verify	CPL 和 PKL 的簽章驗證通過
+	The signer certificate chain is valid	簽署者的憑證鏈有效
+	Composition markers are present and in range	合成標記存在且在範圍內
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	影像尺寸、影格率和 2D/3D 屬於 RDD 52 表 1 中的格式之一（無 Full 容器）
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	每個影像影格都有 TLM 標記（RDD 52，第 10.2 節）
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	聲音軌道檔案以 48 kHz 取樣（RDD 52，第 10.3 節）
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	合成符合 RDD 52 第 8.1 至 8.5 節和第 8.7 節（註解、定時文字進入點、雜湊、標記、簽章）
+	The packing list follows RDD 52 section 9 (annotation, signature)	裝箱清單符合 RDD 52 第 9 節（註解、簽章）
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	合成中只要有一個軌道檔案已加密，則全部加密（RDD 52，第 10.1 節）
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	合成有一個 CompositionMetadataAsset（RDD 52，第 8.6.1 節）
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	加密的軌道檔案帶有 HMAC-SHA1 訊息完整性碼（RDD 52，第 10.1 節）
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	合成沒有 MainCaption 或 ClosedSubtitle；字幕和隱藏式字幕軌道在每一捲上相同（RDD 52，第 8.3 節）
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	定時文字符合 RDD 52 第 7.2 節和第 10.4 節，隱藏式字幕還須符合 ISDCF Doc 9（語言、開始時間、顯示長度，無影像、淡變或重疊）
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	聲音軌道檔案的 Channel Configuration 為 4，MCA 標籤沒有音場群組的群組，聲道 9、10 和 16 無標籤，且每一捲配置相同（RDD 52，第 10.3 節）
+	Reference engine messages outside the catalogue rules	目錄規則之外的參考引擎訊息
+	Quick Scan	快速掃描
+	Full Integrity	完整性
+	SMPTE Cinema	SMPTE 戲院
+	Interop Cinema	Interop 戲院
+	Subtitle & Accessibility	字幕與無障礙
+	Audio Quality	音訊品質
+	Delivery Preflight	交付前檢查
+	The details of a finding are shown in English.	檢查結果的詳細資訊以英文顯示。

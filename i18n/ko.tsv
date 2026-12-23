@@ -6566,3 +6566,53 @@
 	{count} sentences dubbed	{count}개 문장 더빙됨
 	{count} too long: shorten them with Fit to Clip	{count}개가 너무 깁니다: 클립에 맞추기(으)로 줄이세요
 	Transcribe the clip first: Captions ▸ Make Captions	먼저 클립을 받아쓰세요: 자막 ▸ 자막 만들기
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	패키지에 읽을 수 있는 에셋 맵이 하나 있음 (ASSETMAP.xml 또는 ASSETMAP)
+	The asset map is well-formed and complete	에셋 맵이 올바른 형식이며 완전함
+	Asset map ids are unique	에셋 맵의 ID가 고유함
+	Every chunk path is relative and stays inside the package	모든 청크 경로가 상대 경로이며 패키지 안에 있음
+	Every chunk file exists and is a regular file	모든 청크 파일이 존재하며 일반 파일임
+	The asset map declares at least one packing list	에셋 맵이 패킹 리스트를 하나 이상 선언함
+	Every packing list and composition playlist in the package folder is in the asset map	패키지 폴더의 모든 패킹 리스트와 컴포지션 플레이리스트가 에셋 맵에 있음
+	Every packing list is well-formed and complete	모든 패킹 리스트가 올바른 형식이며 완전함
+	Every packing list asset is in the asset map	패킹 리스트의 모든 에셋이 에셋 맵에 있음
+	Every file has the size its packing list declares	모든 파일의 크기가 패킹 리스트에 선언된 크기와 같음
+	Every file has the SHA-1 its packing list declares	모든 파일의 SHA-1이 패킹 리스트에 선언된 값과 같음
+	Every composition playlist is well-formed and complete	모든 컴포지션 플레이리스트가 올바른 형식이며 완전함
+	Every composition playlist is in a packing list	모든 컴포지션 플레이리스트가 패킹 리스트에 있음
+	Every reel asset is in a packing list (or the package is a VF)	모든 릴 에셋이 패킹 리스트에 있음 (또는 패키지가 VF임)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration이 IntrinsicDuration 안에 들어감
+	The assets of a reel have the same duration and edit rate	릴의 에셋은 길이와 편집 속도가 같음
+	Every document is of the profile's standard (SMPTE or Interop)	모든 문서가 프로파일의 표준(SMPTE 또는 Interop)을 따름
+	Track files are valid MXF of the declared kind	트랙 파일이 선언된 종류의 유효한 MXF임
+	Picture codestreams follow the DCI JPEG 2000 profiles	화상 코드스트림이 DCI JPEG 2000 프로파일을 따름
+	Picture size, aspect ratio and frame rate are of a cinema format	화상 크기, 화면비, 프레임 속도가 극장용 형식임
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	사운드 트랙 파일이 유효한 채널 배치의 24비트 48/96 kHz PCM임
+	Loudness and peaks are measured and within the profile	음량과 피크가 측정되었고 프로파일 범위 안에 있음
+	Immersive audio track files are valid IAB	몰입형 오디오 트랙 파일이 유효한 IAB임
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	보조 데이터 트랙 파일(ST 429-14)이 릴 에셋의 속도와 길이를 가진 MXF임. 알 수 없는 데이터 유형은 보고하되 실패로 처리하지 않음
+	Subtitle and caption documents and their fonts are valid	자막 및 캡션 문서와 글꼴이 유효함
+	The content title follows the ISDCF naming convention	콘텐츠 제목이 ISDCF 이름 규칙을 따름
+	Signatures of CPL and PKL verify	CPL과 PKL의 서명이 검증됨
+	The signer certificate chain is valid	서명자의 인증서 체인이 유효함
+	Composition markers are present and in range	컴포지션 마커가 존재하며 범위 안에 있음
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	화상 크기, 프레임 속도, 2D/3D가 RDD 52 표 1의 형식 중 하나임 (Full 컨테이너 없음)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	모든 화상 프레임에 TLM 마커가 있음 (RDD 52, 10.2절)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	사운드 트랙 파일이 48 kHz로 샘플링됨 (RDD 52, 10.3절)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	컴포지션이 RDD 52의 8.1~8.5절과 8.7절을 따름 (주석, 타임드 텍스트 진입점, 해시, 마커, 서명)
+	The packing list follows RDD 52 section 9 (annotation, signature)	패킹 리스트가 RDD 52의 9절을 따름 (주석, 서명)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	컴포지션의 트랙 파일 중 하나라도 암호화되었으면 모두 암호화됨 (RDD 52, 10.1절)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	컴포지션에 CompositionMetadataAsset이 있음 (RDD 52, 8.6.1절)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	암호화된 트랙 파일이 HMAC-SHA1 메시지 무결성 코드를 가짐 (RDD 52, 10.1절)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	컴포지션에 MainCaption이나 ClosedSubtitle이 없음. 자막과 청각 장애인용 캡션 트랙이 모든 릴에서 같음 (RDD 52, 8.3절)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	타임드 텍스트가 RDD 52의 7.2절과 10.4절을 따르며, 청각 장애인용 캡션은 ISDCF Doc 9도 따름 (언어, 시작 시간, 표시 길이, 이미지·페이드·겹침 없음)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	사운드 트랙 파일이 Channel Configuration 4를 가지며, MCA 레이블에 음장 그룹의 그룹이 없고, 채널 9, 10, 16에 레이블이 없으며, 모든 릴에서 배치가 같음 (RDD 52, 10.3절)
+	Reference engine messages outside the catalogue rules	카탈로그 규칙 밖의 참조 엔진 메시지
+	Quick Scan	빠른 검사
+	Full Integrity	전체 무결성
+	SMPTE Cinema	SMPTE 시네마
+	Interop Cinema	Interop 시네마
+	Subtitle & Accessibility	자막 및 접근성
+	Audio Quality	오디오 품질
+	Delivery Preflight	납품 전 점검
+	The details of a finding are shown in English.	검사 결과의 세부 내용은 영어로 표시됩니다.

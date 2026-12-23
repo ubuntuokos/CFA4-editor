@@ -6575,3 +6575,53 @@ export.summary	Low	დაბალი
 	{count} sentences dubbed	გახმოვანდა {count} წინადადება
 	{count} too long: shorten them with Fit to Clip	{count} ზედმეტად გრძელია: შეამოკლეთ „კლიპზე მორგება“-ით
 	Transcribe the clip first: Captions ▸ Make Captions	ჯერ კლიპის ტრანსკრიფცია გააკეთეთ: სუბტიტრები ▸ სუბტიტრების შექმნა
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	პაკეტს აქვს ერთი წაკითხვადი რესურსების რუკა (ASSETMAP.xml ან ASSETMAP)
+	The asset map is well-formed and complete	რესურსების რუკა სწორადაა აგებული და სრულია
+	Asset map ids are unique	რესურსების რუკის იდენტიფიკატორები უნიკალურია
+	Every chunk path is relative and stays inside the package	ყოველი chunk-ის გზა ფარდობითია და პაკეტის შიგნით რჩება
+	Every chunk file exists and is a regular file	ყოველი chunk-ის ფაილი არსებობს და ჩვეულებრივი ფაილია
+	The asset map declares at least one packing list	რესურსების რუკა აცხადებს მინიმუმ ერთ შეფუთვის სიას
+	Every packing list and composition playlist in the package folder is in the asset map	პაკეტის საქაღალდეში არსებული ყოველი შეფუთვის სია და კომპოზიციის დასაკრავი სია რესურსების რუკაშია
+	Every packing list is well-formed and complete	ყოველი შეფუთვის სია სწორადაა აგებული და სრულია
+	Every packing list asset is in the asset map	შეფუთვის სიის ყოველი რესურსი რესურსების რუკაშია
+	Every file has the size its packing list declares	ყოველი ფაილის ზომა ემთხვევა მისი შეფუთვის სიის მონაცემს
+	Every file has the SHA-1 its packing list declares	ყოველი ფაილის SHA-1 ემთხვევა მისი შეფუთვის სიის მონაცემს
+	Every composition playlist is well-formed and complete	ყოველი კომპოზიციის დასაკრავი სია სწორადაა აგებული და სრულია
+	Every composition playlist is in a packing list	ყოველი კომპოზიციის დასაკრავი სია შეფუთვის სიაშია
+	Every reel asset is in a packing list (or the package is a VF)	ყოველი რგოლის რესურსი შეფუთვის სიაშია (ან პაკეტი VF-ია)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration ეტევა IntrinsicDuration-ში
+	The assets of a reel have the same duration and edit rate	რგოლის რესურსებს ერთნაირი ხანგრძლივობა და მონტაჟის სიხშირე აქვთ
+	Every document is of the profile's standard (SMPTE or Interop)	ყოველი დოკუმენტი პროფილის სტანდარტს მისდევს (SMPTE ან Interop)
+	Track files are valid MXF of the declared kind	ტრეკის ფაილები გამოცხადებული სახეობის ვალიდური MXF-ია
+	Picture codestreams follow the DCI JPEG 2000 profiles	გამოსახულების კოდური ნაკადები DCI JPEG 2000 პროფილებს მისდევს
+	Picture size, aspect ratio and frame rate are of a cinema format	გამოსახულების ზომა, გვერდების თანაფარდობა და კადრების სიხშირე კინოფორმატს შეესაბამება
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	ხმის ტრეკის ფაილები 24-ბიტიანი 48/96 kHz PCM-ია ვალიდური არხების განლაგებით
+	Loudness and peaks are measured and within the profile	სიმძლავრე და პიკები გაზომილია და პროფილის ფარგლებშია
+	Immersive audio track files are valid IAB	იმერსიული აუდიოს ტრეკის ფაილები ვალიდური IAB-ია
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	დამხმარე მონაცემთა ტრეკის ფაილები (ST 429-14) MXF-ია რგოლის რესურსის სიხშირითა და სიგრძით; უცნობი მონაცემთა ტიპები ფიქსირდება, მაგრამ არ ჩაითვლება წარუმატებლად
+	Subtitle and caption documents and their fonts are valid	სუბტიტრებისა და წარწერების დოკუმენტები და მათი შრიფტები ვალიდურია
+	The content title follows the ISDCF naming convention	შინაარსის სათაური ISDCF-ის სახელდების წესს მისდევს
+	Signatures of CPL and PKL verify	CPL-ისა და PKL-ის ხელმოწერები დადასტურებულია
+	The signer certificate chain is valid	ხელმომწერის სერტიფიკატების ჯაჭვი ვალიდურია
+	Composition markers are present and in range	კომპოზიციის მარკერები არსებობს და დიაპაზონშია
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	გამოსახულების ზომა, კადრების სიხშირე და 2D/3D RDD 52-ის ცხრილი 1-ის ერთ-ერთი ფორმატია (Full კონტეინერის გარეშე)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	გამოსახულების ყოველ კადრს აქვს TLM მარკერი (RDD 52, ნაწილი 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	ხმის ტრეკის ფაილები 48 kHz სიხშირით არის დისკრეტიზებული (RDD 52, ნაწილი 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	კომპოზიცია მისდევს RDD 52-ის ნაწილებს 8.1–8.5 და 8.7 (ანოტაცია, დროითი ტექსტის შესასვლელი წერტილი, ჰეშები, მარკერები, ხელმოწერა)
+	The packing list follows RDD 52 section 9 (annotation, signature)	შეფუთვის სია მისდევს RDD 52-ის ნაწილს 9 (ანოტაცია, ხელმოწერა)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	თუ კომპოზიციის რომელიმე ტრეკის ფაილი დაშიფრულია, ყველა დაშიფრულია (RDD 52, ნაწილი 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	კომპოზიციას აქვს CompositionMetadataAsset (RDD 52, ნაწილი 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	დაშიფრულ ტრეკის ფაილებს აქვს HMAC-SHA1 მთლიანობის კოდი (RDD 52, ნაწილი 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	კომპოზიციას არ აქვს MainCaption ან ClosedSubtitle; სუბტიტრებისა და დახურული წარწერების ტრეკები ყველა რგოლზე ერთნაირია (RDD 52, ნაწილი 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	დროითი ტექსტი მისდევს RDD 52-ის ნაწილებს 7.2 და 10.4, დახურული წარწერებისთვის კი ISDCF Doc 9-ს (ენა, დაწყების დრო, ჩვენების ხანგრძლივობა, გამოსახულებების, გაუჩინარებებისა და გადაფარვების გარეშე)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	ხმის ტრეკის ფაილებს აქვს Channel Configuration 4, MCA ეტიკეტები ხმოვანი ველის ჯგუფების ჯგუფის გარეშე, 9, 10 და 16 არხებზე ეტიკეტის გარეშე და ყველა რგოლზე ერთნაირი განლაგება (RDD 52, ნაწილი 10.3)
+	Reference engine messages outside the catalogue rules	საცნობარო ძრავის შეტყობინებები კატალოგის წესების გარეთ
+	Quick Scan	სწრაფი სკანირება
+	Full Integrity	სრული მთლიანობა
+	SMPTE Cinema	SMPTE კინო
+	Interop Cinema	Interop კინო
+	Subtitle & Accessibility	სუბტიტრები და ხელმისაწვდომობა
+	Audio Quality	აუდიოს ხარისხი
+	Delivery Preflight	შემოწმება მიწოდებამდე
+	The details of a finding are shown in English.	დასკვნის დეტალები ინგლისურად ჩანს.

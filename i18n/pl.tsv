@@ -6572,3 +6572,53 @@ export.summary	Low	niska
 	{count} sentences dubbed	Zdubbingowano zdań: {count}
 	{count} too long: shorten them with Fit to Clip	{count} za długie: skróć je za pomocą „Dopasuj do klipu”
 	Transcribe the clip first: Captions ▸ Make Captions	Najpierw wykonaj transkrypcję klipu: Napisy ▸ Utwórz napisy
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Pakiet ma jedną czytelną mapę zasobów (ASSETMAP.xml lub ASSETMAP)
+	The asset map is well-formed and complete	Mapa zasobów jest poprawnie zbudowana i kompletna
+	Asset map ids are unique	Identyfikatory w mapie zasobów są unikalne
+	Every chunk path is relative and stays inside the package	Każda ścieżka chunku jest względna i pozostaje wewnątrz pakietu
+	Every chunk file exists and is a regular file	Każdy plik chunku istnieje i jest zwykłym plikiem
+	The asset map declares at least one packing list	Mapa zasobów wskazuje co najmniej jedną listę pakunkową
+	Every packing list and composition playlist in the package folder is in the asset map	Każda lista pakunkowa i lista odtwarzania kompozycji w folderze pakietu jest w mapie zasobów
+	Every packing list is well-formed and complete	Każda lista pakunkowa jest poprawnie zbudowana i kompletna
+	Every packing list asset is in the asset map	Każdy zasób z listy pakunkowej jest w mapie zasobów
+	Every file has the size its packing list declares	Każdy plik ma rozmiar podany na jego liście pakunkowej
+	Every file has the SHA-1 its packing list declares	Każdy plik ma sumę SHA-1 podaną na jego liście pakunkowej
+	Every composition playlist is well-formed and complete	Każda lista odtwarzania kompozycji jest poprawnie zbudowana i kompletna
+	Every composition playlist is in a packing list	Każda lista odtwarzania kompozycji jest na liście pakunkowej
+	Every reel asset is in a packing list (or the package is a VF)	Każdy zasób rolki jest na liście pakunkowej (albo pakiet jest VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration mieszczą się w IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Zasoby rolki mają ten sam czas trwania i szybkość edycji
+	Every document is of the profile's standard (SMPTE or Interop)	Każdy dokument jest zgodny ze standardem profilu (SMPTE lub Interop)
+	Track files are valid MXF of the declared kind	Pliki ścieżek są poprawnymi plikami MXF zadeklarowanego rodzaju
+	Picture codestreams follow the DCI JPEG 2000 profiles	Strumienie kodu obrazu są zgodne z profilami DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Rozmiar obrazu, proporcje i liczba klatek na sekundę odpowiadają formatowi kinowemu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Pliki ścieżek dźwiękowych to 24-bitowe PCM 48/96 kHz z poprawnym układem kanałów
+	Loudness and peaks are measured and within the profile	Głośność i szczyty są zmierzone i mieszczą się w profilu
+	Immersive audio track files are valid IAB	Pliki ścieżek dźwięku immersyjnego są poprawnymi plikami IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Pliki ścieżek danych pomocniczych (ST 429-14) są plikami MXF o szybkości i długości zasobu rolki; nieznane typy danych są zgłaszane, nie odrzucane
+	Subtitle and caption documents and their fonts are valid	Dokumenty napisów i podpisów oraz ich czcionki są poprawne
+	The content title follows the ISDCF naming convention	Tytuł treści jest zgodny z konwencją nazewnictwa ISDCF
+	Signatures of CPL and PKL verify	Podpisy CPL i PKL są poprawne
+	The signer certificate chain is valid	Łańcuch certyfikatów podpisującego jest poprawny
+	Composition markers are present and in range	Znaczniki kompozycji są obecne i mieszczą się w zakresie
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Rozmiar obrazu, liczba klatek i 2D/3D odpowiadają jednemu z formatów z tabeli 1 w RDD 52 (bez kontenera Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Każda klatka obrazu ma znacznik TLM (RDD 52, sekcja 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Pliki ścieżek dźwiękowych są próbkowane z częstotliwością 48 kHz (RDD 52, sekcja 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozycja spełnia sekcje 8.1–8.5 i 8.7 RDD 52 (adnotacja, punkt wejścia tekstu czasowego, skróty, znaczniki, podpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Lista pakunkowa spełnia sekcję 9 RDD 52 (adnotacja, podpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jeśli którykolwiek plik ścieżki kompozycji jest zaszyfrowany, wszystkie są (RDD 52, sekcja 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozycja ma CompositionMetadataAsset (RDD 52, sekcja 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Zaszyfrowane pliki ścieżek mają kod integralności HMAC-SHA1 (RDD 52, sekcja 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozycja nie ma MainCaption ani ClosedSubtitle; ścieżki napisów i napisów dla niesłyszących są jednakowe na każdej rolce (RDD 52, sekcja 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Tekst czasowy spełnia sekcje 7.2 i 10.4 RDD 52, a dla napisów dla niesłyszących także ISDCF Doc 9 (język, czas początku, czasy wyświetlania, bez obrazów, zaników i nakładania)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Pliki ścieżek dźwiękowych mają Channel Configuration 4, etykiety MCA bez grupy grup pola dźwiękowego, brak etykiety na kanałach 9, 10 i 16 oraz ten sam układ na każdej rolce (RDD 52, sekcja 10.3)
+	Reference engine messages outside the catalogue rules	Komunikaty silnika referencyjnego spoza reguł katalogu
+	Quick Scan	Szybkie skanowanie
+	Full Integrity	Pełna integralność
+	SMPTE Cinema	Kino SMPTE
+	Interop Cinema	Kino Interop
+	Subtitle & Accessibility	Napisy i dostępność
+	Audio Quality	Jakość dźwięku
+	Delivery Preflight	Kontrola przed dostawą
+	The details of a finding are shown in English.	Szczegóły ustalenia są wyświetlane po angielsku.
