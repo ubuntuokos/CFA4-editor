@@ -30,3 +30,4 @@ toml = "1"
 cfa4-testkit = { workspace = true }
 cfa4-aac = { workspace = true }
 cfa4-h264enc = { workspace = true }
+cfa4-prores = { workspace = true }
