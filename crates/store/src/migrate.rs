@@ -691,6 +691,7 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
         }
         if *component == "mi" {
             ensure_mi_vectors(&mut client).await?;
+            ensure_mi_lexical(&mut client).await?;
         }
         ensure_app_privileges(&mut client, component).await?;
     }
@@ -729,6 +730,53 @@ BEGIN
 END
 $do$;
 "#;
+
+/// The word search of Hungarian text (CFA4-MEDIA-INTELLIGENCE-001 F0.7, variant V0): the text
+/// search configuration `mi.hu` is `simple` behind the `unaccent` dictionary, so "árvíztűrő" and
+/// "arvizturo" find each other and nothing is stemmed (one film mixes languages). Idempotent;
+/// without the extension the search stays accent-sensitive (`simple`) and everything works.
+const MI_LEXICAL: &str = r#"
+DO $do$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent')
+       AND EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'unaccent') THEN
+        BEGIN
+            CREATE EXTENSION unaccent SCHEMA public;
+        EXCEPTION WHEN insufficient_privilege THEN
+            NULL;
+        END;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent') THEN
+        IF to_regconfig('mi.hu') IS NULL THEN
+            CREATE TEXT SEARCH CONFIGURATION mi.hu (COPY = pg_catalog.simple);
+            ALTER TEXT SEARCH CONFIGURATION mi.hu
+                ALTER MAPPING FOR asciiword, asciihword, hword_asciipart, word, hword, hword_part
+                WITH public.unaccent, pg_catalog.simple;
+            -- the column is generated from the text: rebuild it with the new configuration
+            DROP INDEX IF EXISTS mi.transcript_tsv;
+            ALTER TABLE mi.transcript DROP COLUMN tsv;
+            ALTER TABLE mi.transcript ADD COLUMN tsv tsvector GENERATED ALWAYS AS (to_tsvector('mi.hu'::regconfig, text)) STORED;
+            CREATE INDEX transcript_tsv ON mi.transcript USING gin (tsv);
+        END IF;
+    END IF;
+END
+$do$;
+"#;
+
+async fn ensure_mi_lexical(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_mi").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(MI_LEXICAL).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
+}
 
 async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
     let tx = client.transaction().await.map_err(StoreError::postgres)?;
