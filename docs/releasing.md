@@ -23,7 +23,10 @@ User-facing names say **CFA4**. Files, binaries and ids stay lowercase
 3. **Wait for the draft.** When every job is done, the
    Releases page has a draft `CFA4 v0.3.0`, targeting the pushed commit, with every artifact
    and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
-4. **Check it.** Download a package or two and read the job summaries.
+4. **Check it.** Download a package or two and read the job summaries. The pinned DCP-o-matic of the `.deb`
+   is the one meant to ship: `packaging/linux/dcpomatic-version.sh` prints it (2.18.51), the installed
+   `/usr/lib/cfa4/dcpomatic/dcpomatic2_cli --version` answers the same, and its source archive
+   `cfa4-<v>-dcpomatic-<dcp version>-source.tar.gz` lies next to the packages (GPL).
 5. **Publish** the draft in the GitHub UI. Publishing creates the `v0.3.0` tag. A version with a
    pre-release suffix (`-rc.1`) is marked as a pre-release.
 
