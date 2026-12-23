@@ -6493,3 +6493,9 @@
 	Resume	再開
 	Skill	スキル
 	Step	ステップ
+	Apply this edit plan?	この編集プランを適用しますか？
+	Plan token	プランのトークン
+	Base revision	基準リビジョン
+	Changes	変更内容
+	No changes	変更なし
+	The project changed; this plan was not applied.	プロジェクトが変わったため、このプランは適用されませんでした。

@@ -6486,3 +6486,9 @@ export.summary	Low	matala
 	Resume	Jatka
 	Skill	Taito
 	Step	Vaihe
+	Apply this edit plan?	Otetaanko tämä muokkaussuunnitelma käyttöön?
+	Plan token	Suunnitelman tunnus
+	Base revision	Perusrevisio
+	Changes	Muutokset
+	No changes	Ei muutoksia
+	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.

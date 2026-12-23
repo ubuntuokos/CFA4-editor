@@ -6486,3 +6486,9 @@ export.summary	Low	låg
 	Resume	Återuppta
 	Skill	Färdighet
 	Step	Steg
+	Apply this edit plan?	Tillämpa den här redigeringsplanen?
+	Plan token	Plantoken
+	Base revision	Basrevision
+	Changes	Ändringar
+	No changes	Inga ändringar
+	The project changed; this plan was not applied.	Projektet ändrades; den här planen tillämpades inte.

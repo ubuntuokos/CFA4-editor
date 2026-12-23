@@ -6484,3 +6484,9 @@ export.summary	Low	niska
 	Resume	Wznów
 	Skill	Umiejętność
 	Step	Krok
+	Apply this edit plan?	Zastosować ten plan edycji?
+	Plan token	Token planu
+	Base revision	Rewizja bazowa
+	Changes	Zmiany
+	No changes	Brak zmian
+	The project changed; this plan was not applied.	Projekt się zmienił; ten plan nie został zastosowany.

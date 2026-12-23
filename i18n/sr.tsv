@@ -6484,3 +6484,9 @@ export.summary	Low	низак
 	Resume	Настави
 	Skill	Вештина
 	Step	Корак
+	Apply this edit plan?	Применити овај план монтаже?
+	Plan token	Токен плана
+	Base revision	Основна ревизија
+	Changes	Измене
+	No changes	Нема измена
+	The project changed; this plan was not applied.	Пројекат се променио; овај план није примењен.

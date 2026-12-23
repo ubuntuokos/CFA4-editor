@@ -6484,3 +6484,9 @@ export.summary	Low	nízká
 	Resume	Pokračovat
 	Skill	Dovednost
 	Step	Krok
+	Apply this edit plan?	Použít tento plán střihu?
+	Plan token	Token plánu
+	Base revision	Výchozí revize
+	Changes	Změny
+	No changes	Žádné změny
+	The project changed; this plan was not applied.	Projekt se změnil; tento plán nebyl použit.

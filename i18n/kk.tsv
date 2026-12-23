@@ -6486,3 +6486,9 @@ export.summary	Low	төмен
 	Resume	Жалғастыру
 	Skill	Дағды
 	Step	Қадам
+	Apply this edit plan?	Осы өңдеу жоспарын қолдану керек пе?
+	Plan token	Жоспар токені
+	Base revision	Негізгі ревизия
+	Changes	Өзгерістер
+	No changes	Өзгеріс жоқ
+	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.

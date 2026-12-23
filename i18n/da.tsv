@@ -6486,3 +6486,9 @@ export.summary	Low	lav
 	Resume	Fortsæt
 	Skill	Færdighed
 	Step	Trin
+	Apply this edit plan?	Anvend denne redigeringsplan?
+	Plan token	Plantoken
+	Base revision	Basisrevision
+	Changes	Ændringer
+	No changes	Ingen ændringer
+	The project changed; this plan was not applied.	Projektet blev ændret; denne plan blev ikke anvendt.

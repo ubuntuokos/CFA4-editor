@@ -6487,3 +6487,9 @@ export.summary	Low	nizka
 	Resume	Nadaljuj
 	Skill	Veščina
 	Step	Korak
+	Apply this edit plan?	Uveljavim ta načrt montaže?
+	Plan token	Žeton načrta
+	Base revision	Osnovna revizija
+	Changes	Spremembe
+	No changes	Ni sprememb
+	The project changed; this plan was not applied.	Projekt se je spremenil; ta načrt ni bil uveljavljen.

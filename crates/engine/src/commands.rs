@@ -4113,6 +4113,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
+    v.extend(crate::plan::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());

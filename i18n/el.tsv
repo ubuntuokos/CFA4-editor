@@ -6486,3 +6486,9 @@ export.summary	Low	χαμηλή
 	Resume	Συνέχεια
 	Skill	Δεξιότητα
 	Step	Βήμα
+	Apply this edit plan?	Να εφαρμοστεί αυτό το σχέδιο επεξεργασίας;
+	Plan token	Διακριτικό σχεδίου
+	Base revision	Βασική αναθεώρηση
+	Changes	Αλλαγές
+	No changes	Καμία αλλαγή
+	The project changed; this plan was not applied.	Το έργο άλλαξε· αυτό το σχέδιο δεν εφαρμόστηκε.

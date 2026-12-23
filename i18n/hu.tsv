@@ -6718,3 +6718,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Resume	Folytatás
 	Skill	Készség
 	Step	Lépés
+	Apply this edit plan?	Alkalmazza ezt a szerkesztési tervet?
+	Plan token	Tervtoken
+	Base revision	Alaprevízió
+	Changes	Változások
+	No changes	Nincs változás
+	The project changed; this plan was not applied.	A projekt megváltozott; ez a terv nem lett alkalmazva.

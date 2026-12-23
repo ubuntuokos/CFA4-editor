@@ -86,6 +86,7 @@ mod pack;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod plan;
 pub mod plane_track;
 pub mod presets;
 pub mod previews;
@@ -226,6 +227,9 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// E1: a prepared plan's `baseRevision` is not the project's current revision.
+    #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
+    PlanRevisionConflict { expected: u64, current: u64 },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -611,6 +615,8 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
+    pub prepared_plans: plan::PlanStore,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
@@ -771,6 +777,7 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            prepared_plans: Default::default(),
             expr_trust: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
@@ -1817,6 +1824,8 @@ mod par_tests;
 mod paste_media_tests;
 #[cfg(test)]
 mod place_items_tests;
+#[cfg(test)]
+mod plan_tests;
 #[cfg(test)]
 mod plane_track_tests;
 #[cfg(test)]

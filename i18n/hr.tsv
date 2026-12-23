@@ -6486,3 +6486,9 @@ export.summary	Low	niska
 	Resume	Nastavi
 	Skill	Vještina
 	Step	Korak
+	Apply this edit plan?	Primijeniti ovaj plan montaže?
+	Plan token	Token plana
+	Base revision	Osnovna revizija
+	Changes	Izmjene
+	No changes	Nema izmjena
+	The project changed; this plan was not applied.	Projekt se promijenio; ovaj plan nije primijenjen.
