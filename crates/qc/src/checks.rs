@@ -66,6 +66,7 @@ struct Ctx<'a> {
     expect: &'a Expectation,
     rate: Option<FrameRate>,
     foreign: &'a Foreign,
+    target: Option<&'a crate::target::Target>,
 }
 
 impl Ctx<'_> {
@@ -1038,6 +1039,64 @@ fn crosscheck_loudness(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     r
 }
 
+/// A format check's verdict as a result: a failure is FAIL, a warning WARN, and what the file does
+/// not let us read is NOT_RUN with the reason, never a pass.
+fn format_result(id: &str, spec: &CheckSpec, v: crate::target::Verdict) -> CheckResult {
+    if !v.fails.is_empty() {
+        let ev = v.fails.iter().chain(&v.warns).map(|m| finding(m.clone())).collect();
+        return CheckResult::findings(id, spec, Status::Fail, ev);
+    }
+    if !v.unknown.is_empty() {
+        let why: Vec<&str> = v.unknown.iter().chain(&v.warns).map(String::as_str).collect();
+        return CheckResult::not_run(id, spec, &why.join("; "));
+    }
+    CheckResult::findings(id, spec, Status::Warn, v.warns.into_iter().map(finding).collect())
+}
+
+fn probe_container(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let Some(info) = &c.facts.info else { return CheckResult::not_run(id, spec, "no media information") };
+    let Some(t) = c.target.and_then(|t| t.container.as_ref()) else { return CheckResult::not_run(id, spec, "the profile has no container target") };
+    let mut r = format_result(id, spec, crate::target::container(info, t));
+    r.detail.insert("container".into(), json!(info.container));
+    r
+}
+
+fn probe_video_format(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let Some(info) = &c.facts.info else { return CheckResult::not_run(id, spec, "no media information") };
+    let Some(t) = c.target.and_then(|t| t.video.as_ref()) else { return CheckResult::not_run(id, spec, "the profile has no video target") };
+    let Some(v) = &info.video else { return CheckResult::findings(id, spec, Status::Fail, vec![finding("no video stream")]) };
+    let mut r = format_result(id, spec, crate::target::video_format(v, t));
+    r.detail.insert("codec".into(), json!(v.codec));
+    r.detail.insert("pixelFormat".into(), json!(v.pixel_format));
+    r
+}
+
+fn probe_color_target(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let Some(t) = c.target.and_then(|t| t.video.as_ref()).and_then(|v| v.color.as_ref()) else {
+        return CheckResult::not_run(id, spec, "the profile has no colour target");
+    };
+    let Some(v) = c.facts.info.as_ref().and_then(|i| i.video.as_ref()) else { return CheckResult::not_run(id, spec, "no video stream") };
+    format_result(id, spec, crate::target::color(v, t))
+}
+
+fn probe_audio_format(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    if let Some(e) = c.not_open() {
+        return CheckResult::not_run(id, spec, &e);
+    }
+    let Some(info) = &c.facts.info else { return CheckResult::not_run(id, spec, "no media information") };
+    let Some(t) = c.target.and_then(|t| t.audio.as_ref()) else { return CheckResult::not_run(id, spec, "the profile has no audio target") };
+    format_result(id, spec, crate::target::audio_format(&info.audio_streams, t))
+}
+
 /// A result for every check the profile lists.
 pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec<CheckResult> {
     evaluate_with(profile, facts, expect, &Foreign::none())
@@ -1046,7 +1105,7 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
 /// [`evaluate`] with the second engine's reading (`crosscheck.*`).
 pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, foreign: &Foreign) -> Vec<CheckResult> {
     let rate = facts.info.as_ref().and_then(|i| i.video.as_ref()).map(|v| v.frame_rate);
-    let c = Ctx { facts, expect, rate, foreign };
+    let c = Ctx { facts, expect, rate, foreign, target: profile.target.as_ref() };
     profile
         .checks
         .iter()
@@ -1057,6 +1116,10 @@ pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, f
             "probe.audio" => probe_audio(&c, id, spec),
             "probe.timecode" => probe_timecode(&c, id, spec),
             "probe.consistency" => probe_consistency(&c, id, spec),
+            "probe.container" => probe_container(&c, id, spec),
+            "probe.videoFormat" => probe_video_format(&c, id, spec),
+            "probe.colorTarget" => probe_color_target(&c, id, spec),
+            "probe.audioFormat" => probe_audio_format(&c, id, spec),
             "integrity.decode" => integrity_decode(&c, id, spec),
             "integrity.frameCount" => integrity_frame_count(&c, id, spec),
             "integrity.duration" => integrity_duration(&c, id, spec),
@@ -1110,6 +1173,113 @@ mod tests {
             decode: Some(DecodeFacts { video: Some(video), ..DecodeFacts::default() }),
             ..Facts::default()
         }
+    }
+
+    fn format_info(container: &str, codec: &str, label: &str, audio: Option<(&str, u32, Option<u32>)>) -> Facts {
+        use cfa4_media::{AudioStreamInfo, VideoStreamInfo};
+        let video = VideoStreamInfo {
+            width: 1920,
+            height: 1080,
+            frame_rate: cfa4_time::FrameRate::new(24, 1),
+            par: (1, 1),
+            codec: codec.into(),
+            pixel_format: label.into(),
+            color: cfa4_color::ColorInfo::REC709,
+            has_alpha: false,
+            bitrate: None,
+            hdr: None,
+        };
+        let audio_streams = audio
+            .map(|(codec, sample_rate, bits)| AudioStreamInfo { sample_rate, channels: 2, codec: codec.into(), bits_per_sample: bits, speakers: vec![] })
+            .into_iter()
+            .collect();
+        let mut f = facts(None);
+        if let Some(i) = f.info.as_mut() {
+            i.container = container.into();
+            i.video = Some(video);
+            i.audio_streams = audio_streams;
+        }
+        f
+    }
+
+    fn status_of(profile: &QcProfile, facts: &Facts, id: &str) -> (Status, Option<String>) {
+        let rs = evaluate(profile, facts, &Expectation::default());
+        let r = rs.iter().find(|r| r.id == id).unwrap();
+        (r.status, r.reason.clone())
+    }
+
+    const ARCHIVE: &str = r#"
+schema = "cfa4-qc-profile/2"
+id = "archive-test"
+version = 1
+title = "Archive test"
+[target.container]
+allow = ["Matroska"]
+[target.video]
+codec = ["FFV1"]
+bit_depth = { pass = { min = 10 }, accept = { min = 8 } }
+chroma = { pass = ["4:2:2", "4:4:4"], accept = ["4:2:0"] }
+alpha = "forbid"
+[target.audio]
+codec = ["PCM"]
+sample_rate = { pass = [48000, 96000], accept = [44100] }
+bit_depth = { pass = { min = 24 }, accept = { min = 16 } }
+"#;
+
+    #[test]
+    fn format_checks_pass_warn_fail_and_not_run() {
+        let p = QcProfile::from_toml(ARCHIVE).unwrap();
+        let good = format_info("Matroska", "FFV1", "YUV 4:2:2 10-bit", Some(("PCM S24LE", 48_000, Some(24))));
+        for id in ["probe.container", "probe.videoFormat", "probe.audioFormat"] {
+            assert_eq!(status_of(&p, &good, id).0, Status::Pass, "{id}");
+        }
+        // inside `accept` only: WARN
+        let warn = format_info("Matroska", "FFV1", "YUV 4:2:0 8-bit", Some(("PCM S16LE", 44_100, Some(16))));
+        assert_eq!(status_of(&p, &warn, "probe.videoFormat").0, Status::Warn);
+        assert_eq!(status_of(&p, &warn, "probe.audioFormat").0, Status::Warn);
+        // outside: FAIL
+        let bad = format_info("QuickTime", "Apple ProRes 422 HQ", "YUV 4:2:2 10-bit", Some(("AAC", 48_000, None)));
+        for id in ["probe.container", "probe.videoFormat", "probe.audioFormat"] {
+            assert_eq!(status_of(&p, &bad, id).0, Status::Fail, "{id}");
+        }
+        // a pixel format label that does not give bit depth and chroma is never guessed
+        let unknown = format_info("Matroska", "FFV1", "RGBA", Some(("PCM", 48_000, None)));
+        let (st, why) = status_of(&p, &unknown, "probe.videoFormat");
+        assert_eq!(st, Status::NotRun);
+        assert!(why.unwrap().contains("bit depth"));
+        assert_eq!(status_of(&p, &unknown, "probe.audioFormat").0, Status::NotRun);
+        // a failure outranks an unreadable aspect
+        let both = format_info("Matroska", "H.264", "RGBA", None);
+        assert_eq!(status_of(&p, &both, "probe.videoFormat").0, Status::Fail);
+        assert_eq!(status_of(&p, &both, "probe.audioFormat").0, Status::Fail, "no audio stream");
+        // the file does not open: NOT_RUN
+        let mut closed = good.clone();
+        closed.open_error = Some("gone".into());
+        assert_eq!(status_of(&p, &closed, "probe.container").0, Status::NotRun);
+    }
+
+    #[test]
+    fn colour_target_compares_the_stream_colour() {
+        let p = QcProfile::from_toml(&ARCHIVE.replace("alpha = \"forbid\"", "alpha = \"forbid\"\ncolor = { transfer = [\"bt709\", \"pq\"] }")).unwrap();
+        let mut f = format_info("Matroska", "FFV1", "YUV 4:2:2 10-bit", None);
+        if let Some(v) = f.info.as_mut().and_then(|i| i.video.as_mut()) {
+            v.color.transfer = cfa4_color::Transfer::Pq;
+        }
+        assert_eq!(status_of(&p, &f, "probe.colorTarget").0, Status::Pass);
+        if let Some(v) = f.info.as_mut().and_then(|i| i.video.as_mut()) {
+            v.color.transfer = cfa4_color::Transfer::Hlg;
+        }
+        assert_eq!(status_of(&p, &f, "probe.colorTarget").0, Status::Fail);
+    }
+
+    #[test]
+    fn alpha_rules() {
+        let p = QcProfile::from_toml(ARCHIVE).unwrap();
+        let mut f = format_info("Matroska", "FFV1", "YUV 4:2:2 10-bit", None);
+        if let Some(v) = f.info.as_mut().and_then(|i| i.video.as_mut()) {
+            v.has_alpha = true;
+        }
+        assert_eq!(status_of(&p, &f, "probe.videoFormat").0, Status::Fail);
     }
 
     /// An AV1 (or any) stream this build has no decoder for: NOT_RUN with the reason, never PASS.
