@@ -331,6 +331,7 @@ fn the_validator_key_of_a_video_track_sees_every_display_property() {
         VideoInfo { crop: (1, 0, 0, 0), ..base.clone() },
         VideoInfo { display_width: Some(32), ..base.clone() },
         VideoInfo { display_height: Some(24), ..base.clone() },
+        VideoInfo { display_unit: 3, ..base.clone() },
         VideoInfo { stereo_mode: Some(1), ..base.clone() },
         VideoInfo { alpha_mode: 1, ..base.clone() },
         VideoInfo { colour_space: Some(*b"I420"), ..base.clone() },
