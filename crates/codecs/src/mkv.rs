@@ -767,7 +767,7 @@ impl MkvSource {
                 frame_rate: rate,
                 par,
                 codec: uncompressed_label(t, &v).unwrap_or_else(|| codec_label(&t.codec)),
-                pixel_format: String::new(),
+                pixel_format: ffv1_pixel_format(&t.codec, private),
                 color,
                 has_alpha: v.alpha_mode != 0,
                 bitrate,
@@ -1312,5 +1312,33 @@ mod vfw_fourcc_tests {
             assert!(crate::make_video_decoder(&e).is_ok(), "{} has no decoder", String::from_utf8_lossy(f));
         }
         assert!(entry(b"ZZZZ").is_none());
+    }
+}
+
+/// The pixel format label (`YUV 4:2:2 10-bit`) of an FFV1 stream from its configuration record,
+/// empty for any other codec and for FFV1 versions 0 and 1, which carry no record.
+fn ffv1_pixel_format(codec: &Codec, private: &[u8]) -> String {
+    let ffv1 = match codec {
+        Codec::Other(id) => id == "V_FFV1",
+        Codec::VfwFourcc { fourcc, .. } => fourcc.eq_ignore_ascii_case(b"FFV1"),
+        _ => false,
+    };
+    if !ffv1 {
+        return String::new();
+    }
+    let record = match codec {
+        Codec::VfwFourcc { bitmap_info_header, .. } => bitmap_info_header.get(40..).unwrap_or_default(),
+        _ => private,
+    };
+    let Some(i) = cfa4_ffv1::stream_info(record) else { return String::new() };
+    match i.format {
+        cfa4_ffv1::Format::Gray => format!("Gray {}-bit", i.bits),
+        cfa4_ffv1::Format::Rgb => format!("RGB 4:4:4 {}-bit", i.bits),
+        cfa4_ffv1::Format::Yuv { log2_h, log2_v } => match (log2_h, log2_v) {
+            (1, 1) => format!("YUV 4:2:0 {}-bit", i.bits),
+            (1, 0) => format!("YUV 4:2:2 {}-bit", i.bits),
+            (0, 0) => format!("YUV 4:4:4 {}-bit", i.bits),
+            _ => format!("YUV 4:x:x {}-bit", i.bits),
+        },
     }
 }

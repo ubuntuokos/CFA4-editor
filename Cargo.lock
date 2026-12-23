@@ -3009,6 +3009,7 @@ dependencies = [
  "cfa4-isobmff",
  "cfa4-media",
  "cfa4-mxf",
+ "cfa4-prores",
  "cfa4-testkit",
  "cfa4-time",
  "png",
