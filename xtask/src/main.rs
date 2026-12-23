@@ -254,6 +254,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("creative-workflow", "gate"),
     ("creative-workflow", "tasks"),
     ("dcp-inspect", "dcp-validate"),
+    ("pkg-validate", "qc"),
     ("vdb", "sandbox"),
     ("account-client", "fetch-client"),
     ("usd-probe", "sandbox"),

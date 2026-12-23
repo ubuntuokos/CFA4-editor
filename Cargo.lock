@@ -2891,6 +2891,7 @@ version = "0.10.0"
 dependencies = [
  "blake3",
  "cfa4-dcp-validate",
+ "cfa4-qc",
  "serde",
  "serde_json",
  "sha2",
