@@ -34,10 +34,17 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   reference output.
 - Stage 3c: frequency-domain noise shaping (7.11): `DecodeFdShapingSideBits()`, LSF dequantization from tables
   B.34 to B.46, LPC spectral envelope (weighting, pre-rotation, 512-point transform, 4-fold interpolation) and the
-  sub-band inverse shaping with table B.47. **The LSF-to-LPC conversion is `Unsupported`**: the standard defers to
-  3GPP TS 26.445 clause 5.1.9 (not part of its text) and does not give the LSF frequency scale. Assumed: the LPC
-  polynomial sign convention, magnitude (not squared) for `rawLpcGain`, linear interpolation phase, band scaling
-  by the band mean; see `fdns.rs`.
+  sub-band inverse shaping with table B.47. The LSF-to-LPC conversion
+  follows 3GPP TS 26.445 clause 5.1.9.7 (formulas (59) to (62), the text the standard points to; the file is in
+  the project's source folder, not committed): LSF in Hz on the `[0, 24000]` scale (the encoder's rate is fixed to
+  48 kHz, 7.11 encoder description; table B.46 spans 816 to 22046), `q = cos(pi f / 24000)`, `F1` from the even and
+  `F2` from the odd (0-based) LSPs. The 3GPP text misprints `a_(16-i)` (51) and `i = 8..16` (62); the consistent
+  G.729 style forms `a_(17-i)` of the degree 17 polynomials `A(z) +- z^-17 A(1/z)` are used. Tested by placing
+  the LSP roots (`A(w) +- e^{-j17w} A(-w) = 0` at every LSF) and by a LSF to LPC to LSF round trip with the
+  text's root search (100 grid points, 4 halvings; test only). No LSF stabilisation or ordering check is applied (the
+  standard has none). Assumed: the LPC polynomial is `A(z) = sum lpc[i] z^-i` with `lpc[0] = 1` (the 3GPP
+  convention; formula (24) is the same filter in predictor form), magnitude (not squared) for `rawLpcGain`, linear
+  interpolation phase, band scaling by the band mean; see `fdns.rs`.
 - Stage 4a: dual-channel stereo (7.5): `DecodeStereoSideBits()`, `availableBits`, channel byte split
   (formulas (5) to (7)), M/S upmixing (8), (9) and inverse ILD (10), read as `16 / IldQIdx - 1` (the printed
   precedence is ambiguous; `IldQIdx == 0` is rejected). MCR (`useMcr == 1`, up to 32 kbit/s) only parses its
