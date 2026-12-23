@@ -101,7 +101,8 @@ A KDM for one projector (its media block's certificate, a PEM file the cinema se
 - Times are UTC (`YYYY-MM-DD HH:MM:SS`); `validFrom` defaults to `now`. Give either `validFor` (`hours`,
   `days`, `weeks`, `years`) or `validUntil`.
 - `formulation`: `modifiedTransitional1` (default), `multipleModifiedTransitional1`, `dciAny`, `dciSpecific`
-  (with `trustedDevices`: certificate files).
+  (with `trustedDevices`: certificate files). The two DCI forms are refused for an Interop DCP, which takes only
+  the transitional ones (ISDCF-08); nothing runs then.
 - `disableForensicMarkingPicture`, `disableForensicMarkingAudio`: only when the distributor asks for it.
 - It returns `{"kdms": [...]}`, the KDM file(s) written into `output`. The signing chain is the one in the configuration folder
   (`configDir`, by default `~/.config/cfa4/dcpomatic`), the same one that signed the DCP.
@@ -116,7 +117,8 @@ DCP-o-matic's configuration and signing chain live in `~/.config/cfa4/dcpomatic`
 subfolder), so the user's own DCP-o-matic settings are never touched.
 
 Check the result with CFA4's DCP validation ([dcp-validation.md](dcp-validation.md)); the acceptance is the
-`full-integrity` profile, for SMPTE and Interop, with a subtitle track.
+`full-integrity` and `smpte-cinema` / `interop-cinema` profiles, for SMPTE and Interop, with a subtitle track,
+and libdcp's `dcpverify` (built with DCP-o-matic, not shipped) must report no error.
 
 ## In the Qt GUI (phase 4)
 

@@ -75,5 +75,5 @@ last message, missing tools, cancel (a background child in the group stops too),
 search (private folder or the development override, never `PATH`; the OpenSSL is required) and the container
 ids DCP-o-matic accepts, KDM arguments and subtitle files. The CI job `.github/workflows/dcpomatic.yml` builds
 the pinned DCP-o-matic, checks a real DCP with a subtitle track (SMPTE and Interop) with `cfa4-dcp-validate`'s
-`full-integrity` profile, and runs the engine's encrypted DCP → KDM → playback test
+`full-integrity` and cinema profiles and `dcpverify`, and runs the engine's encrypted DCP → KDM → playback test
 (`cfa4-engine`, `dcpomatic::real_tests`).
