@@ -32,6 +32,7 @@ Apache-2.0 OR BSD-3-Clause); this crate has no `unsafe`. Layer L1: it depends on
 | `modelConverter` | source model | output file | none | none |
 | `account` | TLS roots outside the system ones | the secret store's socket (`Context::secret_socket`) | connect to 443 (the sign-in's loopback listener is bound before it confines itself) | none |
 | `mediaOps` | the approved inputs, the skill and FFmpeg directories | the work directory (`Context::media_ops_work_dir`) | none | only `python3`, `ffmpeg`, `ffprobe` (`Context::helper_exes`) |
+| `agentHost` | app dirs, project, media, fonts | cache, runtime dir | none | none |
 
 "The system" is `SYSTEM_READ` (`/usr`, `/lib*`, `/etc`, `/opt/cfa4`, `/sys`, this process's own
 `/proc` entries, a few `/proc` summaries, the fontconfig cache), never `$HOME` or other processes'

@@ -34,6 +34,9 @@ pub enum ProcessKind {
     /// pinned skill scripts, which start CFA4's own `ffmpeg` and `ffprobe`. Reads the approved inputs and
     /// the program files, writes only into its work directory, no network, starts only the named programs.
     MediaOps,
+    /// The AI job's tool host (CFA4-AI-JOBS-001 D5): runs one engine command per tool call, reads
+    /// the project's media, writes only cache and runtime, no network, no program start.
+    AgentHost,
 }
 
 impl ProcessKind {
@@ -50,6 +53,7 @@ impl ProcessKind {
         ProcessKind::ModelConverter,
         ProcessKind::Account,
         ProcessKind::MediaOps,
+        ProcessKind::AgentHost,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -66,6 +70,7 @@ impl ProcessKind {
             ProcessKind::ModelConverter => "modelConverter",
             ProcessKind::Account => "account",
             ProcessKind::MediaOps => "mediaOps",
+            ProcessKind::AgentHost => "agentHost",
         }
     }
 
@@ -83,6 +88,7 @@ impl ProcessKind {
             ProcessKind::ModelConverter => "Model converter",
             ProcessKind::Account => "Account sign-in",
             ProcessKind::MediaOps => "Media operations (ffmpeg-skill adapter)",
+            ProcessKind::AgentHost => "Agent host (AI job tools)",
         }
     }
 
@@ -304,6 +310,15 @@ impl Profile {
                 read.extend(ctx.media.iter().cloned());
                 write.extend(some(&ctx.media_ops_work_dir));
                 exec.extend(ctx.helper_exes.iter().cloned());
+                (Network::None, false)
+            }
+            ProcessKind::AgentHost => {
+                // reads the project and its media, never writes the project itself
+                read.extend(ctx.project_dirs.iter().cloned());
+                read.extend(ctx.media.iter().cloned());
+                read.extend(ctx.font_dirs.iter().cloned());
+                write.extend(some(&ctx.cache_dir));
+                write.extend(some(&ctx.runtime_dir));
                 (Network::None, false)
             }
         };
