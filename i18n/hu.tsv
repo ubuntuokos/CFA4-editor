@@ -6666,3 +6666,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	DCP-o-matic Status	DCP-o-matic állapota
 	Make DCP with DCP-o-matic…	DCP készítése DCP-o-matic-kal…
 	Make KDM with DCP-o-matic…	KDM készítése DCP-o-matic-kal…
+	Brown-Conrady	Brown–Conrady
+	Undistort	Torzítás megszüntetése
+	Radial K1	Radiális K1
+	Radial K2	Radiális K2
+	Radial K3	Radiális K3
+	Tangential P1	Tangenciális P1
+	Tangential P2	Tangenciális P2
+	Focal Length (px, 0 = frame width)	Fókusztávolság (px, 0 = képszélesség)
+	Principal Point	Főpont
