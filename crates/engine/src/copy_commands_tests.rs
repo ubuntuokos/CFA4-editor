@@ -67,6 +67,22 @@ fn strict_mp4_copy_is_written_and_validated() {
     assert_eq!(v["passed"], true);
 }
 
+/// An MP4 source copies into Matroska through the same commands (SCE-001 P6.1), and the analysis offers it.
+#[test]
+fn an_mp4_source_is_copied_into_matroska_and_validated() {
+    let (mut s, src, dir) = setup("copy-mp4-mkv");
+    let a = s.execute("export.analyze", json!({"scope": "copy", "path": src.to_str().unwrap()})).unwrap();
+    let mkv = a["targets"].as_array().unwrap().iter().find(|t| t["guarantee"] == "bit-exact" && t["container"] == "mkv").cloned().unwrap();
+    assert_eq!(mkv["allowed"], true, "{mkv}");
+    let out = dir.join("copy.mkv");
+    let p = copy(&src, &out, json!({}));
+    let r = s.execute("export.start", p.clone()).unwrap();
+    assert_eq!(r["report"]["validation"]["result"], "PAYLOAD_BIT_EXACT: PASS");
+    assert!(out.is_file());
+    let v = s.execute("export.validate", p).unwrap();
+    assert_eq!(v["passed"], true, "{v}");
+}
+
 #[test]
 fn strict_copy_into_a_transport_stream_is_refused_without_a_file() {
     let (mut s, src, dir) = setup("copy-strict-ts");
