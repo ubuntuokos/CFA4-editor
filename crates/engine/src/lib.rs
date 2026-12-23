@@ -19,6 +19,9 @@ pub mod as02_import;
 mod atrac_convert;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera_proxies;
