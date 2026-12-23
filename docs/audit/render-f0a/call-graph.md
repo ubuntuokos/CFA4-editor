@@ -1090,12 +1090,14 @@ A többi 876 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (37)
+### Job, sor, folyamat, megszakítás (39)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
 | `cfa4-cli` | `ff_args.rs` | struct | `FfJob` |
 | `cfa4-engine` | `ai_jobs_approval.rs` | struct | `AiJobAudit` |
+| `cfa4-engine` | `ai_jobs_commands.rs` | struct | `AiJobs` |
+| `cfa4-engine` | `ai_jobs_commands.rs` | struct | `JobRecord` |
 | `cfa4-engine` | `autosave.rs` | struct | `Status` |
 | `cfa4-engine` | `autosave.rs` | enum | `WorkerEvent` |
 | `cfa4-engine` | `dcp_export.rs` | enum | `DcpStatus` |
