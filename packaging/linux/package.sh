@@ -181,8 +181,9 @@ fi
 # CFA4's DCP-o-matic, only in the .deb (D9): a tree of its own, like the .deb's FFmpeg.
 DCPOM_DEB="$WORK/deb-dcpomatic"
 if has deb; then
+  DCPOMATIC_VERSION="$(bash "$HERE/dcpomatic-version.sh")"
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
-    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-2.18.51-source.tar.gz"
+    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)

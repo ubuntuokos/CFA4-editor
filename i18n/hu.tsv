@@ -6675,3 +6675,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Tangential P2	Tangenciális P2
 	Focal Length (px, 0 = frame width)	Fókusztávolság (px, 0 = képszélesség)
 	Principal Point	Főpont
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	A DCP-o-matic csak a CFA4 .deb csomagjában érhető el.

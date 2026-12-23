@@ -64,6 +64,9 @@ def test_unavailable_reason_says_why_and_where() -> None:
     why = unavailable_reason({"available": False, "dir": "/usr/lib/cfa4/dcpomatic", "error": "dcpomatic2_cli is missing"})
     assert "/usr/lib/cfa4/dcpomatic" in why and "dcpomatic2_cli is missing" in why
     assert unavailable_reason(None)
+    # CFA4-DCPOMATIC-002 K5 (D6): no private folder at all is a package without DCP-o-matic, not damage
+    other = unavailable_reason({"available": False, "notInThisPackage": True, "dir": "/usr/lib/cfa4/dcpomatic", "error": "x"})
+    assert ".deb" in other and "damaged" not in other and "/usr/lib" not in other
     assert unavailable_reason("garbage")
 
 

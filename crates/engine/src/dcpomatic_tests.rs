@@ -86,6 +86,7 @@ fn commands_are_registered() {
     let mut s = crate::Session::default();
     let st = status(&mut s, &json!({})).unwrap();
     assert!(st["available"].is_boolean() && st["minimumVersion"] == "2.18.51", "{st}");
+    assert!(st["available"] == true || st["notInThisPackage"].is_boolean(), "{st}");
 }
 
 #[test]
