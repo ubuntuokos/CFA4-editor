@@ -130,6 +130,9 @@ pub(crate) struct Frame {
     pub(crate) field: Option<FieldType>,
     /// S-filter strength for this picture's luma plane (`f32ToU16` of the strength, 0 = off).
     pub(crate) sharpen: u16,
+    /// Dither strength of this picture (0 = off): the 5-bit strength when dithering is on and
+    /// the dither type is not "none".
+    pub(crate) dither_strength: u8,
     pub(crate) dequant_offset: i32,
     pub(crate) dequant_offset_const: bool,
     pub(crate) loq_enabled: [bool; 2],
@@ -454,7 +457,9 @@ fn parse_picture(r: &mut Bytes<'_>, g: &Global, f: &mut Frame, p: &mut Persisten
         p.dither_enabled = false;
     }
     if p.dither_enabled {
-        return Err(Error::Unsupported("LCEVC dithering"));
+        // dithering_type (2 bits), reserved (1 bit), dithering_strength (5 bits)
+        let v = r.u8()?;
+        f.dither_strength = if (v >> 6) & 3 != 0 { v & 0x1F } else { 0 };
     }
     f.set = true;
     Ok(())
