@@ -174,7 +174,6 @@ class Command:
             human_only=bool(raw.get("humanOnly", False)),
             shortcuts=shortcuts,
             panel_shortcuts=panel_shortcuts,
-            human_only=bool(raw.get("humanOnly", False)),
         )
 
     @property
