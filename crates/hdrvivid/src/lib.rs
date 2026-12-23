@@ -615,3 +615,5 @@ fn version_of(oriented: u16) -> Option<u8> {
         _ => None,
     }
 }
+
+pub mod embed;

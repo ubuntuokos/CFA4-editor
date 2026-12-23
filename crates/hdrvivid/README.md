@@ -25,7 +25,7 @@ Plan: HDR Vivid chapter (step H1) of the codec backlog plan (CFA4-Plans).
 | `T35Payload` (codes + dynamic metadata, Table 3) and `AvsDynamicExtension` (header `0x55`, country `0x26`, codes, Table 5) | done |
 | Version mapping (oriented code `0x0005`..`0x0008` = 1.0..4.0), SDR marker (target `2080`), scaled value accessors | done |
 | 21-zero-bit rule (§6.13) checked on every AVS write | done |
-| SEI NAL wrapping (H.264 / HEVC / VVC), AVS start code splitting, MP4 `cuvv`, HLS / DASH strings | H2, not yet |
+| SEI NAL units (H.264 / HEVC / VVC prefix SEI, `embed::dynamic_sei_nal` / `dynamic_from_sei_nal`), static metadata as `mastering_display_colour_volume` / `content_light_level_info`, AVS extension writing and scanning, MP4 `cuvv` box, HLS / DASH `cuvv.<map>` strings (`embed` module) | done (H2); binding into the codec crates and the MP4 muxer / demuxer is separate |
 | Tone mapping (§9–11) | H3, own plan |
 
 Parsing refuses only structural errors (end of data, wrong identifiers, a zero marker bit); reserved or out-of-range
@@ -43,5 +43,4 @@ not 1) gives a `Dynamic` with no body. The reserved bits are ignored (§6.13).
 
 `tests/syntax.rs`: bit strings derived by hand from the syntax tables (T.35 statistical and curve mode, AVS form,
 static metadata), wrong identifiers, truncation, a zero marker bit, values that do not fit, `proptest` round trips of
-random in-range metadata in both framings, and hostile random bytes into every parser (no panic). Oracle test against
-the FFmpeg `ffprobe` side data (a T.35 HEVC stream): step H2, with the `CFA--ffmpeg` build.
+random in-range metadata in both framings, and hostile random bytes into every parser (no panic). `tests/embed.rs`: SEI NAL round trips in all three codecs, other T.35 providers left alone, AVS scanning, `cuvv`, descriptor strings. `tests/oracle.rs`: an HEVC stream (ffmpeg + libx265) with our SEI NAL; `ffprobe -show_frames` must read the same statistics, flags and counts (skips when ffmpeg / libx265 are missing; CI uses the `CFA--ffmpeg` build). Locally FFmpeg 6.1.1 passed.
