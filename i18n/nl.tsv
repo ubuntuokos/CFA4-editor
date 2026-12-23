@@ -708,6 +708,13 @@
 	Tangential P2	Tangentieel P2
 	Focal Length (px, 0 = frame width)	Brandpuntsafstand (px, 0 = beeldbreedte)
 	Principal Point	Hoofdpunt
+	Shadow/Reflection Catcher	Schaduw-/reflectievanger
+	Unshadowed Brightness (0 = brightest surface)	Helderheid zonder schaduw (0 = helderste oppervlak)
+	Shadow Threshold	Schaduwdrempel
+	Shadow Density	Schaduwdichtheid
+	Reflectivity	Reflectiviteit
+	Add Reflection To Plate	Reflectie aan opname toevoegen
+	Reflection	Reflectie
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Maak een ondertiteltrack of importeer een ondertitelbestand.
 	Create captions	Ondertitels maken

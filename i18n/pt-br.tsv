@@ -708,6 +708,13 @@
 	Tangential P2	Tangencial P2
 	Focal Length (px, 0 = frame width)	Distância focal (px, 0 = largura do quadro)
 	Principal Point	Ponto principal
+	Shadow/Reflection Catcher	Captador de sombras e reflexos
+	Unshadowed Brightness (0 = brightest surface)	Brilho sem sombra (0 = superfície mais clara)
+	Shadow Threshold	Limiar da sombra
+	Shadow Density	Densidade da sombra
+	Reflectivity	Refletividade
+	Add Reflection To Plate	Adicionar reflexo ao plano
+	Reflection	Reflexo
 	{n} clip(s): {names}	{n} clipe(s): {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clipe(s) selecionado(s); o clipe da faixa de referência não se move.
 	Synchronize Point	Ponto de sincronização

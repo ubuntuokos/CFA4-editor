@@ -708,6 +708,13 @@
 	Tangential P2	Tiếp tuyến P2
 	Focal Length (px, 0 = frame width)	Tiêu cự (px, 0 = chiều rộng khung hình)
 	Principal Point	Điểm chính
+	Shadow/Reflection Catcher	Bộ bắt bóng đổ/phản chiếu
+	Unshadowed Brightness (0 = brightest surface)	Độ sáng không bóng (0 = bề mặt sáng nhất)
+	Shadow Threshold	Ngưỡng bóng đổ
+	Shadow Density	Mật độ bóng đổ
+	Reflectivity	Độ phản xạ
+	Add Reflection To Plate	Cộng phản chiếu vào cảnh quay
+	Reflection	Phản chiếu
 	No matching captions.	Không có phụ đề khớp.
 	No matching text.	Không có văn bản khớp.
 	No text graphics in this sequence. Add text with the Type tool.	Chuỗi này không có đồ họa văn bản. Hãy thêm văn bản bằng công cụ Văn bản.

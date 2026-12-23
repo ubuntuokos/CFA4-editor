@@ -708,6 +708,13 @@
 	Tangential P2	Tangentiel P2
 	Focal Length (px, 0 = frame width)	Brændvidde (px, 0 = billedbredde)
 	Principal Point	Hovedpunkt
+	Shadow/Reflection Catcher	Skygge-/refleksionsfanger
+	Unshadowed Brightness (0 = brightest surface)	Lysstyrke uden skygge (0 = lyseste overflade)
+	Shadow Threshold	Skyggetærskel
+	Shadow Density	Skyggetæthed
+	Reflectivity	Reflektivitet
+	Add Reflection To Plate	Føj refleksion til optagelsen
+	Reflection	Refleksion
 	Look	Look
 	Look LUT	Look-LUT
 	Luma Max	Luma maks.

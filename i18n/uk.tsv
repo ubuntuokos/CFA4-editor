@@ -708,6 +708,13 @@
 	Tangential P2	Тангенціальний P2
 	Focal Length (px, 0 = frame width)	Фокусна відстань (px, 0 = ширина кадру)
 	Principal Point	Головна точка
+	Shadow/Reflection Catcher	Приймач тіней і відбиттів
+	Unshadowed Brightness (0 = brightest surface)	Яскравість без тіні (0 = найяскравіша поверхня)
+	Shadow Threshold	Поріг тіні
+	Shadow Density	Щільність тіні
+	Reflectivity	Відбивна здатність
+	Add Reflection To Plate	Додати відбиття до кадру
+	Reflection	Відбиття
 	Go to Out (Shift+O)	До точки виходу (Shift+O)
 	Insert (,)	Вставлення (,)
 	Overwrite (.)	Перезапис (.)

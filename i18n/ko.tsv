@@ -708,6 +708,13 @@
 	Tangential P2	접선 P2
 	Focal Length (px, 0 = frame width)	초점 거리 (px, 0 = 프레임 너비)
 	Principal Point	주점
+	Shadow/Reflection Catcher	그림자/반사 캐처
+	Unshadowed Brightness (0 = brightest surface)	그림자 없는 밝기 (0 = 가장 밝은 면)
+	Shadow Threshold	그림자 임계값
+	Shadow Density	그림자 밀도
+	Reflectivity	반사율
+	Add Reflection To Plate	반사를 원본 영상에 더하기
+	Reflection	반사
 	Containers	컨테이너
 	Contains	포함
 	Contains:	포함:

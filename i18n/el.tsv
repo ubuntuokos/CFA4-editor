@@ -708,6 +708,13 @@
 	Tangential P2	Εφαπτομενικό P2
 	Focal Length (px, 0 = frame width)	Εστιακή απόσταση (px, 0 = πλάτος καρέ)
 	Principal Point	Κύριο σημείο
+	Shadow/Reflection Catcher	Σύλληψη σκιάς/ανάκλασης
+	Unshadowed Brightness (0 = brightest surface)	Φωτεινότητα χωρίς σκιά (0 = φωτεινότερη επιφάνεια)
+	Shadow Threshold	Κατώφλι σκιάς
+	Shadow Density	Πυκνότητα σκιάς
+	Reflectivity	Ανακλαστικότητα
+	Add Reflection To Plate	Προσθήκη ανάκλασης στο πλάνο
+	Reflection	Ανάκλαση
 	Create new caption track	Δημιουργία νέου κομματιού υποτίτλων
 	Delete selected captions	Διαγραφή επιλεγμένων υποτίτλων
 	Export captions…	Εξαγωγή υποτίτλων…

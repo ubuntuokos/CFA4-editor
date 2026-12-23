@@ -708,6 +708,13 @@
 	Tangential P2	Tangensial P2
 	Focal Length (px, 0 = frame width)	Panjang fokus (px, 0 = lebar bingkai)
 	Principal Point	Titik utama
+	Shadow/Reflection Catcher	Penangkap Bayangan/Pantulan
+	Unshadowed Brightness (0 = brightest surface)	Kecerahan tanpa bayangan (0 = permukaan paling terang)
+	Shadow Threshold	Ambang bayangan
+	Shadow Density	Kepadatan bayangan
+	Reflectivity	Reflektivitas
+	Add Reflection To Plate	Tambahkan pantulan ke plat
+	Reflection	Pantulan
 	Synchronize Clips	Sinkronkan Klip
 	Clip Name:	Nama Klip:
 	Sequence Name:	Nama Sekuens:

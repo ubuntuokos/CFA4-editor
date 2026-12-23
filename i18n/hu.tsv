@@ -499,6 +499,13 @@
 	Subtract	Kivonás
 	Synchronize…	Szinkronizálás…
 	Artistic	Művészi
+	Shadow/Reflection Catcher	Árnyék-/tükröződésfogó
+	Unshadowed Brightness (0 = brightest surface)	Árnyékolatlan fényerő (0 = a legfényesebb felület)
+	Shadow Threshold	Árnyékküszöb
+	Shadow Density	Árnyéksűrűség
+	Reflectivity	Tükrözőképesség
+	Add Reflection To Plate	Tükröződés hozzáadása a felvételhez
+	Reflection	Tükröződés
 	Synthetic	Szintetikus
 	Tan	Homok
 	Target Bitrate	Célbitráta

@@ -708,6 +708,13 @@
 	Tangential P2	Tangentiel P2
 	Focal Length (px, 0 = frame width)	Focale (px, 0 = largeur de l'image)
 	Principal Point	Point principal
+	Shadow/Reflection Catcher	Capteur d'ombres et de reflets
+	Unshadowed Brightness (0 = brightest surface)	Luminosité sans ombre (0 = surface la plus claire)
+	Shadow Threshold	Seuil d'ombre
+	Shadow Density	Densité de l'ombre
+	Reflectivity	Réflectivité
+	Add Reflection To Plate	Ajouter le reflet au plan
+	Reflection	Reflet
 	Synchronize Point	Point de synchronisation
 	Ignore Hours	Ignorer les heures
 	first marker	premier marqueur

@@ -708,6 +708,13 @@
 	Tangential P2	Tangencialni P2
 	Focal Length (px, 0 = frame width)	Goriščna razdalja (px, 0 = širina sličice)
 	Principal Point	Glavna točka
+	Shadow/Reflection Catcher	Lovilec senc in odsevov
+	Unshadowed Brightness (0 = brightest surface)	Svetlost brez sence (0 = najsvetlejša površina)
+	Shadow Threshold	Prag sence
+	Shadow Density	Gostota sence
+	Reflectivity	Odbojnost
+	Add Reflection To Plate	Dodaj odsev posnetku
+	Reflection	Odsev
 	RGB	RGB
 	RGB-White	RGB-belo
 	Rec. 2100	Rec. 2100

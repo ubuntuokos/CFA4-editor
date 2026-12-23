@@ -708,6 +708,13 @@
 	Tangential P2	Tangencijalni P2
 	Focal Length (px, 0 = frame width)	Žarišna duljina (px, 0 = širina kadra)
 	Principal Point	Glavna točka
+	Shadow/Reflection Catcher	Hvatač sjena i refleksija
+	Unshadowed Brightness (0 = brightest surface)	Svjetlina bez sjene (0 = najsvjetlija površina)
+	Shadow Threshold	Prag sjene
+	Shadow Density	Gustoća sjene
+	Reflectivity	Refleksivnost
+	Add Reflection To Plate	Dodaj refleksiju snimci
+	Reflection	Refleksija
 	Vectorscope (YUV)	Vektorskop (YUV)
 	Vectorscope + Waveform YC	Vektorskop + valni oblik YC
 	Vectorscope HLS	Vektorskop HLS

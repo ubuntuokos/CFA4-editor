@@ -708,6 +708,13 @@
 	Tangential P2	Тангенциален P2
 	Focal Length (px, 0 = frame width)	Фокусно разстояние (px, 0 = ширина на кадъра)
 	Principal Point	Главна точка
+	Shadow/Reflection Catcher	Улавяне на сенки и отражения
+	Unshadowed Brightness (0 = brightest surface)	Яркост без сянка (0 = най-ярка повърхност)
+	Shadow Threshold	Праг на сянката
+	Shadow Density	Плътност на сянката
+	Reflectivity	Отразителност
+	Add Reflection To Plate	Добавяне на отражението към кадъра
+	Reflection	Отражение
 	Cannot open {dir}: {e}	{dir} не може да бъде отворена: {e}
 	Clear Recent Directories	Изчистване на последните директории
 	Create Folder For Imported Projects	Създаване на папка за импортираните проекти

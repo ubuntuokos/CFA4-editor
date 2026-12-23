@@ -708,6 +708,13 @@
 	Tangential P2	Tangencial P2
 	Focal Length (px, 0 = frame width)	Distancia focal (px, 0 = ancho del fotograma)
 	Principal Point	Punto principal
+	Shadow/Reflection Catcher	Receptor de sombras y reflejos
+	Unshadowed Brightness (0 = brightest surface)	Brillo sin sombra (0 = superficie más brillante)
+	Shadow Threshold	Umbral de sombra
+	Shadow Density	Densidad de la sombra
+	Reflectivity	Reflectividad
+	Add Reflection To Plate	Añadir el reflejo a la toma
+	Reflection	Reflejo
 	Ignore Hours	Ignorar horas
 	first marker	primer marcador
 	Offset Audio by:	Desplazar el audio:

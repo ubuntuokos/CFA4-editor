@@ -708,6 +708,13 @@
 	Tangential P2	Tangential P2
 	Focal Length (px, 0 = frame width)	Brennweite (px, 0 = Bildbreite)
 	Principal Point	Hauptpunkt
+	Shadow/Reflection Catcher	Schatten-/Reflexionsfänger
+	Unshadowed Brightness (0 = brightest surface)	Helligkeit ohne Schatten (0 = hellste Fläche)
+	Shadow Threshold	Schattenschwelle
+	Shadow Density	Schattendichte
+	Reflectivity	Reflexionsgrad
+	Add Reflection To Plate	Reflexion zur Aufnahme addieren
+	Reflection	Reflexion
 	Edit Cameras…	Kameras bearbeiten…
 	Add Marker (M)	Marker hinzufügen (M)
 	Mark In (I)	In-Punkt setzen (I)

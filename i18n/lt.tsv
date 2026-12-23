@@ -708,6 +708,13 @@
 	Tangential P2	Tangentinis P2
 	Focal Length (px, 0 = frame width)	Židinio nuotolis (px, 0 = kadro plotis)
 	Principal Point	Pagrindinis taškas
+	Shadow/Reflection Catcher	Šešėlių ir atspindžių gaudyklė
+	Unshadowed Brightness (0 = brightest surface)	Ryškumas be šešėlio (0 = ryškiausias paviršius)
+	Shadow Threshold	Šešėlio slenkstis
+	Shadow Density	Šešėlio tankis
+	Reflectivity	Atspindėjimo geba
+	Add Reflection To Plate	Pridėti atspindį prie kadro
+	Reflection	Atspindys
 	Signal Scale	Signalo skalė
 	Vectorscope (YUV)	Vektorskopas (YUV)
 	Vectorscope + Waveform YC	Vektorskopas + bangos forma YC

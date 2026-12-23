@@ -708,6 +708,13 @@
 	Tangential P2	接線 P2
 	Focal Length (px, 0 = frame width)	焦点距離（px、0＝フレーム幅）
 	Principal Point	主点
+	Shadow/Reflection Catcher	シャドウ／反射キャッチャー
+	Unshadowed Brightness (0 = brightest surface)	影なしの明るさ（0＝最も明るい面）
+	Shadow Threshold	シャドウのしきい値
+	Shadow Density	シャドウの濃度
+	Reflectivity	反射率
+	Add Reflection To Plate	反射をプレートに加算
+	Reflection	反射
 	 frames	 フレーム
 	Reference track:	基準トラック:
 	lowest (V1…)	最下段 (V1…)

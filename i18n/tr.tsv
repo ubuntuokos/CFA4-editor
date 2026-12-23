@@ -708,6 +708,13 @@
 	Tangential P2	Teğetsel P2
 	Focal Length (px, 0 = frame width)	Odak uzaklığı (px, 0 = kare genişliği)
 	Principal Point	Ana nokta
+	Shadow/Reflection Catcher	Gölge/Yansıma Yakalayıcı
+	Unshadowed Brightness (0 = brightest surface)	Gölgesiz parlaklık (0 = en parlak yüzey)
+	Shadow Threshold	Gölge eşiği
+	Shadow Density	Gölge yoğunluğu
+	Reflectivity	Yansıtıcılık
+	Add Reflection To Plate	Yansımayı çekime ekle
+	Reflection	Yansıma
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Bir altyazı parçası oluşturun veya altyazı dosyası içe aktarın.
 	Create captions	Altyazı oluştur

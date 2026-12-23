@@ -708,6 +708,13 @@
 	Tangential P2	Styczny P2
 	Focal Length (px, 0 = frame width)	Ogniskowa (px, 0 = szerokość klatki)
 	Principal Point	Punkt główny
+	Shadow/Reflection Catcher	Łapacz cieni i odbić
+	Unshadowed Brightness (0 = brightest surface)	Jasność bez cienia (0 = najjaśniejsza powierzchnia)
+	Shadow Threshold	Próg cienia
+	Shadow Density	Gęstość cienia
+	Reflectivity	Odbijalność
+	Add Reflection To Plate	Dodaj odbicie do ujęcia
+	Reflection	Odbicie
 	Out	Wyjście
 	Position: bottom	Położenie: dół
 	Position: middle	Położenie: środek

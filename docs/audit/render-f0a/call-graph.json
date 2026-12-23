@@ -16724,6 +16724,16 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-render/vfx/catcher.rs",
+   "item": "luma709",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/vfx/catcher.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-render/vfx/color.rs",
    "item": "Matrix",
    "to": "cfa4-color"

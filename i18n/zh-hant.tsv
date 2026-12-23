@@ -708,6 +708,13 @@
 	Tangential P2	切向 P2
 	Focal Length (px, 0 = frame width)	焦距（px，0 = 影格寬度）
 	Principal Point	主點
+	Shadow/Reflection Catcher	陰影／反射擷取器
+	Unshadowed Brightness (0 = brightest surface)	無陰影亮度（0 = 最亮的表面）
+	Shadow Threshold	陰影臨界值
+	Shadow Density	陰影密度
+	Reflectivity	反射率
+	Add Reflection To Plate	將反射加到素材
+	Reflection	反射
 	No matching text.	沒有匹配的文字。
 	No text graphics in this sequence. Add text with the Type tool.	此序列中沒有文字圖形。請使用文字工具新增文字。
 	Open a sequence to search its graphics	開啟序列以搜尋其圖形

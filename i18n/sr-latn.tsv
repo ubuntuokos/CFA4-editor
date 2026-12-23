@@ -708,6 +708,13 @@
 	Tangential P2	Tangencijalni P2
 	Focal Length (px, 0 = frame width)	Žižna daljina (px, 0 = širina kadra)
 	Principal Point	Glavna tačka
+	Shadow/Reflection Catcher	Hvatač senki i refleksija
+	Unshadowed Brightness (0 = brightest surface)	Svetlina bez senke (0 = najsvetlija površina)
+	Shadow Threshold	Prag senke
+	Shadow Density	Gustina senke
+	Reflectivity	Refleksivnost
+	Add Reflection To Plate	Dodaj refleksiju snimku
+	Reflection	Refleksija
 	{sel} of {total} items selected	Izabrano {sel} od {total} stavki
 	{total} items	{total} stavki
 	#	#

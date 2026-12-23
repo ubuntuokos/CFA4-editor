@@ -837,6 +837,8 @@ graph LR
 | `cfa4-render/vfx/auto.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/blur.rs` | `cfa4-color` | `linear_to_srgb` |
 | `cfa4-render/vfx/blur.rs` | `cfa4-project` | `EffectInstance` |
+| `cfa4-render/vfx/catcher.rs` | `cfa4-color` | `luma709` |
+| `cfa4-render/vfx/catcher.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/color.rs` | `cfa4-color` | `Matrix`, `linear_to_srgb`, `srgb_to_linear` |
 | `cfa4-render/vfx/color.rs` | `cfa4-project` | `EffectInstance`, `effect` |
 | `cfa4-render/vfx/color_looks.rs` | `cfa4-color` | `linear_to_srgb` |

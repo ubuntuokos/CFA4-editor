@@ -708,6 +708,13 @@
 	Tangential P2	Tangentsiaalne P2
 	Focal Length (px, 0 = frame width)	Fookuskaugus (px, 0 = kaadri laius)
 	Principal Point	Peapunkt
+	Shadow/Reflection Catcher	Varju ja peegelduse püüdja
+	Unshadowed Brightness (0 = brightest surface)	Heledus ilma varjuta (0 = kõige heledam pind)
+	Shadow Threshold	Varju lävi
+	Shadow Density	Varju tihedus
+	Reflectivity	Peegeldusvõime
+	Add Reflection To Plate	Lisa peegeldus kaadrile
+	Reflection	Peegeldus
 	Vectorscope YUV	Vektorskoop YUV
 	Waveform	Lainekuju
 	Waveform (Luma)	Lainekuju (luma)

@@ -708,6 +708,13 @@
 	Tangential P2	Tangenziale P2
 	Focal Length (px, 0 = frame width)	Lunghezza focale (px, 0 = larghezza fotogramma)
 	Principal Point	Punto principale
+	Shadow/Reflection Catcher	Cattura ombre e riflessi
+	Unshadowed Brightness (0 = brightest surface)	Luminosità senza ombra (0 = superficie più chiara)
+	Shadow Threshold	Soglia dell'ombra
+	Shadow Density	Densità dell'ombra
+	Reflectivity	Riflettività
+	Add Reflection To Plate	Aggiungi il riflesso alla ripresa
+	Reflection	Riflesso
 	Offset:	Sfalsamento:
 	 frames	 fotogrammi
 	Reference track:	Traccia di riferimento:
