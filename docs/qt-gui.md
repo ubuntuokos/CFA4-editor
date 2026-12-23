@@ -61,7 +61,9 @@ the chosen length (30, 15 or 60 s, optional keywords) with their score and why; 
 changing anything, and Use This Clip keeps only that stretch in one undo step (`quickClip.suggestClips`,
 `quickClip.applySuggestion`). Template from Reference… (also on the Trim step) turns a reference video into a
 skeleton: its shots are cut at the scene changes, its beats marked, and Replace Shot… puts your own picture into the
-chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). F2's framing is on the Trim step:
+chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). Quick Dub (on the Audio step) speaks the transcribed speech again with an installed narration voice, sentence by
+sentence in its own place, lowers, mutes or keeps the original voice, and replaces the captions with the dubbed text;
+another language is offered only when a translation model is installed (`quickClip.dub`). F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a

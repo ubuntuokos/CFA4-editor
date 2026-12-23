@@ -6559,3 +6559,15 @@ export.summary	Low	低
 	{path}: conforms to {profile}	{path}：符合 {profile}
 	{path}: does not conform to {profile}	{path}：不符合 {profile}
 	{path}: names no broadcast profile and does not conform	{path}：未指定廣播設定檔，且不符合
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	快速配音
+	Lower the original voice	降低原聲
+	Mute the original voice	靜音原聲
+	Keep the original voice	保留原聲
+	The transcript's language	逐字稿的語言
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	翻譯需要翻譯模型；尚未安裝，因此配音維持逐字稿的語言
+	Dubbing…	正在配音…
+	Dubbed: {count} sentences ({language})	已配音：{count} 句（{language}）
+	{count} sentences dubbed	已配音 {count} 句
+	{count} too long: shorten them with Fit to Clip	{count} 句過長：請用「配合剪輯」縮短
+	Transcribe the clip first: Captions ▸ Make Captions	請先轉錄剪輯：字幕 ▸ 建立字幕

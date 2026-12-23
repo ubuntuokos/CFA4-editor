@@ -6562,3 +6562,15 @@ export.summary	Low	madal
 	{path}: conforms to {profile}	{path}: vastab profiilile {profile}
 	{path}: does not conform to {profile}	{path}: ei vasta profiilile {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ei nimeta ringhäälinguprofiili ega vasta nõuetele
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Kiirdubleerimine
+	Lower the original voice	Vaigista algne hääl osaliselt
+	Mute the original voice	Summuta algne hääl
+	Keep the original voice	Säilita algne hääl
+	The transcript's language	Transkriptsiooni keel
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Tõlkimiseks on vaja tõlkemudelit; ühtegi pole paigaldatud, seega jääb dubleerimine transkriptsiooni keelde
+	Dubbing…	Dubleerimine…
+	Dubbed: {count} sentences ({language})	Dubleeritud: {count} lauset ({language})
+	{count} sentences dubbed	{count} lauset dubleeritud
+	{count} too long: shorten them with Fit to Clip	{count} liiga pikad: lühenda need funktsiooniga „Sobita klipiga“
+	Transcribe the clip first: Captions ▸ Make Captions	Transkribeeri klipp kõigepealt: Pealdised ▸ Loo pealdised

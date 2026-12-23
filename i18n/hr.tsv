@@ -6562,3 +6562,15 @@ export.summary	Low	niska
 	{path}: conforms to {profile}	{path}: odgovara profilu {profile}
 	{path}: does not conform to {profile}	{path}: ne odgovara profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ne navodi profil emitiranja i ne odgovara
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Brza sinkronizacija
+	Lower the original voice	Stišaj izvorni glas
+	Mute the original voice	Isključi izvorni glas
+	Keep the original voice	Zadrži izvorni glas
+	The transcript's language	Jezik transkripta
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Za prijevod je potreban model za prevođenje; nijedan nije instaliran, pa sinkronizacija ostaje na jeziku transkripta
+	Dubbing…	Sinkronizacija…
+	Dubbed: {count} sentences ({language})	Sinkronizirano: {count} rečenica ({language})
+	{count} sentences dubbed	Sinkronizirano rečenica: {count}
+	{count} too long: shorten them with Fit to Clip	{count} predugo: skratite ih pomoću „Prilagodi isječku”
+	Transcribe the clip first: Captions ▸ Make Captions	Najprije transkribirajte isječak: Titlovi ▸ Izradi titlove

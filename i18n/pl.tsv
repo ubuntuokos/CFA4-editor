@@ -6560,3 +6560,15 @@ export.summary	Low	niska
 	{path}: conforms to {profile}	{path}: spełnia wymagania profilu {profile}
 	{path}: does not conform to {profile}	{path}: nie spełnia wymagań profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: nie wskazuje profilu nadawczego i nie spełnia wymagań
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Szybki dubbing
+	Lower the original voice	Przycisz oryginalny głos
+	Mute the original voice	Wycisz oryginalny głos
+	Keep the original voice	Zachowaj oryginalny głos
+	The transcript's language	Język transkrypcji
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Tłumaczenie wymaga modelu tłumaczenia; żaden nie jest zainstalowany, więc dubbing pozostaje w języku transkrypcji
+	Dubbing…	Dubbing…
+	Dubbed: {count} sentences ({language})	Zdubbingowano: {count} zdań ({language})
+	{count} sentences dubbed	Zdubbingowano zdań: {count}
+	{count} too long: shorten them with Fit to Clip	{count} za długie: skróć je za pomocą „Dopasuj do klipu”
+	Transcribe the clip first: Captions ▸ Make Captions	Najpierw wykonaj transkrypcję klipu: Napisy ▸ Utwórz napisy

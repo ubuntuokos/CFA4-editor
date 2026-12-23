@@ -6541,3 +6541,15 @@
 	{path}: does not conform to {profile}	{path}：不符合 {profile}
 	{path}: names no broadcast profile and does not conform	{path}：未指明广播配置文件，且不符合
 	Batch Shots from Markers…	按标记批量导出镜头…
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	快速配音
+	Lower the original voice	降低原声
+	Mute the original voice	静音原声
+	Keep the original voice	保留原声
+	The transcript's language	转录文本的语言
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	翻译需要翻译模型；尚未安装，因此配音保持转录文本的语言
+	Dubbing…	正在配音…
+	Dubbed: {count} sentences ({language})	已配音：{count} 句（{language}）
+	{count} sentences dubbed	已配音 {count} 句
+	{count} too long: shorten them with Fit to Clip	{count} 句过长：请用“适配剪辑”缩短
+	Transcribe the clip first: Captions ▸ Make Captions	请先转录剪辑：字幕 ▸ 创建字幕

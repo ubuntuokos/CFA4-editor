@@ -6562,3 +6562,15 @@ export.summary	Low	χαμηλή
 	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
 	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
 	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Γρήγορη μεταγλώττιση
+	Lower the original voice	Χαμήλωμα της αρχικής φωνής
+	Mute the original voice	Σίγαση της αρχικής φωνής
+	Keep the original voice	Διατήρηση της αρχικής φωνής
+	The transcript's language	Η γλώσσα της απομαγνητοφώνησης
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Η μετάφραση χρειάζεται μοντέλο μετάφρασης· δεν είναι εγκατεστημένο κανένα, οπότε η μεταγλώττιση μένει στη γλώσσα της απομαγνητοφώνησης
+	Dubbing…	Μεταγλώττιση…
+	Dubbed: {count} sentences ({language})	Μεταγλωττίστηκαν: {count} προτάσεις ({language})
+	{count} sentences dubbed	{count} προτάσεις μεταγλωττίστηκαν
+	{count} too long: shorten them with Fit to Clip	{count} πολύ μεγάλες: συντομέψτε τες με «Προσαρμογή στο κλιπ»
+	Transcribe the clip first: Captions ▸ Make Captions	Απομαγνητοφωνήστε πρώτα το κλιπ: Υπότιτλοι ▸ Δημιουργία υποτίτλων

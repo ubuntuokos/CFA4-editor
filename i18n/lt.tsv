@@ -6563,3 +6563,15 @@ export.summary	Low	žema
 	{path}: conforms to {profile}	{path}: atitinka {profile}
 	{path}: does not conform to {profile}	{path}: neatitinka {profile}
 	{path}: names no broadcast profile and does not conform	{path}: nenurodo transliavimo profilio ir neatitinka
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Greitas įgarsinimas
+	Lower the original voice	Patildyti originalų balsą
+	Mute the original voice	Išjungti originalų balsą
+	Keep the original voice	Palikti originalų balsą
+	The transcript's language	Transkripcijos kalba
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Vertimui reikia vertimo modelio; neįdiegtas nė vienas, todėl įgarsinimas lieka transkripcijos kalba
+	Dubbing…	Įgarsinama…
+	Dubbed: {count} sentences ({language})	Įgarsinta: {count} sakiniai ({language})
+	{count} sentences dubbed	Įgarsinta sakinių: {count}
+	{count} too long: shorten them with Fit to Clip	{count} per ilgi: sutrumpinkite su „Pritaikyti klipui“
+	Transcribe the clip first: Captions ▸ Make Captions	Pirmiausia transkribuokite klipą: Subtitrai ▸ Kurti subtitrus

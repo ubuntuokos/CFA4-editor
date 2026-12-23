@@ -6562,3 +6562,15 @@ export.summary	Low	төмен
 	{path}: conforms to {profile}	{path}: {profile} профиліне сәйкес
 	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
 	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Жылдам дубляж
+	Lower the original voice	Түпнұсқа дауысты бәсеңдету
+	Mute the original voice	Түпнұсқа дауысты өшіру
+	Keep the original voice	Түпнұсқа дауысты қалдыру
+	The transcript's language	Транскрипция тілі
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Аудару үшін аударма моделі керек; ешқайсысы орнатылмаған, сондықтан дубляж транскрипция тілінде қалады
+	Dubbing…	Дубляж жасалуда…
+	Dubbed: {count} sentences ({language})	Дубляждалды: {count} сөйлем ({language})
+	{count} sentences dubbed	{count} сөйлем дубляждалды
+	{count} too long: shorten them with Fit to Clip	{count} тым ұзын: оларды «Клипке сәйкестендіру» арқылы қысқартыңыз
+	Transcribe the clip first: Captions ▸ Make Captions	Алдымен клипті транскрипциялаңыз: Субтитрлер ▸ Субтитрлер жасау

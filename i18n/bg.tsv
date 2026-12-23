@@ -6563,3 +6563,15 @@ export.summary	Low	ниско
 	{path}: conforms to {profile}	{path}: съответства на {profile}
 	{path}: does not conform to {profile}	{path}: не съответства на {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Бърз дублаж
+	Lower the original voice	Заглушаване на оригиналния глас
+	Mute the original voice	Изключване на оригиналния глас
+	Keep the original voice	Запазване на оригиналния глас
+	The transcript's language	Езикът на транскрипцията
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	За превод е нужен модел за превод; няма инсталиран, затова дублажът остава на езика на транскрипцията
+	Dubbing…	Дублиране…
+	Dubbed: {count} sentences ({language})	Дублирано: {count} изречения ({language})
+	{count} sentences dubbed	{count} изречения са дублирани
+	{count} too long: shorten them with Fit to Clip	{count} са твърде дълги: съкратете ги с „Напасване към клипа“
+	Transcribe the clip first: Captions ▸ Make Captions	Първо транскрибирайте клипа: Субтитри ▸ Създаване на субтитри

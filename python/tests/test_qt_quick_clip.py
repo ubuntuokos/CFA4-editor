@@ -19,6 +19,7 @@ from cfa4_qt.__main__ import main
 from cfa4_qt.quick_clip.model import (
     ASPECTS,
     CAPTION_STYLES,
+    DUB_ORIGINAL,
     FIT_MODES,
     SPLIT_LAYOUTS,
     STEP_LABELS,
@@ -31,14 +32,17 @@ from cfa4_qt.quick_clip.model import (
     caption_text_request,
     captions_request,
     clip_at,
+    dub_request,
     face_model_plan,
     fit_request,
     launch_request,
     parse_captions,
+    parse_dub,
     parse_narrations,
     parse_state,
     parse_suggestions,
     parse_template,
+    parse_voices,
     replace_shot_request,
     seconds_label,
     split_request,
@@ -866,4 +870,89 @@ def test_template_from_reference_and_replace_shot(qt: Any, monkeypatch: pytest.M
     w.replace_shot_button.click()
     w.template_button.click()
     assert len(host.engine.sent) == n
+    w.close_for_quit()
+
+
+def test_dub_state_voices_and_requests() -> None:
+    st = parse_state(reply())
+    assert st.dub is None and st.dub_languages == ()
+    st = parse_state(
+        reply(
+            dub={"track": 40, "voice": "basic-female", "language": "en", "clips": 3},
+            dubLanguages=["en", "HU", "x y", 5, "de"],
+        )
+    )
+    assert st.dub is not None and (st.dub.track, st.dub.voice, st.dub.language, st.dub.clips) == (
+        40,
+        "basic-female",
+        "en",
+        3,
+    )
+    assert st.dub_languages == ("en", "de"), "only language codes"
+    bads: tuple[Any, ...] = (
+        None,
+        5,
+        {},
+        {"track": "x", "voice": "v", "language": "en", "clips": 1},
+        {"track": 1, "clips": -1},
+    )
+    for bad in bads:
+        assert parse_dub(bad) is None
+    voices = parse_voices(
+        {
+            "voices": [
+                {"id": "basic-female", "name": "Basic", "language": "en-US", "installed": True},
+                {"id": "af_heart", "name": "Heart", "language": "en-US", "installed": False},
+                {"id": "", "name": "x", "language": "en"},
+                "junk",
+            ]
+        }
+    )
+    assert [(v.id, v.installed) for v in voices] == [("basic-female", True), ("af_heart", False)]
+    assert parse_voices(None) == ()
+    assert list(DUB_ORIGINAL) == ["lower", "mute", "keep"], "lowering the original voice is the default"
+    assert dub_request(None, None, "lower") == ("quickClip.dub", {"original": "lower"})
+    assert dub_request("af_heart", "en", "mute") == (
+        "quickClip.dub",
+        {"original": "mute", "voice": "af_heart", "language": "en"},
+    )
+    assert dub_request(None, None, "loud") is None
+    assert dub_request(None, "english!", "keep") is None
+
+
+def test_quick_dub_button(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [
+            {"id": "basic-male", "name": "Basic Male", "language": "en-US", "installed": True},
+            {"id": "basic-female", "name": "Basic Female", "language": "en-US", "installed": True},
+            {"id": "af_heart", "name": "Heart", "language": "en-US", "installed": False},
+        ],
+    }
+    w.enter()
+    assert w.dub_voice.count() == 2, "only installed voices: no cloning, no missing download"
+    assert w.dub_voice.currentData() == "basic-female"
+    assert not w.dub_language.isEnabled(), "no translation engine: the transcript's language only"
+    assert w.dub_language.toolTip()
+    assert w.dub_button.isEnabled()
+    # a quick clip still to transcribe: say so, send nothing
+    w.show_state(parse_state(reply(untranscribed=[3])))
+    n = len(host.engine.sent)
+    w.dub_button.click()
+    assert len(host.engine.sent) == n
+    assert w.dub_status.text()
+    # transcribed: the dub runs with the chosen voice and original handling
+    w.show_state(parse_state(reply(dubLanguages=["en"])))
+    assert w.dub_language.isEnabled()
+    w.dub_original.setCurrentIndex(1)
+    w.dub_language.setCurrentIndex(1)
+    host.engine.replies["quickClip.dub"] = reply(
+        dubbed={"segments": [{"clip": 1}, {"clip": 2}], "overflow": [2]},
+        dub={"track": 40, "voice": "basic-female", "language": "en", "clips": 2},
+    )
+    w.dub_button.click()
+    assert ("quickClip.dub", {"original": "mute", "voice": "basic-female", "language": "en"}) in host.engine.sent
+    assert "2" in w.dub_status.text() and "1" in w.dub_status.text(), w.dub_status.text()
+    assert w.dub_button.isEnabled(), "ready for another run"
     w.close_for_quit()

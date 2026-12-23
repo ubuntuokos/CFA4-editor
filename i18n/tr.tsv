@@ -6561,3 +6561,15 @@ export.summary	Low	düşük
 	{path}: conforms to {profile}	{path}: {profile} profiline uygun
 	{path}: does not conform to {profile}	{path}: {profile} profiline uygun değil
 	{path}: names no broadcast profile and does not conform	{path}: yayın profili belirtmiyor ve uygun değil
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Hızlı Seslendirme
+	Lower the original voice	Orijinal sesi kıs
+	Mute the original voice	Orijinal sesi kapat
+	Keep the original voice	Orijinal sesi koru
+	The transcript's language	Dökümün dili
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Çeviri için bir çeviri modeli gerekir; yüklü model yok, bu yüzden seslendirme dökümün dilinde kalır
+	Dubbing…	Seslendiriliyor…
+	Dubbed: {count} sentences ({language})	Seslendirildi: {count} cümle ({language})
+	{count} sentences dubbed	{count} cümle seslendirildi
+	{count} too long: shorten them with Fit to Clip	{count} çok uzun: “Klibe sığdır” ile kısaltın
+	Transcribe the clip first: Captions ▸ Make Captions	Önce klibin dökümünü çıkarın: Altyazılar ▸ Altyazı oluştur

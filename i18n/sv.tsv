@@ -6562,3 +6562,15 @@ export.summary	Low	låg
 	{path}: conforms to {profile}	{path}: uppfyller {profile}
 	{path}: does not conform to {profile}	{path}: uppfyller inte {profile}
 	{path}: names no broadcast profile and does not conform	{path}: anger ingen sändningsprofil och uppfyller inte kraven
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Snabbdubbning
+	Lower the original voice	Sänk originalrösten
+	Mute the original voice	Stäng av originalrösten
+	Keep the original voice	Behåll originalrösten
+	The transcript's language	Transkriptionens språk
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Översättning kräver en översättningsmodell; ingen är installerad, så dubbningen behåller transkriptionens språk
+	Dubbing…	Dubbar…
+	Dubbed: {count} sentences ({language})	Dubbat: {count} meningar ({language})
+	{count} sentences dubbed	{count} meningar dubbade
+	{count} too long: shorten them with Fit to Clip	{count} för långa: korta dem med ”Anpassa till klipp”
+	Transcribe the clip first: Captions ▸ Make Captions	Transkribera klippet först: Undertexter ▸ Skapa undertexter

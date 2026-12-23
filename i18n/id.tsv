@@ -6568,3 +6568,15 @@
 	{path}: conforms to {profile}	{path}: sesuai dengan {profile}
 	{path}: does not conform to {profile}	{path}: tidak sesuai dengan {profile}
 	{path}: names no broadcast profile and does not conform	{path}: tidak menyebut profil siaran dan tidak sesuai
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Sulih Suara Cepat
+	Lower the original voice	Kecilkan suara asli
+	Mute the original voice	Bisukan suara asli
+	Keep the original voice	Pertahankan suara asli
+	The transcript's language	Bahasa transkrip
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Terjemahan memerlukan model terjemahan; tidak ada yang terpasang, jadi sulih suara tetap dalam bahasa transkrip
+	Dubbing…	Menyulih suara…
+	Dubbed: {count} sentences ({language})	Disulih: {count} kalimat ({language})
+	{count} sentences dubbed	{count} kalimat disulih
+	{count} too long: shorten them with Fit to Clip	{count} terlalu panjang: persingkat dengan Sesuaikan dengan klip
+	Transcribe the clip first: Captions ▸ Make Captions	Transkripsikan klip terlebih dahulu: Takarir ▸ Buat takarir

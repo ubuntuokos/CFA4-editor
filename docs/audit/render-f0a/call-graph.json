@@ -3842,6 +3842,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "quick_clip_dub.rs",
+   "name": "Segment"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "quick_clip_suggest.rs",
    "name": "Candidate"
   },
@@ -12719,6 +12726,31 @@
    "from": "cfa4-engine/quick_clip_captions.rs",
    "item": "CaptionAlign",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "CaptionTrack",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_captions.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "essential",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_dub.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/quick_clip_fit.rs",

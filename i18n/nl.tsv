@@ -6560,3 +6560,15 @@ export.summary	Low	laag
 	{path}: conforms to {profile}	{path}: voldoet aan {profile}
 	{path}: does not conform to {profile}	{path}: voldoet niet aan {profile}
 	{path}: names no broadcast profile and does not conform	{path}: noemt geen uitzendprofiel en voldoet niet
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Snelle nasynchronisatie
+	Lower the original voice	Originele stem zachter
+	Mute the original voice	Originele stem dempen
+	Keep the original voice	Originele stem behouden
+	The transcript's language	De taal van het transcript
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Vertalen vereist een vertaalmodel; er is er geen geïnstalleerd, dus de nasynchronisatie blijft in de taal van het transcript
+	Dubbing…	Nasynchroniseren…
+	Dubbed: {count} sentences ({language})	Nagesynchroniseerd: {count} zinnen ({language})
+	{count} sentences dubbed	{count} zinnen nagesynchroniseerd
+	{count} too long: shorten them with Fit to Clip	{count} te lang: maak ze korter met ‘Passend maken voor clip’
+	Transcribe the clip first: Captions ▸ Make Captions	Transcribeer eerst de clip: Ondertitels ▸ Ondertitels maken

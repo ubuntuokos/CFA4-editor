@@ -6560,3 +6560,15 @@ export.summary	Low	thấp
 	{path}: conforms to {profile}	{path}: phù hợp với {profile}
 	{path}: does not conform to {profile}	{path}: không phù hợp với {profile}
 	{path}: names no broadcast profile and does not conform	{path}: không nêu hồ sơ phát sóng và không phù hợp
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Lồng tiếng nhanh
+	Lower the original voice	Giảm giọng gốc
+	Mute the original voice	Tắt giọng gốc
+	Keep the original voice	Giữ giọng gốc
+	The transcript's language	Ngôn ngữ của bản ghi
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Dịch cần một mô hình dịch; chưa cài mô hình nào, nên bản lồng tiếng giữ ngôn ngữ của bản ghi
+	Dubbing…	Đang lồng tiếng…
+	Dubbed: {count} sentences ({language})	Đã lồng tiếng: {count} câu ({language})
+	{count} sentences dubbed	Đã lồng tiếng {count} câu
+	{count} too long: shorten them with Fit to Clip	{count} quá dài: rút ngắn bằng “Khớp với clip”
+	Transcribe the clip first: Captions ▸ Make Captions	Hãy chép lời clip trước: Phụ đề ▸ Tạo phụ đề

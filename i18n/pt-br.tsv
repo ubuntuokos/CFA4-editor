@@ -6570,3 +6570,15 @@
 	{path}: conforms to {profile}	{path}: está em conformidade com {profile}
 	{path}: does not conform to {profile}	{path}: não está em conformidade com {profile}
 	{path}: names no broadcast profile and does not conform	{path}: não indica nenhum perfil de transmissão e não está em conformidade
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Dublagem rápida
+	Lower the original voice	Abaixar a voz original
+	Mute the original voice	Silenciar a voz original
+	Keep the original voice	Manter a voz original
+	The transcript's language	O idioma da transcrição
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	A tradução precisa de um modelo de tradução; nenhum está instalado, então a dublagem fica no idioma da transcrição
+	Dubbing…	Dublando…
+	Dubbed: {count} sentences ({language})	Dublado: {count} frases ({language})
+	{count} sentences dubbed	{count} frases dubladas
+	{count} too long: shorten them with Fit to Clip	{count} longas demais: encurte-as com “Ajustar ao clipe”
+	Transcribe the clip first: Captions ▸ Make Captions	Transcreva o clipe primeiro: Legendas ▸ Criar legendas

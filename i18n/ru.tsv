@@ -6543,3 +6543,15 @@
 	{path}: conforms to {profile}	{path}: соответствует {profile}
 	{path}: does not conform to {profile}	{path}: не соответствует {profile}
 	{path}: names no broadcast profile and does not conform	{path}: не указывает вещательный профиль и не соответствует
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Быстрый дубляж
+	Lower the original voice	Приглушить исходный голос
+	Mute the original voice	Отключить исходный голос
+	Keep the original voice	Оставить исходный голос
+	The transcript's language	Язык расшифровки
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Для перевода нужна модель перевода; ни одна не установлена, поэтому дубляж остаётся на языке расшифровки
+	Dubbing…	Дубляж…
+	Dubbed: {count} sentences ({language})	Дублировано: {count} предложений ({language})
+	{count} sentences dubbed	Дублировано предложений: {count}
+	{count} too long: shorten them with Fit to Clip	{count} слишком длинные: сократите их с помощью «Подогнать под клип»
+	Transcribe the clip first: Captions ▸ Make Captions	Сначала расшифруйте клип: Субтитры ▸ Создать субтитры

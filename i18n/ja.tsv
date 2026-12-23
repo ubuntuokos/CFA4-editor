@@ -6569,3 +6569,15 @@
 	{path}: conforms to {profile}	{path}: {profile} に適合しています
 	{path}: does not conform to {profile}	{path}: {profile} に適合していません
 	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	クイック吹き替え
+	Lower the original voice	元の声を小さくする
+	Mute the original voice	元の声をミュート
+	Keep the original voice	元の声をそのまま
+	The transcript's language	文字起こしの言語
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	翻訳には翻訳モデルが必要です。インストールされていないため、吹き替えは文字起こしの言語のままです
+	Dubbing…	吹き替え中…
+	Dubbed: {count} sentences ({language})	吹き替え済み：{count} 文（{language}）
+	{count} sentences dubbed	{count} 文を吹き替えました
+	{count} too long: shorten them with Fit to Clip	{count} 文が長すぎます：「クリップに合わせる」で短くしてください
+	Transcribe the clip first: Captions ▸ Make Captions	先にクリップを文字起こししてください：キャプション ▸ キャプションを作成

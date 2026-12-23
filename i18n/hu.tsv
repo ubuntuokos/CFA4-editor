@@ -6795,3 +6795,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{path}: does not conform to {profile}	{path}: nem felel meg a(z) {profile} profilnak
 	{path}: names no broadcast profile and does not conform	{path}: nem nevez meg közvetítési profilt, és nem felel meg
 	Batch Shots from Markers…	Shotok kötegelt exportja markerekből…
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Gyors szinkron
+	Lower the original voice	Eredeti hang halkítása
+	Mute the original voice	Eredeti hang némítása
+	Keep the original voice	Eredeti hang megtartása
+	The transcript's language	Az átirat nyelve
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	A fordításhoz fordítómodell kell; nincs telepítve, ezért a szinkron az átirat nyelvén marad
+	Dubbing…	Szinkronizálás…
+	Dubbed: {count} sentences ({language})	Szinkronizálva: {count} mondat ({language})
+	{count} sentences dubbed	{count} mondat szinkronizálva
+	{count} too long: shorten them with Fit to Clip	{count} túl hosszú: rövidítsd a(z) Illesztés a kliphez funkcióval
+	Transcribe the clip first: Captions ▸ Make Captions	Előbb írasd át a klipet: Feliratok ▸ Feliratok készítése

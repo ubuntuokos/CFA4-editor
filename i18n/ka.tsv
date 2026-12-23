@@ -6563,3 +6563,15 @@ export.summary	Low	დაბალი
 	{path}: conforms to {profile}	{path}: შეესაბამება {profile}-ს
 	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
 	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	სწრაფი გახმოვანება
+	Lower the original voice	ორიგინალი ხმის დაწევა
+	Mute the original voice	ორიგინალი ხმის დადუმება
+	Keep the original voice	ორიგინალი ხმის შენარჩუნება
+	The transcript's language	ტრანსკრიფციის ენა
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	თარგმნას თარგმნის მოდელი სჭირდება; არცერთი არ არის დაყენებული, ამიტომ გახმოვანება ტრანსკრიფციის ენაზე რჩება
+	Dubbing…	გახმოვანება…
+	Dubbed: {count} sentences ({language})	გახმოვანდა: {count} წინადადება ({language})
+	{count} sentences dubbed	გახმოვანდა {count} წინადადება
+	{count} too long: shorten them with Fit to Clip	{count} ზედმეტად გრძელია: შეამოკლეთ „კლიპზე მორგება“-ით
+	Transcribe the clip first: Captions ▸ Make Captions	ჯერ კლიპის ტრანსკრიფცია გააკეთეთ: სუბტიტრები ▸ სუბტიტრების შექმნა

@@ -6560,3 +6560,15 @@ export.summary	Low	nízká
 	{path}: conforms to {profile}	{path}: vyhovuje profilu {profile}
 	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
 	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Rychlý dabing
+	Lower the original voice	Ztlumit původní hlas
+	Mute the original voice	Vypnout původní hlas
+	Keep the original voice	Ponechat původní hlas
+	The transcript's language	Jazyk přepisu
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Překlad vyžaduje překladový model; žádný není nainstalován, proto dabing zůstane v jazyce přepisu
+	Dubbing…	Dabování…
+	Dubbed: {count} sentences ({language})	Nadabováno: {count} vět ({language})
+	{count} sentences dubbed	Nadabováno vět: {count}
+	{count} too long: shorten them with Fit to Clip	{count} příliš dlouhé: zkraťte je pomocí „Přizpůsobit klipu“
+	Transcribe the clip first: Captions ▸ Make Captions	Nejprve klip přepište: Titulky ▸ Vytvořit titulky

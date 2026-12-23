@@ -6554,3 +6554,15 @@
 	{path}: conforms to {profile}	{path}: {profile}에 적합합니다
 	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
 	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	빠른 더빙
+	Lower the original voice	원래 목소리 줄이기
+	Mute the original voice	원래 목소리 음소거
+	Keep the original voice	원래 목소리 유지
+	The transcript's language	대본의 언어
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	번역하려면 번역 모델이 필요합니다. 설치된 모델이 없어 더빙은 대본의 언어로 유지됩니다
+	Dubbing…	더빙 중…
+	Dubbed: {count} sentences ({language})	더빙됨: {count}개 문장 ({language})
+	{count} sentences dubbed	{count}개 문장 더빙됨
+	{count} too long: shorten them with Fit to Clip	{count}개가 너무 깁니다: 클립에 맞추기(으)로 줄이세요
+	Transcribe the clip first: Captions ▸ Make Captions	먼저 클립을 받아쓰세요: 자막 ▸ 자막 만들기

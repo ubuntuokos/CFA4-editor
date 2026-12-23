@@ -6562,3 +6562,15 @@ export.summary	Low	lav
 	{path}: conforms to {profile}	{path}: overholder {profile}
 	{path}: does not conform to {profile}	{path}: overholder ikke {profile}
 	{path}: names no broadcast profile and does not conform	{path}: angiver ingen udsendelsesprofil og overholder ikke
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Hurtig eftersynkronisering
+	Lower the original voice	Skru ned for den originale stemme
+	Mute the original voice	Slå den originale stemme fra
+	Keep the original voice	Behold den originale stemme
+	The transcript's language	Transskriptionens sprog
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Oversættelse kræver en oversættelsesmodel; der er ingen installeret, så eftersynkroniseringen forbliver på transskriptionens sprog
+	Dubbing…	Eftersynkroniserer…
+	Dubbed: {count} sentences ({language})	Eftersynkroniseret: {count} sætninger ({language})
+	{count} sentences dubbed	{count} sætninger eftersynkroniseret
+	{count} too long: shorten them with Fit to Clip	{count} for lange: forkort dem med Tilpas til klip
+	Transcribe the clip first: Captions ▸ Make Captions	Transskriber først klippet: Undertekster ▸ Lav undertekster

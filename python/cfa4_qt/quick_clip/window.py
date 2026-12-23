@@ -43,6 +43,7 @@ from ..i18n import N_, fmt, tr
 from .model import (
     ASPECTS,
     CAPTION_STYLES,
+    DUB_ORIGINAL,
     DEFAULT_ZONE,
     FIT_MODES,
     SPLIT_LAYOUTS,
@@ -57,10 +58,12 @@ from .model import (
     caption_text_request,
     captions_request,
     clip_at,
+    dub_request,
     face_model_plan,
     fit_request,
     parse_state,
     parse_suggestions,
+    parse_voices,
     replace_shot_request,
     seconds_label,
     split_request,
@@ -380,6 +383,26 @@ class QuickClipWindow(QWidget):
         row.addWidget(self.listen_button)
         row.addWidget(self.apply_button)
         v.addLayout(row)
+        # Quick Dub (F4): the speech spoken again by a narration voice, sentence by sentence
+        self.dub_voice = QComboBox(page)
+        self.dub_voice.setObjectName("quickClip.dubVoice")
+        self.dub_language = QComboBox(page)
+        self.dub_language.setObjectName("quickClip.dubLanguage")
+        self.dub_original = QComboBox(page)
+        self.dub_original.setObjectName("quickClip.dubOriginal")
+        for key, label in DUB_ORIGINAL.items():
+            self.dub_original.addItem(tr(label), key)
+        self.dub_button = self._button("quickClip.dub", tr("Quick Dub"), self.quick_dub)
+        self.dub_status = QLabel(page)
+        self.dub_status.setObjectName("quickClip.dubStatus")
+        self.dub_status.setWordWrap(True)
+        self._dubbing = False
+        v.addWidget(QLabel(tr("Quick Dub"), page))
+        v.addWidget(self.dub_voice)
+        v.addWidget(self.dub_language)
+        v.addWidget(self.dub_original)
+        v.addWidget(self.dub_button)
+        v.addWidget(self.dub_status)
         v.addStretch(1)
         self._show_suggestion(None)
         return page
@@ -415,6 +438,9 @@ class QuickClipWindow(QWidget):
         self.activateWindow()
         command, params = request
         self.run(command, params)
+        if self.dub_voice.count() == 0:
+            # the narration voices for Quick Dub (asked again on every entry until there are some)
+            self.engine.execute("tts.voices", {}, on_reply=lambda r, _b: self._show_voices(r), on_error=lambda _m: None)
 
     def give_back_monitor(self) -> None:
         if self.monitor is not None:
@@ -513,6 +539,7 @@ class QuickClipWindow(QWidget):
             if chosen is not None and n.clip == chosen.clip:
                 self.narration.setCurrentIndex(self.narration.count() - 1)
         self._show_captions(state)
+        self._show_dub(state)
         if self.suggestions and self._suggested_for != (state.sequence, state.duration):
             self._show_suggestions(())
             self.suggest_status.setText(tr("The clip changed: find clips again"))
@@ -542,6 +569,12 @@ class QuickClipWindow(QWidget):
         has_narration = self.chosen_narration() is not None
         self.add_narration_button.setEnabled(self.state.sequence is not None)
         self.fit_button.setEnabled(has_narration)
+        self.dub_button.setEnabled(
+            self.state.sequence is not None
+            and self.dub_voice.count() > 0
+            and not self._dubbing
+            and not self._transcribing
+        )
         self.editor_button.setEnabled(self.state.sequence is not None)
         self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
         self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
@@ -749,6 +782,83 @@ class QuickClipWindow(QWidget):
             self._done(command, result)
 
         self.engine.execute(command, params, on_reply=applied, on_error=self._fit_failed)
+
+    # ----- Quick Dub (F4) -----
+    def _show_dub(self, state: QuickState) -> None:
+        """The languages to dub into (only with a translation engine) and the last dub."""
+        chosen = self.dub_language.currentData()
+        self.dub_language.clear()
+        self.dub_language.addItem(tr("The transcript's language"), None)
+        for code in state.dub_languages:
+            self.dub_language.addItem(code, code)
+            if code == chosen:
+                self.dub_language.setCurrentIndex(self.dub_language.count() - 1)
+        translating = bool(state.dub_languages)
+        self.dub_language.setEnabled(translating)
+        self.dub_language.setToolTip(
+            ""
+            if translating
+            else tr(
+                "Translation needs a translation model; none is installed, so the dub keeps the transcript's language"
+            )
+        )
+        if state.dub is not None and not self.dub_status.text():
+            self.dub_status.setText(
+                fmt("Dubbed: {count} sentences ({language})", count=state.dub.clips, language=state.dub.language)
+            )
+
+    def _show_voices(self, result: Any) -> None:
+        """The installed narration voices (no voice cloning: only these)."""
+        chosen = self.dub_voice.currentData()
+        self.dub_voice.clear()
+        default = result.get("defaultVoice") if isinstance(result, dict) else None
+        for v in parse_voices(result):
+            if not v.installed:
+                continue
+            self.dub_voice.addItem(f"{v.name} ({v.language})", v.id)
+            if v.id == (chosen or default):
+                self.dub_voice.setCurrentIndex(self.dub_voice.count() - 1)
+        self._update_buttons()
+
+    def quick_dub(self) -> None:
+        """Dub the quick clip; it needs a transcript first (Captions ▸ Make Captions)."""
+        if self.state.untranscribed:
+            self.dub_status.setText(tr("Transcribe the clip first: Captions ▸ Make Captions"))
+            return
+        voice = self.dub_voice.currentData()
+        language = self.dub_language.currentData()
+        request = dub_request(
+            voice if isinstance(voice, str) else None,
+            language if isinstance(language, str) else None,
+            str(self.dub_original.currentData() or ""),
+        )
+        if request is None:
+            return
+        command, params = request
+        self._dubbing = True
+        self.dub_status.setText(tr("Dubbing…"))
+        self._update_buttons()
+
+        def dubbed(result: Any, _b: bytes | None) -> None:
+            self._dubbing = False
+            d = result.get("dubbed") if isinstance(result, dict) else None
+            segments = d.get("segments") if isinstance(d, dict) else None
+            overflow = d.get("overflow") if isinstance(d, dict) else None
+            count = len(segments) if isinstance(segments, list) else 0
+            too_long = len(overflow) if isinstance(overflow, list) else 0
+            text = fmt("{count} sentences dubbed", count=count)
+            if too_long:
+                text += " · " + fmt("{count} too long: shorten them with Fit to Clip", count=too_long)
+            self.dub_status.setText(text)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self._dubbing = False
+            self._update_buttons()
+            self.dub_status.setText(str(message))
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=dubbed, on_error=failed)
 
     # ----- captions (F2) -----
     def _show_captions(self, state: QuickState) -> None:

@@ -6562,3 +6562,15 @@ export.summary	Low	matala
 	{path}: conforms to {profile}	{path}: täyttää profiilin {profile}
 	{path}: does not conform to {profile}	{path}: ei täytä profiilia {profile}
 	{path}: names no broadcast profile and does not conform	{path}: ei nimeä lähetysprofiilia eikä täytä vaatimuksia
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Pikadubbaus
+	Lower the original voice	Hiljennä alkuperäistä ääntä
+	Mute the original voice	Mykistä alkuperäinen ääni
+	Keep the original voice	Säilytä alkuperäinen ääni
+	The transcript's language	Litteroinnin kieli
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Kääntäminen vaatii käännösmallin; yhtään ei ole asennettu, joten dubbaus pysyy litteroinnin kielellä
+	Dubbing…	Dubataan…
+	Dubbed: {count} sentences ({language})	Dubattu: {count} lausetta ({language})
+	{count} sentences dubbed	{count} lausetta dubattu
+	{count} too long: shorten them with Fit to Clip	{count} liian pitkiä: lyhennä ne toiminnolla ”Sovita leikkeeseen”
+	Transcribe the clip first: Captions ▸ Make Captions	Litteroi leike ensin: Tekstitykset ▸ Luo tekstitykset
