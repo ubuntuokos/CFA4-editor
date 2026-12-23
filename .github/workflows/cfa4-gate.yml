@@ -352,6 +352,48 @@ jobs:
       - name: R5.11, R4.5, R5.6, R5.1, R6.4 (CFA4-DEV-RULES-BEFEJEZES-001)
         run: python3 -I scripts/ci/rules_guard.py
 
+  packaging-static:
+    # Plan CFA4-FEJLESZTESI-ELLENOR-001 ch. 5, point 21. Reads text only: builds no package, no network (R6.2).
+    name: Packaging (static checks)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      findings: ${{ steps.check.outputs.findings }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Catalogs in every format, x86_64 only, Flatpak grants
+        id: check
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          rc=0
+          base=()
+          if [ -n "$BASE_REF" ]; then base=(--base "origin/$BASE_REF"); fi
+          python3 -I scripts/ci/packaging_static.py "${base[@]}" | tee packaging-report.txt | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
+          if grep -q '^FINDINGS' packaging-report.txt; then echo "findings=true" >> "$GITHUB_OUTPUT"; else echo "findings=false" >> "$GITHUB_OUTPUT"; fi
+          exit "$rc"
+      - name: Unit tests of the checker
+        run: python3 -I -m unittest discover -s scripts/ci -p 'test_packaging_static.py'
+      - name: Install the validators (Ubuntu archive)
+        run: sudo apt-get install -y --no-install-recommends desktop-file-utils appstream
+      - name: desktop-file-validate and appstreamcli validate
+        run: |
+          for f in packaging/linux/*.desktop; do desktop-file-validate "$f"; done
+          sed 's/@VERSION@/0.0.0/;s/@DATE@/2026-01-01/' packaging/linux/io.github.ubuntuokos.cfa4.metainfo.xml.in > "$RUNNER_TEMP/cfa4.metainfo.xml"
+          appstreamcli validate --no-net "$RUNNER_TEMP/cfa4.metainfo.xml"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packaging-report
+          path: packaging-report.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
   p3-triggers:
     # P3 modules (npm/Yarn, Clazy, qmllint) wait for an event. This job reports when the event
     # has happened and the module job is still missing. It never blocks and never installs anything.
@@ -374,7 +416,7 @@ jobs:
   cfa4-gate:
     name: cfa4-gate
     if: always()
-    needs: [rust-fmt, rust-deps, python, python-typing, workflows, agents-core, suppressions, python-security, c-cpp, python-deps, rules-guard, p3-triggers]
+    needs: [rust-fmt, rust-deps, python, python-typing, workflows, agents-core, suppressions, python-security, c-cpp, python-deps, rules-guard, packaging-static, p3-triggers]
     runs-on: ubuntu-26.04
     timeout-minutes: 2
     steps:
