@@ -1967,6 +1967,7 @@ dependencies = [
  "cfa4-mpeg2v",
  "cfa4-mpegts",
  "cfa4-mxf",
+ "cfa4-objtrack",
  "cfa4-pack",
  "cfa4-project",
  "cfa4-qc",
