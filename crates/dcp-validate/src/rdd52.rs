@@ -191,6 +191,54 @@ pub(crate) fn metadata(cpls: &[(String, Composition)]) -> (Vec<Finding>, String)
     (out, format!("{} compositions have a CompositionMetadataAsset", cpls.len()))
 }
 
+/// The soundfield values ST 428-12 permits in a `MainSoundConfiguration`.
+const SOUNDFIELDS: &[&str] = &["51", "71", "SDS", "M"];
+
+/// `DCP.RDD52.012` (sections 8.6.2 and 8.6.3, ST 429-16): the `Application` extension metadata of
+/// the first reel's `CompositionMetadataAsset` names the `DCP Constraints Profile`
+/// `SMPTE-RDD-52:2020-Bv2.1` (a composition that only has an `IAB Profile` property gets a warning),
+/// and a `MainSoundConfiguration` has a permitted soundfield, at most 16 channel entries and none
+/// twice (`-` marks an unused channel).
+pub(crate) fn metadata_fields(cpls: &[(String, Composition)]) -> (Vec<Finding>, String) {
+    const PROFILE: &str = "SMPTE-RDD-52:2020-Bv2.1";
+    let mut out = Vec::new();
+    for (path, c) in cpls {
+        let Some((r, a)) =
+            c.reels.iter().enumerate().find_map(|(r, reel)| reel.assets.iter().find(|a| a.kind == AssetKind::CompositionMetadata).map(|a| (r, a)))
+        else {
+            continue; // DCP.RDD52.007 reports the missing asset
+        };
+        let add = |out: &mut Vec<Finding>, status: Status, m: String| {
+            out.push(Finding::new(RDD52_METADATA_FIELDS, status, m).at(at(path, asset_element(r, a), Some(a.pos), c.id)))
+        };
+        let prop = |name: &str| a.extension_properties.iter().find(|p| p.metadata == "Application" && p.name == name);
+        match prop("DCP Constraints Profile") {
+            Some(p) if p.value == PROFILE => {}
+            Some(p) => add(&mut out, Status::Fail, format!("the DCP Constraints Profile is '{}', RDD 52 Bv2.1 needs '{PROFILE}' (8.6.3)", p.value)),
+            None if prop("IAB Profile").is_some() => {
+                add(&mut out, Status::Warning, format!("the Application metadata names an IAB Profile but no DCP Constraints Profile '{PROFILE}' (8.6.3)"))
+            }
+            None => add(&mut out, Status::Fail, format!("the Application ExtensionMetadata has no DCP Constraints Profile '{PROFILE}' (8.6.3)")),
+        }
+        if let Some(cfg) = a.main_sound_configuration.as_deref() {
+            let (field, channels) = cfg.split_once('/').unwrap_or((cfg, ""));
+            if !SOUNDFIELDS.contains(&field) {
+                add(&mut out, Status::Warning, format!("the MainSoundConfiguration soundfield '{field}' is not one of {} (ST 428-12)", SOUNDFIELDS.join(", ")));
+            }
+            let entries: Vec<&str> = if channels.is_empty() { Vec::new() } else { channels.split(',').map(str::trim).collect() };
+            if entries.len() > 16 {
+                add(&mut out, Status::Fail, format!("the MainSoundConfiguration lists {} channels, at most 16 are possible", entries.len()));
+            }
+            for (i, e) in entries.iter().enumerate().filter(|(_, e)| **e != "-" && !e.is_empty()) {
+                if entries[..i].contains(e) {
+                    add(&mut out, Status::Fail, format!("the MainSoundConfiguration lists the channel '{e}' twice"));
+                }
+            }
+        }
+    }
+    (out, format!("{} compositions checked for the DCP Constraints Profile and MainSoundConfiguration", cpls.len()))
+}
+
 /// `DCP.RDD52.009` (section 8.3): no `MainCaption` and no `ClosedSubtitle` (8.3.1); if a reel has a
 /// `MainSubtitle`, every reel has one, and every reel has as many closed caption tracks as the first
 /// (8.3.2). The reader keeps both forbidden kinds, so nothing is lost on import.
