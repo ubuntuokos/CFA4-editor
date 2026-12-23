@@ -60,6 +60,17 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   redistribution) is not specified: the limit is a caller parameter and exceeding it is `Unsupported`. Formula
   (11) is in the 009.1 text only (the GY/T 363 copy prints it as an image).
 
+- Stage 4c: bandwidth extension (7.9): `DecodeBweSideBits()` (table 27), the configuration tables 28 to 43 (mono,
+  stereo, multi-channel, HOA; self-consistency tested: `tT_SFB` against the SFB and tile edges), spectrum
+  replication, whitening off / medium, envelope adjustment (formulas (19) to (23), gain `sqrt(targetEner /
+  currEner)`) and the enabling conditions (7.9.3.5). Assumptions: formula (23) read as
+  `2^(sfbEnvQIdx / 4.24966 - 4.0)` (the text layer prints the `-4.0` after the fraction); formula (18) applied
+  literally (an RMS over `[i - AvgSize, i + AvgSize]`) with `AvgSize` a caller parameter because the standard does
+  not give it; the mono rows "44, 56 / 64, 72 / 80, 96" read as `(32, 56] / (56, 72] / (72, 96]`; the merged HOA
+  cells read as four groups, unlisted HOA rates are `Unsupported`. **High whitening is `Unsupported`** (random
+  noise "of a certain amplitude", neither the amplitude nor the generator is given). The frequency area of the
+  band above the last SFB and the interaction with `FRAME_LEN` short blocks are not specified.
+
 ## Comparison with T/UWA 009.1-2022 Part 1 (the same standard)
 
 Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither text is committed):
@@ -75,8 +86,7 @@ Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither te
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
-- HOA bit allocation and upmixing (7.7), bandwidth extension (7.9), HOA spatial decoding (7.13), objects and
-  rendering: not started.
+- HOA bit allocation and upmixing (7.7), HOA spatial decoding (7.13), objects and rendering: not started.
 - Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse
   grouping, two-group noise filling, the low-complexity configuration (`nn_type == 1`: only its side information
   parses), the weights of annex E.6 (encoder side, not needed), stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,

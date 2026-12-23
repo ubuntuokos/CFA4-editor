@@ -4,6 +4,7 @@
 //! See the README for what is and is not implemented.
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod bwe;
 mod error;
 mod fdns;
 mod grouping;
@@ -19,6 +20,10 @@ mod stereo;
 mod tables;
 mod tns;
 
+pub use bwe::{
+    BweConfig, BweSide, Whitening, bwe_decode, bwe_enabled_mono, bwe_enabled_multi, bwe_enabled_stereo, hoa_config, mono_config, multi_config,
+    parse_bwe_side_bits, stereo_config, target_energy,
+};
 pub use error::{Error, Result};
 pub use fdns::{LPC_ORDER, dequantize_lsf, inverse_fdns, lpc_envelope, lsf_to_lpc, parse_fd_shaping_side_bits};
 pub use grouping::{GroupInfo, inverse_grouping, parse_group_bits};
