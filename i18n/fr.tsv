@@ -5689,6 +5689,11 @@
 	The 3D clip was changed.	Le clip 3D a été modifié.
 	Render request: animation time {secs} s (route {route}).	Demande de rendu : temps d'animation {secs} s (voie {route}).
 	That time is outside the clip.	Cet instant est en dehors du clip.
+	Render Preview	Calculer l’aperçu
+	3D preview engine:	Moteur d’aperçu 3D :
+	Built-in (software)	Intégré (logiciel)
+	Preview, not a final render: flat shading, no textures or shadows.	Aperçu, pas un rendu final : ombrage plat, sans textures ni ombres.
+	Rendered {w}×{h}, {n} pixels drawn.	Calculé en {w}×{h}, {n} pixels dessinés.
 	Place on timeline	Placer sur la timeline
 	The 3D clip was placed on the timeline.	Le clip 3D a été placé sur la timeline.
 	The 3D asset was imported.	La ressource 3D a été importée.

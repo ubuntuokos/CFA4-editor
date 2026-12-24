@@ -5666,6 +5666,11 @@
 	The 3D clip was changed.	3D剪辑已更改。
 	Render request: animation time {secs} s (route {route}).	渲染请求：动画时间 {secs} 秒（路径 {route}）。
 	That time is outside the clip.	该时间在剪辑之外。
+	Render Preview	绘制预览
+	3D preview engine:	3D 预览引擎：
+	Built-in (software)	内置（软件）
+	Preview, not a final render: flat shading, no textures or shadows.	预览，非最终渲染：平面着色，无纹理和阴影。
+	Rendered {w}×{h}, {n} pixels drawn.	已绘制 {w}×{h}，共 {n} 个像素。
 	Place on timeline	放置到时间线
 	The 3D clip was placed on the timeline.	3D 剪辑已放置到时间线。
 	The 3D asset was imported.	已导入 3D 资源。

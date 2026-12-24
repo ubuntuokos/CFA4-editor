@@ -5685,6 +5685,11 @@ export.summary	Low	düşük
 	The 3D clip was changed.	3B klip değiştirildi.
 	Render request: animation time {secs} s (route {route}).	Render isteği: animasyon süresi {secs} sn (yol {route}).
 	That time is outside the clip.	Bu zaman klibin dışında.
+	Render Preview	Önizlemeyi çiz
+	3D preview engine:	3D önizleme motoru:
+	Built-in (software)	Yerleşik (yazılım)
+	Preview, not a final render: flat shading, no textures or shadows.	Önizlemedir, nihai render değildir: düz gölgelendirme, doku ve gölge yok.
+	Rendered {w}×{h}, {n} pixels drawn.	{w}×{h} çizildi, {n} piksel.
 	Place on timeline	Zaman çizelgesine yerleştir
 	The 3D clip was placed on the timeline.	3D klip zaman çizelgesine yerleştirildi.
 	The 3D asset was imported.	3B varlık içe aktarıldı.

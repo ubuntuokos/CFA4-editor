@@ -1028,6 +1028,16 @@
   },
   {
    "crate": "cfa4-render",
+   "fn": "render_scene",
+   "module": "raster3d.rs"
+  },
+  {
+   "crate": "cfa4-render",
+   "fn": "render_view",
+   "module": "raster3d.rs"
+  },
+  {
+   "crate": "cfa4-render",
    "fn": "is_remixed",
    "module": "remix.rs"
   },
@@ -1968,6 +1978,20 @@
    "kind": "enum",
    "module": "plan.rs",
    "name": "FramePlan"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "raster3d.rs",
+   "name": "Raster3dError"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "raster3d.rs",
+   "name": "Raster3dLimits"
   },
   {
    "class": "frame",
@@ -7827,6 +7851,13 @@
    "kind": "struct",
    "module": "preview.rs",
    "name": "Segment"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "raster3d.rs",
+   "name": "CameraSetup"
   },
   {
    "class": "other",
@@ -13811,6 +13842,11 @@
   },
   {
    "from": "cfa4-engine/scene3d.rs",
+   "item": "still",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
    "item": "ItemKind",
    "to": "cfa4-project"
   },
@@ -13828,6 +13864,11 @@
    "from": "cfa4-engine/scene3d.rs",
    "item": "scene3d",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/scene3d.rs",
+   "item": "raster3d",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/scene3d.rs",

@@ -5686,6 +5686,11 @@ export.summary	Low	madal
 	The 3D clip was changed.	3D-klippi muudeti.
 	Render request: animation time {secs} s (route {route}).	Renderdamise päring: animatsiooni aeg {secs} s (tee {route}).
 	That time is outside the clip.	See ajahetk jääb klipist välja.
+	Render Preview	Joonista eelvaade
+	3D preview engine:	3D-eelvaate mootor:
+	Built-in (software)	Sisseehitatud (tarkvaraline)
+	Preview, not a final render: flat shading, no textures or shadows.	Eelvaade, mitte lõplik renderdus: lame varjutus, ilma tekstuuride ja varjudeta.
+	Rendered {w}×{h}, {n} pixels drawn.	Joonistatud {w}×{h}, {n} pikslit.
 	Place on timeline	Aseta ajajoonele
 	The 3D clip was placed on the timeline.	3D-klipp asetati ajajoonele.
 	The 3D asset was imported.	3D-vara imporditi.

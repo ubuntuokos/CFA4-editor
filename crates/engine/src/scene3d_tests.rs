@@ -429,3 +429,80 @@ fn t04_undo_redo_and_stale_revision() {
     assert!(s.undo().is_some());
     assert!(s.project.scene3d.cameras.is_empty());
 }
+
+// ---- N-5: the built-in software 3D preview ----
+
+const BIG_OBJ: &str = "o tri\nv -1 -1 -3\nv 1 -1 -3\nv 0 1 -3\nf 1 2 3\n";
+
+fn session_with_drawable(d: &std::path::Path) -> (Session, u64) {
+    let obj = d.join("big.obj");
+    std::fs::write(&obj, BIG_OBJ).unwrap();
+    let mut s = Session::default();
+    let a = s.execute("scene3d.import", json!({"path": obj.to_string_lossy()})).unwrap()["id"].as_u64().unwrap();
+    (s, a)
+}
+
+#[test]
+fn clip_render_draws_a_picture_writes_a_png_and_refuses_what_it_cannot_draw() {
+    let d = temp_dir("render");
+    let (mut s, a) = session_with_drawable(&d);
+    let id = s.execute("scene3d.clipAdd", json!({"asset": a, "duration": 2 * SEC})).unwrap()["id"].as_u64().unwrap();
+    let png = d.join("out.png");
+    let r = s.execute("scene3d.clipRender", json!({"id": id, "at": 0, "width": 64, "height": 48, "out": png.to_string_lossy()})).unwrap();
+    assert_eq!((r["rendered"].as_bool(), r["engine"].as_str(), r["inside"].as_bool()), (Some(true), Some("builtin"), Some(true)));
+    let covered = r["coveredPixels"].as_u64().unwrap();
+    assert!(covered > 100 && covered < 64 * 48, "the triangle is drawn and does not fill the picture ({covered})");
+    let bytes = std::fs::read(&png).unwrap();
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
+    assert_eq!(r["bytes"].as_u64().unwrap() as usize, bytes.len());
+    // the same request gives the same picture
+    let again = s.execute("scene3d.clipRender", json!({"id": id, "at": 0, "width": 64, "height": 48})).unwrap();
+    assert_eq!(again["coveredPixels"], r["coveredPixels"]);
+    // outside the clip: no picture, no error
+    let out = s.execute("scene3d.clipRender", json!({"id": id, "at": 2 * SEC})).unwrap();
+    assert_eq!((out["rendered"].as_bool(), out["inside"].as_bool()), (Some(false), Some(false)));
+    // hostile requests
+    for p in [json!({"id": id}), json!({"id": 99, "at": 0}), json!({"id": id, "at": 0, "width": 0}), json!({"id": id, "at": 0, "height": 99_999})] {
+        assert!(s.execute("scene3d.clipRender", p).is_err());
+    }
+    // the file changed: refuse, do not draw a stale picture
+    std::fs::write(d.join("big.obj"), "o other\nv 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n").unwrap();
+    let e = s.execute("scene3d.clipRender", json!({"id": id, "at": 0})).unwrap_err().to_string();
+    assert!(e.contains("changed") || e.contains("SHA"), "{e}");
+    // a missing file is a clear error
+    std::fs::remove_file(d.join("big.obj")).unwrap();
+    assert!(s.execute("scene3d.clipRender", json!({"id": id, "at": 0})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn a_placed_3d_clip_shows_its_picture_in_the_sequence_frame() {
+    let d = temp_dir("composite");
+    let (mut s, a) = session_with_drawable(&d);
+    s.execute("file.newSequence", json!({"name": "Seq", "fps": 24, "width": 64, "height": 48, "video": 1, "audio": 1})).unwrap();
+    let id = s.execute("scene3d.clipAdd", json!({"asset": a, "duration": 4 * SEC})).unwrap()["id"].as_u64().unwrap();
+    s.execute("playhead.set", json!({"frame": 0})).unwrap();
+    s.execute("scene3d.clipPlace", json!({"id": id})).unwrap();
+    let cid = seq_clips(&s)[0].id.0;
+    let seq = s.state.active_sequence.unwrap();
+    let frame = |s: &Session, t: cfa4_time::Tick| {
+        let provider = s.media.provider(s.project.clone(), s.services.clone());
+        cfa4_render::render_sequence(&s.project, seq, t, cfa4_render::RenderOptions { scale: 1.0, ..Default::default() }, &provider)
+    };
+    let alpha_at = |img: &cfa4_render::Image, x: usize, y: usize| img.px[(y * img.w + x) * 4 + 3];
+    let img = frame(&s, cfa4_time::Tick(SEC));
+    assert_eq!((img.w, img.h), (64, 48));
+    // the triangle (lower half wide, apex at the top) covers the middle, not the top corners
+    let lit = (0..img.w * img.h).filter(|i| img.px[i * 4] > 0.0).count();
+    assert!(lit > 100, "the 3D clip is drawn in the program frame ({lit})");
+    assert!(alpha_at(&img, 32, 30) > 0.5 || (0..img.h).any(|y| alpha_at(&img, 32, y) > 0.5), "something drawn in the middle column");
+    // after the clip there is nothing
+    let after = frame(&s, cfa4_time::Tick(5 * SEC));
+    assert_eq!((0..after.w * after.h).filter(|i| after.px[i * 4] > 0.0).count(), 0);
+    // the engine's own render command agrees that the clip is inside at that time
+    let r = s.execute("scene3d.itemRender", json!({"clip": cid, "time": SEC})).unwrap();
+    assert_eq!((r["rendered"].as_bool(), r["clip"].as_u64()), (Some(true), Some(cid)));
+    assert_eq!(s.execute("scene3d.itemRender", json!({"clip": cid, "time": 5 * SEC})).unwrap()["rendered"], false);
+    assert!(s.execute("scene3d.itemRender", json!({"clip": 424_242})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}

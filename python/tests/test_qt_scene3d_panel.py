@@ -77,6 +77,13 @@ class FakeEngine:
             self.clips.clear()
         elif command == "scene3d.clipPlace":
             reply = {"id": p["id"], "clip": 31}
+        elif command == "scene3d.clipRender":
+            from PySide6.QtGui import QImage
+
+            img = QImage(8, 6, QImage.Format.Format_RGB32)
+            img.fill(0xFF336699)
+            img.save(p["out"])
+            reply = {"rendered": True, "engine": "builtin", "width": 8, "height": 6, "coveredPixels": 17}
         elif command == "scene3d.clipPreview":
             reply = {"inside": True, "animationSeconds": 1.5, "route": "A", "rendered": False}
         elif command == "scene3d.remove":
@@ -174,7 +181,8 @@ def test_export_needs_the_report_for_the_same_settings(app: Any, win: FakeWindow
 def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: FakeWindow) -> None:
     d = open_scene3d(win)
     for name in ("scene3d.clips", "scene3d.clipCamera", "scene3d.clipAnimation", "scene3d.clipDuration", "scene3d.clipLoop",
-                 "scene3d.clipAdd", "scene3d.clipApply", "scene3d.clipPreview", "scene3d.clipPlace", "scene3d.clipRemove"):
+                 "scene3d.clipAdd", "scene3d.clipApply", "scene3d.clipPreview", "scene3d.clipRender", "scene3d.previewEngine",
+                 "scene3d.picture", "scene3d.clipPlace", "scene3d.clipRemove"):
         assert d.findChild(QtWidgets.QWidget, name) is not None, name
     assert not d.clip_add_button.isEnabled(), "no asset, no clip"
     d.run_import("/x/ship.gltf")
@@ -194,7 +202,13 @@ def test_clips_pick_camera_and_animation_through_engine_commands(app: Any, win: 
     d.run_clip_preview(0)
     assert "1.500" in d.status.text()
     assert d.ui_state()["clips"][0]["camera"] == 1
-    assert d.clip_place_button.isEnabled()
+    assert d.clip_place_button.isEnabled() and d.clip_render_button.isEnabled()
+    assert d.preview_engine.count() == 1 and d.preview_engine.currentData() == "builtin" and not d.preview_engine.isEnabled()
+    d.run_clip_render(0)
+    rendered = [c for c in win.engine.calls if c[0] == "scene3d.clipRender"]
+    assert rendered and rendered[-1][1]["id"] == 9 and rendered[-1][1]["out"].endswith("cfa4-3d-clip-9.png")
+    assert "17" in d.status.text(), "the engine's pixel count is shown"
+    assert not d.picture.pixmap().isNull(), "the picture is shown"
     d.run_clip_place()
     placed = [c for c in win.engine.calls if c[0] == "scene3d.clipPlace"]
     assert placed == [("scene3d.clipPlace", {"id": 9})], "the clip goes on the timeline"

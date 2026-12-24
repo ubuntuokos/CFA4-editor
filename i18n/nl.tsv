@@ -5684,6 +5684,11 @@ export.summary	Low	laag
 	The 3D clip was changed.	De 3D-clip is gewijzigd.
 	Render request: animation time {secs} s (route {route}).	Renderverzoek: animatietijd {secs} s (route {route}).
 	That time is outside the clip.	Dat tijdstip valt buiten de clip.
+	Render Preview	Voorvertoning tekenen
+	3D preview engine:	3D-voorvertoningsengine:
+	Built-in (software)	Ingebouwd (software)
+	Preview, not a final render: flat shading, no textures or shadows.	Voorvertoning, geen definitieve render: vlakke arcering, zonder texturen of schaduwen.
+	Rendered {w}×{h}, {n} pixels drawn.	Getekend {w}×{h}, {n} pixels getekend.
 	Place on timeline	Op tijdlijn plaatsen
 	The 3D clip was placed on the timeline.	De 3D-clip is op de tijdlijn geplaatst.
 	The 3D asset was imported.	De 3D-asset is geïmporteerd.

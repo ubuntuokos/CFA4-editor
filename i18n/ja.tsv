@@ -5694,6 +5694,11 @@
 	The 3D clip was changed.	3Dクリップを変更しました。
 	Render request: animation time {secs} s (route {route}).	レンダリング要求: アニメーション時間 {secs} 秒（経路 {route}）。
 	That time is outside the clip.	その時間はクリップの範囲外です。
+	Render Preview	プレビューを描画
+	3D preview engine:	3Dプレビューエンジン:
+	Built-in (software)	内蔵（ソフトウェア）
+	Preview, not a final render: flat shading, no textures or shadows.	プレビューであり最終レンダリングではありません：フラットシェーディング、テクスチャと影なし。
+	Rendered {w}×{h}, {n} pixels drawn.	{w}×{h} で描画、{n} ピクセルを描画しました。
 	Place on timeline	タイムラインに配置
 	The 3D clip was placed on the timeline.	3Dクリップをタイムラインに配置しました。
 	The 3D asset was imported.	3Dアセットを読み込みました。

@@ -5687,6 +5687,11 @@ export.summary	Low	žema
 	The 3D clip was changed.	3D klipas pakeistas.
 	Render request: animation time {secs} s (route {route}).	Atvaizdavimo užklausa: animacijos laikas {secs} s ({route} kelias).
 	That time is outside the clip.	Šis laikas yra už klipo ribų.
+	Render Preview	Piešti peržiūrą
+	3D preview engine:	3D peržiūros variklis:
+	Built-in (software)	Įtaisytasis (programinis)
+	Preview, not a final render: flat shading, no textures or shadows.	Peržiūra, ne galutinis atvaizdavimas: plokščias šešėliavimas, be tekstūrų ir šešėlių.
+	Rendered {w}×{h}, {n} pixels drawn.	Nupiešta {w}×{h}, {n} pikselių.
 	Place on timeline	Padėti laiko juostoje
 	The 3D clip was placed on the timeline.	3D klipas padėtas laiko juostoje.
 	The 3D asset was imported.	3D išteklius importuotas.

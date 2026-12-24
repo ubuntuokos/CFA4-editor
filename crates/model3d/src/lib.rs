@@ -11,6 +11,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod animation;
 mod deps;
 mod export;
 mod geometry;
@@ -21,6 +22,7 @@ mod stl;
 #[cfg(test)]
 mod tests;
 
+pub use animation::{AnimationTracks, Interpolation, NodeTrack, TrackPath, compose, decompose, mat_mul, transform_point, world_matrices};
 pub use deps::{hash_file, resolve_dependencies};
 pub use export::{ExportFormat, ExportOptions, ExportPlan, LossItem, plan_export, write_export};
 pub use geometry::{MeshGeometry, SceneGeometry, parse_geometry, read_geometry_file};

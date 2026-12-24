@@ -61,7 +61,13 @@ pub struct MediaPool {
     stored: RwLock<HashMap<String, Option<PathBuf>>>,
     /// OP-Atom files per folder, for opening multi-file clips as one source.
     op_atom: crate::opatom::FolderCache,
+    /// Geometry of 3D assets for the built-in 3D preview, by (stored path, SHA-256): a few at a time.
+    scene3d: Mutex<HashMap<Scene3dKey, Arc<cfa4_model3d::SceneGeometry>>>,
 }
+
+/// What a cached 3D geometry was read from: stored path, imported SHA-256, and the file's size and
+/// modification time now (an edited file is read again, never drawn from the cache).
+type Scene3dKey = (String, String, u64, Option<std::time::SystemTime>);
 
 impl Default for MediaPool {
     /// A pool with the built-in container/codec openers registered.
@@ -75,6 +81,7 @@ impl Default for MediaPool {
             openers: RwLock::new(cfa4_codecs::openers()),
             stored: RwLock::default(),
             op_atom: Default::default(),
+            scene3d: Mutex::default(),
         }
     }
 }
@@ -215,7 +222,32 @@ impl MediaPool {
             Some(MediaRef::File { path }) => Some(path.clone()),
             _ => None,
         });
-        self.add_stored_paths(paths, document);
+        self.add_stored_paths(paths.chain(p.scene3d.assets.iter().map(|a| a.path.clone())), document);
+    }
+
+    /// The geometry of 3D asset `asset` of `project` for the built-in 3D preview (N-5), read once per file
+    /// content. The path is followed as every document path is; a file that changed since the import (its
+    /// SHA-256 differs) or a USD asset (the worker returns no geometry) is an error with the reason.
+    pub fn scene3d_geometry(&self, project: &Project, asset: u64) -> Result<Arc<cfa4_model3d::SceneGeometry>, String> {
+        const KEEP: usize = 8;
+        let a = project.scene3d.get(asset).ok_or_else(|| format!("no 3D asset {asset}"))?;
+        let path = self.follow(&a.path).map_err(|e| format!("{} is not opened: {e}", a.path))?;
+        let meta = std::fs::metadata(&path).map_err(|e| format!("cannot read {}: {e}", a.path))?;
+        let key = (a.path.clone(), a.sha256.clone(), meta.len(), meta.modified().ok());
+        if let Some(g) = self.scene3d.lock().unwrap_or_else(|e| e.into_inner()).get(&key) {
+            return Ok(g.clone());
+        }
+        let (geo, hash) = cfa4_model3d::read_geometry_file(std::path::Path::new(&path), &cfa4_model3d::Limits::default()).map_err(|e| e.to_string())?;
+        if hash != a.sha256 {
+            return Err("the file changed since it was imported; check it and relink first".into());
+        }
+        let geo = Arc::new(geo);
+        let mut cache = self.scene3d.lock().unwrap_or_else(|e| e.into_inner());
+        if cache.len() >= KEEP {
+            cache.clear();
+        }
+        cache.insert(key, geo.clone());
+        Ok(geo)
     }
 
     /// [`Self::add_stored`] for single paths.
@@ -536,6 +568,10 @@ impl cfa4_render::SourceProvider for PoolProvider {
             used.lock().unwrap_or_else(|e| e.into_inner()).insert(item);
         }
         if self.full_res { self.pool.full_res_source(&self.project, item, &*self.services) } else { self.pool.source_for(&self.project, item, &*self.services) }
+    }
+
+    fn scene3d_geometry(&self, asset: u64) -> Option<Arc<cfa4_model3d::SceneGeometry>> {
+        self.pool.scene3d_geometry(&self.project, asset).ok()
     }
 }
 
