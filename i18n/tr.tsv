@@ -6692,3 +6692,16 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Monitor Assist	Monitör Yardımcıları
+	Monitoring LUT	İzleme LUT'u
+	False Color	Sahte Renk
+	Zebra Stripes	Zebra çizgileri
+	Gamut and Clipping Warning	Gamut ve Kırpma Uyarısı
+	Assist Levels…	Yardımcı Düzeyleri…
+	SDR levels (IRE)	SDR düzeyleri (IRE)
+	HDR levels (cd/m²)	HDR düzeyleri (cd/m²)
+	False color level {n}	Sahte renk düzeyi {n}
+	Zebra low	Alt zebra
+	Zebra high	Üst zebra
+	The levels must ascend.	Düzeyler artan sırada olmalıdır.
+	The monitoring LUT is no longer in the project.	İzleme LUT'u artık projede değil.

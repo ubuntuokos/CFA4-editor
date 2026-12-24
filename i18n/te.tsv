@@ -6636,3 +6636,16 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	Monitor Assist	మానిటర్ సహాయకాలు
+	Monitoring LUT	పర్యవేక్షణ LUT
+	False Color	ఫాల్స్ కలర్
+	Zebra Stripes	జీబ్రా చారలు
+	Gamut and Clipping Warning	గామట్ మరియు క్లిప్పింగ్ హెచ్చరిక
+	Assist Levels…	సహాయక స్థాయిలు…
+	SDR levels (IRE)	SDR స్థాయిలు (IRE)
+	HDR levels (cd/m²)	HDR స్థాయిలు (cd/m²)
+	False color level {n}	ఫాల్స్ కలర్ స్థాయి {n}
+	Zebra low	దిగువ జీబ్రా
+	Zebra high	ఎగువ జీబ్రా
+	The levels must ascend.	స్థాయిలు ఆరోహణ క్రమంలో ఉండాలి.
+	The monitoring LUT is no longer in the project.	పర్యవేక్షణ LUT ఇప్పుడు ప్రాజెక్ట్‌లో లేదు.

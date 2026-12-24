@@ -6694,3 +6694,16 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	Monitor Assist	Monitoriaus pagalbiniai rodiniai
+	Monitoring LUT	Stebėjimo LUT
+	False Color	Netikros spalvos
+	Zebra Stripes	Zebro juostos
+	Gamut and Clipping Warning	Spalvų gamos ir apkirpimo įspėjimas
+	Assist Levels…	Pagalbinių rodinių lygiai…
+	SDR levels (IRE)	SDR lygiai (IRE)
+	HDR levels (cd/m²)	HDR lygiai (cd/m²)
+	False color level {n}	Netikros spalvos lygis {n}
+	Zebra low	Apatinis zebras
+	Zebra high	Viršutinis zebras
+	The levels must ascend.	Lygiai turi būti didėjantys.
+	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.

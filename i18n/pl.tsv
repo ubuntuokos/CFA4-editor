@@ -6691,3 +6691,16 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
 	Analyzing audio…	Analizowanie dźwięku…
+	Monitor Assist	Pomoce monitora
+	Monitoring LUT	LUT podglądowy
+	False Color	Fałszywe kolory
+	Zebra Stripes	Pasy zebry
+	Gamut and Clipping Warning	Ostrzeżenie o gamucie i obcinaniu
+	Assist Levels…	Progi pomocy monitora…
+	SDR levels (IRE)	Progi SDR (IRE)
+	HDR levels (cd/m²)	Progi HDR (cd/m²)
+	False color level {n}	Próg fałszywych kolorów {n}
+	Zebra low	Zebra dolna
+	Zebra high	Zebra górna
+	The levels must ascend.	Progi muszą być rosnące.
+	The monitoring LUT is no longer in the project.	LUT podglądowego nie ma już w projekcie.

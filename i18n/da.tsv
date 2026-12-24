@@ -6693,3 +6693,16 @@ export.summary	Low	lav
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: urafdrift {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: afdriften er ikke konstant (omkring {times} s), så den rettes ikke automatisk
 	Analyzing audio…	Analyserer lyd…
+	Monitor Assist	Skærmhjælp
+	Monitoring LUT	Visnings-LUT
+	False Color	Falske farver
+	Zebra Stripes	Zebrastriber
+	Gamut and Clipping Warning	Advarsel om farveskala og klipning
+	Assist Levels…	Niveauer for skærmhjælp…
+	SDR levels (IRE)	SDR-niveauer (IRE)
+	HDR levels (cd/m²)	HDR-niveauer (cd/m²)
+	False color level {n}	Niveau {n} for falske farver
+	Zebra low	Nedre zebra
+	Zebra high	Øvre zebra
+	The levels must ascend.	Niveauerne skal være stigende.
+	The monitoring LUT is no longer in the project.	Visnings-LUT'en er ikke længere i projektet.

@@ -6691,3 +6691,16 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Monitor Assist	Trợ giúp màn hình
+	Monitoring LUT	LUT giám sát
+	False Color	Màu giả
+	Zebra Stripes	Sọc ngựa vằn
+	Gamut and Clipping Warning	Cảnh báo gam màu và cắt ngưỡng
+	Assist Levels…	Mức trợ giúp…
+	SDR levels (IRE)	Mức SDR (IRE)
+	HDR levels (cd/m²)	Mức HDR (cd/m²)
+	False color level {n}	Mức màu giả {n}
+	Zebra low	Sọc vằn dưới
+	Zebra high	Sọc vằn trên
+	The levels must ascend.	Các mức phải tăng dần.
+	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.

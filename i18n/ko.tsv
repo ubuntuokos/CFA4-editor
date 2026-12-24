@@ -6685,3 +6685,16 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+	Monitor Assist	모니터 보조 표시
+	Monitoring LUT	모니터링 LUT
+	False Color	폴스 컬러
+	Zebra Stripes	제브라
+	Gamut and Clipping Warning	색역 및 클리핑 경고
+	Assist Levels…	보조 표시 레벨…
+	SDR levels (IRE)	SDR 레벨 (IRE)
+	HDR levels (cd/m²)	HDR 레벨 (cd/m²)
+	False color level {n}	폴스 컬러 레벨 {n}
+	Zebra low	제브라 하한
+	Zebra high	제브라 상한
+	The levels must ascend.	레벨은 오름차순이어야 합니다.
+	The monitoring LUT is no longer in the project.	모니터링 LUT가 더 이상 프로젝트에 없습니다.

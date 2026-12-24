@@ -6691,3 +6691,16 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	Monitor Assist	Pomůcky monitoru
+	Monitoring LUT	Náhledová LUT
+	False Color	Falešné barvy
+	Zebra Stripes	Zebra pruhy
+	Gamut and Clipping Warning	Upozornění na gamut a ořez
+	Assist Levels…	Úrovně pomůcek…
+	SDR levels (IRE)	Úrovně SDR (IRE)
+	HDR levels (cd/m²)	Úrovně HDR (cd/m²)
+	False color level {n}	Úroveň falešných barev {n}
+	Zebra low	Dolní zebra
+	Zebra high	Horní zebra
+	The levels must ascend.	Úrovně musí být vzestupné.
+	The monitoring LUT is no longer in the project.	Náhledová LUT už v projektu není.

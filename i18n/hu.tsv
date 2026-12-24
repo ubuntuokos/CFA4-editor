@@ -6925,3 +6925,16 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Monitor Assist	Monitorsegédek
+	Monitoring LUT	Monitorozó LUT
+	False Color	Hamis színek
+	Zebra Stripes	Zebracsíkok
+	Gamut and Clipping Warning	Gamut- és vágásjelzés
+	Assist Levels…	Segédnézetek küszöbei…
+	SDR levels (IRE)	SDR-küszöbök (IRE)
+	HDR levels (cd/m²)	HDR-küszöbök (cd/m²)
+	False color level {n}	Hamisszín-küszöb {n}
+	Zebra low	Alsó zebra
+	Zebra high	Felső zebra
+	The levels must ascend.	A küszöböknek növekvő sorrendben kell lenniük.
+	The monitoring LUT is no longer in the project.	A monitorozó LUT már nincs a projektben.

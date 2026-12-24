@@ -6691,3 +6691,16 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	Monitor Assist	Monitorhulpmiddelen
+	Monitoring LUT	Monitoring-LUT
+	False Color	Valse kleuren
+	Zebra Stripes	Zebrastrepen
+	Gamut and Clipping Warning	Gamut- en clippingwaarschuwing
+	Assist Levels…	Niveaus van hulpmiddelen…
+	SDR levels (IRE)	SDR-niveaus (IRE)
+	HDR levels (cd/m²)	HDR-niveaus (cd/m²)
+	False color level {n}	Niveau {n} valse kleuren
+	Zebra low	Zebra laag
+	Zebra high	Zebra hoog
+	The levels must ascend.	De niveaus moeten oplopen.
+	The monitoring LUT is no longer in the project.	De monitoring-LUT staat niet meer in het project.

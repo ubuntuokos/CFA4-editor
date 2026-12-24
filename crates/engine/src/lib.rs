@@ -195,6 +195,21 @@ pub trait DisplayRenderer {
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
 }
 
+/// [`Session::try_render_program_assist`]'s frame.
+pub struct AssistFrame {
+    pub w: usize,
+    pub h: usize,
+    pub px: Vec<u8>,
+    pub offline: Vec<media_pool::OfflineMedia>,
+    pub on_gpu: bool,
+    /// The unit the thresholds were read in: "ire" or "nits".
+    pub unit: &'static str,
+    /// The false-colour scale, when false colour is on.
+    pub legend: Vec<cfa4_render::assist::Zone>,
+    /// A monitoring LUT was asked for and is not there (removed from the project).
+    pub lut_missing: bool,
+}
+
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
 /// this platform"). Use this instead of `std::env::temp_dir()` in any code the web build runs.
 pub fn temp_dir() -> std::path::PathBuf {
@@ -1635,6 +1650,51 @@ impl Session {
             *a = 255;
         }
         Ok((w, h, px, provider.offline_used(), false))
+    }
+
+    /// The monitor's frame with its assist views (monitoring LUT, false colour, zebra, gamut
+    /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
+    /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
+    /// alpha in the fourth byte.
+    pub fn try_render_program_assist(
+        &self,
+        scale: f32,
+        t: Tick,
+        assist: &cfa4_render::assist::Assist,
+        keep_alpha: bool,
+        display: Option<&mut dyn DisplayRenderer>,
+    ) -> Result<AssistFrame> {
+        assist.check().map_err(EngineError::Other)?;
+        let seq = self.renderable_sequence(scale)?;
+        let sequence = self.project.sequence(seq).ok_or(EngineError::NoSequence)?;
+        let pipe = sequence.settings.color;
+        let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
+        let lut_missing = !assist.lut.is_empty() && lut.is_none();
+        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+            // the ordinary monitor frame (GPU or CPU), marked afterwards
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
+            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            (w, h, px, offline, on_gpu)
+        } else {
+            let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
+            let t = self.sequence_rate().snap(t.max(Tick::ZERO));
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
+            let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
+            (img.w, img.h, px, provider.offline_used(), false)
+        };
+        let (w, h, px, offline, on_gpu) = frame;
+        let levels = assist.levels(&pipe);
+        Ok(AssistFrame {
+            w,
+            h,
+            px,
+            offline,
+            on_gpu,
+            unit: if pipe.working.is_hdr() { "nits" } else { "ire" },
+            legend: if assist.false_color { cfa4_render::assist::legend(&levels) } else { Vec::new() },
+            lut_missing,
+        })
     }
 
     fn render_program_with(&self, scale: f32, t: Tick, provider: &dyn cfa4_render::SourceProvider) -> Result<cfa4_render::Image> {

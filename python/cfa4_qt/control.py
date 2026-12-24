@@ -935,7 +935,7 @@ class ControlServer(QObject):
         return {
             "scopes": {_camel(k): v for k, v in asdict(win.scopes.view.st).items()},
             "timecode": {"rows": [dict(r) for r in tc.rows], "showName": tc.show_name},
-            "reference": {"ganged": ref.ganged, "time": ref.time, "display": ref.display.currentData(), "scopes": list(ref.scope_kinds)},
+            "reference": {"ganged": ref.ganged, "time": ref.time, "display": ref.display.currentData(), "scopes": list(ref.scope_kinds), "assist": ref.assist},
             "progress": {"showFinished": win.progress.finished.isChecked()},
             "events": win.events.state(),
             "inspectorSource": win.inspector_source,

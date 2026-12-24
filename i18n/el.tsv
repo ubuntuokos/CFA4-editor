@@ -6693,3 +6693,16 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+	Monitor Assist	Βοηθήματα οθόνης
+	Monitoring LUT	LUT παρακολούθησης
+	False Color	Ψευδοχρώματα
+	Zebra Stripes	Ρίγες ζέβρας
+	Gamut and Clipping Warning	Προειδοποίηση γκάμας και ψαλιδισμού
+	Assist Levels…	Στάθμες βοηθημάτων…
+	SDR levels (IRE)	Στάθμες SDR (IRE)
+	HDR levels (cd/m²)	Στάθμες HDR (cd/m²)
+	False color level {n}	Στάθμη ψευδοχρώματος {n}
+	Zebra low	Κάτω ζέβρα
+	Zebra high	Άνω ζέβρα
+	The levels must ascend.	Οι στάθμες πρέπει να είναι αύξουσες.
+	The monitoring LUT is no longer in the project.	Το LUT παρακολούθησης δεν υπάρχει πια στο έργο.

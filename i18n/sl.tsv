@@ -6694,3 +6694,16 @@ export.summary	Low	nizka
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
+	Monitor Assist	Pomožni prikazi monitorja
+	Monitoring LUT	LUT za nadzor
+	False Color	Lažne barve
+	Zebra Stripes	Zebraste črte
+	Gamut and Clipping Warning	Opozorilo o barvnem obsegu in obrezovanju
+	Assist Levels…	Ravni pomožnih prikazov…
+	SDR levels (IRE)	Ravni SDR (IRE)
+	HDR levels (cd/m²)	Ravni HDR (cd/m²)
+	False color level {n}	Raven lažnih barv {n}
+	Zebra low	Spodnja zebra
+	Zebra high	Zgornja zebra
+	The levels must ascend.	Ravni morajo naraščati.
+	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.

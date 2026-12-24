@@ -6694,3 +6694,16 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	Monitor Assist	Помощ при наблюдение
+	Monitoring LUT	LUT за наблюдение
+	False Color	Фалшив цвят
+	Zebra Stripes	Зебра ивици
+	Gamut and Clipping Warning	Предупреждение за гама и изрязване
+	Assist Levels…	Нива на помощните изгледи…
+	SDR levels (IRE)	SDR нива (IRE)
+	HDR levels (cd/m²)	HDR нива (cd/m²)
+	False color level {n}	Ниво на фалшив цвят {n}
+	Zebra low	Долна зебра
+	Zebra high	Горна зебра
+	The levels must ascend.	Нивата трябва да са във възходящ ред.
+	The monitoring LUT is no longer in the project.	LUT за наблюдение вече не е в проекта.

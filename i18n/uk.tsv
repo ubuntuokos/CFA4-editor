@@ -6674,3 +6674,16 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Monitor Assist	Допоміжні режими монітора
+	Monitoring LUT	LUT моніторингу
+	False Color	Хибні кольори
+	Zebra Stripes	Зебра
+	Gamut and Clipping Warning	Попередження про гаму та кліпінг
+	Assist Levels…	Рівні допоміжних режимів…
+	SDR levels (IRE)	Рівні SDR (IRE)
+	HDR levels (cd/m²)	Рівні HDR (кд/м²)
+	False color level {n}	Рівень хибних кольорів {n}
+	Zebra low	Нижня зебра
+	Zebra high	Верхня зебра
+	The levels must ascend.	Рівні мають зростати.
+	The monitoring LUT is no longer in the project.	LUT моніторингу більше немає в проєкті.

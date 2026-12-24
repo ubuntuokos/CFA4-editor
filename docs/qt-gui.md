@@ -89,6 +89,16 @@ and `cfa4-cli mcp --bridge 127.0.0.1:9876` (the `cfa4` server in `.mcp.json`) dr
 MCP as it drives egui's: commands, the document, the `ui_*` tools, `ui_screenshot`, `render_preview`
 (the Program monitor) and long exports (`test_real_engine_mcp_bridge_drives_the_qt_window`).
 
+## Monitor assist views
+
+Program and Reference monitor (and so the full-screen Program monitor): the wrench menu's (the
+Reference Monitor's button) **Monitor Assist** offers a monitoring LUT (built-in or the project's),
+**False Color** with its legend, **Zebra Stripes** (upper and lower level), the **Gamut and Clipping
+Warning** and **Assist Levels…**. SDR sequences are measured in IRE of the monitor's signal, HDR
+sequences in cd/m². They are view parameters of `frame.render` (`assist`, `cfa4_render::assist`):
+nothing is stored in the project, and export, render previews, proxies and scopes never see them.
+The gamut warning needs the linear picture, so that frame is composited on the CPU.
+
 ## Architecture
 
 ```text

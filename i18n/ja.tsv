@@ -6700,3 +6700,16 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+	Monitor Assist	モニター補助表示
+	Monitoring LUT	モニタリングLUT
+	False Color	フォルスカラー
+	Zebra Stripes	ゼブラ
+	Gamut and Clipping Warning	色域・クリッピング警告
+	Assist Levels…	補助表示のレベル…
+	SDR levels (IRE)	SDRレベル (IRE)
+	HDR levels (cd/m²)	HDRレベル (cd/m²)
+	False color level {n}	フォルスカラーのレベル {n}
+	Zebra low	ゼブラ下限
+	Zebra high	ゼブラ上限
+	The levels must ascend.	レベルは昇順で指定してください。
+	The monitoring LUT is no longer in the project.	モニタリングLUTはプロジェクトにありません。

@@ -6690,3 +6690,16 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	Monitor Assist	監視器輔助
+	Monitoring LUT	監看 LUT
+	False Color	偽色
+	Zebra Stripes	斑馬紋
+	Gamut and Clipping Warning	色域與削波警告
+	Assist Levels…	輔助準位…
+	SDR levels (IRE)	SDR 準位 (IRE)
+	HDR levels (cd/m²)	HDR 準位 (cd/m²)
+	False color level {n}	偽色準位 {n}
+	Zebra low	斑馬紋下限
+	Zebra high	斑馬紋上限
+	The levels must ascend.	準位必須遞增。
+	The monitoring LUT is no longer in the project.	監看 LUT 已不在專案中。

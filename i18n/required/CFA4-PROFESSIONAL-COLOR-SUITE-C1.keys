@@ -1,0 +1,16 @@
+# Required interface strings of CFA4-PROFESSIONAL-COLOR-SUITE-001 C1 (monitor assist views).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+# Do not reorder or reformat existing lines (R1.10).
+Monitor Assist
+Monitoring LUT
+False Color
+Zebra Stripes
+Gamut and Clipping Warning
+Assist Levels…
+SDR levels (IRE)
+HDR levels (cd/m²)
+False color level {n}
+Zebra low
+Zebra high
+The levels must ascend.
+The monitoring LUT is no longer in the project.

@@ -6693,3 +6693,16 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Monitor Assist	Монитордың көмекші көріністері
+	Monitoring LUT	Бақылау LUT
+	False Color	Жалған түстер
+	Zebra Stripes	Зебра жолақтары
+	Gamut and Clipping Warning	Гамма және қиылу ескертуі
+	Assist Levels…	Көмекші деңгейлер…
+	SDR levels (IRE)	SDR деңгейлері (IRE)
+	HDR levels (cd/m²)	HDR деңгейлері (cd/m²)
+	False color level {n}	Жалған түс деңгейі {n}
+	Zebra low	Төменгі зебра
+	Zebra high	Жоғарғы зебра
+	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
+	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.

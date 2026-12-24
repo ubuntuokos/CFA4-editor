@@ -6691,3 +6691,16 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
 	Analyzing audio…	Analisi dell’audio…
+	Monitor Assist	Ausili del monitor
+	Monitoring LUT	LUT di monitoraggio
+	False Color	Falsi colori
+	Zebra Stripes	Strisce zebrate
+	Gamut and Clipping Warning	Avviso di gamut e clipping
+	Assist Levels…	Livelli degli ausili…
+	SDR levels (IRE)	Livelli SDR (IRE)
+	HDR levels (cd/m²)	Livelli HDR (cd/m²)
+	False color level {n}	Livello falso colore {n}
+	Zebra low	Zebra inferiore
+	Zebra high	Zebra superiore
+	The levels must ascend.	I livelli devono essere crescenti.
+	The monitoring LUT is no longer in the project.	La LUT di monitoraggio non è più nel progetto.

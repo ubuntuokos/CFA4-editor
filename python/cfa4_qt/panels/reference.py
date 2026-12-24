@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMenu, QStackedWid
 from .. import theme
 from ..i18n import N_, tr
 from ..timecode import format_timecode, frame_ticks
+from . import assist
 from .monitor import FrameView
 from .scopes import KINDS, ORDER, ScopesState, ScopesView
 from .transport import icon_color, transport_icon
@@ -35,6 +36,7 @@ class ReferenceMonitor(QWidget):
         self.ganged = False  # egui's default
         self.scope_kinds = ["vectorscopeYuv", "waveform"]
         self.scope_settings: Any = None  # the Lumetri Scopes panel's settings (a callable)
+        self.assist = assist.normalize(None)  # this monitor's own assist views
         self.time = 0
         self._busy = False
         self._wanted: tuple[Any, ...] | None = None
@@ -70,7 +72,14 @@ class ReferenceMonitor(QWidget):
         bar.addSpacing(12)
         for w in (self.back, self.forward, self.match, self.gang):
             bar.addWidget(w)
+        self.assist_button = QToolButton(self)
+        self.assist_button.setObjectName("reference.assist")
+        self.assist_button.setText(tr("Monitor Assist"))
+        self.assist_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.assist_button.setMenu(QMenu(self.assist_button))
+        self.assist_button.menu().aboutToShow.connect(self._fill_assist_menu)
         bar.addStretch(1)
+        bar.addWidget(self.assist_button)
         bar.addWidget(self.display)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(4, 4, 4, 0)
@@ -117,18 +126,31 @@ class ReferenceMonitor(QWidget):
             if isinstance(data.get("display"), str) and data["display"] in ("composite", "scopes"):
                 self.display.setCurrentIndex(self.display.findData(data["display"]))
                 self.stack.setCurrentIndex(1 if data["display"] == "scopes" else 0)
+            self.assist = assist.normalize(data.get("assist"))
         self._sync_gang()
 
     def _save(self) -> None:
         if self.settings is not None:
             self.settings.setValue(
                 "panels/reference",
-                json.dumps({"ganged": self.ganged, "time": self.time, "display": self.display.currentData(), "scopes": self.scope_kinds}),
+                json.dumps(
+                    {"ganged": self.ganged, "time": self.time, "display": self.display.currentData(), "scopes": self.scope_kinds, "assist": self.assist}
+                ),
             )
 
     def set_display(self, display: str) -> None:
         self.display.setCurrentIndex(max(0, self.display.findData(display)))
         self.stack.setCurrentIndex(1 if display == "scopes" else 0)
+        self._save()
+        self.request()
+
+    def _fill_assist_menu(self) -> None:
+        m = self.assist_button.menu()
+        m.clear()
+        assist.build_menu(m, "reference.assist", self.engine, lambda: self.assist, self.set_assist)
+
+    def set_assist(self, settings: dict[str, Any]) -> None:
+        self.assist = assist.normalize(settings)
         self._save()
         self.request()
 
@@ -217,7 +239,8 @@ class ReferenceMonitor(QWidget):
             self.scopes.set_frame(t, self.revision)
             return
         w, h = self.view.wanted_size()
-        self._wanted = (t, self.revision, w, h)
+        views = json.dumps(self.assist, sort_keys=True) if assist.is_active(self.assist) else ""
+        self._wanted = (t, self.revision, w, h, views)
         self._pump()
 
     def showEvent(self, e) -> None:
@@ -234,11 +257,14 @@ class ReferenceMonitor(QWidget):
         key, self._wanted = self._wanted, None
         if key == self._shown:
             return
-        t, _rev, w, h = key
+        t, _rev, w, h, views = key
         self._busy = True
+        params: dict[str, Any] = {"time": t, "maxWidth": w, "maxHeight": h}
+        if views:
+            params["assist"] = json.loads(views)
         self.engine.call(
             "frame.render",
-            {"time": t, "maxWidth": w, "maxHeight": h},
+            params,
             on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
             on_error=lambda m: self._on_error(m),
         )
@@ -250,6 +276,8 @@ class ReferenceMonitor(QWidget):
             if w > 0 and h > 0 and len(data) == w * h * 4:
                 image = QImage(data, w, h, w * 4, QImage.Format.Format_RGBA8888).copy()
                 full = (int(result.get("fullW") or 0), int(result.get("fullH") or 0))
+                info = result.get("assist")
+                self.view.assist_info = info if isinstance(info, dict) else None
                 self.view.set_image(image, "", full, result.get("pixelAspect") if isinstance(result.get("pixelAspect"), (int, float)) else None)
                 self._shown = key
         self._pump()

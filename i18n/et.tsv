@@ -6693,3 +6693,16 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	Monitor Assist	Monitori abivaated
+	Monitoring LUT	Jälgimise LUT
+	False Color	Valevärvid
+	Zebra Stripes	Sebratriibud
+	Gamut and Clipping Warning	Värviulatuse ja kärpimise hoiatus
+	Assist Levels…	Abivaadete tasemed…
+	SDR levels (IRE)	SDR-tasemed (IRE)
+	HDR levels (cd/m²)	HDR-tasemed (cd/m²)
+	False color level {n}	Valevärvi tase {n}
+	Zebra low	Alumine sebra
+	Zebra high	Ülemine sebra
+	The levels must ascend.	Tasemed peavad olema kasvavas järjekorras.
+	The monitoring LUT is no longer in the project.	Jälgimise LUT pole enam projektis.
