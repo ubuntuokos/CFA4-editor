@@ -5665,6 +5665,11 @@ export.summary	Low	thấp
 	The 3D clip was changed.	Đã thay đổi clip 3D.
 	Render request: animation time {secs} s (route {route}).	Yêu cầu kết xuất: thời gian hoạt ảnh {secs} giây (đường {route}).
 	That time is outside the clip.	Thời điểm đó nằm ngoài clip.
+	Render Preview	Vẽ bản xem trước
+	3D preview engine:	Công cụ xem trước 3D:
+	Built-in (software)	Tích hợp (phần mềm)
+	Preview, not a final render: flat shading, no textures or shadows.	Bản xem trước, không phải kết xuất cuối: đổ bóng phẳng, không có kết cấu hay bóng đổ.
+	Rendered {w}×{h}, {n} pixels drawn.	Đã vẽ {w}×{h}, {n} điểm ảnh.
 	Place on timeline	Đặt lên timeline
 	The 3D clip was placed on the timeline.	Đã đặt clip 3D lên timeline.
 	The 3D asset was imported.	Đã nhập tài nguyên 3D.

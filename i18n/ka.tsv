@@ -5668,6 +5668,11 @@ export.summary	Low	დაბალი
 	The 3D clip was changed.	3D კლიპი შეიცვალა.
 	Render request: animation time {secs} s (route {route}).	რენდერის მოთხოვნა: ანიმაციის დრო {secs} წმ (გზა {route}).
 	That time is outside the clip.	ეს დრო კლიპის გარეთაა.
+	Render Preview	გადახედვის დახატვა
+	3D preview engine:	3D გადახედვის ძრავა:
+	Built-in (software)	ჩაშენებული (პროგრამული)
+	Preview, not a final render: flat shading, no textures or shadows.	გადახედვაა და არა საბოლოო რენდერი: ბრტყელი დაჩრდილვა, ტექსტურებისა და ჩრდილების გარეშე.
+	Rendered {w}×{h}, {n} pixels drawn.	დახატულია {w}×{h}, {n} პიქსელი.
 	Place on timeline	დროის ხაზზე განთავსება
 	The 3D clip was placed on the timeline.	3D კლიპი დროის ხაზზე განთავსდა.
 	The 3D asset was imported.	3D რესურსი შემოვიდა.

@@ -1,0 +1,7 @@
+# Required interface strings of the CFA4-UNREAL-CAPABILITY-ADAPTATION-001 project (N-5, the built-in 3D preview).
+# Same rules as CFA4-ACCEL-G5.keys: every key is translated in all 32 full catalogs (owner decision 2026-12-19).
+Render Preview
+3D preview engine:
+Built-in (software)
+Preview, not a final render: flat shading, no textures or shadows.
+Rendered {w}×{h}, {n} pixels drawn.

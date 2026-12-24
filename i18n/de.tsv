@@ -5672,6 +5672,11 @@
 	The 3D clip was changed.	Der 3D-Clip wurde geändert.
 	Render request: animation time {secs} s (route {route}).	Render-Anfrage: Animationszeit {secs} s (Weg {route}).
 	That time is outside the clip.	Dieser Zeitpunkt liegt außerhalb des Clips.
+	Render Preview	Vorschau berechnen
+	3D preview engine:	3D-Vorschau-Engine:
+	Built-in (software)	Eingebaut (Software)
+	Preview, not a final render: flat shading, no textures or shadows.	Vorschau, kein endgültiges Rendering: flache Schattierung, ohne Texturen und Schatten.
+	Rendered {w}×{h}, {n} pixels drawn.	Berechnet {w}×{h}, {n} Pixel gezeichnet.
 	Place on timeline	Auf Zeitleiste legen
 	The 3D clip was placed on the timeline.	Der 3D-Clip wurde auf die Zeitleiste gelegt.
 	The 3D asset was imported.	Das 3D-Asset wurde importiert.

@@ -5664,6 +5664,11 @@ export.summary	Low	低
 	The 3D clip was changed.	3D剪輯已變更。
 	Render request: animation time {secs} s (route {route}).	轉譯要求：動畫時間 {secs} 秒（路徑 {route}）。
 	That time is outside the clip.	該時間在剪輯之外。
+	Render Preview	繪製預覽
+	3D preview engine:	3D 預覽引擎：
+	Built-in (software)	內建（軟體）
+	Preview, not a final render: flat shading, no textures or shadows.	預覽，非最終算圖：平面著色，無紋理與陰影。
+	Rendered {w}×{h}, {n} pixels drawn.	已繪製 {w}×{h}，共 {n} 個像素。
 	Place on timeline	放置到時間軸
 	The 3D clip was placed on the timeline.	3D 剪輯已放置到時間軸。
 	The 3D asset was imported.	已匯入 3D 資產。

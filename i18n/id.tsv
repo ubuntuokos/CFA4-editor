@@ -5673,6 +5673,11 @@
 	The 3D clip was changed.	Klip 3D diubah.
 	Render request: animation time {secs} s (route {route}).	Permintaan render: waktu animasi {secs} dtk (jalur {route}).
 	That time is outside the clip.	Waktu itu berada di luar klip.
+	Render Preview	Render pratinjau
+	3D preview engine:	Mesin pratinjau 3D:
+	Built-in (software)	Bawaan (perangkat lunak)
+	Preview, not a final render: flat shading, no textures or shadows.	Pratinjau, bukan render akhir: pewarnaan datar, tanpa tekstur dan bayangan.
+	Rendered {w}×{h}, {n} pixels drawn.	Dirender {w}×{h}, {n} piksel tergambar.
 	Place on timeline	Tempatkan di timeline
 	The 3D clip was placed on the timeline.	Klip 3D ditempatkan di timeline.
 	The 3D asset was imported.	Aset 3D diimpor.

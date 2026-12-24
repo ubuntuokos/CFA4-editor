@@ -5668,6 +5668,11 @@ export.summary	Low	ниско
 	The 3D clip was changed.	3D клипът е променен.
 	Render request: animation time {secs} s (route {route}).	Заявка за рендиране: време на анимацията {secs} s (път {route}).
 	That time is outside the clip.	Това време е извън клипа.
+	Render Preview	Рендиране на преглед
+	3D preview engine:	Енджин за 3D преглед:
+	Built-in (software)	Вграден (софтуерен)
+	Preview, not a final render: flat shading, no textures or shadows.	Преглед, не краен резултат: плоско засенчване, без текстури и сенки.
+	Rendered {w}×{h}, {n} pixels drawn.	Изобразено {w}×{h}, нарисувани пиксели: {n}.
 	Place on timeline	Постави на времевата линия
 	The 3D clip was placed on the timeline.	3D клипът е поставен на времевата линия.
 	The 3D asset was imported.	3D ресурсът е импортиран.

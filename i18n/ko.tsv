@@ -5659,6 +5659,11 @@
 	The 3D clip was changed.	3D 클립이 변경되었습니다.
 	Render request: animation time {secs} s (route {route}).	렌더 요청: 애니메이션 시간 {secs}초 (경로 {route}).
 	That time is outside the clip.	해당 시간은 클립 범위를 벗어났습니다.
+	Render Preview	미리보기 그리기
+	3D preview engine:	3D 미리보기 엔진:
+	Built-in (software)	내장(소프트웨어)
+	Preview, not a final render: flat shading, no textures or shadows.	미리보기이며 최종 렌더가 아닙니다: 플랫 셰이딩, 텍스처와 그림자 없음.
+	Rendered {w}×{h}, {n} pixels drawn.	{w}×{h}로 그렸습니다, {n} 픽셀.
 	Place on timeline	타임라인에 배치
 	The 3D clip was placed on the timeline.	3D 클립을 타임라인에 배치했습니다.
 	The 3D asset was imported.	3D 에셋을 가져왔습니다.

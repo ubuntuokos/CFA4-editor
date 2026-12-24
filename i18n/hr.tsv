@@ -5667,6 +5667,11 @@ export.summary	Low	niska
 	The 3D clip was changed.	3D isječak je promijenjen.
 	Render request: animation time {secs} s (route {route}).	Zahtjev za renderiranje: vrijeme animacije {secs} s (put {route}).
 	That time is outside the clip.	To je vrijeme izvan isječka.
+	Render Preview	Iscrtaj pregled
+	3D preview engine:	Mehanizam 3D pregleda:
+	Built-in (software)	Ugrađeni (softverski)
+	Preview, not a final render: flat shading, no textures or shadows.	Pregled, a ne konačni render: ravno sjenčanje, bez tekstura i sjena.
+	Rendered {w}×{h}, {n} pixels drawn.	Iscrtano {w}×{h}, {n} piksela.
 	Place on timeline	Postavi na vremensku crtu
 	The 3D clip was placed on the timeline.	3D-klip je postavljen na vremensku crtu.
 	The 3D asset was imported.	3D resurs je uvezen.

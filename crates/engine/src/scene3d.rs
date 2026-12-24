@@ -54,6 +54,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("scene3d.clipPlace", "Place 3D Clip on the Timeline", r#"{"id":n,"time":n?,"frame":n?,"seconds":n?,"track":n?}"#, clip_place, true),
         c("scene3d.itemPreview", "Preview Request of a Timeline 3D Clip", r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?}"#, item_preview, false),
         c("scene3d.clipPreview", "Preview Request of a 3D Clip", r#"{"id":n,"at":n}"#, clip_preview, false),
+        c("scene3d.clipRender", "Render 3D Clip Preview", r#"{"id":n,"at":n,"width":n?,"height":n?,"out":str?}"#, clip_render, false),
+        c(
+            "scene3d.itemRender",
+            "Render Timeline 3D Clip Preview",
+            r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?,"width":n?,"height":n?,"out":str?}"#,
+            item_render,
+            false,
+        ),
     ]
 }
 
@@ -501,9 +509,9 @@ fn clip_list(s: &mut Session, _p: &Value) -> Result<Value> {
 }
 
 /// The time-dependent preview of a clip as a *request*: which file, route, camera, animation and
-/// animation time a backend must render for the clip-local tick `at`. The editor has no 3D
-/// renderer of its own (OPENUSD-3D-001 §11b/2: no render engine); the picture comes from the
-/// route-A backend (VFX-8), so this command never produces pixels (`rendered: false`).
+/// animation time a picture must be drawn for at the clip-local tick `at`. This command only answers
+/// the request (`rendered: false`); the picture itself is `scene3d.clipRender`, drawn by the built-in
+/// software 3D preview (N-5) with no external engine.
 fn clip_preview(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.clipPreview";
     let (id, clip) = clip_id(C, s, p)?;
@@ -571,5 +579,75 @@ fn item_preview(s: &mut Session, p: &Value) -> Result<Value> {
     let inside = t >= ti.start && t < ti.end();
     let mut v = preview_request(s, C, id, &clip, if inside { local } else { Tick(-1) })?;
     v["clip"] = json!(cid.0);
+    Ok(v)
+}
+
+/// Largest side of a 3D preview picture asked of the engine.
+const MAX_RENDER_SIDE: i64 = 4096;
+const DEFAULT_RENDER: (i64, i64) = (640, 360);
+
+/// `scene3d.clipRender`: one picture of a 3D clip at the clip-local tick `at`, from the clip's camera at its
+/// animation time, drawn by the built-in software 3D preview ([`cfa4_render::raster3d`], N-5). The picture is
+/// a preview (flat shading, no textures or shadows), premultiplied linear RGBA; with `out` it is written as a
+/// PNG, without it the answer carries only what was drawn.
+fn clip_render(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipRender";
+    let (id, clip) = clip_id(C, s, p)?;
+    let at = int_p(C, p, "at", i64::MIN / 4, i64::MAX / 4)?.ok_or_else(|| bad(C, "need `at` (ticks from the clip start)"))?;
+    render_clip_at(s, C, p, id, &clip, Tick(at))
+}
+
+/// `scene3d.itemRender`: the same for a 3D clip on the timeline at sequence time `time` (default the playhead),
+/// trims and the clip's own speed, loop and start applied.
+fn item_render(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.itemRender";
+    let cid = crate::commands::clip_p(p, "clip").ok_or_else(|| bad(C, "need `clip` (a timeline clip)"))?;
+    let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
+    let seq = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+    let ti = seq.all_tracks().find_map(|tr| tr.item(cid)).ok_or_else(|| bad(C, "no such timeline clip"))?;
+    let id = match s.project.item(ti.item).map(|i| &i.kind) {
+        Some(cfa4_project::ItemKind::Scene3dClip(c)) => *c,
+        _ => return Err(bad(C, "the clip is not a 3D clip")),
+    };
+    let clip = s.project.scene3d.clip(id).ok_or_else(|| bad(C, "the 3D clip is gone"))?.clone();
+    let local = (t - ti.start) + ti.source_in;
+    let inside = t >= ti.start && t < ti.end();
+    let mut v = render_clip_at(s, C, p, id, &clip, if inside { local } else { Tick(-1) })?;
+    v["clip"] = json!(cid.0);
+    Ok(v)
+}
+
+fn render_clip_at(s: &mut Session, c: &str, p: &Value, id: u64, clip: &Scene3dClip, at: Tick) -> Result<Value> {
+    let side = |key: &str, default: i64| int_p(c, p, key, 1, MAX_RENDER_SIDE).map(|v| v.unwrap_or(default));
+    let (w, h) = (side("width", DEFAULT_RENDER.0)?, side("height", DEFAULT_RENDER.1)?);
+    let out = str_p(p, "out").filter(|o| !o.is_empty());
+    let geo = s.media.scene3d_geometry(&s.project, clip.asset).map_err(|e| bad(c, e))?;
+    let picked = clip.animation.and_then(|i| usize::try_from(i).ok());
+    let anim_len = match picked {
+        None => Tick::ZERO,
+        Some(i) => {
+            let secs = geo.scene.animations.get(i).map(|x| x.duration_secs).ok_or_else(|| bad(c, "the animation no longer exists in the file"))?;
+            if secs.is_finite() && secs > 0.0 { Tick::from_seconds_f64(secs.min(1.0e6)) } else { Tick::ZERO }
+        }
+    };
+    let time = clip.animation_time(at, anim_len);
+    let mut v = json!({
+        "id": id, "engine": "builtin", "rendered": false, "inside": time.is_some(), "width": w, "height": h,
+        "camera": clip.camera, "animation": clip.animation, "animationTime": time.map(|t| t.0), "animationSeconds": time.map(Tick::seconds),
+        "note": "preview: flat shading, no textures or shadows",
+    });
+    let Some(time) = time else { return Ok(v) };
+    let sel = picked.map(|i| (i, time.seconds()));
+    let img = cfa4_render::raster3d::render_view(&geo, clip.camera, sel, w as usize, h as usize, &cfa4_render::raster3d::Raster3dLimits::default())
+        .map_err(|e| bad(c, e.to_string()))?;
+    let covered = img.px.chunks_exact(4).filter(|p| p[3] > 0.0).count();
+    v["rendered"] = json!(true);
+    v["coveredPixels"] = json!(covered);
+    if let Some(out) = out {
+        let png = cfa4_export::still::encode(&img, cfa4_export::still::StillFormat::Png, 8).map_err(|e| bad(c, e.to_string()))?;
+        std::fs::write(out, &png).map_err(|e| bad(c, format!("cannot write {out}: {e}")))?;
+        v["out"] = json!(out);
+        v["bytes"] = json!(png.len());
+    }
     Ok(v)
 }

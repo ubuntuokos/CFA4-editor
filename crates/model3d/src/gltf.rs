@@ -1,7 +1,10 @@
 //! glTF 2.0 (JSON and GLB). Statistics come from accessor metadata (count, min, max), so the binary
 //! buffers are not read: a hostile buffer cannot hurt, and the project only needs the summary.
 
-use crate::{AnimationInfo, Camera, Dependency, Error, Format, IDENTITY, Limits, MeshGeometry, MeshInfo, Node, Projection, Scene3d, invalid};
+use crate::{
+    AnimationInfo, AnimationTracks, Camera, Dependency, Error, Format, IDENTITY, Interpolation, Limits, MeshGeometry, MeshInfo, Node, NodeTrack, Projection,
+    Scene3d, TrackPath, invalid,
+};
 use serde_json::Value;
 use std::path::Path;
 
@@ -142,7 +145,12 @@ fn check_count(what: &'static str, n: usize, limits: &Limits) -> Result<(), Erro
 }
 
 /// `geo`: `Some(base_dir)` also reads the geometry (the folder external buffers are taken from).
-pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits, geo: Option<Option<&Path>>) -> Result<(Scene3d, Vec<MeshGeometry>), Error> {
+pub(crate) fn parse(
+    bytes: &[u8],
+    format: Format,
+    limits: &Limits,
+    geo: Option<Option<&Path>>,
+) -> Result<(Scene3d, Vec<MeshGeometry>, Vec<AnimationTracks>), Error> {
     let (json_bytes, glb_bin) = if format == Format::Glb { glb_chunks(bytes)? } else { (bytes, None) };
     let root: Value = serde_json::from_slice(json_bytes).map_err(|e| invalid(format, e.to_string()))?;
     if !root.is_object() {
@@ -305,18 +313,83 @@ pub(crate) fn parse(bytes: &[u8], format: Format, limits: &Limits, geo: Option<O
             }
         }
     }
-    let geometry = match geo {
+    let (geometry, tracks) = match geo {
         Some(base) => {
             let buffers = load_buffers(&root, glb_bin, base, limits, format)?;
             let mut out = Vec::with_capacity(meshes.len());
             for m in meshes {
                 out.push(mesh_geometry(m, accessors, &root, &buffers, limits, format)?);
             }
-            out
+            let mut anims = Vec::with_capacity(animations.len());
+            for a in animations {
+                anims.push(animation_tracks(a, &root, &buffers, nodes.len(), limits, format));
+            }
+            (out, anims)
         }
-        None => Vec::new(),
+        None => (Vec::new(), Vec::new()),
     };
-    Ok((scene, geometry))
+    Ok((scene, geometry, tracks))
+}
+
+/// Read the translation, rotation and scale channels of one animation. A channel that cannot be read (a
+/// cubic-spline sampler, quantized values, a bad accessor) is left out; the picture then keeps the node's
+/// own pose, and the importer's report already lists animation as not fully carried over.
+fn animation_tracks(a: &Value, root: &Value, buffers: &[Vec<u8>], node_count: usize, limits: &Limits, format: Format) -> AnimationTracks {
+    let samplers = arr(a, "samplers");
+    let mut out = AnimationTracks::default();
+    for ch in arr(a, "channels").iter().take(limits.max_items) {
+        let (Some(sampler), Some(target)) = (idx(ch, "sampler").and_then(|i| samplers.get(i)), ch.get("target")) else { continue };
+        let (Some(node), Some(path)) = (idx(target, "node").filter(|&n| n < node_count), target.get("path").and_then(Value::as_str)) else { continue };
+        let path = match path {
+            "translation" => TrackPath::Translation,
+            "rotation" => TrackPath::Rotation,
+            "scale" => TrackPath::Scale,
+            _ => continue,
+        };
+        let interpolation = match sampler.get("interpolation").and_then(Value::as_str).unwrap_or("LINEAR") {
+            "LINEAR" => Interpolation::Linear,
+            "STEP" => Interpolation::Step,
+            _ => continue,
+        };
+        let (Some(input), Some(output)) = (idx(sampler, "input"), idx(sampler, "output")) else { continue };
+        let Some(times) = read_floats(root, buffers, input, 1, limits, format) else { continue };
+        let comps = if path == TrackPath::Rotation { 4 } else { 3 };
+        let Some(raw) = read_floats(root, buffers, output, comps, limits, format) else { continue };
+        let times: Vec<f32> = times.iter().map(|t| t[0]).collect();
+        if times.len() != raw.len() || times.is_empty() || times.windows(2).any(|w| w[1] <= w[0]) {
+            continue;
+        }
+        let values = raw.iter().map(|v| [v[0], v[1], v[2], if comps == 4 { v[3] } else { 0.0 }]).collect();
+        out.tracks.push(NodeTrack { node, path, interpolation, times, values });
+    }
+    out
+}
+
+/// A float accessor with `comps` components per element (4 floats at most), finite values only.
+fn read_floats(root: &Value, buffers: &[Vec<u8>], a: usize, comps: usize, limits: &Limits, format: Format) -> Option<Vec<[f32; 4]>> {
+    let acc = arr(root, "accessors").get(a)?;
+    let want = match comps {
+        1 => "SCALAR",
+        3 => "VEC3",
+        _ => "VEC4",
+    };
+    if acc.get("type").and_then(Value::as_str) != Some(want) || idx(acc, "componentType") != Some(5126) {
+        return None;
+    }
+    let (data, stride, count) = accessor_bytes(root, buffers, a, comps, 4, format).ok()?;
+    if (count as u64).saturating_mul(16) > limits.max_bytes {
+        return None;
+    }
+    let f = |at: usize| data.get(at..at + 4).map(|s| f32::from_le_bytes([s[0], s[1], s[2], s[3]]));
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let mut v = [0.0f32; 4];
+        for (c, slot) in v.iter_mut().take(comps).enumerate() {
+            *slot = f(i * stride + c * 4).filter(|x| x.is_finite())?;
+        }
+        out.push(v);
+    }
+    Some(out)
 }
 
 fn b64(s: &str) -> Option<Vec<u8>> {

@@ -5665,6 +5665,11 @@ export.summary	Low	nízká
 	The 3D clip was changed.	3D klip byl změněn.
 	Render request: animation time {secs} s (route {route}).	Požadavek na vykreslení: čas animace {secs} s (cesta {route}).
 	That time is outside the clip.	Tento čas je mimo klip.
+	Render Preview	Vykreslit náhled
+	3D preview engine:	Modul 3D náhledu:
+	Built-in (software)	Vestavěný (softwarový)
+	Preview, not a final render: flat shading, no textures or shadows.	Náhled, nikoli konečný render: ploché stínování, bez textur a stínů.
+	Rendered {w}×{h}, {n} pixels drawn.	Vykresleno {w}×{h}, nakresleno pixelů: {n}.
 	Place on timeline	Umístit na časovou osu
 	The 3D clip was placed on the timeline.	3D klip byl umístěn na časovou osu.
 	The 3D asset was imported.	3D aktivum bylo importováno.

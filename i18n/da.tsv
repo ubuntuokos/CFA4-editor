@@ -5667,6 +5667,11 @@ export.summary	Low	lav
 	The 3D clip was changed.	3D-klippet blev ændret.
 	Render request: animation time {secs} s (route {route}).	Gengivelsesanmodning: animationstid {secs} s (rute {route}).
 	That time is outside the clip.	Tidspunktet ligger uden for klippet.
+	Render Preview	Tegn forhåndsvisning
+	3D preview engine:	Motor til 3D-forhåndsvisning:
+	Built-in (software)	Indbygget (software)
+	Preview, not a final render: flat shading, no textures or shadows.	Forhåndsvisning, ikke en endelig rendering: flad skygge, uden teksturer og skygger.
+	Rendered {w}×{h}, {n} pixels drawn.	Tegnet {w}×{h}, {n} pixels tegnet.
 	Place on timeline	Placér på tidslinjen
 	The 3D clip was placed on the timeline.	3D-klippet blev placeret på tidslinjen.
 	The 3D asset was imported.	3D-aktivet blev importeret.

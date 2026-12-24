@@ -342,3 +342,78 @@ fn export_is_total_on_hostile_scenes() {
         let _ = export::export_files(&plan_export(&g, f, &ExportOptions::default()), "x");
     }
 }
+
+// ---- N-5: animation channels and world matrices ----
+
+fn b64_encode(data: &[u8]) -> String {
+    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut s = String::new();
+    for c in data.chunks(3) {
+        let n = (u32::from(c[0]) << 16) | (u32::from(*c.get(1).unwrap_or(&0)) << 8) | u32::from(*c.get(2).unwrap_or(&0));
+        for k in 0..4 {
+            if k <= c.len() { s.push(T[((n >> (18 - 6 * k)) & 63) as usize] as char) } else { s.push('=') }
+        }
+    }
+    s
+}
+
+/// A glTF with one node that moves from x = 0 to x = 4 over two seconds (translation, LINEAR) and one that turns.
+fn animated_gltf(interp: &str) -> Vec<u8> {
+    let mut buf: Vec<u8> = Vec::new();
+    for v in [0.0f32, 2.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0] {
+        buf.extend(v.to_le_bytes());
+    }
+    let json = format!(
+        r#"{{"asset":{{"version":"2.0"}},"scenes":[{{"nodes":[0]}}],"nodes":[{{"name":"a"}}],
+        "animations":[{{"channels":[{{"sampler":0,"target":{{"node":0,"path":"translation"}}}}],
+                       "samplers":[{{"input":0,"output":1,"interpolation":"{interp}"}}]}}],
+        "accessors":[{{"bufferView":0,"componentType":5126,"count":2,"type":"SCALAR","max":[2],"min":[0]}},
+                     {{"bufferView":1,"componentType":5126,"count":2,"type":"VEC3"}}],
+        "bufferViews":[{{"buffer":0,"byteOffset":0,"byteLength":8}},{{"buffer":0,"byteOffset":8,"byteLength":24}}],
+        "buffers":[{{"byteLength":32,"uri":"data:application/octet-stream;base64,{}"}}]}}"#,
+        b64_encode(&buf)
+    );
+    json.into_bytes()
+}
+
+#[test]
+fn gltf_animation_channels_are_sampled_linear_and_step() {
+    let g = geo(&animated_gltf("LINEAR"), Format::Gltf);
+    assert_eq!(g.animations.len(), 1);
+    let w = |t: f64| world_matrices(&g.scene.nodes, Some((&g.animations[0], t)))[0][12];
+    assert!((w(0.0) - 0.0).abs() < 1e-9);
+    assert!((w(1.0) - 2.0).abs() < 1e-9);
+    assert!((w(2.0) - 4.0).abs() < 1e-9);
+    assert!((w(99.0) - 4.0).abs() < 1e-9, "held after the last key");
+    assert!((w(-5.0) - 0.0).abs() < 1e-9, "held before the first key");
+    assert!(w(f64::NAN).abs() < 1e-9, "a NaN time moves nothing");
+    let s = geo(&animated_gltf("STEP"), Format::Gltf);
+    assert!((world_matrices(&s.scene.nodes, Some((&s.animations[0], 1.9)))[0][12]).abs() < 1e-9);
+    // a cubic spline channel is left out, the node keeps its own pose
+    let c = geo(&animated_gltf("CUBICSPLINE"), Format::Gltf);
+    assert!(c.animations[0].tracks.is_empty());
+    // no animation: the node's own matrix
+    assert_eq!(world_matrices(&g.scene.nodes, None)[0], IDENTITY);
+}
+
+#[test]
+fn compose_and_decompose_round_trip_and_hostile_matrices_are_total() {
+    let q = [0.0, (std::f64::consts::FRAC_PI_4).sin(), 0.0, (std::f64::consts::FRAC_PI_4).cos()];
+    let m = compose([1.0, 2.0, 3.0], q, [2.0, 2.0, 2.0]);
+    let (t, r, s) = decompose(&m);
+    assert_eq!(t, [1.0, 2.0, 3.0]);
+    assert!(s.iter().all(|x| (x - 2.0).abs() < 1e-9));
+    assert!(r.iter().zip(q).all(|(a, b)| (a - b).abs() < 1e-9));
+    // NaN and a zero matrix never panic and never leak a non-finite world matrix
+    let bad = |m: [f64; 16]| Node { name: "n".into(), parent: None, matrix: m, mesh: None, camera: None };
+    let w = world_matrices(&[bad([f64::NAN; 16]), bad([0.0; 16])], None);
+    assert_eq!(w[0], IDENTITY);
+    assert!(w[1].iter().all(|x| x.is_finite()));
+    let _ = decompose(&[0.0; 16]);
+    // a parent cycle (hand built, the readers refuse it) ends
+    let mut a = bad(IDENTITY);
+    a.parent = Some(1);
+    let mut b = bad(IDENTITY);
+    b.parent = Some(0);
+    assert_eq!(world_matrices(&[a, b], None).len(), 2);
+}

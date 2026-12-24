@@ -445,7 +445,9 @@ graph LR
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
+| `cfa4-engine/scene3d.rs` | `cfa4-export` | `still` |
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `ItemKind`, `Label`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-render` | `raster3d` |
 | `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
@@ -989,6 +991,8 @@ graph LR
 | `cfa4-render` | `multicam.rs` | `render_angle_thumbnail` |
 | `cfa4-render` | `multicam.rs` | `render_grid` |
 | `cfa4-render` | `multicam.rs` | `render_grid_page` |
+| `cfa4-render` | `raster3d.rs` | `render_scene` |
+| `cfa4-render` | `raster3d.rs` | `render_view` |
 | `cfa4-render` | `remix.rs` | `is_remixed` |
 | `cfa4-smart-edit` | `smart_render.rs` | `plan_smart_render` |
 | `cfa4-testkit` | `golden.rs` | `encode_png` |
@@ -1000,9 +1004,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 842 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 843 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (37)
+### Képkocka, kép, pixel (39)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1042,6 +1046,8 @@ A többi 842 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-render` | `mask.rs` | struct | `ObjectRaster` |
 | `cfa4-render` | `multicam.rs` | struct | `PageLayout` |
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
+| `cfa4-render` | `raster3d.rs` | enum | `Raster3dError` |
+| `cfa4-render` | `raster3d.rs` | struct | `Raster3dLimits` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
 ### Idő (10)

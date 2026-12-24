@@ -33,6 +33,7 @@ pub mod offline;
 pub mod plan;
 pub mod plane;
 pub mod preview;
+pub mod raster3d;
 pub mod remix;
 pub mod scene;
 pub mod subspace;
@@ -56,6 +57,13 @@ pub use image::Image;
 /// Resolves project items to media sources (the engine owns the media pool).
 pub trait SourceProvider: Sync {
     fn source(&self, item: ItemId) -> Option<SharedSource>;
+
+    /// The geometry of the 3D asset `asset` (`Scene3dAsset::id`) for the built-in 3D preview
+    /// ([`raster3d`], N-5), or `None` when the file is missing, changed or has no readable geometry: the
+    /// 3D clip then draws nothing, as it always did. Providers without 3D assets keep this default.
+    fn scene3d_geometry(&self, _asset: u64) -> Option<Arc<cfa4_model3d::SceneGeometry>> {
+        None
+    }
 }
 
 impl<F: Fn(ItemId) -> Option<SharedSource> + Sync> SourceProvider for F {
@@ -563,7 +571,7 @@ pub(crate) fn item_layer_ex(
     // `mt`: where effects and Motion/Opacity are evaluated (differs from the shown frame's media
     // time inside a frame hold without Hold Filters).
     let mt = item.effect_time_at(t);
-    let src_size = source_size(project, item.item)?;
+    let src_size = layer_source_size(project, seq, item.item)?;
     let motion = motion_matrix(seq, item, src_size, source_par(project, item.item), mt);
     // How many output pixels one source pixel covers → request a reduced frame when possible.
     let lin = ((motion.a * motion.a + motion.b * motion.b).sqrt()).max((motion.c * motion.c + motion.d * motion.d).sqrt());
@@ -749,7 +757,7 @@ pub(crate) fn base_layer(
     // `ft`: the media time of the frame shown
     let ft = item.source_time_at(t);
     let mt = item.effect_time_at(t);
-    let src_size = source_size(project, item.item)?;
+    let src_size = layer_source_size(project, seq, item.item)?;
     let pi = project.item(item.item)?;
     Some(match &pi.kind {
         ItemKind::Media(_) | ItemKind::Subclip { .. } => {
@@ -772,8 +780,9 @@ pub(crate) fn base_layer(
                 None => render_seq(project, nested, ft, RenderOptions { captions: true, ..sub }, sources),
             }
         }
-        // a volume or a 3D clip has no pixels until a backend renders it as plain media (N2, VFX-8)
-        ItemKind::AdjustmentLayer { .. } | ItemKind::Volume(_) | ItemKind::Scene3dClip(_) => return None,
+        // a 3D clip is drawn by the built-in software 3D preview (N-5); without a readable file it has no pixels
+        ItemKind::Scene3dClip(id) => scene3d_image(project, *id, item, t, sources, src_size, want)?,
+        ItemKind::AdjustmentLayer { .. } | ItemKind::Volume(_) => return None,
         ItemKind::Graphic { .. } => {
             // standard effects work on the graphic at source resolution, then Motion places it
             let (gw, gh) = (((src_size.0 as f32 * want).ceil() as usize).max(1), ((src_size.1 as f32 * want).ceil() as usize).max(1));
@@ -783,6 +792,32 @@ pub(crate) fn base_layer(
             img
         }
     })
+}
+
+/// The size a clip's layer is drawn at: the source's own, and for a 3D clip (it has no source file of its own)
+/// the sequence's frame.
+fn layer_source_size(project: &Project, seq: &Sequence, item: ItemId) -> Option<(u32, u32)> {
+    source_size(project, item).or_else(|| match project.item(item).map(|i| &i.kind) {
+        Some(ItemKind::Scene3dClip(_)) => Some((seq.settings.width, seq.settings.height)),
+        _ => None,
+    })
+}
+
+/// One picture of a 3D clip at timeline time `t`: the clip's camera, animation time (trims, speed and loop
+/// applied) and the asset's geometry, drawn by [`raster3d`] at the layer size.
+fn scene3d_image(project: &Project, id: u64, item: &TrackItem, t: Tick, sources: &dyn SourceProvider, src_size: (u32, u32), want: f32) -> Option<Image> {
+    let clip = project.scene3d.clip(id)?;
+    let geo = sources.scene3d_geometry(clip.asset)?;
+    let picked = clip.animation.and_then(|i| usize::try_from(i).ok());
+    let anim_len = picked
+        .and_then(|i| geo.scene.animations.get(i))
+        .map(|a| if a.duration_secs.is_finite() && a.duration_secs > 0.0 { Tick::from_seconds_f64(a.duration_secs.min(1.0e6)) } else { Tick::ZERO })
+        .unwrap_or(Tick::ZERO);
+    // the clip-local tick: how far into the clip the timeline clip is, plus what was trimmed off its head
+    let at = clip.animation_time((t - item.start) + item.source_in, anim_len)?;
+    let sel = picked.map(|i| (i, at.seconds()));
+    let dim = |n: u32| ((n as f32 * want).ceil() as usize).max(1);
+    raster3d::render_view(&geo, clip.camera, sel, dim(src_size.0), dim(src_size.1), &raster3d::Raster3dLimits::default()).ok()
 }
 
 /// The layer of one clip at timeline `t` with its effects applied, on a canvas the size of the

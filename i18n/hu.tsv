@@ -5729,6 +5729,11 @@ export.summary	Low	alacsony
 	The 3D clip was changed.	A 3D-klip módosítva.
 	Render request: animation time {secs} s (route {route}).	Renderelési kérés: animációs idő {secs} mp ({route} út).
 	That time is outside the clip.	Ez az időpont a klipen kívül van.
+	Render Preview	Előnézet rajzolása
+	3D preview engine:	3D-előnézet motorja:
+	Built-in (software)	Beépített (szoftveres)
+	Preview, not a final render: flat shading, no textures or shadows.	Előnézet, nem végleges render: lapos árnyalás, textúra és árnyék nélkül.
+	Rendered {w}×{h}, {n} pixels drawn.	Kirajzolva {w}×{h}, {n} képpont.
 	Place on timeline	Elhelyezés az idővonalon
 	The 3D clip was placed on the timeline.	A 3D-klip az idővonalra került.
 	All files are as imported.	Minden fájl az importáltnak megfelelő.

@@ -13,9 +13,12 @@ Every widget has an automation id (``scene3d.*``) and the state reads and sets a
 
 from __future__ import annotations
 
+import os
+import tempfile
 from typing import Any
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
@@ -138,15 +141,42 @@ class Scene3dPanel(QDialog):
         self.clip_preview_button = QPushButton(tr("Preview"))
         self.clip_preview_button.setObjectName("scene3d.clipPreview")
         self.clip_preview_button.clicked.connect(lambda _c=False: self.run_clip_preview(0))
+        self.clip_render_button = QPushButton(tr("Render Preview"))
+        self.clip_render_button.setObjectName("scene3d.clipRender")
+        self.clip_render_button.clicked.connect(lambda _c=False: self.run_clip_render(0))
+        self.clip_render_button = QPushButton(tr("Render Preview"))
+        self.clip_render_button.setObjectName("scene3d.clipRender")
+        self.clip_render_button.clicked.connect(lambda _c=False: self.run_clip_render(0))
         self.clip_place_button = QPushButton(tr("Place on timeline"))
         self.clip_place_button.setObjectName("scene3d.clipPlace")
         self.clip_place_button.clicked.connect(lambda _c=False: self.run_clip_place())
         self.clip_remove_button = QPushButton(tr("Remove"))
         self.clip_remove_button.setObjectName("scene3d.clipRemove")
         self.clip_remove_button.clicked.connect(lambda _c=False: self.run_clip_remove())
-        for b in (self.clip_add_button, self.clip_apply_button, self.clip_preview_button, self.clip_place_button, self.clip_remove_button):
+        for b in (
+            self.clip_add_button,
+            self.clip_apply_button,
+            self.clip_preview_button,
+            self.clip_render_button,
+            self.clip_place_button,
+            self.clip_remove_button,
+        ):
             clip_buttons.addWidget(b)
         root.addLayout(clip_buttons)
+        # The 3D preview engine: the built-in software one is the only choice. The picture is a preview.
+        engine_row = QHBoxLayout()
+        engine_row.addWidget(QLabel(tr("3D preview engine:")))
+        self.preview_engine = QComboBox()
+        self.preview_engine.setObjectName("scene3d.previewEngine")
+        self.preview_engine.addItem(tr("Built-in (software)"), "builtin")
+        self.preview_engine.setEnabled(False)
+        engine_row.addWidget(self.preview_engine, 1)
+        root.addLayout(engine_row)
+        self.picture = QLabel(tr("Preview, not a final render: flat shading, no textures or shadows."))
+        self.picture.setObjectName("scene3d.picture")
+        self.picture.setWordWrap(True)
+        self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        root.addWidget(self.picture)
 
         self.status = QLabel("")
         self.status.setObjectName("scene3d.status")
@@ -271,7 +301,7 @@ class Scene3dPanel(QDialog):
         for w in (self.clip_add_button, self.clip_camera, self.clip_animation, self.clip_duration, self.clip_loop):
             w.setEnabled(has)
         has_clip = self.current_clip() is not None
-        for b in (self.clip_apply_button, self.clip_preview_button, self.clip_place_button, self.clip_remove_button):
+        for b in (self.clip_apply_button, self.clip_preview_button, self.clip_render_button, self.clip_place_button, self.clip_remove_button):
             b.setEnabled(has_clip)
 
     # ----- 3D clips -----
@@ -347,15 +377,15 @@ class Scene3dPanel(QDialog):
             self._command("scene3d.clipRemove", {"id": clip["id"]}, tr("The 3D clip was changed."))
 
     def run_clip_place(self) -> None:
-        """Puts the clip on the timeline at the playhead as a real clip; its picture stays empty
-        until a 3D backend renders it."""
+        """Puts the clip on the timeline at the playhead as a real clip; the built-in 3D preview
+        draws its picture in the program monitor."""
         clip = self.current_clip()
         if clip is not None:
             self._command("scene3d.clipPlace", {"id": clip["id"]}, tr("The 3D clip was placed on the timeline."))
 
     def run_clip_preview(self, at: int) -> None:
-        """Asks which animation time a backend must render at `at` ticks into the clip. The editor
-        draws no 3D picture itself (OPENUSD-3D-001 §11b/2); the answer is a request."""
+        """Asks which animation time a picture is drawn for at `at` ticks into the clip. The answer
+        is a request; the picture itself is `run_clip_render`."""
         clip = self.current_clip()
         if clip is None:
             return
@@ -370,6 +400,26 @@ class Scene3dPanel(QDialog):
                 self.status.setText(tr("That time is outside the clip."))
 
         self.engine.execute("scene3d.clipPreview", {"id": clip["id"], "at": at}, on_reply=got, on_error=self._failed)
+
+    def run_clip_render(self, at: int) -> None:
+        """Draws the clip at `at` ticks into it with the engine's built-in software 3D preview and
+        shows the picture. A preview only: flat shading, no textures or shadows."""
+        clip = self.current_clip()
+        if clip is None:
+            return
+        out = os.path.join(tempfile.gettempdir(), f"cfa4-3d-clip-{clip['id']}.png")
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            r: dict[str, Any] = result if isinstance(result, dict) else {}
+            if not r.get("rendered"):
+                self.status.setText(tr("That time is outside the clip."))
+                return
+            pix = QPixmap(out)
+            if not pix.isNull():
+                self.picture.setPixmap(pix.scaledToWidth(min(pix.width(), 480), Qt.TransformationMode.SmoothTransformation))
+            self.status.setText(fmt("Rendered {w}×{h}, {n} pixels drawn.", w=r.get("width", 0), h=r.get("height", 0), n=r.get("coveredPixels", 0)))
+
+        self.engine.execute("scene3d.clipRender", {"id": clip["id"], "at": at, "out": out}, on_reply=got, on_error=self._failed)
 
     # ----- actions -----
     def choose_import(self) -> None:

@@ -5667,6 +5667,11 @@ export.summary	Low	χαμηλή
 	The 3D clip was changed.	Το κλιπ 3D άλλαξε.
 	Render request: animation time {secs} s (route {route}).	Αίτημα απόδοσης: χρόνος κίνησης {secs} s (διαδρομή {route}).
 	That time is outside the clip.	Αυτή η χρονική στιγμή είναι εκτός του κλιπ.
+	Render Preview	Σχεδίαση προεπισκόπησης
+	3D preview engine:	Μηχανή προεπισκόπησης 3D:
+	Built-in (software)	Ενσωματωμένη (λογισμικού)
+	Preview, not a final render: flat shading, no textures or shadows.	Προεπισκόπηση, όχι τελικό render: επίπεδη σκίαση, χωρίς υφές και σκιές.
+	Rendered {w}×{h}, {n} pixels drawn.	Σχεδιάστηκε {w}×{h}, {n} pixel.
 	Place on timeline	Τοποθέτηση στη γραμμή χρόνου
 	The 3D clip was placed on the timeline.	Το κλιπ 3D τοποθετήθηκε στη γραμμή χρόνου.
 	The 3D asset was imported.	Το στοιχείο 3D εισήχθη.

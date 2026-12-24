@@ -5667,6 +5667,11 @@ export.summary	Low	matala
 	The 3D clip was changed.	3D-klippiä muutettiin.
 	Render request: animation time {secs} s (route {route}).	Renderöintipyyntö: animaation aika {secs} s (reitti {route}).
 	That time is outside the clip.	Tämä ajankohta on klipin ulkopuolella.
+	Render Preview	Piirrä esikatselu
+	3D preview engine:	3D-esikatselun moottori:
+	Built-in (software)	Sisäänrakennettu (ohjelmistopohjainen)
+	Preview, not a final render: flat shading, no textures or shadows.	Esikatselu, ei lopullinen renderöinti: tasavarjostus, ei tekstuureja tai varjoja.
+	Rendered {w}×{h}, {n} pixels drawn.	Piirretty {w}×{h}, {n} pikseliä.
 	Place on timeline	Aseta aikajanalle
 	The 3D clip was placed on the timeline.	3D-klippi asetettiin aikajanalle.
 	The 3D asset was imported.	3D-aineisto tuotiin.

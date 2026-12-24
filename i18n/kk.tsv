@@ -5667,6 +5667,11 @@ export.summary	Low	төмен
 	The 3D clip was changed.	3D клип өзгертілді.
 	Render request: animation time {secs} s (route {route}).	Рендерлеу сұрауы: анимация уақыты {secs} с ({route} жолы).
 	That time is outside the clip.	Бұл уақыт клиптен тыс.
+	Render Preview	Алдын ала қарауды сызу
+	3D preview engine:	3D алдын ала қарау қозғалтқышы:
+	Built-in (software)	Кірістірілген (бағдарламалық)
+	Preview, not a final render: flat shading, no textures or shadows.	Алдын ала қарау, түпкілікті рендер емес: жазық көлеңкелеу, текстурасыз және көлеңкесіз.
+	Rendered {w}×{h}, {n} pixels drawn.	{w}×{h} сызылды, {n} пиксель.
 	Place on timeline	Уақыт кестесіне қою
 	The 3D clip was placed on the timeline.	3D клип уақыт кестесіне қойылды.
 	The 3D asset was imported.	3D активі импортталды.

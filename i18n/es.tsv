@@ -5672,6 +5672,11 @@
 	The 3D clip was changed.	Se cambió el clip 3D.
 	Render request: animation time {secs} s (route {route}).	Solicitud de renderizado: tiempo de animación {secs} s (ruta {route}).
 	That time is outside the clip.	Ese instante queda fuera del clip.
+	Render Preview	Renderizar vista previa
+	3D preview engine:	Motor de vista previa 3D:
+	Built-in (software)	Integrado (por software)
+	Preview, not a final render: flat shading, no textures or shadows.	Vista previa, no un render final: sombreado plano, sin texturas ni sombras.
+	Rendered {w}×{h}, {n} pixels drawn.	Renderizado {w}×{h}, {n} píxeles dibujados.
 	Place on timeline	Colocar en la línea de tiempo
 	The 3D clip was placed on the timeline.	El clip 3D se colocó en la línea de tiempo.
 	The 3D asset was imported.	Se importó el activo 3D.

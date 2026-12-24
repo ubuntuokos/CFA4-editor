@@ -5667,6 +5667,11 @@ export.summary	Low	låg
 	The 3D clip was changed.	3D-klippet ändrades.
 	Render request: animation time {secs} s (route {route}).	Renderingsbegäran: animationstid {secs} s (väg {route}).
 	That time is outside the clip.	Tidpunkten ligger utanför klippet.
+	Render Preview	Rita förhandsvisning
+	3D preview engine:	Motor för 3D-förhandsvisning:
+	Built-in (software)	Inbyggd (programvara)
+	Preview, not a final render: flat shading, no textures or shadows.	Förhandsvisning, inte en slutlig rendering: platt skuggning, utan texturer och skuggor.
+	Rendered {w}×{h}, {n} pixels drawn.	Ritat {w}×{h}, {n} pixlar ritade.
 	Place on timeline	Placera på tidslinjen
 	The 3D clip was placed on the timeline.	3D-klippet placerades på tidslinjen.
 	The 3D asset was imported.	3D-tillgången importerades.
