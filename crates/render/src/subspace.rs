@@ -46,7 +46,7 @@ pub struct Smoothed {
     pub frames: Vec<Vec<(Vec2, Vec2)>>,
 }
 
-fn gaussian_kernel(sigma: f64) -> Vec<f64> {
+pub(crate) fn gaussian_kernel(sigma: f64) -> Vec<f64> {
     let r = (sigma * 3.0).ceil().max(1.0) as usize;
     let k: Vec<f64> = (0..=2 * r).map(|i| (-((i as f64 - r as f64).powi(2)) / (2.0 * sigma * sigma)).exp()).collect();
     let s: f64 = k.iter().sum();
@@ -54,7 +54,7 @@ fn gaussian_kernel(sigma: f64) -> Vec<f64> {
 }
 
 /// `v` smoothed with `kernel`, the ends extended by their last value.
-fn smooth_1d(v: &[f64], kernel: &[f64]) -> Vec<f64> {
+pub(crate) fn smooth_1d(v: &[f64], kernel: &[f64]) -> Vec<f64> {
     let r = kernel.len() / 2;
     (0..v.len())
         .map(|i| {
