@@ -6934,3 +6934,10 @@ export.summary	Low	χαμηλή
 	Needed when a warning band is set	Απαιτείται όταν έχει οριστεί ζώνη προειδοποίησης
 	Needed when a warning list is set	Απαιτείται όταν έχει οριστεί λίστα προειδοποίησης
 	Some values are not valid; they are marked next to the field.	Ορισμένες τιμές δεν είναι έγκυρες· σημειώνονται δίπλα στο πεδίο.
+	Unknown	Άγνωστο
+	LUT Information	Πληροφορίες LUT
+	Input Color Space	Χρωματικός χώρος εισόδου
+	Output Color Space	Χρωματικός χώρος εξόδου
+	LUT Type	Τύπος LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	Το LUT αναμένει {lut}, αλλά το σήμα του κλιπ είναι {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Διπλή μετατροπή log: το κλιπ αποκωδικοποιείται ήδη από {space}.

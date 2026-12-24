@@ -6912,3 +6912,10 @@
 	Needed when a warning band is set	设置了警告区间时必填
 	Needed when a warning list is set	设置了警告列表时必填
 	Some values are not valid; they are marked next to the field.	有些值无效；已在字段旁标出。
+	Unknown	未知
+	LUT Information	LUT 信息
+	Input Color Space	输入色彩空间
+	Output Color Space	输出色彩空间
+	LUT Type	LUT 类型
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪辑信号为 {signal}。
+	Double log conversion: the clip is already decoded from {space}.	重复的 Log 转换：剪辑已按 {space} 解码。

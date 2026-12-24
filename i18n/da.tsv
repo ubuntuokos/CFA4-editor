@@ -6934,3 +6934,10 @@ export.summary	Low	lav
 	Needed when a warning band is set	Påkrævet, når et advarselsbånd er angivet
 	Needed when a warning list is set	Påkrævet, når en advarselsliste er angivet
 	Some values are not valid; they are marked next to the field.	Nogle værdier er ugyldige; de er markeret ved feltet.
+	Unknown	Ukendt
+	LUT Information	LUT-oplysninger
+	Input Color Space	Inputfarverum
+	Output Color Space	Outputfarverum
+	LUT Type	LUT-type
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT'en forventer {lut}, men klippets signal er {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dobbelt log-konvertering: klippet er allerede afkodet fra {space}.

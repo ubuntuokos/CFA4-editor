@@ -6932,3 +6932,10 @@ export.summary	Low	thấp
 	Needed when a warning band is set	Bắt buộc khi đã đặt dải cảnh báo
 	Needed when a warning list is set	Bắt buộc khi đã đặt danh sách cảnh báo
 	Some values are not valid; they are marked next to the field.	Một số giá trị không hợp lệ; chúng được đánh dấu cạnh trường.
+	Unknown	Không rõ
+	LUT Information	Thông tin LUT
+	Input Color Space	Không gian màu đầu vào
+	Output Color Space	Không gian màu đầu ra
+	LUT Type	Loại LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.

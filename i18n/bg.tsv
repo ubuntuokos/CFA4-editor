@@ -6935,3 +6935,10 @@ export.summary	Low	ниско
 	Needed when a warning band is set	Задължително, когато е зададена зона за предупреждение
 	Needed when a warning list is set	Задължително, когато е зададен списък за предупреждение
 	Some values are not valid; they are marked next to the field.	Някои стойности не са валидни; те са отбелязани до полето.
+	Unknown	Неизвестно
+	LUT Information	Информация за LUT
+	Input Color Space	Входно цветово пространство
+	Output Color Space	Изходно цветово пространство
+	LUT Type	Тип LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT очаква {lut}, но сигналът на клипа е {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Двойно log преобразуване: клипът вече е декодиран от {space}.

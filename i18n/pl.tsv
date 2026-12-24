@@ -6932,3 +6932,10 @@ export.summary	Low	niska
 	Needed when a warning band is set	Wymagane, gdy ustawiono pasmo ostrzeżeń
 	Needed when a warning list is set	Wymagane, gdy ustawiono listę ostrzeżeń
 	Some values are not valid; they are marked next to the field.	Niektóre wartości są nieprawidłowe; zaznaczono je obok pola.
+	Unknown	Nieznane
+	LUT Information	Informacje o LUT
+	Input Color Space	Wejściowa przestrzeń barw
+	Output Color Space	Wyjściowa przestrzeń barw
+	LUT Type	Typ LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT oczekuje {lut}, a sygnał klipu to {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Podwójna konwersja log: klip jest już dekodowany z {space}.

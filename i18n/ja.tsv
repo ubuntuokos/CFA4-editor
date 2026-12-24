@@ -6942,3 +6942,10 @@
 	Needed when a warning band is set	警告範囲を設定した場合は必須
 	Needed when a warning list is set	警告リストを設定した場合は必須
 	Some values are not valid; they are marked next to the field.	無効な値があります。フィールドの横に印が付いています。
+	Unknown	不明
+	LUT Information	LUT情報
+	Input Color Space	入力カラースペース
+	Output Color Space	出力カラースペース
+	LUT Type	LUTの種類
+	The LUT expects {lut}, but the clip signal is {signal}.	LUTは{lut}を想定していますが、クリップの信号は{signal}です。
+	Double log conversion: the clip is already decoded from {space}.	Log変換が二重です：クリップはすでに{space}からデコードされています。

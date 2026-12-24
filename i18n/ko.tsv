@@ -6927,3 +6927,10 @@
 	Needed when a warning band is set	경고 범위를 지정하면 필수
 	Needed when a warning list is set	경고 목록을 지정하면 필수
 	Some values are not valid; they are marked next to the field.	일부 값이 올바르지 않습니다. 필드 옆에 표시했습니다.
+	Unknown	알 수 없음
+	LUT Information	LUT 정보
+	Input Color Space	입력 색 공간
+	Output Color Space	출력 색 공간
+	LUT Type	LUT 유형
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT는 {lut}을(를) 요구하지만 클립 신호는 {signal}입니다.
+	Double log conversion: the clip is already decoded from {space}.	로그 변환 중복: 클립이 이미 {space}에서 디코딩됩니다.

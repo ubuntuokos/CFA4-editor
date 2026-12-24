@@ -6934,3 +6934,10 @@ export.summary	Low	matala
 	Needed when a warning band is set	Pakollinen, kun varoitusalue on asetettu
 	Needed when a warning list is set	Pakollinen, kun varoitusluettelo on asetettu
 	Some values are not valid; they are marked next to the field.	Jotkin arvot ovat virheellisiä; ne on merkitty kentän viereen.
+	Unknown	Tuntematon
+	LUT Information	LUT-tiedot
+	Input Color Space	Tulon väriavaruus
+	Output Color Space	Lähdön väriavaruus
+	LUT Type	LUT-tyyppi
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.

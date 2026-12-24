@@ -6915,3 +6915,10 @@
 	Needed when a warning band is set	Обязательно, если задана полоса предупреждения
 	Needed when a warning list is set	Обязательно, если задан список предупреждений
 	Some values are not valid; they are marked next to the field.	Некоторые значения недопустимы; они отмечены рядом с полем.
+	Unknown	Неизвестно
+	LUT Information	Сведения о LUT
+	Input Color Space	Входное цветовое пространство
+	Output Color Space	Выходное цветовое пространство
+	LUT Type	Тип LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ожидает {lut}, а сигнал клипа — {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Двойное log-преобразование: клип уже декодируется из {space}.

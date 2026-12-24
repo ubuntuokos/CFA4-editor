@@ -6934,3 +6934,10 @@ export.summary	Low	madal
 	Needed when a warning band is set	Kohustuslik, kui hoiatusvahemik on määratud
 	Needed when a warning list is set	Kohustuslik, kui hoiatusloend on määratud
 	Some values are not valid; they are marked next to the field.	Mõned väärtused on kehtetud; need on välja kõrval märgitud.
+	Unknown	Teadmata
+	LUT Information	LUT-i teave
+	Input Color Space	Sisendi värviruum
+	Output Color Space	Väljundi värviruum
+	LUT Type	LUT-i tüüp
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.

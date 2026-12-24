@@ -6878,3 +6878,10 @@ export.summary	Low	తక్కువ
 	Needed when a warning band is set	హెచ్చరిక పరిధి ఇచ్చినప్పుడు తప్పనిసరి
 	Needed when a warning list is set	హెచ్చరిక జాబితా ఇచ్చినప్పుడు తప్పనిసరి
 	Some values are not valid; they are marked next to the field.	కొన్ని విలువలు చెల్లవు; అవి ఫీల్డ్ పక్కన గుర్తించబడ్డాయి.
+	Unknown	తెలియదు
+	LUT Information	LUT సమాచారం
+	Input Color Space	ఇన్‌పుట్ రంగు స్థలం
+	Output Color Space	అవుట్‌పుట్ రంగు స్థలం
+	LUT Type	LUT రకం
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} ఆశిస్తోంది, కానీ క్లిప్ సిగ్నల్ {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ద్వంద్వ log మార్పిడి: క్లిప్ ఇప్పటికే {space} నుండి డీకోడ్ చేయబడింది.

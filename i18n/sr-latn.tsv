@@ -6935,3 +6935,10 @@ export.summary	Low	nizak
 	Needed when a warning band is set	Obavezno kada je zadat opseg upozorenja
 	Needed when a warning list is set	Obavezno kada je zadata lista upozorenja
 	Some values are not valid; they are marked next to the field.	Neke vrednosti nisu ispravne; označene su pored polja.
+	Unknown	Nepoznato
+	LUT Information	Podaci o LUT-u
+	Input Color Space	Ulazni prostor boja
+	Output Color Space	Izlazni prostor boja
+	LUT Type	Vrsta LUT-a
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekuje {lut}, a signal klipa je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvostruka log konverzija: klip se već dekodira iz {space}.

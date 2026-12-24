@@ -381,7 +381,18 @@ fn next_id_is_raised_past_every_id_in_the_file() {
         ),
         (
             "LUT",
-            Box::new(|p| p.luts.push(ProjectLut { id: format!("lut{BIG}"), name: "Look".into(), source_path: None, format: "cube".into(), text: "".into() })),
+            Box::new(|p| {
+                p.luts.push(ProjectLut {
+                    id: format!("lut{BIG}"),
+                    name: "Look".into(),
+                    source_path: None,
+                    format: "cube".into(),
+                    text: "".into(),
+                    input_space: None,
+                    output_space: None,
+                    kind: None,
+                })
+            }),
         ),
         // left behind by a deleted item: a new item must not take its id and inherit them
         ("transcript", Box::new(|p| _ = p.transcripts.insert(ItemId(BIG), Default::default()))),

@@ -381,3 +381,69 @@ fn check_profile_refuses_bad_input() {
     assert!(bad(&mut s, json!({"path": garbage, "profile": 3})));
     let _ = std::fs::remove_file(garbage);
 }
+
+/// The warnings of `clip` as (slot, code).
+fn lut_warnings(s: &Session, clip: ClipId) -> Vec<(&'static str, &'static str)> {
+    let q = s.active_sequence().unwrap();
+    let (_, it) = q.find_item(clip).unwrap();
+    cfa4_render::luts::check_clip(&s.project, q, it).iter().map(|w| (w.slot, w.code.id())).collect()
+}
+
+/// An identity LUT file imported with `params` and set as the Input LUT.
+fn input_lut(s: &mut Session, name: &str, mut params: serde_json::Value) -> String {
+    let path = tmp(name);
+    std::fs::write(&path, Lut::from_cube(Lut3d::identity(9)).to_cube()).unwrap();
+    params["path"] = json!(path);
+    s.execute("lumetri.setInputLut", params).unwrap()["lut"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn a_rec709_lut_on_an_hdr_signal_warns_and_leaves_the_picture_alone() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    input_lut(&mut s, "meta.cube", json!({}));
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-pq"})).unwrap();
+    // unknown metadata: no claim, no warning
+    assert_eq!(lut_warnings(&s, clip), []);
+    let unknown = s.render_program(0.125).unwrap().px;
+    // the same file again, now with its spaces: the entry is updated, not duplicated
+    input_lut(&mut s, "meta.cube", json!({"inputSpace": "rec709", "outputSpace": "rec709", "kind": "technical"}));
+    assert_eq!(s.project.luts.len(), 1);
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    assert_eq!(s.render_program(0.125).unwrap().px, unknown, "a warning must not change the picture");
+    let lib = s.execute("lut.list", json!({})).unwrap();
+    assert_eq!((lib["library"][0]["inputSpace"].as_str(), lib["library"][0]["kind"].as_str()), (Some("rec709"), Some("technical")));
+    // no warning while the section that applies the LUT is off, or once the signal fits
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": false})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": true})).unwrap();
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    // the metadata is an undoable edit
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-hlg"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.project.luts[0].input_space.is_some(), "the undone edits are the working space changes");
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "inputSpace": "nope"})).is_err());
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "kind": 3})).is_err());
+}
+
+#[test]
+fn a_log_to_rec709_lut_on_a_clip_already_decoded_from_log_warns() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    s.execute("lumetri.setInputLut", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709"})).unwrap();
+    // log footage is often tagged as plain Rec. 709: that is how these LUTs are normally used
+    assert_eq!(lut_warnings(&s, clip), []);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "slog3-sgamut3cine"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "double_log")]);
+    // told that the clip is Rec. 709, the log LUT does not fit it
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    // a Rec. 709 look on it is fine
+    s.execute("lumetri.setInputLut", json!({"lut": ""})).unwrap();
+    s.execute("lumetri.setLook", json!({"lut": "builtin:cc0-cinematic"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+}

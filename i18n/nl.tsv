@@ -6932,3 +6932,10 @@ export.summary	Low	laag
 	Needed when a warning band is set	Verplicht als een waarschuwingsband is ingesteld
 	Needed when a warning list is set	Verplicht als een waarschuwingslijst is ingesteld
 	Some values are not valid; they are marked next to the field.	Sommige waarden zijn ongeldig; ze zijn naast het veld gemarkeerd.
+	Unknown	Onbekend
+	LUT Information	LUT-informatie
+	Input Color Space	Invoerkleurruimte
+	Output Color Space	Uitvoerkleurruimte
+	LUT Type	LUT-type
+	The LUT expects {lut}, but the clip signal is {signal}.	De LUT verwacht {lut}, maar het clipsignaal is {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dubbele log-conversie: de clip wordt al vanuit {space} gedecodeerd.

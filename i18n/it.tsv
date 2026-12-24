@@ -6932,3 +6932,10 @@
 	Needed when a warning band is set	Obbligatorio quando è impostata una fascia di avviso
 	Needed when a warning list is set	Obbligatorio quando è impostato un elenco di avviso
 	Some values are not valid; they are marked next to the field.	Alcuni valori non sono validi; sono segnati accanto al campo.
+	Unknown	Sconosciuto
+	LUT Information	Informazioni LUT
+	Input Color Space	Spazio colore di ingresso
+	Output Color Space	Spazio colore di uscita
+	LUT Type	Tipo di LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	La LUT si aspetta {lut}, ma il segnale della clip è {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Doppia conversione log: la clip è già decodificata da {space}.

@@ -17048,3 +17048,32 @@ def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     finally:
         engine.stop()
         win.close()
+
+
+def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypatch):
+    """A questionable LUT pairing is named under its row, and Browse… sends what the user said
+    about the file (CFA4-PROFESSIONAL-COLOR-SUITE-001 C0)."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    state = {"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": {"input": [{"ref": "", "name": "None"}], "look": [], "spaces": [{"id": "rec709", "label": "Rec. 709"}]}}
+    panel.set_state({**state, "warnings": [{"slot": "input_lut", "code": "space_mismatch", "lutSpace": "Rec. 709", "signalSpace": "Rec. 2100 PQ"}]})
+    note = panel.lut_warnings["input_lut"]
+    assert not note.isHidden() and "Rec. 2100 PQ" in note.text() and panel.lut_warnings["look_lut"].isHidden()
+    panel.set_state(state)
+    assert note.isHidden()
+
+    def answer(dialog: QtWidgets.QDialog) -> int:
+        combo = dialog.findChild(QtWidgets.QComboBox, "lumetri.lutInfo.inputSpace")
+        combo.setCurrentIndex(combo.findData("rec709"))
+        return QtWidgets.QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(lm.QDialog, "exec", answer)
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/a.cube", ""))
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("__browse__"))
+    monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
+    panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
+    assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]

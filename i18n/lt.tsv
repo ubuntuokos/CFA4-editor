@@ -6935,3 +6935,10 @@ export.summary	Low	žema
 	Needed when a warning band is set	Privaloma, kai nustatyta įspėjimo juosta
 	Needed when a warning list is set	Privaloma, kai nustatytas įspėjimo sąrašas
 	Some values are not valid; they are marked next to the field.	Kai kurios reikšmės netinkamos; jos pažymėtos prie lauko.
+	Unknown	Nežinoma
+	LUT Information	LUT informacija
+	Input Color Space	Įvesties spalvų erdvė
+	Output Color Space	Išvesties spalvų erdvė
+	LUT Type	LUT tipas
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT tikisi {lut}, bet klipo signalas yra {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dviguba log konversija: klipas jau dekoduojamas iš {space}.

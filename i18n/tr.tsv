@@ -6933,3 +6933,10 @@ export.summary	Low	düşük
 	Needed when a warning band is set	Uyarı aralığı verildiğinde zorunlu
 	Needed when a warning list is set	Uyarı listesi verildiğinde zorunlu
 	Some values are not valid; they are marked next to the field.	Bazı değerler geçersiz; alanın yanında işaretlendi.
+	Unknown	Bilinmiyor
+	LUT Information	LUT bilgileri
+	Input Color Space	Giriş renk uzayı
+	Output Color Space	Çıkış renk uzayı
+	LUT Type	LUT türü
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} bekliyor, ancak klip sinyali {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Çift log dönüşümü: klip zaten {space} biçiminden çözülüyor.

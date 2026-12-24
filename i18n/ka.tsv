@@ -6935,3 +6935,10 @@ export.summary	Low	დაბალი
 	Needed when a warning band is set	სავალდებულოა, როცა გაფრთხილების ზოლია მითითებული
 	Needed when a warning list is set	სავალდებულოა, როცა გაფრთხილების სიაა მითითებული
 	Some values are not valid; they are marked next to the field.	ზოგიერთი მნიშვნელობა არასწორია; ისინი ველის გვერდითაა მონიშნული.
+	Unknown	უცნობი
+	LUT Information	LUT-ის ინფორმაცია
+	Input Color Space	შესავალი ფერთა სივრცე
+	Output Color Space	გამომავალი ფერთა სივრცე
+	LUT Type	LUT-ის ტიპი
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.

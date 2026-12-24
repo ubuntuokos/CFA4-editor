@@ -6934,3 +6934,10 @@ export.summary	Low	låg
 	Needed when a warning band is set	Krävs när ett varningsområde är angivet
 	Needed when a warning list is set	Krävs när en varningslista är angiven
 	Some values are not valid; they are marked next to the field.	Vissa värden är ogiltiga; de är markerade intill fältet.
+	Unknown	Okänd
+	LUT Information	LUT-information
+	Input Color Space	Indatans färgrymd
+	Output Color Space	Utdatans färgrymd
+	LUT Type	LUT-typ
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT:en förväntar {lut}, men klippets signal är {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dubbel log-konvertering: klippet avkodas redan från {space}.
