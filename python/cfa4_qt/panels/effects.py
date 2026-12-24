@@ -211,7 +211,7 @@ class EffectsPanel(QWidget):
         body.addWidget(self.tree, 1)
         body.addWidget(self.grid, 1)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 2, 2)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(2), scale.px(2))
         layout.addWidget(self.search)
         layout.addLayout(body, 1)
         self._building = False
@@ -400,7 +400,7 @@ class EffectsPanel(QWidget):
     def _show_grid(self) -> None:
         wide = self.width() > WIDE_PX and self.grid_folder is not None
         self.grid.setVisible(wide)
-        self.tree.setMaximumWidth(300 if wide else 16_777_215)
+        self.tree.setMaximumWidth(scale.px(300) if wide else 16_777_215)
         if not wide:
             return
         names = [str(p.get("name")) for p in self.lumetri.get("presets") or [] if isinstance(p, dict) and p.get("folder") == self.grid_folder]

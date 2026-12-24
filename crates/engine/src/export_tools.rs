@@ -346,6 +346,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "burnCaptions") {
         settings.burn_captions = v;
     }
+    if let Some(v) = bool_p(p, "dither") {
+        settings.dither = v;
+    }
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
@@ -942,6 +945,10 @@ pub struct QueueItem {
     /// The project items the finished file became (empty until then, or when it was not imported).
     #[serde(skip)]
     pub imported: Vec<u64>,
+    /// The production shot the output belongs to (`shotRef`, set by `export.batchShots` from the
+    /// marker; PS-2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
     /// `dcpEngine: "dcpomatic"` (plan CFA4-DCPOMATIC-001 phase 4): DCP-o-matic makes the DCP from
     /// an intermediate master of the sequence ([`crate::dcpomatic_export`]).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1021,9 +1028,10 @@ pub(crate) fn job_json(s: &Session, j: &crate::Job) -> Value {
     if s.export_offline.contains_key(&j.id) {
         v["offlineMedia"] = offline_media_json(s, j.id);
     }
-    // the Qt6 job rows: `pausable` shows the pause button, `paused` its state (`render.pause`)
+    // the Qt6 job rows: `pausable` is told for every job (`false` = written in one piece, the client
+    // shows a disabled Pause with the reason, N-4), `paused` is its state (`render.pause`)
+    v["pausable"] = json!(s.export_pausable.contains(&j.id));
     if s.export_pausable.contains(&j.id) {
-        v["pausable"] = json!(true);
         v["paused"] = json!(crate::render_job::state_of(j) == cfa4_tasks::RenderState::Paused);
     }
     v
@@ -1064,6 +1072,7 @@ fn item_json(s: &Session, it: &QueueItem) -> Value {
         "imported": it.imported,
         "dcpEngine": if it.dcpomatic.is_some() { "dcpomatic" } else if it.settings.format == Format::Dcp { "cfa4" } else { "" },
         "dcpomatic": it.dcpomatic,
+        "shotRef": it.shot_ref,
     })
 }
 
@@ -1321,6 +1330,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
         None | Some(Value::Null) => false,
         Some(v) => v.as_bool().ok_or_else(|| bad(cmd, "`import` must be a boolean"))?,
     };
+    let shot_ref = crate::shots::shot_ref_param(p, cmd)?.flatten();
     let mut dcp_preflight = Vec::new();
     for (seq, st) in &items {
         if st.format == Format::Dcp && dcpomatic.is_none() {
@@ -1349,6 +1359,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
             project: project.clone(),
             task: None,
             waiting_for: Vec::new(),
+            shot_ref: shot_ref.clone(),
             import_when_done,
             imported: Vec::new(),
             dcpomatic: dcpomatic.clone(),
@@ -1892,7 +1903,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.queue.add",
             "Send to Export Queue",
-            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"dcpEngine":"cfa4|dcpomatic"=cfa4,"dcpomatic":{"standard":"smpte|interop"=smpte,"encrypt":bool=false,"audioChannels":u32?,"videoBitRateMbps":u32?}?,"import":bool=false (put the finished file into the Project panel),"start":bool?,"wait":bool?}"#,
+            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"dcpEngine":"cfa4|dcpomatic"=cfa4,"dcpomatic":{"standard":"smpte|interop"=smpte,"encrypt":bool=false,"audioChannels":u32?,"videoBitRateMbps":u32?}?,"import":bool=false (put the finished file into the Project panel),"shotRef":uuid?,"start":bool?,"wait":bool?}"#,
             has_seq,
             queue_add,
             true,

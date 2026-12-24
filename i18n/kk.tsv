@@ -138,6 +138,7 @@
 	Continuous Bezier	Үздіксіз Безье
 	Copy Paste Includes Sequence Markers	Көшіру/қою тізбек белгілерін қамтиды
 	Create Captions from Transcript…	Транскрипттен субтитр жасау…
+	Create Captions from Narration	Дикторлық мәтіннен субтитр жасау
 	Create Multi-Camera Source Sequence…	Көп камералы бастапқы тізбек жасау…
 	Create Proxies…	Проксилер жасау…
 	Crossfade	Айқас бәсеңдету
@@ -1202,6 +1203,8 @@
 	Color Management · {n} item	Түс басқару · {n} элемент
 	Color Management · {n} items	Түс басқару · {n} элемент
 	Media colour space (from file metadata): {detected}	Медиа түс кеңістігі (файл метадеректерінен): {detected}
+	Camera metadata ({source}) suggests: {space}	Камера метадеректері ({source}) ұсынады: {space}
+	Use suggested colour space	Ұсынылған түс кеңістігін пайдалану
 	Override media colour space:	Медиа түс кеңістігін қайта анықтау:
 	Decode Auro-3D height channels	Auro-3D биіктік арналарын декодтау
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Өшірулі: файл Auro-3D декодерінсіз сияқты өз арналарын ойнатады.
@@ -4352,6 +4355,8 @@ export.summary	Low	төмен
 	No preview	Алдын ала қарау жоқ
 	Placing…	Орналастырылуда…
 	Placed {n} pages on the timeline.	Уақыт шкаласына {n} бет орналастырылды.
+	Select Entire Credits	Титрлерді толық таңдау
+	Showing the credits selected on the timeline.	Уақыт шкаласында таңдалған титрлер көрсетілуде.
 	Credits Page Picture	Титрлер бетінің суреті
 	Preview Credits	Титрлерді алдын ала қарау
 	Credits Styles	Титрлер стильдері
@@ -6512,6 +6517,7 @@ export.summary	Low	төмен
 	Object	Нысан
 	Pause	Кідірту
 	Resume	Жалғастыру
+	This job cannot be paused.	Бұл тапсырманы кідіртуге болмайды.
 	Skill	Дағды
 	Step	Қадам
 	Apply this edit plan?	Осы өңдеу жоспарын қолдану керек пе?
@@ -6758,3 +6764,204 @@ export.summary	Low	төмен
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
 	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
 	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)
+	A file name cannot be used. Rename the file and try again.	Файл атын пайдалану мүмкін емес. Файлдың атын өзгертіп, қайталап көріңіз.
+	A file or folder was not accepted. See the details.	Файл немесе қалта қабылданбады. Мәліметтерді қараңыз.
+	A limit was exceeded or something required is missing. See the details.	Шектеу асып кетті немесе қажетті нәрсе жетіспейді. Мәліметтерді қараңыз.
+	A source file changed during the run. Nothing was written.	Орындалу кезінде бастапқы файл өзгерді. Ештеңе жазылмады.
+	Add at least one input file.	Кемінде бір кіріс файлын қосыңыз.
+	Audio peaks	Аудио шыңдары
+	Black level limit	Қара деңгей шегі
+	CFA4's own FFmpeg	CFA4-тің өз FFmpeg-і
+	Canceled	Бас тартылды
+	Check Installation	Орнатуды тексеру
+	Check the content	Мазмұнды тексеру
+	Choose a work folder.	Жұмыс қалтасын таңдаңыз.
+	Choose an output file name.	Шығыс файлының атын таңдаңыз.
+	Contact sheet file name	Контактілі парақ файлы
+	Cut sensitivity	Кесу сезімталдығы
+	Cut tolerance (s)	Кесу рұқсат шегі (с)
+	Deep analysis	Қосымша өлшемдер
+	Delivery Check	Тапсыру тексерісі
+	Detect Black Borders	Қара жиектерді табу
+	EDL file name	EDL файлы
+	Elapsed	Өткен уақыт
+	Export ProRes	ProRes ретінде экспорттау
+	FFmpeg license	FFmpeg лицензиясы
+	FFmpeg or ffprobe was not found.	FFmpeg немесе ffprobe табылмады.
+	FFmpeg version	FFmpeg нұсқасы
+	Find Scenes	Көріністерді табу
+	Find beats	Ырғақ соққыларын табу
+	Follow the center of motion	Қозғалысты қадағалау
+	Frame-accurate cut	Кадрға дәл кесу
+	Highlight ratio	Ең жарқын сәттер үлесі
+	Ink-saving colors	Сия үнемдейтін түстер
+	Input files:	Кіріс файлдары:
+	Job Monitor	Тапсырмалар мониторы
+	Keep the edit list	Монтаж тізімін сақтау
+	Largest file (MB)	Ең үлкен өлшем (MB)
+	List only	Тек тізім
+	Longest duration (s)	Ең ұзақ ұзақтық (с)
+	Longest scene (s)	Ең ұзын көрініс (с)
+	Loudness range (LU)	Қаттылық ауқымы (LU)
+	Margin (s)	Қор (с)
+	Measure only	Тек өлшеу
+	Media Operations	Медиа әрекеттері
+	Media inspection tool (ffprobe)	Медианы тексеру құралы (ffprobe)
+	Minimum confidence	Ең төмен сенімділік
+	Most cuts	Кесулердің ең көп саны
+	Normalize Loudness	Дыбыс қаттылығын түзету
+	Operation	Әрекет
+	Operation:	Әрекет:
+	Output file name:	Шығыс файлының аты:
+	Platform	Платформа
+	Probe	Медиа туралы ақпарат
+	Python version	Python нұсқасы
+	Quarterly review of the skill version	Медиа құралдары нұсқасын тоқсан сайынғы тексеру
+	Rank by	Сұрыптау негізі
+	Refused	Қабылданбады
+	Round to (pixels)	Дөңгелектеу (пиксель)
+	Run	Іске қосу
+	Sample rate (Hz)	Дискреттеу жиілігі (Hz)
+	Sampled	Іріктеп алынған
+	Samples	Үлгілер
+	Seconds to examine	Сканерленетін секундтар
+	Segments (START-END, …)	Сегменттер (БАСТАЛУЫ-СОҢЫ, …)
+	Sheet width (pixels)	Ені (px)
+	Shortest piece to keep (s)	Сақталатын ең қысқа бөлік (с)
+	Shortest scene (s)	Ең қысқа көрініс (с)
+	Shortest silence (s)	Ең қысқа тыныштық (с)
+	Shots	Кадрлар
+	Silence threshold (dB)	Тыныштық шегі (dB)
+	Skill folder	Медиа құралдары қалтасы
+	Skill scripts	Медиа құралдарының скрипттері
+	Skill version	Медиа құралдары нұсқасы
+	Skip the loudness check	Қаттылық тексерісін өткізіп жіберу
+	Speech	Сөйлеу
+	Speech aware	Сөйлеуді ескеру
+	Target duration (s)	Мақсатты ұзындық (с)
+	Target loudness (LUFS)	Мақсатты қаттылық (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Құралдың жауабын оқу мүмкін болмады немесе шығыс файлы жоқ.
+	The installation has a problem.	Орнатуда мәселе бар.
+	The installation is ready.	Орнату дайын.
+	The list of operations is not available yet.	Әрекеттер тізімі әлі қолжетімсіз.
+	The operation did not complete.	Әрекет аяқталмады.
+	The operation failed. The source files are unchanged.	Әрекет сәтсіз аяқталды. Бастапқы файлдар өзгерген жоқ.
+	The operation took too long and was stopped.	Әрекет тым ұзаққа созылып, тоқтатылды.
+	The operation used too much memory and was stopped.	Әрекет тым көп жад пайдаланып, тоқтатылды.
+	The operation was canceled. No output file was written.	Әрекет бас тартылды. Шығыс файлы жазылмады.
+	The operation “{op}” has no setting “{key}”.	«{op}» әрекетінде «{key}» параметрі жоқ.
+	The operation “{op}” is not available.	«{op}» әрекеті қолжетімсіз.
+	The request could not be read.	Сұранысты оқу мүмкін болмады.
+	The result did not pass the check. See the details.	Нәтиже тексеруден өтпеді. Мәліметтерді қараңыз.
+	The setting “{key}” of “{op}” has an invalid value.	«{op}» әрекетінің «{key}» параметрінің мәні жарамсыз.
+	Tiles (columns x rows)	Тақтайшалар (бағандар x жолдар)
+	Time map file name	Уақыт картасының файлы
+	True peak limit (dBTP)	Нақты шың шегі (dBTP)
+	Variable frame rate guard	Айнымалы кадр жиілігінен қорғау
+	Waiting	Күтуде
+	Work folder:	Жұмыс қалтасы:
+	“{value}” is not a valid number for “{name}”.	«{value}» — «{name}» үшін жарамды сан емес.
+	Click Lock: hold the button still to drag without holding it	Click Lock: түймені қозғалтпай ұстап тұрсаңыз, оны баспай сүйрей аласыз
+	Click Lock: click to drop, Esc to cancel	Click Lock: қою үшін басыңыз, болдырмау үшін Esc
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Кадр сілтемесі…
+	Shot Reference	Кадр сілтемесі
+	Shot UUID (empty removes the reference):	Кадрдың UUID мәні (бос қалдырса, сілтеме жойылады):
+	Touch screen: detected	Сенсорлық экран: анықталды
+	Touch screen: not detected	Сенсорлық экран: анықталмады
+	Touchpad gestures: detected	Тачпад қимылдары: анықталды
+	Touchpad gestures: not detected	Тачпад қимылдары: анықталмады
+	Analyze the motion of this clip now; click again to stop	Осы клиптің қозғалысын қазір талдау; тоқтату үшін қайта басыңыз
+	Analyzing {done}/{total}	Талдау {done}/{total}
+	Analysis stopped	Талдау тоқтатылды
+	Cached analyses: {files} ({size})	Кештегі талдаулар: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: кескіннің ығысуын ғана қадағалайды. Ең жылдам, артефакт аз.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: еңкеюді және масштаб ауытқуын да түзетеді.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: камераның тұтас бұрылысын түзетеді. Қолмен түсірілген кадрлардың көбіне жарайды.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: параллакс дірілін де кетіру үшін кескінді иеді. Ең баяу; ұзақ, бақылауға болатын кадрлар керек.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Сәйкес келеді
+	Warns	Ескертеді
+	Profile…	Профиль…
+	Look at, copy or change the limits of this profile	Осы профильдің шектерін қарау, көшіру немесе өзгерту
+	Quality Check Profile	Сапаны тексеру профилі
+	Mandatory	Міндетті
+	Optional	Міндетті емес
+	Ignore	Елемеу
+	Forbid	Тыйым салу
+	Require	Талап ету
+	Warn	Ескерту
+	Name (id)	Атауы (id)
+	Human review	Адамның тексеруі
+	Containers allowed	Рұқсат етілген контейнерлер
+	Video codecs	Бейнекодектер
+	Bit depth	Биттік тереңдік
+	Chroma subsampling	Түстің төмен іріктелуі (chroma)
+	Alpha channel	Альфа арна
+	Audio codecs	Аудиокодектер
+	True peak at most (dBTP)	Нақты шың ең көбі (dBTP)
+	Programme loudness (LUFS)	Бағдарламаның қаттылығы (LUFS)
+	A file with decode errors always fails.	Декодтау қателері бар файл әрқашан өтпейді.
+	Frame count may differ by	Кадр саны ең көбі мынаған ерекшеленуі мүмкін
+	Duration may differ by (ms)	Ұзақтығы ең көбі мынаған ерекшеленуі мүмкін (ms)
+	Audio and picture end apart by (ms)	Дыбыс пен суреттің соңы ең көбі мынаған ерекшеленуі мүмкін (ms)
+	Streams the plan does not expect	Жоспар күтпейтін ағындар
+	Discard Changes	Өзгерістерден бас тарту
+	Saved.	Сақталды.
+	Web delivery	Веб-жеткізу
+	Broadcast (EBU R 128)	Хабар тарату (EBU R 128)
+	Archive: FFV1 in Matroska	Мұрағат: Matroska ішіндегі FFV1
+	Archive: ProRes in QuickTime	Мұрағат: QuickTime ішіндегі ProRes
+	Mezzanine	Аралық (mezzanine)
+	Blank (basic checks only)	Бос (тек негізгі тексерулер)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Стриминг пен жүктеуге арналған файлдар: қаттылық, шыңдар, сурет және таза декодтау.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 бойынша хабар таратуға тапсыру: -23 LUFS, нақты шың, кадрға дейінгі дәл ұзындық.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Шығынсыз мұрағат: Matroska ішіндегі FFV1, кемінде 10 бит, кемінде 24 биттік PCM дыбыс.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Мұрағат немесе мастер: QuickTime ішіндегі ProRes 422 HQ немесе 4444, PCM дыбыс.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Қадамдар арасындағы жұмыс көшірмесі: ProRes немесе DNxHR, PCM дыбыс, адамның тексеруі міндетті емес.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Тек ашады, декодтайды және кадрларды санайды: өз шектеріңізге арналған бастапқы нүкте.
+	from	бастап
+	to	дейін
+	Built-in	Кірістірілген
+	Requirement	Талап
+	Passes from	Мынадан бастап сәйкес
+	Passes to	Мынаған дейін сәйкес
+	Warns outside	Одан тыс ескертеді
+	Container and video	Контейнер және бейне
+	Checks	Тексерулер
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Бұл кірістірілген профиль. Оған өз атыңызды беріп сақтаңыз: көшірмені еркін өзгертуге болады.
+	Your own profile. Saving it raises its version.	Өз профиліңіз. Сақтау оның нұсқасын арттырады.
+	Save as My Profile	Менің профилім ретінде сақтау
+	Needed	Толтыру міндетті
+	Not a valid value	Жарамсыз мән
+	Needed when a warning band is set	Ескерту аймағы берілгенде міндетті
+	Needed when a warning list is set	Ескерту тізімі берілгенде міндетті
+	Some values are not valid; they are marked next to the field.	Кейбір мәндер жарамсыз; олар өрістің жанында белгіленген.
+	Unknown	Белгісіз
+	LUT Information	LUT туралы ақпарат
+	Input Color Space	Кіріс түс кеңістігі
+	Output Color Space	Шығыс түс кеңістігі
+	LUT Type	LUT түрі
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} күтеді, бірақ клип сигналы {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Қос log түрлендіру: клип қазірдің өзінде {space} форматынан декодталған.
+	Halation	Галация
+	Dither 8-bit output	8 биттік шығысқа дизеринг қолдану
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Біркелкі градиенттердегі жолақтарды азайтады; 10 биттік және HDR шығысына әсер етпейді
+	Monitor Assist	Монитордың көмекші көріністері
+	Monitoring LUT	Бақылау LUT
+	False Color	Жалған түстер
+	Zebra Stripes	Зебра жолақтары
+	Gamut and Clipping Warning	Гамма және қиылу ескертуі
+	Assist Levels…	Көмекші деңгейлер…
+	SDR levels (IRE)	SDR деңгейлері (IRE)
+	HDR levels (cd/m²)	HDR деңгейлері (cd/m²)
+	False color level {n}	Жалған түс деңгейі {n}
+	Zebra low	Төменгі зебра
+	Zebra high	Жоғарғы зебра
+	The levels must ascend.	Деңгейлер өсу ретімен болуы керек.
+	The monitoring LUT is no longer in the project.	Бақылау LUT енді жобада жоқ.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ядро анықтаған
+	Kernel driver	Ядро драйвері
+	Reported by the hardware, not measured.	Жабдық хабарлаған, өлшенбеген.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрланған Interop композициясының субтитрлері шифрланбаған, себебі Interop субтитрлерін шифрлау мүмкін емес (ISDCF Doc 14)

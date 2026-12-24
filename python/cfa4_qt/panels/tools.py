@@ -16,6 +16,7 @@ from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPen, 
 from PySide6.QtWidgets import QMenu, QSizePolicy, QToolButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, tr
+from ..design import scale
 
 
 @dataclass(frozen=True)
@@ -150,8 +151,8 @@ class ToolsPanel(QWidget):
         self.tool_actions: dict[str, QAction] = {}
         color = self.palette().buttonText().color()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 4, 2, 4)
-        layout.setSpacing(2)
+        layout.setContentsMargins(scale.px(2), scale.px(4), scale.px(2), scale.px(4))
+        layout.setSpacing(scale.px(2))
         for gi, group in enumerate(GROUPS):
             b = QToolButton(self)
             # named by the tool it shows, as egui's (``tools.<Tool>``; ``_refresh`` keeps it current)
@@ -174,7 +175,7 @@ class ToolsPanel(QWidget):
             layout.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
             self.buttons.append(b)
         layout.addStretch(1)
-        self.setMinimumWidth(36)
+        self.setMinimumWidth(scale.px(36))
         self._refresh()
 
     def _action(self, t: ToolDef, color: QColor) -> QAction:

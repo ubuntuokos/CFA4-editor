@@ -115,6 +115,7 @@
 	Clear Selected Marker	Kijelölt jelölő törlése
 	Clip	Klip
 	Cloner…	Klónozó…
+	Particle Emitter…	Részecske-kibocsátó…
 	Close	Bezárás
 	Close All Other Projects	Minden más projekt bezárása
 	Close All Projects	Minden projekt bezárása
@@ -132,6 +133,7 @@
 	Copy	Másolás
 	Copy Paste Includes Sequence Markers	Másolás-beillesztés a szekvenciajelölőkkel
 	Create Captions from Transcript…	Feliratok készítése az átiratból…
+	Create Captions from Narration	Feliratok készítése a narrációból
 	Create Multi-Camera Source Sequence…	Többkamerás forrásszekvencia létrehozása…
 	Create Proxies…	Proxyk létrehozása…
 	Crossfade	Áttűnés
@@ -506,6 +508,14 @@
 	Shadow Density	Árnyéksűrűség
 	Reflectivity	Tükrözőképesség
 	Add Reflection To Plate	Tükröződés hozzáadása a felvételhez
+	Unshadowed Level From	Árnyékolatlan szint forrása
+	Stored First-Frame Brightness (0 = measure)	Tárolt első képkocka fényereje (0 = mérés)
+	Brightest Surface Per Frame	Legfényesebb felület képkockánként
+	Measured From First Frame	Mért az első képkockából
+	Fixed Value	Rögzített érték
+	Holdout Layer	Kitakaró réteg
+	Holdout From	Kitakarás forrása
+	Holdout Feather	Kitakarás lágyítása
 	Reflection	Tükröződés
 	Synthetic	Szintetikus
 	Tan	Homok
@@ -1269,6 +1279,8 @@
 	Color Management · {n} item	Színkezelés · {n} elem
 	Color Management · {n} items	Színkezelés · {n} elem
 	Media colour space (from file metadata): {detected}	Média színtere (a fájl metaadataiból): {detected}
+	Camera metadata ({source}) suggests: {space}	A kamera metaadata ({source}) szerint: {space}
+	Use suggested colour space	A javasolt színtér használata
 	Override media colour space:	Média színterének felülírása:
 	Decode Auro-3D height channels	Auro-3D magassági csatornák dekódolása
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Kikapcsolva a fájl saját csatornái szólnak, mint Auro-3D dekóder nélkül.
@@ -4261,6 +4273,11 @@ export.summary	Low	alacsony
 	Velocity Random	Sebesség véletlenszerűsége
 	Gravity	Gravitáció
 	Particle Size	Részecskeméret
+	Wind	Szél
+	Size at End of Life	Méret az élettartam végén
+	Change Color Over Life	Szín változtatása az élettartam alatt
+	Sprite	Sprite
+	Point	Pont
 	Keyhole	Kulcslyuk
 	Burn Away	Kiégés
 	Burn Size	Égés mérete
@@ -4384,6 +4401,8 @@ export.summary	Low	alacsony
 	No preview	Nincs előnézet
 	Placing…	Elhelyezés…
 	Placed {n} pages on the timeline.	{n} oldal került az idővonalra.
+	Select Entire Credits	A teljes stáblista kijelölése
+	Showing the credits selected on the timeline.	Az idővonalon kijelölt stáblista látható.
 	Credits Page Picture	Stáblista-oldal képe
 	Preview Credits	Stáblista előnézete
 	Credits Styles	Stáblista-stílusok
@@ -6737,6 +6756,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Object	Objektum
 	Pause	Szünet
 	Resume	Folytatás
+	This job cannot be paused.	Ez a feladat nem szüneteltethető.
 	Skill	Készség
 	Step	Lépés
 	Apply this edit plan?	Alkalmazza ezt a szerkesztési tervet?
@@ -6990,3 +7010,207 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	A file name cannot be used. Rename the file and try again.	A fájlnév nem használható. Nevezze át a fájlt, és próbálja újra.
+	A file or folder was not accepted. See the details.	Egy fájl vagy mappa nem fogadható el. Lásd a részleteket.
+	A limit was exceeded or something required is missing. See the details.	Egy korlát túllépve, vagy hiányzik valami szükséges. Lásd a részleteket.
+	A source file changed during the run. Nothing was written.	Egy forrásfájl megváltozott a futás közben. Semmi nem lett kiírva.
+	Add at least one input file.	Adjon hozzá legalább egy bemeneti fájlt.
+	Audio peaks	Hangcsúcsok
+	Black level limit	Feketeszint-határ
+	CFA4's own FFmpeg	A CFA4 saját FFmpeg-je
+	Canceled	Megszakítva
+	Check Installation	Telepítés ellenőrzése
+	Check the content	Tartalom ellenőrzése
+	Choose a work folder.	Válasszon munkamappát.
+	Choose an output file name.	Adja meg a kimeneti fájl nevét.
+	Contact sheet file name	Kontaktlap fájlja
+	Cut sensitivity	Vágási érzékenység
+	Cut tolerance (s)	Vágási tűrés (mp)
+	Deep analysis	Kiegészítő mérések
+	Delivery Check	Átadási ellenőrzés
+	Detect Black Borders	Fekete szegély keresése
+	EDL file name	EDL-fájl
+	Elapsed	Eltelt idő
+	Export ProRes	Exportálás ProRes formátumba
+	FFmpeg license	FFmpeg-licenc
+	FFmpeg or ffprobe was not found.	Az FFmpeg vagy az ffprobe nem található.
+	FFmpeg version	FFmpeg-verzió
+	Find Scenes	Jelenetkeresés
+	Find beats	Ütemek felismerése
+	Follow the center of motion	Mozgás követése
+	Frame-accurate cut	Képkockapontos vágás
+	Highlight ratio	Kiemelési arány
+	Ink-saving colors	Tintatakarékos színek
+	Input files:	Bemeneti fájlok:
+	Job Monitor	Feladatfigyelő
+	Keep the edit list	Szerkesztési lista megtartása
+	Largest file (MB)	Legnagyobb méret (MB)
+	List only	Csak listázás
+	Longest duration (s)	Leghosszabb időtartam (mp)
+	Longest scene (s)	Leghosszabb jelenet (mp)
+	Loudness range (LU)	Hangerőtartomány (LU)
+	Margin (s)	Ráhagyás (mp)
+	Measure only	Csak mérés
+	Media Operations	Médiaműveletek
+	Media inspection tool (ffprobe)	Médiavizsgáló eszköz (ffprobe)
+	Minimum confidence	Legkisebb megbízhatóság
+	Most cuts	Legtöbb vágás
+	Normalize Loudness	Hangerő-kiegyenlítés
+	Operation	Művelet
+	Operation:	Művelet:
+	Output file name:	Kimeneti fájl neve:
+	Platform	Közzétételi platform
+	Probe	Médiainformáció
+	Python version	Python-verzió
+	Quarterly review of the skill version	A médiaeszköz-verzió negyedéves felülvizsgálata
+	Rank by	Rangsorolás szempontja
+	Refused	Elutasítva
+	Round to (pixels)	Kerekítés (képpont)
+	Run	Futtatás
+	Sample rate (Hz)	Mintavételi frekvencia (Hz)
+	Sampled	Mintavételezett
+	Samples	Minták
+	Seconds to examine	Beolvasandó másodpercek
+	Segments (START-END, …)	Szakaszok (KEZDET-VÉG, …)
+	Sheet width (pixels)	Szélesség (px)
+	Shortest piece to keep (s)	Megtartandó legrövidebb darab (mp)
+	Shortest scene (s)	Legrövidebb jelenet (mp)
+	Shortest silence (s)	Legrövidebb csend (mp)
+	Shots	Snittek
+	Silence threshold (dB)	Csendküszöb (dB)
+	Skill folder	Médiaeszközök mappája
+	Skill scripts	Médiaeszközök szkriptjei
+	Skill version	Médiaeszközök verziója
+	Skip the loudness check	Hangerő-ellenőrzés kihagyása
+	Speech	Beszéd
+	Speech aware	Beszédérzékeny
+	Target duration (s)	Célhossz (mp)
+	Target loudness (LUFS)	Célhangerő (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Az eszköz válasza nem olvasható, vagy hiányzik a kimeneti fájl.
+	The installation has a problem.	A telepítésben hiba van.
+	The installation is ready.	A telepítés kész.
+	The list of operations is not available yet.	A műveletek listája még nem érhető el.
+	The operation did not complete.	A művelet nem fejeződött be.
+	The operation failed. The source files are unchanged.	A művelet nem sikerült. A forrásfájlok változatlanok.
+	The operation took too long and was stopped.	A művelet túl sokáig tartott, ezért leállt.
+	The operation used too much memory and was stopped.	A művelet túl sok memóriát használt, ezért leállt.
+	The operation was canceled. No output file was written.	A művelet megszakadt. Kimeneti fájl nem készült.
+	The operation “{op}” has no setting “{key}”.	A(z) „{op}” műveletnek nincs „{key}” beállítása.
+	The operation “{op}” is not available.	A(z) „{op}” művelet nem érhető el.
+	The request could not be read.	A kérést nem sikerült beolvasni.
+	The result did not pass the check. See the details.	Az eredmény nem felelt meg az ellenőrzésnek. Lásd a részleteket.
+	The setting “{key}” of “{op}” has an invalid value.	A(z) „{op}” művelet „{key}” beállításának értéke érvénytelen.
+	Tiles (columns x rows)	Csempék (oszlop x sor)
+	Time map file name	Időtérkép fájlja
+	True peak limit (dBTP)	Valódi csúcs határa (dBTP)
+	Variable frame rate guard	Változó képkockasebesség védelme
+	Waiting	Várakozik
+	Work folder:	Munkamappa:
+	“{value}” is not a valid number for “{name}”.	A(z) „{value}” nem érvényes szám a következőhöz: „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: a gombot mozdulatlanul tartva nyomva tartás nélkül húzhat
+	Click Lock: click to drop, Esc to cancel	Click Lock: kattintson a lerakáshoz, Esc a megszakításhoz
+# CFA4-UNREAL PS-2 shot reference
+	Shot Reference…	Shot-hivatkozás…
+	Shot Reference	Shot-hivatkozás
+	Shot UUID (empty removes the reference):	A shot UUID-ja (üresen hagyva törli a hivatkozást):
+	Touch screen: detected	Érintőképernyő: észlelve
+	Touch screen: not detected	Érintőképernyő: nem észlelhető
+	Touchpad gestures: detected	Érintőpad-gesztusok: észlelve
+	Touchpad gestures: not detected	Érintőpad-gesztusok: nem észlelhetők
+	Analyze the motion of this clip now; click again to stop	A klip mozgásának elemzése most; újabb kattintás leállítja
+	Analyzing {done}/{total}	Elemzés {done}/{total}
+	Analysis stopped	Az elemzés leállítva
+	Cached analyses: {files} ({size})	Tárolt elemzések: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: csak a kép eltolódását követi. A leggyorsabb, a legkevesebb műtermékkel.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: a dőlést és a nagyítás elcsúszását is javítja.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: a kamera egészének fordulását javítja. A legtöbb kézi felvételhez jó.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: a képet meghajlítva a parallaxis-remegést is kiszedi. A leglassabb; hosszú, követhető felvétel kell hozzá.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Web delivery	Webes közzététel
+	Broadcast (EBU R 128)	Műsorszórás (EBU R 128)
+	Archive: FFV1 in Matroska	Archívum: FFV1 Matroskában
+	Archive: ProRes in QuickTime	Archívum: ProRes QuickTime-ban
+	Mezzanine	Köztes (mezzanine)
+	Blank (basic checks only)	Üres (csak alapellenőrzések)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Streamelésre és letöltésre szánt fájlok: hangerő, csúcsok, kép és hibátlan dekódolás.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Műsorszórási átadás az EBU R 128 szerint: -23 LUFS, valódi csúcs, képkocka-pontos hossz.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Veszteségmentes archívum: FFV1 Matroskában, legalább 10 bit, legalább 24 bites PCM hang.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archívum vagy master: ProRes 422 HQ vagy 4444 QuickTime-ban, PCM hang.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Munkamásolat a lépések között: ProRes vagy DNxHR, PCM hang, az emberi átnézés nem kötelező.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Csak megnyit, dekódol és képkockát számol: kiindulópont a saját határértékeidhez.
+	Not a valid value	Érvénytelen érték
+	from	-tól
+	to	-ig
+	Passes	Megfelel
+	Warns	Figyelmeztet
+	Needed when a warning band is set	Kötelező, ha figyelmeztető sáv van megadva
+	Needed when a warning list is set	Kötelező, ha figyelmeztető lista van megadva
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Nézd meg, másold le vagy módosítsd a profil határértékeit
+	Built-in	Beépített
+	Quality Check Profile	Minőségellenőrzési profil
+	Mandatory	Kötelező
+	Optional	Nem kötelező
+	Ignore	Mellőz
+	Forbid	Tilt
+	Require	Megkövetel
+	Warn	Figyelmeztet
+	Name (id)	Név (azonosító)
+	Human review	Emberi átnézés
+	Containers allowed	Megengedett konténerek
+	Video codecs	Videókodekek
+	Bit depth	Bitmélység
+	Chroma subsampling	Színfelbontás (chroma)
+	Alpha channel	Alfa-csatorna
+	Audio codecs	Hangkodekek
+	True peak at most (dBTP)	Valódi csúcs legfeljebb (dBTP)
+	Programme loudness (LUFS)	Műsor hangereje (LUFS)
+	A file with decode errors always fails.	A dekódolási hibás fájl mindig megbukik.
+	Frame count may differ by	A képkockaszám eltérhet legfeljebb
+	Duration may differ by (ms)	A hossz eltérhet legfeljebb (ms)
+	Audio and picture end apart by (ms)	A hang és a kép vége eltérhet legfeljebb (ms)
+	Streams the plan does not expect	A tervben nem szereplő adatfolyamok
+	Requirement	Követelmény
+	Passes from	Megfelel ettől
+	Passes to	Megfelel eddig
+	Warns outside	Figyelmeztet ezen kívül
+	Container and video	Konténer és videó
+	Checks	Ellenőrzések
+	Discard Changes	Változtatások elvetése
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ez egy beépített profil. Adj neki saját nevet és mentsd el: a másolatot szabadon módosíthatod.
+	Your own profile. Saving it raises its version.	Saját profil. A mentés megemeli a verzióját.
+	Save as My Profile	Mentés saját profilként
+	Needed	Kötelező kitölteni
+	Some values are not valid; they are marked next to the field.	Néhány érték érvénytelen; a mező mellett jelöltük.
+	Saved.	Mentve.
+	Unknown	Ismeretlen
+	LUT Information	LUT adatai
+	Input Color Space	Bemeneti színtér
+	Output Color Space	Kimeneti színtér
+	LUT Type	LUT típusa
+	The LUT expects {lut}, but the clip signal is {signal}.	A LUT {lut} jelet vár, de a klip jele {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kettős log-átalakítás: a klip már {space} logból van dekódolva.
+	Halation	Haláció (fényudvar)
+	Dither 8-bit output	Dithering a 8 bites kimeneten
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat
+	Media Index Status	A médiaindex állapota
+	Index Media	Média indexelése
+	Search Media	Média keresése
+	Monitor Assist	Monitorsegédek
+	Monitoring LUT	Monitorozó LUT
+	False Color	Hamis színek
+	Zebra Stripes	Zebracsíkok
+	Gamut and Clipping Warning	Gamut- és vágásjelzés
+	Assist Levels…	Segédnézetek küszöbei…
+	SDR levels (IRE)	SDR-küszöbök (IRE)
+	HDR levels (cd/m²)	HDR-küszöbök (cd/m²)
+	False color level {n}	Hamisszín-küszöb {n}
+	Zebra low	Alsó zebra
+	Zebra high	Felső zebra
+	The levels must ascend.	A küszöböknek növekvő sorrendben kell lenniük.
+	The monitoring LUT is no longer in the project.	A monitorozó LUT már nincs a projektben.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	A kernel észlelte
+	Kernel driver	Kernelmeghajtó
+	Reported by the hardware, not measured.	A hardver jelzi, nincs megmérve.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	A titkosított Interop kompozíció feliratai titkosítatlanok, mert az Interop feliratok nem titkosíthatók (ISDCF Doc 14)

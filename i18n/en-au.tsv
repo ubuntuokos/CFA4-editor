@@ -14,3 +14,7 @@
 # same here, so this catalog needs no entry for it (shown as written).
 # CFA4-CONTROL-SURFACE-GESTURE-001 MG11 F4: the gesture HUD error "No applied effect under the pointer" and the
 # Clip menu item "Toggle Effect" are spelt the same here, so this catalog needs no entry for them (shown as written).
+	Input Color Space	Input Colour Space
+	Output Color Space	Output Colour Space
+	False Color	False Colour
+	False color level {n}	False colour level {n}

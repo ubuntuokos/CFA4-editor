@@ -38,6 +38,7 @@ from .. import theme
 from ..i18n import N_, fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_overview import EXTRA_ROWS, Row
+from ..design import scale
 
 DISPLAYS_PAGE = "displays"
 STORAGE_PAGE = "storage"
@@ -322,7 +323,7 @@ class DevicePages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the displays the system reports. CFA4 changes no display setting here."), dim=True))
         col.addWidget(self._refresh(box, "settings.displays.refresh", DISPLAYS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
         shown = self.displays or []
@@ -393,7 +394,7 @@ class DevicePages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the mounted file systems and where CFA4 keeps its files. CFA4 changes nothing on the disks here."), dim=True))
         col.addWidget(self._refresh(box, "settings.storage.refresh", STORAGE_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
         col.addWidget(label(box, tr(STORAGE_TITLE), bold=True))

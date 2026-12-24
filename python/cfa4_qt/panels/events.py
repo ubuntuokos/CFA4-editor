@@ -139,7 +139,7 @@ class EventsPanel(QWidget):
         self.filter.setObjectName("events.filter")
         for lv in LEVELS:
             self.filter.addItem(tr(FILTER_LABELS[lv]), lv)
-        self.filter.setMinimumWidth(150)
+        self.filter.setMinimumWidth(scale.px(150))
         self.filter.activated.connect(lambda i: self.set_level(self.filter.itemData(i)))
         bar.addWidget(self.filter)
         self.counts: dict[str, QLabel] = {}
@@ -174,14 +174,14 @@ class EventsPanel(QWidget):
         self.details.setObjectName("events.details")
         self.details.setWordWrap(True)
         self.details.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.details.setMinimumHeight(60)
+        self.details.setMinimumHeight(scale.px(60))
         self.details.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
         self.details.setStyleSheet("padding: 4px 6px;")
         self.details.hide()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
-        layout.setSpacing(4)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
+        layout.setSpacing(scale.px(4))
         layout.addLayout(bar)
         layout.addWidget(self.list, 1)
         layout.addWidget(self.empty)

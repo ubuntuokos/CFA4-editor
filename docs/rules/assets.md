@@ -37,7 +37,7 @@ reproduce an image (for example, point lists traced from someone else's icon).
    or media that is itself openly licensed. Never commit screenshots of Adobe products.
 5. **Local reference material stays local.** Premiere reference screenshots and notes live only in
    `plan/premiere/` (gitignored). They must never be committed, bundled, embedded, traced or shipped.
-6. **Code-drawn assets** (icons in `crates/ui-egui/src/icons.rs`, procedural demo footage in
+6. **Code-drawn assets** (icons in `python/cfa4_qt/`, procedural demo footage in
    `crates/media`, procedural looks in `crates/render`) are original work under the project licence
    and are listed in `ATTRIBUTION.md`.
 7. **When in doubt, leave it out** and draw or generate it yourself.

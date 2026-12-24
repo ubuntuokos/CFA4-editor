@@ -121,6 +121,7 @@
 	Continuous Bezier	Bezier liên tục
 	Copy Paste Includes Sequence Markers	Sao chép và dán kèm điểm đánh dấu của chuỗi
 	Create Captions from Transcript…	Tạo phụ đề từ bản ghi lời…
+	Create Captions from Narration	Tạo phụ đề từ lời thuyết minh
 	Create Multi-Camera Source Sequence…	Tạo chuỗi nguồn đa camera…
 	Create Proxies…	Tạo proxy…
 	Crossfade	Chuyển âm chéo
@@ -1014,6 +1015,8 @@
 	Color Management · {n} item	Quản lý màu · {n} mục
 	Color Management · {n} items	Quản lý màu · {n} mục
 	Media colour space (from file metadata): {detected}	Không gian màu của phương tiện (từ siêu dữ liệu tệp): {detected}
+	Camera metadata ({source}) suggests: {space}	Siêu dữ liệu máy quay ({source}) đề xuất: {space}
+	Use suggested colour space	Dùng không gian màu được đề xuất
 	Override media colour space:	Ghi đè không gian màu của phương tiện:
 	Decode Auro-3D height channels	Giải mã kênh độ cao Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Tắt: tệp phát các kênh của chính nó, như khi không có bộ giải mã Auro-3D.
@@ -4350,6 +4353,8 @@ export.summary	Low	thấp
 	No preview	Không có bản xem trước
 	Placing…	Đang đặt…
 	Placed {n} pages on the timeline.	Đã đặt {n} trang lên dòng thời gian.
+	Select Entire Credits	Chọn toàn bộ danh đề
+	Showing the credits selected on the timeline.	Đang hiển thị danh đề đã chọn trên dòng thời gian.
 	Credits Page Picture	Hình trang danh đề
 	Preview Credits	Xem trước danh đề
 	Credits Styles	Kiểu danh đề
@@ -6510,6 +6515,7 @@ export.summary	Low	thấp
 	Object	Đối tượng
 	Pause	Tạm dừng
 	Resume	Tiếp tục
+	This job cannot be paused.	Không thể tạm dừng tác vụ này.
 	Skill	Kỹ năng
 	Step	Bước
 	Apply this edit plan?	Áp dụng kế hoạch dựng này?
@@ -6756,3 +6762,204 @@ export.summary	Low	thấp
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
 	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
 	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)
+	A file name cannot be used. Rename the file and try again.	Không thể dùng tên tệp. Hãy đổi tên tệp rồi thử lại.
+	A file or folder was not accepted. See the details.	Một tệp hoặc thư mục không được chấp nhận. Xem chi tiết.
+	A limit was exceeded or something required is missing. See the details.	Đã vượt quá giới hạn hoặc thiếu thứ cần thiết. Xem chi tiết.
+	A source file changed during the run. Nothing was written.	Một tệp nguồn đã thay đổi trong lúc chạy. Chưa ghi gì cả.
+	Add at least one input file.	Hãy thêm ít nhất một tệp đầu vào.
+	Audio peaks	Đỉnh âm thanh
+	Black level limit	Giới hạn mức đen
+	CFA4's own FFmpeg	FFmpeg riêng của CFA4
+	Canceled	Đã hủy
+	Check Installation	Kiểm tra cài đặt
+	Check the content	Kiểm tra nội dung
+	Choose a work folder.	Hãy chọn một thư mục làm việc.
+	Choose an output file name.	Hãy chọn tên tệp đầu ra.
+	Contact sheet file name	Tệp bảng thu nhỏ
+	Cut sensitivity	Độ nhạy khi cắt
+	Cut tolerance (s)	Dung sai khi cắt (giây)
+	Deep analysis	Phép đo bổ sung
+	Delivery Check	Kiểm tra bàn giao
+	Detect Black Borders	Phát hiện viền đen
+	EDL file name	Tệp EDL
+	Elapsed	Đã trôi qua
+	Export ProRes	Xuất sang ProRes
+	FFmpeg license	Giấy phép FFmpeg
+	FFmpeg or ffprobe was not found.	Không tìm thấy FFmpeg hoặc ffprobe.
+	FFmpeg version	Phiên bản FFmpeg
+	Find Scenes	Phát hiện cảnh
+	Find beats	Phát hiện nhịp
+	Follow the center of motion	Bám theo chuyển động
+	Frame-accurate cut	Cắt chính xác từng khung hình
+	Highlight ratio	Tỷ lệ đoạn nổi bật
+	Ink-saving colors	Màu tiết kiệm mực
+	Input files:	Tệp đầu vào:
+	Job Monitor	Trình theo dõi tác vụ
+	Keep the edit list	Giữ danh sách dựng
+	Largest file (MB)	Kích thước lớn nhất (MB)
+	List only	Chỉ liệt kê
+	Longest duration (s)	Thời lượng dài nhất (giây)
+	Longest scene (s)	Cảnh dài nhất (giây)
+	Loudness range (LU)	Dải độ lớn âm thanh (LU)
+	Margin (s)	Biên (giây)
+	Measure only	Chỉ đo
+	Media Operations	Thao tác phương tiện
+	Media inspection tool (ffprobe)	Công cụ kiểm tra phương tiện (ffprobe)
+	Minimum confidence	Độ tin cậy tối thiểu
+	Most cuts	Số lần cắt tối đa
+	Normalize Loudness	Hiệu chỉnh độ lớn âm thanh
+	Operation	Thao tác
+	Operation:	Thao tác:
+	Output file name:	Tên tệp đầu ra:
+	Platform	Nền tảng
+	Probe	Thông tin phương tiện
+	Python version	Phiên bản Python
+	Quarterly review of the skill version	Xem xét hằng quý phiên bản công cụ phương tiện
+	Rank by	Xếp theo
+	Refused	Bị từ chối
+	Round to (pixels)	Làm tròn đến (điểm ảnh)
+	Run	Chạy
+	Sample rate (Hz)	Tần số lấy mẫu (Hz)
+	Sampled	Đã lấy mẫu
+	Samples	Mẫu
+	Seconds to examine	Số giây cần quét
+	Segments (START-END, …)	Đoạn (BẮT ĐẦU-KẾT THÚC, …)
+	Sheet width (pixels)	Chiều rộng (px)
+	Shortest piece to keep (s)	Đoạn ngắn nhất được giữ lại (giây)
+	Shortest scene (s)	Cảnh ngắn nhất (giây)
+	Shortest silence (s)	Khoảng lặng ngắn nhất (giây)
+	Shots	Cú máy
+	Silence threshold (dB)	Ngưỡng im lặng (dB)
+	Skill folder	Thư mục công cụ phương tiện
+	Skill scripts	Tập lệnh công cụ phương tiện
+	Skill version	Phiên bản công cụ phương tiện
+	Skip the loudness check	Bỏ qua kiểm tra độ lớn âm thanh
+	Speech	Giọng nói
+	Speech aware	Nhận biết giọng nói
+	Target duration (s)	Độ dài mục tiêu (giây)
+	Target loudness (LUFS)	Độ lớn mục tiêu (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Không đọc được phản hồi của công cụ, hoặc thiếu tệp đầu ra.
+	The installation has a problem.	Cài đặt có vấn đề.
+	The installation is ready.	Cài đặt đã sẵn sàng.
+	The list of operations is not available yet.	Danh sách thao tác chưa khả dụng.
+	The operation did not complete.	Thao tác chưa hoàn tất.
+	The operation failed. The source files are unchanged.	Thao tác không thành công. Các tệp nguồn không thay đổi.
+	The operation took too long and was stopped.	Thao tác mất quá nhiều thời gian và đã bị dừng.
+	The operation used too much memory and was stopped.	Thao tác dùng quá nhiều bộ nhớ và đã bị dừng.
+	The operation was canceled. No output file was written.	Thao tác đã bị hủy. Chưa ghi tệp đầu ra nào.
+	The operation “{op}” has no setting “{key}”.	Thao tác “{op}” không có cài đặt “{key}”.
+	The operation “{op}” is not available.	Thao tác “{op}” không khả dụng.
+	The request could not be read.	Không đọc được yêu cầu.
+	The result did not pass the check. See the details.	Kết quả không qua được bước kiểm tra. Xem chi tiết.
+	The setting “{key}” of “{op}” has an invalid value.	Cài đặt “{key}” của “{op}” có giá trị không hợp lệ.
+	Tiles (columns x rows)	Ô (cột x hàng)
+	Time map file name	Tệp bản đồ thời gian
+	True peak limit (dBTP)	Giới hạn đỉnh thực (dBTP)
+	Variable frame rate guard	Bảo vệ tốc độ khung hình thay đổi
+	Waiting	Đang chờ
+	Work folder:	Thư mục làm việc:
+	“{value}” is not a valid number for “{name}”.	“{value}” không phải là số hợp lệ cho “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: giữ yên nút để kéo mà không cần giữ
+	Click Lock: click to drop, Esc to cancel	Click Lock: bấm để thả, Esc để hủy
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tham chiếu cảnh quay…
+	Shot Reference	Tham chiếu cảnh quay
+	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
+	Touch screen: detected	Màn hình cảm ứng: đã phát hiện
+	Touch screen: not detected	Màn hình cảm ứng: không phát hiện
+	Touchpad gestures: detected	Cử chỉ bàn di chuột: đã phát hiện
+	Touchpad gestures: not detected	Cử chỉ bàn di chuột: không phát hiện
+	Analyze the motion of this clip now; click again to stop	Phân tích chuyển động của clip này ngay; nhấp lần nữa để dừng
+	Analyzing {done}/{total}	Đang phân tích {done}/{total}
+	Analysis stopped	Đã dừng phân tích
+	Cached analyses: {files} ({size})	Phân tích đã lưu đệm: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: chỉ theo dõi độ dịch của hình ảnh. Nhanh nhất, ít lỗi hình nhất.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: cũng sửa độ nghiêng và độ trôi của zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: sửa chuyển động xoay của toàn bộ máy quay. Phù hợp với hầu hết cảnh quay cầm tay.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: uốn cong hình ảnh để loại bỏ cả rung do thị sai. Chậm nhất; cần cảnh quay dài, theo dõi được.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Đạt
+	Warns	Cảnh báo
+	Profile…	Hồ sơ…
+	Look at, copy or change the limits of this profile	Xem, sao chép hoặc thay đổi các giới hạn của hồ sơ này
+	Quality Check Profile	Hồ sơ kiểm tra chất lượng
+	Mandatory	Bắt buộc
+	Optional	Tùy chọn
+	Ignore	Bỏ qua
+	Forbid	Cấm
+	Require	Yêu cầu
+	Warn	Cảnh báo
+	Name (id)	Tên (id)
+	Human review	Người xem xét
+	Containers allowed	Vùng chứa được phép
+	Video codecs	Codec video
+	Bit depth	Độ sâu bit
+	Chroma subsampling	Lấy mẫu con màu (chroma)
+	Alpha channel	Kênh alpha
+	Audio codecs	Codec âm thanh
+	True peak at most (dBTP)	Đỉnh thực tối đa (dBTP)
+	Programme loudness (LUFS)	Độ lớn chương trình (LUFS)
+	A file with decode errors always fails.	Tệp có lỗi giải mã luôn không đạt.
+	Frame count may differ by	Số khung hình có thể chênh lệch tối đa
+	Duration may differ by (ms)	Thời lượng có thể chênh lệch tối đa (ms)
+	Audio and picture end apart by (ms)	Phần cuối của âm thanh và hình ảnh có thể chênh lệch tối đa (ms)
+	Streams the plan does not expect	Luồng mà kế hoạch không mong đợi
+	Discard Changes	Bỏ thay đổi
+	Saved.	Đã lưu.
+	Web delivery	Giao qua web
+	Broadcast (EBU R 128)	Phát sóng (EBU R 128)
+	Archive: FFV1 in Matroska	Lưu trữ: FFV1 trong Matroska
+	Archive: ProRes in QuickTime	Lưu trữ: ProRes trong QuickTime
+	Mezzanine	Trung gian (mezzanine)
+	Blank (basic checks only)	Trống (chỉ kiểm tra cơ bản)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Tệp để phát trực tuyến và tải xuống: độ lớn, đỉnh, hình ảnh và giải mã sạch.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Giao để phát sóng theo EBU R 128: -23 LUFS, đỉnh thực, độ dài chính xác từng khung hình.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Lưu trữ không mất dữ liệu: FFV1 trong Matroska, ít nhất 10 bit, âm thanh PCM ít nhất 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Lưu trữ hoặc bản gốc: ProRes 422 HQ hoặc 4444 trong QuickTime, âm thanh PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Bản làm việc giữa các bước: ProRes hoặc DNxHR, âm thanh PCM, người xem xét là tùy chọn.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Chỉ mở, giải mã và đếm khung hình: điểm khởi đầu cho các giới hạn của riêng bạn.
+	from	từ
+	to	đến
+	Built-in	Có sẵn
+	Requirement	Yêu cầu
+	Passes from	Đạt từ
+	Passes to	Đạt đến
+	Warns outside	Cảnh báo ngoài
+	Container and video	Vùng chứa và video
+	Checks	Kiểm tra
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Đây là hồ sơ có sẵn. Hãy đặt tên riêng và lưu lại: bạn có thể tự do sửa bản sao.
+	Your own profile. Saving it raises its version.	Hồ sơ của riêng bạn. Lưu sẽ tăng phiên bản của nó.
+	Save as My Profile	Lưu thành hồ sơ của tôi
+	Needed	Bắt buộc điền
+	Not a valid value	Giá trị không hợp lệ
+	Needed when a warning band is set	Bắt buộc khi đã đặt dải cảnh báo
+	Needed when a warning list is set	Bắt buộc khi đã đặt danh sách cảnh báo
+	Some values are not valid; they are marked next to the field.	Một số giá trị không hợp lệ; chúng được đánh dấu cạnh trường.
+	Unknown	Không rõ
+	LUT Information	Thông tin LUT
+	Input Color Space	Không gian màu đầu vào
+	Output Color Space	Không gian màu đầu ra
+	LUT Type	Loại LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
+	Halation	Quầng sáng
+	Dither 8-bit output	Dithering đầu ra 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Giảm dải màu trên chuyển sắc mượt; không ảnh hưởng đến đầu ra 10 bit và HDR
+	Monitor Assist	Trợ giúp màn hình
+	Monitoring LUT	LUT giám sát
+	False Color	Màu giả
+	Zebra Stripes	Sọc ngựa vằn
+	Gamut and Clipping Warning	Cảnh báo gam màu và cắt ngưỡng
+	Assist Levels…	Mức trợ giúp…
+	SDR levels (IRE)	Mức SDR (IRE)
+	HDR levels (cd/m²)	Mức HDR (cd/m²)
+	False color level {n}	Mức màu giả {n}
+	Zebra low	Sọc vằn dưới
+	Zebra high	Sọc vằn trên
+	The levels must ascend.	Các mức phải tăng dần.
+	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)

@@ -35,6 +35,7 @@ from .caption_properties import CaptionProperties
 from .essential_graphics import EssentialGraphicsPanel, SectionHeader
 from .timeline import LABEL_COLORS
 from ..design import content
+from ..design import scale
 
 SEND_DELAY_MS = 30  # scrub values are coalesced this long
 GESTURE_GAP_MS = 600  # values further apart than this are separate undo steps
@@ -88,7 +89,7 @@ class PropRow:
         box = QWidget(parent)
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(10)
+        h.setSpacing(scale.px(10))
         self.spins: list[HotSpin] = []
         for i, axis in enumerate(("X", "Y") if kind == "point" else ("",)):
             spin = HotSpin(box, lo, hi, decimals, speed, f" {axis}" if axis else suffix)
@@ -121,7 +122,7 @@ class PropRow:
         if tip:
             b.setToolTip(tr(tip))
         b.setAutoRaise(True)
-        b.setFixedSize(16, 22)
+        b.setFixedSize(scale.px(16), scale.px(22))
         b.setStyleSheet("QToolButton { border: none; padding: 0; }")
         b.clicked.connect(slot)
         return b
@@ -231,12 +232,12 @@ class PropertiesPanel(QWidget):
 
         self.body = QWidget(self)
         self.lay = QVBoxLayout(self.body)
-        self.lay.setContentsMargins(14, 8, 14, 12)
+        self.lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(12))
         self.lay.setSpacing(0)
         head = QHBoxLayout()
-        head.setSpacing(8)
+        head.setSpacing(scale.px(8))
         self.swatch = QLabel(self.body)
-        self.swatch.setFixedSize(12, 12)
+        self.swatch.setFixedSize(scale.px(12), scale.px(12))
         self.title = QLabel(self.body)
         self.title.setObjectName("properties.name")
         font = self.title.font()
@@ -258,14 +259,14 @@ class PropertiesPanel(QWidget):
             reset.setText("↺")
             reset.setToolTip(tr("Reset Effect"))
             reset.setAutoRaise(True)
-            reset.setFixedSize(20, 20)
+            reset.setFixedSize(scale.px(20), scale.px(20))
             reset.clicked.connect(lambda _c=False, e=reset_effect, a=kind == "audio": self._reset(e, a))
             header.extra = reset
             rows = QWidget(self.body)
             grid = QGridLayout(rows)
             grid.setContentsMargins(0, 0, 0, 0)
-            grid.setHorizontalSpacing(6)
-            grid.setVerticalSpacing(4)
+            grid.setHorizontalSpacing(scale.px(6))
+            grid.setVerticalSpacing(scale.px(4))
             grid.setColumnStretch(1, 1)
             for i, spec in enumerate(specs):
                 row = PropRow(self, grid, i, spec)
@@ -278,22 +279,22 @@ class PropertiesPanel(QWidget):
         self.lay.addSpacing(12)
         self.speed = QPushButton(self.body)
         self.speed.setObjectName("properties.speed")
-        self.speed.setFixedSize(118, 26)
+        self.speed.setFixedSize(scale.px(118), scale.px(26))
         self.speed.clicked.connect(lambda: self.invoke.emit("clip.speedDuration"))
         self.lay.addWidget(self.speed)
         self.lay.addStretch(1)
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
-        self.scroll.hide()
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
+        self.scroll_area.hide()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.empty, 1)
         layout.addWidget(self.graphic, 1)
         layout.addWidget(self.caption, 1)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
 
     def attach_settings(self, settings: QSettings) -> None:
         self.settings = settings
@@ -306,7 +307,7 @@ class PropertiesPanel(QWidget):
 
     def resizeEvent(self, e: Any) -> None:
         super().resizeEvent(e)
-        w = max(90, min(LABEL_W, int(self.scroll.viewport().width() * 0.38)))
+        w = max(90, min(LABEL_W, int(self.scroll_area.viewport().width() * 0.38)))
         for label in self._labels:
             label.setFixedWidth(w)
 
@@ -359,7 +360,7 @@ class PropertiesPanel(QWidget):
             self.set_sequence({**(self.sequence or {}), "captionSelection": []})
             return
         self.flush()
-        for w in (self.empty, self.graphic, self.scroll):
+        for w in (self.empty, self.graphic, self.scroll_area):
             w.hide()
         self.caption.set_caption(*found)
         self.caption.show()
@@ -430,7 +431,7 @@ class PropertiesPanel(QWidget):
         self.caption.hide()
         self.empty.setVisible(not has)
         self.graphic.setVisible(has and graphic is not None)
-        self.scroll.setVisible(has and graphic is None)
+        self.scroll_area.setVisible(has and graphic is None)
         if graphic is not None:
             self.graphic.set_state(graphic)
         self.clip = clip if clip is not None and clip.get("clip") is not None else None

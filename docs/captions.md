@@ -47,6 +47,7 @@ Details of each format and the SCC encoder are in [`crates/captions/README.md`](
 |---|---|---|
 | `captions.newTrack` | Sequence ▸ Captions ▸ Add New Caption Track… (⌥⌘A) | `format`, `name`, `language` |
 | `captions.add` | Sequence ▸ Captions ▸ Add Caption at Playhead (⌥⌘C) | `track`, `text`, `time`, `durationSeconds` (3) |
+| `captions.fromNarration` | Text to Speech panel ▸ Create captions | `clip`, `maxChars` (42), `lines` (2), `format`, `name` |
 | `captions.next` / `captions.previous` | Sequence ▸ Captions ▸ Go to Next/Previous Caption Segment (⌥⌘↓/↑) | |
 | `captions.showAll` / `captions.hideAll` | Sequence ▸ Captions | |
 | `captions.split` | Text panel ✂; Razor tool on a caption (⇧: every caption track) | `caption`, `time` (default: every caption under the playhead) |
@@ -83,6 +84,21 @@ also splits captions.
   alignment, position). The list keeps the caption under the playhead in view (centred as the
   playhead reaches it, not while a field is being edited). Automation ids: `text.tab.Captions`, `text.captions.add|split|merge|delete|export|search|track`,
   `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`.
+
+## Captions and cues from a narration
+
+A natural voice says how long every sound takes, so CFA4 knows when each word of a generated
+narration is heard, without speech recognition (CFA4-EXPLAINER-VIDEO-001 EX-2). The word times are
+pulled onto the sound: a word ends where its sound ends, not with the silence after it.
+
+- The narration record (`tts.inspect`, `.fcproj`) has `words: [{text, start, end}]`, the same
+  shape as transcript words, and `cues: [{name, at}]`. Times are ticks from the start of the
+  generated file. `text` is the script's own word (`$5`, `Dr.`), so captions equal the script.
+- `[cue name]` in a script marks a moment: it is not spoken and points at the next word (after the
+  last word: the end of the speech). `name` is 1–64 letters, digits, `-` or `_`; a repeated name
+  or more than 256 cues is refused. Anything else in brackets is ordinary text.
+- `captions.fromNarration` makes a new caption track through the clip (trim and speed applied).
+  The built-in voices give no word times, and it says so instead of guessing.
 
 ## Burn-in
 

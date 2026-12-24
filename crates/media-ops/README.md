@@ -20,6 +20,8 @@ cfa4-cli media-ops run [--unconfined] '<request>'   run it (exit 0 done, 1 faile
 Request: `{"operation","inputs":[abs paths],"output":abs path,"params":{camelCase},"readRoots":[…],"workDir":abs dir,"timeoutSeconds"}`.
 Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
 
+`doctor` gives every check that is not `ok` a stable `code` (`runtime::CHECK_CODES`, for example `ffmpeg_too_old`, `pin_review_due`); the Qt6 panel maps the code, or the `error.kind`, to one translated text, and `detail` stays free English text shown only as "Details" (plan "Nyelvi támogatás", L3/L4). The crate itself translates nothing (L2).
+
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.
 

@@ -408,6 +408,8 @@
 	Color Management · {n} item	Керування кольором · {n} елемент
 	Color Management · {n} items	Керування кольором · {n} елементів
 	Media colour space (from file metadata): {detected}	Колірний простір медіа (з метаданих файлу): {detected}
+	Camera metadata ({source}) suggests: {space}	Метадані камери ({source}) пропонують: {space}
+	Use suggested colour space	Використати запропонований колірний простір
 	Override media colour space:	Перевизначити колірний простір медіа:
 	Use file metadata	Використовувати метадані файлу
 	Sequence Color Management	Керування кольором секвенції
@@ -4331,6 +4333,8 @@
 	No preview	Немає попереднього перегляду
 	Placing…	Розміщення…
 	Placed {n} pages on the timeline.	Розміщено сторінок на таймлайні: {n}.
+	Select Entire Credits	Виділити титри цілком
+	Showing the credits selected on the timeline.	Показано титри, вибрані на таймлайні.
 	Credits Page Picture	Зображення сторінки титрів
 	Preview Credits	Попередній перегляд титрів
 	Credits Styles	Стилі титрів
@@ -6493,6 +6497,7 @@
 	Object	Об'єкт
 	Pause	Пауза
 	Resume	Продовжити
+	This job cannot be paused.	Це завдання не можна призупинити.
 	Skill	Навичка
 	Step	Крок
 	Apply this edit plan?	Застосувати цей план редагування?
@@ -6739,3 +6744,205 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
 	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
 	{note} (changed since the note was made)	{note} (змінено після створення нотатки)
+	A file name cannot be used. Rename the file and try again.	Назву файлу не можна використати. Перейменуйте файл і повторіть спробу.
+	A file or folder was not accepted. See the details.	Файл або теку не прийнято. Див. подробиці.
+	A limit was exceeded or something required is missing. See the details.	Перевищено межу або бракує потрібного. Див. подробиці.
+	A source file changed during the run. Nothing was written.	Вихідний файл змінився під час виконання. Нічого не записано.
+	Add at least one input file.	Додайте принаймні один вхідний файл.
+	Audio peaks	Піки звуку
+	Black level limit	Межа рівня чорного
+	CFA4's own FFmpeg	Власний FFmpeg програми CFA4
+	Canceled	Скасовано
+	Check Installation	Перевірити встановлення
+	Check the content	Перевірка вмісту
+	Choose a work folder.	Виберіть робочу теку.
+	Choose an output file name.	Виберіть назву вихідного файлу.
+	Contact sheet file name	Файл контактного аркуша
+	Cut sensitivity	Чутливість розрізу
+	Cut tolerance (s)	Допуск розрізу (с)
+	Deep analysis	Додаткові вимірювання
+	Delivery Check	Перевірка перед передачею
+	Detect Black Borders	Пошук чорних смуг
+	EDL file name	Файл EDL
+	Elapsed	Минуло
+	Export ProRes	Експорт у ProRes
+	FFmpeg license	Ліцензія FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg або ffprobe не знайдено.
+	FFmpeg version	Версія FFmpeg
+	Find Scenes	Пошук сцен
+	Find beats	Знаходити біти
+	Follow the center of motion	Стежити за рухом
+	Frame-accurate cut	Точне до кадру різання
+	Highlight ratio	Частка яскравих моментів
+	Ink-saving colors	Кольори з економією чорнила
+	Input files:	Вхідні файли:
+	Job Monitor	Монітор завдань
+	Keep the edit list	Зберегти список монтажу
+	Largest file (MB)	Найбільший розмір (МБ)
+	List only	Лише список
+	Longest duration (s)	Найбільша тривалість (с)
+	Longest scene (s)	Найдовша сцена (с)
+	Loudness range (LU)	Діапазон гучності (LU)
+	Margin (s)	Запас (с)
+	Measure only	Лише вимірювання
+	Media Operations	Медіаоперації
+	Media inspection tool (ffprobe)	Засіб перевірки медіа (ffprobe)
+	Minimum confidence	Мінімальна достовірність
+	Most cuts	Найбільша кількість розрізів
+	Normalize Loudness	Корекція гучності
+	Operation	Операція
+	Operation:	Операція:
+	Output file name:	Назва вихідного файлу:
+	Platform	Платформа
+	Probe	Відомості про медіафайл
+	Python version	Версія Python
+	Quarterly review of the skill version	Щоквартальна перевірка версії медіаінструментів
+	Rank by	Сортувати за
+	Refused	Відхилено
+	Round to (pixels)	Округлювати до (пікселів)
+	Run	Виконати
+	Sample rate (Hz)	Частота дискретизації (Гц)
+	Sampled	Вибірково
+	Samples	Вибірки
+	Seconds to examine	Секунд для аналізу
+	Segments (START-END, …)	Відрізки (ПОЧАТОК-КІНЕЦЬ, …)
+	Sheet width (pixels)	Ширина (пікс.)
+	Shortest piece to keep (s)	Найкоротший фрагмент, що зберігається (с)
+	Shortest scene (s)	Найкоротша сцена (с)
+	Shortest silence (s)	Найкоротша тиша (с)
+	Shots	Плани
+	Silence threshold (dB)	Поріг тиші (дБ)
+	Skill folder	Тека медіаінструментів
+	Skill scripts	Скрипти медіаінструментів
+	Skill version	Версія медіаінструментів
+	Skip the loudness check	Пропустити перевірку гучності
+	Speech	Мовлення
+	Speech aware	З урахуванням мовлення
+	Target duration (s)	Цільова довжина (с)
+	Target loudness (LUFS)	Цільова гучність (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Не вдалося прочитати відповідь інструмента, або вихідний файл відсутній.
+	The installation has a problem.	У встановленні є проблема.
+	The installation is ready.	Встановлення готове.
+	The list of operations is not available yet.	Список операцій поки недоступний.
+	The operation did not complete.	Операцію не завершено.
+	The operation failed. The source files are unchanged.	Операція не вдалася. Вихідні файли не змінено.
+	The operation took too long and was stopped.	Операція тривала надто довго й була зупинена.
+	The operation used too much memory and was stopped.	Операція використала надто багато пам'яті й була зупинена.
+	The operation was canceled. No output file was written.	Операцію скасовано. Вихідний файл не записано.
+	The operation “{op}” has no setting “{key}”.	В операції «{op}» немає параметра «{key}».
+	The operation “{op}” is not available.	Операція «{op}» недоступна.
+	The request could not be read.	Не вдалося прочитати запит.
+	The result did not pass the check. See the details.	Результат не пройшов перевірку. Див. подробиці.
+	The setting “{key}” of “{op}” has an invalid value.	Параметр «{key}» операції «{op}» має недійсне значення.
+	Tiles (columns x rows)	Плитки (стовпці x рядки)
+	Time map file name	Файл карти часу
+	True peak limit (dBTP)	Межа істинного піка (dBTP)
+	Variable frame rate guard	Захист від змінної частоти кадрів
+	Waiting	Очікує
+	Work folder:	Робоча тека:
+	“{value}” is not a valid number for “{name}”.	«{value}» — недійсне число для параметра «{name}».
+	Create Captions from Narration	Створити субтитри з озвучення
+	Click Lock: hold the button still to drag without holding it	Click Lock: утримуйте кнопку нерухомо, щоб перетягувати, не тримаючи її
+	Click Lock: click to drop, Esc to cancel	Click Lock: клацніть, щоб відпустити, Esc — скасувати
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Посилання на кадр…
+	Shot Reference	Посилання на кадр
+	Shot UUID (empty removes the reference):	UUID кадру (порожнє поле прибирає посилання):
+	Touch screen: detected	Сенсорний екран: виявлено
+	Touch screen: not detected	Сенсорний екран: не виявлено
+	Touchpad gestures: detected	Жести тачпада: виявлено
+	Touchpad gestures: not detected	Жести тачпада: не виявлено
+	Analyze the motion of this clip now; click again to stop	Проаналізувати рух цього кліпу зараз; повторне клацання зупинить
+	Analyzing {done}/{total}	Аналіз {done}/{total}
+	Analysis stopped	Аналіз зупинено
+	Cached analyses: {files} ({size})	Аналізи в кеші: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: стежить лише за зсувом зображення. Найшвидший, найменше артефактів.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: також виправляє нахил і дрейф масштабу.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: виправляє поворот камери загалом. Добре для більшості зйомки з рук.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: згинає кадр, щоб прибрати й тремтіння від паралакса. Найповільніший; потрібні довгі, придатні для стеження кадри.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Відповідає
+	Warns	Попереджає
+	Profile…	Профіль…
+	Look at, copy or change the limits of this profile	Перегляньте, скопіюйте або змініть межі цього профілю
+	Quality Check Profile	Профіль перевірки якості
+	Mandatory	Обов’язково
+	Optional	Необов’язково
+	Ignore	Ігнорувати
+	Forbid	Заборонити
+	Require	Вимагати
+	Warn	Попереджати
+	Name (id)	Назва (id)
+	Human review	Перевірка людиною
+	Containers allowed	Дозволені контейнери
+	Video codecs	Відеокодеки
+	Bit depth	Бітова глибина
+	Chroma subsampling	Субдискретизація кольору (chroma)
+	Alpha channel	Альфа-канал
+	Audio codecs	Аудіокодеки
+	True peak at most (dBTP)	Істинний пік щонайбільше (dBTP)
+	Programme loudness (LUFS)	Гучність програми (LUFS)
+	A file with decode errors always fails.	Файл із помилками декодування завжди не проходить перевірку.
+	Frame count may differ by	Кількість кадрів може відрізнятися щонайбільше на
+	Duration may differ by (ms)	Тривалість може відрізнятися щонайбільше на (мс)
+	Audio and picture end apart by (ms)	Кінець звуку й зображення може відрізнятися щонайбільше на (мс)
+	Streams the plan does not expect	Потоки, яких план не очікує
+	Discard Changes	Скасувати зміни
+	Saved.	Збережено.
+	Web delivery	Веб-видача
+	Broadcast (EBU R 128)	Мовлення (EBU R 128)
+	Archive: FFV1 in Matroska	Архів: FFV1 у Matroska
+	Archive: ProRes in QuickTime	Архів: ProRes у QuickTime
+	Mezzanine	Проміжний (mezzanine)
+	Blank (basic checks only)	Порожній (лише базові перевірки)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Файли для стримінгу й завантаження: гучність, піки, зображення та чисте декодування.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Здавання для мовлення за EBU R 128: −23 LUFS, істинний пік, довжина з точністю до кадру.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Архів без втрат: FFV1 у Matroska, щонайменше 10 біт, PCM-звук щонайменше 24 біти.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Архів або майстер: ProRes 422 HQ або 4444 у QuickTime, PCM-звук.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Робоча копія між кроками: ProRes або DNxHR, PCM-звук, перевірка людиною необов’язкова.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Лише відкриває, декодує й рахує кадри: відправна точка для ваших власних меж.
+	from	від
+	to	до
+	Built-in	Вбудовані
+	Requirement	Вимога
+	Passes from	Відповідає від
+	Passes to	Відповідає до
+	Warns outside	Попереджає поза межами
+	Container and video	Контейнер і відео
+	Checks	Перевірки
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Це вбудований профіль. Дайте йому власну назву й збережіть: копію можна вільно змінювати.
+	Your own profile. Saving it raises its version.	Ваш власний профіль. Збереження підвищує його версію.
+	Save as My Profile	Зберегти як мій профіль
+	Needed	Обов’язково заповнити
+	Not a valid value	Недопустиме значення
+	Needed when a warning band is set	Обов’язково, якщо задано смугу попередження
+	Needed when a warning list is set	Обов’язково, якщо задано список попереджень
+	Some values are not valid; they are marked next to the field.	Деякі значення недопустимі; їх позначено поруч із полем.
+	Unknown	Невідомо
+	LUT Information	Відомості про LUT
+	Input Color Space	Вхідний колірний простір
+	Output Color Space	Вихідний колірний простір
+	LUT Type	Тип LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT очікує {lut}, а сигнал кліпу — {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Подвійне log-перетворення: кліп уже декодується з {space}.
+	Halation	Ореол (галація)
+	Dither 8-bit output	Дизеринг 8-бітного виводу
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Зменшує смуги на плавних градієнтах; не впливає на 10-бітний і HDR-вивід
+	Monitor Assist	Допоміжні режими монітора
+	Monitoring LUT	LUT моніторингу
+	False Color	Хибні кольори
+	Zebra Stripes	Зебра
+	Gamut and Clipping Warning	Попередження про гаму та кліпінг
+	Assist Levels…	Рівні допоміжних режимів…
+	SDR levels (IRE)	Рівні SDR (IRE)
+	HDR levels (cd/m²)	Рівні HDR (кд/м²)
+	False color level {n}	Рівень хибних кольорів {n}
+	Zebra low	Нижня зебра
+	Zebra high	Верхня зебра
+	The levels must ascend.	Рівні мають зростати.
+	The monitoring LUT is no longer in the project.	LUT моніторингу більше немає в проєкті.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Виявлено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Повідомлено обладнанням, не виміряно.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	В зашифрованій композиції Interop субтитри не зашифровані, бо субтитри Interop не можна шифрувати (ISDCF Doc 14)

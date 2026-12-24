@@ -474,3 +474,67 @@ fn unique_wav_path_gives_up_instead_of_looping_forever() {
     }
     assert!(crate::voiceover::unique_wav_path(&s, "/nonexistent-dir", "Narration").is_err());
 }
+
+/// A created narration with word times put on it, as a natural voice gives them.
+fn narrated(s: &mut Session, dir: &str, words: &[(&str, f64, f64)]) -> (u64, ItemId) {
+    let text = words.iter().map(|w| w.0).collect::<Vec<_>>().join(" ");
+    let r = s.execute("tts.create", json!({"text": text, "voice": "basic-male", "time": 0, "dir": dir})).unwrap();
+    let item = ItemId(r["item"].as_u64().unwrap());
+    let at = Tick::from_seconds_f64;
+    let n = std::sync::Arc::make_mut(&mut s.project).narrations.get_mut(&item).unwrap();
+    n.words = words.iter().map(|(t, a, b)| cfa4_project::NarrationWord { text: (*t).into(), start: at(*a), end: at(*b) }).collect();
+    (r["clip"].as_u64().unwrap(), item)
+}
+
+#[test]
+fn captions_from_a_narration_show_the_script_at_the_spoken_times() {
+    let mut s = demo();
+    let dir = tmp("captions");
+    let (clip, _) = narrated(&mut s, &dir, &[("It", 0.0, 0.1), ("costs", 0.1, 0.4), ("$5.", 0.4, 0.9)]);
+    let undo0 = s.history.undo.len();
+    let r = s.execute("captions.fromNarration", json!({"clip": clip})).unwrap();
+    assert_eq!(r["captions"], 1);
+    let t = s.active_sequence().unwrap().caption_track(cfa4_project::TrackId(r["track"].as_u64().unwrap())).unwrap();
+    assert_eq!(t.captions[0].text, "It costs $5.");
+    assert_eq!(t.captions[0].start, Tick::ZERO);
+    assert_eq!(s.history.undo.len(), undo0 + 1);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.active_sequence().unwrap().caption_track(cfa4_project::TrackId(r["track"].as_u64().unwrap())).is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn captions_need_word_times_and_a_narration() {
+    let mut s = demo();
+    let dir = tmp("captions-none");
+    let r = s.execute("tts.create", json!({"text": "Hello [cue a] there.", "voice": "basic-male", "dir": dir})).unwrap();
+    let e = s.execute("captions.fromNarration", json!({"clip": r["clip"]})).unwrap_err();
+    assert!(e.to_string().contains("no word times"), "{e}");
+    assert!(s.execute("captions.fromNarration", json!({"clip": 999_999})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_cue_is_silent_and_a_repeated_cue_is_refused() {
+    let mut s = demo();
+    let dir = tmp("cues");
+    let mut say = |text: &str| s.execute("tts.preview", json!({"text": text, "voice": "basic-male"})).map(|_| s.tts_preview.clone().unwrap());
+    assert_eq!(say("One two.").unwrap().samples, say("One [cue here] two.").unwrap().samples);
+    assert!(say("[cue a] One [cue a] two.").is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn trimmed_words_are_left_out() {
+    let mut s = demo();
+    let dir = tmp("trim");
+    let (clip_id, _) = narrated(&mut s, &dir, &[("One", 0.0, 0.2), ("two", 0.2, 0.4), ("three", 0.4, 0.6)]);
+    let mut it = clip(&s, clip_id);
+    it.source_in = Tick::from_seconds_f64(0.2);
+    it.duration = Tick::from_seconds_f64(0.2);
+    let n = s.project.narrations.get(&it.item).unwrap();
+    let words = crate::narration::timeline_words(n, &it);
+    assert_eq!(words.iter().map(|w| w.text.as_str()).collect::<Vec<_>>(), ["two"]);
+    assert_eq!(words[0].start, it.start);
+    let _ = std::fs::remove_dir_all(&dir);
+}

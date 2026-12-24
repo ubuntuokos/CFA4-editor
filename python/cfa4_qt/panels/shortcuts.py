@@ -41,6 +41,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 # key colours (egui's palette): application-wide, panel-specific, unassigned, held modifier
 APP_KEY = QColor(CP.KEY_APP)
@@ -259,7 +260,7 @@ class KeyboardView(QWidget):
     def __init__(self, parent: QWidget) -> None:
         super().__init__(parent)
         self.setObjectName("shortcuts.keyboard")
-        self.setMinimumSize(560, 220)
+        self.setMinimumSize(scale.px(560), scale.px(220))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.caps: list[tuple[KeyCap, int, float, float, float]] = []  # cap, row, x units, w units
         for ri, row in enumerate(MAIN_ROWS):
@@ -328,7 +329,7 @@ class Recorder(QWidget):
         super().__init__(parent)
         self.setObjectName("shortcuts.recorder")
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setFixedSize(1, 1)
+        self.setFixedSize(scale.px(1), scale.px(1))
 
     def event(self, e: QEvent) -> bool:
         if not getattr(self.parent(), "recording", None):
@@ -385,7 +386,7 @@ class ShortcutsDialog(QDialog):
         head.addWidget(QLabel(tr("Preset:"), self))
         self.preset = QComboBox(self)
         self.preset.setObjectName("shortcuts.preset")
-        self.preset.setMinimumWidth(260)
+        self.preset.setMinimumWidth(scale.px(260))
         self.preset.activated.connect(self._preset_chosen)
         head.addWidget(self.preset)
         head.addSpacing(8)
@@ -407,7 +408,7 @@ class ShortcutsDialog(QDialog):
         sr.addWidget(QLabel(tr("Save preset as:"), self.save_row))
         self.save_name = QLineEdit(self.save_row)
         self.save_name.setObjectName("shortcuts.saveAs.name")
-        self.save_name.setFixedWidth(260)
+        self.save_name.setFixedWidth(scale.px(260))
         self.save_name.returnPressed.connect(self._save_preset)
         sr.addWidget(self.save_name)
         self.save_ok = self._button("shortcuts.saveAs.ok", tr("Save"), self._save_preset)
@@ -421,7 +422,7 @@ class ShortcutsDialog(QDialog):
         ctx.addWidget(QLabel(tr("Commands:"), self))
         self.context_box = QComboBox(self)
         self.context_box.setObjectName("shortcuts.context")
-        self.context_box.setMinimumWidth(260)
+        self.context_box.setMinimumWidth(scale.px(260))
         self.context_box.addItem(tr(APPLICATION), APPLICATION)
         self.context_box.activated.connect(self._context_chosen)
         ctx.addWidget(self.context_box)
@@ -438,7 +439,7 @@ class ShortcutsDialog(QDialog):
             (MOD_KEY, N_("Modifier held / selected")),
         ):
             sw = QLabel(self)
-            sw.setFixedSize(14, 14)
+            sw.setFixedSize(scale.px(14), scale.px(14))
             sw.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
             legend.addWidget(sw)
             t = QLabel(tr(text), self)
@@ -453,7 +454,7 @@ class ShortcutsDialog(QDialog):
         self.search = QLineEdit(self)
         self.search.setObjectName("shortcuts.search")
         self.search.setPlaceholderText(tr("Search commands or keys"))
-        self.search.setFixedWidth(320)
+        self.search.setFixedWidth(scale.px(320))
         self.search.textChanged.connect(lambda _t: self._fill_list())
         top.addWidget(self.search)
         self.selected_label = QLabel("", self)
@@ -468,9 +469,9 @@ class ShortcutsDialog(QDialog):
         self.list.setAlternatingRowColors(True)
         self.list.setUniformRowHeights(True)
         self.list.header().setStretchLastSection(False)
-        self.list.setColumnWidth(0, 330)
-        self.list.setColumnWidth(1, 230)
-        self.list.setColumnWidth(2, 28)
+        self.list.setColumnWidth(0, scale.px(330))
+        self.list.setColumnWidth(1, scale.px(230))
+        self.list.setColumnWidth(2, scale.px(28))
         self.list.itemClicked.connect(self._row_clicked)
         left.addWidget(self.list, 1)
         body.addLayout(left, 3)
@@ -489,7 +490,7 @@ class ShortcutsDialog(QDialog):
         self.key_list.setHeaderLabels([tr("Modifiers"), tr("Command")])
         self.key_list.setRootIsDecorated(False)
         self.key_list.setAlternatingRowColors(True)
-        self.key_list.setColumnWidth(0, 110)
+        self.key_list.setColumnWidth(0, scale.px(110))
         right.addWidget(self.key_list, 1)
         self.key_hint = QLabel(tr("Click a key on the keyboard to see its shortcuts"), self)
         self.key_hint.setEnabled(False)

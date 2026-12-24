@@ -10,6 +10,7 @@ fn cx(seconds: f64) -> FxCtx<'static> {
         // whole ticks, so the per-frame noise seed follows the time
         t: cfa4_time::Tick(if seconds.is_finite() { (seconds * 254_016_000_000.0) as i64 } else { 0 }),
         px_scale: 1.0,
+        mask_scale: 1.0,
         seconds,
         timecode: "01:00:00:00",
         clip_name: "clip",

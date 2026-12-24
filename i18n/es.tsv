@@ -96,6 +96,7 @@
 	Copy	Copiar
 	Copy Paste Includes Sequence Markers	Copiar y pegar incluye marcadores de secuencia
 	Create Captions from Transcript…	Crear subtítulos a partir de la transcripción…
+	Create Captions from Narration	Crear subtítulos a partir de la narración
 	Create Multi-Camera Source Sequence…	Crear secuencia de origen multicámara…
 	Create Proxies…	Crear proxies…
 	Cut	Cortar
@@ -383,6 +384,8 @@
 	Color Management · {n} item	Gestión del color · {n} elemento
 	Color Management · {n} items	Gestión del color · {n} elementos
 	Media colour space (from file metadata): {detected}	Espacio de color del medio (según los metadatos del archivo): {detected}
+	Camera metadata ({source}) suggests: {space}	Los metadatos de la cámara ({source}) sugieren: {space}
+	Use suggested colour space	Usar el espacio de color sugerido
 	Override media colour space:	Sustituir el espacio de color del medio:
 	Use file metadata	Usar los metadatos del archivo
 	Sequence Color Management	Gestión del color de la secuencia
@@ -4348,6 +4351,8 @@
 	Pictures	Imágenes
 	Place at Playhead	Colocar en el cabezal
 	Placed {n} pages on the timeline.	Se colocaron {n} páginas en la línea de tiempo.
+	Select Entire Credits	Seleccionar todos los créditos
+	Showing the credits selected on the timeline.	Se muestran los créditos seleccionados en la línea de tiempo.
 	Placing…	Colocando…
 	Reading…	Leyendo…
 	Row {row}: {message}	Fila {row}: {message}
@@ -6518,6 +6523,7 @@
 	Object	Objeto
 	Pause	Pausar
 	Resume	Reanudar
+	This job cannot be paused.	Este trabajo no se puede pausar.
 	Skill	Habilidad
 	Step	Paso
 	Apply this edit plan?	¿Aplicar este plan de edición?
@@ -6763,3 +6769,207 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
 	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
 	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)
+	A file name cannot be used. Rename the file and try again.	No se puede usar un nombre de archivo. Cambie el nombre del archivo e inténtelo de nuevo.
+	A file or folder was not accepted. See the details.	No se aceptó un archivo o una carpeta. Consulte los detalles.
+	A limit was exceeded or something required is missing. See the details.	Se superó un límite o falta algo necesario. Consulte los detalles.
+	A source file changed during the run. Nothing was written.	Un archivo de origen cambió durante la ejecución. No se escribió nada.
+	Add at least one input file.	Añada al menos un archivo de entrada.
+	Audio peaks	Picos de audio
+	Black level limit	Límite del nivel de negro
+	CFA4's own FFmpeg	El FFmpeg propio de CFA4
+	Canceled	Cancelada
+	Check Installation	Comprobar la instalación
+	Check the content	Comprobación del contenido
+	Choose a work folder.	Elija una carpeta de trabajo.
+	Choose an output file name.	Elija un nombre para el archivo de salida.
+	Contact sheet file name	Archivo de la hoja de contactos
+	Cut sensitivity	Sensibilidad de corte
+	Cut tolerance (s)	Tolerancia de corte (s)
+	Deep analysis	Mediciones adicionales
+	Delivery Check	Comprobación de entrega
+	Detect Black Borders	Detección de bordes negros
+	EDL file name	Archivo EDL
+	Elapsed	Transcurrido
+	Export ProRes	Exportar como ProRes
+	FFmpeg license	Licencia de FFmpeg
+	FFmpeg or ffprobe was not found.	No se encontró FFmpeg o ffprobe.
+	FFmpeg version	Versión de FFmpeg
+	Find Scenes	Detección de escenas
+	Find beats	Detectar tiempos
+	Follow the center of motion	Seguir el movimiento
+	Frame-accurate cut	Corte exacto al fotograma
+	Highlight ratio	Proporción de momentos destacados
+	Ink-saving colors	Colores que ahorran tinta
+	Input files:	Archivos de entrada:
+	Job Monitor	Monitor de tareas
+	Keep the edit list	Conservar la lista de edición
+	Largest file (MB)	Tamaño máximo (MB)
+	List only	Solo listar
+	Longest duration (s)	Duración máxima (s)
+	Longest scene (s)	Escena más larga (s)
+	Loudness range (LU)	Rango de volumen sonoro (LU)
+	Margin (s)	Margen (s)
+	Measure only	Solo medir
+	Media Operations	Operaciones de medios
+	Media inspection tool (ffprobe)	Herramienta de inspección de medios (ffprobe)
+	Minimum confidence	Confianza mínima
+	Most cuts	Máximo de cortes
+	Normalize Loudness	Corrección de volumen sonoro
+	Operation	Operación
+	Operation:	Operación:
+	Output file name:	Nombre del archivo de salida:
+	Platform	Plataforma
+	Probe	Información del medio
+	Python version	Versión de Python
+	Quarterly review of the skill version	Revisión trimestral de la versión de las herramientas de medios
+	Rank by	Ordenar por
+	Refused	Rechazada
+	Round to (pixels)	Redondear a (píxeles)
+	Run	Ejecutar
+	Sample rate (Hz)	Frecuencia de muestreo (Hz)
+	Sampled	Muestreado
+	Samples	Muestras
+	Seconds to examine	Segundos que analizar
+	Segments (START-END, …)	Segmentos (INICIO-FIN, …)
+	Sheet width (pixels)	Ancho (px)
+	Shortest piece to keep (s)	Fragmento más corto que se conserva (s)
+	Shortest scene (s)	Escena más corta (s)
+	Shortest silence (s)	Silencio más corto (s)
+	Shots	Planos
+	Silence threshold (dB)	Umbral de silencio (dB)
+	Skill folder	Carpeta de las herramientas de medios
+	Skill scripts	Scripts de las herramientas de medios
+	Skill version	Versión de las herramientas de medios
+	Skip the loudness check	Omitir la comprobación de volumen
+	Speech	Voz
+	Speech aware	Sensible a la voz
+	Target duration (s)	Duración objetivo (s)
+	Target loudness (LUFS)	Volumen objetivo (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	No se pudo leer la respuesta de la herramienta, o falta el archivo de salida.
+	The installation has a problem.	La instalación tiene un problema.
+	The installation is ready.	La instalación está lista.
+	The list of operations is not available yet.	La lista de operaciones aún no está disponible.
+	The operation did not complete.	La operación no se completó.
+	The operation failed. The source files are unchanged.	La operación falló. Los archivos de origen no han cambiado.
+	The operation took too long and was stopped.	La operación tardó demasiado y se detuvo.
+	The operation used too much memory and was stopped.	La operación usó demasiada memoria y se detuvo.
+	The operation was canceled. No output file was written.	La operación se canceló. No se escribió ningún archivo de salida.
+	The operation “{op}” has no setting “{key}”.	La operación «{op}» no tiene el ajuste «{key}».
+	The operation “{op}” is not available.	La operación «{op}» no está disponible.
+	The request could not be read.	No se pudo leer la solicitud.
+	The result did not pass the check. See the details.	El resultado no superó la comprobación. Consulte los detalles.
+	The setting “{key}” of “{op}” has an invalid value.	El ajuste «{key}» de «{op}» tiene un valor no válido.
+	Tiles (columns x rows)	Mosaicos (columnas x filas)
+	Time map file name	Archivo del mapa de tiempo
+	True peak limit (dBTP)	Límite de pico real (dBTP)
+	Variable frame rate guard	Protección de velocidad de fotogramas variable
+	Waiting	En espera
+	Work folder:	Carpeta de trabajo:
+	“{value}” is not a valid number for “{name}”.	«{value}» no es un número válido para «{name}».
+	Click Lock: hold the button still to drag without holding it	Click Lock: mantén el botón sin mover para arrastrar sin tenerlo pulsado
+	Click Lock: click to drop, Esc to cancel	Click Lock: haz clic para soltar, Esc para cancelar
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referencia de plano…
+	Shot Reference	Referencia de plano
+	Shot UUID (empty removes the reference):	UUID del plano (vacío quita la referencia):
+	Touch screen: detected	Pantalla táctil: detectada
+	Touch screen: not detected	Pantalla táctil: no detectada
+	Touchpad gestures: detected	Gestos del panel táctil: detectados
+	Touchpad gestures: not detected	Gestos del panel táctil: no detectados
+	Analyze the motion of this clip now; click again to stop	Analizar ahora el movimiento de este clip; haz clic otra vez para detener
+	Analyzing {done}/{total}	Analizando {done}/{total}
+	Analysis stopped	Análisis detenido
+	Cached analyses: {files} ({size})	Análisis en caché: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: sigue solo el desplazamiento de la imagen. El más rápido y con menos artefactos.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrige también la inclinación y la deriva del zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrige el giro de la cámara en conjunto. Bueno para la mayoría de tomas con cámara en mano.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma la imagen para quitar también la vibración por paralaje. El más lento; necesita tomas largas y rastreables.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Cumple
+	Warns	Avisa
+	Profile…	Perfil…
+	Look at, copy or change the limits of this profile	Ver, copiar o cambiar los límites de este perfil
+	Quality Check Profile	Perfil de control de calidad
+	Mandatory	Obligatorio
+	Optional	Opcional
+	Ignore	Ignorar
+	Forbid	Prohibir
+	Require	Exigir
+	Warn	Aviso
+	Name (id)	Nombre (id)
+	Human review	Revisión humana
+	Containers allowed	Contenedores permitidos
+	Video codecs	Códecs de vídeo
+	Bit depth	Profundidad de bits
+	Chroma subsampling	Submuestreo de color (chroma)
+	Alpha channel	Canal alfa
+	Audio codecs	Códecs de audio
+	True peak at most (dBTP)	Pico real como máximo (dBTP)
+	Programme loudness (LUFS)	Sonoridad del programa (LUFS)
+	A file with decode errors always fails.	Un archivo con errores de decodificación siempre suspende.
+	Frame count may differ by	El número de fotogramas puede diferir como máximo en
+	Duration may differ by (ms)	La duración puede diferir como máximo en (ms)
+	Audio and picture end apart by (ms)	El final del audio y de la imagen puede diferir como máximo en (ms)
+	Streams the plan does not expect	Flujos que el plan no espera
+	Discard Changes	Descartar cambios
+	Saved.	Guardado.
+	Web delivery	Entrega web
+	Broadcast (EBU R 128)	Emisión (EBU R 128)
+	Archive: FFV1 in Matroska	Archivo: FFV1 en Matroska
+	Archive: ProRes in QuickTime	Archivo: ProRes en QuickTime
+	Mezzanine	Intermedio (mezzanine)
+	Blank (basic checks only)	Vacío (solo comprobaciones básicas)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Archivos para streaming y descarga: sonoridad, picos, imagen y decodificación limpia.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Entrega para emisión según EBU R 128: -23 LUFS, pico real, duración exacta al fotograma.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Archivo sin pérdidas: FFV1 en Matroska, al menos 10 bits, audio PCM de al menos 24 bits.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archivo o máster: ProRes 422 HQ o 4444 en QuickTime, audio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Copia de trabajo entre pasos: ProRes o DNxHR, audio PCM, revisión humana opcional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Solo abre, decodifica y cuenta fotogramas: punto de partida para tus propios límites.
+	from	desde
+	to	hasta
+	Built-in	Integrado
+	Requirement	Requisito
+	Passes from	Cumple desde
+	Passes to	Cumple hasta
+	Warns outside	Avisa fuera de
+	Container and video	Contenedor y vídeo
+	Checks	Comprobaciones
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Este es un perfil integrado. Dale un nombre propio y guárdalo: la copia puedes cambiarla libremente.
+	Your own profile. Saving it raises its version.	Perfil propio. Al guardarlo sube su versión.
+	Save as My Profile	Guardar como mi perfil
+	Needed	Obligatorio rellenar
+	Not a valid value	Valor no válido
+	Needed when a warning band is set	Obligatorio cuando hay una banda de aviso
+	Needed when a warning list is set	Obligatorio cuando hay una lista de aviso
+	Some values are not valid; they are marked next to the field.	Algunos valores no son válidos; están marcados junto al campo.
+	Unknown	Desconocido
+	LUT Information	Información de la LUT
+	Input Color Space	Espacio de color de entrada
+	Output Color Space	Espacio de color de salida
+	LUT Type	Tipo de LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	La LUT espera {lut}, pero la señal del clip es {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Doble conversión log: el clip ya se decodifica desde {space}.
+	Halation	Halación
+	Dither 8-bit output	Aplicar tramado a la salida de 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduce las bandas en los degradados suaves; no afecta a la salida de 10 bits ni HDR
+	Media Index Status	Estado del índice de medios
+	Index Media	Indexar medios
+	Search Media	Buscar medios
+	Monitor Assist	Ayudas de monitor
+	Monitoring LUT	LUT de monitorización
+	False Color	Falso color
+	Zebra Stripes	Rayas de cebra
+	Gamut and Clipping Warning	Aviso de gama y recorte
+	Assist Levels…	Niveles de las ayudas…
+	SDR levels (IRE)	Niveles SDR (IRE)
+	HDR levels (cd/m²)	Niveles HDR (cd/m²)
+	False color level {n}	Nivel {n} de falso color
+	Zebra low	Cebra inferior
+	Zebra high	Cebra superior
+	The levels must ascend.	Los niveles deben ser ascendentes.
+	The monitoring LUT is no longer in the project.	La LUT de monitorización ya no está en el proyecto.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado por el kernel
+	Kernel driver	Controlador del kernel
+	Reported by the hardware, not measured.	Informado por el hardware, no medido.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Una composición Interop cifrada tiene sus subtítulos sin cifrar, porque los subtítulos Interop no se pueden cifrar (ISDCF Doc 14)

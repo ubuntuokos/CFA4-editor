@@ -661,8 +661,8 @@ class TrackMixerPanel(QWidget):
         self.sequence: dict[str, Any] | None = None
         self.side = QWidget(self)
         side = QVBoxLayout(self.side)
-        side.setContentsMargins(2, 4, 0, 0)
-        side.setSpacing(4)
+        side.setContentsMargins(scale.px(2), scale.px(4), 0, 0)
+        side.setSpacing(scale.px(4))
         self.fx_button = QToolButton(self.side)
         self.fx_button.setObjectName("mixer.showEffects")
         self.fx_button.setText("▸")
@@ -679,14 +679,14 @@ class TrackMixerPanel(QWidget):
         self.menu_button.setMenu(QMenu(self.menu_button))
         self.menu_button.menu().aboutToShow.connect(self._fill_menu)
         for b in (self.fx_button, self.menu_button):
-            b.setFixedSize(16, 20)
+            b.setFixedSize(scale.px(16), scale.px(20))
             side.addWidget(b)
         side.addStretch(1)
-        self.side.setFixedWidth(18)
+        self.side.setFixedWidth(scale.px(18))
         self.strips_box = QWidget()
         self.strips_layout = QHBoxLayout(self.strips_box)
-        self.strips_layout.setContentsMargins(0, 2, 0, 2)
-        self.strips_layout.setSpacing(2)
+        self.strips_layout.setContentsMargins(0, scale.px(2), 0, scale.px(2))
+        self.strips_layout.setSpacing(scale.px(2))
         self.strips_layout.addStretch(1)
         self.scroll = QScrollArea(self)
         self.scroll.setWidgetResizable(True)
@@ -707,7 +707,7 @@ class TrackMixerPanel(QWidget):
         self.duration_label = QLabel("", self)
         self.duration_label.setObjectName("mixer.duration")
         footer = QHBoxLayout()
-        footer.setContentsMargins(12, 2, 12, 2)
+        footer.setContentsMargins(scale.px(12), scale.px(2), scale.px(12), scale.px(2))
         footer.addWidget(self.time_label)
         footer.addStretch(1)
         self.buttons: dict[str, QToolButton] = {}
@@ -1225,8 +1225,8 @@ class ClipMixerPanel(QWidget):
         self.now = 0
         self.box = QWidget()
         self.row = QHBoxLayout(self.box)
-        self.row.setContentsMargins(6, 4, 2, 4)
-        self.row.setSpacing(2)
+        self.row.setContentsMargins(scale.px(6), scale.px(4), scale.px(2), scale.px(4))
+        self.row.setSpacing(scale.px(2))
         self.row.addStretch(1)
         self.scroll = QScrollArea(self)
         self.scroll.setObjectName("clipMixer.scroll")
@@ -1240,7 +1240,7 @@ class ClipMixerPanel(QWidget):
         layout.addWidget(self.empty)
         layout.addWidget(self.scroll, 1)
         self.strips: list[ClipStrip] = []
-        self.box.setMinimumHeight(260)
+        self.box.setMinimumHeight(scale.px(260))
 
     def set_state(self, result: Any) -> None:
         data = result if isinstance(result, dict) else {}

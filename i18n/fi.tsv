@@ -127,6 +127,7 @@
 	Continuous Bezier	Jatkuva Bezier
 	Copy Paste Includes Sequence Markers	Kopioi ja liitä sisältää sekvenssimerkit
 	Create Captions from Transcript…	Luo tekstitykset litteroinnista…
+	Create Captions from Narration	Luo tekstitykset selostuksesta
 	Create Multi-Camera Source Sequence…	Luo monikameralähdesekvenssi…
 	Create Proxies…	Luo välityskopiot…
 	Crossfade	Ristihäivytys
@@ -1090,6 +1091,8 @@
 	Color Management · {n} item	Värinhallinta · {n} kohde
 	Color Management · {n} items	Värinhallinta · {n} kohdetta
 	Media colour space (from file metadata): {detected}	Median väriavaruus (tiedoston metatiedoista): {detected}
+	Camera metadata ({source}) suggests: {space}	Kameran metatiedot ({source}) ehdottavat: {space}
+	Use suggested colour space	Käytä ehdotettua väriavaruutta
 	Override media colour space:	Ohita median väriavaruus:
 	Decode Auro-3D height channels	Pura Auro-3D-korkeuskanavat
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Pois: tiedosto toistaa omat kanavansa kuten ilman Auro-3D-dekooderia.
@@ -4352,6 +4355,8 @@ export.summary	Low	matala
 	No preview	Ei esikatselua
 	Placing…	Sijoitetaan…
 	Placed {n} pages on the timeline.	Aikajanalle sijoitettiin {n} sivua.
+	Select Entire Credits	Valitse kaikki tekijätiedot
+	Showing the credits selected on the timeline.	Näytetään aikajanalla valitut tekijätiedot.
 	Credits Page Picture	Tekijätietosivun kuva
 	Preview Credits	Esikatsele tekijätiedot
 	Credits Styles	Tekijätietojen tyylit
@@ -6512,6 +6517,7 @@ export.summary	Low	matala
 	Object	Objekti
 	Pause	Keskeytä
 	Resume	Jatka
+	This job cannot be paused.	Tätä työtä ei voi keskeyttää.
 	Skill	Taito
 	Step	Vaihe
 	Apply this edit plan?	Otetaanko tämä muokkaussuunnitelma käyttöön?
@@ -6758,3 +6764,204 @@ export.summary	Low	matala
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
 	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
 	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)
+	A file name cannot be used. Rename the file and try again.	Tiedostonimeä ei voi käyttää. Nimeä tiedosto uudelleen ja yritä uudelleen.
+	A file or folder was not accepted. See the details.	Tiedostoa tai kansiota ei hyväksytty. Katso lisätiedot.
+	A limit was exceeded or something required is missing. See the details.	Raja ylittyi tai jotakin vaadittua puuttuu. Katso lisätiedot.
+	A source file changed during the run. Nothing was written.	Lähdetiedosto muuttui ajon aikana. Mitään ei kirjoitettu.
+	Add at least one input file.	Lisää vähintään yksi syötetiedosto.
+	Audio peaks	Äänihuiput
+	Black level limit	Mustan tason raja
+	CFA4's own FFmpeg	CFA4:n oma FFmpeg
+	Canceled	Peruutettu
+	Check Installation	Tarkista asennus
+	Check the content	Sisällön tarkistus
+	Choose a work folder.	Valitse työkansio.
+	Choose an output file name.	Valitse tulostiedoston nimi.
+	Contact sheet file name	Kontaktiarkin tiedosto
+	Cut sensitivity	Leikkausherkkyys
+	Cut tolerance (s)	Leikkaustoleranssi (s)
+	Deep analysis	Lisämittaukset
+	Delivery Check	Toimitustarkistus
+	Detect Black Borders	Mustien reunojen tunnistus
+	EDL file name	EDL-tiedosto
+	Elapsed	Kulunut aika
+	Export ProRes	Vie ProRes-muodossa
+	FFmpeg license	FFmpegin lisenssi
+	FFmpeg or ffprobe was not found.	FFmpegiä tai ffprobea ei löytynyt.
+	FFmpeg version	FFmpegin versio
+	Find Scenes	Kohtausten tunnistus
+	Find beats	Tunnista iskut
+	Follow the center of motion	Seuraa liikettä
+	Frame-accurate cut	Kuvatarkka leikkaus
+	Highlight ratio	Kohokohtien osuus
+	Ink-saving colors	Mustetta säästävät värit
+	Input files:	Syötetiedostot:
+	Job Monitor	Töiden valvonta
+	Keep the edit list	Säilytä leikkauslista
+	Largest file (MB)	Suurin koko (MB)
+	List only	Vain luettelo
+	Longest duration (s)	Pisin kesto (s)
+	Longest scene (s)	Pisin kohtaus (s)
+	Loudness range (LU)	Äänenvoimakkuuden vaihteluväli (LU)
+	Margin (s)	Varaväli (s)
+	Measure only	Vain mittaus
+	Media Operations	Mediatoiminnot
+	Media inspection tool (ffprobe)	Median tarkastustyökalu (ffprobe)
+	Minimum confidence	Pienin varmuus
+	Most cuts	Leikkausten enimmäismäärä
+	Normalize Loudness	Äänenvoimakkuuden korjaus
+	Operation	Toiminto
+	Operation:	Toiminto:
+	Output file name:	Tulostiedoston nimi:
+	Platform	Alusta
+	Probe	Median tiedot
+	Python version	Pythonin versio
+	Quarterly review of the skill version	Mediatyökalujen version neljännesvuosittainen tarkistus
+	Rank by	Järjestä perusteella
+	Refused	Hylätty
+	Round to (pixels)	Pyöristä (kuvapisteisiin)
+	Run	Suorita
+	Sample rate (Hz)	Näytteenottotaajuus (Hz)
+	Sampled	Otantana
+	Samples	Näytteet
+	Seconds to examine	Skannattavat sekunnit
+	Segments (START-END, …)	Jaksot (ALKU-LOPPU, …)
+	Sheet width (pixels)	Leveys (px)
+	Shortest piece to keep (s)	Lyhin säilytettävä pätkä (s)
+	Shortest scene (s)	Lyhin kohtaus (s)
+	Shortest silence (s)	Lyhin hiljaisuus (s)
+	Shots	Otokset
+	Silence threshold (dB)	Hiljaisuuden kynnys (dB)
+	Skill folder	Mediatyökalujen kansio
+	Skill scripts	Mediatyökalujen komentosarjat
+	Skill version	Mediatyökalujen versio
+	Skip the loudness check	Ohita äänenvoimakkuuden tarkistus
+	Speech	Puhe
+	Speech aware	Puhetietoinen
+	Target duration (s)	Tavoitepituus (s)
+	Target loudness (LUFS)	Tavoiteäänenvoimakkuus (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Työkalun vastausta ei voitu lukea tai tulostiedosto puuttuu.
+	The installation has a problem.	Asennuksessa on ongelma.
+	The installation is ready.	Asennus on valmis.
+	The list of operations is not available yet.	Toimintojen luettelo ei ole vielä käytettävissä.
+	The operation did not complete.	Toiminto ei valmistunut.
+	The operation failed. The source files are unchanged.	Toiminto epäonnistui. Lähdetiedostot ovat ennallaan.
+	The operation took too long and was stopped.	Toiminto kesti liian kauan ja se pysäytettiin.
+	The operation used too much memory and was stopped.	Toiminto käytti liikaa muistia ja se pysäytettiin.
+	The operation was canceled. No output file was written.	Toiminto peruttiin. Tulostiedostoa ei kirjoitettu.
+	The operation “{op}” has no setting “{key}”.	Toiminnolla ”{op}” ei ole asetusta ”{key}”.
+	The operation “{op}” is not available.	Toiminto ”{op}” ei ole käytettävissä.
+	The request could not be read.	Pyyntöä ei voitu lukea.
+	The result did not pass the check. See the details.	Tulos ei läpäissyt tarkistusta. Katso lisätiedot.
+	The setting “{key}” of “{op}” has an invalid value.	Toiminnon ”{op}” asetuksella ”{key}” on virheellinen arvo.
+	Tiles (columns x rows)	Ruudut (sarakkeet x rivit)
+	Time map file name	Aikakartan tiedosto
+	True peak limit (dBTP)	Todellisen huipun raja (dBTP)
+	Variable frame rate guard	Vaihtuvan kuvataajuuden suojaus
+	Waiting	Odottaa
+	Work folder:	Työkansio:
+	“{value}” is not a valid number for “{name}”.	”{value}” ei ole kelvollinen luku kohteelle ”{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: pidä painike paikallaan, niin voit vetää pitämättä sitä pohjassa
+	Click Lock: click to drop, Esc to cancel	Click Lock: pudota napsauttamalla, peruuta Esc-näppäimellä
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Otosviite…
+	Shot Reference	Otosviite
+	Shot UUID (empty removes the reference):	Otoksen UUID (tyhjä kenttä poistaa viitteen):
+	Touch screen: detected	Kosketusnäyttö: havaittu
+	Touch screen: not detected	Kosketusnäyttöä ei havaittu
+	Touchpad gestures: detected	Kosketuslevyn eleet: havaittu
+	Touchpad gestures: not detected	Kosketuslevyn eleitä ei havaittu
+	Analyze the motion of this clip now; click again to stop	Analysoi tämän leikkeen liike nyt; pysäytä napsauttamalla uudelleen
+	Analyzing {done}/{total}	Analysoidaan {done}/{total}
+	Analysis stopped	Analyysi pysäytetty
+	Cached analyses: {files} ({size})	Välimuistissa olevat analyysit: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: seuraa vain kuvan siirtymää. Nopein, vähiten artefakteja.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korjaa myös kallistuksen ja zoomin ajautumisen.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korjaa kameran kääntymisen kokonaisuutena. Hyvä useimpiin käsivaraisiin kuviin.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: taivuttaa kuvaa poistaakseen myös parallaksivärinän. Hitain; vaatii pitkiä, seurattavia kuvia.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Täyttää
+	Warns	Varoittaa
+	Profile…	Profiili…
+	Look at, copy or change the limits of this profile	Katso, kopioi tai muuta tämän profiilin rajoja
+	Quality Check Profile	Laadunvalvontaprofiili
+	Mandatory	Pakollinen
+	Optional	Valinnainen
+	Ignore	Ohita
+	Forbid	Kiellä
+	Require	Vaadi
+	Warn	Varoita
+	Name (id)	Nimi (tunnus)
+	Human review	Ihmisen tarkastus
+	Containers allowed	Sallitut säiliöt
+	Video codecs	Videokoodekit
+	Bit depth	Bittisyvyys
+	Chroma subsampling	Värin alinäytteistys (chroma)
+	Alpha channel	Alfakanava
+	Audio codecs	Äänikoodekit
+	True peak at most (dBTP)	Todellinen huippu enintään (dBTP)
+	Programme loudness (LUFS)	Ohjelman äänekkyys (LUFS)
+	A file with decode errors always fails.	Tiedosto, jossa on dekoodausvirheitä, ei koskaan läpäise.
+	Frame count may differ by	Kuvien määrä saa poiketa enintään
+	Duration may differ by (ms)	Kesto saa poiketa enintään (ms)
+	Audio and picture end apart by (ms)	Äänen ja kuvan loppu saavat poiketa enintään (ms)
+	Streams the plan does not expect	Virrat, joita suunnitelma ei odota
+	Discard Changes	Hylkää muutokset
+	Saved.	Tallennettu.
+	Web delivery	Verkkojulkaisu
+	Broadcast (EBU R 128)	Lähetys (EBU R 128)
+	Archive: FFV1 in Matroska	Arkisto: FFV1 Matroskassa
+	Archive: ProRes in QuickTime	Arkisto: ProRes QuickTimessa
+	Mezzanine	Välimuoto (mezzanine)
+	Blank (basic checks only)	Tyhjä (vain perustarkistukset)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Suoratoiston ja latauksen tiedostot: äänekkyys, huiput, kuva ja puhdas dekoodaus.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Lähetysluovutus EBU R 128:n mukaan: -23 LUFS, todellinen huippu, kuvatarkka pituus.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Häviötön arkisto: FFV1 Matroskassa, vähintään 10 bittiä, PCM-ääni vähintään 24 bittiä.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arkisto tai master: ProRes 422 HQ tai 4444 QuickTimessa, PCM-ääni.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Työkopio vaiheiden välillä: ProRes tai DNxHR, PCM-ääni, ihmisen tarkastus ei ole pakollinen.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Vain avaa, dekoodaa ja laskee kuvat: lähtökohta omille rajoillesi.
+	from	alkaen
+	to	asti
+	Built-in	Sisäänrakennettu
+	Requirement	Vaatimus
+	Passes from	Täyttää alkaen
+	Passes to	Täyttää asti
+	Warns outside	Varoittaa ulkopuolella
+	Container and video	Säiliö ja video
+	Checks	Tarkistukset
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Tämä on sisäänrakennettu profiili. Anna sille oma nimi ja tallenna se: kopiota voit muokata vapaasti.
+	Your own profile. Saving it raises its version.	Oma profiili. Tallennus nostaa sen versiota.
+	Save as My Profile	Tallenna omaksi profiiliksi
+	Needed	Pakko täyttää
+	Not a valid value	Virheellinen arvo
+	Needed when a warning band is set	Pakollinen, kun varoitusalue on asetettu
+	Needed when a warning list is set	Pakollinen, kun varoitusluettelo on asetettu
+	Some values are not valid; they are marked next to the field.	Jotkin arvot ovat virheellisiä; ne on merkitty kentän viereen.
+	Unknown	Tuntematon
+	LUT Information	LUT-tiedot
+	Input Color Space	Tulon väriavaruus
+	Output Color Space	Lähdön väriavaruus
+	LUT Type	LUT-tyyppi
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.
+	Halation	Halaatio
+	Dither 8-bit output	Sekoita 8-bittinen tuloste (dither)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähentää raidoittumista tasaisissa liukuväreissä; ei vaikuta 10-bittiseen eikä HDR-tulosteeseen
+	Monitor Assist	Näytön apunäkymät
+	Monitoring LUT	Monitorointi-LUT
+	False Color	Väärävärit
+	Zebra Stripes	Seeprakuvio
+	Gamut and Clipping Warning	Väriavaruus- ja leikkautumisvaroitus
+	Assist Levels…	Apunäkymien tasot…
+	SDR levels (IRE)	SDR-tasot (IRE)
+	HDR levels (cd/m²)	HDR-tasot (cd/m²)
+	False color level {n}	Väärävärin taso {n}
+	Zebra low	Alaseepra
+	Zebra high	Yläseepra
+	The levels must ascend.	Tasojen on oltava nousevassa järjestyksessä.
+	The monitoring LUT is no longer in the project.	Monitorointi-LUT ei ole enää projektissa.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Ytimen havaitsema
+	Kernel driver	Ytimen ajuri
+	Reported by the hardware, not measured.	Laitteiston ilmoittama, ei mitattu.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Salatun Interop-kompositio sisältää tekstitykset salaamattomina, koska Interop-tekstityksiä ei voi salata (ISDCF Doc 14)

@@ -42,6 +42,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 # command -> (title, automation prefix)
 DIALOGS: dict[str, tuple[str, str]] = {
@@ -128,7 +129,7 @@ class ClipDialog(QDialog):
         title, self.pre, ok_text = self.meta()
         self.setObjectName(self.pre)
         self.setWindowTitle(tr(title))
-        self.setMinimumWidth(360)
+        self.setMinimumWidth(scale.px(360))
         params = state.get("params")
         info = state.get("info")
         self.params: dict[str, Any] = copy.deepcopy(params) if isinstance(params, dict) else {}

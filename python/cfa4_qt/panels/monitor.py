@@ -71,6 +71,7 @@ from ..audio_mapping import layout, spread
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks
+from . import assist
 from .guides import AddGuideDialog, GuideLayer, ManageGuidesDialog, SaveGuidesDialog
 from .monitor_view import (
     CHANNELS,
@@ -342,6 +343,7 @@ class _FrameViewBase:
         self.view_name = name
         self.mv = mv or MonitorView()
         self.image: QImage | None = None  # as the engine rendered it
+        self.assist_info: dict[str, Any] | None = None  # the frame's assist views (false-color legend)
         self.shown: QImage | None = None  # in the display mode
         self.full = (0, 0)  # the frame's own size (pixels)
         self.par = 1.0
@@ -355,7 +357,7 @@ class _FrameViewBase:
         self._guide_cursor = False
         self.setMouseTracking(True)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        self.setMinimumSize(160, 90)
+        self.setMinimumSize(scale.px(160), scale.px(90))
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
 
     def set_image(self, image: QImage | None, message: str = "", full: tuple[int, int] | None = None, par: float | None = None) -> None:
@@ -586,6 +588,8 @@ class _FrameViewBase:
                 p.drawLine(QPointF(c.x() - 8, c.y()), QPointF(c.x() + 8, c.y()))
                 p.drawLine(QPointF(c.x(), c.y() - 8), QPointF(c.x(), c.y() + 8))
             self._paint_social_zone(p, pic)
+            if self.assist_info is not None:
+                assist.paint_legend(p, QRectF(self.rect()), self.assist_info)
             if self.mv.display != "composite":
                 label = tr(dict(DISPLAYS).get(self.mv.display, ""))
                 p.setPen(QColor(CP.DIM_GREY))
@@ -693,7 +697,7 @@ class TimecodeField(QLineEdit):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__("00:00:00:00", parent)
         self.setObjectName(f"{name}.timecode")
-        self.setFixedWidth(110)
+        self.setFixedWidth(scale.px(110))
         self.setFrame(False)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)  # never the window's first focus
         self._restyle()
@@ -769,6 +773,7 @@ class Monitor(QWidget):
         self._frame_busy = False
         self._frame_wanted: int | None = None
         self._shown: tuple[Any, ...] | None = None
+        self._lut_lost = False  # the missing monitoring LUT was reported
         # Settings ▸ Playback ▸ Draft decoding, read when playback starts
         self.draft_decode = False
         # Preferences ▸ Audio Hardware ▸ Headphone monitor: the `audio.render` monitor field, or None for speakers
@@ -813,8 +818,8 @@ class Monitor(QWidget):
 
         controls = QHBoxLayout()
         self.controls = controls
-        controls.setContentsMargins(10, 2, 10, 0)
-        controls.setSpacing(6)
+        controls.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), 0)
+        controls.setSpacing(scale.px(6))
         controls.addWidget(self.timecode)
         controls.addWidget(self.zoom_button)
         controls.addStretch(1)
@@ -830,7 +835,7 @@ class Monitor(QWidget):
         self.buttons = self.transport.buttons
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(scale.px(2))
         layout.addWidget(self.view, 1)
         layout.addLayout(controls)
         layout.addWidget(self.scrub)
@@ -1089,6 +1094,15 @@ class Monitor(QWidget):
             a.setChecked(self.mv.display == key)
             a.triggered.connect(lambda _c=False, k=key: self.set_view(display=k))
 
+        if self.target == "program":
+            assist.build_menu(
+                m.addMenu(tr("Monitor Assist")),
+                f"{self.target}.settings.assist",
+                self.engine,
+                lambda: self.mv.assist,
+                lambda a: self.set_view(assist=a),
+            )
+            m.addSeparator()
         display("composite", "Composite Video", m)
         channels = m.addMenu(tr("RGBA Channels"))
         for key, label in DISPLAYS[1:]:
@@ -1254,7 +1268,9 @@ class Monitor(QWidget):
         width, height = self.view.wanted_size()
         scale = self.mv.scale(self.playing)
         draft = self.draft_frames(scale)
-        key = (t, self.revision, width, height, scale, self.mv.display, self.content_key(), draft, self.grid_on())
+        assist_on = self.target == "program" and self.mv.display == "composite" and assist.is_active(self.mv.assist)
+        views = json.dumps(self.mv.assist, sort_keys=True) if assist_on else ""
+        key = (t, self.revision, width, height, scale, self.mv.display, self.content_key(), draft, views, self.grid_on())
         self._frame_wanted = None
         if key == self._shown:
             return
@@ -1266,6 +1282,8 @@ class Monitor(QWidget):
             params["alpha"] = True  # the frame's own alpha, not the opaque monitor picture
         if draft:
             params["draft"] = True
+        if assist_on:
+            params["assist"] = self.mv.assist
         if self.engine.frames.enabled:
             # through shared memory, one ring per monitor: no copy per frame (qt-parity 5.5)
             params["shm"] = self.target
@@ -1335,6 +1353,12 @@ class Monitor(QWidget):
             offline = result.get("offline") or []
             full = (int(result.get("fullW") or 0), int(result.get("fullH") or 0))
             par = result.get("pixelAspect")
+            info = result.get("assist")
+            self.view.assist_info = info if isinstance(info, dict) else None
+            lost = self.view.assist_info is not None and self.view.assist_info.get("lutMissing") is True
+            if lost and not self._lut_lost:
+                self.message.emit(tr("The monitoring LUT is no longer in the project."))
+            self._lut_lost = lost
             self.view.set_image(image, tr("Media offline") if offline else "", full, float(par) if isinstance(par, (int, float)) else None)
             self._shown = key
             if self.playing and self._shows(self.playhead):
@@ -1807,7 +1831,7 @@ class ProgramMonitor(Monitor):
         lay.removeWidget(self.view)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(4)
+        row.setSpacing(scale.px(4))
         row.addWidget(self.grid, 1)
         # Comparison View: the reference frame left of the current one, with its bar (egui's
         # compare_bar: the reference timecode, previous / next frame, Set to the playhead)
@@ -1815,12 +1839,12 @@ class ProgramMonitor(Monitor):
         self.compare_box.setObjectName("program.compare")
         cb = QVBoxLayout(self.compare_box)
         cb.setContentsMargins(0, 0, 0, 0)
-        cb.setSpacing(2)
+        cb.setSpacing(scale.px(2))
         self.ref_view = FrameView("program.compare", MonitorView(), self.compare_box)
         self.ref_view.setObjectName("program.compare.reference")
         cb.addWidget(self.ref_view, 1)
         bar = QHBoxLayout()
-        bar.setContentsMargins(4, 0, 4, 0)
+        bar.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.compare_label = QLabel("", self.compare_box)
         self.compare_label.setObjectName("program.compare.label")
         bar.addWidget(self.compare_label)
@@ -2298,7 +2322,7 @@ class SourceDragButton(QToolButton):
         self.setAutoRaise(True)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
-        self.setFixedSize(30 if video and audio else 22, 22)
+        self.setFixedSize(scale.px(30) if video and audio else scale.px(22), scale.px(22))
         self._press: QPointF | None = None
 
     def paintEvent(self, e: QPaintEvent) -> None:
@@ -2342,7 +2366,7 @@ class WaveformView(QWidget):
         super().__init__(monitor)
         self.monitor = monitor
         self.setObjectName("source.waveform")
-        self.setMinimumHeight(40)
+        self.setMinimumHeight(scale.px(40))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._press: QPointF | None = None
 

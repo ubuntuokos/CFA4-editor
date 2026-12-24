@@ -54,7 +54,7 @@ pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
 pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tracker};
 pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
-pub use narration::{Narration, VocalPitch};
+pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
 pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
@@ -605,6 +605,10 @@ pub struct Marker {
     pub comment: String,
     pub kind: MarkerKind,
     pub color: Label,
+    /// The production shot the marker stands for: the UUID of a BacklotHub shot, only a reference
+    /// (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-2). The engine checks the format. Schema v23.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -1536,6 +1540,15 @@ pub struct ProjectLut {
     pub format: String,
     /// The file's text.
     pub text: std::sync::Arc<str>,
+    /// Colour space the LUT expects (a `cfa4_color::ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_space: Option<String>,
+    /// Colour space the LUT produces (a `ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_space: Option<String>,
+    /// `technical` or `creative`, when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 impl Default for Project {

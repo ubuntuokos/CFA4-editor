@@ -127,6 +127,7 @@
 	Continuous Bezier	უწყვეტი ბეზიე
 	Copy Paste Includes Sequence Markers	კოპირება-ჩასმა მოიცავს მიმდევრობის მარკერებს
 	Create Captions from Transcript…	სუბტიტრების შექმნა ტრანსკრიპტიდან…
+	Create Captions from Narration	სუბტიტრების შექმნა გახმოვანებიდან
 	Create Multi-Camera Source Sequence…	მრავალკამერიანი წყარო მიმდევრობის შექმნა…
 	Create Proxies…	პროქსების შექმნა…
 	Crossfade	ჯვარედინი მილევა
@@ -1084,6 +1085,8 @@
 	Color Management · {n} item	ფერების მართვა · {n} ელემენტი
 	Color Management · {n} items	ფერების მართვა · {n} ელემენტი
 	Media colour space (from file metadata): {detected}	მედიის ფერთა სივრცე (ფაილის მეტამონაცემებიდან): {detected}
+	Camera metadata ({source}) suggests: {space}	კამერის მეტამონაცემები ({source}) გთავაზობთ: {space}
+	Use suggested colour space	შემოთავაზებული ფერთა სივრცის გამოყენება
 	Override media colour space:	მედიის ფერთა სივრცის ჩანაცვლება:
 	Decode Auro-3D height channels	Auro-3D სიმაღლის არხების დეკოდირება
 	Off: the file plays its own channels, as without an Auro-3D decoder.	გამორთული: ფაილი თავის არხებს უკრავს, როგორც Auro-3D დეკოდერის გარეშე.
@@ -4353,6 +4356,8 @@ export.summary	Low	დაბალი
 	No preview	წინასწარი ნახვა არ არის
 	Placing…	თავსდება…
 	Placed {n} pages on the timeline.	დროის ხაზზე განთავსდა გვერდები: {n}.
+	Select Entire Credits	მთლიანი ტიტრების მონიშვნა
+	Showing the credits selected on the timeline.	ნაჩვენებია დროის ხაზზე არჩეული ტიტრები.
 	Credits Page Picture	ტიტრების გვერდის სურათი
 	Preview Credits	ტიტრების წინასწარი ნახვა
 	Credits Styles	ტიტრების სტილები
@@ -6513,6 +6518,7 @@ export.summary	Low	დაბალი
 	Object	ობიექტი
 	Pause	პაუზა
 	Resume	გაგრძელება
+	This job cannot be paused.	ამ დავალების პაუზაზე დაყენება შეუძლებელია.
 	Skill	უნარი
 	Step	ნაბიჯი
 	Apply this edit plan?	გამოვიყენოთ ეს რედაქტირების გეგმა?
@@ -6759,3 +6765,204 @@ export.summary	Low	დაბალი
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	შემოწმების შენიშვნები არ არის. შენიშვნა ეკუთვნის შესვლისა და გასვლის წერტილებს შორის დიაპაზონს ან დაკვრის თავთან მდებარე კადრს.
 	Review notes are not saved with the project.	შემოწმების შენიშვნები პროექტთან ერთად არ ინახება.
 	{note} (changed since the note was made)	{note} (შეიცვალა შენიშვნის შექმნის შემდეგ)
+	A file name cannot be used. Rename the file and try again.	ფაილის სახელის გამოყენება შეუძლებელია. გადაარქვით ფაილს სახელი და სცადეთ ხელახლა.
+	A file or folder was not accepted. See the details.	ფაილი ან საქაღალდე არ იქნა მიღებული. იხილეთ დეტალები.
+	A limit was exceeded or something required is missing. See the details.	ლიმიტი გადაჭარბებულია ან აკლია რაღაც აუცილებელი. იხილეთ დეტალები.
+	A source file changed during the run. Nothing was written.	წყარო ფაილი შესრულებისას შეიცვალა. არაფერი ჩაწერილა.
+	Add at least one input file.	დაამატეთ მინიმუმ ერთი შესატანი ფაილი.
+	Audio peaks	აუდიოს პიკები
+	Black level limit	შავის დონის ზღვარი
+	CFA4's own FFmpeg	CFA4-ის საკუთარი FFmpeg
+	Canceled	გაუქმებულია
+	Check Installation	ინსტალაციის შემოწმება
+	Check the content	შიგთავსის შემოწმება
+	Choose a work folder.	აირჩიეთ სამუშაო საქაღალდე.
+	Choose an output file name.	აირჩიეთ გამოსატანი ფაილის სახელი.
+	Contact sheet file name	კონტაქტური ფურცლის ფაილი
+	Cut sensitivity	ჭრის მგრძნობელობა
+	Cut tolerance (s)	ჭრის ტოლერანტობა (წმ)
+	Deep analysis	დამატებითი გაზომვები
+	Delivery Check	ჩაბარების შემოწმება
+	Detect Black Borders	შავი კიდეების აღმოჩენა
+	EDL file name	EDL ფაილი
+	Elapsed	გასული დრო
+	Export ProRes	ექსპორტი ProRes-ად
+	FFmpeg license	FFmpeg-ის ლიცენზია
+	FFmpeg or ffprobe was not found.	FFmpeg ან ffprobe ვერ მოიძებნა.
+	FFmpeg version	FFmpeg-ის ვერსია
+	Find Scenes	სცენების აღმოჩენა
+	Find beats	რიტმის დარტყმების აღმოჩენა
+	Follow the center of motion	მოძრაობის მიდევნება
+	Frame-accurate cut	კადრის სიზუსტით ჭრა
+	Highlight ratio	მნიშვნელოვანი მომენტების წილი
+	Ink-saving colors	მელანდამზოგავი ფერები
+	Input files:	შესატანი ფაილები:
+	Job Monitor	დავალებების მონიტორი
+	Keep the edit list	მონტაჟის სიის შენარჩუნება
+	Largest file (MB)	უდიდესი ზომა (MB)
+	List only	მხოლოდ სია
+	Longest duration (s)	უდიდესი ხანგრძლივობა (წმ)
+	Longest scene (s)	უგრძესი სცენა (წმ)
+	Loudness range (LU)	სიმძლავრის დიაპაზონი (LU)
+	Margin (s)	მარაგი (წმ)
+	Measure only	მხოლოდ გაზომვა
+	Media Operations	მედიის ოპერაციები
+	Media inspection tool (ffprobe)	მედიის შემოწმების ხელსაწყო (ffprobe)
+	Minimum confidence	მინიმალური სანდოობა
+	Most cuts	ჭრების უდიდესი რაოდენობა
+	Normalize Loudness	ხმის სიმძლავრის კორექცია
+	Operation	ოპერაცია
+	Operation:	ოპერაცია:
+	Output file name:	გამოსატანი ფაილის სახელი:
+	Platform	პლატფორმა
+	Probe	მედიის ინფორმაცია
+	Python version	Python-ის ვერსია
+	Quarterly review of the skill version	მედიახელსაწყოების ვერსიის კვარტალური გადასინჯვა
+	Rank by	დალაგება
+	Refused	უარყოფილია
+	Round to (pixels)	დამრგვალება (პიქსელებში)
+	Run	გაშვება
+	Sample rate (Hz)	დისკრეტიზაციის სიხშირე (Hz)
+	Sampled	შერჩევით
+	Samples	ნიმუშები
+	Seconds to examine	სკანირების წამები
+	Segments (START-END, …)	სეგმენტები (დასაწყისი-დასასრული, …)
+	Sheet width (pixels)	სიგანე (px)
+	Shortest piece to keep (s)	შესანარჩუნებელი უმოკლესი მონაკვეთი (წმ)
+	Shortest scene (s)	უმოკლესი სცენა (წმ)
+	Shortest silence (s)	უმოკლესი სიჩუმე (წმ)
+	Shots	კადრები
+	Silence threshold (dB)	სიჩუმის ზღვარი (dB)
+	Skill folder	მედიახელსაწყოების საქაღალდე
+	Skill scripts	მედიახელსაწყოების სკრიპტები
+	Skill version	მედიახელსაწყოების ვერსია
+	Skip the loudness check	სიმძლავრის შემოწმების გამოტოვება
+	Speech	მეტყველება
+	Speech aware	მეტყველების გათვალისწინებით
+	Target duration (s)	სამიზნე სიგრძე (წმ)
+	Target loudness (LUFS)	სამიზნე სიმძლავრე (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	ხელსაწყოს პასუხის წაკითხვა ვერ მოხერხდა, ან გამოსატანი ფაილი აკლია.
+	The installation has a problem.	ინსტალაციას პრობლემა აქვს.
+	The installation is ready.	ინსტალაცია მზადაა.
+	The list of operations is not available yet.	ოპერაციების სია ჯერ არ არის ხელმისაწვდომი.
+	The operation did not complete.	ოპერაცია არ დასრულებულა.
+	The operation failed. The source files are unchanged.	ოპერაცია ვერ შესრულდა. წყარო ფაილები უცვლელია.
+	The operation took too long and was stopped.	ოპერაცია ძალიან დიდხანს გაგრძელდა და გაჩერდა.
+	The operation used too much memory and was stopped.	ოპერაციამ ძალიან ბევრი მეხსიერება გამოიყენა და გაჩერდა.
+	The operation was canceled. No output file was written.	ოპერაცია გაუქმდა. გამოსატანი ფაილი არ ჩაწერილა.
+	The operation “{op}” has no setting “{key}”.	ოპერაციას „{op}“ არ აქვს პარამეტრი „{key}“.
+	The operation “{op}” is not available.	ოპერაცია „{op}“ მიუწვდომელია.
+	The request could not be read.	მოთხოვნის წაკითხვა ვერ მოხერხდა.
+	The result did not pass the check. See the details.	შედეგმა შემოწმება ვერ გაიარა. იხილეთ დეტალები.
+	The setting “{key}” of “{op}” has an invalid value.	ოპერაციის „{op}“ პარამეტრის „{key}“ მნიშვნელობა არასწორია.
+	Tiles (columns x rows)	ფილები (სვეტები x მწკრივები)
+	Time map file name	დროის რუკის ფაილი
+	True peak limit (dBTP)	ჭეშმარიტი პიკის ზღვარი (dBTP)
+	Variable frame rate guard	ცვლადი კადრების სიხშირის დაცვა
+	Waiting	ელოდება
+	Work folder:	სამუშაო საქაღალდე:
+	“{value}” is not a valid number for “{name}”.	„{value}“ არ არის სწორი რიცხვი პარამეტრისთვის „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: გეჭიროთ ღილაკი უძრავად, რომ დაჭერის გარეშე გადაათრიოთ
+	Click Lock: click to drop, Esc to cancel	Click Lock: დააწკაპეთ ჩასაგდებად, Esc გასაუქმებლად
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	კადრის მითითება…
+	Shot Reference	კადრის მითითება
+	Shot UUID (empty removes the reference):	კადრის UUID (ცარიელი შლის მითითებას):
+	Touch screen: detected	სენსორული ეკრანი: აღმოჩენილია
+	Touch screen: not detected	სენსორული ეკრანი: ვერ მოიძებნა
+	Touchpad gestures: detected	ტაჩპადის ჟესტები: აღმოჩენილია
+	Touchpad gestures: not detected	ტაჩპადის ჟესტები: ვერ მოიძებნა
+	Analyze the motion of this clip now; click again to stop	ამ კლიპის მოძრაობის ანალიზი ახლა; გასაჩერებლად კვლავ დააწკაპუნეთ
+	Analyzing {done}/{total}	ანალიზი {done}/{total}
+	Analysis stopped	ანალიზი შეჩერდა
+	Cached analyses: {files} ({size})	ქეშირებული ანალიზები: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: მხოლოდ გამოსახულების გადაადგილებას მიჰყვება. ყველაზე სწრაფია, ნაკლები არტეფაქტით.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: ასწორებს დახრასაც და ზუმის დრეიფსაც.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: ასწორებს კამერის მობრუნებას მთლიანად. კარგია ხელით გადაღებული კადრების უმრავლესობისთვის.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ხრის გამოსახულებას პარალაქსის ცახცახის მოსაშორებლადაც. ყველაზე ნელია; გრძელი, თვალმოსადევნებელი კადრები სჭირდება.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	აკმაყოფილებს
+	Warns	აფრთხილებს
+	Profile…	პროფილი…
+	Look at, copy or change the limits of this profile	ნახეთ, დააკოპირეთ ან შეცვალეთ ამ პროფილის ზღვრები
+	Quality Check Profile	ხარისხის შემოწმების პროფილი
+	Mandatory	სავალდებულო
+	Optional	არასავალდებულო
+	Ignore	იგნორირება
+	Forbid	აკრძალვა
+	Require	მოთხოვნა
+	Warn	გაფრთხილება
+	Name (id)	სახელი (id)
+	Human review	ადამიანის მიერ შემოწმება
+	Containers allowed	დაშვებული კონტეინერები
+	Video codecs	ვიდეოკოდეკები
+	Bit depth	ბიტური სიღრმე
+	Chroma subsampling	ფერის ქვედისკრეტიზაცია (chroma)
+	Alpha channel	ალფა არხი
+	Audio codecs	აუდიოკოდეკები
+	True peak at most (dBTP)	ჭეშმარიტი პიკი მაქსიმუმ (dBTP)
+	Programme loudness (LUFS)	პროგრამის სიმძლავრე (LUFS)
+	A file with decode errors always fails.	დეკოდირების შეცდომების მქონე ფაილი ყოველთვის ვერ გადის.
+	Frame count may differ by	კადრების რაოდენობა შეიძლება განსხვავდებოდეს მაქსიმუმ
+	Duration may differ by (ms)	ხანგრძლივობა შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Audio and picture end apart by (ms)	ხმისა და სურათის დასასრული შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Streams the plan does not expect	ნაკადები, რომლებსაც გეგმა არ ელოდება
+	Discard Changes	ცვლილებების გაუქმება
+	Saved.	შენახულია.
+	Web delivery	ვებ-მიწოდება
+	Broadcast (EBU R 128)	მაუწყებლობა (EBU R 128)
+	Archive: FFV1 in Matroska	არქივი: FFV1 Matroska-ში
+	Archive: ProRes in QuickTime	არქივი: ProRes QuickTime-ში
+	Mezzanine	შუალედური (mezzanine)
+	Blank (basic checks only)	ცარიელი (მხოლოდ ძირითადი შემოწმებები)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	ფაილები სტრიმინგისა და ჩამოტვირთვისთვის: სიმძლავრე, პიკები, სურათი და სუფთა დეკოდირება.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	მაუწყებლობისთვის გადაცემა EBU R 128-ის მიხედვით: -23 LUFS, ჭეშმარიტი პიკი, კადრამდე ზუსტი სიგრძე.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	დანაკარგების გარეშე არქივი: FFV1 Matroska-ში, მინიმუმ 10 ბიტი, PCM ხმა მინიმუმ 24 ბიტით.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	არქივი ან მასტერი: ProRes 422 HQ ან 4444 QuickTime-ში, PCM ხმა.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	სამუშაო ასლი ეტაპებს შორის: ProRes ან DNxHR, PCM ხმა, ადამიანის მიერ შემოწმება არასავალდებულოა.
+	Only opens, decodes and counts frames: a starting point for your own limits.	მხოლოდ ხსნის, აკოდირებს და ითვლის კადრებს: საწყისი წერტილი თქვენი საკუთარი ზღვრებისთვის.
+	from	დან
+	to	მდე
+	Built-in	ჩაშენებული
+	Requirement	მოთხოვნა
+	Passes from	აკმაყოფილებს დან
+	Passes to	აკმაყოფილებს მდე
+	Warns outside	აფრთხილებს ამის გარეთ
+	Container and video	კონტეინერი და ვიდეო
+	Checks	შემოწმებები
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	ეს ჩაშენებული პროფილია. მიანიჭეთ საკუთარი სახელი და შეინახეთ: ასლის შეცვლა თავისუფლად შეგიძლიათ.
+	Your own profile. Saving it raises its version.	თქვენი საკუთარი პროფილი. შენახვა აზრდის მის ვერსიას.
+	Save as My Profile	შენახვა ჩემს პროფილად
+	Needed	სავალდებულოა შევსება
+	Not a valid value	არასწორი მნიშვნელობა
+	Needed when a warning band is set	სავალდებულოა, როცა გაფრთხილების ზოლია მითითებული
+	Needed when a warning list is set	სავალდებულოა, როცა გაფრთხილების სიაა მითითებული
+	Some values are not valid; they are marked next to the field.	ზოგიერთი მნიშვნელობა არასწორია; ისინი ველის გვერდითაა მონიშნული.
+	Unknown	უცნობი
+	LUT Information	LUT-ის ინფორმაცია
+	Input Color Space	შესავალი ფერთა სივრცე
+	Output Color Space	გამომავალი ფერთა სივრცე
+	LUT Type	LUT-ის ტიპი
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.
+	Halation	ჰალაცია
+	Dither 8-bit output	8-ბიტიანი გამოტანის დიზერინგი
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	ამცირებს ზოლებს მდორე გრადიენტებში; 10-ბიტიან და HDR გამოტანაზე არ მოქმედებს
+	Monitor Assist	მონიტორის დამხმარეები
+	Monitoring LUT	მონიტორინგის LUT
+	False Color	ცრუ ფერები
+	Zebra Stripes	ზებრა ზოლები
+	Gamut and Clipping Warning	გამისა და ჩამოჭრის გაფრთხილება
+	Assist Levels…	დამხმარეების დონეები…
+	SDR levels (IRE)	SDR დონეები (IRE)
+	HDR levels (cd/m²)	HDR დონეები (cd/m²)
+	False color level {n}	ცრუ ფერის დონე {n}
+	Zebra low	ქვედა ზებრა
+	Zebra high	ზედა ზებრა
+	The levels must ascend.	დონეები ზრდადი უნდა იყოს.
+	The monitoring LUT is no longer in the project.	მონიტორინგის LUT აღარ არის პროექტში.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
+	Kernel driver	ბირთვის დრაივერი
+	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)

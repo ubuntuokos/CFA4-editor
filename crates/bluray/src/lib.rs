@@ -4,7 +4,9 @@
 //!
 //! [`author`] scans the clip (PAT / PMT, the presentation times of the video, the random access
 //! points: source packet number and PTS) and builds the four files; [`write_disc`] writes the
-//! `BDMV` folder: `STREAM/00000.m2ts`, the files above and their `BACKUP` copies.
+//! `BDMV` folder: `STREAM/00000.m2ts`, the files above and their `BACKUP` copies. Subtitle
+//! streams (B3) are PGS streams on PIDs 0x1200…: [`pgs::encode`] makes their segments, the muxer
+//! writes them, and the spec's `subtitles` list puts them into the playlist and the clip info.
 //!
 //! The field layouts (header addresses, sections, the entry point map's coarse / fine split, the
 //! stream tables) follow lw/BluRay by Luca Wehrstedt (GPL-3.0-or-later, a reader; see
@@ -18,6 +20,7 @@ mod bits;
 mod clpi;
 mod index;
 mod mpls;
+pub mod pgs;
 pub mod profile;
 mod protection;
 mod scan;
@@ -34,6 +37,8 @@ pub const ALIGNED_UNIT: usize = 32 * SOURCE_PACKET;
 pub const VIDEO_PID: u16 = 0x1011;
 /// PID of the first primary audio stream of a BD-ROM clip.
 pub const AUDIO_PID: u16 = 0x1100;
+/// PID of the first presentation graphics (subtitle) stream of a BD-ROM clip.
+pub const GRAPHICS_PID: u16 = 0x1200;
 /// PID of the program map table.
 pub const PMT_PID: u16 = 0x0100;
 /// Most chapter marks of a playlist.
@@ -149,12 +154,21 @@ pub struct AudioSpec {
     pub language: [u8; 3],
 }
 
+/// A presentation graphics (PGS) subtitle stream (stream coding type 0x90).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SubtitleSpec {
+    /// ISO 639-2 code, three lower-case letters.
+    pub language: [u8; 3],
+}
+
 /// What the clip holds and where its chapters are.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BdSpec {
     pub video: VideoSpec,
     /// In the order of the clip's audio PIDs (0x1100, 0x1101…).
     pub audio: Vec<AudioSpec>,
+    /// In the order of the clip's presentation graphics PIDs (0x1200, 0x1201…).
+    pub subtitles: Vec<SubtitleSpec>,
     /// Chapter starts as 90 kHz offsets from the first picture; the first chapter starts at 0
     /// whether listed or not.
     pub chapters: Vec<i64>,

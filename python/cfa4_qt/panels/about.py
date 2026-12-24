@@ -33,6 +33,7 @@ from .. import theme
 from ..branding import logo_pixmap
 from ..i18n import fmt, tr
 from .home import GITHUB, ISSUES
+from ..design import scale
 
 LIST_HEIGHT = 360  # egui's LIST_HEIGHT: the window stays on screen
 
@@ -119,7 +120,7 @@ class AboutDialog(QDialog):
         self.table = False
 
         tabs = QHBoxLayout()
-        tabs.setSpacing(2)
+        tabs.setSpacing(scale.px(2))
         self.tab_group = QButtonGroup(self)
         self.stack = QStackedWidget(self)
         self.tabs: dict[str, QToolButton] = {}
@@ -176,7 +177,7 @@ class AboutDialog(QDialog):
             b = QPushButton(label, page)
             b.setObjectName(f"about.{lid}")
             b.setToolTip(url)
-            b.setMinimumHeight(36 if primary else 28)
+            b.setMinimumHeight(scale.px(36) if primary else scale.px(28))
             b.setFlat(not primary)
             b.setDefault(primary)
             b.clicked.connect(lambda _c=False, u=url: self.open_url(u))
@@ -188,13 +189,13 @@ class AboutDialog(QDialog):
         lic.setStyleSheet(f"color: {theme.current().text_dim};")
         lay.addWidget(lic)
         lay.addStretch(1)
-        page.setMinimumWidth(380)
+        page.setMinimumWidth(scale.px(380))
         return page
 
     # ----- Contributors -----
     def _contributors_page(self) -> QWidget:
         page = QWidget(self)
-        page.setMinimumWidth(680)
+        page.setMinimumWidth(scale.px(680))
         bar = FlowLayout(spacing=6)
         bar.addWidget(QLabel(tr("Show"), page))
         self.name_buttons: dict[str, QToolButton] = {}
@@ -286,8 +287,8 @@ class AboutDialog(QDialog):
             lay.addStretch(1)
         elif self.table:
             grid = QGridLayout(body)
-            grid.setHorizontalSpacing(12)
-            grid.setVerticalSpacing(2)
+            grid.setHorizontalSpacing(scale.px(12))
+            grid.setVerticalSpacing(scale.px(2))
             for i, (key, label, header) in enumerate(cr.SORT_KEYS):
                 arrow = (" ▲" if self.ascending else " ▼") if key == self.key else ""
                 b = QToolButton(body)
@@ -331,7 +332,7 @@ class AboutDialog(QDialog):
     # ----- Models -----
     def _models_page(self) -> QWidget:
         page = QWidget(self)
-        page.setMinimumWidth(680)
+        page.setMinimumWidth(scale.px(680))
         lay = QVBoxLayout(page)
         models = self.credits.models
         if not models:
@@ -341,7 +342,7 @@ class AboutDialog(QDialog):
         body = QWidget()
         body.setObjectName("about.models")
         grid = QGridLayout(body)
-        grid.setHorizontalSpacing(12)
+        grid.setHorizontalSpacing(scale.px(12))
         for col, h in enumerate((tr("Company"), tr("Model"), tr("Version"), tr("Commits"), tr("% of all commits"), tr("Lines +/−"))):
             label = QLabel(h, body)
             f = label.font()

@@ -159,7 +159,10 @@ pub(crate) fn num(v: f64) -> String {
 }
 
 pub(crate) fn parse(text: &str) -> Result<roxmltree::Document<'_>, String> {
-    parse_limited(text, u32::MAX)
+    // A node ceiling keeps a large document from multiplying parse work with the file's size.
+    // Real interchange documents are far below it.
+    const MAX_NODES: u32 = 1_000_000;
+    parse_limited(text, MAX_NODES)
 }
 
 /// [`parse`] with a cap on the number of nodes (documents that come from the user's disk and can be

@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .creative_model_card import ModelRecommendCard
+from ..design import scale
 
 MODES = {"MANUAL": N_("Manual"), "AI_ASSISTED": N_("AI"), "HYBRID": N_("Hybrid")}
 MAX_ROWS = 500
@@ -103,7 +104,7 @@ class CreativeProjectsPanel(QWidget):
         for btn in (self.pause_btn, self.resume_btn, self.cancel_btn, self.kill_btn, self.approve_btn):
             actions.addWidget(btn)
         root = QVBoxLayout(self)
-        root.setContentsMargins(8, 6, 8, 6)
+        root.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         root.addWidget(self.status)
         root.addLayout(form)
         root.addLayout(actions)

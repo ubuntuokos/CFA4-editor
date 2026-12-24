@@ -78,6 +78,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import content
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
@@ -1084,7 +1085,7 @@ class PreviewArea(QWidget):
         super().__init__(view)
         self.view = view
         self.row: dict[str, Any] | None = None
-        self.setFixedHeight(92)
+        self.setFixedHeight(scale.px(92))
 
     def paintEvent(self, _e: Any) -> None:
         p = QPainter(self)
@@ -1155,7 +1156,7 @@ class BinView(QWidget):
         self.setObjectName(f"{prefix}.view")
 
         head = QHBoxLayout()
-        head.setContentsMargins(4, 0, 4, 0)
+        head.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.up = QToolButton(self)
         self.up.setObjectName(f"{prefix}.up")
         self.up.setText("⤴")
@@ -1177,7 +1178,7 @@ class BinView(QWidget):
         head.addWidget(self.menu_button)
 
         search = QHBoxLayout()
-        search.setContentsMargins(4, 0, 4, 0)
+        search.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.filter = QLineEdit(self)
         self.filter.setObjectName(f"{prefix}.search")
         self.filter.setPlaceholderText(tr("Search"))
@@ -1241,7 +1242,7 @@ class BinView(QWidget):
         self.icons.setMovement(QListWidget.Movement.Static)
         self.icons.setUniformItemSizes(True)
         self.icons.setWrapping(True)
-        self.icons.setSpacing(4)
+        self.icons.setSpacing(scale.px(4))
         self.icons.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.icons.setDragEnabled(True)
         self.icons.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
@@ -1283,7 +1284,7 @@ class BinView(QWidget):
         self.stack.addWidget(self.free_scroll)
 
         foot = QHBoxLayout()
-        foot.setContentsMargins(4, 0, 4, 0)
+        foot.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.view_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (("list", "☰", N_("List View")), ("icon", "▦", N_("Icon View")), ("freeform", "⧉", N_("Freeform View"))):
             b = QToolButton(self)
@@ -1299,7 +1300,7 @@ class BinView(QWidget):
         self.size_slider.setObjectName(f"{prefix}.iconSize")
         self.size_slider.setRange(MIN_ICON, MAX_ICON)
         self.size_slider.setToolTip(tr("Zoom"))
-        self.size_slider.setMaximumWidth(120)
+        self.size_slider.setMaximumWidth(scale.px(120))
         self.size_slider.valueChanged.connect(self._size_changed)
         self.size_slider.sliderReleased.connect(self._size_released)
         foot.addWidget(self.size_slider)
@@ -1337,8 +1338,8 @@ class BinView(QWidget):
             foot.addWidget(b)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(3)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
+        layout.setSpacing(scale.px(3))
         layout.addLayout(head)
         layout.addLayout(search)
         self.external_meta = QLabel(self)

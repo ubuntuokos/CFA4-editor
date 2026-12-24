@@ -21,6 +21,7 @@ from PySide6.QtWidgets import QSizePolicy, QWidget
 from .. import theme
 from ..design import content
 from ..i18n import tr
+from ..design import scale
 
 FLOOR = -90.0
 RELEASE_DB_PER_S = 20.0
@@ -59,7 +60,7 @@ def lufs_text(v: Any) -> str:
 
 def scale_font() -> QFont:
     f = QFont()
-    f.setPixelSize(SCALE_PX)
+    f.setPixelSize(scale.font_px(SCALE_PX))
     return f
 
 
@@ -67,13 +68,13 @@ def readout_font(mono: bool = False) -> QFont:
     f = QFont("monospace") if mono else QFont()
     if mono:
         f.setStyleHint(QFont.StyleHint.Monospace)
-    f.setPixelSize(READOUT_PX)
+    f.setPixelSize(scale.font_px(READOUT_PX))
     return f
 
 
 def foot_font(n: int) -> QFont:
     f = QFont()
-    f.setPixelSize(13 if n == 2 else SCALE_PX)
+    f.setPixelSize(scale.font_px(13 if n == 2 else SCALE_PX))
     return f
 
 
@@ -195,7 +196,7 @@ class AudioMetersPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.AudioMeters")
         self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
-        self.setMinimumWidth(24)
+        self.setMinimumWidth(scale.px(24))
         self.monitors: list[Any] = []
         self.levels: list[float] = [FLOOR, FLOOR]  # dB, per channel
         self.holds: list[float] = [FLOOR, FLOOR]

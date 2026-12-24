@@ -12,6 +12,7 @@ fn cx() -> FxCtx<'static> {
     FxCtx {
         t: Tick::ZERO,
         px_scale: 1.0,
+        mask_scale: 1.0,
         seconds: 0.0,
         timecode: "01:00:00:00",
         clip_name: "clip",
@@ -1378,12 +1379,65 @@ fn particles_are_a_pure_function_of_time() {
     assert!(alone.px.chunks(4).any(|p| p[3] > 0.5), "the particles stay opaque");
 }
 
+/// N-7: the new controls. The defaults keep the old look (constant size and colour, no wind).
+#[test]
+fn particles_basic_emitter_controls() {
+    let img = solid(96, 64, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(48.0, 32.0)));
+    set(&mut e, "composite", ParamValue::Bool(false));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 0.0);
+    setf(&mut e, "spread", 0.0);
+    setf(&mut e, "rate", 2.0);
+    setf(&mut e, "life", 4.0);
+    setf(&mut e, "size", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.25, ..cx() });
+    let lit = |o: &Image| o.px.chunks(4).filter(|p| p[3] > 0.0).count();
+    // standing still: births at 0, 0.5 and 1 s, so stacked sprites of 20 px
+    let steady = lit(&at(&e));
+    assert!(steady > 250, "{steady}");
+    // the same emitter, but the sprite shrinks to nothing: smaller at 1 s of a 4 s life
+    setf(&mut e, "size_end", 0.0);
+    assert!(lit(&at(&e)) < steady);
+    setf(&mut e, "size_end", 100.0);
+    // a point is one dot, wherever the size is set
+    set(&mut e, "shape", ParamValue::Choice(1));
+    let dots = lit(&at(&e));
+    assert!((1..=9).contains(&dots), "{dots}");
+    set(&mut e, "shape", ParamValue::Choice(0));
+    // colour over life: the end colour only counts when it is switched on
+    let before = at(&e);
+    set(&mut e, "color_end", ParamValue::Color([0.0, 0.0, 1.0, 1.0]));
+    assert_eq!(max_diff(&before, &at(&e)), 0.0);
+    set(&mut e, "use_end_color", ParamValue::Bool(true));
+    let after = at(&e);
+    assert!(max_diff(&before, &after) > 0.01);
+    let c = after.get(48, 32);
+    assert!(c[2] > before.get(48, 32)[2], "bluer than before: {c:?}");
+    // wind pushes sideways: the centre of mass moves right
+    let centre = |o: &Image| -> f32 {
+        let (mut sum, mut n) = (0.0f32, 0.0f32);
+        for y in 0..o.h {
+            for x in 0..o.w {
+                let a = o.get(x, y)[3];
+                sum += a * x as f32;
+                n += a;
+            }
+        }
+        sum / n.max(1e-6)
+    };
+    let still = centre(&at(&e));
+    setf(&mut e, "wind", 100.0);
+    assert!(centre(&at(&e)) > still + 5.0);
+}
+
 #[test]
 fn particles_survive_hostile_values() {
     let img = picture(16, 12);
     let mut e = inst("particles");
     for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e9, 1e9] {
-        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "size", "seed"] {
+        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "wind", "size", "size_end", "seed"] {
             setf(&mut e, k, v);
         }
         set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(v, v)));
@@ -1453,6 +1507,96 @@ fn film_gate_survives_hostile_values() {
             let o = run("film_gate", &e, &img, &FxCtx { seconds: s, ..cx() });
             assert!(o.px.iter().all(|c| c.is_finite()), "weave/flicker {v} at {s}s");
         }
+    }
+}
+
+/// Hostile project values must finish in bounded time (each case is a few seconds of CPU at worst).
+mod hostile_work {
+    use super::super::temporal::{StabilizerPath, corrections};
+    use super::*;
+    use cfa4_geom::Affine;
+    use std::time::{Duration, Instant};
+
+    fn finishes_quickly(id: &str, e: &EffectInstance, c: &FxCtx<'_>) {
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        let t = Instant::now();
+        let o = run(id, e, &img, c);
+        assert!(t.elapsed() < Duration::from_secs(20), "{id} took {:?}", t.elapsed());
+        assert!(o.px.iter().all(|v| v.is_finite()), "{id}");
+    }
+
+    #[test]
+    fn lightning_with_huge_width_and_branching() {
+        let mut e = inst("lightning");
+        setf(&mut e, "width", 1e9);
+        setf(&mut e, "branching", 1e9);
+        setf(&mut e, "segments", 100.0);
+        setf(&mut e, "detail", 6.0);
+        finishes_quickly("lightning", &e, &cx());
+    }
+
+    #[test]
+    fn write_on_with_a_stationary_brush_and_a_long_history() {
+        let mut e = inst("write_on");
+        setf(&mut e, "spacing", 0.001);
+        setf(&mut e, "size", 4000.0);
+        let c = FxCtx { t: Tick::from_seconds_f64(600.0), seconds: 600.0, ..cx() };
+        finishes_quickly("write_on", &e, &c);
+    }
+
+    #[test]
+    fn simple_text_with_an_enormous_size_is_skipped_not_allocated() {
+        let mut e = inst("simple_text");
+        set(&mut e, "text", ParamValue::Text("Wide text".into()));
+        setf(&mut e, "size", 1e7);
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        assert_eq!(run("simple_text", &e, &img, &cx()), img);
+    }
+
+    #[test]
+    fn write_on_with_a_long_off_canvas_path_is_bounded() {
+        use cfa4_project::{Interpolation, Keyframe};
+        let mut e = inst("write_on");
+        setf(&mut e, "spacing", 0.001);
+        setf(&mut e, "size", 2.0);
+        let key = |t: f64, x: f64| Keyframe {
+            time: Tick::from_seconds_f64(t),
+            value: ParamValue::Vec2(Vec2::new(x, -1e7)),
+            interp: Interpolation::Linear,
+            out_influence: 1.0 / 3.0,
+            in_influence: 1.0 / 3.0,
+        };
+        e.params.get_mut("brush").unwrap().keyframes = vec![key(0.0, -1e7), key(20.0, 1e7)];
+        let c = FxCtx { t: Tick::from_seconds_f64(20.0), seconds: 20.0, ..cx() };
+        finishes_quickly("write_on", &e, &c);
+    }
+
+    #[test]
+    fn simple_text_at_a_huge_position_is_skipped_not_overflowed() {
+        let img = solid(64, 48, [0.1, 0.1, 0.1]);
+        for pos in [1e10, -1e10, 3e9] {
+            let mut e = inst("simple_text");
+            set(&mut e, "text", ParamValue::Text("Hi".into()));
+            set(&mut e, "position", ParamValue::Vec2(Vec2::new(pos, pos)));
+            assert_eq!(run("simple_text", &e, &img, &cx()), img, "position {pos}");
+        }
+    }
+
+    #[test]
+    fn stabilizer_with_a_nan_smoothness_stays_finite() {
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::translate(1.0, 0.5); 5], fps: 24.0 };
+        for a in corrections(&path, f64::NAN, false, false) {
+            assert!([a.a, a.b, a.c, a.d, a.e, a.f].iter().all(|v| v.is_finite()), "{a:?}");
+        }
+    }
+
+    #[test]
+    fn stabilizer_smoothing_radius_is_bounded() {
+        let path = StabilizerPath { w: 8, h: 8, steps: vec![Affine::IDENTITY; 3], fps: 24.0 };
+        let t = Instant::now();
+        let c = corrections(&path, 1e12, false, false);
+        assert_eq!(c.len(), 4);
+        assert!(t.elapsed() < Duration::from_secs(5), "{:?}", t.elapsed());
     }
 }
 

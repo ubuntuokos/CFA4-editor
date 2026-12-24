@@ -64,6 +64,7 @@ from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
 from ..design import content_panels as CP
+from ..design import scale
 
 TEXT_LAYER = "graphic_text"  # cfa4_project::graphic::TEXT_LAYER
 # a pause longer than this starts a new undo step for the next change of the same value
@@ -203,6 +204,13 @@ def paint_key(p: QPainter, c: QPointF, interpolation: Any, color: QColor) -> Non
 AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset", "tracking.plane"})
 # the effects whose picture follows a plane: they get the "track the plane" row
 PLANE_TARGETS = {"corner_pin": "cornerPin", "motion": "motion"}
+# Warp Stabilizer: what each Method does (the engine's choice labels), shown under the analysis row
+STABILIZER_HELP = {
+    "Position": N_("Position: follows only the shift of the picture. Fastest, fewest artifacts."),
+    "Position, Scale, Rotation": N_("Position, Scale, Rotation: also corrects tilt and zoom drift."),
+    "Perspective": N_("Perspective: corrects the turn of the camera as a whole. Good for most handheld shots."),
+    "Subspace Warp": N_("Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots."),
+}
 
 
 class LinedRow(QWidget):
@@ -244,8 +252,8 @@ class EffectHeader(LinedRow):
         self.setFixedHeight(ROW_H)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
         h = QHBoxLayout(self)
-        h.setContentsMargins(2, 0, 4, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(scale.px(2), 0, scale.px(4), 0)
+        h.setSpacing(scale.px(2))
         self.twirl = QToolButton(self)
         self.twirl.setObjectName(f"{name}.twirl")
         self.twirl.setAutoRaise(True)
@@ -424,6 +432,114 @@ class PlaneTrackRow(LinedRow):
             b.setToolTip(tr(str(b.property("cfa4_tip"))))
 
 
+class StabilizerRow(LinedRow):
+    """Under Warp Stabilizer: analyse the clip's motion ahead of time (``stabilizer.analyze``, a job)
+    with the progress from ``stabilizer.status``, a click while it runs stops it (``jobs.cancel``),
+    the state of the on-disk analysis cache, and a help line for the chosen Method."""
+
+    def __init__(self, panel: EffectControlsPanel, parent: QWidget, clip: int, index: int, name: str, method: str) -> None:
+        super().__init__(parent)
+        self.panel = panel
+        self.clip = clip
+        self.index = index
+        self.job: int | None = None
+        self.setFixedHeight(ROW_H * 2)
+        self.setObjectName(f"{name}.stabilizer")
+        self.button = QPushButton(tr("Analyze"), self)
+        self.button.setObjectName(f"{name}.stabilizer.analyze")
+        self.button.setAutoDefault(False)
+        self.button.setToolTip(tr("Analyze the motion of this clip now; click again to stop"))
+        self.button.setGeometry(42, 2, 80, ROW_H - 4)
+        self.button.clicked.connect(self.toggle)
+        self.status = QLabel(self)
+        self.status.setObjectName(f"{name}.stabilizer.status")
+        self.status.setGeometry(130, 0, 300, ROW_H)
+        self.help = QLabel(self)
+        self.help.setObjectName(f"{name}.stabilizer.help")
+        self.help.setWordWrap(True)
+        self.help.setStyleSheet(f"color: {theme.current().text_dim};")
+        self.help.setGeometry(42, ROW_H, 420, ROW_H)
+        self.set_method(method)
+        self.timer = QTimer(self, interval=300)
+        self.timer.timeout.connect(self.poll)
+        self.ask_status()
+
+    def set_method(self, method: str) -> None:
+        text = STABILIZER_HELP.get(method)
+        self.help.setText(tr(text) if text else "")
+        self.help.setToolTip(self.help.text())
+
+    def toggle(self) -> None:
+        if self.job is not None:
+            self.panel.send("jobs.cancel", {"job": self.job})
+            return
+        engine = self.panel.engine
+        if engine is None or not getattr(engine, "running", False):
+            return
+        self.panel.flush()
+        self.panel.stop_playback()
+        self.status.setText("")
+        engine.execute("stabilizer.analyze", {"clip": self.clip, "effect": self.index}, on_reply=self.started, on_error=self.failed)
+
+    def started(self, reply: Any, _blob: Any = None) -> None:
+        job = reply.get("job") if isinstance(reply, dict) else None
+        if as_int(job, -1) != job or job < 0:
+            self.failed("")
+            return
+        self.job = job
+        self.button.setText(tr("Stop"))
+        self.timer.start()
+
+    def ask_status(self) -> None:
+        engine = self.panel.engine
+        if engine is not None and getattr(engine, "running", False):
+            engine.execute("stabilizer.status", {}, on_reply=self.polled, on_error=self.failed_quiet)
+
+    def poll(self) -> None:
+        if self.job is None:
+            self.timer.stop()
+            return
+        self.ask_status()
+
+    def polled(self, reply: Any, _blob: Any = None) -> None:
+        if not isinstance(reply, dict):
+            return
+        if self.job is not None and reply.get("analysing"):
+            self.status.setText(fmt("Analyzing {done}/{total}", done=as_int(reply.get("done")), total=as_int(reply.get("total"))))
+            return
+        stopped = self.job is not None
+        self.reset()
+        files = as_int(reply.get("cacheFiles"))
+        text = fmt("Cached analyses: {files} ({size})", files=files, size=size_text(as_int(reply.get("cacheBytes"))))
+        self.status.setText(text)
+        if stopped and as_int(reply.get("done")) < as_int(reply.get("total")):
+            self.status.setText(f"{tr('Analysis stopped')}; {text}")
+
+    def failed(self, message: Any = "") -> None:
+        self.reset()
+        self.status.setText(str(message))
+
+    def failed_quiet(self, _message: Any = "") -> None:
+        pass
+
+    def reset(self) -> None:
+        self.timer.stop()
+        self.job = None
+        self.button.setText(tr("Analyze"))
+
+
+def size_text(n: int) -> str:
+    """Bytes as a short size: ``512 B``, ``3.4 MB``."""
+    if n < 1024:
+        return f"{n} B"
+    value = float(n)
+    for unit in ("KB", "MB", "GB"):
+        value /= 1024
+        if value < 1024 or unit == "GB":
+            return f"{value:.1f} {unit}"
+    return f"{n} B"
+
+
 class ParamRow(LinedRow):
     """One parameter: stopwatch, label, editor, keyframe navigation (◀ ◆ ▶) and reset. Its
     keyframes are drawn in the panel's lane, on this row's line."""
@@ -442,15 +558,15 @@ class ParamRow(LinedRow):
         self.setObjectName(name)
         self.setFixedHeight(ROW_H)
         h = QHBoxLayout(self)
-        h.setContentsMargins(0, 0, 4, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(0, 0, scale.px(4), 0)
+        h.setSpacing(scale.px(2))
         # twirl-down for the value / velocity graphs (animated scalar and point parameters)
         self.graph_twirl = QToolButton(self)
         self.graph_twirl.setObjectName(f"{name}.graphs")
         self.graph_twirl.setAutoRaise(True)
         self.graph_twirl.setText("▸")
         self.graph_twirl.setToolTip(tr("Show graphs"))
-        self.graph_twirl.setFixedWidth(14)
+        self.graph_twirl.setFixedWidth(scale.px(14))
         policy = self.graph_twirl.sizePolicy()
         policy.setRetainSizeWhenHidden(True)
         self.graph_twirl.setSizePolicy(policy)
@@ -470,7 +586,7 @@ class ParamRow(LinedRow):
         self.stopwatch.clicked.connect(self._toggle_animation)
         label = QLabel(tr(str(info.get("label") or self.id)), self)
         label.setToolTip(label.text())
-        label.setMinimumWidth(40)
+        label.setMinimumWidth(scale.px(40))
         label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         unit = str(info.get("unit") or "")
         self.editor: QWidget
@@ -493,7 +609,7 @@ class ParamRow(LinedRow):
             box = QWidget(self)
             bh = QHBoxLayout(box)
             bh.setContentsMargins(0, 0, 0, 0)
-            bh.setSpacing(2)
+            bh.setSpacing(scale.px(2))
             point = {"speed": 1.0, "decimals": 1, "min": -100_000, "max": 100_000}
             self.spins = [self._spin(box, point, ""), self._spin(box, point, "")]
             for s in self.spins:
@@ -525,7 +641,7 @@ class ParamRow(LinedRow):
             self.editor = note
         self.editor.setObjectName(f"{name}.value")
         if not self.spins:
-            self.editor.setMinimumWidth(56)
+            self.editor.setMinimumWidth(scale.px(56))
             self.editor.setSizePolicy(QSizePolicy.Policy.Ignored, self.editor.sizePolicy().verticalPolicy())
         self.prev_key = self._nav_button("◀", N_("Go to Previous Keyframe"), f"{name}.prevKeyframe", self._prev)
         self.add_key = self._nav_button("◇", N_("Add/Remove Keyframe"), f"{name}.keyframe", self._add_remove)
@@ -608,7 +724,7 @@ class ParamRow(LinedRow):
         b.setText(text)
         b.setToolTip(tr(tip))
         b.setAutoRaise(True)
-        b.setFixedWidth(18)
+        b.setFixedWidth(scale.px(18))
         # hidden while the parameter is not animated, keeping its place so values line up
         policy = b.sizePolicy()
         policy.setRetainSizeWhenHidden(True)
@@ -783,7 +899,7 @@ class MaskTracking(QWidget):
         base = name.rsplit(".", 1)[0]
         h = QHBoxLayout(self)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(1)
+        h.setSpacing(scale.px(1))
         self.job: int | None = None
         self.buttons: list[QToolButton] = []
         for text, direction, frames, key, tip in (
@@ -862,8 +978,8 @@ class MaskToolsRow(LinedRow):
         self.setFixedHeight(ROW_H)
         self.setObjectName(f"{name}.maskTools")
         h = QHBoxLayout(self)
-        h.setContentsMargins(30, 0, 4, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(scale.px(30), 0, scale.px(4), 0)
+        h.setSpacing(scale.px(2))
         self.buttons: dict[str, QToolButton] = {}
         for text, kind, tip in (("◯", "ellipse", N_("Create ellipse mask")), ("▭", "polygon", N_("Create 4-point polygon mask")),
                                 ("✎", "pen", N_("Free draw bezier"))):
@@ -896,8 +1012,8 @@ class MaskHeader(LinedRow):
         self.setFixedHeight(ROW_H)
         self.setAttribute(Qt.WidgetAttribute.WA_Hover)
         h = QHBoxLayout(self)
-        h.setContentsMargins(16, 0, 26, 0)
-        h.setSpacing(4)
+        h.setContentsMargins(scale.px(16), 0, scale.px(26), 0)
+        h.setSpacing(scale.px(4))
         self.twirl = QToolButton(self)
         self.twirl.setObjectName(f"{name}.twirl")
         self.twirl.setAutoRaise(True)
@@ -907,7 +1023,7 @@ class MaskHeader(LinedRow):
         self.name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.mode = QComboBox(self)
         self.mode.setObjectName(f"{name}.mode")
-        self.mode.setFixedWidth(96)
+        self.mode.setFixedWidth(scale.px(96))
         for label in MASK_MODES:
             self.mode.addItem(tr(label), label)
         self.mode.activated.connect(lambda i: panel.send("masks.set", {**self.target(), "mode": MASK_MODES[i]}))
@@ -957,7 +1073,7 @@ class MaskInvertedRow(LinedRow):
         super().__init__(parent)
         self.setFixedHeight(ROW_H)
         h = QHBoxLayout(self)
-        h.setContentsMargins(40, 0, 4, 0)
+        h.setContentsMargins(scale.px(40), 0, scale.px(4), 0)
         label = QLabel(tr("Inverted"), self)
         label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.check = QCheckBox(self)
@@ -1565,7 +1681,7 @@ class Ruler(QWidget):
         super().__init__(parent)
         self.panel = panel
         self.setObjectName("effectControls.ruler")
-        self.setFixedHeight(RULER_H + 4 + CLIP_BAR_H)
+        self.setFixedHeight(RULER_H + scale.px(4) + CLIP_BAR_H)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
     def lane_range(self) -> tuple[float, float]:
@@ -1718,7 +1834,7 @@ class SavePresetDialog(QDialog):
         v.addWidget(QLabel(tr("Description:"), self))
         self.description = QPlainTextEdit(self)
         self.description.setObjectName("savePreset.description")
-        self.description.setFixedHeight(70)
+        self.description.setFixedHeight(scale.px(70))
         v.addWidget(self.description)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self)
         self.ok = buttons.button(QDialogButtonBox.StandardButton.Ok)
@@ -1756,6 +1872,7 @@ class EffectControlsPanel(QWidget):
         self.headers: dict[tuple[int, int], EffectHeader] = {}
         self.effect_rows: dict[tuple[int, int], list[ParamRow]] = {}
         self.custom_rows: dict[tuple[int, int], CustomSetupRow] = {}
+        self.stabilizer_rows: dict[tuple[int, int], StabilizerRow] = {}
         self.collapsed: set[tuple[int, int]] = set()
         self.open_graphs: set[tuple[int, int, str]] = set()
         self.collapsed_masks: set[tuple[int, int, int]] = set()
@@ -1794,15 +1911,15 @@ class EffectControlsPanel(QWidget):
         hh.setSpacing(0)
         self.pills = QWidget(self.header)
         ph = QHBoxLayout(self.pills)
-        ph.setContentsMargins(8, 4, 4, 4)
-        ph.setSpacing(6)
+        ph.setContentsMargins(scale.px(8), scale.px(4), scale.px(4), scale.px(4))
+        ph.setSpacing(scale.px(6))
         self.source_tab = QLabel(self.pills)
         self.source_tab.setObjectName("effectControls.sourceTab")
         self.sequence_tab = QLabel(self.pills)
         self.sequence_tab.setObjectName("effectControls.sequenceTab")
         for pill in (self.source_tab, self.sequence_tab):
             pill.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-            pill.setFixedHeight(24)
+            pill.setFixedHeight(scale.px(24))
             ph.addWidget(pill, 1)
         self.ruler = Ruler(self, self.header)
         hh.addWidget(self.pills)
@@ -1812,8 +1929,8 @@ class EffectControlsPanel(QWidget):
         self.bulk_bar = QWidget(self)
         self.bulk_bar.setObjectName("effectControls.bulkBar")
         bh = QHBoxLayout(self.bulk_bar)
-        bh.setContentsMargins(8, 2, 8, 2)
-        bh.setSpacing(6)
+        bh.setContentsMargins(scale.px(8), scale.px(2), scale.px(8), scale.px(2))
+        bh.setSpacing(scale.px(6))
         self.bulk_on = QToolButton(self.bulk_bar)
         self.bulk_on.setObjectName("effectControls.bulk.enableAll")
         self.bulk_on.setText(tr("Enable all effects"))
@@ -1861,7 +1978,7 @@ class EffectControlsPanel(QWidget):
         self.scroll.verticalScrollBar().valueChanged.connect(lambda _v: self.ruler.update())
         self.timecode = QLabel(self)
         self.timecode.setObjectName("effectControls.timecode")
-        self.timecode.setContentsMargins(10, 2, 0, 2)
+        self.timecode.setContentsMargins(scale.px(10), scale.px(2), 0, scale.px(2))
         mono = QFont("monospace")
         mono.setStyleHint(QFont.StyleHint.Monospace)
         mono.setPointSizeF(mono.pointSizeF() * 1.1 if mono.pointSizeF() > 0 else 11)
@@ -2154,6 +2271,9 @@ class EffectControlsPanel(QWidget):
                 header = self.headers.get((cid, index))
                 if header is not None:
                     header.set_state(bool(e.get("enabled", True)), bool(e.get("selected")))
+                stab = self.stabilizer_rows.get((cid, index))
+                if stab is not None:
+                    stab.set_method(next((str(i.get("value")) for i in e.get("params") or [] if isinstance(i, dict) and i.get("id") == "method"), ""))
                 for info in e.get("params") or []:
                     if isinstance(info, dict):
                         row = rows.get((index, str(info.get("id"))))
@@ -2193,6 +2313,7 @@ class EffectControlsPanel(QWidget):
                 w.deleteLater()
         self.rows, self.linked_rows, self.headers, self.effect_rows = {}, {}, {}, {}
         self.custom_rows = {}
+        self.stabilizer_rows = {}
         self.masks, self.mask_tools = {}, {}
         self._shape = None
         for n, c in enumerate(clips):
@@ -2202,7 +2323,7 @@ class EffectControlsPanel(QWidget):
             heading = QLabel(tr("Audio") if c.get("kind") == "audio" else tr("Video"), self.column)
             heading.setObjectName(f"{prefix}.heading")
             heading.setFixedHeight(HEAD_H)
-            heading.setContentsMargins(8, 0, 0, 0)
+            heading.setContentsMargins(scale.px(8), 0, 0, 0)
             font = heading.font()
             font.setBold(True)
             heading.setFont(font)
@@ -2229,6 +2350,10 @@ class EffectControlsPanel(QWidget):
                 if str(e.get("effect") or "") in PLANE_TARGETS:
                     plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
                     self._add(plane)
+                if str(e.get("effect") or "") == "warp_stabilizer":
+                    method = next((str(i.get("value")) for i in e.get("params") or [] if isinstance(i, dict) and i.get("id") == "method"), "")
+                    self.stabilizer_rows[(cid, index)] = StabilizerRow(self, self.column, cid, index, f"{prefix}.{index}", method)
+                    self._add(self.stabilizer_rows[(cid, index)])
                 params: list[ParamRow] = []
                 for info in e.get("params") or []:
                     if isinstance(info, dict):

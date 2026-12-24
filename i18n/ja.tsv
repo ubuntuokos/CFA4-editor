@@ -98,6 +98,7 @@
 	Copy	コピー
 	Copy Paste Includes Sequence Markers	コピーと貼り付けにシーケンスマーカーを含める
 	Create Captions from Transcript…	文字起こしからキャプションを作成…
+	Create Captions from Narration	ナレーションからキャプションを作成
 	Create Multi-Camera Source Sequence…	マルチカメラソースシーケンスを作成…
 	Create Proxies…	プロキシを作成…
 	Cut	切り取り
@@ -384,6 +385,8 @@
 	Color Management · {n} item	カラーマネジメント · {n} 項目
 	Color Management · {n} items	カラーマネジメント · {n} 項目
 	Media colour space (from file metadata): {detected}	メディアのカラースペース (ファイルのメタデータから): {detected}
+	Camera metadata ({source}) suggests: {space}	カメラのメタデータ（{source}）の推奨: {space}
+	Use suggested colour space	推奨カラースペースを使用
 	Override media colour space:	メディアのカラースペースを上書き:
 	Use file metadata	ファイルのメタデータを使用
 	Sequence Color Management	シーケンスのカラーマネジメント
@@ -4350,6 +4353,8 @@
 	Pictures	画像
 	Place at Playhead	再生ヘッドの位置に配置
 	Placed {n} pages on the timeline.	{n}ページをタイムラインに配置しました。
+	Select Entire Credits	クレジット全体を選択
+	Showing the credits selected on the timeline.	タイムラインで選択したクレジットを表示しています。
 	Placing…	配置中…
 	Reading…	読み込み中…
 	Row {row}: {message}	{row}行目: {message}
@@ -6520,6 +6525,7 @@
 	Object	オブジェクト
 	Pause	一時停止
 	Resume	再開
+	This job cannot be paused.	このジョブは一時停止できません。
 	Skill	スキル
 	Step	ステップ
 	Apply this edit plan?	この編集プランを適用しますか？
@@ -6765,3 +6771,204 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+	A file name cannot be used. Rename the file and try again.	このファイル名は使えません。ファイル名を変更してからもう一度お試しください。
+	A file or folder was not accepted. See the details.	ファイルまたはフォルダーが受け付けられませんでした。詳細をご確認ください。
+	A limit was exceeded or something required is missing. See the details.	上限を超えたか、必要なものが足りません。詳細をご確認ください。
+	A source file changed during the run. Nothing was written.	実行中にソースファイルが変更されました。何も書き込まれていません。
+	Add at least one input file.	入力ファイルを1つ以上追加してください。
+	Audio peaks	オーディオピーク
+	Black level limit	黒レベルの上限
+	CFA4's own FFmpeg	CFA4専用のFFmpeg
+	Canceled	キャンセル済み
+	Check Installation	インストールを確認
+	Check the content	内容のチェック
+	Choose a work folder.	作業フォルダーを選んでください。
+	Choose an output file name.	出力ファイル名を指定してください。
+	Contact sheet file name	コンタクトシートのファイル
+	Cut sensitivity	カットの感度
+	Cut tolerance (s)	カットの許容値（秒）
+	Deep analysis	追加の測定
+	Delivery Check	納品チェック
+	Detect Black Borders	黒い縁の検出
+	EDL file name	EDLファイル
+	Elapsed	経過時間
+	Export ProRes	ProResで書き出し
+	FFmpeg license	FFmpegのライセンス
+	FFmpeg or ffprobe was not found.	FFmpegまたはffprobeが見つかりません。
+	FFmpeg version	FFmpegのバージョン
+	Find Scenes	シーン検出
+	Find beats	ビートを検出
+	Follow the center of motion	動きを追う
+	Frame-accurate cut	フレーム単位の正確なカット
+	Highlight ratio	ハイライトの割合
+	Ink-saving colors	インク節約カラー
+	Input files:	入力ファイル:
+	Job Monitor	ジョブモニター
+	Keep the edit list	編集リストを保持
+	Largest file (MB)	最大サイズ（MB）
+	List only	一覧のみ
+	Longest duration (s)	最長の長さ（秒）
+	Longest scene (s)	最長シーン（秒）
+	Loudness range (LU)	ラウドネスレンジ（LU）
+	Margin (s)	余白（秒）
+	Measure only	測定のみ
+	Media Operations	メディア操作
+	Media inspection tool (ffprobe)	メディア検査ツール（ffprobe）
+	Minimum confidence	最小の信頼度
+	Most cuts	カットの最大数
+	Normalize Loudness	音量の補正
+	Operation	操作
+	Operation:	操作:
+	Output file name:	出力ファイル名:
+	Platform	プラットフォーム
+	Probe	メディア情報
+	Python version	Pythonのバージョン
+	Quarterly review of the skill version	メディアツールのバージョンの四半期ごとの確認
+	Rank by	並べ替えの基準
+	Refused	拒否
+	Round to (pixels)	丸める単位（ピクセル）
+	Run	実行
+	Sample rate (Hz)	サンプルレート（Hz）
+	Sampled	サンプリング
+	Samples	サンプル数
+	Seconds to examine	調べる秒数
+	Segments (START-END, …)	セグメント（開始-終了、…）
+	Sheet width (pixels)	幅（px）
+	Shortest piece to keep (s)	残す最短の部分（秒）
+	Shortest scene (s)	最短シーン（秒）
+	Shortest silence (s)	最短の無音（秒）
+	Shots	ショット
+	Silence threshold (dB)	無音のしきい値（dB）
+	Skill folder	メディアツールのフォルダー
+	Skill scripts	メディアツールのスクリプト
+	Skill version	メディアツールのバージョン
+	Skip the loudness check	ラウドネスのチェックを省略
+	Speech	音声
+	Speech aware	音声を考慮
+	Target duration (s)	目標の長さ（秒）
+	Target loudness (LUFS)	目標ラウドネス（LUFS）
+	The answer of the tool could not be read, or the output file is missing.	ツールの応答を読み取れないか、出力ファイルがありません。
+	The installation has a problem.	インストールに問題があります。
+	The installation is ready.	インストールの準備ができています。
+	The list of operations is not available yet.	操作の一覧はまだ利用できません。
+	The operation did not complete.	操作は完了しませんでした。
+	The operation failed. The source files are unchanged.	操作に失敗しました。ソースファイルは変更されていません。
+	The operation took too long and was stopped.	操作に時間がかかりすぎたため、停止しました。
+	The operation used too much memory and was stopped.	操作がメモリを使いすぎたため、停止しました。
+	The operation was canceled. No output file was written.	操作はキャンセルされました。出力ファイルは書き込まれていません。
+	The operation “{op}” has no setting “{key}”.	操作「{op}」に設定「{key}」はありません。
+	The operation “{op}” is not available.	操作「{op}」は利用できません。
+	The request could not be read.	リクエストを読み取れませんでした。
+	The result did not pass the check. See the details.	結果が確認を通過しませんでした。詳細をご確認ください。
+	The setting “{key}” of “{op}” has an invalid value.	「{op}」の設定「{key}」の値が正しくありません。
+	Tiles (columns x rows)	タイル（列 x 行）
+	Time map file name	タイムマップのファイル
+	True peak limit (dBTP)	トゥルーピーク上限（dBTP）
+	Variable frame rate guard	可変フレームレートの保護
+	Waiting	待機中
+	Work folder:	作業フォルダー:
+	“{value}” is not a valid number for “{name}”.	「{value}」は「{name}」に使える数値ではありません。
+	Click Lock: hold the button still to drag without holding it	Click Lock: ボタンを動かさずに押し続けると、押さえたままにせずドラッグできます
+	Click Lock: click to drop, Esc to cancel	Click Lock: クリックで配置、Esc でキャンセル
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	ショット参照…
+	Shot Reference	ショット参照
+	Shot UUID (empty removes the reference):	ショットの UUID（空欄で参照を削除）：
+	Touch screen: detected	タッチスクリーン: 検出されました
+	Touch screen: not detected	タッチスクリーン: 検出されません
+	Touchpad gestures: detected	タッチパッドのジェスチャ: 検出されました
+	Touchpad gestures: not detected	タッチパッドのジェスチャ: 検出されません
+	Analyze the motion of this clip now; click again to stop	このクリップの動きを今すぐ解析します。もう一度クリックすると停止します
+	Analyzing {done}/{total}	解析中 {done}/{total}
+	Analysis stopped	解析を停止しました
+	Cached analyses: {files} ({size})	キャッシュ済みの解析: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: 画像の移動だけを追従します。最速で、アーティファクトが最も少なくなります。
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 傾きとズームのずれも補正します。
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: カメラ全体の回転を補正します。ほとんどの手持ち撮影に適しています。
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 画像を変形して視差の揺れも除去します。最も遅く、長く追跡しやすい映像が必要です。
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	適合
+	Warns	警告
+	Profile…	プロファイル…
+	Look at, copy or change the limits of this profile	このプロファイルの限界値を表示、コピー、変更します
+	Quality Check Profile	品質チェックのプロファイル
+	Mandatory	必須
+	Optional	任意
+	Ignore	無視
+	Forbid	禁止
+	Require	必要
+	Warn	警告する
+	Name (id)	名前 (ID)
+	Human review	人による確認
+	Containers allowed	許可するコンテナー
+	Video codecs	ビデオコーデック
+	Bit depth	ビット深度
+	Chroma subsampling	クロマサブサンプリング
+	Alpha channel	アルファチャンネル
+	Audio codecs	オーディオコーデック
+	True peak at most (dBTP)	トゥルーピーク上限 (dBTP)
+	Programme loudness (LUFS)	プログラムのラウドネス (LUFS)
+	A file with decode errors always fails.	デコードエラーのあるファイルは常に不合格です。
+	Frame count may differ by	フレーム数の許容差
+	Duration may differ by (ms)	長さの許容差 (ms)
+	Audio and picture end apart by (ms)	音声と映像の終了位置の許容差 (ms)
+	Streams the plan does not expect	計画にないストリーム
+	Discard Changes	変更を破棄
+	Saved.	保存しました。
+	Web delivery	Web配信
+	Broadcast (EBU R 128)	放送 (EBU R 128)
+	Archive: FFV1 in Matroska	アーカイブ: Matroska の FFV1
+	Archive: ProRes in QuickTime	アーカイブ: QuickTime の ProRes
+	Mezzanine	中間 (mezzanine)
+	Blank (basic checks only)	空 (基本チェックのみ)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	ストリーミングとダウンロード向けファイル: ラウドネス、ピーク、映像、問題のないデコード。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 に基づく放送納品: -23 LUFS、トゥルーピーク、フレーム単位で正確な長さ。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	可逆アーカイブ: Matroska の FFV1、10ビット以上、24ビット以上の PCM 音声。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	アーカイブまたはマスター: QuickTime の ProRes 422 HQ または 4444、PCM 音声。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	工程間の作業用コピー: ProRes または DNxHR、PCM 音声、人による確認は任意。
+	Only opens, decodes and counts frames: a starting point for your own limits.	開く、デコードする、フレームを数えるだけ: 独自の限界値を決めるための出発点です。
+	from	から
+	to	まで
+	Built-in	組み込み
+	Requirement	要件
+	Passes from	適合の下限
+	Passes to	適合の上限
+	Warns outside	警告の範囲外
+	Container and video	コンテナーとビデオ
+	Checks	チェック
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	これは組み込みのプロファイルです。独自の名前を付けて保存してください。コピーは自由に変更できます。
+	Your own profile. Saving it raises its version.	独自のプロファイルです。保存するとバージョンが上がります。
+	Save as My Profile	マイプロファイルとして保存
+	Needed	入力必須
+	Not a valid value	無効な値です
+	Needed when a warning band is set	警告範囲を設定した場合は必須
+	Needed when a warning list is set	警告リストを設定した場合は必須
+	Some values are not valid; they are marked next to the field.	無効な値があります。フィールドの横に印が付いています。
+	Unknown	不明
+	LUT Information	LUT情報
+	Input Color Space	入力カラースペース
+	Output Color Space	出力カラースペース
+	LUT Type	LUTの種類
+	The LUT expects {lut}, but the clip signal is {signal}.	LUTは{lut}を想定していますが、クリップの信号は{signal}です。
+	Double log conversion: the clip is already decoded from {space}.	Log変換が二重です：クリップはすでに{space}からデコードされています。
+	Halation	ハレーション
+	Dither 8-bit output	8 ビット出力にディザをかける
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	滑らかなグラデーションのバンディングを軽減します。10 ビット出力と HDR 出力には影響しません
+	Monitor Assist	モニター補助表示
+	Monitoring LUT	モニタリングLUT
+	False Color	フォルスカラー
+	Zebra Stripes	ゼブラ
+	Gamut and Clipping Warning	色域・クリッピング警告
+	Assist Levels…	補助表示のレベル…
+	SDR levels (IRE)	SDRレベル (IRE)
+	HDR levels (cd/m²)	HDRレベル (cd/m²)
+	False color level {n}	フォルスカラーのレベル {n}
+	Zebra low	ゼブラ下限
+	Zebra high	ゼブラ上限
+	The levels must ascend.	レベルは昇順で指定してください。
+	The monitoring LUT is no longer in the project.	モニタリングLUTはプロジェクトにありません。
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	カーネルが検出
+	Kernel driver	カーネルドライバー
+	Reported by the hardware, not measured.	ハードウェアの申告値であり、実測ではありません。
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	暗号化された Interop コンポジションの字幕は平文です。Interop の字幕は暗号化できないためです（ISDCF Doc 14）

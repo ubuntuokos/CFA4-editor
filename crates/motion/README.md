@@ -95,3 +95,15 @@ path or shape layer to draw it on (it waits for the VFX-001 shape layer).
 | layer parenting (a null object that moves its children) | not found in the editor | to be confirmed against the project model before a decision |
 
 No donor code or runtime is used (F2 acceptance).
+
+## Basic particle emitter (`particles`, N-7)
+
+`ParticleEmitter::particles_at(tick, limit)` returns the particles alive at one instant: particle `i` is born at
+`i / rate` seconds and its place, size and colour are closed-form functions of the emitter's numbers, a seed and
+its age, so a frame needs no earlier frame and every machine draws the same one. It has a speed with a random
+share, a direction cone, gravity and wind (a vector), a size curve and a colour curve (start → end, optional
+fade) and two shapes (soft sprite, one-pixel point). At most `MAX_PARTICLES` (20 000) particles per frame, the
+newest ones; every number is validated and a bad one is an error, never a panic. There is no module graph and no
+event system. `cfa4_render` draws it as the `particles` effect (new parameters: Wind, Size at End of Life, Shape,
+Change Color Over Life, End Color; the defaults keep old projects as they were), and `motion.particles`
+(Clip ▸ Motion ▸ Particle Emitter…) puts the effect on a clip with the given numbers in one undo step.

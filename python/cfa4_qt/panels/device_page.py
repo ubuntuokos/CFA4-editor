@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import N_, tr
+from ..design import scale
 
 # the usual tabs, in order (a page may pass its own)
 DETAILS = ("details", N_("Details"))
@@ -61,7 +62,7 @@ def rows_widget(parent: QWidget, rows: Sequence[tuple[str, str]], name: str = ""
     if name:
         box.setObjectName(name)
     form = QFormLayout(box)
-    form.setContentsMargins(6, 6, 6, 6)
+    form.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
     form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
     for key, value in rows:
         v = QLabel(value or "—", box)
@@ -92,7 +93,7 @@ class DevicePage(QWidget):
         self.on_select = on_select
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(10)
+        row.setSpacing(scale.px(10))
         if not self.devices:
             label = QLabel(empty_text or tr("No device found."), self)
             label.setObjectName(f"{name}.empty")
@@ -164,7 +165,7 @@ class DevicePage(QWidget):
             scroll.setFrameShape(QScrollArea.Shape.NoFrame)
             body = QWidget(scroll)
             col = QVBoxLayout(body)
-            col.setContentsMargins(4, 4, 4, 4)
+            col.setContentsMargins(scale.px(4), scale.px(4), scale.px(4), scale.px(4))
             col.addWidget(self.tab_fn(key, device, body))
             col.addStretch(1)
             scroll.setWidget(body)

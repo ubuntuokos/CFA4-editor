@@ -17,6 +17,7 @@ from PySide6.QtCore import QRect, Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import fmt, tr
+from ..design import scale
 
 MAX_ROWS = 50  # what an engine sends is untrusted
 
@@ -45,7 +46,7 @@ class ProductionBoardPanel(QWidget):
         self.engine = engine
         self.data: dict[str, Any] = {}
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.approval = QLabel("", self)
         self.approval.setObjectName("production.approval")

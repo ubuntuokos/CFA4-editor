@@ -336,6 +336,8 @@ pub(crate) fn dub_in(s: &mut Session, p: &Value, seq: ItemId) -> Result<Value> {
         pitch: VocalPitch::default(),
         pace: 1.0,
         speech_duration: Tick::ZERO,
+        words: Vec::new(),
+        cues: Vec::new(),
     };
     let mut lines = Vec::new();
     let mut skipped = Vec::new();

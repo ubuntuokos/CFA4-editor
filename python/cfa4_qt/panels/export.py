@@ -60,7 +60,9 @@ from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
 from .preset_manager import PresetManager
 from .qc import QcDialog
+from .qc_profiles import ProfilePicker
 from .smart_export import SmartExportBox
+from ..design import scale
 
 RANGES = (("entire", N_("Entire Sequence")), ("inOut", N_("Sequence In/Out")), ("workArea", N_("Work Area")), ("custom", N_("Custom")))
 BITRATE_MODES = (("vbr1Pass", N_("VBR, 1 pass")), ("vbr2Pass", N_("VBR, 2 pass")), ("cbr", N_("CBR")), ("crf", N_("Constant quality (CRF)")))
@@ -676,7 +678,7 @@ class ExportDialog(QDialog):
         self.as02_versions = QListWidget(self)
         self.as02_versions.setObjectName("export.video.mxfAs02Versions")
         self.as02_versions.setToolTip(tr("Tick the sequences to write as further versions in the AS-02 bundle"))
-        self.as02_versions.setMaximumHeight(110)
+        self.as02_versions.setMaximumHeight(scale.px(110))
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -691,7 +693,7 @@ class ExportDialog(QDialog):
             t = QPlainTextEdit(self)
             t.setObjectName(f"export.video.{key}")
             t.setPlaceholderText(hint)
-            t.setFixedHeight(72)
+            t.setFixedHeight(scale.px(72))
             t.setTabChangesFocus(True)
             self.as11_text[key] = t
         self.quality = QSpinBox(self)
@@ -814,6 +816,9 @@ class ExportDialog(QDialog):
         self.qc_after = QCheckBox(tr("Check quality after export"), self)
         self.qc_after.setObjectName("export.qcAfter")
         self.qc_after.setToolTip(tr("Run the media quality check on the finished file (docs/media-qc.md)"))
+        self.qc_profile = ProfilePicker(self.engine, "export.qcProfile", compact=True, parent=self)
+        self.qc_profile.setEnabled(False)
+        self.qc_after.toggled.connect(self.qc_profile.setEnabled)
 
         self.summary = QLabel(self)
         self.summary.setObjectName("export.summary")
@@ -838,6 +843,7 @@ class ExportDialog(QDialog):
         close.clicked.connect(self.hide)
         buttons = QHBoxLayout()
         buttons.addWidget(self.qc_after)
+        buttons.addWidget(self.qc_profile)
         buttons.addStretch(1)
         buttons.addWidget(self.queue_button)
         buttons.addWidget(self.export_button)
@@ -902,8 +908,8 @@ class ExportDialog(QDialog):
         self.destinations.setFont(font)
         self.media_file = QLabel(tr("Media File"), self)
         self.media_file.setObjectName("export.destination.mediaFile")
-        self.media_file.setMinimumHeight(26)
-        self.media_file.setContentsMargins(10, 0, 10, 0)
+        self.media_file.setMinimumHeight(scale.px(26))
+        self.media_file.setContentsMargins(scale.px(10), 0, scale.px(10), 0)
         # egui fills the row with the selected-row colour: Media File is always the chosen destination
         self.media_file.setAutoFillBackground(True)
         pal = self.media_file.palette()
@@ -1915,7 +1921,7 @@ class ExportDialog(QDialog):
         if self.sequence is not None and self.sequence.get("id") is not None:
             p["sequence"] = self.sequence["id"]
         if self.qc_after.isChecked():
-            p["qc"] = QC_PROFILE
+            p["qc"] = self.qc_profile.current_id() or QC_PROFILE
         self.dcpomatic.patch_params(p)
         return p
 
@@ -2175,8 +2181,8 @@ class ExportDialog(QDialog):
         cell = QWidget(self.table)
         cell.cfa4_actions = wanted  # type: ignore[attr-defined]
         h = QHBoxLayout(cell)
-        h.setContentsMargins(2, 0, 2, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(scale.px(2), 0, scale.px(2), 0)
+        h.setSpacing(scale.px(2))
         specs = [
             ("up", N_("Up"), up, "export.queue.move", {"id": qid, "by": -1}),
             ("down", N_("Down"), down, "export.queue.move", {"id": qid, "by": 1}),

@@ -336,6 +336,11 @@ pub struct Triggers {
 }
 
 impl Triggers {
+    /// Forgets what `device` holds down (it was disconnected, its release will not come).
+    pub fn forget(&mut self, device: &str) {
+        self.down.retain(|(d, _)| d != device);
+    }
+
     /// The control `input` presses on `device`, if it is a press.
     pub fn press(&mut self, device: &str, input: &SurfaceInput) -> Option<ControlId> {
         let (control, high) = match input {

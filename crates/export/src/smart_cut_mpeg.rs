@@ -382,7 +382,7 @@ pub(crate) fn output_id(format: MuxFormat, codecs: &[MuxCodec], k: usize) -> Opt
         MuxCodec::LpcmDvd { .. } => StreamId::Ps { stream_id: 0xBD, sub_id: Some(0xA0 + nth) },
         MuxCodec::DvdSubpicture => StreamId::Ps { stream_id: 0xBD, sub_id: Some(0x20 + nth) },
         // transport streams only: the muxer refuses them in program streams
-        MuxCodec::H264 | MuxCodec::Hevc => return None,
+        MuxCodec::H264 | MuxCodec::Hevc | MuxCodec::BdPresentationGraphics => return None,
     })
 }
 
