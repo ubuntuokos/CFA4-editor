@@ -2087,6 +2087,7 @@ dependencies = [
  "cfa4-tts",
  "cfa4-usd-import",
  "cfa4-vdb",
+ "cfa4-vvc",
  "chrono",
  "image",
  "log",

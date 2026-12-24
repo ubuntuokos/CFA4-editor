@@ -1990,6 +1990,8 @@ mod vdb_tests;
 mod vfx_tests;
 #[cfg(test)]
 mod voiceover_tests;
+#[cfg(all(test, feature = "vvc-external"))]
+mod vvc_editing_tests;
 #[cfg(test)]
 mod work_area_tests;
 #[cfg(test)]
