@@ -57,6 +57,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
+/// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -73,6 +74,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.model.acceptLicense",
     "aiRuntime.acceptLicense",
     "ai.job.approve",
+    "ingest.release",
 ];
 
 /// Whether `id` is a `human_only` command.
