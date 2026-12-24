@@ -27,6 +27,7 @@ from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QToolButton, QTree
 
 from ..i18n import N_, fmt, tr
 from .export import format_eta
+from ..design import scale
 
 COLUMNS = (N_("Task"), N_("State"), N_("Details"), N_("Time left"), "")
 ACTION_COL = 4
@@ -269,7 +270,7 @@ class TaskManagerPanel(QWidget):
         top.addWidget(self.summary, 1)
         top.addWidget(self.finished)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addLayout(top)
         layout.addWidget(self.tree, 1)
         self.poll = QTimer(self)
@@ -365,7 +366,7 @@ class TaskManagerPanel(QWidget):
         cell.setProperty("signature", signature)
         lay = QHBoxLayout(cell)
         lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(2)
+        lay.setSpacing(scale.px(2))
         for akey, label, icon, cmd, params in actions:
             b = QToolButton(cell)
             b.setObjectName(f"{key}.{akey}")

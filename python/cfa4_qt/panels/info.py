@@ -214,8 +214,8 @@ class MarkersPanel(QWidget):
         self.hidden: set[str] = set()
         self.sequence: dict[str, Any] | None = None
         chips = QHBoxLayout()
-        chips.setContentsMargins(6, 6, 6, 2)
-        chips.setSpacing(2)
+        chips.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(2))
+        chips.setSpacing(scale.px(2))
         self.chips: dict[str, QToolButton] = {}
         for name in MARKER_FILTER:
             b = QToolButton(self)
@@ -239,7 +239,7 @@ class MarkersPanel(QWidget):
         scroll.setWidget(self.list)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(scale.px(2))
         layout.addLayout(chips)
         layout.addWidget(scroll, 1)
         self._paint_chips()
@@ -302,7 +302,7 @@ class MetadataPanel(QWidget):
         scroll.setWidget(self.body)
         self.scroll = scroll
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setContentsMargins(scale.px(10), scale.px(8), scale.px(10), scale.px(8))
         layout.addWidget(self.header)
         layout.addWidget(self.empty, 1)
         layout.addWidget(scroll, 1)
@@ -387,7 +387,7 @@ class InfoPanel(QWidget):
         body = QWidget()
         col = QVBoxLayout(body)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(2)
+        col.setSpacing(scale.px(2))
         # egui's two headers are their own labels, so the control channel finds them as egui's
         # ``info.item`` and ``info.sequence`` (each labelled with its name); the lines under each
         # header are one rich-text label
@@ -406,7 +406,7 @@ class InfoPanel(QWidget):
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(body)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 8, 8, 8)
+        layout.setContentsMargins(scale.px(8), scale.px(8), scale.px(8), scale.px(8))
         layout.addWidget(scroll)
         self.lines: list[tuple[str, str]] = []  # (key, value), headers have an empty value
         self._shown = False
@@ -567,7 +567,7 @@ class NotesPanel(QWidget):
         self._timer = QTimer(self, singleShot=True, interval=300)
         self._timer.timeout.connect(self._send)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addWidget(self.edit)
 
     def set_notes(self, text: str) -> None:

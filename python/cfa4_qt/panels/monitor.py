@@ -813,8 +813,8 @@ class Monitor(QWidget):
 
         controls = QHBoxLayout()
         self.controls = controls
-        controls.setContentsMargins(10, 2, 10, 0)
-        controls.setSpacing(6)
+        controls.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), 0)
+        controls.setSpacing(scale.px(6))
         controls.addWidget(self.timecode)
         controls.addWidget(self.zoom_button)
         controls.addStretch(1)
@@ -830,7 +830,7 @@ class Monitor(QWidget):
         self.buttons = self.transport.buttons
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
+        layout.setSpacing(scale.px(2))
         layout.addWidget(self.view, 1)
         layout.addLayout(controls)
         layout.addWidget(self.scrub)
@@ -1807,7 +1807,7 @@ class ProgramMonitor(Monitor):
         lay.removeWidget(self.view)
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(4)
+        row.setSpacing(scale.px(4))
         row.addWidget(self.grid, 1)
         # Comparison View: the reference frame left of the current one, with its bar (egui's
         # compare_bar: the reference timecode, previous / next frame, Set to the playhead)
@@ -1815,12 +1815,12 @@ class ProgramMonitor(Monitor):
         self.compare_box.setObjectName("program.compare")
         cb = QVBoxLayout(self.compare_box)
         cb.setContentsMargins(0, 0, 0, 0)
-        cb.setSpacing(2)
+        cb.setSpacing(scale.px(2))
         self.ref_view = FrameView("program.compare", MonitorView(), self.compare_box)
         self.ref_view.setObjectName("program.compare.reference")
         cb.addWidget(self.ref_view, 1)
         bar = QHBoxLayout()
-        bar.setContentsMargins(4, 0, 4, 0)
+        bar.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.compare_label = QLabel("", self.compare_box)
         self.compare_label.setObjectName("program.compare.label")
         bar.addWidget(self.compare_label)

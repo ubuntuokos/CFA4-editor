@@ -43,6 +43,7 @@ from ..i18n import N_, fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_devices import LOG_LINES, STORAGE_PAGE, Volume, size, volumes
 from .settings_overview import EXTRA_ROWS, Row
+from ..design import scale
 
 CAMERAS_PAGE = "cameras"
 CAMERAS_TITLE = N_("Cameras & Card Readers")
@@ -397,7 +398,7 @@ class CameraPages(QObject):
         box = QWidget(parent)
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(8)
+        col.setSpacing(scale.px(8))
         col.addWidget(label(box, tr("Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here."), dim=True))
         b = QPushButton(tr("Detect Again"), box)
         b.setObjectName("settings.cameras.refresh")

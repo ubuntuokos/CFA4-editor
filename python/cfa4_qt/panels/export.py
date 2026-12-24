@@ -904,7 +904,7 @@ class ExportDialog(QDialog):
         self.media_file = QLabel(tr("Media File"), self)
         self.media_file.setObjectName("export.destination.mediaFile")
         self.media_file.setMinimumHeight(scale.px(26))
-        self.media_file.setContentsMargins(10, 0, 10, 0)
+        self.media_file.setContentsMargins(scale.px(10), 0, scale.px(10), 0)
         # egui fills the row with the selected-row colour: Media File is always the chosen destination
         self.media_file.setAutoFillBackground(True)
         pal = self.media_file.palette()
@@ -2176,8 +2176,8 @@ class ExportDialog(QDialog):
         cell = QWidget(self.table)
         cell.cfa4_actions = wanted  # type: ignore[attr-defined]
         h = QHBoxLayout(cell)
-        h.setContentsMargins(2, 0, 2, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(scale.px(2), 0, scale.px(2), 0)
+        h.setSpacing(scale.px(2))
         specs = [
             ("up", N_("Up"), up, "export.queue.move", {"id": qid, "by": -1}),
             ("down", N_("Down"), down, "export.queue.move", {"id": qid, "by": 1}),

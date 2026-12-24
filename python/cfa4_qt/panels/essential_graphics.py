@@ -293,7 +293,7 @@ class TemplateList(QListWidget):
         self.setIconSize(QSize(150, 84))
         self.setGridSize(QSize(166, 136))
         self.setWordWrap(True)
-        self.setSpacing(4)
+        self.setSpacing(scale.px(4))
         self.setUniformItemSizes(True)
         self.setDragEnabled(True)
         self.setDragDropMode(QAbstractItemView.DragDropMode.DragOnly)
@@ -332,7 +332,7 @@ class TemplateBrowser(QWidget):
         self.thumbs: dict[str, QIcon] = {}
         self._asked: set[str] = set()
         bar = QHBoxLayout()
-        bar.setContentsMargins(10, 6, 10, 2)
+        bar.setContentsMargins(scale.px(10), scale.px(6), scale.px(10), scale.px(2))
         self.search = QLineEdit(self)
         self.search.setObjectName("gfxTemplates.search")
         self.search.setPlaceholderText(tr("Search templates"))
@@ -354,9 +354,9 @@ class TemplateBrowser(QWidget):
         self.list.itemDoubleClicked.connect(lambda item: self.apply(str(item.data(Qt.ItemDataRole.UserRole))))
         self.note = QLabel(tr("No templates match."), self)
         self.note.setEnabled(False)
-        self.note.setContentsMargins(12, 4, 12, 4)
+        self.note.setContentsMargins(scale.px(12), scale.px(4), scale.px(12), scale.px(4))
         foot = QHBoxLayout()
-        foot.setContentsMargins(10, 2, 10, 8)
+        foot.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(8))
         self.apply_button = QPushButton(tr("Apply"), self)
         self.apply_button.setObjectName("gfxTemplates.apply")
         self.apply_button.clicked.connect(lambda: self.selected() and self.apply(str(self.selected().get("id"))))  # type: ignore[union-attr]
@@ -516,7 +516,7 @@ class GraphicEditor(QWidget):
         pv.addStretch(1)
         self.body = QWidget(self)
         self.lay = QVBoxLayout(self.body)
-        self.lay.setContentsMargins(8, 4, 6, 16)
+        self.lay.setContentsMargins(scale.px(8), scale.px(4), scale.px(6), scale.px(16))
         self.lay.setSpacing(0)
         self.scroll = QScrollArea(self)
         self.scroll.setWidgetResizable(True)
@@ -670,7 +670,7 @@ class GraphicEditor(QWidget):
         w.setFixedHeight(scale.px(28))
         h = QHBoxLayout(w)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(4)
+        h.setSpacing(scale.px(4))
         sw = QToolButton(w)
         sw.setFixedSize(scale.px(16), scale.px(16))
         sw.setAutoRaise(True)
@@ -707,7 +707,7 @@ class GraphicEditor(QWidget):
         if pid and pid in (self.data.get("manual") or []):
             self._manual_mark(h, w, text, pid)
         controls = QHBoxLayout()
-        controls.setSpacing(4)
+        controls.setSpacing(scale.px(4))
         h.addLayout(controls, 1)
         self.lay.addWidget(w)
         return controls
@@ -754,7 +754,7 @@ class GraphicEditor(QWidget):
         if not manual:
             return
         row = QHBoxLayout()
-        row.setContentsMargins(14, 2, 4, 2)
+        row.setContentsMargins(scale.px(14), scale.px(2), scale.px(4), scale.px(2))
         label = QLabel(fmt("Changed by hand: {count}", count=len(manual)), self.body)
         label.setObjectName("graphics.manual")
         row.addWidget(label, 1)
@@ -836,7 +836,7 @@ class GraphicEditor(QWidget):
         d = self.data
         body = self.body
         head = QHBoxLayout()
-        head.setContentsMargins(0, 6, 0, 6)
+        head.setContentsMargins(0, scale.px(6), 0, scale.px(6))
         swatch = QLabel(body)
         swatch.setFixedSize(scale.px(12), scale.px(12))
         swatch.setStyleSheet(f"background: {d.get('labelColor') or CP.GREY_SWATCH_FALLBACK}; border-radius: 2px;")
@@ -864,7 +864,7 @@ class GraphicEditor(QWidget):
                 self._time()
             note = QLabel(tr("Select a layer to edit its properties."), body)
             note.setEnabled(False)
-            note.setContentsMargins(0, 12, 0, 0)
+            note.setContentsMargins(0, scale.px(12), 0, 0)
             self.lay.addWidget(note)
             self.lay.addStretch(1)
             return
@@ -935,8 +935,8 @@ class GraphicEditor(QWidget):
         if not self._section("Layers")[0]:
             return
         bar = QHBoxLayout()
-        bar.setContentsMargins(14, 2, 0, 2)
-        bar.setSpacing(2)
+        bar.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(2))
+        bar.setSpacing(scale.px(2))
         clip = self.clip
 
         def tool(name: str, text: str, tip: str, slot: Callable[[], None]) -> QToolButton:
@@ -1107,8 +1107,8 @@ class GraphicEditor(QWidget):
     def _transform(self) -> None:
         clip = self.clip
         bar = QHBoxLayout()
-        bar.setContentsMargins(14, 2, 0, 2)
-        bar.setSpacing(2)
+        bar.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(2))
+        bar.setSpacing(scale.px(2))
         for how, tip in (
             ("left", tr("Align Left")),
             ("hcenter", tr("Align Center Horizontally")),
@@ -1159,7 +1159,7 @@ class GraphicEditor(QWidget):
         source = QPlainTextEdit(self.body)
         source.setObjectName("graphics.sourceText")
         source.setFixedHeight(scale.px(52))
-        source.setContentsMargins(14, 0, 0, 0)
+        source.setContentsMargins(scale.px(14), 0, 0, 0)
 
         def typed() -> None:
             if source.hasFocus() and source.toPlainText() != self.param("text"):
@@ -1167,7 +1167,7 @@ class GraphicEditor(QWidget):
 
         source.textChanged.connect(typed)
         wrap = QHBoxLayout()
-        wrap.setContentsMargins(14, 2, 0, 4)
+        wrap.setContentsMargins(scale.px(14), scale.px(2), 0, scale.px(4))
         wrap.addWidget(source)
         self.lay.addLayout(wrap)
 
@@ -1413,7 +1413,7 @@ class GraphicEditor(QWidget):
                 edit.setFixedHeight(18 * min(8, max(2, str(c.get("value")).count("\n") + 1)) + 10)
                 edit.textChanged.connect(lambda e=edit, f=set_, i=cid: e.hasFocus() and e.toPlainText() != value_of(self.data, i) and f(e.toPlainText()))
                 wrap = QHBoxLayout()
-                wrap.setContentsMargins(14, 0, 4, 4)
+                wrap.setContentsMargins(scale.px(14), 0, scale.px(4), scale.px(4))
                 wrap.addWidget(edit)
                 self.lay.addLayout(wrap)
 
@@ -1544,7 +1544,7 @@ class EssentialGraphicsPanel(QWidget):
         self.stack.addWidget(self.browser)
         self.stack.addWidget(self.editor)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 4, 0, 0)
+        lay.setContentsMargins(scale.px(6), scale.px(4), 0, 0)
         row = QHBoxLayout()
         row.addWidget(self.tabs)
         row.addStretch(1)

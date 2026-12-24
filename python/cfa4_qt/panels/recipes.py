@@ -266,7 +266,7 @@ class RecipeBrowserPanel(QWidget):
         self.pick_archive: Callable[[str, str], str] = lambda title, start: QFileDialog.getOpenFileName(self, title, start, "Zip (*.zip)")[0]
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.folder_label = QLabel(tr("No recipe folder"), self)
         self.folder_label.setObjectName("recipes.folder")
@@ -382,7 +382,7 @@ class RecipeBrowserPanel(QWidget):
         self.tabs.setObjectName("recipes.tabs")
         preview = QWidget(self.tabs)
         pl = QVBoxLayout(preview)
-        pl.setContentsMargins(0, 4, 0, 0)
+        pl.setContentsMargins(0, scale.px(4), 0, 0)
         self.preview = CurvePreview(preview)
         pl.addWidget(self.preview, 1)
         self.scrub = QSlider(Qt.Orientation.Horizontal, preview)

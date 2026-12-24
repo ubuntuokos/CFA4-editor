@@ -109,7 +109,7 @@ class RecoveryDialog(QDialog):
         buttons.addWidget(self.later)
         buttons.addWidget(self.recover)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 24, 28, 20)
+        layout.setContentsMargins(scale.px(28), scale.px(24), scale.px(28), scale.px(20))
         layout.addWidget(title)
         layout.addWidget(line)
         layout.addWidget(self.why)

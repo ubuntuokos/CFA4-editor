@@ -89,7 +89,7 @@ class PropRow:
         box = QWidget(parent)
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(10)
+        h.setSpacing(scale.px(10))
         self.spins: list[HotSpin] = []
         for i, axis in enumerate(("X", "Y") if kind == "point" else ("",)):
             spin = HotSpin(box, lo, hi, decimals, speed, f" {axis}" if axis else suffix)
@@ -232,10 +232,10 @@ class PropertiesPanel(QWidget):
 
         self.body = QWidget(self)
         self.lay = QVBoxLayout(self.body)
-        self.lay.setContentsMargins(14, 8, 14, 12)
+        self.lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(12))
         self.lay.setSpacing(0)
         head = QHBoxLayout()
-        head.setSpacing(8)
+        head.setSpacing(scale.px(8))
         self.swatch = QLabel(self.body)
         self.swatch.setFixedSize(scale.px(12), scale.px(12))
         self.title = QLabel(self.body)
@@ -265,8 +265,8 @@ class PropertiesPanel(QWidget):
             rows = QWidget(self.body)
             grid = QGridLayout(rows)
             grid.setContentsMargins(0, 0, 0, 0)
-            grid.setHorizontalSpacing(6)
-            grid.setVerticalSpacing(4)
+            grid.setHorizontalSpacing(scale.px(6))
+            grid.setVerticalSpacing(scale.px(4))
             grid.setColumnStretch(1, 1)
             for i, spec in enumerate(specs):
                 row = PropRow(self, grid, i, spec)

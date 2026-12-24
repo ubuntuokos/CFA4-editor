@@ -148,7 +148,7 @@ class Slider(QWidget):
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 3, 0, 3)
+        row.setContentsMargins(0, scale.px(3), 0, scale.px(3))
         row.addStretch(1)
         row.addWidget(self.spin)
 
@@ -579,7 +579,7 @@ class LumetriColorPanel(QWidget):
 
         self.header = QWidget(self)
         hl = QHBoxLayout(self.header)
-        hl.setContentsMargins(12, 6, 12, 2)
+        hl.setContentsMargins(scale.px(12), scale.px(6), scale.px(12), scale.px(2))
         self.title = QLabel(self.header)
         self.title.setObjectName("lumetri.title")
         self.title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -599,8 +599,8 @@ class LumetriColorPanel(QWidget):
         self.add_button.clicked.connect(self._add)
         self.body = QWidget(self)
         self.body_layout = QVBoxLayout(self.body)
-        self.body_layout.setContentsMargins(12, 0, 12, 20)
-        self.body_layout.setSpacing(2)
+        self.body_layout.setContentsMargins(scale.px(12), 0, scale.px(12), scale.px(20))
+        self.body_layout.setSpacing(scale.px(2))
         self.scroll = QScrollArea(self)
         self.scroll.setWidgetResizable(True)
         self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -611,7 +611,7 @@ class LumetriColorPanel(QWidget):
         layout.addWidget(self.header)
         layout.addWidget(self.placeholder, 1)
         add_row = QHBoxLayout()
-        add_row.setContentsMargins(12, 8, 12, 8)
+        add_row.setContentsMargins(scale.px(12), scale.px(8), scale.px(12), scale.px(8))
         add_row.addWidget(self.add_button)
         add_row.addStretch(1)
         layout.addLayout(add_row)
@@ -645,7 +645,7 @@ class LumetriColorPanel(QWidget):
         box = QWidget(self.body)
         box.setObjectName(f"lumetri.body.{title}")
         v = QVBoxLayout(box)
-        v.setContentsMargins(0, 0, 0, 6)
+        v.setContentsMargins(0, 0, 0, scale.px(6))
         v.setSpacing(0)
         self.body_layout.addWidget(head)
         self.body_layout.addWidget(box)
@@ -659,7 +659,7 @@ class LumetriColorPanel(QWidget):
         font.setBold(True)
         font.setPixelSize(scale.font_px(12))
         label.setFont(font)
-        label.setContentsMargins(4, 4, 0, 0)
+        label.setContentsMargins(scale.px(4), scale.px(4), 0, 0)
         if name:
             label.setObjectName(name)
         if v is not None:
@@ -677,7 +677,7 @@ class LumetriColorPanel(QWidget):
     def _combo(self, v: QVBoxLayout, key: str, label: str) -> QComboBox:
         row = QWidget()
         h = QHBoxLayout(row)
-        h.setContentsMargins(4, 2, 0, 2)
+        h.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr(label))
         text.setFixedWidth(LABEL_W - scale.px(4))
         text.setEnabled(False)
@@ -760,7 +760,7 @@ class LumetriColorPanel(QWidget):
         v = self._section("Curves")
         self._sub(v, N_("RGB Curves"))
         row = QHBoxLayout()
-        row.setContentsMargins(0, 2, 0, 2)
+        row.setContentsMargins(0, scale.px(2), 0, scale.px(2))
         for i, (pid, color) in enumerate(CHANNELS):
             b = ChannelButton(color)
             b.setObjectName(f"lumetri.channel.{pid}")
@@ -786,7 +786,7 @@ class LumetriColorPanel(QWidget):
         # Color Wheels & Match
         v = self._section("Color Wheels & Match")
         row = QHBoxLayout()
-        row.setSpacing(8)
+        row.setSpacing(scale.px(8))
         for pid, lid, label in WHEELS:
             col = QVBoxLayout()
             text = QLabel(tr(label))
@@ -807,7 +807,7 @@ class LumetriColorPanel(QWidget):
         self.compare.clicked.connect(self._toggle_compare)
         v.addWidget(self.compare, 0, Qt.AlignmentFlag.AlignLeft)
         ref_row = QHBoxLayout()
-        ref_row.setContentsMargins(4, 2, 0, 2)
+        ref_row.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr("Reference"))
         text.setFixedWidth(LABEL_W - scale.px(4))
         text.setEnabled(False)

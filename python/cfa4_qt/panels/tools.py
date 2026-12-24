@@ -151,8 +151,8 @@ class ToolsPanel(QWidget):
         self.tool_actions: dict[str, QAction] = {}
         color = self.palette().buttonText().color()
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 4, 2, 4)
-        layout.setSpacing(2)
+        layout.setContentsMargins(scale.px(2), scale.px(4), scale.px(2), scale.px(4))
+        layout.setSpacing(scale.px(2))
         for gi, group in enumerate(GROUPS):
             b = QToolButton(self)
             # named by the tool it shows, as egui's (``tools.<Tool>``; ``_refresh`` keeps it current)
