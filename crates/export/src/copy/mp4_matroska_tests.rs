@@ -164,3 +164,22 @@ fn opus_head_is_the_identification_header_of_a_dops() {
     assert_eq!(u32::from_le_bytes([h[12], h[13], h[14], h[15]]), 48_000, "input rate");
     assert_eq!(h.len(), 19);
 }
+
+/// SCE-001 P6.2: `STREAM_COPY_VP9_E2E` for an MP4 source: `vpcC` becomes the VP9 feature metadata and the copy is bit exact.
+#[test]
+fn vp9_opus_mp4_copies_into_webm() {
+    let Some(ffmpeg) = cfa4_testkit::ffmpeg_or_skip("MP4 to Matroska Stream Copy") else { return };
+    let d = dir("vp9-opus");
+    let (src, out) = (d.join("src.mp4"), d.join("out.webm"));
+    if !make(&ffmpeg, &src, &["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-g", "25"], OPUS) {
+        return;
+    }
+    check(&ffmpeg, &src, &out, CopyContainer::WebM, 2);
+    assert_eq!(codec_ids(&out), ["V_VP9", "A_OPUS"]);
+}
+
+#[test]
+fn vp9_feature_metadata_lists_profile_level_depth_and_chroma() {
+    let c = cfa4_isobmff::VpcConfig { profile: 2, level: 41, bit_depth: 10, chroma_subsampling: 1, ..Default::default() };
+    assert_eq!(super::mp4_matroska::vp9_feature_metadata_for_test(&c), [1, 1, 2, 2, 1, 41, 3, 1, 10, 4, 1, 1]);
+}
