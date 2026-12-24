@@ -90,6 +90,36 @@ pub struct NodeOverride {
     pub matrix: Option<[f64; 16]>,
 }
 
+/// Bone roles (role name to node index) and the settings of the humanoid check. Absent values
+/// mean the check's defaults.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct HumanoidSettings {
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub roles: std::collections::BTreeMap<String, u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forward: Option<[f64; 3]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symmetry_percent: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bend_degrees: Option<f64>,
+}
+
+impl HumanoidSettings {
+    /// Drop hostile values; returns how many.
+    fn sanitize(&mut self) -> usize {
+        let before =
+            self.roles.len() + [self.forward.is_some(), self.symmetry_percent.is_some(), self.bend_degrees.is_some()].into_iter().filter(|&x| x).count();
+        self.roles.retain(|k, _| k.len() <= 64);
+        while self.roles.len() > 64 {
+            self.roles.pop_last();
+        }
+        self.forward = self.forward.filter(|f| f.iter().all(|x| x.is_finite()));
+        self.symmetry_percent = self.symmetry_percent.filter(|x| (0.0..=100.0).contains(x));
+        self.bend_degrees = self.bend_degrees.filter(|x| (0.0..=180.0).contains(x));
+        before - self.roles.len() - [self.forward.is_some(), self.symmetry_percent.is_some(), self.bend_degrees.is_some()].into_iter().filter(|&x| x).count()
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene3dAsset {
     pub id: u64,
@@ -117,6 +147,9 @@ pub struct Scene3dAsset {
     pub active_animation: Option<u64>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub overrides: Vec<NodeOverride>,
+    /// The user's settings of the humanoid check (CFA4-ANATOMICAL-INTELLIGENCE-001, AN-3).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub humanoid: Option<HumanoidSettings>,
     /// Unknown fields kept on round-trip so a later build's keys are not dropped.
     #[serde(default, flatten, skip_serializing_if = "Map::is_empty")]
     pub extra: Map<String, Value>,
@@ -578,6 +611,9 @@ impl Scene3d {
             a.unsupported.retain(|u| ok(&u.code) && ok(&u.detail));
             dropped += before - a.dependencies.len() - a.unsupported.len();
             a.overrides.retain(|o| o.matrix.is_none_or(|m| m.iter().all(|x| x.is_finite())));
+            if let Some(h) = &mut a.humanoid {
+                dropped += h.sanitize();
+            }
             for s in [&mut a.name, &mut a.path] {
                 if s.len() > MAX_TEXT {
                     let mut end = MAX_TEXT;

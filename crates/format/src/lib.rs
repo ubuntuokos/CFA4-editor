@@ -592,6 +592,7 @@ mod tests {
             active_camera: None,
             active_animation: None,
             overrides: Vec::new(),
+            humanoid: None,
             extra: Default::default(),
         });
         let mut old: Value = serde_json::from_slice(&encode(&p, false)).unwrap();

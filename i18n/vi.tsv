@@ -7020,3 +7020,10 @@ export.summary	Low	thấp
 	MCA / MGA Labels	MCA / MGA Nhãn
 	MCA / MGA Labels…	MCA / MGA Nhãn…
 	Labels:	Nhãn:
+	Humanoid profile	Hồ sơ dạng người
+	Profile:	Hồ sơ:
+	Technical animation check, not a medical or biomechanical assessment.	Đây là kiểm tra kỹ thuật hoạt ảnh, không phải đánh giá y khoa hay cơ sinh học.
+	Facing:	Hướng mặt:
+	Left/right length difference (%):	Chênh lệch chiều dài trái/phải (%):
+	Ignored bend (degrees):	Độ gập được bỏ qua (độ):
+	Bone roles:	Vai trò xương:
