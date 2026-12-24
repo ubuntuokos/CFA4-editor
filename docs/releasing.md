@@ -141,7 +141,7 @@ release. The job checks both with `--appimage-updateinformation` and `test -s`.
 runs `cfa4-cli --version` in the sandbox. Users install it with
 `flatpak install --user <file>`; the freedesktop runtime comes from Flathub.
 `packaging/linux/flatpak/io.github.ubuntuokos.cfa4.yml` is the from-source manifest for a Flathub
-submission (its header says how to build it). Both manifests must keep the same runtime and
+submission (its header says how to build it). What the Flatpak promises about AMD AMF and the NVIDIA paths is in [`ffmpeg.md`](ffmpeg.md#ffmpeg-a-flatpak-csomagban-cfa4-ffmpeg-9.1-001-r16-d14). Both manifests must keep the same runtime and
 `finish-args`, and install the app and `cfa4-cli`, which runs the
 headless commands and the MCP server in the sandbox
 (`flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 mcp`). Both also grant the live studio's portal access (`--talk-name=org.freedesktop.portal.Desktop`,
