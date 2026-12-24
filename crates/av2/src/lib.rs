@@ -26,6 +26,7 @@ pub mod obu;
 pub mod palette_dip;
 pub mod palette_tokens;
 pub mod partition;
+pub mod residual;
 pub mod secondary_transform;
 pub mod seq;
 pub mod seq_tools;
