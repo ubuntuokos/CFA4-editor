@@ -6704,3 +6704,10 @@ export.summary	Low	დაბალი
 	Copy Keyframes	საკვანძო კადრების კოპირება
 	Paste Keyframes	საკვანძო კადრების ჩასმა
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	იმპორტირებულია: {imported}, გამოტოვებულია: {skipped} (უკვე არსებობს), უარყოფილია: {failed}
+	Changed by hand	ხელით შეცვლილი
+	Back to Template Value	შაბლონის მნიშვნელობაზე დაბრუნება
+	Changed by hand: {count}	ხელით შეცვლილი: {count}
+	Update From Template	განახლება შაბლონიდან
+	Hand-changed values kept: {count}	შენარჩუნებული ხელით შეცვლილი მნიშვნელობები: {count}
+	Reset to Template Value	შაბლონის მნიშვნელობაზე ჩამოყრა
+	Apply New Version	ახალი ვერსიის გამოყენება

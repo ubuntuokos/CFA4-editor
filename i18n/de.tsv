@@ -6708,3 +6708,10 @@
 	Copy Keyframes	Keyframes kopieren
 	Paste Keyframes	Keyframes einfügen
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importiert: {imported}, übersprungen: {skipped} (schon vorhanden), abgelehnt: {failed}
+	Changed by hand	Von Hand geändert
+	Back to Template Value	Zurück zum Vorlagenwert
+	Changed by hand: {count}	Von Hand geändert: {count}
+	Update From Template	Aus Vorlage aktualisieren
+	Hand-changed values kept: {count}	Beibehaltene von Hand geänderte Werte: {count}
+	Reset to Template Value	Auf Vorlagenwert zurücksetzen
+	Apply New Version	Neue Version anwenden

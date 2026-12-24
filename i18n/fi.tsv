@@ -6703,3 +6703,10 @@ export.summary	Low	matala
 	Copy Keyframes	Kopioi avainkehykset
 	Paste Keyframes	Liitä avainkehykset
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}
+	Changed by hand	Muutettu käsin
+	Back to Template Value	Palauta mallin arvo
+	Changed by hand: {count}	Muutettu käsin: {count}
+	Update From Template	Päivitä mallista
+	Hand-changed values kept: {count}	Säilytetyt käsin muutetut arvot: {count}
+	Reset to Template Value	Palauta mallin arvoon
+	Apply New Version	Käytä uutta versiota

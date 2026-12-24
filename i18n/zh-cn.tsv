@@ -6681,3 +6681,10 @@
 	Copy Keyframes	复制关键帧
 	Paste Keyframes	粘贴关键帧
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	已导入：{imported}，已跳过：{skipped}（已存在），已拒绝：{failed}
+	Changed by hand	已手动修改
+	Back to Template Value	恢复为模板值
+	Changed by hand: {count}	手动修改项：{count}
+	Update From Template	从模板更新
+	Hand-changed values kept: {count}	保留的手动修改值：{count}
+	Reset to Template Value	重置为模板值
+	Apply New Version	应用新版本

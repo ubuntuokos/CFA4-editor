@@ -6703,3 +6703,10 @@ export.summary	Low	lav
 	Copy Keyframes	Kopiér nøglebilleder
 	Paste Keyframes	Indsæt nøglebilleder
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importeret: {imported}, sprunget over: {skipped} (findes allerede), afvist: {failed}
+	Changed by hand	Ændret manuelt
+	Back to Template Value	Tilbage til skabelonens værdi
+	Changed by hand: {count}	Ændret manuelt: {count}
+	Update From Template	Opdater fra skabelon
+	Hand-changed values kept: {count}	Bevarede manuelt ændrede værdier: {count}
+	Reset to Template Value	Nulstil til skabelonens værdi
+	Apply New Version	Anvend ny version

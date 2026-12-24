@@ -6646,3 +6646,10 @@ export.summary	Low	తక్కువ
 	Copy Keyframes	కీఫ్రేమ్‌లను కాపీ చేయి
 	Paste Keyframes	కీఫ్రేమ్‌లను అతికించు
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	దిగుమతి చేసినవి: {imported}, దాటవేసినవి: {skipped} (ఇప్పటికే ఉన్నాయి), తిరస్కరించినవి: {failed}
+	Changed by hand	చేతితో మార్చబడింది
+	Back to Template Value	టెంప్లేట్ విలువకు తిరిగి వెళ్లు
+	Changed by hand: {count}	చేతితో మార్చినవి: {count}
+	Update From Template	టెంప్లేట్ నుండి నవీకరించు
+	Hand-changed values kept: {count}	ఉంచిన చేతితో మార్చిన విలువలు: {count}
+	Reset to Template Value	టెంప్లేట్ విలువకు రీసెట్ చేయి
+	Apply New Version	కొత్త వెర్షన్‌ను వర్తింపజేయి

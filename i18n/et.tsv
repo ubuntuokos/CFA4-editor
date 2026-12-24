@@ -6703,3 +6703,10 @@ export.summary	Low	madal
 	Copy Keyframes	Kopeeri võtmekaadrid
 	Paste Keyframes	Kleebi võtmekaadrid
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}
+	Changed by hand	Käsitsi muudetud
+	Back to Template Value	Tagasi malli väärtusele
+	Changed by hand: {count}	Käsitsi muudetud: {count}
+	Update From Template	Uuenda mallist
+	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
+	Reset to Template Value	Lähtesta malli väärtusele
+	Apply New Version	Rakenda uus versioon

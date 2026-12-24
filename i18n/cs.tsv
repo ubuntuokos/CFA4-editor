@@ -6701,3 +6701,10 @@ export.summary	Low	nízká
 	Copy Keyframes	Kopírovat klíčové snímky
 	Paste Keyframes	Vložit klíčové snímky
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
+	Changed by hand	Změněno ručně
+	Back to Template Value	Zpět na hodnotu ze šablony
+	Changed by hand: {count}	Změněno ručně: {count}
+	Update From Template	Aktualizovat ze šablony
+	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
+	Reset to Template Value	Obnovit hodnotu ze šablony
+	Apply New Version	Použít novou verzi

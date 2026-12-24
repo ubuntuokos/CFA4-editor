@@ -6703,3 +6703,10 @@ export.summary	Low	låg
 	Copy Keyframes	Kopiera nyckelbildrutor
 	Paste Keyframes	Klistra in nyckelbildrutor
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}
+	Changed by hand	Ändrat för hand
+	Back to Template Value	Tillbaka till mallens värde
+	Changed by hand: {count}	Ändrat för hand: {count}
+	Update From Template	Uppdatera från mallen
+	Hand-changed values kept: {count}	Behållna handändrade värden: {count}
+	Reset to Template Value	Återställ till mallens värde
+	Apply New Version	Tillämpa ny version

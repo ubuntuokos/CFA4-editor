@@ -6703,3 +6703,10 @@ export.summary	Low	niska
 	Copy Keyframes	Kopiraj ključne kadrove
 	Paste Keyframes	Zalijepi ključne kadrove
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}
+	Changed by hand	Ručno promijenjeno
+	Back to Template Value	Vrati vrijednost predloška
+	Changed by hand: {count}	Ručno promijenjeno: {count}
+	Update From Template	Ažuriraj iz predloška
+	Hand-changed values kept: {count}	Zadržane ručno promijenjene vrijednosti: {count}
+	Reset to Template Value	Vrati na vrijednost predloška
+	Apply New Version	Primijeni novu verziju

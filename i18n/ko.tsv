@@ -6695,3 +6695,10 @@
 	Copy Keyframes	키프레임 복사
 	Paste Keyframes	키프레임 붙여넣기
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	가져옴: {imported}, 건너뜀: {skipped}(이미 있음), 거부됨: {failed}
+	Changed by hand	직접 변경됨
+	Back to Template Value	템플릿 값으로 되돌리기
+	Changed by hand: {count}	직접 변경됨: {count}
+	Update From Template	템플릿에서 업데이트
+	Hand-changed values kept: {count}	유지된 직접 변경 값: {count}
+	Reset to Template Value	템플릿 값으로 재설정
+	Apply New Version	새 버전 적용

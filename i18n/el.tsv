@@ -6703,3 +6703,10 @@ export.summary	Low	χαμηλή
 	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
 	Paste Keyframes	Επικόλληση καρέ-κλειδιών
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}
+	Changed by hand	Άλλαξε με το χέρι
+	Back to Template Value	Επαναφορά στην τιμή του προτύπου
+	Changed by hand: {count}	Άλλαξαν με το χέρι: {count}
+	Update From Template	Ενημέρωση από το πρότυπο
+	Hand-changed values kept: {count}	Τιμές με χειροκίνητη αλλαγή που διατηρήθηκαν: {count}
+	Reset to Template Value	Επαναφορά στην τιμή του προτύπου
+	Apply New Version	Εφαρμογή νέας έκδοσης

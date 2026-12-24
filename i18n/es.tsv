@@ -6708,3 +6708,10 @@
 	Copy Keyframes	Copiar fotogramas clave
 	Paste Keyframes	Pegar fotogramas clave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, omitidos: {skipped} (ya existen), rechazados: {failed}
+	Changed by hand	Modificado a mano
+	Back to Template Value	Volver al valor de la plantilla
+	Changed by hand: {count}	Modificado a mano: {count}
+	Update From Template	Actualizar desde la plantilla
+	Reset to Template Value	Restablecer al valor de la plantilla
+	Apply New Version	Aplicar la nueva versión
+	Hand-changed values kept: {count}	Valores modificados a mano conservados: {count}

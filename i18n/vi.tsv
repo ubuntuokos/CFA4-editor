@@ -6701,3 +6701,10 @@ export.summary	Low	thấp
 	Copy Keyframes	Sao chép khung hình chính
 	Paste Keyframes	Dán khung hình chính
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}
+	Changed by hand	Đã sửa bằng tay
+	Back to Template Value	Trở về giá trị của mẫu
+	Changed by hand: {count}	Đã sửa bằng tay: {count}
+	Update From Template	Cập nhật từ mẫu
+	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
+	Reset to Template Value	Đặt lại về giá trị của mẫu
+	Apply New Version	Áp dụng phiên bản mới

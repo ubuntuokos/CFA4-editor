@@ -6704,3 +6704,10 @@ export.summary	Low	ниско
 	Copy Keyframes	Копиране на ключови кадри
 	Paste Keyframes	Поставяне на ключови кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}
+	Changed by hand	Променено ръчно
+	Back to Template Value	Обратно към стойността от шаблона
+	Changed by hand: {count}	Променени ръчно: {count}
+	Update From Template	Обновяване от шаблона
+	Hand-changed values kept: {count}	Запазени ръчно променени стойности: {count}
+	Reset to Template Value	Нулиране към стойността от шаблона
+	Apply New Version	Прилагане на нова версия

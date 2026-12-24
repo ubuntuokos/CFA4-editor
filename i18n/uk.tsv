@@ -6684,3 +6684,10 @@
 	Copy Keyframes	Копіювати ключові кадри
 	Paste Keyframes	Вставити ключові кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}
+	Changed by hand	Змінено вручну
+	Back to Template Value	Повернути значення шаблону
+	Changed by hand: {count}	Змінено вручну: {count}
+	Update From Template	Оновити з шаблону
+	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
+	Reset to Template Value	Скинути до значення шаблону
+	Apply New Version	Застосувати нову версію

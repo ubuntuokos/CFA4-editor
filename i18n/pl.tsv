@@ -6701,3 +6701,10 @@ export.summary	Low	niska
 	Copy Keyframes	Kopiuj klatki kluczowe
 	Paste Keyframes	Wklej klatki kluczowe
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Zaimportowano: {imported}, pominięto: {skipped} (już istnieją), odrzucono: {failed}
+	Changed by hand	Zmienione ręcznie
+	Back to Template Value	Przywróć wartość z szablonu
+	Changed by hand: {count}	Zmienione ręcznie: {count}
+	Update From Template	Aktualizuj z szablonu
+	Hand-changed values kept: {count}	Zachowane wartości zmienione ręcznie: {count}
+	Reset to Template Value	Przywróć do wartości z szablonu
+	Apply New Version	Zastosuj nową wersję

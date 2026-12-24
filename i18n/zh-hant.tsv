@@ -6700,3 +6700,10 @@ export.summary	Low	低
 	Copy Keyframes	複製關鍵影格
 	Paste Keyframes	貼上關鍵影格
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	已匯入：{imported}，已略過：{skipped}（已存在），已拒絕：{failed}
+	Changed by hand	已手動修改
+	Back to Template Value	還原為範本值
+	Changed by hand: {count}	手動修改項目：{count}
+	Update From Template	從範本更新
+	Hand-changed values kept: {count}	保留的手動修改值：{count}
+	Reset to Template Value	重設為範本值
+	Apply New Version	套用新版本

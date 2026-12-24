@@ -6701,3 +6701,10 @@
 	Copy Keyframes	Copia fotogrammi chiave
 	Paste Keyframes	Incolla fotogrammi chiave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importati: {imported}, saltati: {skipped} (già presenti), rifiutati: {failed}
+	Changed by hand	Modificato a mano
+	Back to Template Value	Torna al valore del modello
+	Changed by hand: {count}	Modificati a mano: {count}
+	Update From Template	Aggiorna dal modello
+	Hand-changed values kept: {count}	Valori modificati a mano conservati: {count}
+	Reset to Template Value	Ripristina il valore del modello
+	Apply New Version	Applica nuova versione

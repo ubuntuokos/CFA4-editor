@@ -60,6 +60,8 @@ pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_merge;
+pub use graphic_merge::manual_of as graphic_manual_of;
 pub mod graphic_templates;
 pub mod graphics;
 pub mod hte;
