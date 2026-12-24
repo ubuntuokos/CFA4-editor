@@ -357,6 +357,7 @@ fn removing_a_3d_clip_removes_its_timeline_clips_and_undo_restores_them() {
     assert!(s.execute("scene3d.clipPlace", json!({"id": id})).is_err(), "no clip, no placement");
     // a project that holds such a clip survives a save and load
     let _ = std::fs::remove_dir_all(&d);
+}
 
 #[test]
 fn t01_save_reopen_keeps_cameras_and_unknown_fields() {
