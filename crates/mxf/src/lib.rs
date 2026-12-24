@@ -38,6 +38,7 @@ mod index;
 mod klv;
 pub mod mca;
 mod meta;
+pub mod mga;
 mod peek;
 pub mod regxml;
 mod source;
