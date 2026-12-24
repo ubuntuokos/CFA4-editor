@@ -5,7 +5,7 @@ use std::os::unix::net::UnixStream;
 use std::path::Path;
 
 use cfa4_ai_protocol::{Caps, ErrorCode, ErrorMessage, Limits, Loaded, Message, MessageReader, RunResult, WorkerInfo, write_message};
-use cfa4_ai_workers::{JobError, WorkerTranscriber, run_job};
+use cfa4_ai_workers::{JobError, WorkerTranscriber, run_job, run_vad};
 use cfa4_project::{Transcript, Word};
 use cfa4_speech::{Options, SpeechError, Transcriber};
 
@@ -39,7 +39,7 @@ fn fake_worker(stream: UnixStream, shm: &Path, mode: Mode) {
                     reply_to: h.id,
                     protocol: 3,
                     worker: WorkerInfo { name: "fake".into(), version: "0".into(), license: None },
-                    impls: vec!["whisper-base".into()],
+                    impls: vec!["whisper-base".into(), "silero-vad".into()],
                     limits: Limits { max_jobs: 1, max_buffer_bytes: None },
                     devices: None,
                     features: None,
@@ -65,8 +65,14 @@ fn fake_worker(stream: UnixStream, shm: &Path, mode: Mode) {
                 let audio = run.inputs.get("audio").unwrap();
                 let bytes = std::fs::read(shm.join(audio.shm.trim_start_matches('/'))).unwrap();
                 assert_eq!(bytes.len() as u64, audio.len);
-                let mut out = run.outputs.get("transcript").unwrap().clone();
-                let json = serde_json::to_vec(&transcript()).unwrap();
+                let (name, json) = if run.implementation == "silero-vad" {
+                    let n = bytes.len() / 4 / 512 + 1;
+                    let voiced: Vec<bool> = (0..n).map(|i| i % 2 == 0).collect();
+                    ("vad", serde_json::to_vec(&serde_json::json!({"window_samples": 512, "sample_rate": 16000, "voiced": voiced})).unwrap())
+                } else {
+                    ("transcript", serde_json::to_vec(&transcript()).unwrap())
+                };
+                let mut out = run.outputs.get(name).unwrap().clone();
                 let path = shm.join(out.shm.trim_start_matches('/'));
                 let mut seg = std::fs::read(&path).unwrap();
                 seg[..json.len()].copy_from_slice(&json);
@@ -81,7 +87,7 @@ fn fake_worker(stream: UnixStream, shm: &Path, mode: Mode) {
                         id: id + 1,
                         reply_to: run.id,
                         job: run.job,
-                        outputs: [("transcript".to_string(), out)].into(),
+                        outputs: [(name.to_string(), out)].into(),
                         metrics: None,
                         watermarked: None,
                     }),
@@ -178,4 +184,31 @@ fn the_real_worker_without_a_model_says_not_installed() {
         return;
     };
     assert!(matches!(t.transcribe(&[0.0; 16_000], &Options::default(), &mut |_, _| true), Err(SpeechError::NotInstalled(_))));
+}
+
+#[test]
+fn the_silero_detector_answers_one_flag_per_window_and_the_segments_are_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let (a, b) = UnixStream::pair().unwrap();
+    let shm = dir.path().to_path_buf();
+    let h = std::thread::spawn(move || fake_worker(b, &shm, Mode::Good));
+    let (voiced, window) =
+        run_vad(BufReader::new(a.try_clone().unwrap()), BufWriter::new(a), dir.path(), Path::new("/models"), &[0.0; 16_000], &mut |_, _| true).unwrap();
+    h.join().unwrap();
+    assert_eq!(window, 512);
+    assert_eq!(voiced.len(), 16_000 / 512 + 1);
+    assert!(voiced[0] && !voiced[1]);
+    assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0, "the shared-memory segments are removed");
+}
+
+#[test]
+fn the_silero_detector_without_its_model_is_model_missing_not_a_fallback() {
+    let dir = tempfile::tempdir().unwrap();
+    let (a, b) = UnixStream::pair().unwrap();
+    let shm = dir.path().to_path_buf();
+    let h = std::thread::spawn(move || fake_worker(b, &shm, Mode::ModelMissing));
+    let res = run_vad(BufReader::new(a.try_clone().unwrap()), BufWriter::new(a), dir.path(), Path::new("/models"), &[0.0; 16_000], &mut |_, _| true);
+    h.join().unwrap();
+    assert!(matches!(res, Err(JobError::Worker { code: ErrorCode::ModelMissing, .. })));
+    assert!(matches!(SpeechError::from(res.unwrap_err()), SpeechError::NotInstalled(_)));
 }

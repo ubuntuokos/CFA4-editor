@@ -521,6 +521,7 @@ graph LR
 | `cfa4-engine/shots.rs` | `cfa4-project` | `MarkerKind`, `Sequence` |
 | `cfa4-engine/shots.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/silence.rs` | `cfa4-export` | `Report` |
+| `cfa4-engine/silence.rs` | `cfa4-media` | `MediaSource` |
 | `cfa4-engine/silence.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind` |
 | `cfa4-engine/silence.rs` | `cfa4-render` | `SourceProvider`, `remix` |
 | `cfa4-engine/silence.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND` |

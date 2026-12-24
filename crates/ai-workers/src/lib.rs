@@ -10,5 +10,5 @@
 mod client;
 mod process;
 
-pub use client::{JobError, Segments, run_job};
-pub use process::WorkerTranscriber;
+pub use client::{JobError, Segments, run_job, run_vad};
+pub use process::{WorkerTranscriber, WorkerVad};

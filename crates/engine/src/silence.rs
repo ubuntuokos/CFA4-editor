@@ -193,6 +193,10 @@ pub(crate) fn voiced_frames(audio: &[f32], detector: &str) -> Result<(Vec<bool>,
             Ok((db.iter().map(|&v| v >= th).collect(), FRAME_SAMPLES))
         }
         "silero" => match silero_detector()? {
+            Detector::Worker(w) => {
+                let (v, window) = w.voiced(audio, &mut |_, _| true).map_err(|e| EngineError::Other(e.to_string()))?;
+                Ok((v, window))
+            }
             #[cfg(feature = "silero")]
             Detector::Silero(v) => {
                 let v = v.voiced(audio).map_err(|e| EngineError::Other(e.to_string()))?;
@@ -212,20 +216,32 @@ enum Detector {
     /// The Silero VAD model (feature `silero`).
     #[cfg(feature = "silero")]
     Silero(std::sync::Arc<cfa4_speech::vad::silero::SileroVad>),
+    /// The Silero VAD model run by the speech worker (`CFA4_SPEECH_WORKER`, AI-MOVE phase 3): the
+    /// model lives in the CFA4-AI_modules repository and the process boundary is the AI worker protocol.
+    Worker(std::sync::Arc<cfa4_ai_workers::WorkerVad>),
 }
+
+const VAD_NOT_DOWNLOADED: &str =
+    "the Silero VAD model is not downloaded: see `speech.vadModel`, accept its licence and run `speech.downloadVadModel`, or use detector `energy`";
 
 /// The Silero detector from the model store. Never falls back to another detector: a missing,
 /// modified or unsupported model is an error that tells the user what to do.
 fn silero_detector() -> Result<Detector> {
+    if crate::transcript::worker_configured() {
+        let dir = crate::transcript::models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
+        if !cfa4_speech::vad::silero::installed(&dir) {
+            return Err(bad(CMD_DETECT, VAD_NOT_DOWNLOADED));
+        }
+        if let Some(w) = cfa4_ai_workers::WorkerVad::from_env(dir) {
+            return Ok(Detector::Worker(std::sync::Arc::new(w)));
+        }
+    }
     #[cfg(feature = "silero")]
     {
         let dir = crate::transcript::models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
         match cfa4_speech::vad::silero::SileroVad::load(&dir) {
             Ok(v) => Ok(Detector::Silero(std::sync::Arc::new(v))),
-            Err(cfa4_speech::SpeechError::NotInstalled(_)) => Err(bad(
-                CMD_DETECT,
-                "the Silero VAD model is not downloaded: see `speech.vadModel`, accept its licence and run `speech.downloadVadModel`, or use detector `energy`",
-            )),
+            Err(cfa4_speech::SpeechError::NotInstalled(_)) => Err(bad(CMD_DETECT, VAD_NOT_DOWNLOADED)),
             Err(e) => Err(EngineError::Other(e.to_string())),
         }
     }
@@ -277,11 +293,14 @@ fn analyse(
     let sr = cfa4_speech::SAMPLE_RATE;
     let src = provider.source(r.item).ok_or_else(|| EngineError::Other("the clip's media is offline".into()))?;
     let chunk = CHUNK_SECONDS * sr as usize / FRAME_SAMPLES * FRAME_SAMPLES;
+    if let Detector::Worker(w) = detector {
+        return analyse_with_worker(&*src, w, r, sp, cancel, done);
+    }
     let mut db = Vec::with_capacity(r.total / FRAME_SAMPLES + 1);
     #[cfg(feature = "silero")]
     let mut stream = match detector {
         Detector::Silero(v) => Some((v.stream(), Vec::<f32>::new())),
-        Detector::Energy => None,
+        Detector::Energy | Detector::Worker(_) => None,
     };
     #[cfg(not(feature = "silero"))]
     let _ = detector;
@@ -321,6 +340,45 @@ fn analyse(
     };
     #[cfg(not(feature = "silero"))]
     let regions = vad::silence_regions_from_db(&db, r.total, sp);
+    let silent = regions.iter().map(|(a, d)| (r.start + *a, r.start + *a + *d)).collect();
+    Ok(Analysed { id: r.id, span: (r.start, r.start + r.duration), silent })
+}
+
+/// [`analyse`] with the speech worker: the clip's audio is read in pieces (cancelable), handed to
+/// the worker as one job (its model keeps state over the clip), and the silent regions are made
+/// from the worker's voiced flags exactly as for the in-process model.
+fn analyse_with_worker(
+    src: &dyn cfa4_media::MediaSource,
+    w: &cfa4_ai_workers::WorkerVad,
+    r: &ClipRead,
+    sp: &SilenceParams,
+    cancel: &AtomicBool,
+    done: &AtomicU64,
+) -> Result<Analysed> {
+    let sr = cfa4_speech::SAMPLE_RATE;
+    let chunk = CHUNK_SECONDS * sr as usize;
+    let mut audio: Vec<f32> = Vec::with_capacity(r.total);
+    let mut at = 0usize;
+    while at < r.total {
+        if cancel.load(Ordering::Relaxed) {
+            return Err(EngineError::Other("cancelled".into()));
+        }
+        let n = chunk.min(r.total - at);
+        let buf =
+            src.audio_stream(r.stream, r.m0.saturating_add(at as i64), n, sr).map_err(|e| EngineError::Other(format!("reading the clip's audio: {e}")))?;
+        let chans = buf.channels.len().max(1) as f32;
+        let mut mono = vec![0.0f32; n];
+        for ch in &buf.channels {
+            for (m, v) in mono.iter_mut().zip(ch) {
+                *m += *v / chans;
+            }
+        }
+        audio.extend_from_slice(&mono);
+        at += n;
+        done.fetch_add(n as u64, Ordering::Relaxed);
+    }
+    let (voiced, window) = w.voiced(&audio, &mut |_, _| !cancel.load(Ordering::Relaxed)).map_err(|e| EngineError::Other(e.to_string()))?;
+    let regions = vad::silence_regions_from_voiced(&voiced, window, r.total, sp);
     let silent = regions.iter().map(|(a, d)| (r.start + *a, r.start + *a + *d)).collect();
     Ok(Analysed { id: r.id, span: (r.start, r.start + r.duration), silent })
 }
@@ -613,7 +671,7 @@ fn vad_model(_: &mut Session, _: &Value) -> Result<Value> {
         "license": m.license, "licenseUrl": m.license_url, "source": m.source, "size": m.size(),
         "dir": dir.as_ref().map(|d| cfa4_speech::models::model_dir(d, m).to_string_lossy().to_string()),
         "installed": dir.as_ref().is_some_and(|d| cfa4_speech::vad::silero::installed(d)),
-        "detectorAvailable": cfg!(feature = "silero"),
+        "detectorAvailable": cfg!(feature = "silero") || crate::transcript::worker_configured(),
         "downloadAvailable": cfg!(feature = "speech-download"),
     }))
 }
