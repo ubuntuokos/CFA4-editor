@@ -8280,6 +8280,27 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Advertised"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Tablet"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Tablets"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "usb.rs",
    "name": "UsbCamera"
   },
@@ -10091,6 +10112,11 @@
   {
    "from": "cfa4-cli/settings_cmd.rs",
    "item": "rocm",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
+   "item": "tablets",
    "to": "cfa4-route"
   },
   {
