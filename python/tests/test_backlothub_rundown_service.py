@@ -175,3 +175,102 @@ def test_durations_overflow_is_a_controlled_error(engine: Engine) -> None:
     with pytest.raises(e.RundownDurationOverflow):
         svc.add_item(engine, r, {"block_id": b, "story_id": s, "planned_duration_tick": 1}, ME)
     assert count(engine, "rundown_item") == 1  # the failed add left nothing behind
+
+
+# ---------------------------------------------------------------- RS-3: links, traceability, search
+
+from sqlalchemy import text  # noqa: E402
+
+from cfa4_backlothub.rundown import links as lk  # noqa: E402
+from cfa4_backlothub.search import service as search  # noqa: E402
+from cfa4_backlothub.structure import entities as ent  # noqa: E402
+
+SHA = "ab" * 32
+
+
+def test_a_structural_link_is_checked_and_makes_a_new_version(engine: Engine) -> None:
+    a, b = make_production(engine, "AAA-1"), make_production(engine, "BBB-1")
+    seq_a = ent.create_entity(engine, a, {"type": "sequence", "code": "SQ010", "name": "S"}, ME)["id"]
+    seq_b = ent.create_entity(engine, b, {"type": "sequence", "code": "SQ010", "name": "S"}, ME)["id"]
+    s = _uid(_story(engine, a))
+    link = lk.add_link(engine, s, {"kind": "structure_entity", "ref_id": seq_a}, ME)
+    assert link["state"] == "ok" and svc.get_story(engine, s, ME)["current_version"] == 2
+    assert svc.get_version(engine, s, 2, ME)["snapshot"]["links"][0]["ref_id"] == seq_a
+    with pytest.raises(e.StoryLinkInvalid):  # an element of another production is missing from this one
+        lk.add_link(engine, s, {"kind": "structure_entity", "ref_id": seq_b}, ME)
+    with pytest.raises(e.StoryLinkDuplicate):
+        lk.add_link(engine, s, {"kind": "structure_entity", "ref_id": seq_a}, ME)
+    assert lk.remove_link(engine, s, {"kind": "structure_entity", "ref_id": seq_a}, ME)["removed"]
+    assert lk.list_links(engine, s, ME) == [] and svc.get_story(engine, s, ME)["current_version"] == 3
+    assert "story.link.changed" in [ev["action"] for ev in backlot_events(engine)]
+
+
+def test_a_kind_without_a_verifier_is_unavailable_and_a_project_link_is_only_a_uuid(engine: Engine) -> None:
+    pid = make_production(engine)
+    s = _uid(_story(engine, pid))
+    for kind in ("media_item", "qc_report", "delivery_package"):
+        assert kind not in lk.available_kinds()
+        with pytest.raises(e.RundownLinkKindUnavailable):
+            lk.add_link(engine, s, {"kind": kind, "ref_id": "x", **({"ref_sha256": SHA} if kind == "qc_report" else {})}, ME)
+    project = str(uuid.uuid4())
+    assert lk.add_link(engine, s, {"kind": "edit_project", "ref_id": project}, ME)["state"] == "unverified"
+    with pytest.raises(e.StoryLinkInvalid):
+        lk.add_link(engine, s, {"kind": "edit_project", "ref_id": "not-a-uuid"}, ME)
+    with pytest.raises(e.InvalidInput):
+        lk.add_link(engine, s, {"kind": "nonsense", "ref_id": "x"}, ME)
+    assert lk.trace(engine, s, ME)["unavailable"] == ["media_item", "qc_report", "delivery_package"]
+
+
+def test_the_chain_is_traceable_both_ways_and_a_vanished_target_is_a_state(engine: Engine) -> None:
+    pid = make_production(engine)
+    s1, s2 = _uid(_story(engine, pid, "S1")), _uid(_story(engine, pid, "S2"))
+    targets = {"media": "file-1", "report": "qc-1"}
+    present = {"media": True, "report": "ok"}
+
+    def media(conn: object, production_id: uuid.UUID, ref: str, sha: bytes | None) -> str:
+        return "ok" if present["media"] else "missing"
+
+    def report(conn: object, production_id: uuid.UUID, ref: str, sha: bytes | None) -> str:
+        if present["report"] == "boom":
+            raise RuntimeError("the QC service is down")
+        return str(present["report"])
+
+    lk.register_verifier("media_item", media)
+    lk.register_verifier("qc_report", report)
+    try:
+        for s in (s1, s2):
+            lk.add_link(engine, s, {"kind": "media_item", "ref_id": targets["media"]}, ME)
+        lk.add_link(engine, s1, {"kind": "qc_report", "ref_id": targets["report"], "ref_sha256": SHA}, ME)
+        with pytest.raises(e.StoryLinkInvalid):  # a digest that does not match is refused at the add
+            present["report"] = "changed"
+            lk.add_link(engine, s2, {"kind": "qc_report", "ref_id": "qc-2", "ref_sha256": SHA}, ME)
+        with pytest.raises(e.StoryLinkInvalid):  # a QC report link needs its digest
+            lk.add_link(engine, s2, {"kind": "qc_report", "ref_id": "qc-2"}, ME)
+        assert [c["kind"] for c in lk.trace(engine, s1, ME)["chain"] if c["links"]] == ["media_item", "qc_report"]
+        assert sorted(x["code"] for x in lk.by_ref(engine, pid, {"kind": "media_item", "ref_id": "file-1"}, ME)["stories"]) == ["S1", "S2"]
+        assert lk.by_ref(engine, pid, {"kind": "qc_report", "ref_id": "qc-1"}, ME)["stories"][0]["code"] == "S1"
+        # the targets go away, change, or the service is down: the query still answers, with the state of each link
+        present["media"], present["report"] = False, "changed"
+        chain = {c["kind"]: c["links"][0]["state"] for c in lk.trace(engine, s1, ME)["chain"] if c["links"]}
+        assert chain == {"media_item": "missing", "qc_report": "changed"}
+        present["report"] = "boom"
+        assert lk.list_links(engine, s1, ME)[-1]["state"] == "unverified"
+    finally:
+        lk._VERIFIERS.pop("media_item", None)  # noqa: SLF001
+        lk._VERIFIERS.pop("qc_report", None)  # noqa: SLF001
+
+
+def test_stories_and_rundowns_are_searchable_and_an_archived_one_is_not_found(engine: Engine) -> None:
+    pid = make_production(engine)
+    s = _uid(svc.create_story(engine, pid, {"code": "FLOOD", "title": "Áradás a Tisza mentén", "summary": "Gátszakadás"}, ME))
+    r = _uid(_rundown(engine, pid, "ESTI", title="Esti híradó"))
+
+    def found(kind: str, q: str) -> list[str]:
+        out = search.query(engine, {"production_id": str(pid), "types": [kind], "text": q}, ME)
+        return [h["id"] for h in out["hits"]]
+
+    assert str(s) in found("story", "aradas") and str(r) in found("rundown", "hiradó")
+    svc.archive_story(engine, s, True, ME)
+    assert str(s) not in found("story", "aradas")
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT count(*) FROM backlot.story WHERE search_vector @@ websearch_to_tsquery('backlot.backlot_hu', 'gátszakadás')")).scalar_one() == 1
