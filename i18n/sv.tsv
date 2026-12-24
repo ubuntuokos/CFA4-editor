@@ -6686,3 +6686,10 @@ export.summary	Low	låg
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varning: VRAMShare är experimentellt. Det ersätter en NVIDIA-kärnmodul med en ombyggd. Den grafiska sessionen stoppas under bytet, ett drivrutins- eller kärnfel kan stanna datorn och ge dataförlust, och stöd för ditt kortpar garanteras inte.
 	Setup guide of the VRAMShare project ({version})	VRAMShare-projektets installationsguide ({version})
 	Memory sharing between graphics cards (VRAMShare)	Minnesdelning mellan grafikkort (VRAMShare)
+	Apply Anyway	Tillämpa ändå
+	Correct clock drift (changes clip speed)	Korrigera klockdrift (ändrar klippets hastighet)
+	{name}: offset {seconds} s, reliable match	{name}: förskjutning {seconds} s, tillförlitlig matchning
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: förskjutning {seconds} s, otillförlitlig matchning. Kontrollera den eller använd markörer eller In-punkter.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
+	Analyzing audio…	Analyserar ljud…

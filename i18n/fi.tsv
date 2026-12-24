@@ -6686,3 +6686,10 @@ export.summary	Low	matala
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varoitus: VRAMShare on kokeellinen. Se korvaa NVIDIAn ydinmoduulin uudelleen käännetyllä. Graafinen istunto pysähtyy vaihdon ajaksi, ajurin tai ytimen virhe voi pysäyttää koneen ja hävittää tietoja, eikä korttiparisi tukea taata.
 	Setup guide of the VRAMShare project ({version})	VRAMShare-projektin asennusohje ({version})
 	Memory sharing between graphics cards (VRAMShare)	Näytönohjainten välinen muistin jakaminen (VRAMShare)
+	Apply Anyway	Käytä silti
+	Correct clock drift (changes clip speed)	Korjaa kellon ryömintä (muuttaa leikkeen nopeutta)
+	{name}: offset {seconds} s, reliable match	{name}: siirtymä {seconds} s, luotettava vastaavuus
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: siirtymä {seconds} s, epäluotettava vastaavuus. Tarkista se tai käytä merkkejä tai In-kohtia.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
+	Analyzing audio…	Analysoidaan ääntä…

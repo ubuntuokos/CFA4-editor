@@ -6692,3 +6692,10 @@
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Peringatan: VRAMShare bersifat eksperimental. Ia mengganti modul kernel NVIDIA dengan hasil bangun ulang. Sesi grafis berhenti selama penggantian, kesalahan driver atau kernel dapat menghentikan komputer dan menghilangkan data, dan dukungan untuk pasangan kartu Anda tidak dijamin.
 	Setup guide of the VRAMShare project ({version})	Panduan pemasangan proyek VRAMShare ({version})
 	Memory sharing between graphics cards (VRAMShare)	Berbagi memori antar kartu grafis (VRAMShare)
+	Apply Anyway	Tetap terapkan
+	Correct clock drift (changes clip speed)	Koreksi pergeseran jam (mengubah kecepatan klip)
+	{name}: offset {seconds} s, reliable match	{name}: selisih {seconds} d, kecocokan andal
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: selisih {seconds} d, kecocokan tidak andal. Periksa, atau gunakan penanda atau titik In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
+	Analyzing audio…	Menganalisis audio…

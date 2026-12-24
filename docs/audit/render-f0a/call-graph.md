@@ -138,7 +138,7 @@ graph LR
 | `cfa4-cli/media_ops.rs` | `cfa4-ffmpeg` | `MIN_VERSION` |
 | `cfa4-cli/probe.rs` | `cfa4-media` | `MediaInfo`, `MediaSource`, `encrypted`, `open_with_fallback`, `reader`, `sequence`, `wav` |
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
+| `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report` |
 | `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
 | `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `clip_ops`, `mixer`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
@@ -427,7 +427,7 @@ graph LR
 | `cfa4-engine/proxies.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/qc.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/qc.rs` | `cfa4-media` | `SharedReader`, `reader` |
-| `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report`, `userdir` |
+| `cfa4-engine/qc.rs` | `cfa4-qc` | `Expectation`, `catalog`, `check_with_outputs`, `expect`, `profile`, `report` |
 | `cfa4-engine/quick_clip.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/quick_clip_captions.rs` | `cfa4-project` | `Caption`, `CaptionAlign`, `CaptionTrack` |
 | `cfa4-engine/quick_clip_captions.rs` | `cfa4-time` | `Tick` |
@@ -445,8 +445,6 @@ graph LR
 | `cfa4-engine/quick_clip_suggest.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/quick_clip_template.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/quick_clip_template.rs` | `cfa4-time` | `Tick` |
-| `cfa4-engine/quick_clip_variants.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/quick_clip_variants.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect`, `mask` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
@@ -1034,7 +1032,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 883 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 885 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 

@@ -6664,3 +6664,10 @@
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告：VRAMShare 仍处于实验阶段。它会用重新编译的模块替换 NVIDIA 内核模块。替换期间图形会话会停止，驱动或内核故障可能导致计算机停机并丢失数据，且不保证支持您的显卡组合。
 	Setup guide of the VRAMShare project ({version})	VRAMShare 项目安装指南（{version}）
 	Memory sharing between graphics cards (VRAMShare)	显卡之间的内存共享（VRAMShare）
+	Apply Anyway	仍然应用
+	Correct clock drift (changes clip speed)	校正时钟漂移（会改变剪辑速度）
+	{name}: offset {seconds} s, reliable match	{name}：偏移 {seconds} 秒，匹配可靠
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}：偏移 {seconds} 秒，匹配不可靠。请检查，或改用标记或入点。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
+	Analyzing audio…	正在分析音频…

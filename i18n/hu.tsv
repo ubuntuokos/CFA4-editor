@@ -6918,3 +6918,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Figyelmeztetés: a VRAMShare kísérleti. Egy NVIDIA kernelmodult újrafordítottra cserél. A csere alatt a grafikus munkamenet leáll, egy meghajtó- vagy kernelhiba megállíthatja a gépet és adatvesztést okozhat, és a kártyapárod támogatása nem garantált.
 	Setup guide of the VRAMShare project ({version})	A VRAMShare projekt telepítési útmutatója ({version})
 	Memory sharing between graphics cards (VRAMShare)	Memóriamegosztás a grafikus kártyák között (VRAMShare)
+	Apply Anyway	Alkalmazás mégis
+	Correct clock drift (changes clip speed)	Órajel-sodródás javítása (módosítja a klip sebességét)
+	{name}: offset {seconds} s, reliable match	{name}: eltolás {seconds} s, megbízható egyezés
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: eltolás {seconds} s, megbízhatatlan egyezés. Ellenőrizze, vagy használjon jelölőt vagy In pontot.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
+	Analyzing audio…	Hang elemzése…

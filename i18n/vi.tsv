@@ -6684,3 +6684,10 @@ export.summary	Low	thấp
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Cảnh báo: VRAMShare đang thử nghiệm. Nó thay một mô-đun nhân của NVIDIA bằng bản biên dịch lại. Phiên đồ họa dừng trong lúc thay, lỗi trình điều khiển hoặc nhân có thể làm treo máy và mất dữ liệu, và không đảm bảo hỗ trợ cặp card của bạn.
 	Setup guide of the VRAMShare project ({version})	Hướng dẫn cài đặt của dự án VRAMShare ({version})
 	Memory sharing between graphics cards (VRAMShare)	Chia sẻ bộ nhớ giữa các card đồ họa (VRAMShare)
+	Apply Anyway	Vẫn áp dụng
+	Correct clock drift (changes clip speed)	Sửa độ trôi đồng hồ (thay đổi tốc độ clip)
+	{name}: offset {seconds} s, reliable match	{name}: độ lệch {seconds} giây, khớp đáng tin cậy
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: độ lệch {seconds} giây, khớp không đáng tin cậy. Hãy kiểm tra, hoặc dùng điểm đánh dấu hay điểm In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
+	Analyzing audio…	Đang phân tích âm thanh…
