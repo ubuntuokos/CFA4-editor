@@ -24,6 +24,7 @@ pub mod autosave;
 pub mod background;
 pub mod beat_markers;
 pub mod calibration_noise;
+pub mod camera_hw;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
@@ -786,6 +787,8 @@ pub struct Session {
     /// Speech recogniser for `transcript.generate` (None = the Whisper model named by the command,
     /// feature `whisper`). Hosts and tests install one here.
     pub transcriber: Option<Arc<dyn cfa4_speech::Transcriber>>,
+    /// Camera hardware backend for `devices.camera.*` (None: the commands say it is not available).
+    pub camera_host: Option<Arc<dyn camera_hw::CameraHost>>,
     /// The Events panel log: failed commands, job results, auto-save errors, messages.
     pub log: panels::EventLog,
     /// Media Browser navigation (directory, back / forward history, selected files).
@@ -918,6 +921,7 @@ impl Session {
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
+            camera_host: None,
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
