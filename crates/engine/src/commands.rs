@@ -895,6 +895,8 @@ fn import_source(
     identity: cfa4_project::MediaIdentity,
     bin: Option<cfa4_project::BinId>,
 ) -> Result<ItemId> {
+    let icc = s.project.settings.still_icc;
+    let src = if icc { src } else { src.without_icc().unwrap_or(src) };
     let mut info = src.info().clone();
     // Settings ▸ Labels ▸ Label Defaults
     let label = s.prefs.labels.for_media(info.kind, info.has_video(), info.has_audio());
@@ -924,7 +926,7 @@ fn import_source(
             bin,
         ))
     })?;
-    s.media.insert_file(id, path, src);
+    s.media.insert_file_as(id, path, src, false, icc);
     Ok(id)
 }
 

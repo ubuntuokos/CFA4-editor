@@ -223,7 +223,7 @@ graph LR
 | `cfa4-engine/color.rs` | `cfa4-color` | `ColorSpace`, `clf_broadcast` |
 | `cfa4-engine/color.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/color.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo` |
+| `cfa4-engine/color.rs` | `cfa4-media` | `AudioStreamInfo`, `MediaKind`, `still` |
 | `cfa4-engine/color.rs` | `cfa4-project` | `ClipId`, `DnxConventions`, `MAX_LUT_TEXT_BYTES`, `MAX_PIXEL_ASPECT`, `MediaRef`, `Param`, `TrackItem`, `checked_par` |
 | `cfa4-engine/color.rs` | `cfa4-render` | `RenderOptions`, `color_match`, `colorman`, `lumetri_presets`, `luts`, `render_clip`, `render_sequence` |
 | `cfa4-engine/color.rs` | `cfa4-time` | `Tick` |
@@ -345,7 +345,7 @@ graph LR
 | `cfa4-engine/media_browser.rs` | `cfa4-project` | `BinId`, `ItemId`, `MediaRef` |
 | `cfa4-engine/media_browser.rs` | `cfa4-time` | `TimeDisplay`, `format_time` |
 | `cfa4-engine/media_pool.rs` | `cfa4-frame` | `AudioBuffer` |
-| `cfa4-engine/media_pool.rs` | `cfa4-media` | `FrameRequest`, `Generator`, `MediaKind`, `ObjectAudio`, `Result`, `SharedReader`, `generators`, `open_bytes`, `open_with_fallback`, `pending`, `reader`, `sequence`, `wav` |
+| `cfa4-engine/media_pool.rs` | `cfa4-media` | `FrameRequest`, `Generator`, `MediaKind`, `ObjectAudio`, `Result`, `SharedReader`, `generators`, `open_bytes`, `open_with_fallback`, `pending`, `reader`, `sequence`, `still`, `wav` |
 | `cfa4-engine/media_pool.rs` | `cfa4-project` | `DnxConventions`, `ItemId`, `ItemKind`, `Label` |
 | `cfa4-engine/media_pool.rs` | `cfa4-render` | `SourceProvider`, `colorman`, `offline`, `source_size` |
 | `cfa4-engine/media_pool.rs` | `cfa4-testkit` | `fixtures`, `fixtures_dir`, `oracle` |
@@ -721,8 +721,8 @@ graph LR
 | `cfa4-media/still/exr.rs` | `cfa4-color` | `ColorInfo`, `spaces` |
 | `cfa4-media/still/exr.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/exr.rs` | `cfa4-time` | `FrameRate` |
-| `cfa4-media/still/gainmap.rs` | `cfa4-color` | `ColorInfo`, `to_linear` |
-| `cfa4-media/still/gainmap.rs` | `cfa4-frame` | `VideoFrame` |
+| `cfa4-media/still/gainmap.rs` | `cfa4-color` | `ColorInfo`, `spaces`, `to_linear` |
+| `cfa4-media/still/gainmap.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-media/still/gainmap.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-media/still/hdr.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/still/hdr.rs` | `cfa4-frame` | `VideoFrame` |
@@ -730,9 +730,12 @@ graph LR
 | `cfa4-media/still/heic.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/still/heic.rs` | `cfa4-frame` | `Chroma` |
 | `cfa4-media/still/heic.rs` | `cfa4-time` | `Tick` |
+| `cfa4-media/still/icc.rs` | `cfa4-color` | `Gamut`, `from_linear`, `spaces`, `to_linear` |
 | `cfa4-media/still/jxl.rs` | `cfa4-color` | `ColorInfo`, `to_linear` |
 | `cfa4-media/still/jxl.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/jxl.rs` | `cfa4-time` | `FrameRate` |
+| `cfa4-media/still/profiled.rs` | `cfa4-color` | `ColorInfo` |
+| `cfa4-media/still/profiled.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/rw2.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-media/still/rw2.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-media/still/rw2.rs` | `cfa4-time` | `FrameRate`, `Tick` |
@@ -1036,7 +1039,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 887 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (38)
 
@@ -1096,7 +1099,7 @@ A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-time` | `lib.rs` | enum | `TimeDisplay` |
 | `cfa4-time` | `lib.rs` | struct | `TimeRange` |
 
-### Job, sor, folyamat, megszakítás (37)
+### Job, sor, folyamat, megszakítás (38)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1125,6 +1128,7 @@ A többi 886 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-golden` | `validation.rs` | enum | `Status` |
 | `cfa4-gstreamer` | `lib.rs` | struct | `ElementStatus` |
 | `cfa4-gstreamer` | `lib.rs` | struct | `Status` |
+| `cfa4-media` | `still/icc.rs` | enum | `IccStatus` |
 | `cfa4-qc` | `report.rs` | enum | `RenderStatus` |
 | `cfa4-qc` | `report.rs` | enum | `Status` |
 | `cfa4-render` | `cftrack.rs` | struct | `CorrStep` |

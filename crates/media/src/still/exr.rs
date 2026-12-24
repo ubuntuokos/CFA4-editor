@@ -22,8 +22,6 @@
 pub mod inflate;
 pub mod piz;
 
-use std::sync::Arc;
-
 use cfa4_color::{ColorInfo, Transfer};
 use cfa4_frame::VideoFrame;
 use cfa4_time::FrameRate;
@@ -94,7 +92,7 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
         start_timecode,
         file_size: Some(bytes.len() as u64),
     };
-    Ok(StillSource { info, frame: Arc::new(d.frame) })
+    Ok(StillSource::from_frame(info, d.frame))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

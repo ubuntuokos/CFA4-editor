@@ -345,6 +345,13 @@ class InterpretFootageDialog(QDialog):
         self.detected = QLabel(fmt("Media colour space (from file metadata): {detected}", detected="—"), self)
         self.detected.setObjectName("interpretFootage.detected")
         layout.addWidget(self.detected)
+        # a still's embedded ICC profile: shown only when the file has one
+        self.icc = QLabel(self)
+        self.icc.setObjectName("interpretFootage.icc")
+        self.icc.setTextFormat(Qt.TextFormat.PlainText)
+        self.icc.setWordWrap(True)
+        self.icc.setVisible(False)
+        layout.addWidget(self.icc)
         layout.addWidget(QLabel(tr("Override media colour space:"), self))
         self.group = QButtonGroup(self)
         self.choices: dict[str, QRadioButton] = {}
@@ -432,6 +439,16 @@ class InterpretFootageDialog(QDialog):
             return
         self.detected.setText(fmt("Media colour space (from file metadata): {detected}",
                                   detected=str(result.get("detectedLabel") or "—")))
+        icc = result.get("icc")
+        if isinstance(icc, dict):
+            status = icc.get("status")
+            if status == "applied":
+                self.icc.setText(fmt("ICC profile: {profile}", profile=str(icc.get("profile") or "ICC")))
+            elif status == "unusable":
+                self.icc.setText(tr("ICC profile: damaged or unsupported, shown as sRGB"))
+            else:
+                self.icc.setText(tr("ICC profile: not used"))
+            self.icc.setVisible(True)
         self._override = result.get("override") if isinstance(result.get("override"), str) else None
         self._select(self._override)
 

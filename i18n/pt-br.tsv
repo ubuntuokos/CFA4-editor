@@ -6701,3 +6701,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
 	Analyzing audio…	Analisando o áudio…
+	Use embedded ICC color profiles in still images	Usar os perfis de cor ICC incorporados nas imagens estáticas
+	ICC profile: {profile}	Perfil ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Perfil ICC: danificado ou não compatível, exibido como sRGB
+	ICC profile: not used	Perfil ICC: não usado

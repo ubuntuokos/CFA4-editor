@@ -244,6 +244,15 @@ pub trait MediaSource: Send + Sync {
     fn carrier(&self) -> Option<SharedSource> {
         None
     }
+    /// This still read without its embedded ICC profile (the samples as sRGB, the reading of
+    /// projects saved before profiles were honoured). `None` when the source applies none.
+    fn without_icc(&self) -> Option<SharedSource> {
+        None
+    }
+    /// What became of the still's embedded ICC profile; `None` when it has none.
+    fn icc_status(&self) -> Option<still::IccStatus> {
+        None
+    }
     /// Interpret Footage ▸ DNx conventions (CFA4-DNX-SPEC-001 R5, D2): decode DNx (VC-3) video
     /// with FFmpeg's conventions (`Some(true)`), by SMPTE ST 2019-1 (`Some(false)`), or as the
     /// source detects from its container (`None`). Decoders made afterwards use it: call it on a

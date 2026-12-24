@@ -13,7 +13,7 @@ Automation ids (egui's, ``<p>`` from :data:`MENU_DIALOGS`): ``<p>.ok``, ``<p>.ca
 ``find.row.<n>.column|operator|text`` and ``find.match.<all|any>``; Project Settings tabs
 ``projectSettings.tab.<general|scratchDisks|ingest>``, scratch rows ``projectSettings.scratch.<key>``
 with ``.browse`` / ``.same``, ``projectSettings.ingest.<enabled|action|destination>``,
-``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``.
+``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``, ``projectSettings.stillIcc``.
 """
 
 from __future__ import annotations
@@ -362,6 +362,11 @@ class MenuDialog(ClipDialog):
         self._heading(N_("Video"))
         displays = _pairs(self.info.get("videoDisplays"))
         self.combo("projectSettings.videoDisplay", N_("Display Format:"), p.get("videoDisplay"), displays, lambda v: p.__setitem__("videoDisplay", v))
+        icc = QCheckBox(tr("Use embedded ICC color profiles in still images"), self)
+        icc.setObjectName("projectSettings.stillIcc")
+        icc.setChecked(p.get("stillIcc") is True)
+        icc.toggled.connect(lambda on: p.__setitem__("stillIcc", on))
+        self.body_lay.addWidget(icc)
         self._heading(N_("Audio"))
         audio = [("Audio Samples", N_("Audio Samples")), ("Milliseconds", N_("Milliseconds"))]
         self.combo("projectSettings.audioDisplay", N_("Display Format:"), p.get("audioDisplay"), audio, lambda v: p.__setitem__("audioDisplay", v))
@@ -628,6 +633,7 @@ class MenuDialog(ClipDialog):
                     "captureFormat": p.get("captureFormat"),
                     "titleSafe": p.get("titleSafe"),
                     "actionSafe": p.get("actionSafe"),
+                    "stillIcc": p.get("stillIcc"),
                 },
             ),
             ("file.projectSettings.scratchDisks", {k: p.get(k) for k, _l in SCRATCH}),

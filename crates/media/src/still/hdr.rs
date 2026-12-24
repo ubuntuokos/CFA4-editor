@@ -7,8 +7,6 @@
 //! `PRIMARIES` header lines are not applied, which is what other readers do too; the XYZE colour
 //! format is refused.
 
-use std::sync::Arc;
-
 use cfa4_color::{ColorInfo, Transfer};
 use cfa4_frame::VideoFrame;
 use cfa4_time::FrameRate;
@@ -57,7 +55,7 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
         start_timecode: None,
         file_size: Some(bytes.len() as u64),
     };
-    Ok(StillSource { info, frame: Arc::new(frame) })
+    Ok(StillSource::from_frame(info, frame))
 }
 
 /// One resolution-line axis: `(is_x, positive)`.

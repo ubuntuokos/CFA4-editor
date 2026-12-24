@@ -6693,3 +6693,7 @@ export.summary	Low	madal
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
+	Use embedded ICC color profiles in still images	Kasuta fotodes manustatud ICC värviprofiile
+	ICC profile: {profile}	ICC-profiil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiil: rikutud või toetamata, kuvatakse sRGB-na
+	ICC profile: not used	ICC-profiil: ei kasutata

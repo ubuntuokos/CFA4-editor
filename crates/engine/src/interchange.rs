@@ -159,7 +159,7 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format) -> Resu
         let item_media = s.project.item(id).and_then(|i| i.as_media()).cloned();
         let carrier = item_media.as_ref().is_some_and(|m| m.interpret.auro_as_carrier);
         match s.media.open_file(&file, &*s.services).ok().map(|src| match &item_media {
-            Some(m) => crate::media_pool::interpreted(m, src),
+            Some(m) => crate::media_pool::interpreted(m, src, s.project.settings.still_icc),
             None => src,
         }) {
             Some(src) => {
@@ -185,7 +185,8 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format) -> Resu
                     proj.resolve_placed_auto_points(|seq| !before.contains(&seq), |source| source.id == id);
                     Ok(())
                 })?;
-                s.media.insert_file_as(id, &mpath, src, carrier);
+                let icc = item_media.as_ref().map_or(s.project.settings.still_icc, |m| crate::media_pool::applies_icc(s.project.settings.still_icc, m));
+                s.media.insert_file_as(id, &mpath, src, carrier, icc);
                 linked += 1;
             }
             None => offline.push(mpath),

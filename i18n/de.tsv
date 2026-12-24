@@ -6698,3 +6698,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Use embedded ICC color profiles in still images	Eingebettete ICC-Farbprofile in Standbildern verwenden
+	ICC profile: {profile}	ICC-Profil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-Profil: beschädigt oder nicht unterstützt, wird als sRGB angezeigt
+	ICC profile: not used	ICC-Profil: nicht verwendet

@@ -139,7 +139,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             "General…",
             &["File", "Project Settings"],
             None,
-            r#"{"renderer":"gpu|software"?,"videoDisplay":"timecode|feet35|feet16|frames"?,"audioDisplay":"samples|milliseconds"?,"captureFormat":"DV|HDV"?,"titleSafe":[h,v]?,"actionSafe":[h,v]?}"#,
+            r#"{"renderer":"gpu|software"?,"videoDisplay":"timecode|feet35|feet16|frames"?,"audioDisplay":"samples|milliseconds"?,"captureFormat":"DV|HDV"?,"titleSafe":[h,v]?,"actionSafe":[h,v]?,"stillIcc":bool?}"#,
             always,
             project_settings_general,
         ),
@@ -897,6 +897,7 @@ pub(crate) fn general_json(st: &cfa4_project::ProjectSettings) -> Value {
         "captureFormat": st.capture_format,
         "titleSafe": [st.title_safe.0, st.title_safe.1],
         "actionSafe": [st.action_safe.0, st.action_safe.1],
+        "stillIcc": st.still_icc,
     })
 }
 
@@ -936,6 +937,9 @@ fn project_settings_general(s: &mut Session, p: &Value) -> Result<Value> {
     }
     if let Some(a) = pair_p(p, "actionSafe") {
         st.action_safe = a;
+    }
+    if let Some(on) = bool_p(p, "stillIcc") {
+        st.still_icc = on;
     }
     if st != s.project.settings {
         s.edit("Project Settings", |pr, _| {

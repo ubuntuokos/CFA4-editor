@@ -15,13 +15,12 @@
 //! with the weight `w` = 1 for the full alternate rendition. The map is upsampled bilinearly to the
 //! base picture's size.
 
-use std::sync::Arc;
-
 use cfa4_color::{ColorInfo, Transfer};
-use cfa4_frame::VideoFrame;
+use cfa4_frame::{PixelData, VideoFrame};
 use cfa4_time::FrameRate;
 
-use super::{DEFAULT_STILL_DURATION, StillSource};
+use super::icc::{IccStatus, Profile};
+use super::{DEFAULT_STILL_DURATION, Profiled, StillSource};
 use crate::{MediaError, MediaInfo, MediaKind, Result, VideoStreamInfo};
 
 pub mod iso;
@@ -287,6 +286,50 @@ pub fn probe(name: &str, b: &[u8]) -> Result<Probe> {
 const LINEAR_709: ColorInfo = ColorInfo { transfer: Transfer::Linear, ..ColorInfo::SRGB_FULL };
 
 /// Open a JPEG as a still when it is a gain map or MPF file (`None`: a plain JPEG for the usual path).
+/// The embedded ICC profile of a gain map (`JPEG`) or multi-picture (`MPO`) file applied to the
+/// picture `source` shows. A gain map is already linearised with the sRGB curve, so only a
+/// profile with that curve and other primaries (Display P3) changes it.
+fn gain_map_profile(b: &[u8], codec: &str, source: &StillSource) -> Option<Profiled> {
+    let icc = super::profiled::embedded_icc(b)?;
+    let frame = source.frame();
+    let mut out = Profiled { frame: frame.clone(), unmanaged: None, has_alpha: false, pixel_format: source.pixel_format(), status: None };
+    let Some(profile) = Profile::parse(&icc, false) else {
+        out.status = Some(IccStatus::Unusable);
+        return Some(out);
+    };
+    let name = profile.name().to_string();
+    out.status = Some(IccStatus::Applied(name));
+    if profile.is_srgb() {
+        return Some(out);
+    }
+    match (&frame.data, codec) {
+        (PixelData::RgbaF32(linear), "JPEG") => match profile.srgb_curve_matrix() {
+            Some(m) => {
+                let mut px = linear.to_vec();
+                for p in px.chunks_exact_mut(4) {
+                    if let [r, g, bl, _] = p {
+                        [*r, *g, *bl] = cfa4_color::spaces::apply3(&m, [*r, *g, *bl]);
+                    }
+                }
+                let mut managed = VideoFrame::rgba_f32(frame.width, frame.height, px);
+                managed.color = frame.color;
+                out.unmanaged = Some(std::mem::replace(&mut out.frame, managed));
+            }
+            None => out.status = Some(IccStatus::NotUsed),
+        },
+        (PixelData::Rgba8(rgba), _) => match profile.convert_rgba8(rgba) {
+            Some(linear) => {
+                let mut managed = VideoFrame::rgba_f32(frame.width, frame.height, linear);
+                managed.color = LINEAR_709;
+                out.unmanaged = Some(std::mem::replace(&mut out.frame, managed));
+            }
+            None => out.status = Some(IccStatus::Unusable),
+        },
+        _ => out.status = Some(IccStatus::NotUsed),
+    }
+    Some(out)
+}
+
 pub fn still(name: &str, b: &[u8]) -> Result<Option<StillSource>> {
     let (frame, codec, pixel_format, color) = match probe(name, b)? {
         Probe::Plain => return Ok(None),
@@ -326,7 +369,11 @@ pub fn still(name: &str, b: &[u8]) -> Result<Option<StillSource>> {
         start_timecode: None,
         file_size: Some(b.len() as u64),
     };
-    Ok(Some(StillSource { info, frame: Arc::new(frame) }))
+    let source = StillSource::from_frame(info, frame);
+    Ok(Some(match gain_map_profile(b, codec, &source) {
+        Some(p) => source.with_profiled(p),
+        None => source,
+    }))
 }
 
 #[cfg(test)]

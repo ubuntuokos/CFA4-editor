@@ -6693,3 +6693,7 @@ export.summary	Low	nizak
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tokom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Use embedded ICC color profiles in still images	Koristi ugrađene ICC profile boja u nepokretnim slikama
+	ICC profile: {profile}	ICC profil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC profil: oštećen ili nepodržan, prikazuje se kao sRGB
+	ICC profile: not used	ICC profil: ne koristi se

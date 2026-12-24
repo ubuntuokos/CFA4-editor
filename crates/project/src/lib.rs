@@ -1307,6 +1307,11 @@ pub struct ProjectSettings {
     /// Project Settings ▸ Scratch Disks. Schema v11.
     #[serde(default)]
     pub scratch: ScratchDisks,
+    /// Read the ICC profiles embedded in still images (PNG, JPEG, TIFF, HEIF, JPEG XL) and
+    /// convert to the working colour space. On in new projects; off in projects saved before it,
+    /// so their pictures keep their look. Schema v23.
+    #[serde(default)]
+    pub still_icc: bool,
 }
 
 fn title_safe_default() -> (f64, f64) {
@@ -1374,6 +1379,7 @@ impl Default for ProjectSettings {
             action_safe: action_safe_default(),
             capture_format: capture_format_default(),
             scratch: ScratchDisks::default(),
+            still_icc: true,
         }
     }
 }

@@ -129,7 +129,7 @@ impl Session {
             let Ok(file) = self.media.follow(path) else { continue };
             // Opened the way import opens it, so the info is what a new import would get.
             // (an Auro-3D carrier played as its own channels stays one, #323)
-            match self.media.open_file(&file, &*self.services).map(|src| crate::media_pool::interpreted(m, src)) {
+            match self.media.open_file(&file, &*self.services).map(|src| crate::media_pool::interpreted(m, src, self.project.settings.still_icc)) {
                 Ok(src) => {
                     let mut info = src.info().clone();
                     if info.kind == cfa4_media::MediaKind::Still
@@ -150,16 +150,19 @@ impl Session {
         if fresh.is_empty() {
             return Ok(json!({"refreshed": []}));
         }
+        let still_icc = self.project.settings.still_icc;
         let p = Arc::make_mut(&mut self.project);
         let mut refreshed: Vec<ItemId> = Vec::new();
         for (id, path, info, identity, src, carrier) in fresh {
+            let mut icc = still_icc;
             if let Some(m) = p.item_mut(id).and_then(|i| i.as_media_mut()) {
+                icc = crate::media_pool::applies_icc(still_icc, m);
                 m.info = info;
                 if identity.is_some() {
                     m.identity = identity;
                 }
             }
-            self.media.insert_file_as(id, &path, src, carrier);
+            self.media.insert_file_as(id, &path, src, carrier, icc);
             refreshed.push(id);
         }
         self.bump_view();

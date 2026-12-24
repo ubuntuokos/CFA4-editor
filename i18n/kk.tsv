@@ -6693,3 +6693,7 @@ export.summary	Low	төмен
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
 	Analyzing audio…	Дыбыс талдануда…
+	Use embedded ICC color profiles in still images	Қозғалмайтын суреттердегі кірістірілген ICC түс профильдерін пайдалану
+	ICC profile: {profile}	ICC профилі: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC профилі: бүлінген немесе қолдау көрсетілмейді, sRGB ретінде көрсетіледі
+	ICC profile: not used	ICC профилі: пайдаланылмайды

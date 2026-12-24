@@ -400,7 +400,7 @@ fn interpret(s: &mut Session, p: &Value) -> Result<Value> {
             }
             let mut m = m.clone();
             m.interpret.auro_as_carrier = !on;
-            audio.push((*i, crate::media_pool::interpreted(&m, src).info().audio_streams.clone()));
+            audio.push((*i, crate::media_pool::interpreted(&m, src, s.project.settings.still_icc).info().audio_streams.clone()));
         }
     }
     // only the Auro-3D setting, and no selected item is a carrier it changes: no undo step
@@ -524,7 +524,24 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
     let Some(ItemKind::Media(m)) = s.project.item(id).map(|i| &i.kind) else { return Err(bad("media.colorInfo", "not a media item")) };
     let detected = m.info.video.as_ref().map(|v| ColorSpace::from_info(&v.color));
     let effective = detected.map(|d| cfa4_render::colorman::effective_space(m, d)).or(m.interpret.color_space);
+    // the embedded ICC profile of a still, as the open source read it
+    let icc = m
+        .info
+        .video
+        .as_ref()
+        .filter(|_| matches!(m.info.kind, cfa4_media::MediaKind::Still | cfa4_media::MediaKind::ImageSequence))
+        .and_then(|_| s.media.full_res_source(&s.project, id, &*s.services))
+        .and_then(|src| src.icc_status())
+        .map(|status| {
+            use cfa4_media::still::IccStatus;
+            match status {
+                IccStatus::Applied(name) => json!({"status": "applied", "profile": name}),
+                IccStatus::Unusable => json!({"status": "unusable"}),
+                IccStatus::NotUsed => json!({"status": "notUsed"}),
+            }
+        });
     Ok(json!({
+        "icc": icc,
         "detected": detected.map(|c| c.id()),
         "detectedLabel": detected.map(|c| c.label()),
         "metadata": m.info.video.as_ref().map(|v| json!({"transfer": format!("{:?}", v.color.transfer), "primaries": format!("{:?}", v.color.primaries), "matrix": format!("{:?}", v.color.matrix), "range": format!("{:?}", v.color.range)})),

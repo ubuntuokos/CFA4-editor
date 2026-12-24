@@ -131,7 +131,7 @@ fn menu_defaults(s: &mut Session, id: &str, p: &Value) -> Result<(Value, Value)>
                 json!({
                     "tab": tab,
                     "renderer": general["renderer"], "videoDisplay": general["videoDisplay"], "audioDisplay": general["audioDisplay"],
-                    "captureFormat": general["captureFormat"], "titleSafe": general["titleSafe"], "actionSafe": general["actionSafe"],
+                    "captureFormat": general["captureFormat"], "titleSafe": general["titleSafe"], "actionSafe": general["actionSafe"], "stillIcc": general["stillIcc"],
                     "captured": sc.captured, "videoPreviews": sc.video_previews, "audioPreviews": sc.audio_previews, "autoSave": sc.auto_save,
                     "ingest": ingest.clone(),
                 }),

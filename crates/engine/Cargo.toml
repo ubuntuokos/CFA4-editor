@@ -103,6 +103,7 @@ web-time = "1"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }
 cfa4-testkit = { workspace = true }
+moxcms = "0.8.1"
 cfa4-h264enc = { workspace = true }
 cfa4-hevc = { workspace = true }
 cfa4-av1 = { workspace = true }

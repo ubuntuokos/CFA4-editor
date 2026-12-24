@@ -16,9 +16,14 @@ pub mod hdr;
 pub mod heic;
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 pub mod heif;
+pub mod icc;
 pub mod jxl;
+mod profiled;
 pub mod rw2;
 mod ycbcr_tiff;
+
+pub use icc::IccStatus;
+pub(crate) use profiled::{Profiled, jxl as profiled_jxl, profiled};
 
 /// Default still duration (Premiere's preference default is 5 seconds).
 pub const DEFAULT_STILL_DURATION: Tick = Tick(5 * TICKS_PER_SECOND);
@@ -138,6 +143,10 @@ fn jxl_raster(name: &str, bytes: &[u8]) -> Result<Raster> {
 pub struct StillSource {
     info: MediaInfo,
     frame: Arc<VideoFrame>,
+    /// The picture as it reads without its embedded ICC profile (or PNG cICP chunk), when
+    /// that differs from `frame`.
+    unmanaged: Option<Arc<VideoFrame>>,
+    icc: Option<IccStatus>,
 }
 
 impl StillSource {
@@ -161,13 +170,36 @@ impl StillSource {
         {
             return Ok(s);
         }
-        let r = decode_raster(name, bytes)?;
-        Ok(Self::from_rgba(name, r.width, r.height, r.rgba, r.has_alpha, bytes.len() as u64))
+        let p = profiled(name, bytes)?;
+        let mut s = Self::from_rgba(name, p.frame.width, p.frame.height, Vec::new(), p.has_alpha, bytes.len() as u64);
+        if let Some(v) = s.info.video.as_mut() {
+            v.pixel_format = p.pixel_format.clone();
+        }
+        Ok(s.with_profiled(p))
+    }
+
+    pub(crate) fn frame(&self) -> &VideoFrame {
+        &self.frame
+    }
+
+    pub(crate) fn pixel_format(&self) -> String {
+        self.info.video.as_ref().map(|v| v.pixel_format.clone()).unwrap_or_default()
+    }
+
+    /// This still showing the picture of `p` and what became of its profile.
+    pub(crate) fn with_profiled(mut self, p: Profiled) -> Self {
+        if let Some(v) = self.info.video.as_mut() {
+            v.color = p.frame.color;
+        }
+        self.frame = Arc::new(p.frame);
+        self.unmanaged = p.unmanaged.map(Arc::new);
+        self.icc = p.status;
+        self
     }
 
     /// A still showing `frame`, described by `info`.
     pub(crate) fn from_frame(info: MediaInfo, frame: VideoFrame) -> Self {
-        Self { info, frame: Arc::new(frame) }
+        Self { info, frame: Arc::new(frame), unmanaged: None, icc: None }
     }
 
     pub fn from_rgba(name: &str, w: u32, h: u32, rgba: Vec<u8>, has_alpha: bool, file_size: u64) -> Self {
@@ -193,7 +225,7 @@ impl StillSource {
             start_timecode: None,
             file_size: Some(file_size),
         };
-        Self { info, frame: Arc::new(VideoFrame::rgba8(w, h, rgba)) }
+        Self::from_frame(info, VideoFrame::rgba8(w, h, rgba))
     }
 }
 
@@ -203,6 +235,21 @@ impl MediaSource for StillSource {
     }
     fn video_frame(&self, _req: FrameRequest) -> Result<Arc<VideoFrame>> {
         Ok(self.frame.clone())
+    }
+    fn without_icc(&self) -> Option<crate::SharedSource> {
+        // nothing to switch off when there is no profile or it could not be used anyway
+        if self.unmanaged.is_none() && !matches!(self.icc, Some(IccStatus::Applied(_))) {
+            return None;
+        }
+        let frame = self.unmanaged.clone().unwrap_or_else(|| self.frame.clone());
+        let mut info = self.info.clone();
+        if let Some(v) = info.video.as_mut() {
+            v.color = frame.color;
+        }
+        Some(Arc::new(Self { info, frame, unmanaged: None, icc: Some(IccStatus::NotUsed) }))
+    }
+    fn icc_status(&self) -> Option<IccStatus> {
+        self.icc.clone()
     }
     fn audio(&self, _start: i64, _frames: usize, _sample_rate: u32) -> Result<cfa4_frame::AudioBuffer> {
         Err(MediaError::NoStream("audio"))

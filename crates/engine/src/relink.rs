@@ -240,7 +240,7 @@ pub fn check_candidate(s: &Session, item: ItemId, path: &str, o: &MatchOptions) 
     if c.problems.is_empty() {
         // opened as the item interprets it: a carrier played as its own channels is compared
         // (and relinked) as one (#323)
-        match s.media.open_file(path, &*s.services).map(|src| crate::media_pool::interpreted(m, src)) {
+        match s.media.open_file(path, &*s.services).map(|src| crate::media_pool::interpreted(m, src, s.project.settings.still_icc)) {
             Ok(src) => {
                 let info = src.info().clone();
                 let fd = m.info.frame_rate().frame_duration();
@@ -361,7 +361,8 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, label: &str) -
         s.media.allow(&p.cand.path);
     }
     for (item, path, src, carrier) in sources {
-        s.media.insert_file_as(item, &path, src, carrier);
+        let icc = s.project.item(item).and_then(|i| i.as_media()).is_some_and(|m| crate::media_pool::applies_icc(s.project.settings.still_icc, m));
+        s.media.insert_file_as(item, &path, src, carrier, icc);
     }
     let gone: Vec<ItemId> = plans.iter().map(|p| p.item).collect();
     s.offline.missing.retain(|i| !gone.contains(i));
@@ -426,7 +427,7 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
             return Err(EngineError::Other(format!("{path} can't be opened")));
         };
         let src = match s.project.item(item).and_then(|i| i.as_media()) {
-            Some(m) => crate::media_pool::interpreted(m, src),
+            Some(m) => crate::media_pool::interpreted(m, src, s.project.settings.still_icc),
             None => src,
         };
         c.info = Some(src.info().clone());

@@ -6699,3 +6699,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	Use embedded ICC color profiles in still images	Gunakan profil warna ICC tertanam pada gambar diam
+	ICC profile: {profile}	Profil ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: rusak atau tidak didukung, ditampilkan sebagai sRGB
+	ICC profile: not used	Profil ICC: tidak digunakan

@@ -6692,3 +6692,7 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Use embedded ICC color profiles in still images	Durağan görüntülerdeki gömülü ICC renk profillerini kullan
+	ICC profile: {profile}	ICC profili: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC profili: bozuk veya desteklenmiyor, sRGB olarak gösteriliyor
+	ICC profile: not used	ICC profili: kullanılmıyor

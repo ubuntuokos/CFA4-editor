@@ -86,13 +86,21 @@ pub const PROBE_WHOLE_FILE_MAX: u64 = 64 * 1024 * 1024;
 /// Cache key of a media clip's full-resolution reference ("" matches anything: sources inserted
 /// without a key). A generator's key holds its parameters, so a Color Matte whose color changes
 /// (or comes back with undo) is generated again.
-pub fn media_key(m: &MediaClip) -> String {
+/// Whether `m`'s still pictures are read with their embedded ICC profiles: the project setting
+/// (`still_icc`), unless Interpret Footage overrides the colour space.
+pub fn applies_icc(still_icc: bool, m: &MediaClip) -> bool {
+    still_icc && m.interpret.color_space.is_none()
+}
+
+/// The cache key of `m`'s source; `still_icc` is the project setting.
+pub fn media_key(m: &MediaClip, still_icc: bool) -> String {
     let key = match &m.media {
         MediaRef::File { path } if m.offline => format!("offline:{path}"),
         MediaRef::File { path } if m.interpret.auro_as_carrier => format!("carrier:{path}"),
         MediaRef::File { path } => format!("file:{path}"),
         MediaRef::Generator(g) => format!("generator:{g:?}"),
     };
+    let key = if applies_icc(still_icc, m) { key } else { format!("{key}#noicc") };
     // Interpret Footage ▸ DNx conventions: a source opened afresh decodes with the other ones
     match m.interpret.dnx_conventions {
         Some(c) => format!("{key}#dnx-{}", c.id()),
@@ -102,8 +110,10 @@ pub fn media_key(m: &MediaClip) -> String {
 
 /// `src` as `m` interprets it: an Auro-3D carrier played as its own channels when Interpret
 /// Footage turned Auro-3D off (#323), and DNx video decoded with the conventions it chose
-/// (CFA4-DNX-SPEC-001 R5). `src` is freshly opened: no frame of it was decoded yet.
-pub fn interpreted(m: &MediaClip, src: SharedSource) -> SharedSource {
+/// (CFA4-DNX-SPEC-001 R5), and a still read without its ICC profile when [`applies_icc`] says so.
+/// `src` is freshly opened: no frame of it was decoded yet.
+pub fn interpreted(m: &MediaClip, src: SharedSource, still_icc: bool) -> SharedSource {
+    let src = if applies_icc(still_icc, m) { src } else { src.without_icc().unwrap_or(src) };
     if let Some(c) = m.interpret.dnx_conventions {
         src.set_dnx_conventions(Some(c == cfa4_project::DnxConventions::Ffmpeg));
     }
@@ -181,16 +191,17 @@ impl MediaPool {
 
     /// Cache a source opened from `path` for an item.
     pub fn insert_file(&self, item: ItemId, path: &str, src: SharedSource) {
-        self.insert_file_as(item, path, src, false);
+        self.insert_file_as(item, path, src, false, true);
     }
 
     /// [`insert_file`](Self::insert_file) for a source opened for an item that plays its
     /// Auro-3D carrier (`carrier`, #323): cached under the key [`media_key`] gives that item, so
     /// turning decoding back on opens the decoded source rather than reusing this one.
-    pub fn insert_file_as(&self, item: ItemId, path: &str, src: SharedSource, carrier: bool) {
+    pub fn insert_file_as(&self, item: ItemId, path: &str, src: SharedSource, carrier: bool, icc: bool) {
         self.offline.write().unwrap_or_else(|e| e.into_inner()).remove(&item);
         let src = self.unsupported_as_slate(item, path, src);
         let key = if carrier { format!("carrier:{path}") } else { format!("file:{path}") };
+        let key = if icc { key } else { format!("{key}#noicc") };
         self.sources.write().unwrap_or_else(|e| e.into_inner()).insert(item, (key, src));
     }
 
@@ -386,11 +397,11 @@ impl MediaPool {
         if proxies
             && !m.offline
             && let Some(MediaRef::File { path }) = &m.proxy
-            && let Some(s) = self.proxy_source(item, path, m, services)
+            && let Some(s) = self.proxy_source(item, path, m, services, p.settings.still_icc)
         {
             return Some(s);
         }
-        let key = media_key(m);
+        let key = media_key(m, p.settings.still_icc);
         if let Some((k, s)) = self.sources.read().unwrap_or_else(|e| e.into_inner()).get(&item)
             && (k.is_empty() || *k == key)
         {
@@ -415,7 +426,7 @@ impl MediaPool {
             }) {
                 Ok(s) => {
                     self.offline.write().unwrap_or_else(|e| e.into_inner()).remove(&item);
-                    self.unsupported_as_slate(item, path, interpreted(m, s))
+                    self.unsupported_as_slate(item, path, interpreted(m, s, p.settings.still_icc))
                 }
                 Err(_) if cfa4_media::pending::is_set() => {
                     // the host is still fetching the file's bytes: show the slate for now, retry later
@@ -437,9 +448,10 @@ impl MediaPool {
         self.offline.write().unwrap_or_else(|e| e.into_inner()).insert(item, OfflineStatus { reason, path: path.to_string(), error: error.to_string() });
     }
 
-    fn proxy_source(&self, item: ItemId, path: &str, m: &MediaClip, services: &dyn Services) -> Option<SharedSource> {
+    fn proxy_source(&self, item: ItemId, path: &str, m: &MediaClip, services: &dyn Services, still_icc: bool) -> Option<SharedSource> {
         // Interpret Footage > Auro-3D off plays a proxy's carrier too (#323), so the setting is in the key
         let key = if m.interpret.auro_as_carrier { format!("proxy-carrier:{path}") } else { format!("proxy:{path}") };
+        let key = if applies_icc(still_icc, m) { key } else { format!("{key}#noicc") };
         let key = match m.interpret.dnx_conventions {
             Some(c) => format!("{key}#dnx-{}", c.id()),
             None => key,
@@ -451,7 +463,7 @@ impl MediaPool {
         }
         match self.follow_media(path).and_then(|file| self.open_file(&file, services)) {
             Ok(s) => {
-                let s = interpreted(m, s);
+                let s = interpreted(m, s, still_icc);
                 // a proxy with fewer audio streams than the original (say one track of an OBS
                 // recording's seven) still stands in for the picture; the audio comes from the
                 // original, so every clip keeps the stream it plays
@@ -459,7 +471,7 @@ impl MediaPool {
                     log::warn!("proxy has fewer audio streams than the original: {path}; audio from full-resolution media");
                     match &m.media {
                         MediaRef::File { path: original } if !m.offline => {
-                            self.follow_media(original).and_then(|file| self.open_file(&file, services)).ok().map(|o| interpreted(m, o))
+                            self.follow_media(original).and_then(|file| self.open_file(&file, services)).ok().map(|o| interpreted(m, o, still_icc))
                         }
                         _ => None,
                     }
@@ -618,6 +630,9 @@ impl MediaSource for UnsupportedAsSlate {
     }
     fn carrier(&self) -> Option<SharedSource> {
         self.inner.carrier()
+    }
+    fn icc_status(&self) -> Option<cfa4_media::still::IccStatus> {
+        self.inner.icc_status()
     }
     fn missing_keys(&self) -> Vec<String> {
         self.inner.missing_keys()

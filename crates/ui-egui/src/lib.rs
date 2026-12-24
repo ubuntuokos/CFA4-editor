@@ -1257,7 +1257,7 @@ impl Cfa4App {
             Some(cfa4_project::ItemKind::Media(m)) => {
                 use std::hash::{Hash, Hasher};
                 let mut h = std::collections::hash_map::DefaultHasher::new();
-                cfa4_engine::media_pool::media_key(m).hash(&mut h);
+                cfa4_engine::media_pool::media_key(m, p.settings.still_icc).hash(&mut h);
                 (m.proxy.is_some() && self.session.media.use_proxies()).hash(&mut h);
                 h.finish()
             }

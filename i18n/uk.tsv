@@ -6674,3 +6674,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Use embedded ICC color profiles in still images	Використовувати вбудовані колірні профілі ICC у нерухомих зображеннях
+	ICC profile: {profile}	Профіль ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Профіль ICC: пошкоджений або не підтримується, показано як sRGB
+	ICC profile: not used	Профіль ICC: не використовується

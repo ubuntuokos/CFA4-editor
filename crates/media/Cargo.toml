@@ -31,6 +31,8 @@ roxmltree = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff", "bmp"] }
+# embedded ICC profiles of stills (CFA4-PROFESSIONAL-COLOR-SUITE-001 C4)
+moxcms = "0.8.1"
 
 [dev-dependencies]
 tempfile = "3.27"

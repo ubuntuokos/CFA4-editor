@@ -333,6 +333,10 @@ fn hash_source(h: &mut Fnv128, project: &Project, id: ItemId, kind: TrackKind, d
             c.mark_out = None;
             c.markers.clear();
             h.json(&("media", &c));
+            // stills read with their ICC profiles (hashed only when on: older projects keep theirs)
+            if project.settings.still_icc && matches!(c.info.kind, cfa4_media::MediaKind::Still | cfa4_media::MediaKind::ImageSequence) {
+                h.json(&"still-icc");
+            }
             if matches!(c.media, cfa4_project::MediaRef::Generator(_)) {
                 // generators may draw their name (demo footage)
                 h.json(&pi.name);

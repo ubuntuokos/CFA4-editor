@@ -6691,3 +6691,7 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	Use embedded ICC color profiles in still images	Ingesloten ICC-kleurprofielen in stilstaande beelden gebruiken
+	ICC profile: {profile}	ICC-profiel: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiel: beschadigd of niet ondersteund, weergegeven als sRGB
+	ICC profile: not used	ICC-profiel: niet gebruikt

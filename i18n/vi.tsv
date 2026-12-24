@@ -6691,3 +6691,7 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Use embedded ICC color profiles in still images	Dùng hồ sơ màu ICC nhúng trong ảnh tĩnh
+	ICC profile: {profile}	Hồ sơ ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Hồ sơ ICC: bị hỏng hoặc không được hỗ trợ, hiển thị dưới dạng sRGB
+	ICC profile: not used	Hồ sơ ICC: không dùng
