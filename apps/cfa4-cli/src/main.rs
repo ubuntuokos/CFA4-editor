@@ -39,6 +39,7 @@ mod ff_args;
 mod ff_cmd;
 mod gpu_transfer;
 mod media_ops;
+mod mi_bench;
 mod probe;
 mod qc;
 mod serve;
@@ -201,6 +202,8 @@ SUBCOMMANDS
                                 WP-03b: can one GPU read another's buffer as a DMA_BUF? 4 MiB
                                 both ways, every step in the JSON report. A refusal is a result
                                 (status `unsupported`); exit code 1 only when the data differs
+  mi-bench lexical --cases f.json [--k 10] [--split selection]
+                                lexical search measurement (Recall@K, p95) against the media index; JSON
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -1047,6 +1050,13 @@ async fn cli() {
                 Err(e) => fail(e),
             }
         }
+        "mi-bench" => match (a.pos(1), mi_bench::lexical_if(a.pos(1), &a)) {
+            (Some("lexical"), Some(r)) => match r {
+                Ok(v) => print(&a, &v),
+                Err(e) => fail(format!("mi-bench: {e}")),
+            },
+            _ => usage("mi-bench lexical --cases cases.json [--k 10] [--split train|selection|final_test]"),
+        },
         "hardware" => print(&a, &settings_cmd::hardware()),
         "codecs" if a.flag("--markdown") => print!("{}", codecs_cmd::markdown()),
         "codecs" => print(&a, &codecs_cmd::codecs()),

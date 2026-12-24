@@ -39,6 +39,7 @@ blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
+cfa4-mi = { workspace = true }
 cfa4-export = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-render = { workspace = true }
