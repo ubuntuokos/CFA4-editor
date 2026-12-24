@@ -58,3 +58,10 @@ def test_a_type_selection_takes_the_stroke_controls(pid: str, key: str, value: o
     editor: Any = SimpleNamespace(layer=0, clip=4, panel=panel, char_range=lambda: (1, 3), window=lambda: None)
     GraphicEditor.set(editor, pid, value)
     assert sent == [("graphics.setCharStyle", {"clip": 4, "layer": 0, "start": 1, "end": 3, "style": {key: value}})]
+
+
+def test_style_buttons_show_the_selected_characters() -> None:
+    data = {"layers": [{"layer": 0, "styles": [{"start": 1, "end": 3, "bold": True}]}]}
+    for chars, want in (((1, 3), True), ((0, 3), None), ((3, 5), False)):
+        editor: Any = SimpleNamespace(data=data, layer=0, char_range=lambda c=chars: c, param=lambda _p: False)
+        assert GraphicEditor.shown(editor, "faux_bold") is want
