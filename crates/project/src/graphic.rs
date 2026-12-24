@@ -275,10 +275,10 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 p("points", "Path Points", ParamKind::Curve { hue: false }, ParamValue::Curve(vec![]), false, S),
                 // D-3b: trim path on the closed outline (the outline is then drawn as a line)
                 bo("trim", "Trim Path", false, S),
-                fl("trim_start", "Trim Start", 0.0, (0.0, 100.0), (0.0, 100.0), "%", S),
-                fl("trim_end", "Trim End", 100.0, (0.0, 100.0), (0.0, 100.0), "%", S),
-                fl("trim_offset", "Trim Offset", 0.0, (-1000.0, 1000.0), (-100.0, 100.0), "%", S),
-                fl("trim_width", "Trim Line Width", 4.0, (0.0, 10_000.0), (0.0, 100.0), "px", S),
+                fl("trim_start", "Start", 0.0, (0.0, 100.0), (0.0, 100.0), "%", S),
+                fl("trim_end", "End", 100.0, (0.0, 100.0), (0.0, 100.0), "%", S),
+                fl("trim_offset", "Offset", 0.0, (-1000.0, 1000.0), (-100.0, 100.0), "%", S),
+                fl("trim_width", "Width", 4.0, (0.0, 10_000.0), (0.0, 100.0), "px", S),
             ],
         ),
         layer_def(
