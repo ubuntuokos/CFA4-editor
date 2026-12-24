@@ -1972,6 +1972,8 @@ mod stored_paths_tests;
 #[cfg(test)]
 mod styles_tests;
 #[cfg(test)]
+mod sync_drift_tests;
+#[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod timeline_move_tests;

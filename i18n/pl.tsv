@@ -6685,3 +6685,10 @@ export.summary	Low	niska
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Ostrzeżenie: VRAMShare jest eksperymentalny. Zastępuje moduł jądra NVIDIA przebudowanym. Sesja graficzna zatrzymuje się na czas zamiany, błąd sterownika lub jądra może zatrzymać komputer i spowodować utratę danych, a obsługa twojej pary kart nie jest gwarantowana.
 	Setup guide of the VRAMShare project ({version})	Poradnik instalacji projektu VRAMShare ({version})
 	Memory sharing between graphics cards (VRAMShare)	Współdzielenie pamięci między kartami graficznymi (VRAMShare)
+	Apply Anyway	Zastosuj mimo to
+	Correct clock drift (changes clip speed)	Koryguj dryf zegara (zmienia szybkość klipu)
+	{name}: offset {seconds} s, reliable match	{name}: przesunięcie {seconds} s, wiarygodne dopasowanie
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: przesunięcie {seconds} s, niewiarygodne dopasowanie. Sprawdź je albo użyj znaczników lub punktów In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: dryf zegara {ppm} ppm, {ms} ms w ciągu {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: dryf nie jest stały (około {times} s), więc nie jest korygowany automatycznie
+	Analyzing audio…	Analizowanie dźwięku…

@@ -6688,3 +6688,10 @@ export.summary	Low	დაბალი
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	გაფრთხილება: VRAMShare ექსპერიმენტულია. ის NVIDIA-ს ბირთვის მოდულს ხელახლა აწყობილით ცვლის. შეცვლისას გრაფიკული სესია ჩერდება, დრაივერის ან ბირთვის ხარვეზმა შეიძლება კომპიუტერი გააჩეროს და მონაცემები დაიკარგოს, ხოლო თქვენი ბარათების წყვილის მხარდაჭერა გარანტირებული არ არის.
 	Setup guide of the VRAMShare project ({version})	VRAMShare პროექტის დაყენების სახელმძღვანელო ({version})
 	Memory sharing between graphics cards (VRAMShare)	მეხსიერების გაზიარება ვიდეობარათებს შორის (VRAMShare)
+	Apply Anyway	მაინც გამოყენება
+	Correct clock drift (changes clip speed)	საათის წანაცვლების გასწორება (ცვლის კლიპის სიჩქარეს)
+	{name}: offset {seconds} s, reliable match	{name}: წანაცვლება {seconds} წმ, სანდო დამთხვევა
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: წანაცვლება {seconds} წმ, არასანდო დამთხვევა. შეამოწმეთ, ან გამოიყენეთ მარკერები ან In წერტილები.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
+	Analyzing audio…	აუდიოს ანალიზი…

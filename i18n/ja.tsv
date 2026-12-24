@@ -6703,3 +6703,10 @@
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告: VRAMShare は実験的なものです。NVIDIA のカーネルモジュールを再ビルドしたものに置き換えます。切り替え中はグラフィックセッションが停止し、ドライバーやカーネルの不具合でコンピューターが停止してデータが失われることがあります。お使いのカードの組み合わせの対応は保証されません。
 	Setup guide of the VRAMShare project ({version})	VRAMShare プロジェクトのセットアップガイド（{version}）
 	Memory sharing between graphics cards (VRAMShare)	グラフィックカード間のメモリー共有（VRAMShare）
+	Apply Anyway	このまま適用
+	Correct clock drift (changes clip speed)	クロックのずれを補正（クリップの速度を変更）
+	{name}: offset {seconds} s, reliable match	{name}: オフセット {seconds} 秒、信頼できる一致
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: オフセット {seconds} 秒、一致の信頼性が低いです。確認するか、マーカーまたはイン点を使用してください。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
+	Analyzing audio…	音声を解析中…

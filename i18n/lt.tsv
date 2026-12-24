@@ -6688,3 +6688,10 @@ export.summary	Low	žema
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Įspėjimas: VRAMShare yra eksperimentinis. Jis pakeičia NVIDIA branduolio modulį perkompiliuotu. Keičiant sustabdomas grafinis seansas, tvarkyklės ar branduolio klaida gali sustabdyti kompiuterį ir sunaikinti duomenis, o jūsų plokščių poros palaikymas negarantuojamas.
 	Setup guide of the VRAMShare project ({version})	VRAMShare projekto diegimo vadovas ({version})
 	Memory sharing between graphics cards (VRAMShare)	Atminties bendrinimas tarp vaizdo plokščių (VRAMShare)
+	Apply Anyway	Vis tiek taikyti
+	Correct clock drift (changes clip speed)	Taisyti laikrodžio nuokrypį (pakeičia klipo greitį)
+	{name}: offset {seconds} s, reliable match	{name}: poslinkis {seconds} s, patikimas atitikmuo
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: poslinkis {seconds} s, nepatikimas atitikmuo. Patikrinkite arba naudokite žymes ar In taškus.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
+	Analyzing audio…	Analizuojamas garsas…

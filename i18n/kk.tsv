@@ -6687,3 +6687,10 @@ export.summary	Low	төмен
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Ескерту: VRAMShare тәжірибелік. Ол NVIDIA ядро модулін қайта құрастырылғанымен ауыстырады. Ауыстыру кезінде графикалық сеанс тоқтайды, драйвер не ядро қатесі компьютерді тоқтатып, деректердің жоғалуына әкелуі мүмкін, ал карталар жұбыңызға қолдау кепілдендірілмейді.
 	Setup guide of the VRAMShare project ({version})	VRAMShare жобасының орнату нұсқаулығы ({version})
 	Memory sharing between graphics cards (VRAMShare)	Видеокарталар арасында жадты бөлісу (VRAMShare)
+	Apply Anyway	Бәрібір қолдану
+	Correct clock drift (changes clip speed)	Сағат ауытқуын түзету (клип жылдамдығын өзгертеді)
+	{name}: offset {seconds} s, reliable match	{name}: ығысу {seconds} с, сенімді сәйкестік
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ығысу {seconds} с, сенімсіз сәйкестік. Тексеріңіз немесе маркерлерді не In нүктелерін пайдаланыңыз.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
+	Analyzing audio…	Дыбыс талдануда…

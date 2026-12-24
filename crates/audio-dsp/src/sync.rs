@@ -307,6 +307,108 @@ pub fn find_offset(a: &[f32], b: &[f32], sample_rate: u32, opts: &SyncOptions) -
     Some(SyncResult { lag, lag_fine: lag as f64 + frac as f64, confidence, distinct, inverted })
 }
 
+/// Length of one drift measurement window (seconds).
+const DRIFT_WINDOW_SECONDS: i64 = 8;
+/// Shortest common stretch a clock drift is measured over (seconds).
+const DRIFT_MIN_SPAN_SECONDS: i64 = 60;
+/// Most windows measured, whatever the length.
+const DRIFT_MAX_WINDOWS: i64 = 24;
+/// Fewest clear windows a line is fitted through.
+const DRIFT_MIN_POINTS: usize = 3;
+
+/// The clock drift between two recordings, measured from several windows of their common stretch
+/// and fitted as `lag(p) = lag0 + slope·p` (`p`: sample of `b`, lag as in [`find_offset`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct DriftFit {
+    /// Lag at the start of `b` (samples).
+    pub lag0: f64,
+    /// Change of the lag per sample of `b` (negative: `b`'s clock runs fast).
+    pub slope: f64,
+    /// Samples of `b` that both recordings cover.
+    pub span: i64,
+    /// Windows with a clear match.
+    pub windows: usize,
+    /// Positions (samples of `b`) further than the tolerance from the line.
+    pub off_line: Vec<i64>,
+}
+
+impl DriftFit {
+    /// Whether one constant speed explains every window.
+    pub fn linear(&self) -> bool {
+        self.off_line.is_empty()
+    }
+    /// How far the two recordings run apart over the common stretch (samples, signed).
+    pub fn error(&self) -> f64 {
+        self.slope * self.span as f64
+    }
+}
+
+/// Measure the clock drift of `b` against `a`, whose lag near the start of the common stretch is
+/// about `lag0`. `read_a(start, len)` / `read_b(start, len)` return mono samples (fewer at the end
+/// of a recording), so only short windows are held at once, however long the recordings are.
+/// `tolerance` (samples) is how far a window may lie from the fitted line. `None` when the common
+/// stretch is too short or too few windows match clearly.
+#[allow(clippy::too_many_arguments)]
+pub fn measure_drift(
+    read_a: &mut dyn FnMut(i64, usize) -> Option<Vec<f32>>,
+    read_b: &mut dyn FnMut(i64, usize) -> Option<Vec<f32>>,
+    len_a: i64,
+    len_b: i64,
+    lag0: i64,
+    sample_rate: u32,
+    tolerance: f64,
+) -> Option<DriftFit> {
+    let sr = i64::from(sample_rate.max(1));
+    let lo = 0i64.max(lag0.saturating_neg());
+    let hi = len_b.min(len_a.saturating_sub(lag0));
+    let span = hi.saturating_sub(lo);
+    if span < DRIFT_MIN_SPAN_SECONDS.saturating_mul(sr) {
+        return None;
+    }
+    let window = DRIFT_WINDOW_SECONDS.saturating_mul(sr);
+    let count = (span / sr.saturating_mul(300)).saturating_add(5).min(DRIFT_MAX_WINDOWS);
+    let step = span.saturating_sub(window) / (count - 1);
+    // the whole window is refined, so its lag belongs to its centre
+    let opts = SyncOptions { refine_window: 1 << 19, ..SyncOptions::default() };
+    let mut points: Vec<(f64, f64)> = Vec::new();
+    let mut expected = lag0;
+    for k in 0..count {
+        let b0 = lo.saturating_add(k.saturating_mul(step));
+        // room for 0.05 % of drift since the start, on top of two seconds
+        let margin = sr.saturating_mul(2).saturating_add(b0 / 2000).min(sr.saturating_mul(30));
+        let a0 = b0.saturating_add(expected).saturating_sub(margin).max(0);
+        let a_len = window.saturating_add(margin.saturating_mul(2));
+        let (Some(a), Some(b)) = (read_a(a0, a_len as usize), read_b(b0, window as usize)) else { continue };
+        let Some(r) = find_offset(&a, &b, sample_rate, &opts) else { continue };
+        let lag = r.lag_fine + (a0 - b0) as f64;
+        if !r.reliable() || (lag - expected as f64).abs() > margin as f64 {
+            continue;
+        }
+        expected = lag.round() as i64;
+        points.push((b0.saturating_add(window / 2) as f64, lag));
+    }
+    fit_line(&points, span, tolerance)
+}
+
+/// Least-squares line through `points` (position, lag), which must cover half of `span`.
+fn fit_line(points: &[(f64, f64)], span: i64, tolerance: f64) -> Option<DriftFit> {
+    let (first, last) = (points.first()?, points.last()?);
+    if points.len() < DRIFT_MIN_POINTS || last.0 - first.0 < span as f64 * 0.5 {
+        return None;
+    }
+    let n = points.len() as f64;
+    let mx = points.iter().map(|p| p.0).sum::<f64>() / n;
+    let my = points.iter().map(|p| p.1).sum::<f64>() / n;
+    let sxx = points.iter().map(|p| (p.0 - mx) * (p.0 - mx)).sum::<f64>();
+    if sxx <= 0.0 {
+        return None;
+    }
+    let slope = points.iter().map(|p| (p.0 - mx) * (p.1 - my)).sum::<f64>() / sxx;
+    let lag0 = my - slope * mx;
+    let off_line = points.iter().filter(|p| (p.1 - (lag0 + slope * p.0)).abs() > tolerance).map(|p| p.0 as i64).collect();
+    Some(DriftFit { lag0, slope, span, windows: points.len(), off_line })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -512,5 +614,45 @@ mod tests {
         assert_eq!(r.lag, 48_000);
         let r = find_offset(&s, &b, sr, &SyncOptions { max_lag: Some(10_000), ..Default::default() }).unwrap();
         assert!(!r.reliable() || r.lag != 48_000);
+    }
+
+    fn hash_noise(i: i64, seed: u64) -> f32 {
+        let mut x = (i as u64).wrapping_add(seed).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+        x ^= x >> 29;
+        x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        ((x >> 40) as f32 / (1u64 << 24) as f32) - 0.5
+    }
+
+    /// Sample `n` of a recording that started `lag` samples into the event, its clock `ppm` fast.
+    fn recorded(n: i64, lag: i64, ppm: f64, seed: u64) -> f32 {
+        let t = n as f64 / (1.0 + ppm * 1e-6) + lag as f64;
+        let i = t.floor() as i64;
+        let f = (t - t.floor()) as f32;
+        hash_noise(i, seed) * (1.0 - f) + hash_noise(i + 1, seed) * f
+    }
+
+    fn drift_of(ppm: f64, seed_b: u64, jump: bool) -> Option<DriftFit> {
+        let (sr, len, lag) = (8000u32, 600 * 8000i64, 16_000i64);
+        let mut a = |s: i64, n: usize| Some((s..(s + n as i64).min(len + lag)).map(|i| recorded(i, 0, 0.0, 1)).collect());
+        let mut b = |s: i64, n: usize| {
+            Some((s..(s + n as i64).min(len)).map(|i| recorded(i, if jump && i > len / 2 { lag + 800 } else { lag }, ppm, seed_b)).collect())
+        };
+        measure_drift(&mut a, &mut b, len + lag, len, lag, sr, 160.0)
+    }
+
+    #[test]
+    fn drift_of_a_fast_clock_is_measured_within_five_ppm() {
+        let d = drift_of(50.0, 1, false).expect("measured");
+        assert!((-d.slope * 1e6 - 50.0).abs() < 5.0, "{d:?}");
+        assert!((d.lag0 - 16_000.0).abs() < 8.0 && d.linear(), "{d:?}");
+        let none = drift_of(0.0, 1, false).expect("measured");
+        assert!(none.slope.abs() < 2e-6 && none.linear(), "{none:?}");
+    }
+
+    #[test]
+    fn drift_is_not_reported_for_unrelated_audio_and_a_gap_is_not_linear() {
+        assert_eq!(drift_of(0.0, 1 << 40, false), None);
+        let d = drift_of(0.0, 1, true).expect("measured");
+        assert!(!d.linear(), "{d:?}");
     }
 }

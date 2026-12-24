@@ -6630,3 +6630,10 @@ export.summary	Low	తక్కువ
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	హెచ్చరిక: VRAMShare ప్రయోగాత్మకం. ఇది ఒక NVIDIA కెర్నెల్ మాడ్యూల్‌ను తిరిగి నిర్మించిన దానితో భర్తీ చేస్తుంది. మార్పు సమయంలో గ్రాఫికల్ సెషన్ ఆగిపోతుంది, డ్రైవర్ లేదా కెర్నెల్ లోపం కంప్యూటర్‌ను ఆపివేసి డేటా నష్టానికి దారితీయవచ్చు, మీ కార్డుల జతకు మద్దతు హామీ లేదు.
 	Setup guide of the VRAMShare project ({version})	VRAMShare ప్రాజెక్ట్ సెటప్ గైడ్ ({version})
 	Memory sharing between graphics cards (VRAMShare)	గ్రాఫిక్స్ కార్డుల మధ్య మెమరీ భాగస్వామ్యం (VRAMShare)
+	Apply Anyway	అయినా వర్తింపజేయి
+	Correct clock drift (changes clip speed)	గడియారపు డ్రిఫ్ట్‌ను సరిచేయి (క్లిప్ వేగం మారుతుంది)
+	{name}: offset {seconds} s, reliable match	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మదగిన సరిపోలిక
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ఆఫ్‌సెట్ {seconds} సె, నమ్మలేని సరిపోలిక. సరిచూడండి, లేదా మార్కర్లు లేదా In పాయింట్లు వాడండి.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
+	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…

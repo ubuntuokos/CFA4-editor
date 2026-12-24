@@ -6685,3 +6685,10 @@ export.summary	Low	низак
 	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Упозорење: VRAMShare је експерименталан. Замењује NVIDIA модул језгра поново направљеним. Графичка сесија се зауставља током замене, грешка драјвера или језгра може да заустави рачунар и изазове губитак података, а подршка за ваш пар картица није загарантована.
 	Setup guide of the VRAMShare project ({version})	Упутство за инсталацију пројекта VRAMShare ({version})
 	Memory sharing between graphics cards (VRAMShare)	Дељење меморије између графичких картица (VRAMShare)
+	Apply Anyway	Ипак примени
+	Correct clock drift (changes clip speed)	Исправи одступање сата (мења брзину клипа)
+	{name}: offset {seconds} s, reliable match	{name}: помак {seconds} s, поуздано подударање
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: помак {seconds} s, непоуздано подударање. Проверите га или користите маркере или In тачке.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
+	Analyzing audio…	Анализа звука…
