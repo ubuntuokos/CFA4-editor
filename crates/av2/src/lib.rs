@@ -16,10 +16,10 @@ pub mod dequant;
 pub mod frame;
 pub mod intra_frame_info;
 pub mod intra_mode;
+pub mod intra_pred;
+pub mod inv_transform;
 pub mod mv_read;
 pub mod mv_stack;
-pub mod inv_transform;
-pub mod intra_pred;
 #[rustfmt::skip]
 pub mod intra_tables;
 pub mod obu;
