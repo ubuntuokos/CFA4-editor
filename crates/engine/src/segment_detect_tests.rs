@@ -198,3 +198,12 @@ fn a_running_analysis_reports_its_state_and_can_be_stopped() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// TASK-CONTROL-CENTER T1: a segment scan waits for its turn.
+#[test]
+fn a_segment_scan_waits_for_the_task_queue() {
+    let (mut s, item, dir) = session("segdetect-queued");
+    let job = crate::background::starved::waits_cancels_and_runs(&mut s, "segments.detectBlack", json!({"item": item.0}));
+    assert_eq!(s.execute("segments.proposal", json!({"job": job})).unwrap()["state"], "done");
+    let _ = std::fs::remove_dir_all(&dir);
+}

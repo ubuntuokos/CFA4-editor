@@ -427,7 +427,7 @@ pub(crate) fn start(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let run = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), run);
     s.jobs.push(job);
-    std::thread::Builder::new().name("cfa4-stream-copy".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+    crate::background::start(s, id, crate::background::Need::interactive(256, 1), "cfa4-stream-copy", run)?;
     Ok(json!({"scope": "copy", "job": id, "poll": "jobs.list", "cancel": "export.cancel"}))
 }
 

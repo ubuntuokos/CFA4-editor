@@ -558,3 +558,10 @@ fn silero_detector_without_the_feature_is_an_error_not_a_fallback() {
     assert!(e.contains("silero"), "{e}");
     assert_eq!(saved(&s), before);
 }
+
+/// TASK-CONTROL-CENTER T1: the speech analysis job waits for its turn.
+#[test]
+fn a_silence_analysis_waits_for_the_task_queue() {
+    let (mut s, c) = one_clip();
+    crate::background::starved::waits_cancels_and_runs(&mut s, "audio.detectSpeech", json!({"clips": [c.0], "background": true}));
+}

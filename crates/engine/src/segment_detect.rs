@@ -27,7 +27,7 @@ use serde_json::{Value, json};
 
 use crate::clip_ops::source_view;
 use crate::commands::{CommandSpec, always, bad, tick_or_time_p};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 /// Longest side of the pictures analysed (speed; the measures don't need detail).
 const ANALYSIS_WIDTH: f64 = 256.0;
@@ -353,7 +353,9 @@ fn start(s: &mut Session, p: &Value, kind: ScanKind, cmd: &str) -> Result<Value>
         run();
         return proposal_of(s, id, cmd);
     }
-    std::thread::Builder::new().name("cfa4-segment-scan".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+    // someone looking for silence waits for it in the open window, like `audio.detectSpeech`
+    let need = if kind == ScanKind::Silence { crate::background::Need::interactive(512, 1) } else { crate::background::Need::background(512, 1) };
+    crate::background::start(s, id, need, "cfa4-segment-scan", run)?;
     Ok(json!({"job": id, "item": item.0, "kind": kind.name(), "state": "running"}))
 }
 
@@ -384,7 +386,8 @@ fn proposal_of(s: &Session, job: u64, cmd: &str) -> Result<Value> {
         return Ok(out);
     }
     let error = j.and_then(|j| lock(&j.result).clone()).and_then(|r| r.err()).unwrap_or_else(|| "the analysis gave no result".into());
-    out["state"] = json!(if error == "stopped" { "stopped" } else { "failed" });
+    // "cancelled": it was cancelled while it still waited in the task queue
+    out["state"] = json!(if error == "stopped" || error == "cancelled" { "stopped" } else { "failed" });
     out["error"] = json!(error);
     Ok(out)
 }

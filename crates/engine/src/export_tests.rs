@@ -1905,3 +1905,15 @@ fn the_cenc_key_file_is_read_created_and_not_shown() {
     assert!(run(&bad).unwrap_err().to_string().contains("cencKeyFile"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// TASK-CONTROL-CENTER T1: `file.exportMedia` waits for its turn like a queued export.
+#[test]
+fn a_direct_export_waits_for_the_task_queue() {
+    let mut s = demo();
+    let dir = Scratch::new("queued");
+    crate::background::starved::waits_cancels_and_runs(
+        &mut s,
+        "file.exportMedia",
+        json!({"path": dir.path("Demo.wav"), "format": "wav", "range": "custom", "startSeconds": 0, "endSeconds": 0.25}),
+    );
+}
