@@ -6715,3 +6715,5 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+	Faster	Жылдамырақ
+	Slower	Баяуырақ

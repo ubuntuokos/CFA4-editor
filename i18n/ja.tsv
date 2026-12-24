@@ -6722,3 +6722,5 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+	Faster	より高速
+	Slower	より低速

@@ -144,10 +144,13 @@ FORMAT_CHOICES: tuple[tuple[str, str, str, tuple[tuple[str, str], ...]], ...] = 
     ("exrCompression", N_("Compression"), "export.video.exrCompression", (
         ("none", N_("None")), ("rle", "RLE"), ("zips", N_("ZIP (1 scan line)")), ("zip", N_("ZIP (16 scan lines)")), ("piz", "PIZ"))),
     ("dpxBitDepth", N_("Bit Depth"), "export.video.dpxBitDepth", (("10", "10-bit"), ("12", "12-bit"), ("16", "16-bit"))),
+    # H.266 (VVC): the VVenC speed preset, fastest first
+    ("vvcSpeed", N_("Speed"), "export.video.vvcSpeed", (
+        ("faster", N_("Faster")), ("fast", N_("Fast")), ("medium", N_("Medium")), ("slow", N_("Slow")), ("slower", N_("Slower")))),
 )
 # what the engine encodes with when the setting is empty or unknown (`prores_profile()` & co.)
 FORMAT_DEFAULTS = {"mxfVideoCodec": "dnxhr", "proresProfile": "hq", "dnxProfile": "hq", "apvProfile": "422-10", "cineformProfile": "422",
-                   "cineformQuality": "filmscan1", "exrCompression": "none", "dpxBitDepth": "10"}
+                   "cineformQuality": "filmscan1", "exrCompression": "none", "dpxBitDepth": "10", "vvcSpeed": "fast"}
 MXF_FORMATS = {"mxf-op1a", "mxf-opatom"}
 HLS_LADDER_HEIGHTS = (1080, 720, 480, 360)  # the "HLS ABR ladder" preset's renditions
 HLS_SEGMENT_SECONDS = 6
@@ -183,7 +186,7 @@ def d10_mbps(v: float) -> float:
 MXF_ENCODERS = {"dnxhr": "dnxhr", "proRes": "prores", "h264": "h264", "mpeg2": "mpeg2", "d10": "mpeg2", "xdcamHd422": "mpeg2", "v210": "mxf-op1a", "uyvy": "mxf-op1a"}
 # the encoder format each per-format row belongs to
 FORMAT_ROW_ENCODER = {"proresProfile": "prores", "dnxProfile": "dnxhr", "apvProfile": "apv", "cineformProfile": "cineform",
-                      "cineformQuality": "cineform", "exrCompression": "exr", "dpxBitDepth": "dpx"}
+                      "cineformQuality": "cineform", "exrCompression": "exr", "dpxBitDepth": "dpx", "vvcSpeed": "vvc"}
 QUALITY_FORMATS = {"mjpeg", "jpg"}  # JPEG quality 1..100
 QUEUE_POLL_MS = 500
 # engine QueueStatus (crates/engine/src/export_tools.rs): ready, encoding, done, failed, cancelled
