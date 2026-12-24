@@ -6951,3 +6951,6 @@
 	Halation	Halación
 	Dither 8-bit output	Aplicar tramado a la salida de 8 bits
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduce las bandas en los degradados suaves; no afecta a la salida de 10 bits ni HDR
+	Media Index Status	Estado del índice de medios
+	Index Media	Indexar medios
+	Search Media	Buscar medios
