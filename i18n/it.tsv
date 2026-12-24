@@ -6748,3 +6748,11 @@
 	Only a graphic made from a template can take data.	Solo una grafica creata da un modello può ricevere dati.
 	Bind Graphic Data	Collega dati alla grafica
 	Read Graphic Data	Leggi dati della grafica
+	Review Notes	Note di revisione
+	Add Review Note	Aggiungi nota di revisione
+	List Review Notes	Elenca note di revisione
+	Remove Review Note	Rimuovi nota di revisione
+	Write a note for this range…	Scrivi una nota per questo intervallo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nessuna nota di revisione. Una nota riguarda l’intervallo di attacco/stacco o il fotogramma alla testina di riproduzione.
+	Review notes are not saved with the project.	Le note di revisione non vengono salvate con il progetto.
+	{note} (changed since the note was made)	{note} (modificato dopo la creazione della nota)

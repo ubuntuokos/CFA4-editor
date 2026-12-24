@@ -6753,3 +6753,11 @@
 	Only a graphic made from a template can take data.	Seul un habillage créé à partir d’un modèle peut recevoir des données.
 	Bind Graphic Data	Lier des données au graphique
 	Read Graphic Data	Lire les données du graphique
+	Review Notes	Notes de relecture
+	Add Review Note	Ajouter une note de relecture
+	List Review Notes	Lister les notes de relecture
+	Remove Review Note	Supprimer la note de relecture
+	Write a note for this range…	Écrivez une note pour cette plage…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Aucune note de relecture. Une note porte sur la plage d’entrée/sortie ou sur l’image à la tête de lecture.
+	Review notes are not saved with the project.	Les notes de relecture ne sont pas enregistrées avec le projet.
+	{note} (changed since the note was made)	{note} (modifié depuis la création de la note)

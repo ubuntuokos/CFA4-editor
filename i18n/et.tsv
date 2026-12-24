@@ -6750,3 +6750,11 @@ export.summary	Low	madal
 	Only a graphic made from a template can take data.	Andmeid saab vastu võtta ainult mallist tehtud graafika.
 	Bind Graphic Data	Seo andmed graafikaga
 	Read Graphic Data	Loe graafika andmeid
+	Review Notes	Ülevaatuse märkmed
+	Add Review Note	Lisa ülevaatuse märge
+	List Review Notes	Loetle ülevaatuse märkmed
+	Remove Review Note	Eemalda ülevaatuse märge
+	Write a note for this range…	Kirjuta märge selle vahemiku kohta…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
+	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
+	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)

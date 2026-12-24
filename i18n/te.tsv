@@ -6693,3 +6693,11 @@ export.summary	Low	తక్కువ
 	Only a graphic made from a template can take data.	టెంప్లేట్ నుండి చేసిన గ్రాఫిక్ మాత్రమే డేటాను తీసుకోగలదు.
 	Bind Graphic Data	గ్రాఫిక్‌కు డేటాను అనుసంధానించు
 	Read Graphic Data	గ్రాఫిక్ డేటాను చదువు
+	Review Notes	సమీక్ష గమనికలు
+	Add Review Note	సమీక్ష గమనికను జోడించు
+	List Review Notes	సమీక్ష గమనికల జాబితా
+	Remove Review Note	సమీక్ష గమనికను తీసివేయి
+	Write a note for this range…	ఈ పరిధికి ఒక గమనిక రాయండి…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	సమీక్ష గమనికలు లేవు. గమనిక ఇన్/అవుట్ పరిధికి లేదా ప్లేహెడ్ వద్ద ఉన్న ఫ్రేమ్‌కు చెందుతుంది.
+	Review notes are not saved with the project.	సమీక్ష గమనికలు ప్రాజెక్ట్‌తో సేవ్ చేయబడవు.
+	{note} (changed since the note was made)	{note} (గమనిక చేసిన తర్వాత మారింది)

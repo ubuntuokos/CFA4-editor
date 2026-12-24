@@ -6748,3 +6748,11 @@ export.summary	Low	niska
 	Only a graphic made from a template can take data.	Dane może przyjmować tylko grafika utworzona z szablonu.
 	Bind Graphic Data	Powiąż dane z grafiką
 	Read Graphic Data	Odczytaj dane grafiki
+	Review Notes	Uwagi z przeglądu
+	Add Review Note	Dodaj uwagę z przeglądu
+	List Review Notes	Wyświetl uwagi z przeglądu
+	Remove Review Note	Usuń uwagę z przeglądu
+	Write a note for this range…	Napisz uwagę do tego zakresu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
+	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
+	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)

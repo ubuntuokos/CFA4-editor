@@ -6750,3 +6750,11 @@ export.summary	Low	χαμηλή
 	Only a graphic made from a template can take data.	Μόνο γραφικό που φτιάχτηκε από πρότυπο μπορεί να δεχτεί δεδομένα.
 	Bind Graphic Data	Σύνδεση δεδομένων με γραφικό
 	Read Graphic Data	Ανάγνωση δεδομένων γραφικού
+	Review Notes	Σημειώσεις ελέγχου
+	Add Review Note	Προσθήκη σημείωσης ελέγχου
+	List Review Notes	Λίστα σημειώσεων ελέγχου
+	Remove Review Note	Αφαίρεση σημείωσης ελέγχου
+	Write a note for this range…	Γράψτε μια σημείωση για αυτό το διάστημα…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
+	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
+	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)

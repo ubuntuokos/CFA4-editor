@@ -6748,3 +6748,11 @@ export.summary	Low	низак
 	Only a graphic made from a template can take data.	Податке може да прими само графика направљена из шаблона.
 	Bind Graphic Data	Повежи податке са графиком
 	Read Graphic Data	Читај податке графике
+	Review Notes	Белешке прегледа
+	Add Review Note	Додај белешку прегледа
+	List Review Notes	Списак бележака прегледа
+	Remove Review Note	Уклони белешку прегледа
+	Write a note for this range…	Напишите белешку за овај опсег…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Нема бележака прегледа. Белешка се односи на опсег улазне и излазне тачке или на фрејм код главе за репродукцију.
+	Review notes are not saved with the project.	Белешке прегледа се не чувају са пројектом.
+	{note} (changed since the note was made)	{note} (промењено од прављења белешке)

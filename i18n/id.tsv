@@ -6756,3 +6756,11 @@
 	Only a graphic made from a template can take data.	Hanya grafis yang dibuat dari templat yang dapat menerima data.
 	Bind Graphic Data	Tautkan data grafis
 	Read Graphic Data	Baca data grafis
+	Review Notes	Catatan Peninjauan
+	Add Review Note	Tambah Catatan Peninjauan
+	List Review Notes	Daftar Catatan Peninjauan
+	Remove Review Note	Hapus Catatan Peninjauan
+	Write a note for this range…	Tulis catatan untuk rentang ini…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Belum ada catatan peninjauan. Catatan berlaku untuk rentang In/Out, atau untuk frame pada playhead.
+	Review notes are not saved with the project.	Catatan peninjauan tidak disimpan bersama proyek.
+	{note} (changed since the note was made)	{note} (berubah sejak catatan dibuat)

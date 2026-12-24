@@ -6731,3 +6731,11 @@
 	Only a graphic made from a template can take data.	Дані може приймати лише графіка, створена з шаблону.
 	Bind Graphic Data	Прив’язати дані до графіки
 	Read Graphic Data	Прочитати дані графіки
+	Review Notes	Нотатки перевірки
+	Add Review Note	Додати нотатку перевірки
+	List Review Notes	Список нотаток перевірки
+	Remove Review Note	Вилучити нотатку перевірки
+	Write a note for this range…	Напишіть нотатку до цього діапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
+	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
+	{note} (changed since the note was made)	{note} (змінено після створення нотатки)

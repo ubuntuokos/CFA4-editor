@@ -6750,3 +6750,11 @@ export.summary	Low	matala
 	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
 	Bind Graphic Data	Liitä tiedot grafiikkaan
 	Read Graphic Data	Lue grafiikan tiedot
+	Review Notes	Tarkistusmuistiinpanot
+	Add Review Note	Lisää tarkistusmuistiinpano
+	List Review Notes	Luettele tarkistusmuistiinpanot
+	Remove Review Note	Poista tarkistusmuistiinpano
+	Write a note for this range…	Kirjoita muistiinpano tälle välille…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
+	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
+	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)

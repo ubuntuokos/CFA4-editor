@@ -6750,3 +6750,11 @@ export.summary	Low	låg
 	Only a graphic made from a template can take data.	Endast grafik skapad från en mall kan ta emot data.
 	Bind Graphic Data	Koppla data till grafik
 	Read Graphic Data	Läs grafikdata
+	Review Notes	Granskningsanteckningar
+	Add Review Note	Lägg till granskningsanteckning
+	List Review Notes	Lista granskningsanteckningar
+	Remove Review Note	Ta bort granskningsanteckning
+	Write a note for this range…	Skriv en anteckning för det här området…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Inga granskningsanteckningar. En anteckning hör till in/ut-området eller till bildrutan vid spelhuvudet.
+	Review notes are not saved with the project.	Granskningsanteckningar sparas inte med projektet.
+	{note} (changed since the note was made)	{note} (ändrat sedan anteckningen gjordes)

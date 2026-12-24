@@ -6728,3 +6728,11 @@
 	Only a graphic made from a template can take data.	只有由模板制作的图形才能接收数据。
 	Bind Graphic Data	为图形绑定数据
 	Read Graphic Data	读取图形数据
+	Review Notes	审阅备注
+	Add Review Note	添加审阅备注
+	List Review Notes	列出审阅备注
+	Remove Review Note	移除审阅备注
+	Write a note for this range…	为此范围写一条备注…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
+	Review notes are not saved with the project.	审阅备注不会随项目保存。
+	{note} (changed since the note was made)	{note}（添加备注后内容已更改）

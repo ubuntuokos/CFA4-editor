@@ -6748,3 +6748,11 @@ export.summary	Low	nízká
 	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
 	Bind Graphic Data	Připojit data ke grafice
 	Read Graphic Data	Načíst data grafiky
+	Review Notes	Poznámky ke kontrole
+	Add Review Note	Přidat poznámku ke kontrole
+	List Review Notes	Vypsat poznámky ke kontrole
+	Remove Review Note	Odebrat poznámku ke kontrole
+	Write a note for this range…	Napište poznámku k tomuto rozsahu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
+	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
+	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)

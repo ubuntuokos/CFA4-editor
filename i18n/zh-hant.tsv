@@ -6747,3 +6747,11 @@ export.summary	Low	低
 	Only a graphic made from a template can take data.	只有由範本製作的圖形才能接收資料。
 	Bind Graphic Data	為圖形綁定資料
 	Read Graphic Data	讀取圖形資料
+	Review Notes	審閱備註
+	Add Review Note	新增審閱備註
+	List Review Notes	列出審閱備註
+	Remove Review Note	移除審閱備註
+	Write a note for this range…	為此範圍寫一則備註…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	沒有審閱備註。備註屬於入點與出點之間的範圍，或播放指示器處的影格。
+	Review notes are not saved with the project.	審閱備註不會隨專案儲存。
+	{note} (changed since the note was made)	{note}（新增備註後內容已變更）

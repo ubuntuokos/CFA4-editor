@@ -6750,3 +6750,11 @@ export.summary	Low	төмен
 	Only a graphic made from a template can take data.	Деректерді тек үлгіден жасалған графика қабылдай алады.
 	Bind Graphic Data	Графикаға дерек байланыстыру
 	Read Graphic Data	График деректерін оқу
+	Review Notes	Тексеру жазбалары
+	Add Review Note	Тексеру жазбасын қосу
+	List Review Notes	Тексеру жазбаларының тізімі
+	Remove Review Note	Тексеру жазбасын жою
+	Write a note for this range…	Осы аралыққа жазба жазыңыз…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
+	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
+	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)

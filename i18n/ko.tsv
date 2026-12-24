@@ -6742,3 +6742,11 @@
 	Only a graphic made from a template can take data.	템플릿으로 만든 그래픽만 데이터를 받을 수 있습니다.
 	Bind Graphic Data	그래픽 데이터 연결
 	Read Graphic Data	그래픽 데이터 읽기
+	Review Notes	검토 메모
+	Add Review Note	검토 메모 추가
+	List Review Notes	검토 메모 목록
+	Remove Review Note	검토 메모 제거
+	Write a note for this range…	이 구간에 대한 메모 작성…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
+	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
+	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)

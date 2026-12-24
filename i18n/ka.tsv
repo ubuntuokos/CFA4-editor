@@ -6751,3 +6751,11 @@ export.summary	Low	დაბალი
 	Only a graphic made from a template can take data.	მონაცემების მიღება მხოლოდ შაბლონიდან შექმნილ გრაფიკას შეუძლია.
 	Bind Graphic Data	გრაფიკაზე მონაცემების მიბმა
 	Read Graphic Data	გრაფიკის მონაცემების წაკითხვა
+	Review Notes	შემოწმების შენიშვნები
+	Add Review Note	შემოწმების შენიშვნის დამატება
+	List Review Notes	შემოწმების შენიშვნების სია
+	Remove Review Note	შემოწმების შენიშვნის წაშლა
+	Write a note for this range…	დაწერეთ შენიშვნა ამ დიაპაზონისთვის…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	შემოწმების შენიშვნები არ არის. შენიშვნა ეკუთვნის შესვლისა და გასვლის წერტილებს შორის დიაპაზონს ან დაკვრის თავთან მდებარე კადრს.
+	Review notes are not saved with the project.	შემოწმების შენიშვნები პროექტთან ერთად არ ინახება.
+	{note} (changed since the note was made)	{note} (შეიცვალა შენიშვნის შექმნის შემდეგ)

@@ -6757,3 +6757,11 @@
 	Only a graphic made from a template can take data.	データを受け取れるのはテンプレートから作成したグラフィックのみです。
 	Bind Graphic Data	グラフィックにデータを割り当て
 	Read Graphic Data	グラフィックのデータを読み込み
+	Review Notes	レビューメモ
+	Add Review Note	レビューメモを追加
+	List Review Notes	レビューメモを一覧表示
+	Remove Review Note	レビューメモを削除
+	Write a note for this range…	この範囲のメモを入力…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
+	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
+	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）

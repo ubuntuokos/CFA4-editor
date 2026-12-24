@@ -6755,3 +6755,11 @@
 	Only a graphic made from a template can take data.	Nur eine aus einer Vorlage erstellte Grafik kann Daten aufnehmen.
 	Bind Graphic Data	Grafikdaten verknüpfen
 	Read Graphic Data	Grafikdaten lesen
+	Review Notes	Prüfnotizen
+	Add Review Note	Prüfnotiz hinzufügen
+	List Review Notes	Prüfnotizen auflisten
+	Remove Review Note	Prüfnotiz entfernen
+	Write a note for this range…	Notiz zu diesem Bereich schreiben…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Keine Prüfnotizen. Eine Notiz gehört zum In/Out-Bereich oder zum Bild am Abspielkopf.
+	Review notes are not saved with the project.	Prüfnotizen werden nicht mit dem Projekt gespeichert.
+	{note} (changed since the note was made)	{note} (seit der Notiz geändert)

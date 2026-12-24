@@ -6749,3 +6749,11 @@ export.summary	Low	düşük
 	Only a graphic made from a template can take data.	Yalnızca şablondan yapılmış bir grafik veri alabilir.
 	Bind Graphic Data	Grafiğe veri bağla
 	Read Graphic Data	Grafik verisini oku
+	Review Notes	İnceleme Notları
+	Add Review Note	İnceleme Notu Ekle
+	List Review Notes	İnceleme Notlarını Listele
+	Remove Review Note	İnceleme Notunu Kaldır
+	Write a note for this range…	Bu aralık için bir not yazın…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
+	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
+	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)

@@ -6982,3 +6982,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Only a graphic made from a template can take data.	Csak sablonból készült grafika fogadhat adatot.
 	Bind Graphic Data	Grafika adatkötése
 	Read Graphic Data	Grafika adatainak olvasása
+	Review Notes	Ellenőrzési megjegyzések
+	Add Review Note	Ellenőrzési megjegyzés hozzáadása
+	List Review Notes	Ellenőrzési megjegyzések listázása
+	Remove Review Note	Ellenőrzési megjegyzés eltávolítása
+	Write a note for this range…	Írj megjegyzést ehhez a tartományhoz…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
+	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
+	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)

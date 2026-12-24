@@ -6750,3 +6750,11 @@ export.summary	Low	lav
 	Only a graphic made from a template can take data.	Kun grafik lavet ud fra en skabelon kan modtage data.
 	Bind Graphic Data	Bind data til grafik
 	Read Graphic Data	Læs grafikdata
+	Review Notes	Gennemgangsnoter
+	Add Review Note	Tilføj gennemgangsnote
+	List Review Notes	Vis gennemgangsnoter
+	Remove Review Note	Fjern gennemgangsnote
+	Write a note for this range…	Skriv en note til dette område…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ingen gennemgangsnoter. En note hører til ind/ud-området eller til billedet ved afspilningshovedet.
+	Review notes are not saved with the project.	Gennemgangsnoter gemmes ikke med projektet.
+	{note} (changed since the note was made)	{note} (ændret siden noten blev lavet)
