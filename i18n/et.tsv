@@ -6663,6 +6663,7 @@ export.summary	Low	madal
 	{count} variants made	Loodud {count} varianti
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
 	Quick Clip Variants	Kiirklipi variandid
+	UI Font Size	Kasutajaliidese fondi suurus
 	Not recommended on this machine.	Selles arvutis ei soovitata.
 	Preparation needed.	Vajalik on ettevalmistus.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare’i moodul on laaditud, kuid kaartidevaheline kopeerimine pole kontrollitud: käivita juhendi kopeerimistest.
@@ -6699,7 +6700,6 @@ export.summary	Low	madal
 	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
 	Transcribe clip	Transkribeeri klipp
 	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
-	UI Font Size	Kasutajaliidese fondi suurus
 	Copy Keyframes	Kopeeri võtmekaadrid
 	Paste Keyframes	Kleebi võtmekaadrid
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}

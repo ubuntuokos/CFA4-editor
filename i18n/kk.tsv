@@ -6663,6 +6663,7 @@ export.summary	Low	төмен
 	{count} variants made	{count} нұсқа жасалды
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Кемінде бір жолды толтырыңыз: ілмек, әрекетке шақыру, диктор, тіл немесе арақатынас
 	Quick Clip Variants	Жылдам клип нұсқалары
+	UI Font Size	Интерфейс қаріп өлшемі
 	Not recommended on this machine.	Бұл компьютерде ұсынылмайды.
 	Preparation needed.	Дайындық қажет.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare модулі жүктелген, бірақ карталар арасындағы көшіру тексерілмеген: нұсқаулықтағы көшіру сынағын іске қосыңыз.
@@ -6699,7 +6700,6 @@ export.summary	Low	төмен
 	A subclip is inserted whole. Open its master clip to pick words.	Ішкі клип толық кірістіріледі. Сөздерді таңдау үшін негізгі клипті ашыңыз.
 	Transcribe clip	Клипті транскрипциялау
 	Open a clip in the Source monitor to see its transcript.	Транскриптін көру үшін клипті дереккөз мониторында ашыңыз.
-	UI Font Size	Интерфейс қаріп өлшемі
 	Copy Keyframes	Кілттік кадрларды көшіру
 	Paste Keyframes	Кілттік кадрларды қою
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}

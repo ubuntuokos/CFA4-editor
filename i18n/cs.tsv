@@ -6661,6 +6661,7 @@ export.summary	Low	nízká
 	{count} variants made	Vytvořeno variant: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
 	Quick Clip Variants	Varianty rychlého klipu
+	UI Font Size	Velikost písma rozhraní
 	Not recommended on this machine.	Na tomto počítači se nedoporučuje.
 	Preparation needed.	Je nutná příprava.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je zaveden, ale kopírování mezi kartami není ověřeno: spusťte test kopírování z návodu.
@@ -6697,7 +6698,6 @@ export.summary	Low	nízká
 	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
 	Transcribe clip	Přepsat klip
 	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
-	UI Font Size	Velikost písma rozhraní
 	Copy Keyframes	Kopírovat klíčové snímky
 	Paste Keyframes	Vložit klíčové snímky
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}

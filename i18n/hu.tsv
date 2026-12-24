@@ -6895,6 +6895,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{count} variants made	{count} változat elkészült
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Tölts ki legalább egy sort: horog, cselekvésre ösztönzés, narrátor, nyelv vagy képarány
 	Quick Clip Variants	Gyors klip változatai
+	UI Font Size	Felület betűmérete
 	Not recommended on this machine.	Ezen a gépen nem ajánlott.
 	Preparation needed.	Előkészítés szükséges.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	A VRAMShare modul be van töltve, de a kártyák közti másolás nincs ellenőrizve: futtasd az útmutató másolási tesztjét.
@@ -6931,7 +6932,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	A subclip is inserted whole. Open its master clip to pick words.	Az alklip egészben kerül be. A szavak kiválasztásához nyissa meg a fő klipet.
 	Transcribe clip	Klip átírása
 	Open a clip in the Source monitor to see its transcript.	Nyisson meg egy klipet a Forrás monitorban az átirata megtekintéséhez.
-	UI Font Size	Felület betűmérete
 	Copy Keyframes	Kulcskockák másolása
 	Paste Keyframes	Kulcskockák beillesztése
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importálva: {imported}, kihagyva: {skipped} (már megvan), elutasítva: {failed}

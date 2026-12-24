@@ -6663,6 +6663,7 @@ export.summary	Low	nizak
 	{count} variants made	Napravljeno varijanti: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Popunite bar jedan red: udicu, poziv na akciju, pripovedača, jezik ili odnos stranica
 	Quick Clip Variants	Varijante brzog klipa
+	UI Font Size	Veličina fonta interfejsa
 	Not recommended on this machine.	Ne preporučuje se na ovom računaru.
 	Preparation needed.	Potrebna je priprema.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je učitan, ali kopiranje između kartica nije provereno: pokrenite test kopiranja iz uputstva.
@@ -6699,7 +6700,6 @@ export.summary	Low	nizak
 	A subclip is inserted whole. Open its master clip to pick words.	Podisečak se umeće ceo. Da biste birali reči, otvorite njegov glavni isečak.
 	Transcribe clip	Transkribuj isečak
 	Open a clip in the Source monitor to see its transcript.	Otvorite isečak u izvornom monitoru da biste videli njegov transkript.
-	UI Font Size	Veličina fonta interfejsa
 	Copy Keyframes	Kopiraj ključne kadrove
 	Paste Keyframes	Nalepi ključne kadrove
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvezeno: {imported}, preskočeno: {skipped} (već postoje), odbijeno: {failed}

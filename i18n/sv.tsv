@@ -6663,6 +6663,7 @@ export.summary	Low	låg
 	{count} variants made	{count} varianter skapade
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Fyll i minst en rad: en krok, en uppmaning till handling, en berättare, ett språk eller ett bildformat
 	Quick Clip Variants	Snabbklippsvarianter
+	UI Font Size	Teckenstorlek i gränssnittet
 	Not recommended on this machine.	Rekommenderas inte på den här datorn.
 	Preparation needed.	Förberedelser krävs.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-modulen är inläst, men kopieringen mellan korten är inte verifierad: kör guidens kopieringstest.
@@ -6699,7 +6700,6 @@ export.summary	Low	låg
 	A subclip is inserted whole. Open its master clip to pick words.	Ett underklipp infogas i sin helhet. Öppna huvudklippet för att välja ord.
 	Transcribe clip	Transkribera klipp
 	Open a clip in the Source monitor to see its transcript.	Öppna ett klipp i källmonitorn för att se dess transkription.
-	UI Font Size	Teckenstorlek i gränssnittet
 	Copy Keyframes	Kopiera nyckelbildrutor
 	Paste Keyframes	Klistra in nyckelbildrutor
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}

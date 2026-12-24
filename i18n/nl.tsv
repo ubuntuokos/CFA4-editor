@@ -6661,6 +6661,7 @@ export.summary	Low	laag
 	{count} variants made	{count} varianten gemaakt
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vul ten minste één rij in: een haak, een oproep tot actie, een verteller, een taal of een beeldverhouding
 	Quick Clip Variants	Varianten van snelle clip
+	UI Font Size	Lettergrootte van de interface
 	Not recommended on this machine.	Niet aanbevolen op deze computer.
 	Preparation needed.	Voorbereiding nodig.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	De VRAMShare-module is geladen, maar het kopiëren tussen de kaarten is niet gecontroleerd: voer de kopieertest uit de handleiding uit.
@@ -6697,7 +6698,6 @@ export.summary	Low	laag
 	A subclip is inserted whole. Open its master clip to pick words.	Een subclip wordt in zijn geheel ingevoegd. Open de hoofdclip om woorden te kiezen.
 	Transcribe clip	Clip transcriberen
 	Open a clip in the Source monitor to see its transcript.	Open een clip in de bronmonitor om de transcriptie te zien.
-	UI Font Size	Lettergrootte van de interface
 	Copy Keyframes	Keyframes kopiëren
 	Paste Keyframes	Keyframes plakken
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}

@@ -6663,6 +6663,7 @@ export.summary	Low	χαμηλή
 	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
 	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
+	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
 	Not recommended on this machine.	Δεν συνιστάται σε αυτόν τον υπολογιστή.
 	Preparation needed.	Απαιτείται προετοιμασία.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Η μονάδα VRAMShare έχει φορτωθεί, αλλά η αντιγραφή μεταξύ των καρτών δεν έχει επαληθευτεί: εκτελέστε τη δοκιμή αντιγραφής του οδηγού.
@@ -6699,7 +6700,6 @@ export.summary	Low	χαμηλή
 	A subclip is inserted whole. Open its master clip to pick words.	Το υποκλίπ εισάγεται ολόκληρο. Ανοίξτε το κύριο κλιπ για να επιλέξετε λέξεις.
 	Transcribe clip	Μεταγραφή κλιπ
 	Open a clip in the Source monitor to see its transcript.	Ανοίξτε ένα κλιπ στην οθόνη πηγής για να δείτε τη μεταγραφή του.
-	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
 	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
 	Paste Keyframes	Επικόλληση καρέ-κλειδιών
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}

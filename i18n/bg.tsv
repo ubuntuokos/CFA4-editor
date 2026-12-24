@@ -6664,6 +6664,7 @@ export.summary	Low	ниско
 	{count} variants made	Създадени варианти: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попълнете поне един ред: кукичка, призив за действие, диктор, език или съотношение
 	Quick Clip Variants	Варианти на бързия клип
+	UI Font Size	Размер на шрифта на интерфейса
 	Not recommended on this machine.	Не се препоръчва на този компютър.
 	Preparation needed.	Необходима е подготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модулът VRAMShare е зареден, но копирането между картите не е проверено: изпълнете теста за копиране от ръководството.
@@ -6700,7 +6701,6 @@ export.summary	Low	ниско
 	A subclip is inserted whole. Open its master clip to pick words.	Подклипът се вмъква целият. Отворете основния клип, за да избирате думи.
 	Transcribe clip	Транскрибиране на клипа
 	Open a clip in the Source monitor to see its transcript.	Отворете клип в монитора на източника, за да видите транскрипта му.
-	UI Font Size	Размер на шрифта на интерфейса
 	Copy Keyframes	Копиране на ключови кадри
 	Paste Keyframes	Поставяне на ключови кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}

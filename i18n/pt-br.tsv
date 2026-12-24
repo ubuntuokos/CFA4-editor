@@ -6671,6 +6671,7 @@
 	{count} variants made	{count} variantes criadas
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
 	Quick Clip Variants	Variantes do clipe rápido
+	UI Font Size	Tamanho da fonte da interface
 	Not recommended on this machine.	Não recomendado neste computador.
 	Preparation needed.	É necessário preparar.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	O módulo VRAMShare está carregado, mas a cópia entre as placas não foi verificada: execute o teste de cópia do guia.
@@ -6707,7 +6708,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Um subclipe é inserido por inteiro. Abra o clipe mestre para escolher palavras.
 	Transcribe clip	Transcrever clipe
 	Open a clip in the Source monitor to see its transcript.	Abra um clipe no monitor de origem para ver a transcrição.
-	UI Font Size	Tamanho da fonte da interface
 	Copy Keyframes	Copiar quadros-chave
 	Paste Keyframes	Colar quadros-chave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}

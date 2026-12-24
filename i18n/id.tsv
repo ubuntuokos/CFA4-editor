@@ -6669,6 +6669,7 @@
 	{count} variants made	{count} varian dibuat
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
 	Quick Clip Variants	Varian Klip Cepat
+	UI Font Size	Ukuran font UI
 	Not recommended on this machine.	Tidak disarankan pada komputer ini.
 	Preparation needed.	Perlu persiapan.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare sudah dimuat, tetapi penyalinan antar kartu belum diverifikasi: jalankan uji salin dari panduan.
@@ -6705,7 +6706,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Subklip disisipkan utuh. Buka klip induknya untuk memilih kata.
 	Transcribe clip	Transkripsikan klip
 	Open a clip in the Source monitor to see its transcript.	Buka klip di monitor sumber untuk melihat transkripnya.
-	UI Font Size	Ukuran font UI
 	Copy Keyframes	Salin Bingkai Kunci
 	Paste Keyframes	Tempel Bingkai Kunci
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Diimpor: {imported}, dilewati: {skipped} (sudah ada), ditolak: {failed}

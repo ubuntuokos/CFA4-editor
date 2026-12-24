@@ -6644,6 +6644,7 @@
 	{count} variants made	Створено варіантів: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
 	Quick Clip Variants	Варіанти швидкого кліпу
+	UI Font Size	Розмір шрифту інтерфейсу
 	Not recommended on this machine.	На цьому комп’ютері не рекомендується.
 	Preparation needed.	Потрібна підготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare завантажено, але копіювання між картами не перевірено: запустіть тест копіювання з посібника.
@@ -6680,7 +6681,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
 	Transcribe clip	Транскрибувати кліп
 	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.
-	UI Font Size	Розмір шрифту інтерфейсу
 	Copy Keyframes	Копіювати ключові кадри
 	Paste Keyframes	Вставити ключові кадри
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}

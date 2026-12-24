@@ -6661,6 +6661,7 @@ export.summary	Low	thấp
 	{count} variants made	Đã tạo {count} biến thể
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Hãy điền ít nhất một hàng: móc câu, kêu gọi hành động, người dẫn, ngôn ngữ hoặc tỉ lệ khung hình
 	Quick Clip Variants	Biến thể clip nhanh
+	UI Font Size	Cỡ chữ giao diện
 	Not recommended on this machine.	Không khuyến nghị trên máy này.
 	Preparation needed.	Cần chuẩn bị.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Mô-đun VRAMShare đã được nạp nhưng việc sao chép giữa các card chưa được kiểm chứng: hãy chạy bài kiểm tra sao chép trong hướng dẫn.
@@ -6697,7 +6698,6 @@ export.summary	Low	thấp
 	A subclip is inserted whole. Open its master clip to pick words.	Clip con được chèn nguyên vẹn. Hãy mở clip gốc để chọn từ.
 	Transcribe clip	Chép lời clip
 	Open a clip in the Source monitor to see its transcript.	Mở một clip trong màn hình nguồn để xem bản chép lời.
-	UI Font Size	Cỡ chữ giao diện
 	Copy Keyframes	Sao chép khung hình chính
 	Paste Keyframes	Dán khung hình chính
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}

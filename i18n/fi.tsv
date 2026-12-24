@@ -6663,6 +6663,7 @@ export.summary	Low	matala
 	{count} variants made	{count} versiota luotu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
 	Quick Clip Variants	Pikaleikkeen versiot
+	UI Font Size	Käyttöliittymän fonttikoko
 	Not recommended on this machine.	Ei suositella tällä koneella.
 	Preparation needed.	Valmisteluja tarvitaan.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-moduuli on ladattu, mutta korttien välistä kopiointia ei ole varmennettu: aja ohjeen kopiointitesti.
@@ -6699,7 +6700,6 @@ export.summary	Low	matala
 	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
 	Transcribe clip	Litteroi leike
 	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.
-	UI Font Size	Käyttöliittymän fonttikoko
 	Copy Keyframes	Kopioi avainkehykset
 	Paste Keyframes	Liitä avainkehykset
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}

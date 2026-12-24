@@ -6644,6 +6644,7 @@
 	{count} variants made	Создано вариантов: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заполните хотя бы одну строку: зацепку, призыв к действию, диктора, язык или соотношение сторон
 	Quick Clip Variants	Варианты быстрого клипа
+	UI Font Size	Размер шрифта интерфейса
 	Not recommended on this machine.	На этом компьютере не рекомендуется.
 	Preparation needed.	Требуется подготовка.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare загружен, но копирование между картами не проверено: запустите тест копирования из руководства.
@@ -6680,7 +6681,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Подклип вставляется целиком. Чтобы выбирать слова, откройте основной клип.
 	Transcribe clip	Расшифровать клип
 	Open a clip in the Source monitor to see its transcript.	Откройте клип в мониторе источника, чтобы увидеть его расшифровку.
-	UI Font Size	Размер шрифта интерфейса
 	Copy Keyframes	Копировать ключевые кадры
 	Paste Keyframes	Вставить ключевые кадры
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортировано: {imported}, пропущено: {skipped} (уже есть), отклонено: {failed}
