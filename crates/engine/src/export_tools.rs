@@ -1003,6 +1003,12 @@ fn scheduled_start_json(s: &Session) -> Value {
 }
 
 impl ExportQueue {
+    /// An item read back from disk; later additions number after it.
+    pub(crate) fn restore(&mut self, item: QueueItem) {
+        self.next_id = self.next_id.max(item.id);
+        self.items.push(item);
+    }
+
     pub fn is_active(&self) -> bool {
         self.items.iter().any(|i| i.status == QueueStatus::Encoding) || (self.running && self.items.iter().any(|i| i.status == QueueStatus::Ready))
     }
@@ -1088,6 +1094,11 @@ fn import_output(s: &mut Session, id: u64) {
 /// Advance the queue: settle finished encodes, start the next ready item. `wait` encodes all of
 /// them now (blocking).
 pub fn pump_queue(s: &mut Session, wait: bool) {
+    advance_queue(s, wait);
+    crate::export_queue_store::save(s);
+}
+
+fn advance_queue(s: &mut Session, wait: bool) {
     check_scheduled_start(s);
     loop {
         // settle
@@ -1198,6 +1209,7 @@ pub fn pump_queue(s: &mut Session, wait: bool) {
                 x.status = QueueStatus::Encoding;
                 x.job = Some(job);
                 x.error = None;
+                crate::export_queue_store::save(s);
             }
             Err(e) => {
                 let x = &mut s.export_queue.items[i];
