@@ -2809,6 +2809,7 @@
 	Placement:	配置:
 	Sequentially	順番に
 	At Unnumbered Markers	番号なしマーカーの位置に
+	At Beat Markers	ビートマーカーの位置に
 	Method:	方法:
 	Insert Edit	挿入編集
 	Overwrite Edit	上書き編集
