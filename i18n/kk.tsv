@@ -2965,6 +2965,9 @@
 	Length	Ұзындық
 	Lens Blur	Объектив бұлыңғырлауы
 	Lens Distortion	Объектив бұрмалануы
+	Lens Calibration	Объектив калибрлеуі
+	Import calibration…	Калибрлеуді импорттау…
+	Import Lens Calibration	Объектив калибрлеуін импорттау
 	Lens Flare	Объектив жарқылы
 	Lens Type	Объектив түрі
 	Level 1	1-деңгей

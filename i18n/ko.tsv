@@ -1660,6 +1660,9 @@
 	Length	길이
 	Lens Blur	렌즈 흐림
 	Lens Distortion	렌즈 왜곡
+	Lens Calibration	렌즈 보정
+	Import calibration…	보정 가져오기…
+	Import Lens Calibration	렌즈 보정 가져오기
 	Lens Flare	렌즈 플레어
 	Lens Type	렌즈 유형
 	Level	레벨

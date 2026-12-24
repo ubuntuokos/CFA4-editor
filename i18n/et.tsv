@@ -2937,6 +2937,9 @@
 	Length	Pikkus
 	Lens Blur	Objektiivi hägu
 	Lens Distortion	Objektiivi moonutus
+	Lens Calibration	Objektiivi kalibreerimine
+	Import calibration…	Impordi kalibreering…
+	Import Lens Calibration	Impordi objektiivi kalibreering
 	Lens Flare	Objektiivi läige
 	Lens Type	Objektiivi tüüp
 	Level 1	Tase 1

@@ -2966,6 +2966,9 @@
 	Length	Dolžina
 	Lens Blur	Zameglitev objektiva
 	Lens Distortion	Popačenje objektiva
+	Lens Calibration	Kalibracija objektiva
+	Import calibration…	Uvozi kalibracijo…
+	Import Lens Calibration	Uvoz kalibracije objektiva
 	Lens Flare	Blesk objektiva
 	Lens Type	Vrsta objektiva
 	Level 1	Raven 1

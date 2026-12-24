@@ -1977,6 +1977,9 @@
 	Length	Длина
 	Lens Blur	Размытие объектива
 	Lens Distortion	Дисторсия объектива
+	Lens Calibration	Калибровка объектива
+	Import calibration…	Импортировать калибровку…
+	Import Lens Calibration	Импорт калибровки объектива
 	Lens Flare	Блик объектива
 	Lens Type	Тип объектива
 	Level 1	Уровень 1

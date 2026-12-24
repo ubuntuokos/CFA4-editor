@@ -1961,6 +1961,9 @@
 	Length	Comprimento
 	Lens Blur	Desfoque de lente
 	Lens Distortion	Distorção de lente
+	Lens Calibration	Calibração da lente
+	Import calibration…	Importar calibração…
+	Import Lens Calibration	Importar calibração da lente
 	Lens Flare	Reflexo de lente
 	Lens Type	Tipo de lente
 	Level 1	Nível 1

@@ -2964,6 +2964,9 @@
 	Length	Duljina
 	Lens Blur	Zamućenje objektiva
 	Lens Distortion	Izobličenje objektiva
+	Lens Calibration	Kalibracija objektiva
+	Import calibration…	Uvezi kalibraciju…
+	Import Lens Calibration	Uvoz kalibracije objektiva
 	Lens Flare	Odbljesak objektiva
 	Lens Type	Vrsta objektiva
 	Level 1	Razina 1

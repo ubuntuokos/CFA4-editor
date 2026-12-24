@@ -2768,6 +2768,9 @@
 	Left - Right	Vasen - oikea
 	Lens Blur	Objektiivisumennus
 	Lens Distortion	Objektiivin vääristymä
+	Lens Calibration	Objektiivin kalibrointi
+	Import calibration…	Tuo kalibrointi…
+	Import Lens Calibration	Tuo objektiivin kalibrointi
 	Lens Flare	Linssiheijastus
 	Lens Type	Objektiivin tyyppi
 	Level 1	Taso 1

@@ -1977,6 +1977,9 @@
 	Length	Довжина
 	Lens Blur	Розмиття об'єктива
 	Lens Distortion	Дисторсія об'єктива
+	Lens Calibration	Калібрування об’єктива
+	Import calibration…	Імпортувати калібрування…
+	Import Lens Calibration	Імпорт калібрування об’єктива
 	Lens Flare	Відблиск об'єктива
 	Lens Type	Тип об'єктива
 	Level 1	Рівень 1
