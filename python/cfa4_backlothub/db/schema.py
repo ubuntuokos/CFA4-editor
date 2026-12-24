@@ -427,7 +427,7 @@ story = Table(
     Column("owner_person_id", Uuid),
     Column("status_id", Uuid, nullable=False),
     Column("planned_duration_tick", BigInteger),
-    Column("script_ref", JSONB),
+    Column("script_ref", JSONB(none_as_null=True)),
     Column("archived_at", TIMESTAMP(timezone=True)),
     Column("current_version", Integer, nullable=False),
     *_common(),
