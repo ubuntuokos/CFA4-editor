@@ -1,11 +1,11 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::manifest::{self, Manifest};
-use crate::profile::PackageProfile;
-use crate::report::{Counts, ProfileInfo, SCHEMA, ValidationReport, Verdict};
+use crate::profile::{Algorithm, PackageProfile};
+use crate::report::{Counts, Overall, ProfileInfo, SCHEMA, ValidationReport, Verdict};
 use crate::rules::*;
 use crate::walk::{Walk, walk};
 use crate::{Finding, Limits, Location, Status, ValidationError, glob, hashing};
@@ -24,7 +24,7 @@ impl ValidationRequest {
 
 #[derive(Clone, Default)]
 pub struct ValidationControl {
-    cancel: Arc<AtomicBool>,
+    pub(crate) cancel: Arc<AtomicBool>,
 }
 
 impl ValidationControl {
@@ -76,6 +76,8 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
     let profile = &req.profile;
     let mut out = Out { findings: Vec::new(), cap: req.limits.max_findings_per_rule.max(1), counts: BTreeMap::new() };
     let mut manifest_cache: Option<Result<Manifest, String>> = None;
+    let mut qc_cache: Option<crate::qc::QcState> = None;
+    let mut meta_state: Option<crate::meta::MetaState> = None;
 
     for pr in &profile.rules {
         if control.cancel.load(Ordering::Relaxed) {
@@ -101,17 +103,37 @@ pub fn validate(req: &ValidationRequest, control: &ValidationControl) -> Result<
                 integ_compare(&pr.rule, req, &w, m, control, &mut out);
             }
             INTEG_INCOMPLETE => integ_incomplete(&w, &mut out),
+            QC_PRESENT | QC_VALID | QC_BOUND | QC_VERDICT | VER_SCHEMA | VER_PROFILE => {
+                let st = qc_cache.get_or_insert_with(|| crate::qc::load(req, &w));
+                crate::qc::check(&pr.rule, req, &w, st, control, &mut |f| out.push(f));
+            }
+            META_PRESENT | META_MASTER | META_DURATION | META_RESOLUTION | META_FRAME_RATE | META_AUDIO | SUB_PRESENT | SUB_FORMAT | SUB_DURATION
+            | SUB_LANGUAGE => {
+                let st = meta_state.get_or_insert_with(|| crate::meta::load(req, &w));
+                crate::meta::check(&pr.rule, req, &w, st, control, &mut |f| out.push(f));
+            }
             other => out.push(Finding::new(other, Status::Unchecked, "rule is not implemented by this validator")),
         }
     }
+    let manifest_sha256 = profile.manifest.as_ref().and_then(|spec| {
+        let e = w.files.iter().find(|e| e.path == spec.file)?;
+        if e.size > req.limits.max_manifest_bytes {
+            return None;
+        }
+        hashing::file_hash(&req.root.join(&e.path), Algorithm::Sha256, &control.cancel).ok().flatten()
+    });
     let findings = out.finish();
+    let verdict = Verdict::of(profile, &findings);
+    let counts = Counts::of(&findings);
     Ok(ValidationReport {
         schema: SCHEMA.into(),
-        verdict: Verdict::of(profile, &findings),
+        verdict,
+        overall: Overall::of(verdict, &counts),
         profile: ProfileInfo { id: profile.id.clone(), version: profile.version, title: profile.title.clone() },
         root: req.root.display().to_string(),
         files: w.files.len(),
-        counts: Counts::of(&findings),
+        manifest_sha256,
+        counts,
         findings,
     })
 }
@@ -309,8 +331,10 @@ fn integ_compare(rule: &str, req: &ValidationRequest, w: &Walk, m: &Result<Manif
         }
         INTEG_STALE => {
             let mut bad = 0;
+            // one set for the whole walk: a scan per manifest entry made 20 000 files 90 times slower than 1 000
+            let present: HashSet<&str> = w.files.iter().map(|e| e.path.as_str()).collect();
             for path in m.entries.keys() {
-                if !w.files.iter().any(|e| &e.path == path) {
+                if !present.contains(path.as_str()) {
                     bad += 1;
                     out.push(file(Finding::new(rule, Status::Fail, "manifest entry has no file"), path));
                 }
@@ -321,8 +345,9 @@ fn integ_compare(rule: &str, req: &ValidationRequest, w: &Walk, m: &Result<Manif
         }
         _ => {
             let mut bad = 0;
+            let present: HashSet<&str> = w.files.iter().map(|e| e.path.as_str()).collect();
             for (path, want) in &m.entries {
-                if !w.files.iter().any(|e| &e.path == path) {
+                if !present.contains(path.as_str()) {
                     continue; // reported by PKG.INTEG.004
                 }
                 match hashing::file_hash(&req.root.join(path), spec.algorithm, &control.cancel) {

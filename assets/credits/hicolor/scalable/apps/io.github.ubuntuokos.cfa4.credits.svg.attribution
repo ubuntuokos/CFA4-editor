@@ -1,0 +1,8 @@
+asset:        io.github.ubuntuokos.cfa4.credits.svg
+title:        CFA4 Credits application icon (scalable)
+author:       CFA4 contributors
+source:       original work
+license:      GPL-3.0-or-later
+license-file: LICENSE
+added:        2026-12-24 for F10-C23a (CFA4-TITLE-CREDITS-001 1.1 §19.4, owner decision 19.5/2)
+notes:        Written by hand as SVG shapes: a credits roll, roles right-aligned and names left-aligned, one row highlighted. Not derived from the CFA4 logo and contains no part of it; no third-party artwork was used.

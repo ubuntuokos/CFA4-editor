@@ -23,6 +23,7 @@ from .. import theme
 from ..i18n import tr
 from ..timecode import TICKS_PER_SECOND
 from .info import marker_rgb
+from ..design import content_panels as CP
 
 BAR_H = 22.0  # the mini timeline
 ZOOM_H = 13.0  # the zoom scroll bar, 2 px under it
@@ -31,8 +32,8 @@ MIN_ZOOM_THUMB_W = 34.0  # room for the two handles and a part between them to g
 MIN_ZOOM_FRAMES = 5  # the fewest frames the bar can zoom in to
 MAX_TICKS = 512
 EDGE_GRAB = 6.0
-RANGE_COLOR = QColor(0x5C, 0x5C, 0x5C, 128)
-TRIM_RED = QColor("#e0413a")
+RANGE_COLOR = QColor(*CP.TIME_BAR_RANGE)
+TRIM_RED = QColor(CP.TIME_BAR_TRIM_RED)
 
 
 def zoom_range(zoom: Any) -> tuple[float, float]:

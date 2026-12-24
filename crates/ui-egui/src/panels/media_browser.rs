@@ -621,6 +621,7 @@ fn preview_item(app: &mut Cfa4App, ctx: &egui::Context, e: &Entry) -> Option<(Ar
                         markers: vec![],
                         offline: false,
                         proxy: None,
+                        proxy_source: None,
                         identity: None,
                     }),
                     metadata: Default::default(),

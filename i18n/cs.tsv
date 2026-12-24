@@ -698,6 +698,23 @@
 	In	Vstup
 	Lift selected text	Vyzvednout vybraný text
 	Merge selected captions	Sloučit vybrané titulky
+	Artistic	Umělecký
+	Undistort	Odstranit zkreslení
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiální K1
+	Radial K2	Radiální K2
+	Radial K3	Radiální K3
+	Tangential P1	Tangenciální P1
+	Tangential P2	Tangenciální P2
+	Focal Length (px, 0 = frame width)	Ohnisková vzdálenost (px, 0 = šířka snímku)
+	Principal Point	Hlavní bod
+	Shadow/Reflection Catcher	Zachycení stínů a odrazů
+	Unshadowed Brightness (0 = brightest surface)	Jas bez stínu (0 = nejjasnější povrch)
+	Shadow Threshold	Práh stínu
+	Shadow Density	Hustota stínu
+	Reflectivity	Odrazivost
+	Add Reflection To Plate	Přidat odraz do záběru
+	Reflection	Odraz
 	New {format} track	Nová stopa {format}
 	No captions on this track. Press + to add one at the playhead.	V této stopě nejsou žádné titulky. Stisknutím + přidáte titulek na přehrávací hlavě.
 	No matching captions.	Žádné odpovídající titulky.
@@ -1588,6 +1605,7 @@
 	Apply Default Video Transition	Použít výchozí obrazový přechod
 	Apply a cut at each detected cut point	Použít střih v každém rozpoznaném bodě střihu
 	At Unnumbered Markers	U nečíslovaných značek
+	At Beat Markers	U značek dob
 	Audio Only	Jen zvuk
 	Audio Previews:	Náhledy zvuku:
 	Audio analysis:	Analýza zvuku:
@@ -4814,6 +4832,7 @@ export.summary	Low	nízká
 	Filter messages	Filtrovat zprávy
 	Idle	Nečinný
 	Kernel dropped: {count}	Jádro zahodilo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odchozí zpětná vazba: {sent} odesláno, {dropped} zahozeno, {offline} bez zařízení, {errors} chyb, {unsupported} nepodporováno
 	Learn Assignments…	Učit přiřazení…
 	Load profile	Načíst profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6423,4 +6442,328 @@ export.summary	Low	nízká
 	Export LUT	Exportovat LUT
 	Export this LUT as a CLF, cube or 3DL file	Exportovat tuto LUT jako soubor CLF, cube nebo 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Růžový šum s omezeným pásmem podle SMPTE ST 2095-1, asi −21,5 dBFS RMS, zapsaný jako 24bitový soubor WAV.
+	Spectrogram	Spektrogram
+	No audio to show	Žádný zvuk k zobrazení
+	Sequence mix	Mix sekvence
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	Umělá inteligence
+	Kind	Druh
+	Object	Objekt
+	Pause	Pozastavit
+	Resume	Pokračovat
+	Skill	Dovednost
+	Step	Krok
+	Apply this edit plan?	Použít tento plán střihu?
+	Plan token	Token plánu
+	Base revision	Výchozí revize
+	Changes	Změny
+	No changes	Žádné změny
+	The project changed; this plan was not applied.	Projekt se změnil; tento plán nebyl použit.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Přidat 3D světlo
+	Add 3D Scene Node	Přidat uzel 3D scény
+	Add Virtual Camera	Přidat virtuální kameru
+	Scene3d	3D scéna
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titulky tvůrců
+	Credits Editor	Editor titulků tvůrců
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Otevřít soubor nebo šablonu titulků tvůrců CFA4 v pracovní ploše Titulky tvůrců editoru CFA4 Qt
+	CFA4 credits file	Soubor titulků tvůrců CFA4
+	CFA4 credits template	Šablona titulků tvůrců CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic potřebuje jazyk balíčku: bez něj by byl zvuk označen jako anglický (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Povinné (značka RFC 5646, např. cs-CZ)
+	As the sound (RFC 5646 tag, e.g. en-US)	Jako zvuk (značka RFC 5646, např. cs-CZ)
+	Sound language	Jazyk zvuku
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Vyberte jazyk zvuku: bez něj by DCP-o-matic označil zvuk jako anglický (en-US).
+	Smart Cut cancelled; nothing was written.	Chytrý střih byl zrušen; nic nebylo zapsáno.
+	The engine did not start the Smart Cut.	Modul nespustil chytrý střih.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stav DCP-o-matic
+	Make DCP with DCP-o-matic…	Vytvořit DCP pomocí DCP-o-matic…
+	Make KDM with DCP-o-matic…	Vytvořit KDM pomocí DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic je k dispozici pouze v balíčku .deb aplikace CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Připojená zařízení
+	What to do	Co dělat
+	Device access	Přístup k zařízením
+	Deck access (udev rule)	Přístup k deckům (pravidlo udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Zařízení, která CFA4 právě čte. Zařízení, které nefunguje, ukáže, co se stalo a co dělat.
+	The device list could not be read: {error}	Seznam zařízení se nepodařilo načíst: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Pravidlo udev, které umožní otevřít decky AJAZZ / MiraBox bez roota. Balíček .deb ho už nainstaluje; u AppImage nebo tarballu ho nainstalujte zde. Plan… ukáže přesný soubor.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Pravidlo nelze z tohoto sestavení nainstalovat. Zkopírujte 71-cfa4-deck-adapters.rules z archivu CFA4 (packaging/linux) do /etc/udev/rules.d/ na hostiteli, znovu načtěte udev a zařízení znovu připojte.
+	{pct} %  Paused	{pct} %  Pozastaveno
+	Batch Shots from Markers…	Dávkový export záběrů z markerů…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Zkontrolovat profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Zkontrolovat soubor CLF podle vysílacích profilů SMPTE ST 2136-10
+	Broadcast profile	Vysílací profil
+	The profile the file declares	Profil, který soubor deklaruje
+	{path}: conforms to {profile}	{path}: vyhovuje profilu {profile}
+	{path}: does not conform to {profile}	{path}: nevyhovuje profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: neuvádí žádný vysílací profil a nevyhovuje
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Rychlý dabing
+	Lower the original voice	Ztlumit původní hlas
+	Mute the original voice	Vypnout původní hlas
+	Keep the original voice	Ponechat původní hlas
+	The transcript's language	Jazyk přepisu
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Překlad vyžaduje překladový model; žádný není nainstalován, proto dabing zůstane v jazyce přepisu
+	Dubbing…	Dabování…
+	Dubbed: {count} sentences ({language})	Nadabováno: {count} vět ({language})
+	{count} sentences dubbed	Nadabováno vět: {count}
+	{count} too long: shorten them with Fit to Clip	{count} příliš dlouhé: zkraťte je pomocí „Přizpůsobit klipu“
+	Transcribe the clip first: Captions ▸ Make Captions	Nejprve klip přepište: Titulky ▸ Vytvořit titulky
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Balíček má jednu čitelnou mapu zdrojů (ASSETMAP.xml nebo ASSETMAP)
+	The asset map is well-formed and complete	Mapa zdrojů je správně utvořená a úplná
+	Asset map ids are unique	Identifikátory v mapě zdrojů jsou jedinečné
+	Every chunk path is relative and stays inside the package	Každá cesta chunku je relativní a zůstává uvnitř balíčku
+	Every chunk file exists and is a regular file	Každý soubor chunku existuje a je běžným souborem
+	The asset map declares at least one packing list	Mapa zdrojů uvádí alespoň jeden balicí seznam
+	Every packing list and composition playlist in the package folder is in the asset map	Každý balicí seznam a každý playlist kompozice ve složce balíčku je v mapě zdrojů
+	Every packing list is well-formed and complete	Každý balicí seznam je správně utvořený a úplný
+	Every packing list asset is in the asset map	Každý zdroj z balicího seznamu je v mapě zdrojů
+	Every file has the size its packing list declares	Každý soubor má velikost uvedenou v jeho balicím seznamu
+	Every file has the SHA-1 its packing list declares	Každý soubor má SHA-1 uvedený v jeho balicím seznamu
+	Every composition playlist is well-formed and complete	Každý playlist kompozice je správně utvořený a úplný
+	Every composition playlist is in a packing list	Každý playlist kompozice je v balicím seznamu
+	Every reel asset is in a packing list (or the package is a VF)	Každý zdroj kotouče je v balicím seznamu (nebo je balíček VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration se vejdou do IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Zdroje kotouče mají stejnou délku a střihovou frekvenci
+	Every document is of the profile's standard (SMPTE or Interop)	Každý dokument odpovídá standardu profilu (SMPTE nebo Interop)
+	Track files are valid MXF of the declared kind	Soubory stop jsou platné soubory MXF deklarovaného druhu
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kódové toky obrazu odpovídají profilům DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Velikost obrazu, poměr stran a snímková frekvence odpovídají kinematografickému formátu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Soubory zvukových stop jsou 24bitové PCM 48/96 kHz s platným rozložením kanálů
+	Loudness and peaks are measured and within the profile	Hlasitost a špičky jsou změřeny a leží v mezích profilu
+	Immersive audio track files are valid IAB	Soubory stop pohlcujícího zvuku jsou platné IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Soubory stop pomocných dat (ST 429-14) jsou soubory MXF s frekvencí a délkou zdroje kotouče; neznámé typy dat se hlásí, ale nejsou chybou
+	Subtitle and caption documents and their fonts are valid	Dokumenty titulků a popisků a jejich písma jsou platné
+	The content title follows the ISDCF naming convention	Název obsahu odpovídá konvenci pojmenování ISDCF
+	Signatures of CPL and PKL verify	Podpisy CPL a PKL jsou platné
+	The signer certificate chain is valid	Řetězec certifikátů podepisujícího je platný
+	Composition markers are present and in range	Značky kompozice jsou přítomné a v rozsahu
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Velikost obrazu, snímková frekvence a 2D/3D odpovídají jednomu z formátů v tabulce 1 RDD 52 (bez kontejneru Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Každý snímek obrazu má značku TLM (RDD 52, oddíl 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Soubory zvukových stop jsou vzorkovány na 48 kHz (RDD 52, oddíl 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozice splňuje oddíly 8.1 až 8.5 a 8.7 RDD 52 (anotace, vstupní bod časovaného textu, hashe, značky, podpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Balicí seznam splňuje oddíl 9 RDD 52 (anotace, podpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Je-li zašifrován některý soubor stopy kompozice, jsou zašifrovány všechny (RDD 52, oddíl 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozice má CompositionMetadataAsset (RDD 52, oddíl 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Zašifrované soubory stop nesou kontrolní kód integrity HMAC-SHA1 (RDD 52, oddíl 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozice nemá MainCaption ani ClosedSubtitle; stopy titulků a skrytých titulků jsou na každém kotouči stejné (RDD 52, oddíl 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Časovaný text splňuje oddíly 7.2 a 10.4 RDD 52 a u skrytých titulků ISDCF Doc 9 (jazyk, čas začátku, délky zobrazení, žádné obrazy, prolínačky ani překryvy)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Soubory zvukových stop mají Channel Configuration 4, štítky MCA bez skupiny skupin zvukového pole, žádný štítek na kanálech 9, 10 a 16 a stejné rozložení na každém kotouči (RDD 52, oddíl 10.3)
+	Reference engine messages outside the catalogue rules	Zprávy referenčního jádra mimo pravidla katalogu
+	Quick Scan	Rychlá kontrola
+	Full Integrity	Plná integrita
+	SMPTE Cinema	Kino SMPTE
+	Interop Cinema	Kino Interop
+	Subtitle & Accessibility	Titulky a přístupnost
+	Audio Quality	Kvalita zvuku
+	Delivery Preflight	Kontrola před předáním
+	The details of a finding are shown in English.	Podrobnosti zjištění se zobrazují anglicky.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Každá hodnota Language je správně utvořená jazyková značka (RFC 5646)
+	Rolling Shutter Repair	Oprava rolling shutteru
+	Light Wrap	Světelný přesah
+	Wrap Width	Šířka přesahu
+	Wrap Intensity	Intenzita přesahu
+	Encrypt for players (CENC)	Šifrovat pro přehrávače (CENC)
+	Key file (created if missing)	Soubor s klíčem (vytvoří se, pokud chybí)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kdokoli se souborem s klíčem může video přehrát; uschovejte jej. Žádný licenční server, žádné DRM.
+	Choose a key file.	Vyberte soubor s klíčem.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Přehled zkoumaných ovladačů
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Seznam pro průzkum, nikoli seznam podporovaných zařízení. CFA4 neinstaluje žádný ovladač: ponechte ovladač, který váš systém již používá.
+	The driver catalog could not be read.	Katalog ovladačů se nepodařilo přečíst.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 a obsahuje platnou MainSoundConfiguration (RDD 52, oddíl 8.6, ST 429-16)
+	Cloner…	Klonovač…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	PŘEPIS
+	GENERATING	GENEROVÁNÍ
+	ERROR	CHYBA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset uvádí uloženou a aktivní oblast obrazu souboru obrazové stopy a právě jeden prvek MCASubDescriptors (RDD 52, oddíl 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianty
+	Hook	Háček
+	Call to action	Výzva k akci
+	Narrator	Vypravěč
+	Add Variant	Přidat variantu
+	Remove Variant	Odebrat variantu
+	Queue for export	Zařadit do exportu
+	Make Variants	Vytvořit varianty
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Každý řádek se stane vlastní sekvencí z tohoto klipu: média jsou sdílená, nové jsou jen rozdíly
+	The quick clip's sound	Zvuk rychlého klipu
+	Same aspect	Stejný poměr stran
+	Making variants…	Vytváření variant…
+	{count} variants made	Vytvořeno variant: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
+	Quick Clip Variants	Varianty rychlého klipu
+	UI Font Size	Velikost písma rozhraní
+	Not recommended on this machine.	Na tomto počítači se nedoporučuje.
+	Preparation needed.	Je nutná příprava.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je zaveden, ale kopírování mezi kartami není ověřeno: spusťte test kopírování z návodu.
+	Cannot be determined: some data cannot be read.	Nelze zjistit: některé údaje nelze přečíst.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Obě karty jsou na dvou různých procesorech, takže přímé kopírování může být pomalejší než přes systémovou paměť. Při vypnutém počítači přesuňte obě karty do slotů stejného procesoru.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obě karty jsou za čipovou sadou, kde se kopie mohou ztratit bez chybového hlášení. Dejte alespoň jednu kartu do slotu připojeného přímo k procesoru.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Paměťové okno (BAR1) je malé, takže lze sdílet jen malé buffery. Zapněte v BIOSu Above 4G Decoding a Resizable BAR, nebo se podívejte do návodu.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je zapnutý, takže místně sestavený modul lze zavést jen po podepsání vlastním klíčem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU překládá adresy: návod vyžaduje volbu jádra iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Tato větev ovladače NVIDIA není podporována (podporované: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare není zaveden.
+	Processor of each card	Procesor každé karty
+	Slot wiring	Zapojení slotu
+	Memory window (BAR1)	Paměťové okno (BAR1)
+	NVIDIA driver version	Verze ovladače NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Nelze přečíst: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Nemusíte nic dělat: data mezi kartami procházejí systémovou pamětí.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Žádná funkce CFA4 zatím VRAMShare nepoužívá. Instalace pomůže jen vašim vlastním programům (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Pokud vaše karty podporují CUDA P2P (ověřte: nvidia-smi topo -p2p r), použijte jej místo VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varování: VRAMShare je experimentální. Nahrazuje modul jádra NVIDIA znovu sestaveným. Grafické sezení se během výměny zastaví, chyba ovladače nebo jádra může zastavit počítač a způsobit ztrátu dat a podpora vaší dvojice karet není zaručena.
+	Setup guide of the VRAMShare project ({version})	Návod k instalaci projektu VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Sdílení paměti mezi grafickými kartami (VRAMShare)
+	Apply Anyway	Přesto použít
+	Correct clock drift (changes clip speed)	Opravit odchylku hodin (změní rychlost klipu)
+	{name}: offset {seconds} s, reliable match	{name}: posun {seconds} s, spolehlivá shoda
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: posun {seconds} s, nespolehlivá shoda. Zkontrolujte ji nebo použijte značky či body In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
+	Analyzing audio…	Analýza zvuku…
+	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
+	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
+	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
+	Transcribe clip	Přepsat klip
+	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
+	Copy Keyframes	Kopírovat klíčové snímky
+	Paste Keyframes	Vložit klíčové snímky
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
+	Changed by hand	Změněno ručně
+	Back to Template Value	Zpět na hodnotu ze šablony
+	Changed by hand: {count}	Změněno ručně: {count}
+	Update From Template	Aktualizovat ze šablony
+	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
+	Reset to Template Value	Obnovit hodnotu ze šablony
+	Apply New Version	Použít novou verzi
+	Track Plane	Sledování roviny
+	Track plane backward and apply	Sledovat rovinu zpět a použít
+	Track plane forward and apply	Sledovat rovinu vpřed a použít
+	Tracking {done}/{total}	Sledování {done}/{total}
+	Plane applied	Rovina použita
+	External source: {summary}	Externí zdroj: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
+	{provider}, revision {revision}	{provider}, revize {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Slovo po slově
+	Pop	Vyskočení
+	No reveal	Bez odhalení
+	Yellow badge	Žlutý štítek
+	White bubble	Bílá bublina
+	Outlined text	Obrysový text
+	In the center	Uprostřed
+	Near the top	U horního okraje
+	Near the bottom	U dolního okraje
+	Reveals and Stickers	Odhalení a nálepky
+	Start on the beat	Začít do rytmu
+	Reveal Texts	Odhalit texty
+	Sticker text, e.g. NEW!	Text nálepky, např. NOVÉ!
+	Add Sticker	Přidat nálepku
+	{count} texts revealed	Odhaleno textů: {count}
+	Quick Clip Reveal	Odhalení rychlého klipu
+	Quick Clip Sticker	Nálepka rychlého klipu
+	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
+	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
+	Disk limit for automatic previews	Limit disku pro automatické náhledy
+	live data	živá data
+	Data Source…	Zdroj dat…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Vyplnit vlastnosti vybrané grafické položky ze souboru CSV nebo JSON
+	Data row	Řádek dat
+	Data files (*.csv *.json)	Datové soubory (*.csv *.json)
+	Data Source	Zdroj dat
+	A change of the file also changes the picture on air	Změna souboru změní i obraz ve vysílání
+	Data file	Datový soubor
+	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
+	Bind Graphic Data	Připojit data ke grafice
+	Read Graphic Data	Načíst data grafiky
+	Review Notes	Poznámky ke kontrole
+	Add Review Note	Přidat poznámku ke kontrole
+	List Review Notes	Vypsat poznámky ke kontrole
+	Remove Review Note	Odebrat poznámku ke kontrole
+	Write a note for this range…	Napište poznámku k tomuto rozsahu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
+	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
+	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)

@@ -15,6 +15,11 @@
 //! those events go out again with the same `event_id`; consumers drop repeats by it. The order is
 //! the outbox order (the commit order of the state changes) within one relay. The Event Fabric
 //! client (NATS JetStream) is the publisher's business: this crate does not depend on it.
+//!
+//! **Audit outbox (EF-R1).** When PostgreSQL is missing or down, audit events are appended to a
+//! local durable queue ([`AuditOutbox`]) so editing continues (AC-10) and a later
+//! [`crate::audit::AuditWriter::flush`] writes them into `cfa4_audit` without loss. That queue is
+//! not `tasks.outbox`.
 
 use std::future::Future;
 
@@ -148,6 +153,140 @@ impl Relay {
             .execute("DELETE FROM tasks.outbox WHERE published_at IS NOT NULL AND published_at < now() - make_interval(days => $1)", &[&days])
             .await
             .map_err(StoreError::postgres)
+    }
+}
+
+/// Local durable queue of audit events waiting for PostgreSQL (EF-R1, AC-10).
+pub struct AuditOutbox {
+    dir: std::path::PathBuf,
+}
+
+impl AuditOutbox {
+    /// Open (and create) the queue directory.
+    pub fn open(dir: impl Into<std::path::PathBuf>) -> Result<Self, StoreError> {
+        let dir = dir.into();
+        std::fs::create_dir_all(&dir).map_err(|e| StoreError::Query { detail: format!("audit outbox: {e}") })?;
+        Ok(AuditOutbox { dir })
+    }
+
+    fn queue_path(&self) -> std::path::PathBuf {
+        self.dir.join("audit-outbox.jsonl")
+    }
+
+    fn flushed_path(&self) -> std::path::PathBuf {
+        self.dir.join("audit-outbox.flushed")
+    }
+
+    fn lock_path(&self) -> std::path::PathBuf {
+        self.dir.join("audit-outbox.lock")
+    }
+
+    fn with_lock<T>(&self, f: impl FnOnce() -> Result<T, StoreError>) -> Result<T, StoreError> {
+        let file = std::fs::OpenOptions::new()
+            .create(true)
+            .write(true)
+            .truncate(false)
+            .open(self.lock_path())
+            .map_err(|e| StoreError::Query { detail: format!("audit outbox lock: {e}") })?;
+        file.lock().map_err(|e| StoreError::Query { detail: format!("audit outbox lock: {e}") })?;
+        let result = f();
+        let _ = file.unlock();
+        result
+    }
+
+    /// Append one event. Returns only after the line is on disk.
+    pub fn enqueue(&self, event: &cfa4_audit::AuditEvent) -> Result<(), StoreError> {
+        let value = event.to_outbox_value().map_err(|e| StoreError::Query { detail: e.to_string() })?;
+        let mut line = serde_json::to_vec(&value).map_err(|e| StoreError::Query { detail: e.to_string() })?;
+        line.push(b'\n');
+        self.with_lock(|| {
+            use std::io::Write;
+            let mut file = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(self.queue_path())
+                .map_err(|e| StoreError::Query { detail: format!("audit outbox write: {e}") })?;
+            file.write_all(&line).map_err(|e| StoreError::Query { detail: format!("audit outbox write: {e}") })?;
+            file.sync_all().map_err(|e| StoreError::Query { detail: format!("audit outbox sync: {e}") })?;
+            Ok(())
+        })
+    }
+
+    /// Events still waiting, oldest first. A torn last line (crash mid-write) is ignored.
+    pub fn pending_events(&self) -> Result<Vec<cfa4_audit::AuditEvent>, StoreError> {
+        self.with_lock(|| self.read_pending_unlocked())
+    }
+
+    fn read_pending_unlocked(&self) -> Result<Vec<cfa4_audit::AuditEvent>, StoreError> {
+        let flushed = self.read_flushed_unlocked()?;
+        let path = self.queue_path();
+        if !path.is_file() {
+            return Ok(Vec::new());
+        }
+        let text = std::fs::read_to_string(&path).map_err(|e| StoreError::Query { detail: format!("audit outbox read: {e}") })?;
+        let mut out = Vec::new();
+        let ends_with_newline = text.ends_with('\n');
+        let mut lines: Vec<&str> = text.split('\n').collect();
+        if !ends_with_newline {
+            lines.pop();
+        }
+        for (i, line) in lines.into_iter().enumerate() {
+            if line.is_empty() {
+                continue;
+            }
+            let value: Value = serde_json::from_str(line).map_err(|e| StoreError::Corrupt { id: format!("audit-outbox:{i}"), detail: e.to_string() })?;
+            let event = cfa4_audit::AuditEvent::from_outbox_value(&value)
+                .map_err(|e| StoreError::Corrupt { id: format!("audit-outbox:{i}"), detail: e.to_string() })?;
+            if !flushed.iter().any(|id| id == event.event_id.as_str()) {
+                out.push(event);
+            }
+        }
+        Ok(out)
+    }
+
+    fn read_flushed_unlocked(&self) -> Result<Vec<String>, StoreError> {
+        let path = self.flushed_path();
+        if !path.is_file() {
+            return Ok(Vec::new());
+        }
+        let text = std::fs::read_to_string(&path).map_err(|e| StoreError::Query { detail: format!("audit outbox flushed: {e}") })?;
+        Ok(text.lines().filter(|l| !l.is_empty()).map(str::to_owned).collect())
+    }
+
+    /// Record that `event_id` is in PostgreSQL, then drop it from the queue.
+    pub fn mark_flushed(&self, event_id: &str) -> Result<(), StoreError> {
+        self.with_lock(|| {
+            use std::io::Write;
+            let mut file = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(self.flushed_path())
+                .map_err(|e| StoreError::Query { detail: format!("audit outbox flushed: {e}") })?;
+            writeln!(file, "{event_id}").map_err(|e| StoreError::Query { detail: format!("audit outbox flushed: {e}") })?;
+            file.sync_all().map_err(|e| StoreError::Query { detail: format!("audit outbox flushed: {e}") })?;
+            self.rewrite_queue_unlocked()
+        })
+    }
+
+    fn rewrite_queue_unlocked(&self) -> Result<(), StoreError> {
+        let pending = self.read_pending_unlocked()?;
+        let tmp = self.dir.join("audit-outbox.jsonl.tmp");
+        let mut body = Vec::new();
+        for event in &pending {
+            let value = event.to_outbox_value().map_err(|e| StoreError::Query { detail: e.to_string() })?;
+            let mut line = serde_json::to_vec(&value).map_err(|e| StoreError::Query { detail: e.to_string() })?;
+            line.push(b'\n');
+            body.extend_from_slice(&line);
+        }
+        std::fs::write(&tmp, &body).map_err(|e| StoreError::Query { detail: format!("audit outbox rewrite: {e}") })?;
+        std::fs::File::open(&tmp).and_then(|f| f.sync_all()).map_err(|e| StoreError::Query { detail: format!("audit outbox rewrite: {e}") })?;
+        std::fs::rename(&tmp, self.queue_path()).map_err(|e| StoreError::Query { detail: format!("audit outbox rewrite: {e}") })?;
+        Ok(())
+    }
+
+    /// How many events are waiting.
+    pub fn pending_count(&self) -> Result<usize, StoreError> {
+        Ok(self.pending_events()?.len())
     }
 }
 

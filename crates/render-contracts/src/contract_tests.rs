@@ -15,7 +15,7 @@ fn video_frame_field_list_is_pinned() {
     let _ = fields;
     let _: Option<ColorInfo> = None;
     let side = FrameSideData::default();
-    let FrameSideData { source: _, rotation: _, hdr: _, residency: _ } = side;
+    let FrameSideData { source: _, rotation: _, hdr: _, dynamic_hdr: _, residency: _ } = side;
 }
 
 #[test]

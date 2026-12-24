@@ -63,6 +63,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
 from .fx_editor import HAS_EDITOR
+from ..design import content_panels as CP
 
 TEXT_LAYER = "graphic_text"  # cfa4_project::graphic::TEXT_LAYER
 # a pause longer than this starts a new undo step for the next change of the same value
@@ -100,7 +101,7 @@ LANE_PAD_R = 6
 # keyframe hit radius and the Shift snap distance, in pixels
 KEY_HIT = 7.0
 SNAP_PX = 8.0
-UNSELECTED_KEY = QColor("#b0b0b0")
+UNSELECTED_KEY = QColor(CP.UNSELECTED_KEY)
 
 
 def color_to_qcolor(value: Any) -> QColor:
@@ -111,7 +112,7 @@ def color_to_qcolor(value: Any) -> QColor:
             return QColor.fromRgbF(r, g, b, a)
         except (TypeError, ValueError):
             pass
-    return QColor("#000000")
+    return QColor(CP.BLACK)
 
 
 def eyedropper_icon() -> QIcon:
@@ -199,7 +200,9 @@ def paint_key(p: QPainter, c: QPointF, interpolation: Any, color: QColor) -> Non
 
 
 # commands the engine runs at its playhead (animated values are evaluated or keyed there)
-AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset"})
+AT_PLAYHEAD = frozenset({"effects.toggleAnimation", "effects.resetParam", "effects.reset", "tracking.plane"})
+# the effects whose picture follows a plane: they get the "track the plane" row
+PLANE_TARGETS = {"corner_pin": "cornerPin", "motion": "motion"}
 
 
 class LinedRow(QWidget):
@@ -320,6 +323,105 @@ class CustomSetupRow(LinedRow):
         self.edit.setAutoDefault(False)
         self.edit.setGeometry(160, 2, 60, ROW_H - 4)
         self.edit.clicked.connect(lambda: panel.fx_editor.emit({"clip": clip, "effect": index}))
+
+
+class PlaneTrackRow(LinedRow):
+    """Under Corner Pin / Motion: follow a plane of the clip backward or forward from the playhead
+    (``tracking.plane``, a job) and write the result into this effect (``tracking.applyToEffect``,
+    one undo step). A click while it runs stops it; what was tracked up to then is still applied."""
+
+    def __init__(self, panel: EffectControlsPanel, parent: QWidget, clip: int, index: int, effect: str, name: str) -> None:
+        super().__init__(parent)
+        self.panel = panel
+        self.clip = clip
+        self.target = PLANE_TARGETS.get(effect, "cornerPin")
+        self.job: int | None = None
+        self.setFixedHeight(ROW_H)
+        self.setObjectName(f"{name}.planeTrack")
+        label = QLabel(tr("Track Plane"), self)
+        label.setStyleSheet(f"color: {theme.current().text_dim};")
+        label.move(42, 0)
+        label.setFixedHeight(ROW_H)
+        self.buttons: dict[str, QToolButton] = {}
+        for i, (text, direction, tip) in enumerate((
+                ("◀◀", "backward", N_("Track plane backward and apply")),
+                ("▶▶", "forward", N_("Track plane forward and apply")))):
+            b = QToolButton(self)
+            b.setObjectName(f"{name}.planeTrack.{direction}")
+            b.setText(text)
+            b.setAutoRaise(True)
+            b.setToolTip(tr(tip))
+            b.setProperty("cfa4_tip", tip)
+            b.setGeometry(160 + 28 * i, 2, 26, ROW_H - 4)
+            b.clicked.connect(lambda _c=False, d=direction: self.track(d))
+            self.buttons[direction] = b
+        self.status = QLabel(self)
+        self.status.setObjectName(f"{name}.planeTrack.status")
+        self.status.setGeometry(220, 0, 200, ROW_H)
+        self.timer = QTimer(self, interval=300)
+        self.timer.timeout.connect(self.poll)
+
+    def track(self, direction: str) -> None:
+        if self.job is not None:
+            self.panel.send("jobs.cancel", {"job": self.job})
+            return
+        engine = self.panel.engine
+        if engine is None or not getattr(engine, "running", False):
+            return
+        self.panel.flush()
+        self.panel.stop_playback()
+        self.status.setText("")
+        engine.execute("tracking.plane", {"clip": self.clip, "direction": direction}, on_reply=self.started, on_error=self.failed)
+
+    def started(self, reply: Any, _blob: Any = None) -> None:
+        job = reply.get("job") if isinstance(reply, dict) else None
+        if as_int(job, -1) != job or job < 0:
+            self.failed("")
+            return
+        self.job = job
+        for b in self.buttons.values():
+            b.setToolTip(tr("Stop tracking"))
+        self.timer.start()
+
+    def poll(self) -> None:
+        engine = self.panel.engine
+        if engine is None or self.job is None:
+            self.timer.stop()
+            return
+        engine.execute("jobs.list", {}, on_reply=self.polled, on_error=self.failed)
+
+    def polled(self, reply: Any, _blob: Any = None) -> None:
+        job = next((j for j in reply if isinstance(j, dict) and j.get("id") == self.job), None) if isinstance(reply, list) else None
+        if job is None:
+            self.failed("")
+        elif job.get("finished"):
+            self.finish(job)
+        else:
+            self.status.setText(fmt("Tracking {done}/{total}", done=as_int(job.get("done")), total=as_int(job.get("total"))))
+
+    def finish(self, job: dict[str, Any]) -> None:
+        result = job.get("result")
+        error = result.get("error") if isinstance(result, dict) else None
+        tracked = self.job
+        self.reset()
+        if error:
+            self.status.setText(str(error))
+            return
+        engine = self.panel.engine
+        if engine is None or tracked is None:
+            return
+        engine.execute("tracking.applyToEffect", {"clip": self.clip, "plane": tracked, "to": self.target},
+                       on_reply=lambda _r, _b=None: self.status.setText(tr("Plane applied")), on_error=self.failed)
+
+    def failed(self, message: Any = "") -> None:
+        self.reset()
+        self.status.setText(str(message))
+
+    def reset(self) -> None:
+        self.timer.stop()
+        self.job = None
+        for b in self.buttons.values():
+            b.setToolTip(tr(str(b.property("cfa4_tip"))))
 
 
 class ParamRow(LinedRow):
@@ -597,7 +699,7 @@ class ParamRow(LinedRow):
             elif isinstance(w, QPushButton):
                 c = color_to_qcolor(value)
                 w.setText(c.name().upper())
-                w.setStyleSheet(f"background: {c.name()}; color: {'#000' if c.lightness() > 128 else '#fff'};")
+                w.setStyleSheet(f"background: {c.name()}; color: {CP.BLACK if c.lightness() > 128 else CP.WHITE};")
                 w.setProperty("cfa4_color", value)
             elif isinstance(w, QLineEdit):
                 w.setText("" if value is None else str(value))
@@ -968,8 +1070,8 @@ class GraphRow(LinedRow):
         p.drawText(QRectF(right.x(), vh + 4, right.width(), 14), Qt.AlignmentFlag.AlignRight, f"{self.vmax:.1f}/s")
 
 
-Y_CURVE = QColor(0x60, 0xC0, 0x80)
-VELOCITY_CURVE = QColor(0xD0, 0xA0, 0x40)
+Y_CURVE = QColor(CP.CURVE_Y)
+VELOCITY_CURVE = QColor(CP.CURVE_VELOCITY)
 
 
 class KeyLane(QWidget):
@@ -1439,6 +1541,15 @@ class KeyLane(QWidget):
         for k, label in EASING_PRESETS:
             choice(presets, k, label)
         menu.addSeparator()
+        copy = menu.addAction(tr("Copy"))
+        copy.setObjectName("effectControls.keyframeMenu.copy")
+        selected = list(self.panel.keyframe_selection)
+        keys = selected if key["ref"] in selected else [key["ref"]]
+        copy.triggered.connect(lambda: self.panel.send_copy_keyframes(keys))
+        paste = menu.addAction(tr("Paste"))
+        paste.setObjectName("effectControls.keyframeMenu.paste")
+        paste.setEnabled(self.panel.keyframes_copied)
+        paste.triggered.connect(lambda: self.panel.send("effects.pasteKeyframes", {}))
         clear = menu.addAction(tr("Clear"))
         clear.setObjectName("effectControls.keyframeMenu.clear")
         clear.triggered.connect(lambda: self.panel.send("effects.deleteKeyframe", params))
@@ -1652,6 +1763,7 @@ class EffectControlsPanel(QWidget):
         self.masks: dict[tuple[int, int, int], tuple[MaskHeader, list[ParamRow], MaskInvertedRow]] = {}
         self.mask_tools: dict[tuple[int, int], MaskToolsRow] = {}
         self.keyframe_selection: list[tuple[Any, ...]] = []
+        self.keyframes_copied = False
         self.split = 0  # the list's width
         self.user_split = 0  # the width the divider was dragged to (0: egui's default)
         self.last_menu: QMenu | None = None
@@ -2114,6 +2226,9 @@ class EffectControlsPanel(QWidget):
                     custom = CustomSetupRow(self, self.column, cid, index, str(e.get("effect")))
                     self.custom_rows[(cid, index)] = custom
                     self._add(custom)
+                if str(e.get("effect") or "") in PLANE_TARGETS:
+                    plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
+                    self._add(plane)
                 params: list[ParamRow] = []
                 for info in e.get("params") or []:
                     if isinstance(info, dict):
@@ -2266,6 +2381,35 @@ class EffectControlsPanel(QWidget):
         self.set_keyframe_selection(keys)
         return True
 
+    def has_focus(self) -> bool:
+        focus = QApplication.focusWidget()
+        return focus is not None and (focus is self or self.isAncestorOf(focus))
+
+    def copy_keyframes(self) -> bool:
+        """Edit ▸ Copy with the panel focused and keyframes selected. False otherwise (the
+        Timeline copies its clips then)."""
+        if not self.keyframe_selection or not self.has_focus():
+            return False
+        self.send_copy_keyframes(self.keyframe_selection)
+        return True
+
+    def send_copy_keyframes(self, keys: list[tuple[Any, ...]]) -> None:
+        refs = []
+        for clip, effect, param, mask, media in keys:
+            ref: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "time": media}
+            if mask is not None:
+                ref["mask"] = mask
+            refs.append(ref)
+        self.keyframes_copied = bool(refs)
+        self.send("effects.copyKeyframes", {"keyframes": refs})
+
+    def paste_keyframes(self) -> bool:
+        """Edit ▸ Paste with the panel focused, after keyframes were copied here."""
+        if not self.keyframes_copied or not self.has_focus():
+            return False
+        self.send("effects.pasteKeyframes", {})
+        return True
+
     def move_keyframes(self, keys: list[tuple[Any, ...]], delta: int) -> None:
         """One ``effects.moveKeyframes`` for the dragged selection; the moved keys stay selected."""
         refs = []
@@ -2341,12 +2485,15 @@ class EffectControlsPanel(QWidget):
         reset, removed or reordered effect."""
         self.flush()
         if command in AT_PLAYHEAD:
-            # the engine acts at its playhead, which stays where playback started: stop on the
-            # shown frame first (the stop seeks the engine there)
-            monitor = getattr(self.main_window(), "monitor", None)
-            if monitor is not None and getattr(monitor, "playing", False):
-                monitor.stop()
+            self.stop_playback()
         self.command.emit(command, params)
+
+    def stop_playback(self) -> None:
+        """The engine acts at its playhead, which stays where playback started: stop on the shown
+        frame first (the stop seeks the engine there)."""
+        monitor = getattr(self.main_window(), "monitor", None)
+        if monitor is not None and getattr(monitor, "playing", False):
+            monitor.stop()
 
     def flush(self) -> None:
         """Send the coalesced values now (also before a save or an unsaved-changes check)."""

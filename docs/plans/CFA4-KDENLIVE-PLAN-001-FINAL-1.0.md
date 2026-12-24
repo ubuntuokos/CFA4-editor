@@ -11,6 +11,7 @@
 | Felváltja | `docs/kdenlive-parity.md` (CinemaFundArchitecture4, `c9b024f`, 2026-10-27); `docs/kdenlive-parity.md` (CFA4-AI_modules, `e241771`, 2026-10-30); CFA4-KDENLIVE-CAPABILITY-ADAPTATION-001 v1.0 (2026-11-03) |
 | Azonosítók | **2026-11-23 (István kérésére):** a pontok jele `K<n>` helyett `KDN-<n>` (n = 1…62, a szám változatlan), mert a korábban készült `LOSSLESS-MEDIA-TOOLS-001` (PR #1124) a K1–K16 jelölést használja, és azt nem módosítjuk. Ebben a fájlban a régi `K<n>` jelölés minden előfordulása `KDN-<n>`-re cserélődött; a `K<n>` ettől kezdve nem Kdenlive-pont |
 | Duplikáció-átvezetés (2026-11-27, **jóváhagyva**) | A [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) 1.2 változata szerint további KDN-pontok kerültek ki (kész, vagy más terv hordozza): KDN-10, KDN-12, KDN-18, KDN-37, KDN-47, KDN-48, KDN-52, KDN-55, KDN-61; ezeket ebben a fájlban sem szabad végrehajtani. A KDN-56 (Delogo) a VFX-katalógusba kerül. Az 5A/5B szűkítései a végrehajtási terv 5. pontjában vannak |
+| Nyelvi és csomagolási átvezetés (2026-12-23, **jóváhagyva**, István) | A felületi i18n (KDN-63…65) és a csomagolás (KDN-66, KDN-67) pontjai, a KDN-11 és KDN-62 kiegészítése, a platformsor frissítése: 11.8; a döntések (D-11…D-13): [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) 7. pont. Javaslat: `proposals/kdenlive-i18n-es-csomagok-ellenorzes-2026-12-19.md` |
 | Végrehajtás | A dokumentum elfogadása nem indít végrehajtást; minden KDN-pont előtt a IV. pont kapuja kötelező |
 | KDN-36 frissítés (2026-11-22, **jóváhagyva**) | A KDN-36 kaput és a frissített végrehajtási tervet (hullámok W0–W5, KDN-pontonkénti delta, kiegészítő tárolók és forkok állapota, nyitott döntések) a [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) tartalmazza. A végrehajtási terv 5A pontjában kikerült KDN-pontokat (kész, vagy más terv hordozza) ebben a fájlban már nem szabad végrehajtani; az ott rögzített átszámozások (ADR 0006 → ADR 0008 az MI-rétegnél; KDN-19 és KDN-54 kész; KDN-17 szűkítve) ebbe a fájlba is átvezetendők |
 
@@ -220,7 +221,8 @@ folyamatban, 7. nyitott).
 
 | Kdenlive-képesség | CFA4 | Megjegyzés, bizonyíték |
 |---|:-:|---|
-| Linux, deb, AppImage, Flatpak | 🟡 | Csak Ubuntu 26.04 AMD64; mind a négy formátum tervezett, a kiadás HOLD (F9) |
+| Linux, deb, AppImage, Flatpak, tar.gz | 🟡 | Csak Ubuntu 26.04 AMD64; a négy formátum (`.deb`, AppImage, Flatpak, `tar.gz`) tervezett, a kiadás HOLD (F9). **Snap nem cél** (D-13, 2026-12-23). Csomagolási hatás és hiányok: 11.8 |
+| Felületi nyelvek (i18n) | 🟡 | `i18n/<kód>.tsv`, 33 nyelv, a magyar teljes (R5.8; [`localization-parity.md`](../localization-parity.md)); a Kdenlive-ből átvett szövegek szabálya és a Kdenlive-fordítások átvétele: 11.8 (KDN-63…65) |
 | Qt-felület | 🟡 | Qt6 Widgets + PySide6; az egui befagyasztva, a pontos paritásig marad (#48); állapot: [`qt-parity.md`](../qt-parity.md) |
 | Wayland és X11 | ❓ | VISION.md 3. pont: minden 26.04-es változaton tesztelendő |
 | Munkaterületek, billentyűparancsok, témák | ✅ | Motorban és egui-ban; Qt6-ban 🟡 (dokkolás kész, billentyűparancs-szerkesztő a #214-ben) |
@@ -283,7 +285,7 @@ mérés nélkül.
 | # | Feladat | Prioritás | Óra | Előfeltétel | Minta |
 |---|---|---|---|---|---|
 | **KDN-10** | Render saját folyamatban, hogy egy kódoló összeomlása ne vigye magával a szerkesztőmotort (`cfa4-cli render`, JSON-sorok). A Qt6 motorja már külön folyamat (`cfa4-cli serve`), exportsor és Progress panel van (`qt-parity.md` 3.25, 4.2) | P1 | 10–20 | ADR F8 2. lépés | `kdenlive_render` + `QLocalSocket`, `TaskManager` |
-| **KDN-11** | Platform-előbeállítások (YouTube, Instagram, TikTok, AV1, VP9, archív, hardveres) | P1 | 15–25 | `cfa4-route` (#55) a hardveres sorokhoz | `kdenlive-export-profiles` (CC0) |
+| **KDN-11** | Platform-előbeállítások (YouTube, Instagram, TikTok, AV1, VP9, archív, hardveres) | P1 | 15–25 | `cfa4-route` (#55) a hardveres sorokhoz | `kdenlive-export-profiles` (CC0). Csomagolás: a presetek adatfájlok (`share/cfa4/presets/…`), mind a négy formátumban azonosak; licenc a D-2 szerint; KDN-67 előbb (11.8) |
 | **KDN-12** | Kamerák saját proxyfájljainak felismerése (GoPro LRV, DJI LRF, Sony, Insta360) | P1 | 8–15 | megvan (`media.createProxies`) | `data/externalproxies.rc`, `camcorderfilters.rc` |
 | **KDN-13** | Giroszkópos stabilizálás `gyroflow-core`-ral, opcionális funkcióként | P1 | 35–55 | függőség-audit | `gyroflow-frei0r` |
 | **KDN-14** | Párhuzamos és hálózati render, `cfa4-render-node` csak renderelő kliens | P2 | 70–120 | KDN-10 | `kdenlive-multirender`, `kdenlive-network-render` |
@@ -603,7 +605,7 @@ megerősíti vagy javítja, és csak utána indulhat a kivitelezés.
 | **KDN-59** | Hanghullám beágyazott szekvenciákon | 5. | motor és Qt6 | 6–12 |
 | **KDN-60** | **Többmonitoros munka** (a tulajdonos szerint a gépek többmonitorosak, 2026-11-03): a Program és a Source monitor teljes képernyőn egy választott további kijelzőn (Wayland és X11), panelek és lebegő ablakok áthelyezése más monitorra, a kijelzőhozzárendelés mentése a munkaterületben, és visszaállás, ha a monitor nincs bekapcsolva. A `multicam.transmitView` erre épül. SDI/Blackmagic-kimenet csak később, opcionális háttérként | 6. és A lista | motor (kijelzőválasztás, állapot serde-ben), Qt6 `QScreen` az ADR F8 5. lépésénél; KDN-3-mal együtt tesztelve | 16–30 |
 | **KDN-61** | Render szüneteltetése és folytatása | 7. | `export.queue.*`, `jobs.*` | 6–12 |
-| **KDN-62** | x264, x265, LAME használata a felhasználó által az Ubuntu tárolójából telepített csomagokból: felismerés (`probe()`), exportbeállítás, inaktív állapot telepítési útmutatóval, ha hiányzik; a CFA4 nem szállítja és nem linkeli statikusan | 7. | ADR 0005 2. lépés, ADR F8 6. lépés (export) | 10–20 |
+| **KDN-62** | x264, x265, LAME használata a felhasználó által az Ubuntu tárolójából telepített csomagokból: felismerés (`probe()`), exportbeállítás, inaktív állapot telepítési útmutatóval, ha hiányzik; a CFA4 nem szállítja és nem linkeli statikusan. **Formátumonként** (11.8): `.deb` és `tar.gz` ✅ (rendszer GStreamer + apt), AppImage 🟡 (csak a rendszer GStreamerével), Flatpak ❌/🟡 (csak a Flatpak-futtatókörnyezet kodek-bővítményével, a felhasználó telepítésére, vagy nem támogatott); pontos Ubuntu-csomagnevek és tárolók (universe/multiverse) a `cfa4-doctor`ban és az útmutatóban; **KDN-66 előbb** | 7. | ADR 0005 2. lépés, ADR F8 6. lépés (export) | 10–20 |
 
 Összesen kb. **146–280 óra**. A Wayland és X11 tesztelése már a **KDN-3**, a beágyazott
 feliratfolyamok a Subtitle Studio-terv feladata, a pontkövetés és a 3-D stabilizálás az
@@ -619,6 +621,49 @@ jóváhagyása nem ütemezi őket előre.
 
 **Kész, ha** minden pontnál van parancs a `crates/engine` regiszterében, automatizálási
 azonosító, teszt, és az 1–8. pont táblájában a sor ✅-re vált.
+
+### 11.8 Nyelvi modulok, fordítások és terjesztési csomagok (2026-12-23, jóváhagyva)
+
+A 2026-12-19-i ellenőrzés szerint a terv a **felületi fordításról** nem szólt (a „fordítás” szó mindenhol a felirat fordítása: KDN-6, KDN-28), a csomagolásról pedig csak egy platformsort és a KDN-62-t tartalmazta. Az alap, amelyre épül: egy katalógus nyelvenként, `i18n/<kód>.tsv` (33 nyelv, az egui és a Qt6 GUI közös; R5.8: máshol nincs fordítási könyvtár); négy csomagformátum a `packaging/linux/` alatt (`.deb`, AppImage, Flatpak, `tar.gz`; Snap nincs).
+
+**Hiányok: nyelv és fordítás**
+
+| # | Hiány | Következmény |
+|---|---|---|
+| L1 | Nincs szabály a Kdenlive-ből átvett felületi szövegekre: a `.ui` fájlok (0. pont) angol szövegei nem kerülnek automatikusan a `tl!`/`i18n/*.tsv` rendszerbe | fordítatlan párbeszédablak, vagy második fordítási rendszer (Qt `tr()`/`.qm`), ami az R5.8-at sérti |
+| L2 | A Kdenlive meglévő (KDE l10n, `.po`) fordításainak átvétele nincs eldöntve; `.po` → `.tsv` konverter nincs; a licenc fájl- és fordítóprojektenként ellenőrizendő | kihasználatlan fordítási anyag, vagy ellenőrizetlen licenccel bekerült szöveg |
+| L3 | Az új KDN-parancsok, panelek és effektek (a regiszternevek) fordítását egy pont sem írja elő; a meglévő tesztek (spanyol és kínai teljesség) minden új szövegnél kényszerítenek | elbukó PR-ok vagy ad hoc fordítások |
+| L4 | A Kdenlive-nek vannak a CFA4-ben nem szereplő nyelvei, és nincs leírva a részleges katalógus kezelése | nincs döntés a lefedettség jelzéséről |
+| L5 | Jobbról balra írás (ar, he): a felület nem tükröződik, az arab cím hibás (#395) | ilyen nyelv csak külön, Qt6-tükrözési lépéssel vehető fel |
+| L6 | A vezérlőcsatorna, a CLI és az MCP (az automatizálási forkok eszköznevei is) szándékosan angol marad | pontosítás: a fordítás nem terjed ki rájuk |
+| L7 | A felirat-fordítás (KDN-6/28, a KDN-18 modell-letöltő) és a felületi `i18n` két külön dolog | névtér-tisztázás |
+
+**Hiányok: csomagok**
+
+| # | Hiány | Következmény |
+|---|---|---|
+| P1 | A `cfa4-restricted-extras` még él a repóban (`packaging/linux/nfpm-restricted.yaml`, `docs/releasing.md` `--formats "deb restricted"`, `docs/licensing.md` §7, ADR 0003 A5, ADR 0002 7. pont), ellentétben a 2026-11-03-i döntéssel | két ellentétes szabály; a KDN-62 ellentmondó doksira épülne |
+| P2 | A KDN-62 Flatpak-esete hiányzik: a sandboxban a rendszer GStreamer-bővítményei és az `x264enc` nem látszanak; az AppImage csak a rendszer GStreamerét használhatja | a „inaktív + telepítési útmutató” üzenet két formátumnál félrevezető lenne |
+| P3 | A Kdenlive-ből átvett komponensek (frei0r-effektek, presetek KDN-11, `.ui` fájlok, Lottie/Glaxnimate KDN-43, `gyroflow-core` KDN-13) csomagolási szempontja nincs tervezve: hová kerül formátumonként, `Depends`/`Recommends`/csomagolt, `THIRD-PARTY-LICENSES.txt`, `cfa4.cdx.json` SBOM | a `verify_cfa4_packages.py` és a licenc-/SBOM-kapu bukhat |
+| P4 | `frei0r-plugins`: rendszercsomag (`Depends`/`Recommends`) vagy saját build, nincs eldöntve (ADR 0003 A7 még „külön folyamatban”) | a KDN-20/21 effekttérkép hiányzó frei0r-sorai |
+| P5 | Az Ubuntu-csomagnevek nincsenek rögzítve (pl. `gstreamer1.0-plugins-ugly`, `libx264-*`, `libmp3lame0`, `gstreamer1.0-plugins-bad`, `gstreamer1.0-vaapi`, tárolók: universe/multiverse) | az útmutató és a `cfa4-doctor` csak pontos nevekkel használható |
+| P6 | A Snapről nincs döntés a tervben | D-13: nem cél |
+| P7 | `docs/releasing.md` aarch64-t és `ubuntu-22.04` futtatót ír, szemben az R5.1-gyel | nem Kdenlive-téma; külön tisztítás, itt csak hivatkozás |
+| P8 | Nincs „Hiányzó összetevők” felületi oldal (a `cfa4-doctor` megvan) | a KDN-62 és a KDN-18 közös felületeleme lehet |
+
+**Új pontok** (ütemezés és hullámok: [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md) 5B és 6. pont)
+
+| Pont | Tartalom | Prioritás | Becslés (ó) |
+|---|---|:-:|---|
+| **KDN-63** | **Felületi szövegek munkaszabálya (kapu minden KDN-pontra).** Minden KDN-pont PR-ja: az új szövegek `tl!`/`i18n/*.tsv`-ben; az átvett `.ui` szövegek `tl!`-re alakítva (a betöltő a CFA4 `i18n::t`-jét hívja, nem a `QCoreApplication::translate`-et); kötelező bejegyzés en/hu/es/zh-cn (a tesztek szerint), a többi nyelv angol tartalékkal; saját szövegre tilos a `.qm`/`tr()` (R5.8); a fordítás clean-room. Csak szabály és ellenőrzőlista, kód nélkül | P1 | 3–6 |
+| **KDN-64** | **Kdenlive-fordítások átvételi vizsgálata és `po2tsv` eszköz.** (a) A Kdenlive l10n licencének fájl-/nyelvszintű ellenőrzése (GPL-3.0-kompatibilis-e); (b) ha igen, `scripts/dev/po2tsv.py` a *forrásszöveg egyezése* alapján, csak az egyező angol szövegekre, külön „Imported from kdenlive” szakaszba (a `craft-i18n` mintájára); (c) `X.tsv.attribution` + `ATTRIBUTION.md` + `docs/licensing.md` §5 sor ugyanabban a commitban (R3.1, R4.2). Bizonytalan licenc: nem kerül be (R4.3). **D-11 előbb** | P2 | 15–25 |
+| **KDN-65** | **Nyelvlista és részleges katalógus.** (a) A D-12 szerinti nyelvek; (b) a nyelvválasztó jelzi a lefedettséget (pl. „74% fordítva”), a hiányzó szöveg angol; (c) a `localization-parity.md` bővítése; (d) ar/he csak a jobbról balra tükrözés tervével, külön lépésben | P3 | 10–20 |
+| **KDN-66** | **Korlátozott kodekek: a repó egységesítése a 2026-11-03-i döntéssel (a T10 végrehajtása).** `nfpm-restricted.yaml`, a `package.sh restricted` mód, `docs/releasing.md`, `docs/licensing.md` §7, ADR 0003 A5/9. pont, ADR 0002 7. pont átírása; a `verify_cfa4_packages.py` ellenőrizze, hogy egy csomag sem tartalmaz x264/x265/LAME-ot. **A KDN-62 előtt** | P1 | 4–8 |
+| **KDN-67** | **Csomagolási hatásvizsgálat a Kdenlive-ből jövő komponensekre.** Táblázat komponensenként × `.deb`/AppImage/Flatpak/`tar.gz`: hová kerül, függőség vagy csomagolt, licenc, SBOM-sor, ellenőrző teszt; indulás előtt minden új külső komponenst hozó pontra (KDN-11, KDN-13, KDN-20/21, KDN-43). Az R8.3, R8.4, R8.6 szerinti lépések bizonyítéka | P1 | 6–10 |
+
+**Módosítások a meglévő pontokon:** a KDN-11 (a presetek adatfájlok, azonosak mind a négy formátumban, a licenc a D-2 szerint), a KDN-62 (formátum × támogatás tábla, pontos csomagnevek) és a platformsor (8. pont) fent már átvezetve. A **KDN-13, KDN-20/21 és KDN-43** belépési feltétele: a KDN-67 táblázata kész.
+
+Összesen kb. **38–69 óra**, ebből a P1-es kapuk (KDN-63, KDN-66, KDN-67) 13–24 óra. A becslés ügynökóra, nem mért.
 
 ## 12. Tulajdonosi döntések (2026-10-25, frissítve 2026-11-03)
 
@@ -710,3 +755,4 @@ a saját tervében, külön tulajdonosi döntéssel készül.
 | 2026-11-03 | major | Jóváhagyva a tulajdonos által; E10 megerősítve; a 11.7 pontjai később jönnek; a korábbi Kdenlive-tervek elavultak (T1, T8) |
 | 2026-11-22 | minor | KDN-36 elvégezve, a végrehajtási tervet István jóváhagyta (22:44): [`CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md`](CFA4-KDENLIVE-EXECUTION-PLAN-001-1.0.md); S7 forrásként felvéve. A KDN-sorok tartalma elfogadásig nem változik |
 | 2026-11-23 | minor | Jelölés: a `K<n>` pontjelek `KDN-<n>` lettek (ütközés a `LOSSLESS-MEDIA-TOOLS-001` K1–K16 jelölésével). Tartalmi változás nincs |
+| 2026-12-23 | minor | 11.8 (új): nyelvi modulok, fordítások és terjesztési csomagok; KDN-63…67; a KDN-11, a KDN-62 és a platformsor kiegészítése, új sor a felületi nyelvekről (8. pont); D-11…D-13 a végrehajtási tervben. Jóváhagyta István, 2026-12-23 |

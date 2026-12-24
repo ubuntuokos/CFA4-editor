@@ -21,11 +21,13 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+pub mod audit;
 pub mod backend;
 pub mod cache;
 pub mod dbtoml;
 pub mod listen;
 pub mod mi;
+pub mod mi_asr;
 pub mod mi_engine;
 pub mod mi_indexer;
 pub mod mi_subtitles;
@@ -38,7 +40,10 @@ pub mod plan_annotations;
 pub mod plan_api;
 pub(crate) mod role;
 pub mod setup;
+pub mod story;
+pub mod story_api;
 pub mod tasks;
+pub mod texture_cache;
 
 use std::time::Duration;
 
@@ -407,6 +412,11 @@ impl Store {
     /// Plan Review in the `plan` schema.
     pub fn plan(&self) -> plan::PlanStore {
         plan::PlanStore::new(self.clone())
+    }
+
+    /// Creative Workflow persistence in the complementary `story` schema.
+    pub fn story(&self) -> story::StoryStore {
+        story::StoryStore::new(self.clone())
     }
 
     /// The Media Intelligence index in the `mi` schema.

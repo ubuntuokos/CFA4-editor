@@ -39,6 +39,8 @@ pub mod interop;
 pub mod nvdec;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod nvenc;
+// read-only `/sys` checks for card-to-card memory sharing (CFA4-VRAMSHARE-001 WP-07a)
+pub mod peer_sharing;
 #[cfg(all(target_os = "linux", target_pointer_width = "64"))]
 pub mod routes;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
@@ -281,6 +283,7 @@ pub fn nvdec_factory(entry: &cfa4_isobmff::SampleEntry) -> Option<cfa4_codecs::R
         Ok(nv) => Some(Ok(Box::new(HybridDecoder::new(Box::new(nv), entry.clone(), info)))),
         Err(why) => {
             log::info!("NVDEC declined {} video: {why}", entry.codec.name());
+            cfa4_codecs::hw::note_nvdec_declined();
             // with VA-API behind this factory, that one counts the decline (or takes the stream)
             if !cfa4_codecs::video_decoder_registered(vaapi_factory) {
                 cfa4_codecs::hw::note_hw_declined();

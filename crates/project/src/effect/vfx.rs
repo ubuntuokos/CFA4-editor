@@ -307,6 +307,22 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 b("invert", "Invert Matte", false),
             ],
         ),
+        // CFA4's own (matting plan 1.1, BG-1): the new background's colour bleeds a little over the
+        // foreground's edge, so a cut-out sits in its background instead of floating on it.
+        video(
+            "light_wrap",
+            "Light Wrap",
+            BLUR,
+            vec![
+                ch("layer", "Matte Layer", TRACK_CHOICES, 0),
+                ch("source", "Matte From", &["Alpha", "Luminance"], 0),
+                ch("replacement", "Replacement Layer", TRACK_CHOICES, 0),
+                px("width", "Wrap Width", 12.0, 200.0, 100.0),
+                px("feather", "Matte Feather", 4.0, 100.0, 50.0),
+                pct("intensity", "Wrap Intensity", 60.0),
+                b("stretch", "Stretch Matte to Fit", true),
+            ],
+        ),
         video(
             "focus_blur",
             "Focus Blur",
@@ -518,6 +534,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 grp(fs("additional_scale", "Additional Scale", 100.0, (50.0, 400.0), (50.0, 200.0), "%", 0), "Borders"),
                 grp(b("detailed", "Detailed Analysis", false), "Advanced"),
                 grp(pct("crop_less", "Crop Less <-> Smooth More", 50.0), "Advanced"),
+                grp(b("rolling_shutter", "Rolling Shutter Repair", false), "Advanced"),
             ],
         ),
         // ---- Generate ----
@@ -1158,6 +1175,21 @@ pub(super) fn defs() -> Vec<EffectDef> {
             ],
         ),
         // ---- Utility ----
+        // CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-5: shadow / reflection catcher for CG ground planes
+        video(
+            "catcher",
+            "Shadow/Reflection Catcher",
+            UTILITY,
+            vec![
+                ch("mode", "Mode", &["Shadow", "Reflection"], 0),
+                fs("reference", "Unshadowed Brightness (0 = brightest surface)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
+                pct("threshold", "Shadow Threshold", 2.0),
+                pct("density", "Shadow Density", 100.0),
+                col("shadow_color", "Shadow Color", [0.0, 0.0, 0.0, 1.0]),
+                pct("reflectivity", "Reflectivity", 100.0),
+                b("additive", "Add Reflection To Plate", true),
+            ],
+        ),
         video(
             "auto_align",
             "Auto Align",
@@ -1544,6 +1576,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             "bokeh_blur"
                 | "background_blur"
                 | "background_replace"
+                | "light_wrap"
                 | "channel_blur"
                 | "compound_blur"
                 | "directional_blur"

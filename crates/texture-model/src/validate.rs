@@ -76,7 +76,7 @@ fn max_mip_levels(w: u32, h: u32) -> u32 {
     32 - m.leading_zeros()
 }
 
-/// Checks every rule of schema version 1 and reports all violations (bounded).
+/// Checks every rule of schema version 2 and reports all violations (bounded).
 pub fn validate(m: &Manifest) -> Result<(), Error> {
     let mut out = Out(Vec::new());
     if m.schema_version != SCHEMA_VERSION {
@@ -180,6 +180,56 @@ pub fn validate(m: &Manifest) -> Result<(), Error> {
         out.add(ViolationCode::BadHash, "/payload_hash", "expected 64 lowercase hex digits");
     }
 
+    // Payload files (schema version 2).
+    count(&mut out, "/textures", m.textures.len(), 1);
+    let mut uris: BTreeSet<&str> = BTreeSet::new();
+    let mut covered: BTreeSet<u32> = BTreeSet::new();
+    let mut whole_set = 0usize;
+    for (i, t) in m.textures.iter().enumerate().take(MAX_ITEMS) {
+        match (t.source_index, t.covers_all_sources) {
+            (None, true) => whole_set += 1,
+            (Some(ix), false) => {
+                if usize::try_from(ix).is_ok_and(|ix| ix < m.source_assets.len()) {
+                    if !covered.insert(ix) {
+                        out.add(ViolationCode::Duplicate, format!("/textures/{i}/source_index"), "this source already has a payload");
+                    }
+                } else {
+                    out.add(ViolationCode::OutOfRange, format!("/textures/{i}/source_index"), "no such source asset");
+                }
+            }
+            _ => out.add(ViolationCode::Inconsistent, format!("/textures/{i}"), "exactly one of source_index and covers_all_sources"),
+        }
+        if !is_backend_id(&t.format) {
+            out.add(ViolationCode::BadText, format!("/textures/{i}/format"), "expected [a-z0-9][a-z0-9._-]{0,63}");
+        }
+        if !is_safe_relative_uri(&t.payload_uri) {
+            out.add(ViolationCode::BadUri, format!("/textures/{i}/payload_uri"), "expected a managed relative path");
+        } else if !uris.insert(t.payload_uri.as_str()) {
+            out.add(ViolationCode::Duplicate, format!("/textures/{i}/payload_uri"), "two payloads cannot share a path");
+        }
+        if !is_sha256_hex(&t.payload_hash) {
+            out.add(ViolationCode::BadHash, format!("/textures/{i}/payload_hash"), "expected 64 lowercase hex digits");
+        }
+    }
+    if whole_set > 0 && m.textures.len() > 1 {
+        out.add(ViolationCode::Inconsistent, "/textures", "a payload covering the whole set cannot be mixed with per-source payloads");
+    }
+    if m.backend_kind == BackendKind::Neural && whole_set != 1 {
+        out.add(ViolationCode::Inconsistent, "/textures", "a neural backend writes exactly one payload covering the whole set");
+    }
+    if whole_set == 0 {
+        for (i, c) in m.channel_semantics.iter().enumerate().take(MAX_ITEMS) {
+            if !covered.contains(&c.source_index) {
+                out.add(ViolationCode::Inconsistent, format!("/channel_semantics/{i}/source_index"), "no payload for the source this channel reads");
+            }
+        }
+    }
+    if let Some(first) = m.textures.first()
+        && (first.payload_uri != m.payload_uri || first.payload_hash != m.payload_hash)
+    {
+        out.add(ViolationCode::Inconsistent, "/payload_uri", "payload_uri and payload_hash must equal the first textures entry");
+    }
+
     // Runtime.
     if m.runtime_requirements.gpu_features.len() > MAX_ITEMS {
         out.add(ViolationCode::Count, "/runtime_requirements/gpu_features", "too many features");
@@ -200,7 +250,7 @@ pub fn validate(m: &Manifest) -> Result<(), Error> {
     for (i, f) in m.fallback_variants.iter().enumerate().take(MAX_ITEMS) {
         if !is_safe_relative_uri(&f.payload_uri) {
             out.add(ViolationCode::BadUri, format!("/fallback_variants/{i}/payload_uri"), "expected a managed relative path");
-        } else if f.payload_uri == m.payload_uri {
+        } else if f.payload_uri == m.payload_uri || uris.contains(f.payload_uri.as_str()) {
             out.add(ViolationCode::Duplicate, format!("/fallback_variants/{i}/payload_uri"), "a fallback cannot be the primary payload");
         }
         if !is_sha256_hex(&f.payload_hash) {

@@ -444,7 +444,7 @@ pub(crate) fn check_av1_access_point(d: usize, found: RandomAccessKind, frame: &
 }
 
 /// Profile, chroma format and bit depth of an AV1 stream from its `av1C` (for the boundary
-/// re-encode decision: the registry has no AV1 encoder, so the decision names what is missing).
+/// re-encode decision: the encoder's limits in the registry are Main profile, 4:2:0, 8 or 10 bits).
 pub fn av1_stream_format(av1c: &cfa4_isobmff::Av1Config) -> cfa4_smart_edit::capabilities::StreamFormat {
     let profile = match av1c.seq_profile {
         0 => "main",

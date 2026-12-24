@@ -63,6 +63,80 @@ DCPOMATIC_REQUIRED = (
 )
 
 
+# The GPL source of that DCP-o-matic (stage-dcpomatic.sh --source-out), released and checksummed next
+# to the packages (CFA4-DCPOMATIC-002 K5, N6). Its release and its pinned commits come from
+# scripts/dev/build-dcpomatic.sh, the one place they are pinned.
+DCPOMATIC_BUILD_SCRIPT = "scripts/dev/build-dcpomatic.sh"
+DCPOMATIC_PIN = re.compile(r"^ *fetch ([a-z0-9_-]+) (\S+) ([0-9a-f]{40})\b", re.MULTILINE)
+DCPOMATIC_SOURCE_SCRIPTS = ("build-dcpomatic.sh", "stage-dcpomatic.sh")
+DCPOMATIC_BUILDINFO_MAX = 1 << 20
+
+
+def dcpomatic_version(root: Path = ROOT) -> str:
+    text = (root / DCPOMATIC_BUILD_SCRIPT).read_text(encoding="utf-8")
+    match = re.search(r"^DCPOMATIC_VERSION=([0-9]+\.[0-9]+\.[0-9]+)$", text, re.MULTILINE)
+    if match is None:
+        raise AuditError(f"no DCPOMATIC_VERSION in {DCPOMATIC_BUILD_SCRIPT}")
+    return match.group(1)
+
+
+def dcpomatic_pins(root: Path = ROOT) -> dict[str, tuple[str, str]]:
+    """component -> (commit, url), as build-dcpomatic.sh fetches them."""
+    pins = {name: (commit, url) for name, url, commit in
+            DCPOMATIC_PIN.findall((root / DCPOMATIC_BUILD_SCRIPT).read_text(encoding="utf-8"))}
+    if "dcpomatic" not in pins or "libdcp" not in pins:
+        raise AuditError(f"could not read the pinned DCP-o-matic sources from {DCPOMATIC_BUILD_SCRIPT}")
+    return pins
+
+
+def dcpomatic_source_name(version: str, root: Path = ROOT) -> str:
+    return f"cfa4-{version}-dcpomatic-{dcpomatic_version(root)}-source.tar.gz"
+
+
+def verify_dcpomatic_source(path: Path, root: Path = ROOT) -> None:
+    """The source tarball holds every pinned component in its own folder, the two scripts that built
+    and staged it (the ones of this checkout), and a BUILDINFO naming exactly the pinned commits."""
+    release = dcpomatic_version(root)
+    pins = dcpomatic_pins(root)
+    top = f"dcpomatic-{release}-cfa4-source"
+    with tarfile.open(path, "r:gz") as archive:
+        files: dict[str, tarfile.TarInfo] = {}
+        folders: set[str] = set()
+        for member in archive.getmembers():
+            parts = Path(member.name).parts
+            if not parts or parts[0] != top or ".." in parts or member.name.startswith("/"):
+                raise AuditError(f"unsafe or unrelated member in the DCP-o-matic source: {member.name}")
+            if len(parts) > 1:
+                folders.add(parts[1])
+            if member.isfile():
+                files["/".join(parts[1:])] = member
+
+        def read(name: str) -> bytes:
+            member = files.get(name)
+            if member is None or member.size > DCPOMATIC_BUILDINFO_MAX:
+                raise AuditError(f"the DCP-o-matic source lacks {name} (or it is too large)")
+            stream = archive.extractfile(member)
+            if stream is None:
+                raise AuditError(f"cannot read {name} in the DCP-o-matic source")
+            return stream.read(DCPOMATIC_BUILDINFO_MAX)
+
+        missing = sorted(name for name in pins if name not in folders)
+        if missing:
+            raise AuditError(f"the DCP-o-matic source lacks the pinned components {missing}")
+        here_scripts = (root / DCPOMATIC_BUILD_SCRIPT, root / "packaging/linux/stage-dcpomatic.sh")
+        for script, here in zip(DCPOMATIC_SOURCE_SCRIPTS, here_scripts, strict=True):
+            if read(script) != here.read_bytes():
+                raise AuditError(f"the DCP-o-matic source's {script} is not this checkout's")
+        listed: dict[str, str] = {}
+        for line in read("BUILDINFO").decode("utf-8", "replace").splitlines():
+            fields = line.split()
+            if len(fields) == 3 and re.fullmatch(r"[0-9a-f]{40}", fields[1]):
+                listed[fields[0]] = fields[1]
+        wanted = {name: commit for name, (commit, _) in pins.items()}
+        if listed != wanted:
+            raise AuditError(f"the DCP-o-matic source's BUILDINFO commits differ from the pins: {listed}")
+
+
 def package_docs(root: Path = ROOT) -> tuple[str, ...]:
     """The licence/attribution files every package carries in share/doc/cfa4
     (scripts/ci/check-package-docs.sh, the same list)."""
@@ -193,10 +267,41 @@ def verify_surface_runtime(sizes: dict[str, int], bindir: str, pythondir: str, p
 # catalogs) and cfa4-cli; the from-source manifest copies the catalogs itself.
 FLATPAK_MANIFEST_LINES = {
     "io.github.ubuntuokos.cfa4.bundle.yml": ("install -Dm755 bin/cfa4-cli /app/bin/cfa4-cli",
-                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/"),
+                                             "cp -R lib/cfa4/python lib/cfa4/pyside6 /app/lib/cfa4/",
+                                             # the credits entry and MIME types, as in every format (C25d)
+                                             "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
+                                             "cp -R share/icons/hicolor /app/share/icons/",
+                                             "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
     "io.github.ubuntuokos.cfa4.yml": ("install -Dm755 target/release/cfa4-cli /app/bin/cfa4-cli",
-                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/"),
+                                      "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/",
+                                      "/app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop",
+                                      "cp -R assets/credits/hicolor /app/share/icons/",
+                                      "/app/share/mime/packages/io.github.ubuntuokos.cfa4.xml"),
 }
+
+# CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the credits entry
+# that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts
+# cfa4-qt --credits, is in the menus with its own icon (§19.4 C23a), claims the two credits types
+# and has its name in Hungarian and Spanish (L-18 (1): hu/en/es).
+CREDITS_ENTRY = f"share/applications/{APP_ID}.credits.desktop"
+CREDITS_ICON = f"share/icons/hicolor/scalable/apps/{APP_ID}.credits.svg"
+CREDITS_TYPES = "MimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;"
+CREDITS_LANGUAGES = ("hu", "es")
+
+
+def verify_credits_entry(text: str, package: str) -> None:
+    keys = {}
+    for line in text.splitlines():
+        key, sep, value = line.partition("=")
+        if sep:
+            keys[key.strip()] = value.strip()
+    if not re.search(r"cfa4-qt\"? --credits %f$", keys.get("Exec", "")) or CREDITS_TYPES not in text:
+        raise AuditError(f"{package} credits entry does not open the credits types in cfa4-qt")
+    if keys.get("NoDisplay", "false") != "false" or keys.get("Icon") != f"{APP_ID}.credits":
+        raise AuditError(f"{package} credits entry is hidden from the menus or lacks its own icon")
+    missing = [lang for lang in ("", *CREDITS_LANGUAGES) if not keys.get(f"Name[{lang}]" if lang else "Name")]
+    if missing:
+        raise AuditError(f"{package} credits entry lacks its name in: {[lang or 'en' for lang in missing]}")
 
 
 def verify_flatpak_manifests(root: Path = ROOT) -> None:
@@ -211,6 +316,43 @@ def verify_flatpak_manifests(root: Path = ROOT) -> None:
         missing = [line for line in lines if line not in text]
         if missing:
             raise AuditError(f"Flatpak manifest {name} no longer has: {missing}")
+
+SHOTCUT_SCOPE_SOURCES = (
+    "packaging/linux/io.github.ubuntuokos.cfa4.mime.xml",
+    "packaging/linux/io.github.ubuntuokos.cfa4.desktop",
+    "packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop",
+    "packaging/linux/nfpm.yaml",
+)
+# a foreign project format the package must not claim (CS-3) and the MLT tools it must not need (CS-4)
+FOREIGN_FORMAT = re.compile(r"\*\.(mlt|kdenlive)\b|application/(x-)?(mlt|kdenlive)|\bmelt\b|libmlt", re.IGNORECASE)
+
+
+def verify_shotcut_scope(names: set[str], package: str) -> None:
+    """Plan CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001 13.5 (CS-4, CS-6): the package carries no `melt`
+    or MLT library (it is only a test oracle) and none of the Shotcut test fixtures or their
+    generator script."""
+    stray = sorted(
+        name for name in names
+        if Path(name).name in ("melt", "mlt-melt") or Path(name).name.startswith("libmlt")
+        or "tests/data/shotcut" in name or Path(name).name == "sc5-make-fixtures.sh"
+    )
+    if stray:
+        raise AuditError(f"{package} carries Shotcut/MLT test or oracle files: {stray}")
+
+
+def verify_shotcut_scope_sources(root: Path = ROOT) -> None:
+    """CS-3 and CS-4: the MIME definition, the `.desktop` files and `nfpm.yaml` neither claim
+    `.mlt`/`.kdenlive` (a Shotcut project is imported through the menu, not registered) nor name
+    `melt`/MLT as a dependency."""
+    for rel in SHOTCUT_SCOPE_SOURCES:
+        try:
+            text = (root / rel).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise AuditError(f"packaging source unreadable: {rel}: {exc}") from exc
+        found = sorted({match.group(0) for line in text.splitlines()
+                        if not line.lstrip().startswith("#") for match in FOREIGN_FORMAT.finditer(line)})
+        if found:
+            raise AuditError(f"{rel} claims a foreign project format or an MLT dependency: {found}")
 
 
 def parse_listing(listing: str, strip: str) -> dict[str, int]:
@@ -244,6 +386,8 @@ def verify_tarball(path: Path, version: str) -> None:
         "bin/cfa4-cli",
         "bin/cfa4-qt",
         f"share/applications/{APP_ID}.desktop",
+        CREDITS_ENTRY,
+        CREDITS_ICON,
         f"share/mime/packages/{APP_ID}.xml",
         f"share/metainfo/{APP_ID}.metainfo.xml",
         f"share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -268,6 +412,7 @@ def verify_tarball(path: Path, version: str) -> None:
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
+        verify_shotcut_scope(set(files), "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
                 raise AuditError(f"tarball executable invalid: {name}")
@@ -285,6 +430,7 @@ def verify_tarball(path: Path, version: str) -> None:
         desktop = read(f"share/applications/{APP_ID}.desktop").decode("utf-8")
         if "Name=CFA4" not in desktop or f"Icon={APP_ID}" not in desktop:
             raise AuditError("tar desktop entry lacks CFA4 identity")
+        verify_credits_entry(read(CREDITS_ENTRY).decode("utf-8"), "tarball")
         xml = ET.fromstring(read(f"share/metainfo/{APP_ID}.metainfo.xml"))
         if xml.findtext("id") != APP_ID:
             raise AuditError("tar AppStream ID mismatch")
@@ -321,6 +467,8 @@ def verify_deb(path: Path, version: str) -> None:
         "usr/lib/udev/rules.d/71-cfa4-deck-adapters.rules",
         "usr/lib/cfa4/python/cfa4_qt/__main__.py",
         f"usr/share/applications/{APP_ID}.desktop",
+        f"usr/{CREDITS_ENTRY}",
+        f"usr/{CREDITS_ICON}",
         f"usr/share/mime/packages/{APP_ID}.xml",
         f"usr/share/metainfo/{APP_ID}.metainfo.xml",
         f"usr/share/icons/hicolor/scalable/apps/{APP_ID}.svg",
@@ -333,6 +481,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_dcpomatic(names, ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
+    verify_shotcut_scope(names, ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):
         raise AuditError(".deb bundles PySide6; it depends on python3-pyside6.* instead")
@@ -476,6 +625,9 @@ def verify_appimage(path: Path) -> None:
         "usr/lib/cfa4/python/cfa4_qt/__main__.py",
         f"{PYSIDE6_DIR}/PySide6/__init__.py",
         f"usr/share/metainfo/{APP_ID}.metainfo.xml",
+        f"usr/{CREDITS_ENTRY}",
+        f"usr/{CREDITS_ICON}",
+        f"usr/share/mime/packages/{APP_ID}.xml",
     ):
         if sizes.get(entry, 0) <= 0:
             raise AuditError(f"AppImage missing {entry}")
@@ -483,6 +635,7 @@ def verify_appimage(path: Path) -> None:
     verify_ffmpeg(set(sizes), f"usr/{FFMPEG_DIR}", "AppImage")
     verify_docs(sizes, "usr/share/doc/cfa4", "AppImage")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", "AppImage")
+    verify_shotcut_scope(set(sizes), "AppImage")
     missing = [doc for doc in PYSIDE6_DOCS if sizes.get(f"usr/share/doc/cfa4/pyside6/{doc}", 0) <= 0]
     if missing:
         raise AuditError(f"AppImage lacks the bundled PySide6 / Qt licences: {missing}")
@@ -490,12 +643,15 @@ def verify_appimage(path: Path) -> None:
 
 def verify_package_set(dist: Path, version: str) -> dict:
     names = expected_names(version)
-    hashes = verify_checksums(dist, names)
+    source = dcpomatic_source_name(version)
+    hashes = verify_checksums(dist, (*names, source))
+    verify_dcpomatic_source(dist / source)
     prefix = f"cfa4-{version}-linux-x86_64"
     verify_deb(dist / f"{prefix}.deb", version)
     verify_appimage(dist / f"{prefix}.AppImage")
     verify_tarball(dist / f"{prefix}.tar.gz", version)
     verify_flatpak_manifests()
+    verify_shotcut_scope_sources()
     # The restricted extras are built only on request (package.sh --formats "deb restricted"): checked
     # when present, never required.
     restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"
@@ -509,6 +665,7 @@ def verify_package_set(dist: Path, version: str) -> dict:
         "status": "PASS_PACKAGE_STRUCTURE_NOT_RUNTIME",
         "files": [{"name": name, "bytes": (dist / name).stat().st_size, "sha256": hashes[name]}
                   for name in names],
+        "sources": [{"name": source, "bytes": (dist / source).stat().st_size, "sha256": hashes[source]}],
         "limitations": ["Flatpak ref/runtime not inspected",
                         "AppImage contents listed, its runtime not executed",
                         "no clean-install, distribution or license approval"],

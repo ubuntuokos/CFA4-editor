@@ -15,6 +15,7 @@
 # in lib/cfa4/ffmpeg-VERSION.
 # `live-studio` (not a default format) builds cfa4-live-studio, the separate .deb with CFA4's own libobs build
 # (CFA4_LIBOBS_PREFIX, default /opt/cfa4/libobs-33.0.1) and cfa4-studio-host (CFA4-LIVE-STUDIO-001 S0p).
+# Together with `tar` or `appimage` the same content also goes into that archive, relocatable (XII.4).
 # `restricted` (not a default format) builds cfa4-restricted-extras, the separate .deb with the same
 # FFmpeg plus x264/x265 (`--restricted` build) in /opt/cfa4/ffmpeg-VERSION-restricted (Ubuntu
 # model, docs/licensing.md §7). --without-ffmpeg is for local tests of the tarball only.
@@ -112,7 +113,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
   # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
   # face: YuNet face detection for Auto Reframe (Quick Clip F2); its model is downloaded the same way.
-  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face
+  # neural-voices / silero: Kokoro TTS and Silero VAD in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
+  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
@@ -181,15 +183,21 @@ fi
 # CFA4's DCP-o-matic, only in the .deb (D9): a tree of its own, like the .deb's FFmpeg.
 DCPOM_DEB="$WORK/deb-dcpomatic"
 if has deb; then
+  DCPOMATIC_VERSION="$(bash "$HERE/dcpomatic-version.sh")"
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
-    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-2.18.51-source.tar.gz"
+    --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-# credits files open in the Qt GUI's Credits workspace (cfa4-qt; hidden from the menus)
-install -Dm644 "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
+# credits files open in the Qt GUI's Credits workspace, which has its own menu entry
+# (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
+# its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
+python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
 install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
-install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
+# the credits types' comments are translated from the catalogs too (C25c)
+python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
@@ -199,6 +207,8 @@ install -d "$STAGE/usr/share/cfa4/mpv-shaders"
 install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/README.md" "$STAGE/usr/share/cfa4/mpv-shaders/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
+# the credits entry's own icon (F10-C23a), GPL, not part of the logo
+cp -R "$ROOT/assets/credits/hicolor" "$STAGE/usr/share/icons/"
 mkdir -p "$STAGE/usr/share/doc/cfa4"
 copy_docs "$STAGE/usr/share/doc/cfa4"
 # Debian-style copyright summary (the full texts sit next to it).
@@ -221,10 +231,27 @@ if command -v appstreamcli >/dev/null; then
   appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 fi
 
+# CFA4-LIVE-STUDIO-001 XII.4 (S0p): the tarball and the AppImage carry the same live-studio content as the
+# cfa4-live-studio .deb, relocatable (libobs and the host under usr/lib/cfa4 and usr/bin, $ORIGIN RUNPATH,
+# the Ubuntu libraries it loads are the host's: usr/share/doc/cfa4-live-studio/DEPENDS.txt). Only on request:
+# --formats "tar live-studio" or "appimage live-studio". The .deb keeps its own /opt/cfa4 tree (below).
+LIVE_BUNDLE="$WORK/live-bundle"
+if has live-studio && { has tar || has appimage; }; then
+  [[ "$WITH_FFMPEG" == 1 ]] || { echo "error: the live-studio bundle runs on CFA4's FFmpeg; drop --without-ffmpeg" >&2; exit 2; }
+  LIBOBS_BUILD="${CFA4_LIBOBS_PREFIX:-/opt/cfa4/libobs-33.0.1}"
+  bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE_BUNDLE" --bundle --ffmpeg-name "ffmpeg-$FFMPEG_VERSION" \
+    --depends-out "$WORK/live-bundle-depends.txt"
+  install -Dm755 "$BIN/cfa4-studio-host" "$LIVE_BUNDLE/usr/bin/cfa4-studio-host"
+  strip "$LIVE_BUNDLE/usr/bin/cfa4-studio-host" 2>/dev/null || true
+  install -Dm644 "$WORK/live-bundle-depends.txt" "$LIVE_BUNDLE/usr/share/doc/cfa4-live-studio/DEPENDS.txt"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$LIVE_BUNDLE"
+fi
+
 # ---- .tar.gz ------------------------------------------------------------------------------------
 if has tar; then
   mkdir -p "$WORK/tar"
   cp -R "$STAGE/usr" "$WORK/tar/$BASENAME"
+  [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/usr/." "$WORK/tar/$BASENAME/"
   install -m755 "$HERE/install.sh" "$WORK/tar/$BASENAME/install.sh"
   tar -C "$WORK/tar" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
   echo "wrote $DIST/$BASENAME.tar.gz"
@@ -238,6 +265,11 @@ for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
   [[ -d "$tree" ]] && stage_trees+=(--tree "$tree")
 done
 python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" "${stage_trees[@]}"
+# CFA4's own FFmpeg lists no JPEG XS codec (XII.5 point 2; the build enables no such library)
+if [[ "$WITH_FFMPEG" == 1 && -x "$FFMPEG_BUILD/bin/ffmpeg" ]]; then
+  LD_LIBRARY_PATH="$FFMPEG_BUILD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" "$FFMPEG_BUILD/bin/ffmpeg" -hide_banner -codecs 2>&1 \
+    | python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --codecs -
+fi
 
 # ---- .deb ----------------------------------------------------------------------------------------
 if has deb; then
@@ -248,6 +280,8 @@ if has deb; then
   sort -u "$WORK/ffmpeg-depends.txt" "$WORK/dcpomatic-depends.txt" >"$WORK/deb-depends.txt"
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$WORK/deb-depends.txt" "$DIST/$BASENAME.deb" \
     STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
+  # the finished package's file list, as users receive it (XII.5)
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/$BASENAME.deb"
 fi
 
 # ---- cfa4-restricted-extras .deb (only on request: --formats "... restricted") ---------------------
@@ -272,6 +306,7 @@ if has restricted; then
   export VERSION
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm-restricted.yaml" "$WORK/restricted-depends.txt" \
     "$DIST/cfa4-restricted-extras-$VERSION-linux-$ARCH.deb" RESTRICTED="$RESTRICTED" CFA4_DEB_VERSION="$deb_version"
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/cfa4-restricted-extras-$VERSION-linux-$ARCH.deb"
 fi
 
 # ---- cfa4-live-studio .deb (only on request: --formats "... live-studio"; CFA4-LIVE-STUDIO-001 S0p) ----
@@ -283,17 +318,22 @@ if has live-studio; then
   bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE" --depends-out "$WORK/live-depends.txt"
   install -Dm755 "$BIN/cfa4-studio-host" "$LIVE/usr/bin/cfa4-studio-host"
   strip "$LIVE/usr/bin/cfa4-studio-host" 2>/dev/null || true
+  # D10 / EX-060 (XII.5): the staged live-studio tree has no JPEG XS file before it is packed ...
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --tree "$LIVE"
   # Exactly this cfa4 (the host speaks its engine's protocol); nfpm's semver schema writes 0.2.0-rc.1 as 0.2.0~rc.1.
   deb_version="${VERSION/-/\~}-1"
   export VERSION
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm-live-studio.yaml" "$WORK/live-depends.txt" \
     "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb" LIVE="$LIVE" LIBOBS_NAME="$(basename "$LIBOBS_BUILD")" CFA4_DEB_VERSION="$deb_version"
+  # ... and neither has the finished .deb
+  python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb"
 fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
   APPDIR="$WORK/CFA4.AppDir"
   cp -R "$STAGE" "$APPDIR"
+  [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/." "$APPDIR/"
   # The Qt GUI with its own PySide6 / Qt 6 (an AppImage cannot depend on the host's
   # python3-pyside6), from the hash-pinned wheels, with their licences and source offer.
   python3 "$HERE/stage-pyside6.py" --wheels "${CFA4_PYSIDE6_WHEELS:?set CFA4_PYSIDE6_WHEELS to the local PySide6 wheelhouse}" \
@@ -356,7 +396,10 @@ fi
 "$STAGE/usr/bin/cfa4-cli" --version
 # AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): the adapter child process of the Controllers page
 # starts from this binary; --probe lists HID devices without opening them (an empty list is fine)
-"$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+# (a CI container without the kernel's HID subsystem fails to enumerate: CFA4_PACKAGE_SKIP_HID_PROBE=1 skips only this probe)
+if [[ "${CFA4_PACKAGE_SKIP_HID_PROBE:-0}" != 1 ]]; then
+  "$STAGE/usr/bin/cfa4-cli" surfaces --adapter mirabox-family --probe >/dev/null
+fi
 if [[ "$WITH_FFMPEG" == 1 ]]; then
   # The staged binaries must start on the bundled FFmpeg alone (no /opt/cfa4 needed) and report it.
   # the engine is the packages' only native program (Q4.3)
@@ -379,8 +422,11 @@ assert ff and ff[0].get("available") and sys.argv[2] in str(ff[0]["version"]), f
 ' "$backends" "$FFMPEG_VERSION" || { echo "error: the staged cfa4-cli does not report FFmpeg $FFMPEG_VERSION as available" >&2; exit 1; }
 fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
-PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS and (i.CATALOG_DIR / "hu.tsv").is_file()' \
-  || { echo "error: the staged Qt GUI does not find its catalogs" >&2; exit 1; }
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
+  || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
+# the design system imports without Qt (CFA4-DESIGN-SYSTEM-001 DS4)
+PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.design.tokens, cfa4_qt.design.qss, cfa4_qt.design.content, cfa4_qt.design.contrast as c; assert c.ratio("#000000", "#ffffff") > 20' \
+  || { echo "error: the staged Qt GUI lacks a working cfa4_qt/design/" >&2; exit 1; }
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.credits as c; assert c.CREDITS_DIR.name == "credits" and c.load().contributors' \
   || { echo "error: the staged Qt GUI does not find its credits" >&2; exit 1; }
 echo "==> done"

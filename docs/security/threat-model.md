@@ -127,7 +127,7 @@ korlátozása) a minimum, és minden szabály `HardRequirement` mellett kerül f
 |---|---|---|
 | B1 (kész) | a profilok és a `security.status`; tesztfolyamat a profiljával | a motor és a GUI még nem korlátozza magát |
 | B2 | P1, P2, P8 elemzőhibái: `cargo fuzz` cél minden L0 elemzőre és a projekt-/cserefájlokra, éjszakai CI | a fuzzer által el nem ért kódutak |
-| B3 | P1, P2, P5, P8 a motorban: Landlock + seccomp a `cfa4-cli serve`-ben | a C dekóder hibája még a motort viszi (B4-ig) |
+| B3 | P1, P2, P5, P8 a motorban: Landlock + seccomp a `cfa4-cli serve`-ben | a C dekóder hibája még a motort viszi (B4-ig) **Állapot (2026-12-24, tulajdonosi döntés, CFA4-DCPOMATIC-002 E1, 2026-12-23, #1496):** a `serve` a motort alapból nem korlátozza (`--confine` kapcsolja be), mert a profilnak nincs fájlonkénti engedélye, és letiltja a projektmappán kívüli fájlokat és a DCP-o-maticot; a korlátozás a fájlengedélyekkel együtt kerül vissza alapértelmezettnek. |
 | B4 | P1 C kódja külön folyamatban (D2) | a saját Rust dekóderek logikai hibái a motorban (a fuzzing és a §0 kezeli) |
 | B5 | P2: korlátok, útvonal-ellenőrzés, figyelmeztetés (D6) | – |
 | B6 | P3, P4 a stúdióban | a Chromium javítatlan hibái a Chromium-sandboxon belül |

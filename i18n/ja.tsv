@@ -698,6 +698,23 @@
 	first marker	最初のマーカー
 	Offset Audio by:	オーディオのオフセット:
 	Offset:	オフセット:
+	Artistic	アーティスティック
+	Undistort	歪み補正
+	Brown-Conrady	ブラウン・コンラディ
+	Radial K1	放射状 K1
+	Radial K2	放射状 K2
+	Radial K3	放射状 K3
+	Tangential P1	接線 P1
+	Tangential P2	接線 P2
+	Focal Length (px, 0 = frame width)	焦点距離（px、0＝フレーム幅）
+	Principal Point	主点
+	Shadow/Reflection Catcher	シャドウ／反射キャッチャー
+	Unshadowed Brightness (0 = brightest surface)	影なしの明るさ（0＝最も明るい面）
+	Shadow Threshold	シャドウのしきい値
+	Shadow Density	シャドウの濃度
+	Reflectivity	反射率
+	Add Reflection To Plate	反射をプレートに加算
+	Reflection	反射
 	 frames	 フレーム
 	Reference track:	基準トラック:
 	lowest (V1…)	最下段 (V1…)
@@ -1477,6 +1494,7 @@
 	Clear Muddiness	こもりを解消
 	Client	クライアント
 	Clip	クリップ
+	Cloner…	クローナー…
 	Clip Level	クリッピングレベル
 	Clipping	クリッピング
 	Clock Wipe	クロックワイプ
@@ -2790,6 +2808,7 @@
 	Placement:	配置:
 	Sequentially	順番に
 	At Unnumbered Markers	番号なしマーカーの位置に
+	At Beat Markers	ビートマーカーの位置に
 	Method:	方法:
 	Insert Edit	挿入編集
 	Overwrite Edit	上書き編集
@@ -4823,6 +4842,7 @@
 	Filter messages	メッセージを絞り込む
 	Idle	待機
 	Kernel dropped: {count}	カーネルが破棄: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	出力フィードバック: 送信 {sent}、破棄 {dropped}、デバイスなし {offline}、エラー {errors}、非対応 {unsupported}
 	Learn Assignments…	ラーニングと割り当て…
 	Load profile	プロファイルを読み込む
 	MIDI Monitor…	MIDI モニタ…
@@ -6432,4 +6452,327 @@
 	Export LUT	LUT を書き出し
 	Export this LUT as a CLF, cube or 3DL file	この LUT を CLF、cube、または 3DL ファイルとして書き出します
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 に基づく帯域制限ピンクノイズ（約 −21.5 dBFS RMS）を 24 ビット WAV ファイルとして書き出します。
+	Spectrogram	スペクトログラム
+	No audio to show	表示する音声がありません
+	Sequence mix	シーケンスミックス
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	人工知能
+	Kind	種類
+	Object	オブジェクト
+	Pause	一時停止
+	Resume	再開
+	Skill	スキル
+	Step	ステップ
+	Apply this edit plan?	この編集プランを適用しますか？
+	Plan token	プランのトークン
+	Base revision	基準リビジョン
+	Changes	変更内容
+	No changes	変更なし
+	The project changed; this plan was not applied.	プロジェクトが変わったため、このプランは適用されませんでした。
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3Dライトを追加
+	Add 3D Scene Node	3Dシーンノードを追加
+	Add Virtual Camera	仮想カメラを追加
+	Scene3d	3Dシーン
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 クレジット
+	Credits Editor	クレジットエディター
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 のクレジットファイルまたはクレジットテンプレートを CFA4 Qt エディターのクレジットワークスペースで開きます
+	CFA4 credits file	CFA4 クレジットファイル
+	CFA4 credits template	CFA4 クレジットテンプレート
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic にはパッケージの言語が必要です。指定しないと音声が英語 (en-US) として記録されます。
+	Required (RFC 5646 tag, e.g. hu-HU)	必須 (RFC 5646 タグ、例: ja-JP)
+	As the sound (RFC 5646 tag, e.g. en-US)	音声と同じ (RFC 5646 タグ、例: ja-JP)
+	Sound language	音声の言語
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	音声の言語を選択してください。指定しないと DCP-o-matic は音声を英語 (en-US) として記録します。
+	Smart Cut cancelled; nothing was written.	スマートカットをキャンセルしました。何も書き込まれていません。
+	The engine did not start the Smart Cut.	エンジンがスマートカットを開始しませんでした。
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic の状態
+	Make DCP with DCP-o-matic…	DCP-o-matic で DCP を作成…
+	Make KDM with DCP-o-matic…	DCP-o-matic で KDM を作成…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic は CFA4 の .deb パッケージでのみ利用できます。
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	接続中のデバイス
+	What to do	対処方法
+	Device access	デバイスへのアクセス
+	Deck access (udev rule)	デッキへのアクセス（udev ルール）
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 が現在読み取っているデバイスです。動作しないデバイスには、何が起きたかと対処方法が表示されます。
+	The device list could not be read: {error}	デバイスの一覧を読み取れませんでした: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root なしで AJAZZ / MiraBox のデッキを開けるようにする udev ルールです。.deb パッケージには含まれています。AppImage や tarball の場合はここでインストールしてください。Plan… で正確なファイルを確認できます。
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	このビルドからはルールをインストールできません。CFA4 のアーカイブ（packaging/linux）にある 71-cfa4-deck-adapters.rules をホストの /etc/udev/rules.d/ にコピーし、udev を再読み込みして、デバイスを接続し直してください。
+	{pct} %  Paused	{pct} %  一時停止中
+	Batch Shots from Markers…	マーカーからショットを一括書き出し…
+	CLF profile…	CLFプロファイル…
+	Check CLF profile	CLFプロファイルを確認
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLFファイルをSMPTE ST 2136-10の放送プロファイルに照らして確認
+	Broadcast profile	放送プロファイル
+	The profile the file declares	ファイルが宣言しているプロファイル
+	{path}: conforms to {profile}	{path}: {profile} に適合しています
+	{path}: does not conform to {profile}	{path}: {profile} に適合していません
+	{path}: names no broadcast profile and does not conform	{path}: 放送プロファイルが指定されておらず、適合していません
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	クイック吹き替え
+	Lower the original voice	元の声を小さくする
+	Mute the original voice	元の声をミュート
+	Keep the original voice	元の声をそのまま
+	The transcript's language	文字起こしの言語
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	翻訳には翻訳モデルが必要です。インストールされていないため、吹き替えは文字起こしの言語のままです
+	Dubbing…	吹き替え中…
+	Dubbed: {count} sentences ({language})	吹き替え済み：{count} 文（{language}）
+	{count} sentences dubbed	{count} 文を吹き替えました
+	{count} too long: shorten them with Fit to Clip	{count} 文が長すぎます：「クリップに合わせる」で短くしてください
+	Transcribe the clip first: Captions ▸ Make Captions	先にクリップを文字起こししてください：キャプション ▸ キャプションを作成
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	パッケージに読み取れるアセットマップが1つある（ASSETMAP.xml または ASSETMAP）
+	The asset map is well-formed and complete	アセットマップが整形式で完全である
+	Asset map ids are unique	アセットマップの ID が一意である
+	Every chunk path is relative and stays inside the package	すべてのチャンクパスが相対パスで、パッケージ内にとどまる
+	Every chunk file exists and is a regular file	すべてのチャンクファイルが存在し、通常のファイルである
+	The asset map declares at least one packing list	アセットマップが少なくとも1つのパッキングリストを宣言している
+	Every packing list and composition playlist in the package folder is in the asset map	パッケージフォルダー内のすべてのパッキングリストとコンポジションプレイリストがアセットマップにある
+	Every packing list is well-formed and complete	すべてのパッキングリストが整形式で完全である
+	Every packing list asset is in the asset map	パッキングリストのすべてのアセットがアセットマップにある
+	Every file has the size its packing list declares	すべてのファイルがパッキングリストの宣言するサイズである
+	Every file has the SHA-1 its packing list declares	すべてのファイルがパッキングリストの宣言する SHA-1 を持つ
+	Every composition playlist is well-formed and complete	すべてのコンポジションプレイリストが整形式で完全である
+	Every composition playlist is in a packing list	すべてのコンポジションプレイリストがパッキングリストにある
+	Every reel asset is in a packing list (or the package is a VF)	すべてのリールアセットがパッキングリストにある（またはパッケージが VF である）
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration が IntrinsicDuration に収まる
+	The assets of a reel have the same duration and edit rate	リールのアセットの長さと編集レートが同じである
+	Every document is of the profile's standard (SMPTE or Interop)	すべてのドキュメントがプロファイルの規格（SMPTE または Interop）に従う
+	Track files are valid MXF of the declared kind	トラックファイルが宣言された種類の有効な MXF である
+	Picture codestreams follow the DCI JPEG 2000 profiles	画像コードストリームが DCI JPEG 2000 プロファイルに従う
+	Picture size, aspect ratio and frame rate are of a cinema format	画像サイズ、アスペクト比、フレームレートが映画館用フォーマットである
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	音声トラックファイルが有効なチャンネル配置の 24 ビット 48/96 kHz PCM である
+	Loudness and peaks are measured and within the profile	ラウドネスとピークが測定され、プロファイルの範囲内である
+	Immersive audio track files are valid IAB	イマーシブオーディオのトラックファイルが有効な IAB である
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	補助データのトラックファイル（ST 429-14）がリールアセットのレートと長さを持つ MXF である。未知のデータ型は報告されるが不合格にはならない
+	Subtitle and caption documents and their fonts are valid	字幕・キャプションのドキュメントとそのフォントが有効である
+	The content title follows the ISDCF naming convention	コンテンツタイトルが ISDCF 命名規則に従う
+	Signatures of CPL and PKL verify	CPL と PKL の署名が検証できる
+	The signer certificate chain is valid	署名者の証明書チェーンが有効である
+	Composition markers are present and in range	コンポジションのマーカーが存在し、範囲内にある
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	画像サイズ、フレームレート、2D/3D が RDD 52 表1のフォーマットのいずれかである（Full コンテナーなし）
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	すべての画像フレームに TLM マーカーがある（RDD 52 の 10.2 節）
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	音声トラックファイルが 48 kHz でサンプリングされている（RDD 52 の 10.3 節）
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	コンポジションが RDD 52 の 8.1〜8.5 節と 8.7 節に従う（注釈、タイムドテキストのエントリーポイント、ハッシュ、マーカー、署名）
+	The packing list follows RDD 52 section 9 (annotation, signature)	パッキングリストが RDD 52 の 9 節に従う（注釈、署名）
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	コンポジションのトラックファイルのいずれかが暗号化されている場合、すべて暗号化されている（RDD 52 の 10.1 節）
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	コンポジションに CompositionMetadataAsset がある（RDD 52 の 8.6.1 節）
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	暗号化されたトラックファイルが HMAC-SHA1 メッセージ完全性コードを持つ（RDD 52 の 10.1 節）
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	コンポジションに MainCaption も ClosedSubtitle もない。字幕とクローズドキャプションのトラックはすべてのリールで同じである（RDD 52 の 8.3 節）
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	タイムドテキストが RDD 52 の 7.2 節と 10.4 節に従い、クローズドキャプションでは ISDCF Doc 9 にも従う（言語、開始時刻、表示長、画像・フェード・重なりなし）
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	音声トラックファイルが Channel Configuration 4 を持ち、MCA ラベルにサウンドフィールドグループのグループがなく、チャンネル 9、10、16 にラベルがなく、全リールで同じ配置である（RDD 52 の 10.3 節）
+	Reference engine messages outside the catalogue rules	カタログのルール外の参照エンジンのメッセージ
+	Quick Scan	クイックスキャン
+	Full Integrity	完全な整合性
+	SMPTE Cinema	SMPTE シネマ
+	Interop Cinema	Interop シネマ
+	Subtitle & Accessibility	字幕とアクセシビリティ
+	Audio Quality	音声品質
+	Delivery Preflight	納品前チェック
+	The details of a finding are shown in English.	検出事項の詳細は英語で表示されます。
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	すべての Language の値は正しい形式の言語タグである (RFC 5646)
+	Rolling Shutter Repair	ローリングシャッター補正
+	Light Wrap	ライトラップ
+	Wrap Width	ラップの幅
+	Wrap Intensity	ラップの強さ
+	Encrypt for players (CENC)	プレーヤー向けに暗号化（CENC）
+	Key file (created if missing)	鍵ファイル（なければ作成）
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	鍵ファイルがあれば誰でも動画を再生できます。大切に保管してください。ライセンスサーバーも DRM もありません。
+	Choose a key file.	鍵ファイルを選んでください。
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	ドライバー調査カタログ
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	これは調査用の一覧であり、対応製品の一覧ではありません。CFA4 はドライバーをインストールしません。システムがすでに使用しているドライバーをそのままお使いください。
+	The driver catalog could not be read.	ドライバーカタログを読み込めませんでした。
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset は DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 を示し、有効な MainSoundConfiguration を持つ（RDD 52 セクション 8.6、ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	文字起こし
+	GENERATING	生成中
+	ERROR	エラー
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset は映像トラックファイルの保存領域とアクティブ領域、および MCASubDescriptors 要素をちょうど 1 つ持つ（RDD 52 セクション 8.6、ST 429-16）
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	バリエーション
+	Hook	フック
+	Call to action	行動喚起
+	Narrator	ナレーター
+	Add Variant	バリエーションを追加
+	Remove Variant	バリエーションを削除
+	Queue for export	書き出しキューに追加
+	Make Variants	バリエーションを作成
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	各行がこのクリップから独立したシーケンスになります。メディアは共有され、違いだけが新しく作られます
+	The quick clip's sound	クイッククリップの音声
+	Same aspect	同じアスペクト比
+	Making variants…	バリエーションを作成中…
+	{count} variants made	{count} 件のバリエーションを作成しました
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	少なくとも 1 行を入力してください：フック、行動喚起、ナレーター、言語、またはアスペクト比
+	Quick Clip Variants	クイッククリップのバリエーション
+	UI Font Size	UI のフォントサイズ
+	Not recommended on this machine.	このコンピューターでは推奨されません。
+	Preparation needed.	準備が必要です。
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare モジュールは読み込まれていますが、カード間のコピーは未検証です。ガイドのコピーテストを実行してください。
+	Cannot be determined: some data cannot be read.	判定できません。一部のデータを読み取れません。
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	2 枚のカードは別々のプロセッサーに接続されているため、直接コピーはシステムメモリー経由より遅くなることがあります。電源を切った状態で、両方のカードを同じプロセッサーのスロットに移してください。
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	両方のカードがチップセット側にあり、エラーなしでコピーが失われることがあります。少なくとも 1 枚はプロセッサー直結のスロットに装着してください。
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	メモリーウィンドウ（BAR1）が小さいため、小さなバッファーしか共有できません。BIOS で Above 4G Decoding と Resizable BAR を有効にするか、ガイドを参照してください。
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot が有効なため、ローカルでビルドしたモジュールは自分の鍵で署名しないと読み込めません。
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU がアドレス変換を行っています。ガイドではカーネルオプション iommu=pt が必要です。
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	この NVIDIA ドライバー系列はサポートされていません（対応: 580、590、595、615、620）。
+	The VRAMShare module is not loaded.	VRAMShare モジュールは読み込まれていません。
+	Processor of each card	各カードのプロセッサー
+	Slot wiring	スロットの接続
+	Memory window (BAR1)	メモリーウィンドウ（BAR1）
+	NVIDIA driver version	NVIDIA ドライバーのバージョン
+	VRAMShare module	VRAMShare モジュール
+	Not readable: {items}	読み取れません: {items}
+	You do not have to do anything: data moves between the cards through system memory.	何もする必要はありません。カード間のデータはシステムメモリーを経由します。
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4 の機能はまだ VRAMShare を使用していません。インストールが役立つのはご自身のプログラム（llama.cpp、PyTorch、vLLM）だけです。
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	カードが CUDA P2P に対応している場合（nvidia-smi topo -p2p r で確認）、VRAMShare ではなくそちらを使用してください。
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	警告: VRAMShare は実験的なものです。NVIDIA のカーネルモジュールを再ビルドしたものに置き換えます。切り替え中はグラフィックセッションが停止し、ドライバーやカーネルの不具合でコンピューターが停止してデータが失われることがあります。お使いのカードの組み合わせの対応は保証されません。
+	Setup guide of the VRAMShare project ({version})	VRAMShare プロジェクトのセットアップガイド（{version}）
+	Memory sharing between graphics cards (VRAMShare)	グラフィックカード間のメモリー共有（VRAMShare）
+	Apply Anyway	このまま適用
+	Correct clock drift (changes clip speed)	クロックのずれを補正（クリップの速度を変更）
+	{name}: offset {seconds} s, reliable match	{name}: オフセット {seconds} 秒、信頼できる一致
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: オフセット {seconds} 秒、一致の信頼性が低いです。確認するか、マーカーまたはイン点を使用してください。
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
+	Analyzing audio…	音声を解析中…
+	Insert the selected words at the playhead	選択した単語を再生ヘッドに挿入
+	Overwrite with the selected words at the playhead	選択した単語で再生ヘッド位置を上書き
+	Show Source Transcript (Shift+Z)	ソースのトランスクリプトを表示（Shift+Z）
+	A subclip is inserted whole. Open its master clip to pick words.	サブクリップは全体が挿入されます。単語を選ぶにはマスタークリップを開いてください。
+	Transcribe clip	クリップを文字起こし
+	Open a clip in the Source monitor to see its transcript.	トランスクリプトを表示するには、ソースモニターでクリップを開いてください。
+	Copy Keyframes	キーフレームをコピー
+	Paste Keyframes	キーフレームを貼り付け
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	インポート: {imported}、スキップ: {skipped}（既にあります）、拒否: {failed}
+	Changed by hand	手動で変更
+	Back to Template Value	テンプレートの値に戻す
+	Changed by hand: {count}	手動で変更: {count}
+	Update From Template	テンプレートから更新
+	Hand-changed values kept: {count}	保持した手動変更の値: {count}
+	Reset to Template Value	テンプレートの値にリセット
+	Apply New Version	新しいバージョンを適用
+	Track Plane	平面をトラッキング
+	Track plane backward and apply	平面を逆方向にトラッキングして適用
+	Track plane forward and apply	平面を順方向にトラッキングして適用
+	Tracking {done}/{total}	トラッキング中 {done}/{total}
+	Plane applied	平面を適用しました
+	External source: {summary}	外部ソース: {summary}
+	{provider}, revision {revision}, {file}	{provider}、リビジョン {revision}、{file}
+	{provider}, revision {revision}	{provider}、リビジョン {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	単語ごと
+	Pop	ポップ
+	No reveal	表示効果なし
+	Yellow badge	黄色のバッジ
+	White bubble	白い吹き出し
+	Outlined text	縁取りテキスト
+	In the center	中央
+	Near the top	上寄り
+	Near the bottom	下寄り
+	Reveals and Stickers	表示効果とステッカー
+	Start on the beat	ビートで開始
+	Reveal Texts	テキストを表示
+	Sticker text, e.g. NEW!	ステッカーの文字（例: NEW!）
+	Add Sticker	ステッカーを追加
+	{count} texts revealed	{count} 個のテキストを表示
+	Quick Clip Reveal	クイッククリップの表示効果
+	Quick Clip Sticker	クイッククリップのステッカー
+	Render previews automatically when idle	アイドル時にプレビューを自動レンダリング
+	Idle time before automatic rendering	自動レンダリングまでのアイドル時間
+	Disk limit for automatic previews	自動プレビューのディスク上限
+	live data	ライブデータ
+	Data Source…	データソース…
+	Fill the selected graphic cue's properties from a CSV or JSON file	選択したグラフィックキューのプロパティを CSV または JSON ファイルから入力
+	Data row	データ行
+	Data files (*.csv *.json)	データファイル (*.csv *.json)
+	Data Source	データソース
+	A change of the file also changes the picture on air	ファイルの変更でオンエア中の映像も変わる
+	Data file	データファイル
+	Only a graphic made from a template can take data.	データを受け取れるのはテンプレートから作成したグラフィックのみです。
+	Bind Graphic Data	グラフィックにデータを割り当て
+	Read Graphic Data	グラフィックのデータを読み込み
+	Review Notes	レビューメモ
+	Add Review Note	レビューメモを追加
+	List Review Notes	レビューメモを一覧表示
+	Remove Review Note	レビューメモを削除
+	Write a note for this range…	この範囲のメモを入力…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
+	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
+	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）

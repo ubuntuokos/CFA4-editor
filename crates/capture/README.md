@@ -2,7 +2,7 @@
 
 The device-independent capture and playout interface (HAL), layer L1, [CFA4-DECKLINK-001](../../docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md) F0.5, plan 5.1.
 
-**State: types, traits and pixel packers (F1a.2).** The types (`DeviceId`, `Capabilities`, `CapturedFrame`, `OutFrame`, `HdrMetadata`, `FrameTimecode`, `FrameClocks`...) and the three object-safe traits `DeviceProvider`, `CaptureStream` and `PlayoutStream`. No provider yet: the mock and replay providers, the frame ring v2 follows in F1a; the DeckLink provider is `cfa4-decklink` (F1b).
+**State: the contract is complete (F1a.1).** The types (`DeviceId`, `Capabilities`, `CapturedFrame`, `OutFrame`, `HdrMetadata`, `FrameTimecode`, `FrameClocks`...) and the three object-safe traits `DeviceProvider`, `CaptureStream` and `PlayoutStream`, plus the checks every provider and command uses on hostile input: `VideoMode::validate` and `frame_ticks` (exact `Tick` length of a frame), `PcmBlock::validate`, `Capabilities::usable_modes` and `supports` (only what hardware, vendor API and CFA4 path all support is offered), `Availability::is_ready`. Providers: mock, replay (below); the DeckLink provider is `cfa4-decklink` (F1b).
 
 A provider only gives and takes pictures, sound, timecode, ancillary data, HDR metadata, clocks and events. Buffers, encoding, files and projects belong to the recorder (`cfa4-ingest`) and the engine. Every fallible call returns `Result`; no `unsafe`, no threads.
 

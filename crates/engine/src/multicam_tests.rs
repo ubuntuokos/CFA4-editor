@@ -974,7 +974,7 @@ fn audio_sync_against_a_long_stereo_clip() {
     let mut s = Session::default();
     let items = import(&mut s, &[&long, &short]);
     let clips: Vec<_> = items.iter().map(|i| crate::sync::project_clip(&s.project, *i).unwrap()).collect();
-    let a = crate::sync::anchors(&s, &clips, 0, &crate::sync::Method::Audio, Tick::ZERO).unwrap();
+    let a = crate::sync::anchors(&s, &clips, 0, &crate::sync::Method::Audio, Tick::ZERO, None).unwrap();
     // the excerpt's media 0 lines up with the long clip's media 100 s: the long clip starts 100 s earlier
     let dt = (a[1].anchor - a[0].anchor).0 as f64 / TICKS_PER_SECOND as f64;
     assert!((dt + 100.0).abs() < 0.05, "{dt}");

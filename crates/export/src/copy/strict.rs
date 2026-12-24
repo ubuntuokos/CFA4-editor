@@ -198,6 +198,15 @@ pub(super) fn interleave(f: &Mp4File, tracks: &[usize]) -> Vec<(usize, usize)> {
 /// Copy the selected tracks of `req.source` with unchanged payloads, validate the result and
 /// publish it at `req.output`. Nothing is published unless every check passed.
 pub fn stream_copy_strict(req: &StrictCopyRequest, progress: &Progress) -> Result<CopyReport, CopyError> {
+    if let (Ok(a), Ok(b)) = (req.source.canonicalize(), req.output.canonicalize())
+        && a == b
+    {
+        return Err(CopyError::new(Code::ContainerUnsupported, format!("{}: the output would replace the source", req.output.display())));
+    }
+    // a Matroska / WebM source (by its EBML magic) has its own copy path (SCE-001 P6.1)
+    if super::matroska::is_matroska(&req.source) {
+        return super::matroska::stream_copy_matroska(req, progress);
+    }
     let brand = match req.container {
         CopyContainer::Mp4 => Brand::Mp4,
         CopyContainer::Mov => Brand::Mov,
@@ -208,13 +217,8 @@ pub fn stream_copy_strict(req: &StrictCopyRequest, progress: &Progress) -> Resul
                  Strict Stream Copy cannot write it (Compatible Stream Copy can, SCE-001 §2.1)",
             ));
         }
-        CopyContainer::Matroska => return Err(CopyError::new(Code::ContainerUnsupported, "Matroska output is not implemented for Stream Copy yet")),
+        CopyContainer::Matroska | CopyContainer::WebM => return super::mp4_matroska::stream_copy_mp4_to_matroska(req, progress),
     };
-    if let (Ok(a), Ok(b)) = (req.source.canonicalize(), req.output.canonicalize())
-        && a == b
-    {
-        return Err(CopyError::new(Code::ContainerUnsupported, format!("{}: the output would replace the source", req.output.display())));
-    }
     let src = File::open(&req.source).map_err(|e| io(format!("{}: {e}", req.source.display())))?;
     let before = stamp(&src);
     let f = cfa4_isobmff::open(&src).map_err(|e| {

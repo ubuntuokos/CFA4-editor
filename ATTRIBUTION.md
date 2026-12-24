@@ -21,6 +21,7 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `assets/cfa4/hicolor/256x256/apps/io.github.ubuntuokos.cfa4.png` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
 | `assets/cfa4/hicolor/512x512/apps/io.github.ubuntuokos.cfa4.png` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
 | `assets/cfa4/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.svg` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
+| `assets/credits/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.credits.svg` | CFA4 contributors | CFA4 Credits application icon, original drawing (not derived from the CFA4 logo) | GPL-3.0-or-later |
 | `assets/hrtf/sadie2-ku100-48k.maudhrtf` | University of York, SADIE II project (Armstrong, Thresh, Murphy, Kearney); converted by Maul Audio (Sirac Ozmen) | SADIE II Database subject D1 (Neumann KU100), 48 kHz, via Maul Audio commit `aeb3834` `data/hrtf/` (minimum-phase, 128 taps, 5° rings) | Apache-2.0 (changed: converted; `assets/hrtf/LICENSE-Apache-2.0-SADIE-II.txt`, `assets/hrtf/sadie2-ku100.notice.txt`) |
 | `assets/lumas/PAL/bi-linear_x.pgm` | Massimo Stella | Kdenlive `data/lumas/PAL/bi-linear_x.pgm` at commit `abfef9bc`, unchanged | CC0-1.0 |
 | `assets/lumas/PAL/bi-linear_y.pgm` | Massimo Stella | Kdenlive `data/lumas/PAL/bi-linear_y.pgm` at commit `abfef9bc`, unchanged | CC0-1.0 |
@@ -72,6 +73,13 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `i18n/et.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: clean-room Estonian interface translations; 177 rows imported from craft-i18n (`locales/et/`) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
 | `i18n/sr.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: Serbian (Cyrillic) interface translations transliterated from the clean-room `i18n/sr-latn.tsv`; 482 rows imported from craft-i18n (`locales/sr-latn/`, transliterated) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
 | `i18n/te.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: clean-room Telugu interface translations; 197 rows imported from craft-i18n (`locales/te/`) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
+| `i18n/de.tsv` | CFA4 contributors | Original work: clean-room German interface translations | GPL-3.0-or-later |
+| `i18n/es.tsv` | CFA4 contributors | Original work: clean-room Spanish interface translations | GPL-3.0-or-later |
+| `i18n/hu.tsv` | CFA4 contributors | Original work: clean-room Hungarian interface translations | GPL-3.0-or-later |
+| `i18n/ja.tsv` | CFA4 contributors | Original work: clean-room Japanese interface translations | GPL-3.0-or-later |
+| `i18n/zh-cn.tsv` | CFA4 contributors | Original work: clean-room Simplified Chinese interface translations | GPL-3.0-or-later |
+| `i18n/en-gb.tsv` | CFA4 contributors | Original work: clean-room British English (spelling overrides) spellings that differ from the US-English source | GPL-3.0-or-later |
+| `i18n/en-au.tsv` | CFA4 contributors | Original work: clean-room Australian English (spelling overrides) spellings that differ from the US-English source | GPL-3.0-or-later |
 | `assets/fonts/Inter-Regular.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/Inter-Medium.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/Inter-SemiBold.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |

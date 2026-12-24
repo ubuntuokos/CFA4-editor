@@ -14,12 +14,21 @@ use crate::{Codec, PictureInfo, Unit};
 enum Mode {
     /// MPEG-1/2 video: one coded frame (a frame picture or two field pictures) per unit.
     MpegVideo,
-    /// H.264 / HEVC: one PES packet (with a timestamp) per unit; NAL types give the flags.
-    Nal { hevc: bool },
+    /// H.264 / HEVC / VVC: one PES packet (with a timestamp) per unit; NAL types give the flags.
+    Nal { kind: NalKind },
     /// Framed audio with self-describing frame headers.
     Audio(AudioSync),
     /// One PES packet per unit.
     Pes,
+}
+
+/// The NAL unit syntax of a video stream.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum NalKind {
+    H264,
+    Hevc,
+    /// H.266: a two-byte NAL header with the type in the high five bits of the second byte.
+    Vvc,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,8 +48,9 @@ impl Mode {
     fn of(codec: &Codec) -> Mode {
         match codec {
             Codec::Mpeg1Video | Codec::Mpeg2Video => Mode::MpegVideo,
-            Codec::H264 => Mode::Nal { hevc: false },
-            Codec::Hevc => Mode::Nal { hevc: true },
+            Codec::H264 => Mode::Nal { kind: NalKind::H264 },
+            Codec::Hevc => Mode::Nal { kind: NalKind::Hevc },
+            Codec::Vvc => Mode::Nal { kind: NalKind::Vvc },
             Codec::MpegAudio => Mode::Audio(AudioSync::Mpa),
             Codec::AacAdts => Mode::Audio(AudioSync::Adts),
             Codec::AacLatm => Mode::Audio(AudioSync::Loas),
@@ -493,7 +503,7 @@ impl Splitter {
         self.es_pos += data.len() as u64;
         match self.mode {
             Mode::Pes => {}
-            Mode::Nal { hevc } => self.scan_nal(start, data, hevc),
+            Mode::Nal { kind } => self.scan_nal(start, data, kind),
             Mode::MpegVideo => self.scan_mpeg(start, data),
             Mode::Audio(sync) => self.scan_audio(start, data, sync),
         }
@@ -536,7 +546,7 @@ impl Splitter {
         None
     }
 
-    fn scan_nal(&mut self, start: u64, data: &[u8], hevc: bool) {
+    fn scan_nal(&mut self, start: u64, data: &[u8], kind: NalKind) {
         self.window(start, data);
         let mut i = 0;
         let mut blocked = None;
@@ -547,17 +557,27 @@ impl Splitter {
                 break;
             }
             let h = self.buf[k + 3];
-            let (key, vcl, non_ref) = if hevc {
-                let t = (h >> 1) & 0x3F;
-                (
-                    (16..=23).contains(&t),
-                    t < 32,
-                    // sub-layer non-reference pictures (TRAIL_N, TSA_N, STSA_N, RADL_N, RASL_N)
-                    t < 16 && t.is_multiple_of(2),
-                )
-            } else {
-                let t = h & 0x1F;
-                (t == 5, (1..=5).contains(&t), h & 0x60 == 0)
+            let (key, vcl, non_ref) = match kind {
+                NalKind::Hevc => {
+                    let t = (h >> 1) & 0x3F;
+                    (
+                        (16..=23).contains(&t),
+                        t < 32,
+                        // sub-layer non-reference pictures (TRAIL_N, TSA_N, STSA_N, RADL_N, RASL_N)
+                        t < 16 && t.is_multiple_of(2),
+                    )
+                }
+                // IDR_W_RADL, IDR_N_LP, CRA and GDR start a random access; the NAL header does not
+                // say whether a picture is a reference (that is `ph_non_ref_pic_flag`), so none is
+                // marked disposable
+                NalKind::Vvc => {
+                    let t = self.buf[k + 4] >> 3;
+                    ((7..=10).contains(&t), t <= 11, false)
+                }
+                NalKind::H264 => {
+                    let t = h & 0x1F;
+                    (t == 5, (1..=5).contains(&t), h & 0x60 == 0)
+                }
             };
             if let Some(o) = self.open.as_mut()
                 && vcl

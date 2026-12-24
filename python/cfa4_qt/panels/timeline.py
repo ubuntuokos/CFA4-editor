@@ -22,8 +22,10 @@ from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSiz
 from PySide6.QtGui import (
     QBrush,
     QColor,
+    QFocusEvent,
     QFont,
     QFontMetrics,
+    QKeyEvent,
     QMouseEvent,
     QPainter,
     QPainterPath,
@@ -33,6 +35,7 @@ from PySide6.QtGui import (
     QWheelEvent,
 )
 from PySide6.QtWidgets import (
+    QApplication,
     QDialog,
     QDialogButtonBox,
     QHBoxLayout,
@@ -48,6 +51,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..calc import evaluate
 from ..i18n import N_, fmt, tr
@@ -194,6 +198,8 @@ HEADER_SWITCHES = {
 }
 CELL = 20
 VOICEOVER_RED = content.VOICEOVER_RED
+# Live-mutating Timeline drags: the engine already applied merged changes while the pointer moved.
+LIVE_DRAG_KINDS = frozenset({"transition", "volumeLine", "volumeKey"})
 
 
 @dataclass
@@ -530,6 +536,9 @@ class TimelineCanvas(QWidget):
         self.playhead = 0
         self.tool = "selection"
         self._drag: Drag | None = None
+        # G1: at most one pending drag-move (latest pointer position wins).
+        self._pending_move: tuple[QPoint, Qt.KeyboardModifier] | None = None
+        self._move_busy = False
         self._drop_preview: tuple[int, Row] | None = None
         self._effect_target: tuple[Row, dict[str, Any], str] | None = None  # an effect dragged over a clip
         self.last_dialog: QDialog | None = None
@@ -545,17 +554,102 @@ class TimelineCanvas(QWidget):
         self.last_menu: QMenu | None = None
         self.font_small = QFont(self.font())
         self.font_small.setPointSizeF(max(7.0, self.font().pointSizeF() * 0.85))
+        app = QApplication.instance()
+        if isinstance(app, QApplication):
+            app.installEventFilter(self)
 
     # ----- model -----
     scrolled_y = Signal()  # the vertical offset changed (the panel's scroll bar follows)
 
     def set_sequence(self, seq: dict[str, Any] | None) -> None:
-        self.sequence = seq if isinstance(seq, dict) else None
+        incoming = seq if isinstance(seq, dict) else None
+        old_id = self.sequence.get("id") if isinstance(self.sequence, dict) else None
+        new_id = incoming.get("id") if incoming is not None else None
+        # Same-id inspect refreshes keep a live drag; a switch or close cancels it (IA-05).
+        if self._drag is not None and (incoming is None or old_id != new_id):
+            self.cancel_drag("sequence")
+        self.sequence = incoming
         if self.sequence and isinstance(self.sequence.get("playhead"), int) and self._drag is None:
             self.playhead = self.sequence["playhead"]
         self._layout_rows()
         self.updateGeometry()
         self.update()
+
+    def cancel_drag(self, reason: str = "") -> bool:
+        """Drop an active Timeline drag without committing a local-preview edit (IA-04, IA-05).
+
+        Live-mutating kinds (``transition``, ``volumeLine``, ``volumeKey``) already sent merged
+        engine commands; after the first change they roll back with one ``edit.undo``.
+        """
+        del reason  # callers name the path; the cleanup is the same
+        d = self._drag
+        self._pending_move = None
+        if d is None:
+            return False
+        self._drag = None
+        if d.kind == "scrub":
+            if self.playhead != d.origin_time:
+                self.playhead = d.origin_time
+                self.seek.emit(d.origin_time)
+        elif d.kind == "hand":
+            self.scroll_ticks, self.v_scroll = d.scroll
+            self._layout_rows()
+            if self.tool == "hand":
+                self.setCursor(Qt.CursorShape.OpenHandCursor)
+        elif d.kind == "height" and d.track_kind in ("video", "audio"):
+            self.set_track_heights(**{d.track_kind: d.origin_time})
+        elif d.kind == "divider":
+            split0 = (d.volume or {}).get("split")
+            if isinstance(split0, (int, float)) and not isinstance(split0, bool):
+                self.set_split(float(split0))
+        if d.kind in LIVE_DRAG_KINDS and self._live_drag_begun(d):
+            self.command.emit("edit.undo", {})
+        self._hover_color = None
+        if d.kind != "hand" or self.tool != "hand":
+            self.unsetCursor()
+        QToolTip.hideText()
+        self.update()
+        return True
+
+    def _live_drag_begun(self, d: Drag) -> bool:
+        if d.kind == "volumeLine":
+            return (d.volume or {}).get("last") is not None
+        return d.begun
+
+    def _flush_pending_move(self) -> None:
+        pending = self._pending_move
+        self._pending_move = None
+        if pending is not None and self._drag is not None:
+            pos, mods = pending
+            self._drag_mouse_move(pos, mods)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        # Construction / destruction: Qt can deliver events before ``_drag`` exists.
+        if not hasattr(self, "_drag"):
+            return False
+        kind = event.type()
+        if kind == QEvent.Type.KeyPress and self._drag is not None:
+            key = getattr(event, "key", lambda: None)()
+            if key == Qt.Key.Key_Escape:
+                self.cancel_drag("escape")
+            return False
+        if kind == QEvent.Type.ApplicationDeactivate and self._drag is not None:
+            self.cancel_drag("application")
+            return False
+        if kind == QEvent.Type.WindowDeactivate and self._drag is not None and watched is self.window():
+            self.cancel_drag("window")
+            return False
+        return False
+
+    def keyPressEvent(self, e: QKeyEvent) -> None:
+        if e.key() == Qt.Key.Key_Escape and self.cancel_drag("escape"):
+            e.accept()
+            return
+        super().keyPressEvent(e)
+
+    def focusOutEvent(self, e: QFocusEvent) -> None:
+        self.cancel_drag("focus")
+        super().focusOutEvent(e)
 
     def set_gop_marks(self, result: Any) -> None:
         """``export.gopMarks``'s clips, by clip id."""
@@ -1206,7 +1300,7 @@ class TimelineCanvas(QWidget):
         p.save()
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         font = QFont(self.font_small)
-        font.setPixelSize(9)
+        font.setPixelSize(scale.font_px(9))
         p.setFont(font)
         for _pid, x, top, is_in, tag in self.split_marks():
             dx = 4.0 if is_in else -4.0
@@ -1227,12 +1321,12 @@ class TimelineCanvas(QWidget):
         T = theme.current()
         c = QRectF(self.rect()).center()
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         p.setFont(font)
         p.setPen(T.c("text_dim"))
         p.drawText(QRectF(0, c.y() - 12 - 12, self.width(), 24), Qt.AlignmentFlag.AlignCenter, tr("Drop media here to create sequence."))
         if self.project_has_sequence:
-            font.setPixelSize(12)
+            font.setPixelSize(scale.font_px(12))
             p.setFont(font)
             p.drawText(
                 QRectF(0, c.y() + 50 - 12, self.width(), 24), Qt.AlignmentFlag.AlignCenter, tr("Double-click a sequence in the Project panel to open it here.")
@@ -1243,7 +1337,7 @@ class TimelineCanvas(QWidget):
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(T.c("accent_hover" if self._demo_hover else "accent"))
         p.drawRoundedRect(b, 13, 13)
-        font.setPixelSize(12)
+        font.setPixelSize(scale.font_px(12))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(T.c("text_on_accent"))
@@ -2367,7 +2461,7 @@ class TimelineCanvas(QWidget):
         if self._caption_press(pos, e.modifiers()):
             return
         if self.divider_rect().contains(pos):  # egui's tl-divider: drag the video / audio split
-            self._drag = Drag("divider", None, pos, 0)
+            self._drag = Drag("divider", None, pos, 0, volume={"split": float(self.split)})
             return
         if pos.x() < HEADER_W and pos.y() >= RULER_H:
             edge_row = self.height_edge_at(pos)
@@ -2610,14 +2704,21 @@ class TimelineCanvas(QWidget):
                 self.setCursor(Qt.CursorShape.PointingHandCursor if hover else Qt.CursorShape.ArrowCursor)
                 self.update()
             return
+        if self._drag is not None:
+            self._pending_move = (e.position().toPoint(), e.modifiers())
+            if self._move_busy:
+                return
+            self._move_busy = True
+            try:
+                while self._pending_move is not None and self._drag is not None:
+                    pos, mods = self._pending_move
+                    self._pending_move = None
+                    self._drag_mouse_move(pos, mods)
+            finally:
+                self._move_busy = False
+            return
         pos = e.position().toPoint()
         d = self._drag
-        if d is not None and d.kind == "caption":
-            self._caption_drag(d, pos)
-            return
-        if d is not None and d.kind == "workArea":
-            self._work_area_drag(d, pos)
-            return
         if d is None and pos.y() < RULER_H:
             part = self.work_area_at(pos)
             if part is not None:
@@ -2639,11 +2740,6 @@ class TimelineCanvas(QWidget):
             else:
                 self.unsetCursor()
             return
-        if d is not None and d.kind == "divider":
-            room = max(1, self.height() - self.tracks_top() - DIVIDER_H)
-            self.set_split(self.split + (pos.y() - d.origin.y()) / room)
-            d.origin = pos
-            return
         if d is None and self.divider_rect().contains(pos):
             self.setToolTip("")
             self.setCursor(Qt.CursorShape.SizeVerCursor)
@@ -2660,22 +2756,6 @@ class TimelineCanvas(QWidget):
             if hover != self._hover_color:
                 self._hover_color = hover
                 self.update()
-            return
-        if d is not None and d.kind in ("volumeLine", "volumeKey"):
-            self._volume_drag(d, pos)
-            return
-        if d is not None and d.kind == "laneKey" and d.volume is not None:
-            d.volume["at"] = QPointF(pos) - d.volume["grab"]
-            _t, v = self._lane_value_at(d)
-            QToolTip.showText(self.mapToGlobal(pos), f"{v:.2f} dB" if d.volume["key"] == "volume" else f"{v:.2f}", self)
-            self.update()
-            return
-        if d is not None and d.kind == "height":
-            # video tracks stack upwards: dragging up makes them taller
-            dy = pos.y() - d.origin.y()
-            h = d.origin_time + (-dy if d.track_kind == "video" else dy)
-            h = max(DRAG_MIN_H, min(DRAG_MAX_H, h))
-            self.set_track_heights(**{d.track_kind: h})
             return
         if d is None:
             th = self.transition_hit(pos) if self.tool == "selection" else None
@@ -2695,6 +2775,38 @@ class TimelineCanvas(QWidget):
                 self.setCursor(Qt.CursorShape.SplitHCursor if self.tool == "rolling" else Qt.CursorShape.SizeHorCursor)
             else:
                 self.unsetCursor()
+            return
+
+    def _drag_mouse_move(self, pos: QPoint, mods: Qt.KeyboardModifier) -> None:
+        d = self._drag
+        if d is None:
+            return
+        if d.kind == "caption":
+            self._caption_drag(d, pos)
+            return
+        if d.kind == "workArea":
+            self._work_area_drag(d, pos)
+            return
+        if d.kind == "divider":
+            room = max(1, self.height() - self.tracks_top() - DIVIDER_H)
+            self.set_split(self.split + (pos.y() - d.origin.y()) / room)
+            d.origin = pos
+            return
+        if d.kind in ("volumeLine", "volumeKey"):
+            self._volume_drag(d, pos)
+            return
+        if d.kind == "laneKey" and d.volume is not None:
+            d.volume["at"] = QPointF(pos) - d.volume["grab"]
+            _t, v = self._lane_value_at(d)
+            QToolTip.showText(self.mapToGlobal(pos), f"{v:.2f} dB" if d.volume["key"] == "volume" else f"{v:.2f}", self)
+            self.update()
+            return
+        if d.kind == "height":
+            # video tracks stack upwards: dragging up makes them taller
+            dy = pos.y() - d.origin.y()
+            h = d.origin_time + (-dy if d.track_kind == "video" else dy)
+            h = max(DRAG_MIN_H, min(DRAG_MAX_H, h))
+            self.set_track_heights(**{d.track_kind: h})
             return
         if d.kind == "scrub":
             self._scrub_to(pos.x())
@@ -2716,7 +2828,7 @@ class TimelineCanvas(QWidget):
             return
         raw = int((pos.x() - d.origin.x()) * TICKS_PER_SECOND / self.pps)
         target = d.origin_time + raw
-        if not e.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+        if not mods & Qt.KeyboardModifier.ShiftModifier:
             exclude = set(self.selection) if d.kind == "move" else {d.clip.get("clip") if d.clip else None}
             target = self.snap(target, exclude)
             if d.kind == "move" and d.clip is not None:
@@ -2799,6 +2911,7 @@ class TimelineCanvas(QWidget):
         d.begun = True
 
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        self._flush_pending_move()
         d, self._drag = self._drag, None
         if d is not None and d.kind == "workArea" and d.volume is not None:
             v = d.volume

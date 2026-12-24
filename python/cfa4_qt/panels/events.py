@@ -29,11 +29,13 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, tr
+from ..design import content_panels as CP
+from ..design import scale
 
 LEVELS = ("info", "warning", "error")
 LEVEL_LABELS = {"info": N_("Info"), "warning": N_("Warning"), "error": N_("Error")}
 FILTER_LABELS = {"info": N_("All Events"), "warning": N_("Warnings and Errors"), "error": N_("Errors Only")}
-COLORS = {"info": QColor(0x57, 0x94, 0xEC), "warning": QColor(0xE8, 0xB3, 0x3C), "error": QColor(0xE0, 0x4F, 0x4F)}
+COLORS = {"info": QColor(CP.EVENT_INFO), "warning": QColor(CP.EVENT_WARNING), "error": QColor(CP.EVENT_ERROR)}
 LOCAL_IDS = 1 << 40  # the GUI's own entries: ids that never meet the engine's
 LOCAL_LIMIT = 1000  # as the engine's EventLog::LIMIT
 MATCH_MS = 10_000  # a GUI message the engine also logged (same source and text) is shown once
@@ -79,9 +81,9 @@ def glyph(level: str, size: int = 14) -> QIcon:
         p.drawRoundedRect(QRectF(c.x() - 5, c.y() - 5, 10, 10), 2, 2)
     else:
         p.drawEllipse(c, 5, 5)
-    p.setPen(QColor(0, 0, 0))
+    p.setPen(QColor(CP.BLACK))
     f = p.font()
-    f.setPixelSize(8)
+    f.setPixelSize(scale.font_px(8))
     f.setBold(True)
     p.setFont(f)
     p.drawText(QRectF(c.x() - 5, c.y() - 5 + (1 if level == "warning" else 0), 10, 10), Qt.AlignmentFlag.AlignCenter, "i" if level == "info" else "!")

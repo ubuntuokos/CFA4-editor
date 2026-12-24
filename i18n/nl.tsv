@@ -698,6 +698,23 @@
 	Add captions	Ondertitels toevoegen
 	Box	Kader
 	CEA-608	CEA-608
+	Artistic	Artistiek
+	Undistort	Vervorming verwijderen
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaal K1
+	Radial K2	Radiaal K2
+	Radial K3	Radiaal K3
+	Tangential P1	Tangentieel P1
+	Tangential P2	Tangentieel P2
+	Focal Length (px, 0 = frame width)	Brandpuntsafstand (px, 0 = beeldbreedte)
+	Principal Point	Hoofdpunt
+	Shadow/Reflection Catcher	Schaduw-/reflectievanger
+	Unshadowed Brightness (0 = brightest surface)	Helderheid zonder schaduw (0 = helderste oppervlak)
+	Shadow Threshold	Schaduwdrempel
+	Shadow Density	Schaduwdichtheid
+	Reflectivity	Reflectiviteit
+	Add Reflection To Plate	Reflectie aan opname toevoegen
+	Reflection	Reflectie
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Maak een ondertiteltrack of importeer een ondertitelbestand.
 	Create captions	Ondertitels maken
@@ -1615,6 +1632,7 @@
 	Apply Default Video Transition	Standaard video-overgang toepassen
 	Apply a cut at each detected cut point	Een snede toepassen op elk gedetecteerd snijpunt
 	At Unnumbered Markers	Bij ongenummerde markeringen
+	At Beat Markers	Bij beatmarkeringen
 	Audio Only	Alleen audio
 	Audio Previews:	Audiovoorvertoningen:
 	Audio analysis:	Audio-analyse:
@@ -4813,6 +4831,7 @@ export.summary	Low	laag
 	Filter messages	Berichten filteren
 	Idle	Inactief
 	Kernel dropped: {count}	Door de kernel verloren: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Uitgaande feedback: {sent} verzonden, {dropped} verworpen, {offline} zonder apparaat, {errors} fouten, {unsupported} niet ondersteund
 	Learn Assignments…	Toewijzingen leren…
 	Load profile	Profiel laden
 	MIDI Monitor…	MIDI-monitor…
@@ -6423,4 +6442,328 @@ export.summary	Low	laag
 	Export LUT	LUT exporteren
 	Export this LUT as a CLF, cube or 3DL file	Deze LUT exporteren als CLF-, cube- of 3DL-bestand
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegrensde roze ruis volgens SMPTE ST 2095-1, ongeveer −21,5 dBFS RMS, geschreven als 24-bits WAV-bestand.
+	Spectrogram	Spectrogramweergave
+	No audio to show	Geen audio om te tonen
+	Sequence mix	Sequentiemix
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	Kunstmatige intelligentie
+	Kind	Soort
+	Object	Voorwerp
+	Pause	Pauzeren
+	Resume	Hervatten
+	Skill	Vaardigheid
+	Step	Stap
+	Apply this edit plan?	Dit montageplan toepassen?
+	Plan token	Plantoken
+	Base revision	Basisrevisie
+	Changes	Wijzigingen
+	No changes	Geen wijzigingen
+	The project changed; this plan was not applied.	Het project is gewijzigd; dit plan is niet toegepast.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D-licht toevoegen
+	Add 3D Scene Node	3D-scenenode toevoegen
+	Add Virtual Camera	Virtuele camera toevoegen
+	Scene3d	3D-scène
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Aftiteling
+	Credits Editor	Aftitelingseditor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Een CFA4-aftitelingsbestand of -sjabloon openen in de werkruimte Aftiteling van de CFA4 Qt-editor
+	CFA4 credits file	CFA4-aftitelingsbestand
+	CFA4 credits template	CFA4-aftitelingssjabloon
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic heeft de pakkettaal nodig: zonder die zou het geluid als Engels (en-US) worden gemarkeerd.
+	Required (RFC 5646 tag, e.g. hu-HU)	Verplicht (RFC 5646-tag, bv. nl-NL)
+	As the sound (RFC 5646 tag, e.g. en-US)	Zoals het geluid (RFC 5646-tag, bv. nl-NL)
+	Sound language	Geluidstaal
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Kies de taal van het geluid: zonder die zou DCP-o-matic het geluid als Engels (en-US) markeren.
+	Smart Cut cancelled; nothing was written.	Slim knippen geannuleerd; er is niets geschreven.
+	The engine did not start the Smart Cut.	De engine heeft het slim knippen niet gestart.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	DCP maken met DCP-o-matic…
+	Make KDM with DCP-o-matic…	KDM maken met DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic is alleen beschikbaar in het .deb-pakket van CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Aangesloten apparaten
+	What to do	Wat te doen
+	Device access	Toegang tot apparaten
+	Deck access (udev rule)	Toegang tot decks (udev-regel)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	De apparaten die CFA4 nu uitleest. Een apparaat dat niet werkt, toont wat er gebeurde en wat u kunt doen.
+	The device list could not be read: {error}	De apparatenlijst kon niet worden gelezen: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	De udev-regel waarmee u de AJAZZ / MiraBox-decks zonder root kunt openen. Het .deb-pakket installeert hem al; bij een AppImage of tarball installeert u hem hier. Plan… toont het exacte bestand.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	De regel kan niet vanuit deze build worden geïnstalleerd. Kopieer 71-cfa4-deck-adapters.rules uit het CFA4-archief (packaging/linux) naar /etc/udev/rules.d/ op de host, laad udev opnieuw en sluit het apparaat opnieuw aan.
+	{pct} %  Paused	{pct} %  Gepauzeerd
+	Batch Shots from Markers…	Shots in batch exporteren vanuit markers…
+	CLF profile…	CLF-profiel…
+	Check CLF profile	CLF-profiel controleren
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Een CLF-bestand controleren aan de hand van de SMPTE ST 2136-10-uitzendprofielen
+	Broadcast profile	Uitzendprofiel
+	The profile the file declares	Het profiel dat het bestand opgeeft
+	{path}: conforms to {profile}	{path}: voldoet aan {profile}
+	{path}: does not conform to {profile}	{path}: voldoet niet aan {profile}
+	{path}: names no broadcast profile and does not conform	{path}: noemt geen uitzendprofiel en voldoet niet
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Snelle nasynchronisatie
+	Lower the original voice	Originele stem zachter
+	Mute the original voice	Originele stem dempen
+	Keep the original voice	Originele stem behouden
+	The transcript's language	De taal van het transcript
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Vertalen vereist een vertaalmodel; er is er geen geïnstalleerd, dus de nasynchronisatie blijft in de taal van het transcript
+	Dubbing…	Nasynchroniseren…
+	Dubbed: {count} sentences ({language})	Nagesynchroniseerd: {count} zinnen ({language})
+	{count} sentences dubbed	{count} zinnen nagesynchroniseerd
+	{count} too long: shorten them with Fit to Clip	{count} te lang: maak ze korter met ‘Passend maken voor clip’
+	Transcribe the clip first: Captions ▸ Make Captions	Transcribeer eerst de clip: Ondertitels ▸ Ondertitels maken
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Het pakket heeft één leesbare assetmap (ASSETMAP.xml of ASSETMAP)
+	The asset map is well-formed and complete	De assetmap is goedgevormd en volledig
+	Asset map ids are unique	De id's in de assetmap zijn uniek
+	Every chunk path is relative and stays inside the package	Elk chunkpad is relatief en blijft binnen het pakket
+	Every chunk file exists and is a regular file	Elk chunkbestand bestaat en is een gewoon bestand
+	The asset map declares at least one packing list	De assetmap noemt minstens één packing list
+	Every packing list and composition playlist in the package folder is in the asset map	Elke packing list en composition playlist in de pakketmap staat in de assetmap
+	Every packing list is well-formed and complete	Elke packing list is goedgevormd en volledig
+	Every packing list asset is in the asset map	Elke asset van een packing list staat in de assetmap
+	Every file has the size its packing list declares	Elk bestand heeft de grootte die zijn packing list opgeeft
+	Every file has the SHA-1 its packing list declares	Elk bestand heeft de SHA-1 die zijn packing list opgeeft
+	Every composition playlist is well-formed and complete	Elke composition playlist is goedgevormd en volledig
+	Every composition playlist is in a packing list	Elke composition playlist staat in een packing list
+	Every reel asset is in a packing list (or the package is a VF)	Elke reel-asset staat in een packing list (of het pakket is een VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration passen binnen IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	De assets van een reel hebben dezelfde duur en bewerkingssnelheid
+	Every document is of the profile's standard (SMPTE or Interop)	Elk document volgt de standaard van het profiel (SMPTE of Interop)
+	Track files are valid MXF of the declared kind	Trackbestanden zijn geldige MXF-bestanden van het opgegeven type
+	Picture codestreams follow the DCI JPEG 2000 profiles	Beeldcodestreams volgen de DCI JPEG 2000-profielen
+	Picture size, aspect ratio and frame rate are of a cinema format	Beeldgrootte, beeldverhouding en framesnelheid zijn die van een bioscoopformaat
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Geluidstrackbestanden zijn 24-bits PCM van 48/96 kHz met een geldige kanaalindeling
+	Loudness and peaks are measured and within the profile	Luidheid en pieken zijn gemeten en vallen binnen het profiel
+	Immersive audio track files are valid IAB	Trackbestanden voor immersief geluid zijn geldige IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Trackbestanden voor aanvullende gegevens (ST 429-14) zijn MXF-bestanden met de snelheid en lengte van de reel-asset; onbekende gegevenstypen worden gemeld, niet afgekeurd
+	Subtitle and caption documents and their fonts are valid	Ondertitel- en captiondocumenten en hun lettertypen zijn geldig
+	The content title follows the ISDCF naming convention	De inhoudstitel volgt de ISDCF-naamgevingsconventie
+	Signatures of CPL and PKL verify	De handtekeningen van CPL en PKL kloppen
+	The signer certificate chain is valid	De certificaatketen van de ondertekenaar is geldig
+	Composition markers are present and in range	Compositiemarkeringen zijn aanwezig en liggen binnen het bereik
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Beeldgrootte, framesnelheid en 2D/3D zijn een van de formaten uit RDD 52 tabel 1 (geen Full-container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Elk beeldframe heeft een TLM-markering (RDD 52, paragraaf 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Geluidstrackbestanden zijn bemonsterd op 48 kHz (RDD 52, paragraaf 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	De compositie volgt RDD 52 paragrafen 8.1 tot en met 8.5 en 8.7 (annotatie, ingangspunt van timed text, hashes, markeringen, handtekening)
+	The packing list follows RDD 52 section 9 (annotation, signature)	De packing list volgt RDD 52 paragraaf 9 (annotatie, handtekening)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Als een trackbestand van een compositie versleuteld is, zijn ze dat allemaal (RDD 52, paragraaf 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	De compositie heeft een CompositionMetadataAsset (RDD 52, paragraaf 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Versleutelde trackbestanden dragen de HMAC-SHA1-integriteitscode (RDD 52, paragraaf 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	De compositie heeft geen MainCaption of ClosedSubtitle; ondertitel- en closed-captiontracks zijn op elke reel gelijk (RDD 52, paragraaf 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Timed text volgt RDD 52 paragrafen 7.2 en 10.4 en voor closed captions ISDCF Doc 9 (taal, starttijd, tooneduur, geen beelden, fades of overlappingen)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Geluidstrackbestanden hebben Channel Configuration 4, MCA-labels zonder groep van geluidsveldgroepen, geen label op kanaal 9, 10 en 16 en dezelfde indeling op elke reel (RDD 52, paragraaf 10.3)
+	Reference engine messages outside the catalogue rules	Berichten van de referentie-engine buiten de catalogusregels
+	Quick Scan	Snelle scan
+	Full Integrity	Volledige integriteit
+	SMPTE Cinema	SMPTE-bioscoop
+	Interop Cinema	Interop-bioscoop
+	Subtitle & Accessibility	Ondertitels en toegankelijkheid
+	Audio Quality	Geluidskwaliteit
+	Delivery Preflight	Controle vóór levering
+	The details of a finding are shown in English.	De details van een bevinding worden in het Engels getoond.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Elke Language-waarde is een goedgevormde taaltag (RFC 5646)
+	Rolling Shutter Repair	Rolling-shutter-herstel
+	Light Wrap	Lichtomhulling
+	Wrap Width	Omhullingsbreedte
+	Wrap Intensity	Omhullingssterkte
+	Encrypt for players (CENC)	Versleutelen voor spelers (CENC)
+	Key file (created if missing)	Sleutelbestand (wordt aangemaakt als het ontbreekt)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Iedereen met het sleutelbestand kan de video afspelen; bewaar het veilig. Geen licentieserver, geen DRM.
+	Choose a key file.	Kies een sleutelbestand.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Onderzoekscatalogus van stuurprogramma's
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Een onderzoekslijst, geen ondersteuningslijst. CFA4 installeert geen stuurprogramma: behoud het stuurprogramma dat uw systeem al gebruikt.
+	The driver catalog could not be read.	De stuurprogrammacatalogus kon niet worden gelezen.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset noemt het DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 en geeft een geldige MainSoundConfiguration (RDD 52, sectie 8.6, ST 429-16)
+	Cloner…	Kloner…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSCRIPTIE
+	GENERATING	GENEREREN
+	ERROR	FOUT
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset geeft het opgeslagen en het actieve beeldgebied van het beeld-trackbestand en precies één MCASubDescriptors-element (RDD 52, sectie 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianten
+	Hook	Haak
+	Call to action	Oproep tot actie
+	Narrator	Verteller
+	Add Variant	Variant toevoegen
+	Remove Variant	Variant verwijderen
+	Queue for export	In exportwachtrij zetten
+	Make Variants	Varianten maken
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Elke rij wordt een eigen reeks uit deze clip: de media worden gedeeld, alleen de verschillen zijn nieuw
+	The quick clip's sound	Het geluid van de snelle clip
+	Same aspect	Zelfde beeldverhouding
+	Making variants…	Varianten maken…
+	{count} variants made	{count} varianten gemaakt
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vul ten minste één rij in: een haak, een oproep tot actie, een verteller, een taal of een beeldverhouding
+	Quick Clip Variants	Varianten van snelle clip
+	UI Font Size	Lettergrootte van de interface
+	Not recommended on this machine.	Niet aanbevolen op deze computer.
+	Preparation needed.	Voorbereiding nodig.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	De VRAMShare-module is geladen, maar het kopiëren tussen de kaarten is niet gecontroleerd: voer de kopieertest uit de handleiding uit.
+	Cannot be determined: some data cannot be read.	Niet vast te stellen: sommige gegevens zijn niet leesbaar.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	De twee kaarten zitten op twee verschillende processors, dus direct kopiëren kan trager zijn dan via het werkgeheugen. Zet bij een uitgeschakelde computer beide kaarten in sleuven van dezelfde processor.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Beide kaarten zitten achter de chipset, waar kopieën zonder foutmelding verloren kunnen gaan. Zet minstens één kaart in een sleuf die direct op de processor zit.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Het geheugenvenster (BAR1) is klein, dus alleen kleine buffers kunnen worden gedeeld. Zet Above 4G Decoding en Resizable BAR aan in het BIOS, of zie de handleiding.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot staat aan, dus een lokaal gebouwde module kan alleen worden geladen als u die met een eigen sleutel ondertekent.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	De IOMMU vertaalt adressen: de handleiding vereist de kerneloptie iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Deze NVIDIA-stuurprogrammatak wordt niet ondersteund (ondersteund: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	De VRAMShare-module is niet geladen.
+	Processor of each card	Processor van elke kaart
+	Slot wiring	Bedrading van de sleuf
+	Memory window (BAR1)	Geheugenvenster (BAR1)
+	NVIDIA driver version	Versie van het NVIDIA-stuurprogramma
+	VRAMShare module	VRAMShare-module
+	Not readable: {items}	Niet leesbaar: {items}
+	You do not have to do anything: data moves between the cards through system memory.	U hoeft niets te doen: de gegevens gaan via het werkgeheugen tussen de kaarten.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nog geen enkele CFA4-functie gebruikt VRAMShare. Installeren helpt alleen uw eigen programma’s (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Als uw kaarten CUDA P2P ondersteunen (controleer met nvidia-smi topo -p2p r), gebruik dat dan in plaats van VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Waarschuwing: VRAMShare is experimenteel. Het vervangt een NVIDIA-kernelmodule door een opnieuw gebouwde. De grafische sessie stopt tijdens de wissel, een fout in het stuurprogramma of de kernel kan de computer stilleggen en gegevensverlies veroorzaken, en ondersteuning voor uw kaartenpaar is niet gegarandeerd.
+	Setup guide of the VRAMShare project ({version})	Installatiehandleiding van het VRAMShare-project ({version})
+	Memory sharing between graphics cards (VRAMShare)	Geheugen delen tussen grafische kaarten (VRAMShare)
+	Apply Anyway	Toch toepassen
+	Correct clock drift (changes clip speed)	Klokafwijking corrigeren (wijzigt de clipsnelheid)
+	{name}: offset {seconds} s, reliable match	{name}: verschuiving {seconds} s, betrouwbare overeenkomst
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: verschuiving {seconds} s, onbetrouwbare overeenkomst. Controleer deze of gebruik markeringen of In-punten.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
+	Analyzing audio…	Audio analyseren…
+	Insert the selected words at the playhead	Geselecteerde woorden invoegen bij de afspeelkop
+	Overwrite with the selected words at the playhead	Bij de afspeelkop overschrijven met de geselecteerde woorden
+	Show Source Transcript (Shift+Z)	Brontranscriptie tonen (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Een subclip wordt in zijn geheel ingevoegd. Open de hoofdclip om woorden te kiezen.
+	Transcribe clip	Clip transcriberen
+	Open a clip in the Source monitor to see its transcript.	Open een clip in de bronmonitor om de transcriptie te zien.
+	Copy Keyframes	Keyframes kopiëren
+	Paste Keyframes	Keyframes plakken
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Geïmporteerd: {imported}, overgeslagen: {skipped} (al aanwezig), geweigerd: {failed}
+	Changed by hand	Handmatig gewijzigd
+	Back to Template Value	Terug naar sjabloonwaarde
+	Changed by hand: {count}	Handmatig gewijzigd: {count}
+	Update From Template	Bijwerken vanuit sjabloon
+	Hand-changed values kept: {count}	Behouden handmatig gewijzigde waarden: {count}
+	Reset to Template Value	Herstellen naar sjabloonwaarde
+	Apply New Version	Nieuwe versie toepassen
+	Track Plane	Vlak volgen
+	Track plane backward and apply	Vlak achteruit volgen en toepassen
+	Track plane forward and apply	Vlak vooruit volgen en toepassen
+	Tracking {done}/{total}	Volgen {done}/{total}
+	Plane applied	Vlak toegepast
+	External source: {summary}	Externe bron: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisie {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Woord voor woord
+	Pop	Pop
+	No reveal	Geen onthulling
+	Yellow badge	Geel label
+	White bubble	Witte ballon
+	Outlined text	Omlijnde tekst
+	In the center	In het midden
+	Near the top	Bij de bovenkant
+	Near the bottom	Bij de onderkant
+	Reveals and Stickers	Onthullingen en stickers
+	Start on the beat	Op de beat starten
+	Reveal Texts	Teksten onthullen
+	Sticker text, e.g. NEW!	Stickertekst, bijv. NIEUW!
+	Add Sticker	Sticker toevoegen
+	{count} texts revealed	{count} teksten onthuld
+	Quick Clip Reveal	Snelle-clip-onthulling
+	Quick Clip Sticker	Snelle-clip-sticker
+	Render previews automatically when idle	Voorbeelden automatisch renderen bij inactiviteit
+	Idle time before automatic rendering	Inactieve tijd vóór automatisch renderen
+	Disk limit for automatic previews	Schijflimiet voor automatische voorbeelden
+	live data	livegegevens
+	Data Source…	Gegevensbron…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Eigenschappen van de geselecteerde grafische cue vullen uit een CSV- of JSON-bestand
+	Data row	Gegevensrij
+	Data files (*.csv *.json)	Gegevensbestanden (*.csv *.json)
+	Data Source	Gegevensbron
+	A change of the file also changes the picture on air	Een wijziging van het bestand verandert ook het beeld in de uitzending
+	Data file	Gegevensbestand
+	Only a graphic made from a template can take data.	Alleen een uit een sjabloon gemaakte grafiek kan gegevens ontvangen.
+	Bind Graphic Data	Gegevens aan grafiek koppelen
+	Read Graphic Data	Grafiekgegevens lezen
+	Review Notes	Revisienotities
+	Add Review Note	Revisienotitie toevoegen
+	List Review Notes	Revisienotities tonen
+	Remove Review Note	Revisienotitie verwijderen
+	Write a note for this range…	Schrijf een notitie bij dit bereik…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Geen revisienotities. Een notitie hoort bij het in/uit-bereik of bij het frame op de afspeelkop.
+	Review notes are not saved with the project.	Revisienotities worden niet met het project opgeslagen.
+	{note} (changed since the note was made)	{note} (gewijzigd sinds de notitie is gemaakt)

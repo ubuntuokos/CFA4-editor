@@ -61,7 +61,16 @@ the chosen length (30, 15 or 60 s, optional keywords) with their score and why; 
 changing anything, and Use This Clip keeps only that stretch in one undo step (`quickClip.suggestClips`,
 `quickClip.applySuggestion`). Template from Reference… (also on the Trim step) turns a reference video into a
 skeleton: its shots are cut at the scene changes, its beats marked, and Replace Shot… puts your own picture into the
-chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). F2's framing is on the Trim step:
+chosen shot, keeping its place and length (`quickClip.templateFromReference`, `quickClip.replaceShot`). Quick Dub (on the Audio step) speaks the transcribed speech again with an installed narration voice, sentence by
+sentence in its own place, lowers, mutes or keeps the original voice, and replaces the captions with the dubbed text;
+another language is offered only when a translation model is installed (`quickClip.dub`). The status line's
+activity indicator (`quickClip.activity`, its `activity` property) shows TRANSCRIPT while speech is transcribed,
+GENERATING while a narration or dub voice is made, and ERROR (the message as its tooltip) until the next command. The Export step's Variants table makes one
+sequence per row from the clip (hook, call to action, narrator, language, aspect), each queued for export in one undo
+step (`quickClip.variants`); a language is offered only when a translation model is installed. On the Captions step,
+Reveal Texts makes every text of the clip appear word by word, typed, popping or scrambled, starting on the next beat
+(`quickClip.reveal`), and Add Sticker puts a short text on a yellow badge, a white bubble or outlined at the playhead
+(`quickClip.sticker`); both stay ordinary text layers. F2's framing is on the Trim step:
 Follow faces makes Auto Reframe keep a face in the picture instead of the busiest area (YuNet; the face model's
 licence and download come first, as for the speech model; without the model Auto Reframe keeps the busiest area),
 and Split Screen puts two speakers in the two halves, top and bottom or side by side (the chosen clip as a
@@ -135,7 +144,8 @@ line longer than 4 MiB is skipped with an error reply.
 | Method | Params | Result |
 |---|---|---|
 | `hello` | – | `{protocol, engine, pid, autosave, recovery: [candidate…], features}`: `features` lists additive capabilities (`surface`: `surface.devices` exists; `surfaceMonitor`: `surface.monitor` exists; `surfaceLearn`: `surface.learn` and `surfaceAction` exist; `hardware`: `hardware.inventory` and `codecs.capabilities` exist) |
-| `engine.execute` | `{command, params}` | the command's result (any engine command id) |
+| `engine.execute` | `{command, params}` | the command's result (any engine command id). A `human_only` command is refused (`HUMAN_ONLY_REFUSED`) |
+| `engine.executeHuman` | `{command, params}` | the Qt GUI's own user-gesture path for a `human_only` command (ADR 0017); the control channel, MCP and CLI do not use this method |
 | `engine.commands` | – | the registry (`command.list`: id, label, menu, shortcut(s), params, enabled) |
 | `frame.render` | `{target?: "program" \| "source", item?, time \| seconds \| frame, scale?, maxWidth?, maxHeight?, alpha?, draft?, gpu?, shm?}` | `{w, h, fullW, fullH, pixelAspect, format: "rgba8", time, target, draft, offline, renderer \| item, shm? \| shmError?}` + `w·h·4` bytes (with `shm: "<ring>"` (1–16 letters, digits, `-`; one ring per monitor) the bytes are not sent: they are written into the next of the ring's 4 slots of a private (0600) file in `$XDG_RUNTIME_DIR` (else `/dev/shm`), named `cfa4-frames-…`, and `shm` is `{path, offset, len, slots, slotSize}`; the client maps the file read-only once, removes it from the directory, and reads each frame in place (the Qt monitors show it without a copy); a frame that cannot go there comes as bytes with `shmError`; the engine removes its ring files when it ends) (sRGB over black; with `alpha: true` the fourth byte is the frame's alpha, for the Alpha display mode); `fullW × fullH` is the frame's own size, `pixelAspect` its pixel aspect ratio (the monitors draw it at its display aspect); `draft: true` decodes for reduced-resolution playback (Settings ▸ Playback ▸ Draft decoding; the engine never hands a draft picture to a request without it); a Program frame (without `alpha`) is composited on the GPU with the compositor egui's monitors use (cfa4-gpu, transitions included) and read back, when the machine has a hardware adapter, otherwise by the CPU renderer: `renderer` says which (`"gpu"` / `"cpu"`); `gpu: false` asks for the CPU renderer, `gpu: true` also takes a software rasteriser (lavapipe, llvmpipe; slower than the CPU renderer, so not used by default) |
 | `audio.render` | `{target?, item?, start (samples) \| time \| seconds, frames, sampleRate? (source only), meter?, speed?, monitor?}` | `{sampleRate, channels, frames, start, format: "f32le", target, meter?, mixRate?, monitor?}` + interleaved samples; with `speed` (0.5–4, J / L shuttling; other speeds are refused, they are silent) the timeline is mixed at `mixRate` = `sampleRate / speed`, `start` counts frames at `mixRate` and the samples play at `sampleRate`, so consecutive blocks run `speed` times as fast, pitch-corrected when Preferences ▸ Audio ▸ Maintain pitch while shuttling is on (no `meter`); with `meter: true`, `meter` is `{block, peaks, loudness, reset}`: per `block` samples (1/100 s) the sample peak of each channel (linear) and `[M, S, I LUFS, TP dBTP]` so far (`null` below −70); loudness keeps integrating over consecutive requests of the same target and starts over (`reset: true`) on a jump; for the Program `meter.strips` is `[{id, peaks}]`, each mixer strip's peak over the block (linear, post-fader, per channel; the Mix is id 2⁶⁴−1). The Program is mixed through the live mixer state, so a fader held in the Audio Track Mixer is heard. The Audio Meters and the Audio Track Mixer show these With `monitor: {mode: "binaural", hrtf?, room?, lfe_db?}` (headphones, `docs/plans/CFA4-BINAURAL-MONITOR-001.md` §3.3) the Mix (Program) or the clip's channels (Source) play as virtual loudspeakers in their own layout (1, 2, 6, 8, 10 or 12 channels; others are folded to stereo first) through an HRTF set: `hrtf` is `"builtin"` (SADIE II KU100, the default) or a `.maudhrtf` file, `room` 0–1 (0.35) is the headphone room (0 dry, up to 0.5 small, above large), `lfe_db` −30–0 (−10); the reply's `monitor` is `{mode: "binaural", hrtf, set, room, lfe_db, layout}`, or `{mode: "speakers", hrtf, pending: "binaural"}` while the set is being made (the first request starts it on its own thread; the stereo fold plays meanwhile) and `{mode: "speakers", hrtf, error}` when it cannot be. `meter` then measures the ears. A Source clip with Dolby TrueHD Atmos (Matroska) or IAB (MXF: DCP, IMF) plays its objects from their own places instead of its rendered channels (`monitor` adds `objects` and `format`: `"Dolby TrueHD Atmos"` or `"IAB"`; an IAB clip's Beds come as the 12 feeds of 7.1.4; when its objects do not decode, or the asked `sampleRate` is not the stream's, its channels play). Shuttling (`speed`) stays stereo |
@@ -175,6 +185,15 @@ at the source playhead unless a time is given, in media time. A source picture c
 decoder by whole-number decimation, so it is at least the asked size, not exactly it; the
 source sound is the media's own stream as stereo at `sampleRate` (default 48 000).
 
+## Review Notes
+
+Window ▸ Review Notes lists the active sequence's review notes (Tacks, CFA4-FINAL-PLAN F4, W-1):
+a note, question or error on a time range. Add takes the In/Out range, or the frame at the
+playhead. A click goes to the range. A note follows its clip when the clip moves, and is marked
+once the range plays differently. Notes are not markers: they are not saved with the project,
+not exported and not undo steps. Agents use the same commands (`tack.add`, `tack.list`,
+`tack.remove`).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
@@ -213,7 +232,8 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/control.py` | egui's JSON-lines control channel (`--control`), automation ids |
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
-| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | egui's design tokens, CFA4 logo, user desktop entry |
+| `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper; no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |

@@ -14,8 +14,16 @@ use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 
 /// 320×180 at 25 fps: a white matte on V1, a 440 Hz tone on A1 (as in the export's own DCP tests).
 fn project() -> (Arc<Project>, ItemId, SourceMap) {
+    project_at(25)
+}
+
+fn project24() -> (Arc<Project>, ItemId, SourceMap) {
+    project_at(24)
+}
+
+fn project_at(fps: i64) -> (Arc<Project>, ItemId, SourceMap) {
     let mut p = Project::new("dcp-validate");
-    let r = FrameRate::new(25, 1);
+    let r = FrameRate::new(fps, 1);
     let white = GeneratorSource::new(Generator::ColorMatte { color: [1.0, 1.0, 1.0, 1.0] }, 320, 180, r, Tick(2 * TICKS_PER_SECOND));
     let tone = GeneratorSource::new(Generator::Tone { hz: 440.0, db: -6.0 }, 320, 180, r, Tick(2 * TICKS_PER_SECOND));
     let add = |p: &mut Project, g: &GeneratorSource| {
@@ -32,6 +40,7 @@ fn project() -> (Arc<Project>, ItemId, SourceMap) {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -148,6 +157,8 @@ fn cfa4_dcp_export_with_subtitles_passes() {
     assert_eq!(status(MXF_TRACK_FILES), [Status::Pass], "{:?}", outcome(&smpte));
     let fails: Vec<&str> = smpte.findings.iter().filter(|f| f.status == Status::Fail).map(|f| f.message.as_str()).collect();
     assert!(fails.iter().all(|m| m.ends_with("2 guard bits; the 2K profile has 1 (5 frames)")), "{fails:?}");
+    // ISDCF-06: the timed text track file follows the RDD 52 timed text rules too
+    assert_eq!(bv21_fails(&dir), Vec::<String>::new());
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -205,4 +216,53 @@ fn cfa4_stereoscopic_dcp_export_passes() {
 /// holds the package's ids, and test logs are not the place for them.
 fn outcome(r: &ValidationReport) -> Vec<(&str, Status)> {
     r.findings.iter().map(|f| (f.rule.as_str(), f.status)).collect()
+}
+
+/// ISDCF-06: an export at 24 fps meets the CFA4 `rdd52-bv21` profile with no FAIL finding.
+#[test]
+fn cfa4_dcp_export_meets_the_rdd52_bv21_profile() {
+    let (p, seq, m) = project24();
+    let dir = std::env::temp_dir().join(format!("cfa4-dcp-validate-bv21-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: dir.to_string_lossy().into_owned(),
+        range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(24, 1).tick_of(5))),
+        dcp_content_kind: "test".into(),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let r = NativeValidator.validate(&ValidationRequest::new(&dir, Profile::builtin("rdd52-bv21").unwrap()), &ValidationControl::new()).unwrap();
+    let bad: Vec<String> = r.findings.iter().filter(|f| f.status == Status::Fail).map(|f| format!("{}: {}", f.rule, f.message)).collect();
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(bad.is_empty(), "{bad:#?}");
+    // every RDD 52 rule ran on the package (none skipped)
+    assert_eq!(r.findings.iter().filter(|f| f.rule.starts_with("DCP.RDD52.")).count(), 13, "{:?}", outcome(&r));
+}
+
+/// The failures of the CFA4 `rdd52-bv21` profile on a package folder.
+fn bv21_fails(dir: &std::path::Path) -> Vec<String> {
+    let r = NativeValidator.validate(&ValidationRequest::new(dir, Profile::builtin("rdd52-bv21").unwrap()), &ValidationControl::new()).unwrap();
+    r.findings.iter().filter(|f| f.status == Status::Fail).map(|f| format!("{}: {}", f.rule, f.message)).collect()
+}
+
+/// ISDCF-06: the Full container is not allowed by RDD 52; the export can write it, and the
+/// `rdd52-bv21` profile catches it (a Bv2.1 export mode that refuses it is a separate decision).
+#[test]
+fn rdd52_bv21_profile_rejects_an_exported_full_container() {
+    let (p, seq, m) = project24();
+    let dir = std::env::temp_dir().join(format!("cfa4-dcp-validate-bv21-full-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings {
+        format: Format::Dcp,
+        path: dir.to_string_lossy().into_owned(),
+        range: Some(TimeRange::new(Tick::ZERO, FrameRate::new(24, 1).tick_of(5))),
+        dcp_content_kind: "test".into(),
+        dcp_aspect: "full".into(),
+        ..Default::default()
+    };
+    export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    let fails = bv21_fails(&dir);
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(fails.iter().any(|f| f.starts_with("DCP.RDD52.001")), "{fails:?}");
 }

@@ -14,7 +14,7 @@ from typing import Any, Protocol
 from sqlalchemy import Connection, and_, func, or_, select, text, update
 
 from ..db import schema as t
-from ..errors import EntityNotFound, ProductionNotFound, StatusNotInList, TaskNotFound
+from ..errors import EntityNotFound, ProductionNotFound, StatusNotInList, StoryNotFound, TaskNotFound
 
 
 @dataclass(frozen=True)
@@ -238,4 +238,35 @@ class TaskAdapter:
         return _TaskContext(conn, subject.id, fields)
 
 
-ADAPTERS: dict[str, Adapter] = {"production": ProductionAdapter(), "entity": EntityAdapter(), "task": TaskAdapter()}
+STORY_STATUS_LIST = "story_default"  # the one status list of every story (RS-G2 section 3)
+
+
+class StoryAdapter:
+    kind = "story"
+
+    def lock(self, conn: Connection, subject_id: uuid.UUID) -> Subject:
+        row = conn.execute(select(t.story).where(t.story.c.id == subject_id).with_for_update(of=t.story)).mappings().first()
+        if row is None:
+            raise StoryNotFound(str(subject_id))
+        list_id = conn.execute(select(t.status_list.c.id).where(t.status_list.c.code == STORY_STATUS_LIST)).scalar_one_or_none()
+        if list_id is None:
+            raise StatusNotInList(STORY_STATUS_LIST)
+        return Subject(
+            "story", subject_id, row["production_id"], row["status_id"], status_code_of(conn, row["status_id"]),
+            list_id, row["row_version"], row["updated_at"], None,
+        )  # fmt: skip
+
+    def write_status(self, conn: Connection, subject: Subject, status_id: uuid.UUID, actor_ref: str) -> bool:
+        res = conn.execute(
+            update(t.story)
+            .where(and_(t.story.c.id == subject.id, t.story.c.row_version == subject.row_version))
+            .values(status_id=status_id, updated_at=func.now(), updated_by=actor_ref, row_version=subject.row_version + 1)
+        )
+        return res.rowcount == 1
+
+    def guard_context(self, conn: Connection, subject: Subject) -> _Context:
+        row = conn.execute(select(t.story).where(t.story.c.id == subject.id)).mappings().one()
+        return _Context(conn, None, None, {"description": row["summary"], "planned_duration_tick": row["planned_duration_tick"]})
+
+
+ADAPTERS: dict[str, Adapter] = {"production": ProductionAdapter(), "entity": EntityAdapter(), "task": TaskAdapter(), "story": StoryAdapter()}

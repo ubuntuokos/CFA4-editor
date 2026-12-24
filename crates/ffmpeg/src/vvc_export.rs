@@ -17,7 +17,7 @@ use cfa4_time::FrameRate;
 use cfa4_vvc::poc::PocTracker;
 use cfa4_vvc::{NalHeader, NalType, Sps, VvcConfig};
 
-use crate::vvenc::{Config, Preset, Rate, VvcEncoder};
+use crate::vvenc::{Config, Hdr, Preset, Rate, VvcEncoder};
 
 /// Registers the VVC export (idempotent): the encoder factory and the availability probe. Call
 /// where the FFmpeg backend is registered.
@@ -26,10 +26,16 @@ pub fn register() {
     cfa4_export::register_format_probe(Format::Vvc, available);
 }
 
-/// Whether the linked FFmpeg has `libvvenc` and the backend is not switched off.
-pub fn available() -> bool {
+/// Whether the linked FFmpeg has the `libvvenc` encoder.
+pub fn has_libvvenc() -> bool {
     static HAS: OnceLock<bool> = OnceLock::new();
-    crate::enabled() && *HAS.get_or_init(|| crate::backend::has_encoder(crate::vvenc::ENCODER))
+    *HAS.get_or_init(|| crate::backend::has_encoder(crate::vvenc::ENCODER))
+}
+
+/// Whether the router allows H.266 export, the backend is not switched off and the linked FFmpeg
+/// has `libvvenc`.
+pub fn available() -> bool {
+    crate::enabled() && crate::amf::routing_table().is_some_and(crate::route::vvc_routed_in) && has_libvvenc()
 }
 
 fn preset(s: VvcSpeed) -> Preset {
@@ -42,6 +48,24 @@ fn preset(s: VvcSpeed) -> Preset {
     }
 }
 
+/// The HDR signalling VVenC is given for `s.signal`: `None` for SDR. HDR is BT.2020 with PQ or HLG
+/// (the signals the export job derives from the working space); the mastering display of PQ comes from
+/// [`cfa4_export::ColorSignal::static_metadata`], the one definition the `mdcv` box shares.
+fn hdr(s: &ExportSettings) -> Result<Option<Hdr>> {
+    let g = s.signal;
+    if !g.is_hdr() {
+        return Ok(None);
+    }
+    if g.primaries != 9 || g.matrix != 9 {
+        return Err(ExportError::Unsupported(format!("H.266 HDR export is BT.2020 with PQ or HLG, not {g:?}")));
+    }
+    let mastering = g.static_metadata().map(|(m, _)| {
+        let [(gx, gy), (bx, by), (rx, ry)] = m.primaries;
+        [gx, gy, bx, by, rx, ry, m.white_point.0, m.white_point.1].map(u32::from).into_iter().chain([m.max_luminance, m.min_luminance]).collect::<Vec<u32>>()
+    });
+    Ok(Some(Hdr { transfer: g.transfer, mastering: mastering.and_then(|v| <[u32; 10]>::try_from(v).ok()) }))
+}
+
 fn config(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Result<Config> {
     let (Ok(num), Ok(den)) = (u32::try_from(rate.num), u32::try_from(rate.den)) else {
         return Err(ExportError::Unsupported(format!("H.266 export: frame rate {}/{}", rate.num, rate.den)));
@@ -52,7 +76,7 @@ fn config(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Result<Config>
         _ => Rate::Kbps(s.bitrate_kbps.max(100)),
     };
     let gop = s.keyframe_distance.filter(|k| *k > 0).unwrap_or_else(|| (f64::from(num) / f64::from(den.max(1)) * 2.0).round().max(1.0) as u32);
-    Ok(Config { width: w, height: h, fps: (num, den), preset: preset(s.vvc_speed), rate: r, gop: Some(gop), threads: 0 })
+    Ok(Config { width: w, height: h, fps: (num, den), preset: preset(s.vvc_speed), rate: r, gop: Some(gop), threads: 0, hdr: hdr(s)? })
 }
 
 fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
@@ -109,9 +133,6 @@ struct VvcExport {
 
 impl VvcExport {
     fn new(w: u32, h: u32, rate: FrameRate, s: &ExportSettings) -> Result<Self> {
-        if s.signal.is_hdr() {
-            return Err(ExportError::Unsupported("H.266 export of HDR is not available yet: choose SDR output".into()));
-        }
         let cfg = config(w, h, rate, s)?;
         // the trial encode: one grey picture gives the parameter sets before the real stream does
         let trial = {
@@ -286,5 +307,38 @@ impl VideoEncoder for VvcExport {
 impl std::fmt::Debug for VvcExport {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "VvcExport({}x{}, {:?})", self.cfg.width, self.cfg.height, self.cfg.preset)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use cfa4_export::ColorSignal;
+
+    fn with(signal: ColorSignal) -> ExportSettings {
+        ExportSettings { format: Format::Vvc, signal, ..Default::default() }
+    }
+
+    #[test]
+    fn sdr_writes_no_hdr_signalling() {
+        assert_eq!(hdr(&with(ColorSignal::default())).unwrap(), None);
+    }
+
+    #[test]
+    fn pq_carries_the_mastering_display_the_mdcv_box_has() {
+        let h = hdr(&with(ColorSignal::PQ)).unwrap().unwrap();
+        assert_eq!(h.transfer, 16);
+        // BT.2020 primaries (G, B, R), D65, 1000 / 0.0001 cd/m² in VVenC's units
+        assert_eq!(h.mastering, Some([8500, 39850, 6550, 2300, 35400, 14600, 15635, 16450, 10_000_000, 1]));
+    }
+
+    #[test]
+    fn hlg_has_no_static_metadata() {
+        assert_eq!(hdr(&with(ColorSignal::HLG)).unwrap(), Some(Hdr { transfer: 18, mastering: None }));
+    }
+
+    #[test]
+    fn hdr_other_than_bt2020_is_refused() {
+        assert!(hdr(&with(ColorSignal { primaries: 1, transfer: 16, matrix: 1 })).is_err());
     }
 }

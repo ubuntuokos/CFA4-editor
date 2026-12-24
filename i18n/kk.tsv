@@ -698,6 +698,23 @@
 	Presets	Алдын ала орнатулар
 	RGB	RGB
 	RGB-White	RGB-ақ
+	Artistic	Көркемдік
+	Undistort	Бұрмалауды алып тастау
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиалды K1
+	Radial K2	Радиалды K2
+	Radial K3	Радиалды K3
+	Tangential P1	Тангенциалды P1
+	Tangential P2	Тангенциалды P2
+	Focal Length (px, 0 = frame width)	Фокус қашықтығы (px, 0 = кадр ені)
+	Principal Point	Басты нүкте
+	Shadow/Reflection Catcher	Көлеңке мен шағылысуды ұстаушы
+	Unshadowed Brightness (0 = brightest surface)	Көлеңкесіз жарықтық (0 = ең жарық бет)
+	Shadow Threshold	Көлеңке шегі
+	Shadow Density	Көлеңке тығыздығы
+	Reflectivity	Шағылыстыру қабілеті
+	Add Reflection To Plate	Шағылысуды кадрға қосу
+	Reflection	Шағылысу
 	Rec. 2100	Rec. 2100
 	Rec. 601	Rec. 601
 	Rec. 709	Rec. 709
@@ -1825,6 +1842,7 @@
 	Apply Default Video Transition	Әдепкі бейне ауысуды қолдану
 	Apply a cut at each detected cut point	Әр анықталған қиық нүктесінде кесу
 	At Unnumbered Markers	Нөмірленбеген белгілерде
+	At Beat Markers	Ырғақ белгілерінде
 	Audio Only	Тек аудио
 	Audio Previews:	Аудио алдын ала қараулары:
 	Audio analysis:	Аудио талдауы:
@@ -4816,6 +4834,7 @@ export.summary	Low	төмен
 	Filter messages	Хабарларды сүзу
 	Idle	Бос
 	Kernel dropped: {count}	Ядро тастады: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Шығыс кері байланыс: {sent} жіберілді, {dropped} тасталды, {offline} құрылғысыз, {errors} қате, {unsupported} қолдау көрсетілмейді
 	Learn Assignments…	Тағайындауды үйрену…
 	Load profile	Профильді жүктеу
 	MIDI Monitor…	MIDI мониторы…
@@ -6425,4 +6444,328 @@ export.summary	Low	төмен
 	Export LUT	LUT экспорттау
 	Export this LUT as a CLF, cube or 3DL file	Бұл LUT-ты CLF, cube немесе 3DL файлы ретінде экспорттау
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1 бойынша жолағы шектелген қызғылт шу, шамамен −21,5 dBFS RMS, 24 биттік WAV файлы ретінде жазылады.
+	Spectrogram	Спектрограмма
+	No audio to show	Көрсетілетін дыбыс жоқ
+	Sequence mix	Секвенция миксі
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	ЖИ
+	Kind	Түрі
+	Object	Нысан
+	Pause	Кідірту
+	Resume	Жалғастыру
+	Skill	Дағды
+	Step	Қадам
+	Apply this edit plan?	Осы өңдеу жоспарын қолдану керек пе?
+	Plan token	Жоспар токені
+	Base revision	Негізгі ревизия
+	Changes	Өзгерістер
+	No changes	Өзгеріс жоқ
+	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D жарықты қосу
+	Add 3D Scene Node	3D сахна түйінін қосу
+	Add Virtual Camera	Виртуалды камераны қосу
+	Scene3d	3D сахна
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титрлер
+	Credits Editor	Титрлер өңдегіші
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 титрлер файлын немесе үлгісін CFA4 Qt өңдегішінің «Титрлер» жұмыс аймағында ашу
+	CFA4 credits file	CFA4 титрлер файлы
+	CFA4 credits template	CFA4 титрлер үлгісі
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic үшін пакет тілі қажет: онсыз дыбыс ағылшынша (en-US) деп белгіленер еді.
+	Required (RFC 5646 tag, e.g. hu-HU)	Міндетті (RFC 5646 тегі, мысалы kk-KZ)
+	As the sound (RFC 5646 tag, e.g. en-US)	Дыбыс сияқты (RFC 5646 тегі, мысалы kk-KZ)
+	Sound language	Дыбыс тілі
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Дыбыс тілін таңдаңыз: онсыз DCP-o-matic дыбысты ағылшынша (en-US) деп белгілейді.
+	Smart Cut cancelled; nothing was written.	Ақылды кесу тоқтатылды; ештеңе жазылмады.
+	The engine did not start the Smart Cut.	Қозғалтқыш ақылды кесуді бастамады.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic күйі
+	Make DCP with DCP-o-matic…	DCP-o-matic арқылы DCP жасау…
+	Make KDM with DCP-o-matic…	DCP-o-matic арқылы KDM жасау…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic тек CFA4 .deb пакетінде қолжетімді.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Қосылған құрылғылар
+	What to do	Не істеу керек
+	Device access	Құрылғыларға қол жеткізу
+	Deck access (udev rule)	Деккерге қол жеткізу (udev ережесі)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4 қазір оқып тұрған құрылғылар. Жұмыс істемейтін құрылғы не болғанын және не істеу керегін көрсетеді.
+	The device list could not be read: {error}	Құрылғылар тізімін оқу мүмкін болмады: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	AJAZZ / MiraBox деккерін root құқығынсыз ашуға мүмкіндік беретін udev ережесі. .deb бумасы оны бұрыннан орнатады; AppImage немесе tarball үшін оны осы жерден орнатыңыз. Plan… нақты файлды көрсетеді.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Ережені осы құрастырымнан орнату мүмкін емес. 71-cfa4-deck-adapters.rules файлын CFA4 мұрағатынан (packaging/linux) хосттағы /etc/udev/rules.d/ қалтасына көшіріңіз, udev қайта жүктеңіз және құрылғыны қайта қосыңыз.
+	{pct} %  Paused	{pct} %  Кідіртілді
+	Batch Shots from Markers…	Маркерлерден кадрларды топтап экспорттау…
+	CLF profile…	CLF профилі…
+	Check CLF profile	CLF профилін тексеру
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF файлын SMPTE ST 2136-10 хабар тарату профильдері бойынша тексеру
+	Broadcast profile	Хабар тарату профилі
+	The profile the file declares	Файлда жарияланған профиль
+	{path}: conforms to {profile}	{path}: {profile} профиліне сәйкес
+	{path}: does not conform to {profile}	{path}: {profile} профиліне сәйкес емес
+	{path}: names no broadcast profile and does not conform	{path}: хабар тарату профилін көрсетпейді және сәйкес емес
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Жылдам дубляж
+	Lower the original voice	Түпнұсқа дауысты бәсеңдету
+	Mute the original voice	Түпнұсқа дауысты өшіру
+	Keep the original voice	Түпнұсқа дауысты қалдыру
+	The transcript's language	Транскрипция тілі
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Аудару үшін аударма моделі керек; ешқайсысы орнатылмаған, сондықтан дубляж транскрипция тілінде қалады
+	Dubbing…	Дубляж жасалуда…
+	Dubbed: {count} sentences ({language})	Дубляждалды: {count} сөйлем ({language})
+	{count} sentences dubbed	{count} сөйлем дубляждалды
+	{count} too long: shorten them with Fit to Clip	{count} тым ұзын: оларды «Клипке сәйкестендіру» арқылы қысқартыңыз
+	Transcribe the clip first: Captions ▸ Make Captions	Алдымен клипті транскрипциялаңыз: Субтитрлер ▸ Субтитрлер жасау
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Пакетте бір оқуға болатын ресурстар картасы бар (ASSETMAP.xml немесе ASSETMAP)
+	The asset map is well-formed and complete	Ресурстар картасы дұрыс құрылған және толық
+	Asset map ids are unique	Ресурстар картасындағы идентификаторлар бірегей
+	Every chunk path is relative and stays inside the package	Әрбір chunk жолы салыстырмалы және пакет ішінде қалады
+	Every chunk file exists and is a regular file	Әрбір chunk файлы бар және қарапайым файл
+	The asset map declares at least one packing list	Ресурстар картасы кемінде бір орау тізімін жариялайды
+	Every packing list and composition playlist in the package folder is in the asset map	Пакет қалтасындағы әрбір орау тізімі мен композиция ойнату тізімі ресурстар картасында бар
+	Every packing list is well-formed and complete	Әрбір орау тізімі дұрыс құрылған және толық
+	Every packing list asset is in the asset map	Орау тізіміндегі әрбір ресурс ресурстар картасында бар
+	Every file has the size its packing list declares	Әрбір файлдың өлшемі оның орау тізімінде жарияланған өлшемге сәйкес
+	Every file has the SHA-1 its packing list declares	Әрбір файлдың SHA-1 мәні оның орау тізімінде жарияланған мәнге сәйкес
+	Every composition playlist is well-formed and complete	Әрбір композиция ойнату тізімі дұрыс құрылған және толық
+	Every composition playlist is in a packing list	Әрбір композиция ойнату тізімі орау тізімінде бар
+	Every reel asset is in a packing list (or the package is a VF)	Әрбір орам ресурсы орау тізімінде бар (немесе пакет VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration IntrinsicDuration ішіне сыяды
+	The assets of a reel have the same duration and edit rate	Орам ресурстарының ұзақтығы мен монтаж жиілігі бірдей
+	Every document is of the profile's standard (SMPTE or Interop)	Әрбір құжат профиль стандартына сәйкес (SMPTE немесе Interop)
+	Track files are valid MXF of the declared kind	Тректер файлдары жарияланған түрдегі жарамды MXF
+	Picture codestreams follow the DCI JPEG 2000 profiles	Кескін код ағындары DCI JPEG 2000 профильдеріне сәйкес
+	Picture size, aspect ratio and frame rate are of a cinema format	Кескін өлшемі, қабырғалар қатынасы және кадр жиілігі кинотеатр пішімінде
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Дыбыс тректерінің файлдары — жарамды арна орналасуы бар 24 биттік 48/96 кГц PCM
+	Loudness and peaks are measured and within the profile	Қаттылық пен шыңдар өлшенген және профиль шегінде
+	Immersive audio track files are valid IAB	Иммерсивті дыбыс тректерінің файлдары жарамды IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Қосалқы деректер тректерінің файлдары (ST 429-14) — орам ресурсының жиілігі мен ұзындығы бар MXF; белгісіз деректер түрлері хабарланады, бірақ қате саналмайды
+	Subtitle and caption documents and their fonts are valid	Субтитр және жазу құжаттары мен олардың қаріптері жарамды
+	The content title follows the ISDCF naming convention	Мазмұн атауы ISDCF атау келісіміне сәйкес
+	Signatures of CPL and PKL verify	CPL және PKL қолтаңбалары расталады
+	The signer certificate chain is valid	Қол қоюшының сертификаттар тізбегі жарамды
+	Composition markers are present and in range	Композиция маркерлері бар және ауқымда
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Кескін өлшемі, кадр жиілігі және 2D/3D — RDD 52 1-кестесіндегі пішімдердің бірі (Full контейнерсіз)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Әрбір кескін кадрында TLM маркері бар (RDD 52, 10.2-бөлім)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Дыбыс тректерінің файлдары 48 кГц жиілігімен дискреттелген (RDD 52, 10.3-бөлім)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композиция RDD 52 стандартының 8.1–8.5 және 8.7 бөлімдеріне сәйкес (аннотация, уақытталған мәтіннің кіру нүктесі, хэштер, маркерлер, қолтаңба)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Орау тізімі RDD 52 стандартының 9-бөліміне сәйкес (аннотация, қолтаңба)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Композицияның кез келген трек файлы шифрланса, барлығы шифрланады (RDD 52, 10.1-бөлім)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композицияда CompositionMetadataAsset бар (RDD 52, 8.6.1-бөлім)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Шифрланған трек файлдарында HMAC-SHA1 тұтастық коды бар (RDD 52, 10.1-бөлім)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Композицияда MainCaption немесе ClosedSubtitle жоқ; субтитр және жабық жазу тректері әр орамда бірдей (RDD 52, 8.3-бөлім)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Уақытталған мәтін RDD 52 стандартының 7.2 және 10.4 бөлімдеріне, ал жабық жазулар үшін ISDCF Doc 9 құжатына сәйкес (тіл, басталу уақыты, көрсету ұзақтығы, кескіндерсіз, баяу өшусіз және қабаттасусыз)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Дыбыс тректерінің файлдарында Channel Configuration 4 бар, MCA белгілерінде дыбыс өрісі топтарының тобы жоқ, 9, 10 және 16 арналарда белгі жоқ және әр орамда орналасу бірдей (RDD 52, 10.3-бөлім)
+	Reference engine messages outside the catalogue rules	Каталог ережелерінен тыс анықтамалық қозғалтқыш хабарлары
+	Quick Scan	Жылдам сканерлеу
+	Full Integrity	Толық тұтастық
+	SMPTE Cinema	SMPTE кинотеатры
+	Interop Cinema	Interop кинотеатры
+	Subtitle & Accessibility	Субтитрлер және қолжетімділік
+	Audio Quality	Дыбыс сапасы
+	Delivery Preflight	Тапсырар алдындағы тексеру
+	The details of a finding are shown in English.	Тұжырымның егжей-тегжейі ағылшын тілінде көрсетіледі.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Әрбір Language мәні дұрыс құрылған тіл тегі болып табылады (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter түзету
+	Light Wrap	Жарық орамы
+	Wrap Width	Орам ені
+	Wrap Intensity	Орам қарқындылығы
+	Encrypt for players (CENC)	Ойнатқыштар үшін шифрлау (CENC)
+	Key file (created if missing)	Кілт файлы (жоқ болса, жасалады)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Кілт файлы бар кез келген адам бейнені ойната алады; оны қауіпсіз сақтаңыз. Лицензия сервері жоқ, DRM жоқ.
+	Choose a key file.	Кілт файлын таңдаңыз.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Драйверлерді зерттеу каталогы
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Бұл зерттеу тізімі, қолдау тізімі емес. CFA4 ешқандай драйвер орнатпайды: жүйеңіз қазірдің өзінде пайдаланып отырған драйверді сақтаңыз.
+	The driver catalog could not be read.	Драйверлер каталогын оқу мүмкін болмады.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 мәнін көрсетеді және жарамды MainSoundConfiguration береді (RDD 52, 8.6-бөлім, ST 429-16)
+	Cloner…	Клондаушы…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ТРАНСКРИПЦИЯ
+	GENERATING	ГЕНЕРАЦИЯ
+	ERROR	ҚАТЕ
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset кескін трек файлының сақталған және белсенді аймағын және дәл бір MCASubDescriptors элементін береді (RDD 52, 8.6-бөлім, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Нұсқалар
+	Hook	Ілмек
+	Call to action	Әрекетке шақыру
+	Narrator	Диктор
+	Add Variant	Нұсқа қосу
+	Remove Variant	Нұсқаны өшіру
+	Queue for export	Экспорт кезегіне қою
+	Make Variants	Нұсқаларды жасау
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Әр жол осы клиптен жеке тізбекке айналады: медиа ортақ, тек айырмашылықтар жаңа
+	The quick clip's sound	Жылдам клиптің дыбысы
+	Same aspect	Бірдей арақатынас
+	Making variants…	Нұсқалар жасалуда…
+	{count} variants made	{count} нұсқа жасалды
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Кемінде бір жолды толтырыңыз: ілмек, әрекетке шақыру, диктор, тіл немесе арақатынас
+	Quick Clip Variants	Жылдам клип нұсқалары
+	UI Font Size	Интерфейс қаріп өлшемі
+	Not recommended on this machine.	Бұл компьютерде ұсынылмайды.
+	Preparation needed.	Дайындық қажет.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare модулі жүктелген, бірақ карталар арасындағы көшіру тексерілмеген: нұсқаулықтағы көшіру сынағын іске қосыңыз.
+	Cannot be determined: some data cannot be read.	Анықтау мүмкін емес: кейбір деректер оқылмайды.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Екі карта екі бөлек процессорда, сондықтан тікелей көшіру жүйелік жад арқылы өтуден баяу болуы мүмкін. Компьютерді өшіріп, екі картаны да бір процессордың слоттарына ауыстырыңыз.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Екі карта да чипсеттің артында, онда көшірмелер қатесіз жоғалуы мүмкін. Кемінде бір картаны процессорға қосылған слотқа салыңыз.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Жад терезесі (BAR1) кішкентай, сондықтан тек шағын буферлерді бөлісуге болады. BIOS-та Above 4G Decoding мен Resizable BAR-ды қосыңыз немесе нұсқаулықты қараңыз.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot қосулы, сондықтан жергілікті құрастырылған модуль өз кілтіңізбен қол қойғанда ғана жүктеледі.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU мекенжайларды түрлендіріп тұр: нұсқаулыққа iommu=pt ядро параметрі керек.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	NVIDIA драйверінің бұл тармағына қолдау жоқ (қолдау бар: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare модулі жүктелмеген.
+	Processor of each card	Әр картаның процессоры
+	Slot wiring	Слоттың қосылуы
+	Memory window (BAR1)	Жад терезесі (BAR1)
+	NVIDIA driver version	NVIDIA драйверінің нұсқасы
+	VRAMShare module	VRAMShare модулі
+	Not readable: {items}	Оқылмайды: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ештеңе істеудің қажеті жоқ: деректер карталар арасында жүйелік жад арқылы өтеді.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4-тің бірде-бір функциясы әзірге VRAMShare-ді пайдаланбайды. Орнату тек өз бағдарламаларыңызға көмектеседі (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Карталарыңыз CUDA P2P-ні қолдаса (nvidia-smi topo -p2p r арқылы тексеріңіз), VRAMShare орнына соны пайдаланыңыз.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Ескерту: VRAMShare тәжірибелік. Ол NVIDIA ядро модулін қайта құрастырылғанымен ауыстырады. Ауыстыру кезінде графикалық сеанс тоқтайды, драйвер не ядро қатесі компьютерді тоқтатып, деректердің жоғалуына әкелуі мүмкін, ал карталар жұбыңызға қолдау кепілдендірілмейді.
+	Setup guide of the VRAMShare project ({version})	VRAMShare жобасының орнату нұсқаулығы ({version})
+	Memory sharing between graphics cards (VRAMShare)	Видеокарталар арасында жадты бөлісу (VRAMShare)
+	Apply Anyway	Бәрібір қолдану
+	Correct clock drift (changes clip speed)	Сағат ауытқуын түзету (клип жылдамдығын өзгертеді)
+	{name}: offset {seconds} s, reliable match	{name}: ығысу {seconds} с, сенімді сәйкестік
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: ығысу {seconds} с, сенімсіз сәйкестік. Тексеріңіз немесе маркерлерді не In нүктелерін пайдаланыңыз.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: сағат ауытқуы {ppm} ppm, {minutes} мин ішінде {ms} мс
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ауытқу тұрақты емес (шамамен {times} с), сондықтан автоматты түрде түзетілмейді
+	Analyzing audio…	Дыбыс талдануда…
+	Insert the selected words at the playhead	Таңдалған сөздерді ойнату басына кірістіру
+	Overwrite with the selected words at the playhead	Ойнату басында таңдалған сөздермен үстінен жазу
+	Show Source Transcript (Shift+Z)	Дереккөз транскриптін көрсету (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ішкі клип толық кірістіріледі. Сөздерді таңдау үшін негізгі клипті ашыңыз.
+	Transcribe clip	Клипті транскрипциялау
+	Open a clip in the Source monitor to see its transcript.	Транскриптін көру үшін клипті дереккөз мониторында ашыңыз.
+	Copy Keyframes	Кілттік кадрларды көшіру
+	Paste Keyframes	Кілттік кадрларды қою
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортталды: {imported}, өткізілді: {skipped} (бұрыннан бар), қабылданбады: {failed}
+	Changed by hand	Қолмен өзгертілген
+	Back to Template Value	Үлгі мәніне қайтару
+	Changed by hand: {count}	Қолмен өзгертілген: {count}
+	Update From Template	Үлгіден жаңарту
+	Hand-changed values kept: {count}	Сақталған қолмен өзгертілген мәндер: {count}
+	Reset to Template Value	Үлгі мәніне ысыру
+	Apply New Version	Жаңа нұсқаны қолдану
+	Track Plane	Жазықтықты бақылау
+	Track plane backward and apply	Жазықтықты артқа бақылап, қолдану
+	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
+	Tracking {done}/{total}	Бақылау {done}/{total}
+	Plane applied	Жазықтық қолданылды
+	External source: {summary}	Сыртқы дереккөз: {summary}
+	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
+	{provider}, revision {revision}	{provider}, нұсқа {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Сөзбе-сөз
+	Pop	Қалқып шығу
+	No reveal	Ашусыз
+	Yellow badge	Сары белгі
+	White bubble	Ақ көпіршік
+	Outlined text	Контурлы мәтін
+	In the center	Ортасында
+	Near the top	Жоғарғы жаққа жақын
+	Near the bottom	Төменгі жаққа жақын
+	Reveals and Stickers	Ашулар мен стикерлер
+	Start on the beat	Ырғақпен бастау
+	Reveal Texts	Мәтіндерді ашу
+	Sticker text, e.g. NEW!	Стикер мәтіні, мыс. ЖАҢА!
+	Add Sticker	Стикер қосу
+	{count} texts revealed	{count} мәтін ашылды
+	Quick Clip Reveal	Жылдам клип ашуы
+	Quick Clip Sticker	Жылдам клип стикері
+	Render previews automatically when idle	Бос тұрғанда алдын ала қарауды автоматты түрде рендерлеу
+	Idle time before automatic rendering	Автоматты рендерлеуге дейінгі бос тұру уақыты
+	Disk limit for automatic previews	Автоматты алдын ала қарауға арналған диск шегі
+	live data	тікелей деректер
+	Data Source…	Дерек көзі…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Таңдалған графикалық cue қасиеттерін CSV немесе JSON файлынан толтыру
+	Data row	Дерек жолы
+	Data files (*.csv *.json)	Дерек файлдары (*.csv *.json)
+	Data Source	Дерек көзі
+	A change of the file also changes the picture on air	Файлдың өзгеруі эфирдегі кескінді де өзгертеді
+	Data file	Дерек файлы
+	Only a graphic made from a template can take data.	Деректерді тек үлгіден жасалған графика қабылдай алады.
+	Bind Graphic Data	Графикаға дерек байланыстыру
+	Read Graphic Data	График деректерін оқу
+	Review Notes	Тексеру жазбалары
+	Add Review Note	Тексеру жазбасын қосу
+	List Review Notes	Тексеру жазбаларының тізімі
+	Remove Review Note	Тексеру жазбасын жою
+	Write a note for this range…	Осы аралыққа жазба жазыңыз…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Тексеру жазбалары жоқ. Жазба кіру/шығу аралығына немесе ойнату басындағы кадрға қатысты болады.
+	Review notes are not saved with the project.	Тексеру жазбалары жобамен бірге сақталмайды.
+	{note} (changed since the note was made)	{note} (жазба жасалғаннан кейін өзгерген)

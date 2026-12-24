@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .clip_dialogs import ClipDialog, _num
+from ..design import content_panels as CP
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -212,12 +213,12 @@ class MenuDialog(ClipDialog):
 
         def show() -> None:
             c = QColor(_str(self.params.get(key)))
-            c = c if c.isValid() else QColor("#000000")
-            b.setStyleSheet(f"background: {c.name()}; border: 1px solid #888;")
+            c = c if c.isValid() else QColor(CP.BLACK)
+            b.setStyleSheet(f"background: {c.name()}; border: 1px solid {CP.GREY_SWATCH_FALLBACK};")
             hex_label.setText(c.name())
 
         def pick() -> None:
-            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or "#000000"), self, tr(label))
+            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
             if c.isValid():
                 self.params[key] = c.name()
                 show()
@@ -518,7 +519,7 @@ class MenuDialog(ClipDialog):
     def _automate(self) -> None:
         self._label(fmt("To {name}", name=_str(self.info.get("sequence"))))
         self.radio_row("ordering", N_("Ordering:"), [("sort", N_("Sort Order")), ("selection", N_("Selection Order"))])
-        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers"))])
+        self.radio_row("placement", N_("Placement:"), [("sequentially", N_("Sequentially")), ("unnumberedMarkers", N_("At Unnumbered Markers")), ("beatMarkers", N_("At Beat Markers"))])
         self.radio_row("method", N_("Method:"), [("insert", N_("Insert Edit")), ("overwrite", N_("Overwrite Edit"))])
         self.number("overlapFrames", N_("Clip Overlap:"), 0, 600, " " + tr("frames"), 0)
         self.number("stillFrames", N_("Frames per Still:"), 1, 100_000, " " + tr("frames"), 0)

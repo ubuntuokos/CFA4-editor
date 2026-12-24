@@ -359,6 +359,77 @@ fn removing_a_3d_clip_removes_its_timeline_clips_and_undo_restores_them() {
     let _ = std::fs::remove_dir_all(&d);
 }
 
+#[test]
+fn t01_save_reopen_keeps_cameras_and_unknown_fields() {
+    let d = temp_dir("g2-rt");
+    let mut s = Session::default();
+    let cam = s.execute("scene3d.addCamera", json!({"name": "Hero"})).unwrap();
+    let uuid = cam["uuid"].as_str().unwrap().to_string();
+    let path = d.join("g2.fcproj").to_string_lossy().to_string();
+    s.execute("file.saveAs", json!({"path": path})).unwrap();
+    let mut t = Session::default();
+    t.execute("file.open", json!({"path": path})).unwrap();
+    assert_eq!(t.project.scene3d.cameras[0].uuid, uuid);
+    assert_eq!(t.project.scene3d.cameras[0].name, "Hero");
+    let plain = d.join("plain.fcproj").to_string_lossy().to_string();
+    let mut empty = Session::default();
+    empty.execute("file.saveAs", json!({"path": plain})).unwrap();
+    let v: Value = serde_json::from_slice(&std::fs::read(d.join("plain.fcproj")).unwrap()).unwrap();
+    assert!(v["project"].get("scene3d").is_none(), "P-A1");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn t02_camera_looks_down_minus_z_and_rejects_hostile_values() {
+    let mut s = Session::default();
+    let cam = s.execute("scene3d.addCamera", json!({"name": "Cam"})).unwrap();
+    let uuid = cam["uuid"].as_str().unwrap();
+    let c = s.project.scene3d.camera_by_uuid(uuid).unwrap();
+    let f = cfa4_project::scene3d::Scene3d::camera_forward(c);
+    assert!((f[2] + 1.0).abs() < 1e-12, "{f:?}");
+    assert!(s.execute("scene3d.setCamera", json!({"uuid": uuid, "near": 0.0})).is_err());
+    assert!(s.execute("scene3d.setCamera", json!({"uuid": uuid, "far": 0.01, "near": 0.1})).is_err());
+    s.execute("scene3d.setCamera", json!({"uuid": uuid, "focalLengthMm": 35.0, "sensorWidthMm": 36.0})).unwrap();
+}
+
+#[test]
+fn t03_evaluate_same_tick_forward_and_back() {
+    let mut s = Session::default();
+    let cam = s.execute("scene3d.addCamera", json!({})).unwrap();
+    let uuid = cam["uuid"].as_str().unwrap().to_string();
+    let track = s.execute("scene3d.addTrack", json!({"target": uuid, "property": "transform.translation"})).unwrap();
+    let tid = track["uuid"].as_str().unwrap();
+    let sec = cfa4_time::TICKS_PER_SECOND;
+    s.execute("scene3d.setKeyframe", json!({"track": tid, "time": 0, "value": [0.0, 0.0, 0.0]})).unwrap();
+    s.execute("scene3d.setKeyframe", json!({"track": tid, "time": sec, "value": [8.0, 0.0, 0.0]})).unwrap();
+    let mid = sec / 2;
+    let a = s.execute("scene3d.evaluate", json!({"time": mid})).unwrap();
+    let _ = s.execute("scene3d.evaluate", json!({"time": sec})).unwrap();
+    let b = s.execute("scene3d.evaluate", json!({"time": mid})).unwrap();
+    assert_eq!(a["evaluated"], b["evaluated"]);
+    let x = a["evaluated"]["cameras"][0]["transform"]["translation"][0].as_f64().unwrap();
+    assert!((x - 4.0).abs() < 1e-9, "{x}");
+}
+
+#[test]
+fn t04_undo_redo_and_stale_revision() {
+    let mut s = Session::default();
+    let cam = s.execute("scene3d.addCamera", json!({"name": "A"})).unwrap();
+    let rev = cam["revision"].as_u64().unwrap();
+    assert!(rev >= 1);
+    let uuid = cam["uuid"].as_str().unwrap().to_string();
+    assert!(s.execute("scene3d.setCamera", json!({"uuid": uuid, "focalLengthMm": 24.0, "revision": 0})).is_err());
+    s.execute("scene3d.setCamera", json!({"uuid": uuid, "focalLengthMm": 24.0, "revision": rev})).unwrap();
+    assert_eq!(s.project.scene3d.cameras[0].focal_length_mm, 24.0);
+    assert!(s.undo().is_some());
+    assert_eq!(s.project.scene3d.cameras[0].focal_length_mm, 50.0);
+    assert!(s.redo().is_some());
+    assert_eq!(s.project.scene3d.cameras[0].focal_length_mm, 24.0);
+    assert!(s.undo().is_some());
+    assert!(s.undo().is_some());
+    assert!(s.project.scene3d.cameras.is_empty());
+}
+
 // ---- N-5: the built-in software 3D preview ----
 
 const BIG_OBJ: &str = "o tri\nv -1 -1 -3\nv 1 -1 -3\nv 0 1 -3\nf 1 2 3\n";

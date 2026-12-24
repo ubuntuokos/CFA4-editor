@@ -21,7 +21,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 MODES = (("gop-boundary", N_("At GOP boundaries (no re-encoding)")), ("frame-accurate", N_("Frame accurate (re-encode the boundaries)")))
 SOURCES = (("marked", N_("Marked range")), ("segments", N_("Segments (range markers)")))
@@ -127,6 +128,12 @@ class SmartCutDialog(QDialog):
         super().__init__(parent)
         self.setObjectName("source.smartCut")
         self.setWindowTitle(tr("Smart Cut Source"))
+        self._job: int | None = None
+        self._done: Callable[[Any], None] = lambda _result: None
+        self._failed: Callable[[str], None] = self._fail
+        self._timer = QTimer(self)
+        self._timer.setInterval(200)
+        self._timer.timeout.connect(self._poll)
         self.engine = engine
         self.item = item
         self.said = said
@@ -206,17 +213,17 @@ class SmartCutDialog(QDialog):
         lay.addWidget(self.summary)
         self.error = QLabel("", self)
         self.error.setObjectName("source.smartCut.error")
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)
         row = QHBoxLayout()
         row.addStretch(1)
-        cancel = QPushButton(tr("Cancel"), self)
-        cancel.setObjectName("source.smartCut.cancel")
-        cancel.setAutoDefault(False)
-        cancel.clicked.connect(self.reject)
-        row.addWidget(cancel)
+        self.cancel_button = QPushButton(tr("Cancel"), self)
+        self.cancel_button.setObjectName("source.smartCut.cancel")
+        self.cancel_button.setAutoDefault(False)
+        self.cancel_button.clicked.connect(self.reject)
+        row.addWidget(self.cancel_button)
         self.run = QPushButton(tr("Export"), self)
         self.run.setObjectName("source.smartCut.run")
         self.run.setDefault(True)
@@ -433,4 +440,57 @@ class SmartCutDialog(QDialog):
             self.summary.setText("")
             self._fail(message)
 
-        self.engine.execute("segments.export" if segments else "export.start", params, on_reply=lambda r, _b: done(r), on_error=failed)
+        if segments:
+            self.engine.execute("segments.export", params, on_reply=lambda r, _b: done(r), on_error=failed)
+            return
+
+        # one range: a background job, so Cancel works while it runs (K8)
+        def started(result: Any, _blob: bytes | None) -> None:
+            job = result.get("job") if isinstance(result, dict) else None
+            if not isinstance(job, int) or isinstance(job, bool):
+                failed(tr("The engine did not start the Smart Cut."))
+                return
+            self._job = job
+            self._done = done
+            self._failed = failed
+            self._timer.start()
+
+        params["background"] = True
+        self.engine.execute("export.start", params, on_reply=started, on_error=failed)
+
+    def reject(self) -> None:
+        """Closing the window while a cut runs cancels it: nothing is written (K8)."""
+        if self._job is not None:
+            self.engine.execute("export.cancel", {"job": self._job}, on_error=self._fail)
+            self.summary.setText(tr("Cancelling…"))
+            self.cancel_button.setEnabled(False)
+            return
+        super().reject()
+
+    def _poll(self) -> None:
+        job = self._job
+        if job is None:
+            self._timer.stop()
+            return
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            if self._job != job:
+                return
+            row = next((j for j in result if isinstance(j, dict) and j.get("id") == job), None) if isinstance(result, list) else None
+            if row is None or row.get("finished") is not True:
+                return
+            self._timer.stop()
+            self._job = None
+            outcome = row.get("result")
+            if isinstance(outcome, dict) and "error" in outcome:
+                if row.get("status") == "cancelled":
+                    self.summary.setText("")
+                    self.said(tr("Smart Cut cancelled; nothing was written."))
+                    super(SmartCutDialog, self).reject()
+                else:
+                    self._failed(str(outcome["error"]))
+                return
+            outcome = outcome if isinstance(outcome, dict) else {}
+            self._done({"output": outcome.get("path"), "report": {"samples": outcome.get("frames")}})
+
+        self.engine.execute("jobs.list", {}, on_reply=got, on_error=self._fail)

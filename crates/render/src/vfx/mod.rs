@@ -14,6 +14,8 @@
 pub(crate) mod adaptive_sharpen;
 mod auto;
 mod blur;
+pub mod brown_conrady;
+mod catcher;
 mod color;
 pub(crate) mod color_looks;
 mod denoise;
@@ -45,7 +47,9 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
+pub use temporal::{
+    FaceFinder, StabilizerPath, analysis_progress, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path,
+};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {
@@ -212,7 +216,7 @@ impl FxEnv for ItemEnv<'_> {
             match &self.project.item(id)?.kind {
                 cfa4_project::ItemKind::Media(m) => {
                     let ident = m.identity?;
-                    for v in [ident.size, ident.fingerprint, m.proxy.is_some() as u64] {
+                    for v in [ident.size, ident.fingerprint, m.current_proxy().is_some() as u64] {
                         h = mix(h, v);
                     }
                     // frame-rate and other overrides change which frames the analysis sees
@@ -530,6 +534,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "channel_blur" => blur::channel_blur(img, e, cx),
         "background_blur" => blur::background(img, e, cx),
         "background_replace" => blur::background_replace(img, e, cx),
+        "light_wrap" => blur::light_wrap(img, e, cx),
         "compound_blur" => blur::compound(img, e, cx),
         "focus_blur" => blur::focus(img, e, cx),
         "rack_focus" => blur::rack_focus(img, e, cx),
@@ -555,6 +560,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "rounded_crop" => distort::rounded_crop(img, e, cx),
         "mosaic" | "mosaic_legacy" => distort::mosaic(img, e, cx),
         "pixelate" => pixelate::pixelate(img, e, cx),
+        "catcher" => catcher::catcher(img, e, cx),
         "twirl_legacy" => alias(img, "twirl"),
         // Lights & Glows
         "echo_glow" => lights::echo_glow(img, e, cx),

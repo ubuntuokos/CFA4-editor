@@ -61,6 +61,11 @@ fn source_loss_then_recover_or_quarantine() {
     s.quarantine().unwrap();
     assert_eq!(s.state(), State::Quarantined);
     assert!(s.recovered().is_err());
+    s.release().unwrap();
+    assert_eq!(s.state(), State::Recoverable);
+    assert_eq!(s.log().last().unwrap().1, Event::MediaReleased);
+    assert!(s.release().is_err(), "only a quarantined recording can be released");
+    s.quarantine().unwrap();
 
     let mut s = Session::new(TestSource::default());
     s.start(&job()).unwrap();

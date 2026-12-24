@@ -17,7 +17,7 @@ display = ["wgpu", "cpu-compositor"]
 codec_decode = ["nvdec", "vaapi", "software", "ffmpeg-amf", "vvdec", "ffmpeg", "gstreamer", "gstreamer-vulkan-video"]
 codec_encode = ["nvenc", "vaapi", "software", "ffmpeg", "ffmpeg-libvvenc", "gstreamer-va"]
 ai = ["openvino-npu", "burn-cuda", "burn-rocm", "migraphx", "pytorch-rocm", "burn-vulkan", "candle-cpu"]
-compute = ["wgpu-compute", "cpu"]
+compute = ["wgpu-compute", "ktx2", "cpu"]
 
 # Whisper shares video memory with the compositor and the decoder on an 8 GB card: it goes to the
 # GPU only when this much is free, otherwise to the next route.
@@ -38,6 +38,16 @@ order = ["ffmpeg"]
 [compute.task."video.decode.vvc"]
 order = ["vvdec", "ffmpeg"]
 
-# VVenC through FFmpeg's libvvenc (cfa4-restricted-extras); the encoder is not wired yet (VVC-03).
+# VVenC through FFmpeg's libvvenc (cfa4-restricted-extras): the H.266 export (VVC-03). A table that
+# leaves ffmpeg-libvvenc out of this order switches the export off.
 [compute.task."video.encode.vvc"]
 order = ["ffmpeg-libvvenc"]
+
+# Texture Compression Fabric (docs/plans/CFA4-TECH-INTEL-TSNC-001.md, P3b-4b): the conventional KTX2
+# path runs in the confined `ktx` worker on the CPU. The `ktx2` route takes only these two tasks;
+# a table that leaves it out of these orders switches texture compression off.
+[compute.task."texture.encode.ktx2"]
+order = ["ktx2"]
+
+[compute.task."texture.decode.ktx2"]
+order = ["ktx2"]

@@ -33,9 +33,11 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 # (command id, label) of the four audio types, egui's order
 TYPES = (("dialogue", N_("Dialogue")), ("music", N_("Music")), ("sfx", N_("SFX")), ("ambience", N_("Ambience")))
@@ -83,9 +85,9 @@ BUILTIN_NAMES = (
     N_("Stone Church"),
     N_("Open Air"),
 )
-SWITCH_OFF = QColor(0x55, 0x55, 0x55)
-TRACK = QColor(0x6E, 0x6E, 0x6E)
-KNOB = QColor(0xB0, 0xB0, 0xB0)
+SWITCH_OFF = QColor(CP.SOUND_SWITCH_OFF)
+TRACK = QColor(CP.SOUND_TRACK)
+KNOB = QColor(CP.SOUND_KNOB)
 
 
 def snake(part: str) -> str:
@@ -173,7 +175,7 @@ class Switch(QWidget):
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(t.c("accent") if self.isEnabled() else SWITCH_OFF)
             p.drawRoundedRect(r, rad, rad)
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawEllipse(QPointF(r.right() - rad, r.center().y()), rad - 3, rad - 3)
         else:
             p.setPen(QPen(SWITCH_OFF if self.isEnabled() else t.c("separator"), 1.5))
@@ -321,7 +323,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(7, mid - 5), QPointF(13, mid), QPointF(7, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -360,7 +362,7 @@ class TypeButton(QPushButton):
             p.drawRoundedRect(r, 4, 4)
             paint_type(p, QRectF(15, self.height() / 2 - 11, 22, 22), self.kind, t.c("text"))
             font = QFont(self.font())
-            font.setPixelSize(13)
+            font.setPixelSize(scale.font_px(13))
             font.setWeight(QFont.Weight.DemiBold)
             p.setFont(font)
             p.setPen(t.c("text"))
@@ -662,7 +664,7 @@ class EssentialSoundPanel(QWidget):
         body = self.edit
         title = QLabel(tr("Multiple Clips Selected") if len(self.clips) > 1 else str(self.clips[0].get("name") or ""), body)
         title.setObjectName("essentialSound.title")
-        title.setStyleSheet("font-size: 14px; font-weight: 600;")
+        title.setStyleSheet(f"font-size: {scale.font_px(14)}px; font-weight: 600;")
         lay.addWidget(title)
         lay.addSpacing(6)
         kind = self.kind()

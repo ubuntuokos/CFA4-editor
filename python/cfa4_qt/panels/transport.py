@@ -8,15 +8,16 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QResizeEvent, QShowEvent
 from PySide6.QtWidgets import QMenu, QToolButton, QWidget
 
 from ..i18n import N_, tr
+from ..design import content_panels as CP
 
 BUTTON = 28  # egui's TRANSPORT_BUTTON
 ICON = 18
-ICON_COLOR = QColor(0xC8, 0xC8, 0xC8)
-ACCENT = QColor(0x40, 0x96, 0xF3)
+ICON_COLOR = QColor(CP.TRANSPORT_ICON)
+ACCENT = QColor(CP.TRANSPORT_ACCENT)
 
 
 @dataclass(frozen=True)
@@ -69,9 +70,9 @@ def _icon_path(name: str) -> tuple[QPainterPath, QPainterPath]:
             target.addPolygon(q)
             target.closeSubpath()
         else:
-            target.moveTo(q[0])
-            for p in list(q)[1:]:
-                target.lineTo(p)
+            target.moveTo(QPointF(*pts[0]))
+            for x, y in pts[1:]:
+                target.lineTo(QPointF(x, y))
 
     def bracket(x: float, right: bool) -> None:
         d = -4.0 if right else 4.0
@@ -220,7 +221,7 @@ class TransportBar(QWidget):
         self.more.setMenu(self.more_menu)
         self.editor = QToolButton(self)
         self.editor.setObjectName(f"{prefix}.transport.editor")
-        self.editor.setIcon(transport_icon("plus", QColor(0x8C, 0x8C, 0x8C)))
+        self.editor.setIcon(transport_icon("plus", QColor(CP.DIM_GREY)))
         self.editor.setToolTip(tr("Button Editor"))
         self.editor.setFixedSize(22, 22)
         self.editor.setAutoRaise(True)
@@ -236,7 +237,7 @@ class TransportBar(QWidget):
             self.icons[key] = (icon, color)
             self.buttons[key].setIcon(transport_icon(icon, color or icon_color(self)))
 
-    def changeEvent(self, e) -> None:
+    def changeEvent(self, e: QEvent) -> None:
         super().changeEvent(e)
         if e.type() == QEvent.Type.PaletteChange and hasattr(self, "editor"):
             for d in self.defs:
@@ -268,11 +269,11 @@ class TransportBar(QWidget):
 
         reset.triggered.connect(lambda: self.set_hidden(list(DEFAULT_HIDDEN)))
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         self._layout()
 
-    def showEvent(self, e) -> None:
+    def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
         self._layout()
 

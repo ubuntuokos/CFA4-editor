@@ -70,6 +70,7 @@ fn every_rule_has_an_invalid_sample_or_a_unit_test() {
         ViolationCode::MipPolicy,
         ViolationCode::MissingFallback,
         ViolationCode::UnknownChannel,
+        ViolationCode::Inconsistent,
     ] {
         assert!(names.iter().any(|n| n.starts_with(code.as_str())), "no invalid sample for {}", code.as_str());
     }
@@ -95,8 +96,8 @@ fn migration_refuses_future_missing_and_zero_versions() {
     for v in [serde_json::json!({}), serde_json::json!({"schema_version": 0}), serde_json::json!({"schema_version": "1"}), serde_json::json!(5)] {
         assert!(matches!(migrate_to_current(v), Err(Error::MissingVersion)));
     }
-    assert!(matches!(migrate_to_current(serde_json::json!({"schema_version": 99})), Err(Error::UnsupportedVersion { found: 99, supported: 1 })));
-    assert!(migrate_to_current(serde_json::json!({"schema_version": 1})).is_ok());
+    assert!(matches!(migrate_to_current(serde_json::json!({"schema_version": 99})), Err(Error::UnsupportedVersion { found: 99, supported: 2 })));
+    assert!(migrate_to_current(serde_json::json!({"schema_version": 2})).is_ok());
 }
 
 #[test]
@@ -153,7 +154,7 @@ proptest! {
 #[test]
 fn the_json_schema_names_exactly_the_manifest_fields_and_enums() {
     let schema: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("schema/texture-manifest-1.schema.json")).expect("schema"))
+        serde_json::from_slice(&std::fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("schema/texture-manifest-2.schema.json")).expect("schema"))
             .expect("json");
     let sample: serde_json::Value = serde_json::from_str(&valid().to_json().expect("json")).expect("json");
     let props = schema["properties"].as_object().expect("properties");
@@ -165,6 +166,12 @@ fn the_json_schema_names_exactly_the_manifest_fields_and_enums() {
         assert!(sample.get(key.as_str().expect("str")).is_some(), "sample lacks required {key}");
     }
     assert_eq!(schema["properties"]["schema_version"]["const"], SCHEMA_VERSION);
+    let tprops = schema["properties"]["textures"]["items"]["properties"].as_object().expect("textures properties");
+    for t in sample["textures"].as_array().expect("textures") {
+        for key in t.as_object().expect("texture").keys() {
+            assert!(tprops.contains_key(key), "schema lacks textures/{key}");
+        }
+    }
     // Enum spellings: the schema and serde agree (a sample value of each is accepted by serde above;
     // here the schema's lists are compared with the Rust names).
     let enums = |p: &serde_json::Value| -> Vec<String> { p["enum"].as_array().expect("enum").iter().map(|v| v.as_str().expect("s").to_string()).collect() };
@@ -179,4 +186,66 @@ fn the_json_schema_names_exactly_the_manifest_fields_and_enums() {
         serde_json::from_value::<FallbackFormat>(serde_json::Value::String(s.clone())).expect("fallback spelled like serde");
     }
     assert_eq!(fb.len(), 10);
+}
+
+#[test]
+fn a_version_1_manifest_is_migrated_to_one_whole_set_payload() {
+    let v1 = std::fs::read(dir("v1").join("conventional-ktx2.json")).expect("v1 sample");
+    let m = Manifest::from_json(&v1).expect("migrated");
+    assert_eq!(m.schema_version, 2);
+    assert_eq!(m.textures.len(), 1);
+    assert!(m.textures[0].covers_all_sources && m.textures[0].source_index.is_none());
+    assert_eq!((m.textures[0].payload_uri.as_str(), m.textures[0].payload_hash.as_str()), (m.payload_uri.as_str(), m.payload_hash.as_str()));
+    // Written again it is a version 2 manifest that parses without migration.
+    let json = m.to_json().expect("write");
+    assert!(json.contains("\"schema_version\": 2"));
+    assert_eq!(Manifest::from_json(json.as_bytes()).expect("reparse"), m);
+    // A version 1 manifest without payload fields is refused by the strict parse, not guessed.
+    let bad = br#"{"schema_version":1}"#;
+    assert!(Manifest::from_json(bad).is_err());
+}
+
+#[test]
+fn a_conventional_manifest_may_carry_one_payload_per_source() {
+    let bytes = std::fs::read(dir("valid").join("conventional-per-texture.json")).expect("sample");
+    let m = Manifest::from_json(&bytes).expect("valid");
+    assert_eq!(m.textures.len(), 3);
+    assert!(m.textures.iter().enumerate().all(|(i, t)| t.source_index == u32::try_from(i).ok() && !t.covers_all_sources));
+}
+
+#[test]
+fn texture_rules_are_checked_on_the_struct() {
+    let mut m = Manifest::from_json(&std::fs::read(dir("valid").join("conventional-per-texture.json")).expect("sample")).expect("valid");
+    let first = m.textures[0].clone();
+    // both selectors set, neither set
+    m.textures[0].covers_all_sources = true;
+    assert!(m.validate().expect_err("both").has(ViolationCode::Inconsistent));
+    m.textures[0] = first.clone();
+    m.textures[0].source_index = None;
+    assert!(m.validate().expect_err("none").has(ViolationCode::Inconsistent));
+    // whole-set payload mixed with per-source ones
+    m.textures[0] = TexturePayload { source_index: None, covers_all_sources: true, ..first.clone() };
+    assert!(m.validate().expect_err("mixed").has(ViolationCode::Inconsistent));
+    // a source with no payload
+    m.textures[0] = first.clone();
+    m.textures.truncate(2);
+    assert!(m.validate().expect_err("uncovered").has(ViolationCode::Inconsistent));
+    // the mirror must follow the first entry
+    m.textures = vec![first.clone()];
+    m.payload_hash = "e".repeat(64);
+    assert!(m.validate().expect_err("mirror").has(ViolationCode::Inconsistent));
+    // too many entries stay bounded
+    m.payload_hash = first.payload_hash.clone();
+    m.textures = vec![first; MAX_ITEMS + 100];
+    let err = m.validate().expect_err("many");
+    assert!(err.has(ViolationCode::Count) && err.violations().len() <= 64);
+}
+
+#[test]
+fn a_neural_manifest_needs_exactly_one_whole_set_payload() {
+    let mut m = valid();
+    assert_eq!(m.textures.len(), 1);
+    m.textures[0].covers_all_sources = false;
+    m.textures[0].source_index = Some(0);
+    assert!(m.validate().expect_err("neural per source").has(ViolationCode::Inconsistent));
 }

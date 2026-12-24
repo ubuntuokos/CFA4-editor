@@ -9,9 +9,12 @@ exclude = [
     "fuzz",
     "vendor/cfa4-libs/docpath",
     "vendor/cfa4-libs/ui",
+    "vendor/cfa4-sdk/cfa4-ai-protocol",
     "vendor/ffmpeg-bindings/rsmedia",
     "vendor/ffmpeg-bindings/rsmpeg",
     "vendor/ffmpeg-bindings/rusty_ffmpeg",
+    "vendor/cfa4-ai/cfa4-ai-jobs",
+    "vendor/cfa4-ai/cfa4-ai-runtime-api",
 ]
 
 [workspace.package]
@@ -30,6 +33,7 @@ cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
 cfa4-plan-review = { path = "crates/plan-review" }
 cfa4-audit = { path = "crates/audit" }
+cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
@@ -93,7 +97,9 @@ cfa4-canopus = { path = "crates/canopus" }
 cfa4-theora = { path = "crates/theora" }
 cfa4-sstp = { path = "crates/sstp" }
 cfa4-evc = { path = "crates/evc" }
+cfa4-hdrvivid = { path = "crates/hdrvivid" }
 cfa4-ac4 = { path = "crates/ac4" }
+cfa4-audiovivid = { path = "crates/audiovivid" }
 cfa4-cavs = { path = "crates/cavs" }
 cfa4-avs2 = { path = "crates/avs2" }
 cfa4-avs3 = { path = "crates/avs3" }
@@ -152,6 +158,7 @@ cfa4-flac = { path = "crates/flac" }
 cfa4-opus = { path = "crates/opus" }
 cfa4-h264enc = { path = "crates/h264enc" }
 cfa4-audio-dsp = { path = "crates/audio-dsp" }
+cfa4-midi = { path = "crates/midi" }
 cfa4-frame = { path = "crates/frame" }
 cfa4-media = { path = "crates/media" }
 cfa4-approval = { path = "crates/approval" }
@@ -166,6 +173,9 @@ cfa4-credits = { path = "crates/credits" }
 cfa4-live = { path = "crates/live" }
 cfa4-speech = { path = "crates/speech" }
 cfa4-face = { path = "crates/face" }
+cfa4-ai-workers = { path = "crates/ai-workers" }
+# CFA4-sdk worker protocol, vendored snapshot (vendor/cfa4-sdk/cfa4-ai-protocol/SOURCE_MANIFEST.json)
+cfa4-ai-protocol = { version = "0.2.0", path = "vendor/cfa4-sdk/cfa4-ai-protocol" }
 cfa4-tts = { path = "crates/tts" }
 cfa4-tts-text = { path = "crates/tts-text" }
 cfa4-hte = { path = "crates/hte" }
@@ -181,7 +191,9 @@ cfa4-gate = { path = "crates/gate" }
 cfa4-pack = { path = "crates/pack" }
 cfa4-ctx = { path = "crates/ctx" }
 cfa4-qc = { path = "crates/qc" }
+cfa4-pkg-validate = { path = "crates/pkg-validate" }
 cfa4-ingest = { path = "crates/ingest" }
+cfa4-ingest-capture = { path = "crates/ingest-capture" }
 cfa4-export = { path = "crates/export" }
 cfa4-smart-edit = { path = "crates/smart-edit" }
 cfa4-format = { path = "crates/format" }
@@ -199,6 +211,7 @@ rsmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rsmpeg", default-f
 rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg" }
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
+cfa4-media-host-client = { path = "crates/media-host" }
 cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
@@ -206,11 +219,17 @@ cfa4-usd-import = { path = "crates/usd-import" }
 cfa4-model3d = { path = "crates/model3d" }
 cfa4-texture-model = { path = "crates/texture-model" }
 cfa4-texture-backend = { path = "crates/texture-backend" }
+cfa4-texture-host = { path = "crates/texture-host" }
+cfa4-texture-ktx = { path = "crates/texture-ktx" }
+cfa4-texture-orch = { path = "crates/texture-orch" }
+cfa4-tsnc = { path = "crates/tsnc" }
 cfa4-cfx = { path = "crates/cfx" }
 cfa4-fetch-client = { path = "crates/fetch-client" }
 cfa4-account-client = { path = "crates/account-client" }
+cfa4-secret-broker = { path = "crates/secret-broker" }
 cfa4-system-helper = { path = "apps/cfa4-system-helper" }
 cfa4-external = { path = "crates/external" }
+cfa4-creative-workflow = { path = "crates/creative-workflow" }
 
 # foundation
 thiserror = "2"
@@ -224,6 +243,7 @@ chrono = { version = "0.4.45", default-features = false, features = ["std"] }
 rayon = "1"
 proptest = "1"
 roxmltree = "0.21"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 # D-Cinema decryption (ST 429-6 encrypted triplets, ST 430-1 KDM; #933): RustCrypto, MIT OR Apache-2.0
 aes = "0.9"
 # Password-protected export files (CFA4-NYILT-TITKOSITAS-001, E1): RustCrypto, MIT OR Apache-2.0
@@ -239,6 +259,10 @@ blake3 = { version = "1.8", default-features = false, features = ["std", "prefer
 rsa = { version = "0.10", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
 base64 = "0.23"
 cfa4-docpath = { version = "0.1.0", path = "vendor/cfa4-libs/docpath" }
+# AI job execution layer (CFA4-AI-JOBS-001, D-I), vendored snapshots from CFA4-AI_modules
+# (vendor/cfa4-ai/*/SOURCE_MANIFEST.json, scripts/dev/vendor_ai_jobs.py)
+cfa4-ai-jobs = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-jobs" }
+cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runtime-api" }
 
 # ui
 # Shared frontend components; keep this dependency above the engine boundary.

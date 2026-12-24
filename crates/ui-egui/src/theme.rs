@@ -530,6 +530,16 @@ mod tests {
     }
 
     #[test]
+    fn a_theme_the_egui_does_not_know_falls_back_to_dark() {
+        // DS5: the engine's Color Theme list gained "cfa4" (the Qt6 GUI's theme); the egui keeps its own three
+        assert_eq!(ThemeKind::from_pref("cfa4"), ThemeKind::Dark);
+        assert_eq!(ThemeKind::from_pref("neon"), ThemeKind::Dark);
+        assert_eq!(ThemeKind::from_pref("dark"), ThemeKind::Medium);
+        assert_eq!(ThemeKind::from_pref("light"), ThemeKind::Light);
+        assert_eq!(ThemeKind::from_name("cfa4"), None);
+    }
+
+    #[test]
     fn light_theme_has_light_chrome_and_plot_surfaces() {
         let dark = Tokens::for_kind(ThemeKind::Dark);
         let light = Tokens::for_kind(ThemeKind::Light);
