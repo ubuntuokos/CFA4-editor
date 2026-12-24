@@ -6691,3 +6691,7 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	Touch screen: detected	Dotyková obrazovka: zjištěna
+	Touch screen: not detected	Dotyková obrazovka: nezjištěna
+	Touchpad gestures: detected	Gesta touchpadu: zjištěna
+	Touchpad gestures: not detected	Gesta touchpadu: nezjištěna

@@ -6636,3 +6636,7 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	Touch screen: detected	టచ్ స్క్రీన్: గుర్తించబడింది
+	Touch screen: not detected	టచ్ స్క్రీన్: గుర్తించబడలేదు
+	Touchpad gestures: detected	టచ్‌ప్యాడ్ సంజ్ఞలు: గుర్తించబడ్డాయి
+	Touchpad gestures: not detected	టచ్‌ప్యాడ్ సంజ్ఞలు: గుర్తించబడలేదు

@@ -6693,3 +6693,7 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+	Touch screen: detected	Dodirni zaslon: otkriven
+	Touch screen: not detected	Dodirni zaslon: nije otkriven
+	Touchpad gestures: detected	Geste dodirne pločice: otkrivene
+	Touchpad gestures: not detected	Geste dodirne pločice: nisu otkrivene

@@ -6696,3 +6696,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	Touch screen: detected	Écran tactile : détecté
+	Touch screen: not detected	Écran tactile : non détecté
+	Touchpad gestures: detected	Gestes du pavé tactile : détectés
+	Touchpad gestures: not detected	Gestes du pavé tactile : non détectés

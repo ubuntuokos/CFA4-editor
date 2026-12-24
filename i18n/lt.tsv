@@ -6694,3 +6694,7 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	Touch screen: detected	Jutiklinis ekranas: aptiktas
+	Touch screen: not detected	Jutiklinis ekranas: neaptiktas
+	Touchpad gestures: detected	Jutiklinės planšetės gestai: aptikti
+	Touchpad gestures: not detected	Jutiklinės planšetės gestai: neaptikti

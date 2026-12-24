@@ -6685,3 +6685,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
 	Analyzing audio…	오디오 분석 중…
+	Touch screen: detected	터치 스크린: 감지됨
+	Touch screen: not detected	터치 스크린: 감지되지 않음
+	Touchpad gestures: detected	터치패드 제스처: 감지됨
+	Touchpad gestures: not detected	터치패드 제스처: 감지되지 않음

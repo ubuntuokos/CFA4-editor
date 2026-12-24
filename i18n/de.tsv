@@ -6698,3 +6698,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: Taktdrift {ppm} ppm, {ms} ms über {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: Die Drift ist nicht konstant (um {times} s) und wird daher nicht automatisch korrigiert
 	Analyzing audio…	Audio wird analysiert…
+	Touch screen: detected	Touchscreen: erkannt
+	Touch screen: not detected	Touchscreen: nicht erkannt
+	Touchpad gestures: detected	Touchpad-Gesten: erkannt
+	Touchpad gestures: not detected	Touchpad-Gesten: nicht erkannt

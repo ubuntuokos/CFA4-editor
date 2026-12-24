@@ -6691,3 +6691,7 @@ export.summary	Low	низак
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: одступање сата {ppm} ppm, {ms} ms током {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: одступање није стално (око {times} s), па се не исправља аутоматски
 	Analyzing audio…	Анализа звука…
+	Touch screen: detected	Екран осетљив на додир: откривен
+	Touch screen: not detected	Екран осетљив на додир: није откривен
+	Touchpad gestures: detected	Покрети на тачпеду: откривени
+	Touchpad gestures: not detected	Покрети на тачпеду: нису откривени

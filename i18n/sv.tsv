@@ -6693,3 +6693,7 @@ export.summary	Low	låg
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
+	Touch screen: detected	Pekskärm: hittad
+	Touch screen: not detected	Pekskärm: inte hittad
+	Touchpad gestures: detected	Styrplattegester: hittade
+	Touchpad gestures: not detected	Styrplattegester: inte hittade

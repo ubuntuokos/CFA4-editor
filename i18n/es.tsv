@@ -6698,3 +6698,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva del reloj {ppm} ppm, {ms} ms en {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva no es constante (alrededor de {times} s), por lo que no se corrige automáticamente
 	Analyzing audio…	Analizando audio…
+	Touch screen: detected	Pantalla táctil: detectada
+	Touch screen: not detected	Pantalla táctil: no detectada
+	Touchpad gestures: detected	Gestos del panel táctil: detectados
+	Touchpad gestures: not detected	Gestos del panel táctil: no detectados

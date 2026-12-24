@@ -6691,3 +6691,7 @@ export.summary	Low	thấp
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: độ trôi đồng hồ {ppm} ppm, {ms} ms trong {minutes} phút
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
+	Touch screen: detected	Màn hình cảm ứng: đã phát hiện
+	Touch screen: not detected	Màn hình cảm ứng: không phát hiện
+	Touchpad gestures: detected	Cử chỉ bàn di chuột: đã phát hiện
+	Touchpad gestures: not detected	Cử chỉ bàn di chuột: không phát hiện

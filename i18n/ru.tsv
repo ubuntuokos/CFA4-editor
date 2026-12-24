@@ -6674,3 +6674,7 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: уход часов {ppm} ppm, {ms} мс за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: уход непостоянен (около {times} с), поэтому не исправляется автоматически
 	Analyzing audio…	Анализ звука…
+	Touch screen: detected	Сенсорный экран: обнаружен
+	Touch screen: not detected	Сенсорный экран: не обнаружен
+	Touchpad gestures: detected	Жесты тачпада: обнаружены
+	Touchpad gestures: not detected	Жесты тачпада: не обнаружены

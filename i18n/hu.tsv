@@ -6925,3 +6925,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: órajel-sodródás {ppm} ppm, {ms} ms {minutes} perc alatt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: a sodródás nem egyenletes ({times} s körül), ezért nem javítódik automatikusan
 	Analyzing audio…	Hang elemzése…
+	Touch screen: detected	Érintőképernyő: észlelve
+	Touch screen: not detected	Érintőképernyő: nem észlelhető
+	Touchpad gestures: detected	Érintőpad-gesztusok: észlelve
+	Touchpad gestures: not detected	Érintőpad-gesztusok: nem észlelhetők

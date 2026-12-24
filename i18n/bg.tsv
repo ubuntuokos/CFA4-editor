@@ -6694,3 +6694,7 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	Touch screen: detected	Сензорен екран: открит
+	Touch screen: not detected	Сензорен екран: не е открит
+	Touchpad gestures: detected	Жестове с тъчпад: открити
+	Touchpad gestures: not detected	Жестове с тъчпад: не са открити
