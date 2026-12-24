@@ -38,17 +38,21 @@ use cfa4_frame::{Chroma, PixelData, VideoFrame};
 use cfa4_render::Blend;
 use cfa4_render::plan::{FramePlan, PlanLayer, PlanStep};
 
+pub mod compressed;
 pub mod export_renderer;
 pub mod fx;
 pub mod lut;
 pub mod mask;
 mod objmask;
 pub mod shared;
+pub mod transfer;
 mod transition;
+pub mod viewport3d;
 pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter, shared_device};
 pub use lut::GpuLut;
 pub use mask::GpuMask;
 pub use objmask::GpuObjectMask;
+pub use viewport3d::Viewport3d;
 
 /// Output texture format: gamma-encoded RGBA8 (what egui expects of native textures); the resolve
 /// shader applies the sRGB encoding.
@@ -1291,6 +1295,8 @@ fn quad_bounds(l: &PlanLayer, w: u32, h: u32) -> Option<(u32, u32, u32, u32)> {
 
 #[cfg(test)]
 mod blend_tests;
+#[cfg(test)]
+mod compressed_tests;
 #[cfg(test)]
 mod fx_tests;
 #[cfg(test)]

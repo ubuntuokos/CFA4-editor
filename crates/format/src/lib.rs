@@ -54,7 +54,10 @@
 //!   Every field has a default; the step gives each existing cue a UUIDv7 `cue_uuid` and changes
 //!   nothing else, so old caption tracks open and save back with their content unchanged (AC-23).
 //!   Older builds would drop the new fields when saving.
-//! - **v22** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6): 3D clips (`Project::scene3d.clips`):
+//! - **v22** (CFA4-THREEJS-PLAN-001 G2): scene core on `Project::scene3d` (cameras, lights, nodes,
+//!   Tick keyframes, viewport, stable UUIDs next to `u64` asset ids). The step fills missing asset
+//!   UUIDs; older builds would drop the new fields when saving.
+//! - **v23** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6): 3D clips (`Project::scene3d.clips`):
 //!   camera and animation pick, length, start and speed per clip. No-op step (every field has a
 //!   default and older projects have no clips); older builds would drop them when saving.
 
@@ -79,7 +82,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 /// edit a shipped one.
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
-    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22,
+    v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -261,7 +264,9 @@ fn validate_loaded(mut loaded: Loaded) -> Result<Loaded, FormatError> {
         let name = item.name.clone();
         match &mut item.kind {
             cfa4_project::ItemKind::Media(m) => {
-                if let Some(video) = &m.info.video {
+                if let Some(video) = &m.info.video
+                    && (video.width, video.height) != (0, 0)
+                {
                     cfa4_project::validate_frame_size(video.width, video.height).map_err(|e| FormatError::Corrupt(format!("media `{name}`: {e}")))?;
                 }
                 if m.info.audio_streams.len() > max {
@@ -457,9 +462,9 @@ fn v19_to_v20(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v21 → v22: 3D clips (`Scene3d::clips`, CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6). Nothing to
+/// v22 → v23: 3D clips (`Scene3d::clips`, CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6). Nothing to
 /// convert: older files have none.
-fn v21_to_v22(doc: Value) -> Result<Value, String> {
+fn v22_to_v23(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
@@ -470,6 +475,28 @@ const CUE_WALK_DEPTH: usize = 64;
 /// Cues that already have a non-empty one keep it; nothing else changes.
 fn v20_to_v21(mut doc: Value) -> Result<Value, String> {
     assign_cue_uuids(&mut doc, 0)?;
+    Ok(doc)
+}
+
+/// v21 → v22: G2 scene core. Gives every 3D asset without a UUID a stable one derived from its
+/// `u64` id so a v19/v21 project keeps the same identifiers after save and reopen.
+fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
+    let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
+        return Ok(doc);
+    };
+    let Some(scene) = project.get_mut("scene3d").and_then(Value::as_object_mut) else {
+        return Ok(doc);
+    };
+    if let Some(Value::Array(assets)) = scene.get_mut("assets") {
+        for asset in assets {
+            let Some(map) = asset.as_object_mut() else { continue };
+            let missing = !matches!(map.get("uuid"), Some(Value::String(s)) if !s.is_empty());
+            if missing {
+                let id = map.get("id").and_then(Value::as_u64).unwrap_or(0);
+                map.insert("uuid".into(), Value::String(cfa4_project::scene3d::Scene3d::stable_uuid("asset", id)));
+            }
+        }
+    }
     Ok(doc)
 }
 
@@ -512,7 +539,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 22);
+        assert_eq!(SCHEMA_VERSION, 23);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -525,7 +552,7 @@ mod tests {
             "project": {"caption_tracks": [{"id": 1, "captions": [cue(1, 0, "Hello"), cue(2, 200, "<i>Bye</i>")]}]},
         });
         let migrated = migrate_with(MIGRATIONS, old.clone(), 20).unwrap();
-        assert_eq!(migrated["schema_version"], 22);
+        assert_eq!(migrated["schema_version"], 23);
         let cues = migrated["project"]["caption_tracks"][0]["captions"].as_array().unwrap();
         let mut seen = std::collections::HashSet::new();
         for (c, orig) in cues.iter().zip(old["project"]["caption_tracks"][0]["captions"].as_array().unwrap()) {
@@ -541,10 +568,10 @@ mod tests {
         assert_eq!(again["project"], migrated["project"]);
     }
 
-    /// D-6 / AC-15: a v21 project with a 3D asset and no clips opens in v22 with the asset unchanged,
+    /// D-6 / AC-15: a v22 project with a 3D asset and no clips opens in v23 with the asset unchanged,
     /// writes no `clips` key, and a project with clips round-trips them; hostile clips are dropped.
     #[test]
-    fn v21_scene3d_opens_unchanged_and_clips_round_trip() {
+    fn v22_scene3d_opens_unchanged_and_clips_round_trip() {
         let mut base = Project::new("p");
         let asset: cfa4_project::scene3d::Scene3dAsset = serde_json::from_value(serde_json::json!({"id": 5, "name": "tri", "path": "tri.obj",
             "sha256": "ab", "format": "obj", "importer_version": 1,
@@ -552,7 +579,7 @@ mod tests {
         .unwrap();
         base.scene3d.assets.push(asset);
         let mut old: Value = serde_json::from_slice(&encode(&base, false)).unwrap();
-        old["schema_version"] = Value::from(21);
+        old["schema_version"] = Value::from(22);
         let loaded = decode(&serde_json::to_vec(&old).unwrap()).unwrap();
         assert!(loaded.migrated());
         let mut p = loaded.project;
@@ -576,6 +603,43 @@ mod tests {
         p.scene3d.clips = vec![clip(10, 5, 0, 1), clip(11, 99, 0, 1), clip(12, 5, 7, 1), clip(13, 5, 0, 0)];
         let back = decode(&encode(&p, false)).unwrap().project;
         assert_eq!(back.scene3d.clips.iter().map(|c| c.id).collect::<Vec<_>>(), vec![10], "missing asset, bad camera, bad speed dropped");
+    }
+
+    /// T01: a v19/v21 project with a 3D asset and no UUID opens, keeps the asset, and gets a stable UUID.
+    #[test]
+    fn v19_scene3d_asset_gets_a_stable_uuid() {
+        let mut p = Project::new("V19 3D");
+        p.scene3d.assets.push(cfa4_project::scene3d::Scene3dAsset {
+            id: 9,
+            uuid: String::new(),
+            name: "tri".into(),
+            path: "/tmp/tri.obj".into(),
+            sha256: "abc".into(),
+            format: "obj".into(),
+            importer_version: 1,
+            route: Default::default(),
+            dependencies: Vec::new(),
+            unsupported: Vec::new(),
+            summary: Default::default(),
+            active_camera: None,
+            active_animation: None,
+            overrides: Vec::new(),
+            extra: Default::default(),
+        });
+        let mut old: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        old["schema_version"] = serde_json::json!(19);
+        if let Some(a) = old["project"]["scene3d"]["assets"][0].as_object_mut() {
+            a.remove("uuid");
+        }
+        let loaded = decode(&serde_json::to_vec(&old).unwrap()).unwrap();
+        assert_eq!(loaded.schema_version, 19);
+        assert_eq!(loaded.project.scene3d.assets.len(), 1);
+        assert_eq!(loaded.project.scene3d.assets[0].id, 9);
+        assert_eq!(loaded.project.scene3d.assets[0].uuid, cfa4_project::scene3d::Scene3d::stable_uuid("asset", 9));
+        let saved = encode(&loaded.project, true);
+        let again = decode(&saved).unwrap();
+        assert_eq!(again.project.scene3d.assets[0].uuid, loaded.project.scene3d.assets[0].uuid);
+        assert_eq!(again.schema_version, SCHEMA_VERSION);
     }
 
     #[test]

@@ -17,34 +17,46 @@ import pytest
 
 from cfa4_qt.__main__ import main
 from cfa4_qt.quick_clip.model import (
+    ACTIVITY_LABELS,
     ASPECTS,
     CAPTION_STYLES,
+    DUB_ORIGINAL,
     FIT_MODES,
     SPLIT_LAYOUTS,
     STEP_LABELS,
     SUGGEST_LENGTHS,
     TICKS_PER_SECOND,
+    Activity,
     CaptionLine,
+    VariantRow,
     Clip,
     QuickState,
     apply_suggestion_request,
     caption_text_request,
     captions_request,
     clip_at,
+    dub_request,
     face_model_plan,
     fit_request,
     launch_request,
     parse_captions,
+    parse_dub,
     parse_narrations,
     parse_state,
     parse_suggestions,
     parse_template,
+    parse_variants,
+    parse_voices,
     replace_shot_request,
     seconds_label,
     split_request,
     suggest_request,
     swap_moves,
     template_request,
+    MAX_STICKER_TEXT,
+    reveal_request,
+    sticker_request,
+    variants_request,
 )
 
 S = TICKS_PER_SECOND
@@ -866,4 +878,268 @@ def test_template_from_reference_and_replace_shot(qt: Any, monkeypatch: pytest.M
     w.replace_shot_button.click()
     w.template_button.click()
     assert len(host.engine.sent) == n
+    w.close_for_quit()
+
+
+def test_dub_state_voices_and_requests() -> None:
+    st = parse_state(reply())
+    assert st.dub is None and st.dub_languages == ()
+    st = parse_state(
+        reply(
+            dub={"track": 40, "voice": "basic-female", "language": "en", "clips": 3},
+            dubLanguages=["en", "HU", "x y", 5, "de"],
+        )
+    )
+    assert st.dub is not None and (st.dub.track, st.dub.voice, st.dub.language, st.dub.clips) == (
+        40,
+        "basic-female",
+        "en",
+        3,
+    )
+    assert st.dub_languages == ("en", "de"), "only language codes"
+    bads: tuple[Any, ...] = (
+        None,
+        5,
+        {},
+        {"track": "x", "voice": "v", "language": "en", "clips": 1},
+        {"track": 1, "clips": -1},
+    )
+    for bad in bads:
+        assert parse_dub(bad) is None
+    voices = parse_voices(
+        {
+            "voices": [
+                {"id": "basic-female", "name": "Basic", "language": "en-US", "installed": True},
+                {"id": "af_heart", "name": "Heart", "language": "en-US", "installed": False},
+                {"id": "", "name": "x", "language": "en"},
+                "junk",
+            ]
+        }
+    )
+    assert [(v.id, v.installed) for v in voices] == [("basic-female", True), ("af_heart", False)]
+    assert parse_voices(None) == ()
+    assert list(DUB_ORIGINAL) == ["lower", "mute", "keep"], "lowering the original voice is the default"
+    assert dub_request(None, None, "lower") == ("quickClip.dub", {"original": "lower"})
+    assert dub_request("af_heart", "en", "mute") == (
+        "quickClip.dub",
+        {"original": "mute", "voice": "af_heart", "language": "en"},
+    )
+    assert dub_request(None, None, "loud") is None
+    assert dub_request(None, "english!", "keep") is None
+
+
+def test_quick_dub_button(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [
+            {"id": "basic-male", "name": "Basic Male", "language": "en-US", "installed": True},
+            {"id": "basic-female", "name": "Basic Female", "language": "en-US", "installed": True},
+            {"id": "af_heart", "name": "Heart", "language": "en-US", "installed": False},
+        ],
+    }
+    w.enter()
+    assert w.dub_voice.count() == 2, "only installed voices: no cloning, no missing download"
+    assert w.dub_voice.currentData() == "basic-female"
+    assert not w.dub_language.isEnabled(), "no translation engine: the transcript's language only"
+    assert w.dub_language.toolTip()
+    assert w.dub_button.isEnabled()
+    # a quick clip still to transcribe: say so, send nothing
+    w.show_state(parse_state(reply(untranscribed=[3])))
+    n = len(host.engine.sent)
+    w.dub_button.click()
+    assert len(host.engine.sent) == n
+    assert w.dub_status.text()
+    # transcribed: the dub runs with the chosen voice and original handling
+    w.show_state(parse_state(reply(dubLanguages=["en"])))
+    assert w.dub_language.isEnabled()
+    w.dub_original.setCurrentIndex(1)
+    w.dub_language.setCurrentIndex(1)
+    host.engine.replies["quickClip.dub"] = reply(
+        dubbed={"segments": [{"clip": 1}, {"clip": 2}], "overflow": [2]},
+        dub={"track": 40, "voice": "basic-female", "language": "en", "clips": 2},
+    )
+    w.dub_button.click()
+    assert ("quickClip.dub", {"original": "mute", "voice": "basic-female", "language": "en"}) in host.engine.sent
+    assert "2" in w.dub_status.text() and "1" in w.dub_status.text(), w.dub_status.text()
+    assert w.dub_button.isEnabled(), "ready for another run"
+    w.close_for_quit()
+
+
+def test_activity_shows_running_work_before_an_error() -> None:
+    a = Activity()
+    assert a.state == "" and set(ACTIVITY_LABELS) == {"transcribing", "generating", "error"}
+    a.start("generating")
+    a.start("transcribing")
+    assert a.state == "transcribing", "transcription first"
+    a.finish("transcribing", "no speech model")
+    assert a.state == "generating", "a running job hides the error"
+    a.finish("generating")
+    assert a.state == "", "the later success clears it"
+    a.start("generating")
+    a.finish("generating", "the voice is not installed")
+    assert a.state == "error" and a.error == "the voice is not installed"
+    a.start("transcribing")
+    assert a.state == "transcribing" and a.error is None, "a new job clears the error"
+    # hostile use: unknown kinds and extra finishes never go negative or raise
+    a.start("nonsense")
+    a.finish("nonsense")
+    a.finish("transcribing")
+    a.finish("transcribing")
+    assert a.running == {"transcribing": 0, "generating": 0} and a.state == ""
+    a.fail("")
+    assert a.state == "error", "an empty message is still an error"
+    a.succeed()
+    assert a.state == ""
+
+
+def test_the_status_bar_shows_transcript_generating_and_error(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    label = w.activity_label
+    assert label.objectName() == "quickClip.activity"
+    assert label.property("activity") == "" and label.isHidden()
+    held: dict[str, tuple[Any, Any]] = {}
+    plain = host.engine.execute
+
+    def holding(command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command in ("quickClip.captions", "quickClip.dub"):
+            host.engine.sent.append((command, dict(params)))
+            held[command] = (on_reply, on_error)
+        else:
+            plain(command, params, on_reply, on_error)
+
+    host.engine.execute = holding  # type: ignore[method-assign]
+    host.engine.replies["transcript.models"] = MODELS
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [{"id": "basic-female", "name": "Basic Female", "language": "en-US", "installed": True}],
+    }
+    w.show_state(parse_state(reply()))
+    w.make_captions()
+    assert label.property("activity") == "transcribing" and label.text() and not label.isHidden()
+    w.engine.execute("tts.voices", {}, on_reply=lambda r, _b: w._show_voices(r), on_error=lambda _m: None)
+    w.quick_dub()
+    assert label.property("activity") == "transcribing", "transcription shown first"
+    on_reply, _on_error = held.pop("quickClip.captions")
+    on_reply({"track": 90, "captions": 2, "style": "bold", "transcribed": 1}, None)
+    assert label.property("activity") == "generating"
+    _on_reply, on_error = held.pop("quickClip.dub")
+    on_error("the voice speaks English; the transcript is Hungarian")
+    assert label.property("activity") == "error"
+    assert label.text() == ACTIVITY_LABELS["error"] and "Hungarian" in label.toolTip()
+    # the next command that succeeds clears it
+    host.engine.replies["quickClip.state"] = reply()
+    w.run("quickClip.state", {})
+    assert label.property("activity") == "" and label.isHidden()
+    w.close_for_quit()
+
+
+def test_variant_requests_and_state() -> None:
+    assert variants_request([], True) is None
+    assert variants_request([VariantRow()], True) is None, "a blank row asks for nothing"
+    rows = [
+        VariantRow(name=" A ", hook="Did you know?"),
+        VariantRow(),
+        VariantRow(cta="Follow", voice="basic-male", language="en", aspect="1:1"),
+    ]
+    assert variants_request(rows, False) == (
+        "quickClip.variants",
+        {
+            "variants": [
+                {"name": "A", "hook": "Did you know?"},
+                {"cta": "Follow", "voice": "basic-male", "language": "en", "aspect": "1:1"},
+            ],
+            "export": False,
+        },
+    )
+    assert variants_request([VariantRow(hook="x" * 301)], True) is None
+    assert variants_request([VariantRow(aspect="2:3")], True) is None
+    assert variants_request([VariantRow(language="EN!")], True) is None
+    assert variants_request([VariantRow(hook="h")] * 21, True) is None
+    assert (
+        parse_variants([{"sequence": 7, "name": "Q – A"}, {"sequence": "x"}, 3, None])
+        == parse_state(reply(variants=[{"sequence": 7, "name": "Q – A"}])).variants
+    )
+    assert parse_state(reply(variants="hostile")).variants == ()
+
+
+def test_the_export_step_makes_variants_from_the_table(qt: Any) -> None:
+    w, host = window(qt)
+    host.engine.replies["tts.voices"] = {
+        "defaultVoice": "basic-female",
+        "voices": [{"id": "basic-male", "name": "Basic Male", "language": "en-US", "installed": True}],
+    }
+    w.enter()
+    w.show_state(parse_state(reply()))
+    assert not w.variant_button.isEnabled(), "an empty table"
+    w.add_variant()
+    w.add_variant()
+    assert w.variant_table.rowCount() == 2 and w.variant_button.isEnabled()
+    language = w.variant_table.cellWidget(0, 4)
+    assert not language.isEnabled() and language.toolTip(), "no translation model: disabled, with the reason"
+    voice = w.variant_table.cellWidget(1, 3)
+    assert voice.count() == 2, "the clip's own sound, then the installed voices"
+    w.variant_table.item(0, 1).setText("Did you know?")
+    voice.setCurrentIndex(1)
+    w.variant_table.cellWidget(1, 5).setCurrentIndex(2)
+    host.engine.replies["quickClip.variants"] = reply(
+        made=[{"sequence": 50}, {"sequence": 51}],
+        variants=[{"sequence": 50, "name": "a"}, {"sequence": 51, "name": "b"}],
+    )
+    w.make_variants()
+    assert (
+        "quickClip.variants",
+        {
+            "variants": [{"hook": "Did you know?"}, {"voice": "basic-male", "aspect": ASPECTS[1]}],
+            "export": True,
+        },
+    ) in host.engine.sent
+    assert "2" in w.variant_status.text()
+    assert w.activity_label.property("activity") == "", "the voice was made"
+    # a removed row is gone; a blank table says what to fill in and sends nothing
+    w.variant_table.setCurrentCell(0, 0)
+    w.remove_variant()
+    w.remove_variant()
+    w.add_variant()
+    n = len(host.engine.sent)
+    w.make_variants()
+    assert len(host.engine.sent) == n and w.variant_status.text()
+    w.close_for_quit()
+
+
+def test_reveal_and_sticker_requests() -> None:
+    assert reveal_request("typewriter", False) == ("quickClip.reveal", {"preset": "typewriter", "onBeat": False})
+    assert reveal_request("spin", True) == ("quickClip.reveal", {"preset": "wordByWord", "onBeat": True})
+    assert sticker_request(" NEW! ", "bubble", "top") == (
+        "quickClip.sticker",
+        {"text": "NEW!", "style": "bubble", "position": "top"},
+    )
+    assert sticker_request("ok", "neon", "left") == (
+        "quickClip.sticker",
+        {"text": "ok", "style": "badge", "position": "center"},
+    )
+    for bad in ["", "   ", "x" * (MAX_STICKER_TEXT + 1), "a\nb", "a\x00b"]:
+        assert sticker_request(bad, "badge", "center") is None, repr(bad)
+
+
+def test_the_captions_step_reveals_texts_and_adds_stickers(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    w.show_state(parse_state(reply()))
+    assert w.reveal_button.isEnabled()
+    assert not w.sticker_button.isEnabled(), "no sticker text yet"
+    w.sticker_text.setText("NEW!")
+    assert w.sticker_button.isEnabled()
+    w.sticker_style.setCurrentIndex(1)
+    host.engine.replies["quickClip.sticker"] = reply()
+    w.add_sticker()
+    assert ("quickClip.sticker", {"text": "NEW!", "style": "bubble", "position": "center"}) in host.engine.sent
+    host.engine.replies["quickClip.reveal"] = reply(
+        revealed={"clips": [{"clip": 1, "delay": 0.5}, {"clip": 2, "delay": 0}], "beatsNote": None}
+    )
+    w.reveal_on_beat.setChecked(False)
+    w.reveal_texts()
+    assert ("quickClip.reveal", {"preset": "wordByWord", "onBeat": False}) in host.engine.sent
+    assert "2" in w.reveal_status.text()
     w.close_for_quit()

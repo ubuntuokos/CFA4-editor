@@ -149,9 +149,9 @@ fn missing_or_broken_manifest_is_never_pass() {
 fn unknown_rule_is_unchecked_and_keeps_verdict_from_pass() {
     let p = good();
     let mut prof = basic();
-    prof.rules.push(cfa4_pkg_validate::ProfileRule { rule: "PKG.QC.001".into(), required: true });
+    prof.rules.push(cfa4_pkg_validate::ProfileRule { rule: "PKG.FUTURE.001".into(), required: true });
     let r = p.run(prof);
-    assert_eq!(status_of(&r, "PKG.QC.001"), Status::Unchecked);
+    assert_eq!(status_of(&r, "PKG.FUTURE.001"), Status::Unchecked);
     assert_eq!(r.verdict, Verdict::Incomplete);
 }
 
@@ -256,4 +256,89 @@ fn report_json_has_schema_and_verdict() {
     let v: serde_json::Value = serde_json::from_str(&r.to_json()).unwrap();
     assert_eq!(v["schema"], "cfa4-pkg-report/1");
     assert_eq!(v["verdict"], "PASS");
+}
+
+#[test]
+fn overall_maps_to_the_exit_codes_of_the_plan() {
+    use cfa4_pkg_validate::{Counts, Overall};
+    let w = Counts { warning: 1, ..Counts::default() };
+    assert_eq!(Overall::of(Verdict::Pass, &Counts::default()).exit_code(), 0);
+    assert_eq!(Overall::of(Verdict::Pass, &w).exit_code(), 1);
+    // a failed, incomplete or interrupted validation is never success
+    for v in [Verdict::Fail, Verdict::Incomplete, Verdict::Interrupted] {
+        assert_eq!(Overall::of(v, &Counts::default()).exit_code(), 2, "{v:?}");
+        assert_eq!(Overall::of(v, &w).exit_code(), 2, "{v:?}");
+    }
+    assert_eq!(Overall::default().exit_code(), 2, "the default is the strict one");
+}
+
+#[test]
+fn every_rule_id_is_documented() {
+    let doc = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/pkg-validate.md")).unwrap();
+    for (id, _) in cfa4_pkg_validate::rules::RULES {
+        assert!(doc.contains(id), "{id} is not in docs/pkg-validate.md");
+    }
+}
+
+#[test]
+fn one_folder_with_more_entries_than_the_limit_is_cut_and_fails() {
+    let p = Pkg::new("flat");
+    for i in 0..200 {
+        p.put(&format!("f{i:03}.bin"), b"x");
+    }
+    let mut req = ValidationRequest::new(&p.0, basic());
+    req.limits.max_files = 10;
+    let r = validate(&req, &ValidationControl::new()).unwrap();
+    assert_eq!(status_of(&r, STRUCT_LIMITS), Status::Fail);
+    assert!(r.files <= 10, "{} files listed", r.files);
+    assert_eq!(r.verdict, Verdict::Fail);
+}
+
+#[test]
+fn a_manifest_of_thousands_of_files_is_compared_correctly() {
+    let p = Pkg::new("many");
+    let names: Vec<String> = (0..3000).map(|i| format!("f{i:04}.bin")).collect();
+    for n in &names {
+        p.put(n, n.as_bytes());
+    }
+    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
+    p.manifest("MANIFEST.blake3", false, &refs);
+    let r = p.run(basic());
+    assert_eq!(
+        r.verdict,
+        Verdict::Pass,
+        "{:#?}",
+        r.findings.iter().filter(|f| f.status != Status::Pass && f.status != Status::NotApplicable).collect::<Vec<_>>()
+    );
+    // one changed, one removed, one new: each rule names exactly its own deviation
+    p.put("f0007.bin", b"changed");
+    fs::remove_file(p.0.join("f0008.bin")).unwrap();
+    p.put("extra.bin", b"not in the manifest");
+    let r = p.run(basic());
+    assert_eq!(status_of(&r, INTEG_HASH), Status::Fail);
+    assert_eq!(status_of(&r, INTEG_STALE), Status::Fail);
+    assert_eq!(status_of(&r, INTEG_LISTED), Status::Fail);
+    let listed: Vec<&str> =
+        r.findings.iter().filter(|f| f.rule == INTEG_STALE && f.status == Status::Fail).map(|f| f.location.file.as_deref().unwrap_or("")).collect();
+    assert_eq!(listed, ["f0008.bin"]);
+}
+
+#[test]
+fn the_report_carries_the_sha256_of_the_manifest() {
+    let p = good();
+    let r = p.run(basic());
+    let want = sha256(&fs::read(p.0.join("MANIFEST.blake3")).unwrap());
+    assert_eq!(r.manifest_sha256.as_deref(), Some(want.as_str()));
+    assert!(r.to_json().contains("manifest_sha256"));
+    // a changed manifest is another package identity
+    p.put("MANIFEST.blake3", b"# changed\n");
+    assert_ne!(p.run(basic()).manifest_sha256.as_deref(), Some(want.as_str()));
+    // no manifest file, or a profile without one: no hash, and the key is not written
+    fs::remove_file(p.0.join("MANIFEST.blake3")).unwrap();
+    let r = p.run(basic());
+    assert_eq!(r.manifest_sha256, None);
+    assert!(!r.to_json().contains("manifest_sha256"));
+    let mut prof = basic();
+    prof.manifest = None;
+    assert_eq!(p.run(prof).manifest_sha256, None);
 }

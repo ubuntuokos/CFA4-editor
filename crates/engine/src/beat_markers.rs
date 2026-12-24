@@ -26,7 +26,7 @@ use crate::{EngineError, Result, Session};
 /// The comment every beat marker starts with (how they are found again).
 pub const BEAT_COMMENT: &str = "Beat marker";
 
-fn is_beat_marker(m: &Marker) -> bool {
+pub(crate) fn is_beat_marker(m: &Marker) -> bool {
     m.comment.starts_with(BEAT_COMMENT)
 }
 

@@ -12,6 +12,10 @@ Media Intelligence core (layer L2): pure logic with no database. Plan:
 - `provenance`: the eight provenance classes (`HUMAN`, `AI_GENERATED`, …). Machine data is never
   shown as verified.
 - `state`: `IndexState`, the index state of an asset (`pending_hash`, `pending`, `indexing`, `indexed`, `failed`).
+- `bench`: the measurement frame of the Hungarian benchmark (plan F0.6): Recall@K, nearest-rank
+  percentile, micro WER, Wilson 95% intervals, required sample size, the corpus manifest (pinned
+  source, SHA-256, three separate splits, licence known) and the report (command, commit, model
+  hash, machine). A target is only `meets_target` when the interval's bound clears it.
 - `error`: `MiError`; every failure is a value, never a panic.
 
 The `mi` PostgreSQL schema will live in `cfa4-store` and implement the traits this crate grows; the

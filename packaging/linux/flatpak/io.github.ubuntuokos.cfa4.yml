@@ -55,6 +55,12 @@ finish-args:
   # (owner decision 2026-12-21; external network requests stay off by default and require
   # explicit user opt-in and per-request approval).
   - --share=network
+  # Live studio (CFA4-LIVE-STUDIO-001 1.7, XII.4, D17): the camera and the screen come through the
+  # XDG desktop portals and PipeWire (libobs's linux-pipewire module), never through a direct
+  # /dev/video* node: direct V4L2 exists only in the .deb, AppImage and tarball, so there is no
+  # --device=all here (test_flatpak_device_border.py). The PipeWire socket is the audio side.
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --filesystem=xdg-run/pipewire-0
   # Deliberately not granted: host-wide filesystem access.
 build-options:
   append-path: /usr/lib/sdk/rust-stable/bin
@@ -97,7 +103,7 @@ modules:
       - test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64
       # whisper: speech-to-text, face: face detection, as in the release packages (gaps.md G19, Quick Clip F2);
       # the models are downloaded by the user
-      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face
+      - cargo --offline build --release --locked -p cfa4-cli --features cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
       - cargo --offline build --release --locked -p cfa4-fetch
       # `cfa4` starts the Qt GUI, as in the release packages (Q4.3)
       - install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4
@@ -106,8 +112,8 @@ modules:
       # the sandboxed model downloader, next to cfa4-cli (gaps.md G19)
       - install -Dm755 target/release/cfa4-fetch /app/bin/cfa4-fetch
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.desktop /app/share/applications/io.github.ubuntuokos.cfa4.desktop
-      # credits files open in the Qt GUI's Credits workspace (hidden from the menus), as in package.sh
-      - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
+      # credits files open in the Qt GUI's Credits workspace, which has its own menu entry, as in package.sh
+      - python3 packaging/linux/l10n_entries.py desktop --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.credits.desktop /app/share/applications/io.github.ubuntuokos.cfa4.credits.desktop
       # the Quick Clip menu entry (cfa4-qt --quick-clip), as in package.sh
       - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.quickclip.desktop /app/share/applications/io.github.ubuntuokos.cfa4.quickclip.desktop
       # The Qt 6 GUI (docs/qt-parity.md 1.10), staged as package.sh stages it: the cfa4-qt launcher
@@ -120,10 +126,10 @@ modules:
       - mkdir -p /app/lib/cfa4/python/cfa4_qt/i18n && cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/
       - mkdir -p /app/lib/cfa4/python/cfa4_qt/credits && cp contributors/contributors.json contributors/people.toml /app/lib/cfa4/python/cfa4_qt/credits/
       - python3 packaging/linux/stage-pyside6.py --wheels pyside6-wheels --licences gnu-licences --dest /app/lib/cfa4/pyside6 --doc /app/share/doc/cfa4/pyside6
-      - install -Dm644 packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
+      - python3 packaging/linux/l10n_entries.py mime --i18n i18n packaging/linux/io.github.ubuntuokos.cfa4.mime.xml /app/share/mime/packages/io.github.ubuntuokos.cfa4.xml
       # the mpv playback shaders with their README, as in package.sh (CFA4-SHADERS-001 Z1)
       - install -d /app/share/cfa4/mpv-shaders && install -m644 packaging/mpv-shaders/*.glsl packaging/mpv-shaders/README.md /app/share/cfa4/mpv-shaders/
-      - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/
+      - mkdir -p /app/share/icons && cp -R assets/cfa4/hicolor /app/share/icons/ && cp -R assets/credits/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
         install -d /app/share/metainfo;

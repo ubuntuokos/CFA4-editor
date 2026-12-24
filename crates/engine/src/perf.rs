@@ -11,6 +11,7 @@ pub fn decode_json() -> Value {
     let g = cfa4_codecs::gop_stats();
     let hw = cfa4_codecs::hw::hw_stats();
     let nvdec_outputs = cfa4_codecs::hw::nvdec_outputs();
+    let nv = cfa4_codecs::hw::nvdec_stats();
     let (interop_frames, interop_fallbacks) = cfa4_codecs::hw::gpu_interop_counts();
     json!({
         "requests": g.hits + g.misses,
@@ -50,6 +51,14 @@ pub fn decode_json() -> Value {
             // (the setting, else CFA4_NVDEC_CUDA_ARRAY=1), the live decoders by the output they
             // actually use (the driver or the stream can keep a decoder on pitch-linear
             // surfaces), and the pictures read out of CUDA arrays so far
+            // NVDEC alone (a subset of the counters above): pictures it output, decoders created,
+            // streams its factory refused, mid-stream fallbacks to software
+            "nvdec": {
+                "frames": nv.frames,
+                "sessions": nv.sessions,
+                "declined": nv.declined,
+                "fallbacks": nv.fallbacks,
+            },
             "nvdecCudaArray": {
                 "enabled": cfa4_codecs::hw::nvdec_cuda_array_wanted(),
                 "decoders": {"cudaArray": nvdec_outputs.0, "pitchLinear": nvdec_outputs.1},
@@ -138,6 +147,9 @@ mod tests {
         }
         assert!(v["decode"]["hardware"]["enabled"].is_boolean());
         assert!(v["decode"]["hardware"]["backend"].is_null() || v["decode"]["hardware"]["backend"].is_string());
+        for k in ["frames", "sessions", "declined", "fallbacks"] {
+            assert!(v["decode"]["hardware"]["nvdec"][k].is_number(), "decode.hardware.nvdec.{k} in {v}");
+        }
         let nv = &v["decode"]["hardware"]["nvdecCudaArray"];
         assert!(nv["enabled"].is_boolean() && nv["frames"].is_number(), "{nv}");
         assert!(nv["decoders"]["cudaArray"].is_number() && nv["decoders"]["pitchLinear"].is_number(), "{nv}");

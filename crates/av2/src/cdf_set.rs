@@ -39,6 +39,35 @@ const COEFF_TABLES: [&str; 27] = [
     "Default_Idtx_Sign_Cdf",
 ];
 
+/// Names of the tables with a leading `MV_CONTEXTS` dimension (spec §7.20, `init_non_coeff_cdfs`:
+/// `JointShellSetCdf[ i ]` is a copy of `Default_Joint_Shell_Set_Cdf` for `i = 0..MV_CONTEXTS-1`
+/// and so on). The default tables have no such dimension, so the set stores one copy per
+/// context: context 0 for inter blocks, context 1 (`MV_INTRABC_CONTEXT`) for intra block copy.
+const MV_CTX_TABLES: [&str; 19] = [
+    "Default_Joint_Shell_Set_Cdf",
+    "Default_Joint_Shell0_Class0_Cdf",
+    "Default_Joint_Shell1_Class0_Cdf",
+    "Default_Joint_Shell3_Class0_Cdf",
+    "Default_Joint_Shell4_Class0_Cdf",
+    "Default_Joint_Shell5_Class0_Cdf",
+    "Default_Joint_Shell6_Class0_Cdf",
+    "Default_Joint_Shell0_Class1_Cdf",
+    "Default_Joint_Shell1_Class1_Cdf",
+    "Default_Joint_Shell3_Class1_Cdf",
+    "Default_Joint_Shell4_Class1_Cdf",
+    "Default_Joint_Shell5_Class1_Cdf",
+    "Default_Joint_Shell6_Class1_Cdf",
+    "Default_Joint_Shell_Last_Two_Classes_Cdf",
+    "Default_Shell_Offset_Low_Class_Cdf",
+    "Default_Shell_Offset_Class2_Cdf",
+    "Default_Shell_Offset_Other_Class_Cdf",
+    "Default_Col_Mv_Greater_Cdf",
+    "Default_Col_Mv_Index_Cdf",
+];
+
+/// `MV_CONTEXTS`.
+pub const MV_CONTEXTS: usize = 2;
+
 /// All CDF arrays of one context.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CdfSet {
@@ -61,6 +90,8 @@ impl CdfSet {
                 if is_coeff(t) {
                     let per_q = t.data.len() / t.dims[0];
                     t.data[q * per_q..(q + 1) * per_q].to_vec()
+                } else if is_mv_ctx(t) {
+                    t.data.repeat(MV_CONTEXTS)
                 } else {
                     t.data.to_vec()
                 }
@@ -104,8 +135,20 @@ impl CdfSet {
     /// the CDF itself), as the spec's `TileXxxCdf[ i ][ j ]`.
     pub fn cdf_mut(&mut self, table: &'static CdfTable, idx: &[usize]) -> crate::Result<&mut [u16]> {
         let pos = ALL.iter().position(|t| std::ptr::eq(*t, table)).ok_or(crate::Error::Invalid("cdf table"))?;
-        // Coefficient tables lose their leading quantizer dimension in the set.
-        let dims = if is_coeff(table) { &table.dims[1..] } else { table.dims };
+        // Coefficient tables lose their leading quantizer dimension in the set; the motion
+        // vector tables gain a leading `MvCtx` dimension.
+        let mut dims_buf = [0usize; 8];
+        let dims: &[usize] = if is_coeff(table) {
+            &table.dims[1..]
+        } else if is_mv_ctx(table) {
+            let n = table.dims.len() + 1;
+            let slot = dims_buf.get_mut(..n).ok_or(crate::Error::Invalid("cdf index depth"))?;
+            slot[0] = MV_CONTEXTS;
+            slot[1..].copy_from_slice(table.dims);
+            slot
+        } else {
+            table.dims
+        };
         if idx.len() + 1 != dims.len() {
             return Err(crate::Error::Invalid("cdf index depth"));
         }
@@ -194,6 +237,10 @@ fn is_coeff(t: &CdfTable) -> bool {
     COEFF_TABLES.contains(&t.name)
 }
 
+fn is_mv_ctx(t: &CdfTable) -> bool {
+    MV_CTX_TABLES.contains(&t.name)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -219,6 +266,24 @@ mod tests {
         let plain = ALL.iter().position(|t| t.name == "Default_Skip_Cdf").unwrap();
         assert_eq!(CdfSet::new(0).array(plain), CdfSet::new(255).array(plain));
         assert_eq!(CdfSet::new(0).len(), 180);
+    }
+
+    #[test]
+    fn mv_tables_have_one_copy_per_mv_context() {
+        assert_eq!(ALL.iter().filter(|t| is_mv_ctx(t)).count(), MV_CTX_TABLES.len());
+        let t = ALL.iter().find(|t| t.name == "Default_Col_Mv_Index_Cdf").unwrap();
+        let mut s = CdfSet::new(0);
+        let a = s.cdf_mut(t, &[0, 3]).unwrap().to_vec();
+        let b = s.cdf_mut(t, &[1, 3]).unwrap().to_vec();
+        assert_eq!(a, b);
+        s.cdf_mut(t, &[1, 3]).unwrap()[0] = 7;
+        assert_ne!(s.cdf_mut(t, &[0, 3]).unwrap()[0], 7);
+        assert_eq!(s.cdf_mut(t, &[1, 3]).unwrap()[0], 7);
+        assert!(s.cdf_mut(t, &[2, 0]).is_err());
+        assert!(s.cdf_mut(t, &[0, 4]).is_err());
+        assert!(s.cdf_mut(t, &[0]).is_err());
+        let one = ALL.iter().find(|t| t.name == "Default_Joint_Shell_Set_Cdf").unwrap();
+        assert!(s.cdf_mut(one, &[1]).is_ok());
     }
 
     #[test]

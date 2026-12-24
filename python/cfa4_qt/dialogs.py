@@ -28,8 +28,10 @@ from PySide6.QtWidgets import (
 )
 
 from . import locations
+from .design import scale
 from .commands import Command, parse_value
-from .i18n import fmt, tr
+from .i18n import N_, fmt, tr
+from .design import content_panels as CP
 
 PROJECT_FILTER = "CFA4 project (*.fcproj);;All files (*)"
 FRAME_FILTER = "PNG (*.png);;JPEG (*.jpg *.jpeg);;JPEG + gain map, Ultra HDR (*.jpg *.jpeg);;TIFF (*.tif *.tiff);;BMP (*.bmp);;WebP (*.webp)"
@@ -50,7 +52,7 @@ class ParamDialog(QDialog):
         if error:
             msg = QLabel(error, self)
             msg.setWordWrap(True)
-            msg.setStyleSheet("color: #e57373;")
+            msg.setStyleSheet(f"color: {CP.ERROR_SOFT_RED};")
             layout.addWidget(msg)
         form = QFormLayout()
         for spec in command.param_specs:
@@ -145,6 +147,8 @@ def path_params(
         filt = tr("Spreadsheets") + " (*.csv *.tsv *.txt *.xlsx *.ods);;" + tr("All files") + " (*)"
         path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), "", filt)
         return {"path": path} if path else {"__cancel__": True}
+    if cid == "export.batchShots":  # the marker kind, the folder and whether the queue starts now
+        return batch_shots_params(parent, command, project_path, given or {})
     if cid.startswith("file.import") and "paths" in names:
         paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
         if paths:
@@ -155,6 +159,68 @@ def path_params(
         locations.remember("import", path)
         return {"path": path} if path else {"__cancel__": True}
     return None
+
+
+# `export.batchShots` `kind` values with their menu text (the msgids of the Markers panel's kinds)
+SHOT_KINDS = (
+    ("all", N_("All")),
+    ("comment", N_("Comment")),
+    ("chapter", N_("Chapter")),
+    ("segmentation", N_("Segmentation (AS-11 programme part)")),
+)
+
+
+class BatchShotsDialog(QDialog):
+    """File ▸ Export ▸ Batch Shots from Markers…: which markers cut the shots, and whether the
+    queued exports start at once. Automation ids: ``batchShots.kind``, ``batchShots.start``,
+    ``batchShots.ok``, ``batchShots.cancel``."""
+
+    def __init__(self, parent: QWidget | None, title: str, kind: str = "all", start: bool = False) -> None:
+        super().__init__(parent)
+        self.setObjectName("batchShots")
+        self.setWindowTitle(title)
+        form = QFormLayout(self)
+        self.kind = QComboBox(self)
+        self.kind.setObjectName("batchShots.kind")
+        for value, text in SHOT_KINDS:
+            self.kind.addItem(tr(text), value)
+        self.kind.setCurrentIndex(max(0, self.kind.findData(kind)))
+        form.addRow(tr("Markers"), self.kind)
+        self.start = QCheckBox(tr("Start Export Queue"), self)
+        self.start.setObjectName("batchShots.start")
+        self.start.setChecked(start)
+        form.addRow(self.start)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel, self)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setObjectName("batchShots.ok")
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setObjectName("batchShots.cancel")
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        form.addRow(buttons)
+
+    def chosen(self) -> dict[str, Any]:
+        return {"kind": str(self.kind.currentData()), "start": self.start.isChecked()}
+
+
+def batch_shots_params(parent: QWidget, command: Command, project_path: str | None, given: dict[str, Any]) -> dict[str, Any]:
+    """The marker kind and the start switch, then the folder of the files. Parameters the caller
+    already gave (a script, a control channel) are kept and not asked again; cancelling either
+    step queues nothing."""
+    out: dict[str, Any] = dict(given)
+    if "kind" not in out or "start" not in out:
+        known = {v for v, _ in SHOT_KINDS}
+        kind = str(out.get("kind", "all"))
+        dlg = BatchShotsDialog(parent, tr(command.label), kind if kind in known else "all", bool(out.get("start", False)))
+        if dlg.exec() != QDialog.DialogCode.Accepted:
+            return {"__cancel__": True}
+        out.setdefault("kind", dlg.chosen()["kind"])
+        out.setdefault("start", dlg.chosen()["start"])
+    if "exportPath" not in out:
+        folder = QFileDialog.getExistingDirectory(parent, tr("Export folder"), locations.start_dir("export", project_path))
+        if not folder:
+            return {"__cancel__": True}
+        locations.remember("export", folder)
+        out["exportPath"] = folder
+    return out
 
 
 # The formats `captions.export` writes (cfa4_captions::Format::ALL): extension, name.
@@ -448,12 +514,12 @@ class ErrorDialog(QDialog):
         self.message.setWordWrap(True)
         self.message.setMaximumWidth(460)
         self.message.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.message.setStyleSheet("font-family: monospace; font-size: 11px;")
+        self.message.setStyleSheet(f"font-family: monospace; font-size: {scale.font_px(11)}px;")
         layout.addWidget(self.message)
         self.details = QLabel(self)
         self.details.setObjectName("error.details")
         self.details.setWordWrap(True)
-        self.details.setStyleSheet("font-size: 11px;")
+        self.details.setStyleSheet(f"font-size: {scale.font_px(11)}px;")
         layout.addWidget(self.details)
         row = QHBoxLayout()
         save_button = QPushButton(tr("Save Project"), self)

@@ -22,6 +22,7 @@ from typing import Any, Protocol
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import (
+    QAbstractButton,
     QCheckBox,
     QComboBox,
     QFileDialog,
@@ -34,6 +35,8 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSplitter,
     QStackedWidget,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -41,32 +44,47 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from .model import (
+    ACTIVITY_LABELS,
     ASPECTS,
     CAPTION_STYLES,
+    DUB_ORIGINAL,
     DEFAULT_ZONE,
     FIT_MODES,
+    MAX_STICKER_TEXT,
+    MAX_VARIANTS,
+    REVEAL_PRESETS,
     SPLIT_LAYOUTS,
+    STICKER_PLACES,
+    STICKER_STYLES,
     STEP_LABELS,
     SUGGEST_LENGTHS,
     SUGGEST_REASONS,
+    VARIANT_COLUMNS,
+    Activity,
     CaptionLine,
     Narration,
     QuickState,
     Suggestion,
+    VariantRow,
     apply_suggestion_request,
     caption_text_request,
     captions_request,
+    reveal_request,
+    sticker_request,
     clip_at,
+    dub_request,
     face_model_plan,
     fit_request,
     parse_state,
     parse_suggestions,
+    parse_voices,
     replace_shot_request,
     seconds_label,
     split_request,
     suggest_request,
     swap_moves,
     template_request,
+    variants_request,
 )
 
 MEDIA_FILTER = (
@@ -126,6 +144,7 @@ class QuickClipWindow(QWidget):
         self._quitting = False
         self._refresh_due = False
         self._transcribing = False
+        self.activity = Activity()
         self.suggestions: tuple[Suggestion, ...] = ()
         # the quick clip (sequence, length) the suggestions were found in: an edit makes them stale
         self._suggested_for: tuple[int | None, int] | None = None
@@ -198,6 +217,10 @@ class QuickClipWindow(QWidget):
         self.status = QLabel(self)
         self.status.setObjectName("quickClip.status")
         self.status.setWordWrap(True)
+        # the status bar's activity indicator (F4): TRANSCRIPT, GENERATING or ERROR
+        self.activity_label = QLabel(self)
+        self.activity_label.setObjectName("quickClip.activity")
+        self.activity_label.setStyleSheet("font-weight: bold")
 
         split = QSplitter(Qt.Orientation.Horizontal, self)
         split.setObjectName("quickClip.split")
@@ -212,7 +235,11 @@ class QuickClipWindow(QWidget):
         bottom.addWidget(self.clips, 1)
         bottom.addWidget(self.length)
         layout.addLayout(bottom)
-        layout.addWidget(self.status)
+        status_row = QHBoxLayout()
+        status_row.addWidget(self.status, 1)
+        status_row.addWidget(self.activity_label)
+        layout.addLayout(status_row)
+        self._show_activity()
         self.steps.setCurrentRow(0)
         self._refresh_timer = QTimer(self, singleShot=True, interval=40)
         self._refresh_timer.timeout.connect(self.refresh)
@@ -339,7 +366,55 @@ class QuickClipWindow(QWidget):
         v.addWidget(self.caption_list, 1)
         v.addWidget(self.caption_text)
         v.addWidget(self.caption_apply_button)
+        v.addWidget(self._reveal_box(page))
         return page
+
+    def _reveal_box(self, page: QWidget) -> QWidget:
+        """Reveals and stickers (F2): the texts appear on the beat; a sticker is a short text on a
+        badge at the playhead. Both stay ordinary, editable text layers."""
+        box = QWidget(page)
+        box.setObjectName("quickClip.revealBox")
+        self.reveal_preset = QComboBox(box)
+        self.reveal_preset.setObjectName("quickClip.revealPreset")
+        for preset, label in REVEAL_PRESETS.items():
+            self.reveal_preset.addItem(tr(label), preset)
+        self.reveal_on_beat = QCheckBox(tr("Start on the beat"), box)
+        self.reveal_on_beat.setObjectName("quickClip.revealOnBeat")
+        self.reveal_on_beat.setChecked(True)
+        self.reveal_button = self._button("quickClip.reveal", tr("Reveal Texts"), self.reveal_texts)
+        self.sticker_text = QLineEdit(box)
+        self.sticker_text.setObjectName("quickClip.stickerText")
+        self.sticker_text.setMaxLength(MAX_STICKER_TEXT)
+        self.sticker_text.setPlaceholderText(tr("Sticker text, e.g. NEW!"))
+        self.sticker_text.textChanged.connect(lambda _t: self._update_buttons())
+        self.sticker_style = QComboBox(box)
+        self.sticker_style.setObjectName("quickClip.stickerStyle")
+        for style, label in STICKER_STYLES.items():
+            self.sticker_style.addItem(tr(label), style)
+        self.sticker_place = QComboBox(box)
+        self.sticker_place.setObjectName("quickClip.stickerPlace")
+        for place, label in STICKER_PLACES.items():
+            self.sticker_place.addItem(tr(label), place)
+        self.sticker_button = self._button("quickClip.sticker", tr("Add Sticker"), self.add_sticker)
+        self.reveal_status = QLabel(box)
+        self.reveal_status.setObjectName("quickClip.revealStatus")
+        self.reveal_status.setWordWrap(True)
+        v = QVBoxLayout(box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(QLabel(tr("Reveals and Stickers"), box))
+        row = QHBoxLayout()
+        row.addWidget(self.reveal_preset, 1)
+        row.addWidget(self.reveal_on_beat)
+        v.addLayout(row)
+        v.addWidget(self.reveal_button)
+        row = QHBoxLayout()
+        row.addWidget(self.sticker_text, 1)
+        row.addWidget(self.sticker_style)
+        row.addWidget(self.sticker_place)
+        v.addLayout(row)
+        v.addWidget(self.sticker_button)
+        v.addWidget(self.reveal_status)
+        return box
 
     def _audio_page(self) -> QWidget:
         """Narration and Fit-to-Clip (F4): add a narration, pick one, fit it to the clip under it."""
@@ -380,6 +455,26 @@ class QuickClipWindow(QWidget):
         row.addWidget(self.listen_button)
         row.addWidget(self.apply_button)
         v.addLayout(row)
+        # Quick Dub (F4): the speech spoken again by a narration voice, sentence by sentence
+        self.dub_voice = QComboBox(page)
+        self.dub_voice.setObjectName("quickClip.dubVoice")
+        self.dub_language = QComboBox(page)
+        self.dub_language.setObjectName("quickClip.dubLanguage")
+        self.dub_original = QComboBox(page)
+        self.dub_original.setObjectName("quickClip.dubOriginal")
+        for key, label in DUB_ORIGINAL.items():
+            self.dub_original.addItem(tr(label), key)
+        self.dub_button = self._button("quickClip.dub", tr("Quick Dub"), self.quick_dub)
+        self.dub_status = QLabel(page)
+        self.dub_status.setObjectName("quickClip.dubStatus")
+        self.dub_status.setWordWrap(True)
+        self._dubbing = False
+        v.addWidget(QLabel(tr("Quick Dub"), page))
+        v.addWidget(self.dub_voice)
+        v.addWidget(self.dub_language)
+        v.addWidget(self.dub_original)
+        v.addWidget(self.dub_button)
+        v.addWidget(self.dub_status)
         v.addStretch(1)
         self._show_suggestion(None)
         return page
@@ -394,8 +489,52 @@ class QuickClipWindow(QWidget):
         v = QVBoxLayout(page)
         v.addWidget(self.check_button)
         v.addWidget(self.check_result)
+        v.addSpacing(8)
+        v.addWidget(self._variants_box(page))
         v.addStretch(1)
         return page
+
+    def _variants_box(self, page: QWidget) -> QWidget:
+        """Variants (F5): one row per version of the clip (hook, call to action, narrator,
+        language, aspect); Make Variants makes them all in one undo step, each its own sequence
+        and export."""
+        box = QWidget(page)
+        box.setObjectName("quickClip.variantsBox")
+        self._variant_voices: list[tuple[str, str]] = []
+        self.variant_table = QTableWidget(0, len(VARIANT_COLUMNS), box)
+        self.variant_table.setObjectName("quickClip.variantTable")
+        self.variant_table.setHorizontalHeaderLabels([tr(c) for c in VARIANT_COLUMNS])
+        self.variant_table.verticalHeader().setVisible(False)
+        self.variant_table.setCornerButtonEnabled(False)
+        for corner in self.variant_table.findChildren(QAbstractButton):
+            corner.setObjectName("quickClip.variantTableCorner")  # Qt's own select-all button
+        self.variant_table.setMinimumHeight(140)
+        self.variant_table.itemSelectionChanged.connect(self._update_buttons)
+        self.variant_add_button = self._button("quickClip.addVariant", tr("Add Variant"), self.add_variant)
+        self.variant_remove_button = self._button("quickClip.removeVariant", tr("Remove Variant"), self.remove_variant)
+        self.variant_export = QCheckBox(tr("Queue for export"), box)
+        self.variant_export.setObjectName("quickClip.variantExport")
+        self.variant_export.setChecked(True)
+        self.variant_button = self._button("quickClip.makeVariants", tr("Make Variants"), self.make_variants)
+        self.variant_button.setToolTip(
+            tr("Every row becomes its own sequence from this clip: the media is shared, only the differences are new")
+        )
+        self.variant_status = QLabel(box)
+        self.variant_status.setObjectName("quickClip.variantStatus")
+        self.variant_status.setWordWrap(True)
+        v = QVBoxLayout(box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(QLabel(tr("Variants"), box))
+        v.addWidget(self.variant_table, 1)
+        row = QHBoxLayout()
+        row.addWidget(self.variant_add_button)
+        row.addWidget(self.variant_remove_button)
+        row.addStretch(1)
+        row.addWidget(self.variant_export)
+        v.addLayout(row)
+        v.addWidget(self.variant_button)
+        v.addWidget(self.variant_status)
+        return box
 
     # ----- entering and leaving -----
     def enter(self, request: tuple[str, dict[str, Any]] = ("quickClip.open", {})) -> None:
@@ -415,6 +554,9 @@ class QuickClipWindow(QWidget):
         self.activateWindow()
         command, params = request
         self.run(command, params)
+        if self.dub_voice.count() == 0:
+            # the narration voices for Quick Dub (asked again on every entry until there are some)
+            self.engine.execute("tts.voices", {}, on_reply=lambda r, _b: self._show_voices(r), on_error=lambda _m: None)
 
     def give_back_monitor(self) -> None:
         if self.monitor is not None:
@@ -441,15 +583,49 @@ class QuickClipWindow(QWidget):
         self.host.quit_from_quick_clip()
 
     # ----- engine -----
-    def run(self, command: str, params: dict[str, Any]) -> None:
-        """An engine command, then the quick clip's state again; errors go to the window's status."""
-        self.engine.execute(command, params, on_reply=lambda r, _b: self._done(command, r), on_error=self._failed)
+    def run(self, command: str, params: dict[str, Any], activity: str | None = None) -> None:
+        """An engine command, then the quick clip's state again; errors go to the window's status.
+        ``activity`` (``transcribing``, ``generating``) shows in the status bar while it runs."""
+        if activity is None:
+            self.engine.execute(command, params, on_reply=lambda r, _b: self._done(command, r), on_error=self._failed)
+            return
+        self._begin(activity)
+
+        def done(result: Any, _b: bytes | None) -> None:
+            self._end(activity)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self._end(activity, message)
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=done, on_error=failed)
+
+    # ----- the status bar's activity indicator (F4) -----
+    def _begin(self, kind: str) -> None:
+        self.activity.start(kind)
+        self._show_activity()
+
+    def _end(self, kind: str, error: str | None = None) -> None:
+        self.activity.finish(kind, error)
+        self._show_activity()
+
+    def _show_activity(self) -> None:
+        """TRANSCRIPT, GENERATING or ERROR (the message as its tooltip); nothing when idle. The
+        state is the label's ``activity`` property, for agents and tests."""
+        state = self.activity.state
+        self.activity_label.setProperty("activity", state)
+        self.activity_label.setText(tr(ACTIVITY_LABELS[state]) if state in ACTIVITY_LABELS else "")
+        self.activity_label.setToolTip((self.activity.error or "") if state == "error" else "")
+        self.activity_label.setVisible(bool(state))
 
     def _done(self, command: str, result: Any) -> None:
         if command == "quickClip.newFromMedia" and isinstance(result, dict):
             errors = [e for e in result.get("importErrors") or [] if isinstance(e, str)]
             if errors:
                 self._say(fmt("Some files were not imported: {errors}", errors="; ".join(errors)))
+        self.activity.succeed()
+        self._show_activity()
         if command == "quickClip.templateFromReference" and isinstance(result, dict):
             template = result.get("template")
             shots = template.get("shots") if isinstance(template, dict) else None
@@ -461,6 +637,8 @@ class QuickClipWindow(QWidget):
         self.schedule_refresh()
 
     def _failed(self, message: str) -> None:
+        self.activity.fail(str(message))
+        self._show_activity()
         self._say(str(message))
         self.host.schedule_refresh()
         self.schedule_refresh()
@@ -513,6 +691,7 @@ class QuickClipWindow(QWidget):
             if chosen is not None and n.clip == chosen.clip:
                 self.narration.setCurrentIndex(self.narration.count() - 1)
         self._show_captions(state)
+        self._show_dub(state)
         if self.suggestions and self._suggested_for != (state.sequence, state.duration):
             self._show_suggestions(())
             self.suggest_status.setText(tr("The clip changed: find clips again"))
@@ -542,10 +721,25 @@ class QuickClipWindow(QWidget):
         has_narration = self.chosen_narration() is not None
         self.add_narration_button.setEnabled(self.state.sequence is not None)
         self.fit_button.setEnabled(has_narration)
+        self.dub_button.setEnabled(
+            self.state.sequence is not None
+            and self.dub_voice.count() > 0
+            and not self._dubbing
+            and not self._transcribing
+        )
         self.editor_button.setEnabled(self.state.sequence is not None)
         self.make_captions_button.setEnabled(self.state.sequence is not None and not self._transcribing)
         self.caption_apply_button.setEnabled(self.chosen_caption() is not None and not self._transcribing)
         self.suggest_button.setEnabled(self.state.sequence is not None and not self._transcribing)
+        self.reveal_button.setEnabled(self.state.sequence is not None)
+        self.sticker_button.setEnabled(self.state.sequence is not None and bool(self.sticker_text.text().strip()))
+        self.variant_add_button.setEnabled(
+            self.state.sequence is not None and self.variant_table.rowCount() < MAX_VARIANTS
+        )
+        self.variant_remove_button.setEnabled(self.variant_table.currentRow() >= 0)
+        self.variant_button.setEnabled(
+            self.state.sequence is not None and self.variant_table.rowCount() > 0 and not self._dubbing
+        )
         chosen_suggestion = self.chosen_suggestion() is not None
         self.suggest_play_button.setEnabled(chosen_suggestion)
         self.suggest_use_button.setEnabled(chosen_suggestion and not self._transcribing)
@@ -675,7 +869,7 @@ class QuickClipWindow(QWidget):
             return
         index = self.clips.currentRow()
         at = self.state.clips[index].start if 0 <= index < len(self.state.clips) else 0
-        self.run("tts.create", {"text": text, "time": at})
+        self.run("tts.create", {"text": text, "time": at}, "generating")
 
     def fit_to_clip(self) -> None:
         n = self.chosen_narration()
@@ -684,8 +878,10 @@ class QuickClipWindow(QWidget):
         if n is None or request is None:
             return
         command, params = request
+        self._begin("generating")
 
         def fitted(result: Any, _b: bytes | None) -> None:
+            self._end("generating")
             if not isinstance(result, dict):
                 return
             if result.get("applied") is False:
@@ -708,6 +904,8 @@ class QuickClipWindow(QWidget):
         self.engine.execute(command, params, on_reply=fitted, on_error=self._fit_failed)
 
     def _fit_failed(self, message: str) -> None:
+        """A narration job (fit, listen, apply) failed."""
+        self._end("generating", str(message))
         self.fit_result.setText(str(message))
         self._failed(message)
 
@@ -726,12 +924,13 @@ class QuickClipWindow(QWidget):
         text = self.suggestion.toPlainText().strip()
         if clip is None or not text:
             return
-        self.engine.execute(
-            "tts.preview",
-            {"clip": clip, "text": text},
-            on_reply=lambda _r, _b: self.host.play_tts_preview(),
-            on_error=self._fit_failed,
-        )
+        self._begin("generating")
+
+        def heard(_r: Any, _b: bytes | None) -> None:
+            self._end("generating")
+            self.host.play_tts_preview()
+
+        self.engine.execute("tts.preview", {"clip": clip, "text": text}, on_reply=heard, on_error=self._fit_failed)
 
     def apply_suggestion(self) -> None:
         """The text as it stands in the box, spoken and fitted to the clip (one undo step)."""
@@ -742,13 +941,97 @@ class QuickClipWindow(QWidget):
         if request is None:
             return
         command, params = request
+        self._begin("generating")
 
         def applied(result: Any, _b: bytes | None) -> None:
+            self._end("generating")
             self._show_suggestion(None)
             self.fit_result.setText(tr("Narration fitted to the clip."))
             self._done(command, result)
 
         self.engine.execute(command, params, on_reply=applied, on_error=self._fit_failed)
+
+    # ----- Quick Dub (F4) -----
+    def _show_dub(self, state: QuickState) -> None:
+        """The languages to dub into (only with a translation engine) and the last dub."""
+        chosen = self.dub_language.currentData()
+        self.dub_language.clear()
+        self.dub_language.addItem(tr("The transcript's language"), None)
+        for code in state.dub_languages:
+            self.dub_language.addItem(code, code)
+            if code == chosen:
+                self.dub_language.setCurrentIndex(self.dub_language.count() - 1)
+        translating = bool(state.dub_languages)
+        self.dub_language.setEnabled(translating)
+        self.dub_language.setToolTip(
+            ""
+            if translating
+            else tr(
+                "Translation needs a translation model; none is installed, so the dub keeps the transcript's language"
+            )
+        )
+        if state.dub is not None and not self.dub_status.text():
+            self.dub_status.setText(
+                fmt("Dubbed: {count} sentences ({language})", count=state.dub.clips, language=state.dub.language)
+            )
+
+    def _show_voices(self, result: Any) -> None:
+        """The installed narration voices (no voice cloning: only these)."""
+        chosen = self.dub_voice.currentData()
+        self.dub_voice.clear()
+        default = result.get("defaultVoice") if isinstance(result, dict) else None
+        self._variant_voices = []
+        for v in parse_voices(result):
+            if not v.installed:
+                continue
+            self._variant_voices.append((f"{v.name} ({v.language})", v.id))
+            self.dub_voice.addItem(f"{v.name} ({v.language})", v.id)
+            if v.id == (chosen or default):
+                self.dub_voice.setCurrentIndex(self.dub_voice.count() - 1)
+        self._update_buttons()
+
+    def quick_dub(self) -> None:
+        """Dub the quick clip; it needs a transcript first (Captions ▸ Make Captions)."""
+        if self.state.untranscribed:
+            self.dub_status.setText(tr("Transcribe the clip first: Captions ▸ Make Captions"))
+            return
+        voice = self.dub_voice.currentData()
+        language = self.dub_language.currentData()
+        request = dub_request(
+            voice if isinstance(voice, str) else None,
+            language if isinstance(language, str) else None,
+            str(self.dub_original.currentData() or ""),
+        )
+        if request is None:
+            return
+        command, params = request
+        self._dubbing = True
+        self._begin("generating")
+        self.dub_status.setText(tr("Dubbing…"))
+        self._update_buttons()
+
+        def dubbed(result: Any, _b: bytes | None) -> None:
+            self._dubbing = False
+            self._end("generating")
+            d = result.get("dubbed") if isinstance(result, dict) else None
+            segments = d.get("segments") if isinstance(d, dict) else None
+            overflow = d.get("overflow") if isinstance(d, dict) else None
+            count = len(segments) if isinstance(segments, list) else 0
+            too_long = len(overflow) if isinstance(overflow, list) else 0
+            text = fmt("{count} sentences dubbed", count=count)
+            if too_long:
+                text += " · " + fmt("{count} too long: shorten them with Fit to Clip", count=too_long)
+            self.dub_status.setText(text)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self._dubbing = False
+            self._end("generating", message)
+            self._update_buttons()
+            self.dub_status.setText(str(message))
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=dubbed, on_error=failed)
 
     # ----- captions (F2) -----
     def _show_captions(self, state: QuickState) -> None:
@@ -807,11 +1090,13 @@ class QuickClipWindow(QWidget):
         def start(model_id: str | None) -> None:
             command, params = captions_request(style, model_id)
             self._transcribing = True
+            self._begin("transcribing")
             self.captions_status.setText(tr("Transcribing…"))
             self._update_buttons()
 
             def made(result: Any, _b: bytes | None) -> None:
                 self._transcribing = False
+                self._end("transcribing")
                 self._update_buttons()
                 count = result.get("captions") if isinstance(result, dict) else None
                 self.captions_status.setText(fmt("{count} captions", count=count if isinstance(count, int) else 0))
@@ -819,6 +1104,7 @@ class QuickClipWindow(QWidget):
 
             def failed(message: str) -> None:
                 self._transcribing = False
+                self._end("transcribing", message)
                 self._update_buttons()
                 self.captions_status.setText(str(message))
                 self._failed(message)
@@ -837,6 +1123,38 @@ class QuickClipWindow(QWidget):
         request = caption_text_request(c, self.caption_text.toPlainText()) if c is not None else None
         if request is not None:
             self.run(*request)
+
+    # ----- reveals and stickers (F2) -----
+    def reveal_texts(self) -> None:
+        command, params = reveal_request(str(self.reveal_preset.currentData() or ""), self.reveal_on_beat.isChecked())
+
+        def done(result: Any, _b: bytes | None) -> None:
+            revealed = result.get("revealed") if isinstance(result, dict) else None
+            clips = revealed.get("clips") if isinstance(revealed, dict) else None
+            count = len(clips) if isinstance(clips, list) else 0
+            text = fmt("{count} texts revealed", count=count)
+            note = revealed.get("beatsNote") if isinstance(revealed, dict) else None
+            if isinstance(note, str) and note:
+                text += "\n" + note
+            self.reveal_status.setText(text)
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            self.reveal_status.setText(str(message))
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=done, on_error=failed)
+
+    def add_sticker(self) -> None:
+        request = sticker_request(
+            self.sticker_text.text(),
+            str(self.sticker_style.currentData() or ""),
+            str(self.sticker_place.currentData() or ""),
+        )
+        if request is None:
+            return
+        self.reveal_status.setText("")
+        self.run(*request)
 
     # ----- clip suggestions (F3) -----
     def chosen_suggestion(self) -> Suggestion | None:
@@ -876,6 +1194,8 @@ class QuickClipWindow(QWidget):
             self._show_suggestions(parse_suggestions(result))
 
         def failed(message: str) -> None:
+            if self._transcribing:
+                self._end("transcribing", message)
             self._transcribing = False
             self.suggest_status.setText(str(message))
             self._update_buttons()
@@ -892,6 +1212,7 @@ class QuickClipWindow(QWidget):
 
         def transcribe(model_id: str | None) -> None:
             self._transcribing = True
+            self._begin("transcribing")
             self.suggest_status.setText(tr("Transcribing…"))
             self._update_buttons()
             generate: dict[str, Any] = {"items": items}
@@ -900,6 +1221,7 @@ class QuickClipWindow(QWidget):
 
             def done(_r: Any, _b: bytes | None) -> None:
                 self._transcribing = False
+                self._end("transcribing")
                 self._update_buttons()
                 self.host.schedule_refresh()
                 self.schedule_refresh()
@@ -947,3 +1269,89 @@ class QuickClipWindow(QWidget):
         request = replace_shot_request(clip, path)
         if request is not None:
             self.run(*request)
+
+    # ----- variants (F5) -----
+    def _combo(self, oid: str, items: list[tuple[str, str | None]]) -> QComboBox:
+        c = QComboBox(self.variant_table)
+        c.setObjectName(oid)
+        for label, data in items:
+            c.addItem(label, data)
+        return c
+
+    def add_variant(self) -> None:
+        """A new row: the clip as it is until a cell is filled in."""
+        t = self.variant_table
+        if t.rowCount() >= MAX_VARIANTS:
+            return
+        r = t.rowCount()
+        t.insertRow(r)
+        for col in range(3):
+            t.setItem(r, col, QTableWidgetItem(""))
+        voices: list[tuple[str, str | None]] = [(tr("The quick clip's sound"), None)]
+        voices += [(label, vid) for label, vid in self._variant_voices]
+        t.setCellWidget(r, 3, self._combo("quickClip.variantVoice", voices))
+        languages: list[tuple[str, str | None]] = [(tr("The transcript's language"), None)]
+        languages += [(code, code) for code in self.state.dub_languages]
+        language = self._combo("quickClip.variantLanguage", languages)
+        if not self.state.dub_languages:
+            language.setEnabled(False)
+            language.setToolTip(
+                tr(
+                    "Translation needs a translation model; none is installed, so the dub keeps the transcript's language"
+                )
+            )
+        t.setCellWidget(r, 4, language)
+        aspects: list[tuple[str, str | None]] = [(tr("Same aspect"), None)] + [(a, a) for a in ASPECTS]
+        t.setCellWidget(r, 5, self._combo("quickClip.variantAspect", aspects))
+        t.setCurrentCell(r, 0)
+        self._update_buttons()
+
+    def remove_variant(self) -> None:
+        r = self.variant_table.currentRow()
+        if r >= 0:
+            self.variant_table.removeRow(r)
+        self._update_buttons()
+
+    def variant_rows(self) -> list[VariantRow]:
+        """The table as the user filled it in."""
+        t = self.variant_table
+        out: list[VariantRow] = []
+        for r in range(t.rowCount()):
+            texts = [cell.text() if (cell := t.item(r, c)) is not None else "" for c in range(3)]
+            data: list[str | None] = []
+            for c in (3, 4, 5):
+                w = t.cellWidget(r, c)
+                value = w.currentData() if isinstance(w, QComboBox) else None
+                data.append(value if isinstance(value, str) else None)
+            out.append(VariantRow(texts[0], texts[1], texts[2], data[0], data[1], data[2]))
+        return out
+
+    def make_variants(self) -> None:
+        """Every row of the table as its own sequence (one undo step), queued for export."""
+        request = variants_request(self.variant_rows(), self.variant_export.isChecked())
+        if request is None:
+            self.variant_status.setText(
+                tr("Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect")
+            )
+            return
+        command, params = request
+        dubbing = any("voice" in v or "language" in v for v in params["variants"])
+        if dubbing:
+            self._begin("generating")
+        self.variant_status.setText(tr("Making variants…"))
+
+        def made(result: Any, _b: bytes | None) -> None:
+            if dubbing:
+                self._end("generating")
+            rows = result.get("made") if isinstance(result, dict) else None
+            count = len(rows) if isinstance(rows, list) else 0
+            self.variant_status.setText(fmt("{count} variants made", count=count))
+            self._done(command, result)
+
+        def failed(message: str) -> None:
+            if dubbing:
+                self._end("generating", message)
+            self.variant_status.setText(str(message))
+            self._failed(message)
+
+        self.engine.execute(command, params, on_reply=made, on_error=failed)

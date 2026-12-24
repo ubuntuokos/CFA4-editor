@@ -376,6 +376,8 @@ struct State {
     adapters: HashMap<String, Running>,
     adapter_retry: HashMap<String, Instant>,
     reader: Option<MidiReader>,
+    /// F1b-E: feedback toward the controllers (planning, rate limit, writer).
+    feedback: crate::serve_feedback::Host,
     seen_lost: u64,
     router: Router,
     hid: HashMap<String, HidReader>,
@@ -654,6 +656,9 @@ pub fn state(s: &Session) -> Value {
     let latency: serde_json::Map<String, Value> = STATE.with(|st| st.borrow().latency.iter().map(|(d, l)| (d.clone(), l.json())).collect());
     if let Some(o) = v.as_object_mut() {
         o.insert("latency".into(), Value::Object(latency));
+        if let Some(w) = STATE.with(|st| st.borrow().feedback.stats()) {
+            o.insert("midiOut".into(), json!({"sent": w.sent, "dropped": w.dropped, "offline": w.offline, "errors": w.errors}));
+        }
     }
     v
 }
@@ -685,7 +690,9 @@ fn publish_counters() {
 pub fn upkeep(s: &Session) -> Vec<Value> {
     // MG7 E6: the stored per-device switches (`evdevDevices`) count from the first scan
     gesture_ui::evdev_load(s);
-    let prefs = &s.prefs.control_surfaces;
+    // the assignments of an embedded profile (X-Touch Mini, nanoKONTROL2) lie under the user's own
+    let effective = cfa4_engine::surface_builtin::effective(&s.prefs.control_surfaces);
+    let prefs = &*effective;
     STATE.with(|st| {
         let mut st = st.borrow_mut();
         let now = Instant::now();
@@ -874,7 +881,13 @@ fn midi_upkeep(st: &mut State, prefs: &ControlSurfacePrefs, now: Instant) -> Vec
     let new_lost = lost.saturating_sub(st.seen_lost);
     st.seen_lost = lost;
     surface_runtime::with(|rt| rt.set_counters(counters, dropped));
+    // a controller repeating what we just sent it (a motor fader) is not a hand
+    let at = cfa4_surface_model::MonoNs(cfa4_surface_adapters::wire::monotonic_ns());
+    let messages: Vec<MidiMessage> = messages.into_iter().filter(|m| !st.feedback.is_echo(&m.device.0, &m.raw, at)).collect();
     out.extend(st.router.route(prefs, messages, inputs, new_lost, now));
+    if let Some(e) = st.feedback.pump(prefs, now, at) {
+        st.note_error("alsa_unavailable", &format!("MIDI out: {e}"), now, &mut out);
+    }
     if let Some(e) = st.router.monitor.as_mut().and_then(|b| b.flush(now)) {
         out.push(e);
     }

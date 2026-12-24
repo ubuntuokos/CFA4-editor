@@ -89,6 +89,12 @@ impl Default for GeneralPrefs {
     }
 }
 
+/// The Qt6 GUI's base font size, in points: the range of `appearance.uiFontSize` and today's size
+/// (a missing key, an old preferences file and an old engine all mean this).
+pub const UI_FONT_SIZE_MIN: u32 = 7;
+pub const UI_FONT_SIZE_MAX: u32 = 24;
+pub const UI_FONT_SIZE_DEFAULT: u32 = 13;
+
 /// Settings ▸ Appearance.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -114,6 +120,10 @@ pub struct AppearancePrefs {
     /// "UI Scale": `auto` (default: the scale the operating system reports) or a fixed
     /// percentage of [`UI_SCALES`] (`100` = one point per physical pixel).
     pub ui_scale: String,
+    /// "UI Font Size" of the Qt6 GUI (CFA4-DESIGN-SYSTEM-001 DS6): the base font size in points,
+    /// [`UI_FONT_SIZE_MIN`] to [`UI_FONT_SIZE_MAX`]; every other size, spacing and control height of
+    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size). The egui editor ignores it.
+    pub ui_font_size: u32,
     /// "Animate zoom, scrolling and menus" (#2325): off, the Timeline zooms and scrolls in one
     /// step and menus, collapsing sections and tooltips appear without a fade.
     pub animations: bool,
@@ -130,6 +140,7 @@ impl Default for AppearancePrefs {
             accessible_contrast: false,
             highlight_color: DEFAULT_HIGHLIGHT.into(),
             ui_scale: "auto".into(),
+            ui_font_size: UI_FONT_SIZE_DEFAULT,
             animations: true,
         }
     }
@@ -1073,6 +1084,11 @@ pub struct TimelinePrefs {
     pub add_tracks_automatically: bool,
     /// Files dropped onto the Timeline are placed directly on it.
     pub drop_import_to_timeline: bool,
+    /// Render previews automatically while nothing else happens (CG4).
+    pub auto_render_previews: bool,
+    pub auto_render_idle_seconds: u32,
+    /// Disk limit of the automatically rendered previews, in GB.
+    pub auto_render_cap_gb: u32,
 }
 
 impl Default for TimelinePrefs {
@@ -1100,6 +1116,9 @@ impl Default for TimelinePrefs {
             restore_open_sequences: true,
             add_tracks_automatically: true,
             drop_import_to_timeline: true,
+            auto_render_previews: false,
+            auto_render_idle_seconds: 5,
+            auto_render_cap_gb: 20,
         }
     }
 }
@@ -1256,7 +1275,7 @@ const STARTUP: &[(&str, &str)] = &[("showHome", "Show Home"), ("openMostRecent",
 const OPENING: &[(&str, &str)] = &[("showOpenDialog", "Show Open Dialog"), ("showHome", "Show Home")];
 const BIN_OPEN: &[(&str, &str)] = &[("openInPlace", "Open in place"), ("openNewTab", "Open new tab"), ("openNewWindow", "Open in new window")];
 const PROJECT_OPEN: &[(&str, &str)] = &[("openNewTab", "Open new tab"), ("openNewWindow", "Open in new window")];
-const THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark"), ("light", "Light")];
+const THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark"), ("light", "Light"), ("cfa4", "CFA4")];
 pub const APPEARANCE_MODES: &[(&str, &str)] = &[("auto", "Sync with system"), ("dark", "Dark"), ("light", "Light")];
 pub const UI_SCALES: &[(&str, &str)] = &[
     ("auto", "Auto (system)"),
@@ -1269,7 +1288,7 @@ pub const UI_SCALES: &[(&str, &str)] = &[
     ("250", "250%"),
     ("300", "300%"),
 ];
-pub const DARK_THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark")];
+pub const DARK_THEMES: &[(&str, &str)] = &[("darkest", "Darkest"), ("dark", "Dark"), ("cfa4", "CFA4")];
 pub const LIGHT_THEMES: &[(&str, &str)] = &[("light", "Light")];
 const MIXDOWN: &[(&str, &str)] = &[("front", "Front Only"), ("frontRear", "Front + Rear"), ("frontLfe", "Front + LFE"), ("frontRearLfe", "Front + Rear + LFE")];
 const MONITOR_MODES: &[(&str, &str)] = &[("speakers", "Speakers (stereo)"), ("binaural", "Headphones (binaural)")];
@@ -1517,6 +1536,7 @@ static CATEGORIES: &[Category] = &[
             b("appearance.accessibleContrast", "Accessible color contrast", true),
             f("appearance.highlightColor", "Highlight Color", Kind::Color, true),
             f("appearance.uiScale", "UI Scale", Kind::Choice(UI_SCALES), true),
+            f("appearance.uiFontSize", "UI Font Size", int(UI_FONT_SIZE_MIN as f64, UI_FONT_SIZE_MAX as f64, "pt"), true),
             b("appearance.animations", "Animate zoom, scrolling and menus", true),
         ],
     },
@@ -1964,6 +1984,9 @@ static CATEGORIES: &[Category] = &[
             b("timeline.returnToBeginning", "At playback end, return to beginning when restarting playback", true),
             b("timeline.outOfSyncUnlinked", "Display out of sync indicators for unlinked clips", false),
             b("timeline.playAfterRendering", "Play after rendering previews", true),
+            b("timeline.autoRenderPreviews", "Render previews automatically when idle", true),
+            f("timeline.autoRenderIdleSeconds", "Idle time before automatic rendering", int(1.0, 600.0, "seconds"), true),
+            f("timeline.autoRenderCapGb", "Disk limit for automatic previews", int(1.0, 1000.0, "GB"), true),
             b("timeline.clipMismatchWarning", "Show Clip Mismatch Warning dialog", false),
             b("timeline.matchFrameSetsIn", "Match frame sets in point", false),
             b("timeline.restoreOpenSequences", "Restore open sequences when opening projects", true),
@@ -2050,6 +2073,13 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
             seen.push(id);
         }
         return Ok(());
+    }
+    if key == "appearance.uiFontSize" {
+        // a whole number of points in the range; the other numbers are only clamped by `sanitize`
+        return match v.as_u64() {
+            Some(n) if (u64::from(UI_FONT_SIZE_MIN)..=u64::from(UI_FONT_SIZE_MAX)).contains(&n) => Ok(()),
+            _ => Err(format!("`{key}` must be a whole number from {UI_FONT_SIZE_MIN} to {UI_FONT_SIZE_MAX}")),
+        };
     }
     let kind = match field(key) {
         Some(f) => f.kind,

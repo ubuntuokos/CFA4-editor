@@ -698,6 +698,23 @@
 	Step Back 1 Frame (Left)	Крок назад на 1 кадр (Left)
 	Play-Stop Toggle (Space)	Відтворення/стоп (Space)
 	Step Forward 1 Frame (Right)	Крок уперед на 1 кадр (Right)
+	Artistic	Художній
+	Undistort	Прибрати спотворення
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радіальний K1
+	Radial K2	Радіальний K2
+	Radial K3	Радіальний K3
+	Tangential P1	Тангенціальний P1
+	Tangential P2	Тангенціальний P2
+	Focal Length (px, 0 = frame width)	Фокусна відстань (px, 0 = ширина кадру)
+	Principal Point	Головна точка
+	Shadow/Reflection Catcher	Приймач тіней і відбиттів
+	Unshadowed Brightness (0 = brightest surface)	Яскравість без тіні (0 = найяскравіша поверхня)
+	Shadow Threshold	Поріг тіні
+	Shadow Density	Щільність тіні
+	Reflectivity	Відбивна здатність
+	Add Reflection To Plate	Додати відбиття до кадру
+	Reflection	Відбиття
 	Go to Out (Shift+O)	До точки виходу (Shift+O)
 	Insert (,)	Вставлення (,)
 	Overwrite (.)	Перезапис (.)
@@ -2804,6 +2821,7 @@
 	Placement:	Розміщення:
 	Sequentially	Послідовно
 	At Unnumbered Markers	На маркерах без номера
+	At Beat Markers	На маркерах ритму
 	Method:	Метод:
 	Insert Edit	Вставлення
 	Overwrite Edit	Перезапис
@@ -4794,6 +4812,7 @@
 	Filter messages	Фільтр повідомлень
 	Idle	Очікування
 	Kernel dropped: {count}	Відкинуто ядром: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Зворотний зв’язок на пристрій: {sent} надіслано, {dropped} відкинуто, {offline} без пристрою, {errors} помилок, {unsupported} не підтримується
 	Learn Assignments…	Навчання призначень…
 	Load profile	Завантажити профіль
 	MIDI Monitor…	Монітор MIDI…
@@ -6399,4 +6418,328 @@
 	Export LUT	Експорт LUT
 	Export this LUT as a CLF, cube or 3DL file	Експортувати цей LUT як файл CLF, cube або 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Рожевий шум з обмеженою смугою за SMPTE ST 2095-1, приблизно −21,5 dBFS RMS, записаний як 24-бітний файл WAV.
+	Spectrogram	Спектрограма
+	No audio to show	Немає звуку для відображення
+	Sequence mix	Мікс секвенції
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	ШІ
+	Kind	Вид
+	Object	Об'єкт
+	Pause	Пауза
+	Resume	Продовжити
+	Skill	Навичка
+	Step	Крок
+	Apply this edit plan?	Застосувати цей план редагування?
+	Plan token	Токен плану
+	Base revision	Базова ревізія
+	Changes	Зміни
+	No changes	Немає змін
+	The project changed; this plan was not applied.	Проєкт змінився; цей план не застосовано.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Додати 3D-світло
+	Add 3D Scene Node	Додати вузол 3D-сцени
+	Add Virtual Camera	Додати віртуальну камеру
+	Scene3d	3D-сцена
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Титри
+	Credits Editor	Редактор титрів
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Відкрити файл або шаблон титрів CFA4 у робочій області «Титри» редактора CFA4 Qt
+	CFA4 credits file	Файл титрів CFA4
+	CFA4 credits template	Шаблон титрів CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic потрібна мова пакета: без неї звук було б позначено як англійський (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Обов'язково (тег RFC 5646, напр. uk-UA)
+	As the sound (RFC 5646 tag, e.g. en-US)	Як у звуку (тег RFC 5646, напр. uk-UA)
+	Sound language	Мова звуку
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Виберіть мову звуку: без неї DCP-o-matic позначить звук як англійський (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut скасовано; нічого не записано.
+	The engine did not start the Smart Cut.	Рушій не запустив Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Стан DCP-o-matic
+	Make DCP with DCP-o-matic…	Створити DCP через DCP-o-matic…
+	Make KDM with DCP-o-matic…	Створити KDM через DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic доступний лише в пакеті .deb програми CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Підключені пристрої
+	What to do	Що робити
+	Device access	Доступ до пристроїв
+	Deck access (udev rule)	Доступ до деків (правило udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Пристрої, які CFA4 зараз читає. Пристрій, що не працює, показує, що сталося і що робити.
+	The device list could not be read: {error}	Не вдалося прочитати список пристроїв: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правило udev, що дозволяє відкривати деки AJAZZ / MiraBox без root. Пакет .deb уже встановлює його; для AppImage або tar-архіву встановіть його тут. Plan… показує точний файл.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правило не можна встановити з цієї збірки. Скопіюйте 71-cfa4-deck-adapters.rules з архіву CFA4 (packaging/linux) до /etc/udev/rules.d/ на хості, перезавантажте udev і підключіть пристрій знову.
+	{pct} %  Paused	{pct} %  Призупинено
+	Batch Shots from Markers…	Пакетний експорт кадрів за маркерами…
+	CLF profile…	Профіль CLF…
+	Check CLF profile	Перевірити профіль CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Перевірити файл CLF за мовленнєвими профілями SMPTE ST 2136-10
+	Broadcast profile	Мовленнєвий профіль
+	The profile the file declares	Профіль, заявлений у файлі
+	{path}: conforms to {profile}	{path}: відповідає {profile}
+	{path}: does not conform to {profile}	{path}: не відповідає {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не вказує мовленнєвий профіль і не відповідає
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Швидкий дубляж
+	Lower the original voice	Приглушити оригінальний голос
+	Mute the original voice	Вимкнути оригінальний голос
+	Keep the original voice	Залишити оригінальний голос
+	The transcript's language	Мова розшифровки
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Для перекладу потрібна модель перекладу; жодної не встановлено, тому дубляж лишається мовою розшифровки
+	Dubbing…	Дубляж…
+	Dubbed: {count} sentences ({language})	Дубльовано: {count} речень ({language})
+	{count} sentences dubbed	Дубльовано речень: {count}
+	{count} too long: shorten them with Fit to Clip	{count} задовгі: скоротіть їх за допомогою «Підігнати під кліп»
+	Transcribe the clip first: Captions ▸ Make Captions	Спершу розшифруйте кліп: Субтитри ▸ Створити субтитри
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	У пакеті є одна придатна для читання карта ресурсів (ASSETMAP.xml або ASSETMAP)
+	The asset map is well-formed and complete	Карта ресурсів правильно сформована і повна
+	Asset map ids are unique	Ідентифікатори в карті ресурсів унікальні
+	Every chunk path is relative and stays inside the package	Кожен шлях фрагмента відносний і залишається всередині пакета
+	Every chunk file exists and is a regular file	Кожен файл фрагмента існує і є звичайним файлом
+	The asset map declares at least one packing list	Карта ресурсів оголошує щонайменше один пакувальний список
+	Every packing list and composition playlist in the package folder is in the asset map	Кожен пакувальний список і кожен плейлист композиції в теці пакета є в карті ресурсів
+	Every packing list is well-formed and complete	Кожен пакувальний список правильно сформований і повний
+	Every packing list asset is in the asset map	Кожен ресурс пакувального списку є в карті ресурсів
+	Every file has the size its packing list declares	Кожен файл має розмір, указаний у його пакувальному списку
+	Every file has the SHA-1 its packing list declares	Кожен файл має SHA-1, указаний у його пакувальному списку
+	Every composition playlist is well-formed and complete	Кожен плейлист композиції правильно сформований і повний
+	Every composition playlist is in a packing list	Кожен плейлист композиції входить до пакувального списку
+	Every reel asset is in a packing list (or the package is a VF)	Кожен ресурс ролика входить до пакувального списку (або пакет є VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration вміщуються в IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ресурси ролика мають однакову тривалість і частоту монтажу
+	Every document is of the profile's standard (SMPTE or Interop)	Кожен документ відповідає стандарту профілю (SMPTE або Interop)
+	Track files are valid MXF of the declared kind	Файли доріжок є чинними MXF заявленого виду
+	Picture codestreams follow the DCI JPEG 2000 profiles	Потоки коду зображення відповідають профілям DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Розмір, співвідношення сторін і частота кадрів зображення відповідають кінематографічному формату
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Файли звукових доріжок — 24-бітний PCM 48/96 кГц із чинним розкладом каналів
+	Loudness and peaks are measured and within the profile	Гучність і піки виміряно, і вони вкладаються в профіль
+	Immersive audio track files are valid IAB	Файли доріжок імерсивного звуку є чинними IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Файли доріжок допоміжних даних (ST 429-14) — MXF із частотою й довжиною ресурсу ролика; невідомі типи даних повідомляються, але не вважаються помилкою
+	Subtitle and caption documents and their fonts are valid	Документи субтитрів і титрів та їхні шрифти чинні
+	The content title follows the ISDCF naming convention	Назва вмісту відповідає угоді про імена ISDCF
+	Signatures of CPL and PKL verify	Підписи CPL і PKL правильні
+	The signer certificate chain is valid	Ланцюжок сертифікатів підписувача чинний
+	Composition markers are present and in range	Маркери композиції присутні й у припустимих межах
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Розмір зображення, частота кадрів і 2D/3D відповідають одному з форматів таблиці 1 RDD 52 (без контейнера Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Кожен кадр зображення має маркер TLM (RDD 52, розділ 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Файли звукових доріжок дискретизовано на 48 кГц (RDD 52, розділ 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композиція відповідає розділам 8.1–8.5 і 8.7 RDD 52 (анотація, точка входу синхронізованого тексту, хеші, маркери, підпис)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Пакувальний список відповідає розділу 9 RDD 52 (анотація, підпис)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Якщо будь-який файл доріжки композиції зашифровано, зашифровано всі (RDD 52, розділ 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композиція має CompositionMetadataAsset (RDD 52, розділ 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Зашифровані файли доріжок містять код цілісності HMAC-SHA1 (RDD 52, розділ 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	У композиції немає MainCaption і ClosedSubtitle; доріжки субтитрів і прихованих титрів однакові на кожному ролику (RDD 52, розділ 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Синхронізований текст відповідає розділам 7.2 і 10.4 RDD 52, а для прихованих титрів — ISDCF Doc 9 (мова, час початку, тривалість показу, без зображень, згасань і перекриттів)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Файли звукових доріжок мають Channel Configuration 4, мітки MCA без групи груп звукового поля, без мітки на каналах 9, 10 і 16 та однаковий розклад на кожному ролику (RDD 52, розділ 10.3)
+	Reference engine messages outside the catalogue rules	Повідомлення еталонного рушія поза правилами каталогу
+	Quick Scan	Швидка перевірка
+	Full Integrity	Повна цілісність
+	SMPTE Cinema	Кіно SMPTE
+	Interop Cinema	Кіно Interop
+	Subtitle & Accessibility	Субтитри та доступність
+	Audio Quality	Якість звуку
+	Delivery Preflight	Перевірка перед видачею
+	The details of a finding are shown in English.	Подробиці зауваження показано англійською.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Кожне значення Language є правильно побудованим мовним тегом (RFC 5646)
+	Rolling Shutter Repair	Виправлення rolling shutter
+	Light Wrap	Обгортання світлом
+	Wrap Width	Ширина обгортання
+	Wrap Intensity	Сила обгортання
+	Encrypt for players (CENC)	Шифрувати для програвачів (CENC)
+	Key file (created if missing)	Файл ключа (створюється, якщо відсутній)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Кожен, хто має файл ключа, може відтворити відео; зберігайте його надійно. Без сервера ліцензій, без DRM.
+	Choose a key file.	Виберіть файл ключа.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Дослідницький каталог драйверів
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Це список для вивчення, а не список підтримуваних пристроїв. CFA4 не встановлює драйвери: залиште драйвер, який ваша система вже використовує.
+	The driver catalog could not be read.	Не вдалося прочитати каталог драйверів.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset вказує DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 і містить припустиму MainSoundConfiguration (RDD 52, розділ 8.6, ST 429-16)
+	Cloner…	Клонер…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ТРАНСКРИПЦІЯ
+	GENERATING	ГЕНЕРУВАННЯ
+	ERROR	ПОМИЛКА
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset задає збережену й активну область зображення файлу відеодоріжки та рівно один елемент MCASubDescriptors (RDD 52, розділ 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варіанти
+	Hook	Гачок
+	Call to action	Заклик до дії
+	Narrator	Диктор
+	Add Variant	Додати варіант
+	Remove Variant	Вилучити варіант
+	Queue for export	Поставити в чергу експорту
+	Make Variants	Створити варіанти
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Кожен рядок стає окремою послідовністю з цього кліпу: медіа спільні, нові лише відмінності
+	The quick clip's sound	Звук швидкого кліпу
+	Same aspect	Те саме співвідношення сторін
+	Making variants…	Створення варіантів…
+	{count} variants made	Створено варіантів: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
+	Quick Clip Variants	Варіанти швидкого кліпу
+	UI Font Size	Розмір шрифту інтерфейсу
+	Not recommended on this machine.	На цьому комп’ютері не рекомендується.
+	Preparation needed.	Потрібна підготовка.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare завантажено, але копіювання між картами не перевірено: запустіть тест копіювання з посібника.
+	Cannot be determined: some data cannot be read.	Визначити неможливо: частину даних не вдається прочитати.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Дві карти під’єднані до двох різних процесорів, тому пряме копіювання може бути повільнішим, ніж через системну пам’ять. Вимкнувши комп’ютер, переставте обидві карти в слоти одного процесора.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Обидві карти за чипсетом, де копії можуть губитися без повідомлення про помилку. Вставте принаймні одну карту в слот, під’єднаний до процесора.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Вікно пам’яті (BAR1) мале, тому можна спільно використовувати лише невеликі буфери. Увімкніть у BIOS Above 4G Decoding і Resizable BAR або перегляньте посібник.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot увімкнено, тому локально зібраний модуль завантажиться, лише якщо підписати його власним ключем.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU транслює адреси: посібник вимагає параметра ядра iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ця гілка драйвера NVIDIA не підтримується (підтримуються: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модуль VRAMShare не завантажено.
+	Processor of each card	Процесор кожної карти
+	Slot wiring	Під’єднання слота
+	Memory window (BAR1)	Вікно пам’яті (BAR1)
+	NVIDIA driver version	Версія драйвера NVIDIA
+	VRAMShare module	Модуль VRAMShare
+	Not readable: {items}	Не читається: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Нічого робити не потрібно: дані передаються між картами через системну пам’ять.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Поки жодна функція CFA4 не використовує VRAMShare. Встановлення допоможе лише вашим власним програмам (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Якщо ваші карти підтримують CUDA P2P (перевірте: nvidia-smi topo -p2p r), користуйтеся ним замість VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Попередження: VRAMShare експериментальний. Він замінює модуль ядра NVIDIA перезібраним. Графічний сеанс на час заміни зупиняється, збій драйвера чи ядра може зупинити комп’ютер і призвести до втрати даних, а підтримка вашої пари карт не гарантується.
+	Setup guide of the VRAMShare project ({version})	Посібник зі встановлення проєкту VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Спільне використання пам’яті відеокартами (VRAMShare)
+	Apply Anyway	Усе одно застосувати
+	Correct clock drift (changes clip speed)	Виправити відхилення годинника (змінює швидкість кліпу)
+	{name}: offset {seconds} s, reliable match	{name}: зсув {seconds} с, надійний збіг
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: зсув {seconds} с, ненадійний збіг. Перевірте його або скористайтеся маркерами чи точками входу.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
+	Analyzing audio…	Аналіз звуку…
+	Insert the selected words at the playhead	Вставити вибрані слова в позицію вказівника відтворення
+	Overwrite with the selected words at the playhead	Перезаписати вибраними словами в позиції вказівника відтворення
+	Show Source Transcript (Shift+Z)	Показати транскрипт джерела (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Підкліп вставляється цілком. Щоб вибирати слова, відкрийте основний кліп.
+	Transcribe clip	Транскрибувати кліп
+	Open a clip in the Source monitor to see its transcript.	Відкрийте кліп у моніторі джерела, щоб побачити його транскрипт.
+	Copy Keyframes	Копіювати ключові кадри
+	Paste Keyframes	Вставити ключові кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Імпортовано: {imported}, пропущено: {skipped} (вже є), відхилено: {failed}
+	Changed by hand	Змінено вручну
+	Back to Template Value	Повернути значення шаблону
+	Changed by hand: {count}	Змінено вручну: {count}
+	Update From Template	Оновити з шаблону
+	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
+	Reset to Template Value	Скинути до значення шаблону
+	Apply New Version	Застосувати нову версію
+	Track Plane	Відстеження площини
+	Track plane backward and apply	Відстежити площину назад і застосувати
+	Track plane forward and apply	Відстежити площину вперед і застосувати
+	Tracking {done}/{total}	Відстеження {done}/{total}
+	Plane applied	Площину застосовано
+	External source: {summary}	Зовнішнє джерело: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревізія {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревізія {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Слово за словом
+	Pop	Вискакування
+	No reveal	Без появи
+	Yellow badge	Жовтий значок
+	White bubble	Біла бульбашка
+	Outlined text	Текст з контуром
+	In the center	По центру
+	Near the top	Ближче до верху
+	Near the bottom	Ближче до низу
+	Reveals and Stickers	Появи та стікери
+	Start on the beat	Починати в такт
+	Reveal Texts	Показати тексти
+	Sticker text, e.g. NEW!	Текст стікера, напр. НОВЕ!
+	Add Sticker	Додати стікер
+	{count} texts revealed	Показано текстів: {count}
+	Quick Clip Reveal	Поява у швидкому кліпі
+	Quick Clip Sticker	Стікер швидкого кліпу
+	Render previews automatically when idle	Автоматично прораховувати перегляди під час простою
+	Idle time before automatic rendering	Час простою перед автоматичним прорахунком
+	Disk limit for automatic previews	Ліміт диска для автоматичних переглядів
+	live data	живі дані
+	Data Source…	Джерело даних…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Заповнити властивості вибраної графічної репліки з файлу CSV або JSON
+	Data row	Рядок даних
+	Data files (*.csv *.json)	Файли даних (*.csv *.json)
+	Data Source	Джерело даних
+	A change of the file also changes the picture on air	Зміна файлу змінює й зображення в ефірі
+	Data file	Файл даних
+	Only a graphic made from a template can take data.	Дані може приймати лише графіка, створена з шаблону.
+	Bind Graphic Data	Прив’язати дані до графіки
+	Read Graphic Data	Прочитати дані графіки
+	Review Notes	Нотатки перевірки
+	Add Review Note	Додати нотатку перевірки
+	List Review Notes	Список нотаток перевірки
+	Remove Review Note	Вилучити нотатку перевірки
+	Write a note for this range…	Напишіть нотатку до цього діапазону…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Немає нотаток перевірки. Нотатка стосується діапазону між точками входу й виходу або кадру біля головки відтворення.
+	Review notes are not saved with the project.	Нотатки перевірки не зберігаються разом із проєктом.
+	{note} (changed since the note was made)	{note} (змінено після створення нотатки)

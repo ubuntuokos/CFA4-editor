@@ -59,6 +59,12 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec("lut.import", "Import LUT…", &[], r#"{"path":str,"name":str?}"#, always, import),
         query("lut.list", "List LUTs", "{}", list),
         spec("lut.remove", "Remove LUT", &[], r#"{"id":str}"#, always, remove),
+        query(
+            "lut.checkProfile",
+            "Check CLF Broadcast Profile",
+            r#"{"path":str.clf,"profile":"Live_Broadcast_LUT33"|"Live_Broadcast_LUT65"|"Live_Broadcast_Advanced"|null?}"#,
+            check_profile,
+        ),
         query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"|"clf"?}"#, export),
         spec("lumetri.setInputLut", "Set Input LUT", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
             set_lut(s, p, "input_lut")
@@ -147,6 +153,41 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     Ok(Value::Null)
+}
+
+/// `lut.checkProfile`: validates a CLF file against the ST 2136-10 broadcast profile it declares, or
+/// against `profile` when given. Nothing in the project changes and nothing is imported.
+fn check_profile(_s: &mut Session, p: &Value) -> Result<Value> {
+    use cfa4_color::clf_broadcast::{Profile, Severity, check, check_as};
+    let path = str_p(p, "path").ok_or_else(|| bad("lut.checkProfile", "need `path`"))?;
+    if !path.to_ascii_lowercase().ends_with(".clf") {
+        return Err(bad("lut.checkProfile", "expected a .clf file"));
+    }
+    let wanted = match p.get("profile") {
+        None | Some(Value::Null) => None,
+        Some(v) => {
+            let name = v.as_str().ok_or_else(|| bad("lut.checkProfile", "`profile` must be a profile name"))?;
+            Some(Profile::ALL.into_iter().find(|q| q.name() == name).ok_or_else(|| bad("lut.checkProfile", format!("unknown profile `{name}`")))?)
+        }
+    };
+    let meta = std::fs::metadata(path).map_err(|e| bad("lut.checkProfile", format!("{path}: {e}")))?;
+    if meta.len() > cfa4_project::MAX_LUT_TEXT_BYTES as u64 {
+        return Err(bad("lut.checkProfile", format!("{path}: CLF source exceeds the {} byte limit", cfa4_project::MAX_LUT_TEXT_BYTES)));
+    }
+    let text = std::fs::read_to_string(path).map_err(|e| bad("lut.checkProfile", format!("{path}: {e}")))?;
+    let report = match wanted {
+        Some(q) => check_as(&text, q),
+        None => check(&text),
+    }
+    .map_err(|e| bad("lut.checkProfile", e))?;
+    let findings: Vec<Value> =
+        report.findings.iter().map(|f| json!({"severity": if f.severity == Severity::Error { "error" } else { "warning" }, "message": f.message})).collect();
+    Ok(json!({
+        "path": path,
+        "profile": wanted.or(report.profile).map(|q| q.name()),
+        "conforms": report.conforms(),
+        "findings": findings,
+    }))
 }
 
 fn export(s: &mut Session, p: &Value) -> Result<Value> {
@@ -482,7 +523,7 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
     let id = item_p(p, "item").ok_or_else(|| bad("media.colorInfo", "need `item`"))?;
     let Some(ItemKind::Media(m)) = s.project.item(id).map(|i| &i.kind) else { return Err(bad("media.colorInfo", "not a media item")) };
     let detected = m.info.video.as_ref().map(|v| ColorSpace::from_info(&v.color));
-    let effective = m.interpret.color_space.or(detected);
+    let effective = detected.map(|d| cfa4_render::colorman::effective_space(m, d)).or(m.interpret.color_space);
     Ok(json!({
         "detected": detected.map(|c| c.id()),
         "detectedLabel": detected.map(|c| c.label()),

@@ -35,6 +35,8 @@ fn status(_: &mut Session, _: &Value) -> Result<Value> {
         Err(e) => {
             return Ok(json!({
                 "available": false,
+                // CFA4-DCPOMATIC-002 K5 (D6): only the .deb carries DCP-o-matic
+                "notInThisPackage": Dcpomatic::not_in_this_package(),
                 "minimumVersion": cfa4_dcpomatic::MIN_VERSION.to_string(),
                 "dir": Dcpomatic::search_dir().display().to_string(),
                 "error": e.to_string(),
@@ -192,6 +194,11 @@ pub(crate) fn request_from_params(cmd: &str, p: &Value) -> Result<DcpRequest> {
     r.isdcf_name = flag_p(cmd, p, "isdcfName", true)?;
     r.threads = u32_p(cmd, p, "threads")?;
     r.config_dir = text_p(cmd, p, "configDir")?.map(PathBuf::from);
+    // plan CFA4-DCPOMATIC-002 K3, D5: without a sound language DCP-o-matic would mark the sound en-US
+    let audio = text_p(cmd, p, "audioLanguage")?.map(str::trim).filter(|t| !t.is_empty());
+    let audio = audio.ok_or_else(|| bad(cmd, "audioLanguage: the sound language (an RFC 5646 tag such as hu-HU) is required"))?;
+    r.audio_language = Some(audio.to_string());
+    r.subtitle_language = text_p(cmd, p, "subtitleLanguage")?.map(str::trim).filter(|t| !t.is_empty()).map(str::to_string);
     Ok(r)
 }
 
@@ -352,7 +359,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "Make DCP with DCP-o-matic…",
             menu: &[],
             shortcut: None,
-            params: r#"{"content":str|[str|{"path":str,"eye":"left|right"?,"channel":"L|R|C|Lfe|Ls|Rs|BsL|BsR|HI|VI"?,"gainDb":f64?}],"output":str,"name":str?,"contentKind":"feature|short|trailer|test|transitional|rating|teaser|policy|psa|advertisement"=test,"standard":"smpte|interop"=smpte,"resolution":"2k|4k"?,"container":"flat|scope|1.19|1.33|1.37|1.38|1.66|1.78"?,"fps":24|25|30|48|50|60?,"audioChannels":u32?,"videoBitRateMbps":u32?,"threeD":bool=false,"encrypt":bool=false,"subtitles":str|[str]?,"isdcfName":bool=true,"threads":u32?,"configDir":str?,"wait":bool=false}"#,
+            params: r#"{"content":str|[str|{"path":str,"eye":"left|right"?,"channel":"L|R|C|Lfe|Ls|Rs|BsL|BsR|HI|VI"?,"gainDb":f64?}],"output":str,"name":str?,"contentKind":"feature|short|trailer|test|transitional|rating|teaser|policy|psa|advertisement"=test,"standard":"smpte|interop"=smpte,"resolution":"2k|4k"?,"container":"flat|scope|1.19|1.33|1.37|1.38|1.66|1.78"?,"fps":24|25|30|48|50|60?,"audioChannels":u32?,"videoBitRateMbps":u32?,"threeD":bool=false,"encrypt":bool=false,"subtitles":str|[str]?,"audioLanguage":str,"subtitleLanguage":str?,"isdcfName":bool=true,"threads":u32?,"configDir":str?,"wait":bool=false}"#,
             enabled: always,
             run: make_dcp,
             journal: false,

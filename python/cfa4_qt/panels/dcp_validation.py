@@ -166,6 +166,10 @@ class DcpValidationDialog(QDialog):
         self.summary = QLabel(self)
         self.summary.setObjectName("dcpval.summary")
         self.summary.setWordWrap(True)
+        # the engine's messages and evidence stay English (stable, comparable reports); say so (DCP-28)
+        self.detail_note = QLabel(tr("The details of a finding are shown in English."), self)
+        self.detail_note.setObjectName("dcpval.detailNote")
+        self.detail_note.setWordWrap(True)
 
         self.findings = QTableWidget(0, 6, self)
         self.findings.setObjectName("dcpval.findings")
@@ -178,9 +182,9 @@ class DcpValidationDialog(QDialog):
         self.findings.horizontalHeader().setStretchLastSection(True)
         self.findings.setWordWrap(True)
 
-        self.rules = QTableWidget(0, 3, self)
+        self.rules = QTableWidget(0, 4, self)
         self.rules.setObjectName("dcpval.rules")
-        self.rules.setHorizontalHeaderLabels([tr("Rule"), tr("Required"), tr("Result")])
+        self.rules.setHorizontalHeaderLabels([tr("Rule"), tr("Title"), tr("Required"), tr("Result")])
         self.rules.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.rules.horizontalHeader().setStretchLastSection(True)
 
@@ -264,6 +268,7 @@ class DcpValidationDialog(QDialog):
         layout.addLayout(top)
         layout.addWidget(self.verdict)
         layout.addWidget(self.summary)
+        layout.addWidget(self.detail_note)
         layout.addWidget(self.tabs, 1)
         layout.addLayout(bottom)
         self.resize(1000, 700)
@@ -271,6 +276,7 @@ class DcpValidationDialog(QDialog):
         self._poll = QTimer(self, interval=JOB_POLL_MS)
         self._poll.timeout.connect(self._poll_job)
         self._profiles_loaded = False
+        self._rule_titles: dict[str, str] = {}
 
     # ----- opening -----
     def open_for(self, root: str | None = None) -> None:
@@ -298,7 +304,10 @@ class DcpValidationDialog(QDialog):
         self.profile.clear()
         for p in profiles:
             if isinstance(p, dict):
-                self.profile.addItem(f"{p.get('title', p.get('id'))} (v{p.get('version')})", p.get("id"))
+                self.profile.addItem(f"{tr(str(p.get('title', p.get('id'))))} (v{p.get('version')})", p.get("id"))
+                for r in p.get("rules") or []:
+                    if isinstance(r, dict) and r.get("rule") and r.get("title"):
+                        self._rule_titles[str(r["rule"])] = str(r["title"])
         index = self.profile.findData(keep) if keep else -1
         self.profile.setCurrentIndex(max(index, 0))
 
@@ -684,7 +693,7 @@ class DcpValidationDialog(QDialog):
                 location_text(f.get("location")),
                 str(f.get("message") or ""),
                 str(f.get("evidence") or ""),
-                str(f.get("remedy") or ""),
+                tr(str(f["remedy"])) if f.get("remedy") else "",
             ]
             for col, text in enumerate(cells):
                 item = QTableWidgetItem(text)
@@ -692,6 +701,12 @@ class DcpValidationDialog(QDialog):
                     item.setForeground(QColor(COLORS[status]))
                 self.findings.setItem(row, col, item)
         self.findings.resizeColumnsToContents()
+
+    def _rule_title(self, rule: Any) -> str:
+        """The rule's catalogue title in the interface language; the English text when the catalog
+        lacks it, empty for a rule the engine sent no title for (DCP-28)."""
+        title = self._rule_titles.get(str(rule))
+        return tr(title) if title else ""
 
     def _show_rules(self, profile: Any, findings: Any) -> None:
         """The rules of the profile with their worst result, so Unchecked and Skipped rules stay
@@ -711,15 +726,17 @@ class DcpValidationDialog(QDialog):
             for row, r in enumerate(names):
                 status = worst.get(str(r.get("rule")), "")
                 self.rules.setItem(row, 0, QTableWidgetItem(str(r.get("rule") or "")))
-                self.rules.setItem(row, 1, QTableWidgetItem(tr("Yes") if r.get("required") else tr("No")))
-                self.rules.setItem(row, 2, QTableWidgetItem(tr(STATUSES.get(status, status))))
+                self.rules.setItem(row, 1, QTableWidgetItem(self._rule_title(r.get("rule"))))
+                self.rules.setItem(row, 2, QTableWidgetItem(tr("Yes") if r.get("required") else tr("No")))
+                self.rules.setItem(row, 3, QTableWidgetItem(tr(STATUSES.get(status, status))))
         else:
             # the report names the profile, not its rules: list what the findings cover
             self.rules.setRowCount(len(worst))
             for row, (rule, status) in enumerate(sorted(worst.items())):
                 self.rules.setItem(row, 0, QTableWidgetItem(rule))
-                self.rules.setItem(row, 1, QTableWidgetItem(""))
-                self.rules.setItem(row, 2, QTableWidgetItem(tr(STATUSES.get(status, status))))
+                self.rules.setItem(row, 1, QTableWidgetItem(self._rule_title(rule)))
+                self.rules.setItem(row, 2, QTableWidgetItem(""))
+                self.rules.setItem(row, 3, QTableWidgetItem(tr(STATUSES.get(status, status))))
         self.rules.resizeColumnsToContents()
 
     # ----- saving -----

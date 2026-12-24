@@ -698,6 +698,23 @@
 	Show Mask	Näytä maski
 	Soften	Pehmennä
 	Teal & Orange	Sinivihreä ja oranssi
+	Artistic	Taiteellinen
+	Undistort	Poista vääristymä
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaalinen K1
+	Radial K2	Radiaalinen K2
+	Radial K3	Radiaalinen K3
+	Tangential P1	Tangentiaalinen P1
+	Tangential P2	Tangentiaalinen P2
+	Focal Length (px, 0 = frame width)	Polttoväli (px, 0 = kuvan leveys)
+	Principal Point	Pääpiste
+	Shadow/Reflection Catcher	Varjon ja heijastuksen kaappaus
+	Unshadowed Brightness (0 = brightest surface)	Kirkkaus ilman varjoa (0 = kirkkain pinta)
+	Shadow Threshold	Varjon kynnys
+	Shadow Density	Varjon tiheys
+	Reflectivity	Heijastuskyky
+	Add Reflection To Plate	Lisää heijastus kuvaan
+	Reflection	Heijastus
 	Tint	Sävytys
 	Vibrance	Eloisuus
 	Vignette	Vinjetti
@@ -1687,6 +1704,7 @@
 	Apply Default Video Transition	Käytä oletusvideosiirtymää
 	Apply a cut at each detected cut point	Lisää leikkaus jokaiseen havaittuun leikkauskohtaan
 	At Unnumbered Markers	Numeroimattomissa merkeissä
+	At Beat Markers	Iskumerkeissä
 	Audio Only	Vain ääni
 	Audio Previews:	Äänen esikatselut:
 	Audio analysis:	Äänen analyysi:
@@ -4814,6 +4832,7 @@ export.summary	Low	matala
 	Filter messages	Suodata viestit
 	Idle	Jouten
 	Kernel dropped: {count}	Ydin hylkäsi: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Lähtevä palaute: {sent} lähetetty, {dropped} hylätty, {offline} ilman laitetta, {errors} virhettä, {unsupported} ei tuettu
 	Learn Assignments…	Opi kytkennät…
 	Load profile	Lataa profiili
 	MIDI Monitor…	MIDI-valvonta…
@@ -6418,4 +6437,328 @@ export.summary	Low	matala
 	Export LUT	Vie LUT
 	Export this LUT as a CLF, cube or 3DL file	Vie tämä LUT CLF-, cube- tai 3DL-tiedostona
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Kaistarajoitettu vaaleanpunainen kohina SMPTE ST 2095-1:n mukaan, noin −21,5 dBFS RMS, kirjoitettu 24-bittisenä WAV-tiedostona.
+	Spectrogram	Spektrogrammi
+	No audio to show	Ei näytettävää ääntä
+	Sequence mix	Sekvenssin miksaus
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	tekoäly
+	Kind	Laji
+	Object	Objekti
+	Pause	Keskeytä
+	Resume	Jatka
+	Skill	Taito
+	Step	Vaihe
+	Apply this edit plan?	Otetaanko tämä muokkaussuunnitelma käyttöön?
+	Plan token	Suunnitelman tunnus
+	Base revision	Perusrevisio
+	Changes	Muutokset
+	No changes	Ei muutoksia
+	The project changed; this plan was not applied.	Projekti muuttui; tätä suunnitelmaa ei otettu käyttöön.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Lisää 3D-valo
+	Add 3D Scene Node	Lisää 3D-kohtauksen solmu
+	Add Virtual Camera	Lisää virtuaalikamera
+	Scene3d	3D-kohtaus
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Tekijätiedot
+	Credits Editor	Tekijätietojen muokkain
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Avaa CFA4-tekijätietotiedosto tai -malli CFA4:n Qt-muokkaimen Tekijätiedot-työtilassa
+	CFA4 credits file	CFA4-tekijätietotiedosto
+	CFA4 credits template	CFA4-tekijätietomalli
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic tarvitsee paketin kielen: ilman sitä ääni merkittäisiin englanniksi (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Pakollinen (RFC 5646 -tunniste, esim. fi-FI)
+	As the sound (RFC 5646 tag, e.g. en-US)	Sama kuin äänellä (RFC 5646 -tunniste, esim. fi-FI)
+	Sound language	Äänen kieli
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valitse äänen kieli: ilman sitä DCP-o-matic merkitsisi äänen englanniksi (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut peruttiin; mitään ei kirjoitettu.
+	The engine did not start the Smart Cut.	Moottori ei käynnistänyt Smart Cutia.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-maticin tila
+	Make DCP with DCP-o-matic…	Luo DCP DCP-o-maticilla…
+	Make KDM with DCP-o-matic…	Luo KDM DCP-o-maticilla…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic on saatavilla vain CFA4:n .deb-paketissa.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Yhdistetyt laitteet
+	What to do	Mitä tehdä
+	Device access	Laitteiden käyttöoikeus
+	Deck access (udev rule)	Deck-laitteiden käyttöoikeus (udev-sääntö)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Laitteet, joita CFA4 lukee juuri nyt. Laite, joka ei toimi, näyttää mitä tapahtui ja mitä tehdä.
+	The device list could not be read: {error}	Laiteluetteloa ei voitu lukea: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	udev-sääntö, jonka avulla AJAZZ / MiraBox -deckit voi avata ilman rootia. .deb-paketti asentaa sen jo; AppImagen tai tarballin kanssa asenna se tässä. Plan… näyttää tarkan tiedoston.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Sääntöä ei voi asentaa tästä versiosta. Kopioi 71-cfa4-deck-adapters.rules CFA4-arkistosta (packaging/linux) isännän hakemistoon /etc/udev/rules.d/, lataa udev uudelleen ja kytke laite uudelleen.
+	{pct} %  Paused	{pct} %  Keskeytetty
+	Batch Shots from Markers…	Kuvien erävienti merkeistä…
+	CLF profile…	CLF-profiili…
+	Check CLF profile	Tarkista CLF-profiili
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Tarkista CLF-tiedosto SMPTE ST 2136-10 -lähetysprofiileja vasten
+	Broadcast profile	Lähetysprofiili
+	The profile the file declares	Tiedoston ilmoittama profiili
+	{path}: conforms to {profile}	{path}: täyttää profiilin {profile}
+	{path}: does not conform to {profile}	{path}: ei täytä profiilia {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ei nimeä lähetysprofiilia eikä täytä vaatimuksia
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Pikadubbaus
+	Lower the original voice	Hiljennä alkuperäistä ääntä
+	Mute the original voice	Mykistä alkuperäinen ääni
+	Keep the original voice	Säilytä alkuperäinen ääni
+	The transcript's language	Litteroinnin kieli
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Kääntäminen vaatii käännösmallin; yhtään ei ole asennettu, joten dubbaus pysyy litteroinnin kielellä
+	Dubbing…	Dubataan…
+	Dubbed: {count} sentences ({language})	Dubattu: {count} lausetta ({language})
+	{count} sentences dubbed	{count} lausetta dubattu
+	{count} too long: shorten them with Fit to Clip	{count} liian pitkiä: lyhennä ne toiminnolla ”Sovita leikkeeseen”
+	Transcribe the clip first: Captions ▸ Make Captions	Litteroi leike ensin: Tekstitykset ▸ Luo tekstitykset
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketissa on yksi luettava resurssikartta (ASSETMAP.xml tai ASSETMAP)
+	The asset map is well-formed and complete	Resurssikartta on hyvin muodostettu ja täydellinen
+	Asset map ids are unique	Resurssikartan tunnisteet ovat yksilöllisiä
+	Every chunk path is relative and stays inside the package	Jokainen chunk-polku on suhteellinen ja pysyy paketin sisällä
+	Every chunk file exists and is a regular file	Jokainen chunk-tiedosto on olemassa ja tavallinen tiedosto
+	The asset map declares at least one packing list	Resurssikartta ilmoittaa vähintään yhden pakkausluettelon
+	Every packing list and composition playlist in the package folder is in the asset map	Jokainen paketin kansion pakkausluettelo ja koostetoistoluettelo on resurssikartassa
+	Every packing list is well-formed and complete	Jokainen pakkausluettelo on hyvin muodostettu ja täydellinen
+	Every packing list asset is in the asset map	Jokainen pakkausluettelon resurssi on resurssikartassa
+	Every file has the size its packing list declares	Jokaisella tiedostolla on koko, jonka sen pakkausluettelo ilmoittaa
+	Every file has the SHA-1 its packing list declares	Jokaisella tiedostolla on SHA-1, jonka sen pakkausluettelo ilmoittaa
+	Every composition playlist is well-formed and complete	Jokainen koostetoistoluettelo on hyvin muodostettu ja täydellinen
+	Every composition playlist is in a packing list	Jokainen koostetoistoluettelo on pakkausluettelossa
+	Every reel asset is in a packing list (or the package is a VF)	Jokainen kelan resurssi on pakkausluettelossa (tai paketti on VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration mahtuvat IntrinsicDuration-arvoon
+	The assets of a reel have the same duration and edit rate	Kelan resursseilla on sama kesto ja muokkaustaajuus
+	Every document is of the profile's standard (SMPTE or Interop)	Jokainen dokumentti noudattaa profiilin standardia (SMPTE tai Interop)
+	Track files are valid MXF of the declared kind	Raitatiedostot ovat ilmoitetun lajin kelvollisia MXF-tiedostoja
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kuvan koodivirrat noudattavat DCI:n JPEG 2000 -profiileja
+	Picture size, aspect ratio and frame rate are of a cinema format	Kuvan koko, kuvasuhde ja kuvataajuus ovat elokuvateatterimuotoa
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Äänen raitatiedostot ovat 24-bittistä PCM:ää 48/96 kHz:llä ja kelvolla kanavajärjestyksellä
+	Loudness and peaks are measured and within the profile	Äänekkyys ja huiput on mitattu ja ne ovat profiilin rajoissa
+	Immersive audio track files are valid IAB	Immersiivisen äänen raitatiedostot ovat kelvollisia IAB-tiedostoja
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Lisädatan raitatiedostot (ST 429-14) ovat MXF-tiedostoja, joilla on kelan resurssin taajuus ja pituus; tuntemattomista datatyypeistä ilmoitetaan, mutta niitä ei hylätä
+	Subtitle and caption documents and their fonts are valid	Tekstitys- ja selitetekstidokumentit ja niiden fontit ovat kelvollisia
+	The content title follows the ISDCF naming convention	Sisällön nimi noudattaa ISDCF-nimeämiskäytäntöä
+	Signatures of CPL and PKL verify	CPL:n ja PKL:n allekirjoitukset täsmäävät
+	The signer certificate chain is valid	Allekirjoittajan varmenneketju on kelvollinen
+	Composition markers are present and in range	Koosteen merkit ovat olemassa ja alueella
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Kuvan koko, kuvataajuus ja 2D/3D ovat jokin RDD 52:n taulukon 1 muodoista (ei Full-säiliötä)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Jokaisella kuvaruudulla on TLM-merkki (RDD 52, kohta 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Äänen raitatiedostot on näytteistetty 48 kHz:llä (RDD 52, kohta 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Koosteen on noudatettava RDD 52:n kohtia 8.1–8.5 ja 8.7 (huomautus, ajastetun tekstin aloituskohta, tiivisteet, merkit, allekirjoitus)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakkausluettelo noudattaa RDD 52:n kohtaa 9 (huomautus, allekirjoitus)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jos jokin koosteen raitatiedosto on salattu, kaikki ovat (RDD 52, kohta 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Koosteella on CompositionMetadataAsset (RDD 52, kohta 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Salatuissa raitatiedostoissa on HMAC-SHA1-eheyskoodi (RDD 52, kohta 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Koosteessa ei ole MainCaptionia eikä ClosedSubtitlea; tekstitys- ja selitetekstiraidat ovat joka kelalla samanlaiset (RDD 52, kohta 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Ajastettu teksti noudattaa RDD 52:n kohtia 7.2 ja 10.4 ja selitetekstien osalta ISDCF Doc 9:ää (kieli, alkuaika, näyttöpituudet, ei kuvia, häivytyksiä tai päällekkäisyyksiä)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Äänen raitatiedostoilla on Channel Configuration 4, MCA-tunnisteet ilman äänikenttäryhmien ryhmää, ei tunnistetta kanavilla 9, 10 ja 16 ja sama asettelu joka kelalla (RDD 52, kohta 10.3)
+	Reference engine messages outside the catalogue rules	Vertailumoottorin viestit luettelosääntöjen ulkopuolelta
+	Quick Scan	Pikatarkistus
+	Full Integrity	Täysi eheys
+	SMPTE Cinema	SMPTE-elokuvateatteri
+	Interop Cinema	Interop-elokuvateatteri
+	Subtitle & Accessibility	Tekstitys ja saavutettavuus
+	Audio Quality	Äänenlaatu
+	Delivery Preflight	Toimitusta edeltävä tarkistus
+	The details of a finding are shown in English.	Havainnon tiedot näytetään englanniksi.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Jokainen Language-arvo on hyvin muodostettu kielitunniste (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter -korjaus
+	Light Wrap	Valon kiertymä
+	Wrap Width	Kiertymän leveys
+	Wrap Intensity	Kiertymän voimakkuus
+	Encrypt for players (CENC)	Salaa soittimille (CENC)
+	Key file (created if missing)	Avaintiedosto (luodaan, jos puuttuu)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Jokainen, jolla on avaintiedosto, voi toistaa videon; säilytä se turvallisesti. Ei lisenssipalvelinta, ei DRM:ää.
+	Choose a key file.	Valitse avaintiedosto.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Ajureiden tutkimusluettelo
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Tutkimusluettelo, ei tukiluettelo. CFA4 ei asenna ajuria: pidä käytössä ajuri, jota järjestelmäsi jo käyttää.
+	The driver catalog could not be read.	Ajuriluettelon lukeminen epäonnistui.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimeää DCP Constraints Profile -profiilin SMPTE-RDD-52:2020-Bv2.1 ja antaa kelvollisen MainSoundConfigurationin (RDD 52, kohta 8.6, ST 429-16)
+	Cloner…	Kloonaaja…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	LITTEROINTI
+	GENERATING	LUODAAN
+	ERROR	VIRHE
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset antaa kuvaraitatiedoston tallennetun ja aktiivisen kuva-alueen sekä täsmälleen yhden MCASubDescriptors-elementin (RDD 52, kohta 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Versiot
+	Hook	Koukku
+	Call to action	Toimintakehotus
+	Narrator	Kertoja
+	Add Variant	Lisää versio
+	Remove Variant	Poista versio
+	Queue for export	Lisää vientijonoon
+	Make Variants	Luo versiot
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Jokaisesta rivistä tulee oma sekvenssi tästä leikkeestä: media on yhteinen, vain erot ovat uusia
+	The quick clip's sound	Pikaleikkeen ääni
+	Same aspect	Sama kuvasuhde
+	Making variants…	Luodaan versioita…
+	{count} variants made	{count} versiota luotu
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
+	Quick Clip Variants	Pikaleikkeen versiot
+	UI Font Size	Käyttöliittymän fonttikoko
+	Not recommended on this machine.	Ei suositella tällä koneella.
+	Preparation needed.	Valmisteluja tarvitaan.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-moduuli on ladattu, mutta korttien välistä kopiointia ei ole varmennettu: aja ohjeen kopiointitesti.
+	Cannot be determined: some data cannot be read.	Ei voida määrittää: joitakin tietoja ei voi lukea.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kortit ovat kahdessa eri suorittimessa, joten suora kopiointi voi olla hitaampaa kuin järjestelmämuistin kautta. Siirrä koneen ollessa sammutettuna molemmat kortit saman suorittimen paikkoihin.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Molemmat kortit ovat piirisarjan takana, missä kopiot voivat kadota ilman virheilmoitusta. Aseta vähintään yksi kortti suorittimeen kytkettyyn paikkaan.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Muisti-ikkuna (BAR1) on pieni, joten vain pieniä puskureita voi jakaa. Ota Above 4G Decoding ja Resizable BAR käyttöön BIOSissa tai katso ohje.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot on käytössä, joten paikallisesti käännetyn moduulin voi ladata vain, jos allekirjoitat sen omalla avaimella.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU kääntää osoitteita: ohje vaatii ytimen valitsimen iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Tätä NVIDIA-ajurihaaraa ei tueta (tuetut: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare-moduulia ei ole ladattu.
+	Processor of each card	Kunkin kortin suoritin
+	Slot wiring	Korttipaikan kytkentä
+	Memory window (BAR1)	Muisti-ikkuna (BAR1)
+	NVIDIA driver version	NVIDIA-ajurin versio
+	VRAMShare module	VRAMShare-moduuli
+	Not readable: {items}	Ei voi lukea: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Sinun ei tarvitse tehdä mitään: tiedot kulkevat korttien välillä järjestelmämuistin kautta.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Mikään CFA4:n toiminto ei vielä käytä VRAMSharea. Asentaminen auttaa vain omia ohjelmiasi (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jos korttisi tukevat CUDA P2P:tä (tarkista: nvidia-smi topo -p2p r), käytä sitä VRAMSharen sijaan.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varoitus: VRAMShare on kokeellinen. Se korvaa NVIDIAn ydinmoduulin uudelleen käännetyllä. Graafinen istunto pysähtyy vaihdon ajaksi, ajurin tai ytimen virhe voi pysäyttää koneen ja hävittää tietoja, eikä korttiparisi tukea taata.
+	Setup guide of the VRAMShare project ({version})	VRAMShare-projektin asennusohje ({version})
+	Memory sharing between graphics cards (VRAMShare)	Näytönohjainten välinen muistin jakaminen (VRAMShare)
+	Apply Anyway	Käytä silti
+	Correct clock drift (changes clip speed)	Korjaa kellon ryömintä (muuttaa leikkeen nopeutta)
+	{name}: offset {seconds} s, reliable match	{name}: siirtymä {seconds} s, luotettava vastaavuus
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: siirtymä {seconds} s, epäluotettava vastaavuus. Tarkista se tai käytä merkkejä tai In-kohtia.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
+	Analyzing audio…	Analysoidaan ääntä…
+	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
+	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
+	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
+	Transcribe clip	Litteroi leike
+	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.
+	Copy Keyframes	Kopioi avainkehykset
+	Paste Keyframes	Liitä avainkehykset
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}
+	Changed by hand	Muutettu käsin
+	Back to Template Value	Palauta mallin arvo
+	Changed by hand: {count}	Muutettu käsin: {count}
+	Update From Template	Päivitä mallista
+	Hand-changed values kept: {count}	Säilytetyt käsin muutetut arvot: {count}
+	Reset to Template Value	Palauta mallin arvoon
+	Apply New Version	Käytä uutta versiota
+	Track Plane	Seuraa tasoa
+	Track plane backward and apply	Seuraa tasoa taaksepäin ja käytä
+	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
+	Tracking {done}/{total}	Seurataan {done}/{total}
+	Plane applied	Taso käytetty
+	External source: {summary}	Ulkoinen lähde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
+	{provider}, revision {revision}	{provider}, versio {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sana kerrallaan
+	Pop	Ponnahdus
+	No reveal	Ei paljastusta
+	Yellow badge	Keltainen merkki
+	White bubble	Valkoinen kupla
+	Outlined text	Ääriviivateksti
+	In the center	Keskellä
+	Near the top	Ylhäällä
+	Near the bottom	Alhaalla
+	Reveals and Stickers	Paljastukset ja tarrat
+	Start on the beat	Aloita tahdissa
+	Reveal Texts	Paljasta tekstit
+	Sticker text, e.g. NEW!	Tarran teksti, esim. UUSI!
+	Add Sticker	Lisää tarra
+	{count} texts revealed	{count} tekstiä paljastettu
+	Quick Clip Reveal	Pikaleikkeen paljastus
+	Quick Clip Sticker	Pikaleikkeen tarra
+	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
+	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
+	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja
+	live data	reaaliaikainen data
+	Data Source…	Tietolähde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täytä valitun grafiikkakohteen ominaisuudet CSV- tai JSON-tiedostosta
+	Data row	Tietorivi
+	Data files (*.csv *.json)	Datatiedostot (*.csv *.json)
+	Data Source	Tietolähde
+	A change of the file also changes the picture on air	Tiedoston muutos muuttaa myös lähetyksessä olevaa kuvaa
+	Data file	Datatiedosto
+	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
+	Bind Graphic Data	Liitä tiedot grafiikkaan
+	Read Graphic Data	Lue grafiikan tiedot
+	Review Notes	Tarkistusmuistiinpanot
+	Add Review Note	Lisää tarkistusmuistiinpano
+	List Review Notes	Luettele tarkistusmuistiinpanot
+	Remove Review Note	Poista tarkistusmuistiinpano
+	Write a note for this range…	Kirjoita muistiinpano tälle välille…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
+	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
+	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)

@@ -186,7 +186,7 @@ pub(crate) fn prepare<'a, S: ByteSource + ?Sized>(
         return Err(SmartCutError::TimelinePlan);
     }
     let unsupported = SmartCutError::Unsupported { codec: plan.codec, source: plan.source_container, output: plan.output_container };
-    if !matches!(plan.codec, Codec::H264 | Codec::Hevc)
+    if !matches!(plan.codec, Codec::H264 | Codec::Hevc | Codec::Av1)
         || brand(plan.source_container).is_none()
         || brand(plan.output_container).is_none()
         || index.codec != plan.codec
@@ -258,7 +258,7 @@ pub(crate) fn prepare<'a, S: ByteSource + ?Sized>(
         .and_then(|x| x.checked_sub(1))
         .and_then(|x| track.entries.get(usize::try_from(x).ok()?))
         .ok_or_else(|| SmartCutError::StaleIndex { detail: format!("track {} has no sample entry for the planned packets", track.id) })?;
-    if !matches!((&entry.codec, plan.codec), (CodecConfig::Avc(_), Codec::H264) | (CodecConfig::Hevc(_), Codec::Hevc)) {
+    if !matches!((&entry.codec, plan.codec), (CodecConfig::Avc(_), Codec::H264) | (CodecConfig::Hevc(_), Codec::Hevc) | (CodecConfig::Av1(_), Codec::Av1)) {
         return Err(unsupported);
     }
     // the copied runs set the composition delay; they must agree on it
@@ -701,6 +701,8 @@ pub(crate) fn check_sei(data: &[u8], length_size: u8, codec: Codec, d: usize, cf
     let droppable = |kind: u32| SEI_DROPPABLE.contains(&kind) || (codec == Codec::Hevc && matches!(kind, 129 | 130 | 132));
     visit_sei(data, length_size, codec, |kind, payload| {
         match kind {
+            // HEVC: HDR Vivid dynamic metadata is per picture and is written back after the re-encode
+            SEI_USER_DATA_REGISTERED if codec == Codec::Hevc && is_vivid_t35(payload) => {}
             SEI_USER_DATA_REGISTERED => {
                 return Err(incompatible(format!("packet {d} carries SEI user data (captions or other per-picture metadata) a re-encode would drop")));
             }
@@ -729,6 +731,26 @@ pub(crate) fn check_sei(data: &[u8], length_size: u8, codec: Codec, d: usize, cf
         }
         Ok(())
     })
+}
+
+/// A `user_data_registered_itu_t_t35` SEI payload that starts like HDR Vivid dynamic metadata
+/// (T/UWA 005.2-1): country code 0x26, terminal provider code 0x0004, oriented code 0x0005..=0x0008.
+pub(crate) fn is_vivid_t35(payload: &[u8]) -> bool {
+    matches!(payload.get(..5), Some([0x26, 0x00, 0x04, 0x00, 0x05..=0x08]))
+}
+
+/// The HDR Vivid dynamic metadata of one HEVC packet as ready SEI NAL units (no length prefix), one
+/// per message, in packet order. Anything that does not parse is an error, not a silent drop.
+pub(crate) fn vivid_sei_nals(data: &[u8], length_size: u8) -> Result<Vec<Vec<u8>>, SmartCutError> {
+    use cfa4_hdrvivid::embed::{SeiCodec, dynamic_from_sei_nal, dynamic_sei_nal};
+    let bad = |e: cfa4_hdrvivid::Error| incompatible(format!("HDR Vivid metadata of a re-encoded picture: {e}"));
+    let mut out = Vec::new();
+    for nal in nals(data, length_size)? {
+        for payload in dynamic_from_sei_nal(SeiCodec::Hevc, nal).map_err(bad)? {
+            out.push(dynamic_sei_nal(SeiCodec::Hevc, &payload).map_err(bad)?);
+        }
+    }
+    Ok(out)
 }
 
 /// UUIDs of the unregistered SEIs in which known encoders only name themselves and their
@@ -785,6 +807,9 @@ pub fn check_mp4_boundary_reencode<S: ByteSource + ?Sized>(
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::check(plan, index, source, encoding);
     }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::check(plan, index, source, encoding);
+    }
     setup(plan, index, source, encoding).map(|_| ())
 }
 
@@ -803,6 +828,9 @@ pub fn execute_mp4_boundary_reencode<W: Write + Seek, S: ByteSource + ?Sized>(
 ) -> Result<(W, BoundaryReport), SmartCutError> {
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::execute(plan, index, source, encoding, out);
+    }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::execute(plan, index, source, encoding, out);
     }
     let Setup { p, avc: source_avc, params, cfg } = setup(plan, index, source, encoding)?;
     let track = p.track;
@@ -999,6 +1027,9 @@ pub fn verify_mp4_boundary_reencode<S: ByteSource + ?Sized, O: ByteSource>(
 ) -> Result<BoundaryReport, SmartCutError> {
     if plan.codec == Codec::Hevc {
         return crate::boundary_reencode_hevc::verify(plan, index, source, encoding, output);
+    }
+    if plan.codec == Codec::Av1 {
+        return crate::boundary_reencode_av1::verify(plan, index, source, encoding, output);
     }
     let fail = |detail: String| SmartCutError::Verification { detail };
     if !encoding.min_psnr.is_finite() {

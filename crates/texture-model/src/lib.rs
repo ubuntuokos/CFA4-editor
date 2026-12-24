@@ -4,14 +4,16 @@
 //! channel means, colour space, alpha and normal-map conventions, which backend produced the payload
 //! and with which exact parameters, what the runtime needs to decode it, the mandatory fallback
 //! variants, the measured quality and the provenance. The donor payload formats stay native; the
-//! manifest only points at them (`payload_uri` + `payload_hash`).
+//! manifest only points at them (`textures`: one entry per payload file; `payload_uri` + `payload_hash` mirror the
+//! first one).
 //!
 //! [`Manifest::from_json`] is the only way in from untrusted bytes: it bounds the size, reads the
 //! `schema_version`, migrates older versions step by step, parses with unknown fields rejected and
 //! validates every rule in [`validate`]. Nothing here panics on hostile input, allocates by an
 //! input-derived number or recurses without a bound (never-crash rules, R2.4).
 //!
-//! The JSON Schema of version 1 is `schema/texture-manifest-1.schema.json`; the Rust validation is
+//! Version 1 manifests (one payload for the whole set) are migrated to version 2. The JSON Schema of version 2 is
+//! `schema/texture-manifest-2.schema.json` (version 1: `texture-manifest-1.schema.json`, kept); the Rust validation is
 //! the normative check and `tests/examples/` holds one valid and one invalid sample per rule.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
@@ -28,12 +30,12 @@ pub use error::{Error, Violation, ViolationCode};
 pub use migrate::migrate_to_current;
 pub use types::{
     AlphaMode, BackendKind, ChannelBinding, ChannelMetrics, ChannelSemantic, ColorSpace, DecodeMode, Dimensions, FallbackFormat, FallbackVariant, Manifest,
-    MipMode, MipPolicy, NormalConvention, ParamValue, Provenance, QualityMetrics, RuntimeRequirements, SourceAsset,
+    MipMode, MipPolicy, NormalConvention, ParamValue, Provenance, QualityMetrics, RuntimeRequirements, SourceAsset, TexturePayload,
 };
 pub use validate::{is_safe_relative_uri, is_sha256_hex, validate};
 
 /// Schema version this crate writes and fully understands.
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 /// Largest manifest accepted from the outside, in bytes.
 pub const MAX_MANIFEST_BYTES: usize = 1024 * 1024;
 /// Largest width or height of a material set.

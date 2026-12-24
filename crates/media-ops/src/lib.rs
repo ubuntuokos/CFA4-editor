@@ -23,6 +23,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod catalog;
+pub mod denoise;
 mod error;
 pub mod outcome;
 pub mod paths;
@@ -35,5 +36,7 @@ pub use error::Reject;
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_denoise;
 #[cfg(test)]
 mod tests_run;

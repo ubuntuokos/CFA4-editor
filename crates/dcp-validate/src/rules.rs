@@ -42,6 +42,7 @@ pub const IAB_TRACK: &str = "DCP.IAB.001";
 pub const AUX_DATA: &str = "DCP.AUX.001";
 pub const SUB_DOCUMENTS: &str = "DCP.SUB.001";
 pub const NAME_ISDCF: &str = "DCP.NAME.001";
+pub const LANG_SYNTAX: &str = "DCP.LANG.001";
 pub const SIG_SIGNATURE: &str = "DCP.SIG.001";
 pub const SIG_CERTIFICATES: &str = "DCP.SIG.002";
 pub const MARK_MARKERS: &str = "DCP.MARK.001";
@@ -57,6 +58,8 @@ pub const RDD52_MIC: &str = "DCP.RDD52.008";
 pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
 pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 pub const RDD52_MCA: &str = "DCP.RDD52.011";
+pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
+pub const RDD52_AREAS: &str = "DCP.RDD52.013";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -92,6 +95,7 @@ pub const RULES: &[Rule] = &[
     ),
     r(SUB_DOCUMENTS, "Subtitle and caption documents and their fonts are valid", "DCP-08"),
     r(NAME_ISDCF, "The content title follows the ISDCF naming convention", "DCP-09"),
+    r(LANG_SYNTAX, "Every Language value is a well-formed language tag (RFC 5646)", "DCP-29"),
     r(SIG_SIGNATURE, "Signatures of CPL and PKL verify", "DCP-10"),
     r(SIG_CERTIFICATES, "The signer certificate chain is valid", "DCP-10"),
     r(MARK_MARKERS, "Composition markers are present and in range", "DCP-05"),
@@ -116,6 +120,16 @@ pub const RULES: &[Rule] = &[
         RDD52_TIMED_TEXT,
         "Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)",
         "ISDCF-03",
+    ),
+    r(
+        RDD52_METADATA_FIELDS,
+        "The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)",
+        "ISDCF-04",
+    ),
+    r(
+        RDD52_AREAS,
+        "The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)",
+        "ISDCF-04",
     ),
     r(
         RDD52_MCA,

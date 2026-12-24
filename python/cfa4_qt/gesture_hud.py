@@ -52,6 +52,7 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import N_, TR, tr
+from .design import content_panels as CP
 
 # Errors the engine names in the HUD frame (English source; shown translated).
 # MG8 [DÖNTÉS 9, t155u]: a binding that needs a keyframe target found none under the pointer.
@@ -210,7 +211,7 @@ class GestureHud(QWidget):
             return
         painter = QPainter(self)
         contrast = bool(frame.get("contrast"))
-        ink = QColor(255, 255, 255) if contrast else QColor(80, 160, 255)
+        ink = QColor(CP.WHITE) if contrast else QColor(CP.GESTURE_INK)
         painter.setPen(QPen(ink, 2))
         raw_trail = frame.get("trail")
         trail = raw_trail if isinstance(raw_trail, list) else []
@@ -229,7 +230,7 @@ class GestureHud(QWidget):
         if not lines:
             painter.end()
             return
-        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(0, 0, 0, 180 if contrast else 120))
+        painter.fillRect(12, 12, 280, 18 * len(lines) + 12, QColor(*CP.BLACK_RGB, 180 if contrast else 120))
         painter.setPen(ink)
         for index, line in enumerate(lines):
             painter.drawText(20, 30 + index * 18, line)
@@ -684,6 +685,15 @@ class GestureLayer(QObject):
         label = self._command_labels().get(hint)
         return {**frame, "hint": label} if label else frame
 
+    def _cancel_timeline_drag(self, reason: str) -> None:
+        """IA-04 / IA-05: the Timeline owns drag cancel; this layer only forwards the gesture."""
+        window = getattr(self, "_window", None)
+        timeline = getattr(window, "timeline", None)
+        canvas = getattr(timeline, "canvas", None)
+        cancel = getattr(canvas, "cancel_drag", None)
+        if callable(cancel):
+            cancel(reason)
+
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:
         # Qt can deliver this while the object is being constructed or destroyed.
         window = getattr(self, "_window", None)
@@ -704,6 +714,17 @@ class GestureLayer(QObject):
         if watched is window and event.type() == QEvent.Type.WindowDeactivate and not self._armed:
             # MG7 E7: the armed path below sends ``focus`` as before; unarmed only the signal
             self._window_state("focus")
+            self._cancel_timeline_drag("window")
+            return False
+        if event.type() == QEvent.Type.KeyPress and watched is window:
+            key = getattr(event, "key", lambda: None)()
+            if key == Qt.Key.Key_Escape:
+                # IA-04: Timeline drag cancel does not depend on an armed gesture or ``_down``.
+                self._cancel_timeline_drag("escape")
+                if self._armed and not self._synthetic and self._down:
+                    self._send({"op": "cancel", "from": "window", "tNs": time.monotonic_ns()})
+                    self._down.clear()
+                    self._claims.clear()
             return False
         if not self._armed or self._synthetic:
             return False
@@ -711,13 +732,7 @@ class GestureLayer(QObject):
             self._send({"op": "focus", "from": "window", "tNs": time.monotonic_ns()})
             self._down.clear()
             self._reset()
-            return False
-        if event.type() == QEvent.Type.KeyPress and watched is window and self._down:
-            key = getattr(event, "key", lambda: None)()
-            if key == Qt.Key.Key_Escape:
-                self._send({"op": "cancel", "from": "window", "tNs": time.monotonic_ns()})
-                self._down.clear()
-                self._claims.clear()
+            self._cancel_timeline_drag("window")
             return False
         if isinstance(event, QWheelEvent):
             return self._wheel(watched, event)

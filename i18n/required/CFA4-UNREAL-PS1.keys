@@ -1,0 +1,13 @@
+# Required interface strings of CFA4-UNREAL-CAPABILITY-ADAPTATION-001 PS-1 (live data binding, §30.3).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+live data
+Data Source…
+Fill the selected graphic cue's properties from a CSV or JSON file
+Data row
+Data files (*.csv *.json)
+Data Source
+A change of the file also changes the picture on air
+Data file
+Only a graphic made from a template can take data.
+Bind Graphic Data
+Read Graphic Data

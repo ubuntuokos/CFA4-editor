@@ -3,6 +3,8 @@
 //! ([`probe::run`], `cfa4-cli gpu-interop-probe`).
 #[allow(unsafe_code)]
 pub mod cuda;
+#[allow(unsafe_code)]
+pub mod dmabuf;
 pub mod pool;
 pub mod probe;
 #[allow(unsafe_code)]

@@ -1,6 +1,6 @@
 //! Host side of the OpenVDB worker (plan CFA4-DNEG-TECHNOLOGY-ADAPTATION-001, N1; owner approval 2026-11-21).
 //!
-//! OpenVDB is C++ (Apache-2.0). It runs in the separate process `cfa4-vdb-worker` (`workers/vdb/`), one command
+//! OpenVDB is C++ (MPL-2.0 up to 11.x, which includes the Ubuntu 26.04 package 10.0.1; Apache-2.0 only from 12.0.0). It runs in the separate process `cfa4-vdb-worker` (`workers/vdb/`), one command
 //! per process, and this crate only starts it, bounds its time and output, and parses the JSON it prints.
 //! A worker that is missing, crashes, hangs, prints garbage or reports an error becomes an [`Error`]; nothing
 //! here can panic on worker output (docs/rules/never-crash.md §0). No `unsafe`, no OpenVDB linkage in any Rust crate.

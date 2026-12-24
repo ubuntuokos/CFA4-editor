@@ -72,6 +72,7 @@ const NEW_IDS: &[&str] = &[
     "compound_blur",
     "background_blur",
     "background_replace",
+    "light_wrap",
     "focus_blur",
     "rack_focus",
     "quick_glitch",
@@ -723,6 +724,83 @@ fn background_replace_puts_the_other_track_behind_the_matte() {
     let c2 = FxCtx { env: Some(&tiny), ..cx() };
     set(&mut e, "replacement", ParamValue::Choice(2));
     let _ = run("background_replace", &e, &pic, &c2);
+}
+
+#[test]
+fn light_wrap_tints_only_the_foreground_rim_with_the_background() {
+    struct Env(Vec<Image>);
+    impl FxEnv for Env {
+        fn frame(&self, _: f64, _: &EffectInstance) -> Option<Image> {
+            None
+        }
+        fn source_frame(&self, _: f64, _: f32) -> Option<Image> {
+            None
+        }
+        fn track(&self, i: usize) -> Option<Image> {
+            self.0.get(i).cloned()
+        }
+        fn layer_to_output(&self) -> Affine {
+            Affine::IDENTITY
+        }
+        fn clip_seconds(&self) -> f64 {
+            1.0
+        }
+        fn clip_offset(&self) -> f64 {
+            0.0
+        }
+        fn frame_rate(&self) -> f64 {
+            24.0
+        }
+        fn media_timecode(&self) -> String {
+            String::new()
+        }
+        fn file_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_name(&self) -> String {
+            String::new()
+        }
+        fn sequence_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn source_size(&self) -> (u32, u32) {
+            (64, 64)
+        }
+        fn clip_key(&self) -> u64 {
+            1
+        }
+    }
+    // foreground matte: the left half; replacement: flat green
+    let mut matte = Image::new(64, 64);
+    for y in 0..64 {
+        for x in 0..32 {
+            matte.px[(y * 64 + x) * 4..(y * 64 + x) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+        }
+    }
+    let env = Env(vec![matte, solid(64, 64, [0.0, 1.0, 0.0])]);
+    let c = FxCtx { env: Some(&env), ..cx() };
+    let pic = solid(64, 64, [0.5, 0.5, 0.5]);
+    let mut e = inst("light_wrap");
+    set(&mut e, "layer", ParamValue::Choice(1));
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    setf(&mut e, "width", 6.0);
+    setf(&mut e, "feather", 0.0);
+    let o = run("light_wrap", &e, &pic, &c);
+    // at the rim (x = 30) green is added, deep inside (x = 4) nothing changes, red/blue never change
+    assert!(o.get(30, 32)[1] > pic.get(30, 32)[1] + 1e-3, "rim not wrapped {:?}", o.get(30, 32));
+    assert!((0..4).all(|k| close(o.get(4, 32)[k], pic.get(4, 32)[k], 1e-3)), "interior changed {:?}", o.get(4, 32));
+    assert!(close(o.get(30, 32)[0], pic.get(30, 32)[0], 1e-6) && close(o.get(30, 32)[3], 1.0, 1e-6));
+    // intensity 0 and a missing replacement track leave the picture alone
+    setf(&mut e, "intensity", 0.0);
+    assert!(max_diff(&run("light_wrap", &e, &pic, &c), &pic) == 0.0);
+    setf(&mut e, "intensity", 60.0);
+    set(&mut e, "replacement", ParamValue::Choice(0));
+    assert!(max_diff(&run("light_wrap", &e, &pic, &c), &pic) == 0.0);
+    // hostile input: 1x1 planes must not panic
+    let tiny = Env(vec![Image::new(1, 1), Image::new(1, 1)]);
+    let c2 = FxCtx { env: Some(&tiny), ..cx() };
+    set(&mut e, "replacement", ParamValue::Choice(2));
+    let _ = run("light_wrap", &e, &pic, &c2);
 }
 
 #[test]
@@ -1578,7 +1656,7 @@ fn perspective_stabilizer_framing_hides_the_borders_and_corrections_are_sane() {
     crate::effects::apply(&mut st, &e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
     assert!(st.px.as_chunks::<4>().0.iter().all(|p| p[3] > 0.99), "synthesised edges fill the frame");
     // corrections: one per frame, finite, and the identity for a path with no motion
-    let still = perspective::PerspectivePath { w: 64, h: 48, steps: vec![crate::homography::Homography::IDENTITY; 9], fps: 24.0 };
+    let still = perspective::PerspectivePath { w: 64, h: 48, steps: vec![crate::homography::Homography::IDENTITY; 9], fps: 24.0, band_residuals: Vec::new() };
     let c = perspective::corrections(&still, 3.0, false);
     assert_eq!(c.len(), 10);
     for m in &c {
@@ -1897,6 +1975,7 @@ mod pipeline {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,
@@ -2433,4 +2512,147 @@ fn detailed_analysis_changes_the_result_of_every_method_on_a_wide_clip() {
         assert!(plain.px.iter().chain(&detailed.px).all(|v| v.is_finite()), "method {method}");
         assert!(d > 1e-6, "method {method}: Detailed Analysis has no effect ({d})");
     }
+}
+
+/// A static scene seen through a rolling shutter: the camera wobbles (a few px at ~7 Hz) and row `y`
+/// is read `0.9 · y / 128` of a frame later than row 0, so the wobble bends the picture.
+fn rolling_shaky(x: f64, y: f64, t: f64) -> [f32; 3] {
+    let tt = t + 0.9 * (y / 128.0) / 24.0;
+    let w = |f: f64, p: f64| (std::f64::consts::TAU * f * tt + p).sin();
+    texture(x + 2.0 * w(7.0, 0.3) + 1.0 * w(11.0, 1.7), y + 1.2 * w(5.0, 0.9))
+}
+
+/// Frame-to-frame disagreement of the stabilised clip's interior (No Motion, Perspective).
+fn rolling_error(method: u32, edit: impl Fn(&mut EffectInstance)) -> (f64, f64) {
+    let (w, h) = (192, 128);
+    let mk = |now: f64| ClipEnv { w, h, fps: 24.0, secs: 2.0, now, key: 0xA50 + u64::from(method), seq: (w as u32, h as u32), pic: rolling_shaky };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "result", ParamValue::Choice(1));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    set(&mut e, "method", ParamValue::Choice(method));
+    edit(&mut e);
+    clear_stabilizer_cache();
+    let frames: Vec<(Image, Image)> = [6usize, 13, 20, 27, 34, 41]
+        .iter()
+        .map(|&f| {
+            let now = f as f64 / 24.0;
+            let env = mk(now);
+            let raw = env.render(now, 1.0);
+            let mut st = raw.clone();
+            crate::effects::apply(&mut st, &e, &FxCtx { seconds: now, env: Some(&env), ..cx() });
+            (raw, st)
+        })
+        .collect();
+    let interior = |a: &Image, b: &Image| {
+        let (mut s, mut n) = (0.0f64, 0);
+        for y in 24..h - 24 {
+            for x in 24..w - 24 {
+                s += (a.get(x, y)[0] - b.get(x, y)[0]).abs() as f64;
+                n += 1;
+            }
+        }
+        s / n as f64
+    };
+    let (mut raw_err, mut st_err) = (0.0, 0.0);
+    for i in 1..frames.len() {
+        raw_err += interior(&frames[0].0, &frames[i].0);
+        st_err += interior(&frames[0].1, &frames[i].1);
+    }
+    (raw_err, st_err)
+}
+
+/// CFA4-STABILIZER-001 S6: Rolling Shutter Repair brings the frames of a rolling-shutter clip
+/// closer to each other than the global-shutter Perspective method can.
+#[test]
+fn rolling_shutter_repair_straightens_a_clip_the_global_model_cannot() {
+    let (raw, global) = rolling_error(2, |_| {});
+    let (_, repaired) = rolling_error(2, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    let (_, subspace) = rolling_error(3, |_| {});
+    let (_, subspace_repaired) = rolling_error(3, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    eprintln!(
+        "S6 rolling shutter: raw {raw:.4}, perspective {global:.4}, with repair {repaired:.4}, subspace warp {subspace:.4}, with repair {subspace_repaired:.4}"
+    );
+    assert!(global < raw, "perspective {global} vs raw {raw}");
+    assert!(repaired < global * 0.85, "repair {repaired} vs perspective {global}");
+    // Subspace Warp is worse on this clip (its mesh does not follow the row-dependent skew); the repair helps it too
+    assert!(subspace_repaired < subspace * 0.95, "subspace repair {subspace_repaired} vs {subspace}");
+}
+
+/// With Rolling Shutter Repair off (the default) the output is exactly what it was without the switch.
+#[test]
+fn rolling_shutter_repair_off_changes_nothing() {
+    let a = smooth_frame(2, 192, 128, 0xA51, |_| {});
+    let b = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(false)));
+    assert_eq!(a.px, b.px);
+    let on = smooth_frame(2, 192, 128, 0xA51, |e| set(e, "rolling_shutter", ParamValue::Bool(true)));
+    assert!(on.px.iter().all(|v| v.is_finite()));
+}
+
+static COUNTED_FRAMES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// A picture that counts the frames drawn (one per frame: its first pixel).
+fn counted(x: f64, y: f64, _: f64) -> [f32; 3] {
+    if x == 0.5 && y == 0.5 {
+        COUNTED_FRAMES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    [0.5, 0.5, 0.5]
+}
+
+/// The analysis pool threads see the job's cancel flag (CFA4-STABILIZER-001, S8): a stopped
+/// analysis decodes no more frames. Before,
+/// only the calling thread knew the flag, so every frame was decoded before the stop was noticed.
+#[test]
+fn a_cancelled_stabilizer_analysis_decodes_no_more_frames() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let env = ClipEnv { w: 32, h: 24, fps: 24.0, secs: 2.0, now: 0.0, key: 8801, seq: (32, 24), pic: counted };
+    clear_stabilizer_cache();
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let stop = std::sync::Arc::new(AtomicBool::new(true));
+    let path = cfa4_media::cancel::with_cancel(&stop, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_none(), "a cancelled analysis gives no path");
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 0, "no frame is decoded after the stop");
+
+    // not cancelled: every frame is decoded once and the progress reaches the total
+    COUNTED_FRAMES.store(0, Ordering::Relaxed);
+    let running = std::sync::Arc::new(AtomicBool::new(false));
+    let path = cfa4_media::cancel::with_cancel(&running, || temporal::stabilizer_path(&env, 0.0, cfa4_project::TrackMethod::Position, false));
+    assert!(path.is_some());
+    assert_eq!(COUNTED_FRAMES.load(Ordering::Relaxed), 48);
+    // (the progress counter is one per process, so other analyses running beside this test may
+    // move it: only that it counts something is checked here; the engine test pins the numbers)
+    assert!(crate::vfx::analysis_progress().1 > 0);
+}
+
+#[test]
+fn extreme_long_shadow_and_glint_lengths_finish() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    // an infinite Long Shadow length used to keep its doubling loop running forever
+    for len in [f64::INFINITY, f64::MAX, 1e30] {
+        for id in ["long_shadow", "glint"] {
+            let mut e = inst(id);
+            setf(&mut e, "length", len);
+            let o = run(id, &e, &img, &cx());
+            assert!(o.px.iter().all(|v| !v.is_nan()), "{id} at {len}");
+        }
+    }
+}
+
+/// A length beyond the picture's extent still sets the weighting: only the work is capped.
+#[test]
+fn lengths_past_the_picture_keep_their_fade_and_weighting() {
+    let mut img = Image::new(16, 16);
+    img.px[(8 * 16 + 8) * 4..(8 * 16 + 8) * 4 + 4].copy_from_slice(&[1.0, 1.0, 1.0, 1.0]);
+    let render = |id: &str, len: f64| {
+        let mut e = inst(id);
+        setf(&mut e, "length", len);
+        run(id, &e, &img, &cx())
+    };
+    let total = |o: &Image| o.px.iter().map(|&v| v as f64).sum::<f64>();
+    // 32 is the extent of this 16 x 16 picture
+    let (shadow_320, shadow_far) = (total(&render("long_shadow", 320.0)), total(&render("long_shadow", 1e9)));
+    assert!(shadow_320 > 0.9 * shadow_far, "fade over the requested 320 px ({shadow_320}) must stay near the unfaded shadow ({shadow_far})");
+    assert!(shadow_320 < shadow_far, "the fade still follows the requested length: {shadow_320} vs {shadow_far}");
+    let (glint_32, glint_320) = (total(&render("glint", 32.0)), total(&render("glint", 320.0)));
+    assert!((glint_32 - glint_320).abs() > 0.01 * glint_32.abs(), "glint weighting follows the requested length: {glint_32} vs {glint_320}");
 }

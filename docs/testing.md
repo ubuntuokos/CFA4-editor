@@ -7,6 +7,7 @@ cargo test --release -p cfa4-hevc          # codec tests are much faster in rele
 cargo xtask ci                                  # gates fmt, clippy, layers, assets (not tests, not wasm)
 cargo xtask fixtures                            # pre-generate the ffmpeg fixture matrix
 cargo xtask parity --ci                         # measured parity vs the committed references and thresholds (needs a built cfa4-cli and .venv); `--check-ratchet --base REF`, `--check-checklist`; CI: the `parity` job of full validation
+cargo xtask sce-release-gate                   # CFA4-SCE-001 chapter 23: the 15 release conditions of Stream Copy, one PASS / FAIL / NOT_RUN line each (`--list`, `--only 3,5`, `--json FILE`, `--strict`); runs the existing tests, no new test framework; a skipped oracle test is NOT_RUN, a filter that matches no test is FAIL
 CFA4_REQUIRE_ORACLES=1 cargo test --workspace   # CI: missing ffmpeg fails instead of skipping
 ```
 
@@ -158,6 +159,38 @@ cross-check ([AV2 plan](plans/AV2-CODEC-PLAN-2026-10-29.md) II.3, X/3).
 - CI: `.github/workflows/cfa4-av2-oracle.yml` (Ubuntu 26.04) runs only on `workflow_dispatch` or
   on a `cfa4-full-validation` label event of a PR that touches the harness or the decoder. It is
   not a required check.
+
+### AVS2 oracles (davs2, xavs2, xRD1.0)
+
+`crates/avs2` is checked against three independent reference implementations, all GPL-2.0-or-later and
+external: they are built for the tests, never linked into or shipped with CFA4, and every tool skips its
+tests when it is missing.
+
+- **davs2 1.7** (the decoder `crates/avs2` is ported from) and **xavs2 1.4** (the encoder that makes the test
+  streams): `scripts/ci/install-avs2-oracle.sh` builds them (and 10-bit builds) from pinned upstream
+  commits; `CFA4_AVS2_ORACLE_DIR` or `PATH` finds them. Tests: `crates/avs2/tests/davs2_oracle.rs`,
+  `crates/codecs/tests/avs2_media.rs`.
+- **PKU-VCL xRD1.0** (`xrddec`, `xrdenc`), the third one, from a different code base of the same
+  group. It has no public repository: `scripts/ci/install-xrd-oracle.sh` builds it from a local copy of the
+  archive `PKU-VCL-xRD1.0.zip` (sha256 `c51237864e900fe38a0b8214f8b448d42a6ce55337890d0cf15888d547672bbc`,
+  checked) or of the unpacked tree, named by `CFA4_XRD_SRC`, with gcc and the system pthread into
+  `target/xrd-oracle/bin` (the archive's Windows project files and pthread are not used). Without
+  `CFA4_XRD_SRC` the script does nothing and the tests print `SKIPPED`, so ordinary CI stays green;
+  the archive, its source and every sample stay out of the repository. `CFA4_XRD_ORACLE_DIR` names another
+  directory with the tools (else `target/xrd-oracle/bin`, else `PATH`).
+  Tests: `crates/avs2/tests/xrd_oracle.rs` (streams of `xrdenc`, decoded by this crate, by `xrddec` and by
+  davs2, and the encoder's reconstruction, all equal), the `xrddec` check in `davs2_oracle.rs` (the
+  streams of xavs2 decoded by `xrddec`) and `xrd_encoded_stream_through_the_media_layer` in `avs2_media.rs`.
+  Run them locally with `CFA4_XRD_SRC=/path/to/PKU-VCL-xRD1.0.zip scripts/ci/install-xrd-oracle.sh`, then
+  `cargo test --release -p cfa4-avs2 -p cfa4-codecs`.
+- **Known disagreements** (documented in the test sources, not smoothed over): `xrddec` decodes eleven of the
+  xavs2 streams differently from davs2, this crate and xavs2's own reconstruction, in the B pictures 1 and 2
+  of the groups of pictures that are not full or closed (`XRD_DIFFERS` in `davs2_oracle.rs`;
+  `CFA4_XRD_REPORT=1` lists every disagreement without failing); for Main 10 streams with 8-bit output
+  the references wrap the rounded top values 1022 and 1023 to 0 where this crate saturates to 255
+  (`same_output` in `xrd_oracle.rs`); `xrdenc` streams with `slice_num` above 1 are decoded differently by
+  `xrddec` and davs2 and match neither the encoder's reconstruction (`multi_slice_streams`, ignored by
+  default).
 
 ### Pass criteria per codec
 

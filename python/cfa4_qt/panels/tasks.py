@@ -86,6 +86,16 @@ def _cancel(cmd: str, params: dict[str, Any]) -> list[tuple[str, str, str, str, 
     return [("cancel", tr("Cancel"), "✕", cmd, params)]
 
 
+def _hold(job: dict[str, Any], paused: bool) -> list[tuple[str, str, str, str, dict[str, Any]]]:
+    """The pause or resume action of a job the engine can hold (``pausable``; ``render.pause`` /
+    ``render.resume``), else none."""
+    if job.get("pausable") is not True:
+        return []
+    if paused:
+        return [("resume", tr("Resume"), "▶", "render.resume", {"job": job.get("id")})]
+    return [("pause", tr("Pause"), "⏸", "render.pause", {"job": job.get("id")})]
+
+
 def job_rows(jobs: Any) -> list[dict[str, Any]]:
     """``jobs.list`` as rows."""
     out = []
@@ -103,10 +113,11 @@ def job_rows(jobs: Any) -> list[dict[str, Any]]:
             state = "cancelled" if err and "cancel" in err.lower() else "failed" if err else "succeeded"
             detail = "" if state == "cancelled" else err or ""
         else:
-            state = WAITING if waiting else "running"
+            paused = j.get("paused") is True
+            state = "paused" if paused else WAITING if waiting else "running"
             frac = min(1.0, max(0.0, _number(j.get("progress")) or 0.0))
             reasons = status.removeprefix("Waiting:").strip()
-            detail = reasons if waiting else f"{frac * 100:.0f} %" + (f" · {status}" if status else "")
+            detail = reasons if waiting and not paused else f"{frac * 100:.0f} %" + (f" · {status}" if status else "")
         eta = _number(j.get("etaSeconds"))
         out.append({
             "kind": "job",
@@ -116,7 +127,7 @@ def job_rows(jobs: Any) -> list[dict[str, Any]]:
             "detail": detail,
             "eta": format_eta(eta) if eta is not None and eta >= 0 and state == "running" else "",
             "finished": done,
-            "actions": [] if done else _cancel("jobs.cancel", {"job": jid}),
+            "actions": [] if done else _hold(j, state == "paused") + _cancel("jobs.cancel", {"job": jid}),
         })
     return out
 

@@ -31,6 +31,7 @@ pub mod si;
 pub use dts_uhd::{DtsUhdDescriptor, find_descriptor as find_dts_uhd_descriptor};
 pub use si::{ServiceType, SiError, TsParams};
 mod ts;
+pub mod uwa;
 
 use std::io;
 
@@ -143,6 +144,13 @@ pub enum Codec {
     Mpeg2Video,
     H264,
     Hevc,
+    /// H.266/VVC (`stream_type` 0x33, ITU-T H.222.0 Amd. 2 / ISO/IEC 13818-1): Annex B byte stream, one
+    /// access unit per PES packet.
+    Vvc,
+    /// AVS2 video (GB/T 33475.2, `stream_type` 0xD2). Recognised only; access units are not split.
+    Avs2,
+    /// AVS3 video (`stream_type` 0xD4). Recognised only; access units are not split.
+    Avs3,
     /// MPEG-1/2 audio (layers I-III; the layer is in each frame header).
     MpegAudio,
     /// AAC in ADTS frames.
@@ -156,6 +164,9 @@ pub enum Codec {
     /// only; its access units are not split.
     DtsUhd,
     TrueHd,
+    /// Audio Vivid (T/UWA 009.1, GY/T 363; `stream_type` 0xD5, PES `stream_id` 0xDD). Recognised
+    /// only; its access units are not split.
+    AudioVivid,
     /// Blu-ray / AVCHD LPCM (a 4-byte header per PES packet, big-endian samples).
     LpcmBluray,
     /// DVD LPCM (program stream private stream 1; format in [`Stream::lpcm`]).
@@ -174,6 +185,9 @@ impl Codec {
             Codec::Mpeg2Video => "MPEG-2 Video".into(),
             Codec::H264 => "H.264".into(),
             Codec::Hevc => "HEVC".into(),
+            Codec::Vvc => "H.266/VVC".into(),
+            Codec::Avs2 => "AVS2".into(),
+            Codec::Avs3 => "AVS3".into(),
             Codec::MpegAudio => "MPEG Audio".into(),
             Codec::AacAdts => "AAC (ADTS)".into(),
             Codec::AacLatm => "AAC (LATM)".into(),
@@ -182,6 +196,7 @@ impl Codec {
             Codec::Dts => "DTS".into(),
             Codec::DtsUhd => "DTS-UHD".into(),
             Codec::TrueHd => "Dolby TrueHD".into(),
+            Codec::AudioVivid => "Audio Vivid".into(),
             Codec::LpcmBluray => "LPCM (Blu-ray)".into(),
             Codec::LpcmDvd => "LPCM (DVD)".into(),
             Codec::LpcmDvdAudio => "LPCM (DVD-Audio)".into(),
@@ -191,7 +206,7 @@ impl Codec {
     }
     pub fn kind(&self) -> Kind {
         match self {
-            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc => Kind::Video,
+            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc | Codec::Vvc | Codec::Avs2 | Codec::Avs3 => Kind::Video,
             Codec::MpegAudio
             | Codec::AacAdts
             | Codec::AacLatm
@@ -200,6 +215,7 @@ impl Codec {
             | Codec::Dts
             | Codec::DtsUhd
             | Codec::TrueHd
+            | Codec::AudioVivid
             | Codec::LpcmBluray
             | Codec::LpcmDvd
             | Codec::LpcmDvdAudio => Kind::Audio,
@@ -287,6 +303,13 @@ pub struct Stream {
     pub lpcm: Option<LpcmFormat>,
     /// DVD-Audio LPCM format ([`Codec::LpcmDvdAudio`]).
     pub aob: Option<AobFormat>,
+    /// AVS2/AVS3 video descriptor from the PMT (T/UWA 012.2 §5.4-5.5).
+    pub avs: Option<uwa::AvsVideoDescriptor>,
+    /// HDR Vivid PMT descriptors (T/UWA 005.2-1 §7.5.2).
+    pub hdr_vivid: Option<uwa::CuvvDescriptor>,
+    /// First and last valid UTC time stamp (ms since 1970) from the PES private data
+    /// (T/UWA 012.2 §5.6).
+    pub utc_range_ms: Option<(u64, u64)>,
     /// PES packets seen.
     pub pes_packets: u64,
     /// Bytes of payload ignored because the stream could not be split (e.g. before the first

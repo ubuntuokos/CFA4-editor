@@ -95,7 +95,7 @@ fn encrypted_dcp_and_kdm_from_dcpomatic_play_in_cfa4() {
         .execute(
             "dcpomatic.makeDcp",
             json!({"content": [p(&master)], "output": p(&film), "name": "CFA4 DCPOM3", "resolution": "2k", "container": "flat",
-                   "fps": 24, "encrypt": true, "configDir": p(&dir.join("config")), "wait": true}),
+                   "fps": 24, "audioLanguage": "hu-HU", "encrypt": true, "configDir": p(&dir.join("config")), "wait": true}),
         )
         .unwrap();
     assert_eq!(r["encrypted"], true, "{r}");

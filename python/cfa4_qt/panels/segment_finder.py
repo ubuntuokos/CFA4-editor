@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 TICKS_PER_SECOND = 254_016_000_000
 KINDS = (
@@ -131,7 +132,7 @@ class SegmentFinderDialog(QDialog):
         lay.addWidget(self.table, 1)
         self.error = QLabel("", self)
         self.error.setObjectName("source.findSegments.error")
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)

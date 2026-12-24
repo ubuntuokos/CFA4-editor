@@ -175,19 +175,100 @@ proposes: `modifiesPackage` is always `false`, and the original package is never
 in `crates/dcp-validate/src/repair.rs`; applying a repair to a project or an approved working copy is not
 part of this step.
 
-## Linux packages (DCP-18)
+## Interface language (DCP-28)
 
-The `.deb`, the Flatpak and the AppImage all ship `cfa4-cli`, the engine that serves `dcp.validate*`,
-`dcp.repair.plan` and the export checks, so the native validator (`cfa4-dcp-validate`, pure Rust) works in
-every package with no extra step. Nothing in the packages bundles Ruby, gems or the reference engine
-(dcp_inspect): that stays the optional, user-installed `scripts/dev/setup-dcp-inspect.sh` setup, which keeps
-its own gems in `~/.cache/cfa4/dcp-inspect` and never touches system or global gems. The Flatpak sandbox has
-no Ruby either, so the reference engine is available there only through a host-side install that CFA4 is
-pointed to; without it the validator reports the engine as unavailable and the native result stands.
+The Qt window translates what it can name by a stable English text: its own labels, the **rule titles** (the
+`title` of every rule in `crates/dcp-validate/src/rules.rs`, sent by `dcp.validate.profiles` next to each rule of
+a profile and shown in the Rules tab's **Title** column) and the **profile names**. A text without a catalogue
+entry shows in English; nothing fails. The finding's `message` and `evidence` are built from the checked values,
+and the saved reports (JSON, Markdown, HTML) keep the English text so that they compare across machines and
+languages; the window says so ("The details of a finding are shown in English.").
+
+Every rule title and profile name is a required key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, so all 32
+full catalogues must translate it (`python/tests/test_i18n_complete.py`, owner decisions 2026-12-19 and 2026-12-21).
+`cargo test -p cfa4-dcp-validate` fails when a rule title or profile name is not in that list (a new or reworded rule
+needs its key and its 32 translations in the same PR), and `python/tests/test_dcp_translations.py` checks every literal
+of `panels/dcp_validation.py` in every catalogue. A finding's own `remedy` is passed through `tr()` too, so a remedy
+text added to the engine is translated once it is in the catalogues.
+
+## Language values (DCP-29)
+
+`DCP.LANG.001` checks the **syntax** of every `Language` value the native pass has already read: the reel assets
+of each composition playlist and the subtitle documents (`DCP.SUB.001` reads them; no document is read twice). A
+value must be a well-formed language tag of RFC 5646 (BCP 47), case ignored: a two or three letter language
+(plus up to three extended language subtags), an optional script, region, variants, extensions and a private use
+part, separated by `-`. A wrong value (`english`, `en_US`, `e`, empty, `en--US`, `123`, white space) is a **warning**
+with the value and the reason; one finding for each different wrong value, with the number of places. At most 64
+bytes of a value are examined and shown, and at most 200 different values get a finding of their own. The
+registry (IANA) is not checked, and the grandfathered tags are not accepted. A missing `Language` is the other
+rules' business (a subtitle document without one is `DCP.RDD52.010`'s). The subtitle `Language` element is an
+`xs:language` (SMPTE ST 428-7:2014 section 5.7), which is looser than a language tag; the rule is the stricter
+language-tag reading (R0.1). It is an optional rule of `smpte-cinema` 5, `interop-cinema` 4,
+`subtitle-accessibility` 2 and `delivery-preflight` 5; older versions are unchanged.
+
+## Linux packages (DCP-18, DCP-30)
+
+The `.deb`, the Flatpak, the AppImage and the tarball all ship `cfa4-cli`, the engine that serves `dcp.validate*`,
+`dcp.repair.*`, `dcp.package.info` and the export checks, so the native validator (`cfa4-dcp-validate`, pure
+Rust) works in every package with no extra step.
+
+**Decision D3 (CFA4-DCP-VALIDATION-001 chapter 19, owner-approved 2026-12-23): the reference engine is not
+part of any package.** dcp_inspect, Ruby, its gems and asdcplib are not bundled, not built and not
+installed by a package script, and nothing writes into the system's or the user's global gem
+environment. The reasons: dcp_inspect is a Ruby program with gems and a native asdcplib dependency, which the
+rule on non-Rust components (R5.4) allows only outside the editor process and with a measured, documented
+reason; bundling it would add a second runtime and its licence and security review to every format for a
+tool that is a *reference for comparison*, not part of the product. It stays the optional,
+user-installed `scripts/dev/setup-dcp-inspect.sh` setup, which keeps its own gems in
+`~/.cache/cfa4/dcp-inspect`. The Flatpak sandbox has no Ruby either, so the reference engine is available
+there only through a host-side install that CFA4 is pointed to; without it the validator reports the engine as
+unavailable (`DCP.REF.001`, Unchecked) and the native result stands.
 
 Flatpak permissions that matter for DCPs: `--filesystem=home`, `/media`, `/run/media` and `/mnt` (exports and
-imported packages live there; a DCP on an external drive is reachable) and **no** network and no host-wide
-filesystem access. `packaging/linux/test_dcp_validation.py` checks these rules statically.
+imported packages live there; a DCP on an external drive is reachable) and **no** host-wide filesystem access
+(`host`, `host-os`, `host-etc`). The Flatpak also shares the network, for the opt-in sandboxed `cfa4-fetch`
+downloader only (owner decision 2026-12-21); the validator itself never uses the network.
+`packaging/linux/test_dcp_validation.py` checks these rules statically.
+
+### Content inventory, DCP rows (L-16)
+
+The rows below are the DCP part of the package content inventory (`docs/plans/CFA4-FINAL-PLAN.md` L-16). The
+common inventory and the common release gate (L-18) belong to the packaging project; copy these rows into it
+when it exists (R1.10: only these rows).
+
+| Component | Package formats | Installed at | Permission | Test step |
+|---|---|---|---|---|
+| `cfa4-cli` (`dcp.validate*`, `dcp.package.info`, `dcp.repair.*`, `dcp.snapshot`, `dcp.manifest.verify`, `dcp.preflight`, `dcp.keys`) | .deb, Flatpak, AppImage, tar.gz | the existing `cfa4-cli` path (`usr/bin/cfa4-cli`) | none | installed binary validates a synthetic package (`test_dcp_validation.py`, installed mode) |
+| Qt window and its translations | all four | `usr/lib/cfa4/python/cfa4_qt/panels/dcp_validation.py`, `.../cfa4_qt/i18n/*.tsv` | none | installed mode: the window opens offscreen in `hu`, its title is translated |
+| Built-in profiles (`cfa4-dcp-profile/1`) | in the binary | none | none | installed mode: `dcp.validate.profiles` lists them |
+| Report, package, manifest and repair-log formats (`cfa4-dcp-report/1`, `cfa4-dcp-package/1`, `cfa4-dcp-manifest/1`, `cfa4-dcp-repair-log/1`) | in the binary | none | none | installed mode: the report names its schema |
+| Flatpak permissions | Flatpak | manifest `finish-args` | see above | the static test, plus the installed-mode run on a Flatpak tree |
+| dcp_inspect, Ruby, gems, asdcplib | **none (D3)** | none | none | the static negative tests, and the installed-mode scan of the tree, its SBOM and attribution files |
+
+### Installed-tree test (DCP-30, L-18 DCP rows)
+
+`packaging/linux/test_dcp_validation.py` has a second mode. With `CFA4_INSTALLED_ROOT=/path/to/tree` (the
+root of an installed or unpacked package: `usr/bin/cfa4-cli`, `usr/lib/cfa4/python`) it runs against the
+**installed** files; without it the mode is reported as skipped, loudly, never silently passed. It checks:
+
+1. a synthetic SMPTE package exported by the installed `cfa4-cli` (made in a temporary folder, never
+   committed, R6.4) validates with the `full-integrity` profile to a verdict that is not FAIL, and `dcp.validate.profiles` lists the nine built-in profiles;
+2. the same package with one byte changed in a sound MXF file is a FAIL (`DCP.PKL.004`, the hash), so the validator never reports success
+   for a package it could not verify;
+3. on a clean path with no reference engine and no Ruby, the report is the native backend's, complete: no
+   unchecked and no interrupted rule (`dcp.validate` runs the native validator only, so there is no
+   "engine unavailable" state to show; the optional reference engine is a separate, user-run comparison);
+4. the Qt window opens offscreen in `hu` and its title is the translated one (skipped with the reason when
+   PySide6 is not importable from the tree or the host);
+5. the tree has no file or folder named like dcp_inspect, Ruby, a gem or asdcplib, and no `.cdx.json`,
+   attribution or copyright file of it names them (the scan is skipped, with the reason, when the tree has none of
+   these files yet).
+
+`CFA4_INSTALLED_PYTHON` names the Python to use for step 4 (default: the one running the test).
+
+This step runs on a staged tree here; building and installing a real package of each format is the packaging
+project's release gate. When that gate does not run, the PR says so and `deferred-physical-tests.md` has a
+row for it (R1.15).
 
 ## Test data
 

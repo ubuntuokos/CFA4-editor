@@ -41,7 +41,7 @@ pub mod xmldsig;
 pub mod testing;
 
 pub use assetmap::{AssetMap, AssetMapAsset, Chunk, VolumeIndex};
-pub use cpl::{AssetKind, Composition, ContentVersion, Marker, Rating, Reel, ReelAsset, ScreenAspectRatio};
+pub use cpl::{AssetKind, Composition, ContentVersion, ExtensionProperty, Marker, Rating, Reel, ReelAsset, ScreenAspectRatio};
 pub use pkl::{PackingList, PackingListAsset};
 
 use std::fmt;

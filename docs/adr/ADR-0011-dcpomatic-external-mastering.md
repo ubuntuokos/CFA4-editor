@@ -1,8 +1,9 @@
 # ADR 0011 – DCP-o-matic bekötése külső DCP-mesterelő háttérként
 
-**Dátum:** 2026-11-13 · **Állapot:** javasolt, **a tulajdonos jóváhagyására vár** (a tulajdonos,
-`ubuntuokos` 2026-11-13-án kérte a DCP-o-matic beépítését, és a projektszálban ugyanaznap igent
-mondott a titkosított DCP-re, a KDM-re és a Qt-panelre; magát az ADR-t még nem hagyta jóvá) ·
+**Dátum:** 2026-11-13 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-11-13-án
+jóváhagyta a [CFA4-DCPOMATIC-001 FINAL 1.0](../plans/CFA4-DCPOMATIC-001-FINAL-1.0.md) tervet, amely ezt a bekötést
+írja elő; ahol a terv eltér ettől az ADR-től, a terv az érvényes; az állapotsor javítása:
+CFA4-DCPOMATIC-002 FINAL 1.3, K9, 2026-12-23) ·
 **Kapcsolódik:** [ADR 0001](0001-platform-ffi.md) (FFI, 2026-11-07-i kiegészítés: nem Rust
 komponensek), [ADR 0005](ADR-0005-media-backends.md) (kiegészítő médiahátterek),
 [DCP-00 audit](../audit/DCP-00-CAPABILITY-AUDIT-2026-10-27.md), a `cfa4-dcp-inspect` minta

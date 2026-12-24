@@ -10,9 +10,8 @@ name: CFA4 CodeQL (security code scanning)
 #   full-validation-gate. Results appear in the Security tab and as PR annotations.
 #   Making it blocking is a separate owner decision.
 
+# PR runs removed (queue relief, 2026-12-24): code scanning runs on main and weekly only.
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   schedule:
@@ -48,7 +47,7 @@ jobs:
           persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -60,6 +59,6 @@ jobs:
               - docs/**
 
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:${{ matrix.language }}"

@@ -91,6 +91,41 @@ impl StreamResampler {
     }
 }
 
+/// Convert a complete planar buffer from `from` Hz to `to` Hz with [`StreamResampler`].
+/// Channel lengths are taken as the shortest channel. Zero rates are treated as 1 Hz.
+pub fn resample_planar(input: &[Vec<f32>], from: u32, to: u32) -> Vec<Vec<f32>> {
+    if input.is_empty() {
+        return Vec::new();
+    }
+    let from = from.max(1);
+    let to = to.max(1);
+    let in_frames = input.iter().map(Vec::len).min().unwrap_or(0);
+    if in_frames == 0 {
+        return vec![Vec::new(); input.len()];
+    }
+    if from == to {
+        return input.iter().map(|c| c.get(..in_frames).unwrap_or(&[]).to_vec()).collect();
+    }
+    let out_frames = usize::try_from((in_frames as u128).saturating_mul(u128::from(to)) / u128::from(from)).unwrap_or(0).max(1);
+    let mut r = StreamResampler::new(from, to);
+    r.process(0, out_frames, |start, n| {
+        let mut out = vec![vec![0.0f32; n]; input.len()];
+        for i in 0..n {
+            let idx = start.saturating_add(i as i64);
+            if idx < 0 {
+                continue;
+            }
+            let Ok(k) = usize::try_from(idx) else { continue };
+            for (dst, src) in out.iter_mut().zip(input) {
+                if let (Some(slot), Some(&v)) = (dst.get_mut(i), src.get(k)) {
+                    *slot = v;
+                }
+            }
+        }
+        out
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -169,5 +204,26 @@ mod tests {
         assert_eq!(b.len(), 1);
         assert!(b[0].iter().all(|x| x.is_finite()));
         assert!(r.process(0, 0, |_, _| Vec::new()).iter().all(Vec::is_empty));
+    }
+
+    #[test]
+    fn resample_planar_24k_to_48k_doubles_length_and_stays_finite() {
+        let from = 24_000u32;
+        let to = 48_000u32;
+        let n = 2_400usize;
+        let ch: Vec<f32> = (0..n).map(|i| (2.0 * std::f32::consts::PI * 440.0 * i as f32 / from as f32).sin()).collect();
+        let out = resample_planar(&[ch], from, to);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0].len(), n * 2);
+        assert!(out[0].iter().all(|x| x.is_finite()));
+        let peak = out[0].iter().fold(0.0f32, |a, &x| a.max(x.abs()));
+        assert!(peak > 0.5, "tone survived resample, peak {peak}");
+    }
+
+    #[test]
+    fn resample_planar_same_rate_is_identity() {
+        let src = vec![0.0, 0.25, -0.5, 1.0];
+        let out = resample_planar(std::slice::from_ref(&src), 48_000, 48_000);
+        assert_eq!(out, vec![src]);
     }
 }

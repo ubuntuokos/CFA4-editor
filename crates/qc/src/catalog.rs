@@ -21,7 +21,7 @@ pub enum Measure {
 #[serde(rename_all = "camelCase")]
 pub struct CheckInfo {
     pub id: &'static str,
-    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture).
+    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture, captions).
     pub group: &'static str,
     pub title: &'static str,
     pub measure: Measure,
@@ -46,6 +46,11 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("probe.audio", "input", "Audio sample rate, channel count and layout"),
     findings("probe.timecode", "input", "Timecode track present, start timecode and a continuous counter"),
     findings("probe.consistency", "input", "Missing or contradicting critical metadata"),
+    // 4.1 format requirements of a `cfa4-qc-profile/2` target
+    findings("probe.container", "input", "Container against the profile's allowed containers"),
+    findings("probe.videoFormat", "input", "Video codec, size, bit depth, chroma subsampling and alpha against the profile"),
+    findings("probe.colorTarget", "input", "Colour primaries, transfer, matrix and range against the profile"),
+    findings("probe.audioFormat", "input", "Audio codec, sample rate, bit depth and channels against the profile"),
     // 4.2 integrity after render
     findings("integrity.decode", "integrity", "Full decode of every stream"),
     value("integrity.frameCount", "integrity", "Frame count minus the render plan's", "frames"),
@@ -68,10 +73,22 @@ pub const CHECKS: &[CheckInfo] = &[
     findings("video.scan", "picture", "Declared field order against measured combing (interlaced or progressive)"),
     findings("video.black", "picture", "Black or blank frames"),
     findings("video.frozen", "picture", "Frozen picture (the same picture held for two seconds or more)"),
-    findings("video.flash", "picture", "Flash pre-screen (more than 3 general flashes in a second; information, not certification)"),
+    findings(
+        "video.flash",
+        "picture",
+        "Flash pre-screen (more than 3 general, area-weighted or red flashes in a second, regular stripe patterns; information, not certification)",
+    ),
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),
+    // Captions (TV-F1d): rules on a caption file given with the run
+    findings("captions.empty", "captions", "Cues without visible text"),
+    findings("captions.order", "captions", "Cues that end before they start or start before the cue before them"),
+    findings("captions.overlap", "captions", "Cues that overlap the next cue"),
+    findings("captions.duration", "captions", "Cue on screen too short (under 833 ms) or too long (over 7 s)"),
+    findings("captions.readingSpeed", "captions", "Reading speed above 17 characters per second"),
+    findings("captions.lineLength", "captions", "Lines longer than 42 characters"),
+    findings("captions.lineCount", "captions", "More than two lines in a cue"),
     // 4.5 second opinion (a second, independent media engine reads the file too)
     findings("crosscheck.streams", "crosscheck", "Streams, codecs, picture size and audio layout against the second engine"),
     value("crosscheck.duration", "crosscheck", "Duration minus the second engine's", "ms"),

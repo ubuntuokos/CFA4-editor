@@ -698,6 +698,23 @@
 	All Supported Files	Всички поддържани файлове
 	Allow Duplicate Media During Project Import	Разрешаване на дублирана медия при импортиране на проект
 	Audio Files	Аудио файлове
+	Artistic	Артистичен
+	Undistort	Премахване на изкривяването
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Радиален K1
+	Radial K2	Радиален K2
+	Radial K3	Радиален K3
+	Tangential P1	Тангенциален P1
+	Tangential P2	Тангенциален P2
+	Focal Length (px, 0 = frame width)	Фокусно разстояние (px, 0 = ширина на кадъра)
+	Principal Point	Главна точка
+	Shadow/Reflection Catcher	Улавяне на сенки и отражения
+	Unshadowed Brightness (0 = brightest surface)	Яркост без сянка (0 = най-ярка повърхност)
+	Shadow Threshold	Праг на сянката
+	Shadow Density	Плътност на сянката
+	Reflectivity	Отразителност
+	Add Reflection To Plate	Добавяне на отражението към кадъра
+	Reflection	Отражение
 	Cannot open {dir}: {e}	{dir} не може да бъде отворена: {e}
 	Clear Recent Directories	Изчистване на последните директории
 	Create Folder For Imported Projects	Създаване на папка за импортираните проекти
@@ -1650,6 +1667,7 @@
 	Apply Default Video Transition	Прилагане на видео прехода по подразбиране
 	Apply a cut at each detected cut point	Прилагане на срез във всяка открита точка на смяна
 	At Unnumbered Markers	При неномерирани маркери
+	At Beat Markers	При маркери за ритъм
 	Audio Only	Само аудио
 	Audio Previews:	Аудио визуализации:
 	Audio analysis:	Аудио анализ:
@@ -4817,6 +4835,7 @@ export.summary	Low	ниско
 	Filter messages	Филтриране на съобщения
 	Idle	В покой
 	Kernel dropped: {count}	Ядрото отхвърли: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Изходящи сигнали: {sent} изпратени, {dropped} отхвърлени, {offline} без устройство, {errors} грешки, {unsupported} неподдържани
 	Learn Assignments…	Научаване на назначения…
 	Load profile	Зареждане на профил
 	MIDI Monitor…	MIDI монитор…
@@ -6419,4 +6438,328 @@ export.summary	Low	ниско
 	Export LUT	Експорт на LUT
 	Export this LUT as a CLF, cube or 3DL file	Експортирайте този LUT като CLF, cube или 3DL файл
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Розов шум с ограничена лента по SMPTE ST 2095-1, около −21,5 dBFS RMS, записан като 24-битов WAV файл.
+	Spectrogram	Спектрограма
+	No audio to show	Няма звук за показване
+	Sequence mix	Микс на секвенцията
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	ИИ
+	Kind	Вид
+	Object	Обект
+	Pause	Пауза
+	Resume	Продължи
+	Skill	Умение
+	Step	Стъпка
+	Apply this edit plan?	Да се приложи ли този план за редакция?
+	Plan token	Токен на плана
+	Base revision	Базова ревизия
+	Changes	Промени
+	No changes	Няма промени
+	The project changed; this plan was not applied.	Проектът се промени; този план не беше приложен.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Добавяне на 3D светлина
+	Add 3D Scene Node	Добавяне на възел на 3D сцена
+	Add Virtual Camera	Добавяне на виртуална камера
+	Scene3d	3D сцена
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Надписи
+	Credits Editor	Редактор на надписи
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Отваряне на файл или шаблон с надписи на CFA4 в работното пространство „Надписи“ на редактора CFA4 Qt
+	CFA4 credits file	Файл с надписи на CFA4
+	CFA4 credits template	Шаблон с надписи на CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic се нуждае от езика на пакета: без него звукът би бил отбелязан като английски (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Задължително (етикет RFC 5646, напр. bg-BG)
+	As the sound (RFC 5646 tag, e.g. en-US)	Като звука (етикет RFC 5646, напр. bg-BG)
+	Sound language	Език на звука
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Изберете езика на звука: без него DCP-o-matic би отбелязал звука като английски (en-US).
+	Smart Cut cancelled; nothing was written.	Интелигентният срез е отказан; нищо не е записано.
+	The engine did not start the Smart Cut.	Машината не стартира интелигентния срез.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Състояние на DCP-o-matic
+	Make DCP with DCP-o-matic…	Създаване на DCP с DCP-o-matic…
+	Make KDM with DCP-o-matic…	Създаване на KDM с DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic е наличен само в .deb пакета на CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Свързани устройства
+	What to do	Какво да направите
+	Device access	Достъп до устройствата
+	Deck access (udev rule)	Достъп до декове (правило udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Устройствата, които CFA4 чете в момента. Устройство, което не работи, показва какво се е случило и какво да направите.
+	The device list could not be read: {error}	Списъкът с устройства не можа да бъде прочетен: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Правилото udev, което позволява отварянето на дековете AJAZZ / MiraBox без root. Пакетът .deb вече го инсталира; за AppImage или tar архив го инсталирайте тук. Plan… показва точния файл.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Правилото не може да се инсталира от тази версия. Копирайте 71-cfa4-deck-adapters.rules от архива на CFA4 (packaging/linux) в /etc/udev/rules.d/ на хоста, презаредете udev и включете устройството отново.
+	{pct} %  Paused	{pct} %  На пауза
+	Batch Shots from Markers…	Пакетен експорт на кадри от маркери…
+	CLF profile…	CLF профил…
+	Check CLF profile	Проверка на CLF профил
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Проверка на CLF файл спрямо излъчвателните профили SMPTE ST 2136-10
+	Broadcast profile	Излъчвателен профил
+	The profile the file declares	Профилът, деклариран във файла
+	{path}: conforms to {profile}	{path}: съответства на {profile}
+	{path}: does not conform to {profile}	{path}: не съответства на {profile}
+	{path}: names no broadcast profile and does not conform	{path}: не посочва излъчвателен профил и не съответства
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Бърз дублаж
+	Lower the original voice	Заглушаване на оригиналния глас
+	Mute the original voice	Изключване на оригиналния глас
+	Keep the original voice	Запазване на оригиналния глас
+	The transcript's language	Езикът на транскрипцията
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	За превод е нужен модел за превод; няма инсталиран, затова дублажът остава на езика на транскрипцията
+	Dubbing…	Дублиране…
+	Dubbed: {count} sentences ({language})	Дублирано: {count} изречения ({language})
+	{count} sentences dubbed	{count} изречения са дублирани
+	{count} too long: shorten them with Fit to Clip	{count} са твърде дълги: съкратете ги с „Напасване към клипа“
+	Transcribe the clip first: Captions ▸ Make Captions	Първо транскрибирайте клипа: Субтитри ▸ Създаване на субтитри
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Пакетът има една четима карта на ресурсите (ASSETMAP.xml или ASSETMAP)
+	The asset map is well-formed and complete	Картата на ресурсите е правилно оформена и пълна
+	Asset map ids are unique	Идентификаторите в картата на ресурсите са уникални
+	Every chunk path is relative and stays inside the package	Всеки път на chunk е относителен и остава в пакета
+	Every chunk file exists and is a regular file	Всеки chunk файл съществува и е обикновен файл
+	The asset map declares at least one packing list	Картата на ресурсите декларира поне един опаковъчен списък
+	Every packing list and composition playlist in the package folder is in the asset map	Всеки опаковъчен списък и всеки плейлист на композиция в папката на пакета е в картата на ресурсите
+	Every packing list is well-formed and complete	Всеки опаковъчен списък е правилно оформен и пълен
+	Every packing list asset is in the asset map	Всеки ресурс от опаковъчен списък е в картата на ресурсите
+	Every file has the size its packing list declares	Всеки файл има размера, деклариран от опаковъчния му списък
+	Every file has the SHA-1 its packing list declares	Всеки файл има SHA-1, деклариран от опаковъчния му списък
+	Every composition playlist is well-formed and complete	Всеки плейлист на композиция е правилно оформен и пълен
+	Every composition playlist is in a packing list	Всеки плейлист на композиция е в опаковъчен списък
+	Every reel asset is in a packing list (or the package is a VF)	Всеки ресурс на ролка е в опаковъчен списък (или пакетът е VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration се побират в IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ресурсите на ролката имат еднаква продължителност и честота на монтаж
+	Every document is of the profile's standard (SMPTE or Interop)	Всеки документ е по стандарта на профила (SMPTE или Interop)
+	Track files are valid MXF of the declared kind	Файловете на пътеките са валидни MXF от декларирания вид
+	Picture codestreams follow the DCI JPEG 2000 profiles	Кодовите потоци на изображението следват профилите DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Размерът на изображението, съотношението на страните и кадровата честота са на кинематографичен формат
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Файловете на звуковите пътеки са 24-битов PCM 48/96 kHz с валидно разположение на каналите
+	Loudness and peaks are measured and within the profile	Гръмкостта и пиковете са измерени и в границите на профила
+	Immersive audio track files are valid IAB	Файловете на пътеките с обемен звук са валидни IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Файловете на пътеките с помощни данни (ST 429-14) са MXF с честотата и дължината на ресурса на ролката; непознатите типове данни се съобщават, но не се отхвърлят
+	Subtitle and caption documents and their fonts are valid	Документите за субтитри и надписи и техните шрифтове са валидни
+	The content title follows the ISDCF naming convention	Заглавието на съдържанието следва конвенцията за имена ISDCF
+	Signatures of CPL and PKL verify	Подписите на CPL и PKL са верни
+	The signer certificate chain is valid	Веригата от сертификати на подписващия е валидна
+	Composition markers are present and in range	Маркерите на композицията са налични и в диапазона
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Размерът на изображението, кадровата честота и 2D/3D са един от форматите в таблица 1 на RDD 52 (без Full контейнер)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Всеки кадър на изображението има TLM маркер (RDD 52, раздел 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Файловете на звуковите пътеки са дискретизирани на 48 kHz (RDD 52, раздел 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Композицията следва раздели 8.1 до 8.5 и 8.7 на RDD 52 (анотация, входна точка на времевия текст, хешове, маркери, подпис)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Опаковъчният списък следва раздел 9 на RDD 52 (анотация, подпис)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Ако някой файл на пътека в композиция е шифрован, всички са (RDD 52, раздел 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Композицията има CompositionMetadataAsset (RDD 52, раздел 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Шифрованите файлове на пътеки носят код за цялост HMAC-SHA1 (RDD 52, раздел 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Композицията няма MainCaption или ClosedSubtitle; пътеките за субтитри и скрити надписи са еднакви на всяка ролка (RDD 52, раздел 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Времевият текст следва раздели 7.2 и 10.4 на RDD 52, а за скритите надписи ISDCF Doc 9 (език, начално време, продължителности на показване, без изображения, затъмнявания или припокриване)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Файловете на звуковите пътеки имат Channel Configuration 4, MCA етикети без група от групи на звуковото поле, без етикет на канали 9, 10 и 16 и еднакво разположение на всяка ролка (RDD 52, раздел 10.3)
+	Reference engine messages outside the catalogue rules	Съобщения на еталонния модул извън правилата на каталога
+	Quick Scan	Бърза проверка
+	Full Integrity	Пълна цялост
+	SMPTE Cinema	Кино SMPTE
+	Interop Cinema	Кино Interop
+	Subtitle & Accessibility	Субтитри и достъпност
+	Audio Quality	Качество на звука
+	Delivery Preflight	Проверка преди доставка
+	The details of a finding are shown in English.	Подробностите за констатация се показват на английски.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Всяка стойност на Language е правилно изградена езикова маркировка (RFC 5646)
+	Rolling Shutter Repair	Корекция на rolling shutter
+	Light Wrap	Светлинна обвивка
+	Wrap Width	Ширина на обвивката
+	Wrap Intensity	Интензитет на обвивката
+	Encrypt for players (CENC)	Шифроване за плейъри (CENC)
+	Key file (created if missing)	Файл с ключ (създава се, ако липсва)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Всеки с файла с ключа може да пусне видеото; пазете го. Няма лицензен сървър, няма DRM.
+	Choose a key file.	Изберете файл с ключ.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Каталог с проучвания на драйвери
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Списък за проучване, а не списък с поддръжка. CFA4 не инсталира драйвери: запазете драйвера, който системата ви вече използва.
+	The driver catalog could not be read.	Каталогът с драйвери не може да бъде прочетен.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset посочва DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и дава валидна MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
+	Cloner…	Клонер…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ТРАНСКРИПЦИЯ
+	GENERATING	ГЕНЕРИРАНЕ
+	ERROR	ГРЕШКА
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset дава запазената и активната област на картината на файла с изображение и точно един елемент MCASubDescriptors (RDD 52, раздел 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Варианти
+	Hook	Кукичка
+	Call to action	Призив за действие
+	Narrator	Диктор
+	Add Variant	Добавяне на вариант
+	Remove Variant	Премахване на вариант
+	Queue for export	Към опашката за експорт
+	Make Variants	Създаване на варианти
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Всеки ред става отделна последователност от този клип: медията е обща, ново е само различното
+	The quick clip's sound	Звукът на бързия клип
+	Same aspect	Същото съотношение
+	Making variants…	Създаване на варианти…
+	{count} variants made	Създадени варианти: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Попълнете поне един ред: кукичка, призив за действие, диктор, език или съотношение
+	Quick Clip Variants	Варианти на бързия клип
+	UI Font Size	Размер на шрифта на интерфейса
+	Not recommended on this machine.	Не се препоръчва на този компютър.
+	Preparation needed.	Необходима е подготовка.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модулът VRAMShare е зареден, но копирането между картите не е проверено: изпълнете теста за копиране от ръководството.
+	Cannot be determined: some data cannot be read.	Не може да се определи: някои данни не могат да бъдат прочетени.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Двете карти са на два различни процесора, затова прякото копиране може да е по-бавно от минаването през системната памет. При изключен компютър преместете двете карти в слотове на един и същ процесор.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	И двете карти са зад чипсета, където копия могат да се губят без грешка. Поставете поне една карта в слот, свързан с процесора.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Прозорецът на паметта (BAR1) е малък, затова могат да се споделят само малки буфери. Включете Above 4G Decoding и Resizable BAR в BIOS или вижте ръководството.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot е включен, затова локално компилиран модул може да се зареди само ако го подпишете със собствен ключ.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU преобразува адреси: ръководството изисква опцията на ядрото iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Този клон на драйвера на NVIDIA не се поддържа (поддържани: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модулът VRAMShare не е зареден.
+	Processor of each card	Процесор на всяка карта
+	Slot wiring	Свързване на слота
+	Memory window (BAR1)	Прозорец на паметта (BAR1)
+	NVIDIA driver version	Версия на драйвера на NVIDIA
+	VRAMShare module	Модул VRAMShare
+	Not readable: {items}	Не може да се прочете: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Не е нужно да правите нищо: данните минават между картите през системната памет.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Все още никоя функция на CFA4 не използва VRAMShare. Инсталирането помага само на вашите програми (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ако картите ви поддържат CUDA P2P (проверете с nvidia-smi topo -p2p r), използвайте него вместо VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Предупреждение: VRAMShare е експериментален. Той заменя модул на ядрото на NVIDIA с прекомпилиран. Графичната сесия спира по време на смяната, грешка в драйвера или ядрото може да спре компютъра и да доведе до загуба на данни, а поддръжката на вашата двойка карти не е гарантирана.
+	Setup guide of the VRAMShare project ({version})	Ръководство за инсталиране на проекта VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Споделяне на памет между графични карти (VRAMShare)
+	Apply Anyway	Приложи въпреки това
+	Correct clock drift (changes clip speed)	Коригирай отклонението на часовника (променя скоростта на клипа)
+	{name}: offset {seconds} s, reliable match	{name}: отместване {seconds} s, надеждно съвпадение
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: отместване {seconds} s, ненадеждно съвпадение. Проверете го или използвайте маркери или входни точки.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
+	Analyzing audio…	Анализиране на звука…
+	Insert the selected words at the playhead	Вмъкни избраните думи при позицията за възпроизвеждане
+	Overwrite with the selected words at the playhead	Презапиши с избраните думи при позицията за възпроизвеждане
+	Show Source Transcript (Shift+Z)	Покажи транскрипта на източника (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Подклипът се вмъква целият. Отворете основния клип, за да избирате думи.
+	Transcribe clip	Транскрибиране на клипа
+	Open a clip in the Source monitor to see its transcript.	Отворете клип в монитора на източника, за да видите транскрипта му.
+	Copy Keyframes	Копиране на ключови кадри
+	Paste Keyframes	Поставяне на ключови кадри
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Импортирани: {imported}, пропуснати: {skipped} (вече съществуват), отхвърлени: {failed}
+	Changed by hand	Променено ръчно
+	Back to Template Value	Обратно към стойността от шаблона
+	Changed by hand: {count}	Променени ръчно: {count}
+	Update From Template	Обновяване от шаблона
+	Hand-changed values kept: {count}	Запазени ръчно променени стойности: {count}
+	Reset to Template Value	Нулиране към стойността от шаблона
+	Apply New Version	Прилагане на нова версия
+	Track Plane	Следене на равнина
+	Track plane backward and apply	Следи равнината назад и приложи
+	Track plane forward and apply	Следи равнината напред и приложи
+	Tracking {done}/{total}	Следене {done}/{total}
+	Plane applied	Равнината е приложена
+	External source: {summary}	Външен източник: {summary}
+	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
+	{provider}, revision {revision}	{provider}, ревизия {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Дума по дума
+	Pop	Изскачане
+	No reveal	Без разкриване
+	Yellow badge	Жълт етикет
+	White bubble	Бял балон
+	Outlined text	Текст с контур
+	In the center	В центъра
+	Near the top	Близо до горния край
+	Near the bottom	Близо до долния край
+	Reveals and Stickers	Разкривания и стикери
+	Start on the beat	Начало в такт
+	Reveal Texts	Разкрий текстовете
+	Sticker text, e.g. NEW!	Текст на стикера, напр. НОВО!
+	Add Sticker	Добави стикер
+	{count} texts revealed	{count} разкрити текста
+	Quick Clip Reveal	Разкриване в бърз клип
+	Quick Clip Sticker	Стикер в бърз клип
+	Render previews automatically when idle	Автоматично рендиране на прегледи при бездействие
+	Idle time before automatic rendering	Време на бездействие преди автоматично рендиране
+	Disk limit for automatic previews	Ограничение на диска за автоматични прегледи
+	live data	данни на живо
+	Data Source…	Източник на данни…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Попълване на свойствата на избрания графичен cue от CSV или JSON файл
+	Data row	Ред с данни
+	Data files (*.csv *.json)	Файлове с данни (*.csv *.json)
+	Data Source	Източник на данни
+	A change of the file also changes the picture on air	Промяна на файла променя и картината в ефир
+	Data file	Файл с данни
+	Only a graphic made from a template can take data.	Само графика, направена от шаблон, може да приема данни.
+	Bind Graphic Data	Свързване на данни с графика
+	Read Graphic Data	Четене на данни за графика
+	Review Notes	Бележки за преглед
+	Add Review Note	Добавяне на бележка за преглед
+	List Review Notes	Списък на бележките за преглед
+	Remove Review Note	Премахване на бележка за преглед
+	Write a note for this range…	Напишете бележка за този диапазон…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Няма бележки за преглед. Бележката се отнася за диапазона между входната и изходната точка или за кадъра при главата за възпроизвеждане.
+	Review notes are not saved with the project.	Бележките за преглед не се запазват с проекта.
+	{note} (changed since the note was made)	{note} (променено след създаването на бележката)

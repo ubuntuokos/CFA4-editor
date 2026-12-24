@@ -21,7 +21,7 @@ from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QKeyEvent, QKeySequence, QPainter, QPaintEvent, QPen, QPolygonF
+from PySide6.QtGui import QColor, QFont, QKeyEvent, QKeySequence, QPainter, QPaintEvent, QPen, QPolygonF, QResizeEvent
 from PySide6.QtWidgets import (
     QAbstractButton,
     QComboBox,
@@ -40,13 +40,14 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
 
 # key colours (egui's palette): application-wide, panel-specific, unassigned, held modifier
-APP_KEY = QColor(0x74, 0x57, 0xC8)
-PANEL_KEY = QColor(0x4A, 0xA6, 0x84)
-FREE_KEY = QColor(0x5A, 0x5A, 0x5E)
-MOD_KEY = QColor(0x2F, 0x62, 0xC0)
-WARN = "#e8a03c"
+APP_KEY = QColor(CP.KEY_APP)
+PANEL_KEY = QColor(CP.KEY_PANEL)
+FREE_KEY = QColor(CP.KEY_FREE)
+MOD_KEY = QColor(CP.KEY_MODIFIER)
+WARN = CP.KEY_WARN
 APPLICATION = "Application"
 MOD_ORDER = ("Cmd", "Ctrl", "Alt", "Shift")
 
@@ -225,7 +226,7 @@ class KeyCap(QAbstractButton):
             p.setBrush(PANEL_KEY)
             p.drawPolygon(QPolygonF([r.topRight(), r.bottomRight(), r.bottomLeft()]))
         if self.underMouse():
-            p.setPen(QPen(QColor("white"), 1.5))
+            p.setPen(QPen(QColor(CP.WHITE), 1.5))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRoundedRect(r, 3, 3)
         if self.current:
@@ -235,7 +236,7 @@ class KeyCap(QAbstractButton):
         f = QFont(self.font())
         f.setPixelSize(max(8, min(12, int(self.height() * 0.2))))
         p.setFont(f)
-        p.setPen(QColor("white"))
+        p.setPen(QColor(CP.WHITE))
         inner = r.adjusted(4, 3, -4, -3)
         if self.caption:
             fm = p.fontMetrics()
@@ -243,7 +244,7 @@ class KeyCap(QAbstractButton):
             rows = max(1, min(2, int((inner.height() - fm.height()) // fm.height())))
             for i, line in enumerate(wrap_lines(self.caption, fm, int(inner.width()), rows)):
                 p.drawText(QPointF(inner.left(), inner.top() + fm.ascent() + i * fm.height()), line)
-        p.setPen(QColor(255, 255, 255, 220))
+        p.setPen(QColor(*CP.KEY_LABEL))
         p.drawText(inner, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom, key_legend(self.name))
 
 
@@ -292,7 +293,7 @@ class KeyboardView(QWidget):
     def heightForWidth(self, w: int) -> int:
         return int(w / self.UNITS_W * 6.2)
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         u = min(self.width() / self.UNITS_W, self.height() / 6.2)
         row_h = u * 0.98
@@ -306,7 +307,7 @@ class KeyboardView(QWidget):
                 cap.on = cap.name[1:] in mods
                 cap.setToolTip(key_legend(cap.name))
             else:
-                e = keys.get(cap.name) if isinstance(keys.get(cap.name), dict) else {}
+                e = _v if isinstance(_v := keys.get(cap.name), dict) else {}
                 a, pn = e.get("application"), e.get("panel")
                 cap.app_cmd = a if isinstance(a, str) else None
                 cap.panel_cmd = pn if isinstance(pn, str) else None
@@ -408,9 +409,9 @@ class ShortcutsDialog(QDialog):
         self.save_name.setObjectName("shortcuts.saveAs.name")
         self.save_name.setFixedWidth(260)
         self.save_name.returnPressed.connect(self._save_preset)
-        self.save_name.textChanged.connect(lambda t: self.save_ok.setEnabled(bool(t.strip())))
         sr.addWidget(self.save_name)
         self.save_ok = self._button("shortcuts.saveAs.ok", tr("Save"), self._save_preset)
+        self.save_name.textChanged.connect(lambda t: self.save_ok.setEnabled(bool(t.strip())))
         sr.addWidget(self.save_ok)
         sr.addWidget(self._button("shortcuts.saveAs.cancel", tr("Cancel"), self.save_row.hide))
         sr.addStretch(1)
@@ -605,7 +606,7 @@ class ShortcutsDialog(QDialog):
         self.ready = True
 
     def _got_keyboard(self, r: Any) -> None:
-        keys = r.get("keys") if isinstance(r, dict) and isinstance(r.get("keys"), dict) else {}
+        keys = _v if isinstance(r, dict) and isinstance(_v := r.get("keys"), dict) else {}
         self.keyboard.show_map(keys, self.label, self.mods | self.held, self.key)
 
     def _got_conflicts(self, r: Any) -> None:
@@ -703,9 +704,11 @@ class ShortcutsDialog(QDialog):
         """The list row of command ``cid`` (egui's ``shortcuts.row.<id>``) while it is shown."""
         for i in range(self.list.topLevelItemCount()):
             cat = self.list.topLevelItem(i)
+            if cat is None:
+                continue
             for j in range(cat.childCount()):
                 item = cat.child(j)
-                if item.data(0, Qt.ItemDataRole.UserRole) == cid:
+                if item is not None and item.data(0, Qt.ItemDataRole.UserRole) == cid:
                     return item
         return None
 

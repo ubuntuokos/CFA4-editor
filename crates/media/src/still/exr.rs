@@ -653,6 +653,15 @@ pub fn decode(name: &str, b: &[u8]) -> Result<Decoded> {
     Ok(Decoded { frame, has_alpha, pixel_format, timing: h.timing })
 }
 
+/// Whether the decoder already converted the file's declared primaries to the Rec.709 working
+/// primaries, judging by the `pixel_format` text it reported (the colour space is its last
+/// `, name` part). Such a frame's pixels are Rec.709 linear: an Interpret Footage override that
+/// names another gamut would convert them a second time.
+pub fn primaries_converted(pixel_format: &str) -> bool {
+    let Some((_, space)) = pixel_format.rsplit_once(", ") else { return false };
+    space == "custom primaries" || NAMED_CHROMATICITIES.iter().skip(1).any(|(n, _)| *n == space)
+}
+
 /// Checks a file against the ACES image container profile (SMPTE ST 2065-4): returns what is
 /// wrong, one text per problem, so an empty list means "compliant". Only the header is read (the
 /// profile fixes the layout, not the pixels); a file that is not an EXR at all returns one problem.

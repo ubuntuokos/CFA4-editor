@@ -48,9 +48,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_dcpomatic import ExportDcpomatic
+from .export_cenc import FORMATS as CENC_FORMATS
+from .export_cenc import CencRows
 from .export_encryption import EncryptionRows, wipe
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
@@ -547,7 +550,7 @@ class ExportDialog(QDialog):
         self.range_warning = QLabel(tr("Sequence In/Out is only 1 frame. Choose Entire Sequence to export the whole sequence."), self)
         self.range_warning.setObjectName("export.range.warning")
         self.range_warning.setWordWrap(True)
-        self.range_warning.setStyleSheet("color: #d04040")
+        self.range_warning.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
 
         self.width_spin = QSpinBox(self)
@@ -741,6 +744,9 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
         self.encryption.add_to(f)
+        # H.264 / H.265 MP4 can be CENC-encrypted with the user's own key file
+        self.cenc = CencRows(self)
+        self.cenc.add_to(f)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
@@ -818,7 +824,7 @@ class ExportDialog(QDialog):
         self.problem = QLabel(self)
         self.problem.setObjectName("export.problem")
         self.problem.setWordWrap(True)
-        self.problem.setStyleSheet("color: #d04040")
+        self.problem.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.problem.setVisible(False)
 
         self.export_button = QPushButton(tr("Export"), self)
@@ -1617,9 +1623,14 @@ class ExportDialog(QDialog):
         """A password protects one file: not HLS, a DCP or IMF package or a disc folder."""
         self.encryption.sync(bool(self.format.currentData()) and self.format.currentData() != "hls" and not self._package())
 
+    def _sync_cenc(self) -> None:
+        """CENC covers H.264 and H.265 only, not a package or a disc folder."""
+        self.cenc.sync(self.format.currentData() in CENC_FORMATS and not self._package())
+
     def _sync_rows(self) -> None:
         self.rows.sync(self._rows_shown())
         self._sync_encryption()
+        self._sync_cenc()
         # egui: Quality (CRF) takes the Target Bitrate's place
         self.video_form.setRowVisible(self.bitrate_box, self.bitrate_mode.currentData() != "crf")
 
@@ -1744,6 +1755,7 @@ class ExportDialog(QDialog):
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self._sync_encryption()
+        self._sync_cenc()
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -2009,7 +2021,7 @@ class ExportDialog(QDialog):
             self._resolve_timer.start()
             message = f"{tr('Settings not taken')}: {message}"
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
         self.problem.setVisible(False)
         self.export_button.setEnabled(False)
@@ -2017,7 +2029,7 @@ class ExportDialog(QDialog):
 
     def _error(self, message: str) -> None:
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
 
     # ----- queue -----
     def _smart_said(self, message: str, error: bool) -> None:
@@ -2036,7 +2048,7 @@ class ExportDialog(QDialog):
         if not params.get("path"):
             self._summary_error(tr("Choose a file name and location."))
             return
-        why = self.encryption.problem()
+        why = self.encryption.problem() or self.cenc.problem()
         if why:
             self._summary_error(why)
             return
@@ -2074,6 +2086,8 @@ class ExportDialog(QDialog):
         if unconfirmed and not self._confirm_replace(out, unconfirmed[0], existing):
             return
         params["start"] = start
+        if self.cenc.active():
+            params["cencKeyFile"] = self.cenc.path()
         pw_file = self.encryption.write_file() if self.encryption.active() else None
         if pw_file is not None:
             params["encryptionPasswordFile"] = str(pw_file)

@@ -12,15 +12,25 @@ pub mod cdf_default;
 pub mod block_flags;
 pub mod block_tables;
 pub mod cdf_set;
+pub mod dequant;
 pub mod frame;
+pub mod intra_frame_info;
 pub mod intra_mode;
+pub mod intra_pred;
+pub mod inv_transform;
+pub mod mv_read;
+pub mod mv_stack;
+#[rustfmt::skip]
+pub mod intra_tables;
 pub mod obu;
 pub mod palette_dip;
+pub mod palette_tokens;
 pub mod partition;
 pub mod seq;
 pub mod seq_tools;
 pub mod symbol;
 pub mod tile;
+pub mod transform_tables;
 pub mod tx_size;
 
 use obu::{GLOBAL_XLAYER_ID, ObuType, annexb_obus};

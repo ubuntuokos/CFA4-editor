@@ -470,6 +470,9 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::Mpeg2Video => "mpeg2video",
             Codec::H264 => "h264",
             Codec::Hevc => "hevc",
+            Codec::Vvc => "vvc",
+            Codec::Avs2 => "avs2",
+            Codec::Avs3 => "avs3",
             Codec::MpegAudio => match info.map(|i| i.variant) {
                 Some(1) => "mp1",
                 Some(3) => "mp3",
@@ -482,6 +485,7 @@ fn mpeg<S: cfa4_mpegts::ByteSource + ?Sized>(f: &cfa4_mpegts::File, src: &S) -> 
             Codec::Dts => "dts",
             Codec::DtsUhd => "dts_uhd",
             Codec::TrueHd => "truehd",
+            Codec::AudioVivid => "av3a",
             Codec::LpcmBluray => "pcm_bluray",
             Codec::LpcmDvd => "pcm_dvd",
             Codec::LpcmDvdAudio => "pcm_dvda",
@@ -535,6 +539,7 @@ fn picture_size(codec: &cfa4_mpegts::Codec, unit: &[u8]) -> Option<(u32, u32)> {
             let (_, _, w, h) = sps.crop_rect();
             Some((w, h))
         }),
+        Codec::Vvc => nal_units(unit).find_map(|n| cfa4_vvc::Sps::parse(n).ok()).and_then(|sps| sps.cropped_size()),
         _ => None,
     }
 }

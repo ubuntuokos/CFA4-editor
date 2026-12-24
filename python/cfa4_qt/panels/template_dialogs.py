@@ -37,11 +37,13 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
 
 DEFAULT_FAMILY = "Inter"  # cfa4_text::fonts::DEFAULT_FAMILY, the Replace Fonts "with" default
-ERROR_COLOR = "#ff8080"  # egui's error label
-MISSING_COLOR = "#ffa060"  # egui's missing font
+ERROR_COLOR = CP.ERROR_TEMPLATE  # egui's error label
+MISSING_COLOR = CP.MISSING_FONT  # egui's missing font
 
 
 def export_controls(layers: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -104,7 +106,7 @@ class ExportTemplateDialog(QDialog):
         scroll.setWidget(self.controls_box)
         note = QLabel(tr("Saved as a CFA4 graphics template (.fcgt) in your templates folder."), self)
         note.setWordWrap(True)
-        note.setStyleSheet(f"color: {theme.current().text_dim}; font-size: 11px;")
+        note.setStyleSheet(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11)}px;")
         self.error = _error_label(self)
         self.ok = QPushButton(tr("Export"), self)
         self.ok.setObjectName("exportTemplate.ok")

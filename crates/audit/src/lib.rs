@@ -2,8 +2,8 @@
 //!
 //! This crate has **no database**. It owns the one thing the Rust and the Python side of the audit
 //! trail must agree on, byte for byte: the **canonical form** of an event and its **hash**
-//! ([`canonical_bytes`], [`event_hash`]). The first Rust writer (Event Fabric, EF-R1) will add the
-//! database driver later; until then nothing here has a caller that is not a test.
+//! ([`canonical_bytes`], [`event_hash`]), and the [`AuditEvent`] value the first Rust writer
+//! (Event Fabric EF-R1, `cfa4-store`) persists.
 //!
 //! # Canonical form
 //!
@@ -25,10 +25,17 @@
 //!
 //! The shared test vectors are `tests/vectors/audit/v1/*.json`; the Python side reads the same files.
 
+mod event;
+
 use std::cmp::Ordering;
 
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+
+pub use event::{
+    ACTION_ADAPTER_STATE_CHANGED, ACTION_APPROVAL_GRANTED, ACTION_APPROVAL_REJECTED, ACTION_NETWORK_DENIED, ACTION_NETWORK_REQUESTED, ACTION_WORKER_FAILED,
+    ACTION_WORKER_FINISHED, ACTION_WORKER_STARTED, ActorKind, AuditEvent, EventFamily, EventId, Outcome, SCHEMA_VER, format_timestamp, parse_timestamp, uuid7,
+};
 
 /// Domain separator in front of the canonical bytes; bumped with the event `schema_ver`.
 pub const HASH_DOMAIN_V1: &[u8] = b"cfa4-audit/v1";
@@ -45,6 +52,12 @@ pub enum AuditError {
     /// The event is not a JSON object.
     #[error("AUDIT_EVENT_NOT_OBJECT: an audit event must be a JSON object")]
     NotObject,
+    /// An event field fails validation (shape, format, forbidden content).
+    #[error("AUDIT_EVENT_INVALID: {0}")]
+    InvalidEvent(String),
+    /// `/dev/urandom` could not supply bytes for a UUIDv7.
+    #[error("AUDIT_NO_RANDOM: {0}")]
+    NoRandom(String),
 }
 
 impl AuditError {
@@ -53,6 +66,8 @@ impl AuditError {
         match self {
             AuditError::FloatForbidden => "AUDIT_FLOAT_FORBIDDEN",
             AuditError::NotObject => "AUDIT_EVENT_NOT_OBJECT",
+            AuditError::InvalidEvent(_) => "AUDIT_EVENT_INVALID",
+            AuditError::NoRandom(_) => "AUDIT_NO_RANDOM",
         }
     }
 }

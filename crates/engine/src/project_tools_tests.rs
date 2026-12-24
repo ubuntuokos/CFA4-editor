@@ -619,3 +619,51 @@ fn deleting_media_used_on_the_timeline_makes_it_offline() {
     assert_eq!(r["offline"], 0);
     assert!(s.project.item(ItemId(unused)).is_none());
 }
+
+#[test]
+fn automate_to_sequence_places_clips_on_beat_markers() {
+    for method in ["overwrite", "insert"] {
+        let mut s = demo();
+        s.execute("file.newSequence", json!({"name": "Beats", "fps": 23.976})).unwrap();
+        let rate = s.sequence_rate();
+        let names = ["Misty_Forest.mp4", "Ocean_Sunset.mp4", "Aurora_Timelapse.mp4"];
+        let ids: Vec<ItemId> = names.iter().map(|n| item_named(&s, n)).collect();
+        for id in &ids {
+            s.execute("project.setMarks", json!({"item": id.0, "in": 0, "out": rate.tick_of(71).0})).unwrap();
+        }
+        let select = json!({"items": ids.iter().map(|i| i.0).collect::<Vec<_>>()});
+        s.execute("project.select", select).unwrap();
+        let run = json!({"placement": "beatMarkers", "method": method, "ordering": "selection"});
+        // a user marker is not a beat marker
+        s.execute("markers.add", json!({"seconds": 1.0})).unwrap();
+        let e = s.execute("clip.automateToSequence", run.clone()).unwrap_err();
+        assert!(e.to_string().contains("no beat markers"), "{e}");
+        let beats: Vec<Tick> = [2.0, 4.0, 6.0].iter().map(|t| Tick::from_seconds_f64(*t)).collect();
+        s.edit_sequence("beats", |q, ctx, _| {
+            for t in &beats {
+                q.markers.push(cfa4_project::Marker {
+                    id: cfa4_project::MarkerId(ctx.alloc()),
+                    start: *t,
+                    duration: Tick::default(),
+                    name: "Beat".into(),
+                    comment: format!("{} · 120.0 BPM", crate::beat_markers::BEAT_COMMENT),
+                    kind: cfa4_project::MarkerKind::Comment,
+                    color: cfa4_project::Label::Forest,
+                });
+            }
+            Ok(())
+        })
+        .unwrap();
+        let n_undo = s.history.undo.len();
+        let r = s.execute("clip.automateToSequence", run).unwrap();
+        assert_eq!(r["placed"], 3, "{method}");
+        assert_eq!(s.history.undo.len(), n_undo + 1, "one undo step ({method})");
+        let q = s.active_sequence().unwrap();
+        for (id, beat) in ids.iter().zip(&beats) {
+            let first = q.video_tracks[0].items.iter().filter(|i| i.item == *id).map(|i| i.start).min();
+            assert_eq!(first, Some(rate.snap(*beat)), "{method}");
+        }
+        s.execute("edit.undo", json!({})).unwrap();
+        assert!(s.active_sequence().unwrap().video_tracks[0].items.is_empty(), "{method}");
+    }
+}
