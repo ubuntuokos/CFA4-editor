@@ -17,6 +17,7 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use cfa4_project::{EffectInstance, TrackMethod};
@@ -446,6 +447,26 @@ fn path_cache() -> &'static PathCache {
     C.get_or_init(Default::default)
 }
 
+static ANALYSIS_TOTAL: AtomicU64 = AtomicU64::new(0);
+static ANALYSIS_DONE: AtomicU64 = AtomicU64::new(0);
+
+/// Frames the stabilizer analysis running now has decoded and prepared, and how many it needs
+/// (`(0, 0)` before any analysis). With several analyses at once the last one started counts.
+pub fn analysis_progress() -> (u64, u64) {
+    (ANALYSIS_DONE.load(Ordering::Relaxed), ANALYSIS_TOTAL.load(Ordering::Relaxed))
+}
+
+/// A new analysis of `total` frames starts.
+pub(super) fn analysis_begin(total: usize) {
+    ANALYSIS_DONE.store(0, Ordering::Relaxed);
+    ANALYSIS_TOTAL.store(total as u64, Ordering::Relaxed);
+}
+
+/// One more frame of the running analysis is ready.
+pub(super) fn analysis_tick() {
+    ANALYSIS_DONE.fetch_add(1, Ordering::Relaxed);
+}
+
 /// Forget every cached stabilizer analysis (e.g. after the media changed).
 pub fn clear_stabilizer_cache() {
     if let Ok(mut c) = path_cache().lock() {
@@ -579,13 +600,20 @@ pub(crate) fn stabilizer_path_in(env: &dyn FxEnv, now: f64, method: TrackMethod,
     let src_w = env.source_size().0.max(1) as f32;
     let target_w = if detailed { 960.0 } else { 480.0 };
     let scale = (target_w / src_w).min(1.0);
+    analysis_begin(n);
+    // the pool threads carry the job's cancel flag and hints, so a stop is seen between frames
+    let ctx = cfa4_media::cancel::Context::current();
     let frames: Vec<Option<Prepared>> = (0..n)
         .into_par_iter()
         .map(|k| {
-            if cfa4_media::cancel::cancelled() {
-                return None;
-            }
-            env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)))
+            ctx.clone().run(|| {
+                if cfa4_media::cancel::cancelled() {
+                    return None;
+                }
+                let f = env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
+                analysis_tick();
+                f
+            })
         })
         .collect();
     if cfa4_media::cancel::cancelled() {

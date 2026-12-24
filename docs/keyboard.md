@@ -62,4 +62,4 @@ Frame has no default key; the Premiere preset moves Shift+E to Export Frame and 
 | Project panel: Delete Selection with Options (Ctrl+Delete) | Needs the "delete instances in sequences" dialog; plain Clear (Backspace) deletes. |
 | Project panel: Next/Previous Column Field, Next/Previous Row Field (Tab, Shift+Tab, Return, Shift+Return) | The list view has no inline-editable metadata cells. |
 | Text panel: Edit Segment (Return) | No inline transcript text editing (corrections go through `transcript.set`). |
-| Text panel: Follow Active Monitor (Shift+C), Show Source Transcript (Shift+Z) | Only sequence transcripts exist; source clips have no transcript view. |
+| Text panel: Follow Active Monitor (Shift+C) | The panel's Source view (Shift+Z) is chosen by hand; it does not follow the active monitor. |

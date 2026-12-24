@@ -6691,3 +6691,25 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: deriva dell’orologio {ppm} ppm, {ms} ms in {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: la deriva non è costante (intorno a {times} s), quindi non viene corretta automaticamente
 	Analyzing audio…	Analisi dell’audio…
+	Insert the selected words at the playhead	Inserisci le parole selezionate sulla testina di riproduzione
+	Overwrite with the selected words at the playhead	Sovrascrivi con le parole selezionate sulla testina di riproduzione
+	Show Source Transcript (Shift+Z)	Mostra la trascrizione della sorgente (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Una clip secondaria viene inserita per intero. Apri la clip principale per scegliere le parole.
+	Transcribe clip	Trascrivi clip
+	Open a clip in the Source monitor to see its transcript.	Apri una clip nel monitor sorgente per vederne la trascrizione.
+	UI Font Size	Dimensione carattere interfaccia
+	Copy Keyframes	Copia fotogrammi chiave
+	Paste Keyframes	Incolla fotogrammi chiave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importati: {imported}, saltati: {skipped} (già presenti), rifiutati: {failed}
+	Changed by hand	Modificato a mano
+	Back to Template Value	Torna al valore del modello
+	Changed by hand: {count}	Modificati a mano: {count}
+	Update From Template	Aggiorna dal modello
+	Hand-changed values kept: {count}	Valori modificati a mano conservati: {count}
+	Reset to Template Value	Ripristina il valore del modello
+	Apply New Version	Applica nuova versione
+	Track Plane	Traccia piano
+	Track plane backward and apply	Traccia il piano all'indietro e applica
+	Track plane forward and apply	Traccia il piano in avanti e applica
+	Tracking {done}/{total}	Tracciamento {done}/{total}
+	Plane applied	Piano applicato

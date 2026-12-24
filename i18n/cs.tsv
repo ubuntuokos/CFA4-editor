@@ -6691,3 +6691,25 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
+	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
+	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
+	Transcribe clip	Přepsat klip
+	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
+	UI Font Size	Velikost písma rozhraní
+	Copy Keyframes	Kopírovat klíčové snímky
+	Paste Keyframes	Vložit klíčové snímky
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
+	Changed by hand	Změněno ručně
+	Back to Template Value	Zpět na hodnotu ze šablony
+	Changed by hand: {count}	Změněno ručně: {count}
+	Update From Template	Aktualizovat ze šablony
+	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
+	Reset to Template Value	Obnovit hodnotu ze šablony
+	Apply New Version	Použít novou verzi
+	Track Plane	Sledování roviny
+	Track plane backward and apply	Sledovat rovinu zpět a použít
+	Track plane forward and apply	Sledovat rovinu vpřed a použít
+	Tracking {done}/{total}	Sledování {done}/{total}
+	Plane applied	Rovina použita

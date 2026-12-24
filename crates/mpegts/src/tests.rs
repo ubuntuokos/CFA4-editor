@@ -402,6 +402,7 @@ fn oversized_unit_is_refused_without_reserving_it() {
             lpcm: None,
             aob: None,
             avs: None,
+            hdr_vivid: None,
             utc_range_ms: None,
             pes_packets: 0,
             skipped_bytes: 0,

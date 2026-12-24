@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
@@ -329,7 +330,7 @@ class MulticamGrid(QWidget):
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.drawImage(pic, self.image)
         f = p.font()
-        f.setPixelSize(11)
+        f.setPixelSize(scale.font_px(11))
         p.setFont(f)
         for c, r in self.cell_rects():
             if c.get("active") is True:
@@ -735,7 +736,7 @@ class EditCamerasDialog(QDialog):
             thumb.setObjectName(f"editCameras.thumb.{a}")
             thumb.setFixedSize(self.THUMB_W, self.THUMB_W * 9 // 16)
             thumb.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            thumb.setStyleSheet(f"background: {theme.current().tl_bg}; color: {theme.current().text_dim}; font-size: 10px;")
+            thumb.setStyleSheet(f"background: {theme.current().tl_bg}; color: {theme.current().text_dim}; font-size: {scale.font_px(10)}px;")
             if cam.get("video") is False:
                 thumb.setText(tr("Audio"))
             row.addWidget(thumb)

@@ -422,6 +422,7 @@ pub(crate) fn scan<S: ByteSource + ?Sized>(src: &S, packet_size: usize, sync_off
                             lpcm: None,
                             aob: None,
                             avs: crate::uwa::find_avs3_descriptor(desc).or_else(|| crate::uwa::find_avs2_descriptor(desc)),
+                            hdr_vivid: crate::uwa::find_cuvv_descriptor(desc),
                             utc_range_ms: None,
                             pes_packets: 0,
                             skipped_bytes: 0,

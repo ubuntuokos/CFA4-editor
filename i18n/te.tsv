@@ -6636,3 +6636,25 @@ export.summary	Low	తక్కువ
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: గడియారపు డ్రిఫ్ట్ {ppm} ppm, {minutes} ని.లో {ms} మి.సె
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
+	Insert the selected words at the playhead	ఎంచుకున్న పదాలను ప్లేహెడ్ వద్ద చొప్పించు
+	Overwrite with the selected words at the playhead	ప్లేహెడ్ వద్ద ఎంచుకున్న పదాలతో ఓవర్‌రైట్ చేయి
+	Show Source Transcript (Shift+Z)	మూలం ట్రాన్స్‌క్రిప్ట్ చూపు (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	సబ్‌క్లిప్ మొత్తంగా చొప్పించబడుతుంది. పదాలు ఎంచుకోవడానికి దాని మాస్టర్ క్లిప్ తెరవండి.
+	Transcribe clip	క్లిప్‌ను లిప్యంతరీకరించు
+	Open a clip in the Source monitor to see its transcript.	ట్రాన్స్‌క్రిప్ట్ చూడటానికి మూల మానిటర్‌లో క్లిప్ తెరవండి.
+	UI Font Size	UI ఫాంట్ పరిమాణం
+	Copy Keyframes	కీఫ్రేమ్‌లను కాపీ చేయి
+	Paste Keyframes	కీఫ్రేమ్‌లను అతికించు
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	దిగుమతి చేసినవి: {imported}, దాటవేసినవి: {skipped} (ఇప్పటికే ఉన్నాయి), తిరస్కరించినవి: {failed}
+	Changed by hand	చేతితో మార్చబడింది
+	Back to Template Value	టెంప్లేట్ విలువకు తిరిగి వెళ్లు
+	Changed by hand: {count}	చేతితో మార్చినవి: {count}
+	Update From Template	టెంప్లేట్ నుండి నవీకరించు
+	Hand-changed values kept: {count}	ఉంచిన చేతితో మార్చిన విలువలు: {count}
+	Reset to Template Value	టెంప్లేట్ విలువకు రీసెట్ చేయి
+	Apply New Version	కొత్త వెర్షన్‌ను వర్తింపజేయి
+	Track Plane	సమతలాన్ని ట్రాక్ చేయండి
+	Track plane backward and apply	సమతలాన్ని వెనుకకు ట్రాక్ చేసి వర్తింపజేయండి
+	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
+	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
+	Plane applied	సమతలం వర్తింపజేయబడింది

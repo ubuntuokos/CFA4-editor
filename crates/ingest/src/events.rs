@@ -13,6 +13,7 @@ pub enum Event {
     MediaFinalized,
     MediaIntegrityChecked,
     MediaQuarantined,
+    MediaReleased,
 }
 
 impl Event {
@@ -27,6 +28,7 @@ impl Event {
             Event::MediaFinalized => "ingest.media.finalized",
             Event::MediaIntegrityChecked => "ingest.media.integrity_checked",
             Event::MediaQuarantined => "ingest.media.quarantined",
+            Event::MediaReleased => "ingest.media.released",
         }
     }
 }

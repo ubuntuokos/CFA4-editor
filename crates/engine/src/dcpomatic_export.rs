@@ -40,7 +40,7 @@ const MASTER_SHARE: f32 = 0.5;
 const MASTER: &str = "master.mov";
 
 /// What a DCP-o-matic export of the queue adds to the CFA4 export settings.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct QueueDcpomatic {
     pub standard: Standard,

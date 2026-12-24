@@ -425,3 +425,52 @@ fn transcode_uses_the_settings_preset_and_keeps_the_original() {
     assert_eq!(m.media, cfa4_project::MediaRef::File { path: a.to_string_lossy().into_owned() }, "replaceInProject is off");
     let _ = std::fs::remove_dir_all(&root);
 }
+
+/// A proxy made from one file must not stand in for another: after Replace Footage, a forced
+/// relink or a changed file the monitors show the new media (CFA4-CINELERRA-GG-ADAPTATION CG1).
+#[test]
+fn replaced_footage_does_not_play_the_old_proxy() {
+    let root = tmp_dir("proxy-stale");
+    let a = root.join("a.mov");
+    make_movie(&a, DemoScene::Aurora, W, H, 12);
+    let b = root.join("b.mov");
+    make_movie(&b, DemoScene::Plasma, W, H, 12);
+    let moved = root.join("moved.mov");
+    std::fs::copy(&a, &moved).unwrap();
+    let (mut s, items, _) = session_with(&[&a]);
+    s.execute("media.toggleProxies", json!({"enabled": true})).unwrap();
+    s.execute("media.createProxies", json!({"items": [items[0].0], "preset": "prores_proxy_half", "wait": true})).unwrap();
+    let media = |s: &Session| s.project.item(items[0]).unwrap().as_media().unwrap().clone();
+    assert!(media(&s).proxy_source.is_some() && !media(&s).proxy_is_stale());
+    let old = frame_rgba(&mut s, 4, 1.0);
+
+    // the same file under another path keeps its proxy
+    s.execute("media.relink", json!({"item": items[0].0, "path": moved.to_string_lossy(), "force": true})).unwrap();
+    assert!(!media(&s).proxy_is_stale());
+    assert_eq!(frame_rgba(&mut s, 4, 1.0).2, old.2);
+
+    s.execute("media.replaceFootage", json!({"item": items[0].0, "path": b.to_string_lossy()})).unwrap();
+    assert!(media(&s).proxy_is_stale() && media(&s).proxy.is_some(), "kept, not played");
+    let new = frame_rgba(&mut s, 4, 1.0);
+    let q = psnr(&new.2, &old.2);
+    assert!(q < 25.0, "still the old picture: {q:.1} dB");
+    assert_eq!(s.execute("media.status", json!({"item": items[0].0})).unwrap()[0]["proxy"]["stale"], json!(true));
+    assert_eq!(s.execute("media.findMissing", json!({})).unwrap()["missing"][0]["status"], json!("proxyStale"));
+
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(!media(&s).proxy_is_stale(), "undo brings the media and its proxy back together");
+
+    // a project from before the identity was recorded: Replace Footage still marks the proxy
+    let mut p = (*s.project).clone();
+    let m = p.item_mut(items[0]).unwrap().as_media_mut().unwrap();
+    m.identity = None;
+    m.proxy_source = None;
+    s.project = std::sync::Arc::new(p);
+    s.execute("media.replaceFootage", json!({"item": items[0].0, "path": b.to_string_lossy()})).unwrap();
+    assert!(media(&s).proxy_is_stale());
+
+    // making the proxy again clears it
+    s.execute("media.createProxies", json!({"items": [items[0].0], "preset": "prores_proxy_half", "wait": true})).unwrap();
+    assert!(!media(&s).proxy_is_stale());
+    let _ = std::fs::remove_dir_all(&root);
+}

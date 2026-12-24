@@ -425,6 +425,35 @@ def assert_cfa4_is_the_qt_launcher(bindir: Path, package: str) -> None:
         raise AuditError(f"{package}: bin/cfa4 is not the Qt GUI launcher (the egui editor must not ship)")
 
 
+def ff_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
+    """The packaged `cfa4-cli ff` (CFA4-FF-CLI-001 §8, CS-8): `help` lists it, the dry-run JSON has its
+    schema version, an unsupported option exits 2 and is named first, and a real transcode runs on the
+    packaged engine and opens again. The packaged FFmpeg libraries are used; no ffmpeg command is."""
+    work.mkdir(parents=True, exist_ok=True)
+    if "ff [-y|-n] -i <input>" not in invoke([str(cli), "help"], env=env, timeout=20):
+        raise AuditError("ff smoke: `cfa4-cli help` has no ff section")
+    dry = json.loads(invoke([str(cli), "ff", "-i", "in.mov", "-an", "-y", "out.mp4", "--dry-run"], env=env, timeout=20))
+    calls = [call.get("command") for call in dry.get("calls", [])]
+    if dry.get("schema_version") != 1 or calls != ["file.import", "file.newSequence", "file.exportMedia"]:
+        raise AuditError(f"ff smoke: the dry-run JSON has the wrong shape: {dry!r}"[:600])
+    refused = subprocess.run([str(cli), "ff", "-i", "in.mov", "-filter_complex", "x", "out.mp4"],
+                             env=env, capture_output=True, text=True, timeout=20, check=False)
+    if refused.returncode != 2 or not refused.stderr.startswith("cfa4-cli: ff: -filter_complex:"):
+        raise AuditError(f"ff smoke: an unsupported option must exit 2 and be named first, got "
+                         f"{refused.returncode}: {refused.stderr[:300]!r}")
+    out = work / "ff-out.mp4"
+    invoke([str(cli), "ff", "-i", str(source), "-c:v", "libx264", "-an", "-y", str(out)], env=env, timeout=120)
+    if not out.is_file() or out.stat().st_size == 0:
+        raise AuditError("ff smoke: the transcode wrote no output")
+    invoke([str(cli), "import", str(out)], env=env, timeout=60)
+    return {
+        "scope": "FF_HELP_DRY_RUN_REFUSAL_AND_TRANSCODE_IN_PACKAGED_CLI",
+        "schema_version": dry["schema_version"],
+        "refusal_exit": refused.returncode,
+        "output_bytes": out.stat().st_size,
+    }
+
+
 def stage_tarball(archive_path: Path, target: Path, version: str,
                   env: dict[str, str], fixture: Path, qc_fixture: Path) -> dict:
     stage = target / "tar-source"
@@ -449,6 +478,7 @@ def stage_tarball(archive_path: Path, target: Path, version: str,
         **cli_smoke(binaries[0], version, env),
         "smart_cut": smart_cut_smoke(binaries[0], fixture, target / "tar-smart-cut", env),
         "qc": qc_smoke(binaries[0], qc_fixture, target / "tar-qc", env),
+        "ff": ff_smoke(binaries[0], qc_fixture, target / "tar-ff", env),
         "libraries": [library_inventory(path, env=env) for path in binaries],
         "cleanup": "isolated temporary prefix deleted by TemporaryDirectory",
     }
@@ -470,6 +500,7 @@ def stage_deb(package: Path, target: Path, version: str,
         **cli_smoke(binaries[0], version, env),
         "smart_cut": smart_cut_smoke(binaries[0], fixture, target / "deb-smart-cut", env),
         "qc": qc_smoke(binaries[0], qc_fixture, target / "deb-qc", env),
+        "ff": ff_smoke(binaries[0], qc_fixture, target / "deb-ff", env),
         "libraries": [library_inventory(path, env=env) for path in binaries],
         "cleanup": "temporary extracted FHS tree removed",
     }
@@ -491,6 +522,7 @@ def stage_appimage(package: Path, target: Path, version: str,
         **cli_smoke(binaries[0], version, env),
         "smart_cut": smart_cut_smoke(binaries[0], fixture, target / "appimage-smart-cut", env),
         "qc": qc_smoke(binaries[0], qc_fixture, target / "appimage-qc", env),
+        "ff": ff_smoke(binaries[0], qc_fixture, target / "appimage-ff", env),
         "libraries": [library_inventory(path, env=env) for path in binaries],
         "cleanup": "temporary AppDir extracted files removed",
     }
@@ -530,6 +562,7 @@ def flatpak_payload(target: Path, ref: str, version: str, env: dict[str, str],
         **cli_smoke(cli, version, env),
         "smart_cut": smart_cut_smoke(cli, fixture, target / "flatpak-smart-cut", env),
         "qc": qc_smoke(cli, qc_fixture, target / "flatpak-qc", env),
+        "ff": ff_smoke(cli, qc_fixture, target / "flatpak-ff", env),
     }
 
 
@@ -574,6 +607,7 @@ def audit(dist: Path, version: str) -> dict:
                 "clean VM .deb install and removal",
                 "Flatpak runtime install/sandbox launch/removal",
                 "AppImage AppRun GUI launch",
+                "cfa4-cli ff inside the Flatpak sandbox (the smoke runs on the host checkout; paths outside home, /media, /run/media and /mnt are a run error there)",
                 "KDE/GNOME/Cinnamon desktop integration",
                 "GPU, dynamic-loaded libraries, licensing and distribution",
             ],

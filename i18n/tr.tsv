@@ -6692,3 +6692,25 @@ export.summary	Low	düşük
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: saat kayması {ppm} ppm, {minutes} dk içinde {ms} ms
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
+	Insert the selected words at the playhead	Seçili sözcükleri oynatma kafasına ekle
+	Overwrite with the selected words at the playhead	Oynatma kafasında seçili sözcüklerle üzerine yaz
+	Show Source Transcript (Shift+Z)	Kaynak dökümünü göster (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alt klip bütün olarak eklenir. Sözcük seçmek için ana klibi açın.
+	Transcribe clip	Klibi yazıya dök
+	Open a clip in the Source monitor to see its transcript.	Dökümünü görmek için Kaynak monitöründe bir klip açın.
+	UI Font Size	Arayüz yazı tipi boyutu
+	Copy Keyframes	Anahtar Kareleri Kopyala
+	Paste Keyframes	Anahtar Kareleri Yapıştır
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	İçe aktarılan: {imported}, atlanan: {skipped} (zaten var), reddedilen: {failed}
+	Changed by hand	Elle değiştirildi
+	Back to Template Value	Şablon değerine dön
+	Changed by hand: {count}	Elle değiştirilen: {count}
+	Update From Template	Şablondan güncelle
+	Hand-changed values kept: {count}	Korunan elle değiştirilmiş değerler: {count}
+	Reset to Template Value	Şablon değerine sıfırla
+	Apply New Version	Yeni sürümü uygula
+	Track Plane	Düzlemi izle
+	Track plane backward and apply	Düzlemi geriye izle ve uygula
+	Track plane forward and apply	Düzlemi ileriye izle ve uygula
+	Tracking {done}/{total}	İzleniyor {done}/{total}
+	Plane applied	Düzlem uygulandı
