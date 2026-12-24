@@ -2627,7 +2627,7 @@ class TimelineCanvas(QWidget):
                 # egui: only the right-clicked clip stays selected, to drag it away from the others
                 self.command.emit("timeline.select", {"clips": [cid], "linked": False})
 
-            self._popup(timeline_menus.clip_menu(self, host, picked, LABEL_COLORS, unlinked), global_pos)
+            self._popup(timeline_menus.clip_menu(self, host, picked, LABEL_COLORS, unlinked, cid), global_pos)
 
         host.menu_request("timeline.select" if select else "", select or {}, clips)
 

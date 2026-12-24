@@ -4334,6 +4334,8 @@
 	Pictures	이미지
 	Place at Playhead	재생헤드 위치에 배치
 	Placed {n} pages on the timeline.	{n}개 페이지를 타임라인에 배치했습니다.
+	Select Entire Credits	크레딧 전체 선택
+	Showing the credits selected on the timeline.	타임라인에서 선택한 크레딧을 표시하고 있습니다.
 	Placing…	배치 중…
 	Reading…	읽는 중…
 	Row {row}: {message}	{row}행: {message}

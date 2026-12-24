@@ -542,6 +542,14 @@ szöveg), C20c az átmenetek a stáblista-oldalstílusból.
   `params` mezőt kap; a Qt6 Credits munkaterület az átmenet nevét (az új típusokét is,
   fordítva) és a Text Reveal szövegét mutatja. **A C20 ezzel kész.**
 
+### C22 – Kétirányú kapcsolat (CFA4-TITLE-CREDITS-001 19.3)
+
+- **C22b – a stáblista egy objektumként:** a `graphics.credits.select` a csoport minden oldalát,
+  hátterét és képét kijelöli, így együtt mozgatható, másolható és törölhető (egy-egy visszavonás);
+  a Qt6 idővonalon a stáblista-oldal helyi menüjében *A teljes stáblista kijelölése*. A Credits
+  munkaterület a kijelölt stáblistát mutatja (a `graphics.credits.preview` és `.thumbnail`
+  `clip`-et is elfogad).
+
 ## 5. Sorrend és függőségek
 
 ```text

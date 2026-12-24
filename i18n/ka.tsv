@@ -4353,6 +4353,8 @@ export.summary	Low	დაბალი
 	No preview	წინასწარი ნახვა არ არის
 	Placing…	თავსდება…
 	Placed {n} pages on the timeline.	დროის ხაზზე განთავსდა გვერდები: {n}.
+	Select Entire Credits	მთლიანი ტიტრების მონიშვნა
+	Showing the credits selected on the timeline.	ნაჩვენებია დროის ხაზზე არჩეული ტიტრები.
 	Credits Page Picture	ტიტრების გვერდის სურათი
 	Preview Credits	ტიტრების წინასწარი ნახვა
 	Credits Styles	ტიტრების სტილები
