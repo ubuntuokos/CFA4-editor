@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
@@ -322,7 +323,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(7, mid - 5), QPointF(13, mid), QPointF(7, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -361,7 +362,7 @@ class TypeButton(QPushButton):
             p.drawRoundedRect(r, 4, 4)
             paint_type(p, QRectF(15, self.height() / 2 - 11, 22, 22), self.kind, t.c("text"))
             font = QFont(self.font())
-            font.setPixelSize(13)
+            font.setPixelSize(scale.font_px(13))
             font.setWeight(QFont.Weight.DemiBold)
             p.setFont(font)
             p.setPen(t.c("text"))
@@ -663,7 +664,7 @@ class EssentialSoundPanel(QWidget):
         body = self.edit
         title = QLabel(tr("Multiple Clips Selected") if len(self.clips) > 1 else str(self.clips[0].get("name") or ""), body)
         title.setObjectName("essentialSound.title")
-        title.setStyleSheet("font-size: 14px; font-weight: 600;")
+        title.setStyleSheet(f"font-size: {scale.font_px(14)}px; font-weight: 600;")
         lay.addWidget(title)
         lay.addSpacing(6)
         kind = self.kind()

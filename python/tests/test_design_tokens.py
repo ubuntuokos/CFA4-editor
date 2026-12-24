@@ -97,8 +97,8 @@ def test_style_sheet_source_has_no_literal_colours_or_scaled_values() -> None:
     sheet = src[src.index("def style_sheet") :]
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", sheet), "a literal colour in the style sheet"
     assert not re.findall(r"border-radius:\s*\d", sheet)
-    assert not re.findall(r"padding(?:-\w+)?:\s*\d+px", sheet.replace("padding: 3px 6px", "")), "a literal padding"
-    assert "min-height: {P.CONTROL_HEIGHT}px" in sheet
+    assert not re.findall(r"padding(?:-\w+)?:\s*\d+px", sheet), "a literal padding"
+    assert "min-height: {z(P.CONTROL_HEIGHT)}px" in sheet  # DS6: every size goes through the interface-size scaling
 
 
 def test_style_sheet_needs_no_qt() -> None:

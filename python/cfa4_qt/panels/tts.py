@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .essential_graphics import SectionHeader
 from ..design import content_panels as CP
@@ -109,7 +110,7 @@ class TextToSpeechPanel(QWidget):
         mode = QHBoxLayout()
         self.mode = QLabel(body)
         self.mode.setObjectName("tts.mode")
-        self.mode.setStyleSheet(f"color: {t.text_dim}; font-size: 11.5px;")
+        self.mode.setStyleSheet(f"color: {t.text_dim}; font-size: {scale.font_px(11.5)}px;")
         self.new_button = QPushButton(tr("New"), body)
         self.new_button.setObjectName("tts.new")
         self.new_button.setToolTip(tr("New narration"))
@@ -143,7 +144,7 @@ class TextToSpeechPanel(QWidget):
         self.download_title.setWordWrap(True)
         self.download_note = QLabel(self.download_box)
         self.download_note.setWordWrap(True)
-        self.download_note.setStyleSheet(f"color: {t.text_dim}; font-size: 11px;")
+        self.download_note.setStyleSheet(f"color: {t.text_dim}; font-size: {scale.font_px(11)}px;")
         self.accept_licence = QCheckBox(tr("I have read the model's licence and accept it"), self.download_box)
         self.accept_licence.setObjectName("tts.download.acceptLicence")
         self.accept_licence.toggled.connect(self._sync)
@@ -212,7 +213,7 @@ class TextToSpeechPanel(QWidget):
         ticks.setContentsMargins(0, 0, 50, 0)
         for text, stretch in (("0.5×", 1), ("1×", 2), ("2×", 0)):
             tick = QLabel(text, self.advanced_body)
-            tick.setStyleSheet(f"color: {t.text_faint}; font-size: 10.5px;")
+            tick.setStyleSheet(f"color: {t.text_faint}; font-size: {scale.font_px(10.5)}px;")
             ticks.addWidget(tick, stretch)
         adv.addLayout(ticks)
         self.lay.addWidget(self.advanced_body)

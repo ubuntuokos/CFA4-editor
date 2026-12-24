@@ -16,6 +16,7 @@ from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMenu, QStackedWidget, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, tr
 from ..timecode import format_timecode, frame_ticks
 from .monitor import FrameView
@@ -90,7 +91,7 @@ class ReferenceMonitor(QWidget):
         return b
 
     def _restyle(self) -> None:
-        sheet = f"color: {theme.current().timecode}; font-family: monospace; font-size: 14px;"
+        sheet = f"color: {theme.current().timecode}; font-family: monospace; font-size: {scale.font_px(14)}px;"
         if self.timecode.styleSheet() != sheet:
             self.timecode.setStyleSheet(sheet)
 

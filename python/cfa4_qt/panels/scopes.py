@@ -17,6 +17,7 @@ from PySide6.QtGui import QColor, QContextMenuEvent, QFont, QImage, QPainter, QP
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..i18n import N_, fmt, tr
 from .transport import icon_color, transport_icon
@@ -265,7 +266,7 @@ class ScopesView(QWidget):
         img_entry = self.images.get(kind)
         meta = img_entry[2] if img_entry else {}
         small = QFont(self.font())
-        small.setPixelSize(9)
+        small.setPixelSize(scale.font_px(9))
         if kind in ("waveform", "parade", "histogram"):
             plot = cell.adjusted(34, 10, -34, -10)
             if plot.width() < 8 or plot.height() < 8:
@@ -295,7 +296,7 @@ class ScopesView(QWidget):
 
     def _level_graticule(self, p: QPainter, plot: QRectF, lo: float, hi: float, meta: dict[str, Any]) -> None:
         f = QFont(self.font())
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
 
         def y_of(v: float) -> float:
@@ -309,7 +310,7 @@ class ScopesView(QWidget):
                 p.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y))
                 p.setPen(LABEL)
                 p.drawText(QRectF(plot.left() - 34, y - 7, 30, 14), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, str(int(nits)))
-            f.setPixelSize(9)
+            f.setPixelSize(scale.font_px(9))
             p.setFont(f)
             p.drawText(QRectF(plot.right() + 4, plot.top(), 34, 12), Qt.AlignmentFlag.AlignLeft, "cd/m²")
             return
@@ -346,7 +347,7 @@ class ScopesView(QWidget):
             length = 0.94 if d % 30 == 0 else 0.97
             p.drawLine(QPointF(c.x() + ix * ring * length, c.y() - iy * ring * length), QPointF(c.x() + ix * ring, c.y() - iy * ring))
         f = QFont(self.font())
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
         if hls:
             p.setPen(LABEL)

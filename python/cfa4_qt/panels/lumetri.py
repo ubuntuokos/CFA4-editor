@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
@@ -533,7 +534,7 @@ class SectionHeader(QWidget):
             chevron = [QPointF(3, mid - 4), QPointF(9, mid), QPointF(3, mid + 4)]
         p.drawPolygon(QPolygonF(chevron))
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -656,7 +657,7 @@ class LumetriColorPanel(QWidget):
         label = QLabel(tr(text))
         font = label.font()
         font.setBold(True)
-        font.setPixelSize(12)
+        font.setPixelSize(scale.font_px(12))
         label.setFont(font)
         label.setContentsMargins(4, 4, 0, 0)
         if name:

@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
@@ -759,7 +760,7 @@ class PreferencesDialog(QDialog):
     def _note(self, parent: QWidget, text: str, name: str = "") -> QLabel:
         label = QLabel(tr(text), parent)
         label.setWordWrap(True)
-        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: 11.5px;")
+        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11.5)}px;")
         if name:
             label.setObjectName(name)
         return label
