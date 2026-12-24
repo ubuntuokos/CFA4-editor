@@ -7354,6 +7354,13 @@
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "run.rs",
+   "name": "CaptionInput"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "run.rs",
    "name": "Checked"
   },
   {
@@ -13021,6 +13028,11 @@
   },
   {
    "from": "cfa4-engine/qc.rs",
+   "item": "captions",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
    "item": "catalog",
    "to": "cfa4-qc"
   },
@@ -13042,6 +13054,11 @@
   {
    "from": "cfa4-engine/qc.rs",
    "item": "report",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
+   "item": "run",
    "to": "cfa4-qc"
   },
   {
