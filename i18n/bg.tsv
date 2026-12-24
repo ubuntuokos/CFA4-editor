@@ -6695,9 +6695,6 @@ export.summary	Low	ниско
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Висока
-export.summary	Medium	Средна
-export.summary	Low	Ниска
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Показва всяко MIDI съобщение от контролерите при пристигането му, за да се провери дали контролерът изпраща нещо и какво. MIDI Clock и Active Sensing се пропускат.
 	No assignments yet.	Още няма назначения.
 	Press or move a control on the controller…	Натиснете или преместете контрола на контролера…

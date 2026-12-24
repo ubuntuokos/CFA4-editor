@@ -6637,9 +6637,6 @@ export.summary	Low	తక్కువ
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: డ్రిఫ్ట్ స్థిరంగా లేదు (సుమారు {times} సె), కాబట్టి స్వయంచాలకంగా సరిచేయబడదు
 	Analyzing audio…	ఆడియోను విశ్లేషిస్తోంది…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	అధికం
-export.summary	Medium	మధ్యస్థం
-export.summary	Low	తక్కువ
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	కంట్రోలర్ల నుండి వచ్చే ప్రతి MIDI సందేశాన్ని వచ్చిన వెంటనే చూపుతుంది, కంట్రోలర్ ఏదైనా పంపుతోందా, ఏమి పంపుతోందా అని తనిఖీ చేయడానికి. MIDI Clock, Active Sensing వదిలివేయబడతాయి.
 	No assignments yet.	ఇంకా కేటాయింపులు లేవు.
 	Press or move a control on the controller…	కంట్రోలర్‌లోని నియంత్రణను నొక్కండి లేదా కదిలించండి…

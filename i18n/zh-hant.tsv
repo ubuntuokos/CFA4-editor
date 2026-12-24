@@ -6691,9 +6691,6 @@ export.summary	Low	低
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	高
-export.summary	Medium	中
-export.summary	Low	低
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	在控制器的每條 MIDI 訊息到達時顯示它,用於檢查控制器是否傳送了內容以及傳送了什麼。MIDI Clock 和 Active Sensing 不顯示。
 	No assignments yet.	尚無分配。
 	Press or move a control on the controller…	請按下或移動控制器上的控制元件…

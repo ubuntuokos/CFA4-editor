@@ -6694,9 +6694,6 @@ export.summary	Low	χαμηλή
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Υψηλή
-export.summary	Medium	Μεσαία
-export.summary	Low	Χαμηλή
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Εμφανίζει κάθε μήνυμα MIDI από τους ελεγκτές μόλις φτάσει, για να ελέγξετε αν ένας ελεγκτής στέλνει κάτι και τι. Τα MIDI Clock και Active Sensing παραλείπονται.
 	No assignments yet.	Δεν υπάρχουν αντιστοιχίσεις ακόμη.
 	Press or move a control on the controller…	Πατήστε ή μετακινήστε ένα χειριστήριο στον ελεγκτή…

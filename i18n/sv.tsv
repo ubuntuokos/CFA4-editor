@@ -6694,9 +6694,6 @@ export.summary	Low	låg
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
 	Analyzing audio…	Analyserar ljud…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Hög
-export.summary	Medium	Medel
-export.summary	Low	Låg
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Visar varje MIDI-meddelande från kontrollerna när det kommer, för att kontrollera om en kontroll skickar något och vad. MIDI Clock och Active Sensing utelämnas.
 	No assignments yet.	Inga tilldelningar ännu.
 	Press or move a control on the controller…	Tryck på eller rör ett reglage på kontrollern…

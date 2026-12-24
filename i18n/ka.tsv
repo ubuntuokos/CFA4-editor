@@ -6695,9 +6695,6 @@ export.summary	Low	დაბალი
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
 	Analyzing audio…	აუდიოს ანალიზი…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	მაღალი
-export.summary	Medium	საშუალო
-export.summary	Low	დაბალი
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	აჩვენებს კონტროლერებიდან მოსულ ყველა MIDI შეტყობინებას მისვლისთანავე, რათა შეამოწმოთ, აგზავნის თუ არა კონტროლერი რამეს და რას. MIDI Clock და Active Sensing გამოტოვებულია.
 	No assignments yet.	მინიჭებები ჯერ არ არის.
 	Press or move a control on the controller…	დააჭირეთ ან გადაადგილეთ კონტროლერის ელემენტი…

@@ -6695,9 +6695,6 @@ export.summary	Low	žema
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Aukštas
-export.summary	Medium	Vidutinis
-export.summary	Low	Žemas
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Rodo kiekvieną valdiklių MIDI pranešimą, kai jis atvyksta, kad būtų galima patikrinti, ar valdiklis ką nors siunčia ir ką. MIDI Clock ir Active Sensing praleidžiami.
 	No assignments yet.	Priskyrimų dar nėra.
 	Press or move a control on the controller…	Paspauskite arba pajudinkite valdiklio elementą…

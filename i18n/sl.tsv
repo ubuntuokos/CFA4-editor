@@ -6695,9 +6695,6 @@ export.summary	Low	nizka
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
 	Analyzing audio…	Analiziranje zvoka…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Visoka
-export.summary	Medium	Srednja
-export.summary	Low	Nizka
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Prikaže vsako sporočilo MIDI z krmilnikov ob prihodu, da lahko preverite, ali krmilnik kaj pošilja in kaj. MIDI Clock in Active Sensing sta izpuščena.
 	No assignments yet.	Dodelitev še ni.
 	Press or move a control on the controller…	Pritisnite ali premaknite kontrolnik na krmilniku…

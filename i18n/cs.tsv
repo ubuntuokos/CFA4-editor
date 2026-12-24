@@ -6692,9 +6692,6 @@ export.summary	Low	nízká
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Vysoká
-export.summary	Medium	Střední
-export.summary	Low	Nízká
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Zobrazuje každou zprávu MIDI z ovladačů po jejím příchodu, aby bylo možné ověřit, zda ovladač něco posílá a co. MIDI Clock a Active Sensing se vynechávají.
 	No assignments yet.	Zatím žádná přiřazení.
 	Press or move a control on the controller…	Stiskněte nebo pohněte ovládacím prvkem na ovladači…

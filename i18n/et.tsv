@@ -6694,9 +6694,6 @@ export.summary	Low	madal
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
 	Analyzing audio…	Heli analüüsimine…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Kõrge
-export.summary	Medium	Keskmine
-export.summary	Low	Madal
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Näitab iga kontrolleritelt saabuvat MIDI-teadet selle saabumisel, et kontrollida, kas kontroller midagi saadab ja mida. MIDI Clock ja Active Sensing jäetakse välja.
 	No assignments yet.	Määranguid pole veel.
 	Press or move a control on the controller…	Vajuta kontrolleri juhtelementi või liiguta seda…

@@ -6693,9 +6693,6 @@ export.summary	Low	düşük
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: kayma sabit değil ({times} sn civarı), bu yüzden otomatik düzeltilmiyor
 	Analyzing audio…	Ses çözümleniyor…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Yüksek
-export.summary	Medium	Orta
-export.summary	Low	Düşük
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Denetleyicilerden gelen her MIDI iletisini geldiği anda gösterir; bir denetleyicinin bir şey gönderip göndermediğini ve ne gönderdiğini denetlemek içindir. MIDI Clock ve Active Sensing dışarıda bırakılır.
 	No assignments yet.	Henüz atama yok.
 	Press or move a control on the controller…	Denetleyicideki bir kontrole basın veya onu hareket ettirin…

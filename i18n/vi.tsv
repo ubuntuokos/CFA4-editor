@@ -6692,9 +6692,6 @@ export.summary	Low	thấp
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: độ trôi không đều (khoảng {times} giây) nên không được tự động sửa
 	Analyzing audio…	Đang phân tích âm thanh…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Cao
-export.summary	Medium	Trung bình
-export.summary	Low	Thấp
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Hiển thị mọi thông điệp MIDI từ bộ điều khiển khi nó đến, để kiểm tra xem bộ điều khiển có gửi gì không và gửi gì. MIDI Clock và Active Sensing được bỏ qua.
 	No assignments yet.	Chưa có gán nào.
 	Press or move a control on the controller…	Nhấn hoặc di chuyển một điều khiển trên bộ điều khiển…

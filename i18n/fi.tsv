@@ -6694,9 +6694,6 @@ export.summary	Low	matala
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
 # H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
-export.summary	High	Korkea
-export.summary	Medium	Keskitaso
-export.summary	Low	Matala
 	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Näyttää jokaisen ohjaimien MIDI-viestin sen saapuessa, jotta voit tarkistaa, lähettääkö ohjain mitään ja mitä. MIDI Clock ja Active Sensing jätetään pois.
 	No assignments yet.	Ei vielä määrityksiä.
 	Press or move a control on the controller…	Paina tai liikuta ohjaimen säädintä…
