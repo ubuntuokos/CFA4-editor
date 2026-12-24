@@ -6858,3 +6858,5 @@ export.summary	Low	niska
 	Waiting	Čeka
 	Work folder:	Radna mapa:
 	“{value}” is not a valid number for “{name}”.	„{value}” nije valjan broj za „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: držite tipku mirno za povlačenje bez držanja
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknite za ispuštanje, Esc za odustajanje

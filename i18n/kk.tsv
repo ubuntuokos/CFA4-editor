@@ -6858,3 +6858,5 @@ export.summary	Low	төмен
 	Waiting	Күтуде
 	Work folder:	Жұмыс қалтасы:
 	“{value}” is not a valid number for “{name}”.	«{value}» — «{name}» үшін жарамды сан емес.
+	Click Lock: hold the button still to drag without holding it	Click Lock: түймені қозғалтпай ұстап тұрсаңыз, оны баспай сүйрей аласыз
+	Click Lock: click to drop, Esc to cancel	Click Lock: қою үшін басыңыз, болдырмау үшін Esc

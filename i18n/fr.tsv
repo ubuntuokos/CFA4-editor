@@ -6861,3 +6861,5 @@
 	Waiting	En attente
 	Work folder:	Dossier de travail :
 	“{value}” is not a valid number for “{name}”.	« {value} » n'est pas un nombre valide pour « {name} ».
+	Click Lock: hold the button still to drag without holding it	Click Lock : maintenez le bouton sans bouger pour glisser sans le tenir enfoncé
+	Click Lock: click to drop, Esc to cancel	Click Lock : cliquez pour déposer, Échap pour annuler

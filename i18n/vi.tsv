@@ -6856,3 +6856,5 @@ export.summary	Low	thấp
 	Waiting	Đang chờ
 	Work folder:	Thư mục làm việc:
 	“{value}” is not a valid number for “{name}”.	“{value}” không phải là số hợp lệ cho “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: giữ yên nút để kéo mà không cần giữ
+	Click Lock: click to drop, Esc to cancel	Click Lock: bấm để thả, Esc để hủy

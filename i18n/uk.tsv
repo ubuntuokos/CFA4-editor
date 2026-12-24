@@ -6839,3 +6839,5 @@
 	Work folder:	Робоча тека:
 	“{value}” is not a valid number for “{name}”.	«{value}» — недійсне число для параметра «{name}».
 	Create Captions from Narration	Створити субтитри з озвучення
+	Click Lock: hold the button still to drag without holding it	Click Lock: утримуйте кнопку нерухомо, щоб перетягувати, не тримаючи її
+	Click Lock: click to drop, Esc to cancel	Click Lock: клацніть, щоб відпустити, Esc — скасувати

@@ -6839,3 +6839,5 @@
 	Work folder:	Рабочая папка:
 	“{value}” is not a valid number for “{name}”.	«{value}» — недопустимое число для параметра «{name}».
 	Create Captions from Narration	Создать субтитры из озвучки
+	Click Lock: hold the button still to drag without holding it	Click Lock: удерживайте кнопку неподвижно, чтобы перетаскивать, не держа её
+	Click Lock: click to drop, Esc to cancel	Click Lock: щёлкните, чтобы отпустить, Esc — отмена

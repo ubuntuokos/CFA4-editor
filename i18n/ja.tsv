@@ -6865,3 +6865,5 @@
 	Waiting	待機中
 	Work folder:	作業フォルダー:
 	“{value}” is not a valid number for “{name}”.	「{value}」は「{name}」に使える数値ではありません。
+	Click Lock: hold the button still to drag without holding it	Click Lock: ボタンを動かさずに押し続けると、押さえたままにせずドラッグできます
+	Click Lock: click to drop, Esc to cancel	Click Lock: クリックで配置、Esc でキャンセル

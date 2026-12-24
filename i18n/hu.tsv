@@ -7090,3 +7090,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Waiting	Várakozik
 	Work folder:	Munkamappa:
 	“{value}” is not a valid number for “{name}”.	A(z) „{value}” nem érvényes szám a következőhöz: „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: a gombot mozdulatlanul tartva nyomva tartás nélkül húzhat
+	Click Lock: click to drop, Esc to cancel	Click Lock: kattintson a lerakáshoz, Esc a megszakításhoz

@@ -6856,3 +6856,5 @@ export.summary	Low	nízká
 	Waiting	Čeká
 	Work folder:	Pracovní složka:
 	“{value}” is not a valid number for “{name}”.	„{value}“ není platné číslo pro „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: podržte tlačítko bez pohybu a táhněte bez jeho držení
+	Click Lock: click to drop, Esc to cancel	Click Lock: kliknutím pustíte, Esc zruší

@@ -6858,3 +6858,5 @@ export.summary	Low	χαμηλή
 	Waiting	Σε αναμονή
 	Work folder:	Φάκελος εργασίας:
 	“{value}” is not a valid number for “{name}”.	Το «{value}» δεν είναι έγκυρος αριθμός για το «{name}».
+	Click Lock: hold the button still to drag without holding it	Click Lock: κρατήστε το κουμπί ακίνητο για σύρσιμο χωρίς να το πατάτε
+	Click Lock: click to drop, Esc to cancel	Click Lock: κλικ για απόθεση, Esc για ακύρωση

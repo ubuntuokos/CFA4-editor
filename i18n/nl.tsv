@@ -6856,3 +6856,5 @@ export.summary	Low	laag
 	Waiting	Wacht
 	Work folder:	Werkmap:
 	“{value}” is not a valid number for “{name}”.	“{value}” is geen geldig getal voor “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: houd de knop stil om te slepen zonder hem ingedrukt te houden
+	Click Lock: click to drop, Esc to cancel	Click Lock: klik om neer te zetten, Esc om te annuleren

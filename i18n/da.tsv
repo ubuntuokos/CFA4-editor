@@ -6858,3 +6858,5 @@ export.summary	Low	lav
 	Waiting	Venter
 	Work folder:	Arbejdsmappe:
 	“{value}” is not a valid number for “{name}”.	"{value}" er ikke et gyldigt tal for "{name}".
+	Click Lock: hold the button still to drag without holding it	Click Lock: hold knappen stille for at trække uden at holde den nede
+	Click Lock: click to drop, Esc to cancel	Click Lock: klik for at slippe, Esc annullerer

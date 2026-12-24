@@ -6859,3 +6859,5 @@ export.summary	Low	დაბალი
 	Waiting	ელოდება
 	Work folder:	სამუშაო საქაღალდე:
 	“{value}” is not a valid number for “{name}”.	„{value}“ არ არის სწორი რიცხვი პარამეტრისთვის „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: გეჭიროთ ღილაკი უძრავად, რომ დაჭერის გარეშე გადაათრიოთ
+	Click Lock: click to drop, Esc to cancel	Click Lock: დააწკაპეთ ჩასაგდებად, Esc გასაუქმებლად

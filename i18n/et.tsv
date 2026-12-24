@@ -6858,3 +6858,5 @@ export.summary	Low	madal
 	Waiting	Ootab
 	Work folder:	Töökaust:
 	“{value}” is not a valid number for “{name}”.	„{value}” ei ole sätte „{name}” jaoks kehtiv arv.
+	Click Lock: hold the button still to drag without holding it	Click Lock: hoidke nuppu paigal, et lohistada seda all hoidmata
+	Click Lock: click to drop, Esc to cancel	Click Lock: paigutamiseks klõpsake, tühistamiseks Esc

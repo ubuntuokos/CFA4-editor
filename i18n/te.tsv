@@ -6801,3 +6801,5 @@ export.summary	Low	తక్కువ
 	Waiting	వేచి ఉంది
 	Work folder:	పని ఫోల్డర్:
 	“{value}” is not a valid number for “{name}”.	“{value}” అనేది “{name}” కు చెల్లుబాటయ్యే సంఖ్య కాదు.
+	Click Lock: hold the button still to drag without holding it	Click Lock: బటన్‌ను పట్టుకోకుండా లాగడానికి దాన్ని కదలకుండా నొక్కి ఉంచండి
+	Click Lock: click to drop, Esc to cancel	Click Lock: వదలడానికి క్లిక్ చేయండి, రద్దుకు Esc

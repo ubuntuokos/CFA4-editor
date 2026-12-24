@@ -6836,3 +6836,5 @@
 	Waiting	等待中
 	Work folder:	工作文件夹：
 	“{value}” is not a valid number for “{name}”.	“{value}”不是“{name}”的有效数字。
+	Click Lock: hold the button still to drag without holding it	Click Lock：按住按钮不动，即可松开按钮拖动
+	Click Lock: click to drop, Esc to cancel	Click Lock：单击放下，按 Esc 取消

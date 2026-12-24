@@ -6859,3 +6859,5 @@ export.summary	Low	žema
 	Waiting	Laukia
 	Work folder:	Darbo aplankas:
 	“{value}” is not a valid number for “{name}”.	„{value}“ nėra tinkamas skaičius nustatymui „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: palaikykite mygtuką nejudindami, kad vilktumėte jo nelaikydami
+	Click Lock: click to drop, Esc to cancel	Click Lock: spustelėkite, kad numestumėte, Esc – atšaukti

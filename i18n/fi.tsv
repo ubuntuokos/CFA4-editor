@@ -6858,3 +6858,5 @@ export.summary	Low	matala
 	Waiting	Odottaa
 	Work folder:	Työkansio:
 	“{value}” is not a valid number for “{name}”.	”{value}” ei ole kelvollinen luku kohteelle ”{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: pidä painike paikallaan, niin voit vetää pitämättä sitä pohjassa
+	Click Lock: click to drop, Esc to cancel	Click Lock: pudota napsauttamalla, peruuta Esc-näppäimellä

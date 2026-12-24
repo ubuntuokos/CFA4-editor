@@ -6859,3 +6859,5 @@ export.summary	Low	ниско
 	Waiting	Чака
 	Work folder:	Работна папка:
 	“{value}” is not a valid number for “{name}”.	„{value}“ не е валидно число за „{name}“.
+	Click Lock: hold the button still to drag without holding it	Click Lock: задръжте бутона неподвижно, за да влачите, без да го държите
+	Click Lock: click to drop, Esc to cancel	Click Lock: щракнете за пускане, Esc за отказ

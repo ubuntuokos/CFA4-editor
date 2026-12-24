@@ -6858,3 +6858,5 @@ export.summary	Low	låg
 	Waiting	Väntar
 	Work folder:	Arbetsmapp:
 	“{value}” is not a valid number for “{name}”.	”{value}” är inte ett giltigt tal för ”{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: håll knappen stilla för att dra utan att hålla den nedtryckt
+	Click Lock: click to drop, Esc to cancel	Click Lock: klicka för att släppa, Esc avbryter

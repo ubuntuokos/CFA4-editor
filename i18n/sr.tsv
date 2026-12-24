@@ -6856,3 +6856,5 @@ export.summary	Low	низак
 	Waiting	Чека
 	Work folder:	Радна фасцикла:
 	“{value}” is not a valid number for “{name}”.	„{value}” није важећи број за „{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: држите дугме мирно да бисте превлачили без држања
+	Click Lock: click to drop, Esc to cancel	Click Lock: кликните за спуштање, Esc за отказивање
