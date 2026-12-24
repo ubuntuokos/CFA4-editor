@@ -353,15 +353,8 @@ class SequenceSettingsDialog(QDialog):
         self.scale_motion.setChecked(self.d.scale_motion)
         self.scale_motion.toggled.connect(lambda on: self._set("scale_motion", on))
         vf.addRow(self.scale_motion)
-        par = self.d.par
-        par_label = (
-            tr("Square Pixels (1.0)")
-            if par[0] == par[1]
-            else fmt("Custom ({ratio})", ratio=f"{par[0] / par[1]:.4f}")
-            if par[1] > 0
-            else tr("Custom")
-        )
-        vf.addRow(tr("Pixel Aspect Ratio:"), self._fixed_combo("par", par_label))
+        self.par = self._fixed_combo("par", "")
+        vf.addRow(tr("Pixel Aspect Ratio:"), self.par)
         vf.addRow(tr("Fields:"), self._fixed_combo("fields", N_("No Fields (Progressive Scan)")))
         self.video_display = self._combo("videoDisplay", self._pick_display)
         vf.addRow(tr("Display Format:"), self.video_display)
@@ -569,6 +562,20 @@ class SequenceSettingsDialog(QDialog):
         self.video_display.setCurrentIndex(next((i for i, (k, _t) in enumerate(formats) if k == chosen), 0))
         self.video_display.blockSignals(False)
         self.aspect.setText(aspect(display_width(d.width, d.height, d.par), d.height))
+        for box, value in ((self.width_box, d.width), (self.height_box, d.height)):  # a picked profile sets the size
+            if box.value() != value:
+                box.blockSignals(True)
+                box.setValue(value)
+                box.blockSignals(False)
+        par = d.par  # a picked profile can have non-square pixels
+        self.par.setItemText(
+            0,
+            tr("Square Pixels (1.0)")
+            if par[0] == par[1]
+            else fmt("Custom ({ratio})", ratio=f"{par[0] / par[1]:.4f}")
+            if par[1] > 0
+            else tr("Custom"),
+        )
         self.preview_w.setText(str(d.width))
         self.preview_h.setText(str(d.height))
         self.mix.setCurrentIndex(MIXES.index(d.mix) if d.mix in MIXES else 0)
