@@ -6719,3 +6719,21 @@ export.summary	Low	დაბალი
 	External source: {summary}	გარე წყარო: {summary}
 	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
 	{provider}, revision {revision}	{provider}, რევიზია {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	სიტყვა-სიტყვით
+	Pop	ამოხტომა
+	No reveal	გამოჩენის გარეშე
+	Yellow badge	ყვითელი ნიშანი
+	White bubble	თეთრი ბუშტი
+	Outlined text	კონტურიანი ტექსტი
+	In the center	ცენტრში
+	Near the top	ზედა ნაწილთან
+	Near the bottom	ქვედა ნაწილთან
+	Reveals and Stickers	გამოჩენები და სტიკერები
+	Start on the beat	დაწყება რიტმზე
+	Reveal Texts	ტექსტების გამოჩენა
+	Sticker text, e.g. NEW!	სტიკერის ტექსტი, მაგ. ახალი!
+	Add Sticker	სტიკერის დამატება
+	{count} texts revealed	გამოჩნდა {count} ტექსტი
+	Quick Clip Reveal	სწრაფი კლიპის გამოჩენა
+	Quick Clip Sticker	სწრაფი კლიპის სტიკერი

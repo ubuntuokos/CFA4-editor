@@ -6716,3 +6716,21 @@ export.summary	Low	nízká
 	External source: {summary}	Externí zdroj: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
 	{provider}, revision {revision}	{provider}, revize {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Slovo po slově
+	Pop	Vyskočení
+	No reveal	Bez odhalení
+	Yellow badge	Žlutý štítek
+	White bubble	Bílá bublina
+	Outlined text	Obrysový text
+	In the center	Uprostřed
+	Near the top	U horního okraje
+	Near the bottom	U dolního okraje
+	Reveals and Stickers	Odhalení a nálepky
+	Start on the beat	Začít do rytmu
+	Reveal Texts	Odhalit texty
+	Sticker text, e.g. NEW!	Text nálepky, např. NOVÉ!
+	Add Sticker	Přidat nálepku
+	{count} texts revealed	Odhaleno textů: {count}
+	Quick Clip Reveal	Odhalení rychlého klipu
+	Quick Clip Sticker	Nálepka rychlého klipu

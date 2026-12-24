@@ -6718,3 +6718,21 @@ export.summary	Low	төмен
 	External source: {summary}	Сыртқы дереккөз: {summary}
 	{provider}, revision {revision}, {file}	{provider}, нұсқа {revision}, {file}
 	{provider}, revision {revision}	{provider}, нұсқа {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Сөзбе-сөз
+	Pop	Қалқып шығу
+	No reveal	Ашусыз
+	Yellow badge	Сары белгі
+	White bubble	Ақ көпіршік
+	Outlined text	Контурлы мәтін
+	In the center	Ортасында
+	Near the top	Жоғарғы жаққа жақын
+	Near the bottom	Төменгі жаққа жақын
+	Reveals and Stickers	Ашулар мен стикерлер
+	Start on the beat	Ырғақпен бастау
+	Reveal Texts	Мәтіндерді ашу
+	Sticker text, e.g. NEW!	Стикер мәтіні, мыс. ЖАҢА!
+	Add Sticker	Стикер қосу
+	{count} texts revealed	{count} мәтін ашылды
+	Quick Clip Reveal	Жылдам клип ашуы
+	Quick Clip Sticker	Жылдам клип стикері

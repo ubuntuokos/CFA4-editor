@@ -6950,3 +6950,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	External source: {summary}	Külső forrás: {summary}
 	{provider}, revision {revision}, {file}	{provider}, {revision}. revízió, {file}
 	{provider}, revision {revision}	{provider}, {revision}. revízió
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Szavanként
+	Pop	Felugrás
+	No reveal	Nincs felfedés
+	Yellow badge	Sárga címke
+	White bubble	Fehér buborék
+	Outlined text	Körvonalas szöveg
+	In the center	Középen
+	Near the top	Felül
+	Near the bottom	Alul
+	Reveals and Stickers	Felfedések és matricák
+	Start on the beat	Indulás ütemre
+	Reveal Texts	Szövegek felfedése
+	Sticker text, e.g. NEW!	Matrica szövege, pl. ÚJ!
+	Add Sticker	Matrica hozzáadása
+	{count} texts revealed	{count} szöveg felfedve
+	Quick Clip Reveal	Gyors klip felfedése
+	Quick Clip Sticker	Gyors klip matricája

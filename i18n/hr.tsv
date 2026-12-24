@@ -6718,3 +6718,21 @@ export.summary	Low	niska
 	External source: {summary}	Vanjski izvor: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
 	{provider}, revision {revision}	{provider}, revizija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Riječ po riječ
+	Pop	Iskakanje
+	No reveal	Bez otkrivanja
+	Yellow badge	Žuta oznaka
+	White bubble	Bijeli oblačić
+	Outlined text	Obrubljeni tekst
+	In the center	U sredini
+	Near the top	Pri vrhu
+	Near the bottom	Pri dnu
+	Reveals and Stickers	Otkrivanja i naljepnice
+	Start on the beat	Počni na taktu
+	Reveal Texts	Otkrij tekstove
+	Sticker text, e.g. NEW!	Tekst naljepnice, npr. NOVO!
+	Add Sticker	Dodaj naljepnicu
+	{count} texts revealed	Otkriveno tekstova: {count}
+	Quick Clip Reveal	Otkrivanje brzog isječka
+	Quick Clip Sticker	Naljepnica brzog isječka

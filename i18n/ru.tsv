@@ -6699,3 +6699,21 @@
 	External source: {summary}	Внешний источник: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	По словам
+	Pop	Всплывание
+	No reveal	Без появления
+	Yellow badge	Жёлтый значок
+	White bubble	Белый пузырь
+	Outlined text	Текст с контуром
+	In the center	По центру
+	Near the top	Ближе к верху
+	Near the bottom	Ближе к низу
+	Reveals and Stickers	Появления и стикеры
+	Start on the beat	Начинать в такт
+	Reveal Texts	Показать тексты
+	Sticker text, e.g. NEW!	Текст стикера, напр. НОВОЕ!
+	Add Sticker	Добавить стикер
+	{count} texts revealed	Показано текстов: {count}
+	Quick Clip Reveal	Появление в быстром клипе
+	Quick Clip Sticker	Стикер быстрого клипа

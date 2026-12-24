@@ -6716,3 +6716,21 @@ export.summary	Low	niska
 	External source: {summary}	Źródło zewnętrzne: {summary}
 	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
 	{provider}, revision {revision}	{provider}, wersja {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Słowo po słowie
+	Pop	Wyskoczenie
+	No reveal	Bez odsłaniania
+	Yellow badge	Żółta plakietka
+	White bubble	Biały dymek
+	Outlined text	Tekst z obrysem
+	In the center	Na środku
+	Near the top	Przy górze
+	Near the bottom	Przy dole
+	Reveals and Stickers	Odsłony i naklejki
+	Start on the beat	Zacznij w rytm
+	Reveal Texts	Odsłoń teksty
+	Sticker text, e.g. NEW!	Tekst naklejki, np. NOWOŚĆ!
+	Add Sticker	Dodaj naklejkę
+	{count} texts revealed	Odsłonięte teksty: {count}
+	Quick Clip Reveal	Odsłona szybkiego klipu
+	Quick Clip Sticker	Naklejka szybkiego klipu

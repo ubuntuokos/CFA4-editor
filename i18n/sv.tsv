@@ -6718,3 +6718,21 @@ export.summary	Low	låg
 	External source: {summary}	Extern källa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, utgåva {revision}, {file}
 	{provider}, revision {revision}	{provider}, utgåva {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Ord för ord
+	Pop	Pop
+	No reveal	Ingen avslöjning
+	Yellow badge	Gul bricka
+	White bubble	Vit pratbubbla
+	Outlined text	Konturerad text
+	In the center	I mitten
+	Near the top	Nära toppen
+	Near the bottom	Nära botten
+	Reveals and Stickers	Avslöjanden och klistermärken
+	Start on the beat	Starta på taktslaget
+	Reveal Texts	Avslöja texter
+	Sticker text, e.g. NEW!	Klistermärkestext, t.ex. NY!
+	Add Sticker	Lägg till klistermärke
+	{count} texts revealed	{count} texter avslöjade
+	Quick Clip Reveal	Snabbklippets avslöjande
+	Quick Clip Sticker	Snabbklippets klistermärke

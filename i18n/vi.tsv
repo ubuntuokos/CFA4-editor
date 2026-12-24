@@ -6716,3 +6716,21 @@ export.summary	Low	thấp
 	External source: {summary}	Nguồn ngoài: {summary}
 	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
 	{provider}, revision {revision}	{provider}, phiên bản {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Từng từ
+	Pop	Bật lên
+	No reveal	Không hiệu ứng hiện
+	Yellow badge	Nhãn vàng
+	White bubble	Bong bóng trắng
+	Outlined text	Chữ viền
+	In the center	Ở giữa
+	Near the top	Gần phía trên
+	Near the bottom	Gần phía dưới
+	Reveals and Stickers	Hiệu ứng hiện và nhãn dán
+	Start on the beat	Bắt đầu theo nhịp
+	Reveal Texts	Hiện chữ
+	Sticker text, e.g. NEW!	Chữ trên nhãn dán, vd. MỚI!
+	Add Sticker	Thêm nhãn dán
+	{count} texts revealed	Đã hiện {count} chữ
+	Quick Clip Reveal	Hiệu ứng hiện của clip nhanh
+	Quick Clip Sticker	Nhãn dán của clip nhanh
