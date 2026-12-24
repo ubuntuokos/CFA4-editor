@@ -1062,6 +1062,7 @@
 	Size	Tamaño
 	Corner Radius	Radio de esquina
 	Polygon Sides	Lados del polígono
+	Trim Path	Recortar trazados
 	Fill	Relleno
 	Stroke	Trazo
 	Stroke 2	Trazo 2
