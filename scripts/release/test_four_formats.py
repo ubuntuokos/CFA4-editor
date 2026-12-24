@@ -24,7 +24,7 @@ DOC = "share/doc/cfa4"
 HAVE_SQUASHFS = bool(shutil.which("mksquashfs") and shutil.which("unsquashfs"))
 # the packaged credits entry as package.sh writes it (C25c translations; C25d checks hu/en/es)
 CREDITS_DESKTOP = ("[Desktop Entry]\nName=CFA4 Credits\nName[es]=CFA4 Créditos\nName[hu]=CFA4 stáblista\n"
-                   "Exec=cfa4-qt %f\nMimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;\n").encode()
+                   f"Exec=cfa4-qt --credits %f\nIcon={audit.APP_ID}.credits\nMimeType=application/x-cfa4-credits;application/x-cfa4-credits-template;\n").encode()
 
 
 def elf_runtime() -> bytes:
@@ -109,6 +109,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"share/applications/{audit.APP_ID}.desktop":
                 f"[Desktop Entry]\nName=CFA4\nIcon={audit.APP_ID}\n".encode(),
             audit.CREDITS_ENTRY: CREDITS_DESKTOP,
+            audit.CREDITS_ICON: b"<svg/>",
             f"share/mime/packages/{audit.APP_ID}.xml": b"<mime-info/>",
             f"share/metainfo/{audit.APP_ID}.metainfo.xml":
                 (f"<component><id>{audit.APP_ID}</id><releases><release "
@@ -163,6 +164,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"{audit.PYSIDE6_DIR}/PySide6/__init__.py": b"#",
             f"usr/share/metainfo/{audit.APP_ID}.metainfo.xml": b"<component/>",
             f"usr/{audit.CREDITS_ENTRY}": CREDITS_DESKTOP,
+            f"usr/{audit.CREDITS_ICON}": b"<svg/>",
             f"usr/share/mime/packages/{audit.APP_ID}.xml": b"<mime-info/>",
             f"{ffmpeg}/lib/libavcodec.so.62": b"ELF", f"{ffmpeg}/lib/libavformat.so.62": b"ELF",
             f"{ffmpeg}/lib/libavutil.so.60": b"ELF",
@@ -215,6 +217,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 "usr/lib/cfa4/python/cfa4_qt/__main__.py": 9,
                 f"usr/share/applications/{audit.APP_ID}.desktop": 9,
                 f"usr/{audit.CREDITS_ENTRY}": 9,
+                f"usr/{audit.CREDITS_ICON}": 9,
                 f"usr/share/mime/packages/{audit.APP_ID}.xml": 9,
                 f"usr/share/metainfo/{audit.APP_ID}.metainfo.xml": 9,
                 f"usr/share/icons/hicolor/scalable/apps/{audit.APP_ID}.svg": 9,
@@ -370,6 +373,20 @@ class FourFormatArtifactTests(unittest.TestCase):
             audit.verify_credits_entry(no_spanish, "tarball")
         with self.assertRaisesRegex(audit.AuditError, "does not open the credits types"):
             audit.verify_credits_entry(CREDITS_DESKTOP.decode().replace("cfa4-qt", "cfa4"), "tarball")
+
+    def test_the_credits_entry_is_in_the_menus_with_its_own_icon(self):
+        """CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a: every format carries the icon, the entry is not
+        hidden and starts the Credits workspace."""
+        path = self.dist / self.names[2]
+        self.make_tar(path, remove={audit.CREDITS_ICON})
+        with self.assertRaisesRegex(audit.AuditError, "credits.svg"):
+            audit.verify_tarball(path, VERSION)
+        entry = CREDITS_DESKTOP.decode()
+        for broken in (entry + "NoDisplay=true\n", entry.replace(f"{audit.APP_ID}.credits", audit.APP_ID)):
+            with self.assertRaisesRegex(audit.AuditError, "hidden from the menus or lacks its own icon"):
+                audit.verify_credits_entry(broken, "tarball")
+        with self.assertRaisesRegex(audit.AuditError, "does not open the credits types"):
+            audit.verify_credits_entry(entry.replace(" --credits", ""), "tarball")
         if HAVE_SQUASHFS:
             app = self.dist / self.names[1]
             self.make_appimage(app, remove={f"usr/{audit.CREDITS_ENTRY}"})

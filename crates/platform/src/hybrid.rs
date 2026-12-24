@@ -28,6 +28,8 @@ const REPLAY_OUTPUT_MAX: usize = 4096;
 /// A hardware decoder with a transparent software fallback.
 pub struct HybridDecoder {
     hw: Option<Box<dyn VideoDecoder>>,
+    /// The hardware decoder is NVDEC (counted separately in `perf.stats`).
+    nvdec: bool,
     sw: Option<Box<dyn VideoDecoder>>,
     entry: SampleEntry,
     info: StreamInfo,
@@ -48,8 +50,13 @@ impl HybridDecoder {
     pub fn new(hw: Box<dyn VideoDecoder>, entry: SampleEntry, info: impl Into<StreamInfo>) -> Self {
         let info = info.into();
         cfa4_codecs::hw::note_hw_session();
+        let nvdec = hw.name().starts_with("NVDEC");
+        if nvdec {
+            cfa4_codecs::hw::note_nvdec_session();
+        }
         Self {
             hw: Some(hw),
+            nvdec,
             sw: None,
             entry,
             info,
@@ -150,6 +157,9 @@ impl HybridDecoder {
         let Some(mut hw) = self.hw.take() else { return Err(err) };
         log::warn!("{} failed ({err}); continuing with the software decoder", hw.name());
         cfa4_codecs::hw::note_hw_fallback();
+        if self.nvdec {
+            cfa4_codecs::hw::note_nvdec_fallback();
+        }
         for f in hw.flush() {
             if !self.emitted.contains(&f.pts) {
                 self.carry.insert(f.pts, f);
@@ -206,6 +216,9 @@ impl VideoDecoder for HybridDecoder {
         match hw.decode(sample, pts) {
             Ok(out) => {
                 cfa4_codecs::hw::note_hw_frames(out.len());
+                if self.nvdec {
+                    cfa4_codecs::hw::note_nvdec_frames(out.len());
+                }
                 self.note_emitted(&out);
                 Ok(out)
             }
@@ -217,6 +230,9 @@ impl VideoDecoder for HybridDecoder {
         if let Some(hw) = self.hw.as_mut() {
             let out = hw.flush();
             cfa4_codecs::hw::note_hw_frames(out.len());
+            if self.nvdec {
+                cfa4_codecs::hw::note_nvdec_frames(out.len());
+            }
             self.note_emitted(&out);
             return out;
         }

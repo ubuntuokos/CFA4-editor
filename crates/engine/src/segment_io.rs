@@ -57,7 +57,7 @@ fn media_of(s: &Session, item: ItemId, cmd: &str) -> Result<(ItemId, FrameRate, 
 }
 
 /// RFC 4180 records: quoted fields may hold commas, quotes (doubled) and line breaks.
-fn parse_csv(text: &str, cmd: &str) -> Result<Vec<Vec<String>>> {
+pub(crate) fn parse_csv(text: &str, cmd: &str) -> Result<Vec<Vec<String>>> {
     let mut rows = Vec::new();
     let mut row: Vec<String> = Vec::new();
     let mut field = String::new();

@@ -316,7 +316,7 @@ pub fn commands() -> Vec<CommandSpec> {
         CommandSpec {
             id: "external.import",
             label: "Import External File…",
-            menu: &[],
+            menu: &["File"],
             shortcut: None,
             params: r#"{"path":str (.srt, .vtt, .json),"item":id? (required for transcript and oEmbed JSON),"name":str? (caption track)}"#,
             enabled: always,

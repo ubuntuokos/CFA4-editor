@@ -15,7 +15,7 @@ use serde_json::{Value, json};
 
 use cfa4_edit as edit;
 use cfa4_edit::transcript::{self as tx, CaptionRules, SeqWord};
-use cfa4_project::{CaptionFormat, CaptionTrack, ItemId, ItemKind, TrackId, Transcript};
+use cfa4_project::{CaptionFormat, CaptionTrack, ClipId, ItemId, ItemKind, TrackId, Transcript};
 use cfa4_speech::{Options, SpeechError, Transcriber};
 use cfa4_time::{TICKS_PER_SECOND, Tick, TimeRange};
 
@@ -252,8 +252,41 @@ fn word_json(i: usize, w: &SeqWord) -> Value {
     json!({"i": i, "text": w.text, "start": w.start.0, "end": w.end.0, "speaker": w.speaker, "clip": w.clip.0, "item": w.item.0, "confidence": w.confidence})
 }
 
+/// The words of a source clip (`item`), in its media's time: a subclip gives only the words inside
+/// its range. The `bool` says it is a subclip.
+fn source_words(s: &Session, item: ItemId, cmd: &str) -> Result<(Vec<SeqWord>, ItemId, bool)> {
+    let (root, _, range) = s.project.resolve_media(item).ok_or_else(|| bad(cmd, "`item` is not a media clip"))?;
+    let words = s.project.transcripts.get(&root).map_or_else(Vec::new, |t| {
+        t.words
+            .iter()
+            .enumerate()
+            .filter(|(_, w)| range.is_none_or(|r| w.start >= r.start && w.end <= r.end()))
+            .map(|(index, w)| SeqWord {
+                text: w.text.clone(),
+                start: w.start,
+                end: w.end,
+                speaker: t.speaker_name(w),
+                clip: ClipId(0),
+                item: root,
+                index,
+                track: 0,
+                confidence: w.confidence,
+            })
+            .collect()
+    });
+    Ok((words, root, range.is_some()))
+}
+
+fn item_p(p: &Value) -> Option<ItemId> {
+    u64_p(p, "item").map(ItemId)
+}
+
 fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
-    let words = sequence_words(s);
+    let source = item_p(p).map(|i| source_words(s, i, "transcript.inspect").map(|w| (i, w))).transpose()?;
+    let words = match &source {
+        Some((_, (w, _, _))) => w.clone(),
+        None => sequence_words(s),
+    };
     let gap = Tick::from_seconds_f64(f64_p(p, "paragraphGapSeconds").unwrap_or(1.5));
     let paras: Vec<Value> = tx::paragraphs(&words, gap)
         .into_iter()
@@ -273,9 +306,24 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
         }
         v
     };
-    let current = tx::word_at(&words, s.playhead());
+    let mut list: Vec<Value> = words.iter().enumerate().map(|(i, w)| word_json(i, w)).collect();
+    let mut playhead = Some(s.playhead());
+    if let Some((item, (_, root, _))) = &source {
+        playhead = (s.state.source_item == Some(*item)).then_some(s.state.source_playhead);
+        // the Source In and (inclusive) Out marks that take a word in whole: frames, rounded outward
+        let rate = s.project.item(*root).map(|i| i.frame_rate()).unwrap_or_default();
+        for (v, w) in list.iter_mut().zip(&words) {
+            if let Some(o) = v.as_object_mut() {
+                o.insert("markIn".into(), rate.tick_of(rate.frame_at(w.start)).0.into());
+                o.insert("markOut".into(), rate.tick_of(rate.frame_at(Tick(w.end.0.saturating_sub(1)).max(w.start))).0.into());
+            }
+        }
+    }
+    let current = playhead.and_then(|t| tx::word_at(&words, t));
     Ok(json!({
-        "words": words.iter().enumerate().map(|(i, w)| word_json(i, w)).collect::<Vec<_>>(),
+        "item": source.as_ref().map(|(i, _)| i.0),
+        "subclip": source.as_ref().is_some_and(|(_, (_, _, sub))| *sub),
+        "words": list,
         "paragraphs": paras,
         "speakers": speakers,
         "current": current,
@@ -285,7 +333,10 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn search(s: &mut Session, p: &Value) -> Result<Value> {
     let q = str_p(p, "query").ok_or_else(|| bad("transcript.search", "`query` is required"))?;
-    let words = sequence_words(s);
+    let words = match item_p(p) {
+        Some(i) => source_words(s, i, "transcript.search")?.0,
+        None => sequence_words(s),
+    };
     let hits: Vec<Value> = tx::search(&words, q)
         .into_iter()
         .map(|r| json!({"from": r.start, "to": r.end - 1, "start": words[r.start].start.0, "end": words[r.end - 1].end.0}))
@@ -486,8 +537,8 @@ pub fn commands() -> Vec<CommandSpec> {
             true,
         ),
         spec("transcript.delete", "Delete Transcript", &["Sequence", "Transcript"], r#"{"items":[id]?}"#, has_transcripts, delete, true),
-        spec("transcript.inspect", "Inspect Transcript", &[], r#"{"paragraphGapSeconds":f?}"#, always, inspect, false),
-        spec("transcript.search", "Search Transcript", &[], r#"{"query":str}"#, always, search, false),
+        spec("transcript.inspect", "Inspect Transcript", &[], r#"{"paragraphGapSeconds":f?,"item":id?}"#, always, inspect, false),
+        spec("transcript.search", "Search Transcript", &[], r#"{"query":str,"item":id?}"#, always, search, false),
         spec("transcript.models", "List Speech Models", &[], "{}", always, models, false),
         spec(
             "transcript.downloadModel",

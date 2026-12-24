@@ -6661,6 +6661,7 @@ export.summary	Low	thấp
 	{count} variants made	Đã tạo {count} biến thể
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Hãy điền ít nhất một hàng: móc câu, kêu gọi hành động, người dẫn, ngôn ngữ hoặc tỉ lệ khung hình
 	Quick Clip Variants	Biến thể clip nhanh
+	UI Font Size	Cỡ chữ giao diện
 	Not recommended on this machine.	Không khuyến nghị trên máy này.
 	Preparation needed.	Cần chuẩn bị.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Mô-đun VRAMShare đã được nạp nhưng việc sao chép giữa các card chưa được kiểm chứng: hãy chạy bài kiểm tra sao chép trong hướng dẫn.
@@ -6695,3 +6696,67 @@ export.summary	Low	thấp
 	Shot Reference…	Tham chiếu cảnh quay…
 	Shot Reference	Tham chiếu cảnh quay
 	Shot UUID (empty removes the reference):	UUID cảnh quay (để trống để xóa tham chiếu):
+	Insert the selected words at the playhead	Chèn các từ đã chọn tại đầu phát
+	Overwrite with the selected words at the playhead	Ghi đè bằng các từ đã chọn tại đầu phát
+	Show Source Transcript (Shift+Z)	Hiện bản chép lời của nguồn (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Clip con được chèn nguyên vẹn. Hãy mở clip gốc để chọn từ.
+	Transcribe clip	Chép lời clip
+	Open a clip in the Source monitor to see its transcript.	Mở một clip trong màn hình nguồn để xem bản chép lời.
+	Copy Keyframes	Sao chép khung hình chính
+	Paste Keyframes	Dán khung hình chính
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Đã nhập: {imported}, bỏ qua: {skipped} (đã có), từ chối: {failed}
+	Changed by hand	Đã sửa bằng tay
+	Back to Template Value	Trở về giá trị của mẫu
+	Changed by hand: {count}	Đã sửa bằng tay: {count}
+	Update From Template	Cập nhật từ mẫu
+	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
+	Reset to Template Value	Đặt lại về giá trị của mẫu
+	Apply New Version	Áp dụng phiên bản mới
+	Track Plane	Theo dõi mặt phẳng
+	Track plane backward and apply	Theo dõi mặt phẳng lùi và áp dụng
+	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
+	Tracking {done}/{total}	Đang theo dõi {done}/{total}
+	Plane applied	Đã áp dụng mặt phẳng
+	External source: {summary}	Nguồn ngoài: {summary}
+	{provider}, revision {revision}, {file}	{provider}, phiên bản {revision}, {file}
+	{provider}, revision {revision}	{provider}, phiên bản {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Từng từ
+	Pop	Bật lên
+	No reveal	Không hiệu ứng hiện
+	Yellow badge	Nhãn vàng
+	White bubble	Bong bóng trắng
+	Outlined text	Chữ viền
+	In the center	Ở giữa
+	Near the top	Gần phía trên
+	Near the bottom	Gần phía dưới
+	Reveals and Stickers	Hiệu ứng hiện và nhãn dán
+	Start on the beat	Bắt đầu theo nhịp
+	Reveal Texts	Hiện chữ
+	Sticker text, e.g. NEW!	Chữ trên nhãn dán, vd. MỚI!
+	Add Sticker	Thêm nhãn dán
+	{count} texts revealed	Đã hiện {count} chữ
+	Quick Clip Reveal	Hiệu ứng hiện của clip nhanh
+	Quick Clip Sticker	Nhãn dán của clip nhanh
+	Render previews automatically when idle	Tự động kết xuất bản xem trước khi rảnh
+	Idle time before automatic rendering	Thời gian rảnh trước khi tự động kết xuất
+	Disk limit for automatic previews	Giới hạn đĩa cho bản xem trước tự động
+	live data	dữ liệu trực tiếp
+	Data Source…	Nguồn dữ liệu…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Điền thuộc tính của cue đồ họa đã chọn từ tệp CSV hoặc JSON
+	Data row	Hàng dữ liệu
+	Data files (*.csv *.json)	Tệp dữ liệu (*.csv *.json)
+	Data Source	Nguồn dữ liệu
+	A change of the file also changes the picture on air	Thay đổi tệp cũng thay đổi hình đang phát sóng
+	Data file	Tệp dữ liệu
+	Only a graphic made from a template can take data.	Chỉ đồ họa tạo từ mẫu mới nhận được dữ liệu.
+	Bind Graphic Data	Gắn dữ liệu cho đồ họa
+	Read Graphic Data	Đọc dữ liệu đồ họa
+	Review Notes	Ghi chú duyệt
+	Add Review Note	Thêm ghi chú duyệt
+	List Review Notes	Liệt kê ghi chú duyệt
+	Remove Review Note	Xóa ghi chú duyệt
+	Write a note for this range…	Viết ghi chú cho đoạn này…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Chưa có ghi chú duyệt. Ghi chú gắn với đoạn từ điểm vào đến điểm ra, hoặc với khung hình tại đầu phát.
+	Review notes are not saved with the project.	Ghi chú duyệt không được lưu cùng dự án.
+	{note} (changed since the note was made)	{note} (đã thay đổi kể từ khi tạo ghi chú)

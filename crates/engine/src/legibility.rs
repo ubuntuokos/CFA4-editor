@@ -7,7 +7,11 @@
 //! | `smallText` | text smaller than `minSize` percent of the frame height |
 //! | `titleSafe` | text reaching outside the project's title safe area |
 //!
-//! Each graphic clip is checked at its middle. What is behind the text is the real picture: the
+//! It also reports layout problems (`graphic_frames`): `offFrame`, `textOverflow`,
+//! `textOverlap`, `missingFont` and `missingMedia`, looked for at the clip's start, intro end,
+//! middle, outro start and last frame.
+//!
+//! For the three checks above each graphic clip is looked at in its middle. What is behind the text is the real picture: the
 //! sequence is rendered at that time with the clip's text layers hidden (its shapes, the clips
 //! below it and everything else stay), so a lower-third bar, a busy shot or another title all
 //! count. The contrast ratio is taken on the darkest / brightest tenth of the background under
@@ -56,6 +60,11 @@ struct Issue {
     name: String,
     contrast: Option<f64>,
     needed: Option<f64>,
+    /// When the problem shows (the clip's middle for the three picture checks).
+    at: Tick,
+    uid: u64,
+    /// The second layer of a `textOverlap`.
+    other: Option<u64>,
 }
 
 fn is_check_marker(m: &Marker) -> bool {
@@ -249,6 +258,9 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
                     name: l.spec.name.clone(),
                     contrast,
                     needed,
+                    at,
+                    uid: l.spec.uid,
+                    other: None,
                 };
                 if title_safe && l.bounds[0] < w && l.bounds[2] > 0.0 && l.bounds[1] < h && l.bounds[3] > 0.0 && !inside(l.bounds, safe) {
                     issues.push(issue("titleSafe", "Text outside title safe".into(), None, None));
@@ -280,6 +292,25 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
                     issues.push(issue("lowContrast", format!("Low text contrast ({c:.1}:1, needs {needed:.1}:1)"), Some(c), Some(needed)));
                 }
             }
+        }
+    }
+    // layout problems, looked at at several times of each graphic
+    for (it, canvas) in crate::graphic_frames::graphic_clips(&s.project, &q) {
+        for f in crate::graphic_frames::layout_findings(s, &q, it, canvas)? {
+            issues.push(Issue {
+                kind: f.kind,
+                title: f.title,
+                start: it.start,
+                duration: it.duration,
+                clip: it.id.0,
+                layer: f.layer,
+                name: f.name,
+                contrast: None,
+                needed: None,
+                at: f.at,
+                uid: f.uid,
+                other: f.other,
+            });
         }
     }
     issues.sort_by_key(|i| (i.start, i.clip, i.layer, i.kind));
@@ -320,6 +351,7 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
             "kind": i.kind, "title": i.title, "time": i.start.0, "seconds": i.start.seconds(),
             "duration": i.duration.0, "clip": i.clip, "layer": i.layer, "name": i.name,
             "contrast": i.contrast.map(round), "needed": i.needed,
+            "at": i.at.0, "uid": i.uid, "other": i.other,
         })).collect::<Vec<_>>(),
         "markers": markers && active,
     }))

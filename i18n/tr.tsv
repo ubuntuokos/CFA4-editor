@@ -6662,6 +6662,7 @@ export.summary	Low	düşük
 	{count} variants made	{count} varyant oluşturuldu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	En az bir satırı doldurun: kanca, eylem çağrısı, anlatıcı, dil veya en boy oranı
 	Quick Clip Variants	Hızlı Klip Varyantları
+	UI Font Size	Arayüz yazı tipi boyutu
 	Not recommended on this machine.	Bu bilgisayarda önerilmez.
 	Preparation needed.	Hazırlık gerekiyor.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modülü yüklü, ancak kartlar arasındaki kopyalama doğrulanmadı: kılavuzdaki kopyalama testini çalıştırın.
@@ -6696,3 +6697,67 @@ export.summary	Low	düşük
 	Shot Reference…	Çekim başvurusu…
 	Shot Reference	Çekim başvurusu
 	Shot UUID (empty removes the reference):	Çekim UUID'si (boş bırakılırsa başvuru kaldırılır):
+	Insert the selected words at the playhead	Seçili sözcükleri oynatma kafasına ekle
+	Overwrite with the selected words at the playhead	Oynatma kafasında seçili sözcüklerle üzerine yaz
+	Show Source Transcript (Shift+Z)	Kaynak dökümünü göster (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alt klip bütün olarak eklenir. Sözcük seçmek için ana klibi açın.
+	Transcribe clip	Klibi yazıya dök
+	Open a clip in the Source monitor to see its transcript.	Dökümünü görmek için Kaynak monitöründe bir klip açın.
+	Copy Keyframes	Anahtar Kareleri Kopyala
+	Paste Keyframes	Anahtar Kareleri Yapıştır
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	İçe aktarılan: {imported}, atlanan: {skipped} (zaten var), reddedilen: {failed}
+	Changed by hand	Elle değiştirildi
+	Back to Template Value	Şablon değerine dön
+	Changed by hand: {count}	Elle değiştirilen: {count}
+	Update From Template	Şablondan güncelle
+	Hand-changed values kept: {count}	Korunan elle değiştirilmiş değerler: {count}
+	Reset to Template Value	Şablon değerine sıfırla
+	Apply New Version	Yeni sürümü uygula
+	Track Plane	Düzlemi izle
+	Track plane backward and apply	Düzlemi geriye izle ve uygula
+	Track plane forward and apply	Düzlemi ileriye izle ve uygula
+	Tracking {done}/{total}	İzleniyor {done}/{total}
+	Plane applied	Düzlem uygulandı
+	External source: {summary}	Harici kaynak: {summary}
+	{provider}, revision {revision}, {file}	{provider}, sürüm {revision}, {file}
+	{provider}, revision {revision}	{provider}, sürüm {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Kelime kelime
+	Pop	Belirme
+	No reveal	Gösterim yok
+	Yellow badge	Sarı rozet
+	White bubble	Beyaz balon
+	Outlined text	Dış çizgili metin
+	In the center	Ortada
+	Near the top	Üste yakın
+	Near the bottom	Alta yakın
+	Reveals and Stickers	Gösterimler ve çıkartmalar
+	Start on the beat	Vuruşta başlat
+	Reveal Texts	Metinleri göster
+	Sticker text, e.g. NEW!	Çıkartma metni, ör. YENİ!
+	Add Sticker	Çıkartma ekle
+	{count} texts revealed	{count} metin gösterildi
+	Quick Clip Reveal	Hızlı klip gösterimi
+	Quick Clip Sticker	Hızlı klip çıkartması
+	Render previews automatically when idle	Boştayken önizlemeleri otomatik işle
+	Idle time before automatic rendering	Otomatik işlemeden önceki boşta kalma süresi
+	Disk limit for automatic previews	Otomatik önizlemeler için disk sınırı
+	live data	canlı veri
+	Data Source…	Veri kaynağı…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Seçili grafik cue özelliklerini bir CSV veya JSON dosyasından doldur
+	Data row	Veri satırı
+	Data files (*.csv *.json)	Veri dosyaları (*.csv *.json)
+	Data Source	Veri kaynağı
+	A change of the file also changes the picture on air	Dosyadaki değişiklik yayındaki görüntüyü de değiştirir
+	Data file	Veri dosyası
+	Only a graphic made from a template can take data.	Yalnızca şablondan yapılmış bir grafik veri alabilir.
+	Bind Graphic Data	Grafiğe veri bağla
+	Read Graphic Data	Grafik verisini oku
+	Review Notes	İnceleme Notları
+	Add Review Note	İnceleme Notu Ekle
+	List Review Notes	İnceleme Notlarını Listele
+	Remove Review Note	İnceleme Notunu Kaldır
+	Write a note for this range…	Bu aralık için bir not yazın…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	İnceleme notu yok. Not, giriş/çıkış aralığına ya da oynatma kafasındaki kareye aittir.
+	Review notes are not saved with the project.	İnceleme notları projeyle birlikte kaydedilmez.
+	{note} (changed since the note was made)	{note} (not oluşturulduktan sonra değişti)

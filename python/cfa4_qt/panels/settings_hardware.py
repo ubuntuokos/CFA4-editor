@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
@@ -178,7 +179,7 @@ def _label(parent: QWidget, text: str, name: str = "", dim: bool = False, bold: 
         label.setObjectName(name)
     style = []
     if dim:
-        style.append(f"color: {theme.current().text_dim}; font-size: 11.5px;")
+        style.append(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11.5)}px;")
     if bold:
         style.append("font-weight: bold;")
     if style:

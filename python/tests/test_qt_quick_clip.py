@@ -53,6 +53,9 @@ from cfa4_qt.quick_clip.model import (
     suggest_request,
     swap_moves,
     template_request,
+    MAX_STICKER_TEXT,
+    reveal_request,
+    sticker_request,
     variants_request,
 )
 
@@ -1102,4 +1105,41 @@ def test_the_export_step_makes_variants_from_the_table(qt: Any) -> None:
     n = len(host.engine.sent)
     w.make_variants()
     assert len(host.engine.sent) == n and w.variant_status.text()
+    w.close_for_quit()
+
+
+def test_reveal_and_sticker_requests() -> None:
+    assert reveal_request("typewriter", False) == ("quickClip.reveal", {"preset": "typewriter", "onBeat": False})
+    assert reveal_request("spin", True) == ("quickClip.reveal", {"preset": "wordByWord", "onBeat": True})
+    assert sticker_request(" NEW! ", "bubble", "top") == (
+        "quickClip.sticker",
+        {"text": "NEW!", "style": "bubble", "position": "top"},
+    )
+    assert sticker_request("ok", "neon", "left") == (
+        "quickClip.sticker",
+        {"text": "ok", "style": "badge", "position": "center"},
+    )
+    for bad in ["", "   ", "x" * (MAX_STICKER_TEXT + 1), "a\nb", "a\x00b"]:
+        assert sticker_request(bad, "badge", "center") is None, repr(bad)
+
+
+def test_the_captions_step_reveals_texts_and_adds_stickers(qt: Any) -> None:
+    w, host = window(qt)
+    w.enter()
+    w.show_state(parse_state(reply()))
+    assert w.reveal_button.isEnabled()
+    assert not w.sticker_button.isEnabled(), "no sticker text yet"
+    w.sticker_text.setText("NEW!")
+    assert w.sticker_button.isEnabled()
+    w.sticker_style.setCurrentIndex(1)
+    host.engine.replies["quickClip.sticker"] = reply()
+    w.add_sticker()
+    assert ("quickClip.sticker", {"text": "NEW!", "style": "bubble", "position": "center"}) in host.engine.sent
+    host.engine.replies["quickClip.reveal"] = reply(
+        revealed={"clips": [{"clip": 1, "delay": 0.5}, {"clip": 2, "delay": 0}], "beatsNote": None}
+    )
+    w.reveal_on_beat.setChecked(False)
+    w.reveal_texts()
+    assert ("quickClip.reveal", {"preset": "wordByWord", "onBeat": False}) in host.engine.sent
+    assert "2" in w.reveal_status.text()
     w.close_for_quit()

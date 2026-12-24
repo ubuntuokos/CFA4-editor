@@ -256,7 +256,7 @@ def block_label(block: dict[str, Any]) -> str:
     head = str(block.get("head") or "")
     body = [str(x) for x in block.get("body") or [] if isinstance(x, str)]
     first = head or (body[0] if body else "")
-    count = block.get("bodyCount") if isinstance(block.get("bodyCount"), int) else len(body)
+    count = _v if isinstance(_v := block.get("bodyCount"), int) else len(body)
     extra = count - (0 if head else 1)
     text = first or tr("(empty block)")
     return f"{text}  (+{extra})" if extra > 0 else text

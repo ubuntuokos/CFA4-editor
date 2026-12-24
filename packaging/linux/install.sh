@@ -126,15 +126,15 @@ while IFS= read -r line || [ -n "$line" ]; do
     *) printf '%s\n' "$line" ;;
   esac
 done <"$source_dir/share/applications/$app_id.desktop" >"$prefix/share/applications/$app_id.desktop"
-# Credits files open in the Qt GUI (cfa4-qt): its entry with the absolute launcher, or none
-# when this tarball has no credits entry.
+# CFA4 Credits (F10-C23a): the menu entry that also opens credits files starts the Qt GUI
+# with --credits; the entry with the absolute launcher, or none when this tarball has no credits entry.
 credits_entry="$prefix/share/applications/$app_id.credits.desktop"
 if [ -f "$source_dir/share/applications/$app_id.credits.desktop" ]; then
   qt_exec="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/[\\"`$]/\\&/g; s/\\/\\\\/g')"
   qt_try="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/\\/\\\\/g')"
   while IFS= read -r line || [ -n "$line" ]; do
     case "$line" in
-      Exec=*) printf 'Exec="%s" %%f\n' "$qt_exec" ;;
+      Exec=*) printf 'Exec="%s" --credits %%f\n' "$qt_exec" ;;
       TryExec=*) printf 'TryExec=%s\n' "$qt_try" ;;
       *) printf '%s\n' "$line" ;;
     esac

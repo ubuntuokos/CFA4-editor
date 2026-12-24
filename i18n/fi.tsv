@@ -6663,6 +6663,7 @@ export.summary	Low	matala
 	{count} variants made	{count} versiota luotu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täytä vähintään yksi rivi: koukku, toimintakehotus, kertoja, kieli tai kuvasuhde
 	Quick Clip Variants	Pikaleikkeen versiot
+	UI Font Size	Käyttöliittymän fonttikoko
 	Not recommended on this machine.	Ei suositella tällä koneella.
 	Preparation needed.	Valmisteluja tarvitaan.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-moduuli on ladattu, mutta korttien välistä kopiointia ei ole varmennettu: aja ohjeen kopiointitesti.
@@ -6697,3 +6698,67 @@ export.summary	Low	matala
 	Shot Reference…	Otosviite…
 	Shot Reference	Otosviite
 	Shot UUID (empty removes the reference):	Otoksen UUID (tyhjä kenttä poistaa viitteen):
+	Insert the selected words at the playhead	Lisää valitut sanat toistopään kohdalle
+	Overwrite with the selected words at the playhead	Korvaa toistopään kohdalta valituilla sanoilla
+	Show Source Transcript (Shift+Z)	Näytä lähteen litterointi (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alileike lisätään kokonaisena. Valitse sanat avaamalla sen pääleike.
+	Transcribe clip	Litteroi leike
+	Open a clip in the Source monitor to see its transcript.	Näet litteroinnin avaamalla leikkeen lähdemonitorissa.
+	Copy Keyframes	Kopioi avainkehykset
+	Paste Keyframes	Liitä avainkehykset
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Tuotu: {imported}, ohitettu: {skipped} (jo olemassa), hylätty: {failed}
+	Changed by hand	Muutettu käsin
+	Back to Template Value	Palauta mallin arvo
+	Changed by hand: {count}	Muutettu käsin: {count}
+	Update From Template	Päivitä mallista
+	Hand-changed values kept: {count}	Säilytetyt käsin muutetut arvot: {count}
+	Reset to Template Value	Palauta mallin arvoon
+	Apply New Version	Käytä uutta versiota
+	Track Plane	Seuraa tasoa
+	Track plane backward and apply	Seuraa tasoa taaksepäin ja käytä
+	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
+	Tracking {done}/{total}	Seurataan {done}/{total}
+	Plane applied	Taso käytetty
+	External source: {summary}	Ulkoinen lähde: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versio {revision}, {file}
+	{provider}, revision {revision}	{provider}, versio {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sana kerrallaan
+	Pop	Ponnahdus
+	No reveal	Ei paljastusta
+	Yellow badge	Keltainen merkki
+	White bubble	Valkoinen kupla
+	Outlined text	Ääriviivateksti
+	In the center	Keskellä
+	Near the top	Ylhäällä
+	Near the bottom	Alhaalla
+	Reveals and Stickers	Paljastukset ja tarrat
+	Start on the beat	Aloita tahdissa
+	Reveal Texts	Paljasta tekstit
+	Sticker text, e.g. NEW!	Tarran teksti, esim. UUSI!
+	Add Sticker	Lisää tarra
+	{count} texts revealed	{count} tekstiä paljastettu
+	Quick Clip Reveal	Pikaleikkeen paljastus
+	Quick Clip Sticker	Pikaleikkeen tarra
+	Render previews automatically when idle	Renderöi esikatselut automaattisesti joutilaana
+	Idle time before automatic rendering	Joutoaika ennen automaattista renderöintiä
+	Disk limit for automatic previews	Automaattisten esikatselujen levytilaraja
+	live data	reaaliaikainen data
+	Data Source…	Tietolähde…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täytä valitun grafiikkakohteen ominaisuudet CSV- tai JSON-tiedostosta
+	Data row	Tietorivi
+	Data files (*.csv *.json)	Datatiedostot (*.csv *.json)
+	Data Source	Tietolähde
+	A change of the file also changes the picture on air	Tiedoston muutos muuttaa myös lähetyksessä olevaa kuvaa
+	Data file	Datatiedosto
+	Only a graphic made from a template can take data.	Vain mallista tehty grafiikka voi ottaa vastaan tietoja.
+	Bind Graphic Data	Liitä tiedot grafiikkaan
+	Read Graphic Data	Lue grafiikan tiedot
+	Review Notes	Tarkistusmuistiinpanot
+	Add Review Note	Lisää tarkistusmuistiinpano
+	List Review Notes	Luettele tarkistusmuistiinpanot
+	Remove Review Note	Poista tarkistusmuistiinpano
+	Write a note for this range…	Kirjoita muistiinpano tälle välille…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ei tarkistusmuistiinpanoja. Muistiinpano koskee In/Out-väliä tai toistopään kohdalla olevaa ruutua.
+	Review notes are not saved with the project.	Tarkistusmuistiinpanoja ei tallenneta projektin mukana.
+	{note} (changed since the note was made)	{note} (muuttunut muistiinpanon luomisen jälkeen)

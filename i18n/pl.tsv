@@ -6661,6 +6661,7 @@ export.summary	Low	niska
 	{count} variants made	Utworzono wariantów: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Wypełnij co najmniej jeden wiersz: haczyk, wezwanie do działania, lektora, język lub proporcje
 	Quick Clip Variants	Warianty szybkiego klipu
+	UI Font Size	Rozmiar czcionki interfejsu
 	Not recommended on this machine.	Niezalecane na tym komputerze.
 	Preparation needed.	Wymagane przygotowanie.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Moduł VRAMShare jest załadowany, ale kopiowanie między kartami nie zostało sprawdzone: uruchom test kopiowania z poradnika.
@@ -6695,3 +6696,67 @@ export.summary	Low	niska
 	Shot Reference…	Odniesienie do ujęcia…
 	Shot Reference	Odniesienie do ujęcia
 	Shot UUID (empty removes the reference):	UUID ujęcia (puste pole usuwa odniesienie):
+	Insert the selected words at the playhead	Wstaw zaznaczone słowa w miejscu głowicy odtwarzania
+	Overwrite with the selected words at the playhead	Nadpisz zaznaczonymi słowami w miejscu głowicy odtwarzania
+	Show Source Transcript (Shift+Z)	Pokaż transkrypcję źródła (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip jest wstawiany w całości. Aby wybierać słowa, otwórz klip główny.
+	Transcribe clip	Transkrybuj klip
+	Open a clip in the Source monitor to see its transcript.	Otwórz klip w monitorze źródłowym, aby zobaczyć jego transkrypcję.
+	Copy Keyframes	Kopiuj klatki kluczowe
+	Paste Keyframes	Wklej klatki kluczowe
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Zaimportowano: {imported}, pominięto: {skipped} (już istnieją), odrzucono: {failed}
+	Changed by hand	Zmienione ręcznie
+	Back to Template Value	Przywróć wartość z szablonu
+	Changed by hand: {count}	Zmienione ręcznie: {count}
+	Update From Template	Aktualizuj z szablonu
+	Hand-changed values kept: {count}	Zachowane wartości zmienione ręcznie: {count}
+	Reset to Template Value	Przywróć do wartości z szablonu
+	Apply New Version	Zastosuj nową wersję
+	Track Plane	Śledzenie płaszczyzny
+	Track plane backward and apply	Śledź płaszczyznę wstecz i zastosuj
+	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
+	Tracking {done}/{total}	Śledzenie {done}/{total}
+	Plane applied	Płaszczyzna zastosowana
+	External source: {summary}	Źródło zewnętrzne: {summary}
+	{provider}, revision {revision}, {file}	{provider}, wersja {revision}, {file}
+	{provider}, revision {revision}	{provider}, wersja {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Słowo po słowie
+	Pop	Wyskoczenie
+	No reveal	Bez odsłaniania
+	Yellow badge	Żółta plakietka
+	White bubble	Biały dymek
+	Outlined text	Tekst z obrysem
+	In the center	Na środku
+	Near the top	Przy górze
+	Near the bottom	Przy dole
+	Reveals and Stickers	Odsłony i naklejki
+	Start on the beat	Zacznij w rytm
+	Reveal Texts	Odsłoń teksty
+	Sticker text, e.g. NEW!	Tekst naklejki, np. NOWOŚĆ!
+	Add Sticker	Dodaj naklejkę
+	{count} texts revealed	Odsłonięte teksty: {count}
+	Quick Clip Reveal	Odsłona szybkiego klipu
+	Quick Clip Sticker	Naklejka szybkiego klipu
+	Render previews automatically when idle	Automatycznie renderuj podglądy podczas bezczynności
+	Idle time before automatic rendering	Czas bezczynności przed automatycznym renderowaniem
+	Disk limit for automatic previews	Limit dysku dla automatycznych podglądów
+	live data	dane na żywo
+	Data Source…	Źródło danych…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Wypełnij właściwości wybranej pozycji graficznej z pliku CSV lub JSON
+	Data row	Wiersz danych
+	Data files (*.csv *.json)	Pliki danych (*.csv *.json)
+	Data Source	Źródło danych
+	A change of the file also changes the picture on air	Zmiana pliku zmienia też obraz na antenie
+	Data file	Plik danych
+	Only a graphic made from a template can take data.	Dane może przyjmować tylko grafika utworzona z szablonu.
+	Bind Graphic Data	Powiąż dane z grafiką
+	Read Graphic Data	Odczytaj dane grafiki
+	Review Notes	Uwagi z przeglądu
+	Add Review Note	Dodaj uwagę z przeglądu
+	List Review Notes	Wyświetl uwagi z przeglądu
+	Remove Review Note	Usuń uwagę z przeglądu
+	Write a note for this range…	Napisz uwagę do tego zakresu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Brak uwag z przeglądu. Uwaga dotyczy zakresu od punktu wejścia do wyjścia albo klatki przy głowicy odtwarzania.
+	Review notes are not saved with the project.	Uwagi z przeglądu nie są zapisywane z projektem.
+	{note} (changed since the note was made)	{note} (zmienione od czasu dodania uwagi)

@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..i18n import N_, fmt, tr
 from ..timecode import format_timecode, frame_ticks
@@ -127,10 +128,10 @@ class MarkerList(QWidget):
             p.drawText(self.rect().adjusted(6, 4, -6, -4), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop | Qt.TextFlag.TextWordWrap, self.empty)
             return
         name_font = QFont(self.font())
-        name_font.setPixelSize(12)
+        name_font.setPixelSize(scale.font_px(12))
         mono = QFont("monospace")
         mono.setStyleHint(QFont.StyleHint.Monospace)
-        mono.setPixelSize(11)
+        mono.setPixelSize(scale.font_px(11))
         for i, m in enumerate(self.markers):
             r = self.row_rect(i)
             if i == self._hover:
@@ -285,7 +286,7 @@ class MetadataPanel(QWidget):
         self.header = QLabel(self)
         self.header.setObjectName("metadata.header")
         f = self.header.font()
-        f.setPixelSize(14)
+        f.setPixelSize(scale.font_px(14))
         f.setBold(True)
         self.header.setFont(f)
         self.empty = QLabel(tr("Select a clip to view its metadata."), self)

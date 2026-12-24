@@ -47,7 +47,9 @@ use crate::effects::FxCtx;
 use crate::image::Image;
 use crate::{RenderOptions, SourceProvider};
 
-pub use temporal::{FaceFinder, StabilizerPath, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path};
+pub use temporal::{
+    FaceFinder, StabilizerPath, analysis_progress, clear_stabilizer_cache, face_finder_installed, set_analysis_cache_dir, set_face_finder, stabilizer_path,
+};
 
 /// What an effect may know about the clip beyond its own pixels.
 pub trait FxEnv: Sync {
@@ -214,7 +216,7 @@ impl FxEnv for ItemEnv<'_> {
             match &self.project.item(id)?.kind {
                 cfa4_project::ItemKind::Media(m) => {
                     let ident = m.identity?;
-                    for v in [ident.size, ident.fingerprint, m.proxy.is_some() as u64] {
+                    for v in [ident.size, ident.fingerprint, m.current_proxy().is_some() as u64] {
                         h = mix(h, v);
                     }
                     // frame-rate and other overrides change which frames the analysis sees

@@ -34,15 +34,56 @@ Sharing Policy allows shared code to members only). The standard lists patents f
   reference output.
 - Stage 3c: frequency-domain noise shaping (7.11): `DecodeFdShapingSideBits()`, LSF dequantization from tables
   B.34 to B.46, LPC spectral envelope (weighting, pre-rotation, 512-point transform, 4-fold interpolation) and the
-  sub-band inverse shaping with table B.47. **The LSF-to-LPC conversion is `Unsupported`**: the standard defers to
-  3GPP TS 26.445 clause 5.1.9 (not part of its text) and does not give the LSF frequency scale. Assumed: the LPC
-  polynomial sign convention, magnitude (not squared) for `rawLpcGain`, linear interpolation phase, band scaling
-  by the band mean; see `fdns.rs`.
+  sub-band inverse shaping with table B.47. The LSF-to-LPC conversion
+  follows 3GPP TS 26.445 clause 5.1.9.7 (formulas (59) to (62), the text the standard points to; the file is in
+  the project's source folder, not committed): LSF in Hz on the `[0, 24000]` scale (the encoder's rate is fixed to
+  48 kHz, 7.11 encoder description; table B.46 spans 816 to 22046), `q = cos(pi f / 24000)`, `F1` from the even and
+  `F2` from the odd (0-based) LSPs. The 3GPP text misprints `a_(16-i)` (51) and `i = 8..16` (62); the consistent
+  G.729 style forms `a_(17-i)` of the degree 17 polynomials `A(z) +- z^-17 A(1/z)` are used. Tested by placing
+  the LSP roots (`A(w) +- e^{-j17w} A(-w) = 0` at every LSF) and by a LSF to LPC to LSF round trip with the
+  text's root search (100 grid points, 4 halvings; test only). No LSF stabilisation or ordering check is applied (the
+  standard has none). Assumed: the LPC polynomial is `A(z) = sum lpc[i] z^-i` with `lpc[0] = 1` (the 3GPP
+  convention; formula (24) is the same filter in predictor form), magnitude (not squared) for `rawLpcGain`, linear
+  interpolation phase, band scaling by the band mean; see `fdns.rs`.
 - Stage 4a: dual-channel stereo (7.5): `DecodeStereoSideBits()`, `availableBits`, channel byte split
   (formulas (5) to (7)), M/S upmixing (8), (9) and inverse ILD (10), read as `16 / IldQIdx - 1` (the printed
   precedence is ambiguous; `IldQIdx == 0` is rejected). MCR (`useMcr == 1`, up to 32 kbit/s) only parses its
   indices; its upmixing is `Unsupported` (it defers to `couple_channel_element()` and tables B.154, B.155 of
   GB/T 33475.3-2018). The caller supplies `useMcr` (bit rate rule of 7.5.2) and `bitsPerFrame` / `bitsUsed`.
+
+- Stage 4b: multi-channel (7.6): `DecodeMcSideBits()` (table 21), `McBitsAllocation()` (silent channels 8 bytes, LFE
+  10/15/20 bytes by `cpeRate`, 8 safe bytes per channel, formula (11) `availableBytes * chBitRatios / 64`, a second
+  pass for the leftover and the rest to the largest channel) and the upmixing (M/S as in 7.5, then the inverse
+  ILD with table B.24; the text calls it B.26; it has 30 entries, `mcIld` 30 and 31 are rejected). Assumptions:
+  `channelPairIndex` -> `(ch1, ch2)` is not given in 7.6 (the row-major upper-triangle enumeration that formulas (14) and (15) of 7.7.3.3 give for HOA is assumed here too); the reading of steps
+  c) and d); `channelBytes` includes the safe bytes. Step e) (the upper limit per channel and the
+  redistribution) is not specified: the limit is a caller parameter and exceeding it is `Unsupported`. Formula
+  (11) is in the 009.1 text only (the GY/T 363 copy prints it as an image).
+
+- Stage 4c: bandwidth extension (7.9): `DecodeBweSideBits()` (table 27), the configuration tables 28 to 43 (mono,
+  stereo, multi-channel, HOA; self-consistency tested: `tT_SFB` against the SFB and tile edges), spectrum
+  replication, whitening off / medium, envelope adjustment (formulas (19) to (23), gain `sqrt(targetEner /
+  currEner)`) and the enabling conditions (7.9.3.5). Assumptions: formula (23) read as
+  `2^(sfbEnvQIdx / 4.24966 - 4.0)` (the text layer prints the `-4.0` after the fraction); formula (18) applied
+  literally (an RMS over `[i - AvgSize, i + AvgSize]`) with `AvgSize` a caller parameter because the standard does
+  not give it; the mono rows "44, 56 / 64, 72 / 80, 96" read as `(32, 56] / (56, 72] / (72, 96]`; the merged HOA
+  cells read as four groups, unlisted HOA rates are `Unsupported`. **High whitening is `Unsupported`** (random
+  noise "of a certain amplitude", neither the amplitude nor the generator is given). The frequency area of the
+  band above the last SFB and the interaction with `FRAME_LEN` short blocks are not specified.
+
+- Stage 5: HOA (7.7, 7.13): `DecodeHoaSideBits()` (table 22) for the group layouts of tables 23 to 25,
+  `HoaSplitBytesGroup()` (formulas (12), (13): integer division, the remainder is reported, the text has no rule),
+  `Avs3HoaInverseDMX()` for full-band M/S (`chIdx` = row-major index in the strict upper triangle, (14), (15);
+  (16), (17) = the M/S upmix of 7.5) with the inverse ILD (B.24) on every channel of the group (assumed:
+  `groupILD` has one entry per channel), the real spherical harmonics of table 47 (tested to be orthonormal over
+  the sphere, polar angle `theta`, azimuth `phi`) and the synthesis of formula (32) plus the residual (assumed:
+  one residual channel per coefficient row, rows in table order). **`Unsupported` / not done**: sub-band M/S
+  with a mixed `sfbMask` (the 22 sub-band edges are not given; an all-ones mask is accepted as full band);
+  turning `basisIdx` into virtual speaker coefficients: table B.48 lists two indices per speaker, the text calls
+  them (horizontal, pitch) but table 47 uses `theta` (angle of `cos theta`, i.e. polar) and `phi` (azimuth) and the
+  second B.48 values (768 to 128 of 1024) read as an elevation, so the angle mapping cannot be settled; tables
+  B.48 and B.49 and formulas (26) to (31) are therefore not embedded and the caller supplies the matrix `A`;
+  the sample layout and order of the HOA output channels, `HoaPostSynthesisFilter()` details beyond (32).
 
 ## Comparison with T/UWA 009.1-2022 Part 1 (the same standard)
 
@@ -59,12 +100,7 @@ Checked against `TUWA-009.1-2022-Part1.txt` (a text-layer extraction; neither te
 
 ## Not implemented (each returns `Error::Unsupported` or is simply absent)
 
-- Multi-channel bit allocation and upmixing (7.6): the steps b) to e) of the allocation (formula (11), the
-  redistribution of the remainder, the per-channel upper limit) are not specific enough, the mapping of
-  `channelPairIndex` to a channel pair is not given and the ILD codebook is cited as B.26 although the annex
-  has it as B.24; nothing of 7.6 is implemented.
-- HOA bit allocation and upmixing (7.7), bandwidth extension (7.9), HOA spatial decoding (7.13), objects and
-  rendering: not started.
+- Objects and rendering, metadata decoding (chapter 9): not started.
 - Metadata decoding (chapter 9), the per-frame side information before `DecodeQcBits()`, spectrum inverse
   grouping, two-group noise filling, the low-complexity configuration (`nn_type == 1`: only its side information
   parses), the weights of annex E.6 (encoder side, not needed), stereo / multi-channel / HOA upmixing, bandwidth extension, TNS, frequency-domain noise shaping, IMDCT,

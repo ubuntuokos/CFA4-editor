@@ -76,3 +76,14 @@ fn agent_cannot_download_or_accept_license() {
     let err = s.execute("creative.model.acceptLicense", json!({})).unwrap_err();
     assert!(matches!(err, EngineError::HumanOnlyRefused(_)), "{err}");
 }
+
+#[test]
+fn the_built_in_graphics_guide_is_text_and_not_available_until_released() {
+    let mut s = session();
+    s.execute("creative.project.create", json!({"id": "p1", "title": "Pilot", "goal": "short"})).unwrap();
+    let r = s.execute("creative.skill.import", json!({"builtin": "graphics-scene"})).unwrap();
+    let row = &r["skills"][0];
+    assert_eq!((row["id"].as_str(), row["origin"].as_str(), row["blocked"].as_bool()), (Some("graphics-scene"), Some("BUILTIN"), Some(true)), "{r}");
+    assert!(row["steps"].as_array().is_some_and(|v| v.iter().any(|x| x.as_str().is_some_and(|x| x.contains("graphics.frameSheet")))), "{r}");
+    assert!(s.execute("creative.skill.import", json!({"builtin": "nope"})).is_err());
+}

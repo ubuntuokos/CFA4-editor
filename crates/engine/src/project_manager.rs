@@ -175,7 +175,7 @@ pub fn run(s: &mut Session, p: &Value) -> Result<Value> {
             (unique_path(&dest_dir, &stem, "", &ext, &taken).to_string_lossy().into_owned(), None)
         };
         taken.push(out.clone());
-        let proxy = match (&m.proxy, include_proxies) {
+        let proxy = match (m.current_proxy(), include_proxies) {
             (Some(MediaRef::File { path: pp }), true) => match s.media.follow(pp) {
                 Ok(resolved_proxy) if s.services.file_size(&resolved_proxy).is_ok() => {
                     let pf = Path::new(&resolved_proxy);
@@ -340,6 +340,7 @@ fn execute(
                 (Some((_, to)), None) => Some(MediaRef::File { path: to.clone() }),
                 _ => None,
             };
+            mm.proxy_source = if mm.proxy.is_some() { identity } else { None };
         }
     }
     if let Some((from, to)) = previews {

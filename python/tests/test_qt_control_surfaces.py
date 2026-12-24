@@ -80,7 +80,7 @@ class StubEngine:
         self.devices = devices
         self.monitor_error = monitor_error
         self.learn_error = learn_error
-        self.event = Notifications()
+        self.engine_event = Notifications()
         self.sent: list[tuple[str, dict[str, Any]]] = []
         self.values: dict[str, Any] = {"controlSurfaces": {"enabled": True, "devices": []}}
 
@@ -175,17 +175,17 @@ def test_midi_monitor_shows_messages_until_stopped(app: Any) -> None:
     log = find(d, QtWidgets.QPlainTextEdit, "settings.controlSurfaces.monitor.log")
     assert toggle.text() == "Start Monitor" and not monitor_calls(engine)
     # messages before Start are not shown
-    engine.event.emit({"event": "surfaceMonitor", "messages": [{"device": "midi:x", "at": 0, "raw": "B0 01 02", "decoded": "Ch 1 CC 1 = 2"}]})
+    engine.engine_event.emit({"event": "surfaceMonitor", "messages": [{"device": "midi:x", "at": 0, "raw": "B0 01 02", "decoded": "Ch 1 CC 1 = 2"}]})
     assert log.toPlainText() == ""
     toggle.click()
     assert monitor_calls(engine) == [True]
     assert toggle.isChecked() and toggle.text() == "Stop Monitor"
-    engine.event.emit({"event": "surfaceMonitor", "dropped": 0, "messages": [
+    engine.engine_event.emit({"event": "surfaceMonitor", "dropped": 0, "messages": [
         {"device": "midi:nanoKONTROL2:nanoKONTROL2 _ CTRL", "at": 1_500_000_000, "raw": "B0 10 40", "decoded": "Ch 1 CC 16 = 64"},
         {"device": "midi:Other:Port", "at": 1_600_000_000, "raw": "90 3C 64", "decoded": "Ch 1 Note On 60 vel 100"},
     ]})
-    engine.event.emit({"event": "surfaceMonitor", "messages": [], "dropped": 7})
-    engine.event.emit({"event": "projectChanged", "revision": 3})
+    engine.engine_event.emit({"event": "surfaceMonitor", "messages": [], "dropped": 7})
+    engine.engine_event.emit({"event": "projectChanged", "revision": 3})
     lines = log.toPlainText().splitlines()
     assert len(lines) == 3
     assert "nanoKONTROL2" in lines[0] and "B0 10 40" in lines[0] and "Ch 1 CC 16 = 64" in lines[0] and "1.500" in lines[0]
@@ -250,10 +250,10 @@ def test_learn_assigns_a_button_and_ok_saves_it(app: Any) -> None:
     learn = find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn")
     assert learn.isChecked() and learn.text() == "Cancel Learn"
     # another device's press, or a capture that is not confirmed, assigns nothing
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": "midi:Other:Port",
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": "midi:Other:Port",
                        "captured": {"device": "midi:Other:Port", "control": CC41, "mode": "cc"}})
     assert d.learning and rows(d, "control") == []
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": CC41, "mode": "cc", "label": "Ch 1 CC 41"}})
     assert d.learning and rows(d, "control") == []
     assert "Type: cc" in find(d, QtWidgets.QLabel, "settings.controlSurfaces.assign.status").text()
@@ -267,13 +267,13 @@ def test_learn_assigns_a_button_and_ok_saves_it(app: Any) -> None:
     command.setCurrentIndex(command.findData("edit.undo"))
     command.activated.emit(command.currentIndex())
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": CC41, "mode": "cc"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.confirm").click()
     assert rows(d, "command") == ["Undo"]
     note = {"midi": {"channel": 9, "kind": "note", "number": 36}}
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": note, "mode": "note"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.confirm").click()
     assert rows(d, "control") == ["Ch 1 CC 41", "Ch 10 Note 36"]
@@ -298,13 +298,13 @@ def test_learn_cancel_errors_and_close(app: Any) -> None:
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()  # Cancel Learn
     assert [m for m, _p in engine.sent if m.startswith("surface.learn")] == ["surface.learn", "surface.learn", "surface.learnCancel"]
     # a press after cancelling assigns nothing
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": CC41, "mode": "cc"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.reject").click()
     assert rows(d, "control") == []
     # the sequencer going away ends Learn with its reason
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
-    engine.event.emit({"event": "surfaceError", "code": "alsa_unavailable", "error": "MIDI: the sequencer stopped"})
+    engine.engine_event.emit({"event": "surfaceError", "code": "alsa_unavailable", "error": "MIDI: the sequencer stopped"})
     assert not d.learning and "sequencer stopped" in find(d, QtWidgets.QLabel, "settings.controlSurfaces.assign.status").text()
     # closing while Learn waits cancels it
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
@@ -321,7 +321,7 @@ def test_shuttlepro_buttons_are_learned_too(app: Any) -> None:
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
     assert [p for m, p in engine.sent if m == "surface.learn"][-1]["device"] == SHUTTLE
     button = {"hid": {"name": "button3", "usagePage": 0, "usage": 0}}
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": SHUTTLE,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": SHUTTLE,
                        "captured": {"device": SHUTTLE, "control": button, "mode": "button", "label": "button3"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.confirm").click()
     assert rows(d, "control") == ["Button 3"]
@@ -338,7 +338,7 @@ def test_a_fader_is_learned_onto_a_mixer_strip(app: Any) -> None:
     command.activated.emit(command.currentIndex())
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
     fader = {"midi": {"channel": 0, "kind": "cc", "number": 0}}
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": fader, "mode": "cc"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.confirm").click()
     assert rows(d, "control") == ["Ch 1 CC 0"] and rows(d, "command") == ["A2 Volume (fader)"]
@@ -361,7 +361,7 @@ def test_an_encoder_is_learned_with_its_encoding(app: Any) -> None:
     command.activated.emit(command.currentIndex())
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.learn").click()
     knob = {"midi": {"channel": 0, "kind": "cc", "number": 16}}
-    engine.event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
+    engine.engine_event.emit({"event": "surfaceLearn", "state": "pending", "device": NANO,
                        "captured": {"device": NANO, "control": knob, "mode": "relative", "encoding": "twos-complement"}})
     find(d, QtWidgets.QPushButton, "settings.controlSurfaces.assign.confirm").click()
     find(d, QtWidgets.QPushButton, "settings.ok").click()

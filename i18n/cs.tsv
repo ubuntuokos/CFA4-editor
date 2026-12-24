@@ -6661,6 +6661,7 @@ export.summary	Low	nízká
 	{count} variants made	Vytvořeno variant: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Vyplňte alespoň jeden řádek: háček, výzvu k akci, vypravěče, jazyk nebo poměr stran
 	Quick Clip Variants	Varianty rychlého klipu
+	UI Font Size	Velikost písma rozhraní
 	Not recommended on this machine.	Na tomto počítači se nedoporučuje.
 	Preparation needed.	Je nutná příprava.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je zaveden, ale kopírování mezi kartami není ověřeno: spusťte test kopírování z návodu.
@@ -6695,3 +6696,67 @@ export.summary	Low	nízká
 	Shot Reference…	Odkaz na záběr…
 	Shot Reference	Odkaz na záběr
 	Shot UUID (empty removes the reference):	UUID záběru (prázdné pole odkaz odstraní):
+	Insert the selected words at the playhead	Vložit vybraná slova na pozici přehrávací hlavy
+	Overwrite with the selected words at the playhead	Přepsat vybranými slovy na pozici přehrávací hlavy
+	Show Source Transcript (Shift+Z)	Zobrazit přepis zdroje (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podklip se vkládá celý. Chcete-li vybírat slova, otevřete hlavní klip.
+	Transcribe clip	Přepsat klip
+	Open a clip in the Source monitor to see its transcript.	Otevřete klip ve zdrojovém monitoru, abyste viděli jeho přepis.
+	Copy Keyframes	Kopírovat klíčové snímky
+	Paste Keyframes	Vložit klíčové snímky
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importováno: {imported}, přeskočeno: {skipped} (už existují), odmítnuto: {failed}
+	Changed by hand	Změněno ručně
+	Back to Template Value	Zpět na hodnotu ze šablony
+	Changed by hand: {count}	Změněno ručně: {count}
+	Update From Template	Aktualizovat ze šablony
+	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
+	Reset to Template Value	Obnovit hodnotu ze šablony
+	Apply New Version	Použít novou verzi
+	Track Plane	Sledování roviny
+	Track plane backward and apply	Sledovat rovinu zpět a použít
+	Track plane forward and apply	Sledovat rovinu vpřed a použít
+	Tracking {done}/{total}	Sledování {done}/{total}
+	Plane applied	Rovina použita
+	External source: {summary}	Externí zdroj: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revize {revision}, {file}
+	{provider}, revision {revision}	{provider}, revize {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Slovo po slově
+	Pop	Vyskočení
+	No reveal	Bez odhalení
+	Yellow badge	Žlutý štítek
+	White bubble	Bílá bublina
+	Outlined text	Obrysový text
+	In the center	Uprostřed
+	Near the top	U horního okraje
+	Near the bottom	U dolního okraje
+	Reveals and Stickers	Odhalení a nálepky
+	Start on the beat	Začít do rytmu
+	Reveal Texts	Odhalit texty
+	Sticker text, e.g. NEW!	Text nálepky, např. NOVÉ!
+	Add Sticker	Přidat nálepku
+	{count} texts revealed	Odhaleno textů: {count}
+	Quick Clip Reveal	Odhalení rychlého klipu
+	Quick Clip Sticker	Nálepka rychlého klipu
+	Render previews automatically when idle	Automaticky renderovat náhledy při nečinnosti
+	Idle time before automatic rendering	Doba nečinnosti před automatickým renderováním
+	Disk limit for automatic previews	Limit disku pro automatické náhledy
+	live data	živá data
+	Data Source…	Zdroj dat…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Vyplnit vlastnosti vybrané grafické položky ze souboru CSV nebo JSON
+	Data row	Řádek dat
+	Data files (*.csv *.json)	Datové soubory (*.csv *.json)
+	Data Source	Zdroj dat
+	A change of the file also changes the picture on air	Změna souboru změní i obraz ve vysílání
+	Data file	Datový soubor
+	Only a graphic made from a template can take data.	Data může přijímat jen grafika vytvořená ze šablony.
+	Bind Graphic Data	Připojit data ke grafice
+	Read Graphic Data	Načíst data grafiky
+	Review Notes	Poznámky ke kontrole
+	Add Review Note	Přidat poznámku ke kontrole
+	List Review Notes	Vypsat poznámky ke kontrole
+	Remove Review Note	Odebrat poznámku ke kontrole
+	Write a note for this range…	Napište poznámku k tomuto rozsahu…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Žádné poznámky ke kontrole. Poznámka patří k rozsahu mezi vstupním a výstupním bodem, nebo ke snímku u přehrávací hlavy.
+	Review notes are not saved with the project.	Poznámky ke kontrole se neukládají s projektem.
+	{note} (changed since the note was made)	{note} (změněno od vytvoření poznámky)

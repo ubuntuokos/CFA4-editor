@@ -6664,6 +6664,7 @@ export.summary	Low	žema
 	{count} variants made	Sukurta variantų: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Užpildykite bent vieną eilutę: kabliuką, raginimą veikti, pasakotoją, kalbą arba kraštinių santykį
 	Quick Clip Variants	Greitojo klipo variantai
+	UI Font Size	Sąsajos šrifto dydis
 	Not recommended on this machine.	Šiame kompiuteryje nerekomenduojama.
 	Preparation needed.	Reikia pasiruošti.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modulis įkeltas, bet kopijavimas tarp plokščių nepatikrintas: paleiskite vadovo kopijavimo testą.
@@ -6698,3 +6699,67 @@ export.summary	Low	žema
 	Shot Reference…	Kadro nuoroda…
 	Shot Reference	Kadro nuoroda
 	Shot UUID (empty removes the reference):	Kadro UUID (tuščias laukas pašalina nuorodą):
+	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
+	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
+	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Poklipis įterpiamas visas. Norėdami rinktis žodžius, atverkite pagrindinį klipą.
+	Transcribe clip	Transkribuoti klipą
+	Open a clip in the Source monitor to see its transcript.	Atverkite klipą šaltinio monitoriuje, kad matytumėte jo transkripciją.
+	Copy Keyframes	Kopijuoti pagrindinius kadrus
+	Paste Keyframes	Įklijuoti pagrindinius kadrus
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importuota: {imported}, praleista: {skipped} (jau yra), atmesta: {failed}
+	Changed by hand	Pakeista rankiniu būdu
+	Back to Template Value	Grįžti prie šablono reikšmės
+	Changed by hand: {count}	Pakeista rankiniu būdu: {count}
+	Update From Template	Atnaujinti iš šablono
+	Hand-changed values kept: {count}	Išsaugotos rankiniu būdu pakeistos reikšmės: {count}
+	Reset to Template Value	Atkurti šablono reikšmę
+	Apply New Version	Taikyti naują versiją
+	Track Plane	Sekti plokštumą
+	Track plane backward and apply	Sekti plokštumą atgal ir pritaikyti
+	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
+	Tracking {done}/{total}	Sekama {done}/{total}
+	Plane applied	Plokštuma pritaikyta
+	External source: {summary}	Išorinis šaltinis: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
+	{provider}, revision {revision}	{provider}, versija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Žodis po žodžio
+	Pop	Iššokimas
+	No reveal	Be atskleidimo
+	Yellow badge	Geltonas ženklelis
+	White bubble	Baltas debesėlis
+	Outlined text	Kontūrinis tekstas
+	In the center	Centre
+	Near the top	Arčiau viršaus
+	Near the bottom	Arčiau apačios
+	Reveals and Stickers	Atskleidimai ir lipdukai
+	Start on the beat	Pradėti ritmu
+	Reveal Texts	Atskleisti tekstus
+	Sticker text, e.g. NEW!	Lipduko tekstas, pvz., NAUJA!
+	Add Sticker	Pridėti lipduką
+	{count} texts revealed	Atskleista tekstų: {count}
+	Quick Clip Reveal	Greitojo klipo atskleidimas
+	Quick Clip Sticker	Greitojo klipo lipdukas
+	Render previews automatically when idle	Automatiškai atvaizduoti peržiūras neveikos metu
+	Idle time before automatic rendering	Neveikos laikas prieš automatinį atvaizdavimą
+	Disk limit for automatic previews	Automatinių peržiūrų disko riba
+	live data	tiesioginiai duomenys
+	Data Source…	Duomenų šaltinis…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Užpildyti pažymėtos grafikos žymos savybes iš CSV arba JSON failo
+	Data row	Duomenų eilutė
+	Data files (*.csv *.json)	Duomenų failai (*.csv *.json)
+	Data Source	Duomenų šaltinis
+	A change of the file also changes the picture on air	Failo pakeitimas pakeičia ir eteryje rodomą vaizdą
+	Data file	Duomenų failas
+	Only a graphic made from a template can take data.	Duomenis gali priimti tik iš šablono sukurta grafika.
+	Bind Graphic Data	Susieti duomenis su grafika
+	Read Graphic Data	Skaityti grafikos duomenis
+	Review Notes	Peržiūros pastabos
+	Add Review Note	Pridėti peržiūros pastabą
+	List Review Notes	Išvardyti peržiūros pastabas
+	Remove Review Note	Pašalinti peržiūros pastabą
+	Write a note for this range…	Parašykite pastabą šiam intervalui…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
+	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
+	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)

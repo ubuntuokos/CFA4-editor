@@ -919,6 +919,7 @@ fn import_source(
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: Some(identity),
             }),
             bin,
@@ -1387,6 +1388,7 @@ fn build() -> Vec<CommandSpec> {
             s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             if s.path.take().is_some() {
@@ -1403,6 +1405,7 @@ fn build() -> Vec<CommandSpec> {
             s.project = std::sync::Arc::new(p);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             s.state.active_sequence = Some(seq);
@@ -3956,6 +3959,24 @@ fn build() -> Vec<CommandSpec> {
             crate::keyframe_move::move_many
         ),
         cmd!(
+            "effects.copyKeyframes",
+            "Copy Keyframes",
+            [],
+            None,
+            r#"{"keyframes":[{"clip":id,"effect":index,"param":str,"mask":n?,"time":mediaTicks}]}"#,
+            has_seq,
+            crate::keyframe_clip::copy
+        ),
+        cmd!(
+            "effects.pasteKeyframes",
+            "Paste Keyframes",
+            [],
+            None,
+            r#"{"clips":[id]?,"time":ticks?,"effect":index?,"param":str?}"#,
+            has_seq,
+            crate::keyframe_clip::paste
+        ),
+        cmd!(
             "effects.setInterpolation",
             "Keyframe Interpolation",
             [],
@@ -4182,14 +4203,17 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
     v.extend(crate::plan::commands());
+    v.extend(crate::tacks::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
+    v.extend(crate::graphic_merge::commands());
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
+    v.extend(crate::graphic_frames::commands());
     v.extend(crate::shortcuts::commands());
     v.extend(crate::relink::commands());
     v.extend(crate::kdm::commands());
@@ -4218,6 +4242,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::track_apply::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
+    v.extend(crate::stabilizer_analyze::commands());
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
     v.extend(crate::route_cmd::commands());
@@ -5921,6 +5946,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
     s.project = std::sync::Arc::new(proj);
     s.history = Default::default();
     s.voiceover.abandon();
+    s.tacks = Default::default();
     s.history.limit = 200;
     s.state = crate::Session::default().state;
     s.state.active_sequence = first;

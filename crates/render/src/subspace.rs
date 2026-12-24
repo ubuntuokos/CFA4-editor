@@ -72,7 +72,7 @@ fn smooth_1d(v: &[f64], kernel: &[f64]) -> Vec<f64> {
 
 /// Eigenvalues (descending) and eigenvectors (rows) of the symmetric `n × n` matrix `a`
 /// (cyclic Jacobi rotations).
-fn eigen_sym(mut a: Vec<f64>, n: usize) -> (Vec<f64>, Vec<Vec<f64>>) {
+pub(crate) fn eigen_sym(mut a: Vec<f64>, n: usize) -> (Vec<f64>, Vec<Vec<f64>>) {
     let mut v = vec![0.0; n * n];
     for i in 0..n {
         v[i * n + i] = 1.0;

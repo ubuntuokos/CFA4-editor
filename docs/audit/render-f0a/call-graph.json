@@ -703,6 +703,16 @@
   },
   {
    "crate": "cfa4-engine",
+   "fn": "cmd_export",
+   "module": "surface_edit.rs"
+  },
+  {
+   "crate": "cfa4-engine",
+   "fn": "export",
+   "module": "surface_edit.rs"
+  },
+  {
+   "crate": "cfa4-engine",
    "fn": "mix_cues",
    "module": "voiceover.rs"
   },
@@ -1625,6 +1635,20 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-ffmpeg",
+   "kind": "struct",
+   "module": "vvenc.rs",
+   "name": "Hdr"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-frame",
+   "kind": "enum",
+   "module": "side.rs",
+   "name": "DynamicHdr"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "lut.rs",
@@ -1993,6 +2017,13 @@
    "kind": "struct",
    "module": "dcpomatic_export.rs",
    "name": "QueueDcpomatic"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "export_queue_store.rs",
+   "name": "QueueStore"
   },
   {
    "class": "job",
@@ -3538,6 +3569,27 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ingest.rs",
+   "name": "IngestHub"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ingest.rs",
+   "name": "Recording"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "keyframe_clip.rs",
+   "name": "CopiedKeyframe"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "EditorState"
   },
@@ -3622,6 +3674,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "live_data.rs",
+   "name": "CueData"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "live_data.rs",
+   "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ltc_read.rs",
    "name": "LtcFound"
   },
@@ -3701,6 +3767,13 @@
    "kind": "struct",
    "module": "media_pool.rs",
    "name": "PoolProvider"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "media_watch.rs",
+   "name": "GrowingFiles"
   },
   {
    "class": "other",
@@ -4328,6 +4401,27 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_builtin.rs",
+   "name": "Profile"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_edit.rs",
+   "name": "Editor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "enum",
+   "module": "surface_edit.rs",
+   "name": "Fault"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "surface_feedback.rs",
    "name": "LedOutput"
@@ -4426,6 +4520,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "tacks.rs",
+   "name": "TackBook"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "task_host.rs",
    "name": "Admission"
@@ -4443,6 +4544,13 @@
    "kind": "struct",
    "module": "timecode_sync.rs",
    "name": "SyncRuntime"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "timeline_adapter.rs",
+   "name": "SessionTimelineAdapter"
   },
   {
    "class": "other",
@@ -5441,6 +5549,13 @@
   {
    "class": "other",
    "crate": "cfa4-gpu",
+   "kind": "enum",
+   "module": "compressed.rs",
+   "name": "UploadError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
    "kind": "type",
    "module": "export_renderer.rs",
    "name": "AdapterSelector"
@@ -6276,7 +6391,21 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic_design.rs",
+   "name": "DataBinding"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
    "name": "GraphicMeta"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
+   "name": "LayerBaseline"
   },
   {
    "class": "other",
@@ -7051,6 +7180,34 @@
   {
    "class": "other",
    "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "flash.rs",
+   "name": "AreaMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "AreaTracker"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "Cell"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "flash.rs",
+   "name": "FlashKind"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
    "kind": "struct",
    "module": "flash.rs",
    "name": "FlashRun"
@@ -7061,6 +7218,20 @@
    "kind": "struct",
    "module": "flash.rs",
    "name": "FlashTracker"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "PatternRun"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "flash.rs",
+   "name": "PatternTracker"
   },
   {
    "class": "other",
@@ -7354,6 +7525,13 @@
    "crate": "cfa4-qc",
    "kind": "struct",
    "module": "run.rs",
+   "name": "CaptionInput"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "run.rs",
    "name": "Checked"
   },
   {
@@ -7488,6 +7666,27 @@
    "kind": "struct",
    "module": "effects.rs",
    "name": "FxCtx"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "epipolar.rs",
+   "name": "Camera"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "epipolar.rs",
+   "name": "PoseError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "epipolar.rs",
+   "name": "RelativePose"
   },
   {
    "class": "other",
@@ -8431,6 +8630,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "auto_previews.rs",
+   "name": "AutoPreviews"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "clip_ops.rs",
    "name": "SourceView"
   },
@@ -8524,6 +8730,13 @@
    "kind": "struct",
    "module": "task_host.rs",
    "name": "Preview"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "timeline_adapter.rs",
+   "name": "ArtifactSource"
   },
   {
    "class": "render",
@@ -9406,6 +9619,11 @@
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",
+   "item": "graphic_manual_of",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_graphics.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -9645,6 +9863,11 @@
    "to": "cfa4-engine"
   },
   {
+   "from": "cfa4-cli/serve_surface.rs",
+   "item": "surface_builtin",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/serve_tcsync.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -9871,6 +10094,16 @@
   },
   {
    "from": "cfa4-engine/atrac_convert.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
+   "item": "preview",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/auto_previews.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
   },
@@ -11030,6 +11263,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/export_queue_store.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_queue_store.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/export_tools.rs",
    "item": "BitrateMode",
    "to": "cfa4-export"
@@ -11410,6 +11653,121 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/graphic_describe.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "cancel",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "pending",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "ItemKind",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "picture",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "RenderOptions",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "graphic_clip",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "output_size",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "render_sequence",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/graphic_frames.rs",
+   "item": "format_timecode_frames",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "resolve_auto_points",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_merge.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"
@@ -11600,6 +11958,11 @@
    "to": "cfa4-export"
   },
   {
+   "from": "cfa4-engine/ingest.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/interchange.rs",
    "item": "ItemId",
    "to": "cfa4-project"
@@ -11681,6 +12044,21 @@
   },
   {
    "from": "cfa4-engine/keyboard.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
+   "item": "find_effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/keyframe_clip.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -11831,6 +12209,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "MediaIdentity",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "ProjectView",
    "to": "cfa4-project"
   },
@@ -11936,6 +12319,31 @@
   },
   {
    "from": "cfa4-engine/live.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/live_data.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -12177,6 +12585,11 @@
   {
    "from": "cfa4-engine/media_pool.rs",
    "item": "sequence",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/media_pool.rs",
+   "item": "validate_audio_buffer_shape",
    "to": "cfa4-media"
   },
   {
@@ -13021,6 +13434,11 @@
   },
   {
    "from": "cfa4-engine/qc.rs",
+   "item": "captions",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
    "item": "catalog",
    "to": "cfa4-qc"
   },
@@ -13042,6 +13460,11 @@
   {
    "from": "cfa4-engine/qc.rs",
    "item": "report",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
+   "item": "run",
    "to": "cfa4-qc"
   },
   {
@@ -13172,6 +13595,26 @@
   {
    "from": "cfa4-engine/quick_clip_reframe.rs",
    "item": "TimeRange",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "essential",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_reveal.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -14040,6 +14483,31 @@
    "to": "cfa4-render"
   },
   {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "cancel",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "RenderOptions",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "render_sequence",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/stabilizer_analyze.rs",
+   "item": "vfx",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-engine/studio.rs",
    "item": "Affine",
    "to": "cfa4-geom"
@@ -14120,8 +14588,33 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Shared",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/tacks.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/timecode_sync.rs",
    "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/timeline_adapter.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/timeline_adapter.rs",
+   "item": "TimeRange",
    "to": "cfa4-time"
   },
   {
@@ -16548,6 +17041,11 @@
    "from": "cfa4-render/effects.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/epipolar.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
   },
   {
    "from": "cfa4-render/gpufx.rs",
