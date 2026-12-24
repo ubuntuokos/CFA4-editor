@@ -235,6 +235,7 @@ fn spawn(
     render: Option<RenderOutcome>,
     queue_item: Option<u64>,
     wait: bool,
+    captions: Option<cfa4_qc::run::CaptionInput>,
 ) -> Result<u64> {
     let reader = open(s, &media).map_err(|e| EngineError::Other(format!("{media}: {e}")))?;
     let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
@@ -257,6 +258,7 @@ fn spawn(
             input: None,
             run: RunInfo { started_unix_ms: started, tool_path, compute: ComputeMode::Cpu, ..RunInfo::default() },
             crosscheck: None,
+            captions,
         };
         let r = cfa4_qc::check_with_outputs(&media_path, reader, &profile, &expect, opts, &prog.cancel).map_err(|e| e.to_string()).and_then(|mut c| {
             let sheet = match c.contact_sheet.take() {
@@ -425,6 +427,16 @@ fn summary_json(path: &str, r: &QcReport) -> Value {
     })
 }
 
+/// Read and parse the caption file of `qc.run` (`captions`): the format is detected from the
+/// content, the extension is a hint.
+fn load_captions(s: &Session, cmd: &str, path: &str) -> Result<cfa4_qc::run::CaptionInput> {
+    let bytes = s.services.read_file(path).map_err(|e| bad(cmd, format!("{path}: {e}")))?;
+    let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str());
+    let format = cfa4_captions::detect(&bytes, ext).ok_or_else(|| bad(cmd, format!("{path}: not a known caption format")))?;
+    let document = cfa4_captions::parse(&bytes, format).map_err(|e| bad(cmd, format!("{path}: {e}")))?;
+    Ok(cfa4_qc::run::CaptionInput { document, limits: cfa4_qc::captions::CaptionLimits::default() })
+}
+
 /// `qc.run`: check a file (or a queued export) with a profile.
 fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "qc.run";
@@ -465,7 +477,11 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(other) = s.qc.pending.iter().find(|pq| pq.media == media && !job_cancelled(s, pq.job)) {
         return Err(bad(cmd, format!("{media} is already being checked (job {}); wait for it or cancel it with jobs.cancel", other.job)));
     }
-    let job = spawn(s, media.clone(), profile, expect, links, render, item_id, wait)?;
+    let captions = match str_p(p, "captions") {
+        Some(path) => Some(load_captions(s, cmd, path)?),
+        None => None,
+    };
+    let job = spawn(s, media.clone(), profile, expect, links, render, item_id, wait, captions)?;
     let mut out = json!({"job": job, "path": media, "report": report_path(&media)});
     if wait {
         match lock_job_error(s, job) {
@@ -666,7 +682,7 @@ fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run, j
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        spec("qc.run", "Check Media Quality", r#"{"path":str?,"queueItem":id?,"profile":str?,"expect":object?,"wait":bool=false}"#, run, false),
+        spec("qc.run", "Check Media Quality", r#"{"path":str?,"queueItem":id?,"profile":str?,"expect":object?,"captions":str?,"wait":bool=false}"#, run, false),
         spec("qc.report.get", "Get QC Report", r#"{"path":str}"#, report_get, false),
         spec("qc.review.save", "Save QC Review", r#"{"path":str,"review":HumanReview}"#, review_save, false),
         spec("qc.profiles.list", "List QC Profiles", "{}", profiles_list, false),

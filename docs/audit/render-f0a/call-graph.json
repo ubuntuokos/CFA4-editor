@@ -434,6 +434,10 @@
   },
   {
    "from": "cfa4-ffmpeg",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-ffmpeg",
    "to": "cfa4-metrics"
   },
   {
@@ -1994,13 +1998,6 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
-   "module": "export_queue_store.rs",
-   "name": "QueueStore"
-  },
-  {
-   "class": "job",
-   "crate": "cfa4-engine",
-   "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportQueue"
   },
@@ -2695,6 +2692,13 @@
    "crate": "cfa4-audio-dsp",
    "kind": "struct",
    "module": "sync.rs",
+   "name": "DriftFit"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
+   "module": "sync.rs",
    "name": "SyncOptions"
   },
   {
@@ -2738,6 +2742,13 @@
    "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "serve_feedback.rs",
+   "name": "Host"
   },
   {
    "class": "other",
@@ -3947,6 +3958,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "quick_clip_variants.rs",
+   "name": "Row"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "relink.rs",
    "name": "Candidate"
   },
@@ -4346,6 +4364,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "surface_project.rs",
+   "name": "Layered"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "surface_project.rs",
+   "name": "Warning"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "surface_runtime.rs",
    "name": "LearnTarget"
   },
@@ -4362,6 +4394,20 @@
    "kind": "struct",
    "module": "sync.rs",
    "name": "Anchor"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "sync.rs",
+   "name": "Drift"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "sync.rs",
+   "name": "DriftOptions"
   },
   {
    "class": "other",
@@ -6237,13 +6283,6 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic_design.rs",
-   "name": "LayerBaseline"
-  },
-  {
-   "class": "other",
-   "crate": "cfa4-project",
-   "kind": "struct",
-   "module": "graphic_design.rs",
    "name": "LayerExtra"
   },
   {
@@ -7309,6 +7348,13 @@
    "kind": "enum",
    "module": "report.rs",
    "name": "Verdict"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "struct",
+   "module": "run.rs",
+   "name": "CaptionInput"
   },
   {
    "class": "other",
@@ -9221,6 +9267,11 @@
    "to": "cfa4-qc"
   },
   {
+   "from": "cfa4-cli/qc.rs",
+   "item": "userdir",
+   "to": "cfa4-qc"
+  },
+  {
    "from": "cfa4-cli/serve.rs",
    "item": "LoudnessMeter",
    "to": "cfa4-audio-dsp"
@@ -9346,13 +9397,18 @@
    "to": "cfa4-time"
   },
   {
-   "from": "cfa4-cli/serve_graphics.rs",
-   "item": "Session",
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "control_surfaces",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "surface_runtime",
    "to": "cfa4-engine"
   },
   {
    "from": "cfa4-cli/serve_graphics.rs",
-   "item": "graphic_manual_of",
+   "item": "Session",
    "to": "cfa4-engine"
   },
   {
@@ -10981,16 +11037,6 @@
    "to": "cfa4-time"
   },
   {
-   "from": "cfa4-engine/export_queue_store.rs",
-   "item": "ExportSettings",
-   "to": "cfa4-export"
-  },
-  {
-   "from": "cfa4-engine/export_queue_store.rs",
-   "item": "ItemId",
-   "to": "cfa4-project"
-  },
-  {
    "from": "cfa4-engine/export_tools.rs",
    "item": "BitrateMode",
    "to": "cfa4-export"
@@ -11369,51 +11415,6 @@
    "from": "cfa4-engine/graphic_describe.rs",
    "item": "graphic",
    "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_describe.rs",
-   "item": "graphic_design",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "Vec2",
-   "to": "cfa4-geom"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "ClipId",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "ItemId",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "graphic",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "graphic_design",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "gtemplate",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "resolve_auto_points",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/graphic_merge.rs",
-   "item": "Tick",
-   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/graphic_templates.rs",
@@ -13027,6 +13028,11 @@
   },
   {
    "from": "cfa4-engine/qc.rs",
+   "item": "captions",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
    "item": "catalog",
    "to": "cfa4-qc"
   },
@@ -13048,6 +13054,16 @@
   {
    "from": "cfa4-engine/qc.rs",
    "item": "report",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
+   "item": "run",
+   "to": "cfa4-qc"
+  },
+  {
+   "from": "cfa4-engine/qc.rs",
+   "item": "userdir",
    "to": "cfa4-qc"
   },
   {
@@ -13202,6 +13218,16 @@
   },
   {
    "from": "cfa4-engine/quick_clip_template.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_variants.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/quick_clip_variants.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -15158,6 +15184,16 @@
   {
    "from": "cfa4-ffmpeg/route.rs",
    "item": "Preferences",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
+   "item": "Table",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-ffmpeg/route.rs",
+   "item": "TaskId",
    "to": "cfa4-route"
   },
   {

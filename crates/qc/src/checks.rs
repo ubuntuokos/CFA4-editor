@@ -67,6 +67,7 @@ struct Ctx<'a> {
     rate: Option<FrameRate>,
     foreign: &'a Foreign,
     target: Option<&'a crate::target::Target>,
+    captions: Option<&'a crate::captions::CaptionReport>,
 }
 
 impl Ctx<'_> {
@@ -797,6 +798,27 @@ fn mxf_facts<'a>(c: &'a Ctx<'_>, id: &str, spec: &CheckSpec) -> Result<&'a crate
     Ok(m)
 }
 
+/// A `captions.*` check: the findings of one rule of the caption report, or NOT_RUN when no
+/// caption file came with the run (never PASS without a caption file).
+fn captions_rule(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
+    let Some(rep) = c.captions else { return CheckResult::not_run(id, spec, "no caption file given with the run") };
+    let ev = rep
+        .findings
+        .iter()
+        .filter(|f| serde_json::to_value(f.rule).ok().and_then(|v| v.as_str().map(|s| s == id)).unwrap_or(false))
+        .map(|f| {
+            Event::new(
+                Position { frame: None, tick: Some(f.start), timecode: None },
+                Some(Position { frame: None, tick: Some(f.end), timecode: None }),
+                format!("cue {}: {}", f.cue + 1, f.message),
+            )
+        })
+        .collect();
+    let mut r = CheckResult::findings(id, spec, Status::Fail, ev);
+    r.detail.insert("cues".into(), json!(rep.cues));
+    r
+}
+
 fn mxf_as11(c: &Ctx<'_>, id: &str, spec: &CheckSpec) -> CheckResult {
     let m = match mxf_facts(c, id, spec) {
         Ok(m) => m,
@@ -1104,8 +1126,19 @@ pub fn evaluate(profile: &QcProfile, facts: &Facts, expect: &Expectation) -> Vec
 
 /// [`evaluate`] with the second engine's reading (`crosscheck.*`).
 pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, foreign: &Foreign) -> Vec<CheckResult> {
+    evaluate_all(profile, facts, expect, foreign, None)
+}
+
+/// [`evaluate_with`] and the caption rules' findings (`captions.*`); `None`: no caption file.
+pub fn evaluate_all(
+    profile: &QcProfile,
+    facts: &Facts,
+    expect: &Expectation,
+    foreign: &Foreign,
+    captions: Option<&crate::captions::CaptionReport>,
+) -> Vec<CheckResult> {
     let rate = facts.info.as_ref().and_then(|i| i.video.as_ref()).map(|v| v.frame_rate);
-    let c = Ctx { facts, expect, rate, foreign, target: profile.target.as_ref() };
+    let c = Ctx { facts, expect, rate, foreign, target: profile.target.as_ref(), captions };
     profile
         .checks
         .iter()
@@ -1142,6 +1175,13 @@ pub fn evaluate_with(profile: &QcProfile, facts: &Facts, expect: &Expectation, f
             "video.clipBlack" => video_clip(&c, id, spec, false),
             "video.clipWhite" => video_clip(&c, id, spec, true),
             "video.referenceSsim" => CheckResult::not_run(id, spec, NO_REFERENCES),
+            "captions.empty"
+            | "captions.order"
+            | "captions.overlap"
+            | "captions.duration"
+            | "captions.readingSpeed"
+            | "captions.lineLength"
+            | "captions.lineCount" => captions_rule(&c, id, spec),
             "crosscheck.streams" => crosscheck_streams(&c, id, spec),
             "crosscheck.duration" => crosscheck_duration(&c, id, spec),
             "crosscheck.frameCount" => crosscheck_frames(&c, id, spec),

@@ -21,7 +21,7 @@ pub enum Measure {
 #[serde(rename_all = "camelCase")]
 pub struct CheckInfo {
     pub id: &'static str,
-    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture).
+    /// Plan section the check belongs to (4.1 input, 4.2 integrity, 4.3 audio, 4.4 picture, captions).
     pub group: &'static str,
     pub title: &'static str,
     pub measure: Measure,
@@ -77,6 +77,14 @@ pub const CHECKS: &[CheckInfo] = &[
     value("video.clipBlack", "picture", "Pixels clipped to black", "%"),
     value("video.clipWhite", "picture", "Pixels clipped to white", "%"),
     value("video.referenceSsim", "picture", "SSIM of export frames against preview references", "SSIM"),
+    // Captions (TV-F1d): rules on a caption file given with the run
+    findings("captions.empty", "captions", "Cues without visible text"),
+    findings("captions.order", "captions", "Cues that end before they start or start before the cue before them"),
+    findings("captions.overlap", "captions", "Cues that overlap the next cue"),
+    findings("captions.duration", "captions", "Cue on screen too short (under 833 ms) or too long (over 7 s)"),
+    findings("captions.readingSpeed", "captions", "Reading speed above 17 characters per second"),
+    findings("captions.lineLength", "captions", "Lines longer than 42 characters"),
+    findings("captions.lineCount", "captions", "More than two lines in a cue"),
     // 4.5 second opinion (a second, independent media engine reads the file too)
     findings("crosscheck.streams", "crosscheck", "Streams, codecs, picture size and audio layout against the second engine"),
     value("crosscheck.duration", "crosscheck", "Duration minus the second engine's", "ms"),
