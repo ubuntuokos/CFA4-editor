@@ -20,6 +20,7 @@ pub mod effects;
 pub mod epipolar;
 pub mod flow;
 pub mod gpufx;
+pub mod graph;
 pub mod graphic_clip;
 pub mod graphics;
 pub mod homography;
