@@ -6661,3 +6661,26 @@ export.summary	Low	düşük
 	{count} variants made	{count} varyant oluşturuldu
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	En az bir satırı doldurun: kanca, eylem çağrısı, anlatıcı, dil veya en boy oranı
 	Quick Clip Variants	Hızlı Klip Varyantları
+	Not recommended on this machine.	Bu bilgisayarda önerilmez.
+	Preparation needed.	Hazırlık gerekiyor.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modülü yüklü, ancak kartlar arasındaki kopyalama doğrulanmadı: kılavuzdaki kopyalama testini çalıştırın.
+	Cannot be determined: some data cannot be read.	Belirlenemiyor: bazı veriler okunamıyor.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	İki kart iki farklı işlemciye bağlı, bu yüzden doğrudan kopyalama sistem belleği üzerinden aktarmaktan yavaş olabilir. Bilgisayar kapalıyken iki kartı da aynı işlemcinin yuvalarına takın.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Her iki kart da yonga setinin arkasında; burada kopyalar hata vermeden kaybolabilir. En az bir kartı işlemciye bağlı bir yuvaya takın.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Bellek penceresi (BAR1) küçük, bu yüzden yalnızca küçük arabellekler paylaşılabilir. BIOS'ta Above 4G Decoding ve Resizable BAR'ı açın ya da kılavuza bakın.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot açık, bu yüzden yerelde derlenen modül ancak kendi anahtarınızla imzalarsanız yüklenebilir.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU adres çevirisi yapıyor: kılavuz iommu=pt çekirdek seçeneğini gerektiriyor.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Bu NVIDIA sürücü dalı desteklenmiyor (desteklenenler: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare modülü yüklü değil.
+	Processor of each card	Her kartın işlemcisi
+	Slot wiring	Yuva bağlantısı
+	Memory window (BAR1)	Bellek penceresi (BAR1)
+	NVIDIA driver version	NVIDIA sürücü sürümü
+	VRAMShare module	VRAMShare modülü
+	Not readable: {items}	Okunamıyor: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Bir şey yapmanız gerekmiyor: veriler kartlar arasında sistem belleği üzerinden aktarılır.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Henüz hiçbir CFA4 özelliği VRAMShare kullanmıyor. Kurulum yalnızca kendi programlarınıza yarar (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Kartlarınız CUDA P2P destekliyorsa (nvidia-smi topo -p2p r ile bakın), VRAMShare yerine onu kullanın.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Uyarı: VRAMShare deneyseldir. Bir NVIDIA çekirdek modülünü yeniden derlenmiş olanla değiştirir. Değişim sırasında grafik oturumu durur, sürücü veya çekirdek hatası bilgisayarı durdurup veri kaybına yol açabilir ve kart çiftinizin desteklenmesi garanti edilmez.
+	Setup guide of the VRAMShare project ({version})	VRAMShare projesinin kurulum kılavuzu ({version})
+	Memory sharing between graphics cards (VRAMShare)	Ekran kartları arasında bellek paylaşımı (VRAMShare)

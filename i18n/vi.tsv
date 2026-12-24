@@ -6660,3 +6660,26 @@ export.summary	Low	thấp
 	{count} variants made	Đã tạo {count} biến thể
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Hãy điền ít nhất một hàng: móc câu, kêu gọi hành động, người dẫn, ngôn ngữ hoặc tỉ lệ khung hình
 	Quick Clip Variants	Biến thể clip nhanh
+	Not recommended on this machine.	Không khuyến nghị trên máy này.
+	Preparation needed.	Cần chuẩn bị.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Mô-đun VRAMShare đã được nạp nhưng việc sao chép giữa các card chưa được kiểm chứng: hãy chạy bài kiểm tra sao chép trong hướng dẫn.
+	Cannot be determined: some data cannot be read.	Không thể xác định: một số dữ liệu không đọc được.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Hai card nằm trên hai bộ xử lý khác nhau nên sao chép trực tiếp có thể chậm hơn đi qua bộ nhớ hệ thống. Tắt máy rồi chuyển cả hai card sang các khe của cùng một bộ xử lý.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Cả hai card đều nằm sau chipset, nơi bản sao có thể bị mất mà không báo lỗi. Hãy cắm ít nhất một card vào khe nối trực tiếp với bộ xử lý.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Cửa sổ bộ nhớ (BAR1) nhỏ nên chỉ chia sẻ được bộ đệm nhỏ. Bật Above 4G Decoding và Resizable BAR trong BIOS, hoặc xem hướng dẫn.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot đang bật nên mô-đun tự biên dịch chỉ nạp được khi bạn ký bằng khóa của mình.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU đang dịch địa chỉ: hướng dẫn yêu cầu tùy chọn nhân iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Nhánh trình điều khiển NVIDIA này không được hỗ trợ (hỗ trợ: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Mô-đun VRAMShare chưa được nạp.
+	Processor of each card	Bộ xử lý của từng card
+	Slot wiring	Cách nối khe cắm
+	Memory window (BAR1)	Cửa sổ bộ nhớ (BAR1)
+	NVIDIA driver version	Phiên bản trình điều khiển NVIDIA
+	VRAMShare module	Mô-đun VRAMShare
+	Not readable: {items}	Không đọc được: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Bạn không cần làm gì: dữ liệu đi giữa các card qua bộ nhớ hệ thống.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Chưa có tính năng nào của CFA4 dùng VRAMShare. Cài đặt chỉ giúp ích cho chương trình riêng của bạn (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Nếu card của bạn hỗ trợ CUDA P2P (kiểm tra bằng nvidia-smi topo -p2p r), hãy dùng nó thay cho VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Cảnh báo: VRAMShare đang thử nghiệm. Nó thay một mô-đun nhân của NVIDIA bằng bản biên dịch lại. Phiên đồ họa dừng trong lúc thay, lỗi trình điều khiển hoặc nhân có thể làm treo máy và mất dữ liệu, và không đảm bảo hỗ trợ cặp card của bạn.
+	Setup guide of the VRAMShare project ({version})	Hướng dẫn cài đặt của dự án VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Chia sẻ bộ nhớ giữa các card đồ họa (VRAMShare)
