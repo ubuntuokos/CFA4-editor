@@ -6644,3 +6644,26 @@
 	{count} variants made	Створено варіантів: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Заповніть щонайменше один рядок: гачок, заклик до дії, диктора, мову або співвідношення сторін
 	Quick Clip Variants	Варіанти швидкого кліпу
+	Not recommended on this machine.	На цьому комп’ютері не рекомендується.
+	Preparation needed.	Потрібна підготовка.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Модуль VRAMShare завантажено, але копіювання між картами не перевірено: запустіть тест копіювання з посібника.
+	Cannot be determined: some data cannot be read.	Визначити неможливо: частину даних не вдається прочитати.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Дві карти під’єднані до двох різних процесорів, тому пряме копіювання може бути повільнішим, ніж через системну пам’ять. Вимкнувши комп’ютер, переставте обидві карти в слоти одного процесора.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Обидві карти за чипсетом, де копії можуть губитися без повідомлення про помилку. Вставте принаймні одну карту в слот, під’єднаний до процесора.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Вікно пам’яті (BAR1) мале, тому можна спільно використовувати лише невеликі буфери. Увімкніть у BIOS Above 4G Decoding і Resizable BAR або перегляньте посібник.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot увімкнено, тому локально зібраний модуль завантажиться, лише якщо підписати його власним ключем.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU транслює адреси: посібник вимагає параметра ядра iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ця гілка драйвера NVIDIA не підтримується (підтримуються: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Модуль VRAMShare не завантажено.
+	Processor of each card	Процесор кожної карти
+	Slot wiring	Під’єднання слота
+	Memory window (BAR1)	Вікно пам’яті (BAR1)
+	NVIDIA driver version	Версія драйвера NVIDIA
+	VRAMShare module	Модуль VRAMShare
+	Not readable: {items}	Не читається: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Нічого робити не потрібно: дані передаються між картами через системну пам’ять.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Поки жодна функція CFA4 не використовує VRAMShare. Встановлення допоможе лише вашим власним програмам (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Якщо ваші карти підтримують CUDA P2P (перевірте: nvidia-smi topo -p2p r), користуйтеся ним замість VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Попередження: VRAMShare експериментальний. Він замінює модуль ядра NVIDIA перезібраним. Графічний сеанс на час заміни зупиняється, збій драйвера чи ядра може зупинити комп’ютер і призвести до втрати даних, а підтримка вашої пари карт не гарантується.
+	Setup guide of the VRAMShare project ({version})	Посібник зі встановлення проєкту VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Спільне використання пам’яті відеокартами (VRAMShare)

@@ -6663,3 +6663,26 @@ export.summary	Low	niska
 	{count} variants made	Izrađeno inačica: {count}
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Ispunite barem jedan redak: udicu, poziv na akciju, pripovjedača, jezik ili omjer slike
 	Quick Clip Variants	Inačice brzog isječka
+	Not recommended on this machine.	Ne preporučuje se na ovom računalu.
+	Preparation needed.	Potrebna je priprema.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je učitan, ali kopiranje između kartica nije provjereno: pokrenite test kopiranja iz vodiča.
+	Cannot be determined: some data cannot be read.	Nije moguće utvrditi: neke podatke nije moguće pročitati.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Dvije kartice su na dva različita procesora, pa izravno kopiranje može biti sporije nego preko memorije sustava. Uz isključeno računalo premjestite obje kartice u utore istog procesora.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obje kartice su iza skupa čipova, gdje se kopije mogu izgubiti bez poruke o pogrešci. Stavite barem jednu karticu u utor povezan s procesorom.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Memorijski prozor (BAR1) je malen, pa se mogu dijeliti samo mali međuspremnici. U BIOS-u uključite Above 4G Decoding i Resizable BAR ili pogledajte vodič.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je uključen, pa se lokalno izgrađen modul može učitati samo ako ga potpišete vlastitim ključem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU prevodi adrese: vodič zahtijeva opciju jezgre iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ova grana NVIDIA upravljačkog programa nije podržana (podržane: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare nije učitan.
+	Processor of each card	Procesor svake kartice
+	Slot wiring	Spoj utora
+	Memory window (BAR1)	Memorijski prozor (BAR1)
+	NVIDIA driver version	Verzija NVIDIA upravljačkog programa
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Nije čitljivo: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ne morate ništa učiniti: podaci između kartica idu preko memorije sustava.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nijedna funkcija CFA4 još ne koristi VRAMShare. Instalacija pomaže samo vašim programima (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Ako vaše kartice podržavaju CUDA P2P (provjerite: nvidia-smi topo -p2p r), koristite to umjesto VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Upozorenje: VRAMShare je eksperimentalan. Zamjenjuje NVIDIA modul jezgre ponovno izgrađenim. Grafička sesija se zaustavlja tijekom zamjene, pogreška upravljačkog programa ili jezgre može zaustaviti računalo i uzrokovati gubitak podataka, a podrška za vaš par kartica nije zajamčena.
+	Setup guide of the VRAMShare project ({version})	Vodič za instalaciju projekta VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Dijeljenje memorije između grafičkih kartica (VRAMShare)

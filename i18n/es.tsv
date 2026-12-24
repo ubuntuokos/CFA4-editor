@@ -6677,3 +6677,26 @@
 	Remove VFX Node	Quitar nodo VFX
 	Add VFX Edge	Añadir arista VFX
 	Remove VFX Edge	Quitar arista VFX
+	Not recommended on this machine.	No se recomienda en este equipo.
+	Preparation needed.	Se necesita preparación.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	El módulo VRAMShare está cargado, pero la copia entre las tarjetas no está verificada: ejecute la prueba de copia de la guía.
+	Cannot be determined: some data cannot be read.	No se puede determinar: no se pueden leer algunos datos.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Las dos tarjetas están en dos procesadores distintos, por lo que una copia directa puede ser más lenta que pasar por la memoria del sistema. Con el equipo apagado, coloque ambas tarjetas en ranuras del mismo procesador.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Ambas tarjetas están detrás del chipset, donde las copias pueden perderse sin ningún error. Coloque al menos una tarjeta en una ranura conectada al procesador.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	La ventana de memoria (BAR1) es pequeña, así que solo se pueden compartir búferes pequeños. Active Above 4G Decoding y Resizable BAR en la BIOS, o consulte la guía.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot está activado, por lo que un módulo compilado localmente no se puede cargar salvo que lo firme con su propia clave.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	El IOMMU está traduciendo direcciones: la guía necesita la opción del kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Esta rama del controlador NVIDIA no es compatible (compatibles: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	El módulo VRAMShare no está cargado.
+	Processor of each card	Procesador de cada tarjeta
+	Slot wiring	Cableado de la ranura
+	Memory window (BAR1)	Ventana de memoria (BAR1)
+	NVIDIA driver version	Versión del controlador NVIDIA
+	VRAMShare module	Módulo VRAMShare
+	Not readable: {items}	No se puede leer: {items}
+	You do not have to do anything: data moves between the cards through system memory.	No tiene que hacer nada: los datos pasan entre las tarjetas por la memoria del sistema.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ninguna función de CFA4 usa todavía VRAMShare. Instalarlo solo ayuda a sus propios programas (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Si sus tarjetas admiten CUDA P2P (compruébelo con nvidia-smi topo -p2p r), úselo en lugar de VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Advertencia: VRAMShare es experimental. Sustituye un módulo del kernel de NVIDIA por uno recompilado. La sesión gráfica se detiene durante el cambio, un fallo del controlador o del kernel puede detener el equipo y perder datos, y no se garantiza la compatibilidad con su par de tarjetas.
+	Setup guide of the VRAMShare project ({version})	Guía de instalación del proyecto VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Memoria compartida entre tarjetas gráficas (VRAMShare)
