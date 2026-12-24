@@ -104,6 +104,16 @@ pub struct PictureFacts {
     pub flash_total: u64,
     pub flash_runs: Vec<crate::flash::FlashRun>,
     pub flash_runs_total: u64,
+    /// PSE follow-up (CFA4-TV-EDITING-STUDIO-001 15.2): area-weighted general flashes, saturated-red
+    /// flashes and stripe patterns, on the colour grid (their runs are separate from `flash_runs`).
+    pub area_flash_total: u64,
+    pub area_flash_runs: Vec<crate::flash::FlashRun>,
+    pub area_flash_runs_total: u64,
+    pub red_flash_total: u64,
+    pub red_flash_runs: Vec<crate::flash::FlashRun>,
+    pub red_flash_runs_total: u64,
+    pub pattern_runs: Vec<crate::flash::PatternRun>,
+    pub pattern_runs_total: u64,
     pub full_range: bool,
     pub bits: u32,
     pub sheet: Option<ContactSheet>,
@@ -196,6 +206,30 @@ fn signature(f: &VideoFrame) -> Vec<u8> {
         for x in 0..SIG_COLS {
             let sx = x.saturating_mul(w) / SIG_COLS;
             out.push(sy.checked_mul(w).and_then(|r| luma.get(r.saturating_add(sx))).copied().unwrap_or(0));
+        }
+    }
+    out
+}
+
+/// The colour grid of a picture, `SIG_COLS` x `SIG_ROWS` cells (nearest neighbour) of linear
+/// luminance and red measure, for the area, red and pattern flash pre-screens. Empty when the
+/// picture cannot be converted.
+fn colour_grid(f: &VideoFrame) -> Vec<crate::flash::Cell> {
+    let (w, h) = (f.width as usize, f.height as usize);
+    if w == 0 || h == 0 {
+        return Vec::new();
+    }
+    let Ok(rgba) = catch_unwind(AssertUnwindSafe(|| f.to_rgba8())) else { return Vec::new() };
+    let mut out = Vec::with_capacity(SIG_COLS * SIG_ROWS);
+    for y in 0..SIG_ROWS {
+        let sy = y.saturating_mul(h) / SIG_ROWS;
+        for x in 0..SIG_COLS {
+            let sx = x.saturating_mul(w) / SIG_COLS;
+            let at = sy.saturating_mul(w).saturating_add(sx).saturating_mul(4);
+            match rgba.get(at..at.saturating_add(3)) {
+                Some([r, g, b]) => out.push(crate::flash::Cell::from_rgb8(*r, *g, *b)),
+                _ => return Vec::new(),
+            }
         }
     }
     out
@@ -304,6 +338,9 @@ pub(crate) struct PictureAnalyzer {
     prev: Option<(Vec<u8>, Option<f64>)>,
     frozen: Option<FrozenRun>,
     flash: crate::flash::FlashTracker,
+    area_flash: crate::flash::AreaTracker,
+    red_flash: crate::flash::AreaTracker,
+    pattern: crate::flash::PatternTracker,
 }
 
 impl PictureAnalyzer {
@@ -321,6 +358,9 @@ impl PictureAnalyzer {
             prev: None,
             frozen: None,
             flash: crate::flash::FlashTracker::default(),
+            area_flash: crate::flash::AreaTracker::new(crate::flash::AreaMode::General),
+            red_flash: crate::flash::AreaTracker::new(crate::flash::AreaMode::Red),
+            pattern: crate::flash::PatternTracker::default(),
         }
     }
 
@@ -371,6 +411,10 @@ impl PictureAnalyzer {
         }
         let sig = signature(f);
         self.flash.push(index, ms, relative_luminance(&sig, full, bits));
+        let cells = colour_grid(f);
+        self.area_flash.push(index, ms, &cells);
+        self.red_flash.push(index, ms, &cells);
+        self.pattern.push(index, ms, &cells, SIG_COLS, SIG_ROWS);
         self.track_frozen(&sig, index, ms, black);
         self.last_ms = ms;
         if self.pick.binary_search(&index).is_ok()
@@ -433,6 +477,17 @@ impl PictureAnalyzer {
         self.facts.flash_total = fl.flash_total;
         self.facts.flash_runs_total = fl.runs_total;
         self.facts.flash_runs = fl.runs;
+        let af = std::mem::replace(&mut self.area_flash, crate::flash::AreaTracker::new(crate::flash::AreaMode::General)).finish();
+        self.facts.area_flash_total = af.flash_total;
+        self.facts.area_flash_runs_total = af.runs_total;
+        self.facts.area_flash_runs = af.runs;
+        let rf = std::mem::replace(&mut self.red_flash, crate::flash::AreaTracker::new(crate::flash::AreaMode::Red)).finish();
+        self.facts.red_flash_total = rf.flash_total;
+        self.facts.red_flash_runs_total = rf.runs_total;
+        self.facts.red_flash_runs = rf.runs;
+        let pt = std::mem::take(&mut self.pattern).finish();
+        self.facts.pattern_runs_total = pt.runs_total;
+        self.facts.pattern_runs = pt.runs;
         if self.thumbs.is_empty() {
             self.facts.sheet_error = Some("no picture could be turned into a thumbnail".into());
         } else {
@@ -492,6 +547,20 @@ pub fn flash_findings(runs: &[crate::flash::FlashRun]) -> Findings {
     let mut f = Findings::default();
     for r in runs {
         f.push(Found { index: r.first, ms: r.start_ms, end_ms: r.end_ms, message: format!("{} flashes within one second", r.flashes) });
+    }
+    f
+}
+
+/// Stripe pattern stretches as findings.
+pub fn pattern_findings(runs: &[crate::flash::PatternRun]) -> Findings {
+    let mut f = Findings::default();
+    for r in runs {
+        f.push(Found {
+            index: r.first,
+            ms: r.start_ms,
+            end_ms: r.end_ms,
+            message: format!("regular stripe pattern of more than {} light-dark pairs over {} pictures", crate::flash::PATTERN_PAIRS, r.pictures),
+        });
     }
     f
 }
