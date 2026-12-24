@@ -6713,3 +6713,10 @@ export.summary	Low	niska
 	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
 	Tracking {done}/{total}	Śledzenie {done}/{total}
 	Plane applied	Płaszczyzna zastosowana
+	Unknown	Nieznane
+	LUT Information	Informacje o LUT
+	Input Color Space	Wejściowa przestrzeń barw
+	Output Color Space	Wyjściowa przestrzeń barw
+	LUT Type	Typ LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT oczekuje {lut}, a sygnał klipu to {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Podwójna konwersja log: klip jest już dekodowany z {space}.

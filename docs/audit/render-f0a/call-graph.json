@@ -1699,6 +1699,34 @@
   {
    "class": "colour",
    "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "luts.rs",
+   "name": "LutKind"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "luts.rs",
+   "name": "LutMeta"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "luts.rs",
+   "name": "LutWarning"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "luts.rs",
+   "name": "LutWarningCode"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
    "kind": "struct",
    "module": "vfx/tone_map.rs",
    "name": "ToneParams"
@@ -17186,7 +17214,7 @@
   },
   {
    "from": "cfa4-render/luts.rs",
-   "item": "MAX_LUT_TEXT_BYTES",
+   "item": "ItemId",
    "to": "cfa4-project"
   },
   {

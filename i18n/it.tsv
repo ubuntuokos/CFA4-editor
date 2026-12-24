@@ -6713,3 +6713,10 @@
 	Track plane forward and apply	Traccia il piano in avanti e applica
 	Tracking {done}/{total}	Tracciamento {done}/{total}
 	Plane applied	Piano applicato
+	Unknown	Sconosciuto
+	LUT Information	Informazioni LUT
+	Input Color Space	Spazio colore di ingresso
+	Output Color Space	Spazio colore di uscita
+	LUT Type	Tipo di LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	La LUT si aspetta {lut}, ma il segnale della clip è {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Doppia conversione log: la clip è già decodificata da {space}.

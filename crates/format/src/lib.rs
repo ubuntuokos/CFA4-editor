@@ -651,6 +651,15 @@ mod tests {
         }
     }
 
+    /// A LUT saved by a build without metadata opens, and saving it adds no fields.
+    #[test]
+    fn a_lut_without_metadata_opens_and_stays_as_it_was() {
+        let old = r#"{"id":"lut1","name":"Look","source_path":null,"format":"cube","text":""}"#;
+        let lut: cfa4_project::ProjectLut = serde_json::from_str(old).unwrap();
+        assert_eq!((&lut.input_space, &lut.output_space, &lut.kind), (&None, &None, &None));
+        assert_eq!(serde_json::to_string(&lut).unwrap(), old);
+    }
+
     #[test]
     fn oversized_embedded_luts_are_dropped_on_load() {
         let mut p = Project::new("LUT limit");
@@ -660,6 +669,9 @@ mod tests {
             source_path: None,
             format: "cube".into(),
             text: "#".repeat(cfa4_project::MAX_LUT_TEXT_BYTES + 1).into(),
+            input_space: None,
+            output_space: None,
+            kind: None,
         });
         let loaded = decode(&encode(&p, false)).unwrap();
         assert!(loaded.project.luts.is_empty());

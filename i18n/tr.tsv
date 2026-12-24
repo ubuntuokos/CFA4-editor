@@ -6714,3 +6714,10 @@ export.summary	Low	düşük
 	Track plane forward and apply	Düzlemi ileriye izle ve uygula
 	Tracking {done}/{total}	İzleniyor {done}/{total}
 	Plane applied	Düzlem uygulandı
+	Unknown	Bilinmiyor
+	LUT Information	LUT bilgileri
+	Input Color Space	Giriş renk uzayı
+	Output Color Space	Çıkış renk uzayı
+	LUT Type	LUT türü
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} bekliyor, ancak klip sinyali {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Çift log dönüşümü: klip zaten {space} biçiminden çözülüyor.

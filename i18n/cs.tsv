@@ -6713,3 +6713,10 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+	Unknown	Neznámé
+	LUT Information	Informace o LUT
+	Input Color Space	Vstupní barevný prostor
+	Output Color Space	Výstupní barevný prostor
+	LUT Type	Typ LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekává {lut}, ale signál klipu je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvojitý převod z logu: klip je již dekódován z {space}.

@@ -6947,3 +6947,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Track plane forward and apply	Sík követése előre és alkalmazás
 	Tracking {done}/{total}	Követés {done}/{total}
 	Plane applied	Sík alkalmazva
+	Unknown	Ismeretlen
+	LUT Information	LUT adatai
+	Input Color Space	Bemeneti színtér
+	Output Color Space	Kimeneti színtér
+	LUT Type	LUT típusa
+	The LUT expects {lut}, but the clip signal is {signal}.	A LUT {lut} jelet vár, de a klip jele {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kettős log-átalakítás: a klip már {space} logból van dekódolva.

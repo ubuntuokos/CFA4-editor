@@ -6716,3 +6716,10 @@ export.summary	Low	დაბალი
 	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
 	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
 	Plane applied	სიბრტყე გამოყენებულია
+	Unknown	უცნობი
+	LUT Information	LUT-ის ინფორმაცია
+	Input Color Space	შესავალი ფერთა სივრცე
+	Output Color Space	გამომავალი ფერთა სივრცე
+	LUT Type	LUT-ის ტიპი
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.

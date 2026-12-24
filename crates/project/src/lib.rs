@@ -1536,6 +1536,15 @@ pub struct ProjectLut {
     pub format: String,
     /// The file's text.
     pub text: std::sync::Arc<str>,
+    /// Colour space the LUT expects (a `cfa4_color::ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_space: Option<String>,
+    /// Colour space the LUT produces (a `ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_space: Option<String>,
+    /// `technical` or `creative`, when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 impl Default for Project {

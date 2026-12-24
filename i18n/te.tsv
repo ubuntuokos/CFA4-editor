@@ -6658,3 +6658,10 @@ export.summary	Low	తక్కువ
 	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
 	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
 	Plane applied	సమతలం వర్తింపజేయబడింది
+	Unknown	తెలియదు
+	LUT Information	LUT సమాచారం
+	Input Color Space	ఇన్‌పుట్ రంగు స్థలం
+	Output Color Space	అవుట్‌పుట్ రంగు స్థలం
+	LUT Type	LUT రకం
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} ఆశిస్తోంది, కానీ క్లిప్ సిగ్నల్ {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ద్వంద్వ log మార్పిడి: క్లిప్ ఇప్పటికే {space} నుండి డీకోడ్ చేయబడింది.

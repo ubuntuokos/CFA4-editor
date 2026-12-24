@@ -6715,3 +6715,10 @@ export.summary	Low	lav
 	Track plane forward and apply	Følg planet fremad og anvend
 	Tracking {done}/{total}	Følger {done}/{total}
 	Plane applied	Plan anvendt
+	Unknown	Ukendt
+	LUT Information	LUT-oplysninger
+	Input Color Space	Inputfarverum
+	Output Color Space	Outputfarverum
+	LUT Type	LUT-type
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT'en forventer {lut}, men klippets signal er {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dobbelt log-konvertering: klippet er allerede afkodet fra {space}.

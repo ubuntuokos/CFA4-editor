@@ -6715,3 +6715,10 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+	Unknown	Tuntematon
+	LUT Information	LUT-tiedot
+	Input Color Space	Tulon väriavaruus
+	Output Color Space	Lähdön väriavaruus
+	LUT Type	LUT-tyyppi
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT odottaa: {lut}, mutta leikkeen signaali on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Kaksinkertainen log-muunnos: leike puretaan jo muodosta {space}.

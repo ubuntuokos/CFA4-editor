@@ -6715,3 +6715,10 @@ export.summary	Low	nizak
 	Track plane forward and apply	Prati ravan unapred i primeni
 	Tracking {done}/{total}	Praćenje {done}/{total}
 	Plane applied	Ravan primenjena
+	Unknown	Nepoznato
+	LUT Information	Podaci o LUT-u
+	Input Color Space	Ulazni prostor boja
+	Output Color Space	Izlazni prostor boja
+	LUT Type	Vrsta LUT-a
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekuje {lut}, a signal klipa je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvostruka log konverzija: klip se već dekodira iz {space}.

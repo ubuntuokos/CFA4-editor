@@ -847,7 +847,7 @@ graph LR
 | `cfa4-render/lumetri_presets.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/lumetri_presets.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/luts.rs` | `cfa4-color` | `ColorPipeline`, `ColorSpace`, `InputTransform`, `linear_to_srgb` |
-| `cfa4-render/luts.rs` | `cfa4-project` | `MAX_LUT_TEXT_BYTES`, `ParamKind`, `ProjectLut`, `find_effect` |
+| `cfa4-render/luts.rs` | `cfa4-project` | `ItemId`, `ParamKind`, `ProjectLut`, `find_effect` |
 | `cfa4-render/mask.rs` | `cfa4-geom` | `Rect`, `Vec2` |
 | `cfa4-render/mask.rs` | `cfa4-project` | `EffectInstance`, `MaskPath`, `ParamValue`, `TrackItem`, `object` |
 | `cfa4-render/mask.rs` | `cfa4-time` | `Tick` |
@@ -1225,7 +1225,7 @@ A többi 904 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-smart-edit` | `audio_index.rs` | struct | `AudioUnit` |
 | `cfa4-testkit` | `smk.rs` | enum | `AudioKind` |
 
-### Szín (26)
+### Szín (30)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1254,6 +1254,10 @@ A többi 904 nyilvános típus („other” osztály) csak a `call-graph.json`-b
 | `cfa4-gpu` | `transfer/mod.rs` | struct | `TransferRequest` |
 | `cfa4-project` | `lib.rs` | struct | `ProjectLut` |
 | `cfa4-qc` | `target.rs` | struct | `ColorTarget` |
+| `cfa4-render` | `luts.rs` | enum | `LutKind` |
+| `cfa4-render` | `luts.rs` | struct | `LutMeta` |
+| `cfa4-render` | `luts.rs` | struct | `LutWarning` |
+| `cfa4-render` | `luts.rs` | enum | `LutWarningCode` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
 ### Render, kompozíció, előnézet, proxy (72)

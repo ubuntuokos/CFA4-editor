@@ -6721,3 +6721,10 @@
 	Track plane forward and apply	Lacak bidang maju dan terapkan
 	Tracking {done}/{total}	Melacak {done}/{total}
 	Plane applied	Bidang diterapkan
+	Unknown	Tidak diketahui
+	LUT Information	Informasi LUT
+	Input Color Space	Ruang warna masukan
+	Output Color Space	Ruang warna keluaran
+	LUT Type	Jenis LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT mengharapkan {lut}, tetapi sinyal klip adalah {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Konversi log ganda: klip sudah didekode dari {space}.

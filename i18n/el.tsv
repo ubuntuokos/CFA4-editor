@@ -6715,3 +6715,10 @@ export.summary	Low	χαμηλή
 	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
 	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
 	Plane applied	Το επίπεδο εφαρμόστηκε
+	Unknown	Άγνωστο
+	LUT Information	Πληροφορίες LUT
+	Input Color Space	Χρωματικός χώρος εισόδου
+	Output Color Space	Χρωματικός χώρος εξόδου
+	LUT Type	Τύπος LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	Το LUT αναμένει {lut}, αλλά το σήμα του κλιπ είναι {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Διπλή μετατροπή log: το κλιπ αποκωδικοποιείται ήδη από {space}.

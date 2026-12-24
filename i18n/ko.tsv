@@ -6707,3 +6707,10 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+	Unknown	알 수 없음
+	LUT Information	LUT 정보
+	Input Color Space	입력 색 공간
+	Output Color Space	출력 색 공간
+	LUT Type	LUT 유형
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT는 {lut}을(를) 요구하지만 클립 신호는 {signal}입니다.
+	Double log conversion: the clip is already decoded from {space}.	로그 변환 중복: 클립이 이미 {space}에서 디코딩됩니다.

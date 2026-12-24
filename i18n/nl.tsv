@@ -6713,3 +6713,10 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+	Unknown	Onbekend
+	LUT Information	LUT-informatie
+	Input Color Space	Invoerkleurruimte
+	Output Color Space	Uitvoerkleurruimte
+	LUT Type	LUT-type
+	The LUT expects {lut}, but the clip signal is {signal}.	De LUT verwacht {lut}, maar het clipsignaal is {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dubbele log-conversie: de clip wordt al vanuit {space} gedecodeerd.

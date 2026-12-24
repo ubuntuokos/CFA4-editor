@@ -6722,3 +6722,10 @@
 	Track plane forward and apply	平面を順方向にトラッキングして適用
 	Tracking {done}/{total}	トラッキング中 {done}/{total}
 	Plane applied	平面を適用しました
+	Unknown	不明
+	LUT Information	LUT情報
+	Input Color Space	入力カラースペース
+	Output Color Space	出力カラースペース
+	LUT Type	LUTの種類
+	The LUT expects {lut}, but the clip signal is {signal}.	LUTは{lut}を想定していますが、クリップの信号は{signal}です。
+	Double log conversion: the clip is already decoded from {space}.	Log変換が二重です：クリップはすでに{space}からデコードされています。
