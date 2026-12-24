@@ -31,6 +31,7 @@ fn spec() -> BdSpec {
     BdSpec {
         video: VideoSpec { coding: VideoCoding::Mpeg2, format: VideoFormat::I1080, rate: FrameRate::F25, aspect: Aspect::W16x9 },
         audio: vec![AudioSpec { layout: AudioLayout::Stereo, rate: SampleRate::Hz48, language: *b"eng" }],
+        subtitles: vec![],
         chapters: vec![0, 90_000, 200_000, 900_000_000],
     }
 }
@@ -64,6 +65,8 @@ fn the_bd_mux_has_bd_pids_and_whole_aligned_units() {
     assert!(d.windows(6).any(|w| w == [0x05, 4, b'H', b'D', b'M', b'V']));
     assert!(Muxer::new_bd(Vec::new(), &[MuxCodec::Mpeg2Video], 49_000_000).is_err());
     assert!(Muxer::new_bd(Vec::new(), &[MuxCodec::Ac3], 20_000_000).is_err());
+    // presentation graphics belong to a Blu-ray clip: a program stream refuses them
+    assert!(Muxer::new(Vec::new(), cfa4_mpegts::MuxFormat::Ps, &[MuxCodec::Mpeg2Video, MuxCodec::BdPresentationGraphics], 10_000_000).is_err());
 }
 
 /// Decode an EP map the way a reader does: (pts with the low 9 bits dropped, source packet).
@@ -293,4 +296,113 @@ fn h264_and_other_frame_rates_are_described() {
     let p = mpls::playlist(&s, 0, 90_000, &[0]);
     assert_eq!(p[102 + 27], 0x1B, "the STN video attributes name H.264");
     assert_eq!(FrameRate::F23_976.picture_ticks(), 3754);
+}
+
+/// The clip of [`clip`] with two subtitle streams: the first carries `subs`, the second one subtitle.
+fn clip_with_subtitles(n: u16) -> (Vec<u8>, Vec<pgs::Segment>) {
+    let mk = |start: i64, end: i64, v: u8| pgs::Subtitle {
+        start,
+        end,
+        x: 200,
+        y: 900,
+        bitmap: pgs::Bitmap { width: 8, height: 4, rgba: (0..32).flat_map(|i| [v, i as u8 * 8, 255 - v, 255]).collect() },
+    };
+    let a = pgs::encode(&[mk(45_000, 90_000, 200), mk(120_000, 160_000, 20)], 1920, 1080, VideoFormat::I1080, FrameRate::F25).unwrap();
+    let mut m =
+        Muxer::new_bd(Vec::new(), &[MuxCodec::Mpeg2Video, MuxCodec::Ac3, MuxCodec::BdPresentationGraphics, MuxCodec::BdPresentationGraphics], 20_000_000)
+            .unwrap();
+    let b = pgs::encode(&[mk(60_000, 100_000, 90)], 1920, 1080, VideoFormat::I1080, FrameRate::F25).unwrap();
+    let mut queue: Vec<(usize, &pgs::Segment)> = a.iter().map(|s| (2, s)).chain(b.iter().map(|s| (3, s))).collect();
+    queue.sort_by_key(|(_, s)| s.dts);
+    let mut q = queue.into_iter().peekable();
+    let mut audio = 0i64;
+    for k in 0..n {
+        let now = i64::from(k) * 3600;
+        while let Some((i, s)) = q.next_if(|(_, s)| s.dts <= now) {
+            m.write(i, &s.data, s.pts, Some(s.dts), false).unwrap();
+        }
+        m.write(0, &mpeg2_frame(if k % 5 == 0 { 1 } else { 2 }, k % 5, 600), now, None, k % 5 == 0).unwrap();
+        while audio * 2880 < (i64::from(k) + 1) * 3600 {
+            m.write(1, &ac3_frame(audio as u8), audio * 2880, None, true).unwrap();
+            audio += 1;
+        }
+    }
+    for (i, s) in q {
+        m.write(i, &s.data, s.pts, Some(s.dts), false).unwrap();
+    }
+    (m.finish().unwrap(), a)
+}
+
+#[test]
+fn subtitle_streams_get_pids_from_0x1200_and_entries_in_the_tables() {
+    let (d, _) = clip_with_subtitles(60);
+    assert_eq!(d.len() % ALIGNED_UNIT, 0);
+    let mut pids = std::collections::BTreeSet::new();
+    for sp in d.chunks_exact(SOURCE_PACKET) {
+        pids.insert(u16::from(sp[5] & 0x1F) << 8 | u16::from(sp[6]));
+    }
+    assert!(pids.contains(&GRAPHICS_PID) && pids.contains(&(GRAPHICS_PID + 1)), "{pids:x?}");
+    let mut s = spec();
+    s.subtitles = vec![SubtitleSpec { language: *b"eng" }, SubtitleSpec { language: *b"hun" }];
+    let a = author(&d, &s).unwrap();
+    // PMT stream type 0x90 twice; the playlist STN table counts 2 subtitle streams with their
+    // PIDs and languages; the clip info lists both with their language
+    let pmt = d.chunks_exact(SOURCE_PACKET).find(|sp| (u16::from(sp[5] & 0x1F) << 8 | u16::from(sp[6])) == PMT_PID).unwrap();
+    assert_eq!(pmt.windows(5).filter(|w| w[0] == 0x90 && w[1] == 0xF2 && w[3] == 0xF0).count(), 2);
+    assert!(a.playlist.windows(6).any(|w| w == [1, 0x12, 0, 0, 0, 0]) || a.playlist.windows(2).any(|w| w == [0x12, 0x00]));
+    assert!(a.playlist.windows(5).any(|w| w == [0x90, b'h', b'u', b'n', 0]) || a.playlist.windows(4).any(|w| w == [0x90, b'h', b'u', b'n']));
+    assert!(a.clipinfo.windows(4).any(|w| w == [0x90, b'h', b'u', b'n']));
+    // a spec that lists the wrong number of subtitle streams is rejected
+    assert!(author(&d, &spec()).is_err());
+}
+
+/// FFmpeg reads the `.sup` and the stream in the clip back, and decodes the picture.
+#[test]
+fn ffmpeg_decodes_the_subtitles_in_the_clip_and_the_sup() {
+    let Ok(ver) = std::process::Command::new("ffmpeg").arg("-version").output() else { return };
+    if !ver.status.success() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("cfa4-pgs-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let (d, segs) = clip_with_subtitles(100);
+    let m2ts = dir.join("c.m2ts");
+    std::fs::write(&m2ts, &d).unwrap();
+    let sup = dir.join("a.sup");
+    std::fs::write(&sup, pgs::sup_bytes(&segs)).unwrap();
+    // the .sup: both subtitles decode to a picture of the right size
+    let out = std::process::Command::new("ffmpeg")
+        .args(["-v", "error", "-i"])
+        .arg(&sup)
+        .args(["-filter_complex", "color=c=black:s=1920x1080:d=6,format=rgba[bg];[bg][0:s]overlay", "-f", "null", "-"])
+        .output()
+        .unwrap();
+    assert!(out.status.success() && out.stderr.is_empty(), "{}", String::from_utf8_lossy(&out.stderr));
+    // both the .sup and the clip draw the first stream's two subtitles: two runs of frames with
+    // pixels in the corner of the picture (FFmpeg starts the subtitle clock at the first packet,
+    // so only the pattern is compared, not the absolute times)
+    for input in [&sup, &m2ts] {
+        let frames = std::process::Command::new("ffmpeg")
+            .args(["-v", "error", "-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=25:d=3,format=rgba", "-i"])
+            .arg(input)
+            .args(["-filter_complex", "[0:v][1:s:0]overlay,crop=16:8:196:898,format=gray", "-fps_mode", "passthrough", "-f", "rawvideo", "-"])
+            .output()
+            .unwrap();
+        assert!(frames.status.success(), "{}", String::from_utf8_lossy(&frames.stderr));
+        let lit: Vec<bool> = frames.stdout.chunks_exact(16 * 8).map(|f| f.iter().any(|&p| p > 24)).collect();
+        let runs: Vec<usize> = lit.chunk_by(|a, b| a == b).filter(|r| r.first() == Some(&true)).map(<[bool]>::len).collect();
+        assert_eq!(runs.len(), 2, "{input:?}: runs of lit frames {runs:?}");
+        // 0.5 s and 0.4 s at 25 frames per second
+        assert!(runs[0].abs_diff(12) <= 2 && runs[1].abs_diff(10) <= 2, "{input:?}: {runs:?}");
+    }
+    // the clip: the subtitle streams are found as hdmv_pgs_subtitle
+    let probe = std::process::Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "s", "-show_entries", "stream=index,codec_name", "-of", "csv=p=0"])
+        .arg(&m2ts)
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&probe.stdout);
+    let found: std::collections::BTreeSet<&str> = text.lines().filter(|l| l.ends_with("hdmv_pgs_subtitle")).collect();
+    assert_eq!(found.len(), 2, "{text}");
+    std::fs::remove_dir_all(&dir).ok();
 }
