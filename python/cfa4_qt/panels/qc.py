@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..engine import EngineClient
+from .qc_profiles import ProfilePicker
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from ..design import content_panels as CP
@@ -195,6 +196,7 @@ class QcDialog(QDialog):
         self.run_button = QPushButton(tr("Check Now"), self)
         self.run_button.setObjectName("qc.run")
         self.run_button.clicked.connect(self.run_check)
+        self.profile_picker = ProfilePicker(engine, "qc.profilePicker", parent=self)
 
         # automatic results
         self.checks = QTableWidget(0, 5, self)
@@ -348,6 +350,7 @@ class QcDialog(QDialog):
         head.addWidget(self.run_button)
         layout = QVBoxLayout(self)
         layout.addWidget(self.file_label)
+        layout.addWidget(self.profile_picker)
         layout.addLayout(head)
         layout.addWidget(self.profile_label)
         layout.addWidget(self.reasons)
@@ -433,6 +436,8 @@ class QcDialog(QDialog):
             self._run_failed(tr("The engine is not running."))
             return
         params: dict[str, Any] = {"queueItem": self.queue_item} if self.queue_item is not None else {"path": self.media}
+        if self.profile_picker.current_id():
+            params["profile"] = self.profile_picker.current_id()
         self.run_button.setEnabled(False)
         self.verdict.setText(tr("Checking…"))
         self.engine.execute("qc.run", params, on_reply=self._current(self._on_started), on_error=self._current(self._run_failed))

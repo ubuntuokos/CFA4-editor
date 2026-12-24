@@ -6693,3 +6693,62 @@
 	Track plane forward and apply	向前跟踪平面并应用
 	Tracking {done}/{total}	正在跟踪 {done}/{total}
 	Plane applied	已应用平面
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	符合
+	Warns	警告
+	Profile…	配置文件…
+	Look at, copy or change the limits of this profile	查看、复制或更改此配置文件的限值
+	Quality Check Profile	质量检查配置文件
+	Mandatory	必需
+	Optional	可选
+	Ignore	忽略
+	Forbid	禁止
+	Require	要求
+	Warn	警告
+	Name (id)	名称（ID）
+	Human review	人工复核
+	Containers allowed	允许的容器
+	Video codecs	视频编解码器
+	Bit depth	位深
+	Chroma subsampling	色度子采样（chroma）
+	Alpha channel	Alpha 通道
+	Audio codecs	音频编解码器
+	Sample rate (Hz)	采样率（Hz）
+	True peak at most (dBTP)	真峰值上限（dBTP）
+	Programme loudness (LUFS)	节目响度（LUFS）
+	A file with decode errors always fails.	有解码错误的文件始终不合格。
+	Frame count may differ by	帧数允许相差
+	Duration may differ by (ms)	时长允许相差（ms）
+	Audio and picture end apart by (ms)	声音与画面结尾允许相差（ms）
+	Streams the plan does not expect	计划中没有的流
+	Discard Changes	放弃更改
+	Saved.	已保存。
+	Web delivery	网络交付
+	Broadcast (EBU R 128)	广播（EBU R 128）
+	Archive: FFV1 in Matroska	归档：Matroska 中的 FFV1
+	Archive: ProRes in QuickTime	归档：QuickTime 中的 ProRes
+	Mezzanine	中间格式（mezzanine）
+	Blank (basic checks only)	空白（仅基本检查）
+	Streaming and download files: loudness, peaks, picture and a clean decode.	用于流媒体和下载的文件：响度、峰值、画面和干净的解码。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	按 EBU R 128 的广播交付：-23 LUFS、真峰值、精确到帧的长度。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	无损归档：Matroska 中的 FFV1，至少 10 位，至少 24 位的 PCM 音频。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	归档或母版：QuickTime 中的 ProRes 422 HQ 或 4444，PCM 音频。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	步骤之间的工作副本：ProRes 或 DNxHR，PCM 音频，人工复核可选。
+	Only opens, decodes and counts frames: a starting point for your own limits.	只打开、解码并计数帧：用于设定您自己限值的起点。
+	from	从
+	to	到
+	Built-in	内置
+	Requirement	要求
+	Passes from	符合下限
+	Passes to	符合上限
+	Warns outside	超出范围时警告
+	Container and video	容器和视频
+	Checks	检查项
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	这是内置配置文件。请为它起个自己的名字并保存：副本可以随意修改。
+	Your own profile. Saving it raises its version.	您自己的配置文件。保存会提高其版本号。
+	Save as My Profile	另存为我的配置文件
+	Needed	必须填写
+	Not a valid value	值无效
+	Needed when a warning band is set	设置了警告区间时必填
+	Needed when a warning list is set	设置了警告列表时必填
+	Some values are not valid; they are marked next to the field.	有些值无效；已在字段旁标出。

@@ -6712,3 +6712,62 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	符合
+	Warns	警告
+	Profile…	設定檔…
+	Look at, copy or change the limits of this profile	檢視、複製或變更此設定檔的限值
+	Quality Check Profile	品質檢查設定檔
+	Mandatory	必要
+	Optional	選用
+	Ignore	忽略
+	Forbid	禁止
+	Require	要求
+	Warn	警告
+	Name (id)	名稱（ID）
+	Human review	人工複核
+	Containers allowed	允許的容器
+	Video codecs	視訊編解碼器
+	Bit depth	位元深度
+	Chroma subsampling	色度子取樣（chroma）
+	Alpha channel	Alpha 色板
+	Audio codecs	音訊編解碼器
+	Sample rate (Hz)	取樣率（Hz）
+	True peak at most (dBTP)	真峰值上限（dBTP）
+	Programme loudness (LUFS)	節目響度（LUFS）
+	A file with decode errors always fails.	有解碼錯誤的檔案一律不合格。
+	Frame count may differ by	畫格數允許相差
+	Duration may differ by (ms)	長度允許相差（ms）
+	Audio and picture end apart by (ms)	聲音與畫面結尾允許相差（ms）
+	Streams the plan does not expect	計畫中沒有的串流
+	Discard Changes	捨棄變更
+	Saved.	已儲存。
+	Web delivery	網路交付
+	Broadcast (EBU R 128)	廣播（EBU R 128）
+	Archive: FFV1 in Matroska	封存：Matroska 中的 FFV1
+	Archive: ProRes in QuickTime	封存：QuickTime 中的 ProRes
+	Mezzanine	中間格式（mezzanine）
+	Blank (basic checks only)	空白（僅基本檢查）
+	Streaming and download files: loudness, peaks, picture and a clean decode.	用於串流與下載的檔案：響度、峰值、畫面與乾淨的解碼。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	依 EBU R 128 的廣播交付：-23 LUFS、真峰值、精確到畫格的長度。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	無損封存：Matroska 中的 FFV1，至少 10 位元，至少 24 位元的 PCM 音訊。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	封存或母帶：QuickTime 中的 ProRes 422 HQ 或 4444，PCM 音訊。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	步驟之間的工作副本：ProRes 或 DNxHR，PCM 音訊，人工複核為選用。
+	Only opens, decodes and counts frames: a starting point for your own limits.	只開啟、解碼並計算畫格：設定您自己限值的起點。
+	from	從
+	to	到
+	Built-in	內建
+	Requirement	要求
+	Passes from	符合下限
+	Passes to	符合上限
+	Warns outside	超出範圍時警告
+	Container and video	容器與視訊
+	Checks	檢查項目
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	這是內建設定檔。請為它取個自己的名稱並儲存：副本可以隨意修改。
+	Your own profile. Saving it raises its version.	您自己的設定檔。儲存會提高其版本號。
+	Save as My Profile	另存為我的設定檔
+	Needed	必須填寫
+	Not a valid value	值無效
+	Needed when a warning band is set	設定警告區間時必填
+	Needed when a warning list is set	設定警告清單時必填
+	Some values are not valid; they are marked next to the field.	有些值無效；已在欄位旁標出。

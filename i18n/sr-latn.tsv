@@ -6715,3 +6715,62 @@ export.summary	Low	nizak
 	Track plane forward and apply	Prati ravan unapred i primeni
 	Tracking {done}/{total}	Praćenje {done}/{total}
 	Plane applied	Ravan primenjena
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Zadovoljava
+	Warns	Upozorava
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Pogledajte, kopirajte ili promenite granice ovog profila
+	Quality Check Profile	Profil provere kvaliteta
+	Mandatory	Obavezno
+	Optional	Neobavezno
+	Ignore	Zanemari
+	Forbid	Zabrani
+	Require	Zahtevaj
+	Warn	Upozori
+	Name (id)	Naziv (id)
+	Human review	Ljudski pregled
+	Containers allowed	Dozvoljeni kontejneri
+	Video codecs	Video kodeci
+	Bit depth	Bitska dubina
+	Chroma subsampling	Poduzorkovanje boje (chroma)
+	Alpha channel	Alfa kanal
+	Audio codecs	Audio kodeci
+	Sample rate (Hz)	Frekvencija uzorkovanja (Hz)
+	True peak at most (dBTP)	Stvarni vrh najviše (dBTP)
+	Programme loudness (LUFS)	Jačina programa (LUFS)
+	A file with decode errors always fails.	Datoteka sa greškama dekodiranja uvek pada.
+	Frame count may differ by	Broj sličica sme se razlikovati najviše za
+	Duration may differ by (ms)	Trajanje sme se razlikovati najviše za (ms)
+	Audio and picture end apart by (ms)	Kraj zvuka i slike sme se razlikovati najviše za (ms)
+	Streams the plan does not expect	Tokovi koje plan ne očekuje
+	Discard Changes	Odbaci izmene
+	Saved.	Sačuvano.
+	Web delivery	Veb isporuka
+	Broadcast (EBU R 128)	Emitovanje (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiva: FFV1 u Matroska
+	Archive: ProRes in QuickTime	Arhiva: ProRes u QuickTime
+	Mezzanine	Međuformat (mezzanine)
+	Blank (basic checks only)	Prazan (samo osnovne provere)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Datoteke za striming i preuzimanje: jačina, vrhovi, slika i čisto dekodiranje.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Isporuka za emitovanje po EBU R 128: -23 LUFS, stvarni vrh, dužina tačna do sličice.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arhiva bez gubitaka: FFV1 u Matroska, najmanje 10 bita, PCM zvuk od najmanje 24 bita.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiva ili majstor: ProRes 422 HQ ili 4444 u QuickTime, PCM zvuk.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Radna kopija između koraka: ProRes ili DNxHR, PCM zvuk, ljudski pregled nije obavezan.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Samo otvara, dekodira i broji sličice: polazna tačka za sopstvene granice.
+	from	od
+	to	do
+	Built-in	Ugrađeno
+	Requirement	Zahtev
+	Passes from	Zadovoljava od
+	Passes to	Zadovoljava do
+	Warns outside	Upozorava izvan
+	Container and video	Kontejner i video
+	Checks	Provere
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ovo je ugrađeni profil. Dajte mu sopstveni naziv i sačuvajte ga: kopiju možete slobodno menjati.
+	Your own profile. Saving it raises its version.	Sopstveni profil. Čuvanje povećava njegovu verziju.
+	Save as My Profile	Sačuvaj kao moj profil
+	Needed	Obavezno popuniti
+	Not a valid value	Neispravna vrednost
+	Needed when a warning band is set	Obavezno kada je zadat opseg upozorenja
+	Needed when a warning list is set	Obavezno kada je zadata lista upozorenja
+	Some values are not valid; they are marked next to the field.	Neke vrednosti nisu ispravne; označene su pored polja.

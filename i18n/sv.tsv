@@ -6715,3 +6715,62 @@ export.summary	Low	låg
 	Track plane forward and apply	Följ planet framåt och tillämpa
 	Tracking {done}/{total}	Följer {done}/{total}
 	Plane applied	Plan tillämpad
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Uppfyller
+	Warns	Varnar
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Se, kopiera eller ändra gränserna för den här profilen
+	Quality Check Profile	Profil för kvalitetskontroll
+	Mandatory	Obligatorisk
+	Optional	Valfri
+	Ignore	Ignorera
+	Forbid	Förbjud
+	Require	Kräv
+	Warn	Varna
+	Name (id)	Namn (id)
+	Human review	Mänsklig granskning
+	Containers allowed	Tillåtna behållare
+	Video codecs	Videokodekar
+	Bit depth	Bitdjup
+	Chroma subsampling	Färgundersampling (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Ljudkodekar
+	Sample rate (Hz)	Samplingsfrekvens (Hz)
+	True peak at most (dBTP)	True peak högst (dBTP)
+	Programme loudness (LUFS)	Programmets ljudstyrka (LUFS)
+	A file with decode errors always fails.	En fil med avkodningsfel underkänns alltid.
+	Frame count may differ by	Antalet bilder får avvika med högst
+	Duration may differ by (ms)	Längden får avvika med högst (ms)
+	Audio and picture end apart by (ms)	Ljudets och bildens slut får avvika med högst (ms)
+	Streams the plan does not expect	Strömmar som planen inte väntar sig
+	Discard Changes	Förkasta ändringar
+	Saved.	Sparad.
+	Web delivery	Webbleverans
+	Broadcast (EBU R 128)	Sändning (EBU R 128)
+	Archive: FFV1 in Matroska	Arkiv: FFV1 i Matroska
+	Archive: ProRes in QuickTime	Arkiv: ProRes i QuickTime
+	Mezzanine	Mellanformat (mezzanine)
+	Blank (basic checks only)	Tom (bara grundkontroller)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Filer för streaming och nedladdning: ljudstyrka, toppar, bild och ren avkodning.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Leverans för sändning enligt EBU R 128: -23 LUFS, true peak, bildexakt längd.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Förlustfritt arkiv: FFV1 i Matroska, minst 10 bitar, PCM-ljud på minst 24 bitar.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arkiv eller master: ProRes 422 HQ eller 4444 i QuickTime, PCM-ljud.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Arbetskopia mellan stegen: ProRes eller DNxHR, PCM-ljud, mänsklig granskning är valfri.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Öppnar, avkodar och räknar bara bilder: en utgångspunkt för dina egna gränser.
+	from	från
+	to	till
+	Built-in	Inbyggd
+	Requirement	Krav
+	Passes from	Uppfyller från
+	Passes to	Uppfyller till
+	Warns outside	Varnar utanför
+	Container and video	Behållare och video
+	Checks	Kontroller
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Det här är en inbyggd profil. Ge den ett eget namn och spara den: kopian kan du ändra fritt.
+	Your own profile. Saving it raises its version.	Din egen profil. När du sparar höjs dess version.
+	Save as My Profile	Spara som min profil
+	Needed	Måste fyllas i
+	Not a valid value	Ogiltigt värde
+	Needed when a warning band is set	Krävs när ett varningsområde är angivet
+	Needed when a warning list is set	Krävs när en varningslista är angiven
+	Some values are not valid; they are marked next to the field.	Vissa värden är ogiltiga; de är markerade intill fältet.

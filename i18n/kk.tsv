@@ -6715,3 +6715,62 @@ export.summary	Low	төмен
 	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
 	Tracking {done}/{total}	Бақылау {done}/{total}
 	Plane applied	Жазықтық қолданылды
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Сәйкес келеді
+	Warns	Ескертеді
+	Profile…	Профиль…
+	Look at, copy or change the limits of this profile	Осы профильдің шектерін қарау, көшіру немесе өзгерту
+	Quality Check Profile	Сапаны тексеру профилі
+	Mandatory	Міндетті
+	Optional	Міндетті емес
+	Ignore	Елемеу
+	Forbid	Тыйым салу
+	Require	Талап ету
+	Warn	Ескерту
+	Name (id)	Атауы (id)
+	Human review	Адамның тексеруі
+	Containers allowed	Рұқсат етілген контейнерлер
+	Video codecs	Бейнекодектер
+	Bit depth	Биттік тереңдік
+	Chroma subsampling	Түстің төмен іріктелуі (chroma)
+	Alpha channel	Альфа арна
+	Audio codecs	Аудиокодектер
+	Sample rate (Hz)	Іріктеу жиілігі (Hz)
+	True peak at most (dBTP)	Нақты шың ең көбі (dBTP)
+	Programme loudness (LUFS)	Бағдарламаның қаттылығы (LUFS)
+	A file with decode errors always fails.	Декодтау қателері бар файл әрқашан өтпейді.
+	Frame count may differ by	Кадр саны ең көбі мынаған ерекшеленуі мүмкін
+	Duration may differ by (ms)	Ұзақтығы ең көбі мынаған ерекшеленуі мүмкін (ms)
+	Audio and picture end apart by (ms)	Дыбыс пен суреттің соңы ең көбі мынаған ерекшеленуі мүмкін (ms)
+	Streams the plan does not expect	Жоспар күтпейтін ағындар
+	Discard Changes	Өзгерістерден бас тарту
+	Saved.	Сақталды.
+	Web delivery	Веб-жеткізу
+	Broadcast (EBU R 128)	Хабар тарату (EBU R 128)
+	Archive: FFV1 in Matroska	Мұрағат: Matroska ішіндегі FFV1
+	Archive: ProRes in QuickTime	Мұрағат: QuickTime ішіндегі ProRes
+	Mezzanine	Аралық (mezzanine)
+	Blank (basic checks only)	Бос (тек негізгі тексерулер)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Стриминг пен жүктеуге арналған файлдар: қаттылық, шыңдар, сурет және таза декодтау.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 бойынша хабар таратуға тапсыру: -23 LUFS, нақты шың, кадрға дейінгі дәл ұзындық.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Шығынсыз мұрағат: Matroska ішіндегі FFV1, кемінде 10 бит, кемінде 24 биттік PCM дыбыс.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Мұрағат немесе мастер: QuickTime ішіндегі ProRes 422 HQ немесе 4444, PCM дыбыс.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Қадамдар арасындағы жұмыс көшірмесі: ProRes немесе DNxHR, PCM дыбыс, адамның тексеруі міндетті емес.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Тек ашады, декодтайды және кадрларды санайды: өз шектеріңізге арналған бастапқы нүкте.
+	from	бастап
+	to	дейін
+	Built-in	Кірістірілген
+	Requirement	Талап
+	Passes from	Мынадан бастап сәйкес
+	Passes to	Мынаған дейін сәйкес
+	Warns outside	Одан тыс ескертеді
+	Container and video	Контейнер және бейне
+	Checks	Тексерулер
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Бұл кірістірілген профиль. Оған өз атыңызды беріп сақтаңыз: көшірмені еркін өзгертуге болады.
+	Your own profile. Saving it raises its version.	Өз профиліңіз. Сақтау оның нұсқасын арттырады.
+	Save as My Profile	Менің профилім ретінде сақтау
+	Needed	Толтыру міндетті
+	Not a valid value	Жарамсыз мән
+	Needed when a warning band is set	Ескерту аймағы берілгенде міндетті
+	Needed when a warning list is set	Ескерту тізімі берілгенде міндетті
+	Some values are not valid; they are marked next to the field.	Кейбір мәндер жарамсыз; олар өрістің жанында белгіленген.

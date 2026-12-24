@@ -6716,3 +6716,62 @@ export.summary	Low	ниско
 	Track plane forward and apply	Следи равнината напред и приложи
 	Tracking {done}/{total}	Следене {done}/{total}
 	Plane applied	Равнината е приложена
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Отговаря
+	Warns	Предупреждава
+	Profile…	Профил…
+	Look at, copy or change the limits of this profile	Прегледайте, копирайте или променете границите на този профил
+	Quality Check Profile	Профил за проверка на качеството
+	Mandatory	Задължително
+	Optional	По избор
+	Ignore	Пренебрегване
+	Forbid	Забраняване
+	Require	Изискване
+	Warn	Предупреждение
+	Name (id)	Име (идентификатор)
+	Human review	Преглед от човек
+	Containers allowed	Разрешени контейнери
+	Video codecs	Видеокодеци
+	Bit depth	Битова дълбочина
+	Chroma subsampling	Подсемплиране на цвета (chroma)
+	Alpha channel	Алфа канал
+	Audio codecs	Аудиокодеци
+	Sample rate (Hz)	Честота на дискретизация (Hz)
+	True peak at most (dBTP)	Пиково ниво най-много (dBTP)
+	Programme loudness (LUFS)	Сила на звука на програмата (LUFS)
+	A file with decode errors always fails.	Файл с грешки при декодиране винаги не издържа проверката.
+	Frame count may differ by	Броят кадри може да се различава най-много с
+	Duration may differ by (ms)	Продължителността може да се различава най-много с (ms)
+	Audio and picture end apart by (ms)	Краят на звука и картината може да се различава най-много с (ms)
+	Streams the plan does not expect	Потоци, които планът не очаква
+	Discard Changes	Отхвърляне на промените
+	Saved.	Запазено.
+	Web delivery	Уеб публикуване
+	Broadcast (EBU R 128)	Излъчване (EBU R 128)
+	Archive: FFV1 in Matroska	Архив: FFV1 в Matroska
+	Archive: ProRes in QuickTime	Архив: ProRes в QuickTime
+	Mezzanine	Междинен (mezzanine)
+	Blank (basic checks only)	Празен (само основни проверки)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Файлове за стрийминг и изтегляне: сила на звука, пикове, картина и чисто декодиране.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Предаване за излъчване по EBU R 128: -23 LUFS, истинско пиково ниво, точна дължина в кадри.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Архив без загуби: FFV1 в Matroska, поне 10 бита, PCM звук от поне 24 бита.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Архив или мастер: ProRes 422 HQ или 4444 в QuickTime, PCM звук.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Работно копие между стъпките: ProRes или DNxHR, PCM звук, прегледът от човек не е задължителен.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Само отваря, декодира и брои кадрите: изходна точка за собствени граници.
+	from	от
+	to	до
+	Built-in	Вградени
+	Requirement	Изискване
+	Passes from	Отговаря от
+	Passes to	Отговаря до
+	Warns outside	Предупреждава извън
+	Container and video	Контейнер и видео
+	Checks	Проверки
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Това е вграден профил. Дайте му собствено име и го запазете: копието е ваше за промяна.
+	Your own profile. Saving it raises its version.	Собствен профил. Запазването повишава версията му.
+	Save as My Profile	Запазване като мой профил
+	Needed	Задължително попълване
+	Not a valid value	Невалидна стойност
+	Needed when a warning band is set	Задължително, когато е зададена зона за предупреждение
+	Needed when a warning list is set	Задължително, когато е зададен списък за предупреждение
+	Some values are not valid; they are marked next to the field.	Някои стойности не са валидни; те са отбелязани до полето.

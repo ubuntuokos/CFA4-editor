@@ -6716,3 +6716,62 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Atitinka
+	Warns	Perspėja
+	Profile…	Profilis…
+	Look at, copy or change the limits of this profile	Peržiūrėkite, nukopijuokite arba pakeiskite šio profilio ribas
+	Quality Check Profile	Kokybės patikros profilis
+	Mandatory	Privaloma
+	Optional	Neprivaloma
+	Ignore	Ignoruoti
+	Forbid	Drausti
+	Require	Reikalauti
+	Warn	Įspėti
+	Name (id)	Pavadinimas (id)
+	Human review	Žmogaus peržiūra
+	Containers allowed	Leidžiami konteineriai
+	Video codecs	Vaizdo kodekai
+	Bit depth	Bitų gylis
+	Chroma subsampling	Spalvų posluoksnis (chroma)
+	Alpha channel	Alfa kanalas
+	Audio codecs	Garso kodekai
+	Sample rate (Hz)	Diskretizavimo dažnis (Hz)
+	True peak at most (dBTP)	Tikroji smailė daugiausiai (dBTP)
+	Programme loudness (LUFS)	Programos garsumas (LUFS)
+	A file with decode errors always fails.	Failas su dekodavimo klaidomis visada neišlaiko.
+	Frame count may differ by	Kadrų skaičius gali skirtis daugiausiai
+	Duration may differ by (ms)	Trukmė gali skirtis daugiausiai (ms)
+	Audio and picture end apart by (ms)	Garso ir vaizdo pabaiga gali skirtis daugiausiai (ms)
+	Streams the plan does not expect	Srautai, kurių planas nesitiki
+	Discard Changes	Atmesti pakeitimus
+	Saved.	Išsaugota.
+	Web delivery	Pateikimas internete
+	Broadcast (EBU R 128)	Transliavimas (EBU R 128)
+	Archive: FFV1 in Matroska	Archyvas: FFV1 Matroska
+	Archive: ProRes in QuickTime	Archyvas: ProRes QuickTime
+	Mezzanine	Tarpinis (mezzanine)
+	Blank (basic checks only)	Tuščias (tik pagrindinės patikros)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Failai srautiniam perdavimui ir atsisiuntimui: garsumas, smailės, vaizdas ir švarus dekodavimas.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Perdavimas transliuoti pagal EBU R 128: -23 LUFS, tikroji smailė, iki kadro tiksli trukmė.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Archyvas be nuostolių: FFV1 Matroska, bent 10 bitų, PCM garsas bent 24 bitų.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archyvas arba meistras: ProRes 422 HQ arba 4444 QuickTime, PCM garsas.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Darbinė kopija tarp žingsnių: ProRes arba DNxHR, PCM garsas, žmogaus peržiūra neprivaloma.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Tik atidaro, dekoduoja ir skaičiuoja kadrus: pradžios taškas savoms riboms.
+	from	nuo
+	to	iki
+	Built-in	Įtaisytas
+	Requirement	Reikalavimas
+	Passes from	Atitinka nuo
+	Passes to	Atitinka iki
+	Warns outside	Perspėja už ribų
+	Container and video	Konteineris ir vaizdo įrašas
+	Checks	Patikros
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Tai įtaisytas profilis. Suteikite jam savo pavadinimą ir išsaugokite: kopiją galite laisvai keisti.
+	Your own profile. Saving it raises its version.	Jūsų profilis. Išsaugojus padidėja jo versija.
+	Save as My Profile	Išsaugoti kaip mano profilį
+	Needed	Būtina užpildyti
+	Not a valid value	Netinkama reikšmė
+	Needed when a warning band is set	Privaloma, kai nustatyta įspėjimo juosta
+	Needed when a warning list is set	Privaloma, kai nustatytas įspėjimo sąrašas
+	Some values are not valid; they are marked next to the field.	Kai kurios reikšmės netinkamos; jos pažymėtos prie lauko.

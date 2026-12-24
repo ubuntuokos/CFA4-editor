@@ -2897,6 +2897,8 @@ def test_qc_window_drops_stale_replies_and_reports_failures(app):
             self.pending = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.pending.append((command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -2993,6 +2995,8 @@ def test_qc_window_shows_the_frame_at_a_flagged_time_code(app):
             self.sent = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.sent.append(("execute", command, dict(params or {}), on_reply, on_error))
             return 0
 

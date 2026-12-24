@@ -6715,3 +6715,62 @@ export.summary	Low	matala
 	Track plane forward and apply	Seuraa tasoa eteenpäin ja käytä
 	Tracking {done}/{total}	Seurataan {done}/{total}
 	Plane applied	Taso käytetty
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Täyttää
+	Warns	Varoittaa
+	Profile…	Profiili…
+	Look at, copy or change the limits of this profile	Katso, kopioi tai muuta tämän profiilin rajoja
+	Quality Check Profile	Laadunvalvontaprofiili
+	Mandatory	Pakollinen
+	Optional	Valinnainen
+	Ignore	Ohita
+	Forbid	Kiellä
+	Require	Vaadi
+	Warn	Varoita
+	Name (id)	Nimi (tunnus)
+	Human review	Ihmisen tarkastus
+	Containers allowed	Sallitut säiliöt
+	Video codecs	Videokoodekit
+	Bit depth	Bittisyvyys
+	Chroma subsampling	Värin alinäytteistys (chroma)
+	Alpha channel	Alfakanava
+	Audio codecs	Äänikoodekit
+	Sample rate (Hz)	Näytteenottotaajuus (Hz)
+	True peak at most (dBTP)	Todellinen huippu enintään (dBTP)
+	Programme loudness (LUFS)	Ohjelman äänekkyys (LUFS)
+	A file with decode errors always fails.	Tiedosto, jossa on dekoodausvirheitä, ei koskaan läpäise.
+	Frame count may differ by	Kuvien määrä saa poiketa enintään
+	Duration may differ by (ms)	Kesto saa poiketa enintään (ms)
+	Audio and picture end apart by (ms)	Äänen ja kuvan loppu saavat poiketa enintään (ms)
+	Streams the plan does not expect	Virrat, joita suunnitelma ei odota
+	Discard Changes	Hylkää muutokset
+	Saved.	Tallennettu.
+	Web delivery	Verkkojulkaisu
+	Broadcast (EBU R 128)	Lähetys (EBU R 128)
+	Archive: FFV1 in Matroska	Arkisto: FFV1 Matroskassa
+	Archive: ProRes in QuickTime	Arkisto: ProRes QuickTimessa
+	Mezzanine	Välimuoto (mezzanine)
+	Blank (basic checks only)	Tyhjä (vain perustarkistukset)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Suoratoiston ja latauksen tiedostot: äänekkyys, huiput, kuva ja puhdas dekoodaus.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Lähetysluovutus EBU R 128:n mukaan: -23 LUFS, todellinen huippu, kuvatarkka pituus.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Häviötön arkisto: FFV1 Matroskassa, vähintään 10 bittiä, PCM-ääni vähintään 24 bittiä.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arkisto tai master: ProRes 422 HQ tai 4444 QuickTimessa, PCM-ääni.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Työkopio vaiheiden välillä: ProRes tai DNxHR, PCM-ääni, ihmisen tarkastus ei ole pakollinen.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Vain avaa, dekoodaa ja laskee kuvat: lähtökohta omille rajoillesi.
+	from	alkaen
+	to	asti
+	Built-in	Sisäänrakennettu
+	Requirement	Vaatimus
+	Passes from	Täyttää alkaen
+	Passes to	Täyttää asti
+	Warns outside	Varoittaa ulkopuolella
+	Container and video	Säiliö ja video
+	Checks	Tarkistukset
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Tämä on sisäänrakennettu profiili. Anna sille oma nimi ja tallenna se: kopiota voit muokata vapaasti.
+	Your own profile. Saving it raises its version.	Oma profiili. Tallennus nostaa sen versiota.
+	Save as My Profile	Tallenna omaksi profiiliksi
+	Needed	Pakko täyttää
+	Not a valid value	Virheellinen arvo
+	Needed when a warning band is set	Pakollinen, kun varoitusalue on asetettu
+	Needed when a warning list is set	Pakollinen, kun varoitusluettelo on asetettu
+	Some values are not valid; they are marked next to the field.	Jotkin arvot ovat virheellisiä; ne on merkitty kentän viereen.

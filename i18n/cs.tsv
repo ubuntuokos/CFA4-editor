@@ -6713,3 +6713,62 @@ export.summary	Low	nízká
 	Track plane forward and apply	Sledovat rovinu vpřed a použít
 	Tracking {done}/{total}	Sledování {done}/{total}
 	Plane applied	Rovina použita
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vyhovuje
+	Warns	Varuje
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Prohlédněte si, zkopírujte nebo změňte meze tohoto profilu
+	Quality Check Profile	Profil kontroly kvality
+	Mandatory	Povinné
+	Optional	Volitelné
+	Ignore	Ignorovat
+	Forbid	Zakázat
+	Require	Vyžadovat
+	Warn	Varování
+	Name (id)	Název (id)
+	Human review	Lidská kontrola
+	Containers allowed	Povolené kontejnery
+	Video codecs	Videokodeky
+	Bit depth	Bitová hloubka
+	Chroma subsampling	Podvzorkování barev (chroma)
+	Alpha channel	Alfa kanál
+	Audio codecs	Zvukové kodeky
+	Sample rate (Hz)	Vzorkovací frekvence (Hz)
+	True peak at most (dBTP)	Skutečná špička nejvýše (dBTP)
+	Programme loudness (LUFS)	Hlasitost programu (LUFS)
+	A file with decode errors always fails.	Soubor s chybami dekódování vždy propadne.
+	Frame count may differ by	Počet snímků se smí lišit nejvýše o
+	Duration may differ by (ms)	Délka se smí lišit nejvýše o (ms)
+	Audio and picture end apart by (ms)	Konec zvuku a obrazu se smí lišit nejvýše o (ms)
+	Streams the plan does not expect	Streamy, které plán neočekává
+	Discard Changes	Zahodit změny
+	Saved.	Uloženo.
+	Web delivery	Webové publikování
+	Broadcast (EBU R 128)	Vysílání (EBU R 128)
+	Archive: FFV1 in Matroska	Archiv: FFV1 v Matroska
+	Archive: ProRes in QuickTime	Archiv: ProRes v QuickTime
+	Mezzanine	Mezistupeň (mezzanine)
+	Blank (basic checks only)	Prázdný (jen základní kontroly)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Soubory pro streamování a stahování: hlasitost, špičky, obraz a čisté dekódování.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Předání pro vysílání podle EBU R 128: -23 LUFS, skutečná špička, délka přesná na snímek.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Bezeztrátový archiv: FFV1 v Matroska, alespoň 10 bitů, PCM zvuk alespoň 24 bitů.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archiv nebo master: ProRes 422 HQ nebo 4444 v QuickTime, PCM zvuk.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Pracovní kopie mezi kroky: ProRes nebo DNxHR, PCM zvuk, lidská kontrola není povinná.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Jen otevře, dekóduje a spočítá snímky: výchozí bod pro vlastní meze.
+	from	od
+	to	do
+	Built-in	Vestavěné
+	Requirement	Požadavek
+	Passes from	Vyhovuje od
+	Passes to	Vyhovuje do
+	Warns outside	Varuje mimo
+	Container and video	Kontejner a video
+	Checks	Kontroly
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Toto je vestavěný profil. Dejte mu vlastní název a uložte ho: kopii můžete libovolně upravit.
+	Your own profile. Saving it raises its version.	Vlastní profil. Uložením se zvýší jeho verze.
+	Save as My Profile	Uložit jako můj profil
+	Needed	Povinné vyplnit
+	Not a valid value	Neplatná hodnota
+	Needed when a warning band is set	Povinné, je-li zadáno pásmo varování
+	Needed when a warning list is set	Povinné, je-li zadán seznam varování
+	Some values are not valid; they are marked next to the field.	Některé hodnoty nejsou platné; jsou označeny u pole.

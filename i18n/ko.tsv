@@ -6707,3 +6707,62 @@
 	Track plane forward and apply	평면을 앞으로 추적하고 적용
 	Tracking {done}/{total}	추적 중 {done}/{total}
 	Plane applied	평면이 적용됨
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	충족
+	Warns	경고
+	Profile…	프로필…
+	Look at, copy or change the limits of this profile	이 프로필의 한계값을 보거나 복사하거나 변경합니다
+	Quality Check Profile	품질 검사 프로필
+	Mandatory	필수
+	Optional	선택
+	Ignore	무시
+	Forbid	금지
+	Require	요구
+	Warn	경고함
+	Name (id)	이름(ID)
+	Human review	사람의 검토
+	Containers allowed	허용되는 컨테이너
+	Video codecs	비디오 코덱
+	Bit depth	비트 깊이
+	Chroma subsampling	크로마 서브샘플링
+	Alpha channel	알파 채널
+	Audio codecs	오디오 코덱
+	Sample rate (Hz)	샘플레이트(Hz)
+	True peak at most (dBTP)	트루 피크 최대(dBTP)
+	Programme loudness (LUFS)	프로그램 음량(LUFS)
+	A file with decode errors always fails.	디코딩 오류가 있는 파일은 항상 불합격입니다.
+	Frame count may differ by	프레임 수의 허용 차이
+	Duration may differ by (ms)	길이의 허용 차이(ms)
+	Audio and picture end apart by (ms)	소리와 화면 끝의 허용 차이(ms)
+	Streams the plan does not expect	계획에 없는 스트림
+	Discard Changes	변경 사항 버리기
+	Saved.	저장했습니다.
+	Web delivery	웹 전달
+	Broadcast (EBU R 128)	방송(EBU R 128)
+	Archive: FFV1 in Matroska	아카이브: Matroska의 FFV1
+	Archive: ProRes in QuickTime	아카이브: QuickTime의 ProRes
+	Mezzanine	중간 형식(mezzanine)
+	Blank (basic checks only)	빈 프로필(기본 검사만)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	스트리밍과 다운로드용 파일: 음량, 피크, 화면, 깨끗한 디코딩.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128에 따른 방송 납품: -23 LUFS, 트루 피크, 프레임 단위로 정확한 길이.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	무손실 아카이브: Matroska의 FFV1, 10비트 이상, 24비트 이상 PCM 오디오.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	아카이브 또는 마스터: QuickTime의 ProRes 422 HQ 또는 4444, PCM 오디오.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	단계 사이의 작업용 사본: ProRes 또는 DNxHR, PCM 오디오, 사람의 검토는 선택 사항.
+	Only opens, decodes and counts frames: a starting point for your own limits.	열고, 디코딩하고, 프레임을 세기만 합니다. 자신만의 한계값을 위한 출발점입니다.
+	from	부터
+	to	까지
+	Built-in	기본 제공
+	Requirement	요구 사항
+	Passes from	충족 하한
+	Passes to	충족 상한
+	Warns outside	범위 밖에서 경고
+	Container and video	컨테이너와 비디오
+	Checks	검사
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	기본 제공 프로필입니다. 이름을 지어 저장하세요. 복사본은 자유롭게 변경할 수 있습니다.
+	Your own profile. Saving it raises its version.	내 프로필입니다. 저장하면 버전이 올라갑니다.
+	Save as My Profile	내 프로필로 저장
+	Needed	반드시 입력해야 합니다
+	Not a valid value	잘못된 값
+	Needed when a warning band is set	경고 범위를 지정하면 필수
+	Needed when a warning list is set	경고 목록을 지정하면 필수
+	Some values are not valid; they are marked next to the field.	일부 값이 올바르지 않습니다. 필드 옆에 표시했습니다.

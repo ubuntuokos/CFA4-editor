@@ -6713,3 +6713,62 @@ export.summary	Low	thấp
 	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
 	Tracking {done}/{total}	Đang theo dõi {done}/{total}
 	Plane applied	Đã áp dụng mặt phẳng
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Đạt
+	Warns	Cảnh báo
+	Profile…	Hồ sơ…
+	Look at, copy or change the limits of this profile	Xem, sao chép hoặc thay đổi các giới hạn của hồ sơ này
+	Quality Check Profile	Hồ sơ kiểm tra chất lượng
+	Mandatory	Bắt buộc
+	Optional	Tùy chọn
+	Ignore	Bỏ qua
+	Forbid	Cấm
+	Require	Yêu cầu
+	Warn	Cảnh báo
+	Name (id)	Tên (id)
+	Human review	Người xem xét
+	Containers allowed	Vùng chứa được phép
+	Video codecs	Codec video
+	Bit depth	Độ sâu bit
+	Chroma subsampling	Lấy mẫu con màu (chroma)
+	Alpha channel	Kênh alpha
+	Audio codecs	Codec âm thanh
+	Sample rate (Hz)	Tần số lấy mẫu (Hz)
+	True peak at most (dBTP)	Đỉnh thực tối đa (dBTP)
+	Programme loudness (LUFS)	Độ lớn chương trình (LUFS)
+	A file with decode errors always fails.	Tệp có lỗi giải mã luôn không đạt.
+	Frame count may differ by	Số khung hình có thể chênh lệch tối đa
+	Duration may differ by (ms)	Thời lượng có thể chênh lệch tối đa (ms)
+	Audio and picture end apart by (ms)	Phần cuối của âm thanh và hình ảnh có thể chênh lệch tối đa (ms)
+	Streams the plan does not expect	Luồng mà kế hoạch không mong đợi
+	Discard Changes	Bỏ thay đổi
+	Saved.	Đã lưu.
+	Web delivery	Giao qua web
+	Broadcast (EBU R 128)	Phát sóng (EBU R 128)
+	Archive: FFV1 in Matroska	Lưu trữ: FFV1 trong Matroska
+	Archive: ProRes in QuickTime	Lưu trữ: ProRes trong QuickTime
+	Mezzanine	Trung gian (mezzanine)
+	Blank (basic checks only)	Trống (chỉ kiểm tra cơ bản)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Tệp để phát trực tuyến và tải xuống: độ lớn, đỉnh, hình ảnh và giải mã sạch.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Giao để phát sóng theo EBU R 128: -23 LUFS, đỉnh thực, độ dài chính xác từng khung hình.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Lưu trữ không mất dữ liệu: FFV1 trong Matroska, ít nhất 10 bit, âm thanh PCM ít nhất 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Lưu trữ hoặc bản gốc: ProRes 422 HQ hoặc 4444 trong QuickTime, âm thanh PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Bản làm việc giữa các bước: ProRes hoặc DNxHR, âm thanh PCM, người xem xét là tùy chọn.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Chỉ mở, giải mã và đếm khung hình: điểm khởi đầu cho các giới hạn của riêng bạn.
+	from	từ
+	to	đến
+	Built-in	Có sẵn
+	Requirement	Yêu cầu
+	Passes from	Đạt từ
+	Passes to	Đạt đến
+	Warns outside	Cảnh báo ngoài
+	Container and video	Vùng chứa và video
+	Checks	Kiểm tra
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Đây là hồ sơ có sẵn. Hãy đặt tên riêng và lưu lại: bạn có thể tự do sửa bản sao.
+	Your own profile. Saving it raises its version.	Hồ sơ của riêng bạn. Lưu sẽ tăng phiên bản của nó.
+	Save as My Profile	Lưu thành hồ sơ của tôi
+	Needed	Bắt buộc điền
+	Not a valid value	Giá trị không hợp lệ
+	Needed when a warning band is set	Bắt buộc khi đã đặt dải cảnh báo
+	Needed when a warning list is set	Bắt buộc khi đã đặt danh sách cảnh báo
+	Some values are not valid; they are marked next to the field.	Một số giá trị không hợp lệ; chúng được đánh dấu cạnh trường.

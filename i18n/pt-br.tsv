@@ -6723,3 +6723,62 @@
 	Track plane forward and apply	Rastrear o plano para frente e aplicar
 	Tracking {done}/{total}	Rastreando {done}/{total}
 	Plane applied	Plano aplicado
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Atende
+	Warns	Avisa
+	Profile…	Perfil…
+	Look at, copy or change the limits of this profile	Veja, copie ou altere os limites deste perfil
+	Quality Check Profile	Perfil de verificação de qualidade
+	Mandatory	Obrigatório
+	Optional	Opcional
+	Ignore	Ignorar
+	Forbid	Proibir
+	Require	Exigir
+	Warn	Avisar
+	Name (id)	Nome (id)
+	Human review	Revisão humana
+	Containers allowed	Contêineres permitidos
+	Video codecs	Codecs de vídeo
+	Bit depth	Profundidade de bits
+	Chroma subsampling	Subamostragem de cor (chroma)
+	Alpha channel	Canal alfa
+	Audio codecs	Codecs de áudio
+	Sample rate (Hz)	Taxa de amostragem (Hz)
+	True peak at most (dBTP)	Pico real no máximo (dBTP)
+	Programme loudness (LUFS)	Sonoridade do programa (LUFS)
+	A file with decode errors always fails.	Um arquivo com erros de decodificação sempre reprova.
+	Frame count may differ by	A contagem de quadros pode diferir no máximo em
+	Duration may differ by (ms)	A duração pode diferir no máximo em (ms)
+	Audio and picture end apart by (ms)	O fim do áudio e da imagem pode diferir no máximo em (ms)
+	Streams the plan does not expect	Fluxos que o plano não espera
+	Discard Changes	Descartar alterações
+	Saved.	Salvo.
+	Web delivery	Entrega para web
+	Broadcast (EBU R 128)	Transmissão (EBU R 128)
+	Archive: FFV1 in Matroska	Arquivo: FFV1 em Matroska
+	Archive: ProRes in QuickTime	Arquivo: ProRes em QuickTime
+	Mezzanine	Intermediário (mezzanine)
+	Blank (basic checks only)	Vazio (somente verificações básicas)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Arquivos para streaming e download: sonoridade, picos, imagem e decodificação limpa.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Entrega para transmissão conforme EBU R 128: -23 LUFS, pico real, duração exata ao quadro.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arquivo sem perdas: FFV1 em Matroska, pelo menos 10 bits, áudio PCM de pelo menos 24 bits.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arquivo ou master: ProRes 422 HQ ou 4444 em QuickTime, áudio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Cópia de trabalho entre etapas: ProRes ou DNxHR, áudio PCM, revisão humana opcional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Só abre, decodifica e conta quadros: um ponto de partida para os seus próprios limites.
+	from	de
+	to	até
+	Built-in	Integrado
+	Requirement	Requisito
+	Passes from	Atende a partir de
+	Passes to	Atende até
+	Warns outside	Avisa fora de
+	Container and video	Contêiner e vídeo
+	Checks	Verificações
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Este é um perfil integrado. Dê a ele um nome próprio e salve: a cópia é sua para alterar.
+	Your own profile. Saving it raises its version.	Perfil próprio. Salvar aumenta a versão dele.
+	Save as My Profile	Salvar como meu perfil
+	Needed	Preenchimento obrigatório
+	Not a valid value	Valor inválido
+	Needed when a warning band is set	Obrigatório quando uma faixa de aviso está definida
+	Needed when a warning list is set	Obrigatório quando uma lista de aviso está definida
+	Some values are not valid; they are marked next to the field.	Alguns valores são inválidos; eles estão marcados ao lado do campo.

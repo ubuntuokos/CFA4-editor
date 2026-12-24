@@ -6716,3 +6716,62 @@ export.summary	Low	დაბალი
 	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
 	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
 	Plane applied	სიბრტყე გამოყენებულია
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	აკმაყოფილებს
+	Warns	აფრთხილებს
+	Profile…	პროფილი…
+	Look at, copy or change the limits of this profile	ნახეთ, დააკოპირეთ ან შეცვალეთ ამ პროფილის ზღვრები
+	Quality Check Profile	ხარისხის შემოწმების პროფილი
+	Mandatory	სავალდებულო
+	Optional	არასავალდებულო
+	Ignore	იგნორირება
+	Forbid	აკრძალვა
+	Require	მოთხოვნა
+	Warn	გაფრთხილება
+	Name (id)	სახელი (id)
+	Human review	ადამიანის მიერ შემოწმება
+	Containers allowed	დაშვებული კონტეინერები
+	Video codecs	ვიდეოკოდეკები
+	Bit depth	ბიტური სიღრმე
+	Chroma subsampling	ფერის ქვედისკრეტიზაცია (chroma)
+	Alpha channel	ალფა არხი
+	Audio codecs	აუდიოკოდეკები
+	Sample rate (Hz)	დისკრეტიზაციის სიხშირე (Hz)
+	True peak at most (dBTP)	ჭეშმარიტი პიკი მაქსიმუმ (dBTP)
+	Programme loudness (LUFS)	პროგრამის სიმძლავრე (LUFS)
+	A file with decode errors always fails.	დეკოდირების შეცდომების მქონე ფაილი ყოველთვის ვერ გადის.
+	Frame count may differ by	კადრების რაოდენობა შეიძლება განსხვავდებოდეს მაქსიმუმ
+	Duration may differ by (ms)	ხანგრძლივობა შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Audio and picture end apart by (ms)	ხმისა და სურათის დასასრული შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Streams the plan does not expect	ნაკადები, რომლებსაც გეგმა არ ელოდება
+	Discard Changes	ცვლილებების გაუქმება
+	Saved.	შენახულია.
+	Web delivery	ვებ-მიწოდება
+	Broadcast (EBU R 128)	მაუწყებლობა (EBU R 128)
+	Archive: FFV1 in Matroska	არქივი: FFV1 Matroska-ში
+	Archive: ProRes in QuickTime	არქივი: ProRes QuickTime-ში
+	Mezzanine	შუალედური (mezzanine)
+	Blank (basic checks only)	ცარიელი (მხოლოდ ძირითადი შემოწმებები)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	ფაილები სტრიმინგისა და ჩამოტვირთვისთვის: სიმძლავრე, პიკები, სურათი და სუფთა დეკოდირება.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	მაუწყებლობისთვის გადაცემა EBU R 128-ის მიხედვით: -23 LUFS, ჭეშმარიტი პიკი, კადრამდე ზუსტი სიგრძე.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	დანაკარგების გარეშე არქივი: FFV1 Matroska-ში, მინიმუმ 10 ბიტი, PCM ხმა მინიმუმ 24 ბიტით.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	არქივი ან მასტერი: ProRes 422 HQ ან 4444 QuickTime-ში, PCM ხმა.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	სამუშაო ასლი ეტაპებს შორის: ProRes ან DNxHR, PCM ხმა, ადამიანის მიერ შემოწმება არასავალდებულოა.
+	Only opens, decodes and counts frames: a starting point for your own limits.	მხოლოდ ხსნის, აკოდირებს და ითვლის კადრებს: საწყისი წერტილი თქვენი საკუთარი ზღვრებისთვის.
+	from	დან
+	to	მდე
+	Built-in	ჩაშენებული
+	Requirement	მოთხოვნა
+	Passes from	აკმაყოფილებს დან
+	Passes to	აკმაყოფილებს მდე
+	Warns outside	აფრთხილებს ამის გარეთ
+	Container and video	კონტეინერი და ვიდეო
+	Checks	შემოწმებები
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	ეს ჩაშენებული პროფილია. მიანიჭეთ საკუთარი სახელი და შეინახეთ: ასლის შეცვლა თავისუფლად შეგიძლიათ.
+	Your own profile. Saving it raises its version.	თქვენი საკუთარი პროფილი. შენახვა აზრდის მის ვერსიას.
+	Save as My Profile	შენახვა ჩემს პროფილად
+	Needed	სავალდებულოა შევსება
+	Not a valid value	არასწორი მნიშვნელობა
+	Needed when a warning band is set	სავალდებულოა, როცა გაფრთხილების ზოლია მითითებული
+	Needed when a warning list is set	სავალდებულოა, როცა გაფრთხილების სიაა მითითებული
+	Some values are not valid; they are marked next to the field.	ზოგიერთი მნიშვნელობა არასწორია; ისინი ველის გვერდითაა მონიშნული.

@@ -6715,3 +6715,62 @@ export.summary	Low	madal
 	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
 	Tracking {done}/{total}	Jälgimine {done}/{total}
 	Plane applied	Tasapind rakendatud
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vastab
+	Warns	Hoiatab
+	Profile…	Profiil…
+	Look at, copy or change the limits of this profile	Vaata, kopeeri või muuda selle profiili piirväärtusi
+	Quality Check Profile	Kvaliteedikontrolli profiil
+	Mandatory	Kohustuslik
+	Optional	Valikuline
+	Ignore	Eira
+	Forbid	Keela
+	Require	Nõua
+	Warn	Hoiata
+	Name (id)	Nimi (id)
+	Human review	Inimese ülevaatus
+	Containers allowed	Lubatud konteinerid
+	Video codecs	Videokoodekid
+	Bit depth	Bitisügavus
+	Chroma subsampling	Värvi alamdiskreetimine (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Helikoodekid
+	Sample rate (Hz)	Diskreetimissagedus (Hz)
+	True peak at most (dBTP)	Tegelik tipp kõige rohkem (dBTP)
+	Programme loudness (LUFS)	Programmi valjus (LUFS)
+	A file with decode errors always fails.	Dekodeerimisvigadega fail kukub alati läbi.
+	Frame count may differ by	Kaadrite arv võib erineda kõige rohkem
+	Duration may differ by (ms)	Kestus võib erineda kõige rohkem (ms)
+	Audio and picture end apart by (ms)	Heli ja pildi lõpp võivad erineda kõige rohkem (ms)
+	Streams the plan does not expect	Vood, mida plaan ei oota
+	Discard Changes	Loobu muudatustest
+	Saved.	Salvestatud.
+	Web delivery	Veebis edastamine
+	Broadcast (EBU R 128)	Ringhääling (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiiv: FFV1 Matroskas
+	Archive: ProRes in QuickTime	Arhiiv: ProRes QuickTime'is
+	Mezzanine	Vaheformaat (mezzanine)
+	Blank (basic checks only)	Tühi (ainult põhikontrollid)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Voogedastuse ja allalaadimise failid: valjus, tipud, pilt ja puhas dekodeerimine.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Ringhäälingu üleandmine EBU R 128 järgi: -23 LUFS, tegelik tipp, kaadritäpne pikkus.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Kadudeta arhiiv: FFV1 Matroskas, vähemalt 10 bitti, PCM-heli vähemalt 24 bitti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiiv või master: ProRes 422 HQ või 4444 QuickTime'is, PCM-heli.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Töökoopia sammude vahel: ProRes või DNxHR, PCM-heli, inimese ülevaatus pole kohustuslik.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Ainult avab, dekodeerib ja loendab kaadreid: lähtepunkt oma piirväärtustele.
+	from	alates
+	to	kuni
+	Built-in	Sisseehitatud
+	Requirement	Nõue
+	Passes from	Vastab alates
+	Passes to	Vastab kuni
+	Warns outside	Hoiatab väljaspool
+	Container and video	Konteiner ja video
+	Checks	Kontrollid
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	See on sisseehitatud profiil. Anna sellele oma nimi ja salvesta see: koopiat võid vabalt muuta.
+	Your own profile. Saving it raises its version.	Oma profiil. Salvestamine tõstab selle versiooni.
+	Save as My Profile	Salvesta minu profiilina
+	Needed	Kohustuslik täita
+	Not a valid value	Kehtetu väärtus
+	Needed when a warning band is set	Kohustuslik, kui hoiatusvahemik on määratud
+	Needed when a warning list is set	Kohustuslik, kui hoiatusloend on määratud
+	Some values are not valid; they are marked next to the field.	Mõned väärtused on kehtetud; need on välja kõrval märgitud.
