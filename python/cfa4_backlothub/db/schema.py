@@ -20,7 +20,7 @@ from sqlalchemy import (
     cast,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.types import UserDefinedType
 
 metadata = MetaData(schema="backlot")
@@ -412,5 +412,88 @@ saved_search = Table(
     Column("name", Text, nullable=False),
     Column("query", JSONB, nullable=False),
     Column("shared", Boolean, nullable=False),
+    *_common(),
+)
+
+work_calendar = Table(
+    "work_calendar",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("country", CHAR(2)),
+    Column("weekly_minutes", ARRAY(SmallInteger), nullable=False),
+    *_common(),
+)
+
+production_work_calendar = Table(
+    "production_work_calendar",
+    metadata,
+    Column("production_id", Uuid, primary_key=True),
+    Column("calendar_id", Uuid, nullable=False),
+    Column("updated_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("updated_by", Text, nullable=False),
+)
+
+resource = Table(
+    "resource",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("roles", ARRAY(Text), nullable=False),
+    Column("note", Text),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+team = Table(
+    "team",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("label_key", Text),
+    Column("kind", Text, nullable=False),
+    Column("production_id", Uuid),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+team_member = Table(
+    "team_member",
+    metadata,
+    Column("team_id", Uuid, primary_key=True),
+    Column("resource_id", Uuid, primary_key=True),
+    Column("valid_from", Date, primary_key=True),
+    Column("valid_until", Date),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+resource_calendar_period = Table(
+    "resource_calendar_period",
+    metadata,
+    Column("resource_id", Uuid, primary_key=True),
+    Column("valid_from", Date, primary_key=True),
+    Column("valid_until", Date),
+    Column("calendar_id", Uuid, nullable=False),
+    Column("percent", SmallInteger, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+calendar_exception = Table(
+    "calendar_exception",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("calendar_id", Uuid),
+    Column("resource_id", Uuid),
+    Column("date_from", Date, nullable=False),
+    Column("date_to", Date, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("minutes_override", SmallInteger),
+    Column("label", Text),
+    Column("source", Text, nullable=False),
     *_common(),
 )

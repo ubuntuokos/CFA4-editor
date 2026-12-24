@@ -306,3 +306,35 @@ class SearchTypeUnknown(BacklotError):
 
 class SavedSearchNotFound(BacklotError):
     code = "SAVED_SEARCH_NOT_FOUND"
+
+
+class ResourceNotFound(BacklotError):
+    code = "RESOURCE_NOT_FOUND"
+
+
+class ResourcePersonInUse(BacklotError):
+    code = "RESOURCE_PERSON_IN_USE"
+
+
+class ResourceCalendarInvalid(BacklotError):
+    code = "RESOURCE_CALENDAR_INVALID"
+
+
+class CalendarExceptionInvalid(BacklotError):
+    code = "CALENDAR_EXCEPTION_INVALID"
+
+
+class CalendarNotFound(BacklotError):
+    code = "CALENDAR_NOT_FOUND"
+
+
+class TeamNotFound(BacklotError):
+    code = "TEAM_NOT_FOUND"
+
+
+class TeamMemberNotFound(BacklotError):
+    code = "TEAM_MEMBER_NOT_FOUND"
+
+
+class ResourceRangeTooLarge(BacklotError):
+    code = "RESOURCE_RANGE_TOO_LARGE"
