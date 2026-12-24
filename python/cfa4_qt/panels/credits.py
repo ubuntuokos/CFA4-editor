@@ -117,7 +117,7 @@ def local_number(value: Any) -> str:
 def issue_text(issue: dict[str, Any]) -> str:
     """An engine check in the user's language: its template filled with its values, after its
     place (row or page). Unknown codes fall back to the engine's English message."""
-    values = issue.get("values") if isinstance(issue.get("values"), dict) else {}
+    values = _v if isinstance(_v := issue.get("values"), dict) else {}
     code = str(issue.get("code"))
     template = ISSUE_TEXT.get(f"{code}/{values.get('against')}") or ISSUE_TEXT.get(code)
     if template:
@@ -457,8 +457,8 @@ class CreditsDialog(QDialog):
             if self.isVisible() and self.width() < 1280:
                 self.resize(1280, max(self.height(), 720))
             # the pages' columns, the picture, the properties
-            w = max(self.width(), 1280) - 40
-            self.split.setSizes([w * 32 // 100, w * 46 // 100, w * 22 // 100])
+            width = max(self.width(), 1280) - 40
+            self.split.setSizes([width * 32 // 100, width * 46 // 100, width * 22 // 100])
 
     # ----- pages and blocks -----
     def current_page(self) -> dict[str, Any] | None:
@@ -484,7 +484,7 @@ class CreditsDialog(QDialog):
             self.blocks.blockSignals(False)
         behaviour = page.get("behaviour")
         row, blocks_n = page.get("row"), len(blocks)
-        last = max((b.get("lastRow") for b in blocks if isinstance(b.get("lastRow"), int)), default=None)
+        last = max((lr for b in blocks if isinstance(lr := b.get("lastRow"), int)), default=None)
         rows = f"{row}–{last}" if isinstance(row, int) and isinstance(last, int) and last > row else (str(row) if isinstance(row, int) else "")
         self.properties.show_page(
             {
@@ -745,8 +745,9 @@ class CreditsDialog(QDialog):
         self.engine.execute(
             "graphics.credits.preview",
             self.params(),
-            on_reply=lambda r, _b, g=gen: self._on_preview(g, r),
-            on_error=lambda m, g=gen: self._on_preview_error(g, m),
+            # ``gen`` is this call's own local: the closures keep the value it has now
+            on_reply=lambda r, _b: self._on_preview(gen, r),
+            on_error=lambda m: self._on_preview_error(gen, m),
         )
 
     def _on_preview(self, gen: int, result: Any) -> None:
@@ -809,14 +810,14 @@ class CreditsDialog(QDialog):
         }
         for issue in (preview or {}).get("issues") or []:
             if isinstance(issue, dict):
-                item = QListWidgetItem(icons.get(str(issue.get("severity")), icons["info"]), issue_text(issue))
-                item.setData(Qt.ItemDataRole.UserRole, issue.get("code"))
-                self.warnings.addItem(item)
+                entry = QListWidgetItem(icons.get(str(issue.get("severity")), icons["info"]), issue_text(issue))
+                entry.setData(Qt.ItemDataRole.UserRole, issue.get("code"))
+                self.warnings.addItem(entry)
         for w in (preview or {}).get("warnings") or []:
-            row = w.get("row") if isinstance(w, dict) else None
+            at_row = w.get("row") if isinstance(w, dict) else None
             text = note_text(str(w.get("message") if isinstance(w, dict) else w))
-            item = QListWidgetItem(icons["warning"], tr("Row {row}: {message}").replace("{row}", str(row)).replace("{message}", text) if row else text)
-            self.warnings.addItem(item)
+            entry = QListWidgetItem(icons["warning"], tr("Row {row}: {message}").replace("{row}", str(at_row)).replace("{message}", text) if at_row else text)
+            self.warnings.addItem(entry)
         issues = [i for i in (preview or {}).get("issues") or [] if isinstance(i, dict)]
         errors = sum(1 for i in issues if i.get("severity") == "error")
         warns = sum(1 for i in issues if i.get("severity") == "warning") + len((preview or {}).get("warnings") or [])
@@ -857,7 +858,7 @@ class CreditsDialog(QDialog):
         self.engine.execute(
             "graphics.credits.thumbnail",
             p,
-            on_reply=lambda r, _b, g=gen: self._on_thumbnail(g, r),
+            on_reply=lambda r, _b: self._on_thumbnail(gen, r),
             on_error=lambda _m: None,
         )
 
@@ -868,7 +869,9 @@ class CreditsDialog(QDialog):
             png = base64.b64decode(result.get("pngBase64") or "", validate=True)
         except (ValueError, TypeError):
             return
-        image = QImage.fromData(png, "PNG")
+        # loadFromData, not fromData: PySide6's stubs give fromData's format as bytes, but it takes a str
+        image = QImage()
+        image.loadFromData(png, "PNG")
         if image.isNull():
             return
         self.picture.setText("")

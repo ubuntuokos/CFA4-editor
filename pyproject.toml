@@ -89,7 +89,6 @@ ignore_missing_imports = true
 # This list only ever shrinks: a PR that fixes a file removes it here, and a new file is never added
 # (scripts/ci/check-mypy-ratchet.py checks it against the base branch). Empty at T6, then deleted.
 module = [
-    "cfa4_qt.panels.credits",
     "cfa4_qt.panels.effect_controls",
     "cfa4_qt.panels.effects",
     "cfa4_qt.panels.essential_graphics",
@@ -103,8 +102,6 @@ module = [
     "cfa4_qt.panels.mixer",
     "cfa4_qt.panels.monitor",
     "cfa4_qt.panels.multicam",
-    "cfa4_qt.panels.program_graphics",
-    "cfa4_qt.panels.program_overlay",
     "cfa4_qt.panels.project",
     "cfa4_qt.panels.readouts",
     "cfa4_qt.panels.reference",

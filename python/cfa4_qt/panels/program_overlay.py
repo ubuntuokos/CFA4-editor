@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Protocol, cast
 
 from PySide6.QtCore import QObject, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPen, QPolygonF, QTransform
@@ -68,12 +68,23 @@ def finite(v: Any, fallback: float = 0.0) -> float:
     return f if math.isfinite(f) else fallback
 
 
+class _PictureView(Protocol):
+    """The monitor view the overlay draws on (``FrameView``, the trim and multicam monitors)."""
+
+    def picture_rect(self) -> QRectF: ...
+
+
 def point(v: Any) -> QPointF | None:
     if isinstance(v, list) and len(v) == 2 and all(isinstance(x, int | float) and not isinstance(x, bool) for x in v):
         x, y = float(v[0]), float(v[1])
         if math.isfinite(x) and math.isfinite(y):
             return QPointF(x, y)
     return None
+
+
+def _as_point(v: QPointF | None) -> QPointF | None:
+    """``v`` itself, typed: the geometry dicts hold their points as ``Any``."""
+    return v
 
 
 def points(v: Any) -> list[QPointF]:
@@ -298,6 +309,10 @@ class ProgramOverlay(QObject):
             self.refresh()
 
     # ----- geometry -----
+    def _picture_rect(self) -> QRectF:
+        """The picture's rectangle on the view (every view the overlay is given has one)."""
+        return cast(_PictureView, self.view).picture_rect()
+
     def frame_to_view(self) -> QTransform | None:
         data = self.data or {}
         size = data.get("frame")
@@ -306,7 +321,7 @@ class ProgramOverlay(QObject):
         fw, fh = finite(size[0]), finite(size[1])
         if fw <= 0 or fh <= 0:
             return None
-        pic = self.view.picture_rect()
+        pic = self._picture_rect()
         if pic.width() <= 0 or pic.height() <= 0:
             return None
         t = QTransform()
@@ -387,15 +402,16 @@ class ProgramOverlay(QObject):
         contour = [to_screen.map(p) for p in points(m.get("contour"))]
         verts = []
         for v in m.get("vertices") or []:
-            if isinstance(v, dict) and point(v.get("p")) is not None:
-                verts.append({"p": to_screen.map(point(v.get("p"))), "in": to_screen.map(point(v.get("in")) or point(v.get("p"))),
-                              "out": to_screen.map(point(v.get("out")) or point(v.get("p"))), "corner": bool(v.get("corner")),
-                              "clip": point(v.get("p")), "clipIn": point(v.get("in")), "clipOut": point(v.get("out"))})
+            p = point(v.get("p")) if isinstance(v, dict) else None
+            if isinstance(v, dict) and p is not None:
+                verts.append({"p": to_screen.map(p), "in": to_screen.map(point(v.get("in")) or p),
+                              "out": to_screen.map(point(v.get("out")) or p), "corner": bool(v.get("corner")),
+                              "clip": p, "clipIn": point(v.get("in")), "clipOut": point(v.get("out"))})
         handles = {}
         for which in ("feather", "expansion"):
             h = m.get(f"{which}Handle")
             at, n = (point(h.get("at")), point(h.get("normal"))) if isinstance(h, dict) else (None, None)
-            if at is None or n is None:
+            if at is None or n is None or not isinstance(h, dict):
                 continue
             dist = finite(h.get("dist"))
             base = to_screen.map(at + n * dist)
@@ -405,8 +421,8 @@ class ProgramOverlay(QObject):
             handles[which] = {"base": base, "pos": base + stem * 14.0, "normal": n}
         rnd = m.get("roundness")
         roundness = None
-        if isinstance(rnd, dict) and point(rnd.get("corner")) is not None and point(rnd.get("bisector")) is not None:
-            corner, bis = point(rnd.get("corner")), point(rnd.get("bisector"))
+        corner, bis = (point(rnd.get("corner")), point(rnd.get("bisector"))) if isinstance(rnd, dict) else (None, None)
+        if isinstance(rnd, dict) and corner is not None and bis is not None:
             sin_half = max(1e-9, finite(rnd.get("sinHalf"), 1.0))
             radius = self.round_radius or 0.0
             anchor = to_screen.map(corner)
@@ -430,26 +446,26 @@ class ProgramOverlay(QObject):
             if pl is None:
                 return None
             if rest == "box":  # inside the box, a quarter of the way in from its top-left corner (clear of the anchor point)
-                return pl["quad"][0] * 0.75 + pl["quad"][2] * 0.25
+                return _as_point(pl["quad"][0] * 0.75 + pl["quad"][2] * 0.25)
             if rest == "anchor":
-                return pl["anchorAt"]
+                return _as_point(pl["anchorAt"])
             what, _, n = rest.partition(".")
             if what == "handle" and n.isdigit() and int(n) < 8:
-                return pl["handles"][int(n)]
+                return _as_point(pl["handles"][int(n)])
             if what == "rotate" and n.isdigit() and int(n) < 4:
                 q = pl["quad"][int(n)]
                 mid = (pl["quad"][0] + pl["quad"][2]) / 2
-                return q + normalized(q - mid) * 14.0
+                return _as_point(q + normalized(q - mid) * 14.0)
             return None
         if kind == "crop":
             cg = self.crop_geometry()
             if cg is None:
                 return None
             if rest == "box":  # the middle of the kept part
-                return (cg["quad"][0] + cg["quad"][2]) / 2
+                return _as_point((cg["quad"][0] + cg["quad"][2]) / 2)
             what, _, n = rest.partition(".")
             if what == "handle" and n.isdigit() and int(n) < 8:
-                return cg["handles"][int(n)]
+                return _as_point(cg["handles"][int(n)])
             return None
         if kind == "mask":
             g = self.mask_geometry()
@@ -458,13 +474,13 @@ class ProgramOverlay(QObject):
             what, _, n = rest.partition(".")
             if what == "body":
                 c = g["contour"]
-                return QPolygonF(c).boundingRect().center() if c else None
+                return _as_point(QPolygonF(c).boundingRect().center() if c else None)
             if what in ("vertex", "in", "out") and n.isdigit() and int(n) < len(g["vertices"]):
-                return g["vertices"][int(n)]["p" if what == "vertex" else what]
+                return _as_point(g["vertices"][int(n)]["p" if what == "vertex" else what])
             if what in ("feather", "expansion") and what in g["handles"]:
-                return g["handles"][what]["pos"]
+                return _as_point(g["handles"][what]["pos"])
             if what == "roundness" and g["roundness"] is not None:
-                return g["roundness"]["pos"]
+                return _as_point(g["roundness"]["pos"])
         return None
 
     # ----- painting -----
@@ -722,7 +738,7 @@ class ProgramOverlay(QObject):
         """An armed eyedropper owns clicks on the picture: the colour under the pointer (the frame
         rendered without the armed effect) fills its parameter."""
         target = self.eyedropper
-        pic = self.view.picture_rect()
+        pic = self._picture_rect()
         if target is None or e.button() != Qt.MouseButton.LeftButton or pic.width() <= 0 or pic.height() <= 0:
             return False
         if not pic.contains(e.position()):
@@ -952,7 +968,7 @@ class ProgramOverlay(QObject):
         if self.graphics.double_click(e):
             return True
         frame = self.frame_to_view()
-        if frame is None or not self.view.picture_rect().contains(e.position()):
+        if frame is None or not self._picture_rect().contains(e.position()):
             return False
         for c in (self.data or {}).get("clips") or []:
             if not isinstance(c, dict):
@@ -1091,7 +1107,7 @@ class ProgramOverlay(QObject):
                 self.snap_lines = []
             else:
                 moved, self.snap_lines = self._snap(pl, moved)
-            changes = [("position", pt(pl["position"] + unscale(pl["outer"], moved)))]
+            changes: list[tuple[str, list[float] | float | None]] = [("position", pt(pl["position"] + unscale(pl["outer"], moved)))]
         elif grab == "anchor":
             changes = [("anchor", pt(pl["anchor"] + unscale(pl["toScreen"], moved))),
                        ("position", pt(pl["position"] + unscale(pl["outer"], moved)))]
@@ -1139,7 +1155,7 @@ class ProgramOverlay(QObject):
         if mv is None or len(quad) < 3 or not hasattr(self.view, "picture_rect") or full[0] <= 0 or full[1] <= 0:
             return moved, []
         box = QPolygonF(quad).boundingRect()
-        return snap_move(mv, self.view.picture_rect(), full, box, moved)
+        return snap_move(mv, self._picture_rect(), full, box, moved)
 
     def _hover_cursor(self, at: QPointF) -> None:
         cg = self.crop_geometry()
@@ -1161,7 +1177,7 @@ class ProgramOverlay(QObject):
             self.view.setCursor(Qt.CursorShape.SizeAllCursor)
         elif grab in ("anchor", "rotate"):
             self.view.setCursor(Qt.CursorShape.CrossCursor if grab == "rotate" else Qt.CursorShape.ArrowCursor)
-        else:
+        elif pl is not None:
             self.view.setCursor(handle_cursor(pl["quad"], grab))
 
     def _add_vertex(self, g: dict[str, Any], at: QPointF, target: dict[str, Any]) -> bool:
