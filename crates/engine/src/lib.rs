@@ -47,6 +47,7 @@ pub mod demo;
 pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
+pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
@@ -693,6 +694,8 @@ pub struct Session {
     pub export_presets: export_tools::ExportPresetLibrary,
     /// The export queue (session state, not saved with the project).
     pub export_queue: export_tools::ExportQueue,
+    /// Where the export queue is saved (CG3); `None` without a data directory.
+    pub queue_store: Option<export_queue_store::QueueStore>,
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
@@ -830,6 +833,7 @@ impl Session {
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
+            queue_store: None,
             tasks: Default::default(),
             hte: Default::default(),
             creative: Default::default(),
@@ -894,6 +898,7 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        export_queue_store::attach(self, &cfg.data_dir);
         // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
         crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
@@ -1078,6 +1083,9 @@ impl Session {
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
+            if id.starts_with("export.") {
+                export_queue_store::save(self);
+            }
         }
         // source graphics: an edited instance updates the shared layers and the other instances
         if r.is_ok() && spec.journal && id.starts_with("graphics.") && !self.project.source_graphics.is_empty() {

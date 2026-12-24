@@ -1994,6 +1994,13 @@
    "class": "job",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "export_queue_store.rs",
+   "name": "QueueStore"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "export_tools.rs",
    "name": "ExportQueue"
   },
@@ -11003,6 +11010,16 @@
    "from": "cfa4-engine/essential_sound.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/export_queue_store.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/export_queue_store.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/export_tools.rs",
