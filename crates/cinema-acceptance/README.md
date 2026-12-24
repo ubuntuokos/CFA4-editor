@@ -21,7 +21,8 @@ CFA4_ACCEPTANCE_REQUIRE_ORACLES=1 cargo test --release -p cfa4-cinema-acceptance
 
 Each run writes its evidence, a provenance report listing every check with tool, version and
 result, to `target/tmp/cinema-acceptance/<package>.provenance.json`, ready to attach to a release
-issue or PR.
+issue or PR. The CI job "Rust workspace tests with FFmpeg oracles" uploads these files as the
+`cinema-acceptance-evidence` artifact (30 days).
 
 The other ch. 8 items (install, router regression, J2K and colour, KDM, GUI, accessibility,
 performance, long content, determinism) are tested by the projects that own those features.

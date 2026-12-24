@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QPushButton,
@@ -33,6 +34,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
@@ -41,6 +43,7 @@ from .effect_controls import GESTURE_GAP_MS, SEND_DELAY_MS, eyedropper_icon
 LABEL_W = 112  # egui's label column
 VALUE_W = 58
 LUT_KEYS = ("input_lut", "look_lut")
+CLF_PROFILES = ("Live_Broadcast_LUT33", "Live_Broadcast_LUT65", "Live_Broadcast_Advanced")  # SMPTE ST 2136-10
 CURVE_BG = QColor(content.CURVE_BG)
 CURVE_GRID = QColor(content.CURVE_GRID)
 TRACK = QColor(content.SLIDER_TRACK)
@@ -531,7 +534,7 @@ class SectionHeader(QWidget):
             chevron = [QPointF(3, mid - 4), QPointF(9, mid), QPointF(3, mid + 4)]
         p.drawPolygon(QPolygonF(chevron))
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -618,6 +621,7 @@ class LumetriColorPanel(QWidget):
         self.bodies: dict[str, QWidget] = {}
         self.combos: dict[str, QComboBox] = {}
         self.export_buttons: dict[str, QToolButton] = {}
+        self.profile_buttons: dict[str, QToolButton] = {}
         self.curves: list[CurveEditor] = []
         self.wheels: list[ColorWheel] = []
         self.channel_buttons: list[ChannelButton] = []
@@ -653,7 +657,7 @@ class LumetriColorPanel(QWidget):
         label = QLabel(tr(text))
         font = label.font()
         font.setBold(True)
-        font.setPixelSize(12)
+        font.setPixelSize(scale.font_px(12))
         label.setFont(font)
         label.setContentsMargins(4, 4, 0, 0)
         if name:
@@ -691,7 +695,14 @@ class LumetriColorPanel(QWidget):
             export.clicked.connect(lambda _c=False, k=key: self._export_lut(k))
             h.addWidget(export)
             self.export_buttons[key] = export
-            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width()))
+            check = QToolButton(row)
+            check.setObjectName(f"lumetri.{key}.profile")
+            check.setText(tr("CLF profile…"))
+            check.setToolTip(tr("Check a CLF file against the SMPTE ST 2136-10 broadcast profiles"))
+            check.clicked.connect(lambda _c=False: self._check_clf_profile())
+            h.addWidget(check)
+            self.profile_buttons[key] = check
+            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width() - check.sizeHint().width()))
         else:
             h.addSpacing(VALUE_W - 18)
         v.addWidget(row)
@@ -1033,6 +1044,21 @@ class LumetriColorPanel(QWidget):
         else:
             path = f"{path}.{fmt}"
         self.send("lut.export", {"lut": ref, "path": path, "format": fmt})
+
+    def _check_clf_profile(self) -> None:
+        """``lut.checkProfile``: asks for a CLF file and a profile (or the one the file declares); the
+        main window reports the findings."""
+        path, _filter = QFileDialog.getOpenFileName(self, tr("Check CLF profile"), "", "CLF (*.clf)")
+        if not path:
+            return
+        declared = tr("The profile the file declares")
+        choice, ok = QInputDialog.getItem(self, tr("Check CLF profile"), tr("Broadcast profile"), [declared, *CLF_PROFILES], 0, False)
+        if not ok:
+            return
+        params: dict[str, Any] = {"path": path}
+        if choice in CLF_PROFILES:
+            params["profile"] = choice
+        self.send("lut.checkProfile", params)
 
     def _toggle_compare(self, on: bool) -> None:
         if self.program is not None:

@@ -698,6 +698,23 @@
 	Parade ({kind})	Parada ({kind})
 	Parade Type	Vrsta parade
 	Presets	Prednastavitve
+	Artistic	Umetniški
+	Undistort	Odstrani popačenje
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialni K1
+	Radial K2	Radialni K2
+	Radial K3	Radialni K3
+	Tangential P1	Tangencialni P1
+	Tangential P2	Tangencialni P2
+	Focal Length (px, 0 = frame width)	Goriščna razdalja (px, 0 = širina sličice)
+	Principal Point	Glavna točka
+	Shadow/Reflection Catcher	Lovilec senc in odsevov
+	Unshadowed Brightness (0 = brightest surface)	Svetlost brez sence (0 = najsvetlejša površina)
+	Shadow Threshold	Prag sence
+	Shadow Density	Gostota sence
+	Reflectivity	Odbojnost
+	Add Reflection To Plate	Dodaj odsev posnetku
+	Reflection	Odsev
 	RGB	RGB
 	RGB-White	RGB-belo
 	Rec. 2100	Rec. 2100
@@ -1827,6 +1844,7 @@
 	Apply Default Video Transition	Uporabi privzeti video prehod
 	Apply a cut at each detected cut point	Na vsaki zaznani točki reza naredi rez
 	At Unnumbered Markers	Pri neoštevilčenih oznakah
+	At Beat Markers	Pri oznakah ritma
 	Audio Only	Samo zvok
 	Audio Previews:	Predogledi zvoka:
 	Audio analysis:	Analiza zvoka:
@@ -4816,6 +4834,7 @@ export.summary	Low	nizka
 	Filter messages	Filtriraj sporočila
 	Idle	Nedejaven
 	Kernel dropped: {count}	Jedro je zavrglo: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Odhodna povratna informacija: {sent} poslano, {dropped} zavrženo, {offline} brez naprave, {errors} napak, {unsupported} ni podprto
 	Learn Assignments…	Učenje dodelitev…
 	Load profile	Naloži profil
 	MIDI Monitor…	Nadzor MIDI…
@@ -6421,4 +6440,328 @@ export.summary	Low	nizka
 	Export LUT	Izvozi LUT
 	Export this LUT as a CLF, cube or 3DL file	Izvozi ta LUT kot datoteko CLF, cube ali 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Roza šum z omejenim pasom po SMPTE ST 2095-1, približno −21,5 dBFS RMS, zapisan kot 24-bitna datoteka WAV.
+	Spectrogram	Spektrogram
+	No audio to show	Ni zvoka za prikaz
+	Sequence mix	Miks sekvence
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	UI
+	Kind	Vrsta
+	Object	Predmet
+	Pause	Začasno ustavi
+	Resume	Nadaljuj
+	Skill	Veščina
+	Step	Korak
+	Apply this edit plan?	Uveljavim ta načrt montaže?
+	Plan token	Žeton načrta
+	Base revision	Osnovna revizija
+	Changes	Spremembe
+	No changes	Ni sprememb
+	The project changed; this plan was not applied.	Projekt se je spremenil; ta načrt ni bil uveljavljen.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Dodaj 3D luč
+	Add 3D Scene Node	Dodaj vozlišče 3D prizora
+	Add Virtual Camera	Dodaj virtualno kamero
+	Scene3d	3D prizor
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Odjavna špica
+	Credits Editor	Urejevalnik odjavne špice
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Odpri datoteko ali predlogo odjavne špice CFA4 v delovnem prostoru Odjavna špica urejevalnika CFA4 Qt
+	CFA4 credits file	Datoteka odjavne špice CFA4
+	CFA4 credits template	Predloga odjavne špice CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic potrebuje jezik paketa: brez njega bi bil zvok označen kot angleški (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obvezno (oznaka RFC 5646, npr. sl-SI)
+	As the sound (RFC 5646 tag, e.g. en-US)	Kot zvok (oznaka RFC 5646, npr. sl-SI)
+	Sound language	Jezik zvoka
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Izberite jezik zvoka: brez njega bi DCP-o-matic zvok označil kot angleški (en-US).
+	Smart Cut cancelled; nothing was written.	Pametni rez je preklican; nič ni bilo zapisano.
+	The engine did not start the Smart Cut.	Pogon ni zagnal pametnega reza.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Stanje DCP-o-matic
+	Make DCP with DCP-o-matic…	Ustvari DCP z DCP-o-matic…
+	Make KDM with DCP-o-matic…	Ustvari KDM z DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic je na voljo samo v paketu .deb programa CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Povezane naprave
+	What to do	Kaj storiti
+	Device access	Dostop do naprav
+	Deck access (udev rule)	Dostop do deckov (pravilo udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Naprave, ki jih CFA4 trenutno bere. Naprava, ki ne deluje, pokaže, kaj se je zgodilo in kaj storiti.
+	The device list could not be read: {error}	Seznama naprav ni bilo mogoče prebrati: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Pravilo udev, ki omogoča odpiranje deckov AJAZZ / MiraBox brez roota. Paket .deb ga že namesti; za AppImage ali tarball ga namestite tukaj. Plan… pokaže natančno datoteko.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Pravila ni mogoče namestiti iz te različice. Kopirajte 71-cfa4-deck-adapters.rules iz arhiva CFA4 (packaging/linux) v /etc/udev/rules.d/ na gostitelju, znova naložite udev in napravo ponovno priključite.
+	{pct} %  Paused	{pct} %  Začasno ustavljeno
+	Batch Shots from Markers…	Paketni izvoz kadrov iz označb…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Preveri profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Preveri datoteko CLF glede na oddajne profile SMPTE ST 2136-10
+	Broadcast profile	Oddajni profil
+	The profile the file declares	Profil, ki ga datoteka deklarira
+	{path}: conforms to {profile}	{path}: ustreza profilu {profile}
+	{path}: does not conform to {profile}	{path}: ne ustreza profilu {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ne navaja oddajnega profila in ne ustreza
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Hitra sinhronizacija
+	Lower the original voice	Utišaj izvirni glas
+	Mute the original voice	Izklopi izvirni glas
+	Keep the original voice	Ohrani izvirni glas
+	The transcript's language	Jezik prepisa
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Za prevod je potreben prevajalski model; nobeden ni nameščen, zato sinhronizacija ostane v jeziku prepisa
+	Dubbing…	Sinhroniziranje…
+	Dubbed: {count} sentences ({language})	Sinhronizirano: {count} stavkov ({language})
+	{count} sentences dubbed	Sinhroniziranih stavkov: {count}
+	{count} too long: shorten them with Fit to Clip	{count} predolgih: skrajšajte jih z »Prilagodi posnetku«
+	Transcribe the clip first: Captions ▸ Make Captions	Najprej prepišite posnetek: Podnapisi ▸ Ustvari podnapise
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paket ima en berljiv zemljevid virov (ASSETMAP.xml ali ASSETMAP)
+	The asset map is well-formed and complete	Zemljevid virov je pravilno oblikovan in popoln
+	Asset map ids are unique	Identifikatorji v zemljevidu virov so enolični
+	Every chunk path is relative and stays inside the package	Vsaka pot do chunka je relativna in ostane znotraj paketa
+	Every chunk file exists and is a regular file	Vsaka datoteka chunka obstaja in je navadna datoteka
+	The asset map declares at least one packing list	Zemljevid virov navaja vsaj en pakirni seznam
+	Every packing list and composition playlist in the package folder is in the asset map	Vsak pakirni seznam in vsak predvajalni seznam kompozicije v mapi paketa je v zemljevidu virov
+	Every packing list is well-formed and complete	Vsak pakirni seznam je pravilno oblikovan in popoln
+	Every packing list asset is in the asset map	Vsak vir iz pakirnega seznama je v zemljevidu virov
+	Every file has the size its packing list declares	Vsaka datoteka ima velikost, ki jo navaja njen pakirni seznam
+	Every file has the SHA-1 its packing list declares	Vsaka datoteka ima SHA-1, ki ga navaja njen pakirni seznam
+	Every composition playlist is well-formed and complete	Vsak predvajalni seznam kompozicije je pravilno oblikovan in popoln
+	Every composition playlist is in a packing list	Vsak predvajalni seznam kompozicije je v pakirnem seznamu
+	Every reel asset is in a packing list (or the package is a VF)	Vsak vir koluta je v pakirnem seznamu (ali pa je paket VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration sta znotraj IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Viri koluta imajo enako trajanje in hitrost montaže
+	Every document is of the profile's standard (SMPTE or Interop)	Vsak dokument ustreza standardu profila (SMPTE ali Interop)
+	Track files are valid MXF of the declared kind	Datoteke sledi so veljavne datoteke MXF navedene vrste
+	Picture codestreams follow the DCI JPEG 2000 profiles	Kodni tokovi slike sledijo profilom DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Velikost slike, razmerje stranic in hitrost sličic ustrezajo kinematografskemu formatu
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Datoteke zvočnih sledi so 24-bitni PCM 48/96 kHz z veljavno razporeditvijo kanalov
+	Loudness and peaks are measured and within the profile	Glasnost in vrhovi so izmerjeni in znotraj profila
+	Immersive audio track files are valid IAB	Datoteke sledi prostorskega zvoka so veljavne IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Datoteke sledi pomožnih podatkov (ST 429-14) so datoteke MXF s hitrostjo in dolžino vira koluta; neznane vrste podatkov se prijavijo, a se ne zavrnejo
+	Subtitle and caption documents and their fonts are valid	Dokumenti podnapisov in opisov ter njihove pisave so veljavni
+	The content title follows the ISDCF naming convention	Naslov vsebine sledi dogovoru o poimenovanju ISDCF
+	Signatures of CPL and PKL verify	Podpisi CPL in PKL so veljavni
+	The signer certificate chain is valid	Veriga potrdil podpisnika je veljavna
+	Composition markers are present and in range	Oznake kompozicije so prisotne in v obsegu
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Velikost slike, hitrost sličic in 2D/3D ustrezajo enemu od formatov iz preglednice 1 RDD 52 (brez vsebnika Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Vsaka sličica ima oznako TLM (RDD 52, razdelek 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Datoteke zvočnih sledi so vzorčene pri 48 kHz (RDD 52, razdelek 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozicija sledi razdelkom 8.1 do 8.5 in 8.7 RDD 52 (opomba, vstopna točka časovnega besedila, zgoščene vrednosti, oznake, podpis)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakirni seznam sledi razdelku 9 RDD 52 (opomba, podpis)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Če je katera koli datoteka sledi kompozicije šifrirana, so vse (RDD 52, razdelek 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozicija ima CompositionMetadataAsset (RDD 52, razdelek 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Šifrirane datoteke sledi nosijo kodo celovitosti HMAC-SHA1 (RDD 52, razdelek 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozicija nima MainCaption ali ClosedSubtitle; sledi podnapisov in skritih napisov so na vsakem koluto enake (RDD 52, razdelek 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Časovno besedilo sledi razdelkoma 7.2 in 10.4 RDD 52, za skrite napise pa ISDCF Doc 9 (jezik, začetni čas, dolžine prikaza, brez slik, pojemanj ali prekrivanj)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Datoteke zvočnih sledi imajo Channel Configuration 4, oznake MCA brez skupine skupin zvočnega polja, brez oznake na kanalih 9, 10 in 16 ter enako razporeditev na vsakem koluto (RDD 52, razdelek 10.3)
+	Reference engine messages outside the catalogue rules	Sporočila referenčnega pogona zunaj pravil kataloga
+	Quick Scan	Hitri pregled
+	Full Integrity	Polna celovitost
+	SMPTE Cinema	Kino SMPTE
+	Interop Cinema	Kino Interop
+	Subtitle & Accessibility	Podnapisi in dostopnost
+	Audio Quality	Kakovost zvoka
+	Delivery Preflight	Preverjanje pred dobavo
+	The details of a finding are shown in English.	Podrobnosti ugotovitve so prikazane v angleščini.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Vsaka vrednost Language je pravilno oblikovana jezikovna oznaka (RFC 5646)
+	Rolling Shutter Repair	Popravilo rolling shutterja
+	Light Wrap	Svetlobni ovoj
+	Wrap Width	Širina ovoja
+	Wrap Intensity	Jakost ovoja
+	Encrypt for players (CENC)	Šifriraj za predvajalnike (CENC)
+	Key file (created if missing)	Datoteka s ključem (ustvari se, če manjka)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Vsak, ki ima datoteko s ključem, lahko predvaja videoposnetek; hranite jo varno. Brez strežnika licenc, brez DRM.
+	Choose a key file.	Izberite datoteko s ključem.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Raziskovalni katalog gonilnikov
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Raziskovalni seznam, ne seznam podprtih naprav. CFA4 ne namešča nobenega gonilnika: obdržite gonilnik, ki ga vaš sistem že uporablja.
+	The driver catalog could not be read.	Kataloga gonilnikov ni bilo mogoče prebrati.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navaja DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 in vsebuje veljavno MainSoundConfiguration (RDD 52, razdelek 8.6, ST 429-16)
+	Cloner…	Kloner…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	PREPIS
+	GENERATING	USTVARJANJE
+	ERROR	NAPAKA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navaja shranjeno in aktivno območje slike datoteke slikovne sledi ter natanko en element MCASubDescriptors (RDD 52, razdelek 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Različice
+	Hook	Kavelj
+	Call to action	Poziv k dejanju
+	Narrator	Pripovedovalec
+	Add Variant	Dodaj različico
+	Remove Variant	Odstrani različico
+	Queue for export	Dodaj v čakalno vrsto izvoza
+	Make Variants	Ustvari različice
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Vsaka vrstica postane samostojno zaporedje iz tega posnetka: mediji so skupni, nove so le razlike
+	The quick clip's sound	Zvok hitrega posnetka
+	Same aspect	Enako razmerje stranic
+	Making variants…	Ustvarjanje različic…
+	{count} variants made	Ustvarjenih različic: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Izpolnite vsaj eno vrstico: kavelj, poziv k dejanju, pripovedovalca, jezik ali razmerje stranic
+	Quick Clip Variants	Različice hitrega posnetka
+	UI Font Size	Velikost pisave vmesnika
+	Not recommended on this machine.	V tem računalniku ni priporočljivo.
+	Preparation needed.	Potrebna je priprava.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare je naložen, vendar kopiranje med karticama ni preverjeno: zaženite preizkus kopiranja iz vodnika.
+	Cannot be determined: some data cannot be read.	Ni mogoče ugotoviti: nekaterih podatkov ni mogoče prebrati.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kartici sta na dveh različnih procesorjih, zato je neposredno kopiranje lahko počasnejše kot prek sistemskega pomnilnika. Pri ugasnjenem računalniku prestavite obe kartici v reži istega procesorja.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Obe kartici sta za veznim naborom, kjer se lahko kopije izgubijo brez sporočila o napaki. Vsaj eno kartico vstavite v režo, povezano s procesorjem.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Pomnilniško okno (BAR1) je majhno, zato je mogoče deliti le majhne medpomnilnike. V BIOS-u vklopite Above 4G Decoding in Resizable BAR ali glejte vodnik.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot je vklopljen, zato je lokalno prevedeni modul mogoče naložiti le, če ga podpišete z lastnim ključem.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU prevaja naslove: vodnik zahteva možnost jedra iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ta veja gonilnika NVIDIA ni podprta (podprte: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare ni naložen.
+	Processor of each card	Procesor posamezne kartice
+	Slot wiring	Povezava reže
+	Memory window (BAR1)	Pomnilniško okno (BAR1)
+	NVIDIA driver version	Različica gonilnika NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Ni mogoče prebrati: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Ni vam treba storiti ničesar: podatki med karticama potujejo prek sistemskega pomnilnika.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nobena funkcija CFA4 še ne uporablja VRAMShare. Namestitev pomaga le vašim programom (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Če vaši kartici podpirata CUDA P2P (preverite: nvidia-smi topo -p2p r), uporabite to namesto VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Opozorilo: VRAMShare je poskusen. Modul jedra NVIDIA zamenja s ponovno prevedenim. Grafična seja se med menjavo ustavi, napaka gonilnika ali jedra lahko ustavi računalnik in povzroči izgubo podatkov, podpora za vaš par kartic pa ni zagotovljena.
+	Setup guide of the VRAMShare project ({version})	Vodnik za namestitev projekta VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Deljenje pomnilnika med grafičnimi karticami (VRAMShare)
+	Apply Anyway	Vseeno uporabi
+	Correct clock drift (changes clip speed)	Popravi odstopanje ure (spremeni hitrost posnetka)
+	{name}: offset {seconds} s, reliable match	{name}: zamik {seconds} s, zanesljivo ujemanje
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: zamik {seconds} s, nezanesljivo ujemanje. Preverite ga ali uporabite označevalnike ali točke In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstopanje ure {ppm} ppm, {ms} ms v {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstopanje ni stalno (okoli {times} s), zato se ne popravi samodejno
+	Analyzing audio…	Analiziranje zvoka…
+	Insert the selected words at the playhead	Vstavi izbrane besede na predvajalno glavo
+	Overwrite with the selected words at the playhead	Prepiši z izbranimi besedami na predvajalni glavi
+	Show Source Transcript (Shift+Z)	Pokaži prepis vira (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Podposnetek se vstavi v celoti. Za izbiro besed odprite glavni posnetek.
+	Transcribe clip	Prepiši posnetek
+	Open a clip in the Source monitor to see its transcript.	Za prikaz prepisa odprite posnetek v izvornem monitorju.
+	Copy Keyframes	Kopiraj ključne sličice
+	Paste Keyframes	Prilepi ključne sličice
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Uvoženo: {imported}, preskočeno: {skipped} (že obstajajo), zavrnjeno: {failed}
+	Changed by hand	Ročno spremenjeno
+	Back to Template Value	Nazaj na vrednost predloge
+	Changed by hand: {count}	Ročno spremenjeno: {count}
+	Update From Template	Posodobi iz predloge
+	Hand-changed values kept: {count}	Ohranjene ročno spremenjene vrednosti: {count}
+	Reset to Template Value	Ponastavi na vrednost predloge
+	Apply New Version	Uporabi novo različico
+	Track Plane	Sledenje ravnini
+	Track plane backward and apply	Sledi ravnini nazaj in uporabi
+	Track plane forward and apply	Sledi ravnini naprej in uporabi
+	Tracking {done}/{total}	Sledenje {done}/{total}
+	Plane applied	Ravnina uporabljena
+	External source: {summary}	Zunanji vir: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revizija {revision}, {file}
+	{provider}, revision {revision}	{provider}, revizija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Beseda za besedo
+	Pop	Pojavitev
+	No reveal	Brez razkritja
+	Yellow badge	Rumena značka
+	White bubble	Bel oblaček
+	Outlined text	Obrobljeno besedilo
+	In the center	Na sredini
+	Near the top	Blizu vrha
+	Near the bottom	Blizu dna
+	Reveals and Stickers	Razkritja in nalepke
+	Start on the beat	Začni na utrip
+	Reveal Texts	Razkrij besedila
+	Sticker text, e.g. NEW!	Besedilo nalepke, npr. NOVO!
+	Add Sticker	Dodaj nalepko
+	{count} texts revealed	Razkrita besedila: {count}
+	Quick Clip Reveal	Razkritje hitrega posnetka
+	Quick Clip Sticker	Nalepka hitrega posnetka
+	Render previews automatically when idle	Samodejno upodobi predoglede v mirovanju
+	Idle time before automatic rendering	Čas mirovanja pred samodejnim upodabljanjem
+	Disk limit for automatic previews	Omejitev diska za samodejne predoglede
+	live data	podatki v živo
+	Data Source…	Vir podatkov…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Izpolni lastnosti izbrane grafične postavke iz datoteke CSV ali JSON
+	Data row	Vrstica podatkov
+	Data files (*.csv *.json)	Podatkovne datoteke (*.csv *.json)
+	Data Source	Vir podatkov
+	A change of the file also changes the picture on air	Sprememba datoteke spremeni tudi sliko v etru
+	Data file	Podatkovna datoteka
+	Only a graphic made from a template can take data.	Podatke lahko sprejme le grafika, izdelana iz predloge.
+	Bind Graphic Data	Poveži podatke z grafiko
+	Read Graphic Data	Preberi podatke grafike
+	Review Notes	Opombe pregleda
+	Add Review Note	Dodaj opombo pregleda
+	List Review Notes	Seznam opomb pregleda
+	Remove Review Note	Odstrani opombo pregleda
+	Write a note for this range…	Napišite opombo za ta obseg…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ni opomb pregleda. Opomba se nanaša na obseg med vhodno in izhodno točko ali na sličico pri predvajalni glavi.
+	Review notes are not saved with the project.	Opombe pregleda se ne shranijo s projektom.
+	{note} (changed since the note was made)	{note} (spremenjeno od nastanka opombe)

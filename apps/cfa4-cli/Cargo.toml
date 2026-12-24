@@ -26,9 +26,16 @@ whisper = ["cfa4-engine/whisper", "cfa4-engine/speech-download"]
 # Face detection (YuNet on the CPU via tract) for Auto Reframe's Face subject and the Quick Clip
 # split screen, and the model's download (CFA4-CFA3-CREATIVE-001 0.4 §3).
 face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
+# Natural Text to Speech voices (Kokoro-82M on the CPU). The Qt GUI's `cfa4-cli serve` engine
+# needs this feature; the model is never bundled (R4.7).
+neural-voices = ["cfa4-engine/neural-voices"]
+# Silero VAD speech detection (tract, CPU). The Qt serve engine needs this feature; the model
+# is downloaded by the user after licence acceptance.
+silero = ["cfa4-engine/silero"]
 
 [dependencies]
 sha2 = { workspace = true }
+blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
@@ -52,6 +59,8 @@ cfa4-gstreamer = { workspace = true }
 cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
 cfa4-media-ops = { workspace = true }
+cfa4-media-host-client = { workspace = true }
+cfa4-sandbox = { workspace = true }
 log = { workspace = true }
 chrono = { workspace = true }
 cfa4-mxf = { workspace = true }

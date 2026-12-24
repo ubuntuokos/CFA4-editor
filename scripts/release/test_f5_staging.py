@@ -143,6 +143,46 @@ class F5StagingTests(unittest.TestCase):
             with self.assertRaisesRegex(AuditError, "differs"):
                 f5.smart_cut_smoke(cli, tmp / "src.ts", tmp / "work", os.environ)
 
+    def mkv_results(self, size: int) -> list[dict]:
+        frames = f5.SMART_CUT_FRAMES
+        good = self.good_results(size)[:3]
+        good[2]["result"]["report"] = {"frames": frames}
+        return good + [{"ok": True, "result": {"codec": "mpeg2-video", "frames": frames}}]
+
+    def test_smart_cut_mkv_smoke_checks_the_matroska_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "work" / "smart-cut.mkv"
+            cases = {
+                None: lambda r: None,
+                "not verified": lambda r: r[2]["result"].update(verified=False),
+                "unexpected plan": lambda r: r[1]["result"]["summary"].update(lossless=False),
+                "reads back wrong": lambda r: r[3]["result"].update(frames=3),
+            }
+            for message, spoil in cases.items():
+                results = self.mkv_results(188)
+                spoil(results)
+                lines = "\n".join(json.dumps({"line": n + 1, "id": "x", **r}) for n, r in enumerate(results))
+                cli = tmp / "cfa4-cli"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                cli.write_text(f"#!/bin/sh\nhead -c 188 /dev/zero > '{out}'\ncat <<'EOF'\n{lines}\nEOF\n")
+                cli.chmod(0o755)
+                if message is None:
+                    result = f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+                    self.assertEqual((result["verified"], result["audio_tracks"]), (True, 1))
+                    script = (tmp / "work" / "smart-cut-mkv.jsonl").read_text().splitlines()
+                    self.assertEqual(json.loads(script[2])["params"]["output"], str(out))
+                else:
+                    with self.assertRaisesRegex(AuditError, message):
+                        f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+
+    def test_mkv_companion_is_found_next_to_the_fixture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            self.assertIsNone(f5.mkv_companion(tmp / "smart-cut-source.ts"))
+            (tmp / f5.MKV_FIXTURE_NAME).write_bytes(b"x")
+            self.assertEqual(f5.mkv_companion(tmp / "smart-cut-source.ts"), tmp / f5.MKV_FIXTURE_NAME)
+
     def test_a_package_with_gopchop_files_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -260,6 +300,33 @@ class F5StagingTests(unittest.TestCase):
             (work / ".sound.cfa4qc.json.123-0.tmp").write_text("{")
             with self.assertRaisesRegex(AuditError, "not written atomically"):
                 f5.qc_smoke(cli, source, work, os.environ)
+
+    def test_ff_smoke_accepts_the_packaged_ff_and_fails_closed(self):
+        """CFA4-FF-CLI-001 §8 (CS-8): help, dry-run JSON, a named refusal with exit 2, a real transcode."""
+        script = """#!/usr/bin/env python3
+import json, sys
+a = sys.argv[1:]
+if a == ["help"]:
+    print("  ff [-y|-n] -i <input> [options] <output>" if "NOHELP" not in __import__("os").environ else "x")
+elif a[:1] == ["ff"] and "--dry-run" in a:
+    print(json.dumps({"schema_version": 1, "calls": [{"command": c} for c in
+          ["file.import", "file.newSequence", "file.exportMedia"]]}))
+elif a[:1] == ["ff"] and "-filter_complex" in a:
+    sys.stderr.write("cfa4-cli: ff: -filter_complex: not supported\\n"); sys.exit(2)
+elif a[:1] == ["ff"]:
+    open(a[-1], "wb").write(b"mp4")
+elif a[:1] == ["import"]:
+    print("{}")
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            cli = Path(tmp) / "cfa4-cli"
+            cli.write_text(script)
+            cli.chmod(0o755)
+            result = f5.ff_smoke(cli, Path(tmp) / "in.mp4", Path(tmp) / "work", dict(os.environ))
+            self.assertEqual(result["refusal_exit"], 2)
+            self.assertEqual(result["schema_version"], 1)
+            with self.assertRaisesRegex(AuditError, "no ff section"):
+                f5.ff_smoke(cli, Path(tmp) / "in.mp4", Path(tmp) / "work", {**os.environ, "NOHELP": "1"})
 
     def test_invalid_command_is_not_success(self):
         with self.assertRaisesRegex(AuditError, "unable to run"):

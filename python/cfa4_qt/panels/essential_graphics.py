@@ -45,9 +45,11 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..hot_number import HotSpin
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
 
 TEMPLATE_MIME = "application/x-cfa4-template"
 LABEL_W = 130  # egui's label column
@@ -175,7 +177,7 @@ class GlyphButton(QToolButton):
         on = self.isChecked()
         hover = self.underMouse()
         if on:
-            p.fillRect(self.rect(), QColor(0x4B, 0x4B, 0x4B))
+            p.fillRect(self.rect(), QColor(CP.GRAPHICS_FILL))
         elif hover:
             p.fillRect(self.rect(), t.c("hover"))
         r = QRectF(self.width() / 2 - 8, self.height() / 2 - 7, 16, 14)
@@ -213,7 +215,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(3, mid - 5), QPointF(9, mid), QPointF(3, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -231,11 +233,11 @@ class ColorButton(QPushButton):
         super().__init__(parent)
         self.setObjectName(name)
         self.setFixedSize(34, 20)
-        self.color = "#ffffff"
+        self.color = CP.WHITE
         self.clicked.connect(self._pick)
 
     def set_color(self, color: Any) -> None:
-        c = QColor(str(color or "#ffffff"))
+        c = QColor(str(color or CP.WHITE))
         if c.isValid() and c.name() != self.color:
             self.color = c.name()
             self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
@@ -430,7 +432,7 @@ class TemplateBrowser(QWidget):
             img = QImage.fromData(base64.b64decode(data), "PNG")
             # a dark backdrop so white titles read (egui's)
             pm = QPixmap(150, 84)
-            pm.fill(QColor(0x2A, 0x30, 0x3A))
+            pm.fill(QColor(CP.GRAPHICS_THUMB))
             painter = QPainter(pm)
             scaled = img.scaled(150, 84, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
             painter.drawImage((150 - scaled.width()) // 2, (84 - scaled.height()) // 2, scaled)
@@ -488,6 +490,7 @@ class GraphicEditor(QWidget):
         self.panel = panel
         self.data: dict[str, Any] = {}
         self.fonts: list[dict[str, Any]] = []
+        self._note = ""  # what the last "Update From Template" kept
         self.collapsed: set[str] = set()
         self._shape: tuple[Any, ...] | None = None
         self._updaters: list[Callable[[dict[str, Any]], None]] = []
@@ -570,6 +573,8 @@ class GraphicEditor(QWidget):
 
     def set_state(self, data: Any) -> None:
         data = data if isinstance(data, dict) else {}
+        if data.get("clip") != self.data.get("clip"):
+            self._note = ""
         self.data = data
         has = data.get("clip") is not None
         self.placeholder.setVisible(not has)
@@ -591,6 +596,8 @@ class GraphicEditor(QWidget):
             (data.get("roll") or {}).get("mode"),
             data.get("pin") is not None,
             flags,
+            tuple(data.get("manual") or []),
+            self._note,
             (params.get("fill_kind") or {}).get("value"),
             len(self.fonts),
         )
@@ -697,11 +704,67 @@ class GraphicEditor(QWidget):
         self._labels.append(text)
         text.setStyleSheet(f"color: {theme.current().text_dim};")
         h.addWidget(text)
+        if pid and pid in (self.data.get("manual") or []):
+            self._manual_mark(h, w, text, pid)
         controls = QHBoxLayout()
         controls.setSpacing(4)
         h.addLayout(controls, 1)
         self.lay.addWidget(w)
         return controls
+
+    # ----- hand-made changes of a generated graphic -----
+    def _manual_mark(self, h: QHBoxLayout, w: QWidget, text: QLabel, pid: str) -> None:
+        """Mark a property changed by hand; a template graphic also offers its template value."""
+        text.setStyleSheet(f"color: {theme.current().text_dim}; font-style: italic;")
+        text.setToolTip(tr("Changed by hand"))
+        if not self.data.get("template"):
+            return
+        b = QToolButton(w)
+        b.setObjectName(f"graphics.prop.{pid}.reset")
+        b.setText("↺")
+        b.setAutoRaise(True)
+        b.setFixedSize(16, 16)
+        b.setToolTip(tr("Back to Template Value"))
+        b.clicked.connect(lambda _c=False, p=pid: self._reset_to_template([p]))
+        h.addWidget(b)
+
+    def _reset_to_template(self, params: list[str]) -> None:
+        self.panel.send("graphics.template.resetValue", {"clip": self.clip, "uid": self.data.get("uid"), "params": params})
+
+    def _update_from_template(self) -> None:
+        """Bring the graphic up to its template; say how many hand-made values were kept."""
+        engine = self.panel.engine
+        if engine is None:
+            return
+        clip = self.clip
+
+        def done(r: Any, _b: bytes | None) -> None:
+            kept = len((r or {}).get("conflicts") or []) if isinstance(r, dict) else 0
+            self._note = fmt("Hand-changed values kept: {count}", count=kept) if kept else ""
+            self.panel.send("graphics.template.controls", {"clip": clip})
+
+        def failed(message: str) -> None:
+            self._note = message
+            self.set_state(self.data)
+
+        engine.execute("graphics.template.update", {"clip": clip}, on_reply=done, on_error=failed)
+
+    def _manual_bar(self) -> None:
+        manual = [str(x) for x in self.data.get("manual") or []]
+        if not manual:
+            return
+        row = QHBoxLayout()
+        row.setContentsMargins(14, 2, 4, 2)
+        label = QLabel(fmt("Changed by hand: {count}", count=len(manual)), self.body)
+        label.setObjectName("graphics.manual")
+        row.addWidget(label, 1)
+        if self.data.get("template"):
+            b = QToolButton(self.body)
+            b.setObjectName("graphics.manual.reset")
+            b.setText(tr("Back to Template Value"))
+            b.clicked.connect(lambda _c=False, p=manual: self._reset_to_template(p))
+            row.addWidget(b)
+        self.lay.addLayout(row)
 
     def _spin(self, row: QHBoxLayout, pid: str, lo: float, hi: float, decimals: int, speed: float, unit: str, index: int | None = None) -> HotSpin:
         spin = HotSpin(self.body, lo, hi, decimals, speed, unit)
@@ -776,7 +839,7 @@ class GraphicEditor(QWidget):
         head.setContentsMargins(0, 6, 0, 6)
         swatch = QLabel(body)
         swatch.setFixedSize(12, 12)
-        swatch.setStyleSheet(f"background: {d.get('labelColor') or '#888'}; border-radius: 2px;")
+        swatch.setStyleSheet(f"background: {d.get('labelColor') or CP.GREY_SWATCH_FALLBACK}; border-radius: 2px;")
         name = QLabel(str(d.get("name") or ""), body)
         name.setObjectName("graphics.name")
         name.setStyleSheet("font-weight: 600;")
@@ -786,6 +849,15 @@ class GraphicEditor(QWidget):
         self.lay.addLayout(head)
         self._layers()
         if d.get("template") and self._section("Template Properties")[0]:
+            update = QPushButton(tr("Update From Template"), body)
+            update.setObjectName("gfxTemplates.update")
+            update.clicked.connect(lambda _c=False: self._update_from_template())
+            self.lay.addWidget(update)
+            if self._note:
+                said = QLabel(self._note, body)
+                said.setObjectName("gfxTemplates.updateNote")
+                said.setWordWrap(True)
+                self.lay.addWidget(said)
             self._template()
         if self.layer is None:
             if self._section("Responsive Design - Time")[0]:
@@ -796,6 +868,7 @@ class GraphicEditor(QWidget):
             self.lay.addWidget(note)
             self.lay.addStretch(1)
             return
+        self._manual_bar()
         if d.get("kind") == "camera":
             # F10-C19d: the camera only looks; it has no box, look or transform of its own
             if self._section("Camera")[0]:
@@ -919,7 +992,7 @@ class GraphicEditor(QWidget):
             on = li == layer
             row.setAutoFillBackground(False)
             if on:
-                row.setStyleSheet("QWidget#{} {{ background: #2e3d55; border-radius: 2px; }}".format(row.objectName().replace(".", "\\.")))
+                row.setStyleSheet("QWidget#{} {{ background: {}; border-radius: 2px; }}".format(row.objectName().replace(".", "\\."), CP.GRAPHICS_ROW_SELECTED))
             h = QHBoxLayout(row)
             # a group's layers are indented under it
             h.setContentsMargins(30 if entry.get("inGroup") else 14, 0, 4, 0)

@@ -698,6 +698,23 @@
 	Vectorscope + Waveform YC	Vektorskoop + lainekuju YC
 	Vectorscope HLS	Vektorskoop HLS
 	Vectorscope Targets	Vektorskoobi sihtmärgid
+	Artistic	Kunstiline
+	Undistort	Eemalda moonutus
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiaalne K1
+	Radial K2	Radiaalne K2
+	Radial K3	Radiaalne K3
+	Tangential P1	Tangentsiaalne P1
+	Tangential P2	Tangentsiaalne P2
+	Focal Length (px, 0 = frame width)	Fookuskaugus (px, 0 = kaadri laius)
+	Principal Point	Peapunkt
+	Shadow/Reflection Catcher	Varju ja peegelduse püüdja
+	Unshadowed Brightness (0 = brightest surface)	Heledus ilma varjuta (0 = kõige heledam pind)
+	Shadow Threshold	Varju lävi
+	Shadow Density	Varju tihedus
+	Reflectivity	Peegeldusvõime
+	Add Reflection To Plate	Lisa peegeldus kaadrile
+	Reflection	Peegeldus
 	Vectorscope YUV	Vektorskoop YUV
 	Waveform	Lainekuju
 	Waveform (Luma)	Lainekuju (luma)
@@ -1805,6 +1822,7 @@
 	Apply Default Video Transition	Rakenda video vaikeüleminek
 	Apply a cut at each detected cut point	Tee igas tuvastatud lõikepunktis lõige
 	At Unnumbered Markers	Nummerdamata markeritel
+	At Beat Markers	Löögimarkeritel
 	Audio Only	Ainult heli
 	Audio Previews:	Heli eelvaated:
 	Audio analysis:	Helianalüüs:
@@ -4815,6 +4833,7 @@ export.summary	Low	madal
 	Filter messages	Filtreeri sõnumid
 	Idle	Jõude
 	Kernel dropped: {count}	Kernel jättis kõrvale: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Väljuv tagasiside: {sent} saadetud, {dropped} hüljatud, {offline} seadmeta, {errors} viga, {unsupported} toetamata
 	Learn Assignments…	Õpi määranguid…
 	Load profile	Laadi profiil
 	MIDI Monitor…	MIDI-monitor…
@@ -6420,4 +6439,328 @@ export.summary	Low	madal
 	Export LUT	Ekspordi LUT
 	Export this LUT as a CLF, cube or 3DL file	Ekspordi see LUT CLF-, cube- või 3DL-failina
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ribapiiratud roosa müra standardi SMPTE ST 2095-1 järgi, umbes −21,5 dBFS RMS, kirjutatud 24-bitise WAV-failina.
+	Spectrogram	Spektrogramm
+	No audio to show	Pole heli, mida näidata
+	Sequence mix	Jada miks
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	TI
+	Kind	Liik
+	Object	Objekt
+	Pause	Peata
+	Resume	Jätka
+	Skill	Oskus
+	Step	Samm
+	Apply this edit plan?	Kas rakendada see montaažiplaan?
+	Plan token	Plaani tunnus
+	Base revision	Baasrevisjon
+	Changes	Muudatused
+	No changes	Muudatusi pole
+	The project changed; this plan was not applied.	Projekt muutus; seda plaani ei rakendatud.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Lisa 3D-valgus
+	Add 3D Scene Node	Lisa 3D-stseeni sõlm
+	Add Virtual Camera	Lisa virtuaalkaamera
+	Scene3d	3D-stseen
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Tiitrid
+	Credits Editor	Tiitrite redaktor
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Ava CFA4 tiitrifail või -mall CFA4 Qt redaktori tööalas Tiitrid
+	CFA4 credits file	CFA4 tiitrifail
+	CFA4 credits template	CFA4 tiitrimall
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic vajab paketi keelt: ilma selleta märgitaks heli inglisekeelseks (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Kohustuslik (RFC 5646 silt, nt et-EE)
+	As the sound (RFC 5646 tag, e.g. en-US)	Nagu heli (RFC 5646 silt, nt et-EE)
+	Sound language	Heli keel
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Valige heli keel: ilma selleta märgiks DCP-o-matic heli inglisekeelseks (en-US).
+	Smart Cut cancelled; nothing was written.	Nutikas lõikamine tühistati; midagi ei kirjutatud.
+	The engine did not start the Smart Cut.	Mootor ei käivitanud nutikat lõikamist.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-maticu olek
+	Make DCP with DCP-o-matic…	Loo DCP DCP-o-maticuga…
+	Make KDM with DCP-o-matic…	Loo KDM DCP-o-maticuga…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic on saadaval ainult CFA4 .deb-paketis.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Ühendatud seadmed
+	What to do	Mida teha
+	Device access	Seadmete juurdepääs
+	Deck access (udev rule)	Deckide juurdepääs (udev-reegel)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Seadmed, mida CFA4 praegu loeb. Seade, mis ei tööta, näitab, mis juhtus ja mida teha.
+	The device list could not be read: {error}	Seadmete loendit ei õnnestunud lugeda: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	udev-reegel, mis võimaldab AJAZZ / MiraBox deckid ilma rootita avada. .deb-pakett paigaldab selle juba; AppImage'i või tarballi korral paigaldage see siin. Plan… näitab täpset faili.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Reeglit ei saa sellest versioonist paigaldada. Kopeerige 71-cfa4-deck-adapters.rules CFA4 arhiivist (packaging/linux) hostis kausta /etc/udev/rules.d/, laadige udev uuesti ja ühendage seade uuesti.
+	{pct} %  Paused	{pct} %  Peatatud
+	Batch Shots from Markers…	Võtete paketteksport markeritest…
+	CLF profile…	CLF-profiil…
+	Check CLF profile	Kontrolli CLF-profiili
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kontrolli CLF-faili SMPTE ST 2136-10 ringhäälinguprofiilide suhtes
+	Broadcast profile	Ringhäälinguprofiil
+	The profile the file declares	Fail deklareeritud profiil
+	{path}: conforms to {profile}	{path}: vastab profiilile {profile}
+	{path}: does not conform to {profile}	{path}: ei vasta profiilile {profile}
+	{path}: names no broadcast profile and does not conform	{path}: ei nimeta ringhäälinguprofiili ega vasta nõuetele
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Kiirdubleerimine
+	Lower the original voice	Vaigista algne hääl osaliselt
+	Mute the original voice	Summuta algne hääl
+	Keep the original voice	Säilita algne hääl
+	The transcript's language	Transkriptsiooni keel
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Tõlkimiseks on vaja tõlkemudelit; ühtegi pole paigaldatud, seega jääb dubleerimine transkriptsiooni keelde
+	Dubbing…	Dubleerimine…
+	Dubbed: {count} sentences ({language})	Dubleeritud: {count} lauset ({language})
+	{count} sentences dubbed	{count} lauset dubleeritud
+	{count} too long: shorten them with Fit to Clip	{count} liiga pikad: lühenda need funktsiooniga „Sobita klipiga“
+	Transcribe the clip first: Captions ▸ Make Captions	Transkribeeri klipp kõigepealt: Pealdised ▸ Loo pealdised
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketis on üks loetav varakaart (ASSETMAP.xml või ASSETMAP)
+	The asset map is well-formed and complete	Varakaart on korrektselt vormistatud ja täielik
+	Asset map ids are unique	Varakaardi identifikaatorid on unikaalsed
+	Every chunk path is relative and stays inside the package	Iga chunki tee on suhteline ja jääb paketi sisse
+	Every chunk file exists and is a regular file	Iga chunki fail on olemas ja tavaline fail
+	The asset map declares at least one packing list	Varakaart deklareerib vähemalt ühe pakkeloendi
+	Every packing list and composition playlist in the package folder is in the asset map	Iga paketi kaustas olev pakkeloend ja kompositsiooni esitusloend on varakaardil
+	Every packing list is well-formed and complete	Iga pakkeloend on korrektselt vormistatud ja täielik
+	Every packing list asset is in the asset map	Iga pakkeloendi vara on varakaardil
+	Every file has the size its packing list declares	Igal failil on suurus, mille tema pakkeloend deklareerib
+	Every file has the SHA-1 its packing list declares	Igal failil on SHA-1, mille tema pakkeloend deklareerib
+	Every composition playlist is well-formed and complete	Iga kompositsiooni esitusloend on korrektselt vormistatud ja täielik
+	Every composition playlist is in a packing list	Iga kompositsiooni esitusloend on pakkeloendis
+	Every reel asset is in a packing list (or the package is a VF)	Iga rulli vara on pakkeloendis (või pakett on VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration mahuvad IntrinsicDuration sisse
+	The assets of a reel have the same duration and edit rate	Rulli varadel on sama kestus ja monteerimissagedus
+	Every document is of the profile's standard (SMPTE or Interop)	Iga dokument vastab profiili standardile (SMPTE või Interop)
+	Track files are valid MXF of the declared kind	Raajafailid on deklareeritud liigiga kehtivad MXF-failid
+	Picture codestreams follow the DCI JPEG 2000 profiles	Pildi koodivood järgivad DCI JPEG 2000 profiile
+	Picture size, aspect ratio and frame rate are of a cinema format	Pildi suurus, kuvasuhe ja kaadrisagedus on kinoformaadis
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Heliraajafailid on 24-bitine PCM 48/96 kHz kehtiva kanalipaigutusega
+	Loudness and peaks are measured and within the profile	Valjusus ja tipud on mõõdetud ja profiili piirides
+	Immersive audio track files are valid IAB	Immersiivse heli raajafailid on kehtivad IAB-failid
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Lisaandmete raajafailid (ST 429-14) on MXF-failid rulli vara sageduse ja pikkusega; tundmatutest andmetüüpidest antakse teada, kuid neid ei tagasi lükata
+	Subtitle and caption documents and their fonts are valid	Subtiitri- ja pealdisedokumendid ning nende fondid on kehtivad
+	The content title follows the ISDCF naming convention	Sisu pealkiri järgib ISDCF-i nimetamiskokkulepet
+	Signatures of CPL and PKL verify	CPL-i ja PKL-i allkirjad on õiged
+	The signer certificate chain is valid	Allkirjastaja sertifikaadiahel on kehtiv
+	Composition markers are present and in range	Kompositsiooni markerid on olemas ja vahemikus
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Pildi suurus, kaadrisagedus ja 2D/3D on üks RDD 52 tabeli 1 vormingutest (ilma Full-konteinerita)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Igal pildikaadril on TLM-marker (RDD 52, jaotis 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Heliraajafailid on diskreetimisega 48 kHz (RDD 52, jaotis 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompositsioon järgib RDD 52 jaotisi 8.1–8.5 ja 8.7 (annotatsioon, ajastatud teksti sisenemispunkt, räsid, markerid, allkiri)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakkeloend järgib RDD 52 jaotist 9 (annotatsioon, allkiri)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Kui mõni kompositsiooni raajafail on krüptitud, on kõik (RDD 52, jaotis 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompositsioonil on CompositionMetadataAsset (RDD 52, jaotis 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Krüptitud raajafailidel on HMAC-SHA1 terviklusekood (RDD 52, jaotis 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompositsioonil pole MainCaption'it ega ClosedSubtitle'it; subtiitri- ja pealdiserajad on igal rullil ühesugused (RDD 52, jaotis 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Ajastatud tekst järgib RDD 52 jaotisi 7.2 ja 10.4 ning pealdiste puhul ISDCF Doc 9 (keel, algusaeg, kuvamispikkused, pilte, hajutusi ega kattumisi pole)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Heliraajafailidel on Channel Configuration 4, MCA-sildid ilma helivälja rühmade rühmata, siltideta kanalitel 9, 10 ja 16 ning sama paigutus igal rullil (RDD 52, jaotis 10.3)
+	Reference engine messages outside the catalogue rules	Võrdlusmootori teated väljaspool kataloogi reegleid
+	Quick Scan	Kiirkontroll
+	Full Integrity	Täielik terviklus
+	SMPTE Cinema	SMPTE kino
+	Interop Cinema	Interop kino
+	Subtitle & Accessibility	Subtiitrid ja juurdepääsetavus
+	Audio Quality	Heli kvaliteet
+	Delivery Preflight	Enne üleandmist tehtav kontroll
+	The details of a finding are shown in English.	Tähelepaneku üksikasjad kuvatakse inglise keeles.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Iga Language-väärtus on korrektselt vormistatud keelesilt (RFC 5646)
+	Rolling Shutter Repair	Rolling shutteri parandus
+	Light Wrap	Valguse ümbritsus
+	Wrap Width	Ümbritsuse laius
+	Wrap Intensity	Ümbritsuse tugevus
+	Encrypt for players (CENC)	Krüpteeri mängijatele (CENC)
+	Key file (created if missing)	Võtmefail (luuakse, kui puudub)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Igaüks, kellel on võtmefail, saab video esitada; hoidke see turvaliselt. Litsentsiserverit ega DRM-i pole.
+	Choose a key file.	Valige võtmefail.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Draiverite uurimiskataloog
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Uurimisloend, mitte toetusloend. CFA4 ei paigalda ühtegi draiverit: jätke alles draiver, mida teie süsteem juba kasutab.
+	The driver catalog could not be read.	Draiverikataloogi ei õnnestunud lugeda.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nimetab DCP Constraints Profile'i SMPTE-RDD-52:2020-Bv2.1 ja annab kehtiva MainSoundConfiguration'i (RDD 52, jaotis 8.6, ST 429-16)
+	Cloner…	Kloonija…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTSIOON
+	GENERATING	GENEREERIMINE
+	ERROR	VIGA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset annab pildiraja faili salvestatud ja aktiivse pildiala ning täpselt ühe MCASubDescriptors-elemendi (RDD 52, jaotis 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variandid
+	Hook	Konks
+	Call to action	Tegevusele kutse
+	Narrator	Jutustaja
+	Add Variant	Lisa variant
+	Remove Variant	Eemalda variant
+	Queue for export	Lisa ekspordijärjekorda
+	Make Variants	Loo variandid
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Igast reast saab sellest klipist oma jada: meedia on ühine, uued on ainult erinevused
+	The quick clip's sound	Kiirklipi heli
+	Same aspect	Sama kuvasuhe
+	Making variants…	Variantide loomine…
+	{count} variants made	Loodud {count} varianti
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Täida vähemalt üks rida: konks, tegevusele kutse, jutustaja, keel või kuvasuhe
+	Quick Clip Variants	Kiirklipi variandid
+	UI Font Size	Kasutajaliidese fondi suurus
+	Not recommended on this machine.	Selles arvutis ei soovitata.
+	Preparation needed.	Vajalik on ettevalmistus.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare’i moodul on laaditud, kuid kaartidevaheline kopeerimine pole kontrollitud: käivita juhendi kopeerimistest.
+	Cannot be determined: some data cannot be read.	Ei saa kindlaks teha: osa andmeid pole loetavad.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kaks kaarti on kahe erineva protsessori küljes, seega võib otsekopeerimine olla aeglasem kui süsteemimälu kaudu. Tõsta väljalülitatud arvutis mõlemad kaardid sama protsessori pesadesse.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Mõlemad kaardid on kiibistiku taga, kus koopiad võivad veateateta kaduma minna. Pane vähemalt üks kaart protsessoriga ühendatud pesasse.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Mäluaken (BAR1) on väike, seega saab jagada ainult väikeseid puhvreid. Lülita BIOS-is sisse Above 4G Decoding ja Resizable BAR või vaata juhendit.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot on sisse lülitatud, seega saab kohapeal ehitatud mooduli laadida ainult siis, kui allkirjastad selle oma võtmega.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU tõlgib aadresse: juhend nõuab tuuma valikut iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Seda NVIDIA draiveriharu ei toetata (toetatud: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare’i moodul pole laaditud.
+	Processor of each card	Iga kaardi protsessor
+	Slot wiring	Pesa ühendus
+	Memory window (BAR1)	Mäluaken (BAR1)
+	NVIDIA driver version	NVIDIA draiveri versioon
+	VRAMShare module	VRAMShare’i moodul
+	Not readable: {items}	Pole loetav: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Sa ei pea midagi tegema: andmed liiguvad kaartide vahel süsteemimälu kaudu.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ükski CFA4 funktsioon ei kasuta veel VRAMShare’i. Paigaldamine aitab ainult sinu enda programme (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Kui sinu kaardid toetavad CUDA P2P-d (kontrolli: nvidia-smi topo -p2p r), kasuta seda VRAMShare’i asemel.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Hoiatus: VRAMShare on katseline. See asendab NVIDIA tuumamooduli ümberehitatud mooduliga. Graafiline seanss peatub vahetuse ajaks, draiveri või tuuma viga võib arvuti peatada ja põhjustada andmekadu ning sinu kaardipaari tugi pole tagatud.
+	Setup guide of the VRAMShare project ({version})	VRAMShare’i projekti paigaldusjuhend ({version})
+	Memory sharing between graphics cards (VRAMShare)	Mälu jagamine graafikakaartide vahel (VRAMShare)
+	Apply Anyway	Rakenda siiski
+	Correct clock drift (changes clip speed)	Paranda kella triiv (muudab klipi kiirust)
+	{name}: offset {seconds} s, reliable match	{name}: nihe {seconds} s, usaldusväärne vaste
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: nihe {seconds} s, ebausaldusväärne vaste. Kontrollige seda või kasutage markereid või In-punkte.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kella triiv {ppm} ppm, {ms} ms {minutes} min jooksul
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: triiv ei ole ühtlane ({times} s paiku), seetõttu seda automaatselt ei parandata
+	Analyzing audio…	Heli analüüsimine…
+	Insert the selected words at the playhead	Lisa valitud sõnad taasesituspea juurde
+	Overwrite with the selected words at the playhead	Kirjuta taasesituspea juures valitud sõnadega üle
+	Show Source Transcript (Shift+Z)	Kuva allika transkriptsioon (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Alamklipp lisatakse tervikuna. Sõnade valimiseks avage selle põhiklipp.
+	Transcribe clip	Transkribeeri klipp
+	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
+	Copy Keyframes	Kopeeri võtmekaadrid
+	Paste Keyframes	Kleebi võtmekaadrid
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Imporditud: {imported}, vahele jäetud: {skipped} (juba olemas), tagasi lükatud: {failed}
+	Changed by hand	Käsitsi muudetud
+	Back to Template Value	Tagasi malli väärtusele
+	Changed by hand: {count}	Käsitsi muudetud: {count}
+	Update From Template	Uuenda mallist
+	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
+	Reset to Template Value	Lähtesta malli väärtusele
+	Apply New Version	Rakenda uus versioon
+	Track Plane	Tasapinna jälgimine
+	Track plane backward and apply	Jälgi tasapinda tagasi ja rakenda
+	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
+	Tracking {done}/{total}	Jälgimine {done}/{total}
+	Plane applied	Tasapind rakendatud
+	External source: {summary}	Väline allikas: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versioon {revision}, {file}
+	{provider}, revision {revision}	{provider}, versioon {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Sõna-sõnalt
+	Pop	Hüpe
+	No reveal	Ilma avaldamiseta
+	Yellow badge	Kollane silt
+	White bubble	Valge mull
+	Outlined text	Kontuuriga tekst
+	In the center	Keskel
+	Near the top	Ülaosas
+	Near the bottom	Allosas
+	Reveals and Stickers	Avaldused ja kleebised
+	Start on the beat	Alusta löögil
+	Reveal Texts	Ava tekstid
+	Sticker text, e.g. NEW!	Kleebise tekst, nt UUS!
+	Add Sticker	Lisa kleebis
+	{count} texts revealed	Avatud tekste: {count}
+	Quick Clip Reveal	Kiirklipi avaldus
+	Quick Clip Sticker	Kiirklipi kleebis
+	Render previews automatically when idle	Renderda eelvaated automaatselt jõudeolekus
+	Idle time before automatic rendering	Jõudeoleku aeg enne automaatset renderdamist
+	Disk limit for automatic previews	Automaatsete eelvaadete kettapiirang
+	live data	reaalajas andmed
+	Data Source…	Andmeallikas…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Täida valitud graafikakirje omadused CSV- või JSON-failist
+	Data row	Andmerida
+	Data files (*.csv *.json)	Andmefailid (*.csv *.json)
+	Data Source	Andmeallikas
+	A change of the file also changes the picture on air	Faili muutmine muudab ka eetris olevat pilti
+	Data file	Andmefail
+	Only a graphic made from a template can take data.	Andmeid saab vastu võtta ainult mallist tehtud graafika.
+	Bind Graphic Data	Seo andmed graafikaga
+	Read Graphic Data	Loe graafika andmeid
+	Review Notes	Ülevaatuse märkmed
+	Add Review Note	Lisa ülevaatuse märge
+	List Review Notes	Loetle ülevaatuse märkmed
+	Remove Review Note	Eemalda ülevaatuse märge
+	Write a note for this range…	Kirjuta märge selle vahemiku kohta…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Ülevaatuse märkmeid pole. Märge kuulub sisse-/väljapunkti vahemiku või taasesituspea juures oleva kaadri juurde.
+	Review notes are not saved with the project.	Ülevaatuse märkmeid ei salvestata koos projektiga.
+	{note} (changed since the note was made)	{note} (muudetud pärast märkme loomist)

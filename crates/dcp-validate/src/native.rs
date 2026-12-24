@@ -41,6 +41,7 @@ const IMPLEMENTED: &[&str] = &[
     AUX_DATA,
     MARK_MARKERS,
     SUB_DOCUMENTS,
+    LANG_SYNTAX,
     NAME_ISDCF,
     RDD52_PICTURE,
     RDD52_TLM,
@@ -53,6 +54,8 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_TRACKS,
     RDD52_TIMED_TEXT,
     RDD52_MCA,
+    RDD52_METADATA_FIELDS,
+    RDD52_AREAS,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -195,6 +198,7 @@ impl Run<'_> {
             MARK_MARKERS,
             SUB_DOCUMENTS,
             NAME_ISDCF,
+            LANG_SYNTAX,
             RDD52_PICTURE,
             RDD52_TLM,
             RDD52_SOUND,
@@ -206,6 +210,8 @@ impl Run<'_> {
             RDD52_TRACKS,
             RDD52_TIMED_TEXT,
             RDD52_MCA,
+            RDD52_METADATA_FIELDS,
+            RDD52_AREAS,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -310,18 +316,34 @@ impl Run<'_> {
         self.rule(NAME_ISDCF, r);
     }
 
-    /// DCP-08: the subtitle and caption documents with their fonts and images.
+    /// DCP-08: the subtitle and caption documents with their fonts and images. DCP-29: the same
+    /// pass hands over the documents' `Language` values to `DCP.LANG.001`, which also checks
+    /// the compositions' own.
     fn subtitles(&mut self, files: &Files, cpls: &[(String, Composition)]) {
-        if !self.request.profile.contains(SUB_DOCUMENTS) {
+        let sub = self.request.profile.contains(SUB_DOCUMENTS);
+        let lang = self.request.profile.contains(LANG_SYNTAX);
+        if !sub && !lang {
             return;
         }
         if cpls.is_empty() {
-            self.findings.push(Finding::new(SUB_DOCUMENTS, Status::Unchecked, "no composition playlist was read"));
-            self.done.insert(SUB_DOCUMENTS);
+            for rule in [SUB_DOCUMENTS, LANG_SYNTAX] {
+                if self.request.profile.contains(rule) {
+                    self.findings.push(Finding::new(rule, Status::Unchecked, "no composition playlist was read"));
+                    self.done.insert(rule);
+                }
+            }
             return;
         }
         let rdd52 = self.request.profile.contains(RDD52_TIMED_TEXT);
         let Some(r) = crate::subtitles::check(&self.root, cpls, files, self.request.limits.document, rdd52, self.control) else { return };
+        if lang {
+            let mut values = crate::language::from_compositions(cpls);
+            values.extend(r.languages);
+            self.rule(LANG_SYNTAX, crate::language::check(values));
+        }
+        if !sub {
+            return;
+        }
         self.rule(SUB_DOCUMENTS, r.sub);
         if rdd52 {
             self.rule(RDD52_TIMED_TEXT, r.rdd52);
@@ -480,6 +502,12 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_TRACKS) {
             self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
+        }
+        if self.request.profile.contains(RDD52_AREAS) {
+            self.rule(RDD52_AREAS, crate::rdd52::areas(cpls, files));
+        }
+        if self.request.profile.contains(RDD52_METADATA_FIELDS) {
+            self.rule(RDD52_METADATA_FIELDS, crate::rdd52::metadata_fields(cpls));
         }
         if self.request.profile.contains(RDD52_METADATA) {
             self.rule(RDD52_METADATA, crate::rdd52::metadata(cpls));

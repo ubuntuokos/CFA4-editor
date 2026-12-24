@@ -27,9 +27,9 @@ from typing import Any
 from PySide6.QtCore import QObject, Qt
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
-from .. import theme
+from .. import drawing_tablet_catalog, theme
 from ..i18n import N_, fmt, tr
-from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
+from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE
 from .settings_devices import LOG_LINES
 from .settings_overview import EXTRA_ROWS, Row
@@ -106,10 +106,12 @@ def _link(parent: QWidget, name: str, text: str, go: Callable[[], None]) -> QPus
 
 
 class TabletPages(QObject):
-    def __init__(self, parent: QObject | None, changed: Callable[[str], None], tablets_fn: Callable[[], list[Tablet]] = tablets) -> None:
+    def __init__(self, parent: QObject | None, changed: Callable[[str], None], tablets_fn: Callable[[], list[Tablet]] = tablets,
+                 catalog_fn: Callable[[], dict[str, Any]] = drawing_tablet_catalog.load_catalog) -> None:
         super().__init__(parent)
         self.changed = changed
         self.tablets_fn = tablets_fn
+        self.catalog_fn = catalog_fn
         self.tablets: list[Tablet] | None = None
         self.log: list[str] = []
         self.selected = ""
@@ -136,13 +138,15 @@ class TabletPages(QObject):
         col.addWidget(label(box, tr(TABLETS_TITLE), "settings.tablets.status", bold=True))
         entries = [DeviceEntry(t.id, t.name, tr(TABLET_KINDS.get(t.kind, t.kind))) for t in self.tablets or []]
         col.addWidget(DevicePage(box, "settings.tablets.page", entries, lambda k, e, p: self._tab(k, e, p, label),
-                                 (DETAILS, CAPABILITIES, SETTINGS, DIAGNOSTICS), self.selected,
+                                 (DETAILS, CAPABILITIES, SETTINGS, DRIVERS, DIAGNOSTICS), self.selected,
                                  lambda i: setattr(self, "selected", i), tr("No drawing tablet found.")))
         return box
 
     def _tab(self, key: str, e: DeviceEntry, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
         if key == "diagnostics":
             return label(parent, "\n".join(self.log) or tr("Nothing to report."), "settings.tablets.log")
+        if key == "drivers":
+            return self._drivers(parent, label)
         t = next((x for x in self.tablets or [] if x.id == e.id), None)
         if t is None:
             return label(parent, tr("The device is gone."))
@@ -153,6 +157,35 @@ class TabletPages(QObject):
             return rows_widget(parent, [(tr(title), tr("Yes") if k in t.capabilities else tr("No")) for k, title in CAPABILITY_TITLES],
                                "settings.tablets.capabilities")
         return label(parent, tr("The pressure curve and the pen buttons are system settings. No CFA4 feature uses a pen yet, so there is nothing to set here."), dim=True)
+
+
+    def _drivers(self, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:
+        """The research catalog (CFA4-DIGITAL-DRAWING-001 D2, plan 6.1): name, package, licence and the
+        official page of each component. Read-only; CFA4 installs and checks nothing here, and the
+        driver the system actually uses is not shown because it was not detected."""
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.addWidget(label(box, tr("A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses."), dim=True))
+        try:
+            entries = [e for e in self.catalog_fn().get("entries", []) if isinstance(e, dict) and e.get("kind") == "component"]
+        except (drawing_tablet_catalog.CatalogError, OSError, ValueError, AttributeError):
+            col.addWidget(label(box, tr("The driver catalog could not be read."), "settings.tablets.drivers.error"))
+            return box
+        col.addWidget(label(box, tr("Driver research catalog"), bold=True))
+        rows = [(str(e.get("name", "")), driver_summary(e)) for e in entries]
+        col.addWidget(rows_widget(box, rows, "settings.tablets.drivers"))
+        return box
+
+
+def driver_summary(e: dict[str, Any]) -> str:
+    """``package version · licence · official page`` of a catalog component; a missing fact is
+    "Not available" (never guessed)."""
+    pkg = e.get("ubuntuPackage")
+    package = f"{pkg.get('name', '')} {pkg.get('version', '')}".strip() if isinstance(pkg, dict) else tr("Not available")
+    lic = e.get("license")
+    spdx = lic.get("spdx") if isinstance(lic, dict) else None
+    return " · ".join((package, str(spdx) if spdx else tr("Not available"), str(e.get("officialUrl", ""))))
 
 
 @dataclass(frozen=True)

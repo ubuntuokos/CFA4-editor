@@ -12,7 +12,7 @@ fn desc() -> BackendDescriptor {
         channels: vec![ChannelSemantic::BaseColor, ChannelSemantic::Normal],
         max_dimension: 8192,
         required_gpu_features: vec!["shader-f16".into()],
-        optional_gpu_features: vec!["subgroup".into()],
+        optional_gpu_features: vec!["subgroups".into()],
         verified_on: vec![GpuVendor::Nvidia],
         runtime_available: true,
     }
@@ -24,23 +24,23 @@ fn dev(vendor: GpuVendor, features: &[&str]) -> DeviceCaps {
 
 #[test]
 fn verified_vendor_with_all_features_is_supported() {
-    assert_eq!(evaluate(&desc(), Some(&dev(GpuVendor::Nvidia, &["shader-f16", "subgroup"]))), Status::Supported);
+    assert_eq!(evaluate(&desc(), Some(&dev(GpuVendor::Nvidia, &["shader-f16", "subgroups"]))), Status::Supported);
 }
 
 #[test]
 fn unverified_vendor_is_never_supported() {
     // The D9 rule: Intel and AMD stay experimental until a real-hardware test lists them.
     for v in [GpuVendor::Intel, GpuVendor::Amd, GpuVendor::Other] {
-        assert_eq!(evaluate(&desc(), Some(&dev(v, &["shader-f16", "subgroup"]))), Status::Experimental, "{v:?}");
+        assert_eq!(evaluate(&desc(), Some(&dev(v, &["shader-f16", "subgroups"]))), Status::Experimental, "{v:?}");
     }
     let mut d = desc();
     d.verified_on.push(GpuVendor::Intel);
-    assert_eq!(evaluate(&d, Some(&dev(GpuVendor::Intel, &["shader-f16", "subgroup"]))), Status::Supported);
+    assert_eq!(evaluate(&d, Some(&dev(GpuVendor::Intel, &["shader-f16", "subgroups"]))), Status::Supported);
 }
 
 #[test]
 fn missing_required_feature_is_unsupported_and_missing_optional_is_limited() {
-    assert_eq!(evaluate(&desc(), Some(&dev(GpuVendor::Nvidia, &["subgroup"]))), Status::Unsupported);
+    assert_eq!(evaluate(&desc(), Some(&dev(GpuVendor::Nvidia, &["subgroups"]))), Status::Unsupported);
     assert_eq!(evaluate(&desc(), Some(&dev(GpuVendor::Nvidia, &["shader-f16"]))), Status::SupportedWithLimitations);
 }
 
@@ -58,7 +58,7 @@ fn licence_block_outranks_everything_then_runtime_block() {
 fn experimental_maturity_caps_the_status() {
     let mut d = desc();
     d.maturity = Maturity::Experimental;
-    assert_eq!(evaluate(&d, Some(&dev(GpuVendor::Nvidia, &["shader-f16", "subgroup"]))), Status::Experimental);
+    assert_eq!(evaluate(&d, Some(&dev(GpuVendor::Nvidia, &["shader-f16", "subgroups"]))), Status::Experimental);
 }
 
 #[test]

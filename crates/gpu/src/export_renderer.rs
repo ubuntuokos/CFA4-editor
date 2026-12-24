@@ -177,7 +177,9 @@ impl ExportRenderer {
                 let software = is_software_rasterizer(&info.name, info.device_type);
                 // exportable memory where the adapter has it: decoded pictures can then be shared
                 // with the hardware decoder's API (CFA4-GPU-INTEROP-001)
-                let required_features = adapter.features() & wgpu::Features::VULKAN_EXTERNAL_MEMORY_FD;
+                // block-compressed texture formats (BCn, ASTC, ETC2) where the adapter has them: textures upload as they are
+                // (CFA4-TECH-INTEL-TSNC-001, P3b-5)
+                let required_features = adapter.features() & wgpu::Features::VULKAN_EXTERNAL_MEMORY_FD | crate::compressed::wanted_features(adapter.features());
                 let descriptor = wgpu::DeviceDescriptor { required_features, ..Default::default() };
                 let (device, queue) = pollster::block_on(adapter.request_device(&descriptor)).ok()?;
                 log::info!("GPU compositor on {} ({:?}, {:?})", info.name, info.backend, info.device_type);
@@ -326,6 +328,7 @@ mod tests {
                     markers: vec![],
                     offline: false,
                     proxy: None,
+                    proxy_source: None,
                     identity: None,
                 }),
                 None,

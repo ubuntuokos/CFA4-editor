@@ -16,6 +16,7 @@ pub mod cftrack;
 pub mod color_match;
 pub mod colorman;
 pub mod effects;
+pub mod epipolar;
 pub mod flow;
 pub mod gpufx;
 pub mod graphic_clip;

@@ -55,6 +55,23 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("scene3d.itemPreview", "Preview Request of a Timeline 3D Clip", r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?}"#, item_preview, false),
         c("scene3d.clipPreview", "Preview Request of a 3D Clip", r#"{"id":n,"at":n}"#, clip_preview, false),
     ]
+    .into_iter()
+    .chain(crate::scene3d_core::commands())
+    .collect()
+}
+
+/// Reject a stale scene revision when the caller sent one. Missing `revision` keeps the old
+/// commands working for clients that do not track it yet.
+pub(crate) fn check_revision(s: &Session, cmd: &str, p: &Value) -> Result<()> {
+    let Some(want) = p.get("revision").and_then(Value::as_u64) else { return Ok(()) };
+    if want != s.project.scene3d.revision {
+        return Err(bad(cmd, format!("stale scene revision {want}; current is {}", s.project.scene3d.revision)));
+    }
+    Ok(())
+}
+
+pub(crate) fn bump_scene(proj: &mut cfa4_project::Project) {
+    proj.scene3d.bump_revision();
 }
 
 fn format_name(f: Format) -> &'static str {
@@ -106,7 +123,7 @@ fn id_p(cmd: &str, p: &Value) -> Result<u64> {
 
 fn view(a: &Scene3dAsset) -> Value {
     json!({
-        "id": a.id, "name": a.name, "path": a.path, "sha256": a.sha256, "format": a.format,
+        "id": a.id, "uuid": a.uuid, "name": a.name, "path": a.path, "sha256": a.sha256, "format": a.format,
         "importerVersion": a.importer_version, "route": if a.route == Route::A { "A" } else { "B" },
         "summary": {"nodes": a.summary.nodes, "meshes": a.summary.meshes, "triangles": a.summary.triangles,
             "cameras": a.summary.cameras, "animations": a.summary.animations, "materials": a.summary.materials},
@@ -135,6 +152,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
         let id = proj.alloc_id();
         proj.scene3d.assets.push(Scene3dAsset {
             id,
+            uuid: uuid::Uuid::now_v7().to_string(),
             name,
             path: abs,
             sha256: hash,
@@ -147,7 +165,9 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             active_camera: None,
             active_animation: None,
             overrides: Vec::new(),
+            extra: Default::default(),
         });
+        bump_scene(proj);
         Ok(id)
     })?;
     let a = s.project.scene3d.get(id).map(view).unwrap_or(Value::Null);
@@ -208,10 +228,12 @@ fn set_route(s: &mut Session, p: &Value) -> Result<Value> {
     let id = id_p(C, p)?;
     let route = str_p(p, "route").and_then(Route::from_name).ok_or_else(|| bad(C, "`route` is A or B"))?;
     s.project.scene3d.get(id).ok_or_else(|| bad(C, format!("no 3D asset {id}")))?;
+    check_revision(s, C, p)?;
     s.edit("Set 3D Route", |proj, _| {
         if let Some(a) = proj.scene3d.get_mut(id) {
             a.route = route;
         }
+        bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"id": id}))
@@ -228,6 +250,7 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let abs = std::path::absolute(path).map(|a| a.to_string_lossy().into_owned()).unwrap_or_else(|_| path.to_string());
     let same = hash == old.sha256;
+    check_revision(s, C, p)?;
     s.edit("Relink 3D Asset", |proj, _| {
         if let Some(a) = proj.scene3d.get_mut(id) {
             a.path = abs;
@@ -249,6 +272,7 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
                 }
             }
         }
+        bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"id": id, "sameFile": same}))
@@ -283,6 +307,7 @@ fn set_override(s: &mut Session, p: &Value) -> Result<Value> {
     if a.overrides.len() >= MAX_ENTRIES && !a.overrides.iter().any(|o| o.node == node) {
         return Err(bad(C, "too many overrides"));
     }
+    check_revision(s, C, p)?;
     s.edit("Set 3D Node Override", |proj, _| {
         if let Some(a) = proj.scene3d.get_mut(id) {
             a.overrides.retain(|o| o.node != node);
@@ -291,6 +316,7 @@ fn set_override(s: &mut Session, p: &Value) -> Result<Value> {
                 a.overrides.sort_by_key(|o| o.node);
             }
         }
+        bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"id": id, "node": node}))
@@ -312,11 +338,13 @@ fn set_active(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let camera = pick("camera", a.summary.cameras, a.active_camera)?;
     let animation = pick("animation", a.summary.animations, a.active_animation)?;
+    check_revision(s, C, p)?;
     s.edit("Set 3D Camera and Animation", |proj, _| {
         if let Some(a) = proj.scene3d.get_mut(id) {
             a.active_camera = camera;
             a.active_animation = animation;
         }
+        bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"id": id}))
@@ -326,10 +354,12 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.remove";
     let id = id_p(C, p)?;
     s.project.scene3d.get(id).ok_or_else(|| bad(C, format!("no 3D asset {id}")))?;
+    check_revision(s, C, p)?;
     s.edit("Remove 3D Asset", |proj, _| {
         proj.scene3d.assets.retain(|a| a.id != id);
         // a clip cannot outlive its asset; one undo step brings both back
         proj.drop_scene3d_clips(|c| c.asset == id);
+        bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"id": id}))

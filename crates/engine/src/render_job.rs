@@ -9,6 +9,12 @@
 //! | `render.status` `{"job":id}` | state and the latest event of one job |
 //! | `render.list` | the same for every job |
 //! | `render.cancel` `{"job":id}` | asks the job to stop (cooperative, same flag as `jobs.cancel`) |
+//! | `render.pause` `{"job":id}` | holds a running job between batches; the state becomes `paused` |
+//! | `render.resume` `{"job":id}` | lets a paused job go on; the output is the same as without the pause |
+//!
+//! Pause and resume set the same flag as `export.queue.pause` / `export.queue.resume`
+//! ([`cfa4_export::Progress::pause`]). Only an export written batch by batch can hold
+//! ([`cfa4_export::stepped`]); any other job answers an error instead of pretending to pause.
 //!
 //! A render is submitted with the existing export commands (`file.exportMedia` and the others),
 //! which answer the job id; `render.submit` is not a second way in.
@@ -28,6 +34,7 @@ pub fn state_of(job: &Job) -> RenderState {
     let cancel_asked = job.progress.cancel.load(Ordering::Relaxed);
     match &*job.result.lock().unwrap_or_else(|e| e.into_inner()) {
         None if cancel_asked => RenderState::Cancelling,
+        None if job.progress.pause.load(Ordering::Relaxed) => RenderState::Paused,
         None => RenderState::Running,
         Some(Ok(_)) => RenderState::Completed,
         Some(Err(e)) if cancel_asked && *e == ExportError::Cancelled.to_string() => RenderState::Cancelled,
@@ -59,6 +66,23 @@ fn status_json(job: &Job) -> Value {
         "state": state_of(job),
         "event": event,
     })
+}
+
+/// Pause or resume job `id` of `cmd`. Idempotent for a job that can hold; an error for an unknown,
+/// finished, cancelling or not pausable job (the client never sees a `paused` that did not happen).
+fn set_paused(s: &crate::Session, p: &Value, cmd: &str, paused: bool) -> crate::Result<Value> {
+    let id = u64_p(p, "job").ok_or_else(|| bad(cmd, "need `job`"))?;
+    let j = s.jobs.iter().find(|j| j.id == id).ok_or_else(|| bad(cmd, "no such job"))?;
+    if !s.export_pausable.contains(&id) {
+        return Err(bad(cmd, "this job is not written batch by batch and cannot be paused"));
+    }
+    match state_of(j) {
+        RenderState::Completed | RenderState::Failed | RenderState::Cancelled => return Err(bad(cmd, "the job has finished")),
+        RenderState::Cancelling => return Err(bad(cmd, "the job is being cancelled")),
+        _ => {}
+    }
+    j.progress.pause.store(paused, Ordering::Relaxed);
+    Ok(json!({"job": id, "state": state_of(j)}))
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
@@ -102,6 +126,26 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             },
             journal: false,
         },
+        CommandSpec {
+            id: "render.pause",
+            label: "Pause Render Job",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"job":id}"#,
+            enabled: always,
+            run: |s, p| set_paused(s, p, "render.pause", true),
+            journal: false,
+        },
+        CommandSpec {
+            id: "render.resume",
+            label: "Resume Render Job",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"job":id}"#,
+            enabled: always,
+            run: |s, p| set_paused(s, p, "render.resume", false),
+            journal: false,
+        },
     ]
 }
 
@@ -121,6 +165,15 @@ mod tests {
     fn job_states_follow_the_plans_names() {
         assert_eq!(state_of(&job(None, false)), RenderState::Running);
         assert_eq!(state_of(&job(None, true)), RenderState::Cancelling);
+        let held = job(None, false);
+        held.progress.pause.store(true, Ordering::Relaxed);
+        assert_eq!(state_of(&held), RenderState::Paused);
+        // a cancel ends a pause, and a finished job is never shown as paused
+        held.progress.cancel.store(true, Ordering::Relaxed);
+        assert_eq!(state_of(&held), RenderState::Cancelling);
+        let done = job(Some(Err("I/O: x".into())), false);
+        done.progress.pause.store(true, Ordering::Relaxed);
+        assert_eq!(state_of(&done), RenderState::Failed);
         assert_eq!(state_of(&job(Some(Err(ExportError::Cancelled.to_string())), true)), RenderState::Cancelled);
         assert_eq!(state_of(&job(Some(Err("I/O: disk full".into())), false)), RenderState::Failed);
         // a failure that arrives after a cancel was asked is still a failure
@@ -228,5 +281,94 @@ mod command_tests {
             assert!(!a.is_empty(), "{format}: empty golden");
             assert_eq!(a, b, "{format}: the job export differs from the waited export ({} vs {} bytes)", a.len(), b.len());
         }
+    }
+
+    /// D-1: `render.pause` holds a running stepped export between batches (no progress while it is paused,
+    /// state `paused`), `render.resume` lets it go on, and the finished file is byte-identical to the one
+    /// of an export that was never paused. A job that cannot hold, an unknown or a finished one is an error.
+    #[test]
+    fn a_paused_render_makes_no_progress_and_resumes_to_the_same_bytes() {
+        let dir = std::env::temp_dir().join(format!("cfa4-render-pause-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let params = |name: &str| json!({"path": dir.join(name).to_string_lossy(), "format": "mjpeg", "range": "custom", "startSeconds": 0, "endSeconds": 2.0});
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        let mut plain = params("plain.mov");
+        plain["wait"] = json!(true);
+        s.execute("file.exportMedia", plain).unwrap();
+
+        let job = s.execute("file.exportMedia", params("paused.mov")).unwrap()["job"].as_u64().unwrap();
+        let r = s.execute("render.pause", json!({"job": job})).unwrap();
+        assert_eq!(r["state"], "paused", "{r}");
+        // idempotent
+        assert_eq!(s.execute("render.pause", json!({"job": job})).unwrap()["state"], "paused");
+        // the export finishes the batch it is in, then holds: the count stops moving and stays put
+        let mut last = u64::MAX;
+        for _ in 0..200 {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            let now = state(&mut s, job)["event"]["progress"]["done"].as_u64().unwrap_or(0);
+            if now == last {
+                break;
+            }
+            last = now;
+        }
+        let stopped = state(&mut s, job);
+        assert_eq!(stopped["state"], "paused", "{stopped}");
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        let later = state(&mut s, job);
+        assert_eq!(later["state"], "paused", "{later}");
+        assert_eq!(stopped["event"]["progress"], later["event"]["progress"], "a paused job must not advance");
+        let listed = s.execute("render.list", json!({})).unwrap();
+        assert!(listed.as_array().unwrap().iter().any(|j| j["job"] == job && j["state"] == "paused"), "{listed}");
+
+        let r = s.execute("render.resume", json!({"job": job})).unwrap();
+        assert!(matches!(r["state"].as_str(), Some("running" | "completed")), "{r}");
+        let mut end = json!(null);
+        for _ in 0..2400 {
+            end = state(&mut s, job);
+            if end["state"] != "running" {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(25));
+        }
+        assert_eq!(end["state"], "completed", "{end}");
+        assert_eq!(std::fs::read(dir.join("plain.mov")).unwrap(), std::fs::read(dir.join("paused.mov")).unwrap(), "a pause must not change the output");
+
+        // a finished job, an unknown one and a missing id are errors, not a fake `paused`
+        assert!(s.execute("render.pause", json!({"job": job})).is_err());
+        assert!(s.execute("render.resume", json!({"job": job})).is_err());
+        assert!(s.execute("render.pause", json!({"job": 99_999_u64})).is_err());
+        assert!(s.execute("render.resume", json!({})).is_err());
+    }
+
+    /// A cancel ends a pause: the job does not stay held forever.
+    #[test]
+    fn a_cancel_ends_a_pause() {
+        let dir = std::env::temp_dir().join(format!("cfa4-render-pause-cancel-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        let p = json!({"path": dir.join("c.mov").to_string_lossy(), "format": "mjpeg", "range": "custom", "startSeconds": 0, "endSeconds": 2.0});
+        let job = s.execute("file.exportMedia", p).unwrap()["job"].as_u64().unwrap();
+        s.execute("render.pause", json!({"job": job})).unwrap();
+        s.execute("render.cancel", json!({"job": job})).unwrap();
+        let mut end = json!(null);
+        for _ in 0..400 {
+            end = state(&mut s, job);
+            if end["state"] == "cancelled" || end["state"] == "completed" {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(25));
+        }
+        assert!(matches!(end["state"].as_str(), Some("cancelled" | "completed")), "{end}");
+    }
+
+    /// A job that is not an export written batch by batch cannot hold, and says so.
+    #[test]
+    fn a_job_that_cannot_hold_is_refused() {
+        let mut s = Session::default();
+        s.jobs.push(crate::Job { id: 5, label: "x".into(), progress: Default::default(), result: Default::default() });
+        assert!(s.execute("render.pause", json!({"job": 5_u64})).is_err());
+        assert!(!s.jobs[0].progress.pause.load(std::sync::atomic::Ordering::Relaxed));
     }
 }

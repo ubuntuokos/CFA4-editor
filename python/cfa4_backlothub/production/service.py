@@ -35,6 +35,9 @@ from ..errors import (
     StructureCrossProduction,
     StructureCycle,
     StructureRuleViolation,
+    RundownBlockMismatch,
+    RundownCrossProduction,
+    StoryVersionImmutable,
     TaskCrossProduction,
     TaskDatesInvalid,
     TaskDependencyCycle,
@@ -210,6 +213,7 @@ _SQLSTATE_ERRORS = {  # the codes the structure triggers raise (migration 0003);
     "BL101": StructureRuleViolation, "BL102": StructureCycle, "BL103": StructureCrossProduction,
     "BL104": StructureAssetHasParent, "BL105": InvalidInput, "BL106": TimingInvalid,
     "BL201": TaskCrossProduction, "BL202": TaskTypeMismatch, "BL203": TaskSubtaskDepth, "BL204": TaskDependencyCycle,
+    "BL301": RundownCrossProduction, "BL302": RundownBlockMismatch, "BL303": StatusNotInList, "BL304": StoryVersionImmutable,
 }  # fmt: skip
 
 

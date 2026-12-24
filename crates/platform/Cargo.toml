@@ -45,7 +45,7 @@ libloading = "0.9"
 # (same versions as cfa4-gpu / wgpu-hal), to share decoded pictures with the GPU compositor.
 wgpu = { version = "30", default-features = false, features = ["vulkan"] }
 ash = { version = "0.38", default-features = false, features = ["std"] }
-pollster = "0.4"
+pollster = "1.0"
 cfa4-gpu = { workspace = true }
 
 [dev-dependencies]

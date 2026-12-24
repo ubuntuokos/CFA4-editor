@@ -19,6 +19,7 @@ from typing import Any
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFrame,
     QHBoxLayout,
@@ -34,8 +35,10 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .essential_graphics import SectionHeader
+from ..design import content_panels as CP
 
 try:  # QtMultimedia is optional: without it a preview is silent
     from PySide6.QtMultimedia import QAudio, QAudioFormat, QAudioSink
@@ -107,7 +110,7 @@ class TextToSpeechPanel(QWidget):
         mode = QHBoxLayout()
         self.mode = QLabel(body)
         self.mode.setObjectName("tts.mode")
-        self.mode.setStyleSheet(f"color: {t.text_dim}; font-size: 11.5px;")
+        self.mode.setStyleSheet(f"color: {t.text_dim}; font-size: {scale.font_px(11.5)}px;")
         self.new_button = QPushButton(tr("New"), body)
         self.new_button.setObjectName("tts.new")
         self.new_button.setToolTip(tr("New narration"))
@@ -141,7 +144,10 @@ class TextToSpeechPanel(QWidget):
         self.download_title.setWordWrap(True)
         self.download_note = QLabel(self.download_box)
         self.download_note.setWordWrap(True)
-        self.download_note.setStyleSheet(f"color: {t.text_dim}; font-size: 11px;")
+        self.download_note.setStyleSheet(f"color: {t.text_dim}; font-size: {scale.font_px(11)}px;")
+        self.accept_licence = QCheckBox(tr("I have read the model's licence and accept it"), self.download_box)
+        self.accept_licence.setObjectName("tts.download.acceptLicence")
+        self.accept_licence.toggled.connect(self._sync)
         self.download_bar = QProgressBar(self.download_box)
         self.download_bar.setRange(0, 1000)
         buttons = QHBoxLayout()
@@ -160,6 +166,7 @@ class TextToSpeechPanel(QWidget):
         buttons.addStretch(1)
         box.addWidget(self.download_title)
         box.addWidget(self.download_note)
+        box.addWidget(self.accept_licence)
         box.addWidget(self.download_bar)
         box.addLayout(buttons)
         self.lay.addSpacing(6)
@@ -206,7 +213,7 @@ class TextToSpeechPanel(QWidget):
         ticks.setContentsMargins(0, 0, 50, 0)
         for text, stretch in (("0.5×", 1), ("1×", 2), ("2×", 0)):
             tick = QLabel(text, self.advanced_body)
-            tick.setStyleSheet(f"color: {t.text_faint}; font-size: 10.5px;")
+            tick.setStyleSheet(f"color: {t.text_faint}; font-size: {scale.font_px(10.5)}px;")
             ticks.addWidget(tick, stretch)
         adv.addLayout(ticks)
         self.lay.addWidget(self.advanced_body)
@@ -245,7 +252,7 @@ class TextToSpeechPanel(QWidget):
         self.save.setObjectName("tts.save")
         self.save.setProperty("primary", True)
         self.save.setStyleSheet(
-            f"QPushButton {{ background: {t.accent}; color: white; border: none; border-radius: 4px; padding: 5px; font-weight: 600; }}"
+            f"QPushButton {{ background: {t.accent}; color: {CP.WHITE}; border: none; border-radius: 4px; padding: 5px; font-weight: 600; }}"
             f" QPushButton:hover {{ background: {t.accent_hover}; }}"
             f" QPushButton:disabled {{ background: {t.field_bg}; color: {t.text_faint}; }}"
         )
@@ -577,6 +584,11 @@ class TextToSpeechPanel(QWidget):
         self._sync()
 
     def _download(self) -> None:
+        if not self.accept_licence.isChecked():
+            self.download_error = tr("Accept the licence first.")
+            self.status.emit(self.download_error)
+            self._sync()
+            return
         self.confirm_download = False
 
         def started(r: Any, _b: bytes | None) -> None:
@@ -594,7 +606,11 @@ class TextToSpeechPanel(QWidget):
             self.status.emit(m)
             self._sync()
 
-        self.engine.execute("tts.downloadVoices", {}, on_reply=started, on_error=failed)
+        run = getattr(self.engine, "execute_human", None)
+        if not callable(run):
+            failed("HUMAN_ONLY_REFUSED: natural-voice download needs the GUI user-gesture path")
+            return
+        run("tts.downloadVoices", {"licenseAccepted": True}, on_reply=started, on_error=failed)
         self._sync()
 
     def _cancel_download(self) -> None:
@@ -672,6 +688,8 @@ class TextToSpeechPanel(QWidget):
         self.download_bar.setVisible(downloading)
         self.download_button.setVisible(not downloading and not self.confirm_download)
         self.download_ok.setVisible(not downloading and self.confirm_download)
+        self.download_ok.setEnabled(self.accept_licence.isChecked())
+        self.accept_licence.setVisible(not downloading and self.confirm_download)
         self.download_cancel.setVisible(downloading or self.confirm_download)
         self.download_button.setText(fmt("Download natural voices ({mb} MB)…", mb=f"{mb:.0f}"))
         if downloading:

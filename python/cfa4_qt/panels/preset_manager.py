@@ -33,8 +33,9 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..i18n import tr
+from ..design import content_panels as CP
 
-STAR = QColor(0xF5, 0xC2, 0x42)
+STAR = QColor(CP.PRESET_STAR)
 
 
 def preset_key(name: str) -> str:
@@ -154,14 +155,14 @@ class PresetManager(QDialog):
     def rebuild(self) -> None:
         while self.list_lay.count():
             item = self.list_lay.takeAt(0)
-            w = item.widget()
+            w = item.widget() if item is not None else None
             if w is not None:
                 w.deleteLater()
         self.rows, self.stars = {}, {}
         t = theme.current()
         row_style = (f"QPushButton {{ text-align: left; padding: 2px 6px; border: none; border-radius: 3px; min-height: 18px; background: transparent; }}"
                      f"QPushButton:hover {{ background: {t.c('hover').name()}; }}"
-                     f"QPushButton:checked {{ background: {t.c('accent').name()}; color: white; }}")
+                     f"QPushButton:checked {{ background: {t.c('accent').name()}; color: {CP.WHITE}; }}")
         category = None
         for p in self.presets:
             if not matches(p, self.search.text()) or (self.favorites_only.isChecked() and p.get("favorite") is not True):
@@ -197,7 +198,12 @@ class PresetManager(QDialog):
             row.setToolTip(tr(str(p.get("description") or "")))
             row.setChecked(preset_key(name) == preset_key(self.selected))
             row.clicked.connect(lambda _c=False, n=name: self.select(n))
-            row.double.connect(lambda n=name: (self.select(n), self.accept_selected()))
+
+            def chosen(n: str = name) -> None:
+                self.select(n)
+                self.accept_selected()
+
+            row.double.connect(chosen)
             h.addWidget(row, 1)
             fmt_label = QLabel(str(p.get("formatLabel") or ""), line)
             fmt_label.setEnabled(False)

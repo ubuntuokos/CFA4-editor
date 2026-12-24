@@ -32,6 +32,9 @@ const VALUED: &[&str] = &[
     "--hrtf",
     "--room",
     "--lfe-db",
+    "--size",
+    "--repeat",
+    "--report",
 ];
 
 #[derive(Debug, Default)]

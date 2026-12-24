@@ -42,6 +42,7 @@ echo '{"id":1,"method":"engine.execute","params":{"command":"dcpomatic.status","
   "output": "/work/MyFilm-dcpomatic",
   "name": "My Film",
   "contentKind": "feature",
+  "audioLanguage": "hu-HU",
   "container": "flat",
   "resolution": "2k",
   "standard": "smpte"
@@ -51,6 +52,13 @@ echo '{"id":1,"method":"engine.execute","params":{"command":"dcpomatic.status","
 It returns `{"job": N}`; follow it with `jobs.list` and stop it with `jobs.cancel`. With `"wait": true` it
 returns `{"dcp": …, "filmDir": …, "bytes": …}` when done. The DCP is the folder inside `output` that holds the
 asset map; the rest of `output` is DCP-o-matic's film directory (settings and log).
+
+`audioLanguage` is required (an RFC 5646 tag): DCP-o-matic 2.18.51 has no language option on its command line
+and, left alone, marks the sound `en-US` and writes no subtitle language (plan CFA4-DCPOMATIC-002 K3, D5). CFA4
+writes it into the film's `metadata.xml` between `dcpomatic2_create` and `dcpomatic2_cli`: `AudioLanguage` and
+`NameLanguage` (the language of the CPL title, otherwise `en-US` too), and the `Language` of each subtitle.
+`subtitleLanguage` is optional and defaults to `audioLanguage`. A missing or malformed tag is refused before
+anything runs.
 
 Other parameters: `standard: "interop"`; `container`: `flat` (1.85), `scope` (2.39), `1.19`, `1.33`, `1.37`,
 `1.38`, `1.66`, `1.78` (DCP-o-matic 2.18.51 has no 1.90 container); `fps`; `audioChannels`;
@@ -93,7 +101,8 @@ A KDM for one projector (its media block's certificate, a PEM file the cinema se
 - Times are UTC (`YYYY-MM-DD HH:MM:SS`); `validFrom` defaults to `now`. Give either `validFor` (`hours`,
   `days`, `weeks`, `years`) or `validUntil`.
 - `formulation`: `modifiedTransitional1` (default), `multipleModifiedTransitional1`, `dciAny`, `dciSpecific`
-  (with `trustedDevices`: certificate files).
+  (with `trustedDevices`: certificate files). The two DCI forms are refused for an Interop DCP, which takes only
+  the transitional ones (ISDCF-08); nothing runs then.
 - `disableForensicMarkingPicture`, `disableForensicMarkingAudio`: only when the distributor asks for it.
 - It returns `{"kdms": [...]}`, the KDM file(s) written into `output`. The signing chain is the one in the configuration folder
   (`configDir`, by default `~/.config/cfa4/dcpomatic`), the same one that signed the DCP.
@@ -108,7 +117,8 @@ DCP-o-matic's configuration and signing chain live in `~/.config/cfa4/dcpomatic`
 subfolder), so the user's own DCP-o-matic settings are never touched.
 
 Check the result with CFA4's DCP validation ([dcp-validation.md](dcp-validation.md)); the acceptance is the
-`full-integrity` profile, for SMPTE and Interop, with a subtitle track.
+`full-integrity` and `smpte-cinema` / `interop-cinema` profiles, for SMPTE and Interop, with a subtitle track,
+and libdcp's `dcpverify` (built with DCP-o-matic, not shipped) must report no error.
 
 ## In the Qt GUI (phase 4)
 
@@ -117,7 +127,9 @@ DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): i
 - **File ▸ Export ▸ DCP with DCP-o-matic…** opens the Export window for the current sequence with the DCP format
   and the **DCP engine** row on DCP-o-matic (`export.dcpEngine`). The DCP-o-matic rows (DCP standard, Audio
   channels, Video bit rate, Encrypt) are ordinary rows of the window; the DCP rows DCP-o-matic does not use
-  (Stereoscopic 3D, immersive audio, the languages) are greyed, and the 1.90 container cannot be chosen. The
+  (Stereoscopic 3D, immersive audio, the subtitle font) are greyed, and the 1.90 container cannot be chosen. The
+  Package language and Subtitle language rows stay on and go to DCP-o-matic; without a package language the
+  Summary shows the problem (`export.resolve` answers `dcpomatic.languageMissing`) and nothing is queued. The
   Summary says that DCP-o-matic makes the DCP and how much disk space it needs. The export goes to the queue like
   any other: the engine renders an intermediate ProRes 4444 master (with its sound, and the first caption track
   as an SRT when subtitles are on) into a hidden working folder beside the output, DCP-o-matic makes the DCP from
@@ -128,7 +140,9 @@ DCP-o-matic looks like one more CFA4 export, never like DCP-o-matic (plan D6): i
   (`masterBytes`, `dcpBytes`, `neededBytes`, `freeBytes`, `enough`). Too little space refuses the export before
   anything is queued, and again before it starts.
 - **Tools ▸ Video Tools ▸ Publish ▸ DCP with DCP-o-matic…** makes a DCP from any video file on the computer
-  (`dcpomatic.makeDcp`): a file chooser first, then the same rows. For 3D the left and the right eye are two files.
+  (`dcpomatic.makeDcp`): a file chooser first, then the same rows, with a required Sound language
+  (`publish.audioLanguage`) and an optional Subtitle language (`publish.subtitleLanguage`). For 3D the left and
+  the right eye are two files.
 - **Create KDM…** (in both menus) is a window in the shape of File ▸ Load KDM… over `dcpomatic.makeKdm`.
 - Every item is greyed while the DCP-o-matic CFA4 ships is missing or damaged, and its tooltip says why.
 
@@ -138,8 +152,10 @@ the real engine and the export queue against fake tools.
 
 ## In the package (phase 5)
 
-Only the `.deb` carries DCP-o-matic (plan D9); the tarball, the AppImage and the Flatpak do not, and there
-`dcpomatic.status` says it is not available. The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
+Only the `.deb` carries DCP-o-matic (plan D9; CFA4-DCPOMATIC-002 D8 keeps it so beside FINAL-PLAN L-15); the
+tarball, the AppImage and the Flatpak do not. There `dcpomatic.status` answers `"notInThisPackage": true` (no
+`/usr/lib/cfa4/dcpomatic` at all and no `CFA4_DCPOMATIC_BIN_DIR`), and the greyed menu items say "DCP-o-matic is
+only available in CFA4's .deb package." instead of "missing or damaged" (CFA4-DCPOMATIC-002 K5, D6). The `.deb` holds it in `/usr/lib/cfa4/dcpomatic/`:
 
 | Path | What |
 |---|---|
@@ -167,12 +183,22 @@ CFA4_ALLOW_LOCAL_PACKAGING=1 packaging/linux/package.sh --formats deb   # CFA4_D
 ```
 
 `packaging/linux/stage-dcpomatic.sh` stages it, works out the `Depends`, and writes the exact source of every
-component (with the build and staging scripts) as `dist/cfa4-VERSION-dcpomatic-2.18.51-source.tar.gz`, which is
-published next to each release that ships the `.deb` (GPL). A development build (without `DCPOM_RUNTIME_DIR`)
+component (with the build and staging scripts) as `dist/cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz`
+(`DCPVERSION` is the `DCPOMATIC_VERSION` line of `scripts/dev/build-dcpomatic.sh`, printed by
+`packaging/linux/dcpomatic-version.sh`), which is published next to each release that ships the `.deb` (GPL).
+`scripts/release/build-cfa4-four-formats.sh` stops without it and puts it into `SHA256SUMS` with the four
+packages; `scripts/release/verify_cfa4_packages.py` (`verify_dcpomatic_source`) checks that it holds every pinned
+component, this checkout's build and staging scripts, and a `BUILDINFO` naming exactly the pinned commits. A development build (without `DCPOM_RUNTIME_DIR`)
 is refused, because it would look for libdcp's data in its build folder.
 
+**In CI:** a clone is retried (`DCPOM_FETCH_TRIES`, default 5), since `git.carlh.net` is at times unreachable,
+and the cache is saved after a failed build too, so the next run fetches only what is missing. A pull request's
+cache is not visible to other pull requests: after `scripts/dev/build-dcpomatic.sh` changed on `main`, run
+`dcpomatic.yml` there once (workflow_dispatch) to fill the shared one. The job is not a required check, but its
+failure shows as a failure.
+
 **Package test:** `DCPOM_DIR=… packaging/linux/test-dcpomatic-install.sh` (CI: the last steps of
-`dcpomatic.yml`, with the build in its cache) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
+`dcpomatic.yml`, with the build in `/opt/cfa4/dcpomatic-build`, whose cache `cfa4-four-formats-hosted.yml` shares) stages the build, installs it into `/usr/lib/cfa4/dcpomatic/` as the `.deb` would, and checks
 that every library resolves from there or from a `Depends` package, that no DCP-o-matic program is on `PATH` and
 there is no menu entry or man page, that `cfa4-cli`'s `dcpomatic.status` finds it with no setting, and that CFA4
 makes real DCPs with it (SMPTE and Interop, validated `full-integrity`; encrypted with a KDM, played after
@@ -185,3 +211,18 @@ package build of the whole chain takes about 6 minutes; the installed folder is 
 `dcpomatic.status` answered `"available": true, "version": "2.18.51"` with no setting, the SMPTE and Interop DCPs
 passed `full-integrity` (16 findings, none failing), and the encrypted DCP with its KDM played in CFA4 after
 `dcp.loadKdm`.
+
+### Package contents inventory (FINAL-PLAN L-16, CFA4-DCPOMATIC-002 K5)
+
+The DCP-o-matic rows of the package contents inventory, in the L-16 form. Flatpak permissions do not apply:
+no Flatpak carries it (D8). *Base* or *optional* is L-24: nothing of DCP-o-matic is a separate download. The last
+column is L-33.
+
+| Content | `.deb` | tar.gz | AppImage | Flatpak | Installed at | Test step | Base / optional | Gate → workflow → evidence |
+|---|---|---|---|---|---|---|---|---|
+| The four tools (`dcpomatic2_create`, `dcpomatic2_cli`, `dcpomatic2_kdm_cli`, `dcpomatic2_openssl`) and their links | yes | no (D8) | no (D8) | no (D8) | `/usr/lib/cfa4/dcpomatic/bin/`, links in `/usr/lib/cfa4/dcpomatic/` | `packaging/linux/test-dcpomatic-install.sh`; `verify_cfa4_packages.py` `verify_dcpomatic` | base | package test → `dcpomatic.yml` → log of the step "Package test"; `.deb` audit → `cfa4-four-formats-hosted.yml` → `SHA256SUMS` and F5 report in the job summary |
+| The libraries of the pinned chain | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/lib/` | the same (every library resolves) | base | package test → `dcpomatic.yml` → the same log |
+| Fonts and libdcp data (language tags, schemas, ratings) | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/{dcpomatic2,libdcp}/` | the same (real SMPTE and Interop DCPs, `full-integrity`) | base | package test → `dcpomatic.yml` → the same log |
+| Licences and `BUILDINFO` | yes | no | no | no | `/usr/lib/cfa4/dcpomatic/share/doc/` | `verify_dcpomatic` | base | `.deb` audit → `cfa4-four-formats-hosted.yml` → its log |
+| GPL source of all of it | released beside the `.deb` | | | | `cfa4-VERSION-dcpomatic-DCPVERSION-source.tar.gz` in `SHA256SUMS` | `verify_dcpomatic_source`, `scripts/release/test_four_formats.py` | beside the package | `verify_dcpomatic_source` → `cfa4-four-formats-hosted.yml` → its log and `SHA256SUMS` |
+| The CFA4 Qt and engine code for DCP-o-matic, and its translations | yes | yes | yes | yes | with the rest of CFA4 | `python/tests/test_qt_dcpomatic.py`, `python/tests/test_i18n_dcpomatic.py`; without the tools the items say why (D6) | base | Python tests → `ci-linux.yml` (`cfa4-full-validation`) → its log; the real-engine DCP test of `test_qt_dcpomatic.py` runs only by hand |

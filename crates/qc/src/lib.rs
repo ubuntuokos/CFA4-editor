@@ -43,12 +43,14 @@ pub mod pink2095;
 pub mod profile;
 pub mod report;
 pub mod run;
+pub mod target;
+pub mod userdir;
 
 pub use checkpoint::Checkpoint;
 pub use expect::Expectation;
 pub use profile::{Bounds, CheckSpec, ProfileRef, QcProfile, Requirement};
 pub use report::{CheckResult, FileRef, HumanReview, Parts, QcReport, Status, Verdict};
-pub use run::{Checked, Options, check, check_resumable, check_with_outputs};
+pub use run::{CaptionInput, Checked, Options, check, check_resumable, check_with_outputs};
 #[cfg(any(unix, windows))]
 pub use run::{check_file, check_file_resumable, check_file_with_outputs};
 

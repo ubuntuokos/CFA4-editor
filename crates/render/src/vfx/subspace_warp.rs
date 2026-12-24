@@ -29,10 +29,11 @@ use std::sync::{Arc, Mutex, OnceLock};
 use cfa4_project::EffectInstance;
 use rayon::prelude::*;
 
+use super::perspective::{self, BANDS};
 use super::*;
 use crate::subspace::{self, Params, Smoothed};
 use crate::track::{Gray, Prepared};
-use crate::trajectories::{self, Trajectories};
+use crate::trajectories::{self, Track, Trajectories};
 
 /// Control grid cells across and down.
 const CELLS_X: usize = 16;
@@ -226,6 +227,9 @@ pub(crate) fn warp(img: &Image, mesh: &Mesh, s: f64, zoom: f64) -> Image {
 /// Everything one setting of the effect needs.
 struct Plan {
     meshes: Vec<Mesh>,
+    /// Rolling Shutter Repair: per frame, each band's offset from the global motion (analysis px).
+    /// Empty when the repair is off.
+    band_offsets: Vec<[Vec2; BANDS]>,
     cover_crop: f64,
     cover_auto: f64,
 }
@@ -390,13 +394,20 @@ pub(crate) fn trajectories_in(env: &dyn FxEnv, now: f64, detailed: bool, dir: Op
     }
     let src_w = env.source_size().0.max(1) as f32;
     let scale = ((if detailed { 960.0 } else { 480.0 }) / src_w).min(1.0);
+    super::temporal::analysis_begin(n);
+    // the pool threads carry the job's cancel flag and hints, so a stop is seen between frames
+    let ctx = cfa4_media::cancel::Context::current();
     let frames: Vec<Option<Prepared>> = (0..n)
         .into_par_iter()
         .map(|k| {
-            if cfa4_media::cancel::cancelled() {
-                return None;
-            }
-            env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)))
+            ctx.clone().run(|| {
+                if cfa4_media::cancel::cancelled() {
+                    return None;
+                }
+                let f = env.source_frame(k as f64 / fps - now, scale).map(|f| Prepared::new(gray_of(&f)));
+                super::temporal::analysis_tick();
+                f
+            })
         })
         .collect();
     let tr = Arc::new(trajectories::analyse(&frames, &|| cfa4_media::cancel::cancelled())?);
@@ -409,20 +420,57 @@ pub(crate) fn trajectories_in(env: &dyn FxEnv, now: f64, detailed: bool, dir: Op
     Some(remember(tr))
 }
 
-fn plan(env: &dyn FxEnv, tr: &Trajectories, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64) -> Option<Arc<Plan>> {
-    let key = [0x5355_504Cu64, env.clip_key(), detailed as u64, smooth_frames.to_bits(), no_motion as u64, max_scale.to_bits()]
+/// Rolling Shutter Repair: how far each horizontal band moves beyond the clip's global motion
+/// (the same measurement as the Perspective method's, from the tracks), added up over the clip,
+/// and the trajectories with those offsets taken out, as a global shutter would have seen them.
+fn repaired(tr: &Trajectories) -> (Trajectories, Vec<[Vec2; BANDS]>) {
+    let (w, h) = (tr.w as f64, tr.h as f64);
+    let mut offsets = vec![[Vec2::ZERO; BANDS]; tr.frames];
+    for k in 1..tr.frames {
+        let (mut src, mut dst) = (Vec::new(), Vec::new());
+        for t in &tr.tracks {
+            if let (Some(a), Some(b)) = (t.at(k - 1), t.at(k)) {
+                src.push(a);
+                dst.push(b);
+            }
+        }
+        let r = if src.len() >= 8 {
+            let step = perspective::fit_step(&src, &dst, w, h);
+            perspective::band_residuals(&step, &src, &dst, h)
+        } else {
+            [Vec2::ZERO; BANDS]
+        };
+        for b in 0..BANDS {
+            offsets[k][b] = offsets[k - 1][b] + r[b];
+        }
+    }
+    let tracks = tr
+        .tracks
+        .iter()
+        .map(|t| Track {
+            start: t.start,
+            pts: t.pts.iter().enumerate().map(|(i, p)| offsets.get(t.start + i).map_or(*p, |o| *p - perspective::offset_at(o, p.y / h))).collect(),
+        })
+        .collect();
+    (Trajectories { w: tr.w, h: tr.h, frames: tr.frames, tracks }, offsets)
+}
+
+fn plan(env: &dyn FxEnv, tr: &Trajectories, detailed: bool, smooth_frames: f64, no_motion: bool, max_scale: f64, rolling: bool) -> Option<Arc<Plan>> {
+    let key = [0x5355_504Cu64, env.clip_key(), detailed as u64, smooth_frames.to_bits(), no_motion as u64, max_scale.to_bits(), rolling as u64]
         .into_iter()
         .fold(0xcbf2_9ce4_8422_2325, mix);
     if let Some(p) = plan_cache().lock().ok().and_then(|c| c.get(&key).cloned()) {
         return Some(p);
     }
+    let (repaired_tr, band_offsets) = if rolling { repaired(tr) } else { (Trajectories::default(), Vec::new()) };
+    let tr = if rolling { &repaired_tr } else { tr };
     let window = if no_motion { tr.frames.min(90) } else { ((smooth_frames * 6.0).round() as usize).clamp(16, 90) };
     let sigma = if no_motion { window as f64 } else { smooth_frames.clamp(1.0, window as f64 / 3.0) };
     let smoothed: Smoothed = subspace::smooth(tr, &Params { window, rank: 6, sigma }).unwrap_or_else(|| Smoothed { frames: vec![Vec::new(); tr.frames] });
     let (aw, ah) = (tr.w as f64, tr.h as f64);
     let meshes: Vec<Mesh> = smoothed.frames.par_iter().map(|pairs| fit_mesh(pairs, aw, ah)).collect();
     let worst = |max: f64| meshes.par_iter().map(|m| cover_scale(m, max)).reduce(|| 1.0, f64::max);
-    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), meshes });
+    let p = Arc::new(Plan { cover_crop: worst(4.0), cover_auto: worst(max_scale), meshes, band_offsets });
     if let Ok(mut c) = plan_cache().lock() {
         if c.len() > 64 {
             c.clear();
@@ -442,7 +490,7 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let smooth = fv(e, "smoothness", cx) as f64 / 100.0 * fps;
     let crop_less = fv(e, "crop_less", cx) as f64 / 100.0;
     let max_scale = (fv(e, "max_scale", cx) as f64 / 100.0).max(1.0);
-    let Some(plan) = plan(env, &tr, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale) else { return };
+    let Some(plan) = plan(env, &tr, detailed, smooth * (0.5 + crop_less), chv(e, "result") == 1, max_scale, bv(e, "rolling_shutter")) else { return };
     let framing = chv(e, "framing");
     let safe = 1.0 + fv(e, "action_safe", cx) as f64 / 100.0;
     let extra = fv(e, "additional_scale", cx) as f64 / 100.0;
@@ -453,7 +501,11 @@ pub fn warp_stabilizer(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let s = img.w as f64 / tr.w as f64;
     let (lw, lh) = (img.w as f64, img.h as f64);
     let mesh = &plan.meshes[k];
-    let src = img.clone();
+    // Rolling Shutter Repair: every row back to where the global motion puts it, then the mesh
+    let src = match plan.band_offsets.get(k) {
+        Some(offsets) => perspective::undo_row_offsets(img, offsets, s),
+        None => img.clone(),
+    };
     *img = warp(&src, mesh, s, zoom);
     match framing {
         1 => {

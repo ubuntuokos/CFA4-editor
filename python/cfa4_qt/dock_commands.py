@@ -158,7 +158,9 @@ def _rearrange(win: MainWindow, arrange: Callable[[QMainWindow, dict[str, QDockW
         helper.show()
         helper.restoreState(win.saveState(LAYOUT_VERSION), LAYOUT_VERSION)
         arrange(helper, stand_ins)
-        helper.layout().activate()
+        helper_layout = helper.layout()
+        if helper_layout is not None:
+            helper_layout.activate()
         state = helper.saveState(LAYOUT_VERSION)
         helper.hide()
     finally:
@@ -394,9 +396,9 @@ def tab_parts(win: MainWindow) -> list[tuple[str, QRect, str]]:
     for title, dock in win.docks.items():
         if title in seen or dock.isFloating() or not dock.isVisible() or dock.visibleRegion().isEmpty():
             continue
-        bar = dock.titleBarWidget()  # a compact panel's grip (a tabbed one's is empty: its tab names it)
-        if bar is not None:
-            r = QRect(bar.mapTo(win, QPoint(0, 0)), bar.size())
+        grip = dock.titleBarWidget()  # a compact panel's grip (a tabbed one's is empty: its tab names it)
+        if grip is not None:
+            r = QRect(grip.mapTo(win, QPoint(0, 0)), grip.size())
         else:  # the title bar Qt draws: above the panel's contents
             inner = dock.widget()
             top = inner.mapTo(dock, QPoint(0, 0)).y() if inner is not None else 0

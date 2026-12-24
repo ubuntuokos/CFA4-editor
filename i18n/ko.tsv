@@ -250,6 +250,7 @@
 	At playback end, return to beginning when restarting playback	재생 끝에서 다시 재생 시 처음으로 돌아가기
 	At Startup	시작 시
 	At Unnumbered Markers	번호 없는 마커에
+	At Beat Markers	비트 마커에
 	Att	어택
 	Attach Proxies…	프록시 연결…
 	Find Camera Proxies	카메라 프록시 찾기
@@ -698,6 +699,23 @@
 	Consolidate Duplicates	중복 항목 통합
 	Constant Gain	일정 게인
 	Constant Power	일정 파워
+	Artistic	예술적
+	Undistort	왜곡 제거
+	Brown-Conrady	Brown-Conrady
+	Radial K1	방사 K1
+	Radial K2	방사 K2
+	Radial K3	방사 K3
+	Tangential P1	접선 P1
+	Tangential P2	접선 P2
+	Focal Length (px, 0 = frame width)	초점 거리 (px, 0 = 프레임 너비)
+	Principal Point	주점
+	Shadow/Reflection Catcher	그림자/반사 캐처
+	Unshadowed Brightness (0 = brightest surface)	그림자 없는 밝기 (0 = 가장 밝은 면)
+	Shadow Threshold	그림자 임계값
+	Shadow Density	그림자 밀도
+	Reflectivity	반사율
+	Add Reflection To Plate	반사를 원본 영상에 더하기
+	Reflection	반사
 	Containers	컨테이너
 	Contains	포함
 	Contains:	포함:
@@ -4808,6 +4826,7 @@
 	Filter messages	메시지 필터
 	Idle	대기
 	Kernel dropped: {count}	커널이 버림: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	출력 피드백: 전송 {sent}, 폐기 {dropped}, 장치 없음 {offline}, 오류 {errors}, 미지원 {unsupported}
 	Learn Assignments…	학습 할당…
 	Load profile	프로필 불러오기
 	MIDI Monitor…	MIDI 모니터…
@@ -6412,4 +6431,328 @@
 	Export LUT	LUT 내보내기
 	Export this LUT as a CLF, cube or 3DL file	이 LUT를 CLF, cube 또는 3DL 파일로 내보냅니다
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1에 따른 대역 제한 핑크 노이즈(약 −21.5 dBFS RMS)를 24비트 WAV 파일로 기록합니다.
+	Spectrogram	스펙트로그램
+	No audio to show	표시할 오디오가 없습니다
+	Sequence mix	시퀀스 믹스
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	인공지능
+	Kind	종류
+	Object	객체
+	Pause	일시 정지
+	Resume	다시 시작
+	Skill	스킬
+	Step	단계
+	Apply this edit plan?	이 편집 계획을 적용하시겠습니까?
+	Plan token	계획 토큰
+	Base revision	기준 리비전
+	Changes	변경 사항
+	No changes	변경 없음
+	The project changed; this plan was not applied.	프로젝트가 변경되어 이 계획은 적용되지 않았습니다.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D 조명 추가
+	Add 3D Scene Node	3D 장면 노드 추가
+	Add Virtual Camera	가상 카메라 추가
+	Scene3d	3D 장면
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 크레딧
+	Credits Editor	크레딧 편집기
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4 크레딧 파일 또는 크레딧 템플릿을 CFA4 Qt 편집기의 크레딧 작업 공간에서 엽니다
+	CFA4 credits file	CFA4 크레딧 파일
+	CFA4 credits template	CFA4 크레딧 템플릿
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic에는 패키지 언어가 필요합니다. 없으면 소리가 영어(en-US)로 표시됩니다.
+	Required (RFC 5646 tag, e.g. hu-HU)	필수 (RFC 5646 태그, 예: ko-KR)
+	As the sound (RFC 5646 tag, e.g. en-US)	소리와 같음 (RFC 5646 태그, 예: ko-KR)
+	Sound language	소리 언어
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	소리 언어를 선택하십시오. 없으면 DCP-o-matic이 소리를 영어(en-US)로 표시합니다.
+	Smart Cut cancelled; nothing was written.	스마트 컷이 취소되었습니다. 아무것도 기록되지 않았습니다.
+	The engine did not start the Smart Cut.	엔진이 스마트 컷을 시작하지 않았습니다.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic 상태
+	Make DCP with DCP-o-matic…	DCP-o-matic으로 DCP 만들기…
+	Make KDM with DCP-o-matic…	DCP-o-matic으로 KDM 만들기…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic은 CFA4의 .deb 패키지에서만 사용할 수 있습니다.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	연결된 장치
+	What to do	해결 방법
+	Device access	장치 접근
+	Deck access (udev rule)	덱 접근(udev 규칙)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	CFA4가 지금 읽고 있는 장치입니다. 작동하지 않는 장치는 무슨 일이 있었는지와 해결 방법을 보여 줍니다.
+	The device list could not be read: {error}	장치 목록을 읽을 수 없습니다: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	root 없이 AJAZZ / MiraBox 덱을 열 수 있게 해 주는 udev 규칙입니다. .deb 패키지에는 이미 설치되어 있으며, AppImage나 tarball은 여기에서 설치하세요. Plan…에서 정확한 파일을 볼 수 있습니다.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	이 빌드에서는 규칙을 설치할 수 없습니다. CFA4 아카이브(packaging/linux)의 71-cfa4-deck-adapters.rules를 호스트의 /etc/udev/rules.d/에 복사하고, udev를 다시 불러온 다음 장치를 다시 연결하세요.
+	{pct} %  Paused	{pct} %  일시 중지됨
+	Batch Shots from Markers…	마커에서 샷 일괄 내보내기…
+	CLF profile…	CLF 프로파일…
+	Check CLF profile	CLF 프로파일 확인
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF 파일을 SMPTE ST 2136-10 방송 프로파일에 대해 확인
+	Broadcast profile	방송 프로파일
+	The profile the file declares	파일이 선언한 프로파일
+	{path}: conforms to {profile}	{path}: {profile}에 적합합니다
+	{path}: does not conform to {profile}	{path}: {profile}에 적합하지 않습니다
+	{path}: names no broadcast profile and does not conform	{path}: 방송 프로파일을 지정하지 않았으며 적합하지 않습니다
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	빠른 더빙
+	Lower the original voice	원래 목소리 줄이기
+	Mute the original voice	원래 목소리 음소거
+	Keep the original voice	원래 목소리 유지
+	The transcript's language	대본의 언어
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	번역하려면 번역 모델이 필요합니다. 설치된 모델이 없어 더빙은 대본의 언어로 유지됩니다
+	Dubbing…	더빙 중…
+	Dubbed: {count} sentences ({language})	더빙됨: {count}개 문장 ({language})
+	{count} sentences dubbed	{count}개 문장 더빙됨
+	{count} too long: shorten them with Fit to Clip	{count}개가 너무 깁니다: 클립에 맞추기(으)로 줄이세요
+	Transcribe the clip first: Captions ▸ Make Captions	먼저 클립을 받아쓰세요: 자막 ▸ 자막 만들기
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	패키지에 읽을 수 있는 에셋 맵이 하나 있음 (ASSETMAP.xml 또는 ASSETMAP)
+	The asset map is well-formed and complete	에셋 맵이 올바른 형식이며 완전함
+	Asset map ids are unique	에셋 맵의 ID가 고유함
+	Every chunk path is relative and stays inside the package	모든 청크 경로가 상대 경로이며 패키지 안에 있음
+	Every chunk file exists and is a regular file	모든 청크 파일이 존재하며 일반 파일임
+	The asset map declares at least one packing list	에셋 맵이 패킹 리스트를 하나 이상 선언함
+	Every packing list and composition playlist in the package folder is in the asset map	패키지 폴더의 모든 패킹 리스트와 컴포지션 플레이리스트가 에셋 맵에 있음
+	Every packing list is well-formed and complete	모든 패킹 리스트가 올바른 형식이며 완전함
+	Every packing list asset is in the asset map	패킹 리스트의 모든 에셋이 에셋 맵에 있음
+	Every file has the size its packing list declares	모든 파일의 크기가 패킹 리스트에 선언된 크기와 같음
+	Every file has the SHA-1 its packing list declares	모든 파일의 SHA-1이 패킹 리스트에 선언된 값과 같음
+	Every composition playlist is well-formed and complete	모든 컴포지션 플레이리스트가 올바른 형식이며 완전함
+	Every composition playlist is in a packing list	모든 컴포지션 플레이리스트가 패킹 리스트에 있음
+	Every reel asset is in a packing list (or the package is a VF)	모든 릴 에셋이 패킹 리스트에 있음 (또는 패키지가 VF임)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration이 IntrinsicDuration 안에 들어감
+	The assets of a reel have the same duration and edit rate	릴의 에셋은 길이와 편집 속도가 같음
+	Every document is of the profile's standard (SMPTE or Interop)	모든 문서가 프로파일의 표준(SMPTE 또는 Interop)을 따름
+	Track files are valid MXF of the declared kind	트랙 파일이 선언된 종류의 유효한 MXF임
+	Picture codestreams follow the DCI JPEG 2000 profiles	화상 코드스트림이 DCI JPEG 2000 프로파일을 따름
+	Picture size, aspect ratio and frame rate are of a cinema format	화상 크기, 화면비, 프레임 속도가 극장용 형식임
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	사운드 트랙 파일이 유효한 채널 배치의 24비트 48/96 kHz PCM임
+	Loudness and peaks are measured and within the profile	음량과 피크가 측정되었고 프로파일 범위 안에 있음
+	Immersive audio track files are valid IAB	몰입형 오디오 트랙 파일이 유효한 IAB임
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	보조 데이터 트랙 파일(ST 429-14)이 릴 에셋의 속도와 길이를 가진 MXF임. 알 수 없는 데이터 유형은 보고하되 실패로 처리하지 않음
+	Subtitle and caption documents and their fonts are valid	자막 및 캡션 문서와 글꼴이 유효함
+	The content title follows the ISDCF naming convention	콘텐츠 제목이 ISDCF 이름 규칙을 따름
+	Signatures of CPL and PKL verify	CPL과 PKL의 서명이 검증됨
+	The signer certificate chain is valid	서명자의 인증서 체인이 유효함
+	Composition markers are present and in range	컴포지션 마커가 존재하며 범위 안에 있음
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	화상 크기, 프레임 속도, 2D/3D가 RDD 52 표 1의 형식 중 하나임 (Full 컨테이너 없음)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	모든 화상 프레임에 TLM 마커가 있음 (RDD 52, 10.2절)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	사운드 트랙 파일이 48 kHz로 샘플링됨 (RDD 52, 10.3절)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	컴포지션이 RDD 52의 8.1~8.5절과 8.7절을 따름 (주석, 타임드 텍스트 진입점, 해시, 마커, 서명)
+	The packing list follows RDD 52 section 9 (annotation, signature)	패킹 리스트가 RDD 52의 9절을 따름 (주석, 서명)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	컴포지션의 트랙 파일 중 하나라도 암호화되었으면 모두 암호화됨 (RDD 52, 10.1절)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	컴포지션에 CompositionMetadataAsset이 있음 (RDD 52, 8.6.1절)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	암호화된 트랙 파일이 HMAC-SHA1 메시지 무결성 코드를 가짐 (RDD 52, 10.1절)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	컴포지션에 MainCaption이나 ClosedSubtitle이 없음. 자막과 청각 장애인용 캡션 트랙이 모든 릴에서 같음 (RDD 52, 8.3절)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	타임드 텍스트가 RDD 52의 7.2절과 10.4절을 따르며, 청각 장애인용 캡션은 ISDCF Doc 9도 따름 (언어, 시작 시간, 표시 길이, 이미지·페이드·겹침 없음)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	사운드 트랙 파일이 Channel Configuration 4를 가지며, MCA 레이블에 음장 그룹의 그룹이 없고, 채널 9, 10, 16에 레이블이 없으며, 모든 릴에서 배치가 같음 (RDD 52, 10.3절)
+	Reference engine messages outside the catalogue rules	카탈로그 규칙 밖의 참조 엔진 메시지
+	Quick Scan	빠른 검사
+	Full Integrity	전체 무결성
+	SMPTE Cinema	SMPTE 시네마
+	Interop Cinema	Interop 시네마
+	Subtitle & Accessibility	자막 및 접근성
+	Audio Quality	오디오 품질
+	Delivery Preflight	납품 전 점검
+	The details of a finding are shown in English.	검사 결과의 세부 내용은 영어로 표시됩니다.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	모든 Language 값이 올바른 형식의 언어 태그입니다 (RFC 5646)
+	Rolling Shutter Repair	롤링 셔터 보정
+	Light Wrap	라이트 랩
+	Wrap Width	랩 너비
+	Wrap Intensity	랩 강도
+	Encrypt for players (CENC)	플레이어용으로 암호화(CENC)
+	Key file (created if missing)	키 파일(없으면 생성)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	키 파일이 있는 사람은 누구나 동영상을 재생할 수 있으니 안전하게 보관하세요. 라이선스 서버도 DRM도 없습니다.
+	Choose a key file.	키 파일을 선택하세요.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	드라이버 조사 카탈로그
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	조사용 목록이며 지원 목록이 아닙니다. CFA4는 드라이버를 설치하지 않습니다. 시스템이 이미 사용하는 드라이버를 그대로 사용하세요.
+	The driver catalog could not be read.	드라이버 카탈로그를 읽을 수 없습니다.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1을 명시하고 유효한 MainSoundConfiguration을 제공합니다(RDD 52 8.6절, ST 429-16)
+	Cloner…	복제기…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	전사
+	GENERATING	생성 중
+	ERROR	오류
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset이 영상 트랙 파일의 저장 영역과 활성 영역, 그리고 정확히 하나의 MCASubDescriptors 요소를 제공합니다(RDD 52 8.6절, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	변형
+	Hook	훅
+	Call to action	행동 유도
+	Narrator	내레이터
+	Add Variant	변형 추가
+	Remove Variant	변형 제거
+	Queue for export	내보내기 대기열에 추가
+	Make Variants	변형 만들기
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	각 행이 이 클립에서 별도의 시퀀스가 됩니다. 미디어는 공유되고 차이만 새로 만들어집니다
+	The quick clip's sound	퀵 클립의 소리
+	Same aspect	같은 화면 비율
+	Making variants…	변형 만드는 중…
+	{count} variants made	변형 {count}개를 만들었습니다
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	한 행 이상을 채우세요: 훅, 행동 유도, 내레이터, 언어 또는 화면 비율
+	Quick Clip Variants	퀵 클립 변형
+	UI Font Size	UI 글꼴 크기
+	Not recommended on this machine.	이 컴퓨터에서는 권장하지 않습니다.
+	Preparation needed.	준비가 필요합니다.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 모듈이 로드되었지만 카드 간 복사는 검증되지 않았습니다. 안내서의 복사 테스트를 실행하세요.
+	Cannot be determined: some data cannot be read.	판단할 수 없습니다. 일부 데이터를 읽을 수 없습니다.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	두 카드가 서로 다른 프로세서에 연결되어 있어 직접 복사가 시스템 메모리를 거치는 것보다 느릴 수 있습니다. 컴퓨터를 끈 상태에서 두 카드를 같은 프로세서의 슬롯으로 옮기세요.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	두 카드가 모두 칩셋 뒤에 있어 오류 없이 복사본이 사라질 수 있습니다. 적어도 한 장은 프로세서에 직접 연결된 슬롯에 꽂으세요.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	메모리 창(BAR1)이 작아 작은 버퍼만 공유할 수 있습니다. BIOS에서 Above 4G Decoding과 Resizable BAR를 켜거나 안내서를 참고하세요.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot가 켜져 있어 직접 빌드한 모듈은 본인 키로 서명해야 로드할 수 있습니다.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU가 주소를 변환하고 있습니다. 안내서에는 커널 옵션 iommu=pt가 필요합니다.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	이 NVIDIA 드라이버 계열은 지원되지 않습니다(지원: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare 모듈이 로드되지 않았습니다.
+	Processor of each card	각 카드의 프로세서
+	Slot wiring	슬롯 연결
+	Memory window (BAR1)	메모리 창(BAR1)
+	NVIDIA driver version	NVIDIA 드라이버 버전
+	VRAMShare module	VRAMShare 모듈
+	Not readable: {items}	읽을 수 없음: {items}
+	You do not have to do anything: data moves between the cards through system memory.	아무것도 할 필요가 없습니다. 카드 간 데이터는 시스템 메모리를 거쳐 이동합니다.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	아직 어떤 CFA4 기능도 VRAMShare를 사용하지 않습니다. 설치는 직접 실행하는 프로그램(llama.cpp, PyTorch, vLLM)에만 도움이 됩니다.
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	카드가 CUDA P2P를 지원하면(nvidia-smi topo -p2p r로 확인) VRAMShare 대신 사용하세요.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	경고: VRAMShare는 실험 단계입니다. NVIDIA 커널 모듈을 다시 빌드한 모듈로 교체합니다. 교체하는 동안 그래픽 세션이 중지되며, 드라이버나 커널 오류로 컴퓨터가 멈추고 데이터가 손실될 수 있고, 사용 중인 카드 조합의 지원은 보장되지 않습니다.
+	Setup guide of the VRAMShare project ({version})	VRAMShare 프로젝트 설치 안내서({version})
+	Memory sharing between graphics cards (VRAMShare)	그래픽 카드 간 메모리 공유(VRAMShare)
+	Apply Anyway	그래도 적용
+	Correct clock drift (changes clip speed)	클록 드리프트 보정(클립 속도 변경)
+	{name}: offset {seconds} s, reliable match	{name}: 오프셋 {seconds}초, 신뢰할 수 있는 일치
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: 오프셋 {seconds}초, 신뢰할 수 없는 일치입니다. 확인하거나 마커 또는 시작 지점을 사용하세요.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: 클록 드리프트 {ppm} ppm, {minutes}분 동안 {ms}ms
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: 드리프트가 일정하지 않아({times}초 부근) 자동으로 보정하지 않습니다
+	Analyzing audio…	오디오 분석 중…
+	Insert the selected words at the playhead	선택한 단어를 재생 헤드에 삽입
+	Overwrite with the selected words at the playhead	재생 헤드에서 선택한 단어로 덮어쓰기
+	Show Source Transcript (Shift+Z)	소스 대본 표시(Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	하위 클립은 전체가 삽입됩니다. 단어를 고르려면 마스터 클립을 여세요.
+	Transcribe clip	클립 받아쓰기
+	Open a clip in the Source monitor to see its transcript.	대본을 보려면 소스 모니터에서 클립을 여세요.
+	Copy Keyframes	키프레임 복사
+	Paste Keyframes	키프레임 붙여넣기
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	가져옴: {imported}, 건너뜀: {skipped}(이미 있음), 거부됨: {failed}
+	Changed by hand	직접 변경됨
+	Back to Template Value	템플릿 값으로 되돌리기
+	Changed by hand: {count}	직접 변경됨: {count}
+	Update From Template	템플릿에서 업데이트
+	Hand-changed values kept: {count}	유지된 직접 변경 값: {count}
+	Reset to Template Value	템플릿 값으로 재설정
+	Apply New Version	새 버전 적용
+	Track Plane	평면 추적
+	Track plane backward and apply	평면을 뒤로 추적하고 적용
+	Track plane forward and apply	평면을 앞으로 추적하고 적용
+	Tracking {done}/{total}	추적 중 {done}/{total}
+	Plane applied	평면이 적용됨
+	External source: {summary}	외부 소스: {summary}
+	{provider}, revision {revision}, {file}	{provider}, 리비전 {revision}, {file}
+	{provider}, revision {revision}	{provider}, 리비전 {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	단어별
+	Pop	팝
+	No reveal	표시 효과 없음
+	Yellow badge	노란 배지
+	White bubble	흰 말풍선
+	Outlined text	외곽선 텍스트
+	In the center	가운데
+	Near the top	위쪽
+	Near the bottom	아래쪽
+	Reveals and Stickers	표시 효과와 스티커
+	Start on the beat	비트에 맞춰 시작
+	Reveal Texts	텍스트 표시
+	Sticker text, e.g. NEW!	스티커 문구(예: NEW!)
+	Add Sticker	스티커 추가
+	{count} texts revealed	텍스트 {count}개 표시됨
+	Quick Clip Reveal	빠른 클립 표시 효과
+	Quick Clip Sticker	빠른 클립 스티커
+	Render previews automatically when idle	유휴 상태일 때 미리보기 자동 렌더링
+	Idle time before automatic rendering	자동 렌더링 전 유휴 시간
+	Disk limit for automatic previews	자동 미리보기 디스크 한도
+	live data	실시간 데이터
+	Data Source…	데이터 소스…
+	Fill the selected graphic cue's properties from a CSV or JSON file	CSV 또는 JSON 파일에서 선택한 그래픽 큐의 속성 채우기
+	Data row	데이터 행
+	Data files (*.csv *.json)	데이터 파일 (*.csv *.json)
+	Data Source	데이터 소스
+	A change of the file also changes the picture on air	파일이 바뀌면 방송 중인 화면도 바뀜
+	Data file	데이터 파일
+	Only a graphic made from a template can take data.	템플릿으로 만든 그래픽만 데이터를 받을 수 있습니다.
+	Bind Graphic Data	그래픽 데이터 연결
+	Read Graphic Data	그래픽 데이터 읽기
+	Review Notes	검토 메모
+	Add Review Note	검토 메모 추가
+	List Review Notes	검토 메모 목록
+	Remove Review Note	검토 메모 제거
+	Write a note for this range…	이 구간에 대한 메모 작성…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	검토 메모가 없습니다. 메모는 시작/끝 지점 구간 또는 재생 헤드 위치의 프레임에 붙습니다.
+	Review notes are not saved with the project.	검토 메모는 프로젝트에 저장되지 않습니다.
+	{note} (changed since the note was made)	{note} (메모 작성 후 변경됨)

@@ -21,6 +21,7 @@ from PySide6.QtGui import QColor, QFont, QIcon, QMouseEvent, QPainter, QPaintEve
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
+from ..design import scale
 from ..design import content
 from ..hot_number import HotSpin
 from ..i18n import N_, tr
@@ -91,7 +92,7 @@ def hot(parent: QWidget, lo: float, hi: float, speed: float, centered: bool = Fa
     """egui's hot number on a painted strip: a fader or pan value to scrub or type."""
     spin = HotSpin(parent, lo, hi, decimals, speed, suffix)
     f = QFont(spin.font())
-    f.setPixelSize(11)
+    f.setPixelSize(scale.font_px(11))
     spin.setFont(f)
     if lo <= FADER_MIN_DB:
         spin.setSpecialValueText("-∞")
@@ -298,7 +299,7 @@ class Strip(QWidget):
         T = theme.current()
         p.fillRect(self.rect(), T.c("control_surface"))
         small = QFont(self.font())
-        small.setPixelSize(10)
+        small.setPixelSize(scale.font_px(10))
         p.setFont(small)
 
         def box(rect: QRectF, text: str, filled: bool = True, dim: bool = False, arrow: bool = True) -> None:
@@ -342,7 +343,7 @@ class Strip(QWidget):
                 p.setBrush(T.c("accent") if self._drag == "pan51" else T.c("hot_text"))
                 p.drawEllipse(self.puck_pos(p51["x"], p51["y"]), 4, 4)
                 tiny = QFont(small)
-                tiny.setPixelSize(9)
+                tiny.setPixelSize(scale.font_px(9))
                 p.setFont(tiny)
                 p.setPen(T.c("text_dim"))
                 p.drawText(QRectF(r["pan51.center"].left() + 2, sq.top(), 60, 12), Qt.AlignmentFlag.AlignVCenter, tr("Center"))
@@ -385,7 +386,7 @@ class Strip(QWidget):
         p.setPen(QPen(T.c("separator"), 1))
         p.drawLine(QPointF(nr.left() + 4, nr.top()), QPointF(nr.right() - 4, nr.top()))
         name_font = QFont(self.font())
-        name_font.setPixelSize(12)
+        name_font.setPixelSize(scale.font_px(12))
         p.setFont(name_font)
         p.setPen(T.c("text"))
         if self.is_master:
@@ -400,7 +401,7 @@ class Strip(QWidget):
         if area.height() <= 40:
             return
         small = QFont(self.font())
-        small.setPixelSize(9)
+        small.setPixelSize(scale.font_px(9))
         p.setFont(small)
         tall = track.height() > 150
         p.setPen(T.c("text_dim"))
@@ -439,7 +440,7 @@ class Strip(QWidget):
             p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else QColor(content.pick(content.HEADROOM_OFF, T.dark)))
         top, h = m.top() + 6, m.height() - 6
         step = 6 if tall else 18
-        small.setPixelSize(8)
+        small.setPixelSize(scale.font_px(8))
         p.setFont(small)
         d = 0
         while d >= -54:
@@ -749,8 +750,8 @@ class TrackMixerPanel(QWidget):
 
     def _restyle(self) -> None:
         T = theme.current()
-        self.time_label.setStyleSheet(f"color: {T.timecode}; font-family: monospace; font-size: 13px;")
-        self.duration_label.setStyleSheet(f"color: {T.text_dim}; font-family: monospace; font-size: 12px;")
+        self.time_label.setStyleSheet(f"color: {T.timecode}; font-family: monospace; font-size: {scale.font_px(13)}px;")
+        self.duration_label.setStyleSheet(f"color: {T.text_dim}; font-family: monospace; font-size: {scale.font_px(12)}px;")
 
     def changeEvent(self, e) -> None:
         super().changeEvent(e)
@@ -1047,7 +1048,7 @@ class ClipStrip(QWidget):
 
         p.fillRect(self.rect(), T.c("control_surface"))
         f = QFont(self.font())
-        f.setPixelSize(10)
+        f.setPixelSize(scale.font_px(10))
         p.setFont(f)
         p.setPen(QPen(T.c("field_border"), 1))
         p.setBrush(T.c("field_bg"))
@@ -1076,7 +1077,7 @@ class ClipStrip(QWidget):
             p.drawText(r[key], Qt.AlignmentFlag.AlignCenter, letter)
         area, track = r["area"], r["track"]
         if area.height() > 40:
-            f.setPixelSize(9)
+            f.setPixelSize(scale.font_px(9))
             p.setFont(f)
             for d in SCALE:
                 y = self.fader_y(d)
@@ -1104,7 +1105,7 @@ class ClipStrip(QWidget):
                 br = QRectF(m.left() + c * (bw + gap), m.top() + 6, bw, m.height() - 6)
                 AudioMetersPanel._bar(p, br, lv, hd)
                 p.fillRect(QRectF(br.left(), m.top(), bw, 4), RED if hd >= -0.1 else QColor(content.pick(content.HEADROOM_OFF, T.dark)))
-        f.setPixelSize(12)
+        f.setPixelSize(scale.font_px(12))
         p.setFont(f)
         p.setPen(T.c("text"))
         p.drawText(r["name"].adjusted(6, 0, 0, 0), Qt.AlignmentFlag.AlignVCenter, self.ref)

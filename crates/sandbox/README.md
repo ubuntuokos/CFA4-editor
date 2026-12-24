@@ -1,11 +1,10 @@
 # cfa4-sandbox
 
 CFA4's run-time security layer ([CFA4-SECURITY-001](../../docs/plans/CFA4-SECURITY-001.md), phase B1).
-This phase adds the sandbox API and the profile of every CFA4 process kind, so that a process can
+This crate is the sandbox API and the profile of every CFA4 process kind, so that a process can
 confine itself at start-up and a bug in a parser, decoder, plug-in or browser stays inside that one
-process. No process applies it yet: the engine confines itself in phase B3, and the separate media
-host that takes FFmpeg and GStreamer out of the engine comes in phase B4; until then they run
-in-process, unconfined.
+process. Phase B3: `cfa4-cli serve` applies the engine profile at start-up. Phase B4: `cfa4-media-host`
+runs FFmpeg and GStreamer in a separate process with the `mediaHost` profile.
 
 - **Landlock** (unprivileged, in the kernel): which files and directories the process may read or
   write, which programs it may start, which TCP ports it may bind or connect (ABI ≥ 4), and that it
@@ -32,6 +31,7 @@ Apache-2.0 OR BSD-3-Clause); this crate has no `unsafe`. Layer L1: it depends on
 | `modelConverter` | source model | output file | none | none |
 | `account` | TLS roots outside the system ones | the secret store's socket (`Context::secret_socket`) | connect to 443 (the sign-in's loopback listener is bound before it confines itself) | none |
 | `mediaOps` | the approved inputs, the skill and FFmpeg directories | the work directory (`Context::media_ops_work_dir`) | none | only `python3`, `ffmpeg`, `ffprobe` (`Context::helper_exes`) |
+| `agentHost` | app dirs, project, media, fonts | cache, runtime dir | none | none |
 
 "The system" is `SYSTEM_READ` (`/usr`, `/lib*`, `/etc`, `/opt/cfa4`, `/sys`, this process's own
 `/proc` entries, a few `/proc` summaries, the fontconfig cache), never `$HOME` or other processes'
@@ -65,10 +65,34 @@ default (plan D4): a missing protection is an error and the risky part does not 
 `tests/confinement.rs` is the B1 acceptance test: each case re-runs the test binary as a child,
 confines it, and checks that `~/.ssh` and the rest of a fake home are unreadable, no program starts,
 no IPv4/IPv6 socket opens and only the granted ports bind, while the granted files stay usable. On a
-kernel without Landlock or seccomp the child prints `SKIP` with the reason.
+kernel without Landlock or seccomp the child prints `SKIP` with the reason. A profile violation is
+`PermissionDenied` (`EPERM` / `EACCES`).
+
+## Overhead (`examples/overhead.rs`)
+
+`cargo run -p cfa4-sandbox --example overhead -- [files] [rounds]` starts a fresh child per case
+(`none`, `pluginHost`, `mediaHost`, `engine`), times `apply`, then a syscall-heavy open/read/stat
+loop. Landlock checks paths on open and seccomp runs on every syscall, so this is the kernel-mechanism
+cost at its worst; decode and render make far fewer calls per second.
+
+Measured on the cloud VM of this change (kernel `6.12.120+`, Landlock ABI 6, seccomp yes; **debug**
+build, 200 files, 5 rounds, not the reference machine, not `--release`):
+
+| case | apply (µs, median) | ns/file (median) | vs unconfined |
+|---|---|---|---|
+| none | 0.15 | 2625 | 0% |
+| mediaHost | 485 | 3590 | +37% (one granted file, not the directory loop) |
+| engine | 478 | 4814 | +83% |
+| pluginHost | 492 | 5119 | +95% |
+
+The D2 gate (playback/export through `cfa4-media-host` at most 5% slower) is a reference-machine
+measurement (`docs/development/reference-machine.md`, `scripts/dev/security-overhead.sh`); this VM
+run documents that confinement applies and what the syscall loop costs here.
 
 ## Next (plan V.)
 
-B3 confines the engine itself (`cfa4-cli serve`) with the file chooser granting access through the
-portal; B4 starts `cfa4-media-host`; B6 adds the studio host and its AppArmor profile; B8 checks the
-profiles against the packaged application (fonts, GPU drivers, PipeWire).
+B3 confines the engine itself (`cfa4-cli serve`). Paths known at start-up (project, data directory,
+media already in the project) are granted; a later file-chooser portal grant is the remaining Qt
+step. If the kernel lacks Landlock or seccomp, serve falls back, keeps running, and `security.status`
+reports the gap. B4 starts `cfa4-media-host`. B6 adds the studio host and its AppArmor profile; B8
+checks the profiles against the packaged application (fonts, GPU drivers, PipeWire).

@@ -141,6 +141,7 @@ class Command:
     shortcut: str
     params: str
     enabled: bool
+    human_only: bool = False
     shortcuts: list[str] = field(default_factory=list)
     # (keys, panel): bindings that only apply with that panel focused (History ▸ Left = Undo)
     panel_shortcuts: list[tuple[str, str]] = field(default_factory=list)
@@ -150,7 +151,8 @@ class Command:
         cid = raw.get("id")
         if not isinstance(cid, str) or not cid:
             return None
-        menu = raw.get("menu") if isinstance(raw.get("menu"), list) else []
+        raw_menu = raw.get("menu")
+        menu = raw_menu if isinstance(raw_menu, list) else []
         shortcuts = [str(s) for s in raw.get("shortcuts") or [] if isinstance(s, str)]
         # panel-only bindings must not take the key window-wide: build_menus dispatches them by focus
         panel_shortcuts: list[tuple[str, str]] = []
@@ -169,6 +171,7 @@ class Command:
             shortcut=str(raw.get("shortcut") or ""),
             params=str(raw.get("params") or "{}"),
             enabled=bool(raw.get("enabled", True)),
+            human_only=bool(raw.get("humanOnly", False)),
             shortcuts=shortcuts,
             panel_shortcuts=panel_shortcuts,
         )

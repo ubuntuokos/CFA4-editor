@@ -1,0 +1,5 @@
+# Required interface strings of CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-1 (render.pause / render.resume buttons of the Progress panel).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Pause
+Resume
+{pct} %  Paused

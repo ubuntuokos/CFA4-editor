@@ -6,7 +6,7 @@
 //! pictures. Skips when the oracle is not installed. `CFA4_LCEVC_SYNTH_ROUNDS=n` sets the number of
 //! random streams (default 24).
 
-use cfa4_lcevc::{Chroma, Decoder, Picture};
+use cfa4_lcevc::{Chroma, Decoder, FieldType, Picture};
 use std::io::Write;
 use std::process::{Command, Stdio};
 
@@ -255,8 +255,135 @@ fn temporal_symbols(rng: &mut Rng, total: u32) -> Vec<(usize, u8)> {
     out
 }
 
+/// The tiled encoded data block (type 4): run-length-only flags per layer, entropy-enabled flags
+/// per chunk, optionally the chunk sizes as a prefix-coded list per layer, then the chunks.
+#[allow(clippy::too_many_arguments)]
+fn tiled_data(
+    rng: &mut Rng,
+    planes: usize,
+    layers: usize,
+    tu_shift: u32,
+    temporal_signalling: bool,
+    flags_rle: bool,
+    size_coding: u8,
+    tiles_of: &dyn Fn(usize, usize) -> Vec<(u32, u32)>,
+) -> Vec<u8> {
+    let mut rle_bits = BitWriter::default();
+    let mut enabled_flags: Vec<bool> = Vec::new();
+    let mut groups: Vec<Vec<Option<Vec<u8>>>> = Vec::new();
+    for plane in 0..planes {
+        for loq in [1usize, 0] {
+            let tl = tiles_of(loq, plane);
+            for _ in 0..layers {
+                let rle = rng.chance(1, 3);
+                rle_bits.put(u32::from(rle), 1);
+                let mut group = Vec::new();
+                for &(tw, th) in &tl {
+                    let enabled = rng.chance(3, 4);
+                    enabled_flags.push(enabled);
+                    if enabled {
+                        let total = (tw >> tu_shift) * (th >> tu_shift);
+                        let syms = residual_symbols(&layer_events(rng, total));
+                        group.push(Some(encode_chunk(rng, &syms, 3, rle, false)));
+                    } else {
+                        group.push(None);
+                    }
+                }
+                groups.push(group);
+            }
+        }
+        if temporal_signalling {
+            let rle = rng.chance(1, 3);
+            rle_bits.put(u32::from(rle), 1);
+            let mut group = Vec::new();
+            for &(tw, th) in &tiles_of(0, plane) {
+                let enabled = rng.chance(4, 5);
+                enabled_flags.push(enabled);
+                if enabled {
+                    let total = (tw >> tu_shift) * (th >> tu_shift);
+                    let syms = temporal_symbols(rng, total);
+                    group.push(Some(encode_chunk(rng, &syms, 2, rle, true)));
+                } else {
+                    group.push(None);
+                }
+            }
+            groups.push(group);
+        }
+    }
+    let mut out = rle_bits.bytes;
+    if flags_rle {
+        let first = enabled_flags.first().copied().unwrap_or(false);
+        // Sometimes start with an empty run of the other value.
+        let lead_empty = first && rng.chance(1, 3);
+        out.push(u8::from(first && !lead_empty));
+        let mut cur = first && !lead_empty;
+        let mut runs: Vec<u64> = Vec::new();
+        let mut run = 0u64;
+        for &f in &enabled_flags {
+            if f == cur {
+                run += 1;
+            } else {
+                runs.push(run);
+                run = 1;
+                cur = f;
+            }
+        }
+        runs.push(run);
+        for r in runs {
+            multibyte(&mut out, r);
+        }
+    } else {
+        let mut w = BitWriter::default();
+        for &f in &enabled_flags {
+            w.put(u32::from(f), 1);
+        }
+        out.extend(w.bytes);
+    }
+    for group in &groups {
+        let present: Vec<&Vec<u8>> = group.iter().flatten().collect();
+        if size_coding != 0 && !present.is_empty() {
+            let mut pairs: Vec<(u8, Option<u8>)> = Vec::new();
+            let mut prev = 0i64;
+            for c in &present {
+                let len = c.len() as i64;
+                let v = if size_coding == 2 { len - prev } else { len };
+                prev = len;
+                pairs.push(if size_coding == 1 {
+                    if v < 128 { ((v as u8) << 1, None) } else { ((((v & 0x7F) as u8) << 1) | 1, Some((v >> 7) as u8)) }
+                } else if (-64..=63).contains(&v) {
+                    ((((v as i8 as u8) & 0x7F) << 1), None)
+                } else {
+                    let val = (v as i16 as u16) & 0x7FFF;
+                    (((val & 0x7F) as u8) << 1 | 1, Some((val >> 7) as u8))
+                });
+            }
+            let lsbs: Vec<u8> = pairs.iter().map(|p| p.0).collect();
+            let msbs: Vec<u8> = pairs.iter().filter_map(|p| p.1).collect();
+            let mut w = BitWriter::default();
+            let lsb_code = Code::build(rng, &lsbs, &mut w);
+            let msb_code = Code::build(rng, &msbs, &mut w);
+            for &(l, m) in &pairs {
+                lsb_code.put(&mut w, l);
+                if let Some(m) = m {
+                    msb_code.put(&mut w, m);
+                }
+            }
+            out.extend(w.bytes);
+        }
+        for c in present {
+            if size_coding == 0 {
+                multibyte(&mut out, c.len() as u64);
+            }
+            out.extend_from_slice(c);
+        }
+    }
+    out
+}
+
 struct Stream {
     nals: Vec<Vec<u8>>,
+    /// The field each picture is, when it is one field of an interlaced frame.
+    fields: Vec<Option<FieldType>>,
     base: (u32, u32),
     out: (u32, u32),
     chroma: Chroma,
@@ -312,13 +439,23 @@ fn synth(seed: u64) -> Stream {
     let fy = |s: u8| if s == 2 { 2 } else { 1 };
     let (w, h) = (bw * fx(scaling0) * fx(scaling1), bh * fy(scaling0) * fy(scaling1));
     let layers = if dds { 16 } else { 4 };
+    // Tiles: none, one of the two fixed sizes (a single tile at these picture sizes) or custom.
+    let tile_type = if rng.chance(1, 2) { [1u8, 2, 3, 3, 3][rng.below(5) as usize] } else { 0 };
+    let (tile_w, tile_h) = match tile_type {
+        1 => (512, 256),
+        2 => (1024, 512),
+        3 => (8 * rng.range(2, 12) as u32, 8 * rng.range(2, 10) as u32),
+        _ => (w, h),
+    };
+    let flags_rle = rng.chance(1, 2);
+    let size_coding = rng.below(3) as u8;
 
     // Global configuration.
     let mut gc = vec![
         (u8::from(plane_mode) << 7) | (63 << 1) | u8::from(dds),
         (chroma_code << 6) | (base_code << 4) | (enh_code << 2) | (u8::from(sw_mod) << 1) | u8::from(pa),
         (u8::from(reduced) << 7) | (u8::from(temporal) << 6) | (upsample << 3) | (u8::from(deblock_sig) << 2) | scaling1,
-        (scaling0 << 6) | (user_data << 2) | u8::from(chroma_sw),
+        (scaling0 << 6) | (tile_type << 4) | (user_data << 2) | u8::from(chroma_sw),
     ];
     if plane_mode {
         gc.push(1 << 4);
@@ -334,6 +471,13 @@ fn synth(seed: u64) -> Stream {
     }
     if deblock_sig {
         gc.push(rng.below(256) as u8);
+    }
+    if tile_type == 3 {
+        gc.extend_from_slice(&(tile_w as u16).to_be_bytes());
+        gc.extend_from_slice(&(tile_h as u16).to_be_bytes());
+    }
+    if tile_type != 0 {
+        gc.push((u8::from(flags_rle) << 2) | size_coding);
     }
     gc.extend_from_slice(&(w as u16).to_be_bytes());
     gc.extend_from_slice(&(h as u16).to_be_bytes());
@@ -356,8 +500,28 @@ fn synth(seed: u64) -> Stream {
         (pw, ph)
     };
 
+    // The tiles of a plane at a level of quality, in raster order.
+    let tiles_of = |loq: usize, plane: usize| -> Vec<(u32, u32)> {
+        let (pw, ph) = plane_dims(loq, plane);
+        let (tw, th) = if plane == 0 {
+            (tile_w, tile_h)
+        } else {
+            let (sx, sy) = chroma.shifts();
+            ((tile_w + sx) >> sx, (tile_h + sy) >> sy)
+        };
+        let (across, down) = (pw.div_ceil(tw), ph.div_ceil(th));
+        let mut v = Vec::new();
+        for iy in 0..down {
+            for ix in 0..across {
+                v.push((tw.min(pw - ix * tw), th.min(ph - iy * th)));
+            }
+        }
+        v
+    };
+
     let frames = rng.range(2, 5);
     let mut nals = Vec::new();
+    let mut fields = Vec::new();
     for f in 0..frames {
         let idr = f == 0 || rng.chance(1, 8);
         let mut au = Vec::new();
@@ -369,9 +533,16 @@ fn synth(seed: u64) -> Stream {
         let dq = rng.chance(1, 3);
         let refresh = rng.chance(1, 4);
         let sw1 = rng.chance(1, 2);
-        let mut pc = vec![(qm_mode << 4) | (u8::from(dq) << 3) | (u8::from(refresh) << 1) | u8::from(sw1)];
+        let field = rng.chance(1, 4).then(|| if rng.chance(1, 2) { FieldType::Bottom } else { FieldType::Top });
+        fields.push(field);
+        let mut pc = vec![(qm_mode << 4) | (u8::from(dq) << 3) | (u8::from(field.is_some()) << 2) | (u8::from(refresh) << 1) | u8::from(sw1)];
         let sw0 = rng.range(1, 6000) as u16;
-        pc.extend_from_slice(&(sw0 << 1).to_be_bytes());
+        let dither = rng.chance(1, 2);
+        pc.extend_from_slice(&((sw0 << 1) | u16::from(dither)).to_be_bytes());
+        if let Some(ft) = field {
+            // field_type_bit_flag and seven reserved zero bits
+            pc.push(u8::from(ft == FieldType::Bottom) << 7);
+        }
         if sw1 {
             let s = rng.range(1, 6000) as u16;
             pc.extend_from_slice(&((s << 1) | u16::from(rng.chance(1, 2))).to_be_bytes());
@@ -389,11 +560,19 @@ fn synth(seed: u64) -> Stream {
         if dq {
             pc.push(rng.below(256) as u8);
         }
+        if dither {
+            // dithering_type 0..2 (0 = none), reserved bit, dithering_strength 0..31
+            pc.push(((rng.below(3) as u8) << 6) | rng.below(32) as u8);
+        }
         block(&mut au, 2, &pc);
 
         // Encoded data.
         let tsp = temporal && !refresh;
         let tu_shift = if dds { 2 } else { 1 };
+        if tile_type != 0 {
+            let ed = tiled_data(&mut rng, num_planes, layers, tu_shift, tsp, flags_rle, size_coding, &tiles_of);
+            block(&mut au, 4, &ed);
+        }
         let mut flags = BitWriter::default();
         let mut chunks: Vec<Vec<u8>> = Vec::new();
         for plane in 0..num_planes {
@@ -430,10 +609,16 @@ fn synth(seed: u64) -> Stream {
             multibyte(&mut ed, c.len() as u64);
             ed.extend_from_slice(c);
         }
-        block(&mut au, 3, &ed);
+        if tile_type == 0 {
+            block(&mut au, 3, &ed);
+        }
+        if rng.chance(1, 3) {
+            // additional info block: S-filter (type 23), sharpen_type 0..2 and strength 0..31
+            block(&mut au, 5, &[23, ((rng.below(3) as u8) << 5) | rng.below(32) as u8]);
+        }
         nals.push(nal(&au, idr));
     }
-    Stream { nals, base: (bw, bh), out: (w, h), chroma, base_depth: 8 + 2 * u32::from(base_code), enh_depth: 8 + 2 * u32::from(enh_code) }
+    Stream { nals, fields, base: (bw, bh), out: (w, h), chroma, base_depth: 8 + 2 * u32::from(base_code), enh_depth: 8 + 2 * u32::from(enh_code) }
 }
 
 fn base_picture(rng: &mut Rng, s: &Stream) -> Picture {
@@ -479,6 +664,9 @@ fn oracle() -> Option<String> {
     ok.then_some(path)
 }
 
+/// The seed of the global dither table, for the oracle and for the decoder.
+const DITHER_SEED: u32 = 123_456_789;
+
 fn run_oracle(bin: &str, s: &Stream, bases: &[Picture]) -> Result<Vec<u8>, String> {
     let mut input = Vec::new();
     for v in [s.nals.len() as u32, format(s.chroma, s.base_depth), s.base.0, s.base.1, format(s.chroma, s.enh_depth), s.out.0, s.out.1] {
@@ -497,7 +685,13 @@ fn run_oracle(bin: &str, s: &Stream, bases: &[Picture]) -> Result<Vec<u8>, Strin
             }
         }
     }
-    let mut child = Command::new(bin).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| e.to_string())?;
+    let mut child = Command::new(bin)
+        .env("CFA4_LCEVC_DITHER_SEED", DITHER_SEED.to_string())
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| e.to_string())?;
     let mut stdin = child.stdin.take().ok_or("stdin")?;
     let writer = std::thread::spawn(move || stdin.write_all(&input));
     let out = child.wait_with_output().map_err(|e| e.to_string())?;
@@ -528,15 +722,26 @@ fn check(bin: &str, seed: u64) -> Result<(), String> {
     let bases: Vec<Picture> = s.nals.iter().map(|_| base_picture(&mut rng, &s)).collect();
     let expected = run_oracle(bin, &s, &bases)?;
     let mut dec = Decoder::new();
+    dec.set_dither_seed(u64::from(DITHER_SEED));
     let mut got = Vec::new();
+    let mut exact = true;
     for (i, (n, b)) in s.nals.iter().zip(&bases).enumerate() {
         let d = dec.decode(n, b).map_err(|e| format!("frame {i}: {e}"))?;
+        if d.field != s.fields.get(i).copied().flatten() {
+            return Err(format!("frame {i}: field {:?}, expected {:?}", d.field, s.fields.get(i)));
+        }
+        exact &= d.dither_exact;
         got.extend(bytes_of(&d.picture));
     }
     if got.len() != expected.len() {
         return Err(format!("size {} vs oracle {}", got.len(), expected.len()));
     }
     if let Some(pos) = got.iter().zip(&expected).position(|(a, b)| a != b) {
+        if !exact {
+            // LCEVCdec read past the end of its dither table (memory with no defined value).
+            eprintln!("stream {seed}: dither table overrun, difference at byte {pos} not checked");
+            return Ok(());
+        }
         let frame_size = got.len() / s.nals.len();
         return Err(format!(
             "first difference at byte {pos} (frame {}, offset {}): ours {} oracle {} (base {:?} out {:?} {:?} {}->{} bits)",

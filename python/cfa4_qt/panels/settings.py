@@ -49,6 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
@@ -66,13 +67,14 @@ from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
+from ..design import content_panels as CP
 
 LIST_W = 216
 LABEL_W = 250
 PAGE_W = 900 - LIST_W - 60
 HELP_URL = "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/blob/main/docs/project-files.md#settings"
 LIGHT_THEMES = (("light", "Light"),)
-DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"))
+DARK_THEMES = (("darkest", "Darkest"), ("dark", "Dark"), ("cfa4", "CFA4"))
 APPEARANCE_MODES = (("auto", "Sync with system"), ("dark", "Dark"), ("light", "Light"))
 DURATION_UNITS = (("frames", "Frames"), ("seconds", "Seconds"))
 # drawn as the Appearance page's mode selector and theme cards, not as plain fields
@@ -241,9 +243,9 @@ class ThemePreview(QWidget):
         fill(program, "monitor_bg")
         fh = max(1.0, program.height() - 9)
         frame = QRectF(program.center().x() - fh * 8 / 9, program.center().y() - 3 - fh / 2, fh * 16 / 9, fh)
-        fill(frame, QColor(0x2C, 0x4A, 0x2E))
-        fill(QRectF(QPointF(frame.left(), frame.bottom() - frame.height() * 0.3), frame.bottomRight()), QColor(0x4A, 0x3C, 0x30))
-        p.setBrush(QColor(0xC8, 0x2A, 0x26))
+        fill(frame, QColor(CP.PREVIEW_PICTURE_GREEN))
+        fill(QRectF(QPointF(frame.left(), frame.bottom() - frame.height() * 0.3), frame.bottomRight()), QColor(CP.PREVIEW_PICTURE_BROWN))
+        p.setBrush(QColor(CP.PREVIEW_PICTURE_RED))
         rad = frame.height() * 0.26
         p.drawEllipse(QPointF(frame.left() + frame.width() * 0.62, frame.center().y() + 2), rad, rad)
         bar(program.left() + 2, program.bottom() - 3, 14, "timecode")
@@ -262,7 +264,7 @@ class ThemePreview(QWidget):
         fill(meters, "panel_bg", 2)
         for i, h in enumerate((0.55, 0.62)):
             x = meters.left() + 3 + i * 4
-            fill(QRectF(QPointF(x, meters.bottom() - 3 - (meters.height() - 6) * h), QPointF(x + 2, meters.bottom() - 3)), QColor(0x4C, 0xAF, 0x50))
+            fill(QRectF(QPointF(x, meters.bottom() - 3 - (meters.height() - 6) * h), QPointF(x + 2, meters.bottom() - 3)), QColor(CP.PREVIEW_METER_GREEN))
         tl = QRectF(QPointF(tools.right() + 2, low), QPointF(meters.left() - 2, body.bottom()))
         fill(tl, "tl_bg", 2)
         bar(tl.left() + 4, tl.top() + 3.5, 14, "tab_text_active")
@@ -275,7 +277,7 @@ class ThemePreview(QWidget):
         while x < ruler.right():
             p.drawLine(QPointF(x, ruler.bottom() - 2), QPointF(x, ruler.bottom()))
             x += 6
-        video, audio, music = QColor(0x8A, 0x8A, 0xE6), QColor(0x2E, 0xBB, 0xB0), QColor(0x5E, 0xA2, 0x45)
+        video, audio, music = QColor(CP.PREVIEW_CLIP_VIDEO), QColor(CP.PREVIEW_CLIP_AUDIO), QColor(CP.PREVIEW_CLIP_MUSIC)
         track_h = max(4.0, (tl.bottom() - ruler.bottom() - 3) / 4)
         for i in range(4):
             y = ruler.bottom() + 1 + i * track_h
@@ -309,11 +311,11 @@ class Swatch(QToolButton):
 
     def set_colour(self, colour: str) -> None:
         self.colour = colour
-        c = parse_hex(colour) or QColor(128, 128, 128)
+        c = parse_hex(colour) or QColor(CP.GREY_LABEL_FALLBACK)
         self.setStyleSheet(f"QToolButton {{ background: {c.name()}; border: 1px solid {theme.current().field_border}; border-radius: 3px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(128, 128, 128), self, tr("Color"))
+        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
         if c.isValid():
             self.set_colour(c.name())
             self.picked.emit(c.name())
@@ -469,7 +471,7 @@ class PreferencesDialog(QDialog):
         self.profile_warnings: list[str] = []
         self.profile_conflicts: list[str] = []
         self.profile_file_warnings: list[str] = []
-        event = getattr(engine, "event", None)
+        event = getattr(engine, "engine_event", None)
         if event is not None:
             event.connect(self._engine_event)
         self.finished.connect(lambda _r: self._stop_reading())
@@ -758,7 +760,7 @@ class PreferencesDialog(QDialog):
     def _note(self, parent: QWidget, text: str, name: str = "") -> QLabel:
         label = QLabel(tr(text), parent)
         label.setWordWrap(True)
-        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: 11.5px;")
+        label.setStyleSheet(f"color: {theme.current().text_dim}; font-size: {scale.font_px(11.5)}px;")
         if name:
             label.setObjectName(name)
         return label
@@ -854,7 +856,7 @@ class PreferencesDialog(QDialog):
 
             def paint_swatch(swatch: QLabel = swatch, key: str = key) -> None:
                 name = choice_text(get(self.values, key))
-                c = parse_hex(get(self.values, f"labels.colors.{name.lower()}.color")) or QColor(128, 128, 128)
+                c = parse_hex(get(self.values, f"labels.colors.{name.lower()}.color")) or QColor(CP.GREY_LABEL_FALLBACK)
                 swatch.setStyleSheet(f"background: {c.name()}; border-radius: 2px;")
 
             paint_swatch()
@@ -1326,6 +1328,19 @@ class PreferencesDialog(QDialog):
         return fmt("{received} received, {dispatched} dispatched, {coalesced} coalesced, {stalls} stalls, {errors} errors",
                    received=n("received"), dispatched=n("dispatched"), coalesced=n("coalesced"), stalls=n("stalls"), errors=n("errors"))
 
+    def _feedback_text(self) -> str:
+        out = self.surface_state.get("midiOut")
+        out = out if isinstance(out, dict) else {}
+        fb = self.surface_state.get("feedback")
+        unsupported = fb.get("unsupported") if isinstance(fb, dict) else None
+
+        def n(key: str) -> int:
+            got = out.get(key)
+            return int(got) if isinstance(got, int) and not isinstance(got, bool) else 0
+        return fmt("Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported",
+                   sent=n("sent"), dropped=n("dropped"), offline=n("offline"), errors=n("errors"),
+                   unsupported=len(unsupported) if isinstance(unsupported, list) else 0)
+
     def _paint_text(self, name: str, text: str) -> None:
         w = self.findChild(QLabel, name)
         if w is None:
@@ -1347,6 +1362,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
+        self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1448,6 +1464,7 @@ class PreferencesDialog(QDialog):
         dropped = self.surface_state.get("kernelDropped")
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         v.addWidget(self._note(box, fmt("Kernel dropped: {count}", count=count), "settings.controlSurfaces.kernelDropped"))
+        v.addWidget(self._note(box, self._feedback_text(), "settings.controlSurfaces.feedbackOut"))
         if not devices:
             v.addWidget(self._note(box, "No MIDI controller or jog/shuttle device was found. Connect one and press Refresh.",
                                    "settings.controlSurfaces.empty"))
@@ -2035,7 +2052,8 @@ class PreferencesDialog(QDialog):
             return
         kind = message.get("event")
         if kind == "systemHelperDone":
-            self.system.event(message)
+            if not self.surface_pages.connected.rule.event(message):
+                self.system.event(message)
             return
         if kind == "surfaceLearn":
             self._learned(message)
@@ -2160,7 +2178,7 @@ class PreferencesDialog(QDialog):
                 return
             for n, x in zip(LABELS, [x for x in p.get("labels") or [] if isinstance(x, dict)], strict=False):
                 put(self.values, f"labels.colors.{n.lower()}.name", str(x.get("name") or n))
-                put(self.values, f"labels.colors.{n.lower()}.color", str(x.get("color") or "#808080"))
+                put(self.values, f"labels.colors.{n.lower()}.color", str(x.get("color") or CP.GREY_LABEL_FALLBACK))
             put(self.values, "labels.preset", str(p.get("name") or ""))
             self._build_page()
 

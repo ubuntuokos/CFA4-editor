@@ -11,6 +11,7 @@ Automation ids as egui's: ``export.captions.mode``, ``export.captions.format``,
 from __future__ import annotations
 
 import copy
+from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import Qt, Signal
@@ -152,9 +153,13 @@ class CaptionsSection(Section):
         f.addRow(tr("Export Options"), self.mode)
         f.addRow(tr("File Format"), self.format)
         self.form = f
-        self.mode.currentIndexChanged.connect(lambda _i: (self._sync(), self.changed.emit()))
+        self.mode.currentIndexChanged.connect(self._sync_and_tell)
         self.format.currentIndexChanged.connect(lambda _i: self.changed.emit())
         self._sync()
+
+    def _sync_and_tell(self, *_args: object) -> None:
+        self._sync()
+        self.changed.emit()
 
     def _sync(self) -> None:
         self.form.setRowVisible(self.format, self.mode.currentData() == "sidecar")
@@ -189,7 +194,7 @@ class EffectsSection(Section):
         self.kinds = (True, True)  # (video, audio) of the chosen format
         lay = QVBoxLayout(self.body)
         # pick the image overlay's file (tests replace it): (title, filter, start) -> path or ""
-        self.pick_image = lambda t, f, s: QFileDialog.getOpenFileName(self, t, s, f)[0]
+        self.pick_image: Callable[[str, str, str], str] = lambda t, f, s: QFileDialog.getOpenFileName(self, t, s, f)[0]
 
         img = self._effect(lay, "image_overlay", "imageOverlay", N_("Image Overlay"))
         path = QLineEdit(img)
@@ -242,7 +247,7 @@ class EffectsSection(Section):
         body = QWidget(self)
         f = QFormLayout(body)
         f.setContentsMargins(18, 0, 0, 4)
-        on.toggled.connect(lambda _v: (self._sync(), self.changed.emit()))
+        on.toggled.connect(self._sync_and_tell)
         lay.addWidget(on)
         lay.addWidget(body)
         self.switches[key] = on
@@ -269,7 +274,9 @@ class EffectsSection(Section):
         body.layout().addRow(tr("Size / Opacity"), pair)  # type: ignore[union-attr]
 
     def browse_image(self) -> None:
-        path = self.pick_image(tr("Image Overlay"), tr("Images") + " (*.png *.jpg *.jpeg)", self.fields[("image_overlay", "path")].text())  # type: ignore[attr-defined]
+        field = self.fields[("image_overlay", "path")]
+        start = field.text() if isinstance(field, QLineEdit) else ""
+        path = self.pick_image(tr("Image Overlay"), tr("Images") + " (*.png *.jpg *.jpeg)", start)
         if path:
             _set(self.fields[("image_overlay", "path")], path)
             self.changed.emit()
@@ -278,6 +285,10 @@ class EffectsSection(Section):
         """The video effects for formats with picture, loudness for sound (egui's rule)."""
         self.kinds = (video, audio)
         self._sync()
+
+    def _sync_and_tell(self, *_args: object) -> None:
+        self._sync()
+        self.changed.emit()
 
     def _sync(self) -> None:
         video, audio = self.kinds

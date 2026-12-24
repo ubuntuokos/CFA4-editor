@@ -57,16 +57,20 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("smpte-cinema", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("smpte-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
     ("smpte-cinema", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
+    ("smpte-cinema", 5, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("interop-cinema", 1, "first version (DCP-03)"),
     ("interop-cinema", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("interop-cinema", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
+    ("interop-cinema", 4, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("subtitle-accessibility", 1, "first version (DCP-03)"),
+    ("subtitle-accessibility", 2, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     ("audio-quality", 1, "first version (DCP-03)"),
     ("security", 1, "first version (DCP-03)"),
     ("delivery-preflight", 1, "first version (DCP-03)"),
     ("delivery-preflight", 2, "requires DCP.PIC.001 (DCP-06)"),
     ("delivery-preflight", 3, "adds DCP.AM.007, unlisted packing lists and compositions (warning)"),
     ("delivery-preflight", 4, "offers DCP.AUX.001, auxiliary data track files (optional)"),
+    ("delivery-preflight", 5, "offers DCP.LANG.001, the syntax of the Language values (optional)"),
     (
         "rdd52-bv21",
         1,
@@ -76,6 +80,8 @@ pub const HISTORY: &[(&str, u32, &str)] = &[
     ("rdd52-bv21", 3, "adds DCP.RDD52.009, the track kinds and the tracks of every reel (ISDCF-02)"),
     ("rdd52-bv21", 4, "adds DCP.RDD52.010, the RDD 52 and ISDCF Doc 9 timed text rules (ISDCF-03)"),
     ("rdd52-bv21", 5, "adds DCP.RDD52.011, the channel assignment and MCA label rules of sound track files (ISDCF-05)"),
+    ("rdd52-bv21", 6, "adds DCP.RDD52.012, the DCP Constraints Profile and MainSoundConfiguration of the composition metadata (ISDCF-04)"),
+    ("rdd52-bv21", 7, "adds DCP.RDD52.013, the stored and active picture area and the MCASubDescriptors element of the composition metadata (ISDCF-04)"),
 ];
 
 /// The profile file format.
@@ -154,19 +160,32 @@ impl Profile {
             };
             if has { [rules, vec![AUX_DATA]].concat() } else { rules }
         };
+        // DCP.LANG.001 is an optional rule from smpte-cinema 5, interop-cinema 4, subtitle-accessibility 2
+        // and delivery-preflight 5 (DCP-29); rdd52-bv21 keeps its rules
+        let lang = |rules: Vec<&'static str>| -> Vec<&'static str> {
+            let has = match id {
+                "smpte-cinema" | "delivery-preflight" => version >= 5,
+                "interop-cinema" => version >= 4,
+                "subtitle-accessibility" => version >= 2,
+                _ => false,
+            };
+            if has { [rules, vec![LANG_SYNTAX]].concat() } else { rules }
+        };
         let (title, standard, required, optional): (&str, Option<Standard>, Vec<&str>, Vec<&str>) = match id {
             "quick-scan" => ("Quick Scan", None, QUICK.to_vec(), vec![]),
             "full-integrity" => ("Full Integrity", None, [QUICK, &integrity].concat(), vec![]),
-            "smpte-cinema" => ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF])),
-            "interop-cinema" => ("Interop Cinema", Some(Standard::Interop), [QUICK, &integrity, &cinema].concat(), vec![SUB_DOCUMENTS, NAME_ISDCF]),
-            "subtitle-accessibility" => ("Subtitle & Accessibility", None, [QUICK, &[SUB_DOCUMENTS]].concat(), vec![]),
+            "smpte-cinema" => {
+                ("SMPTE Cinema", Some(Standard::Smpte), [QUICK, &integrity, &cinema].concat(), lang(aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF])))
+            }
+            "interop-cinema" => ("Interop Cinema", Some(Standard::Interop), [QUICK, &integrity, &cinema].concat(), lang(vec![SUB_DOCUMENTS, NAME_ISDCF])),
+            "subtitle-accessibility" => ("Subtitle & Accessibility", None, [QUICK, &[SUB_DOCUMENTS]].concat(), lang(vec![])),
             "audio-quality" => ("Audio Quality", None, [QUICK, &[AUD_PCM, AUD_LOUDNESS]].concat(), vec![IAB_TRACK]),
             "security" => ("Security", None, [QUICK, &[SIG_SIGNATURE, SIG_CERTIFICATES]].concat(), vec![]),
             "delivery-preflight" => (
                 "Delivery Preflight",
                 None,
                 [QUICK, &integrity, &cinema].concat(),
-                aux(vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES]),
+                lang(aux(vec![AUD_LOUDNESS, IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF, SIG_SIGNATURE, SIG_CERTIFICATES])),
             ),
             "rdd52-bv21" => (
                 "SMPTE RDD 52 (Bv2.1)",
@@ -179,6 +198,8 @@ impl Profile {
                     if version >= 3 { &[RDD52_TRACKS] } else { &[] },
                     if version >= 4 { &[RDD52_TIMED_TEXT] } else { &[] },
                     if version >= 5 { &[RDD52_MCA] } else { &[] },
+                    if version >= 6 { &[RDD52_METADATA_FIELDS] } else { &[] },
+                    if version >= 7 { &[RDD52_AREAS] } else { &[] },
                 ]
                 .concat(),
                 aux(vec![IAB_TRACK, SUB_DOCUMENTS, NAME_ISDCF]),

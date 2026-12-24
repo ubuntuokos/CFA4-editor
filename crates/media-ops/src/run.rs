@@ -82,7 +82,7 @@ pub struct Report {
     pub stderr_tail: String,
 }
 
-fn sha256_hex(bytes: &[u8]) -> String {
+pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     hex(&Sha256::digest(bytes))
 }
 
@@ -91,13 +91,13 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-struct Fingerprint {
+pub(crate) struct Fingerprint {
     size: u64,
     mtime: Option<std::time::SystemTime>,
     sha256: String,
 }
 
-fn fingerprint(path: &Path) -> std::io::Result<Fingerprint> {
+pub(crate) fn fingerprint(path: &Path) -> std::io::Result<Fingerprint> {
     let mut file = fs::File::open(path)?;
     let meta = file.metadata()?;
     let mut hasher = Sha256::new();
@@ -112,7 +112,7 @@ fn fingerprint(path: &Path) -> std::io::Result<Fingerprint> {
     Ok(Fingerprint { size: meta.len(), mtime: meta.modified().ok(), sha256: hex(&hasher.finalize()) })
 }
 
-fn record(path: &Path) -> FileRecord {
+pub(crate) fn record(path: &Path) -> FileRecord {
     let f = fingerprint(path).ok();
     FileRecord { path: path.display().to_string(), size: f.as_ref().map_or(0, |f| f.size), sha256: f.map(|f| f.sha256).unwrap_or_default() }
 }
@@ -174,7 +174,7 @@ pub fn default_memory_limit() -> Option<u64> {
 }
 
 /// Pin the child to at most [`DEFAULT_CPUS`] of the CPUs it may use (inherited by FFmpeg).
-fn limit_cpus(child: &Child) {
+pub(crate) fn limit_cpus(child: &Child) {
     use rustix::thread::{CpuSet, sched_getaffinity, sched_setaffinity};
     let Some(pid) = Pid::from_raw(child.id().cast_signed()) else { return };
     let Ok(current) = sched_getaffinity(Some(pid)) else { return };
@@ -191,7 +191,7 @@ fn limit_cpus(child: &Child) {
     }
 }
 
-fn read_tail(path: &Path) -> String {
+pub(crate) fn read_tail(path: &Path) -> String {
     let Ok(mut f) = fs::File::open(path) else { return String::new() };
     let len = f.metadata().map(|m| m.len()).unwrap_or(0);
     if len > STDERR_TAIL {
@@ -203,7 +203,7 @@ fn read_tail(path: &Path) -> String {
 }
 
 /// Wait for the child; stop its whole group on cancel, timeout or memory overrun.
-fn wait(child: &mut Child, timeout: Duration, opts: &RunOptions, memory_limit: Option<u64>) -> std::io::Result<Exit> {
+pub(crate) fn wait(child: &mut Child, timeout: Duration, opts: &RunOptions, memory_limit: Option<u64>) -> std::io::Result<Exit> {
     let started = Instant::now();
     let pgid = child.id();
     let mut next_memory = started + MEMORY_CHECK;

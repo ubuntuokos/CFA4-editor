@@ -111,3 +111,50 @@ fn the_provenance_text_does_not_depend_on_the_run() {
     let back: Provenance = serde_json::from_str(&a).unwrap();
     assert_eq!(back.to_json().unwrap(), a, "a round trip keeps the text");
 }
+
+// ---- CC-L2 (plan ch.18.6 item 3, C-6): the output does not depend on the interface language ----
+
+/// Child half of [`bag_and_delivery_manifest_do_not_depend_on_the_interface_language`]: builds the
+/// bag and the delivery into `CFA4_CCL2_OUT` and does nothing in a normal test run.
+#[test]
+fn language_child_builds_into_the_given_directory() {
+    let Some(out) = std::env::var_os("CFA4_CCL2_OUT") else { return };
+    let out = PathBuf::from(out);
+    let date = NaiveDate::from_ymd_opt(2026, 12, 12).unwrap();
+    let pkg = package(&out.join("src"), &A);
+    let bag = out.join("bag");
+    archive::make_bag(&pkg, &bag, date, &provenance(), "determinism").unwrap();
+    assert!(archive::validate_bag(&bag).unwrap().is_empty());
+    let drive = out.join("drive");
+    fs::create_dir_all(&drive).unwrap();
+    delivery::deliver(&pkg, &drive).unwrap();
+}
+
+/// The same input built under a Hungarian and an English interface language (the locale variables
+/// the language choice comes from) gives a bit-identical bag and delivery. The crate takes no
+/// language input at all (L1, below the interface), so this guards against one creeping in.
+#[test]
+fn bag_and_delivery_manifest_do_not_depend_on_the_interface_language() {
+    let exe = std::env::current_exe().unwrap();
+    let mut trees = Vec::new();
+    for (tag, loc) in [("hu", "hu_HU.UTF-8"), ("en", "en_US.UTF-8")] {
+        let root = scratch(&format!("lang-{tag}"));
+        let status = std::process::Command::new(&exe)
+            .args(["--exact", "language_child_builds_into_the_given_directory", "--nocapture"])
+            .env("CFA4_CCL2_OUT", &root)
+            .env("LANG", loc)
+            .env("LC_ALL", loc)
+            .env("LANGUAGE", &loc[..2])
+            .status()
+            .unwrap();
+        assert!(status.success(), "child under {loc}");
+        let mut t = tree(&root.join("bag"));
+        t.extend(tree(&root.join("drive")).into_iter().map(|(k, v)| (format!("drive/{k}"), v)));
+        trees.push((root, t));
+    }
+    assert!(trees[0].1.keys().any(|k| k.ends_with(".sha256")), "the delivery manifest is part of the comparison");
+    assert_eq!(trees[0].1, trees[1].1, "hu and en builds differ");
+    for (root, _) in trees {
+        fs::remove_dir_all(root).unwrap();
+    }
+}

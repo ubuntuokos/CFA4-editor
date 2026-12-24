@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# OpenUSD probe worker. Host crate is GPL-3.0-or-later; OpenUSD TOST-1.0 stays in the worker (AR-0).
+
+schema_version = "cfa4.adapter/v1"
+adapter_id = "worker.usd-probe"
+display_name = "OpenUSD probe worker"
+kind = "IsolatedWorker"
+version = "0.10.0"
+worker_protocol = 3
+sandbox_profile = "pluginHost"
+fallback_priority = 51
+network = "none"
+
+[[capabilities]]
+id = "scene3d.probe.usd"
+version = 1
+
+[license]
+spdx = "GPL-3.0-or-later"
+gpl3_compat = "Compatible"
+
+[entrypoint]
+binary = "cfa4-usd-probe"
+host_crate = "cfa4-usd-probe"
+env_override = "CFA4_USD_PROBE"
+
+[resource_profile]
+cpu_threads_max = 4
+ram_mib_max = 2048
+gpu = "none"
+vram_mib_min = 0
+npu = "none"
+
+[provenance]
+source = "workers/usd-probe"
+source_revision = "workspace"
+build = "optional-cmake"
+sha256 = ""
+
+[platform]
+os = "ubuntu-26.04"
+arch = "x86_64"

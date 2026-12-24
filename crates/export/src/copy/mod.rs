@@ -18,15 +18,27 @@
 //!   adapters of [`adapter`] (Annex B with delimiter and in-band parameter sets, ADTS), validated
 //!   as `BITSTREAM_EQUIVALENT` by reading the stream back and undoing exactly that framing.
 //!
+//! - **Matroska / WebM** ([`matroska`], SCE-001 P6.1): a Matroska or WebM source (found by its EBML
+//!   magic) is copied bit-exactly into Matroska or WebM: H.264, HEVC, AV1, AAC, Opus and FLAC, WebM
+//!   only AV1 and Opus. What the `MkvWriter` cannot carry (content encodings, colour, projection,
+//!   block additions, several chapter editions) is refused. MP4 / QuickTime → Matroska and
+//!   Matroska → MP4 are not part of this step (the latter is the cross-container Smart Cut copy).
+//!
 //! This phase copies whole tracks of an MP4 / QuickTime source into MP4 or QuickTime. Cutting at
 //! GOP boundaries (the `ExportExecutionPlan` of `cfa4-smart-edit`), Matroska and transport stream
 //! targets (P2a) and Compatible Stream Copy (P3) build on it.
 
 pub mod adapter;
 mod compatible;
+mod matroska;
+mod mp4_matroska;
 mod strict;
 mod validate;
 
+#[cfg(test)]
+mod matroska_tests;
+#[cfg(test)]
+mod mp4_matroska_tests;
 #[cfg(test)]
 mod tests;
 
@@ -35,6 +47,8 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 pub use compatible::{stream_copy_compatible, validate_copy};
+pub use matroska::{is_matroska, matroska_copy_tracks};
+pub use mp4_matroska::mp4_matroska_tracks;
 pub use strict::stream_copy_strict;
 
 use crate::atomic::Overwrite;
@@ -112,6 +126,9 @@ pub enum CopyContainer {
     /// QuickTime.
     Mov,
     Matroska,
+    /// WebM: the Matroska subset of VP8, VP9, AV1, Vorbis and Opus.
+    #[serde(rename = "webm")]
+    WebM,
     /// MPEG-2 transport stream, 188-byte packets.
     MpegTs,
     /// BDAV transport stream, 192-byte packets.

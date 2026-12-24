@@ -1,0 +1,30 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ e9484245725a759fb1ba5c6e889e05d599e3230d.
+# Adapted: workspace fields resolved, cfa4-ai-runtime-api and cfa4-audit are local paths,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-ai-runtime-api"
+description = "CFA4 AI inference runtime contract (MAGNITUDE-RUNTIME-ADOPTION-001 F1): engine-agnostic types, state machines, request validation and runtime traits; no engine, no network, no download"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1" }
+thiserror = { version = "2" }
+async-trait = "0.1.92"
+tokio = { version = "1.54.1", features = ["sync", "rt", "time", "macros"] }
+tokio-util = { version = "0.7.19", default-features = false }
+sha2 = "0.11"
+
+[features]
+mock = []
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

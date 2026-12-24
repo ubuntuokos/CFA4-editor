@@ -698,6 +698,23 @@
 	Soften	დარბილება
 	Teal & Orange	ზღვისფერი და ნარინჯისფერი
 	Vibrance	სიცოცხლისუნარიანობა
+	Artistic	მხატვრული
+	Undistort	დამახინჯების მოხსნა
+	Brown-Conrady	Brown-Conrady
+	Radial K1	რადიალური K1
+	Radial K2	რადიალური K2
+	Radial K3	რადიალური K3
+	Tangential P1	ტანგენციალური P1
+	Tangential P2	ტანგენციალური P2
+	Focal Length (px, 0 = frame width)	ფოკუსური მანძილი (px, 0 = კადრის სიგანე)
+	Principal Point	მთავარი წერტილი
+	Shadow/Reflection Catcher	ჩრდილისა და არეკვლის დამჭერი
+	Unshadowed Brightness (0 = brightest surface)	სიკაშკაშე ჩრდილის გარეშე (0 = ყველაზე კაშკაშა ზედაპირი)
+	Shadow Threshold	ჩრდილის ზღვარი
+	Shadow Density	ჩრდილის სიმკვრივე
+	Reflectivity	არეკვლადობა
+	Add Reflection To Plate	არეკვლის დამატება კადრზე
+	Reflection	არეკვლა
 	Vignette	ვინიეტი
 	Warm Film	თბილი ფირი
 	White/Black	თეთრი/შავი
@@ -1673,6 +1690,7 @@
 	Apply Default Video Transition	ნაგულისხმევი ვიდეოგადასვლის გამოყენება
 	Apply a cut at each detected cut point	ჭრის დამატება ყოველ აღმოჩენილ ჭრის წერტილზე
 	At Unnumbered Markers	დაუნომრავ მარკერებზე
+	At Beat Markers	რიტმის მარკერებზე
 	Audio Only	მხოლოდ აუდიო
 	Audio Previews:	აუდიოს წინასწარი ნახვა:
 	Audio analysis:	აუდიოს ანალიზი:
@@ -4817,6 +4835,7 @@ export.summary	Low	დაბალი
 	Filter messages	შეტყობინებების გაფილტვრა
 	Idle	უქმე
 	Kernel dropped: {count}	ბირთვმა გადააგდო: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	გამავალი უკუკავშირი: გაგზავნილია {sent}, გაუქმებულია {dropped}, მოწყობილობის გარეშე {offline}, შეცდომა {errors}, მხარდაუჭერელი {unsupported}
 	Learn Assignments…	შესწავლა და მინიჭებები…
 	Load profile	პროფილის ჩატვირთვა
 	MIDI Monitor…	MIDI მონიტორი…
@@ -6421,4 +6440,328 @@ export.summary	Low	დაბალი
 	Export LUT	LUT-ის ექსპორტი
 	Export this LUT as a CLF, cube or 3DL file	ამ LUT-ის ექსპორტი CLF, cube ან 3DL ფაილად
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	SMPTE ST 2095-1-ის მიხედვით ზოლშეზღუდული ვარდისფერი ხმაური, დაახლოებით −21,5 dBFS RMS, ჩაწერილი 24-ბიტიან WAV ფაილად.
+	Spectrogram	სპექტროგრამა
+	No audio to show	საჩვენებელი აუდიო არ არის
+	Sequence mix	სეკვენციის მიქსი
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	ხელოვნური ინტელექტი
+	Kind	სახეობა
+	Object	ობიექტი
+	Pause	პაუზა
+	Resume	გაგრძელება
+	Skill	უნარი
+	Step	ნაბიჯი
+	Apply this edit plan?	გამოვიყენოთ ეს რედაქტირების გეგმა?
+	Plan token	გეგმის ტოკენი
+	Base revision	საბაზისო რევიზია
+	Changes	ცვლილებები
+	No changes	ცვლილება არ არის
+	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	3D განათების დამატება
+	Add 3D Scene Node	3D სცენის კვანძის დამატება
+	Add Virtual Camera	ვირტუალური კამერის დამატება
+	Scene3d	3D სცენა
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 ტიტრები
+	Credits Editor	ტიტრების რედაქტორი
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	CFA4-ის ტიტრების ფაილის ან შაბლონის გახსნა CFA4 Qt რედაქტორის „ტიტრების“ სამუშაო სივრცეში
+	CFA4 credits file	CFA4-ის ტიტრების ფაილი
+	CFA4 credits template	CFA4-ის ტიტრების შაბლონი
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic-ს სჭირდება პაკეტის ენა: მის გარეშე ხმა ინგლისურად (en-US) მოინიშნებოდა.
+	Required (RFC 5646 tag, e.g. hu-HU)	სავალდებულო (RFC 5646 ტეგი, მაგ. ka-GE)
+	As the sound (RFC 5646 tag, e.g. en-US)	როგორც ხმა (RFC 5646 ტეგი, მაგ. ka-GE)
+	Sound language	ხმის ენა
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	აირჩიეთ ხმის ენა: მის გარეშე DCP-o-matic ხმას ინგლისურად (en-US) მონიშნავდა.
+	Smart Cut cancelled; nothing was written.	ჭკვიანი ჭრა გაუქმდა; არაფერი ჩაწერილა.
+	The engine did not start the Smart Cut.	ძრავამ ჭკვიანი ჭრა არ დაიწყო.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-ის სტატუსი
+	Make DCP with DCP-o-matic…	DCP-ის შექმნა DCP-o-matic-ით…
+	Make KDM with DCP-o-matic…	KDM-ის შექმნა DCP-o-matic-ით…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic ხელმისაწვდომია მხოლოდ CFA4-ის .deb პაკეტში.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	დაკავშირებული მოწყობილობები
+	What to do	რა უნდა გააკეთოთ
+	Device access	მოწყობილობებზე წვდომა
+	Deck access (udev rule)	დეკებზე წვდომა (udev-ის წესი)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	მოწყობილობები, რომლებსაც CFA4 ახლა კითხულობს. მოწყობილობა, რომელიც არ მუშაობს, აჩვენებს რა მოხდა და რა უნდა გააკეთოთ.
+	The device list could not be read: {error}	მოწყობილობების სიის წაკითხვა ვერ მოხერხდა: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	udev-ის წესი, რომელიც AJAZZ / MiraBox დეკების root-ის გარეშე გახსნის საშუალებას იძლევა. .deb პაკეტი მას უკვე აინსტალირებს; AppImage-ის ან tarball-ის შემთხვევაში აქ დააინსტალირეთ. Plan… ზუსტ ფაილს აჩვენებს.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	წესის ამ აწყობიდან დაინსტალირება შეუძლებელია. დააკოპირეთ 71-cfa4-deck-adapters.rules CFA4-ის არქივიდან (packaging/linux) ჰოსტზე /etc/udev/rules.d/-ში, თავიდან ჩატვირთეთ udev და მოწყობილობა ხელახლა შეაერთეთ.
+	{pct} %  Paused	{pct} %  პაუზაზეა
+	Batch Shots from Markers…	კადრების ჯგუფური ექსპორტი მარკერებიდან…
+	CLF profile…	CLF პროფილი…
+	Check CLF profile	CLF პროფილის შემოწმება
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	CLF ფაილის შემოწმება SMPTE ST 2136-10 სამაუწყებლო პროფილების მიხედვით
+	Broadcast profile	სამაუწყებლო პროფილი
+	The profile the file declares	ფაილში გამოცხადებული პროფილი
+	{path}: conforms to {profile}	{path}: შეესაბამება {profile}-ს
+	{path}: does not conform to {profile}	{path}: არ შეესაბამება {profile}-ს
+	{path}: names no broadcast profile and does not conform	{path}: არ მიუთითებს სამაუწყებლო პროფილს და არ შეესაბამება
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	სწრაფი გახმოვანება
+	Lower the original voice	ორიგინალი ხმის დაწევა
+	Mute the original voice	ორიგინალი ხმის დადუმება
+	Keep the original voice	ორიგინალი ხმის შენარჩუნება
+	The transcript's language	ტრანსკრიფციის ენა
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	თარგმნას თარგმნის მოდელი სჭირდება; არცერთი არ არის დაყენებული, ამიტომ გახმოვანება ტრანსკრიფციის ენაზე რჩება
+	Dubbing…	გახმოვანება…
+	Dubbed: {count} sentences ({language})	გახმოვანდა: {count} წინადადება ({language})
+	{count} sentences dubbed	გახმოვანდა {count} წინადადება
+	{count} too long: shorten them with Fit to Clip	{count} ზედმეტად გრძელია: შეამოკლეთ „კლიპზე მორგება“-ით
+	Transcribe the clip first: Captions ▸ Make Captions	ჯერ კლიპის ტრანსკრიფცია გააკეთეთ: სუბტიტრები ▸ სუბტიტრების შექმნა
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	პაკეტს აქვს ერთი წაკითხვადი რესურსების რუკა (ASSETMAP.xml ან ASSETMAP)
+	The asset map is well-formed and complete	რესურსების რუკა სწორადაა აგებული და სრულია
+	Asset map ids are unique	რესურსების რუკის იდენტიფიკატორები უნიკალურია
+	Every chunk path is relative and stays inside the package	ყოველი chunk-ის გზა ფარდობითია და პაკეტის შიგნით რჩება
+	Every chunk file exists and is a regular file	ყოველი chunk-ის ფაილი არსებობს და ჩვეულებრივი ფაილია
+	The asset map declares at least one packing list	რესურსების რუკა აცხადებს მინიმუმ ერთ შეფუთვის სიას
+	Every packing list and composition playlist in the package folder is in the asset map	პაკეტის საქაღალდეში არსებული ყოველი შეფუთვის სია და კომპოზიციის დასაკრავი სია რესურსების რუკაშია
+	Every packing list is well-formed and complete	ყოველი შეფუთვის სია სწორადაა აგებული და სრულია
+	Every packing list asset is in the asset map	შეფუთვის სიის ყოველი რესურსი რესურსების რუკაშია
+	Every file has the size its packing list declares	ყოველი ფაილის ზომა ემთხვევა მისი შეფუთვის სიის მონაცემს
+	Every file has the SHA-1 its packing list declares	ყოველი ფაილის SHA-1 ემთხვევა მისი შეფუთვის სიის მონაცემს
+	Every composition playlist is well-formed and complete	ყოველი კომპოზიციის დასაკრავი სია სწორადაა აგებული და სრულია
+	Every composition playlist is in a packing list	ყოველი კომპოზიციის დასაკრავი სია შეფუთვის სიაშია
+	Every reel asset is in a packing list (or the package is a VF)	ყოველი რგოლის რესურსი შეფუთვის სიაშია (ან პაკეტი VF-ია)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration ეტევა IntrinsicDuration-ში
+	The assets of a reel have the same duration and edit rate	რგოლის რესურსებს ერთნაირი ხანგრძლივობა და მონტაჟის სიხშირე აქვთ
+	Every document is of the profile's standard (SMPTE or Interop)	ყოველი დოკუმენტი პროფილის სტანდარტს მისდევს (SMPTE ან Interop)
+	Track files are valid MXF of the declared kind	ტრეკის ფაილები გამოცხადებული სახეობის ვალიდური MXF-ია
+	Picture codestreams follow the DCI JPEG 2000 profiles	გამოსახულების კოდური ნაკადები DCI JPEG 2000 პროფილებს მისდევს
+	Picture size, aspect ratio and frame rate are of a cinema format	გამოსახულების ზომა, გვერდების თანაფარდობა და კადრების სიხშირე კინოფორმატს შეესაბამება
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	ხმის ტრეკის ფაილები 24-ბიტიანი 48/96 kHz PCM-ია ვალიდური არხების განლაგებით
+	Loudness and peaks are measured and within the profile	სიმძლავრე და პიკები გაზომილია და პროფილის ფარგლებშია
+	Immersive audio track files are valid IAB	იმერსიული აუდიოს ტრეკის ფაილები ვალიდური IAB-ია
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	დამხმარე მონაცემთა ტრეკის ფაილები (ST 429-14) MXF-ია რგოლის რესურსის სიხშირითა და სიგრძით; უცნობი მონაცემთა ტიპები ფიქსირდება, მაგრამ არ ჩაითვლება წარუმატებლად
+	Subtitle and caption documents and their fonts are valid	სუბტიტრებისა და წარწერების დოკუმენტები და მათი შრიფტები ვალიდურია
+	The content title follows the ISDCF naming convention	შინაარსის სათაური ISDCF-ის სახელდების წესს მისდევს
+	Signatures of CPL and PKL verify	CPL-ისა და PKL-ის ხელმოწერები დადასტურებულია
+	The signer certificate chain is valid	ხელმომწერის სერტიფიკატების ჯაჭვი ვალიდურია
+	Composition markers are present and in range	კომპოზიციის მარკერები არსებობს და დიაპაზონშია
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	გამოსახულების ზომა, კადრების სიხშირე და 2D/3D RDD 52-ის ცხრილი 1-ის ერთ-ერთი ფორმატია (Full კონტეინერის გარეშე)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	გამოსახულების ყოველ კადრს აქვს TLM მარკერი (RDD 52, ნაწილი 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	ხმის ტრეკის ფაილები 48 kHz სიხშირით არის დისკრეტიზებული (RDD 52, ნაწილი 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	კომპოზიცია მისდევს RDD 52-ის ნაწილებს 8.1–8.5 და 8.7 (ანოტაცია, დროითი ტექსტის შესასვლელი წერტილი, ჰეშები, მარკერები, ხელმოწერა)
+	The packing list follows RDD 52 section 9 (annotation, signature)	შეფუთვის სია მისდევს RDD 52-ის ნაწილს 9 (ანოტაცია, ხელმოწერა)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	თუ კომპოზიციის რომელიმე ტრეკის ფაილი დაშიფრულია, ყველა დაშიფრულია (RDD 52, ნაწილი 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	კომპოზიციას აქვს CompositionMetadataAsset (RDD 52, ნაწილი 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	დაშიფრულ ტრეკის ფაილებს აქვს HMAC-SHA1 მთლიანობის კოდი (RDD 52, ნაწილი 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	კომპოზიციას არ აქვს MainCaption ან ClosedSubtitle; სუბტიტრებისა და დახურული წარწერების ტრეკები ყველა რგოლზე ერთნაირია (RDD 52, ნაწილი 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	დროითი ტექსტი მისდევს RDD 52-ის ნაწილებს 7.2 და 10.4, დახურული წარწერებისთვის კი ISDCF Doc 9-ს (ენა, დაწყების დრო, ჩვენების ხანგრძლივობა, გამოსახულებების, გაუჩინარებებისა და გადაფარვების გარეშე)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	ხმის ტრეკის ფაილებს აქვს Channel Configuration 4, MCA ეტიკეტები ხმოვანი ველის ჯგუფების ჯგუფის გარეშე, 9, 10 და 16 არხებზე ეტიკეტის გარეშე და ყველა რგოლზე ერთნაირი განლაგება (RDD 52, ნაწილი 10.3)
+	Reference engine messages outside the catalogue rules	საცნობარო ძრავის შეტყობინებები კატალოგის წესების გარეთ
+	Quick Scan	სწრაფი სკანირება
+	Full Integrity	სრული მთლიანობა
+	SMPTE Cinema	SMPTE კინო
+	Interop Cinema	Interop კინო
+	Subtitle & Accessibility	სუბტიტრები და ხელმისაწვდომობა
+	Audio Quality	აუდიოს ხარისხი
+	Delivery Preflight	შემოწმება მიწოდებამდე
+	The details of a finding are shown in English.	დასკვნის დეტალები ინგლისურად ჩანს.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	ყოველი Language მნიშვნელობა სწორად აგებული ენის ტეგია (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter-ის გასწორება
+	Light Wrap	სინათლის შემოვლება
+	Wrap Width	შემოვლების სიგანე
+	Wrap Intensity	შემოვლების ინტენსივობა
+	Encrypt for players (CENC)	დაშიფვრა პლეერებისთვის (CENC)
+	Key file (created if missing)	გასაღების ფაილი (იქმნება, თუ არ არსებობს)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	გასაღების ფაილის მქონე ნებისმიერს შეუძლია ვიდეოს დაკვრა; შეინახეთ უსაფრთხოდ. ლიცენზიის სერვერი და DRM არ არის.
+	Choose a key file.	აირჩიეთ გასაღების ფაილი.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	დრაივერების კვლევის კატალოგი
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	ეს არის კვლევის სია და არა მხარდაჭერის სია. CFA4 არცერთ დრაივერს არ აყენებს: დატოვეთ ის დრაივერი, რომელსაც თქვენი სისტემა უკვე იყენებს.
+	The driver catalog could not be read.	დრაივერების კატალოგის წაკითხვა ვერ მოხერხდა.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1-ს და შეიცავს ვალიდურ MainSoundConfiguration-ს (RDD 52, ნაწილი 8.6, ST 429-16)
+	Cloner…	კლონერი…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ტრანსკრიფცია
+	GENERATING	გენერირება
+	ERROR	შეცდომა
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს სურათის ტრეკის ფაილის შენახულ და აქტიურ არეს და ზუსტად ერთ MCASubDescriptors ელემენტს (RDD 52, ნაწილი 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	ვარიანტები
+	Hook	მისაზიდი
+	Call to action	მოწოდება მოქმედებისკენ
+	Narrator	მთხრობელი
+	Add Variant	ვარიანტის დამატება
+	Remove Variant	ვარიანტის წაშლა
+	Queue for export	ექსპორტის რიგში ჩაყენება
+	Make Variants	ვარიანტების შექმნა
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	თითოეული მწკრივი ამ კლიპიდან ცალკე მიმდევრობა ხდება: მედია საერთოა, ახალია მხოლოდ განსხვავებები
+	The quick clip's sound	სწრაფი კლიპის ხმა
+	Same aspect	იგივე თანაფარდობა
+	Making variants…	ვარიანტების შექმნა…
+	{count} variants made	შეიქმნა {count} ვარიანტი
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	შეავსეთ ერთი მწკრივი მაინც: მისაზიდი, მოწოდება მოქმედებისკენ, მთხრობელი, ენა ან თანაფარდობა
+	Quick Clip Variants	სწრაფი კლიპის ვარიანტები
+	UI Font Size	ინტერფეისის შრიფტის ზომა
+	Not recommended on this machine.	ამ კომპიუტერზე არ არის რეკომენდებული.
+	Preparation needed.	საჭიროა მომზადება.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare მოდული ჩატვირთულია, მაგრამ ბარათებს შორის კოპირება არ არის შემოწმებული: გაუშვით სახელმძღვანელოს კოპირების ტესტი.
+	Cannot be determined: some data cannot be read.	ვერ დგინდება: ზოგიერთი მონაცემი არ იკითხება.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	ორი ბარათი სხვადასხვა პროცესორზეა, ამიტომ პირდაპირი კოპირება შეიძლება სისტემურ მეხსიერებაზე ნელი იყოს. გამორთულ კომპიუტერში ორივე ბარათი ერთი პროცესორის სლოტებში გადაიტანეთ.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	ორივე ბარათი ჩიპსეტის უკანაა, სადაც ასლები შეცდომის გარეშე შეიძლება დაიკარგოს. ერთი ბარათი მაინც ჩასვით პროცესორთან დაკავშირებულ სლოტში.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	მეხსიერების ფანჯარა (BAR1) პატარაა, ამიტომ მხოლოდ მცირე ბუფერების გაზიარება შეიძლება. BIOS-ში ჩართეთ Above 4G Decoding და Resizable BAR, ან ნახეთ სახელმძღვანელო.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot ჩართულია, ამიტომ ადგილზე აწყობილი მოდული მხოლოდ საკუთარი გასაღებით ხელმოწერის შემდეგ ჩაიტვირთება.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU მისამართებს თარგმნის: სახელმძღვანელოს სჭირდება ბირთვის პარამეტრი iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	NVIDIA-ს დრაივერის ეს შტო არ არის მხარდაჭერილი (მხარდაჭერილია: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare მოდული არ არის ჩატვირთული.
+	Processor of each card	თითოეული ბარათის პროცესორი
+	Slot wiring	სლოტის შეერთება
+	Memory window (BAR1)	მეხსიერების ფანჯარა (BAR1)
+	NVIDIA driver version	NVIDIA-ს დრაივერის ვერსია
+	VRAMShare module	VRAMShare მოდული
+	Not readable: {items}	არ იკითხება: {items}
+	You do not have to do anything: data moves between the cards through system memory.	არაფრის გაკეთება არ გჭირდებათ: მონაცემები ბარათებს შორის სისტემური მეხსიერებით გადადის.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	CFA4-ის არცერთი ფუნქცია ჯერ არ იყენებს VRAMShare-ს. მისი დაყენება მხოლოდ თქვენს პროგრამებს ეხმარება (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	თუ თქვენი ბარათები CUDA P2P-ს უჭერს მხარს (შეამოწმეთ: nvidia-smi topo -p2p r), VRAMShare-ის ნაცვლად ის გამოიყენეთ.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	გაფრთხილება: VRAMShare ექსპერიმენტულია. ის NVIDIA-ს ბირთვის მოდულს ხელახლა აწყობილით ცვლის. შეცვლისას გრაფიკული სესია ჩერდება, დრაივერის ან ბირთვის ხარვეზმა შეიძლება კომპიუტერი გააჩეროს და მონაცემები დაიკარგოს, ხოლო თქვენი ბარათების წყვილის მხარდაჭერა გარანტირებული არ არის.
+	Setup guide of the VRAMShare project ({version})	VRAMShare პროექტის დაყენების სახელმძღვანელო ({version})
+	Memory sharing between graphics cards (VRAMShare)	მეხსიერების გაზიარება ვიდეობარათებს შორის (VRAMShare)
+	Apply Anyway	მაინც გამოყენება
+	Correct clock drift (changes clip speed)	საათის წანაცვლების გასწორება (ცვლის კლიპის სიჩქარეს)
+	{name}: offset {seconds} s, reliable match	{name}: წანაცვლება {seconds} წმ, სანდო დამთხვევა
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: წანაცვლება {seconds} წმ, არასანდო დამთხვევა. შეამოწმეთ, ან გამოიყენეთ მარკერები ან In წერტილები.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: საათის წანაცვლება {ppm} ppm, {ms} მწმ {minutes} წთ-ში
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: წანაცვლება არ არის მუდმივი (დაახლ. {times} წმ), ამიტომ ავტომატურად არ სწორდება
+	Analyzing audio…	აუდიოს ანალიზი…
+	Insert the selected words at the playhead	არჩეული სიტყვების ჩასმა დაკვრის თავთან
+	Overwrite with the selected words at the playhead	დაკვრის თავთან არჩეული სიტყვებით გადაწერა
+	Show Source Transcript (Shift+Z)	წყაროს ტრანსკრიპტის ჩვენება (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	ქვეკლიპი მთლიანად ისმება. სიტყვების ასარჩევად გახსენით მთავარი კლიპი.
+	Transcribe clip	კლიპის ტრანსკრიფცია
+	Open a clip in the Source monitor to see its transcript.	ტრანსკრიპტის სანახავად გახსენით კლიპი წყაროს მონიტორში.
+	Copy Keyframes	საკვანძო კადრების კოპირება
+	Paste Keyframes	საკვანძო კადრების ჩასმა
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	იმპორტირებულია: {imported}, გამოტოვებულია: {skipped} (უკვე არსებობს), უარყოფილია: {failed}
+	Changed by hand	ხელით შეცვლილი
+	Back to Template Value	შაბლონის მნიშვნელობაზე დაბრუნება
+	Changed by hand: {count}	ხელით შეცვლილი: {count}
+	Update From Template	განახლება შაბლონიდან
+	Hand-changed values kept: {count}	შენარჩუნებული ხელით შეცვლილი მნიშვნელობები: {count}
+	Reset to Template Value	შაბლონის მნიშვნელობაზე ჩამოყრა
+	Apply New Version	ახალი ვერსიის გამოყენება
+	Track Plane	სიბრტყის თვალყურდევნება
+	Track plane backward and apply	სიბრტყის უკან თვალყურდევნება და გამოყენება
+	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
+	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
+	Plane applied	სიბრტყე გამოყენებულია
+	External source: {summary}	გარე წყარო: {summary}
+	{provider}, revision {revision}, {file}	{provider}, რევიზია {revision}, {file}
+	{provider}, revision {revision}	{provider}, რევიზია {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	სიტყვა-სიტყვით
+	Pop	ამოხტომა
+	No reveal	გამოჩენის გარეშე
+	Yellow badge	ყვითელი ნიშანი
+	White bubble	თეთრი ბუშტი
+	Outlined text	კონტურიანი ტექსტი
+	In the center	ცენტრში
+	Near the top	ზედა ნაწილთან
+	Near the bottom	ქვედა ნაწილთან
+	Reveals and Stickers	გამოჩენები და სტიკერები
+	Start on the beat	დაწყება რიტმზე
+	Reveal Texts	ტექსტების გამოჩენა
+	Sticker text, e.g. NEW!	სტიკერის ტექსტი, მაგ. ახალი!
+	Add Sticker	სტიკერის დამატება
+	{count} texts revealed	გამოჩნდა {count} ტექსტი
+	Quick Clip Reveal	სწრაფი კლიპის გამოჩენა
+	Quick Clip Sticker	სწრაფი კლიპის სტიკერი
+	Render previews automatically when idle	წინასწარი ხედების ავტომატური რენდერი უმოქმედობისას
+	Idle time before automatic rendering	უმოქმედობის დრო ავტომატურ რენდერამდე
+	Disk limit for automatic previews	ავტომატური წინასწარი ხედების დისკის ლიმიტი
+	live data	პირდაპირი მონაცემები
+	Data Source…	მონაცემთა წყარო…
+	Fill the selected graphic cue's properties from a CSV or JSON file	არჩეული გრაფიკული cue-ს თვისებების შევსება CSV ან JSON ფაილიდან
+	Data row	მონაცემთა სტრიქონი
+	Data files (*.csv *.json)	მონაცემთა ფაილები (*.csv *.json)
+	Data Source	მონაცემთა წყარო
+	A change of the file also changes the picture on air	ფაილის ცვლილება ეთერში არსებულ გამოსახულებასაც ცვლის
+	Data file	მონაცემთა ფაილი
+	Only a graphic made from a template can take data.	მონაცემების მიღება მხოლოდ შაბლონიდან შექმნილ გრაფიკას შეუძლია.
+	Bind Graphic Data	გრაფიკაზე მონაცემების მიბმა
+	Read Graphic Data	გრაფიკის მონაცემების წაკითხვა
+	Review Notes	შემოწმების შენიშვნები
+	Add Review Note	შემოწმების შენიშვნის დამატება
+	List Review Notes	შემოწმების შენიშვნების სია
+	Remove Review Note	შემოწმების შენიშვნის წაშლა
+	Write a note for this range…	დაწერეთ შენიშვნა ამ დიაპაზონისთვის…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	შემოწმების შენიშვნები არ არის. შენიშვნა ეკუთვნის შესვლისა და გასვლის წერტილებს შორის დიაპაზონს ან დაკვრის თავთან მდებარე კადრს.
+	Review notes are not saved with the project.	შემოწმების შენიშვნები პროექტთან ერთად არ ინახება.
+	{note} (changed since the note was made)	{note} (შეიცვალა შენიშვნის შექმნის შემდეგ)

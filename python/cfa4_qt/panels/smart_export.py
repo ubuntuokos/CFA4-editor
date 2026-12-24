@@ -18,6 +18,7 @@ from PySide6.QtCore import QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QPainter, QPaintEvent
 from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QMessageBox, QSizePolicy, QWidget
 
+from ..design import content_panels as CP
 from ..design import content
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
@@ -175,7 +176,7 @@ class SmartExportBox(QGroupBox):
         self.error = QLabel("", self)
         self.error.setObjectName("export.smart.problem")
         self.error.setWordWrap(True)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         form.addRow(self.error)
         self._timer = QTimer(self, singleShot=True, interval=200)
         self._timer.timeout.connect(self._plan)

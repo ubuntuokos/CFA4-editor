@@ -1,0 +1,53 @@
+# Required interface strings of CFA4-DCP-VALIDATION-001 (DCP-28: the DCP Validation window's rule titles, profile names and note).
+# Same rules as CFA4-ACCEL-G5.keys: every key is translated in all 32 full catalogs (owner decisions 2026-12-19 and 2026-12-21).
+# The rule titles are the English texts of crates/dcp-validate/src/rules.rs (RULES); a test keeps the two lists equal.
+The package has one readable asset map (ASSETMAP.xml or ASSETMAP)
+The asset map is well-formed and complete
+Asset map ids are unique
+Every chunk path is relative and stays inside the package
+Every chunk file exists and is a regular file
+The asset map declares at least one packing list
+Every packing list and composition playlist in the package folder is in the asset map
+Every packing list is well-formed and complete
+Every packing list asset is in the asset map
+Every file has the size its packing list declares
+Every file has the SHA-1 its packing list declares
+Every composition playlist is well-formed and complete
+Every composition playlist is in a packing list
+Every reel asset is in a packing list (or the package is a VF)
+EntryPoint + Duration fit in IntrinsicDuration
+The assets of a reel have the same duration and edit rate
+Every document is of the profile's standard (SMPTE or Interop)
+Track files are valid MXF of the declared kind
+Picture codestreams follow the DCI JPEG 2000 profiles
+Picture size, aspect ratio and frame rate are of a cinema format
+Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout
+Loudness and peaks are measured and within the profile
+Immersive audio track files are valid IAB
+Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed
+Subtitle and caption documents and their fonts are valid
+The content title follows the ISDCF naming convention
+Signatures of CPL and PKL verify
+The signer certificate chain is valid
+Composition markers are present and in range
+Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)
+Every picture frame has a TLM marker (RDD 52 section 10.2)
+Sound track files are sampled at 48 kHz (RDD 52 section 10.3)
+The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)
+The packing list follows RDD 52 section 9 (annotation, signature)
+When any track file of a composition is encrypted, all are (RDD 52 section 10.1)
+The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)
+Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)
+The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)
+Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)
+Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)
+Reference engine messages outside the catalogue rules
+Quick Scan
+Full Integrity
+SMPTE Cinema
+Interop Cinema
+Subtitle & Accessibility
+Audio Quality
+Delivery Preflight
+The details of a finding are shown in English.
+Title

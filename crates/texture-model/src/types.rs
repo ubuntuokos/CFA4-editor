@@ -152,6 +152,29 @@ pub struct FallbackVariant {
     pub payload_hash: String,
 }
 
+/// One payload file of a manifest (schema version 2): either one conventional texture of the set (a
+/// KTX2 per source asset) or the single native payload of a set-wide backend.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TexturePayload {
+    /// The source asset this payload encodes; absent exactly when `covers_all_sources` is set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_index: Option<u32>,
+    /// The payload encodes the whole material set (neural backends; a migrated version-1 manifest).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub covers_all_sources: bool,
+    /// Short format name chosen by the backend (for example `ktx2-uastc`, `tsnc`).
+    pub format: String,
+    /// Managed relative path of the payload.
+    pub payload_uri: String,
+    /// SHA-256 of the payload, 64 lowercase hex digits.
+    pub payload_hash: String,
+}
+
+fn is_false(v: &bool) -> bool {
+    !*v
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ChannelMetrics {
@@ -206,6 +229,8 @@ pub struct Manifest {
     pub encoder_parameters: BTreeMap<String, ParamValue>,
     pub payload_uri: String,
     pub payload_hash: String,
+    /// Every payload file (schema version 2); `payload_uri`/`payload_hash` above mirror the first one.
+    pub textures: Vec<TexturePayload>,
     pub runtime_requirements: RuntimeRequirements,
     #[serde(default)]
     pub fallback_variants: Vec<FallbackVariant>,

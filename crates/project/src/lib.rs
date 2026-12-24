@@ -272,10 +272,34 @@ pub struct MediaClip {
     pub offline: bool,
     /// Proxy media, if attached.
     pub proxy: Option<MediaRef>,
+    /// What the full-resolution file looked like when the proxy was made from (or attached to) it.
+    /// None: nothing recorded (older projects), the proxy counts as current.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proxy_source: Option<MediaIdentity>,
     /// Size and content fingerprint of the file when it was imported (or last linked); relinking
     /// checks a candidate against it. None for generators and projects from older builds.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub identity: Option<MediaIdentity>,
+}
+
+impl MediaClip {
+    /// The attached proxy was made from other content than the file now linked.
+    pub fn proxy_is_stale(&self) -> bool {
+        self.proxy.is_some() && matches!((self.proxy_source, self.identity), (Some(made_from), Some(now)) if made_from != now)
+    }
+
+    /// The proxy to play in place of the media: the attached one unless it is stale.
+    pub fn current_proxy(&self) -> Option<&MediaRef> {
+        if self.proxy_is_stale() { None } else { self.proxy.as_ref() }
+    }
+
+    /// Call before the content behind `media` changes: the attached proxy still shows the old one.
+    pub fn keep_proxy_source(&mut self) {
+        if self.proxy.is_some() && self.proxy_source.is_none() {
+            // no recorded identity: a value no real file has
+            self.proxy_source = Some(self.identity.unwrap_or(MediaIdentity { size: 0, fingerprint: 0 }));
+        }
+    }
 }
 
 /// What a media file looked like when it was linked: its size plus a fast content fingerprint
@@ -1434,8 +1458,9 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
-    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides); absent
-    /// when the project has none. Schema v19 (CFA4-OPENUSD-3D-001, U1).
+    /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
+    /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
+    /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
     #[serde(default, skip_serializing_if = "scene3d::Scene3d::is_empty")]
     pub scene3d: scene3d::Scene3d,
     /// CFX expressions (source, hash, parameters); never the approval. Absent when the project has
@@ -2163,6 +2188,7 @@ mod tests {
                 markers: vec![],
                 offline: false,
                 proxy: None,
+                proxy_source: None,
                 identity: None,
             }),
             None,

@@ -54,6 +54,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from .. import theme
 from ..i18n import N_, fmt, tr
 
@@ -117,7 +118,7 @@ SHOW_ALL, SHOW_FAVOURITES, SHOW_RECENT = "all", "favourites", "recent"
 SAMPLES = 120
 REPLACE_HINT = "give `replace: true`"  # the engine's refusal text when keyframes would be overwritten (J-1)
 # one colour per curve, from the theme's chart-safe accents (cycled)
-PALETTE = ("#4aa3ff", "#ff8a4a", "#58c47a", "#d86ad8", "#e0c341", "#4ad8d0", "#e05a6a")
+PALETTE = CP.CURVE_PALETTE
 
 
 def _list(value: Any) -> list[Any]:

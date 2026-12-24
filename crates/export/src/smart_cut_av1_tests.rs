@@ -57,30 +57,31 @@ fn synthetic_av1_mp4(in_band: bool) -> Vec<u8> {
     mux.finish().unwrap().into_inner()
 }
 
-struct Source {
-    bytes: Vec<u8>,
-    file: Mp4File,
-    index: StreamIndex,
-    output: Container,
+pub(crate) struct Source {
+    pub(crate) bytes: Vec<u8>,
+    pub(crate) file: Mp4File,
+    pub(crate) index: StreamIndex,
+    pub(crate) output: Container,
+    pub(crate) mode: CutMode,
 }
 
 impl Source {
-    fn new(bytes: Vec<u8>) -> Source {
+    pub(crate) fn new(bytes: Vec<u8>) -> Source {
         let file = cfa4_isobmff::open(bytes.as_slice()).unwrap();
         let track = &file.tracks[0];
         let Some(CodecConfig::Av1(av1c)) = track.codec() else { panic!("not AV1") };
         let data: Vec<Vec<u8>> = (0..track.samples.len()).map(|i| file.read_sample(bytes.as_slice(), 0, i).unwrap()).collect();
         let packets = track.samples.iter().zip(&data).map(|(s, d)| Packet { data: d, pts: Some(s.pts), dts: Some(s.dts), keyframe: s.is_sync });
         let index = index_av1(track.id, Rational::new(1, i64::from(track.timescale)), &av1c.config_obus, packets).unwrap();
-        Source { bytes, file, index, output: Container::Mp4 }
+        Source { bytes, file, index, output: Container::Mp4, mode: CutMode::GopBoundary }
     }
 
-    fn source(&self) -> Mp4CopySource<'_, [u8]> {
+    pub(crate) fn source(&self) -> Mp4CopySource<'_, [u8]> {
         Mp4CopySource { file: &self.file, bytes: self.bytes.as_slice(), track: 0 }
     }
 
     /// The GOP-boundary plan of `[from, to)` pictures after the first one.
-    fn plan(&self, from: i64, to: i64) -> ExportExecutionPlan {
+    pub(crate) fn plan(&self, from: i64, to: i64) -> ExportExecutionPlan {
         let t = &self.file.tracks[0];
         let pts0 = t.samples.iter().map(|s| s.pts).min().unwrap();
         let step = i64::from(t.samples[0].duration);
@@ -90,11 +91,14 @@ impl Source {
             stream_id: self.index.stream_id,
             in_point: tick(from),
             out_point: tick(to),
-            mode: CutMode::GopBoundary,
+            mode: self.mode,
             guarantee: CopyGuarantee::BitExact,
             source_container: Container::Mp4,
             output_container: self.output,
-            format: None,
+            format: match t.codec() {
+                Some(CodecConfig::Av1(av1c)) => Some(crate::smart_cut::av1_stream_format(av1c)),
+                _ => None,
+            },
         };
         let media =
             MediaIndex::new("src.mp4", SourceFingerprint { size: self.bytes.len() as u64, modified_ns: None, content_id: None }, vec![self.index.clone()]);

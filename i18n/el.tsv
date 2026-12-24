@@ -698,6 +698,23 @@
 	CEA-708	CEA-708
 	Create a caption track or import a caption file.	Δημιουργήστε κομμάτι υποτίτλων ή εισαγάγετε αρχείο υποτίτλων.
 	Create captions	Δημιουργία υποτίτλων
+	Artistic	Καλλιτεχνικό
+	Undistort	Αφαίρεση παραμόρφωσης
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Ακτινικό K1
+	Radial K2	Ακτινικό K2
+	Radial K3	Ακτινικό K3
+	Tangential P1	Εφαπτομενικό P1
+	Tangential P2	Εφαπτομενικό P2
+	Focal Length (px, 0 = frame width)	Εστιακή απόσταση (px, 0 = πλάτος καρέ)
+	Principal Point	Κύριο σημείο
+	Shadow/Reflection Catcher	Σύλληψη σκιάς/ανάκλασης
+	Unshadowed Brightness (0 = brightest surface)	Φωτεινότητα χωρίς σκιά (0 = φωτεινότερη επιφάνεια)
+	Shadow Threshold	Κατώφλι σκιάς
+	Shadow Density	Πυκνότητα σκιάς
+	Reflectivity	Ανακλαστικότητα
+	Add Reflection To Plate	Προσθήκη ανάκλασης στο πλάνο
+	Reflection	Ανάκλαση
 	Create new caption track	Δημιουργία νέου κομματιού υποτίτλων
 	Delete selected captions	Διαγραφή επιλεγμένων υποτίτλων
 	Export captions…	Εξαγωγή υποτίτλων…
@@ -1612,6 +1629,7 @@
 	Apply Default Video Transition	Εφαρμογή προεπιλεγμένης μετάβασης βίντεο
 	Apply a cut at each detected cut point	Τομή σε κάθε εντοπισμένο σημείο αλλαγής
 	At Unnumbered Markers	Σε μη αριθμημένους δείκτες
+	At Beat Markers	Στους δείκτες ρυθμού
 	Audio Only	Μόνο ήχος
 	Audio Previews:	Προεπισκοπήσεις ήχου:
 	Audio analysis:	Ανάλυση ήχου:
@@ -4813,6 +4831,7 @@ export.summary	Low	χαμηλή
 	Filter messages	Φιλτράρισμα μηνυμάτων
 	Idle	Αδρανές
 	Kernel dropped: {count}	Απορρίφθηκαν από τον πυρήνα: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Αποστολή ανατροφοδότησης: {sent} στάλθηκαν, {dropped} απορρίφθηκαν, {offline} χωρίς συσκευή, {errors} σφάλματα, {unsupported} μη υποστηριζόμενα
 	Learn Assignments…	Εκμάθηση αναθέσεων…
 	Load profile	Φόρτωση προφίλ
 	MIDI Monitor…	Οθόνη MIDI…
@@ -6420,4 +6439,328 @@ export.summary	Low	χαμηλή
 	Export LUT	Εξαγωγή LUT
 	Export this LUT as a CLF, cube or 3DL file	Εξαγωγή αυτού του LUT ως αρχείο CLF, cube ή 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ροζ θόρυβος περιορισμένου εύρους ζώνης κατά SMPTE ST 2095-1, περίπου −21,5 dBFS RMS, γραμμένος ως αρχείο WAV 24 bit.
+	Spectrogram	Φασματογράφημα
+	No audio to show	Δεν υπάρχει ήχος για εμφάνιση
+	Sequence mix	Μίξη ακολουθίας
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	ΤΝ
+	Kind	Είδος
+	Object	Αντικείμενο
+	Pause	Παύση
+	Resume	Συνέχεια
+	Skill	Δεξιότητα
+	Step	Βήμα
+	Apply this edit plan?	Να εφαρμοστεί αυτό το σχέδιο επεξεργασίας;
+	Plan token	Διακριτικό σχεδίου
+	Base revision	Βασική αναθεώρηση
+	Changes	Αλλαγές
+	No changes	Καμία αλλαγή
+	The project changed; this plan was not applied.	Το έργο άλλαξε· αυτό το σχέδιο δεν εφαρμόστηκε.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Προσθήκη φωτός 3D
+	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
+	Add Virtual Camera	Προσθήκη εικονικής κάμερας
+	Scene3d	Σκηνή 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Τίτλοι συντελεστών
+	Credits Editor	Επεξεργαστής τίτλων συντελεστών
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Άνοιγμα αρχείου ή προτύπου τίτλων συντελεστών CFA4 στον χώρο εργασίας Τίτλοι συντελεστών του επεξεργαστή CFA4 Qt
+	CFA4 credits file	Αρχείο τίτλων συντελεστών CFA4
+	CFA4 credits template	Πρότυπο τίτλων συντελεστών CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	Το DCP-o-matic χρειάζεται τη γλώσσα του πακέτου: χωρίς αυτήν ο ήχος θα σημειωνόταν ως αγγλικός (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Υποχρεωτικό (ετικέτα RFC 5646, π.χ. el-GR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Όπως ο ήχος (ετικέτα RFC 5646, π.χ. el-GR)
+	Sound language	Γλώσσα ήχου
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Επιλέξτε τη γλώσσα του ήχου: χωρίς αυτήν το DCP-o-matic θα σημείωνε τον ήχο ως αγγλικό (en-US).
+	Smart Cut cancelled; nothing was written.	Η έξυπνη αποκοπή ακυρώθηκε· δεν γράφτηκε τίποτα.
+	The engine did not start the Smart Cut.	Η μηχανή δεν ξεκίνησε την έξυπνη αποκοπή.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Κατάσταση DCP-o-matic
+	Make DCP with DCP-o-matic…	Δημιουργία DCP με το DCP-o-matic…
+	Make KDM with DCP-o-matic…	Δημιουργία KDM με το DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	Το DCP-o-matic διατίθεται μόνο στο πακέτο .deb του CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Συνδεδεμένες συσκευές
+	What to do	Τι να κάνετε
+	Device access	Πρόσβαση στις συσκευές
+	Deck access (udev rule)	Πρόσβαση στα deck (κανόνας udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Οι συσκευές που διαβάζει τώρα το CFA4. Μια συσκευή που δεν λειτουργεί δείχνει τι συνέβη και τι να κάνετε.
+	The device list could not be read: {error}	Η λίστα συσκευών δεν μπόρεσε να διαβαστεί: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Ο κανόνας udev που επιτρέπει το άνοιγμα των deck AJAZZ / MiraBox χωρίς root. Το πακέτο .deb τον εγκαθιστά ήδη· για AppImage ή tarball εγκαταστήστε τον εδώ. Το Plan… δείχνει το ακριβές αρχείο.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Ο κανόνας δεν μπορεί να εγκατασταθεί από αυτή την έκδοση. Αντιγράψτε το 71-cfa4-deck-adapters.rules από το αρχείο του CFA4 (packaging/linux) στο /etc/udev/rules.d/ του υπολογιστή, φορτώστε ξανά το udev και συνδέστε ξανά τη συσκευή.
+	{pct} %  Paused	{pct} %  Σε παύση
+	Batch Shots from Markers…	Μαζική εξαγωγή πλάνων από δείκτες…
+	CLF profile…	Προφίλ CLF…
+	Check CLF profile	Έλεγχος προφίλ CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Έλεγχος αρχείου CLF με τα προφίλ μετάδοσης SMPTE ST 2136-10
+	Broadcast profile	Προφίλ μετάδοσης
+	The profile the file declares	Το προφίλ που δηλώνει το αρχείο
+	{path}: conforms to {profile}	{path}: συμμορφώνεται με το {profile}
+	{path}: does not conform to {profile}	{path}: δεν συμμορφώνεται με το {profile}
+	{path}: names no broadcast profile and does not conform	{path}: δεν αναφέρει προφίλ μετάδοσης και δεν συμμορφώνεται
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Γρήγορη μεταγλώττιση
+	Lower the original voice	Χαμήλωμα της αρχικής φωνής
+	Mute the original voice	Σίγαση της αρχικής φωνής
+	Keep the original voice	Διατήρηση της αρχικής φωνής
+	The transcript's language	Η γλώσσα της απομαγνητοφώνησης
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Η μετάφραση χρειάζεται μοντέλο μετάφρασης· δεν είναι εγκατεστημένο κανένα, οπότε η μεταγλώττιση μένει στη γλώσσα της απομαγνητοφώνησης
+	Dubbing…	Μεταγλώττιση…
+	Dubbed: {count} sentences ({language})	Μεταγλωττίστηκαν: {count} προτάσεις ({language})
+	{count} sentences dubbed	{count} προτάσεις μεταγλωττίστηκαν
+	{count} too long: shorten them with Fit to Clip	{count} πολύ μεγάλες: συντομέψτε τες με «Προσαρμογή στο κλιπ»
+	Transcribe the clip first: Captions ▸ Make Captions	Απομαγνητοφωνήστε πρώτα το κλιπ: Υπότιτλοι ▸ Δημιουργία υποτίτλων
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Το πακέτο έχει έναν αναγνώσιμο χάρτη πόρων (ASSETMAP.xml ή ASSETMAP)
+	The asset map is well-formed and complete	Ο χάρτης πόρων είναι σωστά δομημένος και πλήρης
+	Asset map ids are unique	Τα αναγνωριστικά του χάρτη πόρων είναι μοναδικά
+	Every chunk path is relative and stays inside the package	Κάθε διαδρομή chunk είναι σχετική και παραμένει μέσα στο πακέτο
+	Every chunk file exists and is a regular file	Κάθε αρχείο chunk υπάρχει και είναι κανονικό αρχείο
+	The asset map declares at least one packing list	Ο χάρτης πόρων δηλώνει τουλάχιστον μία λίστα συσκευασίας
+	Every packing list and composition playlist in the package folder is in the asset map	Κάθε λίστα συσκευασίας και κάθε λίστα αναπαραγωγής σύνθεσης στον φάκελο του πακέτου υπάρχει στον χάρτη πόρων
+	Every packing list is well-formed and complete	Κάθε λίστα συσκευασίας είναι σωστά δομημένη και πλήρης
+	Every packing list asset is in the asset map	Κάθε πόρος μιας λίστας συσκευασίας υπάρχει στον χάρτη πόρων
+	Every file has the size its packing list declares	Κάθε αρχείο έχει το μέγεθος που δηλώνει η λίστα συσκευασίας του
+	Every file has the SHA-1 its packing list declares	Κάθε αρχείο έχει το SHA-1 που δηλώνει η λίστα συσκευασίας του
+	Every composition playlist is well-formed and complete	Κάθε λίστα αναπαραγωγής σύνθεσης είναι σωστά δομημένη και πλήρης
+	Every composition playlist is in a packing list	Κάθε λίστα αναπαραγωγής σύνθεσης υπάρχει σε λίστα συσκευασίας
+	Every reel asset is in a packing list (or the package is a VF)	Κάθε πόρος κυλίνδρου υπάρχει σε λίστα συσκευασίας (ή το πακέτο είναι VF)
+	EntryPoint + Duration fit in IntrinsicDuration	Τα EntryPoint + Duration χωρούν στο IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Οι πόροι ενός κυλίνδρου έχουν την ίδια διάρκεια και ρυθμό μοντάζ
+	Every document is of the profile's standard (SMPTE or Interop)	Κάθε έγγραφο ακολουθεί το πρότυπο του προφίλ (SMPTE ή Interop)
+	Track files are valid MXF of the declared kind	Τα αρχεία τροχιάς είναι έγκυρα MXF του δηλωμένου είδους
+	Picture codestreams follow the DCI JPEG 2000 profiles	Οι ροές κώδικα εικόνας ακολουθούν τα προφίλ DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Το μέγεθος εικόνας, ο λόγος διαστάσεων και ο ρυθμός καρέ είναι κινηματογραφικού φορμά
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Τα αρχεία τροχιάς ήχου είναι PCM 24 bit 48/96 kHz με έγκυρη διάταξη καναλιών
+	Loudness and peaks are measured and within the profile	Η ένταση και οι κορυφές έχουν μετρηθεί και είναι εντός του προφίλ
+	Immersive audio track files are valid IAB	Τα αρχεία τροχιάς εμβυθιστικού ήχου είναι έγκυρα IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Τα αρχεία τροχιάς βοηθητικών δεδομένων (ST 429-14) είναι MXF με τον ρυθμό και το μήκος του πόρου κυλίνδρου· οι άγνωστοι τύποι δεδομένων αναφέρονται, δεν απορρίπτονται
+	Subtitle and caption documents and their fonts are valid	Τα έγγραφα υποτίτλων και λεζαντών και οι γραμματοσειρές τους είναι έγκυρα
+	The content title follows the ISDCF naming convention	Ο τίτλος του περιεχομένου ακολουθεί τη σύμβαση ονοματοδοσίας ISDCF
+	Signatures of CPL and PKL verify	Οι υπογραφές των CPL και PKL είναι έγκυρες
+	The signer certificate chain is valid	Η αλυσίδα πιστοποιητικών του υπογράφοντος είναι έγκυρη
+	Composition markers are present and in range	Οι δείκτες της σύνθεσης υπάρχουν και είναι εντός εύρους
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Το μέγεθος εικόνας, ο ρυθμός καρέ και το 2D/3D ανήκουν σε μία από τις μορφές του πίνακα 1 του RDD 52 (χωρίς Full container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Κάθε καρέ εικόνας έχει δείκτη TLM (RDD 52, ενότητα 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Τα αρχεία τροχιάς ήχου δειγματοληπτούνται στα 48 kHz (RDD 52, ενότητα 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Η σύνθεση ακολουθεί τις ενότητες 8.1 έως 8.5 και 8.7 του RDD 52 (σχολιασμός, σημείο εισόδου χρονισμένου κειμένου, κατακερματισμοί, δείκτες, υπογραφή)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Η λίστα συσκευασίας ακολουθεί την ενότητα 9 του RDD 52 (σχολιασμός, υπογραφή)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Αν κάποιο αρχείο τροχιάς μιας σύνθεσης είναι κρυπτογραφημένο, είναι όλα (RDD 52, ενότητα 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Η σύνθεση έχει CompositionMetadataAsset (RDD 52, ενότητα 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Τα κρυπτογραφημένα αρχεία τροχιάς φέρουν τον κώδικα ακεραιότητας HMAC-SHA1 (RDD 52, ενότητα 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Η σύνθεση δεν έχει MainCaption ή ClosedSubtitle· οι τροχιές υποτίτλων και λεζαντών είναι ίδιες σε κάθε κύλινδρο (RDD 52, ενότητα 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Το χρονισμένο κείμενο ακολουθεί τις ενότητες 7.2 και 10.4 του RDD 52 και, για λεζάντες, το ISDCF Doc 9 (γλώσσα, ώρα έναρξης, διάρκειες εμφάνισης, χωρίς εικόνες, σβησίματα ή επικαλύψεις)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Τα αρχεία τροχιάς ήχου έχουν Channel Configuration 4, ετικέτες MCA χωρίς ομάδα ομάδων ηχητικού πεδίου, καμία ετικέτα στα κανάλια 9, 10 και 16 και την ίδια διάταξη σε κάθε κύλινδρο (RDD 52, ενότητα 10.3)
+	Reference engine messages outside the catalogue rules	Μηνύματα της μηχανής αναφοράς εκτός των κανόνων του καταλόγου
+	Quick Scan	Γρήγορη σάρωση
+	Full Integrity	Πλήρης ακεραιότητα
+	SMPTE Cinema	Κινηματογράφος SMPTE
+	Interop Cinema	Κινηματογράφος Interop
+	Subtitle & Accessibility	Υπότιτλοι και προσβασιμότητα
+	Audio Quality	Ποιότητα ήχου
+	Delivery Preflight	Έλεγχος πριν την παράδοση
+	The details of a finding are shown in English.	Οι λεπτομέρειες ενός ευρήματος εμφανίζονται στα αγγλικά.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Κάθε τιμή Language είναι σωστά διαμορφωμένη ετικέτα γλώσσας (RFC 5646)
+	Rolling Shutter Repair	Διόρθωση rolling shutter
+	Light Wrap	Περιτύλιγμα φωτός
+	Wrap Width	Πλάτος περιτυλίγματος
+	Wrap Intensity	Ένταση περιτυλίγματος
+	Encrypt for players (CENC)	Κρυπτογράφηση για αναπαραγωγείς (CENC)
+	Key file (created if missing)	Αρχείο κλειδιού (δημιουργείται αν λείπει)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Όποιος έχει το αρχείο κλειδιού μπορεί να αναπαραγάγει το βίντεο· φυλάξτε το. Χωρίς διακομιστή αδειών, χωρίς DRM.
+	Choose a key file.	Επιλέξτε αρχείο κλειδιού.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Κατάλογος έρευνας προγραμμάτων οδήγησης
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Μια λίστα έρευνας, όχι λίστα υποστήριξης. Το CFA4 δεν εγκαθιστά κανένα πρόγραμμα οδήγησης: κρατήστε αυτό που χρησιμοποιεί ήδη το σύστημά σας.
+	The driver catalog could not be read.	Δεν ήταν δυνατή η ανάγνωση του καταλόγου προγραμμάτων οδήγησης.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset αναφέρει το DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 και δίνει έγκυρη MainSoundConfiguration (RDD 52, ενότητα 8.6, ST 429-16)
+	Cloner…	Κλωνοποιητής…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	ΑΠΟΜΑΓΝΗΤΟΦΩΝΗΣΗ
+	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
+	ERROR	ΣΦΑΛΜΑ
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset δίνει την αποθηκευμένη και την ενεργή περιοχή εικόνας του αρχείου εικόνας και ακριβώς ένα στοιχείο MCASubDescriptors (RDD 52, ενότητα 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Παραλλαγές
+	Hook	Άγκιστρο
+	Call to action	Παρότρυνση για δράση
+	Narrator	Αφηγητής
+	Add Variant	Προσθήκη παραλλαγής
+	Remove Variant	Αφαίρεση παραλλαγής
+	Queue for export	Στην ουρά εξαγωγής
+	Make Variants	Δημιουργία παραλλαγών
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Κάθε γραμμή γίνεται δική της ακολουθία από αυτό το κλιπ: τα πολυμέσα είναι κοινά, νέες είναι μόνο οι διαφορές
+	The quick clip's sound	Ο ήχος του γρήγορου κλιπ
+	Same aspect	Ίδια αναλογία
+	Making variants…	Δημιουργία παραλλαγών…
+	{count} variants made	Δημιουργήθηκαν {count} παραλλαγές
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Συμπληρώστε τουλάχιστον μία γραμμή: άγκιστρο, παρότρυνση για δράση, αφηγητή, γλώσσα ή αναλογία
+	Quick Clip Variants	Παραλλαγές γρήγορου κλιπ
+	UI Font Size	Μέγεθος γραμματοσειράς διεπαφής
+	Not recommended on this machine.	Δεν συνιστάται σε αυτόν τον υπολογιστή.
+	Preparation needed.	Απαιτείται προετοιμασία.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Η μονάδα VRAMShare έχει φορτωθεί, αλλά η αντιγραφή μεταξύ των καρτών δεν έχει επαληθευτεί: εκτελέστε τη δοκιμή αντιγραφής του οδηγού.
+	Cannot be determined: some data cannot be read.	Δεν μπορεί να προσδιοριστεί: ορισμένα δεδομένα δεν διαβάζονται.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Οι δύο κάρτες είναι σε δύο διαφορετικούς επεξεργαστές, οπότε η άμεση αντιγραφή μπορεί να είναι πιο αργή από τη μνήμη συστήματος. Με τον υπολογιστή σβηστό, μεταφέρετε και τις δύο κάρτες σε υποδοχές του ίδιου επεξεργαστή.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Και οι δύο κάρτες είναι πίσω από το chipset, όπου τα αντίγραφα μπορεί να χαθούν χωρίς σφάλμα. Βάλτε τουλάχιστον μία κάρτα σε υποδοχή συνδεδεμένη στον επεξεργαστή.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Το παράθυρο μνήμης (BAR1) είναι μικρό, οπότε μοιράζονται μόνο μικροί buffer. Ενεργοποιήστε τα Above 4G Decoding και Resizable BAR στο BIOS ή δείτε τον οδηγό.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Το Secure Boot είναι ενεργό, οπότε μια τοπικά μεταγλωττισμένη μονάδα φορτώνεται μόνο αν την υπογράψετε με δικό σας κλειδί.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	Το IOMMU μεταφράζει διευθύνσεις: ο οδηγός απαιτεί την επιλογή πυρήνα iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Αυτός ο κλάδος οδηγού NVIDIA δεν υποστηρίζεται (υποστηρίζονται: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Η μονάδα VRAMShare δεν έχει φορτωθεί.
+	Processor of each card	Επεξεργαστής κάθε κάρτας
+	Slot wiring	Σύνδεση της υποδοχής
+	Memory window (BAR1)	Παράθυρο μνήμης (BAR1)
+	NVIDIA driver version	Έκδοση οδηγού NVIDIA
+	VRAMShare module	Μονάδα VRAMShare
+	Not readable: {items}	Δεν διαβάζεται: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Δεν χρειάζεται να κάνετε τίποτα: τα δεδομένα περνούν μεταξύ των καρτών από τη μνήμη συστήματος.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Καμία λειτουργία του CFA4 δεν χρησιμοποιεί ακόμη το VRAMShare. Η εγκατάσταση βοηθά μόνο τα δικά σας προγράμματα (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Αν οι κάρτες σας υποστηρίζουν CUDA P2P (έλεγχος: nvidia-smi topo -p2p r), χρησιμοποιήστε αυτό αντί για το VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Προειδοποίηση: το VRAMShare είναι πειραματικό. Αντικαθιστά μια μονάδα πυρήνα της NVIDIA με επαναμεταγλωττισμένη. Η γραφική συνεδρία σταματά κατά την αλλαγή, ένα σφάλμα οδηγού ή πυρήνα μπορεί να σταματήσει τον υπολογιστή και να χαθούν δεδομένα, και η υποστήριξη του ζεύγους καρτών σας δεν είναι εγγυημένη.
+	Setup guide of the VRAMShare project ({version})	Οδηγός εγκατάστασης του έργου VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Κοινή χρήση μνήμης μεταξύ καρτών γραφικών (VRAMShare)
+	Apply Anyway	Εφαρμογή ούτως ή άλλως
+	Correct clock drift (changes clip speed)	Διόρθωση απόκλισης ρολογιού (αλλάζει την ταχύτητα του κλιπ)
+	{name}: offset {seconds} s, reliable match	{name}: μετατόπιση {seconds} s, αξιόπιστη αντιστοίχιση
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: μετατόπιση {seconds} s, αναξιόπιστη αντιστοίχιση. Ελέγξτε την ή χρησιμοποιήστε δείκτες ή σημεία In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
+	Analyzing audio…	Ανάλυση ήχου…
+	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
+	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
+	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Το υποκλίπ εισάγεται ολόκληρο. Ανοίξτε το κύριο κλιπ για να επιλέξετε λέξεις.
+	Transcribe clip	Μεταγραφή κλιπ
+	Open a clip in the Source monitor to see its transcript.	Ανοίξτε ένα κλιπ στην οθόνη πηγής για να δείτε τη μεταγραφή του.
+	Copy Keyframes	Αντιγραφή καρέ-κλειδιών
+	Paste Keyframes	Επικόλληση καρέ-κλειδιών
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped} (υπάρχουν ήδη), απορρίφθηκαν: {failed}
+	Changed by hand	Άλλαξε με το χέρι
+	Back to Template Value	Επαναφορά στην τιμή του προτύπου
+	Changed by hand: {count}	Άλλαξαν με το χέρι: {count}
+	Update From Template	Ενημέρωση από το πρότυπο
+	Hand-changed values kept: {count}	Τιμές με χειροκίνητη αλλαγή που διατηρήθηκαν: {count}
+	Reset to Template Value	Επαναφορά στην τιμή του προτύπου
+	Apply New Version	Εφαρμογή νέας έκδοσης
+	Track Plane	Παρακολούθηση επιπέδου
+	Track plane backward and apply	Παρακολούθηση επιπέδου προς τα πίσω και εφαρμογή
+	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
+	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
+	Plane applied	Το επίπεδο εφαρμόστηκε
+	External source: {summary}	Εξωτερική πηγή: {summary}
+	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
+	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Λέξη προς λέξη
+	Pop	Αναδυόμενο
+	No reveal	Χωρίς αποκάλυψη
+	Yellow badge	Κίτρινη ετικέτα
+	White bubble	Λευκό συννεφάκι
+	Outlined text	Κείμενο με περίγραμμα
+	In the center	Στο κέντρο
+	Near the top	Κοντά στην κορυφή
+	Near the bottom	Κοντά στο κάτω μέρος
+	Reveals and Stickers	Αποκαλύψεις και αυτοκόλλητα
+	Start on the beat	Έναρξη στον ρυθμό
+	Reveal Texts	Αποκάλυψη κειμένων
+	Sticker text, e.g. NEW!	Κείμενο αυτοκόλλητου, π.χ. ΝΕΟ!
+	Add Sticker	Προσθήκη αυτοκόλλητου
+	{count} texts revealed	Αποκαλύφθηκαν {count} κείμενα
+	Quick Clip Reveal	Αποκάλυψη γρήγορου κλιπ
+	Quick Clip Sticker	Αυτοκόλλητο γρήγορου κλιπ
+	Render previews automatically when idle	Αυτόματη απόδοση προεπισκοπήσεων σε αδράνεια
+	Idle time before automatic rendering	Χρόνος αδράνειας πριν από την αυτόματη απόδοση
+	Disk limit for automatic previews	Όριο δίσκου για αυτόματες προεπισκοπήσεις
+	live data	ζωντανά δεδομένα
+	Data Source…	Πηγή δεδομένων…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Συμπλήρωση των ιδιοτήτων του επιλεγμένου γραφικού cue από αρχείο CSV ή JSON
+	Data row	Γραμμή δεδομένων
+	Data files (*.csv *.json)	Αρχεία δεδομένων (*.csv *.json)
+	Data Source	Πηγή δεδομένων
+	A change of the file also changes the picture on air	Η αλλαγή του αρχείου αλλάζει και την εικόνα στον αέρα
+	Data file	Αρχείο δεδομένων
+	Only a graphic made from a template can take data.	Μόνο γραφικό που φτιάχτηκε από πρότυπο μπορεί να δεχτεί δεδομένα.
+	Bind Graphic Data	Σύνδεση δεδομένων με γραφικό
+	Read Graphic Data	Ανάγνωση δεδομένων γραφικού
+	Review Notes	Σημειώσεις ελέγχου
+	Add Review Note	Προσθήκη σημείωσης ελέγχου
+	List Review Notes	Λίστα σημειώσεων ελέγχου
+	Remove Review Note	Αφαίρεση σημείωσης ελέγχου
+	Write a note for this range…	Γράψτε μια σημείωση για αυτό το διάστημα…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Δεν υπάρχουν σημειώσεις ελέγχου. Μια σημείωση αφορά το διάστημα εισόδου/εξόδου ή το καρέ στην κεφαλή αναπαραγωγής.
+	Review notes are not saved with the project.	Οι σημειώσεις ελέγχου δεν αποθηκεύονται με το έργο.
+	{note} (changed since the note was made)	{note} (άλλαξε μετά τη δημιουργία της σημείωσης)

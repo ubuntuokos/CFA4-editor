@@ -48,8 +48,21 @@ def scan_deb(path: Path) -> list[str]:
     return scan_names([line.split()[-1] for line in out.splitlines() if line.strip()], str(path))
 
 
+# the flag column of an `ffmpeg -codecs` line: D = a decoder, E = an encoder (".." is a bare descriptor)
+FFMPEG_FLAGS_RE = re.compile(r"^\s*([D.])([E.])[V.A.S.D.T.][I.][L.][S.]\s")
+
+
 def scan_codecs(text: str, origin: str) -> list[str]:
-    return [f"{origin}: {line.strip()}" for line in text.splitlines() if NAME_RE.search(line)]
+    findings = []
+    for line in text.splitlines():
+        if not NAME_RE.search(line):
+            continue
+        flags = FFMPEG_FLAGS_RE.match(line)
+        # FFmpeg 8 lists a JPEG XS descriptor ("..VILS jpegxs") with neither a decoder nor an encoder: nothing to ship
+        if flags and flags.group(1) == "." and flags.group(2) == ".":
+            continue
+        findings.append(f"{origin}: {line.strip()}")
+    return findings
 
 
 def scan_repo(root: Path) -> list[str]:

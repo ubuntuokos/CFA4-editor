@@ -698,6 +698,23 @@
 	Audio	Audio
 	Merge Clips	Gabungkan Klip
 	Create Multi-Camera Source Sequence	Buat Sekuens Sumber Multi-Kamera
+	Artistic	Artistik
+	Undistort	Hilangkan distorsi
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangensial P1
+	Tangential P2	Tangensial P2
+	Focal Length (px, 0 = frame width)	Panjang fokus (px, 0 = lebar bingkai)
+	Principal Point	Titik utama
+	Shadow/Reflection Catcher	Penangkap Bayangan/Pantulan
+	Unshadowed Brightness (0 = brightest surface)	Kecerahan tanpa bayangan (0 = permukaan paling terang)
+	Shadow Threshold	Ambang bayangan
+	Shadow Density	Kepadatan bayangan
+	Reflectivity	Reflektivitas
+	Add Reflection To Plate	Tambahkan pantulan ke plat
+	Reflection	Pantulan
 	Synchronize Clips	Sinkronkan Klip
 	Clip Name:	Nama Klip:
 	Sequence Name:	Nama Sekuens:
@@ -2806,6 +2823,7 @@
 	Placement:	Penempatan:
 	Sequentially	Berurutan
 	At Unnumbered Markers	Di Penanda Tanpa Nomor
+	At Beat Markers	Di Penanda Ketukan
 	Method:	Metode:
 	Insert Edit	Edit Sisip
 	Overwrite Edit	Edit Timpa
@@ -4820,6 +4838,7 @@
 	Filter messages	Saring pesan
 	Idle	Diam
 	Kernel dropped: {count}	Dibuang kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Umpan balik keluar: {sent} terkirim, {dropped} dibuang, {offline} tanpa perangkat, {errors} kesalahan, {unsupported} tidak didukung
 	Learn Assignments…	Pelajari penetapan…
 	Load profile	Muat profil
 	MIDI Monitor…	Monitor MIDI…
@@ -6426,4 +6445,328 @@
 	Export LUT	Ekspor LUT
 	Export this LUT as a CLF, cube or 3DL file	Ekspor LUT ini sebagai berkas CLF, cube, atau 3DL
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Derau merah muda terbatas pita menurut SMPTE ST 2095-1, sekitar −21,5 dBFS RMS, ditulis sebagai berkas WAV 24-bit.
+	Spectrogram	Spektrogram
+	No audio to show	Tidak ada audio untuk ditampilkan
+	Sequence mix	Campuran sekuens
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	Kecerdasan buatan
+	Kind	Jenis
+	Object	Objek
+	Pause	Jeda
+	Resume	Lanjutkan
+	Skill	Keahlian
+	Step	Langkah
+	Apply this edit plan?	Terapkan rencana suntingan ini?
+	Plan token	Token rencana
+	Base revision	Revisi dasar
+	Changes	Perubahan
+	No changes	Tidak ada perubahan
+	The project changed; this plan was not applied.	Proyek berubah; rencana ini tidak diterapkan.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Tambah lampu 3D
+	Add 3D Scene Node	Tambah node adegan 3D
+	Add Virtual Camera	Tambah kamera virtual
+	Scene3d	Adegan 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Kredit
+	Credits Editor	Penyunting kredit
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Buka berkas atau templat kredit CFA4 di ruang kerja Kredit pada editor Qt CFA4
+	CFA4 credits file	Berkas kredit CFA4
+	CFA4 credits template	Templat kredit CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic memerlukan bahasa paket: tanpanya suara akan ditandai sebagai bahasa Inggris (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Wajib (tag RFC 5646, mis. id-ID)
+	As the sound (RFC 5646 tag, e.g. en-US)	Sama dengan suara (tag RFC 5646, mis. id-ID)
+	Sound language	Bahasa suara
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Pilih bahasa suara: tanpanya DCP-o-matic akan menandai suara sebagai bahasa Inggris (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut dibatalkan; tidak ada yang ditulis.
+	The engine did not start the Smart Cut.	Mesin tidak memulai Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Status DCP-o-matic
+	Make DCP with DCP-o-matic…	Buat DCP dengan DCP-o-matic…
+	Make KDM with DCP-o-matic…	Buat KDM dengan DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic hanya tersedia dalam paket .deb CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Perangkat terhubung
+	What to do	Yang harus dilakukan
+	Device access	Akses perangkat
+	Deck access (udev rule)	Akses deck (aturan udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Perangkat yang sedang dibaca CFA4. Perangkat yang tidak berfungsi menampilkan apa yang terjadi dan apa yang harus dilakukan.
+	The device list could not be read: {error}	Daftar perangkat tidak dapat dibaca: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Aturan udev yang memungkinkan deck AJAZZ / MiraBox dibuka tanpa root. Paket .deb sudah memasangnya; untuk AppImage atau tarball, pasang di sini. Plan… menampilkan berkas yang tepat.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Aturan tidak dapat dipasang dari build ini. Salin 71-cfa4-deck-adapters.rules dari arsip CFA4 (packaging/linux) ke /etc/udev/rules.d/ di host, muat ulang udev, lalu colokkan kembali perangkat.
+	{pct} %  Paused	{pct} %  Dijeda
+	Batch Shots from Markers…	Ekspor adegan massal dari penanda…
+	CLF profile…	Profil CLF…
+	Check CLF profile	Periksa profil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Periksa berkas CLF terhadap profil siaran SMPTE ST 2136-10
+	Broadcast profile	Profil siaran
+	The profile the file declares	Profil yang dinyatakan berkas
+	{path}: conforms to {profile}	{path}: sesuai dengan {profile}
+	{path}: does not conform to {profile}	{path}: tidak sesuai dengan {profile}
+	{path}: names no broadcast profile and does not conform	{path}: tidak menyebut profil siaran dan tidak sesuai
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Sulih Suara Cepat
+	Lower the original voice	Kecilkan suara asli
+	Mute the original voice	Bisukan suara asli
+	Keep the original voice	Pertahankan suara asli
+	The transcript's language	Bahasa transkrip
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Terjemahan memerlukan model terjemahan; tidak ada yang terpasang, jadi sulih suara tetap dalam bahasa transkrip
+	Dubbing…	Menyulih suara…
+	Dubbed: {count} sentences ({language})	Disulih: {count} kalimat ({language})
+	{count} sentences dubbed	{count} kalimat disulih
+	{count} too long: shorten them with Fit to Clip	{count} terlalu panjang: persingkat dengan Sesuaikan dengan klip
+	Transcribe the clip first: Captions ▸ Make Captions	Transkripsikan klip terlebih dahulu: Takarir ▸ Buat takarir
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paket memiliki satu peta aset yang terbaca (ASSETMAP.xml atau ASSETMAP)
+	The asset map is well-formed and complete	Peta aset berbentuk benar dan lengkap
+	Asset map ids are unique	ID pada peta aset unik
+	Every chunk path is relative and stays inside the package	Setiap jalur chunk bersifat relatif dan tetap di dalam paket
+	Every chunk file exists and is a regular file	Setiap berkas chunk ada dan merupakan berkas biasa
+	The asset map declares at least one packing list	Peta aset mendeklarasikan setidaknya satu daftar kemasan
+	Every packing list and composition playlist in the package folder is in the asset map	Setiap daftar kemasan dan daftar putar komposisi di folder paket ada di peta aset
+	Every packing list is well-formed and complete	Setiap daftar kemasan berbentuk benar dan lengkap
+	Every packing list asset is in the asset map	Setiap aset dalam daftar kemasan ada di peta aset
+	Every file has the size its packing list declares	Setiap berkas berukuran sesuai yang dinyatakan daftar kemasannya
+	Every file has the SHA-1 its packing list declares	Setiap berkas memiliki SHA-1 sesuai yang dinyatakan daftar kemasannya
+	Every composition playlist is well-formed and complete	Setiap daftar putar komposisi berbentuk benar dan lengkap
+	Every composition playlist is in a packing list	Setiap daftar putar komposisi ada di daftar kemasan
+	Every reel asset is in a packing list (or the package is a VF)	Setiap aset gulungan ada di daftar kemasan (atau paket adalah VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration muat dalam IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Aset sebuah gulungan memiliki durasi dan laju penyuntingan yang sama
+	Every document is of the profile's standard (SMPTE or Interop)	Setiap dokumen sesuai standar profil (SMPTE atau Interop)
+	Track files are valid MXF of the declared kind	Berkas trek adalah MXF valid dengan jenis yang dinyatakan
+	Picture codestreams follow the DCI JPEG 2000 profiles	Aliran kode gambar mengikuti profil DCI JPEG 2000
+	Picture size, aspect ratio and frame rate are of a cinema format	Ukuran gambar, rasio aspek, dan laju bingkai sesuai format bioskop
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Berkas trek suara adalah PCM 24-bit 48/96 kHz dengan tata letak kanal yang valid
+	Loudness and peaks are measured and within the profile	Kenyaringan dan puncak telah diukur dan berada dalam profil
+	Immersive audio track files are valid IAB	Berkas trek audio imersif adalah IAB yang valid
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Berkas trek data tambahan (ST 429-14) adalah MXF dengan laju dan panjang aset gulungan; jenis data yang tidak dikenal dilaporkan, bukan digagalkan
+	Subtitle and caption documents and their fonts are valid	Dokumen subtitel dan teks keterangan beserta fontnya valid
+	The content title follows the ISDCF naming convention	Judul konten mengikuti konvensi penamaan ISDCF
+	Signatures of CPL and PKL verify	Tanda tangan CPL dan PKL terverifikasi
+	The signer certificate chain is valid	Rantai sertifikat penanda tangan valid
+	Composition markers are present and in range	Penanda komposisi ada dan dalam rentang
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Ukuran gambar, laju bingkai, dan 2D/3D termasuk salah satu format pada Tabel 1 RDD 52 (tanpa kontainer Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Setiap bingkai gambar memiliki penanda TLM (RDD 52, bagian 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Berkas trek suara disampel pada 48 kHz (RDD 52, bagian 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Komposisi mengikuti RDD 52 bagian 8.1 sampai 8.5 dan 8.7 (anotasi, titik masuk teks berwaktu, hash, penanda, tanda tangan)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Daftar kemasan mengikuti RDD 52 bagian 9 (anotasi, tanda tangan)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jika ada berkas trek komposisi yang dienkripsi, semuanya dienkripsi (RDD 52, bagian 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Komposisi memiliki CompositionMetadataAsset (RDD 52, bagian 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Berkas trek terenkripsi membawa kode integritas HMAC-SHA1 (RDD 52, bagian 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Komposisi tidak memiliki MainCaption atau ClosedSubtitle; trek subtitel dan teks keterangan sama di setiap gulungan (RDD 52, bagian 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Teks berwaktu mengikuti RDD 52 bagian 7.2 dan 10.4 dan, untuk teks keterangan, ISDCF Doc 9 (bahasa, waktu mulai, panjang tampil, tanpa gambar, pemudaran, atau tumpang tindih)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Berkas trek suara memiliki Channel Configuration 4, label MCA tanpa grup dari grup medan suara, tanpa label pada kanal 9, 10, dan 16, dan tata letak yang sama di setiap gulungan (RDD 52, bagian 10.3)
+	Reference engine messages outside the catalogue rules	Pesan mesin referensi di luar aturan katalog
+	Quick Scan	Pemindaian cepat
+	Full Integrity	Integritas penuh
+	SMPTE Cinema	Bioskop SMPTE
+	Interop Cinema	Bioskop Interop
+	Subtitle & Accessibility	Subtitel dan aksesibilitas
+	Audio Quality	Kualitas audio
+	Delivery Preflight	Pemeriksaan sebelum pengiriman
+	The details of a finding are shown in English.	Rincian sebuah temuan ditampilkan dalam bahasa Inggris.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Setiap nilai Language adalah tag bahasa yang berbentuk benar (RFC 5646)
+	Rolling Shutter Repair	Perbaikan rolling shutter
+	Light Wrap	Pembungkus cahaya
+	Wrap Width	Lebar pembungkus
+	Wrap Intensity	Intensitas pembungkus
+	Encrypt for players (CENC)	Enkripsi untuk pemutar (CENC)
+	Key file (created if missing)	Berkas kunci (dibuat jika belum ada)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Siapa pun yang memiliki berkas kunci dapat memutar video; simpan dengan aman. Tanpa server lisensi, tanpa DRM.
+	Choose a key file.	Pilih berkas kunci.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Katalog riset driver
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Daftar riset, bukan daftar dukungan. CFA4 tidak memasang driver apa pun: pertahankan driver yang sudah digunakan sistem Anda.
+	The driver catalog could not be read.	Katalog driver tidak dapat dibaca.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset menyebut DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 dan memberi MainSoundConfiguration yang valid (RDD 52 bagian 8.6, ST 429-16)
+	Cloner…	Pengkloning…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIP
+	GENERATING	MEMBUAT
+	ERROR	GALAT
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset memberi area gambar tersimpan dan aktif dari berkas trek gambar serta tepat satu elemen MCASubDescriptors (RDD 52 bagian 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varian
+	Hook	Kait
+	Call to action	Ajakan bertindak
+	Narrator	Narator
+	Add Variant	Tambah Varian
+	Remove Variant	Hapus Varian
+	Queue for export	Masukkan ke antrean ekspor
+	Make Variants	Buat Varian
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Setiap baris menjadi sekuens sendiri dari klip ini: media dipakai bersama, hanya perbedaannya yang baru
+	The quick clip's sound	Suara klip cepat
+	Same aspect	Rasio aspek sama
+	Making variants…	Membuat varian…
+	{count} variants made	{count} varian dibuat
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Isi setidaknya satu baris: kait, ajakan bertindak, narator, bahasa, atau rasio aspek
+	Quick Clip Variants	Varian Klip Cepat
+	UI Font Size	Ukuran font UI
+	Not recommended on this machine.	Tidak disarankan pada komputer ini.
+	Preparation needed.	Perlu persiapan.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Modul VRAMShare sudah dimuat, tetapi penyalinan antar kartu belum diverifikasi: jalankan uji salin dari panduan.
+	Cannot be determined: some data cannot be read.	Tidak dapat ditentukan: sebagian data tidak bisa dibaca.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Kedua kartu berada pada dua prosesor berbeda, sehingga salinan langsung bisa lebih lambat daripada lewat memori sistem. Matikan komputer, lalu pindahkan kedua kartu ke slot milik prosesor yang sama.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Kedua kartu berada di belakang chipset, tempat salinan bisa hilang tanpa pesan galat. Pasang setidaknya satu kartu di slot yang terhubung ke prosesor.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Jendela memori (BAR1) kecil, sehingga hanya buffer kecil yang bisa dibagikan. Aktifkan Above 4G Decoding dan Resizable BAR di BIOS, atau lihat panduan.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot aktif, sehingga modul yang dibangun sendiri hanya bisa dimuat jika Anda menandatanganinya dengan kunci sendiri.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU sedang menerjemahkan alamat: panduan memerlukan opsi kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Cabang driver NVIDIA ini tidak didukung (didukung: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	Modul VRAMShare belum dimuat.
+	Processor of each card	Prosesor tiap kartu
+	Slot wiring	Sambungan slot
+	Memory window (BAR1)	Jendela memori (BAR1)
+	NVIDIA driver version	Versi driver NVIDIA
+	VRAMShare module	Modul VRAMShare
+	Not readable: {items}	Tidak terbaca: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Anda tidak perlu melakukan apa pun: data berpindah antar kartu lewat memori sistem.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Belum ada fitur CFA4 yang memakai VRAMShare. Memasangnya hanya membantu program Anda sendiri (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jika kartu Anda mendukung CUDA P2P (periksa dengan nvidia-smi topo -p2p r), gunakan itu sebagai ganti VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Peringatan: VRAMShare bersifat eksperimental. Ia mengganti modul kernel NVIDIA dengan hasil bangun ulang. Sesi grafis berhenti selama penggantian, kesalahan driver atau kernel dapat menghentikan komputer dan menghilangkan data, dan dukungan untuk pasangan kartu Anda tidak dijamin.
+	Setup guide of the VRAMShare project ({version})	Panduan pemasangan proyek VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Berbagi memori antar kartu grafis (VRAMShare)
+	Apply Anyway	Tetap terapkan
+	Correct clock drift (changes clip speed)	Koreksi pergeseran jam (mengubah kecepatan klip)
+	{name}: offset {seconds} s, reliable match	{name}: selisih {seconds} d, kecocokan andal
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: selisih {seconds} d, kecocokan tidak andal. Periksa, atau gunakan penanda atau titik In.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
+	Analyzing audio…	Menganalisis audio…
+	Insert the selected words at the playhead	Sisipkan kata terpilih di playhead
+	Overwrite with the selected words at the playhead	Timpa dengan kata terpilih di playhead
+	Show Source Transcript (Shift+Z)	Tampilkan transkrip sumber (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Subklip disisipkan utuh. Buka klip induknya untuk memilih kata.
+	Transcribe clip	Transkripsikan klip
+	Open a clip in the Source monitor to see its transcript.	Buka klip di monitor sumber untuk melihat transkripnya.
+	Copy Keyframes	Salin Bingkai Kunci
+	Paste Keyframes	Tempel Bingkai Kunci
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Diimpor: {imported}, dilewati: {skipped} (sudah ada), ditolak: {failed}
+	Changed by hand	Diubah manual
+	Back to Template Value	Kembali ke nilai templat
+	Changed by hand: {count}	Diubah manual: {count}
+	Update From Template	Perbarui dari templat
+	Hand-changed values kept: {count}	Nilai yang diubah manual dan dipertahankan: {count}
+	Reset to Template Value	Atur ulang ke nilai templat
+	Apply New Version	Terapkan versi baru
+	Track Plane	Lacak Bidang
+	Track plane backward and apply	Lacak bidang mundur dan terapkan
+	Track plane forward and apply	Lacak bidang maju dan terapkan
+	Tracking {done}/{total}	Melacak {done}/{total}
+	Plane applied	Bidang diterapkan
+	External source: {summary}	Sumber eksternal: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisi {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisi {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Kata demi kata
+	Pop	Muncul
+	No reveal	Tanpa pengungkapan
+	Yellow badge	Lencana kuning
+	White bubble	Gelembung putih
+	Outlined text	Teks bergaris tepi
+	In the center	Di tengah
+	Near the top	Dekat atas
+	Near the bottom	Dekat bawah
+	Reveals and Stickers	Pengungkapan dan Stiker
+	Start on the beat	Mulai pada ketukan
+	Reveal Texts	Ungkap Teks
+	Sticker text, e.g. NEW!	Teks stiker, mis. BARU!
+	Add Sticker	Tambah Stiker
+	{count} texts revealed	{count} teks diungkap
+	Quick Clip Reveal	Pengungkapan Klip Cepat
+	Quick Clip Sticker	Stiker Klip Cepat
+	Render previews automatically when idle	Render pratinjau otomatis saat menganggur
+	Idle time before automatic rendering	Waktu menganggur sebelum render otomatis
+	Disk limit for automatic previews	Batas disk untuk pratinjau otomatis
+	live data	data langsung
+	Data Source…	Sumber data…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Isi properti cue grafis terpilih dari berkas CSV atau JSON
+	Data row	Baris data
+	Data files (*.csv *.json)	Berkas data (*.csv *.json)
+	Data Source	Sumber data
+	A change of the file also changes the picture on air	Perubahan berkas juga mengubah gambar yang sedang tayang
+	Data file	Berkas data
+	Only a graphic made from a template can take data.	Hanya grafis yang dibuat dari templat yang dapat menerima data.
+	Bind Graphic Data	Tautkan data grafis
+	Read Graphic Data	Baca data grafis
+	Review Notes	Catatan Peninjauan
+	Add Review Note	Tambah Catatan Peninjauan
+	List Review Notes	Daftar Catatan Peninjauan
+	Remove Review Note	Hapus Catatan Peninjauan
+	Write a note for this range…	Tulis catatan untuk rentang ini…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Belum ada catatan peninjauan. Catatan berlaku untuk rentang In/Out, atau untuk frame pada playhead.
+	Review notes are not saved with the project.	Catatan peninjauan tidak disimpan bersama proyek.
+	{note} (changed since the note was made)	{note} (berubah sejak catatan dibuat)

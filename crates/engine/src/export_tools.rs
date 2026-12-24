@@ -805,6 +805,9 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     let provider = s.media.full_res_provider(project.clone(), s.services.clone()).recording();
     let (prog, res) = (job.progress.clone(), job.result.clone());
     let offline = s.export_offline.entry(id).or_default().clone();
+    if cfa4_export::stepped(format) {
+        s.export_pausable.insert(id);
+    }
     if cfg!(target_arch = "wasm32") && !wait && cfa4_export::stepped(format) {
         // No threads: the host advances the export between UI frames (`Session::pump_jobs`).
         let mut exporter = cfa4_export::Exporter::new(project, seq, &settings, &prog).map_err(|e| EngineError::Other(e.to_string()))?;
@@ -1000,6 +1003,12 @@ fn scheduled_start_json(s: &Session) -> Value {
 }
 
 impl ExportQueue {
+    /// An item read back from disk; later additions number after it.
+    pub(crate) fn restore(&mut self, item: QueueItem) {
+        self.next_id = self.next_id.max(item.id);
+        self.items.push(item);
+    }
+
     pub fn is_active(&self) -> bool {
         self.items.iter().any(|i| i.status == QueueStatus::Encoding) || (self.running && self.items.iter().any(|i| i.status == QueueStatus::Ready))
     }
@@ -1011,6 +1020,11 @@ pub(crate) fn job_json(s: &Session, j: &crate::Job) -> Value {
     let mut v = j.to_json();
     if s.export_offline.contains_key(&j.id) {
         v["offlineMedia"] = offline_media_json(s, j.id);
+    }
+    // the Qt6 job rows: `pausable` shows the pause button, `paused` its state (`render.pause`)
+    if s.export_pausable.contains(&j.id) {
+        v["pausable"] = json!(true);
+        v["paused"] = json!(crate::render_job::state_of(j) == cfa4_tasks::RenderState::Paused);
     }
     v
 }
@@ -1080,6 +1094,11 @@ fn import_output(s: &mut Session, id: u64) {
 /// Advance the queue: settle finished encodes, start the next ready item. `wait` encodes all of
 /// them now (blocking).
 pub fn pump_queue(s: &mut Session, wait: bool) {
+    advance_queue(s, wait);
+    crate::export_queue_store::save(s);
+}
+
+fn advance_queue(s: &mut Session, wait: bool) {
     check_scheduled_start(s);
     loop {
         // settle
@@ -1190,6 +1209,7 @@ pub fn pump_queue(s: &mut Session, wait: bool) {
                 x.status = QueueStatus::Encoding;
                 x.job = Some(job);
                 x.error = None;
+                crate::export_queue_store::save(s);
             }
             Err(e) => {
                 let x = &mut s.export_queue.items[i];

@@ -27,6 +27,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from ..i18n import fmt, tr
 from .device_page import DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
+from ..design import content_panels as CP
 
 MEMORY_PAGE = "memory"
 # acts nowhere in CFA4 (D7): left in the schema for egui, not shown in the Qt GUI
@@ -177,7 +178,7 @@ class MemoryPages:
         warnings = self.warnings()
         if warnings:
             w = label(box, "\n".join(warnings), "settings.memory.warning")
-            w.setStyleSheet("color: #d08a2e;")
+            w.setStyleSheet(f"color: {CP.WARN_AMBER_MEMORY};")
             col.addWidget(w)
         status = tr("Could not be read") if self.error else (fmt("{total} RAM", total=size(self.report.total))
                                                               if self.report is not None and self.report.total is not None else "")

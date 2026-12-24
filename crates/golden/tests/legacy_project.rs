@@ -40,6 +40,7 @@ fn add_media(p: &mut Project, g: Generator) -> cfa4_project::ItemId {
             markers: vec![],
             offline: false,
             proxy: None,
+            proxy_source: None,
             identity: None,
         }),
         None,

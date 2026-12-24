@@ -124,7 +124,8 @@ fn child_media_host() {
     assert!(!readable(&t.p("media/other.mov")), "only the opened file");
     assert!(!readable(&t.p("home/.ssh/id_ed25519")), "~/.ssh is out of reach");
     assert!(!readable(&t.p("home/notes.txt")), "the home directory is out of reach");
-    assert!(fs::write(t.p("media/new.bin"), b"x").is_err(), "the media host writes nothing");
+    let denied = fs::write(t.p("media/new.bin"), b"x").expect_err("the media host writes nothing");
+    assert_eq!(denied.kind(), std::io::ErrorKind::PermissionDenied, "profile violation is EPERM/EACCES: {denied}");
     assert!(!can_exec(), "no program start");
     assert!(!can_inet_socket(), "no network");
     assert!(readable(Path::new("/etc/hostname")) || !Path::new("/etc/hostname").exists(), "system files stay readable");

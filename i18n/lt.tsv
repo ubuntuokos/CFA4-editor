@@ -698,6 +698,23 @@
 	Rec. 601	Rec. 601
 	Rec. 709	Rec. 709
 	Scope settings	Skalių nustatymai
+	Artistic	Meninis
+	Undistort	Pašalinti iškraipymą
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radialusis K1
+	Radial K2	Radialusis K2
+	Radial K3	Radialusis K3
+	Tangential P1	Tangentinis P1
+	Tangential P2	Tangentinis P2
+	Focal Length (px, 0 = frame width)	Židinio nuotolis (px, 0 = kadro plotis)
+	Principal Point	Pagrindinis taškas
+	Shadow/Reflection Catcher	Šešėlių ir atspindžių gaudyklė
+	Unshadowed Brightness (0 = brightest surface)	Ryškumas be šešėlio (0 = ryškiausias paviršius)
+	Shadow Threshold	Šešėlio slenkstis
+	Shadow Density	Šešėlio tankis
+	Reflectivity	Atspindėjimo geba
+	Add Reflection To Plate	Pridėti atspindį prie kadro
+	Reflection	Atspindys
 	Signal Scale	Signalo skalė
 	Vectorscope (YUV)	Vektorskopas (YUV)
 	Vectorscope + Waveform YC	Vektorskopas + bangos forma YC
@@ -1817,6 +1834,7 @@
 	Apply Default Video Transition	Taikyti numatytąjį vaizdo perėjimą
 	Apply a cut at each detected cut point	Karpyti ties kiekvienu aptiktu karpymo tašku
 	At Unnumbered Markers	Ties nenumeruotomis žymėmis
+	At Beat Markers	Ties ritmo žymėmis
 	Audio Only	Tik garsas
 	Audio Previews:	Garso peržiūros:
 	Audio analysis:	Garso analizė:
@@ -4813,6 +4831,7 @@ export.summary	Low	žema
 	Filter messages	Filtruoti pranešimus
 	Idle	Laukia
 	Kernel dropped: {count}	Branduolys atmetė: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Siunčiamas grįžtamasis ryšys: {sent} išsiųsta, {dropped} atmesta, {offline} be įrenginio, {errors} klaidų, {unsupported} nepalaikoma
 	Learn Assignments…	Mokytis priskyrimų…
 	Load profile	Įkelti profilį
 	MIDI Monitor…	MIDI monitorius…
@@ -6421,4 +6440,328 @@ export.summary	Low	žema
 	Export LUT	Eksportuoti LUT
 	Export this LUT as a CLF, cube or 3DL file	Eksportuoti šį LUT kaip CLF, cube arba 3DL failą
 	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Juostos ribojamas rožinis triukšmas pagal SMPTE ST 2095-1, apie −21,5 dBFS RMS, įrašytas kaip 24 bitų WAV failas.
+	Spectrogram	Spektrograma
+	No audio to show	Nėra rodytino garso
+	Sequence mix	Sekos miksas
+	Create project	Create project
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Approve project
+	Cancel execution	Cancel execution
+	Kill Switch	Kill Switch
+	No creative project yet.	No creative project yet.
+	Project id	Project id
+	Project id and title are required.	Project id and title are required.
+	Waiting for approval	Waiting for approval
+	Waiting for approval: {ids}	Waiting for approval: {ids}
+	Active step: {id}	Active step: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
+	Manual	Manual
+	Hybrid	Hybrid
+	Proposal	Proposal
+	No canvas yet.	No canvas yet.
+	New payload	New payload
+	Preview impact	Preview impact
+	Apply to selected object	Apply to selected object
+	Restore version	Restore version
+	Impact preview	Impact preview
+	Impact: {n} objects	Impact: {n} objects
+	{n} canvas objects	{n} canvas objects
+	No skills yet.	No skills yet.
+	Skill id	Skill id
+	Skill name	Skill name
+	Import skill	Import skill
+	Review selected	Review selected
+	Make available	Make available
+	Skill id and name are required.	Skill id and name are required.
+	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
+	Model recommendation	Model recommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
+	Create Creative Project	Create Creative Project
+	List Creative Projects	List Creative Projects
+	Load Creative Project	Load Creative Project
+	Creative Project State	Creative Project State
+	Change Creative Project State	Change Creative Project State
+	Approve Creative Project	Approve Creative Project
+	Creative Project Snapshot	Creative Project Snapshot
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Creative Workflow State
+	Start Creative Execution	Start Creative Execution
+	Pause Creative Execution	Pause Creative Execution
+	Resume Creative Execution	Resume Creative Execution
+	Cancel Creative Execution	Cancel Creative Execution
+	Start Creative Step	Start Creative Step
+	Complete Creative Step	Complete Creative Step
+	Creative Kill Switch	Creative Kill Switch
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	List Creative Proposals
+	Approve Creative Proposal	Approve Creative Proposal
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Review Creative Skill
+	Make Creative Skill Available	Make Creative Skill Available
+	Run Creative Skill	Run Creative Skill
+	List Creative Skills	List Creative Skills
+	Creative Canvas State	Creative Canvas State
+	Insert Canvas Object	Insert Canvas Object
+	Link Canvas Objects	Link Canvas Objects
+	Preview Canvas Impact	Preview Canvas Impact
+	Apply Canvas Change	Apply Canvas Change
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Undo Canvas Change
+	Restore Canvas Version	Restore Canvas Version
+	Recommend Creative Model	Recommend Creative Model
+	Download Creative Model	Download Creative Model
+	Accept Creative Model License	Accept Creative Model License
+	AI	DI
+	Kind	Rūšis
+	Object	Objektas
+	Pause	Pristabdyti
+	Resume	Tęsti
+	Skill	Įgūdis
+	Step	Žingsnis
+	Apply this edit plan?	Taikyti šį montažo planą?
+	Plan token	Plano prieigos raktas
+	Base revision	Bazinė revizija
+	Changes	Pakeitimai
+	No changes	Pakeitimų nėra
+	The project changed; this plan was not applied.	Projektas pasikeitė; šis planas nebuvo pritaikytas.
 	H.266 (VVC)	H.266 (VVC)
+	Add 3D Light	Pridėti 3D šviesą
+	Add 3D Scene Node	Pridėti 3D scenos mazgą
+	Add Virtual Camera	Pridėti virtualią kamerą
+	Scene3d	3D scena
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Titrai
+	Credits Editor	Titrų rengyklė
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Atverti CFA4 titrų failą arba šabloną CFA4 Qt rengyklės darbo srityje „Titrai“
+	CFA4 credits file	CFA4 titrų failas
+	CFA4 credits template	CFA4 titrų šablonas
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic reikia paketo kalbos: be jos garsas būtų pažymėtas kaip angliškas (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Privaloma (RFC 5646 žymė, pvz., lt-LT)
+	As the sound (RFC 5646 tag, e.g. en-US)	Kaip garso (RFC 5646 žymė, pvz., lt-LT)
+	Sound language	Garso kalba
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Pasirinkite garso kalbą: be jos DCP-o-matic pažymėtų garsą kaip anglišką (en-US).
+	Smart Cut cancelled; nothing was written.	Išmanusis karpymas atšauktas; nieko neįrašyta.
+	The engine did not start the Smart Cut.	Variklis nepradėjo išmaniojo karpymo.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic būsena
+	Make DCP with DCP-o-matic…	Sukurti DCP su DCP-o-matic…
+	Make KDM with DCP-o-matic…	Sukurti KDM su DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic yra tik CFA4 .deb pakete.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Prijungti įrenginiai
+	What to do	Ką daryti
+	Device access	Prieiga prie įrenginių
+	Deck access (udev rule)	Prieiga prie deck įrenginių (udev taisyklė)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Įrenginiai, kuriuos CFA4 dabar skaito. Neveikiantis įrenginys parodo, kas atsitiko ir ką daryti.
+	The device list could not be read: {error}	Nepavyko nuskaityti įrenginių sąrašo: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	udev taisyklė, leidžianti atidaryti AJAZZ / MiraBox deck įrenginius be root. .deb paketas ją jau įdiegia; AppImage ar tarball atveju įdiekite čia. Plan… parodo tikslų failą.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Taisyklės negalima įdiegti iš šio leidimo. Nukopijuokite 71-cfa4-deck-adapters.rules iš CFA4 archyvo (packaging/linux) į /etc/udev/rules.d/ pagrindiniame kompiuteryje, iš naujo įkelkite udev ir vėl prijunkite įrenginį.
+	{pct} %  Paused	{pct} %  Pristabdyta
+	Batch Shots from Markers…	Kadrų paketinis eksportas iš žymeklių…
+	CLF profile…	CLF profilis…
+	Check CLF profile	Tikrinti CLF profilį
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Patikrinti CLF failą pagal SMPTE ST 2136-10 transliavimo profilius
+	Broadcast profile	Transliavimo profilis
+	The profile the file declares	Faile deklaruotas profilis
+	{path}: conforms to {profile}	{path}: atitinka {profile}
+	{path}: does not conform to {profile}	{path}: neatitinka {profile}
+	{path}: names no broadcast profile and does not conform	{path}: nenurodo transliavimo profilio ir neatitinka
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Greitas įgarsinimas
+	Lower the original voice	Patildyti originalų balsą
+	Mute the original voice	Išjungti originalų balsą
+	Keep the original voice	Palikti originalų balsą
+	The transcript's language	Transkripcijos kalba
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Vertimui reikia vertimo modelio; neįdiegtas nė vienas, todėl įgarsinimas lieka transkripcijos kalba
+	Dubbing…	Įgarsinama…
+	Dubbed: {count} sentences ({language})	Įgarsinta: {count} sakiniai ({language})
+	{count} sentences dubbed	Įgarsinta sakinių: {count}
+	{count} too long: shorten them with Fit to Clip	{count} per ilgi: sutrumpinkite su „Pritaikyti klipui“
+	Transcribe the clip first: Captions ▸ Make Captions	Pirmiausia transkribuokite klipą: Subtitrai ▸ Kurti subtitrus
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Pakete yra vienas skaitomas išteklių žemėlapis (ASSETMAP.xml arba ASSETMAP)
+	The asset map is well-formed and complete	Išteklių žemėlapis yra tinkamai sudarytas ir išsamus
+	Asset map ids are unique	Išteklių žemėlapio identifikatoriai yra unikalūs
+	Every chunk path is relative and stays inside the package	Kiekvienas chunk kelias yra santykinis ir lieka pakete
+	Every chunk file exists and is a regular file	Kiekvienas chunk failas egzistuoja ir yra paprastas failas
+	The asset map declares at least one packing list	Išteklių žemėlapyje nurodytas bent vienas pakavimo sąrašas
+	Every packing list and composition playlist in the package folder is in the asset map	Kiekvienas paketo aplanko pakavimo sąrašas ir kompozicijos grojaraštis yra išteklių žemėlapyje
+	Every packing list is well-formed and complete	Kiekvienas pakavimo sąrašas yra tinkamai sudarytas ir išsamus
+	Every packing list asset is in the asset map	Kiekvienas pakavimo sąrašo išteklius yra išteklių žemėlapyje
+	Every file has the size its packing list declares	Kiekvieno failo dydis toks, kokį nurodo jo pakavimo sąrašas
+	Every file has the SHA-1 its packing list declares	Kiekvieno failo SHA-1 toks, kokį nurodo jo pakavimo sąrašas
+	Every composition playlist is well-formed and complete	Kiekvienas kompozicijos grojaraštis yra tinkamai sudarytas ir išsamus
+	Every composition playlist is in a packing list	Kiekvienas kompozicijos grojaraštis yra pakavimo sąraše
+	Every reel asset is in a packing list (or the package is a VF)	Kiekvienas ritės išteklius yra pakavimo sąraše (arba paketas yra VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration telpa į IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Ritės ištekliai turi tą pačią trukmę ir montažo dažnį
+	Every document is of the profile's standard (SMPTE or Interop)	Kiekvienas dokumentas atitinka profilio standartą (SMPTE arba Interop)
+	Track files are valid MXF of the declared kind	Takelių failai yra tinkami deklaruoto tipo MXF failai
+	Picture codestreams follow the DCI JPEG 2000 profiles	Vaizdo kodo srautai atitinka DCI JPEG 2000 profilius
+	Picture size, aspect ratio and frame rate are of a cinema format	Vaizdo dydis, kraštinių santykis ir kadrų dažnis atitinka kino formatą
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Garso takelių failai yra 24 bitų PCM 48/96 kHz su tinkamu kanalų išdėstymu
+	Loudness and peaks are measured and within the profile	Garsumas ir smailės išmatuoti ir telpa į profilio ribas
+	Immersive audio track files are valid IAB	Imersinio garso takelių failai yra tinkami IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Pagalbinių duomenų takelių failai (ST 429-14) yra MXF failai su ritės ištekliaus dažniu ir ilgiu; nežinomi duomenų tipai pranešami, bet neatmetami
+	Subtitle and caption documents and their fonts are valid	Subtitrų ir antraščių dokumentai bei jų šriftai yra tinkami
+	The content title follows the ISDCF naming convention	Turinio pavadinimas atitinka ISDCF pavadinimų susitarimą
+	Signatures of CPL and PKL verify	CPL ir PKL parašai tinkami
+	The signer certificate chain is valid	Pasirašiusiojo sertifikatų grandinė tinkama
+	Composition markers are present and in range	Kompozicijos žymekliai yra ir patenka į intervalą
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Vaizdo dydis, kadrų dažnis ir 2D/3D atitinka vieną iš RDD 52 1 lentelės formatų (be Full konteinerio)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Kiekvienas vaizdo kadras turi TLM žymeklį (RDD 52, 10.2 skyrius)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Garso takelių failai diskretizuoti 48 kHz dažniu (RDD 52, 10.3 skyrius)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompozicija atitinka RDD 52 8.1–8.5 ir 8.7 skyrius (anotacija, laiko tekstų įėjimo taškas, maišos, žymekliai, parašas)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Pakavimo sąrašas atitinka RDD 52 9 skyrių (anotacija, parašas)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Jei bet kuris kompozicijos takelio failas užšifruotas, užšifruoti visi (RDD 52, 10.1 skyrius)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompozicija turi CompositionMetadataAsset (RDD 52, 8.6.1 skyrius)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Užšifruoti takelių failai turi HMAC-SHA1 vientisumo kodą (RDD 52, 10.1 skyrius)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompozicijoje nėra MainCaption ar ClosedSubtitle; subtitrų ir uždarųjų antraščių takeliai kiekvienoje ritėje vienodi (RDD 52, 8.3 skyrius)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Laiko tekstas atitinka RDD 52 7.2 ir 10.4 skyrius, o uždarųjų antraščių atveju ISDCF Doc 9 (kalba, pradžios laikas, rodymo trukmės, be vaizdų, užtemimų ar sutapimų)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Garso takelių failai turi Channel Configuration 4, MCA žymes be garso lauko grupių grupės, be žymės 9, 10 ir 16 kanaluose ir tą patį išdėstymą kiekvienoje ritėje (RDD 52, 10.3 skyrius)
+	Reference engine messages outside the catalogue rules	Etaloninio variklio pranešimai už katalogo taisyklių ribų
+	Quick Scan	Greitas patikrinimas
+	Full Integrity	Visas vientisumas
+	SMPTE Cinema	SMPTE kinas
+	Interop Cinema	Interop kinas
+	Subtitle & Accessibility	Subtitrai ir prieinamumas
+	Audio Quality	Garso kokybė
+	Delivery Preflight	Patikra prieš pateikimą
+	The details of a finding are shown in English.	Radinio išsami informacija rodoma angliškai.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Kiekviena Language reikšmė yra tinkamai sudaryta kalbos žymė (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter taisymas
+	Light Wrap	Šviesos apgaubas
+	Wrap Width	Apgaubo plotis
+	Wrap Intensity	Apgaubo intensyvumas
+	Encrypt for players (CENC)	Šifruoti grotuvams (CENC)
+	Key file (created if missing)	Rakto failas (sukuriamas, jei jo nėra)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Kiekvienas, turintis rakto failą, gali paleisti vaizdo įrašą; saugokite jį. Nėra licencijų serverio, nėra DRM.
+	Choose a key file.	Pasirinkite rakto failą.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Tvarkyklių tyrimo katalogas
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Tai tyrimo sąrašas, o ne palaikomų įrenginių sąrašas. CFA4 neįdiegia jokios tvarkyklės: palikite tą, kurią jūsų sistema jau naudoja.
+	The driver catalog could not be read.	Nepavyko perskaityti tvarkyklių katalogo.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nurodo DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 ir pateikia tinkamą MainSoundConfiguration (RDD 52, 8.6 skyrius, ST 429-16)
+	Cloner…	Klonuotojas…
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPCIJA
+	GENERATING	GENERAVIMAS
+	ERROR	KLAIDA
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset pateikia vaizdo takelio failo saugomą ir aktyvią vaizdo sritį bei lygiai vieną MCASubDescriptors elementą (RDD 52, 8.6 skyrius, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantai
+	Hook	Kabliukas
+	Call to action	Raginimas veikti
+	Narrator	Pasakotojas
+	Add Variant	Pridėti variantą
+	Remove Variant	Pašalinti variantą
+	Queue for export	Įtraukti į eksporto eilę
+	Make Variants	Kurti variantus
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Kiekviena eilutė tampa atskira šio klipo seka: medija bendra, naujos tik skirtys
+	The quick clip's sound	Greitojo klipo garsas
+	Same aspect	Tas pats kraštinių santykis
+	Making variants…	Kuriami variantai…
+	{count} variants made	Sukurta variantų: {count}
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Užpildykite bent vieną eilutę: kabliuką, raginimą veikti, pasakotoją, kalbą arba kraštinių santykį
+	Quick Clip Variants	Greitojo klipo variantai
+	UI Font Size	Sąsajos šrifto dydis
+	Not recommended on this machine.	Šiame kompiuteryje nerekomenduojama.
+	Preparation needed.	Reikia pasiruošti.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare modulis įkeltas, bet kopijavimas tarp plokščių nepatikrintas: paleiskite vadovo kopijavimo testą.
+	Cannot be determined: some data cannot be read.	Nustatyti neįmanoma: kai kurių duomenų nuskaityti nepavyksta.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	Dvi plokštės prijungtos prie dviejų skirtingų procesorių, todėl tiesioginis kopijavimas gali būti lėtesnis nei per sistemos atmintį. Išjungę kompiuterį perkelkite abi plokštes į to paties procesoriaus lizdus.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Abi plokštės yra už mikroschemų rinkinio, kur kopijos gali dingti be klaidos pranešimo. Bent vieną plokštę įstatykite į tiesiogiai su procesoriumi sujungtą lizdą.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Atminties langas (BAR1) mažas, todėl galima bendrinti tik mažus buferius. BIOS įjunkite Above 4G Decoding ir Resizable BAR arba žr. vadovą.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot įjungtas, todėl vietoje sukompiliuotą modulį galima įkelti tik pasirašius jį savo raktu.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU verčia adresus: vadovui reikia branduolio parinkties iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Ši NVIDIA tvarkyklės atšaka nepalaikoma (palaikomos: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare modulis neįkeltas.
+	Processor of each card	Kiekvienos plokštės procesorius
+	Slot wiring	Lizdo jungtis
+	Memory window (BAR1)	Atminties langas (BAR1)
+	NVIDIA driver version	NVIDIA tvarkyklės versija
+	VRAMShare module	VRAMShare modulis
+	Not readable: {items}	Nepavyksta nuskaityti: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Jums nieko daryti nereikia: duomenys tarp plokščių keliauja per sistemos atmintį.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Dar nė viena CFA4 funkcija nenaudoja VRAMShare. Įdiegimas padeda tik jūsų pačių programoms (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Jei jūsų plokštės palaiko CUDA P2P (patikrinkite: nvidia-smi topo -p2p r), naudokite jį vietoj VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Įspėjimas: VRAMShare yra eksperimentinis. Jis pakeičia NVIDIA branduolio modulį perkompiliuotu. Keičiant sustabdomas grafinis seansas, tvarkyklės ar branduolio klaida gali sustabdyti kompiuterį ir sunaikinti duomenis, o jūsų plokščių poros palaikymas negarantuojamas.
+	Setup guide of the VRAMShare project ({version})	VRAMShare projekto diegimo vadovas ({version})
+	Memory sharing between graphics cards (VRAMShare)	Atminties bendrinimas tarp vaizdo plokščių (VRAMShare)
+	Apply Anyway	Vis tiek taikyti
+	Correct clock drift (changes clip speed)	Taisyti laikrodžio nuokrypį (pakeičia klipo greitį)
+	{name}: offset {seconds} s, reliable match	{name}: poslinkis {seconds} s, patikimas atitikmuo
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: poslinkis {seconds} s, nepatikimas atitikmuo. Patikrinkite arba naudokite žymes ar In taškus.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
+	Analyzing audio…	Analizuojamas garsas…
+	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
+	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
+	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Poklipis įterpiamas visas. Norėdami rinktis žodžius, atverkite pagrindinį klipą.
+	Transcribe clip	Transkribuoti klipą
+	Open a clip in the Source monitor to see its transcript.	Atverkite klipą šaltinio monitoriuje, kad matytumėte jo transkripciją.
+	Copy Keyframes	Kopijuoti pagrindinius kadrus
+	Paste Keyframes	Įklijuoti pagrindinius kadrus
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importuota: {imported}, praleista: {skipped} (jau yra), atmesta: {failed}
+	Changed by hand	Pakeista rankiniu būdu
+	Back to Template Value	Grįžti prie šablono reikšmės
+	Changed by hand: {count}	Pakeista rankiniu būdu: {count}
+	Update From Template	Atnaujinti iš šablono
+	Hand-changed values kept: {count}	Išsaugotos rankiniu būdu pakeistos reikšmės: {count}
+	Reset to Template Value	Atkurti šablono reikšmę
+	Apply New Version	Taikyti naują versiją
+	Track Plane	Sekti plokštumą
+	Track plane backward and apply	Sekti plokštumą atgal ir pritaikyti
+	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
+	Tracking {done}/{total}	Sekama {done}/{total}
+	Plane applied	Plokštuma pritaikyta
+	External source: {summary}	Išorinis šaltinis: {summary}
+	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
+	{provider}, revision {revision}	{provider}, versija {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Žodis po žodžio
+	Pop	Iššokimas
+	No reveal	Be atskleidimo
+	Yellow badge	Geltonas ženklelis
+	White bubble	Baltas debesėlis
+	Outlined text	Kontūrinis tekstas
+	In the center	Centre
+	Near the top	Arčiau viršaus
+	Near the bottom	Arčiau apačios
+	Reveals and Stickers	Atskleidimai ir lipdukai
+	Start on the beat	Pradėti ritmu
+	Reveal Texts	Atskleisti tekstus
+	Sticker text, e.g. NEW!	Lipduko tekstas, pvz., NAUJA!
+	Add Sticker	Pridėti lipduką
+	{count} texts revealed	Atskleista tekstų: {count}
+	Quick Clip Reveal	Greitojo klipo atskleidimas
+	Quick Clip Sticker	Greitojo klipo lipdukas
+	Render previews automatically when idle	Automatiškai atvaizduoti peržiūras neveikos metu
+	Idle time before automatic rendering	Neveikos laikas prieš automatinį atvaizdavimą
+	Disk limit for automatic previews	Automatinių peržiūrų disko riba
+	live data	tiesioginiai duomenys
+	Data Source…	Duomenų šaltinis…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Užpildyti pažymėtos grafikos žymos savybes iš CSV arba JSON failo
+	Data row	Duomenų eilutė
+	Data files (*.csv *.json)	Duomenų failai (*.csv *.json)
+	Data Source	Duomenų šaltinis
+	A change of the file also changes the picture on air	Failo pakeitimas pakeičia ir eteryje rodomą vaizdą
+	Data file	Duomenų failas
+	Only a graphic made from a template can take data.	Duomenis gali priimti tik iš šablono sukurta grafika.
+	Bind Graphic Data	Susieti duomenis su grafika
+	Read Graphic Data	Skaityti grafikos duomenis
+	Review Notes	Peržiūros pastabos
+	Add Review Note	Pridėti peržiūros pastabą
+	List Review Notes	Išvardyti peržiūros pastabas
+	Remove Review Note	Pašalinti peržiūros pastabą
+	Write a note for this range…	Parašykite pastabą šiam intervalui…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Peržiūros pastabų nėra. Pastaba priskiriama įėjimo ir išėjimo taškų intervalui arba kadrui ties atkūrimo galvute.
+	Review notes are not saved with the project.	Peržiūros pastabos neįrašomos su projektu.
+	{note} (changed since the note was made)	{note} (pakeista po pastabos sukūrimo)
