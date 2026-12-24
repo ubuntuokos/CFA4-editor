@@ -6641,6 +6641,7 @@
 	{count} variants made	已制作 {count} 个变体
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	请至少填写一行：开场钩子、行动号召、旁白、语言或宽高比
 	Quick Clip Variants	快速剪辑变体
+	UI Font Size	界面字体大小
 	Not recommended on this machine.	不建议在此计算机上使用。
 	Preparation needed.	需要做准备工作。
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare 模块已加载，但显卡之间的复制尚未验证：请运行指南中的复制测试。
@@ -6677,7 +6678,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	子剪辑会整段插入。要挑选文字，请打开其主剪辑。
 	Transcribe clip	转录剪辑
 	Open a clip in the Source monitor to see its transcript.	在源监视器中打开剪辑即可查看其转录文本。
-	UI Font Size	界面字体大小
 	Copy Keyframes	复制关键帧
 	Paste Keyframes	粘贴关键帧
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	已导入：{imported}，已跳过：{skipped}（已存在），已拒绝：{failed}
@@ -6696,3 +6696,43 @@
 	External source: {summary}	外部来源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修订版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修订版 {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	逐词
+	Pop	弹出
+	No reveal	无出现效果
+	Yellow badge	黄色徽章
+	White bubble	白色气泡
+	Outlined text	描边文字
+	In the center	居中
+	Near the top	靠近顶部
+	Near the bottom	靠近底部
+	Reveals and Stickers	出现效果和贴纸
+	Start on the beat	按节拍开始
+	Reveal Texts	显示文字
+	Sticker text, e.g. NEW!	贴纸文字，例如 NEW!
+	Add Sticker	添加贴纸
+	{count} texts revealed	已显示 {count} 段文字
+	Quick Clip Reveal	快速剪辑出现效果
+	Quick Clip Sticker	快速剪辑贴纸
+	Render previews automatically when idle	空闲时自动渲染预览
+	Idle time before automatic rendering	自动渲染前的空闲时间
+	Disk limit for automatic previews	自动预览的磁盘上限
+	live data	实时数据
+	Data Source…	数据源…
+	Fill the selected graphic cue's properties from a CSV or JSON file	从 CSV 或 JSON 文件填充所选图形提示项的属性
+	Data row	数据行
+	Data files (*.csv *.json)	数据文件 (*.csv *.json)
+	Data Source	数据源
+	A change of the file also changes the picture on air	文件更改时播出画面也随之更改
+	Data file	数据文件
+	Only a graphic made from a template can take data.	只有由模板制作的图形才能接收数据。
+	Bind Graphic Data	为图形绑定数据
+	Read Graphic Data	读取图形数据
+	Review Notes	审阅备注
+	Add Review Note	添加审阅备注
+	List Review Notes	列出审阅备注
+	Remove Review Note	移除审阅备注
+	Write a note for this range…	为此范围写一条备注…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	没有审阅备注。备注属于入点与出点之间的范围，或播放指示器处的帧。
+	Review notes are not saved with the project.	审阅备注不会随项目保存。
+	{note} (changed since the note was made)	{note}（添加备注后内容已更改）

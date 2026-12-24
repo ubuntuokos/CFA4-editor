@@ -6671,6 +6671,7 @@
 	{count} variants made	{count} variantes criadas
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
 	Quick Clip Variants	Variantes do clipe rápido
+	UI Font Size	Tamanho da fonte da interface
 	Not recommended on this machine.	Não recomendado neste computador.
 	Preparation needed.	É necessário preparar.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	O módulo VRAMShare está carregado, mas a cópia entre as placas não foi verificada: execute o teste de cópia do guia.
@@ -6707,7 +6708,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Um subclipe é inserido por inteiro. Abra o clipe mestre para escolher palavras.
 	Transcribe clip	Transcrever clipe
 	Open a clip in the Source monitor to see its transcript.	Abra um clipe no monitor de origem para ver a transcrição.
-	UI Font Size	Tamanho da fonte da interface
 	Copy Keyframes	Copiar quadros-chave
 	Paste Keyframes	Colar quadros-chave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}
@@ -6726,3 +6726,43 @@
 	External source: {summary}	Fonte externa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisão {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisão {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Palavra por palavra
+	Pop	Surgir
+	No reveal	Sem revelação
+	Yellow badge	Selo amarelo
+	White bubble	Balão branco
+	Outlined text	Texto com contorno
+	In the center	No centro
+	Near the top	Perto do topo
+	Near the bottom	Perto da base
+	Reveals and Stickers	Revelações e adesivos
+	Start on the beat	Começar na batida
+	Reveal Texts	Revelar textos
+	Sticker text, e.g. NEW!	Texto do adesivo, ex.: NOVO!
+	Add Sticker	Adicionar adesivo
+	{count} texts revealed	{count} textos revelados
+	Quick Clip Reveal	Revelação do clipe rápido
+	Quick Clip Sticker	Adesivo do clipe rápido
+	Render previews automatically when idle	Renderizar prévias automaticamente quando ocioso
+	Idle time before automatic rendering	Tempo ocioso antes da renderização automática
+	Disk limit for automatic previews	Limite de disco para prévias automáticas
+	live data	dados ao vivo
+	Data Source…	Fonte de dados…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Preencher as propriedades do cue gráfico selecionado a partir de um arquivo CSV ou JSON
+	Data row	Linha de dados
+	Data files (*.csv *.json)	Arquivos de dados (*.csv *.json)
+	Data Source	Fonte de dados
+	A change of the file also changes the picture on air	Uma alteração no arquivo também muda a imagem no ar
+	Data file	Arquivo de dados
+	Only a graphic made from a template can take data.	Somente um gráfico criado a partir de um modelo pode receber dados.
+	Bind Graphic Data	Vincular dados ao gráfico
+	Read Graphic Data	Ler dados do gráfico
+	Review Notes	Notas de revisão
+	Add Review Note	Adicionar nota de revisão
+	List Review Notes	Listar notas de revisão
+	Remove Review Note	Remover nota de revisão
+	Write a note for this range…	Escreva uma nota para este intervalo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nenhuma nota de revisão. Uma nota pertence ao intervalo de entrada/saída ou ao quadro na agulha de reprodução.
+	Review notes are not saved with the project.	As notas de revisão não são salvas com o projeto.
+	{note} (changed since the note was made)	{note} (alterado desde que a nota foi criada)

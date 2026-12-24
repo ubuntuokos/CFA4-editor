@@ -6668,6 +6668,7 @@
 	{count} variants made	{count} variantes creadas
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Rellena al menos una fila: un gancho, una llamada a la acción, un narrador, un idioma o una relación de aspecto
 	Quick Clip Variants	Variantes del clip rápido
+	UI Font Size	Tamaño de fuente de la interfaz
 	Not recommended on this machine.	No se recomienda en este equipo.
 	Preparation needed.	Se necesita preparación.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	El módulo VRAMShare está cargado, pero la copia entre las tarjetas no está verificada: ejecute la prueba de copia de la guía.
@@ -6704,7 +6705,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Un subclip se inserta entero. Abra su clip maestro para elegir palabras.
 	Transcribe clip	Transcribir clip
 	Open a clip in the Source monitor to see its transcript.	Abra un clip en el monitor de origen para ver su transcripción.
-	UI Font Size	Tamaño de fuente de la interfaz
 	Copy Keyframes	Copiar fotogramas clave
 	Paste Keyframes	Pegar fotogramas clave
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, omitidos: {skipped} (ya existen), rechazados: {failed}
@@ -6723,3 +6723,43 @@
 	External source: {summary}	Fuente externa: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisión {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisión {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Palabra por palabra
+	Pop	Aparición
+	No reveal	Sin revelado
+	Yellow badge	Etiqueta amarilla
+	White bubble	Bocadillo blanco
+	Outlined text	Texto con contorno
+	In the center	En el centro
+	Near the top	Cerca de arriba
+	Near the bottom	Cerca de abajo
+	Reveals and Stickers	Revelados y pegatinas
+	Start on the beat	Empezar en el tiempo
+	Reveal Texts	Revelar textos
+	Sticker text, e.g. NEW!	Texto de la pegatina, p. ej. ¡NUEVO!
+	Add Sticker	Añadir pegatina
+	{count} texts revealed	{count} textos revelados
+	Quick Clip Reveal	Revelado del clip rápido
+	Quick Clip Sticker	Pegatina del clip rápido
+	Render previews automatically when idle	Renderizar previsualizaciones automáticamente en inactividad
+	Idle time before automatic rendering	Tiempo de inactividad antes del renderizado automático
+	Disk limit for automatic previews	Límite de disco para previsualizaciones automáticas
+	live data	datos en directo
+	Data Source…	Fuente de datos…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Rellenar las propiedades del cue gráfico seleccionado desde un archivo CSV o JSON
+	Data row	Fila de datos
+	Data files (*.csv *.json)	Archivos de datos (*.csv *.json)
+	Data Source	Fuente de datos
+	A change of the file also changes the picture on air	Un cambio en el archivo cambia también la imagen en emisión
+	Data file	Archivo de datos
+	Only a graphic made from a template can take data.	Solo un gráfico creado a partir de una plantilla puede recibir datos.
+	Bind Graphic Data	Vincular datos al gráfico
+	Read Graphic Data	Leer datos del gráfico
+	Review Notes	Notas de revisión
+	Add Review Note	Añadir nota de revisión
+	List Review Notes	Listar notas de revisión
+	Remove Review Note	Quitar nota de revisión
+	Write a note for this range…	Escribe una nota para este intervalo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
+	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
+	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)

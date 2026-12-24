@@ -317,7 +317,7 @@ class ExportRows(QObject):
         sizes = resolved.get("sampleSizes")
         if not isinstance(sizes, list):
             return
-        settings = resolved.get("settings") if isinstance(resolved.get("settings"), dict) else {}
+        settings = _v if isinstance(_v := resolved.get("settings"), dict) else {}
         fmt = str(settings.get("format") or "")
         why = SIZE_WHY_FLAC if resolved.get("audioCodec") == "flac" else SIZE_WHY_MXF if fmt.startswith("mxf") else SIZE_WHY
         model = self.bits.model()

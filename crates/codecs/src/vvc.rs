@@ -12,7 +12,6 @@ use std::path::PathBuf;
 use cfa4_isobmff::{CodecConfig, SampleEntry};
 use cfa4_media::{MediaError, SharedSource};
 
-#[cfg(not(feature = "vvc-external"))]
 use crate::CodecError;
 use crate::Result;
 use crate::video::VideoDecoder;
@@ -127,6 +126,24 @@ pub fn vvc_factory(e: &SampleEntry) -> Option<Result<Box<dyn VideoDecoder>>> {
     {
         let _ = vvcc;
         Some(Err(CodecError::Unsupported(unsupported_message(Framing::Mp4))))
+    }
+}
+
+/// Decoder for access units in Annex B framing, as MPEG-TS carries them (parameter sets in the
+/// stream): the external decoder when it is configured, otherwise the "not installed" answer.
+pub fn annexb_decoder() -> Result<Box<dyn VideoDecoder>> {
+    #[cfg(feature = "vvc-external")]
+    {
+        match crate::vvc_external::configured_helper() {
+            Some(helper) => Ok(Box::new(crate::vvc_external::ExternalVvcDecoder::new(&helper, 0)?)),
+            None => Err(CodecError::Unsupported(format!(
+                "H.266/VVC video (MPEG-TS) is recognised, but its decoder is not available: {DECODER_ENV} names no helper ({EXTRAS_PACKAGE} package)"
+            ))),
+        }
+    }
+    #[cfg(not(feature = "vvc-external"))]
+    {
+        Err(CodecError::Unsupported(unsupported_message(Framing::AnnexB)))
     }
 }
 

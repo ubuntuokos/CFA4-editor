@@ -1388,6 +1388,7 @@ fn build() -> Vec<CommandSpec> {
             s.project = std::sync::Arc::new(project);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             if s.path.take().is_some() {
@@ -1404,6 +1405,7 @@ fn build() -> Vec<CommandSpec> {
             s.project = std::sync::Arc::new(p);
             s.history = Default::default();
             s.voiceover.abandon();
+            s.tacks = Default::default();
             s.history.limit = 200;
             s.state = crate::Session::default().state;
             s.state.active_sequence = Some(seq);
@@ -4196,6 +4198,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::expr::commands());
     v.extend(crate::external_approval::commands());
     v.extend(crate::plan::commands());
+    v.extend(crate::tacks::commands());
     v.extend(crate::color::commands());
     v.extend(crate::graphics::commands());
     v.extend(crate::graphic_templates::commands());
@@ -5938,6 +5941,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
     s.project = std::sync::Arc::new(proj);
     s.history = Default::default();
     s.voiceover.abandon();
+    s.tacks = Default::default();
     s.history.limit = 200;
     s.state = crate::Session::default().state;
     s.state.active_sequence = first;

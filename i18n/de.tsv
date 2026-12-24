@@ -6668,6 +6668,7 @@
 	{count} variants made	{count} Varianten erstellt
 	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Füllen Sie mindestens eine Zeile aus: Hook, Handlungsaufforderung, Sprecher, Sprache oder Seitenverhältnis
 	Quick Clip Variants	Schnellclip-Varianten
+	UI Font Size	Schriftgröße der Oberfläche
 	Not recommended on this machine.	Auf diesem Rechner nicht empfohlen.
 	Preparation needed.	Vorbereitung erforderlich.
 	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	Das VRAMShare-Modul ist geladen, aber das Kopieren zwischen den Karten ist nicht geprüft: Führen Sie den Kopiertest der Anleitung aus.
@@ -6704,7 +6705,6 @@
 	A subclip is inserted whole. Open its master clip to pick words.	Ein Subclip wird als Ganzes eingefügt. Öffnen Sie seinen Masterclip, um Wörter auszuwählen.
 	Transcribe clip	Clip transkribieren
 	Open a clip in the Source monitor to see its transcript.	Öffnen Sie einen Clip im Quellmonitor, um sein Transkript zu sehen.
-	UI Font Size	Schriftgröße der Oberfläche
 	Copy Keyframes	Keyframes kopieren
 	Paste Keyframes	Keyframes einfügen
 	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importiert: {imported}, übersprungen: {skipped} (schon vorhanden), abgelehnt: {failed}
@@ -6723,3 +6723,43 @@
 	External source: {summary}	Externe Quelle: {summary}
 	{provider}, revision {revision}, {file}	{provider}, Revision {revision}, {file}
 	{provider}, revision {revision}	{provider}, Revision {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Wort für Wort
+	Pop	Aufpoppen
+	No reveal	Keine Enthüllung
+	Yellow badge	Gelbes Schild
+	White bubble	Weiße Sprechblase
+	Outlined text	Umrissener Text
+	In the center	In der Mitte
+	Near the top	Oben
+	Near the bottom	Unten
+	Reveals and Stickers	Enthüllungen und Sticker
+	Start on the beat	Auf dem Beat starten
+	Reveal Texts	Texte enthüllen
+	Sticker text, e.g. NEW!	Stickertext, z. B. NEU!
+	Add Sticker	Sticker hinzufügen
+	{count} texts revealed	{count} Texte enthüllt
+	Quick Clip Reveal	Schnellclip-Enthüllung
+	Quick Clip Sticker	Schnellclip-Sticker
+	Render previews automatically when idle	Vorschauen bei Leerlauf automatisch rendern
+	Idle time before automatic rendering	Leerlaufzeit vor dem automatischen Rendern
+	Disk limit for automatic previews	Speicherlimit für automatische Vorschauen
+	live data	Live-Daten
+	Data Source…	Datenquelle…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Eigenschaften des ausgewählten Grafik-Cues aus einer CSV- oder JSON-Datei füllen
+	Data row	Datenzeile
+	Data files (*.csv *.json)	Datendateien (*.csv *.json)
+	Data Source	Datenquelle
+	A change of the file also changes the picture on air	Eine Änderung der Datei ändert auch das Sendebild
+	Data file	Datendatei
+	Only a graphic made from a template can take data.	Nur eine aus einer Vorlage erstellte Grafik kann Daten aufnehmen.
+	Bind Graphic Data	Grafikdaten verknüpfen
+	Read Graphic Data	Grafikdaten lesen
+	Review Notes	Prüfnotizen
+	Add Review Note	Prüfnotiz hinzufügen
+	List Review Notes	Prüfnotizen auflisten
+	Remove Review Note	Prüfnotiz entfernen
+	Write a note for this range…	Notiz zu diesem Bereich schreiben…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Keine Prüfnotizen. Eine Notiz gehört zum In/Out-Bereich oder zum Bild am Abspielkopf.
+	Review notes are not saved with the project.	Prüfnotizen werden nicht mit dem Projekt gespeichert.
+	{note} (changed since the note was made)	{note} (seit der Notiz geändert)
