@@ -3876,6 +3876,24 @@ def test_real_engine_effect_controls_lane_as_egui(app, tmp_path: Path):
         win.run_command(win.registry.commands["edit.selectAll"])
         assert len(ec.keyframe_selection) == 3
 
+        # Edit > Copy and Paste with the panel focused: the selected keyframe lands at the playhead
+        pts = points()
+        ec.set_keyframe_selection([pts["scale@0"]["ref"]])
+        before_paste = [k["mediaTime"] for k in keys("scale")]
+        lane.setFocus()
+        win.run_command(win.registry.commands["edit.copy"])
+        target = pts["scale@0"]["time"] + 2 * (end - start) // 3
+        ec.seek.emit(target)
+        assert wait_until(app, lambda: abs(ec.clip.get("playhead") - target) < ec.clip["frame"], 10_000)
+        lane.setFocus()
+        win.run_command(win.registry.commands["edit.paste"])
+        assert wait_until(app, lambda: len(keys("scale")) == 3, 10_000)
+        assert sorted(k["value"] for k in keys("scale")) == [80.0, 80.0, 120.0]
+        pasted = next(k["mediaTime"] for k in keys("scale") if k["mediaTime"] not in before_paste)
+        win.execute("effects.deleteKeyframe", {"clip": cid, "effect": "motion", "param": "scale", "mediaTime": pasted})
+        assert wait_until(app, lambda: len(keys("scale")) == 2 and len(lane.points()) == 3, 10_000)
+        ec.set_keyframe_selection([p["ref"] for p in lane.points()])
+
         # dragging a selected keyframe moves the selection by one delta, on frames: one step
         pts = points()
         ec.set_keyframe_selection([pts["scale@1"]["ref"], pts["rotation@0"]["ref"]])

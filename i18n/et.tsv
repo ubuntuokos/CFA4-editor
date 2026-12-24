@@ -6700,3 +6700,5 @@ export.summary	Low	madal
 	Transcribe clip	Transkribeeri klipp
 	Open a clip in the Source monitor to see its transcript.	Transkriptsiooni nägemiseks avage klipp allikamonitoris.
 	UI Font Size	Kasutajaliidese fondi suurus
+	Copy Keyframes	Kopeeri võtmekaadrid
+	Paste Keyframes	Kleebi võtmekaadrid

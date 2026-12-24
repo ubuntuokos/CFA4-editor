@@ -6932,3 +6932,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Transcribe clip	Klip átírása
 	Open a clip in the Source monitor to see its transcript.	Nyisson meg egy klipet a Forrás monitorban az átirata megtekintéséhez.
 	UI Font Size	Felület betűmérete
+	Copy Keyframes	Kulcskockák másolása
+	Paste Keyframes	Kulcskockák beillesztése

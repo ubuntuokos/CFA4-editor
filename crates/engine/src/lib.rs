@@ -68,6 +68,7 @@ mod inspect_filter;
 pub mod interchange;
 mod kdm;
 pub mod keyboard;
+mod keyframe_clip;
 mod keyframe_move;
 mod layer_ids;
 pub mod legibility;
@@ -590,6 +591,9 @@ pub struct EditorState {
     /// places whichever was copied last.
     #[serde(skip)]
     pub caption_clipboard: Vec<(usize, cfa4_project::Caption)>,
+    /// Keyframes copied in Effect Controls (`effects.copyKeyframes`), apart from the clip clipboard.
+    #[serde(skip)]
+    pub keyframe_clipboard: Vec<keyframe_clip::CopiedKeyframe>,
     /// The last Edit ▸ Find… (Find Next continues it).
     #[serde(default)]
     pub find: Option<project_tools::FindState>,

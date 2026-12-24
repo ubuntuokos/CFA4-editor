@@ -6697,3 +6697,5 @@ export.summary	Low	低
 	Transcribe clip	轉錄剪輯
 	Open a clip in the Source monitor to see its transcript.	在來源監看器開啟剪輯即可查看其文字稿。
 	UI Font Size	介面字型大小
+	Copy Keyframes	複製關鍵影格
+	Paste Keyframes	貼上關鍵影格
