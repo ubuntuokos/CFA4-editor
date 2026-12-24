@@ -265,7 +265,19 @@ fn start_job(s: &mut Session, label: String, work: Vec<(ItemId, ReservedOutput, 
         total += frame_count(&clip, None);
         tasks.push((item, clip, name, src, output, pr));
     }
-    let sources = tasks.iter().map(|t| (t.0, t.1.identity)).collect();
+    // what each source looks like now; a clip without a recorded identity gets the file's, so that
+    // media replaced while the job runs is told apart from the media the proxy shows
+    let sources = tasks
+        .iter()
+        .map(|t| {
+            let now = t.1.identity.or_else(|| {
+                let MediaRef::File { path } = &t.1.media else { return None };
+                let file = s.media.follow(path).ok()?;
+                crate::relink::identity_of(&*s.services, &file).ok()
+            });
+            (t.0, now)
+        })
+        .collect();
     let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
     let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     job.progress.total.store(total, std::sync::atomic::Ordering::Relaxed);

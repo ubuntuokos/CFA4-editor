@@ -8591,6 +8591,7 @@ def test_media_dialog_helpers():
 
     assert mb(0) == "0.0 MB" and mb(3 << 30) == "3.00 GB" and mb(-5) == "0.0 MB"
     assert missing_rows({"missing": [{"item": 3, "name": "a"}, {"item": "x"}, 5]}) == [{"item": 3, "name": "a"}]
+    assert missing_rows({"missing": [{"item": 3, "status": "proxyStale"}]}) == []
     assert missing_rows(None) == [] and missing_rows({"missing": 4}) == []
     found = candidates_of({"results": [{"candidates": [{"path": "/a.wav", "ok": True, "identityMatch": True}, {"path": 3}, {"path": "/b.wav", "ok": False, "problems": ["duration", 4]}]}]})
     assert found == [("/a.wav", True, True, ""), ("/b.wav", False, None, "duration")]
