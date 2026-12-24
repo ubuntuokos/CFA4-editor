@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -529,6 +530,56 @@ def check_restricted_sbom(text: str, actual: dict[str, str]) -> None:
         raise AuditError(f"cfa4-restricted-extras SBOM SHA-256 differs from the packaged file: {wrong[:5]}")
 
 
+LIVE_PROFILE = "etc/apparmor.d/cfa4-studio-host"
+
+
+def verify_live_studio_deb(path: Path, version: str) -> None:
+    """The separate cfa4-live-studio .deb (built on request): the studio host and its AppArmor profile
+    (SECURITY-001 1.2 C3, Q-N4). The profile must grant the host `userns` and be loaded by a maintainer script."""
+    def dpkg(*args: str) -> bytes:
+        try:
+            return subprocess.check_output(["dpkg-deb", *args], stderr=subprocess.STDOUT, timeout=60)
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise AuditError(f"dpkg-deb validation of the live-studio .deb unavailable or failed: {exc}") from exc
+
+    def field(name: str) -> str:
+        return dpkg("--field", str(path), name).decode("utf-8").strip()
+
+    if field("Package") != "cfa4-live-studio":
+        raise AuditError(f"live-studio .deb Package: expected cfa4-live-studio, got {field('Package')}")
+    if field("Architecture") != "amd64":
+        raise AuditError(f"live-studio .deb Architecture: expected amd64, got {field('Architecture')}")
+    expected = {f"{version}-1", f"{version.replace('-', '~', 1)}-1", version}
+    if field("Version") not in expected:
+        raise AuditError(f"live-studio .deb Version: expected one of {sorted(expected)}, got {field('Version')}")
+    sizes = parse_listing(dpkg("--contents", str(path)).decode("utf-8"), "./")
+    if sizes.get("usr/bin/cfa4-studio-host", 0) <= 0:
+        raise AuditError("live-studio .deb lacks ./usr/bin/cfa4-studio-host")
+    if sizes.get(LIVE_PROFILE, 0) <= 0:
+        raise AuditError(f"live-studio .deb lacks the AppArmor profile ./{LIVE_PROFILE}")
+    try:
+        tar = subprocess.check_output(["dpkg-deb", "--fsys-tarfile", str(path)], timeout=120)
+        with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
+            member = archive.extractfile(f"./{LIVE_PROFILE}")
+            profile = member.read(1 << 16).decode("utf-8", "replace") if member else ""
+        ctrl = subprocess.check_output(["dpkg-deb", "--ctrl-tarfile", str(path)], timeout=60)
+        with tarfile.open(fileobj=io.BytesIO(ctrl)) as archive:
+            scripts: dict[str, str] = {}
+            for name in archive.getnames():
+                key = name.removeprefix("./")
+                handle = archive.extractfile(name) if key in ("postinst", "postrm") else None
+                if handle is not None:
+                    scripts[key] = handle.read(1 << 16).decode("utf-8", "replace")
+    except (OSError, subprocess.SubprocessError, tarfile.TarError, KeyError) as exc:
+        raise AuditError(f"cannot read the live-studio .deb: {exc}") from exc
+    lines = [line.strip() for line in profile.splitlines() if not line.strip().startswith("#")]
+    if "userns," not in lines or not any(line.startswith("profile cfa4-studio-host /usr/bin/cfa4-studio-host") for line in lines):
+        raise AuditError("the live-studio AppArmor profile does not grant /usr/bin/cfa4-studio-host `userns`")
+    for name in ("postinst", "postrm"):
+        if "apparmor_parser" not in scripts.get(name, ""):
+            raise AuditError(f"live-studio .deb {name} does not load or unload the AppArmor profile")
+
+
 def verify_restricted_deb(path: Path, version: str) -> None:
     """The separate cfa4-restricted-extras .deb (built on request): its FFmpeg is the restricted build
     and its SBOM covers it (SECURITY-001 C6)."""
@@ -648,6 +699,10 @@ def verify_package_set(dist: Path, version: str) -> dict:
     restricted = dist / f"cfa4-restricted-extras-{version}-linux-x86_64.deb"
     if restricted.is_file():
         verify_restricted_deb(restricted, version)
+    # The live studio (package.sh --formats "deb live-studio"): same rule
+    live = dist / f"cfa4-live-studio-{version}-linux-x86_64.deb"
+    if live.is_file():
+        verify_live_studio_deb(live, version)
     # Flatpak bundle internal metadata and launch are checked during F5 clean installation.
     return {
         "application": "CFA4",

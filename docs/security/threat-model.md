@@ -130,7 +130,7 @@ korlátozása) a minimum, és minden szabály `HardRequirement` mellett kerül f
 | B3 | P1, P2, P5, P8 a motorban: Landlock + seccomp a `cfa4-cli serve`-ben | a C dekóder hibája még a motort viszi (B4-ig) |
 | B4 | P1 C kódja külön folyamatban (D2) | a saját Rust dekóderek logikai hibái a motorban (a fuzzing és a §0 kezeli) |
 | B5 | P2: korlátok, útvonal-ellenőrzés, figyelmeztetés (D6) | – |
-| B6 | P3, P4 a stúdióban | a Chromium javítatlan hibái a Chromium-sandboxon belül |
+| B6 | P3, P4 a stúdióban | a Chromium javítatlan hibái a Chromium-sandboxon belül **Állapot (2026-12-24, SECURITY-001 1.2 C3, Q-N4):** a `cfa4-studio-host` AppArmor-profilja (`userns`) kész, a `cfa4-live-studio` `.deb` telepíti (`/etc/apparmor.d/cfa4-studio-host`, conffile) és a csomag `postinst`-je tölti be; a Chromium-sandbox és a böngészőforrás maga a B6-tal jön. |
 | B7 | P6, P7 (D7) | a valós idejű hangbővítmény késleltetése (mérendő) |
 | B8, B9 | csomagolás, AppArmor-profilok, SBOM, aláírás; „mit nem érhet el” tesztek minden folyamatra a CI-ban | – |
 

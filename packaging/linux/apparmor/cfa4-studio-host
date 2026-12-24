@@ -1,0 +1,16 @@
+# AppArmor profile of the CFA4 live studio host (CFA4-SECURITY-001 1.2, C3, D3).
+#
+# Ubuntu 24.04 and later restrict unprivileged user namespaces (kernel.apparmor_restrict_unprivileged_userns).
+# The host's confined helpers (the browser source, plan D3) need one, so this profile grants exactly the
+# `userns` permission to /usr/bin/cfa4-studio-host and nothing else: the profile is unconfined apart from
+# that rule, and the Landlock and seccomp layers (crates/sandbox) are what confine the process.
+# Installed by the cfa4-live-studio package only (the host is in that package); loaded by its postinst.
+# Local changes go into /etc/apparmor.d/local/cfa4-studio-host, which a package update does not replace.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile cfa4-studio-host /usr/bin/cfa4-studio-host flags=(unconfined) {
+  userns,
+
+  include if exists <local/cfa4-studio-host>
+}
