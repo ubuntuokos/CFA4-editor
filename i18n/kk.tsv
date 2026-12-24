@@ -6710,3 +6710,8 @@ export.summary	Low	төмен
 	Hand-changed values kept: {count}	Сақталған қолмен өзгертілген мәндер: {count}
 	Reset to Template Value	Үлгі мәніне ысыру
 	Apply New Version	Жаңа нұсқаны қолдану
+	Track Plane	Жазықтықты бақылау
+	Track plane backward and apply	Жазықтықты артқа бақылап, қолдану
+	Track plane forward and apply	Жазықтықты алға бақылап, қолдану
+	Tracking {done}/{total}	Бақылау {done}/{total}
+	Plane applied	Жазықтық қолданылды

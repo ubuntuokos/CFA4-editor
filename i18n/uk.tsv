@@ -6691,3 +6691,8 @@
 	Hand-changed values kept: {count}	Збережено значень, змінених вручну: {count}
 	Reset to Template Value	Скинути до значення шаблону
 	Apply New Version	Застосувати нову версію
+	Track Plane	Відстеження площини
+	Track plane backward and apply	Відстежити площину назад і застосувати
+	Track plane forward and apply	Відстежити площину вперед і застосувати
+	Tracking {done}/{total}	Відстеження {done}/{total}
+	Plane applied	Площину застосовано

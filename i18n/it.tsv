@@ -6708,3 +6708,8 @@
 	Hand-changed values kept: {count}	Valori modificati a mano conservati: {count}
 	Reset to Template Value	Ripristina il valore del modello
 	Apply New Version	Applica nuova versione
+	Track Plane	Traccia piano
+	Track plane backward and apply	Traccia il piano all'indietro e applica
+	Track plane forward and apply	Traccia il piano in avanti e applica
+	Tracking {done}/{total}	Tracciamento {done}/{total}
+	Plane applied	Piano applicato

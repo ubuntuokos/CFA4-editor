@@ -6715,3 +6715,8 @@
 	Hand-changed values kept: {count}	Beibehaltene von Hand geänderte Werte: {count}
 	Reset to Template Value	Auf Vorlagenwert zurücksetzen
 	Apply New Version	Neue Version anwenden
+	Track Plane	Ebene verfolgen
+	Track plane backward and apply	Ebene rückwärts verfolgen und anwenden
+	Track plane forward and apply	Ebene vorwärts verfolgen und anwenden
+	Tracking {done}/{total}	Verfolgung {done}/{total}
+	Plane applied	Ebene angewendet

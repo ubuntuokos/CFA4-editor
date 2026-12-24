@@ -6716,3 +6716,8 @@
 	Hand-changed values kept: {count}	Nilai yang diubah manual dan dipertahankan: {count}
 	Reset to Template Value	Atur ulang ke nilai templat
 	Apply New Version	Terapkan versi baru
+	Track Plane	Lacak Bidang
+	Track plane backward and apply	Lacak bidang mundur dan terapkan
+	Track plane forward and apply	Lacak bidang maju dan terapkan
+	Tracking {done}/{total}	Melacak {done}/{total}
+	Plane applied	Bidang diterapkan

@@ -6691,3 +6691,8 @@
 	Hand-changed values kept: {count}	Сохранено значений, изменённых вручную: {count}
 	Reset to Template Value	Сбросить к значению шаблона
 	Apply New Version	Применить новую версию
+	Track Plane	Отслеживание плоскости
+	Track plane backward and apply	Отследить плоскость назад и применить
+	Track plane forward and apply	Отследить плоскость вперёд и применить
+	Tracking {done}/{total}	Отслеживание {done}/{total}
+	Plane applied	Плоскость применена

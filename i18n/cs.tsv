@@ -6708,3 +6708,8 @@ export.summary	Low	nízká
 	Hand-changed values kept: {count}	Zachované ručně změněné hodnoty: {count}
 	Reset to Template Value	Obnovit hodnotu ze šablony
 	Apply New Version	Použít novou verzi
+	Track Plane	Sledování roviny
+	Track plane backward and apply	Sledovat rovinu zpět a použít
+	Track plane forward and apply	Sledovat rovinu vpřed a použít
+	Tracking {done}/{total}	Sledování {done}/{total}
+	Plane applied	Rovina použita

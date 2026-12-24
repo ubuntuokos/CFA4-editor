@@ -6942,3 +6942,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Reset to Template Value	Visszaállítás a sablon értékére
 	Apply New Version	Új változat alkalmazása
 	Hand-changed values kept: {count}	Megtartott, kézzel módosított értékek: {count}
+	Track Plane	Sík követése
+	Track plane backward and apply	Sík követése visszafelé és alkalmazás
+	Track plane forward and apply	Sík követése előre és alkalmazás
+	Tracking {done}/{total}	Követés {done}/{total}
+	Plane applied	Sík alkalmazva

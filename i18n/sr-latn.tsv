@@ -6710,3 +6710,8 @@ export.summary	Low	nizak
 	Hand-changed values kept: {count}	Zadržane ručno izmenjene vrednosti: {count}
 	Reset to Template Value	Resetuj na vrednost šablona
 	Apply New Version	Primeni novu verziju
+	Track Plane	Praćenje ravni
+	Track plane backward and apply	Prati ravan unazad i primeni
+	Track plane forward and apply	Prati ravan unapred i primeni
+	Tracking {done}/{total}	Praćenje {done}/{total}
+	Plane applied	Ravan primenjena

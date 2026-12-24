@@ -6653,3 +6653,8 @@ export.summary	Low	తక్కువ
 	Hand-changed values kept: {count}	ఉంచిన చేతితో మార్చిన విలువలు: {count}
 	Reset to Template Value	టెంప్లేట్ విలువకు రీసెట్ చేయి
 	Apply New Version	కొత్త వెర్షన్‌ను వర్తింపజేయి
+	Track Plane	సమతలాన్ని ట్రాక్ చేయండి
+	Track plane backward and apply	సమతలాన్ని వెనుకకు ట్రాక్ చేసి వర్తింపజేయండి
+	Track plane forward and apply	సమతలాన్ని ముందుకు ట్రాక్ చేసి వర్తింపజేయండి
+	Tracking {done}/{total}	ట్రాకింగ్ {done}/{total}
+	Plane applied	సమతలం వర్తింపజేయబడింది

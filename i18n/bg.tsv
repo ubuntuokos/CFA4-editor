@@ -6711,3 +6711,8 @@ export.summary	Low	ниско
 	Hand-changed values kept: {count}	Запазени ръчно променени стойности: {count}
 	Reset to Template Value	Нулиране към стойността от шаблона
 	Apply New Version	Прилагане на нова версия
+	Track Plane	Следене на равнина
+	Track plane backward and apply	Следи равнината назад и приложи
+	Track plane forward and apply	Следи равнината напред и приложи
+	Tracking {done}/{total}	Следене {done}/{total}
+	Plane applied	Равнината е приложена

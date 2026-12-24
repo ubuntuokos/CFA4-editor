@@ -6711,3 +6711,8 @@ export.summary	Low	დაბალი
 	Hand-changed values kept: {count}	შენარჩუნებული ხელით შეცვლილი მნიშვნელობები: {count}
 	Reset to Template Value	შაბლონის მნიშვნელობაზე ჩამოყრა
 	Apply New Version	ახალი ვერსიის გამოყენება
+	Track Plane	სიბრტყის თვალყურდევნება
+	Track plane backward and apply	სიბრტყის უკან თვალყურდევნება და გამოყენება
+	Track plane forward and apply	სიბრტყის წინ თვალყურდევნება და გამოყენება
+	Tracking {done}/{total}	თვალყურდევნება {done}/{total}
+	Plane applied	სიბრტყე გამოყენებულია

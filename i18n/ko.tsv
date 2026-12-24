@@ -6702,3 +6702,8 @@
 	Hand-changed values kept: {count}	유지된 직접 변경 값: {count}
 	Reset to Template Value	템플릿 값으로 재설정
 	Apply New Version	새 버전 적용
+	Track Plane	평면 추적
+	Track plane backward and apply	평면을 뒤로 추적하고 적용
+	Track plane forward and apply	평면을 앞으로 추적하고 적용
+	Tracking {done}/{total}	추적 중 {done}/{total}
+	Plane applied	평면이 적용됨

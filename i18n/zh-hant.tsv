@@ -6707,3 +6707,8 @@ export.summary	Low	低
 	Hand-changed values kept: {count}	保留的手動修改值：{count}
 	Reset to Template Value	重設為範本值
 	Apply New Version	套用新版本
+	Track Plane	追蹤平面
+	Track plane backward and apply	向後追蹤平面並套用
+	Track plane forward and apply	向前追蹤平面並套用
+	Tracking {done}/{total}	正在追蹤 {done}/{total}
+	Plane applied	已套用平面

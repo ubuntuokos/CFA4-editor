@@ -6711,3 +6711,8 @@ export.summary	Low	žema
 	Hand-changed values kept: {count}	Išsaugotos rankiniu būdu pakeistos reikšmės: {count}
 	Reset to Template Value	Atkurti šablono reikšmę
 	Apply New Version	Taikyti naują versiją
+	Track Plane	Sekti plokštumą
+	Track plane backward and apply	Sekti plokštumą atgal ir pritaikyti
+	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
+	Tracking {done}/{total}	Sekama {done}/{total}
+	Plane applied	Plokštuma pritaikyta

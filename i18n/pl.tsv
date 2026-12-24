@@ -6708,3 +6708,8 @@ export.summary	Low	niska
 	Hand-changed values kept: {count}	Zachowane wartości zmienione ręcznie: {count}
 	Reset to Template Value	Przywróć do wartości z szablonu
 	Apply New Version	Zastosuj nową wersję
+	Track Plane	Śledzenie płaszczyzny
+	Track plane backward and apply	Śledź płaszczyznę wstecz i zastosuj
+	Track plane forward and apply	Śledź płaszczyznę do przodu i zastosuj
+	Tracking {done}/{total}	Śledzenie {done}/{total}
+	Plane applied	Płaszczyzna zastosowana

@@ -6708,3 +6708,8 @@ export.summary	Low	laag
 	Hand-changed values kept: {count}	Behouden handmatig gewijzigde waarden: {count}
 	Reset to Template Value	Herstellen naar sjabloonwaarde
 	Apply New Version	Nieuwe versie toepassen
+	Track Plane	Vlak volgen
+	Track plane backward and apply	Vlak achteruit volgen en toepassen
+	Track plane forward and apply	Vlak vooruit volgen en toepassen
+	Tracking {done}/{total}	Volgen {done}/{total}
+	Plane applied	Vlak toegepast

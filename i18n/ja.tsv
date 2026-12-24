@@ -6717,3 +6717,8 @@
 	Hand-changed values kept: {count}	保持した手動変更の値: {count}
 	Reset to Template Value	テンプレートの値にリセット
 	Apply New Version	新しいバージョンを適用
+	Track Plane	平面をトラッキング
+	Track plane backward and apply	平面を逆方向にトラッキングして適用
+	Track plane forward and apply	平面を順方向にトラッキングして適用
+	Tracking {done}/{total}	トラッキング中 {done}/{total}
+	Plane applied	平面を適用しました

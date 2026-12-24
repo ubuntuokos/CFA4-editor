@@ -6715,3 +6715,8 @@
 	Reset to Template Value	Restablecer al valor de la plantilla
 	Apply New Version	Aplicar la nueva versión
 	Hand-changed values kept: {count}	Valores modificados a mano conservados: {count}
+	Track Plane	Seguir plano
+	Track plane backward and apply	Seguir el plano hacia atrás y aplicar
+	Track plane forward and apply	Seguir el plano hacia delante y aplicar
+	Tracking {done}/{total}	Siguiendo {done}/{total}
+	Plane applied	Plano aplicado

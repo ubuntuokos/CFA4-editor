@@ -6688,3 +6688,8 @@
 	Hand-changed values kept: {count}	保留的手动修改值：{count}
 	Reset to Template Value	重置为模板值
 	Apply New Version	应用新版本
+	Track Plane	跟踪平面
+	Track plane backward and apply	向后跟踪平面并应用
+	Track plane forward and apply	向前跟踪平面并应用
+	Tracking {done}/{total}	正在跟踪 {done}/{total}
+	Plane applied	已应用平面

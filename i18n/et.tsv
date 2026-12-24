@@ -6710,3 +6710,8 @@ export.summary	Low	madal
 	Hand-changed values kept: {count}	Säilitatud käsitsi muudetud väärtused: {count}
 	Reset to Template Value	Lähtesta malli väärtusele
 	Apply New Version	Rakenda uus versioon
+	Track Plane	Tasapinna jälgimine
+	Track plane backward and apply	Jälgi tasapinda tagasi ja rakenda
+	Track plane forward and apply	Jälgi tasapinda edasi ja rakenda
+	Tracking {done}/{total}	Jälgimine {done}/{total}
+	Plane applied	Tasapind rakendatud

@@ -6710,3 +6710,8 @@ export.summary	Low	lav
 	Hand-changed values kept: {count}	Bevarede manuelt ændrede værdier: {count}
 	Reset to Template Value	Nulstil til skabelonens værdi
 	Apply New Version	Anvend ny version
+	Track Plane	Følg plan
+	Track plane backward and apply	Følg planet baglæns og anvend
+	Track plane forward and apply	Følg planet fremad og anvend
+	Tracking {done}/{total}	Følger {done}/{total}
+	Plane applied	Plan anvendt

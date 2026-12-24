@@ -6708,3 +6708,8 @@ export.summary	Low	низак
 	Hand-changed values kept: {count}	Задржане ручно измењене вредности: {count}
 	Reset to Template Value	Ресетуј на вредност шаблона
 	Apply New Version	Примени нову верзију
+	Track Plane	Праћење равни
+	Track plane backward and apply	Прати раван уназад и примени
+	Track plane forward and apply	Прати раван унапред и примени
+	Tracking {done}/{total}	Праћење {done}/{total}
+	Plane applied	Раван примењена

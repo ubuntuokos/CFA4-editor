@@ -6710,3 +6710,8 @@ export.summary	Low	låg
 	Hand-changed values kept: {count}	Behållna handändrade värden: {count}
 	Reset to Template Value	Återställ till mallens värde
 	Apply New Version	Tillämpa ny version
+	Track Plane	Följ plan
+	Track plane backward and apply	Följ planet bakåt och tillämpa
+	Track plane forward and apply	Följ planet framåt och tillämpa
+	Tracking {done}/{total}	Följer {done}/{total}
+	Plane applied	Plan tillämpad

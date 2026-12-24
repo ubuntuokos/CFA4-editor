@@ -6709,3 +6709,8 @@ export.summary	Low	düşük
 	Hand-changed values kept: {count}	Korunan elle değiştirilmiş değerler: {count}
 	Reset to Template Value	Şablon değerine sıfırla
 	Apply New Version	Yeni sürümü uygula
+	Track Plane	Düzlemi izle
+	Track plane backward and apply	Düzlemi geriye izle ve uygula
+	Track plane forward and apply	Düzlemi ileriye izle ve uygula
+	Tracking {done}/{total}	İzleniyor {done}/{total}
+	Plane applied	Düzlem uygulandı

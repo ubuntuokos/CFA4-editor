@@ -6708,3 +6708,8 @@ export.summary	Low	thấp
 	Hand-changed values kept: {count}	Giá trị sửa bằng tay được giữ lại: {count}
 	Reset to Template Value	Đặt lại về giá trị của mẫu
 	Apply New Version	Áp dụng phiên bản mới
+	Track Plane	Theo dõi mặt phẳng
+	Track plane backward and apply	Theo dõi mặt phẳng lùi và áp dụng
+	Track plane forward and apply	Theo dõi mặt phẳng tiến và áp dụng
+	Tracking {done}/{total}	Đang theo dõi {done}/{total}
+	Plane applied	Đã áp dụng mặt phẳng
