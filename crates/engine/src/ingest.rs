@@ -171,27 +171,45 @@ fn start(s: &mut Session, p: &Value) -> Result<Value> {
         out["error"] = json!(e.to_string());
     } else {
         out["ok"] = json!(true);
+        // IN-2b: the file the recorder writes is read through its durable extent from now on, so a clip
+        // that imports it sees the growing file and never the unfinished tail.
+        if let Some(extent) = s.ingest.extent(id) {
+            out["growing"] = growing_note(s.follow_growing(target, extent));
+        }
     }
     Ok(out)
+}
+
+/// The outcome of (un)registering a growing file, for the command's reply: a look that fails never fails
+/// the recording command.
+fn growing_note(look: Result<Value>) -> Value {
+    match look {
+        Ok(v) => v,
+        Err(e) => json!({"error": e.to_string()}),
+    }
 }
 
 fn stop(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "ingest.stop";
     let id = id_p(cmd, p)?;
     let r = rec(s, cmd, id)?;
-    match r.inner.stop() {
-        Ok(()) => {}
+    let target = r.target.clone();
+    let failed = match r.inner.stop() {
+        Ok(()) => None,
         Err(SessionError::IllegalTransition(from, to)) => return Err(refused(cmd, SessionError::IllegalTransition(from, to))),
-        Err(e) => {
-            // The backend failed while closing: the recording is kept as `Recoverable`.
-            let mut out = describe(id, r);
+        // The backend failed while closing: the recording is kept as `Recoverable`.
+        Err(e) => Some(e.to_string()),
+    };
+    let mut out = describe(id, r);
+    match failed {
+        None => out["ok"] = json!(true),
+        Some(e) => {
             out["ok"] = json!(false);
-            out["error"] = json!(e.to_string());
-            return Ok(out);
+            out["error"] = json!(e);
         }
     }
-    let mut out = describe(id, r);
-    out["ok"] = json!(true);
+    // IN-2b: nothing writes the file any more, so it is read again as the plain, final file.
+    out["growing"] = growing_note(s.finish_growing(&target));
     Ok(out)
 }
 

@@ -57,6 +57,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
+/// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
     "expr.revoke",
@@ -73,6 +74,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.model.acceptLicense",
     "aiRuntime.acceptLicense",
     "ai.job.approve",
+    "ingest.release",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -1956,7 +1958,7 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dither":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
@@ -4211,6 +4213,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::credits::commands());
     v.extend(crate::live::commands());
     v.extend(crate::studio::commands());
+    v.extend(crate::camera_hw::commands());
     v.extend(crate::dialog_defaults::commands());
     v.extend(crate::legibility::commands());
     v.extend(crate::graphic_frames::commands());
@@ -4234,6 +4237,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::pack::commands());
     v.extend(crate::recipes::commands());
     v.extend(crate::cloner::commands());
+    v.extend(crate::particle_emitter::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
     v.extend(crate::gate::commands());
@@ -4245,6 +4249,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::stabilizer_analyze::commands());
     v.extend(crate::plane_track::commands());
     v.extend(crate::scene3d::commands());
+    v.extend(crate::text_extrude::commands());
     v.extend(crate::route_cmd::commands());
     v.extend(crate::program_overlay::commands());
     v.extend(crate::eyedropper::commands());
@@ -5915,7 +5920,7 @@ fn write_project(s: &mut Session, path: &str, adopt: bool) -> Result<Value> {
     if adopt && s.path.as_deref() == Some(path) && s.loaded_schema < cfa4_format::SCHEMA_VERSION {
         let b = schema_backup_path(path, s.loaded_schema);
         if s.services.read_file(&b).is_err()
-            && let Ok(old) = s.services.read_file(path)
+            && let Ok(old) = s.services.read_file_bounded(path, cfa4_format::MAX_PROJECT_BYTES)
         {
             s.services.write_file(&b, &old).map_err(|e| EngineError::Other(format!("{b}: {e}")))?;
             backup = Some(b);
@@ -5968,7 +5973,7 @@ fn install_project(s: &mut Session, proj: cfa4_project::Project, path: Option<St
 }
 
 fn open_project(s: &mut Session, path: &str) -> Result<Value> {
-    let bytes = s.services.read_file(path).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let bytes = s.services.read_file_bounded(path, cfa4_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let loaded = cfa4_format::decode(&bytes).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let (from, migrated) = (loaded.schema_version, loaded.migrated());
     install_project(s, loaded.project, Some(path.to_string()), true);

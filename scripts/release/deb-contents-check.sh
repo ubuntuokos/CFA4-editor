@@ -88,6 +88,12 @@ python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
 install -d "$STAGE/usr/share/metainfo" "$STAGE/usr/share/icons" "$STAGE/usr/share/doc/cfa4"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+install -d "$STAGE/usr/share/cfa4/control-surfaces"
+install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
+for f in "$ROOT"/crates/engine/profiles/*.json; do
+  cmp -s "$f" "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")" || { echo "profile $(basename "$f") differs from its source" >&2; exit 1; }
+  [ "$(stat -c %a "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")")" = 644 ] || { echo "profile $(basename "$f") is not mode 0644" >&2; exit 1; }
+done
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
 cp -R "$ROOT/assets/credits/hicolor" "$STAGE/usr/share/icons/"
 CFA4_THIRD_PARTY_LICENSES_FILE="$work/THIRD-PARTY-LICENSES.txt" CFA4_SBOM_FILE="$work/cfa4.cdx.json" \

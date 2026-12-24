@@ -17,6 +17,7 @@ pub mod auro;
 pub mod backend_only;
 pub mod backends;
 pub mod cache;
+pub mod camera_meta;
 pub mod cancel;
 pub mod digits;
 pub mod dpx;
@@ -361,7 +362,7 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
         return Ok(Arc::new(aea::open(name, Arc::new(reader::MemReader(bytes)))?));
     }
     // APNG, animated GIF and animated WebP play as movies (#402, #87); single-frame files fall through to the stills
-    if let Some(r) = animated::open(name, &bytes) {
+    if let Some(r) = animated::from_bytes(name, bytes.clone()) {
         return Ok(Arc::new(r?));
     }
     if still::sniff(name, &bytes) {

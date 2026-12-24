@@ -435,7 +435,7 @@ class PreferencesDialog(QDialog):
         self.cameras.field = self._schema_field
         self.cameras.value = self.local.value
         # Drawing Tablets, MIDI & Control Devices (CFA4-SETTINGS-HW-005 R2, R3)
-        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets)
+        self.tablets = TabletPages(self, self._hardware_changed, pens or tablets, engine=engine)
         self.midi = MidiPages(self, engine, self._hardware_changed, lambda: self.values)
         self.midi.open_page = self.select_page
         # Controller Devices: the device catalogue (CFA4-HW-CONTROL-SURFACES-001 §6.1)
@@ -479,15 +479,15 @@ class PreferencesDialog(QDialog):
         self._enablers: list[tuple[QWidget, str]] = []
         self._watchers: list[Callable[[], None]] = []
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(20, 14, 20, 14)
+        outer.setContentsMargins(scale.px(20), scale.px(14), scale.px(20), scale.px(14))
         body = QHBoxLayout()
-        body.setSpacing(20)
+        body.setSpacing(scale.px(20))
         self.list_box = QFrame(self)
         self.list_box.setObjectName("settings.categories")
         self.list_box.setFixedWidth(LIST_W)
         self.list_box.setFrameShape(QFrame.Shape.StyledPanel)
         self.list_layout = QVBoxLayout(self.list_box)
-        self.list_layout.setContentsMargins(1, 1, 1, 1)
+        self.list_layout.setContentsMargins(scale.px(1), scale.px(1), scale.px(1), scale.px(1))
         self.list_layout.setSpacing(0)
         self.list_layout.addStretch(1)
         self.category_group = QButtonGroup(self)
@@ -719,8 +719,8 @@ class PreferencesDialog(QDialog):
         page = QWidget()
         page.setObjectName(f"settings.page.{self.page}")
         col = QVBoxLayout(page)
-        col.setContentsMargins(0, 0, 8, 0)
-        col.setSpacing(6)
+        col.setContentsMargins(0, 0, scale.px(8), 0)
+        col.setSpacing(scale.px(6))
         rows = [r for r in self.category().get("rows") or [] if isinstance(r, dict)]
         if self.page == AUDIO_PAGE:
             # the device page; the fields that take effect in the Qt GUI go on its Settings tab (D2)
@@ -791,8 +791,8 @@ class PreferencesDialog(QDialog):
             elif kind == "group":
                 box = QGroupBox(tr(str(r.get("title") or "")), parent)
                 inner = QVBoxLayout(box)
-                inner.setContentsMargins(14, 16, 14, 10)
-                inner.setSpacing(8)
+                inner.setContentsMargins(scale.px(14), scale.px(16), scale.px(14), scale.px(10))
+                inner.setSpacing(scale.px(8))
                 self._rows(box, inner, [x for x in r.get("rows") or [] if isinstance(x, dict)])
                 col.addWidget(box)
             elif kind == "note":
@@ -813,7 +813,7 @@ class PreferencesDialog(QDialog):
         row = QWidget(parent)
         h = QHBoxLayout(row)
         h.setContentsMargins(22 if f.get("indent") else 0, 0, 0, 0)
-        h.setSpacing(6)
+        h.setSpacing(scale.px(6))
         if t == "bool":
             w: QWidget = QCheckBox(tr(label), row)
             w.setObjectName(f"settings.{key}")
@@ -1124,7 +1124,7 @@ class PreferencesDialog(QDialog):
                 box = QWidget(tab_parent)
                 inner = QVBoxLayout(box)
                 inner.setContentsMargins(0, 0, 0, 0)
-                inner.setSpacing(6)
+                inner.setSpacing(scale.px(6))
                 self.label_w = 150  # the tab sits beside the device list: a narrower label column
                 self._rows(box, inner, self._audio_rows)
                 self.label_w = LABEL_W
@@ -1141,7 +1141,7 @@ class PreferencesDialog(QDialog):
                 box = QWidget(tab_parent)
                 inner = QVBoxLayout(box)
                 inner.setContentsMargins(0, 0, 0, 0)
-                inner.setSpacing(6)
+                inner.setSpacing(scale.px(6))
                 self.label_w = 150  # the tab sits beside the device list: a narrower label column
                 self._rows(box, inner, self._memory_rows)
                 self.label_w = LABEL_W
@@ -1219,7 +1219,7 @@ class PreferencesDialog(QDialog):
         card.setStyleSheet(f"QFrame#settings\\.{key.replace('.', chr(92) + '.')} {{ background: {t.field_bg};"
                            f" border: 1px solid {t.accent if active else t.field_border}; border-radius: 6px; }}")
         v = QVBoxLayout(card)
-        v.setContentsMargins(10, 10, 10, 10)
+        v.setContentsMargins(scale.px(10), scale.px(10), scale.px(10), scale.px(10))
         head = QHBoxLayout()
         name = QLabel(tr(title), card)
         f = name.font()
@@ -1272,8 +1272,8 @@ class PreferencesDialog(QDialog):
         box = QGroupBox(tr("Label Colors"), parent)
         box.setFixedWidth(scale.px(250))
         grid = QGridLayout(box)
-        grid.setHorizontalSpacing(10)
-        grid.setVerticalSpacing(5)
+        grid.setHorizontalSpacing(scale.px(10))
+        grid.setVerticalSpacing(scale.px(5))
         for i, name in enumerate(LABELS):
             lid = name.lower()
             nk, ck = f"labels.colors.{lid}.name", f"labels.colors.{lid}.color"
@@ -1412,8 +1412,8 @@ class PreferencesDialog(QDialog):
             return box
         devices = [d for d in self.surfaces.get("devices") or [] if isinstance(d, dict)]
         grid = QGridLayout()
-        grid.setHorizontalSpacing(12)
-        grid.setVerticalSpacing(4)
+        grid.setHorizontalSpacing(scale.px(12))
+        grid.setVerticalSpacing(scale.px(4))
         for c, head in enumerate((tr("Use"), tr("Device"), tr("Type"), tr("Status"), tr("Profile"), "")):
             h = QLabel(head, box)
             h.setStyleSheet(f"color: {theme.current().text_dim}; font-weight: 600;")
@@ -1519,7 +1519,7 @@ class PreferencesDialog(QDialog):
         labels = dict(self.commands())
         values = dict(value_targets())
         grid = QGridLayout()
-        grid.setHorizontalSpacing(12)
+        grid.setHorizontalSpacing(scale.px(12))
         bindings = self._bindings(self.assign_device)
         for c, head in enumerate((tr("Control"), tr("Command"))):
             h = QLabel(head, box)

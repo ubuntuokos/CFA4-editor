@@ -211,7 +211,7 @@ class EffectsPanel(QWidget):
         body.addWidget(self.tree, 1)
         body.addWidget(self.grid, 1)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 2, 2)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(2), scale.px(2))
         layout.addWidget(self.search)
         layout.addLayout(body, 1)
         self._building = False

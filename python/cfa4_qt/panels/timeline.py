@@ -3387,7 +3387,7 @@ class TimelinePanel(QWidget):
         self.setObjectName("panel.Timeline")
         self.canvas = TimelineCanvas(self)
         bar = QHBoxLayout()
-        bar.setContentsMargins(4, 2, 4, 2)
+        bar.setContentsMargins(scale.px(4), scale.px(2), scale.px(4), scale.px(2))
         self.title = QLabel(tr("Timeline"))
         bar.addWidget(self.title)
         # egui's Timeline tabs: one per open sequence (× on the shown one, drag to reorder,

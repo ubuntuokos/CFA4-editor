@@ -1033,6 +1033,8 @@
 	Color Management · {n} item	Renk Yönetimi · {n} öğe
 	Color Management · {n} items	Renk Yönetimi · {n} öğe
 	Media colour space (from file metadata): {detected}	Medya renk alanı (dosya meta verilerinden): {detected}
+	Camera metadata ({source}) suggests: {space}	Kamera üst verisi ({source}) şunu öneriyor: {space}
+	Use suggested colour space	Önerilen renk uzayını kullan
 	Override media colour space:	Medya renk alanını geçersiz kıl:
 	Decode Auro-3D height channels	Auro-3D yükseklik kanallarını çöz
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Kapalı: dosya, Auro-3D kod çözücüsü yokmuş gibi kendi kanallarını çalar.
@@ -6514,6 +6516,7 @@ export.summary	Low	düşük
 	Object	Nesne
 	Pause	Duraklat
 	Resume	Sürdür
+	This job cannot be paused.	Bu iş duraklatılamaz.
 	Skill	Beceri
 	Step	Adım
 	Apply this edit plan?	Bu kurgu planı uygulansın mı?
@@ -6875,3 +6878,89 @@ export.summary	Low	düşük
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: eğimi ve yakınlaştırma kaymasını da düzeltir.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: kameranın bütün olarak dönüşünü düzeltir. Çoğu elde çekime uygundur.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: görüntüyü bükerek paralaks titremesini de giderir. En yavaşıdır; uzun, izlenebilir çekimler gerekir.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Uygun
+	Warns	Uyarır
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Bu profilin sınırlarına bakın, kopyalayın veya değiştirin
+	Quality Check Profile	Kalite denetimi profili
+	Mandatory	Zorunlu
+	Optional	İsteğe bağlı
+	Ignore	Yoksay
+	Forbid	Yasakla
+	Require	Zorunlu tut
+	Warn	Uyar
+	Name (id)	Ad (kimlik)
+	Human review	İnsan incelemesi
+	Containers allowed	İzin verilen kapsayıcılar
+	Video codecs	Video kodekleri
+	Bit depth	Bit derinliği
+	Chroma subsampling	Renk alt örneklemesi (chroma)
+	Alpha channel	Alfa kanalı
+	Audio codecs	Ses kodekleri
+	True peak at most (dBTP)	Gerçek tepe en çok (dBTP)
+	Programme loudness (LUFS)	Programın gürlüğü (LUFS)
+	A file with decode errors always fails.	Kod çözme hatası olan dosya her zaman kalır.
+	Frame count may differ by	Kare sayısı en çok şu kadar farklı olabilir
+	Duration may differ by (ms)	Süre en çok şu kadar farklı olabilir (ms)
+	Audio and picture end apart by (ms)	Sesin ve görüntünün sonu en çok şu kadar farklı olabilir (ms)
+	Streams the plan does not expect	Planın beklemediği akışlar
+	Discard Changes	Değişiklikleri at
+	Saved.	Kaydedildi.
+	Web delivery	Web teslimi
+	Broadcast (EBU R 128)	Yayın (EBU R 128)
+	Archive: FFV1 in Matroska	Arşiv: Matroska içinde FFV1
+	Archive: ProRes in QuickTime	Arşiv: QuickTime içinde ProRes
+	Mezzanine	Ara biçim (mezzanine)
+	Blank (basic checks only)	Boş (yalnızca temel denetimler)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Akış ve indirme dosyaları: gürlük, tepeler, görüntü ve temiz kod çözme.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128'e göre yayın teslimi: -23 LUFS, gerçek tepe, kareye kadar kesin uzunluk.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Kayıpsız arşiv: Matroska içinde FFV1, en az 10 bit, en az 24 bit PCM ses.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arşiv veya ana kopya: QuickTime içinde ProRes 422 HQ veya 4444, PCM ses.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Adımlar arası çalışma kopyası: ProRes veya DNxHR, PCM ses, insan incelemesi isteğe bağlı.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Yalnızca açar, kodunu çözer ve kareleri sayar: kendi sınırlarınız için bir başlangıç noktası.
+	from	başlangıç
+	to	bitiş
+	Built-in	Yerleşik
+	Requirement	Gereksinim
+	Passes from	Şundan itibaren uygun
+	Passes to	Şuna kadar uygun
+	Warns outside	Dışında uyarır
+	Container and video	Kapsayıcı ve video
+	Checks	Denetimler
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Bu yerleşik bir profildir. Ona kendi adınızı verip kaydedin: kopyayı istediğiniz gibi değiştirebilirsiniz.
+	Your own profile. Saving it raises its version.	Kendi profiliniz. Kaydetmek sürümünü artırır.
+	Save as My Profile	Profilim olarak kaydet
+	Needed	Doldurulması zorunlu
+	Not a valid value	Geçersiz değer
+	Needed when a warning band is set	Uyarı aralığı verildiğinde zorunlu
+	Needed when a warning list is set	Uyarı listesi verildiğinde zorunlu
+	Some values are not valid; they are marked next to the field.	Bazı değerler geçersiz; alanın yanında işaretlendi.
+	Unknown	Bilinmiyor
+	LUT Information	LUT bilgileri
+	Input Color Space	Giriş renk uzayı
+	Output Color Space	Çıkış renk uzayı
+	LUT Type	LUT türü
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} bekliyor, ancak klip sinyali {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Çift log dönüşümü: klip zaten {space} biçiminden çözülüyor.
+	Halation	Halasyon
+	Dither 8-bit output	8 bit çıktıya titreme (dithering) uygula
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Yumuşak geçişlerdeki şeritlenmeyi azaltır; 10 bit ve HDR çıktıyı etkilemez
+	Monitor Assist	Monitör Yardımcıları
+	Monitoring LUT	İzleme LUT'u
+	False Color	Sahte Renk
+	Zebra Stripes	Zebra çizgileri
+	Gamut and Clipping Warning	Gamut ve Kırpma Uyarısı
+	Assist Levels…	Yardımcı Düzeyleri…
+	SDR levels (IRE)	SDR düzeyleri (IRE)
+	HDR levels (cd/m²)	HDR düzeyleri (cd/m²)
+	False color level {n}	Sahte renk düzeyi {n}
+	Zebra low	Alt zebra
+	Zebra high	Üst zebra
+	The levels must ascend.	Düzeyler artan sırada olmalıdır.
+	The monitoring LUT is no longer in the project.	İzleme LUT'u artık projede değil.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Çekirdek tarafından algılandı
+	Kernel driver	Çekirdek sürücüsü
+	Reported by the hardware, not measured.	Donanım bildirdi, ölçülmedi.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Şifrelenmiş bir Interop kompozisyonunun altyazıları şifresizdir, çünkü Interop altyazıları şifrelenemez (ISDCF Doc 14)

@@ -58,3 +58,27 @@ fn bad_parameters_are_errors_not_panics() {
     assert!(s.execute("mi.search", json!({"text": "a", "limit": 1_000_000})).is_err());
     assert!(s.journal.is_empty(), "the index commands are not project edits");
 }
+
+/// MI-N3 (CFA4-MEDIA-INTELLIGENCE-001 I.4): every `mi.*` command label is translated in the two
+/// mandatory catalogs (a missing, empty or untranslated entry fails).
+#[test]
+fn every_mi_command_label_is_translated_into_hu_and_es() {
+    let catalogs = [("hu", include_str!("../../../i18n/hu.tsv")), ("es", include_str!("../../../i18n/es.tsv"))];
+    let labels: Vec<(&str, &str)> = crate::commands::command_specs().iter().filter(|c| c.id.starts_with("mi.")).map(|c| (c.id, c.label)).collect();
+    assert!(labels.len() >= 3, "the mi.* commands are registered: {labels:?}");
+    for (code, text) in catalogs {
+        for (id, label) in &labels {
+            let translated = text
+                .lines()
+                .filter(|l| !l.starts_with('#'))
+                .filter_map(|l| {
+                    let mut f = l.split('\t');
+                    let (_context, source, target) = (f.next()?, f.next()?, f.next()?);
+                    (source == *label).then_some(target)
+                })
+                .next();
+            let target = translated.unwrap_or_else(|| panic!("{id}: `{label}` has no `{code}` translation"));
+            assert!(!target.trim().is_empty() && target != *label, "{id}: the `{code}` translation of `{label}` is empty or the source");
+        }
+    }
+}

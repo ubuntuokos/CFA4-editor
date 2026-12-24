@@ -1017,6 +1017,8 @@
 	Color Management · {n} item	Správa barev · {n} položka
 	Color Management · {n} items	Správa barev · položky: {n}
 	Media colour space (from file metadata): {detected}	Barevný prostor média (z metadat souboru): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadata kamery ({source}) navrhují: {space}
+	Use suggested colour space	Použít navržený barevný prostor
 	Override media colour space:	Přepsat barevný prostor média:
 	Decode Auro-3D height channels	Dekódovat výškové kanály Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Vypnuto: soubor přehrává vlastní kanály, jako bez dekodéru Auro-3D.
@@ -6513,6 +6515,7 @@ export.summary	Low	nízká
 	Object	Objekt
 	Pause	Pozastavit
 	Resume	Pokračovat
+	This job cannot be paused.	Tuto úlohu nelze pozastavit.
 	Skill	Dovednost
 	Step	Krok
 	Apply this edit plan?	Použít tento plán střihu?
@@ -6874,3 +6877,89 @@ export.summary	Low	nízká
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: opravuje i náklon a drift přiblížení.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: opravuje otočení kamery jako celku. Vhodné pro většinu záběrů z ruky.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ohýbá obraz, aby odstranil i chvění z paralaxy. Nejpomalejší; potřebuje dlouhé, sledovatelné záběry.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vyhovuje
+	Warns	Varuje
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Prohlédněte si, zkopírujte nebo změňte meze tohoto profilu
+	Quality Check Profile	Profil kontroly kvality
+	Mandatory	Povinné
+	Optional	Volitelné
+	Ignore	Ignorovat
+	Forbid	Zakázat
+	Require	Vyžadovat
+	Warn	Varování
+	Name (id)	Název (id)
+	Human review	Lidská kontrola
+	Containers allowed	Povolené kontejnery
+	Video codecs	Videokodeky
+	Bit depth	Bitová hloubka
+	Chroma subsampling	Podvzorkování barev (chroma)
+	Alpha channel	Alfa kanál
+	Audio codecs	Zvukové kodeky
+	True peak at most (dBTP)	Skutečná špička nejvýše (dBTP)
+	Programme loudness (LUFS)	Hlasitost programu (LUFS)
+	A file with decode errors always fails.	Soubor s chybami dekódování vždy propadne.
+	Frame count may differ by	Počet snímků se smí lišit nejvýše o
+	Duration may differ by (ms)	Délka se smí lišit nejvýše o (ms)
+	Audio and picture end apart by (ms)	Konec zvuku a obrazu se smí lišit nejvýše o (ms)
+	Streams the plan does not expect	Streamy, které plán neočekává
+	Discard Changes	Zahodit změny
+	Saved.	Uloženo.
+	Web delivery	Webové publikování
+	Broadcast (EBU R 128)	Vysílání (EBU R 128)
+	Archive: FFV1 in Matroska	Archiv: FFV1 v Matroska
+	Archive: ProRes in QuickTime	Archiv: ProRes v QuickTime
+	Mezzanine	Mezistupeň (mezzanine)
+	Blank (basic checks only)	Prázdný (jen základní kontroly)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Soubory pro streamování a stahování: hlasitost, špičky, obraz a čisté dekódování.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Předání pro vysílání podle EBU R 128: -23 LUFS, skutečná špička, délka přesná na snímek.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Bezeztrátový archiv: FFV1 v Matroska, alespoň 10 bitů, PCM zvuk alespoň 24 bitů.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archiv nebo master: ProRes 422 HQ nebo 4444 v QuickTime, PCM zvuk.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Pracovní kopie mezi kroky: ProRes nebo DNxHR, PCM zvuk, lidská kontrola není povinná.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Jen otevře, dekóduje a spočítá snímky: výchozí bod pro vlastní meze.
+	from	od
+	to	do
+	Built-in	Vestavěné
+	Requirement	Požadavek
+	Passes from	Vyhovuje od
+	Passes to	Vyhovuje do
+	Warns outside	Varuje mimo
+	Container and video	Kontejner a video
+	Checks	Kontroly
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Toto je vestavěný profil. Dejte mu vlastní název a uložte ho: kopii můžete libovolně upravit.
+	Your own profile. Saving it raises its version.	Vlastní profil. Uložením se zvýší jeho verze.
+	Save as My Profile	Uložit jako můj profil
+	Needed	Povinné vyplnit
+	Not a valid value	Neplatná hodnota
+	Needed when a warning band is set	Povinné, je-li zadáno pásmo varování
+	Needed when a warning list is set	Povinné, je-li zadán seznam varování
+	Some values are not valid; they are marked next to the field.	Některé hodnoty nejsou platné; jsou označeny u pole.
+	Unknown	Neznámé
+	LUT Information	Informace o LUT
+	Input Color Space	Vstupní barevný prostor
+	Output Color Space	Výstupní barevný prostor
+	LUT Type	Typ LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT očekává {lut}, ale signál klipu je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvojitý převod z logu: klip je již dekódován z {space}.
+	Halation	Halace
+	Dither 8-bit output	Rozptylování 8bitového výstupu
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Omezuje pruhování v plynulých přechodech; na 10bitový a HDR výstup nemá vliv
+	Monitor Assist	Pomůcky monitoru
+	Monitoring LUT	Náhledová LUT
+	False Color	Falešné barvy
+	Zebra Stripes	Zebra pruhy
+	Gamut and Clipping Warning	Upozornění na gamut a ořez
+	Assist Levels…	Úrovně pomůcek…
+	SDR levels (IRE)	Úrovně SDR (IRE)
+	HDR levels (cd/m²)	Úrovně HDR (cd/m²)
+	False color level {n}	Úroveň falešných barev {n}
+	Zebra low	Dolní zebra
+	Zebra high	Horní zebra
+	The levels must ascend.	Úrovně musí být vzestupné.
+	The monitoring LUT is no longer in the project.	Náhledová LUT už v projektu není.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zjištěno jádrem
+	Kernel driver	Ovladač jádra
+	Reported by the hardware, not measured.	Hlásí hardware, neměřeno.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrovaná kompozice Interop má titulky nešifrované, protože titulky Interop nelze šifrovat (ISDCF Doc 14)

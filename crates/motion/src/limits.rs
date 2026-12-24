@@ -14,3 +14,13 @@ pub const MAX_UNITS: usize = 100_000;
 pub const MAX_COPIES: usize = 10_000;
 /// Most points one trimmed path may be sampled into.
 pub const MAX_TRIM_POINTS: usize = 4097;
+/// Most full turns of a spiral layout (either direction).
+pub const MAX_SPIRAL_TURNS: f64 = 1_000.0;
+/// Most keyframes of one effector.
+pub const MAX_EFFECTOR_KEYS: usize = 64;
+/// Most particles one frame of an emitter may return (N-7).
+pub const MAX_PARTICLES: usize = 20_000;
+/// Highest birth rate of an emitter, particles per second.
+pub const MAX_RATE: f64 = 1000.0;
+/// Longest particle lifetime, seconds.
+pub const MAX_LIFE: f64 = 3600.0;

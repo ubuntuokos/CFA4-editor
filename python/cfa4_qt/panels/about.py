@@ -120,7 +120,7 @@ class AboutDialog(QDialog):
         self.table = False
 
         tabs = QHBoxLayout()
-        tabs.setSpacing(2)
+        tabs.setSpacing(scale.px(2))
         self.tab_group = QButtonGroup(self)
         self.stack = QStackedWidget(self)
         self.tabs: dict[str, QToolButton] = {}
@@ -287,8 +287,8 @@ class AboutDialog(QDialog):
             lay.addStretch(1)
         elif self.table:
             grid = QGridLayout(body)
-            grid.setHorizontalSpacing(12)
-            grid.setVerticalSpacing(2)
+            grid.setHorizontalSpacing(scale.px(12))
+            grid.setVerticalSpacing(scale.px(2))
             for i, (key, label, header) in enumerate(cr.SORT_KEYS):
                 arrow = (" ▲" if self.ascending else " ▼") if key == self.key else ""
                 b = QToolButton(body)
@@ -342,7 +342,7 @@ class AboutDialog(QDialog):
         body = QWidget()
         body.setObjectName("about.models")
         grid = QGridLayout(body)
-        grid.setHorizontalSpacing(12)
+        grid.setHorizontalSpacing(scale.px(12))
         for col, h in enumerate((tr("Company"), tr("Model"), tr("Version"), tr("Commits"), tr("% of all commits"), tr("Lines +/−"))):
             label = QLabel(h, body)
             f = label.font()

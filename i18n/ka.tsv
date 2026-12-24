@@ -1085,6 +1085,8 @@
 	Color Management · {n} item	ფერების მართვა · {n} ელემენტი
 	Color Management · {n} items	ფერების მართვა · {n} ელემენტი
 	Media colour space (from file metadata): {detected}	მედიის ფერთა სივრცე (ფაილის მეტამონაცემებიდან): {detected}
+	Camera metadata ({source}) suggests: {space}	კამერის მეტამონაცემები ({source}) გთავაზობთ: {space}
+	Use suggested colour space	შემოთავაზებული ფერთა სივრცის გამოყენება
 	Override media colour space:	მედიის ფერთა სივრცის ჩანაცვლება:
 	Decode Auro-3D height channels	Auro-3D სიმაღლის არხების დეკოდირება
 	Off: the file plays its own channels, as without an Auro-3D decoder.	გამორთული: ფაილი თავის არხებს უკრავს, როგორც Auro-3D დეკოდერის გარეშე.
@@ -6516,6 +6518,7 @@ export.summary	Low	დაბალი
 	Object	ობიექტი
 	Pause	პაუზა
 	Resume	გაგრძელება
+	This job cannot be paused.	ამ დავალების პაუზაზე დაყენება შეუძლებელია.
 	Skill	უნარი
 	Step	ნაბიჯი
 	Apply this edit plan?	გამოვიყენოთ ეს რედაქტირების გეგმა?
@@ -6877,3 +6880,89 @@ export.summary	Low	დაბალი
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: ასწორებს დახრასაც და ზუმის დრეიფსაც.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: ასწორებს კამერის მობრუნებას მთლიანად. კარგია ხელით გადაღებული კადრების უმრავლესობისთვის.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: ხრის გამოსახულებას პარალაქსის ცახცახის მოსაშორებლადაც. ყველაზე ნელია; გრძელი, თვალმოსადევნებელი კადრები სჭირდება.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	აკმაყოფილებს
+	Warns	აფრთხილებს
+	Profile…	პროფილი…
+	Look at, copy or change the limits of this profile	ნახეთ, დააკოპირეთ ან შეცვალეთ ამ პროფილის ზღვრები
+	Quality Check Profile	ხარისხის შემოწმების პროფილი
+	Mandatory	სავალდებულო
+	Optional	არასავალდებულო
+	Ignore	იგნორირება
+	Forbid	აკრძალვა
+	Require	მოთხოვნა
+	Warn	გაფრთხილება
+	Name (id)	სახელი (id)
+	Human review	ადამიანის მიერ შემოწმება
+	Containers allowed	დაშვებული კონტეინერები
+	Video codecs	ვიდეოკოდეკები
+	Bit depth	ბიტური სიღრმე
+	Chroma subsampling	ფერის ქვედისკრეტიზაცია (chroma)
+	Alpha channel	ალფა არხი
+	Audio codecs	აუდიოკოდეკები
+	True peak at most (dBTP)	ჭეშმარიტი პიკი მაქსიმუმ (dBTP)
+	Programme loudness (LUFS)	პროგრამის სიმძლავრე (LUFS)
+	A file with decode errors always fails.	დეკოდირების შეცდომების მქონე ფაილი ყოველთვის ვერ გადის.
+	Frame count may differ by	კადრების რაოდენობა შეიძლება განსხვავდებოდეს მაქსიმუმ
+	Duration may differ by (ms)	ხანგრძლივობა შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Audio and picture end apart by (ms)	ხმისა და სურათის დასასრული შეიძლება განსხვავდებოდეს მაქსიმუმ (ms)
+	Streams the plan does not expect	ნაკადები, რომლებსაც გეგმა არ ელოდება
+	Discard Changes	ცვლილებების გაუქმება
+	Saved.	შენახულია.
+	Web delivery	ვებ-მიწოდება
+	Broadcast (EBU R 128)	მაუწყებლობა (EBU R 128)
+	Archive: FFV1 in Matroska	არქივი: FFV1 Matroska-ში
+	Archive: ProRes in QuickTime	არქივი: ProRes QuickTime-ში
+	Mezzanine	შუალედური (mezzanine)
+	Blank (basic checks only)	ცარიელი (მხოლოდ ძირითადი შემოწმებები)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	ფაილები სტრიმინგისა და ჩამოტვირთვისთვის: სიმძლავრე, პიკები, სურათი და სუფთა დეკოდირება.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	მაუწყებლობისთვის გადაცემა EBU R 128-ის მიხედვით: -23 LUFS, ჭეშმარიტი პიკი, კადრამდე ზუსტი სიგრძე.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	დანაკარგების გარეშე არქივი: FFV1 Matroska-ში, მინიმუმ 10 ბიტი, PCM ხმა მინიმუმ 24 ბიტით.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	არქივი ან მასტერი: ProRes 422 HQ ან 4444 QuickTime-ში, PCM ხმა.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	სამუშაო ასლი ეტაპებს შორის: ProRes ან DNxHR, PCM ხმა, ადამიანის მიერ შემოწმება არასავალდებულოა.
+	Only opens, decodes and counts frames: a starting point for your own limits.	მხოლოდ ხსნის, აკოდირებს და ითვლის კადრებს: საწყისი წერტილი თქვენი საკუთარი ზღვრებისთვის.
+	from	დან
+	to	მდე
+	Built-in	ჩაშენებული
+	Requirement	მოთხოვნა
+	Passes from	აკმაყოფილებს დან
+	Passes to	აკმაყოფილებს მდე
+	Warns outside	აფრთხილებს ამის გარეთ
+	Container and video	კონტეინერი და ვიდეო
+	Checks	შემოწმებები
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	ეს ჩაშენებული პროფილია. მიანიჭეთ საკუთარი სახელი და შეინახეთ: ასლის შეცვლა თავისუფლად შეგიძლიათ.
+	Your own profile. Saving it raises its version.	თქვენი საკუთარი პროფილი. შენახვა აზრდის მის ვერსიას.
+	Save as My Profile	შენახვა ჩემს პროფილად
+	Needed	სავალდებულოა შევსება
+	Not a valid value	არასწორი მნიშვნელობა
+	Needed when a warning band is set	სავალდებულოა, როცა გაფრთხილების ზოლია მითითებული
+	Needed when a warning list is set	სავალდებულოა, როცა გაფრთხილების სიაა მითითებული
+	Some values are not valid; they are marked next to the field.	ზოგიერთი მნიშვნელობა არასწორია; ისინი ველის გვერდითაა მონიშნული.
+	Unknown	უცნობი
+	LUT Information	LUT-ის ინფორმაცია
+	Input Color Space	შესავალი ფერთა სივრცე
+	Output Color Space	გამომავალი ფერთა სივრცე
+	LUT Type	LUT-ის ტიპი
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ელოდება {lut}-ს, მაგრამ კლიპის სიგნალია {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ორმაგი log-გარდაქმნა: კლიპი უკვე დეკოდირებულია {space}-დან.
+	Halation	ჰალაცია
+	Dither 8-bit output	8-ბიტიანი გამოტანის დიზერინგი
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	ამცირებს ზოლებს მდორე გრადიენტებში; 10-ბიტიან და HDR გამოტანაზე არ მოქმედებს
+	Monitor Assist	მონიტორის დამხმარეები
+	Monitoring LUT	მონიტორინგის LUT
+	False Color	ცრუ ფერები
+	Zebra Stripes	ზებრა ზოლები
+	Gamut and Clipping Warning	გამისა და ჩამოჭრის გაფრთხილება
+	Assist Levels…	დამხმარეების დონეები…
+	SDR levels (IRE)	SDR დონეები (IRE)
+	HDR levels (cd/m²)	HDR დონეები (cd/m²)
+	False color level {n}	ცრუ ფერის დონე {n}
+	Zebra low	ქვედა ზებრა
+	Zebra high	ზედა ზებრა
+	The levels must ascend.	დონეები ზრდადი უნდა იყოს.
+	The monitoring LUT is no longer in the project.	მონიტორინგის LUT აღარ არის პროექტში.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	ბირთვის მიერ აღმოჩენილი
+	Kernel driver	ბირთვის დრაივერი
+	Reported by the hardware, not measured.	აპარატურის მიერ მოცემული, გაუზომავი.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	დაშიფრულ Interop კომპოზიციას სუბტიტრები დაუშიფრავი აქვს, რადგან Interop სუბტიტრების დაშიფვრა შეუძლებელია (ISDCF Doc 14)

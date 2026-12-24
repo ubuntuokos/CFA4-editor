@@ -408,6 +408,8 @@
 	Color Management · {n} item	Управление цветом · {n} элемент
 	Color Management · {n} items	Управление цветом · {n} элементов
 	Media colour space (from file metadata): {detected}	Цветовое пространство медиа (из метаданных файла): {detected}
+	Camera metadata ({source}) suggests: {space}	Метаданные камеры ({source}) предлагают: {space}
+	Use suggested colour space	Использовать предложенное цветовое пространство
 	Override media colour space:	Переопределить цветовое пространство медиа:
 	Use file metadata	Использовать метаданные файла
 	Sequence Color Management	Управление цветом секвенции
@@ -6495,6 +6497,7 @@
 	Object	Объект
 	Pause	Пауза
 	Resume	Продолжить
+	This job cannot be paused.	Эту задачу нельзя приостановить.
 	Skill	Навык
 	Step	Шаг
 	Apply this edit plan?	Применить этот план правок?
@@ -6857,3 +6860,89 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: также исправляет наклон и дрейф масштаба.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: исправляет поворот камеры в целом. Подходит для большинства съёмок с рук.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: изгибает кадр, убирая и дрожание от параллакса. Самый медленный; нужны длинные, отслеживаемые кадры.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Соответствует
+	Warns	Предупреждает
+	Profile…	Профиль…
+	Look at, copy or change the limits of this profile	Просмотреть, скопировать или изменить границы этого профиля
+	Quality Check Profile	Профиль проверки качества
+	Mandatory	Обязательно
+	Optional	Необязательно
+	Ignore	Игнорировать
+	Forbid	Запретить
+	Require	Требовать
+	Warn	Предупреждать
+	Name (id)	Имя (id)
+	Human review	Проверка человеком
+	Containers allowed	Разрешённые контейнеры
+	Video codecs	Видеокодеки
+	Bit depth	Разрядность
+	Chroma subsampling	Субдискретизация цвета (chroma)
+	Alpha channel	Альфа-канал
+	Audio codecs	Аудиокодеки
+	True peak at most (dBTP)	Истинный пик не более (dBTP)
+	Programme loudness (LUFS)	Громкость программы (LUFS)
+	A file with decode errors always fails.	Файл с ошибками декодирования всегда не проходит проверку.
+	Frame count may differ by	Число кадров может отличаться не более чем на
+	Duration may differ by (ms)	Длительность может отличаться не более чем на (мс)
+	Audio and picture end apart by (ms)	Конец звука и картинки может отличаться не более чем на (мс)
+	Streams the plan does not expect	Потоки, которых план не ожидает
+	Discard Changes	Отменить изменения
+	Saved.	Сохранено.
+	Web delivery	Веб-выдача
+	Broadcast (EBU R 128)	Вещание (EBU R 128)
+	Archive: FFV1 in Matroska	Архив: FFV1 в Matroska
+	Archive: ProRes in QuickTime	Архив: ProRes в QuickTime
+	Mezzanine	Промежуточный (mezzanine)
+	Blank (basic checks only)	Пустой (только базовые проверки)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Файлы для стриминга и загрузки: громкость, пики, картинка и чистое декодирование.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Сдача для вещания по EBU R 128: −23 LUFS, истинный пик, длина с точностью до кадра.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Архив без потерь: FFV1 в Matroska, не менее 10 бит, PCM-звук не менее 24 бит.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Архив или мастер: ProRes 422 HQ или 4444 в QuickTime, PCM-звук.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Рабочая копия между шагами: ProRes или DNxHR, PCM-звук, проверка человеком необязательна.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Только открывает, декодирует и считает кадры: отправная точка для ваших собственных границ.
+	from	от
+	to	до
+	Built-in	Встроенные
+	Requirement	Требование
+	Passes from	Соответствует от
+	Passes to	Соответствует до
+	Warns outside	Предупреждает за пределами
+	Container and video	Контейнер и видео
+	Checks	Проверки
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Это встроенный профиль. Дайте ему своё имя и сохраните: копию можно свободно менять.
+	Your own profile. Saving it raises its version.	Ваш собственный профиль. При сохранении его версия повышается.
+	Save as My Profile	Сохранить как мой профиль
+	Needed	Обязательно заполнить
+	Not a valid value	Недопустимое значение
+	Needed when a warning band is set	Обязательно, если задана полоса предупреждения
+	Needed when a warning list is set	Обязательно, если задан список предупреждений
+	Some values are not valid; they are marked next to the field.	Некоторые значения недопустимы; они отмечены рядом с полем.
+	Unknown	Неизвестно
+	LUT Information	Сведения о LUT
+	Input Color Space	Входное цветовое пространство
+	Output Color Space	Выходное цветовое пространство
+	LUT Type	Тип LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT ожидает {lut}, а сигнал клипа — {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Двойное log-преобразование: клип уже декодируется из {space}.
+	Halation	Ореол (галация)
+	Dither 8-bit output	Дизеринг 8-битного вывода
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Уменьшает полосы на плавных градиентах; не влияет на 10-битный и HDR-вывод
+	Monitor Assist	Вспомогательные режимы монитора
+	Monitoring LUT	LUT мониторинга
+	False Color	Ложные цвета
+	Zebra Stripes	Зебра
+	Gamut and Clipping Warning	Предупреждение о гамуте и клиппинге
+	Assist Levels…	Уровни вспомогательных режимов…
+	SDR levels (IRE)	Уровни SDR (IRE)
+	HDR levels (cd/m²)	Уровни HDR (кд/м²)
+	False color level {n}	Уровень ложных цветов {n}
+	Zebra low	Нижняя зебра
+	Zebra high	Верхняя зебра
+	The levels must ascend.	Уровни должны идти по возрастанию.
+	The monitoring LUT is no longer in the project.	LUT мониторинга больше нет в проекте.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Обнаружено ядром
+	Kernel driver	Драйвер ядра
+	Reported by the hardware, not measured.	Сообщено оборудованием, не измерено.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	У зашифрованной композиции Interop субтитры не зашифрованы, потому что субтитры Interop нельзя шифровать (ISDCF Doc 14)

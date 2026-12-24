@@ -125,7 +125,12 @@ pub fn inspect(s: &Session, p: &Value) -> Result<Value, String> {
     out["start"] = json!(it.start.0);
     out["end"] = json!(it.end().0);
     out["params"] = Value::Object(params);
-    out["luts"] = json!({"input": input, "look": look});
+    let spaces: Vec<Value> = cfa4_render::luts::spaces().map(|(id, label)| json!({"id": id, "label": label})).collect();
+    out["luts"] = json!({"input": input, "look": look, "spaces": spaces});
+    out["warnings"] = cfa4_render::luts::check_clip(&s.project, seq, it)
+        .iter()
+        .map(|w| json!({"slot": w.slot, "code": w.code.id(), "lutSpace": w.lut_space.label(), "signalSpace": w.signal_space.label()}))
+        .collect();
     Ok(out)
 }
 
@@ -180,6 +185,8 @@ mod tests {
         assert_eq!(p["look"]["options"][1], json!("Teal & Orange"));
         assert_eq!(p["hsl_on"]["value"], json!(false));
         assert_eq!(p["input_lut"]["name"], json!("None"));
+        assert_eq!(r["warnings"], json!([]));
+        assert!(r["luts"]["spaces"].as_array().is_some_and(|l| l.iter().any(|c| c["id"] == json!("rec709"))), "{r}");
         assert_eq!(p["wheel_midtones"]["value"], json!([0.0, 0.0]));
         let luma = p["curve_luma"]["line"].as_array().expect("luma line");
         assert_eq!(luma.len(), LINE_POINTS);
@@ -195,7 +202,11 @@ mod tests {
         assert_eq!(r["params"]["curve_luma"]["value"].as_array().map(Vec::len), Some(3));
         assert!(r["params"]["curve_luma"]["line"][64].as_f64().is_some_and(|y| y > 0.6), "{r}");
         assert_eq!(r["params"]["hsl_on"]["value"], json!(true));
-        // selection: the first selected video clip
+        // a Rec. 709 look in an HDR sequence is named in the panel
+        s.execute("lumetri.setLook", json!({"clip": clip, "lut": "builtin:cc0-cinematic"})).expect("look");
+        s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-pq"})).expect("hdr");
+        let r = inspect(&s, &json!({"clip": clip})).expect("inspect");
+        assert_eq!(r["warnings"], json!([{"slot": "look_lut", "code": "space_mismatch", "lutSpace": "Rec. 709", "signalSpace": "Rec. 2100 PQ"}]));
         s.execute("timeline.select", json!({"clips": [clip]})).expect("select");
         assert_eq!(inspect(&s, &json!({})).expect("inspect")["clip"], json!(clip));
     }

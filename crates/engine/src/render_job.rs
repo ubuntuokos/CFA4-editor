@@ -6,11 +6,17 @@
 //!
 //! | Command | Does |
 //! |---|---|
-//! | `render.status` `{"job":id}` | state and the latest event of one job |
+//! | `render.status` `{"job":id}` | state, `can_pause` and the latest event of one job |
 //! | `render.list` | the same for every job |
 //! | `render.cancel` `{"job":id}` | asks the job to stop (cooperative, same flag as `jobs.cancel`) |
 //! | `render.pause` `{"job":id}` | holds a running job between batches; the state becomes `paused` |
 //! | `render.resume` `{"job":id}` | lets a paused job go on; the output is the same as without the pause |
+//!
+//! Whether a job can be held is told **before** the client asks: `render.status` and `render.list`
+//! carry `can_pause` ([`can_pause`]: an export written batch by batch that is still running or
+//! paused), and `jobs.list` carries `pausable` for every job (`false` for one that is written in one
+//! piece), so a client shows a disabled Pause with the reason instead of an error after the click
+//! (N-4, CFA4-UNREAL-CAPABILITY-ADAPTATION-001).
 //!
 //! Pause and resume set the same flag as `export.queue.pause` / `export.queue.resume`
 //! ([`cfa4_export::Progress::pause`]). Only an export written batch by batch can hold
@@ -42,6 +48,14 @@ pub fn state_of(job: &Job) -> RenderState {
     }
 }
 
+/// Whether `render.pause` would hold `job` now: it is written batch by batch
+/// ([`cfa4_export::stepped`]) and is neither finished nor being cancelled. The check is the one
+/// `set_paused` makes, so a client that greys the button out on `false` never hides a pause that
+/// would have worked, and one that offers it on `true` gets no error for the same reason.
+pub fn can_pause(s: &crate::Session, job: &Job) -> bool {
+    s.export_pausable.contains(&job.id) && matches!(state_of(job), RenderState::Running | RenderState::Paused)
+}
+
 /// The latest report of `job`: a progress event while it runs or when it completes, a warning
 /// carrying the error when it failed (a cancel is not a failure and carries no warning).
 pub fn event_of(job: &Job) -> RenderEvent {
@@ -58,12 +72,13 @@ pub fn event_of(job: &Job) -> RenderEvent {
     RenderEvent::progress(&id, done, total, eta_ms, &status)
 }
 
-fn status_json(job: &Job) -> Value {
+fn status_json(s: &crate::Session, job: &Job) -> Value {
     let event = event_of(job);
     json!({
         "job": job.id,
         "label": job.label,
         "state": state_of(job),
+        "can_pause": can_pause(s, job),
         "event": event,
     })
 }
@@ -97,7 +112,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             run: |s, p| {
                 let id = u64_p(p, "job").ok_or_else(|| bad("render.status", "need `job`"))?;
                 let j = s.jobs.iter().find(|j| j.id == id).ok_or_else(|| bad("render.status", "no such job"))?;
-                Ok(status_json(j))
+                Ok(status_json(s, j))
             },
             journal: false,
         },
@@ -108,7 +123,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             shortcut: None,
             params: "{}",
             enabled: always,
-            run: |s, _| Ok(Value::Array(s.jobs.iter().map(status_json).collect())),
+            run: |s, _| Ok(Value::Array(s.jobs.iter().map(|j| status_json(s, j)).collect())),
             journal: false,
         },
         CommandSpec {
@@ -339,6 +354,47 @@ mod command_tests {
         assert!(s.execute("render.resume", json!({"job": job})).is_err());
         assert!(s.execute("render.pause", json!({"job": 99_999_u64})).is_err());
         assert!(s.execute("render.resume", json!({})).is_err());
+    }
+
+    /// N-4: the client learns before the click whether a job can be held. A job written in one piece
+    /// (WAV) says `can_pause: false` / `pausable: false` and `render.pause` is still an error for it;
+    /// a stepped export (MJPEG) says `true` while it runs and while it is paused, and `false` once it
+    /// has finished. `render.list` and `jobs.list` agree with `render.status`.
+    #[test]
+    fn the_pause_ability_is_told_before_the_click() {
+        let dir = std::env::temp_dir().join(format!("cfa4-render-can-pause-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let params = |name: &str, format: &str, end: f64| json!({"path": dir.join(name).to_string_lossy(), "format": format, "range": "custom", "startSeconds": 0, "endSeconds": end});
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+
+        let wav = s.execute("file.exportMedia", params("a.wav", "wav", 0.25)).unwrap()["job"].as_u64().unwrap();
+        let st = state(&mut s, wav);
+        assert_eq!(st["can_pause"], false, "{st}");
+        let listed = s.execute("jobs.list", json!({})).unwrap();
+        let entry = listed.as_array().unwrap().iter().find(|j| j["id"] == wav).unwrap();
+        assert_eq!(entry["pausable"], false, "{entry}");
+        assert!(s.execute("render.pause", json!({"job": wav})).is_err(), "what is announced as not pausable must also be refused");
+
+        let mov = s.execute("file.exportMedia", params("b.mov", "mjpeg", 2.0)).unwrap()["job"].as_u64().unwrap();
+        let st = state(&mut s, mov);
+        assert_eq!(st["can_pause"], true, "{st}");
+        assert!(s.execute("render.list", json!({})).unwrap().as_array().unwrap().iter().any(|j| j["job"] == mov && j["can_pause"] == true));
+        let listed = s.execute("jobs.list", json!({})).unwrap();
+        assert_eq!(listed.as_array().unwrap().iter().find(|j| j["id"] == mov).unwrap()["pausable"], true);
+        assert_eq!(s.execute("render.pause", json!({"job": mov})).unwrap()["state"], "paused");
+        assert_eq!(state(&mut s, mov)["can_pause"], true, "a paused job can be resumed, so the control stays");
+        s.execute("render.resume", json!({"job": mov})).unwrap();
+        let mut end = json!(null);
+        for _ in 0..2400 {
+            end = state(&mut s, mov);
+            if end["state"] != "running" {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(25));
+        }
+        assert_eq!(end["state"], "completed", "{end}");
+        assert_eq!(end["can_pause"], false, "a finished job cannot be held: {end}");
     }
 
     /// A cancel ends a pause: the job does not stay held forever.

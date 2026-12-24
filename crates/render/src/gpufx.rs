@@ -387,6 +387,16 @@ pub enum FxOp {
         color: f32,
         seed: u32,
     },
+    /// Halation: highlights brighter than `thr` (linear light, peak channel) scatter into their
+    /// surroundings. The excess over `thr` is blurred by the box passes `rx` / `ry` (outside the
+    /// frame counts as dark); what the blur adds beyond the pixel's own excess is tinted by
+    /// `tint` (linear colour × strength) and added. No clamp, so HDR highlights survive.
+    Halation {
+        thr: f32,
+        tint: [f32; 3],
+        rx: Vec<u32>,
+        ry: Vec<u32>,
+    },
     Mirror {
         cx: f32,
         cy: f32,
@@ -515,6 +525,7 @@ pub const GPU_EFFECTS: &[&str] = &[
     "stereo_parallax",
     "six_point_pin",
     "film_grain",
+    "halation",
     "low_light",
     "skin_smoothing",
     "halftone",
@@ -551,6 +562,42 @@ pub const GPU_EFFECTS: &[&str] = &[
     "video_limiter",
     "lumetri",
 ];
+
+/// How far the peak channel of a premultiplied pixel reaches above the threshold. `fx.wgsl`
+/// (`halation_excess`) mirrors this.
+fn halation_excess(p: &[f32], thr: f32) -> f32 {
+    let &[r, g, b, a] = p else { return 0.0 };
+    let s = r.max(g).max(b) - thr * a;
+    // NaN and negatives are no light; the cap keeps the running-sum blur finite
+    if s > 0.0 { s.min(1e4) } else { 0.0 }
+}
+
+/// [`FxOp::Halation`].
+fn halation(img: &mut Image, thr: f32, tint: [f32; 3], rx: &[u32], ry: &[u32]) {
+    let peak = tint[0].max(tint[1]).max(tint[2]);
+    if !thr.is_finite() || !tint.iter().all(|v| v.is_finite()) || peak <= 0.0 || (rx.is_empty() && ry.is_empty()) {
+        return;
+    }
+    let mut blurred = img.clone();
+    blurred.px.par_chunks_mut(4).for_each(|p| {
+        let s = halation_excess(p, thr);
+        p.fill(s);
+    });
+    crate::effects::box_blur(&mut blurred, rx, ry, false);
+    img.px.par_chunks_mut(4).zip(blurred.px.par_chunks(4)).for_each(|(p, q)| {
+        let halo = q.first().copied().unwrap_or(0.0) - halation_excess(p, thr);
+        if halo > 0.0 {
+            let cover = (halo * peak).min(1.0);
+            for (v, t) in p.iter_mut().zip(tint) {
+                *v += t * halo;
+            }
+            if let Some(a) = p.get_mut(3) {
+                // the halo also shows around the layer's edge
+                *a += cover * (1.0 - *a).max(0.0);
+            }
+        }
+    });
+}
 
 /// PCG3D (Jarzynski & Olano, "Hash Functions for GPU Rendering", JCGT 2020): three rounds of
 /// 32-bit multiply-xorshift mixing; the first lane is the hash. `fx.wgsl` (`pcg3d`) mirrors it
@@ -1375,6 +1422,20 @@ impl FxOp {
                     seed: pcg3d(user, frame, 0x6772_6169),
                 }
             }
+            "halation" => {
+                let num = |k: &str, hi: f32, d: f32| {
+                    let v = f(e, k, cx);
+                    if v.is_finite() { v.clamp(0.0, hi) } else { d }
+                };
+                // 100 % is reference white; above it the sRGB curve is extrapolated for HDR
+                let thr = cfa4_color::srgb_to_linear(num("threshold", 400.0, 80.0) / 100.0);
+                let k = num("strength", 500.0, 50.0) / 100.0;
+                let c = color(e, "color", cx);
+                let tint = dec([c[0], c[1], c[2]]).map(|v| if v.is_finite() { v * k } else { 0.0 });
+                let sigma = num("radius", 500.0, 20.0) * cx.px_scale;
+                let (rx, ry) = if tint.iter().any(|v| *v > 0.0) { gaussian_boxes(w, h, sigma, sigma) } else { (Vec::new(), Vec::new()) };
+                FxOp::Halation { thr, tint, rx, ry }
+            }
             "mirror" => {
                 let img = Image { w, h, px: Vec::new() };
                 let c = point(e, "center", cx, &img);
@@ -1626,6 +1687,7 @@ impl FxOp {
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, .. } => {
                 fin(&[*amount, *inv_cell, *shadows, *midtones, *highlights, *color])
             }
+            FxOp::Halation { thr, tint, .. } => thr.is_finite() && fin(tint),
             FxOp::VideoLimiter { max, comp, axis, warning_color, .. } => *axis <= 3 && max.is_finite() && comp.is_finite() && fin(warning_color),
             FxOp::Lumetri { gains, exposure, contrast, hl, sh, wh, bl, sat, faded, vib, st, ht, va, vmid, vround, vfeather, aspect, gpu_capable, .. } => {
                 *gpu_capable
@@ -2222,6 +2284,7 @@ impl FxOp {
                     dec([e[0] + n[0] * k, e[1] + n[1] * k, e[2] + n[2] * k])
                 });
             }
+            FxOp::Halation { thr, tint, rx, ry } => halation(img, *thr, *tint, rx, ry),
             FxOp::Vignette { amount, midpoint, roundness, feather, target } => {
                 let (amt, mid, round, feather, target) = (*amount, *midpoint, *roundness, *feather, *target);
                 if !amt.is_finite() || !mid.is_finite() || !round.is_finite() || !feather.is_finite() || !target.iter().all(|c| c.is_finite()) {
@@ -2448,6 +2511,7 @@ mod tests {
         let cx = FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",
@@ -2508,6 +2572,7 @@ mod tests {
         FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",

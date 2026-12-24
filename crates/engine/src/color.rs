@@ -11,6 +11,7 @@
 
 use cfa4_color::{ColorSpace, Lut, LutFormat, WorkingSpace};
 use cfa4_project::{ClipId, ItemId, ItemKind, ParamValue, ProjectLut, TrackKind};
+use cfa4_render::luts::{LutKind, LutMeta};
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, clip_p, has_seq, item_p, str_p, time_p};
@@ -56,7 +57,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         query("media.colorInfo", "Media Colour Info", r#"{"item":id}"#, color_info),
         query("media.auroInfo", "Media Auro-3D Info", r#"{"item":id}"#, auro_info),
         query("media.dnxInfo", "Media DNx Info", r#"{"item":id}"#, dnx_info),
-        spec("lut.import", "Import LUT…", &[], r#"{"path":str,"name":str?}"#, always, import),
+        spec(
+            "lut.import",
+            "Import LUT…",
+            &[],
+            r#"{"path":str,"name":str?,"inputSpace":"<color space id>"?,"outputSpace":"<color space id>"?,"kind":"technical"|"creative"?}"#,
+            always,
+            import,
+        ),
         query("lut.list", "List LUTs", "{}", list),
         spec("lut.remove", "Remove LUT", &[], r#"{"id":str}"#, always, remove),
         query(
@@ -66,12 +74,22 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             check_profile,
         ),
         query("lut.export", "Export LUT", r#"{"lut":"lib:<id>"|"builtin:<id>","path":str,"format":"cube"|"3dl"|"clf"?}"#, export),
-        spec("lumetri.setInputLut", "Set Input LUT", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
-            set_lut(s, p, "input_lut")
-        }),
-        spec("lumetri.setLook", "Set Creative Look", &[], r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?}"#, has_seq, |s, p| {
-            set_lut(s, p, "look_lut")
-        }),
+        spec(
+            "lumetri.setInputLut",
+            "Set Input LUT",
+            &[],
+            r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?,"inputSpace":str?,"outputSpace":str?,"kind":str?}"#,
+            has_seq,
+            |s, p| set_lut(s, p, "input_lut"),
+        ),
+        spec(
+            "lumetri.setLook",
+            "Set Creative Look",
+            &[],
+            r#"{"clip":id?,"lut":"lib:<id>"|"builtin:<id>"|""?,"path":str?,"inputSpace":str?,"outputSpace":str?,"kind":str?}"#,
+            has_seq,
+            |s, p| set_lut(s, p, "look_lut"),
+        ),
         spec(
             "lumetri.applyMatch",
             "Apply Match",
@@ -91,7 +109,24 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     ]
 }
 
-fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String, Value)> {
+/// The LUT metadata a command names (`inputSpace`, `outputSpace`, `kind`), validated.
+fn lut_meta(p: &Value, cmd: &str) -> Result<LutMeta> {
+    let space = |key: &str| -> Result<Option<ColorSpace>> {
+        match p.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(v) => v.as_str().and_then(ColorSpace::parse).map(Some).ok_or_else(|| bad(cmd, format!("unknown colour space in `{key}`"))),
+        }
+    };
+    let kind = match p.get("kind") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(v.as_str().and_then(LutKind::parse).ok_or_else(|| bad(cmd, "`kind` must be technical or creative"))?),
+    };
+    Ok(LutMeta { input: space("inputSpace")?, output: space("outputSpace")?, kind })
+}
+
+fn import_lut(s: &mut Session, path: &str, name: Option<&str>, meta: LutMeta) -> Result<(String, Value)> {
+    let (input_space, output_space, kind) =
+        (meta.input.map(|c| c.id().to_string()), meta.output.map(|c| c.id().to_string()), meta.kind.map(|k| k.id().to_string()));
     let text = std::fs::read_to_string(path).map_err(|e| bad("lut.import", format!("{path}: {e}")))?;
     if text.len() > cfa4_project::MAX_LUT_TEXT_BYTES {
         return Err(bad("lut.import", format!("{path}: LUT source exceeds the {} byte limit", cfa4_project::MAX_LUT_TEXT_BYTES)));
@@ -102,7 +137,22 @@ fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String
     let name = name.map(str::to_string).unwrap_or(stem);
     // re-importing identical content reuses the entry
     if let Some(l) = s.project.luts.iter().find(|l| *l.text == *text) {
-        return Ok((l.id.clone(), json!({"id": l.id, "ref": format!("lib:{}", l.id), "name": l.name, "reused": true})));
+        let (id, name) = (l.id.clone(), l.name.clone());
+        // metadata given again replaces what was stored; what is not given is kept
+        let changes = input_space.as_ref().is_some_and(|v| l.input_space.as_ref() != Some(v))
+            || output_space.as_ref().is_some_and(|v| l.output_space.as_ref() != Some(v))
+            || kind.as_ref().is_some_and(|v| l.kind.as_ref() != Some(v));
+        if changes {
+            s.edit("LUT Information", |pr, _| {
+                if let Some(l) = pr.luts.iter_mut().find(|l| l.id == id) {
+                    l.input_space = input_space.clone().or(l.input_space.take());
+                    l.output_space = output_space.clone().or(l.output_space.take());
+                    l.kind = kind.clone().or(l.kind.take());
+                }
+                Ok(())
+            })?;
+        }
+        return Ok((id.clone(), json!({"id": id, "ref": format!("lib:{id}"), "name": name, "reused": true})));
     }
     let info = json!({
         "size3d": lut.cube.as_ref().map(|c| c.size),
@@ -118,6 +168,9 @@ fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String
             source_path: Some(path.to_string()),
             format: fmt.extension().into(),
             text: text.as_str().into(),
+            input_space: input_space.clone(),
+            output_space: output_space.clone(),
+            kind: kind.clone(),
         });
         Ok(())
     })?;
@@ -126,7 +179,8 @@ fn import_lut(s: &mut Session, path: &str, name: Option<&str>) -> Result<(String
 
 fn import(s: &mut Session, p: &Value) -> Result<Value> {
     let path = str_p(p, "path").ok_or_else(|| bad("lut.import", "need `path`"))?.to_string();
-    Ok(import_lut(s, &path, str_p(p, "name"))?.1)
+    let meta = lut_meta(p, "lut.import")?;
+    Ok(import_lut(s, &path, str_p(p, "name"), meta)?.1)
 }
 
 fn list(s: &mut Session, _: &Value) -> Result<Value> {
@@ -134,13 +188,27 @@ fn list(s: &mut Session, _: &Value) -> Result<Value> {
         .project
         .luts
         .iter()
-        .map(|l| json!({"id": l.id, "ref": format!("lib:{}", l.id), "name": l.name, "format": l.format, "source": l.source_path}))
+        .map(|l| {
+            let mut j = json!({"id": l.id, "ref": format!("lib:{}", l.id), "name": l.name, "format": l.format, "source": l.source_path});
+            add_meta(&mut j, cfa4_render::luts::meta(Some(&s.project), &format!("lib:{}", l.id)));
+            j
+        })
         .collect();
     let builtin: Vec<Value> = cfa4_render::luts::builtins()
         .iter()
-        .map(|b| json!({"ref": format!("builtin:{}", b.id), "name": b.label, "input": cfa4_render::luts::input_builtins().any(|i| i.id == b.id)}))
+        .map(|b| {
+            let mut j = json!({"ref": format!("builtin:{}", b.id), "name": b.label, "input": cfa4_render::luts::input_builtins().any(|i| i.id == b.id)});
+            add_meta(&mut j, b.meta());
+            j
+        })
         .collect();
     Ok(json!({"library": lib, "builtin": builtin}))
+}
+
+fn add_meta(j: &mut Value, m: LutMeta) {
+    j["inputSpace"] = json!(m.input.map(|c| c.id()));
+    j["outputSpace"] = json!(m.output.map(|c| c.id()));
+    j["kind"] = json!(m.kind.map(|k| k.id()));
 }
 
 fn remove(s: &mut Session, p: &Value) -> Result<Value> {
@@ -254,7 +322,8 @@ fn set_lut(s: &mut Session, p: &Value, param: &str) -> Result<Value> {
     let r = match (str_p(p, "path"), str_p(p, "lut")) {
         (Some(path), _) => {
             let path = path.to_string();
-            format!("lib:{}", import_lut(s, &path, None)?.0)
+            let meta = lut_meta(p, cmd)?;
+            format!("lib:{}", import_lut(s, &path, None, meta)?.0)
         }
         (None, Some(r)) => r.to_string(),
         (None, None) => String::new(),
@@ -524,7 +593,10 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
     let Some(ItemKind::Media(m)) = s.project.item(id).map(|i| &i.kind) else { return Err(bad("media.colorInfo", "not a media item")) };
     let detected = m.info.video.as_ref().map(|v| ColorSpace::from_info(&v.color));
     let effective = detected.map(|d| cfa4_render::colorman::effective_space(m, d)).or(m.interpret.color_space);
+    let suggestion = detected.and_then(|d| camera_suggestion(s, m, d));
     Ok(json!({
+        // what the camera recorded about itself, offered for Interpret Footage; never applied here
+        "suggestion": suggestion,
         "detected": detected.map(|c| c.id()),
         "detectedLabel": detected.map(|c| c.label()),
         "metadata": m.info.video.as_ref().map(|v| json!({"transfer": format!("{:?}", v.color.transfer), "primaries": format!("{:?}", v.color.primaries), "matrix": format!("{:?}", v.color.matrix), "range": format!("{:?}", v.color.range)})),
@@ -535,6 +607,27 @@ fn color_info(s: &mut Session, p: &Value) -> Result<Value> {
         // mastering display / content light level and the peak tone mapping uses
         "hdrMetadata": m.info.video.as_ref().and_then(|v| v.hdr),
         "toneMapPeakNits": m.info.video.as_ref().and_then(|v| v.hdr.and_then(|h| h.peak_nits())),
+    }))
+}
+
+/// The colour space the camera's recording metadata names (CFA4-PROFESSIONAL-COLOR-SUITE-001 C3),
+/// when it says more than the stream's own codes do. None for offline media, and when the stream
+/// is signalled as PQ, HLG or linear: the two would contradict each other.
+fn camera_suggestion(s: &Session, m: &cfa4_project::MediaClip, detected: ColorSpace) -> Option<Value> {
+    use cfa4_color::Transfer;
+    let cfa4_project::MediaRef::File { path } = &m.media else { return None };
+    if m.offline || matches!(m.info.video.as_ref()?.color.transfer, Transfer::Pq | Transfer::Hlg | Transfer::Linear) {
+        return None;
+    }
+    let file = s.media.follow(path).ok()?;
+    let meta = cfa4_media::camera_meta::read_cached(std::path::Path::new(&file))?;
+    let cs = meta.color_space().filter(|cs| *cs != detected)?;
+    Some(json!({
+        "colorSpace": cs.id(),
+        "label": cs.label(),
+        "source": cfa4_media::camera_meta::SONY_SOURCE,
+        "gamma": meta.gamma,
+        "primaries": meta.primaries,
     }))
 }
 

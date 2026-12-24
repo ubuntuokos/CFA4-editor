@@ -1015,6 +1015,8 @@
 	Color Management · {n} item	Quản lý màu · {n} mục
 	Color Management · {n} items	Quản lý màu · {n} mục
 	Media colour space (from file metadata): {detected}	Không gian màu của phương tiện (từ siêu dữ liệu tệp): {detected}
+	Camera metadata ({source}) suggests: {space}	Siêu dữ liệu máy quay ({source}) đề xuất: {space}
+	Use suggested colour space	Dùng không gian màu được đề xuất
 	Override media colour space:	Ghi đè không gian màu của phương tiện:
 	Decode Auro-3D height channels	Giải mã kênh độ cao Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Tắt: tệp phát các kênh của chính nó, như khi không có bộ giải mã Auro-3D.
@@ -6513,6 +6515,7 @@ export.summary	Low	thấp
 	Object	Đối tượng
 	Pause	Tạm dừng
 	Resume	Tiếp tục
+	This job cannot be paused.	Không thể tạm dừng tác vụ này.
 	Skill	Kỹ năng
 	Step	Bước
 	Apply this edit plan?	Áp dụng kế hoạch dựng này?
@@ -6874,3 +6877,89 @@ export.summary	Low	thấp
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: cũng sửa độ nghiêng và độ trôi của zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: sửa chuyển động xoay của toàn bộ máy quay. Phù hợp với hầu hết cảnh quay cầm tay.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: uốn cong hình ảnh để loại bỏ cả rung do thị sai. Chậm nhất; cần cảnh quay dài, theo dõi được.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Đạt
+	Warns	Cảnh báo
+	Profile…	Hồ sơ…
+	Look at, copy or change the limits of this profile	Xem, sao chép hoặc thay đổi các giới hạn của hồ sơ này
+	Quality Check Profile	Hồ sơ kiểm tra chất lượng
+	Mandatory	Bắt buộc
+	Optional	Tùy chọn
+	Ignore	Bỏ qua
+	Forbid	Cấm
+	Require	Yêu cầu
+	Warn	Cảnh báo
+	Name (id)	Tên (id)
+	Human review	Người xem xét
+	Containers allowed	Vùng chứa được phép
+	Video codecs	Codec video
+	Bit depth	Độ sâu bit
+	Chroma subsampling	Lấy mẫu con màu (chroma)
+	Alpha channel	Kênh alpha
+	Audio codecs	Codec âm thanh
+	True peak at most (dBTP)	Đỉnh thực tối đa (dBTP)
+	Programme loudness (LUFS)	Độ lớn chương trình (LUFS)
+	A file with decode errors always fails.	Tệp có lỗi giải mã luôn không đạt.
+	Frame count may differ by	Số khung hình có thể chênh lệch tối đa
+	Duration may differ by (ms)	Thời lượng có thể chênh lệch tối đa (ms)
+	Audio and picture end apart by (ms)	Phần cuối của âm thanh và hình ảnh có thể chênh lệch tối đa (ms)
+	Streams the plan does not expect	Luồng mà kế hoạch không mong đợi
+	Discard Changes	Bỏ thay đổi
+	Saved.	Đã lưu.
+	Web delivery	Giao qua web
+	Broadcast (EBU R 128)	Phát sóng (EBU R 128)
+	Archive: FFV1 in Matroska	Lưu trữ: FFV1 trong Matroska
+	Archive: ProRes in QuickTime	Lưu trữ: ProRes trong QuickTime
+	Mezzanine	Trung gian (mezzanine)
+	Blank (basic checks only)	Trống (chỉ kiểm tra cơ bản)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Tệp để phát trực tuyến và tải xuống: độ lớn, đỉnh, hình ảnh và giải mã sạch.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Giao để phát sóng theo EBU R 128: -23 LUFS, đỉnh thực, độ dài chính xác từng khung hình.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Lưu trữ không mất dữ liệu: FFV1 trong Matroska, ít nhất 10 bit, âm thanh PCM ít nhất 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Lưu trữ hoặc bản gốc: ProRes 422 HQ hoặc 4444 trong QuickTime, âm thanh PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Bản làm việc giữa các bước: ProRes hoặc DNxHR, âm thanh PCM, người xem xét là tùy chọn.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Chỉ mở, giải mã và đếm khung hình: điểm khởi đầu cho các giới hạn của riêng bạn.
+	from	từ
+	to	đến
+	Built-in	Có sẵn
+	Requirement	Yêu cầu
+	Passes from	Đạt từ
+	Passes to	Đạt đến
+	Warns outside	Cảnh báo ngoài
+	Container and video	Vùng chứa và video
+	Checks	Kiểm tra
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Đây là hồ sơ có sẵn. Hãy đặt tên riêng và lưu lại: bạn có thể tự do sửa bản sao.
+	Your own profile. Saving it raises its version.	Hồ sơ của riêng bạn. Lưu sẽ tăng phiên bản của nó.
+	Save as My Profile	Lưu thành hồ sơ của tôi
+	Needed	Bắt buộc điền
+	Not a valid value	Giá trị không hợp lệ
+	Needed when a warning band is set	Bắt buộc khi đã đặt dải cảnh báo
+	Needed when a warning list is set	Bắt buộc khi đã đặt danh sách cảnh báo
+	Some values are not valid; they are marked next to the field.	Một số giá trị không hợp lệ; chúng được đánh dấu cạnh trường.
+	Unknown	Không rõ
+	LUT Information	Thông tin LUT
+	Input Color Space	Không gian màu đầu vào
+	Output Color Space	Không gian màu đầu ra
+	LUT Type	Loại LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT yêu cầu {lut}, nhưng tín hiệu của clip là {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Chuyển đổi log hai lần: clip đã được giải mã từ {space}.
+	Halation	Quầng sáng
+	Dither 8-bit output	Dithering đầu ra 8 bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Giảm dải màu trên chuyển sắc mượt; không ảnh hưởng đến đầu ra 10 bit và HDR
+	Monitor Assist	Trợ giúp màn hình
+	Monitoring LUT	LUT giám sát
+	False Color	Màu giả
+	Zebra Stripes	Sọc ngựa vằn
+	Gamut and Clipping Warning	Cảnh báo gam màu và cắt ngưỡng
+	Assist Levels…	Mức trợ giúp…
+	SDR levels (IRE)	Mức SDR (IRE)
+	HDR levels (cd/m²)	Mức HDR (cd/m²)
+	False color level {n}	Mức màu giả {n}
+	Zebra low	Sọc vằn dưới
+	Zebra high	Sọc vằn trên
+	The levels must ascend.	Các mức phải tăng dần.
+	The monitoring LUT is no longer in the project.	LUT giám sát không còn trong dự án.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Nhân hệ thống phát hiện
+	Kernel driver	Trình điều khiển nhân
+	Reported by the hardware, not measured.	Do phần cứng báo cáo, chưa đo.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Một composition Interop được mã hóa có phụ đề không mã hóa, vì phụ đề Interop không thể mã hóa (ISDCF Doc 14)

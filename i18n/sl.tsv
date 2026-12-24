@@ -1203,6 +1203,8 @@
 	Color Management · {n} item	Upravljanje barv · {n} element
 	Color Management · {n} items	Upravljanje barv · elementov: {n}
 	Media colour space (from file metadata): {detected}	Barvni prostor predstavnosti (iz metapodatkov datoteke): {detected}
+	Camera metadata ({source}) suggests: {space}	Metapodatki kamere ({source}) predlagajo: {space}
+	Use suggested colour space	Uporabi predlagani barvni prostor
 	Override media colour space:	Preglasi barvni prostor predstavnosti:
 	Decode Auro-3D height channels	Dekodiraj višinske kanale Auro-3D
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Izklopljeno: datoteka predvaja svoje kanale, kot brez dekodirnika Auro-3D.
@@ -6516,6 +6518,7 @@ export.summary	Low	nizka
 	Object	Predmet
 	Pause	Začasno ustavi
 	Resume	Nadaljuj
+	This job cannot be paused.	Tega opravila ni mogoče začasno ustaviti.
 	Skill	Veščina
 	Step	Korak
 	Apply this edit plan?	Uveljavim ta načrt montaže?
@@ -6877,3 +6880,89 @@ export.summary	Low	nizka
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: popravi tudi nagib in zdrs povečave.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: popravi vrtenje kamere kot celote. Dobro za večino posnetkov iz roke.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: upogne sliko, da odstrani tudi tresenje zaradi paralakse. Najpočasnejše; potrebuje dolge posnetke, ki jim je mogoče slediti.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Ustreza
+	Warns	Opozarja
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Oglejte si, kopirajte ali spremenite meje tega profila
+	Quality Check Profile	Profil preverjanja kakovosti
+	Mandatory	Obvezno
+	Optional	Neobvezno
+	Ignore	Prezri
+	Forbid	Prepovej
+	Require	Zahtevaj
+	Warn	Opozori
+	Name (id)	Ime (id)
+	Human review	Človeški pregled
+	Containers allowed	Dovoljeni vsebniki
+	Video codecs	Video kodeki
+	Bit depth	Bitna globina
+	Chroma subsampling	Podvzorčenje barve (chroma)
+	Alpha channel	Kanal alfa
+	Audio codecs	Avdio kodeki
+	True peak at most (dBTP)	Dejanski vrh največ (dBTP)
+	Programme loudness (LUFS)	Glasnost programa (LUFS)
+	A file with decode errors always fails.	Datoteka z napakami dekodiranja vedno pade.
+	Frame count may differ by	Število sličic se sme razlikovati največ za
+	Duration may differ by (ms)	Trajanje se sme razlikovati največ za (ms)
+	Audio and picture end apart by (ms)	Konec zvoka in slike se sme razlikovati največ za (ms)
+	Streams the plan does not expect	Tokovi, ki jih načrt ne pričakuje
+	Discard Changes	Zavrzi spremembe
+	Saved.	Shranjeno.
+	Web delivery	Spletna dostava
+	Broadcast (EBU R 128)	Oddajanje (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiv: FFV1 v Matroski
+	Archive: ProRes in QuickTime	Arhiv: ProRes v QuickTimeu
+	Mezzanine	Vmesni (mezzanine)
+	Blank (basic checks only)	Prazen (samo osnovna preverjanja)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Datoteke za pretakanje in prenos: glasnost, vrhovi, slika in čisto dekodiranje.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Dostava za oddajanje po EBU R 128: -23 LUFS, dejanski vrh, dolžina na sličico natančno.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arhiv brez izgub: FFV1 v Matroski, vsaj 10 bitov, zvok PCM z vsaj 24 biti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiv ali master: ProRes 422 HQ ali 4444 v QuickTimeu, zvok PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Delovna kopija med koraki: ProRes ali DNxHR, zvok PCM, človeški pregled ni obvezen.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Samo odpre, dekodira in šteje sličice: izhodišče za lastne meje.
+	from	od
+	to	do
+	Built-in	Vgrajeno
+	Requirement	Zahteva
+	Passes from	Ustreza od
+	Passes to	Ustreza do
+	Warns outside	Opozori zunaj
+	Container and video	Vsebnik in video
+	Checks	Preverjanja
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	To je vgrajen profil. Dajte mu svoje ime in ga shranite: kopijo lahko prosto spreminjate.
+	Your own profile. Saving it raises its version.	Lasten profil. Shranjevanje poveča njegovo različico.
+	Save as My Profile	Shrani kot moj profil
+	Needed	Obvezno izpolniti
+	Not a valid value	Neveljavna vrednost
+	Needed when a warning band is set	Obvezno, kadar je nastavljen pas opozorila
+	Needed when a warning list is set	Obvezno, kadar je nastavljen seznam opozoril
+	Some values are not valid; they are marked next to the field.	Nekatere vrednosti so neveljavne; označene so ob polju.
+	Unknown	Neznano
+	LUT Information	Podatki o LUT
+	Input Color Space	Vhodni barvni prostor
+	Output Color Space	Izhodni barvni prostor
+	LUT Type	Vrsta LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT pričakuje {lut}, signal posnetka pa je {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dvojna log pretvorba: posnetek se že dekodira iz {space}.
+	Halation	Halacija
+	Dither 8-bit output	Stresanje 8-bitnega izhoda
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Zmanjša pasove v gladkih prehodih; na 10-bitni izhod in izhod HDR ne vpliva
+	Monitor Assist	Pomožni prikazi monitorja
+	Monitoring LUT	LUT za nadzor
+	False Color	Lažne barve
+	Zebra Stripes	Zebraste črte
+	Gamut and Clipping Warning	Opozorilo o barvnem obsegu in obrezovanju
+	Assist Levels…	Ravni pomožnih prikazov…
+	SDR levels (IRE)	Ravni SDR (IRE)
+	HDR levels (cd/m²)	Ravni HDR (cd/m²)
+	False color level {n}	Raven lažnih barv {n}
+	Zebra low	Spodnja zebra
+	Zebra high	Zgornja zebra
+	The levels must ascend.	Ravni morajo naraščati.
+	The monitoring LUT is no longer in the project.	LUT za nadzor ni več v projektu.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Zaznalo jedro
+	Kernel driver	Gonilnik jedra
+	Reported by the hardware, not measured.	Sporoča strojna oprema, ni izmerjeno.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Šifrirana kompozicija Interop ima podnapise nešifrirane, ker podnapisov Interop ni mogoče šifrirati (ISDCF Doc 14)

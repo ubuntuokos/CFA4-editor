@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..timecode import drop_frame, format_timecode, frame_ticks
+from ..design import scale
 
 # (tack.add `kind`, shown name)
 KINDS = (("note", N_("Note")), ("question", N_("Question")), ("error", N_("Error")))
@@ -80,7 +81,7 @@ class ReviewNotesPanel(QWidget):
         buttons.addStretch(1)
         buttons.addWidget(self.remove_button)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(6, 6, 6, 6)
+        layout.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         layout.addWidget(self.empty)
         layout.addWidget(self.list, 1)
         layout.addLayout(row)

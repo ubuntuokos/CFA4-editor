@@ -449,60 +449,58 @@ pub fn linear_wipe(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
-/// Most particles drawn in one frame, and most pixel visits for all of them together.
-const MAX_PARTICLES: usize = 20_000;
+/// Most pixel visits for all particles of one frame together (the count itself is capped by
+/// `cfa4_motion::limits::MAX_PARTICLES`).
 const MAX_PARTICLE_WORK: f64 = 4.0e7;
 
-/// Particles (CFA4): particle `i` is born at `i / rate` seconds into the clip and flies on a
-/// seeded path under gravity until its lifetime ends, so every frame is a pure function of time.
+/// Particles (CFA4): the basic emitter of `cfa4_motion::particles` (N-7). Particle `i` is born at
+/// `i / rate` seconds into the clip and flies on a seeded path under gravity and wind until its
+/// lifetime ends, so every frame is a pure function of time. Size and colour follow a start→end curve
+/// (the defaults keep both constant, as before), and the shape is a soft sprite or a one-pixel point.
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    use cfa4_motion::{ParticleEmitter, ParticleShape};
     let finite = |v: f32, lo: f32, hi: f32, def: f32| if v.is_finite() { v.clamp(lo, hi) } else { def };
-    let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 };
+    let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 } as f64;
     let emitter = pv(e, "emitter", cx, img);
-    let rate = finite(fv(e, "rate", cx), 0.0, 500.0, 0.0) as f64;
-    let life = finite(fv(e, "life", cx), 0.05, 10.0, 2.0) as f64;
-    let dir = (finite(fv(e, "direction", cx), -1.0e6, 1.0e6, 0.0) as f64).to_radians();
-    let spread = (finite(fv(e, "spread", cx), 0.0, 360.0, 60.0) as f64).to_radians();
-    let speed = finite(fv(e, "speed", cx), 0.0, 5000.0, 300.0) as f64 * k as f64;
-    let speed_random = finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0;
-    let gravity = finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k as f64;
-    let radius = (finite(fv(e, "size", cx), 0.0, 200.0, 6.0) * k / 2.0).max(0.5);
-    let rgba = cv(e, "color", cx);
-    let color = lin(rgba);
-    let opacity = if rgba[3].is_finite() { rgba[3].clamp(0.0, 1.0) } else { 1.0 };
-    let fade = bv(e, "fade");
-    let seed = finite(fv(e, "seed", cx), 0.0, 1.0e6, 0.0) as u64;
+    let unit = |c: [f32; 4]| c.map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 1.0 });
+    let color = unit(cv(e, "color", cx));
+    let size = finite(fv(e, "size", cx), 0.0, 200.0, 6.0) as f64 * k;
+    let end_mix = finite(fv(e, "size_end", cx), 0.0, 400.0, 100.0) as f64 / 100.0;
+    let em = ParticleEmitter {
+        origin: Vec2::new(emitter.x.clamp(-1.0e6, 1.0e6), emitter.y.clamp(-1.0e6, 1.0e6)),
+        rate: finite(fv(e, "rate", cx), 0.0, 500.0, 0.0) as f64,
+        life: finite(fv(e, "life", cx), 0.05, 10.0, 2.0) as f64,
+        direction_deg: finite(fv(e, "direction", cx), -1.0e6, 1.0e6, 0.0) as f64,
+        spread_deg: finite(fv(e, "spread", cx), 0.0, 360.0, 60.0) as f64,
+        speed: finite(fv(e, "speed", cx), 0.0, 5000.0, 300.0) as f64 * k,
+        speed_random: finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0,
+        gravity: Vec2::new(finite(fv(e, "wind", cx), -5000.0, 5000.0, 0.0) as f64 * k, finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k),
+        size_start: size,
+        size_end: size * end_mix,
+        color_start: color,
+        color_end: if bv(e, "use_end_color") { unit(cv(e, "color_end", cx)) } else { color },
+        fade: bv(e, "fade"),
+        shape: if chv(e, "shape") == 1 { ParticleShape::Point } else { ParticleShape::Sprite },
+        seed: finite(fv(e, "seed", cx), 0.0, 1.0e6, 0.0) as u64,
+    };
     if !bv(e, "composite") {
         img.px.fill(0.0);
     }
     let t = cx.seconds;
-    if !t.is_finite() || t < 0.0 || rate <= 0.0 || !emitter.x.is_finite() || !emitter.y.is_finite() {
+    if !t.is_finite() || t < 0.0 || !emitter.x.is_finite() || !emitter.y.is_finite() {
         return;
     }
     // the newest particles first, within the frame's budget
-    let last = (t * rate).floor();
-    let first = ((t - life) * rate).ceil().max(0.0);
-    let area = ((2.0 * radius + 2.0) as f64).powi(2);
-    let budget = (MAX_PARTICLE_WORK / area).clamp(1.0, MAX_PARTICLES as f64);
-    let count = (last - first + 1.0).clamp(0.0, budget);
-    let first = last - count + 1.0;
+    let widest = (em.size_start.max(em.size_end) / 2.0).max(0.5);
+    let area = ((2.0 * widest + 2.0) * (2.0 * widest + 2.0)).max(1.0);
+    let budget = (MAX_PARTICLE_WORK / area).clamp(1.0, cfa4_motion::limits::MAX_PARTICLES as f64) as usize;
+    let Ok(live) = em.particles_at(cfa4_time::Tick::from_seconds_f64(t), budget) else { return };
     let (w, h) = (img.w, img.h);
-    for n in 0..count as u64 {
-        let i = first + n as f64;
-        let age = t - i / rate;
-        if !(0.0..life).contains(&age) {
-            continue;
-        }
-        let mut rng = Rng(seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ (i as u64).wrapping_mul(0x9E37_79B9));
-        let a = dir + spread * (rng.next() as f64 - 0.5);
-        let v = speed * (1.0 + speed_random * rng.signed() as f64).max(0.0);
-        let x = emitter.x + a.sin() * v * age;
-        let y = emitter.y - a.cos() * v * age + 0.5 * gravity * age * age;
-        let alpha = opacity * if fade { (1.0 - age / life) as f32 } else { 1.0 };
-        if !x.is_finite() || !y.is_finite() || alpha <= 0.0 {
-            continue;
-        }
-        let (cx_, cy_) = (x as f32, y as f32);
+    for p in live {
+        let [r, g, b, alpha] = p.color;
+        let color = lin([r, g, b, 1.0]);
+        let radius = p.radius as f32;
+        let (cx_, cy_) = (p.pos.x as f32, p.pos.y as f32);
         let x0 = (cx_ - radius - 1.0).floor().max(0.0) as usize;
         let x1 = ((cx_ + radius + 1.0).ceil().max(0.0) as usize).min(w);
         let y0 = (cy_ - radius - 1.0).floor().max(0.0) as usize;
@@ -515,12 +513,12 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                 if cover <= 0.0 {
                     continue;
                 }
-                let Some(p) = img.px.get_mut((py * w + px) * 4..(py * w + px) * 4 + 4) else { continue };
+                let Some(q) = img.px.get_mut((py * w + px) * 4..(py * w + px) * 4 + 4) else { continue };
                 let keep = 1.0 - cover;
-                p[0] = color[0] * cover + p[0] * keep;
-                p[1] = color[1] * cover + p[1] * keep;
-                p[2] = color[2] * cover + p[2] * keep;
-                p[3] = cover + p[3] * keep;
+                q[0] = color[0] * cover + q[0] * keep;
+                q[1] = color[1] * cover + q[1] * keep;
+                q[2] = color[2] * cover + q[2] * keep;
+                q[3] = cover + q[3] * keep;
             }
         }
     }
@@ -572,6 +570,9 @@ fn bolt(a: (f32, f32), b: (f32, f32), segs: usize, amp: f32, levels: usize, deta
     pts
 }
 
+/// Most pixels Lightning scans for one frame (a 4K frame is 8.3 million; real bolts need a few million).
+const MAX_LIGHTNING_PIXEL_VISITS: u64 = 1 << 28;
+
 /// Lightning (obsolete): a seeded, re-striking bolt with branches, glow and core colours.
 pub fn lightning(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let s = pv(e, "start", cx, img);
@@ -604,7 +605,9 @@ pub fn lightning(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     }
     let (w, h) = (img.w, img.h);
     let mut dmap = vec![f32::INFINITY; w * h];
-    for (pts, lw) in &lines {
+    // every segment scans a rectangle widened by the (project-supplied) width: stop at a budget
+    let mut budget = MAX_LIGHTNING_PIXEL_VISITS;
+    'lines: for (pts, lw) in &lines {
         for seg in pts.windows(2) {
             let (a, b) = (seg[0], seg[1]);
             let r = lw * 3.0;
@@ -612,6 +615,11 @@ pub fn lightning(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             let (y0, y1) = ((a.1.min(b.1) - r).floor().max(0.0) as usize, ((a.1.max(b.1) + r).ceil().max(0.0) as usize).min(h));
             let (ex, ey) = (b.0 - a.0, b.1 - a.1);
             let l2 = (ex * ex + ey * ey).max(1e-6);
+            let area = (x1.saturating_sub(x0) as u64).saturating_mul(y1.saturating_sub(y0) as u64);
+            if area > budget {
+                break 'lines;
+            }
+            budget -= area;
             for y in y0..y1 {
                 for x in x0..x1 {
                     let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
@@ -853,6 +861,12 @@ pub fn paint_bucket(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// Most brush stamps Write-on keeps, and most pixels it paints, for one frame.
+const MAX_WRITE_ON_STAMPS: usize = 1 << 20;
+const MAX_WRITE_ON_PIXEL_VISITS: u64 = 1 << 28;
+/// Interpolated candidate stamps looked at in all, on or off the canvas (a few per kept stamp).
+const MAX_WRITE_ON_CANDIDATES: usize = 4 * MAX_WRITE_ON_STAMPS;
+
 /// Write-on (obsolete): paints the animated Brush Position's path up to now.
 pub fn write_on(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let Some(param) = e.param("brush") else { return };
@@ -875,26 +889,50 @@ pub fn write_on(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         );
         (fx as f32, fy as f32)
     };
+    let (w, h) = (img.w, img.h);
+    // A stamp wholly off the canvas paints nothing and a repeat of the last stamp changes nothing
+    // (coverage is a maximum), so neither is kept; the history is bounded as well.
+    let (wf, hf) = (w as f32, h as f32);
+    let visible = |p: (f32, f32)| p.0 + r + 1.0 >= 0.0 && p.0 - r - 1.0 < wf && p.1 + r + 1.0 >= 0.0 && p.1 - r - 1.0 < hf;
     let mut stamps: Vec<(f32, f32)> = Vec::new();
     let mut prev: Option<(f32, f32)> = None;
-    for i in first..=n {
+    let mut candidates = 0usize;
+    'path: for i in first..=n {
         let p = to_px(i as f64 * spacing);
+        if prev == Some(p) {
+            continue;
+        }
         if let Some(q) = prev {
             let d = ((p.0 - q.0).powi(2) + (p.1 - q.1).powi(2)).sqrt();
             let steps = (d / (r * 0.5)).ceil() as usize;
             for s in 1..steps.min(2000) {
+                // off-canvas candidates keep no stamp, so they are counted here or a long off-canvas path would not be bounded
+                candidates += 1;
+                if candidates > MAX_WRITE_ON_CANDIDATES {
+                    break 'path;
+                }
                 let t = s as f32 / steps as f32;
-                stamps.push((q.0 + (p.0 - q.0) * t, q.1 + (p.1 - q.1) * t));
+                let at = (q.0 + (p.0 - q.0) * t, q.1 + (p.1 - q.1) * t);
+                if visible(at) && stamps.len() < MAX_WRITE_ON_STAMPS {
+                    stamps.push(at);
+                }
             }
         }
-        stamps.push(p);
+        if visible(p) && stamps.len() < MAX_WRITE_ON_STAMPS {
+            stamps.push(p);
+        }
         prev = Some(p);
     }
-    let (w, h) = (img.w, img.h);
     let mut cov = vec![0f32; w * h];
+    let mut budget = MAX_WRITE_ON_PIXEL_VISITS;
     for (sx, sy) in stamps {
         let (x0, x1) = ((sx - r - 1.0).floor().max(0.0) as usize, ((sx + r + 1.0).ceil().max(0.0) as usize).min(w));
         let (y0, y1) = ((sy - r - 1.0).floor().max(0.0) as usize, ((sy + r + 1.0).ceil().max(0.0) as usize).min(h));
+        let area = (x1.saturating_sub(x0) as u64).saturating_mul(y1.saturating_sub(y0) as u64);
+        if area > budget {
+            break;
+        }
+        budget -= area;
         for y in y0..y1 {
             for x in x0..x1 {
                 let d = ((x as f32 + 0.5 - sx).powi(2) + (y as f32 + 0.5 - sy).powi(2)).sqrt();

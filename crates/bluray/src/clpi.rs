@@ -111,6 +111,7 @@ pub(crate) fn clipinfo(spec: &BdSpec, sc: &Scan, len: u64, start: i64, end: i64)
     w.u8(u8::try_from(sc.streams.len()).unwrap_or(u8::MAX));
     w.u8(0);
     let mut audio = spec.audio.iter();
+    let mut subtitles = spec.subtitles.iter();
     for &(pid, stream_type) in &sc.streams {
         w.u16(pid);
         let i = w.begin8();
@@ -118,6 +119,10 @@ pub(crate) fn clipinfo(spec: &BdSpec, sc: &Scan, len: u64, start: i64, end: i64)
         if pid == sc.video_pid {
             w.u8((spec.video.format as u8) << 4 | spec.video.rate as u8);
             w.u8((spec.video.aspect as u8) << 4);
+        } else if stream_type == 0x90 {
+            if let Some(g) = subtitles.next() {
+                w.bytes(&g.language);
+            }
         } else if let Some(a) = audio.next() {
             w.u8((a.layout as u8) << 4 | a.rate as u8);
             w.bytes(&a.language);

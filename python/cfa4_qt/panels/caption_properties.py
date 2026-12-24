@@ -38,8 +38,8 @@ class CaptionProperties(QWidget):
         self.setObjectName("properties.caption")
         self.caption: dict[str, Any] | None = None
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(14, 8, 14, 8)
-        lay.setSpacing(4)
+        lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(8))
+        lay.setSpacing(scale.px(4))
         self.header = QLabel(self)
         self.header.setObjectName("properties.caption.header")
         self.header.setFixedHeight(scale.px(30))
@@ -57,8 +57,8 @@ class CaptionProperties(QWidget):
         lay.addWidget(self.text)
         lay.addSpacing(8)
         grid = QGridLayout()
-        grid.setHorizontalSpacing(6)
-        grid.setVerticalSpacing(4)
+        grid.setHorizontalSpacing(scale.px(6))
+        grid.setVerticalSpacing(scale.px(4))
         grid.setColumnStretch(2, 1)
         mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
         self.edges: dict[str, QLineEdit] = {}

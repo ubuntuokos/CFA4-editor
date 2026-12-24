@@ -8,7 +8,7 @@ The binding rules are in [`AGENTS.md`](AGENTS.md) (the core, loaded above) and i
 notes) is in [`docs/development/reference-machine.md`](docs/development/reference-machine.md). The inherited engineering context below does not
 override them (pure-Rust-only frontends, upstream release processes, macOS/Windows/WASM targets). The editor GUI is the
 Qt 6 / PySide6 frontend in `python/cfa4_qt/` ([`docs/qt-gui.md`](docs/qt-gui.md)); all new UI work goes there. The egui
-frontend (`crates/ui-egui`) stays only until the Qt6 GUI does everything it does ([`docs/qt-parity.md`](docs/qt-parity.md)).
+frontend was removed on 2026-12-24 at the owner's explicit order (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`; record and open rows: [`docs/qt-parity.md`](docs/qt-parity.md)); `git revert` restores it.
 
 ## Start every session here
 `plan/` is maintainer-local (gitignored, not in the repo). Each step names the public equivalent to use if you don't have it.
@@ -23,7 +23,7 @@ frontend (`crates/ui-egui`) stays only until the Qt6 GUI does everything it does
   ([`docs/rules/never-crash.md`](docs/rules/never-crash.md); outranks feature work), assets and attribution, fonts and
   clean-room ([`docs/rules/assets.md`](docs/rules/assets.md); `cargo xtask assets`), and licence, media backends,
   GStreamer, GPU vendor neutrality, layering and time ([`docs/rules/platform.md`](docs/rules/platform.md)).
-- **Fonts, in practice:** `CFA4_FONTS_DIR=/path/to/extra-fonts cargo run -p cfa4` (used for Japanese in the UI
+- **Fonts, in practice:** `CFA4_FONTS_DIR=/path/to/extra-fonts` is read by the Qt GUI and the engine (Japanese in the UI
   and titles). Tests on its glyphs skip when it is empty, so run the gates with and without `CFA4_FONTS_DIR` when
   you touch fonts.
 - **Rust first** (R5.4). OS media APIs only via Rust bindings in `crates/platform` (`docs/rules/never-crash.md` §0.3,

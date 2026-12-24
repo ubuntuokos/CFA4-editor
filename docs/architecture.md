@@ -1,9 +1,11 @@
 # Architecture
 
+> **2026-12-24: the egui frontend (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) was removed.** Mentions of egui, `cfa4-ui-egui`, `cargo xtask bench` / `bench-playback` and the egui UI tests below are historical; the Qt 6 GUI (`python/cfa4_qt/`, [qt-gui.md](qt-gui.md)) is the frontend. See [qt-parity.md](qt-parity.md).
+
 > **Last reviewed:** 2026-10-27 · **Last updated:** 2026-10-27 · **Change:** minor (Ubuntu 26.04 only: VideoToolbox, Media Foundation and the macOS menu removed) · **Target:** Adobe Premiere Pro 2026 (26.5.2)
 
 CFA4 is a Cargo workspace of small crates with strictly enforced layering. The engine is
-headless: every feature can be reached without a window, and the egui UI is one client among the
+headless: every feature can be reached without a window, and the Qt GUI is one client among the
 CLI, the JSON control channel and the MCP server.
 
 Design principles:
@@ -24,8 +26,8 @@ Design principles:
 ## 1. Layers
 
 ```text
- L6  apps/cfa4 · apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-media-host · apps/cfa4-system-helper
- L5  ui-egui · automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · media-ops (cfa4-media-ops)
+ L6  apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-media-host · apps/cfa4-system-helper
+ L5  automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · media-ops (cfa4-media-ops)
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client · media host: media-host-client
@@ -182,7 +184,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `rawadapter` | L2 | Camera RAW adapter protocol (plan [CFA4-PROCODEC-002](plans/CFA4-PROCODEC-002-2026-11-11.md) 11.1): a vendor SDK runs in a separate adapter program (own process group, cleared environment, timeout) and talks versioned, bounded messages over stdin/stdout; crash, hang, garbage and oversized frames become `AdapterError`; includes a mock adapter ([README](../crates/rawadapter/README.md)) |
 | `redline` | L2 | R3D import through the user-installed RED REDline as an external process (plan [CFA4-PROCODEC-002](plans/CFA4-PROCODEC-002-2026-11-11.md) 11.2, [redline.md](development/redline.md)): locate and version check, `--printMeta` parser, import job with progress by frame files, cancel and timeout; own process group, cleared environment ([README](../crates/redline/README.md)) |
 | `render` | L3 | sequence evaluation, CPU compositor, video effects (`effects`, `vfx`; effects needing other frames or tracks read them through `vfx::FxEnv`), transitions, audio mix |
-| `gpu` | L3 | wgpu compositor (WGSL) and the G2 native 3D preview (`viewport3d`, wgpu 30, `cfa4-model3d`), verified buffer transfer between two GPUs through host memory (`transfer`, CFA4-VRAMSHARE-001) |
+| `gpu` | L3 | wgpu compositor (WGSL) and the G2 native 3D preview (`viewport3d`, wgpu 30, `cfa4-model3d`), verified buffer transfer between two GPUs through host memory (`transfer`) and one computation shared between two GPUs over it (`multi`), CFA4-VRAMSHARE-001 |
 | `golden` | L3 | test-only: golden-image tests of the CPU renderer and GPU-vs-CPU parity; empty library, dev-dependencies only |
 | `scopes` | L3 | video scope maths: waveform, parade, histogram, YUV / HLS vectorscopes, numeric summaries ([crates/scopes/README.md](../crates/scopes/README.md)) |
 | `qc` | L3 | media quality control: QC profiles (`cfa4-qc-profile/1`, TOML) with mandatory/optional checks and PASS/WARN/FAIL bounds, the versioned QC report (`cfa4-qc-report/2`, JSON; `/1` still read) with SHA-256 file identities, tool versions and human review, input and integrity checks on a full decode, loudness / true peak / clipping / silence and black / luma-clipping / contact-sheet analysis, and a verdict that never passes a skipped or failed mandatory check ([media-qc.md](media-qc.md)) |
@@ -202,7 +204,6 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `creative-workflow` | L2 | `cfa4-creative-workflow`: Creative Workflow Engine core (P0 of `CFA4-CREATIVE-AI-WORKFLOW-001`): project, workflow DAG, isolated agent proposals, versioned skills, canvas impact preview and undo; approval through `cfa4-approval`, audit hashes through `cfa4-audit`, jobs through `cfa4-tasks`; manual steps run with the AI runtime stopped; pure logic, no UI, no database ([README](../crates/creative-workflow/README.md)) |
 | `smart-edit` | L3 | `cfa4-smart-edit`: Smart Cut / Smart Render planning: media capability registry (WP-01), later GOP index and render plans; decides, never executes ([plan](plans/CFA4-SMART-CUT-RENDER-R1.md), [baseline](audit/smart-edit-baseline.md), [README](../crates/smart-edit/README.md)) |
 | `engine` | L4 | `Session`, command registry, undo history, media pool, jobs, interchange glue |
-| `ui-egui` | L5 | the egui frontend: docking, panels, timeline, monitors, playback, control-channel handlers |
 | `gstreamer` | L5 | `cfa4-gstreamer`: optional GStreamer backend (feature `gstreamer`): installation probe with plugin licences, media discovery; supplements the Rust engine ([ADR 0002](adr/ADR-0002-gstreamer-backend.md), [README](../crates/gstreamer/README.md)) |
 | `ffmpeg` | L5 | `cfa4-ffmpeg`: FFmpeg (≥ `MIN_VERSION`, from `packaging/ffmpeg-version.env`; GPL-3 build) supplementary backend (feature `ffmpeg`): probe with licence and restricted-codec check, native-bit-depth decoding of what the engine cannot read yet, first fallback before GStreamer, `ffmpeg` route ([ADR 0005](adr/ADR-0005-media-backends.md), [README](../crates/ffmpeg/README.md)) |
 | `obs` | L5 | `cfa4-obs`: live studio core (CFA4-LIVE-STUDIO-001 S0–S1): the `StudioBackend` trait, scenes of still and moving layers (frame-ring feeds of a playing video and of the live graphics program), the libobs 33.0.1 binding (loaded at run time; `unsafe` only in `libobs::sys`, ADR 0001 addendum 2026-11-07; scenes of a CFA4 picture source registered from Rust), the pure-Rust software backend (the fallback and the reference compositor of a scene's layers), the shared-memory frame ring and the supervisor of `cfa4-studio-host` ([plan](plans/CFA4-LIVE-STUDIO-001.md), [README](../crates/obs/README.md)) |

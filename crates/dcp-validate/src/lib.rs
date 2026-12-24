@@ -18,6 +18,7 @@
 mod audio;
 mod aux;
 mod codestream;
+mod delivery;
 mod integrity;
 mod language;
 mod media;

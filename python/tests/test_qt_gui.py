@@ -2449,9 +2449,8 @@ def test_export_sends_binaural_stereo(app):
 
 
 # egui's Export ids the Qt window has no widget for yet, and why
-# Every widget id egui's Export mode registers (crates/ui-egui/src/panels/export_mode.rs), frozen
-# here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
-# source is there, the test checks this list still matches it.
+# Every widget id egui's Export mode registered (the removed crates/ui-egui/src/panels/export_mode.rs),
+# frozen here as the expected list (CFA4-QT6-FINISH-001 Q5).
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
     "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
@@ -2480,7 +2479,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
     """Every widget id egui's Export mode registers (``EGUI_EXPORT_IDS``) names the same control in
     the Qt Export window, once, so an agent drives both frontends by the same
     ids; the few Qt has no widget for are listed with the reason."""
-    import re
 
     from cfa4_qt.panels.export import ExportDialog
 
@@ -2491,12 +2489,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
             return 0
 
     egui = set(EGUI_EXPORT_IDS)
-    rs = Path(__file__).resolve().parents[2] / "crates/ui-egui/src/panels/export_mode.rs"
-    if rs.exists():  # egui is still in the tree: the frozen list is its current one
-        pattern = r'(?:reg\.add\(|(?:check|combo|combo_why|draft_text|drag|placement_combo|text)\(ui, (?:&mut )?reg,\s*)"(export\.[A-Za-z0-9_.]+)"'
-        source = set(re.findall(pattern, rs.read_text()))
-        assert len(source) > 60 and "export.video.bitrateMode" in source, "the egui source still registers its ids this way"
-        assert source == egui, ("update EGUI_EXPORT_IDS", sorted(source ^ egui))
     dlg = ExportDialog(Engine())  # type: ignore[arg-type]
     names = [w.objectName() for w in dlg.findChildren(QtWidgets.QWidget) if w.objectName().startswith("export.")]
     missing = sorted(i for i in egui - set(names) if i not in EXPORT_IDS_NOT_IN_QT)
@@ -2897,6 +2889,8 @@ def test_qc_window_drops_stale_replies_and_reports_failures(app):
             self.pending = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.pending.append((command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -2993,6 +2987,8 @@ def test_qc_window_shows_the_frame_at_a_flagged_time_code(app):
             self.sent = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.sent.append(("execute", command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -9550,6 +9546,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         rows.gpu.setChecked(not rows.gpu.isChecked())
         rows.max_depth.setChecked(True)
         rows.max_quality.setChecked(True)
+        rows.dither.setChecked(True)
         assert not rows.field_order.model().item(1).isEnabled(), "progressive frames only"
         assert rows.field_order.currentText() == "Progressive" and rows.field_order.currentData() == "progressive"
         pick(dlg.bitrate_mode, "vbr2Pass")
@@ -9559,6 +9556,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert s["frameRate"] == {"num": 25, "den": 1} and s["pixelAspect"] == [4, 3]
         assert (s["h264Profile"], s["h264Level"], s["maxBitrateKbps"]) == ("main", 41, 20_000)
         assert s["renderAtMaxDepth"] is True and s["maxRenderQuality"] is True and s["gpuRendering"] in ("auto", "off")
+        assert s["dither"] is True
         pick(dlg.bitrate_mode, "crf")
         assert shown(rows.crf) and not shown(rows.max_bitrate)
         rows.crf.setValue(30)
@@ -13379,7 +13377,7 @@ def _credits_people():
 
 
 def test_credits_sort_and_names_as_egui():
-    """crates/ui-egui/src/credits.rs's tests, on the Qt GUI's credits."""
+    """The former egui credits tests, on the Qt GUI's credits."""
     from cfa4_qt.credits import Contributor, day, group, signed, sorted_contributors
 
     p = Contributor("bob", "Bobby", None)
@@ -17044,3 +17042,32 @@ def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     finally:
         engine.stop()
         win.close()
+
+
+def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypatch):
+    """A questionable LUT pairing is named under its row, and Browse… sends what the user said
+    about the file (CFA4-PROFESSIONAL-COLOR-SUITE-001 C0)."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    state = {"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": {"input": [{"ref": "", "name": "None"}], "look": [], "spaces": [{"id": "rec709", "label": "Rec. 709"}]}}
+    panel.set_state({**state, "warnings": [{"slot": "input_lut", "code": "space_mismatch", "lutSpace": "Rec. 709", "signalSpace": "Rec. 2100 PQ"}]})
+    note = panel.lut_warnings["input_lut"]
+    assert not note.isHidden() and "Rec. 2100 PQ" in note.text() and panel.lut_warnings["look_lut"].isHidden()
+    panel.set_state(state)
+    assert note.isHidden()
+
+    def answer(dialog: QtWidgets.QDialog) -> int:
+        combo = dialog.findChild(QtWidgets.QComboBox, "lumetri.lutInfo.inputSpace")
+        combo.setCurrentIndex(combo.findData("rec709"))
+        return QtWidgets.QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(lm.QDialog, "exec", answer)
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/a.cube", ""))
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("__browse__"))
+    monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
+    panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
+    assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]

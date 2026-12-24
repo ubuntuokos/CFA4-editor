@@ -1035,6 +1035,8 @@
 	Color Management · {n} item	Kleurbeheer · {n} item
 	Color Management · {n} items	Kleurbeheer · {n} items
 	Media colour space (from file metadata): {detected}	Kleurruimte van media (uit bestandsmetagegevens): {detected}
+	Camera metadata ({source}) suggests: {space}	Cameragegevens ({source}) stellen voor: {space}
+	Use suggested colour space	Voorgestelde kleurruimte gebruiken
 	Override media colour space:	Kleurruimte van media overschrijven:
 	Decode Auro-3D height channels	Auro-3D-hoogtekanalen decoderen
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Uit: het bestand speelt zijn eigen kanalen af, zoals zonder Auro-3D-decoder.
@@ -6513,6 +6515,7 @@ export.summary	Low	laag
 	Object	Voorwerp
 	Pause	Pauzeren
 	Resume	Hervatten
+	This job cannot be paused.	Deze taak kan niet worden gepauzeerd.
 	Skill	Vaardigheid
 	Step	Stap
 	Apply this edit plan?	Dit montageplan toepassen?
@@ -6874,3 +6877,89 @@ export.summary	Low	laag
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrigeert ook kanteling en zoomdrift.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrigeert de draaiing van de camera als geheel. Goed voor de meeste handheld-opnamen.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: buigt het beeld om ook parallaxtrilling te verwijderen. Het traagst; vereist lange, volgbare opnamen.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Voldoet
+	Warns	Waarschuwt
+	Profile…	Profiel…
+	Look at, copy or change the limits of this profile	Bekijk, kopieer of wijzig de grenzen van dit profiel
+	Quality Check Profile	Profiel voor kwaliteitscontrole
+	Mandatory	Verplicht
+	Optional	Optioneel
+	Ignore	Negeren
+	Forbid	Verbieden
+	Require	Eisen
+	Warn	Waarschuwen
+	Name (id)	Naam (id)
+	Human review	Menselijke beoordeling
+	Containers allowed	Toegestane containers
+	Video codecs	Videocodecs
+	Bit depth	Bitdiepte
+	Chroma subsampling	Kleurondersampling (chroma)
+	Alpha channel	Alfakanaal
+	Audio codecs	Audiocodecs
+	True peak at most (dBTP)	True peak hoogstens (dBTP)
+	Programme loudness (LUFS)	Luidheid van het programma (LUFS)
+	A file with decode errors always fails.	Een bestand met decodeerfouten valt altijd door de mand.
+	Frame count may differ by	Het aantal beelden mag hoogstens afwijken met
+	Duration may differ by (ms)	De duur mag hoogstens afwijken met (ms)
+	Audio and picture end apart by (ms)	Het einde van geluid en beeld mag hoogstens afwijken met (ms)
+	Streams the plan does not expect	Streams die het plan niet verwacht
+	Discard Changes	Wijzigingen negeren
+	Saved.	Opgeslagen.
+	Web delivery	Weblevering
+	Broadcast (EBU R 128)	Uitzending (EBU R 128)
+	Archive: FFV1 in Matroska	Archief: FFV1 in Matroska
+	Archive: ProRes in QuickTime	Archief: ProRes in QuickTime
+	Mezzanine	Tussenformaat (mezzanine)
+	Blank (basic checks only)	Leeg (alleen basiscontroles)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Bestanden voor streaming en download: luidheid, pieken, beeld en schoon decoderen.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Levering voor uitzending volgens EBU R 128: -23 LUFS, true peak, beeldnauwkeurige lengte.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Verliesvrij archief: FFV1 in Matroska, minstens 10 bit, PCM-geluid van minstens 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archief of master: ProRes 422 HQ of 4444 in QuickTime, PCM-geluid.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Werkkopie tussen stappen: ProRes of DNxHR, PCM-geluid, menselijke beoordeling optioneel.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Opent, decodeert en telt alleen beelden: een beginpunt voor je eigen grenzen.
+	from	van
+	to	tot
+	Built-in	Ingebouwd
+	Requirement	Eis
+	Passes from	Voldoet vanaf
+	Passes to	Voldoet tot
+	Warns outside	Waarschuwt buiten
+	Container and video	Container en video
+	Checks	Controles
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Dit is een ingebouwd profiel. Geef het een eigen naam en sla het op: de kopie mag je vrij aanpassen.
+	Your own profile. Saving it raises its version.	Eigen profiel. Opslaan verhoogt de versie.
+	Save as My Profile	Opslaan als mijn profiel
+	Needed	Verplicht invullen
+	Not a valid value	Ongeldige waarde
+	Needed when a warning band is set	Verplicht als een waarschuwingsband is ingesteld
+	Needed when a warning list is set	Verplicht als een waarschuwingslijst is ingesteld
+	Some values are not valid; they are marked next to the field.	Sommige waarden zijn ongeldig; ze zijn naast het veld gemarkeerd.
+	Unknown	Onbekend
+	LUT Information	LUT-informatie
+	Input Color Space	Invoerkleurruimte
+	Output Color Space	Uitvoerkleurruimte
+	LUT Type	LUT-type
+	The LUT expects {lut}, but the clip signal is {signal}.	De LUT verwacht {lut}, maar het clipsignaal is {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dubbele log-conversie: de clip wordt al vanuit {space} gedecodeerd.
+	Halation	Halovorming
+	Dither 8-bit output	8-bits uitvoer ditheren
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vermindert banding in vloeiende verlopen; geen effect op 10-bits en HDR-uitvoer
+	Monitor Assist	Monitorhulpmiddelen
+	Monitoring LUT	Monitoring-LUT
+	False Color	Valse kleuren
+	Zebra Stripes	Zebrastrepen
+	Gamut and Clipping Warning	Gamut- en clippingwaarschuwing
+	Assist Levels…	Niveaus van hulpmiddelen…
+	SDR levels (IRE)	SDR-niveaus (IRE)
+	HDR levels (cd/m²)	HDR-niveaus (cd/m²)
+	False color level {n}	Niveau {n} valse kleuren
+	Zebra low	Zebra laag
+	Zebra high	Zebra hoog
+	The levels must ascend.	De niveaus moeten oplopen.
+	The monitoring LUT is no longer in the project.	De monitoring-LUT staat niet meer in het project.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Door de kernel gedetecteerd
+	Kernel driver	Kernelstuurprogramma
+	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)

@@ -346,6 +346,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "burnCaptions") {
         settings.burn_captions = v;
     }
+    if let Some(v) = bool_p(p, "dither") {
+        settings.dither = v;
+    }
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
@@ -1025,9 +1028,10 @@ pub(crate) fn job_json(s: &Session, j: &crate::Job) -> Value {
     if s.export_offline.contains_key(&j.id) {
         v["offlineMedia"] = offline_media_json(s, j.id);
     }
-    // the Qt6 job rows: `pausable` shows the pause button, `paused` its state (`render.pause`)
+    // the Qt6 job rows: `pausable` is told for every job (`false` = written in one piece, the client
+    // shows a disabled Pause with the reason, N-4), `paused` is its state (`render.pause`)
+    v["pausable"] = json!(s.export_pausable.contains(&j.id));
     if s.export_pausable.contains(&j.id) {
-        v["pausable"] = json!(true);
         v["paused"] = json!(crate::render_job::state_of(j) == cfa4_tasks::RenderState::Paused);
     }
     v

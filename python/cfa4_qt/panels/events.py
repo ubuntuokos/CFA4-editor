@@ -180,8 +180,8 @@ class EventsPanel(QWidget):
         self.details.hide()
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
-        layout.setSpacing(4)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
+        layout.setSpacing(scale.px(4))
         layout.addLayout(bar)
         layout.addWidget(self.list, 1)
         layout.addWidget(self.empty)

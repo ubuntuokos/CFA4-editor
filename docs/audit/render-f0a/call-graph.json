@@ -1691,6 +1691,13 @@
   },
   {
    "class": "colour",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "camera_meta.rs",
+   "name": "CameraColor"
+  },
+  {
+   "class": "colour",
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "lib.rs",
@@ -1702,6 +1709,34 @@
    "kind": "struct",
    "module": "target.rs",
    "name": "ColorTarget"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "luts.rs",
+   "name": "LutKind"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "luts.rs",
+   "name": "LutMeta"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "luts.rs",
+   "name": "LutWarning"
+  },
+  {
+   "class": "colour",
+   "crate": "cfa4-render",
+   "kind": "enum",
+   "module": "luts.rs",
+   "name": "LutWarningCode"
   },
   {
    "class": "colour",
@@ -1744,6 +1779,13 @@
    "kind": "struct",
    "module": "keyboard.rs",
    "name": "FrameExportTarget"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "lib.rs",
+   "name": "AssistFrame"
   },
   {
    "class": "frame",
@@ -2143,6 +2185,13 @@
    "kind": "enum",
    "module": "validation.rs",
    "name": "Status"
+  },
+  {
+   "class": "job",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "multi/mod.rs",
+   "name": "Job"
   },
   {
    "class": "job",
@@ -2778,6 +2827,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_multi.rs",
+   "name": "Options"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
   },
@@ -3193,6 +3249,13 @@
    "kind": "struct",
    "module": "background.rs",
    "name": "Need"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "camera_hw.rs",
+   "name": "CameraHost"
   },
   {
    "class": "other",
@@ -5585,6 +5648,20 @@
    "class": "other",
    "crate": "cfa4-gpu",
    "kind": "struct",
+   "module": "multi/mod.rs",
+   "name": "Outcome"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "enum",
+   "module": "multi/mod.rs",
+   "name": "Strategy"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
    "module": "objmask.rs",
    "name": "GpuObjectMask"
   },
@@ -7643,8 +7720,36 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "assist.rs",
+   "name": "Assist"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "assist.rs",
+   "name": "Levels"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "assist.rs",
+   "name": "Zone"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "camera_path.rs",
    "name": "CameraPath"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "camera_smooth.rs",
+   "name": "SmoothPath"
   },
   {
    "class": "other",
@@ -8212,6 +8317,27 @@
    "kind": "struct",
    "module": "table.rs",
    "name": "Table"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Advertised"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Tablet"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "tablets.rs",
+   "name": "Tablets"
   },
   {
    "class": "other",
@@ -9251,6 +9377,11 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-cli/camera_host.rs",
+   "item": "camera_hw",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/codecs_cmd.rs",
    "item": "Format",
    "to": "cfa4-export"
@@ -9289,6 +9420,21 @@
    "from": "cfa4-cli/ff_cmd.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "export_renderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "multi",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_multi.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
   },
   {
    "from": "cfa4-cli/gpu_transfer.rs",
@@ -9368,6 +9514,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "ExportRenderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "multi",
    "to": "cfa4-gpu"
   },
   {
@@ -9593,6 +9744,11 @@
   {
    "from": "cfa4-cli/serve.rs",
    "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
+   "item": "assist",
    "to": "cfa4-render"
   },
   {
@@ -10027,6 +10183,11 @@
   },
   {
    "from": "cfa4-cli/settings_cmd.rs",
+   "item": "tablets",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-cli/settings_cmd.rs",
    "item": "usb",
    "to": "cfa4-route"
   },
@@ -10134,6 +10295,11 @@
    "from": "cfa4-engine/auto_previews.rs",
    "item": "TICKS_PER_SECOND",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/autosave.rs",
+   "item": "reader",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-engine/autosave.rs",
@@ -10372,6 +10538,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "Transfer",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "clf_broadcast",
    "to": "cfa4-color"
   },
@@ -10392,6 +10563,11 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "camera_meta",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -10408,6 +10584,11 @@
   {
    "from": "cfa4-engine/color.rs",
    "item": "MAX_PIXEL_ASPECT",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
+   "item": "MediaClip",
    "to": "cfa4-project"
   },
   {
@@ -12282,6 +12463,16 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "assist",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
+   "item": "luts",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "output_size",
    "to": "cfa4-render"
   },
@@ -13001,6 +13192,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/particle_emitter.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/particle_emitter.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/paste_media.rs",
    "item": "BinId",
    "to": "cfa4-project"
@@ -13024,6 +13225,11 @@
    "from": "cfa4-engine/perf.rs",
    "item": "pool",
    "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-engine/perf.rs",
+   "item": "animated",
+   "to": "cfa4-media"
   },
   {
    "from": "cfa4-engine/perf.rs",
@@ -16191,6 +16397,11 @@
    "to": "cfa4-frame"
   },
   {
+   "from": "cfa4-media/camera_meta.rs",
+   "item": "ColorSpace",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-media/cancel.rs",
    "item": "Tick",
    "to": "cfa4-time"
@@ -16811,6 +17022,21 @@
    "to": "cfa4-media"
   },
   {
+   "from": "cfa4-render/assist.rs",
+   "item": "ColorPipeline",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/assist.rs",
+   "item": "Lut3d",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/assist.rs",
+   "item": "spaces",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-render/audio.rs",
    "item": "channels",
    "to": "cfa4-audio-dsp"
@@ -17387,7 +17613,7 @@
   },
   {
    "from": "cfa4-render/luts.rs",
-   "item": "MAX_LUT_TEXT_BYTES",
+   "item": "ItemId",
    "to": "cfa4-project"
   },
   {
@@ -17404,6 +17630,11 @@
    "from": "cfa4-render/luts.rs",
    "item": "find_effect",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "WorkingSpace",
+   "to": "cfa4-color"
   },
   {
    "from": "cfa4-render/mask.rs",
@@ -17433,6 +17664,11 @@
   {
    "from": "cfa4-render/mask.rs",
    "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/mask.rs",
+   "item": "find_effect",
    "to": "cfa4-project"
   },
   {

@@ -1165,6 +1165,8 @@
 	Color Management · {n} item	రంగు నిర్వహణ · {n} అంశం
 	Color Management · {n} items	రంగు నిర్వహణ · {n} అంశాలు
 	Media colour space (from file metadata): {detected}	మీడియా కలర్ స్పేస్ (ఫైల్ మెటాడేటా నుండి): {detected}
+	Camera metadata ({source}) suggests: {space}	కెమెరా మెటాడేటా ({source}) సూచన: {space}
+	Use suggested colour space	సూచించిన కలర్ స్పేస్‌ను వాడు
 	Override media colour space:	మీడియా కలర్ స్పేస్‌ను భర్తీ చేయి:
 	Decode Auro-3D height channels	Auro-3D ఎత్తు ఛానెల్‌లను డీకోడ్ చేయి
 	Off: the file plays its own channels, as without an Auro-3D decoder.	ఆఫ్: Auro-3D డీకోడర్ లేనట్లుగానే, ఫైల్ దాని స్వంత ఛానెల్‌లను ప్లే చేస్తుంది.
@@ -6459,6 +6461,7 @@ export.summary	Low	తక్కువ
 	Object	వస్తువు
 	Pause	పాజ్
 	Resume	కొనసాగించు
+	This job cannot be paused.	ఈ పనిని పాజ్ చేయడం సాధ్యం కాదు.
 	Skill	నైపుణ్యం
 	Step	దశ
 	Apply this edit plan?	ఈ ఎడిట్ ప్లాన్‌ను వర్తింపజేయాలా?
@@ -6819,3 +6822,89 @@ export.summary	Low	తక్కువ
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: వంపును, జూమ్ డ్రిఫ్ట్‌ను కూడా సరిచేస్తుంది.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: కెమెరా మొత్తం తిరగడాన్ని సరిచేస్తుంది. చాలా చేతితో తీసిన షాట్‌లకు మంచిది.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: పారలాక్స్ వణుకును కూడా తొలగించడానికి చిత్రాన్ని వంచుతుంది. అత్యంత నెమ్మది; పొడవైన, ట్రాక్ చేయదగిన షాట్‌లు కావాలి.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	అనుగుణం
+	Warns	హెచ్చరిస్తుంది
+	Profile…	ప్రొఫైల్…
+	Look at, copy or change the limits of this profile	ఈ ప్రొఫైల్ పరిమితులను చూడండి, కాపీ చేయండి లేదా మార్చండి
+	Quality Check Profile	నాణ్యత తనిఖీ ప్రొఫైల్
+	Mandatory	తప్పనిసరి
+	Optional	ఐచ్ఛికం
+	Ignore	విస్మరించు
+	Forbid	నిషేధించు
+	Require	అవసరం
+	Warn	హెచ్చరించు
+	Name (id)	పేరు (id)
+	Human review	మనిషి సమీక్ష
+	Containers allowed	అనుమతించిన కంటైనర్లు
+	Video codecs	వీడియో కోడెక్‌లు
+	Bit depth	బిట్ లోతు
+	Chroma subsampling	రంగు సబ్‌శాంప్లింగ్ (chroma)
+	Alpha channel	ఆల్ఫా ఛానెల్
+	Audio codecs	ఆడియో కోడెక్‌లు
+	True peak at most (dBTP)	నిజమైన శిఖరం గరిష్ఠంగా (dBTP)
+	Programme loudness (LUFS)	కార్యక్రమ శబ్దం (LUFS)
+	A file with decode errors always fails.	డీకోడింగ్ లోపాలున్న ఫైల్ ఎల్లప్పుడూ విఫలమవుతుంది.
+	Frame count may differ by	ఫ్రేమ్‌ల సంఖ్య గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు
+	Duration may differ by (ms)	వ్యవధి గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు (ms)
+	Audio and picture end apart by (ms)	ధ్వని, చిత్రం ముగింపు గరిష్ఠంగా ఇంతవరకు తేడా ఉండవచ్చు (ms)
+	Streams the plan does not expect	ప్లాన్ ఆశించని స్ట్రీమ్‌లు
+	Discard Changes	మార్పులను వదిలివేయి
+	Saved.	సేవ్ చేయబడింది.
+	Web delivery	వెబ్ డెలివరీ
+	Broadcast (EBU R 128)	ప్రసారం (EBU R 128)
+	Archive: FFV1 in Matroska	ఆర్కైవ్: Matroskaలో FFV1
+	Archive: ProRes in QuickTime	ఆర్కైవ్: QuickTimeలో ProRes
+	Mezzanine	మధ్యంతర (mezzanine)
+	Blank (basic checks only)	ఖాళీ (ప్రాథమిక తనిఖీలు మాత్రమే)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	స్ట్రీమింగ్, డౌన్‌లోడ్ ఫైళ్లు: శబ్దం, శిఖరాలు, చిత్రం, శుభ్రమైన డీకోడింగ్.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128 ప్రకారం ప్రసార డెలివరీ: -23 LUFS, నిజమైన శిఖరం, ఫ్రేమ్ ఖచ్చితమైన నిడివి.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	నష్టరహిత ఆర్కైవ్: Matroskaలో FFV1, కనీసం 10 బిట్, కనీసం 24 బిట్ PCM ధ్వని.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	ఆర్కైవ్ లేదా మాస్టర్: QuickTimeలో ProRes 422 HQ లేదా 4444, PCM ధ్వని.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	దశల మధ్య పని కాపీ: ProRes లేదా DNxHR, PCM ధ్వని, మనిషి సమీక్ష ఐచ్ఛికం.
+	Only opens, decodes and counts frames: a starting point for your own limits.	ఫ్రేమ్‌లను తెరిచి, డీకోడ్ చేసి, లెక్కిస్తుంది మాత్రమే: మీ సొంత పరిమితులకు ప్రారంభ స్థానం.
+	from	నుండి
+	to	వరకు
+	Built-in	అంతర్నిర్మిత
+	Requirement	అవసరం
+	Passes from	దీని నుండి అనుగుణం
+	Passes to	దీని వరకు అనుగుణం
+	Warns outside	వెలుపల హెచ్చరిస్తుంది
+	Container and video	కంటైనర్ మరియు వీడియో
+	Checks	తనిఖీలు
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	ఇది అంతర్నిర్మిత ప్రొఫైల్. దీనికి మీ సొంత పేరు ఇచ్చి సేవ్ చేయండి: కాపీని మీరు స్వేచ్ఛగా మార్చవచ్చు.
+	Your own profile. Saving it raises its version.	మీ సొంత ప్రొఫైల్. సేవ్ చేస్తే దాని వెర్షన్ పెరుగుతుంది.
+	Save as My Profile	నా ప్రొఫైల్‌గా సేవ్ చేయి
+	Needed	తప్పనిసరిగా నింపాలి
+	Not a valid value	చెల్లని విలువ
+	Needed when a warning band is set	హెచ్చరిక పరిధి ఇచ్చినప్పుడు తప్పనిసరి
+	Needed when a warning list is set	హెచ్చరిక జాబితా ఇచ్చినప్పుడు తప్పనిసరి
+	Some values are not valid; they are marked next to the field.	కొన్ని విలువలు చెల్లవు; అవి ఫీల్డ్ పక్కన గుర్తించబడ్డాయి.
+	Unknown	తెలియదు
+	LUT Information	LUT సమాచారం
+	Input Color Space	ఇన్‌పుట్ రంగు స్థలం
+	Output Color Space	అవుట్‌పుట్ రంగు స్థలం
+	LUT Type	LUT రకం
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT {lut} ఆశిస్తోంది, కానీ క్లిప్ సిగ్నల్ {signal}.
+	Double log conversion: the clip is already decoded from {space}.	ద్వంద్వ log మార్పిడి: క్లిప్ ఇప్పటికే {space} నుండి డీకోడ్ చేయబడింది.
+	Halation	హాలేషన్
+	Dither 8-bit output	8-బిట్ అవుట్‌పుట్‌కు డిథరింగ్
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	మృదువైన గ్రేడియంట్లలో పట్టీలను తగ్గిస్తుంది; 10-బిట్ మరియు HDR అవుట్‌పుట్‌పై ప్రభావం ఉండదు
+	Monitor Assist	మానిటర్ సహాయకాలు
+	Monitoring LUT	పర్యవేక్షణ LUT
+	False Color	ఫాల్స్ కలర్
+	Zebra Stripes	జీబ్రా చారలు
+	Gamut and Clipping Warning	గామట్ మరియు క్లిప్పింగ్ హెచ్చరిక
+	Assist Levels…	సహాయక స్థాయిలు…
+	SDR levels (IRE)	SDR స్థాయిలు (IRE)
+	HDR levels (cd/m²)	HDR స్థాయిలు (cd/m²)
+	False color level {n}	ఫాల్స్ కలర్ స్థాయి {n}
+	Zebra low	దిగువ జీబ్రా
+	Zebra high	ఎగువ జీబ్రా
+	The levels must ascend.	స్థాయిలు ఆరోహణ క్రమంలో ఉండాలి.
+	The monitoring LUT is no longer in the project.	పర్యవేక్షణ LUT ఇప్పుడు ప్రాజెక్ట్‌లో లేదు.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	కెర్నెల్ గుర్తించింది
+	Kernel driver	కెర్నెల్ డ్రైవర్
+	Reported by the hardware, not measured.	హార్డ్‌వేర్ తెలిపినది, కొలవబడలేదు.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	గుప్తీకరించిన Interop కంపోజిషన్‌లో ఉపశీర్షికలు గుప్తీకరించబడవు, ఎందుకంటే Interop ఉపశీర్షికలను గుప్తీకరించలేరు (ISDCF Doc 14)

@@ -320,8 +320,8 @@ class TransitionControls(QWidget):
         self._mask_gesture = 0
         self.left = QWidget(self)
         left = QVBoxLayout(self.left)
-        left.setContentsMargins(10, 6, 10, 6)
-        left.setSpacing(4)
+        left.setContentsMargins(scale.px(10), scale.px(6), scale.px(10), scale.px(6))
+        left.setSpacing(scale.px(4))
         self.title = QLabel(self.left)
         self.title.setObjectName("effectControls.transition.title")
         self.title.setStyleSheet(f"color: {theme.current().text_dim};")
@@ -428,8 +428,8 @@ class TransitionControls(QWidget):
         column = QWidget()
         grid = QGridLayout(column)
         grid.setContentsMargins(0, 0, 0, 0)
-        grid.setHorizontalSpacing(14)
-        grid.setVerticalSpacing(4)
+        grid.setHorizontalSpacing(scale.px(14))
+        grid.setVerticalSpacing(scale.px(4))
         row = 0
 
         def add(label: str, editor: QWidget) -> None:
@@ -464,7 +464,7 @@ class TransitionControls(QWidget):
         tools.setObjectName("effectControls.transition.maskTools")
         h = QHBoxLayout(tools)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(2)
+        h.setSpacing(scale.px(2))
         for text, kind, tip in (("◯", "ellipse", N_("Create ellipse mask")), ("▭", "rectangle", N_("Create 4-point polygon mask"))):
             b = QToolButton(tools)
             b.setObjectName(f"effectControls.transition.mask.{kind}")
@@ -483,7 +483,7 @@ class TransitionControls(QWidget):
         row.setObjectName(eid)
         h = QHBoxLayout(row)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(6)
+        h.setSpacing(scale.px(6))
         pick = QToolButton(row)
         pick.setObjectName(f"{eid}.select")
         pick.setText("⬚")

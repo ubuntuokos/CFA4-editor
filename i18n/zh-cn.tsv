@@ -379,6 +379,8 @@
 	Color Management · {n} item	色彩管理 · {n} 项
 	Color Management · {n} items	色彩管理 · {n} 项
 	Media colour space (from file metadata): {detected}	媒体色彩空间（来自文件元数据）：{detected}
+	Camera metadata ({source}) suggests: {space}	摄像机元数据（{source}）建议：{space}
+	Use suggested colour space	使用建议的色彩空间
 	Override media colour space:	覆盖媒体色彩空间：
 	Use file metadata	使用文件元数据
 	Sequence Color Management	序列色彩管理
@@ -6495,6 +6497,7 @@
 	Object	对象
 	Pause	暂停
 	Resume	继续
+	This job cannot be paused.	此任务无法暂停。
 	Skill	技能
 	Step	步骤
 	Apply this edit plan?	要应用此编辑计划吗？
@@ -6854,3 +6857,89 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation：同时校正倾斜和缩放漂移。
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective：校正相机整体的转动。适合大多数手持镜头。
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp：扭曲画面以同时消除视差抖动。最慢，需要较长且可跟踪的镜头。
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	符合
+	Warns	警告
+	Profile…	配置文件…
+	Look at, copy or change the limits of this profile	查看、复制或更改此配置文件的限值
+	Quality Check Profile	质量检查配置文件
+	Mandatory	必需
+	Optional	可选
+	Ignore	忽略
+	Forbid	禁止
+	Require	要求
+	Warn	警告
+	Name (id)	名称（ID）
+	Human review	人工复核
+	Containers allowed	允许的容器
+	Video codecs	视频编解码器
+	Bit depth	位深
+	Chroma subsampling	色度子采样（chroma）
+	Alpha channel	Alpha 通道
+	Audio codecs	音频编解码器
+	True peak at most (dBTP)	真峰值上限（dBTP）
+	Programme loudness (LUFS)	节目响度（LUFS）
+	A file with decode errors always fails.	有解码错误的文件始终不合格。
+	Frame count may differ by	帧数允许相差
+	Duration may differ by (ms)	时长允许相差（ms）
+	Audio and picture end apart by (ms)	声音与画面结尾允许相差（ms）
+	Streams the plan does not expect	计划中没有的流
+	Discard Changes	放弃更改
+	Saved.	已保存。
+	Web delivery	网络交付
+	Broadcast (EBU R 128)	广播（EBU R 128）
+	Archive: FFV1 in Matroska	归档：Matroska 中的 FFV1
+	Archive: ProRes in QuickTime	归档：QuickTime 中的 ProRes
+	Mezzanine	中间格式（mezzanine）
+	Blank (basic checks only)	空白（仅基本检查）
+	Streaming and download files: loudness, peaks, picture and a clean decode.	用于流媒体和下载的文件：响度、峰值、画面和干净的解码。
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	按 EBU R 128 的广播交付：-23 LUFS、真峰值、精确到帧的长度。
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	无损归档：Matroska 中的 FFV1，至少 10 位，至少 24 位的 PCM 音频。
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	归档或母版：QuickTime 中的 ProRes 422 HQ 或 4444，PCM 音频。
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	步骤之间的工作副本：ProRes 或 DNxHR，PCM 音频，人工复核可选。
+	Only opens, decodes and counts frames: a starting point for your own limits.	只打开、解码并计数帧：用于设定您自己限值的起点。
+	from	从
+	to	到
+	Built-in	内置
+	Requirement	要求
+	Passes from	符合下限
+	Passes to	符合上限
+	Warns outside	超出范围时警告
+	Container and video	容器和视频
+	Checks	检查项
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	这是内置配置文件。请为它起个自己的名字并保存：副本可以随意修改。
+	Your own profile. Saving it raises its version.	您自己的配置文件。保存会提高其版本号。
+	Save as My Profile	另存为我的配置文件
+	Needed	必须填写
+	Not a valid value	值无效
+	Needed when a warning band is set	设置了警告区间时必填
+	Needed when a warning list is set	设置了警告列表时必填
+	Some values are not valid; they are marked next to the field.	有些值无效；已在字段旁标出。
+	Unknown	未知
+	LUT Information	LUT 信息
+	Input Color Space	输入色彩空间
+	Output Color Space	输出色彩空间
+	LUT Type	LUT 类型
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT 需要 {lut}，但剪辑信号为 {signal}。
+	Double log conversion: the clip is already decoded from {space}.	重复的 Log 转换：剪辑已按 {space} 解码。
+	Halation	光晕
+	Dither 8-bit output	对 8 位输出进行抖动处理
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	减少平滑渐变中的色带；对 10 位和 HDR 输出无影响
+	Monitor Assist	监视器辅助
+	Monitoring LUT	监看 LUT
+	False Color	伪色
+	Zebra Stripes	斑马纹
+	Gamut and Clipping Warning	色域与削波警告
+	Assist Levels…	辅助级别…
+	SDR levels (IRE)	SDR 级别 (IRE)
+	HDR levels (cd/m²)	HDR 级别 (cd/m²)
+	False color level {n}	伪色级别 {n}
+	Zebra low	斑马纹下限
+	Zebra high	斑马纹上限
+	The levels must ascend.	级别必须递增。
+	The monitoring LUT is no longer in the project.	监看 LUT 已不在项目中。
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	内核检测到
+	Kernel driver	内核驱动程序
+	Reported by the hardware, not measured.	由硬件报告，未经实测。
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕为明文，因为 Interop 字幕无法加密（ISDCF Doc 14）

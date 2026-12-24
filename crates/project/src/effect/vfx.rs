@@ -32,6 +32,8 @@ pub const GLITCH_INTERVALS: &[&str] = &["Infinite", "Periodic"];
 /// Pixelate cell shapes (`cfa4_render` `vfx::pixelate`, in this order).
 pub const PIXELATE_SHAPES: &[&str] = &["Square", "Hexagon", "Circle", "Diamond", "Triangle", "LED"];
 pub const ECHO_OPERATORS: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
+/// Particles: how a particle is drawn (`cfa4_render` `vfx::stylize::particles`, in this order).
+pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point"];
 pub const SIMPLE_BLEND: &[&str] = &["Normal", "Add", "Screen", "Multiply", "Overlay"];
 
 const LIGHT_TYPES: &[&str] = &["None", "Directional", "Omni", "Spotlight"];
@@ -568,8 +570,13 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 px("speed", "Velocity", 300.0, 5000.0, 1000.0),
                 pct("speed_random", "Velocity Random", 30.0),
                 fs("gravity", "Gravity", 200.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
+                fs("wind", "Wind", 0.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 px("size", "Particle Size", 6.0, 200.0, 50.0),
+                fs("size_end", "Size at End of Life", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
+                ch("shape", "Shape", PARTICLE_SHAPES, 0),
                 col("color", "Color", [1.0, 0.85, 0.4, 1.0]),
+                b("use_end_color", "Change Color Over Life", false),
+                col("color_end", "End Color", [1.0, 0.85, 0.4, 1.0]),
                 b("fade", "Fade Out", true),
                 b("composite", "Composite on Original", true),
                 seed(),
@@ -1183,11 +1190,20 @@ pub(super) fn defs() -> Vec<EffectDef> {
             vec![
                 ch("mode", "Mode", &["Shadow", "Reflection"], 0),
                 fs("reference", "Unshadowed Brightness (0 = brightest surface)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
+                // N-2 (1.12 §31): where the unshadowed level comes from. Automatic is the original
+                // behaviour (a set Unshadowed Brightness, else the frame's brightest surface), so
+                // projects saved before this parameter existed render unchanged.
+                ch("reference_mode", "Unshadowed Level From", &["Automatic", "Fixed Value", "Brightest Surface Per Frame", "Measured From First Frame"], 0),
+                fs("measured_reference", "Stored First-Frame Brightness (0 = measure)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
                 pct("threshold", "Shadow Threshold", 2.0),
                 pct("density", "Shadow Density", 100.0),
                 col("shadow_color", "Shadow Color", [0.0, 0.0, 0.0, 1.0]),
                 pct("reflectivity", "Reflectivity", 100.0),
                 b("additive", "Add Reflection To Plate", true),
+                // N-2: the CG object's matte cuts the shadow / reflection out where the object is
+                ch("holdout_layer", "Holdout Layer", TRACK_CHOICES, 0),
+                ch("holdout_source", "Holdout From", &["Alpha", "Luminance"], 0),
+                px("holdout_feather", "Holdout Feather", 0.0, 100.0, 50.0),
             ],
         ),
         video(

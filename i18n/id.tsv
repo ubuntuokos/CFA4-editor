@@ -391,6 +391,8 @@
 	Color Management · {n} item	Manajemen Warna · {n} item
 	Color Management · {n} items	Manajemen Warna · {n} item
 	Media colour space (from file metadata): {detected}	Ruang warna media (dari metadata berkas): {detected}
+	Camera metadata ({source}) suggests: {space}	Metadata kamera ({source}) menyarankan: {space}
+	Use suggested colour space	Gunakan ruang warna yang disarankan
 	Override media colour space:	Timpa ruang warna media:
 	Use file metadata	Gunakan metadata berkas
 	Sequence Color Management	Manajemen Warna Sekuens
@@ -6521,6 +6523,7 @@
 	Object	Objek
 	Pause	Jeda
 	Resume	Lanjutkan
+	This job cannot be paused.	Tugas ini tidak dapat dijeda.
 	Skill	Keahlian
 	Step	Langkah
 	Apply this edit plan?	Terapkan rencana suntingan ini?
@@ -6882,3 +6885,89 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: juga memperbaiki kemiringan dan pergeseran zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: memperbaiki putaran kamera secara keseluruhan. Cocok untuk kebanyakan bidikan genggam.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: melengkungkan gambar untuk menghilangkan goyangan paralaks juga. Paling lambat; butuh bidikan panjang yang bisa dilacak.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Memenuhi
+	Warns	Memperingatkan
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Lihat, salin, atau ubah batas profil ini
+	Quality Check Profile	Profil pemeriksaan kualitas
+	Mandatory	Wajib
+	Optional	Opsional
+	Ignore	Abaikan
+	Forbid	Larang
+	Require	Wajibkan
+	Warn	Peringatkan
+	Name (id)	Nama (id)
+	Human review	Tinjauan manusia
+	Containers allowed	Kontainer yang diizinkan
+	Video codecs	Kodek video
+	Bit depth	Kedalaman bit
+	Chroma subsampling	Subsampling warna (chroma)
+	Alpha channel	Kanal alfa
+	Audio codecs	Kodek audio
+	True peak at most (dBTP)	Puncak sebenarnya paling tinggi (dBTP)
+	Programme loudness (LUFS)	Kenyaringan program (LUFS)
+	A file with decode errors always fails.	Berkas dengan kesalahan dekode selalu gagal.
+	Frame count may differ by	Jumlah frame boleh berbeda paling banyak
+	Duration may differ by (ms)	Durasi boleh berbeda paling banyak (ms)
+	Audio and picture end apart by (ms)	Akhir audio dan gambar boleh berbeda paling banyak (ms)
+	Streams the plan does not expect	Aliran yang tidak diharapkan rencana
+	Discard Changes	Buang perubahan
+	Saved.	Tersimpan.
+	Web delivery	Pengiriman web
+	Broadcast (EBU R 128)	Siaran (EBU R 128)
+	Archive: FFV1 in Matroska	Arsip: FFV1 di Matroska
+	Archive: ProRes in QuickTime	Arsip: ProRes di QuickTime
+	Mezzanine	Perantara (mezzanine)
+	Blank (basic checks only)	Kosong (hanya pemeriksaan dasar)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Berkas untuk streaming dan unduhan: kenyaringan, puncak, gambar, dan dekode bersih.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Pengiriman siaran menurut EBU R 128: -23 LUFS, puncak sebenarnya, panjang tepat per frame.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arsip tanpa kehilangan: FFV1 di Matroska, minimal 10 bit, audio PCM minimal 24 bit.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arsip atau master: ProRes 422 HQ atau 4444 di QuickTime, audio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Salinan kerja antarlangkah: ProRes atau DNxHR, audio PCM, tinjauan manusia opsional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Hanya membuka, mendekode, dan menghitung frame: titik awal untuk batas Anda sendiri.
+	from	dari
+	to	sampai
+	Built-in	Bawaan
+	Requirement	Persyaratan
+	Passes from	Memenuhi dari
+	Passes to	Memenuhi sampai
+	Warns outside	Memperingatkan di luar
+	Container and video	Kontainer dan video
+	Checks	Pemeriksaan
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ini profil bawaan. Beri nama sendiri lalu simpan: salinannya bebas Anda ubah.
+	Your own profile. Saving it raises its version.	Profil Anda sendiri. Menyimpannya menaikkan versinya.
+	Save as My Profile	Simpan sebagai profil saya
+	Needed	Wajib diisi
+	Not a valid value	Nilai tidak valid
+	Needed when a warning band is set	Wajib bila pita peringatan ditetapkan
+	Needed when a warning list is set	Wajib bila daftar peringatan ditetapkan
+	Some values are not valid; they are marked next to the field.	Beberapa nilai tidak valid; ditandai di samping kolom.
+	Unknown	Tidak diketahui
+	LUT Information	Informasi LUT
+	Input Color Space	Ruang warna masukan
+	Output Color Space	Ruang warna keluaran
+	LUT Type	Jenis LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT mengharapkan {lut}, tetapi sinyal klip adalah {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Konversi log ganda: klip sudah didekode dari {space}.
+	Halation	Halasi
+	Dither 8-bit output	Dithering keluaran 8-bit
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Mengurangi garis-garis pada gradasi halus; tidak berpengaruh pada keluaran 10-bit dan HDR
+	Monitor Assist	Bantuan Monitor
+	Monitoring LUT	LUT Pemantauan
+	False Color	Warna Palsu
+	Zebra Stripes	Garis zebra
+	Gamut and Clipping Warning	Peringatan Gamut dan Kliping
+	Assist Levels…	Level Bantuan…
+	SDR levels (IRE)	Level SDR (IRE)
+	HDR levels (cd/m²)	Level HDR (cd/m²)
+	False color level {n}	Level warna palsu {n}
+	Zebra low	Zebra bawah
+	Zebra high	Zebra atas
+	The levels must ascend.	Level harus berurutan naik.
+	The monitoring LUT is no longer in the project.	LUT pemantauan sudah tidak ada di proyek.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Terdeteksi oleh kernel
+	Kernel driver	Driver kernel
+	Reported by the hardware, not measured.	Dilaporkan oleh perangkat keras, tidak diukur.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Komposisi Interop terenkripsi memiliki subtitel tanpa enkripsi, karena subtitel Interop tidak dapat dienkripsi (ISDCF Doc 14)

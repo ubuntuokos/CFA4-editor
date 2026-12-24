@@ -1867,6 +1867,8 @@
 	Media Cache Management	미디어 캐시 관리
 	Media Cache…	미디어 캐시…
 	Media colour space (from file metadata): {detected}	미디어 색 공간(파일 메타데이터): {detected}
+	Camera metadata ({source}) suggests: {space}	카메라 메타데이터({source}) 권장: {space}
+	Use suggested colour space	권장 색 공간 사용
 	Media Duration	미디어 지속 시간
 	Media End	미디어 끝
 	Media File	미디어 파일
@@ -6507,6 +6509,7 @@
 	Object	객체
 	Pause	일시 정지
 	Resume	다시 시작
+	This job cannot be paused.	이 작업은 일시 중지할 수 없습니다.
 	Skill	스킬
 	Step	단계
 	Apply this edit plan?	이 편집 계획을 적용하시겠습니까?
@@ -6868,3 +6871,89 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: 기울기와 줌 드리프트도 보정합니다.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: 카메라 전체의 회전을 보정합니다. 대부분의 핸드헬드 촬영에 적합합니다.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: 화면을 휘어 시차 흔들림도 제거합니다. 가장 느리며 길고 추적 가능한 촬영이 필요합니다.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	충족
+	Warns	경고
+	Profile…	프로필…
+	Look at, copy or change the limits of this profile	이 프로필의 한계값을 보거나 복사하거나 변경합니다
+	Quality Check Profile	품질 검사 프로필
+	Mandatory	필수
+	Optional	선택
+	Ignore	무시
+	Forbid	금지
+	Require	요구
+	Warn	경고함
+	Name (id)	이름(ID)
+	Human review	사람의 검토
+	Containers allowed	허용되는 컨테이너
+	Video codecs	비디오 코덱
+	Bit depth	비트 깊이
+	Chroma subsampling	크로마 서브샘플링
+	Alpha channel	알파 채널
+	Audio codecs	오디오 코덱
+	True peak at most (dBTP)	트루 피크 최대(dBTP)
+	Programme loudness (LUFS)	프로그램 음량(LUFS)
+	A file with decode errors always fails.	디코딩 오류가 있는 파일은 항상 불합격입니다.
+	Frame count may differ by	프레임 수의 허용 차이
+	Duration may differ by (ms)	길이의 허용 차이(ms)
+	Audio and picture end apart by (ms)	소리와 화면 끝의 허용 차이(ms)
+	Streams the plan does not expect	계획에 없는 스트림
+	Discard Changes	변경 사항 버리기
+	Saved.	저장했습니다.
+	Web delivery	웹 전달
+	Broadcast (EBU R 128)	방송(EBU R 128)
+	Archive: FFV1 in Matroska	아카이브: Matroska의 FFV1
+	Archive: ProRes in QuickTime	아카이브: QuickTime의 ProRes
+	Mezzanine	중간 형식(mezzanine)
+	Blank (basic checks only)	빈 프로필(기본 검사만)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	스트리밍과 다운로드용 파일: 음량, 피크, 화면, 깨끗한 디코딩.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	EBU R 128에 따른 방송 납품: -23 LUFS, 트루 피크, 프레임 단위로 정확한 길이.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	무손실 아카이브: Matroska의 FFV1, 10비트 이상, 24비트 이상 PCM 오디오.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	아카이브 또는 마스터: QuickTime의 ProRes 422 HQ 또는 4444, PCM 오디오.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	단계 사이의 작업용 사본: ProRes 또는 DNxHR, PCM 오디오, 사람의 검토는 선택 사항.
+	Only opens, decodes and counts frames: a starting point for your own limits.	열고, 디코딩하고, 프레임을 세기만 합니다. 자신만의 한계값을 위한 출발점입니다.
+	from	부터
+	to	까지
+	Built-in	기본 제공
+	Requirement	요구 사항
+	Passes from	충족 하한
+	Passes to	충족 상한
+	Warns outside	범위 밖에서 경고
+	Container and video	컨테이너와 비디오
+	Checks	검사
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	기본 제공 프로필입니다. 이름을 지어 저장하세요. 복사본은 자유롭게 변경할 수 있습니다.
+	Your own profile. Saving it raises its version.	내 프로필입니다. 저장하면 버전이 올라갑니다.
+	Save as My Profile	내 프로필로 저장
+	Needed	반드시 입력해야 합니다
+	Not a valid value	잘못된 값
+	Needed when a warning band is set	경고 범위를 지정하면 필수
+	Needed when a warning list is set	경고 목록을 지정하면 필수
+	Some values are not valid; they are marked next to the field.	일부 값이 올바르지 않습니다. 필드 옆에 표시했습니다.
+	Unknown	알 수 없음
+	LUT Information	LUT 정보
+	Input Color Space	입력 색 공간
+	Output Color Space	출력 색 공간
+	LUT Type	LUT 유형
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT는 {lut}을(를) 요구하지만 클립 신호는 {signal}입니다.
+	Double log conversion: the clip is already decoded from {space}.	로그 변환 중복: 클립이 이미 {space}에서 디코딩됩니다.
+	Halation	헐레이션
+	Dither 8-bit output	8비트 출력에 디더링 적용
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	부드러운 그라데이션의 밴딩을 줄입니다. 10비트 및 HDR 출력에는 영향이 없습니다
+	Monitor Assist	모니터 보조 표시
+	Monitoring LUT	모니터링 LUT
+	False Color	폴스 컬러
+	Zebra Stripes	제브라
+	Gamut and Clipping Warning	색역 및 클리핑 경고
+	Assist Levels…	보조 표시 레벨…
+	SDR levels (IRE)	SDR 레벨 (IRE)
+	HDR levels (cd/m²)	HDR 레벨 (cd/m²)
+	False color level {n}	폴스 컬러 레벨 {n}
+	Zebra low	제브라 하한
+	Zebra high	제브라 상한
+	The levels must ascend.	레벨은 오름차순이어야 합니다.
+	The monitoring LUT is no longer in the project.	모니터링 LUT가 더 이상 프로젝트에 없습니다.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	커널에서 감지됨
+	Kernel driver	커널 드라이버
+	Reported by the hardware, not measured.	하드웨어가 보고한 값이며 측정값이 아닙니다.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	암호화된 Interop 컴포지션의 자막은 암호화되지 않습니다. Interop 자막은 암호화할 수 없기 때문입니다(ISDCF Doc 14)

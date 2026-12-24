@@ -1043,6 +1043,8 @@
 	Color Management · {n} item	Управљање бојама · {n} ставка
 	Color Management · {n} items	Управљање бојама · {n} ставки
 	Media colour space (from file metadata): {detected}	Простор боја медија (из метаподатака датотеке): {detected}
+	Camera metadata ({source}) suggests: {space}	Метаподаци камере ({source}) предлажу: {space}
+	Use suggested colour space	Користи предложени простор боја
 	Override media colour space:	Замени простор боја медија:
 	Decode Auro-3D height channels	Декодирај Auro-3D висинске канале
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Искључено: датотека репродукује сопствене канале, као без Auro-3D декодера.
@@ -6513,6 +6515,7 @@ export.summary	Low	низак
 	Object	Објекат
 	Pause	Паузирај
 	Resume	Настави
+	This job cannot be paused.	Овај посао се не може паузирати.
 	Skill	Вештина
 	Step	Корак
 	Apply this edit plan?	Применити овај план монтаже?
@@ -6874,3 +6877,89 @@ export.summary	Low	низак
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: исправља и нагиб и клизање зума.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: исправља окретање камере као целине. Добро за већину снимака из руке.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: савија слику да уклони и дрхтање услед паралаксе. Најспорије; тражи дуге снимке који се могу пратити.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Задовољава
+	Warns	Упозорава
+	Profile…	Профил…
+	Look at, copy or change the limits of this profile	Погледајте, копирајте или промените границе овог профила
+	Quality Check Profile	Профил провере квалитета
+	Mandatory	Обавезно
+	Optional	Необавезно
+	Ignore	Занемари
+	Forbid	Забрани
+	Require	Захтевај
+	Warn	Упозори
+	Name (id)	Назив (id)
+	Human review	Људски преглед
+	Containers allowed	Дозвољени контејнери
+	Video codecs	Видео кодеци
+	Bit depth	Битска дубина
+	Chroma subsampling	Подузорковање боје (chroma)
+	Alpha channel	Алфа канал
+	Audio codecs	Аудио кодеци
+	True peak at most (dBTP)	Стварни врх највише (dBTP)
+	Programme loudness (LUFS)	Јачина програма (LUFS)
+	A file with decode errors always fails.	Датотека са грешкама декодирања увек пада.
+	Frame count may differ by	Број сличица сме се разликовати највише за
+	Duration may differ by (ms)	Трајање сме се разликовати највише за (ms)
+	Audio and picture end apart by (ms)	Крај звука и слике сме се разликовати највише за (ms)
+	Streams the plan does not expect	Токови које план не очекује
+	Discard Changes	Одбаци измене
+	Saved.	Сачувано.
+	Web delivery	Веб испорука
+	Broadcast (EBU R 128)	Емитовање (EBU R 128)
+	Archive: FFV1 in Matroska	Архива: FFV1 у Matroska
+	Archive: ProRes in QuickTime	Архива: ProRes у QuickTime
+	Mezzanine	Међуформат (mezzanine)
+	Blank (basic checks only)	Празан (само основне провере)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Датотеке за стриминг и преузимање: јачина, врхови, слика и чисто декодирање.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Испорука за емитовање по EBU R 128: -23 LUFS, стварни врх, дужина тачна до сличице.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Архива без губитака: FFV1 у Matroska, најмање 10 бита, PCM звук од најмање 24 бита.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Архива или мајстор: ProRes 422 HQ или 4444 у QuickTime, PCM звук.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Радна копија између корака: ProRes или DNxHR, PCM звук, људски преглед није обавезан.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Само отвара, декодира и броји сличице: полазна тачка за сопствене границе.
+	from	од
+	to	до
+	Built-in	Уграђено
+	Requirement	Захтев
+	Passes from	Задовољава од
+	Passes to	Задовољава до
+	Warns outside	Упозорава изван
+	Container and video	Контејнер и видео
+	Checks	Провере
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Ово је уграђени профил. Дајте му сопствени назив и сачувајте га: копију можете слободно мењати.
+	Your own profile. Saving it raises its version.	Сопствени профил. Чување повећава његову верзију.
+	Save as My Profile	Сачувај као мој профил
+	Needed	Обавезно попунити
+	Not a valid value	Неисправна вредност
+	Needed when a warning band is set	Обавезно када је задат опсег упозорења
+	Needed when a warning list is set	Обавезно када је задата листа упозорења
+	Some values are not valid; they are marked next to the field.	Неке вредности нису исправне; означене су поред поља.
+	Unknown	Непознато
+	LUT Information	Подаци о LUT-у
+	Input Color Space	Улазни простор боја
+	Output Color Space	Излазни простор боја
+	LUT Type	Врста LUT-а
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT очекује {lut}, а сигнал клипа је {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Двострука log конверзија: клип се већ декодира из {space}.
+	Halation	Халација
+	Dither 8-bit output	Дитеровање 8-битног излаза
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Смањује траке у глатким прелазима; не утиче на 10-битни и HDR излаз
+	Monitor Assist	Помоћни прикази монитора
+	Monitoring LUT	LUT за надзор
+	False Color	Лажне боје
+	Zebra Stripes	Зебра пруге
+	Gamut and Clipping Warning	Упозорење на гамут и одсецање
+	Assist Levels…	Нивои помоћних приказа…
+	SDR levels (IRE)	SDR нивои (IRE)
+	HDR levels (cd/m²)	HDR нивои (cd/m²)
+	False color level {n}	Ниво лажне боје {n}
+	Zebra low	Доња зебра
+	Zebra high	Горња зебра
+	The levels must ascend.	Нивои морају бити растући.
+	The monitoring LUT is no longer in the project.	LUT за надзор више није у пројекту.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Открило језгро
+	Kernel driver	Драјвер језгра
+	Reported by the hardware, not measured.	Пријавио хардвер, није измерено.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрована Interop композиција има титлове нешифроване јер се Interop титлови не могу шифровати (ISDCF Doc 14)

@@ -404,7 +404,7 @@ class ScopesPanel(QWidget):
             self.scale.addItem(tr(label), k)
         self.scale.activated.connect(lambda _i: self._change(scale=str(self.scale.currentData()), preset=""))
         footer = QHBoxLayout()
-        footer.setContentsMargins(8, 2, 6, 2)
+        footer.setContentsMargins(scale.px(8), scale.px(2), scale.px(6), scale.px(2))
         footer.addWidget(self.space)
         footer.addStretch(1)
         footer.addWidget(self.wrench)

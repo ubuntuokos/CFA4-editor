@@ -1197,6 +1197,8 @@
 	Color Management · {n} item	Spalvų valdymas · {n} elementas
 	Color Management · {n} items	Spalvų valdymas · {n} elementai
 	Media colour space (from file metadata): {detected}	Medijos spalvų erdvė (iš failo metaduomenų): {detected}
+	Camera metadata ({source}) suggests: {space}	Kameros metaduomenys ({source}) siūlo: {space}
+	Use suggested colour space	Naudoti siūlomą spalvų erdvę
 	Override media colour space:	Nepaisyti medijos spalvų erdvės:
 	Decode Auro-3D height channels	Dekoduoti Auro-3D aukščio kanalus
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Išjungta: failas leidžia savo kanalus, kaip be Auro-3D dekoderio.
@@ -6516,6 +6518,7 @@ export.summary	Low	žema
 	Object	Objektas
 	Pause	Pristabdyti
 	Resume	Tęsti
+	This job cannot be paused.	Šios užduoties negalima pristabdyti.
 	Skill	Įgūdis
 	Step	Žingsnis
 	Apply this edit plan?	Taikyti šį montažo planą?
@@ -6877,3 +6880,89 @@ export.summary	Low	žema
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: taiso ir pasvirimą, ir mastelio dreifą.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: taiso viso fotoaparato posūkį. Tinka daugumai filmuotų iš rankų kadrų.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: išlenkia vaizdą, kad pašalintų ir paralaksės drebėjimą. Lėčiausias; reikia ilgų, sekamų kadrų.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Atitinka
+	Warns	Perspėja
+	Profile…	Profilis…
+	Look at, copy or change the limits of this profile	Peržiūrėkite, nukopijuokite arba pakeiskite šio profilio ribas
+	Quality Check Profile	Kokybės patikros profilis
+	Mandatory	Privaloma
+	Optional	Neprivaloma
+	Ignore	Ignoruoti
+	Forbid	Drausti
+	Require	Reikalauti
+	Warn	Įspėti
+	Name (id)	Pavadinimas (id)
+	Human review	Žmogaus peržiūra
+	Containers allowed	Leidžiami konteineriai
+	Video codecs	Vaizdo kodekai
+	Bit depth	Bitų gylis
+	Chroma subsampling	Spalvų posluoksnis (chroma)
+	Alpha channel	Alfa kanalas
+	Audio codecs	Garso kodekai
+	True peak at most (dBTP)	Tikroji smailė daugiausiai (dBTP)
+	Programme loudness (LUFS)	Programos garsumas (LUFS)
+	A file with decode errors always fails.	Failas su dekodavimo klaidomis visada neišlaiko.
+	Frame count may differ by	Kadrų skaičius gali skirtis daugiausiai
+	Duration may differ by (ms)	Trukmė gali skirtis daugiausiai (ms)
+	Audio and picture end apart by (ms)	Garso ir vaizdo pabaiga gali skirtis daugiausiai (ms)
+	Streams the plan does not expect	Srautai, kurių planas nesitiki
+	Discard Changes	Atmesti pakeitimus
+	Saved.	Išsaugota.
+	Web delivery	Pateikimas internete
+	Broadcast (EBU R 128)	Transliavimas (EBU R 128)
+	Archive: FFV1 in Matroska	Archyvas: FFV1 Matroska
+	Archive: ProRes in QuickTime	Archyvas: ProRes QuickTime
+	Mezzanine	Tarpinis (mezzanine)
+	Blank (basic checks only)	Tuščias (tik pagrindinės patikros)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Failai srautiniam perdavimui ir atsisiuntimui: garsumas, smailės, vaizdas ir švarus dekodavimas.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Perdavimas transliuoti pagal EBU R 128: -23 LUFS, tikroji smailė, iki kadro tiksli trukmė.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Archyvas be nuostolių: FFV1 Matroska, bent 10 bitų, PCM garsas bent 24 bitų.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Archyvas arba meistras: ProRes 422 HQ arba 4444 QuickTime, PCM garsas.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Darbinė kopija tarp žingsnių: ProRes arba DNxHR, PCM garsas, žmogaus peržiūra neprivaloma.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Tik atidaro, dekoduoja ir skaičiuoja kadrus: pradžios taškas savoms riboms.
+	from	nuo
+	to	iki
+	Built-in	Įtaisytas
+	Requirement	Reikalavimas
+	Passes from	Atitinka nuo
+	Passes to	Atitinka iki
+	Warns outside	Perspėja už ribų
+	Container and video	Konteineris ir vaizdo įrašas
+	Checks	Patikros
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Tai įtaisytas profilis. Suteikite jam savo pavadinimą ir išsaugokite: kopiją galite laisvai keisti.
+	Your own profile. Saving it raises its version.	Jūsų profilis. Išsaugojus padidėja jo versija.
+	Save as My Profile	Išsaugoti kaip mano profilį
+	Needed	Būtina užpildyti
+	Not a valid value	Netinkama reikšmė
+	Needed when a warning band is set	Privaloma, kai nustatyta įspėjimo juosta
+	Needed when a warning list is set	Privaloma, kai nustatytas įspėjimo sąrašas
+	Some values are not valid; they are marked next to the field.	Kai kurios reikšmės netinkamos; jos pažymėtos prie lauko.
+	Unknown	Nežinoma
+	LUT Information	LUT informacija
+	Input Color Space	Įvesties spalvų erdvė
+	Output Color Space	Išvesties spalvų erdvė
+	LUT Type	LUT tipas
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT tikisi {lut}, bet klipo signalas yra {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dviguba log konversija: klipas jau dekoduojamas iš {space}.
+	Halation	Halacija
+	Dither 8-bit output	8 bitų išvesties maišymas (dithering)
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Sumažina juostas glotniuose perėjimuose; neveikia 10 bitų ir HDR išvesties
+	Monitor Assist	Monitoriaus pagalbiniai rodiniai
+	Monitoring LUT	Stebėjimo LUT
+	False Color	Netikros spalvos
+	Zebra Stripes	Zebro juostos
+	Gamut and Clipping Warning	Spalvų gamos ir apkirpimo įspėjimas
+	Assist Levels…	Pagalbinių rodinių lygiai…
+	SDR levels (IRE)	SDR lygiai (IRE)
+	HDR levels (cd/m²)	HDR lygiai (cd/m²)
+	False color level {n}	Netikros spalvos lygis {n}
+	Zebra low	Apatinis zebras
+	Zebra high	Viršutinis zebras
+	The levels must ascend.	Lygiai turi būti didėjantys.
+	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Aptiko branduolys
+	Kernel driver	Branduolio tvarkyklė
+	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)

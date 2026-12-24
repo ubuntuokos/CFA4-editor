@@ -388,6 +388,8 @@
 	Color Management · {n} item	Gerenciamento de cores · {n} item
 	Color Management · {n} items	Gerenciamento de cores · {n} itens
 	Media colour space (from file metadata): {detected}	Espaço de cores da mídia (dos metadados do arquivo): {detected}
+	Camera metadata ({source}) suggests: {space}	Os metadados da câmera ({source}) sugerem: {space}
+	Use suggested colour space	Usar o espaço de cores sugerido
 	Override media colour space:	Substituir o espaço de cores da mídia:
 	Use file metadata	Usar os metadados do arquivo
 	Sequence Color Management	Gerenciamento de cores da sequência
@@ -6523,6 +6525,7 @@
 	Object	Objeto
 	Pause	Pausar
 	Resume	Retomar
+	This job cannot be paused.	Este trabalho não pode ser pausado.
 	Skill	Habilidade
 	Step	Etapa
 	Apply this edit plan?	Aplicar este plano de edição?
@@ -6884,3 +6887,89 @@
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrige também a inclinação e a deriva do zoom.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrige a rotação da câmera como um todo. Bom para a maioria das tomadas com câmera na mão.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma a imagem para remover também a oscilação de paralaxe. O mais lento; exige tomadas longas e rastreáveis.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Atende
+	Warns	Avisa
+	Profile…	Perfil…
+	Look at, copy or change the limits of this profile	Veja, copie ou altere os limites deste perfil
+	Quality Check Profile	Perfil de verificação de qualidade
+	Mandatory	Obrigatório
+	Optional	Opcional
+	Ignore	Ignorar
+	Forbid	Proibir
+	Require	Exigir
+	Warn	Avisar
+	Name (id)	Nome (id)
+	Human review	Revisão humana
+	Containers allowed	Contêineres permitidos
+	Video codecs	Codecs de vídeo
+	Bit depth	Profundidade de bits
+	Chroma subsampling	Subamostragem de cor (chroma)
+	Alpha channel	Canal alfa
+	Audio codecs	Codecs de áudio
+	True peak at most (dBTP)	Pico real no máximo (dBTP)
+	Programme loudness (LUFS)	Sonoridade do programa (LUFS)
+	A file with decode errors always fails.	Um arquivo com erros de decodificação sempre reprova.
+	Frame count may differ by	A contagem de quadros pode diferir no máximo em
+	Duration may differ by (ms)	A duração pode diferir no máximo em (ms)
+	Audio and picture end apart by (ms)	O fim do áudio e da imagem pode diferir no máximo em (ms)
+	Streams the plan does not expect	Fluxos que o plano não espera
+	Discard Changes	Descartar alterações
+	Saved.	Salvo.
+	Web delivery	Entrega para web
+	Broadcast (EBU R 128)	Transmissão (EBU R 128)
+	Archive: FFV1 in Matroska	Arquivo: FFV1 em Matroska
+	Archive: ProRes in QuickTime	Arquivo: ProRes em QuickTime
+	Mezzanine	Intermediário (mezzanine)
+	Blank (basic checks only)	Vazio (somente verificações básicas)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Arquivos para streaming e download: sonoridade, picos, imagem e decodificação limpa.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Entrega para transmissão conforme EBU R 128: -23 LUFS, pico real, duração exata ao quadro.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arquivo sem perdas: FFV1 em Matroska, pelo menos 10 bits, áudio PCM de pelo menos 24 bits.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arquivo ou master: ProRes 422 HQ ou 4444 em QuickTime, áudio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Cópia de trabalho entre etapas: ProRes ou DNxHR, áudio PCM, revisão humana opcional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Só abre, decodifica e conta quadros: um ponto de partida para os seus próprios limites.
+	from	de
+	to	até
+	Built-in	Integrado
+	Requirement	Requisito
+	Passes from	Atende a partir de
+	Passes to	Atende até
+	Warns outside	Avisa fora de
+	Container and video	Contêiner e vídeo
+	Checks	Verificações
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Este é um perfil integrado. Dê a ele um nome próprio e salve: a cópia é sua para alterar.
+	Your own profile. Saving it raises its version.	Perfil próprio. Salvar aumenta a versão dele.
+	Save as My Profile	Salvar como meu perfil
+	Needed	Preenchimento obrigatório
+	Not a valid value	Valor inválido
+	Needed when a warning band is set	Obrigatório quando uma faixa de aviso está definida
+	Needed when a warning list is set	Obrigatório quando uma lista de aviso está definida
+	Some values are not valid; they are marked next to the field.	Alguns valores são inválidos; eles estão marcados ao lado do campo.
+	Unknown	Desconhecido
+	LUT Information	Informações da LUT
+	Input Color Space	Espaço de cor de entrada
+	Output Color Space	Espaço de cor de saída
+	LUT Type	Tipo de LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	A LUT espera {lut}, mas o sinal do clipe é {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Conversão log dupla: o clipe já é decodificado de {space}.
+	Halation	Halação
+	Dither 8-bit output	Aplicar dithering à saída de 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduz faixas em gradientes suaves; não afeta a saída de 10 bits nem HDR
+	Monitor Assist	Auxílios do monitor
+	Monitoring LUT	LUT de monitoramento
+	False Color	Cores falsas
+	Zebra Stripes	Listras de zebra
+	Gamut and Clipping Warning	Aviso de gamut e clipping
+	Assist Levels…	Níveis dos auxílios…
+	SDR levels (IRE)	Níveis SDR (IRE)
+	HDR levels (cd/m²)	Níveis HDR (cd/m²)
+	False color level {n}	Nível {n} de cor falsa
+	Zebra low	Zebra inferior
+	Zebra high	Zebra superior
+	The levels must ascend.	Os níveis precisam ser crescentes.
+	The monitoring LUT is no longer in the project.	A LUT de monitoramento não está mais no projeto.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado pelo kernel
+	Kernel driver	Driver do kernel
+	Reported by the hardware, not measured.	Informado pelo hardware, não medido.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Uma composição Interop criptografada tem as legendas sem criptografia, porque legendas Interop não podem ser criptografadas (ISDCF Doc 14)

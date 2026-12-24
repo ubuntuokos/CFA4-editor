@@ -32,13 +32,16 @@ macro_rules! out {
 
 mod args;
 mod binaural;
+mod camera_host;
 mod codecs_cmd;
 mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
+mod gpu_multi;
 mod gpu_transfer;
 mod media_ops;
+mod mi_bench;
 mod probe;
 mod qc;
 mod serve;
@@ -201,6 +204,15 @@ SUBCOMMANDS
                                 WP-03b: can one GPU read another's buffer as a DMA_BUF? 4 MiB
                                 both ways, every step in the JSON report. A refusal is a result
                                 (status `unsupported`); exit code 1 only when the data differs
+  mi-bench lexical --cases f.json [--k 10] [--split selection]
+                                lexical search measurement (Recall@K, p95) against the media index; JSON
+  gpu-multi-check [--n N] [--layers K] [--repeat R] [--devices PCI,PCI]
+                                CFA4-VRAMSHARE-001 WP-04: a chain of K matrix products (N x N)
+                                on each hardware GPU alone and split between every ordered pair
+                                (by rows and by layers), compared with the primary's own result.
+                                JSON report; N 1-2048 (default 1024), K 1-16 (default 8), R 1-100
+                                (default 5). Fewer than two GPUs: status `unavailable`. Writes no
+                                file. Exit code 1 when a run differs, fails or falls back
   settings schema [category]    the Settings schema (groups, categories, fields, values) as JSON
   settings get [key]            the saved preferences of the data directory, or one key
   settings set '<json>'         set preferences (a JSON object of key: value); validated and saved
@@ -299,6 +311,7 @@ impl Backend {
             return Backend::Bridge(BridgeClient::new(addr).unwrap_or_else(|e| usage(e)));
         }
         let mut s = Session::default();
+        s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // user export presets (and other per-user libraries) from the data directory
         if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
             s.export_presets.set_dir(&dir);
@@ -749,6 +762,27 @@ async fn cli() {
                 std::process::exit(1);
             }
         }
+        "gpu-multi-check" => {
+            let number = |name: &str, default: u32, max: u32| match a.opt(name) {
+                None => default,
+                Some(v) => v.parse().ok().filter(|n| (1..=max).contains(n)).unwrap_or_else(|| usage(format!("{name} takes a number from 1 to {max}"))),
+            };
+            let devices = a.opt("--devices").map(|v| match v.split_once(',') {
+                Some((first, second)) if !first.is_empty() && !second.is_empty() && first != second => [first.to_owned(), second.to_owned()],
+                _ => usage("--devices takes two different PCI addresses separated by a comma"),
+            });
+            let options = gpu_multi::Options {
+                n: number("--n", gpu_multi::DEFAULT_N, cfa4_gpu::multi::MAX_N),
+                layers: number("--layers", gpu_multi::DEFAULT_LAYERS, cfa4_gpu::multi::MAX_LAYERS),
+                repeat: number("--repeat", gpu_multi::DEFAULT_REPEAT, gpu_multi::MAX_REPEAT),
+                devices,
+            };
+            let (report, ok) = gpu_multi::run(&options);
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
+            }
+        }
         "commands" | "describe" => {
             let mut b = Backend::open(&a);
             let list = b.exec("command.list", json!({})).await.unwrap_or_else(|e| fail(e));
@@ -1047,6 +1081,13 @@ async fn cli() {
                 Err(e) => fail(e),
             }
         }
+        "mi-bench" => match (a.pos(1), mi_bench::lexical_if(a.pos(1), &a)) {
+            (Some("lexical"), Some(r)) => match r {
+                Ok(v) => print(&a, &v),
+                Err(e) => fail(format!("mi-bench: {e}")),
+            },
+            _ => usage("mi-bench lexical --cases cases.json [--k 10] [--split train|selection|final_test]"),
+        },
         "hardware" => print(&a, &settings_cmd::hardware()),
         "codecs" if a.flag("--markdown") => print!("{}", codecs_cmd::markdown()),
         "codecs" => print(&a, &codecs_cmd::codecs()),

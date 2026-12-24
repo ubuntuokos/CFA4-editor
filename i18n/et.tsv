@@ -1182,6 +1182,8 @@
 	Color Management · {n} item	Värvihaldus · {n} üksus
 	Color Management · {n} items	Värvihaldus · {n} üksust
 	Media colour space (from file metadata): {detected}	Meedia värviruum (faili metaandmetest): {detected}
+	Camera metadata ({source}) suggests: {space}	Kaamera metaandmed ({source}) soovitavad: {space}
+	Use suggested colour space	Kasuta soovitatud värviruumi
 	Override media colour space:	Alista meedia värviruum:
 	Decode Auro-3D height channels	Dekodeeri Auro-3D kõrguskanalid
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Väljas: fail esitab oma kanalid nagu ilma Auro-3D dekoodrita.
@@ -6515,6 +6517,7 @@ export.summary	Low	madal
 	Object	Objekt
 	Pause	Peata
 	Resume	Jätka
+	This job cannot be paused.	Seda tööd ei saa peatada.
 	Skill	Oskus
 	Step	Samm
 	Apply this edit plan?	Kas rakendada see montaažiplaan?
@@ -6876,3 +6879,89 @@ export.summary	Low	madal
 	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: parandab ka kallet ja suumi triivi.
 	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: parandab kaamera pööret tervikuna. Sobib enamikule käsitsi võtetest.
 	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: painutab pilti, et eemaldada ka parallaksi värin. Aeglaseim; vajab pikki, jälgitavaid kaadreid.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Vastab
+	Warns	Hoiatab
+	Profile…	Profiil…
+	Look at, copy or change the limits of this profile	Vaata, kopeeri või muuda selle profiili piirväärtusi
+	Quality Check Profile	Kvaliteedikontrolli profiil
+	Mandatory	Kohustuslik
+	Optional	Valikuline
+	Ignore	Eira
+	Forbid	Keela
+	Require	Nõua
+	Warn	Hoiata
+	Name (id)	Nimi (id)
+	Human review	Inimese ülevaatus
+	Containers allowed	Lubatud konteinerid
+	Video codecs	Videokoodekid
+	Bit depth	Bitisügavus
+	Chroma subsampling	Värvi alamdiskreetimine (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Helikoodekid
+	True peak at most (dBTP)	Tegelik tipp kõige rohkem (dBTP)
+	Programme loudness (LUFS)	Programmi valjus (LUFS)
+	A file with decode errors always fails.	Dekodeerimisvigadega fail kukub alati läbi.
+	Frame count may differ by	Kaadrite arv võib erineda kõige rohkem
+	Duration may differ by (ms)	Kestus võib erineda kõige rohkem (ms)
+	Audio and picture end apart by (ms)	Heli ja pildi lõpp võivad erineda kõige rohkem (ms)
+	Streams the plan does not expect	Vood, mida plaan ei oota
+	Discard Changes	Loobu muudatustest
+	Saved.	Salvestatud.
+	Web delivery	Veebis edastamine
+	Broadcast (EBU R 128)	Ringhääling (EBU R 128)
+	Archive: FFV1 in Matroska	Arhiiv: FFV1 Matroskas
+	Archive: ProRes in QuickTime	Arhiiv: ProRes QuickTime'is
+	Mezzanine	Vaheformaat (mezzanine)
+	Blank (basic checks only)	Tühi (ainult põhikontrollid)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Voogedastuse ja allalaadimise failid: valjus, tipud, pilt ja puhas dekodeerimine.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Ringhäälingu üleandmine EBU R 128 järgi: -23 LUFS, tegelik tipp, kaadritäpne pikkus.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Kadudeta arhiiv: FFV1 Matroskas, vähemalt 10 bitti, PCM-heli vähemalt 24 bitti.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arhiiv või master: ProRes 422 HQ või 4444 QuickTime'is, PCM-heli.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Töökoopia sammude vahel: ProRes või DNxHR, PCM-heli, inimese ülevaatus pole kohustuslik.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Ainult avab, dekodeerib ja loendab kaadreid: lähtepunkt oma piirväärtustele.
+	from	alates
+	to	kuni
+	Built-in	Sisseehitatud
+	Requirement	Nõue
+	Passes from	Vastab alates
+	Passes to	Vastab kuni
+	Warns outside	Hoiatab väljaspool
+	Container and video	Konteiner ja video
+	Checks	Kontrollid
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	See on sisseehitatud profiil. Anna sellele oma nimi ja salvesta see: koopiat võid vabalt muuta.
+	Your own profile. Saving it raises its version.	Oma profiil. Salvestamine tõstab selle versiooni.
+	Save as My Profile	Salvesta minu profiilina
+	Needed	Kohustuslik täita
+	Not a valid value	Kehtetu väärtus
+	Needed when a warning band is set	Kohustuslik, kui hoiatusvahemik on määratud
+	Needed when a warning list is set	Kohustuslik, kui hoiatusloend on määratud
+	Some values are not valid; they are marked next to the field.	Mõned väärtused on kehtetud; need on välja kõrval märgitud.
+	Unknown	Teadmata
+	LUT Information	LUT-i teave
+	Input Color Space	Sisendi värviruum
+	Output Color Space	Väljundi värviruum
+	LUT Type	LUT-i tüüp
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT eeldab {lut}, kuid klipi signaal on {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Topelt log-teisendus: klipp on juba dekodeeritud vormingust {space}.
+	Halation	Halatsioon
+	Dither 8-bit output	8-bitise väljundi ditherdamine
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Vähendab triibutust sujuvates üleminekutes; 10-bitist ja HDR-väljundit ei mõjuta
+	Monitor Assist	Monitori abivaated
+	Monitoring LUT	Jälgimise LUT
+	False Color	Valevärvid
+	Zebra Stripes	Sebratriibud
+	Gamut and Clipping Warning	Värviulatuse ja kärpimise hoiatus
+	Assist Levels…	Abivaadete tasemed…
+	SDR levels (IRE)	SDR-tasemed (IRE)
+	HDR levels (cd/m²)	HDR-tasemed (cd/m²)
+	False color level {n}	Valevärvi tase {n}
+	Zebra low	Alumine sebra
+	Zebra high	Ülemine sebra
+	The levels must ascend.	Tasemed peavad olema kasvavas järjekorras.
+	The monitoring LUT is no longer in the project.	Jälgimise LUT pole enam projektis.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Tuuma tuvastatud
+	Kernel driver	Tuuma draiver
+	Reported by the hardware, not measured.	Riistvara teatatud, mõõtmata.
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Krüpteeritud Interop-kompositsioonil on subtiitrid krüpteerimata, sest Interopi subtiitreid ei saa krüpteerida (ISDCF Doc 14)
