@@ -27,6 +27,7 @@ from .adm_swap import open_adm_swap
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
+from .media_ops_dialog import open_media_operations
 from .panels.expr_panel import open_expr
 from .panels.scene3d_panel import open_scene3d
 from .silence_dialog import open_remove_silence
@@ -90,6 +91,9 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
     stream_copy = video.addAction(f"{tr('Stream Copy')}…")
     stream_copy.setObjectName("tools.video.streamCopy")
     stream_copy.triggered.connect(lambda _c=False: open_stream_copy(win, (win.source_monitor.source or {}).get("item")))
+    media_ops = video.addAction(f"{tr('Media Operations')}…")
+    media_ops.setObjectName("tools.video.mediaOperations")
+    media_ops.triggered.connect(lambda _c=False: open_media_operations(win))
     video.addSeparator()
     gop = video.addAction(tr("Show GOP Boundaries"))
     gop.setObjectName("tools.video.showGopMarks")

@@ -285,3 +285,35 @@ impl Operation {
         self.params.iter().find(|p| p.key == key)
     }
 }
+
+fn kind_json(k: &Kind) -> serde_json::Value {
+    use serde_json::json;
+    match k {
+        Kind::Flag => json!("flag"),
+        Kind::Int { min, max } => json!({"integer": [min, max]}),
+        Kind::Num { min, max } => json!({"number": [min, max]}),
+        Kind::Choice(list) => json!({"oneOf": list}),
+        Kind::Time => json!("time"),
+        Kind::Segments => json!("segments"),
+        Kind::Tiles => json!("COLSxROWS"),
+        Kind::OutFile { exts } => json!({"newFile": exts}),
+    }
+}
+
+/// The catalog as JSON (`cfa4-cli media-ops list`, the Qt6 panel's `mediaOps.list`).
+pub fn to_json() -> serde_json::Value {
+    use serde_json::json;
+    let ops: Vec<serde_json::Value> = OPERATIONS
+        .iter()
+        .map(|o| {
+            let output = match o.output {
+                Output::None => json!("none"),
+                Output::Required => json!("required"),
+                Output::RequiredUnless(k) => json!({"requiredUnless": k}),
+            };
+            let params: Vec<serde_json::Value> = o.params.iter().map(|p| json!({"key": p.key, "flag": p.flag, "type": kind_json(&p.kind)})).collect();
+            json!({"operation": o.name, "role": o.role, "inputs": [o.min_inputs, o.max_inputs], "output": output, "outputExtensions": o.out_exts, "params": params, "note": o.note})
+        })
+        .collect();
+    json!({"pin": {"version": crate::runtime::PINNED_VERSION, "commit": crate::runtime::PINNED_COMMIT}, "operations": ops})
+}

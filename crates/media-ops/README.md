@@ -20,6 +20,12 @@ cfa4-cli media-ops run [--unconfined] '<request>'   run it (exit 0 done, 1 faile
 Request: `{"operation","inputs":[abs paths],"output":abs path,"params":{camelCase},"readRoots":[…],"workDir":abs dir,"timeoutSeconds"}`.
 Exit codes: 0 done, 1 failed, 2 rejected (nothing ran).
 
+Phase F4: the Qt6 window (Tools ▸ Video Tools ▸ Media Operations…) and its Job Monitor start `cfa4-cli media-ops list`,
+`doctor` and `run --cancel-on-stdin` as their own processes (the engine process is confined and cannot run the
+launcher or read arbitrary inputs). A job first asks the engine's task queue (`tasks.check`) whether there is room and
+waits otherwise. Cancel writes a `cancel` line to the run's standard input (the end of the input cancels too); the
+runner then stops the whole process group (AC-10).
+
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.
 
