@@ -12,6 +12,7 @@
 //!
 //! - [`repeater`]: the Cloner, `count` copies placed by a layout (line, grid, circle) with compounding steps.
 //! - [`effector`]: field/falloff weights (linear, radial, index, repeatable random) that change those copies.
+//! - [`extrude`]: 3D text extrusion, closed outline contours to a capped, optionally bevelled triangle mesh.
 //! - [`trim`]: trim path, a start/end/offset window on a [`MotionPath`], wrapping on closed paths.
 //!
 //! Nothing here reads files, uses the clock or a random generator, so every machine computes the same
@@ -21,6 +22,7 @@
 
 pub mod effector;
 pub mod error;
+pub mod extrude;
 pub mod limits;
 pub mod path;
 pub mod repeater;
@@ -29,6 +31,7 @@ pub mod trim;
 
 pub use effector::{Delta, Effector, Falloff, Field, phase_at};
 pub use error::MotionError;
+pub use extrude::{ExtrudeParams, ExtrudedMesh, extrude};
 pub use path::{BakedKey, MotionPath, PathEase, Waypoint};
 pub use repeater::{Instance, Layout, Repeater};
 pub use stagger::{StaggerOrder, unit_progress, unit_rank};
