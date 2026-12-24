@@ -148,6 +148,7 @@ pub mod source_monitor;
 pub mod spectrogram;
 pub mod studio;
 pub mod styles;
+pub mod surface_builtin;
 pub mod surface_feedback;
 pub mod surface_out;
 pub mod surface_profile;

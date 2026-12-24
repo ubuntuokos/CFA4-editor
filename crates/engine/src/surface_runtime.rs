@@ -813,7 +813,7 @@ pub fn audit(s: &Session) -> Value {
     json!(rows)
 }
 
-fn command_known(id: &str) -> bool {
+pub(crate) fn command_known(id: &str) -> bool {
     if crate::commands::find(id).is_some() || crate::control_surfaces::VALUE_COMMANDS.contains(&id) {
         return true;
     }
@@ -843,7 +843,7 @@ pub fn with<T>(f: impl FnOnce(&mut Runtime) -> T) -> T {
 }
 
 pub fn cmd_learn(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     with(|rt| learn(rt, &prefs, p, Instant::now()))
 }
 
@@ -853,12 +853,12 @@ pub fn cmd_learn_cancel(_s: &mut Session, _p: &Value) -> Result<Value> {
 
 pub fn cmd_learn_confirm(s: &mut Session, p: &Value) -> Result<Value> {
     let accept = p.get("accept").and_then(Value::as_bool).ok_or_else(|| EngineError::Other("invalid_params: `accept` is required".into()))?;
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     with(|rt| learn_confirm(rt, &prefs, accept, Instant::now()))
 }
 
 pub fn cmd_inject(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = s.prefs.control_surfaces.clone();
+    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
     let raw = p.get("raw").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok())).collect::<Vec<_>>());
     if raw.as_deref().is_some_and(cfa4_surface_model::midi::is_timing) {
         let device = p.get("device").and_then(Value::as_str).unwrap_or("");
