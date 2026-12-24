@@ -6671,3 +6671,277 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	高
+export.summary	Medium	中
+export.summary	Low	低
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	在控制器的每条 MIDI 消息到达时显示它,用于检查控制器是否发送了内容以及发送了什么。MIDI Clock 和 Active Sensing 不显示。
+	No assignments yet.	尚无分配。
+	Press or move a control on the controller…	请按下或移动控制器上的控件…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	选择一个命令(推子或旋钮则选择调音台通道),点击“学习”,然后按下按钮或将控件移动超过一半。点击“确定”保存分配。
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	连接 MIDI 控制器或 ShuttlePRO,即可为其按钮分配命令。
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	文件夹…
+	File name:	文件名:
+	Replace files that exist	替换已有文件
+	Nothing is lost.	不会丢失任何内容。
+	Read the report, then press Export.	阅读报告,然后点击“导出”。
+	Written: {files}	已写入:{files}
+gesture.state	Release	释放
+gesture.modifier	Shift	Shift
+gesture.direction	right	右
+gesture.direction	left	左
+gesture.direction	up	上
+gesture.direction	down	下
+gesture.direction	up-left	左上
+gesture.direction	up-right	右上
+gesture.direction	down-left	左下
+gesture.direction	down-right	右下
+gesture.combo	hold	按住
+gesture.activation	press	按下
+gesture.activation	release	释放
+gesture.button	left button	左键
+gesture.button	right button	右键
+gesture.button	middle button	中键
+gesture.button	unknown button	未知按键
+gesture.button	learned button {n}	已学习的按键 {n}
+gesture.button	button	按键
+gesture.role	primary	主
+gesture.role	secondary	副
+gesture.role	middle	中
+gesture.role	learned	已学习
+gesture.role	unknown	未知
+gesture.hand	unknown	未知
+gesture.hand	manual	手动
+gesture.hand	calibration	校准
+gesture.hand	desktop	桌面
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14:此鼠标已启用中键模拟({devices}):系统会把主键 + 副键的摇杆操作或双键组合变成中键点击。请在“系统设置 ▸ 鼠标”中关闭它,或使用额外的按键。
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12:窗口把此按键自身的按下(点击、菜单、用中键关闭标签页)交给界面处理。这只在笔画编辑器中有效;在窗口中请使用已学习的按键。
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12:界面中没有手势按键的滚轮 {use}。只有笔画编辑器会发送它;窗口保留界面的滚轮。
+gesture.warning	scrolls the Timeline	滚动时间线
+gesture.warning	zooms the Timeline	缩放时间线
+gesture.warning	scrolls the Timeline tracks	滚动时间线轨道
+gesture.warning	scrolls the panel under the pointer	滚动指针下方的面板
+gesture.warning	may be used by the panel under the pointer	可由指针下方的面板使用
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	用主键拖动是面板自己的框选。这只在笔画编辑器中有效;窗口路径把主键交给界面处理。
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14:系统的中键模拟可能把主键 + 副键的摇杆操作变成中键点击。在窗口中(§2.10,2026-12-01),主键会等待,只有这种摇杆操作才会从界面取走副键的按下。
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	手势 {id} 的分配已禁用:该命令不是播放、播放头、窗口或 V-19 手势命令
+gesture.warning	gesture template {id} is disabled: more than {n} points	手势模板 {id} 已禁用:超过 {n} 个点
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev 已保存但不会打开;Qt 路径保留
+gesture.error	invalid parameters for `{cmd}`: {msg}	`{cmd}` 的参数无效:{msg}
+gesture.error	a caption target needs caption	字幕目标需要 caption
+gesture.error	a combination needs 2 roles	组合需要 2 个角色
+gesture.error	a combination needs 2 to 8 roles	组合需要 2 到 8 个角色
+gesture.error	a hold needs one role	按住需要 1 个角色
+gesture.error	a keyframe target needs clip	关键帧目标需要 clip
+gesture.error	a keyframe target needs effect	关键帧目标需要 effect
+gesture.error	a keyframe target needs param	关键帧目标需要 param
+gesture.error	a media asset target needs path	媒体素材目标需要 path
+gesture.error	a multi-button gesture needs a gesture id	多按键手势需要手势 ID
+gesture.error	a point is not a pair	点不是一对数值
+gesture.error	a point is not an integer	点不是整数
+gesture.error	a point is out of range	点超出范围
+gesture.error	a project item target needs item	项目条目目标需要 item
+gesture.error	a rocker needs two different roles, first then second	摇杆操作需要两个不同的角色,先第一个,再第二个
+gesture.error	a role is not a number	角色不是数字
+gesture.error	a target has an unknown field	目标有未知字段
+gesture.error	a target is an object	目标是对象
+gesture.error	a threshold is out of range	阈值超出范围
+gesture.error	a timeline clip target needs clip	时间线剪辑目标需要 clip
+gesture.error	a track keyframe target needs lane	轨道关键帧目标需要 lane
+gesture.error	a track keyframe target needs strip	轨道关键帧目标需要 strip
+gesture.error	a transition target needs transition	转场目标需要 transition
+gesture.error	a wheel delta is an integer of at most 100000	滚轮增量是不超过 100000 的整数
+gesture.error	a wheel takes 0 to 8 roles	滚轮接受 0 到 8 个角色
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	滚轮触发器需要向上、向下、向左或向右的滚轮,且只有滚轮触发器接受它
+gesture.error	activation is press or release	激活方式是 press 或 release
+gesture.error	activation on release is for a rocker	释放时激活适用于摇杆操作
+gesture.error	an applied effect target needs clip	已应用效果目标需要 clip
+gesture.error	an applied effect target needs effect	已应用效果目标需要 effect
+gesture.error	an applied effect target needs index	已应用效果目标需要 index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	区域选择不运行命令;面板会把它应用到自己的选择
+gesture.error	an area selection takes 1 to 8 roles	区域选择接受 1 到 8 个角色
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	区域触发器需要选择、添加或取消选择区域,且只有区域触发器接受它
+gesture.error	an effect target needs effect	效果目标需要 effect
+gesture.error	area is select, add or deselect	area 是 select、add 或 deselect
+gesture.error	button name is not usable	按键名称不可用
+gesture.error	code is required	code 为必填项
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	该命令不是播放、播放头、窗口或 V-19 手势命令
+gesture.error	context is not usable	上下文不可用
+gesture.error	device is an evdev device id	device 是 evdev 设备 ID
+gesture.error	device is pointer:seat or an evdev device id	device 是 pointer:seat 或 evdev 设备 ID
+gesture.error	document format is not a gesture profile	文档格式不是手势配置文件
+gesture.error	document is required	document 为必填项
+gesture.error	draw a gesture first	请先画一个手势
+gesture.error	enabled, swap or takeOver is required	enabled、swap 或 takeOver 为必填项
+gesture.error	from is editor or window	from 是 editor 或 window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	该手势属于滚轮、摇杆或手势触发器
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	该手势有 {samples} 个采样;上限为 {MAX_SAMPLES}
+gesture.error	gesture id is not usable	手势 ID 不可用
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	手势模板 `{id}` 有 {points} 个点;上限为 {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	手势模板不可用
+gesture.error	hand is follow, right or left	hand 是 follow、right 或 left
+gesture.error	hud is not an object	hud 不是对象
+gesture.error	learn mode or phase is not usable	学习模式或阶段不可用
+gesture.error	op is export, import, save, load or delete	op 是 export、import、save、load 或 delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op 是 press、move、release、cancel、focus、activate、tick 或 wheel
+gesture.error	op is set or remove	op 是 set 或 remove
+gesture.error	params are too long	params 太长
+gesture.error	params is an object	params 是对象
+gesture.error	points are empty or too long	点为空或太长
+gesture.error	points are required	points 为必填项
+gesture.error	profile is missing	缺少配置文件
+gesture.error	roles are a list	roles 是列表
+gesture.error	roles are required	roles 为必填项
+gesture.error	spatial is required	spatial 为必填项
+gesture.error	state is required	state 为必填项
+gesture.error	swap is auto, swaps or keeps	swap 是 auto、swaps 或 keeps
+gesture.error	takeOver is another evdev device id	takeOver 是另一个 evdev 设备 ID
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	目标类型是 mediaAsset、timelineClip、keyframe、trackKeyframe、transition、caption、effect、projectItem 或 appliedEffect
+gesture.error	target path is not usable	目标路径不可用
+gesture.error	target {key} is a time below 2^62	目标 {key} 是小于 2^62 的时间
+gesture.error	target {what} is an index of at most 4096	目标 {what} 是不超过 4096 的索引
+gesture.error	target {what} is not usable	目标 {what} 不可用
+gesture.error	the file is not a pointer profile	该文件不是指针配置文件
+gesture.error	the old device is still plugged in	旧设备仍然连接着
+gesture.error	thresholds are out of range	阈值超出范围
+gesture.error	timeoutMs is at most 10000	timeoutMs 不超过 10000
+gesture.error	too many bindings on this device	此设备上的绑定太多
+gesture.error	too many button names	按键名称太多
+gesture.error	too many combinations	组合太多
+gesture.error	too many evdev devices	evdev 设备太多
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	未知的 evdev 设备
+gesture.error	unknown evdev device	trigger 是 chord、hold、wheel、rocker、gesture 或 area
+gesture.error	wheel is up, down, left or right	wheel 是 up、down、left 或 right
+gesture.error	widget is not usable	控件不可用
+gesture.error	{key} is out of range	{key} 超出范围
+gesture.error	{key} is required	{key} 为必填项
+	(deleted)	(已删除)
+	Add comment	添加评论
+	All states	所有状态
+	Approve	批准
+	Assign	分配
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	评论(部分步骤需要)
+	Comments	评论
+	Due date	截止日期
+	Estimate	估算
+	Flow	流程
+	Make ready	设为就绪
+	New person	新建人员
+	New subtask	新建子任务
+	New task	新建任务
+	Omit	省略
+	Overdue	已逾期
+	People	人员
+	Person	人员
+	Priority	优先级
+	Request changes	请求更改
+	Retire	停用
+	Select the parent task first.	请先选择父任务。
+	Someone else changed this meanwhile. Refresh and try again.	在此期间其他人已更改此内容。请刷新后重试。
+	Submit for review	提交审核
+	Subtasks can be nested at most three levels deep.	子任务最多可嵌套三层。
+	The command was refused:	命令被拒绝:
+	The comment is too long.	评论太长。
+	The database is not reachable.	无法连接数据库。
+	The due date is before the start date.	截止日期早于开始日期。
+	The element does not accept this kind of task.	该元素不接受此类任务。
+	The task has subtasks or history and cannot be deleted; retire it instead.	该任务有子任务或历史记录,无法删除;请改为停用。
+	The task no longer exists.	该任务已不存在。
+	The two tasks belong to different productions.	这两个任务属于不同的制作。
+	This dependency would make the tasks wait for each other.	此依赖会使任务互相等待。
+	This step is not allowed yet.	尚不允许执行此步骤。
+	This step needs a comment.	此步骤需要评论。
+	Urgent	紧急
+	You are not allowed to do this.	你无权执行此操作。
+	min	分钟
+	waits for {id} ({kind})	等待 {id}({kind})
+	{id} waits for this ({kind})	{id} 等待此项({kind})
+	(late)	(已延迟)
+	Clear filter	清除筛选
+	Dashboard	仪表板
+	Due soon	即将到期
+	Filter from the dashboard:	来自仪表板的筛选:
+	Milestones	里程碑
+	My tasks	我的任务
+	On hold	已搁置
+	Overdue tasks	逾期任务
+	Production	制作
+	Productions	制作
+	Recent changes	最近更改
+	Tasks	任务
+	Tasks by type and state	按类型和状态划分的任务
+	This tile failed: {code}	此磁贴失败:{code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}:{status},下一项 {next},{late} 个里程碑延迟,{over} 个逾期
+	{n} active productions	{n} 个进行中的制作
+	{n} tasks	{n} 个任务
+	The search could not be understood.	无法理解该搜索。
+	This saved search uses a field that no longer exists. Edit it to continue.	此已保存搜索使用了不再存在的字段。请编辑后继续。
+	This comparison cannot be used on that field.	此比较不能用于该字段。
+	The filter is too complex.	筛选条件太复杂。
+	The search took too long. Make it more specific.	搜索耗时太长。请把条件写得更具体。
+	This kind of object cannot be searched.	无法搜索这种对象。
+	The saved search no longer exists.	该已保存搜索已不存在。
+	Organization	组织
+	Element	元素
+	Parent	父级
+	Children	子级
+	Linked	已关联
+	Subtasks	子任务
+	Waits for	等待
+	Top level	顶层
+	Belongs to	所属
+	Search tasks, elements, comments…	搜索任务、元素、评论…
+	This production only	仅此制作
+	Save search	保存搜索
+	Delete saved	删除已保存项
+	Code	代码
+	More results	更多结果
+	Related	相关
+	Nothing found.	未找到任何内容。
+	Saved searches	已保存的搜索
+	shared	共享
+	Name of the search	搜索名称
+	There is nothing to open for this kind of object.	这种对象没有可打开的内容。
+	CFA4 may not open the device.	CFA4 可能无权打开该设备。
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	请重新插入设备。如果 CFA4 不是通过 .deb 软件包安装的,请打开“控制器”页面查看需要安装的 udev 规则。
+	Another program is using the device.	另一个程序正在使用该设备。
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	请关闭另一个程序(例如 Bitfocus Companion),然后重新插入设备;CFA4 不会接管它。
+	The device's firmware does not answer as expected.	设备的固件没有按预期响应。
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	请用设备厂商的工具更新或重置设备,然后重新连接;如果问题持续,请发送诊断数据。
+	The device or the adapter speaks a protocol this CFA4 does not know.	设备或适配器使用了此 CFA4 不认识的协议。
+	Update CFA4 and its adapters to the same version, then restart the adapter.	请把 CFA4 及其适配器更新到相同版本,然后重启适配器。
+	The device stopped answering.	设备停止了响应。
+	Check the cable and the USB port, then plug the device in again.	请检查线缆和 USB 端口,然后重新插入设备。
+	Reading or writing the device failed.	读取或写入设备失败。
+	Plug the device in again; if it repeats, save the Diagnostics data.	请重新插入设备;如果再次发生,请保存诊断数据。
+	The adapter received a command it could not read.	适配器收到了无法读取的命令。
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	请重启适配器;如果再次发生,请连同诊断数据一起报告。
+	The device is no longer connected.	设备已不再连接。
+	Connect the device again.	请重新连接设备。
+	The device has no such key or output.	设备没有这样的按键或输出。
+	Choose a control the device has (see the Compatibility tab).	请选择设备具有的控件(参见“兼容性”选项卡)。
+	The adapter failed unexpectedly.	适配器意外失败。
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	请重启适配器;其他设备继续工作。请连同诊断数据一起报告。
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+	Artistic	艺术化
+	Shadow/Reflection Catcher	阴影/反射捕捉器
+	Unshadowed Brightness (0 = brightest surface)	无阴影亮度（0 = 最亮表面）
+	Shadow Threshold	阴影阈值
+	Shadow Density	阴影浓度
+	Reflectivity	反射率
+	Add Reflection To Plate	向底板添加反射
+	Reflection	反射
+	Rolling Shutter Repair	卷帘快门修复
+	Brown-Conrady	Brown-Conrady
+	Undistort	畸变校正
+	Radial K1	径向 K1
+	Radial K2	径向 K2
+	Radial K3	径向 K3
+	Tangential P1	切向 P1
+	Tangential P2	切向 P2
+	Focal Length (px, 0 = frame width)	焦距（像素，0 = 帧宽）
+	Principal Point	主点

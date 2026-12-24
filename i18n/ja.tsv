@@ -6700,3 +6700,258 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: クロックのずれ {ppm} ppm、{minutes} 分で {ms} ミリ秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ずれが一定ではないため（{times} 秒付近）、自動では補正されません
 	Analyzing audio…	音声を解析中…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	高
+export.summary	Medium	中
+export.summary	Low	低
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	コントローラーからのすべての MIDI メッセージを到着時に表示します。コントローラーが何かを送信しているか、何を送信しているかを確認するためのものです。MIDI Clock と Active Sensing は除きます。
+	No assignments yet.	割り当てはまだありません。
+	Press or move a control on the controller…	コントローラーのコントロールを押すか動かしてください…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	コマンド(フェーダーやノブの場合はミキサーのストリップ)を選んで「学習」を押し、ボタンを押すかコントロールを半分以上動かします。「OK」で割り当てを保存します。
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	MIDI コントローラーまたは ShuttlePRO を接続して、ボタンにコマンドを割り当てます。
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	フォルダー…
+	File name:	ファイル名:
+	Replace files that exist	既存のファイルを置き換える
+	Nothing is lost.	失われるものはありません。
+	Read the report, then press Export.	レポートを読んでから「書き出し」を押してください。
+	Written: {files}	書き込み済み: {files}
+gesture.state	Release	離す
+gesture.modifier	Shift	Shift
+gesture.direction	right	右
+gesture.direction	left	左
+gesture.direction	up	上
+gesture.direction	down	下
+gesture.direction	up-left	左上
+gesture.direction	up-right	右上
+gesture.direction	down-left	左下
+gesture.direction	down-right	右下
+gesture.combo	hold	長押し
+gesture.activation	press	押す
+gesture.activation	release	離す
+gesture.button	left button	左ボタン
+gesture.button	right button	右ボタン
+gesture.button	middle button	中央ボタン
+gesture.button	unknown button	不明なボタン
+gesture.button	learned button {n}	学習したボタン {n}
+gesture.button	button	ボタン
+gesture.role	primary	主
+gesture.role	secondary	副
+gesture.role	middle	中央
+gesture.role	learned	学習済み
+gesture.role	unknown	不明
+gesture.hand	unknown	不明
+gesture.hand	manual	手動
+gesture.hand	calibration	キャリブレーション
+gesture.hand	desktop	デスクトップ
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: このマウスでは中央ボタンのエミュレーションが有効です({devices}): システムが主+副のロッカーまたは 2 ボタンの組み合わせを中央クリックに変換します。システム設定 ▸ マウスでオフにするか、追加のボタンを使ってください。
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: ウィンドウでは、このボタン自身の押下(クリック、メニュー、中央ボタンでのタブ閉じ)を GUI に任せます。これはストロークエディターでのみ動作します。ウィンドウでは学習したボタンを使ってください。
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: ジェスチャーボタンなしのホイールは GUI で {use}。ストロークエディターだけが送信し、ウィンドウでは GUI のホイールがそのまま使われます。
+gesture.warning	scrolls the Timeline	タイムラインをスクロールします
+gesture.warning	zooms the Timeline	タイムラインをズームします
+gesture.warning	scrolls the Timeline tracks	タイムラインのトラックをスクロールします
+gesture.warning	scrolls the panel under the pointer	ポインターの下のパネルをスクロールします
+gesture.warning	may be used by the panel under the pointer	ポインターの下のパネルが使用できます
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	主ボタンでのドラッグは、パネル自身の矩形選択です。これはストロークエディターでのみ動作し、ウィンドウ経路では主ボタンを GUI に任せます。
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: システムの中央ボタンのエミュレーションは、主+副のロッカーを中央クリックに変えることがあります。ウィンドウ(§2.10、2026-12-01)では主ボタンが待機し、副ボタンの押下はこのロッカーの場合にのみ GUI から取り上げられます。
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	ジェスチャー {id} の割り当ては無効です: コマンドが再生、再生ヘッド、ウィンドウ、または V-19 ジェスチャーのコマンドではありません
+gesture.warning	gesture template {id} is disabled: more than {n} points	ジェスチャーテンプレート {id} は無効です: {n} 点を超えています
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev は保存されますが開かれません。Qt の経路はそのまま残ります
+gesture.error	invalid parameters for `{cmd}`: {msg}	`{cmd}` のパラメーターが無効です: {msg}
+gesture.error	a caption target needs caption	字幕ターゲットには caption が必要です
+gesture.error	a combination needs 2 roles	組み合わせには 2 つのロールが必要です
+gesture.error	a combination needs 2 to 8 roles	組み合わせには 2〜8 個のロールが必要です
+gesture.error	a hold needs one role	長押しには 1 つのロールが必要です
+gesture.error	a keyframe target needs clip	キーフレームターゲットには clip が必要です
+gesture.error	a keyframe target needs effect	キーフレームターゲットには effect が必要です
+gesture.error	a keyframe target needs param	キーフレームターゲットには param が必要です
+gesture.error	a media asset target needs path	メディアアセットターゲットには path が必要です
+gesture.error	a multi-button gesture needs a gesture id	複数ボタンのジェスチャーにはジェスチャー ID が必要です
+gesture.error	a point is not a pair	点がペアではありません
+gesture.error	a point is not an integer	点が整数ではありません
+gesture.error	a point is out of range	点が範囲外です
+gesture.error	a project item target needs item	プロジェクト項目ターゲットには item が必要です
+gesture.error	a rocker needs two different roles, first then second	ロッカーには 2 つの異なるロールが必要です(最初に 1 つ目、次に 2 つ目)
+gesture.error	a role is not a number	ロールが数値ではありません
+gesture.error	a target has an unknown field	ターゲットに不明なフィールドがあります
+gesture.error	a target is an object	ターゲットはオブジェクトです
+gesture.error	a threshold is out of range	しきい値が範囲外です
+gesture.error	a timeline clip target needs clip	タイムラインクリップターゲットには clip が必要です
+gesture.error	a track keyframe target needs lane	トラックキーフレームターゲットには lane が必要です
+gesture.error	a track keyframe target needs strip	トラックキーフレームターゲットには strip が必要です
+gesture.error	a transition target needs transition	トランジションターゲットには transition が必要です
+gesture.error	a wheel delta is an integer of at most 100000	ホイールのデルタは 100000 以下の整数です
+gesture.error	a wheel takes 0 to 8 roles	ホイールは 0〜8 個のロールを受け付けます
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	ホイールトリガーにはホイールの上、下、左、右のいずれかが必要で、ホイールトリガーだけがそれを受け付けます
+gesture.error	activation is press or release	アクティベーションは press または release です
+gesture.error	activation on release is for a rocker	離したときのアクティベーションはロッカー用です
+gesture.error	an applied effect target needs clip	適用済みエフェクトターゲットには clip が必要です
+gesture.error	an applied effect target needs effect	適用済みエフェクトターゲットには effect が必要です
+gesture.error	an applied effect target needs index	適用済みエフェクトターゲットには index が必要です
+gesture.error	an area selection runs no command; the panel applies it to its own selection	領域選択はコマンドを実行しません。パネルが自身の選択に適用します
+gesture.error	an area selection takes 1 to 8 roles	領域選択は 1〜8 個のロールを受け付けます
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	領域トリガーには領域の選択、追加、選択解除のいずれかが必要で、領域トリガーだけがそれを受け付けます
+gesture.error	an effect target needs effect	エフェクトターゲットには effect が必要です
+gesture.error	area is select, add or deselect	area は select、add、deselect のいずれかです
+gesture.error	button name is not usable	ボタン名は使用できません
+gesture.error	code is required	code は必須です
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	コマンドが再生、再生ヘッド、ウィンドウ、または V-19 ジェスチャーのコマンドではありません
+gesture.error	context is not usable	コンテキストは使用できません
+gesture.error	device is an evdev device id	device は evdev デバイス ID です
+gesture.error	device is pointer:seat or an evdev device id	device は pointer:seat または evdev デバイス ID です
+gesture.error	document format is not a gesture profile	ドキュメントの形式がジェスチャープロファイルではありません
+gesture.error	document is required	document は必須です
+gesture.error	draw a gesture first	先にジェスチャーを描いてください
+gesture.error	enabled, swap or takeOver is required	enabled、swap、takeOver のいずれかが必須です
+gesture.error	from is editor or window	from は editor または window です
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	ジェスチャーはホイール、ロッカー、またはジェスチャーのトリガーに属しています
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	ジェスチャーのサンプル数は {samples} です。上限は {MAX_SAMPLES} です
+gesture.error	gesture id is not usable	ジェスチャー ID は使用できません
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	ジェスチャーテンプレート `{id}` の点数は {points} です。上限は {MAX_TEMPLATE_POINTS} です
+gesture.error	gesture template is not usable	ジェスチャーテンプレートは使用できません
+gesture.error	hand is follow, right or left	hand は follow、right、left のいずれかです
+gesture.error	hud is not an object	hud はオブジェクトではありません
+gesture.error	learn mode or phase is not usable	学習モードまたはフェーズは使用できません
+gesture.error	op is export, import, save, load or delete	op は export、import、save、load、delete のいずれかです
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op は press、move、release、cancel、focus、activate、tick、wheel のいずれかです
+gesture.error	op is set or remove	op は set または remove です
+gesture.error	params are too long	params が長すぎます
+gesture.error	params is an object	params はオブジェクトです
+gesture.error	points are empty or too long	点が空か長すぎます
+gesture.error	points are required	点は必須です
+gesture.error	profile is missing	プロファイルがありません
+gesture.error	roles are a list	roles はリストです
+gesture.error	roles are required	roles は必須です
+gesture.error	spatial is required	spatial は必須です
+gesture.error	state is required	state は必須です
+gesture.error	swap is auto, swaps or keeps	swap は auto、swaps、keeps のいずれかです
+gesture.error	takeOver is another evdev device id	takeOver は別の evdev デバイス ID です
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	ターゲットの種類は mediaAsset、timelineClip、keyframe、trackKeyframe、transition、caption、effect、projectItem、appliedEffect のいずれかです
+gesture.error	target path is not usable	ターゲットのパスは使用できません
+gesture.error	target {key} is a time below 2^62	ターゲット {key} は 2^62 未満の時間です
+gesture.error	target {what} is an index of at most 4096	ターゲット {what} は 4096 以下のインデックスです
+gesture.error	target {what} is not usable	ターゲット {what} は使用できません
+gesture.error	the file is not a pointer profile	ファイルはポインタープロファイルではありません
+gesture.error	the old device is still plugged in	古いデバイスがまだ接続されています
+gesture.error	thresholds are out of range	しきい値が範囲外です
+gesture.error	timeoutMs is at most 10000	timeoutMs は 10000 以下です
+gesture.error	too many bindings on this device	このデバイスのバインドが多すぎます
+gesture.error	too many button names	ボタン名が多すぎます
+gesture.error	too many combinations	組み合わせが多すぎます
+gesture.error	too many evdev devices	evdev デバイスが多すぎます
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	不明な evdev デバイス
+gesture.error	unknown evdev device	trigger は chord、hold、wheel、rocker、gesture、area のいずれかです
+gesture.error	wheel is up, down, left or right	wheel は up、down、left、right のいずれかです
+gesture.error	widget is not usable	ウィジェットは使用できません
+gesture.error	{key} is out of range	{key} が範囲外です
+gesture.error	{key} is required	{key} は必須です
+	(deleted)	(削除済み)
+	Add comment	コメントを追加
+	All states	すべての状態
+	Approve	承認
+	Assign	割り当て
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	コメント(一部のステップで必要)
+	Comments	コメント
+	Due date	期限
+	Estimate	見積もり
+	Flow	フロー
+	Make ready	準備完了にする
+	New person	新しいユーザー
+	New subtask	新しいサブタスク
+	New task	新しいタスク
+	Omit	省略
+	Overdue	期限超過
+	People	ユーザー
+	Person	ユーザー
+	Priority	優先度
+	Request changes	変更を依頼
+	Retire	廃止
+	Select the parent task first.	先に親タスクを選択してください。
+	Someone else changed this meanwhile. Refresh and try again.	その間に他のユーザーがこれを変更しました。更新してもう一度お試しください。
+	Submit for review	レビューに提出
+	Subtasks can be nested at most three levels deep.	サブタスクは最大 3 階層までネストできます。
+	The command was refused:	コマンドは拒否されました:
+	The comment is too long.	コメントが長すぎます。
+	The database is not reachable.	データベースに接続できません。
+	The due date is before the start date.	期限が開始日より前です。
+	The element does not accept this kind of task.	この要素はこの種類のタスクを受け付けません。
+	The task has subtasks or history and cannot be deleted; retire it instead.	このタスクにはサブタスクまたは履歴があるため削除できません。代わりに廃止してください。
+	The task no longer exists.	タスクはもう存在しません。
+	The two tasks belong to different productions.	2 つのタスクは別のプロダクションに属しています。
+	This dependency would make the tasks wait for each other.	この依存関係により、タスク同士が互いを待つことになります。
+	This step is not allowed yet.	このステップはまだ許可されていません。
+	This step needs a comment.	このステップにはコメントが必要です。
+	Urgent	至急
+	You are not allowed to do this.	この操作を行う権限がありません。
+	min	分
+	waits for {id} ({kind})	{id} ({kind}) を待機中
+	{id} waits for this ({kind})	{id} がこれを待機中 ({kind})
+	(late)	(遅延)
+	Clear filter	フィルターをクリア
+	Dashboard	ダッシュボード
+	Due soon	まもなく期限
+	Filter from the dashboard:	ダッシュボードからのフィルター:
+	Milestones	マイルストーン
+	My tasks	自分のタスク
+	On hold	保留中
+	Overdue tasks	期限超過のタスク
+	Production	プロダクション
+	Productions	プロダクション
+	Recent changes	最近の変更
+	Tasks	タスク
+	Tasks by type and state	種類と状態別のタスク
+	This tile failed: {code}	このタイルは失敗しました: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}、次は {next}、遅延マイルストーン {late} 件、期限超過 {over} 件
+	{n} active productions	アクティブなプロダクション {n} 件
+	{n} tasks	タスク {n} 件
+	The search could not be understood.	検索を解釈できませんでした。
+	This saved search uses a field that no longer exists. Edit it to continue.	この保存済み検索は存在しなくなったフィールドを使用しています。続けるには編集してください。
+	This comparison cannot be used on that field.	この比較はそのフィールドでは使用できません。
+	The filter is too complex.	フィルターが複雑すぎます。
+	The search took too long. Make it more specific.	検索に時間がかかりすぎました。条件を絞り込んでください。
+	This kind of object cannot be searched.	この種類のオブジェクトは検索できません。
+	The saved search no longer exists.	保存済み検索はもう存在しません。
+	Organization	組織
+	Element	要素
+	Parent	親
+	Children	子
+	Linked	リンク済み
+	Subtasks	サブタスク
+	Waits for	待機先
+	Top level	最上位
+	Belongs to	所属先
+	Search tasks, elements, comments…	タスク、要素、コメントを検索…
+	This production only	このプロダクションのみ
+	Save search	検索を保存
+	Delete saved	保存済みを削除
+	Code	コード
+	More results	さらに結果を表示
+	Related	関連
+	Nothing found.	何も見つかりませんでした。
+	Saved searches	保存済み検索
+	shared	共有
+	Name of the search	検索の名前
+	There is nothing to open for this kind of object.	この種類のオブジェクトには開くものがありません。
+	CFA4 may not open the device.	CFA4 にデバイスを開く権限がない可能性があります。
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	デバイスを接続し直してください。CFA4 が .deb パッケージからインストールされていない場合は、「コントローラー」ページを開いてインストールする udev ルールを確認してください。
+	Another program is using the device.	別のプログラムがデバイスを使用しています。
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	他のプログラム(たとえば Bitfocus Companion)を閉じてからデバイスを接続し直してください。CFA4 はデバイスを横取りしません。
+	The device's firmware does not answer as expected.	デバイスのファームウェアが期待どおりに応答しません。
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	メーカーのツールでデバイスを更新またはリセットしてから再接続してください。続く場合は診断データを送信してください。
+	The device or the adapter speaks a protocol this CFA4 does not know.	デバイスまたはアダプターが、この CFA4 の知らないプロトコルを使用しています。
+	Update CFA4 and its adapters to the same version, then restart the adapter.	CFA4 とアダプターを同じバージョンに更新してから、アダプターを再起動してください。
+	The device stopped answering.	デバイスが応答しなくなりました。
+	Check the cable and the USB port, then plug the device in again.	ケーブルと USB ポートを確認してから、デバイスを接続し直してください。
+	Reading or writing the device failed.	デバイスの読み取りまたは書き込みに失敗しました。
+	Plug the device in again; if it repeats, save the Diagnostics data.	デバイスを接続し直してください。繰り返す場合は診断データを保存してください。
+	The adapter received a command it could not read.	アダプターが読み取れないコマンドを受信しました。
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	アダプターを再起動してください。繰り返す場合は診断データを添えて報告してください。
+	The device is no longer connected.	デバイスが接続されていません。
+	Connect the device again.	デバイスを再接続してください。
+	The device has no such key or output.	デバイスにそのキーまたは出力はありません。
+	Choose a control the device has (see the Compatibility tab).	デバイスにあるコントロールを選択してください(「互換性」タブを参照)。
+	The adapter failed unexpectedly.	アダプターが予期せず失敗しました。
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	アダプターを再起動してください。他のデバイスは引き続き動作します。診断データを添えて報告してください。

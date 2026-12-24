@@ -6694,3 +6694,258 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Aukštas
+export.summary	Medium	Vidutinis
+export.summary	Low	Žemas
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Rodo kiekvieną valdiklių MIDI pranešimą, kai jis atvyksta, kad būtų galima patikrinti, ar valdiklis ką nors siunčia ir ką. MIDI Clock ir Active Sensing praleidžiami.
+	No assignments yet.	Priskyrimų dar nėra.
+	Press or move a control on the controller…	Paspauskite arba pajudinkite valdiklio elementą…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Pasirinkite komandą (arba mikserio kanalą slankikliui ar rankenėlei), spauskite Mokyti, tada paspauskite mygtuką arba pajudinkite elementą daugiau nei per pusę. Gerai išsaugo priskyrimus.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Prijunkite MIDI valdiklį arba ShuttlePRO, kad priskirtumėte komandas jo mygtukams.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Aplankas…
+	File name:	Failo pavadinimas:
+	Replace files that exist	Pakeisti esamus failus
+	Nothing is lost.	Niekas neprarandama.
+	Read the report, then press Export.	Perskaitykite ataskaitą ir paspauskite Eksportuoti.
+	Written: {files}	Įrašyta: {files}
+gesture.state	Release	Atleidimas
+gesture.modifier	Shift	Shift
+gesture.direction	right	į dešinę
+gesture.direction	left	į kairę
+gesture.direction	up	aukštyn
+gesture.direction	down	žemyn
+gesture.direction	up-left	aukštyn ir kairėn
+gesture.direction	up-right	aukštyn ir dešinėn
+gesture.direction	down-left	žemyn ir kairėn
+gesture.direction	down-right	žemyn ir dešinėn
+gesture.combo	hold	laikymas
+gesture.activation	press	paspaudimas
+gesture.activation	release	atleidimas
+gesture.button	left button	kairysis mygtukas
+gesture.button	right button	dešinysis mygtukas
+gesture.button	middle button	vidurinis mygtukas
+gesture.button	unknown button	nežinomas mygtukas
+gesture.button	learned button {n}	išmoktas mygtukas {n}
+gesture.button	button	mygtukas
+gesture.role	primary	pagrindinis
+gesture.role	secondary	antrinis
+gesture.role	middle	vidurinis
+gesture.role	learned	išmoktas
+gesture.role	unknown	nežinomas
+gesture.hand	unknown	nežinoma
+gesture.hand	manual	rankinė
+gesture.hand	calibration	kalibravimas
+gesture.hand	desktop	darbalaukis
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: šiai pelei įjungta vidurinio mygtuko emuliacija ({devices}): sistema pagrindinio + antrinio mygtuko sūpavimą arba dviejų mygtukų derinį paverčia vidurinio mygtuko spustelėjimu. Išjunkite ją skiltyje Sistemos nustatymai ▸ Pelė arba naudokite papildomą mygtuką.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: langas šio mygtuko paties paspaudimą palieka sąsajai (spustelėjimą, meniu, kortelių uždarymą viduriniu mygtuku). Tai veikia tik brūkšnių redaktoriuje; lange naudokite išmoktą mygtuką.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: ratukas be gesto mygtuko {use} sąsajoje. Jį siunčia tik brūkšnių redaktorius; langas išsaugo sąsajos ratuką.
+gesture.warning	scrolls the Timeline	slenka laiko juostą
+gesture.warning	zooms the Timeline	keičia laiko juostos mastelį
+gesture.warning	scrolls the Timeline tracks	slenka laiko juostos takelius
+gesture.warning	scrolls the panel under the pointer	slenka skydelį po žymekliu
+gesture.warning	may be used by the panel under the pointer	gali naudoti skydelis po žymekliu
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	vilkimas pagrindiniu mygtuku yra paties skydelio pasirinkimas stačiakampiu. Tai veikia tik brūkšnių redaktoriuje; lango kelias pagrindinį mygtuką palieka sąsajai.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: sistemos vidurinio mygtuko emuliacija gali pagrindinio + antrinio mygtuko sūpavimą paversti vidurinio mygtuko spustelėjimu. Lange (§2.10, 2026-12-01) pagrindinis mygtukas laukia, o antrinis paspaudimas iš sąsajos atimamas tik šiam sūpavimui.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	gesto {id} priskyrimas išjungtas: komanda nėra atkūrimo, atkūrimo galvutės, lango ar V-19 gesto komanda
+gesture.warning	gesture template {id} is disabled: more than {n} points	gesto šablonas {id} išjungtas: daugiau nei {n} taškų
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev išsaugomas, bet neatidaromas; Qt kelias lieka
+gesture.error	invalid parameters for `{cmd}`: {msg}	neteisingi `{cmd}` parametrai: {msg}
+gesture.error	a caption target needs caption	subtitrų tikslui reikia caption
+gesture.error	a combination needs 2 roles	deriniui reikia 2 vaidmenų
+gesture.error	a combination needs 2 to 8 roles	deriniui reikia nuo 2 iki 8 vaidmenų
+gesture.error	a hold needs one role	laikymui reikia vieno vaidmens
+gesture.error	a keyframe target needs clip	pagrindinio kadro tikslui reikia clip
+gesture.error	a keyframe target needs effect	pagrindinio kadro tikslui reikia effect
+gesture.error	a keyframe target needs param	pagrindinio kadro tikslui reikia param
+gesture.error	a media asset target needs path	medijos ištekliaus tikslui reikia path
+gesture.error	a multi-button gesture needs a gesture id	kelių mygtukų gestui reikia gesto ID
+gesture.error	a point is not a pair	taškas nėra pora
+gesture.error	a point is not an integer	taškas nėra sveikasis skaičius
+gesture.error	a point is out of range	taškas už ribų
+gesture.error	a project item target needs item	projekto elemento tikslui reikia item
+gesture.error	a rocker needs two different roles, first then second	sūpavimui reikia dviejų skirtingų vaidmenų, pirma pirmojo, paskui antrojo
+gesture.error	a role is not a number	vaidmuo nėra skaičius
+gesture.error	a target has an unknown field	tikslas turi nežinomą lauką
+gesture.error	a target is an object	tikslas yra objektas
+gesture.error	a threshold is out of range	slenkstis už ribų
+gesture.error	a timeline clip target needs clip	laiko juostos klipo tikslui reikia clip
+gesture.error	a track keyframe target needs lane	takelio pagrindinio kadro tikslui reikia lane
+gesture.error	a track keyframe target needs strip	takelio pagrindinio kadro tikslui reikia strip
+gesture.error	a transition target needs transition	perėjimo tikslui reikia transition
+gesture.error	a wheel delta is an integer of at most 100000	ratuko delta yra sveikasis skaičius, ne didesnis kaip 100000
+gesture.error	a wheel takes 0 to 8 roles	ratukas priima nuo 0 iki 8 vaidmenų
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	ratuko paleidikliui reikia ratuko aukštyn, žemyn, kairėn arba dešinėn, ir tik ratuko paleidiklis tokį priima
+gesture.error	activation is press or release	aktyvinimas yra press arba release
+gesture.error	activation on release is for a rocker	aktyvinimas atleidžiant skirtas sūpavimui
+gesture.error	an applied effect target needs clip	pritaikyto efekto tikslui reikia clip
+gesture.error	an applied effect target needs effect	pritaikyto efekto tikslui reikia effect
+gesture.error	an applied effect target needs index	pritaikyto efekto tikslui reikia index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	srities pasirinkimas nevykdo komandos; skydelis jį taiko savo pasirinkimui
+gesture.error	an area selection takes 1 to 8 roles	srities pasirinkimas priima nuo 1 iki 8 vaidmenų
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	srities paleidikliui reikia srities pasirinkimo, pridėjimo arba atžymėjimo, ir tik srities paleidiklis tokį priima
+gesture.error	an effect target needs effect	efekto tikslui reikia effect
+gesture.error	area is select, add or deselect	area yra select, add arba deselect
+gesture.error	button name is not usable	mygtuko pavadinimas netinkamas
+gesture.error	code is required	code yra privalomas
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	komanda nėra atkūrimo, atkūrimo galvutės, lango ar V-19 gesto komanda
+gesture.error	context is not usable	kontekstas netinkamas
+gesture.error	device is an evdev device id	device yra evdev įrenginio ID
+gesture.error	device is pointer:seat or an evdev device id	device yra pointer:seat arba evdev įrenginio ID
+gesture.error	document format is not a gesture profile	dokumento formatas nėra gestų profilis
+gesture.error	document is required	document yra privalomas
+gesture.error	draw a gesture first	pirmiausia nupieškite gestą
+gesture.error	enabled, swap or takeOver is required	privalomas enabled, swap arba takeOver
+gesture.error	from is editor or window	from yra editor arba window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	gestas priklauso ratuko, sūpavimo arba gesto paleidikliui
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	gestas turi {samples} mėginių; riba yra {MAX_SAMPLES}
+gesture.error	gesture id is not usable	gesto ID netinkamas
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	gesto šablonas `{id}` turi {points} taškų; riba yra {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	gesto šablonas netinkamas
+gesture.error	hand is follow, right or left	hand yra follow, right arba left
+gesture.error	hud is not an object	hud nėra objektas
+gesture.error	learn mode or phase is not usable	mokymosi režimas ar fazė netinkama
+gesture.error	op is export, import, save, load or delete	op yra export, import, save, load arba delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op yra press, move, release, cancel, focus, activate, tick arba wheel
+gesture.error	op is set or remove	op yra set arba remove
+gesture.error	params are too long	params per ilgi
+gesture.error	params is an object	params yra objektas
+gesture.error	points are empty or too long	taškai tušti arba per ilgi
+gesture.error	points are required	taškai privalomi
+gesture.error	profile is missing	trūksta profilio
+gesture.error	roles are a list	roles yra sąrašas
+gesture.error	roles are required	roles yra privalomas
+gesture.error	spatial is required	spatial yra privalomas
+gesture.error	state is required	state yra privalomas
+gesture.error	swap is auto, swaps or keeps	swap yra auto, swaps arba keeps
+gesture.error	takeOver is another evdev device id	takeOver yra kitas evdev įrenginio ID
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	tikslo rūšis yra mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem arba appliedEffect
+gesture.error	target path is not usable	tikslo kelias netinkamas
+gesture.error	target {key} is a time below 2^62	tikslas {key} yra laikas, mažesnis nei 2^62
+gesture.error	target {what} is an index of at most 4096	tikslas {what} yra indeksas, ne didesnis kaip 4096
+gesture.error	target {what} is not usable	tikslas {what} netinkamas
+gesture.error	the file is not a pointer profile	failas nėra žymeklio profilis
+gesture.error	the old device is still plugged in	senasis įrenginys vis dar prijungtas
+gesture.error	thresholds are out of range	slenksčiai už ribų
+gesture.error	timeoutMs is at most 10000	timeoutMs ne didesnis kaip 10000
+gesture.error	too many bindings on this device	per daug susiejimų šiame įrenginyje
+gesture.error	too many button names	per daug mygtukų pavadinimų
+gesture.error	too many combinations	per daug derinių
+gesture.error	too many evdev devices	per daug evdev įrenginių
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	nežinomas evdev įrenginys
+gesture.error	unknown evdev device	trigger yra chord, hold, wheel, rocker, gesture arba area
+gesture.error	wheel is up, down, left or right	wheel yra up, down, left arba right
+gesture.error	widget is not usable	valdiklis netinkamas
+gesture.error	{key} is out of range	{key} už ribų
+gesture.error	{key} is required	{key} yra privalomas
+	(deleted)	(ištrinta)
+	Add comment	Pridėti komentarą
+	All states	Visos būsenos
+	Approve	Patvirtinti
+	Assign	Priskirti
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Komentaras (reikalingas kai kuriems žingsniams)
+	Comments	Komentarai
+	Due date	Terminas
+	Estimate	Įvertis
+	Flow	Eiga
+	Make ready	Paruošti
+	New person	Naujas asmuo
+	New subtask	Nauja povyzdė
+	New task	Nauja užduotis
+	Omit	Praleisti
+	Overdue	Pavėluota
+	People	Asmenys
+	Person	Asmuo
+	Priority	Prioritetas
+	Request changes	Prašyti pakeitimų
+	Retire	Išbraukti iš naudojimo
+	Select the parent task first.	Pirmiausia pasirinkite pagrindinę užduotį.
+	Someone else changed this meanwhile. Refresh and try again.	Kažkas kitas tuo tarpu tai pakeitė. Atnaujinkite ir bandykite dar kartą.
+	Submit for review	Pateikti peržiūrai
+	Subtasks can be nested at most three levels deep.	Povyzdės gali būti įdėtos daugiausia trimis lygiais.
+	The command was refused:	Komanda buvo atmesta:
+	The comment is too long.	Komentaras per ilgas.
+	The database is not reachable.	Duomenų bazė nepasiekiama.
+	The due date is before the start date.	Terminas yra prieš pradžios datą.
+	The element does not accept this kind of task.	Elementas nepriima šios rūšies užduoties.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Užduotis turi povyzdžių arba istoriją ir jos negalima ištrinti; vietoj to išbraukite ją iš naudojimo.
+	The task no longer exists.	Užduoties nebėra.
+	The two tasks belong to different productions.	Abi užduotys priklauso skirtingoms produkcijoms.
+	This dependency would make the tasks wait for each other.	Ši priklausomybė priverstų užduotis laukti viena kitos.
+	This step is not allowed yet.	Šis žingsnis dar neleidžiamas.
+	This step needs a comment.	Šiam žingsniui reikia komentaro.
+	Urgent	Skubu
+	You are not allowed to do this.	Neturite teisės to daryti.
+	min	min.
+	waits for {id} ({kind})	laukia {id} ({kind})
+	{id} waits for this ({kind})	{id} laukia šios ({kind})
+	(late)	(vėluoja)
+	Clear filter	Išvalyti filtrą
+	Dashboard	Skydelis
+	Due soon	Netrukus terminas
+	Filter from the dashboard:	Filtras iš skydelio:
+	Milestones	Gairės
+	My tasks	Mano užduotys
+	On hold	Sulaikyta
+	Overdue tasks	Pavėluotos užduotys
+	Production	Produkcija
+	Productions	Produkcijos
+	Recent changes	Naujausi pakeitimai
+	Tasks	Užduotys
+	Tasks by type and state	Užduotys pagal tipą ir būseną
+	This tile failed: {code}	Ši plytelė nepavyko: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, kita {next}, vėluojančių gairių: {late}, pavėluota: {over}
+	{n} active productions	Aktyvių produkcijų: {n}
+	{n} tasks	Užduočių: {n}
+	The search could not be understood.	Paieškos nepavyko suprasti.
+	This saved search uses a field that no longer exists. Edit it to continue.	Ši išsaugota paieška naudoja lauką, kurio nebėra. Redaguokite ją, kad tęstumėte.
+	This comparison cannot be used on that field.	Šio palyginimo negalima naudoti tame lauke.
+	The filter is too complex.	Filtras per sudėtingas.
+	The search took too long. Make it more specific.	Paieška užtruko per ilgai. Padarykite ją konkretesnę.
+	This kind of object cannot be searched.	Šios rūšies objekto negalima ieškoti.
+	The saved search no longer exists.	Išsaugotos paieškos nebėra.
+	Organization	Organizacija
+	Element	Elementas
+	Parent	Tėvinis
+	Children	Vaikiniai
+	Linked	Susieta
+	Subtasks	Povyzdės
+	Waits for	Laukia
+	Top level	Aukščiausias lygis
+	Belongs to	Priklauso
+	Search tasks, elements, comments…	Ieškoti užduočių, elementų, komentarų…
+	This production only	Tik ši produkcija
+	Save search	Išsaugoti paiešką
+	Delete saved	Ištrinti išsaugotą
+	Code	Kodas
+	More results	Daugiau rezultatų
+	Related	Susiję
+	Nothing found.	Nieko nerasta.
+	Saved searches	Išsaugotos paieškos
+	shared	bendrinama
+	Name of the search	Paieškos pavadinimas
+	There is nothing to open for this kind of object.	Šios rūšies objektui nėra ką atidaryti.
+	CFA4 may not open the device.	CFA4 gali neturėti teisės atidaryti įrenginio.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Prijunkite įrenginį iš naujo. Jei CFA4 nebuvo įdiegta iš .deb paketo, atidarykite puslapį Valdikliai, kad pamatytumėte įdiegtiną udev taisyklę.
+	Another program is using the device.	Įrenginį naudoja kita programa.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Uždarykite kitą programą (pavyzdžiui, Bitfocus Companion) ir prijunkite įrenginį iš naujo; CFA4 jo neperima.
+	The device's firmware does not answer as expected.	Įrenginio programinė įranga neatsako taip, kaip tikėtasi.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Atnaujinkite arba atkurkite įrenginį gamintojo įrankiu, tada prijunkite iš naujo; jei tai tęsiasi, išsiųskite diagnostikos duomenis.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Įrenginys ar adapteris naudoja protokolą, kurio ši CFA4 nepažįsta.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Atnaujinkite CFA4 ir jos adapterius iki tos pačios versijos, tada iš naujo paleiskite adapterį.
+	The device stopped answering.	Įrenginys nustojo atsakinėti.
+	Check the cable and the USB port, then plug the device in again.	Patikrinkite kabelį ir USB prievadą, tada prijunkite įrenginį iš naujo.
+	Reading or writing the device failed.	Įrenginio skaitymas ar rašymas nepavyko.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Prijunkite įrenginį iš naujo; jei kartosis, išsaugokite diagnostikos duomenis.
+	The adapter received a command it could not read.	Adapteris gavo komandą, kurios negalėjo perskaityti.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Iš naujo paleiskite adapterį; jei kartosis, pranešite apie tai su diagnostikos duomenimis.
+	The device is no longer connected.	Įrenginys nebėra prijungtas.
+	Connect the device again.	Prijunkite įrenginį iš naujo.
+	The device has no such key or output.	Įrenginys neturi tokio klavišo ar išvesties.
+	Choose a control the device has (see the Compatibility tab).	Pasirinkite valdiklį, kurį įrenginys turi (žr. kortelę Suderinamumas).
+	The adapter failed unexpectedly.	Adapteris netikėtai sutriko.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Iš naujo paleiskite adapterį; kiti įrenginiai toliau veikia. Pranešite apie tai su diagnostikos duomenimis.

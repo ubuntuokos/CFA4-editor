@@ -6693,3 +6693,258 @@ export.summary	Low	matala
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: kellon ryömintä {ppm} ppm, {ms} ms {minutes} minuutin aikana
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: ryömintä ei ole tasaista (noin {times} s), joten sitä ei korjata automaattisesti
 	Analyzing audio…	Analysoidaan ääntä…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Korkea
+export.summary	Medium	Keskitaso
+export.summary	Low	Matala
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Näyttää jokaisen ohjaimien MIDI-viestin sen saapuessa, jotta voit tarkistaa, lähettääkö ohjain mitään ja mitä. MIDI Clock ja Active Sensing jätetään pois.
+	No assignments yet.	Ei vielä määrityksiä.
+	Press or move a control on the controller…	Paina tai liikuta ohjaimen säädintä…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Valitse komento (tai mikserikaista liukusäätimelle tai nupille), paina Opeta ja paina sitten painiketta tai liikuta säädintä puolen välin yli. OK tallentaa määritykset.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Liitä MIDI-ohjain tai ShuttlePRO, jotta voit määrittää komentoja sen painikkeille.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Kansio…
+	File name:	Tiedostonimi:
+	Replace files that exist	Korvaa olemassa olevat tiedostot
+	Nothing is lost.	Mitään ei menetetä.
+	Read the report, then press Export.	Lue raportti ja paina sitten Vie.
+	Written: {files}	Kirjoitettu: {files}
+gesture.state	Release	Vapautus
+gesture.modifier	Shift	Vaihto
+gesture.direction	right	oikealle
+gesture.direction	left	vasemmalle
+gesture.direction	up	ylös
+gesture.direction	down	alas
+gesture.direction	up-left	ylävasen
+gesture.direction	up-right	yläoikea
+gesture.direction	down-left	alavasen
+gesture.direction	down-right	alaoikea
+gesture.combo	hold	pito
+gesture.activation	press	painallus
+gesture.activation	release	vapautus
+gesture.button	left button	vasen painike
+gesture.button	right button	oikea painike
+gesture.button	middle button	keskipainike
+gesture.button	unknown button	tuntematon painike
+gesture.button	learned button {n}	opetettu painike {n}
+gesture.button	button	painike
+gesture.role	primary	ensisijainen
+gesture.role	secondary	toissijainen
+gesture.role	middle	keski
+gesture.role	learned	opetettu
+gesture.role	unknown	tuntematon
+gesture.hand	unknown	tuntematon
+gesture.hand	manual	manuaalinen
+gesture.hand	calibration	kalibrointi
+gesture.hand	desktop	työpöytä
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: keskipainikkeen emulointi on käytössä tässä hiiressä ({devices}): järjestelmä muuttaa ensisijaisen + toissijaisen keinun tai kahden painikkeen yhdistelmän keskipainikkeen napsautukseksi. Poista se käytöstä kohdassa Järjestelmäasetukset ▸ Hiiri tai käytä lisäpainiketta.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: ikkuna jättää tämän painikkeen oman painalluksen käyttöliittymälle (sen napsautuksen, valikon ja välilehtien sulkemisen keskipainikkeella). Tämä toimii vain vetoeditorissa; käytä ikkunassa opetettua painiketta.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: pyörä ilman ele­painiketta {use} käyttöliittymässä. Vain vetoeditori lähettää sen; ikkuna säilyttää käyttöliittymän pyörän.
+gesture.warning	scrolls the Timeline	vierittää aikajanaa
+gesture.warning	zooms the Timeline	zoomaa aikajanaa
+gesture.warning	scrolls the Timeline tracks	vierittää aikajanan raitoja
+gesture.warning	scrolls the panel under the pointer	vierittää osoittimen alla olevaa paneelia
+gesture.warning	may be used by the panel under the pointer	osoittimen alla oleva paneeli voi käyttää sitä
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	ensisijaisella painikkeella vetäminen on paneelin oma suorakulmavalinta. Se toimii vain vetoeditorissa; ikkunan polku jättää ensisijaisen painikkeen käyttöliittymälle.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: järjestelmän keskipainikkeen emulointi voi muuttaa ensisijaisen + toissijaisen keinun keskipainikkeen napsautukseksi. Ikkunassa (§2.10, 2026-12-01) ensisijainen painike odottaa, ja toissijainen painallus otetaan käyttöliittymältä vain tätä keinua varten.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	eleen {id} määritys on poistettu käytöstä: komento ei ole toisto-, toistopään, ikkuna- tai V-19-elekomento
+gesture.warning	gesture template {id} is disabled: more than {n} points	elemalli {id} on poistettu käytöstä: yli {n} pistettä
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev tallennetaan, mutta sitä ei avata; Qt-polku säilyy
+gesture.error	invalid parameters for `{cmd}`: {msg}	virheelliset parametrit komennolle `{cmd}`: {msg}
+gesture.error	a caption target needs caption	tekstityskohde tarvitsee caption
+gesture.error	a combination needs 2 roles	yhdistelmä tarvitsee 2 roolia
+gesture.error	a combination needs 2 to 8 roles	yhdistelmä tarvitsee 2–8 roolia
+gesture.error	a hold needs one role	pito tarvitsee yhden roolin
+gesture.error	a keyframe target needs clip	avainkehyskohde tarvitsee clip
+gesture.error	a keyframe target needs effect	avainkehyskohde tarvitsee effect
+gesture.error	a keyframe target needs param	avainkehyskohde tarvitsee param
+gesture.error	a media asset target needs path	mediakohde tarvitsee path
+gesture.error	a multi-button gesture needs a gesture id	usean painikkeen ele tarvitsee ele-tunnuksen
+gesture.error	a point is not a pair	piste ei ole pari
+gesture.error	a point is not an integer	piste ei ole kokonaisluku
+gesture.error	a point is out of range	piste on alueen ulkopuolella
+gesture.error	a project item target needs item	projektin kohdekohde tarvitsee item
+gesture.error	a rocker needs two different roles, first then second	keinu tarvitsee kaksi eri roolia, ensin ensimmäisen, sitten toisen
+gesture.error	a role is not a number	rooli ei ole luku
+gesture.error	a target has an unknown field	kohteella on tuntematon kenttä
+gesture.error	a target is an object	kohde on objekti
+gesture.error	a threshold is out of range	kynnys on alueen ulkopuolella
+gesture.error	a timeline clip target needs clip	aikajanan leikekohde tarvitsee clip
+gesture.error	a track keyframe target needs lane	raidan avainkehyskohde tarvitsee lane
+gesture.error	a track keyframe target needs strip	raidan avainkehyskohde tarvitsee strip
+gesture.error	a transition target needs transition	siirtymäkohde tarvitsee transition
+gesture.error	a wheel delta is an integer of at most 100000	pyörän delta on kokonaisluku, enintään 100000
+gesture.error	a wheel takes 0 to 8 roles	pyörä ottaa 0–8 roolia
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	pyöräliipaisin tarvitsee pyörän ylös, alas, vasemmalle tai oikealle, ja vain pyöräliipaisin ottaa sellaisen
+gesture.error	activation is press or release	aktivointi on press tai release
+gesture.error	activation on release is for a rocker	vapautuksen aktivointi on keinua varten
+gesture.error	an applied effect target needs clip	käytetyn tehosteen kohde tarvitsee clip
+gesture.error	an applied effect target needs effect	käytetyn tehosteen kohde tarvitsee effect
+gesture.error	an applied effect target needs index	käytetyn tehosteen kohde tarvitsee index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	aluevalinta ei suorita komentoa; paneeli käyttää sitä omaan valintaansa
+gesture.error	an area selection takes 1 to 8 roles	aluevalinta ottaa 1–8 roolia
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	alueliipaisin tarvitsee alueen valinnan, lisäyksen tai valinnan poiston, ja vain alueliipaisin ottaa sellaisen
+gesture.error	an effect target needs effect	tehostekohde tarvitsee effect
+gesture.error	area is select, add or deselect	area on select, add tai deselect
+gesture.error	button name is not usable	painikkeen nimeä ei voi käyttää
+gesture.error	code is required	code vaaditaan
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	komento ei ole toisto-, toistopään, ikkuna- tai V-19-elekomento
+gesture.error	context is not usable	kontekstia ei voi käyttää
+gesture.error	device is an evdev device id	device on evdev-laitetunnus
+gesture.error	device is pointer:seat or an evdev device id	device on pointer:seat tai evdev-laitetunnus
+gesture.error	document format is not a gesture profile	asiakirjan muoto ei ole eleprofiili
+gesture.error	document is required	document vaaditaan
+gesture.error	draw a gesture first	piirrä ensin ele
+gesture.error	enabled, swap or takeOver is required	enabled, swap tai takeOver vaaditaan
+gesture.error	from is editor or window	from on editor tai window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	ele kuuluu pyörä-, keino- tai eleliipaisimeen
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	eleessä on {samples} näytettä; raja on {MAX_SAMPLES}
+gesture.error	gesture id is not usable	ele-tunnusta ei voi käyttää
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	elemallissa `{id}` on {points} pistettä; raja on {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	elemallia ei voi käyttää
+gesture.error	hand is follow, right or left	hand on follow, right tai left
+gesture.error	hud is not an object	hud ei ole objekti
+gesture.error	learn mode or phase is not usable	opetustilaa tai vaihetta ei voi käyttää
+gesture.error	op is export, import, save, load or delete	op on export, import, save, load tai delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op on press, move, release, cancel, focus, activate, tick tai wheel
+gesture.error	op is set or remove	op on set tai remove
+gesture.error	params are too long	params ovat liian pitkiä
+gesture.error	params is an object	params on objekti
+gesture.error	points are empty or too long	pisteet ovat tyhjiä tai liian pitkiä
+gesture.error	points are required	pisteet vaaditaan
+gesture.error	profile is missing	profiili puuttuu
+gesture.error	roles are a list	roles on luettelo
+gesture.error	roles are required	roles vaaditaan
+gesture.error	spatial is required	spatial vaaditaan
+gesture.error	state is required	state vaaditaan
+gesture.error	swap is auto, swaps or keeps	swap on auto, swaps tai keeps
+gesture.error	takeOver is another evdev device id	takeOver on toinen evdev-laitetunnus
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	kohteen laji on mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem tai appliedEffect
+gesture.error	target path is not usable	kohteen polkua ei voi käyttää
+gesture.error	target {key} is a time below 2^62	kohde {key} on aika alle 2^62
+gesture.error	target {what} is an index of at most 4096	kohde {what} on indeksi, enintään 4096
+gesture.error	target {what} is not usable	kohdetta {what} ei voi käyttää
+gesture.error	the file is not a pointer profile	tiedosto ei ole osoitinprofiili
+gesture.error	the old device is still plugged in	vanha laite on yhä kytkettynä
+gesture.error	thresholds are out of range	kynnykset ovat alueen ulkopuolella
+gesture.error	timeoutMs is at most 10000	timeoutMs on enintään 10000
+gesture.error	too many bindings on this device	liian monta sidosta tällä laitteella
+gesture.error	too many button names	liian monta painikkeen nimeä
+gesture.error	too many combinations	liian monta yhdistelmää
+gesture.error	too many evdev devices	liian monta evdev-laitetta
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	tuntematon evdev-laite
+gesture.error	unknown evdev device	trigger on chord, hold, wheel, rocker, gesture tai area
+gesture.error	wheel is up, down, left or right	wheel on up, down, left tai right
+gesture.error	widget is not usable	widgetiä ei voi käyttää
+gesture.error	{key} is out of range	{key} on alueen ulkopuolella
+gesture.error	{key} is required	{key} vaaditaan
+	(deleted)	(poistettu)
+	Add comment	Lisää kommentti
+	All states	Kaikki tilat
+	Approve	Hyväksy
+	Assign	Määritä
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Kommentti (tarvitaan joissakin vaiheissa)
+	Comments	Kommentit
+	Due date	Eräpäivä
+	Estimate	Arvio
+	Flow	Kulku
+	Make ready	Tee valmiiksi
+	New person	Uusi henkilö
+	New subtask	Uusi alitehtävä
+	New task	Uusi tehtävä
+	Omit	Jätä pois
+	Overdue	Myöhässä
+	People	Henkilöt
+	Person	Henkilö
+	Priority	Prioriteetti
+	Request changes	Pyydä muutoksia
+	Retire	Poista käytöstä
+	Select the parent task first.	Valitse ensin ylätason tehtävä.
+	Someone else changed this meanwhile. Refresh and try again.	Joku muu muutti tätä sillä välin. Päivitä ja yritä uudelleen.
+	Submit for review	Lähetä tarkistettavaksi
+	Subtasks can be nested at most three levels deep.	Alitehtäviä voi sisäkkäistää enintään kolme tasoa.
+	The command was refused:	Komento evättiin:
+	The comment is too long.	Kommentti on liian pitkä.
+	The database is not reachable.	Tietokantaan ei saada yhteyttä.
+	The due date is before the start date.	Eräpäivä on ennen aloituspäivää.
+	The element does not accept this kind of task.	Elementti ei hyväksy tällaista tehtävää.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Tehtävällä on alitehtäviä tai historiaa, eikä sitä voi poistaa; poista se sen sijaan käytöstä.
+	The task no longer exists.	Tehtävää ei enää ole.
+	The two tasks belong to different productions.	Nämä kaksi tehtävää kuuluvat eri tuotantoihin.
+	This dependency would make the tasks wait for each other.	Tämä riippuvuus saisi tehtävät odottamaan toisiaan.
+	This step is not allowed yet.	Tämä vaihe ei ole vielä sallittu.
+	This step needs a comment.	Tämä vaihe tarvitsee kommentin.
+	Urgent	Kiireellinen
+	You are not allowed to do this.	Sinulla ei ole lupaa tähän.
+	min	min
+	waits for {id} ({kind})	odottaa tehtävää {id} ({kind})
+	{id} waits for this ({kind})	{id} odottaa tätä ({kind})
+	(late)	(myöhässä)
+	Clear filter	Tyhjennä suodatin
+	Dashboard	Koontinäkymä
+	Due soon	Erääntyy pian
+	Filter from the dashboard:	Suodatin koontinäkymästä:
+	Milestones	Merkkipaalut
+	My tasks	Omat tehtäväni
+	On hold	Pidossa
+	Overdue tasks	Myöhässä olevat tehtävät
+	Production	Tuotanto
+	Productions	Tuotannot
+	Recent changes	Viimeisimmät muutokset
+	Tasks	Tehtävät
+	Tasks by type and state	Tehtävät tyypin ja tilan mukaan
+	This tile failed: {code}	Tämä ruutu epäonnistui: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, seuraava {next}, {late} myöhässä olevaa merkkipaalua, {over} myöhässä
+	{n} active productions	{n} aktiivista tuotantoa
+	{n} tasks	{n} tehtävää
+	The search could not be understood.	Hakua ei voitu ymmärtää.
+	This saved search uses a field that no longer exists. Edit it to continue.	Tämä tallennettu haku käyttää kenttää, jota ei enää ole. Muokkaa sitä jatkaaksesi.
+	This comparison cannot be used on that field.	Tätä vertailua ei voi käyttää kyseisessä kentässä.
+	The filter is too complex.	Suodatin on liian monimutkainen.
+	The search took too long. Make it more specific.	Haku kesti liian kauan. Tarkenna sitä.
+	This kind of object cannot be searched.	Tällaisesta objektista ei voi hakea.
+	The saved search no longer exists.	Tallennettua hakua ei enää ole.
+	Organization	Organisaatio
+	Element	Elementti
+	Parent	Ylätaso
+	Children	Alatasot
+	Linked	Linkitetty
+	Subtasks	Alitehtävät
+	Waits for	Odottaa
+	Top level	Ylin taso
+	Belongs to	Kuuluu kohteeseen
+	Search tasks, elements, comments…	Hae tehtäviä, elementtejä, kommentteja…
+	This production only	Vain tämä tuotanto
+	Save search	Tallenna haku
+	Delete saved	Poista tallennettu
+	Code	Koodi
+	More results	Lisää tuloksia
+	Related	Liittyvä
+	Nothing found.	Mitään ei löytynyt.
+	Saved searches	Tallennetut haut
+	shared	jaettu
+	Name of the search	Haun nimi
+	There is nothing to open for this kind of object.	Tällaiselle objektille ei ole mitään avattavaa.
+	CFA4 may not open the device.	CFA4:llä ei ehkä ole lupaa avata laitetta.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Kytke laite uudelleen. Jos CFA4:ää ei asennettu .deb-paketista, avaa Ohjaimet-sivu nähdäksesi asennettavan udev-säännön.
+	Another program is using the device.	Toinen ohjelma käyttää laitetta.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Sulje toinen ohjelma (esimerkiksi Bitfocus Companion) ja kytke laite uudelleen; CFA4 ei ota sitä haltuunsa.
+	The device's firmware does not answer as expected.	Laitteen laiteohjelmisto ei vastaa odotetulla tavalla.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Päivitä tai nollaa laite valmistajan työkalulla ja yhdistä se sitten uudelleen; lähetä diagnostiikkatiedot, jos ongelma jatkuu.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Laite tai sovitin puhuu protokollaa, jota tämä CFA4 ei tunne.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Päivitä CFA4 ja sen sovittimet samaan versioon ja käynnistä sovitin sitten uudelleen.
+	The device stopped answering.	Laite lakkasi vastaamasta.
+	Check the cable and the USB port, then plug the device in again.	Tarkista kaapeli ja USB-portti ja kytke laite sitten uudelleen.
+	Reading or writing the device failed.	Laitteen lukeminen tai kirjoittaminen epäonnistui.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Kytke laite uudelleen; jos se toistuu, tallenna diagnostiikkatiedot.
+	The adapter received a command it could not read.	Sovitin sai komennon, jota se ei pystynyt lukemaan.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Käynnistä sovitin uudelleen; jos se toistuu, ilmoita siitä diagnostiikkatietojen kanssa.
+	The device is no longer connected.	Laite ei ole enää yhdistettynä.
+	Connect the device again.	Yhdistä laite uudelleen.
+	The device has no such key or output.	Laitteessa ei ole sellaista näppäintä tai lähtöä.
+	Choose a control the device has (see the Compatibility tab).	Valitse säädin, joka laitteessa on (katso Yhteensopivuus-välilehti).
+	The adapter failed unexpectedly.	Sovitin epäonnistui odottamattomasti.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Käynnistä sovitin uudelleen; muut laitteet toimivat edelleen. Ilmoita siitä diagnostiikkatietojen kanssa.

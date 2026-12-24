@@ -6693,3 +6693,258 @@ export.summary	Low	niska
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odstupanje sata {ppm} ppm, {ms} ms tijekom {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odstupanje nije stalno (oko {times} s), pa se ne ispravlja automatski
 	Analyzing audio…	Analiza zvuka…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Visoka
+export.summary	Medium	Srednja
+export.summary	Low	Niska
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Prikazuje svaku MIDI poruku s kontrolera čim stigne, kako bi se provjerilo šalje li kontroler išta i što. MIDI Clock i Active Sensing izostavljeni su.
+	No assignments yet.	Još nema dodjela.
+	Press or move a control on the controller…	Pritisnite ili pomaknite kontrolu na kontroleru…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Odaberite naredbu (ili kanal miksera za fader ili okretni gumb), pritisnite Nauči, a zatim pritisnite gumb ili pomaknite kontrolu preko pola hoda. U redu sprema dodjele.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Spojite MIDI kontroler ili ShuttlePRO kako biste dodijelili naredbe njegovim gumbima.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Mapa…
+	File name:	Naziv datoteke:
+	Replace files that exist	Zamijeni postojeće datoteke
+	Nothing is lost.	Ništa se ne gubi.
+	Read the report, then press Export.	Pročitajte izvješće, a zatim pritisnite Izvezi.
+	Written: {files}	Zapisano: {files}
+gesture.state	Release	Otpuštanje
+gesture.modifier	Shift	Shift
+gesture.direction	right	desno
+gesture.direction	left	lijevo
+gesture.direction	up	gore
+gesture.direction	down	dolje
+gesture.direction	up-left	gore-lijevo
+gesture.direction	up-right	gore-desno
+gesture.direction	down-left	dolje-lijevo
+gesture.direction	down-right	dolje-desno
+gesture.combo	hold	držanje
+gesture.activation	press	pritisak
+gesture.activation	release	otpuštanje
+gesture.button	left button	lijevi gumb
+gesture.button	right button	desni gumb
+gesture.button	middle button	srednji gumb
+gesture.button	unknown button	nepoznati gumb
+gesture.button	learned button {n}	naučeni gumb {n}
+gesture.button	button	gumb
+gesture.role	primary	primarna
+gesture.role	secondary	sekundarna
+gesture.role	middle	srednja
+gesture.role	learned	naučena
+gesture.role	unknown	nepoznata
+gesture.hand	unknown	nepoznata
+gesture.hand	manual	ručna
+gesture.hand	calibration	kalibracija
+gesture.hand	desktop	radna površina
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: emulacija srednjeg gumba aktivna je na ovom mišu ({devices}): sustav pretvara primarno + sekundarno klackanje ili kombinaciju dvaju gumba u srednji klik. Isključite je u Postavkama sustava ▸ Miš ili upotrijebite dodatni gumb.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: prozor prepušta vlastiti pritisak ovog gumba sučelju (njegov klik, izbornik, zatvaranje kartica srednjim gumbom). To radi samo u uređivaču poteza; u prozoru upotrijebite naučeni gumb.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: kotačić bez gumba geste {use} u sučelju. Šalje ga samo uređivač poteza; prozor zadržava kotačić sučelja.
+gesture.warning	scrolls the Timeline	pomiče vremensku crtu
+gesture.warning	zooms the Timeline	zumira vremensku crtu
+gesture.warning	scrolls the Timeline tracks	pomiče staze vremenske crte
+gesture.warning	scrolls the panel under the pointer	pomiče ploču ispod pokazivača
+gesture.warning	may be used by the panel under the pointer	može ga koristiti ploča ispod pokazivača
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	povlačenje primarnim gumbom je vlastiti odabir pravokutnikom ploče. To radi samo u uređivaču poteza; put prozora prepušta primarni gumb sučelju.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: emulacija srednjeg gumba sustava može pretvoriti primarno + sekundarno klackanje u srednji klik. U prozoru (§2.10, 2026-12-01) primarni gumb čeka, a sekundarni pritisak oduzima se sučelju samo za ovo klackanje.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	dodjela geste {id} je onemogućena: naredba nije naredba reprodukcije, glave reprodukcije, prozora ni geste V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	predložak geste {id} je onemogućen: više od {n} točaka
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev se pohranjuje, ali se ne otvara; Qt put ostaje
+gesture.error	invalid parameters for `{cmd}`: {msg}	nevaljani parametri za `{cmd}`: {msg}
+gesture.error	a caption target needs caption	cilj titla treba caption
+gesture.error	a combination needs 2 roles	kombinacija treba 2 uloge
+gesture.error	a combination needs 2 to 8 roles	kombinacija treba 2 do 8 uloga
+gesture.error	a hold needs one role	držanje treba jednu ulogu
+gesture.error	a keyframe target needs clip	cilj ključnog kadra treba clip
+gesture.error	a keyframe target needs effect	cilj ključnog kadra treba effect
+gesture.error	a keyframe target needs param	cilj ključnog kadra treba param
+gesture.error	a media asset target needs path	cilj medijskog sredstva treba path
+gesture.error	a multi-button gesture needs a gesture id	gesta s više gumba treba ID geste
+gesture.error	a point is not a pair	točka nije par
+gesture.error	a point is not an integer	točka nije cijeli broj
+gesture.error	a point is out of range	točka je izvan raspona
+gesture.error	a project item target needs item	cilj stavke projekta treba item
+gesture.error	a rocker needs two different roles, first then second	klackanje treba dvije različite uloge, prvo prvu, zatim drugu
+gesture.error	a role is not a number	uloga nije broj
+gesture.error	a target has an unknown field	cilj ima nepoznato polje
+gesture.error	a target is an object	cilj je objekt
+gesture.error	a threshold is out of range	prag je izvan raspona
+gesture.error	a timeline clip target needs clip	cilj isječka vremenske crte treba clip
+gesture.error	a track keyframe target needs lane	cilj ključnog kadra staze treba lane
+gesture.error	a track keyframe target needs strip	cilj ključnog kadra staze treba strip
+gesture.error	a transition target needs transition	cilj prijelaza treba transition
+gesture.error	a wheel delta is an integer of at most 100000	delta kotačića je cijeli broj od najviše 100000
+gesture.error	a wheel takes 0 to 8 roles	kotačić prima 0 do 8 uloga
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	okidač kotačića treba kotačić gore, dolje, lijevo ili desno, a samo ga okidač kotačića prima
+gesture.error	activation is press or release	aktivacija je press ili release
+gesture.error	activation on release is for a rocker	aktivacija pri otpuštanju je za klackanje
+gesture.error	an applied effect target needs clip	cilj primijenjenog efekta treba clip
+gesture.error	an applied effect target needs effect	cilj primijenjenog efekta treba effect
+gesture.error	an applied effect target needs index	cilj primijenjenog efekta treba index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	odabir područja ne pokreće naredbu; ploča ga primjenjuje na vlastiti odabir
+gesture.error	an area selection takes 1 to 8 roles	odabir područja prima 1 do 8 uloga
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	okidač područja treba odabir, dodavanje ili poništavanje odabira područja, a samo ga okidač područja prima
+gesture.error	an effect target needs effect	cilj efekta treba effect
+gesture.error	area is select, add or deselect	area je select, add ili deselect
+gesture.error	button name is not usable	naziv gumba nije upotrebljiv
+gesture.error	code is required	code je obavezan
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	naredba nije naredba reprodukcije, glave reprodukcije, prozora ni geste V-19
+gesture.error	context is not usable	kontekst nije upotrebljiv
+gesture.error	device is an evdev device id	device je ID uređaja evdev
+gesture.error	device is pointer:seat or an evdev device id	device je pointer:seat ili ID uređaja evdev
+gesture.error	document format is not a gesture profile	format dokumenta nije profil gesta
+gesture.error	document is required	document je obavezan
+gesture.error	draw a gesture first	najprije nacrtajte gestu
+gesture.error	enabled, swap or takeOver is required	obavezan je enabled, swap ili takeOver
+gesture.error	from is editor or window	from je editor ili window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	gesta pripada okidaču kotačića, klackanja ili geste
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	gesta ima {samples} uzoraka; ograničenje je {MAX_SAMPLES}
+gesture.error	gesture id is not usable	ID geste nije upotrebljiv
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	predložak geste `{id}` ima {points} točaka; ograničenje je {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	predložak geste nije upotrebljiv
+gesture.error	hand is follow, right or left	hand je follow, right ili left
+gesture.error	hud is not an object	hud nije objekt
+gesture.error	learn mode or phase is not usable	način učenja ili faza nije upotrebljiva
+gesture.error	op is export, import, save, load or delete	op je export, import, save, load ili delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op je press, move, release, cancel, focus, activate, tick ili wheel
+gesture.error	op is set or remove	op je set ili remove
+gesture.error	params are too long	parametri su predugi
+gesture.error	params is an object	params je objekt
+gesture.error	points are empty or too long	točke su prazne ili predugačke
+gesture.error	points are required	točke su obavezne
+gesture.error	profile is missing	profil nedostaje
+gesture.error	roles are a list	roles je popis
+gesture.error	roles are required	roles je obavezan
+gesture.error	spatial is required	spatial je obavezan
+gesture.error	state is required	state je obavezan
+gesture.error	swap is auto, swaps or keeps	swap je auto, swaps ili keeps
+gesture.error	takeOver is another evdev device id	takeOver je drugi ID uređaja evdev
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	vrsta cilja je mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem ili appliedEffect
+gesture.error	target path is not usable	put cilja nije upotrebljiv
+gesture.error	target {key} is a time below 2^62	cilj {key} je vrijeme ispod 2^62
+gesture.error	target {what} is an index of at most 4096	cilj {what} je indeks od najviše 4096
+gesture.error	target {what} is not usable	cilj {what} nije upotrebljiv
+gesture.error	the file is not a pointer profile	datoteka nije profil pokazivača
+gesture.error	the old device is still plugged in	stari uređaj je još uvijek priključen
+gesture.error	thresholds are out of range	pragovi su izvan raspona
+gesture.error	timeoutMs is at most 10000	timeoutMs je najviše 10000
+gesture.error	too many bindings on this device	previše veza na ovom uređaju
+gesture.error	too many button names	previše naziva gumba
+gesture.error	too many combinations	previše kombinacija
+gesture.error	too many evdev devices	previše evdev uređaja
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	nepoznati evdev uređaj
+gesture.error	unknown evdev device	trigger je chord, hold, wheel, rocker, gesture ili area
+gesture.error	wheel is up, down, left or right	wheel je up, down, left ili right
+gesture.error	widget is not usable	widget nije upotrebljiv
+gesture.error	{key} is out of range	{key} je izvan raspona
+gesture.error	{key} is required	{key} je obavezan
+	(deleted)	(izbrisano)
+	Add comment	Dodaj komentar
+	All states	Sva stanja
+	Approve	Odobri
+	Assign	Dodijeli
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Komentar (potreban za neke korake)
+	Comments	Komentari
+	Due date	Rok
+	Estimate	Procjena
+	Flow	Tok
+	Make ready	Pripremi
+	New person	Nova osoba
+	New subtask	Novi podzadatak
+	New task	Novi zadatak
+	Omit	Izostavi
+	Overdue	Zakašnjelo
+	People	Osobe
+	Person	Osoba
+	Priority	Prioritet
+	Request changes	Zatraži izmjene
+	Retire	Povuci iz uporabe
+	Select the parent task first.	Najprije odaberite nadređeni zadatak.
+	Someone else changed this meanwhile. Refresh and try again.	Netko drugi je to u međuvremenu promijenio. Osvježite i pokušajte ponovno.
+	Submit for review	Pošalji na pregled
+	Subtasks can be nested at most three levels deep.	Podzadaci se mogu ugnijezditi najviše tri razine duboko.
+	The command was refused:	Naredba je odbijena:
+	The comment is too long.	Komentar je predug.
+	The database is not reachable.	Baza podataka nije dostupna.
+	The due date is before the start date.	Rok je prije datuma početka.
+	The element does not accept this kind of task.	Element ne prima ovu vrstu zadatka.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Zadatak ima podzadatke ili povijest i ne može se izbrisati; umjesto toga ga povucite iz uporabe.
+	The task no longer exists.	Zadatak više ne postoji.
+	The two tasks belong to different productions.	Ta dva zadatka pripadaju različitim produkcijama.
+	This dependency would make the tasks wait for each other.	Ova bi ovisnost uzrokovala da zadaci čekaju jedan drugoga.
+	This step is not allowed yet.	Ovaj korak još nije dopušten.
+	This step needs a comment.	Ovaj korak treba komentar.
+	Urgent	Hitno
+	You are not allowed to do this.	Nemate dopuštenje za ovo.
+	min	min
+	waits for {id} ({kind})	čeka {id} ({kind})
+	{id} waits for this ({kind})	{id} čeka ovaj ({kind})
+	(late)	(kasni)
+	Clear filter	Očisti filtar
+	Dashboard	Nadzorna ploča
+	Due soon	Uskoro rok
+	Filter from the dashboard:	Filtar s nadzorne ploče:
+	Milestones	Prekretnice
+	My tasks	Moji zadaci
+	On hold	Na čekanju
+	Overdue tasks	Zadaci s probijenim rokom
+	Production	Produkcija
+	Productions	Produkcije
+	Recent changes	Nedavne promjene
+	Tasks	Zadaci
+	Tasks by type and state	Zadaci po vrsti i stanju
+	This tile failed: {code}	Ova pločica nije uspjela: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, sljedeće {next}, prekretnica koje kasne: {late}, probijen rok: {over}
+	{n} active productions	Aktivnih produkcija: {n}
+	{n} tasks	Zadataka: {n}
+	The search could not be understood.	Pretraga nije razumljiva.
+	This saved search uses a field that no longer exists. Edit it to continue.	Ova spremljena pretraga koristi polje koje više ne postoji. Uredite je da biste nastavili.
+	This comparison cannot be used on that field.	Ova usporedba ne može se koristiti na tom polju.
+	The filter is too complex.	Filtar je prekompleksan.
+	The search took too long. Make it more specific.	Pretraga je trajala predugo. Učinite je preciznijom.
+	This kind of object cannot be searched.	Ova se vrsta objekta ne može pretraživati.
+	The saved search no longer exists.	Spremljena pretraga više ne postoji.
+	Organization	Organizacija
+	Element	Element
+	Parent	Nadređeni
+	Children	Podređeni
+	Linked	Povezano
+	Subtasks	Podzadaci
+	Waits for	Čeka
+	Top level	Najviša razina
+	Belongs to	Pripada
+	Search tasks, elements, comments…	Pretraži zadatke, elemente, komentare…
+	This production only	Samo ova produkcija
+	Save search	Spremi pretragu
+	Delete saved	Izbriši spremljenu
+	Code	Šifra
+	More results	Više rezultata
+	Related	Srodno
+	Nothing found.	Ništa nije pronađeno.
+	Saved searches	Spremljene pretrage
+	shared	dijeljena
+	Name of the search	Naziv pretrage
+	There is nothing to open for this kind of object.	Za ovu vrstu objekta nema ničega za otvaranje.
+	CFA4 may not open the device.	CFA4 možda ne smije otvoriti uređaj.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Ponovno priključite uređaj. Ako CFA4 nije instaliran iz .deb paketa, otvorite stranicu Kontroleri da vidite udev pravilo za instalaciju.
+	Another program is using the device.	Uređaj koristi drugi program.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Zatvorite drugi program (na primjer Bitfocus Companion) i ponovno priključite uređaj; CFA4 ga ne preuzima.
+	The device's firmware does not answer as expected.	Firmver uređaja ne odgovara kako se očekuje.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Ažurirajte ili resetirajte uređaj alatom proizvođača, a zatim ga ponovno spojite; pošaljite dijagnostičke podatke ako se nastavi.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Uređaj ili adapter govori protokol koji ovaj CFA4 ne poznaje.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Ažurirajte CFA4 i njegove adaptere na istu verziju, a zatim ponovno pokrenite adapter.
+	The device stopped answering.	Uređaj je prestao odgovarati.
+	Check the cable and the USB port, then plug the device in again.	Provjerite kabel i USB priključak, a zatim ponovno priključite uređaj.
+	Reading or writing the device failed.	Čitanje ili pisanje na uređaj nije uspjelo.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Ponovno priključite uređaj; ako se ponovi, spremite dijagnostičke podatke.
+	The adapter received a command it could not read.	Adapter je primio naredbu koju nije mogao pročitati.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Ponovno pokrenite adapter; ako se ponovi, prijavite to s dijagnostičkim podacima.
+	The device is no longer connected.	Uređaj više nije spojen.
+	Connect the device again.	Ponovno spojite uređaj.
+	The device has no such key or output.	Uređaj nema takvu tipku ili izlaz.
+	Choose a control the device has (see the Compatibility tab).	Odaberite kontrolu koju uređaj ima (vidi karticu Kompatibilnost).
+	The adapter failed unexpectedly.	Adapter je neočekivano otkazao.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Ponovno pokrenite adapter; ostali uređaji nastavljaju raditi. Prijavite to s dijagnostičkim podacima.

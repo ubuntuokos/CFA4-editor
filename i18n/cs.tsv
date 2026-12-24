@@ -6691,3 +6691,258 @@ export.summary	Low	nízká
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: odchylka hodin {ppm} ppm, {ms} ms za {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: odchylka není stálá (kolem {times} s), proto se neopravuje automaticky
 	Analyzing audio…	Analýza zvuku…
+# H-23 gap fill (machine pre-translation, no native review yet; see deferred-physical-tests.md)
+export.summary	High	Vysoká
+export.summary	Medium	Střední
+export.summary	Low	Nízká
+	Shows every MIDI message from the controllers as it arrives, to check that a controller sends and what it sends. MIDI Clock and Active Sensing are left out.	Zobrazuje každou zprávu MIDI z ovladačů po jejím příchodu, aby bylo možné ověřit, zda ovladač něco posílá a co. MIDI Clock a Active Sensing se vynechávají.
+	No assignments yet.	Zatím žádná přiřazení.
+	Press or move a control on the controller…	Stiskněte nebo pohněte ovládacím prvkem na ovladači…
+	Pick a command (or a mixer strip for a fader or knob), press Learn, then press the button or move the control past half way. OK saves the assignments.	Vyberte příkaz (nebo kanál mixu pro fader či knoflík), stiskněte Naučit a poté stiskněte tlačítko nebo pohněte ovládacím prvkem za polovinu dráhy. OK uloží přiřazení.
+	Connect a MIDI controller or a ShuttlePRO to assign commands to its buttons.	Připojte ovladač MIDI nebo ShuttlePRO a přiřaďte příkazy jeho tlačítkům.
+	Alt	Alt
+	Ctrl	Ctrl
+	Meta	Meta
+	Folder…	Složka…
+	File name:	Název souboru:
+	Replace files that exist	Nahradit existující soubory
+	Nothing is lost.	Nic se neztratí.
+	Read the report, then press Export.	Přečtěte si zprávu a poté stiskněte Exportovat.
+	Written: {files}	Zapsáno: {files}
+gesture.state	Release	Uvolnění
+gesture.modifier	Shift	Shift
+gesture.direction	right	doprava
+gesture.direction	left	doleva
+gesture.direction	up	nahoru
+gesture.direction	down	dolů
+gesture.direction	up-left	nahoru-doleva
+gesture.direction	up-right	nahoru-doprava
+gesture.direction	down-left	dolů-doleva
+gesture.direction	down-right	dolů-doprava
+gesture.combo	hold	podržení
+gesture.activation	press	stisk
+gesture.activation	release	uvolnění
+gesture.button	left button	levé tlačítko
+gesture.button	right button	pravé tlačítko
+gesture.button	middle button	prostřední tlačítko
+gesture.button	unknown button	neznámé tlačítko
+gesture.button	learned button {n}	naučené tlačítko {n}
+gesture.button	button	tlačítko
+gesture.role	primary	hlavní
+gesture.role	secondary	vedlejší
+gesture.role	middle	prostřední
+gesture.role	learned	naučená
+gesture.role	unknown	neznámá
+gesture.hand	unknown	neznámá
+gesture.hand	manual	ruční
+gesture.hand	calibration	kalibrace
+gesture.hand	desktop	plocha
+gesture.warning	V-14: middle-button emulation is active on this mouse ({devices}): the system turns a primary + secondary rocker or two-button combination into a middle click. Switch it off in System Settings ▸ Mouse, or use an extra button	V-14: u této myši je aktivní emulace prostředního tlačítka ({devices}): systém změní kolébku hlavního + vedlejšího tlačítka nebo kombinaci dvou tlačítek na prostřední klik. Vypněte ji v Nastavení systému ▸ Myš nebo použijte další tlačítko.
+gesture.warning	V-12: the window leaves this button's own press to the GUI (its click, its menu, the middle-button tab close). This runs only in the stroke editor; use a learned button in the window	V-12: okno nechává vlastní stisk tohoto tlačítka rozhraní (jeho klik, jeho nabídku, zavření karty prostředním tlačítkem). Funguje to jen v editoru tahů; v okně použijte naučené tlačítko.
+gesture.warning	V-12: the wheel without a gesture button {use} in the GUI. Only the stroke editor sends it; the window keeps the GUI's wheel	V-12: kolečko bez gestového tlačítka {use} v rozhraní. Posílá ho jen editor tahů; okno si ponechává kolečko rozhraní.
+gesture.warning	scrolls the Timeline	posouvá časovou osu
+gesture.warning	zooms the Timeline	přibližuje časovou osu
+gesture.warning	scrolls the Timeline tracks	posouvá stopy časové osy
+gesture.warning	scrolls the panel under the pointer	posouvá panel pod ukazatelem
+gesture.warning	may be used by the panel under the pointer	může ho použít panel pod ukazatelem
+gesture.warning	a primary-button drag is the panel's own rubber-band selection. It runs only in the stroke editor; the window path leaves the primary button to the GUI	tažení hlavním tlačítkem je vlastní výběr obdélníkem v panelu. Funguje to jen v editoru tahů; cesta okna nechává hlavní tlačítko rozhraní.
+gesture.warning	V-14: the system's middle-button emulation can turn a primary + secondary rocker into a middle click. In the window (§2.10, 2026-12-01) the primary waits and the secondary press is taken from the GUI only for this rocker	V-14: emulace prostředního tlačítka systémem může změnit kolébku hlavního + vedlejšího tlačítka na prostřední klik. V okně (§2.10, 2026-12-01) hlavní tlačítko čeká a stisk vedlejšího se rozhraní odebere jen pro tuto kolébku.
+gesture.warning	assignment of gesture {id} is disabled: command is not playback, playhead, window or a V-19 gesture command	přiřazení gesta {id} je vypnuto: příkaz není příkazem přehrávání, přehrávací hlavy, okna ani gesta V-19
+gesture.warning	gesture template {id} is disabled: more than {n} points	šablona gesta {id} je vypnuta: více než {n} bodů
+gesture.warning	evdev is stored and is not opened; the Qt path stays	evdev se ukládá, ale neotevírá; cesta Qt zůstává
+gesture.error	invalid parameters for `{cmd}`: {msg}	neplatné parametry pro `{cmd}`: {msg}
+gesture.error	a caption target needs caption	cíl titulku potřebuje caption
+gesture.error	a combination needs 2 roles	kombinace potřebuje 2 role
+gesture.error	a combination needs 2 to 8 roles	kombinace potřebuje 2 až 8 rolí
+gesture.error	a hold needs one role	podržení potřebuje jednu roli
+gesture.error	a keyframe target needs clip	cíl klíčového snímku potřebuje clip
+gesture.error	a keyframe target needs effect	cíl klíčového snímku potřebuje effect
+gesture.error	a keyframe target needs param	cíl klíčového snímku potřebuje param
+gesture.error	a media asset target needs path	cíl mediálního zdroje potřebuje path
+gesture.error	a multi-button gesture needs a gesture id	gesto s více tlačítky potřebuje id gesta
+gesture.error	a point is not a pair	bod není dvojice
+gesture.error	a point is not an integer	bod není celé číslo
+gesture.error	a point is out of range	bod je mimo rozsah
+gesture.error	a project item target needs item	cíl položky projektu potřebuje item
+gesture.error	a rocker needs two different roles, first then second	kolébka potřebuje dvě různé role, nejdřív první, potom druhou
+gesture.error	a role is not a number	role není číslo
+gesture.error	a target has an unknown field	cíl má neznámé pole
+gesture.error	a target is an object	cíl je objekt
+gesture.error	a threshold is out of range	práh je mimo rozsah
+gesture.error	a timeline clip target needs clip	cíl klipu na časové ose potřebuje clip
+gesture.error	a track keyframe target needs lane	cíl klíčového snímku stopy potřebuje lane
+gesture.error	a track keyframe target needs strip	cíl klíčového snímku stopy potřebuje strip
+gesture.error	a transition target needs transition	cíl přechodu potřebuje transition
+gesture.error	a wheel delta is an integer of at most 100000	delta kolečka je celé číslo nejvýše 100000
+gesture.error	a wheel takes 0 to 8 roles	kolečko přijímá 0 až 8 rolí
+gesture.error	a wheel trigger needs wheel up, down, left or right, and only a wheel trigger takes one	spouštěč kolečka potřebuje kolečko nahoru, dolů, doleva nebo doprava a pouze spouštěč kolečka ho přijímá
+gesture.error	activation is press or release	aktivace je press nebo release
+gesture.error	activation on release is for a rocker	aktivace při uvolnění je pro kolébku
+gesture.error	an applied effect target needs clip	cíl použitého efektu potřebuje clip
+gesture.error	an applied effect target needs effect	cíl použitého efektu potřebuje effect
+gesture.error	an applied effect target needs index	cíl použitého efektu potřebuje index
+gesture.error	an area selection runs no command; the panel applies it to its own selection	výběr oblasti nespouští žádný příkaz; panel ho použije na svůj vlastní výběr
+gesture.error	an area selection takes 1 to 8 roles	výběr oblasti přijímá 1 až 8 rolí
+gesture.error	an area trigger needs area select, add or deselect, and only an area trigger takes one	spouštěč oblasti potřebuje vybrat, přidat nebo zrušit výběr oblasti a pouze spouštěč oblasti ho přijímá
+gesture.error	an effect target needs effect	cíl efektu potřebuje effect
+gesture.error	area is select, add or deselect	area je select, add nebo deselect
+gesture.error	button name is not usable	název tlačítka není použitelný
+gesture.error	code is required	code je povinné
+gesture.error	command is not playback, playhead, window or a V-19 gesture command	příkaz není příkazem přehrávání, přehrávací hlavy, okna ani gesta V-19
+gesture.error	context is not usable	kontext není použitelný
+gesture.error	device is an evdev device id	device je id zařízení evdev
+gesture.error	device is pointer:seat or an evdev device id	device je pointer:seat nebo id zařízení evdev
+gesture.error	document format is not a gesture profile	formát dokumentu není profil gest
+gesture.error	document is required	document je povinné
+gesture.error	draw a gesture first	nejdřív nakreslete gesto
+gesture.error	enabled, swap or takeOver is required	je povinné enabled, swap nebo takeOver
+gesture.error	from is editor or window	from je editor nebo window
+gesture.error	gesture belongs to a wheel, rocker or gesture trigger	gesto patří ke spouštěči kolečka, kolébky nebo gesta
+gesture.error	gesture has {samples} samples; the limit is {MAX_SAMPLES}	gesto má {samples} vzorků; limit je {MAX_SAMPLES}
+gesture.error	gesture id is not usable	id gesta není použitelné
+gesture.error	gesture template `{id}` has {points} points; the limit is {MAX_TEMPLATE_POINTS}	šablona gesta `{id}` má {points} bodů; limit je {MAX_TEMPLATE_POINTS}
+gesture.error	gesture template is not usable	šablona gesta není použitelná
+gesture.error	hand is follow, right or left	hand je follow, right nebo left
+gesture.error	hud is not an object	hud není objekt
+gesture.error	learn mode or phase is not usable	režim učení nebo fáze není použitelná
+gesture.error	op is export, import, save, load or delete	op je export, import, save, load nebo delete
+gesture.error	op is press, move, release, cancel, focus, activate, tick or wheel	op je press, move, release, cancel, focus, activate, tick nebo wheel
+gesture.error	op is set or remove	op je set nebo remove
+gesture.error	params are too long	parametry jsou příliš dlouhé
+gesture.error	params is an object	params je objekt
+gesture.error	points are empty or too long	body jsou prázdné nebo příliš dlouhé
+gesture.error	points are required	body jsou povinné
+gesture.error	profile is missing	chybí profil
+gesture.error	roles are a list	roles je seznam
+gesture.error	roles are required	roles je povinné
+gesture.error	spatial is required	spatial je povinné
+gesture.error	state is required	state je povinné
+gesture.error	swap is auto, swaps or keeps	swap je auto, swaps nebo keeps
+gesture.error	takeOver is another evdev device id	takeOver je jiné id zařízení evdev
+gesture.error	target kind is mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem or appliedEffect	druh cíle je mediaAsset, timelineClip, keyframe, trackKeyframe, transition, caption, effect, projectItem nebo appliedEffect
+gesture.error	target path is not usable	cesta cíle není použitelná
+gesture.error	target {key} is a time below 2^62	cíl {key} je čas pod 2^62
+gesture.error	target {what} is an index of at most 4096	cíl {what} je index nejvýše 4096
+gesture.error	target {what} is not usable	cíl {what} není použitelný
+gesture.error	the file is not a pointer profile	soubor není profil ukazatele
+gesture.error	the old device is still plugged in	staré zařízení je stále připojeno
+gesture.error	thresholds are out of range	prahy jsou mimo rozsah
+gesture.error	timeoutMs is at most 10000	timeoutMs je nejvýše 10000
+gesture.error	too many bindings on this device	příliš mnoho vazeb na tomto zařízení
+gesture.error	too many button names	příliš mnoho názvů tlačítek
+gesture.error	too many combinations	příliš mnoho kombinací
+gesture.error	too many evdev devices	příliš mnoho zařízení evdev
+gesture.error	trigger is chord, hold, wheel, rocker, gesture or area	neznámé zařízení evdev
+gesture.error	unknown evdev device	trigger je chord, hold, wheel, rocker, gesture nebo area
+gesture.error	wheel is up, down, left or right	wheel je up, down, left nebo right
+gesture.error	widget is not usable	widget není použitelný
+gesture.error	{key} is out of range	{key} je mimo rozsah
+gesture.error	{key} is required	{key} je povinné
+	(deleted)	(smazáno)
+	Add comment	Přidat komentář
+	All states	Všechny stavy
+	Approve	Schválit
+	Assign	Přiřadit
+	BacklotHub	BacklotHub
+	Comment (needed by some steps)	Komentář (potřebný u některých kroků)
+	Comments	Komentáře
+	Due date	Termín
+	Estimate	Odhad
+	Flow	Tok
+	Make ready	Připravit
+	New person	Nová osoba
+	New subtask	Nový podúkol
+	New task	Nový úkol
+	Omit	Vynechat
+	Overdue	Po termínu
+	People	Lidé
+	Person	Osoba
+	Priority	Priorita
+	Request changes	Požádat o změny
+	Retire	Vyřadit
+	Select the parent task first.	Nejdřív vyberte nadřazený úkol.
+	Someone else changed this meanwhile. Refresh and try again.	Mezitím to změnil někdo jiný. Obnovte a zkuste to znovu.
+	Submit for review	Odeslat ke kontrole
+	Subtasks can be nested at most three levels deep.	Podúkoly lze vnořit nejvýše do tří úrovní.
+	The command was refused:	Příkaz byl odmítnut:
+	The comment is too long.	Komentář je příliš dlouhý.
+	The database is not reachable.	Databáze není dostupná.
+	The due date is before the start date.	Termín je dřívější než datum zahájení.
+	The element does not accept this kind of task.	Prvek tento druh úkolu nepřijímá.
+	The task has subtasks or history and cannot be deleted; retire it instead.	Úkol má podúkoly nebo historii a nelze ho smazat; místo toho ho vyřaďte.
+	The task no longer exists.	Úkol už neexistuje.
+	The two tasks belong to different productions.	Oba úkoly patří k různým produkcím.
+	This dependency would make the tasks wait for each other.	Tato závislost by způsobila, že by úkoly čekaly jeden na druhý.
+	This step is not allowed yet.	Tento krok zatím není povolen.
+	This step needs a comment.	Tento krok potřebuje komentář.
+	Urgent	Naléhavé
+	You are not allowed to do this.	Nemáte oprávnění to udělat.
+	min	min
+	waits for {id} ({kind})	čeká na {id} ({kind})
+	{id} waits for this ({kind})	{id} čeká na tento ({kind})
+	(late)	(zpožděno)
+	Clear filter	Zrušit filtr
+	Dashboard	Přehled
+	Due soon	Brzy termín
+	Filter from the dashboard:	Filtr z přehledu:
+	Milestones	Milníky
+	My tasks	Moje úkoly
+	On hold	Pozastaveno
+	Overdue tasks	Úkoly po termínu
+	Production	Produkce
+	Productions	Produkce
+	Recent changes	Nedávné změny
+	Tasks	Úkoly
+	Tasks by type and state	Úkoly podle typu a stavu
+	This tile failed: {code}	Tato dlaždice selhala: {code}
+	{code} {title}: {status}, next {next}, {late} late milestones, {over} overdue	{code} {title}: {status}, další {next}, zpožděných milníků: {late}, po termínu: {over}
+	{n} active productions	Aktivních produkcí: {n}
+	{n} tasks	Úkolů: {n}
+	The search could not be understood.	Hledání se nepodařilo pochopit.
+	This saved search uses a field that no longer exists. Edit it to continue.	Toto uložené hledání používá pole, které už neexistuje. Upravte ho, abyste mohli pokračovat.
+	This comparison cannot be used on that field.	Toto porovnání nelze u tohoto pole použít.
+	The filter is too complex.	Filtr je příliš složitý.
+	The search took too long. Make it more specific.	Hledání trvalo příliš dlouho. Upřesněte ho.
+	This kind of object cannot be searched.	V tomto druhu objektu nelze hledat.
+	The saved search no longer exists.	Uložené hledání už neexistuje.
+	Organization	Organizace
+	Element	Prvek
+	Parent	Nadřazený
+	Children	Podřízené
+	Linked	Propojené
+	Subtasks	Podúkoly
+	Waits for	Čeká na
+	Top level	Nejvyšší úroveň
+	Belongs to	Patří k
+	Search tasks, elements, comments…	Hledat úkoly, prvky, komentáře…
+	This production only	Jen tato produkce
+	Save search	Uložit hledání
+	Delete saved	Smazat uložené
+	Code	Kód
+	More results	Další výsledky
+	Related	Související
+	Nothing found.	Nic nenalezeno.
+	Saved searches	Uložená hledání
+	shared	sdílené
+	Name of the search	Název hledání
+	There is nothing to open for this kind of object.	Pro tento druh objektu není co otevřít.
+	CFA4 may not open the device.	CFA4 možná nesmí zařízení otevřít.
+	Plug the device in again. If CFA4 was not installed from the .deb package, open the Controllers page to see the udev rule to install.	Připojte zařízení znovu. Pokud CFA4 nebylo nainstalováno z balíčku .deb, otevřete stránku Ovladače, kde uvidíte pravidlo udev k instalaci.
+	Another program is using the device.	Zařízení používá jiný program.
+	Close the other program (for example Bitfocus Companion) and plug the device in again; CFA4 does not take it over.	Zavřete druhý program (například Bitfocus Companion) a připojte zařízení znovu; CFA4 si ho nepřebírá.
+	The device's firmware does not answer as expected.	Firmware zařízení neodpovídá podle očekávání.
+	Update or reset the device with its maker's tool, then reconnect it; send the Diagnostics data if it persists.	Aktualizujte nebo resetujte zařízení nástrojem jeho výrobce a poté ho znovu připojte; pokud problém přetrvává, odešlete diagnostická data.
+	The device or the adapter speaks a protocol this CFA4 does not know.	Zařízení nebo adaptér používá protokol, který tato verze CFA4 nezná.
+	Update CFA4 and its adapters to the same version, then restart the adapter.	Aktualizujte CFA4 a jeho adaptéry na stejnou verzi a poté adaptér restartujte.
+	The device stopped answering.	Zařízení přestalo odpovídat.
+	Check the cable and the USB port, then plug the device in again.	Zkontrolujte kabel a port USB a poté zařízení znovu připojte.
+	Reading or writing the device failed.	Čtení nebo zápis zařízení selhalo.
+	Plug the device in again; if it repeats, save the Diagnostics data.	Připojte zařízení znovu; pokud se to opakuje, uložte diagnostická data.
+	The adapter received a command it could not read.	Adaptér dostal příkaz, který nedokázal přečíst.
+	Restart the adapter; if it repeats, report it with the Diagnostics data.	Restartujte adaptér; pokud se to opakuje, nahlaste to s diagnostickými daty.
+	The device is no longer connected.	Zařízení už není připojeno.
+	Connect the device again.	Připojte zařízení znovu.
+	The device has no such key or output.	Zařízení nemá takovou klávesu ani výstup.
+	Choose a control the device has (see the Compatibility tab).	Vyberte ovládací prvek, který zařízení má (viz karta Kompatibilita).
+	The adapter failed unexpectedly.	Adaptér neočekávaně selhal.
+	Restart the adapter; the other devices keep working. Report it with the Diagnostics data.	Restartujte adaptér; ostatní zařízení fungují dál. Nahlaste to s diagnostickými daty.
