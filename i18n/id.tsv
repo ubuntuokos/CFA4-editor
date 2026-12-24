@@ -6699,3 +6699,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: pergeseran jam {ppm} ppm, {ms} md selama {minutes} mnt
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: pergeserannya tidak konstan (sekitar {times} d), sehingga tidak dikoreksi otomatis
 	Analyzing audio…	Menganalisis audio…
+	Arrow	Panah
+	Straight	Lurus
+	Elbow	Siku
+	Line Width	Lebar Garis
+	Start Cap	Ujung Awal
+	End Cap	Ujung Akhir
+	Route	Rute
+	New Arrow	Panah Baru
+	Connect Line	Hubungkan Garis
+	Disconnect Line	Lepaskan Garis

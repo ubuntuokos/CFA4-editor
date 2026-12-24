@@ -86,6 +86,8 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         },
         "rollModes": RollMode::ALL.iter().map(|r| json!([roll_name(*r), r.label()])).collect::<Vec<_>>(),
         "shapes": graphic::SHAPE_OPTS,
+        "lineCaps": graphic::LINE_CAP_OPTS,
+        "lineRoutes": graphic::LINE_ROUTE_OPTS,
         "fits": graphic::FIT_OPTS,
         "fillKinds": graphic::FILL_KIND_OPTS,
         "strokes": graphic::STROKE_OPTS,

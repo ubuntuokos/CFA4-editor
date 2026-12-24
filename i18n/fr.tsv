@@ -6696,3 +6696,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name} : dérive d’horloge {ppm} ppm, {ms} ms sur {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name} : la dérive n’est pas constante (vers {times} s), elle n’est donc pas corrigée automatiquement
 	Analyzing audio…	Analyse de l’audio…
+	Arrow	Flèche
+	Straight	Droit
+	Elbow	Coudé
+	Line Width	Épaisseur du trait
+	Start Cap	Extrémité de début
+	End Cap	Extrémité de fin
+	Route	Tracé
+	New Arrow	Nouvelle flèche
+	Connect Line	Relier la ligne
+	Disconnect Line	Détacher la ligne

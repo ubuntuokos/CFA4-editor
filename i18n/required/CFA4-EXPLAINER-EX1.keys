@@ -1,0 +1,15 @@
+# Required interface strings of lines, arrows and connectors (CFA4-EXPLAINER-VIDEO-001 EX-1).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Line
+None
+Circle
+Arrow
+Straight
+Elbow
+Line Width
+Start Cap
+End Cap
+Route
+New Arrow
+Connect Line
+Disconnect Line

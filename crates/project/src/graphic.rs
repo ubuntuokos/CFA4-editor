@@ -33,7 +33,15 @@ pub const CAMERA_LAYER: &str = "graphic_camera";
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
 pub const STROKE_OPTS: &[&str] = &["Outer", "Center", "Inner"];
-pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path"];
+pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path", "Line"];
+/// The index of the open line (polyline) in [`SHAPE_OPTS`] (CFA4-EXPLAINER-VIDEO-001 EX-1).
+pub const SHAPE_LINE: u32 = 4;
+/// What a line ends with.
+pub const LINE_CAP_OPTS: &[&str] = &["None", "Arrow", "Circle"];
+/// How a two-point line gets from one end to the other.
+pub const LINE_ROUTE_OPTS: &[&str] = &["Straight", "Elbow"];
+/// The most vertices a line has; more are not drawn.
+pub const LINE_MAX_POINTS: usize = 64;
 pub const FILL_KIND_OPTS: &[&str] = &["Solid", "Linear Gradient"];
 /// What a per-character animation moves as one (F10-C18c).
 pub const CHAR_ANIM_OPTS: &[&str] = &["None", "Letters", "Words", "Lines"];
@@ -273,6 +281,10 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 fl("sides", "Polygon Sides", 6.0, (3.0, 64.0), (3.0, 16.0), "", S),
                 fl("corner_radius", "Corner Radius", 0.0, (0.0, 10_000.0), (0.0, 200.0), "", S),
                 p("points", "Path Points", ParamKind::Curve { hue: false }, ParamValue::Curve(vec![]), false, S),
+                fl("line_width", "Line Width", 8.0, (0.0, 1000.0), (0.0, 100.0), "", S),
+                chc("start_cap", "Start Cap", LINE_CAP_OPTS, 0, S),
+                chc("end_cap", "End Cap", LINE_CAP_OPTS, 0, S),
+                chc("route", "Route", LINE_ROUTE_OPTS, 0, S),
             ],
         ),
         layer_def(
@@ -426,13 +438,29 @@ pub struct CharAnimProps {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShapeProps {
-    /// 0 rectangle, 1 ellipse, 2 polygon, 3 path.
+    /// 0 rectangle, 1 ellipse, 2 polygon, 3 path, 4 line.
     pub shape: u32,
     pub size: (f32, f32),
     pub sides: u32,
     pub corner_radius: f32,
-    /// Path vertices in layer pixels (shape 3), closed.
+    /// Path vertices in layer pixels: closed for a path (shape 3), open for a line (shape 4).
     pub points: Vec<[f32; 2]>,
+    /// What only a line has (shape 4).
+    pub line: LineProps,
+}
+
+/// The line's own settings, evaluated at one time (CFA4-EXPLAINER-VIDEO-001 EX-1).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LineProps {
+    /// Thickness in layer pixels.
+    pub width: f32,
+    /// Index into [`LINE_CAP_OPTS`].
+    pub start_cap: u32,
+    pub end_cap: u32,
+    /// A two-point line turns at right angles.
+    pub elbow: bool,
+    /// The layers its ends are tied to.
+    pub connect: crate::graphic_design::Connector,
 }
 
 /// A media layer (F10-C19b): a project item's picture in a box centred on the layer origin.
@@ -629,6 +657,13 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 sides: ff(e, "sides", t).round().clamp(3.0, 64.0) as u32,
                 corner_radius: ff(e, "corner_radius", t).max(0.0),
                 points: val(e, "points", t).as_curve().map(<[_]>::to_vec).unwrap_or_default(),
+                line: LineProps {
+                    width: ff(e, "line_width", t).clamp(0.0, 1000.0),
+                    start_cap: ch(e, "start_cap", t).min(2),
+                    end_cap: ch(e, "end_cap", t).min(2),
+                    elbow: ch(e, "route", t) == 1,
+                    connect: e.layer.as_ref().and_then(|x| x.connect.clone()).unwrap_or_default(),
+                },
             })
         }
         MEDIA_LAYER => {
@@ -788,7 +823,7 @@ pub fn reset_layer_params(e: &mut EffectInstance) {
 /// A new shape layer centred at `position`.
 pub fn new_shape_layer(shape: u32, position: Vec2, size: Vec2, points: Vec<[f32; 2]>) -> EffectInstance {
     let mut e = layer_instance(SHAPE_LAYER);
-    set(&mut e, "shape", ParamValue::Choice(shape.min(3)));
+    set(&mut e, "shape", ParamValue::Choice(shape.min(SHAPE_LINE)));
     set(&mut e, "position", ParamValue::Vec2(position));
     set(&mut e, "size", ParamValue::Vec2(size));
     set(&mut e, "points", ParamValue::Curve(points));

@@ -307,6 +307,24 @@ counted. The check works on the graphic's canvas before the clip's Motion. Resul
 `checked` (text layers), `count`, `counts` per kind and `issues` (`kind`, `title`, `time`, `clip`,
 `layer`, `name`, `contrast`, `needed`); `markers: false` only reports.
 
+## Lines, arrows and connectors
+
+A shape layer of kind `line` is an open polyline (2 to 64 points, layer pixels) with `line_width`,
+`start_cap` / `end_cap` (none, arrow, circle) and `route` (straight, elbow: a two-point line turns
+at right angles). Its outline takes the usual fill, strokes, shadow, glow and reveal; the fill
+colour is the line's colour. An end may be tied to a text, shape or media layer of the same graphic
+(never to a line, so ties cannot form a circle): it sits on the middle of a named or the nearest
+edge of that layer's box, after pins, groups and the camera, so it follows the target as it moves.
+Deleting the target leaves the end where it was.
+
+* `graphics.newLine {points?, width?, startCap?, endCap?, route?, from?, to?, fromSide?, toSide?, clip?}`
+* `graphics.connect {clip?, uid (the line), from?, to?, fromSide?, toSide?}`
+* `graphics.disconnect {clip?, uid, end?: start|end|both, point?}`
+
+`points` and `point` are graphic canvas pixels. In the Program monitor a selected line shows a
+handle on each end: drop it on a layer to tie it, anywhere else to free it. The project stores the
+ties in the layer's `connect` field; projects without lines are unchanged.
+
 ## Not yet
 
 Bézier curves in the pen tool (paths are polygons), and template controls grouped into folders.

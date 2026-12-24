@@ -6671,3 +6671,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：时钟漂移 {ppm} ppm，{minutes} 分钟内 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不恒定（约 {times} 秒处），因此不会自动校正
 	Analyzing audio…	正在分析音频…
+	Arrow	箭头
+	Straight	直线
+	Elbow	折线
+	Line Width	线宽
+	Start Cap	起点样式
+	End Cap	终点样式
+	Route	路径走向
+	New Arrow	新建箭头
+	Connect Line	连接线条
+	Disconnect Line	断开线条

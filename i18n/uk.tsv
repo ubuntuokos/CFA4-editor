@@ -6674,3 +6674,13 @@
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: відхилення годинника {ppm} ppm, {ms} мс за {minutes} хв
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: відхилення непостійне (близько {times} с), тому не виправляється автоматично
 	Analyzing audio…	Аналіз звуку…
+	Arrow	Стрілка
+	Straight	Пряма
+	Elbow	Ламана
+	Line Width	Товщина лінії
+	Start Cap	Початковий наконечник
+	End Cap	Кінцевий наконечник
+	Route	Маршрут
+	New Arrow	Нова стрілка
+	Connect Line	Приєднати лінію
+	Disconnect Line	Від’єднати лінію

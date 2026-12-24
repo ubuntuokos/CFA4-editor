@@ -176,6 +176,7 @@ pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
             cfa4_text::Path::polygon(&pts)
         }
         3 if s.points.len() >= 3 => cfa4_text::Path::polygon(&s.points.iter().map(|p| (p[0], p[1])).collect::<Vec<_>>()),
+        cfa4_project::graphic::SHAPE_LINE => crate::line::line_path(s),
         _ => cfa4_text::Path::round_rect(-w, -h, w, h, s.corner_radius),
     }
 }
@@ -917,6 +918,7 @@ fn unrolled_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> (Vec<usize>
     apply_pins(&mut specs, canvas);
     apply_groups(&mut specs);
     apply_camera(&mut specs, canvas);
+    crate::line::resolve_connectors(&mut specs);
     (idx, specs)
 }
 

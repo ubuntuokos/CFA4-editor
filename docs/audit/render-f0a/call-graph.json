@@ -6220,6 +6220,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "LineProps"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "LinearGradient"
   },
   {
@@ -6269,6 +6276,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic_design.rs",
+   "name": "Connector"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
    "name": "CreditsLink"
   },
   {
@@ -6291,6 +6305,13 @@
    "kind": "struct",
    "module": "graphic_design.rs",
    "name": "LayerStamp"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic_design.rs",
+   "name": "LineEnd"
   },
   {
    "class": "other",
@@ -11410,6 +11431,51 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "Param",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "gtemplate",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "graphic_clip",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "line",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/graphic_lines.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/graphic_templates.rs",
    "item": "encode_png",
    "to": "cfa4-export"
@@ -12772,6 +12838,11 @@
   {
    "from": "cfa4-engine/program_overlay.rs",
    "item": "graphic_clip",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/program_overlay.rs",
+   "item": "line",
    "to": "cfa4-render"
   },
   {
@@ -16793,6 +16864,21 @@
    "from": "cfa4-render/lib.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/line.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/line.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/line.rs",
+   "item": "graphic_design",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/lumas.rs",
