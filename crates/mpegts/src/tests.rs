@@ -508,3 +508,32 @@ fn transport_stream_resyncs_after_garbage() {
         }
     }
 }
+
+/// An H.266 access unit in Annex B: an access unit delimiter and one slice of NAL unit `nal_type`
+/// (two-byte NAL header, type in the high five bits of the second byte).
+fn vvc_unit(nal_type: u8, fill: u8) -> Vec<u8> {
+    let mut v = vec![0, 0, 0, 1, 0x00, (20 << 3) | 1, 0x10, 0, 0, 1, 0x00, (nal_type << 3) | 1];
+    v.extend(std::iter::repeat_n(fill, 40));
+    v
+}
+
+#[test]
+fn h266_units_are_found_with_their_random_access_flags() {
+    let mut mux = TsMux::new(false);
+    mux.psi(&[(0x33, 0x1100)]);
+    // IDR_W_RADL, TRAIL, RASL, CRA, GDR, TRAIL; PES timestamps in 90 kHz
+    let types = [7u8, 0, 3, 9, 10, 0];
+    for (k, &t) in types.iter().enumerate() {
+        mux.pes(0x1100, &pes(0xE0, Some(9000 + 3600 * k as i64), Some(3000 + 3600 * k as i64), &vvc_unit(t, k as u8 + 1), true));
+    }
+    let f = open(&mux.out).unwrap();
+    let s = &f.streams[0];
+    assert_eq!(s.codec, Codec::Vvc);
+    assert_eq!(s.kind(), Kind::Video);
+    assert_eq!(s.units.len(), types.len());
+    let keys: Vec<bool> = s.units.iter().map(|u| u.key).collect();
+    assert_eq!(keys, [true, false, false, true, true, false]);
+    assert!(s.units.iter().all(|u| !u.disposable), "H.266 NAL headers do not say which pictures are references");
+    assert_eq!(s.units[2].pts, Some(9000 + 2 * 3600));
+    assert_eq!(f.read_unit(&mux.out, 0, 3).unwrap(), vvc_unit(9, 4));
+}

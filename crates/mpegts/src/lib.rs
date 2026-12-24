@@ -144,6 +144,9 @@ pub enum Codec {
     Mpeg2Video,
     H264,
     Hevc,
+    /// H.266/VVC (`stream_type` 0x33, ITU-T H.222.0 Amd. 2 / ISO/IEC 13818-1): Annex B byte stream, one
+    /// access unit per PES packet.
+    Vvc,
     /// AVS2 video (GB/T 33475.2, `stream_type` 0xD2). Recognised only; access units are not split.
     Avs2,
     /// AVS3 video (`stream_type` 0xD4). Recognised only; access units are not split.
@@ -182,6 +185,7 @@ impl Codec {
             Codec::Mpeg2Video => "MPEG-2 Video".into(),
             Codec::H264 => "H.264".into(),
             Codec::Hevc => "HEVC".into(),
+            Codec::Vvc => "H.266/VVC".into(),
             Codec::Avs2 => "AVS2".into(),
             Codec::Avs3 => "AVS3".into(),
             Codec::MpegAudio => "MPEG Audio".into(),
@@ -202,7 +206,7 @@ impl Codec {
     }
     pub fn kind(&self) -> Kind {
         match self {
-            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc | Codec::Avs2 | Codec::Avs3 => Kind::Video,
+            Codec::Mpeg1Video | Codec::Mpeg2Video | Codec::H264 | Codec::Hevc | Codec::Vvc | Codec::Avs2 | Codec::Avs3 => Kind::Video,
             Codec::MpegAudio
             | Codec::AacAdts
             | Codec::AacLatm
