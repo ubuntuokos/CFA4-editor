@@ -3538,6 +3538,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ingest.rs",
+   "name": "IngestHub"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ingest.rs",
+   "name": "Recording"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "lib.rs",
    "name": "EditorState"
   },
@@ -11598,6 +11612,11 @@
    "from": "cfa4-engine/hte.rs",
    "item": "Report",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/ingest.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/interchange.rs",
