@@ -14,3 +14,4 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 cfa4-mpegts = { workspace = true }
+cfa4-pgs = { workspace = true }

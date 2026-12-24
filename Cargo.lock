@@ -1544,6 +1544,7 @@ name = "cfa4-bluray"
 version = "0.10.0"
 dependencies = [
  "cfa4-mpegts",
+ "cfa4-pgs",
  "thiserror 2.0.21",
 ]
 

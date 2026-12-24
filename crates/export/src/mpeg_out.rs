@@ -299,7 +299,7 @@ pub(crate) fn bd_spec(
     };
     let video = cfa4_bluray::VideoSpec { coding: cfa4_bluray::VideoCoding::Mpeg2, format, rate, aspect };
     let chapters = chapters.iter().filter_map(|&c| i64::try_from(c).ok()).collect();
-    Ok(cfa4_bluray::BdSpec { video, audio, chapters })
+    Ok(cfa4_bluray::BdSpec { video, audio, subtitles: Vec::new(), chapters })
 }
 
 enum Sink {
