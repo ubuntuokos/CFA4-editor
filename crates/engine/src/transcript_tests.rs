@@ -251,5 +251,12 @@ fn source_clip_words_mark_the_source_range_and_insert() {
     assert_eq!(s.active_sequence().unwrap(), &before);
     assert_eq!(words(&mut s), sequence_before, "the sequence transcript is as it was");
 
+    // the source view is the same after the project is saved and opened again
+    let dir = crate::media_test_util::tmp_dir("source-transcript-reopen");
+    let path = dir.join("p.fcproj");
+    s.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
+    let mut t = crate::Session::default();
+    t.execute("file.open", json!({"path": path.to_string_lossy()})).unwrap();
+    assert_eq!(t.execute("transcript.inspect", json!({"item": item.0})).unwrap()["words"], r["words"]);
     assert!(s.execute("transcript.inspect", json!({"item": u64::MAX})).is_err());
 }
